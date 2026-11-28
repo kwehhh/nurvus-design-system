@@ -2,40 +2,6 @@
 
 .hm { max-width: 1140px; }
 
-// Hero: the pitch on the left, a live product sample on the right.
-.hm-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 40px;
-  align-items: center;
-  padding: 12px 0 8px;
-}
-
-.hm-badges { margin-bottom: 18px; flex-wrap: wrap; }
-
-// Pause motion sits at the end of the badges, by the moving title (WCAG 2.2.2).
-.hm-motion { margin-left: auto; }
-
-.hm-title {
-  display: flex;
-  align-items: center;
-  gap: 0.28em;
-  margin: 0 0 8px;
-  font-size: var(--nv-type-display-size);
-  line-height: round(calc(var(--nv-type-display-size) * var(--nv-type-display-line)), 1px);
-  font-weight: var(--nv-type-display-weight);
-  letter-spacing: var(--nv-type-display-tracking);
-  text-wrap: balance;
-}
-
-// The mark beside the name, its currents turning slowly (Logo.jsx).
-.hm-title-mark { width: 1.15em; height: 1.15em; flex: none; }
-
-// The name in the logo's own letters, in the theme's flowing rainbow
-// (Wordmark in Logo.jsx; styles in styles.scss). The pulse dot below cycles
-// through the same colors: the theme's accent, info, success, warning, danger.
-.hm-wordmark { height: 0.78em; }
-
 // "Every pixel has a pulse." with a dot that pulses and glows through the same
 // rainbow (still, in the accent, for reduced motion).
 .hm-pulse-line {
@@ -88,25 +54,6 @@
   .hm-pulse::after { animation: none; }
 }
 
-// What it works with, right under the hero.
-.hm-works {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space--8);
-  margin-top: var(--space--24);
-
-  a { margin-left: var(--space--4); font-size: 14px; }
-}
-
-.hm-works-label {
-  margin-right: var(--space--4);
-  color: var(--nv-text-muted);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .hm-signoff {
   margin: var(--space--64) 0 0;
   color: var(--nv-text-muted);
@@ -116,118 +63,8 @@
   letter-spacing: 0.02em;
 }
 
-.hm-about {
-  margin: 0 0 20px;
-  max-width: 60ch;
-  color: var(--nv-text-muted);
-  font-size: 15px;
-  line-height: 1.55;
-}
-
 .hm-h3 { margin: 20px 0 0; font-size: 16px; }
 .hm-contrib { margin-top: 20px; color: var(--nv-text-muted); font-size: 14px; }
-
-.hm-lede {
-  margin: 0 0 24px;
-  max-width: 56ch;
-  color: var(--nv-text-muted);
-  font-size: 18px;
-  line-height: 1.55;
-}
-
-.hm-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-
-.hm-cta {
-  display: inline-flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 18px;
-  border: 1px solid var(--nv-border-strong);
-  border-radius: 8px;
-  background: var(--nv-surface);
-  color: var(--nv-text);
-  font-weight: 500;
-  text-decoration: none;
-
-  &:hover { background: var(--nv-surface-hover); }
-  &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
-}
-
-.hm-cta-primary {
-  border-color: transparent;
-  background: var(--nv-accent-fill);
-  color: var(--nv-on-accent);
-
-  &:hover { background: var(--nv-accent-fill); filter: brightness(1.08); }
-}
-
-.hm-install {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 100%;
-  padding: 6px 6px 6px 14px;
-  border: 1px solid var(--nv-border);
-  border-radius: 8px;
-  background: var(--nv-bg-alt);
-
-  code { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  span { color: var(--nv-text-subtle); }
-}
-
-.hm-install-copy {
-  padding: 4px 10px;
-  border: 1px solid var(--nv-border);
-  border-radius: 6px;
-  background: var(--nv-surface);
-  color: var(--nv-text-muted);
-  font: 500 12px var(--nv-font-sans);
-  cursor: pointer;
-
-  &:hover { color: var(--nv-text); background: var(--nv-surface-hover); }
-  &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 1px; }
-}
-
-.hm-hero-sample {
-  min-width: 0;
-  .nurvus.table { width: 100%; }
-}
-
-.hm-sample-actions { margin-top: 14px; }
-
-// The numbers strip.
-.hm-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: var(--space--24) 0 0;
-  border: 1px solid var(--nv-border);
-  border-radius: 12px;
-  background: var(--nv-surface);
-
-  > div { padding: 16px 20px; }
-  > div + div { border-left: 1px solid var(--nv-border); }
-
-  dt {
-    color: var(--nv-text-muted);
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  dd {
-    margin: 4px 0 0;
-    font-size: 28px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-
-    span { color: var(--nv-text-muted); font-size: 14px; font-weight: 400; letter-spacing: 0; }
-  }
-}
 
 .hm-section { margin-top: 56px; }
 
@@ -340,17 +177,12 @@
 }
 
 @media (max-width: 1100px) {
-  .hm-hero { grid-template-columns: minmax(0, 1fr); }
   .hm-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-step:nth-child(odd)::before { display: none; } // no arrow at the start of a row
   .hm-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 760px) {
-  .hm-lede { font-size: 16px; }
-  .hm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hm-stats > div:nth-child(3) { border-left: 0; }
-  .hm-stats > div:nth-child(n + 3) { border-top: 1px solid var(--nv-border); }
   .hm-flow { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .hm-step + .hm-step::before {
     display: block;

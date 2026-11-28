@@ -1,7 +1,6 @@
 import React from 'react';
 import { Button, Kbd, NavToggle, Tag, modKey } from '@nurvus/ui';
 import { useNavButton, setNavButton } from '../components/navButton';
-import { HOME_HEROES, useHomeHero, setHomeHero } from '../components/homeHero';
 import LogoVariant from '../components/LogoVariant';
 import { Wordmark } from '../components/Logo';
 import './Guides.scss';
@@ -45,30 +44,10 @@ function ButtonChoice({ choice, inUse }) {
 /** Things to choose between, drawn live: the menu button's shapes and the logo at small sizes. */
 export default function Review() {
   const inUse = useNavButton();
-  const hero = useHomeHero();
   return (
     <div className="dx-page gd rv">
       <h1 className="dx-page-title">Review</h1>
       <p className="dx-lede">Choices to make, live. This page is only on the local dev server: the live site never shows it, or the choices saved here.</p>
-
-      <h2 className="gd-h2">The front page (round 11, take 2)</h2>
-      <p className="gd-p">
-        A huge animated mark first, then the name, &ldquo;Every pixel has a pulse.&rdquo;, one command to install and two
-        buttons; Hello world on the right; the search stays in the header, which goes see-through over the page until it
-        scrolls. <strong>Show on the front page</strong> switches the real one (remembered in this browser).
-      </p>
-      <div className="rv-heroes">
-        { HOME_HEROES.map((h) => (
-          <div key={ h.id } className="rv-hero">
-            <strong>{ h.name }</strong>
-            <span>{ h.what }</span>
-            <span className="rv-hero-actions">
-              <Button size="small" type={ hero === h.id ? 'secondary' : 'primary' } aria-pressed={ hero === h.id } onClick={ () => setHomeHero(h.id) }>{ hero === h.id ? 'Showing' : 'Show on the front page' }</Button>
-              { hero === h.id && <a href="#/">Open the front page</a> }
-            </span>
-          </div>
-        )) }
-      </div>
 
       <h2 className="gd-h2">The header button (desktop)</h2>
       <p className="gd-p">

@@ -314,7 +314,7 @@ app.append(Tooltip({
   },
   {
     name: 'Menu',
-    about: 'Links make navigation (shown here: sections that open and close, the current page marked); onSelect items make a menu of actions; kind: "tree" makes a Tree. The arrow keys move between items.',
+    about: 'Links make navigation (shown here: sections that open and close, the current page marked); onSelect items make a menu of actions; kind: "tree" makes rows to pick from, like layers. The arrow keys move between items.',
     code: `import { Menu, Text } from '@nurvus/ui/respawn';
 
 const status = Text({ variant: 'caption', tone: 'muted', children: 'Click a link or a chevron, or use the arrow keys' });
@@ -449,31 +449,11 @@ app.append(Layout({
   ],
 }));`,
   },
-  {
-    name: 'Tree',
-    about: 'Rows to pick from, nested like a layers panel. A click (or Enter) marks the row active and calls onClick with its path; the arrow keys move between rows.',
-    code: `import { Text, Tree } from '@nurvus/ui/respawn';
-
-const status = Text({ variant: 'caption', tone: 'muted', children: 'Click a row' });
-
-const tree = Tree({
-  label: 'Layers',
-  activePath: [0, 0],
-  items: [
-    { label: 'Header', items: [{ label: 'Logo' }, { label: 'Navigation' }] },
-    { label: 'Content', items: [{ label: 'Hero', items: [{ label: 'Title' }] }] },
-    { label: 'Footer' },
-  ],
-  onClick: (event, path) => { status.textContent = \`Clicked row [\${path.join(', ')}]\`; },
-});
-
-app.append(tree, status);`,
-  },
 ];
 
 export const RETURNS = {
   Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
-  Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>', Tree: '<div>',
+  Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
   NavToggle: 'update({ open }) changes it in place (the bars animate); other changes rebuild it.',
@@ -483,9 +463,8 @@ export const NOTES = {
   FullPageModal: 'Mount it on document.body. update({ visible }) animates it in or out and keeps the same element.',
   HistoryList: 'A click calls onJump(step). Move the current step with update({ index }).',
   Icon: 'update({ name }) draws another icon in its place.',
-  Menu: 'A toggle opens or closes its section in place, then calls onToggle(id, open). update({ current }) marks another page.',
+  Menu: 'A toggle opens or closes its section in place, then calls onToggle(id, open). update({ current }) marks another page. kind: "tree": a click (or Enter) marks the row active (same element), then calls onClick(event, path).',
   Select: 'Opening, moving and picking change it in place; picking calls onChange(value, option). update({ value }) sets it from code.',
-  Tree: 'A click (or Enter) marks the row active (same element), then calls onClick(event, path).',
 };
 
 const IMPORT_RE = /^import\s[\s\S]*?from\s+['"][^'"]+['"];?[ \t]*$/gm;
@@ -599,8 +578,7 @@ export default function RespawnGuide() {
         </p>
         <Example owner="Guide" code={ UPDATE } mode="static" />
         <ul className="gd-list">
-          <li><strong>Tree</strong> changes in place: a click (or Enter) marks that row active, then calls <code>onClick(event, path)</code>.</li>
-          <li><strong>Menu</strong> changes in place: a chevron (or ← →) opens or closes its section, then calls <code>onToggle(id, open)</code>.</li>
+          <li><strong>Menu</strong> changes in place: a chevron (or ← →) opens or closes its section, then calls <code>onToggle(id, open)</code>; with <code>kind: 'tree'</code>, a click (or Enter) marks that row active, then calls <code>onClick(event, path)</code>.</li>
           <li><strong>Select</strong> changes in place: opening, moving and picking; a pick calls <code>onChange(value, option)</code>.</li>
           <li><strong>FullPageModal</strong> changes in place: <code>update({'{ visible: true }'})</code> animates it in, <code>false</code> animates it out and hides it.</li>
           <li><strong>HistoryList</strong> shows what you give it, like the React one. A click calls <code>onJump(step)</code>; you move the current step with <code>update({'{ index: step }'})</code>.</li>
@@ -623,7 +601,7 @@ export default function RespawnGuide() {
       <ul className="gd-list">
         <li><strong>FullPageModal</strong> returns its element for you to mount. React puts it into <code>&lt;body&gt;</code> itself.</li>
         <li><strong>HistoryList</strong> with no steps returns an empty, hidden list, so there is an element to update. React renders nothing.</li>
-        <li><strong>Tree</strong> marks a clicked row active by itself, and <strong>Select</strong> keeps the value it was given or picked. In React, the app sets <code>activePath</code> and <code>value</code>.</li>
+        <li><strong>Menu</strong> with <code>kind: 'tree'</code> marks a clicked row active by itself, and <strong>Select</strong> keeps the value it was given or picked. In React, the app sets <code>activePath</code> and <code>value</code>.</li>
       </ul>
 
       <h2 className="gd-h2">The API</h2>

@@ -1,64 +1,9 @@
 import React from 'react';
-import { Button, Layout, Panel, Table, Tag, Text, Title, themes, setTheme, themeRoles } from '@nurvus/ui';
-import { components } from 'virtual:nurvus-docs';
+import { Button, Layout, Panel, Tag, Text, Title, themes, setTheme, themeRoles } from '@nurvus/ui';
 import Example from '../examples/Example';
-import Logo, { Wordmark } from '../components/Logo';
-import MotionToggle from '../components/MotionToggle';
-import { useBrandFx, Burst } from '../components/brandFx';
 import { href } from '../router';
-import { useHomeHero } from '../components/homeHero';
+import HomeHero from './HomeHero';
 import './Home.scss';
-
-// The front-page tops under review: local dev server only (demo.js).
-// import.meta.env.DEV here, not DEMO: only an inline constant lets the build drop the file.
-const HomeHero = import.meta.env.DEV ? React.lazy(() => import('./HomeHero')) : null;
-
-const INSTALL = 'npm install @nurvus/ui';
-
-// The live sample in the hero: a small product screen built only from
-// @nurvus/ui components, in whichever theme the site is in.
-const DEPLOYS = [
-  { service: 'Checkout API', region: 'us-east-1', status: 'success', label: 'Live' },
-  { service: 'Search', region: 'eu-west-2', status: 'warning', label: 'Degraded' },
-  { service: 'Billing jobs', region: 'us-west-2', status: 'info', label: 'Deploying' },
-];
-
-function HeroSample() {
-  const columns = [
-    { dataKey: 'service', title: 'Service' },
-    { dataKey: 'region', title: 'Region', render: (value) => <code>{ value }</code> },
-    { dataKey: 'label', title: 'Status', render: (value, key, row) => <Tag tone={ row.status }>{ value }</Tag> },
-  ];
-  return (
-    <Panel title="Deployments" caption="Every color here is a theme token. Switch the theme at the top right.">
-      <Table columns={ columns } data={ DEPLOYS } />
-      <Layout display="flex" alignItems="center" itemSpacing={ 8 } className="hm-sample-actions">
-        <Button type="primary" size="small">Deploy</Button>
-        <Button type="secondary" size="small">View logs</Button>
-      </Layout>
-    </Panel>
-  );
-}
-
-function InstallLine() {
-  const [copied, setCopied] = React.useState(false);
-  const timer = React.useRef(null);
-  React.useEffect(() => () => clearTimeout(timer.current), []);
-  const copy = () => {
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(INSTALL).then(() => {
-      setCopied(true);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(false), 1500);
-    }).catch(() => {});
-  };
-  return (
-    <div className="hm-install">
-      <code><span aria-hidden="true">$ </span>{ INSTALL }</code>
-      <button type="button" className="hm-install-copy" onClick={ copy }>{ copied ? 'Copied' : 'Copy' }</button>
-    </div>
-  );
-}
 
 /** One theme, drawn in itself: the same components in its own colors. */
 function ThemeTile({ theme }) {
@@ -145,70 +90,12 @@ createRoot(document.getElementById('root')).render(<App />);
 
 /** The front page: what NURVUS UI is, how theming works, and where to start. */
 export default function Home() {
-  const heroFx = useBrandFx();
-  // Round 11: the top of the page as chosen on Review (the logo hero by default).
-  const layout = useHomeHero();
   const light = themes.filter((t) => t.mode === 'light').length;
   const dark = themes.length - light;
   return (
-    <div className="dx-page hm" data-hero={ layout }>
-      { layout !== 'current' ? <React.Suspense fallback={ null }><HomeHero layout={ layout } /></React.Suspense> : (
-      <>
-      <section className="hm-hero">
-        <div className="hm-hero-copy">
-          <Layout display="flex" alignItems="center" itemSpacing={ 8 } className="hm-badges">
-            <Tag tone="accent">React</Tag>
-            <Tag tone="accent">Respawn</Tag>
-            <Tag tone="accent">TypeScript</Tag>
-            <Tag>v0.1 alpha</Tag>
-            <Tag>MIT</Tag>
-            <MotionToggle className="hm-motion" />
-          </Layout>
-          { /* Hover: the rings spin up; click: a flare (brandFx.jsx). Decoration only. */ }
-          <h1 className="hm-title nv-brand-fx" { ...heroFx }>
-            <span className="nv-brand-mark-wrap"><Logo id="hm-logo" motion="current" className="hm-title-mark" /><Burst /></span>
-            <Wordmark className="hm-wordmark" />
-          </h1>
-          <p className="hm-pulse-line"><span className="hm-pulse" aria-hidden="true" />Every pixel has a pulse.</p>
-          <p className="hm-about">
-            The NURVUS System (/ˈnərvəs ˌsistəm/) is the network of highly complex interconnected CaaS
-            (Component as a service) for your application design.
-          </p>
-          <p className="hm-lede">
-            Build the interface once, ship it in every theme. NURVUS UI is a component library for React and
-            Respawn where every color is a theme token. { `${themes.length} themes` } ship in the box, each checked
-            for contrast before it builds, and one call switches your whole product between them.
-          </p>
-          <div className="hm-actions">
-            <a className="hm-cta hm-cta-primary" href={ href('Components') }>Browse components</a>
-            <a className="hm-cta" href={ href('Themes') }>See the themes</a>
-          </div>
-          <InstallLine />
-        </div>
-        <div className="hm-hero-sample">
-          <HeroSample />
-        </div>
-      </section>
-
-      <div className="hm-works">
-        <span className="hm-works-label">Works with</span>
-        <Tag tone="success">React 16.8 to 19</Tag>
-        <Tag tone="success">Respawn</Tag>
-        <Tag tone="success">Plain HTML</Tag>
-        <Tag tone="success">TypeScript</Tag>
-        <Tag tone="info">Vue, Svelte, Angular: themes and CSS</Tag>
-        <Tag tone="info">React Native: colors</Tag>
-        <a href={ href('Guides', 'Supported libraries') }>Supported libraries</a>
-      </div>
-
-      <dl className="hm-stats">
-        <div><dt>Components</dt><dd>{ components.length }</dd></div>
-        <div><dt>Themes</dt><dd>{ themes.length }<span> ({ light } light, { dark } dark)</span></dd></div>
-        <div><dt>Roles per theme</dt><dd>{ ROLE_COUNT }</dd></div>
-        <div><dt>Contrast</dt><dd>WCAG<span> checked at build</span></dd></div>
-      </dl>
-      </>
-      ) }
+    <div className="dx-page hm">
+      { /* Round 11: the Crown top (the mark, huge, then the words and Hello world). */ }
+      <HomeHero />
 
       <section className="hm-section">
         <h2 className="hm-h2">Same components. Every theme.</h2>

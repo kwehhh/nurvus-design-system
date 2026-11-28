@@ -1,5 +1,5 @@
 import React from 'react';
-import ThemeSwitcher from './ThemeSwitcher';
+import ThemeToggle from './ThemeSwitcher';
 import { NavToggle, Tooltip, modKey } from '@nurvus/ui';
 import { useNavButton } from './navButton';
 import Logo, { Wordmark } from './Logo';
@@ -91,7 +91,7 @@ export default function Header({ onMenu, navShown, phone, flow = false }) {
             v{ version }
           </a>
         ) }
-        <ThemeSwitcher />
+        <ThemeToggle />
         <a className="nv-icon-link" href={ REPO_URL } target="_blank" rel="noopener noreferrer" aria-label="NURVUS UI on GitHub (opens in a new tab)" title="View the source on GitHub">
           <GitHubMark />
         </a>

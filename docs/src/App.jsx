@@ -20,7 +20,6 @@ import AccessibilityReport from './pages/AccessibilityReport';
 import RespawnGuide from './pages/RespawnGuide';
 import ReactGuide from './pages/ReactGuide';
 import { DEMO } from './demo';
-import { useHomeHero } from './components/homeHero';
 // Review is for the local dev server only (demo.js): a production build leaves it out.
 // import.meta.env.DEV here, not DEMO: only an inline constant lets the build drop the file.
 const Review = import.meta.env.DEV ? React.lazy(() => import('./pages/Review')) : null;
@@ -133,9 +132,8 @@ export default function App() {
     side.inert = !navShown; // out of the tab order and away from screen readers while hidden
   }, [navShown]);
   const { page, isolated, title, current, framework: pageFramework } = resolve(route);
-  // The front page with a top under review (local dev server only): the header goes see-through.
-  const homeHero = useHomeHero();
-  const flow = current === href() && homeHero !== 'current';
+  // The front page (Crown, round 11): the header goes see-through over it.
+  const flow = current === href();
   // A component page in one framework makes it the reader's choice; the sidebar follows.
   const chosen = useFramework();
   const framework = pageFramework || chosen;

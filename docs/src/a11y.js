@@ -124,15 +124,15 @@ export const COMPONENT_A11Y = {
   },
   Menu: {
     meets: {
-      '1.3.1': 'What it is, from its items: links make a <nav> landmark of lists (each chevron tied to its list), actions a menu with groups named by their headings, a tree a WAI-ARIA tree.',
+      '1.3.1': 'What it is, from its items: links make a <nav> landmark of lists (each chevron tied to its list, nested groups as nested lists), actions a menu with groups named by their headings, kind="tree" a WAI-ARIA tree whose rows say their level and their place among their siblings.',
       '1.4.1': 'The current page is marked by a bar and bolder text, not by color alone.',
       '1.4.3': TEXT_CONTRAST,
-      '2.1.1': '↑ ↓ Home End move between items in every kind. Links: Tab goes link by link, → and ← open and close sections; a chevron opens and closes with Enter or Space. Actions: one Tab stop, type a letter to jump, Enter or Space runs it.',
+      '2.1.1': '↑ ↓ Home End move between items in every kind. Links: Tab goes link by link, → and ← open and close sections; a chevron opens and closes with Enter or Space. Actions: one Tab stop, type a letter to jump, Enter or Space runs it. Tree: one Tab stop, → and ← go to child and parent rows, Enter or Space picks.',
       '2.3.3': 'Sections open and close without animation when the system asks for less motion.',
       '2.4.7': 'A 2px accent ring on keyboard focus.',
       '2.4.8': 'The current page is marked, with aria-current="page": readers always know where they are.',
-      '2.5.8': 'Every link and chevron is at least 24 by 24 pixels.',
-      '4.1.2': 'Each item is what it does: a link, a button, a menu item or a tree item. Chevrons say "Show" or "Hide" and their section, and report expanded or collapsed; a disabled action says "dimmed".',
+      '2.5.8': 'Every link and chevron is at least 24 by 24 pixels; every tree row at least 24 pixels tall.',
+      '4.1.2': 'Each item is what it does: a link, a button, a menu item or a tree item (the picked one aria-selected). Chevrons say "Show" or "Hide" and their section, and report expanded or collapsed; a disabled action says "dimmed".',
     },
   },
   NavToggle: {
@@ -207,16 +207,6 @@ export const COMPONENT_A11Y = {
       '1.4.3': 'Inverted colors (the theme\'s text on its background color): 4.5:1 or more in every theme.',
       '2.1.1': 'It shows on keyboard focus too, not only on hover.',
       '4.1.2': 'role="tooltip", and the control is described by it (aria-describedby): screen readers say it after the control\'s name.',
-    },
-  },
-  Tree: {
-    meets: {
-      '1.3.1': 'A WAI-ARIA tree: each row says its level and its place among its siblings.',
-      '1.4.3': TEXT_CONTRAST,
-      '2.1.1': 'One Tab stop; ↑ ↓ Home End move, → and ← go to child and parent rows, Enter or Space picks.',
-      '2.4.7': 'A 2px accent ring on keyboard focus.',
-      '2.5.8': 'Every row is at least 24 pixels tall.',
-      '4.1.2': 'Rows are tree items with aria-selected on the active one.',
     },
   },
 };

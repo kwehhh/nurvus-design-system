@@ -8,15 +8,13 @@ import { FRAMEWORKS, useFramework, setFramework } from '../framework';
 import { href } from '../router';
 import './HomeHero.scss';
 
-// The top of the front page, round 11 take 2 (for review, local dev server
-// only): a huge animated mark first, then the name, "Every pixel has a
-// pulse.", the pitch, one command to install and two buttons; Hello world and
-// its result on the right. The search stays in the header, and the header is
-// see-through over this page until it scrolls (Header.jsx). Four layouts:
-//  - stack: the mark on top of the words, left; Hello world right;
-//  - crown: the mark centered above everything, on a soft glow;
-//  - lockup: the mark and the letters side by side, huge, as on the Brand page;
-//  - backdrop: a giant mark turning slowly behind Hello world.
+// The top of the front page: "Crown" (round 11, the user's pick from four
+// layouts; the others, Stack, Lockup and Backdrop, are in git history at
+// fa52acb). The mark, huge and animated, centered on a soft glow with the
+// name under it; then "Every pixel has a pulse.", the pitch, one command to
+// install and two buttons on the left, Hello world and its result on the
+// right. The search stays in the header, which is see-through over this page
+// until it scrolls (Header.jsx).
 
 const MANAGERS = [
   { id: 'npm', command: 'npm install @nurvus/ui' },
@@ -105,61 +103,34 @@ function BigMark({ size, fx, motion = 'assemble' }) {
   );
 }
 
-export default function HomeHero({ layout = 'stack' }) {
+export default function HomeHero() {
   const framework = useFramework();
   const fx = useBrandFx();
-  const words = (
-    <>
-      <p className="hm-pulse-line hh-pulse-line"><span className="hm-pulse" aria-hidden="true" />Every pixel has a pulse.</p>
-      <p className="hh-lede">
-        Build the interface once, ship it in every theme. Accessible components for
-        { framework === 'respawn' ? ' Respawn (plain DOM)' : ' React and Respawn' } where every color is a theme
-        token: { themes.length } themes in the box, each checked for contrast.
-      </p>
-      <Install />
-      <div className="hh-actions">
-        <a className="hh-btn hh-btn-primary" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</a>
-        <a className="hh-btn" href={ href('Components') }>Browse components</a>
-      </div>
-      <div className="hh-works">
-        { ['React 16.8–19', 'Respawn', 'TypeScript', 'Accessibility tested'].map((w) => <span key={ w }><Icon name="check" />{ w }</span>) }
-        <MotionToggle className="hh-motion" />
-      </div>
-    </>
-  );
-  const name = <h1 className="hh-name"><Wordmark /></h1>;
-
-  if (layout === 'crown') {
-    return (
-      <section className="hh" data-layout="crown" aria-label="NURVUS UI">
-        <div className="hh-glow" aria-hidden="true" />
-        <div className="hh-crown"><BigMark size="crown" fx={ fx } />{ name }</div>
-        <div className="hh-row"><div className="hh-words">{ words }</div><Hello /></div>
-      </section>
-    );
-  }
-  if (layout === 'lockup') {
-    return (
-      <section className="hh" data-layout="lockup" aria-label="NURVUS UI">
-        <div className="hh-lockup"><BigMark size="lockup" fx={ fx } />{ name }</div>
-        <div className="hh-row"><div className="hh-words">{ words }</div><Hello /></div>
-      </section>
-    );
-  }
-  if (layout === 'backdrop') {
-    return (
-      <section className="hh" data-layout="backdrop" aria-label="NURVUS UI">
-        <div className="hh-row">
-          <div className="hh-words">{ name }{ words }</div>
-          <div className="hh-stage"><BigMark size="backdrop" fx={ fx } motion="current" /><Hello /></div>
-        </div>
-      </section>
-    );
-  }
   return (
-    <section className="hh" data-layout="stack" aria-label="NURVUS UI">
+    <section className="hh" data-layout="crown" aria-label="NURVUS UI">
+      <div className="hh-glow" aria-hidden="true" />
+      <div className="hh-crown">
+        <BigMark size="crown" fx={ fx } />
+        <h1 className="hh-name"><Wordmark /></h1>
+      </div>
       <div className="hh-row">
-        <div className="hh-words"><BigMark size="stack" fx={ fx } />{ name }{ words }</div>
+        <div className="hh-words">
+          <p className="hm-pulse-line hh-pulse-line"><span className="hm-pulse" aria-hidden="true" />Every pixel has a pulse.</p>
+          <p className="hh-lede">
+            Build the interface once, ship it in every theme. Accessible components for
+            { framework === 'respawn' ? ' Respawn (plain DOM)' : ' React and Respawn' } where every color is a theme
+            token: { themes.length } themes in the box, each checked for contrast.
+          </p>
+          <Install />
+          <div className="hh-actions">
+            <a className="hh-btn hh-btn-primary" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</a>
+            <a className="hh-btn" href={ href('Components') }>Browse components</a>
+          </div>
+          <div className="hh-works">
+            { ['React 16.8–19', 'Respawn', 'TypeScript', 'Accessibility tested'].map((w) => <span key={ w }><Icon name="check" />{ w }</span>) }
+            <MotionToggle className="hh-motion" />
+          </div>
+        </div>
         <Hello />
       </div>
     </section>

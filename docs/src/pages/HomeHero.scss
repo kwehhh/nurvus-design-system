@@ -1,10 +1,11 @@
-// The front page's top, round 11 take 2 (local dev server only, for review).
+// The front page's top: Crown (HomeHero.jsx, round 11).
 // Theme roles only, so it follows the Theme menu. Few lines: the command, the
 // Hello world card; everything else is the mark, type and space.
 
 .hh {
   position: relative;
   padding: 24px 0 40px;
+  overflow-x: clip; // the glow is wider than a phone; it still rises under the header
 }
 
 // The words on the left, Hello world on the right.
@@ -28,7 +29,6 @@
   .hh-mark-svg { display: block; width: 100%; height: 100%; }
 }
 
-.hh-mark[data-size="stack"] { width: clamp(9rem, 14vw, 13rem); height: clamp(9rem, 14vw, 13rem); margin-bottom: 20px; }
 
 // The name in the logo's letters (Wordmark), as the page's h1.
 .hh-name {
@@ -211,7 +211,7 @@
 .hh-hello-label { color: var(--nv-text-muted); font-size: 0.8125rem; font-weight: 600; }
 .hh-hello-file { margin-left: auto; color: var(--nv-text-muted); font: 0.75rem var(--nv-font-mono); }
 
-// E · Crown: the mark centered above everything, on a soft glow in the
+// The mark centered above everything, on a soft glow in the
 // theme's accent and info that reaches up under the see-through header.
 .hh-glow {
   position: absolute;
@@ -239,48 +239,9 @@
 .hh-mark[data-size="crown"] { width: clamp(10rem, 18vw, 16rem); height: clamp(10rem, 18vw, 16rem); }
 .hh[data-layout="crown"] .hh-name { font-size: clamp(2.25rem, 1rem + 3vw, 3.75rem); }
 
-// F · Lockup: the mark and the letters side by side, as on the Brand page.
-.hh-lockup {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 2vw, 2rem);
-  margin-bottom: 36px;
-}
-
-.hh-mark[data-size="lockup"] { width: clamp(6rem, 11vw, 10rem); height: clamp(6rem, 11vw, 10rem); }
-.hh[data-layout="lockup"] .hh-name { font-size: clamp(2.25rem, 0.8rem + 4.6vw, 5.5rem); }
-.hh[data-layout="lockup"] .hh-pulse-line.hm-pulse-line { margin-top: 0; }
-
-// G · Backdrop: a giant mark turning slowly behind Hello world.
-// The words always paint above it (contrast).
-.hh[data-layout="backdrop"] .hh-words { position: relative; z-index: 1; }
-.hh[data-layout="backdrop"] { padding-top: 56px; }
-.hh[data-layout="backdrop"] .hh-name { font-size: clamp(2.5rem, 1rem + 3.4vw, 4.25rem); }
-
-.hh-stage {
-  position: relative;
-  display: grid;
-  align-items: center;
-  min-height: 32rem;
-
-  .hh-hello { z-index: 1; }
-}
-
-.hh-mark[data-size="backdrop"] {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 40rem;
-  height: 40rem;
-  opacity: 0.32;
-  transform: translate(-50%, -50%);
-}
-
 // Narrower: Hello world goes under the words.
 @media (max-width: 1100px) {
   .hh-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .hh-stage { position: static; min-height: 0; } // the giant mark goes up behind the name
-  .hh-mark[data-size="backdrop"] { top: 0; width: 28rem; height: 28rem; opacity: 0.16; transform: translate(-50%, -18%); }
 }
 
 @media (max-width: 760px) {
@@ -290,8 +251,4 @@
   .hh-motion { margin-left: 0; }
   .hh-lede { font-size: 1rem; line-height: 1.5; }
   .hh-hello .dx-example { font-size: 12px; }
-  .hh-lockup { flex-direction: column; gap: 18px; margin-bottom: 24px; }
-  .hh[data-layout="lockup"] .hh-name { font-size: 2.25rem; }
-  .hh[data-layout="backdrop"] { padding-top: 16px; }
-  .hh-mark[data-size="backdrop"] { width: 22rem; height: 22rem; }
 }

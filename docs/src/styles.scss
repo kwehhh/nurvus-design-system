@@ -17,9 +17,8 @@ code, pre, kbd, samp { font-variant-ligatures: none; }
 code { font-family: var(--nv-font-mono); font-size: 0.9em; }
 
 // Header
-// The header's height (round 11: 64px, so the logo can be bigger; 56px on a phone).
-:root { --dx-header-h: 64px; }
-@media (max-width: 760px) { :root { --dx-header-h: 56px; } }
+// The header's height. Round 11 tried 64px with a bigger logo; the user kept the original 56px.
+:root { --dx-header-h: 56px; }
 
 // Three columns so the search sits at the true center: start | search | tools.
 // The side columns never shrink below their content (the search gives way
@@ -38,24 +37,18 @@ code { font-family: var(--nv-font-mono); font-size: 0.9em; }
   border-bottom: 1px solid var(--nv-border);
 }
 
-// Round 11: bigger, closer to the Brand page's lockup (the letters about half
-// the mark's height, as there): the mark 40px, the letters 20px tall.
+// Mark 28px, letters 14px (round 11 tried 40 / 20px; the user kept these).
 .dx-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   color: var(--nv-text);
-  font-size: 25px;
+  font-size: 18px;
   font-weight: 600;
   text-decoration: none;
 }
 
-.dx-brand-mark { width: 40px; height: 40px; flex: none; }
-
-@media (max-width: 760px) {
-  .dx-brand { gap: 8px; font-size: 20px; }
-  .dx-brand-mark { width: 32px; height: 32px; }
-}
+.dx-brand-mark { width: 28px; height: 28px; flex: none; }
 
 // Light themes: the header's letters in the brand's dark navy, solid (as in
 // nurvus-logo-dark.svg): calmer, more at home in a business app. The mark keeps its colors.
@@ -232,9 +225,8 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
 
-// Round 11: the front page's tops under review (local dev server only) make it
-// a landing page: no "On this page" column.
-.dx-main-grid:has(.hm[data-hero]:not([data-hero="current"])) {
+// Round 11: the front page (Crown) is a landing page: no "On this page" column.
+.dx-main-grid:has(.hh) {
   grid-template-columns: minmax(0, 1fr);
 
   .dx-page-anchor { display: none; }
@@ -314,14 +306,37 @@ body:has(.dx-header[data-flow="true"]) .dx-sidebar { background: transparent; }
 
 .dx-scrim { display: none; }
 
-// A new theme: the filled half turns half a circle into place.
-@keyframes dx-theme-turn {
-  from { transform: rotate(-180deg); }
+// The header's Day / Night switch (ThemeSwitcher.jsx, round 11): Apollo White
+// and the sun by day, Tokyo Neon and the moon by night; the two turn and swap.
+.dx-theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--nv-text);
+  cursor: pointer;
+
+  &:hover { background: color-mix(in srgb, var(--nv-text) 8%, transparent); color: var(--nv-accent); }
+  &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+
+  .nurvus.icon {
+    grid-area: 1 / 1;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
+  }
+
+  .dx-theme-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+  &[aria-checked="true"] .dx-theme-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+  &[aria-checked="true"] .dx-theme-moon { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nv-theme-select .dx-theme-mark { animation: none; transition: none; }
-  .nv-theme-select .select-trigger:hover .dx-theme-mark { transform: none; }
+  .dx-theme-toggle .nurvus.icon { transition: none; }
 }
 
 // Text for screen readers only (e.g. the theme's name in the icon button).
@@ -370,36 +385,25 @@ body:has(.dx-header[data-flow="true"]) .dx-sidebar { background: transparent; }
   .dx-sidebar { transition: none; }
 }
 
-// The header's theme picker (ThemeSwitcher.jsx): @nurvus/ui's Select drawn as
-// one icon button (round 9, like shadcn/ui's), the list with a swatch beside
-// each theme. Only the icon button, the swatch and the sizes are the docs' own.
-// (Doubled up so it outranks the package's .nurvus.select rules.)
+// The Themes page's theme menu (ThemePicker in ThemeSwitcher.jsx, round 11; it
+// was the header's until the Day / Night switch): @nurvus/ui's Select, a swatch
+// beside each theme. (Doubled up so it outranks the package's .nurvus.select rules.)
+.dx-theme-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 24px;
+}
+
+.dx-theme-pick-label { font-weight: 600; }
+
 .nurvus.select.nv-theme-select {
-  .select-trigger {
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    min-height: 32px;
-    padding: 0;
-    border: 0;
-    border-radius: 10px;
-    background: transparent;
-    color: var(--nv-text);
+  min-width: 15rem;
 
-    &:hover { background: color-mix(in srgb, var(--nv-text) 8%, transparent); color: var(--nv-accent); }
-  }
+  .select-value { display: inline-flex; align-items: center; gap: 10px; }
 
-  .select-value { display: inline-flex; flex: none; }
-  .select-chevron { display: none; }
-
-  .dx-theme-mark {
-    animation: dx-theme-turn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .select-trigger:hover .dx-theme-mark { transform: rotate(-20deg); }
-
-  // Tall enough for all seven themes; on a short window, as tall as fits under the header.
+  // Tall enough for all seven themes; on a short window, as tall as fits.
   .select-list { --nurvus-select-list-height: min(560px, calc(100dvh - 72px)); min-width: 270px; background: var(--nv-bg); }
   .select-option { gap: 12px; padding-top: 7px; padding-bottom: 7px; }
 }
