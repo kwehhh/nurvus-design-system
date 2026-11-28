@@ -4,12 +4,11 @@ import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
 
-const ZERO = `import React from 'react';
-import ReactDOM from 'react-dom';
+const ZERO = `import { createRoot } from 'react-dom/client';
 import { Button } from '@nurvus/ui';
 
 // No theme code: the page is Apollo White.
-ReactDOM.render(<Button>Hello, world!</Button>, document.getElementById('root'));`;
+createRoot(document.getElementById('root')).render(<Button>Hello, world!</Button>);`;
 
 const LOAD = `import '@nurvus/ui/themes/tokyo-neon.css';   // one theme, about 1 KB
 import '@nurvus/ui/themes/all.css';          // or every theme, for a full theme menu`;

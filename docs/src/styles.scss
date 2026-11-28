@@ -17,6 +17,10 @@ code, pre, kbd, samp { font-variant-ligatures: none; }
 code { font-family: var(--nv-font-mono); font-size: 0.9em; }
 
 // Header
+// The header's height (round 11: 64px, so the logo can be bigger; 56px on a phone).
+:root { --dx-header-h: 64px; }
+@media (max-width: 760px) { :root { --dx-header-h: 56px; } }
+
 // Three columns so the search sits at the true center: start | search | tools.
 // The side columns never shrink below their content (the search gives way
 // first), so the theme menu can't be pushed off the right edge.
@@ -28,23 +32,34 @@ code { font-family: var(--nv-font-mono); font-size: 0.9em; }
   grid-template-columns: minmax(max-content, 1fr) minmax(0, 480px) minmax(max-content, 1fr);
   align-items: center;
   gap: 12px;
-  height: 56px;
+  height: var(--dx-header-h);
   padding: 0 20px;
   background: var(--nv-bg-alt);
   border-bottom: 1px solid var(--nv-border);
 }
 
+// Round 11: bigger, closer to the Brand page's lockup (the letters about half
+// the mark's height, as there): the mark 40px, the letters 20px tall.
 .dx-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   color: var(--nv-text);
-  font-size: 18px;
+  font-size: 25px;
   font-weight: 600;
   text-decoration: none;
 }
 
-.dx-brand-mark { width: 28px; height: 28px; flex: none; }
+.dx-brand-mark { width: 40px; height: 40px; flex: none; }
+
+@media (max-width: 760px) {
+  .dx-brand { gap: 8px; font-size: 20px; }
+  .dx-brand-mark { width: 32px; height: 32px; }
+}
+
+// Light themes: the header's letters in the brand's dark navy, solid (as in
+// nurvus-logo-dark.svg): calmer, more at home in a business app. The mark keeps its colors.
+html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; animation: none; }
 .dx-brand .nv-wordmark { height: 0.8em; }
 
 .dx-header-start {
@@ -165,8 +180,8 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 
 .dx-sidebar {
   position: sticky;
-  top: 56px;
-  height: calc(100vh - 56px);
+  top: var(--dx-header-h);
+  height: calc(100vh - var(--dx-header-h));
   overflow-x: hidden;
   overflow-y: auto;
   background: var(--nv-bg-alt);
@@ -211,15 +226,25 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   .dx-page-anchor {
     display: block;
     position: sticky;
-    top: 84px;
-    max-height: calc(100vh - 104px);
+    top: calc(var(--dx-header-h) + 28px);
+    max-height: calc(100vh - var(--dx-header-h) - 48px);
     overflow: auto;
   }
 }
 
+// Round 11: the front page's new tops (Review) make it a landing page: no "On
+// this page" column, and the hero's search stands in for the header's (⌘K goes to it).
+.dx-main-grid:has(.hm[data-hero]:not([data-hero="current"])) {
+  grid-template-columns: minmax(0, 1fr);
+
+  .dx-page-anchor { display: none; }
+}
+
+body:has(.hm[data-hero]:not([data-hero="current"])) .dx-search-header { visibility: hidden; }
+
 // Section headings stop below the sticky header when the anchor scrolls to them.
 .dx-main h2[id],
-.dx-main h3[id] { scroll-margin-top: 76px; }
+.dx-main h3[id] { scroll-margin-top: calc(var(--dx-header-h) + 20px); }
 
 // React | Respawn: a small segmented switch above a component's title.
 .dx-switch {
@@ -308,7 +333,7 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   .dx-layout { grid-template-columns: minmax(0, 1fr); }
   .dx-sidebar {
     position: fixed;
-    top: 56px;
+    top: var(--dx-header-h);
     bottom: 0;
     left: 0;
     z-index: 30;
@@ -320,7 +345,7 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   .dx-sidebar-inner { width: auto; border-right: 0; }
   .dx-sidebar[data-open="true"] { transform: none; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
   // The backdrop fades in and out with the drawer.
-  .dx-scrim { display: block; position: fixed; inset: 56px 0 0; z-index: 25; background: rgba(0, 0, 0, 0.3); opacity: 0; pointer-events: none; transition: opacity $dx-drawer; }
+  .dx-scrim { display: block; position: fixed; inset: var(--dx-header-h) 0 0; z-index: 25; background: rgba(0, 0, 0, 0.3); opacity: 0; pointer-events: none; transition: opacity $dx-drawer; }
   .dx-scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
   .dx-main { padding: 20px 16px 56px; }
 }

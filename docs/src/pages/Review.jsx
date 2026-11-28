@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button, Kbd, NavToggle, Tag, modKey } from '@nurvus/ui';
 import { useNavButton, setNavButton } from '../components/navButton';
+import { HOME_HEROES, useHomeHero, setHomeHero } from '../components/homeHero';
 import LogoVariant from '../components/LogoVariant';
 import { Wordmark } from '../components/Logo';
 import './Guides.scss';
@@ -44,10 +45,30 @@ function ButtonChoice({ choice, inUse }) {
 /** Things to choose between, drawn live: the menu button's shapes and the logo at small sizes. */
 export default function Review() {
   const inUse = useNavButton();
+  const hero = useHomeHero();
   return (
     <div className="dx-page gd rv">
       <h1 className="dx-page-title">Review</h1>
-      <p className="dx-lede">Choices for round 8, live. Click the buttons; switch the theme at the top right to see the header column change.</p>
+      <p className="dx-lede">Choices to make, live. Click the buttons; switch the theme at the top right to see each in every theme.</p>
+
+      <h2 className="gd-h2">The front page (round 11)</h2>
+      <p className="gd-p">
+        Three tops for the front page after Animate UI's: a big tagline, one command to install, two buttons, and the
+        search to find a component. <strong>Show on the front page</strong> switches the real one (remembered in this
+        browser); the rest of the page stays as it is.
+      </p>
+      <div className="rv-heroes">
+        { HOME_HEROES.map((h) => (
+          <div key={ h.id } className="rv-hero">
+            <strong>{ h.name }</strong>
+            <span>{ h.what }</span>
+            <span className="rv-hero-actions">
+              <Button size="small" type={ hero === h.id ? 'secondary' : 'primary' } aria-pressed={ hero === h.id } onClick={ () => setHomeHero(h.id) }>{ hero === h.id ? 'Showing' : 'Show on the front page' }</Button>
+              { hero === h.id && <a href="#/">Open the front page</a> }
+            </span>
+          </div>
+        )) }
+      </div>
 
       <h2 className="gd-h2">The header button (desktop)</h2>
       <p className="gd-p">

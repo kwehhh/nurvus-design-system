@@ -41,8 +41,9 @@ function Highlight({ text, query }) {
 
 /**
  * Search every page (a WAI-ARIA combobox): type to filter, ↑ / ↓ to move,
- * Enter to open, Esc to close. ⌘K / Ctrl+K or "/" focuses it from anywhere
- * (only the header one listens: `shortcut`).
+ * Enter to open, Esc to close. ⌘K / Ctrl+K focuses it from anywhere (only the
+ * header one listens: `shortcut`). No single-key shortcut such as "/": WCAG
+ * 2.1.4 needs one to be possible to turn off, and a key with ⌘ / Ctrl is exempt.
  */
 export default function Search({ id = 'dx-search', shortcut = false, onNavigate, className = '' }) {
   const [query, setQuery] = React.useState('');
@@ -56,11 +57,13 @@ export default function Search({ id = 'dx-search', shortcut = false, onNavigate,
   React.useEffect(() => {
     if (!shortcut) return undefined;
     const onKey = (e) => {
-      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-      if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) {
+      // Only a search that is showing answers (the front page hides the header's behind its own).
+      const field = input.current;
+      if (!field || !field.offsetParent || getComputedStyle(field).visibility !== 'visible') return;
+      if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey) {
         e.preventDefault();
-        input.current.focus();
-        input.current.select();
+        field.focus();
+        field.select();
       }
     };
     document.addEventListener('keydown', onKey);

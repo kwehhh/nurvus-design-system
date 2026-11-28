@@ -6,6 +6,8 @@ import Logo, { Wordmark } from '../components/Logo';
 import MotionToggle from '../components/MotionToggle';
 import { useBrandFx, Burst } from '../components/brandFx';
 import { href } from '../router';
+import HomeHero from './HomeHero';
+import { useHomeHero } from '../components/homeHero';
 import './Home.scss';
 
 const INSTALL = 'npm install @nurvus/ui';
@@ -128,23 +130,27 @@ const TRY = `<Panel title="Try it" caption="Edit the code below. The preview upd
 
 const INSTALL_STEP = `npm install @nurvus/ui`;
 
-const HELLO_WORLD = `import React from 'react';
-import ReactDOM from 'react-dom';
+const HELLO_WORLD = `import { createRoot } from 'react-dom/client';
 import { Button } from '@nurvus/ui';
 
 function App() {
   return <Button type="primary">Hello, world!</Button>;
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));`;
+createRoot(document.getElementById('root')).render(<App />);
+// React 16.8 or 17: ReactDOM.render(<App />, document.getElementById('root'));`;
 
 /** The front page: what NURVUS UI is, how theming works, and where to start. */
 export default function Home() {
   const heroFx = useBrandFx();
+  // Round 11: the top of the page as chosen on Review (the logo hero by default).
+  const layout = useHomeHero();
   const light = themes.filter((t) => t.mode === 'light').length;
   const dark = themes.length - light;
   return (
-    <div className="dx-page hm">
+    <div className="dx-page hm" data-hero={ layout }>
+      { layout !== 'current' ? <HomeHero layout={ layout } /> : (
+      <>
       <section className="hm-hero">
         <div className="hm-hero-copy">
           <Layout display="flex" alignItems="center" itemSpacing={ 8 } className="hm-badges">
@@ -198,6 +204,8 @@ export default function Home() {
         <div><dt>Roles per theme</dt><dd>{ ROLE_COUNT }</dd></div>
         <div><dt>Contrast</dt><dd>WCAG<span> checked at build</span></dd></div>
       </dl>
+      </>
+      ) }
 
       <section className="hm-section">
         <h2 className="hm-h2">Same components. Every theme.</h2>
