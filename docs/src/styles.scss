@@ -232,15 +232,31 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
 
-// Round 11: the front page's new tops (Review) make it a landing page: no "On
-// this page" column, and the hero's search stands in for the header's (⌘K goes to it).
+// Round 11: the front page's tops under review (local dev server only) make it
+// a landing page: no "On this page" column.
 .dx-main-grid:has(.hm[data-hero]:not([data-hero="current"])) {
   grid-template-columns: minmax(0, 1fr);
 
   .dx-page-anchor { display: none; }
 }
 
-body:has(.hm[data-hero]:not([data-hero="current"])) .dx-search-header { visibility: hidden; }
+// ...and the header see-through over it, so the page runs up to the top; once
+// the page scrolls, the header takes a frosted version of the page color.
+// The sidebar takes the page color too, so nothing breaks the flow.
+.dx-header[data-flow="true"] { transition: background-color 0.2s ease, border-color 0.2s ease; }
+
+.dx-header[data-flow="true"]:not([data-scrolled="true"]) {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.dx-header[data-flow="true"][data-scrolled="true"] {
+  background: color-mix(in srgb, var(--nv-bg) 80%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+body:has(.dx-header[data-flow="true"]) .dx-sidebar { background: transparent; }
 
 // Section headings stop below the sticky header when the anchor scrolls to them.
 .dx-main h2[id],

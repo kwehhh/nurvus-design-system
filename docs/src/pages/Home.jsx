@@ -6,9 +6,12 @@ import Logo, { Wordmark } from '../components/Logo';
 import MotionToggle from '../components/MotionToggle';
 import { useBrandFx, Burst } from '../components/brandFx';
 import { href } from '../router';
-import HomeHero from './HomeHero';
 import { useHomeHero } from '../components/homeHero';
 import './Home.scss';
+
+// The front-page tops under review: local dev server only (demo.js).
+// import.meta.env.DEV here, not DEMO: only an inline constant lets the build drop the file.
+const HomeHero = import.meta.env.DEV ? React.lazy(() => import('./HomeHero')) : null;
 
 const INSTALL = 'npm install @nurvus/ui';
 
@@ -149,7 +152,7 @@ export default function Home() {
   const dark = themes.length - light;
   return (
     <div className="dx-page hm" data-hero={ layout }>
-      { layout !== 'current' ? <HomeHero layout={ layout } /> : (
+      { layout !== 'current' ? <React.Suspense fallback={ null }><HomeHero layout={ layout } /></React.Suspense> : (
       <>
       <section className="hm-hero">
         <div className="hm-hero-copy">

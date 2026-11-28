@@ -1,4 +1,5 @@
 import React from 'react';
+import { DEMO } from '../demo';
 
 // Which button the header shows on a desktop: 'hamburger' (the default since
 // round 10: Slide, asymmetric lines) or 'sidebar' (the window-with-a-pane
@@ -7,6 +8,7 @@ const KEY = 'nurvus.docs.navButton';
 const EVENT = 'nurvus:navbutton';
 
 export const getNavButton = () => {
+  if (!DEMO) return 'hamburger'; // the live site always shows the default
   try { return window.localStorage.getItem(KEY) === 'sidebar' ? 'sidebar' : 'hamburger'; } catch (e) { return 'hamburger'; }
 };
 

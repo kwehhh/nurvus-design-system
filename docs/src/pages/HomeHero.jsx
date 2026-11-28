@@ -1,14 +1,22 @@
 import React from 'react';
 import { Button, Icon, themes } from '@nurvus/ui';
 import Example from '../examples/Example';
-import Search from '../components/Search';
+import Logo, { Wordmark } from '../components/Logo';
+import MotionToggle from '../components/MotionToggle';
+import { useBrandFx, Burst } from '../components/brandFx';
 import { FRAMEWORKS, useFramework, setFramework } from '../framework';
 import { href } from '../router';
 import './HomeHero.scss';
 
-// The top of the front page after Animate UI's (round 11, for review): a big
-// tagline, one command to install, two buttons, and the search to find a
-// component. 'hello' and 'split' add the Hello world code with its result.
+// The top of the front page, round 11 take 2 (for review, local dev server
+// only): a huge animated mark first, then the name, "Every pixel has a
+// pulse.", the pitch, one command to install and two buttons; Hello world and
+// its result on the right. The search stays in the header, and the header is
+// see-through over this page until it scrolls (Header.jsx). Four layouts:
+//  - stack: the mark on top of the words, left; Hello world right;
+//  - crown: the mark centered above everything, on a soft glow;
+//  - lockup: the mark and the letters side by side, huge, as on the Brand page;
+//  - backdrop: a giant mark turning slowly behind Hello world.
 
 const MANAGERS = [
   { id: 'npm', command: 'npm install @nurvus/ui' },
@@ -32,9 +40,6 @@ document.body.append(
   Button({ type: 'primary', children: 'Hello, world!' }),
 );`,
 };
-
-/** React's atom and Respawn's spark, drawn small for the switch. */
-const FRAMEWORK_ICON = { react: 'code', respawn: 'zap' };
 
 function Install() {
   const [manager, setManager] = React.useState('npm');
@@ -68,72 +73,95 @@ function Install() {
   );
 }
 
-function FrameworkSwitch() {
-  const framework = useFramework();
-  return (
-    <div className="hh-switch" role="group" aria-label="Framework">
-      { FRAMEWORKS.map((f) => (
-        <button key={ f.id } type="button" aria-pressed={ framework === f.id } onClick={ () => setFramework(f.id) }>
-          <Icon name={ FRAMEWORK_ICON[f.id] } />{ f.name }
-        </button>
-      )) }
-    </div>
-  );
-}
-
-/** The Hello world code for the chosen framework, and what it draws. */
+/** Hello world for React or Respawn (the switch sits in the card's bar), and what it draws. */
 function Hello() {
   const framework = useFramework();
   return (
     <figure className="hh-hello">
       <figcaption className="hh-hello-bar">
         <span>Hello, world</span>
-        <span className="hh-hello-file">{ framework === 'respawn' ? 'main.js' : 'main.jsx' }</span>
+        <span className="hh-switch" role="group" aria-label="Framework">
+          { FRAMEWORKS.map((f) => (
+            <button key={ f.id } type="button" aria-pressed={ framework === f.id } onClick={ () => setFramework(f.id) }>{ f.name }</button>
+          )) }
+        </span>
       </figcaption>
       <Example key={ framework } owner="Home" code={ HELLO[framework] } mode="static" />
       <div className="hh-hello-result">
         <span className="hh-hello-label">Result</span>
         <Button type="primary">Hello, world!</Button>
+        <span className="hh-hello-file">{ framework === 'respawn' ? 'main.js' : 'main.jsx' }</span>
       </div>
     </figure>
   );
 }
 
-export default function HomeHero({ layout = 'centered' }) {
+/** The mark, huge: assembles when the page opens, then its currents turn. Hover spins it up, a click flares it. */
+function BigMark({ size, fx, motion = 'assemble' }) {
+  return (
+    <span className="nv-brand-fx hh-mark" data-size={ size } { ...fx }>
+      <span className="nv-brand-mark-wrap"><Logo id={ `hh-mark-${size}` } motion={ motion } className="hh-mark-svg" /><Burst /></span>
+    </span>
+  );
+}
+
+export default function HomeHero({ layout = 'stack' }) {
   const framework = useFramework();
-  const pitch = (
+  const fx = useBrandFx();
+  const words = (
     <>
-      <FrameworkSwitch />
-      <h1 className="hh-title">
-        Build the interface once. <span className="hh-title-muted">Ship it in every theme.</span>
-      </h1>
+      <p className="hm-pulse-line hh-pulse-line"><span className="hm-pulse" aria-hidden="true" />Every pixel has a pulse.</p>
       <p className="hh-lede">
-        Accessible components for { framework === 'respawn' ? 'Respawn (plain DOM)' : 'React' } where every color is a
-        theme token. { themes.length } themes in the box, each checked for contrast.
+        Build the interface once, ship it in every theme. Accessible components for
+        { framework === 'respawn' ? ' Respawn (plain DOM)' : ' React and Respawn' } where every color is a theme
+        token: { themes.length } themes in the box, each checked for contrast.
       </p>
       <Install />
       <div className="hh-actions">
         <a className="hh-btn hh-btn-primary" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</a>
         <a className="hh-btn" href={ href('Components') }>Browse components</a>
       </div>
-      <Search id="dx-search-hero" shortcut className="hh-search" />
-      <p className="hh-works">
+      <div className="hh-works">
         { ['React 16.8–19', 'Respawn', 'TypeScript', 'Accessibility tested'].map((w) => <span key={ w }><Icon name="check" />{ w }</span>) }
-      </p>
+        <MotionToggle className="hh-motion" />
+      </div>
     </>
   );
-  if (layout === 'split') {
+  const name = <h1 className="hh-name"><Wordmark /></h1>;
+
+  if (layout === 'crown') {
     return (
-      <section className="hh" data-layout="split" aria-label="Get started">
-        <div className="hh-pitch">{ pitch }</div>
-        <Hello />
+      <section className="hh" data-layout="crown" aria-label="NURVUS UI">
+        <div className="hh-glow" aria-hidden="true" />
+        <div className="hh-crown"><BigMark size="crown" fx={ fx } />{ name }</div>
+        <div className="hh-row"><div className="hh-words">{ words }</div><Hello /></div>
+      </section>
+    );
+  }
+  if (layout === 'lockup') {
+    return (
+      <section className="hh" data-layout="lockup" aria-label="NURVUS UI">
+        <div className="hh-lockup"><BigMark size="lockup" fx={ fx } />{ name }</div>
+        <div className="hh-row"><div className="hh-words">{ words }</div><Hello /></div>
+      </section>
+    );
+  }
+  if (layout === 'backdrop') {
+    return (
+      <section className="hh" data-layout="backdrop" aria-label="NURVUS UI">
+        <div className="hh-row">
+          <div className="hh-words">{ name }{ words }</div>
+          <div className="hh-stage"><BigMark size="backdrop" fx={ fx } motion="current" /><Hello /></div>
+        </div>
       </section>
     );
   }
   return (
-    <section className="hh" data-layout="centered" aria-label="Get started">
-      { pitch }
-      { layout === 'hello' && <Hello /> }
+    <section className="hh" data-layout="stack" aria-label="NURVUS UI">
+      <div className="hh-row">
+        <div className="hh-words"><BigMark size="stack" fx={ fx } />{ name }{ words }</div>
+        <Hello />
+      </div>
     </section>
   );
 }

@@ -1,20 +1,24 @@
 import React from 'react';
+import { DEMO } from '../demo';
 
-// Which top of the front page to show (round 11, for review): 'current' (the
-// logo hero, the default) or one of the layouts after Animate UI's front page:
-// 'centered', 'hello' (centered, with Hello world) or 'split' (pitch left,
-// Hello world right). Chosen on Foundations > Review and remembered.
+// Which top of the front page to show (round 11, for review on the local dev
+// server only): 'current' (the logo hero, the default) or one of take 2's
+// layouts (HomeHero.jsx: a huge animated mark, then the words, Hello world on
+// the right, the header see-through). Chosen on Review and remembered.
+// Take 1 (A Centered, B + Hello world, C Split) is in git history (97d9851).
 const KEY = 'nurvus.docs.homeHero';
 const EVENT = 'nurvus:homehero';
 
 export const HOME_HEROES = [
   { id: 'current', name: 'Current', what: 'The logo, the pitch, and a live product sample beside it.' },
-  { id: 'centered', name: 'A · Centered', what: 'Animate UI\'s structure: a big tagline, the install command, two buttons, and the search.' },
-  { id: 'hello', name: 'B · Centered + Hello world', what: 'A, with the Hello world code and its result under the buttons.' },
-  { id: 'split', name: 'C · Split', what: 'The pitch, install and search on the left; Hello world and its result on the right.' },
+  { id: 'stack', name: 'D · Stack', what: 'The huge mark on top of the name and the words, left; Hello world right.' },
+  { id: 'crown', name: 'E · Crown', what: 'The huge mark and the name centered above, on a soft glow; then the words and Hello world side by side.' },
+  { id: 'lockup', name: 'F · Lockup', what: 'The mark and the letters side by side, huge, as on the Brand page; then the words and Hello world.' },
+  { id: 'backdrop', name: 'G · Backdrop', what: 'The name and the words left; a giant mark turning slowly behind Hello world.' },
 ];
 
 export const getHomeHero = () => {
+  if (!DEMO) return 'current'; // the live site always shows the default
   try {
     const value = window.localStorage.getItem(KEY);
     return HOME_HEROES.some((h) => h.id === value) ? value : 'current';

@@ -49,13 +49,13 @@ export default function Review() {
   return (
     <div className="dx-page gd rv">
       <h1 className="dx-page-title">Review</h1>
-      <p className="dx-lede">Choices to make, live. Click the buttons; switch the theme at the top right to see each in every theme.</p>
+      <p className="dx-lede">Choices to make, live. This page is only on the local dev server: the live site never shows it, or the choices saved here.</p>
 
-      <h2 className="gd-h2">The front page (round 11)</h2>
+      <h2 className="gd-h2">The front page (round 11, take 2)</h2>
       <p className="gd-p">
-        Three tops for the front page after Animate UI's: a big tagline, one command to install, two buttons, and the
-        search to find a component. <strong>Show on the front page</strong> switches the real one (remembered in this
-        browser); the rest of the page stays as it is.
+        A huge animated mark first, then the name, &ldquo;Every pixel has a pulse.&rdquo;, one command to install and two
+        buttons; Hello world on the right; the search stays in the header, which goes see-through over the page until it
+        scrolls. <strong>Show on the front page</strong> switches the real one (remembered in this browser).
       </p>
       <div className="rv-heroes">
         { HOME_HEROES.map((h) => (

@@ -47,13 +47,22 @@ function useLatestVersion() {
  * theme menu, GitHub. `navShown`: whether the navigation is showing (the sidebar on a
  * desktop, the drawer on a phone); the button toggles it.
  */
-export default function Header({ onMenu, navShown, phone }) {
+export default function Header({ onMenu, navShown, phone, flow = false }) {
   const version = useLatestVersion();
+  // See-through over the front page (round 11, under review): solid again once the page scrolls.
+  const [scrolled, setScrolled] = React.useState(false);
+  React.useEffect(() => {
+    if (!flow) return undefined;
+    const on = () => setScrolled(window.scrollY > 4);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, [flow]);
   const fx = useBrandFx();
   const desktopButton = useNavButton();
   const mod = modKey();
   return (
-    <header className="dx-header">
+    <header className="dx-header" data-flow={ flow || undefined } data-scrolled={ flow ? scrolled : undefined }>
       <div className="dx-header-start">
         { /* Round 10: the hamburger (Slide, asymmetric lines), or on a desktop the sidebar
             icon when chosen on Review. ⌘B / Ctrl+B toggles it (App.jsx); the tooltip shows

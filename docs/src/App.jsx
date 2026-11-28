@@ -19,7 +19,11 @@ import ThemeStudio from './pages/ThemeStudio';
 import AccessibilityReport from './pages/AccessibilityReport';
 import RespawnGuide from './pages/RespawnGuide';
 import ReactGuide from './pages/ReactGuide';
-import Review from './pages/Review';
+import { DEMO } from './demo';
+import { useHomeHero } from './components/homeHero';
+// Review is for the local dev server only (demo.js): a production build leaves it out.
+// import.meta.env.DEV here, not DEMO: only an inline constant lets the build drop the file.
+const Review = import.meta.env.DEV ? React.lazy(() => import('./pages/Review')) : null;
 import RespawnComponent from './pages/RespawnComponent';
 import SupportedLibraries from './pages/SupportedLibraries';
 import ComponentsIndex from './pages/ComponentsIndex';
@@ -44,8 +48,8 @@ function resolve(route) {
   if (section === 'Foundations' && name === 'Icons' && !kind) return { page: <Icons />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Brand' && !kind) return { page: <Brand />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Animated type' && !kind) return { page: <AnimatedType />, title: name, current: href('Foundations', name) };
-  // Choices for the owner to review (round 8); not in the sidebar.
-  if (section === 'Review' && !name) return { page: <Review />, title: 'Review', current: href('Review') };
+  // Choices for the owner to review (round 8); local dev server only (round 11).
+  if (DEMO && section === 'Review' && !name) return { page: <React.Suspense fallback={ null }><Review /></React.Suspense>, title: 'Review', current: href('Review') };
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
   if (section === 'Guides' && name === 'Supported libraries' && !kind) return { page: <SupportedLibraries />, title: name, current: href('Guides', name) };
   // Respawn: the guide, then one page per component. #/Guides/Respawn was its first address.
@@ -129,6 +133,9 @@ export default function App() {
     side.inert = !navShown; // out of the tab order and away from screen readers while hidden
   }, [navShown]);
   const { page, isolated, title, current, framework: pageFramework } = resolve(route);
+  // The front page with a top under review (local dev server only): the header goes see-through.
+  const homeHero = useHomeHero();
+  const flow = current === href() && homeHero !== 'current';
   // A component page in one framework makes it the reader's choice; the sidebar follows.
   const chosen = useFramework();
   const framework = pageFramework || chosen;
@@ -144,7 +151,7 @@ export default function App() {
 
   return (
     <>
-      <Header navShown={ navShown } phone={ phone } onMenu={ toggleNav } />
+      <Header navShown={ navShown } phone={ phone } onMenu={ toggleNav } flow={ flow } />
       <div className="dx-layout" data-nav={ collapsed ? 'collapsed' : 'shown' }>
         <Sidebar current={ current } framework={ framework } open={ menuOpen } onNavigate={ () => setMenuOpen(false) } />
         <div className="dx-scrim" data-open={ menuOpen } onClick={ () => setMenuOpen(false) } />

@@ -1,74 +1,64 @@
-// The front page's top after Animate UI's (round 11, for review): theme roles
-// only, so it follows the Theme menu. Few lines: one border on the command,
-// the search and the Hello world card; everything else is type and space.
+// The front page's top, round 11 take 2 (local dev server only, for review).
+// Theme roles only, so it follows the Theme menu. Few lines: the command, the
+// Hello world card; everything else is the mark, type and space.
 
 .hh {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  padding: 24px 0 40px;
+}
+
+// The words on the left, Hello world on the right.
+.hh-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
   align-items: center;
-  padding: 56px 0 32px;
-  text-align: center;
 }
 
-// React | Respawn, a pill of two.
-.hh-switch {
+.hh-words { display: flex; flex-direction: column; align-items: flex-start; }
+
+// The mark, huge (Logo.jsx motions; hover spins it up, a click flares it: brandFx.jsx).
+.hh-mark {
   display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--nv-surface);
-  box-shadow: inset 0 0 0 1px var(--nv-border);
+  flex: none;
+  cursor: pointer;
 
-  button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 32px;
-    padding: 0 14px;
-    border: 0;
-    border-radius: 999px;
-    background: none;
-    color: var(--nv-text-muted);
-    font: 500 0.875rem var(--nv-font-sans);
-    cursor: pointer;
-
-    .nurvus.icon { width: 1rem; height: 1rem; }
-    &:hover { color: var(--nv-text); }
-    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 1px; }
-    &[aria-pressed="true"] { background: var(--nv-bg); color: var(--nv-text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), inset 0 0 0 1px var(--nv-border); }
-  }
+  .nv-brand-mark-wrap { display: inline-flex; width: 100%; height: 100%; }
+  .hh-mark-svg { display: block; width: 100%; height: 100%; }
 }
 
-.hh-title {
-  max-width: 15em;
-  margin: 28px 0 0;
-  font-size: clamp(2.25rem, 1.2rem + 4vw, 4.25rem);
-  line-height: 1.06;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+.hh-mark[data-size="stack"] { width: clamp(9rem, 14vw, 13rem); height: clamp(9rem, 14vw, 13rem); margin-bottom: 20px; }
+
+// The name in the logo's letters (Wordmark), as the page's h1.
+.hh-name {
+  margin: 0;
+  font-size: clamp(2rem, 1rem + 2.4vw, 3rem);
+  line-height: 1;
+
+  .nv-wordmark { height: 0.78em; }
 }
 
-// The second half in the muted text color, as Animate UI greys its product name.
-.hh-title-muted { color: var(--nv-text-muted); }
+.hh-pulse-line.hm-pulse-line {
+  margin: 22px 0 0;
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
 
 .hh-lede {
   max-width: 34em;
-  margin: 20px 0 0;
+  margin: 14px 0 0;
   color: var(--nv-text-muted);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   text-wrap: pretty;
 }
 
-.hh-install {
-  width: min(100%, 30rem);
-  margin-top: 32px;
-}
+.hh-install { width: min(100%, 28rem); margin-top: 26px; }
 
 .hh-pm {
   display: flex;
-  justify-content: center;
   gap: 2px;
 
   button {
@@ -91,20 +81,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
   padding: 6px 6px 6px 16px;
   border: 1px solid var(--nv-border-strong);
   border-radius: 12px;
   background: var(--nv-surface);
 
-  code {
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    text-align: left;
-    white-space: nowrap;
-    font-size: 0.9375rem;
-  }
+  code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 0.9375rem; }
 }
 
 .hh-cmd-prompt { margin-right: 10px; color: var(--nv-text-muted); user-select: none; }
@@ -126,13 +109,7 @@
   &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
 }
 
-.hh-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 20px;
-}
+.hh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 
 .hh-btn {
   display: inline-flex;
@@ -149,7 +126,7 @@
   &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
 }
 
-// The main button in the text color: black on light themes, white on dark (as Animate UI's).
+// The main button in the text color: black on light themes, white on dark.
 .hh-btn-primary {
   background: var(--nv-text);
   color: var(--nv-bg);
@@ -157,90 +134,164 @@
   &:hover { background: var(--nv-text); opacity: 0.88; }
 }
 
-// The search, to find a component in a few keys (the same search as the header's).
-.hh-search {
-  width: min(100%, 30rem);
-  margin-top: 28px;
-
-  .dx-search-input { height: 44px; border-radius: 10px; font-size: 15px; }
-  .dx-search-list { text-align: left; }
-}
-
 .hh-works {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 22px;
-  margin: 28px 0 0;
+  align-items: center;
+  gap: 6px 18px;
+  margin-top: 22px;
   color: var(--nv-text-muted);
   font-size: 0.875rem;
 
-  span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
   .nurvus.icon { width: 1rem; height: 1rem; color: var(--nv-success); }
 }
 
+// Pause motion (WCAG 2.2.2: the mark keeps turning), at the end of the row.
+.hh-motion { margin-left: auto; }
+
 // Hello world: the code and, under it, what it draws.
 .hh-hello {
-  width: min(100%, 40rem);
-  margin: 48px 0 0;
+  position: relative;
+  margin: 0;
   overflow: hidden;
   border: 1px solid var(--nv-border);
   border-radius: 14px;
   background: var(--nv-surface);
-  text-align: left;
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.25);
 
   .dx-example { margin: 0; border: 0; border-radius: 0; }
 }
 
 .hh-hello-bar {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
   border-bottom: 1px solid var(--nv-border);
   font-size: 0.8125rem;
   font-weight: 600;
 }
 
-.hh-hello-file { color: var(--nv-text-muted); font-family: var(--nv-font-mono); font-weight: 400; }
+// React | Respawn, a pill of two, in the card's bar.
+.hh-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--nv-bg);
+  box-shadow: inset 0 0 0 1px var(--nv-border);
+
+  button {
+    min-height: 26px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--nv-text-muted);
+    font: 500 0.8125rem var(--nv-font-sans);
+    cursor: pointer;
+
+    &:hover { color: var(--nv-text); }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 1px; }
+    &[aria-pressed="true"] { background: var(--nv-surface-hover); color: var(--nv-text); }
+  }
+}
 
 .hh-hello-result {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px;
+  padding: 14px 16px;
   border-top: 1px solid var(--nv-border);
   background: var(--nv-bg);
 }
 
 .hh-hello-label { color: var(--nv-text-muted); font-size: 0.8125rem; font-weight: 600; }
+.hh-hello-file { margin-left: auto; color: var(--nv-text-muted); font: 0.75rem var(--nv-font-mono); }
 
-// C: the pitch on the left, Hello world on the right; stacked on narrow screens.
-.hh[data-layout="split"] {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: center;
-  text-align: left;
-
-  .hh-pitch { display: flex; flex-direction: column; align-items: flex-start; }
-  .hh-title { font-size: clamp(2.25rem, 1.2rem + 2.4vw, 3.25rem); }
-  .hh-pm, .hh-actions, .hh-works { justify-content: flex-start; }
-  .hh-hello { width: 100%; margin: 0; }
+// E · Crown: the mark centered above everything, on a soft glow in the
+// theme's accent and info that reaches up under the see-through header.
+.hh-glow {
+  position: absolute;
+  top: calc(-1 * (var(--dx-header-h) + 28px));
+  left: 50%;
+  width: min(70rem, 120%);
+  height: 38rem;
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--nv-accent) 22%, transparent), transparent 70%) 35% 40% / 60% 80% no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--nv-info) 18%, transparent), transparent 70%) 65% 30% / 60% 80% no-repeat;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
+.hh-crown {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 44px;
+  text-align: center;
+}
+
+.hh-mark[data-size="crown"] { width: clamp(10rem, 18vw, 16rem); height: clamp(10rem, 18vw, 16rem); }
+.hh[data-layout="crown"] .hh-name { font-size: clamp(2.25rem, 1rem + 3vw, 3.75rem); }
+
+// F · Lockup: the mark and the letters side by side, as on the Brand page.
+.hh-lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-bottom: 36px;
+}
+
+.hh-mark[data-size="lockup"] { width: clamp(6rem, 11vw, 10rem); height: clamp(6rem, 11vw, 10rem); }
+.hh[data-layout="lockup"] .hh-name { font-size: clamp(2.25rem, 0.8rem + 4.6vw, 5.5rem); }
+.hh[data-layout="lockup"] .hh-pulse-line.hm-pulse-line { margin-top: 0; }
+
+// G · Backdrop: a giant mark turning slowly behind Hello world.
+// The words always paint above it (contrast).
+.hh[data-layout="backdrop"] .hh-words { position: relative; z-index: 1; }
+.hh[data-layout="backdrop"] { padding-top: 56px; }
+.hh[data-layout="backdrop"] .hh-name { font-size: clamp(2.5rem, 1rem + 3.4vw, 4.25rem); }
+
+.hh-stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 32rem;
+
+  .hh-hello { z-index: 1; }
+}
+
+.hh-mark[data-size="backdrop"] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40rem;
+  height: 40rem;
+  opacity: 0.32;
+  transform: translate(-50%, -50%);
+}
+
+// Narrower: Hello world goes under the words.
 @media (max-width: 1100px) {
-  .hh[data-layout="split"] { grid-template-columns: minmax(0, 1fr); }
+  .hh-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .hh-stage { position: static; min-height: 0; } // the giant mark goes up behind the name
+  .hh-mark[data-size="backdrop"] { top: 0; width: 28rem; height: 28rem; opacity: 0.16; transform: translate(-50%, -18%); }
 }
 
 @media (max-width: 760px) {
-  // Tighter, so the buttons are on the first screen of a phone.
-  .hh { padding: 12px 0 16px; }
-  .hh-title { margin-top: 18px; font-size: 2.125rem; }
-  .hh-lede { margin-top: 12px; font-size: 1rem; line-height: 1.5; }
-  .hh-install { margin-top: 20px; }
-  .hh-cmd { margin-top: 6px; }
-  .hh-actions { margin-top: 14px; }
-  .hh-hello { margin-top: 36px; }
+  .hh { padding: 8px 0 24px; }
+  .hh-words { align-items: center; text-align: center; }
+  .hh-pm, .hh-actions, .hh-works { justify-content: center; }
+  .hh-motion { margin-left: 0; }
+  .hh-lede { font-size: 1rem; line-height: 1.5; }
   .hh-hello .dx-example { font-size: 12px; }
-  .hh-search .dx-search-kbd { display: none; } // no keyboard on a phone
+  .hh-lockup { flex-direction: column; gap: 18px; margin-bottom: 24px; }
+  .hh[data-layout="lockup"] .hh-name { font-size: 2.25rem; }
+  .hh[data-layout="backdrop"] { padding-top: 16px; }
+  .hh-mark[data-size="backdrop"] { width: 22rem; height: 22rem; }
 }
