@@ -1,7 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
-import { sectionId, startsOpen, menuKeydown, menuFocus, menuKind, MenuKind } from '../../menu';
+import { sectionId, groupId, isGroup, menuGroups, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind } from '../../menu';
 import Tree, { TreeProps, TreeItem } from '../Tree/Tree';
 import './Menu.scss';
 
@@ -18,6 +18,14 @@ export interface MenuItem {
   disabled?: boolean;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
+  /**
+   * Navigation: child items, which make this item a nested group that opens
+   * and closes like a section, as deep as you like (Tree's shape). With an
+   * `href` its label is a link too.
+   */
+  items?: MenuItem[];
+  /** Navigation, a nested group: a stable id for its open state. Defaults to its section's id and its label ("settings-advanced"). */
+  id?: string;
 }
 
 export interface MenuSection {
@@ -42,11 +50,11 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
   kind?: MenuKind;
   /** Navigation and actions: the sections, in order. */
   sections?: MenuSection[];
-  /** Navigation: the href of the page being shown. Its link is marked, and its section opens. */
+  /** Navigation: the href of the page being shown. Its link is marked, and its section (and nested group) opens. */
   current?: string;
-  /** Navigation: which sections start open: true (all), false (none) or a map of section id → open. Defaults to all. */
+  /** Navigation: which sections and nested groups start open: true (all), false (none) or a map of id → open. Defaults to all. */
   defaultOpen?: boolean | Record<string, boolean>;
-  /** Navigation: called when a section opens or closes (e.g. to remember it). */
+  /** Navigation: called when a section or nested group opens or closes (e.g. to remember it). */
   onToggle?: (id: string, open: boolean) => void;
   /** Navigation: called when any link is clicked, with its href (e.g. to close a drawer). */
   onNavigate?: (href: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
@@ -83,8 +91,8 @@ export type MenuTreeProps = TreeProps & { kind: 'tree' };
 /**
  * One component for lists of things to go to, do or pick. The items decide
  * what it is, and screen readers hear it that way:
- *  - links: site navigation (sections that open and close, the current page
- *    marked), and Tab goes link by link;
+ *  - links: site navigation (sections that open and close, nested groups as
+ *    deep as you like, the current page marked), and Tab goes link by link;
  *  - actions: a menu of commands, one Tab stop, the arrow keys move;
  *  - kind="tree": a tree to pick a row from, like layers (see Tree).
  * Up and Down move between items in all three.
@@ -113,16 +121,13 @@ function MenuNav({
   onKeyDown,
   ...restProps
 }: MenuListProps) {
-  // The current page's section starts open, whatever defaultOpen says.
-  const [open, setOpen] = React.useState<Record<string, boolean>>(() => {
-    const home = sections.find((s) => s.items.some((item) => item.href !== undefined && item.href === current));
-    return Object.fromEntries(sections.map((s) => [sectionId(s), s === home || startsOpen(defaultOpen, sectionId(s))]));
-  });
+  // The current page's section (and group) starts open, whatever defaultOpen says.
+  const [open, setOpen] = React.useState<Record<string, boolean>>(() => menuOpenState(sections, current, defaultOpen));
 
-  // Navigating into a closed section opens it, so the current page is always visible.
+  // Navigating into a closed section or group opens it, so the current page is always visible.
   React.useEffect(() => {
-    const home = sections.find((s) => s.items.some((item) => item.href !== undefined && item.href === current));
-    if (home && open[sectionId(home)] === false) setOpen((was) => ({ ...was, [sectionId(home)]: true }));
+    const closed = menuGroups(sections, current).filter(([gid, home]) => home && open[gid] === false);
+    if (closed.length) setOpen((was) => ({ ...was, ...Object.fromEntries(closed.map(([gid]) => [gid, true])) }));
   }, [current]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const toggle = (sid: string) => {
@@ -140,59 +145,61 @@ function MenuNav({
       { ...restProps }
       onKeyDown={ (e) => { menuKeydown(e.nativeEvent, e.currentTarget); if (onKeyDown) onKeyDown(e); } }
     >
-      { sections.map((section) => {
-        const sid = sectionId(section);
-        const shown = open[sid] !== false;
-        const listId = `${id}-${sid}`;
-        const toggleProps = {
-          type: 'button' as const,
-          'aria-expanded': shown,
-          'aria-controls': listId,
-          onClick: () => toggle(sid),
-        };
-        return (
-          <div key={ sid } className="menu-section" data-section={ sid } data-open={ shown }>
-            <div className="menu-heading">
-              { section.href ? (
-                <>
-                  { chevron === 'start' && <button className="menu-toggle" aria-label={ `${shown ? 'Hide' : 'Show'} ${String(section.title)}` } { ...toggleProps } /> }
-                  <a className="menu-title" href={ section.href } data-active={ current === section.href } onClick={ navigate(section.href) }>
-                    { section.title }
-                  </a>
-                  { chevron === 'end' && <button className="menu-toggle" aria-label={ `${shown ? 'Hide' : 'Show'} ${String(section.title)}` } { ...toggleProps } /> }
-                </>
-              ) : (
-                <button className="menu-title menu-toggle" { ...toggleProps }>{ section.title }</button>
-              ) }
-            </div>
-            <div className="menu-items" id={ listId }>
-              <ul>
-                { section.items.map((item, i) => (
-                  <li key={ item.href || i } data-divider={ item.divider || undefined }>
-                    { item.href !== undefined ? (
-                      <a
-                        className="menu-item"
-                        href={ item.href }
-                        data-active={ current === item.href }
-                        aria-current={ current === item.href ? 'page' : undefined }
-                        onClick={ navigate(item.href) }
-                      >
-                        { item.label }
-                      </a>
-                    ) : (
-                      <button type="button" className="menu-item" disabled={ item.disabled } onClick={ item.onSelect }>
-                        { item.label }
-                      </button>
-                    ) }
-                  </li>
-                )) }
-              </ul>
-            </div>
-          </div>
-        );
-      }) }
+      { sections.map((section) => renderGroup(sectionId(section), section.title, section.href, section.items)) }
     </nav>
   );
+
+  // A section, or a nested group (an item with items): a heading that opens and closes its list.
+  function renderGroup(gid: string, title: React.ReactNode, href: string | undefined, items: MenuItem[]): React.ReactNode {
+    const shown = open[gid] !== false;
+    const listId = `${id}-${gid}`;
+    const toggleProps = {
+      type: 'button' as const,
+      'aria-expanded': shown,
+      'aria-controls': listId,
+      onClick: () => toggle(gid),
+    };
+    return (
+      <div key={ gid } className="menu-section" data-section={ gid } data-open={ shown }>
+        <div className="menu-heading">
+          { href ? (
+            <>
+              { chevron === 'start' && <button className="menu-toggle" aria-label={ `${shown ? 'Hide' : 'Show'} ${String(title)}` } { ...toggleProps } /> }
+              <a className="menu-title" href={ href } data-active={ current === href } aria-current={ current === href ? 'page' : undefined } onClick={ navigate(href) }>
+                { title }
+              </a>
+              { chevron === 'end' && <button className="menu-toggle" aria-label={ `${shown ? 'Hide' : 'Show'} ${String(title)}` } { ...toggleProps } /> }
+            </>
+          ) : (
+            <button className="menu-title menu-toggle" { ...toggleProps }>{ title }</button>
+          ) }
+        </div>
+        <div className="menu-items" id={ listId }>
+          <ul>
+            { items.map((item, i) => (
+              <li key={ item.href || i } data-divider={ item.divider || undefined }>
+                { isGroup(item) ? renderGroup(groupId(item, gid), item.label, item.href, item.items as MenuItem[]) : item.href !== undefined ? (
+                  <a
+                    className="menu-item"
+                    href={ item.href }
+                    data-active={ current === item.href }
+                    aria-current={ current === item.href ? 'page' : undefined }
+                    onClick={ navigate(item.href) }
+                  >
+                    { item.label }
+                  </a>
+                ) : (
+                  <button type="button" className="menu-item" disabled={ item.disabled } onClick={ item.onSelect }>
+                    { item.label }
+                  </button>
+                ) }
+              </li>
+            )) }
+          </ul>
+        </div>
+      </div>
+    );
+  }
 }
 
 function MenuActions({

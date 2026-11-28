@@ -2,11 +2,13 @@
 
 | Items | It becomes | Screen readers say | Keys |
 |---|---|---|---|
-| Links (`href`) | Navigation: a `<nav>` landmark | "Pages, navigation… Billing, link, current page" | Tab goes link by link; ↑ ↓ Home End move too; → ← open and close sections |
+| Links (`href`) | Navigation: a `<nav>` landmark | "Pages, navigation… Billing, link, current page" | Tab goes link by link; ↑ ↓ Home End move too; → ← open and close sections; Enter or Space follows a link |
 | Actions (`onSelect`) | A menu of commands (`role="menu"`) | "Actions, menu… Duplicate, menu item" | One Tab stop; ↑ ↓ Home End move; type a letter to jump; Enter or Space runs it |
 | Rows to pick, `kind="tree"` | A tree (the same as [Tree](#/Components/Tree)) | "Layers, tree… Header, level 1, 1 of 3, selected" | One Tab stop; ↑ ↓ move, → ← go in and out, Enter or Space picks |
 
-Left out, `kind` follows the items: navigation when any item has an `href`, actions when none has. An item without an `href` inside navigation is a button there ("Sign out"). Links take Enter only, as everywhere on the web (Space scrolls the page); buttons, chevrons and tree rows take Enter and Space.
+Left out, `kind` follows the items: navigation when any item has an `href`, actions when none has. An item without an `href` inside navigation is a button there ("Sign out").
+
+**What each row is.** In navigation, a page is a link (`<a href>`): it opens in a new tab, copies, and is listed with the page's links by screen readers, so it stays a link. A section heading without a page, and every chevron, is a `<button>`. Buttons take Enter and Space everywhere; a link on the web takes only Enter (Space scrolls the page), but in a Menu **Space follows a link too**, as the WAI-ARIA navigation tree does, so every row answers the same two keys. Tree rows take Enter and Space.
 
 **Navigation.** Sections open and close with the chevron (or the whole heading, when it isn't a link). The chevron sits before the title, as Material UI draws it: › while a section is closed, ⌄ while it is open, so it stays next to the words it belongs to (easier to find for people who zoom in) and every title lines up. An open section has a hairline guide down its items, and the current page's bar sits on it; the page also opens its section by itself. `chevron="end"` puts the chevron after the title instead (⌄ closed, ⌃ open), with no guide line.
 
@@ -26,6 +28,33 @@ import { Menu } from '@nurvus/ui';
         { label: 'General', href: '#/settings/general' },
         { label: 'Billing', href: '#/settings/billing' },
         { label: 'Danger zone', href: '#/settings/danger', divider: true },
+      ] },
+    ] }
+  />
+</div>
+```
+
+**Nested groups.** Any item can have its own `items`, as deep as you like (Tree's shape): it becomes a group that opens and closes like a section, its chevron between the guide line and the words, its title lined up with the items around it, and its own guide line under it. With an `href` its title is a link too. → opens a group and ← closes it, or goes up to the one it is in. The current page opens every group it is in; `defaultOpen` and `onToggle` use the group's `id` (or its section's id and its label: "components-forms").
+```jsx
+import { Menu } from '@nurvus/ui';
+
+<div style={ { maxWidth: 260 } }>
+  <Menu
+    id="nested-example"
+    label="Docs"
+    current="#/c/select"
+    onNavigate={ (href, event) => event.preventDefault() }
+    sections={ [
+      { title: 'Components', items: [
+        { label: 'Button', href: '#/c/button' },
+        { label: 'Forms', items: [
+          { label: 'Select', href: '#/c/select' },
+          { label: 'Inputs', href: '#/c/inputs', items: [
+            { label: 'Text field', href: '#/c/text-field' },
+            { label: 'Checkbox', href: '#/c/checkbox' },
+          ] },
+        ] },
+        { label: 'Table', href: '#/c/table' },
       ] },
     ] }
   />

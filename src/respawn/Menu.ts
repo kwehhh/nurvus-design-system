@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { sectionId, startsOpen, menuKeydown, menuFocus, menuKind, MenuKind } from '../menu';
+import { sectionId, groupId, isGroup, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind } from '../menu';
 import Tree, { TreeProps } from './Tree';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
@@ -19,6 +19,10 @@ export interface MenuItem {
   disabled?: boolean;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
+  /** Navigation: child items, which make this item a nested group that opens and closes like a section, as deep as you like. With an `href` its label is a link too. */
+  items?: MenuItem[];
+  /** Navigation, a nested group: a stable id for its open state. Defaults to its section's id and its label ("settings-advanced"). */
+  id?: string;
 }
 
 export interface MenuSection {
@@ -38,7 +42,7 @@ interface MenuBaseProps extends ElementProps {
   sections?: MenuSection[];
   /** The href of the page being shown: its link is marked, and its section opens. */
   current?: string;
-  /** Which sections start open: true (all), false (none) or a map of section id -> open. Defaults to all. */
+  /** Which sections and nested groups start open: true (all), false (none) or a map of id -> open. Defaults to all. */
   defaultOpen?: boolean | Record<string, boolean>;
   /** Called when a section opens or closes (e.g. to remember it). */
   onToggle?: (id: string, open: boolean) => void;
@@ -90,15 +94,13 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
   return updatable<HTMLElement, MenuListProps>(({
     kind: _kind, sections = [], current, defaultOpen = true, onToggle, onNavigate, chevron = 'start', label = 'Pages', id = 'menu', className, ...rest
   }: MenuListProps, keep) => {
-    const open: Record<string, boolean> = Object.fromEntries(sections.map((s) => [sectionId(s), startsOpen(defaultOpen, sectionId(s))]));
-    // The current page's section always starts open, as in React.
-    const home = sections.find((s) => s.items.some((item) => item.href !== undefined && item.href === current));
-    if (home) open[sectionId(home)] = true;
+    // As in React: defaultOpen, and the current page's section and group always open.
+    const open: Record<string, boolean> = menuOpenState(sections, current, defaultOpen);
 
     const navigate = (href: string) => ({ click: (event: MouseEvent) => { if (onNavigate) onNavigate(href, event); } });
 
-    const renderSection = (section: MenuSection): HTMLElement => {
-      const sid = sectionId(section);
+    // A section, or a nested group (an item with items): a heading that opens and closes its list.
+    const renderGroup = (sid: string, title: Child, href: string | undefined, items: MenuItem[]): HTMLElement => {
       const listId = `${id}-${sid}`;
       const toggles: HTMLElement[] = [];
       const toggle = () => {
@@ -107,18 +109,18 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
         el.setAttribute('data-open', String(open[sid]));
         toggles.forEach((t) => {
           t.setAttribute('aria-expanded', String(open[sid]));
-          if (t.hasAttribute('aria-label')) t.setAttribute('aria-label', `${open[sid] ? 'Hide' : 'Show'} ${String(section.title)}`);
+          if (t.hasAttribute('aria-label')) t.setAttribute('aria-label', `${open[sid] ? 'Hide' : 'Show'} ${String(title)}`);
         });
         if (onToggle) onToggle(sid, open[sid]);
       };
       const toggleProps = (extra: Record<string, unknown>) => ({
         tag: 'button', type: 'button', 'aria-expanded': open[sid], 'aria-controls': listId, events: { click: toggle }, ...extra,
       });
-      const link = () => spawn({ tag: 'a', className: 'menu-title', href: section.href, 'data-active': current === section.href, events: navigate(section.href as string), children: section.title });
-      const chev = () => spawn(toggleProps({ className: 'menu-toggle', 'aria-label': `${open[sid] ? 'Hide' : 'Show'} ${String(section.title)}` }));
-      const heading = section.href
+      const link = () => spawn({ tag: 'a', className: 'menu-title', href, 'data-active': current === href, 'aria-current': current === href ? 'page' : undefined, events: navigate(href as string), children: title });
+      const chev = () => spawn(toggleProps({ className: 'menu-toggle', 'aria-label': `${open[sid] ? 'Hide' : 'Show'} ${String(title)}` }));
+      const heading = href
         ? (chevron === 'start' ? [chev(), link()] : [link(), chev()])
-        : [spawn(toggleProps({ className: 'menu-title menu-toggle', children: section.title }))];
+        : [spawn(toggleProps({ className: 'menu-title menu-toggle', children: title }))];
       heading.forEach((h) => { if (h.tagName === 'BUTTON') toggles.push(h); });
 
       const el: HTMLElement = spawn({
@@ -132,10 +134,10 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
             id: listId,
             children: spawn({
               tag: 'ul',
-              children: section.items.map((item) => spawn({
+              children: items.map((item) => spawn({
                 tag: 'li',
                 'data-divider': item.divider || undefined,
-                children: item.href !== undefined
+                children: isGroup(item) ? renderGroup(groupId(item, sid), item.label, item.href, item.items as MenuItem[]) : item.href !== undefined
                   ? spawn({
                     tag: 'a',
                     className: 'menu-item',
@@ -176,7 +178,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
           if (events && events.keydown) events.keydown(event, el);
         },
       },
-      children: sections.map(renderSection),
+      children: sections.map((section) => renderGroup(sectionId(section), section.title as Child, section.href, section.items)),
     });
   }, props as MenuListProps) as any;
 }

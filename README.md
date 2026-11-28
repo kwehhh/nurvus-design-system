@@ -30,15 +30,15 @@ Or pin the range in `package.json`:
 ### Usage
 Use the following example after installation:
 ```jsx static
-import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { Button } from '@nurvus/ui';
 
 function App() {
   return <Button type="primary">Hello, world!</Button>;
 }
 
-ReactDOM.render(<App />, document.querySelector('#root'));
+createRoot(document.getElementById('root')).render(<App />);
+// React 16.8 or 17: ReactDOM.render(<App />, document.getElementById('root'));
 ```
 
 ### Themes
@@ -77,6 +77,11 @@ Themes nest (`<nav data-theme="tokyo-neon">` inside a light page), and your own 
 
 ### New in 0.1.0-alpha.15
 - **`Icon`**: icons drawn for NURVUS on a 24-unit grid, in the text color, **1em by default** so an icon is as big as the text it sits in (`<Icon name="search" />`; `label` for an icon that stands alone). Names are typed (`IconName`); `ICONS` / `ICON_NAMES` list them. Same markup in `@nurvus/ui/respawn`.
+
+### New in 0.1.0-alpha.19
+- **`Menu` nested groups**: any navigation item can have its own `items`, as deep as you like (Tree's shape). A group opens and closes like a section (its chevron between the guide line and the words, its title lined up with the items around it, its own guide line); with an `href` its title is a link too. → opens a group, ← closes it or goes up; the current page opens every group it is in. Same markup in Respawn.
+- **`Menu`: Space follows a link** as Enter does (the WAI-ARIA navigation tree), so every row answers both keys; a section title that is the current page is now `aria-current="page"` too.
+- Quick start: `createRoot` (React 18 and 19; `ReactDOM.render` is gone in React 19).
 
 ### New in 0.1.0-alpha.18
 - **`NavToggle`**: the button that shows and hides navigation. The hamburger (even or asymmetric lines; eight ways to turn into a close mark: slide, cross, squeeze, elastic, spin, arrow, chevron, collapse) or the sidebar icon (its pane fills while the sidebar shows; closed, it shrinks away and the divider slides left). Says what it will do and whether it is open.

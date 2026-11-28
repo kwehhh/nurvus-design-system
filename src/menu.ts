@@ -13,9 +13,12 @@
  */
 export type MenuKind = 'nav' | 'actions' | 'tree';
 
+/** An item as the rules see it: a link, and maybe child items (a nested group). */
+interface NavNode { id?: string; label?: unknown; href?: string; items?: NavNode[] }
+
 interface KindProps {
   kind?: MenuKind;
-  sections?: { href?: string; items?: { href?: string }[] }[];
+  sections?: { href?: string; items?: NavNode[] }[];
   items?: unknown;
   activePath?: unknown;
 }
@@ -29,13 +32,46 @@ export function menuKind(props: KindProps): MenuKind {
   if (props.kind) return props.kind;
   if (!props.sections && (props.items !== undefined || props.activePath !== undefined)) return 'tree';
   const sections = props.sections || [];
-  const links = sections.some((s) => s.href !== undefined || (s.items || []).some((item) => item.href !== undefined));
+  const linked = (items: NavNode[] | undefined): boolean => !!items && items.some((item) => item.href !== undefined || linked(item.items));
+  const links = sections.some((s) => s.href !== undefined || linked(s.items));
   return links || !sections.length ? 'nav' : 'actions';
 }
 
+const slug = (text: unknown): string => String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 /** A section's id: its own, or its title as a slug ("Get started" -> "get-started"). */
-export const sectionId = (section: { id?: string; title?: unknown }): string =>
-  section.id || String(section.title ?? 'section').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const sectionId = (section: { id?: string; title?: unknown }): string => section.id || slug(section.title ?? 'section');
+
+/** Whether a navigation item is a nested group: it has child items of its own. */
+export const isGroup = (item: NavNode): boolean => !!(item.items && item.items.length);
+
+/** A nested group's id: its own, or its parent's id and its label as a slug ("settings" + "Advanced" -> "settings-advanced"). */
+export const groupId = (item: NavNode, parent: string): string => item.id || `${parent}-${slug(item.label)}`;
+
+/** Whether `current` is the link of one of these items, at any depth. */
+export const holdsCurrent = (items: NavNode[] | undefined, current: string | undefined): boolean =>
+  current !== undefined && !!items && items.some((item) => item.href === current || holdsCurrent(item.items, current));
+
+/** Every section and nested group of a navigation menu, by id, and whether the current page is inside it. */
+export function menuGroups(sections: { id?: string; title?: unknown; items?: NavNode[] }[], current?: string): [string, boolean][] {
+  const all: [string, boolean][] = [];
+  const walk = (items: NavNode[], parent: string) => items.forEach((item) => {
+    if (!isGroup(item)) return;
+    const gid = groupId(item, parent);
+    all.push([gid, holdsCurrent(item.items, current)]);
+    walk(item.items as NavNode[], gid);
+  });
+  sections.forEach((section) => {
+    const sid = sectionId(section);
+    all.push([sid, holdsCurrent(section.items, current)]);
+    walk(section.items || [], sid);
+  });
+  return all;
+}
+
+/** Which sections and groups start open: as `defaultOpen` says, and always the ones the current page is in. */
+export const menuOpenState = (sections: { id?: string; title?: unknown; items?: NavNode[] }[], current: string | undefined, defaultOpen: boolean | Record<string, boolean> | undefined): Record<string, boolean> =>
+  Object.fromEntries(menuGroups(sections, current).map(([gid, home]) => [gid, home || startsOpen(defaultOpen, gid)]));
 
 /** Whether a section starts open: true / false for all, or a map of id -> open (missing = open). */
 export const startsOpen = (defaultOpen: boolean | Record<string, boolean> | undefined, id: string): boolean =>
@@ -57,9 +93,10 @@ export function menuFocus(event: FocusEvent, menu: HTMLElement): void {
  * at the ends) and Home / End to the first / last, in every kind.
  *  - Navigation (the WAI-ARIA disclosure navigation pattern, with its
  *    optional keys): Tab still goes link by link. The rows are the section
- *    titles and the links in open sections; Right on a section opens it, or
- *    goes to its first link; Left closes it, or goes from a link up to its
- *    section. Enter follows a link; Enter or Space opens a section.
+ *    and group titles and the links in open ones; Right on a section or group
+ *    opens it, or goes to its first row; Left closes it, or goes up to the
+ *    one it is in. Enter or Space follows a link (Space too, as in the
+ *    WAI-ARIA navigation tree) and opens a section.
  *  - Actions (the WAI-ARIA menu pattern): one Tab stop that follows the
  *    focus; typing a letter goes to the next item starting with it; Enter or
  *    Space runs the item.
@@ -106,28 +143,37 @@ function navKeydown(event: KeyboardEvent, nav: HTMLElement): boolean {
   const rows = Array.from(nav.querySelectorAll<HTMLElement>('.menu-title, .menu-item'))
     .filter((row) => !row.closest('.menu-section[data-open="false"] .menu-items'));
   if (!rows.length) return false;
+  // The section or nested group the key was pressed in (its own heading, or a row of its list).
   const section = target.closest<HTMLElement>('.menu-section');
   // The chevron beside a linked title counts as that title's row.
   const onHeading = !!target.closest('.menu-heading');
-  const title = section && section.querySelector<HTMLElement>('.menu-title');
+  const title = section && section.querySelector<HTMLElement>(':scope > .menu-heading .menu-title');
   const at = rows.indexOf(onHeading && title ? title : target);
-  const focus = (row: HTMLElement | undefined) => { if (row) row.focus(); };
-  const toggle = () => { const button = section && section.querySelector<HTMLElement>('.menu-toggle'); if (button) button.click(); };
+  const focus = (row: Element | null | undefined) => { if (row) (row as HTMLElement).focus(); };
+  const toggle = () => { const button = section && section.querySelector<HTMLElement>(':scope > .menu-heading .menu-toggle'); if (button) button.click(); };
   const isOpen = !!section && section.getAttribute('data-open') !== 'false';
+  const outer = section && section.parentElement ? section.parentElement.closest<HTMLElement>('.menu-section') : null;
 
   switch (event.key) {
     case 'ArrowDown': focus(rows[(at + 1) % rows.length]); break;
     case 'ArrowUp': focus(rows[at <= 0 ? rows.length - 1 : at - 1]); break;
     case 'Home': focus(rows[0]); break;
     case 'End': focus(rows[rows.length - 1]); break;
+    case ' ':
+      // Space follows a link as Enter does (buttons take Space by themselves).
+      if (target.tagName !== 'A') return false;
+      target.click();
+      break;
     case 'ArrowRight':
       if (!onHeading || !section) return false;
       if (!isOpen) toggle();
-      else focus(section.querySelector<HTMLElement>('.menu-item') || undefined);
+      else focus(section.querySelector(':scope > .menu-items .menu-title, :scope > .menu-items .menu-item'));
       break;
     case 'ArrowLeft':
       if (!section) return false;
-      if (onHeading) { if (isOpen) toggle(); } else focus(title || undefined);
+      if (!onHeading) focus(title);
+      else if (isOpen) toggle();
+      else if (outer) focus(outer.querySelector(':scope > .menu-heading .menu-title'));
       break;
     default: return false;
   }

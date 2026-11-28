@@ -155,6 +155,20 @@ $menu-speed: 0.2s;
     }
   }
 
+  // A nested group (an item with its own items, round 11): a row like the
+  // items around it, a little in, so its title reads as one of them.
+  li > .menu-section {
+    margin-left: 0.75rem;
+
+    > .menu-heading .menu-title {
+      color: var(--nv-text-muted);
+      font-weight: 400;
+
+      &:hover,
+      &[data-active="true"] { color: var(--nv-text); }
+    }
+  }
+
   // Chevron at the start (data-chevron="start", the default since 0.1.0-alpha.17;
   // as Material UI draws it): before the title, › while the section is closed
   // and ⌄ while it is open, a quarter turn between. Every chevron is centered
@@ -209,8 +223,18 @@ $menu-speed: 0.2s;
       background: var(--nv-border);
     }
 
+    // A nested group, 0.75rem in: its chevron sits between the guide line and
+    // the items' words, its title starts where they do (it and the items
+    // around it line up), and its own guide line runs under its chevron.
+    li > .menu-section > .menu-heading {
+      gap: 0;
+
+      .menu-title.menu-toggle::before { margin-right: 0.5625rem; }
+    }
+
     // A divider starts where the items do, right of the guide line.
     li[data-divider] { margin-left: 1.25rem; }
+    li[data-divider] > .menu-section { margin-left: -0.5rem; }
     li[data-divider] .menu-item { width: 100%; margin-left: 0; }
 
     .menu-item {
