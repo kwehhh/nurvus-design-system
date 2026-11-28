@@ -78,8 +78,11 @@ Themes nest (`<nav data-theme="tokyo-neon">` inside a light page), and your own 
 ### New in 0.1.0-alpha.15
 - **`Icon`**: icons drawn for NURVUS on a 24-unit grid, in the text color, **1em by default** so an icon is as big as the text it sits in (`<Icon name="search" />`; `label` for an icon that stands alone). Names are typed (`IconName`); `ICONS` / `ICON_NAMES` list them. Same markup in `@nurvus/ui/respawn`.
 
+### New in 0.1.0-alpha.20
+- **`Tree` is folded into `Menu`**: the separate `Tree` component, its export and its page are gone. Its rows to pick from (one Tab stop, a picked row, `activePath`, `onClick(event, path)`, `itemRenderer`) are `Menu kind="tree"`, the same markup as before. `import { Tree }` becomes `<Menu kind="tree" … />` (React) or `Menu({ kind: 'tree', … })` (Respawn); the item type is `MenuTreeItem`. Tree's last version as its own component is in commit `fa52acb`.
+
 ### New in 0.1.0-alpha.19
-- **`Menu` nested groups**: any navigation item can have its own `items`, as deep as you like (Tree's shape). A group opens and closes like a section (its chevron between the guide line and the words, its title lined up with the items around it, its own guide line); with an `href` its title is a link too. → opens a group, ← closes it or goes up; the current page opens every group it is in. Same markup in Respawn.
+- **`Menu` nested groups**: any navigation item can have its own `items`, as deep as you like. A group opens and closes like a section (its chevron between the guide line and the words, its title lined up with the items around it, its own guide line); with an `href` its title is a link too. → opens a group, ← closes it or goes up; the current page opens every group it is in. Same markup in Respawn.
 - **`Menu`: Space follows a link** as Enter does (the WAI-ARIA navigation tree), so every row answers both keys; a section title that is the current page is now `aria-current="page"` too.
 - Quick start: `createRoot` (React 18 and 19; `ReactDOM.render` is gone in React 19).
 

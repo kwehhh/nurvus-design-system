@@ -3,13 +3,13 @@ import CONSTANT from '../constants';
 import { treeKeydown } from '../tree';
 import { spawn, Child, ElementProps, Style } from './spawn';
 import { updatable, NurvusElement } from './update';
-import '../components/Tree/Tree.scss';
+import '../components/Menu/MenuTree.scss';
 
-export interface TreeItem {
+export interface MenuTreeItem {
   /** What the row shows (unless itemRenderer draws it). */
   label?: Child;
   /** Child rows, shown indented under this one. */
-  items?: TreeItem[];
+  items?: MenuTreeItem[];
   /** Custom class name for this row. */
   className?: string;
   /** Inline style for this row. */
@@ -18,13 +18,13 @@ export interface TreeItem {
   [key: string]: any;
 }
 
-export interface TreeProps extends ElementProps {
+export interface MenuTreeBaseProps extends ElementProps {
   /** The rows to render; each can have child `items`. */
-  items?: TreeItem[];
+  items?: MenuTreeItem[];
   /** The active row as a path of indexes, e.g. [2, 0] = the first child of the third row. */
   activePath?: number[];
   /** Draws a row's content instead of its label. */
-  itemRenderer?: (item: TreeItem) => Child;
+  itemRenderer?: (item: MenuTreeItem) => Child;
   /** Called when a row is clicked (or picked with Enter or Space), after it is marked active, with the event and its path. */
   onClick?: (event: MouseEvent, path: number[]) => void;
   /** Deepest level that still indents. Deeper rows stay at that indent. */
@@ -34,16 +34,17 @@ export interface TreeProps extends ElementProps {
 }
 
 /**
- * A nested list of rows to pick from, like a layers panel. Rows indent by
+ * Menu kind: "tree" (inside Menu; the public Tree component until round 11,
+ * last in commit fa52acb). A nested list of rows to pick from, like a layers panel. Rows indent by
  * depth and the active one is highlighted. A click (or Enter / Space) marks
  * that row active (in place: the element stays the same) and calls
  * onClick(event, path); the arrow keys move between rows. To set the active
  * row from code: tree.update({ activePath: [1] }).
  */
-export default function Tree(props: TreeProps = {}): NurvusElement<HTMLDivElement, TreeProps> {
+export default function MenuTree(props: MenuTreeBaseProps = {}): NurvusElement<HTMLDivElement, MenuTreeBaseProps> {
   return updatable(({
     activePath = [], className, itemRenderer, items, maxIndentDepth = 6, onClick, label = 'Tree', children: _children, ...rest
-  }: TreeProps, keep) => {
+  }: MenuTreeBaseProps, keep) => {
     const rows: { el: HTMLElement; path: string }[] = [];
     const markActive = (path: number[]) => {
       const key = path.join();
@@ -54,7 +55,7 @@ export default function Tree(props: TreeProps = {}): NurvusElement<HTMLDivElemen
       });
     };
 
-    const renderItems = (list: TreeItem[] | undefined, active: number[], path: number[] = []): HTMLElement[] => {
+    const renderItems = (list: MenuTreeItem[] | undefined, active: number[], path: number[] = []): HTMLElement[] => {
       if (!list) return [];
       return list.flatMap((item, i) => {
         const { className: itemClassName, label: itemLabel, style } = item;
@@ -62,7 +63,7 @@ export default function Tree(props: TreeProps = {}): NurvusElement<HTMLDivElemen
         const isActive = active.length === 1 && active[0] === i;
         const [first, ...remainingPath] = active;
         const nextPath = [...path, i];
-        // Clamped so a deep tree cannot indent the label out of a narrow panel (see Tree.scss).
+        // Clamped so a deep tree cannot indent the label out of a narrow panel (see MenuTree.scss).
         const depth = Math.min(path.length, maxIndentDepth);
         const el = spawn({
           className: classNames(itemClassName, 'tree-item', CONSTANT.CLASS_PREFIX),

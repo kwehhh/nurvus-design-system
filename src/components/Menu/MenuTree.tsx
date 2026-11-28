@@ -2,13 +2,13 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import { treeKeydown } from '../../tree';
-import './Tree.scss';
+import './MenuTree.scss';
 
-export interface TreeItem {
+export interface MenuTreeItem {
   /** What the row shows (unless itemRenderer draws it). */
   label?: React.ReactNode;
   /** Child rows, shown indented under this one. */
-  items?: TreeItem[];
+  items?: MenuTreeItem[];
   /** Custom class name for this row. */
   className?: string;
   /** Inline style for this row. */
@@ -17,13 +17,13 @@ export interface TreeItem {
   [key: string]: any;
 }
 
-export interface TreeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onClick'> {
+export interface MenuTreeBaseProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onClick'> {
   /** The rows to render; each can have child `items`. */
-  items?: TreeItem[];
+  items?: MenuTreeItem[];
   /** The active row as a path of indexes, e.g. [2, 0] = the first child of the third row. */
   activePath?: number[];
   /** Draws a row's content instead of its label. */
-  itemRenderer?: (item: TreeItem) => React.ReactNode;
+  itemRenderer?: (item: MenuTreeItem) => React.ReactNode;
   /** Called when a row is clicked (or picked with Enter or Space), with the event and that row's path. */
   onClick?: (event: React.MouseEvent<HTMLDivElement>, path: number[]) => void;
   /**
@@ -38,12 +38,13 @@ export interface TreeProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'o
 }
 
 /**
- * A nested list of rows to pick from, like a layers panel. Rows indent by
+ * Menu kind="tree" (inside Menu; the public Tree component until round 11,
+ * last in commit fa52acb). A nested list of rows to pick from, like a layers panel. Rows indent by
  * depth, the active one is highlighted, and a click reports the row's path.
  * By keyboard (the WAI-ARIA tree pattern): Tab reaches the active row, the
  * arrow keys move between rows, Enter or Space picks one.
  */
-export default function Tree({
+export default function MenuTree({
   activePath = [],
   className,
   itemRenderer,
@@ -54,7 +55,7 @@ export default function Tree({
   onKeyDown,
   children: _children,
   ...props
-}: TreeProps) {
+}: MenuTreeBaseProps) {
   const handleClick = (event: React.MouseEvent<HTMLDivElement>, path: number[]) => {
     event.stopPropagation();
     if (onClick) onClick(event, path);
@@ -63,7 +64,7 @@ export default function Tree({
   const activeKey = activePath.join();
   const tabKey = activeKey && findPath(items, activePath) ? activeKey : '0';
 
-  const renderItems = (list: TreeItem[] | undefined, active: number[], path: number[] = []): React.ReactNode => {
+  const renderItems = (list: MenuTreeItem[] | undefined, active: number[], path: number[] = []): React.ReactNode => {
     if (!list) return null;
     return list.map((item, i) => {
       const { className: itemClassName, label: itemLabel, style } = item;
@@ -72,7 +73,7 @@ export default function Tree({
       const [first, ...remainingPath] = active;
       const nextPath = [...path, i];
       // Clamped so a deep tree cannot indent the label out of a narrow panel.
-      // The px maths lives in Tree.scss against spacing tokens; JS only supplies depth.
+      // The px maths lives in MenuTree.scss against spacing tokens; JS only supplies depth.
       const depth = Math.min(path.length, maxIndentDepth);
       const hasChildren = !!(item.items && item.items.length);
 
@@ -114,7 +115,7 @@ export default function Tree({
 }
 
 /** Whether `path` names a row in `items`. */
-function findPath(items: TreeItem[] | undefined, path: number[]): boolean {
+function findPath(items: MenuTreeItem[] | undefined, path: number[]): boolean {
   let list = items;
   for (let i = 0; i < path.length; i += 1) {
     const item = list && list[path[i]];

@@ -11,7 +11,7 @@ import './components/Grid/Grid.scss';
 import './components/Link/Link.scss';
 import './components/Icon/Icon.scss';
 import './components/Loader/Loader.scss';
-import './components/Tree/Tree.scss';
+import './components/Menu/MenuTree.scss';
 import './components/Menu/Menu.scss';
 import './components/Dropdown/Dropdown.scss';
 import './components/Anchor/Anchor.scss';

@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import { sectionId, groupId, isGroup, menuGroups, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind } from '../../menu';
-import Tree, { TreeProps, TreeItem } from '../Tree/Tree';
+import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
 import './Menu.scss';
 
 export type { MenuKind };
@@ -20,7 +20,7 @@ export interface MenuItem {
   divider?: boolean;
   /**
    * Navigation: child items, which make this item a nested group that opens
-   * and closes like a section, as deep as you like (Tree's shape). With an
+   * and closes like a section, as deep as you like. With an
    * `href` its label is a link too.
    */
   items?: MenuItem[];
@@ -43,7 +43,7 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
   /**
    * What the menu is, which decides what screen readers hear and which keys
    * work: 'nav' (links: a navigation landmark), 'actions' (commands: a menu
-   * of buttons) or 'tree' (rows to pick from, with Tree's props). Left out,
+   * of buttons) or 'tree' (rows to pick from, like layers). Left out,
    * it follows the props: navigation if any item has an href, actions if none
    * has, a tree for `items`.
    */
@@ -66,13 +66,13 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
    */
   chevron?: 'start' | 'end';
   /** Tree: the rows, each with optional child `items`. */
-  items?: TreeItem[];
+  items?: MenuTreeItem[];
   /** Tree: the picked row as a path of indexes, e.g. [2, 0] = the first child of the third row. */
   activePath?: number[];
   /** Tree: called when a row is picked (a click, Enter or Space), with the event and the row's path. */
   onClick?: (event: React.MouseEvent<HTMLDivElement>, path: number[]) => void;
   /** Tree: draws a row's content instead of its label. */
-  itemRenderer?: (item: TreeItem) => React.ReactNode;
+  itemRenderer?: (item: MenuTreeItem) => React.ReactNode;
   /** Tree: the deepest level that still indents. */
   maxIndentDepth?: number;
   /** What screen readers call the menu ("Pages", "Actions", "Layers"). */
@@ -85,8 +85,9 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
 
 /** Menu's props for navigation and actions. */
 export type MenuListProps = Omit<MenuProps, 'items' | 'activePath' | 'onClick' | 'itemRenderer' | 'maxIndentDepth'>;
-/** Menu kind="tree": Tree's props (Tree is the same thing under its own name). */
-export type MenuTreeProps = TreeProps & { kind: 'tree' };
+/** Menu kind="tree": a tree's props (until round 11 also the public Tree component). */
+export type MenuTreeProps = MenuTreeBaseProps & { kind: 'tree' };
+export type { MenuTreeItem };
 
 /**
  * One component for lists of things to go to, do or pick. The items decide
@@ -94,14 +95,14 @@ export type MenuTreeProps = TreeProps & { kind: 'tree' };
  *  - links: site navigation (sections that open and close, nested groups as
  *    deep as you like, the current page marked), and Tab goes link by link;
  *  - actions: a menu of commands, one Tab stop, the arrow keys move;
- *  - kind="tree": a tree to pick a row from, like layers (see Tree).
+ *  - kind="tree": a tree to pick a row from, like layers (the WAI-ARIA tree).
  * Up and Down move between items in all three.
  */
 export default function Menu(props: MenuProps) {
   const kind = menuKind(props);
   if (kind === 'tree') {
     const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, ...tree } = props;
-    return <Tree { ...(tree as TreeProps) } />;
+    return <MenuTree { ...(tree as MenuTreeBaseProps) } />;
   }
   const { label = kind === 'actions' ? 'Actions' : 'Pages', items: _i, activePath: _a, onClick: _o, itemRenderer: _r, maxIndentDepth: _m, ...rest } = props;
   return kind === 'actions' ? <MenuActions label={ label } { ...rest } /> : <MenuNav label={ label } { ...rest } />;

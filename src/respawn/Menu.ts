@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { sectionId, groupId, isGroup, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind } from '../menu';
-import Tree, { TreeProps } from './Tree';
+import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import '../components/Menu/Menu.scss';
@@ -57,14 +57,14 @@ interface MenuBaseProps extends ElementProps {
 }
 
 export interface MenuProps extends MenuBaseProps {
-  /** What the menu is: 'nav' (links), 'actions' (commands) or 'tree' (rows to pick from, with Tree's props). Left out, it follows the props. */
+  /** What the menu is: 'nav' (links), 'actions' (commands) or 'tree' (rows to pick from, like layers). Left out, it follows the props. */
   kind?: MenuKind;
   /** Tree: the rows, each with optional child `items`. */
-  items?: TreeProps['items'];
+  items?: MenuTreeBaseProps['items'];
   /** Tree: the picked row as a path of indexes. */
   activePath?: number[];
   /** Tree: draws a row's content instead of its label. */
-  itemRenderer?: TreeProps['itemRenderer'];
+  itemRenderer?: MenuTreeBaseProps['itemRenderer'];
   /** Tree: the deepest level that still indents. */
   maxIndentDepth?: number;
 }
@@ -74,21 +74,22 @@ export interface MenuListProps extends MenuBaseProps {
   /** 'nav' or 'actions'; left out, it follows the items. */
   kind?: 'nav' | 'actions';
 }
-/** Menu kind: 'tree': Tree's props. */
-export type MenuTreeProps = TreeProps & { kind: 'tree' };
+/** Menu kind: 'tree': a tree's props (until round 11 also the public Tree component). */
+export type MenuTreeProps = MenuTreeBaseProps & { kind: 'tree' };
+export type { MenuTreeItem };
 
 /**
  * One component for lists of things to go to, do or pick, the same markup as
  * the React Menu. The items decide what it is, and screen readers hear it so:
  * links make navigation (sections open and close in place; update({ current })
  * marks another page), actions make a menu of commands (one Tab stop, the
- * arrow keys move), kind: 'tree' makes a Tree.
+ * arrow keys move), kind: 'tree' makes a tree to pick a row from (layers).
  */
 export default function Menu(props: MenuProps = { sections: [] }): NurvusElement<HTMLElement, MenuProps> {
   const kind = menuKind(props || {});
   if (kind === 'tree') {
     const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, ...tree } = props;
-    return Tree(tree as TreeProps) as any;
+    return MenuTree(tree as MenuTreeBaseProps) as any;
   }
   if (kind === 'actions') return MenuActions(props as MenuListProps) as any;
   return updatable<HTMLElement, MenuListProps>(({
