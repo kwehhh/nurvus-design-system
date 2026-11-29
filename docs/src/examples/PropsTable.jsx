@@ -48,7 +48,7 @@ export default function PropsTable({ props }) {
   if (!rows.length) return <Text as="p" variant="caption" tone="muted">This component documents no props.</Text>;
 
   return (
-    <div className="dx-table-scroll">
+    <div className="dx-table-scroll" data-label="Props">
       <Table
         className="dx-props"
         columns={ [

@@ -5,6 +5,7 @@ import { useRoute, href } from './router';
 import { useFramework, setFramework } from './framework';
 import Header from './components/Header';
 import PageAnchor from './components/PageAnchor';
+import useScrollBoxes from './components/scrollBoxes';
 import Sidebar from './components/Sidebar';
 import NotFound from './pages/NotFound';
 import Home from './pages/Home';
@@ -108,6 +109,8 @@ export default function App() {
   // ⌘B (Ctrl+B elsewhere) shows and hides the sidebar, as in VS Code; not
   // while typing (where it means bold). Esc closes the phone drawer. When the
   // navigation closes with focus inside it, focus goes back to the button.
+  const mainRef = React.useRef(null);
+  useScrollBoxes(mainRef);
   const toggleRef = React.useRef(toggleNav);
   toggleRef.current = toggleNav;
   React.useEffect(() => {
@@ -153,7 +156,7 @@ export default function App() {
       <div className="dx-layout" data-nav={ collapsed ? 'collapsed' : 'shown' }>
         <Sidebar current={ current } framework={ framework } open={ menuOpen } onNavigate={ () => setMenuOpen(false) } />
         <div className="dx-scrim" data-open={ menuOpen } onClick={ () => setMenuOpen(false) } />
-        <main className="dx-main">
+        <main className="dx-main" ref={ mainRef }>
           <div className="dx-main-grid">
             { page }
             <PageAnchor route={ title } />

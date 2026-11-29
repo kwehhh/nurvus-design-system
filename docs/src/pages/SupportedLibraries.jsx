@@ -30,16 +30,18 @@ export default function SupportedLibraries() {
         {' '}<a href={ href('Components') }>React</a> and <a href={ href('Respawn') }>Respawn</a> (plain DOM, no React).
         The themes work everywhere.
       </p>
-      <Table
-        className="gd-api"
-        columns={ [
-          { dataKey: 'what', title: 'Library' },
-          { dataKey: 'level', title: 'Support', render: (v) => LEVEL[v] },
-          { dataKey: 'how', title: 'How', render: (v) => <code>{ v }</code> },
-          { dataKey: 'note', title: 'Notes' },
-        ] }
-        data={ ROWS }
-      />
+      <div className="dx-table-scroll" data-label="Supported libraries">
+        <Table
+          className="gd-api"
+          columns={ [
+            { dataKey: 'what', title: 'Library' },
+            { dataKey: 'level', title: 'Support', render: (v) => LEVEL[v] },
+            { dataKey: 'how', title: 'How', render: (v) => <code>{ v }</code> },
+            { dataKey: 'note', title: 'Notes' },
+          ] }
+          data={ ROWS }
+        />
+      </div>
 
       <h2 className="gd-h2">Browsers</h2>
       <p className="gd-p">

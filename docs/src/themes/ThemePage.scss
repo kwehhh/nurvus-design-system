@@ -307,7 +307,7 @@ $tp-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monos
     color: var(--nv-text);
   }
 
-  td:nth-child(2) { white-space: nowrap; }
+  td:nth-child(-n + 2) { white-space: nowrap; } // the token and its value stay whole (round 13)
 }
 
 .tp-contrast {
@@ -320,3 +320,19 @@ $tp-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monos
 }
 
 .tp-na { color: var(--nv-text-subtle); }
+
+// On a phone (round 13): what each surface is for goes under its token and
+// value, so the row fits the screen; the editor mock drops its file list so
+// the code has the room; the component preview is one column.
+@media (max-width: 760px) {
+  .tp-mock-body { grid-template-columns: 44px minmax(0, 1fr); }
+  .tp-mock-sidebar { display: none; }
+  .tp-components { grid-template-columns: minmax(0, 1fr); }
+
+  .tp-legend li {
+    grid-template-columns: 22px max-content 1fr;
+    row-gap: 2px;
+
+    > span:last-child { grid-column: 2 / -1; color: var(--nv-text-muted); }
+  }
+}

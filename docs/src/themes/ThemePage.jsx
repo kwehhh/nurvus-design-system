@@ -139,33 +139,35 @@ function TokenTable({ theme }) {
     g.roles.push(role);
   });
   return (
-    <table className="tp-tokens">
-      <thead>
-        <tr><th>Token</th><th>Value</th><th>What it is for</th><th>Contrast (WCAG)</th></tr>
-      </thead>
-      { groups.map((g) => (
-        <tbody key={ g.name }>
-          <tr className="tp-group"><th colSpan={ 4 }>{ g.name }</th></tr>
-          { g.roles.map((role) => {
-            const rows = checks.filter((c) => c.token === role);
-            return (
-              <tr key={ role }>
-                <td><code>--nv-{ role }</code></td>
-                <td><span className="tp-chip" style={ { background: theme.colors[role] } } /> <span className="tp-hex">{ theme.colors[role] }</span></td>
-                <td>{ themeRoles[role].use }</td>
-                <td className="tp-contrast">
-                  { rows.length ? rows.map((c) => (
-                    <div key={ c.against } data-pass={ c.pass }>
-                      { c.pass ? '✓' : '✗' } { c.ratio.toFixed(2) }:1 on { c.against } <span>(min { c.min })</span>
-                    </div>
-                  )) : <span className="tp-na">—</span> }
-                </td>
-              </tr>
-            );
-          }) }
-        </tbody>
-      )) }
-    </table>
+    <div className="dx-table-scroll" data-label="Tokens">
+      <table className="tp-tokens">
+        <thead>
+          <tr><th>Token</th><th>Value</th><th>What it is for</th><th>Contrast (WCAG)</th></tr>
+        </thead>
+        { groups.map((g) => (
+          <tbody key={ g.name }>
+            <tr className="tp-group"><th colSpan={ 4 }>{ g.name }</th></tr>
+            { g.roles.map((role) => {
+              const rows = checks.filter((c) => c.token === role);
+              return (
+                <tr key={ role }>
+                  <td><code>--nv-{ role }</code></td>
+                  <td><span className="tp-chip" style={ { background: theme.colors[role] } } /> <span className="tp-hex">{ theme.colors[role] }</span></td>
+                  <td>{ themeRoles[role].use }</td>
+                  <td className="tp-contrast">
+                    { rows.length ? rows.map((c) => (
+                      <div key={ c.against } data-pass={ c.pass }>
+                        { c.pass ? '✓' : '✗' } { c.ratio.toFixed(2) }:1 on { c.against } <span>(min { c.min })</span>
+                      </div>
+                    )) : <span className="tp-na">—</span> }
+                  </td>
+                </tr>
+              );
+            }) }
+          </tbody>
+        )) }
+      </table>
+    </div>
   );
 }
 
