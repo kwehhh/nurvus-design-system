@@ -3,9 +3,67 @@ import { Table } from '@nurvus/ui';
 import Logo, { Wordmark, LOGO_MOTIONS } from '../components/Logo';
 import MotionToggle from '../components/MotionToggle';
 import { useBrandFx, Burst } from '../components/brandFx';
+import { DEMO } from '../demo';
+import { href } from '../router';
 import './Guides.scss';
 import './AnimatedType.scss'; // .at-controls, .at-replay
 import './Brand.scss';
+
+// The story (round 13, the user: "some background on its meaning…
+// sophisticated but simple to understand… a section explains the colors… a
+// full comprehensive story"). Where the name came from is left out on purpose.
+
+/** The mark, read: what each part stands for. */
+const READING = [
+  { part: 'A circle', means: 'An interconnected ecosystem: nothing in it stands alone.' },
+  { part: 'Separate segments', means: 'Independent, reusable components. Each works on its own; together they make the whole.' },
+  { part: 'A whirlpool', means: 'Energy, motion and continuous evolution.' },
+  { part: 'Organic curves', means: 'Creativity, adaptability and imagination.' },
+  { part: 'Two exact rings', means: 'Architecture, engineering and structure: the free curves follow two concentric rings.' },
+  { part: 'An open center', means: 'Possibility: room to explore, to add and to grow.' },
+  { part: 'Asymmetry', means: 'Personality inside an organized system.' },
+  { part: 'The wordmark', means: 'Precision and confidence: wide, calm capitals that stay still while the mark moves.' },
+];
+
+/** The brand colors, picked from the mark's own gradients (and the wordmark's navy). */
+const COLORS = [
+  { name: 'Indigo', hex: '#4664EE', means: 'Engineering, intelligence and technical depth. Most of the ring settles into it.' },
+  { name: 'Electric blue', hex: '#259CEA', means: 'Technology, precision and reliability.' },
+  { name: 'Turquoise', hex: '#42E2C9', means: 'Adaptability, connection and life: the fresh edge of the currents.' },
+  { name: 'Violet', hex: '#923CE9', means: 'Imagination, curiosity and experimentation.' },
+  { name: 'Pink', hex: '#EE74B8', means: 'Personality, expression and creative energy.' },
+  { name: 'Deep navy', hex: '#0B1326', means: 'Focus, depth and the unknown: the space the mark turns in, and the wordmark on light backgrounds.' },
+];
+
+/** What NURVUS stands for, and where each shows in NURVUS UI. */
+const PILLARS = [
+  { name: 'Interconnection', means: 'Everything is part of something greater.', here: 'Every color is a theme token, so one change reaches every component.' },
+  { name: 'Engineering', means: 'Complexity made manageable through thoughtful architecture.', here: 'Typed props, the same markup in React and Respawn, and accessibility tested on every component.' },
+  { name: 'Creativity', means: 'Technology should inspire, not merely function.', here: 'Seven themes, an animated mark, and motion with a purpose.' },
+  { name: 'Exploration', means: 'Curiosity without unnecessary boundaries.', here: 'Theme Studio: make a theme of your own and check its contrast as you go.' },
+  { name: 'Evolution', means: 'Systems are never truly finished.', here: 'Small releases, each one tested before it ships.' },
+];
+
+/** The mark with its five readings around it (a static mark, so the labels stay on their parts). */
+function Anatomy() {
+  return (
+    <figure className="br-anatomy">
+      <div className="br-anatomy-grid">
+        <div className="br-anatomy-mark">
+          <Logo id="br-anatomy" />
+          <span className="br-anatomy-core">Open potential</span>
+        </div>
+        <ul className="br-anatomy-tags">
+          <li data-at="tl"><strong>Interconnection</strong><span>One ring: every piece touches the next.</span></li>
+          <li data-at="tr"><strong>Creative energy</strong><span>Violet and pink flare where the current turns.</span></li>
+          <li data-at="bl"><strong>Continuous flow</strong><span>Currents that never stop moving.</span></li>
+          <li data-at="br"><strong>Evolution</strong><span>Pieces of every size, still growing.</span></li>
+        </ul>
+      </div>
+      <figcaption className="dx-sr-only">The NURVUS mark, read from the outside in; at its open center, open potential.</figcaption>
+    </figure>
+  );
+}
 
 const FILES = [
   { file: 'nurvus-logo.svg', what: 'The logo: the mark with the wordmark in light lettering (#F4F5F8), for dark backgrounds.' },
@@ -99,8 +157,89 @@ export default function Brand() {
     <div className="dx-page gd br">
       <h1 className="dx-page-title">Brand</h1>
       <p className="dx-lede">
-        The NURVUS logo, its letters, and how it moves. A vortex of currents: blue, cyan, violet and pink segments
-        turning around an open center, over a wide, calm wordmark.
+        What NURVUS means, how it looks and how it moves: the story behind the name, the mark and its colors, then
+        the files and how to use them.
+      </p>
+
+      <section className="br-statement" aria-label="NURVUS in one paragraph">
+        <p className="br-tagline">Creativity meets structure.</p>
+        <p>
+          NURVUS is where engineering, design and imagination meet, and keep evolving. Its mark is a ring of
+          independent parts working as one: free, organic shapes for creativity, an exact order underneath for
+          structure. It is a place to build, to experiment, and to find out what is possible when technology and
+          imagination work together.
+        </p>
+      </section>
+
+      <h2 className="gd-h2">The name</h2>
+      <p className="gd-p br-say">Say it like <em>nervous</em>.</p>
+      <p className="gd-p br-prose">
+        A nervous system is a network. It carries signals between many separate parts so they act as one body: a
+        touch in one place, a response everywhere it matters. That is the idea behind NURVUS, and it is what a design
+        system does for a product. Change one color or one component, and every screen that uses it answers together.
+      </p>
+      <p className="gd-p br-prose">
+        NURVUS isn&apos;t a dictionary word. Its meaning comes from its sound, from the work built under it, and from
+        how that work is put together: independent pieces that connect into something larger.
+      </p>
+      <p className="gd-p br-prose">
+        It is also where the site&apos;s line comes from, <strong>Every pixel has a pulse.</strong> Nothing on the
+        screen stands alone: each part is wired to the system behind it, and answers when it changes.
+      </p>
+
+      <h2 className="gd-h2">The mark</h2>
+      <p className="gd-p br-prose">
+        A ring of currents around an open center. Its curves are free, but they follow two exact rings: creativity
+        on the surface, structure underneath. Read it from the outside in.
+      </p>
+      <Anatomy />
+      <h3 className="gd-h3">What each part stands for</h3>
+      <Table className="br-reading" columns={ [{ dataKey: 'part', title: 'In the mark' }, { dataKey: 'means', title: 'It stands for' }] } data={ READING.map((r) => ({ ...r, key: r.part })) } />
+      <p className="gd-p br-prose">
+        Each segment can also be read as a project: NURVUS UI is one, and more grow around it. The whole is greater
+        than the sum of its parts.
+      </p>
+
+      <h2 className="gd-h2">The colors</h2>
+      <p className="gd-p br-prose">
+        Picked from the mark&apos;s own gradients. The palette is expressive on purpose, not the usual corporate
+        blue: it holds both the engineer and the designer. The cool colors carry the structure, the warm ones the
+        creativity, and they meet in one current.
+      </p>
+      <div className="br-spectrum" aria-hidden="true">
+        <span className="br-spectrum-bar" />
+        <span className="br-spectrum-ends"><span>Structure</span><span>Creativity</span></span>
+      </div>
+      <ul className="br-colors">
+        { COLORS.map((c) => (
+          <li key={ c.hex }>
+            <span className="br-chip" style={ { background: c.hex } } aria-hidden="true" />
+            <span className="br-color-text">
+              <span className="br-color-head"><strong>{ c.name }</strong> <code>{ c.hex }</code></span>
+              <span>{ c.means }</span>
+            </span>
+          </li>
+        )) }
+      </ul>
+      <p className="gd-p br-prose">
+        The logo keeps these colors in every theme. The interface takes its colors from the theme you choose
+        (see <a href={ href('Themes') }>Themes</a>), and the rainbow in “NURVUS UI” on this site is that theme&apos;s
+        own accent, info, success, warning and danger, so it is checked for contrast in each one.
+      </p>
+
+      <h2 className="gd-h2">What it stands for</h2>
+      <ul className="br-pillars">
+        { PILLARS.map((p) => (
+          <li key={ p.name }>
+            <strong>{ p.name }</strong>
+            <span className="br-pillar-means">{ p.means }</span>
+            <span className="br-pillar-here"><span className="br-pillar-in">In NURVUS UI:</span> { p.here }</span>
+          </li>
+        )) }
+      </ul>
+      <p className="br-closing">
+        NURVUS doesn&apos;t ask you to choose between being a serious engineer and a creative, playful technologist.
+        It gives both sides one identity.
       </p>
 
       <h2 className="gd-h2">The logo</h2>
@@ -150,7 +289,7 @@ export default function Brand() {
       <div className="br-panel br-panel-dark br-wordmark-panel">
         <img src="nurvus-wordmark.svg" alt="NURVUS" className="br-wordmark-img" />
       </div>
-      <Table columns={ [{ dataKey: 'property', title: 'Property' }, { dataKey: 'spec', title: 'Specification' }] } data={ SPECS.map((s) => ({ ...s, key: s.property })) } />
+      <Table className="br-specs" columns={ [{ dataKey: 'property', title: 'Property' }, { dataKey: 'spec', title: 'Specification' }] } data={ SPECS.map((s) => ({ ...s, key: s.property })) } />
       <p className="gd-p">The site's own name, in those letters and the theme's rainbow:</p>
       <div className="br-ui"><Wordmark /></div>
 
@@ -175,10 +314,12 @@ export default function Brand() {
         <FxCard kind="click" />
       </div>
 
-      <p className="gd-note">
-        Options for the logo at small sizes and on white (deeper colors, a small-size cut, a thicker inside, a tile)
-        are drawn side by side on <a href="#/Review">Review</a>.
-      </p>
+      { DEMO && (
+        <p className="gd-note">
+          Options for the logo at small sizes and on white (deeper colors, a small-size cut, a thicker inside, a tile)
+          are drawn side by side on <a href="#/Review">Review</a>.
+        </p>
+      ) }
 
       <h2 className="gd-h2">Using it</h2>
       <ul className="gd-list">

@@ -173,3 +173,218 @@
   .br-sizes { overflow-x: auto; }
   .br-sizes-row { min-width: 44rem; }
 }
+
+// The story (round 13): statement, name, the mark read, colors, pillars.
+// The brand colors here are the logo's own (fixed, like the panels above);
+// everything else uses theme roles.
+
+.br-prose { max-width: 68ch; line-height: 1.65; }
+
+.br-statement {
+  position: relative;
+  overflow: hidden;
+  margin: var(--space--24) 0 var(--space--8);
+  padding: var(--space--24) var(--space--24) var(--space--16) var(--space--32);
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  background: var(--nv-bg-alt);
+
+  // The brand's current down the left edge.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(180deg, #42e2c9, #259cea 30%, #4664ee 55%, #923ce9 80%, #ee74b8);
+  }
+
+  p { max-width: 64ch; margin: 0 0 var(--space--8); color: var(--nv-text-muted); font-size: 17px; line-height: 1.65; }
+
+  .br-tagline {
+    color: var(--nv-text);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+}
+
+.gd-p.br-say { font-size: 18px; color: var(--nv-text); }
+
+// The mark, read: the mark in the middle, a reading at each corner with a
+// hairline to the ring. Narrow (its own width, not the window's), the
+// readings go under the mark in two columns, without lines.
+.br-anatomy {
+  container-type: inline-size;
+  margin: var(--space--16) 0 var(--space--24);
+  padding: var(--space--32) var(--space--24);
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  background: radial-gradient(closest-side, color-mix(in srgb, #4664ee 12%, transparent), transparent 75%) center / 70% 100% no-repeat;
+}
+
+.br-anatomy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(12rem, 34cqi, 18rem) minmax(0, 1fr);
+  grid-template-rows: 1fr 1fr;
+  column-gap: var(--space--32);
+}
+
+.br-anatomy-mark {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  aspect-ratio: 1;
+
+  svg { display: block; width: 100%; height: 100%; }
+}
+
+.br-anatomy-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--nv-text-muted);
+  text-align: center;
+}
+
+.br-anatomy-tags {
+  display: contents;
+  list-style: none;
+
+  li {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    align-self: center;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--nv-text-muted);
+  }
+
+  strong { color: var(--nv-text); font-size: 15px; font-weight: 600; }
+
+  li::after {
+    content: '';
+    position: absolute;
+    top: 0.75em;
+    width: calc(var(--space--32) + 2rem);
+    height: 1px;
+    background: linear-gradient(90deg, var(--nv-border-strong), var(--nv-text-subtle));
+  }
+
+  [data-at="tl"], [data-at="bl"] { grid-column: 1; text-align: right; }
+  [data-at="tr"], [data-at="br"] { grid-column: 3; }
+  [data-at="tl"], [data-at="tr"] { grid-row: 1; }
+  [data-at="bl"], [data-at="br"] { grid-row: 2; }
+  [data-at="tl"]::after, [data-at="bl"]::after { left: calc(100% + 8px); }
+  [data-at="tr"]::after, [data-at="br"]::after { right: calc(100% + 8px); transform: scaleX(-1); }
+}
+
+@container (max-width: 40rem) {
+  .br-anatomy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: var(--space--16);
+  }
+
+  .br-anatomy-mark { grid-column: 1 / -1; grid-row: 1; justify-self: center; width: min(14rem, 100%); margin-bottom: var(--space--8); }
+
+  .br-anatomy-tags {
+    li { text-align: left !important; grid-column: auto !important; grid-row: auto !important; align-self: start; }
+    li::after { display: none; }
+  }
+}
+
+.br-reading { margin-bottom: var(--space--12); }
+.br-reading td:first-child { white-space: nowrap; font-weight: 500; color: var(--nv-text); }
+
+// The colors: the spectrum from structure (cool) to creativity (warm), then each color.
+.br-spectrum { max-width: 720px; margin: var(--space--16) 0 var(--space--16); }
+
+.br-spectrum-bar {
+  display: block;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #42e2c9, #259cea 28%, #4664ee 52%, #923ce9 78%, #ee74b8);
+  box-shadow: inset 0 0 0 1px var(--nv-border);
+}
+
+.br-spectrum-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nv-text-subtle);
+}
+
+.br-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space--16) var(--space--24);
+  max-width: 960px;
+  margin: 0 0 var(--space--16);
+  padding: 0;
+  list-style: none;
+
+  li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space--16); align-items: start; }
+  code { font-size: 13px; color: var(--nv-text-muted); background: none; }
+}
+
+.br-chip {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nv-text) 18%, transparent);
+}
+
+.br-color-text {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--nv-text-muted);
+
+  strong { color: var(--nv-text); font-size: 16px; }
+}
+
+// What it stands for: five pillars, each with where it shows in NURVUS UI.
+.br-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space--12);
+  max-width: 1000px;
+  margin: var(--space--12) 0 var(--space--16);
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    padding: var(--space--16);
+    border: 1px solid var(--nv-border);
+    border-radius: 12px;
+    background: var(--nv-bg-alt);
+  }
+
+  strong { font-size: 16px; color: var(--nv-text); }
+}
+
+.br-pillar-means { color: var(--nv-text); font-size: 14px; line-height: 1.5; }
+.br-pillar-here { margin-top: 4px; color: var(--nv-text-muted); font-size: 13px; line-height: 1.5; }
+.br-pillar-in { font-weight: 600; color: var(--nv-text-muted); }
+
+.br-closing {
+  max-width: 60ch;
+  margin: var(--space--24) 0 var(--space--8);
+  padding-left: var(--space--16);
+  border-left: 3px solid var(--nv-accent);
+  color: var(--nv-text);
+  font-size: 18px;
+  line-height: 1.6;
+}
