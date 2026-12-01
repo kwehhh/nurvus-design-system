@@ -802,10 +802,24 @@ html[data-mode="light"] .nv-wordmark-sheen {
 html[data-motion="paused"] [data-fx="flare"] * { animation: none !important; }
 
 // "Pause motion" (MotionToggle.jsx): pauses every animation on the site for
-// people who want it still (WCAG 2.2.2), remembered between visits.
+// people who want it still (WCAG 2.2.2).
 html[data-motion="paused"] *,
 html[data-motion="paused"] *::before,
 html[data-motion="paused"] *::after { animation-play-state: paused !important; }
+
+// ...except the one-shot entrances, which end by themselves in under 2s (not
+// the looping motion 2.2.2 is about). Frozen on their first frame they hide
+// what they bring in (2026-12-01: the logo pieces start invisible, so with
+// motion paused the header and front-page logos were blank). The logo and
+// the "Letter by letter" text skip theirs and show finished, as with
+// prefers-reduced-motion; the full-page modal runs its 0.3s slide, because
+// it only settles (opens, or closes and drops the dimmer) when the
+// animation ends.
+html[data-motion="paused"] .nv-logo[data-motion="assemble"] .nv-logo-seg,
+html[data-motion="paused"] .at-reveal > span[aria-hidden] { animation: none !important; }
+
+html[data-motion="paused"] .nurvus.portal .mask,
+html[data-motion="paused"] .nurvus.portal .modal { animation-play-state: running !important; }
 
 .dx-motion-toggle {
   display: inline-flex;
