@@ -4,7 +4,12 @@
 
 .hh {
   position: relative;
-  padding: 24px 0 40px;
+  // The clip edge sits 16px outside the content (2026-12-01): the pulse dot
+  // sits right on the left edge, and its ring (3x its 10px) and 14px glow
+  // were cut flat there. 16px is the main area's padding on phones, so there
+  // the clip still stops exactly at the screen edge.
+  margin-inline: -16px;
+  padding: 24px 16px 40px;
   overflow-x: clip; // the glow is wider than a phone; it still rises under the header
 }
 
@@ -245,7 +250,7 @@
 }
 
 @media (max-width: 760px) {
-  .hh { padding: 8px 0 24px; }
+  .hh { padding: 8px 16px 24px; } // 16px sides: the clip-edge room above
   .hh-words { align-items: center; text-align: center; }
   .hh-pm, .hh-actions, .hh-works { justify-content: center; }
   .hh-motion { margin-left: 0; }
