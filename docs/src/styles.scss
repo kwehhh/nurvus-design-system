@@ -161,14 +161,15 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 
 @media (min-width: 761px) {
-  .dx-layout { transition: grid-template-columns $dx-drawer; }
+  // data-slide: only when the button or ⌘B moves it (App.jsx), not a page change.
+  .dx-layout[data-slide] { transition: grid-template-columns $dx-drawer; }
   .dx-layout[data-nav="collapsed"] { grid-template-columns: 0px minmax(0, 1fr); }
-  .dx-layout .dx-sidebar-inner { transition: transform $dx-drawer, opacity $dx-drawer; }
+  .dx-layout[data-slide] .dx-sidebar-inner { transition: transform $dx-drawer, opacity $dx-drawer; }
   .dx-layout[data-nav="collapsed"] .dx-sidebar-inner { transform: translateX(-24px); opacity: 0; }
 }
 
 @media (min-width: 761px) and (prefers-reduced-motion: reduce) {
-  .dx-layout, .dx-layout .dx-sidebar-inner { transition: none; }
+  .dx-layout[data-slide], .dx-layout[data-slide] .dx-sidebar-inner { transition: none; }
 }
 
 .dx-sidebar {

@@ -96,11 +96,26 @@ export default function App() {
   const phone = usePhone();
   const [menuOpen, setMenuOpen] = React.useState(false);
   // Desktop: the sidebar can be collapsed so the page gets the full width.
-  // Not remembered: every visit starts with it shown (index.html).
-  const [collapsed, setCollapsed] = React.useState(false);
+  // The front page starts with it closed, docs pages with it shown (round 16,
+  // the user: "I want the menu bar collapsed on first load"; the landing pages
+  // of shadcn/ui, Material UI and Animate UI have no sidebar). Each keeps its
+  // own state for the visit; arriving on the front page closes it again. Not
+  // remembered between visits (index.html).
+  // On a page change: arriving on the front page closes it, leaving the front
+  // page for a docs page opens it, between docs pages it stays as it was. Worked
+  // out during render (React's "state from the previous render" pattern), so
+  // no frame is ever drawn with the old state. It slides only when the button
+  // or ⌘B moves it, never on a page change (the page would re-wrap through it).
+  const front = !route[0];
+  const routeKey = route.join('/');
+  const [nav, setNav] = React.useState({ key: routeKey, front, collapsed: front, slide: false });
+  if (nav.key !== routeKey) {
+    setNav({ key: routeKey, front, collapsed: front || (nav.front ? false : nav.collapsed), slide: false });
+  }
+  const { collapsed } = nav;
   const toggleNav = () => {
     if (phone) { setMenuOpen((open) => !open); return; }
-    setCollapsed((was) => !was);
+    setNav((n) => ({ ...n, collapsed: !n.collapsed, slide: true }));
   };
   // ⌘B (Ctrl+B elsewhere) shows and hides the sidebar, as in VS Code; not
   // while typing (where it means bold). Esc closes the phone drawer. When the
@@ -149,7 +164,7 @@ export default function App() {
   return (
     <>
       <Header navShown={ navShown } phone={ phone } onMenu={ toggleNav } flow={ flow } />
-      <div className="dx-layout" data-nav={ collapsed ? 'collapsed' : 'shown' }>
+      <div className="dx-layout" data-nav={ collapsed ? 'collapsed' : 'shown' } data-slide={ nav.slide || undefined }>
         <Sidebar current={ current } framework={ framework } open={ menuOpen } onNavigate={ () => setMenuOpen(false) } />
         <div className="dx-scrim" data-open={ menuOpen } onClick={ () => setMenuOpen(false) } />
         <main className="dx-main" ref={ mainRef }>
