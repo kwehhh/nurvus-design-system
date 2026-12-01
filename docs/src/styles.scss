@@ -265,6 +265,10 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 // keeps its own color, and the header turns solid while the drawer is open.
 @media (min-width: 761px) {
   body:has(.dx-header[data-flow="true"]) .dx-sidebar { background: transparent; }
+
+  // No line beside it either (2026-12-01): the see-through header has no
+  // bottom line for it to meet, so it started in mid-air and looked broken.
+  body:has(.dx-header[data-flow="true"]) .dx-sidebar-inner { border-right-color: transparent; }
 }
 
 @media (max-width: 760px) {
