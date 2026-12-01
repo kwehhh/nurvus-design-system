@@ -232,8 +232,13 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 }
 
-// Round 11: the front page (Crown) is a landing page: no "On this page" column.
-.dx-main-grid:has(.hh) {
+// Pages that have no "On this page" column say so in App.jsx's route table
+// (data-anchor="none": the front page, the Components index, Not found,
+// Review), so they get one centered column from their first frame
+// (2026-12-01: the Components index sat 124px left of center beside an empty
+// column). Not keyed off the column itself (:has(.dx-page-anchor)): it fills
+// in after the first paint, so some pages were drawn 124px off for a frame.
+.dx-main-grid[data-anchor="none"] {
   grid-template-columns: minmax(0, 1fr);
   max-width: 1100px;
 

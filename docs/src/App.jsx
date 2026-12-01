@@ -34,11 +34,12 @@ import ThemePage from './pages/ThemePage';
 /**
  * Which page a route shows. Each theme and component page has its own key, so
  * moving between them builds a fresh page (no state or color transitions
- * carried over from the previous one).
+ * carried over from the previous one). `anchor: false` marks a page with no
+ * "On this page" column, so the layout centers it from its first frame.
  */
 function resolve(route) {
   const [section, name, kind, index] = route;
-  if (!section) return { page: <Home />, title: 'Overview', current: href() };
+  if (!section) return { page: <Home />, title: 'Overview', current: href(), anchor: false };
   // Guides that live under Themes. #/Guides/Applying a theme was the first address.
   if ((section === 'Themes' || section === 'Guides') && name === 'Applying a theme' && !kind) return { page: <ApplyingTheme />, title: name, current: href('Themes', name) };
   if (section === 'Themes' && name === 'Theme Studio' && !kind) return { page: <ThemeStudio />, title: name, current: href('Themes', name) };
@@ -49,7 +50,7 @@ function resolve(route) {
   if (section === 'Foundations' && name === 'Brand' && !kind) return { page: <Brand />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Animated type' && !kind) return { page: <AnimatedType />, title: name, current: href('Foundations', name) };
   // Choices for the owner to review (round 8); local dev server only (round 11).
-  if (DEMO && section === 'Review' && !name) return { page: <React.Suspense fallback={ null }><Review /></React.Suspense>, title: 'Review', current: href('Review') };
+  if (DEMO && section === 'Review' && !name) return { page: <React.Suspense fallback={ null }><Review /></React.Suspense>, title: 'Review', current: href('Review'), anchor: false };
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
   if (section === 'Guides' && name === 'Supported libraries' && !kind) return { page: <SupportedLibraries />, title: name, current: href('Guides', name) };
   // Respawn: the guide, then one page per component. #/Guides/Respawn was its first address.
@@ -67,13 +68,13 @@ function resolve(route) {
     const theme = themes.find((t) => t.name === name);
     if (theme) return { page: <ThemePage key={ theme.id } id={ theme.id } />, title: theme.name, current: href('Themes', name) };
   }
-  if (section === 'Components' && !name) return { page: <ComponentsIndex />, title: 'Components', current: href('Components') };
+  if (section === 'Components' && !name) return { page: <ComponentsIndex />, title: 'Components', current: href('Components'), anchor: false };
   if (section === 'Components' && name) {
     const component = components.find((c) => c.name === name);
     if (component && !kind) return { page: <ComponentPage key={ component.name } component={ component } />, title: name, current: href('Components', name), framework: 'react' };
     if (component && kind === 'example' && index !== undefined) return { isolated: <IsolatedExample component={ component } index={ Number(index) } />, title: `${name} example ${index}` };
   }
-  return { page: <NotFound path={ route } />, title: 'Not found', current: null };
+  return { page: <NotFound path={ route } />, title: 'Not found', current: null, anchor: false };
 }
 
 const PHONE = '(max-width: 760px)';
@@ -129,7 +130,7 @@ export default function App() {
     if (!navShown && side.contains(document.activeElement)) { const b = document.querySelector('.dx-header .nav-toggle'); if (b) b.focus(); }
     side.inert = !navShown; // out of the tab order and away from screen readers while hidden
   }, [navShown]);
-  const { page, isolated, title, current, framework: pageFramework } = resolve(route);
+  const { page, isolated, title, current, framework: pageFramework, anchor } = resolve(route);
   // The front page (Crown, round 11): the header goes see-through over it.
   const flow = current === href();
   // A component page in one framework makes it the reader's choice; the sidebar follows.
@@ -152,7 +153,7 @@ export default function App() {
         <Sidebar current={ current } framework={ framework } open={ menuOpen } onNavigate={ () => setMenuOpen(false) } />
         <div className="dx-scrim" data-open={ menuOpen } onClick={ () => setMenuOpen(false) } />
         <main className="dx-main" ref={ mainRef }>
-          <div className="dx-main-grid">
+          <div className="dx-main-grid" data-anchor={ anchor === false ? 'none' : undefined }>
             { page }
             <PageAnchor route={ title } />
           </div>
