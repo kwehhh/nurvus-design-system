@@ -3,17 +3,18 @@ import { DEMO } from '../demo';
 
 // Which button the header shows on a desktop: 'hamburger' (the default since
 // round 10: Slide, asymmetric lines) or 'sidebar' (the window-with-a-pane
-// icon). Chosen on Foundations > Review, remembered, and live everywhere.
-const KEY = 'nurvus.docs.navButton';
+// icon). Chosen on Foundations > Review and live everywhere until a reload
+// (nothing is saved between visits, index.html).
 const EVENT = 'nurvus:navbutton';
+let chosen = 'hamburger';
 
 export const getNavButton = () => {
   if (!DEMO) return 'hamburger'; // the live site always shows the default
-  try { return window.localStorage.getItem(KEY) === 'sidebar' ? 'sidebar' : 'hamburger'; } catch (e) { return 'hamburger'; }
+  return chosen;
 };
 
 export const setNavButton = (value) => {
-  try { window.localStorage.setItem(KEY, value); } catch (e) { /* storage blocked */ }
+  chosen = value === 'sidebar' ? 'sidebar' : 'hamburger';
   window.dispatchEvent(new CustomEvent(EVENT, { detail: value }));
 };
 

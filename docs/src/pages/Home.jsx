@@ -16,7 +16,7 @@ function ThemeTile({ theme }) {
         </Layout>
         <Text as="p" variant="caption" tone="muted">{ theme.keywords }</Text>
         <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
-          <Button type="primary" size="mini" onClick={ () => setTheme(theme.id) }>Use this theme</Button>
+          <Button type="primary" size="mini" onClick={ () => setTheme(theme.id, { persist: false }) }>Use this theme</Button>
           <a className="hm-theme-link" href={ href('Themes', theme.name) }>Details</a>
         </Layout>
       </Layout>

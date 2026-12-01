@@ -8,7 +8,15 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 // The docs offer every theme, so they load all of them (an app loads only the ones it offers).
 import '@nurvus/ui/themes/all.css';
+import { THEME_STORAGE_KEY, THEME_CHANGE_EVENT } from '@nurvus/ui';
 import App from './App';
 import './styles.scss';
+
+// No memory between visits (index.html lists what used to be saved). The site's
+// own theme controls pass persist: false; this also catches a live example that
+// calls setTheme() with the package's default (which saves).
+document.addEventListener(THEME_CHANGE_EVENT, () => {
+  try { window.localStorage.removeItem(THEME_STORAGE_KEY); } catch (e) { /* storage blocked */ }
+});
 
 ReactDOM.render(<App />, document.getElementById('root'));

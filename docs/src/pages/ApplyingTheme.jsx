@@ -120,7 +120,8 @@ export default function ApplyingTheme() {
         <p>
           <code>setTheme(id)</code> applies a theme and saves it. On the next visit the package brings the saved
           theme back by itself when it loads: no code for that either. A picker can only offer the themes you loaded
-          (this site loads all of them). This one is live; it switches this site.
+          (this site loads all of them). This one is live; it switches this site (which itself keeps nothing
+          between visits: a reload brings Apollo White back).
         </p>
         <Example owner="Guide" code={ PICKER } />
       </Step>

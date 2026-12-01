@@ -1,5 +1,5 @@
 import React from 'react';
-import { Icon, Select, Tooltip, themes, setTheme, currentTheme, initTheme } from '@nurvus/ui';
+import { Icon, Select, Tooltip, themes, setTheme, currentTheme } from '@nurvus/ui';
 
 // Round 11 (the user: "remove the select menu.. and just use a TOGGLE"): the
 // header has a Day / Night switch, Apollo White ↔ Tokyo Neon; the Themes page
@@ -30,13 +30,12 @@ function useSiteTheme() {
  * side: a dark theme to Apollo White, a light one to Tokyo Neon. Screen
  * readers hear "Dark mode, switch, off"; the tooltip says where it goes.
  * It also keeps data-mode="light|dark" on <html> (the site styles the two
- * kinds apart) and applies the saved theme on start (initTheme).
+ * kinds apart). Nothing is saved: every visit starts on Apollo White (index.html).
  */
 export default function ThemeToggle() {
   React.useEffect(() => {
     const root = document.documentElement;
     const mode = () => root.setAttribute('data-mode', currentTheme(root).mode === 'light' ? 'light' : 'dark');
-    initTheme();
     mode();
     const watch = new MutationObserver(mode);
     watch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
@@ -53,7 +52,7 @@ export default function ThemeToggle() {
         role="switch"
         aria-checked={ night }
         aria-label="Dark mode"
-        onClick={ () => setTheme(next.id) }
+        onClick={ () => setTheme(next.id, { persist: false }) }
       >
         <Icon name="sun" className="dx-theme-sun" />
         <Icon name="moon" className="dx-theme-moon" />
@@ -91,7 +90,7 @@ export function ThemePicker() {
       label="Theme for this site"
       value={ theme.id }
       options={ OPTIONS }
-      onChange={ (next) => setTheme(next) }
+      onChange={ (next) => setTheme(next, { persist: false }) }
       renderValue={ (option) => (option ? <><ThemeSwatch theme={ byId(option.value) } /><span>{ option.label }</span></> : null) }
       renderOption={ (option) => (
         <>

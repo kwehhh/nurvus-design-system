@@ -5,17 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>NURVUS UI</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <!-- Apply the saved theme (and its mode) before the first paint; move people off the old
-         2026-08 light/dark toggle's key. -->
+    <!-- This site keeps no memory between visits (the owner's call, 2026-12-01): every visit starts
+         on Apollo White, motion playing, the sidebar shown with its sections at their defaults, React.
+         Choices last while you move around the site and end with a reload. Until then, localStorage
+         remembered (last in 736a14f, to bring any back):
+           nurvus.theme           the theme (Day/Night switch, Themes menu, "Use ... for the whole site";
+                                  the package's setTheme saves here and restores it on import)
+           nurvus-theme           the 2026-08 light/dark toggle's key (was moved to nurvus.theme)
+           nurvus.docs.motion     Pause motion (MotionToggle.jsx)
+           nurvus.docs.nav        sidebar shown / hidden on a desktop (App.jsx, ⌘B)
+           nurvus.docs.sections   which sidebar sections were open (Sidebar.jsx)
+           nurvus.docs.framework  React or Respawn (framework.js)
+           nurvus.docs.navButton  the header button picked on Review (navButton.js, local dev server only)
+         They are deleted here, before the package loads, so a browser that saved them forgets them. -->
     <script>
       try {
-        var k = 'nurvus.theme', o = localStorage.getItem('nurvus-theme');
-        if (o !== null) { if (o === 'dark' && !localStorage.getItem(k)) localStorage.setItem(k, 'tokyo-neon'); localStorage.removeItem('nurvus-theme'); }
-        var t = localStorage.getItem(k);
-        if (t) document.documentElement.setAttribute('data-theme', t);
-        // data-mode: light or dark, so the site can style both kinds (ThemeSwitcher keeps it in step).
-        document.documentElement.setAttribute('data-mode', !t || t === 'apollo-white' || t === 'dopamine' ? 'light' : 'dark');
-      } catch (e) { /* storage blocked */ }
+        ['nurvus.theme', 'nurvus-theme', 'nurvus.docs.motion', 'nurvus.docs.nav', 'nurvus.docs.sections',
+          'nurvus.docs.framework', 'nurvus.docs.navButton'].forEach(function (k) { localStorage.removeItem(k); });
+      } catch (e) { /* storage blocked: nothing saved either */ }
+      // data-mode: light or dark, so the site can style both kinds (ThemeSwitcher keeps it in step).
+      document.documentElement.setAttribute('data-mode', 'light');
     </script>
   </head>
   <body>

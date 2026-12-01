@@ -2,9 +2,9 @@ import React from 'react';
 import { href } from './router';
 
 // One list of components, two ways to use each: React or Respawn. The docs
-// remember which one the reader last looked at, and the sidebar and search
-// link each component to that version.
-const KEY = 'nurvus.docs.framework';
+// follow the one the reader last looked at, and the sidebar and search link
+// each component to that version. Until a reload: nothing is saved between
+// visits (index.html), so every visit starts on React.
 const EVENT = 'nurvus-docs:framework';
 
 export const FRAMEWORKS = [
@@ -12,16 +12,18 @@ export const FRAMEWORKS = [
   { id: 'respawn', name: 'Respawn' },
 ];
 
+let chosen = 'react';
+
 /** The framework the reader last chose: 'react' (the default) or 'respawn'. */
 export function getFramework() {
-  try { return window.localStorage.getItem(KEY) === 'respawn' ? 'respawn' : 'react'; } catch (e) { return 'react'; }
+  return chosen;
 }
 
-/** Remembers the framework and tells every useFramework() about it. */
+/** Sets the framework for this visit and tells every useFramework() about it. */
 export function setFramework(framework) {
-  if (framework === getFramework()) return;
-  try { window.localStorage.setItem(KEY, framework); } catch (e) { /* storage blocked */ }
-  window.dispatchEvent(new CustomEvent(EVENT, { detail: framework }));
+  if (framework === chosen) return;
+  chosen = framework === 'respawn' ? 'respawn' : 'react';
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: chosen }));
 }
 
 /** The chosen framework; follows setFramework(). */

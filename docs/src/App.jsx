@@ -77,7 +77,6 @@ function resolve(route) {
 }
 
 const PHONE = '(max-width: 760px)';
-const NAV_KEY = 'nurvus.docs.nav';
 
 /** True while the window is phone-width (the sidebar is a drawer). */
 function usePhone() {
@@ -95,16 +94,12 @@ export default function App() {
   const route = useRoute();
   const phone = usePhone();
   const [menuOpen, setMenuOpen] = React.useState(false);
-  // Desktop: the sidebar can be collapsed so the page gets the full width. Remembered.
-  const [collapsed, setCollapsed] = React.useState(() => {
-    try { return window.localStorage.getItem(NAV_KEY) === 'collapsed'; } catch (e) { return false; }
-  });
+  // Desktop: the sidebar can be collapsed so the page gets the full width.
+  // Not remembered: every visit starts with it shown (index.html).
+  const [collapsed, setCollapsed] = React.useState(false);
   const toggleNav = () => {
     if (phone) { setMenuOpen((open) => !open); return; }
-    setCollapsed((was) => {
-      try { window.localStorage.setItem(NAV_KEY, was ? 'shown' : 'collapsed'); } catch (e) { /* storage blocked */ }
-      return !was;
-    });
+    setCollapsed((was) => !was);
   };
   // ⌘B (Ctrl+B elsewhere) shows and hides the sidebar, as in VS Code; not
   // while typing (where it means bold). Esc closes the phone drawer. When the
