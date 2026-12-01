@@ -201,19 +201,26 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   padding: 28px 32px 72px;
 }
 
+// The page: 1100px at most, centered in whatever room the main area has
+// (2026-12-01: it hugged the left edge; with the sidebar hidden on a 1512px
+// screen that left 0px on the left and 348px on the right).
 .dx-page { max-width: 1100px; }
 
 // "On this page" (PageAnchor.jsx, round 9): a column beside the page on wide
 // screens, sticky under the header. Narrower than that, the page has the room.
-.dx-main-grid { display: block; }
+.dx-main-grid { display: block; max-width: 1100px; margin-inline: auto; }
 .dx-page-anchor { display: none; }
 
 @media (min-width: 1280px) {
+  // The page and "On this page" are centered together. The column is kept even
+  // on a page with too few headings for it: it appears a moment after the page
+  // draws, and the page must not jump sideways when it does.
   .dx-main-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 13rem;
     gap: 40px;
     align-items: start;
+    max-width: calc(1100px + 40px + 13rem);
   }
 
   .dx-page-anchor {
@@ -228,6 +235,7 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 // Round 11: the front page (Crown) is a landing page: no "On this page" column.
 .dx-main-grid:has(.hh) {
   grid-template-columns: minmax(0, 1fr);
+  max-width: 1100px;
 
   .dx-page-anchor { display: none; }
 }
