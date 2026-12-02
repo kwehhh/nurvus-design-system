@@ -494,6 +494,16 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   max-width: 76ch;
   p { margin: 0 0 12px; }
   code { padding: 1px 5px; border-radius: 4px; background: var(--nv-surface); }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li + li { margin-top: 4px; }
+
+  // Tables in a component's .md (Menu's "The items decide", Button's sizes): hairline rows,
+  // headers left-aligned like the cells, prop names kept whole ("extra-large" never breaks).
+  .dx-table-scroll { margin: 4px 0 20px; }
+  table { border-collapse: collapse; }
+  th, td { padding: 8px 20px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--nv-border); }
+  th { font-weight: 600; color: var(--nv-text-muted); border-bottom-color: var(--nv-border-strong); }
+  td code { white-space: nowrap; }
 }
 
 .dx-section-title {
