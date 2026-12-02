@@ -3,6 +3,15 @@ import { Anchor } from '@nurvus/ui';
 
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+// A heading's own words: its tags (e.g. the Accessibility report's "light" and
+// "22 / 22 pass") and hidden icons left out, spaces tidied. textContent ran
+// them together: "Apollo Whitelight22 / 22 pass" (2026-12-01).
+const headingLabel = (h) => {
+  const copy = h.cloneNode(true);
+  copy.querySelectorAll('.tag, [aria-hidden="true"]').forEach((x) => x.remove());
+  return copy.textContent.replace(/\s+/g, ' ').trim();
+};
+
 /**
  * "On this page" beside a docs page (wide screens only): @nurvus/ui's Anchor,
  * built from the page's own section headings (h2, and h3 under them). Headings
@@ -19,11 +28,12 @@ export default function PageAnchor({ route }) {
     const scan = () => {
       const used = new Set();
       const found = [...main.querySelectorAll('h2, h3')]
-        .filter((h) => h.textContent.trim() && !h.closest('.dx-example, .dx-card-grid, .rv-logos, .nurvus.panel, .anchor'))
+        .filter((h) => headingLabel(h) && !h.closest('.dx-example, .dx-card-grid, .rv-logos, .nurvus.panel, .anchor'))
         .map((h) => {
-          if (!h.id) { let id = `s-${slug(h.textContent)}`; while (used.has(id) || (document.getElementById(id) && document.getElementById(id) !== h)) id += '-x'; h.id = id; }
+          const label = headingLabel(h);
+          if (!h.id) { let id = `s-${slug(label)}`; while (used.has(id) || (document.getElementById(id) && document.getElementById(id) !== h)) id += '-x'; h.id = id; }
           used.add(h.id);
-          return { href: `#${h.id}`, label: h.textContent.trim(), level: h.tagName === 'H3' ? 2 : 1 };
+          return { href: `#${h.id}`, label, level: h.tagName === 'H3' ? 2 : 1 };
         });
       setItems((was) => (JSON.stringify(was) === JSON.stringify(found) ? was : found));
     };
