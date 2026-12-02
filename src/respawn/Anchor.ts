@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { AnchorItem, anchorRail, anchorDash, anchorRange, anchorGo } from '../anchor';
+import { AnchorItem, ANCHOR_CAP, anchorRail, anchorDash, anchorRange, anchorGo } from '../anchor';
 import Icon from './Icon';
 import { spawn, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
@@ -47,7 +47,7 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
     const links: HTMLElement[] = [];
     const dashOf = (r: [number, number]) => { const d = anchorDash(rail, r[0], r[1]); return { 'stroke-dasharray': d.dasharray, 'stroke-dashoffset': String(d.dashoffset) }; };
     const thumb = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-thumb', d: rail.d, style: dashOf(range) });
-    const caps = items.length ? [0, 1].map((k) => spawn<any>({ tag: 'circle', namespace: SVG, className: 'anchor-cap', cx: rail.caps[k][0], cy: rail.caps[k][1], r: '2.25', 'data-lit': k === 0 ? range[0] === 0 : range[1] === items.length - 1 })) : [];
+    const caps = items.length ? [0, 1].map((k) => spawn<any>({ tag: 'circle', namespace: SVG, className: 'anchor-cap', cx: rail.caps[k][0], cy: rail.caps[k][1], r: String(ANCHOR_CAP), 'data-lit': k === 0 ? range[0] === 0 : range[1] === items.length - 1 })) : [];
     const mark = (r: [number, number]) => {
       range = r;
       const d = dashOf(r);

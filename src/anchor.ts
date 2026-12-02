@@ -19,7 +19,12 @@ export interface AnchorItem {
 
 export const ANCHOR_ROW = 28;
 export const ANCHOR_INDENT = 12;
-const X0 = 1.5; // the line's x at level 1 (inside a 3-unit gutter)
+/** Radius of the dots at the rail's two ends. */
+export const ANCHOR_CAP = 2.25;
+// The line's x at level 1: one dot radius in, so the end dots sit whole inside
+// the rail's box (2026-12-01: at 1.5 they poked 0.75 out, and a scrolling
+// parent cut them flat on the left).
+const X0 = ANCHOR_CAP;
 const BEND = 7; // half the height of an S-curve
 const END = 5; // the line stops this far inside the first and last rows
 

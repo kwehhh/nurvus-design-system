@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
-import { AnchorItem, anchorRail, anchorDash, anchorRange, anchorGo } from '../../anchor';
+import { AnchorItem, ANCHOR_CAP, anchorRail, anchorDash, anchorRange, anchorGo } from '../../anchor';
 import './Anchor.scss';
 
 export type { AnchorItem };
@@ -88,8 +88,8 @@ export default function Anchor({
         <svg className="anchor-rail" viewBox={ `0 0 ${rail.width} ${rail.height}` } style={ { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` } } aria-hidden="true" focusable="false">
           <path className="anchor-track" d={ rail.d } />
           <path className="anchor-thumb" d={ rail.d } style={ { strokeDasharray: dash.dasharray, strokeDashoffset: dash.dashoffset } } />
-          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r="2.25" data-lit={ from === 0 } /> }
-          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r="2.25" data-lit={ to === items.length - 1 } /> }
+          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } data-lit={ from === 0 } /> }
+          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } data-lit={ to === items.length - 1 } /> }
         </svg>
         <ul className="anchor-list">
           { items.map((item, i) => (
