@@ -1,3 +1,19 @@
+**Which size, when.** The five heights step by 8px (24, 32, 40, 48, 56), on the [spacing grid](#/Foundations/Spacing). Pick the size by where the button sits:
+
+| Size | Height | Use it for |
+|---|---|---|
+| `mini` | 24px | Dense table rows and inline row actions, with a mouse. 24px is the smallest target WCAG 2.2 allows (2.5.8), too small for the main button on a phone. |
+| `small` | 32px | Toolbars, headers, card actions, icon buttons on desktop. |
+| `medium` (default) | 40px | Forms, dialogs, everyday actions. |
+| `large` | 48px | The main action on phones (Material's touch target is 48px, Apple's 44pt) and a page's main call to action. |
+| `extra-large` | 56px | Hero and landing-page calls to action only. |
+
+**Three rules.**
+
+- **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`.
+- **One size per row.** Buttons side by side share a size.
+- **Fields match the button beside them.** A field next to a `small` button is 32px tall; next to `medium`, 40px.
+
 Basic Example
 ```jsx
 import React from 'react';
