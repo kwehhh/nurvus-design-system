@@ -16,7 +16,11 @@
     min-width: 1.6em;
     height: 1.6em;
     padding: 0 0.4em;
-    border: 1px solid var(--nv-border-strong);
+    // A light hairline (2026-12-01; was border-strong): a key cap is a label,
+    // not a control, so its outline has no contrast minimum (WCAG 1.4.11 is
+    // for controls); its letters keep the text contrast (1.4.3). The 2px
+    // bottom keeps the key shape. Tooltips set their own (inverted) colors.
+    border: 1px solid var(--nv-border);
     border-bottom-width: 2px;
     border-radius: 0.3em;
     background: var(--nv-surface);
