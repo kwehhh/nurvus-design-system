@@ -12,11 +12,15 @@ After a label
 ```jsx
 import { Badge, Button, ButtonGroup, Layout, Text } from '@nurvus/ui';
 
-<Layout display="flex" alignItems="center" itemSpacing={ 16 }>
-  <Text>In progress <Badge count={ 4 } /></Text>
-  <Button type="secondary">Unread <Badge count={ 12 } /></Button>
-  <Button>All <Badge count={ 5 } /></Button>
-  <Text>Archived <Badge count={ 1240 } /></Text>
+<Layout itemSpacing={ 16 }>
+  <Layout display="flex" alignItems="center" itemSpacing={ 16 }>
+    <Text>In progress <Badge count={ 4 } /></Text>
+    <Text>Archived <Badge count={ 1240 } /></Text>
+  </Layout>
+  <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
+    <Button type="secondary">Unread <Badge count={ 12 } /></Button>
+    <Button>All <Badge count={ 5 } /></Button>
+  </Layout>
 </Layout>
 ```
 
