@@ -1,19 +1,19 @@
 @import "../../styles/variables.scss";
 
+// Joined buttons: square only where two meet. The two outer ends keep the
+// radius of the buttons' own size (12px at M, 10 at S, 8 at mini), so a group
+// has the same corners as a button beside it. It used to set the outer corners
+// to $border-radius (4px) at every size.
 .#{$cls-prefix}.button-group {
   .#{$cls-prefix}.button {
-    border-radius: 0;
-
-    &:first-child {
-      border-radius: $border-radius 0 0 $border-radius;
+    &:not(:first-child) {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
     }
 
-    &:last-child {
-      border-radius: 0 $border-radius $border-radius 0;
-    }
-
-    &:only-child {
-      border-radius: $border-radius;
+    &:not(:last-child) {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
     }
   }
 }

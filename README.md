@@ -80,6 +80,7 @@ Themes nest (`<nav data-theme="tokyo-neon">` inside a light page), and your own 
 
 ### New, not yet released
 - **98 icons** (26 new). Drawn: `chevron-up-down` (a column that sorts), `navigate`, `compass`, `circle`, `check-circle`, `add-circle`, `alert-circle`, `shield-check`, `chat`, `chat-filled`, `chats`, `phone`, `smartphone`, `radio`, `camera`, `video`, `briefcase`, `building`, `storefront`, `hammer`. And a **tab bar set** from Ionicons 7.2.2 (MIT, © Ionic; licence in `src/icons.ts`): `tab-today`, `tab-add`, `tab-briefcase`, `tab-chats`, `tab-settings`, `tab-compass`, scaled onto the grid unchanged and drawn at Ionicons' 1.5 line.
+- **`ButtonGroup` corners follow the buttons**: the outer ends keep the radius of the buttons' own size (12px at M and up, 10 at S, 8 at mini) and only the corners where two buttons meet are square. They were 4px at every size.
 - **`ICON_WEIGHTS` / `iconWeight(name)`**: an icon's own line weight (2, or 1.5 for the tab set). `Icon`'s `strokeWidth` defaults to it, in React, Respawn and `dist/icons.svg`.
 
 ### New in 0.1.0-alpha.20
