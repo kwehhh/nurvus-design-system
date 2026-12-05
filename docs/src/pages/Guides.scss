@@ -195,6 +195,10 @@
   background: var(--nv-bg);
   color: var(--nv-text-muted);
   font-size: 13px;
+
+  // One line, cut short with an ellipsis: a field does not grow taller for its placeholder.
+  min-width: 0;
+  > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
 .gd-tier-select { flex: 1; }
@@ -221,6 +225,18 @@
 }
 
 .gd-tier-frame-mark { top: var(--space--16); left: var(--space--16); }
+
+.gd-phone-only { display: none; }
+
+// On a phone the example keeps its own rule: the frame is 16 all round, and each number sits centred in that 16.
+@media (max-width: 760px) {
+  .gd-tier-header { padding: var(--space--16); }
+  .gd-tier-frame { padding: var(--space--16); }
+  .gd-tier-mark { left: calc(100% + var(--space--8)); }
+  .gd-tier-frame-mark { top: var(--space--8); left: var(--space--8); }
+  .gd-desk-only { display: none; }
+  .gd-phone-only { display: inline; }
+}
 
 .gd-tier-table {
   display: grid;

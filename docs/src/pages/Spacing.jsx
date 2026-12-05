@@ -30,7 +30,7 @@ const FINDINGS = [
   ['This site\'s own page frame', 'was 28 from the top and 32 from the sides on a desk, and 20 and 16 on a phone: off the scale, and different on each axis.', 'Now 32 all round on a desk and 16 on a phone.'],
   ['Inside a control', 'a Button pads 14 (medium) and 10 (mini), a table cell 10 above and below: off the scale.', 'Kept. A control\'s height is what sits on the grid (24, 32, 40, 48, 56); its padding is what that height leaves. The tiers are for the space between things, not inside one.'],
   ['"4: an icon and its label"', 'said this scale, while a Button puts its icon 8 from the label.', 'Both are right: 4 in a line of text, 8 inside a control. The scale above now says so.'],
-  ['FieldRun\'s runs page', 'had a 32 frame at the sides but 12 under the header, and its table ran to the window\'s edges while the search box above it stopped at the frame.', 'The frame is 32 on every side, the search and the filters are 8 apart, the table is 16 below them, and the table sits inside the frame like everything else.'],
+  ['FieldRun\'s runs page', 'had a 32 frame at the sides but 12 under the header (16 and 12 on a phone), the filters 12 under the search, and its table ran to the window\'s edges while the search box above it stopped at the frame.', 'The frame is the same on every side, 32 on a desk and 16 on a phone; the search and the filters are 8 apart; the table (or the list) is 16 below them, and the table sits inside the frame like everything else.'],
 ];
 
 /** A worked example: the runs page's top, with each space marked by its tier. */
@@ -47,11 +47,11 @@ function TierDemo() {
     <figure className="gd-tier-demo">
       <div className="gd-tier-header"><strong>Your runs</strong><span>Sim Office · Admin</span></div>
       <div className="gd-tier-frame">
-        <span className="gd-tier-mark gd-tier-frame-mark">32</span>
+        <span className="gd-tier-mark gd-tier-frame-mark"><span className="gd-desk-only">32</span><span className="gd-phone-only">16</span></span>
         <div className="gd-tier-inner">
         <div className="gd-tier-row">
-          <div className="gd-tier-field">Search by run, address or person</div>
-          <div className="gd-tier-field gd-tier-select">Who: anyone</div>
+          <div className="gd-tier-field"><span>Search by run, address or person</span></div>
+          <div className="gd-tier-field gd-tier-select"><span>Who: anyone</span></div>
         </div>
         { gap(8) }
         <ButtonGroup role="group" aria-label="Filter runs by status">
@@ -70,7 +70,8 @@ function TierDemo() {
         </div>
       </div>
       <figcaption>
-        Every hatched band is a space at its true size. The frame is 32 on all four sides. Inside it, the search box
+        Every hatched band is a space at its true size. The frame is the same on all four sides: 32 on a desk, 16 on a
+        phone (as the second rule says, and as this example does at a phone&apos;s width). Inside it, the search box
         and the Who filter are 8 apart and the filters 8 under them (same group: they all narrow one list); the table
         is 16 under those (same section: it is what they narrow). The table sits inside the frame like everything
         else, not out to the window&apos;s edge.
