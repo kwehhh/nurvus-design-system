@@ -14,7 +14,7 @@
 // Buttons and pinned badges line up on their middles, not their baselines;
 // the pinned row has room above for the badge that rides on each corner.
 .ic-scale.ic-center { align-items: center; }
-.ic-scale.ic-pinned { gap: var(--space--32); padding-top: var(--space--24); }
+.ic-scale.ic-pinned { gap: var(--space--32); padding-top: var(--space--24); --badge-ring: var(--nv-surface); }
 
 .ic-caption { font-size: 14px; line-height: 20px; color: var(--nv-text-muted); }
 .ic-body { font-size: 16px; line-height: 24px; }

@@ -43,7 +43,8 @@
 }
 
 // Pinned: centered on the top-right corner of what it is pinned to, with a
-// ring of the page's color so it stands clear of the icon's lines.
+// ring of the color behind it so it stands clear of the icon's lines. On
+// anything but the page (a Panel, a tinted bar), set --badge-ring to that color.
 .#{$cls-prefix}.badge-anchor {
   position: relative;
   display: inline-flex;
@@ -54,7 +55,7 @@
     top: 0;
     right: 0;
     transform: translate(50%, -50%);
-    box-shadow: 0 0 0 2px var(--nv-bg);
+    box-shadow: 0 0 0 2px var(--badge-ring, var(--nv-bg));
     pointer-events: none;
   }
 }
