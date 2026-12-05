@@ -1,5 +1,5 @@
 import React from 'react';
-import { Icon, ICON_NAMES, ICONS, iconWeight } from '@nurvus/ui';
+import { Badge, Button, Icon, ICON_NAMES, ICONS, iconWeight } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
@@ -22,6 +22,19 @@ const GROUPS = [
   ['Things', ['file', 'folder', 'image', 'layers', 'grid', 'list', 'align-left', 'tag', 'bookmark', 'star', 'heart', 'eye', 'eye-off', 'lock', 'unlock', 'link']],
   ['Theme and code', ['sun', 'moon', 'contrast', 'palette', 'sparkles', 'zap', 'code', 'terminal']],
   ['Tab bar (Ionicons)', ['tab-today', 'tab-add', 'tab-briefcase', 'tab-chats', 'tab-settings', 'tab-compass']],
+];
+
+// Every dimension on one table, for designers drawing a new icon and for anyone placing one.
+const SPEC = [
+  ['Grid', '24 by 24 units', 'The viewBox of every icon.'],
+  ['Live area', '20 by 20', '2 units of room on every side; nothing is drawn in it.'],
+  ['Line', '2 units, round ends and corners', 'The tab- set: 1.5 (Ionicons\' own).'],
+  ['Corners', 'radius 2', 'Circles inside an icon: radius 9.'],
+  ['Keylines', 'circle r 10, square 18 (corners 2)', 'So a round shape and a square one look the same size.'],
+  ['Sizes', '1em, 16, 20, 24 px', '1em beside words; the table below says where each fixed size goes.'],
+  ['Color', 'currentColor', 'The text\'s color, so it follows every theme.'],
+  ['Beside a label', '8 apart in a Button, 4 in running text', 'A Button\'s icon prop sets both the size and the gap.'],
+  ['To the finger', '44 by 44', 'An icon button is at least 32 drawn (20 icon), and reaches 44 on a touch screen.'],
 ];
 
 const USE = `import { Icon } from '@nurvus/ui';
@@ -76,6 +89,16 @@ export default function Icons() {
         weight. The six are the tab bar's, from Ionicons (MIT), at their own lighter line.
       </p>
 
+      <h2 className="gd-h2">Dimensions</h2>
+      <table className="gd-scale ic-spec">
+        <thead><tr><th>What</th><th>Value</th><th>Note</th></tr></thead>
+        <tbody>
+          { SPEC.map(([what, value, note]) => (
+            <tr key={ what }><td><strong>{ what }</strong></td><td className="gd-value">{ value }</td><td className="gd-use">{ note }</td></tr>
+          )) }
+        </tbody>
+      </table>
+
       <h2 className="gd-h2">Sized in em</h2>
       <p className="gd-p">
         An icon is <code>1em</code> by default: as tall as the text it sits in. Beside body text it is 16 pixels, in a
@@ -101,13 +124,36 @@ export default function Icons() {
           <tr><td className="gd-value">1em</td><td className="gd-use">Beside words (the default): the icon follows the text, and grows when people enlarge it.</td><td><span className="ic-body"><Icon name="check" /> Saved</span></td></tr>
           <tr><td className="gd-value">16px</td><td className="gd-use">Dense spots: table rows, tags, small buttons.</td><td><Icon name="settings" size={ 16 } /></td></tr>
           <tr><td className="gd-value">20px</td><td className="gd-use">Icon buttons and the header: a 20px icon in a 32 by 32 button. The sidebar button, the theme button and GitHub are all 20.</td><td><Icon name="panel-left" size={ 20 } /> <Icon name="contrast" size={ 20 } /></td></tr>
-          <tr><td className="gd-value">24px</td><td className="gd-use">Standing alone, larger: empty states, feature lists.</td><td><Icon name="layers" size={ 24 } /></td></tr>
+          <tr><td className="gd-value">24px</td><td className="gd-use">Standing alone, larger: a tab bar or a sidebar (the <code>tab-</code> set), empty states, feature lists.</td><td><Icon name="layers" size={ 24 } /> <Icon name="tab-today" size={ 24 } /></td></tr>
         </tbody>
       </table>
       <p className="gd-note">
         Other people&apos;s marks (the GitHub logo) are drawn inside the same 20-unit live area as ours (the 24-unit grid
         less its 2-unit margin), so a 20px GitHub mark looks as big as a 20px icon beside it, not bigger.
       </p>
+
+      <h2 className="gd-h2">In a button</h2>
+      <p className="gd-p">
+        Use the Button&apos;s <code>icon</code> prop: it sizes the icon to the button (16, or 20 on large and
+        extra-large) and puts it 8 before the label. An action that adds leads with <code>add</code>.
+      </p>
+      <div className="ic-scale ic-center">
+        <Button icon="add">Create run</Button>
+        <Button type="secondary" icon="add">Add photo</Button>
+        <Button type="secondary" size="small" icon="add">Add a note</Button>
+      </div>
+
+      <h2 className="gd-h2">With a count</h2>
+      <p className="gd-p">
+        A <a href={ href('Components', 'Badge') }>Badge</a> pinned to an icon says how many are waiting: centered on
+        its top-right corner, ringed in the page&apos;s color, hidden at 0. Give it a <code>label</code>, so a screen
+        reader hears &quot;2 unread messages&quot;, not &quot;2&quot;.
+      </p>
+      <div className="ic-scale ic-center ic-pinned">
+        <Badge count={ 1 } label="1 unread message"><Icon name="tab-chats" size={ 24 } /></Badge>
+        <Badge count={ 2 } label="2 runs waiting on you"><Icon name="tab-briefcase" size={ 24 } /></Badge>
+        <Badge count={ 120 } label="120 notifications"><Icon name="bell" size={ 24 } /></Badge>
+      </div>
 
       <h2 className="gd-h2">The grid</h2>
       <div className="ic-grid-row">

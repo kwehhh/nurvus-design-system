@@ -1,4 +1,5 @@
 import React from 'react';
+import { Badge, Button, ButtonGroup } from '@nurvus/ui';
 import Example from '../examples/Example';
 import './Guides.scss';
 
@@ -6,8 +7,8 @@ import './Guides.scss';
 const SPACE = [
   { n: 0, use: 'No space: items that touch.' },
   { n: 2, use: 'The one half-step: hairlines, accent bars, nudging an icon into line.' },
-  { n: 4, use: 'Tight: an icon and its label, a tag\'s inner padding.' },
-  { n: 8, use: 'The default gap between related items: buttons in a row, a label and its field.' },
+  { n: 4, use: 'Tight: an icon and its words in a line of text, a title and its subtitle, a tag\'s inner padding.' },
+  { n: 8, use: 'The default gap between related items: buttons in a row, a label and its field. Inside a control: a button\'s icon to its label.' },
   { n: 12, use: 'Control padding, the gap between rows of a list.' },
   { n: 16, use: 'Card padding, the gap between groups.' },
   { n: 24, use: 'Between blocks inside a page section.' },
@@ -15,6 +16,68 @@ const SPACE = [
   { n: 48, use: 'Large section breaks.' },
   { n: 64, use: 'Hero and page-level whitespace.' },
 ];
+
+// Spacing by relationship: how related two things are decides the space between them.
+const TIERS = [
+  { n: 4, name: 'Same item', says: 'These are one thing.', eg: 'A title and its subtitle line. An icon and its words in a sentence. A field and its hint.' },
+  { n: 8, name: 'Same group', says: 'These work together.', eg: 'A label and its field. Buttons side by side. A search box, the filter beside it, and the filters under it.' },
+  { n: 16, name: 'Same section', says: 'Different groups, one job.', eg: 'The search and filters, then the table they narrow. A form\'s fields, then its buttons. The padding inside a card.' },
+  { n: 32, name: 'Different sections', says: 'Separate things.', eg: 'One section of a page to the next. The page\'s own frame on a desk.' },
+];
+
+// What the rules turned up, in NURVUS and in the first app built on it (FieldRun).
+const FINDINGS = [
+  ['This site\'s own page frame', 'was 28 from the top and 32 from the sides on a desk, and 20 and 16 on a phone: off the scale, and different on each axis.', 'Now 32 all round on a desk and 16 on a phone.'],
+  ['Inside a control', 'a Button pads 14 (medium) and 10 (mini), a table cell 10 above and below: off the scale.', 'Kept. A control\'s height is what sits on the grid (24, 32, 40, 48, 56); its padding is what that height leaves. The tiers are for the space between things, not inside one.'],
+  ['"4: an icon and its label"', 'said this scale, while a Button puts its icon 8 from the label.', 'Both are right: 4 in a line of text, 8 inside a control. The scale above now says so.'],
+  ['FieldRun\'s runs page', 'had a 32 frame at the sides but 12 under the header, and its table ran to the window\'s edges while the search box above it stopped at the frame.', 'The frame is 32 on every side, the search and the filters are 8 apart, the table is 16 below them, and the table sits inside the frame like everything else.'],
+];
+
+/** A worked example: the runs page's top, with each space marked by its tier. */
+function TierDemo() {
+  const [shown, setShown] = React.useState('all');
+  const options = [['all', 'All', 5], ['active', 'In progress', 4], ['done', 'Done', 1]];
+  // Each space drawn at its true size and hatched; its number sits in the frame's right margin.
+  const gap = (n) => (
+    <div className="gd-tier-gap" style={ { height: `var(--space--${n})` } }>
+      <span className="gd-tier-mark">{ n }</span>
+    </div>
+  );
+  return (
+    <figure className="gd-tier-demo">
+      <div className="gd-tier-header"><strong>Your runs</strong><span>Sim Office · Admin</span></div>
+      <div className="gd-tier-frame">
+        <span className="gd-tier-mark gd-tier-frame-mark">32</span>
+        <div className="gd-tier-inner">
+        <div className="gd-tier-row">
+          <div className="gd-tier-field">Search by run, address or person</div>
+          <div className="gd-tier-field gd-tier-select">Who: anyone</div>
+        </div>
+        { gap(8) }
+        <ButtonGroup role="group" aria-label="Filter runs by status">
+          { options.map(([value, label, count]) => (
+            <Button key={ value } size="small" type={ shown === value ? 'primary' : 'secondary' } aria-pressed={ shown === value } onClick={ () => setShown(value) }>
+              { label } <Badge count={ count } />
+            </Button>
+          )) }
+        </ButtonGroup>
+        { gap(16) }
+        <div className="gd-tier-table">
+          <div>Run</div><div>Status</div>
+          <div>Monument sign: 400 Park Ave</div><div>In progress</div>
+          <div>Pylon sign: 165 Glasgow St</div><div>Changes requested</div>
+        </div>
+        </div>
+      </div>
+      <figcaption>
+        Every hatched band is a space at its true size. The frame is 32 on all four sides. Inside it, the search box
+        and the Who filter are 8 apart and the filters 8 under them (same group: they all narrow one list); the table
+        is 16 under those (same section: it is what they narrow). The table sits inside the frame like everything
+        else, not out to the window&apos;s edge.
+      </figcaption>
+    </figure>
+  );
+}
 
 const RADIUS = [
   { id: '2', use: 'Bars, small marks' },
@@ -64,6 +127,50 @@ export default function Spacing() {
               </tr>
             );
           }) }
+        </tbody>
+      </table>
+
+      <h2 className="gd-h2">Spacing by relationship</h2>
+      <p className="gd-p">
+        Space says how related things are: things close together read as one group, things further apart as separate
+        (the Gestalt law of proximity). So the space between two things is not picked by eye. Ask how related they are,
+        and the answer is one of four steps:
+      </p>
+      <table className="gd-tiers">
+        <thead><tr><th>Space</th><th>How related</th><th>What it says</th><th>For example</th></tr></thead>
+        <tbody>
+          { TIERS.map((t) => (
+            <tr key={ t.n }>
+              <td className="gd-value"><span className="gd-tier-swatch" style={ { width: `var(--space--${t.n})` } } />{ t.n }</td>
+              <td><strong>{ t.name }</strong></td>
+              <td className="gd-use">{ t.says }</td>
+              <td className="gd-use">{ t.eg }</td>
+            </tr>
+          )) }
+        </tbody>
+      </table>
+      <h3 className="gd-h3">Three rules</h3>
+      <ul className="gd-list">
+        <li><strong>Each step out doubles.</strong> 4, 8, 16, 32: the space inside a group is always smaller than the space around it, by enough to see. Less than double, and two groups read as one.</li>
+        <li><strong>A frame is the same on all four sides.</strong> A container&apos;s padding is the step of what it holds: a card holding groups pads 16; a page holding sections has a 32 frame on a desk, as far from the header as from the side. On a phone the frame is 16 all round, and sections are 24 apart.</li>
+        <li><strong>Everything inside a frame starts at its edge.</strong> A heading, a search box, a table: all line up on the frame&apos;s inside edge. Nothing runs out to the window while the thing above it stops at the frame.</li>
+      </ul>
+      <p className="gd-note">
+        12 and 24 are the in-between steps, for when a tier has to give: 12 between the rows of a list and inside a
+        control, 24 between sections on a phone. 48 and 64 are for landing pages. Inside a component, the component
+        sets its own spacing (a Button puts its icon 8 from its label): the tiers are for what you put on a page.
+      </p>
+
+      <h3 className="gd-h3">Worked example</h3>
+      <TierDemo />
+
+      <h3 className="gd-h3">What the rules turned up</h3>
+      <table className="gd-tiers gd-findings">
+        <thead><tr><th>Where</th><th>Found</th><th>Now</th></tr></thead>
+        <tbody>
+          { FINDINGS.map(([where, found, now]) => (
+            <tr key={ where }><td><strong>{ where }</strong></td><td className="gd-use">{ found }</td><td className="gd-use">{ now }</td></tr>
+          )) }
         </tbody>
       </table>
 

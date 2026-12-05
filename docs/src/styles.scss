@@ -199,7 +199,8 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 
 .dx-main {
   min-width: 0;
-  padding: 28px 32px 72px;
+  // The frame is the same on every side (Spacing: spacing by relationship): 32 on a desk.
+  padding: var(--space--32) var(--space--32) var(--space--64);
 }
 
 // The page: 1100px at most, centered in whatever room the main area has
@@ -410,7 +411,7 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   // The backdrop fades in and out with the drawer.
   .dx-scrim { display: block; position: fixed; inset: var(--dx-header-h) 0 0; z-index: 25; background: rgba(0, 0, 0, 0.3); opacity: 0; pointer-events: none; transition: opacity $dx-drawer; }
   .dx-scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
-  .dx-main { padding: 20px 16px 56px; }
+  .dx-main { padding: var(--space--16) var(--space--16) var(--space--48); }
 }
 
 @media (prefers-reduced-motion: reduce) {
