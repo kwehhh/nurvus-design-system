@@ -1,0 +1,67 @@
+import React from 'react';
+import classNames from 'classnames';
+import CONSTANT from '../../constants';
+import Icon from '../Icon/Icon';
+import { useFieldId } from '../../fieldId';
+import './Checkbox.scss';
+
+export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange'> {
+  /** The words beside the box. Clicking them ticks it too. May hold a link ("I agree to the terms"). */
+  label: React.ReactNode;
+  /** A quieter line under the label, tied to the box for screen readers. */
+  hint?: string;
+  /** Ticked or not, when you hold the value (pair with onChange). */
+  checked?: boolean;
+  /** Neither: some of the things it stands for are ticked ("Select all" when some are). */
+  indeterminate?: boolean;
+  /** Called with the new value, and the event. */
+  onChange?: (checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
+  /** Custom class name, on the <label> that wraps it. */
+  className?: string;
+}
+
+/**
+ * A real checkbox, drawn: the whole row (box and words) is one <label>, so a
+ * click anywhere on it ticks the box, and on a touch screen the row is 44
+ * tall. Space ticks it from the keyboard. Any other prop goes on the <input>.
+ */
+export default function Checkbox({
+  label,
+  hint,
+  indeterminate = false,
+  onChange,
+  className,
+  id,
+  disabled,
+  ...restProps
+}: CheckboxProps) {
+  const fieldId = useFieldId(id, 'checkbox');
+  const input = React.useRef<HTMLInputElement>(null);
+  // indeterminate is a property, not an attribute: it can only be set from code.
+  React.useEffect(() => {
+    if (input.current) input.current.indeterminate = indeterminate;
+  }, [indeterminate]);
+
+  return (
+    <label className={ classNames(className, 'checkbox', CONSTANT.CLASS_PREFIX) } data-disabled={ disabled || undefined }>
+      <input
+        ref={ input }
+        type="checkbox"
+        id={ fieldId }
+        className={ classNames('checkbox-input', CONSTANT.CLASS_PREFIX) }
+        aria-describedby={ hint ? `${fieldId}-hint` : undefined }
+        disabled={ disabled }
+        onChange={ (e) => onChange?.(e.target.checked, e) }
+        { ...restProps }
+      />
+      <span className={ classNames('checkbox-box', CONSTANT.CLASS_PREFIX) } aria-hidden="true">
+        <Icon name="check" className="checkbox-check" strokeWidth={ 3 } />
+        <Icon name="remove" className="checkbox-dash" strokeWidth={ 3 } />
+      </span>
+      <span className={ classNames('checkbox-text', CONSTANT.CLASS_PREFIX) }>
+        <span className="checkbox-label">{ label }</span>
+        { hint ? <span className="checkbox-hint" id={ `${fieldId}-hint` }>{ hint }</span> : null }
+      </span>
+    </label>
+  );
+}

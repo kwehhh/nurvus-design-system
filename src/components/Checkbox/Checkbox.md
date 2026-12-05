@@ -1,0 +1,20 @@
+For a yes or no that takes effect when the form is sent ("I agree", "Email me a copy"). For something that takes effect at once, a switch is clearer; for one choice from a few, a [ButtonGroup](#/Components/ButtonGroup) or a [Select](#/Components/Select).
+
+```jsx
+import React from 'react';
+import { Checkbox, Layout } from '@nurvus/ui';
+
+const Consent = () => {
+  const [agree, setAgree] = React.useState(false);
+  const [copy, setCopy] = React.useState(true);
+  return (
+    <Layout display="flex" flexDirection="column" itemSpacing={ 8 }>
+      <Checkbox label={ <>I agree to the <a href="#/Components/Checkbox">terms</a></> } checked={ agree } onChange={ setAgree } />
+      <Checkbox label="Email me a copy" hint="Sent to the address on your account." checked={ copy } onChange={ setCopy } />
+      <Checkbox label="Some shots chosen" indeterminate />
+      <Checkbox label="Can't change this one" checked disabled readOnly />
+    </Layout>
+  );
+};
+<Consent />
+```

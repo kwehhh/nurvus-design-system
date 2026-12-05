@@ -1,0 +1,52 @@
+import classNames from 'classnames';
+import CONSTANT from '../constants';
+import { fieldId } from '../fieldId';
+import Icon from './Icon';
+import { spawn, Child, ElementProps } from './spawn';
+import { updatable, NurvusElement } from './update';
+import '../components/Checkbox/Checkbox.scss';
+
+export interface CheckboxProps extends ElementProps {
+  /** The words beside the box. */
+  label: Child;
+  /** A quieter line under the label. */
+  hint?: string;
+  /** Ticked or not. */
+  checked?: boolean;
+  /** Neither: some of what it stands for is ticked. */
+  indeterminate?: boolean;
+  /** Called with the new value, and the event. */
+  onChange?: (checked: boolean, event: Event) => void;
+}
+
+/** A real checkbox, drawn, as plain DOM: the same markup as the React Checkbox. Other props go on the <input>. */
+export default function Checkbox(props: CheckboxProps): NurvusElement<HTMLLabelElement, CheckboxProps> {
+  return updatable(({ label, hint, checked, indeterminate = false, onChange, className, id, disabled, ...rest }: CheckboxProps, keep) => {
+    const fid = fieldId(id as string | undefined, 'checkbox');
+    const input = spawn<HTMLInputElement>({
+      ...rest,
+      tag: 'input',
+      type: 'checkbox',
+      id: fid,
+      className: classNames('checkbox-input', CONSTANT.CLASS_PREFIX),
+      'aria-describedby': hint ? `${fid}-hint` : undefined,
+      disabled,
+    });
+    input.checked = Boolean(checked);
+    input.indeterminate = indeterminate;
+    input.addEventListener('change', (event) => {
+      keep({ checked: input.checked, indeterminate: false });
+      onChange?.(input.checked, event);
+    });
+    return spawn<HTMLLabelElement>({
+      tag: 'label',
+      className: classNames(className, 'checkbox', CONSTANT.CLASS_PREFIX),
+      'data-disabled': disabled || undefined,
+      children: [
+        input,
+        { tag: 'span', className: classNames('checkbox-box', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', children: [Icon({ name: 'check', className: 'checkbox-check', strokeWidth: 3 }), Icon({ name: 'remove', className: 'checkbox-dash', strokeWidth: 3 })] },
+        { tag: 'span', className: classNames('checkbox-text', CONSTANT.CLASS_PREFIX), children: [{ tag: 'span', className: 'checkbox-label', children: label }, hint ? { tag: 'span', className: 'checkbox-hint', id: `${fid}-hint`, children: hint } : null] },
+      ],
+    });
+  }, props);
+}

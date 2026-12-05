@@ -3,6 +3,7 @@
 import './styles/theme.scss';
 import './components/Button/Button.scss';
 import './components/ButtonGroup/ButtonGroup.scss';
+import './components/Badge/Badge.scss';
 import './components/FullPageModal/FullPageModal.scss';
 import './components/HistoryList/HistoryList.scss';
 import './components/Layout/Layout.scss';
@@ -25,3 +26,7 @@ import './components/Table/Table.scss';
 import './components/Tag/Tag.scss';
 import './components/Text/Text.scss';
 import './components/Title/Title.scss';
+import './components/TextField/TextField.scss';
+import './components/Checkbox/Checkbox.scss';
+import './components/Avatar/Avatar.scss';
+import './components/EmptyState/EmptyState.scss';

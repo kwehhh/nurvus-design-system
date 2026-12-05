@@ -69,6 +69,72 @@ bar = bar.update({ percent: 100, status: 'success' });`;
 // `app` is the element it renders into.
 export const DEMOS = [
   {
+    name: 'Badge',
+    about: 'A count after a label, and pinned to an icon. update({ count }) moves the number.',
+    code: `import { Badge, Button, Icon, spawn } from '@nurvus/ui/respawn';
+
+let count = 2;
+let unread = Badge({ count, label: '2 unread messages', children: Icon({ name: 'tab-chats', size: 28 }) });
+
+app.append(spawn({
+  style: { display: 'flex', alignItems: 'center', gap: 24 },
+  children: [
+    Button({ type: 'secondary', children: ['In progress', Badge({ count: 4 })] }),
+    unread,
+    Button({ type: 'secondary', size: 'small', children: 'One more', onClick: () => {
+      count += 1;
+      unread = unread.update({ count, label: \`\${count} unread messages\` });
+    } }),
+  ],
+}));`,
+  },
+  {
+    name: 'TextField',
+    about: 'A labelled field with a hint, an error and an action inside it. Read what was typed from its <input>.',
+    code: `import { Button, spawn, TextField } from '@nurvus/ui/respawn';
+
+const zip = TextField({ label: 'ZIP code', icon: 'map-pin', hint: 'Five digits.', style: { maxWidth: 280 } });
+const check = Button({ type: 'secondary', children: 'Check it', onClick: () => {
+  const value = zip.querySelector('input').value.trim();
+  zip.update(/^\\d{5}$/.test(value) ? { error: undefined, value } : { error: 'Enter a 5-digit ZIP code, like 14607.', value });
+} });
+
+app.append(spawn({ style: { display: 'flex', alignItems: 'flex-start', gap: 8 }, children: [zip, check] }));`,
+  },
+  {
+    name: 'Checkbox',
+    about: 'A real checkbox, drawn. onChange gets the new value.',
+    code: `import { Checkbox, Text } from '@nurvus/ui/respawn';
+
+const said = Text({ tone: 'muted', children: 'Not agreed yet' });
+app.append(
+  Checkbox({ label: 'I agree to the terms', onChange: (on) => { said.textContent = on ? 'Agreed' : 'Not agreed yet'; } }),
+  said,
+);`,
+  },
+  {
+    name: 'Avatar',
+    about: 'A photo in a circle, or the initials.',
+    code: `import { Avatar, spawn } from '@nurvus/ui/respawn';
+
+app.append(spawn({
+  style: { display: 'flex', alignItems: 'center', gap: 16 },
+  children: [Avatar({ name: 'Dana Reyes', size: 'small' }), Avatar({ name: 'Kamil' }), Avatar({ name: 'Ana María de la Cruz', size: 'large' })],
+}));`,
+  },
+  {
+    name: 'EmptyState',
+    about: 'What an empty list shows: the fact, why, and the way out.',
+    code: `import { Button, EmptyState } from '@nurvus/ui/respawn';
+
+app.append(EmptyState({
+  icon: 'search',
+  title: 'No runs match.',
+  children: 'Try fewer words, or clear the filters.',
+  action: Button({ type: 'secondary', children: 'Clear search and filters' }),
+}));`,
+  },
+  {
     name: 'Button',
     about: 'A <button>. onClick, disabled and any other attribute go on it.',
     code: `import { Button, Layout, Text } from '@nurvus/ui/respawn';
@@ -452,7 +518,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
+  Avatar: '<span>', Badge: '<span> (pinned: <span class="badge-anchor">)', Checkbox: '<label>', EmptyState: '<div>', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {

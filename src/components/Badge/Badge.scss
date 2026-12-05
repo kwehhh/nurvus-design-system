@@ -1,0 +1,73 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// A count in a pill: 20 tall, as wide as its number (a circle for one digit),
+// Tag's 12/18 type at 600 with figures of one width, so 9 → 10 doesn't jiggle.
+.#{$cls-prefix}.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 $--space--4;
+  border-radius: $--radius--full;
+  // neutral: a tint of the text, so it reads on the page, a Panel and a
+  // secondary Button alike (a Button's own tint is 8%; this lands on top).
+  background: color-mix(in srgb, var(--nv-text) 12%, transparent);
+  color: var(--nv-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  &[data-tone="accent"] {
+    background: var(--nv-accent-fill);
+    color: var(--nv-on-accent);
+  }
+
+  // The page's own color on the danger color: the pair every theme already
+  // checks at 4.5:1 (roles.json, danger against bg), turned over.
+  &[data-tone="danger"] {
+    background: var(--nv-danger);
+    color: var(--nv-bg);
+  }
+}
+
+// Inside a primary Button: the button's colors swapped, so the count is still
+// a pill on the accent (on-accent against accent-fill, checked at 4.5:1).
+.#{$cls-prefix}.button[data-type="primary"] .#{$cls-prefix}.badge[data-tone="neutral"] {
+  background: var(--nv-on-accent);
+  color: var(--nv-accent-fill);
+}
+
+// Pinned: centered on the top-right corner of what it is pinned to, with a
+// ring of the page's color so it stands clear of the icon's lines.
+.#{$cls-prefix}.badge-anchor {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+
+  > .#{$cls-prefix}.badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(50%, -50%);
+    box-shadow: 0 0 0 2px var(--nv-bg);
+    pointer-events: none;
+  }
+}
+
+// Read by screen readers, not drawn: the badge's label replaces the bare number.
+.#{$cls-prefix}.badge-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

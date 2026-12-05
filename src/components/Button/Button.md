@@ -8,11 +8,36 @@
 | `large` | 48px | The main action on phones (Material's touch target is 48px, Apple's 44pt) and a page's main call to action. |
 | `extra-large` | 56px | Hero and landing-page calls to action only. |
 
-**Three rules.**
+**44 to the finger.** On a touch screen, `medium` and `small` reach 44px tall to the finger (Apple's 44pt, WCAG 2.5.5): the button draws at its own height and an invisible margin above and below takes the rest. Leave 8px between stacked buttons so the margins don't decide which one a finger gets. `mini` doesn't grow: it is for a mouse.
+
+**Four rules.**
 
 - **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`.
 - **One size per row.** Buttons side by side share a size.
 - **Fields match the button beside them.** A field next to a `small` button is 32px tall; next to `medium`, 40px.
+- **An action that adds leads with a +.** `icon="add"`: + Add photo, + Create run, + Add a note. The plus says "this makes something new" before the words do, and every add looks the same everywhere. Write the plus as the icon, never as a typed "+" in the label. Other buttons get an icon only when it adds meaning (download, share), never as decoration.
+
+With an icon
+```jsx
+import { Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 }>
+  <Button icon="add">Create run</Button>
+  <Button type="secondary" icon="add">Add photo</Button>
+  <Button type="secondary" size="small" icon="add">Add a note</Button>
+  <Button type="secondary" icon="download">Download</Button>
+</Layout>
+```
+
+With a count. A [Badge](#/Components/Badge) after the label says how many; inside a primary button it turns over so it stays a pill.
+```jsx
+import { Badge, Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 }>
+  <Button>Waiting on you <Badge count={ 3 } /></Button>
+  <Button type="secondary">Unread <Badge count={ 12 } /></Button>
+</Layout>
+```
 
 Basic Example
 ```jsx

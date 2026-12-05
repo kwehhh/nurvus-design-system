@@ -22,6 +22,7 @@ export const CRITERIA = {
   '2.4.7': { name: 'Focus Visible', level: 'AA', slug: 'focus-visible' },
   '2.4.8': { name: 'Location', level: 'AAA', slug: 'location' },
   '2.5.8': { name: 'Target Size (Minimum)', level: 'AA', slug: 'target-size-minimum' },
+  '3.3.1': { name: 'Error Identification', level: 'A', slug: 'error-identification' },
   '4.1.2': { name: 'Name, Role, Value', level: 'A', slug: 'name-role-value' },
   '4.1.3': { name: 'Status Messages', level: 'AA', slug: 'status-messages' },
 };
@@ -49,12 +50,36 @@ export const COMPONENT_A11Y = {
       '1.4.3': TEXT_CONTRAST,
       '2.1.1': 'A native <button>: Tab reaches it, Enter and Space press it.',
       '2.4.7': 'The browser\'s focus ring shows on keyboard focus.',
-      '2.5.8': 'Every size is at least 24 by 24 pixels (mini is 24 tall).',
+      '2.5.8': 'Every size is at least 24 by 24 pixels (mini is 24 tall). On a touch screen medium and small reach 44 tall to the finger, past what is drawn.',
       '4.1.2': 'A real button: screen readers say its text and "button", and "dimmed" when disabled.',
     },
   },
+  Avatar: {
+    meets: {
+      '1.1.1': 'Hidden from screen readers by default, because the name is written beside it; labelled reads the name as an image\'s.',
+      '1.4.3': 'Initials are the muted text on the surface color, a pair every theme checks at 4.5:1.',
+    },
+  },
+  Badge: {
+    meets: {
+      '1.1.1': 'A pinned badge takes a label ("2 unread messages") that screen readers read instead of the bare number.',
+      '1.4.1': 'The number says it; the fill only draws the eye.',
+      '1.4.3': 'Neutral is the text color on a tint of itself; danger is the page color on danger and accent is on-accent on accent-fill, pairs every theme checks at 4.5:1.',
+    },
+    note: 'Not a control: it rides on the button or icon it belongs to, which carries the target and the focus.',
+  },
   ButtonGroup: {
     note: 'A row of Buttons. It adds no criteria of its own; each Button brings its own.',
+  },
+  Checkbox: {
+    meets: {
+      '1.3.1': 'A real <input type="checkbox"> inside its <label>, with the hint tied by aria-describedby.',
+      '1.4.11': 'The box\'s edge is border-strong, checked at 3:1 against the page; ticked, it is filled with the accent.',
+      '2.1.1': 'Tab reaches it, Space ticks it: the browser\'s own checkbox, drawn over.',
+      '2.4.7': 'A 2px accent ring around the box on keyboard focus.',
+      '2.5.8': 'The whole row is the target; on a touch screen it is 44 tall.',
+      '4.1.2': 'Checked, not checked and mixed are the input\'s own states, so screen readers say them.',
+    },
   },
   Dropdown: {
     meets: {
@@ -65,6 +90,13 @@ export const COMPONENT_A11Y = {
       '2.5.8': 'The button and every action are at least 24 pixels tall.',
       '4.1.2': 'A button that says it has a menu (aria-haspopup) and whether it is open (aria-expanded); the menu is named by the button; a disabled action says so.',
     },
+  },
+  EmptyState: {
+    meets: {
+      '1.3.1': 'Its title is a real heading (level 3 unless you set it), so it sits in the page\'s outline.',
+      '1.4.3': TEXT_CONTRAST,
+    },
+    note: 'When it replaces results after a search, put it in a live region (aria-live="polite") so the change is announced.',
   },
   FullPageModal: {
     meets: {
@@ -188,6 +220,17 @@ export const COMPONENT_A11Y = {
     meets: {
       '1.4.1': 'The tag\'s words say its meaning; the color only supports them.',
       '1.4.3': 'Each tone\'s text is a theme role checked at 4.5:1, and the test measures it on the tag\'s own tinted fill.',
+    },
+  },
+  TextField: {
+    meets: {
+      '1.3.1': 'The label is a <label for>, and the hint or error is tied to the field with aria-describedby.',
+      '1.4.1': 'An error is words and an icon, not only a red edge.',
+      '1.4.11': 'The edge is border-strong, checked at 3:1 against the page; focus makes it a 2px accent ring.',
+      '2.4.7': 'Focus shows however the field got it, mouse or keys.',
+      '2.5.8': 'Every size is at least 32 tall; on a touch screen the button inside reaches 44 to the finger.',
+      '3.3.1': 'aria-invalid marks the field, and the error says what is wrong in text.',
+      '4.1.2': 'A native <input> or <textarea>: screen readers say its label, value and state.',
     },
   },
   Text: {

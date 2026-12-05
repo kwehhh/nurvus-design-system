@@ -1,0 +1,107 @@
+import classNames from 'classnames';
+import CONSTANT from '../constants';
+import type { IconName } from '../icons';
+import { fieldId } from '../fieldId';
+import Icon from './Icon';
+import { spawn, ElementProps } from './spawn';
+import { updatable, NurvusElement } from './update';
+import '../components/TextField/TextField.scss';
+
+export type TextFieldSize = 'small' | 'medium' | 'large';
+
+export interface TextFieldAction {
+  /** The icon on the button. */
+  icon: IconName;
+  /** What it does, for screen readers and the tooltip. */
+  label: string;
+  /** Called on a click. */
+  onClick: () => void;
+}
+
+export interface TextFieldProps extends ElementProps {
+  /** The field's name, shown above it and tied to it. */
+  label: string;
+  /** Keep the label for screen readers only. */
+  hideLabel?: boolean;
+  /** One line of help under the field. Hidden while an error shows. */
+  hint?: string;
+  /** What is wrong, under the field. Marks the field invalid. */
+  error?: string;
+  /** An icon at the start of the field. */
+  icon?: IconName;
+  /** Height: 32, 40 or 48. */
+  size?: TextFieldSize;
+  /** Several lines: a <textarea>. */
+  multiline?: boolean;
+  /** A button inside the end of the field. A password field gets Show and Hide on its own. */
+  action?: TextFieldAction;
+}
+
+/**
+ * A text box with its label, a hint and an error, as plain DOM: the same
+ * markup as the React TextField. Other props go on the <input>; className and
+ * style on the wrapper. Read the value from el.querySelector('input').
+ */
+export default function TextField(props: TextFieldProps): NurvusElement<HTMLDivElement, TextFieldProps> {
+  let revealed = false;
+  return updatable(({ label, hideLabel = false, hint, error, icon, size = 'medium', multiline = false, action, className, style, id, type = 'text', disabled, ...rest }: TextFieldProps) => {
+    const fid = fieldId(id as string | undefined, 'field');
+    const password = type === 'password';
+    const input = spawn<HTMLInputElement>({
+      ...rest,
+      tag: multiline ? 'textarea' : 'input',
+      id: fid,
+      className: classNames('text-field-input', CONSTANT.CLASS_PREFIX),
+      type: multiline ? undefined : type,
+      'aria-invalid': error ? 'true' : undefined,
+      'aria-describedby': error ? `${fid}-error` : hint ? `${fid}-hint` : undefined,
+      disabled,
+    });
+    const actionButton = (a: TextFieldAction) => spawn({
+      tag: 'button',
+      type: 'button',
+      className: classNames('text-field-action', CONSTANT.CLASS_PREFIX),
+      'aria-label': a.label,
+      title: a.label,
+      disabled,
+      onClick: a.onClick,
+      children: Icon({ name: a.icon }),
+    });
+    // Show / Hide swaps the input's type in place, so what was typed stays.
+    const reveal = (): HTMLElement => {
+      const button = actionButton({
+        icon: revealed ? 'eye-off' : 'eye',
+        label: revealed ? 'Hide password' : 'Show password',
+        onClick: () => {
+          revealed = !revealed;
+          input.type = revealed ? 'text' : 'password';
+          button.replaceWith(reveal());
+        },
+      });
+      return button;
+    };
+    if (password && revealed) input.type = 'text';
+    return spawn<HTMLDivElement>({
+      className: classNames(className, 'text-field', CONSTANT.CLASS_PREFIX),
+      style,
+      'data-size': size,
+      'data-multiline': multiline || undefined,
+      'data-invalid': error ? true : undefined,
+      'data-disabled': disabled || undefined,
+      children: [
+        { tag: 'label', className: classNames('text-field-label', CONSTANT.CLASS_PREFIX), htmlFor: fid, 'data-hidden': hideLabel || undefined, children: label },
+        {
+          className: classNames('text-field-box', CONSTANT.CLASS_PREFIX),
+          children: [
+            icon ? Icon({ name: icon, className: 'text-field-icon' }) : null,
+            input,
+            action ? actionButton(action) : password ? reveal() : null,
+          ],
+        },
+        error
+          ? { tag: 'p', className: classNames('text-field-error', CONSTANT.CLASS_PREFIX), id: `${fid}-error`, children: [Icon({ name: 'alert-circle' }), error] }
+          : hint ? { tag: 'p', className: classNames('text-field-hint', CONSTANT.CLASS_PREFIX), id: `${fid}-hint`, children: hint } : null,
+      ],
+    });
+  }, props);
+}

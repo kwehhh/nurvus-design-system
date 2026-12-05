@@ -1,0 +1,70 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// A 20 box and its words, 8 apart (same group: a label and its field).
+.#{$cls-prefix}.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: $--space--8;
+  color: var(--nv-text);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+
+  // The real input, on top of the drawn box and as big as it: unseen, but it
+  // is what the keyboard, the screen reader and the click reach.
+  .checkbox-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  .checkbox-box {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1.5px solid var(--nv-border-strong);
+    border-radius: $--radius--4;
+    background: var(--nv-bg);
+    color: var(--nv-on-accent);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    .nurvus.icon { display: none; width: 0.875rem; height: 0.875rem; }
+  }
+
+  &:hover .checkbox-box { border-color: var(--nv-text-muted); }
+
+  .checkbox-input:checked + .checkbox-box,
+  .checkbox-input:indeterminate + .checkbox-box {
+    border-color: var(--nv-accent-fill);
+    background: var(--nv-accent-fill);
+  }
+  .checkbox-input:checked:not(:indeterminate) + .checkbox-box .checkbox-check { display: block; }
+  .checkbox-input:indeterminate + .checkbox-box .checkbox-dash { display: block; }
+
+  .checkbox-input:focus-visible + .checkbox-box {
+    outline: 2px solid var(--nv-accent);
+    outline-offset: 2px;
+  }
+
+  .checkbox-text { display: flex; flex-direction: column; gap: $--space--4; }
+  .checkbox-hint { color: var(--nv-text-muted); font-size: 0.8125rem; line-height: 1.125rem; }
+
+  &[data-disabled] { cursor: not-allowed; opacity: 0.5; }
+
+  // On a touch screen the row is 44 tall: 12 above and below the 20 box.
+  @media (pointer: coarse) {
+    padding: $--space--12 0;
+    .checkbox-input { top: $--space--12; }
+  }
+}

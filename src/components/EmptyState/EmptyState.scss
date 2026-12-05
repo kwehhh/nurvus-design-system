@@ -1,0 +1,44 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// Centered, in a 32 frame. Icon → title 16 (same section), title → words 8
+// (same group), words → action 16 (same section): Spacing by relationship.
+.#{$cls-prefix}.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: $--space--32;
+  color: var(--nv-text);
+  text-align: center;
+
+  .empty-state-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: $--space--16;
+    border-radius: $--radius--full;
+    background: var(--nv-surface);
+    color: var(--nv-text-muted);
+  }
+
+  .empty-state-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+  }
+
+  .empty-state-body {
+    max-width: 28rem;
+    margin-top: $--space--8;
+    color: var(--nv-text-muted);
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+
+    p { margin: 0; }
+  }
+
+  .empty-state-action { margin-top: $--space--16; }
+}
