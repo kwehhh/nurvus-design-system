@@ -1,4 +1,5 @@
-// The NURVUS icons, drawn for this library (no icon font, no third-party set).
+// The NURVUS icons, drawn for this library (no icon font), and one small set
+// that is not: the tab bar's, from Ionicons (MIT, see the end of this file).
 // Shared by the React and the Respawn Icon (no React here).
 //
 // The grid: a 24 x 24 artboard with 2 units of padding (a 20 x 20 live area),
@@ -30,6 +31,8 @@ const DEFS = {
   'arrow-right': [path('M5 12h14M13 6l6 6-6 6')],
   'arrow-up': [path('M12 19V5M6 11l6-6 6 6')],
   'arrow-down': [path('M12 5v14M6 13l6 6 6-6')],
+  'chevron-up-down': [path('M7 9l5-5 5 5M7 15l5 5 5-5')], // a column that sorts, before it is sorted
+  navigate: [path('M20 4L4 11l7 2 2 7z')],
   'external-link': [path('M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4')],
   home: [path('M4 11l8-7 8 7v8a2 2 0 0 1-2 2h-3v-6H9v6H6a2 2 0 0 1-2-2z')],
   'panel-left': [rect(3, 4, 18, 16), path('M9 4v16')],
@@ -62,6 +65,11 @@ const DEFS = {
   warning: [path('M10.27 4.3L2.6 18a2 2 0 0 0 1.73 3h15.34a2 2 0 0 0 1.73-3L13.73 4.3a2 2 0 0 0-3.46 0z'), path('M12 9.5v4'), dot(12, 17)],
   error: [ring, path('M15 9l-6 6M9 9l6 6')],
   help: [ring, path('M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4'), dot(12, 17)],
+  circle: [ring], // a step not done yet; check-circle when it is
+  'check-circle': [ring, path('M8 12.5l2.5 2.5L16 9.5')],
+  'add-circle': [ring, path('M12 8v8M8 12h8')],
+  'alert-circle': [ring, path('M12 7.5v5'), dot(12, 16.5)],
+  'shield-check': [path('M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z'), path('M9 12l2 2 4-4')],
   // Things
   file: [path('M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'), path('M14 3v5h5')],
   folder: [path('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z')],
@@ -86,6 +94,19 @@ const DEFS = {
   grid: [rect(4, 4, 6, 6, 1), rect(14, 4, 6, 6, 1), rect(4, 14, 6, 6, 1), rect(14, 14, 6, 6, 1)],
   list: [path('M9 6h11M9 12h11M9 18h11'), dot(4.5, 6), dot(4.5, 12), dot(4.5, 18)],
   'align-left': [path('M4 6h16M4 12h10M4 18h13')],
+  camera: [path('M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'), circle(12, 13, 3.5)],
+  video: [rect(2.5, 6, 13, 12), path('M15.5 10.5l6-3.5v10l-6-3.5')],
+  chat: [path('M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z')],
+  'chat-filled': [['path', { d: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z', fill: 'currentColor' }] as IconNode], // unread
+  chats: [path('M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8l-5 4z'), path('M17 8h2a2 2 0 0 1 2 2v11l-4-3h-6a2 2 0 0 1-2-2v-2')],
+  phone: [path('M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z')],
+  smartphone: [rect(7, 2.5, 10, 19), path('M11 18h2')],
+  radio: [circle(12, 12, 2), path('M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2')],
+  briefcase: [rect(3, 7, 18, 13), path('M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18')],
+  building: [path('M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19M8 7.5h4M8 11.5h4M8 15.5h4')],
+  storefront: [path('M4 9l1.5-5h13L20 9'), path('M4 9a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0A2.67 2.67 0 0 0 20 9'), path('M5 11.5V20h14v-8.5M10 20v-5h4v5')],
+  hammer: [path('M14 3.5l6.5 6.5-3 3L11 6.5z'), path('M12.5 11.5L4 20')],
+  compass: [ring, path('M15.5 8.5l-2 5-5 2 2-5z')],
   link: [path('M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1'), path('M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1')],
   // Theme
   sun: [circle(12, 12, 4), path('M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41')],
@@ -97,7 +118,38 @@ const DEFS = {
   // Code
   code: [path('M8 7l-5 5 5 5M16 7l5 5-5 5')],
   terminal: [path('M4 17l6-5-6-5M12 19h8')],
+  // Tab bar: Ionicons 7.2.2's outline icons (today, add-circle, briefcase,
+  // chatbubbles, settings, compass), moved from its 512 grid onto this one by
+  // scaling alone (they draw the same, pixel for pixel), at Ionicons' own
+  // weight (ICON_WEIGHTS). Kept for the bottom tab bar, where they were first
+  // (John, 5 Dec 2026: "I like the old icons better… especially the settings
+  // gear, it is cleaner and not so noisy"); inside a page use the drawn ones.
+  'tab-today': [rect(2.25, 3.75, 19.5, 18, 2.25), path('M6 2.25v1.5M18 2.25v1.5'), rect(5.25, 10.5, 4.5, 4.5, 0.609), path('M21.75 7.5H2.25')],
+  'tab-add': [path('M21 12c0-4.969-4.031-9-9-9S3 7.031 3 12s4.031 9 9 9 9-4.031 9-9z'), path('M12 8.25v7.5M15.75 12H8.25')],
+  'tab-briefcase': [rect(1.5, 6, 21, 15, 2.25), path('M6.75 6V4.5a1.5 1.5 0 0 1 1.5-1.5h7.5a1.5 1.5 0 0 1 1.5 1.5v1.5M22.5 11.25H1.5M15 11.25v1.125a0.375 0.375 0 0 1-0.375 0.375H9.375a0.375 0.375 0 0 1-0.375-0.375v-1.125')],
+  'tab-chats': [path('M20.203 15.028c-0.047-0.169 0.056-0.403 0.155-0.572a1.579 1.579 0 0 1 0.098-0.145A7.594 7.594 0 0 0 21.75 10.078c0.014-4.322-3.633-7.828-8.142-7.828-3.933 0-7.214 2.677-7.983 6.23a7.533 7.533 0 0 0-0.173 1.603c0 4.327 3.506 7.927 8.016 7.927 0.717 0 1.683-0.216 2.213-0.361s1.055-0.337 1.191-0.389a1.239 1.239 0 0 1 0.436-0.08 1.219 1.219 0 0 1 0.473 0.094l2.658 0.942a0.634 0.634 0 0 0 0.183 0.047 0.375 0.375 0 0 0 0.375-0.375 0.602 0.602 0 0 0-0.023-0.127z'), path('M3.115 10.875a6.855 6.855 0 0 0 0.3 7.156c0.108 0.164 0.169 0.29 0.15 0.375s-0.559 2.9-0.559 2.9a0.375 0.375 0 0 0 0.127 0.36A0.383 0.383 0 0 0 3.375 21.75a0.34 0.34 0 0 0 0.136-0.028l2.635-1.031a0.736 0.736 0 0 1 0.563 0.009c0.888 0.346 1.869 0.563 2.851 0.563A7.463 7.463 0 0 0 13.313 20.255')],
+  'tab-settings': [path('M12.295 9.015a3 3 0 1 0 2.691 2.691 3.006 3.006 0 0 0-2.691-2.691zM19.518 12a7.235 7.235 0 0 1-0.072 0.975l2.119 1.662a0.507 0.507 0 0 1 0.115 0.645l-2.005 3.469a0.507 0.507 0 0 1-0.616 0.215l-2.105-0.847a0.755 0.755 0 0 0-0.711 0.082A7.71 7.71 0 0 1 15.234 18.788a0.747 0.747 0 0 0-0.413 0.569l-0.315 2.245a0.519 0.519 0 0 1-0.501 0.43h-4.01a0.521 0.521 0 0 1-0.501-0.416l-0.315-2.242a0.753 0.753 0 0 0-0.422-0.573 7.28 7.28 0 0 1-1.006-0.589 0.75 0.75 0 0 0-0.708-0.08l-2.104 0.847a0.507 0.507 0 0 1-0.616-0.215l-2.005-3.469a0.506 0.506 0 0 1 0.115-0.645l1.791-1.406a0.752 0.752 0 0 0 0.281-0.66c-0.017-0.195-0.027-0.39-0.027-0.586s0.01-0.388 0.027-0.579a0.75 0.75 0 0 0-0.285-0.653l-1.79-1.406A0.507 0.507 0 0 1 2.319 8.719l2.005-3.469a0.507 0.507 0 0 1 0.616-0.215l2.105 0.847a0.755 0.755 0 0 0 0.711-0.082A7.71 7.71 0 0 1 8.766 5.213a0.747 0.747 0 0 0 0.413-0.569l0.315-2.245A0.519 0.519 0 0 1 9.995 1.969h4.01a0.521 0.521 0 0 1 0.501 0.416l0.315 2.242a0.753 0.753 0 0 0 0.422 0.573 7.28 7.28 0 0 1 1.006 0.589 0.75 0.75 0 0 0 0.708 0.08l2.104-0.847a0.507 0.507 0 0 1 0.616 0.215l2.005 3.469a0.506 0.506 0 0 1-0.115 0.645l-1.791 1.406a0.752 0.752 0 0 0-0.284 0.66c0.015 0.194 0.026 0.389 0.026 0.585z')],
+  'tab-compass': [path('M21 12c0-4.969-4.031-9-9-9S3 7.031 3 12s4.031 9 9 9 9-4.031 9-9z'), ['path', { d: 'M16.438 7.075l-5.494 2.198a3 3 0 0 0-1.672 1.672l-2.198 5.494a0.375 0.375 0 0 0 0.488 0.488l5.494-2.198a3 3 0 0 0 1.672-1.672l2.198-5.494a0.375 0.375 0 0 0-0.488-0.488zM12 13.125a1.125 1.125 0 1 1 1.125-1.125 1.125 1.125 0 0 1-1.125 1.125z', fill: 'currentColor', stroke: 'none' }] as IconNode],
 };
+
+/**
+ * Line weight in grid units, where it is not the 2 every drawn icon uses:
+ * the tab set keeps Ionicons' 32 on 512, which is 1.5 here. An Icon's
+ * strokeWidth prop still wins.
+ */
+export const ICON_WEIGHTS: Partial<Record<keyof typeof DEFS, number>> = {
+  'tab-today': 1.5,
+  'tab-add': 1.5,
+  'tab-briefcase': 1.5,
+  'tab-chats': 1.5,
+  'tab-settings': 1.5,
+  'tab-compass': 1.5,
+};
+
+/** The weight an icon is drawn at: 2, or its own (ICON_WEIGHTS). */
+export function iconWeight(name: string): number {
+  return (ICON_WEIGHTS as Record<string, number | undefined>)[name] ?? 2;
+}
 
 /** Every icon's name. */
 export type IconName = keyof typeof DEFS;
@@ -105,7 +157,7 @@ export type IconName = keyof typeof DEFS;
 /** Every icon: its name and the shapes it is drawn with. */
 export const ICONS: Record<IconName, IconNode[]> = DEFS;
 
-/** The names, in the order above (groups: navigation, actions, status, things, theme, code). */
+/** The names, in the order above (groups: navigation, actions, status, things, theme, code, tab bar). */
 export const ICON_NAMES = Object.keys(DEFS) as IconName[];
 
 let warned = '';
@@ -118,3 +170,28 @@ export function iconNodes(name: string): IconNode[] {
   }
   return nodes || [];
 }
+
+/*
+ * The tab-* icons are from Ionicons (https://ionic.io/ionicons), under the MIT
+ * License:
+ *
+ * Copyright (c) 2015-present Ionic (http://ionic.io/)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */

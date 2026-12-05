@@ -30,7 +30,7 @@ export { BREAKPOINTS, isAtLeast } from './breakpoints';
 export type { Breakpoint, Responsive } from './breakpoints';
 export { default as Icon } from './components/Icon/Icon';
 export type { IconProps } from './components/Icon/Icon';
-export { ICONS, ICON_NAMES } from './icons';
+export { ICONS, ICON_NAMES, ICON_WEIGHTS, iconWeight } from './icons';
 export type { IconName, IconNode } from './icons';
 export { default as Loader } from './components/Loader/Loader';
 export type { LoaderProps } from './components/Loader/Loader';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Icon, ICON_NAMES, ICONS } from '@nurvus/ui';
+import { Icon, ICON_NAMES, ICONS, iconWeight } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
@@ -13,12 +13,15 @@ const SIZES = [
 ];
 
 const GROUPS = [
-  ['Navigation', ['menu', 'close', 'home', 'panel-left', 'chevron-down', 'chevron-up', 'chevron-left', 'chevron-right', 'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down', 'external-link', 'more-horizontal', 'more-vertical', 'maximize', 'minimize']],
+  ['Navigation', ['menu', 'close', 'home', 'panel-left', 'chevron-down', 'chevron-up', 'chevron-left', 'chevron-right', 'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down', 'chevron-up-down', 'external-link', 'more-horizontal', 'more-vertical', 'maximize', 'minimize']],
   ['Actions', ['add', 'remove', 'edit', 'copy', 'delete', 'download', 'upload', 'search', 'filter', 'sliders', 'settings', 'refresh', 'undo', 'redo', 'share', 'play', 'pause', 'sign-out']],
-  ['Status', ['check', 'info', 'warning', 'error', 'help']],
-  ['People and time', ['user', 'users', 'mail', 'bell', 'calendar', 'clock', 'globe', 'map-pin']],
+  ['Status', ['check', 'info', 'warning', 'error', 'help', 'circle', 'check-circle', 'add-circle', 'alert-circle', 'shield-check']],
+  ['People and time', ['user', 'users', 'mail', 'bell', 'calendar', 'clock', 'globe', 'map-pin', 'navigate', 'compass']],
+  ['Talk and capture', ['chat', 'chat-filled', 'chats', 'phone', 'smartphone', 'radio', 'camera', 'video']],
+  ['Work and places', ['briefcase', 'building', 'storefront', 'hammer']],
   ['Things', ['file', 'folder', 'image', 'layers', 'grid', 'list', 'align-left', 'tag', 'bookmark', 'star', 'heart', 'eye', 'eye-off', 'lock', 'unlock', 'link']],
   ['Theme and code', ['sun', 'moon', 'contrast', 'palette', 'sparkles', 'zap', 'code', 'terminal']],
+  ['Tab bar (Ionicons)', ['tab-today', 'tab-add', 'tab-briefcase', 'tab-chats', 'tab-settings', 'tab-compass']],
 ];
 
 const USE = `import { Icon } from '@nurvus/ui';
@@ -41,7 +44,7 @@ function GridPlate({ name }) {
       <rect x="2" y="2" width="20" height="20" className="ic-keyline" />
       <circle cx="12" cy="12" r="10" className="ic-keyline" />
       <rect x="3" y="3" width="18" height="18" rx="2" className="ic-keyline ic-keyline-soft" />
-      <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ic-plate-icon">
+      <g fill="none" stroke="currentColor" strokeWidth={ iconWeight(name) } strokeLinecap="round" strokeLinejoin="round" className="ic-plate-icon">
         { ICONS[name].map(([tag, attrs], i) => React.createElement(tag, { key: i, ...attrs })) }
       </g>
     </svg>
@@ -69,8 +72,8 @@ export default function Icons() {
     <div className="dx-page gd ic">
       <h1 className="dx-page-title">Icons</h1>
       <p className="dx-lede">
-        { ICON_NAMES.length } icons drawn for NURVUS: one grid, one line weight, the text's color. No icon font, no
-        outside set, nothing to license.
+        { ICON_NAMES.length } icons on one grid, in the text's color. All but six are drawn for NURVUS, at one line
+        weight. The six are the tab bar's, from Ionicons (MIT), at their own lighter line.
       </p>
 
       <h2 className="gd-h2">Sized in em</h2>
@@ -149,6 +152,15 @@ export default function Icons() {
         );
       }) }
       { q && !ICON_NAMES.some((n) => n.includes(q)) && <p className="gd-note">No icon called “{ query }” yet.</p> }
+
+      <h2 className="gd-h2">The tab bar's icons</h2>
+      <p className="gd-p">
+        The six <code>tab-</code> icons are Ionicons&apos; outline icons (version 7.2.2, MIT License, © Ionic), moved
+        onto this grid by scaling alone, so they draw exactly as Ionicons does. Their line is 1.5 units, Ionicons&apos;
+        own, not 2: at the bottom of a phone, five icons in a row read cleaner a little lighter. Use them in a tab bar;
+        inside a page, use the drawn ones (<code>calendar</code>, <code>settings</code>, <code>chats</code>…). The
+        licence is at the end of <code>src/icons.ts</code>.
+      </p>
 
       <h2 className="gd-h2">Using them</h2>
       <Example owner="Guide" code={ USE } mode="static" />

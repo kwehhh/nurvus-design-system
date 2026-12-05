@@ -41,7 +41,7 @@ export { default as Layout } from './Layout';
 export type { LayoutProps, Spacing, LegacySpacing } from './Layout';
 export { default as Icon } from './Icon';
 export type { IconProps, IconElement } from './Icon';
-export { ICONS, ICON_NAMES } from '../icons';
+export { ICONS, ICON_NAMES, ICON_WEIGHTS, iconWeight } from '../icons';
 export type { IconName, IconNode } from '../icons';
 export { default as Stack } from './Stack';
 export type { StackProps, StackDirection } from './Stack';

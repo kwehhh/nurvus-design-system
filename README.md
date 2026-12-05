@@ -78,6 +78,10 @@ Themes nest (`<nav data-theme="tokyo-neon">` inside a light page), and your own 
 ### New in 0.1.0-alpha.15
 - **`Icon`**: icons drawn for NURVUS on a 24-unit grid, in the text color, **1em by default** so an icon is as big as the text it sits in (`<Icon name="search" />`; `label` for an icon that stands alone). Names are typed (`IconName`); `ICONS` / `ICON_NAMES` list them. Same markup in `@nurvus/ui/respawn`.
 
+### New, not yet released
+- **98 icons** (26 new). Drawn: `chevron-up-down` (a column that sorts), `navigate`, `compass`, `circle`, `check-circle`, `add-circle`, `alert-circle`, `shield-check`, `chat`, `chat-filled`, `chats`, `phone`, `smartphone`, `radio`, `camera`, `video`, `briefcase`, `building`, `storefront`, `hammer`. And a **tab bar set** from Ionicons 7.2.2 (MIT, © Ionic; licence in `src/icons.ts`): `tab-today`, `tab-add`, `tab-briefcase`, `tab-chats`, `tab-settings`, `tab-compass`, scaled onto the grid unchanged and drawn at Ionicons' 1.5 line.
+- **`ICON_WEIGHTS` / `iconWeight(name)`**: an icon's own line weight (2, or 1.5 for the tab set). `Icon`'s `strokeWidth` defaults to it, in React, Respawn and `dist/icons.svg`.
+
 ### New in 0.1.0-alpha.20
 - **`Tree` is folded into `Menu`**: the separate `Tree` component, its export and its page are gone. Its rows to pick from (one Tab stop, a picked row, `activePath`, `onClick(event, path)`, `itemRenderer`) are `Menu kind="tree"`, the same markup as before. `import { Tree }` becomes `<Menu kind="tree" … />` (React) or `Menu({ kind: 'tree', … })` (Respawn); the item type is `MenuTreeItem`. Tree's last version as its own component is in commit `fa52acb`.
 

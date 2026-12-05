@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { iconNodes, IconName } from '../icons';
+import { iconNodes, iconWeight, IconName } from '../icons';
 import { spawn, ElementProps } from './spawn';
 import { updatable } from './update';
 import '../components/Icon/Icon.scss';
@@ -14,7 +14,7 @@ export interface IconProps extends ElementProps {
   size?: number | string;
   /** Says what the icon means, for an icon that stands alone (screen readers read it). Leave it out when text beside it already says it. */
   label?: string;
-  /** Line thickness in grid units (the grid is 24). */
+  /** Line thickness in grid units (the grid is 24). Defaults to the icon's own: 2, or 1.5 for the tab set. */
   strokeWidth?: number;
 }
 
@@ -27,7 +27,7 @@ export type IconElement = SVGSVGElement & { update(changes: Partial<IconProps>):
  * label. icon.update({ name: 'check' }) swaps it for another.
  */
 export default function Icon(props: IconProps): IconElement {
-  return updatable(({ name, size = '1em', label, strokeWidth = 2, className, ...rest }: IconProps) => spawn<any>({
+  return updatable(({ name, size = '1em', label, strokeWidth = iconWeight(name), className, ...rest }: IconProps) => spawn<any>({
     tag: 'svg',
     namespace: SVG,
     className: classNames(className, 'icon', CONSTANT.CLASS_PREFIX),

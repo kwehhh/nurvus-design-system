@@ -27,10 +27,10 @@ console.log(`dist/themes: ${files.join(', ')}`);
 const iconsTs = fs.readFileSync(path.join(root, 'src/icons.ts'), 'utf8');
 const iconsJs = path.join(root, 'dist/.icons.mjs');
 fs.writeFileSync(iconsJs, ts.transpileModule(iconsTs, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2019 } }).outputText);
-const { ICONS, ICON_NAMES } = await import(pathToFileURL(iconsJs).href);
+const { ICONS, ICON_NAMES, iconWeight } = await import(pathToFileURL(iconsJs).href);
 fs.rmSync(iconsJs);
 const attrs = (a) => Object.entries(a).map(([k, v]) => `${k}="${v}"`).join(' ');
-const symbols = ICON_NAMES.map((name) => `  <symbol id="${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name].map(([tag, a]) => `<${tag} ${attrs(a)}/>`).join('')}</symbol>`);
+const symbols = ICON_NAMES.map((name) => `  <symbol id="${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${iconWeight(name)}" stroke-linecap="round" stroke-linejoin="round">${ICONS[name].map(([tag, a]) => `<${tag} ${attrs(a)}/>`).join('')}</symbol>`);
 fs.writeFileSync(path.join(root, 'dist/icons.svg'), `<svg xmlns="http://www.w3.org/2000/svg">
   <!-- The NURVUS icons (@nurvus/ui). Use one: <svg class="icon nurvus" width="1em" height="1em" aria-hidden="true"><use href="icons.svg#search"/></svg> -->
 ${symbols.join('\n')}
