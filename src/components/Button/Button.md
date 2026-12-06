@@ -18,7 +18,7 @@
 - **One size per row.** Buttons side by side share a size.
 - **Fields match the button beside them.** A field next to a `small` button is 32px tall; next to `medium`, 40px.
 - **An action that adds leads with a +.** `icon="add"`: + Add photo, + Create run, + Add a note. The plus says "this makes something new" before the words do, and every add looks the same everywhere. Write the plus as the icon, never as a typed "+" in the label. Other buttons get an icon only when it adds meaning (download, share), never as decoration.
-- **The icon is twice as heavy as the words' strokes.** Inter 500 at 14px measures 1.50px. A 16px icon at the set's usual 2 on its 24 grid came out 1.33px, so the + looked thinner than "Create run" beside it. Matched to the label (1.5px) it still read thin (5 Dec 2026: "needs to be like 2x thickness"), so a leading icon is drawn at twice the label's stroke: `iconStroke` from `metrics.json`, 4.5 at 16px and 3.6 at 20px (3px drawn), and 4.5 at 14px for mini's 12px label. Icons outside a button keep their own weight.
+- **The icon is drawn 2px, heavier than the words' strokes.** Inter 500 at 14px measures 1.50px. A 16px icon at the set's usual 2 on its 24 grid came out 1.33px, so the + looked thinner than "Create run" beside it; matched to the label (1.5px) it still read thin; twice the label (3px) came next, and John chose 2px. A leading icon is drawn at 2px: `iconStroke` from `metrics.json`, 3 at 16px and 2.4 at 20px, and 3 at 14px for mini (1.75px beside its 12px label). Icons outside a button keep their own weight.
 
 With an icon
 ```jsx
