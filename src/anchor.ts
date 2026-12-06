@@ -148,8 +148,61 @@ export function anchorGo(href: string, updateHash: boolean): boolean {
   if (!target) return false;
   const still = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+  anchorSettle(target, still);
   if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
   target.focus({ preventScroll: true });
   if (updateHash && typeof history !== 'undefined') history.replaceState(null, '', href);
   return true;
+}
+
+/** The element that scrolls to show `el`: its nearest ancestor that scrolls, else the page. */
+function scrollerOf(el: HTMLElement): HTMLElement {
+  for (let n = el.parentElement; n; n = n.parentElement) {
+    const y = getComputedStyle(n).overflowY;
+    if ((y === 'auto' || y === 'scroll') && n.scrollHeight > n.clientHeight) return n;
+  }
+  return (document.scrollingElement || document.documentElement) as HTMLElement;
+}
+
+/**
+ * A smooth scroll keeps the place it set out for, but what is above the
+ * section can change height on the way: a code editor that measures its lines
+ * only once it is scrolled past, a picture that arrives. On the docs' Button
+ * page a first click on Props stopped 90 pixels late, its heading under the
+ * header (6 Dec 2026). So once the scrolling stops, look where the section is
+ * and, if it is not at the top (less its scroll-margin), go the rest of the
+ * way: at most twice, never fighting a person who scrolls, clicks or types
+ * meanwhile, and done within 3 seconds.
+ */
+export function anchorSettle(target: HTMLElement, still: boolean): void {
+  if (typeof document === 'undefined') return;
+  const scroller = scrollerOf(target);
+  const page = scroller === document.scrollingElement || scroller === document.documentElement;
+  const off = () => {
+    const top = page ? 0 : scroller.getBoundingClientRect().top + scroller.clientTop;
+    const want = top + (parseFloat(getComputedStyle(target).scrollMarginTop) || 0) + (parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0);
+    const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+    const gap = target.getBoundingClientRect().top - want;
+    return gap > 0 && atEnd ? 0 : gap;
+  };
+  let tries = 0; let quiet = 0;
+  const until = Date.now() + 3000;
+  const PERSON = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  const stop = () => {
+    clearTimeout(quiet);
+    document.removeEventListener('scroll', moved, true);
+    PERSON.forEach((e) => window.removeEventListener(e, stop, true));
+  };
+  const check = () => {
+    if (Date.now() > until) { stop(); return; }
+    if (Math.abs(off()) <= 1 || tries >= 2) { stop(); return; }
+    tries += 1;
+    target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    quiet = window.setTimeout(check, 150);
+  };
+  // Scrolling has stopped when no scroll event has come for 150 ms.
+  function moved() { clearTimeout(quiet); quiet = window.setTimeout(check, 150); }
+  document.addEventListener('scroll', moved, { capture: true, passive: true });
+  PERSON.forEach((e) => window.addEventListener(e, stop, { capture: true, passive: true }));
+  quiet = window.setTimeout(check, 150);
 }

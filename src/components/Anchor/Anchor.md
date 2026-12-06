@@ -1,4 +1,4 @@
-Use it beside a long page, at the top right. Rows are links (`<nav>`, "On this page"), so Tab reaches each one and Enter goes there: the page scrolls to the section and focus moves to it. The row being read carries `aria-current="location"`, and the highlight slides to it as you scroll (instantly when the system asks for less motion). Long labels end in "…": the full label is the row's tooltip.
+Use it beside a long page, at the top right. Rows are links (`<nav>`, "On this page"), so Tab reaches each one and Enter goes there: the page scrolls to the section and focus moves to it. If something above the section changes height on the way (a code editor measuring its lines, a picture arriving), it goes the rest of the way when the scrolling stops, unless you scrolled yourself meanwhile. The row being read carries `aria-current="location"`, and the highlight slides to it as you scroll (instantly when the system asks for less motion). Long labels end in "…": the full label is the row's tooltip.
 
 ### Following the scroll
 Scroll the box on the left: the highlight follows, bending in and out with the levels. Click a row to jump.
