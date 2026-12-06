@@ -255,7 +255,7 @@ function solveFill(brand, bg, darkText) {
 }
 
 /**
- * All 27 role colors for a brand color and a mode ('light' or 'dark'),
+ * All 29 role colors for a brand color and a mode ('light' or 'dark'),
  * adjusted so every check in roles.json passes. `roles` is roles.json.
  */
 export function generateColors({ brand, mode }, roles) {
@@ -280,6 +280,10 @@ export function generateColors({ brand, mode }, roles) {
   const { fill, on } = solveFill(hex, c.bg, oklchToHex({ l: 0.18, c: 0.03 * k, h: b.h }));
   c['accent-fill'] = fill;
   c['on-accent'] = on;
+  // The danger button, filled the same way from the theme's danger.
+  const red = solveFill(c.danger, c.bg, oklchToHex({ l: 0.18, c: 0.03 * k, h: b.h }));
+  c['danger-fill'] = red.fill;
+  c['on-danger'] = red.on;
   c.cursor = c.accent;
   const f = parseInt(fill.slice(1), 16);
   c['accent-soft'] = formatRgba({ r: (f >> 16) & 255, g: (f >> 8) & 255, b: f & 255, a: dark ? 0.16 : 0.1 });

@@ -22,6 +22,8 @@
   --nv-success: #168367;
   --nv-warning: #9A5B00;
   --nv-danger: #C42B3B;
+  --nv-danger-fill: #C42B3B;
+  --nv-on-danger: #FFFFFF;
   --nv-info: #245CC7;
   --nv-syntax-comment: #687080;
   --nv-syntax-keyword: #8952BD;
@@ -55,6 +57,8 @@
   --nv-success: #0B7A52;
   --nv-warning: #A35200;
   --nv-danger: #C71F37;
+  --nv-danger-fill: #C71F37;
+  --nv-on-danger: #FFFFFF;
   --nv-info: #1A5FD0;
   --nv-syntax-comment: #76658A;
   --nv-syntax-keyword: #7B2FF7;
@@ -88,6 +92,8 @@
   --nv-success: #9ECE6A;
   --nv-warning: #E0AF68;
   --nv-danger: #FF5C8A;
+  --nv-danger-fill: #DF2258;
+  --nv-on-danger: #FFFFFF;
   --nv-info: #7AA2F7;
   --nv-syntax-comment: #8A92B2;
   --nv-syntax-keyword: #BB9AF7;
@@ -121,6 +127,8 @@
   --nv-success: #5FD08A;
   --nv-warning: #F5B83D;
   --nv-danger: #FF6B6B;
+  --nv-danger-fill: #E02929;
+  --nv-on-danger: #FFFFFF;
   --nv-info: #8A89FA;
   --nv-syntax-comment: #8B90A0;
   --nv-syntax-keyword: #A5A4FB;
@@ -154,6 +162,8 @@
   --nv-success: #5FD08A;
   --nv-warning: #F5B83D;
   --nv-danger: #FF6B6B;
+  --nv-danger-fill: #E02929;
+  --nv-on-danger: #FFFFFF;
   --nv-info: #00D5FF;
   --nv-syntax-comment: #8B90A0;
   --nv-syntax-keyword: #BB9AF7;
@@ -187,6 +197,8 @@
   --nv-success: #9BE564;
   --nv-warning: #FFC857;
   --nv-danger: #FF5470;
+  --nv-danger-fill: #E02745;
+  --nv-on-danger: #FFFFFF;
   --nv-info: #C792EA;
   --nv-syntax-comment: #A08A99;
   --nv-syntax-keyword: #C792EA;
@@ -220,6 +232,8 @@
   --nv-success: #7EE8C6;
   --nv-warning: #FFD166;
   --nv-danger: #FF4F8B;
+  --nv-danger-fill: #DF2263;
+  --nv-on-danger: #FFFFFF;
   --nv-info: #7AA2F7;
   --nv-syntax-comment: #9D8CC2;
   --nv-syntax-keyword: #FF4FD8;

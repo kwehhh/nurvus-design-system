@@ -13,7 +13,7 @@ export type ButtonType = 'primary' | 'secondary' | 'danger';
 export interface ButtonProps extends ElementProps {
   /** Size of the button. */
   size?: ButtonSize;
-  /** Look: primary (filled with the accent), secondary (quiet) or danger (red words and edge: removes or deletes something). Not the HTML type attribute. */
+  /** Look: primary (filled with the accent), secondary (quiet) or danger (filled red, white words: removes or deletes something). Not the HTML type attribute. */
   type?: ButtonType;
   /** Called on a click with the event and the button. */
   onClick?: Listener<MouseEvent>;

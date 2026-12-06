@@ -18,6 +18,8 @@
   "success": { "group": "Status", "use": "Success text, icons and progress.", "check": { "against": ["bg"], "min": 4.5 } },
   "warning": { "group": "Status", "use": "Warnings, and attention marks such as keyframes.", "check": { "against": ["bg"], "min": 4.5 } },
   "danger": { "group": "Status", "use": "Errors and destructive actions.", "check": { "against": ["bg"], "min": 4.5 } },
+  "danger-fill": { "group": "Status", "use": "Solid fill of danger buttons: Remove, Delete.", "check": { "against": ["bg"], "min": 3 } },
+  "on-danger": { "group": "Status", "use": "Text and icons on danger-fill.", "check": { "against": ["danger-fill"], "min": 4.5 } },
   "info": { "group": "Status", "use": "Neutral notices and hints.", "check": { "against": ["bg"], "min": 4.5 } },
   "syntax-comment": { "group": "Code", "use": "Comments.", "check": { "against": ["bg"], "min": 4.5 } },
   "syntax-keyword": { "group": "Code", "use": "Keywords: const, return, import, if.", "check": { "against": ["bg"], "min": 4.5 } },

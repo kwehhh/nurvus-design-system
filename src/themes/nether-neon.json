@@ -40,6 +40,8 @@
     "success": "#5FD08A",
     "warning": "#F5B83D",
     "danger": "#FF6B6B",
+    "danger-fill": "#E02929",
+    "on-danger": "#FFFFFF",
     "info": "#00D5FF",
     "syntax-comment": "#8B90A0",
     "syntax-keyword": "#BB9AF7",

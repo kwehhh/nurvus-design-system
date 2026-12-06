@@ -42,7 +42,7 @@ createRoot(document.getElementById('root')).render(<App />);
 ```
 
 ### Themes
-Seven themes ship with the package, each a complete palette of the same 27 role tokens (`--nv-bg`, `--nv-text`, `--nv-accent`, `--nv-syntax-keyword`…): **Apollo White** and **Dopamine** (light), **Tokyo Neon**, **Nether**, **Nether Neon**, **Outworld** and **Arcane** (dark). All are `demo` status while the colors mature.
+Seven themes ship with the package, each a complete palette of the same 29 role tokens (`--nv-bg`, `--nv-text`, `--nv-accent`, `--nv-syntax-keyword`…): **Apollo White** and **Dopamine** (light), **Tokyo Neon**, **Nether**, **Nether Neon**, **Outworld** and **Arcane** (dark). All are `demo` status while the colors mature.
 
 No setup: import any component and the page is Apollo White, the only theme in the core CSS. **Every other theme is its own small file (about 1 KB) that an app loads only if it offers it:**
 

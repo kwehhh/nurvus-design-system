@@ -86,21 +86,21 @@
     }
   }
 
-  // Danger: an action that removes or deletes. As quiet as secondary, in the
-  // theme's danger (checked at 4.5:1 on the page in every theme), with an
-  // edge so it does not read as an error message. The confirm that follows
-  // uses the same look for its own Remove / Delete.
+  // Danger: an action that removes or deletes. Filled, the way primary is:
+  // danger-fill (3:1 off the page) with on-danger words (4.5:1 on it), both
+  // checked in every theme. A dark theme's danger is too light to carry white
+  // words, so its fill is a deeper red of the same hue. The confirm that
+  // follows uses the same button for its own Remove / Delete.
   &[data-type="danger"] {
-    background-color: transparent;
-    color: var(--nv-danger);
-    box-shadow: inset 0 0 0 1px var(--nv-danger);
+    background-color: var(--nv-danger-fill);
+    color: var(--nv-on-danger);
 
     &:hover {
-      background-color: color-mix(in srgb, var(--nv-danger) 8%, transparent);
+      background-color: color-mix(in srgb, var(--nv-danger-fill) 86%, var(--nv-text));
     }
 
     &:active {
-      background-color: color-mix(in srgb, var(--nv-danger) 14%, transparent);
+      background-color: color-mix(in srgb, var(--nv-danger-fill) 74%, var(--nv-text));
     }
 
     &:disabled {
@@ -109,7 +109,7 @@
 
       &:hover,
       &:active {
-        background: transparent;
+        background: var(--nv-danger-fill);
       }
     }
   }

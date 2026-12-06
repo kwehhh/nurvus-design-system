@@ -22,6 +22,8 @@
   --nv-success: #0B7A52;
   --nv-warning: #A35200;
   --nv-danger: #C71F37;
+  --nv-danger-fill: #C71F37;
+  --nv-on-danger: #FFFFFF;
   --nv-info: #1A5FD0;
   --nv-syntax-comment: #76658A;
   --nv-syntax-keyword: #7B2FF7;

@@ -11,11 +11,11 @@ import outworld from './outworld.json';
 import arcane from './arcane.json';
 import rolesJson from './roles.json';
 
-/** One of the 27 color roles every theme defines, e.g. 'bg', 'text', 'accent'. */
+/** One of the 29 color roles every theme defines, e.g. 'bg', 'text', 'accent'. */
 export type ThemeRole =
   | 'bg' | 'bg-alt' | 'bg-deep' | 'surface' | 'surface-hover' | 'border' | 'border-strong'
   | 'text' | 'text-muted' | 'text-subtle' | 'accent' | 'accent-fill' | 'accent-soft' | 'on-accent'
-  | 'success' | 'warning' | 'danger' | 'info' | 'cursor' | 'selection'
+  | 'success' | 'warning' | 'danger' | 'danger-fill' | 'on-danger' | 'info' | 'cursor' | 'selection'
   | 'syntax-keyword' | 'syntax-string' | 'syntax-function' | 'syntax-number' | 'syntax-comment'
   | 'syntax-tag' | 'syntax-attr';
 
