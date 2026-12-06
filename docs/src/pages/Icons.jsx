@@ -90,14 +90,16 @@ export default function Icons() {
       </p>
 
       <h2 className="gd-h2">Dimensions</h2>
-      <table className="gd-scale ic-spec">
-        <thead><tr><th>What</th><th>Value</th><th>Note</th></tr></thead>
-        <tbody>
-          { SPEC.map(([what, value, note]) => (
-            <tr key={ what }><td><strong>{ what }</strong></td><td className="gd-value">{ value }</td><td className="gd-use">{ note }</td></tr>
-          )) }
-        </tbody>
-      </table>
+      <div className="dx-table-scroll">
+        <table className="gd-scale ic-spec">
+          <thead><tr><th>What</th><th>Value</th><th>Note</th></tr></thead>
+          <tbody>
+            { SPEC.map(([what, value, note]) => (
+              <tr key={ what }><td><strong>{ what }</strong></td><td className="gd-value">{ value }</td><td className="gd-use">{ note }</td></tr>
+            )) }
+          </tbody>
+        </table>
+      </div>
 
       <h2 className="gd-h2">Sized in em</h2>
       <p className="gd-p">

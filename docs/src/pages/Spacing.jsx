@@ -137,19 +137,21 @@ export default function Spacing() {
         (the Gestalt law of proximity). So the space between two things is not picked by eye. Ask how related they are,
         and the answer is one of four steps:
       </p>
-      <table className="gd-tiers">
-        <thead><tr><th>Space</th><th>How related</th><th>What it says</th><th>For example</th></tr></thead>
-        <tbody>
-          { TIERS.map((t) => (
-            <tr key={ t.n }>
-              <td className="gd-value"><span className="gd-tier-swatch" style={ { width: `var(--space--${t.n})` } } />{ t.n }</td>
-              <td><strong>{ t.name }</strong></td>
-              <td className="gd-use">{ t.says }</td>
-              <td className="gd-use">{ t.eg }</td>
-            </tr>
-          )) }
-        </tbody>
-      </table>
+      <div className="dx-table-scroll gd-tiers-box">
+        <table className="gd-tiers">
+          <thead><tr><th>Space</th><th>How related</th><th>What it says</th><th>For example</th></tr></thead>
+          <tbody>
+            { TIERS.map((t) => (
+              <tr key={ t.n }>
+                <td className="gd-value"><span className="gd-tier-swatch" style={ { width: `var(--space--${t.n})` } } />{ t.n }</td>
+                <td><strong>{ t.name }</strong></td>
+                <td className="gd-use">{ t.says }</td>
+                <td className="gd-use">{ t.eg }</td>
+              </tr>
+            )) }
+          </tbody>
+        </table>
+      </div>
       <h3 className="gd-h3">Three rules</h3>
       <ul className="gd-list">
         <li><strong>Each step out doubles.</strong> 4, 8, 16, 32: the space inside a group is always smaller than the space around it, by enough to see. Less than double, and two groups read as one.</li>
@@ -166,14 +168,16 @@ export default function Spacing() {
       <TierDemo />
 
       <h3 className="gd-h3">What the rules turned up</h3>
-      <table className="gd-tiers gd-findings">
-        <thead><tr><th>Where</th><th>Found</th><th>Now</th></tr></thead>
-        <tbody>
-          { FINDINGS.map(([where, found, now]) => (
-            <tr key={ where }><td><strong>{ where }</strong></td><td className="gd-use">{ found }</td><td className="gd-use">{ now }</td></tr>
-          )) }
-        </tbody>
-      </table>
+      <div className="dx-table-scroll gd-tiers-box">
+        <table className="gd-tiers gd-findings">
+          <thead><tr><th>Where</th><th>Found</th><th>Now</th></tr></thead>
+          <tbody>
+            { FINDINGS.map(([where, found, now]) => (
+              <tr key={ where }><td><strong>{ where }</strong></td><td className="gd-use">{ found }</td><td className="gd-use">{ now }</td></tr>
+            )) }
+          </tbody>
+        </table>
+      </div>
 
       <h2 className="gd-h2">Why 4 and 8</h2>
       <ul className="gd-list">

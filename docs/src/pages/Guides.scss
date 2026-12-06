@@ -139,6 +139,11 @@
   td:first-child { white-space: nowrap; }
 }
 
+// In its scroll box (a phone scrolls the table, not the page), the box carries the table's space:
+// a margin inside a box that scrolls does not merge with the paragraph above, so it would sit 16px lower.
+.gd-tiers-box { margin: var(--space--16) 0; }
+.gd-tiers-box > .gd-tiers { margin: 0; }
+
 .gd-tier-swatch {
   display: inline-block;
   height: 12px;
