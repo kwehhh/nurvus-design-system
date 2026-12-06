@@ -148,46 +148,17 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 .dx-search-drawer { display: none; margin-bottom: 14px; }
 
 // Layout
+// The first column is the Sidebar (@nurvus/ui), as wide as it is: 240 open, 0 shut.
 .dx-layout {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
 }
 
-// Desktop (round 10, after the user's "morphing panel" motion study): the
-// sidebar column closes to 0 and the page glides into the room, while the
-// sidebar's fixed-width layer slides a little left and fades: it leaves whole,
-// nothing squashes or re-wraps. Fast out, gentle settle, 250ms. Closed, it is
-// inert (App.jsx): out of the tab order and away from screen readers.
-$dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-
-@media (min-width: 761px) {
-  // data-slide: only when the button or ⌘B moves it (App.jsx), not a page change.
-  .dx-layout[data-slide] { transition: grid-template-columns $dx-drawer; }
-  .dx-layout[data-nav="collapsed"] { grid-template-columns: 0px minmax(0, 1fr); }
-  .dx-layout[data-slide] .dx-sidebar-inner { transition: transform $dx-drawer, opacity $dx-drawer; }
-  .dx-layout[data-nav="collapsed"] .dx-sidebar-inner { transform: translateX(-24px); opacity: 0; }
-}
-
-@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
-  .dx-layout[data-slide], .dx-layout[data-slide] .dx-sidebar-inner { transition: none; }
-}
-
-.dx-sidebar {
-  position: sticky;
-  top: var(--dx-header-h);
-  height: calc(100vh - var(--dx-header-h));
-  overflow-x: hidden;
-  overflow-y: auto;
-  background: var(--nv-bg-alt);
-}
-
-// The sidebar's contents at their full width, whatever the column is doing.
-.dx-sidebar-inner {
-  width: 240px;
-  min-height: 100%;
-  padding: 16px 12px 32px;
-  border-right: 1px solid var(--nv-border);
-}
+// The column itself, its slide and its phone drawer are @nurvus/ui's Sidebar
+// (Components > Sidebar; it was this site's own until 5 Dec 2026: the motion
+// study of round 10, closing to 0 while the contents slide and fade). Here: only
+// the room around the search and the links.
+.dx-sidebar-body { padding: 16px 12px 32px; }
 
 // The links themselves are @nurvus/ui's Menu (its own styles). Contributing
 // is for people building the library: set apart at the bottom.
@@ -270,7 +241,7 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 
   // No line beside it either (2026-12-01): the see-through header has no
   // bottom line for it to meet, so it started in mid-air and looked broken.
-  body:has(.dx-header[data-flow="true"]) .dx-sidebar-inner { border-right-color: transparent; }
+  body:has(.dx-header[data-flow="true"]) .dx-sidebar .sidebar-inner { border-right-color: transparent; }
 }
 
 @media (max-width: 760px) {
@@ -336,7 +307,6 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   a:hover .nurvus.panel { border-color: var(--nv-accent); }
 }
 
-.dx-scrim { display: none; }
 
 // The header's Day / Night switch (ThemeSwitcher.jsx, round 11): Apollo White
 // and the sun by day, Tokyo Neon and the moon by night; the two turn and swap.
@@ -395,28 +365,9 @@ $dx-drawer: 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   .dx-search-drawer { display: flex; }
   .nv-version-link { display: none; }
   .dx-layout { grid-template-columns: minmax(0, 1fr); }
-  .dx-sidebar {
-    position: fixed;
-    top: var(--dx-header-h);
-    bottom: 0;
-    left: 0;
-    z-index: 30;
-    width: min(300px, 85vw);
-    height: auto;
-    transform: translateX(-102%);
-    transition: transform $dx-drawer, box-shadow $dx-drawer;
-  }
-  .dx-sidebar-inner { width: auto; border-right: 0; }
-  .dx-sidebar[data-open="true"] { transform: none; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
-  // The backdrop fades in and out with the drawer.
-  .dx-scrim { display: block; position: fixed; inset: var(--dx-header-h) 0 0; z-index: 25; background: rgba(0, 0, 0, 0.3); opacity: 0; pointer-events: none; transition: opacity $dx-drawer; }
-  .dx-scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
   .dx-main { padding: var(--space--16) var(--space--16) var(--space--48); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dx-sidebar { transition: none; }
-}
 
 // The Themes page's theme menu (ThemePicker in ThemeSwitcher.jsx, round 11; it
 // was the header's until the Day / Night switch): @nurvus/ui's Select, a swatch

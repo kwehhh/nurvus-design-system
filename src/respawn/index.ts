@@ -90,3 +90,5 @@ export { default as Avatar } from './Avatar';
 export type { AvatarProps, AvatarSize } from './Avatar';
 export { default as EmptyState } from './EmptyState';
 export type { EmptyStateProps } from './EmptyState';
+export { default as Sidebar } from './Sidebar';
+export type { SidebarProps } from './Sidebar';

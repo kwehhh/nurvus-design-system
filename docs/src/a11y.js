@@ -98,6 +98,16 @@ export const COMPONENT_A11Y = {
     },
     note: 'When it replaces results after a search, put it in a live region (aria-live="polite") so the change is announced.',
   },
+  Sidebar: {
+    meets: {
+      '1.3.1': 'A complementary landmark (<aside>) with a name (label, such as "Pages"): readers can jump to it.',
+      '2.1.1': 'While it shows, Tab reaches everything in it; ⌘B / Ctrl+B shows and hides it when shortcut is on (not while typing).',
+      '2.1.2': 'Esc closes the phone drawer and focus goes back to its button: nothing holds the keyboard.',
+      '2.3.3': 'It slides instantly when the system asks for less motion.',
+      '2.4.3': 'Shut, it is inert: out of the tab order and away from screen readers. Focus inside it when it shuts goes back to its button (aria-controls).',
+    },
+    note: 'Its button is a NavToggle, which says what it will do ("Hide sidebar") and whether the sidebar is open (aria-expanded).',
+  },
   FullPageModal: {
     meets: {
       '1.3.1': 'Its title is a real heading, and it names the dialog.',

@@ -1,0 +1,86 @@
+// Styles for Sidebar (React and Respawn: same markup). On a desktop the
+// column closes to 0 and the page glides into the room, while the contents,
+// kept at their full width, slide a little left and fade: they leave whole,
+// nothing squashes or re-wraps. Fast out, gentle settle, 250ms (NavToggle's
+// own motion). On a phone it is a drawer over the page with a backdrop.
+@import "../../styles/variables.scss";
+
+$sidebar-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$sidebar-speed: 0.25s;
+
+// The frame holds the column and its backdrop and adds no box of its own,
+// so the column is a direct child of the app's layout (a grid or a flex row).
+.#{$cls-prefix}.sidebar-frame { display: contents; }
+
+.#{$cls-prefix}.sidebar {
+  position: sticky;
+  top: var(--sidebar-top, 0px);
+  flex: none;
+  width: var(--sidebar-width, 15rem);
+  height: var(--sidebar-height, calc(100vh - var(--sidebar-top, 0px)));
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--nv-bg-alt);
+
+  .sidebar-inner {
+    width: var(--sidebar-width, 15rem);
+    min-height: 100%;
+    border-right: 1px solid var(--nv-border);
+  }
+}
+
+.#{$cls-prefix}.sidebar-scrim { display: none; }
+
+// Docked: closes to nothing; the contents slide 24px left and fade.
+@mixin docked {
+  &[data-open="false"] { width: 0; }
+  &[data-open="false"] .sidebar-inner { transform: translateX(-1.5rem); opacity: 0; }
+  &[data-animate="true"] { transition: width $sidebar-speed $sidebar-ease; }
+  &[data-animate="true"] .sidebar-inner { transition: transform $sidebar-speed $sidebar-ease, opacity $sidebar-speed $sidebar-ease; }
+}
+
+// A drawer: over the page from the left, with a backdrop that fades in with it.
+@mixin drawer {
+  position: fixed;
+  top: var(--sidebar-top, 0px);
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  width: min(18.75rem, 85vw);
+  height: auto;
+  transform: translateX(-102%);
+  .sidebar-inner { width: auto; border-right: 0; }
+  &[data-open="true"] { transform: none; box-shadow: 0 0.75rem 2.5rem rgba(0, 0, 0, 0.35); }
+  &[data-animate="true"] { transition: transform $sidebar-speed $sidebar-ease, box-shadow $sidebar-speed $sidebar-ease; }
+}
+
+@mixin scrim {
+  display: block;
+  position: fixed;
+  inset: var(--sidebar-top, 0px) 0 0;
+  z-index: 25;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity $sidebar-speed $sidebar-ease;
+  &[data-open="true"] { opacity: 1; pointer-events: auto; }
+}
+
+.#{$cls-prefix}.sidebar[data-mode="docked"] { @include docked; }
+.#{$cls-prefix}.sidebar[data-mode="drawer"] { @include drawer; }
+.#{$cls-prefix}.sidebar-scrim[data-mode="drawer"] { @include scrim; }
+
+@media (min-width: 761px) {
+  .#{$cls-prefix}.sidebar[data-mode="auto"] { @include docked; }
+}
+
+@media (max-width: 760px) {
+  .#{$cls-prefix}.sidebar[data-mode="auto"] { @include drawer; }
+  .#{$cls-prefix}.sidebar-scrim[data-mode="auto"] { @include scrim; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.sidebar,
+  .#{$cls-prefix}.sidebar .sidebar-inner,
+  .#{$cls-prefix}.sidebar-scrim { transition: none !important; }
+}

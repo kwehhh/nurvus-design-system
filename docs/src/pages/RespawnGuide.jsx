@@ -135,6 +135,30 @@ app.append(EmptyState({
 }));`,
   },
   {
+    name: 'Sidebar',
+    about: 'The column beside a page that slides away whole. update({ open }) changes it in place, so it slides; its NavToggle and the logo stay in the header above it.',
+    code: `import { Menu, NavToggle, Sidebar, Text } from '@nurvus/ui/respawn';
+
+let open = true;
+const toggle = NavToggle({ open, variant: 'sidebar', label: 'sidebar', controls: 'rs-sidebar' });
+const sidebar = Sidebar({
+  id: 'rs-sidebar', label: 'Pages', open, mode: 'docked', style: { '--sidebar-height': '100%' },
+  children: { style: { padding: '16px 12px' }, children: Menu({ sections: [{ title: 'Settings', items: [{ label: 'General', href: '#/g' }, { label: 'Billing', href: '#/b' }] }], current: '#/b' }) },
+});
+toggle.addEventListener('click', () => { open = !open; toggle.update({ open }); sidebar.update({ open }); });
+
+const header = document.createElement('header');
+header.style.cssText = 'display:flex;align-items:center;gap:8px;padding:0 12px;height:3.5rem;border-bottom:1px solid var(--nv-border)';
+header.append(toggle, Text({ children: 'Acme' }));
+const body = document.createElement('div');
+body.style.cssText = 'display:flex;height:14rem';
+const main = document.createElement('main');
+main.style.cssText = 'flex:1;padding:32px';
+main.append(Text({ tone: 'muted', children: 'The page takes the room when the sidebar shuts.' }));
+body.append(sidebar, main);
+app.append(header, body);`,
+  },
+  {
     name: 'Button',
     about: 'A <button>. onClick, disabled and any other attribute go on it.',
     code: `import { Button, Layout, Text } from '@nurvus/ui/respawn';
@@ -518,7 +542,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', Badge: '<span> (pinned: <span class="badge-anchor">)', Checkbox: '<label>', EmptyState: '<div>', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
+  Avatar: '<span>', Badge: '<span> (pinned: <span class="badge-anchor">)', Checkbox: '<label>', EmptyState: '<div>', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {

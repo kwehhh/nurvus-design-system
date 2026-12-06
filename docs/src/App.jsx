@@ -118,8 +118,9 @@ export default function App() {
     setNav((n) => ({ ...n, collapsed: !n.collapsed, slide: true }));
   };
   // ⌘B (Ctrl+B elsewhere) shows and hides the sidebar, as in VS Code; not
-  // while typing (where it means bold). Esc closes the phone drawer. When the
-  // navigation closes with focus inside it, focus goes back to the button.
+  // while typing (where it means bold). The Sidebar component does the rest:
+  // Esc closes the phone drawer, and shut it is inert, with focus sent back
+  // to the button.
   const mainRef = React.useRef(null);
   useScrollBoxes(mainRef);
   const toggleRef = React.useRef(toggleNav);
@@ -133,18 +134,11 @@ export default function App() {
         event.preventDefault();
         toggleRef.current();
       }
-      if (event.key === 'Escape' && phone && menuOpen) { setMenuOpen(false); const b = document.querySelector('.dx-header .nav-toggle'); if (b) b.focus(); }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [phone, menuOpen]);
+  }, []);
   const navShown = phone ? menuOpen : !collapsed;
-  React.useEffect(() => {
-    const side = document.getElementById('dx-sidebar');
-    if (!side) return;
-    if (!navShown && side.contains(document.activeElement)) { const b = document.querySelector('.dx-header .nav-toggle'); if (b) b.focus(); }
-    side.inert = !navShown; // out of the tab order and away from screen readers while hidden
-  }, [navShown]);
   const { page, isolated, title, current, framework: pageFramework, anchor } = resolve(route);
   // The front page (Crown, round 11): the header goes see-through over it.
   const flow = current === href();
@@ -164,9 +158,9 @@ export default function App() {
   return (
     <>
       <Header navShown={ navShown } phone={ phone } onMenu={ toggleNav } flow={ flow } />
-      <div className="dx-layout" data-nav={ collapsed ? 'collapsed' : 'shown' } data-slide={ nav.slide || undefined }>
-        <Sidebar current={ current } framework={ framework } open={ menuOpen } onNavigate={ () => setMenuOpen(false) } />
-        <div className="dx-scrim" data-open={ menuOpen } onClick={ () => setMenuOpen(false) } />
+      <div className="dx-layout">
+        { /* The drawer always slides; on a desktop only when the button or ⌘B moves it, never on a page change. */ }
+        <Sidebar current={ current } framework={ framework } open={ navShown } animate={ phone || nav.slide } onClose={ () => setMenuOpen(false) } onNavigate={ () => setMenuOpen(false) } />
         <main className="dx-main" ref={ mainRef }>
           <div className="dx-main-grid" data-anchor={ anchor === false ? 'none' : undefined }>
             { page }
