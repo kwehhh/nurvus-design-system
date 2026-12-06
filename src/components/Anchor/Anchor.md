@@ -51,7 +51,7 @@ const Controlled = () => {
   return (
     <Layout display="flex" itemSpacing={ 32 } alignItems="flex-start">
       <Anchor id="anchor-set" current={ ITEMS[at].href } items={ ITEMS } onNavigate={ (href, event) => { event.preventDefault(); setAt(ITEMS.findIndex((i) => i.href === href)); } } />
-      <Button size="small" type="secondary" onClick={ () => setAt((at + 1) % ITEMS.length) }>Next section</Button>
+      <Button size="small" type="secondary" onClick={ () => setAt((at + 1) % ITEMS.length) }>Next Section</Button>
     </Layout>
   );
 };

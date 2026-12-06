@@ -138,9 +138,9 @@ export default function Icons() {
         extra-large) and puts it 8 before the label. An action that adds leads with <code>add</code>.
       </p>
       <div className="ic-scale ic-center">
-        <Button icon="add">Create run</Button>
-        <Button type="secondary" icon="add">Add photo</Button>
-        <Button type="secondary" size="small" icon="add">Add a note</Button>
+        <Button icon="add">Create Run</Button>
+        <Button type="secondary" icon="add">Add Photo</Button>
+        <Button type="secondary" size="small" icon="add">Add a Note</Button>
       </div>
 
       <h2 className="gd-h2">With a count</h2>

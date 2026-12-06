@@ -32,7 +32,7 @@ const Search = () => {
         onChange={ (e) => setQ(e.target.value) }
         action={ q ? { icon: 'close', label: 'Clear the search', onClick: () => setQ('') } : undefined }
       />
-      <Button icon="add">Create run</Button>
+      <Button icon="add">Create Run</Button>
     </Layout>
   );
 };

@@ -12,23 +12,24 @@
 
 **44 to the finger.** On a touch screen, `medium` and `small` reach 44px tall to the finger (Apple's 44pt, WCAG 2.5.5): the button draws at its own height and an invisible margin above and below takes the rest. Leave 8px between stacked buttons so the margins don't decide which one a finger gets. `mini` doesn't grow: it is for a mouse.
 
-**Four rules.**
+**The rules.**
 
 - **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`. A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
 - **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: red words and a red edge, as quiet as secondary, so it is never the loudest thing in a section. Pressing it opens a confirm that says what goes ("Remove your photo?"), with the same danger button to go ahead and a secondary to keep it.
 - **One size per row.** Buttons side by side share a size.
 - **Fields match the button beside them.** A field next to a `small` button is 32px tall; next to `medium`, 40px.
-- **An action that adds leads with a +.** `icon="add"`: + Add photo, + Create run, + Add a note. The plus says "this makes something new" before the words do, and every add looks the same everywhere. Write the plus as the icon, never as a typed "+" in the label. Other buttons get an icon only when it adds meaning (download, share), never as decoration.
-- **The icon is drawn 2px, heavier than the words' strokes.** Inter 500 at 14px measures 1.50px. A 16px icon at the set's usual 2 on its 24 grid came out 1.33px, so the + looked thinner than "Create run" beside it; matched to the label (1.5px) it still read thin; twice the label (3px) came next, and John chose 2px. A leading icon is drawn at 2px: `iconStroke` from `metrics.json`, 3 at 16px and 2.4 at 20px, and 3 at 14px for mini (1.75px beside its 12px label). Icons outside a button keep their own weight.
+- **Labels are Title Case.** A button's label capitalizes its words: Create Run, Add Photo, Approve the Photos, Send It Again. In the middle of a label, articles (a, an, the), and, but, or, nor, for, so, yet, and short prepositions (as, at, by, in, of, on, per, to, via, with, from, into) stay lower case; the first and last word never do. A label is a command, set apart from the sentences around it (John, 5 Dec 2026: "all CTA buttons need capitalized"). Everything that is not a button (headings, field labels, tags, messages, links in a sentence) stays sentence case.
+- **An action that adds leads with a +.** `icon="add"`: + Add Photo, + Create Run, + Add a Note. The plus says "this makes something new" before the words do, and every add looks the same everywhere. Write the plus as the icon, never as a typed "+" in the label. Other buttons get an icon only when it adds meaning (download, share), never as decoration.
+- **The icon is drawn 2px, heavier than the words' strokes.** Inter 500 at 14px measures 1.50px. A 16px icon at the set's usual 2 on its 24 grid came out 1.33px, so the + looked thinner than "Create Run" beside it; matched to the label (1.5px) it still read thin; twice the label (3px) came next, and John chose 2px. A leading icon is drawn at 2px: `iconStroke` from `metrics.json`, 3 at 16px and 2.4 at 20px, and 3 at 14px for mini (1.75px beside its 12px label). Icons outside a button keep their own weight.
 
 With an icon
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
 
 <Layout display="flex" itemSpacing={ 8 }>
-  <Button icon="add">Create run</Button>
-  <Button type="secondary" icon="add">Add photo</Button>
-  <Button type="secondary" size="small" icon="add">Add a note</Button>
+  <Button icon="add">Create Run</Button>
+  <Button type="secondary" icon="add">Add Photo</Button>
+  <Button type="secondary" size="small" icon="add">Add a Note</Button>
   <Button type="secondary" icon="download">Download</Button>
 </Layout>
 ```
@@ -38,7 +39,7 @@ Danger. Red words and a red edge, for an action that removes or deletes; it asks
 import { Button, Layout } from '@nurvus/ui';
 
 <Layout display="flex" itemSpacing={ 8 }>
-  <Button type="secondary">Change photo</Button>
+  <Button type="secondary">Change Photo</Button>
   <Button type="danger">Remove</Button>
   <Button type="danger" disabled={ true }>Remove</Button>
 </Layout>

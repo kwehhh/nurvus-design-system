@@ -6,7 +6,7 @@ import { Button, Divider, Text, Title } from '@nurvus/ui';
 <div style={ { maxWidth: 420 } }>
   <Title level={ 3 }>People</Title>
   <Text tone="muted">Dana Reyes, Kamil, and 2 more.</Text>
-  <div style={ { marginTop: 16 } }><Button type="secondary" size="small" icon="add">Add someone</Button></div>
+  <div style={ { marginTop: 16 } }><Button type="secondary" size="small" icon="add">Add Someone</Button></div>
   <Divider />
   <Title level={ 3 }>Run fields</Title>
   <Text tone="muted">What every run asks for, on top of the address.</Text>

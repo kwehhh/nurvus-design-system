@@ -28,7 +28,7 @@ const HELLO = {
 import { Button } from '@nurvus/ui';
 
 function App() {
-  return <Button type="primary">Hello, world!</Button>;
+  return <Button type="primary">Hello, World!</Button>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);`,
@@ -87,7 +87,7 @@ function Hello() {
       <Example key={ framework } owner="Home" code={ HELLO[framework] } mode="static" />
       <div className="hh-hello-result">
         <span className="hh-hello-label">Result</span>
-        <Button type="primary">Hello, world!</Button>
+        <Button type="primary">Hello, World!</Button>
         <span className="hh-hello-file">{ framework === 'respawn' ? 'main.js' : 'main.jsx' }</span>
       </div>
     </figure>

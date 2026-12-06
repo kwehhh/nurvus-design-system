@@ -8,7 +8,7 @@ const ZERO = `import { createRoot } from 'react-dom/client';
 import { Button } from '@nurvus/ui';
 
 // No theme code: the page is Apollo White.
-createRoot(document.getElementById('root')).render(<Button>Hello, world!</Button>);`;
+createRoot(document.getElementById('root')).render(<Button>Hello, World!</Button>);`;
 
 const LOAD = `import '@nurvus/ui/themes/tokyo-neon.css';   // one theme, about 1 KB
 import '@nurvus/ui/themes/all.css';          // or every theme, for a full theme menu`;

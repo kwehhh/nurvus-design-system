@@ -14,7 +14,7 @@ In a button: put the icon beside the words. An icon alone needs a `label`, which
 import { Button, Icon, Layout } from '@nurvus/ui';
 
 <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
-  <Button type="primary"><Icon name="add" /> New layer</Button>
+  <Button type="primary"><Icon name="add" /> New Layer</Button>
   <Button type="secondary"><Icon name="download" /> Export</Button>
   <Button type="secondary" aria-label="Delete layer"><Icon name="delete" /></Button>
   <Icon name="warning" label="Unsaved changes" size={ 24 } style={ { color: 'var(--nv-warning)' } } />

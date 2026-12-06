@@ -18,14 +18,14 @@ const INSTALL = `// npm install @nurvus/ui
 import { Button, setTheme } from '@nurvus/ui/respawn';
 import '@nurvus/ui/themes/tokyo-neon.css'; // only for a theme other than Apollo White
 
-document.body.append(Button({ children: 'Hello, world!' }));
+document.body.append(Button({ children: 'Hello, World!' }));
 setTheme('tokyo-neon');`;
 
 const SCRIPT = `<!-- dist/respawn.js from the @nurvus/ui package, served by your site -->
 <script src="/js/respawn.js"></script>
 <script>
   const { Button } = window.nurvusRespawn;
-  document.body.append(Button({ children: 'Hello, world!' }));
+  document.body.append(Button({ children: 'Hello, World!' }));
 </script>`;
 
 const CSS_FILES = `// With a bundler
@@ -81,7 +81,7 @@ app.append(spawn({
   children: [
     Button({ type: 'secondary', children: ['In progress', Badge({ count: 4 })] }),
     unread,
-    Button({ type: 'secondary', size: 'small', children: 'One more', onClick: () => {
+    Button({ type: 'secondary', size: 'small', children: 'One More', onClick: () => {
       count += 1;
       unread = unread.update({ count, label: \`\${count} unread messages\` });
     } }),
@@ -94,7 +94,7 @@ app.append(spawn({
     code: `import { Button, spawn, TextField } from '@nurvus/ui/respawn';
 
 const zip = TextField({ label: 'ZIP code', icon: 'map-pin', hint: 'Five digits.', style: { maxWidth: 280 } });
-const check = Button({ type: 'secondary', children: 'Check it', onClick: () => {
+const check = Button({ type: 'secondary', children: 'Check It', onClick: () => {
   const value = zip.querySelector('input').value.trim();
   zip.update(/^\\d{5}$/.test(value) ? { error: undefined, value } : { error: 'Enter a 5-digit ZIP code, like 14607.', value });
 } });
@@ -131,7 +131,7 @@ app.append(EmptyState({
   icon: 'search',
   title: 'No runs match.',
   children: 'Try fewer words, or clear the filters.',
-  action: Button({ type: 'secondary', children: 'Clear search and filters' }),
+  action: Button({ type: 'secondary', children: 'Clear Search and Filters' }),
 }));`,
   },
   {

@@ -109,7 +109,7 @@ function Preview({ theme }) {
           <Text as="p" variant="caption" tone="muted">Muted text: labels, captions and other details.</Text>
           <Text as="p" variant="caption" tone="subtle">Subtle text: hints and placeholders.</Text>
           <div className="ts-pv-row">
-            <Button type="primary" size="small">Pay now</Button>
+            <Button type="primary" size="small">Pay Now</Button>
             <Button type="secondary" size="small">Cancel</Button>
           </div>
           <div className="ts-pv-row">
@@ -309,7 +309,7 @@ export default function ThemeStudio() {
         </p>
         { !allPass && (
           <p className="ts-fix">
-            <Button type="primary" size="small" onClick={ fix }>Fix failing colors</Button>
+            <Button type="primary" size="small" onClick={ fix }>Fix Failing Colors</Button>
             <span>Makes each failing color lighter or darker until it passes. Its hue stays the same.</span>
           </p>
         ) }

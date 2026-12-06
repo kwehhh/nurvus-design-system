@@ -7,8 +7,8 @@ import { Button, Layout, ToastHost, toast } from '@nurvus/ui';
 
 <Layout display="flex" itemSpacing={ 8 }>
   <Button type="secondary" onClick={ () => toast.success('Saved') }>Save</Button>
-  <Button type="secondary" icon="copy" onClick={ () => toast.success('Link copied') }>Copy the link</Button>
-  <Button type="secondary" onClick={ () => toast.error('Could not send. Check the connection and try again.') }>Send (fails)</Button>
+  <Button type="secondary" icon="copy" onClick={ () => toast.success('Link copied') }>Copy the Link</Button>
+  <Button type="secondary" onClick={ () => toast.error('Could not send. Check the connection and try again.') }>Send (Fails)</Button>
   <ToastHost />
 </Layout>
 ```

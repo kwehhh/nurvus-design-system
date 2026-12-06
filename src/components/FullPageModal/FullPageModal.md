@@ -10,7 +10,7 @@ const MyApp = () => {
 
   return (
     <div>
-      <Button onClick={ () => setVisible(true) }>Show the modal</Button>
+      <Button onClick={ () => setVisible(true) }>Show the Modal</Button>
       <FullPageModal
         id="settings-modal"
         title="Settings"

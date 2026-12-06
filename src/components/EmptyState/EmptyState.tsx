@@ -12,7 +12,7 @@ export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElemen
   title: string;
   /** Why, or what to do: one or two sentences. */
   children?: React.ReactNode;
-  /** The way out: usually one Button ("Create run", "Clear the filters"). */
+  /** The way out: usually one Button ("Create Run", "Clear the Filters"). */
   action?: React.ReactNode;
   /** The title's heading level, so it fits the page's outline. */
   level?: 2 | 3 | 4;

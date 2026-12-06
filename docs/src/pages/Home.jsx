@@ -16,7 +16,7 @@ function ThemeTile({ theme }) {
         </Layout>
         <Text as="p" variant="caption" tone="muted">{ theme.keywords }</Text>
         <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
-          <Button type="primary" size="mini" onClick={ () => setTheme(theme.id, { persist: false }) }>Use this theme</Button>
+          <Button type="primary" size="mini" onClick={ () => setTheme(theme.id, { persist: false }) }>Use This Theme</Button>
           <a className="hm-theme-link" href={ href('Themes', theme.name) }>Details</a>
         </Layout>
       </Layout>
@@ -82,7 +82,7 @@ const HELLO_WORLD = `import { createRoot } from 'react-dom/client';
 import { Button } from '@nurvus/ui';
 
 function App() {
-  return <Button type="primary">Hello, world!</Button>;
+  return <Button type="primary">Hello, World!</Button>;
 }
 
 createRoot(document.getElementById('root')).render(<App />);
