@@ -4,6 +4,7 @@ import { spawn, Child, ElementProps, Listener } from './spawn';
 import { updatable, NurvusElement } from './update';
 import Icon from './Icon';
 import type { IconName } from '../icons';
+import metrics from '../components/Button/metrics.json';
 import '../components/Button/Button.scss';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
@@ -22,7 +23,9 @@ export interface ButtonProps extends ElementProps {
   children?: Child;
 }
 
-const ICON_SIZE: Record<ButtonSize, string> = { 'extra-large': '1.25rem', large: '1.25rem', medium: '1rem', small: '1rem', mini: '0.875rem' };
+// A leading icon's size and line at each size, from metrics.json (the one copy), as the React Button.
+const sizes = metrics.sizes as Record<ButtonSize, { icon: number; iconStroke: number }>;
+const ICON_SIZE = (size: ButtonSize) => `${sizes[size].icon / 16}rem`;
 
 /** A `<button>`. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
@@ -32,6 +35,6 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
     'data-type': type,
     ...rest,
     tag: 'button',
-    children: icon ? [Icon({ name: icon, size: ICON_SIZE[size] }), children] : children,
+    children: icon ? [Icon({ name: icon, size: ICON_SIZE(size), strokeWidth: sizes[size].iconStroke }), children] : children,
   }), props);
 }

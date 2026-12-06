@@ -28,6 +28,15 @@ export const BUTTON_ICON_SIZE = Object.fromEntries(
 ) as Record<ButtonSize, string>;
 
 /**
+ * How thick a leading icon's line is at each button size (metrics.json
+ * iconStroke): as thick as the label's own strokes, so the + is not thinner
+ * than the words beside it. Icons elsewhere keep their own weight.
+ */
+export const BUTTON_ICON_STROKE = Object.fromEntries(
+  Object.entries(metrics.sizes).map(([size, m]) => [size, m.iconStroke]),
+) as Record<ButtonSize, number>;
+
+/**
  * A button. Any other prop (onClick, disabled, aria-*) goes on the `<button>`,
  * and a ref reaches it too. Its content is a row, 8 apart: a leading icon,
  * the label, and a Badge if it counts something ("In progress 4").
@@ -48,7 +57,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       ref={ ref }
       { ...restProps }
     >
-      { icon ? <Icon name={ icon } size={ BUTTON_ICON_SIZE[size] } /> : null }
+      { icon ? <Icon name={ icon } size={ BUTTON_ICON_SIZE[size] } strokeWidth={ BUTTON_ICON_STROKE[size] } /> : null }
       { children }
     </button>
   );

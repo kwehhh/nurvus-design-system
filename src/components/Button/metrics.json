@@ -1,12 +1,12 @@
 {
-  "about": "Button's sizes, in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for Button.scss; Button.tsx reads the icon sizes; apps that are not on the web copy them by machine (FieldRun: sitegraph-app/scripts/copy-from-nurvus.mjs). Change a size here, never in Button.scss. A ButtonGroup's outer corners are its buttons' radius.",
+  "about": "Button's sizes, in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for Button.scss; Button.tsx reads the icon sizes; apps that are not on the web copy them by machine (FieldRun: sitegraph-app/scripts/copy-from-nurvus.mjs). Change a size here, never in Button.scss. A ButtonGroup's outer corners are its buttons' radius. iconStroke: the leading icon's line, on its 24 grid, drawn as thick as the label's own strokes (Inter 500 at 14px measures 1.50px, at 12px 1.32px; stroke = that × 24 ÷ icon), so the + of \"+ Create run\" is not thinner than its words.",
   "gap": 8,
   "fingerTarget": 44,
   "sizes": {
-    "extra-large": { "height": 56, "paddingX": 16, "radius": 12, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 20 },
-    "large": { "height": 48, "paddingX": 16, "radius": 12, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 20 },
-    "medium": { "height": 40, "paddingX": 14, "radius": 12, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 16 },
-    "small": { "height": 32, "paddingX": 12, "radius": 10, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 16 },
-    "mini": { "height": 24, "paddingX": 10, "radius": 8, "fontSize": 12, "lineHeight": 16.8, "fontWeight": 500, "icon": 14 }
+    "extra-large": { "height": 56, "paddingX": 16, "radius": 12, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 20, "iconStroke": 1.8 },
+    "large": { "height": 48, "paddingX": 16, "radius": 12, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 20, "iconStroke": 1.8 },
+    "medium": { "height": 40, "paddingX": 14, "radius": 12, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 16, "iconStroke": 2.25 },
+    "small": { "height": 32, "paddingX": 12, "radius": 10, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 16, "iconStroke": 2.25 },
+    "mini": { "height": 24, "paddingX": 10, "radius": 8, "fontSize": 12, "lineHeight": 16.8, "fontWeight": 500, "icon": 14, "iconStroke": 2.25 }
   }
 }
