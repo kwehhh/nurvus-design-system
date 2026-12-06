@@ -1,8 +1,9 @@
 // "Add a component" guide. Theme roles only.
 
+// One above the other: the tree's notes and the map's file names need the page's width.
 .ac-visual {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   margin-bottom: 8px;
 }
@@ -29,7 +30,7 @@
 
   li {
     display: grid;
-    grid-template-columns: 112px minmax(0, 1fr) 18px minmax(0, 1fr);
+    grid-template-columns: 10.5rem minmax(0, 1fr) 18px minmax(0, 1fr);
     gap: 8px;
     align-items: center;
     padding: 8px 0;
@@ -112,7 +113,7 @@
 
 @media (max-width: 760px) {
   .ac-steps { grid-template-columns: minmax(0, 1fr); }
-  .ac-map li { grid-template-columns: 112px minmax(0, 1fr); }
+  .ac-map li { grid-template-columns: 10.5rem minmax(0, 1fr); }
   .ac-map .ac-arrow { display: none; }
   .ac-map .ac-to { grid-column: 2; }
 }

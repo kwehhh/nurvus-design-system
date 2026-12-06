@@ -1,7 +1,8 @@
 import React from 'react';
 import { Panel, Tag } from '@nurvus/ui';
 // The real Tag files, read at build time, so this guide never drifts from them.
-import tagJsx from '../../../src/components/Tag/Tag.jsx?raw';
+import tagTsx from '../../../src/components/Tag/Tag.tsx?raw';
+import tagRespawn from '../../../src/respawn/Tag.ts?raw';
 import tagScss from '../../../src/components/Tag/Tag.scss?raw';
 import tagMd from '../../../src/components/Tag/Tag.md?raw';
 import CodeEditor from '../examples/CodeEditor';
@@ -10,12 +11,15 @@ import './AddComponent.scss';
 
 // Each file in a component folder, and the part of its page it becomes.
 const MAP = [
-  { file: 'Tag.jsx', from: 'the docblock above the function', to: 'the description under the page title' },
-  { file: 'Tag.jsx', from: 'propTypes, with a comment on each', to: 'the Props table: type, default, required, description' },
-  { file: 'Tag.jsx', from: 'defaults in the parameter list', to: 'the Default column' },
+  { file: 'Tag.tsx', from: 'the docblock above the function', to: 'the description under the page title' },
+  { file: 'Tag.tsx', from: 'TagProps, with a comment on each prop', to: 'the Props table: type, default, required, description' },
+  { file: 'Tag.tsx', from: 'defaults in the parameter list', to: 'the Default column' },
   { file: 'Tag.md', from: 'each ```jsx block', to: 'a live example you can edit' },
   { file: 'Tag.scss', from: 'styles that use theme roles only', to: 'a component that fits every theme' },
-  { file: 'src/index.js', from: 'export { default as Tag } …', to: 'the npm package, and in scope in every example' },
+  { file: 'src/index.ts', from: 'export { default as Tag } … and its type', to: 'the npm package, and in scope in every example' },
+  { file: 'src/css.ts', from: 'one import line for Tag.scss', to: 'its styles in dist/nurvus.css' },
+  { file: 'src/respawn/Tag.ts', from: 'the same markup, as plain DOM', to: 'the Respawn page and @nurvus/ui/respawn' },
+  { file: 'docs/src/a11y.js', from: 'what it meets, criterion by criterion', to: 'the Accessibility tags on its page' },
 ];
 
 const STEPS = [
@@ -25,7 +29,7 @@ const STEPS = [
   },
   {
     title: 'Write the component',
-    body: <>A function component with a docblock above it, its defaults in the parameter list, and <code>propTypes</code> with a comment on every prop. Pass the rest of the props through to the root element.</>,
+    body: <>A TypeScript function component (<code>Tag.tsx</code>) with a docblock above it, its defaults in the parameter list, and an exported <code>TagProps</code> interface with a comment on every prop. Extend the root element's HTML attributes and pass the rest of the props through to it.</>,
   },
   {
     title: 'Style it with theme roles',
@@ -37,7 +41,15 @@ const STEPS = [
   },
   {
     title: 'Export it',
-    body: <>Add one line to <code>src/index.js</code>. That puts it in the npm package and in scope in every example on this site.</>,
+    body: <>Add the component and its props type to <code>src/index.ts</code>, and its stylesheet to <code>src/css.ts</code>. That puts it in the npm package, in <code>dist/nurvus.css</code>, and in scope in every example on this site.</>,
+  },
+  {
+    title: 'Make the Respawn version',
+    body: <>The same markup as plain DOM in <code>src/respawn/Tag.ts</code>, built with <code>spawn()</code> and made updatable, exported from <code>src/respawn/index.ts</code>. Give it a demo and its root element in <code>docs/src/pages/RespawnGuide.jsx</code>.</>,
+  },
+  {
+    title: 'Say what it meets',
+    body: <>An entry in <code>docs/src/a11y.js</code>: each WCAG criterion it meets and how, in a sentence. Its page shows them as tags.</>,
   },
   {
     title: 'See it, then ship it',
@@ -52,14 +64,20 @@ const TREE = [
   ['│  ├─ ', 'components/', 'ac-dim'],
   ['│  │  ├─ ', 'Button/ … Text/', 'ac-dim'],
   ['│  │  └─ ', 'Tag/', 'ac-new', 'one folder per component'],
-  ['│  │     ├─ ', 'Tag.jsx', 'ac-jsx', 'the component + PropTypes'],
+  ['│  │     ├─ ', 'Tag.tsx', 'ac-jsx', 'the component + TagProps'],
   ['│  │     ├─ ', 'Tag.scss', 'ac-scss', 'styles, theme roles only'],
   ['│  │     └─ ', 'Tag.md', 'ac-md', 'examples, live on this site'],
+  ['│  ├─ ', 'respawn/', 'ac-dim'],
+  ['│  │  ├─ ', 'Tag.ts', 'ac-jsx', 'the same markup, plain DOM'],
+  ['│  │  └─ ', 'index.ts', 'ac-index', 'add one export line'],
   ['│  ├─ ', 'themes/*.json', 'ac-dim', 'the theme colors'],
-  ['│  └─ ', 'index.js', 'ac-index', 'add one export line'],
-  ['└─ ', 'docs/', 'ac-dim', 'this site: no change needed'],
+  ['│  ├─ ', 'css.ts', 'ac-index', 'add its stylesheet'],
+  ['│  └─ ', 'index.ts', 'ac-index', 'add its export + type'],
+  ['└─ ', 'docs/src/', 'ac-dim'],
+  ['   ├─ ', 'a11y.js', 'ac-index', 'what it meets'],
+  ['   └─ ', 'pages/RespawnGuide.jsx', 'ac-index', 'its Respawn demo'],
 ];
-const NOTE_COLUMN = 26;
+const NOTE_COLUMN = 30;
 
 function FileTree() {
   return (
@@ -81,8 +99,8 @@ export default function AddComponent() {
     <div className="dx-page ac">
       <h1 className="dx-page-title">Add a component</h1>
       <p className="dx-lede">
-        A component is one folder with three files. This site finds it on its own: the API table comes from the code,
-        and the examples come from a Markdown file. <a href={ href('Components', 'Tag') }>Tag</a> was added exactly this way,
+        A component is one folder with three files, plus a few lines elsewhere. This site finds the folder on its own: the
+        API table comes from the code, and the examples come from a Markdown file. <a href={ href('Components', 'Tag') }>Tag</a> was added exactly this way,
         so it is the example below.
       </p>
 
@@ -116,18 +134,21 @@ export default function AddComponent() {
 
       <h2 className="ac-h2">The real files: Tag</h2>
       <p className="dx-lede">Read straight from the repository when this site is built.</p>
-      <h3 className="ac-file"><code>src/components/Tag/Tag.jsx</code></h3>
-      <div className="dx-example"><CodeEditor value={ tagJsx } readOnly label="Tag.jsx" /></div>
+      <h3 className="ac-file"><code>src/components/Tag/Tag.tsx</code></h3>
+      <div className="dx-example"><CodeEditor value={ tagTsx } readOnly label="Tag.tsx" /></div>
       <h3 className="ac-file"><code>src/components/Tag/Tag.scss</code></h3>
       <div className="dx-example"><CodeEditor value={ tagScss } readOnly lang="text" label="Tag.scss" /></div>
       <h3 className="ac-file"><code>src/components/Tag/Tag.md</code></h3>
       <div className="dx-example"><CodeEditor value={ tagMd } readOnly lang="text" label="Tag.md" /></div>
-      <h3 className="ac-file"><code>src/index.js</code> (the one line)</h3>
-      <div className="dx-example"><CodeEditor value={ "export { default as Tag } from './components/Tag/Tag.jsx';" } readOnly label="index.js line" /></div>
+      <h3 className="ac-file"><code>src/index.ts</code> and <code>src/css.ts</code> (the lines)</h3>
+      <div className="dx-example"><CodeEditor value={ "// src/index.ts\nexport { default as Tag } from './components/Tag/Tag';\nexport type { TagProps, TagTone } from './components/Tag/Tag';\n\n// src/css.ts\nimport './components/Tag/Tag.scss';" } readOnly label="index.ts and css.ts lines" /></div>
+      <h3 className="ac-file"><code>src/respawn/Tag.ts</code></h3>
+      <div className="dx-example"><CodeEditor value={ tagRespawn } readOnly label="respawn/Tag.ts" /></div>
 
       <h2 className="ac-h2">Before you push</h2>
       <ul className="ac-checklist">
-        <li>Every prop has a PropType and a one-line comment.</li>
+        <li>Every prop has a type in its props interface and a one-line comment, and <code>npm run typecheck</code> passes.</li>
+        <li>The React and Respawn versions draw the same markup, and both are exported.</li>
         <li>No hex colors in the <code>.scss</code>: theme roles only. Check it in a light and a dark theme.</li>
         <li>One example per variant, so each shows up on the page.</li>
         <li><code>npm run build</code> passes. It also re-checks every theme's contrast.</li>
