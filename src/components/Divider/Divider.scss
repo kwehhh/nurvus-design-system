@@ -1,0 +1,13 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// A 1px hairline, with its room: a rule pressed against the sections it
+// separates is a line, not a separation.
+.#{$cls-prefix}.divider {
+  height: 0;
+  margin: $--space--32 0;
+  border: 0;
+  border-top: 1px solid var(--nv-border);
+
+  &[data-spacing="16"] { margin: $--space--16 0; }
+}

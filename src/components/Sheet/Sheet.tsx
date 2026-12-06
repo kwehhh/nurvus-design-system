@@ -1,0 +1,82 @@
+import React from 'react';
+import ReactDOM from 'react-dom';
+import classNames from 'classnames';
+import CONSTANT from '../../constants';
+import Title from '../Title/Title';
+import { dialogKeydown } from '../../dialog';
+import { useFieldId } from '../../fieldId';
+import { sheetOpened } from './behaviour';
+import './Sheet.scss';
+
+export type SheetVariant = 'modal' | 'action';
+
+export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** Shows it (it rises from the foot of the screen), or hides it (it drops away). */
+  visible?: boolean;
+  /** Called on Esc and on a click on the page behind it. Set visible to false in it. */
+  onClose?: () => void;
+  /** A heading at its top; the sheet is named by it. */
+  title?: React.ReactNode;
+  /** Its name for screen readers when it has no title ("Share this run"). */
+  label?: string;
+  /** modal: a task in a sheet, up to 92% of the screen, 48 below its content. action: a short list of actions, 24 below. */
+  variant?: SheetVariant;
+  /** What it holds. A tall one scrolls inside the sheet. */
+  children?: React.ReactNode;
+  /** Its id; the title gets "<id>-title". */
+  id?: string;
+  /** Custom class name. */
+  className?: string;
+}
+
+/**
+ * A panel that rises from the foot of the screen over the page, for a short
+ * task that belongs to the page under it: request changes, pick an action,
+ * write a note. A modal dialog, rendered into <body>: focus moves into it,
+ * Tab stays inside, Esc or a click on the page behind closes it, and focus
+ * goes back to the button that opened it. The page behind stops scrolling.
+ * On a wide screen it stays at the foot, up to 640 wide.
+ */
+export default function Sheet({
+  visible = false,
+  onClose,
+  title,
+  label,
+  variant = 'modal',
+  children,
+  id,
+  className,
+  onKeyDown,
+  ...restProps
+}: SheetProps) {
+  const sheetId = useFieldId(id, 'sheet');
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    if (!visible || !ref.current) return undefined;
+    return sheetOpened(ref.current);
+  }, [visible]);
+
+  const titleId = `${sheetId}-title`;
+  const sheet = (
+    <div className={ classNames('sheet-portal', CONSTANT.CLASS_PREFIX) } data-visible={ visible } data-variant={ variant }>
+      <div className={ classNames('sheet-scrim', CONSTANT.CLASS_PREFIX) } aria-hidden="true" onClick={ () => onClose?.() } />
+      <div
+        ref={ ref }
+        id={ sheetId }
+        className={ classNames(className, 'sheet', CONSTANT.CLASS_PREFIX) }
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={ title ? titleId : undefined }
+        aria-label={ title ? undefined : label }
+        tabIndex={ -1 }
+        { ...restProps }
+        onKeyDown={ (e) => { dialogKeydown(e.nativeEvent, e.currentTarget, onClose); onKeyDown?.(e); } }
+      >
+        <div className="sheet-handle" aria-hidden="true" />
+        { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : null }
+        <div className="sheet-body">{ children }</div>
+      </div>
+    </div>
+  );
+  return ReactDOM.createPortal(sheet, document.body);
+}

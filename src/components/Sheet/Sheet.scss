@@ -1,0 +1,83 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+$sheet-speed: 0.3s;
+$sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+// Over everything, the sheet at the foot. Shut, it is hidden once it has
+// dropped away (visibility waits for the slide), so nothing in it takes focus
+// or a click.
+.#{$cls-prefix}.sheet-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  visibility: hidden;
+  transition: visibility 0s linear $sheet-speed;
+
+  &[data-visible="true"] { visibility: visible; transition-delay: 0s; }
+}
+
+.#{$cls-prefix}.sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity $sheet-speed $sheet-ease;
+
+  [data-visible="true"] > & { opacity: 1; }
+}
+
+// 8 above the handle, 16 at the sides, 48 under the content (24 for a list
+// of actions) plus the phone's own inset under its home bar.
+.#{$cls-prefix}.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 40rem;
+  max-height: 92vh;
+  max-height: 92dvh;
+  padding: $--space--8 $--space--16 calc(#{$--space--48} + env(safe-area-inset-bottom, 0px));
+  border: 1px solid var(--nv-border);
+  border-bottom: 0;
+  border-radius: $--radius--12 $--radius--12 0 0;
+  background: var(--nv-bg);
+  box-shadow: $--shadow---xl;
+  color: var(--nv-text);
+  outline: none;
+  transform: translateY(100%);
+  transition: transform $sheet-speed $sheet-ease;
+
+  [data-visible="true"] > & { transform: none; }
+  [data-variant="action"] > & { padding-bottom: calc(#{$--space--24} + env(safe-area-inset-bottom, 0px)); }
+
+  // Says "this is a sheet"; it is drawn, not dragged.
+  .sheet-handle {
+    flex: none;
+    width: 3rem;
+    height: 0.25rem;
+    margin: 0 auto $--space--16;
+    border-radius: $--radius--full;
+    background: var(--nv-border-strong);
+  }
+
+  .sheet-title { margin: 0 0 $--space--16; }
+
+  .sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.sheet-portal,
+  .#{$cls-prefix}.sheet-scrim,
+  .#{$cls-prefix}.sheet { transition: none; }
+}

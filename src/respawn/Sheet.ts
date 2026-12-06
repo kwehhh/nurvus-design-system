@@ -1,0 +1,105 @@
+import classNames from 'classnames';
+import CONSTANT from '../constants';
+import { fieldId } from '../fieldId';
+import { dialogKeydown } from '../dialog';
+import { sheetOpened } from '../components/Sheet/behaviour';
+import Title from './Title';
+import { spawn, Child, ElementProps } from './spawn';
+import { NurvusElement } from './update';
+import '../components/Sheet/Sheet.scss';
+
+export interface SheetProps extends ElementProps {
+  /** Shows it (it rises), or hides it (it drops away). */
+  visible?: boolean;
+  /** Called on Esc and on a click on the page behind it. Hide it in it: sheet.update({ visible: false }). */
+  onClose?: () => void;
+  /** A heading at its top; the sheet is named by it. */
+  title?: Child;
+  /** Its name for screen readers when it has no title. */
+  label?: string;
+  /** modal: a task in a sheet; action: a short list of actions. */
+  variant?: 'modal' | 'action';
+  /** What it holds. */
+  children?: Child;
+  /** Appends it to this element when it is made, e.g. document.body. */
+  mountEl?: Element;
+  /** Its id; the title gets "<id>-title". */
+  id?: string;
+}
+
+/**
+ * A panel that rises from the foot of the screen, as plain DOM: the same
+ * markup and the same dialog behaviour as the React Sheet. Returns its outer
+ * element (`<div class="sheet-portal nurvus">`): mount it on document.body,
+ * or pass `mountEl: document.body`.
+ *
+ *   const sheet = Sheet({ title: 'Request changes', mountEl: document.body, onClose: () => sheet.update({ visible: false }), children: … });
+ *   sheet.update({ visible: true });   // rises; focus goes in
+ *
+ * update({ visible }) changes it in place, so it slides; other changes
+ * rebuild what is inside.
+ */
+export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElement, SheetProps> {
+  const { mountEl, ...initial } = props;
+  let current: SheetProps = initial;
+  let closeSheet: (() => void) | null = null;
+  const sheetId = fieldId(current.id, 'sheet');
+
+  const portal = spawn<HTMLDivElement>({ className: classNames('sheet-portal', CONSTANT.CLASS_PREFIX) }) as NurvusElement<HTMLDivElement, SheetProps>;
+  const scrim = spawn({ className: classNames('sheet-scrim', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', onClick: () => current.onClose?.() });
+
+  const build = () => {
+    const { title, label, children, className, visible: _visible, variant: _variant, onClose: _onClose, id: _id, events, ...rest } = current;
+    const titleId = `${sheetId}-title`;
+    return spawn<HTMLDivElement>({
+      ...rest,
+      id: sheetId,
+      className: classNames(className, 'sheet', CONSTANT.CLASS_PREFIX),
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-labelledby': title ? titleId : undefined,
+      'aria-label': title ? undefined : label,
+      tabindex: -1,
+      events: {
+        ...(events as object),
+        keydown: (event: KeyboardEvent, node: HTMLElement) => {
+          dialogKeydown(event, node, current.onClose);
+          if (events && (events as any).keydown) (events as any).keydown(event, node);
+        },
+      },
+      children: [
+        { className: 'sheet-handle', 'aria-hidden': 'true' },
+        title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : null,
+        { className: 'sheet-body', children },
+      ],
+    });
+  };
+
+  let sheet = build();
+  portal.append(scrim, sheet);
+
+  const sync = () => {
+    portal.setAttribute('data-visible', String(Boolean(current.visible)));
+    portal.setAttribute('data-variant', current.variant ?? 'modal');
+  };
+  sync();
+
+  portal.update = (changes) => {
+    const was = Boolean(current.visible);
+    current = { ...current, ...changes };
+    if (Object.keys(changes).some((key) => key !== 'visible')) {
+      const next = build();
+      sheet.replaceWith(next);
+      sheet = next;
+    }
+    sync();
+    const visible = Boolean(current.visible);
+    if (visible && !was) closeSheet = sheetOpened(sheet);
+    if (!visible && was && closeSheet) { closeSheet(); closeSheet = null; }
+    return portal;
+  };
+
+  if (mountEl) mountEl.appendChild(portal);
+  if (current.visible) closeSheet = sheetOpened(sheet);
+  return portal;
+}

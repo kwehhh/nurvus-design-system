@@ -1,0 +1,100 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+$toast-speed: 0.25s;
+$toast-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+// At the foot of the screen, centred, up to 448 wide. --toast-bottom lifts it
+// over a tab bar or a pinned action bar, so it never covers the control that
+// caused it.
+.#{$cls-prefix}.toast-host {
+  position: fixed;
+  right: 0;
+  bottom: var(--toast-bottom, #{$--space--24});
+  left: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding: 0 $--space--16;
+  pointer-events: none;
+}
+
+// The page color with the text color on it, a pair every theme checks; the
+// tone is the edge and the icon (success and danger are checked on the page
+// color too), and the words say it either way.
+.#{$cls-prefix}.toast {
+  --toast-color: var(--nv-success);
+
+  display: flex;
+  align-items: center;
+  gap: $--space--12;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 28rem;
+  padding: $--space--8 $--space--8 $--space--8 $--space--16;
+  border: 1px solid var(--toast-color);
+  border-radius: $--radius--12;
+  background: var(--nv-bg);
+  box-shadow: $--shadow---md;
+  color: var(--nv-text);
+  opacity: 0;
+  transform: translateY(calc(100% + #{$--space--24}));
+  transition: transform $toast-speed $toast-ease, opacity $toast-speed $toast-ease;
+
+  &[data-tone="danger"] { --toast-color: var(--nv-danger); }
+
+  .toast-icon { flex: none; width: 1.25rem; height: 1.25rem; color: var(--toast-color); }
+
+  .toast-message {
+    flex: 1;
+    min-width: 0;
+    margin: $--space--4 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .toast-close {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: $--radius--8;
+    background: transparent;
+    color: var(--nv-text-muted);
+    cursor: pointer;
+
+    &:hover { background: color-mix(in srgb, var(--nv-text) 8%, transparent); color: var(--nv-text); }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 0; }
+    .nurvus.icon { width: 1rem; height: 1rem; }
+
+    // 44 to a finger.
+    @media (pointer: coarse) {
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2.75rem;
+        height: 2.75rem;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}
+
+.#{$cls-prefix}.toast-host[data-shown] .toast {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+// It fades instead of rising when the system asks for less motion.
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.toast { transform: none; transition: opacity $toast-speed linear; }
+}

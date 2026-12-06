@@ -16,9 +16,11 @@ export const CRITERIA = {
   '1.4.4': { name: 'Resize Text', level: 'AA', slug: 'resize-text' },
   '2.1.1': { name: 'Keyboard', level: 'A', slug: 'keyboard' },
   '2.1.2': { name: 'No Keyboard Trap', level: 'A', slug: 'no-keyboard-trap' },
+  '2.2.1': { name: 'Timing Adjustable', level: 'A', slug: 'timing-adjustable' },
   '2.2.2': { name: 'Pause, Stop, Hide', level: 'A', slug: 'pause-stop-hide' },
   '2.3.3': { name: 'Animation from Interactions', level: 'AAA', slug: 'animation-from-interactions' },
   '2.4.3': { name: 'Focus Order', level: 'A', slug: 'focus-order' },
+  '2.4.4': { name: 'Link Purpose (In Context)', level: 'A', slug: 'link-purpose-in-context' },
   '2.4.7': { name: 'Focus Visible', level: 'AA', slug: 'focus-visible' },
   '2.4.8': { name: 'Location', level: 'AAA', slug: 'location' },
   '2.5.8': { name: 'Target Size (Minimum)', level: 'AA', slug: 'target-size-minimum' },
@@ -107,6 +109,71 @@ export const COMPONENT_A11Y = {
       '2.4.3': 'Shut, it is inert: out of the tab order and away from screen readers. Focus inside it when it shuts goes back to its button (aria-controls).',
     },
     note: 'Its button is a NavToggle, which says what it will do ("Hide sidebar") and whether the sidebar is open (aria-expanded).',
+  },
+  Divider: {
+    meets: {
+      '1.3.1': 'A real <hr>: screen readers say "separator" where the sections part.',
+    },
+    note: 'Decorative to the eye (the border role has no contrast minimum); the headings either side carry the structure.',
+  },
+  SkeletonRow: {
+    meets: {
+      '1.3.1': 'Hidden from screen readers (aria-hidden): the lines say nothing. The region they fill says "Loading" once, with aria-busy and a status.',
+      '2.3.3': 'It holds still when the system asks for less motion.',
+    },
+    note: 'It pulses below three times a second, and only in opacity.',
+  },
+  SummaryRow: {
+    meets: {
+      '1.3.1': 'A link when it leads somewhere, a button when it does something, a plain row when neither: what it is, not how it looks.',
+      '1.4.1': 'Urgent is a word in the label as well as the accent: the color only draws the eye.',
+      '1.4.3': TEXT_CONTRAST,
+      '2.4.4': 'Its name is the label and the value ("Waiting on you 3"), so it says where it goes.',
+      '2.4.7': 'A 2px accent ring on keyboard focus.',
+      '2.5.8': 'At least 44 tall, the whole row the target.',
+    },
+  },
+  OptionCard: {
+    meets: {
+      '1.3.1': 'A real <input type="radio"> inside its <label>: the card\'s words are its name.',
+      '1.4.1': 'Chosen shows three ways: the fill or the edge, the ticked disc, and the radio\'s own state.',
+      '1.4.3': 'Chosen, it is on-accent on accent-fill; otherwise the text roles on the page color: pairs every theme checks at 4.5:1.',
+      '1.4.11': 'The card\'s edge is border-strong, checked at 3:1 against the page.',
+      '2.1.1': 'The browser\'s own radio group: Tab enters it once, the arrow keys move the choice.',
+      '2.4.7': 'A 2px accent ring around the card on keyboard focus.',
+      '2.5.8': 'The whole card is the target, at least 48 tall.',
+      '4.1.2': 'Checked and disabled are the radio\'s own states, so screen readers say them.',
+    },
+    note: 'Name the group: role="radiogroup" with aria-label on the row, or a <fieldset> and its <legend>.',
+  },
+  DateField: {
+    meets: {
+      '1.3.1': 'The label is a <label for>, and the hint or error is tied to the field with aria-describedby.',
+      '2.1.1': 'Typing the day works in every browser, in the reader\'s own order; the calendar is the system\'s.',
+      '2.4.7': 'TextField\'s focus: the edge turns accent and a second pixel makes the ring 2px.',
+      '3.3.1': 'An error is words under the field, with an icon, and marks it invalid.',
+      '4.1.2': 'A real <input type="date">: its value is the browser\'s own, so screen readers say it as a date.',
+    },
+  },
+  ToastHost: {
+    meets: {
+      '1.4.1': 'The words say success or failure; the icon and the edge only support them.',
+      '1.4.3': 'The text color on the page color, a pair every theme checks at 4.5:1.',
+      '2.2.1': 'A pointer or focus on it keeps it there; it goes 4 seconds after they leave.',
+      '2.3.3': 'It fades instead of rising when the system asks for less motion.',
+      '4.1.3': 'A status region, always on the page: screen readers say the words without focus moving.',
+    },
+    note: 'Dismiss is a real button, 44 to a finger on a touch screen.',
+  },
+  Sheet: {
+    meets: {
+      '1.3.1': 'A dialog named by its title (or label), with aria-modal.',
+      '2.1.1': 'Tab reaches everything in it.',
+      '2.1.2': 'Esc closes it and focus goes back: nothing holds the keyboard.',
+      '2.3.3': 'It appears at once when the system asks for less motion.',
+      '2.4.3': 'Opening moves focus into it, Tab stays inside, and closing gives focus back to the button that opened it.',
+    },
+    note: 'Shut, it is hidden (visibility), so nothing in it takes focus or a click.',
   },
   FullPageModal: {
     meets: {

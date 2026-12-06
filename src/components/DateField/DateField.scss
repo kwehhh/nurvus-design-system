@@ -1,0 +1,25 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// TextField's box (TextField.scss) with the browser's date input in it. The
+// calendar comes from the theme's color-scheme, so it is light or dark with
+// the page.
+.#{$cls-prefix}.date-field {
+  .text-field-box { cursor: pointer; }
+
+  .text-field-input {
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+
+    // The whole field opens the calendar, and the icon at its start says so:
+    // the browser's own small button at the end would be a second one.
+    &::-webkit-calendar-picker-indicator { display: none; }
+    &::-webkit-date-and-time-value { text-align: left; }
+  }
+
+  // No day yet: the browser's mm/dd/yyyy in the placeholder color.
+  &[data-empty] .text-field-input::-webkit-datetime-edit { color: var(--nv-text-muted); }
+
+  &[data-disabled] .text-field-box,
+  &[data-disabled] .text-field-input { cursor: not-allowed; }
+}

@@ -159,6 +159,97 @@ body.append(sidebar, main);
 app.append(header, body);`,
   },
   {
+    name: 'SummaryRow',
+    about: 'One line of a dashboard: a link with href, a button with onClick, a plain row without.',
+    code: `import { SummaryRow, spawn } from '@nurvus/ui/respawn';
+
+app.append(spawn({
+  style: { maxWidth: '420px' },
+  children: [
+    SummaryRow({ label: 'Waiting on you', value: '3', urgent: true, href: '#/Respawn/SummaryRow' }),
+    SummaryRow({ label: 'In progress', value: '5', href: '#/Respawn/SummaryRow' }),
+    SummaryRow({ label: 'Paid this month', value: '$1,240.00' }),
+  ],
+}));`,
+  },
+  {
+    name: 'OptionCard',
+    about: 'A radio button drawn as a card. The same name makes a group; the chosen look follows the radio by itself.',
+    code: `import { OptionCard, Text, spawn } from '@nurvus/ui/respawn';
+
+const said = Text({ tone: 'muted', children: 'Someone on my team' });
+const pick = (value) => { said.textContent = value === 'team' ? 'Someone on my team' : 'Anyone nearby'; };
+app.append(spawn({
+  role: 'radiogroup', 'aria-label': 'Who is doing this?',
+  style: { display: 'flex', flexDirection: 'column', gap: '8px', maxWidth: '460px' },
+  children: [
+    OptionCard({ name: 'rs-who', value: 'team', icon: 'users', title: 'Someone on my team', checked: true, onChange: pick }),
+    OptionCard({ name: 'rs-who', value: 'board', icon: 'globe', title: 'Anyone nearby', description: 'It goes on the board.', onChange: pick }),
+  ],
+}), said);`,
+  },
+  {
+    name: 'DateField',
+    about: 'A day in the browser\'s own calendar. onChange gets YYYY-MM-DD.',
+    code: `import { DateField, Text } from '@nurvus/ui/respawn';
+
+const said = Text({ tone: 'muted', children: 'No day yet' });
+app.append(
+  DateField({ label: 'Finish by', value: '', style: { maxWidth: '280px' }, onChange: (day) => { said.textContent = day || 'No day yet'; } }),
+  said,
+);`,
+  },
+  {
+    name: 'Divider',
+    about: 'A rule between sections, 32 above and below (16 inside one).',
+    code: `import { Divider, Text } from '@nurvus/ui/respawn';
+
+app.append(Text({ children: 'People' }), Divider(), Text({ children: 'Run fields' }));`,
+  },
+  {
+    name: 'SkeletonRow',
+    about: 'Where a line will be while it loads: a pulsing accent hairline, never a gray bar.',
+    code: `import { SkeletonRow, spawn } from '@nurvus/ui/respawn';
+
+app.append(spawn({
+  'aria-busy': 'true', style: { maxWidth: '420px' },
+  children: [SkeletonRow({ width: 92 }), SkeletonRow({ width: 64 }), SkeletonRow({ width: 80 })],
+}));`,
+  },
+  {
+    name: 'ToastHost',
+    about: 'Append the host once; then toast.success() or toast.error() from anywhere.',
+    code: `import { Button, ToastHost, spawn, toast } from '@nurvus/ui/respawn';
+
+if (!document.querySelector('.toast-host')) document.body.append(ToastHost());
+app.append(spawn({
+  style: { display: 'flex', gap: '8px' },
+  children: [
+    Button({ type: 'secondary', children: 'Save', onClick: () => toast.success('Saved') }),
+    Button({ type: 'secondary', children: 'Send (fails)', onClick: () => toast.error('Could not send. Try again.') }),
+  ],
+}));`,
+  },
+  {
+    name: 'Sheet',
+    about: 'Rises from the foot of the screen. update({ visible }) slides it in place; focus goes in, and back to the button when it closes.',
+    code: `import { Button, Sheet, TextField, spawn } from '@nurvus/ui/respawn';
+
+const sheet = Sheet({
+  title: 'Request changes',
+  mountEl: document.body,
+  onClose: () => sheet.update({ visible: false }),
+  children: spawn({
+    style: { display: 'flex', flexDirection: 'column', gap: '16px' },
+    children: [
+      TextField({ label: 'What needs to change?', multiline: true }),
+      Button({ children: 'Send to the runner', onClick: () => sheet.update({ visible: false }) }),
+    ],
+  }),
+});
+app.append(Button({ type: 'secondary', children: 'Request changes', onClick: () => sheet.update({ visible: true }) }));`,
+  },
+  {
     name: 'Button',
     about: 'A <button>. onClick, disabled and any other attribute go on it.',
     code: `import { Button, Layout, Text } from '@nurvus/ui/respawn';
@@ -542,7 +633,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', Badge: '<span> (pinned: <span class="badge-anchor">)', Checkbox: '<label>', EmptyState: '<div>', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
+  Avatar: '<span>', Badge: '<span> (pinned: <span class="badge-anchor">)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
