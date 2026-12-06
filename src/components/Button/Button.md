@@ -14,7 +14,8 @@
 
 **Four rules.**
 
-- **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`.
+- **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`. A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
+- **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: red words and a red edge, as quiet as secondary, so it is never the loudest thing in a section. Pressing it opens a confirm that says what goes ("Remove your photo?"), with the same danger button to go ahead and a secondary to keep it.
 - **One size per row.** Buttons side by side share a size.
 - **Fields match the button beside them.** A field next to a `small` button is 32px tall; next to `medium`, 40px.
 - **An action that adds leads with a +.** `icon="add"`: + Add photo, + Create run, + Add a note. The plus says "this makes something new" before the words do, and every add looks the same everywhere. Write the plus as the icon, never as a typed "+" in the label. Other buttons get an icon only when it adds meaning (download, share), never as decoration.
@@ -29,6 +30,17 @@ import { Button, Layout } from '@nurvus/ui';
   <Button type="secondary" icon="add">Add photo</Button>
   <Button type="secondary" size="small" icon="add">Add a note</Button>
   <Button type="secondary" icon="download">Download</Button>
+</Layout>
+```
+
+Danger. Red words and a red edge, for an action that removes or deletes; it asks before it does.
+```jsx
+import { Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 }>
+  <Button type="secondary">Change photo</Button>
+  <Button type="danger">Remove</Button>
+  <Button type="danger" disabled={ true }>Remove</Button>
 </Layout>
 ```
 
