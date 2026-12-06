@@ -1,23 +1,18 @@
-import React from 'react';
-
 let next = 0;
 
 /**
- * An id for a field that ties its label, hint and error to it. Yours if you
- * pass one; otherwise one made once per field (React 16.8 up has no useId).
+ * A fresh id for a field, "nurvus-<prefix>-<n>". React and Respawn share the
+ * count, so no two fields on one page get the same id.
+ *
+ * No React in this file: Respawn's bundle imports it, and with React here
+ * respawn.js carried a copy of React (useFieldId lives in useFieldId.ts).
  */
-export function useFieldId(id: string | undefined, prefix: string): string {
-  const made = React.useRef<string>('');
-  if (!made.current) {
-    next += 1;
-    made.current = `nurvus-${prefix}-${next}`;
-  }
-  return id || made.current;
-}
-
-/** The same for Respawn: a fresh id each call. */
-export function fieldId(id: string | undefined, prefix: string): string {
-  if (id) return id;
+export function newFieldId(prefix: string): string {
   next += 1;
   return `nurvus-${prefix}-${next}`;
+}
+
+/** The id for a Respawn field: yours if you pass one, otherwise a fresh one each call. */
+export function fieldId(id: string | undefined, prefix: string): string {
+  return id || newFieldId(prefix);
 }

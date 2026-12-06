@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
 import type { TextFieldSize } from '../TextField/TextField';
-import { useFieldId } from '../../fieldId';
+import { useFieldId } from '../../useFieldId';
 import { openDatePicker } from './picker';
 import '../TextField/TextField.scss';
 import './DateField.scss';

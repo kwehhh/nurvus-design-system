@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Title from '../Title/Title';
 import { dialogKeydown } from '../../dialog';
-import { useFieldId } from '../../fieldId';
+import { useFieldId } from '../../useFieldId';
 import { sheetOpened } from './behaviour';
 import './Sheet.scss';
 

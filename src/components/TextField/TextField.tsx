@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
 import type { IconName } from '../../icons';
-import { useFieldId } from '../../fieldId';
+import { useFieldId } from '../../useFieldId';
 import './TextField.scss';
 
 export type TextFieldSize = 'small' | 'medium' | 'large';
