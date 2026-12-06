@@ -32,6 +32,8 @@ export default function Checkbox(props: CheckboxProps): NurvusElement<HTMLLabelE
       'aria-describedby': hint ? `${fid}-hint` : undefined,
       disabled,
     });
+    // The attribute as well as the state, as React writes it (checked=""): form.reset() and [checked] agree.
+    input.defaultChecked = Boolean(checked);
     input.checked = Boolean(checked);
     input.indeterminate = indeterminate;
     input.addEventListener('change', (event) => {

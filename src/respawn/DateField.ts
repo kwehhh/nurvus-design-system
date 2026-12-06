@@ -43,7 +43,11 @@ export default function DateField(props: DateFieldProps): NurvusElement<HTMLDivE
       'aria-describedby': error ? `${fid}-error` : hint ? `${fid}-hint` : undefined,
       disabled,
     });
-    if (value !== undefined) input.value = value;
+    // The attribute as well as the value, as React (and Respawn's TextField) write it.
+    if (value !== undefined) {
+      input.defaultValue = value;
+      input.value = value;
+    }
     const field = spawn<HTMLDivElement>({
       className: classNames(className, 'text-field', 'date-field', CONSTANT.CLASS_PREFIX),
       style,

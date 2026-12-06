@@ -31,6 +31,8 @@ export interface OptionCardProps extends ElementProps {
 export default function OptionCard(props: OptionCardProps): NurvusElement<HTMLLabelElement, OptionCardProps> {
   return updatable(({ title, description, icon, checked, onChange, compact = false, emphasis = 'fill', className, ...rest }: OptionCardProps, keep) => {
     const input = spawn<HTMLInputElement>({ ...rest, tag: 'input', type: 'radio', className: classNames('option-card-input', CONSTANT.CLASS_PREFIX) });
+    // The attribute as well as the state, as React writes it (checked=""): form.reset() and [checked] agree.
+    input.defaultChecked = Boolean(checked);
     input.checked = Boolean(checked);
     input.addEventListener('change', (event) => {
       keep({ checked: input.checked });
