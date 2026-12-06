@@ -75,7 +75,7 @@ export const COMPONENT_A11Y = {
   },
   Checkbox: {
     meets: {
-      '1.3.1': 'A real <input type="checkbox"> inside its <label>, with the hint tied by aria-describedby.',
+      '1.3.1': 'A real <input type="checkbox"> inside its <label>. With a hint, it is named by the label alone (aria-labelledby) and the hint is its description (aria-describedby), so each is heard once.',
       '1.4.11': 'The box\'s edge is border-strong, checked at 3:1 against the page; ticked, it is filled with the accent.',
       '2.1.1': 'Tab reaches it, Space ticks it: the browser\'s own checkbox, drawn over.',
       '2.4.7': 'A 2px accent ring around the box on keyboard focus.',

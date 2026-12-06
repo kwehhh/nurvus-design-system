@@ -8,7 +8,7 @@ import './Checkbox.scss';
 export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange'> {
   /** The words beside the box. Clicking them ticks it too. May hold a link ("I agree to the terms"). */
   label: React.ReactNode;
-  /** A quieter line under the label, tied to the box for screen readers. */
+  /** A quieter line under the label. Screen readers hear it once, as the description: the label alone is the name. Clicking it ticks the box too. */
   hint?: string;
   /** Ticked or not, when you hold the value (pair with onChange). */
   checked?: boolean;
@@ -49,6 +49,9 @@ export default function Checkbox({
         type="checkbox"
         id={ fieldId }
         className={ classNames('checkbox-input', CONSTANT.CLASS_PREFIX) }
+        // With a hint, the name is the label alone and the hint the description: inside the
+        // <label>, the hint would be read twice (in the name, then again as the description).
+        aria-labelledby={ hint ? `${fieldId}-label` : undefined }
         aria-describedby={ hint ? `${fieldId}-hint` : undefined }
         disabled={ disabled }
         onChange={ (e) => onChange?.(e.target.checked, e) }
@@ -59,7 +62,7 @@ export default function Checkbox({
         <Icon name="remove" className="checkbox-dash" strokeWidth={ 3 } />
       </span>
       <span className={ classNames('checkbox-text', CONSTANT.CLASS_PREFIX) }>
-        <span className="checkbox-label">{ label }</span>
+        <span className="checkbox-label" id={ hint ? `${fieldId}-label` : undefined }>{ label }</span>
         { hint ? <span className="checkbox-hint" id={ `${fieldId}-hint` }>{ hint }</span> : null }
       </span>
     </label>

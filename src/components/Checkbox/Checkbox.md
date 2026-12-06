@@ -18,3 +18,5 @@ const Consent = () => {
 };
 <Consent />
 ```
+
+A `hint` sits under the label, and a click on it ticks the box too. Screen readers hear it once, as the description after the name; the label alone is the name.

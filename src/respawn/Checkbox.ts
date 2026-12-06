@@ -9,7 +9,7 @@ import '../components/Checkbox/Checkbox.scss';
 export interface CheckboxProps extends ElementProps {
   /** The words beside the box. */
   label: Child;
-  /** A quieter line under the label. */
+  /** A quieter line under the label. Screen readers hear it once, as the description: the label alone is the name. Clicking it ticks the box too. */
   hint?: string;
   /** Ticked or not. */
   checked?: boolean;
@@ -24,6 +24,8 @@ export default function Checkbox(props: CheckboxProps): NurvusElement<HTMLLabelE
   return updatable(({ label, hint, checked, indeterminate = false, onChange, className, id, disabled, ...rest }: CheckboxProps, keep) => {
     const fid = fieldId(id as string | undefined, 'checkbox');
     const input = spawn<HTMLInputElement>({
+      // With a hint, the name is the label alone and the hint the description (as React does).
+      'aria-labelledby': hint ? `${fid}-label` : undefined,
       ...rest,
       tag: 'input',
       type: 'checkbox',
@@ -47,7 +49,7 @@ export default function Checkbox(props: CheckboxProps): NurvusElement<HTMLLabelE
       children: [
         input,
         { tag: 'span', className: classNames('checkbox-box', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', children: [Icon({ name: 'check', className: 'checkbox-check', strokeWidth: 3 }), Icon({ name: 'remove', className: 'checkbox-dash', strokeWidth: 3 })] },
-        { tag: 'span', className: classNames('checkbox-text', CONSTANT.CLASS_PREFIX), children: [{ tag: 'span', className: 'checkbox-label', children: label }, hint ? { tag: 'span', className: 'checkbox-hint', id: `${fid}-hint`, children: hint } : null] },
+        { tag: 'span', className: classNames('checkbox-text', CONSTANT.CLASS_PREFIX), children: [{ tag: 'span', className: 'checkbox-label', id: hint ? `${fid}-label` : undefined, children: label }, hint ? { tag: 'span', className: 'checkbox-hint', id: `${fid}-hint`, children: hint } : null] },
       ],
     });
   }, props);
