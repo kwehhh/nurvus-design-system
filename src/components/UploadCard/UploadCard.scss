@@ -1,0 +1,80 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// Over the page, so its own surface and edge, and Tooltip's shadow for a thing
+// that floats: the content under it must not read through. No pointer: it
+// reports, and a click or a finger on the page under it still lands there.
+.#{$cls-prefix}.upload-card {
+  display: flex;
+  align-items: center;
+  gap: $--space--12;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 47.5rem;
+  padding: $--space--12;
+  border: 1px solid var(--nv-border);
+  border-radius: $--radius--12;
+  background: var(--nv-surface);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
+  color: var(--nv-text);
+  pointer-events: none;
+
+  .upload-card-thumb {
+    position: relative;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border-radius: $--radius--8;
+    background: var(--nv-surface-hover);
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  // White with a shadow: it sits on a picture, whatever its colors.
+  .upload-card-play {
+    position: absolute;
+    inset: 0;
+    width: 1rem;
+    height: 1rem;
+    margin: auto;
+    color: #fff;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
+  }
+
+  .upload-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: $--space--4;
+    min-width: 0;
+  }
+
+  .upload-card-name,
+  .upload-card-detail {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .upload-card-name {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .upload-card-detail { color: var(--nv-text-muted); }
+
+  // Read by screen readers, not drawn.
+  .upload-card-said {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}

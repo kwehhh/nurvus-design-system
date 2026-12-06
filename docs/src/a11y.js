@@ -133,6 +133,15 @@ export const COMPONENT_A11Y = {
       '2.5.8': 'At least 44 tall, the whole row the target.',
     },
   },
+  UploadCard: {
+    meets: {
+      '1.1.1': 'Its picture is decoration (alt="", in a box hidden from screen readers): the name beside it says what it is.',
+      '1.3.1': 'The bar is a real progressbar named "Uploading Front door", with its value. The words under it say the same for the eye and are hidden from screen readers, so they hear it once.',
+      '1.4.3': TEXT_CONTRAST,
+      '4.1.3': 'A status says "Uploading Front door. 2 more waiting." when it starts and when the next one does, not at every percent.',
+    },
+    note: 'It takes no pointer and no focus: it reports, and nothing on it can be pressed. Cancel or Retry belongs on the page.',
+  },
   OptionCard: {
     meets: {
       '1.3.1': 'A real <input type="radio"> inside its <label>: the card\'s words are its name.',

@@ -173,6 +173,26 @@ app.append(spawn({
 }));`,
   },
   {
+    name: 'UploadCard',
+    about: 'What is uploading, floating over the page. Each click moves it on with update().',
+    code: `import { Button, UploadCard, spawn } from '@nurvus/ui/respawn';
+
+let percent = 20;
+let card = UploadCard({ name: 'Front door', kind: 'photo', percent, more: 2 });
+
+const add = Button({
+  type: 'secondary',
+  size: 'small',
+  children: 'Add 20%',
+  onClick: () => {
+    percent = percent >= 100 ? 0 : percent + 20;
+    card = card.update({ percent });
+  },
+});
+
+app.append(spawn({ style: { maxWidth: '420px', display: 'grid', gap: '16px' }, children: [card, add] }));`,
+  },
+  {
     name: 'OptionCard',
     about: 'A radio button drawn as a card. The same name makes a group; the chosen look follows the radio by itself.',
     code: `import { OptionCard, Text, spawn } from '@nurvus/ui/respawn';
@@ -633,7 +653,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', Badge: '<span> (pinned: <span class="badge-anchor">)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
+  Avatar: '<span>', Badge: '<span> (pinned: <span class="badge-anchor">)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', UploadCard: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
