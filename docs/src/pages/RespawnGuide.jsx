@@ -661,6 +661,7 @@ export const NOTES = {
   Tooltip: 'Opens and closes in place on hover, focus and Esc; the element you pass in gets aria-describedby.',
   Anchor: 'Follows the scrolling in place (the element stays the same); update({ current }) sets the section from code.',
   Dropdown: 'Opening, closing and choosing change it in place; choosing calls the action\'s onSelect.',
+  UploadCard: 'update({ percent, name, more… }) changes it in place, so its status stays the same node: the percent alone says nothing new; the next name or count is said once.',
   FullPageModal: 'Mount it on document.body. update({ visible }) animates it in or out and keeps the same element.',
   HistoryList: 'A click calls onJump(step). Move the current step with update({ index }).',
   Icon: 'update({ name }) draws another icon in its place.',

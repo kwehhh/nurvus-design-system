@@ -4,7 +4,7 @@ import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
 import Progress from '../Progress/Progress';
 import { clampPercent } from '../../progress';
-import { uploadDetail, uploadSaid } from '../../upload';
+import { UPLOAD_SAY_MS, uploadDetail, uploadSaid } from '../../upload';
 import './UploadCard.scss';
 
 export interface UploadCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -39,6 +39,16 @@ export default function UploadCard({
   ...restProps
 }: UploadCardProps) {
   const value = clampPercent(percent);
+  // The status is on the page empty first and gets its words UPLOAD_SAY_MS later, in
+  // the same node for as long as the card lives: some screen readers skip a status
+  // that arrives already holding words. A new name or count changes the words, so
+  // they are said again; the percent alone changes nothing here.
+  const said = uploadSaid(name, more);
+  const [spoken, setSpoken] = React.useState('');
+  React.useEffect(() => {
+    const timer = setTimeout(() => setSpoken(said), UPLOAD_SAY_MS);
+    return () => clearTimeout(timer);
+  }, [said]);
   return (
     <div className={ classNames(className, 'upload-card', CONSTANT.CLASS_PREFIX) } { ...restProps }>
       { thumbnail && (
@@ -52,7 +62,7 @@ export default function UploadCard({
         <Progress percent={ value } size="small" label={ `Uploading ${name}` } hideLabel />
         <span className="upload-card-detail" aria-hidden="true">{ uploadDetail(value, kind, more) }</span>
       </div>
-      <span className="upload-card-said" role="status">{ uploadSaid(name, more) }</span>
+      <span className="upload-card-said" role="status">{ spoken }</span>
     </div>
   );
 }
