@@ -45,7 +45,7 @@ function Highlight({ text, query }) {
  * header one listens: `shortcut`). No single-key shortcut such as "/": WCAG
  * 2.1.4 needs one to be possible to turn off, and a key with ⌘ / Ctrl is exempt.
  */
-export default function Search({ id = 'dx-search', shortcut = false, onNavigate, className = '' }) {
+export default function Search({ id = 'dx-search', shortcut = false, onNavigate, className = '', inDrawer = false }) {
   const [query, setQuery] = React.useState('');
   const [open, setOpen] = React.useState(false);
   const [active, setActive] = React.useState(0);
@@ -91,7 +91,12 @@ export default function Search({ id = 'dx-search', shortcut = false, onNavigate,
       go(results[active] || results[0]);
     } else if (e.key === 'Escape') {
       if (open && query) setOpen(false);
-      else { setQuery(''); input.current.blur(); }
+      else {
+        setQuery('');
+        // In the phone drawer, Esc goes on to the drawer, which shuts and puts focus back on
+        // its button; blurring here first would leave focus on the page's <body>.
+        if (!inDrawer) input.current.blur();
+      }
     }
   };
 

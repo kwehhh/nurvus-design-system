@@ -32,7 +32,7 @@ export default function Sidebar({ current, framework, open, animate, onClose, on
       onOpenChange={ (next) => { if (!next && onClose) onClose(); } }
     >
       <div className="dx-sidebar-body">
-        <Search id="dx-search-drawer" className="dx-search-drawer" onNavigate={ onNavigate } />
+        <Search id="dx-search-drawer" className="dx-search-drawer" onNavigate={ onNavigate } inDrawer />
         <Menu
           id="dx-nav"
           label="Pages"

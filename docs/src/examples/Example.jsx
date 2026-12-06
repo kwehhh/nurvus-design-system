@@ -27,7 +27,10 @@ function ExampleError({ message }) {
 
 function compile(code, owner) {
   try {
-    return { Component: compileExample(code, owner), error: null };
+    // memo: the example takes no props, so a re-render of the page around it (the sidebar
+    // shown or hidden, ⌘B) does not run it again. Run again, an example's own
+    // `const App = () => …` would be a new component, and React would start it over.
+    return { Component: React.memo(compileExample(code, owner)), error: null };
   } catch (error) {
     return { Component: null, error: error.message };
   }
