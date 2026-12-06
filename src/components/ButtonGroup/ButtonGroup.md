@@ -1,6 +1,7 @@
 Buttons joined into one row: square where they meet, rounded at the two ends at the buttons' own radius.
 
-A filter, with counts. One choice from a few: the chosen one is `primary` with `aria-pressed`, the rest `secondary`, and each says how many with a [Badge](#/Components/Badge). Readers hear "In progress, 4, toggle button, not pressed".
+### A filter, with counts
+One choice from a few: the chosen one is `primary` with `aria-pressed`, the rest `secondary`, and each says how many with a [Badge](#/Components/Badge). Readers hear "In progress, 4, toggle button, not pressed".
 ```jsx
 import React from 'react';
 import { Badge, Button, ButtonGroup } from '@nurvus/ui';
@@ -27,7 +28,7 @@ function Filter() {
 <Filter />
 ```
 
-Icon buttons
+### Icon buttons
 ```jsx
 import { Button, ButtonGroup, Icon, Layout } from '@nurvus/ui';
 

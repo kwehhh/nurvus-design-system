@@ -1,5 +1,5 @@
+### Size
 The light is the logo's Pulse (see [Brand](#/Foundations/Brand)). It is 2em by default, so it sizes with the text around it.
-
 ```jsx
 import { Layout, Loader } from '@nurvus/ui';
 
@@ -11,6 +11,7 @@ import { Layout, Loader } from '@nurvus/ui';
 </Layout>
 ```
 
+### With a label
 With `showLabel` the label shows beside it. Name what is loading where it helps: "Loading photos" says more than "Loading".
 ```jsx
 import { Button, Layout, Loader, Text } from '@nurvus/ui';

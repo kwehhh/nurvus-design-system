@@ -24,30 +24,54 @@
 - **An action that adds leads with a +.** `icon="add"`: + Add Photo, + Create Run, + Add a Note. The plus says "this makes something new" before the words do, and every add looks the same everywhere. Write the plus as the icon, never as a typed "+" in the label. Other buttons get an icon only when it adds meaning (download, share), never as decoration.
 - **The icon is drawn 2px, heavier than the words' strokes.** Inter 500 at 14px measures 1.50px. A 16px icon at the set's usual 2 on its 24 grid came out 1.33px, so the + looked thinner than "Create Run" beside it; matched to the label (1.5px) it still read thin; twice the label (3px) came next, and John chose 2px. A leading icon is drawn at 2px: `iconStroke` from `metrics.json`, 3 at 16px and 2.4 at 20px, and 3 at 14px for mini (1.75px beside its 12px label). Icons outside a button keep their own weight.
 
-With an icon
+### Primary
+The one thing to do next, filled with the accent: one per view or section. Each size, then disabled.
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
 
-<Layout display="flex" itemSpacing={ 8 }>
-  <Button icon="add">Create Run</Button>
-  <Button type="secondary" icon="add">Add Photo</Button>
-  <Button type="secondary" size="small" icon="add">Add a Note</Button>
-  <Button type="secondary" icon="download">Download</Button>
+<Layout display="flex" itemSpacing={ 32 }>
+  <Layout display="flex" flexDirection="column" alignItems="center" justifyContent="center" itemSpacing={ 12 }>
+    <Button type="primary" size="extra-large">Hello</Button>
+    <Button type="primary" size="large">Hello</Button>
+    <Button type="primary" size="medium">Hello</Button>
+    <Button type="primary" size="small">Hello</Button>
+    <Button type="primary" size="mini">Hello</Button>
+  </Layout>
+  <Layout display="flex" flexDirection="column" alignItems="center" justifyContent="center" itemSpacing={ 12 }>
+    <Button type="primary" disabled={ true } size="extra-large">Hello</Button>
+    <Button type="primary" disabled={ true } size="large">Hello</Button>
+    <Button type="primary" disabled={ true } size="medium">Hello</Button>
+    <Button type="primary" disabled={ true } size="small">Hello</Button>
+    <Button type="primary" disabled={ true } size="mini">Hello</Button>
+  </Layout>
 </Layout>
 ```
 
-Danger. Filled red with white words, for an action that removes or deletes; it asks before it does.
+### Secondary
+Everything else: a quiet fill of the words' own color. Each size, then disabled.
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
 
-<Layout display="flex" itemSpacing={ 8 }>
-  <Button type="secondary">Change Photo</Button>
-  <Button type="danger">Remove</Button>
-  <Button type="danger" disabled={ true }>Remove</Button>
+<Layout display="flex" itemSpacing={ 32 }>
+  <Layout display="flex" flexDirection="column" alignItems="center" justifyContent="center" itemSpacing={ 12 }>
+    <Button type="secondary" size="extra-large">Hello</Button>
+    <Button type="secondary" size="large">Hello</Button>
+    <Button type="secondary" size="medium">Hello</Button>
+    <Button type="secondary" size="small">Hello</Button>
+    <Button type="secondary" size="mini">Hello</Button>
+  </Layout>
+  <Layout display="flex" flexDirection="column" alignItems="center" justifyContent="center" itemSpacing={ 12 }>
+    <Button type="secondary" disabled={ true } size="extra-large">Hello</Button>
+    <Button type="secondary" disabled={ true } size="large">Hello</Button>
+    <Button type="secondary" disabled={ true } size="medium">Hello</Button>
+    <Button type="secondary" disabled={ true } size="small">Hello</Button>
+    <Button type="secondary" disabled={ true } size="mini">Hello</Button>
+  </Layout>
 </Layout>
 ```
 
-Ghost. No fill until the pointer is over it (its words' color at 8%) or it is pressed (14%); faded when it can't be pressed. Point at one, then hold it down.
+### Ghost
+No fill until the pointer is over it (its words' color at 8%) or it is pressed (14%); faded when it can't be pressed. Point at one, then hold it down.
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
 
@@ -59,7 +83,32 @@ import { Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-With a count. A [Badge](#/Components/Badge) after the label says how many; inside a primary button it turns over so it stays a pill.
+### Danger
+Filled red with white words, for an action that removes or deletes; it asks before it does.
+```jsx
+import { Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 }>
+  <Button type="secondary">Change Photo</Button>
+  <Button type="danger">Remove</Button>
+  <Button type="danger" disabled={ true }>Remove</Button>
+</Layout>
+```
+
+### With an icon
+```jsx
+import { Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 }>
+  <Button icon="add">Create Run</Button>
+  <Button type="secondary" icon="add">Add Photo</Button>
+  <Button type="secondary" size="small" icon="add">Add a Note</Button>
+  <Button type="secondary" icon="download">Download</Button>
+</Layout>
+```
+
+### With a count
+A [Badge](#/Components/Badge) after the label says how many; inside a primary button it turns over so it stays a pill.
 ```jsx
 import { Badge, Button, Layout } from '@nurvus/ui';
 
@@ -69,72 +118,7 @@ import { Badge, Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-Basic Example
-```jsx
-import React from 'react';
-import { Button, Layout } from '@nurvus/ui';
-
-<Layout display="flex" itemSpacing={ 32 }>
-  <Layout display="flex">
-    <Layout
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      itemSpacing={ 12 }
-    >
-      <Button type="primary" size="extra-large">Hello</Button>
-      <Button type="primary" size="large">Hello</Button>
-      <Button type="primary" size="medium">Hello</Button>
-      <Button type="primary" size="small">Hello</Button>
-      <Button type="primary" size="mini">Hello</Button>
-    </Layout>
-    <Layout
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      itemSpacing={ 12 }
-    >
-      <Button type="primary" disabled={ true } size="extra-large">Hello</Button>
-      <Button type="primary" disabled={ true } size="large">Hello</Button>
-      <Button type="primary" disabled={ true } size="medium">Hello</Button>
-      <Button type="primary" disabled={ true } size="small">Hello</Button>
-      <Button type="primary" disabled={ true } size="mini">Hello</Button>
-    </Layout>
-  </Layout>
-  <Layout display="flex">
-    <Layout
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      itemSpacing={ 12 }
-    >
-      <Button type="secondary" size="extra-large">Hello</Button>
-      <Button type="secondary" size="large">Hello</Button>
-      <Button type="secondary" size="medium">Hello</Button>
-      <Button type="secondary" size="small">Hello</Button>
-      <Button type="secondary" size="mini">Hello</Button>
-    </Layout>
-    <Layout
-      display="flex"
-      flexDirection="column"
-      alignItems="center"
-      justifyContent="center"
-      itemSpacing={ 12 }
-    >
-      <Button type="secondary" disabled={ true } size="extra-large">Hello</Button>
-      <Button type="secondary" disabled={ true } size="large">Hello</Button>
-      <Button type="secondary" disabled={ true } size="medium">Hello</Button>
-      <Button type="secondary" disabled={ true } size="small">Hello</Button>
-      <Button type="secondary" disabled={ true } size="mini">Hello</Button>
-    </Layout>
-  </Layout>
-</Layout>
-```
-
-onClick Example
+### On click
 ```jsx
 import React from 'react';
 import { Button, Layout } from '@nurvus/ui';

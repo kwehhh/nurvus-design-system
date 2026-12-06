@@ -1,4 +1,4 @@
-Basic Example
+### Stacked
 ```jsx
 import { Button, Icon, Layout, Title } from '@nurvus/ui';
 
@@ -10,7 +10,7 @@ import { Button, Icon, Layout, Title } from '@nurvus/ui';
 </Layout>
 ```
 
-Horizontal Example
+### In a row
 ```jsx
 import { Button, Icon, Layout, Title } from '@nurvus/ui';
 

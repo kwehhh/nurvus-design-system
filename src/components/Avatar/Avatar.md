@@ -1,5 +1,5 @@
-Beside a name, so two people called Dana can be told apart. When there is no photo, or it fails to load, the initials show: the first and last word of the name.
-
+### Beside a name
+So two people called Dana can be told apart. When there is no photo, or it fails to load, the initials show: the first and last word of the name.
 ```jsx
 import { Avatar, Layout, Text } from '@nurvus/ui';
 

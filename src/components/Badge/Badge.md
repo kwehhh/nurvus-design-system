@@ -8,7 +8,7 @@
 
 **Rules.** Numbers only (a word belongs in a [Tag](#/Components/Tag)). Past 99 it reads 99+. Give a `label` when nothing beside it says what the number means: a pinned badge on an icon with no text needs "2 unread messages", or a screen reader hears only "2". A pinned badge is ringed in the page's color; on another background (a Panel, a tinted bar) set `--badge-ring` to that color.
 
-After a label
+### After a label
 ```jsx
 import { Badge, Button, ButtonGroup, Layout, Text } from '@nurvus/ui';
 
@@ -24,7 +24,7 @@ import { Badge, Button, ButtonGroup, Layout, Text } from '@nurvus/ui';
 </Layout>
 ```
 
-Pinned to an icon
+### Pinned to an icon
 ```jsx
 import { Badge, Icon, Layout } from '@nurvus/ui';
 

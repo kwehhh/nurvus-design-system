@@ -1,7 +1,7 @@
 A panel that rises from the foot of the screen over the page, for a short task that belongs to the page under it: request changes, give a run back, pick one of a few actions. For a task that needs the whole screen, a [FullPageModal](#/Components/FullPageModal).
 
+### A short task
 It is a modal dialog: focus moves into it, Tab stays inside, Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The page behind stops scrolling. A tall one scrolls inside.
-
 ```jsx
 import React from 'react';
 import { Button, Layout, Sheet, TextField } from '@nurvus/ui';

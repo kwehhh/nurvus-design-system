@@ -1,10 +1,12 @@
+### A link
 ```jsx
 import { Link } from '@nurvus/ui';
 
 <Link href="#/Components/Link">Link on Me</Link>
 ```
 
-Opening another site: add `target` and `rel`, and say so in the text.
+### Opening another site
+Add `target` and `rel`, and say so in the text.
 ```jsx
 import { Link } from '@nurvus/ui';
 

@@ -1,3 +1,4 @@
+### Tones
 A small pill for a status or label. Each tone uses the theme's own color, so it reads in every theme.
 ```jsx
 import { Tag } from '@nurvus/ui';

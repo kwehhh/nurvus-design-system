@@ -10,8 +10,8 @@ Left out, `kind` follows the items: navigation when any item has an `href`, acti
 
 **What each row is.** In navigation, a page is a link (`<a href>`): it opens in a new tab, copies, and is listed with the page's links by screen readers, so it stays a link. A section heading without a page, and every chevron, is a `<button>`. Buttons take Enter and Space everywhere; a link on the web takes only Enter (Space scrolls the page), but in a Menu **Space follows a link too**, as the WAI-ARIA navigation tree does, so every row answers the same two keys. Tree rows take Enter and Space.
 
-**Navigation.** Sections open and close with the chevron (or the whole heading, when it isn't a link). The chevron sits before the title, as Material UI draws it: › while a section is closed, ⌄ while it is open, so it stays next to the words it belongs to (easier to find for people who zoom in) and every title lines up. An open section has a hairline guide down its items, and the current page's bar sits on it; the page also opens its section by itself. `chevron="end"` puts the chevron after the title instead (⌄ closed, ⌃ open), with no guide line.
-
+### Navigation
+Sections open and close with the chevron (or the whole heading, when it isn't a link). The chevron sits before the title, as Material UI draws it: › while a section is closed, ⌄ while it is open, so it stays next to the words it belongs to (easier to find for people who zoom in) and every title lines up. An open section has a hairline guide down its items, and the current page's bar sits on it; the page also opens its section by itself. `chevron="end"` puts the chevron after the title instead (⌄ closed, ⌃ open), with no guide line.
 ```jsx
 import { Menu } from '@nurvus/ui';
 
@@ -34,7 +34,8 @@ import { Menu } from '@nurvus/ui';
 </div>
 ```
 
-**Nested groups.** Any item can have its own `items`, as deep as you like (Tree's shape): it becomes a group that opens and closes like a section, its chevron between the guide line and the words, its title lined up with the items around it, and its own guide line under it. With an `href` its title is a link too. → opens a group and ← closes it, or goes up to the one it is in. The current page opens every group it is in; `defaultOpen` and `onToggle` use the group's `id` (or its section's id and its label: "components-forms").
+### Nested groups
+Any item can have its own `items`, as deep as you like (Tree's shape): it becomes a group that opens and closes like a section, its chevron between the guide line and the words, its title lined up with the items around it, and its own guide line under it. With an `href` its title is a link too. → opens a group and ← closes it, or goes up to the one it is in. The current page opens every group it is in; `defaultOpen` and `onToggle` use the group's `id` (or its section's id and its label: "components-forms").
 ```jsx
 import { Menu } from '@nurvus/ui';
 
@@ -61,6 +62,7 @@ import { Menu } from '@nurvus/ui';
 </div>
 ```
 
+### Some sections closed
 Start with some sections closed: `defaultOpen` takes a map of section ids (the title as a slug, or the section's own `id`).
 ```jsx
 import { Menu } from '@nurvus/ui';
@@ -78,7 +80,8 @@ import { Menu } from '@nurvus/ui';
 </div>
 ```
 
-**Actions.** Items with `onSelect` and no `href`: a menu of commands. Tab reaches it once (the item you were last on), then ↑ ↓ move and typing a letter jumps to the next item that starts with it. A disabled item stays in the list, so people still find it, but does nothing.
+### Actions
+Items with `onSelect` and no `href`: a menu of commands. Tab reaches it once (the item you were last on), then ↑ ↓ move and typing a letter jumps to the next item that starts with it. A disabled item stays in the list, so people still find it, but does nothing.
 ```jsx
 import { Menu, Text } from '@nurvus/ui';
 
@@ -110,7 +113,8 @@ const Actions = () => {
 <Actions />
 ```
 
-**A tree.** `kind="tree"` makes rows to pick from, like a layers panel (until round 11 this was also its own component, Tree): nested `items`, the `activePath` of the picked row, `onClick(event, path)`, `itemRenderer` to draw a row, and `maxIndentDepth`. One Tab stop: ↑ ↓ move, → ← go in and out, Enter or Space picks.
+### A tree
+`kind="tree"` makes rows to pick from, like a layers panel (until round 11 this was also its own component, Tree): nested `items`, the `activePath` of the picked row, `onClick(event, path)`, `itemRenderer` to draw a row, and `maxIndentDepth`. One Tab stop: ↑ ↓ move, → ← go in and out, Enter or Space picks.
 ```jsx
 import { Menu } from '@nurvus/ui';
 

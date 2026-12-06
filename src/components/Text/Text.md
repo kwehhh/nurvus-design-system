@@ -1,4 +1,5 @@
-The type roles. Every size comes from the `--nv-type-*` tokens.
+### The type roles
+Every size comes from the `--nv-type-*` tokens.
 ```jsx
 import { Text } from '@nurvus/ui';
 
@@ -11,12 +12,13 @@ import { Text } from '@nurvus/ui';
 </div>
 ```
 
-Basic Usage
+### Plain text
 ```jsx
 <Text>Hi</Text>
 ```
 
-Weight: `weight` overrides the role's own. For words that matter inside a sentence, use `<strong>` instead (screen readers know it). More on the **Typography** page.
+### Weight
+`weight` overrides the role's own. For words that matter inside a sentence, use `<strong>` instead (screen readers know it). More on the **Typography** page.
 ```jsx
 import { Text } from '@nurvus/ui';
 
@@ -29,7 +31,7 @@ import { Text } from '@nurvus/ui';
 </div>
 ```
 
-Using Text Overflow
+### Text overflow
 ```jsx
 import { Button, Icon, Layout, Text } from '@nurvus/ui';
 

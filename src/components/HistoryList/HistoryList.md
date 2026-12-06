@@ -1,4 +1,5 @@
-Undo history, newest first. Click a row to jump to it: the rows above it fade (undone, one click redoes), and the bottom row returns to the start.
+### Undo history
+Newest first. Click a row to jump to it: the rows above it fade (undone, one click redoes), and the bottom row returns to the start.
 ```jsx
 import { HistoryList } from '@nurvus/ui';
 
@@ -22,7 +23,8 @@ const MyApp = () => {
 <MyApp />
 ```
 
-Nothing to show yet: with no steps it renders nothing, so the host can show its own empty message.
+### Nothing to show yet
+With no steps it renders nothing, so the host can show its own empty message.
 ```jsx
 import { HistoryList } from '@nurvus/ui';
 

@@ -1,5 +1,6 @@
 Use it beside a long page, at the top right. Rows are links (`<nav>`, "On this page"), so Tab reaches each one and Enter goes there: the page scrolls to the section and focus moves to it. The row being read carries `aria-current="location"`, and the highlight slides to it as you scroll (instantly when the system asks for less motion). Long labels end in "…": the full label is the row's tooltip.
 
+### Following the scroll
 Scroll the box on the left: the highlight follows, bending in and out with the levels. Click a row to jump.
 ```jsx
 import { Anchor, Text, Title } from '@nurvus/ui';
@@ -35,6 +36,7 @@ const SECTIONS = [
 </div>
 ```
 
+### Set by the page
 Set the section yourself with `current` (for a page that tracks it already, or a demo).
 ```jsx
 import { Anchor, Button, Layout } from '@nurvus/ui';

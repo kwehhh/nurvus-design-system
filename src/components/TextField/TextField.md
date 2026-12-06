@@ -2,7 +2,7 @@
 
 On a phone the text is 16px whatever the size, or iOS zooms the page in when the field takes focus.
 
-Sizes, and a hint
+### Sizes, and a hint
 ```jsx
 import { Layout, TextField } from '@nurvus/ui';
 
@@ -13,7 +13,8 @@ import { Layout, TextField } from '@nurvus/ui';
 </Layout>
 ```
 
-A search box: the label hidden, an action to clear it
+### A search box
+The label hidden, an action to clear it
 ```jsx
 import React from 'react';
 import { Button, Layout, TextField } from '@nurvus/ui';
@@ -39,7 +40,7 @@ const Search = () => {
 <Search />
 ```
 
-An error, a password, and several lines
+### An error, a password, and several lines
 ```jsx
 import { Layout, TextField } from '@nurvus/ui';
 

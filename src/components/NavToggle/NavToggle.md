@@ -1,5 +1,5 @@
+### Hamburger or sidebar icon
 Which look? The **hamburger** for navigation that covers the page (a phone's drawer, a menu), the **sidebar icon** for a sidebar that sits beside the page and folds away (as VS Code, shadcn/ui and Keyframery do). The docs header uses the hamburger with Slide and asymmetric lines; the sidebar icon is kept here for a docked sidebar. Click each one.
-
 ```jsx
 import { NavToggle, Text } from '@nurvus/ui';
 
@@ -29,7 +29,8 @@ const One = ({ morph, about }) => {
 </div>
 ```
 
-Lines: even (three of one length) or asymmetric (long, short, middle), which line up when pointed at and while open. And the sidebar icon: its pane fills while the sidebar shows; closed, it shrinks away and the divider slides left.
+### Lines
+Even (three of one length) or asymmetric (long, short, middle), which line up when pointed at and while open. And the sidebar icon: its pane fills while the sidebar shows; closed, it shrinks away and the divider slides left.
 ```jsx
 import { NavToggle, Layout, Text } from '@nurvus/ui';
 

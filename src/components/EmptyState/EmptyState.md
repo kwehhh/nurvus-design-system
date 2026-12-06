@@ -1,6 +1,6 @@
 Say what is not here as a plain fact, then the one way out. Two cases: nothing yet ("No runs yet", with the action that makes the first) and nothing matches ("No runs match", with the action that clears the filters). Put it where the list would be, inside the same frame.
 
-Nothing yet
+### Nothing yet
 ```jsx
 import { Button, EmptyState } from '@nurvus/ui';
 
@@ -9,7 +9,7 @@ import { Button, EmptyState } from '@nurvus/ui';
 </EmptyState>
 ```
 
-Nothing matches
+### Nothing matches
 ```jsx
 import { Button, EmptyState } from '@nurvus/ui';
 

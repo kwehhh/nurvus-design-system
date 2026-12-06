@@ -449,6 +449,14 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   ul { margin: 0 0 12px; padding-left: 20px; }
   li + li { margin-top: 4px; }
 
+  // An example's title (### in a component's .md): under the 22px section headings, over its caption.
+  h3 {
+    margin: 32px 0 6px;
+    font-size: var(--nv-type-body-size);
+    line-height: var(--nv-type-body-line);
+    font-weight: 600;
+  }
+
   // Tables in a component's .md (Menu's "The items decide", Button's sizes): hairline rows,
   // headers left-aligned like the cells, prop names kept whole ("extra-large" never breaks).
   .dx-table-scroll { margin: 4px 0 20px; }

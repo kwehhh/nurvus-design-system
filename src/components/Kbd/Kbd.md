@@ -1,5 +1,5 @@
+### Shortcuts
 Key caps for keyboard shortcuts: in tooltips, menus and guides, so people can see the keys to press. `keys` draws a shortcut; one key can be the child.
-
 ```jsx
 import { Kbd, Layout, Text } from '@nurvus/ui';
 

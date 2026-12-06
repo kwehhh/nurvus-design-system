@@ -9,10 +9,15 @@ import { href } from '../router';
 
 /* eslint-disable react/no-danger -- the HTML is our own .md / docblocks */
 
-/** A component's page: description, its .md (prose + live examples), then its props. */
+/**
+ * A component's page: description, its .md (prose + live examples), then its props.
+ * The .md's guidance before its first titled example is Usage; from there on,
+ * Examples, each under its own title, so "On this page" lists every one.
+ */
 export default function ComponentPage({ component }) {
   const parts = React.useMemo(() => parseExamples(component.markdown), [component]);
   let exampleIndex = -1;
+  const first = parts.findIndex((part) => part.titled || part.type === 'example');
 
   return (
     <div className="dx-page" data-component={ component.name }>
@@ -21,10 +26,12 @@ export default function ComponentPage({ component }) {
       { component.description && <div className="dx-prose dx-lede" dangerouslySetInnerHTML={ { __html: blockMarkdown(component.description) } } /> }
       <A11yTags name={ component.name } />
 
+      { first > 0 && <h2 className="dx-section-title">Usage</h2> }
       { parts.map((part, i) => {
-        if (part.type === 'prose') return <div key={ i } className="dx-prose" dangerouslySetInnerHTML={ { __html: part.html } } />;
+        const opens = i === first && <h2 className="dx-section-title">Examples</h2>;
+        if (part.type === 'prose') return <React.Fragment key={ i }>{ opens }<div className="dx-prose" dangerouslySetInnerHTML={ { __html: part.html } } /></React.Fragment>;
         if (part.mode !== 'static') exampleIndex += 1;
-        return <Example key={ `${component.name}-${i}` } owner={ component.name } index={ exampleIndex } code={ part.code } mode={ part.mode } />;
+        return <React.Fragment key={ `${component.name}-${i}` }>{ opens }<Example owner={ component.name } index={ exampleIndex } code={ part.code } mode={ part.mode } /></React.Fragment>;
       }) }
 
       <h2 className="dx-section-title">Props</h2>

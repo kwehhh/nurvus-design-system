@@ -1,7 +1,7 @@
 One line of a dashboard: what it is, how many or how much, and a way in. With `href` it is a link and with `onClick` a button, and it gets a chevron; without either it is a plain row. Rows in a stack get a hairline between them.
 
+### Urgent
 `urgent` only when the row needs someone to act: the value turns accent and bold. On every row, it would mean nothing.
-
 ```jsx
 import { Panel, SummaryRow } from '@nurvus/ui';
 

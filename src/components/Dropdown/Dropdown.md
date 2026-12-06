@@ -1,5 +1,5 @@
+### A menu of actions
 Screen readers hear "Actions, menu button, collapsed"; once it opens, the menu and its items ("Duplicate, menu item"). A disabled action stays in the list, so people still find it, but does nothing.
-
 ```jsx
 import { Dropdown, Text } from '@nurvus/ui';
 
@@ -27,6 +27,7 @@ const Demo = () => {
 <Demo />
 ```
 
+### A flat list, from an icon
 A flat list with `items`, lined up with the button's right edge (`align="end"`), and an icon-only button: give the icon a `label` so the button has a name.
 ```jsx
 import { Dropdown, Icon } from '@nurvus/ui';

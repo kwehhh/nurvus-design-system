@@ -1,5 +1,5 @@
+### How far along
 Shows how far along something is. Give it a `label` (what is in progress) and, where the number helps, `showValue`. Screen readers hear "Uploading, progress bar, 40%" and hear it change.
-
 ```jsx
 import { Layout, Progress } from '@nurvus/ui';
 
@@ -10,6 +10,7 @@ import { Layout, Progress } from '@nurvus/ui';
 </Layout>
 ```
 
+### Status
 The status colors the bar, and with `showValue` it is also an icon and a word (Done, Needs attention, Failed), so it never rests on color alone. Screen readers hear the word: "100%, Done".
 ```jsx
 import { Layout, Progress } from '@nurvus/ui';
@@ -21,7 +22,8 @@ import { Layout, Progress } from '@nurvus/ui';
 </Layout>
 ```
 
-Sizes. Where the words around the bar already say what it is, `hideLabel` keeps the label for screen readers only.
+### Sizes
+Where the words around the bar already say what it is, `hideLabel` keeps the label for screen readers only.
 ```jsx
 import { Layout, Progress } from '@nurvus/ui';
 

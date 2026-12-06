@@ -1,3 +1,4 @@
+### Picking with the keys
 Click it, or Tab to it and use the keys: ↓ ↑ open the list and move, Home and End jump, typing finds an option by its first letters, Enter or Space picks, Esc closes.
 ```jsx
 import { Layout, Select, Text } from '@nurvus/ui';
@@ -25,6 +26,7 @@ const Region = () => {
 <Region />
 ```
 
+### Groups, and your own options
 Groups, and options drawn your own way: here a swatch beside each theme, in the theme's own colors. `renderValue` draws the picked one inside the button.
 ```jsx
 import { Select, themes } from '@nurvus/ui';
@@ -59,7 +61,8 @@ const ThemePicker = () => {
 <ThemePicker />
 ```
 
-Nothing picked yet: the placeholder shows until a value is chosen.
+### Nothing picked yet
+The placeholder shows until a value is chosen.
 ```jsx
 import { Select } from '@nurvus/ui';
 

@@ -1,7 +1,7 @@
 A day, in the calendar the browser already has: an `<input type="date">` in [TextField](#/Components/TextField)'s box. It opens the system's picker (Safari's, Chrome's), takes typing in the reader's own order, and screen readers know it; a hand-made month grid gets none of that right. A click anywhere on the field opens the calendar.
 
+### A day, not a moment
 The value is a day, `YYYY-MM-DD`, not a moment: no time, no time zone, so it is the same day wherever it is read.
-
 ```jsx
 import React from 'react';
 import { DateField } from '@nurvus/ui';
@@ -25,8 +25,8 @@ const Deadline = () => {
 <Deadline />
 ```
 
+### Sizes, and a deadline
 For a deadline, set `min` to today: a picker that offers a day in the past is a picker that lies. Sizes and the error are TextField's.
-
 ```jsx
 import { DateField, Layout } from '@nurvus/ui';
 
