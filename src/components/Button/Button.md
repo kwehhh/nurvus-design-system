@@ -8,6 +8,8 @@
 | `large` | 48px | The main action on phones (Material's touch target is 48px, Apple's 44pt) and a page's main call to action. |
 | `extra-large` | 56px | Hero and landing-page calls to action only. |
 
+**The sizes are data.** Height, the padding at the sides, the corners, the label and the icon at each size live in one file, `src/components/Button/metrics.json` (`@nurvus/ui/metrics/button.json`). This page's styles are generated from it, and an app that is not on the web (FieldRun's phone app) copies it by machine instead of by hand. Change a size there, never in `Button.scss`.
+
 **44 to the finger.** On a touch screen, `medium` and `small` reach 44px tall to the finger (Apple's 44pt, WCAG 2.5.5): the button draws at its own height and an invisible margin above and below takes the rest. Leave 8px between stacked buttons so the margins don't decide which one a finger gets. `mini` doesn't grow: it is for a mouse.
 
 **Four rules.**

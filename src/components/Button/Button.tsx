@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
 import type { IconName } from '../../icons';
+import metrics from './metrics.json';
 import './Button.scss';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
@@ -21,14 +22,10 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
   className?: string;
 }
 
-/** How big a leading icon is at each button size: 16, or 20 on the two big ones. */
-export const BUTTON_ICON_SIZE: Record<ButtonSize, string> = {
-  'extra-large': '1.25rem',
-  large: '1.25rem',
-  medium: '1rem',
-  small: '1rem',
-  mini: '0.875rem',
-};
+/** How big a leading icon is at each button size (metrics.json): 16, or 20 on the two big ones. */
+export const BUTTON_ICON_SIZE = Object.fromEntries(
+  Object.entries(metrics.sizes).map(([size, m]) => [size, `${m.icon / 16}rem`]),
+) as Record<ButtonSize, string>;
 
 /**
  * A button. Any other prop (onClick, disabled, aria-*) goes on the `<button>`,

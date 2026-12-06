@@ -1,6 +1,8 @@
-// Button.jsx SCSS
+@use "sass:map";
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+// Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
+@import "../../styles/metrics.scss";
 
 .#{$cls-prefix}.button {
   // A row: a leading icon, the label, a count (Badge), 8 apart, centered.
@@ -8,7 +10,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: $--space--8;
+  gap: $button-gap;
   border: none;
   cursor: pointer;
   // Colors fade (theme switches, hover); the focus ring appears at once.
@@ -30,7 +32,7 @@
       left: 0;
       right: 0;
       top: 50%;
-      height: 2.75rem;
+      height: $button-finger-target;
       transform: translateY(-50%);
     }
   }
@@ -84,49 +86,16 @@
     }
   }
 
-  // Sizes
-  &[data-size="extra-large"] {
-    height: 3.5rem;
-    border-radius: 0.75rem;
-    padding: 0 1rem 0 1rem;
-    font-size: $--14--medium;
-    font-weight: 500;
-    line-height: 1.225rem;
-  }
-
-  &[data-size="large"] {
-    height: 3rem;
-    border-radius: 0.75rem;
-    padding: 0 1rem 0 1rem;
-    font-size: $--14--medium;
-    font-weight: 500;
-    line-height: 1.225rem;
-  }
-
-  &[data-size="medium"] {
-    height: 2.5rem;
-    border-radius: 0.75rem;
-    padding: 0 0.875rem 0 0.875rem;
-    font-size: $--14--medium;
-    font-weight: 500;
-    line-height: 1.225rem;
-  }
-
-  &[data-size="small"] {
-    height: 2rem;
-    border-radius: 0.625rem;
-    padding: 0 0.75rem 0 0.75rem;
-    font-size: $--14--medium;
-    font-weight: 500;
-    line-height: 1.225rem;
-  }
-
-  &[data-size="mini"] {
-    height: 1.5rem;
-    border-radius: 0.5rem;
-    padding: 0 0.625rem 0 0.625rem;
-    font-size: $--12--medium;
-    font-weight: 500;
-    line-height: 1.05rem;
+  // Sizes: height, the padding at the sides, the corners and the label, per
+  // size, from metrics.json.
+  @each $size, $m in $button-sizes {
+    &[data-size="#{$size}"] {
+      height: map.get($m, "height");
+      border-radius: map.get($m, "radius");
+      padding: 0 map.get($m, "padding-x");
+      font-size: map.get($m, "font-size");
+      font-weight: map.get($m, "font-weight");
+      line-height: map.get($m, "line-height");
+    }
   }
 }
