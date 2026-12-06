@@ -29,8 +29,8 @@ export const BUTTON_ICON_SIZE = Object.fromEntries(
 
 /**
  * How thick a leading icon's line is at each button size (metrics.json
- * iconStroke): as thick as the label's own strokes, so the + is not thinner
- * than the words beside it. Icons elsewhere keep their own weight.
+ * iconStroke): twice the label's own stroke, 3px at 16 and 20, so the + reads
+ * as heavily as the words beside it. Icons elsewhere keep their own weight.
  */
 export const BUTTON_ICON_STROKE = Object.fromEntries(
   Object.entries(metrics.sizes).map(([size, m]) => [size, m.iconStroke]),
