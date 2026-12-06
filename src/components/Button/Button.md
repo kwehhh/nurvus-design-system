@@ -16,6 +16,7 @@
 
 - **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`. A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
 - **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: filled red with white words, built the way `primary` is (`danger-fill` with `on-danger`, checked at 4.5:1 in every theme). Pressing it opens a confirm that says what goes ("Remove your photo?"), with the same danger button to go ahead and a secondary to keep it.
+- **Among words, `ghost`.** A button in a toolbar or a line of text, a sheet's Cancel, or a link that stands alone (See Pricing, a footer's links) is `type="ghost"`: no fill, its words in `text`. Hovered, the words' own color washes over it at 8%; pressed, 14%: the steps `secondary` takes from its own 8% (Material calls this wash a state layer). Disabled, it fades to 30% like every button. Every theme checks the words at 4.5:1 on both washes, on the page and on a card, when the themes are built. One that takes you to another page is a link to a screen reader: give it `role="link"`. A link inside a sentence stays a [Link](#/Components/Link).
 - **Hovered and pressed, a filled button moves away from its words.** Its fill is mixed toward the opposite of its words (`--nv-accent-press`, `--nv-danger-press`: black under white words, white under dark ones), so the words only get clearer, never fainter: 4.5:1 or better in every theme, hovered or pressed, checked when the themes are built. Every theme gets the two values; nobody picks them.
 - **One size per row.** Buttons side by side share a size.
 - **Fields match the button beside them.** A field next to a `small` button is 32px tall; next to `medium`, 40px.
@@ -43,6 +44,18 @@ import { Button, Layout } from '@nurvus/ui';
   <Button type="secondary">Change Photo</Button>
   <Button type="danger">Remove</Button>
   <Button type="danger" disabled={ true }>Remove</Button>
+</Layout>
+```
+
+Ghost. No fill until the pointer is over it (its words' color at 8%) or it is pressed (14%); faded when it can't be pressed. Point at one, then hold it down.
+```jsx
+import { Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 4 }>
+  <Button type="ghost" role="link">See Pricing</Button>
+  <Button type="ghost" icon="add">New Template</Button>
+  <Button type="ghost">Cancel</Button>
+  <Button type="ghost" disabled={ true }>Clear Template</Button>
 </Layout>
 ```
 

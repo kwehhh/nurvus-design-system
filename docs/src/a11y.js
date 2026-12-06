@@ -49,7 +49,7 @@ export const COMPONENT_A11Y = {
   },
   Button: {
     meets: {
-      '1.4.3': TEXT_CONTRAST + ' Danger is on-danger on danger-fill, which every theme checks at 4.5:1 (and the fill at 3:1 on the page).',
+      '1.4.3': TEXT_CONTRAST + ' Danger is on-danger on danger-fill, which every theme checks at 4.5:1 (and the fill at 3:1 on the page). Ghost is text on the page or a card, and on its 8% and 14% washes, all checked at 4.5:1 in every theme.',
       '2.1.1': 'A native <button>: Tab reaches it, Enter and Space press it.',
       '2.4.7': 'The browser\'s focus ring shows on keyboard focus.',
       '2.5.8': 'Every size is at least 24 by 24 pixels (mini is 24 tall). On a touch screen medium and small reach 44 tall to the finger, past what is drawn.',

@@ -7,12 +7,12 @@ import metrics from './metrics.json';
 import './Button.scss';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
-export type ButtonType = 'primary' | 'secondary' | 'danger';
+export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
   /** Size of the button. */
   size?: ButtonSize;
-  /** Look: primary (filled with the accent), secondary (quiet) or danger (filled red, white words: removes or deletes something). Not the HTML type attribute. */
+  /** Look: primary (filled with the accent), secondary (quiet), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). Not the HTML type attribute. */
   type?: ButtonType;
   /** An icon before the label, from the NURVUS set. An action that adds something leads with `add` (+ Add Photo, + Create Run). */
   icon?: IconName;

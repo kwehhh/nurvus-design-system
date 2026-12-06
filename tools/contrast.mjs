@@ -76,7 +76,15 @@ export function pressTokens(colors) {
   return Object.fromEntries(PRESS.filter((p) => isHex(colors[p.on])).map((p) => [p.token, opposite(colors[p.on])]));
 }
 
-/** The words on a hovered and a pressed filled button, held to 4.5:1 like the words at rest. */
+/**
+ * A ghost button's hover and press (Button ghost): no fill at rest, then its
+ * words' own color (text) at 8% and 14% over whatever it sits on, the page or
+ * a card. The words stay text, so they are checked on both washes, on both.
+ */
+export const GHOST_MIX = { hover: 0.08, pressed: 0.14 };
+export const GHOST_GROUNDS = ['bg', 'surface'];
+
+/** The words on a hovered and a pressed filled or ghost button, held to 4.5:1 like the words at rest. */
 export function checkPress(theme) {
   const rows = [];
   PRESS.forEach((p) => {
@@ -86,6 +94,13 @@ export function checkPress(theme) {
     Object.entries(PRESS_MIX).forEach(([state, share]) => {
       const ratio = contrast(on, mixHex(fill, opposite(on), share));
       rows.push({ token: p.on, against: `${p.fill} ${state}`, ratio, min: 4.5, pass: ratio >= 4.5 });
+    });
+  });
+  const text = theme.colors.text;
+  GHOST_GROUNDS.filter((g) => isHex(text) && isHex(theme.colors[g])).forEach((g) => {
+    Object.entries(GHOST_MIX).forEach(([state, share]) => {
+      const ratio = contrast(text, mixHex(text, theme.colors[g], share));
+      rows.push({ token: 'text', against: `ghost ${state} on ${g}`, ratio, min: 4.5, pass: ratio >= 4.5 });
     });
   });
   return rows;

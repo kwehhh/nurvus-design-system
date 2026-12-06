@@ -91,6 +91,37 @@
     }
   }
 
+  // Ghost: no fill at rest. Hovered and pressed, its words' own color washes over
+  // whatever it sits on, 8% then 14% (Material calls it a state layer), the steps
+  // secondary takes from its own 8%. For a button among words: a link that stands
+  // alone (See Pricing), a toolbar, a sheet's Cancel. Its words are text, which
+  // every theme holds to 4.5:1 on both washes, on the page and on a card, at build
+  // (tools/contrast.mjs GHOST_MIX). John, 6 Dec 2026: "we want to have hover,
+  // pressed, disabled state as well".
+  &[data-type="ghost"] {
+    background-color: transparent;
+    color: var(--nv-text);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--nv-text) 8%, transparent);
+    }
+
+    &:active {
+      background-color: color-mix(in srgb, var(--nv-text) 14%, transparent);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+
+      // Disable event styles
+      &:hover,
+      &:active {
+        background: transparent;
+      }
+    }
+  }
+
   // Danger: an action that removes or deletes. Filled, the way primary is:
   // danger-fill (3:1 off the page) with on-danger words (4.5:1 on it), both
   // checked in every theme. A dark theme's danger is too light to carry white
