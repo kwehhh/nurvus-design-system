@@ -1,6 +1,6 @@
 import React from 'react';
 import { Panel, Table, Tag, Text, Button, themes, themeRoles } from '@nurvus/ui';
-import { checkTheme } from '../../../tools/contrast.mjs';
+import { checkTheme, pressTokens } from '../../../tools/contrast.mjs';
 import Example from '../examples/Example';
 import {
   generateColors, buildTheme, themeCss, fixContrast, rolesInChecks,
@@ -90,6 +90,8 @@ const codeColor = (kind) => (SYNTAX[kind] ? `var(--nv-syntax-${kind})` : kind ==
 function Preview({ theme }) {
   const vars = { colorScheme: theme.mode };
   Object.entries(theme.colors).forEach(([role, value]) => { vars[`--nv-${role}`] = value; });
+  // The derived press tokens too, or the preview's buttons would press toward the docs theme's.
+  Object.entries(pressTokens(theme.colors)).forEach(([token, value]) => { vars[`--nv-${token}`] = value; });
   const stop = (event) => event.preventDefault();
   return (
     <div className="ts-preview" style={ vars } data-mode={ theme.mode }>

@@ -43,3 +43,50 @@ export function checkTheme(theme, roles) {
   return rows;
 }
 
+
+/** The opposite of a #RRGGBB color, channel by channel (255 - c): white -> black, a dark ink -> a near white. */
+export function opposite(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  return `#${(0xffffff - n).toString(16).padStart(6, '0').toUpperCase()}`;
+}
+
+/** `a` mixed with `b`, `share` of a (0 to 1), as CSS color-mix(in srgb, a share, b) draws it. */
+export function mixHex(a, b, share) {
+  const channels = (hex) => [16, 8, 0].map((s) => (parseInt(hex.slice(1), 16) >> s) & 255);
+  const [x, y] = [channels(a), channels(b)];
+  return `#${x.map((v, i) => Math.round(v * share + y[i] * (1 - share)).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+}
+
+/**
+ * A filled button's hover and press (Button primary and danger): its fill mixed
+ * 86% and 74% toward the opposite of its own words, so the fill moves away
+ * from them and the words only get clearer. Derived tokens, not roles: no theme
+ * picks them, every theme gets them (--nv-accent-press, --nv-danger-press).
+ * 2026-12-06: the fill mixed toward the text color, which in a dark theme is
+ * light, so white words fell under 4.5:1 on hover and press in all five.
+ */
+export const PRESS = [
+  { token: 'accent-press', fill: 'accent-fill', on: 'on-accent' },
+  { token: 'danger-press', fill: 'danger-fill', on: 'on-danger' },
+];
+export const PRESS_MIX = { hover: 0.86, pressed: 0.74 };
+
+/** A theme's press tokens: { 'accent-press': '#000000', 'danger-press': '#000000' }. */
+export function pressTokens(colors) {
+  return Object.fromEntries(PRESS.filter((p) => isHex(colors[p.on])).map((p) => [p.token, opposite(colors[p.on])]));
+}
+
+/** The words on a hovered and a pressed filled button, held to 4.5:1 like the words at rest. */
+export function checkPress(theme) {
+  const rows = [];
+  PRESS.forEach((p) => {
+    const fill = theme.colors[p.fill];
+    const on = theme.colors[p.on];
+    if (!isHex(fill) || !isHex(on)) return;
+    Object.entries(PRESS_MIX).forEach(([state, share]) => {
+      const ratio = contrast(on, mixHex(fill, opposite(on), share));
+      rows.push({ token: p.on, against: `${p.fill} ${state}`, ratio, min: 4.5, pass: ratio >= 4.5 });
+    });
+  });
+  return rows;
+}

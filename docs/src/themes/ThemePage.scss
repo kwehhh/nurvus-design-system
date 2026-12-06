@@ -79,7 +79,7 @@ $tp-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monos
   font: 500 14px var(--nv-font-sans);
   cursor: pointer;
 
-  &:hover { background: color-mix(in srgb, var(--nv-accent-fill) 86%, var(--nv-text)); }
+  &:hover { background: color-mix(in srgb, var(--nv-accent-fill) 86%, var(--nv-accent-press, var(--nv-text))); }
   &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
 }
 
