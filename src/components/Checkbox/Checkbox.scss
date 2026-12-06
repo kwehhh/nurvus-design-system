@@ -60,7 +60,7 @@
   .checkbox-text { display: flex; flex-direction: column; gap: $--space--4; }
   .checkbox-hint { color: var(--nv-text-muted); font-size: 0.8125rem; line-height: 1.125rem; }
 
-  &[data-disabled] { cursor: not-allowed; opacity: 0.5; }
+  &[data-disabled] { cursor: not-allowed; opacity: $disabled-opacity; }
 
   // On a touch screen the row is 44 tall: 12 above and below the 20 box.
   @media (pointer: coarse) {

@@ -29,7 +29,7 @@ $select-speed: 0.12s;
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
   }
 
-  &[data-disabled] .select-trigger { opacity: 0.5; cursor: not-allowed; }
+  &[data-disabled] .select-trigger { opacity: $disabled-opacity; cursor: not-allowed; }
 
   .select-value {
     display: inline-flex;
@@ -147,7 +147,7 @@ $select-speed: 0.12s;
     }
 
     &[aria-selected="true"][data-active="true"] { background: color-mix(in srgb, var(--nv-accent) 22%, transparent); }
-    &[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+    &[aria-disabled="true"] { opacity: $disabled-opacity; cursor: not-allowed; }
   }
 
   .select-option-text {

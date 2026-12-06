@@ -56,7 +56,7 @@
     }
 
     &:disabled {
-      opacity: 0.3;
+      opacity: $disabled-opacity;
       cursor: not-allowed;
 
       // Disable event styles
@@ -80,7 +80,7 @@
     }
 
     &:disabled {
-      opacity: 0.3;
+      opacity: $disabled-opacity;
       cursor: not-allowed;
 
       // Disable event styles
@@ -111,7 +111,7 @@
     }
 
     &:disabled {
-      opacity: 0.3;
+      opacity: $disabled-opacity;
       cursor: not-allowed;
 
       // Disable event styles
@@ -140,7 +140,7 @@
     }
 
     &:disabled {
-      opacity: 0.3;
+      opacity: $disabled-opacity;
       cursor: not-allowed;
 
       &:hover,

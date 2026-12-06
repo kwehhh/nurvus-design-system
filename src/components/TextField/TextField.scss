@@ -116,7 +116,7 @@
   &[data-invalid] .text-field-box:focus-within { border-color: var(--nv-danger); }
   &[data-invalid] .text-field-box:focus-within { box-shadow: inset 0 0 0 1px var(--nv-danger); }
 
-  &[data-disabled] .text-field-box { opacity: 0.5; cursor: not-allowed; }
+  &[data-disabled] .text-field-box { opacity: $disabled-opacity; cursor: not-allowed; }
 
   // Sizes: the heights a Button has, so a field and its button line up.
   &[data-size="small"] .text-field-box { height: 2rem; padding: 0 $--space--8; }

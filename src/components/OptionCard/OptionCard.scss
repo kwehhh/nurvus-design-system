@@ -82,7 +82,7 @@
   &:has(.option-card-input:focus-visible) { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
 
   &:has(.option-card-input:disabled) {
-    opacity: 0.5;
+    opacity: $disabled-opacity;
     cursor: not-allowed;
     &:hover { background: var(--nv-bg); }
   }
