@@ -145,7 +145,7 @@ export const COMPONENT_A11Y = {
   OptionCard: {
     meets: {
       '1.3.1': 'A real <input type="radio"> inside its <label>: the card\'s words are its name.',
-      '1.4.1': 'Chosen shows three ways: the fill or the edge, the ticked disc, and the radio\'s own state.',
+      '1.4.1': 'Chosen is never color alone: the radio\'s own state, and the ticked disc. A compact card has no disc: chosen, it turns solid accent-fill, 3:1 or more against an unchosen card in every theme, with a ring inside its edge.',
       '1.4.3': 'Chosen, it is on-accent on accent-fill; otherwise the text roles on the page color: pairs every theme checks at 4.5:1.',
       '1.4.11': 'The card\'s edge is border-strong, checked at 3:1 against the page.',
       '2.1.1': 'The browser\'s own radio group: Tab enters it once, the arrow keys move the choice.',

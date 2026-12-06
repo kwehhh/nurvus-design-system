@@ -36,8 +36,10 @@ export interface OptionCardProps extends Omit<React.InputHTMLAttributes<HTMLInpu
  * One choice of a few, when each reads as a sentence: a real radio button,
  * drawn as a card. The whole card is its <label>, so a click anywhere chooses
  * it; cards with the same name are one group, so Tab enters the group once and
- * the arrow keys move the choice. Chosen shows three ways, never color alone:
- * the fill (or the edge), the ticked disc, and the radio's own state.
+ * the arrow keys move the choice. Chosen is never color alone: the radio's own
+ * state, the ticked disc, and the fill (or the edge). A compact card has no
+ * disc: chosen, it turns solid accent-fill (3:1 or more against an unchosen
+ * card, as roles.json checks accent-fill on bg), with a ring inside its edge.
  * Any other prop goes on the <input>.
  */
 export default function OptionCard({
