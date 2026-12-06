@@ -83,7 +83,8 @@ function FileTree() {
   return (
     <pre className="ac-tree" aria-label="Files for a new component">
       { TREE.map(([branch, name, kind, note], i) => (
-        <React.Fragment key={ name }>
+        // Keyed by row: two files are both index.ts (React warned of a duplicate key).
+        <React.Fragment key={ `${i}-${name}` }>
           { branch }<span className={ kind }>{ name }</span>
           { note && <>{ ' '.repeat(Math.max(2, NOTE_COLUMN - branch.length - name.length)) }<span className="ac-note">{ note }</span></> }
           { i < TREE.length - 1 && '\n' }
