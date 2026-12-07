@@ -7,7 +7,7 @@ import './SummaryRow.scss';
 export interface SummaryRowProps extends React.HTMLAttributes<HTMLElement> {
   /** What it is: "Waiting on you". One line; a long one ends in "…". */
   label: string;
-  /** How many or how much: a count, an amount, a status. Figures line up (tabular). */
+  /** How many or how much: a count, an amount, a status. Figures line up (tabular). A long one wraps; the label keeps its words. */
   value: React.ReactNode;
   /** It needs someone to act: the value turns accent and bold. Only then, or it means nothing. */
   urgent?: boolean;

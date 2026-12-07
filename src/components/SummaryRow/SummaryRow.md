@@ -14,3 +14,14 @@ import { Panel, SummaryRow } from '@nurvus/ui';
 ```
 
 A screen reader says the label and the value as the row's name: "Waiting on you 3, link".
+
+### A long value
+The label keeps its words and a long value wraps at the right, so on a phone an email or an address never pushes the label out of the row. A label longer than the row less 6rem ends in "…".
+```jsx
+import { Panel, SummaryRow } from '@nurvus/ui';
+
+<Panel title="Account" padding="small" style={ { maxWidth: 320 } }>
+  <SummaryRow label="Name" value="Ada Lovelace" />
+  <SummaryRow label="Email" value="ada.lovelace@analytical-engine.example.com" />
+</Panel>
+```
