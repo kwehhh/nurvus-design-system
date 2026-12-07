@@ -49,6 +49,19 @@ const DEFS = {
   download: [path('M12 4v11M7 10l5 5 5-5M4 20h16')],
   upload: [path('M12 15V4M7 9l5-5 5 5M4 20h16')],
   search: [circle(11, 11, 6.5), path('M16 16l4 4')],
+  // The search lens with a plus or a minus (drawn for Image Slicer's zoom, 6 Dec 2026).
+  'zoom-in': [circle(11, 11, 6.5), path('M16 16l4 4M8 11h6M11 8v6')],
+  'zoom-out': [circle(11, 11, 6.5), path('M16 16l4 4M8 11h6')],
+  save: [path('M6 4h10l4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'), path('M8 4v4h7M8 20v-6h8v6')],
+  // Cutting and arranging (drawn for Image Slicer, 6 Dec 2026): scissors cut, crop marks out a
+  // region, move drags something about, flip and rotate turn a picture.
+  scissors: [circle(6, 6, 3), circle(6, 18, 3), path('M8.44 7.74L20 16M8.44 16.26L20 8')],
+  crop: [path('M7 3v12a2 2 0 0 0 2 2h12M3 7h12a2 2 0 0 1 2 2v12')],
+  move: [path('M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3')],
+  'flip-horizontal': [path('M12 3v18'), path('M9 7l-5 10h5zM15 7l5 10h-5z')],
+  'flip-vertical': [path('M3 12h18'), path('M7 9l10-5v5zM7 15l10 5v-5z')],
+  'rotate-cw': [path('M19 12a7 7 0 1 1-7-7'), path('M9.5 2.5L12 5l-2.5 2.5')],
+  'rotate-ccw': [path('M5 12a7 7 0 1 0 7-7'), path('M14.5 2.5L12 5l2.5 2.5')],
   filter: [path('M4 5h16l-6 7.5V19l-4 2v-8.5z')],
   sliders: [path('M4 7h10M18 7h2M4 17h4M12 17h8'), circle(16, 7, 2), circle(10, 17, 2)],
   refresh: [path('M19 12a7 7 0 1 1-7-7'), path('M9.5 2.5L12 5l-2.5 2.5')],

@@ -13,6 +13,8 @@
   gap: $button-gap;
   border: none;
   cursor: pointer;
+  // With href it is an <a>: no underline, and the button's own colors, not the page's link colors.
+  text-decoration: none;
   // Colors fade (theme switches, hover); the focus ring appears at once.
   transition: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
 

@@ -53,7 +53,7 @@ export const COMPONENT_A11Y = {
       '2.1.1': 'A native <button>: Tab reaches it, Enter and Space press it.',
       '2.4.7': 'The browser\'s focus ring shows on keyboard focus.',
       '2.5.8': 'Every size is at least 24 by 24 pixels (mini is 24 tall). On a touch screen medium and small reach 44 tall to the finger, past what is drawn.',
-      '4.1.2': 'A real button: screen readers say its text and "button", and "dimmed" when disabled.',
+      '4.1.2': 'A real button: screen readers say its text and "button", and "dimmed" when disabled. With href it is a real link instead, and they say "link".',
     },
   },
   Avatar: {
@@ -91,6 +91,15 @@ export const COMPONENT_A11Y = {
       '2.4.7': 'A 2px accent ring on the button and on the action the keys are on.',
       '2.5.8': 'The button and every action are at least 24 pixels tall.',
       '4.1.2': 'A button that says it has a menu (aria-haspopup) and whether it is open (aria-expanded); the menu is named by the button; a disabled action says so.',
+    },
+  },
+  Callout: {
+    meets: {
+      '1.3.1': 'Its title is a paragraph in bold, not a heading, so it never breaks the page\'s outline; its words are plain text inside it.',
+      '1.4.1': 'The words say what happened; the tone\'s color and icon only draw the eye.',
+      '1.4.3': 'The words are the theme\'s text color on each tone\'s 10% wash, checked at 4.5:1 in every theme when the themes are built.',
+      '2.5.8': 'The close button is 28 by 28 pixels.',
+      '4.1.2': 'Danger is announced at once (role="alert"), the other tones politely (role="status"); the close button is named "Dismiss" (or dismissLabel).',
     },
   },
   EmptyState: {

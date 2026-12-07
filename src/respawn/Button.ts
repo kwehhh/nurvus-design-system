@@ -19,6 +19,10 @@ export interface ButtonProps extends ElementProps {
   onClick?: Listener<MouseEvent>;
   /** An icon before the label, from the NURVUS set. An action that adds something leads with `add`. */
   icon?: IconName;
+  /** The HTML type attribute (`type` is the look): `button` inside a form for one that must not send it, `submit` for the one that does. */
+  htmlType?: 'button' | 'submit' | 'reset';
+  /** Where it goes: it becomes a link (`<a>`) that looks like this button. */
+  href?: string;
   /** Content to render inside the button. */
   children?: Child;
 }
@@ -27,14 +31,19 @@ export interface ButtonProps extends ElementProps {
 const sizes = metrics.sizes as Record<ButtonSize, { icon: number; iconStroke: number }>;
 const ICON_SIZE = (size: ButtonSize) => `${sizes[size].icon / 16}rem`;
 
-/** A `<button>`. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
+/** A `<button>`, or an `<a>` with href. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
-  return updatable(({ className, children, size = 'medium', type = 'primary', icon, ...rest }: ButtonProps) => spawn<HTMLButtonElement>({
-    className: classNames(className, 'button', CONSTANT.CLASS_PREFIX),
-    'data-size': size,
-    'data-type': type,
-    ...rest,
-    tag: 'button',
-    children: icon ? [Icon({ name: icon, size: ICON_SIZE(size), strokeWidth: sizes[size].iconStroke }), children] : children,
-  }), props);
+  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, ...rest }: ButtonProps) => {
+    const link = href !== undefined;
+    if (link) delete (rest as { disabled?: unknown }).disabled;
+    return spawn<HTMLButtonElement>({
+      className: classNames(className, 'button', CONSTANT.CLASS_PREFIX),
+      'data-size': size,
+      'data-type': type,
+      ...(link ? { href } : { type: htmlType }),
+      ...rest,
+      tag: link ? 'a' : 'button',
+      children: icon ? [Icon({ name: icon, size: ICON_SIZE(size), strokeWidth: sizes[size].iconStroke }), children] : children,
+    });
+  }, props);
 }

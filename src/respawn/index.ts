@@ -86,6 +86,8 @@ export { default as TextField } from './TextField';
 export type { TextFieldProps, TextFieldSize, TextFieldAction } from './TextField';
 export { default as Checkbox } from './Checkbox';
 export type { CheckboxProps } from './Checkbox';
+export { default as Callout } from './Callout';
+export type { CalloutProps } from './Callout';
 export { default as Avatar } from './Avatar';
 export type { AvatarProps, AvatarSize } from './Avatar';
 export { default as EmptyState } from './EmptyState';

@@ -16,7 +16,7 @@
 
 - **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`. A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
 - **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: filled red with white words, built the way `primary` is (`danger-fill` with `on-danger`, checked at 4.5:1 in every theme). Pressing it opens a confirm that says what goes ("Remove your photo?"), with the same danger button to go ahead and a secondary to keep it.
-- **Among words, `ghost`.** A button in a toolbar or a line of text, a sheet's Cancel, or a link that stands alone (See Pricing, a footer's links) is `type="ghost"`: no fill, its words in `text`. Hovered, the words' own color washes over it at 8%; pressed, 14%: the steps `secondary` takes from its own 8% (Material calls this wash a state layer). Disabled, it fades to half, like every control. Every theme checks the words at 4.5:1 on both washes, on the page and on a card, when the themes are built. One that takes you to another page is a link to a screen reader: give it `role="link"`. A link inside a sentence stays a [Link](#/Components/Link).
+- **Among words, `ghost`.** A button in a toolbar or a line of text, a sheet's Cancel, or a link that stands alone (See Pricing, a footer's links) is `type="ghost"`: no fill, its words in `text`. Hovered, the words' own color washes over it at 8%; pressed, 14%: the steps `secondary` takes from its own 8% (Material calls this wash a state layer). Disabled, it fades to half, like every control. Every theme checks the words at 4.5:1 on both washes, on the page and on a card, when the themes are built. One that takes you to another page is a link: give it `href` (it is made as an `<a>`, see below). A link inside a sentence stays a [Link](#/Components/Link).
 - **Hovered and pressed, a filled button moves away from its words.** Its fill is mixed toward the opposite of its words (`--nv-accent-press`, `--nv-danger-press`: black under white words, white under dark ones), so the words only get clearer, never fainter: 4.5:1 or better in every theme, hovered or pressed, checked when the themes are built. Every theme gets the two values; nobody picks them.
 - **Disabled is half strength, everywhere.** A button that can't be pressed yet is the whole of itself at 50%, like every disabled control in NURVUS (fields, checkboxes, option cards: `$disabled-opacity`), so it keeps its colour and its words still read: 2.25:1 or more against it in every theme. It was 30% for buttons, where the blue one's words were 1.59:1, too faint to read (John, 6 Dec 2026: "if it is hard to read then update the NURVUS version"). WCAG sets no floor for a disabled control; this one is ours.
 - **One size per row.** Buttons side by side share a size.
@@ -128,4 +128,40 @@ import { Button, Layout } from '@nurvus/ui';
   <Button onClick={ () => console.log('You Clicked Me!') }>Hello</Button>
   <Button onClick={ () => console.log(`You Can't Click Me!`) } disabled={ true }>Hello</Button>
 </Layout>
+```
+
+### A link that looks like a button
+A call to action that opens another page is a link: give it `href` and it is drawn as this button but made as an `<a>`, so it opens in a new tab, copies as a link, and screen readers say "link". A link can't be disabled, so `disabled` is left off it.
+```jsx
+import { Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 }>
+  <Button href="#/Components/Button">Upgrade to Pro</Button>
+  <Button type="ghost" href="#/Components/Link">See Pricing</Button>
+</Layout>
+```
+
+### In a form
+`type` is the look, so the HTML type is `htmlType`. A `<button>` in a form sends it when pressed; give every other button in the form `htmlType="button"` (Cancel, Show password), and the one that sends it `htmlType="submit"`.
+```jsx
+import React from 'react';
+import { Button, Layout, TextField } from '@nurvus/ui';
+
+function Rename() {
+  const [saved, setSaved] = React.useState('');
+  return (
+    <form onSubmit={ (event) => { event.preventDefault(); setSaved(new FormData(event.currentTarget).get('name')); } }>
+      <Layout display="flex" flexDirection="column" itemSpacing={ 12 } style={ { maxWidth: 320 } }>
+        <TextField label="Name" name="name" defaultValue="Front door" />
+        <Layout display="flex" itemSpacing={ 8 }>
+          <Button htmlType="submit">Save</Button>
+          <Button htmlType="button" type="ghost" onClick={ () => setSaved('') }>Cancel</Button>
+        </Layout>
+        { saved ? <span role="status">Saved: { saved }</span> : null }
+      </Layout>
+    </form>
+  );
+}
+
+<Rename />
 ```

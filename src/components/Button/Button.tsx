@@ -18,6 +18,19 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
   icon?: IconName;
   /** Content to render inside the button. */
   children?: React.ReactNode;
+  /**
+   * The HTML type attribute (`type` is the look): `button` for a button inside a form that must
+   * not send it (Cancel, Show password), `submit` for the one that does. Left out, a button in a
+   * form submits it, as any `<button>` does.
+   */
+  htmlType?: 'button' | 'submit' | 'reset';
+  /** Where it goes: it becomes a link (`<a>`) that looks like this button. For a call to action
+   * that opens another page (Upgrade to Pro); screen readers say "link". */
+  href?: string;
+  /** With href: where the link opens (`_blank` for a new tab). */
+  target?: string;
+  /** With href: the link's rel (`noopener noreferrer` with `_blank`). */
+  rel?: string;
   /** Custom class name. */
   className?: string;
 }
@@ -47,18 +60,43 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   size = 'medium',
   type = 'primary',
   icon,
+  htmlType,
+  href,
   ...restProps
 }, ref) {
+  const content = (
+    <>
+      { icon ? <Icon name={ icon } size={ BUTTON_ICON_SIZE[size] } strokeWidth={ BUTTON_ICON_STROKE[size] } /> : null }
+      { children }
+    </>
+  );
+  const shared = {
+    className: classNames(className, 'button', CONSTANT.CLASS_PREFIX),
+    'data-size': size,
+    'data-type': type,
+  };
+  if (href !== undefined) {
+    // A link drawn as a button. A link can't be disabled, so `disabled` is left off it.
+    const { disabled, ...linkProps } = restProps;
+    return (
+      <a
+        { ...shared }
+        href={ href }
+        ref={ ref as unknown as React.Ref<HTMLAnchorElement> }
+        { ...(linkProps as React.AnchorHTMLAttributes<HTMLAnchorElement>) }
+      >
+        { content }
+      </a>
+    );
+  }
   return (
     <button
-      className={ classNames(className, 'button', CONSTANT.CLASS_PREFIX) }
-      data-size={ size }
-      data-type={ type }
+      { ...shared }
+      type={ htmlType }
       ref={ ref }
       { ...restProps }
     >
-      { icon ? <Icon name={ icon } size={ BUTTON_ICON_SIZE[size] } strokeWidth={ BUTTON_ICON_STROKE[size] } /> : null }
-      { children }
+      { content }
     </button>
   );
 });

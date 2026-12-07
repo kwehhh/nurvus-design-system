@@ -1,0 +1,54 @@
+A message in the flow of the page, about the page: a failure to fix, a warning, a result, a hint. It stays until what it says changes (or it is dismissed); for news that comes and goes on its own, use a toast.
+
+**The rules.**
+
+- **Say what happened, then what to do.** "Couldn't open billing. Your card details are safe; try again in a minute." The title is optional: use one when the box holds more than one sentence.
+- **The words carry the meaning.** The tone's color and icon only draw the eye (WCAG 1.4.1); the words are the theme's text color, checked at 4.5:1 on every tone's wash in every theme when the themes are built.
+- **Danger is announced at once** (`role="alert"`), the other tones politely (`role="status"`). Put a danger callout where the failure is: at the top of the form or the page it stops, not under one button.
+- **One action at most**, and only when it is the way out (Try Again, Update Card).
+
+### Tones
+info for a notice or a hint, success when it worked, warning when it may not, danger when it failed.
+```jsx
+import { Callout, Stack } from '@nurvus/ui';
+
+<Stack gap={ 12 } style={ { maxWidth: 520 } }>
+  <Callout tone="info">Drafts are kept for 14 days on the Free plan.</Callout>
+  <Callout tone="success">Your slices are ready to download.</Callout>
+  <Callout tone="warning">This picture is larger than 40 megapixels, so it may be slow to slice.</Callout>
+  <Callout tone="danger">Couldn't reach the server. Check your connection and try again.</Callout>
+</Stack>
+```
+
+### With a title and an action
+```jsx
+import { Button, Callout } from '@nurvus/ui';
+
+<Callout
+  tone="danger"
+  title="Payment failed"
+  action={ <Button type="secondary" size="small">Update Card</Button> }
+  style={ { maxWidth: 520 } }
+>
+  Your card was declined. Pro stays on for 7 more days while you update it.
+</Callout>
+```
+
+### Dismissible
+`onDismiss` adds a close button (28px, named "Dismiss" for screen readers, or `dismissLabel`). Hide the callout in it.
+```jsx
+import React from 'react';
+import { Button, Callout } from '@nurvus/ui';
+
+function Notice() {
+  const [shown, setShown] = React.useState(true);
+  if (!shown) return <Button type="ghost" size="small" onClick={ () => setShown(true) }>Show It Again</Button>;
+  return (
+    <Callout tone="info" onDismiss={ () => setShown(false) } style={ { maxWidth: 520 } }>
+      Signed-out work is deleted after 48 hours. <a className="nurvus link" href="#/Components/Link">Sign up</a> to keep it.
+    </Callout>
+  );
+}
+
+<Notice />
+```

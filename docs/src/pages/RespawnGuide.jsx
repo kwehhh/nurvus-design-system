@@ -113,6 +113,20 @@ app.append(
 );`,
   },
   {
+    name: 'Callout',
+    about: 'A message in the flow of the page: the tone washes it, its icon leads, the words stay the text color. onDismiss adds a close button.',
+    code: `import { Button, Callout } from '@nurvus/ui/respawn';
+
+const note = Callout({
+  tone: 'danger',
+  title: 'Payment failed',
+  children: 'Your card was declined. Pro stays on for 7 more days while you update it.',
+  action: Button({ type: 'secondary', size: 'small', children: 'Update Card' }),
+  onDismiss: () => note.remove(),
+});
+app.append(note);`,
+  },
+  {
     name: 'Avatar',
     about: 'A photo in a circle, or the initials.',
     code: `import { Avatar, spawn } from '@nurvus/ui/respawn';
@@ -653,7 +667,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', Badge: '<span> (pinned: <span class="badge-anchor">)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', UploadCard: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
+  Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', UploadCard: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {

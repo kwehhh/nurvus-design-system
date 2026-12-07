@@ -14,7 +14,7 @@ const SIZES = [
 
 const GROUPS = [
   ['Navigation', ['menu', 'close', 'home', 'panel-left', 'chevron-down', 'chevron-up', 'chevron-left', 'chevron-right', 'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down', 'chevron-up-down', 'external-link', 'more-horizontal', 'more-vertical', 'maximize', 'minimize']],
-  ['Actions', ['add', 'remove', 'edit', 'copy', 'delete', 'download', 'upload', 'search', 'filter', 'sliders', 'settings', 'refresh', 'undo', 'redo', 'share', 'play', 'pause', 'sign-out']],
+  ['Actions', ['add', 'remove', 'edit', 'copy', 'delete', 'download', 'upload', 'search', 'filter', 'sliders', 'settings', 'refresh', 'undo', 'redo', 'share', 'play', 'pause', 'sign-out', 'save', 'zoom-in', 'zoom-out', 'scissors', 'crop', 'move', 'flip-horizontal', 'flip-vertical', 'rotate-cw', 'rotate-ccw']],
   ['Status', ['check', 'info', 'warning', 'error', 'help', 'circle', 'check-circle', 'add-circle', 'alert-circle', 'shield-check']],
   ['People and time', ['user', 'users', 'mail', 'bell', 'calendar', 'clock', 'globe', 'map-pin', 'navigate', 'compass']],
   ['Talk and capture', ['chat', 'chat-filled', 'chats', 'phone', 'smartphone', 'radio', 'camera', 'video']],

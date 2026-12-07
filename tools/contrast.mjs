@@ -82,6 +82,13 @@ export function pressTokens(colors) {
  * a card. The words stay text, so they are checked on both washes, on both.
  */
 export const GHOST_MIX = { hover: 0.08, pressed: 0.14 };
+
+/**
+ * A Callout: its tone (info, success, warning, danger) washes the box at 10% over the page, and
+ * the words stay text, held to 4.5:1 on each wash; the tone's icon to 3:1 on it (6 Dec 2026).
+ */
+export const CALLOUT_WASH = 0.1;
+export const CALLOUT_TONES = ['info', 'success', 'warning', 'danger'];
 export const GHOST_GROUNDS = ['bg', 'surface'];
 
 /** The words on a hovered and a pressed filled or ghost button, held to 4.5:1 like the words at rest. */
@@ -95,6 +102,14 @@ export function checkPress(theme) {
       const ratio = contrast(on, mixHex(fill, opposite(on), share));
       rows.push({ token: p.on, against: `${p.fill} ${state}`, ratio, min: 4.5, pass: ratio >= 4.5 });
     });
+  });
+  // Callout: the words (text) on each tone's 10% wash over the page; the icon (the tone itself) on it at 3:1.
+  CALLOUT_TONES.filter((tone) => isHex(theme.colors[tone]) && isHex(theme.colors.bg) && isHex(theme.colors.text)).forEach((tone) => {
+    const wash = mixHex(theme.colors[tone], theme.colors.bg, CALLOUT_WASH);
+    const words = contrast(theme.colors.text, wash);
+    rows.push({ token: 'text', against: `callout ${tone} wash`, ratio: words, min: 4.5, pass: words >= 4.5 });
+    const icon = contrast(theme.colors[tone], wash);
+    rows.push({ token: tone, against: `callout ${tone} wash (icon)`, ratio: icon, min: 3, pass: icon >= 3 });
   });
   const text = theme.colors.text;
   GHOST_GROUNDS.filter((g) => isHex(text) && isHex(theme.colors[g])).forEach((g) => {

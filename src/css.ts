@@ -28,6 +28,7 @@ import './components/Text/Text.scss';
 import './components/Title/Title.scss';
 import './components/TextField/TextField.scss';
 import './components/Checkbox/Checkbox.scss';
+import './components/Callout/Callout.scss';
 import './components/Avatar/Avatar.scss';
 import './components/EmptyState/EmptyState.scss';
 import './components/Sidebar/Sidebar.scss';
