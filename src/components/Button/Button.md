@@ -28,6 +28,31 @@
 - **An action that adds leads with a +.** `icon="add"`: + Add Photo, + Create Run, + Add a Note. The plus says "this makes something new" before the words do, and every add looks the same everywhere. Write the plus as the icon, never as a typed "+" in the label. Other buttons get an icon only when it adds meaning (download, share), never as decoration.
 - **The icon is drawn 2px, heavier than the words' strokes.** Inter 500 at 14px measures 1.50px. A 16px icon at the set's usual 2 on its 24 grid came out 1.33px, so the + looked thinner than "Create Run" beside it; matched to the label (1.5px) it still read thin; twice the label (3px) came next, and John chose 2px. A leading icon is drawn at 2px: `iconStroke` from `metrics.json`, 3 at 16px and 2.4 at 20px, and 3 at 14px for mini (1.75px beside its 12px label). Icons outside a button keep their own weight.
 
+### Every size, and when to use it
+The five sizes side by side, each with its height and where it goes. The words set the width, with 16px at each side for extra-large and large, then 14, 12 and 10, so a button narrows as it shortens; the corners are 12px down to medium, then 10 and 8; mini's words are 12px, the others' 14px (`metrics.json`; John, 8 Dec 2026, of a group measured at each size: "was there a NURVUS page showing variations and when to use each?").
+```jsx
+import React from 'react';
+import { Button, Text } from '@nurvus/ui';
+
+const sizes = [
+  ['extra-large', '56px', 'Hero and landing-page calls to action only.'],
+  ['large', '48px', 'The main action on a phone, and a page\'s main call to action.'],
+  ['medium', '40px', 'Forms, dialogs and everyday actions. The default.'],
+  ['small', '32px', 'Toolbars, headers, card actions, icon buttons on a desktop.'],
+  ['mini', '24px', 'Dense table rows and inline row actions, with a mouse only.'],
+];
+
+<div style={ { display: 'grid', gridTemplateColumns: 'max-content max-content 1fr', alignItems: 'center', justifyItems: 'start', columnGap: 24, rowGap: 16 } }>
+  { sizes.map(([size, height, use]) => (
+    <React.Fragment key={ size }>
+      <Button type="primary" icon="add" size={ size }>Add Photo</Button>
+      <Text variant="mono">{ size } · { height }</Text>
+      <Text as="p" variant="caption" tone="muted">{ use }</Text>
+    </React.Fragment>
+  )) }
+</div>
+```
+
 ### Primary
 The one thing to do next, filled with the accent: one per view or section. Each size, then disabled.
 ```jsx
