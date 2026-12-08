@@ -4,18 +4,30 @@ import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
 import type { IconName } from '../../icons';
 import metrics from './metrics.json';
+import { iconAlone } from './iconAlone';
 import './Button.scss';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
 export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonTone = 'default' | 'accent' | 'muted';
+export type ButtonShape = 'default' | 'round';
 
 export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
   /** Size of the button. */
   size?: ButtonSize;
   /** Look: primary (filled with the accent), secondary (quiet), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). Not the HTML type attribute. */
   type?: ButtonType;
-  /** An icon before the label, from the NURVUS set. An action that adds something leads with `add` (+ Add Photo, + Create Run). */
+  /** An icon before the label, from the NURVUS set. An action that adds something leads with `add` (+ Add Photo, + Create Run). An icon with no label is a square button, named by its aria-label. */
   icon?: IconName;
+  /**
+   * With ghost: the words' color. `accent`, blue words for an action that should be found (+ Add a Licence on an empty
+   * list); hovered and pressed they darken toward the text over the accent at 8% / 14%. `muted`, grey words for a quiet
+   * control beside content (+ Describe It under a shot), and an icon alone in `text-subtle` (a row's remove ×: an icon
+   * is not text, held to 3:1). Every theme checks them when it is built. Left out, the words are `text`.
+   */
+  tone?: ButtonTone;
+  /** `round`: corners of half its height: a circle for an icon alone, a pill with words. For buttons that float over a photo or a map (a viewer's Close, Previous, Next). */
+  shape?: ButtonShape;
   /** Content to render inside the button. */
   children?: React.ReactNode;
   /**
@@ -70,6 +82,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   htmlType,
   href,
   loading = false,
+  tone = 'default',
+  shape = 'default',
   ...restProps
 }, ref) {
   // A link does not wait (see `loading`).
@@ -85,6 +99,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     className: classNames(className, 'button', CONSTANT.CLASS_PREFIX),
     'data-size': size,
     'data-type': type,
+    // Only what differs from the plain button is written, so an untouched button's markup is as it was.
+    ...(tone !== 'default' ? { 'data-tone': tone } : null),
+    ...(shape !== 'default' ? { 'data-shape': shape } : null),
+    ...(icon && iconAlone(children) ? { 'data-icon-only': '' } : null),
   };
   if (href !== undefined) {
     // A link drawn as a button. A link can't be disabled, so `disabled` is left off it.

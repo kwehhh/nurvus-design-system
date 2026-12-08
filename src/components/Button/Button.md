@@ -17,6 +17,8 @@
 - **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`. A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
 - **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: filled red with white words, built the way `primary` is (`danger-fill` with `on-danger`, checked at 4.5:1 in every theme). Pressing it opens a confirm that says what goes ("Remove your photo?"), with the same danger button to go ahead and a secondary to keep it.
 - **Among words, `ghost`.** A button in a toolbar or a line of text, a sheet's Cancel, or a link that stands alone (See Pricing, a footer's links) is `type="ghost"`: no fill, its words in `text`. Hovered, the words' own color washes over it at 8%; pressed, 14%: the steps `secondary` takes from its own 8% (Material calls this wash a state layer). Disabled, it fades to half, like every control. Every theme checks the words at 4.5:1 on both washes, on the page and on a card, when the themes are built. One that takes you to another page is a link: give it `href` (it is made as an `<a>`, see below). A link inside a sentence stays a [Link](#/Components/Link).
+- **A ghost's tone, when its words matter.** `tone="accent"` gives a ghost blue words, for an action that should be found: + Add a Licence on a list with nothing in it. Hovered and pressed they darken toward the text (86%, then 74%) over the accent at 8% and 14%, so they only get clearer: 4.91:1 or better in every theme, on the page and on a card. `tone="muted"` gives it grey words (`text-muted`, 5.73:1 or better), for a quiet control beside content: + Describe It under a shot; an icon alone takes `text-subtle` (3.10:1 or better: an icon is not text, WCAG 1.4.11 asks 3:1), a row's remove ×. Both are checked in every theme when the themes are built (John, 8 Dec 2026: "the blue action looks better and more noticeable", and of the grey ×: "I prefer the before X color").
+- **An icon alone is square; `round` is for buttons that float.** A button with an icon and no label is as wide as it is tall and is named by its `aria-label` ("Close photo"). `shape="round"` gives it corners of half its height: a circle, or a pill with words. Use it for buttons over a photo or a map (a viewer's Close, Previous and Next), where a circle reads as floating rather than as part of the page (John, 8 Dec 2026: "I actually prefer the curved buttons").
 - **Hovered and pressed, a filled button moves away from its words.** Its fill is mixed toward the opposite of its words (`--nv-accent-press`, `--nv-danger-press`: black under white words, white under dark ones), so the words only get clearer, never fainter: 4.5:1 or better in every theme, hovered or pressed, checked when the themes are built. Every theme gets the two values; nobody picks them.
 - **Disabled is half strength, everywhere.** A button that can't be pressed yet is the whole of itself at 50%, like every disabled control in NURVUS (fields, checkboxes, option cards: `$disabled-opacity`), so it keeps its colour and its words still read: 2.25:1 or more against it in every theme. It was 30% for buttons, where the blue one's words were 1.59:1, too faint to read (John, 6 Dec 2026: "if it is hard to read then update the NURVUS version"). WCAG sets no floor for a disabled control; this one is ours.
 - **One size per row.** Buttons side by side share a size.
@@ -84,6 +86,19 @@ import { Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
+### Ghost tones
+Blue words for an action that should be found, grey ones for a quiet control beside content; an icon alone in the lighter grey. Point at each, then hold it down: the blue words darken as the wash comes in.
+```jsx
+import { Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 4 }>
+  <Button type="ghost" tone="accent" icon="add">Add a Licence</Button>
+  <Button type="ghost" tone="muted" icon="add">Describe It</Button>
+  <Button type="ghost" tone="muted" icon="close" aria-label="Remove the close-up" />
+  <Button type="ghost" tone="accent" icon="add" disabled={ true }>Add a Licence</Button>
+</Layout>
+```
+
 ### Danger
 Filled red with white words, for an action that removes or deletes; it asks before it does.
 ```jsx
@@ -105,6 +120,19 @@ import { Button, Layout } from '@nurvus/ui';
   <Button type="secondary" icon="add">Add Photo</Button>
   <Button type="secondary" size="small" icon="add">Add a Note</Button>
   <Button type="secondary" icon="download">Download</Button>
+</Layout>
+```
+
+### Round
+A circle for an icon alone, a pill with words: for buttons that float over a photo or a map. An icon alone is square at any shape and is named by its aria-label.
+```jsx
+import { Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 }>
+  <Button type="secondary" shape="round" size="large" icon="chevron-left" aria-label="Previous photo" />
+  <Button type="secondary" shape="round" size="large" icon="close" aria-label="Close photo" />
+  <Button type="secondary" shape="round" size="large" icon="chevron-right" aria-label="Next photo" />
+  <Button shape="round" icon="add">Create Run</Button>
 </Layout>
 ```
 

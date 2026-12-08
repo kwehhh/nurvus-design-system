@@ -30,7 +30,7 @@ export type { NurvusElement } from './update';
 
 // Components, and the types of their props (same order as src/index.ts, so the CSS lands in the same order).
 export { default as Button } from './Button';
-export type { ButtonProps, ButtonSize, ButtonType } from './Button';
+export type { ButtonProps, ButtonShape, ButtonSize, ButtonTone, ButtonType } from './Button';
 export { default as ButtonGroup } from './ButtonGroup';
 export type { ButtonGroupProps } from './ButtonGroup';
 export { default as Badge } from './Badge';

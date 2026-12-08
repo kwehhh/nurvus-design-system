@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "sass:math";
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 // Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
@@ -127,6 +128,41 @@
     }
   }
 
+  // Ghost tones (8 Dec 2026, John: "the blue action looks better and more noticeable", and of a row's × "I prefer
+  // the before X color"). accent: blue words, darkening toward the text as they are hovered (86%) and pressed (74%)
+  // over the accent at 8% / 14%, so they never get fainter. muted: grey words (text-muted), an icon alone in
+  // text-subtle (an icon is not text: 3:1), over its own color at 8% / 14%. tools/contrast.mjs checks both in
+  // every theme when it is built.
+  &[data-type="ghost"][data-tone="accent"] {
+    --nurvus-button-ink: var(--nv-accent);
+
+    &:not(:disabled):hover {
+      color: color-mix(in srgb, var(--nv-accent) 86%, var(--nv-text));
+      background-color: color-mix(in srgb, var(--nv-accent) 8%, transparent);
+    }
+
+    &:not(:disabled):active {
+      color: color-mix(in srgb, var(--nv-accent) 74%, var(--nv-text));
+      background-color: color-mix(in srgb, var(--nv-accent) 14%, transparent);
+    }
+  }
+
+  &[data-type="ghost"][data-tone="muted"] {
+    --nurvus-button-ink: var(--nv-text-muted);
+
+    &[data-icon-only] {
+      --nurvus-button-ink: var(--nv-text-subtle);
+    }
+
+    &:not(:disabled):hover {
+      background-color: color-mix(in srgb, var(--nurvus-button-ink) 8%, transparent);
+    }
+
+    &:not(:disabled):active {
+      background-color: color-mix(in srgb, var(--nurvus-button-ink) 14%, transparent);
+    }
+  }
+
   // Danger: an action that removes or deletes. Filled, the way primary is:
   // danger-fill (3:1 off the page) with on-danger words (4.5:1 on it), both
   // checked in every theme. A dark theme's danger is too light to carry white
@@ -200,6 +236,18 @@
       font-size: map.get($m, "font-size");
       font-weight: map.get($m, "font-weight");
       line-height: map.get($m, "line-height");
+
+      // An icon alone is square, the icon in the middle (8 Dec 2026).
+      &[data-icon-only] {
+        width: map.get($m, "height");
+        padding: 0;
+      }
+
+      // Round: corners of half its height, a circle for an icon alone, a pill with words (8 Dec 2026, John:
+      // "I actually prefer the curved buttons ... can we add them to NURVUS").
+      &[data-shape="round"] {
+        border-radius: math.div(map.get($m, "height"), 2);
+      }
     }
   }
 }

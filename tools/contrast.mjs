@@ -82,6 +82,8 @@ export function pressTokens(colors) {
  * a card. The words stay text, so they are checked on both washes, on both.
  */
 export const GHOST_MIX = { hover: 0.08, pressed: 0.14 };
+/** A ghost's accent words hovered and pressed: this share of the accent, the rest the text (Button.scss). */
+export const GHOST_TONE_INK = { hover: 0.86, pressed: 0.74 };
 
 /**
  * A Callout: its tone (info, success, warning, danger) washes the box at 10% over the page, and
@@ -116,6 +118,26 @@ export function checkPress(theme) {
     Object.entries(GHOST_MIX).forEach(([state, share]) => {
       const ratio = contrast(text, mixHex(text, theme.colors[g], share));
       rows.push({ token: 'text', against: `ghost ${state} on ${g}`, ratio, min: 4.5, pass: ratio >= 4.5 });
+    });
+  });
+  // Ghost tones (8 Dec 2026). accent: blue words at rest, and hovered / pressed darkened toward the text
+  // (GHOST_TONE_INK of the accent) over the accent's own 8% / 14%, held to 4.5:1. muted: text-muted words on
+  // their own wash, 4.5:1; an icon alone in text-subtle on its own wash, 3:1 (an icon is not text, WCAG 1.4.11).
+  GHOST_GROUNDS.filter((g) => isHex(theme.colors[g])).forEach((g) => {
+    const ground = theme.colors[g];
+    const tones = [
+      ['accent', theme.colors.accent, 4.5, true],
+      ['text-muted', theme.colors['text-muted'], 4.5, false],
+      ['text-subtle', theme.colors['text-subtle'], 3, false],
+    ];
+    tones.filter(([, ink]) => isHex(ink)).forEach(([token, ink, min, darkens]) => {
+      const rest = contrast(ink, ground);
+      rows.push({ token, against: `ghost tone at rest on ${g}`, ratio: rest, min, pass: rest >= min });
+      Object.entries(GHOST_MIX).forEach(([state, share]) => {
+        const words = darkens && isHex(text) ? mixHex(ink, text, GHOST_TONE_INK[state]) : ink;
+        const ratio = contrast(words, mixHex(ink, ground, share));
+        rows.push({ token, against: `ghost tone ${state} on ${g}`, ratio, min, pass: ratio >= min });
+      });
     });
   });
   return rows;

@@ -13,7 +13,7 @@ export type { Theme, ThemeRole, ThemeRoleInfo } from './themes';
 
 // Components, and the types of their props.
 export { default as Button } from './components/Button/Button';
-export type { ButtonProps, ButtonSize, ButtonType } from './components/Button/Button';
+export type { ButtonProps, ButtonShape, ButtonSize, ButtonTone, ButtonType } from './components/Button/Button';
 export { default as ButtonGroup } from './components/ButtonGroup/ButtonGroup';
 export type { ButtonGroupProps } from './components/ButtonGroup/ButtonGroup';
 export { default as Badge, badgeText } from './components/Badge/Badge';

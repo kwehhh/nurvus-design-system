@@ -5,10 +5,13 @@ import { updatable, NurvusElement } from './update';
 import Icon from './Icon';
 import type { IconName } from '../icons';
 import metrics from '../components/Button/metrics.json';
+import { iconAlone } from '../components/Button/iconAlone';
 import '../components/Button/Button.scss';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
 export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonTone = 'default' | 'accent' | 'muted';
+export type ButtonShape = 'default' | 'round';
 
 export interface ButtonProps extends ElementProps {
   /** Size of the button. */
@@ -23,6 +26,10 @@ export interface ButtonProps extends ElementProps {
   htmlType?: 'button' | 'submit' | 'reset';
   /** Where it goes: it becomes a link (`<a>`) that looks like this button. */
   href?: string;
+  /** With ghost: `accent` (blue words) or `muted` (grey words; an icon alone in text-subtle). As the React Button. */
+  tone?: ButtonTone;
+  /** `round`: a circle for an icon alone, a pill with words. As the React Button. */
+  shape?: ButtonShape;
   /** Working: the button keeps its size, its words fade and a ring turns in their place; clicks are ignored; aria-busy. Not for a link. As the React Button. */
   loading?: boolean;
   /** Content to render inside the button. */
@@ -35,7 +42,7 @@ const ICON_SIZE = (size: ButtonSize) => `${sizes[size].icon / 16}rem`;
 
 /** A `<button>`, or an `<a>` with href. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
-  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, ...rest }: ButtonProps) => {
+  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', ...rest }: ButtonProps) => {
     const link = href !== undefined;
     if (link) delete (rest as { disabled?: unknown }).disabled;
     // A link does not wait; a busy button stays focusable but a click does nothing.
@@ -46,6 +53,9 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
       className: classNames(className, 'button', CONSTANT.CLASS_PREFIX),
       'data-size': size,
       'data-type': type,
+      ...(tone !== 'default' ? { 'data-tone': tone } : null),
+      ...(shape !== 'default' ? { 'data-shape': shape } : null),
+      ...(icon && iconAlone(children) ? { 'data-icon-only': '' } : null),
       ...(link ? { href } : { type: htmlType }),
       ...rest,
       ...(busy ? { 'data-loading': 'true', 'aria-busy': true, 'aria-disabled': true, onClick: (event: MouseEvent) => event.preventDefault() } : null),
