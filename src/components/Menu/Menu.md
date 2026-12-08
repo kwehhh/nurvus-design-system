@@ -10,6 +10,8 @@ Left out, `kind` follows the items: navigation when any item has an `href`, acti
 
 **What each row is.** In navigation, a page is a link (`<a href>`): it opens in a new tab, copies, and is listed with the page's links by screen readers, so it stays a link. A section heading without a page, and every chevron, is a `<button>`. Buttons take Enter and Space everywhere; a link on the web takes only Enter (Space scrolls the page), but in a Menu **Space follows a link too**, as the WAI-ARIA navigation tree does, so every row answers the same two keys. Tree rows take Enter and Space.
 
+**No dead space between rows.** Items sit 2px apart, and that 2px belongs to the item below it, not to the list: the pointer there is on that item, lights it, and a click follows it. Moving down the list, the highlight never drops out between rows.
+
 ### Navigation
 Sections open and close with the chevron (or the whole heading, when it isn't a link). The chevron sits before the title, as Material UI draws it: › while a section is closed, ⌄ while it is open, so it stays next to the words it belongs to (easier to find for people who zoom in) and every title lines up. An open section has a hairline guide down its items, and the current page's bar sits on it; the page also opens its section by itself. `chevron="end"` puts the chevron after the title instead (⌄ closed, ⌃ open), with no guide line.
 ```jsx

@@ -105,6 +105,18 @@ $menu-speed: 0.2s;
 
   li + li { margin-top: 2px; }
 
+  // The 2px between two items is the lower item's, not the list's: its ::after
+  // reaches up over it, so the pointer there is on that item and lights it. As a
+  // margin alone it was nobody's: moving down the list, the hover dropped out
+  // between items and a click there did nothing (John, 7 Dec 2026).
+  li + li > .menu-item::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 100%;
+    height: 2px;
+  }
+
   li[data-divider] {
     margin-top: var(--space--8);
     padding-top: var(--space--8);
