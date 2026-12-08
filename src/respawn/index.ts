@@ -37,6 +37,8 @@ export { default as Badge } from './Badge';
 export type { BadgeProps, BadgeTone } from './Badge';
 export { default as Link } from './Link';
 export type { LinkProps } from './Link';
+export { default as LinkButton } from './LinkButton';
+export type { LinkButtonProps } from './LinkButton';
 export { default as Progress } from './Progress';
 export type { ProgressProps, ProgressSize, ProgressStatus } from './Progress';
 export { default as Layout } from './Layout';

@@ -139,6 +139,14 @@ export function checkPress(theme) {
         rows.push({ token, against: `ghost tone ${state} on ${g}`, ratio, min, pass: ratio >= min });
       });
     });
+    // LinkButton (8 Dec 2026): the accent's words with no wash at all, darkened toward the text hovered and pressed
+    // (GHOST_TONE_INK), on the page and a card: 4.5:1 (its rest is the ghost tone's rest above).
+    if (isHex(theme.colors.accent) && isHex(text)) {
+      Object.entries(GHOST_TONE_INK).forEach(([state, share]) => {
+        const ratio = contrast(mixHex(theme.colors.accent, text, share), ground);
+        rows.push({ token: 'accent', against: `link button ${state} on ${g}`, ratio, min: 4.5, pass: ratio >= 4.5 });
+      });
+    }
   });
   return rows;
 }

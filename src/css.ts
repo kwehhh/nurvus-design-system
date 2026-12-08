@@ -10,6 +10,7 @@ import './components/Layout/Layout.scss';
 import './components/Stack/Stack.scss';
 import './components/Grid/Grid.scss';
 import './components/Link/Link.scss';
+import './components/LinkButton/LinkButton.scss';
 import './components/Icon/Icon.scss';
 import './components/Loader/Loader.scss';
 import './components/Menu/MenuTree.scss';

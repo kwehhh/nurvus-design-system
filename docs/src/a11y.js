@@ -252,6 +252,16 @@ export const COMPONENT_A11Y = {
       '4.1.2': 'A real link: screen readers say its text and "link".',
     },
   },
+  LinkButton: {
+    meets: {
+      '1.4.1': 'Hovered and pressed its words take an underline, so the change is not color alone.',
+      '1.4.3': 'Its words are the accent, at rest and darkened when hovered and pressed, checked at 4.5:1 on the page and on a card in every theme when the themes are built.',
+      '2.1.1': 'A native <button>: Tab reaches it, Enter and Space press it.',
+      '2.4.7': 'A 2px accent ring on keyboard focus.',
+      '2.5.8': 'It is 24 tall and as wide as its words; on a touch screen it reaches 44 to the finger.',
+      '4.1.2': 'A real button: screen readers say its words and "button"; working, it says it is busy.',
+    },
+  },
   Menu: {
     meets: {
       '1.3.1': 'What it is, from its items: links make a <nav> landmark of lists (each chevron tied to its list, nested groups as nested lists), actions a menu with groups named by their headings, kind="tree" a WAI-ARIA tree whose rows say their level and their place among their siblings.',
