@@ -31,6 +31,13 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
   target?: string;
   /** With href: the link's rel (`noopener noreferrer` with `_blank`). */
   rel?: string;
+  /**
+   * Working: for an action that waits on a server (Save, Send, Approve). The button keeps its
+   * exact size, its words fade out and a ring in their color turns in their place; clicks are
+   * ignored and screen readers hear that it is busy (aria-busy). With reduced motion the ring
+   * only brightens and dims. Not for a link (href): a link does not wait.
+   */
+  loading?: boolean;
   /** Custom class name. */
   className?: string;
 }
@@ -62,12 +69,16 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   icon,
   htmlType,
   href,
+  loading = false,
   ...restProps
 }, ref) {
+  // A link does not wait (see `loading`).
+  const busy = loading && href === undefined;
   const content = (
     <>
       { icon ? <Icon name={ icon } size={ BUTTON_ICON_SIZE[size] } strokeWidth={ BUTTON_ICON_STROKE[size] } /> : null }
       { children }
+      { busy ? <span className="button-busy" aria-hidden="true" style={ { width: BUTTON_ICON_SIZE[size], height: BUTTON_ICON_SIZE[size] } } /> : null }
     </>
   );
   const shared = {
@@ -89,12 +100,24 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       </a>
     );
   }
+  // Busy: still focusable (not `disabled`, so focus does not jump away mid-save), but a click,
+  // Enter or Space does nothing until the work is done.
+  const { onClick } = restProps;
+  const busyProps = busy
+    ? {
+      'data-loading': 'true',
+      'aria-busy': true,
+      'aria-disabled': true,
+      onClick: (event: React.MouseEvent<HTMLButtonElement>) => event.preventDefault(),
+    }
+    : { onClick };
   return (
     <button
       { ...shared }
       type={ htmlType }
       ref={ ref }
       { ...restProps }
+      { ...busyProps }
     >
       { content }
     </button>

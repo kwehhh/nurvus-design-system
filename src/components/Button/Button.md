@@ -130,6 +130,34 @@ import { Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
+### While it works
+`loading` for an action that waits on a server. The button keeps its exact size, so nothing around it moves; its words fade out and a ring in their color turns in their place. It stays focusable, but a click, Enter or Space does nothing until the work is done, and screen readers hear that it is busy (`aria-busy`). With reduced motion the ring brightens and dims instead of turning. Say what happened afterwards, in words, near the button ("Saved").
+```jsx
+import React from 'react';
+import { Button, Layout } from '@nurvus/ui';
+
+function Save() {
+  const [working, setWorking] = React.useState(false);
+  const [done, setDone] = React.useState('');
+  const save = () => {
+    setWorking(true);
+    setDone('');
+    setTimeout(() => { setWorking(false); setDone('Saved'); }, 2000);
+  };
+  return (
+    <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
+      <Button loading={ working } onClick={ save }>Save Changes</Button>
+      <Button type="secondary" loading={ true }>Send</Button>
+      <Button type="danger" size="small" loading={ true }>Remove</Button>
+      <Button type="ghost" icon="add" loading={ true }>Add Files</Button>
+      { done ? <span role="status">{ done }</span> : null }
+    </Layout>
+  );
+}
+
+<Save />
+```
+
 ### A link that looks like a button
 A call to action that opens another page is a link: give it `href` and it is drawn as this button but made as an `<a>`, so it opens in a new tab, copies as a link, and screen readers say "link". A link can't be disabled, so `disabled` is left off it.
 ```jsx

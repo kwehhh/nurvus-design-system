@@ -23,6 +23,8 @@ export interface ButtonProps extends ElementProps {
   htmlType?: 'button' | 'submit' | 'reset';
   /** Where it goes: it becomes a link (`<a>`) that looks like this button. */
   href?: string;
+  /** Working: the button keeps its size, its words fade and a ring turns in their place; clicks are ignored; aria-busy. Not for a link. As the React Button. */
+  loading?: boolean;
   /** Content to render inside the button. */
   children?: Child;
 }
@@ -33,17 +35,22 @@ const ICON_SIZE = (size: ButtonSize) => `${sizes[size].icon / 16}rem`;
 
 /** A `<button>`, or an `<a>` with href. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
-  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, ...rest }: ButtonProps) => {
+  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, ...rest }: ButtonProps) => {
     const link = href !== undefined;
     if (link) delete (rest as { disabled?: unknown }).disabled;
+    // A link does not wait; a busy button stays focusable but a click does nothing.
+    const busy = loading && !link;
+    const busyRing = busy ? { tag: 'span', className: 'button-busy', 'aria-hidden': 'true', style: { width: ICON_SIZE(size), height: ICON_SIZE(size) } } : null;
+    const iconEl = icon ? Icon({ name: icon, size: ICON_SIZE(size), strokeWidth: sizes[size].iconStroke }) : null;
     return spawn<HTMLButtonElement>({
       className: classNames(className, 'button', CONSTANT.CLASS_PREFIX),
       'data-size': size,
       'data-type': type,
       ...(link ? { href } : { type: htmlType }),
       ...rest,
+      ...(busy ? { 'data-loading': 'true', 'aria-busy': true, 'aria-disabled': true, onClick: (event: MouseEvent) => event.preventDefault() } : null),
       tag: link ? 'a' : 'button',
-      children: icon ? [Icon({ name: icon, size: ICON_SIZE(size), strokeWidth: sizes[size].iconStroke }), children] : children,
+      children: icon || busy ? [iconEl, children, busyRing] : children,
     });
   }, props);
 }

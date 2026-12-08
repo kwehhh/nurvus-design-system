@@ -47,7 +47,8 @@
   // A theme's CSS made before the press tokens falls back to the text color, as before.
   &[data-type="primary"] {
     background-color: var(--nv-accent-fill);
-    color: var(--nv-on-accent);
+    --nurvus-button-ink: var(--nv-on-accent);
+    color: var(--nurvus-button-ink);
 
     &:hover {
       background-color: color-mix(in srgb, var(--nv-accent-fill) 86%, var(--nv-accent-press, var(--nv-text)));
@@ -71,7 +72,8 @@
 
   &[data-type="secondary"] {
     background-color: color-mix(in srgb, var(--nv-text) 8%, transparent);
-    color: var(--nv-text);
+    --nurvus-button-ink: var(--nv-text);
+    color: var(--nurvus-button-ink);
 
     &:hover {
       background-color: color-mix(in srgb, var(--nv-text) 14%, transparent);
@@ -102,7 +104,8 @@
   // pressed, disabled state as well".
   &[data-type="ghost"] {
     background-color: transparent;
-    color: var(--nv-text);
+    --nurvus-button-ink: var(--nv-text);
+    color: var(--nurvus-button-ink);
 
     &:hover {
       background-color: color-mix(in srgb, var(--nv-text) 8%, transparent);
@@ -131,7 +134,8 @@
   // follows uses the same button for its own Remove / Delete.
   &[data-type="danger"] {
     background-color: var(--nv-danger-fill);
-    color: var(--nv-on-danger);
+    --nurvus-button-ink: var(--nv-on-danger);
+    color: var(--nurvus-button-ink);
 
     &:hover {
       background-color: color-mix(in srgb, var(--nv-danger-fill) 86%, var(--nv-danger-press, var(--nv-text)));
@@ -152,6 +156,40 @@
     }
   }
 
+  // Working (`loading`): the same size as at rest, so nothing around it moves.
+  // The words go transparent but stay (they keep the width and the accessible
+  // name); an icon or count is hidden in place; a ring in the words' own color
+  // (--nurvus-button-ink, set by each type above) turns where they were. No
+  // hover or press while it works. FieldRun's button shrank to a 48px line
+  // here, which read as broken (John, 7 Dec 2026: "the button is squeezed").
+  &[data-loading="true"] {
+    color: transparent;
+    pointer-events: none;
+
+    > :not(.button-busy) {
+      visibility: hidden;
+    }
+
+    .button-busy {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      box-sizing: border-box;
+      border: 2px solid var(--nurvus-button-ink);
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: nurvus-button-busy 0.8s linear infinite;
+
+      // Nothing moves with reduced motion: the whole ring brightens and dims,
+      // as the Loader's light does (WCAG 2.2.2: a loading cue that stopped
+      // would look stuck).
+      @media (prefers-reduced-motion: reduce) {
+        border-right-color: var(--nurvus-button-ink);
+        animation: nurvus-button-busy-pulse 1.6s ease-in-out infinite;
+      }
+    }
+  }
+
   // Sizes: height, the padding at the sides, the corners and the label, per
   // size, from metrics.json.
   @each $size, $m in $button-sizes {
@@ -164,4 +202,13 @@
       line-height: map.get($m, "line-height");
     }
   }
+}
+
+@keyframes nurvus-button-busy {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nurvus-button-busy-pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
 }
