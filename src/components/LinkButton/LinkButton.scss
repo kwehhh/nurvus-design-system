@@ -39,11 +39,23 @@
     text-decoration: underline;
   }
 
-  // Link's ring: 2px of the accent, 2 outside, on keyboard focus only.
+  // Keyboard focus only: a slim ring, 2px of the accent, the LinkButton's own 24 tall and 4 out at each side (8 Dec
+  // 2026, John, of four drawn: "Use C, slim"). Link's outline, 2 outside all round, made it 32 tall: at a label's end
+  // it crossed the field below by 2. Drawn by ::before, so it never moves the words (::after is the finger's 44). The
+  // transparent outline is for forced colors, where the system draws it.
   &:focus-visible {
-    outline: 2px solid var(--nv-accent);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline: 2px solid transparent;
+    outline-offset: 0;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 calc(-1 * var(--space--4));
+      box-sizing: border-box;
+      border: 2px solid var(--nv-accent);
+      border-radius: var(--radius--4);
+      pointer-events: none;
+    }
   }
 
   &:disabled {
