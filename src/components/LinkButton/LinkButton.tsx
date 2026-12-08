@@ -12,8 +12,9 @@ export interface LinkButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
   /** The HTML type attribute: `button` inside a form for one that must not send it. Left out, a button in a form submits it. */
   htmlType?: 'button' | 'submit' | 'reset';
   /**
-   * Working: for an action that waits (Use My Location while it finds the address). It keeps its size, its words fade
-   * out and a ring in their color turns in their place; clicks are ignored and screen readers hear that it is busy.
+   * Working: for an action that waits (Use My Location while it finds the address). Its words step aside for a ring in
+   * their color, so the ring stands on the edge the LinkButton is anchored to (at a label's end: the field's right
+   * edge); clicks are ignored, and screen readers still hear its words and that it is busy.
    */
   loading?: boolean;
   /** The words. A LinkButton always has words: an icon alone is a ghost Button. */
@@ -53,7 +54,8 @@ const LinkButton = React.forwardRef<HTMLButtonElement, LinkButtonProps>(function
       { ...busyProps }
     >
       { icon ? <Icon name={ icon } size={ BUTTON_ICON_SIZE.small } strokeWidth={ BUTTON_ICON_STROKE.small } /> : null }
-      { children }
+      { /* Its own span, so working can set the words aside and still leave them to be read. */ }
+      <span className="link-button-label">{ children }</span>
       { loading ? <span className="link-button-busy" aria-hidden="true" style={ { width: BUTTON_ICON_SIZE.small, height: BUTTON_ICON_SIZE.small } } /> : null }
     </button>
   );
