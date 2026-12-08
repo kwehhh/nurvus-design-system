@@ -5,6 +5,7 @@ import Icon from '../Icon/Icon';
 import type { TextFieldSize } from '../TextField/TextField';
 import { useFieldId } from '../../useFieldId';
 import { openDatePicker } from './picker';
+import { calendarKeyDown, openCalendar } from './calendar';
 import '../TextField/TextField.scss';
 import './DateField.scss';
 
@@ -27,6 +28,8 @@ export interface DateFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
   min?: string;
   /** The latest day it takes, YYYY-MM-DD. */
   max?: string;
+  /** Open NURVUS's own month grid instead of the browser's calendar (Alt+↓ opens it from the keyboard). A touch screen keeps the system's picker. */
+  calendar?: boolean;
   /** Custom class name, on the wrapper. */
   className?: string;
   /** Inline styles, on the wrapper. */
@@ -37,7 +40,8 @@ export interface DateFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
  * A day, in the calendar the browser already has: an <input type="date">
  * in TextField's box, so it opens the system's picker, takes typing in the
  * reader's own order (12/05 or 05/12), and screen readers know it. A click
- * anywhere on the field opens the calendar. Any other prop goes on the <input>.
+ * anywhere on the field opens the calendar: the browser's, or with `calendar`
+ * NURVUS's own (calendar.ts, shared with Respawn). Any other prop goes on the <input>.
  */
 export default function DateField({
   label,
@@ -51,6 +55,8 @@ export default function DateField({
   style,
   id,
   disabled,
+  calendar = false,
+  onKeyDown,
   ...restProps
 }: DateFieldProps) {
   const fieldId = useFieldId(id, 'date');
@@ -63,9 +69,10 @@ export default function DateField({
       data-empty={ value === '' || undefined }
       data-invalid={ error ? true : undefined }
       data-disabled={ disabled || undefined }
+      data-calendar={ calendar || undefined }
     >
       <label className={ classNames('text-field-label', CONSTANT.CLASS_PREFIX) } htmlFor={ fieldId } data-hidden={ hideLabel || undefined }>{ label }</label>
-      <div className={ classNames('text-field-box', CONSTANT.CLASS_PREFIX) } onClick={ (e) => openDatePicker(e.currentTarget) }>
+      <div className={ classNames('text-field-box', CONSTANT.CLASS_PREFIX) } onClick={ (e) => { if (!calendar || !openCalendar(e.currentTarget)) openDatePicker(e.currentTarget); } }>
         <Icon name="calendar" className="text-field-icon" />
         <input
           type="date"
@@ -76,6 +83,7 @@ export default function DateField({
           aria-describedby={ described }
           disabled={ disabled }
           onChange={ (e) => onChange?.(e.target.value, e) }
+          onKeyDown={ (e) => { if (calendar) calendarKeyDown(e.nativeEvent, e.currentTarget.parentElement as HTMLElement); onKeyDown?.(e); } }
           { ...restProps }
         />
       </div>

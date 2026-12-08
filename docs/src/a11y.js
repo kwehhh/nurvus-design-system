@@ -167,10 +167,13 @@ export const COMPONENT_A11Y = {
   DateField: {
     meets: {
       '1.3.1': 'The label is a <label for>, and the hint or error is tied to the field with aria-describedby.',
-      '2.1.1': 'Typing the day works in every browser, in the reader\'s own order; the calendar is the system\'s.',
-      '2.4.7': 'TextField\'s focus: the edge turns accent and a second pixel makes the ring 2px.',
+      '2.1.1': 'Typing the day works in every browser, in the reader\'s own order. With calendar, every day is reached and taken by the keys alone: the arrows, Page Up and Down (Shift for a year), Home and End, Enter.',
+      '2.1.2': 'Escape always closes the calendar and puts you back on the field; Tab goes round its controls.',
+      '2.4.3': 'The calendar opens on the chosen day, or today, and closing it returns the focus to the field.',
+      '2.4.7': 'TextField\'s focus: the edge turns accent and a second pixel makes the ring 2px. In the calendar, a 2px accent ring around the day.',
+      '2.5.8': 'The calendar\'s days are 36 square and its month buttons 32. On a touch screen the field opens the system\'s picker instead.',
       '3.3.1': 'An error is words under the field, with an icon, and marks it invalid.',
-      '4.1.2': 'A real <input type="date">: its value is the browser\'s own, so screen readers say it as a date.',
+      '4.1.2': 'A real <input type="date">: screen readers say it as a date. The calendar is a dialog named by the label, the month a grid named by its heading; the chosen day is selected, today is current, and a day it does not take is disabled.',
     },
   },
   ToastHost: {

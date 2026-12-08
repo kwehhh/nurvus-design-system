@@ -5,6 +5,7 @@ import Icon from './Icon';
 import { spawn, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import { openDatePicker } from '../components/DateField/picker';
+import { calendarKeyDown, openCalendar } from '../components/DateField/calendar';
 import '../components/TextField/TextField.scss';
 import '../components/DateField/DateField.scss';
 
@@ -27,11 +28,13 @@ export interface DateFieldProps extends ElementProps {
   min?: string;
   /** The latest day it takes, YYYY-MM-DD. */
   max?: string;
+  /** Open NURVUS's own month grid instead of the browser's calendar. */
+  calendar?: boolean;
 }
 
-/** A day, in the browser's own calendar, as plain DOM: the same markup as the React DateField. Other props go on the <input>. */
+/** A day, in the browser's own calendar or NURVUS's (`calendar`), as plain DOM: the same markup as the React DateField. Other props go on the <input>. */
 export default function DateField(props: DateFieldProps): NurvusElement<HTMLDivElement, DateFieldProps> {
-  return updatable(({ label, hideLabel = false, hint, error, size = 'medium', value, onChange, className, style, id, disabled, ...rest }: DateFieldProps, keep) => {
+  return updatable(({ label, hideLabel = false, hint, error, size = 'medium', value, onChange, className, style, id, disabled, calendar = false, ...rest }: DateFieldProps, keep) => {
     const fid = fieldId(id as string | undefined, 'date');
     const input = spawn<HTMLInputElement>({
       ...rest,
@@ -55,14 +58,16 @@ export default function DateField(props: DateFieldProps): NurvusElement<HTMLDivE
       'data-empty': !input.value || undefined,
       'data-invalid': error ? 'true' : undefined,
       'data-disabled': disabled || undefined,
+      'data-calendar': calendar || undefined,
       children: [
         { tag: 'label', className: classNames('text-field-label', CONSTANT.CLASS_PREFIX), htmlFor: fid, 'data-hidden': hideLabel || undefined, children: label },
-        { tag: 'div', className: classNames('text-field-box', CONSTANT.CLASS_PREFIX), onClick: (_event: Event, el: HTMLElement) => openDatePicker(el), children: [Icon({ name: 'calendar', className: 'text-field-icon' }), input] },
+        { tag: 'div', className: classNames('text-field-box', CONSTANT.CLASS_PREFIX), onClick: (_event: Event, el: HTMLElement) => { if (!calendar || !openCalendar(el)) openDatePicker(el); }, children: [Icon({ name: 'calendar', className: 'text-field-icon' }), input] },
         error
           ? { tag: 'p', className: classNames('text-field-error', CONSTANT.CLASS_PREFIX), id: `${fid}-error`, children: [Icon({ name: 'alert-circle' }), error] }
           : hint ? { tag: 'p', className: classNames('text-field-hint', CONSTANT.CLASS_PREFIX), id: `${fid}-hint`, children: hint } : null,
       ],
     });
+    if (calendar) input.addEventListener('keydown', (event) => calendarKeyDown(event, input.parentElement as HTMLElement));
     input.addEventListener('change', (event) => {
       keep({ value: input.value });
       field.toggleAttribute('data-empty', !input.value);
