@@ -1,6 +1,7 @@
 // DateField's own calendar (`calendar`), shared by the React and the Respawn DateField as picker.ts is: plain DOM,
 // no React and no imports, so whichever DateField opens it draws the same markup (and FieldRun can copy the file
-// by machine). It lives only while it is open, inside the field's box, under the input.
+// by machine; it type-checks under noUncheckedIndexedAccess for that). It lives only while it is open, inside the
+// field's box, under the input.
 //
 // It is the date picker dialog of the WAI-ARIA Authoring Practices
 // (w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/): a dialog named by the field's label,
@@ -10,7 +11,9 @@
 // It is fixed to the window, placed from the box's rectangle, and placed again in any frame the box has moved in (a
 // scroll, a resize, the page's layout shifting above it): a form in a scrolling pane (overflow: auto) would cut an
 // absolute one off. It stays inside the field in the DOM, so a sheet or
-// a modal the field is in still holds the focus.
+// a modal the field is in still holds the focus. Where the browser has the Popover API it is shown in the top layer,
+// above everything whatever stacking contexts the field is in: React Native Web gives every View one (z-index 0), and
+// a later View painted over the calendar (FieldRun, 7 Dec 2026).
 
 type Day = { y: number; m: number; d: number };
 
@@ -87,9 +90,11 @@ function draw(o: Opened): void {
   const name = format(o.locale, { month: 'long', year: 'numeric' }, first);
   // Only when it changes: it is read out (aria-live) each time it is written.
   if (title.textContent !== name) title.textContent = name;
-  const [prev, next] = Array.from(o.pop.querySelectorAll<HTMLButtonElement>('.date-calendar-step'));
-  prev.disabled = !!o.min && toYmd(plusDays(first, -1)) < toYmd(o.min);
-  next.disabled = !!o.max && toYmd(plusMonths(first, 1)) > toYmd(o.max);
+  o.pop.querySelectorAll<HTMLButtonElement>('.date-calendar-step').forEach((b) => {
+    b.disabled = b.dataset.step === '-1'
+      ? !!o.min && toYmd(plusDays(first, -1)) < toYmd(o.min)
+      : !!o.max && toYmd(plusMonths(first, 1)) > toYmd(o.max);
+  });
   const body = o.pop.querySelector('tbody') as HTMLTableSectionElement;
   body.replaceChildren();
   const lead = (utc(first).getUTCDay() - o.firstDay + 7) % 7;
@@ -181,12 +186,13 @@ function onKey(o: Opened, event: KeyboardEvent): void {
     PageUp: () => plusMonths(day, event.shiftKey ? -12 : -1),
     PageDown: () => plusMonths(day, event.shiftKey ? 12 : 1),
   };
+  const move = step[event.key];
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
     pick(o, day);
-  } else if (step[event.key]) {
+  } else if (move) {
     event.preventDefault();
-    moveTo(o, step[event.key]());
+    moveTo(o, move());
   }
 }
 
@@ -213,7 +219,8 @@ export function openCalendar(box: HTMLElement): boolean {
   if (opened && opened.box === box) { closeCalendar(false); return true; }
   closeCalendar(false);
 
-  const label = box.parentElement?.querySelector('label')?.textContent ?? '';
+  // The dialog is named as the field is: its <label>, or its aria-label where it has none.
+  const label = input.labels?.[0]?.textContent || input.getAttribute('aria-label') || '';
   const locale = (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
   const firstDay = weekStart(locale);
   const now = new Date();
@@ -273,6 +280,11 @@ export function openCalendar(box: HTMLElement): boolean {
   opened = o;
   draw(o);
   box.append(pop);
+  // The top layer (popover="manual": no light dismiss, Escape and clicks are ours); else fixed at z-index 1000.
+  if (typeof pop.showPopover === 'function') {
+    pop.setAttribute('popover', 'manual');
+    pop.showPopover();
+  }
   follow();
   document.addEventListener('mousedown', o.away, true);
   focusDay(o);

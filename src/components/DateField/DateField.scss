@@ -25,13 +25,17 @@
 
   // NURVUS's own calendar (`calendar`, calendar.ts): under the box, in
   // Dropdown's popup look. Fixed to the window, so a scrolling pane does not
-  // cut it off; calendar.ts sets top and left, the margin is the gap. Only CSS
-  // variables, so a copy elsewhere can set them.
+  // cut it off; calendar.ts sets top and left, the margin is the gap. In the
+  // top layer it is a popover: inset, margin and overflow undo the browser's
+  // own popover styles (centred, scrolling). Only CSS variables, so a copy
+  // elsewhere can set them.
   .date-calendar {
     position: fixed;
     z-index: 1000;
+    inset: auto;
     box-sizing: border-box;
-    margin-top: var(--space--4);
+    margin: var(--space--4) 0 0;
+    overflow: visible;
     padding: var(--space--12);
     border: 1px solid var(--nv-border);
     border-radius: 0.625rem;
