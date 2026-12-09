@@ -19,6 +19,13 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   transition: visibility 0s linear $sheet-speed;
 
   &[data-visible="true"] { visibility: visible; transition-delay: 0s; }
+
+  // side="right": the panel stands at the window's right edge.
+  &[data-side="right"] {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-end;
+  }
 }
 
 .#{$cls-prefix}.sheet-scrim {
@@ -55,6 +62,32 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   [data-visible="true"] > & { transform: none; }
   [data-variant="action"] > & { padding-bottom: calc(#{$--space--24} + env(safe-area-inset-bottom, 0px)); }
+
+  // side="right" (8 Dec 2026, FieldRun's notifications on a desk, John took 4B): the window's whole height, at most
+  // 25rem wide (the whole width on a narrow one), its edge down the left with those corners rounded; it slides in
+  // from the right on the same 0.3s curve.
+  [data-side="right"] > & {
+    max-width: 25rem;
+    height: 100%;
+    max-height: none;
+    padding: calc(#{$--space--16} + env(safe-area-inset-top, 0px)) $--space--16 calc(#{$--space--16} + env(safe-area-inset-bottom, 0px));
+    border: 1px solid var(--nv-border);
+    border-right: 0;
+    border-radius: $--radius--12 0 0 $--radius--12;
+    transform: translateX(100%);
+  }
+
+  [data-side="right"][data-visible="true"] > & { transform: none; }
+
+  .sheet-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: $--space--8;
+    margin: 0 0 $--space--16;
+
+    .sheet-title { flex: 1; margin: 0; }
+  }
 
   // Says "this is a sheet"; it is drawn, not dragged.
   .sheet-handle {

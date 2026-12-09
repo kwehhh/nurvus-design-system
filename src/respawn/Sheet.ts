@@ -3,6 +3,7 @@ import CONSTANT from '../constants';
 import { fieldId } from '../fieldId';
 import { dialogKeydown } from '../dialog';
 import { sheetOpened } from '../components/Sheet/behaviour';
+import Button from './Button';
 import Title from './Title';
 import { spawn, Child, ElementProps } from './spawn';
 import { NurvusElement } from './update';
@@ -19,6 +20,8 @@ export interface SheetProps extends ElementProps {
   label?: string;
   /** modal: a task in a sheet; action: a short list of actions. */
   variant?: 'modal' | 'action';
+  /** bottom: it rises from the foot; right: down the window's right edge, with a Close beside its title. As the React Sheet. */
+  side?: 'bottom' | 'right';
   /** What it holds. */
   children?: Child;
   /** Appends it to this element when it is made, e.g. document.body. */
@@ -49,7 +52,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   const scrim = spawn({ className: classNames('sheet-scrim', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', onClick: () => current.onClose?.() });
 
   const build = () => {
-    const { title, label, children, className, visible: _visible, variant: _variant, onClose: _onClose, id: _id, events, ...rest } = current;
+    const { title, label, children, className, visible: _visible, variant: _variant, side, onClose: _onClose, id: _id, events, ...rest } = current;
     const titleId = `${sheetId}-title`;
     return spawn<HTMLDivElement>({
       ...rest,
@@ -67,11 +70,22 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
           if (events && (events as any).keydown) (events as any).keydown(event, node);
         },
       },
-      children: [
-        { className: 'sheet-handle', 'aria-hidden': 'true' },
-        title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : null,
-        { className: 'sheet-body', children },
-      ],
+      children: side === 'right'
+        ? [
+          {
+            className: 'sheet-head',
+            children: [
+              title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : { tag: 'span' },
+              Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => current.onClose?.() }),
+            ],
+          },
+          { className: 'sheet-body', children },
+        ]
+        : [
+          { className: 'sheet-handle', 'aria-hidden': 'true' },
+          title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : null,
+          { className: 'sheet-body', children },
+        ],
     });
   };
 
@@ -81,6 +95,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   const sync = () => {
     portal.setAttribute('data-visible', String(Boolean(current.visible)));
     portal.setAttribute('data-variant', current.variant ?? 'modal');
+    portal.setAttribute('data-side', current.side ?? 'bottom');
   };
   sync();
 

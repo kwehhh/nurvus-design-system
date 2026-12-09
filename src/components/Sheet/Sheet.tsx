@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
+import Button from '../Button/Button';
 import Title from '../Title/Title';
 import { dialogKeydown } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
@@ -9,6 +10,7 @@ import { sheetOpened } from './behaviour';
 import './Sheet.scss';
 
 export type SheetVariant = 'modal' | 'action';
+export type SheetSide = 'bottom' | 'right';
 
 export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Shows it (it rises from the foot of the screen), or hides it (it drops away). */
@@ -21,6 +23,12 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   label?: string;
   /** modal: a task in a sheet, up to 92% of the screen, 48 below its content. action: a short list of actions, 24 below. */
   variant?: SheetVariant;
+  /**
+   * Where it comes in from. bottom: it rises from the foot. right: it slides in from the window's right edge, its
+   * whole height and at most 25rem wide, with a Close beside its title: for a list to look at beside the page
+   * (a desk's notifications).
+   */
+  side?: SheetSide;
   /** What it holds. A tall one scrolls inside the sheet. */
   children?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
@@ -35,7 +43,8 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
  * write a note. A modal dialog, rendered into <body>: focus moves into it,
  * Tab stays inside, Esc or a click on the page behind closes it, and focus
  * goes back to the button that opened it. The page behind stops scrolling.
- * On a wide screen it stays at the foot, up to 640 wide.
+ * On a wide screen it stays at the foot, up to 640 wide. side="right": down
+ * the window's right edge instead, its whole height, with a Close.
  */
 export default function Sheet({
   visible = false,
@@ -43,6 +52,7 @@ export default function Sheet({
   title,
   label,
   variant = 'modal',
+  side = 'bottom',
   children,
   id,
   className,
@@ -58,7 +68,7 @@ export default function Sheet({
 
   const titleId = `${sheetId}-title`;
   const sheet = (
-    <div className={ classNames('sheet-portal', CONSTANT.CLASS_PREFIX) } data-visible={ visible } data-variant={ variant }>
+    <div className={ classNames('sheet-portal', CONSTANT.CLASS_PREFIX) } data-visible={ visible } data-variant={ variant } data-side={ side }>
       <div className={ classNames('sheet-scrim', CONSTANT.CLASS_PREFIX) } aria-hidden="true" onClick={ () => onClose?.() } />
       <div
         ref={ ref }
@@ -72,8 +82,18 @@ export default function Sheet({
         { ...restProps }
         onKeyDown={ (e) => { dialogKeydown(e.nativeEvent, e.currentTarget, onClose); onKeyDown?.(e); } }
       >
-        <div className="sheet-handle" aria-hidden="true" />
-        { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : null }
+        { side === 'right' ? (
+          // Nothing at its foot says how to leave it: Close, beside its title.
+          <div className="sheet-head">
+            { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : <span /> }
+            <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
+          </div>
+        ) : (
+          <>
+            <div className="sheet-handle" aria-hidden="true" />
+            { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : null }
+          </>
+        ) }
         <div className="sheet-body">{ children }</div>
       </div>
     </div>
