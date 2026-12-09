@@ -1,5 +1,5 @@
 import React from 'react';
-import { Callout, Table } from '@nurvus/ui';
+import { Table } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
@@ -68,10 +68,6 @@ export default function AiAgents() {
         {' '}<a href="https://modelcontextprotocol.io">MCP</a> server, so Claude Code, Cursor, VS Code, Claude Desktop
         and any other MCP client can use it.
       </p>
-      <Callout tone="info" title="Not on npm yet">
-        The first release is on its way. Until it is out, run it from a checkout of this repo (below); the commands
-        with <code>npx -y @nurvus/mcp</code> work once it is published.
-      </Callout>
 
       <h2 className="gd-h2">Add it</h2>
       <p className="gd-p"><strong>Claude Code</strong>, in a terminal:</p>
@@ -131,7 +127,7 @@ export default function AiAgents() {
       </ul>
 
       <h2 className="gd-h2">Run it from a checkout</h2>
-      <p className="gd-p">To try a change before it is released, or until the first release is out:</p>
+      <p className="gd-p">To try a change before it is released:</p>
       <Example owner="Guide" code={ LOCAL } mode="static" lang="text" />
     </div>
   );
