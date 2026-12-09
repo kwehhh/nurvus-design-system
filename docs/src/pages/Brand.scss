@@ -434,3 +434,60 @@
 @media (max-width: 760px) {
   .br-backdrops { grid-template-columns: minmax(0, 1fr); }
 }
+
+// Backgrounds, first (2026-12-08, round 2): the wide preview and its bar, in one
+// box like the cards. The bar was a floating strip in the demo; here it sits in the page.
+.br-studio {
+  margin-bottom: var(--space--24);
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--nv-surface);
+}
+
+.br-bar {
+  display: grid;
+  gap: var(--space--12);
+  padding: var(--space--12) var(--space--16) var(--space--16);
+  border-top: 1px solid var(--nv-border);
+}
+
+.br-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space--8) var(--space--16);
+}
+
+.br-bar-label { color: var(--nv-text-muted); font-size: 14px; font-weight: 600; }
+
+.br-bar-options {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: var(--space--8);
+}
+
+.br-bar-row:first-child { justify-content: flex-start; }
+
+.br-bar-strength {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space--12);
+
+  input {
+    width: 180px;
+    accent-color: var(--nv-accent);
+
+    &:disabled { opacity: 0.5; }
+  }
+
+  output { min-width: 3.5em; color: var(--nv-text); font-variant-numeric: tabular-nums; font-size: 14px; }
+}
+
+.br-bar-about { margin: 0; color: var(--nv-text-muted); font-size: 14px; line-height: 20px; }
+
+@media (max-width: 760px) {
+  .br-bar-strength input { width: 140px; }
+}

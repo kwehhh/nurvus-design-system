@@ -25,23 +25,30 @@ export const BACKDROPS = [
   { id: 'currents', name: 'Currents', about: 'The mark’s two currents, turning opposite ways, carried across the page as spiral lines.' },
 ];
 export const DEFAULT_BACKDROP = 'pulse-field';
+// No background: the hero's own soft glow, as the front page was before 8 Dec 2026 (Brand's bar offers it).
+export const NO_BACKDROP = { id: 'none', name: 'None', about: 'No background: only the hero’s own soft glow behind the mark, as the front page was before 8 December 2026.' };
+// How strong a background is drawn: 25% to 200%, 100% as designed.
+export const STRENGTH = { min: 0.25, max: 2, step: 0.05 };
 
-// The choice, for this visit only.
+// The choice, for this visit only: which background, and how strong.
 const EVENT = 'nurvus-docs:backdrop';
-let chosen = DEFAULT_BACKDROP;
-export function setBackdrop(id) {
-  if (!BACKDROPS.some((b) => b.id === id) || id === chosen) return;
-  chosen = id;
-  window.dispatchEvent(new CustomEvent(EVENT, { detail: id }));
+let chosen = { id: DEFAULT_BACKDROP, strength: 1 };
+export function setBackdrop(id, strength = chosen.strength) {
+  if (id !== NO_BACKDROP.id && !BACKDROPS.some((b) => b.id === id)) return;
+  const s = Math.max(STRENGTH.min, Math.min(STRENGTH.max, Number(strength) || 1));
+  if (id === chosen.id && s === chosen.strength) return;
+  chosen = { id, strength: s };
+  window.dispatchEvent(new CustomEvent(EVENT, { detail: chosen }));
 }
+/** The front page's background for this visit: { id, strength }; follows setBackdrop(). */
 export function useBackdrop() {
-  const [id, set] = React.useState(chosen);
+  const [value, set] = React.useState(chosen);
   React.useEffect(() => {
     const onChange = (e) => set(e.detail);
     window.addEventListener(EVENT, onChange);
     return () => window.removeEventListener(EVENT, onChange);
   }, []);
-  return id;
+  return value;
 }
 
 // The logo's colors going round it, top first, clockwise.
@@ -173,7 +180,7 @@ const dotInk = (dark) => (dark ? [214, 222, 255] : [36, 41, 56]);
 
 // Pixel field
 function drawPixels(ctx, g) {
-  const { W, H, cx, cy, R, mode, word } = g;
+  const { W, H, cx, cy, R, mode, word, s = 1 } = g;
   const dark = mode === 'dark';
   const { step, x0, y0 } = gridOf(g);
   const rnd = mulberry32(11);
@@ -189,13 +196,13 @@ function drawPixels(ctx, g) {
         const big = r2 < 0.22;
         const size = big ? 6 : 4;
         const col = ringColor(th);
-        const a = (0.42 + 0.5 * (1 - r / p)) * (dark ? 1 : 0.9);
+        const a = (0.42 + 0.5 * (1 - r / p)) * (dark ? 1 : 0.9) * s;
         if (dark && big) { ctx.shadowColor = rgba(col, 0.9); ctx.shadowBlur = 10; } else ctx.shadowBlur = 0;
         ctx.fillStyle = rgba(col, a);
         ctx.beginPath(); ctx.roundRect(x - size / 2, y - size / 2, size, size, 1); ctx.fill();
       } else {
         ctx.shadowBlur = 0;
-        ctx.fillStyle = rgba(dotInk(dark), dark ? 0.16 : 0.13);
+        ctx.fillStyle = rgba(dotInk(dark), (dark ? 0.16 : 0.13) * s);
         ctx.fillRect(x - 1, y - 1, 2, 2);
       }
     }
@@ -204,20 +211,20 @@ function drawPixels(ctx, g) {
 }
 
 // Ripples
-function drawRipples(ctx, { W, H, cx, cy, R, mode }) {
+function drawRipples(ctx, { W, H, cx, cy, R, mode, s = 1 }) {
   const dark = mode === 'dark';
   const far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));
   const grad = ctx.createConicGradient(-Math.PI / 2, cx, cy);
   RING.forEach(([t, c]) => grad.addColorStop(t, rgba(c, 1)));
   ctx.strokeStyle = grad;
-  ctx.globalAlpha = dark ? 0.14 : 0.1; // a soft halo just outside the mark
+  ctx.globalAlpha = clamp((dark ? 0.14 : 0.1) * s, 0, 1); // a soft halo just outside the mark
   ctx.lineWidth = R * 0.18;
   ctx.beginPath(); ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2); ctx.stroke();
   const phone = W < 600;
   let r = R * 1.14;
   for (let n = 0; r < far; n += 1) {
     const strong = n % 4 === 0;
-    ctx.globalAlpha = clamp((strong ? 0.75 : 0.36) * Math.exp(-n / (phone ? 16 : 22)) * (dark ? 1 : 0.85), 0, 1);
+    ctx.globalAlpha = clamp((strong ? 0.75 : 0.36) * Math.exp(-n / (phone ? 16 : 22)) * (dark ? 1 : 0.85) * s, 0, 1);
     ctx.lineWidth = strong ? 1.5 : 1;
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
     r += (phone ? 9 : 12) * (1 + n * 0.055);
@@ -226,7 +233,7 @@ function drawRipples(ctx, { W, H, cx, cy, R, mode }) {
 }
 
 // Currents
-function drawCurrents(ctx, { W, H, cx, cy, R, mode }) {
+function drawCurrents(ctx, { W, H, cx, cy, R, mode, s = 1 }) {
   const dark = mode === 'dark';
   const rnd = mulberry32(5);
   const far = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy));
@@ -247,7 +254,7 @@ function drawCurrents(ctx, { W, H, cx, cy, R, mode }) {
         if (px !== null) {
           const life = k / steps; // in from nothing at the mark, brightest a little way out, then gone
           const a = Math.min(1, life * 7) * (1 - life) ** 1.6 * alpha;
-          ctx.strokeStyle = rgba(ringColor(turn(x - cx, y - cy)), a * (dark ? 1 : 0.9));
+          ctx.strokeStyle = rgba(ringColor(turn(x - cx, y - cy)), a * (dark ? 1 : 0.9) * s);
           ctx.lineWidth = width;
           ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
         }
@@ -265,7 +272,7 @@ const useUnique = (prefix) => React.useState(() => { unique += 1; return `${pref
 
 // Synapse (SVG)
 function Synapse({ g }) {
-  const { W, H, cx, cy, R, row, mode } = g;
+  const { W, H, cx, cy, R, row, mode, s = 1 } = g;
   const dark = mode === 'dark';
   const model = React.useMemo(() => {
     const rnd = mulberry32(7);
@@ -308,7 +315,7 @@ function Synapse({ g }) {
     return { nodes, edges };
   }, [W, H, cx, cy, R, row]);
   const id = useUnique('bd-syn'); // React 16.8 has no useId
-  const lineA = dark ? 0.55 : 0.5;
+  const lineA = (dark ? 0.55 : 0.5) * s;
   return (
     <svg className="bd-layer" width={ W } height={ H } viewBox={ `0 0 ${W} ${H}` }>
       <defs>
@@ -325,15 +332,16 @@ function Synapse({ g }) {
       { model.edges.map(([i, j, w], k) => (
         <line key={ k } x1={ model.nodes[i].x } y1={ model.nodes[i].y } x2={ model.nodes[j].x } y2={ model.nodes[j].y } stroke={ `url(#${id}e${k})` } strokeWidth={ 0.6 + w * 0.6 } strokeOpacity={ lineA * (0.35 + w * 0.65) } />
       )) }
-      { dark && model.nodes.map((n, k) => <circle key={ `h${k}` } cx={ n.x } cy={ n.y } r={ n.r * 2.6 } fill={ rgba(n.c, 0.16) } />) }
-      { model.nodes.map((n, k) => <circle key={ k } cx={ n.x } cy={ n.y } r={ n.r } fill={ rgba(n.c, dark ? 0.95 : 0.85) } />) }
+      { dark && model.nodes.map((n, k) => <circle key={ `h${k}` } cx={ n.x } cy={ n.y } r={ n.r * 2.6 } fill={ rgba(n.c, 0.16 * s) } />) }
+      { model.nodes.map((n, k) => <circle key={ k } cx={ n.x } cy={ n.y } r={ n.r } fill={ rgba(n.c, (dark ? 0.95 : 0.85) * s) } />) }
     </svg>
   );
 }
 
 // Blueprint (SVG over a CSS grid)
 function Blueprint({ g }) {
-  const { W, H, cx, cy, R } = g;
+  const { W, H, cx, cy, R, s = 1 } = g;
+  const o = (a) => clamp(a * s, 0, 1); // strength
   const roomy = W >= 600 && R >= 60; // the measurements need room
   const rings = [
     { r: R, dash: null, a: 0.5 },
@@ -346,35 +354,35 @@ function Blueprint({ g }) {
     const a = (i / 72) * Math.PI * 2;
     const long = i % 6 === 0;
     const r1 = R * 1.618; const r2 = r1 + (long ? 10 : 5);
-    ticks.push(<line key={ i } x1={ cx + Math.cos(a) * r1 } y1={ cy + Math.sin(a) * r1 } x2={ cx + Math.cos(a) * r2 } y2={ cy + Math.sin(a) * r2 } strokeOpacity={ long ? 0.5 : 0.3 } />);
+    ticks.push(<line key={ i } x1={ cx + Math.cos(a) * r1 } y1={ cy + Math.sin(a) * r1 } x2={ cx + Math.cos(a) * r2 } y2={ cy + Math.sin(a) * r2 } strokeOpacity={ o(long ? 0.5 : 0.3) } />);
   }
   const diag = [45, 135, 225, 315].map((deg) => {
     const a = (deg * Math.PI) / 180;
-    return <line key={ deg } x1={ cx + Math.cos(a) * R * 1.25 } y1={ cy + Math.sin(a) * R * 1.25 } x2={ cx + Math.cos(a) * R * 3.4 } y2={ cy + Math.sin(a) * R * 3.4 } strokeDasharray="2 6" strokeOpacity={ 0.28 } />;
+    return <line key={ deg } x1={ cx + Math.cos(a) * R * 1.25 } y1={ cy + Math.sin(a) * R * 1.25 } x2={ cx + Math.cos(a) * R * 3.4 } y2={ cy + Math.sin(a) * R * 3.4 } strokeDasharray="2 6" strokeOpacity={ o(0.28) } />;
   });
   const corner = Math.min(14, R * 0.2);
   const brackets = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => (
-    <path key={ `${sx}${sy}` } d={ `M${cx + sx * R} ${cy + sy * R - sy * corner} V${cy + sy * R} H${cx + sx * R - sx * corner}` } strokeOpacity={ 0.6 } />
+    <path key={ `${sx}${sy}` } d={ `M${cx + sx * R} ${cy + sy * R - sy * corner} V${cy + sy * R} H${cx + sx * R - sx * corner}` } strokeOpacity={ o(0.6) } />
   ));
   const dimX = cx - R * 1.618 - 28;
   const size = Math.round(R * 2);
   return (
     <svg className="bd-layer bd-blueprint" width={ W } height={ H } viewBox={ `0 0 ${W} ${H}` } fill="none" stroke="currentColor" strokeWidth="1">
-      <line x1="0" y1={ cy } x2={ W } y2={ cy } strokeDasharray="6 6" strokeOpacity={ 0.28 } />
-      <line x1={ cx } y1="0" x2={ cx } y2={ H } strokeDasharray="6 6" strokeOpacity={ 0.28 } />
+      <line x1="0" y1={ cy } x2={ W } y2={ cy } strokeDasharray="6 6" strokeOpacity={ o(0.28) } />
+      <line x1={ cx } y1="0" x2={ cx } y2={ H } strokeDasharray="6 6" strokeOpacity={ o(0.28) } />
       { diag }
-      { rings.map((ring) => <circle key={ ring.r } cx={ cx } cy={ cy } r={ ring.r } strokeDasharray={ ring.dash || undefined } strokeOpacity={ ring.a } />) }
+      { rings.map((ring) => <circle key={ ring.r } cx={ cx } cy={ cy } r={ ring.r } strokeDasharray={ ring.dash || undefined } strokeOpacity={ o(ring.a) } />) }
       { ticks }
       { brackets }
-      <path d={ `M${cx - 6} ${cy} H${cx + 6} M${cx} ${cy - 6} V${cy + 6}` } strokeOpacity={ 0.7 } />
-      <circle cx={ cx } cy={ cy } r="3" strokeOpacity={ 0.7 } />
+      <path d={ `M${cx - 6} ${cy} H${cx + 6} M${cx} ${cy - 6} V${cy + 6}` } strokeOpacity={ o(0.7) } />
+      <circle cx={ cx } cy={ cy } r="3" strokeOpacity={ o(0.7) } />
       { roomy && (
-        <g strokeOpacity={ 0.55 }>
+        <g strokeOpacity={ o(0.55) }>
           <path d={ `M${dimX - 5} ${cy - R} H${dimX + 5} M${dimX - 5} ${cy + R} H${dimX + 5} M${dimX} ${cy - R} V${cy + R}` } />
           <path d={ `M${cx - R} ${cy - R - 22} V${cy - R - 12} M${cx + R} ${cy - R - 22} V${cy - R - 12} M${cx - R} ${cy - R - 17} H${cx + R}` } />
         </g>
       ) }
-      <g className="bd-blueprint-label" stroke="none" fill="currentColor" fillOpacity={ 0.85 }>
+      <g className="bd-blueprint-label" stroke="none" fill="currentColor" fillOpacity={ o(0.85) }>
         { roomy && <text x={ dimX - 8 } y={ cy } textAnchor="end" dominantBaseline="middle">{ size }</text> }
         { roomy && <text x={ cx } y={ cy - R - 28 } textAnchor="middle">{ `${size} × ${size}` }</text> }
         <text x={ cx + R * 1.618 * 0.72 + 10 } y={ cy - R * 1.618 * 0.72 - 6 }>φ 1.618</text>
@@ -398,7 +406,7 @@ function PulseField({ g, wave }) {
   const baseRef = React.useRef(null);
   const liveRef = React.useRef(null);
   const still = useStill();
-  const { W, H, cx, cy, R, mode, word } = g;
+  const { W, H, cx, cy, R, mode, word, s = 1 } = g;
   const dark = mode === 'dark';
   const { step, x0, y0 } = gridOf(g);
 
@@ -408,14 +416,14 @@ function PulseField({ g, wave }) {
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     const ctx = c.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = rgba(dotInk(dark), dark ? 0.16 : 0.12);
+    ctx.fillStyle = rgba(dotInk(dark), (dark ? 0.16 : 0.12) * s);
     for (let y = y0; y < H; y += step) {
       for (let x = x0; x < W; x += step) {
         if (Math.hypot(x - cx, y - cy) / R < 1.08 || inBox(word, x, y)) continue;
         ctx.fillRect(x - 1, y - 1, 2, 2);
       }
     }
-  }, [W, H, cx, cy, R, dark, step, x0, y0, word]);
+  }, [W, H, cx, cy, R, dark, step, x0, y0, word, s]);
 
   React.useEffect(() => {
     const c = liveRef.current;
@@ -465,7 +473,7 @@ function PulseField({ g, wave }) {
         if (u < 0) continue;
         if (u >= 1) { spawn(p, t, false); continue; }
         const env = u < 0.25 ? ease(u / 0.25) : u > 0.62 ? ease((1 - u) / 0.38) : 1;
-        const a = env * p.peak * (dark ? 1 : 0.9);
+        const a = env * p.peak * (dark ? 1 : 0.9) * s;
         const size = (p.big ? 6 : 4) * (0.45 + 0.55 * env);
         const col = ringColor(p.th + p.hue + p.sweep * u + t * 0.008);
         if (dark && p.big) { ctx.shadowColor = rgba(col, a); ctx.shadowBlur = 10; } else ctx.shadowBlur = 0;
@@ -491,7 +499,7 @@ function PulseField({ g, wave }) {
     io.observe(c);
     run();
     return () => { stop(); io.disconnect(); };
-  }, [W, H, cx, cy, R, dark, step, x0, y0, word, still, wave]);
+  }, [W, H, cx, cy, R, dark, step, x0, y0, word, still, wave, s]);
 
   return (
     <>
@@ -504,14 +512,22 @@ function PulseField({ g, wave }) {
 
 const PAINTERS = { pixels: drawPixels, ripples: drawRipples, currents: drawCurrents };
 
-/** One background's layers for a frame measured as `g`. */
+/** One background's layers for a frame measured as `g` (g.s: its strength). */
 function Layers({ id, g, wave = false }) {
+  if (id === NO_BACKDROP.id) return null;
   if (id === 'pulse-field') return <PulseField g={ g } wave={ wave } />;
   if (id === 'synapse') return <Synapse g={ g } />;
   if (id === 'blueprint') return <><div className="bd-layer bd-grid" /><Blueprint g={ g } /></>;
   if (id === 'aurora') return <div className="bd-layer bd-aurora" />;
   return <Paint g={ g } draw={ PAINTERS[id] } />;
 }
+
+// The front page keeps its hero's soft glow (.hh-glow) under every background but
+// Aurora and Pulse field, which carry their own colors. A preview draws the same glow.
+const GLOWLESS = ['aurora', 'pulse-field'];
+
+/** The measured frame with the strength in it, so a change of strength redraws. */
+const useStrong = (g, s) => React.useMemo(() => (g ? { ...g, s } : null), [g, s]);
 
 // A soft-edged clear box behind "NURVUS UI" for the line-drawn backgrounds,
 // as a mask image (the colors of Aurora and Pulse field may sit behind it).
@@ -528,6 +544,7 @@ function holeMask({ W, H, word }) {
 
 function frameStyle(g, id) {
   return {
+    '--s': g.s ?? 1,
     '--bd-cx': `${g.cx}px`,
     '--bd-cy': `${g.cy}px`,
     '--bd-r': `${g.R}px`,
@@ -542,8 +559,8 @@ function frameStyle(g, id) {
  * top, in a portal on <body> so it spans the full width under the header.
  */
 export function HomeBackdrop() {
-  const id = useBackdrop();
-  const g = useGeometry(() => ({
+  const { id, strength } = useBackdrop();
+  const measured = useGeometry(() => ({
     frame: null,
     mark: document.querySelector('.hh .hh-mark'),
     word: document.querySelector('.hh .hh-name .nv-wordmark'),
@@ -551,11 +568,12 @@ export function HomeBackdrop() {
     bottom: document.querySelector('.hh'),
     main: window.matchMedia('(min-width: 761px)').matches ? document.querySelector('.dx-main') : null,
   }));
+  const g = useStrong(measured, strength);
   React.useEffect(() => {
     document.body.setAttribute('data-backdrop', id);
     return () => document.body.removeAttribute('data-backdrop');
   }, [id]);
-  if (!g) return null;
+  if (!g || id === NO_BACKDROP.id) return null; // None: only the hero's own glow
   return createPortal(
     <div className="bd bd-page" data-bg={ id } data-hole={ HOLED.includes(id) && g.word ? '' : undefined } aria-hidden="true" style={ { ...frameStyle(g, id), height: g.H, '--bd-left': `${g.left}px` } }>
       <Layers id={ id } g={ g } wave />
@@ -564,16 +582,22 @@ export function HomeBackdrop() {
   );
 }
 
-/** One background in a box with the mark and the name, as on the front page (Brand > Backgrounds). */
-export function BackdropPreview({ id, children }) {
+/**
+ * One background in a box with the mark and the name, as on the front page
+ * (Brand > Backgrounds): the hero's glow where the front page keeps it, at the
+ * strength given. `big`: the wide one at the top of the section.
+ */
+export function BackdropPreview({ id, strength = 1, big = false, children }) {
   const stage = React.useRef(null);
-  const g = useGeometry(() => ({
+  const measured = useGeometry(() => ({
     frame: stage.current,
     mark: stage.current?.querySelector('.bd-preview-mark'),
     word: stage.current?.querySelector('.nv-wordmark'),
   }));
+  const g = useStrong(measured, strength);
   return (
-    <div ref={ stage } className="bd-preview">
+    <div ref={ stage } className="bd-preview" data-size={ big ? 'big' : undefined }>
+      { g && !GLOWLESS.includes(id) && <div className="bd-glow" aria-hidden="true" style={ { '--bd-cx': `${g.cx}px`, '--bd-cy': `${g.cy}px`, '--bd-r': `${g.R}px` } } /> }
       { g && (
         <div className="bd" data-bg={ id } data-hole={ HOLED.includes(id) && g.word ? '' : undefined } aria-hidden="true" style={ frameStyle(g, id) }>
           <Layers id={ id } g={ g } />

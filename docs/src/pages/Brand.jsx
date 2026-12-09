@@ -1,8 +1,8 @@
 import React from 'react';
-import { Table } from '@nurvus/ui';
+import { Button, Table } from '@nurvus/ui';
 import Logo, { Wordmark, LOGO_MOTIONS } from '../components/Logo';
 import MotionToggle from '../components/MotionToggle';
-import { BACKDROPS, DEFAULT_BACKDROP, BackdropPreview, setBackdrop, useBackdrop } from '../components/Backdrop';
+import { BACKDROPS, DEFAULT_BACKDROP, NO_BACKDROP, STRENGTH, BackdropPreview, setBackdrop, useBackdrop } from '../components/Backdrop';
 import { useBrandFx, Burst } from '../components/brandFx';
 import { DEMO } from '../demo';
 import { href } from '../router';
@@ -152,10 +152,71 @@ function FxCard({ kind }) {
 
 const SIZES = [16, 24, 32, 48, 64, 96];
 
+// A button's label is Title Case (Patterns > Writing): "Pulse Field", "Show on the Front Page".
+const titleCase = (name) => name.replace(/\b\w/g, (c) => c.toUpperCase());
+const percent = (s) => `${Math.round(s * 100)}%`;
+
+/**
+ * Brand > Backgrounds, first: one wide preview of the front page's top, and under
+ * it the bar that picks what it shows (the seven, or None) and how strong. The
+ * pick shows here; "Show on the Front Page" puts it there, until a reload.
+ */
+function BackdropStudio() {
+  const front = useBackdrop();
+  const [pick, setPick] = React.useState(front.id);
+  const [strength, setStrength] = React.useState(front.strength);
+  const options = [BACKDROPS[0], NO_BACKDROP, ...BACKDROPS.slice(1)];
+  const picked = options.find((o) => o.id === pick) || options[0];
+  const none = pick === NO_BACKDROP.id;
+  const onFront = front.id === pick && (none || front.strength === strength);
+  const show = () => { setBackdrop(pick, strength); window.location.hash = href(); };
+  return (
+    <div className="br-studio" data-backdrop={ pick }>
+      <BackdropPreview id={ pick } strength={ strength } big>
+        <Logo id="br-bd-studio" className="bd-preview-mark" />
+        <Wordmark />
+      </BackdropPreview>
+      <div className="br-bar">
+        <div className="br-bar-row">
+          <span className="br-bar-label" id="br-bar-label">Background</span>
+          <div className="br-bar-options" role="group" aria-labelledby="br-bar-label">
+            { options.map((o) => (
+              <Button key={ o.id } size="small" type={ o.id === pick ? 'primary' : 'secondary' } aria-pressed={ o.id === pick } onClick={ () => setPick(o.id) }>
+                { titleCase(o.name) }
+              </Button>
+            )) }
+          </div>
+        </div>
+        <div className="br-bar-row">
+          <span className="br-bar-strength">
+            <label className="br-bar-label" htmlFor="br-bar-strength">Strength</label>
+            <input
+              id="br-bar-strength"
+              type="range"
+              min={ STRENGTH.min }
+              max={ STRENGTH.max }
+              step={ STRENGTH.step }
+              value={ strength }
+              disabled={ none }
+              aria-valuetext={ percent(strength) }
+              onChange={ (e) => setStrength(Number(e.target.value)) }
+            />
+            <output htmlFor="br-bar-strength">{ none ? 'None' : percent(strength) }</output>
+          </span>
+          { onFront
+            ? <span className="br-backdrop-on">On the front page</span>
+            : <Button size="small" type="secondary" onClick={ show }>Show on the Front Page</Button> }
+        </div>
+        <p className="br-bar-about">{ picked.about }</p>
+      </div>
+    </div>
+  );
+}
+
 /** One background, drawn live around a still mark and the name, with the button that puts it on the front page. */
-function BackdropCard({ backdrop, current }) {
+function BackdropCard({ backdrop, front }) {
   const isDefault = backdrop.id === DEFAULT_BACKDROP;
-  const show = () => { setBackdrop(backdrop.id); window.location.hash = href(); };
+  const show = () => { setBackdrop(backdrop.id, front.strength); window.location.hash = href(); };
   return (
     <figure className="br-backdrop" data-backdrop={ backdrop.id }>
       <BackdropPreview id={ backdrop.id }>
@@ -165,9 +226,9 @@ function BackdropCard({ backdrop, current }) {
       <figcaption>
         <span className="br-motion-head">
           <strong>{ backdrop.name }{ isDefault && <span className="br-backdrop-default"> (default)</span> }</strong>
-          { current
+          { front.id === backdrop.id
             ? <span className="br-backdrop-on">On the front page</span>
-            : <button type="button" className="at-replay" onClick={ show }>Show on the front page</button> }
+            : <Button size="small" type="secondary" onClick={ show }>Show on the Front Page</Button> }
         </span>
         <span>{ backdrop.about }</span>
       </figcaption>
@@ -176,11 +237,15 @@ function BackdropCard({ backdrop, current }) {
 }
 
 function Backgrounds() {
-  const current = useBackdrop();
+  const front = useBackdrop();
   return (
-    <div className="br-backdrops">
-      { BACKDROPS.map((b) => <BackdropCard key={ b.id } backdrop={ b } current={ b.id === current } />) }
-    </div>
+    <>
+      <BackdropStudio />
+      <h3 className="gd-h3">All seven</h3>
+      <div className="br-backdrops">
+        { BACKDROPS.map((b) => <BackdropCard key={ b.id } backdrop={ b } front={ front } />) }
+      </div>
+    </>
   );
 }
 
@@ -352,8 +417,9 @@ export default function Brand() {
         The home page sits on Pulse field: the 8px grid over the brand's six colors, where pixels light up near the
         mark, drift through the logo's colors and fade out. Six still backgrounds were drawn with it, each from the
         logo's colors or the grid. Every one is drawn around the mark, keeps clear of the name, and fades out under the
-        words, so text on it keeps its contrast. Show one on the front page to see it full size; it stays until you
-        reload. Pulse field stands still under Pause motion and when the system asks for less motion.
+        words, so text on it keeps its contrast. Pick one in the bar to see it here, at any strength, or None for the
+        hero's own glow; Show on the Front Page puts it there until you reload. Pulse field stands still under Pause
+        motion and when the system asks for less motion.
       </p>
       <div className="at-controls"><MotionToggle /></div>
       <Backgrounds />

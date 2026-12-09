@@ -52,8 +52,8 @@ div.bd-layer { inset: 0; }
 // Blueprint: an 8px grid with a 32px major line, one through the mark's
 // center, fading out from the mark; the drawing in the theme's accent.
 .bd-grid {
-  --minor: color-mix(in srgb, var(--nv-accent) 7%, transparent);
-  --major: color-mix(in srgb, var(--nv-accent) 14%, transparent);
+  --minor: color-mix(in srgb, var(--nv-accent) calc(7% * var(--s, 1)), transparent);
+  --major: color-mix(in srgb, var(--nv-accent) calc(14% * var(--s, 1)), transparent);
   background-image:
     linear-gradient(to right, var(--major) 1px, transparent 1px),
     linear-gradient(to bottom, var(--major) 1px, transparent 1px),
@@ -78,7 +78,7 @@ div.bd-layer { inset: 0; }
 }
 
 .bd-aurora {
-  --a: 0.34;
+  --a: calc(var(--s, 1) * 0.34); // --s: the strength picked on Brand (1 = as designed)
   background:
     blob(2.6, 2.2, -1.25, 0.95, "238 116 184"),
     blob(2.3, 2.7, -1.85, -0.15, "146 60 233"),
@@ -97,12 +97,12 @@ div.bd-layer { inset: 0; }
   }
 }
 
-html[data-mode="dark"] .bd-aurora { --a: 0.4; }
+html[data-mode="dark"] .bd-aurora { --a: calc(var(--s, 1) * 0.4); }
 html[data-mode="dark"] .bd-aurora::after { opacity: 0.16; }
 
 // Under Pulse field the colors step back a little, so the pixels lead.
-.bd[data-bg="pulse-field"] .bd-aurora { --a: 0.26; }
-html[data-mode="dark"] .bd[data-bg="pulse-field"] .bd-aurora { --a: 0.3; }
+.bd[data-bg="pulse-field"] .bd-aurora { --a: calc(var(--s, 1) * 0.26); }
+html[data-mode="dark"] .bd[data-bg="pulse-field"] .bd-aurora { --a: calc(var(--s, 1) * 0.3); }
 
 // Aurora and Pulse field carry their own glow; the others keep the hero's soft one.
 body[data-backdrop="aurora"] .hh-glow,
@@ -132,3 +132,37 @@ body[data-backdrop="pulse-field"] .hh-glow { display: none; }
 
 .bd-preview-mark { width: 96px; height: 96px; }
 .bd-preview-hero .nv-wordmark { height: 0.78em; font-size: 22px; }
+
+// The wide preview at the top of Brand > Backgrounds.
+.bd-preview[data-size="big"] {
+  height: 360px;
+
+  .bd-preview-hero { gap: 18px; }
+  .bd-preview-mark { width: 150px; height: 150px; }
+  .nv-wordmark { font-size: 34px; }
+}
+
+@media (max-width: 760px) {
+  .bd-preview[data-size="big"] {
+    height: 280px;
+
+    .bd-preview-mark { width: 112px; height: 112px; }
+    .nv-wordmark { font-size: 26px; }
+  }
+}
+
+// The hero's soft glow (HomeHero.scss .hh-glow), drawn in a preview where the
+// front page keeps it: the same two washes, sized to the preview's mark.
+.bd-glow {
+  position: absolute;
+  top: var(--bd-cy);
+  left: var(--bd-cx);
+  z-index: 0;
+  width: calc(var(--bd-r) * 8);
+  height: calc(var(--bd-r) * 4.4);
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--nv-accent) 22%, transparent), transparent 70%) 35% 55% / 60% 80% no-repeat,
+    radial-gradient(closest-side, color-mix(in srgb, var(--nv-info) 18%, transparent), transparent 70%) 65% 45% / 60% 80% no-repeat;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
