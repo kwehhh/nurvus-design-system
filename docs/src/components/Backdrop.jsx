@@ -1,5 +1,5 @@
 import React from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 import './Backdrop.scss';
 
 // The front page's background (2026-12-08). By default Pulse field: the 8px
@@ -95,50 +95,101 @@ const inBox = (box, x, y, px = 20, py = 12) => box && x > box[0] - px && x < box
 /**
  * Where the mark is and how big, where "NURVUS UI" is, where the words start,
  * and the mode, in the frame's own pixels. `frame` null = the whole page.
- * Settles 120ms after the last change (the sidebar's slide is one change).
+ *
+ * While the layout moves (the sidebar's slide, a window being resized) it
+ * measures every frame and moves what is drawn with the mark (--bd-dx, --bd-dy
+ * on the frame), with the sidebar's edge and the words' row (--bd-left-now,
+ * --bd-row-now); it redraws only once nothing has moved for 3 frames, then
+ * clears those. 8 Dec 2026, the user: "when you show and hide the sidebar.. the
+ * animation flickers and takes a moment to reload". It used to wait 120ms after
+ * the last change: the slide ended at ~224ms, the background jumped at ~389ms.
+ * Returns [g, frame]: the geometry, and a ref for the frame's element.
  */
 function useGeometry(find) {
   const [g, setG] = React.useState(null);
+  const frameRef = React.useRef(null);
   React.useLayoutEffect(() => {
-    let last = '';
-    let timer = 0;
-    const measure = () => {
+    let shown = null; // what is drawn: { g, x, y } (x, y: the mark's exact center then)
+    let raf = 0; let calm = 0; let lastKey = '';
+    const read = () => {
       const { frame, mark, word, row, bottom, main } = find();
-      if (!mark) return;
+      if (!mark) return null;
       const page = !frame;
       const f = page ? { left: -window.scrollX, top: -window.scrollY } : frame.getBoundingClientRect();
       const m = mark.getBoundingClientRect();
       const w = word && word.getBoundingClientRect();
-      const next = {
-        W: Math.round(page ? document.documentElement.clientWidth : f.width),
-        H: Math.round(page ? bottom.getBoundingClientRect().bottom - f.top + 40 : f.height),
-        cx: Math.round(m.left - f.left + m.width / 2),
-        cy: Math.round(m.top - f.top + m.height / 2),
-        R: m.width / 2,
-        row: row ? Math.round(row.getBoundingClientRect().top - f.top) : null,
-        word: w ? [Math.round(w.left - f.left), Math.round(w.top - f.top), Math.round(w.width), Math.round(w.height)] : null,
-        // the sidebar's edge (0 when it is shut or a drawer)
-        left: main ? Math.max(0, Math.round(main.getBoundingClientRect().left)) : 0,
-        mode: document.documentElement.getAttribute('data-mode') === 'dark' ? 'dark' : 'light',
+      const x = m.left - f.left + m.width / 2;
+      const y = m.top - f.top + m.height / 2;
+      return {
+        x,
+        y,
+        g: {
+          W: Math.round(page ? document.documentElement.clientWidth : f.width),
+          H: Math.round(page ? bottom.getBoundingClientRect().bottom - f.top + 40 : f.height),
+          cx: Math.round(x),
+          cy: Math.round(y),
+          R: m.width / 2,
+          row: row ? Math.round(row.getBoundingClientRect().top - f.top) : null,
+          word: w ? [Math.round(w.left - f.left), Math.round(w.top - f.top), Math.round(w.width), Math.round(w.height)] : null,
+          // the sidebar's edge (0 when it is shut or a drawer)
+          left: main ? Math.max(0, Math.round(main.getBoundingClientRect().left)) : 0,
+          mode: document.documentElement.getAttribute('data-mode') === 'dark' ? 'dark' : 'light',
+        },
       };
-      const key = JSON.stringify(next);
-      if (key !== last) { last = key; setG(next); }
     };
-    const soon = () => { clearTimeout(timer); timer = setTimeout(measure, 120); };
-    measure();
-    const ro = new ResizeObserver(soon);
-    const { frame, bottom } = find();
-    ro.observe(frame || document.documentElement);
+    const LIVE = ['--bd-dx', '--bd-dy', '--bd-left-now', '--bd-row-now'];
+    // Draw what is there now (a synchronous render: the canvases redraw before the
+    // next paint, in the same frame as the move is taken off).
+    const settle = (r, sync) => {
+      if (JSON.stringify(r.g) !== JSON.stringify(shown && shown.g)) {
+        shown = r;
+        if (sync) flushSync(() => setG(r.g)); else setG(r.g);
+      }
+      const el = frameRef.current;
+      if (el) LIVE.forEach((v) => el.style.removeProperty(v));
+    };
+    // Between redraws: move what is drawn to where the mark is now.
+    const follow = () => {
+      const r = read();
+      if (!r) return null;
+      if (!shown) { settle(r, false); return r; }
+      const el = frameRef.current;
+      if (el) {
+        el.style.setProperty('--bd-dx', `${(r.x - shown.x).toFixed(2)}px`);
+        el.style.setProperty('--bd-dy', `${(r.y - shown.y).toFixed(2)}px`);
+        el.style.setProperty('--bd-left-now', `${r.g.left}px`);
+        if (r.g.row != null) el.style.setProperty('--bd-row-now', `${r.g.row}px`);
+      }
+      return r;
+    };
+    const frame = () => {
+      raf = 0;
+      const r = follow();
+      if (!r) return;
+      const key = JSON.stringify([r.g, Math.round(r.x * 4), Math.round(r.y * 4)]);
+      calm = key === lastKey ? calm + 1 : 0;
+      lastKey = key;
+      if (calm >= 3) { settle(r, true); return; }
+      raf = requestAnimationFrame(frame);
+    };
+    // Something moved (or may have): follow it in this frame, then every frame.
+    const wake = () => { calm = 0; follow(); if (!raf) raf = requestAnimationFrame(frame); };
+    const r0 = read();
+    if (r0) settle(r0, false);
+    const ro = new ResizeObserver(wake);
+    const { frame: box, bottom } = find();
+    ro.observe(box || document.documentElement);
     if (bottom) ro.observe(bottom);
-    const main = !frame && document.querySelector('.dx-main'); // the sidebar opening narrows it
+    const main = !box && document.querySelector('.dx-main'); // the sidebar opening narrows it
     if (main) ro.observe(main);
-    const mo = new MutationObserver(measure);
+    // The mode: redraw at once, with the rest of the page.
+    const mo = new MutationObserver(() => { const r = read(); if (r) settle(r, false); });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-theme'] });
-    window.addEventListener('resize', soon);
-    document.fonts?.ready.then(measure);
-    return () => { ro.disconnect(); mo.disconnect(); window.removeEventListener('resize', soon); clearTimeout(timer); };
+    window.addEventListener('resize', wake);
+    document.fonts?.ready.then(wake);
+    return () => { ro.disconnect(); mo.disconnect(); window.removeEventListener('resize', wake); cancelAnimationFrame(raf); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  return g;
+  return [g, frameRef];
 }
 
 /** True under Pause motion (html[data-motion="paused"]) or the system's reduced motion. */
@@ -156,10 +207,10 @@ function useStill() {
   return still;
 }
 
-/** A canvas the size of the frame, drawn once per size and mode. */
+/** A canvas the size of the frame, drawn once per size and mode (before the paint: resizing a canvas clears it). */
 function Paint({ g, draw }) {
   const ref = React.useRef(null);
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const c = ref.current;
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     c.width = Math.round(g.W * dpr);
@@ -399,7 +450,9 @@ function Blueprint({ g }) {
 // light up somewhere else near the mark, drifting through the logo's colors as
 // they live. On the front page the first ones arrive in a wave from the mark,
 // once a visit. ~30 frames a second, only while it is on screen; still under
-// Pause motion and reduced motion.
+// Pause motion and reduced motion. A redraw (the sidebar's slide, a resize, the
+// mode) keeps the lit pixels where they are around the mark, mid-life: only
+// those that no longer fit (in the mark, behind the name, off the edge) go.
 let waveDone = false;
 
 function PulseField({ g, wave }) {
@@ -409,8 +462,9 @@ function PulseField({ g, wave }) {
   const { W, H, cx, cy, R, mode, word, s = 1 } = g;
   const dark = mode === 'dark';
   const { step, x0, y0 } = gridOf(g);
+  const life = React.useRef(null); // the lit pixels and their clock, kept across redraws
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const c = baseRef.current;
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
@@ -425,13 +479,14 @@ function PulseField({ g, wave }) {
     }
   }, [W, H, cx, cy, R, dark, step, x0, y0, word, s]);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const c = liveRef.current;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     const ctx = c.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const rnd = mulberry32(23);
+    const kept = life.current;
+    const rnd = kept ? kept.rnd : mulberry32(23);
     // Where a pixel may light: mostly a ring just outside the mark, in an
     // eight-way burst; never in the mark or behind "NURVUS UI", rarely under the header.
     const cells = []; const cum = []; let total = 0;
@@ -460,38 +515,62 @@ function PulseField({ g, wave }) {
       p.sweep = (rnd() < 0.5 ? -1 : 1) * (0.18 + rnd() * 0.22); // how far it travels through the colors
       p.t0 = arriving ? t + ((p.d - 1.08) * R) / 650 + rnd() * 0.45 : t + rnd() * 1.2;
     };
-    const pool = Array.from({ length: clamp(Math.round(total * 0.62), 12, 340) }, () => ({}));
-    const arriving = wave && !waveDone && !still;
-    if (wave) waveDone = true;
-    pool.forEach((p) => spawn(p, 0, arriving));
-    if (!arriving) pool.forEach((p) => { p.t0 = -rnd() * p.life; }); // already mid-life
+    const size = clamp(Math.round(total * 0.62), 12, 340);
+    let pool;
+    if (kept) {
+      // The same pixels, moved with the mark; one that no longer fits lights up elsewhere later.
+      const dx = cx - kept.cx; const dy = cy - kept.cy;
+      pool = kept.pool;
+      for (const p of pool) {
+        p.x += dx; p.y += dy;
+        p.d = Math.hypot(p.x - cx, p.y - cy) / R;
+        if (p.d < 1.08 || inBox(word, p.x, p.y) || p.x < 0 || p.x > W || p.y < 0 || p.y > H) spawn(p, kept.clock, false);
+      }
+      while (pool.length < size) { const p = {}; spawn(p, kept.clock, false); pool.push(p); } // more room: new ones fade in
+    } else {
+      pool = Array.from({ length: size }, () => ({}));
+      const arriving = wave && !waveDone && !still;
+      if (wave) waveDone = true;
+      pool.forEach((p) => spawn(p, 0, arriving));
+      if (!arriving) pool.forEach((p) => { p.t0 = -rnd() * p.life; }); // already mid-life
+    }
+    const st = { pool, rnd, cx, cy, clock: kept ? kept.clock : 0 };
+    life.current = st;
 
     const draw = (t, frozen) => {
       ctx.clearRect(0, 0, W, H);
-      for (const p of pool) {
+      let gone = false;
+      for (const p of st.pool) {
         const u = frozen ? 0.45 : (t - p.t0) / p.life;
         if (u < 0) continue;
-        if (u >= 1) { spawn(p, t, false); continue; }
+        if (u >= 1) {
+          // less room (the pool is bigger than the frame needs): let it go at the end of its life
+          if (st.pool.length > size && !gone) { p.gone = true; gone = true; continue; }
+          spawn(p, t, false); continue;
+        }
         const env = u < 0.25 ? ease(u / 0.25) : u > 0.62 ? ease((1 - u) / 0.38) : 1;
         const a = env * p.peak * (dark ? 1 : 0.9) * s;
-        const size = (p.big ? 6 : 4) * (0.45 + 0.55 * env);
+        const dot = (p.big ? 6 : 4) * (0.45 + 0.55 * env);
         const col = ringColor(p.th + p.hue + p.sweep * u + t * 0.008);
         if (dark && p.big) { ctx.shadowColor = rgba(col, a); ctx.shadowBlur = 10; } else ctx.shadowBlur = 0;
         ctx.fillStyle = rgba(col, a);
-        ctx.beginPath(); ctx.roundRect(p.x - size / 2, p.y - size / 2, size, size, 1); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(p.x - dot / 2, p.y - dot / 2, dot, dot, 1); ctx.fill();
       }
       ctx.shadowBlur = 0;
+      if (gone) st.pool = st.pool.filter((p) => !p.gone);
     };
 
+    // Drawn now, before the paint (resizing the canvas cleared it).
     if (still) { draw(0, true); return undefined; }
-    let raf = 0; let last = 0; let clock = 0; let onScreen = true;
+    draw(st.clock, false);
+    let raf = 0; let last = 0; let onScreen = true;
     const tick = (ms) => {
       raf = requestAnimationFrame(tick);
-      if (!last) { last = ms; draw(clock, false); return; }
+      if (!last) { last = ms; return; }
       if (ms - last < 32) return; // ~30 frames a second is plenty for a fade
-      clock += Math.min(0.1, (ms - last) / 1000);
+      st.clock += Math.min(0.1, (ms - last) / 1000);
       last = ms;
-      draw(clock, false);
+      draw(st.clock, false);
     };
     const run = () => { if (!raf && onScreen) { last = 0; raf = requestAnimationFrame(tick); } };
     const stop = () => { cancelAnimationFrame(raf); raf = 0; };
@@ -526,8 +605,17 @@ function Layers({ id, g, wave = false }) {
 // Aurora and Pulse field, which carry their own colors. A preview draws the same glow.
 const GLOWLESS = ['aurora', 'pulse-field'];
 
-/** The measured frame with the strength in it, so a change of strength redraws. */
-const useStrong = (g, s) => React.useMemo(() => (g ? { ...g, s } : null), [g, s]);
+/**
+ * The measured frame with the strength in it, so a change of strength redraws;
+ * `pad`: drawn that far past each side (px), so moving it with the mark (the
+ * sidebar's slide) never shows its edge. Inside .bd-shift: x counts from its left.
+ */
+const useStrong = (g, s, pad = 0) => React.useMemo(() => (g ? {
+  ...g, s, W: g.W + 2 * pad, cx: g.cx + pad, word: g.word && [g.word[0] + pad, ...g.word.slice(1)],
+} : null), [g, s, pad]);
+
+// On a desk the sidebar's slide moves the mark by half its 240px: 160 covers it.
+const SLIDE_ROOM = 160;
 
 // A soft-edged clear box behind "NURVUS UI" for the line-drawn backgrounds,
 // as a mask image (the colors of Aurora and Pulse field may sit behind it).
@@ -560,7 +648,7 @@ function frameStyle(g, id) {
  */
 export function HomeBackdrop() {
   const { id, strength } = useBackdrop();
-  const measured = useGeometry(() => ({
+  const [measured, frameRef] = useGeometry(() => ({
     frame: null,
     mark: document.querySelector('.hh .hh-mark'),
     word: document.querySelector('.hh .hh-name .nv-wordmark'),
@@ -568,15 +656,16 @@ export function HomeBackdrop() {
     bottom: document.querySelector('.hh'),
     main: window.matchMedia('(min-width: 761px)').matches ? document.querySelector('.dx-main') : null,
   }));
-  const g = useStrong(measured, strength);
+  const pad = window.matchMedia('(min-width: 761px)').matches ? SLIDE_ROOM : 0; // a phone's sidebar is a drawer: nothing moves
+  const g = useStrong(measured, strength, pad);
   React.useEffect(() => {
     document.body.setAttribute('data-backdrop', id);
     return () => document.body.removeAttribute('data-backdrop');
   }, [id]);
   if (!g || id === NO_BACKDROP.id) return null; // None: only the hero's own glow
   return createPortal(
-    <div className="bd bd-page" data-bg={ id } data-hole={ HOLED.includes(id) && g.word ? '' : undefined } aria-hidden="true" style={ { ...frameStyle(g, id), height: g.H, '--bd-left': `${g.left}px` } }>
-      <Layers id={ id } g={ g } wave />
+    <div ref={ frameRef } className="bd bd-page" data-bg={ id } data-hole={ HOLED.includes(id) && g.word ? '' : undefined } aria-hidden="true" style={ { ...frameStyle(g, id), height: g.H, '--bd-left': `${g.left}px`, '--bd-pad': `${pad}px` } }>
+      <div className="bd-shift"><Layers id={ id } g={ g } wave /></div>
     </div>,
     document.body,
   );
@@ -589,7 +678,7 @@ export function HomeBackdrop() {
  */
 export function BackdropPreview({ id, strength = 1, big = false, children }) {
   const stage = React.useRef(null);
-  const measured = useGeometry(() => ({
+  const [measured, frameRef] = useGeometry(() => ({
     frame: stage.current,
     mark: stage.current?.querySelector('.bd-preview-mark'),
     word: stage.current?.querySelector('.nv-wordmark'),
@@ -599,8 +688,8 @@ export function BackdropPreview({ id, strength = 1, big = false, children }) {
     <div ref={ stage } className="bd-preview" data-size={ big ? 'big' : undefined }>
       { g && !GLOWLESS.includes(id) && <div className="bd-glow" aria-hidden="true" style={ { '--bd-cx': `${g.cx}px`, '--bd-cy': `${g.cy}px`, '--bd-r': `${g.R}px` } } /> }
       { g && (
-        <div className="bd" data-bg={ id } data-hole={ HOLED.includes(id) && g.word ? '' : undefined } aria-hidden="true" style={ frameStyle(g, id) }>
-          <Layers id={ id } g={ g } />
+        <div ref={ frameRef } className="bd" data-bg={ id } data-hole={ HOLED.includes(id) && g.word ? '' : undefined } aria-hidden="true" style={ frameStyle(g, id) }>
+          <div className="bd-shift"><Layers id={ id } g={ g } /></div>
         </div>
       ) }
       <div className="bd-preview-hero">{ children }</div>

@@ -13,30 +13,36 @@
 // past the hero, behind everything, stopping at the sidebar's edge. Full on
 // the mark, 30% behind the first words, gone 420px below them.
 .bd-page {
-  --bd-fade: linear-gradient(to bottom, #000 0, #000 calc(var(--bd-row) - 60px), rgb(0 0 0 / 0.3) calc(var(--bd-row) + 140px), transparent calc(var(--bd-row) + 420px));
+  // --bd-row-now, --bd-left-now: where they are mid-slide (useGeometry), between redraws.
+  --bd-at: var(--bd-row-now, var(--bd-row));
+  --bd-fade: linear-gradient(to bottom, #000 0, #000 calc(var(--bd-at) - 60px), rgb(0 0 0 / 0.3) calc(var(--bd-at) + 140px), transparent calc(var(--bd-at) + 420px));
   inset: 0 auto auto 0;
   width: 100%;
   z-index: -1;
-  clip-path: inset(0 0 0 var(--bd-left, 0));
+  clip-path: inset(0 0 0 var(--bd-left-now, var(--bd-left, 0)));
   -webkit-mask-image: var(--bd-fade);
   mask-image: var(--bd-fade);
 }
 
-// The clear gap behind "NURVUS UI" (line-drawn backgrounds).
-.bd[data-hole] {
+// What is drawn, in one piece: moved with the mark while the layout slides
+// (--bd-dx, --bd-dy, useGeometry), drawn --bd-pad past each side so no edge shows.
+.bd-shift {
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--bd-pad, 0px));
+  width: calc(100% + 2 * var(--bd-pad, 0px));
+  height: 100%;
+  transform: translate(var(--bd-dx, 0px), var(--bd-dy, 0px));
+}
+
+// The clear gap behind "NURVUS UI" (line-drawn backgrounds); it moves with the drawing.
+.bd[data-hole] > .bd-shift {
   -webkit-mask-image: var(--bd-hole);
   mask-image: var(--bd-hole);
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-}
-
-.bd-page[data-hole] {
-  -webkit-mask-image: var(--bd-fade), var(--bd-hole);
-  -webkit-mask-composite: source-in;
-  mask-image: var(--bd-fade), var(--bd-hole);
-  mask-composite: intersect;
 }
 
 .bd-layer { position: absolute; top: 0; left: 0; display: block; }
