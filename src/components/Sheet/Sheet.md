@@ -16,7 +16,7 @@ const RequestChanges = () => {
           <TextField label="What needs to change?" multiline placeholder="e.g. a wider shot of the front" />
           <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
             <Button onClick={ () => setOpen(false) }>Send to the Runner</Button>
-            <Button type="ghost" onClick={ () => setOpen(false) }>Cancel</Button>
+            <Button type="secondary" onClick={ () => setOpen(false) }>Cancel</Button>
           </Layout>
         </Layout>
       </Sheet>

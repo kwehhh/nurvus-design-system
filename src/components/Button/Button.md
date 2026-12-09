@@ -14,9 +14,9 @@
 
 **The rules.**
 
-- **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`. A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
+- **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`, a sheet's or a form's Cancel too: a box of its own at the action's size, as a confirm's Keep It is (John, 8 Dec 2026). A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
 - **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: filled red with white words, built the way `primary` is (`danger-fill` with `on-danger`, checked at 4.5:1 in every theme). Pressing it opens a confirm that says what goes ("Remove your photo?"), with the same danger button to go ahead, then a secondary to keep it (Keep It). Beside the view's primary it is `secondary` instead, so two filled buttons don't compete: Save Changes, then Remove Template, and the red is its confirm's go-ahead ([Patterns → Actions](#/Patterns/Actions); John, 8 Dec 2026).
-- **Among words, `ghost`.** A button in a toolbar or a line of text, a sheet's Cancel, or a link that stands alone (See Pricing, a footer's links) is `type="ghost"`: no fill, its words in `text`. Hovered, the words' own color washes over it at 8%; pressed, 14%: the steps `secondary` takes from its own 8% (Material calls this wash a state layer). Disabled, it fades to half, like every control. Every theme checks the words at 4.5:1 on both washes, on the page and on a card, when the themes are built. One that takes you to another page is a link: give it `href` (it is made as an `<a>`, see below). A link inside a sentence stays a [Link](#/Components/Link).
+- **Among words, `ghost`.** A button in a toolbar or a line of text, or a link that stands alone (See Pricing, a footer's links) is `type="ghost"`: no fill, its words in `text`. Hovered, the words' own color washes over it at 8%; pressed, 14%: the steps `secondary` takes from its own 8% (Material calls this wash a state layer). Disabled, it fades to half, like every control. Every theme checks the words at 4.5:1 on both washes, on the page and on a card, when the themes are built. One that takes you to another page is a link: give it `href` (it is made as an `<a>`, see below). A link inside a sentence stays a [Link](#/Components/Link).
 - **An action that should read as a link is a [LinkButton](#/Components/LinkButton).** No box in any state, the accent's words underlined when hovered: for a small action that belongs to one thing, at the end of a field's label (+ New Template, Use My Location). Beside other buttons, keep a ghost Button, so the row shares a height.
 - **A ghost's tone, when its words matter.** `tone="accent"` gives a ghost blue words, for an action that should be found: + Add a Licence on a list with nothing in it. Hovered and pressed they darken toward the text (86%, then 74%) over the accent at 8% and 14%, so they only get clearer: 4.91:1 or better in every theme, on the page and on a card. `tone="muted"` gives it grey words (`text-muted`, 5.73:1 or better), for a quiet control beside content: + Describe It under a shot; an icon alone takes `text-subtle` (3.10:1 or better: an icon is not text, WCAG 1.4.11 asks 3:1), a row's remove ×. Both are checked in every theme when the themes are built (John, 8 Dec 2026: "the blue action looks better and more noticeable", and of the grey ×: "I prefer the before X color").
 - **An icon alone is square; `round` is for buttons that float.** A button with an icon and no label is as wide as it is tall and is named by its `aria-label` ("Close photo"). `shape="round"` gives it corners of half its height: a circle, or a pill with words. Use it for buttons over a photo or a map (a viewer's Close, Previous and Next), where a circle reads as floating rather than as part of the page (John, 8 Dec 2026: "I actually prefer the curved buttons").
@@ -107,7 +107,6 @@ import { Button, Layout } from '@nurvus/ui';
 <Layout display="flex" itemSpacing={ 4 }>
   <Button type="ghost" role="link">See Pricing</Button>
   <Button type="ghost" icon="add">New Template</Button>
-  <Button type="ghost">Cancel</Button>
   <Button type="ghost" disabled={ true }>Clear Template</Button>
 </Layout>
 ```
@@ -237,7 +236,7 @@ function Rename() {
         <TextField label="Name" name="name" defaultValue="Front door" />
         <Layout display="flex" itemSpacing={ 8 }>
           <Button htmlType="submit">Save</Button>
-          <Button htmlType="button" type="ghost" onClick={ () => setSaved('') }>Cancel</Button>
+          <Button htmlType="button" type="secondary" onClick={ () => setSaved('') }>Cancel</Button>
         </Layout>
         { saved ? <span role="status">Saved: { saved }</span> : null }
       </Layout>

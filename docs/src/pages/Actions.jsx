@@ -21,7 +21,8 @@ const FINDINGS = [
   ['FieldRun’s template editor', 'had Remove Template, then Save Changes, and on a phone Remove on top.', 'Save Changes, then Remove Template; on a phone, Save on top (John, 8 Dec 2026).'],
   ['Its Remove Template', 'was a ghost button, words with no box, beside a filled Save.', 'A secondary button, a box of its own at Save’s height (John, 8 Dec 2026: “the ghost button as a secondary button”).'],
   ['Its confirm', 'had Keep It, then the red Remove Template.', 'The red Remove Template, then Keep It, the same size.'],
-  ['NURVUS’s own Sheet example', 'had Cancel, then Send to the Runner, and Cancel was secondary where Button says a sheet’s Cancel is ghost.', 'Send to the Runner, then a ghost Cancel.'],
+  ['NURVUS’s own Sheet example', 'had Cancel, then Send to the Runner.', 'Send to the Runner, then Cancel, secondary (John, 8 Dec 2026).'],
+  ['FieldRun’s sheets and forms', 'ended with a ghost Cancel: words with no box under a filled action (Company details, Send This Run).', 'Cancel is secondary, a box at the action’s size, as Keep It is (John, 8 Dec 2026: “make cancel a secondary button”).'],
 ];
 
 /** Patterns: where buttons go, in what order, and which kind each one is. */
@@ -89,16 +90,17 @@ export default function Actions() {
         </Demo>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>A sheet: its action, then a ghost Cancel</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>A sheet or a form: its action, then a secondary Cancel</h2>
       <p className="gd-p">
-        A sheet that does a task (request changes, give a run back) ends with its action, then Cancel
-        as <code>ghost</code>: no box, because Cancel only closes the sheet. A sheet that asks before a remove uses
+        A sheet or a form that does a task (request changes, give a run back, edit company details) ends with its
+        action, then Cancel as <code>secondary</code>: a box of its own at the action&apos;s size, as Keep It is in a
+        confirm, so the way out reads as a button, not as words under it. A sheet that asks before a remove uses
         rule 4 instead.
       </p>
       <div className="pt-demos">
         <Demo caption="Request changes: send, then close">
           <Button>Send to the Runner</Button>
-          <Button type="ghost">Cancel</Button>
+          <Button type="secondary">Cancel</Button>
         </Demo>
       </div>
 
