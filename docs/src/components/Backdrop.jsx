@@ -10,7 +10,7 @@ import './Backdrop.scss';
 //
 // Every background is drawn around the mark's measured center, so it fits at
 // every width. On the front page it runs under the see-through header and the
-// see-through sidebar (which slides over it: the background stays as it is),
+// see-through sidebar (when it slides, the background slides with the mark),
 // keeps a soft clear gap behind "NURVUS UI", and fades out
 // under the words and Hello world so the text keeps its contrast. Decorative:
 // aria-hidden, no pointer events. Only Pulse field moves, and it stands still
@@ -97,12 +97,10 @@ const inBox = (box, x, y, px = 20, py = 12) => box && x > box[0] - px && x < box
  * Where the mark is and how big, where "NURVUS UI" is, where the words start,
  * and the mode, in the frame's own pixels. `frame` null = the whole page.
  *
- * On the front page it is measured as if the sidebar were shut (9 Dec 2026,
- * the user: "the sidebar would open and show.. and the background would stay
- * exactly as is on the home page"): the sidebar is see-through there, and
- * opening it slides the mark over a background that doesn't move or redraw.
- * The mark sits centered in the main area, so the sidebar moves it by half
- * the sidebar's width; that half is taken off.
+ * On the front page the sidebar is see-through and the background runs on
+ * under it (9 Dec 2026, the user: "the sidebar would open and show"). Opening
+ * it moves the mark, and the background follows the mark: the user tried both
+ * on localhost (stays put / follows the logo) and picked "Follows the LOGO".
  *
  * While the layout moves (a window being resized) it measures every frame
  * and moves what is drawn with the mark (--bd-dx, --bd-dy on the frame), with
@@ -119,15 +117,13 @@ function useGeometry(find) {
     let shown = null; // what is drawn: { g, x, y } (x, y: the mark's exact center then)
     let raf = 0; let calm = 0; let lastKey = '';
     const read = () => {
-      const { frame, mark, word, row, bottom, main } = find();
+      const { frame, mark, word, row, bottom } = find();
       if (!mark) return null;
       const page = !frame;
       const f = page ? { left: -window.scrollX, top: -window.scrollY } : frame.getBoundingClientRect();
       const m = mark.getBoundingClientRect();
       const w = word && word.getBoundingClientRect();
-      // the sidebar's edge on a desk (0 when it is shut, and on a phone, where it is a drawer)
-      const edge = main ? Math.max(0, main.getBoundingClientRect().left) : 0;
-      const x = m.left - f.left + m.width / 2 - edge / 2;
+      const x = m.left - f.left + m.width / 2;
       const y = m.top - f.top + m.height / 2;
       return {
         x,
@@ -139,7 +135,7 @@ function useGeometry(find) {
           cy: Math.round(y),
           R: m.width / 2,
           row: row ? Math.round(row.getBoundingClientRect().top - f.top) : null,
-          word: w ? [Math.round(w.left - f.left - edge / 2), Math.round(w.top - f.top), Math.round(w.width), Math.round(w.height)] : null,
+          word: w ? [Math.round(w.left - f.left), Math.round(w.top - f.top), Math.round(w.width), Math.round(w.height)] : null,
           mode: document.documentElement.getAttribute('data-mode') === 'dark' ? 'dark' : 'light',
         },
       };
@@ -660,7 +656,6 @@ export function HomeBackdrop() {
     word: document.querySelector('.hh .hh-name .nv-wordmark'),
     row: document.querySelector('.hh .hh-row'),
     bottom: document.querySelector('.hh'),
-    main: window.matchMedia('(min-width: 761px)').matches ? document.querySelector('.dx-main') : null,
   }));
   const pad = window.matchMedia('(min-width: 761px)').matches ? SLIDE_ROOM : 0;
   const g = useStrong(measured, strength, pad);
