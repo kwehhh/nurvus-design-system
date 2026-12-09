@@ -5,6 +5,7 @@ import Icon from '../Icon/Icon';
 import type { IconName } from '../../icons';
 import metrics from './metrics.json';
 import { iconAlone } from './iconAlone';
+import { iconLook } from './iconLook';
 import './Button.scss';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
@@ -28,6 +29,12 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
   tone?: ButtonTone;
   /** `round`: corners of half its height: a circle for an icon alone, a pill with words. For buttons that float over a photo or a map (a viewer's Close, Previous, Next). */
   shape?: ButtonShape;
+  /**
+   * An icon alone drawn larger than its size's own (16, or 20 on the two big ones), in px: for an icon that is the
+   * control's whole meaning in a bar, a header's bell at 28. Its line stays 2px and its square stays its size's, so the
+   * row and the finger keep their measure. Ignored with a label: words set the icon's size.
+   */
+  iconSize?: number;
   /** Content to render inside the button. */
   children?: React.ReactNode;
   /**
@@ -84,13 +91,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   loading = false,
   tone = 'default',
   shape = 'default',
+  iconSize,
   ...restProps
 }, ref) {
   // A link does not wait (see `loading`).
   const busy = loading && href === undefined;
   const content = (
     <>
-      { icon ? <Icon name={ icon } size={ BUTTON_ICON_SIZE[size] } strokeWidth={ BUTTON_ICON_STROKE[size] } /> : null }
+      { icon ? <Icon name={ icon } { ...iconLook(size, iconAlone(children) ? iconSize : undefined) } /> : null }
       { children }
       { busy ? <span className="button-busy" aria-hidden="true" style={ { width: BUTTON_ICON_SIZE[size], height: BUTTON_ICON_SIZE[size] } } /> : null }
     </>

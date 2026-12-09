@@ -20,6 +20,7 @@
 - **An action that should read as a link is a [LinkButton](#/Components/LinkButton).** No box in any state, the accent's words underlined when hovered: for a small action that belongs to one thing, at the end of a field's label (+ New Template, Use My Location). Beside other buttons, keep a ghost Button, so the row shares a height.
 - **A ghost's tone, when its words matter.** `tone="accent"` gives a ghost blue words, for an action that should be found: + Add a Licence on a list with nothing in it. Hovered and pressed they darken toward the text (86%, then 74%) over the accent at 8% and 14%, so they only get clearer: 4.91:1 or better in every theme, on the page and on a card. `tone="muted"` gives it grey words (`text-muted`, 5.73:1 or better), for a quiet control beside content: + Describe It under a shot; an icon alone takes `text-subtle` (3.10:1 or better: an icon is not text, WCAG 1.4.11 asks 3:1), a row's remove × or a header's bell (John, 8 Dec 2026: "treat it as a ghost icon button"). Both are checked in every theme when the themes are built (John, 8 Dec 2026: "the blue action looks better and more noticeable", and of the grey ×: "I prefer the before X color").
 - **An icon alone is square; `round` is for buttons that float.** A button with an icon and no label is as wide as it is tall and is named by its `aria-label` ("Close photo"). `shape="round"` gives it corners of half its height: a circle, or a pill with words. Use it for buttons over a photo or a map (a viewer's Close, Previous and Next), where a circle reads as floating rather than as part of the page (John, 8 Dec 2026: "I actually prefer the curved buttons").
+- **An icon alone may be drawn larger.** `iconSize` (px) draws it bigger than its size's own 16 or 20, when the icon is the control's whole meaning in a bar: a header's bell at 28 in its 40 square (John, 8 Dec 2026: "make bell icon larger... may be 2x big as the max"; 32, twice 16, crowded its square). Its line stays 2px and its square stays its size's, so the row and the finger keep their measure. With a label it is ignored: words set the icon's size.
 - **Hovered and pressed, a filled button moves away from its words.** Its fill is mixed toward the opposite of its words (`--nv-accent-press`, `--nv-danger-press`: black under white words, white under dark ones), so the words only get clearer, never fainter: 4.5:1 or better in every theme, hovered or pressed, checked when the themes are built. Every theme gets the two values; nobody picks them.
 - **Disabled is half strength, everywhere.** A button that can't be pressed yet is the whole of itself at 50%, like every disabled control in NURVUS (fields, checkboxes, option cards: `$disabled-opacity`), so it keeps its colour and its words still read: 2.25:1 or more against it in every theme. It was 30% for buttons, where the blue one's words were 1.59:1, too faint to read (John, 6 Dec 2026: "if it is hard to read then update the NURVUS version"). WCAG sets no floor for a disabled control; this one is ours.
 - **One size per row.** Buttons side by side share a size.
@@ -112,7 +113,7 @@ import { Button, Layout } from '@nurvus/ui';
 ```
 
 ### Ghost tones
-Blue words for an action that should be found, grey ones for a quiet control beside content; an icon alone in the lighter grey. Point at each, then hold it down: the blue words darken as the wash comes in.
+Blue words for an action that should be found, grey ones for a quiet control beside content; an icon alone in the lighter grey. The bell is drawn larger, at 28 (`iconSize`). Point at each, then hold it down: the blue words darken as the wash comes in.
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
 
@@ -120,7 +121,7 @@ import { Button, Layout } from '@nurvus/ui';
   <Button type="ghost" tone="accent" icon="add">Add a Licence</Button>
   <Button type="ghost" tone="muted" icon="add">Describe It</Button>
   <Button type="ghost" tone="muted" icon="close" aria-label="Remove the close-up" />
-  <Button type="ghost" tone="muted" icon="bell" aria-label="Notifications" />
+  <Button type="ghost" tone="muted" icon="bell" iconSize={ 28 } aria-label="Notifications" />
   <Button type="ghost" tone="accent" icon="add" disabled={ true }>Add a Licence</Button>
 </Layout>
 ```

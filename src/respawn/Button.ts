@@ -6,6 +6,7 @@ import Icon from './Icon';
 import type { IconName } from '../icons';
 import metrics from '../components/Button/metrics.json';
 import { iconAlone } from '../components/Button/iconAlone';
+import { iconLook } from '../components/Button/iconLook';
 import '../components/Button/Button.scss';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
@@ -30,6 +31,8 @@ export interface ButtonProps extends ElementProps {
   tone?: ButtonTone;
   /** `round`: a circle for an icon alone, a pill with words. As the React Button. */
   shape?: ButtonShape;
+  /** An icon alone drawn larger, in px (a header's bell at 28); its line stays 2px, its square its size's. As the React Button. */
+  iconSize?: number;
   /** Working: the button keeps its size, its words fade and a ring turns in their place; clicks are ignored; aria-busy. Not for a link. As the React Button. */
   loading?: boolean;
   /** Content to render inside the button. */
@@ -42,13 +45,13 @@ const ICON_SIZE = (size: ButtonSize) => `${sizes[size].icon / 16}rem`;
 
 /** A `<button>`, or an `<a>` with href. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
-  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', ...rest }: ButtonProps) => {
+  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', iconSize, ...rest }: ButtonProps) => {
     const link = href !== undefined;
     if (link) delete (rest as { disabled?: unknown }).disabled;
     // A link does not wait; a busy button stays focusable but a click does nothing.
     const busy = loading && !link;
     const busyRing = busy ? { tag: 'span', className: 'button-busy', 'aria-hidden': 'true', style: { width: ICON_SIZE(size), height: ICON_SIZE(size) } } : null;
-    const iconEl = icon ? Icon({ name: icon, size: ICON_SIZE(size), strokeWidth: sizes[size].iconStroke }) : null;
+    const iconEl = icon ? Icon({ name: icon, ...iconLook(size, iconAlone(children) ? iconSize : undefined) }) : null;
     return spawn<HTMLButtonElement>({
       className: classNames(className, 'button', CONSTANT.CLASS_PREFIX),
       'data-size': size,
