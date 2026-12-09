@@ -2,6 +2,7 @@ import React from 'react';
 import { Table } from '@nurvus/ui';
 import Logo, { Wordmark, LOGO_MOTIONS } from '../components/Logo';
 import MotionToggle from '../components/MotionToggle';
+import { BACKDROPS, DEFAULT_BACKDROP, BackdropPreview, setBackdrop, useBackdrop } from '../components/Backdrop';
 import { useBrandFx, Burst } from '../components/brandFx';
 import { DEMO } from '../demo';
 import { href } from '../router';
@@ -150,6 +151,38 @@ function FxCard({ kind }) {
 }
 
 const SIZES = [16, 24, 32, 48, 64, 96];
+
+/** One background, drawn live around a still mark and the name, with the button that puts it on the front page. */
+function BackdropCard({ backdrop, current }) {
+  const isDefault = backdrop.id === DEFAULT_BACKDROP;
+  const show = () => { setBackdrop(backdrop.id); window.location.hash = href(); };
+  return (
+    <figure className="br-backdrop" data-backdrop={ backdrop.id }>
+      <BackdropPreview id={ backdrop.id }>
+        <Logo id={ `br-bd-${backdrop.id}` } className="bd-preview-mark" />
+        <Wordmark />
+      </BackdropPreview>
+      <figcaption>
+        <span className="br-motion-head">
+          <strong>{ backdrop.name }{ isDefault && <span className="br-backdrop-default"> (default)</span> }</strong>
+          { current
+            ? <span className="br-backdrop-on">On the front page</span>
+            : <button type="button" className="at-replay" onClick={ show }>Show on the front page</button> }
+        </span>
+        <span>{ backdrop.about }</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function Backgrounds() {
+  const current = useBackdrop();
+  return (
+    <div className="br-backdrops">
+      { BACKDROPS.map((b) => <BackdropCard key={ b.id } backdrop={ b } current={ b.id === current } />) }
+    </div>
+  );
+}
 
 /** The NURVUS logo: the files, the wordmark's letters, how it moves, and how to use it. */
 export default function Brand() {
@@ -313,6 +346,17 @@ export default function Brand() {
         <FxCard kind="hover" />
         <FxCard kind="click" />
       </div>
+
+      <h2 className="gd-h2">Backgrounds</h2>
+      <p className="gd-p">
+        The home page sits on Pulse field: the 8px grid over the brand's six colors, where pixels light up near the
+        mark, drift through the logo's colors and fade out. Six still backgrounds were drawn with it, each from the
+        logo's colors or the grid. Every one is drawn around the mark, keeps clear of the name, and fades out under the
+        words, so text on it keeps its contrast. Show one on the front page to see it full size; it stays until you
+        reload. Pulse field stands still under Pause motion and when the system asks for less motion.
+      </p>
+      <div className="at-controls"><MotionToggle /></div>
+      <Backgrounds />
 
       { DEMO && (
         <p className="gd-note">
