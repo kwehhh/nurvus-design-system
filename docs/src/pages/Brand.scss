@@ -352,27 +352,61 @@
   strong { color: var(--nv-text); font-size: 16px; }
 }
 
-// What it stands for: five pillars, each with where it shows in NURVUS UI.
+// What it stands for (8 Dec 2026): the front page's pair, then four cards, two
+// by two, each in one of the logo's colors (--br-c: a stripe on top and the
+// icon's tile), with where it shows in NURVUS UI.
+.br-pair {
+  max-width: none;
+  margin: var(--space--4) 0 var(--space--4);
+  color: var(--nv-text);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
 .br-pillars {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  gap: var(--space--12);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--space--16);
   max-width: 1000px;
-  margin: var(--space--12) 0 var(--space--16);
+  margin: var(--space--16) 0 var(--space--16);
   padding: 0;
   list-style: none;
 
   li {
+    position: relative;
     display: grid;
     align-content: start;
-    gap: 4px;
-    padding: var(--space--16);
+    gap: 6px;
+    overflow: hidden;
+    padding: var(--space--24);
     border: 1px solid var(--nv-border);
-    border-radius: 12px;
+    border-radius: 14px;
     background: var(--nv-bg-alt);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, var(--br-c), color-mix(in srgb, var(--br-c) 30%, transparent));
+    }
   }
 
-  strong { font-size: 16px; color: var(--nv-text); }
+  strong { font-size: 18px; color: var(--nv-text); letter-spacing: -0.01em; }
+}
+
+// The icon: decorative (the name says it), in the card's color, mixed toward the
+// text so it reads on light and dark themes alike.
+.br-pillar-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--br-c) 16%, transparent);
+  color: color-mix(in srgb, var(--br-c) 72%, var(--nv-text));
 }
 
 .br-pillar-means { color: var(--nv-text); font-size: 14px; line-height: 1.5; }

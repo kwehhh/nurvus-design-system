@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Table } from '@nurvus/ui';
+import { Button, Icon, Table, themes } from '@nurvus/ui';
 import Logo, { Wordmark, LOGO_MOTIONS } from '../components/Logo';
 import MotionToggle from '../components/MotionToggle';
 import { BACKDROPS, DEFAULT_BACKDROP, NO_BACKDROP, STRENGTH, BackdropPreview, setBackdrop, useBackdrop } from '../components/Backdrop';
@@ -36,13 +36,35 @@ const COLORS = [
   { name: 'Deep navy', hex: '#0B1326', means: 'Focus, depth and the unknown: the space the mark turns in, and the wordmark on light backgrounds.' },
 ];
 
-/** What NURVUS stands for, and where each shows in NURVUS UI. */
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+
+/**
+ * What NURVUS stands for, and where each shows in NURVUS UI (8 Dec 2026: the
+ * four lines behind the front page's words, on the user's mock-up, "really
+ * strong for branding page"; they took the place of five: Interconnection and
+ * Exploration live on in the proofs). Each card wears one of the logo's colors.
+ */
 const PILLARS = [
-  { name: 'Interconnection', means: 'Everything is part of something greater.', here: 'Every color is a theme token, so one change reaches every component.' },
-  { name: 'Engineering', means: 'Complexity made manageable through thoughtful architecture.', here: 'Typed props, the same markup in React and Respawn, and accessibility tested on every component.' },
-  { name: 'Creativity', means: 'Technology should inspire, not merely function.', here: 'Seven themes, an animated mark, and motion with a purpose.' },
-  { name: 'Exploration', means: 'Curiosity without unnecessary boundaries.', here: 'Theme Studio: make a theme of your own and check its contrast as you go.' },
-  { name: 'Evolution', means: 'Systems are never truly finished.', here: 'Small releases, each one tested before it ships.' },
+  {
+    name: 'Human by design', icon: 'heart', color: '#EE74B8',
+    means: 'Interfaces are for people first: easy to read, easy to reach, calm to use.',
+    here: 'Accessibility tested on every component (the keyboard, and the names and roles screen readers read out), every theme checked for contrast, and motion that stops when people ask for less.',
+  },
+  {
+    name: 'Intelligent by architecture', icon: 'layers', color: '#4664EE',
+    means: 'Complexity made manageable: a predictable structure that people and AI agents can build on.',
+    here: <>Every color is a theme token, so one change reaches every component; typed props, the same markup in React and Respawn, and <a href={ href('Guides', 'AI agents') }>@nurvus/mcp</a> gives AI agents the same docs you read.</>,
+  },
+  {
+    name: 'Expressive by nature', icon: 'palette', color: '#923CE9',
+    means: 'Technology should inspire, not merely function.',
+    here: <>{ COUNT[themes.length] || themes.length } themes, an animated mark and motion with a purpose; <a href={ href('Themes', 'Theme Studio') }>Theme Studio</a> to make a theme of your own and check its contrast as you go.</>,
+  },
+  {
+    name: 'Built to evolve', icon: 'refresh', color: '#42E2C9',
+    means: 'Systems are never truly finished.',
+    here: 'Small releases, each one tested before it ships.',
+  },
 ];
 
 /** The mark with its five readings around it (a static mark, so the labels stay on their parts). */
@@ -326,9 +348,11 @@ export default function Brand() {
       </p>
 
       <h2 className="gd-h2">What it stands for</h2>
+      <p className="br-pair">Human by design. Intelligent by architecture.</p>
       <ul className="br-pillars">
         { PILLARS.map((p) => (
-          <li key={ p.name }>
+          <li key={ p.name } style={ { '--br-c': p.color } }>
+            <span className="br-pillar-icon" aria-hidden="true"><Icon name={ p.icon } size={ 20 } /></span>
             <strong>{ p.name }</strong>
             <span className="br-pillar-means">{ p.means }</span>
             <span className="br-pillar-here"><span className="br-pillar-in">In NURVUS UI:</span> { p.here }</span>
