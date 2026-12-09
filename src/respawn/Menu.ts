@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { sectionId, groupId, isGroup, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind } from '../menu';
 import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
+import Icon from './Icon';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import '../components/Menu/Menu.scss';
@@ -17,6 +18,10 @@ export interface MenuItem {
   onSelect?: (event: MouseEvent) => void;
   /** Shows the item but stops it working (actions only). */
   disabled?: boolean;
+  /** Actions: makes the item a choice, on or off (a radio item); a check marks the one on, at the row's end. */
+  checked?: boolean;
+  /** Actions: a short word or number at the row's end, muted: how many there are ("7"), a shortcut. */
+  meta?: Child;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
   /** Navigation: child items, which make this item a nested group that opens and closes like a section, as deep as you like. With an `href` its label is a link too. */
@@ -228,12 +233,18 @@ function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListP
                     children: spawn({
                       tag: 'button',
                       type: 'button',
-                      role: 'menuitem',
+                      role: item.checked === undefined ? 'menuitem' : 'menuitemradio',
+                      'aria-checked': item.checked === undefined ? undefined : String(item.checked),
                       className: 'menu-item',
                       tabindex,
                       'aria-disabled': item.disabled || undefined,
+                      'data-end': item.checked !== undefined || item.meta !== undefined || undefined,
                       events: { click: (event: MouseEvent) => { if (!item.disabled && item.onSelect) item.onSelect(event); } },
-                      children: item.label,
+                      children: [
+                        item.checked !== undefined || item.meta !== undefined ? spawn({ tag: 'span', className: 'menu-item-label', children: item.label }) : item.label,
+                        item.meta !== undefined ? spawn({ tag: 'span', className: 'menu-item-meta', children: item.meta }) : null,
+                        item.checked !== undefined ? spawn({ tag: 'span', className: 'menu-item-check', 'aria-hidden': 'true', children: item.checked ? Icon({ name: 'check' }) : null }) : null,
+                      ],
                     }),
                   });
                 }),

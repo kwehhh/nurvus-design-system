@@ -2,12 +2,16 @@
 // the WAI-ARIA menu button pattern's keys and focus.
 
 /** The menu's items, in order. */
-export const menuItems = (root: HTMLElement): HTMLElement[] => Array.from(root.querySelectorAll<HTMLElement>('.dropdown-popup [role="menuitem"]'));
+export const menuItems = (root: HTMLElement): HTMLElement[] => Array.from(root.querySelectorAll<HTMLElement>('.dropdown-popup [role="menuitem"], .dropdown-popup [role="menuitemradio"]'));
 
-/** Moves focus to the first or last item (and makes it the menu's Tab stop). */
+/**
+ * Moves focus to the first or last item (and makes it the menu's Tab stop). A menu of choices opens on the one
+ * that is checked instead, as a select opens on its value: ↓ from there is the next choice, not the first again.
+ */
 export function focusItem(root: HTMLElement, which: 'first' | 'last'): void {
   const items = menuItems(root);
-  const item = which === 'first' ? items[0] : items[items.length - 1];
+  const checked = items.find((i) => i.getAttribute('aria-checked') === 'true');
+  const item = checked ?? (which === 'first' ? items[0] : items[items.length - 1]);
   if (!item) return;
   items.forEach((i) => i.setAttribute('tabindex', i === item ? '0' : '-1'));
   item.focus();

@@ -281,6 +281,15 @@ $menu-speed: 0.2s;
 
     .menu-item { padding-left: 0.625rem; color: var(--nv-text); }
     .menu-item[aria-disabled="true"] { color: var(--nv-text-subtle); }
+
+    // A count and a check at the row's end (meta, checked): the words first, then the count pushed right, muted,
+    // then a 16 box for the check, kept on every choice so the counts line up whichever one is on.
+    .menu-item[data-end] { display: flex; align-items: center; gap: var(--space--8); }
+    .menu-item-label { flex: 1 1 auto; min-width: 0; }
+    .menu-item-meta { flex: none; color: var(--nv-text-muted); font-variant-numeric: tabular-nums; }
+    .menu-item-check { display: inline-flex; flex: none; width: 1rem; height: 1rem; color: var(--nv-accent); }
+    .menu-item-check svg { width: 100%; height: 100%; }
+    .menu-item[aria-checked="true"] { font-weight: 500; }
     li:last-child { margin-bottom: 0; }
   }
 

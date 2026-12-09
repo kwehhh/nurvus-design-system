@@ -27,6 +27,30 @@ const Demo = () => {
 <Demo />
 ```
 
+### A choice, with counts
+A filter: the button names what is chosen and how many it shows, and the menu marks it. Give every item `checked` (true on one) and each becomes a radio item, heard "In progress, 7, radio checked"; `meta` puts its count at the row's end. Choosing one closes the menu, as an action does.
+```jsx
+import { Dropdown } from '@nurvus/ui';
+
+const Demo = () => {
+  const counts = { All: 8, 'In progress': 7, Done: 1 };
+  const [shown, setShown] = React.useState('In progress');
+  return (
+    <Dropdown
+      id="runs-filter"
+      label={ `${ shown } ${ counts[shown] }` }
+      items={ Object.keys(counts).map((name) => ({
+        label: name,
+        meta: counts[name],
+        checked: name === shown,
+        onSelect: () => setShown(name),
+      })) }
+    />
+  );
+};
+<Demo />
+```
+
 ### A flat list, from an icon
 A flat list with `items`, lined up with the button's right edge (`align="end"`), and an icon-only button: give the icon a `label` so the button has a name.
 ```jsx

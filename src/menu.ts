@@ -77,14 +77,17 @@ export const menuOpenState = (sections: { id?: string; title?: unknown; items?: 
 export const startsOpen = (defaultOpen: boolean | Record<string, boolean> | undefined, id: string): boolean =>
   typeof defaultOpen === 'boolean' ? defaultOpen : !defaultOpen || defaultOpen[id] !== false;
 
+/** An item of an actions menu: a command, or a choice (`checked`: a radio item). */
+export const MENU_ITEM = '[role="menuitem"], [role="menuitemradio"]';
+
 /** Makes `row` the one item of an actions menu that Tab reaches (roving tabindex). */
 export function roveTo(menu: HTMLElement, row: HTMLElement): void {
-  menu.querySelectorAll<HTMLElement>('[role="menuitem"]').forEach((item) => item.setAttribute('tabindex', item === row ? '0' : '-1'));
+  menu.querySelectorAll<HTMLElement>(MENU_ITEM).forEach((item) => item.setAttribute('tabindex', item === row ? '0' : '-1'));
 }
 
 /** Focus moved onto an item of an actions menu (a click, say): it becomes the Tab stop. */
 export function menuFocus(event: FocusEvent, menu: HTMLElement): void {
-  const row = (event.target as HTMLElement).closest<HTMLElement>('[role="menuitem"]');
+  const row = (event.target as HTMLElement).closest<HTMLElement>(MENU_ITEM);
   if (row && menu.getAttribute('role') === 'menu') roveTo(menu, row);
 }
 
@@ -108,8 +111,8 @@ export function menuKeydown(event: KeyboardEvent, nav: HTMLElement): boolean {
 }
 
 function actionsKeydown(event: KeyboardEvent, menu: HTMLElement): boolean {
-  const rows = Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'));
-  const target = (event.target as HTMLElement).closest<HTMLElement>('[role="menuitem"]');
+  const rows = Array.from(menu.querySelectorAll<HTMLElement>(MENU_ITEM));
+  const target = (event.target as HTMLElement).closest<HTMLElement>(MENU_ITEM);
   if (!rows.length || !target) return false;
   const at = rows.indexOf(target);
   let next: HTMLElement | undefined;

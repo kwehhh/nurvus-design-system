@@ -277,14 +277,14 @@ export const COMPONENT_A11Y = {
   Menu: {
     meets: {
       '1.3.1': 'What it is, from its items: links make a <nav> landmark of lists (each chevron tied to its list, nested groups as nested lists), actions a menu with groups named by their headings, kind="tree" a WAI-ARIA tree whose rows say their level and their place among their siblings.',
-      '1.4.1': 'The current page is marked by a bar and bolder text, not by color alone.',
+      '1.4.1': 'The current page is marked by a bar and bolder text, not by color alone; the chosen item of a choice by a check and bolder text.',
       '1.4.3': TEXT_CONTRAST,
       '2.1.1': '↑ ↓ Home End move between items in every kind. Links: Tab goes link by link, → and ← open and close sections; a chevron opens and closes with Enter or Space. Actions: one Tab stop, type a letter to jump, Enter or Space runs it. Tree: one Tab stop, → and ← go to child and parent rows, Enter or Space picks.',
       '2.3.3': 'Sections open and close without animation when the system asks for less motion.',
       '2.4.7': 'A 2px accent ring on keyboard focus.',
       '2.4.8': 'The current page is marked, with aria-current="page": readers always know where they are.',
       '2.5.8': 'Every link and chevron is at least 24 by 24 pixels; every tree row at least 24 pixels tall.',
-      '4.1.2': 'Each item is what it does: a link, a button, a menu item or a tree item (the picked one aria-selected). Chevrons say "Show" or "Hide" and their section, and report expanded or collapsed; a disabled action says "dimmed".',
+      '4.1.2': 'Each item is what it does: a link, a button, a menu item or a tree item (the picked one aria-selected); a choice (checked) is a radio menu item that says checked or not checked. Chevrons say "Show" or "Hide" and their section, and report expanded or collapsed; a disabled action says "dimmed".',
     },
   },
   NavToggle: {

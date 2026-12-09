@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import { sectionId, groupId, isGroup, menuGroups, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind } from '../../menu';
 import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
+import Icon from '../Icon/Icon';
 import './Menu.scss';
 
 export type { MenuKind };
@@ -16,6 +17,14 @@ export interface MenuItem {
   onSelect?: (event: React.MouseEvent<HTMLElement>) => void;
   /** Shows the item but stops it working (actions only). */
   disabled?: boolean;
+  /**
+   * Actions: makes the item a choice, on or off, as a filter is ("In progress"). Screen readers hear a radio
+   * item, "checked" or "not checked"; a check marks the one on, at the row's end. Give it to every item of the
+   * group, true on one.
+   */
+  checked?: boolean;
+  /** Actions: a short word or number at the row's end, muted: how many there are ("7"), a shortcut. */
+  meta?: React.ReactNode;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
   /**
@@ -247,13 +256,17 @@ function MenuActions({
                     <li key={ i } role="none" data-divider={ item.divider || undefined }>
                       <button
                         type="button"
-                        role="menuitem"
+                        role={ item.checked === undefined ? 'menuitem' : 'menuitemradio' }
+                        aria-checked={ item.checked }
                         className="menu-item"
                         tabIndex={ tabIndex }
                         aria-disabled={ item.disabled || undefined }
+                        data-end={ item.checked !== undefined || item.meta !== undefined || undefined }
                         onClick={ (event) => { if (!item.disabled && item.onSelect) item.onSelect(event); } }
                       >
-                        { item.label }
+                        { item.checked !== undefined || item.meta !== undefined ? <span className="menu-item-label">{ item.label }</span> : item.label }
+                        { item.meta !== undefined ? <span className="menu-item-meta">{ item.meta }</span> : null }
+                        { item.checked !== undefined ? <span className="menu-item-check" aria-hidden="true">{ item.checked ? <Icon name="check" /> : null }</span> : null }
                       </button>
                     </li>
                   );
