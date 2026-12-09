@@ -10,4 +10,25 @@
   border-top: 1px solid var(--nv-border);
 
   &[data-spacing="16"] { margin: $--space--16 0; }
+
+  // label: the words at the start in a caption, medium, muted, and the rule running on after them, 12 between.
+  &[data-label] {
+    display: flex;
+    align-items: center;
+    gap: $--space--12;
+    height: auto;
+    border-top: 0;
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+    font-weight: 500;
+
+    &::after {
+      content: "";
+      flex: 1;
+      border-top: 1px solid var(--nv-border);
+    }
+  }
+
+  .divider-label { flex: none; }
 }

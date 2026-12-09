@@ -13,6 +13,19 @@ import { Button, Divider, Text, Title } from '@nurvus/ui';
 </div>
 ```
 
+### With a label
+Where a stream of things changes day or group, the words at the rule's start and the rule running on after them: a conversation's messages, Thursday's then Saturday's (9 Dec 2026, FieldRun's run page: "some visual way to show a grouping that these are like different thread sessions"). Screen readers hear a separator named by the words.
+```jsx
+import { Divider, Text } from '@nurvus/ui';
+
+<div style={ { maxWidth: 420 } }>
+  <Divider spacing={ 16 } label="Thursday, December 4" />
+  <Text>On site now. Light is better this morning.</Text>
+  <Divider spacing={ 16 } label="Saturday, December 6" />
+  <Text>Can you also shoot the electrical box at the base?</Text>
+</div>
+```
+
 ### Spacing
 `spacing={ 16 }` for groups inside one section; 32, the default, between sections ([Spacing](#/Foundations/Spacing)).
 ```jsx

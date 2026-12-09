@@ -121,7 +121,7 @@ export const COMPONENT_A11Y = {
   },
   Divider: {
     meets: {
-      '1.3.1': 'A real <hr>: screen readers say "separator" where the sections part.',
+      '1.3.1': 'A real <hr>: screen readers say "separator" where the sections part. With a label, a separator named by its words ("Thursday, December 4, separator"), the words drawn once and heard once.',
     },
     note: 'Decorative to the eye (the border role has no contrast minimum); the headings either side carry the structure.',
   },
