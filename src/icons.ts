@@ -95,7 +95,8 @@ const DEFS = {
   user: [circle(12, 8, 4), path('M4 21a8 8 0 0 1 16 0')],
   users: [circle(9, 8, 3.5), path('M2 20a7 7 0 0 1 14 0'), path('M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 13.6a7 7 0 0 1 4 6.4')],
   mail: [rect(3, 5, 18, 14), path('M3 7.5l9 6 9-6')],
-  bell: [path('M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16z'), path('M10 21a2 2 0 0 0 4 0')],
+  // Centred on its grid, 3 to 21 (John, 8 Dec 2026, of the header's bell: "the bell is misaligned can you center it"): it sat 2 low, its clapper at 23.
+  bell: [path('M18 14v-5a6 6 0 0 0-12 0v5l-2 2h16z'), path('M10 19a2 2 0 0 0 4 0')],
   calendar: [rect(3, 5, 18, 16), path('M3 10h18M8 3v4M16 3v4')],
   clock: [ring, path('M12 7v5l3 2')],
   globe: [ring, path('M3 12h18'), path('M12 3c-2.5 2.5-3.8 5.5-3.8 9s1.3 6.5 3.8 9c2.5-2.5 3.8-5.5 3.8-9S14.5 5.5 12 3z')],
