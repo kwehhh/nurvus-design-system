@@ -1,0 +1,78 @@
+// Patterns pages (Writing, Actions). Theme roles only; spacing from the scale.
+
+// Writing: what to write beside what not to, each a column with a bar of its color.
+.pt-do {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space--8);
+  max-width: 72ch;
+  margin: var(--space--8) 0;
+
+  > div {
+    padding: var(--space--12) var(--space--16);
+    border: 1px solid var(--nv-border);
+    border-left-width: 4px;
+    border-radius: var(--radius--8);
+    background: var(--nv-surface);
+  }
+
+  ul { margin: 0; padding: 0; list-style: none; }
+  li + li { margin-top: var(--space--4); }
+}
+
+.pt-yes { border-left-color: var(--nv-success) !important; }
+.pt-no { border-left-color: var(--nv-danger) !important; color: var(--nv-text-muted); }
+
+.pt-tag {
+  margin: 0 0 var(--space--4);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--nv-text);
+}
+
+// Actions: a drawn example, a desk's row or a phone's stack, captioned under it.
+.pt-demos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space--16);
+  margin: var(--space--16) 0;
+}
+
+.pt-demo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 320px;
+  max-width: 480px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-bg);
+
+  figcaption {
+    padding: var(--space--12) var(--space--16);
+    border-top: 1px solid var(--nv-border);
+    color: var(--nv-text-muted);
+    font-size: 14px;
+    background: var(--nv-surface);
+  }
+}
+
+.pt-demo-phone { flex: 0 1 320px; }
+
+.pt-demo-stage { flex: 1; padding: var(--space--24) var(--space--16); }
+
+.pt-row { display: flex; flex-wrap: wrap; gap: var(--space--8); }
+
+// A phone: the buttons stack at full width, 8 apart (Button: 44 to the finger needs the 8).
+.pt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space--8);
+
+  > * { width: 100%; }
+}
+
+@media (max-width: 760px) {
+  .pt-do { grid-template-columns: 1fr; }
+}

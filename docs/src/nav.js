@@ -6,7 +6,8 @@ import { componentHref } from './framework';
 
 /**
  * The sidebar. People using the library first (Get started, Foundations,
- * Themes, Components); people building it last (Contributing). A section
+ * Themes, Components, then Patterns: how components are put together and
+ * what their words say); people building it last (Contributing). A section
  * without an href is a plain heading. `divider` draws a hairline above an item.
  * Components are listed once; each links to its React or Respawn page,
  * whichever the reader last chose (`framework`).
@@ -52,6 +53,14 @@ export function navSections(framework = 'react') {
       name: 'Components',
       href: href('Components'),
       items: components.map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description })),
+    },
+    {
+      id: 'patterns',
+      name: 'Patterns',
+      items: [
+        { name: 'Writing', href: href('Patterns', 'Writing'), hint: 'Word choices: Title Case, Remove not Delete, confirms, messages' },
+        { name: 'Actions', href: href('Patterns', 'Actions'), hint: 'Where buttons go: the action first, removes, confirms, sheets' },
+      ],
     },
     {
       id: 'contributing',

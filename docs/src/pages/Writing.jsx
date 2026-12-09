@@ -1,0 +1,146 @@
+import React from 'react';
+import { href } from '../router';
+import './Guides.scss';
+import './Patterns.scss';
+
+// The word choices, each with what to write, what not to, and why. Every one came from a real screen (FieldRun).
+const CHOICES = [
+  {
+    rule: 'Buttons are Title Case; everything else is sentence case.',
+    write: ['Create Run', 'Approve the Photos', 'Send It Again', 'Back to Sign In'],
+    not: ['Create run', 'APPROVE THE PHOTOS'],
+    why: (
+      <>
+        A label is a command, set apart from the sentences round it. Articles, short joining words and short
+        prepositions stay lower case in the middle; a verb&apos;s own particle is part of the verb (Sign In, Set Up).
+        Headings, field labels, tags, messages and a confirm&apos;s question stay sentence case. The full rule is
+        on <a href={ href('Components', 'Button') }>Button</a> (John, 5 Dec 2026: &ldquo;all CTA buttons need
+        capitalized&rdquo;).
+      </>
+    ),
+  },
+  {
+    rule: 'Say what it does, to what.',
+    write: ['Remove Template', 'Save Changes', 'Send to the Runner'],
+    not: ['Remove', 'OK', 'Yes', 'Submit'],
+    why: (
+      <>
+        A verb and the thing it acts on. A label is often read alone: a screen reader lists a page&apos;s buttons by
+        their words, and a hurried eye reads only the button. The same action on something new and on something that
+        exists can differ: Save Template on a new one, Save Changes on one being edited.
+      </>
+    ),
+  },
+  {
+    rule: 'Remove, not Delete.',
+    write: ['Remove Template', 'Remove Photo', 'Delete My Account'],
+    not: ['Delete Template', 'Delete Photo'],
+    why: (
+      <>
+        Taking a thing out of a list or off a record is <strong>Remove</strong>: it is what the person sees happen,
+        and what was made from it stays (runs already sent from a template are unchanged). <strong>Delete</strong> is
+        kept for the one thing that ends for good: an account (John, 8 Dec 2026: &ldquo;Delete Template should be
+        Remove Template&rdquo;).
+      </>
+    ),
+  },
+  {
+    rule: 'A confirm asks what goes, and its buttons answer it.',
+    write: ['\u201cRemove your photo?\u201d Remove Photo, then Keep It', '\u201cDelete your account?\u201d Delete My Account, then Keep My Account'],
+    not: ['\u201cAre you sure?\u201d Yes, then No', '\u201cRemove?\u201d OK, then Cancel'],
+    why: (
+      <>
+        The question names the thing, in sentence case, and ends in a question mark. The go-ahead repeats its verb and
+        its thing, so it reads the same on its own. The way out says what stays: <strong>Keep It</strong>, never Cancel,
+        which is itself an action where Cancel the Run exists, and never Yes or No, which mean nothing without the
+        question. Where the buttons go is on <a href={ href('Patterns', 'Actions') }>Actions</a>.
+      </>
+    ),
+  },
+  {
+    rule: 'After it, say what happened, and what did not change.',
+    write: ['Removed “Neon Signs”. Runs already sent are unchanged.'],
+    not: ['Success!', 'Template deleted.'],
+    why: (
+      <>
+        Past tense, the thing by its own name in quotation marks, then the answer to the worry the action raises
+        (what about the runs I already sent?). One or two short sentences.
+      </>
+    ),
+  },
+  {
+    rule: 'When it fails, say what did not happen, then what to do.',
+    write: ['Couldn’t remove that template. Try again.', 'This link has expired. Ask the company that sent it for a new one.'],
+    not: ['Error 500', 'Something went wrong.'],
+    why: (
+      <>
+        The person needs to know where they stand and what to do next, not what broke. A code helps nobody reading it.
+      </>
+    ),
+  },
+  {
+    rule: 'An action that adds leads with a +.',
+    write: ['+ Add Photo', '+ Create Run', '+ New Template'],
+    not: ['Add Photo (no icon)', 'A typed “+”'],
+    why: (
+      <>
+        The plus is the <code>add</code> icon, never a typed character, and it says &ldquo;this makes something
+        new&rdquo; before the words do. A button that finishes an add form (Add to Team, Create Account) does not take
+        it (<a href={ href('Components', 'Button') }>Button</a>).
+      </>
+    ),
+  },
+  {
+    rule: 'One word for one thing, everywhere.',
+    write: ['a run, a runner: on the landing page, a button, a heading, a mail, the database'],
+    not: ['a job here, a run there, a task in the mail'],
+    why: (
+      <>
+        Pick the word once and use it in every label, heading, message and mail. Two words for one thing read as two
+        things.
+      </>
+    ),
+  },
+  {
+    rule: 'Typographer’s marks.',
+    write: ['Couldn’t', '“Neon Signs”', 'Sim Signs · Admin'],
+    not: ['Couldn\'t', '"Neon Signs"'],
+    why: (
+      <>
+        Curly apostrophes and quotation marks in every string a person reads. A middle dot joins two short facts on one
+        line.
+      </>
+    ),
+  },
+];
+
+/** Patterns: the words on controls and in messages, and why each choice was made. */
+export default function Writing() {
+  return (
+    <div className="dx-page gd">
+      <h1 className="dx-page-title">Writing</h1>
+      <p className="dx-lede">
+        The words on a control are part of its design. These are the choices NURVUS makes, each with what to write,
+        what not to, and why. Each came from a real screen, in NURVUS or in the first app built on it (FieldRun), and
+        the decision&apos;s date is beside it where one was made.
+      </p>
+
+      { CHOICES.map((c, i) => (
+        <section key={ c.rule } className="pt-choice" aria-labelledby={ `pt-choice-${i}` }>
+          <h2 className="gd-h2" id={ `pt-choice-${i}` }><span className="gd-n" aria-hidden="true">{ i + 1 }</span>{ c.rule }</h2>
+          <div className="pt-do">
+            <div className="pt-yes">
+              <p className="pt-tag">Write</p>
+              <ul>{ c.write.map((w) => <li key={ w }>{ w }</li>) }</ul>
+            </div>
+            <div className="pt-no">
+              <p className="pt-tag">Not</p>
+              <ul>{ c.not.map((w) => <li key={ w }>{ w }</li>) }</ul>
+            </div>
+          </div>
+          <p className="gd-p">{ c.why }</p>
+        </section>
+      )) }
+    </div>
+  );
+}
