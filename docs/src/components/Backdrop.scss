@@ -10,16 +10,15 @@
 }
 
 // On the front page: from the very top (under the see-through header) to just
-// past the hero, behind everything, stopping at the sidebar's edge. Full on
+// past the hero, behind everything, the see-through sidebar included. Full on
 // the mark, 30% behind the first words, gone 420px below them.
 .bd-page {
-  // --bd-row-now, --bd-left-now: where they are mid-slide (useGeometry), between redraws.
+  // --bd-row-now: where the words' row is mid-move (useGeometry), between redraws.
   --bd-at: var(--bd-row-now, var(--bd-row));
   --bd-fade: linear-gradient(to bottom, #000 0, #000 calc(var(--bd-at) - 60px), rgb(0 0 0 / 0.3) calc(var(--bd-at) + 140px), transparent calc(var(--bd-at) + 420px));
   inset: 0 auto auto 0;
   width: 100%;
   z-index: -1;
-  clip-path: inset(0 0 0 var(--bd-left-now, var(--bd-left, 0)));
   -webkit-mask-image: var(--bd-fade);
   mask-image: var(--bd-fade);
 }

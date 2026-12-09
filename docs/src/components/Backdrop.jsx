@@ -9,8 +9,9 @@ import './Backdrop.scss';
 // behind the home page until a reload (the site keeps no memory: index.html).
 //
 // Every background is drawn around the mark's measured center, so it fits at
-// every width. On the front page it runs under the see-through header, stops at
-// the sidebar's edge, keeps a soft clear gap behind "NURVUS UI", and fades out
+// every width. On the front page it runs under the see-through header and the
+// see-through sidebar (which slides over it: the background stays as it is),
+// keeps a soft clear gap behind "NURVUS UI", and fades out
 // under the words and Hello world so the text keeps its contrast. Decorative:
 // aria-hidden, no pointer events. Only Pulse field moves, and it stands still
 // under Pause motion and when the system asks for less motion (WCAG 2.2.2).
@@ -96,11 +97,17 @@ const inBox = (box, x, y, px = 20, py = 12) => box && x > box[0] - px && x < box
  * Where the mark is and how big, where "NURVUS UI" is, where the words start,
  * and the mode, in the frame's own pixels. `frame` null = the whole page.
  *
- * While the layout moves (the sidebar's slide, a window being resized) it
- * measures every frame and moves what is drawn with the mark (--bd-dx, --bd-dy
- * on the frame), with the sidebar's edge and the words' row (--bd-left-now,
- * --bd-row-now); it redraws only once nothing has moved for 3 frames, then
- * clears those. 8 Dec 2026, the user: "when you show and hide the sidebar.. the
+ * On the front page it is measured as if the sidebar were shut (9 Dec 2026,
+ * the user: "the sidebar would open and show.. and the background would stay
+ * exactly as is on the home page"): the sidebar is see-through there, and
+ * opening it slides the mark over a background that doesn't move or redraw.
+ * The mark sits centered in the main area, so the sidebar moves it by half
+ * the sidebar's width; that half is taken off.
+ *
+ * While the layout moves (a window being resized) it measures every frame
+ * and moves what is drawn with the mark (--bd-dx, --bd-dy on the frame), with
+ * the words' row (--bd-row-now); it redraws only once nothing has moved for 3
+ * frames, then clears those. 8 Dec 2026, the user: "when you show and hide the sidebar.. the
  * animation flickers and takes a moment to reload". It used to wait 120ms after
  * the last change: the slide ended at ~224ms, the background jumped at ~389ms.
  * Returns [g, frame]: the geometry, and a ref for the frame's element.
@@ -118,7 +125,9 @@ function useGeometry(find) {
       const f = page ? { left: -window.scrollX, top: -window.scrollY } : frame.getBoundingClientRect();
       const m = mark.getBoundingClientRect();
       const w = word && word.getBoundingClientRect();
-      const x = m.left - f.left + m.width / 2;
+      // the sidebar's edge on a desk (0 when it is shut, and on a phone, where it is a drawer)
+      const edge = main ? Math.max(0, main.getBoundingClientRect().left) : 0;
+      const x = m.left - f.left + m.width / 2 - edge / 2;
       const y = m.top - f.top + m.height / 2;
       return {
         x,
@@ -130,14 +139,12 @@ function useGeometry(find) {
           cy: Math.round(y),
           R: m.width / 2,
           row: row ? Math.round(row.getBoundingClientRect().top - f.top) : null,
-          word: w ? [Math.round(w.left - f.left), Math.round(w.top - f.top), Math.round(w.width), Math.round(w.height)] : null,
-          // the sidebar's edge (0 when it is shut or a drawer)
-          left: main ? Math.max(0, Math.round(main.getBoundingClientRect().left)) : 0,
+          word: w ? [Math.round(w.left - f.left - edge / 2), Math.round(w.top - f.top), Math.round(w.width), Math.round(w.height)] : null,
           mode: document.documentElement.getAttribute('data-mode') === 'dark' ? 'dark' : 'light',
         },
       };
     };
-    const LIVE = ['--bd-dx', '--bd-dy', '--bd-left-now', '--bd-row-now'];
+    const LIVE = ['--bd-dx', '--bd-dy', '--bd-row-now'];
     // Draw what is there now (a synchronous render: the canvases redraw before the
     // next paint, in the same frame as the move is taken off).
     const settle = (r, sync) => {
@@ -157,7 +164,6 @@ function useGeometry(find) {
       if (el) {
         el.style.setProperty('--bd-dx', `${(r.x - shown.x).toFixed(2)}px`);
         el.style.setProperty('--bd-dy', `${(r.y - shown.y).toFixed(2)}px`);
-        el.style.setProperty('--bd-left-now', `${r.g.left}px`);
         if (r.g.row != null) el.style.setProperty('--bd-row-now', `${r.g.row}px`);
       }
       return r;
@@ -180,7 +186,7 @@ function useGeometry(find) {
     const { frame: box, bottom } = find();
     ro.observe(box || document.documentElement);
     if (bottom) ro.observe(bottom);
-    const main = !box && document.querySelector('.dx-main'); // the sidebar opening narrows it
+    const main = !box && document.querySelector('.dx-main'); // the sidebar opening narrows it (and the words may rewrap)
     if (main) ro.observe(main);
     // The mode: redraw at once, with the rest of the page.
     const mo = new MutationObserver(() => { const r = read(); if (r) settle(r, false); });
@@ -614,7 +620,7 @@ const useStrong = (g, s, pad = 0) => React.useMemo(() => (g ? {
   ...g, s, W: g.W + 2 * pad, cx: g.cx + pad, word: g.word && [g.word[0] + pad, ...g.word.slice(1)],
 } : null), [g, s, pad]);
 
-// On a desk the sidebar's slide moves the mark by half its 240px: 160 covers it.
+// Drawn this far past each side on a desk, so a window being resized never shows the drawing's edge.
 const SLIDE_ROOM = 160;
 
 // A soft-edged clear box behind "NURVUS UI" for the line-drawn backgrounds,
@@ -656,7 +662,7 @@ export function HomeBackdrop() {
     bottom: document.querySelector('.hh'),
     main: window.matchMedia('(min-width: 761px)').matches ? document.querySelector('.dx-main') : null,
   }));
-  const pad = window.matchMedia('(min-width: 761px)').matches ? SLIDE_ROOM : 0; // a phone's sidebar is a drawer: nothing moves
+  const pad = window.matchMedia('(min-width: 761px)').matches ? SLIDE_ROOM : 0;
   const g = useStrong(measured, strength, pad);
   React.useEffect(() => {
     document.body.setAttribute('data-backdrop', id);
@@ -664,7 +670,7 @@ export function HomeBackdrop() {
   }, [id]);
   if (!g || id === NO_BACKDROP.id) return null; // None: only the hero's own glow
   return createPortal(
-    <div ref={ frameRef } className="bd bd-page" data-bg={ id } data-hole={ HOLED.includes(id) && g.word ? '' : undefined } aria-hidden="true" style={ { ...frameStyle(g, id), height: g.H, '--bd-left': `${g.left}px`, '--bd-pad': `${pad}px` } }>
+    <div ref={ frameRef } className="bd bd-page" data-bg={ id } data-hole={ HOLED.includes(id) && g.word ? '' : undefined } aria-hidden="true" style={ { ...frameStyle(g, id), height: g.H, '--bd-pad': `${pad}px` } }>
       <div className="bd-shift"><Layers id={ id } g={ g } wave /></div>
     </div>,
     document.body,
