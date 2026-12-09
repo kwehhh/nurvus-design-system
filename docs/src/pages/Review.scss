@@ -109,3 +109,12 @@
   .rv-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 
+
+// Parked: the wide heartbeat (8 Dec).
+.rv-beat {
+  margin: var(--space--16) 0 var(--space--24);
+  padding: var(--space--16);
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  background: var(--nv-surface);
+}

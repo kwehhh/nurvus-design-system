@@ -3,6 +3,7 @@ import { Button, Kbd, NavToggle, Tag, modKey } from '@nurvus/ui';
 import { useNavButton, setNavButton } from '../components/navButton';
 import LogoVariant from '../components/LogoVariant';
 import { Wordmark } from '../components/Logo';
+import Heartbeat from '../components/Heartbeat';
 import './Guides.scss';
 import './Review.scss';
 
@@ -41,13 +42,21 @@ function ButtonChoice({ choice, inUse }) {
   );
 }
 
-/** Things to choose between, drawn live: the menu button's shapes and the logo at small sizes. */
+/** Things to choose between, drawn live: the menu button's shapes and the logo at small sizes; and ideas parked for later. */
 export default function Review() {
   const inUse = useNavButton();
   return (
     <div className="dx-page gd rv">
       <h1 className="dx-page-title">Review</h1>
       <p className="dx-lede">Choices to make, live. This page is only on the local dev server: the live site never shows it, or the choices saved here.</p>
+
+      <h2 className="gd-h2">Parked: the wide heartbeat (8 Dec)</h2>
+      <p className="gd-p">
+        Tried between the name and the words on the front page. You: "its really cool but taking away from the main
+        logo... or stash it for a future thing to try out". The front page has the small one beside "Every pixel has a
+        pulse." instead; this one waits here (<code>&lt;Heartbeat /&gt;</code>, components/Heartbeat.jsx).
+      </p>
+      <div className="rv-beat"><Heartbeat /></div>
 
       <h2 className="gd-h2">The header button (desktop)</h2>
       <p className="gd-p">

@@ -1,0 +1,59 @@
+// The heartbeat (Heartbeat.jsx). The line stays drawn; a bright pulse runs along
+// it, left to right, every 3.2s. Still (the whole line bright, no pulse) under
+// Pause motion and reduced motion.
+.hb {
+  display: block;
+  width: 100%;
+  height: 72px;
+  overflow: visible;
+}
+
+.hb-track { stroke-width: 3px; opacity: 0.85; }
+
+.hb-trace {
+  stroke-width: 4px;
+  stroke-dasharray: 160 1000;
+  stroke-dashoffset: 160;
+  filter: drop-shadow(0 0 5px rgb(255 255 255 / 0.55)) drop-shadow(0 0 12px rgb(142 124 240 / 0.7));
+  animation: hb-run 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+// Mini: the size of a capital letter, beside the headline. The whole beat is the
+// pulse, so the trace is longer and the glow smaller.
+.hb-mini {
+  flex: none;
+  width: 1.5em;
+  height: 0.75em;
+
+  .hb-track { stroke-width: 2px; opacity: 0.75; }
+
+  .hb-trace {
+    stroke-width: 2.5px;
+    stroke-dasharray: 420 1000;
+    stroke-dashoffset: 420;
+    filter: drop-shadow(0 0 3px rgb(142 124 240 / 0.8));
+    animation-name: hb-run-mini;
+    animation-duration: 2.4s;
+  }
+}
+
+@keyframes hb-run {
+  0% { stroke-dashoffset: 160; }
+  70%, 100% { stroke-dashoffset: -1000; }
+}
+
+@keyframes hb-run-mini {
+  0% { stroke-dashoffset: 420; }
+  60%, 100% { stroke-dashoffset: -1000; }
+}
+
+// ".hb .hb-track" so it outranks ".hb-mini .hb-track" (same weight, later wins).
+html[data-motion="paused"] .hb {
+  .hb-track { opacity: 1; }
+  .hb-trace { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb .hb-track { opacity: 1; }
+  .hb .hb-trace { display: none; }
+}

@@ -1,9 +1,10 @@
 import React from 'react';
-import { Button, Icon, themes } from '@nurvus/ui';
+import { Button, Icon } from '@nurvus/ui';
 import Example from '../examples/Example';
 import Logo, { Wordmark } from '../components/Logo';
 import MotionToggle from '../components/MotionToggle';
 import { useBrandFx, Burst } from '../components/brandFx';
+import Heartbeat from '../components/Heartbeat';
 import { FRAMEWORKS, useFramework, setFramework } from '../framework';
 import { href } from '../router';
 import './HomeHero.scss';
@@ -11,9 +12,9 @@ import './HomeHero.scss';
 // The top of the front page: "Crown" (round 11, the user's pick from four
 // layouts; the others, Stack, Lockup and Backdrop, are in git history at
 // fa52acb). The mark, huge and animated, centered on a soft glow with the
-// name under it; then "Every pixel has a pulse.", the pitch, one command to
-// install and two buttons on the left, Hello world and its result on the
-// right. The search stays in the header, which is see-through over this page
+// name under it; then "Every pixel has a pulse." (with a small heartbeat, 8 Dec),
+// the pitch, one command to install and two buttons on the left, Hello world and
+// its result on the right. The search stays in the header, which is see-through over this page
 // until it scrolls (Header.jsx).
 
 const MANAGERS = [
@@ -115,12 +116,11 @@ export default function HomeHero() {
       </div>
       <div className="hh-row">
         <div className="hh-words">
-          <p className="hm-pulse-line hh-pulse-line"><span className="hm-pulse" aria-hidden="true" />Every pixel has a pulse.</p>
-          <p className="hh-lede">
-            Build the interface once, ship it in every theme. Accessible components for
-            { framework === 'respawn' ? ' Respawn (plain DOM)' : ' React and Respawn' } where every color is a theme
-            token: { themes.length } themes in the box, each checked for contrast.
-          </p>
+          <p className="hm-pulse-line hh-pulse-line"><Heartbeat mini />Every pixel has a pulse.</p>
+          { /* The user's pick, 8 Dec 2026 (A, "his preferred final copy", word for word). */ }
+          <p className="hh-lede hh-lead"><strong>A design system for living interfaces.</strong></p>
+          <p className="hh-lede hh-pair">Human by design. Intelligent by architecture.</p>
+          <p className="hh-lede hh-more">Expressive components, accessible foundations, and a predictable architecture for developers and AI agents alike.</p>
           <Install />
           <div className="hh-actions">
             <a className="hh-btn hh-btn-primary" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</a>
