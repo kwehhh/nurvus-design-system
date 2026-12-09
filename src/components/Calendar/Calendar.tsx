@@ -96,8 +96,8 @@ export default function Calendar({
     <div className={ classNames(className, 'calendar', CONSTANT.CLASS_PREFIX) } id={ rootId } data-view={ view } { ...restProps }>
       <div className="calendar-head">
         <span className="calendar-title" id={ titleId } aria-live="polite">{ formatDay(lang, { month: 'long', year: 'numeric' }, focus) }</span>
-        <Button type="ghost" tone="muted" size="small" icon="chevron-left" aria-label={ `Previous ${unit}` } onClick={ () => go(stepFrom(focus, view, -1), false) } />
-        <Button type="ghost" tone="muted" size="small" icon="chevron-right" aria-label={ `Next ${unit}` } onClick={ () => go(stepFrom(focus, view, 1), false) } />
+        <Button type="ghost" tone="muted" size="small" icon="chevron-left" aria-label={ `Previous ${unit}` } data-step="-1" onClick={ () => go(stepFrom(focus, view, -1), false) } />
+        <Button type="ghost" tone="muted" size="small" icon="chevron-right" aria-label={ `Next ${unit}` } data-step="1" onClick={ () => go(stepFrom(focus, view, 1), false) } />
       </div>
       <table
         ref={ grid }

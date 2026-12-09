@@ -6,7 +6,7 @@ import Button from './Button';
 import { spawn, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import {
-  CalendarView, Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, weekStart, weekdays, weeksOf,
+  Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, weekStart, weekdays, weeksOf,
 } from '../components/Calendar/month';
 import '../components/Calendar/Calendar.scss';
 
@@ -26,8 +26,8 @@ export interface CalendarProps extends ElementProps {
   onChange?: (day: string) => void;
   /** What falls on each day, by YYYY-MM-DD. */
   marks?: Record<string, CalendarMark>;
-  /** month: six weeks; week: the focused day's week. */
-  view?: CalendarView;
+  /** month: six weeks; week: the focused day's week. (Spelled out: a Respawn type file imports nothing from the React side.) */
+  view?: 'month' | 'week';
   /** The focused day (or its month), YYYY-MM-DD or YYYY-MM. The calendar keeps it here as it moves. */
   month?: string;
   /** Today, YYYY-MM-DD; the reader's own date if left out. */
