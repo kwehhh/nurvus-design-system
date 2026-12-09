@@ -27,7 +27,7 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   onChange?: (day: string) => void;
   /** What falls on each day, by YYYY-MM-DD: a count and its tone. */
   marks?: Record<string, CalendarMark>;
-  /** month: six weeks, the whole month. week: the one week that holds the focused day, for a narrow screen. */
+  /** month: the weeks the month touches (four to six), the whole month. week: the one week that holds the focused day, for a narrow screen. */
   view?: CalendarView;
   /** Where it opens, YYYY-MM or YYYY-MM-DD: the chosen day's month, or today's, if you leave it out. */
   month?: string;

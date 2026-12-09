@@ -61,9 +61,10 @@ export function weekdays(locale: string, firstDay: number): { short: string; lon
 const startOfWeek = (x: Day, firstDay: number) => plusDays(x, -((utc(x).getUTCDay() - firstDay + 7) % 7));
 
 /**
- * The weeks to draw, each seven days or null for a blank. month: six weeks of the day's month, blank outside it,
- * so the calendar keeps its height from month to month (as DateField's). week: the one week that holds the day,
- * whichever months its days are in.
+ * The weeks to draw, each seven days or null for a blank. month: the weeks the day's month touches, blank outside
+ * it: four, five or six, so no row is empty (the user, of a page's calendar, 9 Dec 2026: the month "without blank
+ * rows"; it was always six, to keep its height). week: the one week that holds the day, whichever months its days
+ * are in.
  */
 export function weeksOf(focus: Day, view: CalendarView, firstDay: number): (Day | null)[][] {
   if (view === 'week') {
@@ -73,7 +74,7 @@ export function weeksOf(focus: Day, view: CalendarView, firstDay: number): (Day 
   const first: Day = { y: focus.y, m: focus.m, d: 1 };
   const lead = (utc(first).getUTCDay() - firstDay + 7) % 7;
   const count = daysIn(first.y, first.m);
-  return Array.from({ length: 6 }, (_, week) => Array.from({ length: 7 }, (_, i) => {
+  return Array.from({ length: Math.ceil((lead + count) / 7) }, (_, week) => Array.from({ length: 7 }, (_, i) => {
     const d = week * 7 + i - lead + 1;
     return d < 1 || d > count ? null : { ...first, d };
   }));

@@ -26,7 +26,7 @@ export interface CalendarProps extends ElementProps {
   onChange?: (day: string) => void;
   /** What falls on each day, by YYYY-MM-DD. */
   marks?: Record<string, CalendarMark>;
-  /** month: six weeks; week: the focused day's week. (Spelled out: a Respawn type file imports nothing from the React side.) */
+  /** month: the weeks the month touches (four to six); week: the focused day's week. (Spelled out: a Respawn type file imports nothing from the React side.) */
   view?: 'month' | 'week';
   /** The focused day (or its month), YYYY-MM-DD or YYYY-MM. The calendar keeps it here as it moves. */
   month?: string;

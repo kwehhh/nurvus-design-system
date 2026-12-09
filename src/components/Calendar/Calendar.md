@@ -52,4 +52,5 @@ import { Calendar } from '@nurvus/ui';
 - **A count, not a list.** The grid says how many; what they are goes under it, for the chosen day.
 - **Red is for late only.** A day with something overdue on it gets `tone: 'danger'`; nothing else is coloured.
 - **Name the count.** Give `label` ("2 runs due"): a screen reader hears it after the date, not a bare number.
+- **Only the weeks the month has.** A month draws four, five or six rows, as many as its days need, so there is never an empty row; what is under it moves up or down with the month.
 - **A month on a desk, a week on a phone.** Seven columns of 52 tall days need about 320 wide; below that use `view="week"`.
