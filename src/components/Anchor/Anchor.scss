@@ -67,8 +67,7 @@
 
     &:hover { color: var(--nv-text); }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
-    &[data-inview="true"] { color: var(--nv-text); }
-    &[data-active="true"] { font-weight: 500; }
+    &[data-active="true"] { color: var(--nv-text); font-weight: 500; }
   }
 
   // fade: a soft wash behind the row being read, fading to the right.

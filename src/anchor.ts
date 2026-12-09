@@ -1,5 +1,7 @@
 // Anchor rules shared by the React and the Respawn Anchor (no React here):
-// the rail's drawing and which section is in view.
+// the rail's drawing and which section is being read: one at a time (8 Dec
+// 2026; it used to light every section on screen, and the user asked
+// "shouldn't it be only one title at a time?").
 //
 // The rail is drawn from the items alone (no measuring), so it is the same on
 // the server, in React and in Respawn: every row is 1.75rem (28 units at the
@@ -89,7 +91,7 @@ export function anchorRail(levels: number[]): AnchorRail {
   return { d: parts.join(''), width: round(width), height: n * ANCHOR_ROW, length: round(length), spans, caps };
 }
 
-/** The dash that lights rows `from` to `to` (the sections in view): stroke-dasharray and stroke-dashoffset. */
+/** The dash that lights row `from` (to row `to`, if given): stroke-dasharray and stroke-dashoffset. */
 export function anchorDash(rail: AnchorRail, from: number, to: number = from): { dasharray: string; dashoffset: number } {
   const a = rail.spans[from]; const b = rail.spans[Math.max(from, to)];
   if (!a || !b) return { dasharray: `0 ${rail.length + 1}`, dashoffset: 0 };
@@ -100,9 +102,9 @@ export function anchorDash(rail: AnchorRail, from: number, to: number = from): {
 export const anchorTarget = (href: string): string | null => (href.startsWith('#') && href.length > 1 ? decodeURIComponent(href.slice(1)) : null);
 
 /**
- * Which row is in view: the last section whose top has passed `offset` pixels
- * below the top of the scroll area (the first one before any has), and the
- * last one once the area is scrolled to its end.
+ * Which row is being read: the last section whose top has passed `offset`
+ * pixels below the top of the scroll area (the first one before any has), and
+ * the last one once the area is scrolled to its end.
  */
 export function anchorActive(items: AnchorItem[], offset: number, scrollRoot?: Element | null): number {
   const ids = items.map((item) => anchorTarget(item.href));
@@ -121,24 +123,35 @@ export function anchorActive(items: AnchorItem[], offset: number, scrollRoot?: E
   return active;
 }
 
+export interface AnchorPin {
+  /** Keep row `i` lit (a row was just picked). */
+  set(i: number): void;
+  /** The row kept lit, or -1. */
+  get(): number;
+  /** Stop listening. */
+  stop(): void;
+}
+
 /**
- * The sections in view: [first, last]. A section runs from its heading to the
- * next one; it is in view when any of it is between `offset` pixels from the
- * top of the scroll area and the bottom. The first one is the one being read.
+ * A picked row stays lit while the page scrolls there, and after: a short
+ * section near the end can't reach the top, so following the scroll would
+ * light another one. It lets go (and calls `onFree`) when the person scrolls
+ * themselves: a wheel or a touch at any time, or any scroll once the scroll
+ * to the section has stopped (150 ms without one; corrections included).
  */
-export function anchorRange(items: AnchorItem[], offset: number, scrollRoot?: Element | null): [number, number] {
-  const tops = items.map((item) => { const id = anchorTarget(item.href); const el = id ? document.getElementById(id) : null; return el ? el.getBoundingClientRect().top : null; });
-  const box = scrollRoot ? scrollRoot.getBoundingClientRect() : { top: 0, bottom: window.innerHeight };
-  const end = scrollRoot ? box.top + scrollRoot.scrollHeight - scrollRoot.scrollTop : document.documentElement.scrollHeight - window.scrollY;
-  let first = -1; let last = -1;
-  tops.forEach((top, i) => {
-    if (top === null) return;
-    let next = end;
-    for (let k = i + 1; k < tops.length; k += 1) if (tops[k] !== null) { next = tops[k] as number; break; }
-    if (next > box.top + offset && top < box.bottom) { if (first < 0) first = i; last = i; }
-  });
-  if (first < 0) { const one = anchorActive(items, offset, scrollRoot); return [one, one]; }
-  return [first, last];
+export function anchorPin(onFree: () => void): AnchorPin {
+  let at = -1; let settled = false; let quiet = 0;
+  const PERSON = ['wheel', 'touchstart'];
+  const free = () => { if (at < 0) return; at = -1; clearTimeout(quiet); onFree(); };
+  const rest = () => { clearTimeout(quiet); quiet = window.setTimeout(() => { settled = true; }, 150); };
+  const scrolled = () => { if (at < 0) return; if (settled) free(); else rest(); };
+  window.addEventListener('scroll', scrolled, { capture: true, passive: true });
+  PERSON.forEach((e) => window.addEventListener(e, free, { capture: true, passive: true }));
+  return {
+    set(i: number) { at = i; settled = false; rest(); },
+    get: () => at,
+    stop() { clearTimeout(quiet); window.removeEventListener('scroll', scrolled, true); PERSON.forEach((e) => window.removeEventListener(e, free, true)); },
+  };
 }
 
 /** Scrolls a section into view (smoothly unless people asked for less motion) and moves focus to it. */

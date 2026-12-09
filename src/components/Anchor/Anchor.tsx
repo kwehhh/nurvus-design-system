@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
-import { AnchorItem, ANCHOR_CAP, anchorRail, anchorDash, anchorRange, anchorGo } from '../../anchor';
+import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorActive, anchorPin, anchorGo } from '../../anchor';
 import './Anchor.scss';
 
 export type { AnchorItem };
@@ -33,11 +33,11 @@ export interface AnchorProps extends Omit<React.HTMLAttributes<HTMLElement>, 'ti
 const rootOf = (scrollRoot?: Element | string): Element | null => (typeof scrollRoot === 'string' ? document.querySelector(scrollRoot) : scrollRoot || null);
 
 /**
- * "On this page": the sections of a long page, the ones in view marked as you
- * scroll. A rail runs down beside the rows from a dot to a dot, bending in and
- * out with the nesting, and a highlight slides along it over the sections in
- * view (their names brighten; the first is the one being read). Picking a row
- * scrolls to the section and moves focus there.
+ * "On this page": the sections of a long page, the one being read marked as
+ * you scroll. A rail runs down beside the rows from a dot to a dot, bending in
+ * and out with the nesting, and a highlight slides along it to that one row
+ * (its name brightens). Picking a row scrolls to the section, moves focus
+ * there and keeps that row lit until you scroll yourself.
  */
 export default function Anchor({
   items,
@@ -52,12 +52,13 @@ export default function Anchor({
   className,
   ...restProps
 }: AnchorProps) {
-  const [spied, setSpied] = React.useState<[number, number]>([0, 0]);
+  const [spied, setSpied] = React.useState(0);
   const controlled = current !== undefined;
   const fixed = Math.max(0, items.findIndex((item) => item.href === current));
-  const [from, to] = controlled ? [fixed, fixed] : spied;
+  const at = controlled ? fixed : spied;
   const rail = anchorRail(items.map((item) => item.level || 1));
-  const dash = anchorDash(rail, from, to);
+  const dash = anchorDash(rail, at);
+  const pin = React.useRef<AnchorPin | null>(null);
 
   // Follow the scrolling (unless the section in view is set from outside).
   const list = React.useRef(items);
@@ -67,18 +68,20 @@ export default function Anchor({
     if (controlled || typeof window === 'undefined') return undefined;
     const root = rootOf(scrollRoot);
     let frame = 0;
-    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => setSpied((was) => { const next = anchorRange(list.current, offset, root); return was[0] === next[0] && was[1] === next[1] ? was : next; })); };
+    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const kept = pins.get(); setSpied(kept >= 0 ? kept : anchorActive(list.current, offset, root)); }); };
+    const pins = anchorPin(update);
+    pin.current = pins;
     update();
     const target: EventTarget = root || window;
     target.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
-    return () => { cancelAnimationFrame(frame); target.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
+    return () => { cancelAnimationFrame(frame); pins.stop(); pin.current = null; target.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
   }, [controlled, hrefs, offset, scrollRoot]);
 
   const go = (href: string, i: number) => (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (onNavigate) onNavigate(href, event);
     if (event.defaultPrevented) return;
-    if (anchorGo(href, updateHash)) { event.preventDefault(); if (!controlled) setSpied([i, i]); }
+    if (anchorGo(href, updateHash)) { event.preventDefault(); if (!controlled) { pin.current?.set(i); setSpied(i); } }
   };
 
   return (
@@ -88,8 +91,8 @@ export default function Anchor({
         <svg className="anchor-rail" viewBox={ `0 0 ${rail.width} ${rail.height}` } style={ { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` } } aria-hidden="true" focusable="false">
           <path className="anchor-track" d={ rail.d } />
           <path className="anchor-thumb" d={ rail.d } style={ { strokeDasharray: dash.dasharray, strokeDashoffset: dash.dashoffset } } />
-          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } data-lit={ from === 0 } /> }
-          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } data-lit={ to === items.length - 1 } /> }
+          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } data-lit={ at === 0 } /> }
+          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } data-lit={ at === items.length - 1 } /> }
         </svg>
         <ul className="anchor-list">
           { items.map((item, i) => (
@@ -98,9 +101,8 @@ export default function Anchor({
                 className="anchor-link"
                 href={ item.href }
                 title={ item.label }
-                data-active={ i === from }
-                data-inview={ i >= from && i <= to }
-                aria-current={ i === from ? 'location' : undefined }
+                data-active={ i === at }
+                aria-current={ i === at ? 'location' : undefined }
                 onClick={ go(item.href, i) }
               >
                 { item.label }

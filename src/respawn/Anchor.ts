@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { AnchorItem, ANCHOR_CAP, anchorRail, anchorDash, anchorRange, anchorGo } from '../anchor';
+import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorActive, anchorPin, anchorGo } from '../anchor';
 import Icon from './Icon';
 import { spawn, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
@@ -33,8 +33,9 @@ export interface AnchorProps extends ElementProps {
 
 /**
  * "On this page", the same markup as the React Anchor: the rail bends with the
- * nesting and its highlight slides to the section in view, in place (the
- * element stays the same while you scroll).
+ * nesting and its highlight slides to the one section being read, in place
+ * (the element stays the same while you scroll); a picked row stays lit until
+ * you scroll yourself.
  */
 export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, AnchorProps> {
   return updatable(({
@@ -43,21 +44,21 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
     const controlled = current !== undefined;
     const rail = anchorRail(items.map((item) => item.level || 1));
     const fixed = controlled ? Math.max(0, items.findIndex((item) => item.href === current)) : 0;
-    let range: [number, number] = [fixed, fixed];
+    let at = fixed;
+    let pin: AnchorPin | null = null;
     const links: HTMLElement[] = [];
-    const dashOf = (r: [number, number]) => { const d = anchorDash(rail, r[0], r[1]); return { 'stroke-dasharray': d.dasharray, 'stroke-dashoffset': String(d.dashoffset) }; };
-    const thumb = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-thumb', d: rail.d, style: dashOf(range) });
-    const caps = items.length ? [0, 1].map((k) => spawn<any>({ tag: 'circle', namespace: SVG, className: 'anchor-cap', cx: rail.caps[k][0], cy: rail.caps[k][1], r: String(ANCHOR_CAP), 'data-lit': k === 0 ? range[0] === 0 : range[1] === items.length - 1 })) : [];
-    const mark = (r: [number, number]) => {
-      range = r;
-      const d = dashOf(r);
+    const dashOf = (i: number) => { const d = anchorDash(rail, i); return { 'stroke-dasharray': d.dasharray, 'stroke-dashoffset': String(d.dashoffset) }; };
+    const thumb = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-thumb', d: rail.d, style: dashOf(at) });
+    const caps = items.length ? [0, 1].map((k) => spawn<any>({ tag: 'circle', namespace: SVG, className: 'anchor-cap', cx: rail.caps[k][0], cy: rail.caps[k][1], r: String(ANCHOR_CAP), 'data-lit': k === 0 ? at === 0 : at === items.length - 1 })) : [];
+    const mark = (i: number) => {
+      at = i;
+      const d = dashOf(i);
       thumb.style.setProperty('stroke-dasharray', d['stroke-dasharray']);
       thumb.style.setProperty('stroke-dashoffset', d['stroke-dashoffset']);
-      if (caps.length) { caps[0].setAttribute('data-lit', String(r[0] === 0)); caps[1].setAttribute('data-lit', String(r[1] === items.length - 1)); }
+      if (caps.length) { caps[0].setAttribute('data-lit', String(i === 0)); caps[1].setAttribute('data-lit', String(i === items.length - 1)); }
       links.forEach((link, k) => {
-        link.setAttribute('data-active', String(k === r[0]));
-        link.setAttribute('data-inview', String(k >= r[0] && k <= r[1]));
-        if (k === r[0]) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+        link.setAttribute('data-active', String(k === i));
+        if (k === i) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
       });
     };
 
@@ -91,14 +92,13 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
                   className: 'anchor-link',
                   href: item.href,
                   title: item.label,
-                  'data-active': i === range[0],
-                  'data-inview': i >= range[0] && i <= range[1],
-                  'aria-current': i === range[0] ? 'location' : undefined,
+                  'data-active': i === at,
+                  'aria-current': i === at ? 'location' : undefined,
                   events: {
                     click: (event: MouseEvent) => {
                       if (onNavigate) onNavigate(item.href, event);
                       if (event.defaultPrevented) return;
-                      if (anchorGo(item.href, updateHash)) { event.preventDefault(); if (!controlled) mark([i, i]); }
+                      if (anchorGo(item.href, updateHash)) { event.preventDefault(); if (!controlled) { pin?.set(i); mark(i); } }
                     },
                   },
                   children: item.label,
@@ -120,12 +120,14 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
       const update = () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-          if (!el.isConnected) { if (seen) { window.removeEventListener('scroll', update, true); window.removeEventListener('resize', update); } return; }
+          if (!el.isConnected) { if (seen) { window.removeEventListener('scroll', update, true); window.removeEventListener('resize', update); pin?.stop(); } return; }
           seen = true;
-          const next = anchorRange(items, offset, root());
-          if (next[0] !== range[0] || next[1] !== range[1]) mark(next);
+          const kept = pin ? pin.get() : -1;
+          const next = kept >= 0 ? kept : anchorActive(items, offset, root());
+          if (next !== at) mark(next);
         });
       };
+      pin = anchorPin(update);
       window.addEventListener('scroll', update, { passive: true, capture: true });
       window.addEventListener('resize', update);
       update();
