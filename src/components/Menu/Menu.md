@@ -14,6 +14,8 @@ Left out, `kind` follows the items: navigation when any item has an `href`, acti
 
 ### Navigation
 Sections open and close with the chevron (or the whole heading, when it isn't a link). The chevron sits before the title, as Material UI draws it: › while a section is closed, ⌄ while it is open, so it stays next to the words it belongs to (easier to find for people who zoom in) and every title lines up. An open section has a hairline guide down its items, and the current page's bar sits on it; the page also opens its section by itself. `chevron="end"` puts the chevron after the title instead (⌄ closed, ⌃ open), with no guide line.
+
+Under the pointer an item takes `surface-hover`. The current page's item answers too: the text's 8% over its accent-soft, so every item shows the pointer, the current one included (John, 8 Dec 2026, of a sidebar in a dark theme: "dosnt show a hover state").
 ```jsx
 import { Menu } from '@nurvus/ui';
 

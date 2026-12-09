@@ -122,7 +122,7 @@ export function checkPress(theme) {
   });
   // Ghost tones (8 Dec 2026). accent: blue words at rest, and hovered / pressed darkened toward the text
   // (GHOST_TONE_INK of the accent) over the accent's own 8% / 14%, held to 4.5:1. muted: text-muted words on
-  // their own wash, 4.5:1; an icon alone in text-subtle on its own wash, 3:1 (an icon is not text, WCAG 1.4.11).
+  // the text's wash, 4.5:1; an icon alone in text-subtle on the text's wash, 3:1 (an icon is not text, WCAG 1.4.11).
   GHOST_GROUNDS.filter((g) => isHex(theme.colors[g])).forEach((g) => {
     const ground = theme.colors[g];
     const tones = [
@@ -135,7 +135,9 @@ export function checkPress(theme) {
       rows.push({ token, against: `ghost tone at rest on ${g}`, ratio: rest, min, pass: rest >= min });
       Object.entries(GHOST_MIX).forEach(([state, share]) => {
         const words = darkens && isHex(text) ? mixHex(ink, text, GHOST_TONE_INK[state]) : ink;
-        const ratio = contrast(words, mixHex(ink, ground, share));
+        // The wash: the accent's own; a grey ghost takes the text's, as a plain ghost does (8 Dec 2026).
+        const wash = darkens || !isHex(text) ? ink : text;
+        const ratio = contrast(words, mixHex(wash, ground, share));
         rows.push({ token, against: `ghost tone ${state} on ${g}`, ratio, min, pass: ratio >= min });
       });
     });

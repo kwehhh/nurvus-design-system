@@ -154,12 +154,14 @@
       --nurvus-button-ink: var(--nv-text-subtle);
     }
 
+    // The wash is the text's, as on every ghost: its own grey at 8% was too faint to see in a dark theme
+    // (8 Dec 2026, John, of a header's bell in Tokyo Neon: "I dont see any hover or pressed state").
     &:not(:disabled):hover {
-      background-color: color-mix(in srgb, var(--nurvus-button-ink) 8%, transparent);
+      background-color: color-mix(in srgb, var(--nv-text) 8%, transparent);
     }
 
     &:not(:disabled):active {
-      background-color: color-mix(in srgb, var(--nurvus-button-ink) 14%, transparent);
+      background-color: color-mix(in srgb, var(--nv-text) 14%, transparent);
     }
   }
 
