@@ -1,0 +1,33 @@
+{
+  "name": "@nurvus/mcp",
+  "version": "0.1.0-alpha.0",
+  "description": "The NURVUS design system for coding agents: components, props, examples, themes, tokens and guides over MCP.",
+  "type": "module",
+  "bin": {
+    "nurvus-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "data.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs",
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "model-context-protocol", "nurvus", "design-system", "react"],
+  "homepage": "https://design.nurvus.ai/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwehhh/nurvus-design-system.git",
+    "directory": "mcp"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}

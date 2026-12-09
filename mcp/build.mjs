@@ -1,0 +1,196 @@
+// Builds data.json for @nurvus/mcp from this repo: what an agent needs to write
+// UI with @nurvus/ui, in the same words as https://design.nurvus.ai.
+//
+//   node mcp/build.mjs      (from the repo root, after `npm ci`)
+//
+// - components: every src/components/<Name>/<Name>.tsx, read the way the docs
+//   site reads them (docs/plugins/nurvus-docs.js): react-docgen for the
+//   description and props, the <Name>.md for the guidance and examples.
+// - themes and role tokens: src/themes/*.json, roles.json.
+// - icons, spacing, breakpoints: loaded from the package source.
+// - guides: the docs site's own pages (Writing, Actions, Applying a theme…),
+//   rendered to text with React on the server, so the words match the site.
+//   Code examples come out as code (the live editors are swapped for <pre>).
+import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { parse, makeFsImporter } from 'react-docgen';
+import { createServer } from 'vite';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '..');
+const componentsDir = path.join(root, 'src/components');
+const SITE = 'https://design.nurvus.ai/';
+const page = (...parts) => `${SITE}#/${parts.map(encodeURIComponent).join('/')}`;
+
+// Components ---------------------------------------------------------------
+const sourceOf = (name) => [`${name}.tsx`, `${name}.jsx`].map((f) => path.join(componentsDir, name, f)).find((f) => fs.existsSync(f));
+const respawnIndex = fs.readFileSync(path.join(root, 'src/respawn/index.ts'), 'utf8');
+const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort().map((name) => {
+  const file = sourceOf(name);
+  let doc = {};
+  try {
+    doc = parse(fs.readFileSync(file, 'utf8'), { filename: file, importer: makeFsImporter() })[0] || {};
+  } catch (error) {
+    doc = { parseError: error.message };
+  }
+  const md = path.join(componentsDir, name, `${name}.md`);
+  const props = Object.entries(doc.props || {}).map(([prop, p]) => ({
+    name: prop,
+    // IconName's own spelling (src/icons.ts), so the type says what to look up: list_icons.
+    type: (p.tsType ? (p.tsType.raw || p.tsType.name) : p.flowType ? (p.flowType.raw || p.flowType.name) : p.type ? (p.type.raw || p.type.name) : '')
+      .replace(/keyof typeof DEFS/g, 'IconName (see list_icons)'),
+    required: !!p.required,
+    default: p.defaultValue ? p.defaultValue.value : undefined,
+    description: (p.description || '').trim(),
+  }));
+  return {
+    name,
+    description: (doc.description || '').replace(/^@\w+.*$/gm, '').trim(),
+    props,
+    parseError: doc.parseError || undefined,
+    markdown: fs.existsSync(md) ? fs.readFileSync(md, 'utf8') : '',
+    // Respawn: the same component as plain DOM, when the package has one.
+    respawn: new RegExp(`\\b${name}\\b`).test(respawnIndex),
+    url: page('Components', name),
+  };
+});
+
+// Themes and tokens --------------------------------------------------------
+const themesDir = path.join(root, 'src/themes');
+const roles = JSON.parse(fs.readFileSync(path.join(themesDir, 'roles.json'), 'utf8'));
+const themes = fs.readdirSync(themesDir).filter((f) => f.endsWith('.json') && f !== 'roles.json')
+  .map((f) => JSON.parse(fs.readFileSync(path.join(themesDir, f), 'utf8')))
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
+  .map((t) => ({ ...t, url: page('Themes', t.name) }));
+
+// The package source and the docs pages, through the docs site's own Vite setup.
+// Example and CodeEditor become plain <pre>: their code goes into an editor only in a browser.
+const STUB = '\0nurvus-mcp-code';
+const vite = await createServer({
+  configFile: path.join(root, 'docs/vite.config.js'),
+  server: { middlewareMode: true, hmr: false, watch: null },
+  appType: 'custom',
+  logLevel: 'error',
+  cacheDir: path.join(here, '.vite-cache'),
+  // The docs dedupe React, and Vite never leaves a deduped package to Node: say so, or React is bundled as CommonJS.
+  ssr: { external: ['react', 'react-dom'] },
+  plugins: [{
+    name: 'nurvus-mcp-code-as-text',
+    enforce: 'pre',
+    resolveId(id, importer) {
+      if (importer && /\/(Example|CodeEditor)(\.jsx)?$/.test(id) && /docs\/src/.test(importer)) return STUB;
+      return undefined;
+    },
+    load(id) {
+      if (id !== STUB) return undefined;
+      return `import React from 'react';
+export default function Code({ code, value, lang = 'jsx' }) {
+  return React.createElement('pre', { 'data-lang': lang }, React.createElement('code', null, code ?? value ?? ''));
+}`;
+    },
+  }],
+});
+
+let icons = []; let spacing = []; let breakpoints = {};
+const guides = [];
+const failed = [];
+try {
+  const ui = await vite.ssrLoadModule('@nurvus/ui');
+  icons = [...ui.ICON_NAMES];
+  breakpoints = { ...ui.BREAKPOINTS };
+  const sp = fs.readFileSync(path.join(root, 'src/spacing.ts'), 'utf8').match(/export type Spacing = ([^;]+);/);
+  spacing = sp ? sp[1].split('|').map((s) => Number(s.trim())) : [];
+
+  const React = (await import('react')).default;
+  const server = await import('react-dom/server.js'); // React 16: no exports map, CommonJS
+  const { renderToStaticMarkup } = server.default || server;
+  // The guides, as the site's sidebar lists them. id: what get_guide takes.
+  const PAGES = [
+    ['supported-libraries', 'Supported libraries', 'SupportedLibraries', ['Guides', 'Supported libraries'], 'React 16.8 to 19, Respawn, plain HTML, any stack'],
+    ['react', 'React', 'ReactGuide', ['Guides', 'React'], 'Install, render, state, themes, TypeScript'],
+    ['respawn', 'Respawn', 'RespawnGuide', ['Respawn'], 'Every component as plain DOM, no React'],
+    ['applying-a-theme', 'Applying a theme', 'ApplyingTheme', ['Themes', 'Applying a theme'], 'Default, switching, loading, nesting'],
+    ['spacing', 'Spacing', 'Spacing', ['Foundations', 'Spacing'], '4px base, 8px rhythm'],
+    ['typography', 'Typography', 'Typography', ['Foundations', 'Typography'], 'Inter, the type scale, Text and Title'],
+    ['brand', 'Brand', 'Brand', ['Foundations', 'Brand'], 'The logo, its colors and letters, how it moves, the backgrounds'],
+    ['writing', 'Writing', 'Writing', ['Patterns', 'Writing'], 'Word choices: Title Case, Remove not Delete, confirms, messages'],
+    ['actions', 'Actions', 'Actions', ['Patterns', 'Actions'], 'Where buttons go: the action first, removes, confirms, sheets'],
+    ['add-a-component', 'Add a component', 'AddComponent', ['Contributing', 'Add a component'], 'For people building the library'],
+  ];
+  // Spacing and Typography print the CSS variables' values (--space--8, --nv-type-body-size…) as the browser
+  // computes them: here they come from the stylesheet that sets them, src/styles/theme.scss.
+  const vars = {};
+  for (const [, name, value] of fs.readFileSync(path.join(root, 'src/styles/theme.scss'), 'utf8').matchAll(/^\s*(--[\w-]+):\s*([^;]+);/gm)) if (!(name in vars)) vars[name] = value.trim();
+  const READS_CSS = ['spacing', 'typography'];
+  const quiet = console.error; // "useLayoutEffect does nothing on the server": true, and nothing to fix here
+  console.error = (...a) => { if (!/useLayoutEffect does nothing on the server/.test(String(a[0]))) quiet(...a); };
+  for (const [id, title, file, route, summary] of PAGES) {
+    const css = READS_CSS.includes(id);
+    if (css) {
+      globalThis.document = { documentElement: {} };
+      globalThis.getComputedStyle = () => ({ getPropertyValue: (n) => vars[n] || '' });
+    }
+    try {
+      const mod = await vite.ssrLoadModule(`/src/pages/${file}.jsx`);
+      const html = renderToStaticMarkup(React.createElement(mod.default));
+      guides.push({ id, title, summary, url: page(...route), text: htmlToText(html) });
+    } catch (error) {
+      failed.push(`${id}: ${String(error.message || error).split('\n')[0]}`);
+    } finally {
+      if (css) { delete globalThis.document; delete globalThis.getComputedStyle; }
+    }
+  }
+  console.error = quiet;
+} finally {
+  await vite.close();
+}
+
+// The README's install and usage, for get_guide("getting-started").
+const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+const start = readme.indexOf('### Installation'); const end = readme.indexOf('### Renamed in');
+guides.unshift({ id: 'getting-started', title: 'Getting started', summary: 'Install, render a first component, load a theme', url: SITE, text: readme.slice(start, end > start ? end : undefined).replace(/```(\w+) static/g, '```$1').trim() });
+
+let commit = '';
+try { commit = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim(); } catch (e) { /* not a checkout */ }
+const data = {
+  builtFrom: { repo: 'kwehhh/nurvus-design-system', commit, date: new Date().toISOString().slice(0, 10) },
+  site: SITE,
+  components, themes, roles, icons, spacing, breakpoints, guides,
+};
+fs.writeFileSync(path.join(here, 'data.json'), JSON.stringify(data));
+const kb = Math.round(fs.statSync(path.join(here, 'data.json')).size / 1024);
+console.log(`data.json: ${components.length} components, ${themes.length} themes, ${Object.keys(roles).length} roles, ${icons.length} icons, ${guides.length} guides (${kb} KB, from ${commit || 'no commit'})`);
+if (failed.length) { console.error(`guides not rendered:\n  ${failed.join('\n  ')}`); process.exit(1); }
+
+/** The page's HTML as plain Markdown-ish text: headings, paragraphs, lists, tables, code. */
+function htmlToText(html) {
+  const entities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#x27': "'", '#39': "'" };
+  const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (m, e) => {
+    if (entities[e] !== undefined) return entities[e];
+    if (/^#x/i.test(e)) return String.fromCodePoint(parseInt(e.slice(2), 16));
+    if (/^#/.test(e)) return String.fromCodePoint(Number(e.slice(1)));
+    return m;
+  });
+  const blocks = [];
+  let s = html
+    .replace(/<(svg|canvas|style|script)\b[\s\S]*?<\/\1>/gi, '')
+    .replace(/<span[^>]*>(\d+)<\/span>(?=[A-Z])/g, '$1. ') // a numbered heading: "1. Buttons are…"
+    .replace(/<pre[^>]*data-lang="(\w+)"[^>]*><code>([\s\S]*?)<\/code><\/pre>/gi, (m, lang, code) => { blocks.push(`\n\`\`\`${lang}\n${decode(code).trim()}\n\`\`\`\n`); return `\u0000${blocks.length - 1}\u0000`; })
+    .replace(/<pre[^>]*>([\s\S]*?)<\/pre>/gi, (m, code) => { blocks.push(`\n\`\`\`\n${decode(code.replace(/<[^>]+>/g, '')).trim()}\n\`\`\`\n`); return `\u0000${blocks.length - 1}\u0000`; })
+    .replace(/<h1[^>]*>/gi, '\n\n# ').replace(/<h2[^>]*>/gi, '\n\n## ').replace(/<h3[^>]*>/gi, '\n\n### ').replace(/<h4[^>]*>/gi, '\n\n#### ')
+    .replace(/<\/h[1-4]>/gi, '\n')
+    .replace(/<code[^>]*>/gi, '`').replace(/<\/code>/gi, '`')
+    .replace(/<(strong|b)\b[^>]*>/gi, '**').replace(/<\/(strong|b)>/gi, '**')
+    .replace(/<li[^>]*>/gi, '\n- ')
+    .replace(/<tr[^>]*>/gi, '\n|').replace(/<\/t[dh]>/gi, ' |').replace(/<t[dh][^>]*>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|section|figure|figcaption|ul|ol|table|blockquote|dl|dt|dd)>/gi, '\n')
+    .replace(/<(p|div|section|figure|ul|ol|table|blockquote)\b[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, '');
+  s = decode(s).split('\n').map((l) => l.replace(/[ \t]+/g, ' ').replace(/ +$/, '')).join('\n')
+    .replace(/\*\*\s*\*\*/g, '').replace(/``/g, '');
+  // The code last, so the cleanup above never touches it.
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => blocks[Number(i)]).replace(/\n{3,}/g, '\n\n').trim();
+}
