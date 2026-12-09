@@ -22,6 +22,7 @@ const FINDINGS = [
   ['Its Remove Template', 'was a ghost button, words with no box, beside a filled Save.', 'A secondary button, a box of its own at Save’s height (John, 8 Dec 2026: “the ghost button as a secondary button”).'],
   ['Its confirm', 'had Keep It, then the red Remove Template.', 'The red Remove Template, then Keep It, the same size.'],
   ['NURVUS’s own Sheet example', 'had Cancel, then Send to the Runner.', 'Send to the Runner, then Cancel, secondary (John, 8 Dec 2026).'],
+  ['FieldRun’s profile photo and company logo', 'had Change Photo, then a filled red Remove: the loudest thing on Settings.', 'Change Photo stays secondary; Remove is a red ghost, red words with no box, and still asks (John, 8 Dec 2026: option 12a).'],
   ['FieldRun’s sheets and forms', 'ended with a ghost Cancel: words with no box under a filled action (Company details, Send This Run).', 'Cancel is secondary, a box at the action’s size, as Keep It is (John, 8 Dec 2026: “make cancel a secondary button”).'],
 ];
 
@@ -69,8 +70,16 @@ export default function Actions() {
         A button that removes or deletes is <code>danger</code>, and asks first (<a href={ href('Components', 'Button') }>Button</a>).
         Beside the view&apos;s primary it is <code>secondary</code> instead, so two filled buttons do not compete: Save
         Changes, then Remove Template. Pressed, it asks, and the go-ahead in that question is the red one. A remove that
-        stands alone keeps its red: Delete My Account on a settings page.
+        stands alone keeps its red: Delete My Account on a settings page. Beside the thing it removes, after a quiet action
+        of its own (a photo&apos;s Change Photo), it is a red ghost, <code>type=&quot;ghost&quot; tone=&quot;danger&quot;</code>: red
+        words with no box, so it says what it does without being the loudest thing on the page.
       </p>
+      <div className="pt-demos">
+        <Demo caption="Beside what it removes: Change Photo, then a red ghost Remove">
+          <Button type="secondary">Change Photo</Button>
+          <Button type="ghost" tone="danger">Remove</Button>
+        </Demo>
+      </div>
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>A confirm: the red go-ahead, then Keep It, the same size</h2>
       <p className="gd-p">

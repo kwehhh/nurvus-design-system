@@ -120,13 +120,15 @@ export function checkPress(theme) {
       rows.push({ token: 'text', against: `ghost ${state} on ${g}`, ratio, min: 4.5, pass: ratio >= 4.5 });
     });
   });
-  // Ghost tones (8 Dec 2026). accent: blue words at rest, and hovered / pressed darkened toward the text
+  // Ghost tones (8 Dec 2026). accent (and danger, with the red): blue words at rest, and hovered / pressed darkened toward the text
   // (GHOST_TONE_INK of the accent) over the accent's own 8% / 14%, held to 4.5:1. muted: text-muted words on
   // the text's wash, 4.5:1; an icon alone in text-subtle on the text's wash, 3:1 (an icon is not text, WCAG 1.4.11).
   GHOST_GROUNDS.filter((g) => isHex(theme.colors[g])).forEach((g) => {
     const ground = theme.colors[g];
     const tones = [
       ['accent', theme.colors.accent, 4.5, true],
+      // danger (8 Dec 2026): a red ghost, built as the accent tone is.
+      ['danger', theme.colors.danger, 4.5, true],
       ['text-muted', theme.colors['text-muted'], 4.5, false],
       ['text-subtle', theme.colors['text-subtle'], 3, false],
     ];

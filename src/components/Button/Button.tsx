@@ -10,7 +10,7 @@ import './Button.scss';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
 export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'danger';
-export type ButtonTone = 'default' | 'accent' | 'muted';
+export type ButtonTone = 'default' | 'accent' | 'muted' | 'danger';
 export type ButtonShape = 'default' | 'round';
 
 export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
@@ -24,7 +24,9 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
    * With ghost: the words' color. `accent`, blue words for an action that should be found (+ Add a Licence on an empty
    * list); hovered and pressed they darken toward the text over the accent at 8% / 14%. `muted`, grey words for a quiet
    * control beside content (+ Describe It under a shot), and an icon alone in `text-subtle` (a row's remove ×: an icon
-   * is not text, held to 3:1). Every theme checks them when it is built. Left out, the words are `text`.
+   * is not text, held to 3:1). `danger`, red words for a remove beside the thing it removes (a photo's Remove, beside
+   * Change Photo); hovered and pressed they darken toward the text over the red at 8% / 14%, and it still asks first.
+   * Every theme checks them when it is built. Left out, the words are `text`.
    */
   tone?: ButtonTone;
   /** `round`: corners of half its height: a circle for an icon alone, a pill with words. For buttons that float over a photo or a map (a viewer's Close, Previous, Next). */
