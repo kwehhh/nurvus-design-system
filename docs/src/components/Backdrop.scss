@@ -1,0 +1,134 @@
+// The front page's backgrounds (Backdrop.jsx). Theme roles where a color is
+// the theme's (the dots' ink is the text's, Blueprint is the accent); the
+// logo's own six colors where the drawing is the brand's, as the mark is.
+
+.bd {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+// On the front page: from the very top (under the see-through header) to just
+// past the hero, behind everything, stopping at the sidebar's edge. Full on
+// the mark, 30% behind the first words, gone 420px below them.
+.bd-page {
+  --bd-fade: linear-gradient(to bottom, #000 0, #000 calc(var(--bd-row) - 60px), rgb(0 0 0 / 0.3) calc(var(--bd-row) + 140px), transparent calc(var(--bd-row) + 420px));
+  inset: 0 auto auto 0;
+  width: 100%;
+  z-index: -1;
+  clip-path: inset(0 0 0 var(--bd-left, 0));
+  -webkit-mask-image: var(--bd-fade);
+  mask-image: var(--bd-fade);
+}
+
+// The clear gap behind "NURVUS UI" (line-drawn backgrounds).
+.bd[data-hole] {
+  -webkit-mask-image: var(--bd-hole);
+  mask-image: var(--bd-hole);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.bd-page[data-hole] {
+  -webkit-mask-image: var(--bd-fade), var(--bd-hole);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--bd-fade), var(--bd-hole);
+  mask-composite: intersect;
+}
+
+.bd-layer { position: absolute; top: 0; left: 0; display: block; }
+div.bd-layer { inset: 0; }
+
+// The plain dots: strongest round the mark, fading out toward the edges.
+.bd[data-bg="pixels"] canvas.bd-layer,
+.bd-grid-dots {
+  -webkit-mask-image: radial-gradient(circle at var(--bd-cx) var(--bd-cy), #000 calc(var(--bd-r) * 2.6), rgb(0 0 0 / 0.5) calc(var(--bd-r) * 5), rgb(0 0 0 / 0.3) 100%);
+  mask-image: radial-gradient(circle at var(--bd-cx) var(--bd-cy), #000 calc(var(--bd-r) * 2.6), rgb(0 0 0 / 0.5) calc(var(--bd-r) * 5), rgb(0 0 0 / 0.3) 100%);
+}
+
+// Blueprint: an 8px grid with a 32px major line, one through the mark's
+// center, fading out from the mark; the drawing in the theme's accent.
+.bd-grid {
+  --minor: color-mix(in srgb, var(--nv-accent) 7%, transparent);
+  --major: color-mix(in srgb, var(--nv-accent) 14%, transparent);
+  background-image:
+    linear-gradient(to right, var(--major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--major) 1px, transparent 1px),
+    linear-gradient(to right, var(--minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--minor) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 8px 8px, 8px 8px;
+  background-position: var(--bd-cx) var(--bd-cy);
+  -webkit-mask-image: radial-gradient(ellipse calc(var(--bd-r) * 6) calc(var(--bd-r) * 3.8) at var(--bd-cx) var(--bd-cy), #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse calc(var(--bd-r) * 6) calc(var(--bd-r) * 3.8) at var(--bd-cx) var(--bd-cy), #000 25%, transparent 100%);
+}
+
+.bd-blueprint { color: var(--nv-accent); overflow: visible; }
+.bd-blueprint-label { font: 500 10px/1 var(--nv-font-mono); letter-spacing: 0.06em; }
+
+// Aurora: the six brand colors where they sit in the logo (pink low left,
+// violet left, indigo on top, electric blue right, turquoise low right), soft
+// stops so no blob has an edge, and a fine grain.
+@function blob($w, $h, $x, $y, $rgb, $k: 1) {
+  $c: 'rgb(#{$rgb} / calc(var(--a) * #{$k}';
+  @return unquote('radial-gradient(calc(var(--bd-r) * #{$w}) calc(var(--bd-r) * #{$h}) at calc(var(--bd-cx) + var(--bd-r) * #{$x}) calc(var(--bd-cy) + var(--bd-r) * #{$y}), '
+    + '#{$c})) 0%, #{$c} * 0.62)) 30%, #{$c} * 0.22)) 62%, transparent 100%)');
+}
+
+.bd-aurora {
+  --a: 0.34;
+  background:
+    blob(2.6, 2.2, -1.25, 0.95, "238 116 184"),
+    blob(2.3, 2.7, -1.85, -0.15, "146 60 233"),
+    blob(3.1, 2.2, -0.25, -1.35, "70 100 238"),
+    blob(2.7, 2.4, 1.6, -0.55, "37 156 234"),
+    blob(2.6, 2.3, 1.3, 1.05, "66 226 201", 0.9),
+    blob(8, 4.4, 0, 0.2, "70 100 238", 0.32);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.2;
+    mix-blend-mode: overlay;
+  }
+}
+
+html[data-mode="dark"] .bd-aurora { --a: 0.4; }
+html[data-mode="dark"] .bd-aurora::after { opacity: 0.16; }
+
+// Under Pulse field the colors step back a little, so the pixels lead.
+.bd[data-bg="pulse-field"] .bd-aurora { --a: 0.26; }
+html[data-mode="dark"] .bd[data-bg="pulse-field"] .bd-aurora { --a: 0.3; }
+
+// Aurora and Pulse field carry their own glow; the others keep the hero's soft one.
+body[data-backdrop="aurora"] .hh-glow,
+body[data-backdrop="pulse-field"] .hh-glow { display: none; }
+
+// Brand > Backgrounds: a box with the background, the mark and the name.
+.bd-preview {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--nv-bg);
+
+  .bd { z-index: 0; }
+}
+
+.bd-preview-hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.bd-preview-mark { width: 96px; height: 96px; }
+.bd-preview-hero .nv-wordmark { height: 0.78em; font-size: 22px; }

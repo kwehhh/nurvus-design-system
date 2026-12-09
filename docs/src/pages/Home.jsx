@@ -3,6 +3,7 @@ import { Button, Layout, Panel, Tag, Text, Title, themes, setTheme, themeRoles }
 import Example from '../examples/Example';
 import { href } from '../router';
 import HomeHero from './HomeHero';
+import { HomeBackdrop } from '../components/Backdrop';
 import './Home.scss';
 
 /** One theme, drawn in itself: the same components in its own colors. */
@@ -96,6 +97,8 @@ export default function Home() {
     <div className="dx-page hm">
       { /* Round 11: the Crown top (the mark, huge, then the words and Hello world). */ }
       <HomeHero />
+      { /* Behind it, from the top of the page: Pulse field, or the background picked on Brand for this visit. */ }
+      <HomeBackdrop />
 
       <section className="hm-section">
         <h2 className="hm-h2">Same components. Every theme.</h2>
