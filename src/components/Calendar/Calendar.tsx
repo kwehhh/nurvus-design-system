@@ -1,0 +1,153 @@
+import React from 'react';
+import classNames from 'classnames';
+import CONSTANT from '../../constants';
+import { useFieldId } from '../../useFieldId';
+import Badge from '../Badge/Badge';
+import Button from '../Button/Button';
+import {
+  CalendarView, Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, weekStart, weekdays, weeksOf,
+} from './month';
+import './Calendar.scss';
+
+export type { CalendarView } from './month';
+
+export interface CalendarMark {
+  /** How many things fall on the day: shown in a Badge under its number. */
+  count: number;
+  /** neutral: a quiet count. danger: something on it is late (the count in Badge's red). */
+  tone?: 'neutral' | 'danger';
+  /** What the count means, read after the day's name ("2 runs due"). Without it the bare number is read. */
+  label?: string;
+}
+
+export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  /** The chosen day, YYYY-MM-DD. Leave it out to let the calendar keep its own. */
+  value?: string | null;
+  /** Called with the day someone chooses (a click, Enter or Space), YYYY-MM-DD. */
+  onChange?: (day: string) => void;
+  /** What falls on each day, by YYYY-MM-DD: a count and its tone. */
+  marks?: Record<string, CalendarMark>;
+  /** month: six weeks, the whole month. week: the one week that holds the focused day, for a narrow screen. */
+  view?: CalendarView;
+  /** Where it opens, YYYY-MM or YYYY-MM-DD: the chosen day's month, or today's, if you leave it out. */
+  month?: string;
+  /** Today, YYYY-MM-DD, ringed. The reader's own date if you leave it out (give one to fix it, as in a test). */
+  today?: string;
+  /** Names of the months and days, and the first day of the week. The browser's language if you leave it out. */
+  locale?: string;
+  /** Called with YYYY-MM when the month on show changes (the buttons, Page Up and Down, or an arrow across its edge). */
+  onMonthChange?: (month: string) => void;
+  /** Custom class name. */
+  className?: string;
+}
+
+/**
+ * A month of days in the page, for seeing when things fall: a count under each
+ * day that has any (a Badge, red when one is late), today ringed, and a day to
+ * choose, after which the page shows what falls on it. It is DateField's
+ * calendar laid out in a page (the WAI-ARIA date grid): a grid named by its
+ * month, one tab stop, the arrows by a day or a week, Page Up and Down by a
+ * month, Enter or Space to choose. view="week" draws only the focused day's
+ * week, for a phone.
+ */
+export default function Calendar({
+  value,
+  onChange,
+  marks = {},
+  view = 'month',
+  month,
+  today,
+  locale,
+  onMonthChange,
+  className,
+  id,
+  ...restProps
+}: CalendarProps) {
+  const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
+  const now = parseDay(today) ?? todayOf();
+  const [own, setOwn] = React.useState<string | null>(null);
+  const chosen = parseDay(value === undefined ? own : value);
+  const [focus, setFocus] = React.useState<Day>(() => parseDay(month) ?? chosen ?? now);
+  const grid = React.useRef<HTMLTableElement>(null);
+  const moved = React.useRef(false);
+  const rootId = useFieldId(id, 'calendar');
+  const titleId = `${rootId}-title`;
+  const firstDay = weekStart(lang);
+
+  // After a key or a click moved the focused day, the focus follows it onto its cell.
+  React.useEffect(() => {
+    if (!moved.current) return;
+    moved.current = false;
+    grid.current?.querySelector<HTMLElement>('[role="gridcell"][tabindex="0"]')?.focus();
+  });
+
+  const go = (day: Day, follow: boolean) => {
+    if (!sameMonth(day, focus)) onMonthChange?.(toYmd(day).slice(0, 7));
+    moved.current = follow;
+    setFocus(day);
+  };
+  const choose = (day: Day) => {
+    if (value === undefined) setOwn(toYmd(day));
+    onChange?.(toYmd(day));
+  };
+  const unit = view === 'week' ? 'week' : 'month';
+
+  return (
+    <div className={ classNames(className, 'calendar', CONSTANT.CLASS_PREFIX) } id={ rootId } data-view={ view } { ...restProps }>
+      <div className="calendar-head">
+        <span className="calendar-title" id={ titleId } aria-live="polite">{ formatDay(lang, { month: 'long', year: 'numeric' }, focus) }</span>
+        <Button type="ghost" tone="muted" size="small" icon="chevron-left" aria-label={ `Previous ${unit}` } onClick={ () => go(stepFrom(focus, view, -1), false) } />
+        <Button type="ghost" tone="muted" size="small" icon="chevron-right" aria-label={ `Next ${unit}` } onClick={ () => go(stepFrom(focus, view, 1), false) } />
+      </div>
+      <table
+        ref={ grid }
+        className="calendar-grid"
+        role="grid"
+        aria-labelledby={ titleId }
+        onKeyDown={ (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(focus); return; }
+          const next = dayForKey(e.key, e.shiftKey, focus, firstDay);
+          if (!next) return;
+          e.preventDefault();
+          go(next, true);
+        } }
+      >
+        <thead>
+          <tr>
+            { weekdays(lang, firstDay).map((w) => <th key={ w.long } scope="col" abbr={ w.long }>{ w.short }</th>) }
+          </tr>
+        </thead>
+        <tbody>
+          { weeksOf(focus, view, firstDay).map((week, i) => (
+            <tr key={ i }>
+              { week.map((day, k) => {
+                if (!day) return <td key={ `blank-${k}` } />;
+                const ymd = toYmd(day);
+                const mark = marks[ymd];
+                const shown = mark && mark.count > 0 ? mark : undefined;
+                return (
+                  <td
+                    key={ ymd }
+                    role="gridcell"
+                    data-day={ ymd }
+                    data-tone={ shown?.tone === 'danger' ? 'danger' : undefined }
+                    tabIndex={ sameDay(day, focus) ? 0 : -1 }
+                    aria-label={ dayLabel(lang, day, shown ? (shown.label ?? String(shown.count)) : undefined) }
+                    aria-selected={ sameDay(day, chosen) ? true : undefined }
+                    aria-current={ sameDay(day, now) ? 'date' : undefined }
+                    onClick={ () => { go(day, true); choose(day); } }
+                  >
+                    <span className="calendar-cell" aria-hidden="true">
+                      <span className="calendar-day">{ formatDay(lang, { day: 'numeric' }, day) }</span>
+                      { shown ? <Badge className="calendar-count" count={ shown.count } tone={ shown.tone === 'danger' ? 'danger' : 'neutral' } /> : null }
+                    </span>
+                  </td>
+                );
+              }) }
+            </tr>
+          )) }
+        </tbody>
+      </table>
+    </div>
+  );
+}

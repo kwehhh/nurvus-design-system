@@ -1,0 +1,156 @@
+import classNames from 'classnames';
+import CONSTANT from '../constants';
+import { fieldId } from '../fieldId';
+import Badge from './Badge';
+import Button from './Button';
+import { spawn, ElementProps } from './spawn';
+import { updatable, NurvusElement } from './update';
+import {
+  CalendarView, Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, weekStart, weekdays, weeksOf,
+} from '../components/Calendar/month';
+import '../components/Calendar/Calendar.scss';
+
+export interface CalendarMark {
+  /** How many things fall on the day: shown in a Badge under its number. */
+  count: number;
+  /** neutral: a quiet count. danger: something on it is late. */
+  tone?: 'neutral' | 'danger';
+  /** What the count means, read after the day's name ("2 runs due"). */
+  label?: string;
+}
+
+export interface CalendarProps extends ElementProps {
+  /** The chosen day, YYYY-MM-DD. */
+  value?: string | null;
+  /** Called with the day someone chooses, YYYY-MM-DD. */
+  onChange?: (day: string) => void;
+  /** What falls on each day, by YYYY-MM-DD. */
+  marks?: Record<string, CalendarMark>;
+  /** month: six weeks; week: the focused day's week. */
+  view?: CalendarView;
+  /** The focused day (or its month), YYYY-MM-DD or YYYY-MM. The calendar keeps it here as it moves. */
+  month?: string;
+  /** Today, YYYY-MM-DD; the reader's own date if left out. */
+  today?: string;
+  /** Names of the months and days, and the first day of the week. */
+  locale?: string;
+  /** Called with YYYY-MM when the month on show changes. */
+  onMonthChange?: (month: string) => void;
+}
+
+type Root = NurvusElement<HTMLDivElement, CalendarProps>;
+
+/**
+ * A month of days in the page, with a count under each day that has any. Same markup as the React Calendar. It keeps
+ * the focused day in `month` and the chosen one in `value`: a move rebuilds it in place and the focus follows.
+ */
+export default function Calendar(props: CalendarProps = {}): Root {
+  return updatable(({ value, onChange, marks = {}, view = 'month', month, today, locale, onMonthChange, className, id, events, ...rest }: CalendarProps) => {
+    const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
+    const now = parseDay(today) ?? todayOf();
+    const chosen = parseDay(value);
+    const focus = parseDay(month) ?? chosen ?? now;
+    const rootId = fieldId(id as string | undefined, 'calendar');
+    const titleId = `${rootId}-title`;
+    const firstDay = weekStart(lang);
+    const unit = view === 'week' ? 'week' : 'month';
+
+    // Moves the focused day (and chooses it), rebuilds, and puts the focus back where it was: on the day, or a button.
+    const move = (root: Root, day: Day, how: { choose?: boolean; refocus: string }) => {
+      if (!sameMonth(day, focus)) onMonthChange?.(toYmd(day).slice(0, 7));
+      const next = root.update(how.choose ? { month: toYmd(day), value: toYmd(day) } : { month: toYmd(day) });
+      next.querySelector<HTMLElement>(how.refocus)?.focus();
+      if (how.choose) onChange?.(toYmd(day));
+    };
+    const rootOf = (event: Event) => (event.currentTarget as HTMLElement).closest('.calendar') as Root;
+    const cell = '[role="gridcell"][tabindex="0"]';
+
+    const step = (n: -1 | 1) => Button({
+      type: 'ghost',
+      tone: 'muted',
+      size: 'small',
+      icon: n < 0 ? 'chevron-left' : 'chevron-right',
+      'aria-label': `${n < 0 ? 'Previous' : 'Next'} ${unit}`,
+      'data-step': String(n),
+      onClick: (event: Event) => move(rootOf(event), stepFrom(focus, view, n), { refocus: `[data-step="${n}"]` }),
+    });
+
+    const rows = weeksOf(focus, view, firstDay).map((week) => ({
+      tag: 'tr',
+      children: week.map((day) => {
+        if (!day) return { tag: 'td' };
+        const ymd = toYmd(day);
+        const mark = marks[ymd];
+        const shown = mark && mark.count > 0 ? mark : undefined;
+        return {
+          tag: 'td',
+          role: 'gridcell',
+          'data-day': ymd,
+          'data-tone': shown?.tone === 'danger' ? 'danger' : undefined,
+          tabindex: sameDay(day, focus) ? '0' : '-1',
+          'aria-label': dayLabel(lang, day, shown ? (shown.label ?? String(shown.count)) : undefined),
+          'aria-selected': sameDay(day, chosen) ? 'true' : undefined,
+          'aria-current': sameDay(day, now) ? 'date' : undefined,
+          children: {
+            tag: 'span',
+            className: 'calendar-cell',
+            'aria-hidden': 'true',
+            children: [
+              { tag: 'span', className: 'calendar-day', children: formatDay(lang, { day: 'numeric' }, day) },
+              shown ? Badge({ className: 'calendar-count', count: shown.count, tone: shown.tone === 'danger' ? 'danger' : 'neutral' }) : null,
+            ],
+          },
+        };
+      }),
+    }));
+
+    return spawn<HTMLDivElement>({
+      className: classNames(className, 'calendar', CONSTANT.CLASS_PREFIX),
+      id: rootId,
+      'data-view': view,
+      ...rest,
+      events: {
+        ...events,
+        click: (event: PointerEvent, el: HTMLElement) => {
+          const td = (event.target as HTMLElement).closest<HTMLElement>('td[data-day]');
+          const day = td && el.contains(td) ? parseDay(td.dataset.day) : null;
+          if (day) move(el as Root, day, { choose: true, refocus: cell });
+          if (events && events.click) events.click(event, el);
+        },
+        keydown: (event: KeyboardEvent, el: HTMLElement) => {
+          if ((event.target as HTMLElement).matches('[role="gridcell"]')) {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              move(el as Root, focus, { choose: true, refocus: cell });
+            } else {
+              const next = dayForKey(event.key, event.shiftKey, focus, firstDay);
+              if (next) { event.preventDefault(); move(el as Root, next, { refocus: cell }); }
+            }
+          }
+          if (events && events.keydown) events.keydown(event, el);
+        },
+      },
+      tag: 'div',
+      children: [
+        {
+          className: 'calendar-head',
+          children: [
+            { tag: 'span', className: 'calendar-title', id: titleId, 'aria-live': 'polite', children: formatDay(lang, { month: 'long', year: 'numeric' }, focus) },
+            step(-1),
+            step(1),
+          ],
+        },
+        {
+          tag: 'table',
+          className: 'calendar-grid',
+          role: 'grid',
+          'aria-labelledby': titleId,
+          children: [
+            { tag: 'thead', children: { tag: 'tr', children: weekdays(lang, firstDay).map((w) => ({ tag: 'th', scope: 'col', abbr: w.long, children: w.short })) } },
+            { tag: 'tbody', children: rows },
+          ],
+        },
+      ],
+    });
+  }, props);
+}

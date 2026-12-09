@@ -91,6 +91,8 @@ export { default as OptionCard } from './components/OptionCard/OptionCard';
 export type { OptionCardProps, OptionCardEmphasis } from './components/OptionCard/OptionCard';
 export { default as DateField } from './components/DateField/DateField';
 export type { DateFieldProps } from './components/DateField/DateField';
+export { default as Calendar } from './components/Calendar/Calendar';
+export type { CalendarProps, CalendarMark, CalendarView } from './components/Calendar/Calendar';
 export { default as ToastHost, toast, TOAST_MS } from './components/ToastHost/ToastHost';
 export type { ToastHostProps, ToastTone } from './components/ToastHost/ToastHost';
 export { default as Sheet } from './components/Sheet/Sheet';

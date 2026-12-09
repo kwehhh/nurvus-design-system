@@ -176,6 +176,18 @@ export const COMPONENT_A11Y = {
       '4.1.2': 'A real <input type="date">: screen readers say it as a date. The calendar is a dialog named by the label, the month a grid named by its heading; the chosen day is selected, today is current, and a day it does not take is disabled.',
     },
   },
+  Calendar: {
+    meets: {
+      '1.3.1': 'A table with role="grid", named by its month\'s heading; the days of the week are column headers with their full names.',
+      '1.4.1': 'Colour never says it alone: today is ringed as well as in the accent, the chosen day is selected, and a late day\'s red count is read with its words ("2 runs due").',
+      '1.4.3': 'A count is a Badge: a neutral one is the text on its tint, a late one the page\'s colour on danger, a pair every theme checks at 4.5:1.',
+      '2.1.1': 'Every day is reached and chosen by the keys alone: the arrows by a day or a week, Home and End, Page Up and Down (Shift for a year), Enter or Space.',
+      '2.4.3': 'One tab stop in the grid, the focused day; turning the month keeps the focus on it.',
+      '2.4.7': 'A 2px accent ring inside the focused day.',
+      '2.5.8': 'A day is a seventh of the width and 52 tall; the month buttons are 32.',
+      '4.1.2': 'Each day is a gridcell named with its date and what falls on it; the chosen one is selected, today is current.',
+    },
+  },
   ToastHost: {
     meets: {
       '1.4.1': 'The words say success or failure; the icon and the edge only support them.',

@@ -265,6 +265,22 @@ app.append(spawn({
 }));`,
   },
   {
+    name: 'Calendar',
+    about: 'A month with a count under each day that has any. A move rebuilds it in place and the focus follows; choosing calls onChange(day).',
+    code: `import { Calendar, Text, spawn } from '@nurvus/ui/respawn';
+
+const note = Text({ tone: 'muted', children: 'Choose a day.' });
+app.append(Calendar({
+  today: '2026-12-08',
+  marks: {
+    '2026-12-04': { count: 1, tone: 'danger', label: '1 run due, late' },
+    '2026-12-08': { count: 2, label: '2 runs due' },
+    '2026-12-15': { count: 1, label: '1 run due' },
+  },
+  onChange: (day) => { note.textContent = \`Chosen: \${day}\`; },
+}), spawn({ style: { marginTop: '8px' }, children: note }));`,
+  },
+  {
     name: 'Sheet',
     about: 'Rises from the foot of the screen. update({ visible }) slides it in place; focus goes in, and back to the button when it closes.',
     code: `import { Button, Sheet, TextField, spawn } from '@nurvus/ui/respawn';
@@ -676,10 +692,11 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', UploadCard: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
+  Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', UploadCard: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
+  Calendar: 'It keeps the focused day in month and the chosen one in value: a move or a choice rebuilds it in place, and the focus follows onto the day (or back to the month button). Choosing calls onChange(day); turning the month calls onMonthChange(YYYY-MM).',
   NavToggle: 'update({ open }) changes it in place (the bars animate); other changes rebuild it.',
   Tooltip: 'Opens and closes in place on hover, focus and Esc; the element you pass in gets aria-describedby.',
   Anchor: 'Follows the scrolling in place (the element stays the same); update({ current }) sets the section from code.',
