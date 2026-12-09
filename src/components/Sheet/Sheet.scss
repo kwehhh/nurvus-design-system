@@ -99,7 +99,16 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     background: var(--nv-border-strong);
   }
 
-  .sheet-title { margin: 0 0 $--space--16; }
+  // The title role ("section headings and panel titles", 22/28 semibold), as Panel's title takes it: the h2's own
+  // 20 bold set a sheet's title apart from every other panel's (9 Dec 2026, measuring FieldRun's notifications
+  // panel beside this one).
+  .sheet-title {
+    margin: 0 0 $--space--16;
+    font-size: var(--nv-type-title-size);
+    line-height: var(--nv-type-title-line);
+    font-weight: var(--nv-type-title-weight);
+    letter-spacing: var(--nv-type-title-tracking);
+  }
 
   .sheet-body {
     flex: 1 1 auto;
