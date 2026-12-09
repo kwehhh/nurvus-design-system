@@ -1,0 +1,109 @@
+// Get started > AI agents: the repo's folders, as a tree that keeps its columns
+// (it scrolls sideways on a phone rather than wrap), then the flow from this repo to an agent's answer. An
+// ordered list (read in order by screen readers), drawn as steps joined by
+// arrows: three across on a desk, one under the other on a phone.
+.ai .nurvus.callout { margin: var(--space--16) 0 var(--space--8); }
+
+.ai-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space--24) var(--space--32);
+  margin: var(--space--16) 0 var(--space--8);
+  padding: 0;
+  list-style: none;
+  counter-reset: ai-step;
+
+  li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space--4);
+    padding: var(--space--12) var(--space--16) var(--space--16);
+    border: 1px solid var(--nv-border);
+    border-radius: 12px;
+    background: var(--nv-surface);
+    color: var(--nv-text-muted);
+    font-size: 14px;
+    line-height: 20px;
+    counter-increment: ai-step;
+
+    strong { color: var(--nv-text); font-size: 15px; }
+
+    strong::before {
+      content: counter(ai-step) ". ";
+      color: var(--nv-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    // The arrow to the next step (decorative: no alt text for screen readers).
+    &:not(:last-child)::after {
+      position: absolute;
+      color: var(--nv-text-subtle);
+      font-size: 18px;
+      line-height: 1;
+    }
+  }
+}
+
+// A desk: a snake, so every arrow points at the next step. 1 → 2 → 3, down,
+// then 4 ← 5 ← 6 under them right to left (4 under 3). The list keeps its order.
+@media (min-width: 761px) {
+  .ai-flow li {
+    &:not(:last-child)::after {
+      content: '→' / '';
+      top: 50%;
+      right: calc(var(--space--32) / -2);
+      transform: translate(50%, -50%);
+    }
+
+    &:nth-child(3)::after {
+      content: '↓' / '';
+      top: auto;
+      right: 50%;
+      bottom: calc(var(--space--24) / -2);
+      transform: translate(50%, 50%);
+    }
+
+    &:nth-child(4) { grid-area: 2 / 3; }
+    &:nth-child(5) { grid-area: 2 / 2; }
+    &:nth-child(6) { grid-area: 2 / 1; }
+
+    &:nth-child(4)::after,
+    &:nth-child(5)::after {
+      content: '←' / '';
+      right: auto;
+      left: calc(var(--space--32) / -2);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+// A phone: one under the other, an arrow down between each.
+@media (max-width: 760px) {
+  .ai-flow {
+    grid-template-columns: minmax(0, 1fr);
+
+    li:not(:last-child)::after {
+      content: '↓' / '';
+      right: 50%;
+      bottom: calc(var(--space--24) / -2);
+      transform: translate(50%, 50%);
+    }
+  }
+}
+
+.ai-tree {
+  margin: var(--space--12) 0 var(--space--24);
+  padding: var(--space--16);
+  overflow-x: auto;
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  background: var(--nv-surface);
+  color: var(--nv-text);
+  font-family: var(--nv-font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  white-space: pre;
+
+  &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+}

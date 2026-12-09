@@ -28,6 +28,7 @@ import { DEMO } from './demo';
 const Review = import.meta.env.DEV ? React.lazy(() => import('./pages/Review')) : null;
 import RespawnComponent from './pages/RespawnComponent';
 import SupportedLibraries from './pages/SupportedLibraries';
+import AiAgents from './pages/AiAgents';
 import ComponentsIndex from './pages/ComponentsIndex';
 import ComponentPage, { IsolatedExample } from './pages/ComponentPage';
 import ThemesOverview from './pages/ThemesOverview';
@@ -57,6 +58,7 @@ function resolve(route) {
   if (DEMO && section === 'Review' && !name) return { page: <React.Suspense fallback={ null }><Review /></React.Suspense>, title: 'Review', current: href('Review'), anchor: false };
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
   if (section === 'Guides' && name === 'Supported libraries' && !kind) return { page: <SupportedLibraries />, title: name, current: href('Guides', name) };
+  if (section === 'Guides' && name === 'AI agents' && !kind) return { page: <AiAgents />, title: 'AI agents (MCP)', current: href('Guides', name) };
   // Respawn: the guide, then one page per component. #/Guides/Respawn was its first address.
   if ((section === 'Respawn' && !name) || (section === 'Guides' && name === 'Respawn' && !kind)) return { page: <RespawnGuide />, title: 'Respawn', current: href('Respawn') };
   if (section === 'Respawn' && name && !kind) {
