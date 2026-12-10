@@ -24,8 +24,8 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
    * With ghost: the words' color. `accent`, blue words for an action that should be found (+ Add a Licence on an empty
    * list); hovered and pressed they darken toward the text over the accent at 8% / 14%. `muted`, grey words for a quiet
    * control beside content (+ Describe It under a shot), and an icon alone in `text-subtle` (a row's remove ×: an icon
-   * is not text, held to 3:1). `danger`, red words for a remove beside the thing it removes (a photo's Remove, beside
-   * Change Photo); hovered and pressed they darken toward the text over the red at 8% / 14%, and it still asks first.
+   * is not text, held to 3:1). `danger`, red words for a remove among words, where a box would not fit (in a toolbar or a
+   * line; beside what it removes, a remove is `type="danger"`); hovered and pressed they darken toward the text over the red at 8% / 14%, and it still asks first.
    * Every theme checks them when it is built. Left out, the words are `text`.
    */
   tone?: ButtonTone;

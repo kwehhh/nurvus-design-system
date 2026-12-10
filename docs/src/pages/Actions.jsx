@@ -22,7 +22,7 @@ const FINDINGS = [
   ['Its Remove Template', 'was a ghost button, words with no box, beside a filled Save.', 'A secondary button, a box of its own at Save’s height (John, 8 Dec 2026: “the ghost button as a secondary button”).'],
   ['Its confirm', 'had Keep It, then the red Remove Template.', 'The red Remove Template, then Keep It, the same size.'],
   ['NURVUS’s own Sheet example', 'had Cancel, then Send to the Runner.', 'Send to the Runner, then Cancel, secondary (John, 8 Dec 2026).'],
-  ['FieldRun’s profile photo and company logo', 'had Change Photo, then a filled red Remove: the loudest thing on Settings.', 'Change Photo stays secondary; Remove is a red ghost, red words with no box, and still asks (John, 8 Dec 2026: option 12a).'],
+  ['FieldRun’s profile photo and company logo', 'had Change Photo, then a red ghost Remove: red words with no box (John, 8 Dec 2026: option 12a).', 'Change Photo stays secondary; Remove is the filled red button, and still asks (John, 9 Dec 2026: “Make the remove buttons actual red buttons.. no ghost button”).'],
   ['FieldRun’s sheets and forms', 'ended with a ghost Cancel: words with no box under a filled action (Company details, Send This Run).', 'Cancel is secondary, a box at the action’s size, as Keep It is (John, 8 Dec 2026: “make cancel a secondary button”).'],
 ];
 
@@ -65,19 +65,19 @@ export default function Actions() {
         order from the eye (WCAG 1.3.2 and 2.4.3). Write them in the order they are seen.
       </p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>A remove beside the main action is secondary; the red is in its confirm</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>A remove beside the main action is secondary; beside what it removes, it is red</h2>
       <p className="gd-p">
         A button that removes or deletes is <code>danger</code>, and asks first (<a href={ href('Components', 'Button') }>Button</a>).
         Beside the view&apos;s primary it is <code>secondary</code> instead, so two filled buttons do not compete: Save
         Changes, then Remove Template. Pressed, it asks, and the go-ahead in that question is the red one. A remove that
         stands alone keeps its red: Delete My Account on a settings page. Beside the thing it removes, after a quiet action
-        of its own (a photo&apos;s Change Photo), it is a red ghost, <code>type=&quot;ghost&quot; tone=&quot;danger&quot;</code>: red
-        words with no box, so it says what it does without being the loudest thing on the page.
+        of its own (a photo&apos;s Change Photo), it keeps its red too: the action beside it is <code>secondary</code>, so
+        nothing filled competes with it.
       </p>
       <div className="pt-demos">
-        <Demo caption="Beside what it removes: Change Photo, then a red ghost Remove">
+        <Demo caption="Beside what it removes: Change Photo, then a red Remove">
           <Button type="secondary">Change Photo</Button>
-          <Button type="ghost" tone="danger">Remove</Button>
+          <Button type="danger">Remove</Button>
         </Demo>
       </div>
 

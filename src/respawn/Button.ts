@@ -27,7 +27,7 @@ export interface ButtonProps extends ElementProps {
   htmlType?: 'button' | 'submit' | 'reset';
   /** Where it goes: it becomes a link (`<a>`) that looks like this button. */
   href?: string;
-  /** With ghost: `accent` (blue words), `muted` (grey words; an icon alone in text-subtle) or `danger` (red words: a remove beside what it removes). As the React Button. */
+  /** With ghost: `accent` (blue words), `muted` (grey words; an icon alone in text-subtle) or `danger` (red words: a remove among words; beside what it removes, a remove is `type: 'danger'`). As the React Button. */
   tone?: ButtonTone;
   /** `round`: a circle for an icon alone, a pill with words. As the React Button. */
   shape?: ButtonShape;
