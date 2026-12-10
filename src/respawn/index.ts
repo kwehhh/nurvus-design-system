@@ -90,6 +90,8 @@ export { default as Checkbox } from './Checkbox';
 export type { CheckboxProps } from './Checkbox';
 export { default as Callout } from './Callout';
 export type { CalloutProps } from './Callout';
+export { default as Timeline } from './Timeline';
+export type { TimelineProps, TimelineEntry } from './Timeline';
 export { default as Avatar } from './Avatar';
 export type { AvatarProps, AvatarSize } from './Avatar';
 export { default as EmptyState } from './EmptyState';

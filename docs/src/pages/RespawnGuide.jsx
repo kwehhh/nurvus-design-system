@@ -187,6 +187,25 @@ app.append(spawn({
 }));`,
   },
   {
+    name: 'Timeline',
+    about: 'Dated entries on a line, newest first: when ("2 days ago") over what, a link when there is more to read.',
+    code: `import { Timeline } from '@nurvus/ui/respawn';
+
+const DAY = 24 * 60 * 60 * 1000;
+const now = Date.now();
+
+app.append(Timeline({
+  style: { maxWidth: '360px' },
+  entries: [
+    { date: now - 2 * DAY, title: 'Export to PDF is now available', href: '#/Respawn/Timeline' },
+    { date: now - 5 * DAY, title: 'Faster uploads on slow connections', href: '#/Respawn/Timeline' },
+    { date: 'Last week', title: 'Dark mode follows your system setting' },
+  ],
+  moreHref: '#/Respawn/Timeline',
+  moreLabel: 'View changelog',
+}));`,
+  },
+  {
     name: 'UploadCard',
     about: 'What is uploading, floating over the page. Each click moves it on with update().',
     code: `import { Button, UploadCard, spawn } from '@nurvus/ui/respawn';
@@ -692,7 +711,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', UploadCard: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
+  Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {

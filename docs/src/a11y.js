@@ -142,6 +142,14 @@ export const COMPONENT_A11Y = {
       '2.5.8': 'At least 44 tall, the whole row the target.',
     },
   },
+  Timeline: {
+    meets: {
+      '1.3.1': 'An ordered list, newest first (a thread: oldest first, each day a separator named by its date); each date a <time> with the exact date in datetime; the line and the dots are drawn, nothing to read.',
+      '1.4.3': TEXT_CONTRAST,
+      '2.4.4': 'A link\'s name is its entry\'s words, or the "View all" words with the arrow hidden, so each says where it goes.',
+      '2.4.7': 'A 2px accent ring on keyboard focus, on every link.',
+    },
+  },
   UploadCard: {
     meets: {
       '1.1.1': 'Its picture is decoration (alt="", in a box hidden from screen readers): the name beside it says what it is.',

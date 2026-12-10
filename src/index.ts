@@ -73,6 +73,8 @@ export { default as Checkbox } from './components/Checkbox/Checkbox';
 export type { CheckboxProps } from './components/Checkbox/Checkbox';
 export { default as Callout, CALLOUT_ICON } from './components/Callout/Callout';
 export type { CalloutProps, CalloutTone } from './components/Callout/Callout';
+export { default as Timeline } from './components/Timeline/Timeline';
+export type { TimelineProps, TimelineEntry, TimelineDate, TimelineVariant } from './components/Timeline/Timeline';
 export { default as Avatar, initialsOf } from './components/Avatar/Avatar';
 export type { AvatarProps, AvatarSize } from './components/Avatar/Avatar';
 export { default as EmptyState } from './components/EmptyState/EmptyState';
