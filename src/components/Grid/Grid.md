@@ -1,6 +1,6 @@
 Lays its children out in equal columns. Columns never overflow the grid: a long word or a wide child shrinks its cell instead of pushing the page sideways.
 
-### Columns by breakpoint
+### Columns by Breakpoint
 `columns` can change at the breakpoints: `{ base: 1, sm: 2, lg: 3 }` is one column on phones, two from sm (40em, 640 pixels) and three from lg (64em, 1024 pixels). Make the window narrower to see it.
 ```jsx
 import { Grid, Panel, Text } from '@nurvus/ui';
@@ -12,7 +12,7 @@ import { Grid, Panel, Text } from '@nurvus/ui';
 </Grid>
 ```
 
-### As many as fit
+### As Many as Fit
 Or no count at all: `minItemWidth` fits as many columns as there is room for, each at least that wide, and they share what is left. Good for cards and galleries.
 ```jsx
 import { Grid, Icon, Stack, Text } from '@nurvus/ui';
@@ -27,7 +27,7 @@ import { Grid, Icon, Stack, Text } from '@nurvus/ui';
 </Grid>
 ```
 
-### Spanning two columns
+### Spanning Two Columns
 A fixed count, and a child that spans two columns with `style={ { gridColumn: 'span 2' } }`.
 ```jsx
 import { Grid, Panel, Text } from '@nurvus/ui';

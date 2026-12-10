@@ -70,7 +70,7 @@ const why = (light, dark) => [
   { name: 'Documented as it is built', text: 'Each component has editable live examples and an API table taken straight from its code.' },
 ];
 
-const TRY = `<Panel title="Try it" caption="Edit the code below. The preview updates as you type.">
+const TRY = `<Panel title="Try It" caption="Edit the code below. The preview updates as you type.">
   <Layout display="flex" alignItems="center" justifyContent="space-between">
     <Text>Quarterly report</Text>
     <Tag tone="success">Approved</Tag>

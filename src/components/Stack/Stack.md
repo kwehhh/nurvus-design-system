@@ -1,4 +1,4 @@
-### A column or a row
+### A Column or a Row
 A column or a row with even space between the children, from the [4px grid](#/Foundations/Spacing). It spaces with CSS `gap`, so a row that wraps keeps its spacing on every line.
 ```jsx
 import { Button, Stack, Tag, Text } from '@nurvus/ui';
@@ -16,7 +16,7 @@ import { Button, Stack, Tag, Text } from '@nurvus/ui';
 </Stack>
 ```
 
-### By screen size
+### By Screen Size
 The direction can change with the screen: `{ base: 'column', md: 'row' }` stacks on phones and sits in a row from the md breakpoint (48em, 768 pixels) up. Make the window narrower to see it.
 ```jsx
 import { Panel, Stack, Text } from '@nurvus/ui';
@@ -28,7 +28,7 @@ import { Panel, Stack, Text } from '@nurvus/ui';
 </Stack>
 ```
 
-### Ends apart, and wrapping
+### Ends Apart, and Wrapping
 `justify="between"` pushes the ends apart; `wrap` lets a long row break onto more lines.
 ```jsx
 import { Button, Stack, Tag, Text } from '@nurvus/ui';

@@ -1,4 +1,4 @@
-### One choice of a few
+### One Choice of a Few
 One choice of a few, when each reads as a sentence. A real radio button, drawn as a card: the whole card is the target, cards with the same `name` are one group (Tab enters it once, the arrow keys move the choice), and chosen is never color alone: the radio's own state, the ticked disc, and the fill. A compact card has no disc: chosen, it turns solid, 3:1 or more against an unchosen card, with a ring inside its edge. For short words ("Day", "Week") use a [ButtonGroup](#/Components/ButtonGroup); for a long list, a [Select](#/Components/Select).
 ```jsx
 import React from 'react';
@@ -37,7 +37,7 @@ const Kind = () => {
 <Kind />
 ```
 
-### A choice inside a choice
+### A Choice Inside a Choice
 
 `emphasis="outline"` for the question inside a chosen answer: two filled cards, one in the other, give a refinement the weight of the decision around it. Shown but not choosable: `disabled`.
 

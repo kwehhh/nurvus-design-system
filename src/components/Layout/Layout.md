@@ -10,7 +10,7 @@ import { Button, Icon, Layout, Title } from '@nurvus/ui';
 </Layout>
 ```
 
-### In a row
+### In a Row
 ```jsx
 import { Button, Icon, Layout, Title } from '@nurvus/ui';
 

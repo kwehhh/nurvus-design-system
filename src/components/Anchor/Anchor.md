@@ -1,6 +1,6 @@
 Use it beside a long page, at the top right. Rows are links (`<nav>`, "On this page"), so Tab reaches each one and Enter goes there: the page scrolls to the section and focus moves to it. If something above the section changes height on the way (a code editor measuring its lines, a picture arriving), it goes the rest of the way when the scrolling stops, unless you scrolled yourself meanwhile. One row is lit at a time: the section being read, the last one whose heading has reached the top (the last row once the page is scrolled to its end). It carries `aria-current="location"`, and the highlight slides to it as you scroll (instantly when the system asks for less motion). A row you pick stays lit while the page scrolls there, even a short section near the end that can't reach the top, until you scroll yourself. Long labels end in "…": the full label is the row's tooltip. A row repeats its heading word for word, so it is Title Case as the heading is ([Title](#/Components/Title)). Under the pointer a row takes a ghost Button's wash, and a deeper one while pressed, reaching 8 past its words on the left.
 
-### Following the scroll
+### Following the Scroll
 Scroll the box on the left: the highlight follows, bending in and out with the levels. Click a row to jump.
 ```jsx
 import { Anchor, Text, Title } from '@nurvus/ui';
@@ -36,7 +36,7 @@ const SECTIONS = [
 </div>
 ```
 
-### Set by the page
+### Set by the Page
 Set the section yourself with `current` (for a page that tracks it already, or a demo).
 ```jsx
 import { Anchor, Button, Layout } from '@nurvus/ui';

@@ -1,4 +1,4 @@
-### With a shortcut
+### With a Shortcut
 A short label for a control, most useful on icon-only buttons; with `shortcut`, its keyboard shortcut as key caps. Point at a button and rest, or Tab to it: the tooltip shows. Press Esc to hide it; move the pointer onto it and it stays.
 ```jsx
 import { Button, Icon, Layout, Tooltip } from '@nurvus/ui';

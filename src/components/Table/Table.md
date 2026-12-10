@@ -1,4 +1,4 @@
-### Rows and columns
+### Rows and Columns
 ```jsx
 import React from 'react';
 import { Table } from '@nurvus/ui';
@@ -98,7 +98,7 @@ const columns = [
 />
 ```
 
-### A column drawn your own way
+### A Column Drawn Your Own Way
 ```jsx
 import React from 'react';
 import { Table } from '@nurvus/ui';

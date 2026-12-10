@@ -1,4 +1,4 @@
-### Sized and colored by its text
+### Sized and Colored by Its Text
 Icons are 1em by default, so they are as big as the text they sit in, and they take its color. Every icon is in **Foundations → Icons**.
 ```jsx
 import { Icon, Layout, Text, Title } from '@nurvus/ui';
@@ -10,7 +10,7 @@ import { Icon, Layout, Text, Title } from '@nurvus/ui';
 </Layout>
 ```
 
-### In a button
+### In a Button
 Put the icon beside the words. An icon alone needs a `label`, which screen readers read; with words beside it, leave the label out (the icon is decorative).
 ```jsx
 import { Button, Icon, Layout } from '@nurvus/ui';

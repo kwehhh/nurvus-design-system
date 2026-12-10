@@ -119,7 +119,7 @@ function Preview({ theme }) {
               <Tag key={ tone } tone={ tone }>{ tone[0].toUpperCase() + tone.slice(1) }</Tag>
             )) }
           </div>
-          <Panel title="This month" caption="Updated 5 minutes ago" padding="small">
+          <Panel title="This Month" caption="Updated 5 minutes ago" padding="small">
             <Text as="p" variant="body">128 orders, 4 waiting for payment.</Text>
           </Panel>
           <Table

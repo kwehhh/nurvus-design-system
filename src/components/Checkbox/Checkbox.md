@@ -1,4 +1,4 @@
-### With a hint
+### With a Hint
 For a yes or no that takes effect when the form is sent ("I agree", "Email me a copy"). For something that takes effect at once, a switch is clearer; for one choice from a few, a [ButtonGroup](#/Components/ButtonGroup) or a [Select](#/Components/Select).
 ```jsx
 import React from 'react';

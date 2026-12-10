@@ -106,10 +106,10 @@ export default function AddComponent() {
       </p>
 
       <div className="ac-visual">
-        <Panel title="The files" padding="small">
+        <Panel title="The Files" padding="small">
           <FileTree />
         </Panel>
-        <Panel title="What each part becomes" padding="small">
+        <Panel title="What Each Part Becomes" padding="small">
           <ul className="ac-map">
             { MAP.map((m) => (
               <li key={ m.from }>

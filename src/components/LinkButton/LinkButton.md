@@ -10,7 +10,7 @@ An action that looks like a link: the accent's words and no box, at rest, hovere
 - **Working: the ring stands where the LinkButton is anchored.** `loading` sets the words aside for Button's ring in their color, so at a label's end the ring sits on the field's right edge, not alone in the gap the words leave (John, 8 Dec 2026: "Loader should be right aligned to the input.. not 'floating'"). Unlike a Button it does not keep its width (a LinkButton ends a row, so nothing after it moves); it stays 24px wide, WCAG 2.5.8's floor, the ring at its end. It keeps the keyboard's focus, and screen readers still hear its words and that it is busy. Disabled, it is half strength, like every control.
 - **Not for a page's main action.** That is a primary Button. Not among other buttons either: beside a Button, use a ghost Button so the two share a height.
 
-### A link button
+### A Link Button
 ```jsx
 import { LinkButton, Layout } from '@nurvus/ui';
 
@@ -21,7 +21,7 @@ import { LinkButton, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### Working and disabled
+### Working and Disabled
 ```jsx
 import { LinkButton, Layout } from '@nurvus/ui';
 
@@ -31,7 +31,7 @@ import { LinkButton, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### At the end of a field's label
+### At the End of a Field's Label
 The label at the left, the action at the right, the field under both: the action is about this field only.
 ```jsx
 import { LinkButton, Layout, TextField } from '@nurvus/ui';
@@ -45,7 +45,7 @@ import { LinkButton, Layout, TextField } from '@nurvus/ui';
 </div>
 ```
 
-### Working, at the end of a field's label
+### Working, at the End of a Field's Label
 While it works, the ring stands where the words ended: on the field's right edge.
 ```jsx
 import { LinkButton, Layout, TextField } from '@nurvus/ui';

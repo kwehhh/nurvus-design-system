@@ -36,7 +36,7 @@ export interface SheetProps extends ElementProps {
  * element (`<div class="sheet-portal nurvus">`): mount it on document.body,
  * or pass `mountEl: document.body`.
  *
- *   const sheet = Sheet({ title: 'Request changes', mountEl: document.body, onClose: () => sheet.update({ visible: false }), children: … });
+ *   const sheet = Sheet({ title: 'Request Changes', mountEl: document.body, onClose: () => sheet.update({ visible: false }), children: … });
  *   sheet.update({ visible: true });   // rises; focus goes in
  *
  * update({ visible }) changes it in place, so it slides; other changes

@@ -1,4 +1,4 @@
-### The type roles
+### The Type Roles
 Every size comes from the `--nv-type-*` tokens.
 ```jsx
 import { Text } from '@nurvus/ui';
@@ -12,7 +12,7 @@ import { Text } from '@nurvus/ui';
 </div>
 ```
 
-### Plain text
+### Plain Text
 ```jsx
 <Text>Hi</Text>
 ```
@@ -31,7 +31,7 @@ import { Text } from '@nurvus/ui';
 </div>
 ```
 
-### Text overflow
+### Text Overflow
 ```jsx
 import { Button, Icon, Layout, Text } from '@nurvus/ui';
 

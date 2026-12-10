@@ -2,7 +2,7 @@ A month of days in the page, for seeing when things fall: a count under each day
 
 Colour only where it means something: today's ring in the accent, the chosen day on accent-soft, a late day's count in Badge's red; every other count is Badge's quiet neutral (John, 8 Dec 2026: "too much color? … reduce it to just a few critical spots").
 
-### Runs due this month
+### Runs Due This Month
 `marks` says what falls on each day, by `YYYY-MM-DD`: a `count`, its `tone` (`danger` when one is late) and a `label` read after the day's name ("Tuesday, December 8, 2026, 2 runs due"). `today` is fixed here so the example always shows a late day; leave it out and it is the reader's own date. Arrows move the day, Page Down turns the month, Enter or a click chooses.
 ```jsx
 import React from 'react';
@@ -38,7 +38,7 @@ const RunsDue = () => {
 <RunsDue />
 ```
 
-### One week, for a phone
+### One Week, for a Phone
 `view="week"` draws only the week that holds the focused day; the buttons and the arrows move it a week at a time.
 ```jsx
 import { Calendar } from '@nurvus/ui';

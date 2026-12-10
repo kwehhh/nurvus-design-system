@@ -103,7 +103,7 @@ export default function AccessibilityReport() {
       </p>
 
       <div className="ar-scope">
-        <Panel title="What this covers" padding="small">
+        <Panel title="What This Covers" padding="small">
           <ul className="ar-list">
             <li>Text against its background: <strong>SC 1.4.3 Contrast (Minimum)</strong>, 4.5:1, level AA.</li>
             <li>Controls and marks (input edges, button fills, the text cursor) against the page: <strong>SC 1.4.11 Non-text Contrast</strong>, 3:1, level AA.</li>
@@ -111,7 +111,7 @@ export default function AccessibilityReport() {
             <li>The pairs are the ones the theme rules list (<code>src/themes/roles.json</code>), checked in every theme.</li>
           </ul>
         </Panel>
-        <Panel title="What this does not cover" padding="small">
+        <Panel title="What This Does Not Cover" padding="small">
           <ul className="ar-list">
             <li>Keyboard use, screen readers, focus order and motion.</li>
             <li>Text on the other backgrounds (bg-alt, bg-deep, surface-hover, selection, accent-soft). The rules check text on bg and surface.</li>

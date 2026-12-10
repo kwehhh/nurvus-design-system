@@ -1,4 +1,4 @@
-### How far along
+### How Far Along
 Shows how far along something is. Give it a `label` (what is in progress) and, where the number helps, `showValue`. Screen readers hear "Uploading, progress bar, 40%" and hear it change.
 ```jsx
 import { Layout, Progress } from '@nurvus/ui';

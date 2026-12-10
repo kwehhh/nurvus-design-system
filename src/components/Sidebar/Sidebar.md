@@ -14,7 +14,7 @@
 - **Shut, it is out of reach.** It is `inert`: Tab skips it and screen readers don't read it. If focus was inside it when it shut, focus goes back to its button (give the button `controls` with the sidebar's `id`).
 - **Remember it or not; say which.** An app that people work in all day keeps the reader's choice on the device; a reference site may open fresh each visit. This site does not remember it.
 
-### An app with a sidebar
+### An App with a Sidebar
 ```jsx
 import { Menu, NavToggle, Sidebar, Text, Title } from '@nurvus/ui';
 
@@ -57,7 +57,7 @@ const App = () => {
 <App />
 ```
 
-### On a phone
+### On a Phone
 The same Sidebar, with `mode="auto"` (the default), becomes a drawer below 761px: narrow this window to see this site's own. Give it `top` (the header's height) so it opens under the header, and let the header's button switch to the hamburger at the same width.
 ```jsx static
 <Sidebar id="site-nav" label="Pages" open={ open } top={ 56 } shortcut onOpenChange={ setOpen }>

@@ -9,14 +9,14 @@ Dated entries along a line, in two forms for two uses. A **feed**, newest first:
 - **A feed's dates count back from now** ("just now", "yesterday", "2 days ago", "last month"); a thread's are the time of day ("1:03 PM"). The exact date is the `<time>`'s title and its `datetime`. Words that are not a date ("Last week") are shown as they are, and `formatDate` writes your own.
 - The line and the dots are drawn: a screen reader hears an ordered list of dates and words (and a thread's days, as separators named by them), nothing else. A day's only entry has no line under its dot: nothing follows for it to lead to.
 
-### A changelog in a card
+### A Changelog in a Card
 ```jsx
 import { Panel, Timeline } from '@nurvus/ui';
 
 const DAY = 24 * 60 * 60 * 1000;
 const now = Date.now();
 
-<Panel title="Latest from our changelog" style={ { maxWidth: 360 } }>
+<Panel title="Latest from Our Changelog" style={ { maxWidth: 360 } }>
   <Timeline
     entries={ [
       { date: now - 2 * DAY, title: 'Export to PDF is now available', href: '#/Components/Timeline' },
@@ -30,7 +30,7 @@ const now = Date.now();
 </Panel>
 ```
 
-### Activity, without links
+### Activity, Without Links
 An entry without `href` is plain text. The last date is words, shown as they are.
 ```jsx
 import { Timeline } from '@nurvus/ui';
@@ -48,7 +48,7 @@ const now = Date.now();
 />
 ```
 
-### A conversation, oldest first
+### A Conversation, Oldest First
 `variant="thread"`: each day named once, who and when on one line, what they said under it. Your own words have the accent dot; something that happened (`event`) has a smaller one. Today's only entry has no line under it.
 ```jsx
 import { Timeline } from '@nurvus/ui';

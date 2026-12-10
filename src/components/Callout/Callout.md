@@ -20,7 +20,7 @@ import { Callout, Stack } from '@nurvus/ui';
 </Stack>
 ```
 
-### With a title and an action
+### With a Title and an Action
 ```jsx
 import { Button, Callout } from '@nurvus/ui';
 

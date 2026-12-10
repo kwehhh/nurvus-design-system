@@ -1,4 +1,4 @@
-### Title and caption
+### Title and Caption
 Give it a `title`, a `caption` footer, or both.
 ```jsx
 import { Panel, Tag, Text } from '@nurvus/ui';
@@ -14,7 +14,7 @@ import { Panel, Tag, Text } from '@nurvus/ui';
 </div>
 ```
 
-### No padding
+### No Padding
 With `padding="none"`, content runs to the edges, for an image or a table.
 ```jsx
 import { Panel } from '@nurvus/ui';

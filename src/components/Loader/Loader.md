@@ -11,7 +11,7 @@ import { Layout, Loader } from '@nurvus/ui';
 </Layout>
 ```
 
-### With a label
+### With a Label
 With `showLabel` the label shows beside it. Name what is loading where it helps: "Loading photos" says more than "Loading".
 ```jsx
 import { Button, Layout, Loader, Text } from '@nurvus/ui';

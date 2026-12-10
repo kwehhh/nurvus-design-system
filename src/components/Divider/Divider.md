@@ -1,4 +1,4 @@
-### Between sections
+### Between Sections
 Between two sections that are not the same kind of thing, when the space between them has not been enough: a team's people, then the fields its runs ask for. Not between the rows of a list; rows carry their own hairline (see [SummaryRow](#/Components/SummaryRow)).
 ```jsx
 import { Button, Divider, Text, Title } from '@nurvus/ui';
@@ -13,7 +13,7 @@ import { Button, Divider, Text, Title } from '@nurvus/ui';
 </div>
 ```
 
-### With a label
+### With a Label
 Where a stream of things changes day or group, the words at the rule's start and the rule running on after them: a conversation's messages, Thursday's then Saturday's (9 Dec 2026, FieldRun's run page: "some visual way to show a grouping that these are like different thread sessions"). Screen readers hear a separator named by the words.
 ```jsx
 import { Divider, Text } from '@nurvus/ui';

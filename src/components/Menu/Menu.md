@@ -38,7 +38,7 @@ import { Menu } from '@nurvus/ui';
 </div>
 ```
 
-### Nested groups
+### Nested Groups
 Any item can have its own `items`, as deep as you like (Tree's shape): it becomes a group that opens and closes like a section, its chevron between the guide line and the words, its title lined up with the items around it, and its own guide line under it. With an `href` its title is a link too. → opens a group and ← closes it, or goes up to the one it is in. The current page opens every group it is in; `defaultOpen` and `onToggle` use the group's `id` (or its section's id and its label: "components-forms").
 ```jsx
 import { Menu } from '@nurvus/ui';
@@ -66,7 +66,7 @@ import { Menu } from '@nurvus/ui';
 </div>
 ```
 
-### Some sections closed
+### Some Sections Closed
 Start with some sections closed: `defaultOpen` takes a map of section ids (the title as a slug, or the section's own `id`).
 ```jsx
 import { Menu } from '@nurvus/ui';
@@ -117,7 +117,7 @@ const Actions = () => {
 <Actions />
 ```
 
-### A tree
+### A Tree
 `kind="tree"` makes rows to pick from, like a layers panel (until round 11 this was also its own component, Tree): nested `items`, the `activePath` of the picked row, `onClick(event, path)`, `itemRenderer` to draw a row, and `maxIndentDepth`. One Tab stop: ↑ ↓ move, → ← go in and out, Enter or Space picks.
 ```jsx
 import { Menu } from '@nurvus/ui';

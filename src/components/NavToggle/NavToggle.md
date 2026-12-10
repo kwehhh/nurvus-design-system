@@ -1,4 +1,4 @@
-### Hamburger or sidebar icon
+### Hamburger or Sidebar Icon
 Which look? The **hamburger** for navigation that covers the page (a phone's drawer, a menu), the **sidebar icon** for a sidebar that sits beside the page and folds away (as VS Code, shadcn/ui and Keyframery do). The docs header uses the hamburger with Slide and asymmetric lines; the sidebar icon is kept here for a docked sidebar. Click each one.
 ```jsx
 import { NavToggle, Text } from '@nurvus/ui';

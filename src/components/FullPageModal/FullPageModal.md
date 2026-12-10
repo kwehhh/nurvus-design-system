@@ -1,4 +1,4 @@
-### Over the whole screen
+### Over the Whole Screen
 A modal dialog over the whole screen. When it opens, focus moves into it and screen readers say its title and "dialog"; Tab stays inside it; Esc calls `onClose`; when it closes, focus goes back to the button that opened it. Close buttons belong in `headerActions`, and they should be real buttons.
 ```jsx
 import React, { useState } from 'react';

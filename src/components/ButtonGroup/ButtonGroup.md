@@ -1,6 +1,6 @@
 Buttons joined into one row: square where they meet, rounded at the two ends at the buttons' own radius.
 
-### A filter, with counts
+### A Filter, with Counts
 One choice from a few: the chosen one is `primary` with `aria-pressed`, the rest `secondary`, and each says how many with a [Badge](#/Components/Badge). Readers hear "In progress, 4, toggle button, not pressed".
 ```jsx
 import React from 'react';
@@ -28,7 +28,7 @@ function Filter() {
 <Filter />
 ```
 
-### Icon buttons
+### Icon Buttons
 ```jsx
 import { Button, ButtonGroup, Icon, Layout } from '@nurvus/ui';
 
@@ -51,7 +51,7 @@ import { Button, ButtonGroup, Icon, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### Sizes, and when to use each
+### Sizes, and When to Use Each
 A group takes its buttons' size: give every button in it the same one. One choice from a few, at each size, with where it goes. A group's widths come from its words; mini also has smaller words (12px), so it narrows most.
 
 | Size | Height | A group of choices for |

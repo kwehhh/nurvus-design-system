@@ -36,7 +36,7 @@ export default function ComponentPage({ component }) {
 
       <h2 className="dx-section-title">Props</h2>
       { component.parseError
-        ? <Panel title="Couldn't read the props" caption={ component.parseError } />
+        ? <Panel title="Couldn't Read the Props" caption={ component.parseError } />
         : <PropsTable props={ component.props } /> }
 
       <h2 className="dx-section-title">TypeScript</h2>

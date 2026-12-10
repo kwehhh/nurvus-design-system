@@ -29,7 +29,7 @@
 - **An action that adds leads with a +.** `icon="add"`: + Add Photo, + Create Run, + Add a Note. The plus says "this makes something new" before the words do, and every add looks the same everywhere. Write the plus as the icon, never as a typed "+" in the label. Other buttons get an icon only when it adds meaning (download, share), never as decoration.
 - **The icon is drawn 2px, heavier than the words' strokes.** Inter 500 at 14px measures 1.50px. A 16px icon at the set's usual 2 on its 24 grid came out 1.33px, so the + looked thinner than "Create Run" beside it; matched to the label (1.5px) it still read thin; twice the label (3px) came next, and John chose 2px. A leading icon is drawn at 2px: `iconStroke` from `metrics.json`, 3 at 16px and 2.4 at 20px, and 3 at 14px for mini (1.75px beside its 12px label). Icons outside a button keep their own weight.
 
-### Every size, and when to use it
+### Every Size, and When to Use It
 The five sizes side by side, each with its height and where it goes. The words set the width, with 16px at each side for extra-large and large, then 14, 12 and 10, so a button narrows as it shortens; the corners are 12px down to medium, then 10 and 8; mini's words are 12px, the others' 14px (`metrics.json`; John, 8 Dec 2026, of a group measured at each size: "was there a NURVUS page showing variations and when to use each?").
 ```jsx
 import React from 'react';
@@ -112,7 +112,7 @@ import { Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### Ghost tones
+### Ghost Tones
 Blue words for an action that should be found, red ones for a remove among words, grey ones for a quiet control beside content; an icon alone in the lighter grey. The bell is drawn larger, at 20 (`iconSize`). Point at each, then hold it down: the blue and the red words darken as the wash comes in.
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
@@ -139,7 +139,7 @@ import { Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### With an icon
+### With an Icon
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
 
@@ -164,7 +164,7 @@ import { Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### With a count
+### With a Count
 A [Badge](#/Components/Badge) after the label says how many; inside a primary button it turns over so it stays a pill.
 ```jsx
 import { Badge, Button, Layout } from '@nurvus/ui';
@@ -175,7 +175,7 @@ import { Badge, Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### On click
+### On Click
 ```jsx
 import React from 'react';
 import { Button, Layout } from '@nurvus/ui';
@@ -186,7 +186,7 @@ import { Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### While it works
+### While It Works
 `loading` for an action that waits on a server. The button keeps its exact size, so nothing around it moves; its words fade out and a ring in their color turns in their place. It stays focusable, but a click, Enter or Space does nothing until the work is done, and screen readers hear that it is busy (`aria-busy`). With reduced motion the ring brightens and dims instead of turning. Say what happened afterwards, in words, near the button ("Saved").
 ```jsx
 import React from 'react';
@@ -214,7 +214,7 @@ function Save() {
 <Save />
 ```
 
-### A link that looks like a button
+### A Link That Looks Like a Button
 A call to action that opens another page is a link: give it `href` and it is drawn as this button but made as an `<a>`, so it opens in a new tab, copies as a link, and screen readers say "link". A link can't be disabled, so `disabled` is left off it.
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
@@ -225,7 +225,7 @@ import { Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### In a form
+### In a Form
 `type` is the look, so the HTML type is `htmlType`. A `<button>` in a form sends it when pressed; give every other button in the form `htmlType="button"` (Cancel, Show password), and the one that sends it `htmlType="submit"`.
 ```jsx
 import React from 'react';

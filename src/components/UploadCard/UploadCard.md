@@ -1,4 +1,4 @@
-### Over the page
+### Over the Page
 What is uploading, on a card that floats over the page: its picture, its name, a small Progress bar and the share in words. It goes **over** the content, not into it, so nothing on the page moves when an upload starts or ends. Place it yourself, absolute or fixed, just above the bar it belongs to. It takes no pointer, so the page under it still answers a click or a finger.
 ```jsx
 import { Panel, SummaryRow, UploadCard } from '@nurvus/ui';
@@ -20,7 +20,7 @@ import { Panel, SummaryRow, UploadCard } from '@nurvus/ui';
 </div>
 ```
 
-### A video, and no picture
+### A Video, and No Picture
 `kind="video"` puts a play mark on the picture. Without a `thumbnail` it is the words and the bar alone.
 ```jsx
 import { Layout, UploadCard } from '@nurvus/ui';

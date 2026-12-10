@@ -1,6 +1,6 @@
 A panel that rises from the foot of the screen over the page (or, with `side="right"`, slides in beside it), for a short task that belongs to the page under it: request changes, give a run back, pick one of a few actions. For a task that needs the whole screen, a [FullPageModal](#/Components/FullPageModal).
 
-### A short task
+### A Short Task
 It is a modal dialog: focus moves into it, Tab stays inside, Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The page behind stops scrolling. A tall one scrolls inside.
 ```jsx
 import React from 'react';
@@ -26,7 +26,7 @@ const RequestChanges = () => {
 <RequestChanges />
 ```
 
-### Beside the page
+### Beside the Page
 `side="right"`: it slides in from the window's right edge, its whole height and at most 25rem wide (the whole width on a narrow screen), for a list to look at beside the page, such as a desk's notifications (John, 8 Dec 2026: FieldRun's notifications, "a sidebar swipe over panel"). Nothing at its foot says how to leave it, so a Close sits beside its title; Esc and a click on the page behind close it too, and focus goes back to the button that opened it.
 ```jsx
 import React from 'react';
@@ -59,7 +59,7 @@ const Notifications = () => {
 <Notifications />
 ```
 
-### A list of actions
+### A List of Actions
 
 `variant="action"`: a short list, 24 under it instead of 48. With no title, give it a `label`.
 
