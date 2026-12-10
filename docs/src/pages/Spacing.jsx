@@ -25,10 +25,20 @@ const TIERS = [
   { n: 32, name: 'Different sections', says: 'Separate things.', eg: 'One section of a page to the next. The page\'s own frame on a desk.' },
 ];
 
+// A hero, gap by gap (9 Dec 2026): display type is the one place a tier changes size.
+const HERO = [
+  ['The header and the hero (desk / phone)', '64 / 24', '64 is hero whitespace; on a phone, sections are 24 apart.'],
+  ['A display headline and the line under it', '12', 'Same item, at display size: 4 reads as touching under 28px-and-up type.'],
+  ['That line and the buttons', '24', 'Blocks inside a section.'],
+  ['The buttons and their note', '8', 'Same group: the note is about the buttons.'],
+  ['The hero and the next section', '48', 'A large section break.'],
+];
+
 // What the rules turned up, in NURVUS and in the first app built on it (FieldRun).
 const FINDINGS = [
   ['This site\'s own page frame', 'was 28 from the top and 32 from the sides on a desk, and 20 and 16 on a phone: off the scale, and different on each axis.', 'Now 32 all round on a desk and 16 on a phone.'],
   ['Inside a control', 'a Button pads 14 (medium) and 10 (mini), a table cell 10 above and below: off the scale.', 'Kept. A control\'s height is what sits on the grid (24, 32, 40, 48, 56); its padding is what that height leaves. The tiers are for the space between things, not inside one.'],
+  ['A display headline', 'had no tier. "A title and its subtitle: 4" reads as touching under a 42px headline, so pages picked their own: FieldRun\'s home page put its line 16 under the headline and its button 28 under that (16 + 12, off the scale).', 'At display size (28px and up) a headline and its line are 12 apart; the rest of a hero keeps its tiers (Big type, above).'],
   ['"4: an icon and its label"', 'said this scale, while a Button puts its icon 8 from the label.', 'Both are right: 4 in a line of text, 8 inside a control. The scale above now says so.'],
   ['FieldRun\'s runs page', 'had a 32 frame at the sides but 12 under the header (16 and 12 on a phone), the filters 12 under the search, and its table ran to the window\'s edges while the search box above it stopped at the frame.', 'The frame is the same on every side, 32 on a desk and 16 on a phone; the search and the filters are 8 apart; the table (or the list) is 16 below them, and the table sits inside the frame like everything else.'],
 ];
@@ -163,6 +173,23 @@ export default function Spacing() {
         control, 24 between sections on a phone. 48 and 64 are for landing pages. Inside a component, the component
         sets its own spacing (a Button puts its icon 8 from its label): the tiers are for what you put on a page.
       </p>
+
+      <h3 className="gd-h3">Big type</h3>
+      <p className="gd-p">
+        The tiers are sized for reading text. Next to a display headline (28px and up) a 4 reads as touching, so a
+        headline and the line under it, still one item, are <strong>12</strong> apart. That is the only change: every
+        other gap in a hero keeps its tier.
+      </p>
+      <div className="dx-table-scroll gd-tiers-box">
+        <table className="gd-tiers">
+          <thead><tr><th>Between</th><th>Space</th><th>Why</th></tr></thead>
+          <tbody>
+            { HERO.map(([between, space, why]) => (
+              <tr key={ between }><td><strong>{ between }</strong></td><td className="gd-value">{ space }</td><td className="gd-use">{ why }</td></tr>
+            )) }
+          </tbody>
+        </table>
+      </div>
 
       <h3 className="gd-h3">Worked example</h3>
       <TierDemo />
