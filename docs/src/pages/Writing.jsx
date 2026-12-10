@@ -6,16 +6,18 @@ import './Patterns.scss';
 // The word choices, each with what to write, what not to, and why. Every one came from a real screen (FieldRun).
 const CHOICES = [
   {
-    rule: 'Buttons are Title Case; everything else is sentence case.',
-    write: ['Create Run', 'Approve the Photos', 'Send It Again', 'Back to Sign In'],
-    not: ['Create run', 'APPROVE THE PHOTOS'],
+    rule: 'Buttons and headings are Title Case; everything else is sentence case.',
+    write: ['Create Run', 'Approve the Photos', 'Send It Again', 'Back to Sign In', 'Payment Method', 'What to Photograph'],
+    not: ['Create run', 'APPROVE THE PHOTOS', 'Payment method'],
     why: (
       <>
         A label is a command, set apart from the sentences round it. Articles, short joining words and short
         prepositions stay lower case in the middle; a verb&apos;s own particle is part of the verb (Sign In, Set Up).
-        Headings, field labels, tags, messages and a confirm&apos;s question stay sentence case. The full rule is
-        on <a href={ href('Components', 'Button') }>Button</a> (John, 5 Dec 2026: &ldquo;all CTA buttons need
-        capitalized&rdquo;).
+        A heading is a name set apart in the same way, so it takes the same case: a page&apos;s title, a
+        section&apos;s heading, and the <a href={ href('Components', 'Anchor') }>Anchor</a> rows that repeat them
+        (John, 10 Dec 2026: &ldquo;Yes, apply to both&rdquo;). Field labels, table column titles, tags, messages and a
+        confirm&apos;s question stay sentence case. The full rule is on <a href={ href('Components', 'Button') }>Button</a>
+        (John, 5 Dec 2026: &ldquo;all CTA buttons need capitalized&rdquo;).
       </>
     ),
   },

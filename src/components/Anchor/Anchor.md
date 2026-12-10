@@ -1,4 +1,4 @@
-Use it beside a long page, at the top right. Rows are links (`<nav>`, "On this page"), so Tab reaches each one and Enter goes there: the page scrolls to the section and focus moves to it. If something above the section changes height on the way (a code editor measuring its lines, a picture arriving), it goes the rest of the way when the scrolling stops, unless you scrolled yourself meanwhile. One row is lit at a time: the section being read, the last one whose heading has reached the top (the last row once the page is scrolled to its end). It carries `aria-current="location"`, and the highlight slides to it as you scroll (instantly when the system asks for less motion). A row you pick stays lit while the page scrolls there, even a short section near the end that can't reach the top, until you scroll yourself. Long labels end in "…": the full label is the row's tooltip. Under the pointer a row takes a ghost Button's wash, and a deeper one while pressed, reaching 8 past its words on the left.
+Use it beside a long page, at the top right. Rows are links (`<nav>`, "On this page"), so Tab reaches each one and Enter goes there: the page scrolls to the section and focus moves to it. If something above the section changes height on the way (a code editor measuring its lines, a picture arriving), it goes the rest of the way when the scrolling stops, unless you scrolled yourself meanwhile. One row is lit at a time: the section being read, the last one whose heading has reached the top (the last row once the page is scrolled to its end). It carries `aria-current="location"`, and the highlight slides to it as you scroll (instantly when the system asks for less motion). A row you pick stays lit while the page scrolls there, even a short section near the end that can't reach the top, until you scroll yourself. Long labels end in "…": the full label is the row's tooltip. A row repeats its heading word for word, so it is Title Case as the heading is ([Title](#/Components/Title)). Under the pointer a row takes a ghost Button's wash, and a deeper one while pressed, reaching 8 past its words on the left.
 
 ### Following the scroll
 Scroll the box on the left: the highlight follows, bending in and out with the levels. Click a row to jump.
@@ -12,9 +12,9 @@ const SECTIONS = [
   { id: 'demo-anatomy', label: 'Anatomy', level: 2 },
   { id: 'demo-examples', label: 'Examples', level: 1 },
   { id: 'demo-basic', label: 'Basic', level: 2 },
-  { id: 'demo-rail', label: 'Icon rail', level: 2 },
-  { id: 'demo-phone', label: 'On a phone', level: 3 },
-  { id: 'demo-api', label: 'API reference', level: 1 },
+  { id: 'demo-rail', label: 'Icon Rail', level: 2 },
+  { id: 'demo-phone', label: 'On a Phone', level: 3 },
+  { id: 'demo-api', label: 'API Reference', level: 1 },
 ];
 
 <div style={ { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 12rem', gap: 24 } }>
