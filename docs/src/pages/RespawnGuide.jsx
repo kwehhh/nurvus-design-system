@@ -794,7 +794,7 @@ export default function RespawnGuide() {
         Respawn section of the menu.
       </p>
 
-      <Step n={ 1 } title="What it is">
+      <Step n={ 1 } title="What It Is">
         <p>
           Each component is a function. Give it the same props as the React component, and it returns a real element:
           {' '}<code>Button</code> returns a <code>&lt;button&gt;</code>, <code>Table</code> a <code>&lt;table&gt;</code>.
@@ -831,7 +831,7 @@ export default function RespawnGuide() {
         </p>
       </Step>
 
-      <Step n={ 4 } title="Change an element">
+      <Step n={ 4 } title="Change an Element">
         <p>
           Respawn changes a page by building a new element and swapping it in. Each component's element can do this
           itself: <code>update(changes)</code> builds it again with your changes (the other props stay), swaps it in and
@@ -846,7 +846,7 @@ export default function RespawnGuide() {
         </ul>
       </Step>
 
-      <h2 className="gd-h2">The components</h2>
+      <h2 className="gd-h2">The Components</h2>
       <p className="gd-p">
         Every example runs on this page. In each one, <code>app</code> is the element it renders into, such as
         {' '}<code>document.getElementById('app')</code>. The props are the same as in React: each name links to the
@@ -854,7 +854,7 @@ export default function RespawnGuide() {
       </p>
       { DEMOS.map((demo) => <Demo key={ demo.name } { ...demo } />) }
 
-      <h2 className="gd-h2">Same markup as React</h2>
+      <h2 className="gd-h2">Same Markup as React</h2>
       <p className="gd-p">
         Each function makes the same tags, classes, data attributes and text as its React component. So the same CSS
         styles both, every theme applies the same way, and both can be on one page.

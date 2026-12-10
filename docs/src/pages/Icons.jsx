@@ -16,12 +16,12 @@ const GROUPS = [
   ['Navigation', ['menu', 'close', 'home', 'panel-left', 'chevron-down', 'chevron-up', 'chevron-left', 'chevron-right', 'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down', 'chevron-up-down', 'external-link', 'more-horizontal', 'more-vertical', 'maximize', 'minimize']],
   ['Actions', ['add', 'remove', 'edit', 'copy', 'delete', 'download', 'upload', 'search', 'filter', 'sliders', 'settings', 'refresh', 'undo', 'redo', 'share', 'play', 'pause', 'sign-out', 'save', 'zoom-in', 'zoom-out', 'scissors', 'crop', 'move', 'flip-horizontal', 'flip-vertical', 'rotate-cw', 'rotate-ccw']],
   ['Status', ['check', 'info', 'warning', 'error', 'help', 'circle', 'check-circle', 'add-circle', 'alert-circle', 'shield-check']],
-  ['People and time', ['user', 'users', 'mail', 'bell', 'calendar', 'clock', 'globe', 'map-pin', 'navigate', 'compass']],
-  ['Talk and capture', ['chat', 'chat-filled', 'chats', 'phone', 'smartphone', 'radio', 'camera', 'video']],
-  ['Work and places', ['briefcase', 'building', 'storefront', 'hammer']],
+  ['People and Time', ['user', 'users', 'mail', 'bell', 'calendar', 'clock', 'globe', 'map-pin', 'navigate', 'compass']],
+  ['Talk and Capture', ['chat', 'chat-filled', 'chats', 'phone', 'smartphone', 'radio', 'camera', 'video']],
+  ['Work and Places', ['briefcase', 'building', 'storefront', 'hammer']],
   ['Things', ['file', 'folder', 'image', 'layers', 'grid', 'list', 'align-left', 'tag', 'bookmark', 'star', 'heart', 'eye', 'eye-off', 'lock', 'unlock', 'link']],
-  ['Theme and code', ['sun', 'moon', 'contrast', 'palette', 'sparkles', 'zap', 'code', 'terminal']],
-  ['Tab bar (Ionicons)', ['tab-today', 'tab-add', 'tab-briefcase', 'tab-chats', 'tab-settings', 'tab-compass']],
+  ['Theme and Code', ['sun', 'moon', 'contrast', 'palette', 'sparkles', 'zap', 'code', 'terminal']],
+  ['Tab Bar (Ionicons)', ['tab-today', 'tab-add', 'tab-briefcase', 'tab-chats', 'tab-settings', 'tab-compass']],
 ];
 
 // Every dimension on one table, for designers drawing a new icon and for anyone placing one.
@@ -134,7 +134,7 @@ export default function Icons() {
         less its 2-unit margin), so a 20px GitHub mark looks as big as a 20px icon beside it, not bigger.
       </p>
 
-      <h2 className="gd-h2">In a button</h2>
+      <h2 className="gd-h2">In a Button</h2>
       <p className="gd-p">
         Use the Button&apos;s <code>icon</code> prop: it sizes the icon to the button (16, or 20 on large and
         extra-large) and puts it 8 before the label. An action that adds leads with <code>add</code>.
@@ -145,7 +145,7 @@ export default function Icons() {
         <Button type="secondary" size="small" icon="add">Add a Note</Button>
       </div>
 
-      <h2 className="gd-h2">With a count</h2>
+      <h2 className="gd-h2">With a Count</h2>
       <p className="gd-p">
         A <a href={ href('Components', 'Badge') }>Badge</a> pinned to an icon says how many are waiting: centered on
         its top-right corner, ringed in the page&apos;s color, hidden at 0. Give it a <code>label</code>, so a screen
@@ -157,7 +157,7 @@ export default function Icons() {
         <Badge count={ 120 } label="120 notifications"><Icon name="bell" size={ 24 } /></Badge>
       </div>
 
-      <h2 className="gd-h2">The grid</h2>
+      <h2 className="gd-h2">The Grid</h2>
       <div className="ic-grid-row">
         <GridPlate name="layers" />
         <ul className="gd-list">
@@ -169,7 +169,7 @@ export default function Icons() {
         </ul>
       </div>
 
-      <h2 className="gd-h2">Every icon</h2>
+      <h2 className="gd-h2">Every Icon</h2>
       <div className="ic-tools">
         <label className="ic-search">
           <Icon name="search" />
@@ -201,7 +201,7 @@ export default function Icons() {
       }) }
       { q && !ICON_NAMES.some((n) => n.includes(q)) && <p className="gd-note">No icon called “{ query }” yet.</p> }
 
-      <h2 className="gd-h2">The tab bar's icons</h2>
+      <h2 className="gd-h2">The Tab Bar's Icons</h2>
       <p className="gd-p">
         The six <code>tab-</code> icons are Ionicons&apos; outline icons (version 7.2.2, MIT License, © Ionic), moved
         onto this grid by scaling alone, so they draw exactly as Ionicons does. Their line is 1.5 units, Ionicons&apos;
@@ -210,7 +210,7 @@ export default function Icons() {
         licence is at the end of <code>src/icons.ts</code>.
       </p>
 
-      <h2 className="gd-h2">Using them</h2>
+      <h2 className="gd-h2">Using Them</h2>
       <Example owner="Guide" code={ USE } mode="static" />
       <p className="gd-note">
         The props: <a href={ href('Components', 'Icon') }>Icon</a>. The names are typed (<code>IconName</code>), so an

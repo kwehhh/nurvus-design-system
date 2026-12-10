@@ -44,21 +44,21 @@ function resolve(route) {
   const [section, name, kind, index] = route;
   if (!section) return { page: <Home />, title: 'Overview', current: href(), anchor: false };
   // Guides that live under Themes. #/Guides/Applying a theme was the first address.
-  if ((section === 'Themes' || section === 'Guides') && name === 'Applying a theme' && !kind) return { page: <ApplyingTheme />, title: name, current: href('Themes', name) };
+  if ((section === 'Themes' || section === 'Guides') && name === 'Applying a theme' && !kind) return { page: <ApplyingTheme />, title: 'Applying a Theme', current: href('Themes', name) };
   if (section === 'Themes' && name === 'Theme Studio' && !kind) return { page: <ThemeStudio />, title: name, current: href('Themes', name) };
-  if (section === 'Themes' && name === 'Accessibility report' && !kind) return { page: <AccessibilityReport />, title: name, current: href('Themes', name) };
+  if (section === 'Themes' && name === 'Accessibility report' && !kind) return { page: <AccessibilityReport />, title: 'Accessibility Report', current: href('Themes', name) };
   if (section === 'Patterns' && name === 'Writing' && !kind) return { page: <Writing />, title: name, current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Actions' && !kind) return { page: <Actions />, title: name, current: href('Patterns', name) };
   if (section === 'Foundations' && name === 'Spacing' && !kind) return { page: <Spacing />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Typography' && !kind) return { page: <Typography />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Icons' && !kind) return { page: <Icons />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Brand' && !kind) return { page: <Brand />, title: name, current: href('Foundations', name) };
-  if (section === 'Foundations' && name === 'Animated type' && !kind) return { page: <AnimatedType />, title: name, current: href('Foundations', name) };
+  if (section === 'Foundations' && name === 'Animated type' && !kind) return { page: <AnimatedType />, title: 'Animated Type', current: href('Foundations', name) };
   // Choices for the owner to review (round 8); local dev server only (round 11).
   if (DEMO && section === 'Review' && !name) return { page: <React.Suspense fallback={ null }><Review /></React.Suspense>, title: 'Review', current: href('Review'), anchor: false };
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
-  if (section === 'Guides' && name === 'Supported libraries' && !kind) return { page: <SupportedLibraries />, title: name, current: href('Guides', name) };
-  if (section === 'Guides' && name === 'AI agents' && !kind) return { page: <AiAgents />, title: 'AI agents (MCP)', current: href('Guides', name) };
+  if (section === 'Guides' && name === 'Supported libraries' && !kind) return { page: <SupportedLibraries />, title: 'Supported Libraries', current: href('Guides', name) };
+  if (section === 'Guides' && name === 'AI agents' && !kind) return { page: <AiAgents />, title: 'AI Agents (MCP)', current: href('Guides', name) };
   // Respawn: the guide, then one page per component. #/Guides/Respawn was its first address.
   if ((section === 'Respawn' && !name) || (section === 'Guides' && name === 'Respawn' && !kind)) return { page: <RespawnGuide />, title: 'Respawn', current: href('Respawn') };
   if (section === 'Respawn' && name && !kind) {
@@ -67,7 +67,7 @@ function resolve(route) {
   }
   // Contributing (for people building the library). #/Guides/Add a component was its first address.
   if ((section === 'Contributing' || section === 'Guides') && name === 'Add a component' && !kind) {
-    return { page: <AddComponent />, title: name, current: href('Contributing', name) };
+    return { page: <AddComponent />, title: 'Add a Component', current: href('Contributing', name) };
   }
   if (section === 'Themes' && !name) return { page: <ThemesOverview />, title: 'Themes', current: href('Themes') };
   if (section === 'Themes' && name && !kind) {
@@ -80,7 +80,7 @@ function resolve(route) {
     if (component && !kind) return { page: <ComponentPage key={ component.name } component={ component } />, title: name, current: href('Components', name), framework: 'react' };
     if (component && kind === 'example' && index !== undefined) return { isolated: <IsolatedExample component={ component } index={ Number(index) } />, title: `${name} example ${index}` };
   }
-  return { page: <NotFound path={ route } />, title: 'Not found', current: null, anchor: false };
+  return { page: <NotFound path={ route } />, title: 'Not Found', current: null, anchor: false };
 }
 
 const PHONE = '(max-width: 760px)';

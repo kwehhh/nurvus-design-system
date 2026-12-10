@@ -24,7 +24,7 @@ const LEVEL = {
 export default function SupportedLibraries() {
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Supported libraries</h1>
+      <h1 className="dx-page-title">Supported Libraries</h1>
       <p className="dx-lede">
         What NURVUS UI works with, before you install it. The components come in two versions with the same props:
         {' '}<a href={ href('Components') }>React</a> and <a href={ href('Respawn') }>Respawn</a> (plain DOM, no React).
@@ -49,7 +49,7 @@ export default function SupportedLibraries() {
         {' '}<code>color-mix()</code> and <code>:where()</code>, which older browsers don't have.
       </p>
 
-      <h2 className="gd-h2">What you install</h2>
+      <h2 className="gd-h2">What You Install</h2>
       <ul className="gd-list">
         <li><strong>React apps:</strong> React and React DOM are peer dependencies (you bring your own, 16.8 to 19). The package's only other dependency is <code>classnames</code>.</li>
         <li><strong>Everyone else:</strong> nothing else. The Respawn build and the CSS have no dependencies.</li>

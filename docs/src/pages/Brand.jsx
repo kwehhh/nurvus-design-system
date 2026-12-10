@@ -263,7 +263,7 @@ function Backgrounds() {
   return (
     <>
       <BackdropStudio />
-      <h3 className="gd-h3">All seven</h3>
+      <h3 className="gd-h3">All Seven</h3>
       <div className="br-backdrops">
         { BACKDROPS.map((b) => <BackdropCard key={ b.id } backdrop={ b } front={ front } />) }
       </div>
@@ -291,7 +291,7 @@ export default function Brand() {
         </p>
       </section>
 
-      <h2 className="gd-h2">The name</h2>
+      <h2 className="gd-h2">The Name</h2>
       <p className="gd-p br-say">Say it like <em>nervous</em>.</p>
       <p className="gd-p br-prose">
         A nervous system is a network. It carries signals between many separate parts so they act as one body: a
@@ -307,20 +307,20 @@ export default function Brand() {
         screen stands alone: each part is wired to the system behind it, and answers when it changes.
       </p>
 
-      <h2 className="gd-h2">The mark</h2>
+      <h2 className="gd-h2">The Mark</h2>
       <p className="gd-p br-prose">
         A ring of currents around an open center. Its curves are free, but they follow two exact rings: creativity
         on the surface, structure underneath. Read it from the outside in.
       </p>
       <Anatomy />
-      <h3 className="gd-h3">What each part stands for</h3>
+      <h3 className="gd-h3">What Each Part Stands For</h3>
       <Table className="br-reading" columns={ [{ dataKey: 'part', title: 'In the mark' }, { dataKey: 'means', title: 'It stands for' }] } data={ READING.map((r) => ({ ...r, key: r.part })) } />
       <p className="gd-p br-prose">
         Each segment can also be read as a project: NURVUS UI is one, and more grow around it. The whole is greater
         than the sum of its parts.
       </p>
 
-      <h2 className="gd-h2">The colors</h2>
+      <h2 className="gd-h2">The Colors</h2>
       <p className="gd-p br-prose">
         Picked from the mark&apos;s own gradients. The palette is expressive on purpose, not the usual corporate
         blue: it holds both the engineer and the designer. The cool colors carry the structure, the warm ones the
@@ -347,7 +347,7 @@ export default function Brand() {
         own accent, info, success, warning and danger, so it is checked for contrast in each one.
       </p>
 
-      <h2 className="gd-h2">What it stands for</h2>
+      <h2 className="gd-h2">What It Stands For</h2>
       <p className="br-pair">Human by design. Intelligent by architecture.</p>
       <ul className="br-pillars">
         { PILLARS.map((p) => (
@@ -364,7 +364,7 @@ export default function Brand() {
         It gives both sides one identity.
       </p>
 
-      <h2 className="gd-h2">The logo</h2>
+      <h2 className="gd-h2">The Logo</h2>
       <div className="br-pair">
         <div className="br-panel br-panel-dark"><Logo id="br-logo-dark" wordmark title="NURVUS" className="br-logo" /></div>
         <div className="br-panel br-panel-light"><Logo id="br-logo-light" wordmark title="NURVUS" className="br-logo" /></div>
@@ -383,7 +383,7 @@ export default function Brand() {
         )) }
       </ul>
 
-      <h2 className="gd-h2">The logo at every size</h2>
+      <h2 className="gd-h2">The Logo at Every Size</h2>
       <p className="gd-p">
         The full drawing has 18 pieces and fine gradients: beautiful from about 48 pixels, busy below. Under that, use
         the <strong>alt mark</strong>: one blue-to-violet gradient over the whole ring, the three smallest pieces left
@@ -407,7 +407,7 @@ export default function Brand() {
       </div>
       <p className="gd-note">“Use” marks the one for each size: the alt mark up to 32 pixels, the full drawing from 48.</p>
 
-      <h2 className="gd-h2">The wordmark</h2>
+      <h2 className="gd-h2">The Wordmark</h2>
       <div className="br-panel br-panel-dark br-wordmark-panel">
         <img src="nurvus-wordmark.svg" alt="NURVUS" className="br-wordmark-img" />
       </div>
@@ -426,7 +426,7 @@ export default function Brand() {
         { LOGO_MOTIONS.map((m) => <MotionCard key={ m.id } motion={ m } />) }
       </div>
 
-      <h2 className="gd-h2">Hover and click</h2>
+      <h2 className="gd-h2">Hover and Click</h2>
       <p className="gd-p">
         The logo in the header and the title on the home page answer the pointer. Point at these, click them, or use
         the buttons. Nothing moves when the system asks for less motion or under Pause motion.
@@ -455,7 +455,7 @@ export default function Brand() {
         </p>
       ) }
 
-      <h2 className="gd-h2">Using it</h2>
+      <h2 className="gd-h2">Using It</h2>
       <ul className="gd-list">
         <li><strong>Room around it:</strong> keep clear space at least the height of the wordmark's N on every side.</li>
         <li><strong>Smallest sizes:</strong> the mark 16 pixels across (favicons); the wordmark 10 pixels tall.</li>

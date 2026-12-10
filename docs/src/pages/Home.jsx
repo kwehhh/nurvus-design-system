@@ -111,7 +111,7 @@ export default function Home() {
       </section>
 
       <section className="hm-section">
-        <h2 className="hm-h2">How it works</h2>
+        <h2 className="hm-h2">How It Works</h2>
         <ol className="hm-flow">
           { STEPS.map((s) => (
             <li key={ s.n } className="hm-step">
@@ -125,7 +125,7 @@ export default function Home() {
       </section>
 
       <section className="hm-section">
-        <h2 className="hm-h2">Why teams choose it</h2>
+        <h2 className="hm-h2">Why Teams Choose It</h2>
         <div className="hm-grid hm-grid-2">
           { why(light, dark).map((w) => (
             <Panel key={ w.name } title={ w.name }>
@@ -136,7 +136,7 @@ export default function Home() {
       </section>
 
       <section className="hm-section">
-        <h2 className="hm-h2">Try it</h2>
+        <h2 className="hm-h2">Try It</h2>
         <p className="dx-lede">
           Every example on this site is live code. Every @nurvus/ui component is in scope, so there is nothing to import.
         </p>
@@ -144,7 +144,7 @@ export default function Home() {
       </section>
 
       <section className="hm-section">
-        <h2 className="hm-h2">Built with, built for</h2>
+        <h2 className="hm-h2">Built with, Built For</h2>
         <div className="hm-grid hm-grid-3">
           { STACK.map((s) => (
             <div key={ s.name } className="hm-stack">
@@ -156,10 +156,10 @@ export default function Home() {
       </section>
 
       <section className="hm-section">
-        <h2 className="hm-h2">Quick start</h2>
+        <h2 className="hm-h2">Quick Start</h2>
         <h3 className="hm-h3">1. Install</h3>
         <Example owner="Home" code={ INSTALL_STEP } mode="static" lang="text" />
-        <h3 className="hm-h3">2. Hello, world</h3>
+        <h3 className="hm-h3">2. Hello, World</h3>
         <Example owner="Home" code={ HELLO_WORLD } mode="static" />
         <p className="dx-lede">
           That's all: no theme setup. The page is Apollo White, and a visitor's saved theme comes back by itself.

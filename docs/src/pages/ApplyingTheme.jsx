@@ -90,19 +90,19 @@ export default function ApplyingTheme() {
   ];
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Applying a theme</h1>
+      <h1 className="dx-page-title">Applying a Theme</h1>
       <p className="dx-lede">
         Themes need no setup. Import any component and the page is Apollo White. Other themes load only if you
         ask for them, one small file each. Everything below is optional: more themes, a different default, a theme
         picker, a dark part of a light page.
       </p>
 
-      <Step n={ 1 } title="Zero setup">
+      <Step n={ 1 } title="Zero Setup">
         <p>The package's core CSS carries one theme, Apollo White. With no <code>data-theme</code> anywhere, that's what the page gets.</p>
         <Example owner="Guide" code={ ZERO } mode="static" />
       </Step>
 
-      <Step n={ 2 } title="Load the themes you offer">
+      <Step n={ 2 } title="Load the Themes You Offer">
         <p>
           Every other theme is its own file, about 1 KB. Import the ones your app offers, or <code>all.css</code> for a
           full theme menu. A theme you don't import never reaches your users. If you switch to a theme whose file isn't
@@ -111,12 +111,12 @@ export default function ApplyingTheme() {
         <Example owner="Guide" code={ LOAD } mode="static" />
       </Step>
 
-      <Step n={ 3 } title="A different default">
+      <Step n={ 3 } title="A Different Default">
         <p>Load that theme's file and put its name on <code>&lt;html&gt;</code>. No theme code needed.</p>
         <Example owner="Guide" code={ DEFAULT_HTML } mode="static" />
       </Step>
 
-      <Step n={ 4 } title="Let people switch">
+      <Step n={ 4 } title="Let People Switch">
         <p>
           <code>setTheme(id)</code> applies a theme and saves it. On the next visit the package brings the saved
           theme back by itself when it loads: no code for that either. A picker can only offer the themes you loaded
@@ -126,7 +126,7 @@ export default function ApplyingTheme() {
         <Example owner="Guide" code={ PICKER } />
       </Step>
 
-      <Step n={ 5 } title="No flash on reload">
+      <Step n={ 5 } title="No Flash on Reload">
         <p>
           The package restores the saved theme when your JavaScript loads, a moment after the first paint. To have it
           on from the very first frame, add this to <code>&lt;head&gt;</code>.
@@ -134,12 +134,12 @@ export default function ApplyingTheme() {
         <Example owner="Guide" code={ NO_FLASH } mode="static" />
       </Step>
 
-      <Step n={ 6 } title="Theme one part of a page">
+      <Step n={ 6 } title="Theme One Part of a Page">
         <p>Themes nest: any element can carry its own, like a dark sidebar in a light app.</p>
         <Example owner="Guide" code={ NESTED } mode="static" />
       </Step>
 
-      <Step n={ 7 } title="Use the colors in your own CSS">
+      <Step n={ 7 } title="Use the Colors in Your Own CSS">
         <p>
           Style your own UI with the role tokens, never raw hex. They mean the same thing in every theme, so your
           screens follow the theme too. <a href={ href('Themes', 'Apollo White') }>Each theme's page</a> lists all of them.
@@ -147,11 +147,11 @@ export default function ApplyingTheme() {
         <Example owner="Guide" code={ OWN_CSS } mode="static" lang="text" />
       </Step>
 
-      <Step n={ 8 } title="React to a change">
+      <Step n={ 8 } title="React to a Change">
         <Example owner="Guide" code={ LISTEN } mode="static" />
       </Step>
 
-      <h2 className="gd-h2">The theme API <Tag tone="accent">@nurvus/ui</Tag></h2>
+      <h2 className="gd-h2">The Theme API <Tag tone="accent">@nurvus/ui</Tag></h2>
       <Table className="gd-api" columns={ columns } data={ API } />
     </div>
   );

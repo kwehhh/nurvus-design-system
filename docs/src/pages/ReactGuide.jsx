@@ -86,14 +86,14 @@ export default function ReactGuide() {
       <h2 className="gd-h2">Install</h2>
       <Example owner="Guide" code={ INSTALL } mode="static" lang="text" />
 
-      <h2 className="gd-h2">Render a component</h2>
+      <h2 className="gd-h2">Render a Component</h2>
       <p className="gd-p">
         Import what you need from <code>@nurvus/ui</code>. The styles come with the components: the first import adds
         the core CSS and the default theme (Apollo White) to the page, once. There is nothing else to set up.
       </p>
       <Example owner="Guide" code={ FIRST } />
 
-      <h2 className="gd-h2">Your state, their looks</h2>
+      <h2 className="gd-h2">Your State, Their Looks</h2>
       <p className="gd-p">
         The components keep no app data of their own: you pass the value (<code>value</code>, <code>current</code>,{' '}
         <code>percent</code>) and they call you back when someone changes it (<code>onChange</code>,{' '}
@@ -117,7 +117,7 @@ export default function ReactGuide() {
       </p>
       <Example owner="Guide" code={ TYPES } mode="static" />
 
-      <h2 className="gd-h2">What every component takes</h2>
+      <h2 className="gd-h2">What Every Component Takes</h2>
       <ul className="gd-list">
         <li>
           <strong><code>className</code></strong>, put before the component&apos;s own classes, so your styles can

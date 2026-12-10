@@ -119,7 +119,7 @@ export default function AnimatedType() {
   const [weight, setWeight] = React.useState(400);
   return (
     <div className="dx-page gd at">
-      <h1 className="dx-page-title">Animated type</h1>
+      <h1 className="dx-page-title">Animated Type</h1>
       <p className="dx-lede">
         Type can move. Five ways that work in every browser, in plain CSS and the theme's own colors, so they follow
         the theme like everything else. Each one stops for people who ask their system for less motion.
@@ -129,13 +129,13 @@ export default function AnimatedType() {
         <span className="gd-note">Anything here that moves for more than five seconds can be paused (WCAG 2.2.2).</span>
       </div>
 
-      <h2 className="gd-h2">1. Weight that glides</h2>
+      <h2 className="gd-h2">1. Weight That Glides</h2>
       <p className="gd-p">
         This site loads Inter as a variable font: one 48 KB file with every weight from 100 to 900 (the four fixed
         weights it replaced were 96 KB). With a variable font, weight is a number that can animate smoothly, not a
         jump between files.
       </p>
-      <Demo id="weight" title="Breathe, hover and a slider" about="The word breathes between light and extra bold. Hover the links: their weight glides. The slider sets any weight in between." css={ WEIGHT_CSS }>
+      <Demo id="weight" title="Breathe, Hover and a Slider" about="The word breathes between light and extra bold. Hover the links: their weight glides. The slider sets any weight in between." css={ WEIGHT_CSS }>
         <div className="at-row">
           <span className="at-big at-breathe">Pulse</span>
           <span className="at-links">
@@ -150,30 +150,30 @@ export default function AnimatedType() {
         <p className="at-big at-weight-sample" style={ { fontWeight: weight } }>Every pixel has a pulse.</p>
       </Demo>
 
-      <h2 className="gd-h2">2. Letter by letter</h2>
-      <Demo id="letters" title="Reveal and wave" replay about="Each letter is its own span with its place in a CSS variable, and the delay grows with it. The spans are hidden from screen readers, and the whole text is there once for them (visually hidden), so it is read as words, not spelled out." css={ LETTERS_CSS }>
+      <h2 className="gd-h2">2. Letter by Letter</h2>
+      <Demo id="letters" title="Reveal and Wave" replay about="Each letter is its own span with its place in a CSS variable, and the delay grows with it. The spans are hidden from screen readers, and the whole text is there once for them (visually hidden), so it is read as words, not spelled out." css={ LETTERS_CSS }>
         <p className="at-big"><Letters className="at-reveal" text="Every pixel has a pulse." /></p>
         <p className="at-big"><Letters className="at-wave" text="NURVUS" /></p>
       </Demo>
 
-      <h2 className="gd-h2">3. Shine and rainbow</h2>
-      <Demo id="shine" title="A band of light, and the rainbow" about="A gradient clipped to the letters, moving behind them. The rainbow is the one on the home page: the theme's status colors, so it changes with the theme." css={ SHINE_CSS }>
+      <h2 className="gd-h2">3. Shine and Rainbow</h2>
+      <Demo id="shine" title="A Band of Light, and the Rainbow" about="A gradient clipped to the letters, moving behind them. The rainbow is the one on the home page: the theme's status colors, so it changes with the theme." css={ SHINE_CSS }>
         <p className="at-big at-shine">The Highway of the Electronic Butterfly</p>
         <p className="at-big at-rainbow">NURVUS UI</p>
       </Demo>
 
       <h2 className="gd-h2">4. Neon</h2>
-      <Demo id="neon" title="A glow that breathes" about="Layered text shadows in the accent, breathing slowly. Keep glows slow: flashing more than three times a second can trigger seizures (WCAG 2.3.1)." css={ NEON_CSS }>
+      <Demo id="neon" title="A Glow That Breathes" about="Layered text shadows in the accent, breathing slowly. Keep glows slow: flashing more than three times a second can trigger seizures (WCAG 2.3.1)." css={ NEON_CSS }>
         <p className="at-big at-neon">Every pixel has a pulse.</p>
       </Demo>
 
-      <h2 className="gd-h2">5. Spacing, size and opacity</h2>
-      <Demo id="spacing" title="Tracking and fade" about="Hover the first line: its letters spread apart. The second fades in and out. Both work in any font, variable or not." css={ SPACING_CSS }>
+      <h2 className="gd-h2">5. Spacing, Size and Opacity</h2>
+      <Demo id="spacing" title="Tracking and Fade" about="Hover the first line: its letters spread apart. The second fades in and out. Both work in any font, variable or not." css={ SPACING_CSS }>
         <p className="at-big at-track">Hover to spread the letters</p>
         <p className="at-big at-fade">A quiet fade</p>
       </Demo>
 
-      <h2 className="gd-h2">Less motion</h2>
+      <h2 className="gd-h2">Less Motion</h2>
       <p className="gd-p">
         Every animation on this page stops when the reader's system asks for less motion (WCAG 2.3.3), and the Pause
         motion button stops them all for everyone else. Add the same rule to your own:

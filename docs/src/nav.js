@@ -16,13 +16,13 @@ export function navSections(framework = 'react') {
   return [
     {
       id: 'get-started',
-      name: 'Get started',
+      name: 'Get Started',
       href: href(),
       items: [
-        { name: 'Supported libraries', href: href('Guides', 'Supported libraries'), hint: 'React 16.8 to 19, Respawn, plain HTML, any stack' },
+        { name: 'Supported Libraries', href: href('Guides', 'Supported libraries'), hint: 'React 16.8 to 19, Respawn, plain HTML, any stack' },
         { name: 'React', href: href('Guides', 'React'), hint: 'Install, render, state, themes, TypeScript' },
         { name: 'Respawn', href: href('Respawn'), hint: 'Every component as plain DOM, no React' },
-        { name: 'AI agents (MCP)', href: href('Guides', 'AI agents'), hint: 'The design system for Claude Code, Cursor, VS Code: @nurvus/mcp' },
+        { name: 'AI Agents (MCP)', href: href('Guides', 'AI agents'), hint: 'The design system for Claude Code, Cursor, VS Code: @nurvus/mcp' },
       ],
     },
     {
@@ -33,7 +33,7 @@ export function navSections(framework = 'react') {
         { name: 'Spacing', href: href('Foundations', 'Spacing'), hint: '4px base, 8px rhythm' },
         { name: 'Typography', href: href('Foundations', 'Typography'), hint: 'Inter, the type scale, Text and Title' },
         { name: 'Icons', href: href('Foundations', 'Icons'), hint: 'The NURVUS icon set, sized in em' },
-        { name: 'Animated type', href: href('Foundations', 'Animated type'), hint: 'Variable weight, letter by letter, shine, neon' },
+        { name: 'Animated Type', href: href('Foundations', 'Animated type'), hint: 'Variable weight, letter by letter, shine, neon' },
         // Local dev server only (demo.js): never on the live site.
         ...(DEMO ? [{ name: 'Review', href: href('Review'), hint: 'Choices waiting for a decision: the front page, the menu button, the logo at small sizes' }] : []),
       ],
@@ -43,9 +43,9 @@ export function navSections(framework = 'react') {
       name: 'Themes',
       href: href('Themes'),
       items: [
-        { name: 'Applying a theme', href: href('Themes', 'Applying a theme'), hint: 'Default, switching, loading, nesting' },
+        { name: 'Applying a Theme', href: href('Themes', 'Applying a theme'), hint: 'Default, switching, loading, nesting' },
         { name: 'Theme Studio', href: href('Themes', 'Theme Studio'), hint: 'Make a theme from your brand colors' },
-        { name: 'Accessibility report', href: href('Themes', 'Accessibility report'), hint: 'Every contrast pair, every theme' },
+        { name: 'Accessibility Report', href: href('Themes', 'Accessibility report'), hint: 'Every contrast pair, every theme' },
         ...themes.map((t, i) => ({ name: t.name, href: href('Themes', t.name), hint: t.keywords, divider: i === 0 })),
       ],
     },
@@ -66,7 +66,7 @@ export function navSections(framework = 'react') {
     {
       id: 'contributing',
       name: 'Contributing',
-      items: [{ name: 'Add a component', href: href('Contributing', 'Add a component'), hint: 'For people building the library' }],
+      items: [{ name: 'Add a Component', href: href('Contributing', 'Add a component'), hint: 'For people building the library' }],
     },
   ];
 }

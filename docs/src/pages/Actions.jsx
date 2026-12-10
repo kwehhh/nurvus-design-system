@@ -38,14 +38,14 @@ export default function Actions() {
         the words on them are on <a href={ href('Patterns', 'Writing') }>Writing</a>.
       </p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span>One primary per view or section</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span>One Primary per View or Section</h2>
       <p className="gd-p">
         The filled <code>primary</code> button is the one thing to do next. Everything beside it is <code>secondary</code>,
         or <code>ghost</code> among words, but a remove, which is red (rule 3). Two blue buttons side by side ask the
         reader to choose between them.
       </p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>The action first</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>The Action First</h2>
       <p className="gd-p">
         In a row, the button the person came for comes first: Save Changes, then Cancel, then Remove Template. On a
         phone the row stacks, and it is on top. In a confirm, the go-ahead comes first, then the way out. John, 8 Dec
@@ -69,7 +69,7 @@ export default function Actions() {
         order from the eye (WCAG 1.3.2 and 2.4.3). Write them in the order they are seen.
       </p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>A remove is red, and asks first</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>A Remove Is Red, and Asks First</h2>
       <p className="gd-p">
         A button that removes or deletes is <code>danger</code> wherever it stands, and asks first
         (<a href={ href('Components', 'Button') }>Button</a>). Alone: Delete My Account on a settings page. Beside the thing
@@ -90,7 +90,7 @@ export default function Actions() {
         </Demo>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>A confirm: the red go-ahead, then Keep It, the same size</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>A Confirm: The Red Go-Ahead, Then Keep It, the Same Size</h2>
       <p className="gd-p">
         The confirm says what goes (&ldquo;Remove your photo?&rdquo;). The go-ahead is the same <code>danger</code> button
         that names the action; the way out is a <code>secondary</code> at the same size that says what stays. In a short
@@ -109,7 +109,7 @@ export default function Actions() {
         </Demo>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>A sheet or a form: its action, then a secondary Cancel</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>A Sheet or a Form: Its Action, Then a Secondary Cancel</h2>
       <p className="gd-p">
         A sheet or a form that does a task (request changes, give a run back, edit company details) ends with its
         action, then Cancel as <code>secondary</code>: a box of its own at the action&apos;s size, as Keep It is in a
@@ -123,7 +123,7 @@ export default function Actions() {
         </Demo>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">6</span>A small action for one field sits at the end of its label</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">6</span>A Small Action for One Field Sits at the End of Its Label</h2>
       <p className="gd-p">
         An action that belongs to one field (+ New Template beside a template picker, Use My Location beside an address)
         is a <a href={ href('Components', 'LinkButton') }>LinkButton</a> at the end of that field&apos;s label: no box,
@@ -131,14 +131,14 @@ export default function Actions() {
         buttons, use a ghost Button instead, so the row shares a height.
       </p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">7</span>One size per row</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">7</span>One Size per Row</h2>
       <p className="gd-p">
         Buttons side by side share a size, and a field beside a button matches its height
         (<a href={ href('Components', 'Button') }>Button</a>). A row of options a person picks from is
         a <a href={ href('Components', 'ButtonGroup') }>ButtonGroup</a>.
       </p>
 
-      <h2 className="gd-h2">What the rules turned up</h2>
+      <h2 className="gd-h2">What the Rules Turned Up</h2>
       <div className="dx-table-scroll">
         <table className="gd-tiers">
           <thead><tr><th>Where</th><th>Was</th><th>Now</th></tr></thead>

@@ -14,7 +14,7 @@ export default function ThemesOverview() {
         <ThemePicker />
       </div>
       <ThemeCollection />
-      <h2 className="dx-section-title">All themes</h2>
+      <h2 className="dx-section-title">All Themes</h2>
       <p className="dx-lede">
         Each theme is a complete palette of its own: the same 29 role tokens, every one with a value.
         Pick a card to see the theme in use, or switch the whole site with <strong>Theme for this site</strong> above (the switch at the top right goes between Apollo White and Tokyo Neon).

@@ -98,7 +98,7 @@ function FileTree() {
 export default function AddComponent() {
   return (
     <div className="dx-page ac">
-      <h1 className="dx-page-title">Add a component</h1>
+      <h1 className="dx-page-title">Add a Component</h1>
       <p className="dx-lede">
         A component is one folder with three files, plus a few lines elsewhere. This site finds the folder on its own: the
         API table comes from the code, and the examples come from a Markdown file. <a href={ href('Components', 'Tag') }>Tag</a> was added exactly this way,
@@ -133,7 +133,7 @@ export default function AddComponent() {
         )) }
       </ol>
 
-      <h2 className="ac-h2">The real files: Tag</h2>
+      <h2 className="ac-h2">The Real Files: Tag</h2>
       <p className="dx-lede">Read straight from the repository when this site is built.</p>
       <h3 className="ac-file"><code>src/components/Tag/Tag.tsx</code></h3>
       <div className="dx-example"><CodeEditor value={ tagTsx } readOnly label="Tag.tsx" /></div>
@@ -146,7 +146,7 @@ export default function AddComponent() {
       <h3 className="ac-file"><code>src/respawn/Tag.ts</code></h3>
       <div className="dx-example"><CodeEditor value={ tagRespawn } readOnly label="respawn/Tag.ts" /></div>
 
-      <h2 className="ac-h2">Before you push</h2>
+      <h2 className="ac-h2">Before You Push</h2>
       <ul className="ac-checklist">
         <li>Every prop has a type in its props interface and a one-line comment, and <code>npm run typecheck</code> passes.</li>
         <li>The React and Respawn versions draw the same markup, and both are exported.</li>

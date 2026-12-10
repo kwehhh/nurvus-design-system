@@ -63,7 +63,7 @@ export default function Typography() {
         uses them matches.
       </p>
 
-      <h2 className="gd-h2">The typefaces</h2>
+      <h2 className="gd-h2">The Typefaces</h2>
       <div className="ty-faces">
         <div className="ty-face">
           <span className="ty-face-sample">Aa</span>
@@ -91,7 +91,7 @@ export default function Typography() {
         (e.g. <code>@fontsource/inter</code>), or the system UI font is used instead.
       </p>
 
-      <h2 className="gd-h2">The five type roles</h2>
+      <h2 className="gd-h2">The Five Type Roles</h2>
       <p className="gd-p">Use them with <code>Text</code>: <code>{ '<Text variant="caption">' }</code>.</p>
       <div className="ty-roles">
         { roles.map((r) => (
@@ -120,7 +120,7 @@ export default function Typography() {
         <div><span className="ty-compare-label">JetBrains Mono 14px, for comparison</span><span className="ty-13 ty-13-as-14">rows_per_page</span></div>
       </div>
 
-      <h2 className="gd-h2">Lines on the grid</h2>
+      <h2 className="gd-h2">Lines on the Grid</h2>
       <p className="gd-p">
         Every line height is a multiple of 4: title 28, body 24, caption and mono 20. So a block of text is always a
         whole number of grid steps tall, and spacing below it stays on the grid. The faint lines are every 4px.
@@ -150,7 +150,7 @@ export default function Typography() {
       />
       <Example owner="Guide" code={ WHICH } />
 
-      <h2 className="gd-h2">Bold, italic, underline</h2>
+      <h2 className="gd-h2">Bold, Italic, Underline</h2>
       <ul className="gd-list">
         <li><strong>Bold:</strong> <code>{ '<strong>' }</code> for words that matter (screen readers know). For a label's look, <code>weight="semibold"</code>.</li>
         <li><em>Italic:</em> <code>{ '<em>' }</code> for stress, sparingly. Not for whole paragraphs: long italic is hard to read.</li>

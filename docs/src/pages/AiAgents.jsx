@@ -61,7 +61,7 @@ const FLOW = [
 export default function AiAgents() {
   return (
     <div className="dx-page gd ai">
-      <h1 className="dx-page-title">AI agents (MCP)</h1>
+      <h1 className="dx-page-title">AI Agents (MCP)</h1>
       <p className="dx-lede">
         <code>@nurvus/mcp</code> gives a coding agent the design system: every component with its props, rules and
         examples, the themes and their tokens, the icons and these guides, in this site&apos;s own words. It is an
@@ -69,7 +69,7 @@ export default function AiAgents() {
         and any other MCP client can use it.
       </p>
 
-      <h2 className="gd-h2">Add it</h2>
+      <h2 className="gd-h2">Add It</h2>
       <p className="gd-p"><strong>Claude Code</strong>, in a terminal:</p>
       <Example owner="Guide" code={ CLAUDE_CODE } mode="static" lang="text" />
       <p className="gd-p">
@@ -84,7 +84,7 @@ export default function AiAgents() {
         reads only the file it ships with, and sends nothing anywhere.
       </p>
 
-      <h2 className="gd-h2">What the agent can ask</h2>
+      <h2 className="gd-h2">What the Agent Can Ask</h2>
       <div className="dx-table-scroll" data-label="Tools">
         <Table
           className="gd-api"
@@ -102,14 +102,14 @@ export default function AiAgents() {
         tokens</a> and the <a href={ href('Foundations', 'Spacing') }>spacing scale</a>, never raw colors.
       </p>
 
-      <h2 className="gd-h2">Where it lives</h2>
+      <h2 className="gd-h2">Where It Lives</h2>
       <p className="gd-p">
         In this repo, beside the components and this site, so it is built from the same files they are. Its own
         folder, <code>mcp/</code>, is its own npm package: <code>@nurvus/ui</code> carries no MCP code.
       </p>
       { /* A diagram, not code: no line numbers, no wrapping (it scrolls sideways on a phone). */ }
       <pre className="ai-tree" tabIndex={ 0 } role="region" aria-label="The repo's folders"><code>{ TREE }</code></pre>
-      <h3 className="gd-h3">From this repo to your agent</h3>
+      <h3 className="gd-h3">From This Repo to Your Agent</h3>
       <ol className="ai-flow" role="list">
         { FLOW.map(([title, text]) => (
           <li key={ title }>
@@ -119,14 +119,14 @@ export default function AiAgents() {
         )) }
       </ol>
 
-      <h2 className="gd-h2">How it stays current</h2>
+      <h2 className="gd-h2">How It Stays Current</h2>
       <ul className="gd-list">
         <li><strong>Built from the source:</strong> the props come from the components themselves and the rules from their <code>.md</code> files, read the way this site reads them; the guides are this site&apos;s pages rendered to text. Nothing is written twice.</li>
         <li><strong>One release, one moment:</strong> a release carries the docs as they were when it was built. <code>npx -y @nurvus/mcp</code> fetches the newest.</li>
         <li><strong>Tested before it ships:</strong> with the site's own checks, a test client connects to it: the handshake, every tool, and its answers against the files they came from.</li>
       </ul>
 
-      <h2 className="gd-h2">Run it from a checkout</h2>
+      <h2 className="gd-h2">Run It from a Checkout</h2>
       <p className="gd-p">To try a change before it is released:</p>
       <Example owner="Guide" code={ LOCAL } mode="static" lang="text" />
     </div>

@@ -120,7 +120,7 @@ export default function Spacing() {
         the reader's text size: at the browser's default (1rem = 16px) the steps are the pixels below, 0.25rem apart.
       </p>
 
-      <h2 className="gd-h2">The scale</h2>
+      <h2 className="gd-h2">The Scale</h2>
       <table className="gd-scale">
         <thead>
           <tr><th>Token</th><th>Value</th><th>At 16px</th><th aria-label="Size" /><th>Use it for</th></tr>
@@ -141,7 +141,7 @@ export default function Spacing() {
         </tbody>
       </table>
 
-      <h2 className="gd-h2">Spacing by relationship</h2>
+      <h2 className="gd-h2">Spacing by Relationship</h2>
       <p className="gd-p">
         Space says how related things are: things close together read as one group, things further apart as separate
         (the Gestalt law of proximity). So the space between two things is not picked by eye. Ask how related they are,
@@ -162,7 +162,7 @@ export default function Spacing() {
           </tbody>
         </table>
       </div>
-      <h3 className="gd-h3">Three rules</h3>
+      <h3 className="gd-h3">Three Rules</h3>
       <ul className="gd-list">
         <li><strong>Each step out doubles.</strong> 4, 8, 16, 32: the space inside a group is always smaller than the space around it, by enough to see. Less than double, and two groups read as one.</li>
         <li><strong>A frame is the same on all four sides.</strong> A container&apos;s padding is the step of what it holds: a card holding groups pads 16; a page holding sections has a 32 frame on a desk, as far from the header as from the side. On a phone the frame is 16 all round, and sections are 24 apart.</li>
@@ -174,7 +174,7 @@ export default function Spacing() {
         sets its own spacing (a Button puts its icon 8 from its label): the tiers are for what you put on a page.
       </p>
 
-      <h3 className="gd-h3">Big type</h3>
+      <h3 className="gd-h3">Big Type</h3>
       <p className="gd-p">
         The tiers are sized for reading text. Next to a display headline (28px and up) a 4 reads as touching, so a
         headline and the line under it, still one item, are <strong>12</strong> apart. That is the only change: every
@@ -191,10 +191,10 @@ export default function Spacing() {
         </table>
       </div>
 
-      <h3 className="gd-h3">Worked example</h3>
+      <h3 className="gd-h3">Worked Example</h3>
       <TierDemo />
 
-      <h3 className="gd-h3">What the rules turned up</h3>
+      <h3 className="gd-h3">What the Rules Turned Up</h3>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers gd-findings">
           <thead><tr><th>Where</th><th>Found</th><th>Now</th></tr></thead>
@@ -224,13 +224,13 @@ export default function Spacing() {
         )) }
       </div>
 
-      <h2 className="gd-h2">Type is the exception</h2>
+      <h2 className="gd-h2">Type Is the Exception</h2>
       <p className="gd-p">
         Font sizes follow a type scale, so some are off the grid (13px, for one), and that is right. Line heights are
         what land on the grid, so blocks of text still stack on it.
       </p>
 
-      <h2 className="gd-h2">Using it</h2>
+      <h2 className="gd-h2">Using It</h2>
       <Example owner="Guide" code={ CODE } mode="static" lang="text" />
       <p className="gd-note">
         <code>Layout</code>'s <code>itemSpacing</code> takes these steps too. Its old values (10, 13, 20, 30, 40) still work:

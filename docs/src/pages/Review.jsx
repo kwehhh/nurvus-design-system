@@ -50,7 +50,7 @@ export default function Review() {
       <h1 className="dx-page-title">Review</h1>
       <p className="dx-lede">Choices to make, live. This page is only on the local dev server: the live site never shows it, or the choices saved here.</p>
 
-      <h2 className="gd-h2">Parked: the wide heartbeat (8 Dec)</h2>
+      <h2 className="gd-h2">Parked: The Wide Heartbeat (8 Dec)</h2>
       <p className="gd-p">
         Tried between the name and the words on the front page. You: "its really cool but taking away from the main
         logo... or stash it for a future thing to try out". The front page has the small one beside "Every pixel has a
@@ -58,7 +58,7 @@ export default function Review() {
       </p>
       <div className="rv-beat"><Heartbeat /></div>
 
-      <h2 className="gd-h2">The header button (desktop)</h2>
+      <h2 className="gd-h2">The Header Button (Desktop)</h2>
       <p className="gd-p">
         Try both: click each to open and close it, and <strong>Use in the header</strong> to switch the real one (it
         is remembered). Phones always get the hamburger. <Kbd keys={ [modKey(), 'B'] } /> shows and hides the sidebar
@@ -68,7 +68,7 @@ export default function Review() {
         { BUTTONS.map((choice) => <ButtonChoice key={ choice.id } choice={ choice } inUse={ inUse === choice.id } />) }
       </div>
 
-      <h2 className="gd-h2">The logo at small sizes</h2>
+      <h2 className="gd-h2">The Logo at Small Sizes</h2>
       <p className="gd-p">Each row at 16, 28 (the header) and 48 pixels, on white and on the dark navy, then in this site&apos;s header in the current theme.</p>
       <div className="rv-logos" role="table" aria-label="Logo options">
         <div className="rv-row rv-head" role="row">

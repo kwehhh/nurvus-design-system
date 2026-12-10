@@ -96,7 +96,7 @@ export default function AccessibilityReport() {
 
   return (
     <div className="dx-page ar" ref={ root }>
-      <h1 className="dx-page-title">Accessibility report</h1>
+      <h1 className="dx-page-title">Accessibility Report</h1>
       <p className="dx-lede">
         The color contrast of every text and control color pair in every NURVUS theme, measured with the WCAG 2.x
         formula. { REPORT.length } themes, { PAIRS } pairs each, { TOTAL } checks in all.
@@ -159,7 +159,7 @@ export default function AccessibilityReport() {
       )) }
 
       <section className="ar-method">
-        <h2 className="ar-h2">How these numbers are made</h2>
+        <h2 className="ar-h2">How These Numbers Are Made</h2>
         <ul className="ar-list">
           <li>
             The colors come from the theme files the package ships (<code>src/themes/*.json</code>). The ratios come from

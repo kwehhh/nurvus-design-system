@@ -193,15 +193,15 @@ export function ThemePage({ id }) {
       </header>
 
       <section className="tp-section">
-        <h3>The idea</h3>
+        <h3>The Idea</h3>
         <p className="tp-description">{ theme.description }</p>
         <p><strong>Best for:</strong> { theme.bestFor }</p>
       </section>
 
       <section className="tp-section">
-        <h3>In use</h3>
+        <h3>In Use</h3>
         <AppMock theme={ theme } />
-        <h4>How the surfaces stack</h4>
+        <h4>How the Surfaces Stack</h4>
         <SurfaceLegend theme={ theme } />
       </section>
 
@@ -215,7 +215,7 @@ export function ThemePage({ id }) {
       </section>
 
       <section className="tp-section">
-        <h3>Use it</h3>
+        <h3>Use It</h3>
         <CodeBlock>{ theme.id === 'apollo-white'
           ? `// Apollo White is the default: it's in the core CSS, nothing to load.
 import { setTheme } from '@nurvus/ui';

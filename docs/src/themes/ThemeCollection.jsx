@@ -17,7 +17,7 @@ export function ThemeCollection() {
   return (
     <div className="tc-stage">
       <div className="tc-inner">
-        <h3 className="tc-heading">The theme collection</h3>
+        <h3 className="tc-heading">The Theme Collection</h3>
         <div className="tc-card">
           { pair.map((t) => {
             const c = (role) => t.colors[role];
