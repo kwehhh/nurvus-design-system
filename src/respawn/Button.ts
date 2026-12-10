@@ -31,7 +31,7 @@ export interface ButtonProps extends ElementProps {
   tone?: ButtonTone;
   /** `round`: a circle for an icon alone, a pill with words. As the React Button. */
   shape?: ButtonShape;
-  /** An icon alone drawn larger, in px (a header's bell at 28); its line stays 2px, its square its size's. As the React Button. */
+  /** An icon alone drawn larger, in px (a header's bell at 20); its line stays 2px, its square its size's. As the React Button. */
   iconSize?: number;
   /** Working: the button keeps its size, its words fade and a ring turns in their place; clicks are ignored; aria-busy. Not for a link. As the React Button. */
   loading?: boolean;

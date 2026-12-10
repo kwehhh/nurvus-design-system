@@ -33,7 +33,7 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
   shape?: ButtonShape;
   /**
    * An icon alone drawn larger than its size's own (16, or 20 on the two big ones), in px: for an icon that is the
-   * control's whole meaning in a bar, a header's bell at 28. Its line stays 2px and its square stays its size's, so the
+   * control's whole meaning in a bar, a header's bell at 20. Its line stays 2px and its square stays its size's, so the
    * row and the finger keep their measure. Ignored with a label: words set the icon's size.
    */
   iconSize?: number;
