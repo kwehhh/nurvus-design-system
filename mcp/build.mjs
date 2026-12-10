@@ -108,16 +108,16 @@ try {
   const { renderToStaticMarkup } = server.default || server;
   // The guides, as the site's sidebar lists them. id: what get_guide takes.
   const PAGES = [
-    ['supported-libraries', 'Supported libraries', 'SupportedLibraries', ['Guides', 'Supported libraries'], 'React 16.8 to 19, Respawn, plain HTML, any stack'],
+    ['supported-libraries', 'Supported Libraries', 'SupportedLibraries', ['Guides', 'Supported libraries'], 'React 16.8 to 19, Respawn, plain HTML, any stack'],
     ['react', 'React', 'ReactGuide', ['Guides', 'React'], 'Install, render, state, themes, TypeScript'],
     ['respawn', 'Respawn', 'RespawnGuide', ['Respawn'], 'Every component as plain DOM, no React'],
-    ['applying-a-theme', 'Applying a theme', 'ApplyingTheme', ['Themes', 'Applying a theme'], 'Default, switching, loading, nesting'],
+    ['applying-a-theme', 'Applying a Theme', 'ApplyingTheme', ['Themes', 'Applying a theme'], 'Default, switching, loading, nesting'],
     ['spacing', 'Spacing', 'Spacing', ['Foundations', 'Spacing'], '4px base, 8px rhythm'],
     ['typography', 'Typography', 'Typography', ['Foundations', 'Typography'], 'Inter, the type scale, Text and Title'],
     ['brand', 'Brand', 'Brand', ['Foundations', 'Brand'], 'The logo, its colors and letters, how it moves, the backgrounds'],
     ['writing', 'Writing', 'Writing', ['Patterns', 'Writing'], 'Word choices: Title Case, Remove not Delete, confirms, messages'],
     ['actions', 'Actions', 'Actions', ['Patterns', 'Actions'], 'Where buttons go: the action first, removes, confirms, sheets'],
-    ['add-a-component', 'Add a component', 'AddComponent', ['Contributing', 'Add a component'], 'For people building the library'],
+    ['add-a-component', 'Add a Component', 'AddComponent', ['Contributing', 'Add a component'], 'For people building the library'],
   ];
   // Spacing and Typography print the CSS variables' values (--space--8, --nv-type-body-size…) as the browser
   // computes them: here they come from the stylesheet that sets them, src/styles/theme.scss.
@@ -150,7 +150,7 @@ try {
 // The README's install and usage, for get_guide("getting-started").
 const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
 const start = readme.indexOf('### Installation'); const end = readme.indexOf('### Renamed in');
-guides.unshift({ id: 'getting-started', title: 'Getting started', summary: 'Install, render a first component, load a theme', url: SITE, text: readme.slice(start, end > start ? end : undefined).replace(/```(\w+) static/g, '```$1').trim() });
+guides.unshift({ id: 'getting-started', title: 'Getting Started', summary: 'Install, render a first component, load a theme', url: SITE, text: readme.slice(start, end > start ? end : undefined).replace(/```(\w+) static/g, '```$1').trim() });
 
 let commit = '';
 try { commit = execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim(); } catch (e) { /* not a checkout */ }
