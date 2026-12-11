@@ -34,6 +34,8 @@ export interface TextFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
   multiline?: boolean;
   /** A button inside the end of the field that acts on it: clear it, look up an address. A password field gets Show and Hide on its own. */
   action?: TextFieldAction;
+  /** A value to read and copy, not to change: a link to send, an id. The box takes the surface fill; the text keeps its full color and can be selected (a disabled field's is dimmed and can't). */
+  readOnly?: boolean;
   /** Custom class name, on the wrapper. */
   className?: string;
   /** Inline styles, on the wrapper (to size the field in a row: `{ flex: 1 }`). */
@@ -61,6 +63,7 @@ export default function TextField({
   id,
   type = 'text',
   disabled,
+  readOnly,
   ...restProps
 }: TextFieldProps) {
   const fieldId = useFieldId(id, 'field');
@@ -73,6 +76,7 @@ export default function TextField({
     'aria-invalid': error ? true : undefined,
     'aria-describedby': described,
     disabled,
+    readOnly,
   };
   const end = action ?? (password ? {
     icon: (revealed ? 'eye-off' : 'eye') as IconName,
@@ -88,6 +92,7 @@ export default function TextField({
       data-multiline={ multiline || undefined }
       data-invalid={ error ? true : undefined }
       data-disabled={ disabled || undefined }
+      data-readonly={ readOnly || undefined }
     >
       <label className={ classNames('text-field-label', CONSTANT.CLASS_PREFIX) } htmlFor={ fieldId } data-hidden={ hideLabel || undefined }>{ label }</label>
       <div className={ classNames('text-field-box', CONSTANT.CLASS_PREFIX) }>

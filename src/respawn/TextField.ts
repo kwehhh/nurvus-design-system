@@ -44,7 +44,7 @@ export interface TextFieldProps extends ElementProps {
  */
 export default function TextField(props: TextFieldProps): NurvusElement<HTMLDivElement, TextFieldProps> {
   let revealed = false;
-  return updatable(({ label, hideLabel = false, hint, error, icon, size = 'medium', multiline = false, action, className, style, id, type = 'text', disabled, ...rest }: TextFieldProps) => {
+  return updatable(({ label, hideLabel = false, hint, error, icon, size = 'medium', multiline = false, action, className, style, id, type = 'text', disabled, readOnly, ...rest }: TextFieldProps) => {
     const fid = fieldId(id as string | undefined, 'field');
     const password = type === 'password';
     const input = spawn<HTMLInputElement>({
@@ -56,6 +56,7 @@ export default function TextField(props: TextFieldProps): NurvusElement<HTMLDivE
       'aria-invalid': error ? 'true' : undefined,
       'aria-describedby': error ? `${fid}-error` : hint ? `${fid}-hint` : undefined,
       disabled,
+      readOnly,
     });
     const actionButton = (a: TextFieldAction) => spawn({
       tag: 'button',
@@ -88,6 +89,7 @@ export default function TextField(props: TextFieldProps): NurvusElement<HTMLDivE
       'data-multiline': multiline || undefined,
       'data-invalid': error ? true : undefined,
       'data-disabled': disabled || undefined,
+      'data-readonly': readOnly || undefined,
       children: [
         { tag: 'label', className: classNames('text-field-label', CONSTANT.CLASS_PREFIX), htmlFor: fid, 'data-hidden': hideLabel || undefined, children: label },
         {

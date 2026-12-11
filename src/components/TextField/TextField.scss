@@ -118,6 +118,11 @@
 
   &[data-disabled] .text-field-box { opacity: $disabled-opacity; cursor: not-allowed; }
 
+  // Read-only: a value to read and copy, not to type. The surface fill says
+  // so; the text keeps its full color and can be selected (disabled dims it),
+  // and focus still shows, for the keyboard.
+  &[data-readonly] .text-field-box { background: var(--nv-surface); }
+
   // Sizes: the heights a Button has, so a field and its button line up.
   &[data-size="small"] .text-field-box { height: 2rem; padding: 0 $--space--8; }
   &[data-size="small"] .text-field-action { width: 1.5rem; height: 1.5rem; margin-right: calc(-1 * #{$--space--4}); }

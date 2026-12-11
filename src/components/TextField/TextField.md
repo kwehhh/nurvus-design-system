@@ -2,6 +2,8 @@
 
 On a phone the text is 16px whatever the size, or iOS zooms the page in when the field takes focus.
 
+A read-only field (`readOnly`) holds a value to read or copy, not to change: a link to send, an id. It takes the surface fill; its text keeps its full color and can be selected, which a disabled field's can't. To copy it, put the copy button inside it (`action`, the `copy` icon) rather than a Copy button beside it, and say it worked: the icon turns to a check and its name to Copied, for two seconds.
+
 ### Sizes, and a Hint
 ```jsx
 import { Layout, TextField } from '@nurvus/ui';
@@ -50,4 +52,33 @@ import { Layout, TextField } from '@nurvus/ui';
   <TextField label="Notes for the installer" multiline placeholder="Gate code, where to park, who to ask for" />
   <TextField label="Work order" defaultValue="WO-2291" disabled />
 </Layout>
+```
+
+### A Link to Copy
+Read-only, with the copy button inside it
+```jsx
+import React from 'react';
+import { Layout, TextField } from '@nurvus/ui';
+
+const LinkToCopy = () => {
+  const url = 'https://fieldrun.app/r/7Kq2xW9mPd';
+  const [copied, setCopied] = React.useState(false);
+  const copy = () => {
+    navigator.clipboard?.writeText(url);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <Layout display="flex" flexDirection="column" itemSpacing={ 16 } style={ { maxWidth: 520 } }>
+      <TextField
+        label="Client photo page"
+        hint="Expires January 7, 2027"
+        readOnly
+        value={ url }
+        action={ copied ? { icon: 'check', label: 'Copied', onClick: copy } : { icon: 'copy', label: 'Copy the link', onClick: copy } }
+      />
+    </Layout>
+  );
+};
+<LinkToCopy />
 ```
