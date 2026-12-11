@@ -108,6 +108,8 @@ export { default as SummaryRow } from './SummaryRow';
 export type { SummaryRowProps } from './SummaryRow';
 export { default as UploadCard } from './UploadCard';
 export type { UploadCardProps } from './UploadCard';
+export { default as DropZone } from './DropZone';
+export type { DropZoneProps } from './DropZone';
 export { default as OptionCard } from './OptionCard';
 export type { OptionCardProps } from './OptionCard';
 export { default as DateField } from './DateField';

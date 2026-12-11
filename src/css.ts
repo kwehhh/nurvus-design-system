@@ -39,6 +39,7 @@ import './components/Divider/Divider.scss';
 import './components/SkeletonRow/SkeletonRow.scss';
 import './components/SummaryRow/SummaryRow.scss';
 import './components/UploadCard/UploadCard.scss';
+import './components/DropZone/DropZone.scss';
 import './components/OptionCard/OptionCard.scss';
 import './components/DateField/DateField.scss';
 import './components/ToastHost/ToastHost.scss';

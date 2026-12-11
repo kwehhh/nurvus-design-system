@@ -91,6 +91,8 @@ export { default as SummaryRow } from './components/SummaryRow/SummaryRow';
 export type { SummaryRowProps } from './components/SummaryRow/SummaryRow';
 export { default as UploadCard } from './components/UploadCard/UploadCard';
 export type { UploadCardProps } from './components/UploadCard/UploadCard';
+export { default as DropZone } from './components/DropZone/DropZone';
+export type { DropZoneProps } from './components/DropZone/DropZone';
 export { default as OptionCard } from './components/OptionCard/OptionCard';
 export type { OptionCardProps, OptionCardEmphasis } from './components/OptionCard/OptionCard';
 export { default as DateField } from './components/DateField/DateField';

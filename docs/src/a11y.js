@@ -151,6 +151,14 @@ export const COMPONENT_A11Y = {
       '2.4.7': 'A 2px accent ring on keyboard focus, on every link.',
     },
   },
+  DropZone: {
+    meets: {
+      '1.3.1': 'It adds no element a screen reader meets: what it wraps keeps its own names and roles. The outline is drawn for the eye and hidden (aria-hidden), because it exists only while a mouse drags.',
+      '1.4.3': TEXT_CONTRAST,
+      '1.4.11': 'The dashed outline is the accent on its own wash, 3:1 or more.',
+    },
+    note: 'Dragging needs a mouse, so it is never the only way: put a button that opens the file picker beside it, which a keyboard and a phone can use (2.1.1 is that button\'s). It takes no focus and has nothing to press. What it turns away goes to onRefuse, to be said in words where the page says things.',
+  },
   UploadCard: {
     meets: {
       '1.1.1': 'Its picture is decoration (alt="", in a box hidden from screen readers): the name beside it says what it is.',
@@ -188,7 +196,7 @@ export const COMPONENT_A11Y = {
   Calendar: {
     meets: {
       '1.3.1': 'A table with role="grid", named by its month\'s heading; the days of the week are column headers with their full names.',
-      '1.4.1': 'Colour never says it alone: today is ringed as well as in the accent, the chosen day is selected, and a late day\'s red count is read with its words ("2 runs due").',
+      '1.4.1': 'Colour never says it alone: today is a filled disc, a shape no other day has, with its number on it, the chosen day is selected, and a late day\'s red count is read with its words ("2 runs due").',
       '1.4.3': 'A count is a Badge: a neutral one is the text on its tint, a late one the page\'s colour on danger, a pair every theme checks at 4.5:1.',
       '2.1.1': 'Every day is reached and chosen by the keys alone: the arrows by a day or a week, Home and End, Page Up and Down (Shift for a year), Enter or Space.',
       '2.4.3': 'One tab stop in the grid, the focused day; turning the month keeps the focus on it.',

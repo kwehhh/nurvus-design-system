@@ -206,6 +206,22 @@ app.append(Timeline({
 }));`,
   },
   {
+    name: 'DropZone',
+    about: 'Drag a file from your computer onto the row: the outline says what a drop does, and the row says what came.',
+    code: `import { DropZone, SummaryRow, spawn } from '@nurvus/ui/respawn';
+
+let row = SummaryRow({ label: 'Front door', value: 'Nothing dropped yet' });
+const zone = DropZone({
+  label: 'Drop to add to Front door',
+  accept: 'image/*,video/*,.heic',
+  children: [row],
+  onDrop: (files) => { row = row.update({ value: \`\${files.length} added\` }); },
+  onRefuse: (files) => { row = row.update({ value: \`\${files.length} turned away: photos and videos only\` }); },
+});
+
+app.append(spawn({ style: { maxWidth: '480px' }, children: [zone] }));`,
+  },
+  {
     name: 'UploadCard',
     about: 'What is uploading, floating over the page. Each click moves it on with update().',
     code: `import { Button, UploadCard, spawn } from '@nurvus/ui/respawn';
@@ -723,7 +739,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
+  Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
@@ -732,6 +748,7 @@ export const NOTES = {
   Tooltip: 'Opens and closes in place on hover, focus and Esc; the element you pass in gets aria-describedby.',
   Anchor: 'Follows the scrolling in place (the element stays the same); update({ current }) sets the section from code.',
   Dropdown: 'Opening, closing and choosing change it in place; choosing calls the action\'s onSelect.',
+  DropZone: 'Watches the element it returns for dragged files; update({ disabled, label… }) rebuilds it.',
   UploadCard: 'update({ percent, name, more… }) changes it in place, so its status stays the same node: the percent alone says nothing new; the next name or count is said once.',
   FullPageModal: 'Mount it on document.body. update({ visible }) animates it in or out and keeps the same element.',
   HistoryList: 'A click calls onJump(step). Move the current step with update({ index }).',
