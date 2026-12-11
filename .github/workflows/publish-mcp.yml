@@ -1,0 +1,83 @@
+#
+# Publish @nurvus/mcp (the coding-agent server in mcp/) to npm whenever its
+# version in mcp/package.json changes on main. No release step, no login.
+#
+# VERSION: exactly what mcp/package.json says; bump it there to release.
+#   A version npm already has is skipped, so a re-run is harmless. (Unlike
+#   @nurvus/ui, no run-number versions: the server's version is written by
+#   hand, as it changes rarely.)
+#
+# AUTH: npm Trusted Publishing (OIDC). No stored token, no one-time code.
+#   npmjs.com → @nurvus/mcp → Settings → Trusted Publisher → GitHub Actions:
+#   kwehhh / nurvus-design-system / publish-mcp.yml (John, 10 Dec 2026),
+#   with "Allow npm publish" and dist-tag management ticked. Needs
+#   `id-token: write` and npm >= 11.5.1; mcp/package.json `repository.url`
+#   must name this repo, or npm rejects the provenance.
+#
+# DIST-TAGS: published under `alpha`, then `latest` is moved to it too, as
+#   @nurvus/ui does: until a stable 1.0 the newest alpha IS what
+#   `npx -y @nurvus/mcp` should start.
+#
+# Not triggered by changes to this file: a workflow edit must not publish
+#   by itself. Run it by hand from the Actions tab when needed.
+#
+name: Publish @nurvus/mcp to npm
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'mcp/package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # required for npm OIDC trusted publishing + provenance
+
+# One publish at a time; queue them in push order.
+concurrency:
+  group: npm-publish-mcp
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Use latest npm (trusted publishing needs >= 11.5.1)
+        run: npm install -g npm@latest
+
+      # mcp's prepack (build.mjs) reads the design system's sources.
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Skip a version npm already has
+        id: check
+        working-directory: mcp
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if npm view "@nurvus/mcp@$VERSION" version > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "@nurvus/mcp@$VERSION is already on npm: nothing to publish."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "Publishing @nurvus/mcp@$VERSION"
+          fi
+
+      - name: Publish under the alpha tag (with provenance)
+        if: steps.check.outputs.exists == 'false'
+        working-directory: mcp
+        run: npm publish --tag alpha --provenance
+
+      - name: Point the latest tag at it too (until a stable 1.0)
+        if: steps.check.outputs.exists == 'false'
+        run: npm dist-tag add "@nurvus/mcp@${{ steps.check.outputs.version }}" latest
