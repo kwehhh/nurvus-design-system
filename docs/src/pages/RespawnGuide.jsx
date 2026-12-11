@@ -535,6 +535,18 @@ app.append(Dropdown({
 }), note);`,
   },
   {
+    name: 'ImageViewer',
+    about: 'Photos, full screen: click or Z to zoom, drag to move, ← → for the next one, Esc to close, ? for the keys. update({ index }) shows another photo, at Fit.',
+    code: `import { Button, ImageViewer } from '@nurvus/ui/respawn';
+
+const photo = (label) => \`data:image/svg+xml,\${encodeURIComponent(\`<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200"><rect width="1600" height="1200" fill="#3E5A80"/><text x="800" y="620" font-size="96" text-anchor="middle" fill="white">\${label}</text></svg>\`)}\`;
+const images = [{ src: photo('Front'), alt: 'The building front' }, { src: photo('Side'), alt: 'The side wall' }];
+let viewer = ImageViewer({ images, index: null, mountEl: document.body });
+const show = (index) => { viewer = viewer.update({ index }); };
+viewer = viewer.update({ onIndexChange: show, onClose: () => show(null) });
+app.append(Button({ type: 'secondary', onClick: () => show(0), children: 'Open the Photos' }));`,
+  },
+  {
     name: 'Kbd',
     about: 'Key caps for a shortcut: a <kbd> holding a <kbd> per key.',
     code: `import { Kbd, Text } from '@nurvus/ui/respawn';
@@ -712,7 +724,7 @@ app.append(Layout({
 
 export const RETURNS = {
   Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
-  Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
+  Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
   Calendar: 'It keeps the focused day in month and the chosen one in value: a move or a choice rebuilds it in place, and the focus follows onto the day (or back to the month button). Choosing calls onChange(day); turning the month calls onMonthChange(YYYY-MM).',

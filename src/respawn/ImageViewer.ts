@@ -1,0 +1,212 @@
+import classNames from 'classnames';
+import CONSTANT from '../constants';
+import type { IconName } from '../icons';
+import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
+import {
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, zoomAt,
+} from '../imageViewer';
+import Button from './Button';
+import Kbd from './Kbd';
+import Title from './Title';
+import { spawn, Child, ElementProps } from './spawn';
+import { updatable, NurvusElement } from './update';
+import '../components/ImageViewer/ImageViewer.scss';
+
+export interface ImageViewerImage {
+  /** What to draw. */
+  src: string;
+  /** What the photo shows, for screen readers. */
+  alt: string;
+  /** A line in the bar while it is shown. */
+  caption?: Child;
+}
+
+export interface ImageViewerAction {
+  /** The key that does it (one character, e.g. "D"). */
+  key: string;
+  /** Its words on the button and in the Keys panel. */
+  label: string;
+  /** An icon before the words. */
+  icon?: IconName;
+  /** Called with the photo shown. */
+  onAction: (index: number) => void;
+}
+
+export interface ImageViewerProps extends ElementProps {
+  /** The photos, in order. */
+  images?: ImageViewerImage[];
+  /** Which photo is shown; null (or out of range) and the viewer is closed (an empty hidden element). */
+  index?: number | null;
+  /** Called with the photo to show, from ← → and the arrows. Show it with viewer.update({ index }). */
+  onIndexChange?: (index: number) => void;
+  /** Called on Esc and on Close. */
+  onClose?: () => void;
+  /** Its name for screen readers. */
+  label?: string;
+  /** Commands of your own, each with a key. */
+  actions?: ImageViewerAction[];
+  /** Appends it to this element when it is made, e.g. document.body. */
+  mountEl?: Element;
+}
+
+/**
+ * Photos, full screen, to look at closely: the same markup and keys as the
+ * React ImageViewer. Zooming and dragging change the photo in place; a new
+ * index (update) starts at Fit.
+ */
+export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement<HTMLDivElement, ImageViewerProps> {
+  // What had focus before it opened: it gets focus back on close, as with the React one.
+  let opener: Element | null = null;
+  return updatable((current: ImageViewerProps) => {
+    const {
+      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', actions = [], className, events, ...rest
+    } = current;
+    const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
+    if (!image || index === null) {
+      if (opener) { restoreFocus(opener); opener = null; }
+      return spawn<HTMLDivElement>({ className: classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX), hidden: true });
+    }
+
+    if (!opener && typeof document !== 'undefined') opener = document.activeElement;
+
+    let view: ImageView = FIT;
+    let showKeys = false;
+    let pointer: { x: number; y: number } | null = null;
+    let drag: { startX: number; startY: number; viewX: number; viewY: number; moved: boolean } | null = null;
+
+    const go = (step: 1 | -1) => { if (images.length > 1) onIndexChange?.((index + step + images.length) % images.length); };
+
+    const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: true, onClick: () => zoomTo(stepZoom(view.scale, -1)) });
+    const readout = spawn({ tag: 'output', className: 'image-viewer-zoom', 'aria-live': 'polite', children: percentOf(FIT) });
+    const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: false, onClick: () => zoomTo(stepZoom(view.scale, 1)) });
+    const fit = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => show(FIT), children: 'Fit' });
+    const keysButton = Button({ type: 'ghost', tone: 'muted', icon: 'help', 'aria-label': 'Keys', 'aria-expanded': false, onClick: () => toggleKeys() });
+
+    const img = spawn<HTMLImageElement>({ tag: 'img', className: 'image-viewer-image', src: image.src, alt: image.alt, draggable: false, style: { transform: transformOf(FIT) } });
+    const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', children: img });
+
+    const keysPanel = () => spawn({
+      className: 'image-viewer-keys',
+      children: [
+        Title({ level: 3, children: 'Keys' }),
+        {
+          tag: 'dl',
+          children: [...VIEWER_KEYS, ...actions.map((a) => ({ keys: [a.key.toUpperCase()], does: a.label }))].map((row) => ({
+            className: 'image-viewer-key',
+            children: [{ tag: 'dt', children: Kbd({ keys: row.keys }) }, { tag: 'dd', children: row.does }],
+          })),
+        },
+      ],
+    });
+    let panel: HTMLElement | null = null;
+
+    const box = () => stage.getBoundingClientRect();
+    const show = (next: ImageView) => {
+      view = next;
+      img.style.transform = transformOf(view);
+      readout.textContent = percentOf(view);
+      stage.setAttribute('data-zoomed', String(view.scale > 1));
+      (zoomOut as HTMLButtonElement).disabled = view.scale <= 1;
+      (zoomIn as HTMLButtonElement).disabled = view.scale >= MAX_ZOOM;
+      (fit as HTMLButtonElement).disabled = view.scale <= 1;
+      // A focused button just disabled (Fit, − at 100%) drops focus to the page: back to the viewer.
+      if (root.isConnected && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
+    };
+    const zoomTo = (scale: number, at?: { x: number; y: number }) => {
+      const b = box();
+      show(zoomAt(view, scale, at ? at.x - b.left : b.width / 2, at ? at.y - b.top : b.height / 2, b.width, b.height));
+    };
+    const toggleKeys = () => {
+      showKeys = !showKeys;
+      keysButton.setAttribute('aria-expanded', String(showKeys));
+      if (showKeys) { panel = keysPanel(); root.append(panel); } else { panel?.remove(); panel = null; }
+    };
+
+    stage.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0) return;
+      drag = { startX: event.clientX, startY: event.clientY, viewX: view.x, viewY: view.y, moved: false };
+      stage.setPointerCapture?.(event.pointerId);
+    });
+    stage.addEventListener('pointermove', (event) => {
+      pointer = { x: event.clientX, y: event.clientY };
+      if (!drag) return;
+      const dx = event.clientX - drag.startX;
+      const dy = event.clientY - drag.startY;
+      if (!drag.moved && Math.hypot(dx, dy) < DRAG_SLOP) return;
+      drag.moved = true;
+      if (view.scale > 1) {
+        const b = box();
+        show(clampView({ ...view, x: drag.viewX + dx, y: drag.viewY + dy }, b.width, b.height));
+      }
+    });
+    stage.addEventListener('pointerup', (event) => {
+      const d = drag;
+      drag = null;
+      if (!d || d.moved) return;
+      if (view.scale > 1) show(FIT);
+      else zoomTo(2, { x: event.clientX, y: event.clientY });
+    });
+    stage.addEventListener('pointercancel', () => { drag = null; });
+    stage.addEventListener('wheel', (event) => {
+      if (event.deltaY === 0) return;
+      zoomTo(stepZoom(view.scale, event.deltaY < 0 ? 1 : -1), { x: event.clientX, y: event.clientY });
+    });
+
+    const root = spawn<HTMLDivElement>({
+      ...rest,
+      className: classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX),
+      role: 'dialog',
+      'aria-modal': 'true',
+      'aria-label': label,
+      tabindex: -1,
+      events: {
+        ...(events as object),
+        keydown: (event: KeyboardEvent, node: HTMLElement) => {
+          const own = actions.find((a) => a.key.toLowerCase() === event.key.toLowerCase());
+          if (own && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); own.onAction(index); return; }
+          const command = viewerCommand(event);
+          if (command === 'close' && showKeys) { event.preventDefault(); toggleKeys(); return; }
+          if (command === null || command === 'close') { dialogKeydown(event, node, onClose); return; }
+          event.preventDefault();
+          if (command === 'previous') go(-1);
+          else if (command === 'next') go(1);
+          else if (command === 'zoom-at-pointer') zoomTo(stepZoom(view.scale, 1), pointer ?? undefined);
+          else if (command === 'zoom-in') zoomTo(stepZoom(view.scale, 1));
+          else if (command === 'zoom-out') zoomTo(stepZoom(view.scale, -1));
+          else if (command === 'fit') show(FIT);
+          else if (command === 'keys') toggleKeys();
+        },
+      },
+      children: [
+        {
+          className: 'image-viewer-bar',
+          children: [
+            { tag: 'span', className: 'image-viewer-count', children: `${index + 1} of ${images.length}` },
+            image.caption ? { tag: 'span', className: 'image-viewer-caption', children: image.caption } : null,
+            {
+              className: 'image-viewer-tools',
+              children: [
+                zoomOut, readout, zoomIn, fit,
+                ...actions.map((action) => Button({
+                  type: 'ghost', size: 'small', icon: action.icon, 'aria-keyshortcuts': action.key, onClick: () => action.onAction(index), children: action.label,
+                })),
+                keysButton,
+                Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => onClose?.() }),
+              ],
+            },
+          ],
+        },
+        stage,
+        ...(images.length > 1
+          ? [
+            Button({ className: 'image-viewer-previous', type: 'secondary', shape: 'round', icon: 'chevron-left', 'aria-label': 'Previous photo', onClick: () => go(-1) }),
+            Button({ className: 'image-viewer-next', type: 'secondary', shape: 'round', icon: 'chevron-right', 'aria-label': 'Next photo', onClick: () => go(1) }),
+          ]
+          : []),
+      ],
+    });
+
+    focusDialog(root);
+    return root;
+  }, props);
+}

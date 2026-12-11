@@ -61,6 +61,8 @@ export { default as Dropdown } from './Dropdown';
 export type { DropdownProps } from './Dropdown';
 export { default as Kbd } from './Kbd';
 export type { KbdProps } from './Kbd';
+export { default as ImageViewer } from './ImageViewer';
+export type { ImageViewerProps, ImageViewerImage, ImageViewerAction } from './ImageViewer';
 export { default as Tooltip } from './Tooltip';
 export type { TooltipProps } from './Tooltip';
 export { default as NavToggle } from './NavToggle';

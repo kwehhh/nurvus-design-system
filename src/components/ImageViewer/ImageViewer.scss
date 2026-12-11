@@ -1,0 +1,122 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// Full screen, over everything: a bar at the top (where it is, zoom, the
+// actions, Close), the photo filling the rest, and the arrows at its sides.
+// Theme roles only: the stage is the theme's deepest ground.
+.#{$cls-prefix}.image-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: var(--nv-bg-deep);
+  color: var(--nv-text);
+  outline: none;
+
+  // Closed, Respawn keeps an empty hidden element: the display above must not undo hidden.
+  &[hidden] { display: none; }
+
+  .image-viewer-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $--space--8 $--space--16;
+    padding: $--space--8 $--space--16;
+    border-bottom: 1px solid var(--nv-border);
+    background: var(--nv-bg);
+  }
+
+  .image-viewer-count {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .image-viewer-caption {
+    flex: 1 1 12rem;
+    min-width: 0;
+    color: var(--nv-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .image-viewer-tools {
+    display: flex;
+    align-items: center;
+    gap: $--space--4;
+    margin-left: auto;
+  }
+
+  .image-viewer-zoom {
+    min-width: 3.5em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--nv-text-muted);
+  }
+
+  .image-viewer-stage {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: var(--nv-bg-deep);
+    cursor: zoom-in;
+    touch-action: none;
+    user-select: none;
+
+    &[data-zoomed="true"] { cursor: grab; }
+    &[data-zoomed="true"]:active { cursor: grabbing; }
+  }
+
+  .image-viewer-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: 0 0;
+    transition: transform 0.15s ease-out;
+  }
+
+  // While dragging the photo follows the pointer at once.
+  .image-viewer-stage:active .image-viewer-image { transition: none; }
+
+  .image-viewer-previous,
+  .image-viewer-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .image-viewer-previous { left: $--space--16; }
+  .image-viewer-next { right: $--space--16; }
+
+  // The Keys panel: a card at the top right, over the photo.
+  .image-viewer-keys {
+    position: absolute;
+    top: calc(#{$--space--64} + #{$--space--8});
+    right: $--space--16;
+    max-width: 22rem;
+    padding: $--space--16;
+    border: 1px solid var(--nv-border);
+    border-radius: $--radius--12;
+    background: var(--nv-bg);
+    box-shadow: $--shadow---xl;
+
+    dl { margin: $--space--8 0 0; display: grid; gap: $--space--8; }
+  }
+
+  .image-viewer-key {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    align-items: center;
+    gap: $--space--12;
+
+    dt, dd { margin: 0; }
+    dd { color: var(--nv-text-muted); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .image-viewer-image { transition: none; }
+  }
+}

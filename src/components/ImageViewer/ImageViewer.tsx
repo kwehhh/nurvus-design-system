@@ -1,0 +1,230 @@
+import React, { useEffect, useRef, useState } from 'react';
+import classNames from 'classnames';
+import CONSTANT from '../../constants';
+import Button from '../Button/Button';
+import Kbd from '../Kbd/Kbd';
+import Title from '../Title/Title';
+import type { IconName } from '../../icons';
+import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
+import {
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, zoomAt,
+} from '../../imageViewer';
+import './ImageViewer.scss';
+
+export interface ImageViewerImage {
+  /** What to draw. */
+  src: string;
+  /** What the photo shows, for screen readers. */
+  alt: string;
+  /** A line in the bar while it is shown: its name, a place, a time. */
+  caption?: React.ReactNode;
+}
+
+export interface ImageViewerAction {
+  /** The key that does it (one character, e.g. "D"), shown in the Keys panel and as aria-keyshortcuts. */
+  key: string;
+  /** Its words on the button and in the Keys panel. */
+  label: string;
+  /** An icon before the words. */
+  icon?: IconName;
+  /** Called with the photo shown. */
+  onAction: (index: number) => void;
+}
+
+export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onKeyDown'> {
+  /** The photos, in order. */
+  images: ImageViewerImage[];
+  /** Which photo is shown; null (or out of range) and the viewer is closed. */
+  index: number | null;
+  /** Called with the photo to show, from ← → and the arrows. The viewer is controlled: set `index` to it. */
+  onIndexChange?: (index: number) => void;
+  /** Called on Esc and on Close. */
+  onClose?: () => void;
+  /** Its name for screen readers, e.g. "Photos of Wall Sign". */
+  label?: string;
+  /** Commands of your own, each with a key: Download (D), a tag (T). In the bar and in the Keys panel. */
+  actions?: ImageViewerAction[];
+  /** Custom class name. */
+  className?: string;
+}
+
+/**
+ * Photos, full screen, to look at closely: zoom in where you click and drag
+ * to move around; − and + and Fit in the bar; ← → for the next photo; keys
+ * for everything (? shows them). A modal dialog: Tab stays inside, Esc
+ * closes, and focus goes back to what opened it.
+ *
+ * Controlled, like a Sheet: it shows `images[index]`, and asks for another
+ * through `onIndexChange`. Each new photo starts at Fit.
+ */
+export default function ImageViewer({
+  images, index, onIndexChange, onClose, label = 'Photo viewer', actions = [], className, ...restProps
+}: ImageViewerProps) {
+  const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
+  const [view, setView] = useState<ImageView>(FIT);
+  const [showKeys, setShowKeys] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const drag = useRef<{ startX: number; startY: number; viewX: number; viewY: number; moved: boolean } | null>(null);
+  const opener = useRef<Element | null>(null);
+  const open = image !== null;
+
+  // Each photo starts at Fit.
+  useEffect(() => { setView(FIT); }, [index]);
+
+  useEffect(() => {
+    if (open) {
+      opener.current = document.activeElement;
+      if (dialogRef.current) focusDialog(dialogRef.current);
+    } else if (opener.current) {
+      restoreFocus(opener.current);
+      opener.current = null;
+    }
+  }, [open]);
+
+  /*
+   * A button that turns disabled while it has focus (Fit, or − back at 100%)
+   * drops focus to the page, and then Esc and the keys reach nothing. Focus
+   * goes back to the viewer instead.
+   */
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (open && dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
+  }, [open, view, showKeys]);
+
+  if (!image || index === null) return null;
+
+  const box = () => {
+    const rect = stageRef.current?.getBoundingClientRect();
+    return { left: rect?.left ?? 0, top: rect?.top ?? 0, width: rect?.width ?? 0, height: rect?.height ?? 0 };
+  };
+  const zoomTo = (scale: number, at?: { x: number; y: number }) => {
+    const b = box();
+    const px = at ? at.x - b.left : b.width / 2;
+    const py = at ? at.y - b.top : b.height / 2;
+    setView((v) => zoomAt(v, scale, px, py, b.width, b.height));
+  };
+  const go = (step: 1 | -1) => {
+    if (images.length < 2) return;
+    onIndexChange?.((index + step + images.length) % images.length);
+  };
+
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const own = actions.find((a) => a.key.toLowerCase() === event.key.toLowerCase());
+    if (own && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      event.preventDefault();
+      own.onAction(index);
+      return;
+    }
+    const command = viewerCommand(event);
+    if (command === 'close' && showKeys) { event.preventDefault(); setShowKeys(false); return; }
+    if (command === null || command === 'close') {
+      if (dialogRef.current) dialogKeydown(event.nativeEvent, dialogRef.current, onClose);
+      return;
+    }
+    event.preventDefault();
+    if (command === 'previous') go(-1);
+    else if (command === 'next') go(1);
+    else if (command === 'zoom-at-pointer') zoomTo(stepZoom(view.scale, 1), pointer.current ?? undefined);
+    else if (command === 'zoom-in') zoomTo(stepZoom(view.scale, 1));
+    else if (command === 'zoom-out') zoomTo(stepZoom(view.scale, -1));
+    else if (command === 'fit') setView(FIT);
+    else if (command === 'keys') setShowKeys((s) => !s);
+  };
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    drag.current = { startX: event.clientX, startY: event.clientY, viewX: view.x, viewY: view.y, moved: false };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+  };
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    pointer.current = { x: event.clientX, y: event.clientY };
+    const d = drag.current;
+    if (!d) return;
+    const dx = event.clientX - d.startX;
+    const dy = event.clientY - d.startY;
+    if (!d.moved && Math.hypot(dx, dy) < DRAG_SLOP) return;
+    d.moved = true;
+    if (view.scale > 1) {
+      const b = box();
+      setView((v) => clampView({ ...v, x: d.viewX + dx, y: d.viewY + dy }, b.width, b.height));
+    }
+  };
+  // A click (no drag) zooms in where it was; a click on a zoomed photo goes back to Fit.
+  const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || d.moved) return;
+    if (view.scale > 1) setView(FIT);
+    else zoomTo(2, { x: event.clientX, y: event.clientY });
+  };
+  const onWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    if (event.deltaY === 0) return;
+    zoomTo(stepZoom(view.scale, event.deltaY < 0 ? 1 : -1), { x: event.clientX, y: event.clientY });
+  };
+
+  const zoomed = view.scale > 1;
+
+  return (
+    <div
+      ref={ dialogRef }
+      className={ classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX) }
+      role="dialog"
+      aria-modal="true"
+      aria-label={ label }
+      tabIndex={ -1 }
+      onKeyDown={ onKeyDown }
+      { ...restProps }
+    >
+      <div className="image-viewer-bar">
+        <span className="image-viewer-count">{ `${index + 1} of ${images.length}` }</span>
+        { image.caption ? <span className="image-viewer-caption">{ image.caption }</span> : null }
+        <div className="image-viewer-tools">
+          <Button type="ghost" tone="muted" icon="zoom-out" aria-label="Zoom out" disabled={ !zoomed } onClick={ () => zoomTo(stepZoom(view.scale, -1)) } />
+          <output className="image-viewer-zoom" aria-live="polite">{ percentOf(view) }</output>
+          <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ view.scale >= MAX_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, 1)) } />
+          <Button type="ghost" size="small" disabled={ !zoomed } onClick={ () => setView(FIT) }>Fit</Button>
+          { actions.map((action) => (
+            <Button key={ action.key } type="ghost" size="small" icon={ action.icon } aria-keyshortcuts={ action.key } onClick={ () => action.onAction(index) }>
+              { action.label }
+            </Button>
+          )) }
+          <Button type="ghost" tone="muted" icon="help" aria-label="Keys" aria-expanded={ showKeys } onClick={ () => setShowKeys((s) => !s) } />
+          <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
+        </div>
+      </div>
+      <div
+        ref={ stageRef }
+        className="image-viewer-stage"
+        data-zoomed={ zoomed ? 'true' : 'false' }
+        onPointerDown={ onPointerDown }
+        onPointerMove={ onPointerMove }
+        onPointerUp={ onPointerUp }
+        onPointerCancel={ () => { drag.current = null; } }
+        onWheel={ onWheel }
+      >
+        <img className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } />
+      </div>
+      { images.length > 1 ? (
+        <>
+          <Button className="image-viewer-previous" type="secondary" shape="round" icon="chevron-left" aria-label="Previous photo" onClick={ () => go(-1) } />
+          <Button className="image-viewer-next" type="secondary" shape="round" icon="chevron-right" aria-label="Next photo" onClick={ () => go(1) } />
+        </>
+      ) : null }
+      { showKeys ? (
+        <div className="image-viewer-keys">
+          <Title level={ 3 }>Keys</Title>
+          <dl>
+            { [...VIEWER_KEYS, ...actions.map((a) => ({ keys: [a.key.toUpperCase()], does: a.label }))].map((row) => (
+              <div key={ row.does } className="image-viewer-key">
+                <dt><Kbd keys={ row.keys } /></dt>
+                <dd>{ row.does }</dd>
+              </div>
+            )) }
+          </dl>
+        </div>
+      ) : null }
+    </div>
+  );
+}

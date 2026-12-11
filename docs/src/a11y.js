@@ -23,6 +23,7 @@ export const CRITERIA = {
   '2.4.4': { name: 'Link Purpose (In Context)', level: 'A', slug: 'link-purpose-in-context' },
   '2.4.7': { name: 'Focus Visible', level: 'AA', slug: 'focus-visible' },
   '2.4.8': { name: 'Location', level: 'AAA', slug: 'location' },
+  '2.5.7': { name: 'Dragging Movements', level: 'AA', slug: 'dragging-movements' },
   '2.5.8': { name: 'Target Size (Minimum)', level: 'AA', slug: 'target-size-minimum' },
   '3.3.1': { name: 'Error Identification', level: 'A', slug: 'error-identification' },
   '4.1.2': { name: 'Name, Role, Value', level: 'A', slug: 'name-role-value' },
@@ -246,6 +247,17 @@ export const COMPONENT_A11Y = {
       '1.4.4': 'Gaps are rem and the breakpoints em, so with bigger text the columns get fewer and wider instead of overflowing.',
     },
     note: 'Columns only: what you put in them decides the rest. Keep the reading order in the code the order people see (CSS grid can show it differently).',
+  },
+  ImageViewer: {
+    meets: {
+      '1.1.1': 'Each photo carries its alt text, given with it; the count and caption in the bar say which one it is.',
+      '1.4.3': TEXT_CONTRAST,
+      '2.1.1': 'Everything works from the keyboard: ← → to move, Z + − 0 to zoom, Esc to close, ? for the keys, and a key for each action of your own.',
+      '2.1.2': 'A modal dialog: Tab goes round its own controls, and Esc always closes it (the Keys panel first, when open).',
+      '2.4.3': 'Focus moves to the dialog when it opens and back to what opened it when it closes.',
+      '2.5.7': 'Nothing needs a drag: a click zooms in where it was (so any part can be reached), − + and Fit step the zoom, and the keys do the same.',
+      '4.1.2': 'role="dialog" with aria-modal and a name; every icon button is named; the zoom level is an <output> read when it changes; an action names its key in aria-keyshortcuts.',
+    },
   },
   Kbd: {
     meets: {

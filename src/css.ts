@@ -18,6 +18,7 @@ import './components/Menu/Menu.scss';
 import './components/Dropdown/Dropdown.scss';
 import './components/Anchor/Anchor.scss';
 import './components/Kbd/Kbd.scss';
+import './components/ImageViewer/ImageViewer.scss';
 import './components/Tooltip/Tooltip.scss';
 import './components/NavToggle/NavToggle.scss';
 import './components/Select/Select.scss';
