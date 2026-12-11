@@ -39,11 +39,16 @@
     text-align: center;
   }
 
-  .calendar-grid td { padding: 0; }
+  // Gridlines (11 Dec 2026, John: "on the calendar can you add gridlines"): a hairline round every day, blanks
+  // included, so the month reads as a grid of boxes and a day's count sits plainly in its own. Square days, so the
+  // lines meet; the chosen day fills its box.
+  .calendar-grid td {
+    padding: 0;
+    border: 1px solid var(--nv-border);
+  }
 
   .calendar-grid td[data-day] {
     height: 3.25rem;
-    border-radius: $--radius--8;
     cursor: pointer;
     vertical-align: top;
 

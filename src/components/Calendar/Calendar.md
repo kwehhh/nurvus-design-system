@@ -49,6 +49,7 @@ import { Calendar } from '@nurvus/ui';
 ```
 
 ### Rules
+- **A box for each day.** Hairlines in `--nv-border` round every day, blank ones too, so the month reads as a grid and each count sits in its own box.
 - **A count, not a list.** The grid says how many; what they are goes under it, for the chosen day.
 - **Red is for late only.** A day with something overdue on it gets `tone: 'danger'`; nothing else is coloured.
 - **Name the count.** Give `label` ("2 runs due"): a screen reader hears it after the date, not a bare number.
