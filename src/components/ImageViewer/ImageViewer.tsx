@@ -7,7 +7,7 @@ import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, zoomAt,
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, wheelScale, zoomAt,
 } from '../../imageViewer';
 import './ImageViewer.scss';
 
@@ -93,6 +93,26 @@ export default function ImageViewer({
     if (open && dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
   }, [open, view, showKeys]);
 
+  /*
+   * Wheel and pinch zoom where the pointer is (wheelScale). A listener of its own,
+   * not onWheel: React's is passive, so it cannot stop a pinch zooming the whole page.
+   */
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+    const onWheel = (event: WheelEvent) => {
+      if (event.deltaY === 0) return;
+      event.preventDefault();
+      const rect = stage.getBoundingClientRect();
+      setView((v) => {
+        const scale = wheelScale(v.scale, event);
+        return scale === null ? v : zoomAt(v, scale, event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height);
+      });
+    };
+    stage.addEventListener('wheel', onWheel, { passive: false });
+    return () => stage.removeEventListener('wheel', onWheel);
+  }, [open, index]);
+
   if (!image || index === null) return null;
 
   const box = () => {
@@ -159,11 +179,6 @@ export default function ImageViewer({
     if (view.scale > 1) setView(FIT);
     else zoomTo(2, { x: event.clientX, y: event.clientY });
   };
-  const onWheel = (event: React.WheelEvent<HTMLDivElement>) => {
-    if (event.deltaY === 0) return;
-    zoomTo(stepZoom(view.scale, event.deltaY < 0 ? 1 : -1), { x: event.clientX, y: event.clientY });
-  };
-
   const zoomed = view.scale > 1;
 
   return (
@@ -202,7 +217,6 @@ export default function ImageViewer({
         onPointerMove={ onPointerMove }
         onPointerUp={ onPointerUp }
         onPointerCancel={ () => { drag.current = null; } }
-        onWheel={ onWheel }
       >
         <img className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } />
       </div>

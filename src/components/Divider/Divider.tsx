@@ -13,6 +13,8 @@ export interface DividerProps extends React.HTMLAttributes<HTMLElement> {
    * ("Thursday, December 4"). Screen readers hear them as the separator's name.
    */
   label?: string;
+  /** Where the label sits: at the start (a group's name), or centred with the rule on both sides (a choice: "or"). */
+  labelAlign?: 'start' | 'center';
   /** Custom class name. */
   className?: string;
 }
@@ -24,11 +26,11 @@ export interface DividerProps extends React.HTMLAttributes<HTMLElement> {
  * table. A real <hr>, so screen readers say "separator"; with a label, a
  * separator named by it (an <hr> can hold no words).
  */
-export default function Divider({ spacing = 32, label, className, ...restProps }: DividerProps) {
+export default function Divider({ spacing = 32, label, labelAlign = 'start', className, ...restProps }: DividerProps) {
   const cls = classNames(className, 'divider', CONSTANT.CLASS_PREFIX);
   if (label) {
     return (
-      <div className={ cls } data-spacing={ spacing } data-label="" role="separator" aria-label={ label } { ...restProps }>
+      <div className={ cls } data-spacing={ spacing } data-label={ labelAlign === 'center' ? 'center' : '' } role="separator" aria-label={ label } { ...restProps }>
         <span className="divider-label" aria-hidden="true">{ label }</span>
       </div>
     );

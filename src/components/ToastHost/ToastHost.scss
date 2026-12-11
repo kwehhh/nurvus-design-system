@@ -19,11 +19,15 @@ $toast-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   pointer-events: none;
 }
 
-// The page color with the text color on it, a pair every theme checks; the
-// tone is the edge and the icon (success and danger are checked on the page
-// color too), and the words say it either way.
+// A card in the page's own surface, its hairline and a shadow: the same in every
+// tone. The tone is ONE mark, its icon on a soft disc of its color (Callout's
+// 10% wash). The tone colored the whole edge until 11 Dec 2026: a bright green
+// ring on white read as an error state to John ("the colors are really
+// terrible"), and a ring per tone is four loud boxes for one quiet sentence.
+// The words say it either way (WCAG 1.4.1).
 .#{$cls-prefix}.toast {
   --toast-color: var(--nv-success);
+
 
   display: flex;
   align-items: center;
@@ -32,18 +36,32 @@ $toast-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   width: 100%;
   max-width: 28rem;
   padding: $--space--8 $--space--8 $--space--8 $--space--16;
-  border: 1px solid var(--toast-color);
+  border: 1px solid var(--nv-border);
   border-radius: $--radius--12;
   background: var(--nv-bg);
-  box-shadow: $--shadow---md;
+  box-shadow: $--shadow---lg;
   color: var(--nv-text);
   opacity: 0;
   transform: translateY(calc(100% + #{$--space--24}));
   transition: transform $toast-speed $toast-ease, opacity $toast-speed $toast-ease;
 
+  &[data-tone="info"] { --toast-color: var(--nv-info); }
+  &[data-tone="warning"] { --toast-color: var(--nv-warning); }
   &[data-tone="danger"] { --toast-color: var(--nv-danger); }
 
-  .toast-icon { flex: none; width: 1.25rem; height: 1.25rem; color: var(--toast-color); }
+  // The one mark of the tone: its icon on a disc of its own color, 12% over the card.
+  .toast-mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--toast-color) 12%, var(--nv-bg));
+  }
+
+  .toast-icon { flex: none; width: 1.125rem; height: 1.125rem; color: var(--toast-color); }
 
   .toast-message {
     flex: 1;

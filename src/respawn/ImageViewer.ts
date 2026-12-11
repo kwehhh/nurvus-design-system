@@ -3,7 +3,7 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, zoomAt,
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, wheelScale, zoomAt,
 } from '../imageViewer';
 import Button from './Button';
 import Kbd from './Kbd';
@@ -147,10 +147,13 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       else zoomTo(2, { x: event.clientX, y: event.clientY });
     });
     stage.addEventListener('pointercancel', () => { drag = null; });
+    // Wheel and pinch zoom where the pointer is (wheelScale); not passive, so a pinch zooms the photo, not the page.
     stage.addEventListener('wheel', (event) => {
-      if (event.deltaY === 0) return;
-      zoomTo(stepZoom(view.scale, event.deltaY < 0 ? 1 : -1), { x: event.clientX, y: event.clientY });
-    });
+      const scale = wheelScale(view.scale, event);
+      if (scale === null) return;
+      event.preventDefault();
+      zoomTo(scale, { x: event.clientX, y: event.clientY });
+    }, { passive: false });
 
     const root = spawn<HTMLDivElement>({
       ...rest,

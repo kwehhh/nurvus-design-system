@@ -30,5 +30,12 @@
     }
   }
 
+  // labelAlign="center": the rule on both sides, for a choice between two ways ("or").
+  &[data-label="center"]::before {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--nv-border);
+  }
+
   .divider-label { flex: none; }
 }

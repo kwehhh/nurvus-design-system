@@ -79,5 +79,32 @@ export const VIEWER_KEYS: ViewerKey[] = [
   { keys: ['?'], does: 'Show these keys' },
 ];
 
+/**
+ * The scale a wheel turn or a trackpad pinch over the stage zooms to, or null to
+ * leave the event to the page. d3-zoom's curve, 2^(-deltaY / 500): smooth on a
+ * trackpad and about 15% a mouse notch, rather than a jump to the next step. A
+ * pinch arrives as a wheel with ctrlKey and small deltas, so ×10 as d3 does;
+ * Ctrl with a real mouse wheel (big deltas) is not. Image Slicer's zoom (John,
+ * 11 Dec 2026: "enable the d3 like zoom from image slicer").
+ *
+ * `needsModifier`: zoom only with ⌘, Alt or a pinch, for a stage inside a page
+ * that scrolls (a plain wheel is the page's). Ctrl alone counts as a pinch: it is
+ * also Windows' zoom key.
+ */
+export function wheelScale(
+  scale: number,
+  event: Pick<WheelEvent, 'deltaY' | 'deltaMode' | 'ctrlKey' | 'metaKey' | 'altKey'>,
+  needsModifier = false,
+): number | null {
+  const pinch = event.ctrlKey && !event.metaKey && !event.altKey;
+  if (needsModifier && !(event.metaKey || event.altKey || pinch)) return null;
+  let dy = event.deltaY;
+  if (dy === 0) return null;
+  if (event.deltaMode === 1) dy *= 16; // lines
+  else if (event.deltaMode === 2) dy *= 800; // pages
+  const intensity = (Math.LN2 / 500) * (pinch && Math.abs(dy) < 50 ? 10 : 1);
+  return Math.min(Math.max(scale * Math.exp(-dy * intensity), 1), MAX_ZOOM);
+}
+
 /** A click that moved less than this (px) is a click, not a drag. */
 export const DRAG_SLOP = 4;

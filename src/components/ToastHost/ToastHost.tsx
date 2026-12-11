@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
-import { toastStore, ToastState } from '../../toast';
+import { TOAST_ICON, toastStore, ToastState } from '../../toast';
 import './ToastHost.scss';
 
 export { toast, TOAST_MS } from '../../toast';
@@ -37,7 +37,7 @@ export default function ToastHost({ className, ...restProps }: ToastHostProps) {
         onFocus={ toastStore.hold }
         onBlur={ toastStore.release }
       >
-        <Icon name={ tone === 'danger' ? 'alert-circle' : 'check-circle' } className="toast-icon" />
+        <span className="toast-mark" aria-hidden="true"><Icon name={ TOAST_ICON[tone] } className="toast-icon" /></span>
         { /* Always here, so screen readers are listening before the words come. A new
             span per show says the same words again; dismissing changes nothing here,
             so it is not said again on the way out. */ }

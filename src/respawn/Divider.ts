@@ -9,17 +9,19 @@ export interface DividerProps extends ElementProps {
   spacing?: 16 | 32;
   /** Words at the rule's start, the rule running on after them ("Thursday, December 4"); the separator's name. */
   label?: string;
+  /** Where the label sits: at the start, or centred with the rule on both sides ("or"). */
+  labelAlign?: 'start' | 'center';
 }
 
 /** A rule between sections, as plain DOM: the same markup as the React Divider (<hr>, or a named separator). */
 export default function Divider(props: DividerProps = {}): NurvusElement<HTMLElement, DividerProps> {
-  return updatable(({ spacing = 32, label, className, ...rest }: DividerProps) => {
+  return updatable(({ spacing = 32, label, labelAlign = 'start', className, ...rest }: DividerProps) => {
     const cls = classNames(className, 'divider', CONSTANT.CLASS_PREFIX);
     if (label) {
       return spawn<HTMLElement>({
         className: cls,
         'data-spacing': spacing,
-        'data-label': '',
+        'data-label': labelAlign === 'center' ? 'center' : '',
         role: 'separator',
         'aria-label': label,
         ...rest,

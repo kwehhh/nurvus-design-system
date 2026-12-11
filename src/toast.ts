@@ -2,7 +2,18 @@
 // here). One message at a time, on purpose: a queue of toasts is a log, and a
 // log belongs on a page, not over one.
 
-export type ToastTone = 'success' | 'danger';
+import type { IconName } from './icons';
+
+/** success, info, warning or danger: the icon and its color. The words say it either way (WCAG 1.4.1). */
+export type ToastTone = 'success' | 'info' | 'warning' | 'danger';
+
+/** Each tone's icon, shared by the React ToastHost and the Respawn one. */
+export const TOAST_ICON: Record<ToastTone, IconName> = {
+  success: 'check-circle',
+  info: 'info',
+  warning: 'warning',
+  danger: 'alert-circle',
+};
 
 export interface ToastState {
   /** The words. Kept after it is dismissed, so it can animate out with them. */
@@ -63,10 +74,13 @@ export const toastStore = {
 
 /**
  * Say that something finished, from anywhere: `toast.success('Saved')`,
+ * `toast.info('Link copied')`, `toast.warning('Saved, but the map is off')`,
  * `toast.error('Could not save. Try again.')`. Needs one ToastHost on the page.
  */
 export const toast = {
   success: (message: string) => toastStore.show(message, 'success'),
+  info: (message: string) => toastStore.show(message, 'info'),
+  warning: (message: string) => toastStore.show(message, 'warning'),
   error: (message: string) => toastStore.show(message, 'danger'),
   dismiss: () => toastStore.dismiss(),
 };

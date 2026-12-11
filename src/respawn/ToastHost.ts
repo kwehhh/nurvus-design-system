@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import CONSTANT from '../constants';
 import Icon from './Icon';
 import { spawn, ElementProps } from './spawn';
-import { toastStore, ToastState } from '../toast';
+import { TOAST_ICON, toastStore, ToastState } from '../toast';
 import '../components/ToastHost/ToastHost.scss';
 
 export { toast, TOAST_MS } from '../toast';
@@ -29,13 +29,14 @@ export default function ToastHost(props: ToastHostProps = {}): HTMLDivElement {
     children: Icon({ name: 'close' }),
   });
   let icon = Icon({ name: 'check-circle', className: 'toast-icon' });
+  const mark = spawn<HTMLSpanElement>({ tag: 'span', className: 'toast-mark', 'aria-hidden': 'true', children: icon });
   const card = spawn<HTMLDivElement>({
     className: classNames('toast', CONSTANT.CLASS_PREFIX),
     onMouseEnter: () => toastStore.hold(),
     onMouseLeave: () => toastStore.release(),
     onFocusin: () => toastStore.hold(),
     onFocusout: () => toastStore.release(),
-    children: [icon, message],
+    children: [mark, message],
   });
   const host = spawn<HTMLDivElement>({ ...rest, className: classNames(className, 'toast-host', CONSTANT.CLASS_PREFIX), children: card });
 
@@ -46,7 +47,7 @@ export default function ToastHost(props: ToastHostProps = {}): HTMLDivElement {
     if (host.isConnected) seen = true;
     host.toggleAttribute('data-shown', state.shown);
     card.setAttribute('data-tone', state.tone);
-    const next = Icon({ name: state.tone === 'danger' ? 'alert-circle' : 'check-circle', className: 'toast-icon' });
+    const next = Icon({ name: TOAST_ICON[state.tone], className: 'toast-icon' });
     icon.replaceWith(next);
     icon = next;
     // A new span per show says the words again; dismissing leaves them be.

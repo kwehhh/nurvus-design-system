@@ -26,6 +26,18 @@ import { Divider, Text } from '@nurvus/ui';
 </div>
 ```
 
+### A Choice: Or
+`labelAlign="center"` puts the words in the middle with the rule on both sides: between two ways to do one thing, as "or" between signing in with a password and with an emailed link (FieldRun, 11 Dec 2026: "its awkward on the left").
+```jsx
+import { Button, Divider } from '@nurvus/ui';
+
+<div style={ { maxWidth: 360 } }>
+  <Button type="primary" block>Sign In</Button>
+  <Divider spacing={ 16 } label="or" labelAlign="center" />
+  <Button type="secondary" block>Email Me a Sign-In Link</Button>
+</div>
+```
+
 ### Spacing
 `spacing={ 16 }` for groups inside one section; 32, the default, between sections ([Spacing](#/Foundations/Spacing)).
 ```jsx
