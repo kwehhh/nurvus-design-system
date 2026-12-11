@@ -71,4 +71,50 @@ const WithActions = () => {
 <WithActions />
 ```
 
+### Beside It, and All at Once
+`aside` puts a panel at the right, beside the photo, about the one shown: its details, its tags. It is 20rem on a window of 60rem or more, and not drawn on a narrower one, so keep what it holds reachable from the page too. `grid` offers All Photos in the bar: every photo at once, as tiles; a click opens one, and Esc goes back to the photo (FieldRun, 11 Dec 2026: "up one level").
+```jsx
+import React from 'react';
+import { Button, ImageViewer, Tag, Text, Title } from '@nurvus/ui';
+
+const photo = (label, hue) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200"><rect width="1600" height="1200" fill="hsl(${hue} 35% 42%)"/>`
+  + `<text x="800" y="620" font-family="sans-serif" font-size="96" text-anchor="middle" fill="white">${label}</text></svg>`,
+)}`;
+const PHOTOS = [
+  { src: photo('Front', 215), alt: 'Building front, wide', caption: 'Building front, wide', tags: ['Before Install'] },
+  { src: photo('Footing', 30), alt: 'Base and footing', caption: 'Base and footing', tags: ['Footing', 'Before Install'] },
+  { src: photo('Power', 120), alt: 'Power and disconnect', caption: 'Power and disconnect', tags: ['Electrical'] },
+  { src: photo('Street', 280), alt: 'Street view', caption: 'Street view', tags: [] },
+];
+
+const WithDetails = () => {
+  const [index, setIndex] = React.useState(null);
+  const shown = index === null ? null : PHOTOS[index];
+  return (
+    <>
+      <Button type="secondary" icon="image" onClick={ () => setIndex(1) }>Open With Its Details</Button>
+      <ImageViewer
+        images={ PHOTOS }
+        index={ index }
+        onIndexChange={ setIndex }
+        onClose={ () => setIndex(null) }
+        label="Photos of Pylon Sign"
+        grid
+        aside={ shown && (
+          <div style={ { display: 'grid', gap: 16 } }>
+            <Title level={ 3 }>This Photo</Title>
+            <Text>{ shown.caption }</Text>
+            <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
+              { shown.tags.length ? shown.tags.map((t) => <Tag key={ t }>{ t }</Tag>) : <Text tone="muted">No tags yet.</Text> }
+            </div>
+          </div>
+        ) }
+      />
+    </>
+  );
+};
+<WithDetails />
+```
+
 On a phone, people pinch and double-tap instead; this component is for the web (FieldRun's phone app draws its own viewer to the same rules).

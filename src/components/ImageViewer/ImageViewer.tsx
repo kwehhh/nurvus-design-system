@@ -46,6 +46,13 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   label?: string;
   /** Commands of your own, each with a key: Download (D), a tag (T). In the bar and in the Keys panel. */
   actions?: ImageViewerAction[];
+  /**
+   * A panel at the right, beside the photo, about the one shown: its details, its tags. 20rem wide on a window of
+   * 60rem or more; not drawn on a narrower one, so what it holds must be reachable from the page as well.
+   */
+  aside?: React.ReactNode;
+  /** Offer All Photos in the bar: every photo at once, as tiles; a click opens one. Esc goes back to the photo. */
+  grid?: boolean;
   /** Custom class name. */
   className?: string;
 }
@@ -60,11 +67,14 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
  * through `onIndexChange`. Each new photo starts at Fit.
  */
 export default function ImageViewer({
-  images, index, onIndexChange, onClose, label = 'Photo viewer', actions = [], className, ...restProps
+  images, index, onIndexChange, onClose, label = 'Photo viewer', actions = [], aside, grid = false, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
   const [view, setView] = useState<ImageView>(FIT);
   const [showKeys, setShowKeys] = useState(false);
+  // All Photos: every photo at once. Closed with the viewer, and by picking one.
+  const [all, setAll] = useState(false);
+  const allRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
@@ -72,6 +82,14 @@ export default function ImageViewer({
   const drag = useRef<{ startX: number; startY: number; viewX: number; viewY: number; moved: boolean } | null>(null);
   const opener = useRef<Element | null>(null);
   const open = image !== null;
+
+  // All Photos opens on the photo that was shown: its tile has focus, in view.
+  useEffect(() => {
+    if (all) (allRef.current?.querySelector('[aria-current="true"]') as HTMLElement | null)?.focus({ preventScroll: false });
+  }, [all]);
+  useEffect(() => {
+    if (index === null) setAll(false);
+  }, [index]);
 
   // Each photo starts at Fit, and its thumbnail in the strip is in view.
   useEffect(() => {
@@ -97,7 +115,7 @@ export default function ImageViewer({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (open && dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
-  }, [open, view, showKeys]);
+  }, [open, view, showKeys, all]);
 
   /*
    * Wheel and pinch zoom where the pointer is (wheelScale). A listener of its own,
@@ -145,6 +163,9 @@ export default function ImageViewer({
     }
     const command = viewerCommand(event);
     if (command === 'close' && showKeys) { event.preventDefault(); setShowKeys(false); return; }
+    // Esc in All Photos goes back to the photo; nothing else pages or zooms under the tiles.
+    if (all && command === 'close') { event.preventDefault(); setAll(false); return; }
+    if (all && command !== null && command !== 'keys') return;
     if (command === null || command === 'close') {
       if (dialogRef.current) dialogKeydown(event.nativeEvent, dialogRef.current, onClose);
       return;
@@ -186,11 +207,13 @@ export default function ImageViewer({
     else zoomTo(2, { x: event.clientX, y: event.clientY });
   };
   const zoomed = view.scale > 1;
+  const offerAll = grid && images.length > 1;
+  const withAside = aside !== undefined && aside !== null && !all;
 
   return (
     <div
       ref={ dialogRef }
-      className={ classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX) }
+      className={ classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX, { 'image-viewer-with-aside': withAside }) }
       role="dialog"
       aria-modal="true"
       aria-label={ label }
@@ -199,14 +222,21 @@ export default function ImageViewer({
       { ...restProps }
     >
       <div className="image-viewer-bar">
-        <span className="image-viewer-count">{ `${index + 1} of ${images.length}` }</span>
-        { image.caption ? <span className="image-viewer-caption">{ image.caption }</span> : null }
+        <span className="image-viewer-count">{ all ? `${images.length} photos` : `${index + 1} of ${images.length}` }</span>
+        { image.caption && !all ? <span className="image-viewer-caption">{ image.caption }</span> : null }
         <div className="image-viewer-tools">
-          <Button type="ghost" tone="muted" icon="zoom-out" aria-label="Zoom out" disabled={ !zoomed } onClick={ () => zoomTo(stepZoom(view.scale, -1)) } />
-          <output className="image-viewer-zoom" aria-live="polite">{ percentOf(view) }</output>
-          <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ view.scale >= MAX_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, 1)) } />
-          <Button type="ghost" size="small" disabled={ !zoomed } onClick={ () => setView(FIT) }>Fit</Button>
-          { actions.map((action) => (
+          { offerAll ? (
+            <Button type="ghost" size="small" icon="grid" onClick={ () => setAll((a) => !a) }>{ all ? 'Back to Photo' : 'All Photos' }</Button>
+          ) : null }
+          { all ? null : (
+            <>
+              <Button type="ghost" tone="muted" icon="zoom-out" aria-label="Zoom out" disabled={ !zoomed } onClick={ () => zoomTo(stepZoom(view.scale, -1)) } />
+              <output className="image-viewer-zoom" aria-live="polite">{ percentOf(view) }</output>
+              <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ view.scale >= MAX_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, 1)) } />
+              <Button type="ghost" size="small" disabled={ !zoomed } onClick={ () => setView(FIT) }>Fit</Button>
+            </>
+          ) }
+          { all ? null : actions.map((action) => (
             <Button key={ action.key } type="ghost" size="small" icon={ action.icon } aria-keyshortcuts={ action.key } onClick={ () => action.onAction(index) }>
               { action.label }
             </Button>
@@ -215,8 +245,25 @@ export default function ImageViewer({
           <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
         </div>
       </div>
+      { all ? (
+        <div ref={ allRef } className="image-viewer-all" role="group" aria-label="All photos">
+          { images.map((each, i) => (
+            <button
+              key={ i }
+              type="button"
+              className="image-viewer-tile"
+              aria-current={ i === index ? 'true' : undefined }
+              onClick={ () => { setAll(false); onIndexChange?.(i); } }
+            >
+              <img src={ each.thumb ?? each.src } alt="" draggable={ false } />
+              <span className="image-viewer-tile-name">{ each.alt }</span>
+            </button>
+          )) }
+        </div>
+      ) : null }
       <div
         ref={ stageRef }
+        hidden={ all }
         className="image-viewer-stage"
         data-zoomed={ zoomed ? 'true' : 'false' }
         onPointerDown={ onPointerDown }
@@ -226,7 +273,7 @@ export default function ImageViewer({
       >
         <img className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } />
       </div>
-      { images.length > 1 ? (
+      { images.length > 1 && !all ? (
         <div ref={ stripRef } className="image-viewer-strip" role="group" aria-label="All photos">
           { images.map((each, i) => (
             <button
@@ -242,7 +289,8 @@ export default function ImageViewer({
           )) }
         </div>
       ) : null }
-      { images.length > 1 ? (
+      { withAside ? <aside className="image-viewer-aside" aria-label="About this photo">{ aside }</aside> : null }
+      { images.length > 1 && !all ? (
         <>
           <Button className="image-viewer-previous" type="secondary" shape="round" icon="chevron-left" aria-label="Previous photo" onClick={ () => go(-1) } />
           <Button className="image-viewer-next" type="secondary" shape="round" icon="chevron-right" aria-label="Next photo" onClick={ () => go(1) } />

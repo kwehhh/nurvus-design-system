@@ -47,6 +47,10 @@ export interface ImageViewerProps extends ElementProps {
   label?: string;
   /** Commands of your own, each with a key. */
   actions?: ImageViewerAction[];
+  /** A panel at the right about the photo shown (60rem windows and wider), as the React one's. */
+  aside?: Child;
+  /** Offer All Photos in the bar: every photo at once; a click asks for it through onIndexChange. */
+  grid?: boolean;
   /** Appends it to this element when it is made, e.g. document.body. */
   mountEl?: Element;
 }
@@ -61,7 +65,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   let opener: Element | null = null;
   return updatable((current: ImageViewerProps) => {
     const {
-      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', actions = [], className, events, ...rest
+      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', actions = [], aside, grid = false, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -73,6 +77,11 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
 
     let view: ImageView = FIT;
     let showKeys = false;
+    // All Photos: every photo at once, made when asked for and taken away on the way back.
+    let all = false;
+    let allView: HTMLElement | null = null;
+    const offerAll = grid && images.length > 1;
+    const withAside = aside !== undefined && aside !== null;
     let pointer: { x: number; y: number } | null = null;
     let drag: { startX: number; startY: number; viewX: number; viewY: number; moved: boolean } | null = null;
 
@@ -83,6 +92,13 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: false, onClick: () => zoomTo(stepZoom(view.scale, 1)) });
     const fit = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => show(FIT), children: 'Fit' });
     const keysButton = Button({ type: 'ghost', tone: 'muted', icon: 'help', 'aria-label': 'Keys', 'aria-expanded': false, onClick: () => toggleKeys() });
+    const allButton = offerAll ? Button({ type: 'ghost', size: 'small', icon: 'grid', onClick: () => toggleAll(), children: 'All Photos' }) : null;
+    const actionButtons = actions.map((action) => Button({
+      type: 'ghost', size: 'small', icon: action.icon, 'aria-keyshortcuts': action.key, onClick: () => action.onAction(index), children: action.label,
+    }));
+    const count = spawn({ tag: 'span', className: 'image-viewer-count', children: `${index + 1} of ${images.length}` });
+    const caption = image.caption ? spawn({ tag: 'span', className: 'image-viewer-caption', children: image.caption }) : null;
+    const asideEl = withAside ? spawn({ tag: 'aside', className: 'image-viewer-aside', 'aria-label': 'About this photo', children: aside }) : null;
 
     const img = spawn<HTMLImageElement>({ tag: 'img', className: 'image-viewer-image', src: image.src, alt: image.alt, draggable: false, style: { transform: transformOf(FIT) } });
     const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', children: img });
@@ -117,6 +133,38 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const zoomTo = (scale: number, at?: { x: number; y: number }) => {
       const b = box();
       show(zoomAt(view, scale, at ? at.x - b.left : b.width / 2, at ? at.y - b.top : b.height / 2, b.width, b.height));
+    };
+    // In All Photos the tiles take the stage's place; the strip, the arrows, the aside and the zoom are put away.
+    const toggleAll = () => {
+      all = !all;
+      const away = [stage, caption, asideEl, zoomOut, readout, zoomIn, fit, ...actionButtons, ...root.querySelectorAll<HTMLElement>('.image-viewer-strip, .image-viewer-previous, .image-viewer-next')];
+      away.forEach((el) => { if (el) el.hidden = all; });
+      root.classList.toggle('image-viewer-with-aside', withAside && !all);
+      count.textContent = all ? `${images.length} photos` : `${index + 1} of ${images.length}`;
+      // The button's words are the text beside its icon.
+      const words = allButton ? [...allButton.childNodes].find((n) => n.nodeType === Node.TEXT_NODE) : undefined;
+      if (words) words.textContent = all ? 'Back to Photo' : 'All Photos';
+      if (all) {
+        allView = spawn<HTMLDivElement>({
+          className: 'image-viewer-all',
+          role: 'group',
+          'aria-label': 'All photos',
+          children: images.map((each, i) => ({
+            tag: 'button',
+            type: 'button',
+            className: 'image-viewer-tile',
+            'aria-current': i === index ? 'true' : undefined,
+            events: { click: () => onIndexChange?.(i) },
+            children: [{ tag: 'img', src: each.thumb ?? each.src, alt: '', draggable: false }, { tag: 'span', className: 'image-viewer-tile-name', children: each.alt }],
+          })),
+        });
+        stage.before(allView);
+        allView.querySelector<HTMLElement>('[aria-current="true"]')?.focus();
+      } else {
+        allView?.remove();
+        allView = null;
+        root.focus({ preventScroll: true });
+      }
     };
     const toggleKeys = () => {
       showKeys = !showKeys;
@@ -159,7 +207,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
 
     const root = spawn<HTMLDivElement>({
       ...rest,
-      className: classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX),
+      className: classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX, { 'image-viewer-with-aside': withAside }),
       role: 'dialog',
       'aria-modal': 'true',
       'aria-label': label,
@@ -171,6 +219,9 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
           if (own && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); own.onAction(index); return; }
           const command = viewerCommand(event);
           if (command === 'close' && showKeys) { event.preventDefault(); toggleKeys(); return; }
+          // Esc in All Photos goes back to the photo; nothing else pages or zooms under the tiles.
+          if (all && command === 'close') { event.preventDefault(); toggleAll(); return; }
+          if (all && command !== null && command !== 'keys') return;
           if (command === null || command === 'close') { dialogKeydown(event, node, onClose); return; }
           event.preventDefault();
           if (command === 'previous') go(-1);
@@ -186,15 +237,14 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
         {
           className: 'image-viewer-bar',
           children: [
-            { tag: 'span', className: 'image-viewer-count', children: `${index + 1} of ${images.length}` },
-            image.caption ? { tag: 'span', className: 'image-viewer-caption', children: image.caption } : null,
+            count,
+            caption,
             {
               className: 'image-viewer-tools',
               children: [
+                allButton,
                 zoomOut, readout, zoomIn, fit,
-                ...actions.map((action) => Button({
-                  type: 'ghost', size: 'small', icon: action.icon, 'aria-keyshortcuts': action.key, onClick: () => action.onAction(index), children: action.label,
-                })),
+                ...actionButtons,
                 keysButton,
                 Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => onClose?.() }),
               ],
@@ -219,6 +269,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
             })),
           }
           : null,
+        asideEl,
         ...(images.length > 1
           ? [
             Button({ className: 'image-viewer-previous', type: 'secondary', shape: 'round', icon: 'chevron-left', 'aria-label': 'Previous photo', onClick: () => go(-1) }),

@@ -144,6 +144,85 @@
     dd { color: var(--nv-text-muted); }
   }
 
+  // The aside: a column at the right, beside the photo, its whole height under the bar. The arrows and the Keys
+  // panel move in from it. On a window under 60rem it is not drawn, and the photo has the width.
+  &.image-viewer-with-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+
+    .image-viewer-bar { grid-column: 1 / -1; }
+    .image-viewer-stage { grid-column: 1; grid-row: 2; }
+    .image-viewer-strip { grid-column: 1; grid-row: 3; }
+    .image-viewer-next { right: calc(20rem + #{$--space--16}); }
+    .image-viewer-keys { right: calc(20rem + #{$--space--16}); }
+  }
+
+  .image-viewer-aside {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    overflow-y: auto;
+    padding: $--space--24;
+    border-left: 1px solid var(--nv-border);
+    background: var(--nv-bg);
+  }
+
+  @media (max-width: 60rem) {
+    &.image-viewer-with-aside { display: flex; }
+    &.image-viewer-with-aside .image-viewer-next { right: $--space--16; }
+    &.image-viewer-with-aside .image-viewer-keys { right: $--space--16; }
+    .image-viewer-aside { display: none; }
+  }
+
+  // All Photos: every photo at once, as tiles that wrap; the one that was shown ringed in the accent.
+  .image-viewer-all {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    align-content: start;
+    gap: $--space--16;
+    padding: $--space--24;
+  }
+
+  // Put away in All Photos (Respawn hides what React leaves out): a button's own display must not undo hidden.
+  [hidden] { display: none; }
+
+  .image-viewer-tile {
+    display: grid;
+    gap: $--space--4;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--nv-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--nv-border);
+      border-radius: $--radius--12;
+      background: var(--nv-bg);
+    }
+
+    &[aria-current="true"] img { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+    &:focus-visible { outline: none; }
+    &:focus-visible img { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+  }
+
+  .image-viewer-tile-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .image-viewer-image { transition: none; }
   }

@@ -2,7 +2,7 @@
 @import "../../styles/tokens.scss";
 
 // Nothing of its own until files are over it: what it wraps is drawn as ever. Then a dashed outline in
-// the accent and the accent's wash cover it, with what a drop does in the middle. The outline takes no
+// the accent and the accent's wash cover it (opaque: the words under it would cross the label), with what a drop does in the middle. The outline takes no
 // pointer, so the drag still reaches the zone under it and the depth count stays right.
 .#{$cls-prefix}.drop-zone {
   position: relative;
@@ -18,7 +18,9 @@
     padding: $--space--8;
     border: 2px dashed var(--nv-accent);
     border-radius: $--radius--12;
-    background: var(--nv-accent-soft);
+    // The page's own colour under the wash, so the words of what it covers do not show through the label.
+    background-color: var(--nv-bg);
+    background-image: linear-gradient(var(--nv-accent-soft), var(--nv-accent-soft));
     color: var(--nv-accent);
     font-weight: 600;
     text-align: center;

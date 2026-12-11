@@ -266,6 +266,7 @@ export const COMPONENT_A11Y = {
       '2.5.7': 'Nothing needs a drag: a click zooms in where it was (so any part can be reached), − + and Fit step the zoom, and the keys do the same.',
       '4.1.2': 'role="dialog" with aria-modal and a name; every icon button is named; the zoom level is an <output> read when it changes; an action names its key in aria-keyshortcuts.',
     },
+    note: 'The aside is a complementary landmark named "About this photo". All Photos is a group of buttons, each named by the photo\'s alt text, the one that was shown marked aria-current; it opens with focus on that one, and Esc goes back to the photo.',
   },
   Kbd: {
     meets: {
