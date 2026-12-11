@@ -18,6 +18,8 @@ export interface ImageViewerImage {
   alt: string;
   /** A line in the bar while it is shown: its name, a place, a time. */
   caption?: React.ReactNode;
+  /** A small copy for the strip along the bottom; `src` when there is none. */
+  thumb?: string;
 }
 
 export interface ImageViewerAction {
@@ -50,8 +52,8 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 
 /**
  * Photos, full screen, to look at closely: zoom in where you click and drag
- * to move around; − and + and Fit in the bar; ← → for the next photo; keys
- * for everything (? shows them). A modal dialog: Tab stays inside, Esc
+ * to move around; − and + and Fit in the bar; ← → for the next photo, or a
+ * click on one in the strip along the bottom; keys for everything (? shows them). A modal dialog: Tab stays inside, Esc
  * closes, and focus goes back to what opened it.
  *
  * Controlled, like a Sheet: it shows `images[index]`, and asks for another
@@ -65,13 +67,17 @@ export default function ImageViewer({
   const [showKeys, setShowKeys] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
   const drag = useRef<{ startX: number; startY: number; viewX: number; viewY: number; moved: boolean } | null>(null);
   const opener = useRef<Element | null>(null);
   const open = image !== null;
 
-  // Each photo starts at Fit.
-  useEffect(() => { setView(FIT); }, [index]);
+  // Each photo starts at Fit, and its thumbnail in the strip is in view.
+  useEffect(() => {
+    setView(FIT);
+    stripRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }, [index]);
 
   useEffect(() => {
     if (open) {
@@ -220,6 +226,22 @@ export default function ImageViewer({
       >
         <img className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } />
       </div>
+      { images.length > 1 ? (
+        <div ref={ stripRef } className="image-viewer-strip" role="group" aria-label="All photos">
+          { images.map((each, i) => (
+            <button
+              key={ i }
+              type="button"
+              className="image-viewer-thumb"
+              aria-label={ each.alt }
+              aria-current={ i === index ? 'true' : undefined }
+              onClick={ () => onIndexChange?.(i) }
+            >
+              <img src={ each.thumb ?? each.src } alt="" draggable={ false } />
+            </button>
+          )) }
+        </div>
+      ) : null }
       { images.length > 1 ? (
         <>
           <Button className="image-viewer-previous" type="secondary" shape="round" icon="chevron-left" aria-label="Previous photo" onClick={ () => go(-1) } />

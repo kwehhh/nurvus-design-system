@@ -91,6 +91,34 @@
   .image-viewer-previous { left: $--space--16; }
   .image-viewer-next { right: $--space--16; }
 
+  // Every photo, small, along the bottom: a click goes to it. The one shown
+  // carries the accent ring; the strip scrolls sideways when they do not fit.
+  .image-viewer-strip {
+    display: flex;
+    gap: $--space--8;
+    padding: $--space--8 $--space--16;
+    overflow-x: auto;
+    border-top: 1px solid var(--nv-border);
+    background: var(--nv-bg);
+  }
+
+  .image-viewer-thumb {
+    flex: none;
+    width: $--space--64;
+    height: $--space--48;
+    padding: 0;
+    border: 1px solid var(--nv-border);
+    border-radius: $--radius--8;
+    overflow: hidden;
+    background: var(--nv-bg-deep);
+    cursor: pointer;
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    &[aria-current="true"] { border-color: var(--nv-accent); box-shadow: 0 0 0 1px var(--nv-accent); }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+  }
+
   // The Keys panel: a card at the top right, over the photo.
   .image-viewer-keys {
     position: absolute;

@@ -19,6 +19,8 @@ export interface ImageViewerImage {
   alt: string;
   /** A line in the bar while it is shown. */
   caption?: Child;
+  /** A small copy for the strip along the bottom; `src` when there is none. */
+  thumb?: string;
 }
 
 export interface ImageViewerAction {
@@ -200,6 +202,23 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
           ],
         },
         stage,
+        // Every photo, small, along the bottom: a click goes to it; the one shown is aria-current.
+        images.length > 1
+          ? {
+            className: 'image-viewer-strip',
+            role: 'group',
+            'aria-label': 'All photos',
+            children: images.map((each, i) => ({
+              tag: 'button',
+              type: 'button',
+              className: 'image-viewer-thumb',
+              'aria-label': each.alt,
+              'aria-current': i === index ? 'true' : undefined,
+              events: { click: () => onIndexChange?.(i) },
+              children: { tag: 'img', src: each.thumb ?? each.src, alt: '', draggable: false },
+            })),
+          }
+          : null,
         ...(images.length > 1
           ? [
             Button({ className: 'image-viewer-previous', type: 'secondary', shape: 'round', icon: 'chevron-left', 'aria-label': 'Previous photo', onClick: () => go(-1) }),
@@ -210,6 +229,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     });
 
     focusDialog(root);
+    root.querySelector('.image-viewer-strip [aria-current="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     return root;
   }, props);
 }
