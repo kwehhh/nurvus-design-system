@@ -3,7 +3,7 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, wheelScale, zoomAt,
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, wheelScale, zoomAt,
 } from '../imageViewer';
 import Button from './Button';
 import Kbd from './Kbd';
@@ -124,9 +124,9 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       img.style.transform = transformOf(view);
       readout.textContent = percentOf(view);
       stage.setAttribute('data-zoomed', String(view.scale > 1));
-      (zoomOut as HTMLButtonElement).disabled = view.scale <= 1;
+      (zoomOut as HTMLButtonElement).disabled = view.scale <= MIN_ZOOM;
       (zoomIn as HTMLButtonElement).disabled = view.scale >= MAX_ZOOM;
-      (fit as HTMLButtonElement).disabled = view.scale <= 1;
+      (fit as HTMLButtonElement).disabled = view.scale === 1;
       // A focused button just disabled (Fit, − at 100%) drops focus to the page: back to the viewer.
       if (root.isConnected && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
     };
@@ -193,7 +193,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       const d = drag;
       drag = null;
       if (!d || d.moved) return;
-      if (view.scale > 1) show(FIT);
+      if (view.scale !== 1) show(FIT);
       else zoomTo(2, { x: event.clientX, y: event.clientY });
     });
     stage.addEventListener('pointercancel', () => { drag = null; });

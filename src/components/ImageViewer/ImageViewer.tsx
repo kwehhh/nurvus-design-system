@@ -7,7 +7,7 @@ import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, wheelScale, zoomAt,
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, wheelScale, zoomAt,
 } from '../../imageViewer';
 import './ImageViewer.scss';
 
@@ -198,15 +198,17 @@ export default function ImageViewer({
       setView((v) => clampView({ ...v, x: d.viewX + dx, y: d.viewY + dy }, b.width, b.height));
     }
   };
-  // A click (no drag) zooms in where it was; a click on a zoomed photo goes back to Fit.
+  // A click (no drag) zooms in where it was; a click on a photo zoomed in or out goes back to Fit.
   const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     drag.current = null;
     if (!d || d.moved) return;
-    if (view.scale > 1) setView(FIT);
+    if (view.scale !== 1) setView(FIT);
     else zoomTo(2, { x: event.clientX, y: event.clientY });
   };
+  // Zoomed in: it moves under a drag. Fit: the whole photo, as it opens.
   const zoomed = view.scale > 1;
+  const atFit = view.scale === 1;
   const offerAll = grid && images.length > 1;
   const withAside = aside !== undefined && aside !== null && !all;
 
@@ -230,10 +232,10 @@ export default function ImageViewer({
           ) : null }
           { all ? null : (
             <>
-              <Button type="ghost" tone="muted" icon="zoom-out" aria-label="Zoom out" disabled={ !zoomed } onClick={ () => zoomTo(stepZoom(view.scale, -1)) } />
+              <Button type="ghost" tone="muted" icon="zoom-out" aria-label="Zoom out" disabled={ view.scale <= MIN_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, -1)) } />
               <output className="image-viewer-zoom" aria-live="polite">{ percentOf(view) }</output>
               <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ view.scale >= MAX_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, 1)) } />
-              <Button type="ghost" size="small" disabled={ !zoomed } onClick={ () => setView(FIT) }>Fit</Button>
+              <Button type="ghost" size="small" disabled={ atFit } onClick={ () => setView(FIT) }>Fit</Button>
             </>
           ) }
           { all ? null : actions.map((action) => (

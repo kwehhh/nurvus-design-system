@@ -2,11 +2,15 @@
 // React here): the zoom steps, zooming about a point, keeping the photo over
 // the stage, and what each key does.
 
-/** The closest it zooms: 400%. */
-export const MAX_ZOOM = 4;
+/**
+ * How far out and how close it zooms, of Fit: 10% and 800%, Image Slicer's range (FieldRun, John, 11 Dec 2026: "can
+ * we follow the limits set by image slicer? was it like 10% to 800%"). It stopped at Fit and 400%.
+ */
+export const MIN_ZOOM = 0.1;
+export const MAX_ZOOM = 8;
 
-/** Fit, then the steps the − and + buttons and keys move through. */
-export const ZOOM_STEPS = [1, 1.5, 2, 3, MAX_ZOOM];
+/** The steps the − and + buttons and keys move through, Fit (1) among them: Image Slicer's CANVAS_ZOOM_STEPS. */
+export const ZOOM_STEPS = [MIN_ZOOM, 0.25, 0.5, 1, 2, 4, MAX_ZOOM];
 
 /** Where the photo is: its scale, and how far it is moved (px, from the stage's top left). */
 export interface ImageView { scale: number; x: number; y: number }
@@ -14,10 +18,14 @@ export interface ImageView { scale: number; x: number; y: number }
 /** The whole photo in the stage. */
 export const FIT: ImageView = { scale: 1, x: 0, y: 0 };
 
-/** Keeps a zoomed photo covering the stage (no gap at an edge); at 1 it is Fit. */
+/**
+ * Keeps a photo zoomed in covering the stage (no gap at an edge), and one zoomed out in the middle of it: smaller
+ * than the stage, there is nothing to move it to. At 1 it is Fit.
+ */
 export function clampView(view: ImageView, width: number, height: number): ImageView {
-  const scale = Math.min(Math.max(view.scale, 1), MAX_ZOOM);
+  const scale = Math.min(Math.max(view.scale, MIN_ZOOM), MAX_ZOOM);
   if (scale === 1) return FIT;
+  if (scale < 1) return { scale, x: (width * (1 - scale)) / 2, y: (height * (1 - scale)) / 2 };
   return {
     scale,
     x: Math.min(0, Math.max(width * (1 - scale), view.x)),
@@ -34,7 +42,7 @@ export function zoomAt(view: ImageView, scale: number, px: number, py: number, w
 /** The next step in (1) or out (-1) from a scale. */
 export function stepZoom(scale: number, direction: 1 | -1): number {
   if (direction > 0) return ZOOM_STEPS.find((s) => s > scale + 0.001) ?? MAX_ZOOM;
-  return [...ZOOM_STEPS].reverse().find((s) => s < scale - 0.001) ?? 1;
+  return [...ZOOM_STEPS].reverse().find((s) => s < scale - 0.001) ?? MIN_ZOOM;
 }
 
 /** The CSS transform for a view (transform-origin is the top left). */
@@ -103,7 +111,7 @@ export function wheelScale(
   if (event.deltaMode === 1) dy *= 16; // lines
   else if (event.deltaMode === 2) dy *= 800; // pages
   const intensity = (Math.LN2 / 500) * (pinch && Math.abs(dy) < 50 ? 10 : 1);
-  return Math.min(Math.max(scale * Math.exp(-dy * intensity), 1), MAX_ZOOM);
+  return Math.min(Math.max(scale * Math.exp(-dy * intensity), MIN_ZOOM), MAX_ZOOM);
 }
 
 /** A click that moved less than this (px) is a click, not a drag. */
