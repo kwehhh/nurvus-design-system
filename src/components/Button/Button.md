@@ -1,3 +1,18 @@
+**Which type, when.** Pick a button by what pressing it does, not by how loud it should look. Read down: the first row that fits is the one (John, 12 Dec 2026: "you need to work on the button docs... so Stop asking should be the red ghost button, send again, should be primary button").
+
+| Pressing it… | Type | Looks | For example |
+|---|---|---|---|
+| does the one thing to do next, here | `primary` | filled with the accent | Create Run, Approve Photos, Send Again while an answer is awaited |
+| does something else beside it, or closes without doing it | `secondary` | a box, no fill | Preview Their Page, Cancel, Keep It |
+| deletes something that does not come back, after a confirm; and that confirm's go-ahead | `danger` | filled red | Delete Account, Remove Template, the confirm's Cancel Request |
+| calls off something still going, or removes among words where a box would shout | `ghost` + `tone="danger"` | red words, no box | Cancel Request, Stop Sharing, a toolbar's Remove |
+| is a small action among words: a toolbar, a header, under a label | `ghost` | words, no box | Change, Reassign, See Pricing |
+| should be found where there is nothing yet | `ghost` + `tone="accent"` | blue words | + Add a Licence on an empty list |
+| is a quiet control beside content | `ghost` + `tone="muted"` | grey words, or a grey icon alone | a row's ×, + Describe It |
+| belongs to one field, at the end of its label | [LinkButton](#/Components/LinkButton) | the accent's words, underlined when hovered | + New Template, + Add Their Name |
+
+A ghost that sits under a label or in a column of text takes `flush`, so its words line up with the text around it (Flush, below).
+
 **Which size, when.** The five heights step by 8px (24, 32, 40, 48, 56), on the [spacing grid](#/Foundations/Spacing). Pick the size by where the button sits:
 
 | Size | Height | Use it for |
@@ -16,6 +31,7 @@
 
 - **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`, a sheet's or a form's Cancel too: a box of its own at the action's size, as a confirm's Keep It is (John, 8 Dec 2026). A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
 - **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: filled red with white words, built the way `primary` is (`danger-fill` with `on-danger`, checked at 4.5:1 in every theme). Pressing it opens a confirm that says what goes ("Remove your photo?"), with the same danger button to go ahead, then a secondary to keep it (Keep It). Beside the view's primary it keeps its red too, last in the row: Save Changes, Cancel, then Remove Template ([Patterns → Actions](#/Patterns/Actions); John, 10 Dec 2026: "remove template should be red, also add a cancel button"; it was `secondary` there from 8 Dec). Beside the thing it removes, next to a quiet action of its own (a photo's Change Photo, then Remove), it keeps its red, `type="danger"`: Change Photo is the secondary beside it, so nothing filled competes (John, 9 Dec 2026: "Make the remove buttons actual red buttons.. no ghost button", in place of the red ghost he took on 8 Dec, option 12a). It still asks first.
+- **Calling off is a red ghost; deleting is filled red.** Withdrawing something still going, which can be asked again (Cancel Request, Stop Sharing), is `type="ghost" tone="danger"`: red, because it undoes; without a box, because it is not the next thing to do. It still asks first, and the confirm's go-ahead is the filled `danger`, then a `secondary` to keep it (Keep Asking). Deleting something that does not come back stays the filled `danger` (above). (John, 12 Dec 2026, of a card's Stop Asking: "should be the red ghost button, send again, should be primary button"; and "not clear what stop asking button does... a different name or description may be needed": name it by what stops, Cancel Request, and let the confirm say what happens.)
 - **Among words, `ghost`.** A button in a toolbar or a line of text, or a link that stands alone (See Pricing, a footer's links) is `type="ghost"`: no fill, its words in `text`. Hovered, the words' own color washes over it at 8%; pressed, 14%: the steps `secondary` takes from its own 8% (Material calls this wash a state layer). Disabled, it fades to half, like every control. Every theme checks the words at 4.5:1 on both washes, on the page and on a card, when the themes are built. One that takes you to another page is a link: give it `href` (it is made as an `<a>`, see below). A link inside a sentence stays a [Link](#/Components/Link).
 - **An action that should read as a link is a [LinkButton](#/Components/LinkButton).** No box in any state, the accent's words underlined when hovered: for a small action that belongs to one thing, at the end of a field's label (+ New Template, Use My Location). Beside other buttons, keep a ghost Button, so the row shares a height.
 - **A ghost's tone, when its words matter.** `tone="accent"` gives a ghost blue words, for an action that should be found: + Add a Licence on a list with nothing in it. Hovered and pressed they darken toward the text (86%, then 74%) over the accent at 8% and 14%, so they only get clearer: 4.91:1 or better in every theme, on the page and on a card. `tone="danger"` gives it red words, built the same way with the red (4.99:1 or better: Apollo White on a card), for a remove among words, where a box would not fit: in a toolbar or a line of text. Beside what it removes, a remove is the filled `danger` (above). `tone="muted"` gives it grey words (`text-muted`, 5.73:1 or better), for a quiet control beside content: + Describe It under a shot; an icon alone takes `text-subtle` (3.10:1 or better: an icon is not text, WCAG 1.4.11 asks 3:1), a row's remove × or a header's bell (John, 8 Dec 2026: "treat it as a ghost icon button"). Hovered and pressed, a grey ghost takes the text's wash at 8% and 14%, as a plain ghost does, not its own grey's: in a dark theme the grey's was too faint to see (John, 8 Dec 2026, of the bell in Tokyo Neon: "I dont see any hover or pressed state"). Both are checked in every theme when the themes are built (John, 8 Dec 2026: "the blue action looks better and more noticeable", and of the grey ×: "I prefer the before X color").
@@ -110,6 +126,55 @@ import { Button, Layout } from '@nurvus/ui';
   <Button type="ghost" icon="add">New Template</Button>
   <Button type="ghost" disabled={ true }>Clear Template</Button>
 </Layout>
+```
+
+### Flush
+A ghost under a label or in a column of text lines up with that text when it is `flush`: the padding is still there, so the hover wash keeps its room, but it hangs outside the line (a negative margin at each side the size of the padding). Without it, the words sit one padding in from the column, which reads as a mistake (John, 12 Dec 2026: "how do people generally deal with ghost buttons being indented because there is padding on the button so text is not aligned?"). Radix Themes draws every ghost button this way ([its Button](https://www.radix-ui.com/themes/docs/components/button): "they use a negative margin to optically align themselves against their siblings while maintaining the padding in active and hover states"; [button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)). The design system owns the margin, so a page never writes one. Only a ghost with words takes it; leave it off in a row of buttons, where the boxes should line up instead. Point at each Change to see the wash.
+```jsx
+import { Button, Layout, Text } from '@nurvus/ui';
+
+const Column = ({ flush }) => (
+  <div style={ { display: 'grid', gap: 4, justifyItems: 'start' } }>
+    <Text variant="caption" tone="muted">Owner</Text>
+    <Text variant="body" weight="semibold">Chris Test</Text>
+    <Text variant="caption" tone="muted">Answers for it</Text>
+    <Button type="ghost" size="small" flush={ flush }>Change</Button>
+    <Text variant="caption" tone="muted">{ flush ? 'flush: the words line up' : 'not flush: one padding in' }</Text>
+  </div>
+);
+
+<Layout display="flex" itemSpacing={ 16 }>
+  <Column flush={ false } />
+  <Column flush={ true } />
+</Layout>
+```
+
+### One Card, Each Kind
+The table at the top on one card: waiting on someone's answer, Send Again is the one thing to do next (`primary`), Preview Their Page is beside it (`secondary`), and Cancel Request calls it off (`ghost`, `tone="danger"`). Its confirm says what stops, then goes ahead with the filled `danger` or keeps it with a `secondary`.
+```jsx
+import { Button, Layout, Panel, Tag, Text } from '@nurvus/ui';
+
+<div style={ { display: 'grid', gap: 16, maxWidth: 560 } }>
+  <Panel>
+    <div style={ { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 } }>
+      <Tag>Waiting</Tag>
+      <Text variant="body" weight="semibold" style={ { flex: 1 } }>Waiting for Dana Lee</Text>
+      <Button type="ghost" tone="danger">Cancel Request</Button>
+    </div>
+    <Text as="p" variant="caption" tone="muted">We emailed Dana Lee a link of their own, to approve the photos or say what to change.</Text>
+    <Layout display="flex" itemSpacing={ 8 } style={ { marginTop: 12 } }>
+      <Button type="primary">Send Again</Button>
+      <Button type="secondary">Preview Their Page</Button>
+    </Layout>
+  </Panel>
+  <Panel title="Cancel the Request to Dana Lee?">
+    <Text as="p" variant="body" tone="muted">Their link stops working: they can't approve or comment any more. You can ask them, or someone else, again at any time.</Text>
+    <Layout display="flex" itemSpacing={ 8 } style={ { marginTop: 12 } }>
+      <Button type="danger">Cancel Request</Button>
+      <Button type="secondary">Keep Asking</Button>
+    </Layout>
+  </Panel>
+</div>
 ```
 
 ### Ghost Tones

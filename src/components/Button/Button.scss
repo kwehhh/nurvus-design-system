@@ -261,6 +261,13 @@
         padding: 0;
       }
 
+      // Flush: a ghost's words line up with the text around them; its padding hangs outside the line, so the hover wash
+      // keeps its room (Radix Themes' ghost, button.css: margin less the ghost padding). John, 12 Dec 2026: "how do
+      // people generally deal with ghost buttons being indented because there is padding on the button".
+      &[data-flush] {
+        margin-inline: calc(-1 * #{map.get($m, "padding-x")});
+      }
+
       // Round: corners of half its height, a circle for an icon alone, a pill with words (8 Dec 2026, John:
       // "I actually prefer the curved buttons ... can we add them to NURVUS").
       &[data-shape="round"] {

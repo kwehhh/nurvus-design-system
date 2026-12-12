@@ -32,6 +32,13 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
   /** `round`: corners of half its height: a circle for an icon alone, a pill with words. For buttons that float over a photo or a map (a viewer's Close, Previous, Next). */
   shape?: ButtonShape;
   /**
+   * With ghost and words: its words line up with the text above and below it, as a word in that column would. The
+   * padding stays, so the hover wash keeps its room, but hangs outside the line: a negative margin at each side the
+   * size of that padding, as Radix Themes draws every ghost button. For a ghost under a label or in a column of text
+   * (a card's Change under Owner). Ignored on other types and on an icon alone.
+   */
+  flush?: boolean;
+  /**
    * An icon alone drawn larger than its size's own (16, or 20 on the two big ones), in px: for an icon that is the
    * control's whole meaning in a bar, a header's bell at 20. Its line stays 2px and its square stays its size's, so the
    * row and the finger keep their measure. Ignored with a label: words set the icon's size.
@@ -94,6 +101,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   tone = 'default',
   shape = 'default',
   iconSize,
+  flush = false,
   ...restProps
 }, ref) {
   // A link does not wait (see `loading`).
@@ -113,6 +121,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     ...(tone !== 'default' ? { 'data-tone': tone } : null),
     ...(shape !== 'default' ? { 'data-shape': shape } : null),
     ...(icon && iconAlone(children) ? { 'data-icon-only': '' } : null),
+    // Flush is a ghost's with words only (see `flush`).
+    ...(flush && type === 'ghost' && !(icon && iconAlone(children)) ? { 'data-flush': '' } : null),
   };
   if (href !== undefined) {
     // A link drawn as a button. A link can't be disabled, so `disabled` is left off it.

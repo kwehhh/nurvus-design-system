@@ -33,6 +33,8 @@ export interface ButtonProps extends ElementProps {
   shape?: ButtonShape;
   /** An icon alone drawn larger, in px (a header's bell at 20); its line stays 2px, its square its size's. As the React Button. */
   iconSize?: number;
+  /** With ghost and words: its words line up with the text around it; the padding hangs outside the line. As the React Button. */
+  flush?: boolean;
   /** Working: the button keeps its size, its words fade and a ring turns in their place; clicks are ignored; aria-busy. Not for a link. As the React Button. */
   loading?: boolean;
   /** Content to render inside the button. */
@@ -45,7 +47,7 @@ const ICON_SIZE = (size: ButtonSize) => `${sizes[size].icon / 16}rem`;
 
 /** A `<button>`, or an `<a>` with href. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
-  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', iconSize, ...rest }: ButtonProps) => {
+  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', iconSize, flush = false, ...rest }: ButtonProps) => {
     const link = href !== undefined;
     if (link) delete (rest as { disabled?: unknown }).disabled;
     // A link does not wait; a busy button stays focusable but a click does nothing.
@@ -59,6 +61,7 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
       ...(tone !== 'default' ? { 'data-tone': tone } : null),
       ...(shape !== 'default' ? { 'data-shape': shape } : null),
       ...(icon && iconAlone(children) ? { 'data-icon-only': '' } : null),
+      ...(flush && type === 'ghost' && !(icon && iconAlone(children)) ? { 'data-flush': '' } : null),
       ...(link ? { href } : { type: htmlType }),
       ...rest,
       ...(busy ? { 'data-loading': 'true', 'aria-busy': true, 'aria-disabled': true, onClick: (event: MouseEvent) => event.preventDefault() } : null),
