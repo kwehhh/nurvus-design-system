@@ -28,15 +28,31 @@ const RequestChanges = () => {
 
 ### Beside the Page
 `side="right"`: it slides in from the window's right edge, its whole height and at most 25rem wide (the whole width on a narrow screen), for a list to look at beside the page, such as a desk's notifications (John, 8 Dec 2026: FieldRun's notifications, "a sidebar swipe over panel"). Nothing at its foot says how to leave it, so a Close sits beside its title; Esc and a click on the page behind close it too, and focus goes back to the button that opened it.
+
+**A notice's row** (John, 12 Dec 2026, FieldRun: "this style is good perfect... document on NURVUS"). What it is about comes first, small and muted, as a mail list puts the sender first, so a list read down its first lines finds a thing by name; when it happened sits at the right of that line. Then what happened, in `semibold` while it is unread (`medium` once read), then up to two lines of detail. An unread one has a dot before the row, in the accent, where Mail and Messages put it, and its name for a screen reader ends "Unread". A notice about nothing in particular starts with what happened. Opening a row marks it read and goes where it points.
 ```jsx
 import React from 'react';
-import { Button, Layout, Sheet, Text } from '@nurvus/ui';
+import { Button, Sheet, Text } from '@nurvus/ui';
 
 const NOTICES = [
-  ['Dana Ruiz sent the photos', 'Method Juice install is ready to approve.'],
-  ['Kamil accepted a run', 'Blade sign at 7 Water St, due Friday.'],
-  ['A message on Pylon sign', '“Gate code is 4471, the lot is round the back.”'],
+  { about: 'Method Juice install', time: '2m ago', title: 'Dana Ruiz sent the photos', body: 'They are ready to approve.', unread: true },
+  { about: 'Blade sign, 7 Water St', time: '1h ago', title: 'Kamil accepted the run', body: 'Due Friday.', unread: true },
+  { about: 'Pylon sign', time: 'Yesterday', title: 'A message from Kamil', body: '“Gate code is 4471, the lot is round the back.”', unread: false },
 ];
+
+const Notice = ({ about, time, title, body, unread }) => (
+  <div style={ { display: 'flex', gap: 12, padding: '12px 0', borderBottom: '1px solid var(--nv-border)' } }>
+    <span aria-hidden="true" style={ { width: 8, height: 8, marginTop: 6, flex: 'none', borderRadius: 4, background: unread ? 'var(--nv-accent)' : 'transparent' } } />
+    <div style={ { flex: 1, minWidth: 0, display: 'grid', gap: 2 } }>
+      <div style={ { display: 'flex', alignItems: 'baseline', gap: 8 } }>
+        <Text variant="caption" tone="muted" weight="semibold" style={ { flex: 1 } }>{ about }</Text>
+        <Text variant="caption" tone="subtle">{ time }</Text>
+      </div>
+      <Text as="p" variant="body" weight={ unread ? 'semibold' : 'medium' }>{ title }</Text>
+      <Text as="p" variant="caption" tone={ unread ? 'default' : 'muted' }>{ body }</Text>
+    </div>
+  </div>
+);
 
 const Notifications = () => {
   const [open, setOpen] = React.useState(false);
@@ -44,14 +60,9 @@ const Notifications = () => {
     <>
       <Button type="secondary" icon="bell" onClick={ () => setOpen(true) }>Notifications</Button>
       <Sheet visible={ open } onClose={ () => setOpen(false) } side="right" title="Notifications">
-        <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
-          { NOTICES.map(([title, body]) => (
-            <div key={ title }>
-              <Text as="p" weight="semibold">{ title }</Text>
-              <Text as="p" tone="muted">{ body }</Text>
-            </div>
-          )) }
-        </Layout>
+        <div>
+          { NOTICES.map((n) => <Notice key={ n.title } { ...n } />) }
+        </div>
       </Sheet>
     </>
   );

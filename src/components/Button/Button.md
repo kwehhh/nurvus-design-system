@@ -6,7 +6,7 @@
 | does something else beside it, or closes without doing it | `secondary` | a box, no fill | Preview Their Page, Cancel, Keep It |
 | deletes something that does not come back, after a confirm; and that confirm's go-ahead | `danger` | filled red | Delete Account, Remove Template, the confirm's Cancel Request |
 | calls off something still going, or removes among words where a box would shout | `ghost` + `tone="danger"` | red words, no box | Cancel Request, Stop Sharing, a toolbar's Remove |
-| is a small action among words: a toolbar, a header, under a label | `ghost` | words, no box | Change, Reassign, See Pricing |
+| is a small action among words: a toolbar, a header, under a label | `ghost` | words, no box | Reassign, See Pricing, + Add Another Approver |
 | should be found where there is nothing yet | `ghost` + `tone="accent"` | blue words | + Add a Licence on an empty list |
 | is a quiet control beside content | `ghost` + `tone="muted"` | grey words, or a grey icon alone | a row's ×, + Describe It |
 | belongs to one field, at the end of its label | [LinkButton](#/Components/LinkButton) | the accent's words, underlined when hovered | + New Template, + Add Their Name |
@@ -129,16 +129,15 @@ import { Button, Layout } from '@nurvus/ui';
 ```
 
 ### Flush
-A ghost under a label or in a column of text lines up with that text when it is `flush`: the padding is still there, so the hover wash keeps its room, but it hangs outside the line (a negative margin at each side the size of the padding). Without it, the words sit one padding in from the column, which reads as a mistake (John, 12 Dec 2026: "how do people generally deal with ghost buttons being indented because there is padding on the button so text is not aligned?"). Radix Themes draws every ghost button this way ([its Button](https://www.radix-ui.com/themes/docs/components/button): "they use a negative margin to optically align themselves against their siblings while maintaining the padding in active and hover states"; [button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)). The design system owns the margin, so a page never writes one. Only a ghost with words takes it; leave it off in a row of buttons, where the boxes should line up instead. Point at each Change to see the wash.
+A ghost under a label or in a column of text lines up with that text when it is `flush`: the padding is still there, so the hover wash keeps its room, but it hangs outside the line (a negative margin at each side the size of the padding). Without it, the words sit one padding in from the column, which reads as a mistake (John, 12 Dec 2026: "how do people generally deal with ghost buttons being indented because there is padding on the button so text is not aligned?"). Radix Themes draws every ghost button this way ([its Button](https://www.radix-ui.com/themes/docs/components/button): "they use a negative margin to optically align themselves against their siblings while maintaining the padding in active and hover states"; [button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)). The design system owns the margin, so a page never writes one. Only a ghost with words takes it; leave it off in a row of buttons, where the boxes should line up instead. Point at each Reassign to see the wash.
 ```jsx
 import { Button, Layout, Text } from '@nurvus/ui';
 
 const Column = ({ flush }) => (
   <div style={ { display: 'grid', gap: 4, justifyItems: 'start' } }>
-    <Text variant="caption" tone="muted">Owner</Text>
+    <Text variant="caption" tone="muted">Reviewer</Text>
     <Text variant="body" weight="semibold">Chris Test</Text>
-    <Text variant="caption" tone="muted">Answers for it</Text>
-    <Button type="ghost" size="small" flush={ flush }>Change</Button>
+    <Button type="ghost" size="small" flush={ flush }>Reassign</Button>
     <Text variant="caption" tone="muted">{ flush ? 'flush: the words line up' : 'not flush: one padding in' }</Text>
   </div>
 );
@@ -150,7 +149,7 @@ const Column = ({ flush }) => (
 ```
 
 ### One Card, Each Kind
-The table at the top on one card: waiting on someone's answer, Send Again is the one thing to do next (`primary`), Preview Their Page is beside it (`secondary`), and Cancel Request calls it off (`ghost`, `tone="danger"`). Its confirm says what stops, then goes ahead with the filled `danger` or keeps it with a `secondary`.
+The table at the top on one card: waiting on someone's answer, Send Again is the one thing to do next (`primary`), Preview Their Page is beside it (`secondary`), + Add Another Approver adds someone (`ghost`, accent), and Remove Approver takes this person off (`ghost`, `tone="danger"`). Its confirm says what stops, then goes ahead with the filled `danger` or keeps it with a `secondary`. The card's layout is on [Panel → A Status Card](#/Components/Panel).
 ```jsx
 import { Button, Layout, Panel, Tag, Text } from '@nurvus/ui';
 
@@ -159,19 +158,24 @@ import { Button, Layout, Panel, Tag, Text } from '@nurvus/ui';
     <div style={ { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 } }>
       <Tag>Waiting</Tag>
       <Text variant="body" weight="semibold" style={ { flex: 1 } }>Waiting for Dana Lee</Text>
-      <Button type="ghost" tone="danger">Cancel Request</Button>
+      <Button type="ghost" tone="accent" icon="add">Add Another Approver</Button>
     </div>
-    <Text as="p" variant="caption" tone="muted">We emailed Dana Lee a link of their own, to approve the photos or say what to change.</Text>
-    <Layout display="flex" itemSpacing={ 8 } style={ { marginTop: 12 } }>
-      <Button type="primary">Send Again</Button>
-      <Button type="secondary">Preview Their Page</Button>
-    </Layout>
+    <div style={ { display: 'flex', alignItems: 'flex-start', gap: 8 } }>
+      <div style={ { flex: 1 } }>
+        <Text as="p" variant="caption" tone="muted">We emailed Dana Lee a link of their own, to approve the photos or say what to change.</Text>
+        <Layout display="flex" itemSpacing={ 8 } style={ { marginTop: 12 } }>
+          <Button type="primary">Send Again</Button>
+          <Button type="secondary">Preview Their Page</Button>
+        </Layout>
+      </div>
+      <Button type="ghost" tone="danger" size="small">Remove Approver</Button>
+    </div>
   </Panel>
-  <Panel title="Cancel the Request to Dana Lee?">
-    <Text as="p" variant="body" tone="muted">Their link stops working: they can't approve or comment any more. You can ask them, or someone else, again at any time.</Text>
+  <Panel title="Remove This Approver?">
+    <Text as="p" variant="body" tone="muted">Dana Lee's link stops working: they can't approve or comment any more. What they said stays. To have someone approve in their place, while they're away for example, add another approver.</Text>
     <Layout display="flex" itemSpacing={ 8 } style={ { marginTop: 12 } }>
-      <Button type="danger">Cancel Request</Button>
-      <Button type="secondary">Keep Asking</Button>
+      <Button type="danger">Remove Approver</Button>
+      <Button type="secondary">Keep Approver</Button>
     </Layout>
   </Panel>
 </div>

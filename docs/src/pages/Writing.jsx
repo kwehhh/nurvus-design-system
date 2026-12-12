@@ -104,6 +104,20 @@ const CHOICES = [
     ),
   },
   {
+    rule: 'One verb for one action, everywhere.',
+    write: ['Reassign beside the reviewer, Reassign beside the runner, “Reassigned to Rick” after'],
+    not: ['Change beside one person, Reassign beside the other, Switch in the mail'],
+    why: (
+      <>
+        The same goes for verbs. Where two buttons do the same thing to two different people or things, they take the
+        same verb, and the message after it and the history line repeat it. A second verb makes the person ask whether
+        it does something else (John, 12 Dec 2026, FieldRun: &ldquo;what does change mean here? Is it the same as
+        reassign? keep consistent verbiage&rdquo;). Where the action really is different, the verb says so: Remove takes
+        someone off, Reassign hands it to someone else.
+      </>
+    ),
+  },
+  {
     rule: 'Typographer’s marks.',
     write: ['Couldn’t', '“Neon Signs”', 'Sim Signs · Admin'],
     not: ['Couldn\'t', '"Neon Signs"'],

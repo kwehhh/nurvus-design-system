@@ -23,3 +23,48 @@ import { Panel } from '@nurvus/ui';
   <div style={ { height: 120, background: 'linear-gradient(135deg, var(--nv-accent-fill), var(--nv-syntax-tag))' } } />
 </Panel>
 ```
+
+### A Status Card
+Where something stands, and what to do about it, on one card (John, 12 Dec 2026, FieldRun's Client Approval: "document this style in NURVUS"). Top to bottom:
+
+1. **The top line**: a [Tag](#/Components/Tag) with the state in a word (Waiting, Approved, Commented), then the headline in `semibold`, saying it with the person in it ("Waiting for Dana Lee"). At the right, at most one quiet action for the whole card: a `ghost` (accent for an add, + Add Another Approver). On a narrow screen the line becomes a column, the action under the headline.
+2. **The body**: what happened and what happens next, in a muted sentence or two, or a row for each person or thing it holds.
+3. **The buttons**, last: the one `primary` for the next thing to do, then a `secondary` beside it.
+
+An action on one row sits on that row, at its right (Remove Approver, a red `ghost`), never in the top line. One `primary` on the card; when every row has the same next step, none of them is primary.
+```jsx
+import { Avatar, Button, Layout, Panel, Tag, Text } from '@nurvus/ui';
+
+const Row = ({ name, said, children }) => (
+  <div style={ { display: 'flex', alignItems: 'flex-start', gap: 12, paddingTop: 12, borderTop: '1px solid var(--nv-border)' } }>
+    <Avatar name={ name } size="small" />
+    <div style={ { flex: 1, display: 'grid', gap: 4 } }>
+      <Text variant="body" weight="semibold">{ said }</Text>
+      { children }
+    </div>
+    <Button type="ghost" tone="danger" size="small" aria-label={ `Remove Approver, ${name}` }>Remove Approver</Button>
+  </div>
+);
+
+<div style={ { maxWidth: 560 } }>
+  <Panel>
+    <div style={ { display: 'grid', gap: 16 } }>
+      <div style={ { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }>
+        <Tag tone="success">Approved</Tag>
+        <Text variant="body" weight="semibold" style={ { flex: 1 } }>Sam Ortiz approved the photos</Text>
+        <Button type="ghost" tone="accent" icon="add">Add Another Approver</Button>
+      </div>
+      <Row name="Sam Ortiz" said="Approved by Sam Ortiz">
+        <Text variant="caption" tone="muted">sam@customer.test · Approved Dec 12, 2:40 PM</Text>
+      </Row>
+      <Row name="Dana Lee" said="Waiting for Dana Lee">
+        <Text variant="caption" tone="muted">dana@customer.test · Link sent Dec 11</Text>
+        <Layout display="flex" itemSpacing={ 8 } style={ { marginTop: 8 } }>
+          <Button type="secondary" size="small">Send Again</Button>
+          <Button type="secondary" size="small">Preview Their Page</Button>
+        </Layout>
+      </Row>
+    </div>
+  </Panel>
+</div>
+```
