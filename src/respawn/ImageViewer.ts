@@ -87,7 +87,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
 
     const go = (step: 1 | -1) => { if (images.length > 1) onIndexChange?.((index + step + images.length) % images.length); };
 
-    const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: true, onClick: () => zoomTo(stepZoom(view.scale, -1)) });
+    const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: FIT.scale <= MIN_ZOOM, onClick: () => zoomTo(stepZoom(view.scale, -1)) });
     const readout = spawn({ tag: 'output', className: 'image-viewer-zoom', 'aria-live': 'polite', children: percentOf(FIT) });
     const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: false, onClick: () => zoomTo(stepZoom(view.scale, 1)) });
     const fit = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => show(FIT), children: 'Fit' });
