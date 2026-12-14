@@ -1,0 +1,43 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// The page's decision, floating: Panel's surface, hairline and 12px corners, lifted by the large shadow so the page
+// reads as passing under it (from FieldRun's run page, 13 Dec 2026: "visually more like an island").
+.#{$cls-prefix}.island {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $--space--12;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: $--space--12 $--space--16;
+  background: var(--nv-surface);
+  color: var(--nv-text);
+  border: 1px solid var(--nv-border);
+  border-radius: $--radius--12;
+  box-shadow: $--shadow---lg;
+
+  // Sticky, not fixed: it floats at the foot of whatever scrolls, and where its section ends it stops, so the page
+  // never needs room kept for it.
+  &[data-floating] {
+    position: sticky;
+    bottom: $--space--16;
+    z-index: 1;
+  }
+
+  .island-start,
+  .island-end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $--space--12;
+    min-width: 0;
+  }
+
+  // The second action at the right end of the island, wherever the start ends (FieldRun, images 274, 281: "move
+  // Request Changes to be right aligned to the container").
+  .island-end {
+    margin-left: auto;
+  }
+}

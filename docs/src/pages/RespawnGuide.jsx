@@ -173,6 +173,21 @@ body.append(sidebar, main);
 app.append(header, body);`,
   },
   {
+    name: 'Island',
+    about: 'The page\'s decision, floating over the foot of what scrolls: the main action and who it waits on, a second action at the right end.',
+    code: `import { Button, Island, Text } from '@nurvus/ui/respawn';
+
+app.append(Island({
+  label: 'Your decision',
+  floating: false,
+  end: Button({ type: 'secondary', children: 'Request Changes' }),
+  children: [
+    Button({ type: 'primary', size: 'large', children: 'Approve' }),
+    Text({ tone: 'muted', children: 'Waiting on Chris to approve' }),
+  ],
+}));`,
+  },
+  {
     name: 'SummaryRow',
     about: 'One line of a dashboard: a link with href, a button with onClick, a plain row without.',
     code: `import { SummaryRow, spawn } from '@nurvus/ui/respawn';
@@ -740,7 +755,7 @@ app.append(Layout({
 
 export const RETURNS = {
   Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
-  Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
+  Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
   Calendar: 'It keeps the focused day in month and the chosen one in value: a move or a choice rebuilds it in place, and the focus follows onto the day (or back to the month button). Choosing calls onChange(day); turning the month calls onMonthChange(YYYY-MM).',

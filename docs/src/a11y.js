@@ -268,6 +268,12 @@ export const COMPONENT_A11Y = {
     },
     note: 'The aside is a complementary landmark named "About this photo". All Photos is a group of buttons, each named by the photo\'s alt text, the one that was shown marked aria-current; it opens with focus on that one, and Esc goes back to the photo.',
   },
+  Island: {
+    meets: {
+      '1.3.1': 'A <section> named by its label: a region ("Your decision, region"), so a screen reader can jump to the page\'s decision from anywhere; its actions are real buttons, in reading order (the main one first).',
+    },
+    note: 'Floating, it stays in the page\'s order (sticky, not fixed or a portal): it is read and tabbed to where it sits, after the content it decides on.',
+  },
   Kbd: {
     meets: {
       '1.3.1': 'Real <kbd> elements, one for the shortcut and one per key, so it is marked as keyboard input.',
