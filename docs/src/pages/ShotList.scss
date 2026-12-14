@@ -1,0 +1,184 @@
+// Patterns › Shot List: FieldRun's capture screen, drawn with NURVUS parts. Theme roles only; spacing from the scale.
+
+.sl-demos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space--16);
+  margin: var(--space--16) 0;
+}
+
+// A drawn screen: the page, the bar pinned at its foot, a caption under it (as Actions' demos).
+.sl-frame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-bg);
+
+  p { margin: 0; max-width: none; }
+
+  figcaption {
+    padding: var(--space--12) var(--space--16);
+    border-top: 1px solid var(--nv-border);
+    color: var(--nv-text-muted);
+    font-size: 14px;
+    background: var(--nv-surface);
+  }
+}
+
+// A phone's width; a desk's room for a name and its button on one line.
+.sl-frame-phone { flex: 0 1 360px; max-width: 360px; }
+.sl-frame-desk { flex: 1 1 480px; max-width: 720px; }
+
+.sl-screen { display: flex; flex-direction: column; }
+.sl-page { padding: var(--space--16); }
+
+// A heading, the limits, then the card of shots; 24 between groups.
+.sl-group {
+  display: grid;
+  gap: var(--space--4);
+
+  > .sl-list { margin-top: var(--space--4); }
+}
+
+.sl-group + .sl-group { margin-top: var(--space--24); }
+
+// The groups that list what the office asked for. Text has no danger tone: the theme's danger role.
+.sl-flagged { color: var(--nv-danger); }
+
+// Shots in a card, a hairline between them (rows carry their own: Divider is not for list rows).
+.sl-shot {
+  padding: var(--space--12) 0;
+
+  &:first-child { padding-top: 0; }
+  &:last-child { padding-bottom: 0; }
+
+  + .sl-shot { border-top: 1px solid var(--nv-border); }
+}
+
+// A desk: the name, and its one button at the right; under the name when the row is too narrow.
+.sl-shot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space--8) var(--space--12);
+}
+
+.sl-shot-name {
+  display: grid;
+  flex: 1 1 160px;
+  min-width: 0;
+  gap: 2px;
+}
+
+// A phone: the buttons under the name, full width, 8 apart (44 to the finger needs the 8).
+.sl-shot[data-device="phone"] .sl-shot-top {
+  flex-direction: column;
+  align-items: stretch;
+
+  .sl-shot-name { flex: none; }
+}
+
+.sl-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space--8);
+
+  > * { width: 100%; }
+}
+
+.sl-limit { flex: none; }
+
+// A shot's photos, a line each.
+.sl-photos {
+  display: grid;
+  gap: var(--space--8);
+  padding-top: var(--space--8);
+}
+
+.sl-photo {
+  display: flex;
+  align-items: center;
+  gap: var(--space--12);
+}
+
+.sl-photo-body {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+  justify-items: start;
+
+  > .nurvus.text-field { justify-self: stretch; }
+}
+
+// NURVUS has no thumbnail: a plain picture, 44 square at radius 8; sent before at 55%, removed at 30%.
+.sl-thumb {
+  display: block;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius--8);
+  object-fit: cover;
+
+  &[data-faded="sent"] { opacity: 0.55; }
+  &[data-faded="removed"] { opacity: 0.3; }
+}
+
+.sl-thumb-big { width: 72px; height: 72px; }
+
+// The bar pinned at the foot: its own surface, a hairline above, the button the whole width.
+.sl-bar {
+  position: relative;
+  padding: var(--space--12) var(--space--16) var(--space--16);
+  border-top: 1px solid var(--nv-border);
+  background: var(--nv-surface);
+
+  > .nurvus.button { width: 100%; }
+
+  // UploadCard, placed as its page says: over the content, its foot 8 above the bar.
+  > .sl-upload.nurvus {
+    position: absolute;
+    left: var(--space--16);
+    right: var(--space--16);
+    bottom: calc(100% + var(--space--8));
+    width: auto;
+  }
+}
+
+.sl-tags { display: flex; gap: var(--space--8); margin-bottom: var(--space--16); }
+.sl-centered { text-align: center; }
+
+.sl-caption-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space--8);
+}
+
+// The review sheet (in <body>, not in the frame).
+.sl-review {
+  display: grid;
+  gap: var(--space--16);
+
+  p { margin: 0; }
+}
+
+.sl-review-shot {
+  display: grid;
+  gap: var(--space--4);
+  justify-items: start;
+}
+
+.sl-sheet-actions {
+  display: grid;
+  gap: var(--space--8);
+
+  > .nurvus.button { width: 100%; }
+}
