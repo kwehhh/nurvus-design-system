@@ -21,8 +21,11 @@ export interface AnchorItem {
 
 export const ANCHOR_ROW = 28;
 export const ANCHOR_INDENT = 12;
-/** Radius of the dots at the rail's two ends. */
-export const ANCHOR_CAP = 2.25;
+/**
+ * Radius of the dots at the rail's two ends: 6 across, as a Timeline event's dot (John, 13 Dec 2026: "Can we make
+ * anchor dots the same size as the timeline dots"). It was 2.25 (4.5 across).
+ */
+export const ANCHOR_CAP = 3;
 // The line's x at level 1: one dot radius in, so the end dots sit whole inside
 // the rail's box (2026-12-01: at 1.5 they poked 0.75 out, and a scrolling
 // parent cut them flat on the left).

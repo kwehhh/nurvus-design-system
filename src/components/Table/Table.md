@@ -210,3 +210,50 @@ const columns = [
   data={ dataWithBalance }
 />
 ```
+### A Row of Actions on Each File
+A list of files to open, in FieldRun's Files for the Visit (John, 13 Dec 2026: "This table example is also perfect... add it to nurvus as an example"). The file's name is the link that opens it, its icon before it; what it is, in words, or a quiet "Not said"; its size; Edit and Remove at the row's end, ghosts, so a row of them stays quiet. Remove asks first.
+```jsx
+import React from 'react';
+import { Table, Link, Icon, Button } from '@nurvus/ui';
+
+const files = [
+  { id: 1, name: 'site-plan-rev-c.pdf', kind: 'file', description: 'Site plan, revision C', size: '2.4 MB' },
+  { id: 2, name: 'IMG_1348.jpg', kind: 'image', description: 'The shot we want of the sign', size: '836 KB' },
+  { id: 3, name: 'permit-2026-0412.pdf', kind: 'file', description: '', size: '410 KB' },
+];
+
+const columns = [
+  {
+    dataKey: 'name',
+    title: 'File',
+    render: (name, key, row) => (
+      <Link href="#" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+        <Icon name={ row.kind } size={ 18 } />
+        { name }
+      </Link>
+    )
+  },
+  {
+    dataKey: 'description',
+    title: 'What it is',
+    render: (description) => description || <span style={{ color: 'var(--nv-text-muted)' }}>Not said</span>
+  },
+  { dataKey: 'size', title: 'Size' },
+  {
+    dataKey: 'id',
+    title: '',
+    style: { textAlign: 'right' },
+    render: (id, key, row) => (
+      <span style={{ display: 'inline-flex', gap: '0.25rem' }}>
+        <Button type="ghost" size="small" icon="edit" aria-label={ `Edit what ${row.name} is` }>Edit</Button>
+        <Button type="ghost" size="small" tone="danger" aria-label={ `Remove ${row.name}` }>Remove</Button>
+      </span>
+    )
+  }
+];
+
+<Table
+  columns={ columns }
+  data={ files }
+/>
+```
