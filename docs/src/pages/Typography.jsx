@@ -148,7 +148,7 @@ export default function Typography() {
           { key: 6, use: 'Words inside a line', how: '<Text> (a span), or just text' },
         ] }
       />
-      <Example owner="Guide" code={ WHICH } />
+      <Example owner="Guide" code={ WHICH } codeOpen />
 
       <h2 className="gd-h2">Bold, Italic, Underline</h2>
       <ul className="gd-list">
@@ -159,7 +159,7 @@ export default function Typography() {
         <li><strong>Code:</strong> <code>{ '<code>' }</code> inside a line; <code>{ '<Text variant="mono">' }</code> for a value on its own.</li>
         <li><strong>Links:</strong> the <a href={ href('Components', 'Link') }>Link</a> component.</li>
       </ul>
-      <Example owner="Guide" code={ EMPHASIS } />
+      <Example owner="Guide" code={ EMPHASIS } codeOpen />
     </div>
   );
 }

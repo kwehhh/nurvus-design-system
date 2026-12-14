@@ -28,7 +28,7 @@ function GitHubMark() {
  * sets the alpha number while publishing), so it would show a stale label.
  * Shows nothing until npm answers; falls back to package.json if it can't.
  */
-function useLatestVersion() {
+export function useLatestVersion() {
   const [version, setVersion] = React.useState(null);
   React.useEffect(() => {
     let live = true;

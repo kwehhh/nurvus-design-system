@@ -1,0 +1,3151 @@
+{
+ "repo": "kwehhh/nurvus-design-system",
+ "releases": [
+  {
+   "version": "0.1.0-alpha.65",
+   "publishedAt": "2026-12-12T20:57:25.954Z",
+   "sha": "aea2723ec3d8825c75440439c24b0ceb7d2ad43f",
+   "commits": [
+    {
+     "sha": "aea2723ec3d8825c75440439c24b0ceb7d2ad43f",
+     "date": "2026-12-12T12:52:30-08:00",
+     "subject": "Docs: one verb for one action; A Status Card; a notice's row (from FieldRun, round 11)",
+     "components": [
+      "Button",
+      "Panel",
+      "Sheet"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.64",
+   "publishedAt": "2026-12-12T18:36:14.626Z",
+   "sha": "09656ae136719cfeafbc52a3a3bfc3f8dca17116",
+   "commits": [
+    {
+     "sha": "99f7bc4aed8cb802395e93fe4e41c791a3631ea1",
+     "date": "2026-12-12T10:32:43-08:00",
+     "subject": "ImageViewer (Respawn): Zoom out starts on at Fit, as React's",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "09656ae136719cfeafbc52a3a3bfc3f8dca17116",
+     "date": "2026-12-12T10:32:43-08:00",
+     "subject": "Button: flush, a ghost whose words line up with the text around it; the docs say which type when (from FieldRun)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.63",
+   "publishedAt": "2026-12-12T06:37:02.026Z",
+   "sha": "d122688430ad9fc8952bdec8340cb14ce6c76193",
+   "commits": [
+    {
+     "sha": "d122688430ad9fc8952bdec8340cb14ce6c76193",
+     "date": "2026-12-11T22:34:15-08:00",
+     "subject": "ImageViewer: zooms from 10% to 800% of Fit, on Image Slicer's steps (10, 25, 50, 100, 200, 400, 800); zoomed out, the photo sits in the middle; a click there goes back to Fit (from FieldRun)",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.62",
+   "publishedAt": "2026-12-11T23:01:02.504Z",
+   "sha": "305d3c11d071fe4829b4ccb5d8bc9facea547d97",
+   "commits": [
+    {
+     "sha": "305d3c11d071fe4829b4ccb5d8bc9facea547d97",
+     "date": "2026-12-11T14:57:59-08:00",
+     "subject": "ImageViewer: aside, a panel at the right about the photo shown (60rem and wider), and grid, All Photos as tiles, Esc back to the photo; DropZone: the outline is opaque, so the words under it do not cross its label (from FieldRun)",
+     "components": [
+      "DropZone",
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.61",
+   "publishedAt": "2026-12-11T22:42:02.059Z",
+   "sha": "1d412247676c9b6d3dabf5f6d9c17b14a0730389",
+   "commits": [
+    {
+     "sha": "3d118af95a0b940c582b22cdfac3c43d0418e24e",
+     "date": "2026-12-11T14:36:58-08:00",
+     "subject": "Calendar: today a filled disc in the accent, its number white on it (was a ring)",
+     "components": [
+      "Calendar"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "1d412247676c9b6d3dabf5f6d9c17b14a0730389",
+     "date": "2026-12-11T14:36:58-08:00",
+     "subject": "DropZone: files dragged from the computer onto part of a page; a dashed accent outline says what a drop does (from FieldRun)",
+     "components": [
+      "DropZone"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.60",
+   "publishedAt": "2026-12-11T21:46:18.703Z",
+   "sha": "4e39aa7e89a180de397986fefb25f0316aa0b186",
+   "commits": [
+    {
+     "sha": "4e39aa7e89a180de397986fefb25f0316aa0b186",
+     "date": "2026-12-11T13:34:18-08:00",
+     "subject": "Calendar: gridlines, a hairline round every day, blanks too; square days so the lines meet",
+     "components": [
+      "Calendar"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.59",
+   "publishedAt": "2026-12-11T21:09:56.299Z",
+   "sha": "d85e825e0b922987c5455bb94ccc46da9be4c811",
+   "commits": [
+    {
+     "sha": "d85e825e0b922987c5455bb94ccc46da9be4c811",
+     "date": "2026-12-11T13:06:48-08:00",
+     "subject": "ImageViewer: a strip of every photo along the bottom; a click goes to one, the one shown ringed in the accent",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.58",
+   "publishedAt": "2026-12-11T20:42:09.081Z",
+   "sha": "8507891ed42548421577fd1e1a1b6b42ab6122e4",
+   "commits": [
+    {
+     "sha": "8507891ed42548421577fd1e1a1b6b42ab6122e4",
+     "date": "2026-12-11T12:37:51-08:00",
+     "subject": "ToastHost: four tones (success, info, warning, danger), a neutral card with the tone as one mark; Divider: a centred 'or'; ImageViewer: zoom with the wheel and a trackpad pinch",
+     "components": [
+      "Divider",
+      "ImageViewer",
+      "ToastHost"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.57",
+   "publishedAt": "2026-12-11T07:30:18.089Z",
+   "sha": "51a17acf0559ec2930f834f0f4964ee5e3359c3f",
+   "commits": [
+    {
+     "sha": "b44ae727404d8b71b6c77ca115da931353a33ba3",
+     "date": "2026-12-10T22:30:28-08:00",
+     "subject": "MCP: publish @nurvus/mcp from GitHub Actions when its version changes",
+     "components": [],
+     "areas": [
+      "ci"
+     ]
+    },
+    {
+     "sha": "51a17acf0559ec2930f834f0f4964ee5e3359c3f",
+     "date": "2026-12-10T23:27:25-08:00",
+     "subject": "ImageViewer: photos full screen, zoom where you click, keys for everything",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.56",
+   "publishedAt": "2026-12-11T03:33:58.956Z",
+   "sha": "dfe4c8b32709fd0930c5a073335a9f970c10ac96",
+   "commits": [
+    {
+     "sha": "b096242245de01bcc4491211285441965dc3b281",
+     "date": "2026-12-10T14:02:50-08:00",
+     "subject": "Docs: the guide pages and the sidebar in Title Case",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "ad0832105aeea298fd1c93943bbb6336791f1af9",
+     "date": "2026-12-10T14:05:25-08:00",
+     "subject": "MCP: 0.1.0-alpha.1, built from main; guide titles as the sidebar now says them",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "dfe4c8b32709fd0930c5a073335a9f970c10ac96",
+     "date": "2026-12-10T19:30:21-08:00",
+     "subject": "TextField: a read-only state, and \"A Link to Copy\"",
+     "components": [
+      "TextField"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.55",
+   "publishedAt": "2026-12-10T21:44:37.729Z",
+   "sha": "f3f0c2f3c9db698dc533b875db8eadf8fd3e2909",
+   "commits": [
+    {
+     "sha": "f3f0c2f3c9db698dc533b875db8eadf8fd3e2909",
+     "date": "2026-12-10T13:42:22-08:00",
+     "subject": "Actions: a remove is red wherever it stands; a form's row is Save, Cancel, then Remove",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.54",
+   "publishedAt": "2026-12-10T21:12:35.636Z",
+   "sha": "6b7cc305c7e90a92f52dfc9bad21f496eac0e455",
+   "commits": [
+    {
+     "sha": "6b7cc305c7e90a92f52dfc9bad21f496eac0e455",
+     "date": "2026-12-10T13:09:42-08:00",
+     "subject": "Docs: example titles and Panel titles in Title Case",
+     "components": [
+      "Anchor",
+      "Avatar",
+      "Badge",
+      "Button",
+      "ButtonGroup",
+      "Calendar",
+      "Callout",
+      "Checkbox",
+      "DateField",
+      "Divider",
+      "Dropdown",
+      "EmptyState",
+      "FullPageModal",
+      "Grid",
+      "HistoryList",
+      "Icon",
+      "Layout",
+      "Link",
+      "LinkButton",
+      "Loader",
+      "Menu",
+      "NavToggle",
+      "OptionCard",
+      "Panel",
+      "Progress",
+      "Select",
+      "Sheet",
+      "Sidebar",
+      "SkeletonRow",
+      "Stack",
+      "SummaryRow",
+      "Table",
+      "Text",
+      "TextField",
+      "Timeline",
+      "ToastHost",
+      "Tooltip",
+      "UploadCard"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.53",
+   "publishedAt": "2026-12-10T20:50:28.229Z",
+   "sha": "17e773979a3f495d9070af72004a030b9268d0ef",
+   "commits": [
+    {
+     "sha": "17e773979a3f495d9070af72004a030b9268d0ef",
+     "date": "2026-12-10T12:45:39-08:00",
+     "subject": "Timeline: a feed, newest first, and a thread, oldest first",
+     "components": [
+      "Timeline"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.52",
+   "publishedAt": "2026-12-10T20:37:04.674Z",
+   "sha": "04a0256eb2c135cee95b1ec8aa6290bdf80d39f7",
+   "commits": [
+    {
+     "sha": "04a0256eb2c135cee95b1ec8aa6290bdf80d39f7",
+     "date": "2026-12-10T12:32:06-08:00",
+     "subject": "Writing: headings are Title Case, as buttons are",
+     "components": [
+      "Anchor",
+      "Button",
+      "Title"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.51",
+   "publishedAt": "2026-12-10T08:42:06.406Z",
+   "sha": "8295879e9748fa412c7d438d11ee589ac0a34b60",
+   "commits": [
+    {
+     "sha": "8295879e9748fa412c7d438d11ee589ac0a34b60",
+     "date": "2026-12-10T00:38:29-08:00",
+     "subject": "Button: the header's bell is drawn at 20 in its 40 square (was 28)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.50",
+   "publishedAt": "2026-12-10T07:36:49.068Z",
+   "sha": "5ce8ca1d1a5441657e39795b8eaa024bf11e78f4",
+   "commits": [
+    {
+     "sha": "f99b9da5d31a4b3b7a35808e6758a67ec2883aaa",
+     "date": "2026-12-09T00:27:52-08:00",
+     "subject": "AI agents: @nurvus/mcp is on npm, the \"Not on npm yet\" box goes",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "a1f446a6e15ab5cfb0e383dac2de586f64c1c384",
+     "date": "2026-12-09T00:45:04-08:00",
+     "subject": "Front page background: follows the logo under the see-through sidebar",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "b926fbe536aafcc584cf23771a9fb1847e2f765c",
+     "date": "2026-12-09T17:20:35-08:00",
+     "subject": "Spacing: Big type, a display headline and its line are 12 apart; a hero, gap by gap",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "5ce8ca1d1a5441657e39795b8eaa024bf11e78f4",
+     "date": "2026-12-09T23:33:53-08:00",
+     "subject": "Button: a remove beside what it removes is the filled red (Change Photo, then Remove)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.49",
+   "publishedAt": "2026-12-09T08:46:14.345Z",
+   "sha": "a74fe59b8f616ee88a5a06e960075841aa86a8d4",
+   "commits": [
+    {
+     "sha": "3ba26b85b16d8fb599fa39cd8a53fd6772d53095",
+     "date": "2026-12-08T23:58:58-08:00",
+     "subject": "Front page background: runs on under the see-through sidebar and stays put",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "6b384d74d096606456b644babc0a68b2ca9b9307",
+     "date": "2026-12-08T23:58:52-08:00",
+     "subject": "Anchor: a row takes a ghost's washes under the pointer and pressed",
+     "components": [
+      "Anchor"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "19d19ddae5f41f6144b8f6b7b00521593f6cdc34",
+     "date": "2026-12-09T00:03:51-08:00",
+     "subject": "Sheet: its title takes the title role, as a Panel's does",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "0282f4226efac6a9ca1dd85a687d332f66563e37",
+     "date": "2026-12-09T00:06:52-08:00",
+     "subject": "Divider: label, words at the rule's start where a stream changes day or group",
+     "components": [
+      "Divider"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "615bfa0d5876c574ca7044f4683b4d1c7705d069",
+     "date": "2026-12-09T00:13:48-08:00",
+     "subject": "Menu: checked and meta, a choice with its count; Dropdown opens on the choice",
+     "components": [
+      "Dropdown",
+      "Menu"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "a74fe59b8f616ee88a5a06e960075841aa86a8d4",
+     "date": "2026-12-09T00:27:50-08:00",
+     "subject": "Calendar: a month draws only the weeks it touches, four to six, no empty row",
+     "components": [
+      "Calendar"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.48",
+   "publishedAt": "2026-12-09T07:24:24.185Z",
+   "sha": "ddba6e9d49d2d940a5d9de4adc8ce11b84260099",
+   "commits": [
+    {
+     "sha": "ff8d10bf2b740c237da318fce3942bf063f0a137",
+     "date": "2026-12-08T22:52:00-08:00",
+     "subject": "Home: the new words, and a small heartbeat in place of the pulse dot",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "318e21d82ed6ce421a408d5bf4fda668d87dcbf2",
+     "date": "2026-12-08T23:04:40-08:00",
+     "subject": "Front page background: follow the sidebar's slide frame by frame",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "bd1367a33ea79cffc106db1611fcae2b7c2b968a",
+     "date": "2026-12-08T23:09:43-08:00",
+     "subject": "Anchor: one row lit at a time, and a picked row stays lit",
+     "components": [
+      "Anchor"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "ddba6e9d49d2d940a5d9de4adc8ce11b84260099",
+     "date": "2026-12-08T23:12:53-08:00",
+     "subject": "Brand: What it stands for, in the front page's four lines",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.47",
+   "publishedAt": "2026-12-09T07:02:05.678Z",
+   "sha": "16431372e49bebfd0dd06143076d9c51111e7fa5",
+   "commits": [
+    {
+     "sha": "e7e6435d9b0ab18730c722f43703bcf1cfe5ba28",
+     "date": "2026-12-08T20:54:02-08:00",
+     "subject": "Docs: the front page sits on Pulse field",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "2363a765ada5ac8a25d1f46807b3d6ff0145dbb0",
+     "date": "2026-12-08T20:54:02-08:00",
+     "subject": "Brand: Backgrounds, all seven drawn live, with Show on the front page",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "ba00772cefe8f38688fa733265c0f989e437b0cd",
+     "date": "2026-12-08T21:11:00-08:00",
+     "subject": "MCP: @nurvus/mcp, the design system for coding agents",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "8d7b716cf10e339d3139822e34710100b8ec7221",
+     "date": "2026-12-08T21:46:46-08:00",
+     "subject": "Brand: the backgrounds bar, in the page under a wide preview",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "ffd5b43b503528fe5e5d9e3b698b1578c81fbd22",
+     "date": "2026-12-08T22:08:37-08:00",
+     "subject": "Docs: Get started > AI agents (MCP), the page about @nurvus/mcp",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "1f300f349fb9a6b996772ce2bbf91c510a70dcb0",
+     "date": "2026-12-08T21:24:37-08:00",
+     "subject": "Button, Menu: a grey ghost and the current menu item show the pointer in a dark theme",
+     "components": [
+      "Button",
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "61f2f2b6caefc5b3303a366f8d75024e87393036",
+     "date": "2026-12-08T21:45:14-08:00",
+     "subject": "Button: a red ghost (tone=\"danger\") for a remove beside what it removes",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "2bb6a3e85040936675ac14478009e49698a5e8e3",
+     "date": "2026-12-08T22:09:36-08:00",
+     "subject": "Sheet: side=\"right\", a panel beside the page with its own Close",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "14935debf5da52921649bf341c1ab0c40efa217d",
+     "date": "2026-12-08T22:31:51-08:00",
+     "subject": "Calendar: a month of days in the page, with a count under each day",
+     "components": [
+      "Calendar"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "16431372e49bebfd0dd06143076d9c51111e7fa5",
+     "date": "2026-12-08T22:46:37-08:00",
+     "subject": "Calendar: Respawn's types stand alone, and React's month buttons carry data-step as Respawn's do",
+     "components": [
+      "Calendar"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.46",
+   "publishedAt": "2026-12-09T04:14:16.034Z",
+   "sha": "923c80bc90df5ceb7ff214ade1908bfa87428a47",
+   "commits": [
+    {
+     "sha": "923c80bc90df5ceb7ff214ade1908bfa87428a47",
+     "date": "2026-12-08T20:11:53-08:00",
+     "subject": "Button: iconSize, an icon alone drawn larger (a header's bell at 28)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.45",
+   "publishedAt": "2026-12-09T03:40:30.093Z",
+   "sha": "6a0797a210c8bb9a438fcc576b1718b93925afe1",
+   "commits": [
+    {
+     "sha": "6a0797a210c8bb9a438fcc576b1718b93925afe1",
+     "date": "2026-12-08T19:37:56-08:00",
+     "subject": "Icons: the bell is centred on its grid; a header's bell is a grey ghost icon",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.44",
+   "publishedAt": "2026-12-09T01:46:55.052Z",
+   "sha": "c953efddfc9d5c1ced88263eb37bf9ffc7bab163",
+   "commits": [
+    {
+     "sha": "c953efddfc9d5c1ced88263eb37bf9ffc7bab163",
+     "date": "2026-12-08T17:43:22-08:00",
+     "subject": "Patterns: a sheet's or a form's Cancel is secondary, not ghost",
+     "components": [
+      "Button",
+      "Sheet"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.43",
+   "publishedAt": "2026-12-09T00:54:22.547Z",
+   "sha": "dabe9bcde19983b178692241c16b4239222efcf2",
+   "commits": [
+    {
+     "sha": "7cd8a4594e17f2344086444a126e5fd469d3bb84",
+     "date": "2026-12-07T16:14:49-08:00",
+     "subject": "Button: loading, the same size with a turning ring",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "3387eb75ab7db2066a3305018d30c0300e4adec5",
+     "date": "2026-12-07T18:34:30-08:00",
+     "subject": "Menu: the space between two items belongs to the item below",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "ad3091b9f40be28e748ec855bac2a8c264402ebf",
+     "date": "2026-12-07T21:35:48-08:00",
+     "subject": "Menu: the 2px between two items stays dead, on purpose",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "9768558d872941d5718dccf7b29c7e58357143f1",
+     "date": "2026-12-07T22:54:57-08:00",
+     "subject": "DateField: calendar, NURVUS's own month grid",
+     "components": [
+      "DateField"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "e722de1501d9491ca629d8ed0b4ab2f7a6e985a5",
+     "date": "2026-12-07T23:11:23-08:00",
+     "subject": "DateField calendar: in the top layer, named as the field is, strict-index safe",
+     "components": [
+      "DateField"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "870733865f0283593f63025046d2a81b6ec2c546",
+     "date": "2026-12-08T00:26:53-08:00",
+     "subject": "Button: ghost tones (accent, muted), a round shape, an icon alone square",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "6777bf455e556416e08f741234a7093055df495f",
+     "date": "2026-12-08T13:03:40-08:00",
+     "subject": "LinkButton: an action that looks like a link, no box in any state",
+     "components": [
+      "Button",
+      "LinkButton"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "0e6a08f4e96d08cd12f7f563d4e56c0ac41b42c7",
+     "date": "2026-12-08T14:45:46-08:00",
+     "subject": "LinkButton: working, the ring stands on the edge it is anchored to",
+     "components": [
+      "LinkButton"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "1af96552b39e39ba2bbec3c4832e5c04ff878996",
+     "date": "2026-12-08T14:45:46-08:00",
+     "subject": "Button, ButtonGroup: every size drawn, and when to use each",
+     "components": [
+      "Button",
+      "ButtonGroup"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "63c6d674128fc3f16a47a69ea29407d8196b7bc3",
+     "date": "2026-12-08T15:35:29-08:00",
+     "subject": "LinkButton: keyboard focus is a slim ring, its own 24 tall",
+     "components": [
+      "LinkButton"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "dabe9bcde19983b178692241c16b4239222efcf2",
+     "date": "2026-12-08T16:02:18-08:00",
+     "subject": "Patterns: Writing and Actions, the word choices and where buttons go",
+     "components": [
+      "Button",
+      "Sheet"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.42",
+   "publishedAt": "2026-12-07T06:49:57.707Z",
+   "sha": "b1fa3c1de41d202cadaefa981589399c50b87884",
+   "commits": [
+    {
+     "sha": "b1fa3c1de41d202cadaefa981589399c50b87884",
+     "date": "2026-12-06T22:47:02-08:00",
+     "subject": "SummaryRow: a long value wraps and the label keeps its words",
+     "components": [
+      "SummaryRow"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.41",
+   "publishedAt": "2026-12-07T02:14:05.825Z",
+   "sha": "b35316c6a39ee99143f77195bab136296b643101",
+   "commits": [
+    {
+     "sha": "b35316c6a39ee99143f77195bab136296b643101",
+     "date": "2026-12-06T18:11:36-08:00",
+     "subject": "Callout, Button links and form types, and ten editor icons",
+     "components": [
+      "Button",
+      "Callout"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.40",
+   "publishedAt": "2026-12-06T22:02:25.616Z",
+   "sha": "e891822d6db26fb53abd93cf35c55c7d7983ee56",
+   "commits": [
+    {
+     "sha": "e69b43fb565a8f10aedb8c8205f2e54eb6adec54",
+     "date": "2026-12-06T13:36:43-08:00",
+     "subject": "Docs: the \"Add a component\" file tree keys its rows by place, not name",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "ed1306469ee27e1d031adfe33013607ecf873188",
+     "date": "2026-12-06T13:36:43-08:00",
+     "subject": "Docs: every example has a title, and \"On this page\" lists them",
+     "components": [
+      "Anchor",
+      "Avatar",
+      "Badge",
+      "Button",
+      "ButtonGroup",
+      "Checkbox",
+      "DateField",
+      "Divider",
+      "Dropdown",
+      "EmptyState",
+      "FullPageModal",
+      "Grid",
+      "HistoryList",
+      "Icon",
+      "Kbd",
+      "Layout",
+      "Link",
+      "Loader",
+      "Menu",
+      "NavToggle",
+      "OptionCard",
+      "Panel",
+      "Progress",
+      "Select",
+      "Sheet",
+      "Sidebar",
+      "SkeletonRow",
+      "Stack",
+      "SummaryRow",
+      "Table",
+      "Tag",
+      "Text",
+      "TextField",
+      "Title",
+      "ToastHost",
+      "Tooltip",
+      "UploadCard"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "6942d8759a8155a73fa5f4f3d2516cf79fbc37a0",
+     "date": "2026-12-06T13:36:43-08:00",
+     "subject": "Anchor: when the page moves under a smooth scroll, go the rest of the way",
+     "components": [
+      "Anchor"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "e891822d6db26fb53abd93cf35c55c7d7983ee56",
+     "date": "2026-12-06T13:37:36-08:00",
+     "subject": "Disabled is half strength, the same for every control",
+     "components": [
+      "Button",
+      "Checkbox",
+      "OptionCard",
+      "Select",
+      "TextField"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.39",
+   "publishedAt": "2026-12-06T20:59:03.906Z",
+   "sha": "a254d34cb52e11bb3ffdd42a5731b4a073b9c863",
+   "commits": [
+    {
+     "sha": "33aace986f45414c31726a3ba8217f18c572aa3f",
+     "date": "2026-12-06T12:34:04-08:00",
+     "subject": "UploadCard: its status is on the page empty first, then says what is going up",
+     "components": [
+      "UploadCard"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "4341096dde1a0957c9ef53600c8a4e2933175577",
+     "date": "2026-12-06T12:34:12-08:00",
+     "subject": "Checkbox: with a hint, the name is the label alone and the hint is said once",
+     "components": [
+      "Checkbox"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "42ecdf89e900cec48ce5354a669fa8a930f83aa2",
+     "date": "2026-12-06T12:34:12-08:00",
+     "subject": "Docs: Esc in the phone drawer's search gives focus back; the sidebar no longer restarts examples",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "a254d34cb52e11bb3ffdd42a5731b4a073b9c863",
+     "date": "2026-12-06T12:54:57-08:00",
+     "subject": "Button: type=\"ghost\", no fill until hovered (8%) or pressed (14%)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.38",
+   "publishedAt": "2026-12-06T19:40:55.309Z",
+   "sha": "1263ddeb235324e28c172d854aea0a09dcc388dc",
+   "commits": [
+    {
+     "sha": "7ac1fbd557fe05dff33b46a2e37ada3ddfb779aa",
+     "date": "2026-12-06T10:28:21-08:00",
+     "subject": "Respawn: no React in respawn.js (useFieldId moves out of fieldId.ts)",
+     "components": [
+      "Checkbox",
+      "DateField",
+      "Sheet",
+      "TextField"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "0bb34c62a2f16fa558d493a7beac3e44fa4f401c",
+     "date": "2026-12-06T10:33:32-08:00",
+     "subject": "Docs: Spacing and Icons no longer slide sideways on a 320px phone",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "aa2e65c3762cbe00d742bd8a493335cfa58fde8c",
+     "date": "2026-12-06T10:40:28-08:00",
+     "subject": "Respawn: Checkbox, OptionCard and DateField write checked / value as React does",
+     "components": [
+      "Checkbox",
+      "DateField",
+      "OptionCard"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "aa1f560c94ebd1f5a0fdc2258557981da5e1c079",
+     "date": "2026-12-06T10:51:04-08:00",
+     "subject": "Button: hovered and pressed, a filled button moves away from its words",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "1263ddeb235324e28c172d854aea0a09dcc388dc",
+     "date": "2026-12-06T11:21:32-08:00",
+     "subject": "OptionCard: the claim says how a compact card shows chosen (it has no disc)",
+     "components": [
+      "OptionCard"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.37",
+   "publishedAt": "2026-12-06T09:16:41.535Z",
+   "sha": "201d2a43334b2a5bb793bb46d7cd1df75f2eedb0",
+   "commits": [
+    {
+     "sha": "201d2a43334b2a5bb793bb46d7cd1df75f2eedb0",
+     "date": "2026-12-06T00:58:44-08:00",
+     "subject": "UploadCard: what is uploading, floating over the page (from FieldRun)",
+     "components": [
+      "UploadCard"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.36",
+   "publishedAt": "2026-12-06T08:40:35.479Z",
+   "sha": "ad28ae2c833768190b5a632a9b7a5ca5b71d160e",
+   "commits": [
+    {
+     "sha": "ad28ae2c833768190b5a632a9b7a5ca5b71d160e",
+     "date": "2026-12-06T00:35:46-08:00",
+     "subject": "Button: danger is filled red with white words (danger-fill, on-danger)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.35",
+   "publishedAt": "2026-12-06T07:59:28.000Z",
+   "sha": "ff636409d6de171fd098f239fb08034b0c834ab6",
+   "commits": [
+    {
+     "sha": "ff636409d6de171fd098f239fb08034b0c834ab6",
+     "date": "2026-12-05T23:56:10-08:00",
+     "subject": "Button: labels are Title Case",
+     "components": [
+      "Anchor",
+      "Button",
+      "Divider",
+      "EmptyState",
+      "FullPageModal",
+      "Icon",
+      "Sheet",
+      "TextField",
+      "ToastHost"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.34",
+   "publishedAt": "2026-12-06T07:50:04.211Z",
+   "sha": "1898cc863255312c51d56fa6ab8aff9e22035420",
+   "commits": [
+    {
+     "sha": "1898cc863255312c51d56fa6ab8aff9e22035420",
+     "date": "2026-12-05T23:47:37-08:00",
+     "subject": "Button: type=\"danger\" for removing or deleting, and it asks first",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.33",
+   "publishedAt": "2026-12-06T07:44:39.397Z",
+   "sha": "bc05492fa0842aeb60bd2e4e3278bd44ab25cf42",
+   "commits": [
+    {
+     "sha": "bc05492fa0842aeb60bd2e4e3278bd44ab25cf42",
+     "date": "2026-12-05T23:40:50-08:00",
+     "subject": "Button: a leading icon is drawn 2px (iconStroke 3 at 16 and 14, 2.4 at 20)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.32",
+   "publishedAt": "2026-12-06T07:13:57.627Z",
+   "sha": "60439c64b220fb7e1229ebaef513b9db452b78d6",
+   "commits": [
+    {
+     "sha": "60439c64b220fb7e1229ebaef513b9db452b78d6",
+     "date": "2026-12-05T23:11:40-08:00",
+     "subject": "Button: a leading icon is twice as heavy as its label (iconStroke 4.5 / 3.6, 3px drawn)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.31",
+   "publishedAt": "2026-12-06T05:53:46.361Z",
+   "sha": "89229b22a5988fff0e90a2a4fab129a66f10b321",
+   "commits": [
+    {
+     "sha": "89229b22a5988fff0e90a2a4fab129a66f10b321",
+     "date": "2026-12-05T21:50:46-08:00",
+     "subject": "Button: a leading icon is as heavy as its label (iconStroke in metrics.json)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.30",
+   "publishedAt": "2026-12-06T05:13:14.980Z",
+   "sha": "3737d69fccdfbd890ba016b2dfaa7e6515fc02e4",
+   "commits": [
+    {
+     "sha": "3737d69fccdfbd890ba016b2dfaa7e6515fc02e4",
+     "date": "2026-12-05T21:10:48-08:00",
+     "subject": "feat(button): Button's sizes as data, metrics.json, so apps copy them by machine",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.29",
+   "publishedAt": "2026-12-06T05:11:17.060Z",
+   "sha": "fdb9abfe02210cda4721ea2e5286fd39131d6f9c",
+   "commits": [
+    {
+     "sha": "cd95992463e5852b226f85216811f1193cf049b6",
+     "date": "2026-12-05T20:55:11-08:00",
+     "subject": "docs(add-component): the real files: Tag.tsx, index.ts, css.ts, the Respawn version, a11y.js",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "fdb9abfe02210cda4721ea2e5286fd39131d6f9c",
+     "date": "2026-12-05T21:08:26-08:00",
+     "subject": "feat: Sheet, ToastHost + toast, OptionCard, DateField, SummaryRow, Divider, SkeletonRow (from FieldRun)",
+     "components": [
+      "DateField",
+      "Divider",
+      "OptionCard",
+      "Sheet",
+      "SkeletonRow",
+      "SummaryRow",
+      "ToastHost"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.28",
+   "publishedAt": "2026-12-06T04:48:28.899Z",
+   "sha": "438c5b2c24b9d4aae071ca50a4671985995ae9b7",
+   "commits": [
+    {
+     "sha": "438c5b2c24b9d4aae071ca50a4671985995ae9b7",
+     "date": "2026-12-05T20:46:06-08:00",
+     "subject": "Sidebar: the site's sidebar is now a component",
+     "components": [
+      "Sidebar"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.27",
+   "publishedAt": "2026-12-05T23:24:45.509Z",
+   "sha": "b5bd2441ecf368b0ec91f609c6724daa5d6357f8",
+   "commits": [
+    {
+     "sha": "7b00001b16babdea03751810920229284ff8125e",
+     "date": "2026-12-05T15:20:09-08:00",
+     "subject": "Spacing: the worked example keeps its own rule on a phone",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "b5bd2441ecf368b0ec91f609c6724daa5d6357f8",
+     "date": "2026-12-05T15:22:00-08:00",
+     "subject": "Badge: the first example fits a phone",
+     "components": [
+      "Badge"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.26",
+   "publishedAt": "2026-12-05T23:05:37.725Z",
+   "sha": "662df08f8f1e5e2d86156c031388ebea7ea9e01c",
+   "commits": [
+    {
+     "sha": "6c4888583e3af6c3589c3401b411903cb6e647ee",
+     "date": "2026-12-05T15:02:40-08:00",
+     "subject": "Badge, TextField, Checkbox, Avatar, EmptyState; Button takes an icon",
+     "components": [
+      "Avatar",
+      "Badge",
+      "Button",
+      "ButtonGroup",
+      "Checkbox",
+      "EmptyState",
+      "TextField"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "d176f4921495371ac68fd310fd757c40f0a386ae",
+     "date": "2026-12-05T15:02:45-08:00",
+     "subject": "Spacing by relationship; the Icons page's dimensions, buttons and counts",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "662df08f8f1e5e2d86156c031388ebea7ea9e01c",
+     "date": "2026-12-05T15:03:16-08:00",
+     "subject": "Badge: a pinned badge's ring takes the color behind it (--badge-ring)",
+     "components": [
+      "Badge"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.25",
+   "publishedAt": "2026-12-05T20:59:37.674Z",
+   "sha": "bffc500864bfa1c6b7b6f085c5d42ca495fd1a5c",
+   "commits": [
+    {
+     "sha": "bffc500864bfa1c6b7b6f085c5d42ca495fd1a5c",
+     "date": "2026-12-05T12:57:21-08:00",
+     "subject": "ButtonGroup: the outer corners keep the buttons' own radius",
+     "components": [
+      "ButtonGroup"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.24",
+   "publishedAt": "2026-12-05T20:56:53.464Z",
+   "sha": "6712ecd585708e0645ca7fccda87d02aed80fbfb",
+   "commits": [
+    {
+     "sha": "6712ecd585708e0645ca7fccda87d02aed80fbfb",
+     "date": "2026-12-05T12:54:32-08:00",
+     "subject": "Icons: 26 more, and the tab bar's set from Ionicons at its own weight",
+     "components": [
+      "Icon"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.23",
+   "publishedAt": "2026-12-02T04:13:45.210Z",
+   "sha": "33739c9c963fc3d2e0ee6a5a5daed32cf54d0ae5",
+   "commits": [
+    {
+     "sha": "1a137d8bb43fa289d992471954d1ee6c22f9603d",
+     "date": "2026-12-01T20:07:45-08:00",
+     "subject": "Button: which size, when, and three rules",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "33739c9c963fc3d2e0ee6a5a5daed32cf54d0ae5",
+     "date": "2026-12-01T20:07:45-08:00",
+     "subject": "Docs: tables in a component's page get hairline rows",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.22",
+   "publishedAt": "2026-12-02T03:25:44.430Z",
+   "sha": "4d7bc42fdde20b1cbab21c3fb030a77ebe337a41",
+   "commits": [
+    {
+     "sha": "67884a0bcd670f53e0c9f3c00613e77550b2860d",
+     "date": "2026-12-01T19:18:03-08:00",
+     "subject": "Anchor: the end dots sit whole inside the rail's box",
+     "components": [
+      "Anchor"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "4d7bc42fdde20b1cbab21c3fb030a77ebe337a41",
+     "date": "2026-12-01T19:18:03-08:00",
+     "subject": "Docs: \"On this page\" labels are the headings' own words",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.21",
+   "publishedAt": "2026-12-02T03:00:12.473Z",
+   "sha": "09324a8e8cfc17ded1f12e34ad67e7f5b3b1c0d4",
+   "commits": [
+    {
+     "sha": "ae60633ffec7bc3551cff53da39509255bc17f91",
+     "date": "2026-11-28T21:21:34-05:00",
+     "subject": "Docs on phones: no page slides sideways; wide tables scroll in their own box; the menu drawer stays solid over the front page",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "ec8449a987898732110339b552dce3da05550c11",
+     "date": "2026-11-28T22:31:22-05:00",
+     "subject": "Docs: the story behind NURVUS on the Brand page (the name, the mark read part by part, the colors, what it stands for)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "3a2ab049a17f37d32fa17f1bc3d41c0fb3dd250b",
+     "date": "2026-12-01T10:36:11-08:00",
+     "subject": "Docs: logos, \"Letter by letter\" and the full-page modal show while motion is paused",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "273a1588f4af29e3361059234978bedf986797f8",
+     "date": "2026-12-01T10:39:58-08:00",
+     "subject": "Docs: the page sits centered in the room it has",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "736a14fc364082ccd7226653c495ecf894ca66ea",
+     "date": "2026-12-01T11:19:16-08:00",
+     "subject": "Docs: the front page's pulse dot shows its whole ring",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "21dbdfe83788755901519962a9aa3b17f2d32549",
+     "date": "2026-12-01T11:27:31-08:00",
+     "subject": "Docs: the site keeps no memory between visits",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "bb3964b7b360b24201dde26738297dd1d0d164a1",
+     "date": "2026-12-01T13:47:44-08:00",
+     "subject": "Docs: the Components index is centered (no empty \"On this page\" column beside it)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "10717d9d1902af09b992e292a649d9e433e66c7f",
+     "date": "2026-12-01T13:48:10-08:00",
+     "subject": "Docs: no line beside the sidebar on the front page",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "d9bbbe08087d4338b83fe73eecdc443bbc81f436",
+     "date": "2026-12-01T13:49:58-08:00",
+     "subject": "Docs: the front page opens with the sidebar closed; docs pages show it",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "1a9c203dfb531240833c97dff016a40836ec85ed",
+     "date": "2026-12-01T18:50:45-08:00",
+     "subject": "Kbd: key caps take the light hairline instead of the strong edge",
+     "components": [
+      "Kbd"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "09324a8e8cfc17ded1f12e34ad67e7f5b3b1c0d4",
+     "date": "2026-12-01T18:53:10-08:00",
+     "subject": "Docs: the front page's glow is centered on the logo",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.20",
+   "publishedAt": "2026-11-28T23:43:02.977Z",
+   "sha": "06cedcd34e0f3e0f7238c3ad129317a27101638d",
+   "commits": [
+    {
+     "sha": "fa52acbb610fc53930383e037d36017de45b0cb6",
+     "date": "2026-11-28T17:48:05-05:00",
+     "subject": "Docs: Review only on the local dev server (not shipped); front page take 2 to review (huge animated mark, pulse line, Hello world right, see-through header)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "0e75907dfd32bf890efb9bf6851087f0787bbcde",
+     "date": "2026-11-28T18:39:48-05:00",
+     "subject": "Fold Tree into Menu: kind=\"tree\" keeps the rows to pick from; the Tree component, export and page are gone (last in fa52acb); MenuTreeItem type",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "06cedcd34e0f3e0f7238c3ad129317a27101638d",
+     "date": "2026-11-28T18:39:48-05:00",
+     "subject": "Docs: Day/Night switch in the header (Apollo White / Tokyo Neon), theme menu on the Themes page, Crown front page with a see-through header, header back to 28px, Review keeps only the header-button and logo choices",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.19",
+   "publishedAt": "2026-11-28T22:08:42.768Z",
+   "sha": "97d985196017ffb8ccc912af6096bd8be7881e48",
+   "commits": [
+    {
+     "sha": "471ed8c031feac8c4cdb8aed0891f2bce2e6350d",
+     "date": "2026-11-28T17:06:02-05:00",
+     "subject": "Menu: nested groups (Tree's shape) and Space follows a link; aria-current on a linked section title; quick start with createRoot",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "97d985196017ffb8ccc912af6096bd8be7881e48",
+     "date": "2026-11-28T17:06:02-05:00",
+     "subject": "Docs: front-page tops to review (Animate UI structure, search, Hello world), bigger header logo with navy letters on light themes, no \"/\" shortcut (WCAG 2.1.4), nested Menu example",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.18",
+   "publishedAt": "2026-11-28T07:52:47.883Z",
+   "sha": "033f8bd2d0d2a968f049c98ab474492e27eb635d",
+   "commits": [
+    {
+     "sha": "77c5fd157d4d599ee156af9695e7f2e09c922b1a",
+     "date": "2026-11-28T02:49:18-05:00",
+     "subject": "NavToggle, Tooltip and Kbd; Anchor with title icon, end dots, in-view range and fade; align-left icon",
+     "components": [
+      "Anchor",
+      "Kbd",
+      "NavToggle",
+      "Tooltip"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "033f8bd2d0d2a968f049c98ab474492e27eb635d",
+     "date": "2026-11-28T02:49:18-05:00",
+     "subject": "Docs: hamburger with Slide, ⌘B and a tooltip with keys, drawer slide, alt logo in the header, logo at every size",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.17",
+   "publishedAt": "2026-11-28T06:45:15.528Z",
+   "sha": "db6152f780469ab93f0ebea11f4d9202c0120148",
+   "commits": [
+    {
+     "sha": "9790fa66abe4024e62288ec3b141b74b858a65dd",
+     "date": "2026-11-28T00:51:28-05:00",
+     "subject": "Docs: hamburger back (opens to a cross), sharper ripple, no hover glow, a Review page",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "e2793a40d019effaefc3bf1195484e8602301b42",
+     "date": "2026-11-28T01:42:51-05:00",
+     "subject": "Dropdown and Anchor; Menu chevrons at the start with a guide line; contrast icon",
+     "components": [
+      "Anchor",
+      "Dropdown",
+      "Menu"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "db6152f780469ab93f0ebea11f4d9202c0120148",
+     "date": "2026-11-28T01:42:51-05:00",
+     "subject": "Docs: sidebar icon on desktop, Slide hamburger on phones, theme icon, On this page, Review in the sidebar",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.16",
+   "publishedAt": "2026-11-28T05:45:46.624Z",
+   "sha": "3dd45b3303abf154a0335582f9ba5ee4ec5ce475",
+   "commits": [
+    {
+     "sha": "30b99151487b3e38f1fe03d09975981af4b0005e",
+     "date": "2026-11-28T00:43:23-05:00",
+     "subject": "Sizes in rem; Menu is links, actions or a tree; Loader, Grid, Stack; modal and progress accessibility; 70 icons",
+     "components": [
+      "Button",
+      "FullPageModal",
+      "Grid",
+      "HistoryList",
+      "Loader",
+      "Menu",
+      "Progress",
+      "Select",
+      "Stack",
+      "Table",
+      "Tag",
+      "Title"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "3dd45b3303abf154a0335582f9ba5ee4ec5ce475",
+     "date": "2026-11-28T00:43:24-05:00",
+     "subject": "Docs: React page, header logo assembles and flares, light-theme wordmark, theme list fits",
+     "components": [],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.15",
+   "publishedAt": "2026-11-28T00:16:20.390Z",
+   "sha": "11e5b53c7588b0592dc733c0d2d6aa45a4ce3f5c",
+   "commits": [
+    {
+     "sha": "5158cb4683d380e3e9410e4862f9a4b4554764a0",
+     "date": "2026-11-27T19:14:11-05:00",
+     "subject": "Icon: the NURVUS icon set, sized in em",
+     "components": [
+      "ButtonGroup",
+      "Icon",
+      "Layout",
+      "Menu",
+      "Text"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "11e5b53c7588b0592dc733c0d2d6aa45a4ce3f5c",
+     "date": "2026-11-27T19:14:11-05:00",
+     "subject": "Docs: the wordmark title, Brand page with six logo motions, Icons page",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.14",
+   "publishedAt": "2026-11-27T23:31:27.422Z",
+   "sha": "e16338adb7b0f1c61448be8bdf7ce7d8f9b06ee4",
+   "commits": [
+    {
+     "sha": "5a618970224664e19d345c0227066dff7e114c5d",
+     "date": "2026-11-27T18:28:50-05:00",
+     "subject": "Menu, Tree and Select: one navigation, one tree, a new picker",
+     "components": [
+      "Menu",
+      "Select",
+      "Text"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "1012e50cd219fa4ee03658135626a9aa28b5cd8c",
+     "date": "2026-11-27T18:28:59-05:00",
+     "subject": "Contrast and focus fixes found by the new accessibility test",
+     "components": [
+      "Button",
+      "Link",
+      "Table",
+      "Tag"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "e16338adb7b0f1c61448be8bdf7ce7d8f9b06ee4",
+     "date": "2026-11-27T18:28:59-05:00",
+     "subject": "Docs: logo, one Components list, accessibility tags, Animated type",
+     "components": [],
+     "areas": [
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.13",
+   "publishedAt": "2026-11-27T21:15:05.208Z",
+   "sha": "e3e8b35ebcfee857416fd14819b1d2df1b21b659",
+   "commits": [
+    {
+     "sha": "0527f2fa038ab7c92315eb935df45619041b57fa",
+     "date": "2026-11-27T16:12:47-05:00",
+     "subject": "NavList: site navigation with sections that open and close",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "e3e8b35ebcfee857416fd14819b1d2df1b21b659",
+     "date": "2026-11-27T16:12:47-05:00",
+     "subject": "Docs: React and Respawn sections, Supported libraries, a sliding sidebar",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.12",
+   "publishedAt": "2026-11-27T06:44:25.962Z",
+   "sha": "588397bcb80df6473163c85faf8aa1e95c85a680",
+   "commits": [
+    {
+     "sha": "8191a126c1d3dc7936cafee207b6165e7ae60652",
+     "date": "2026-11-27T01:41:54-05:00",
+     "subject": "Package in TypeScript; React 16 to 19; types published",
+     "components": [
+      "Button",
+      "ButtonGroup",
+      "FullPageModal",
+      "HistoryList",
+      "Layout",
+      "Link",
+      "Menu",
+      "Panel",
+      "Progress",
+      "Table",
+      "Tag",
+      "Text",
+      "Title"
+     ],
+     "areas": [
+      "site",
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "30f0a6284ca6e26b2375f28b4b33dcd295d034e7",
+     "date": "2026-11-27T01:41:54-05:00",
+     "subject": "Themes load only when an app imports them; standalone CSS",
+     "components": [],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "187d54daa58cd4ee2d8c832bfa7fdca65b9f1a4b",
+     "date": "2026-11-27T01:41:54-05:00",
+     "subject": "Layout and type on the 4px grid; Link and the modal follow the theme",
+     "components": [
+      "Button",
+      "FullPageModal",
+      "Layout",
+      "Link",
+      "Progress",
+      "Text"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "78575c7b4b4a239b1ec0361e67707cceea96c5fb",
+     "date": "2026-11-27T01:41:54-05:00",
+     "subject": "Respawn: the components as plain DOM (@nurvus/ui/respawn)",
+     "components": [
+      "Button",
+      "ButtonGroup",
+      "FullPageModal",
+      "HistoryList",
+      "Layout",
+      "Link",
+      "Menu",
+      "Panel",
+      "Progress",
+      "Table",
+      "Tag",
+      "Text",
+      "Title"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "b9e20d06e35b0beac9cedb73c7778b10141efea7",
+     "date": "2026-11-27T01:41:54-05:00",
+     "subject": "Docs: Theme Studio and the accessibility report",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "588397bcb80df6473163c85faf8aa1e95c85a680",
+     "date": "2026-11-27T01:42:08-05:00",
+     "subject": "Docs: header search, collapsible sidebar, Typography, themes guide",
+     "components": [],
+     "areas": [
+      "other",
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.11",
+   "publishedAt": "2026-11-27T05:41:31.910Z",
+   "sha": "1bd2ee63c0c3822af61e3b151fe0a01445bbb90f",
+   "commits": [
+    {
+     "sha": "35525d59471030e7bb5afc00dda30455527637f1",
+     "date": "2026-11-27T00:39:23-05:00",
+     "subject": "Components: class names read yours, the component, then nurvus",
+     "components": [
+      "Button",
+      "ButtonGroup",
+      "FullPageModal",
+      "HistoryList",
+      "Layout",
+      "Link",
+      "Menu",
+      "Panel",
+      "Progress",
+      "Table",
+      "Tag",
+      "Text",
+      "Title"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "4b96da02750b0c0b724033ef462cc36be1860c3a",
+     "date": "2026-11-27T00:39:23-05:00",
+     "subject": "Themes: a visitor's saved theme comes back on import",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "1bd2ee63c0c3822af61e3b151fe0a01445bbb90f",
+     "date": "2026-11-27T00:39:23-05:00",
+     "subject": "Docs: NURVUS UI hero, Hello world, self-hosted fonts, Applying a theme, Spacing",
+     "components": [],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.10",
+   "publishedAt": "2026-11-27T04:54:02.305Z",
+   "sha": "5ac9c8bac9864070a02d7d82ab223e358537e5dd",
+   "commits": [
+    {
+     "sha": "0b18c25e2f3df0a6edf6077fba97f6070d94251a",
+     "date": "2026-11-26T23:51:13-05:00",
+     "subject": "Docs: 12px edition labels; the current page gets its own marker bar",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "f96ff7e356da10eb2e921a580aed4793ee0109f1",
+     "date": "2026-11-26T23:51:13-05:00",
+     "subject": "PropTypes and descriptions for ButtonGroup, Layout and Title",
+     "components": [
+      "Button",
+      "ButtonGroup",
+      "Layout",
+      "Title"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "2a587183a66c4048bbfa84fcafa83f0bea1ff9cd",
+     "date": "2026-11-26T23:51:13-05:00",
+     "subject": "Package build on webpack 5: no OpenSSL flag",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "5ac9c8bac9864070a02d7d82ab223e358537e5dd",
+     "date": "2026-11-26T23:51:13-05:00",
+     "subject": "Docs: a home page and an Add a component guide",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.9",
+   "publishedAt": "2026-11-26T07:00:26.100Z",
+   "sha": "de7f880b1adaaec90f3faec3b2118394e9994330",
+   "commits": [
+    {
+     "sha": "320ed501131029de9e95f54eaa2a90b9500eaa18",
+     "date": "2026-11-26T01:55:36-05:00",
+     "subject": "Docs site, phase 4: theme pages",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "de7f880b1adaaec90f3faec3b2118394e9994330",
+     "date": "2026-11-26T01:57:31-05:00",
+     "subject": "Docs site, phase 5: design.nurvus.ai serves the new site; styleguidist removed",
+     "components": [],
+     "areas": [
+      "ci",
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.8",
+   "publishedAt": "2026-11-26T06:54:33.264Z",
+   "sha": "2c8f37d4d9a739049a3fa2b6b096e007853da07e",
+   "commits": [
+    {
+     "sha": "79cb4cc92c848025e74fd3120b28979771e821b4",
+     "date": "2026-11-26T01:52:31-05:00",
+     "subject": "Components: prop defaults in the parameter list",
+     "components": [
+      "Button",
+      "FullPageModal",
+      "Layout",
+      "Panel",
+      "Progress",
+      "Tag",
+      "Text",
+      "Title"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "2c8f37d4d9a739049a3fa2b6b096e007853da07e",
+     "date": "2026-11-26T01:52:31-05:00",
+     "subject": "Docs site, phase 3: component pages with live examples and API tables",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.7",
+   "publishedAt": "2026-11-26T06:40:41.200Z",
+   "sha": "3b3d9cbaa18e7b16b3429818b484aaf3568a5302",
+   "commits": [
+    {
+     "sha": "32d61a0c111d6818b526dd58f5b4ab46ac7008ca",
+     "date": "2026-11-26T01:38:20-05:00",
+     "subject": "Contrast checker becomes an ES module (tools/contrast.mjs)",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "3b3d9cbaa18e7b16b3429818b484aaf3568a5302",
+     "date": "2026-11-26T01:38:20-05:00",
+     "subject": "Docs site, phase 2: the skeleton (docs/, Vite)",
+     "components": [],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.6",
+   "publishedAt": "2026-11-26T06:37:06.708Z",
+   "sha": "bc7e1be5131485077ba68406d6dfb4dac3e980d2",
+   "commits": [
+    {
+     "sha": "bec24f246043c71a5fb8173e211c583bc530dbbc",
+     "date": "2026-11-26T01:33:23-05:00",
+     "subject": "Type roles: --nv-type-* tokens and Text variants",
+     "components": [
+      "Text"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "3b0eaff31416e0301dc9141eecff063dce0a30aa",
+     "date": "2026-11-26T01:33:23-05:00",
+     "subject": "New components: Panel and Tag",
+     "components": [
+      "Panel",
+      "Tag"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "bc7e1be5131485077ba68406d6dfb4dac3e980d2",
+     "date": "2026-11-26T01:33:23-05:00",
+     "subject": "Table: lighter style; stop leaking column props onto cells",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.5",
+   "publishedAt": "2026-11-26T06:15:17.265Z",
+   "sha": "4e53741ba71f1d281b3df984f85eb69e532f9e97",
+   "commits": [
+    {
+     "sha": "7d2d555390d6bb2b8fdf0ccd6312b6b03d338a34",
+     "date": "2026-11-26T01:11:58-05:00",
+     "subject": "Themes: Tokyo Neon goes violet; new Nether Neon",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "4e53741ba71f1d281b3df984f85eb69e532f9e97",
+     "date": "2026-11-26T01:11:58-05:00",
+     "subject": "Styleguide: the factory's theme menu, live npm version, GitHub logo",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.4",
+   "publishedAt": "2026-11-26T05:20:13.732Z",
+   "sha": "35ea8570d651bbe8e633e6050ef33c197cadf949",
+   "commits": [
+    {
+     "sha": "2086a7b1a503fa3f6a29e6bdfc3471e344ab96cc",
+     "date": "2026-11-26T00:16:13-05:00",
+     "subject": "Themes: six standalone themes as --nv-* role tokens, setTheme API, contrast check",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "4debac91bb8455f5e97fe08b146522ebc88d4561",
+     "date": "2026-11-26T00:16:13-05:00",
+     "subject": "Components read the theme's role tokens",
+     "components": [
+      "Button",
+      "HistoryList",
+      "Menu",
+      "Progress",
+      "Table",
+      "Title"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "35ea8570d651bbe8e633e6050ef33c197cadf949",
+     "date": "2026-11-26T00:16:13-05:00",
+     "subject": "Styleguide: a page per theme, one theme switcher",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.3",
+   "publishedAt": "2026-10-26T07:07:54.390Z",
+   "sha": "c04ea5d3ddf88e9c153c290e8a39786d3dfaefb7",
+   "commits": [
+    {
+     "sha": "c04ea5d3ddf88e9c153c290e8a39786d3dfaefb7",
+     "date": "2026-10-26T00:05:52-07:00",
+     "subject": "CI: move npm latest to each new alpha (until a stable 1.0)",
+     "components": [],
+     "areas": [
+      "ci",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.2",
+   "publishedAt": "2026-10-26T06:26:21.683Z",
+   "sha": "b36a8baaa728490b243937730ceed0f37d144ba6",
+   "commits": [
+    {
+     "sha": "beab59c6aa68e2759743b4d504ce008070f16a05",
+     "date": "2026-07-31T23:20:56-07:00",
+     "subject": "license",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "ee9677ecf7c906db77ac78102ea7d9ce4e2a2a0c",
+     "date": "2026-10-25T23:20:43-07:00",
+     "subject": "Themes: light + dark through runtime CSS custom properties",
+     "components": [
+      "Table",
+      "Title"
+     ],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "8084bbb1d5885648184c5af642b2014bdec67a81",
+     "date": "2026-10-25T23:20:43-07:00",
+     "subject": "Spacing/radius tokens; Menu rebuilt on tokens",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "0c68a1033932bf758daf99536c7a1b50bb635c58",
+     "date": "2026-10-25T23:23:24-07:00",
+     "subject": "Add HistoryList: an undo-history list (Photoshop-style)",
+     "components": [
+      "HistoryList"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "b36a8baaa728490b243937730ceed0f37d144ba6",
+     "date": "2026-10-25T23:24:26-07:00",
+     "subject": "CI: publish to npm on every push to main (build-number versions)",
+     "components": [],
+     "areas": [
+      "ci",
+      "other",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.1",
+   "publishedAt": "2026-08-01T05:20:54.996Z",
+   "sha": "ad94a19ea373e8d7f9cb183c2dca08002bc38cf6",
+   "byHand": true,
+   "commits": [
+    {
+     "sha": "8e8f95a7190e77fad175d1282facf7bec4ed9776",
+     "date": "2020-10-15T21:15:06-07:00",
+     "subject": "Initial commit",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "efa86d9f17e4644a2ed1f5e9977358313c9cefe5",
+     "date": "2020-10-17T19:46:10-07:00",
+     "subject": "Basic Webpack Install (v5)",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "00da07c49f354538f282e0886cfca509a0ef8308",
+     "date": "2020-10-24T18:05:25-07:00",
+     "subject": "Install React v17",
+     "components": [],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "f53d7ac776fae2f428944468288186cb990e2513",
+     "date": "2020-10-24T18:43:00-07:00",
+     "subject": "Install SCSS",
+     "components": [],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "a34b807c68e6f0291c3dabdf6883d81e6552f58f",
+     "date": "2021-07-24T11:58:39-07:00",
+     "subject": "Install Styleguidist and Trial Prep for Test Release Schedule",
+     "components": [
+      "Progress"
+     ],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "c782abbc59085bec8ee8fab1c08a84e85f3e61ca",
+     "date": "2021-09-04T09:12:56-07:00",
+     "subject": "Update Entry for Testing",
+     "components": [
+      "Progress"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "f0c9a8d701d902ee61a15a3ec1ac4a0abd352a8a",
+     "date": "2021-10-09T07:20:54-07:00",
+     "subject": "Backport to R16 for Compatibility",
+     "components": [
+      "Progress"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "2d08dfb57d2e8e0a03cda928a2599b3ef5045d83",
+     "date": "2021-10-09T07:32:04-07:00",
+     "subject": "Merge pull request #1 from UnfocusedDrive/r16.backport",
+     "components": [],
+     "areas": [],
+     "pr": 1
+    },
+    {
+     "sha": "69f9e5338f7ab3eb85bc5b8581b42982d53f8025",
+     "date": "2021-10-09T07:32:30-07:00",
+     "subject": "Package: Update User",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "1ca090ae857a56257739c05569a734ec157cf790",
+     "date": "2021-10-09T08:51:20-07:00",
+     "subject": "Default as",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "cf7b1cd5f05067c45a84bc6aaaf551339e121c54",
+     "date": "2021-10-09T09:04:54-07:00",
+     "subject": "Corrected Exports",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "d4dac5c22c86181630a17201cffa1220a2ffd2a7",
+     "date": "2021-10-09T11:51:12-07:00",
+     "subject": "~~~ Multiple + Auto Deploy",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "ci",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "fddef5e9b2feff2cf7f33bf0f1002554444d0e73",
+     "date": "2021-10-09T12:01:11-07:00",
+     "subject": "Rebuild",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "318182081da62fa9d81ff48d82028359fdbfaf31",
+     "date": "2021-10-09T12:43:11-07:00",
+     "subject": "ButtonGroup",
+     "components": [
+      "Button",
+      "ButtonGroup"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "bc605a1e43c70160cc0fa32f2ab65743fd06012a",
+     "date": "2021-10-09T12:43:45-07:00",
+     "subject": "ButtonGroup",
+     "components": [
+      "ButtonGroup"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "271c1646ebe5bf552fecc79cb45cf23f05a5f082",
+     "date": "2021-10-09T12:50:28-07:00",
+     "subject": "fix",
+     "components": [
+      "ButtonGroup"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "5597389688a4fbe6627af6dbc08aa93493e01516",
+     "date": "2021-10-09T12:57:56-07:00",
+     "subject": "Button: Hover Styles",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "51b1d378c1911dd74fc096d29afe789f0b91b931",
+     "date": "2021-10-09T13:31:09-07:00",
+     "subject": "Enhancements",
+     "components": [
+      "Button",
+      "ButtonGroup",
+      "Layout",
+      "Progress"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "729e32ae73aee3d3d77f07f1dbcccb61623e8a37",
+     "date": "2021-10-10T12:00:14-07:00",
+     "subject": "Title Component",
+     "components": [
+      "Title"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "70857ca7fbef83906286040349d4b35f60775967",
+     "date": "2021-10-10T12:14:06-07:00",
+     "subject": "Layout Update",
+     "components": [
+      "Layout",
+      "Title"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "701dc22f80eb2513197740e8a4928334034ea89c",
+     "date": "2021-10-10T12:22:16-07:00",
+     "subject": "Backport to webpack 4 to support HRM see following: https://github.com/styleguidist/react-styleguidist/issues/1785",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "f05f84d5ee3cc3e2035b2d665341cd8ceb058b08",
+     "date": "2021-10-10T12:24:24-07:00",
+     "subject": "Merge pull request #2 from UnfocusedDrive/downgrade.webpack",
+     "components": [],
+     "areas": [],
+     "pr": 2
+    },
+    {
+     "sha": "2a6a6ac735be4c8f3c2bdb59ce7ab5f19ea46047",
+     "date": "2021-10-10T12:45:16-07:00",
+     "subject": "More Examples",
+     "components": [
+      "Button",
+      "Layout"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "2c66867d03d24eaca9c55acad8ee8f9b625fcacb",
+     "date": "2021-10-10T12:58:30-07:00",
+     "subject": "Docs",
+     "components": [],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "f1eecdfc21dfb19d7e09a4fe12782d6fc26c5934",
+     "date": "2021-10-19T19:16:30-07:00",
+     "subject": "Basic Menu Draft",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "69480703324a61bf1d97f55cbd5b5e54bfb1820c",
+     "date": "2021-10-21T09:16:45-07:00",
+     "subject": "Remove Console.log from Menu",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "189f90271f91d055de2d6d53f3a0ac0b85a2fbac",
+     "date": "2021-10-24T08:27:50-07:00",
+     "subject": "Menu: itemRenderer prop New component: Text",
+     "components": [
+      "Menu",
+      "Text"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "b0137ea03713813b30c4f0ac8e100b497f1f0b2a",
+     "date": "2021-10-24T08:35:15-07:00",
+     "subject": "Menu: Hover state",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "ed6ac82753f00fd3cc21409f388d259ac0ac5424",
+     "date": "2021-10-24T08:48:00-07:00",
+     "subject": "Text: Example for Overflow",
+     "components": [
+      "Text"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "9ca228e2d2d9ed1144cfb658f59d6d68acbb0ab6",
+     "date": "2021-10-24T09:48:51-07:00",
+     "subject": "warning",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "1eac27a552f45927ef1b3f5c9313efef25e8d3cd",
+     "date": "2021-10-25T02:27:24-07:00",
+     "subject": "Build (#3)",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ],
+     "pr": 3
+    },
+    {
+     "sha": "f09182c22b1a61107b70e6397bad770bba374b63",
+     "date": "2021-10-27T07:29:06-07:00",
+     "subject": "Link Component",
+     "components": [
+      "Link"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "c6860dd3bb36291b242bb22454d35065b7af9fff",
+     "date": "2021-10-27T07:37:45-07:00",
+     "subject": "Install prop-types",
+     "components": [
+      "Link"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "e4ee27c4570bccf2f0282d1d3a5fac44f2574dc1",
+     "date": "2021-10-27T07:42:27-07:00",
+     "subject": "Docs update",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "aa1dd8da1814b552972a598eb8c39e97288aa98f",
+     "date": "2021-10-27T08:07:32-07:00",
+     "subject": "Remove .sccs file unneeded",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "080201fde1c137505430a63f8079dda21737da9e",
+     "date": "2021-10-27T08:19:25-07:00",
+     "subject": "Menu Proptypes + Example",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "29e5fb6afbb25efab8e5622b77df24534a66c385",
+     "date": "2021-10-27T08:37:20-07:00",
+     "subject": "Docs update",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "f31a2b40999c339197b264a483ea238370416687",
+     "date": "2021-10-28T09:53:20-07:00",
+     "subject": "Prepare fix",
+     "components": [],
+     "areas": [
+      "ci"
+     ]
+    },
+    {
+     "sha": "ef91da7218098ae4aa49f6c8cc8f4263003148e2",
+     "date": "2022-03-26T00:57:21-07:00",
+     "subject": "Scope Update",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "8c65ca3e988a86ffb242911dcd1bf2566c107fe0",
+     "date": "2022-04-23T12:30:49-07:00",
+     "subject": "Staging Deploy",
+     "components": [
+      "FullPageModal"
+     ],
+     "areas": [
+      "ci",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "ec18896346edd62455cb04874e5a946b43e4ae74",
+     "date": "2022-04-23T23:59:42-07:00",
+     "subject": "FullPageModal",
+     "components": [
+      "Button",
+      "ButtonGroup",
+      "FullPageModal",
+      "Layout",
+      "Link",
+      "Menu",
+      "Text",
+      "Title"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "469c590ecf5246483acb8c0014fd99021bdb8fcf",
+     "date": "2022-04-24T00:08:18-07:00",
+     "subject": "patch",
+     "components": [
+      "FullPageModal"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "86cdcebb3b3a74f4ea914c1b1edbf91ec0eebc6f",
+     "date": "2022-04-24T00:41:51-07:00",
+     "subject": "Optimize bundle",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "71bb3fb01242dea5c3f4e084a1ba5ef3bb081a8a",
+     "date": "2022-04-24T00:49:56-07:00",
+     "subject": "publish src",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "91e439dd216332cc0b61f374fa098e74dcc20cb4",
+     "date": "2022-04-24T01:05:48-07:00",
+     "subject": "patch",
+     "components": [
+      "FullPageModal"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "d59f51a78a51e903cf6f389340431373d5ca5c4d",
+     "date": "2022-04-24T01:13:54-07:00",
+     "subject": "patch",
+     "components": [
+      "Layout"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "842c53e4f546a8d9a893ca87b7b99c8ff321071f",
+     "date": "2022-04-24T11:59:00-07:00",
+     "subject": "Table",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "2e5203de2b1f50dd63d226bfb233751c9e5a5498",
+     "date": "2022-04-25T21:19:27-07:00",
+     "subject": "Fix Example Import",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "ed6fa050c4c5824732fbf10d4d529115fb66b7c8",
+     "date": "2022-04-25T21:25:03-07:00",
+     "subject": "Table: dataKey as default for Title",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "e03c60a9528e0294214a0840d5a650ca44994a5d",
+     "date": "2022-04-25T22:52:28-07:00",
+     "subject": "Column Props",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "bb28341203099ab9521430f4b9ee0187b339ab96",
+     "date": "2022-04-25T23:24:41-07:00",
+     "subject": "Styleguide Font",
+     "components": [],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "020fbc73be77c275279cd5f4a393b51b52cf6709",
+     "date": "2022-05-16T19:28:53-07:00",
+     "subject": "Progress Component",
+     "components": [
+      "Progress"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "d6a051c032208aec822be16081a185f3ccee4a09",
+     "date": "2022-06-22T19:17:33-07:00",
+     "subject": "- Added Inter font (URL link) - Added rimraf for dev -- to clean builds - Added file-loader and resolve-url-loader to help with loading local   fonts (pending further changes)",
+     "components": [],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "7148b89927e1bd4ed7c2ed4124a2c4f8dbececbf",
+     "date": "2022-06-26T12:01:44-07:00",
+     "subject": "Tokens Added - Included build tool changes - Tokens JSON file automatically converts to SCSS for immediate   consumption",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "8d908b00ca74ec63571f1dc9b249c4d7b3fcba8e",
+     "date": "2022-06-27T00:30:10-07:00",
+     "subject": "Button Enhancement - Changed Button component to functional component - Added prop types doc - Added Size Prop (default is Medium) - Added size examples - Enhanced colors, sizes, padding, etc",
+     "components": [
+      "Button",
+      "Layout"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "bcd712b5ed0d0fe6f08a4be6f2c4dee9ef49358f",
+     "date": "2022-06-29T12:26:44-07:00",
+     "subject": "Button - Added 'secondary' type",
+     "components": [
+      "Button",
+      "Layout"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "ecdeb40a0c4f60cb727fbac0b2a8af6520e616f3",
+     "date": "2022-07-02T13:18:12-07:00",
+     "subject": "Progress - Added 'small', 'medium' and 'large' sizes - Updated colors",
+     "components": [
+      "Progress"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "6be60b6160c2e8c1bac466f41e3a3a082f0e227c",
+     "date": "2022-08-05T19:43:40-07:00",
+     "subject": "Table: CSS Cleanup",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "4b2092fbfc06529ba25ddc033166a092d827a5ca",
+     "date": "2022-08-05T19:54:52-07:00",
+     "subject": "Minor",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "101419e5f6c0c1ec5aaef87c9b26127ce6c0c6f3",
+     "date": "2022-08-06T14:24:28-07:00",
+     "subject": "Progress: Status prop",
+     "components": [
+      "Progress"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "1e442a39508a568eb0c3ed5418d28473963005fa",
+     "date": "2022-08-06T14:26:15-07:00",
+     "subject": "Package ver correction",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "6162d2ef282c9e742116387ba5c2a13b67fc9c60",
+     "date": "2022-08-20T16:07:27-07:00",
+     "subject": "Align Items",
+     "components": [
+      "Layout"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "8be00d36f00ec9eca7df286b17a36d4e54d9f390",
+     "date": "2022-08-20T16:43:59-07:00",
+     "subject": "Item Spacing 10",
+     "components": [
+      "Layout"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "7404d326ff17214f8ca3670b6c70c5c210f1a555",
+     "date": "2022-08-21T11:29:43-07:00",
+     "subject": "Culture Shock of the House Cleaning",
+     "components": [
+      "Title"
+     ],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "76924f1730b9a0366f27442db8d513a22f0f26d9",
+     "date": "2022-08-21T11:44:34-07:00",
+     "subject": "Fix Styleguide Build Dir Path",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "c96c545da28f60eab0dea0b84ea1a39f497f7712",
+     "date": "2026-02-01T16:52:38-08:00",
+     "subject": "Fix Button propTypes and ref forwarding",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "fa0d4bd7262b1be9ca38bcc251875524a2130342",
+     "date": "2026-02-01T16:56:17-08:00",
+     "subject": "Update package-lock",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "a9679593fbc7b0d9193b52c9cd242fd8587366b8",
+     "date": "2026-07-30T23:52:17-07:00",
+     "subject": "Publish @nurvus/design-system to npm",
+     "components": [
+      "Button",
+      "ButtonGroup",
+      "FullPageModal",
+      "Layout",
+      "Link",
+      "Menu",
+      "Table",
+      "Text",
+      "Title"
+     ],
+     "areas": [
+      "ci",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "35b1b9bbe0c69dc382f00ed9c60d3131c9bb52c3",
+     "date": "2026-07-31T00:07:45-07:00",
+     "subject": "tokens: fix --32--medium typo + emit runtime CSS custom properties",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "76e54acdc58d267defc50d34ca34197b3d20123f",
+     "date": "2026-07-31T19:36:16-07:00",
+     "subject": "Rename package to @nurvus/ui",
+     "components": [
+      "Button",
+      "ButtonGroup",
+      "FullPageModal",
+      "Layout",
+      "Link",
+      "Menu",
+      "Table",
+      "Text",
+      "Title"
+     ],
+     "areas": [
+      "ci",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "52987ddc02e20062c601adb4dcbb495f96f6fd37",
+     "date": "2026-07-31T19:36:16-07:00",
+     "subject": "Fix Menu active-path highlighting for nested items",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "5927ca5806f7f0e74bb0ff8ad00f17d04646a27a",
+     "date": "2026-07-31T20:24:19-07:00",
+     "subject": "Deploy design system to design.nurvus.ai on push to main",
+     "components": [],
+     "areas": [
+      "ci"
+     ]
+    },
+    {
+     "sha": "ad94a19ea373e8d7f9cb183c2dca08002bc38cf6",
+     "date": "2026-07-31T20:52:58-07:00",
+     "subject": "Deploy via CI build + rsync (fix broken server-side build)",
+     "components": [],
+     "areas": [
+      "ci"
+     ]
+    }
+   ]
+  }
+ ]
+}

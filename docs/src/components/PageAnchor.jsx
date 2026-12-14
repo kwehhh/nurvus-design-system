@@ -22,13 +22,18 @@ export default function PageAnchor({ route }) {
   const [items, setItems] = React.useState([]);
 
   React.useEffect(() => {
-    const main = document.querySelector('.dx-main .dx-page');
-    if (!main) { setItems([]); return undefined; }
+    // Watched from .dx-main, and the page found again at each scan: a page loaded on demand (the Changelog) is not
+    // there yet when the route changes.
+    const root = document.querySelector('.dx-main');
+    if (!root) { setItems([]); return undefined; }
     let timer = 0;
     const scan = () => {
+      const main = root.querySelector('.dx-page');
+      if (!main) { setItems((was) => (was.length ? [] : was)); return; }
       const used = new Set();
       const found = [...main.querySelectorAll('h2, h3')]
-        .filter((h) => headingLabel(h) && !h.closest('.dx-example, .dx-card-grid, .rv-logos, .nurvus.panel, .anchor'))
+        // A release on the Changelog (.cl-release) is not listed: 65 of them would bury the months.
+        .filter((h) => headingLabel(h) && !h.closest('.dx-example, .dx-card-grid, .rv-logos, .nurvus.panel, .anchor, .cl-release'))
         .map((h) => {
           const label = headingLabel(h);
           if (!h.id) { let id = `s-${slug(label)}`; while (used.has(id) || (document.getElementById(id) && document.getElementById(id) !== h)) id += '-x'; h.id = id; }
@@ -40,7 +45,7 @@ export default function PageAnchor({ route }) {
     const later = () => { clearTimeout(timer); timer = setTimeout(scan, 120); };
     scan();
     const watch = new MutationObserver(later);
-    watch.observe(main, { childList: true, subtree: true });
+    watch.observe(root, { childList: true, subtree: true });
     return () => { clearTimeout(timer); watch.disconnect(); };
   }, [route]);
 

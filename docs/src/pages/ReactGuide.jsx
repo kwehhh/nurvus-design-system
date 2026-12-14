@@ -91,7 +91,7 @@ export default function ReactGuide() {
         Import what you need from <code>@nurvus/ui</code>. The styles come with the components: the first import adds
         the core CSS and the default theme (Apollo White) to the page, once. There is nothing else to set up.
       </p>
-      <Example owner="Guide" code={ FIRST } />
+      <Example owner="Guide" code={ FIRST } codeOpen />
 
       <h2 className="gd-h2">Your State, Their Looks</h2>
       <p className="gd-p">
@@ -99,7 +99,7 @@ export default function ReactGuide() {
         <code>percent</code>) and they call you back when someone changes it (<code>onChange</code>,{' '}
         <code>onNavigate</code>, <code>onClick</code>). Keep it in <code>useState</code>, a store or the address bar.
       </p>
-      <Example owner="Guide" code={ STATE } />
+      <Example owner="Guide" code={ STATE } codeOpen />
 
       <h2 className="gd-h2">Themes</h2>
       <p className="gd-p">

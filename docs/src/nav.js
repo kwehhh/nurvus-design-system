@@ -23,6 +23,8 @@ export function navSections(framework = 'react') {
         { name: 'React', href: href('Guides', 'React'), hint: 'Install, render, state, themes, TypeScript' },
         { name: 'Respawn', href: href('Respawn'), hint: 'Every component as plain DOM, no React' },
         { name: 'AI Agents (MCP)', href: href('Guides', 'AI agents'), hint: 'The design system for Claude Code, Cursor, VS Code: @nurvus/mcp' },
+        // Round 18 (John, 13 Dec 2026): what changed in each release, with its commits and the components it touched.
+        { name: 'Changelog', href: href('Changelog'), hint: 'What changed in each release, newest first' },
       ],
     },
     {

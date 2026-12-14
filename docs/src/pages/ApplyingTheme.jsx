@@ -123,7 +123,7 @@ export default function ApplyingTheme() {
           (this site loads all of them). This one is live; it switches this site (which itself keeps nothing
           between visits: a reload brings Apollo White back).
         </p>
-        <Example owner="Guide" code={ PICKER } />
+        <Example owner="Guide" code={ PICKER } codeOpen />
       </Step>
 
       <Step n={ 5 } title="No Flash on Reload">

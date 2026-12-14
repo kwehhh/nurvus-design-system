@@ -140,7 +140,7 @@ export default function Home() {
         <p className="dx-lede">
           Every example on this site is live code. Every @nurvus/ui component is in scope, so there is nothing to import.
         </p>
-        <Example owner="Home" code={ TRY } />
+        <Example owner="Home" code={ TRY } codeOpen />
       </section>
 
       <section className="hm-section">

@@ -36,8 +36,28 @@ export function parseExamples(markdown) {
 /** Prose as parts, a new one at each example title (`### `). */
 function pushProse(parts, markdown) {
   markdown.split(/^(?=### )/m).map((piece) => piece.trim()).filter(Boolean).forEach((piece) => {
-    parts.push({ type: 'prose', html: html(piece), titled: piece.startsWith('### ') });
+    parts.push({ type: 'prose', html: html(piece), titled: piece.startsWith('### '), markdown: piece });
   });
+}
+
+/**
+ * A description's first sentence, and the rest: "Dated entries along a line." from Timeline's. The first is the
+ * line under a component's name; the rest opens its Usage (John, 13 Dec 2026, round 18: "all I see is words, and I
+ * have to scroll to see a first example"). A full stop inside brackets or `code` does not end it.
+ */
+export function splitLede(text) {
+  const t = (text || '').trim();
+  let depth = 0; let code = false;
+  for (let i = 0; i < t.length; i += 1) {
+    const ch = t[i];
+    if (ch === '`') code = !code;
+    else if (!code && ch === '(') depth += 1;
+    else if (!code && ch === ')') depth = Math.max(0, depth - 1);
+    else if (!code && depth === 0 && /[.!?]/.test(ch) && (i + 1 === t.length || /\s/.test(t[i + 1]))) {
+      return [t.slice(0, i + 1), t.slice(i + 1).trim()];
+    }
+  }
+  return [t, ''];
 }
 
 /** Markdown for short texts (component and prop descriptions). */

@@ -466,6 +466,19 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   td code { white-space: nowrap; }
 }
 
+// A component page's first example, right under its name and one line (ComponentPage.jsx; round 18): its title
+// as the example titles below are drawn (an <h2> here, as nothing is above it but the page's name), the component,
+// then its caption. 8 from the title to its example, 12 to the caption, 32 to what follows (NURVUS Spacing).
+.dx-hero { margin: 0 0 var(--space--32); }
+.dx-hero-title {
+  margin: 0 0 var(--space--8);
+  font-size: var(--nv-type-body-size);
+  line-height: var(--nv-type-body-line);
+  font-weight: 600;
+}
+.dx-hero .dx-example { margin: 0 0 var(--space--12); }
+.dx-hero-caption > :last-child { margin-bottom: 0; }
+
 .dx-section-title {
   margin: 40px 0 12px;
   font-size: var(--nv-type-title-size);

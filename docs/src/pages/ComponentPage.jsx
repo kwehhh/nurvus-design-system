@@ -4,31 +4,59 @@ import Example from '../examples/Example';
 import PropsTable from '../examples/PropsTable';
 import ComponentSwitch from '../components/ComponentSwitch';
 import A11yTags from '../components/A11yTags';
-import { parseExamples, blockMarkdown } from '../examples/markdown';
+import { parseExamples, blockMarkdown, splitLede } from '../examples/markdown';
 import { href } from '../router';
 
 /* eslint-disable react/no-danger -- the HTML is our own .md / docblocks */
 
 /**
- * A component's page: description, its .md (prose + live examples), then its props.
- * The .md's guidance before its first titled example is Usage; from there on,
- * Examples, each under its own title, so "On this page" lists every one.
+ * A component's page. The component first (John, 13 Dec 2026, round 18: "all I see is words, and I have to scroll to
+ * see a first example... ideally I'd like to see what the component is right away on the page"): its name, one line
+ * (the description's first sentence), then its first example, live, with the code hidden (Example). Then its
+ * accessibility; Usage (the rest of the description, then the .md's guidance before its other examples); the other
+ * Examples, each under its own title, so "On this page" lists every one; its props.
+ *
+ * The first example is moved up, not drawn twice: an example can name ids (a Tooltip's, a Sidebar's), and a second
+ * copy would answer for them. It keeps its title (a heading, so "On this page" opens with it) and its caption goes
+ * under it, after the component.
  */
 export default function ComponentPage({ component }) {
   const parts = React.useMemo(() => parseExamples(component.markdown), [component]);
-  let exampleIndex = -1;
   const first = parts.findIndex((part) => part.titled || part.type === 'example');
+  // The first example can lead the page when it is a titled, live one (every component's is, 13 Dec 2026).
+  const lead = first >= 0 && parts[first].titled && parts[first + 1]?.type === 'example' && parts[first + 1].mode !== 'static';
+  const [title, ...captionLines] = lead ? parts[first].markdown.split('\n') : [];
+  const caption = captionLines.join('\n').trim();
+  const [lede, rest] = splitLede(component.description);
+  // The .md's guidance before its first example (all of it, when it has none).
+  const usage = first < 0 ? parts : parts.slice(0, first);
+  const after = parts.slice(first < 0 ? parts.length : lead ? first + 2 : first);
+  const more = after.some((part) => part.type === 'example');
+  let exampleIndex = lead ? 0 : -1;
+  const heroId = `hero-${component.name}`;
 
   return (
     <div className="dx-page" data-component={ component.name }>
       <ComponentSwitch name={ component.name } current="react" />
       <h1 className="dx-page-title">{ component.name }</h1>
-      { component.description && <div className="dx-prose dx-lede" dangerouslySetInnerHTML={ { __html: blockMarkdown(component.description) } } /> }
+      { lede && <div className="dx-prose dx-lede" dangerouslySetInnerHTML={ { __html: blockMarkdown(lede) } } /> }
+
+      { lead && (
+        <section className="dx-hero" aria-labelledby={ heroId }>
+          <h2 className="dx-hero-title" id={ heroId }>{ title.replace(/^### /, '') }</h2>
+          <Example owner={ component.name } index={ 0 } code={ parts[first + 1].code } mode={ parts[first + 1].mode } />
+          { caption && <div className="dx-prose dx-hero-caption" dangerouslySetInnerHTML={ { __html: blockMarkdown(caption) } } /> }
+        </section>
+      ) }
+
       <A11yTags name={ component.name } />
 
-      { first > 0 && <h2 className="dx-section-title">Usage</h2> }
-      { parts.map((part, i) => {
-        const opens = i === first && <h2 className="dx-section-title">Examples</h2>;
+      { (rest || usage.length > 0) && <h2 className="dx-section-title">Usage</h2> }
+      { rest && <div className="dx-prose" dangerouslySetInnerHTML={ { __html: blockMarkdown(rest) } } /> }
+      { usage.map((part, i) => <div key={ `usage-${i}` } className="dx-prose" dangerouslySetInnerHTML={ { __html: part.html } } />) }
+
+      { after.map((part, i) => {
+        const opens = i === 0 && more && <h2 className="dx-section-title">Examples</h2>;
         if (part.type === 'prose') return <React.Fragment key={ i }>{ opens }<div className="dx-prose" dangerouslySetInnerHTML={ { __html: part.html } } /></React.Fragment>;
         if (part.mode !== 'static') exampleIndex += 1;
         return <React.Fragment key={ `${component.name}-${i}` }>{ opens }<Example owner={ component.name } index={ exampleIndex } code={ part.code } mode={ part.mode } /></React.Fragment>;

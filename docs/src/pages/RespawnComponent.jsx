@@ -4,24 +4,31 @@ import ComponentSwitch from '../components/ComponentSwitch';
 import A11yTags from '../components/A11yTags';
 import { DEMOS, Demo, RETURNS, NOTES } from './RespawnGuide';
 import { href } from '../router';
+import { splitLede } from '../examples/markdown';
 import './Guides.scss';
 
-/** One component's Respawn version: what it returns, how it updates, a live demo. */
+/**
+ * One component's Respawn version: the component first, as on its React page (round 18): its name, one line, its live
+ * demo; then what it returns and how it updates.
+ */
 export default function RespawnComponent({ component }) {
   const { name, description } = component;
   const demo = DEMOS.find((d) => d.name === name);
+  const [lede, rest] = splitLede((description || '').split('\n\n')[0]);
   return (
     <div className="dx-page gd rg">
       <ComponentSwitch name={ name } current="respawn" />
       <h1 className="dx-page-title">{ name }</h1>
-      <p className="dx-lede">{ (description || '').split('\n\n')[0] }</p>
+      <p className="dx-lede">{ lede }</p>
+      { demo && <Demo { ...demo } heading={ false } /> }
       <A11yTags name={ name } />
+      { rest && <p className="gd-p">{ rest }</p> }
       <Example owner="Guide" code={ `import { ${name} } from '@nurvus/ui/respawn';\n\nconst el = ${name}({ /* the same props as in React */ });\ndocument.getElementById('app').append(el);` } mode="static" />
       <p className="gd-p">
         Returns a { RETURNS[name] ? <code>{ RETURNS[name] }</code> : 'DOM element' }. { NOTES[name] || 'update(changes) rebuilds it with the changes and swaps it in place.' }
         {' '}The props are the same as in React: the <a href={ href('Components', name) }>React page</a> has the full table.
       </p>
-      { demo ? <Demo { ...demo } heading={ false } /> : <p className="gd-note">No live demo yet.</p> }
+      { !demo && <p className="gd-note">No live demo yet.</p> }
       <p className="gd-note">How Respawn versions work, and how to install them: <a href={ href('Respawn') }>Respawn</a>.</p>
     </div>
   );

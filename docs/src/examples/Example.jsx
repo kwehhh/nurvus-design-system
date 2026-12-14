@@ -40,12 +40,18 @@ function compile(code, owner) {
  * One example: the live preview, then its code in an editor. Edits re-render
  * the preview (after a short pause); a broken edit shows the error instead.
  * Toolbar: show / hide code, copy, reset, open isolated.
+ *
+ * The code starts hidden (John, 13 Dec 2026, round 18: "can we make the code
+ * block hidden by default"), so a component page shows components, not code;
+ * Show Code opens it and Copy Code copies it either way. `codeOpen` starts it
+ * shown, for the guides, where the code is the lesson (React, Typography,
+ * Applying a Theme, the front page's Try It).
  */
-export default function Example({ owner, index, code: original, mode = 'live', isolated = false, lang = 'jsx' }) {
+export default function Example({ owner, index, code: original, mode = 'live', isolated = false, lang = 'jsx', codeOpen = false }) {
   const [code, setCode] = React.useState(original);
   const [result, setResult] = React.useState(() => compile(original, owner));
   const [run, setRun] = React.useState(0);
-  const [showCode, setShowCode] = React.useState(true);
+  const [showCode, setShowCode] = React.useState(codeOpen);
   const [copied, setCopied] = React.useState(false);
   const copiedTimer = React.useRef(null);
   React.useEffect(() => () => clearTimeout(copiedTimer.current), []);
@@ -87,9 +93,9 @@ export default function Example({ owner, index, code: original, mode = 'live', i
       { mode === 'live' && (
         <div className="dx-example-bar">
           <Button type="secondary" size="mini" onClick={ () => setShowCode((s) => !s) } aria-expanded={ showCode }>
-            { showCode ? 'Hide code' : 'Show code' }
+            { showCode ? 'Hide Code' : 'Show Code' }
           </Button>
-          <Button type="secondary" size="mini" onClick={ copy }>{ copied ? 'Copied' : 'Copy code' }</Button>
+          <Button type="secondary" size="mini" onClick={ copy }>{ copied ? 'Copied' : 'Copy Code' }</Button>
           { code !== original && (
             <>
               <Button type="secondary" size="mini" onClick={ () => setCode(original) }>Reset</Button>

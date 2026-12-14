@@ -26,6 +26,8 @@ import { DEMO } from './demo';
 // Review is for the local dev server only (demo.js): a production build leaves it out.
 // import.meta.env.DEV here, not DEMO: only an inline constant lets the build drop the file.
 const Review = import.meta.env.DEV ? React.lazy(() => import('./pages/Review')) : null;
+// The Changelog carries every release's changes (changelog.json): loaded when it is opened, not with every page.
+const Changelog = React.lazy(() => import('./pages/Changelog'));
 import RespawnComponent from './pages/RespawnComponent';
 import SupportedLibraries from './pages/SupportedLibraries';
 import AiAgents from './pages/AiAgents';
@@ -59,6 +61,7 @@ function resolve(route) {
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
   if (section === 'Guides' && name === 'Supported libraries' && !kind) return { page: <SupportedLibraries />, title: 'Supported Libraries', current: href('Guides', name) };
   if (section === 'Guides' && name === 'AI agents' && !kind) return { page: <AiAgents />, title: 'AI Agents (MCP)', current: href('Guides', name) };
+  if (section === 'Changelog' && !name) return { page: <React.Suspense fallback={ null }><Changelog /></React.Suspense>, title: 'Changelog', current: href('Changelog') };
   // Respawn: the guide, then one page per component. #/Guides/Respawn was its first address.
   if ((section === 'Respawn' && !name) || (section === 'Guides' && name === 'Respawn' && !kind)) return { page: <RespawnGuide />, title: 'Respawn', current: href('Respawn') };
   if (section === 'Respawn' && name && !kind) {
