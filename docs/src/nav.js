@@ -63,6 +63,8 @@ export function navSections(framework = 'react') {
       items: [
         { name: 'Writing', href: href('Patterns', 'Writing'), hint: 'Word choices: Title Case, Remove not Delete, confirms, messages' },
         { name: 'Actions', href: href('Patterns', 'Actions'), hint: 'Where buttons go: the action first, removes, confirms, sheets' },
+        // John, 13 Dec 2026: FieldRun's capture flows, documented here.
+        { name: 'Shot List', href: href('Patterns', 'Shot list'), hint: 'FieldRun’s capture screen: shots, uploads, retakes, review and send' },
       ],
     },
     {
