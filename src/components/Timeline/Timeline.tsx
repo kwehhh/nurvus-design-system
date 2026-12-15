@@ -85,7 +85,7 @@ export default function Timeline({ entries, variant = 'feed', moreHref, moreLabe
           }
           const day = days[i];
           return (
-            <li key={ entry.id ?? i } className="timeline-entry" data-event={ entry.event ? '' : undefined } data-marked={ entry.marked ? '' : undefined } data-alone={ day.alone ? '' : undefined }>
+            <li key={ entry.id ?? i } className="timeline-entry" data-event={ entry.event ? '' : undefined } data-marked={ entry.marked ? '' : undefined } data-last={ day.ends ? '' : undefined }>
               { day.starts && d ? <Divider spacing={ 16 } label={ formatDay(d, at) } /> : null }
               <div className="timeline-item">
                 <div className="timeline-head">

@@ -87,9 +87,17 @@
 
   // A thread: oldest first, like a conversation (FieldRun's run page). Each day is named once, by a Divider
   // at the top of its first entry. An entry's dot sits in the same 24 column, centred on its 20 line (who and
-  // when); the line runs from 4 under the dot to the entry's foot, so a day's line stops at the next day's
-  // name, and a day's only entry has none. The reader's own, or one new to them, has the accent dot; a thing
-  // that happened (not said) a smaller one, and less room under it.
+  // when). Every entry has its line, from 4 under the dot: between entries it runs through the entry's foot to
+  // the next dot; a day's last entry (its only one too) keeps it, running down beside what it says and stopping
+  // at its last words, the entry's own 24 (16 for an event) above its foot. An event on a desk is one line (who,
+  // what happened, when) with nothing under its dot to run beside, so a day's last event there has none; on a
+  // phone the time goes above, and its line runs beside the second line. The reader's own, or one new to them,
+  // has the accent dot; a thing that happened (not said) a smaller one, and less room under it.
+  //
+  // FieldRun's line, which John approved on 15 Dec 2026 (image 80, of its run page: "see the timeline? at one
+  // point we opted to remove the vertical line for the last dot... can we add it back"; image 99, the result:
+  // "PERFECT"). Before, a day's last line ran on to the entry's foot, 24 past its words into nothing, and a
+  // day's only entry had none.
   &[data-variant="thread"] {
     padding-left: 0;
 
@@ -119,7 +127,7 @@
         background: var(--nv-border-strong);
       }
 
-      // The line, from 4 under the dot to the entry's foot.
+      // The line, from 4 under the dot to the entry's foot (a day's last: to its last words, below).
       &::after {
         content: "";
         position: absolute;
@@ -144,7 +152,8 @@
         &::after { top: 1.0625rem; }
       }
 
-      &[data-alone] > .timeline-item::after { content: none; }
+      &[data-last] > .timeline-item::after { bottom: $--space--24; }
+      &[data-last][data-event] > .timeline-item::after { content: none; bottom: $--space--16; }
     }
 
     .timeline-head {
@@ -171,6 +180,9 @@
     @media (max-width: 40em) {
       .timeline-head { flex-direction: column; align-items: flex-start; gap: 0; }
       .timeline-date { order: -1; }
+
+      // An event is two lines here (the time, then who and what happened): a day's last keeps its line beside them.
+      .timeline-entry[data-last][data-event] > .timeline-item::after { content: ""; }
     }
   }
 }

@@ -55,10 +55,10 @@ export function dayKey(date: Date): string {
 }
 
 /**
- * Where each entry of a thread sits in its day: the first names the day, and a day's only entry has no line
- * under its dot (nothing follows for it to lead to). Words that are not a date share the day before them.
+ * Where each entry of a thread sits in its day: the first names the day, and the last (its only one too) ends the
+ * day's line at its own last words. Words that are not a date share the day before them.
  */
-export function threadDays(dates: TimelineDate[]): { starts: boolean; alone: boolean }[] {
+export function threadDays(dates: TimelineDate[]): { starts: boolean; ends: boolean }[] {
   const keys: (string | null)[] = [];
   dates.forEach((date, i) => {
     const d = toDate(date);
@@ -67,6 +67,6 @@ export function threadDays(dates: TimelineDate[]): { starts: boolean; alone: boo
   return keys.map((key, i) => {
     const starts = i === 0 || key !== keys[i - 1];
     const ends = i === keys.length - 1 || key !== keys[i + 1];
-    return { starts, alone: starts && ends };
+    return { starts, ends };
   });
 }

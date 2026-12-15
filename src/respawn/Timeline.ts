@@ -69,7 +69,7 @@ export default function Timeline(props: TimelineProps): NurvusElement<HTMLDivEle
               className: 'timeline-entry',
               'data-event': entry.event ? '' : undefined,
               'data-marked': entry.marked ? '' : undefined,
-              'data-alone': day.alone ? '' : undefined,
+              'data-last': day.ends ? '' : undefined,
               children: [
                 day.starts && d ? Divider({ spacing: 16, label: formatDay(d, at) }) : null,
                 {
