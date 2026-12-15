@@ -120,7 +120,7 @@ const Actions = () => {
 ```
 
 ### Account Menu
-Your account's menu, as FieldRun opens it from your photo (John, 15 Dec 2026: "this menu is perfect.. please make sure it is on NURVUS"). Each row has an `icon` at its start: 16, in the muted text colour so the words lead, 8 from them. A section's `title` labels its group ("Appearance"), in line with the rows' words, and screen readers hear the group by that name. The choices take `checked`: each is a radio item, and the one in use has the check at its end and its words in medium. A section's `divider` draws the hairline above it. Here it is drawn open, as it is under the photo; to open it from a button, give a [Dropdown](#/Components/Dropdown) the same sections.
+Your account's menu, as FieldRun opens it from your photo (John, 15 Dec 2026: "this menu is perfect.. please make sure it is on NURVUS"). Each row has an `icon` at its start: 16, in the muted text colour so the words lead, 8 from them. A section's `title` labels its group ("Appearance"): where its rows have icons, in its own words and in line with the rows' words past them (without icons it stays in capitals, or it would read as one more row), and screen readers hear the group by that name. The choices take `checked`: each is a radio item, and the one in use has the check at its end and its words in medium. A section's `divider` draws the hairline above it. Here it is drawn open, as it is under the photo; to open it from a button, give a [Dropdown](#/Components/Dropdown) the same sections.
 ```jsx
 import { Menu, Text } from '@nurvus/ui';
 

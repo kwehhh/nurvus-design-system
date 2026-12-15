@@ -254,20 +254,28 @@ $menu-speed: 0.2s;
 
   // Actions: always open; section titles are labels, not buttons; items in the text color.
   &[data-kind="actions"] {
-    // A group's label ("Appearance"): its words as written, 13/20 medium, muted, in line with the rows' words (past
-    // their icons, when they have them). Was 12/16 capitals, tracked 0.04em, until 15 Dec 2026: FieldRun's account
-    // menu, which John called "perfect", labels its group this way.
     .menu-title {
       cursor: default;
       color: var(--nv-text-muted);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      line-height: 1.25rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
 
       &:hover { background: none; }
     }
 
-    .menu-section[data-icons] > .menu-heading .menu-title { padding-left: calc(var(--nurvus-menu-start, 0.625rem) + 1rem + var(--space--8)); }
+    // A group whose rows have icons ("Appearance" over System, Light, Dark): its label in its own words, 13/20 medium,
+    // muted, in line with the rows' words past their icons, as FieldRun's account menu, which John called "perfect"
+    // (15 Dec 2026). Without icons a label stays in capitals: in words alone it would read as one more row.
+    .menu-section[data-icons] > .menu-heading .menu-title {
+      padding-left: calc(var(--nurvus-menu-start, 0.625rem) + 1rem + var(--space--8));
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      letter-spacing: normal;
+      text-transform: none;
+    }
 
     // A hairline above a section (divider), as above an item: between groups, a labelled group included. (:where, so
     // a Dropdown's own hairline between sections, 4 either side, wins inside one.)
