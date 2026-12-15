@@ -118,6 +118,7 @@ try {
     ['brand', 'Brand', 'Brand', ['Foundations', 'Brand'], 'The logo, its colors and letters, how it moves, the backgrounds'],
     ['writing', 'Writing', 'Writing', ['Patterns', 'Writing'], 'Word choices: Title Case, Remove not Delete, confirms, messages'],
     ['actions', 'Actions', 'Actions', ['Patterns', 'Actions'], 'Where buttons go: the action first, removes, confirms, sheets'],
+    ['loading', 'Loading', 'Loading', ['Patterns', 'Loading'], 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader'],
     ['add-slot', 'Add Slot', 'AddSlot', ['Patterns', 'Add slot'], 'A dashed + the size of a thumbnail, right after the pictures it adds to'],
     ['shot-list', 'Shot List', 'ShotList', ['Patterns', 'Shot list'], 'FieldRun\'s capture screen: shots, uploads, retakes, review and send'],
     ['add-a-component', 'Add a Component', 'AddComponent', ['Contributing', 'Add a component'], 'For people building the library'],
