@@ -119,6 +119,40 @@ const Actions = () => {
 <Actions />
 ```
 
+### Account Menu
+Your account's menu, as FieldRun opens it from your photo (John, 15 Dec 2026: "this menu is perfect.. please make sure it is on NURVUS"). Each row has an `icon` at its start: 16, in the muted text colour so the words lead, 8 from them. A section's `title` labels its group ("Appearance"), in line with the rows' words, and screen readers hear the group by that name. The choices take `checked`: each is a radio item, and the one in use has the check at its end and its words in medium. A section's `divider` draws the hairline above it. Here it is drawn open, as it is under the photo; to open it from a button, give a [Dropdown](#/Components/Dropdown) the same sections.
+```jsx
+import { Menu, Text } from '@nurvus/ui';
+
+const AccountMenu = () => {
+  const [theme, setTheme] = React.useState('System');
+  const [done, setDone] = React.useState('Nothing yet');
+  const go = (what) => () => setDone(what);
+  const choice = (name, icon) => ({ label: name, icon, checked: theme === name, onSelect: () => setTheme(name) });
+  return (
+    <div style={ { display: 'flex', alignItems: 'flex-start', gap: 24, flexWrap: 'wrap' } }>
+      <div style={ { width: '15.5rem', padding: 4, border: '1px solid var(--nv-border)', borderRadius: 10, background: 'var(--nv-surface)', boxShadow: '0 12px 32px rgb(0 0 0 / 0.16)' } }>
+        <Menu
+          id="account-menu"
+          label="Your account"
+          sections={ [
+            { items: [
+              { label: 'Settings', icon: 'settings', onSelect: go('Opened Settings') },
+              { label: 'Notification Settings', icon: 'bell', onSelect: go('Opened Notification Settings') },
+              { label: 'Change Password', icon: 'lock', onSelect: go('Sent the reset link') },
+            ] },
+            { title: 'Appearance', divider: true, items: [choice('System', 'contrast'), choice('Light', 'sun'), choice('Dark', 'moon')] },
+            { divider: true, items: [{ label: 'Sign Out', icon: 'sign-out', onSelect: go('Signed out') }] },
+          ] }
+        />
+      </div>
+      <Text variant="caption" tone="muted">{ `${done} · Appearance: ${theme}` }</Text>
+    </div>
+  );
+};
+<AccountMenu />
+```
+
 ### A Tree
 `kind="tree"` makes rows to pick from, like a layers panel (until round 11 this was also its own component, Tree): nested `items`, the `activePath` of the picked row, `onClick(event, path)`, `itemRenderer` to draw a row, and `maxIndentDepth`. One Tab stop: ↑ ↓ move, → ← go in and out, Enter or Space picks.
 ```jsx

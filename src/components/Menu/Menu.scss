@@ -254,23 +254,41 @@ $menu-speed: 0.2s;
 
   // Actions: always open; section titles are labels, not buttons; items in the text color.
   &[data-kind="actions"] {
+    // A group's label ("Appearance"): its words as written, 13/20 medium, muted, in line with the rows' words (past
+    // their icons, when they have them). Was 12/16 capitals, tracked 0.04em, until 15 Dec 2026: FieldRun's account
+    // menu, which John called "perfect", labels its group this way.
     .menu-title {
       cursor: default;
       color: var(--nv-text-muted);
-      font-size: 0.75rem;
-      line-height: 1rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.25rem;
 
       &:hover { background: none; }
     }
 
-    .menu-item { padding-left: 0.625rem; color: var(--nv-text); }
+    .menu-section[data-icons] > .menu-heading .menu-title { padding-left: calc(var(--nurvus-menu-start, 0.625rem) + 1rem + var(--space--8)); }
+
+    // A hairline above a section (divider), as above an item: between groups, a labelled group included. (:where, so
+    // a Dropdown's own hairline between sections, 4 either side, wins inside one.)
+    :where(.menu-section[data-divider]) {
+      margin-top: var(--space--8);
+      padding-top: var(--space--8);
+      border-top: 1px solid var(--nv-border);
+    }
+
+    .menu-item { padding-left: var(--nurvus-menu-start, 0.625rem); color: var(--nv-text); }
     .menu-item[aria-disabled="true"] { color: var(--nv-text-subtle); }
+
+    // An icon at the row's start (icon): 16, the muted text colour (the words lead), 8 from them. A disabled row's
+    // icon fades with its words.
+    .menu-item-icon { flex: none; width: 1rem; height: 1rem; color: var(--nv-text-muted); }
+    .menu-item[aria-disabled="true"] .menu-item-icon { color: inherit; }
 
     // A count and a check at the row's end (meta, checked): the words first, then the count pushed right, muted,
     // then a 16 box for the check, kept on every choice so the counts line up whichever one is on.
-    .menu-item[data-end] { display: flex; align-items: center; gap: var(--space--8); }
+    .menu-item[data-end],
+    .menu-item[data-icon] { display: flex; align-items: center; gap: var(--space--8); }
     .menu-item-label { flex: 1 1 auto; min-width: 0; }
     .menu-item-meta { flex: none; color: var(--nv-text-muted); font-variant-numeric: tabular-nums; }
     .menu-item-check { display: inline-flex; flex: none; width: 1rem; height: 1rem; color: var(--nv-accent); }

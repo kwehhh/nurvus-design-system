@@ -4,6 +4,7 @@ import CONSTANT from '../../constants';
 import { sectionId, groupId, isGroup, menuGroups, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind } from '../../menu';
 import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
 import Icon from '../Icon/Icon';
+import type { IconName } from '../../icons';
 import './Menu.scss';
 
 export type { MenuKind };
@@ -25,6 +26,8 @@ export interface MenuItem {
   checked?: boolean;
   /** Actions: a short word or number at the row's end, muted: how many there are ("7"), a shortcut. */
   meta?: React.ReactNode;
+  /** Actions: an icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
+  icon?: IconName;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
   /**
@@ -40,8 +43,10 @@ export interface MenuItem {
 export interface MenuSection {
   /** Stable id: names the section's open state and links its toggle to its list. Defaults to the title. */
   id?: string;
-  /** The section heading. Optional for actions. */
+  /** The section heading. Optional for actions, where it is the group's label ("Appearance"), not a button. */
   title?: React.ReactNode;
+  /** Actions: draws a hairline above this section, to split the menu into groups (a labelled group included). */
+  divider?: boolean;
   /** Makes the heading a link too (e.g. to the section's overview page). */
   href?: string;
   /** The section's items. */
@@ -244,7 +249,7 @@ function MenuActions({
         const sid = sectionId({ id: section.id, title: section.title ?? `section-${s + 1}` });
         const titleId = `${id}-${sid}-title`;
         return (
-          <div key={ sid } className="menu-section" data-section={ sid } role="group" aria-labelledby={ section.title ? titleId : undefined }>
+          <div key={ sid } className="menu-section" data-section={ sid } data-divider={ section.divider || undefined } data-icons={ section.items.some((item) => item.icon) || undefined } role="group" aria-labelledby={ section.title ? titleId : undefined }>
             { section.title && (
               <div className="menu-heading"><span className="menu-title" id={ titleId }>{ section.title }</span></div>
             ) }
@@ -263,9 +268,11 @@ function MenuActions({
                         tabIndex={ tabIndex }
                         aria-disabled={ item.disabled || undefined }
                         data-end={ item.checked !== undefined || item.meta !== undefined || undefined }
+                        data-icon={ item.icon ? '' : undefined }
                         onClick={ (event) => { if (!item.disabled && item.onSelect) item.onSelect(event); } }
                       >
-                        { item.checked !== undefined || item.meta !== undefined ? <span className="menu-item-label">{ item.label }</span> : item.label }
+                        { item.icon ? <Icon name={ item.icon } size="1rem" className="menu-item-icon" /> : null }
+                        { item.checked !== undefined || item.meta !== undefined || item.icon ? <span className="menu-item-label">{ item.label }</span> : item.label }
                         { item.meta !== undefined ? <span className="menu-item-meta">{ item.meta }</span> : null }
                         { item.checked !== undefined ? <span className="menu-item-check" aria-hidden="true">{ item.checked ? <Icon name="check" /> : null }</span> : null }
                       </button>

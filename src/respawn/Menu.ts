@@ -3,6 +3,7 @@ import CONSTANT from '../constants';
 import { sectionId, groupId, isGroup, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind } from '../menu';
 import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
 import Icon from './Icon';
+import type { IconName } from '../icons';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import '../components/Menu/Menu.scss';
@@ -22,6 +23,8 @@ export interface MenuItem {
   checked?: boolean;
   /** Actions: a short word or number at the row's end, muted: how many there are ("7"), a shortcut. */
   meta?: Child;
+  /** Actions: an icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
+  icon?: IconName;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
   /** Navigation: child items, which make this item a nested group that opens and closes like a section, as deep as you like. With an `href` its label is a link too. */
@@ -33,8 +36,10 @@ export interface MenuItem {
 export interface MenuSection {
   /** Stable id: names the section's open state and links its toggle to its list. Defaults to the title. */
   id?: string;
-  /** The section heading. Optional for actions. */
+  /** The section heading. Optional for actions, where it is the group's label ("Appearance"), not a button. */
   title?: string;
+  /** Actions: draws a hairline above this section, to split the menu into groups (a labelled group included). */
+  divider?: boolean;
   /** Makes the heading a link too (e.g. to the section's overview page). */
   href?: string;
   /** The section's items. */
@@ -214,6 +219,8 @@ function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListP
         return spawn({
           className: 'menu-section',
           'data-section': sid,
+          'data-divider': section.divider || undefined,
+          'data-icons': section.items.some((item) => item.icon) || undefined,
           role: 'group',
           'aria-labelledby': section.title ? titleId : undefined,
           children: [
@@ -239,9 +246,11 @@ function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListP
                       tabindex,
                       'aria-disabled': item.disabled || undefined,
                       'data-end': item.checked !== undefined || item.meta !== undefined || undefined,
+                      'data-icon': item.icon ? '' : undefined,
                       events: { click: (event: MouseEvent) => { if (!item.disabled && item.onSelect) item.onSelect(event); } },
                       children: [
-                        item.checked !== undefined || item.meta !== undefined ? spawn({ tag: 'span', className: 'menu-item-label', children: item.label }) : item.label,
+                        item.icon ? Icon({ name: item.icon, size: '1rem', className: 'menu-item-icon' }) : null,
+                        item.checked !== undefined || item.meta !== undefined || item.icon ? spawn({ tag: 'span', className: 'menu-item-label', children: item.label }) : item.label,
                         item.meta !== undefined ? spawn({ tag: 'span', className: 'menu-item-meta', children: item.meta }) : null,
                         item.checked !== undefined ? spawn({ tag: 'span', className: 'menu-item-check', 'aria-hidden': 'true', children: item.checked ? Icon({ name: 'check' }) : null }) : null,
                       ],
