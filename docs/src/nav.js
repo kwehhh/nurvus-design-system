@@ -65,6 +65,8 @@ export function navSections(framework = 'react') {
       items: [
         { name: 'Writing', href: href('Patterns', 'Writing'), hint: 'Word choices: Title Case, Remove not Delete, confirms, messages' },
         { name: 'Actions', href: href('Patterns', 'Actions'), hint: 'Where buttons go: the action first, removes, confirms, sheets' },
+        // 15 Dec 2026 (John, of FieldRun's run page loading): the page skeleton, at once, at least 400 ms, a 300 ms fade.
+        { name: 'Loading', href: href('Patterns', 'Loading'), hint: 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader' },
         // 14 Dec 2026 (John, of FieldRun's shot list: "the PLUS style is really cool.. mark it as part of NURVUS").
         { name: 'Add Slot', href: href('Patterns', 'Add slot'), hint: 'A dashed + the size of a thumbnail, right after the pictures it adds to' },
         // John, 13 Dec 2026: FieldRun's capture flows, documented here.

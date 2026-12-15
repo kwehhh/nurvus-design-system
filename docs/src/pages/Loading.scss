@@ -1,0 +1,220 @@
+// Patterns > Loading (Loading.jsx). Theme roles only; spacing from the scale. The run page, as Skeleton blocks or as
+// what loads into it: every row the same height both ways, so nothing moves when it arrives.
+
+.ld-rules {
+  max-width: 72ch;
+  margin: var(--space--8) 0 var(--space--16);
+  padding-left: var(--space--24);
+  color: var(--nv-text-muted);
+
+  li + li { margin-top: var(--space--4); }
+  strong { color: var(--nv-text); }
+}
+
+// A demo: the page on a stage, its caption and buttons under it.
+.ld-figure {
+  margin: var(--space--16) 0;
+  overflow: hidden;
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-surface);
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space--8);
+    padding: var(--space--12) var(--space--16) var(--space--16);
+  }
+}
+
+.ld-said { flex-basis: 100%; color: var(--nv-text-muted); font-size: 14px; }
+
+.ld-stage {
+  height: 22rem;
+  border-bottom: 1px solid var(--nv-border);
+
+  .ld-page-in { padding: var(--space--16); }
+}
+
+.ld-page {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--nv-bg);
+
+  &[data-look="loader"] { display: grid; place-items: center; }
+
+  // What loads, replacing a skeleton: in over 300 ms. With less motion it just appears.
+  &[data-fade] { animation: ld-fade 300ms ease-out both; }
+}
+
+@keyframes ld-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-page[data-fade] { animation: none; }
+}
+
+.ld-page-in {
+  display: flex;
+  flex-direction: column;
+  max-width: 47.5rem; // FieldRun's 760 content
+  margin: 0 auto;
+  padding: var(--space--24) var(--space--16);
+
+  > .ld-card { margin: var(--space--12) 0 var(--space--8); }
+}
+
+// Stacks of lines are flex columns: a line is its whole line (a 24 stays 24), loaded or not.
+.ld-card,
+.ld-words { display: flex; flex-direction: column; }
+
+.ld-title {
+  display: block;
+  overflow: hidden;
+  color: var(--nv-text);
+  font-size: var(--nv-type-title-size, 1.375rem);
+  font-weight: 600;
+  line-height: var(--nv-type-title-line, 1.75rem);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ld-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ld-card {
+  padding: var(--space--16);
+  border-radius: var(--radius--12);
+  background: var(--nv-surface);
+}
+
+.ld-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space--12);
+}
+
+.ld-words { flex: 1; min-width: 0; }
+
+.ld-thumb {
+  display: block;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius--8);
+  background: linear-gradient(135deg, #9db8e6, #3c6fd0 55%, #2a3f73);
+
+  &[data-small] { width: 2.5rem; height: 2.5rem; }
+}
+
+.ld-list-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space--12);
+  padding: var(--space--8) 0;
+  border-bottom: 1px solid var(--nv-border);
+}
+
+.nurvus.loader.ld-big-loader {
+  flex-direction: column;
+  gap: var(--space--16);
+  color: var(--nv-text-muted);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.ld-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// The time lines: the page every 100 ms, then the bar.
+.ld-tls { display: grid; gap: var(--space--24); margin: var(--space--16) 0 var(--space--8); }
+
+.ld-tl-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space--4) var(--space--12);
+  margin-bottom: var(--space--8);
+  color: var(--nv-text-muted);
+  font-size: 14px;
+
+  strong { color: var(--nv-text); }
+}
+
+.ld-tl-frames {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 6.75rem);
+  gap: var(--space--8);
+}
+
+.ld-tl-frame {
+  margin: 0;
+
+  figcaption { margin-top: var(--space--4); color: var(--nv-text-muted); font-family: var(--nv-font-mono); font-size: 11px; text-align: center; }
+}
+
+.ld-tl-shot {
+  width: 6.75rem; // 360 × 0.3
+  height: 4.5rem; // 240 × 0.3
+  overflow: hidden;
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--4);
+  background: var(--nv-bg);
+}
+
+.ld-tl-scale {
+  width: 360px;
+  height: 240px;
+  transform: scale(0.3);
+  transform-origin: 0 0;
+
+  .ld-page-in { padding: var(--space--12); }
+}
+
+.ld-tl-bar {
+  position: relative;
+  height: 1.5rem;
+  margin-top: var(--space--12);
+  overflow: hidden;
+  border-radius: var(--radius--4);
+  background: var(--nv-bg-alt);
+}
+
+.ld-tl-seg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+  padding: 0 var(--space--8);
+  color: var(--nv-text);
+  font-size: 12px;
+  line-height: 1.5rem;
+  white-space: nowrap;
+
+  &[data-kind="loading"] { background: color-mix(in srgb, var(--nv-accent) 18%, transparent); }
+  &[data-kind="fade"] { background: linear-gradient(90deg, color-mix(in srgb, var(--nv-accent) 18%, transparent), color-mix(in srgb, var(--nv-success) 16%, transparent)); }
+  &[data-kind="content"] { background: color-mix(in srgb, var(--nv-success) 16%, transparent); }
+}
+
+.ld-tl-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--nv-text);
+}
