@@ -1,0 +1,119 @@
+// Add Slot (AddSlot.jsx): a dashed "+" the size of a thumbnail. Theme roles and NURVUS tokens only.
+
+.as-slot {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px dashed var(--nv-accent);
+  border-radius: var(--radius--8);
+  background: var(--nv-bg);
+  color: var(--nv-accent);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  svg { display: block; }
+
+  &:hover,
+  &[data-look="hover"] { background-color: var(--nv-accent-soft); }
+
+  // Pressed: the accent's 14% over its wash, as a ghost Button deepens from 8% to 14%.
+  &:active,
+  &[data-look="pressed"] {
+    background-color: var(--nv-accent-soft);
+    background-image: linear-gradient(color-mix(in srgb, var(--nv-accent) 14%, transparent), color-mix(in srgb, var(--nv-accent) 14%, transparent));
+  }
+
+  &:focus-visible,
+  &[data-look="focus"] { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+
+  // Files over it: the edge goes to 2 and the wash comes in, as DropZone's outline.
+  &[data-over="true"],
+  &[data-look="over"] { border-width: 2px; background-color: var(--nv-accent-soft); }
+
+  &:disabled,
+  &[data-look="disabled"] { opacity: 0.5; cursor: not-allowed; }
+  &:disabled:hover { background-color: var(--nv-bg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-slot { transition: none; }
+}
+
+.as-pics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space--8);
+}
+
+.as-thumb {
+  display: block;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius--8);
+  object-fit: cover;
+}
+
+// The example: a list of shots, as FieldRun's shot list on a desk.
+.as-demo {
+  max-width: 36rem;
+  margin: var(--space--16) 0;
+  padding: var(--space--4) var(--space--16);
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-bg);
+}
+
+.as-list { margin: 0; padding: 0; list-style: none; }
+
+.as-shot {
+  display: flex;
+  align-items: center;
+  gap: var(--space--12);
+  padding: var(--space--12) 0;
+
+  & + & { border-top: 1px solid var(--nv-border); }
+}
+
+.as-shot-words {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+
+  span { color: var(--nv-text-muted); font-size: 13px; }
+  .as-said:empty { display: none; }
+}
+
+// The states, frozen, each in its theme: the figure paints the theme's own page and words.
+.as-states {
+  margin: var(--space--16) 0;
+  padding: var(--space--16);
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-bg);
+  color: var(--nv-text);
+
+  figcaption { margin-bottom: var(--space--12); font-size: 14px; font-weight: 600; }
+}
+
+.as-states-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space--24) var(--space--32);
+}
+
+.as-state {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space--8);
+
+  > span { color: var(--nv-text-muted); font-size: 13px; }
+}

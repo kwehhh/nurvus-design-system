@@ -118,6 +118,7 @@ try {
     ['brand', 'Brand', 'Brand', ['Foundations', 'Brand'], 'The logo, its colors and letters, how it moves, the backgrounds'],
     ['writing', 'Writing', 'Writing', ['Patterns', 'Writing'], 'Word choices: Title Case, Remove not Delete, confirms, messages'],
     ['actions', 'Actions', 'Actions', ['Patterns', 'Actions'], 'Where buttons go: the action first, removes, confirms, sheets'],
+    ['add-slot', 'Add Slot', 'AddSlot', ['Patterns', 'Add slot'], 'A dashed + the size of a thumbnail, right after the pictures it adds to'],
     ['add-a-component', 'Add a Component', 'AddComponent', ['Contributing', 'Add a component'], 'For people building the library'],
   ];
   // Spacing and Typography print the CSS variables' values (--space--8, --nv-type-body-size…) as the browser

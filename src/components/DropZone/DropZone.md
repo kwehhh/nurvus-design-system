@@ -2,6 +2,7 @@ Somewhere on a page that takes files dragged from the computer: a row for one sh
 
 Rules:
 - An addition, never the only way: keep the button that opens the file picker beside it. A drag needs a mouse and two hands' worth of windows; a phone and a keyboard have neither.
+- After a row of pictures, that button can be an [Add Slot](#/Patterns/Add%20slot): a dashed "+" the size of a thumbnail, right after them, that takes a drop of its own.
 - Say what the drop does, in the words of what it wraps: "Drop to add to Front door", not "Drop files here".
 - `accept` as an `<input type="file">` writes it. What it turns away comes to `onRefuse`: say why, in words (a [Callout](#/Components/Callout) or a toast), never silently.
 - One per thing that takes files. A zone round the whole page as well catches a drop that missed, and does nothing with it: the browser would otherwise open the file in place of the page.

@@ -65,6 +65,8 @@ export function navSections(framework = 'react') {
       items: [
         { name: 'Writing', href: href('Patterns', 'Writing'), hint: 'Word choices: Title Case, Remove not Delete, confirms, messages' },
         { name: 'Actions', href: href('Patterns', 'Actions'), hint: 'Where buttons go: the action first, removes, confirms, sheets' },
+        // 14 Dec 2026 (John, of FieldRun's shot list: "the PLUS style is really cool.. mark it as part of NURVUS").
+        { name: 'Add Slot', href: href('Patterns', 'Add slot'), hint: 'A dashed + the size of a thumbnail, right after the pictures it adds to' },
       ],
     },
     {

@@ -14,6 +14,7 @@ import ApplyingTheme from './pages/ApplyingTheme';
 import Spacing from './pages/Spacing';
 import Writing from './pages/Writing';
 import Actions from './pages/Actions';
+import AddSlot from './pages/AddSlot';
 import Typography from './pages/Typography';
 import Proportion from './pages/Proportion';
 import AnimatedType from './pages/AnimatedType';
@@ -52,6 +53,7 @@ function resolve(route) {
   if (section === 'Themes' && name === 'Accessibility report' && !kind) return { page: <AccessibilityReport />, title: 'Accessibility Report', current: href('Themes', name) };
   if (section === 'Patterns' && name === 'Writing' && !kind) return { page: <Writing />, title: name, current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Actions' && !kind) return { page: <Actions />, title: name, current: href('Patterns', name) };
+  if (section === 'Patterns' && name === 'Add slot' && !kind) return { page: <AddSlot />, title: 'Add Slot', current: href('Patterns', name) };
   if (section === 'Foundations' && name === 'Spacing' && !kind) return { page: <Spacing />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Typography' && !kind) return { page: <Typography />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Proportion' && !kind) return { page: <Proportion />, title: name, current: href('Foundations', name) };
