@@ -127,7 +127,9 @@ export default function HomeHero() {
             <a className="hh-btn" href={ href('Components') }>Browse components</a>
           </div>
           <div className="hh-works">
-            { ['React 16.8–19', 'Respawn', 'TypeScript', 'Accessibility tested'].map((w) => <span key={ w }><Icon name="check" />{ w }</span>) }
+            { /* John, 15 Dec 2026, of a hero's "✓ React ✓ TypeScript ✓ Accessible ✓ AI-ready": "can you use these check
+                categories.. a lot more simpler.. and maybe add Respawn too". The two ways to draw it first, then what it is. */ }
+            { ['React', 'Respawn', 'TypeScript', 'Accessible', 'AI-ready'].map((w) => <span key={ w }><Icon name="check" />{ w }</span>) }
             <MotionToggle className="hh-motion" />
           </div>
         </div>
