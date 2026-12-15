@@ -104,6 +104,8 @@ export { default as Sidebar } from './Sidebar';
 export type { SidebarProps } from './Sidebar';
 export { default as Divider } from './Divider';
 export type { DividerProps } from './Divider';
+export { default as Skeleton } from './Skeleton';
+export type { SkeletonProps, SkeletonKind, SkeletonLook } from './Skeleton';
 export { default as SkeletonRow } from './SkeletonRow';
 export type { SkeletonRowProps } from './SkeletonRow';
 export { default as SummaryRow } from './SummaryRow';

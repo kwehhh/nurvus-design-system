@@ -1,0 +1,78 @@
+// Styles for Skeleton (React and Respawn: same markup). John, 15 Dec 2026, of FieldRun's loading looks (image 121,
+// "A + pulse 3 s" picked): "this one A + pulse.. can you also keep 3 version for nurvus.. pulse, combined and A... so
+// we have them all usable.. they are all good..". Before that, 14 Dec, of the 1px SkeletonRow: "our skeleton rows look
+// terrible... needs to be taller... like button or content size.. and animated.. and some transparencies...".
+@import "../../styles/variables.scss";
+
+// The element is the room the thing takes (a line of text is its whole line); the block is drawn in it by ::before,
+// a line's 4 above and below left clear, so lines stack as text does (24 + 24, nothing collapses) and nothing moves
+// when the words arrive. The tint is the accent at 10% over whatever is under it, so it takes the page's or the
+// card's ground in every theme: never a flat, still grey.
+.#{$cls-prefix}.skeleton {
+  --nurvus-skeleton-fill: color-mix(in srgb, var(--nv-accent) 10%, transparent);
+  --nurvus-skeleton-band: color-mix(in srgb, var(--nv-accent) 14%, transparent);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  height: var(--nv-type-body-line, 1.5rem); // body 16/24: a block of 16
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: var(--space--4) 0;
+    border-radius: var(--radius--4);
+    background-color: var(--nurvus-skeleton-fill);
+  }
+
+  &[data-kind="title"] { height: var(--nv-type-title-line, 1.75rem); } // 22/28: a block of 20
+  &[data-kind="caption"] { height: var(--nv-type-caption-line, 1.25rem); } // 14/20: a block of 12
+
+  // A medium Button (40, its own radius 12), a picture (64, rounded 8), a face (40, round): the block is the whole box.
+  &[data-kind="button"],
+  &[data-kind="picture"],
+  &[data-kind="face"] { flex: none; } // in a row, never squeezed
+  &[data-kind="button"] { width: 6rem; height: 2.5rem; }
+  &[data-kind="picture"] { width: 4rem; height: 4rem; }
+  &[data-kind="face"] { width: 2.5rem; height: 2.5rem; }
+  &[data-kind="button"]::before,
+  &[data-kind="picture"]::before,
+  &[data-kind="face"]::before { inset: 0; }
+  &[data-kind="button"]::before { border-radius: var(--radius--12); }
+  &[data-kind="picture"]::before { border-radius: var(--radius--8); }
+  &[data-kind="face"]::before { border-radius: 50%; }
+
+  // The sheen (A): a band of light, the accent at 14% at its middle and nothing at its edges, 18rem wide, fixed to the
+  // window, so it crosses every block on the page at once, left to right: across in the first three quarters of 3.2 s,
+  // then a rest (it was 1.6 s; John, 15 Dec 2026: "the sweep is really fast, can it be like half speed").
+  &[data-look="sheen"]::before,
+  &[data-look="combined"]::before {
+    background-image: linear-gradient(90deg, transparent, var(--nurvus-skeleton-band), transparent);
+    background-repeat: no-repeat;
+    background-size: 18rem 100%;
+    background-attachment: fixed;
+    background-position: -18rem 0;
+    animation: nurvus-skeleton-sheen 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  // The pulse: the whole block (its band too) breathes from itself to 70% of itself and back every 3 s, subtle (John,
+  // 15 Dec 2026, of the pulse: "at 3s or 6s, it needs to be really subtle"; he picked 3 s).
+  &[data-look="pulse"],
+  &[data-look="combined"] { animation: nurvus-skeleton-breathe 3s ease-in-out infinite; }
+}
+
+@keyframes nurvus-skeleton-sheen {
+  0% { background-position: -18rem 0; }
+  75%, 100% { background-position: calc(100vw + 18rem) 0; }
+}
+
+@keyframes nurvus-skeleton-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+// Less motion: still blocks, at rest (the tint alone, full strength).
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.skeleton[data-look],
+  .#{$cls-prefix}.skeleton[data-look]::before { animation: none; }
+  .#{$cls-prefix}.skeleton[data-look]::before { background-image: none; }
+}

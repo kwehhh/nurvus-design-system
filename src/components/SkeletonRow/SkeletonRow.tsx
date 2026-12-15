@@ -12,8 +12,10 @@ export interface SkeletonRowProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * Where a line of content will be, while it loads: a 1px accent line that
- * slowly pulses. Never a gray bar: a block of gray reads as content that
- * failed, and it is the heaviest thing on a page that has nothing on it yet.
+ * slowly pulses. Never a flat, still grey bar: a block of grey reads as
+ * content that failed, and it is the heaviest thing on a page that has nothing
+ * on it yet. For a page or a card whose shape you know, use Skeleton: blocks
+ * the size of what comes, a translucent accent tint, moving.
  * Hidden from screen readers; say "Loading" once on the region it fills
  * (aria-busy, and a status), not once per line.
  */

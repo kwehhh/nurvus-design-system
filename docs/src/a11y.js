@@ -126,6 +126,13 @@ export const COMPONENT_A11Y = {
     },
     note: 'Decorative to the eye (the border role has no contrast minimum); the headings either side carry the structure.',
   },
+  Skeleton: {
+    meets: {
+      '1.3.1': 'Hidden from screen readers (aria-hidden): the blocks say nothing. The region they fill says what is loading once, with aria-busy and one status.',
+      '2.3.3': 'Every look holds still when the system asks for less motion.',
+    },
+    note: 'It changes slowly and only in tint (a band every 3.2 s, a pulse every 3 s): nothing flashes, nothing moves position.',
+  },
   SkeletonRow: {
     meets: {
       '1.3.1': 'Hidden from screen readers (aria-hidden): the lines say nothing. The region they fill says "Loading" once, with aria-busy and a status.',

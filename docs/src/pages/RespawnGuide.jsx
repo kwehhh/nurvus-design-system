@@ -291,8 +291,23 @@ app.append(
 app.append(Text({ children: 'People' }), Divider(), Text({ children: 'Run fields' }));`,
   },
   {
+    name: 'Skeleton',
+    about: 'Blocks the size of what loads, moving: combined (the default), sheen or pulse; hidden from screen readers.',
+    code: `import { Skeleton, Text, spawn } from '@nurvus/ui/respawn';
+
+app.append(spawn({
+  'aria-busy': 'true', style: { maxWidth: '420px' },
+  children: [
+    Text({ variant: 'caption', tone: 'muted', role: 'status', children: 'Loading the run…' }),
+    Skeleton({ kind: 'title', width: 60 }),
+    Skeleton({ width: 92 }),
+    Skeleton({ width: 70, look: 'sheen' }),
+  ],
+}));`,
+  },
+  {
     name: 'SkeletonRow',
-    about: 'Where a line will be while it loads: a pulsing accent hairline, never a gray bar.',
+    about: 'Where a line will be while it loads: a pulsing accent hairline, never a flat grey bar (for blocks the size of what loads: Skeleton).',
     code: `import { SkeletonRow, spawn } from '@nurvus/ui/respawn';
 
 app.append(spawn({
@@ -754,7 +769,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
+  Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {

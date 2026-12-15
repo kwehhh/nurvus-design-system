@@ -87,6 +87,8 @@ export { default as Sidebar } from './components/Sidebar/Sidebar';
 export type { SidebarProps } from './components/Sidebar/Sidebar';
 export { default as Divider } from './components/Divider/Divider';
 export type { DividerProps, DividerSpacing } from './components/Divider/Divider';
+export { default as Skeleton } from './components/Skeleton/Skeleton';
+export type { SkeletonProps, SkeletonKind, SkeletonLook } from './components/Skeleton/Skeleton';
 export { default as SkeletonRow } from './components/SkeletonRow/SkeletonRow';
 export type { SkeletonRowProps } from './components/SkeletonRow/SkeletonRow';
 export { default as SummaryRow } from './components/SummaryRow/SummaryRow';
