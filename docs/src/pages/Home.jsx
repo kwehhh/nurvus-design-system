@@ -2,7 +2,7 @@ import React from 'react';
 import { Button, Layout, Panel, Tag, Text, Title, themes, setTheme, themeRoles } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
-import HomeHero from './HomeHero';
+import HomeHero, { Hello } from './HomeHero';
 import { HomeBackdrop } from '../components/Backdrop';
 import './Home.scss';
 
@@ -95,10 +95,12 @@ export default function Home() {
   const dark = themes.length - light;
   return (
     <div className="dx-page hm">
-      { /* Round 11: the Crown top (the mark, huge, then the words and Hello world). */ }
+      { /* Round 11: the Crown top (the mark, huge, then the words); John's brief of 15 Dec 2026 under it (HomeHero.jsx). */ }
       <HomeHero />
       { /* Behind it, from the top of the page: Pulse field, or the background picked on Brand for this visit. */ }
       <HomeBackdrop />
+      { /* Hello world, React or Respawn: the hero's right half until the brief (15 Dec 2026), now just under it. */ }
+      <div className="hm-hello"><Hello /></div>
 
       <section className="hm-section">
         <h2 className="hm-h2">Same components. Every theme.</h2>

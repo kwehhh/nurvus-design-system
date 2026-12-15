@@ -2,9 +2,7 @@ import React from 'react';
 import { Button, Icon } from '@nurvus/ui';
 import Example from '../examples/Example';
 import Logo, { Wordmark } from '../components/Logo';
-import MotionToggle from '../components/MotionToggle';
 import { useBrandFx, Burst } from '../components/brandFx';
-import Heartbeat from '../components/Heartbeat';
 import { FRAMEWORKS, useFramework, setFramework } from '../framework';
 import { href } from '../router';
 import './HomeHero.scss';
@@ -12,10 +10,53 @@ import './HomeHero.scss';
 // The top of the front page: "Crown" (round 11, the user's pick from four
 // layouts; the others, Stack, Lockup and Backdrop, are in git history at
 // fa52acb). The mark, huge and animated, centered on a soft glow with the
-// name under it; then "Every pixel has a pulse." (with a small heartbeat, 8 Dec),
-// the pitch, one command to install and two buttons on the left, Hello world and
-// its result on the right. The search stays in the header, which is see-through over this page
-// until it scrolls (Header.jsx).
+// name under it. The search stays in the header, which is see-through over
+// this page until it scrolls (Header.jsx).
+//
+// Under the name, John's brief of 15 Dec 2026, word for word ("No.. follow
+// exactly what I gave you"), all of it centred: a headline and its
+// description (one of three pairs, below), the package managers, the install
+// line with its copy button, Get started and Browse components, and the ticks.
+// It replaced "Every pixel has a pulse." with its small heartbeat, "A design
+// system for living interfaces.", "Human by design. Intelligent by
+// architecture." and the long "Expressive components…" line ("Remove the
+// existing competing taglines and lengthy descriptions"). Hello world moved out
+// of the hero to just under it (Home.jsx), and Pause motion to the header, on
+// every page (John: "we need to move the pause video somewhere else").
+
+/**
+ * The brief's three headline and description pairs, word for word, in its own
+ * data structure. One is picked at random once per page load (when this module
+ * first runs), never cycles, and a headline always comes with its own
+ * description. "Every pixel has a pulse." stays the official tagline: the
+ * page's description and social previews say it (index.html).
+ */
+export const heroVariants = Object.freeze([
+  {
+    id: 'pulse',
+    headline: 'Every pixel has a pulse.',
+    description:
+      'A modern React design system for building beautiful, accessible interfaces that feel alive.',
+  },
+  {
+    id: 'limitless',
+    headline: 'Design without limits.',
+    description:
+      'Beautiful components. Flexible foundations. Endless possibilities.',
+  },
+  {
+    id: 'living',
+    headline: 'Bring your interfaces to life.',
+    description:
+      'Expressive components, thoughtful motion, and interactive experiences.',
+  },
+]);
+
+// Once per page load, before the first render: the site is drawn in the
+// browser only (main.jsx renders into an empty #root, nothing is hydrated), so
+// the first paint already has the pick and nothing swaps. Going to another page
+// and back keeps it; a reload picks again.
+const picked = heroVariants[Math.floor(Math.random() * heroVariants.length)] || heroVariants[0];
 
 const MANAGERS = [
   { id: 'npm', command: 'npm install @nurvus/ui' },
@@ -72,8 +113,11 @@ function Install() {
   );
 }
 
-/** Hello world for React or Respawn (the switch sits in the card's bar), and what it draws. */
-function Hello() {
+/**
+ * Hello world for React or Respawn (the switch sits in the card's bar), and what it draws. It was the hero's right
+ * half; the brief's hero has no place for it, so it sits just under the hero (Home.jsx).
+ */
+export function Hello() {
   const framework = useFramework();
   return (
     <figure className="hh-hello">
@@ -104,6 +148,26 @@ function BigMark({ size, fx, motion = 'assemble' }) {
   );
 }
 
+/**
+ * The headline and its description: all three pairs in one grid cell, only the
+ * picked one shown. The cell is as tall as the tallest pair at every width, so
+ * whichever is picked, nothing under it moves (the brief: "Prevent layout
+ * shifts between variations"). The other two are hidden from sight and from
+ * screen readers (visibility: hidden, aria-hidden).
+ */
+function Pitch({ variant }) {
+  return (
+    <div className="hh-pitch" data-variant={ variant.id }>
+      { heroVariants.map((v) => (
+        <div key={ v.id } className="hh-variant" data-variant={ v.id } data-shown={ v.id === variant.id } aria-hidden={ v.id === variant.id ? undefined : 'true' }>
+          <p className="hh-headline">{ v.headline }</p>
+          <p className="hh-description">{ v.description }</p>
+        </div>
+      )) }
+    </div>
+  );
+}
+
 export default function HomeHero() {
   const framework = useFramework();
   const fx = useBrandFx();
@@ -114,26 +178,20 @@ export default function HomeHero() {
         <BigMark size="crown" fx={ fx } />
         <h1 className="hh-name"><Wordmark /></h1>
       </div>
-      <div className="hh-row">
-        <div className="hh-words">
-          <p className="hm-pulse-line hh-pulse-line"><Heartbeat mini />Every pixel has a pulse.</p>
-          { /* The user's pick, 8 Dec 2026 (A, "his preferred final copy", word for word). */ }
-          <p className="hh-lede hh-lead"><strong>A design system for living interfaces.</strong></p>
-          <p className="hh-lede hh-pair">Human by design. Intelligent by architecture.</p>
-          <p className="hh-lede hh-more">Expressive components, accessible foundations, and a predictable architecture for developers and AI agents alike.</p>
-          <Install />
-          <div className="hh-actions">
-            <a className="hh-btn hh-btn-primary" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</a>
-            <a className="hh-btn" href={ href('Components') }>Browse components</a>
-          </div>
-          <div className="hh-works">
-            { /* John, 15 Dec 2026, of a hero's "✓ React ✓ TypeScript ✓ Accessible ✓ AI-ready": "can you use these check
-                categories.. a lot more simpler.. and maybe add Respawn too". The two ways to draw it first, then what it is. */ }
-            { ['React', 'Respawn', 'TypeScript', 'Accessible', 'AI-ready'].map((w) => <span key={ w }><Icon name="check" />{ w }</span>) }
-            <MotionToggle className="hh-motion" />
-          </div>
+      <div className="hh-words">
+        <Pitch variant={ picked } />
+        <Install />
+        <div className="hh-actions">
+          <a className="hh-btn hh-btn-primary" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</a>
+          <a className="hh-btn" href={ href('Components') }>Browse components</a>
         </div>
-        <Hello />
+        <div className="hh-works">
+          { /* John, 15 Dec 2026, of a hero's "✓ React ✓ TypeScript ✓ Accessible ✓ AI-ready": "can you use these check
+              categories.. a lot more simpler.. and maybe add Respawn too" (646a75a: React, Respawn, TypeScript, Accessible,
+              AI-ready). Then his brief's four, the same day ("follow exactly what I gave you"), with AI-ready renamed:
+              "instead of AI ready do MCP or Agents". */ }
+          { ['React', 'TypeScript', 'Accessible', 'MCP'].map((w) => <span key={ w }><Icon name="check" />{ w }</span>) }
+        </div>
       </div>
     </section>
   );

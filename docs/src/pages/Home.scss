@@ -2,56 +2,11 @@
 
 .hm { max-width: 1140px; }
 
-// "Every pixel has a pulse." with a dot that pulses and glows through the same
-// rainbow (still, in the accent, for reduced motion).
-.hm-pulse-line {
-  display: flex;
-  align-items: center;
-  gap: var(--space--12);
-  margin: 0 0 var(--space--12);
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.hm-pulse {
+// Hello world, just under the hero (it was the hero's right half until 15 Dec 2026), centred and as wide as the words.
+.hm-hello {
   position: relative;
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  color: var(--nv-accent);
-  background: currentColor;
-  box-shadow: 0 0 6px currentColor, 0 0 14px currentColor;
-  animation: hm-hue 8s linear infinite;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: currentColor;
-    animation: hm-pulse 1.6s ease-out infinite;
-  }
-}
-
-@keyframes hm-pulse {
-  from { transform: scale(1); opacity: 0.6; }
-  to { transform: scale(3); opacity: 0; }
-}
-
-@keyframes hm-hue {
-  0%, 100% { color: var(--nv-accent); }
-  20% { color: var(--nv-info); }
-  40% { color: var(--nv-success); }
-  60% { color: var(--nv-warning); }
-  80% { color: var(--nv-danger); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hm-pulse,
-  .hm-pulse::after { animation: none; }
+  max-width: 44rem;
+  margin: 8px auto 0;
 }
 
 .hm-signoff {
