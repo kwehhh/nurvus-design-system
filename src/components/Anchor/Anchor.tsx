@@ -40,7 +40,8 @@ const useLayout = typeof window === 'undefined' ? React.useEffect : React.useLay
  * you scroll. A rail runs down beside the rows from a dot to a dot (never lit),
  * bending in and out with the nesting; that one row's name brightens and a
  * short accent bar slides along the rail to beside it. Every row is a ghost
- * button: no fill at rest, a wash under the pointer and a deeper one pressed.
+ * button: no fill at rest, a wash under the pointer and a deeper one pressed;
+ * with keyboard focus, the accent ring over the accent at 10%.
  * A long title wraps to a second line.
  * Picking a row scrolls to the section, moves focus there and keeps that row
  * lit until you scroll yourself.

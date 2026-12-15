@@ -96,10 +96,22 @@
 
     &:hover { color: var(--nv-text); background-color: color-mix(in srgb, var(--nv-text) 8%, transparent); }
     &:active { color: var(--nv-text); background-color: color-mix(in srgb, var(--nv-text) 14%, transparent); }
-    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
+
+    // Keyboard focus (:focus-visible only, so never after a click or a touch): the 2px accent ring over the accent at
+    // 10%, the wash the row being read had at rest from bd922b3, and the words in the text colour. One rule for every
+    // row, the row being read or not. It comes after :hover and :active, so with the pointer on a focused row the focus
+    // wash stays. John, 15 Dec 2026, of the ring alone on the row being read (image 119, its wash gone at rest): "only
+    // feedback I have.. can we keep the blue background and focus? easier on the eyes". The rest stays a ghost button.
+    &:focus-visible {
+      outline: 2px solid var(--nv-accent);
+      outline-offset: -2px;
+      color: var(--nv-text);
+      background-color: color-mix(in srgb, var(--nv-accent) 10%, transparent);
+    }
 
     // The row being read: its words in the text colour at 500, the short accent bar on the rail beside it, and no
-    // fill at rest. Under the pointer and pressed it takes the same ghost washes as every row. It had the accent at
+    // fill at rest. Under the pointer and pressed it takes the same ghost washes as every row, and with keyboard focus
+    // the same focus wash (above). It had the accent at
     // 10% across the row from 15 Dec 2026 (B on the Review page) until John, the same day, image 107: "thinking more
     // about this... when there is no mouse hover or pressed... we don't need the background color.. treat this closer
     // to a ghost button, because the active line already communicates the information".

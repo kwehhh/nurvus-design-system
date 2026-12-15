@@ -13,7 +13,8 @@
 // moving the dash slides it along the curves (15 Dec 2026, John's pick of
 // "On this page"'s looks: D's "short access bar"). The bar alone marks the
 // row: the dots at the ends are never lit, and the row has no wash at rest
-// (John, 15 Dec 2026, images 103 and 107).
+// (John, 15 Dec 2026, images 103 and 107); a row with keyboard focus has the
+// accent at 10% under its ring (John, the same day, image 119).
 
 export interface AnchorItem {
   /** "#id" of the section (or any link). */

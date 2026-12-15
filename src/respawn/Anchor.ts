@@ -35,8 +35,9 @@ export interface AnchorProps extends ElementProps {
  * "On this page", the same markup as the React Anchor: the rail bends with the
  * nesting, the one section being read brightens and a short accent bar slides
  * along the rail beside it, in place (the element stays the same while you
- * scroll); the end dots are never lit, and no row has a fill at rest. A picked
- * row stays lit until you scroll yourself. Once it is on the page the rail is
+ * scroll); the end dots are never lit, and no row has a fill at rest (keyboard
+ * focus: the accent ring over the accent at 10%). A picked row stays lit until
+ * you scroll yourself. Once it is on the page the rail is
  * drawn again from the rows as they are (a long title wraps to two lines).
  */
 export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, AnchorProps> {
