@@ -24,7 +24,7 @@ export interface AnchorProps extends Omit<React.HTMLAttributes<HTMLElement>, 'ti
   updateHash?: boolean;
   /** Called when a row is picked, with its href. Call event.preventDefault() to handle it yourself. */
   onNavigate?: (href: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
-  /** @deprecated Since 15 Dec 2026 the row being read always has its wash (the accent at 10%, across the row). Ignored. */
+  /** @deprecated Since 15 Dec 2026 the row being read has no wash at rest (its words and the short accent bar mark it). Ignored. */
   fade?: boolean;
   /** Custom class name. */
   className?: string;
@@ -37,10 +37,11 @@ const useLayout = typeof window === 'undefined' ? React.useEffect : React.useLay
 
 /**
  * "On this page": the sections of a long page, the one being read marked as
- * you scroll. A rail runs down beside the rows from a dot to a dot, bending in
- * and out with the nesting; that one row takes a wash (the accent at 10%,
- * across the row, rounded at both ends, its name brightens) and a short accent
- * bar slides along the rail to beside it. A long title wraps to a second line.
+ * you scroll. A rail runs down beside the rows from a dot to a dot (never lit),
+ * bending in and out with the nesting; that one row's name brightens and a
+ * short accent bar slides along the rail to beside it. Every row is a ghost
+ * button: no fill at rest, a wash under the pointer and a deeper one pressed.
+ * A long title wraps to a second line.
  * Picking a row scrolls to the section, moves focus there and keeps that row
  * lit until you scroll yourself.
  */
@@ -111,8 +112,8 @@ export default function Anchor({
         <svg className="anchor-rail" viewBox={ `0 0 ${rail.width} ${rail.height}` } style={ { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` } } aria-hidden="true" focusable="false">
           <path className="anchor-track" d={ rail.d } />
           <path className="anchor-thumb" d={ rail.d } style={ { strokeDasharray: dash.dasharray, strokeDashoffset: dash.dashoffset } } />
-          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } data-lit={ at === 0 } /> }
-          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } data-lit={ at === items.length - 1 } /> }
+          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } /> }
+          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } /> }
         </svg>
         <ul className="anchor-list" ref={ listRef }>
           { items.map((item, i) => (

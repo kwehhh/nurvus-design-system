@@ -27,17 +27,17 @@ export interface AnchorProps extends ElementProps {
   updateHash?: boolean;
   /** Called when a row is picked, with its href. Call event.preventDefault() to handle it yourself. */
   onNavigate?: (href: string, event: MouseEvent) => void;
-  /** @deprecated Since 15 Dec 2026 the row being read always has its wash (the accent at 10%, across the row). Ignored. */
+  /** @deprecated Since 15 Dec 2026 the row being read has no wash at rest (its words and the short accent bar mark it). Ignored. */
   fade?: boolean;
 }
 
 /**
  * "On this page", the same markup as the React Anchor: the rail bends with the
- * nesting, the one section being read takes the row's wash and a short accent
- * bar slides along the rail beside it, in place (the element stays the same
- * while you scroll); a picked row stays lit until you scroll yourself. Once it
- * is on the page the rail is drawn again from the rows as they are (a long
- * title wraps to two lines).
+ * nesting, the one section being read brightens and a short accent bar slides
+ * along the rail beside it, in place (the element stays the same while you
+ * scroll); the end dots are never lit, and no row has a fill at rest. A picked
+ * row stays lit until you scroll yourself. Once it is on the page the rail is
+ * drawn again from the rows as they are (a long title wraps to two lines).
  */
 export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, AnchorProps> {
   return updatable(({
@@ -54,13 +54,12 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
     const dashOf = (i: number) => { const d = anchorDash(rail, i); return { 'stroke-dasharray': d.dasharray, 'stroke-dashoffset': String(d.dashoffset) }; };
     const thumb = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-thumb', d: rail.d, style: dashOf(at) });
     const track = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-track', d: rail.d });
-    const caps = items.length ? [0, 1].map((k) => spawn<any>({ tag: 'circle', namespace: SVG, className: 'anchor-cap', cx: rail.caps[k][0], cy: rail.caps[k][1], r: String(ANCHOR_CAP), 'data-lit': k === 0 ? at === 0 : at === items.length - 1 })) : [];
+    const caps = items.length ? [0, 1].map((k) => spawn<any>({ tag: 'circle', namespace: SVG, className: 'anchor-cap', cx: rail.caps[k][0], cy: rail.caps[k][1], r: String(ANCHOR_CAP) })) : [];
     const mark = (i: number) => {
       at = i;
       const d = dashOf(i);
       thumb.style.setProperty('stroke-dasharray', d['stroke-dasharray']);
       thumb.style.setProperty('stroke-dashoffset', d['stroke-dashoffset']);
-      if (caps.length) { caps[0].setAttribute('data-lit', String(i === 0)); caps[1].setAttribute('data-lit', String(i === items.length - 1)); }
       links.forEach((link, k) => {
         link.setAttribute('data-active', String(k === i));
         if (k === i) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');

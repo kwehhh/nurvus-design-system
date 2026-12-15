@@ -11,7 +11,9 @@
 // a short S-curve, in the middle of the 2 between them. The highlight is the
 // same path with a short dash (14) beside the middle of the row being read;
 // moving the dash slides it along the curves (15 Dec 2026, John's pick of
-// "On this page"'s looks: the row's wash and D's "short access bar").
+// "On this page"'s looks: D's "short access bar"). The bar alone marks the
+// row: the dots at the ends are never lit, and the row has no wash at rest
+// (John, 15 Dec 2026, images 103 and 107).
 
 export interface AnchorItem {
   /** "#id" of the section (or any link). */

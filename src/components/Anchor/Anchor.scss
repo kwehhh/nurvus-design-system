@@ -30,14 +30,11 @@
 
   .anchor-track { stroke: var(--nv-border-strong); stroke-width: 1; }
 
-  // A dot where the line starts and one where it ends; lit while the first or
-  // last section is in view.
-  .anchor-cap {
-    fill: var(--nv-border-strong);
-    transition: fill 0.35s ease;
-
-    &[data-lit="true"] { fill: var(--nv-accent); }
-  }
+  // A dot where the line starts and one where it ends, in the line's own colour always: never lit, the first or last
+  // row being read or not. They used to take the accent then (John, 15 Dec 2026, image 103: "when first item selected
+  // e.g. Profile, do not make the entry dot blue... it confuses the visual context, same applies for last dot"): the
+  // short bar beside the row says which section is being read, and a blue dot beside it read as a second marker.
+  .anchor-cap { fill: var(--nv-border-strong); }
 
   // The highlight: the same path, a short bar (14, 3 wide) beside the row being read, sliding along the rail. It was
   // the row's whole stretch of the rail, 2 wide (John, 15 Dec 2026, of D on the Review page: "keep this one's short
@@ -61,9 +58,9 @@
   li + li { margin-top: 0.125rem; }
 
   // A row reaches 8 past its words on either side, so its washes have room while the words stay in line with the
-  // title. Under the pointer and pressed it takes a ghost Button's washes (the text at 8% and 14%), which show on any
-  // ground in every theme (9 Dec 2026, of FieldRun's "On this page": "does the anchor support hover and pressed
-  // states? I dont see any"; the words alone darkening was too little to see).
+  // title. Every row is a ghost Button: no fill at rest; under the pointer and pressed the text at 8% and 14%, which
+  // show on any ground in every theme (9 Dec 2026, of FieldRun's "On this page": "does the anchor support hover and
+  // pressed states? I dont see any"; the words alone darkening was too little to see).
   //
   // A long title wraps to a second line and ends in "…" after two (it was one line, cut, its wash fading out to the
   // right: John, 14 Dec 2026, "the highlighted row looks cut off here"). The words and an unseen copy of them at 500
@@ -101,17 +98,15 @@
     &:active { color: var(--nv-text); background-color: color-mix(in srgb, var(--nv-text) 14%, transparent); }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
 
-    // The row being read: the accent at 10% across the whole row, rounded 8 at both ends (John, 15 Dec 2026, B: "let's
-    // go with your recommendation"); its words in the text colour at 500. Under the pointer and pressed, the ghost
-    // washes go over it.
+    // The row being read: its words in the text colour at 500, the short accent bar on the rail beside it, and no
+    // fill at rest. Under the pointer and pressed it takes the same ghost washes as every row. It had the accent at
+    // 10% across the row from 15 Dec 2026 (B on the Review page) until John, the same day, image 107: "thinking more
+    // about this... when there is no mouse hover or pressed... we don't need the background color.. treat this closer
+    // to a ghost button, because the active line already communicates the information".
     &[data-active="true"] {
       color: var(--nv-text);
       font-weight: 500;
-      background-color: color-mix(in srgb, var(--nv-accent) 10%, transparent);
     }
-
-    &[data-active="true"]:hover { background-image: linear-gradient(color-mix(in srgb, var(--nv-text) 8%, transparent), color-mix(in srgb, var(--nv-text) 8%, transparent)); }
-    &[data-active="true"]:active { background-image: linear-gradient(color-mix(in srgb, var(--nv-text) 14%, transparent), color-mix(in srgb, var(--nv-text) 14%, transparent)); }
   }
 }
 
