@@ -1,0 +1,202 @@
+import React from 'react';
+import { Anchor, Button, Layout, Text, Title } from '@nurvus/ui';
+import Measured, { px } from './Measured';
+
+// The "Measured" section of a component's page (ComponentPage.jsx): the component drawn with its measures, every
+// number read from the page as it renders. John, 15 Dec 2026, of FieldRun's Add Approver sheet measured (image 97):
+// "this is perfect.. can you document this on NURVUS"; of "On this page" measured (image 104): "I want to document
+// or keep track of current spacing and sizes... the patterns should be predictable".
+
+const code = (text) => <code>{ text }</code>;
+
+// --- Sheet ------------------------------------------------------------------------------------------------------------
+
+// A phone's width: an iPhone 16, 393 (FieldRun's Add Approver, as John saw it).
+const PHONE = 393;
+
+/**
+ * Sheet's list of actions (variant="action") as FieldRun's Add Approver draws it: the handle, the title, two lines of
+ * words, one of a note, Cancel. Sheet itself renders into <body> as a dialog, so this is its markup for side="bottom"
+ * (Sheet.tsx: the handle, a Title of level 2 with class sheet-title, the body) under a parent saying
+ * data-visible and data-variant, styled by Sheet.scss itself; only the page behind and its scrim are drawn here.
+ */
+function ActionSheet() {
+  return (
+    <div className="dx-measured-phone">
+      <div className="dx-measured-behind">
+        <Text as="p" variant="caption" tone="muted">1 of 2 Approved · 1 Waiting</Text>
+        <Button type="ghost" icon="add">Add Approver</Button>
+      </div>
+      <div className="dx-measured-scrim" />
+      <div className="dx-measured-sheet-at" data-visible="true" data-variant="action" data-side="bottom">
+        <div className="nurvus sheet">
+          <div className="sheet-handle" />
+          <Title level={ 2 } className="sheet-title">Add Approver</Title>
+          <div className="sheet-body">
+            <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
+              <Text as="p" variant="caption" tone="muted">They approve in the app, on the run&rsquo;s page. The run can be finished once everyone has.</Text>
+              <Text as="p" variant="caption" tone="subtle">Everyone in the office approves this run already.</Text>
+              <Button type="secondary" size="large">Cancel</Button>
+            </Layout>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function measureSheet(stage, box) {
+  const sheet = stage.querySelector('.nurvus.sheet');
+  const cs = getComputedStyle(sheet);
+  const S = box(sheet);
+  // Inside its 1px top line and side lines: where its padding starts (it has no line at its foot).
+  const top = S.top + parseFloat(cs.borderTopWidth);
+  const left = S.left + parseFloat(cs.borderLeftWidth);
+  const right = S.right - parseFloat(cs.borderRightWidth);
+  const foot = S.bottom - parseFloat(cs.borderBottomWidth);
+  const handle = box(sheet.querySelector('.sheet-handle'));
+  const title = box(sheet.querySelector('.sheet-title'));
+  const [words, note] = [...sheet.querySelectorAll('.sheet-body p')].map(box);
+  const cancel = box(sheet.querySelector('.sheet-body .nurvus.button'));
+  const x = left + 28;
+  const gaps = [[top, handle.top], [handle.bottom, title.top], [title.bottom, words.top], [words.bottom, note.top], [note.bottom, cancel.top], [cancel.bottom, foot]];
+  const marks = [
+    ...[handle, title, words, note, cancel].map((b) => ({ kind: 'part', box: b })),
+    ...gaps.map(([y1, y2]) => ({ kind: 'space', x, y1, y2 })),
+    { kind: 'inset', y: cancel.top + cancel.height / 2, x1: left, x2: cancel.left },
+    { kind: 'inset', y: cancel.top + cancel.height / 2, x1: cancel.right, x2: right },
+    { kind: 'size', y1: handle.top, y2: handle.bottom, from: handle.right, label: `handle ${px(handle.height)} × ${px(handle.width)}`, short: `${px(handle.height)} × ${px(handle.width)}` },
+    { kind: 'size', y1: title.top, y2: title.bottom, from: right, label: `title ${px(title.height)}`, short: px(title.height) },
+    { kind: 'size', y1: words.top, y2: words.bottom, from: right, label: `text ${px(words.height)}`, short: px(words.height) },
+    { kind: 'size', y1: note.top, y2: note.bottom, from: right, label: `text ${px(note.height)}`, short: px(note.height) },
+    { kind: 'size', y1: cancel.top, y2: cancel.bottom, from: right, label: `Cancel ${px(cancel.height)}`, short: px(cancel.height) },
+  ];
+  const d = (a, b) => px(b - a);
+  const rows = [
+    { part: 'Above the handle', value: d(top, handle.top), from: <>The sheet&apos;s padding at the top ({ code('.sheet') }), inside its 1px top line.</> },
+    { part: 'The handle', value: `${px(handle.height)} × ${px(handle.width)}`, from: <>{ code('.sheet-handle') }: in border-strong, fully round. It says &ldquo;a sheet&rdquo;; it is drawn, not dragged.</> },
+    { part: 'Handle to title', value: d(handle.bottom, title.top), from: <>{ code('.sheet-handle') }&apos;s margin under it.</> },
+    { part: 'The title', value: px(title.height), from: <>The title role&apos;s line (22 on 28, semibold), as a Panel&apos;s title ({ code('.sheet-title') }).</> },
+    { part: 'Title to what follows', value: d(title.bottom, words.top), from: <>{ code('.sheet-title') }&apos;s margin under it.</> },
+    { part: 'The words', value: `${px(words.height)} (${Math.round(words.height / 20)} lines)`, from: <>Text caption (14 on 20) in text-muted; at this width, {Math.round(words.height / 20)} lines.</> },
+    { part: 'Between the parts', value: [d(words.bottom, note.top), d(note.bottom, cancel.top)].join(', '), from: <>Spacing&apos;s 16, the next tier out: the words, the note and Cancel are parts of one task, not one group (a Layout column, itemSpacing 16).</> },
+    { part: 'The note', value: px(note.height), from: <>Text caption (14 on 20) in text-subtle, one line.</> },
+    { part: 'Cancel', value: `${px(cancel.height)} high, ${px(cancel.width)} wide`, from: <>Button large, a finger&apos;s size on a phone, across the sheet.</> },
+    { part: 'Under Cancel', value: d(cancel.bottom, foot), from: <>The sheet&apos;s padding at the foot for {code('variant="action"')}: 24 (48 for a task), plus the phone&apos;s own inset under its home bar.</> },
+    { part: 'At each side', value: `${d(left, cancel.left)} and ${d(cancel.right, right)}`, from: <>The sheet&apos;s padding at the sides, inside its 1px side lines.</> },
+    { part: 'The sheet', value: `${px(S.width)} wide`, from: <>The screen&apos;s width here (a {PHONE} phone), up to 40rem (640) on a desk.</> },
+  ];
+  return { marks, rows };
+}
+
+function SheetMeasured() {
+  return (
+    <Measured
+      label="A list of actions on a 393 phone (FieldRun's Add Approver), measured"
+      width={ PHONE }
+      minScale={ 0.55 }
+      gutter={ 132 }
+      narrowGutter={ 68 }
+      measure={ measureSheet }
+    >
+      <ActionSheet />
+    </Measured>
+  );
+}
+
+// --- Anchor -----------------------------------------------------------------------------------------------------------
+
+const ANCHOR_ITEMS = [
+  { href: '#mx-changes', label: 'Changes Requested' },
+  { href: '#mx-approvals', label: 'Approvals' },
+  { href: '#mx-sent-back', label: 'Photos Sent Back for Changes' },
+  { href: '#mx-brief', label: 'Brief', level: 2 },
+  { href: '#mx-location', label: 'Location' },
+];
+// About the width of a page's "On this page" column; enough that the third row wraps to two lines.
+const ANCHOR_WIDTH = 200;
+
+function measureAnchor(stage, box) {
+  const nav = stage.querySelector('nav.anchor');
+  const title = box(nav.querySelector('.anchor-title'));
+  const body = box(nav.querySelector('.anchor-body'));
+  const lis = [...nav.querySelectorAll('.anchor-list > li')];
+  const rows = lis.map(box);
+  const link = nav.querySelector('.anchor-link[data-active="true"]');
+  const lit = box(link);
+  const at = lis.indexOf(link.parentElement);
+  const words = box(link.querySelector('.anchor-label'));
+  const firstWords = box(lis[0].querySelector('.anchor-label'));
+  const svg = nav.querySelector('svg.anchor-rail');
+  const rail = box(svg);
+  const k = rail.height / svg.viewBox.baseVal.height;
+  const thumb = nav.querySelector('.anchor-thumb');
+  const t = getComputedStyle(thumb);
+  const dash = parseFloat(t.strokeDasharray);
+  const from = -parseFloat(t.strokeDashoffset);
+  const stroke = parseFloat(t.strokeWidth) * k;
+  const p0 = thumb.getPointAtLength(from); const p1 = thumb.getPointAtLength(from + dash);
+  // The bar as painted: its dash and the round ends (half its stroke past each end).
+  const bar = { left: rail.left + p0.x * k - stroke / 2, top: rail.top + Math.min(p0.y, p1.y) * k - stroke / 2 };
+  bar.width = stroke; bar.height = Math.abs(p1.y - p0.y) * k + stroke; bar.right = bar.left + bar.width; bar.bottom = bar.top + bar.height;
+  const barMid = bar.top + bar.height / 2; const rowMid = lit.top + lit.height / 2;
+  const line = parseFloat(getComputedStyle(nav.querySelector('.anchor-track')).strokeWidth) * k;
+  const caps = [...nav.querySelectorAll('.anchor-cap')].map(box);
+  const capMid = (c) => c.top + c.height / 2;
+  const level = lis.findIndex((li) => li.style.getPropertyValue('--anchor-level') === '1');
+  // Where the line runs beside a row: the point of its path level with the row's middle.
+  const track = nav.querySelector('.anchor-track');
+  const length = track.getTotalLength();
+  const lineX = (r) => {
+    const y = r.top + r.height / 2; let best = null;
+    for (let s = 0; s <= length; s += 0.5) { const p = track.getPointAtLength(s); const d = Math.abs(rail.top + p.y * k - y); if (!best || d < best.d) best = { d, x: rail.left + p.x * k }; }
+    return best.x;
+  };
+  const one = rows.find((r, i) => i !== at && r.height < 40) || rows[0];
+  const last = rows[rows.length - 1];
+  const lastWords = box(lis[lis.length - 1].querySelector('.anchor-label'));
+  const marks = [
+    { kind: 'part', box: lit },
+    { kind: 'space', x: 110, y1: title.bottom, y2: body.top },
+    { kind: 'inset', y: last.bottom + 6, x1: rail.left, x2: lastWords.left, below: true },
+    ...rows.map((r, i) => ({ kind: 'size', y1: r.top, y2: r.bottom, from: r.right, label: px(r.height) + (i === at ? ' · two lines' : '') })),
+    { kind: 'space', at: 44, y1: rows[0].bottom, y2: rows[1].top },
+    // On the row's right, where its words don't reach: its padding there, as at its start.
+    { kind: 'inset', y: lit.bottom - 7, x1: words.right, x2: lit.right },
+    { kind: 'bar', box: bar },
+    { kind: 'level', x1: bar.right + 2, x2: lit.right, y: barMid },
+  ];
+  if (level > 0) marks.push({ kind: 'inset', y: rows[level].top + rows[level].height / 2, x1: lineX(rows[level - 1]), x2: lineX(rows[level]) });
+  const rowsOut = [
+    { part: 'Title to the rows', value: px(body.top - title.bottom), from: <>{ code('.anchor-title') }&apos;s margin under it.</> },
+    { part: 'A row of one line', value: px(one.height), from: <>Its 20 line and 4 above and below ({ code('.anchor-link') }: min-height 1.75rem, padding 4 and 8). For a mouse; where a finger uses it, draw 40 and reach 44.</> },
+    { part: 'A row of two lines', value: px(rows[at].height), from: <>A long title wraps to a second line, and ends in &ldquo;…&rdquo; after two; the rail is drawn from the rows as they are.</> },
+    { part: 'Between rows', value: px(rows[1].top - rows[0].bottom), from: <>{ code('li + li') }&apos;s margin: it belongs to neither row, so a click there opens nothing (as Menu&apos;s 2).</> },
+    { part: 'The rail to the words', value: px(firstWords.left - rail.left), from: <>{ code('li') }&apos;s 1rem at the start, from the rail&apos;s left edge (the dots&apos; outer edge); the line itself runs { px(lineX(rows[0]) - rail.left) } in.</> },
+    ...(level > 0 ? [{ part: 'A level in', value: px(lineX(rows[level]) - lineX(rows[level - 1])), from: <>Each level indents the row and the line 0.75rem; the line bends between them in the 2 between the rows.</> }] : []),
+    { part: 'The row reaches', value: `${px(words.left - lit.left)} and ${px(lit.right - words.right)} past its words`, from: <>On either side ({ code('.anchor-link') }: margin -8, padding 8), so its washes have room and its words stay in line with the title.</> },
+    { part: 'The row being read', value: `${px(lit.width)} × ${px(lit.height)}`, from: <>Rounded 8. No fill at rest: its words in the text colour at 500 and the bar beside it. Under the pointer the text at 8%, pressed 14%, as every row and a ghost Button.</> },
+    { part: 'The bar', value: `${px(bar.width)} × ${px(bar.height)}`, from: <>A dash of { px(dash) } ({ code('ANCHOR_BAR') }) with round ends, { px(stroke) } wide, in the accent; its middle { Math.abs(barMid - rowMid) < 0.5 ? 'level with' : `${px(barMid - rowMid)} off` } the row&apos;s middle (dashed). It slides along the rail as you scroll.</> },
+    { part: 'The line', value: `${px(line)} wide`, from: <>In border-strong ({ code('.anchor-track') }).</> },
+    { part: 'The dots', value: `${px(caps[0].width)} across`, from: <>One at each end of the line, { px(capMid(caps[0]) - rows[0].top) } inside the first row and { px(rows[rows.length - 1].bottom - capMid(caps[1])) } inside the last, in border-strong always: never lit.</> },
+  ];
+  return { marks, rows: rowsOut };
+}
+
+function AnchorMeasured() {
+  return (
+    <Measured
+      label="&ldquo;On this page&rdquo; with its third row being read, measured"
+      width={ ANCHOR_WIDTH }
+      scale={ 2 }
+      gutter={ 128 }
+      measure={ measureAnchor }
+    >
+      <Anchor id="measured-anchor" items={ ANCHOR_ITEMS } current="#mx-sent-back" updateHash={ false } />
+    </Measured>
+  );
+}
+
+/** Components with a Measured section, by name. */
+const MEASURED = { Sheet: SheetMeasured, Anchor: AnchorMeasured };
+export default MEASURED;

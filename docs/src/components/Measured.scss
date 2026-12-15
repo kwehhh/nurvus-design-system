@@ -1,0 +1,139 @@
+// A component drawn measured (Measured.jsx), in the look of FieldRun's measured sheets that John asked NURVUS to keep
+// (15 Dec 2026, images 97 and 104): red for the space between two parts, a dashed red box around each part, purple for
+// a part's own size, green for the insets at the sides, blue for the highlight. The colours are the theme's own
+// danger, syntax-keyword, success and info, so they read on its ground in every theme, light and dark; each number
+// sits on a patch of the page's ground so a line under it never crosses it.
+.dx-measured {
+  --mx-space: var(--nv-danger);
+  --mx-part: color-mix(in srgb, var(--nv-danger) 60%, transparent);
+  --mx-size: var(--nv-syntax-keyword);
+  --mx-inset: var(--nv-success);
+  --mx-mark: var(--nv-info);
+
+  margin: 12px 0 16px;
+  padding: 24px;
+  overflow-x: auto;
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  background: var(--nv-bg);
+
+  @media (max-width: 600px) { padding: 16px; }
+}
+
+// The canvas clips the unseen live component: at a scale under 1 it is wider and taller than the picture.
+.dx-measured-canvas { position: relative; overflow: hidden; }
+
+.dx-measured-source,
+.dx-measured-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.dx-measured-source { visibility: hidden; }
+.dx-measured-stage { transform-origin: 0 0; }
+
+.dx-measured-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  > * { position: absolute; box-sizing: border-box; }
+}
+
+.mx-part { outline: 1px dashed var(--mx-part); outline-offset: 0; }
+
+.mx-v { width: 0; border-left: 1.5px solid; }
+.mx-h { height: 0; border-top: 1.5px solid; }
+.mx-tick-h { width: 11px; height: 0; border-top: 1.5px solid; margin-top: -0.75px; }
+.mx-tick-v { width: 0; height: 11px; border-left: 1.5px solid; margin-left: -0.75px; }
+.mx-lead { height: 0; border-top: 1px dotted; }
+
+.mx-space { border-color: var(--mx-space); }
+.mx-inset { border-color: var(--mx-inset); }
+.mx-size { border-color: var(--mx-size); }
+
+.mx-bar { border: 1.5px solid var(--mx-mark); border-radius: 6px; }
+.mx-level { height: 0; border-top: 1.5px dashed var(--mx-mark); }
+
+.mx-label {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--nv-bg) 92%, transparent);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 16px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  [data-small] & { font-size: 11px; line-height: 14px; }
+
+  &.mx-space { color: var(--mx-space); }
+  &.mx-inset { color: var(--mx-inset); }
+  &.mx-size { color: var(--mx-size); }
+}
+
+.dx-measured-caption {
+  margin-top: 12px;
+  color: var(--nv-text-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.dx-measured-numbers {
+  max-width: none;
+
+  .dx-table-scroll { margin: 0 0 12px; }
+  table { width: 100%; }
+  th[scope="row"] { border-bottom-color: var(--nv-border); color: var(--nv-text); font-weight: 500; white-space: nowrap; }
+  td { color: var(--nv-text-muted); }
+  .dx-measured-value { color: var(--nv-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+}
+
+.dx-measured-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Sheet's drawing: a phone's page, the scrim over it (Sheet.scss's own, black at 30%), the sheet at its foot. The
+// sheet itself is styled by Sheet.scss: its parent says data-visible and data-variant, as the real portal's does.
+.dx-measured-phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  background: var(--nv-bg-alt);
+}
+
+.dx-measured-behind {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  height: 96px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.dx-measured-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.3); }
+
+.dx-measured-sheet-at {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+// The colours named in the words above a drawing, in the colours they name.
+.dx-measured-key {
+  color: var(--nv-danger);
+  font-weight: 600;
+
+  &[data-tone="size"] { color: var(--nv-syntax-keyword); }
+  &[data-tone="inset"] { color: var(--nv-success); }
+}

@@ -4,6 +4,7 @@ import Example from '../examples/Example';
 import PropsTable from '../examples/PropsTable';
 import ComponentSwitch from '../components/ComponentSwitch';
 import A11yTags from '../components/A11yTags';
+import MEASURED from '../components/MeasuredPages';
 import { parseExamples, blockMarkdown, splitLede } from '../examples/markdown';
 import { href } from '../router';
 
@@ -34,6 +35,7 @@ export default function ComponentPage({ component }) {
   const more = after.some((part) => part.type === 'example');
   let exampleIndex = lead ? 0 : -1;
   const heroId = `hero-${component.name}`;
+  const Measure = MEASURED[component.name];
 
   return (
     <div className="dx-page" data-component={ component.name }>
@@ -61,6 +63,19 @@ export default function ComponentPage({ component }) {
         if (part.mode !== 'static') exampleIndex += 1;
         return <React.Fragment key={ `${component.name}-${i}` }>{ opens }<Example owner={ component.name } index={ exampleIndex } code={ part.code } mode={ part.mode } /></React.Fragment>;
       }) }
+
+      { Measure && (
+        <section className="dx-measured-section">
+          <h2 className="dx-section-title">Measured</h2>
+          <p className="dx-lede">
+            Drawn as it renders, every number read from the page (getBoundingClientRect), so it can&apos;t drift from
+            the CSS: <span className="dx-measured-key">red</span> the space between two parts, a dashed box around each
+            part, <span className="dx-measured-key" data-tone="size">purple</span> a part&apos;s size,{ ' ' }
+            <span className="dx-measured-key" data-tone="inset">green</span> the insets at the sides.
+          </p>
+          <Measure />
+        </section>
+      ) }
 
       <h2 className="dx-section-title">Props</h2>
       { component.parseError
