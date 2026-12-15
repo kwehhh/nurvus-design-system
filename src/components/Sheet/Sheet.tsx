@@ -98,5 +98,7 @@ export default function Sheet({
       </div>
     </div>
   );
+  // On a server (no document) there is no body to put it in: nothing, so a page holding a Sheet still renders there.
+  if (typeof document === 'undefined') return null;
   return ReactDOM.createPortal(sheet, document.body);
 }
