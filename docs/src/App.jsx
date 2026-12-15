@@ -15,6 +15,7 @@ import Spacing from './pages/Spacing';
 import Writing from './pages/Writing';
 import Actions from './pages/Actions';
 import Typography from './pages/Typography';
+import Proportion from './pages/Proportion';
 import AnimatedType from './pages/AnimatedType';
 import Brand from './pages/Brand';
 import Icons from './pages/Icons';
@@ -53,6 +54,7 @@ function resolve(route) {
   if (section === 'Patterns' && name === 'Actions' && !kind) return { page: <Actions />, title: name, current: href('Patterns', name) };
   if (section === 'Foundations' && name === 'Spacing' && !kind) return { page: <Spacing />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Typography' && !kind) return { page: <Typography />, title: name, current: href('Foundations', name) };
+  if (section === 'Foundations' && name === 'Proportion' && !kind) return { page: <Proportion />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Icons' && !kind) return { page: <Icons />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Brand' && !kind) return { page: <Brand />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Animated type' && !kind) return { page: <AnimatedType />, title: 'Animated Type', current: href('Foundations', name) };

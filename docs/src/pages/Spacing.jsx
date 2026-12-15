@@ -1,6 +1,7 @@
 import React from 'react';
 import { Badge, Button, ButtonGroup } from '@nurvus/ui';
 import Example from '../examples/Example';
+import { href } from '../router';
 import './Guides.scss';
 
 // What each step is for. The values themselves are read from the live CSS.
@@ -105,14 +106,6 @@ const CODE = `.card {
 .card > * + * { margin-top: var(--space--8); }
 
 /* In the package's own SCSS the same tokens are $--space--16, $--radius--12. */`;
-
-// Heights from the golden ratio: a line × φ, then the nearest grid step (John, 14 Dec 2026: "rules of golden ratio").
-const GOLDEN = [
-  ['13 (compact text)', '21.0', '20', 'Its line height: 13 on a 20 line, as an Anchor row\'s words.'],
-  ['The 20 line', '32.4', '32', 'A row for one line of 13/20 text: the golden height of an Anchor row. A small control is this tall too.'],
-  ['The 24 line (16 text)', '38.8', '40', 'A row for one line of body text (16 on 24). A medium control is this tall too.'],
-  ['34 (the next Fibonacci)', '55.0', '56', 'An extra-large control (56). 13, 21, 34, 55 is the Fibonacci run itself.'],
-];
 
 /** The value of a CSS custom property on <html>, e.g. "8px". */
 const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -240,30 +233,8 @@ export default function Spacing() {
 
       <h2 className="gd-h2">Heights and the Golden Ratio</h2>
       <p className="gd-p">
-        The golden ratio, φ (phi), is <strong>1.618</strong>: the one ratio where the larger part is to the smaller as
-        the whole is to the larger. It is (1 + √5) ÷ 2. The Fibonacci numbers step by it (8, 13, 21, 34, 55: each one
-        divided by the one before comes ever closer to 1.618), and a box drawn on it reads as balanced, neither squat
-        nor stretched.
-      </p>
-      <p className="gd-p">
-        It is a check on the grid, not a second grid: <strong>multiply by φ, then take the nearest step of the 4px
-        grid</strong>. A row that holds one line of text is that line × φ. NURVUS&apos;s sizes already sit on it:
-      </p>
-      <div className="dx-table-scroll gd-tiers-box">
-        <table className="gd-tiers">
-          <thead><tr><th>From</th><th>× 1.618</th><th>Nearest step</th><th>Where it lands</th></tr></thead>
-          <tbody>
-            { GOLDEN.map(([from, times, step, lands]) => (
-              <tr key={ from }><td><strong>{ from }</strong></td><td className="gd-value">{ times }</td><td className="gd-value">{ step }</td><td className="gd-use">{ lands }</td></tr>
-            )) }
-          </tbody>
-        </table>
-      </div>
-      <p className="gd-note">
-        <strong>32 is the 20 line × 1.618, so it fits the golden ratio</strong> (John, 14 Dec 2026). An
-        <a href="#/Components/Anchor">Anchor</a> row is drawn 28 (its 20 line and 4 above and below), close together for a
-        mouse; 32 is its golden height. Where a finger uses it, draw 40 and reach 44, as a medium Button does: 40 is
-        the golden height of the 24 line, and twice the 20.
+        A row for one line of text is that line × 1.618 at the nearest step (32 for the 20 line, 40 for the 24): how, why,
+        and the grid&apos;s own ratios are on <a href={ href('Foundations', 'Proportion') }>Proportion</a>.
       </p>
 
       <h2 className="gd-h2">Using It</h2>

@@ -114,6 +114,7 @@ try {
     ['applying-a-theme', 'Applying a Theme', 'ApplyingTheme', ['Themes', 'Applying a theme'], 'Default, switching, loading, nesting'],
     ['spacing', 'Spacing', 'Spacing', ['Foundations', 'Spacing'], '4px base, 8px rhythm'],
     ['typography', 'Typography', 'Typography', ['Foundations', 'Typography'], 'Inter, the type scale, Text and Title'],
+    ['proportion', 'Proportion', 'Proportion', ['Foundations', 'Proportion'], 'The golden ratio, heights from a line, the 4px grid\'s own ratios'],
     ['brand', 'Brand', 'Brand', ['Foundations', 'Brand'], 'The logo, its colors and letters, how it moves, the backgrounds'],
     ['writing', 'Writing', 'Writing', ['Patterns', 'Writing'], 'Word choices: Title Case, Remove not Delete, confirms, messages'],
     ['actions', 'Actions', 'Actions', ['Patterns', 'Actions'], 'Where buttons go: the action first, removes, confirms, sheets'],

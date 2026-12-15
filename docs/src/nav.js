@@ -34,6 +34,8 @@ export function navSections(framework = 'react') {
         { name: 'Brand', href: href('Foundations', 'Brand'), hint: 'The logo, its files and letters, and how it moves' },
         { name: 'Spacing', href: href('Foundations', 'Spacing'), hint: '4px base, 8px rhythm' },
         { name: 'Typography', href: href('Foundations', 'Typography'), hint: 'Inter, the type scale, Text and Title' },
+        // 14 Dec 2026 (John: "add a spot on NURVUS"): the golden ratio, the grid's own ratios, others worth knowing.
+        { name: 'Proportion', href: href('Foundations', 'Proportion'), hint: 'The golden ratio, heights from a line, the 4px grid\'s own ratios' },
         { name: 'Icons', href: href('Foundations', 'Icons'), hint: 'The NURVUS icon set, sized in em' },
         { name: 'Animated Type', href: href('Foundations', 'Animated type'), hint: 'Variable weight, letter by letter, shine, neon' },
         // Local dev server only (demo.js): never on the live site.
