@@ -69,9 +69,10 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
   onNavigate?: (href: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
   /**
    * Navigation: where each section's chevron sits. 'start' (the default): before
-   * the title, pointing right when closed and down when open, with a guide line
-   * down the open section's items (as Material UI draws it). 'end': after the
-   * title, down when closed and up when open.
+   * the title, with a guide line down the open section's items. 'end': after the
+   * title. Either way it is the wings (Ant Design's submenu arrow, John, 14 Dec
+   * 2026): down when closed and up when open, its two bars swinging past each
+   * other in 0.3s; with reduced motion it jumps.
    */
   chevron?: 'start' | 'end';
   /** Tree: the rows, each with optional child `items`. */

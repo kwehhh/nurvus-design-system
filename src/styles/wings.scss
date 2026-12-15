@@ -1,0 +1,49 @@
+// The wings: the chevron of everything that opens below it (Dropdown, Menu's sections). John, 14 Dec 2026, of Ant Design's
+// submenu arrow: "I really like the menu how it animated like wings", then "For chevron.. do WINGS mode".
+//
+// Two bars, each 0.375rem × 1.5px (the sides of the corner it replaced, so the same size and weight), drawn by the
+// element's ::before and ::after in currentColor. Closed they make ⌄; open, ⌃. Each bar turns 90° about its own
+// middle, the two the opposite way from each other (+45° and −45° ↔ −45° and +45°), so half way they lie flat in one
+// line and fold the other way: wings. The arrow rises 2 as it opens. 0.3s, cubic-bezier(0.645, 0.045, 0.355, 1), as
+// Ant Design's; when the system asks for less motion it jumps.
+$wings-speed: 0.3s;
+$wings-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+$wings-bar: 0.375rem;
+$wings-line: 1.5px;
+$wings-out: 2.5px; // each bar's middle, out from the arrow's along the bar
+$wings-rise: 1px; // half of the 2 it rises
+
+// The two bars, centred on the element (position it relative). `$at-x` moves their middle sideways from the centre.
+@mixin wings-bars {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: $wings-bar;
+    height: $wings-line;
+    margin: calc(#{$wings-line} / -2) 0 0 calc(#{$wings-bar} / -2);
+    border: 0;
+    border-radius: $wings-line;
+    background: currentColor;
+    transition: transform $wings-speed $wings-ease;
+  }
+}
+
+// ⌄: the arrow's point at the bottom.
+@mixin wings-closed {
+  &::before { transform: translateY($wings-rise) rotate(-45deg) translateX($wings-out); }
+  &::after { transform: translateY($wings-rise) rotate(45deg) translateX(-$wings-out); }
+}
+
+// ⌃: each bar turned the other way, the arrow 2 higher.
+@mixin wings-open {
+  &::before { transform: translateY(-$wings-rise) rotate(45deg) translateX($wings-out); }
+  &::after { transform: translateY(-$wings-rise) rotate(-45deg) translateX(-$wings-out); }
+}
+
+@mixin wings-still {
+  &::before,
+  &::after { transition: none; }
+}

@@ -43,7 +43,8 @@ $select-speed: 0.12s;
     &[data-placeholder] { color: var(--nv-text-muted); }
   }
 
-  // The same turned-corner chevron as Menu: down when closed, up when open.
+  // A turned corner: down when closed, up when open (Menu and Dropdown drew it too until 14 Dec 2026; they are now
+  // the wings, styles/wings.scss).
   .select-chevron {
     display: inline-flex;
     flex: none;

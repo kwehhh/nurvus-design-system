@@ -57,7 +57,7 @@ interface MenuBaseProps extends ElementProps {
   label?: string;
   /** Prefix for the ids inside (each toggle names its list). Defaults to "menu". */
   id?: string;
-  /** Navigation: the chevron before the title ('start', the default: right when closed, down when open, a guide line down the items) or after it ('end'). */
+  /** Navigation: the chevron before the title ('start', the default, with a guide line down the items) or after it ('end'); either way the wings, down when closed and up when open. */
   chevron?: 'start' | 'end';
 }
 
