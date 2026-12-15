@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorActive, anchorPin, anchorGo } from '../anchor';
+import { AnchorItem, AnchorPin, AnchorRail, ANCHOR_CAP, anchorRail, anchorDash, anchorActive, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../anchor';
 import Icon from './Icon';
 import { spawn, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
@@ -27,28 +27,33 @@ export interface AnchorProps extends ElementProps {
   updateHash?: boolean;
   /** Called when a row is picked, with its href. Call event.preventDefault() to handle it yourself. */
   onNavigate?: (href: string, event: MouseEvent) => void;
-  /** A soft wash behind the row being read, fading to the right. */
+  /** @deprecated Since 15 Dec 2026 the row being read always has its wash (the accent at 10%, across the row). Ignored. */
   fade?: boolean;
 }
 
 /**
  * "On this page", the same markup as the React Anchor: the rail bends with the
- * nesting and its highlight slides to the one section being read, in place
- * (the element stays the same while you scroll); a picked row stays lit until
- * you scroll yourself.
+ * nesting, the one section being read takes the row's wash and a short accent
+ * bar slides along the rail beside it, in place (the element stays the same
+ * while you scroll); a picked row stays lit until you scroll yourself. Once it
+ * is on the page the rail is drawn again from the rows as they are (a long
+ * title wraps to two lines).
  */
 export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, AnchorProps> {
   return updatable(({
-    items, title = 'On this page', id = 'anchor', offset = 96, current, scrollRoot, updateHash = true, onNavigate, fade = false, className, ...rest
+    items, title = 'On this page', id = 'anchor', offset = 96, current, scrollRoot, updateHash = true, onNavigate, fade: _fade, className, ...rest
   }: AnchorProps) => {
     const controlled = current !== undefined;
-    const rail = anchorRail(items.map((item) => item.level || 1));
+    const levels = items.map((item) => item.level || 1);
+    let rail: AnchorRail = anchorRail(levels);
+    let rows: [number, number][] | null = null;
     const fixed = controlled ? Math.max(0, items.findIndex((item) => item.href === current)) : 0;
     let at = fixed;
     let pin: AnchorPin | null = null;
     const links: HTMLElement[] = [];
     const dashOf = (i: number) => { const d = anchorDash(rail, i); return { 'stroke-dasharray': d.dasharray, 'stroke-dashoffset': String(d.dashoffset) }; };
     const thumb = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-thumb', d: rail.d, style: dashOf(at) });
+    const track = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-track', d: rail.d });
     const caps = items.length ? [0, 1].map((k) => spawn<any>({ tag: 'circle', namespace: SVG, className: 'anchor-cap', cx: rail.caps[k][0], cy: rail.caps[k][1], r: String(ANCHOR_CAP), 'data-lit': k === 0 ? at === 0 : at === items.length - 1 })) : [];
     const mark = (i: number) => {
       at = i;
@@ -62,55 +67,77 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
       });
     };
 
+    const svg = spawn<any>({
+      tag: 'svg',
+      namespace: SVG,
+      className: 'anchor-rail',
+      viewBox: `0 0 ${rail.width} ${rail.height}`,
+      style: { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` },
+      'aria-hidden': true,
+      focusable: 'false',
+      children: [track, thumb, ...caps],
+    });
+    const list = spawn<HTMLElement>({
+      tag: 'ul',
+      className: 'anchor-list',
+      children: items.map((item, i) => {
+        const link = spawn({
+          tag: 'a',
+          className: 'anchor-link',
+          href: item.href,
+          title: item.label,
+          'data-label': item.label,
+          'data-active': i === at,
+          'aria-current': i === at ? 'location' : undefined,
+          events: {
+            click: (event: MouseEvent) => {
+              if (onNavigate) onNavigate(item.href, event);
+              if (event.defaultPrevented) return;
+              if (anchorGo(item.href, updateHash)) { event.preventDefault(); if (!controlled) { pin?.set(i); mark(i); } }
+            },
+          },
+          children: spawn({ tag: 'span', className: 'anchor-label', children: item.label }),
+        });
+        links.push(link);
+        return spawn({ tag: 'li', style: { '--anchor-level': String((item.level || 1) - 1) }, children: link });
+      }),
+    });
+
     const el = spawn<HTMLElement>({
       tag: 'nav',
       className: classNames(className, 'anchor', CONSTANT.CLASS_PREFIX),
       'aria-labelledby': `${id}-title`,
-      'data-fade': fade || undefined,
       ...rest,
       children: [
         spawn({ tag: 'p', className: 'anchor-title', children: [Icon({ name: 'align-left', size: '1.125em' }), spawn({ tag: 'span', id: `${id}-title`, children: title })] }),
         spawn({
           className: 'anchor-body',
-          children: [
-            spawn<any>({
-              tag: 'svg',
-              namespace: SVG,
-              className: 'anchor-rail',
-              viewBox: `0 0 ${rail.width} ${rail.height}`,
-              style: { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` },
-              'aria-hidden': true,
-              focusable: 'false',
-              children: [spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-track', d: rail.d }), thumb, ...caps],
-            }),
-            spawn({
-              tag: 'ul',
-              className: 'anchor-list',
-              children: items.map((item, i) => {
-                const link = spawn({
-                  tag: 'a',
-                  className: 'anchor-link',
-                  href: item.href,
-                  title: item.label,
-                  'data-active': i === at,
-                  'aria-current': i === at ? 'location' : undefined,
-                  events: {
-                    click: (event: MouseEvent) => {
-                      if (onNavigate) onNavigate(item.href, event);
-                      if (event.defaultPrevented) return;
-                      if (anchorGo(item.href, updateHash)) { event.preventDefault(); if (!controlled) { pin?.set(i); mark(i); } }
-                    },
-                  },
-                  children: item.label,
-                });
-                links.push(link);
-                return spawn({ tag: 'li', style: { '--anchor-level': String((item.level || 1) - 1) }, children: link });
-              }),
-            }),
-          ],
+          children: [svg, list],
         }),
       ],
     });
+
+    // Once on the page, draw the rail again from the rows as they are (a title of two lines is a row of 48), and
+    // again whenever the list changes size; stop once it is gone.
+    if (typeof ResizeObserver !== 'undefined') {
+      let drawn = false;
+      const watch = new ResizeObserver(() => {
+        if (!el.isConnected) { if (drawn) watch.disconnect(); return; }
+        drawn = true;
+        const next = anchorMeasure(list);
+        if (!next || !anchorRowsDiffer(rows, next)) return;
+        rows = next;
+        rail = anchorRail(levels, rows);
+        track.setAttribute('d', rail.d);
+        thumb.setAttribute('d', rail.d);
+        svg.setAttribute('viewBox', `0 0 ${rail.width} ${rail.height}`);
+        svg.style.width = `${rail.width / 16}rem`;
+        svg.style.height = `${rail.height / 16}rem`;
+        caps.forEach((cap, k) => { cap.setAttribute('cx', String(rail.caps[k][0])); cap.setAttribute('cy', String(rail.caps[k][1])); });
+        mark(at);
+      });
+      watch.observe(list);
+    }
 
     // Follow the scrolling once it is on the page (and stop once it is gone).
     if (!controlled && typeof window !== 'undefined') {

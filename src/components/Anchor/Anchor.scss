@@ -1,5 +1,6 @@
-// Styles for Anchor (React and Respawn: same markup). Rows are exactly 1.75rem
-// tall so the rail (drawn from the items, src/anchor.ts) lines up with them.
+// Styles for Anchor (React and Respawn: same markup). A row of one line is 1.75rem (its 20 line, 4 above and below),
+// rows are 2 apart, and a long title wraps to a second line (a row of 48); the rail (src/anchor.ts) is drawn from the
+// rows as they are measured, so it lines up either way.
 @import "../../styles/variables.scss";
 
 .#{$cls-prefix}.anchor {
@@ -38,10 +39,12 @@
     &[data-lit="true"] { fill: var(--nv-accent); }
   }
 
-  // The highlight: the same path, a dash over the section in view, sliding.
+  // The highlight: the same path, a short bar (14, 3 wide) beside the row being read, sliding along the rail. It was
+  // the row's whole stretch of the rail, 2 wide (John, 15 Dec 2026, of D on the Review page: "keep this one's short
+  // access bar.. it's really good").
   .anchor-thumb {
     stroke: var(--nv-accent);
-    stroke-width: 2;
+    stroke-width: 3;
     transition: stroke-dasharray 0.35s cubic-bezier(0.4, 0, 0.2, 1), stroke-dashoffset 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -53,40 +56,62 @@
 
   li { padding-left: calc(var(--anchor-level, 0) * 0.75rem + 1rem); }
 
-  // A row reaches 8 past its words on the left, so its hover and pressed washes have room while the words stay in
-  // line with the title. Under the pointer and pressed it takes a ghost Button's washes (the text at 8% and 14%), which
-  // show on any ground in every theme (9 Dec 2026, of FieldRun's "On this page": "does the anchor support hover and
-  // pressed states? I dont see any"; the words alone darkening was too little to see).
+  // 2 between two rows that belongs to neither, as between Menu's items: a click that lands there opens nothing
+  // (John, 15 Dec 2026: "remember the 4px vertical gap thing? on here.. let's set it to 2px between anchor buttons").
+  li + li { margin-top: 0.125rem; }
+
+  // A row reaches 8 past its words on either side, so its washes have room while the words stay in line with the
+  // title. Under the pointer and pressed it takes a ghost Button's washes (the text at 8% and 14%), which show on any
+  // ground in every theme (9 Dec 2026, of FieldRun's "On this page": "does the anchor support hover and pressed
+  // states? I dont see any"; the words alone darkening was too little to see).
+  //
+  // A long title wraps to a second line and ends in "…" after two (it was one line, cut, its wash fading out to the
+  // right: John, 14 Dec 2026, "the highlighted row looks cut off here"). The words and an unseen copy of them at 500
+  // share one grid cell, so the row is as tall as its words at 500: the row being read turns 500 without wrapping
+  // again, and nothing under it moves.
   .anchor-link {
-    display: block;
-    height: 1.75rem;
+    display: grid;
+    min-height: 1.75rem;
+    box-sizing: border-box;
     margin-left: calc(-1 * var(--space--8));
-    padding-left: var(--space--8);
-    overflow: hidden;
-    border-radius: 0.25rem;
+    padding: var(--space--4) var(--space--8);
+    border-radius: var(--radius--8);
     color: var(--nv-text-muted);
-    line-height: 1.75rem;
+    line-height: 1.25rem;
     text-decoration: none;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     transition: color 0.2s ease, background-color 0.2s ease;
+
+    &::after {
+      content: attr(data-label);
+      font-weight: 500;
+      visibility: hidden;
+    }
+
+    .anchor-label,
+    &::after {
+      display: -webkit-box;
+      grid-area: 1 / 1;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
 
     &:hover { color: var(--nv-text); background-color: color-mix(in srgb, var(--nv-text) 8%, transparent); }
     &:active { color: var(--nv-text); background-color: color-mix(in srgb, var(--nv-text) 14%, transparent); }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
-    &[data-active="true"] { color: var(--nv-text); font-weight: 500; }
-  }
 
-  // fade: a soft wash behind the row being read, fading to the right, over the hover and pressed washes (an image,
-  // so the row's background-color stays the pointer's).
-  &[data-fade="true"] .anchor-link {
-    background-image: linear-gradient(90deg, color-mix(in srgb, var(--nv-accent) 16%, transparent), transparent 85%);
-    background-position: 0 0;
-    background-size: 0% 100%;
-    background-repeat: no-repeat;
-    transition: color 0.2s ease, background-color 0.2s ease, background-size 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    // The row being read: the accent at 10% across the whole row, rounded 8 at both ends (John, 15 Dec 2026, B: "let's
+    // go with your recommendation"); its words in the text colour at 500. Under the pointer and pressed, the ghost
+    // washes go over it.
+    &[data-active="true"] {
+      color: var(--nv-text);
+      font-weight: 500;
+      background-color: color-mix(in srgb, var(--nv-accent) 10%, transparent);
+    }
 
-    &[data-active="true"] { background-size: 100% 100%; }
+    &[data-active="true"]:hover { background-image: linear-gradient(color-mix(in srgb, var(--nv-text) 8%, transparent), color-mix(in srgb, var(--nv-text) 8%, transparent)); }
+    &[data-active="true"]:active { background-image: linear-gradient(color-mix(in srgb, var(--nv-text) 14%, transparent), color-mix(in srgb, var(--nv-text) 14%, transparent)); }
   }
 }
 

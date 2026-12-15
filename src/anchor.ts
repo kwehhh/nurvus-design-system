@@ -3,12 +3,15 @@
 // 2026; it used to light every section on screen, and the user asked
 // "shouldn't it be only one title at a time?").
 //
-// The rail is drawn from the items alone (no measuring), so it is the same on
-// the server, in React and in Respawn: every row is 1.75rem (28 units at the
-// default 16px), each level indents 0.75rem (12 units), and between rows at
-// different levels the line bends with a short S-curve. The highlight is the
-// same path with a dash over the active row's stretch; moving the dash slides
-// it along the curves.
+// The rail is drawn from the rows: first from the items alone, so it is the
+// same on the server, in React and in Respawn (every row 1.75rem, 28 units at
+// the default 16px, and 2 between rows), then from the rows as they are drawn,
+// once a long title has wrapped to two lines (a row of 48). Each level indents
+// 0.75rem (12 units), and between rows at different levels the line bends with
+// a short S-curve, in the middle of the 2 between them. The highlight is the
+// same path with a short dash (14) beside the middle of the row being read;
+// moving the dash slides it along the curves (15 Dec 2026, John's pick of
+// "On this page"'s looks: the row's wash and D's "short access bar").
 
 export interface AnchorItem {
   /** "#id" of the section (or any link). */
@@ -19,7 +22,12 @@ export interface AnchorItem {
   level?: number;
 }
 
+/** A row of one line: its 20 line and 4 above and below. A title of two lines makes a row of 48. */
 export const ANCHOR_ROW = 28;
+/** Between two rows, belonging to neither (as Menu's 2): a click that lands there opens nothing (John, 15 Dec 2026: "let's set it to 2px between anchor buttons"). */
+export const ANCHOR_GAP = 2;
+/** The highlight: a bar this long beside the row being read (3 wide, Anchor.scss), not the row's whole stretch of the rail. */
+export const ANCHOR_BAR = 14;
 export const ANCHOR_INDENT = 12;
 /**
  * Radius of the dots at the rail's two ends: 6 across, as a Timeline event's dot (John, 13 Dec 2026: "Can we make
@@ -59,45 +67,79 @@ export interface AnchorRail {
   length: number;
   /** Each row's stretch along the path: [start, end]. */
   spans: [number, number][];
+  /** Where each row's middle falls along the path (the short bar is centred there). */
+  mids: number[];
   /** Where the line starts and ends (a dot marks each). */
   caps: [[number, number], [number, number]];
 }
 
-/** The rail for rows at these levels. */
-export function anchorRail(levels: number[]): AnchorRail {
+/** Each row's top and height, in units, before any is measured: one line each, 2 apart. */
+export const anchorRows = (n: number): [number, number][] => Array.from({ length: n }, (_, i) => [i * (ANCHOR_ROW + ANCHOR_GAP), ANCHOR_ROW]);
+
+/**
+ * Each row of a drawn list (`.anchor-list`) as [top, height] in units (1 unit = 1px at the default 16px text), from
+ * the list's top: what the rail is drawn from once a long title has wrapped. Null while the list is not drawn (hidden).
+ */
+export function anchorMeasure(list: Element): [number, number][] | null {
+  const box = list.getBoundingClientRect();
+  if (!box.height) return null;
+  const root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const top = box.top;
+  return Array.from(list.children).map((li) => {
+    const r = li.getBoundingClientRect();
+    return [round(((r.top - top) * 16) / root), round((r.height * 16) / root)];
+  });
+}
+
+/** Whether two sets of rows differ by more than half a unit anywhere. */
+export const anchorRowsDiffer = (a: [number, number][] | null | undefined, b: [number, number][]): boolean =>
+  !a || a.length !== b.length || a.some((row, i) => Math.abs(row[0] - b[i][0]) > 0.5 || Math.abs(row[1] - b[i][1]) > 0.5);
+
+/** The rail for rows at these levels: one line each and 2 apart, or as measured (`rows`, [top, height] each). */
+export function anchorRail(levels: number[], rows?: [number, number][] | null): AnchorRail {
   const n = levels.length;
-  if (!n) return { d: '', width: 0, height: 0, length: 0, spans: [], caps: [[0, 0], [0, 0]] };
+  if (!n) return { d: '', width: 0, height: 0, length: 0, spans: [], mids: [], caps: [[0, 0], [0, 0]] };
+  const at = rows && rows.length === n ? rows : anchorRows(n);
   const x = levels.map(xAt);
   const parts: string[] = [];
   const spans: [number, number][] = [];
+  const mids: number[] = [];
   let length = 0;
-  let y = END;
-  parts.push(`M${round(x[0])} ${y}`);
+  let y = at[0][0] + END;
+  parts.push(`M${round(x[0])} ${round(y)}`);
   for (let i = 0; i < n; i += 1) {
-    const bottom = (i + 1) * ANCHOR_ROW;
+    const [top, tall] = at[i];
+    // Where this row hands over to the next: the middle of the gap between them.
+    const bottom = i < n - 1 ? round((top + tall + at[i + 1][0]) / 2) : top + tall;
     const bendsBelow = i < n - 1 && x[i + 1] !== x[i];
     const straightEnd = i === n - 1 ? bottom - END : bendsBelow ? bottom - BEND : bottom;
     const start = length;
+    mids.push(round(start + (top + tall / 2 - y)));
     length += straightEnd - y;
-    parts.push(`L${round(x[i])} ${straightEnd}`);
+    parts.push(`L${round(x[i])} ${round(straightEnd)}`);
     spans.push([round(start), round(length)]);
     y = straightEnd;
     if (bendsBelow) {
       const p0 = [x[i], bottom - BEND]; const p1 = [x[i], bottom]; const p2 = [x[i + 1], bottom]; const p3 = [x[i + 1], bottom + BEND];
-      parts.push(`C${round(x[i])} ${bottom} ${round(x[i + 1])} ${bottom} ${round(x[i + 1])} ${bottom + BEND}`);
+      parts.push(`C${round(x[i])} ${bottom} ${round(x[i + 1])} ${bottom} ${round(x[i + 1])} ${round(bottom + BEND)}`);
       length += cubicLength(p0, p1, p2, p3);
       y = bottom + BEND;
     }
   }
+  const height = round(at[n - 1][0] + at[n - 1][1]);
   const width = Math.max(...x) + X0;
-  const caps: [[number, number], [number, number]] = [[round(x[0]), END], [round(x[n - 1]), n * ANCHOR_ROW - END]];
-  return { d: parts.join(''), width: round(width), height: n * ANCHOR_ROW, length: round(length), spans, caps };
+  const caps: [[number, number], [number, number]] = [[round(x[0]), round(at[0][0] + END)], [round(x[n - 1]), round(height - END)]];
+  return { d: parts.join(''), width: round(width), height, length: round(length), spans, mids, caps };
 }
 
-/** The dash that lights row `from` (to row `to`, if given): stroke-dasharray and stroke-dashoffset. */
+/**
+ * The dash that lights row `from`: a bar ANCHOR_BAR long centred beside the row (stroke-dasharray and
+ * stroke-dashoffset). Given `to` as well, it covers the rail from row `from` to row `to` instead.
+ */
 export function anchorDash(rail: AnchorRail, from: number, to: number = from): { dasharray: string; dashoffset: number } {
   const a = rail.spans[from]; const b = rail.spans[Math.max(from, to)];
   if (!a || !b) return { dasharray: `0 ${rail.length + 1}`, dashoffset: 0 };
+  if (to === from) return { dasharray: `${ANCHOR_BAR} ${round(rail.length + 1)}`, dashoffset: -round(rail.mids[from] - ANCHOR_BAR / 2) };
   return { dasharray: `${round(b[1] - a[0])} ${round(rail.length + 1)}`, dashoffset: -a[0] };
 }
 

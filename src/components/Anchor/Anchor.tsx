@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
-import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorActive, anchorPin, anchorGo } from '../../anchor';
+import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorActive, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../../anchor';
 import './Anchor.scss';
 
 export type { AnchorItem };
@@ -24,7 +24,7 @@ export interface AnchorProps extends Omit<React.HTMLAttributes<HTMLElement>, 'ti
   updateHash?: boolean;
   /** Called when a row is picked, with its href. Call event.preventDefault() to handle it yourself. */
   onNavigate?: (href: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
-  /** A soft wash behind the row being read, fading to the right. */
+  /** @deprecated Since 15 Dec 2026 the row being read always has its wash (the accent at 10%, across the row). Ignored. */
   fade?: boolean;
   /** Custom class name. */
   className?: string;
@@ -32,12 +32,17 @@ export interface AnchorProps extends Omit<React.HTMLAttributes<HTMLElement>, 'ti
 
 const rootOf = (scrollRoot?: Element | string): Element | null => (typeof scrollRoot === 'string' ? document.querySelector(scrollRoot) : scrollRoot || null);
 
+// Measured after the first paint, before the browser shows it (and not on a server, where React warns of it).
+const useLayout = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
+
 /**
  * "On this page": the sections of a long page, the one being read marked as
  * you scroll. A rail runs down beside the rows from a dot to a dot, bending in
- * and out with the nesting, and a highlight slides along it to that one row
- * (its name brightens). Picking a row scrolls to the section, moves focus
- * there and keeps that row lit until you scroll yourself.
+ * and out with the nesting; that one row takes a wash (the accent at 10%,
+ * across the row, rounded at both ends, its name brightens) and a short accent
+ * bar slides along the rail to beside it. A long title wraps to a second line.
+ * Picking a row scrolls to the section, moves focus there and keeps that row
+ * lit until you scroll yourself.
  */
 export default function Anchor({
   items,
@@ -48,7 +53,7 @@ export default function Anchor({
   scrollRoot,
   updateHash = true,
   onNavigate,
-  fade = false,
+  fade: _fade,
   className,
   ...restProps
 }: AnchorProps) {
@@ -56,14 +61,29 @@ export default function Anchor({
   const controlled = current !== undefined;
   const fixed = Math.max(0, items.findIndex((item) => item.href === current));
   const at = controlled ? fixed : spied;
-  const rail = anchorRail(items.map((item) => item.level || 1));
+  // The rows as drawn ([top, height] each): a title of two lines makes a row of 48, and the rail follows it.
+  const listRef = React.useRef<HTMLUListElement>(null);
+  const [rows, setRows] = React.useState<[number, number][] | null>(null);
+  const rail = anchorRail(items.map((item) => item.level || 1), rows);
   const dash = anchorDash(rail, at);
   const pin = React.useRef<AnchorPin | null>(null);
 
-  // Follow the scrolling (unless the section in view is set from outside).
   const list = React.useRef(items);
   list.current = items;
   const hrefs = items.map((item) => item.href).join(' ');
+  const labels = items.map((item) => item.label).join('\n');
+  useLayout(() => {
+    const ul = listRef.current;
+    if (!ul) return undefined;
+    const measure = () => { const next = anchorMeasure(ul); if (next) setRows((was) => (anchorRowsDiffer(was, next) ? next : was)); };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const watch = new ResizeObserver(measure);
+    watch.observe(ul);
+    return () => watch.disconnect();
+  }, [labels, hrefs]);
+
+  // Follow the scrolling (unless the section in view is set from outside).
   React.useEffect(() => {
     if (controlled || typeof window === 'undefined') return undefined;
     const root = rootOf(scrollRoot);
@@ -85,7 +105,7 @@ export default function Anchor({
   };
 
   return (
-    <nav className={ classNames(className, 'anchor', CONSTANT.CLASS_PREFIX) } aria-labelledby={ `${id}-title` } data-fade={ fade || undefined } { ...restProps }>
+    <nav className={ classNames(className, 'anchor', CONSTANT.CLASS_PREFIX) } aria-labelledby={ `${id}-title` } { ...restProps }>
       <p className="anchor-title"><Icon name="align-left" size="1.125em" /><span id={ `${id}-title` }>{ title }</span></p>
       <div className="anchor-body">
         <svg className="anchor-rail" viewBox={ `0 0 ${rail.width} ${rail.height}` } style={ { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` } } aria-hidden="true" focusable="false">
@@ -94,18 +114,19 @@ export default function Anchor({
           { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } data-lit={ at === 0 } /> }
           { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } data-lit={ at === items.length - 1 } /> }
         </svg>
-        <ul className="anchor-list">
+        <ul className="anchor-list" ref={ listRef }>
           { items.map((item, i) => (
             <li key={ item.href } style={ { '--anchor-level': String((item.level || 1) - 1) } as React.CSSProperties }>
               <a
                 className="anchor-link"
                 href={ item.href }
                 title={ item.label }
+                data-label={ item.label }
                 data-active={ i === at }
                 aria-current={ i === at ? 'location' : undefined }
                 onClick={ go(item.href, i) }
               >
-                { item.label }
+                <span className="anchor-label">{ item.label }</span>
               </a>
             </li>
           )) }
