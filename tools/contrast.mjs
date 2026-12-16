@@ -93,7 +93,10 @@ export const CALLOUT_WASH = 0.1;
 export const CALLOUT_TONES = ['info', 'success', 'warning', 'danger'];
 export const GHOST_GROUNDS = ['bg', 'surface'];
 
-/** The words on a hovered and a pressed filled or ghost button, held to 4.5:1 like the words at rest. */
+/**
+ * The words on a hovered and a pressed filled or ghost button, held to 4.5:1 like the words at rest; Callout's
+ * washes; and Anchor's heading in text-subtle on bg, 4.5:1.
+ */
 export function checkPress(theme) {
   const rows = [];
   PRESS.forEach((p) => {
@@ -113,6 +116,12 @@ export function checkPress(theme) {
     const icon = contrast(theme.colors[tone], wash);
     rows.push({ token: tone, against: `callout ${tone} wash (icon)`, ratio: icon, min: 3, pass: icon >= 3 });
   });
+  // Anchor's heading ("On this page", 13 at 500) is text-subtle on the page: words people read, so 4.5:1, not the
+  // role's 3:1 (16 Dec 2026; John, of FieldRun's heading at #646B7B: "your pick is good").
+  if (isHex(theme.colors['text-subtle']) && isHex(theme.colors.bg)) {
+    const ratio = contrast(theme.colors['text-subtle'], theme.colors.bg);
+    rows.push({ token: 'text-subtle', against: 'anchor heading on bg', ratio, min: 4.5, pass: ratio >= 4.5 });
+  }
   const text = theme.colors.text;
   GHOST_GROUNDS.filter((g) => isHex(text) && isHex(theme.colors[g])).forEach((g) => {
     Object.entries(GHOST_MIX).forEach(([state, share]) => {

@@ -7,12 +7,16 @@
   font-size: 0.8125rem;
   line-height: 1.25rem;
 
+  // The heading ("On this page") and its icon in text-subtle, a step lighter than the rows (text-muted), so it reads as
+  // the list's label and not as a row (John, 15 Dec 2026, of FieldRun's: "can we make the on this page color a lighter
+  // text color than the anchor buttons?"; 16 Dec, of #646B7B: "your pick is good"). It is words people read at 13, so
+  // every theme keeps text-subtle 4.5:1 on bg (tools/contrast.mjs checks it as "anchor heading on bg").
   .anchor-title {
     display: flex;
     align-items: center;
     gap: var(--space--8);
     margin: 0 0 var(--space--8);
-    color: var(--nv-text-muted);
+    color: var(--nv-text-subtle);
     font-size: 0.8125rem;
     font-weight: 500;
   }

@@ -42,6 +42,7 @@ export const COMPONENT_A11Y = {
   Anchor: {
     meets: {
       '1.3.1': 'A navigation landmark ("On this page", named by its heading) holding a list of links.',
+      '1.4.3': 'The rows are text-muted and the heading text-subtle, each 4.5:1 or more on the page in every theme (the build checks the heading as "anchor heading on bg").',
       '2.1.1': 'Native links: Tab reaches each, Enter scrolls to the section and moves focus to it.',
       '2.4.7': 'A 2px accent ring on keyboard focus, over the accent at 10% (on any row, the one being read too).',
       '2.4.8': 'The section being read is marked (aria-current="location"), and the highlight follows the scrolling.',
