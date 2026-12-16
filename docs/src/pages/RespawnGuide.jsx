@@ -338,7 +338,7 @@ const note = Text({ tone: 'muted', children: 'Choose a day.' });
 app.append(Calendar({
   today: '2026-12-08',
   marks: {
-    '2026-12-04': { count: 1, tone: 'danger', label: '1 run due, late' },
+    '2026-12-04': { count: 1, tone: 'danger', label: '1 run due, 1 overdue' },
     '2026-12-08': { count: 2, label: '2 runs due' },
     '2026-12-15': { count: 1, label: '1 run due' },
   },

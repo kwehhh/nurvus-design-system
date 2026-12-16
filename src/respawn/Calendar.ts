@@ -13,9 +13,9 @@ import '../components/Calendar/Calendar.scss';
 export interface CalendarMark {
   /** How many things fall on the day: shown in a Badge under its number. */
   count: number;
-  /** neutral: a quiet count. danger: something on it is late. */
+  /** neutral: a quiet count. danger: one of them is overdue, its day passed with nothing done on it yet. */
   tone?: 'neutral' | 'danger';
-  /** What the count means, read after the day's name ("2 runs due"). */
+  /** What the count means, read after the day's name ("2 runs due", "2 runs due, 1 overdue"). */
   label?: string;
 }
 

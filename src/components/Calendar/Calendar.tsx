@@ -17,9 +17,12 @@ const useLayout = typeof window === 'undefined' ? React.useEffect : React.useLay
 export interface CalendarMark {
   /** How many things fall on the day: shown in a Badge under its number. */
   count: number;
-  /** neutral: a quiet count. danger: something on it is late (the count in Badge's red). */
+  /**
+   * neutral: a quiet count. danger: one of them is overdue, its day passed with nothing done on it yet (the count in
+   * Badge's red). Not for every day that has passed: something done and waiting on someone is not overdue.
+   */
   tone?: 'neutral' | 'danger';
-  /** What the count means, read after the day's name ("2 runs due"). Without it the bare number is read. */
+  /** What the count means, read after the day's name ("2 runs due", "2 runs due, 1 overdue"). Without it the bare number is read. */
   label?: string;
 }
 
@@ -50,7 +53,7 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
 
 /**
  * A month of days in the page, for seeing when things fall: a count under each
- * day that has any (a Badge, red when one is late), today ringed, and a day to
+ * day that has any (a Badge, red when one is overdue), today filled, and a day to
  * choose, after which the page shows what falls on it. It is DateField's
  * calendar laid out in a page (the WAI-ARIA date grid): a grid named by its
  * month, one tab stop, the arrows by a day or a week, Page Up and Down by a

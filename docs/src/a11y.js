@@ -203,8 +203,8 @@ export const COMPONENT_A11Y = {
   Calendar: {
     meets: {
       '1.3.1': 'A table with role="grid", named by its month\'s heading; the days of the week are column headers with their full names.',
-      '1.4.1': 'Colour never says it alone: today is a filled disc, a shape no other day has, with its number on it, the chosen day is selected, and a late day\'s red count is read with its words ("2 runs due").',
-      '1.4.3': 'A count is a Badge: a neutral one is the text on its tint, a late one the page\'s colour on danger, a pair every theme checks at 4.5:1.',
+      '1.4.1': 'Colour never says it alone: today is a filled disc, a shape no other day has, with its number on it, the chosen day is selected, and an overdue day\'s red count is read with its words ("2 runs due, 1 overdue").',
+      '1.4.3': 'A count is a Badge: a neutral one is the text on its tint, an overdue one the page\'s colour on danger, a pair every theme checks at 4.5:1.',
       '2.1.1': 'Every day is reached and chosen by the keys alone: the arrows by a day or a week, Home and End, Page Up and Down (Shift for a year), Enter or Space.',
       '2.4.3': 'One tab stop in the grid, the focused day; turning the month keeps the focus on it.',
       '2.4.7': 'A 2px accent ring inside the focused day.',

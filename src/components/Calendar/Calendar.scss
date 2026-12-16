@@ -4,7 +4,8 @@
 // Calendar (8 Dec 2026, FieldRun round 9: John, "a calendar of the current months.. it shows the runs due on each
 // day"). DateField's month grid laid out in a page: as wide as its box, seven equal columns, a day 52 tall with its
 // number over its count (a Badge). Colour only where it means something: today filled with the accent, the
-// chosen day on accent-soft, a late day's count in Badge's red; every other count is Badge's quiet neutral.
+// chosen day on accent-soft, an overdue day's count in Badge's red; every other count is Badge's quiet neutral. Red
+// means overdue only (15 Dec 2026, John: "red = overdue"); the wash under the pointer is not a mark.
 .#{$cls-prefix}.calendar {
   color: var(--nv-text);
   font-size: 0.875rem;
