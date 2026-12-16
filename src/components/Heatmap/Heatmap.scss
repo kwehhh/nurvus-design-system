@@ -1,0 +1,212 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// Heatmap (15 Dec 2026, from FieldRun's "How busy the next three months are"; John: "this is really helpful..
+// document on NURVUS also.. reminds me on GITHUB"). Months of days as squares, side by side, each square shaded by how
+// many things fall on it.
+//
+// The shades: one hue, the theme's accent, none and then four, each at least 3:1 against the page and against a Panel
+// in all seven themes (measured: 3.10 is the least, step 1 on Apollo White's Panel), so a day with anything on it
+// always stands out from the card. Lighter steps are the accent over whatever is under it (70%, 90%), so they take the
+// card's tint; the busier ones go past the accent toward the text color (20%, 50%), darker on a light theme and
+// brighter on a dark one. "None" is the text at 8%: a quiet square that says a day is there.
+.#{$cls-prefix}.heatmap {
+  --heatmap-none: color-mix(in srgb, var(--nv-text) 8%, transparent);
+  --heatmap-1: color-mix(in srgb, var(--nv-accent) 70%, transparent);
+  --heatmap-2: color-mix(in srgb, var(--nv-accent) 90%, transparent);
+  --heatmap-3: color-mix(in srgb, var(--nv-accent) 80%, var(--nv-text));
+  --heatmap-4: color-mix(in srgb, var(--nv-accent) 50%, var(--nv-text));
+  position: relative;
+  color: var(--nv-text);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+
+  // Side by side, 16 apart, each month as wide as it gets up to days of 28 (and 2 between them); narrower than days of
+  // about 11 they wrap. A sideways slide over the days is the heatmap's (it moves along them); up and down still scroll
+  // the page, and two fingers still zoom it.
+  .heatmap-months {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $--space--16;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .heatmap-month {
+    flex: 1 1 0;
+    min-width: 5.5rem;
+    max-width: 13.125rem;
+    container-type: inline-size;
+  }
+
+  // The month's name and its total: "Dec · 27 due" on a phone, "December · 27 due" where it fits.
+  .heatmap-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $--space--8;
+    margin-bottom: $--space--4;
+    white-space: nowrap;
+  }
+
+  .heatmap-title { font-weight: 600; }
+  .heatmap-total { color: var(--nv-text-muted); }
+  .heatmap-long { display: none; }
+
+  .heatmap-grid {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  // The days of the week: read by a screen reader always (the long names), shown once a day is 24 or more.
+  .heatmap-grid th {
+    height: 0;
+    padding: 0;
+    color: var(--nv-text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    text-align: center;
+  }
+
+  .heatmap-weekday {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // A day's box is its whole share of the row, the 2 between squares included, so a press anywhere in the month
+  // lands on a day: no dead gaps (on a phone the squares are small).
+  .heatmap-grid td {
+    padding: 1px;
+  }
+
+  .heatmap-grid td[data-day] {
+    cursor: pointer;
+
+    &:focus { outline: none; }
+    // Round the day's box, over the 1 of the card around its square, so the ring never touches the square's color.
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 0; }
+  }
+
+  .heatmap-fill {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: $--radius--2;
+    background: var(--heatmap-none);
+  }
+
+  [data-step="1"] > .heatmap-fill, .heatmap-swatch[data-step="1"] { background: var(--heatmap-1); }
+  [data-step="2"] > .heatmap-fill, .heatmap-swatch[data-step="2"] { background: var(--heatmap-2); }
+  [data-step="3"] > .heatmap-fill, .heatmap-swatch[data-step="3"] { background: var(--heatmap-3); }
+  [data-step="4"] > .heatmap-fill, .heatmap-swatch[data-step="4"] { background: var(--heatmap-4); }
+
+  // Under the pointer, a hairline round the square (in the 1 around it): it answers the pointer, it is not a mark.
+  td[data-day]:hover > .heatmap-fill { box-shadow: 0 0 0 1px var(--nv-text-muted); }
+
+  // Today a ring in the text color; a day with something overdue a ring in red (red means overdue, and only that;
+  // on today too). The ring stands 1 off the shade, so it shows on the darkest square as on none.
+  [aria-current="date"] > .heatmap-fill,
+  [data-tone="danger"] > .heatmap-fill {
+    border: 2px solid var(--nv-text);
+    padding: 1px;
+    background-clip: content-box;
+  }
+
+  [data-tone="danger"] > .heatmap-fill { border-color: var(--nv-danger); }
+
+  // The chosen day: a dot in the middle, the page's color on a shade (3:1 or more, as the shade is against the page),
+  // the text color on none.
+  [aria-selected="true"] > .heatmap-fill::after,
+  .heatmap-swatch[data-dot]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    min-width: 0.1875rem;
+    height: 40%;
+    min-height: 0.1875rem;
+    margin: auto;
+    border-radius: $--radius--full;
+    background: var(--nv-bg);
+  }
+
+  [aria-selected="true"][data-step="0"] > .heatmap-fill::after,
+  .heatmap-swatch[data-dot]::after { background: var(--nv-text); }
+
+  // The key, as Calendar's (15 Dec 2026, John: "we need a legend"): small and quiet under the months, 8 below them,
+  // one row that wraps, 16 between entries and 4 between a mark and its word; each mark as the days draw it.
+  .heatmap-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $--space--4 $--space--16;
+    margin-top: $--space--8;
+    color: var(--nv-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+
+  .heatmap-key {
+    display: inline-flex;
+    align-items: center;
+    gap: $--space--4;
+  }
+
+  .heatmap-swatch {
+    position: relative;
+    box-sizing: border-box;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: $--radius--2;
+    background: var(--heatmap-none);
+  }
+
+  .heatmap-swatch[data-ring] {
+    border: 2px solid var(--nv-text);
+    background: transparent;
+  }
+
+  .heatmap-swatch[data-ring="danger"] { border-color: var(--nv-danger); }
+
+  // The tooltip: NURVUS's Tooltip bubble (its look, its motion, still with less motion), one for the whole heatmap,
+  // put over the day by the pointer code (src/heatmap.ts), its start where it is put.
+  .heatmap-tip {
+    position: absolute;
+    z-index: 1100;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  // A day of 24 or more (the month 10.5rem wide): the days of the week shown over their columns, the month's long
+  // name, squares rounded 4.
+  @container (min-width: 9rem) {
+    .heatmap-long { display: inline; }
+    .heatmap-short { display: none; }
+  }
+
+  @container (min-width: 10.5rem) {
+    .heatmap-grid th { height: 1.25rem; }
+
+    .heatmap-weekday {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+
+    .heatmap-fill { border-radius: $--radius--4; }
+  }
+}

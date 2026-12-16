@@ -103,6 +103,8 @@ export { default as DateField } from './components/DateField/DateField';
 export type { DateFieldProps } from './components/DateField/DateField';
 export { default as Calendar } from './components/Calendar/Calendar';
 export type { CalendarProps, CalendarMark, CalendarView, CalendarLegend } from './components/Calendar/Calendar';
+export { default as Heatmap } from './components/Heatmap/Heatmap';
+export type { HeatmapProps, HeatmapMark, HeatmapLegend } from './components/Heatmap/Heatmap';
 export { default as ToastHost, toast, TOAST_MS } from './components/ToastHost/ToastHost';
 export type { ToastHostProps, ToastTone } from './components/ToastHost/ToastHost';
 export { default as Sheet } from './components/Sheet/Sheet';

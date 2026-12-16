@@ -212,6 +212,21 @@ export const COMPONENT_A11Y = {
       '4.1.2': 'Each day is a gridcell named with its date and what falls on it; the chosen one is selected, today is current.',
     },
   },
+  Heatmap: {
+    meets: {
+      '1.3.1': 'Each month is a table with role="grid", named by its month and year and described by its total; the days of the week are column headers with their full names.',
+      '1.4.1': 'Colour never says it alone: every day is named with its count in words ("Wednesday, December 17, 2026: 3 runs due, 1 overdue") and shows them in a tooltip; today is a ring and current, the chosen day a dot and selected, an overdue day a red ring and its words.',
+      '1.4.3': 'The months\' names and totals, the days of the week and the key are the theme\'s text and muted text on the page: every theme checks them at 4.5:1. The tooltip is Tooltip\'s inverted pair.',
+      '1.4.11': 'Every shade is 3:1 or more against the page and against a Panel, in all seven themes; the rings (today in the text colour, overdue in red) too, and the chosen day\'s dot 3:1 against its square.',
+      '1.4.13': 'The tooltip: Esc hides it without moving the focus, the pointer can move onto it, and it stays until the pointer or the focus leaves.',
+      '2.1.1': 'Every day is reached and chosen by the keys alone: the arrows by a day or a week, across the months, Home and End, Page Up and Down (Shift for a year), Enter or Space.',
+      '2.3.3': 'The tooltip appears without moving when the system asks for less motion.',
+      '2.4.3': 'One tab stop for all the months, the focused day; the arrows carry it from one month into the next.',
+      '2.4.7': 'A 2px accent ring round the focused day, 1 off its square.',
+      '4.1.2': 'Each day is a gridcell named with its date and what falls on it; the chosen one is selected, today is current.',
+    },
+    gaps: ['On a phone, three months side by side make a day about 12 square, under 24 (2.5.8). A press always lands on a day (its box takes the gap too), shows its tooltip above the finger, a sideways slide moves along the days and letting go chooses one; the page lists what falls on it below. Where a day must be 24, give the heatmap the width (a day is 24 in a month 168 wide) or fewer months.'],
+  },
   ToastHost: {
     meets: {
       '1.4.1': 'The words say success or failure; the icon and the edge only support them.',
