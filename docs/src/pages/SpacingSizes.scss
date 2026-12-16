@@ -79,7 +79,10 @@
   .dx-table-scroll { position: relative; }
 
   td { white-space: nowrap; }
-  td.ss-from { min-width: 14rem; white-space: normal; color: var(--nv-text-muted); font-size: var(--nv-type-caption-size); line-height: var(--nv-type-caption-line); }
+
+  // Corners in words (a Sheet: "12 at the top, 0 at the foot") may wrap, so a table fits a desk's column.
+  td.ss-corners-words { min-width: 7rem; white-space: normal; }
+  td.ss-from { min-width: 13rem; white-space: normal; color: var(--nv-text-muted); font-size: var(--nv-type-caption-size); line-height: var(--nv-type-caption-line); }
   tbody th { min-width: 9rem; }
   td:last-child { white-space: normal; }
 }

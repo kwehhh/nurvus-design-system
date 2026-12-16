@@ -377,7 +377,7 @@ function PartsTable({ group, measured, marks }) {
                       <td>{ p.height ? <Num part={ p.id } what="height" marks={ marks } /> : '—' }</td>
                       <td><Padding id={ p.id } m={ m } marks={ marks } /></td>
                       <td>{ p.gap === false || m.gap == null ? '—' : <Num part={ p.id } what="gap" marks={ marks } /> }</td>
-                      <td><Corners id={ p.id } m={ m } marks={ marks } /></td>
+                      <td className={ cornerSizes(m).length > 1 ? 'ss-corners-words' : undefined }><Corners id={ p.id } m={ m } marks={ marks } /></td>
                     </>
                   ) }
                   <td className="ss-from">{ typeof p.from === 'function' ? (m && !missing ? p.from(quoter(measured)) : null) : p.from }</td>

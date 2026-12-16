@@ -33,8 +33,9 @@ export default function PageAnchor({ route }) {
       const used = new Set();
       const found = [...main.querySelectorAll('h2, h3')]
         // A release on the Changelog (.cl-release) is not listed: 65 of them would bury the months.
-        // A drawing measured (.dx-measured, a Sheet's title in it) is a picture, not a section.
-        .filter((h) => headingLabel(h) && !h.closest('.dx-example, .dx-card-grid, .rv-logos, .nurvus.panel, .anchor, .cl-release, .dx-measured'))
+        // A drawing measured (.dx-measured, a Sheet's title in it) is a picture, not a section; so are the parts Spacing and
+        // Sizes draws unseen to measure (.ss-source: an EmptyState's title, a Sheet's).
+        .filter((h) => headingLabel(h) && !h.closest('.dx-example, .dx-card-grid, .rv-logos, .nurvus.panel, .anchor, .cl-release, .dx-measured, .ss-source'))
         .map((h) => {
           const label = headingLabel(h);
           if (!h.id) { let id = `s-${slug(label)}`; while (used.has(id) || (document.getElementById(id) && document.getElementById(id) !== h)) id += '-x'; h.id = id; }
