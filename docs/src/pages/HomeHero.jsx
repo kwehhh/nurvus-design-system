@@ -194,10 +194,12 @@ export default function HomeHero() {
               (Button's size table), the size John saw on the hero test card. John, 16 Dec 2026, with the card set to
               Main button "NURVUS blue": "ok these are the settings... Browse components buttons is off, make sure that
               is NURVUS secondary button". They were the hero's own .hh-btn (44 tall, 16 / 600; Get started in the text
-              color), not a Button. */ }
+              color), not a Button. Their words in Title Case, as NURVUS writes a button's (Patterns › Writing, its first
+              rule; Button, The rules: "Labels are Title Case"): John, 16 Dec 2026, "ok, yes go ahead" to "only capitalise
+              those two words, so the home page matches NURVUS's own rule. Nothing else changes." */ }
           <div className="hh-actions">
-            <Button type="primary" size="large" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</Button>
-            <Button type="secondary" size="large" href={ href('Components') }>Browse components</Button>
+            <Button type="primary" size="large" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get Started</Button>
+            <Button type="secondary" size="large" href={ href('Components') }>Browse Components</Button>
           </div>
           <div className="hh-works">
             { /* John, 15 Dec 2026, of a hero's "✓ React ✓ TypeScript ✓ Accessible ✓ AI-ready": "can you use these check
