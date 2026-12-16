@@ -64,7 +64,7 @@ export type { HistoryListProps, HistoryStep } from './components/HistoryList/His
 export { default as Panel } from './components/Panel/Panel';
 export type { PanelProps, PanelPadding } from './components/Panel/Panel';
 export { default as Table } from './components/Table/Table';
-export type { TableProps, TableColumn, TableRow } from './components/Table/Table';
+export type { TableProps, TableColumn, TableRow, TableSort } from './components/Table/Table';
 export { default as Tag } from './components/Tag/Tag';
 export type { TagProps, TagTone } from './components/Tag/Tag';
 export { default as Text } from './components/Text/Text';

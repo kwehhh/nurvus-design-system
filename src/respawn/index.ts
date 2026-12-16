@@ -81,7 +81,7 @@ export type { HistoryListProps, HistoryStep } from './HistoryList';
 export { default as Panel } from './Panel';
 export type { PanelProps, PanelPadding } from './Panel';
 export { default as Table } from './Table';
-export type { TableProps, TableColumn, TableRow } from './Table';
+export type { TableProps, TableColumn, TableRow, TableSort } from './Table';
 export { default as Tag } from './Tag';
 export type { TagProps, TagTone } from './Tag';
 export { default as Text } from './Text';

@@ -376,6 +376,10 @@ export const COMPONENT_A11Y = {
     meets: {
       '1.3.1': 'Real table markup: header cells (<th>) name each column for screen readers.',
       '1.4.3': TEXT_CONTRAST,
+      '2.1.1': 'A column that sorts has a real button for its header: Tab reaches it, Enter or Space sorts, again turns it round, a third time gives the rows as they were.',
+      '2.4.7': 'A sorting header shows a 2px accent ring inside its cell when the keyboard is on it.',
+      '2.5.8': 'A press anywhere in a sorting header\'s cell is its button\'s: the whole cell, at least 40 tall, whatever its words.',
+      '4.1.2': 'A sorting header is a button named by its column\'s words; the sorted column\'s header says ascending or descending (aria-sort), and only that one does.',
     },
   },
   Tag: {

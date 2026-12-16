@@ -706,13 +706,13 @@ app.append(Select({
   },
   {
     name: 'Table',
-    about: 'A data table. A column\'s render can return text, an element or a component.',
+    about: 'A data table. A column\'s render can return text, an element or a component; a sortable column\'s header sorts it.',
     code: `import { Table, Tag } from '@nurvus/ui/respawn';
 
 app.append(Table({
   columns: [
-    { dataKey: 'name', title: 'Service' },
-    { dataKey: 'region', title: 'Region' },
+    { dataKey: 'name', title: 'Service', sortable: true },
+    { dataKey: 'region', title: 'Region', sortable: true },
     {
       dataKey: 'status',
       title: 'Status',
@@ -774,6 +774,7 @@ export const RETURNS = {
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
+  Table: 'A sortable column\'s header is a button: a press rebuilds the table in place with the next sort (its column, turned round, then the order given), keeps it in sort, calls onSortChange(sort), and the focus stays on that header.',
   Calendar: 'It keeps the focused day in month and the chosen one in value: a move or a choice rebuilds it in place, and the focus follows onto the day (or back to the month button). Choosing calls onChange(day); turning the month calls onMonthChange(YYYY-MM). Once on the page it draws the month wherever seven days of 44 fit (309 wide) and the week where they do not, and rebuilds in place when its width crosses that.',
   NavToggle: 'update({ open }) changes it in place (the bars animate); other changes rebuild it.',
   Tooltip: 'Opens and closes in place on hover, focus and Esc; the element you pass in gets aria-describedby.',

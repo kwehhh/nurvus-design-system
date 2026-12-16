@@ -98,6 +98,45 @@ const columns = [
 />
 ```
 
+### Sort by a Column
+John, 15 Dec 2026, of FieldRun's runs due on a day: "make sure this table also has sort controls". A column with `sortable` has a header to press, as on FieldRun's Runs: once for the column's own order (an arrow down), again to turn it round (an arrow up), a third time for the rows as they were given, here what needs you first. An unsorted column shows a faint up-and-down only under the pointer. `sortable: true` compares the cells (words A to Z with their figures in order, numbers, dates; an empty cell last either way); a function compares two rows your way, as Status does in the order of the work. `sortFirst: 'descending'` starts Updated with the newest. The sorted column's header says which way to a screen reader (`aria-sort`). Leave `sort` out and the table keeps its own; give `sort` and `onSortChange` to keep it yourself.
+```jsx
+import React from 'react';
+import { Table, Tag } from '@nurvus/ui';
+
+// A day's runs, in the order the page gives them: what needs you first.
+const runs = [
+  { id: 1, run: 'Pylon sign, 165 Glasgow St', requested: 'Patty Park', runner: 'Dana Diaz', status: 'review', due: '2026-12-16T09:00', updated: '2026-12-15T16:40' },
+  { id: 2, run: 'Cabinet sign, 5018 N Market St', requested: 'Chris Cole', runner: 'Rick Ruiz', status: 'progress', due: '2026-12-16T11:30', updated: '2026-12-11T10:05' },
+  { id: 3, run: 'Menu board, 1310 N Hamilton St', requested: 'Zoe Zhang', runner: 'Rick Ruiz', status: 'changes', due: '2026-12-16T15:00', updated: '2026-12-14T08:20' },
+  { id: 4, run: 'Banner, Harbor Market', requested: 'Ann Abel', runner: '', status: 'open', due: '2026-12-16T13:00', updated: '2026-12-13T12:00' },
+];
+
+// The order of the work, for Status.
+const STATUS = { open: ['Open', 'neutral', 0], progress: ['In progress', 'info', 1], changes: ['Changes requested', 'warning', 2], review: ['Ready for review', 'accent', 3] };
+const time = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+const day = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+const columns = [
+  { dataKey: 'run', title: 'Run', sortable: true },
+  { dataKey: 'requested', title: 'Requested by', sortable: true },
+  { dataKey: 'runner', title: 'Runner', sortable: true, render: (name) => name || <span style={{ color: 'var(--nv-text-muted)' }}>Not taken</span> },
+  {
+    dataKey: 'status',
+    title: 'Status',
+    sortable: (a, b) => STATUS[a.status][2] - STATUS[b.status][2],
+    render: (status) => <Tag tone={ STATUS[status][1] }>{ STATUS[status][0] }</Tag>
+  },
+  { dataKey: 'due', title: 'Due', sortable: true, render: time },
+  { dataKey: 'updated', title: 'Updated', sortable: true, sortFirst: 'descending', render: day }
+];
+
+<Table
+  columns={ columns }
+  data={ runs }
+/>
+```
+
 ### A Column Drawn Your Own Way
 ```jsx
 import React from 'react';
