@@ -38,8 +38,8 @@ const RunsDue = () => {
 <RunsDue />
 ```
 
-### One Week, for a Phone
-`view="week"` draws only the week that holds the focused day; the buttons and the arrows move it a week at a time.
+### One Week
+By itself the calendar draws the week only where a month's days would be under 44 (see the rules). `view="week"` draws only the week that holds the focused day at any width; the buttons and the arrows move it a week at a time.
 ```jsx
 import { Calendar } from '@nurvus/ui';
 
@@ -54,4 +54,4 @@ import { Calendar } from '@nurvus/ui';
 - **Red is for late only.** A day with something overdue on it gets `tone: 'danger'`; nothing else is coloured.
 - **Name the count.** Give `label` ("2 runs due"): a screen reader hears it after the date, not a bare number.
 - **Only the weeks the month has.** A month draws four, five or six rows, as many as its days need, so there is never an empty row; what is under it moves up or down with the month.
-- **A month on a desk, a week on a phone.** Seven columns of 52 tall days need about 320 wide; below that use `view="week"`.
+- **A month wherever it fits, on a phone too.** John, 15 Dec 2026, of FieldRun's calendar: "on mobile.. do whole month instead of week". By itself (`view="auto"`, the default) the calendar draws the month wherever seven days of a finger's 44 fit: at least 309 wide (7 × 44, and the grid's line), measured as it is laid out and again when its width changes. Narrower, it draws the focused day's week, as a phone did before. On this page a 393 phone's calendar is 311 wide (days of 44), so it has the month; a 375 phone's is 293 and a 360 one's 278, so those have the week. A week's days are a seventh of the width too (40 on the 360 phone): below 309 a day is under 44 either way, the week just has fewer of them. `view="month"` or `view="week"` draws that one at any width.

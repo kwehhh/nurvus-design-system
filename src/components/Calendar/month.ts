@@ -98,6 +98,21 @@ export function dayForKey(key: string, shift: boolean, focus: Day, firstDay: num
   }
 }
 
+/**
+ * The narrowest calendar a month fits in: seven days of a finger's 44 (Button's fingerTarget) and the grid's left line,
+ * 309 (John, 15 Dec 2026, of FieldRun's calendar on a phone: "on mobile.. do whole month instead of week"). The docs'
+ * calendar on a 393 phone is 311 wide, days of 44.3; on a 375 one 293 and on a 360 one 278, where a month's days would
+ * be under 44, so those draw the week, as a phone did before. A week's days are a seventh of the width too (39.6 at
+ * 278): fewer rows, not wider days.
+ */
+export const MONTH_MIN = 7 * 44 + 1;
+
+/**
+ * The view that fits a calendar `width` wide: the month wherever seven days of 44 fit (MONTH_MIN), else the week. A width
+ * not known yet (none, or 0: not on the page, or on a server) is the month.
+ */
+export const viewFits = (width: number | null | undefined): CalendarView => (!width || width >= MONTH_MIN ? 'month' : 'week');
+
 /** Where the month (or week) buttons go: a month, or in the week view a week. */
 export const stepFrom = (focus: Day, view: CalendarView, n: -1 | 1): Day => (view === 'week' ? plusDays(focus, 7 * n) : plusMonths(focus, n));
 

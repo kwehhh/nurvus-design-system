@@ -208,7 +208,7 @@ export const COMPONENT_A11Y = {
       '2.1.1': 'Every day is reached and chosen by the keys alone: the arrows by a day or a week, Home and End, Page Up and Down (Shift for a year), Enter or Space.',
       '2.4.3': 'One tab stop in the grid, the focused day; turning the month keeps the focus on it.',
       '2.4.7': 'A 2px accent ring inside the focused day.',
-      '2.5.8': 'A day is a seventh of the width and 52 tall; the month buttons are 32.',
+      '2.5.8': 'A day is a seventh of the width and 52 tall; wherever the calendar draws the month by itself, a day is at least 44 wide (narrower, it draws the week). The month buttons are 32.',
       '4.1.2': 'Each day is a gridcell named with its date and what falls on it; the chosen one is selected, today is current.',
     },
   },

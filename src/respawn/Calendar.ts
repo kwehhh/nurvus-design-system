@@ -6,7 +6,7 @@ import Button from './Button';
 import { spawn, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import {
-  Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, weekStart, weekdays, weeksOf,
+  Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, viewFits, weekStart, weekdays, weeksOf,
 } from '../components/Calendar/month';
 import '../components/Calendar/Calendar.scss';
 
@@ -26,8 +26,12 @@ export interface CalendarProps extends ElementProps {
   onChange?: (day: string) => void;
   /** What falls on each day, by YYYY-MM-DD. */
   marks?: Record<string, CalendarMark>;
-  /** month: the weeks the month touches (four to six); week: the focused day's week. (Spelled out: a Respawn type file imports nothing from the React side.) */
-  view?: 'month' | 'week';
+  /**
+   * auto (the default): the month wherever seven days of 44 fit (the calendar at least 309 wide, measured once it is on
+   * the page), else the week. month: the weeks the month touches (four to six), at any width; week: the focused day's
+   * week. (Spelled out: a Respawn type file imports nothing from the React side.)
+   */
+  view?: 'month' | 'week' | 'auto';
   /** The focused day (or its month), YYYY-MM-DD or YYYY-MM. The calendar keeps it here as it moves. */
   month?: string;
   /** Today, YYYY-MM-DD; the reader's own date if left out. */
@@ -45,7 +49,11 @@ type Root = NurvusElement<HTMLDivElement, CalendarProps>;
  * the focused day in `month` and the chosen one in `value`: a move rebuilds it in place and the focus follows.
  */
 export default function Calendar(props: CalendarProps = {}): Root {
-  return updatable(({ value, onChange, marks = {}, view = 'month', month, today, locale, onMonthChange, className, id, events, ...rest }: CalendarProps) => {
+  // view="auto": the view its width fits, measured once it is on the page (the month until then), and its watcher.
+  let fits: 'month' | 'week' = 'month';
+  let watch: ResizeObserver | null = null;
+  return updatable(({ value, onChange, marks = {}, view: asked = 'auto', month, today, locale, onMonthChange, className, id, events, ...rest }: CalendarProps) => {
+    const view = asked === 'auto' ? fits : asked;
     const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
     const now = parseDay(today) ?? todayOf();
     const chosen = parseDay(value);
@@ -104,7 +112,7 @@ export default function Calendar(props: CalendarProps = {}): Root {
       }),
     }));
 
-    return spawn<HTMLDivElement>({
+    const root = spawn<HTMLDivElement>({
       className: classNames(className, 'calendar', CONSTANT.CLASS_PREFIX),
       id: rootId,
       'data-view': view,
@@ -152,5 +160,21 @@ export default function Calendar(props: CalendarProps = {}): Root {
         },
       ],
     });
+
+    // view="auto": once on the page, and whenever its width changes, draw the view that fits (the focus stays on its day).
+    if (watch) { watch.disconnect(); watch = null; }
+    if (asked === 'auto' && typeof ResizeObserver !== 'undefined') {
+      watch = new ResizeObserver(() => {
+        if (!root.isConnected) return;
+        const next = viewFits(root.getBoundingClientRect().width);
+        if (next === fits) return;
+        fits = next;
+        const held = root.contains(document.activeElement);
+        const rebuilt = (root as Root).update({});
+        if (held) rebuilt.querySelector<HTMLElement>(cell)?.focus();
+      });
+      watch.observe(root);
+    }
+    return root;
   }, props);
 }

@@ -5,11 +5,14 @@ import { useFieldId } from '../../useFieldId';
 import Badge from '../Badge/Badge';
 import Button from '../Button/Button';
 import {
-  CalendarView, Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, weekStart, weekdays, weeksOf,
+  CalendarView, Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, viewFits, weekStart, weekdays, weeksOf,
 } from './month';
 import './Calendar.scss';
 
 export type { CalendarView } from './month';
+
+// Measured before the browser shows it (and not on a server, where React warns of it).
+const useLayout = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
 
 export interface CalendarMark {
   /** How many things fall on the day: shown in a Badge under its number. */
@@ -27,8 +30,12 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   onChange?: (day: string) => void;
   /** What falls on each day, by YYYY-MM-DD: a count and its tone. */
   marks?: Record<string, CalendarMark>;
-  /** month: the weeks the month touches (four to six), the whole month. week: the one week that holds the focused day, for a narrow screen. */
-  view?: CalendarView;
+  /**
+   * auto: the month wherever seven days of a finger's 44 fit (the calendar at least 309 wide, as it is measured), else
+   * the week: a 393 phone has the month, a 360 one the week. month: the weeks the month touches (four to six), at any
+   * width. week: the one week that holds the focused day.
+   */
+  view?: CalendarView | 'auto';
   /** Where it opens, YYYY-MM or YYYY-MM-DD: the chosen day's month, or today's, if you leave it out. */
   month?: string;
   /** Today, YYYY-MM-DD, ringed. The reader's own date if you leave it out (give one to fix it, as in a test). */
@@ -47,14 +54,14 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
  * choose, after which the page shows what falls on it. It is DateField's
  * calendar laid out in a page (the WAI-ARIA date grid): a grid named by its
  * month, one tab stop, the arrows by a day or a week, Page Up and Down by a
- * month, Enter or Space to choose. view="week" draws only the focused day's
- * week, for a phone.
+ * month, Enter or Space to choose. It draws the month wherever seven days of
+ * 44 fit, a phone's too, and the focused day's week where they do not.
  */
 export default function Calendar({
   value,
   onChange,
   marks = {},
-  view = 'month',
+  view = 'auto',
   month,
   today,
   locale,
@@ -73,6 +80,21 @@ export default function Calendar({
   const rootId = useFieldId(id, 'calendar');
   const titleId = `${rootId}-title`;
   const firstDay = weekStart(lang);
+  // view="auto": the month wherever seven days of 44 fit, measured once it is on the page and whenever its width changes.
+  const box = React.useRef<HTMLDivElement>(null);
+  const [fits, setFits] = React.useState<CalendarView>('month');
+  const drawn: CalendarView = view === 'auto' ? fits : view;
+
+  useLayout(() => {
+    const el = box.current;
+    if (view !== 'auto' || !el) return undefined;
+    const measure = () => setFits(viewFits(el.getBoundingClientRect().width));
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const watch = new ResizeObserver(measure);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [view]);
 
   // After a key or a click moved the focused day, the focus follows it onto its cell.
   React.useEffect(() => {
@@ -90,14 +112,14 @@ export default function Calendar({
     if (value === undefined) setOwn(toYmd(day));
     onChange?.(toYmd(day));
   };
-  const unit = view === 'week' ? 'week' : 'month';
+  const unit = drawn;
 
   return (
-    <div className={ classNames(className, 'calendar', CONSTANT.CLASS_PREFIX) } id={ rootId } data-view={ view } { ...restProps }>
+    <div ref={ box } className={ classNames(className, 'calendar', CONSTANT.CLASS_PREFIX) } id={ rootId } data-view={ drawn } { ...restProps }>
       <div className="calendar-head">
         <span className="calendar-title" id={ titleId } aria-live="polite">{ formatDay(lang, { month: 'long', year: 'numeric' }, focus) }</span>
-        <Button type="ghost" tone="muted" size="small" icon="chevron-left" aria-label={ `Previous ${unit}` } data-step="-1" onClick={ () => go(stepFrom(focus, view, -1), false) } />
-        <Button type="ghost" tone="muted" size="small" icon="chevron-right" aria-label={ `Next ${unit}` } data-step="1" onClick={ () => go(stepFrom(focus, view, 1), false) } />
+        <Button type="ghost" tone="muted" size="small" icon="chevron-left" aria-label={ `Previous ${unit}` } data-step="-1" onClick={ () => go(stepFrom(focus, drawn, -1), false) } />
+        <Button type="ghost" tone="muted" size="small" icon="chevron-right" aria-label={ `Next ${unit}` } data-step="1" onClick={ () => go(stepFrom(focus, drawn, 1), false) } />
       </div>
       <table
         ref={ grid }
@@ -118,7 +140,7 @@ export default function Calendar({
           </tr>
         </thead>
         <tbody>
-          { weeksOf(focus, view, firstDay).map((week, i) => (
+          { weeksOf(focus, drawn, firstDay).map((week, i) => (
             <tr key={ i }>
               { week.map((day, k) => {
                 if (!day) return <td key={ `blank-${k}` } />;
