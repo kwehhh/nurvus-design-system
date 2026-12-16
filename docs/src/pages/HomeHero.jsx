@@ -190,9 +190,14 @@ export default function HomeHero() {
         <div className="hh-words">
           <Pitch variant={ picked } />
           <Install />
+          { /* NURVUS's own Buttons, as links (href), a pair of one size: large, 48 tall, a page's main call to action
+              (Button's size table), the size John saw on the hero test card. John, 16 Dec 2026, with the card set to
+              Main button "NURVUS blue": "ok these are the settings... Browse components buttons is off, make sure that
+              is NURVUS secondary button". They were the hero's own .hh-btn (44 tall, 16 / 600; Get started in the text
+              color), not a Button. */ }
           <div className="hh-actions">
-            <a className="hh-btn hh-btn-primary" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</a>
-            <a className="hh-btn" href={ href('Components') }>Browse components</a>
+            <Button type="primary" size="large" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</Button>
+            <Button type="secondary" size="large" href={ href('Components') }>Browse components</Button>
           </div>
           <div className="hh-works">
             { /* John, 15 Dec 2026, of a hero's "✓ React ✓ TypeScript ✓ Accessible ✓ AI-ready": "can you use these check

@@ -4,7 +4,8 @@
 // 15 Dec 2026: John's brief made it one centred column for a few hours; the same day he kept the layout from before it
 // ("keep the before 2 column style with the logo on top... but only update with your new container style on [the left
 // column] the text copy stuff"). So the room around the mark, the name, the two columns and the phone are as they were
-// (9f54426); the left column holds the brief's words, left-aligned, at the brief's sizes.
+// (9f54426); the left column holds the brief's words, left-aligned, at the brief's sizes, but for the headline, back at
+// its size from before (16 Dec 2026), and the two buttons, NURVUS's own.
 
 .hh {
   position: relative;
@@ -52,13 +53,16 @@
   &[data-shown="false"] { visibility: hidden; }
 }
 
-// The headline, prominent; the description secondary: muted, smaller, short.
+// The headline, prominent; the description secondary: muted, smaller, short. The headline is the size it was before
+// the brief (9f54426's line under the name): 32 at 600 on a desk (1333 wide and up), 24 on a phone (667 and under),
+// line 1.2. John, 16 Dec 2026, of the hero test card set to Title "Original": "ok these are the settings"; of the
+// brief's 40 at 700: "title text size was mcuh better on before".
 .hh-headline {
   margin: 0;
   color: var(--nv-text);
-  font-size: clamp(1.75rem, 1.1rem + 1.6vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.15;
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.2;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
@@ -146,30 +150,8 @@
   &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
 }
 
+// Get started and Browse components: NURVUS Buttons (primary and secondary, large), so they bring their own look.
 .hh-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
-
-.hh-btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 22px;
-  border-radius: 10px;
-  background: var(--nv-surface-hover);
-  color: var(--nv-text);
-  font-weight: 600;
-  text-decoration: none;
-
-  &:hover { background: var(--nv-border); }
-  &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
-}
-
-// The main button in the text color: black on light themes, white on dark.
-.hh-btn-primary {
-  background: var(--nv-text);
-  color: var(--nv-bg);
-
-  &:hover { background: var(--nv-text); opacity: 0.88; }
-}
 
 .hh-works {
   display: flex;
