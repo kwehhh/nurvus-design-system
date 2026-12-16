@@ -654,7 +654,7 @@ export function HomeBackdrop() {
     frame: null,
     mark: document.querySelector('.hh .hh-mark'),
     word: document.querySelector('.hh .hh-name .nv-wordmark'),
-    row: document.querySelector('.hh .hh-words'), // where the words start: the fade begins there
+    row: document.querySelector('.hh .hh-row'), // the words and Hello world: the fade begins there
     bottom: document.querySelector('.hh'),
   }));
   const pad = window.matchMedia('(min-width: 761px)').matches ? SLIDE_ROOM : 0;

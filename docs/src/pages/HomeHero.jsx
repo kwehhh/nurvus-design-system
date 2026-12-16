@@ -13,16 +13,22 @@ import './HomeHero.scss';
 // name under it. The search stays in the header, which is see-through over
 // this page until it scrolls (Header.jsx).
 //
-// Under the name, John's brief of 15 Dec 2026, word for word ("No.. follow
-// exactly what I gave you"), all of it centred: a headline and its
-// description (one of three pairs, below), the package managers, the install
-// line with its copy button, Get started and Browse components, and the ticks.
-// It replaced "Every pixel has a pulse." with its small heartbeat, "A design
-// system for living interfaces.", "Human by design. Intelligent by
-// architecture." and the long "Expressive components…" line ("Remove the
-// existing competing taglines and lengthy descriptions"). Hello world moved out
-// of the hero to just under it (Home.jsx), and Pause motion to the header, on
-// every page (John: "we need to move the pause video somewhere else").
+// Under the name, two columns again (John, 15 Dec 2026, of the centred hero
+// beside the one before it: "keep the before 2 column style with the logo on
+// top... but only update with your new container style on [the left column]
+// the text copy stuff"): the words on the left, Hello world and its result on
+// the right (under the words when the page is narrower than 1100).
+//
+// The words are John's brief of 15 Dec 2026, word for word ("No.. follow
+// exactly what I gave you"): a headline and its description (one of three
+// pairs, below), the package managers, the install line with its copy button,
+// Get started and Browse components, and the ticks. They replaced "Every pixel
+// has a pulse." with its small heartbeat, "A design system for living
+// interfaces.", "Human by design. Intelligent by architecture." and the long
+// "Expressive components…" line ("Remove the existing competing taglines and
+// lengthy descriptions"). Pause motion is in the header, on every page (John:
+// "we need to move the pause video somewhere else"; "I guess pause motion is ok
+// in the header for now").
 
 /**
  * The brief's three headline and description pairs, word for word, in its own
@@ -114,10 +120,11 @@ function Install() {
 }
 
 /**
- * Hello world for React or Respawn (the switch sits in the card's bar), and what it draws. It was the hero's right
- * half; the brief's hero has no place for it, so it sits just under the hero (Home.jsx).
+ * Hello world for React or Respawn (the switch sits in the card's bar), and what it draws: the hero's right column
+ * (just under the hero for a few hours on 15 Dec 2026; back beside the words the same day, John: "keep the before 2
+ * column style").
  */
-export function Hello() {
+function Hello() {
   const framework = useFramework();
   return (
     <figure className="hh-hello">
@@ -152,8 +159,9 @@ function BigMark({ size, fx, motion = 'assemble' }) {
  * The headline and its description: all three pairs in one grid cell, only the
  * picked one shown. The cell is as tall as the tallest pair at every width, so
  * whichever is picked, nothing under it moves (the brief: "Prevent layout
- * shifts between variations"). The other two are hidden from sight and from
- * screen readers (visibility: hidden, aria-hidden).
+ * shifts between variations"): not the install line, not Hello world beside
+ * it. The other two are hidden from sight and from screen readers
+ * (visibility: hidden, aria-hidden).
  */
 function Pitch({ variant }) {
   return (
@@ -178,20 +186,23 @@ export default function HomeHero() {
         <BigMark size="crown" fx={ fx } />
         <h1 className="hh-name"><Wordmark /></h1>
       </div>
-      <div className="hh-words">
-        <Pitch variant={ picked } />
-        <Install />
-        <div className="hh-actions">
-          <a className="hh-btn hh-btn-primary" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</a>
-          <a className="hh-btn" href={ href('Components') }>Browse components</a>
+      <div className="hh-row">
+        <div className="hh-words">
+          <Pitch variant={ picked } />
+          <Install />
+          <div className="hh-actions">
+            <a className="hh-btn hh-btn-primary" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get started</a>
+            <a className="hh-btn" href={ href('Components') }>Browse components</a>
+          </div>
+          <div className="hh-works">
+            { /* John, 15 Dec 2026, of a hero's "✓ React ✓ TypeScript ✓ Accessible ✓ AI-ready": "can you use these check
+                categories.. a lot more simpler.. and maybe add Respawn too" (646a75a: React, Respawn, TypeScript, Accessible,
+                AI-ready). Then his brief's four, the same day ("follow exactly what I gave you"), with AI-ready renamed:
+                "instead of AI ready do MCP or Agents". */ }
+            { ['React', 'TypeScript', 'Accessible', 'MCP'].map((w) => <span key={ w }><Icon name="check" />{ w }</span>) }
+          </div>
         </div>
-        <div className="hh-works">
-          { /* John, 15 Dec 2026, of a hero's "✓ React ✓ TypeScript ✓ Accessible ✓ AI-ready": "can you use these check
-              categories.. a lot more simpler.. and maybe add Respawn too" (646a75a: React, Respawn, TypeScript, Accessible,
-              AI-ready). Then his brief's four, the same day ("follow exactly what I gave you"), with AI-ready renamed:
-              "instead of AI ready do MCP or Agents". */ }
-          { ['React', 'TypeScript', 'Accessible', 'MCP'].map((w) => <span key={ w }><Icon name="check" />{ w }</span>) }
-        </div>
+        <Hello />
       </div>
     </section>
   );

@@ -2,13 +2,6 @@
 
 .hm { max-width: 1140px; }
 
-// Hello world, just under the hero (it was the hero's right half until 15 Dec 2026), centred and as wide as the words.
-.hm-hello {
-  position: relative;
-  max-width: 44rem;
-  margin: 8px auto 0;
-}
-
 .hm-signoff {
   margin: var(--space--64) 0 0;
   color: var(--nv-text-muted);
