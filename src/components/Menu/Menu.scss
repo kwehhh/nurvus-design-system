@@ -4,7 +4,14 @@
 // Menu: navigation (links; sections open and close by animating the list's
 // row, grid-template-rows 1fr <-> 0fr: smooth, no height measuring) or a menu
 // of actions (buttons, data-kind="actions").
-$menu-speed: 0.2s;
+//
+// A section folds in 0.3s, the time its chevron (the wings, styles/wings.scss)
+// takes to turn, so the list and the arrow finish together. It was 0.2s: the
+// list stopped while the arrow still turned for another 0.1s. John, 15 Dec
+// 2026, picking B (fold 0.3s, the wings as he chose them) over A (every
+// chevron sped up to 0.2s): "go with your recommendation". Same ease as before;
+// with reduced motion both jump (below).
+$menu-speed: 0.3s;
 
 .#{$cls-prefix}.menu {
   font-size: 0.875rem;

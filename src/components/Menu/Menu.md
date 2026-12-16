@@ -17,6 +17,8 @@ Sections open and close with the chevron (or the whole heading, when it isn't a 
 
 **The chevron is the wings**, Ant Design's submenu arrow: two short bars (6 × 1.5, in the row's colour) that swing past each other as a section opens, so the arrow flips from ⌄ to ⌃ and rises 2, in 0.3s (`cubic-bezier(0.645, 0.045, 0.355, 1)`); with reduced motion it jumps. Dropdown's chevron is the same. Why: John, 14 Dec 2026, of Ant Design's own docs sidebar: "I really like the menu how it animated like wings", then for FieldRun "For chevron.. do WINGS mode"; NURVUS draws it first. The wings only flip down to up, so a chevron before the title is now ⌄ and ⌃ too (it was › and ⌄, a quarter turn).
 
+**The section folds in the same 0.3s**, so its items and the chevron finish together; with reduced motion both jump. It was 0.2s, and the list stopped while the arrow still turned. John, 15 Dec 2026, choosing between the fold at 0.3s (the wings as he chose them) and every chevron sped up to 0.2s: "go with your recommendation". Anything else that folds open under the wings takes the same 0.3s.
+
 Under the pointer an item takes `surface-hover`. The current page's item answers too: the text's 8% over its accent-soft, so every item shows the pointer, the current one included (John, 8 Dec 2026, of a sidebar in a dark theme: "dosnt show a hover state").
 ```jsx
 import { Menu } from '@nurvus/ui';
