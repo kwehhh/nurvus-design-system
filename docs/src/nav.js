@@ -33,6 +33,8 @@ export function navSections(framework = 'react') {
       items: [
         { name: 'Brand', href: href('Foundations', 'Brand'), hint: 'The logo, its files and letters, and how it moves' },
         { name: 'Spacing', href: href('Foundations', 'Spacing'), hint: '4px base, 8px rhythm' },
+        // 16 Dec 2026 (John, of "On this page" measured: "I want to document or keep track of current spacing and sizes").
+        { name: 'Spacing and Sizes', href: href('Foundations', 'Spacing and sizes'), hint: 'Every component part\'s height, padding, gap and corners, measured' },
         { name: 'Typography', href: href('Foundations', 'Typography'), hint: 'Inter, the type scale, Text and Title' },
         // 14 Dec 2026 (John: "add a spot on NURVUS"): the golden ratio, the grid's own ratios, others worth knowing.
         { name: 'Proportion', href: href('Foundations', 'Proportion'), hint: 'The golden ratio, heights from a line, the 4px grid\'s own ratios' },

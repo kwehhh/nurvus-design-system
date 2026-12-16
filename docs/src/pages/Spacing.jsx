@@ -206,6 +206,10 @@ export default function Spacing() {
           </tbody>
         </table>
       </div>
+      <p className="gd-note">
+        Every component part&apos;s height, padding, gap and corners, measured from the components as this site draws
+        them, with each number off the scale and why: <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>.
+      </p>
 
       <h2 className="gd-h2">Why 4 and 8</h2>
       <ul className="gd-list">

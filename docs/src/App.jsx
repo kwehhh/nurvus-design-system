@@ -13,6 +13,7 @@ import Home from './pages/Home';
 import AddComponent from './pages/AddComponent';
 import ApplyingTheme from './pages/ApplyingTheme';
 import Spacing from './pages/Spacing';
+import SpacingSizes from './pages/SpacingSizes';
 import Writing from './pages/Writing';
 import Actions from './pages/Actions';
 import AddSlot from './pages/AddSlot';
@@ -62,6 +63,8 @@ function resolve(route) {
   // FieldRun's capture flows (John, 13 Dec 2026: "Make sure these work flows are all documented on NURVUS styleguide"). #/Guides/Shot list works too.
   if ((section === 'Patterns' || section === 'Guides') && name === 'Shot list' && !kind) return { page: <ShotList />, title: 'Shot List', current: href('Patterns', name) };
   if (section === 'Foundations' && name === 'Spacing' && !kind) return { page: <Spacing />, title: name, current: href('Foundations', name) };
+  // 16 Dec 2026 (John, of "On this page" measured: "keep track of current spacing and sizes"): every part, measured.
+  if (section === 'Foundations' && name === 'Spacing and sizes' && !kind) return { page: <SpacingSizes />, title: 'Spacing and Sizes', current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Typography' && !kind) return { page: <Typography />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Proportion' && !kind) return { page: <Proportion />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Icons' && !kind) return { page: <Icons />, title: name, current: href('Foundations', name) };

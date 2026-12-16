@@ -176,7 +176,8 @@ export default function Proportion() {
         <strong>32 is the 20 line × 1.618, so it fits the golden ratio</strong> (John, 14 Dec 2026). An{ ' ' }
         <a href={ href('Components', 'Anchor') }>Anchor</a> row is drawn 28 (its 20 line and 4 above and below), close
         together for a mouse; 32 is its golden height. Where a finger uses it, draw 40 and reach 44, as a medium Button
-        does: 40 is the golden height of the 24 line, and twice the 20.
+        does: 40 is the golden height of the 24 line, and twice the 20. Every part&apos;s height as drawn, and the padding
+        it leaves: <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>.
       </p>
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>What Each Height Gives a Finger</h2>

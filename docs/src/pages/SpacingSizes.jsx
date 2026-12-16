@@ -1,0 +1,549 @@
+import React from 'react';
+import * as UI from '@nurvus/ui';
+import * as R from '@nurvus/ui/respawn';
+import { components } from 'virtual:nurvus-docs';
+import { href } from '../router';
+import { FRAMEWORKS, setFramework, useFramework } from '../framework';
+import MEASURED from '../components/MeasuredPages';
+import './Guides.scss';
+import './SpacingSizes.scss';
+
+// Foundations › Spacing and Sizes. John, 15 Dec 2026, of "On this page" drawn measured (image 104): "I want to document
+// or keep track of current spacing and sizes... the patterns should be predictable"; 16 Dec 2026, of the proposal
+// (sheet 872): "yeah this is perfect", and of the mock of this page (sheet 874): "is good".
+//
+// Every number on this page is read from the components as this site draws them: each part below is rendered, unseen,
+// by the real component (React, or Respawn when the reader picks it), and measured with getBoundingClientRect and
+// getComputedStyle once it has laid itself out, as Anchor's and Sheet's Measured sections are (Measured.jsx). Nothing
+// is typed, so the page can't drift from the CSS: change a component's SCSS and its row changes with it. A number off
+// its scale is marked, with its reason from OFF_SCALE below; one OFF_SCALE does not list is marked "not listed", and the
+// docs gate fails on it, as it does on an entry in OFF_SCALE that no longer matches what is measured (probeDocsHome,
+// "spacing and sizes"). Sizes are not changed here: what is off the scale with no reason waits for John's call.
+
+/** The scales a number is held to. */
+export const SPACE = [0, 2, 4, 8, 12, 16, 24, 32, 48, 64];
+export const CORNERS = [0, 2, 4, 8, 12];
+/** Heights are on the 4px grid; a control's own height is one of Button's. */
+export const CONTROL_HEIGHTS = [24, 32, 40, 48, 56];
+const GRID = 4;
+
+// --- The parts ---------------------------------------------------------------------------------------------------------
+
+// A part is drawn from a small tree, the same for React and Respawn: h('Button', { size: 'medium' }, 'Save'). A
+// capitalised type is the NURVUS component of that name; a lower-case one a plain element.
+const h = (type, props = {}, ...children) => ({ type, props, children: children.flat() });
+
+function toReact(n) {
+  if (n == null || typeof n !== 'object') return n;
+  const type = /^[a-z]/.test(n.type) ? n.type : UI[n.type];
+  return React.createElement(type, n.props, ...n.children.map(toReact));
+}
+
+function toRespawn(n) {
+  if (n == null) return null;
+  if (typeof n !== 'object') return String(n);
+  const kids = n.children.map(toRespawn).filter((c) => c != null);
+  if (/^[a-z]/.test(n.type)) {
+    const el = document.createElement(n.type);
+    Object.entries(n.props).forEach(([k, v]) => { if (k === 'className') el.className = v; else el.setAttribute(k, v); });
+    el.append(...kids);
+    return el;
+  }
+  const props = { ...n.props };
+  if (kids.length) props.children = kids.length === 1 ? kids[0] : kids;
+  return R[n.type](props);
+}
+
+const none = () => {};
+const MENU = [{ title: 'Runs', items: [{ label: 'Today', href: '#ss-today' }, { label: 'This Week', href: '#ss-week' }] }];
+const ANCHOR = [{ href: '#ss-changes', label: 'Changes Requested' }, { href: '#ss-approvals', label: 'Approvals' }];
+const OPTIONS = [{ value: 'eu-west', label: 'EU West' }, { value: 'us-east', label: 'US East' }];
+const ACTIONS = [{ label: 'Duplicate', onSelect: none }, { label: 'Rename', onSelect: none }];
+const TABLE = { columns: [{ dataKey: 'run', title: 'Run' }, { dataKey: 'status', title: 'Status' }], data: [{ id: '1', run: 'Pylon sign', status: 'In progress' }, { id: '2', run: 'Banner', status: 'Done' }] };
+const code = (text) => <code>{ text }</code>;
+// UploadCard's picture: a plain square, so its box is drawn.
+const PICTURE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%23c9b38f'/%3E%3C/svg%3E";
+
+// A part: `id`; `component`, whose part it is; `name`, in the table; `tree`, what draws it (or `in`, another part's id:
+// measured in that part's drawing); `pick`, which element in it is the part (a selector; none: the drawing's root);
+// `open`, a popup, measured open (its root gets data-open="true", as the component sets it when open); `height`, what
+// its height is held to: 'control' or 'grid' (on the 4px grid), 'content' (its content's: shown, not held) or false
+// (not shown: a box as tall as whatever is put in it); `gap: false`, nothing laid out with a gap; `between`, the space
+// between the first two of a selector (one: two rows) or from the first to the second (two); `from`, what sets it,
+// its numbers read from what is measured: v('part:what'), or v(a, b) for a less b.
+const button = (size, label) => ({ id: `button-${size}`, component: 'Button', name: `Button, ${label}`, tree: h('Button', { size, type: 'secondary' }, 'Approve'), height: 'control', from: <>{ code('metrics.json') }, Button&apos;s sizes{ size === 'medium' ? '; the default' : '' }</> });
+const field = (size) => ({ id: `text-field-${size}`, component: 'TextField', name: `TextField, ${size}`, tree: h('TextField', { label: 'Name', size }), pick: '.text-field-box', height: 'control', from: size === 'medium' ? <>Button&apos;s heights, so a field and its button line up; the default</> : null });
+const avatar = (size) => ({ id: `avatar-${size}`, component: 'Avatar', name: `Avatar, ${size}`, tree: h('Avatar', { name: 'Dana Reyes', size }), height: 'grid', gap: false });
+const bar = (size, props) => ({ id: `progress-${size}`, component: 'Progress', name: `Progress, ${size}, its bar`, tree: h('Progress', { label: 'Uploading', percent: 40, ...props }), pick: '.progress-track', height: 'grid', gap: false });
+
+export const GROUPS = [
+  {
+    id: 'controls',
+    title: 'Controls',
+    parts: [
+      button('extra-large', 'extra large'),
+      button('large', 'large'),
+      button('medium', 'medium'),
+      button('small', 'small'),
+      button('mini', 'mini'),
+      { id: 'link-button', component: 'LinkButton', name: 'LinkButton', tree: h('LinkButton', { htmlType: 'button', icon: 'add' }, 'New Template'), height: 'control', from: <>A mini Button&apos;s height at least, no padding: its words line up with the text around it</> },
+      field('small'),
+      field('medium'),
+      field('large'),
+      { id: 'text-field-action', component: 'TextField', name: 'TextField, its button', tree: h('TextField', { label: 'Search', action: { icon: 'close', label: 'Clear', onClick: none } }), pick: '.text-field-action', height: 'control', gap: false, from: (v) => <>{ v('text-field-medium:height', 'text-field-action:height') } short of a medium field&apos;s height, in its end</> },
+      { id: 'select', component: 'Select', name: 'Select', tree: h('Select', { id: 'ss-select', label: 'Region', options: OPTIONS, value: 'eu-west', onChange: none }), pick: '.select-trigger', height: 'control' },
+      { id: 'date-field', component: 'DateField', name: 'DateField', tree: h('DateField', { label: 'Finish by' }), pick: '.text-field-box', height: 'control', from: <>TextField&apos;s box, medium</> },
+      { id: 'nav-toggle', component: 'NavToggle', name: 'NavToggle', tree: h('NavToggle', { open: false, label: 'Show sidebar' }), height: 'control', gap: false },
+      { id: 'checkbox-box', component: 'Checkbox', name: 'Checkbox, the box', tree: h('Checkbox', { label: 'Email me a copy' }), pick: '.checkbox-box', height: 'grid', gap: false, from: (v) => <>As tall as its { v('checkbox-box:line') } line</> },
+      { id: 'tag', component: 'Tag', name: 'Tag', tree: h('Tag', {}, 'Live'), height: 'grid', gap: false, from: (v) => <>A { v('tag:edge') } edge, { v('tag:top') } of padding, its { v('tag:line') } line</> },
+      { id: 'badge', component: 'Badge', name: 'Badge', tree: h('Badge', { count: 3 }), height: 'grid', gap: false },
+      avatar('small'),
+      avatar('medium'),
+      avatar('large'),
+      { id: 'menu-item', component: 'Menu', name: 'Menu, an item', tree: h('Menu', { id: 'ss-menu', sections: MENU, current: '#ss-today' }), pick: '.menu-item', between: ['.menu-item'], height: 'grid', gap: false, from: (v) => <>{ v('menu-item:between') } between items, dead (a click there opens nothing)</> },
+      { id: 'anchor-row', component: 'Anchor', name: 'Anchor, a row', tree: h('Anchor', { id: 'ss-anchor', items: ANCHOR, current: '#ss-changes', updateHash: false }), pick: '.anchor-link', between: ['.anchor-link'], height: 'grid', gap: false, from: (v) => <>{ v('anchor-row:between') } between rows; see <a href={ href('Components', 'Anchor') }>its Measured section</a></> },
+      { id: 'table-cell', component: 'Table', name: 'Table, a cell', tree: h('Table', TABLE), pick: 'tbody td', height: 'grid', gap: false, from: (v) => <>Its { v('table-cell:line') } line in a { v('table-cell:height', 'table-cell:rule') } row, and the { v('table-cell:rule') } rule under it</> },
+    ],
+  },
+  {
+    id: 'boxes',
+    title: 'Panels, Rows and Cards',
+    parts: [
+      { id: 'panel', component: 'Panel', name: 'Panel', tree: h('Panel', { title: 'Deploys', caption: 'Updated 2 minutes ago' }, h('Text', {}, '128 this week')), pick: '.panel-body', cornersOf: ':root', height: false, gap: false, from: <>Its body&apos;s padding, the Panel&apos;s corners</> },
+      { id: 'panel-caption', component: 'Panel', name: 'Panel, its caption', in: 'panel', pick: '.panel-caption', height: false, gap: false },
+      { id: 'table', component: 'Table', name: 'Table', in: 'table-cell', pick: ':root', height: false, gap: false, from: <>Its frame</> },
+      { id: 'summary-row', component: 'SummaryRow', name: 'SummaryRow', tree: h('SummaryRow', { label: 'Paid this month', value: '$1,240.00' }), height: 'grid', from: (v) => <>Its { v('summary-row:line') } line and { v('summary-row:top') } above and below</> },
+      { id: 'summary-row-link', component: 'SummaryRow', name: 'SummaryRow, a link', tree: h('SummaryRow', { label: 'In progress', value: '5', href: '#ss-progress' }), height: 'grid', from: (v) => <>{ v('summary-row-link:left') } in at the sides, so its wash has room</> },
+      { id: 'option-card', component: 'OptionCard', name: 'OptionCard', tree: h('OptionCard', { name: 'ss-who', value: 'team', icon: 'users', title: 'Someone on my team', description: 'They see it on their Today.' }), height: 'content' },
+      { id: 'callout', component: 'Callout', name: 'Callout', tree: h('Callout', { tone: 'info' }, 'Drafts are kept for 14 days.'), height: 'content' },
+      { id: 'island', component: 'Island', name: 'Island', tree: h('Island', { label: 'Your decision' }, h('Button', { type: 'primary', size: 'large' }, 'Approve')), height: 'content' },
+      { id: 'upload-card', component: 'UploadCard', name: 'UploadCard', tree: h('UploadCard', { name: 'Front door', kind: 'photo', percent: 40, more: 2, thumbnail: PICTURE }), height: 'content' },
+      { id: 'upload-card-thumb', component: 'UploadCard', name: 'UploadCard, its picture', in: 'upload-card', pick: '.upload-card-thumb', height: 'grid', gap: false },
+      { id: 'empty-state', component: 'EmptyState', name: 'EmptyState', tree: h('EmptyState', { icon: 'briefcase', title: 'No runs yet.' }, 'Send your first run.'), height: false, gap: false },
+      { id: 'empty-state-icon', component: 'EmptyState', name: 'EmptyState, its icon', in: 'empty-state', pick: '.empty-state-icon', height: 'grid', gap: false },
+      {
+        id: 'sheet',
+        component: 'Sheet',
+        name: 'Sheet, a list of actions (phone)',
+        // Sheet renders into <body> as a dialog, so this is its markup for side="bottom" (Sheet.tsx: the handle, a Title of
+        // level 2, the body) under a parent saying data-visible and data-variant, styled by Sheet.scss itself (as its
+        // Measured section draws it).
+        tree: h('div', { 'data-visible': 'true', 'data-variant': 'action', 'data-side': 'bottom' },
+          h('div', { className: 'nurvus sheet' }, h('div', { className: 'sheet-handle' }), h('Title', { level: 2, className: 'sheet-title' }, 'Add Approver'), h('div', { className: 'sheet-body' }, h('Button', { type: 'secondary', size: 'large' }, 'Cancel')))),
+        pick: '.sheet',
+        height: false,
+        gap: false,
+        from: <>Plus the phone&apos;s inset under its home bar; see <a href={ href('Components', 'Sheet') }>its Measured section</a></>,
+      },
+      { id: 'sheet-handle', component: 'Sheet', name: 'Sheet, its handle', in: 'sheet', pick: '.sheet-handle', height: 'grid', gap: false, from: (v) => <>{ v('sheet-handle:width') } wide, { v('sheet-handle:below') } to the title</> },
+    ],
+  },
+  {
+    id: 'lists',
+    title: 'Lists, Popups and Bars',
+    parts: [
+      { id: 'menu-title', component: 'Menu', name: 'Menu, a section title', in: 'menu-item', pick: '.menu-heading .menu-title', height: 'grid', gap: false, from: <>Its chevron before its words, which start where a linked title&apos;s do</> },
+      { id: 'select-list', component: 'Select', name: 'Select, its list', tree: h('Select', { id: 'ss-select-list', label: 'Region', options: OPTIONS, value: 'eu-west', onChange: none }), open: true, pick: '.select-list', height: false, gap: false },
+      { id: 'select-option', component: 'Select', name: 'Select, an option', in: 'select-list', pick: '.select-option', height: 'grid', from: (v) => <>{ v('select-option:right') } at the right: room for the check</> },
+      { id: 'dropdown-popup', component: 'Dropdown', name: 'Dropdown, its popup', tree: h('Dropdown', { id: 'ss-dropdown', label: 'Actions', items: ACTIONS }), open: true, pick: '.dropdown-popup', height: false, gap: false },
+      { id: 'dropdown-item', component: 'Dropdown', name: 'Dropdown, an item', in: 'dropdown-popup', pick: '.menu-item', height: 'grid', gap: false, from: (v) => <>A Menu item, { v('dropdown-item:left') } in at the start</> },
+      { id: 'tooltip', component: 'Tooltip', name: 'Tooltip', tree: h('Tooltip', { id: 'ss-tip', content: 'Save' }, h('Button', { size: 'small', type: 'secondary' }, 'Save')), open: true, pick: '.tooltip-bubble', between: ['.nurvus.button', '.tooltip-bubble'], height: 'grid', from: (v) => <>{ v('tooltip:between') } from what it names</> },
+      { id: 'toast', component: 'ToastHost', name: 'ToastHost, a toast', tree: h('ToastHost', {}), pick: '.toast', height: false },
+      { id: 'history-row', component: 'HistoryList', name: 'HistoryList, a row', tree: h('HistoryList', { steps: [{ id: 1, label: 'Hide layer', detail: 'logo' }], index: 1 }), pick: '.history-list-item', height: 'content' },
+      { id: 'calendar-day', component: 'Calendar', name: 'Calendar, a day', tree: h('Calendar', { month: '2026-12', today: '2026-12-16' }), pick: '.calendar-day', height: 'grid', gap: false },
+      { id: 'calendar-cell', component: 'Calendar', name: 'Calendar, a cell', in: 'calendar-day', pick: '.calendar-cell', height: 'grid' },
+      bar('small', { size: 'small' }),
+      bar('medium', {}),
+      bar('large', { size: 'large' }),
+    ],
+  },
+];
+
+const PARTS = GROUPS.flatMap((g) => g.parts);
+
+// --- Off the scale, and why --------------------------------------------------------------------------------------------
+
+// Every number off its scale: where, the measures it covers (`at`: part:what → the number; what is height, top, right,
+// bottom, left, gap or corners), and why. `kind`: 'kept' (Spacing keeps it, and says why), 'follows' (what the sizes
+// around it add up to) or 'open' (no reason written down yet: it stays as it is until John decides). `refs`: the other
+// numbers its reason quotes. `why(v)` quotes them as measured (as listed here before anything is measured, and on the
+// server: the MCP). The gate fails on a number off the scale that is not here, and on an entry whose numbers (at and
+// refs) no longer match what is measured, so the list stays exact both ways.
+const spacingLink = <a href={ href('Foundations', 'Spacing') }>Spacing</a>;
+const rules = <>{ spacingLink }, What the Rules Turned Up</>;
+export const OFF_SCALE = [
+  { id: 'button-medium-sides', where: 'Button medium, at the sides', at: { 'button-medium:left': 14, 'button-medium:right': 14 }, refs: { 'button-medium:height': 40 }, kind: 'kept', why: (v) => <>Inside a control the height is what sits on the grid ({ v('button-medium:height') }); the padding is what that leaves the label. { rules }.</> },
+  { id: 'button-mini-sides', where: 'Button mini, at the sides', at: { 'button-mini:left': 10, 'button-mini:right': 10 }, refs: { 'button-mini:height': 24 }, kind: 'kept', why: (v) => <>The same, at { v('button-mini:height') }. { rules }.</> },
+  { id: 'table-cell-ends', where: 'Table cell, above and below', at: { 'table-cell:top': 10, 'table-cell:bottom': 10 }, refs: { 'table-cell:line': 20 }, kind: 'kept', why: (v) => <>Its { v('table-cell:line') } line in a { v('table-cell:height', 'table-cell:rule') } row. { rules }.</> },
+  { id: 'tag', where: 'Tag, above and below, and so its height', at: { 'tag:top': 1, 'tag:bottom': 1, 'tag:height': 22 }, refs: { 'tag:edge': 1, 'tag:line': 18 }, kind: 'follows', why: (v) => <>A { v('tag:edge') } edge, { v('tag:top') } of padding, its { v('tag:line') } line, then { v('tag:bottom') } and { v('tag:edge') }: { v('tag:height') }, Tag&apos;s height.</> },
+  { id: 'table-row', where: 'Table row', at: { 'table-cell:height': 41 }, refs: { 'table-cell:rule': 1 }, kind: 'follows', why: (v) => <>{ v('table-cell:height', 'table-cell:rule') }, and the { v('table-cell:rule') } rule under it.</> },
+  { id: 'select-option-ends', where: 'Select option, above and below', at: { 'select-option:top': 6, 'select-option:bottom': 6 }, refs: { 'select-option:line': 20, 'select-option:height': 32 }, kind: 'follows', why: (v) => <>Its { v('select-option:line') } line in a { v('select-option:height') } row, a small Button&apos;s height: the padding is what the height leaves, as { spacingLink } keeps it inside a control.</> },
+  { id: 'menu-title-start', where: 'Menu section title, at the start', at: { 'menu-title:left': 30 }, kind: 'follows', why: (v) => <>Its chevron goes before its words, and they start at { v('menu-title:left') }, where a linked title&apos;s do (Menu.scss).</> },
+  { id: 'menu-item-right', where: 'Menu item, at the right', at: { 'menu-item:right': 10 }, kind: 'open', why: () => <>A reason, or 8 or 12.</> },
+  { id: 'menu-rows-right', where: 'Menu section title and Dropdown item, at the right', at: { 'menu-title:right': 10, 'dropdown-item:right': 10 }, kind: 'open', why: (v) => <>A Menu item&apos;s { v('menu-title:right') } (a Dropdown&apos;s items are Menu items). A reason, or 8 or 12.</> },
+  { id: 'button-small-corners', where: 'Button small, corners', at: { 'button-small:corners': 10 }, kind: 'open', why: () => <>Not on Corners ({ CORNERS.slice(1).join(', ') }, round). A reason, or 8.</> },
+  { id: 'corners-10', where: 'NavToggle, Select list and Dropdown popup, corners', at: { 'nav-toggle:corners': 10, 'select-list:corners': 10, 'dropdown-popup:corners': 10 }, refs: { 'nav-toggle:height': 32 }, kind: 'open', why: (v) => <>As Button small&apos;s (NavToggle is { v('nav-toggle:height') } tall too). A reason, or 8 or 12.</> },
+  { id: 'menu-item-corners', where: 'Menu item, corners', at: { 'menu-item:corners': 6 }, kind: 'open', why: () => <>Not on Corners. A reason, or 4 or 8.</> },
+  { id: 'corners-6', where: 'Menu section title, Dropdown item, Select option, Tooltip and TextField’s button, corners', at: { 'menu-title:corners': 6, 'dropdown-item:corners': 6, 'select-option:corners': 6, 'tooltip:corners': 6, 'text-field-action:corners': 6 }, kind: 'open', why: () => <>As a Menu item&apos;s. A reason, or 4 or 8.</> },
+  { id: 'progress-medium', where: 'Progress medium, its bar', at: { 'progress-medium:height': 6 }, refs: { 'progress-small:height': 4, 'progress-large:height': 8 }, kind: 'open', why: (v) => <>Between small&apos;s { v('progress-small:height') } and large&apos;s { v('progress-large:height') }. A reason, or 4 or 8.</> },
+];
+
+/** Every number OFF_SCALE lists (at and refs): what a reason quotes before anything is measured, and on the server. */
+const LISTED = Object.assign({}, ...OFF_SCALE.map((o) => ({ ...o.at, ...o.refs })));
+
+const KIND = { kept: 'Kept', follows: 'Follows from other sizes', open: 'Not written down yet' };
+
+// --- Measuring ---------------------------------------------------------------------------------------------------------
+
+const near = (a, b) => Math.abs(a - b) < 0.05;
+const r1 = (n) => Math.round(n * 10) / 10;
+/** A measure as words: whole px as they are, anything else to one place. */
+const px = (n) => (n === ROUND ? ROUND : Number.isInteger(r1(n)) ? String(r1(n)) : r1(n).toFixed(1));
+const ROUND = 'round';
+
+/**
+ * Reads a part as it is drawn. Every number is px at the browser's default text size (the tokens are rem, so at another
+ * text size each is divided back to it). A corner of half the part's short side or more is 'round'.
+ */
+function read(el, cornersEl, rem) {
+  const k = 16 / rem;
+  const cs = getComputedStyle(el);
+  const r = el.getBoundingClientRect();
+  const v = (s) => r1(parseFloat(s) * k);
+  const c = getComputedStyle(cornersEl);
+  const cr = cornersEl.getBoundingClientRect();
+  const short = Math.min(cr.width, cr.height);
+  const corner = (s) => {
+    const n = parseFloat(s) || 0;
+    if (/%$/.test(s.trim())) return n >= 50 ? ROUND : r1((n / 100) * short * k);
+    return n > 0 && n >= short / 2 - 0.5 ? ROUND : r1(n * k);
+  };
+  const line = parseFloat(cs.lineHeight);
+  return {
+    height: r1(r.height * k),
+    width: r1(r.width * k),
+    line: Number.isNaN(line) ? null : r1(line * k),
+    edge: r1(parseFloat(cs.borderTopWidth)),
+    rule: r1(parseFloat(cs.borderBottomWidth)),
+    below: v(cs.marginBottom),
+    pad: [cs.paddingTop, cs.paddingRight, cs.paddingBottom, cs.paddingLeft].map(v),
+    gap: /flex|grid/.test(cs.display) ? r1((cs.columnGap === 'normal' ? 0 : parseFloat(cs.columnGap)) * k) : null,
+    corners: [c.borderTopLeftRadius, c.borderTopRightRadius, c.borderBottomRightRadius, c.borderBottomLeftRadius].map(corner),
+  };
+}
+
+/** Every part, read from the drawings in `root`. */
+function measureAll(root) {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const out = {};
+  PARTS.forEach((p) => {
+    const box = root.querySelector(`[data-ss-part="${p.in || p.id}"]`);
+    const top = box && box.firstElementChild;
+    if (!top) { out[p.id] = { missing: true }; return; }
+    if (p.open && top.getAttribute('data-open') !== 'true') top.setAttribute('data-open', 'true');
+    const at = (sel) => (!sel || sel === ':root' ? top : top.matches(sel) ? top : top.querySelector(sel));
+    const el = at(p.pick);
+    if (!el) { out[p.id] = { missing: true }; return; }
+    out[p.id] = read(el, p.cornersOf ? at(p.cornersOf) : el, rem);
+    if (p.between) {
+      const [a, b] = p.between;
+      const first = top.querySelector(a);
+      const next = b ? top.querySelector(b) : top.querySelectorAll(a)[1];
+      if (first && next) out[p.id].between = r1((next.getBoundingClientRect().top - first.getBoundingClientRect().bottom) * (16 / rem));
+    }
+  });
+  return { rem, parts: out };
+}
+
+const cornerSizes = (m) => [...new Set(m.corners)];
+
+/** Each number a part shows, with the scale it is held to: [what, value, scale]. */
+function numbers(p, m) {
+  const out = [];
+  if (p.height) out.push(['height', m.height, p.height === 'content' ? 'content' : 'height']);
+  ['top', 'right', 'bottom', 'left'].forEach((side, i) => out.push([side, m.pad[i], 'space']));
+  if (p.gap !== false && m.gap != null) out.push(['gap', m.gap, 'space']);
+  // One per corner size; a part with two (a Sheet: 12 at the top, square at its foot) gets corners@12 and corners@0.
+  const sizes = cornerSizes(m);
+  sizes.forEach((c) => out.push([sizes.length === 1 ? 'corners' : `corners@${c}`, c, 'corner']));
+  return out;
+}
+
+const onScale = (value, scale) => {
+  if (scale === 'content') return true;
+  if (scale === 'space') return SPACE.some((s) => near(s, value));
+  if (scale === 'height') return near(value / GRID, Math.round(value / GRID));
+  return value === ROUND || CORNERS.some((s) => near(s, value));
+};
+
+/** A measured number by its key (part:what), or undefined. */
+export function valueOf(measured, key) {
+  const [id, what] = key.split(':');
+  const m = measured[id];
+  if (!m || m.missing) return undefined;
+  const side = ['top', 'right', 'bottom', 'left'].indexOf(what);
+  if (side >= 0) return m.pad[side];
+  if (what === 'corners') return m.corners[0];
+  return m[what] == null ? undefined : m[what];
+}
+
+/** Quotes measured numbers: v(key) as measured (else `listed`, else …), v(a, b) for a less b. */
+const quoter = (measured, listed = {}) => (a, b) => {
+  const get = (k) => { const x = valueOf(measured, k); return x === undefined ? listed[k] : x; };
+  const x = get(a); const y = b ? get(b) : 0;
+  return x === undefined || y === undefined ? '…' : px(x - y);
+};
+
+/**
+ * Where each measured number stands: on its scale, off it and listed (with its entry), or off it and not listed; and
+ * the entries whose numbers no longer match what is measured (`stale`: entry id → the measures that don't).
+ */
+export function judge(measured) {
+  const marks = {};
+  const matched = new Set();
+  PARTS.forEach((p) => {
+    const m = measured[p.id];
+    if (!m || m.missing) return;
+    numbers(p, m).forEach(([what, value, scale]) => {
+      const key = `${p.id}:${what}`;
+      if (onScale(value, scale)) { marks[key] = { value, scale, state: scale === 'content' ? 'content' : 'on' }; return; }
+      const base = `${p.id}:${what.split('@')[0]}`;
+      const entry = OFF_SCALE.find((o) => o.at[base] != null && near(o.at[base], value));
+      if (entry) matched.add(base);
+      marks[key] = { value, scale, state: entry ? 'off' : 'unlisted', entry: entry && entry.id };
+    });
+  });
+  const stale = {};
+  OFF_SCALE.forEach((o) => {
+    const gone = Object.keys(o.at).filter((k) => !matched.has(k));
+    Object.entries(o.refs || {}).forEach(([k, listed]) => { const x = valueOf(measured, k); if (x === undefined || !near(x, listed)) gone.push(k); });
+    if (gone.length) stale[o.id] = gone;
+  });
+  return { marks, stale };
+}
+
+// --- The page ----------------------------------------------------------------------------------------------------------
+
+/** One number in a table: plain on its scale, marked off it (its reason is in Off the Scale, and Why). */
+function Num({ part, what, marks }) {
+  const mark = marks[`${part}:${what}`];
+  if (!mark) return null;
+  const text = px(mark.value);
+  const data = { 'data-ss': `${part}:${what}`, 'data-ss-value': String(mark.value), 'data-ss-scale': mark.scale, 'data-ss-state': mark.state };
+  if (mark.state === 'off') {
+    const entry = OFF_SCALE.find((o) => o.id === mark.entry);
+    return <span className="ss-off" { ...data } data-ss-entry={ entry.id }>{ text }<span className="dx-sr-only"> (off the scale: { KIND[entry.kind].toLowerCase() })</span></span>;
+  }
+  if (mark.state === 'unlisted') return <span className="ss-off ss-unlisted" { ...data }>{ text }<span className="ss-unlisted-note"> not listed</span></span>;
+  return <span className={ mark.state === 'content' ? 'ss-content' : undefined } { ...data }>{ text }</span>;
+}
+
+/** Padding as CSS writes it: one number, vertical · horizontal, or all four. */
+function Padding({ id, m, marks }) {
+  const [t, r, b, l] = m.pad;
+  const n = (what) => <Num part={ id } what={ what } marks={ marks } />;
+  if (t === r && r === b && b === l) return n('top');
+  if (t === b && r === l) return <>{ n('top') } · { n('right') }</>;
+  return <>{ n('top') } · { n('right') } · { n('bottom') } · { n('left') }</>;
+}
+
+function Corners({ id, m, marks }) {
+  const [tl, tr, br, bl] = m.corners;
+  if (cornerSizes(m).length === 1) return <Num part={ id } what="corners" marks={ marks } />;
+  const one = (value) => <Num part={ id } what={ `corners@${value}` } marks={ marks } />;
+  if (tl === tr && bl === br) return <>{ one(tl) } at the top, { one(bl) } at the foot</>;
+  return <>{ m.corners.map((c, i) => <React.Fragment key={ i }>{ i ? ' · ' : '' }{ one(c) }</React.Fragment>) }</>;
+}
+
+function PartsTable({ group, measured, marks }) {
+  return (
+    <div className="dx-prose ss-table">
+      <div className="dx-table-scroll" data-label={ group.title }>
+        <table>
+          <thead>
+            <tr><th scope="col">Part</th><th scope="col">Height</th><th scope="col">Padding</th><th scope="col">Gap</th><th scope="col">Corners</th><th scope="col">Set by</th></tr>
+          </thead>
+          <tbody>
+            { group.parts.map((p) => {
+              const m = measured[p.id];
+              const missing = m && m.missing;
+              return (
+                <tr key={ p.id } data-ss-part={ p.id } data-ss-missing={ missing ? 'true' : undefined }>
+                  <th scope="row">{ p.name }</th>
+                  { !m || missing ? (
+                    <td colSpan={ 4 } className={ missing ? 'ss-missing' : undefined }>{ missing ? 'Not measured: the part was not drawn' : '' }</td>
+                  ) : (
+                    <>
+                      <td>{ p.height ? <Num part={ p.id } what="height" marks={ marks } /> : '—' }</td>
+                      <td><Padding id={ p.id } m={ m } marks={ marks } /></td>
+                      <td>{ p.gap === false || m.gap == null ? '—' : <Num part={ p.id } what="gap" marks={ marks } /> }</td>
+                      <td><Corners id={ p.id } m={ m } marks={ marks } /></td>
+                    </>
+                  ) }
+                  <td className="ss-from">{ typeof p.from === 'function' ? (m && !missing ? p.from(quoter(measured)) : null) : p.from }</td>
+                </tr>
+              );
+            }) }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+/** The parts, drawn unseen by React or by Respawn, then measured. */
+function Source({ framework, onMeasure }) {
+  const root = React.useRef(null);
+  const respawn = React.useRef(null);
+  React.useEffect(() => {
+    const el = root.current;
+    const host = respawn.current;
+    el.inert = true;
+    el.setAttribute('inert', '');
+    if (framework === 'respawn') {
+      host.replaceChildren(...PARTS.filter((p) => p.tree).map((p) => {
+        const box = document.createElement('div');
+        box.className = 'ss-part';
+        box.setAttribute('data-ss-part', p.id);
+        box.append(toRespawn(p.tree));
+        return box;
+      }));
+    }
+    let raf = 0;
+    const run = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => onMeasure(measureAll(el), framework)); };
+    run();
+    // Again when the page's width or the reader's text size changes, once the fonts are in, and once settled.
+    const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(run);
+    if (watch) { watch.observe(el); watch.observe(document.documentElement); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    const timers = [setTimeout(run, 450), setTimeout(run, 1500)];
+    return () => { cancelAnimationFrame(raf); if (watch) watch.disconnect(); timers.forEach(clearTimeout); if (host) host.replaceChildren(); };
+  }, [framework, onMeasure]);
+  return (
+    <div className="ss-source-box" aria-hidden="true">
+      <div className="ss-source" ref={ root } data-ss-framework={ framework }>
+        { framework === 'respawn' ? <div ref={ respawn } /> : PARTS.filter((p) => p.tree).map((p) => (
+          <div key={ p.id } className="ss-part" data-ss-part={ p.id }>{ toReact(p.tree) }</div>
+        )) }
+      </div>
+    </div>
+  );
+}
+
+/** Foundations: every component part's height, padding, gap and corners, measured from the components as drawn. */
+export default function SpacingSizes() {
+  const server = typeof window === 'undefined';
+  const framework = useFramework();
+  const [found, setFound] = React.useState(null);
+  const onMeasure = React.useCallback((next, by) => setFound({ ...next, by }), []);
+  const measured = found && found.by === framework ? found.parts : {};
+  const ready = !server && Object.keys(measured).length > 0;
+  const { marks, stale } = judge(measured);
+  const owners = new Set(PARTS.map((p) => p.component)).size;
+  const kinds = (k) => OFF_SCALE.filter((o) => o.kind === k).length;
+  const unlisted = Object.values(marks).filter((m) => m.state === 'unlisted').length;
+  const staleIds = ready ? Object.keys(stale) : [];
+  const drawnMeasured = Object.keys(MEASURED).filter((n) => components.some((c) => c.name === n)).sort();
+  const by = FRAMEWORKS.find((f) => f.id === framework).name;
+
+  return (
+    <div className="dx-page gd ss" data-ss-ready={ ready ? 'true' : undefined } data-ss-by={ framework }>
+      <h1 className="dx-page-title">Spacing and Sizes</h1>
+      <p className="dx-lede">
+        Every component part&apos;s height, padding, gap and corners on one page, <strong>read from the components as
+        this site draws them</strong> (as Anchor&apos;s and Sheet&apos;s Measured sections are), so the list can&apos;t
+        drift from the CSS. A number off the scale is <span className="ss-off">marked</span>, with its reason.
+      </p>
+      <p className="ss-said">
+        &ldquo;I want to document or keep track of current spacing and sizes&hellip; the patterns should be
+        predictable&rdquo; (John, 15 Dec 2026). This page, 16 Dec 2026.
+      </p>
+      <ul className="ss-strip">
+        <li><b>{ PARTS.length }</b> parts of { owners } components</li>
+        <li><b>{ OFF_SCALE.length }</b> off the scale, each with its reason: { kinds('kept') } kept, { kinds('follows') } follow from other sizes, { kinds('open') } not written down yet</li>
+        <li><b>{ drawnMeasured.length }</b> of { components.length } component pages drawn measured ({ drawnMeasured.join(', ') })</li>
+      </ul>
+      { !server && (
+        <div className="ss-drawn">
+          <span id="ss-drawn-by">Drawn and measured with</span>
+          <UI.ButtonGroup role="group" aria-labelledby="ss-drawn-by">
+            { FRAMEWORKS.map((f) => (
+              <UI.Button key={ f.id } size="small" type={ framework === f.id ? 'primary' : 'secondary' } aria-pressed={ framework === f.id } onClick={ () => setFramework(f.id) }>{ f.name }</UI.Button>
+            )) }
+          </UI.ButtonGroup>
+          <span>The same markup, so the same numbers.</span>
+        </div>
+      ) }
+      { unlisted > 0 && (
+        <p className="ss-warn" role="status">{ unlisted } number{ unlisted === 1 ? ' is' : 's are' } off the scale and not in Off the Scale, and Why: list { unlisted === 1 ? 'it' : 'each' } there, with its reason.</p>
+      ) }
+      { staleIds.length > 0 && (
+        <p className="ss-warn" role="status">Off the Scale, and Why lists what is no longer measured: { staleIds.map((id) => `${id} (${stale[id].join(', ')})`).join('; ') }.</p>
+      ) }
+
+      { GROUPS.map((g, i) => (
+        <section key={ g.id } className="ss-group" data-ss-group={ g.id }>
+          <h2 className="gd-h2">{ g.title }</h2>
+          <p className="ss-scale">
+            { i === 0
+              ? <>Heights on the 4px grid; a control&apos;s is one of Button&apos;s, { CONTROL_HEIGHTS.join(', ') }.</>
+              : <>Heights on the 4px grid; one in <span className="ss-content">grey</span> is its content&apos;s, not held to it; a dash, a box as tall as what is put in it.</> }
+            { ' ' }Spacing: { SPACE.join(', ') }. Corners: square, { CORNERS.slice(1).join(', ') }, round.
+          </p>
+          { server
+            ? <p className="gd-note">Measured in a browser, from the components as drawn: the numbers are on this page at design.nurvus.ai.</p>
+            : <PartsTable group={ g } measured={ measured } marks={ marks } /> }
+        </section>
+      )) }
+
+      <h2 className="gd-h2">Off the Scale, and Why</h2>
+      <p className="gd-p">
+        Every number above that is not on its scale, and why. <strong>Kept</strong>: {spacingLink} keeps it, and says
+        why. <strong>Follows from other sizes</strong>: it is what the sizes around it add up to. <strong>Not written down
+        yet</strong>: off the scale with no reason on record; it stays as it is until one is written down or it moves to
+        the scale.
+      </p>
+      <div className="dx-prose ss-table">
+        <div className="dx-table-scroll" data-label="Off the Scale, and Why">
+          <table>
+            <thead><tr><th scope="col">Where</th><th scope="col">Measured</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+              { OFF_SCALE.map((o) => {
+                // Each number it covers, as measured now (as listed before it is measured, or on the server).
+                const shown = [...new Map(Object.entries(o.at).map(([k, listed]) => {
+                  const live = Object.entries(marks).find(([key, m]) => m.entry === o.id && `${key.split('@')[0]}` === k);
+                  const value = live ? live[1].value : listed;
+                  const tall = k.endsWith(':height');
+                  return [`${value}${tall}`, `${px(value)}${tall ? ' tall' : ''}`];
+                })).values()];
+                return (
+                  <tr key={ o.id } data-ss-off={ o.id } data-ss-kind={ o.kind } data-ss-stale={ staleIds.includes(o.id) ? 'true' : undefined }>
+                    <th scope="row">{ o.where }</th>
+                    <td>{ shown.map((s, n) => <React.Fragment key={ s }>{ n ? ', ' : '' }<span className="ss-off ss-listed">{ s }</span></React.Fragment>) }{ staleIds.includes(o.id) && <span className="ss-unlisted-note"> no longer measured</span> }</td>
+                    <td><strong className="ss-kind">{ KIND[o.kind] }.</strong> { o.why(quoter(measured, LISTED)) }</td>
+                  </tr>
+                );
+              }) }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2 className="gd-h2">How It Measures</h2>
+      <p className="gd-p">
+        Each part above is drawn on this page by its component, unseen, with { server ? 'React or Respawn, as the reader picks' : by } (the switch at the top), then read with
+        getBoundingClientRect and getComputedStyle once it has laid itself out and the fonts are in; a popup is read open.
+        Nothing is typed, so a change to a component&apos;s CSS changes its row. The numbers are px at the browser&apos;s
+        default text size: the tokens are rem, so at another size each is divided back to it. A number off its scale that
+        Off the Scale, and Why does not list is marked <span className="ss-off ss-unlisted">not listed</span>, and the docs
+        gate fails on it; so does an entry there that no longer matches what is measured.
+      </p>
+      <p className="gd-note">
+        Not listed: Icon and Kbd are sized in em, with the text around them (<a href={ href('Foundations', 'Typography') }>type
+        is the exception</a>); Layout, Grid and Stack take their gaps from props on the scale. How a height is worked out
+        from its line: <a href={ href('Foundations', 'Proportion') }>Proportion</a>.
+      </p>
+      { !server && <Source framework={ framework } onMeasure={ onMeasure } /> }
+    </div>
+  );
+}

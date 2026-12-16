@@ -1,0 +1,110 @@
+// Foundations › Spacing and Sizes (SpacingSizes.jsx). Theme roles only, so it reads in every theme.
+
+// A number off its scale: the danger tone on its own 10% wash, as Tag's tone="danger" draws it (tone 80% + text 20%,
+// checked at 4.5:1 in every theme by the accessibility tests).
+.ss-off {
+  display: inline-block;
+  padding: 0 var(--space--8);
+  border-radius: var(--radius--full);
+  background: color-mix(in srgb, var(--nv-danger) 10%, transparent);
+  color: color-mix(in srgb, var(--nv-danger) 80%, var(--nv-text));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+// Off the scale and not listed in Off the Scale, and Why: the gate fails on it.
+.ss-unlisted { outline: 1px dashed var(--nv-danger); outline-offset: -1px; }
+.ss-unlisted-note { color: var(--nv-danger); font-weight: 600; }
+.ss-missing { color: var(--nv-danger); font-weight: 600; }
+
+// A height that is its content's (a card's): shown, not held to the grid.
+.ss-content { color: var(--nv-text-muted); }
+
+.ss-said {
+  max-width: 72ch;
+  margin: calc(-1 * var(--space--8)) 0 var(--space--16);
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+}
+
+.ss-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space--8);
+  margin: 0 0 var(--space--16);
+  padding: 0;
+  list-style: none;
+
+  > li {
+    padding: var(--space--4) var(--space--12);
+    border: 1px solid var(--nv-border);
+    border-radius: var(--radius--full);
+    background: var(--nv-surface);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+  }
+}
+
+.ss-drawn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space--8) var(--space--12);
+  margin: 0 0 var(--space--8);
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+}
+
+.ss-warn {
+  margin: var(--space--16) 0 0;
+  padding: var(--space--8) var(--space--12);
+  border: 1px solid var(--nv-danger);
+  border-radius: var(--radius--8);
+  color: var(--nv-text);
+}
+
+.ss-scale {
+  max-width: 72ch;
+  margin: 0 0 var(--space--8);
+  color: var(--nv-text-muted);
+}
+
+.ss-table {
+  max-width: none;
+
+  // The words read out for a mark (.dx-sr-only, absolute) stay inside the table's own scroll box: without a positioned
+  // box here they would hang off the page at 320px and slide it sideways.
+  .dx-table-scroll { position: relative; }
+
+  td { white-space: nowrap; }
+  td.ss-from { min-width: 14rem; white-space: normal; color: var(--nv-text-muted); font-size: var(--nv-type-caption-size); line-height: var(--nv-type-caption-line); }
+  tbody th { min-width: 9rem; }
+  td:last-child { white-space: normal; }
+}
+
+.ss-kind { font-weight: 600; }
+
+// The parts, drawn unseen for measuring: laid out (so they can be read) in a box of no size that clips them, so they
+// never widen the page or take a click, focus or a screen reader's attention (inert and aria-hidden too).
+.ss-source-box {
+  position: relative;
+  height: 0;
+  overflow: hidden;
+}
+
+.ss-source {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30rem;
+  visibility: hidden;
+  pointer-events: none;
+
+  .ss-part { margin: 0 0 var(--space--16); }
+
+  // Read as it ends up, never mid-transition (a popup measured open would otherwise be read while it grows in).
+  &,
+  * { transition: none !important; }
+}
