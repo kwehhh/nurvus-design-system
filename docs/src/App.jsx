@@ -5,6 +5,7 @@ import { useRoute, href } from './router';
 import { useFramework, setFramework } from './framework';
 import Header from './components/Header';
 import PageAnchor from './components/PageAnchor';
+import Footer from './components/Footer';
 import useScrollBoxes from './components/scrollBoxes';
 import Sidebar from './components/Sidebar';
 import NotFound from './pages/NotFound';
@@ -185,6 +186,7 @@ export default function App() {
             { page }
             <PageAnchor route={ title } />
           </div>
+          <Footer />
         </main>
       </div>
     </>

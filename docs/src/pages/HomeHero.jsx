@@ -26,9 +26,9 @@ import './HomeHero.scss';
 // has a pulse." with its small heartbeat, "A design system for living
 // interfaces.", "Human by design. Intelligent by architecture." and the long
 // "Expressive components…" line ("Remove the existing competing taglines and
-// lengthy descriptions"). Pause motion is in the header, on every page (John:
-// "we need to move the pause video somewhere else"; "I guess pause motion is ok
-// in the header for now").
+// lengthy descriptions"). Pause motion is in the footer, at the end of every
+// page (John: "we need to move the pause video somewhere else"; of the header:
+// "remove pause motion in header"; of the footer: "yes right here is good").
 
 /**
  * The brief's three headline and description pairs, word for word, in its own

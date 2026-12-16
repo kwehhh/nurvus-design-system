@@ -1,6 +1,5 @@
 import React from 'react';
 import ThemeToggle from './ThemeSwitcher';
-import MotionToggle from './MotionToggle';
 import { NavToggle, Tooltip, modKey } from '@nurvus/ui';
 import { useNavButton } from './navButton';
 import Logo, { Wordmark } from './Logo';
@@ -45,7 +44,7 @@ export function useLatestVersion() {
 /**
  * The site header: menu button, brand (the logo assembles when the site
  * opens; hover and click effects in brandFx.jsx), search (center), version,
- * Pause motion (WCAG 2.2.2; every page, a phone too), theme menu, GitHub.
+ * theme menu, GitHub. Pause motion is in the footer (Footer.jsx).
  * `navShown`: whether the navigation is showing (the sidebar on a desktop, the
  * drawer on a phone); the button toggles it.
  */
@@ -93,7 +92,6 @@ export default function Header({ onMenu, navShown, phone, flow = false }) {
             v{ version }
           </a>
         ) }
-        <MotionToggle compact className="dx-header-motion" />
         <ThemeToggle />
         <a className="nv-icon-link" href={ REPO_URL } target="_blank" rel="noopener noreferrer" aria-label="NURVUS UI on GitHub (opens in a new tab)" title="View the source on GitHub">
           <GitHubMark />
