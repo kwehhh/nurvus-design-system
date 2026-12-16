@@ -113,6 +113,7 @@ try {
     ['respawn', 'Respawn', 'RespawnGuide', ['Respawn'], 'Every component as plain DOM, no React'],
     ['applying-a-theme', 'Applying a Theme', 'ApplyingTheme', ['Themes', 'Applying a theme'], 'Default, switching, loading, nesting'],
     ['spacing', 'Spacing', 'Spacing', ['Foundations', 'Spacing'], '4px base, 8px rhythm'],
+    ['spacing-and-sizes', 'Spacing and Sizes', 'SpacingSizes', ['Foundations', 'Spacing and sizes'], 'Every component part\'s height, padding, gap and corners; each number off the scale, and why'],
     ['typography', 'Typography', 'Typography', ['Foundations', 'Typography'], 'Inter, the type scale, Text and Title'],
     ['proportion', 'Proportion', 'Proportion', ['Foundations', 'Proportion'], 'The golden ratio, heights from a line, the 4px grid\'s own ratios'],
     ['brand', 'Brand', 'Brand', ['Foundations', 'Brand'], 'The logo, its colors and letters, how it moves, the backgrounds'],
