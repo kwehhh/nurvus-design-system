@@ -26,6 +26,21 @@ export interface CalendarMark {
   label?: string;
 }
 
+/**
+ * The words of the key under the grid: what a quiet count counts and what a red one means, in the page's words; today
+ * and the chosen day have the calendar's own unless you give them.
+ */
+export interface CalendarLegend {
+  /** A quiet count: what the number counts ("Due"). */
+  count: string;
+  /** A red count: one of them overdue ("Overdue"). Leave it out where nothing is ever overdue. */
+  danger?: string;
+  /** Today's filled day. "Today" if you leave it out. */
+  today?: string;
+  /** The chosen day. "Selected" if you leave it out. */
+  selected?: string;
+}
+
 export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
   /** The chosen day, YYYY-MM-DD. Leave it out to let the calendar keep its own. */
   value?: string | null;
@@ -47,6 +62,8 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   locale?: string;
   /** Called with YYYY-MM when the month on show changes (the buttons, Page Up and Down, or an arrow across its edge). */
   onMonthChange?: (month: string) => void;
+  /** A key under the grid, saying what each mark means, in these words; none without it. */
+  legend?: CalendarLegend;
   /** Custom class name. */
   className?: string;
 }
@@ -58,7 +75,8 @@ export interface CalendarProps extends Omit<React.HTMLAttributes<HTMLDivElement>
  * calendar laid out in a page (the WAI-ARIA date grid): a grid named by its
  * month, one tab stop, the arrows by a day or a week, Page Up and Down by a
  * month, Enter or Space to choose. It draws the month wherever seven days of
- * 44 fit, a phone's too, and the focused day's week where they do not.
+ * 44 fit, a phone's too, and the focused day's week where they do not. With
+ * `legend`, a key under the grid says what each mark means.
  */
 export default function Calendar({
   value,
@@ -69,6 +87,7 @@ export default function Calendar({
   today,
   locale,
   onMonthChange,
+  legend,
   className,
   id,
   ...restProps
@@ -173,6 +192,17 @@ export default function Calendar({
           )) }
         </tbody>
       </table>
+      { legend ? (
+        // The key (John, 15 Dec 2026, of FieldRun's calendar: "we need a legend .. red = overdue, gray means whatever it
+        // means.. and blue means today?"): each mark as the grid draws it, then its word. Hidden from a screen reader:
+        // each day already says its marks ("today", "2 runs due, 1 overdue", selected).
+        <div className="calendar-legend" aria-hidden="true">
+          <span className="calendar-key"><Badge count={ 2 } tone="neutral" />{ legend.count }</span>
+          { legend.danger ? <span className="calendar-key"><Badge count={ 2 } tone="danger" />{ legend.danger }</span> : null }
+          <span className="calendar-key"><span className="calendar-key-today" />{ legend.today ?? 'Today' }</span>
+          <span className="calendar-key"><span className="calendar-key-selected" />{ legend.selected ?? 'Selected' }</span>
+        </div>
+      ) : null }
     </div>
   );
 }

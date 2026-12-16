@@ -88,4 +88,42 @@
   }
 
   [aria-selected="true"] .calendar-day { font-weight: 600; }
+
+  // The key (15 Dec 2026, John, of FieldRun's calendar: "we need a legend .. red = overdue, gray means whatever it
+  // means.. and blue means today?"): small and quiet under the grid, 8 below it, one row that wraps (16 between
+  // entries, 4 between a mark and its word). Each mark as the grid draws it: the quiet and the red Badge, a 20 disc of
+  // the accent fill (today), a 20 box of accent-soft in the hairline (the chosen day). The hover wash is not a mark.
+  .calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $--space--4 $--space--16;
+    margin-top: $--space--8;
+    color: var(--nv-text-muted);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+  }
+
+  .calendar-key {
+    display: inline-flex;
+    align-items: center;
+    gap: $--space--4;
+  }
+
+  .calendar-key-today,
+  .calendar-key-selected {
+    box-sizing: border-box;
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .calendar-key-today {
+    border-radius: $--radius--full;
+    background: var(--nv-accent-fill);
+  }
+
+  .calendar-key-selected {
+    border: 1px solid var(--nv-border);
+    background: var(--nv-accent-soft);
+  }
 }

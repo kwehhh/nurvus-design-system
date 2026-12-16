@@ -331,7 +331,7 @@ app.append(spawn({
   },
   {
     name: 'Calendar',
-    about: 'A month with a count under each day that has any. A move rebuilds it in place and the focus follows; choosing calls onChange(day).',
+    about: 'A month with a count under each day that has any, and a key under it. A move rebuilds it in place and the focus follows; choosing calls onChange(day).',
     code: `import { Calendar, Text, spawn } from '@nurvus/ui/respawn';
 
 const note = Text({ tone: 'muted', children: 'Choose a day.' });
@@ -342,6 +342,7 @@ app.append(Calendar({
     '2026-12-08': { count: 2, label: '2 runs due' },
     '2026-12-15': { count: 1, label: '1 run due' },
   },
+  legend: { count: 'Due', danger: 'Overdue' },
   onChange: (day) => { note.textContent = \`Chosen: \${day}\`; },
 }), spawn({ style: { marginTop: '8px' }, children: note }));`,
   },

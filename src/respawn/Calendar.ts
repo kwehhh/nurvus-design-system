@@ -19,6 +19,18 @@ export interface CalendarMark {
   label?: string;
 }
 
+/** The words of the key under the grid (today and the chosen day have the calendar's own unless you give them). */
+export interface CalendarLegend {
+  /** A quiet count: what the number counts ("Due"). */
+  count: string;
+  /** A red count: one of them overdue ("Overdue"). Leave it out where nothing is ever overdue. */
+  danger?: string;
+  /** Today's filled day. "Today" if you leave it out. */
+  today?: string;
+  /** The chosen day. "Selected" if you leave it out. */
+  selected?: string;
+}
+
 export interface CalendarProps extends ElementProps {
   /** The chosen day, YYYY-MM-DD. */
   value?: string | null;
@@ -40,6 +52,8 @@ export interface CalendarProps extends ElementProps {
   locale?: string;
   /** Called with YYYY-MM when the month on show changes. */
   onMonthChange?: (month: string) => void;
+  /** A key under the grid, saying what each mark means, in these words; none without it. */
+  legend?: CalendarLegend;
 }
 
 type Root = NurvusElement<HTMLDivElement, CalendarProps>;
@@ -52,7 +66,7 @@ export default function Calendar(props: CalendarProps = {}): Root {
   // view="auto": the view its width fits, measured once it is on the page (the month until then), and its watcher.
   let fits: 'month' | 'week' = 'month';
   let watch: ResizeObserver | null = null;
-  return updatable(({ value, onChange, marks = {}, view: asked = 'auto', month, today, locale, onMonthChange, className, id, events, ...rest }: CalendarProps) => {
+  return updatable(({ value, onChange, marks = {}, view: asked = 'auto', month, today, locale, onMonthChange, legend, className, id, events, ...rest }: CalendarProps) => {
     const view = asked === 'auto' ? fits : asked;
     const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
     const now = parseDay(today) ?? todayOf();
@@ -158,6 +172,17 @@ export default function Calendar(props: CalendarProps = {}): Root {
             { tag: 'tbody', children: rows },
           ],
         },
+        // The key: each mark as the grid draws it, then its word; hidden from a screen reader (each day says its marks).
+        legend ? {
+          className: 'calendar-legend',
+          'aria-hidden': 'true',
+          children: [
+            { tag: 'span', className: 'calendar-key', children: [Badge({ count: 2, tone: 'neutral' }), legend.count] },
+            legend.danger ? { tag: 'span', className: 'calendar-key', children: [Badge({ count: 2, tone: 'danger' }), legend.danger] } : null,
+            { tag: 'span', className: 'calendar-key', children: [{ tag: 'span', className: 'calendar-key-today' }, legend.today ?? 'Today'] },
+            { tag: 'span', className: 'calendar-key', children: [{ tag: 'span', className: 'calendar-key-selected' }, legend.selected ?? 'Selected'] },
+          ],
+        } : null,
       ],
     });
 
