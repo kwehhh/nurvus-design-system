@@ -10,13 +10,13 @@ import './Button.scss';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
 export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'danger';
-export type ButtonTone = 'default' | 'accent' | 'muted' | 'danger';
+export type ButtonTone = 'default' | 'accent' | 'muted' | 'danger' | 'ink';
 export type ButtonShape = 'default' | 'round';
 
 export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
   /** Size of the button. */
   size?: ButtonSize;
-  /** Look: primary (filled with the accent), secondary (quiet), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). Not the HTML type attribute. */
+  /** Look: primary (filled with the accent; `tone="ink"` fills it with the text color), secondary (quiet), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). Not the HTML type attribute. */
   type?: ButtonType;
   /** An icon before the label, from the NURVUS set. An action that adds something leads with `add` (+ Add Photo, + Create Run). An icon with no label is a square button, named by its aria-label. */
   icon?: IconName;
@@ -27,6 +27,11 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
    * is not text, held to 3:1). `danger`, red words for a remove among words, where a box would not fit (in a toolbar or a
    * line; beside what it removes, a remove is `type="danger"`); hovered and pressed they darken toward the text over the red at 8% / 14%, and it still asks first.
    * Every theme checks them when it is built. Left out, the words are `text`.
+   *
+   * With primary: `ink`, the fill in the text color and the words in the page's: black with white words on a light
+   * theme, white with dark words on a dark one. An alternative to the blue for the one primary of a view, never a
+   * second primary beside it. Hovered and pressed it steps toward its words (86% / 74%); every theme checks its words
+   * at 4.5:1 and its fill at 3:1 when it is built. Other tones do nothing on primary, and `ink` nothing on the other types.
    */
   tone?: ButtonTone;
   /** `round`: corners of half its height: a circle for an icon alone, a pill with words. For buttons that float over a photo or a map (a viewer's Close, Previous, Next). */

@@ -2,7 +2,7 @@
 
 | Pressing it… | Type | Looks | For example |
 |---|---|---|---|
-| does the one thing to do next, here | `primary` | filled with the accent | Create Run, Approve Photos, Send Again while an answer is awaited |
+| does the one thing to do next, here | `primary` | filled with the accent, or in ink: `tone="ink"` | Create Run, Approve Photos, Send Again while an answer is awaited |
 | does something else beside it, or closes without doing it | `secondary` | a box, no fill | Preview Their Page, Cancel, Keep It |
 | deletes something that does not come back, after a confirm; and that confirm's go-ahead | `danger` | filled red | Delete Account, Remove Template, the confirm's Cancel Request |
 | calls off something still going, or removes among words where a box would shout | `ghost` + `tone="danger"` | red words, no box | Cancel Request, Stop Sharing, a toolbar's Remove |
@@ -30,6 +30,7 @@ A ghost that sits under a label or in a column of text takes `flush`, so its wor
 **The rules.**
 
 - **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`, a sheet's or a form's Cancel too: a box of its own at the action's size, as a confirm's Keep It is (John, 8 Dec 2026). A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
+- **The primary in ink.** `type="primary" tone="ink"` fills the primary with the text color and writes its words in the page's: black with white words on a light theme, white with dark words on a dark one (John, 16 Dec 2026: "Also add a NURVUS black primary button.. to design system"). It is still the one primary of its view, an alternative to the blue, never a second primary beside it: pick one of the two for a view. Take the ink where color is already speaking (a hero over a colored background, a page of photos or charts, a brand whose color is not the accent) and the blue everywhere else. Its words are 13.45:1 or more on it in every theme (Tokyo Neon the lowest), its fill 12.73:1 or more against a card, both checked when the themes are built. Its sizes, focus ring and disabled half strength are the primary's; its hover and press step toward its words (below). A count in it turns over as in the blue one: the page's color with the text on it.
 - **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: filled red with white words, built the way `primary` is (`danger-fill` with `on-danger`, checked at 4.5:1 in every theme). Pressing it opens a confirm that says what goes ("Remove your photo?"), with the same danger button to go ahead, then a secondary to keep it (Keep It). Beside the view's primary it keeps its red too, last in the row: Save Changes, Cancel, then Remove Template ([Patterns → Actions](#/Patterns/Actions); John, 10 Dec 2026: "remove template should be red, also add a cancel button"; it was `secondary` there from 8 Dec). Beside the thing it removes, next to a quiet action of its own (a photo's Change Photo, then Remove), it keeps its red, `type="danger"`: Change Photo is the secondary beside it, so nothing filled competes (John, 9 Dec 2026: "Make the remove buttons actual red buttons.. no ghost button", in place of the red ghost he took on 8 Dec, option 12a). It still asks first.
 - **Calling off is a red ghost; deleting is filled red.** Withdrawing something still going, which can be asked again (Cancel Request, Stop Sharing), is `type="ghost" tone="danger"`: red, because it undoes; without a box, because it is not the next thing to do. It still asks first, and the confirm's go-ahead is the filled `danger`, then a `secondary` to keep it (Keep Asking). Deleting something that does not come back stays the filled `danger` (above). (John, 12 Dec 2026, of a card's Stop Asking: "should be the red ghost button, send again, should be primary button"; and "not clear what stop asking button does... a different name or description may be needed": name it by what stops, Cancel Request, and let the confirm say what happens.)
 - **Among words, `ghost`.** A button in a toolbar or a line of text, or a link that stands alone (See Pricing, a footer's links) is `type="ghost"`: no fill, its words in `text`. Hovered, the words' own color washes over it at 8%; pressed, 14%: the steps `secondary` takes from its own 8% (Material calls this wash a state layer). Disabled, it fades to half, like every control. Every theme checks the words at 4.5:1 on both washes, on the page and on a card, when the themes are built. One that takes you to another page is a link: give it `href` (it is made as an `<a>`, see below). A link inside a sentence stays a [Link](#/Components/Link).
@@ -37,7 +38,7 @@ A ghost that sits under a label or in a column of text takes `flush`, so its wor
 - **A ghost's tone, when its words matter.** `tone="accent"` gives a ghost blue words, for an action that should be found: + Add a Licence on a list with nothing in it. Hovered and pressed they darken toward the text (86%, then 74%) over the accent at 8% and 14%, so they only get clearer: 4.91:1 or better in every theme, on the page and on a card. `tone="danger"` gives it red words, built the same way with the red (4.99:1 or better: Apollo White on a card), for a remove among words, where a box would not fit: in a toolbar or a line of text. Beside what it removes, a remove is the filled `danger` (above). `tone="muted"` gives it grey words (`text-muted`, 5.73:1 or better), for a quiet control beside content: + Describe It under a shot; an icon alone takes `text-subtle` (3.10:1 or better: an icon is not text, WCAG 1.4.11 asks 3:1), a row's remove × or a header's bell (John, 8 Dec 2026: "treat it as a ghost icon button"). Hovered and pressed, a grey ghost takes the text's wash at 8% and 14%, as a plain ghost does, not its own grey's: in a dark theme the grey's was too faint to see (John, 8 Dec 2026, of the bell in Tokyo Neon: "I dont see any hover or pressed state"). Both are checked in every theme when the themes are built (John, 8 Dec 2026: "the blue action looks better and more noticeable", and of the grey ×: "I prefer the before X color").
 - **An icon alone is square; `round` is for buttons that float.** A button with an icon and no label is as wide as it is tall and is named by its `aria-label` ("Close photo"). `shape="round"` gives it corners of half its height: a circle, or a pill with words. Use it for buttons over a photo or a map (a viewer's Close, Previous and Next), where a circle reads as floating rather than as part of the page (John, 8 Dec 2026: "I actually prefer the curved buttons").
 - **An icon alone may be drawn larger.** `iconSize` (px) draws it bigger than its size's own 16 or 20, when the icon is the control's whole meaning in a bar: a header's bell at 20 in its 40 square (John, 10 Dec 2026: "yeah do 20"). It was 28 from 8 Dec 2026 ("make bell icon larger... may be 2x big as the max"; 32, twice 16, crowded its square). Its line stays 2px and its square stays its size's, so the row and the finger keep their measure. With a label it is ignored: words set the icon's size.
-- **Hovered and pressed, a filled button moves away from its words.** Its fill is mixed toward the opposite of its words (`--nv-accent-press`, `--nv-danger-press`: black under white words, white under dark ones), so the words only get clearer, never fainter: 4.5:1 or better in every theme, hovered or pressed, checked when the themes are built. Every theme gets the two values; nobody picks them.
+- **Hovered and pressed, a filled button moves away from its words.** Its fill is mixed toward the opposite of its words (`--nv-accent-press`, `--nv-danger-press`: black under white words, white under dark ones), so the words only get clearer, never fainter: 4.5:1 or better in every theme, hovered or pressed, checked when the themes are built. Every theme gets the two values; nobody picks them. The ink primary is the one exception: its fill is already the darkest color of a light theme and the lightest of a dark one, so moving away from its words left nothing to see (0.1 to 0.6 L* in the dark themes). It takes the same steps toward its words instead, 86% hovered and 74% pressed, and they stay 6.19:1 or better (Apollo White, pressed); its fill stays 5.52:1 or more against a card.
 - **Disabled is half strength, everywhere.** A button that can't be pressed yet is the whole of itself at 50%, like every disabled control in NURVUS (fields, checkboxes, option cards: `$disabled-opacity`), so it keeps its colour and its words still read: 2.25:1 or more against it in every theme. It was 30% for buttons, where the blue one's words were 1.59:1, too faint to read (John, 6 Dec 2026: "if it is hard to read then update the NURVUS version"). WCAG sets no floor for a disabled control; this one is ours.
 - **One size per row.** Buttons side by side share a size.
 - **Fields match the button beside them.** A field next to a `small` button is 32px tall; next to `medium`, 40px.
@@ -90,6 +91,36 @@ import { Button, Layout } from '@nurvus/ui';
     <Button type="primary" disabled={ true } size="small">Hello</Button>
     <Button type="primary" disabled={ true } size="mini">Hello</Button>
   </Layout>
+</Layout>
+```
+
+### Primary in Ink
+The primary in the text color, its words in the page's: black here, white in a dark theme (switch the theme to see it turn). Each size, then disabled; then as a page's pair, beside a secondary of its size, and with a count. Point at one, then hold it down: it steps toward its words.
+```jsx
+import { Badge, Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" flexDirection="column" itemSpacing={ 32 }>
+  <Layout display="flex" itemSpacing={ 32 }>
+    <Layout display="flex" flexDirection="column" alignItems="center" justifyContent="center" itemSpacing={ 12 }>
+      <Button type="primary" tone="ink" size="extra-large">Hello</Button>
+      <Button type="primary" tone="ink" size="large">Hello</Button>
+      <Button type="primary" tone="ink" size="medium">Hello</Button>
+      <Button type="primary" tone="ink" size="small">Hello</Button>
+      <Button type="primary" tone="ink" size="mini">Hello</Button>
+    </Layout>
+    <Layout display="flex" flexDirection="column" alignItems="center" justifyContent="center" itemSpacing={ 12 }>
+      <Button type="primary" tone="ink" disabled={ true } size="extra-large">Hello</Button>
+      <Button type="primary" tone="ink" disabled={ true } size="large">Hello</Button>
+      <Button type="primary" tone="ink" disabled={ true } size="medium">Hello</Button>
+      <Button type="primary" tone="ink" disabled={ true } size="small">Hello</Button>
+      <Button type="primary" tone="ink" disabled={ true } size="mini">Hello</Button>
+    </Layout>
+  </Layout>
+  <div style={ { display: 'flex', flexWrap: 'wrap', gap: 12 } }>
+    <Button type="primary" tone="ink" size="large" href="#/Guides/React">Get Started</Button>
+    <Button type="secondary" size="large" href="#/Components">Browse Components</Button>
+    <Button type="primary" tone="ink" size="large">Waiting on You <Badge count={ 3 } /></Button>
+  </div>
 </Layout>
 ```
 

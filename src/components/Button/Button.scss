@@ -71,6 +71,32 @@
     }
   }
 
+  // Ink: the primary in the text color, its words the page's: black with white words on a light theme, white with
+  // dark words on a dark one (John, 16 Dec 2026: "Also add a NURVUS black primary button.. to design system"). Still
+  // the one primary of its view, an alternative to the blue, never a second one beside it. Its fill is already the
+  // far end of the page's scale, so hover and press can't move away from its words as the blue's do (in a dark
+  // theme that left 0.1 to 0.6 L* to see); they take the same steps toward them, 86% then 74%, and the words stay
+  // 6.19:1 or more. tools/contrast.mjs (INK_MIX) checks the words at 4.5:1 and the fill at 3:1 in every theme.
+  &[data-type="primary"][data-tone="ink"] {
+    background-color: var(--nv-text);
+    --nurvus-button-ink: var(--nv-bg);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--nv-text) 86%, var(--nv-bg));
+    }
+
+    &:active {
+      background-color: color-mix(in srgb, var(--nv-text) 74%, var(--nv-bg));
+    }
+
+    &:disabled {
+      &:hover,
+      &:active {
+        background: var(--nv-text);
+      }
+    }
+  }
+
   &[data-type="secondary"] {
     background-color: color-mix(in srgb, var(--nv-text) 8%, transparent);
     --nurvus-button-ink: var(--nv-text);

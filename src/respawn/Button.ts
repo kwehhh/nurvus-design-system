@@ -11,13 +11,13 @@ import '../components/Button/Button.scss';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
 export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'danger';
-export type ButtonTone = 'default' | 'accent' | 'muted' | 'danger';
+export type ButtonTone = 'default' | 'accent' | 'muted' | 'danger' | 'ink';
 export type ButtonShape = 'default' | 'round';
 
 export interface ButtonProps extends ElementProps {
   /** Size of the button. */
   size?: ButtonSize;
-  /** Look: primary (filled with the accent), secondary (quiet), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). Not the HTML type attribute. */
+  /** Look: primary (filled with the accent; `tone: 'ink'` fills it with the text color), secondary (quiet), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). Not the HTML type attribute. */
   type?: ButtonType;
   /** Called on a click with the event and the button. */
   onClick?: Listener<MouseEvent>;
@@ -27,7 +27,7 @@ export interface ButtonProps extends ElementProps {
   htmlType?: 'button' | 'submit' | 'reset';
   /** Where it goes: it becomes a link (`<a>`) that looks like this button. */
   href?: string;
-  /** With ghost: `accent` (blue words), `muted` (grey words; an icon alone in text-subtle) or `danger` (red words: a remove among words; beside what it removes, a remove is `type: 'danger'`). As the React Button. */
+  /** With ghost: `accent` (blue words), `muted` (grey words; an icon alone in text-subtle) or `danger` (red words: a remove among words; beside what it removes, a remove is `type: 'danger'`). With primary: `ink`, filled in the text color with the page's color for its words (black on a light theme, white on a dark one), an alternative to the blue. As the React Button. */
   tone?: ButtonTone;
   /** `round`: a circle for an icon alone, a pill with words. As the React Button. */
   shape?: ButtonShape;

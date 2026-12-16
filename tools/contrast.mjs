@@ -77,6 +77,15 @@ export function pressTokens(colors) {
 }
 
 /**
+ * The ink primary (Button type="primary" tone="ink", 16 Dec 2026): filled with the text color, its words the page's
+ * (black on a light theme, white on a dark one). Its fill is already the far end of the page's scale, so moving away
+ * from its words leaves nothing to see (a hover 0.1 to 0.6 L* off its rest in the dark themes); it takes the filled
+ * buttons' steps toward its words instead, 86% hovered and 74% pressed. The words are held to 4.5:1 on all three
+ * fills, the shape (the fill) to 3:1 on the page and on a card (WCAG 1.4.11).
+ */
+export const INK_MIX = { rest: 1, hover: 0.86, pressed: 0.74 };
+
+/**
  * A ghost button's hover and press (Button ghost): no fill at rest, then its
  * words' own color (text) at 8% and 14% over whatever it sits on, the page or
  * a card. The words stay text, so they are checked on both washes, on both.
@@ -94,8 +103,8 @@ export const CALLOUT_TONES = ['info', 'success', 'warning', 'danger'];
 export const GHOST_GROUNDS = ['bg', 'surface'];
 
 /**
- * The words on a hovered and a pressed filled or ghost button, held to 4.5:1 like the words at rest; Callout's
- * washes; and Anchor's heading in text-subtle on bg, 4.5:1.
+ * The words on a hovered and a pressed filled or ghost button, held to 4.5:1 like the words at rest; the ink
+ * primary's words and shape (INK_MIX); Callout's washes; and Anchor's heading in text-subtle on bg, 4.5:1.
  */
 export function checkPress(theme) {
   const rows = [];
@@ -123,6 +132,19 @@ export function checkPress(theme) {
     rows.push({ token: 'text-subtle', against: 'anchor heading on bg', ratio, min: 4.5, pass: ratio >= 4.5 });
   }
   const text = theme.colors.text;
+  // The ink primary (INK_MIX): the page's color on the text color, at rest, hovered and pressed, 4.5:1; that fill
+  // against the page and a card, 3:1.
+  if (isHex(text) && isHex(theme.colors.bg)) {
+    Object.entries(INK_MIX).forEach(([state, share]) => {
+      const fill = mixHex(text, theme.colors.bg, share);
+      const words = contrast(theme.colors.bg, fill);
+      rows.push({ token: 'bg', against: `ink primary ${state}`, ratio: words, min: 4.5, pass: words >= 4.5 });
+      GHOST_GROUNDS.filter((g) => isHex(theme.colors[g])).forEach((g) => {
+        const shape = contrast(fill, theme.colors[g]);
+        rows.push({ token: 'text', against: `ink primary ${state} fill on ${g}`, ratio: shape, min: 3, pass: shape >= 3 });
+      });
+    });
+  }
   GHOST_GROUNDS.filter((g) => isHex(text) && isHex(theme.colors[g])).forEach((g) => {
     Object.entries(GHOST_MIX).forEach(([state, share]) => {
       const ratio = contrast(text, mixHex(text, theme.colors[g], share));

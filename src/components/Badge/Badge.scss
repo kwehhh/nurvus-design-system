@@ -42,6 +42,12 @@
   color: var(--nv-accent-fill);
 }
 
+// In the ink primary (tone="ink"), the same turn: the page's color with the text color on it (text on bg, 4.5:1).
+.#{$cls-prefix}.button[data-type="primary"][data-tone="ink"] .#{$cls-prefix}.badge[data-tone="neutral"] {
+  background: var(--nv-bg);
+  color: var(--nv-text);
+}
+
 // Pinned: centered on the top-right corner of what it is pinned to, with a
 // ring of the color behind it so it stands clear of the icon's lines. On
 // anything but the page (a Panel, a tinted bar), set --badge-ring to that color.
