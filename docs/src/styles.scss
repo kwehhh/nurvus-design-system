@@ -802,7 +802,7 @@ html[data-mode="light"] .nv-wordmark-sheen {
 
 html[data-motion="paused"] [data-fx="flare"] * { animation: none !important; }
 
-// "Pause motion" (MotionToggle.jsx): pauses every animation on the site for
+// "Pause Motion" (MotionToggle.jsx): pauses every animation on the site for
 // people who want it still (WCAG 2.2.2).
 html[data-motion="paused"] *,
 html[data-motion="paused"] *::before,
@@ -858,7 +858,7 @@ html[data-motion="paused"] .nurvus.portal .modal { animation-play-state: running
 }
 
 // The footer at the end of every page (Footer.jsx; John, 15 Dec 2026: "yes right here is good"): whether motion is
-// on, and Pause motion / Play motion. A line over it, as wide as the page above, its contents centred.
+// on, and Pause Motion / Play Motion. A line over it, as wide as the page above, its contents centred.
 .dx-footer {
   display: flex;
   flex-wrap: wrap;

@@ -45,7 +45,7 @@ export const LOGO_MOTIONS = [
  * `wordmark`, the name under it in the text color (so it reads on light and
  * dark themes). `motion` animates it (see LOGO_MOTIONS; `spin` = "current");
  * `tone="mono"` draws the alt logo for small sizes (one gradient, no specks);
- * every motion stops for reduced motion and under Pause motion. `id` keeps the
+ * every motion stops for reduced motion and under Pause Motion. `id` keeps the
  * gradient ids unique when the logo is on a page twice. Without `title` it is
  * decorative (hidden from screen readers).
  */
@@ -109,7 +109,7 @@ const MASK = `url("data:image/svg+xml,${encodeURIComponent(WORDMARK_UI)}")`;
  * "NURVUS UI" set in the logo's own letterforms (wide, geometric, spaced),
  * filled with the theme's flowing rainbow and a soft glow of the same colors.
  * The letters are a mask over the gradient, so the color moves with CSS and
- * stops with Pause motion. Screen readers and copy-paste get the text.
+ * stops with Pause Motion. Screen readers and copy-paste get the text.
  */
 export function Wordmark({ text = 'NURVUS UI', className = '' }) {
   return (

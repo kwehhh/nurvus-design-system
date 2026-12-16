@@ -44,7 +44,7 @@ export function useLatestVersion() {
 /**
  * The site header: menu button, brand (the logo assembles when the site
  * opens; hover and click effects in brandFx.jsx), search (center), version,
- * theme menu, GitHub. Pause motion is in the footer (Footer.jsx).
+ * theme menu, GitHub. Pause Motion is in the footer (Footer.jsx).
  * `navShown`: whether the navigation is showing (the sidebar on a desktop, the
  * drawer on a phone); the button toggles it.
  */

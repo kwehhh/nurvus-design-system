@@ -429,7 +429,7 @@ export default function Brand() {
       <h2 className="gd-h2">Hover and Click</h2>
       <p className="gd-p">
         The logo in the header and the title on the home page answer the pointer. Point at these, click them, or use
-        the buttons. Nothing moves when the system asks for less motion or under Pause motion.
+        the buttons. Nothing moves when the system asks for less motion or under Pause Motion.
       </p>
       <div className="br-fxs">
         <FxCard kind="hover" />

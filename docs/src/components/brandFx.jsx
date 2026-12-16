@@ -1,6 +1,6 @@
 import React from 'react';
 
-/** No motion for people who asked for less, or who pressed Pause motion. */
+/** No motion for people who asked for less, or who pressed Pause Motion. */
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   || document.documentElement.getAttribute('data-motion') === 'paused';
 
@@ -16,7 +16,7 @@ const SPEEDS = { 'nv-current': 1, 'nv-flow': 0.4 }; // the colors speed up less 
  *  - Click: a flare. The mark dips and springs back, two shock rings spread
  *    from it like a shield recharging, a light sweeps across the letters and
  *    the rings whip round once.
- * Nothing moves under reduced motion or Pause motion (the CSS stops it too).
+ * Nothing moves under reduced motion or Pause Motion (the CSS stops it too).
  */
 export function useBrandFx() {
   const ref = React.useRef(null);

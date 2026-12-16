@@ -36,13 +36,13 @@ export function useMotionPaused() {
 }
 
 /**
- * A small "Pause motion" / "Play motion" button, pressed (aria-pressed) while
+ * A small "Pause Motion" / "Play Motion" button, pressed (aria-pressed) while
  * paused. `icon`: the pause or play icon before the words (the footer's);
  * without it, two bars or a triangle drawn in CSS (Brand, Animated Type).
  */
 export default function MotionToggle({ className = '', icon = false }) {
   const [isPaused, toggle] = useMotionPaused();
-  const label = isPaused ? 'Play motion' : 'Pause motion';
+  const label = isPaused ? 'Play Motion' : 'Pause Motion';
   return (
     <button type="button" className={ `dx-motion-toggle ${className}` } aria-pressed={ isPaused } onClick={ toggle }>
       { icon

@@ -14,10 +14,10 @@ import './Backdrop.scss';
 // keeps a soft clear gap behind "NURVUS UI", and fades out
 // under the words and Hello world so the text keeps its contrast. Decorative:
 // aria-hidden, no pointer events. Only Pulse field moves, and it stands still
-// under Pause motion and when the system asks for less motion (WCAG 2.2.2).
+// under Pause Motion and when the system asks for less motion (WCAG 2.2.2).
 
 export const BACKDROPS = [
-  { id: 'pulse-field', name: 'Pulse field', about: 'The 8px grid over the six brand colors. Pixels light up near the mark, drift through the logo’s colors and fade out: every pixel has a pulse. Still under Pause motion.' },
+  { id: 'pulse-field', name: 'Pulse field', about: 'The 8px grid over the six brand colors. Pixels light up near the mark, drift through the logo’s colors and fade out: every pixel has a pulse. Still under Pause Motion.' },
   { id: 'synapse', name: 'Synapse', about: 'Nodes and links in the brand colors, like nerves: the name. Clusters toward the edges, clear around the mark.' },
   { id: 'pixels', name: 'Pixel field', about: 'The 8px grid, lit near the mark in the logo’s own colors, in an eight-way burst that thins out to plain dots.' },
   { id: 'blueprint', name: 'Blueprint', about: 'The mark on its construction drawing: the 8px grid, keyline circles, the golden ratio and real measurements, in the theme’s accent.' },
@@ -194,7 +194,7 @@ function useGeometry(find) {
   return [g, frameRef];
 }
 
-/** True under Pause motion (html[data-motion="paused"]) or the system's reduced motion. */
+/** True under Pause Motion (html[data-motion="paused"]) or the system's reduced motion. */
 function useStill() {
   const [still, setStill] = React.useState(false);
   React.useEffect(() => {
@@ -452,7 +452,7 @@ function Blueprint({ g }) {
 // light up somewhere else near the mark, drifting through the logo's colors as
 // they live. On the front page the first ones arrive in a wave from the mark,
 // once a visit. ~30 frames a second, only while it is on screen; still under
-// Pause motion and reduced motion. A redraw (the sidebar's slide, a resize, the
+// Pause Motion and reduced motion. A redraw (the sidebar's slide, a resize, the
 // mode) keeps the lit pixels where they are around the mark, mid-life: only
 // those that no longer fit (in the mark, behind the name, off the edge) go.
 let waveDone = false;
