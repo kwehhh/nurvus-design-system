@@ -100,7 +100,7 @@ const marks = { '2026-12-02': { count: 2 }, '2026-12-08': { count: 5 }, '2026-12
 ```
 
 ### Rules
-- **One hue, the accent, and every shade 3:1.** A day with nothing on it is a quiet square (the text at 8%); then four shades of the theme's accent, lighter to darker in a light theme and darker to brighter in a dark one. The lighter two are the accent over the card (70%, 90%), so they take a Panel's tint as well as the page's; the busier two go past the accent toward the text (20%, 50%). Each is at least 3:1 against the page and against a Panel in all seven themes, so a day with anything on it always stands out from the card (WCAG 1.4.11), and each step is at least 0.05 lighter or darker than the next (OKLCH; the least is Outworld's last, 0.053), so neighbours read apart. Measured on this page:
+- **One hue, the accent, and every shade 3:1.** A day with nothing on it is a quiet square (the text at 8%); then four shades of the theme's accent, lighter to darker in a light theme and darker to brighter in a dark one. The lighter two are the accent over the card (70%, 90%), so they take a Panel's tint as well as the page's; the busier two go past the accent toward the text (20%, 50%). Each is at least 3:1 against the page and against a Panel in every theme, so a day with anything on it always stands out from the card (WCAG 1.4.11), and each step is at least 0.05 lighter or darker than the next (OKLCH; the least is Newsprint's last, 0.051, then Outworld's, 0.053), so neighbours read apart. Measured on this page:
 
 | Shade | Apollo White, page | Apollo White, Panel | Tokyo Neon, page | Tokyo Neon, Panel |
 |---|---|---|---|---|

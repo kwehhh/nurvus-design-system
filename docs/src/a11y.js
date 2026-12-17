@@ -1,7 +1,7 @@
 // Which WCAG 2.2 success criteria each component is built and tested to
 // support, how, and what is still missing. Every "meets" here is checked by a
 // test (.ai-assist/tools/nurvus-themes-playwright/probeA11y.js): contrast in
-// all seven themes, keyboard, focus rings and target sizes on the live
+// every theme, keyboard, focus rings and target sizes on the live
 // examples. Conformance itself belongs to whole pages, not components: these
 // say what a component brings to a page that conforms.
 
@@ -218,7 +218,7 @@ export const COMPONENT_A11Y = {
       '1.3.1': 'Each month is a table with role="grid", named by its month and year and described by its total; the days of the week are column headers with their full names.',
       '1.4.1': 'Colour never says it alone: every day is named with its count in words ("Wednesday, December 17, 2026: 3 runs due, 1 overdue") and shows them in a tooltip; today is a ring and current, the chosen day a dot and selected, an overdue day a red ring and its words.',
       '1.4.3': 'The months\' names and totals, the days of the week and the key are the theme\'s text and muted text on the page: every theme checks them at 4.5:1. The tooltip is Tooltip\'s inverted pair.',
-      '1.4.11': 'Every shade is 3:1 or more against the page and against a Panel, in all seven themes; the rings (today in the text colour, overdue in red) too, and the chosen day\'s dot 3:1 against its square.',
+      '1.4.11': 'Every shade is 3:1 or more against the page and against a Panel, in every theme; the rings (today in the text colour, overdue in red) too, and the chosen day\'s dot 3:1 against its square.',
       '1.4.13': 'The tooltip: Esc hides it without moving the focus, the pointer can move onto it, and it stays until the pointer or the focus leaves.',
       '2.1.1': 'Every day is reached and chosen by the keys alone: the arrows by a day or a week, across the months, Home and End, Page Up and Down (Shift for a year), Enter or Space.',
       '2.3.3': 'The tooltip appears without moving when the system asks for less motion.',
@@ -234,7 +234,7 @@ export const COMPONENT_A11Y = {
       '1.3.1': 'The columns are a list (role="list") named by the chart\'s label, in order; the table has the label as its caption, column headers and a row header for each key.',
       '1.4.1': 'One series in one colour, so colour carries no meaning to miss; the column under the pointer or the focus is darker or brighter and also has its tooltip and its focus ring.',
       '1.4.3': 'The numbers on the left, the labels under the columns and the table are the theme\'s text and muted text: every theme checks them at 4.5:1. The tooltip is Tooltip\'s inverted pair.',
-      '1.4.11': 'Every column is 4.2:1 or more against the page and against a Panel in all seven themes, and 6.6:1 under the pointer or the focus.',
+      '1.4.11': 'Every column is 4.2:1 or more against the page and against a Panel in every theme, and 6.6:1 under the pointer or the focus.',
       '1.4.13': 'The tooltip: Esc hides it without moving the focus and it stays hidden until the pointer moves; the pointer can move onto it; it stays until the pointer or the focus leaves.',
       '2.1.1': 'Every column is reached by the keys alone: ← and → by a column, Home and End to the ends; the table opens with Enter or Space on its summary.',
       '2.4.3': 'One tab stop for all the columns, then the table\'s summary.',

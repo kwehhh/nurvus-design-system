@@ -21,7 +21,7 @@ try {
 
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const INSTRUCTIONS = [
-  'NURVUS UI (npm @nurvus/ui) is a React 16.8-19 component library with plain-DOM twins (Respawn) and seven themes built on 29 role tokens.',
+  'NURVUS UI (npm @nurvus/ui) is a React 16.8-19 component library with plain-DOM twins (Respawn) and nine themes built on 29 role tokens.',
   'Before writing UI with it: call get_component for every component you use (its props, rules and examples), and get_guide("writing") and get_guide("actions") for labels and button placement.',
   'Style with the role tokens (var(--nv-accent), var(--nv-text)…, see get_tokens) and the spacing scale (get_guide("spacing")), never raw hex or off-grid pixels.',
   `Data built from ${data.builtFrom.repo}@${data.builtFrom.commit || '?'} on ${data.builtFrom.date}; the live docs are ${data.site}.`,
@@ -100,7 +100,7 @@ const TOOLS = [
   {
     name: 'list_themes',
     title: 'List NURVUS themes',
-    description: 'The seven themes: id, light or dark, what each is for, and how to load and switch them.',
+    description: 'The nine themes: id, light or dark, what each is for, and how to load and switch them.',
     inputSchema: { type: 'object', properties: {} },
     run: () => [
       '# Themes',

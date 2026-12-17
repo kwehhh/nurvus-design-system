@@ -387,7 +387,7 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 
   .select-value { display: inline-flex; align-items: center; gap: 10px; }
 
-  // Tall enough for all seven themes; on a short window, as tall as fits.
+  // Tall enough for every theme (nine since 17 Dec 2026: 560 holds them; probeMotion measures it); on a short window, as tall as fits.
   .select-list { --nurvus-select-list-height: min(560px, calc(100dvh - 72px)); min-width: 270px; background: var(--nv-bg); }
   .select-option { gap: 12px; padding-top: 7px; padding-bottom: 7px; }
 }

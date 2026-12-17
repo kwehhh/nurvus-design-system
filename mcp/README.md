@@ -42,7 +42,7 @@ claude mcp add nurvus -- npx -y @nurvus/mcp
 |---|---|
 | `list_components` | Every component and what it is for. |
 | `get_component` | One component: description, props (type, default, required), its rules, its examples, the import line. |
-| `list_themes` | The seven themes, light or dark, what each is for, how to load and switch them. |
+| `list_themes` | The nine themes, light or dark, what each is for, how to load and switch them. |
 | `get_theme` | One theme: the value of every role token in it. |
 | `get_tokens` | The 29 role tokens (`--nv-bg`, `--nv-text`, `--nv-accent`…), what each is for and the contrast it is checked at; the spacing steps and breakpoints. |
 | `list_icons` | The icon names for `<Icon name>` and Button's `icon`, optionally filtered. |

@@ -82,7 +82,7 @@ const data = [3, 5, 2, 6, 4, 7, 5, 8, 6, 9, 7, 10, 8, 6].map((value, i) => ({ ke
 ```
 
 ### Rules
-- **One series, one colour, no legend.** A ColumnChart is one measure over its keys, so its columns are one colour, the accent with 12% of the page in it: the chart colour check (its lightness band, chroma and contrast) passes in all seven themes with it, where the accent alone is too light for a chart in Arcane and Outworld. Two measures are two charts, never a second axis. Under the pointer or the focus a column goes past the accent toward the text. Measured in the browser on this page:
+- **One series, one colour, no legend.** A ColumnChart is one measure over its keys, so its columns are one colour, the accent with 12% of the page in it: the chart colour check (its lightness band, chroma and contrast) passes in every theme with it, where the accent alone is too light for a chart in Arcane and Outworld, but one: Newsprint is black and white by design, so its columns are charcoal, which the check reads as grey and darker than its band. They still stand far out from the card (7.1:1), and every number is in words and in the table. Two measures are two charts, never a second axis. Under the pointer or the focus a column goes past the accent toward the text. Measured in the browser on this page:
 
 | Theme | Column, page | Column, Panel | Under the pointer, Panel |
 |---|---|---|---|
@@ -92,6 +92,8 @@ const data = [3, 5, 2, 6, 4, 7, 5, 8, 6, 9, 7, 10, 8, 6].map((value, i) => ({ ke
 | Arcane | 5.75 | 5.33 | 8.08 |
 | Outworld | 6.32 | 5.84 | 8.47 |
 | Nether, Nether Neon | 5.28 | 4.78 | 7.55 |
+| Paper | 4.32 | 4.74 | 8.00 |
+| Newsprint | 7.09 | 7.95 | 13.20 |
 
 - **Thin columns, square on the baseline.** Each column at most 24 wide, 4 round at its top and square where it stands, at least 2 apart so the card shows between them. A value above zero is never drawn under 2 tall; zero draws nothing over the baseline.
 - **Lines at whole numbers, a few labels.** The scale goes up in steps of 1, 2 or 5 (times 10, 100…), four at most above zero; its lines are hairlines, the baseline a little stronger, the numbers muted text on the left. Under the columns: each one's label up to seven, more, the first, the middle and the last. Text is never the accent.

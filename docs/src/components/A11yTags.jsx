@@ -48,7 +48,7 @@ export default function A11yTags({ name }) {
           ) }
           <p className="dx-a11y-note">
             WCAG conformance is claimed for whole pages, not parts: these are what this component brings to a page that
-            conforms. Each one is checked by a test, in all seven themes.
+            conforms. Each one is checked by a test, in every theme.
           </p>
         </details>
       ) }

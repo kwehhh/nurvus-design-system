@@ -5,7 +5,8 @@
 // can you create that as a component on NURVUS as well"). Columns from a baseline, one for each key.
 //
 // The chart rules: one series, so one colour and no legend: the theme's accent with 12% of the page in it. The chart
-// colour check (lightness band, chroma, contrast; the dataviz validator) passes in all seven themes with it, where the
+// colour check (lightness band, chroma, contrast; the dataviz validator) passes in every theme but Newsprint (black and
+// white by design: its charcoal columns read as grey, 7.1:1 on the page) with it, where the
 // accent alone is too light for a chart on Arcane and Outworld (L 0.72 and 0.75 over a 0.70 top); 4.23:1 or more
 // against a Panel, 4.63 against the page (measured). Under the pointer or the focus a column goes past the accent toward the
 // text, darker on a light theme and brighter on a dark one (6.6:1 or more). Columns at most 24 wide, 4 round at the top and square on the
