@@ -162,13 +162,24 @@ function BigMark({ size, fx, motion = 'assemble' }) {
  * shifts between variations"): not the install line, not Hello world beside
  * it. The other two are hidden from sight and from screen readers
  * (visibility: hidden, aria-hidden).
+ *
+ * The headline rises word by word when the page opens (HomeHero.scss, the
+ * entrance), so each word is its own box; screen readers get the sentence
+ * whole instead (.dx-sr-only), and the boxes are hidden from them.
  */
 function Pitch({ variant }) {
   return (
     <div className="hh-pitch" data-variant={ variant.id }>
       { heroVariants.map((v) => (
         <div key={ v.id } className="hh-variant" data-variant={ v.id } data-shown={ v.id === variant.id } aria-hidden={ v.id === variant.id ? undefined : 'true' }>
-          <p className="hh-headline">{ v.headline }</p>
+          <p className="hh-headline">
+            <span className="dx-sr-only">{ v.headline }</span>
+            <span aria-hidden="true">
+              { v.headline.split(' ').map((word, i, all) => (
+                <React.Fragment key={ i }><span className="hh-w"><span style={ { '--w': i } }>{ word }</span></span>{ i < all.length - 1 ? ' ' : '' }</React.Fragment>
+              )) }
+            </span>
+          </p>
           <p className="hh-description">{ v.description }</p>
         </div>
       )) }
@@ -179,8 +190,16 @@ function Pitch({ variant }) {
 export default function HomeHero() {
   const framework = useFramework();
   const fx = useBrandFx();
+  // The entrance plays once, when the page opens (HomeHero.scss): data-enter is taken off when the name lands (or after
+  // 4 s, if motion is off and nothing plays), so switching React | Respawn later shows the new code at once.
+  const [entering, setEntering] = React.useState(true);
+  React.useEffect(() => {
+    const done = setTimeout(() => setEntering(false), 4000);
+    return () => clearTimeout(done);
+  }, []);
+  const landed = (event) => { if (event.animationName === 'hh-name-in') setEntering(false); };
   return (
-    <section className="hh" data-layout="crown" aria-label="NURVUS UI">
+    <section className="hh" data-layout="crown" aria-label="NURVUS UI" data-enter={ entering ? '' : undefined } onAnimationEnd={ landed }>
       <div className="hh-glow" aria-hidden="true" />
       <div className="hh-crown">
         <BigMark size="crown" fx={ fx } />

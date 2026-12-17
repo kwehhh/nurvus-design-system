@@ -258,6 +258,60 @@
 .hh-mark[data-size="crown"] { width: var(--hh-mark); height: var(--hh-mark); }
 .hh[data-layout="crown"] .hh-name { font-size: clamp(2.25rem, 1rem + 3vw, 3.75rem); }
 
+// ── The entrance, once, when the page opens (John, 17 Dec 2026) ─────────────────────────────────────────────────────
+// While the logo assembles: the headline rises word by word, each from behind its own edge; under it, one after another,
+// the description, the install line, the buttons and each tick rise; Hello world rises beside them, its code appears line
+// by line, and Result pops in. Last, the big name zooms in from half its size out of a soft blur, on one logo piece's
+// own move (1.4 s on the assemble curve), landing on the same frame as Result: 2.75 s. Picked on a localhost test card
+// over five rounds: "Combined" ("I like this comations the best"), at "Slower" (1.25×: "it feels like its tryin to race
+// to the finsih... cna we slow it down slightly"), the name "Paired · Soft Focus" ("Soft Focus is the winner").
+// HomeHero.jsx sets data-enter until the name lands, so switching React | Respawn later shows its code at once.
+$enter-ease: cubic-bezier(0.2, 0.8, 0.2, 1); // the logo's assemble (styles.scss, nv-assemble)
+$enter-pop: cubic-bezier(0.3, 1.6, 0.5, 1); // the logo's flare pop
+$enter-pace: 1.25; // "Slower": every time below is written at the first round's speed and stretched by this
+@function enter($s) { @return $s * $enter-pace; }
+
+@keyframes hh-word { from { transform: translateY(105%); } }
+@keyframes hh-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes hh-rise-far { from { opacity: 0; transform: translateY(22px); } }
+@keyframes hh-line { from { opacity: 0; transform: translateX(-8px); } }
+@keyframes hh-pop { from { opacity: 0; transform: scale(0.8); } }
+// Like nv-assemble: a single from, so the curve shapes the growth, the fade and the focus together.
+@keyframes hh-name-in { from { opacity: 0; transform: scale(0.5); filter: blur(10px); } }
+
+// Each headline word in its own box (Pitch, HomeHero.jsx); the box is the edge it rises from behind.
+.hh-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hh-w > span { display: inline-block; }
+
+.hh[data-enter] {
+  .hh-variant[data-shown="true"] .hh-w > span {
+    animation: hh-word enter(0.9s) $enter-ease backwards;
+    animation-delay: calc((0.3s + var(--w) * 0.1s) * #{$enter-pace});
+  }
+  .hh-variant[data-shown="true"] .hh-description { animation: hh-rise enter(0.85s) $enter-ease enter(0.75s) backwards; }
+  .hh-install { animation: hh-rise enter(0.85s) $enter-ease enter(0.84s) backwards; }
+  .hh-actions { animation: hh-rise enter(0.85s) $enter-ease enter(0.93s) backwards; }
+  @for $i from 1 through 4 {
+    .hh-works > span:nth-child(#{$i}) { animation: hh-rise enter(0.85s) $enter-ease enter(0.93s + 0.09s * $i) backwards; }
+  }
+  .hh-hello { animation: hh-rise-far enter(0.95s) $enter-ease enter(0.55s) backwards; }
+  @for $i from 1 through 8 { // React's Hello world is 8 lines, Respawn's 5
+    .hh-hello .cm-content .cm-line:nth-child(#{$i}) { animation: hh-line enter(0.45s) $enter-ease enter(0.95s + 0.08s * $i) backwards; }
+  }
+  .hh-hello-result .nurvus.button { animation: hh-pop enter(0.55s) $enter-pop enter(1.65s) backwards; }
+  // Not stretched by the pace: the logo's own length, so the two move alike. It ends as Result's pop ends.
+  .hh-name .nv-wordmark { animation: hh-name-in 1.4s $enter-ease (enter(1.65s + 0.55s) - 1.4s) backwards; }
+}
+
+// Pause Motion (it pauses every animation, styles.scss) and the system's Reduce Motion: the page shows as it ends, as
+// the logo's assemble does.
+@mixin entered {
+  .hh-w > span, .hh-description, .hh-install, .hh-actions, .hh-works > span, .hh-hello, .hh-hello .cm-line,
+  .hh-hello-result .nurvus.button, .hh-name .nv-wordmark { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) { .hh[data-enter] { @include entered; } }
+html[data-motion="paused"] .hh[data-enter] { @include entered; }
+
 // Narrower: Hello world goes under the words.
 @media (max-width: 1100px) {
   .hh-row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
