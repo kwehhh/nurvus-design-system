@@ -17,7 +17,7 @@ import '../styles/theme.scss';
 
 export {
   themes, DEFAULT_THEME, THEME_STORAGE_KEY, THEME_CHANGE_EVENT,
-  getTheme, currentTheme, setTheme, initTheme,
+  getTheme, currentTheme, setTheme, initTheme, followsSystem, SYSTEM_THEMES,
 } from '../theme';
 export type { SetThemeOptions } from '../theme';
 export { roles as themeRoles } from '../themes';

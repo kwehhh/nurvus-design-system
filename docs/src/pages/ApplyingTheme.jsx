@@ -41,9 +41,23 @@ const NO_FLASH = `<!-- In <head>, before your bundle: the saved theme is on befo
 <script>
   try {
     var t = localStorage.getItem('nurvus.theme');
+    if (t === 'system') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'tokyo-neon' : 'apollo-white';
     if (t) document.documentElement.setAttribute('data-theme', t);
   } catch (e) {}
 </script>`;
+
+const SYSTEM = `import '@nurvus/ui/themes/tokyo-neon.css';   // the dark one (Apollo White is always there)
+import { initTheme, setTheme, followsSystem } from '@nurvus/ui';
+
+// Follow the device until the visitor picks a theme:
+initTheme('system');
+
+// Or a "System" item in a theme menu, saved like any choice:
+setTheme('system');
+followsSystem();   // true: tick "System"
+
+// Another pair:
+initTheme('system', { light: 'dopamine', dark: 'nether' });`;
 
 const NESTED = `<html data-theme="apollo-white">
   <nav data-theme="tokyo-neon">…a dark sidebar in a light app…</nav>
@@ -64,13 +78,15 @@ const LISTEN = `document.addEventListener('nurvus:themechange', (event) => {
 });`;
 
 const API = [
-  { name: 'setTheme(id, { root, persist })', does: 'Applies a theme to <html> (or root) and saves it as the visitor\'s choice (persist: false to skip). Returns the theme.' },
-  { name: 'initTheme(fallback)', does: 'Applies the saved theme, or fallback when nothing is saved. Only needed for a default other than Apollo White set from code.' },
+  { name: 'setTheme(id, { root, persist, light, dark })', does: 'Applies a theme to <html> (or root) and saves it as the visitor\'s choice (persist: false to skip). \'system\' follows the device: light and dark name the pair, Apollo White and Tokyo Neon by default. Returns the theme applied.' },
+  { name: 'initTheme(fallback, options)', does: 'Applies the saved theme, or fallback when nothing is saved. initTheme(\'system\') follows the device until the visitor picks. Only needed for a default other than Apollo White.' },
+  { name: 'followsSystem(root)', does: 'true while <html> (or root) follows the device, setTheme(\'system\') being the last choice. Tick "System" in a menu with it.' },
+  { name: 'SYSTEM_THEMES', does: '{ light: \'apollo-white\', dark: \'tokyo-neon\' }, the pair \'system\' picks from when given no other.' },
   { name: 'currentTheme(root)', does: 'The theme applied right now (Apollo White when none is set).' },
   { name: 'getTheme(id)', does: 'One theme object: id, name, mode, keywords, colors…' },
   { name: 'themes', does: 'Every theme, in menu order. Build a picker from it.' },
   { name: 'THEME_STORAGE_KEY', does: '"nurvus.theme", the localStorage key the choice is saved under.' },
-  { name: 'THEME_CHANGE_EVENT', does: '"nurvus:themechange", fired after every setTheme; detail is the theme.' },
+  { name: 'THEME_CHANGE_EVENT', does: '"nurvus:themechange", fired after every setTheme, and when a device followed with \'system\' switches; detail is the theme.' },
 ];
 
 function Step({ n, title, children }) {
@@ -126,20 +142,30 @@ export default function ApplyingTheme() {
         <Example owner="Guide" code={ PICKER } codeOpen />
       </Step>
 
-      <Step n={ 5 } title="No Flash on Reload">
+      <Step n={ 5 } title="Follow the Device">
+        <p>
+          <code>'system'</code> picks Apollo White when the device is in Light Mode and Tokyo Neon in Dark Mode, and
+          switches when the device does, like a phone going dark at sunset. Picking any other theme stops it. It's
+          saved as <code>system</code>, so the next visit follows the device too.
+        </p>
+        <Example owner="Guide" code={ SYSTEM } mode="static" />
+      </Step>
+
+      <Step n={ 6 } title="No Flash on Reload">
         <p>
           The package restores the saved theme when your JavaScript loads, a moment after the first paint. To have it
-          on from the very first frame, add this to <code>&lt;head&gt;</code>.
+          on from the very first frame, add this to <code>&lt;head&gt;</code>. With <code>system</code> saved it picks by
+          the device (put your own pair's names in, if you gave one).
         </p>
         <Example owner="Guide" code={ NO_FLASH } mode="static" />
       </Step>
 
-      <Step n={ 6 } title="Theme One Part of a Page">
+      <Step n={ 7 } title="Theme One Part of a Page">
         <p>Themes nest: any element can carry its own, like a dark sidebar in a light app.</p>
         <Example owner="Guide" code={ NESTED } mode="static" />
       </Step>
 
-      <Step n={ 7 } title="Use the Colors in Your Own CSS">
+      <Step n={ 8 } title="Use the Colors in Your Own CSS">
         <p>
           Style your own UI with the role tokens, never raw hex. They mean the same thing in every theme, so your
           screens follow the theme too. <a href={ href('Themes', 'Apollo White') }>Each theme's page</a> lists all of them.
@@ -147,7 +173,7 @@ export default function ApplyingTheme() {
         <Example owner="Guide" code={ OWN_CSS } mode="static" lang="text" />
       </Step>
 
-      <Step n={ 8 } title="React to a Change">
+      <Step n={ 9 } title="React to a Change">
         <Example owner="Guide" code={ LISTEN } mode="static" />
       </Step>
 
