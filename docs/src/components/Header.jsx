@@ -5,7 +5,6 @@ import { useNavButton } from './navButton';
 import Logo, { Wordmark } from './Logo';
 import Search from './Search';
 import { useBrandFx, Burst } from './brandFx';
-import pkg from '../../../package.json';
 
 const REPO_URL = 'https://github.com/kwehhh/nurvus-design-system';
 const NPM_URL = 'https://www.npmjs.com/package/@nurvus/ui';
@@ -46,7 +45,9 @@ export function newerVersion(a, b) {
  * answered). npm is still asked quietly: a release since the build moves it
  * on, and a slow npm read (one can lag a publish by minutes) never moves it
  * back. A build that couldn't reach npm shows nothing until npm answers, and
- * package.json if npm can't be reached either.
+ * stays empty if npm can't be reached either: package.json's number is only
+ * the base CI publishes from (it showed v0.1.0-alpha.1; John, 17 Dec 2026:
+ * "fine to show nothing... just leave it empty").
  */
 export function useLatestVersion() {
   const [version, setVersion] = React.useState(BUILT_WITH);
@@ -55,7 +56,7 @@ export function useLatestVersion() {
     fetch('https://registry.npmjs.org/@nurvus/ui/latest')
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
       .then((latest) => { if (live && latest.version) setVersion((now) => (newerVersion(latest.version, now) ? latest.version : now)); })
-      .catch(() => { if (live) setVersion((now) => now || pkg.version); });
+      .catch(() => { /* npm unreachable: keep what the build wrote in, or nothing */ });
     return () => { live = false; };
   }, []);
   return version;
