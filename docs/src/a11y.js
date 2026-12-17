@@ -331,6 +331,15 @@ export const COMPONENT_A11Y = {
     },
     note: 'Columns only: what you put in them decides the rest. Keep the reading order in the code the order people see (CSS grid can show it differently).',
   },
+  // 17 Dec 2026, from WordMe.sh's "Image not available" (John: "same goes with this view").
+  ImageFallback: {
+    meets: {
+      '1.1.1': 'Read as an image named by its words ("Image not available"), so a screen reader says what is missing, once; the icon inside is hidden.',
+      '1.4.3': 'The words are the text color: 4.5:1 or more in every theme, on the page, a card or a tint, and over the stripes too.',
+      '1.4.11': 'The icon is the text color too: 3:1 or more against the same backgrounds.',
+    },
+    note: 'Not a control and not an alert: nothing to press, and nothing is announced when it appears. Where a missing picture needs a way out (try again, upload another), put a Button beside it.',
+  },
   ImageViewer: {
     meets: {
       '1.1.1': 'Each photo carries its alt text, given with it; the count and caption in the bar say which one it is.',

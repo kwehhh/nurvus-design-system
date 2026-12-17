@@ -87,6 +87,9 @@ const DEFS = {
   file: [path('M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'), path('M14 3v5h5')],
   folder: [path('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z')],
   image: [rect(3, 4, 18, 16), circle(9, 10, 1.5), path('M21 15l-5-5L6 20')],
+  // A picture that can't be shown (17 Dec 2026, for ImageFallback, from WordMe.sh): image with eye-off's slash. The frame's
+  // ends meet the slash where it crosses the corner curves; the hill breaks around it; no sun (a smudge by the slash at 16-20).
+  'image-off': [path('M3 3l18 18'), path('M9 4h10a2 2 0 0 1 2 2v9'), path('M4.18 4.18A2 2 0 0 0 3 6v12a2 2 0 0 0 2 2h14a2 2 0 0 0 .82-.18'), path('M13 13l-7 7'), path('M17 11l4 4')],
   layers: [path('M12 3l9 5-9 5-9-5z'), path('M3 13l9 5 9-5')],
   eye: [path('M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z'), circle(12, 12, 3)],
   'eye-off': [path('M3 3l18 18'), path('M10.6 6.1A9.7 9.7 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-2.6 3.4M6.6 6.6C3.9 8.4 2 12 2 12s3.6 6 10 6a9.7 9.7 0 0 0 5.4-1.6'), path('M9.9 9.9a3 3 0 0 0 4.2 4.2')],

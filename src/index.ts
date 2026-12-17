@@ -46,6 +46,8 @@ export { default as Kbd } from './components/Kbd/Kbd';
 export type { KbdProps } from './components/Kbd/Kbd';
 export { default as ImageViewer } from './components/ImageViewer/ImageViewer';
 export type { ImageViewerProps, ImageViewerImage, ImageViewerAction } from './components/ImageViewer/ImageViewer';
+export { default as ImageFallback } from './components/ImageFallback/ImageFallback';
+export type { ImageFallbackProps, ImageFallbackSize } from './components/ImageFallback/ImageFallback';
 export { default as Island } from './components/Island/Island';
 export type { IslandProps } from './components/Island/Island';
 export { default as Tooltip } from './components/Tooltip/Tooltip';

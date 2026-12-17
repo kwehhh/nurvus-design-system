@@ -19,7 +19,7 @@ const GROUPS = [
   ['People and Time', ['user', 'users', 'mail', 'bell', 'calendar', 'clock', 'globe', 'map-pin', 'navigate', 'compass']],
   ['Talk and Capture', ['chat', 'chat-filled', 'chats', 'phone', 'smartphone', 'radio', 'camera', 'video']],
   ['Work and Places', ['briefcase', 'building', 'storefront', 'hammer']],
-  ['Things', ['file', 'folder', 'image', 'layers', 'grid', 'list', 'align-left', 'tag', 'bookmark', 'star', 'heart', 'eye', 'eye-off', 'lock', 'unlock', 'link']],
+  ['Things', ['file', 'folder', 'image', 'image-off', 'layers', 'grid', 'list', 'align-left', 'tag', 'bookmark', 'star', 'heart', 'eye', 'eye-off', 'lock', 'unlock', 'link']],
   ['Theme and Code', ['sun', 'moon', 'contrast', 'palette', 'sparkles', 'zap', 'code', 'terminal']],
   ['Tab Bar (Ionicons)', ['tab-today', 'tab-add', 'tab-briefcase', 'tab-chats', 'tab-settings', 'tab-compass']],
 ];
