@@ -111,6 +111,8 @@ export { default as BarList } from './components/BarList/BarList';
 export type { BarListProps, BarListDatum, BarListSort } from './components/BarList/BarList';
 export { default as ThemeSwatch } from './components/ThemeSwatch/ThemeSwatch';
 export type { ThemeSwatchProps, ThemeSwatchSize } from './components/ThemeSwatch/ThemeSwatch';
+export { default as StatTile } from './components/StatTile/StatTile';
+export type { StatTileProps, StatTileUpIs } from './components/StatTile/StatTile';
 export { default as ToastHost, toast, TOAST_MS } from './components/ToastHost/ToastHost';
 export type { ToastHostProps, ToastTone } from './components/ToastHost/ToastHost';
 export { default as Sheet } from './components/Sheet/Sheet';

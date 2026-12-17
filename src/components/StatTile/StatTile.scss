@@ -1,0 +1,89 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// StatTile (17 Dec 2026, from johnyagiz.dev's private stats page: People, Visits, Typical time on the page, Read to the
+// end; after BarList, John: "YES do all this"). One number and what it is, in a tile like a Panel's.
+//
+// The chart rules (the dataviz stat tile): the label in the muted text, the number in the page's sans, semibold, with the
+// font's own figures (tabular figures only where numbers stand in a column); a hero number 3rem, one per page. The change
+// line is the text colour and its end ("· 34 then") muted; only the arrow takes a colour, the success or danger colour as
+// `upIs` says, because it is a shape (3:1 against the tile: 4.18:1 at the least, Apollo White's green) where the words
+// would need 4.5:1, which Apollo White's green misses on a tile. The words say up or down too, so colour is never alone.
+.#{$cls-prefix}.stat-tile {
+  min-width: 0;
+  padding: $--space--16;
+  background: var(--nv-surface);
+  color: var(--nv-text);
+  border: 1px solid var(--nv-border);
+  border-radius: $--radius--12;
+
+  .stat-tile-label {
+    margin: 0;
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+  }
+
+  .stat-tile-value {
+    margin: $--space--4 0 0;
+    color: var(--nv-text);
+    font-size: 1.875rem;
+    line-height: 1.15;
+    font-weight: var(--nv-type-title-weight);
+    letter-spacing: var(--nv-type-title-tracking);
+    overflow-wrap: anywhere;
+  }
+
+  &[data-hero] .stat-tile-value {
+    font-size: 3rem;
+    line-height: 1.05;
+    letter-spacing: var(--nv-type-display-tracking);
+  }
+
+  .stat-tile-hint {
+    margin: $--space--4 0 0;
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+  }
+
+  .stat-tile-change {
+    margin: $--space--4 0 0;
+    color: var(--nv-text);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+    font-variant-numeric: tabular-nums;
+
+    --stat-tile-arrow: var(--nv-text-muted);
+    &[data-tone="good"] { --stat-tile-arrow: var(--nv-success); }
+    &[data-tone="bad"] { --stat-tile-arrow: var(--nv-danger); }
+  }
+
+  .stat-tile-arrow {
+    display: inline-block;
+    width: 0.625em;
+    height: 0.5625em;
+    margin-right: 0.3em;
+    background: var(--stat-tile-arrow);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    vertical-align: 0.05em;
+  }
+
+  .stat-tile-change[data-direction="down"] .stat-tile-arrow { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+  .stat-tile-then { color: var(--nv-text-muted); }
+
+  // The change with "Up" or "Down" in words, for a screen reader only (the arrow stands for it on the screen).
+  .stat-tile-say {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (forced-colors: active) {
+    .stat-tile-arrow { background: CanvasText; forced-color-adjust: none; }
+  }
+}

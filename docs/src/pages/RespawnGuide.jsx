@@ -424,6 +424,28 @@ const again = Button({
 app.append(list, spawn({ style: { marginTop: '12px' }, children: again }));`,
   },
   {
+    name: 'StatTile',
+    about: 'One number and what it is, in a tile; with previous, ▲ or ▼ and the change against the period before. update({ value, previous }) redraws it in place.',
+    code: `import { Button, StatTile, spawn } from '@nurvus/ui/respawn';
+
+let before = 104;
+const tile = StatTile({
+  label: 'People',
+  value: 128,
+  previous: before,
+  compare: 'the 30 days before',
+  upIs: 'good',
+  hint: 'Different visitors (address + browser)',
+  locale: 'en-US',
+});
+const again = Button({
+  type: 'secondary',
+  children: 'Another Month',
+  events: { click: () => { const now = Math.round(60 + Math.random() * 120); tile.update({ value: now, previous: before }); before = now; } },
+});
+app.append(spawn({ style: { maxWidth: '20rem' }, children: tile }), spawn({ style: { marginTop: '12px' }, children: again }));`,
+  },
+  {
     name: 'Sheet',
     about: 'Rises from the foot of the screen. update({ visible }) slides it in place; focus goes in, and back to the button when it closes.',
     code: `import { Button, Sheet, TextField, spawn } from '@nurvus/ui/respawn';
@@ -847,7 +869,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', ThemeSwatch: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
+  Avatar: '<span>', ThemeSwatch: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', StatTile: '<div> (its parts in <p>s)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {

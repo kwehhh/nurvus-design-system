@@ -48,5 +48,6 @@ import './components/Heatmap/Heatmap.scss';
 import './components/ColumnChart/ColumnChart.scss';
 import './components/BarList/BarList.scss';
 import './components/ThemeSwatch/ThemeSwatch.scss';
+import './components/StatTile/StatTile.scss';
 import './components/ToastHost/ToastHost.scss';
 import './components/Sheet/Sheet.scss';

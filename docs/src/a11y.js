@@ -256,6 +256,16 @@ export const COMPONENT_A11Y = {
       '4.1.2': '"Show all" is a button named by its words ("Show all 11", then "Show fewer"), with aria-expanded and aria-controls naming the list it opens.',
     },
   },
+  StatTile: {
+    meets: {
+      '1.1.1': 'The arrow is hidden from a screen reader, and its direction is said in words in its place: "Up 23% vs the 30 days before".',
+      '1.3.1': 'The label, the number, the hint and the change are paragraphs in reading order, the label first, so the number is heard with its name.',
+      '1.4.1': 'Up or down is the arrow\'s shape (▲ or ▼) and a word for a screen reader; the colour only adds whether it is good news.',
+      '1.4.3': 'The label, the hint and "then" are the muted text, the number and the change the text colour: every theme checks them at 4.5:1. Only the arrow takes the success or danger colour.',
+      '1.4.10': 'Nothing scrolls sideways at 320 wide: tiles in a Grid go one under another, and a long number or label wraps inside its tile.',
+      '1.4.11': 'A coloured arrow is 3:1 or more against its tile in every theme (Apollo White\'s green, 4.18:1, the least).',
+    },
+  },
   ToastHost: {
     meets: {
       '1.4.1': 'The words say success or failure; the icon and the edge only support them.',
