@@ -14,6 +14,10 @@
   --line-chart-stroke: color-mix(in srgb, var(--nv-accent) 88%, var(--nv-bg));
   --line-chart-active: color-mix(in srgb, var(--nv-accent) 75%, var(--nv-text));
   position: relative;
+  // The top number sits on the top line, half of it above the plot: half a line of room keeps it inside the chart's
+  // box (17 Dec 2026: it ran into the text over a chart on the stats page trial). Padding, not the plot's margin,
+  // which would fold through the box.
+  padding-top: calc(var(--nv-type-caption-line) / 2);
   color: var(--nv-text);
   font-size: var(--nv-type-caption-size);
   line-height: var(--nv-type-caption-line);
