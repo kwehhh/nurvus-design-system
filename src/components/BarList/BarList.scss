@@ -1,0 +1,103 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// BarList (17 Dec 2026, from johnyagiz.dev's private stats page: "Where they came from", "What they read", "Countries";
+// after ColumnChart, John: "yes to all"). Bars in a list, each as long as its value, the number at its tip.
+//
+// The chart rules: one series, so one colour and no legend, ColumnChart's (the theme's accent with 12% of the page in
+// it: the chart colour check passes in all seven themes, 4.23:1 or more against a Panel, 4.63 against the page). Bars 8
+// thick, square where they start and 4 round at the tip, at least 2 long when the value is above zero; the number at the
+// tip is the text colour, never the accent, its digits lined up. The name takes 38% of the width (6rem at the least) and
+// wraps rather than cuts a long name off; in a column narrower than 22rem the name sits over its bar.
+.#{$cls-prefix}.bar-list {
+  --bar-list-bar: color-mix(in srgb, var(--nv-accent) 88%, var(--nv-bg));
+  container-type: inline-size;
+  color: var(--nv-text);
+  font-size: var(--nv-type-body-size);
+  line-height: var(--nv-type-body-line);
+
+  .bar-list-rows {
+    display: grid;
+    gap: $--space--4;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bar-list-row {
+    display: grid;
+    grid-template-columns: minmax(6rem, 38%) minmax(0, 1fr);
+    align-items: center;
+    gap: $--space--4 $--space--12;
+    min-height: 28px;
+
+    &[hidden] { display: none; }
+  }
+
+  .bar-list-name {
+    min-width: 0;
+    color: var(--nv-text);
+    overflow-wrap: anywhere;
+  }
+
+  .bar-list-tag {
+    margin-left: $--space--8;
+    vertical-align: 1px;
+  }
+
+  // The bar and its number: the bar takes its share of the line, less the room kept for the longest number.
+  .bar-list-line {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: $--space--8;
+    min-width: 0;
+  }
+
+  .bar-list-bar {
+    flex: none;
+    width: calc((100% - var(--bar-list-gutter, 3ch) - #{$--space--8}) * var(--bar-list-share, 0));
+    min-width: 2px;
+    height: 8px;
+    border-radius: 0 $--radius--4 $--radius--4 0;
+    background: var(--bar-list-bar);
+  }
+
+  .bar-list-row[data-zero] .bar-list-bar { min-width: 0; }
+
+  .bar-list-value {
+    flex: none;
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  // The number in words, for a screen reader only.
+  .bar-list-say {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bar-list-more { margin-top: $--space--8; }
+
+  .bar-list-empty {
+    margin: 0;
+    padding: $--space--16 0;
+    color: var(--nv-text-muted);
+    text-align: center;
+  }
+
+  // A narrow column (a card in a phone's width, half a grid): the name over its bar, the bar the whole width.
+  @container (max-width: 22rem) {
+    .bar-list-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: $--space--2 0;
+      padding: $--space--2 0;
+    }
+  }
+}

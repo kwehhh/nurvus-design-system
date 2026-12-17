@@ -11,6 +11,7 @@ export const CRITERIA = {
   '1.3.1': { name: 'Info and Relationships', level: 'A', slug: 'info-and-relationships' },
   '1.4.1': { name: 'Use of Color', level: 'A', slug: 'use-of-color' },
   '1.4.3': { name: 'Contrast (Minimum)', level: 'AA', slug: 'contrast-minimum' },
+  '1.4.10': { name: 'Reflow', level: 'AA', slug: 'reflow' },
   '1.4.11': { name: 'Non-text Contrast', level: 'AA', slug: 'non-text-contrast' },
   '1.4.13': { name: 'Content on Hover or Focus', level: 'AA', slug: 'content-on-hover-or-focus' },
   '1.4.4': { name: 'Resize Text', level: 'AA', slug: 'resize-text' },
@@ -241,6 +242,19 @@ export const COMPONENT_A11Y = {
       '2.4.7': 'A 2px accent ring round the focused column and round the table\'s summary.',
     },
     gaps: ['With many columns in a narrow chart (90 days on a phone), a column is under 24 wide (2.5.8). Each column\'s target is the whole height of the chart and its whole share of the width, a press shows its tooltip and a sideways slide moves it along the columns, and the table lists every value with a full-width row each.'],
+  },
+  BarList: {
+    meets: {
+      '1.1.1': 'The bars are hidden from a screen reader and every one has its words: the name, its Tag if it has one, and the number ("12 visits").',
+      '1.3.1': 'A list (role="list") named by the label: an ol when the bars are ranked by value, the largest first, a ul in the order given; each item its name, then its number.',
+      '1.4.1': 'One series in one colour, so colour carries no meaning to miss: each bar\'s length is also written as its number at the tip.',
+      '1.4.3': 'The names and the numbers are the theme\'s text colour, the empty line muted text: every theme checks them at 4.5:1.',
+      '1.4.10': 'Nothing scrolls sideways at 320 wide: in a column under 22rem the name sits over its bar, and a long name, an address, wraps.',
+      '1.4.11': 'Every bar is 4.2:1 or more against the page and against a Panel in all seven themes (ColumnChart\'s colour).',
+      '2.1.1': 'Every link and the "Show all" button are reached with Tab and work with Enter.',
+      '2.4.7': 'Links and the "Show all" button show their focus ring (Link\'s and Button\'s).',
+      '4.1.2': '"Show all" is a button named by its words ("Show all 11", then "Show fewer"), with aria-expanded and aria-controls naming the list it opens.',
+    },
   },
   ToastHost: {
     meets: {
