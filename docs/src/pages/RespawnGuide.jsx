@@ -137,6 +137,21 @@ app.append(spawn({
 }));`,
   },
   {
+    name: 'ThemeSwatch',
+    about: 'A theme, drawn small in its own colors. Several themes make a fan; label names it when no name is beside it.',
+    code: `import { ThemeSwatch, spawn } from '@nurvus/ui/respawn';
+
+app.append(spawn({
+  style: { display: 'flex', alignItems: 'center', gap: 16 },
+  children: [
+    ThemeSwatch({ theme: 'paper' }),
+    ThemeSwatch({ theme: 'newsprint' }),
+    ThemeSwatch({ theme: ['paper', 'dopamine', 'newsprint'], label: 'Paper, Dopamine or Newsprint' }),
+    ThemeSwatch({ theme: 'outworld', size: 'large', label: 'Outworld' }),
+  ],
+}));`,
+  },
+  {
     name: 'EmptyState',
     about: 'What an empty list shows: the fact, why, and the way out.',
     code: `import { Button, EmptyState } from '@nurvus/ui/respawn';
@@ -832,7 +847,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
+  Avatar: '<span>', ThemeSwatch: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {

@@ -59,3 +59,30 @@ const Person = () => {
 ```
 
 Name the group: `role="radiogroup"` and `aria-label` on the row (or a `<fieldset>` and its `<legend>`).
+
+### With a Picture
+
+`media` puts a small picture before the words (above them when compact): a [ThemeSwatch](#/Components/ThemeSwatch) for a theme, an [Avatar](#/Components/Avatar) for a person. The title still says what it is, so the picture is hidden from screen readers. For a theme, `emphasis="outline"` keeps the card's own ground around the swatch, so its colors read true; the whole pattern is Patterns › [Choose a Theme](#/Patterns/Choose%20a%20theme).
+
+```jsx
+import React from 'react';
+import { Avatar, Layout, OptionCard, ThemeSwatch } from '@nurvus/ui';
+
+const Pictures = () => {
+  const [theme, setTheme] = React.useState('paper');
+  const [who, setWho] = React.useState('mara');
+  return (
+    <Layout display="flex" flexDirection="column" itemSpacing={ 16 } style={ { maxWidth: 460 } }>
+      <Layout role="radiogroup" aria-label="Theme" display="flex" itemSpacing={ 8 }>
+        <OptionCard emphasis="outline" name="oc-theme" value="paper" media={ <ThemeSwatch theme="paper" /> } title="Paper" description="Warm paper, one blue" checked={ theme === 'paper' } onChange={ setTheme } />
+        <OptionCard emphasis="outline" name="oc-theme" value="newsprint" media={ <ThemeSwatch theme="newsprint" /> } title="Newsprint" description="Black ink, a yellow highlighter" checked={ theme === 'newsprint' } onChange={ setTheme } />
+      </Layout>
+      <Layout role="radiogroup" aria-label="Who has it?" display="flex" flexDirection="column" itemSpacing={ 8 }>
+        <OptionCard name="oc-who" value="mara" media={ <Avatar size="small" name="Mara Okafor" /> } title="Mara Okafor" checked={ who === 'mara' } onChange={ setWho } />
+        <OptionCard name="oc-who" value="theo" media={ <Avatar size="small" name="Theo" /> } title="Theo" checked={ who === 'theo' } onChange={ setWho } />
+      </Layout>
+    </Layout>
+  );
+};
+<Pictures />
+```

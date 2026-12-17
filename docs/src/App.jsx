@@ -17,6 +17,7 @@ import SpacingSizes from './pages/SpacingSizes';
 import Writing from './pages/Writing';
 import Actions from './pages/Actions';
 import AddSlot from './pages/AddSlot';
+import ChooseTheme from './pages/ChooseTheme';
 import ShotList from './pages/ShotList';
 import Loading from './pages/Loading';
 import Typography from './pages/Typography';
@@ -60,6 +61,7 @@ function resolve(route) {
   // 15 Dec 2026 (John, of FieldRun's run page loading: the page skeleton, at once, at least 400 ms, a 300 ms fade).
   if (section === 'Patterns' && name === 'Loading' && !kind) return { page: <Loading />, title: name, current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Add slot' && !kind) return { page: <AddSlot />, title: 'Add Slot', current: href('Patterns', name) };
+  if (section === 'Patterns' && name === 'Choose a theme' && !kind) return { page: <ChooseTheme />, title: 'Choose a Theme', current: href('Patterns', name) };
   // FieldRun's capture flows (John, 13 Dec 2026: "Make sure these work flows are all documented on NURVUS styleguide"). #/Guides/Shot list works too.
   if ((section === 'Patterns' || section === 'Guides') && name === 'Shot list' && !kind) return { page: <ShotList />, title: 'Shot List', current: href('Patterns', name) };
   if (section === 'Foundations' && name === 'Spacing' && !kind) return { page: <Spacing />, title: name, current: href('Foundations', name) };

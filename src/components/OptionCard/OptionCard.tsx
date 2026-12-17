@@ -14,6 +14,8 @@ export interface OptionCardProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   description?: string;
   /** An icon before the title (above the words when compact). */
   icon?: IconName;
+  /** A small picture before the words (above them when compact): a ThemeSwatch for a theme, an Avatar for a person. It says nothing to screen readers by itself: the title does. */
+  media?: React.ReactNode;
   /** Chosen or not, when you hold the value (pair with onChange). */
   checked?: boolean;
   /** Called with its value when it is chosen, and the event. */
@@ -46,6 +48,7 @@ export default function OptionCard({
   title,
   description,
   icon,
+  media,
   compact = false,
   emphasis = 'fill',
   onChange,
@@ -61,6 +64,7 @@ export default function OptionCard({
         onChange={ (e) => onChange?.(e.target.value, e) }
         { ...restProps }
       />
+      { media ? <span className="option-card-media">{ media }</span> : null }
       { compact ? null : glyph }
       <span className="option-card-text">
         <span className="option-card-title">{ compact ? glyph : null }{ title }</span>

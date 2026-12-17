@@ -124,6 +124,7 @@ try {
     ['actions', 'Actions', 'Actions', ['Patterns', 'Actions'], 'Where buttons go: the action first, removes, confirms, sheets'],
     ['loading', 'Loading', 'Loading', ['Patterns', 'Loading'], 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader'],
     ['add-slot', 'Add Slot', 'AddSlot', ['Patterns', 'Add slot'], 'A dashed + the size of a thumbnail, right after the pictures it adds to'],
+    ['choose-a-theme', 'Choose a Theme', 'ChooseTheme', ['Patterns', 'Choose a theme'], 'Each theme drawn in its own colors, Surprise me, and what happens'],
     ['shot-list', 'Shot List', 'ShotList', ['Patterns', 'Shot list'], 'FieldRun\'s capture screen: shots, uploads, retakes, review and send'],
     ['add-a-component', 'Add a Component', 'AddComponent', ['Contributing', 'Add a component'], 'For people building the library'],
   ];

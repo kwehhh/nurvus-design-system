@@ -448,6 +448,12 @@ export const COMPONENT_A11Y = {
       '1.4.3': 'The default and muted tones are 4.5:1 or more in every theme. The subtle tone is 3:1: keep it for large text and hints.',
     },
   },
+  ThemeSwatch: {
+    meets: {
+      '1.1.1': 'Hidden from screen readers by default, because the theme\'s name is written beside it; with a label it is read as an image with that name.',
+    },
+    note: 'Not a control: in a choice, the OptionCard around it is the target, takes the focus, and its title names the theme.',
+  },
   Title: {
     meets: {
       '1.3.1': 'Real headings (<h1> to <h6>), so the page\'s outline is there for screen readers.',

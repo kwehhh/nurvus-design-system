@@ -1,0 +1,68 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// A theme, drawn small (from WordMe.sh's account panel, 17 Dec 2026). Every
+// color is a role, read inside the page's own [data-theme], so each page shows
+// its theme: the background with the theme's control edge (border-strong),
+// a card (surface, its hairline border) top left, a dot of accent-fill bottom
+// right. Sizes on the 4px grid: 32 × 24, 40 × 32, 64 × 48; the parts in
+// percents, so they keep their places at every size.
+.#{$cls-prefix}.theme-swatch {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 2.5rem;
+  height: 2rem;
+  vertical-align: middle;
+
+  &[data-size="small"] { width: 2rem; height: 1.5rem; }
+  &[data-size="large"] { width: 4rem; height: 3rem; }
+
+  .theme-swatch-page {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--nv-border-strong);
+    border-radius: $--radius--8;
+    background: var(--nv-bg);
+  }
+
+  &[data-size="small"] .theme-swatch-page { border-radius: $--radius--4; }
+  &[data-size="large"] .theme-swatch-page { border-radius: $--radius--12; }
+
+  .theme-swatch-card {
+    position: absolute;
+    top: 15.625%;
+    left: 12.5%;
+    box-sizing: border-box;
+    width: 50%;
+    height: 46.875%;
+    border: 1px solid var(--nv-border);
+    border-radius: $--radius--4;
+    background: var(--nv-surface);
+  }
+
+  .theme-swatch-ink {
+    position: absolute;
+    right: 12.5%;
+    bottom: 15.625%;
+    width: 27.5%;
+    aspect-ratio: 1;
+    border-radius: $--radius--full;
+    background: var(--nv-accent-fill);
+  }
+
+  // Several: a fan from top left to bottom right, each page 60% wide and 75%
+  // tall, the first one under the rest.
+  &:not([data-count="1"]) .theme-swatch-page {
+    inset: auto;
+    top: calc(25% * var(--theme-swatch-i) / (var(--theme-swatch-n) - 1));
+    left: calc(40% * var(--theme-swatch-i) / (var(--theme-swatch-n) - 1));
+    width: 60%;
+    height: 75%;
+    border-radius: $--radius--4;
+  }
+
+  &[data-size="large"]:not([data-count="1"]) .theme-swatch-page { border-radius: $--radius--8; }
+}

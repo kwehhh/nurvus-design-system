@@ -13,6 +13,8 @@ export interface OptionCardProps extends ElementProps {
   description?: string;
   /** An icon before the title. */
   icon?: IconName;
+  /** A small picture before the words (above them when compact): a ThemeSwatch, an Avatar. */
+  media?: Node;
   /** Chosen or not. */
   checked?: boolean;
   /** Called with its value when it is chosen, and the event. */
@@ -29,7 +31,7 @@ export interface OptionCardProps extends ElementProps {
 
 /** One choice of a few, as plain DOM: the same radio-in-a-card as the React OptionCard. Other props go on the <input>. */
 export default function OptionCard(props: OptionCardProps): NurvusElement<HTMLLabelElement, OptionCardProps> {
-  return updatable(({ title, description, icon, checked, onChange, compact = false, emphasis = 'fill', className, ...rest }: OptionCardProps, keep) => {
+  return updatable(({ title, description, icon, media, checked, onChange, compact = false, emphasis = 'fill', className, ...rest }: OptionCardProps, keep) => {
     const input = spawn<HTMLInputElement>({ ...rest, tag: 'input', type: 'radio', className: classNames('option-card-input', CONSTANT.CLASS_PREFIX) });
     // The attribute as well as the state, as React writes it (checked=""): form.reset() and [checked] agree.
     input.defaultChecked = Boolean(checked);
@@ -46,6 +48,7 @@ export default function OptionCard(props: OptionCardProps): NurvusElement<HTMLLa
       'data-emphasis': emphasis,
       children: [
         input,
+        media ? { tag: 'span', className: 'option-card-media', children: media } : null,
         compact ? null : glyph,
         { tag: 'span', className: 'option-card-text', children: [
           { tag: 'span', className: 'option-card-title', children: [compact ? glyph : null, title] },
