@@ -105,6 +105,8 @@ export { default as Calendar } from './components/Calendar/Calendar';
 export type { CalendarProps, CalendarMark, CalendarView, CalendarLegend } from './components/Calendar/Calendar';
 export { default as Heatmap } from './components/Heatmap/Heatmap';
 export type { HeatmapProps, HeatmapMark, HeatmapLegend } from './components/Heatmap/Heatmap';
+export { default as ColumnChart } from './components/ColumnChart/ColumnChart';
+export type { ColumnChartProps, ColumnChartDatum, ColumnChartKeyForm } from './components/ColumnChart/ColumnChart';
 export { default as ToastHost, toast, TOAST_MS } from './components/ToastHost/ToastHost';
 export type { ToastHostProps, ToastTone } from './components/ToastHost/ToastHost';
 export { default as Sheet } from './components/Sheet/Sheet';

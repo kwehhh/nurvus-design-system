@@ -122,6 +122,8 @@ export { default as Calendar } from './Calendar';
 export type { CalendarProps, CalendarMark, CalendarLegend } from './Calendar';
 export { default as Heatmap } from './Heatmap';
 export type { HeatmapProps, HeatmapMark, HeatmapLegend } from './Heatmap';
+export { default as ColumnChart } from './ColumnChart';
+export type { ColumnChartProps, ColumnChartDatum, ColumnChartKeyForm } from './ColumnChart';
 export { default as ToastHost, toast, TOAST_MS } from './ToastHost';
 export type { ToastHostProps, ToastTone } from './ToastHost';
 export { default as Sheet } from './Sheet';

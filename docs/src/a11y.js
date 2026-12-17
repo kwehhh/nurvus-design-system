@@ -228,6 +228,20 @@ export const COMPONENT_A11Y = {
     },
     gaps: ['On a phone, three months side by side make a day about 12 square, under 24 (2.5.8). A press always lands on a day (its box takes the gap too), shows its tooltip above the finger, a sideways slide moves along the days and letting go chooses one; the page lists what falls on it below. Where a day must be 24, give the heatmap the width (a day is 24 in a month 168 wide) or fewer months.'],
   },
+  ColumnChart: {
+    meets: {
+      '1.1.1': 'The picture has its words: every column is a list item that says its key and its value ("Wednesday, December 17, 2026: 5 people"), and the table under it holds every number.',
+      '1.3.1': 'The columns are a list (role="list") named by the chart\'s label, in order; the table has the label as its caption, column headers and a row header for each key.',
+      '1.4.1': 'One series in one colour, so colour carries no meaning to miss; the column under the pointer or the focus is darker or brighter and also has its tooltip and its focus ring.',
+      '1.4.3': 'The numbers on the left, the labels under the columns and the table are the theme\'s text and muted text: every theme checks them at 4.5:1. The tooltip is Tooltip\'s inverted pair.',
+      '1.4.11': 'Every column is 4.2:1 or more against the page and against a Panel in all seven themes, and 6.6:1 under the pointer or the focus.',
+      '1.4.13': 'The tooltip: Esc hides it without moving the focus and it stays hidden until the pointer moves; the pointer can move onto it; it stays until the pointer or the focus leaves.',
+      '2.1.1': 'Every column is reached by the keys alone: ← and → by a column, Home and End to the ends; the table opens with Enter or Space on its summary.',
+      '2.4.3': 'One tab stop for all the columns, then the table\'s summary.',
+      '2.4.7': 'A 2px accent ring round the focused column and round the table\'s summary.',
+    },
+    gaps: ['With many columns in a narrow chart (90 days on a phone), a column is under 24 wide (2.5.8). Each column\'s target is the whole height of the chart and its whole share of the width, a press shows its tooltip and a sideways slide moves it along the columns, and the table lists every value with a full-width row each.'],
+  },
   ToastHost: {
     meets: {
       '1.4.1': 'The words say success or failure; the icon and the edge only support them.',

@@ -1,0 +1,185 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// ColumnChart (17 Dec 2026, from johnyagiz.dev's private stats page, "People per day"; John: "How did you do the CHART?
+// can you create that as a component on NURVUS as well"). Columns from a baseline, one for each key.
+//
+// The chart rules: one series, so one colour and no legend: the theme's accent with 12% of the page in it. The chart
+// colour check (lightness band, chroma, contrast; the dataviz validator) passes in all seven themes with it, where the
+// accent alone is too light for a chart on Arcane and Outworld (L 0.72 and 0.75 over a 0.70 top); 4.23:1 or more
+// against a Panel, 4.63 against the page (measured). Under the pointer or the focus a column goes past the accent toward the
+// text, darker on a light theme and brighter on a dark one (6.6:1 or more). Columns at most 24 wide, 4 round at the top and square on the
+// baseline, at least 2 apart (the card shows between them). Lines at whole numbers are hairlines in the border colour,
+// the baseline in border-strong; the numbers and the labels under the columns are muted text, never the accent.
+.#{$cls-prefix}.column-chart {
+  --column-chart-bar: color-mix(in srgb, var(--nv-accent) 88%, var(--nv-bg));
+  --column-chart-active: color-mix(in srgb, var(--nv-accent) 75%, var(--nv-text));
+  position: relative;
+  color: var(--nv-text);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+
+  // The numbers on the left take the gutter (as wide as the longest, in ch, and 8 more); the columns the rest.
+  .column-chart-plot {
+    position: relative;
+    height: var(--column-chart-height, 160px);
+    margin-left: calc(var(--column-chart-gutter, 2ch) + #{$--space--8});
+    // A sideways slide over the columns is the chart's (it moves the tooltip along them); up and down still scroll.
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .column-chart-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .column-chart-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    border-top: 1px solid var(--nv-border);
+
+    &:first-child { border-top-color: var(--nv-border-strong); }
+  }
+
+  .column-chart-tick {
+    position: absolute;
+    right: calc(100% + #{$--space--8});
+    top: 0;
+    transform: translateY(-50%);
+    color: var(--nv-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .column-chart-cols {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--column-chart-n, 1), minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Each column's box is the whole height of the plot (the target, bigger than the column), its column at its foot.
+  .column-chart-col {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    cursor: default;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus { outline: none; }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 1px; border-radius: $--radius--4; }
+  }
+
+  .column-chart-bar {
+    display: block;
+    width: min(24px, calc(100% - 2px));
+    min-height: 2px;
+    border-radius: $--radius--4 $--radius--4 0 0;
+    background: var(--column-chart-bar);
+  }
+
+  .column-chart-col[data-zero] .column-chart-bar { min-height: 0; }
+  .column-chart-col[data-active] .column-chart-bar { background: var(--column-chart-active); }
+
+  // Words for a screen reader only (each column's, the table's caption).
+  .column-chart-say {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // A few labels under the columns (each one up to seven; more, the first, the middle and the last); the ends stay inside.
+  .column-chart-axis {
+    position: relative;
+    height: 1.25rem;
+    margin: $--space--4 0 0 calc(var(--column-chart-gutter, 2ch) + #{$--space--8});
+    color: var(--nv-text-muted);
+    white-space: nowrap;
+  }
+
+  .column-chart-label {
+    position: absolute;
+    top: 0;
+
+    &[data-align="center"] { transform: translateX(-50%); }
+    &[data-align="start"] { left: 0; }
+    &[data-align="end"] { right: 0; }
+  }
+
+  .column-chart-empty {
+    margin: 0;
+    padding: $--space--24 0;
+    color: var(--nv-text-muted);
+    text-align: center;
+  }
+
+  // Every number, folded away: the summary is the browser's own button (Enter or Space opens it).
+  .column-chart-table {
+    margin-top: $--space--12;
+
+    > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: $--space--4;
+      min-height: 24px;
+      border-radius: $--radius--4;
+      color: var(--nv-text-muted);
+      cursor: pointer;
+
+      list-style: none;
+
+      // A small chevron, turned down when open (the browser's own marker goes with display: inline-flex).
+      &::-webkit-details-marker { display: none; }
+      &::before {
+        content: "";
+        width: 0.375rem;
+        height: 0.375rem;
+        margin: 0 0.25rem 0 0.125rem;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(-45deg);
+        transition: transform 0.15s ease;
+      }
+
+      &:hover { color: var(--nv-text); }
+      &:focus { outline: none; }
+      &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+    }
+
+    &[open] > summary::before { transform: rotate(45deg); }
+
+    > .table { margin-top: $--space--8; }
+
+    // A row's key in plain weight (a row header still); the numbers on the right, their digits lined up.
+    tbody th { font-weight: 400; }
+    th:last-child,
+    td { text-align: right; font-variant-numeric: tabular-nums; }
+
+    @media (prefers-reduced-motion: reduce) {
+      > summary::before { transition: none; }
+    }
+  }
+
+  // The tooltip: NURVUS's Tooltip bubble, one for the chart, put over the column by src/columnChart.ts.
+  .column-chart-tip {
+    position: absolute;
+    z-index: 1100;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+}

@@ -45,5 +45,6 @@ import './components/DropZone/DropZone.scss';
 import './components/OptionCard/OptionCard.scss';
 import './components/DateField/DateField.scss';
 import './components/Heatmap/Heatmap.scss';
+import './components/ColumnChart/ColumnChart.scss';
 import './components/ToastHost/ToastHost.scss';
 import './components/Sheet/Sheet.scss';
