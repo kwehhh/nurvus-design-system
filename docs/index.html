@@ -19,7 +19,7 @@
     <meta name="twitter:description" content="A modern React design system for building beautiful, accessible interfaces that feel alive.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <!-- This site keeps no memory between visits (the owner's call, 2026-12-01): every visit starts
-         on Apollo White, motion playing, the sidebar shown with its sections at their defaults, React.
+         on the device's Day or Night (below, since 2026-12-16; Apollo White before), motion playing, the sidebar shown with its sections at their defaults, React.
          Choices last while you move around the site and end with a reload. Until then, localStorage
          remembered (last in 736a14f, to bring any back):
            nurvus.theme           the theme (Day/Night switch, Themes menu, "Use ... for the whole site";
@@ -36,8 +36,30 @@
         ['nurvus.theme', 'nurvus-theme', 'nurvus.docs.motion', 'nurvus.docs.nav', 'nurvus.docs.sections',
           'nurvus.docs.framework', 'nurvus.docs.navButton'].forEach(function (k) { localStorage.removeItem(k); });
       } catch (e) { /* storage blocked: nothing saved either */ }
-      // data-mode: light or dark, so the site can style both kinds (ThemeSwitcher keeps it in step).
-      document.documentElement.setAttribute('data-mode', 'light');
+      // Day or Night comes from the device's own Light / Dark setting (John, 16 Dec 2026: "can the default initial
+      // state be system level?"): Dark → Tokyo Neon (night), Light → Apollo White (day), set here so the first paint is
+      // already right. While the page is open it keeps following the device (Auto flips at sunset) until the visitor
+      // picks a theme: the Day / Night switch, the Themes menu and every "Use …" button go through setTheme, which fires
+      // nurvus:themechange (THEME_CHANGE_EVENT) on <html>. This script sets the attribute itself, so it never fires it.
+      // Nothing is saved: the device's setting is the only memory.
+      (function () {
+        var root = document.documentElement;
+        var dark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        var follow = function () {
+          var night = !!(dark && dark.matches);
+          if (night) root.setAttribute('data-theme', 'tokyo-neon'); else root.removeAttribute('data-theme');
+          // data-mode: light or dark, so the site can style both kinds (ThemeSwitcher keeps it in step).
+          root.setAttribute('data-mode', night ? 'dark' : 'light');
+        };
+        follow();
+        if (!dark || !dark.addEventListener) return;
+        dark.addEventListener('change', follow);
+        document.addEventListener('nurvus:themechange', function chosen(event) {
+          if (event.target !== root) return; // a theme set on one part of a page is not the site's
+          dark.removeEventListener('change', follow);
+          document.removeEventListener('nurvus:themechange', chosen);
+        });
+      })();
     </script>
   </head>
   <body>

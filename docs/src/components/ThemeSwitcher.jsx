@@ -30,7 +30,8 @@ function useSiteTheme() {
  * side: a dark theme to Apollo White, a light one to Tokyo Neon. Screen
  * readers hear "Dark mode, switch, off"; the tooltip says where it goes.
  * It also keeps data-mode="light|dark" on <html> (the site styles the two
- * kinds apart). Nothing is saved: every visit starts on Apollo White (index.html).
+ * kinds apart). Nothing is saved: every visit starts on the device's Light /
+ * Dark setting, and follows it until the visitor picks (index.html).
  */
 export default function ThemeToggle() {
   React.useEffect(() => {
