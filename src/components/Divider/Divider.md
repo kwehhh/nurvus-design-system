@@ -31,10 +31,10 @@ import { Divider, Text } from '@nurvus/ui';
 ```jsx
 import { Button, Divider } from '@nurvus/ui';
 
-<div style={ { maxWidth: 360 } }>
-  <Button type="primary" block>Sign In</Button>
+<div style={ { display: 'grid', maxWidth: 360 } }>
+  <Button type="primary">Sign In</Button>
   <Divider spacing={ 16 } label="or" labelAlign="center" />
-  <Button type="secondary" block>Email Me a Sign-In Link</Button>
+  <Button type="secondary">Email Me a Sign-In Link</Button>
 </div>
 ```
 
