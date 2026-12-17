@@ -45,15 +45,18 @@ const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort
     default: p.defaultValue ? p.defaultValue.value : undefined,
     description: (p.description || '').trim(),
   }));
+  // Its docs section: "@category Visualizations" in its docblock for a chart (17 Dec 2026), Components without one.
+  const category = ((doc.description || '').match(/^@category\s+(\w+)/m) || [])[1] || 'Components';
   return {
     name,
+    category,
     description: (doc.description || '').replace(/^@\w+.*$/gm, '').trim(),
     props,
     parseError: doc.parseError || undefined,
     markdown: fs.existsSync(md) ? fs.readFileSync(md, 'utf8') : '',
     // Respawn: the same component as plain DOM, when the package has one.
     respawn: new RegExp(`\\b${name}\\b`).test(respawnIndex),
-    url: page('Components', name),
+    url: page(category, name),
   };
 });
 

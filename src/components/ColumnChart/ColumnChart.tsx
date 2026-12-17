@@ -49,6 +49,8 @@ export interface ColumnChartProps extends React.HTMLAttributes<HTMLDivElement> {
  * columns. Every column says its number in words (a screen reader, and a tooltip under the pointer or the focus), and
  * a table under the chart holds every number, so the tooltip only adds. The columns are a list named by `label` with one
  * tab stop: ← → move along them, Home and End go to the ends.
+ *
+ * @category Visualizations
  */
 export default function ColumnChart({
   data,

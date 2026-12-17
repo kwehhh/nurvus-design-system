@@ -3,6 +3,7 @@ import { Button, Tag } from '@nurvus/ui';
 import CodeEditor from './CodeEditor';
 import { compileExample } from './compile';
 import { href } from '../router';
+import { sectionOf } from '../framework';
 
 /** Catches render errors in an example, so one broken example can't take the page down. */
 class ErrorBoundary extends React.Component {
@@ -103,7 +104,7 @@ export default function Example({ owner, index, code: original, mode = 'live', i
             </>
           ) }
           { index !== undefined && (
-            <a className="dx-example-isolate" href={ href('Components', owner, 'example', String(index)) }>Open isolated</a>
+            <a className="dx-example-isolate" href={ href(sectionOf(owner), owner, 'example', String(index)) }>Open isolated</a>
           ) }
         </div>
       ) }

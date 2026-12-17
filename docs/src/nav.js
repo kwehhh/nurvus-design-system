@@ -6,7 +6,7 @@ import { componentHref } from './framework';
 
 /**
  * The sidebar. People using the library first (Get started, Foundations,
- * Themes, Components, then Patterns: how components are put together and
+ * Themes, Components, Visualizations (the charts), then Patterns: how components are put together and
  * what their words say); people building it last (Contributing). A section
  * without an href is a plain heading. `divider` draws a hairline above an item.
  * Components are listed once; each links to its React or Respawn page,
@@ -59,7 +59,15 @@ export function navSections(framework = 'react') {
       id: 'components',
       name: 'Components',
       href: href('Components'),
-      items: components.map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description })),
+      items: components.filter((c) => c.category !== 'Visualizations').map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description })),
+    },
+    // 17 Dec 2026 (John, of ColumnChart: "throw it under a Visualizations category… easier to follow.. and different
+    // 'dom space'"): the charts, components all the same (React and Respawn), in their own section and address.
+    {
+      id: 'visualizations',
+      name: 'Visualizations',
+      href: href('Visualizations'),
+      items: components.filter((c) => c.category === 'Visualizations').map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description })),
     },
     {
       id: 'patterns',

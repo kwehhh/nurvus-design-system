@@ -53,6 +53,9 @@ const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n+/g, ' ');
 class ToolError extends Error {}
 
 // Tools --------------------------------------------------------------------
+// A component's line in list_components.
+const line = (c) => `- **${c.name}**: ${c.description.split('\n')[0] || '(no description)'}${c.respawn ? ' (also Respawn)' : ''}`;
+
 const TOOLS = [
   {
     name: 'list_components',
@@ -62,8 +65,12 @@ const TOOLS = [
     run: () => [
       `# @nurvus/ui components (${data.components.length})`,
       '',
-      ...data.components.map((c) => `- **${c.name}**: ${c.description.split('\n')[0] || '(no description)'}${c.respawn ? ' (also Respawn)' : ''}`),
+      // The charts last, under their own heading, as the docs' sidebar has them (Visualizations).
+      ...data.components.filter((c) => c.category !== 'Visualizations').map(line),
       '',
+      ...(data.components.some((c) => c.category === 'Visualizations')
+        ? ['## Visualizations (charts)', '', ...data.components.filter((c) => c.category === 'Visualizations').map(line), '']
+        : []),
       'Import from `@nurvus/ui` (React) or `@nurvus/ui/respawn` (plain DOM). Call get_component for props, rules and examples.',
     ].join('\n'),
   },

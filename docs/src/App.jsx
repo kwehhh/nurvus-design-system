@@ -92,9 +92,12 @@ function resolve(route) {
     if (theme) return { page: <ThemePage key={ theme.id } id={ theme.id } />, title: theme.name, current: href('Themes', name) };
   }
   if (section === 'Components' && !name) return { page: <ComponentsIndex />, title: 'Components', current: href('Components'), anchor: false };
-  if (section === 'Components' && name) {
-    const component = components.find((c) => c.name === name);
-    if (component && !kind) return { page: <ComponentPage key={ component.name } component={ component } />, title: name, current: href('Components', name), framework: 'react' };
+  // The charts (John, 17 Dec 2026: "throw it under a Visualizations category"): their own index and address.
+  if (section === 'Visualizations' && !name) return { page: <ComponentsIndex section="Visualizations" />, title: 'Visualizations', current: href('Visualizations'), anchor: false };
+  // A component's page is in its own section; a chart's first address (#/Components/ColumnChart) still opens it.
+  if ((section === 'Components' || section === 'Visualizations') && name) {
+    const component = components.find((c) => c.name === name && (c.category === section || section === 'Components'));
+    if (component && !kind) return { page: <ComponentPage key={ component.name } component={ component } />, title: name, current: href(component.category, name), framework: 'react' };
     if (component && kind === 'example' && index !== undefined) return { isolated: <IsolatedExample component={ component } index={ Number(index) } />, title: `${name} example ${index}` };
   }
   return { page: <NotFound path={ route } />, title: 'Not Found', current: null, anchor: false };

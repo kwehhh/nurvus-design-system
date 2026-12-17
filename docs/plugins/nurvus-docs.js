@@ -48,6 +48,9 @@ export default function nurvusDocs({ root }) {
       });
       return {
         name,
+        // Its sidebar section: "@category Visualizations" in its docblock puts a chart there (17 Dec 2026, John:
+        // "throw it under a Visualizations category… easier to follow"); Components without one.
+        category: ((doc.description || '').match(/^@category\s+(\w+)/m) || [])[1] || 'Components',
         // JSDoc tags (@returns …) are for code readers, not the docs page.
         description: (doc.description || '').replace(/^@\w+.*$/gm, '').trim(),
         props: doc.props || {},

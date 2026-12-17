@@ -1,4 +1,5 @@
 import React from 'react';
+import { components } from 'virtual:nurvus-docs';
 import { href } from './router';
 
 // One list of components, two ways to use each: React or Respawn. The docs
@@ -37,5 +38,14 @@ export function useFramework() {
   return framework;
 }
 
+/**
+ * The section a component's React page is in: Visualizations for a chart ("@category Visualizations" in its
+ * docblock; John, 17 Dec 2026: "throw it under a Visualizations category… easier to follow"), Components for the rest.
+ */
+export const sectionOf = (name) => (components.find((c) => c.name === name) || {}).category || 'Components';
+
+/** A component's React page: #/Components/Button, #/Visualizations/ColumnChart. */
+export const reactHref = (name) => href(sectionOf(name), name);
+
 /** A component's page in one framework. */
-export const componentHref = (name, framework) => (framework === 'respawn' ? href('Respawn', name) : href('Components', name));
+export const componentHref = (name, framework) => (framework === 'respawn' ? href('Respawn', name) : reactHref(name));

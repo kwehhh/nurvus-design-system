@@ -3,7 +3,7 @@ import { Callout, Tag } from '@nurvus/ui';
 import { components } from 'virtual:nurvus-docs';
 import changelog from '../changelog.json';
 import { useLatestVersion } from '../components/Header';
-import { href } from '../router';
+import { reactHref } from '../framework';
 import './Changelog.scss';
 
 const GITHUB = `https://github.com/${changelog.repo}`;
@@ -20,7 +20,7 @@ const AREA = { site: 'Docs site', mcp: 'MCP server', ci: 'Publishing', other: 'R
 
 /** The components a change touched, each a link to its page; past six, the rest behind "and N more". */
 function Components({ names }) {
-  const links = names.map((name) => (known.has(name) ? <a key={ name } href={ href('Components', name) }>{ name }</a> : <span key={ name }>{ name }</span>));
+  const links = names.map((name) => (known.has(name) ? <a key={ name } href={ reactHref(name) }>{ name }</a> : <span key={ name }>{ name }</span>));
   const join = (list) => list.map((link, i) => <React.Fragment key={ i }>{ i > 0 && ', ' }{ link }</React.Fragment>);
   if (links.length <= 6) return <span className="cl-components">{ join(links) }</span>;
   return (

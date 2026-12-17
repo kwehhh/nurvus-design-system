@@ -6,7 +6,7 @@ import ComponentSwitch from '../components/ComponentSwitch';
 import A11yTags from '../components/A11yTags';
 import MEASURED from '../components/MeasuredPages';
 import { parseExamples, blockMarkdown, splitLede } from '../examples/markdown';
-import { href } from '../router';
+import { reactHref } from '../framework';
 
 /* eslint-disable react/no-danger -- the HTML is our own .md / docblocks */
 
@@ -98,7 +98,7 @@ export function IsolatedExample({ component, index }) {
   const example = examples[index];
   return (
     <div className="dx-isolated-page">
-      <a className="dx-isolated-back" href={ href('Components', component.name) }>← { component.name }</a>
+      <a className="dx-isolated-back" href={ reactHref(component.name) }>← { component.name }</a>
       { example
         ? <Example owner={ component.name } index={ index } code={ example.code } mode="noeditor" isolated />
         : <Text as="p" variant="body">{ component.name } has no example { index }.</Text> }
