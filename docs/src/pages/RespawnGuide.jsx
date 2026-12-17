@@ -446,6 +446,27 @@ const again = Button({
 app.append(spawn({ style: { maxWidth: '20rem' }, children: tile }), spawn({ style: { marginTop: '12px' }, children: again }));`,
   },
   {
+    name: 'LineChart',
+    about: 'A line through one value for each key, with ColumnChart\'s scale, words, keys, tooltip and table. update({ data }) redraws it in place and keeps the tab stop on the same point.',
+    code: `import { Button, LineChart, spawn } from '@nurvus/ui/respawn';
+
+const hours = () => Array.from({ length: 24 }, (_, h) => ({ key: String(h).padStart(2, '0'), value: Math.round(Math.random() * 20) }));
+const chart = LineChart({
+  label: 'Requests by hour',
+  data: hours(),
+  keyName: 'Hour',
+  valueName: 'Requests',
+  valueLabel: (n) => \`\${n} requests\`,
+  height: 140,
+});
+const again = Button({
+  type: 'secondary',
+  children: 'Another Day',
+  events: { click: () => chart.update({ data: hours() }) },
+});
+app.append(chart, spawn({ style: { marginTop: '12px' }, children: again }));`,
+  },
+  {
     name: 'Sheet',
     about: 'Rises from the foot of the screen. update({ visible }) slides it in place; focus goes in, and back to the button when it closes.',
     code: `import { Button, Sheet, TextField, spawn } from '@nurvus/ui/respawn';
@@ -869,13 +890,14 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
-  Avatar: '<span>', ThemeSwatch: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', StatTile: '<div> (its parts in <p>s)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
+  Avatar: '<span>', ThemeSwatch: '<span>', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', StatTile: '<div> (its parts in <p>s)', LineChart: '<div> (an <ol role="list"> of points over an <svg aria-hidden>, a <details> table)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
   Table: 'A sortable column\'s header is a button: a press rebuilds the table in place with the next sort (its column, turned round, then the order given), keeps it in sort, calls onSortChange(sort), and the focus stays on that header.',
   Heatmap: 'It keeps the focused day itself and the chosen one in value: a key or a choice rebuilds it in place, and the focus follows onto the day (after a press, its tooltip too). Choosing calls onChange(day). The tooltip under the pointer opens and closes in place.',
   BarList: 'It keeps "Show all" itself: pressed, it unfolds the rest in place, without a rebuild (the button\'s words and aria-expanded too), and update() keeps it unfolded.',
+  LineChart: 'ColumnChart\'s: it keeps the tab stop itself, the keys move it along the points without a rebuild, and update() keeps it on the same point (the last, if there are fewer now). The tooltip opens and closes in place.',
   ColumnChart: 'It keeps the tab stop itself: the keys move it along the columns without a rebuild, and update() keeps it on the same column (the last, if there are fewer now). The tooltip opens and closes in place.',
   Calendar: 'It keeps the focused day in month and the chosen one in value: a move or a choice rebuilds it in place, and the focus follows onto the day (or back to the month button). Choosing calls onChange(day); turning the month calls onMonthChange(YYYY-MM). Once on the page it draws the month wherever seven days of 44 fit (309 wide) and the week where they do not, and rebuilds in place when its width crosses that.',
   NavToggle: 'update({ open }) changes it in place (the bars animate); other changes rebuild it.',

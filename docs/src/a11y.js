@@ -266,6 +266,20 @@ export const COMPONENT_A11Y = {
       '1.4.11': 'A coloured arrow is 3:1 or more against its tile in every theme (Apollo White\'s green, 4.18:1, the least).',
     },
   },
+  LineChart: {
+    meets: {
+      '1.1.1': 'The picture has its words: every point is a list item that says its key and its value ("Thursday, December 17, 2026: 10 visits"), the line and the dots are hidden from a screen reader, and the table under it holds every number.',
+      '1.3.1': 'The points are a list (role="list") named by the chart\'s label, in order; the table has the label as its caption, column headers and a row header for each key.',
+      '1.4.1': 'One series in one colour, so colour carries no meaning to miss; the point under the pointer or the focus is larger and darker or brighter, with a hairline down the plot, its tooltip and its focus ring.',
+      '1.4.3': 'The numbers on the left, the labels under the chart and the table are the theme\'s text and muted text: every theme checks them at 4.5:1. The tooltip is Tooltip\'s inverted pair.',
+      '1.4.11': 'The line and its dots are ColumnChart\'s colour, 4.2:1 or more against the page and against a Panel in every theme, and the point under the pointer or the focus 6.6:1.',
+      '1.4.13': 'The tooltip: Esc hides it without moving the focus and it stays hidden until the pointer moves; the pointer can move onto it; it stays until the pointer or the focus leaves.',
+      '2.1.1': 'Every point is reached by the keys alone: ← and → by a point, Home and End to the ends; the table opens with Enter or Space on its summary.',
+      '2.4.3': 'One tab stop for all the points, then the table\'s summary.',
+      '2.4.7': 'A 2px accent ring round the focused point\'s box and round the table\'s summary.',
+    },
+    gaps: ['With many points in a narrow chart (90 days on a phone), a point\'s box is under 24 wide (2.5.8). Each box is the whole height of the chart and its whole share of the width, a press shows its tooltip and a sideways slide moves it along the points, and the table lists every value with a full-width row each.'],
+  },
   ToastHost: {
     meets: {
       '1.4.1': 'The words say success or failure; the icon and the edge only support them.',

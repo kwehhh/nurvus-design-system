@@ -130,6 +130,8 @@ export { default as ThemeSwatch } from './ThemeSwatch';
 export type { ThemeSwatchProps, ThemeSwatchSize } from './ThemeSwatch';
 export { default as StatTile } from './StatTile';
 export type { StatTileProps, StatTileUpIs } from './StatTile';
+export { default as LineChart } from './LineChart';
+export type { LineChartProps, LineChartDatum, LineChartKeyForm } from './LineChart';
 export { default as ToastHost, toast, TOAST_MS } from './ToastHost';
 export type { ToastHostProps, ToastTone } from './ToastHost';
 export { default as Sheet } from './Sheet';

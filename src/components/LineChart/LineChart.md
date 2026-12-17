@@ -1,0 +1,92 @@
+From johnyagiz.dev's private stats page and GoAccess's Time Distribution (John, 17 Dec 2026: "can you make a line chart similar to theirs?", then "YES do all this"). A line through one value for each key, smoothed, with a faint area under it: how something rises and falls over the hours of a day or the days of a month. `data` is the points in order, each a `key` (a day as `YYYY-MM-DD`, an hour, any name) and a `value`; `label` names the chart. It is [ColumnChart](#/Visualizations/ColumnChart) drawn as a line, with the same scale, words, keys, tooltip and table: every point says its number in words, to a screen reader and in a tooltip under the pointer or the keyboard's focus, and a table under the chart holds every number. Use a line when the shape over time is the point (when in the day, the trend over a month); use columns when each day's own number matters more.
+
+### Visits per Day
+Thirty days, made up: the points are drawn (31 or fewer), the area under the line is a faint wash of its colour. `valueLabel` puts the number in words for the tooltip and a screen reader ("3 visits"). Point at the chart for a tooltip and a hairline down to the axis, or Tab to it and use ← → (Home and End for the ends); "Show as a table" opens every number.
+```jsx
+import { LineChart } from '@nurvus/ui';
+
+// Made up: visits per day, 18 Nov – 17 Dec 2026.
+const VISITS = [3, 1, 2, 5, 4, 2, 1, 6, 5, 3, 4, 8, 7, 3, 5, 4, 2, 9, 6, 7, 4, 2, 5, 8, 6, 5, 3, 7, 6, 10];
+const data = VISITS.map((value, i) => ({ key: new Date(Date.UTC(2026, 10, 18 + i)).toISOString().slice(0, 10), value }));
+
+<LineChart
+  label="Visits per day"
+  data={ data }
+  valueLabel={ (n) => (n === 1 ? '1 visit' : `${n} visits`) }
+  keyName="Day"
+  valueName="Visits"
+  locale="en-US"
+/>
+```
+
+### By Hour, Like GoAccess
+The stats page's chart of requests by the hour they came in, Seattle time: GoAccess's Time Distribution, as a line. `keyLabel` writes a key for each place it goes: `axis` under the chart, `short` in the tooltip and the table, `full` for a screen reader.
+```jsx
+import { LineChart } from '@nurvus/ui';
+
+// Made up: requests by hour.
+const REQUESTS = [14, 12, 3, 0, 5, 7, 2, 0, 4, 2, 24, 1, 0, 8, 12, 7, 1, 16, 2, 5, 2, 14, 0, 3];
+const data = REQUESTS.map((value, h) => ({ key: String(h).padStart(2, '0'), value }));
+const clock = (h) => `${h % 12 || 12} ${h < 12 ? 'AM' : 'PM'}`;
+const hour = (key, form) => (form === 'axis' ? clock(+key) : form === 'short' ? `${clock(+key)} – ${clock((+key + 1) % 24)}` : `from ${clock(+key)} to ${clock((+key + 1) % 24)}`);
+
+<LineChart label="Requests by hour" data={ data } keyLabel={ hour } keyName="Hour" valueName="Requests" valueLabel={ (n) => `${n} requests` } height={ 140 } />
+```
+
+### Ninety Days
+Three months in the same width: with more than 31 points they are not drawn, only the line, and the point under the pointer or the focus shows. On a phone a press shows the tooltip over the point under the finger, and sliding left or right moves it along; the table has every day.
+```jsx
+import { LineChart } from '@nurvus/ui';
+
+// Made up: a quiet start, then busier.
+const data = Array.from({ length: 90 }, (_, i) => ({
+  key: new Date(Date.UTC(2026, 8, 19 + i)).toISOString().slice(0, 10),
+  value: Math.max(0, Math.round(2 + i / 12 + 3 * Math.sin(i / 3) + ((i * 7) % 5) - 2)),
+}));
+
+<LineChart label="People per day, 90 days" data={ data } valueLabel={ (n) => `${n} people` } valueName="People" locale="en-US" />
+```
+
+### Just the Line
+`area={ false }` leaves the wash out, and `dots={ false }` the points, but for the one under the pointer or the focus (`dots` draws them all, even past 31). `table={ false }` leaves the table out: then give the numbers on the page some other way.
+```jsx
+import { LineChart } from '@nurvus/ui';
+
+const data = [
+  { key: '2026-12-11', value: 12 }, { key: '2026-12-12', value: 18 }, { key: '2026-12-13', value: 9 },
+  { key: '2026-12-14', value: 22 }, { key: '2026-12-15', value: 17 }, { key: '2026-12-16', value: 25 },
+  { key: '2026-12-17', value: 14 },
+];
+
+<LineChart label="Visits per day" data={ data } area={ false } dots={ false } valueLabel={ (n) => `${n} visits` } valueName="Visits" locale="en-US" />
+```
+
+### Nothing in This Range
+No points: `emptyLabel` says so in the chart's place.
+```jsx
+import { LineChart } from '@nurvus/ui';
+
+<LineChart label="Visits per day" data={ [] } emptyLabel="No visits in these 7 days" />
+```
+
+### In the Dark Theme
+The same line in Tokyo Neon, in a [Panel](#/Components/Panel): the line, the wash and the points take the theme's accent.
+```jsx
+import { LineChart, Panel } from '@nurvus/ui';
+
+const REQUESTS = [14, 12, 3, 0, 5, 7, 2, 0, 4, 2, 24, 1, 0, 8, 12, 7, 1, 16, 2, 5, 2, 14, 0, 3];
+const data = REQUESTS.map((value, h) => ({ key: String(h).padStart(2, '0'), value }));
+
+<div data-theme="tokyo-neon" style={ { padding: 16, borderRadius: 12, background: 'var(--nv-bg)', color: 'var(--nv-text)' } }>
+  <Panel title="Requests by Hour">
+    <LineChart label="Requests by hour" data={ data } keyName="Hour" valueName="Requests" valueLabel={ (n) => `${n} requests` } height={ 140 } />
+  </Panel>
+</div>
+```
+
+### Rules
+- **One series, one colour, no legend.** A LineChart is one measure over its keys, so its line is one colour, ColumnChart's: the accent with 12% of the page in it, which passes the chart colour check in every theme (Newsprint's is charcoal, black and white by design). Two measures of a different size (requests and visitors) are two charts, one under the other, never one chart with two scales.
+- **A 2 line, smoothed without overshoot.** The line is 2 wide at any size and curves through every point without going past either point of a stretch: it never bumps over the top or dips under zero where the data does not. The area under it is the same colour at 14%, a wash that carries nothing the line does not.
+- **Points when there are few.** Up to 31 points each gets an 8 dot; more, only the line, so 90 days do not turn into beads. The point under the pointer or the focus always shows, 10 across with a ring of the surface, and a hairline down the plot.
+- **ColumnChart's scale and words.** Hairlines at whole numbers, a few labels under the chart (each one up to seven; more, the first, the middle and the last), the number in words for every point (a screen reader, the tooltip), and every number in a table, so the tooltip only adds and never gates.
+- **One tab stop.** The points are a list named by `label`: Tab reaches it once, ← → move along it, Home and End go to the ends; each point's target is the whole height of the plot and its share of the width.

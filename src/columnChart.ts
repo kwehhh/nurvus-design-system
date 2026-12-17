@@ -156,13 +156,15 @@ export const columnChartPointerOf = (root: Element | null): ColumnChartPointer |
  * stays hidden until the pointer moves (1.4.13); the pointer can move onto it. Each column's box is the whole height
  * of the plot, so the target is bigger than what is drawn.
  */
-export function columnChartPointer(root: HTMLElement): ColumnChartPointer {
+export function columnChartPointer(root: HTMLElement, parts: { cls?: string; mark?: string } = {}): ColumnChartPointer {
+  // LineChart (17 Dec 2026) is a ColumnChart drawn as a line: its own class, and its dot where the column's bar is.
+  const { cls = 'column-chart', mark = `${cls}-bar` } = parts;
   const old = live.get(root);
   if (old) old.detach();
-  const tip = root.querySelector<HTMLElement>('.column-chart-tip');
+  const tip = root.querySelector<HTMLElement>(`.${cls}-tip`);
   const bubble = tip && tip.querySelector<HTMLElement>('.tooltip-bubble');
   const colAt = (target: EventTarget | null) => {
-    const el = target instanceof Element ? target.closest<HTMLElement>('.column-chart-col') : null;
+    const el = target instanceof Element ? target.closest<HTMLElement>(`.${cls}-col`) : null;
     return el && root.contains(el) ? el : null;
   };
   let shown: HTMLElement | null = null;
@@ -176,7 +178,7 @@ export function columnChartPointer(root: HTMLElement): ColumnChartPointer {
   };
   function hide() {
     shown = null;
-    root.querySelectorAll('.column-chart-col[data-active]').forEach((c) => c.removeAttribute('data-active'));
+    root.querySelectorAll(`.${cls}-col[data-active]`).forEach((c) => c.removeAttribute('data-active'));
     if (tip) tip.dataset.open = 'false';
     document.removeEventListener('keydown', esc);
   }
@@ -187,7 +189,7 @@ export function columnChartPointer(root: HTMLElement): ColumnChartPointer {
     col.setAttribute('data-active', 'true');
     bubble.textContent = col.dataset.tip || '';
     const box = root.getBoundingClientRect();
-    const bar = (col.querySelector('.column-chart-bar') || col).getBoundingClientRect();
+    const bar = (col.querySelector(`.${mark}`) || col).getBoundingClientRect();
     const plot = col.getBoundingClientRect();
     // Centred over the column, kept 8 inside the window; its foot at the top of the bar (or the baseline for a zero).
     const width = bubble.offsetWidth;
@@ -254,7 +256,7 @@ export function columnChartPointer(root: HTMLElement): ColumnChartPointer {
 
   const api: ColumnChartPointer = {
     show: (key) => {
-      const col = [...root.querySelectorAll<HTMLElement>('.column-chart-col')].find((c) => c.dataset.key === key);
+      const col = [...root.querySelectorAll<HTMLElement>(`.${cls}-col`)].find((c) => c.dataset.key === key);
       if (col) showCol(col);
     },
     hide,
