@@ -7,9 +7,23 @@ name: Build & Deploy
 on:
   push:
     branches: [ main ]
+  # And again after each @nurvus/ui release (John, 16 Dec 2026): the header's version label is written in
+  # when the site is built (docs/vite.config.js asks npm), and a push's own build runs beside the publish,
+  # before npm has the new version. This build picks it up, so nobody ever types the number.
+  workflow_run:
+    workflows: [ "Publish to npm" ]
+    types: [ completed ]
+    branches: [ main ]
+
+# One deploy at a time, in order: the build after a release must not be overtaken by an older one.
+concurrency:
+  group: docs-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    # After a release: only when it was published.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

@@ -23,19 +23,39 @@ function GitHubMark() {
   );
 }
 
+/** The newest @nurvus/ui on npm when this site was built (docs/vite.config.js), or null. */
+const BUILT_WITH = typeof __NURVUS_VERSION__ !== 'undefined' ? __NURVUS_VERSION__ : null;
+
+/** Is version a newer than b? "0.1.0-alpha.76" > "0.1.0-alpha.75"; 0.1.0 > any 0.1.0 alpha. */
+export function newerVersion(a, b) {
+  if (!b) return true;
+  const [aBase, aPre] = String(a).split('-');
+  const [bBase, bPre] = String(b).split('-');
+  const x = aBase.split('.').map(Number);
+  const y = bBase.split('.').map(Number);
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
+  if (!aPre || !bPre) return !aPre && !!bPre;
+  return Number(aPre.split('.').pop()) > Number(bPre.split('.').pop());
+}
+
 /**
  * The newest @nurvus/ui on npm. package.json holds only the BASE version (CI
  * sets the alpha number while publishing), so it would show a stale label.
- * Shows nothing until npm answers; falls back to package.json if it can't.
+ * Starts on the version written in when the site was built, so the label is
+ * there with the header (16 Dec 2026: it used to show nothing until npm
+ * answered). npm is still asked quietly: a release since the build moves it
+ * on, and a slow npm read (one can lag a publish by minutes) never moves it
+ * back. A build that couldn't reach npm shows nothing until npm answers, and
+ * package.json if npm can't be reached either.
  */
 export function useLatestVersion() {
-  const [version, setVersion] = React.useState(null);
+  const [version, setVersion] = React.useState(BUILT_WITH);
   React.useEffect(() => {
     let live = true;
     fetch('https://registry.npmjs.org/@nurvus/ui/latest')
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-      .then((latest) => { if (live) setVersion(latest.version); })
-      .catch(() => { if (live) setVersion(pkg.version); });
+      .then((latest) => { if (live && latest.version) setVersion((now) => (newerVersion(latest.version, now) ? latest.version : now)); })
+      .catch(() => { if (live) setVersion((now) => now || pkg.version); });
     return () => { live = false; };
   }, []);
   return version;
