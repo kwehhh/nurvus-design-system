@@ -21,7 +21,7 @@ try {
 
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const INSTRUCTIONS = [
-  'NURVUS UI (npm @nurvus/ui) is a React 16.8-19 component library with plain-DOM twins (Respawn) and nine themes built on 34 role tokens.',
+  'NURVUS UI (npm @nurvus/ui) is a React 16.8-19 component library with plain-DOM twins (Respawn) and nine themes built on 34 role tokens. Some components also come for React Native (npm @nurvus/native, same names and props).',
   'Before writing UI with it: call get_component for every component you use (its props, rules and examples), and get_guide("writing") and get_guide("actions") for labels and button placement.',
   'Style with the role tokens (var(--nv-accent), var(--nv-text)…, see get_tokens) and the spacing scale (get_guide("spacing")), never raw hex or off-grid pixels.',
   `Data built from ${data.builtFrom.repo}@${data.builtFrom.commit || '?'} on ${data.builtFrom.date}; the live docs are ${data.site}.`,
@@ -54,7 +54,7 @@ class ToolError extends Error {}
 
 // Tools --------------------------------------------------------------------
 // A component's line in list_components.
-const line = (c) => `- **${c.name}**: ${c.description.split('\n')[0] || '(no description)'}${c.respawn ? ' (also Respawn)' : ''}`;
+const line = (c) => `- **${c.name}**: ${c.description.split('\n')[0] || '(no description)'}${[c.respawn && 'Respawn', c.native && 'React Native'].filter(Boolean).length ? ` (also ${[c.respawn && 'Respawn', c.native && 'React Native'].filter(Boolean).join(', ')})` : ''}`;
 
 const TOOLS = [
   {
@@ -77,7 +77,7 @@ const TOOLS = [
   {
     name: 'get_component',
     title: 'Get a NURVUS component',
-    description: 'One component: what it is, its props (type, default, required), the rules for using it, and its examples, as on the docs site: each in React (```jsx), then the same in Respawn, plain DOM (```js respawn).',
+    description: 'One component: what it is, its props (type, default, required), the rules for using it, and its examples, as on the docs site: each in React (```jsx), then the same in Respawn, plain DOM (```js respawn), then, for a component @nurvus/native has, in React Native (```jsx native).',
     inputSchema: { type: 'object', properties: { name: { type: 'string', description: 'The component, e.g. "Button", "TextField", "Sheet".' } }, required: ['name'] },
     run: ({ name }) => {
       const c = findComponent(name);
@@ -90,7 +90,7 @@ const TOOLS = [
         '',
         c.description,
         '',
-        `\`\`\`js\nimport { ${c.name} } from '@nurvus/ui';${c.respawn ? `\n// without React: import { ${c.name} } from '@nurvus/ui/respawn';` : ''}\n\`\`\``,
+        `\`\`\`js\nimport { ${c.name} } from '@nurvus/ui';${c.respawn ? `\n// without React: import { ${c.name} } from '@nurvus/ui/respawn';` : ''}${c.native ? `\n// React Native: import { ${c.name} } from '@nurvus/native';` : ''}\n\`\`\``,
         '',
         '## Props',
         '',

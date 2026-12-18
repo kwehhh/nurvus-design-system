@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { parse, makeFsImporter } from 'react-docgen';
 import { createServer } from 'vite';
 import { respawnExports, markdownWithRespawn } from '../tools/respawn-code.mjs';
+import { nativeExports, markdownWithNative } from '../tools/native-code.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -29,6 +30,7 @@ const page = (...parts) => `${SITE}#/${parts.map(encodeURIComponent).join('/')}`
 const sourceOf = (name) => [`${name}.tsx`, `${name}.jsx`].map((f) => path.join(componentsDir, name, f)).find((f) => fs.existsSync(f));
 const respawnIndex = fs.readFileSync(path.join(root, 'src/respawn/index.ts'), 'utf8');
 const respawnNames = respawnExports(root);
+const nativeNames = nativeExports(root);
 const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort().map((name) => {
   const file = sourceOf(name);
   let doc = {};
@@ -56,10 +58,13 @@ const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort
     props,
     parseError: doc.parseError || undefined,
     // Each example in React, then in Respawn (```js respawn): made from the React code by tools/respawn-code.mjs, or
-    // the .md's own for one that keeps state; the docs show the same two behind each example's React | Respawn switch.
-    markdown: fs.existsSync(md) ? markdownWithRespawn(fs.readFileSync(md, 'utf8'), respawnNames) : '',
+    // the .md's own for one that keeps state; then, for a part @nurvus/native has, in React Native (```jsx native, made
+    // by tools/native-code.mjs). The docs show the same behind each example's React | React Native | Respawn switch.
+    markdown: fs.existsSync(md) ? ((text) => (nativeNames.native.has(name) ? markdownWithNative(text, nativeNames) : text))(markdownWithRespawn(fs.readFileSync(md, 'utf8'), respawnNames)) : '',
     // Respawn: the same component as plain DOM, when the package has one.
     respawn: new RegExp(`\\b${name}\\b`).test(respawnIndex),
+    // React Native: the same component in @nurvus/native, when it has one.
+    native: nativeNames.native.has(name),
     url: page(category, name),
   };
 });

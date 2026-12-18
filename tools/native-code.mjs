@@ -132,3 +132,23 @@ export function nativeForMarkdown(markdown, names) {
   }
   return out;
 }
+
+/**
+ * The .md with each example's React Native code in a ```jsx native block after it (after its ```js respawn block, when
+ * it has one), for the MCP: only the examples that convert; the docs show the rest as "not in React Native yet".
+ */
+export function markdownWithNative(markdown, names) {
+  const blocks = [...markdown.matchAll(FENCE)].map((m) => ({ lang: m[1] || '', flags: m[2].trim().split(/\s+/), code: m[3], end: m.index + m[0].length }));
+  const inserts = [];
+  blocks.forEach((block, i) => {
+    if (block.lang !== 'jsx' || block.flags.includes('static') || block.flags.includes('native')) return;
+    const made = nativeCode(block.code, names);
+    if (!made.code) return;
+    const next = blocks[i + 1];
+    const after = next && next.flags.includes('respawn') ? next.end : block.end;
+    inserts.push([after, `\n\n\`\`\`jsx native\n${made.code.replace(/\n$/, '')}\n\`\`\``]);
+  });
+  let out = markdown;
+  inserts.sort((a, b) => b[0] - a[0]).forEach(([at, text]) => { out = out.slice(0, at) + text + out.slice(at); });
+  return out;
+}
