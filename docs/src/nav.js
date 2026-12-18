@@ -19,12 +19,14 @@ export function navSections(framework = 'react') {
       name: 'Get Started',
       href: href(),
       items: [
-        { name: 'Supported Libraries', href: href('Guides', 'Supported libraries'), hint: 'React 16.8 to 19, Respawn, plain HTML, any stack' },
         { name: 'React', href: href('Guides', 'React'), hint: 'Install, render, state, themes, TypeScript' },
-        // John, 17 Dec 2026: NURVUS in pieces, "how to enable it.. and why".
-        { name: 'Only What You Import', href: href('Guides', 'Only what you import'), hint: 'Your app downloads only the parts it imports: how, and why' },
         { name: 'Respawn', href: href('Respawn'), hint: 'Every component as plain DOM, no React' },
-        { name: 'AI Agents (MCP)', href: href('Guides', 'AI agents'), hint: 'The design system for Claude Code, Cursor, VS Code: @nurvus/mcp' },
+        // John, 18 Dec 2026: "Supported Libraries" over React and Respawn read as confusing. The two ways in first, then
+        // what NURVUS works with and what it weighs, under a hairline.
+        { name: 'Compatibility', href: href('Guides', 'Compatibility'), hint: 'Frameworks, browsers, bundlers, server rendering', divider: true },
+        // John, 17 Dec 2026: NURVUS in pieces, "how to enable it.. and why"; 18 Dec: "just keep Bundle Size".
+        { name: 'Bundle Size', href: href('Guides', 'Bundle size'), hint: 'À la carte: your app downloads only the parts it imports' },
+        { name: 'AI Agents (MCP)', href: href('Guides', 'AI agents'), hint: 'The design system for Claude Code, Cursor, VS Code: @nurvus/mcp', divider: true },
         // Round 18 (John, 13 Dec 2026): what changed in each release, with its commits and the components it touched.
         { name: 'Changelog', href: href('Changelog'), hint: 'What changed in each release, newest first' },
       ],

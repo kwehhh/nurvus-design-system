@@ -117,6 +117,8 @@ export { default as StatTile } from './components/StatTile/StatTile';
 export type { StatTileProps, StatTileUpIs } from './components/StatTile/StatTile';
 export { default as LineChart } from './components/LineChart/LineChart';
 export type { LineChartProps, LineChartDatum, LineChartKeyForm, LineChartRow, LineChartSeries } from './components/LineChart/LineChart';
+export { default as SunburstChart } from './components/SunburstChart/SunburstChart';
+export type { SunburstChartProps, SunburstChartDatum, SunburstChartSort } from './components/SunburstChart/SunburstChart';
 export { default as PageHeader } from './components/PageHeader/PageHeader';
 export type { PageHeaderProps, PageHeaderLevel } from './components/PageHeader/PageHeader';
 export { default as SegmentedControl } from './components/SegmentedControl/SegmentedControl';

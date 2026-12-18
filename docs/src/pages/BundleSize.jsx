@@ -1,17 +1,13 @@
 import React from 'react';
-import { Table, Tag } from '@nurvus/ui';
+import { BarList, SunburstChart, Table, Tag } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
+import { BY_PARTS, DOWNLOADS } from './bundleSizeData';
 import './Guides.scss';
 
-// John, 17 Dec 2026: "lets build this.. and add this on the NURVUS Docs page how to enable it.. and why". The numbers
-// are the gate's own (probePieces): a tiny app with OptionCard, ThemeSwatch and ImageFallback, built for production.
-const SIZES = [
-  { key: 'vite', what: 'Vite', size: '15.7 KB', note: 'Script 12.3 KB, styles 3.4 KB, as two files.' },
-  { key: 'webpack', what: 'webpack 5', size: '13.3 KB', note: 'The styles ride in the script (style-loader).' },
-  { key: 'whole', what: 'Before: the whole package in one file', size: '76.7 KB', note: 'Every component and all its styles, whatever the app used.' },
-];
-
+// John, 17 Dec 2026: "lets build this.. and add this on the NURVUS Docs page how to enable it.. and why". Renamed from
+// "Only What You Import" on 18 Dec ("just keep Bundle Size", "Ala cart style"), with the bundle analyzer's sunburst at
+// the top ("use the example I shared"). The numbers: ./bundleSizeData.js.
 const SETUPS = [
   { key: 'bundler', setup: 'Vite, webpack 5', gets: 'pieces', note: 'Nothing to turn on: they read the package\'s "exports" and pick the pieces. Tested on every change to NURVUS.' },
   // Measured 17 Dec 2026 with esbuild 0.28: it drops the parts' scripts but keeps every part's CSS (CSS imported from a
@@ -30,6 +26,8 @@ const GETS = {
   whole: <Tag tone="info">Everything</Tag>,
 };
 
+const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
+
 const USE = `// Import from the package, as always: a production build keeps only these three.
 import { OptionCard, ThemeSwatch, ImageFallback } from '@nurvus/ui';`;
 
@@ -44,14 +42,54 @@ const CHECK = `npx vite build
 # Vite lists each file it wrote, with its size gzipped. NURVUS's styles are in the .css file;
 # the parts you import are in the .js files, with your app and React.`;
 
-/** Get started › Only What You Import: tree shaking, what turns it on, and why. */
-export default function OnlyWhatYouImport() {
+const ANALYZER = `// vite.config.js, after: npm install --save-dev rollup-plugin-visualizer
+import { visualizer } from 'rollup-plugin-visualizer';
+
+export default {
+  plugins: [visualizer({ template: 'sunburst', gzipSize: true, open: true })],
+};`;
+
+/** Get started › Bundle Size: tree shaking (NURVUS à la carte), what it saves, what turns it on, and why. */
+export default function BundleSize() {
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Only What You Import</h1>
+      <h1 className="dx-page-title">Bundle Size</h1>
       <p className="dx-lede">
-        Your app downloads only the NURVUS parts it imports. With Vite or webpack 5 there is nothing to turn on: import
-        from <code>@nurvus/ui</code> as usual and build for production.
+        NURVUS is à la carte: your app downloads only the parts it imports. With Vite or webpack 5 there is nothing to
+        turn on: import from <code>@nurvus/ui</code> as usual and build for production.
+      </p>
+
+      <SunburstChart
+        label="What a 3-part app downloads"
+        data={ DOWNLOADS }
+        sort="none"
+        size={ 320 }
+        centerLabel="Downloaded"
+        format={ kb }
+        valueLabel={ (n) => `${(n / 1024).toFixed(1)} kilobytes` }
+        locale="en-US"
+      />
+      <p className="gd-p">
+        An app that imports OptionCard, ThemeSwatch and ImageFallback downloads 13.5 KB of NURVUS&apos;s 62.8 KB. The
+        three parts are 2.1 KB of it; the rest is what always comes along (below). Point
+        at an arc, or Tab to the chart, for its name and size. It is the sunburst Vite&apos;s bundle analyzer draws, from
+        two production builds of 0.1.0-alpha.86, gzipped. Check It, below, draws your own app&apos;s.
+      </p>
+
+      <h2 className="gd-h2">By What You Import</h2>
+      <BarList
+        label="What NURVUS adds to an app"
+        data={ BY_PARTS }
+        sort="none"
+        format={ (n) => `${n.toFixed(1)} KB` }
+        valueLabel={ (n) => `${n.toFixed(1)} kilobytes` }
+        locale="en-US"
+      />
+      <p className="gd-p">
+        Which parts counts more than how many. Every app gets what always comes along, about 8 KB, and 3.5 KB more when
+        a part it imports draws an icon. Past that, each part adds its own: from 0.1 KB (Link) to 3.5 KB (Menu).
+        webpack 5 gets the same, its styles inside the script. WordMe.sh moved to this on 18 Dec 2026: its sign-in page
+        went from 229.9 KB to 170.4 KB (NURVUS&apos;s share from 75.1 KB to 15.4 KB), and every page looks exactly the same.
       </p>
 
       <h2 className="gd-h2">Why</h2>
@@ -63,22 +101,8 @@ export default function OnlyWhatYouImport() {
         file downloads, not what is in it.
       </p>
       <p className="gd-p">
-        What it saves, for an app that uses three parts (OptionCard, ThemeSwatch and ImageFallback), gzipped:
-      </p>
-      <div className="dx-table-scroll" data-label="What NURVUS adds to an app">
-        <Table
-          className="gd-api"
-          columns={ [
-            { dataKey: 'what', title: 'Built with' },
-            { dataKey: 'size', title: 'NURVUS adds', render: (v) => <strong>{ v }</strong> },
-            { dataKey: 'note', title: 'Notes' },
-          ] }
-          data={ SIZES }
-        />
-      </div>
-      <p className="gd-p">
-        The parts look exactly the same either way: the test suite builds that app both ways and compares every pixel,
-        in all nine themes.
+        The parts look exactly the same either way: the test suite builds a three-part app both ways and compares every
+        pixel, in all nine themes.
       </p>
 
       <h2 className="gd-h2">How to Turn It On</h2>
@@ -109,17 +133,17 @@ export default function OnlyWhatYouImport() {
       <h2 className="gd-h2">What Always Comes Along</h2>
       <ul className="gd-list">
         <li>
-          <strong>The core styles</strong>: the spacing and type tokens and the default theme, Apollo White. Every
-          part is drawn with them. Other themes stay their own small files:{' '}
+          <strong>The core</strong> (2.8 KB): the spacing and type tokens and the default theme, Apollo White, that every
+          part is drawn with, and a little shared code. Other themes stay their own small files:{' '}
           <a href={ href('Themes', 'Applying a theme') }>Applying a theme</a>.
         </li>
         <li>
-          <strong>The saved-theme restore</strong>, with the list of themes it checks a saved choice against (about
-          5 KB). A visitor&apos;s theme still comes back by itself on load.
+          <strong>The saved-theme restore</strong> (5.0 KB): a visitor&apos;s theme comes back by itself on load. Most
+          of it is the nine themes&apos; colours, which it checks a saved choice against.
         </li>
         <li>
-          <strong>What a part is made of</strong>: OptionCard brings Icon, and Icon brings its icons (all of them, for
-          now: about 5 KB).
+          <strong>Icon&apos;s icons</strong> (3.5 KB), when a part you import draws one (OptionCard does): Icon brings
+          every icon, for now.
         </li>
       </ul>
 
@@ -130,6 +154,12 @@ export default function OnlyWhatYouImport() {
         isn&apos;t there.
       </p>
       <Example owner="Guide" code={ CHECK } mode="static" lang="text" />
+      <p className="gd-p">
+        To see your own app as rings like the chart above, add the analyzer to Vite; the next production build opens
+        it. It gzips each file on its own, so its total reads a little higher than what visitors download. With
+        webpack, <code>webpack-bundle-analyzer</code> draws the same as boxes.
+      </p>
+      <Example owner="Guide" code={ ANALYZER } mode="static" />
 
       <h2 className="gd-h2">Respawn</h2>
       <p className="gd-p">

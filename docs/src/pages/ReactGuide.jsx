@@ -91,7 +91,7 @@ export default function ReactGuide() {
         Import what you need from <code>@nurvus/ui</code>. The styles come with the components: the first import adds
         the core CSS and the default theme (Apollo White) to the page, once. There is nothing else to set up. A
         production build keeps only the components you import:{' '}
-        <a href={ href('Guides', 'Only what you import') }>Only what you import</a>.
+        <a href={ href('Guides', 'Bundle size') }>Bundle Size</a>.
       </p>
       <Example owner="Guide" code={ FIRST } codeOpen />
 
@@ -139,7 +139,7 @@ export default function ReactGuide() {
         <li>Hooks inside, no class components to extend, nothing that needs a provider around your app.</li>
         <li>
           Server rendering (Next.js, Remix) isn&apos;t tested yet: see{' '}
-          <a href={ href('Guides', 'Supported libraries') }>Supported libraries</a>.
+          <a href={ href('Guides', 'Compatibility') }>Compatibility</a>.
         </li>
       </ul>
 

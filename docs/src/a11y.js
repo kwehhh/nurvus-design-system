@@ -423,6 +423,19 @@ export const COMPONENT_A11Y = {
       '1.4.10': 'Nothing scrolls sideways at 320 wide: actions beside the title wrap under it.',
     },
   },
+  SunburstChart: {
+    meets: {
+      '1.1.1': 'The rings are hidden from a screen reader and every arc has its words: a list item with its branch, its name, the number and its share ("Core, Core styles: 2.3 kilobytes, 4%"). The legend names the inner ring with its numbers, and the table under the chart holds every number.',
+      '1.3.1': 'The arcs are a list (role="list") named by the chart\'s label, in the drawn order, each item naming the branch it is in; the table has the label as its caption, column headers, and a row header for each part, indented under its branch and naming it.',
+      '1.4.1': 'Colour is never the only way to tell: the legend names the inner ring beside each colour, every arc says its name in the middle when pointed at or focused, and a muted branch is an outline, not a fill.',
+      '1.4.3': 'The middle, the legend and the table are the theme\'s text and muted text: every theme checks them at 4.5:1.',
+      '1.4.11': 'The filled arcs are the theme\'s chart colours, 3:1 or more against the page and against a Panel in every theme; a muted arc\'s outline is border-strong, 3:1 or more against the page; the focus ring is the text colour.',
+      '2.1.1': 'Every arc is reached by the keys alone: ← and → (or ↑ and ↓) by an arc, Home and End to the ends; the table opens with Enter or Space on its summary.',
+      '2.4.3': 'One tab stop for all the arcs, then the table\'s summary.',
+      '2.4.7': 'The focused arc is ringed, 2px in the text colour, and every arc but it, its branch and its parts dims; the table\'s summary shows a 2px accent ring.',
+    },
+    gaps: ['A thin arc is a thin target for a pointer (2.5.8): the keys reach every arc, and the table holds every number.'],
+  },
   PageHeader: {
     meets: {
       '1.3.1': 'The title is a real heading, the page\'s <h1> (or the level given); the eyebrow and the description are paragraphs before and after it, in reading order.',

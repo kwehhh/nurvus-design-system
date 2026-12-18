@@ -111,10 +111,10 @@ try {
   const { renderToStaticMarkup } = server.default || server;
   // The guides, as the site's sidebar lists them. id: what get_guide takes.
   const PAGES = [
-    ['supported-libraries', 'Supported Libraries', 'SupportedLibraries', ['Guides', 'Supported libraries'], 'React 16.8 to 19, Respawn, plain HTML, any stack'],
     ['react', 'React', 'ReactGuide', ['Guides', 'React'], 'Install, render, state, themes, TypeScript'],
-    ['only-what-you-import', 'Only What You Import', 'OnlyWhatYouImport', ['Guides', 'Only what you import'], 'Your app downloads only the parts it imports: how, and why'],
     ['respawn', 'Respawn', 'RespawnGuide', ['Respawn'], 'Every component as plain DOM, no React'],
+    ['compatibility', 'Compatibility', 'Compatibility', ['Guides', 'Compatibility'], 'Frameworks, browsers, bundlers, server rendering'],
+    ['bundle-size', 'Bundle Size', 'BundleSize', ['Guides', 'Bundle size'], 'À la carte: your app downloads only the parts it imports: what it saves, how, and why'],
     ['applying-a-theme', 'Applying a Theme', 'ApplyingTheme', ['Themes', 'Applying a theme'], 'Default, switching, loading, nesting'],
     ['spacing', 'Spacing', 'Spacing', ['Foundations', 'Spacing'], '4px base, 8px rhythm'],
     ['spacing-and-sizes', 'Spacing and Sizes', 'SpacingSizes', ['Foundations', 'Spacing and sizes'], 'Every component part\'s height, padding, gap and corners; each number off the scale, and why'],

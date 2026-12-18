@@ -134,6 +134,8 @@ export { default as StatTile } from './StatTile';
 export type { StatTileProps, StatTileUpIs } from './StatTile';
 export { default as LineChart } from './LineChart';
 export type { LineChartProps, LineChartDatum, LineChartKeyForm, LineChartRow, LineChartSeries } from './LineChart';
+export { default as SunburstChart } from './SunburstChart';
+export type { SunburstChartProps, SunburstChartDatum, SunburstChartSort } from './SunburstChart';
 export { default as PageHeader } from './PageHeader';
 export type { PageHeaderProps, PageHeaderLevel } from './PageHeader';
 export { default as SegmentedControl } from './SegmentedControl';

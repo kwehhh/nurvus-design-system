@@ -29,7 +29,7 @@ import ThemeStudio from './pages/ThemeStudio';
 import AccessibilityReport from './pages/AccessibilityReport';
 import RespawnGuide from './pages/RespawnGuide';
 import ReactGuide from './pages/ReactGuide';
-import OnlyWhatYouImport from './pages/OnlyWhatYouImport';
+import BundleSize from './pages/BundleSize';
 import { DEMO } from './demo';
 // Review is for the local dev server only (demo.js): a production build leaves it out.
 // import.meta.env.DEV here, not DEMO: only an inline constant lets the build drop the file.
@@ -37,7 +37,7 @@ const Review = import.meta.env.DEV ? React.lazy(() => import('./pages/Review')) 
 // The Changelog carries every release's changes (changelog.json): loaded when it is opened, not with every page.
 const Changelog = React.lazy(() => import('./pages/Changelog'));
 import RespawnComponent from './pages/RespawnComponent';
-import SupportedLibraries from './pages/SupportedLibraries';
+import Compatibility from './pages/Compatibility';
 import AiAgents from './pages/AiAgents';
 import ComponentsIndex from './pages/ComponentsIndex';
 import ComponentPage, { IsolatedExample } from './pages/ComponentPage';
@@ -77,8 +77,9 @@ function resolve(route) {
   if (DEMO && section === 'Review' && !name) return { page: <React.Suspense fallback={ null }><Review /></React.Suspense>, title: 'Review', current: href('Review'), anchor: false };
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
   // John, 17 Dec 2026: NURVUS in pieces, "how to enable it.. and why".
-  if (section === 'Guides' && name === 'Only what you import' && !kind) return { page: <OnlyWhatYouImport />, title: 'Only What You Import', current: href('Guides', name) };
-  if (section === 'Guides' && name === 'Supported libraries' && !kind) return { page: <SupportedLibraries />, title: 'Supported Libraries', current: href('Guides', name) };
+  // Renamed 18 Dec 2026 (John): the old addresses still open them.
+  if (section === 'Guides' && (name === 'Bundle size' || name === 'Only what you import') && !kind) return { page: <BundleSize />, title: 'Bundle Size', current: href('Guides', 'Bundle size') };
+  if (section === 'Guides' && (name === 'Compatibility' || name === 'Supported libraries') && !kind) return { page: <Compatibility />, title: 'Compatibility', current: href('Guides', 'Compatibility') };
   if (section === 'Guides' && name === 'AI agents' && !kind) return { page: <AiAgents />, title: 'AI Agents (MCP)', current: href('Guides', name) };
   if (section === 'Changelog' && !name) return { page: <React.Suspense fallback={ null }><Changelog /></React.Suspense>, title: 'Changelog', current: href('Changelog') };
   // Respawn: the guide, then one page per component. #/Guides/Respawn was its first address.

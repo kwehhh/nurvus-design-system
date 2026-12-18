@@ -1,0 +1,234 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// SunburstChart (18 Dec 2026, from the bundle analyzers' sunburst; John, on the Bundle Size page: "use the example I
+// shared"). A whole in the middle, its parts in rings round it.
+//
+// The chart rules: the inner ring's branches in the theme's chart colours (chart-1 to chart-4: 3:1 or more against the
+// page and a Panel in every theme), each branch's rings in its colour; a 2px gap between arcs, drawn into the shapes
+// (src/sunburstChart.ts), so the page shows through on a Panel too; a muted branch an outline in border-strong (3:1
+// against the page) over a faint wash of it. The middle, the legend and the table in the text colours, never the arcs'.
+// Pointing dims every arc but the one pointed at, its branch and its parts; a focused arc is ringed in the text colour
+// (the accent could be an arc's own colour).
+.#{$cls-prefix}.sunburst-chart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $--space--16 $--space--32;
+  color: var(--nv-text);
+  font-size: var(--nv-type-body-size);
+  line-height: var(--nv-type-body-line);
+
+  .sunburst-chart-figure {
+    position: relative;
+    flex: none;
+    width: min(100%, var(--sunburst-chart-size, 280px));
+    aspect-ratio: 1;
+  }
+
+  .sunburst-chart-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .sunburst-chart-arc {
+    fill-rule: evenodd;
+    transition: opacity 0.15s ease;
+
+    &[data-series="1"] { fill: var(--nv-chart-1); }
+    &[data-series="2"] { fill: var(--nv-chart-2); }
+    &[data-series="3"] { fill: var(--nv-chart-3); }
+    &[data-series="4"] { fill: var(--nv-chart-4); }
+
+    &[data-muted] {
+      fill: color-mix(in srgb, var(--nv-border-strong) 14%, transparent);
+      stroke: var(--nv-border-strong);
+      stroke-width: 1px;
+      vector-effect: non-scaling-stroke;
+    }
+
+    &[data-dim] { opacity: 0.28; }
+
+    &[data-focus] {
+      stroke: var(--nv-text);
+      stroke-width: 2px;
+      vector-effect: non-scaling-stroke;
+      paint-order: stroke;
+    }
+  }
+
+  // The words in the hole: a name, the number, its share of the whole.
+  .sunburst-chart-middle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(var(--sunburst-chart-hole, 44%) * 0.86);
+    text-align: center;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .sunburst-chart-name,
+  .sunburst-chart-share {
+    max-width: 100%;
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-caption-size, 0.75rem);
+    line-height: 1.25;
+  }
+
+  .sunburst-chart-name {
+    display: -webkit-box;
+    min-height: 1.25em;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+
+  .sunburst-chart-value {
+    color: var(--nv-text);
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  // The arcs as a list for a screen reader and the keys: one tab stop, drawn by the arc it names.
+  .sunburst-chart-parts {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .sunburst-chart-part,
+  .sunburst-chart-say {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sunburst-chart-part {
+    top: 50%;
+    left: 50%;
+
+    &:focus { outline: none; }
+  }
+
+  .sunburst-chart-legend {
+    display: grid;
+    flex: 1 1 14rem;
+    gap: $--space--8;
+    max-width: 24rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: $--space--8;
+    }
+  }
+
+  .sunburst-chart-key {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 2px;
+    align-self: center;
+
+    &[data-series="1"] { background: var(--nv-chart-1); }
+    &[data-series="2"] { background: var(--nv-chart-2); }
+    &[data-series="3"] { background: var(--nv-chart-3); }
+    &[data-series="4"] { background: var(--nv-chart-4); }
+
+    &[data-muted] {
+      border: 1px solid var(--nv-border-strong);
+      background: color-mix(in srgb, var(--nv-border-strong) 14%, transparent);
+    }
+  }
+
+  .sunburst-chart-key-value {
+    color: var(--nv-text-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .sunburst-chart-empty {
+    margin: 0;
+    padding: $--space--24 0;
+    color: var(--nv-text-muted);
+    text-align: center;
+  }
+
+  // Every number, folded away: the summary is the browser's own button (Enter or Space opens it). LineChart's.
+  .sunburst-chart-table {
+    flex: 1 1 100%;
+
+    > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: $--space--4;
+      min-height: 24px;
+      border-radius: $--radius--4;
+      color: var(--nv-text-muted);
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker { display: none; }
+      &::before {
+        content: "";
+        width: 0.375rem;
+        height: 0.375rem;
+        margin: 0 0.25rem 0 0.125rem;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(-45deg);
+        transition: transform 0.15s ease;
+      }
+
+      &:hover { color: var(--nv-text); }
+      &:focus { outline: none; }
+      &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+    }
+
+    &[open] > summary::before { transform: rotate(45deg); }
+
+    > .table { margin-top: $--space--8; }
+
+    // A part indented under its branch; the numbers on the right, their digits lined up.
+    tbody th {
+      padding-left: calc(#{$--space--12} + var(--sunburst-chart-depth, 0) * #{$--space--16});
+      font-weight: 400;
+    }
+    tbody tr[data-depth="1"] th { font-weight: 600; }
+    th:nth-child(n + 2),
+    td { text-align: right; font-variant-numeric: tabular-nums; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sunburst-chart-arc,
+    .sunburst-chart-table > summary::before { transition: none; }
+  }
+
+  // Forced colours: the filled arcs in the text colour, the muted ones an outline; the legend and the middle name them.
+  @media (forced-colors: active) {
+    .sunburst-chart-arc { fill: CanvasText; }
+    .sunburst-chart-arc[data-muted] { fill: Canvas; stroke: CanvasText; }
+    .sunburst-chart-arc[data-focus] { stroke: Highlight; }
+    .sunburst-chart-key { background: CanvasText; forced-color-adjust: none; }
+    .sunburst-chart-key[data-muted] { border-color: CanvasText; background: Canvas; }
+  }
+}

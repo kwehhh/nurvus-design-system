@@ -481,6 +481,24 @@ const again = Button({
 app.append(chart, spawn({ style: { marginTop: '12px' }, children: again }));`,
   },
   {
+    name: 'SunburstChart',
+    about: 'A whole and its parts, in rings, with the middle naming what is pointed at or focused, a legend and a table. update({ data }) redraws it in place.',
+    code: `import { Button, SunburstChart, spawn } from '@nurvus/ui/respawn';
+
+const hours = () => [
+  { name: 'Work', children: [{ name: 'Code', value: 10 + Math.round(Math.random() * 20) }, { name: 'Meetings', value: Math.round(Math.random() * 12) }] },
+  { name: 'Home', children: [{ name: 'Cooking', value: 7 }, { name: 'Kids', value: 8 + Math.round(Math.random() * 10) }] },
+  { name: 'Sleep', value: 50 + Math.round(Math.random() * 6) },
+];
+const chart = SunburstChart({ label: 'A week, by the hour', data: hours(), centerLabel: 'Hours', valueLabel: (n) => \`\${n} hours\`, size: 240 });
+const again = Button({
+  type: 'secondary',
+  children: 'Another Week',
+  events: { click: () => chart.update({ data: hours() }) },
+});
+app.append(chart, spawn({ style: { marginTop: '12px' }, children: again }));`,
+  },
+  {
     name: 'PageHeader',
     about: 'The top of a page: eyebrow, title (its h1), description, actions and anything under it. update({ description }) redraws it in place.',
     code: `import { Button, PageHeader, SegmentedControl } from '@nurvus/ui/respawn';
@@ -932,6 +950,7 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
+  SunburstChart: '<div> (an <svg aria-hidden> of arcs, an <ol role="list"> naming them, a <ul> legend, a <details> table)',
   Avatar: '<span>', ThemeSwatch: '<span>', ImageFallback: '<span role="img">', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', StatTile: '<div> (its parts in <p>s)', LineChart: '<div> (an <ol role="list"> of points over an <svg aria-hidden>, a <details> table; with series, a <ul> legend first)', PageHeader: '<div> (its title an <h1>, or the level given)', SegmentedControl: '<div role="group"> of <button aria-pressed>s', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
@@ -939,6 +958,7 @@ export const NOTES = {
   Table: 'A sortable column\'s header is a button: a press rebuilds the table in place with the next sort (its column, turned round, then the order given), keeps it in sort, calls onSortChange(sort), and the focus stays on that header.',
   Heatmap: 'It keeps the focused day itself and the chosen one in value: a key or a choice rebuilds it in place, and the focus follows onto the day (after a press, its tooltip too). Choosing calls onChange(day). The tooltip under the pointer opens and closes in place.',
   BarList: 'It keeps "Show all" itself: pressed, it unfolds the rest in place, without a rebuild (the button\'s words and aria-expanded too), and update() keeps it unfolded.',
+  SunburstChart: 'The keys move the tab stop along the arcs in place, without a rebuild; pointing and focusing write the middle in place. update() rebuilds it, and the tab stop goes back to the first arc.',
   LineChart: 'ColumnChart\'s: it keeps the tab stop itself, the keys move it along the points without a rebuild, and update() keeps it on the same point (the last, if there are fewer now). The tooltip opens and closes in place.',
   ColumnChart: 'It keeps the tab stop itself: the keys move it along the columns without a rebuild, and update() keeps it on the same column (the last, if there are fewer now). The tooltip opens and closes in place.',
   Calendar: 'It keeps the focused day in month and the chosen one in value: a move or a choice rebuilds it in place, and the focus follows onto the day (or back to the month button). Choosing calls onChange(day); turning the month calls onMonthChange(YYYY-MM). Once on the page it draws the month wherever seven days of 44 fit (309 wide) and the week where they do not, and rebuilds in place when its width crosses that.',
