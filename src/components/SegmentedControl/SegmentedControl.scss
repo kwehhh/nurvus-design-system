@@ -1,0 +1,65 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// SegmentedControl (17 Dec 2026, from johnyagiz.dev's private stats page's Day / Week / Month; the trial found NURVUS
+// had only Buttons in a ButtonGroup): a rounded track on the page colour with a hairline, the choices in it as words in
+// the muted text colour. The chosen one is raised: the card colour, the text colour and a ring in border-strong (3:1 on
+// the page in every theme), so it is told by more than its colour. Each choice is at least 24px tall (2.5.8).
+.#{$cls-prefix}.segmented-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: $--space--2;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--nv-border);
+  // Half the track's height on one line (a 32px choice + 8): a pill on one line, a rounded box when it wraps on a phone.
+  border-radius: 1.25rem;
+  background: var(--nv-bg);
+
+  .segmented-control-option {
+    min-height: 1.75rem;
+    margin: 0;
+    padding: 0 $--space--12;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--nv-text-muted);
+    font: inherit;
+    font-size: var(--nv-type-caption-size);
+    line-height: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover:not(:disabled) { color: var(--nv-text); background: var(--nv-surface-hover); }
+
+    &[aria-pressed="true"] {
+      color: var(--nv-text);
+      background: var(--nv-surface);
+      box-shadow: inset 0 0 0 1px var(--nv-border-strong);
+    }
+
+    &:focus { outline: none; }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+
+    &:disabled { opacity: 0.45; cursor: not-allowed; }
+  }
+
+  &[data-size="small"] { border-radius: 1rem; }
+
+  &[data-size="small"] .segmented-control-option {
+    min-height: 1.5rem;
+    padding: 0 $--space--8;
+  }
+
+  &[data-size="medium"] .segmented-control-option { min-height: 2rem; }
+
+  @media (forced-colors: active) {
+    .segmented-control-option[aria-pressed="true"] {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      box-shadow: none;
+    }
+  }
+}

@@ -51,5 +51,7 @@ import './components/BarList/BarList.scss';
 import './components/ThemeSwatch/ThemeSwatch.scss';
 import './components/StatTile/StatTile.scss';
 import './components/LineChart/LineChart.scss';
+import './components/PageHeader/PageHeader.scss';
+import './components/SegmentedControl/SegmentedControl.scss';
 import './components/ToastHost/ToastHost.scss';
 import './components/Sheet/Sheet.scss';

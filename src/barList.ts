@@ -6,7 +6,7 @@
 // square at the start and 4 round at the tip, thin, with their number written at the tip, so every value is text and
 // nothing needs a tooltip or a table; the largest first unless the order means something (the page's own order).
 
-/** One bar: its name, its value (0 or more), and if you like a link for the name and a small tag after it. */
+/** One bar: its name, its value (0 or more), and if you like a link for the name, a short badge before it and a small tag after it. */
 export interface BarListDatum {
   /** The name, beside its bar ("www.google.com"). */
   label: string;
@@ -18,6 +18,11 @@ export interface BarListDatum {
   href?: string;
   /** A few words in a small Tag after the name ("your tag"). */
   tag?: string;
+  /**
+   * A short code in a small Tag before the name (17 Dec 2026, from johnyagiz.dev's stats page: a continent, "EU", before
+   * a country): the same width for every row when the codes are the same length, so the names line up after them.
+   */
+  badge?: string;
 }
 
 /** The order of the bars: 'value', the largest first (two the same keep their order), or 'none', as given. */
@@ -36,6 +41,7 @@ export interface BarListRow {
   say: string;
   href?: string;
   tag?: string;
+  badge?: string;
   /** True for a row past `limit` while the list is folded: drawn, but hidden until "Show all". */
   folded: boolean;
 }
@@ -82,6 +88,7 @@ export function barListModel({ data, lang, format, valueLabel, max, sort = 'valu
       say: valueLabel ? valueLabel(d.value) : text,
       href: d.href,
       tag: d.tag,
+      badge: d.badge,
       folded: !open && at >= cap,
     };
   });

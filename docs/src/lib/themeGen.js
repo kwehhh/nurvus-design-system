@@ -107,6 +107,74 @@ export function hueDistance(a, b) {
 }
 
 // ---------------------------------------------------------------------------
+// Chart colors (chart-1 to chart-4: the series of a chart with more than one)
+
+// How two colors differ to a reader: OKLab distance ×100, with full color vision or as protanopia or deuteranopia
+// sees them (Machado, Oliveira and Fernandes 2009, severity 1). The data-viz checks NURVUS's shipped chart colors
+// passed: 15 apart with full color vision, 8 apart for the two common color blindnesses.
+const CVD = {
+  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
+};
+function oklabOf([r, g, b]) {
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+}
+/** How far apart two colors look, OKLab ×100; kind 'protan' or 'deutan' as those readers see them. */
+export function colorDistance(x, y, kind) {
+  const see = (hex) => { const rgb = hexToLinear(hex); if (!kind) return rgb; const M = CVD[kind]; return M.map((row) => clamp(row[0] * rgb[0] + row[1] * rgb[1] + row[2] * rgb[2], 0, 1)); };
+  const a = oklabOf(see(x));
+  const b = oklabOf(see(y));
+  return 100 * Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+
+// Series sit in a middle lightness band, so no one line shouts over the rest, and keep some color (chroma 0.1 and up).
+const CHART_L = { light: [0.48, 0.65], dark: [0.56, 0.69] };
+
+/**
+ * The four chart colors for a brand: the brand first, then from 24 hues round the wheel at three lightnesses, each
+ * time the one furthest from those already picked for every reader (full color vision, protanopia, deuteranopia).
+ * Each at 3:1 on the page and on a card. `against` is [bg, surface].
+ */
+export function chartColors(brand, mode, against) {
+  const [lo, hi] = CHART_L[mode === 'dark' ? 'dark' : 'light'];
+  const b = hexToOklch(brand);
+  const at = (l) => fitLightness(oklchToHex({ l, c: clamp(b.c, 0.12, 0.16), h: b.h }), against, 3);
+  let first = null;
+  for (let d = 0; d <= hi - lo && !first; d += 0.01) {
+    for (const l of [b.l - d, b.l + d]) {
+      if (first || l < lo || l > hi) continue;
+      const hex = at(l);
+      const o = hexToOklch(hex);
+      if (o.c >= 0.1 && o.l >= lo && o.l <= hi) first = hex;
+    }
+  }
+  const picked = [first || at((lo + hi) / 2)];
+  const options = [];
+  for (let h = 0; h < 360; h += 15) {
+    [lo, (lo + hi) / 2, hi].forEach((l) => {
+      const hex = fitLightness(oklchToHex({ l, c: 0.14, h }), against, 3);
+      if (hexToOklch(hex).c >= 0.1) options.push(hex);
+    });
+  }
+  const apart = (x, y) => Math.min(colorDistance(x, y) / 15, colorDistance(x, y, 'protan') / 8, colorDistance(x, y, 'deutan') / 8);
+  while (picked.length < 4) {
+    let best = null;
+    let bestScore = -1;
+    options.forEach((hex) => {
+      if (picked.includes(hex)) return;
+      // Furthest from every pick so far, and a little further still from the one just before it (its neighbor in a legend).
+      const score = Math.min(...picked.map((p) => apart(hex, p))) + 0.05 * apart(hex, picked[picked.length - 1]);
+      if (score > bestScore) { bestScore = score; best = hex; }
+    });
+    picked.push(best);
+  }
+  return picked;
+}
+
+// ---------------------------------------------------------------------------
 // Contrast fitting
 
 const STEP = 0.0025;
@@ -255,7 +323,7 @@ function solveFill(brand, bg, darkText) {
 }
 
 /**
- * All 29 role colors for a brand color and a mode ('light' or 'dark'),
+ * All 33 role colors for a brand color and a mode ('light' or 'dark'),
  * adjusted so every check in roles.json passes. `roles` is roles.json.
  */
 export function generateColors({ brand, mode }, roles) {
@@ -285,6 +353,7 @@ export function generateColors({ brand, mode }, roles) {
   c['danger-fill'] = red.fill;
   c['on-danger'] = red.on;
   c.cursor = c.accent;
+  chartColors(hex, mode, [c.bg, c.surface]).forEach((color, i) => { c[`chart-${i + 1}`] = color; });
   const f = parseInt(fill.slice(1), 16);
   c['accent-soft'] = formatRgba({ r: (f >> 16) & 255, g: (f >> 8) & 255, b: f & 255, a: dark ? 0.16 : 0.1 });
 

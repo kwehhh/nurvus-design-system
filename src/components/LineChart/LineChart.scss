@@ -79,7 +79,7 @@
 
   .line-chart-path {
     fill: none;
-    stroke: var(--line-chart-stroke);
+    stroke: var(--line-chart-series, var(--line-chart-stroke));
     stroke-width: 2px;
     stroke-linejoin: round;
     stroke-linecap: round;
@@ -121,9 +121,19 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--line-chart-stroke);
+    background: var(--line-chart-series, var(--line-chart-stroke));
     transform: translate(-50%, 50%);
     opacity: 0;
+  }
+
+  // The tooltip's place on a chart with more than one line: the point's highest value (not drawn).
+  .line-chart-peak {
+    position: absolute;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    transform: translate(-50%, 50%);
+    pointer-events: none;
   }
 
   &[data-dots] .line-chart-dot { opacity: 1; }
@@ -137,6 +147,60 @@
   }
 
   // Words for a screen reader only (each point's, the table's caption).
+  // More than one line (17 Dec 2026, the trial's people, bots and others per day): each in a chart colour, named twice,
+  // in a legend over the chart and at its end (the names moved apart so they never touch, a short line of its colour
+  // before each), so a line is never told by its colour alone. The names' words are the text colours; the plot and
+  // the labels under it leave room on the right for them. The point under the pointer keeps each line's colour.
+  &[data-series] {
+    .line-chart-plot,
+    .line-chart-axis { margin-right: calc(var(--line-chart-end, 6ch) + 1.375rem); }
+
+    .line-chart-col[data-active] .line-chart-dot { background: var(--line-chart-series); }
+  }
+
+  .line-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $--space--4 $--space--16;
+    margin: 0 0 $--space--12;
+    padding: 0;
+    list-style: none;
+    color: var(--nv-text-muted);
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: $--space--8;
+    }
+  }
+
+  .line-chart-key {
+    flex: none;
+    width: 0.875rem;
+    height: 0;
+    border-top: 2px solid var(--line-chart-series);
+    border-radius: 1px;
+  }
+
+  .line-chart-ends {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + #{$--space--8});
+    pointer-events: none;
+  }
+
+  .line-chart-end {
+    position: absolute;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: $--space--4;
+    transform: translateY(50%);
+    color: var(--nv-text-muted);
+    white-space: nowrap;
+  }
+
   .line-chart-say {
     position: absolute;
     width: 1px;
@@ -232,6 +296,14 @@
 
   @media (forced-colors: active) {
     .line-chart-path { stroke: CanvasText; }
+    // Every line is one colour here: the second dashed, the third dotted, the fourth long and short, in the keys too.
+    .line-chart-path[data-series="2"] { stroke-dasharray: 6 4; }
+    .line-chart-path[data-series="3"] { stroke-dasharray: 1.5 3.5; }
+    .line-chart-path[data-series="4"] { stroke-dasharray: 10 3 2 3; }
+    .line-chart-key { border-top-color: CanvasText; }
+    .line-chart-key[data-series="2"] { border-top-style: dashed; }
+    .line-chart-key[data-series="3"] { border-top-style: dotted; }
+    .line-chart-key[data-series="4"] { border-top-style: double; border-top-width: 3px; }
     .line-chart-area { fill: none; }
     .line-chart-dot { background: CanvasText; forced-color-adjust: none; }
   }

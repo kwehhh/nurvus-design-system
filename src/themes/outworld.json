@@ -49,6 +49,10 @@
     "syntax-tag": "#FF6B5B",
     "syntax-attr": "#FFC857",
     "syntax-string": "#9BE564",
-    "syntax-number": "#FF8A3D"
+    "syntax-number": "#FF8A3D",
+    "chart-1": "#E87522",
+    "chart-2": "#B580D7",
+    "chart-3": "#B94D5B",
+    "chart-4": "#009495"
   }
 }

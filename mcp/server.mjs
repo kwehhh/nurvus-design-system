@@ -21,7 +21,7 @@ try {
 
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const INSTRUCTIONS = [
-  'NURVUS UI (npm @nurvus/ui) is a React 16.8-19 component library with plain-DOM twins (Respawn) and nine themes built on 29 role tokens.',
+  'NURVUS UI (npm @nurvus/ui) is a React 16.8-19 component library with plain-DOM twins (Respawn) and nine themes built on 33 role tokens.',
   'Before writing UI with it: call get_component for every component you use (its props, rules and examples), and get_guide("writing") and get_guide("actions") for labels and button placement.',
   'Style with the role tokens (var(--nv-accent), var(--nv-text)…, see get_tokens) and the spacing scale (get_guide("spacing")), never raw hex or off-grid pixels.',
   `Data built from ${data.builtFrom.repo}@${data.builtFrom.commit || '?'} on ${data.builtFrom.date}; the live docs are ${data.site}.`,
@@ -149,7 +149,7 @@ const TOOLS = [
   {
     name: 'get_tokens',
     title: 'Get the NURVUS role tokens',
-    description: 'The 29 role tokens every theme fills (--nv-bg, --nv-text, --nv-accent…): what each is for and the contrast it is checked at. Style with these, never raw colors.',
+    description: 'The 33 role tokens every theme fills (--nv-bg, --nv-text, --nv-accent…): what each is for and the contrast it is checked at. Style with these, never raw colors.',
     inputSchema: { type: 'object', properties: {} },
     run: () => [
       '# Role tokens',

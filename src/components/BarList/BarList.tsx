@@ -11,7 +11,7 @@ import './BarList.scss';
 export type { BarListDatum, BarListSort } from '../../barList';
 
 export interface BarListProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** The bars: a `label`, a `value` of 0 or more, and if you like an `href` for the name and a `tag` after it. */
+  /** The bars: a `label`, a `value` of 0 or more, and if you like an `href` for the name, a `badge` before it and a `tag` after it. */
   data: BarListDatum[];
   /** What the list shows, in a few words ("Where they came from"): it names the list for a screen reader. */
   label: string;
@@ -73,6 +73,7 @@ export default function BarList({
               // eslint-disable-next-line react/no-array-index-key
               <li className="bar-list-row" key={ `${r.key}-${i}` } data-zero={ r.value > 0 ? undefined : 'true' } hidden={ r.folded || undefined }>
                 <span className="bar-list-name">
+                  { r.badge ? <span className="bar-list-badge tag nurvus" data-tone="neutral">{ r.badge }</span> : null }
                   { r.href ? <a className="bar-list-link link nurvus" href={ r.href }>{ r.label }</a> : r.label }
                   { r.tag ? <span className="bar-list-tag tag nurvus" data-tone="accent">{ r.tag }</span> : null }
                 </span>

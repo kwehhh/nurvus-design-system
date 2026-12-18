@@ -12,7 +12,7 @@ import '../components/BarList/BarList.scss';
 export type { BarListDatum, BarListSort } from '../barList';
 
 export interface BarListProps extends ElementProps {
-  /** The bars: a `label`, a `value` of 0 or more, and if you like an `href` for the name and a `tag` after it. */
+  /** The bars: a `label`, a `value` of 0 or more, and if you like an `href` for the name, a `badge` before it and a `tag` after it. */
   data?: BarListDatum[];
   /** What the list shows, in a few words ("Where they came from"): it names the list for a screen reader. */
   label?: string;
@@ -78,6 +78,7 @@ export default function BarList(props: BarListProps = {}): Root {
                 tag: 'span',
                 className: 'bar-list-name',
                 children: [
+                  r.badge ? { tag: 'span', className: 'bar-list-badge tag nurvus', 'data-tone': 'neutral', children: r.badge } : null,
                   r.href ? { tag: 'a', className: 'bar-list-link link nurvus', href: r.href, children: r.label } : r.label,
                   r.tag ? { tag: 'span', className: 'bar-list-tag tag nurvus', 'data-tone': 'accent', children: r.tag } : null,
                 ],

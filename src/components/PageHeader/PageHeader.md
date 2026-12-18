@@ -1,0 +1,47 @@
+From johnyagiz.dev's private stats page ("Who's visiting"), after the trial that rebuilt it from NURVUS parts and found no part for the top of a page (John, 17 Dec 2026: "add all of these"). The top of a page: a short `eyebrow` line over the `title` (where the page sits), the title in display type as the page's `<h1>`, a `description` under it, `actions` at the right, and anything else under it all as `children` (the period, filters). One per page.
+
+### The Stats Page's Header
+The eyebrow in small spaced capitals in the accent, the title, when it was last updated, a button at the right, and a [SegmentedControl](#/Components/SegmentedControl) for the period under it. On a phone the button wraps under the words.
+```jsx
+import React from 'react';
+import { Button, PageHeader, SegmentedControl } from '@nurvus/ui';
+
+function Header() {
+  const [range, setRange] = React.useState('30');
+  return (
+    <PageHeader
+      eyebrow="Johnyagiz.dev · Private"
+      title="Who's visiting"
+      description="Last updated Wed, Dec 17, 4:20 AM, Seattle time"
+      actions={ <Button size="small" type="secondary">Every request</Button> }
+    >
+      <SegmentedControl
+        label="Period"
+        value={ range }
+        onChange={ setRange }
+        options={ [
+          { value: '7', label: 'Last 7 days' },
+          { value: '30', label: 'Last 30 days' },
+          { value: '90', label: 'Last 90 days' },
+          { value: 'all', label: 'All time' },
+        ] }
+      />
+    </PageHeader>
+  );
+}
+
+<Header />
+```
+
+### Just the Title
+`title` alone, or with a `description`. Inside a page (a settings section that leads its own part) `level={ 2 }` makes it an `<h2>`, so the page keeps one `<h1>`.
+```jsx
+import { PageHeader } from '@nurvus/ui';
+
+<PageHeader title="Billing" description="Your plan, your cards and every invoice." level={ 2 } />
+```
+
+### Rules
+- **One per page, and its title the page's `<h1>`.** A header for a part of a page takes `level={ 2 }` (or 3), so the headings go in order.
+- **The eyebrow is where, not what.** A few words over the title ("Settings", "Johnyagiz.dev · Private"), in the accent at 0.75rem, spaced capitals; the title says what the page is. Both are read in order, the eyebrow first.
+- **Actions are few.** The page's main action, one or two buttons; they line up with the bottom of the words and wrap under them on a phone.

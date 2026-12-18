@@ -245,7 +245,7 @@ export const COMPONENT_A11Y = {
   },
   BarList: {
     meets: {
-      '1.1.1': 'The bars are hidden from a screen reader and every one has its words: the name, its Tag if it has one, and the number ("12 visits").',
+      '1.1.1': 'The bars are hidden from a screen reader and every one has its words: its badge and the name, its Tag if it has one, and the number ("12 visits").',
       '1.3.1': 'A list (role="list") named by the label: an ol when the bars are ranked by value, the largest first, a ul in the order given; each item its name, then its number.',
       '1.4.1': 'One series in one colour, so colour carries no meaning to miss: each bar\'s length is also written as its number at the tip.',
       '1.4.3': 'The names and the numbers are the theme\'s text colour, the empty line muted text: every theme checks them at 4.5:1.',
@@ -268,11 +268,11 @@ export const COMPONENT_A11Y = {
   },
   LineChart: {
     meets: {
-      '1.1.1': 'The picture has its words: every point is a list item that says its key and its value ("Thursday, December 17, 2026: 10 visits"), the line and the dots are hidden from a screen reader, and the table under it holds every number.',
+      '1.1.1': 'The picture has its words: every point is a list item that says its key and its value ("Thursday, December 17, 2026: 10 visits"; with series, every line\'s: "…: People 4, Bots 12, Others 2"), the lines and the dots are hidden from a screen reader, and the table under it holds every number.',
       '1.3.1': 'The points are a list (role="list") named by the chart\'s label, in order; the table has the label as its caption, column headers and a row header for each key.',
-      '1.4.1': 'One series in one colour, so colour carries no meaning to miss; the point under the pointer or the focus is larger and darker or brighter, with a hairline down the plot, its tooltip and its focus ring.',
+      '1.4.1': 'One line is one colour, so colour carries no meaning to miss. With series, each line is named in a legend and again at its end, every point says each name and value, and in forced colours the lines are dashed and dotted: no line is told by its colour alone. The point under the pointer or the focus is larger, with a hairline down the plot, its tooltip and its focus ring.',
       '1.4.3': 'The numbers on the left, the labels under the chart and the table are the theme\'s text and muted text: every theme checks them at 4.5:1. The tooltip is Tooltip\'s inverted pair.',
-      '1.4.11': 'The line and its dots are ColumnChart\'s colour, 4.2:1 or more against the page and against a Panel in every theme, and the point under the pointer or the focus 6.6:1.',
+      '1.4.11': 'The line and its dots are ColumnChart\'s colour, 4.2:1 or more against the page and against a Panel in every theme, and the point under the pointer or the focus 6.6:1. With series, each line is a chart colour the build checks at 3:1 or more against the page and a card in every theme.',
       '1.4.13': 'The tooltip: Esc hides it without moving the focus and it stays hidden until the pointer moves; the pointer can move onto it; it stays until the pointer or the focus leaves.',
       '2.1.1': 'Every point is reached by the keys alone: ← and → by a point, Home and End to the ends; the table opens with Enter or Space on its summary.',
       '2.4.3': 'One tab stop for all the points, then the table\'s summary.',
@@ -418,8 +418,27 @@ export const COMPONENT_A11Y = {
   },
   Panel: {
     meets: {
-      '1.3.1': 'Its title is a real heading (<h3>), so it shows up in a screen reader\'s list of headings.',
+      '1.3.1': 'Its title is a real heading, an <h3> unless titleLevel gives another (so a page\'s headings go in order), and it shows up in a screen reader\'s list of headings; a subtitle is a paragraph under it.',
       '1.4.3': TEXT_CONTRAST,
+      '1.4.10': 'Nothing scrolls sideways at 320 wide: actions beside the title wrap under it.',
+    },
+  },
+  PageHeader: {
+    meets: {
+      '1.3.1': 'The title is a real heading, the page\'s <h1> (or the level given); the eyebrow and the description are paragraphs before and after it, in reading order.',
+      '1.4.3': TEXT_CONTRAST + ' The eyebrow is the accent, which every theme checks at 4.5:1 on the page and on a card.',
+      '1.4.10': 'Nothing scrolls sideways at 320 wide: the actions wrap under the words and a long title wraps.',
+    },
+  },
+  SegmentedControl: {
+    meets: {
+      '1.4.1': 'The chosen choice is raised, with a ring and a card fill, not only another colour; in forced colours it is the system\'s Highlight.',
+      '1.4.3': TEXT_CONTRAST,
+      '1.4.11': 'The chosen choice\'s ring is border-strong, 3:1 or more against the track in every theme.',
+      '2.1.1': 'Each choice is a button: Tab reaches it, Space or Enter chooses it.',
+      '2.4.7': 'A 2px accent ring round the choice the keyboard is on.',
+      '2.5.8': 'Each choice is at least 24 tall and wide (32 at the medium size).',
+      '4.1.2': 'The choices are buttons named by their words in a group named by label (role="group"); the chosen one alone says so (aria-pressed).',
     },
   },
   Progress: {
@@ -453,10 +472,10 @@ export const COMPONENT_A11Y = {
     meets: {
       '1.3.1': 'Real table markup: header cells (<th>) name each column for screen readers.',
       '1.4.3': TEXT_CONTRAST,
-      '2.1.1': 'A column that sorts has a real button for its header: Tab reaches it, Enter or Space sorts, again turns it round, a third time gives the rows as they were.',
-      '2.4.7': 'A sorting header shows a 2px accent ring inside its cell when the keyboard is on it.',
-      '2.5.8': 'A press anywhere in a sorting header\'s cell is its button\'s: the whole cell, at least 40 tall, whatever its words.',
-      '4.1.2': 'A sorting header is a button named by its column\'s words; the sorted column\'s header says ascending or descending (aria-sort), and only that one does.',
+      '2.1.1': 'A column that sorts has a real button for its header: Tab reaches it, Enter or Space sorts, again turns it round, a third time gives the rows as they were. A row\'s open button and "Show all" are buttons too, pressed with Enter or Space.',
+      '2.4.7': 'A sorting header shows a 2px accent ring inside its cell when the keyboard is on it; a row\'s open button and "Show all" show a ring too.',
+      '2.5.8': 'A press anywhere in a sorting header\'s cell is its button\'s: the whole cell, at least 40 tall, whatever its words. A row\'s open button is 24 by 24.',
+      '4.1.2': 'A sorting header is a button named by its column\'s words; the sorted column\'s header says ascending or descending (aria-sort), and only that one does. A row\'s open button is named by the rows under it ("The 2 under Chrome") and says whether they show (aria-expanded), naming them (aria-controls); "Show all" does the same for the rows.',
     },
   },
   Tag: {

@@ -4,19 +4,21 @@ import { fieldId } from '../fieldId';
 import { spawn, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import { ColumnChartKeyForm, columnChartDays, columnChartKey, columnChartPointer } from '../columnChart';
-import { LineChartDatum, LINE_CHART_DOTS, lineChartModel } from '../lineChart';
+import { LineChartDatum, LineChartRow, LineChartSeries, LINE_CHART_DOTS, lineChartModel } from '../lineChart';
 import '../components/Tooltip/Tooltip.scss';
 import '../components/Table/Table.scss';
 import '../components/LineChart/LineChart.scss';
 
-export type { LineChartDatum } from '../lineChart';
+export type { LineChartDatum, LineChartRow, LineChartSeries } from '../lineChart';
 export type { ColumnChartKeyForm as LineChartKeyForm } from '../columnChart';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
 export interface LineChartProps extends ElementProps {
-  /** The points, in order: a key (a day as YYYY-MM-DD, an hour, any name) and a value of 0 or more. */
-  data?: LineChartDatum[];
+  /** The points, in order: a key (a day as YYYY-MM-DD, an hour, any name) and a value of 0 or more; with `series`, a value in each series' field. */
+  data?: LineChartDatum[] | LineChartRow[];
+  /** Two to four lines on the one scale, each reading its own field, in the theme's chart colours, named in a legend and at each end. */
+  series?: LineChartSeries[];
   /** What the chart shows, in a few words: it names the points and the table. */
   label?: string;
   /** A value in words, for the tooltip and a screen reader: (n) => `${n} requests`. */
@@ -25,7 +27,7 @@ export interface LineChartProps extends ElementProps {
   keyLabel?: (key: string, form: ColumnChartKeyForm) => string;
   /** The table's first column heading ("Day" for days, "Name" if not). */
   keyName?: string;
-  /** The table's second column heading ("Value"). */
+  /** The table's second column heading ("Value"); with `series`, each column is its series' name. */
   valueName?: string;
   /** How tall the plot is, in pixels (160). */
   height?: number;
@@ -52,14 +54,16 @@ export default function LineChart(props: LineChartProps = {}): Root {
   // The point the keys moved the tab stop to, kept between builds.
   let moved = 0;
   return updatable(({
-    data = [], label = '', valueLabel, keyLabel, keyName, valueName = 'Value', height = 160, area = true, dots, table = true,
+    data = [], series, label = '', valueLabel, keyLabel, keyName, valueName = 'Value', height = 160, area = true, dots, table = true,
     emptyLabel = 'Nothing to show', locale, className, id, style, events, ...rest
   }: LineChartProps) => {
     const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
     const n = data.length;
     if (moved > n - 1) moved = Math.max(0, n - 1);
-    const model = lineChartModel({ data, lang, focus: moved, valueLabel, keyLabel });
-    const vars = { '--line-chart-n': String(Math.max(1, n)), '--line-chart-gutter': `${model.gutter}ch`, '--line-chart-height': `${height}px` };
+    const model = lineChartModel({ data: data as LineChartDatum[], series, height, lang, focus: moved, valueLabel, keyLabel });
+    const many = model.lines.length > 0;
+    const vars: Record<string, string> = { '--line-chart-n': String(Math.max(1, n)), '--line-chart-gutter': `${model.gutter}ch`, '--line-chart-height': `${height}px` };
+    if (many) vars['--line-chart-end'] = `${model.endWidth}ch`;
     const css = typeof style === 'string'
       ? `${style}${style && !/;\s*$/.test(style) ? ';' : ''} ${Object.entries(vars).map(([k, v]) => `${k}: ${v};`).join(' ')}`
       : { ...(style || {}), ...vars };
@@ -69,10 +73,19 @@ export default function LineChart(props: LineChartProps = {}): Root {
       id: fieldId(id as string | undefined, 'line-chart'),
       style: css,
       'data-dots': (dots ?? n <= LINE_CHART_DOTS) ? '' : undefined,
+      'data-series': many ? String(model.lines.length) : undefined,
       ...rest,
       events,
       tag: 'div',
       children: n ? [
+        many ? {
+          tag: 'ul',
+          className: 'line-chart-legend',
+          children: model.lines.map((l) => ({
+            tag: 'li',
+            children: [{ tag: 'span', className: 'line-chart-key', 'data-series': String(l.index), 'aria-hidden': 'true', style: { '--line-chart-series': l.color } }, l.name],
+          })),
+        } : null,
         {
           className: 'line-chart-plot',
           children: [
@@ -89,10 +102,12 @@ export default function LineChart(props: LineChartProps = {}): Root {
               preserveAspectRatio: 'none',
               'aria-hidden': 'true',
               focusable: 'false',
-              children: [
-                area && model.paths.area ? { tag: 'path', namespace: SVG, className: 'line-chart-area', d: model.paths.area } : null,
-                { tag: 'path', namespace: SVG, className: 'line-chart-path', d: model.paths.line },
-              ],
+              children: many
+                ? model.lines.map((l) => ({ tag: 'path', namespace: SVG, className: 'line-chart-path', 'data-series': String(l.index), style: { '--line-chart-series': l.color }, d: l.line }))
+                : [
+                  area && model.paths.area ? { tag: 'path', namespace: SVG, className: 'line-chart-area', d: model.paths.area } : null,
+                  { tag: 'path', namespace: SVG, className: 'line-chart-path', d: model.paths.line },
+                ],
             },
             {
               tag: 'ol',
@@ -112,18 +127,33 @@ export default function LineChart(props: LineChartProps = {}): Root {
                   cols[next].focus();
                 },
               },
-              children: model.columns.map((c) => ({
+              children: model.columns.map((c, i) => ({
                 tag: 'li',
                 className: 'line-chart-col',
                 'data-key': c.key,
                 'data-tip': c.tip,
                 tabindex: c.focus ? '0' : '-1',
                 children: [
-                  { tag: 'span', className: 'line-chart-dot', 'aria-hidden': 'true', style: { bottom: c.height } },
+                  ...(many
+                    ? [
+                      ...model.lines.map((l) => ({ tag: 'span', className: 'line-chart-dot', 'data-series': String(l.index), 'aria-hidden': 'true', style: { '--line-chart-series': l.color, bottom: l.heights[i] } })),
+                      { tag: 'span', className: 'line-chart-peak', 'aria-hidden': 'true', style: { bottom: c.height } },
+                    ]
+                    : [{ tag: 'span', className: 'line-chart-dot', 'aria-hidden': 'true', style: { bottom: c.height } }]),
                   { tag: 'span', className: 'line-chart-say', children: c.say },
                 ],
               })),
             },
+            many ? {
+              className: 'line-chart-ends',
+              'aria-hidden': 'true',
+              children: model.lines.map((l) => ({
+                tag: 'span',
+                className: 'line-chart-end',
+                style: { bottom: l.end },
+                children: [{ tag: 'span', className: 'line-chart-key', 'data-series': String(l.index), style: { '--line-chart-series': l.color } }, l.name],
+              })),
+            } : null,
           ],
         },
         {
@@ -147,8 +177,26 @@ export default function LineChart(props: LineChartProps = {}): Root {
               className: 'line-chart-data table nurvus',
               children: [
                 { tag: 'caption', className: 'line-chart-say', children: label },
-                { tag: 'thead', children: { tag: 'tr', children: [{ tag: 'th', scope: 'col', children: keyName ?? (columnChartDays(data) ? 'Day' : 'Name') }, { tag: 'th', scope: 'col', children: valueName }] } },
-                { tag: 'tbody', children: model.columns.map((c) => ({ tag: 'tr', children: [{ tag: 'th', scope: 'row', children: c.short }, { tag: 'td', children: c.figure }] })) },
+                {
+                  tag: 'thead',
+                  children: {
+                    tag: 'tr',
+                    children: [
+                      { tag: 'th', scope: 'col', children: keyName ?? (columnChartDays(data as LineChartDatum[]) ? 'Day' : 'Name') },
+                      ...(many ? model.lines.map((l) => ({ tag: 'th', scope: 'col', children: l.name })) : [{ tag: 'th', scope: 'col', children: valueName }]),
+                    ],
+                  },
+                },
+                {
+                  tag: 'tbody',
+                  children: model.columns.map((c, i) => ({
+                    tag: 'tr',
+                    children: [
+                      { tag: 'th', scope: 'row', children: c.short },
+                      ...(many ? model.lines.map((l) => ({ tag: 'td', children: l.figures[i] })) : [{ tag: 'td', children: c.figure }]),
+                    ],
+                  })),
+                },
               ],
             },
           ],
@@ -165,7 +213,7 @@ export default function LineChart(props: LineChartProps = {}): Root {
       ] : { tag: 'p', className: 'line-chart-empty', children: emptyLabel },
     }) as Root;
 
-    if (n) columnChartPointer(root, { cls: 'line-chart', mark: 'line-chart-dot' });
+    if (n) columnChartPointer(root, { cls: 'line-chart', mark: many ? 'line-chart-peak' : 'line-chart-dot' });
     return root;
   }, props);
 }

@@ -45,6 +45,23 @@
     vertical-align: 1px;
   }
 
+  // A code before the name (a continent, "EU"): each at least 2.5rem wide, its letters in the middle, so short codes
+  // line the names up after them; a long name wraps beside its badge, not under it.
+  .bar-list-name:has(> .bar-list-badge) {
+    display: flex;
+    align-items: flex-start;
+    gap: $--space--8;
+
+    .bar-list-tag { margin-left: 0; }
+  }
+
+  .bar-list-badge {
+    flex: none;
+    min-width: 2.5rem;
+    margin-top: 2px;
+    justify-content: center;
+  }
+
   // The bar and its number: the bar takes its share of the line, less the room kept for the longest number.
   .bar-list-line {
     position: relative;

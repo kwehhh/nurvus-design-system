@@ -1,0 +1,57 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// PageHeader (17 Dec 2026, from johnyagiz.dev's private stats page; the trial found NURVUS had no part for it): the
+// eyebrow in small spaced capitals in the accent (checked at 4.5:1 on the page in every theme), the title in display
+// type, the description muted; actions at the right, wrapping under the words on a phone; anything else under it all.
+.#{$cls-prefix}.page-header {
+  color: var(--nv-text);
+
+  .page-header-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $--space--12 $--space--24;
+  }
+
+  .page-header-text {
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+
+  .page-header-eyebrow {
+    margin: 0 0 $--space--8;
+    color: var(--nv-accent);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .page-header-title {
+    margin: 0;
+    font-size: var(--nv-type-display-size);
+    line-height: var(--nv-type-display-line);
+    font-weight: var(--nv-type-display-weight);
+    letter-spacing: var(--nv-type-display-tracking);
+    overflow-wrap: anywhere;
+  }
+
+  .page-header-description {
+    margin: $--space--8 0 0;
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-body-size);
+    line-height: var(--nv-type-body-line);
+  }
+
+  .page-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $--space--8;
+  }
+
+  .page-header-more { margin-top: $--space--16; }
+}

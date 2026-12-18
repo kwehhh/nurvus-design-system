@@ -32,6 +32,10 @@
   --nv-syntax-attr: #FF9E64;
   --nv-syntax-string: #9ECE6A;
   --nv-syntax-number: #FF9E64;
+  --nv-chart-1: #8B8AFB;
+  --nv-chart-2: #F443CE;
+  --nv-chart-3: #7CAB47;
+  --nv-chart-4: #C05361;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
 }

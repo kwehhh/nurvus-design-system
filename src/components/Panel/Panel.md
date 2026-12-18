@@ -14,6 +14,26 @@ import { Panel, Tag, Text } from '@nurvus/ui';
 </div>
 ```
 
+### A Subtitle and Actions
+From johnyagiz.dev's private stats page, whose cards say their period under the title and hold a toggle beside it (John, 17 Dec 2026: "add all of these"). `subtitle` is a line under the title in muted caption type; `actions` sit at the right of the title and wrap under it when there is no room. `titleLevel` sets the title's heading (`h2` to `h6`; `h3` if you leave it out) so a page's headings go in order: here the cards are the page's sections, so `h2`.
+```jsx
+import { Button, Panel, SegmentedControl, Text } from '@nurvus/ui';
+
+<div style={ { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 } }>
+  <Panel
+    title="People"
+    titleLevel={ 2 }
+    subtitle="Last 30 days, Seattle time"
+    actions={ <SegmentedControl size="small" label="Group by" options={ [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }] } /> }
+  >
+    <Text variant="display">128</Text>
+  </Panel>
+  <Panel title="Where They Came From" titleLevel={ 2 } subtitle="The sites that sent them" actions={ <Button size="small" type="ghost" flush>Show all</Button> }>
+    <Text as="p" variant="body">google.com, github.com and 4 more.</Text>
+  </Panel>
+</div>
+```
+
 ### No Padding
 With `padding="none"`, content runs to the edges, for an image or a table.
 ```jsx

@@ -137,6 +137,34 @@ const columns = [
 />
 ```
 
+### Rows That Open, Bars, the First Few and a Total
+GoAccess's tables, as johnyagiz.dev's private stats page shows them (John, 17 Dec 2026: "add all of these"; the trial rebuilt the page from NURVUS parts and these four were missing). A row with `children` has a button before its first cell: pressed, the rows under it show (a browser's versions), it says so to a screen reader (`aria-expanded`), and they sort with the rest. A column's `bar` draws a bar under its cells, as long as the row's share of the largest: `bar: 'hits'` on the name measures the requests, which keep their own column. `limit` shows the first rows and "Show all" under them. `footer` adds rows under them all, never sorted (the total). Numbers line up on the right with the column's own `style`.
+```jsx
+import { Table } from '@nurvus/ui';
+
+// Made up: browsers, and the versions under each.
+const browsers = [
+  { key: 'chrome', name: 'Chrome', hits: 120, visitors: 30, children: [{ name: 'Chrome 131', hits: 90, visitors: 22 }, { name: 'Chrome 130', hits: 30, visitors: 8 }] },
+  { key: 'safari', name: 'Safari', hits: 80, visitors: 21, children: [{ name: 'Safari 18', hits: 64, visitors: 17 }, { name: 'Safari 17', hits: 16, visitors: 4 }] },
+  { key: 'firefox', name: 'Firefox', hits: 20, visitors: 5, children: [{ name: 'Firefox 133', hits: 20, visitors: 5 }] },
+  { key: 'edge', name: 'Edge', hits: 9, visitors: 2 },
+  { key: 'other', name: 'Others', hits: 4, visitors: 1 },
+];
+const number = { style: { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } };
+const fmt = (n) => n.toLocaleString('en-US');
+
+<Table
+  columns={ [
+    { dataKey: 'name', title: 'Browser', sortable: true, bar: 'hits' },
+    { dataKey: 'hits', title: 'Requests', sortable: true, sortFirst: 'descending', render: fmt, ...number },
+    { dataKey: 'visitors', title: 'Visitors', sortable: true, sortFirst: 'descending', render: fmt, ...number },
+  ] }
+  data={ browsers }
+  limit={ 3 }
+  footer={ [{ name: 'Total (5 browsers)', hits: 233, visitors: 59 }] }
+/>
+```
+
 ### A Column Drawn Your Own Way
 ```jsx
 import React from 'react';

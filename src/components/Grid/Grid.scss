@@ -14,11 +14,16 @@ $grid-steps: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64;
     &[data-columns="#{$n}"] { grid-template-columns: repeat($n, minmax(0, 1fr)); }
   }
 
+  // Weights (17 Dec 2026): columns={ [2, 1] } writes the template to --nurvus-grid-cols (gridTemplate in src/grid.ts).
+  &[data-columns="custom"] { grid-template-columns: var(--nurvus-grid-cols); }
+
   @each $bp, $width in $nurvus-breakpoints {
     @media (min-width: $width) {
       @for $n from 1 through 12 {
         &[data-columns-#{$bp}="#{$n}"] { grid-template-columns: repeat($n, minmax(0, 1fr)); }
       }
+
+      &[data-columns-#{$bp}="custom"] { grid-template-columns: var(--nurvus-grid-cols-#{$bp}); }
     }
   }
 

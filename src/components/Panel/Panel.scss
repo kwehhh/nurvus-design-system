@@ -23,6 +23,35 @@
     letter-spacing: var(--nv-type-title-tracking);
   }
 
+  // A header row (17 Dec 2026): the title with a line under it, and actions at the right that wrap under it when
+  // there's no room.
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $--space--8 $--space--12;
+    margin-bottom: $--space--12;
+
+    .panel-title { margin: 0; }
+  }
+
+  .panel-heading { min-width: 0; }
+
+  .panel-subtitle {
+    margin: $--space--2 0 0;
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+  }
+
+  .panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $--space--8;
+  }
+
   .panel-caption {
     padding: $--space--12 $--space--16;
     border-top: 1px solid var(--nv-border);

@@ -2,12 +2,14 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
-import { TableSort, tableNextSort, tableSortOf, tableSorted } from '../../table';
+import { useFieldId } from '../../useFieldId';
+import { TableSort, tableBarField, tableBarMax, tableBarShare, tableLines, tableMore, tableNextSort, tableOpenLabel, tableSortOf } from '../../table';
+import '../Button/Button.scss';
 import './Table.scss';
 
 export type { TableSort } from '../../table';
 
-/** A row of data: any object. Its `key` (if any) keys the row. */
+/** A row of data: any object. Its `key` (if any) keys the row; its `children` (if any) are rows under it, behind a button. */
 export type TableRow = Record<string, any>;
 
 export interface TableColumn<Row extends TableRow = TableRow>
@@ -25,6 +27,11 @@ export interface TableColumn<Row extends TableRow = TableRow>
   sortable?: boolean | ((a: Row, b: Row) => number);
   /** Its order at the first press: ascending (A to Z, lowest, soonest; the default) or descending (newest, highest first). */
   sortFirst?: 'ascending' | 'descending';
+  /**
+   * A bar under each cell, as long as its row's share of the largest: true measures this column's own value, a dataKey
+   * another's (the name's cell with a bar for its requests: bar: 'hits'). The number stays in its own cell.
+   */
+  bar?: boolean | string;
 }
 
 export interface TableProps<Row extends TableRow = TableRow> {
@@ -36,6 +43,12 @@ export interface TableProps<Row extends TableRow = TableRow> {
   sort?: TableSort | null;
   /** Called with the next sort when a header is pressed: its column, then turned round, then null (the order given). */
   onSortChange?: (sort: TableSort | null) => void;
+  /** Show this many rows, in the order on show, and a "Show all" button under them for the rest. Every row if you leave it out. */
+  limit?: number;
+  /** Rows under the rest, in the table's footer (totals, an average): never sorted, and formatted by each column's render too. */
+  footer?: Row[];
+  /** The table's id; the rows' ids start with it. One is made if you leave it out. */
+  id?: string;
   /** Custom class name. */
   className?: string;
 }
@@ -46,11 +59,46 @@ export interface TableProps<Row extends TableRow = TableRow> {
  * format its cells with `render`. A column that is `sortable` has a header
  * to press: once for its order (an arrow down), again to turn it round (an
  * arrow up), a third time for the rows as given.
+ *
+ * A row with `children` has a button before its first cell that shows the rows under it (and says so: aria-expanded);
+ * they sort with the rest. `limit` shows the first rows and a "Show all" button; `footer` adds rows under them all
+ * (totals); a column's `bar` draws a bar under its cells (from GoAccess's tables, 17 Dec 2026).
  */
-export default function Table<Row extends TableRow = TableRow>({ className, columns = [], data = [], sort, onSortChange }: TableProps<Row>) {
+export default function Table<Row extends TableRow = TableRow>({ className, columns = [], data = [], sort, onSortChange, limit, footer, id }: TableProps<Row>) {
   const [own, setOwn] = React.useState<TableSort | null>(null);
+  const [all, setAll] = React.useState(false);
+  const [open, setOpen] = React.useState<ReadonlySet<string>>(() => new Set());
+  const rootId = useFieldId(id, 'table');
   const current = sort === undefined ? own : sort;
-  const rows = tableSorted(data, columns, current);
+  const { lines, total, more } = tableLines(data, columns, current, { limit, all, open });
+  const max = tableBarMax(data, columns);
+  const first = columns[0]?.dataKey;
+  const toggle = (key: string) => setOpen((was) => { const next = new Set(was); if (next.has(key)) next.delete(key); else next.add(key); return next; });
+  const cells = (row: Row, line?: (typeof lines)[number], subIds?: string) => columns.map((column, j) => {
+    // title, render, the sort and the bar describe the column; they are not <td> attributes.
+    const { dataKey, render, title, sortable, sortFirst, bar, ...props } = column;
+    const value = row[dataKey];
+    const field = tableBarField(column);
+    const opener = j === 0 && line && !line.child && line.count > 0 ? (
+      <button
+        type="button"
+        className="table-open"
+        aria-expanded={ line.open }
+        aria-controls={ subIds }
+        aria-label={ tableOpenLabel(row, first, line.count) }
+        onClick={ () => toggle(line.key) }
+      >
+        <Icon name="chevron-right" size={ 16 } />
+      </button>
+    ) : null;
+    return (
+      <td key={ dataKey || j } { ...props }>
+        { opener }
+        { render ? render(value, dataKey, row) : value }
+        { field && line ? <span className="table-bar" aria-hidden="true" style={ { '--table-bar-share': String(tableBarShare(row, field, max)) } as React.CSSProperties } /> : null }
+      </td>
+    );
+  });
   const press = (dataKey: string) => {
     const next = tableNextSort(current, dataKey);
     if (sort === undefined) setOwn(next);
@@ -58,12 +106,12 @@ export default function Table<Row extends TableRow = TableRow>({ className, colu
   };
 
   return (
-    <table className={ classNames(className, 'table', CONSTANT.CLASS_PREFIX) }>
+    <table className={ classNames(className, 'table', CONSTANT.CLASS_PREFIX) } id={ id }>
       <thead>
         <tr>
           { columns.map((column, i) => {
             // render formats cells; passing it on to <th> made React warn. sortable and sortFirst are the table's.
-            const { dataKey, title, render, sortable, sortFirst, ...props } = column;
+            const { dataKey, title, render, sortable, sortFirst, bar, ...props } = column;
             if (!sortable) return <th key={ dataKey || i } { ...props }>{ title || dataKey }</th>;
             const way = tableSortOf(column, current);
             return (
@@ -79,18 +127,46 @@ export default function Table<Row extends TableRow = TableRow>({ className, colu
           }) }
         </tr>
       </thead>
-      <tbody>
-        { rows.map((row, i) => (
-          <tr key={ row.key || i } data-even={ i % 2 === 0 }>
-            { columns.map((column, j) => {
-              // title, render and the sort describe the column; they are not <td> attributes.
-              const { dataKey, render, title, sortable, sortFirst, ...props } = column;
-              const value = row[dataKey];
-              return <td key={ dataKey || j } { ...props }>{ render ? render(value, dataKey, row) : value }</td>;
-            }) }
-          </tr>
-        )) }
+      <tbody id={ more || lines.some((l) => l.count) ? `${rootId}-rows` : undefined }>
+        { lines.map((line, i) => {
+          const subIds = line.count ? lines.filter((l) => l.child && l.key.startsWith(`${line.key}.`)).map((l) => `${rootId}-r${l.key}`).join(' ') : undefined;
+          return (
+            <tr
+              key={ line.key }
+              id={ line.child ? `${rootId}-r${line.key}` : undefined }
+              data-even={ i % 2 === 0 }
+              data-child={ line.child ? '' : undefined }
+              data-opens={ line.count ? '' : undefined }
+              hidden={ line.hidden || undefined }
+            >
+              { cells(line.row, line, subIds) }
+            </tr>
+          );
+        }) }
       </tbody>
+      { more || (footer && footer.length) ? (
+        <tfoot>
+          { more ? (
+            <tr className="table-more-row">
+              <td colSpan={ columns.length }>
+                <button
+                  type="button"
+                  className="table-more button nurvus"
+                  data-size="small"
+                  data-type="ghost"
+                  data-flush=""
+                  aria-expanded={ all }
+                  aria-controls={ `${rootId}-rows` }
+                  onClick={ () => setAll((was) => !was) }
+                >
+                  { tableMore(total, all) }
+                </button>
+              </td>
+            </tr>
+          ) : null }
+          { (footer || []).map((row, i) => <tr key={ `f${i}` } data-footer="">{ cells(row) }</tr>) }
+        </tfoot>
+      ) : null }
     </table>
   );
 }

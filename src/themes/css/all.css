@@ -32,6 +32,10 @@
   --nv-syntax-attr: #9A5B00;
   --nv-syntax-string: #168367;
   --nv-syntax-number: #B04A00;
+  --nv-chart-1: #225AC4;
+  --nv-chart-2: #0F8064;
+  --nv-chart-3: #A74600;
+  --nv-chart-4: #918800;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
 }
@@ -69,6 +73,10 @@
   --nv-syntax-attr: #A35200;
   --nv-syntax-string: #0B7A52;
   --nv-syntax-number: #B8400A;
+  --nv-chart-1: #D22677;
+  --nv-chart-2: #1A5FD0;
+  --nv-chart-3: #00744D;
+  --nv-chart-4: #B03A00;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
 }
@@ -106,6 +114,10 @@
   --nv-syntax-attr: #8A5200;
   --nv-syntax-string: #0F7A52;
   --nv-syntax-number: #A04300;
+  --nv-chart-1: #1F5CD8;
+  --nv-chart-2: #AE3459;
+  --nv-chart-3: #B17700;
+  --nv-chart-4: #0092B9;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
 }
@@ -143,6 +155,10 @@
   --nv-syntax-attr: #8A5200;
   --nv-syntax-string: #0F7A52;
   --nv-syntax-number: #A04300;
+  --nv-chart-1: #2161E3;
+  --nv-chart-2: #1B8058;
+  --nv-chart-3: #953E00;
+  --nv-chart-4: #723BA7;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
 }
@@ -180,6 +196,10 @@
   --nv-syntax-attr: #FF9E64;
   --nv-syntax-string: #9ECE6A;
   --nv-syntax-number: #FF9E64;
+  --nv-chart-1: #8B8AFB;
+  --nv-chart-2: #F443CE;
+  --nv-chart-3: #7CAB47;
+  --nv-chart-4: #C05361;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
 }
@@ -217,6 +237,10 @@
   --nv-syntax-attr: #C9CCD6;
   --nv-syntax-string: #B4B8C4;
   --nv-syntax-number: #F5B83D;
+  --nv-chart-1: #8B8AFB;
+  --nv-chart-2: #C68F00;
+  --nv-chart-3: #B94D5B;
+  --nv-chart-4: #0082A5;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
 }
@@ -254,6 +278,10 @@
   --nv-syntax-attr: #FF9E64;
   --nv-syntax-string: #9ECE6A;
   --nv-syntax-number: #FF9E64;
+  --nv-chart-1: #8B8AFB;
+  --nv-chart-2: #F443CE;
+  --nv-chart-3: #7CAB47;
+  --nv-chart-4: #C05361;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
 }
@@ -291,6 +319,10 @@
   --nv-syntax-attr: #FFC857;
   --nv-syntax-string: #9BE564;
   --nv-syntax-number: #FF8A3D;
+  --nv-chart-1: #E87522;
+  --nv-chart-2: #B580D7;
+  --nv-chart-3: #B94D5B;
+  --nv-chart-4: #009495;
   --nv-accent-press: #E5EFDF;
   --nv-danger-press: #000000;
 }
@@ -328,6 +360,10 @@
   --nv-syntax-attr: #E0AAFF;
   --nv-syntax-string: #7EE8C6;
   --nv-syntax-number: #FFD166;
+  --nv-chart-1: #BC72F3;
+  --nv-chart-2: #42B090;
+  --nv-chart-3: #BF9318;
+  --nv-chart-4: #B75624;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
 }

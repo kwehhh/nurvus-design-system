@@ -29,7 +29,7 @@ export type { LayoutProps, Spacing, LegacySpacing } from './components/Layout/La
 export { default as Stack } from './components/Stack/Stack';
 export type { StackProps, StackDirection } from './components/Stack/Stack';
 export { default as Grid } from './components/Grid/Grid';
-export type { GridProps, GridColumns } from './components/Grid/Grid';
+export type { GridProps, GridColumns, GridWeights } from './components/Grid/Grid';
 export { BREAKPOINTS, isAtLeast } from './breakpoints';
 export type { Breakpoint, Responsive } from './breakpoints';
 export { default as Icon } from './components/Icon/Icon';
@@ -64,7 +64,7 @@ export type { FullPageModalProps } from './components/FullPageModal/FullPageModa
 export { default as HistoryList } from './components/HistoryList/HistoryList';
 export type { HistoryListProps, HistoryStep } from './components/HistoryList/HistoryList';
 export { default as Panel } from './components/Panel/Panel';
-export type { PanelProps, PanelPadding } from './components/Panel/Panel';
+export type { PanelProps, PanelPadding, PanelTitleLevel } from './components/Panel/Panel';
 export { default as Table } from './components/Table/Table';
 export type { TableProps, TableColumn, TableRow, TableSort } from './components/Table/Table';
 export { default as Tag } from './components/Tag/Tag';
@@ -116,7 +116,11 @@ export type { ThemeSwatchProps, ThemeSwatchSize } from './components/ThemeSwatch
 export { default as StatTile } from './components/StatTile/StatTile';
 export type { StatTileProps, StatTileUpIs } from './components/StatTile/StatTile';
 export { default as LineChart } from './components/LineChart/LineChart';
-export type { LineChartProps, LineChartDatum, LineChartKeyForm } from './components/LineChart/LineChart';
+export type { LineChartProps, LineChartDatum, LineChartKeyForm, LineChartRow, LineChartSeries } from './components/LineChart/LineChart';
+export { default as PageHeader } from './components/PageHeader/PageHeader';
+export type { PageHeaderProps, PageHeaderLevel } from './components/PageHeader/PageHeader';
+export { default as SegmentedControl } from './components/SegmentedControl/SegmentedControl';
+export type { SegmentedControlProps, SegmentedControlOption, SegmentedControlSize } from './components/SegmentedControl/SegmentedControl';
 export { default as ToastHost, toast, TOAST_MS } from './components/ToastHost/ToastHost';
 export type { ToastHostProps, ToastTone } from './components/ToastHost/ToastHost';
 export { default as Sheet } from './components/Sheet/Sheet';

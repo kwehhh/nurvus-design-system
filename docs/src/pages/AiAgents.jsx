@@ -26,7 +26,7 @@ claude mcp add nurvus-local -- node /path/to/nurvus-design-system/mcp/server.mjs
 const TREE = `nurvus-design-system/         github.com/kwehhh/nurvus-design-system
 ├── src/                      @nurvus/ui: the components, themes and icons
 │   ├── components/<Name>/    <Name>.tsx (props) + <Name>.md (rules, examples)
-│   └── themes/               the nine themes + roles.json (the 29 tokens)
+│   └── themes/               the nine themes + roles.json (the 33 tokens)
 ├── docs/                     this site, design.nurvus.ai
 │   └── src/pages/            the guides: Writing, Actions, Spacing…
 └── mcp/                      @nurvus/mcp
@@ -41,7 +41,7 @@ const TOOLS = [
   { key: 'get_component', tool: 'get_component', gives: 'One component: what it is, its props (type, default, required), its rules, its examples, the import line. The same as its page here.' },
   { key: 'list_themes', tool: 'list_themes', gives: 'The nine themes, light or dark, what each is for, how to load and switch them.' },
   { key: 'get_theme', tool: 'get_theme', gives: 'One theme: the value of every role token in it.' },
-  { key: 'get_tokens', tool: 'get_tokens', gives: 'The 29 role tokens (--nv-bg, --nv-text, --nv-accent…), what each is for and the contrast it is checked at; the spacing steps and breakpoints.' },
+  { key: 'get_tokens', tool: 'get_tokens', gives: 'The 33 role tokens (--nv-bg, --nv-text, --nv-accent…), what each is for and the contrast it is checked at; the spacing steps and breakpoints.' },
   { key: 'list_icons', tool: 'list_icons', gives: 'The icon names for <Icon name> and a Button\'s icon, optionally filtered.' },
   { key: 'get_guide', tool: 'get_guide', gives: 'A guide from this site as text: getting started, supported libraries, React, Respawn, applying a theme, spacing, typography, brand, writing, actions, adding a component.' },
   { key: 'search', tool: 'search', gives: 'Words across every component, guide and theme, and which tool reads each match.' },

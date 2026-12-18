@@ -72,6 +72,23 @@ const data = [
 <BarList label="Pages that linked" data={ data } valueLabel={ (n) => `${n} requests` } />
 ```
 
+### A Badge Before the Name
+`badge` puts a short code in a small [Tag](#/Components/Tag) before a name (17 Dec 2026, from the stats page's countries, as GoAccess shows them: the continent first). Codes of one length line the names up; a long name wraps beside its badge. The badge is read before the name ("NA, United States").
+```jsx
+import { BarList } from '@nurvus/ui';
+
+// Made up: visits by country, each with its continent.
+const data = [
+  { label: 'United States', badge: 'NA', value: 31 },
+  { label: 'Germany', badge: 'EU', value: 6 },
+  { label: 'United Kingdom', badge: 'EU', value: 5 },
+  { label: 'India', badge: 'AS', value: 4 },
+  { label: 'Brazil', badge: 'SA', value: 1 },
+];
+
+<BarList label="Countries" data={ data } valueLabel={ (n) => (n === 1 ? '1 visit' : `${n} visits`) } locale="en-US" style={ { maxWidth: 420 } } />
+```
+
 ### Nothing in This Range
 No bars: the list says so (`emptyLabel`), in muted text where the bars would be.
 ```jsx
