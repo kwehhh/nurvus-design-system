@@ -7,7 +7,7 @@ import './Guides.scss';
 // John, 17 Dec 2026: "lets build this.. and add this on the NURVUS Docs page how to enable it.. and why". The numbers
 // are the gate's own (probePieces): a tiny app with OptionCard, ThemeSwatch and ImageFallback, built for production.
 const SIZES = [
-  { key: 'vite', what: 'Vite (or Rollup)', size: '15.7 KB', note: 'Script 12.3 KB, styles 3.4 KB, as two files.' },
+  { key: 'vite', what: 'Vite', size: '15.7 KB', note: 'Script 12.3 KB, styles 3.4 KB, as two files.' },
   { key: 'webpack', what: 'webpack 5', size: '13.3 KB', note: 'The styles ride in the script (style-loader).' },
   { key: 'whole', what: 'Before: the whole package in one file', size: '76.7 KB', note: 'Every component and all its styles, whatever the app used.' },
 ];
