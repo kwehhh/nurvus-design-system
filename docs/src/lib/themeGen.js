@@ -323,7 +323,7 @@ function solveFill(brand, bg, darkText) {
 }
 
 /**
- * All 33 role colors for a brand color and a mode ('light' or 'dark'),
+ * All 34 role colors for a brand color and a mode ('light' or 'dark'),
  * adjusted so every check in roles.json passes. `roles` is roles.json.
  */
 export function generateColors({ brand, mode }, roles) {

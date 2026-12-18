@@ -187,8 +187,8 @@
   --nv-accent-soft: rgba(110, 109, 248, 0.16);
   --nv-selection: #2A2E52;
   --nv-cursor: #00F5FF;
-  --nv-success: #9ECE6A;
-  --nv-warning: #E0AF68;
+  --nv-success: #36DA57;
+  --nv-warning: #FFC500;
   --nv-danger: #FF5C8A;
   --nv-danger-fill: #DF2258;
   --nv-on-danger: #FFFFFF;
@@ -201,9 +201,9 @@
   --nv-syntax-string: #9ECE6A;
   --nv-syntax-number: #FF9E64;
   --nv-chart-single: #6E6DF8;
-  --nv-chart-1: #8B8AFB;
-  --nv-chart-2: #F443CE;
-  --nv-chart-3: #7CAB47;
+  --nv-chart-1: #6E6DF8;
+  --nv-chart-2: #D9832F;
+  --nv-chart-3: #3BA98F;
   --nv-chart-4: #C05361;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;

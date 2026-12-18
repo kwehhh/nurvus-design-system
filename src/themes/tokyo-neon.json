@@ -37,8 +37,8 @@
     "accent-soft": "rgba(110, 109, 248, 0.16)",
     "selection": "#2A2E52",
     "cursor": "#00F5FF",
-    "success": "#9ECE6A",
-    "warning": "#E0AF68",
+    "success": "#36DA57",
+    "warning": "#FFC500",
     "danger": "#FF5C8A",
     "danger-fill": "#DF2258",
     "on-danger": "#FFFFFF",
@@ -51,9 +51,9 @@
     "syntax-string": "#9ECE6A",
     "syntax-number": "#FF9E64",
     "chart-single": "#6E6DF8",
-    "chart-1": "#8B8AFB",
-    "chart-2": "#F443CE",
-    "chart-3": "#7CAB47",
+    "chart-1": "#6E6DF8",
+    "chart-2": "#D9832F",
+    "chart-3": "#3BA98F",
     "chart-4": "#C05361"
   }
 }
