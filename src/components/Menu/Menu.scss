@@ -68,6 +68,8 @@ $menu-speed: 0.3s;
   // is open, each bar turning the other way (John, 14 Dec 2026: "For chevron.. do WINGS mode"). It was one turned
   // corner that turned half a circle (a quarter, before the title), in 0.2s.
   .menu-toggle {
+    // The app's typeface: a <button> doesn't take it by itself (as Button.scss).
+    font-family: inherit;
     position: relative;
     display: inline-flex;
     align-items: center;

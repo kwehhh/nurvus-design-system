@@ -64,6 +64,8 @@
 
   // A ghost icon button, 32 square, with Dropdown's turned corner for a chevron.
   .date-calendar-step {
+    // The app's typeface: a <button> doesn't take it by itself (as Button.scss).
+    font-family: inherit;
     display: inline-flex;
     align-items: center;
     justify-content: center;

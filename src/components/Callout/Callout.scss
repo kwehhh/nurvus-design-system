@@ -52,6 +52,8 @@
   // 28 square, past the 24 WCAG 2.2 asks (2.5.8), pulled up into the frame's
   // corner; the ghost button's 8% / 14% washes.
   .callout-dismiss {
+    // The app's typeface: a <button> doesn't take it by itself (as Button.scss).
+    font-family: inherit;
     flex: none;
     display: inline-flex;
     align-items: center;

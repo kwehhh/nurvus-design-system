@@ -44,6 +44,8 @@
   // a 24px button before the first cell's words, its chevron turning down when open; the rows under it start past the
   // button, in the muted text colour.
   .table-open {
+    // The app's typeface: a <button> doesn't take it by itself (as Button.scss).
+    font-family: inherit;
     display: inline-flex;
     align-items: center;
     justify-content: center;

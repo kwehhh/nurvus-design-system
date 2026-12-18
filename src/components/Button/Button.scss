@@ -14,6 +14,9 @@
   gap: $button-gap;
   border: none;
   cursor: pointer;
+  // The app's typeface, as every NURVUS part takes it (LinkButton, TextField): a browser's <button> doesn't, and drew
+  // its own (Arial, or the system font) under Inter text (18 Dec 2026, found by the React Native look probe).
+  font-family: inherit;
   // With href it is an <a>: no underline, and the button's own colors, not the page's link colors.
   text-decoration: none;
   // Colors fade (theme switches, hover); the focus ring appears at once.
