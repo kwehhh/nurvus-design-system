@@ -6,6 +6,7 @@ import {
   DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, wheelScale, zoomAt,
 } from '../imageViewer';
 import Button from './Button';
+import ImageFallback from './ImageFallback';
 import Kbd from './Kbd';
 import Title from './Title';
 import { spawn, Child, ElementProps } from './spawn';
@@ -58,11 +59,13 @@ export interface ImageViewerProps extends ElementProps {
 /**
  * Photos, full screen, to look at closely: the same markup and keys as the
  * React ImageViewer. Zooming and dragging change the photo in place; a new
- * index (update) starts at Fit.
+ * index (update) starts at Fit. A photo that can't be loaded shows ImageFallback in its place, as the React one does.
  */
 export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement<HTMLDivElement, ImageViewerProps> {
   // What had focus before it opened: it gets focus back on close, as with the React one.
   let opener: Element | null = null;
+  // Pictures that could not be loaded, by address, kept across updates; forgotten on close, so the next open tries again.
+  const failed = new Set<string>();
   return updatable((current: ImageViewerProps) => {
     const {
       images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', actions = [], aside, grid = false, className, events, ...rest
@@ -70,6 +73,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
       if (opener) { restoreFocus(opener); opener = null; }
+      failed.clear();
       return spawn<HTMLDivElement>({ className: classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX), hidden: true });
     }
 
@@ -84,12 +88,14 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const withAside = aside !== undefined && aside !== null;
     let pointer: { x: number; y: number } | null = null;
     let drag: { startX: number; startY: number; viewX: number; viewY: number; moved: boolean } | null = null;
+    // The photo shown could not be loaded: its stand-in is drawn and the zoom is put away.
+    let missing = failed.has(image.src);
 
     const go = (step: 1 | -1) => { if (images.length > 1) onIndexChange?.((index + step + images.length) % images.length); };
 
-    const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: FIT.scale <= MIN_ZOOM, onClick: () => zoomTo(stepZoom(view.scale, -1)) });
+    const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: missing || FIT.scale <= MIN_ZOOM, onClick: () => zoomTo(stepZoom(view.scale, -1)) });
     const readout = spawn({ tag: 'output', className: 'image-viewer-zoom', 'aria-live': 'polite', children: percentOf(FIT) });
-    const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: false, onClick: () => zoomTo(stepZoom(view.scale, 1)) });
+    const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, 1)) });
     const fit = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => show(FIT), children: 'Fit' });
     const keysButton = Button({ type: 'ghost', tone: 'muted', icon: 'help', 'aria-label': 'Keys', 'aria-expanded': false, onClick: () => toggleKeys() });
     const allButton = offerAll ? Button({ type: 'ghost', size: 'small', icon: 'grid', onClick: () => toggleAll(), children: 'All Photos' }) : null;
@@ -100,8 +106,20 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const caption = image.caption ? spawn({ tag: 'span', className: 'image-viewer-caption', children: image.caption }) : null;
     const asideEl = withAside ? spawn({ tag: 'aside', className: 'image-viewer-aside', 'aria-label': 'About this photo', children: aside }) : null;
 
-    const img = spawn<HTMLImageElement>({ tag: 'img', className: 'image-viewer-image', src: image.src, alt: image.alt, draggable: false, style: { transform: transformOf(FIT) } });
-    const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', children: img });
+    const standIn = () => ImageFallback({ className: 'image-viewer-fallback', size: 'large', label: `${image.alt}: not available` });
+    // Not made at all for a photo known to fail: a new <img> would ask the network again.
+    const img = missing ? null : spawn<HTMLImageElement>({
+      tag: 'img', className: 'image-viewer-image', src: image.src, alt: image.alt, draggable: false, style: { transform: transformOf(FIT) }, events: { error: () => lose() },
+    });
+    const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', ...(missing ? { 'data-missing': 'true' } : {}), children: missing ? standIn() : img });
+    // A thumbnail in the strip or a tile in All Photos: its picture, or the stand-in, drawn only (its button keeps the photo's name).
+    const picture = (each: ImageViewerImage, size: 'small' | 'large'): HTMLElement => {
+      const src = each.thumb ?? each.src;
+      const drawn = () => ImageFallback({ iconOnly: true, size, 'aria-hidden': 'true' });
+      if (failed.has(src)) return drawn();
+      const el: HTMLElement = spawn<HTMLImageElement>({ tag: 'img', src, alt: '', draggable: false, events: { error: () => { failed.add(src); el.replaceWith(drawn()); } } });
+      return el;
+    };
 
     const keysPanel = () => spawn({
       className: 'image-viewer-keys',
@@ -121,14 +139,25 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const box = () => stage.getBoundingClientRect();
     const show = (next: ImageView) => {
       view = next;
-      img.style.transform = transformOf(view);
+      if (img) img.style.transform = transformOf(view);
       readout.textContent = percentOf(view);
       stage.setAttribute('data-zoomed', String(view.scale > 1));
-      (zoomOut as HTMLButtonElement).disabled = view.scale <= MIN_ZOOM;
-      (zoomIn as HTMLButtonElement).disabled = view.scale >= MAX_ZOOM;
-      (fit as HTMLButtonElement).disabled = view.scale === 1;
+      (zoomOut as HTMLButtonElement).disabled = missing || view.scale <= MIN_ZOOM;
+      (zoomIn as HTMLButtonElement).disabled = missing || view.scale >= MAX_ZOOM;
+      (fit as HTMLButtonElement).disabled = missing || view.scale === 1;
       // A focused button just disabled (Fit, − at 100%) drops focus to the page: back to the viewer.
       if (root.isConnected && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
+    };
+    const lose = () => {
+      failed.add(image.src);
+      missing = true;
+      stage.setAttribute('data-missing', 'true');
+      stage.replaceChildren(standIn());
+      // The strip's copy of the same picture (no thumb of its own) is gone too.
+      root.querySelectorAll<HTMLImageElement>('.image-viewer-thumb img, .image-viewer-tile img').forEach((el) => {
+        if (el.getAttribute('src') === image.src) el.replaceWith(ImageFallback({ iconOnly: true, size: el.closest('.image-viewer-tile') ? 'large' : 'small', 'aria-hidden': 'true' }));
+      });
+      show(FIT);
     };
     const zoomTo = (scale: number, at?: { x: number; y: number }) => {
       const b = box();
@@ -155,7 +184,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
             className: 'image-viewer-tile',
             'aria-current': i === index ? 'true' : undefined,
             events: { click: () => onIndexChange?.(i) },
-            children: [{ tag: 'img', src: each.thumb ?? each.src, alt: '', draggable: false }, { tag: 'span', className: 'image-viewer-tile-name', children: each.alt }],
+            children: [picture(each, 'large'), { tag: 'span', className: 'image-viewer-tile-name', children: each.alt }],
           })),
         });
         stage.before(allView);
@@ -173,7 +202,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     };
 
     stage.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || missing) return;
       drag = { startX: event.clientX, startY: event.clientY, viewX: view.x, viewY: view.y, moved: false };
       stage.setPointerCapture?.(event.pointerId);
     });
@@ -199,6 +228,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     stage.addEventListener('pointercancel', () => { drag = null; });
     // Wheel and pinch zoom where the pointer is (wheelScale); not passive, so a pinch zooms the photo, not the page.
     stage.addEventListener('wheel', (event) => {
+      if (missing) { if (event.deltaY !== 0) event.preventDefault(); return; }
       const scale = wheelScale(view.scale, event);
       if (scale === null) return;
       event.preventDefault();
@@ -224,6 +254,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
           if (all && command !== null && command !== 'keys') return;
           if (command === null || command === 'close') { dialogKeydown(event, node, onClose); return; }
           event.preventDefault();
+          if (missing && command !== 'previous' && command !== 'next' && command !== 'keys') return;
           if (command === 'previous') go(-1);
           else if (command === 'next') go(1);
           else if (command === 'zoom-at-pointer') zoomTo(stepZoom(view.scale, 1), pointer ?? undefined);
@@ -265,7 +296,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
               'aria-label': each.alt,
               'aria-current': i === index ? 'true' : undefined,
               events: { click: () => onIndexChange?.(i) },
-              children: { tag: 'img', src: each.thumb ?? each.src, alt: '', draggable: false },
+              children: picture(each, 'small'),
             })),
           }
           : null,

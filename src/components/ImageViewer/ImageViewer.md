@@ -117,4 +117,32 @@ const WithDetails = () => {
 <WithDetails />
 ```
 
+### When a Photo Can't Be Shown
+A photo that can't be loaded (gone from the server, offline, a file the browser can't read) shows [ImageFallback](#/Components/ImageFallback) in its place, read as "*its alt*: not available", and the zoom is put away for it: there is nothing to look at closely. Its thumbnail in the strip, and its tile in All Photos, show the stand-in too. Closing the viewer forgets what failed, so the next time it opens it tries again. The second photo here points at an address that never answers (WordMe.sh, 17 Dec 2026).
+```jsx
+import React from 'react';
+import { Button, ImageViewer } from '@nurvus/ui';
+
+const photo = (label, hue) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200"><rect width="1600" height="1200" fill="hsl(${hue} 35% 42%)"/>`
+  + `<text x="800" y="620" font-family="sans-serif" font-size="96" text-anchor="middle" fill="white">${label}</text></svg>`,
+)}`;
+const PHOTOS = [
+  { src: photo('Front', 215), alt: 'The building front', caption: 'Building front, wide' },
+  { src: 'https://example.invalid/street.jpg', alt: 'The street, as a driver sees it', caption: 'Street view' },
+  { src: photo('Power', 120), alt: 'Power and disconnect', caption: 'Power and disconnect' },
+];
+
+const OneMissing = () => {
+  const [index, setIndex] = React.useState(null);
+  return (
+    <>
+      <Button type="secondary" icon="image" onClick={ () => setIndex(1) }>Open the One That Can't Load</Button>
+      <ImageViewer images={ PHOTOS } index={ index } onIndexChange={ setIndex } onClose={ () => setIndex(null) } label="Photos of Pylon Sign" grid />
+    </>
+  );
+};
+<OneMissing />
+```
+
 On a phone, people pinch and double-tap instead; this component is for the web (FieldRun's phone app draws its own viewer to the same rules).

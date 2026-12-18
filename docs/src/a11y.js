@@ -342,7 +342,7 @@ export const COMPONENT_A11Y = {
   },
   ImageViewer: {
     meets: {
-      '1.1.1': 'Each photo carries its alt text, given with it; the count and caption in the bar say which one it is.',
+      '1.1.1': 'Each photo carries its alt text, given with it; the count and caption in the bar say which one it is. A photo that can\'t be loaded is replaced by its stand-in (ImageFallback), read as an image named "its alt: not available"; in the strip and in All Photos the stand-in is only drawn, and each button keeps the photo\'s name.',
       '1.4.3': TEXT_CONTRAST,
       '2.1.1': 'Everything works from the keyboard: ← → to move, Z + − 0 to zoom, Esc to close, ? for the keys, and a key for each action of your own.',
       '2.1.2': 'A modal dialog: Tab goes round its own controls, and Esc always closes it (the Keys panel first, when open).',
@@ -350,7 +350,7 @@ export const COMPONENT_A11Y = {
       '2.5.7': 'Nothing needs a drag: a click zooms in where it was (so any part can be reached), − + and Fit step the zoom, and the keys do the same.',
       '4.1.2': 'role="dialog" with aria-modal and a name; every icon button is named; the zoom level is an <output> read when it changes; an action names its key in aria-keyshortcuts.',
     },
-    note: 'The aside is a complementary landmark named "About this photo". All Photos is a group of buttons, each named by the photo\'s alt text, the one that was shown marked aria-current; it opens with focus on that one, and Esc goes back to the photo.',
+    note: 'The aside is a complementary landmark named "About this photo". All Photos is a group of buttons, each named by the photo\'s alt text, the one that was shown marked aria-current; it opens with focus on that one, and Esc goes back to the photo. For a photo that can\'t be shown the zoom is put away: its buttons are disabled and its keys do nothing.',
   },
   Island: {
     meets: {

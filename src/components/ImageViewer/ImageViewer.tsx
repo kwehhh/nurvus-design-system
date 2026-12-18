@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Button from '../Button/Button';
+import ImageFallback from '../ImageFallback/ImageFallback';
 import Kbd from '../Kbd/Kbd';
 import Title from '../Title/Title';
 import type { IconName } from '../../icons';
@@ -65,6 +66,9 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
  *
  * Controlled, like a Sheet: it shows `images[index]`, and asks for another
  * through `onIndexChange`. Each new photo starts at Fit.
+ *
+ * A photo that can't be loaded shows ImageFallback in its place, named "<alt>: not available", with the zoom put
+ * away; its thumbnail and its tile show the stand-in too. Closing forgets what failed, so the next open tries again.
  */
 export default function ImageViewer({
   images, index, onIndexChange, onClose, label = 'Photo viewer', actions = [], aside, grid = false, className, ...restProps
@@ -82,13 +86,25 @@ export default function ImageViewer({
   const drag = useRef<{ startX: number; startY: number; viewX: number; viewY: number; moved: boolean } | null>(null);
   const opener = useRef<Element | null>(null);
   const open = image !== null;
+  // Pictures that could not be loaded, by address: drawn as ImageFallback. Forgotten on close (see below).
+  const [failed, setFailed] = useState<ReadonlySet<string>>(() => new Set());
+  const missing = image !== null && failed.has(image.src);
+  // Only from a picture still on the page: one taken away (the viewer closed, another photo shown) can still report.
+  const fail = (src: string) => (event: React.SyntheticEvent<HTMLImageElement>) => {
+    if (!event.currentTarget.isConnected) return;
+    setFailed((f) => (f.has(src) ? f : new Set(f).add(src)));
+  };
 
   // All Photos opens on the photo that was shown: its tile has focus, in view.
   useEffect(() => {
     if (all) (allRef.current?.querySelector('[aria-current="true"]') as HTMLElement | null)?.focus({ preventScroll: false });
   }, [all]);
   useEffect(() => {
-    if (index === null) setAll(false);
+    if (index === null) {
+      setAll(false);
+      // Closed: what failed is forgotten, so opening again tries once more (a network that came back).
+      setFailed((f) => (f.size ? new Set() : f));
+    }
   }, [index]);
 
   // Each photo starts at Fit, and its thumbnail in the strip is in view.
@@ -115,7 +131,7 @@ export default function ImageViewer({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (open && dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
-  }, [open, view, showKeys, all]);
+  }, [open, view, showKeys, all, missing]);
 
   /*
    * Wheel and pinch zoom where the pointer is (wheelScale). A listener of its own,
@@ -127,6 +143,8 @@ export default function ImageViewer({
     const onWheel = (event: WheelEvent) => {
       if (event.deltaY === 0) return;
       event.preventDefault();
+      // Nothing to zoom in a photo that can't be shown; the page still doesn't zoom.
+      if (missing) return;
       const rect = stage.getBoundingClientRect();
       setView((v) => {
         const scale = wheelScale(v.scale, event);
@@ -135,7 +153,7 @@ export default function ImageViewer({
     };
     stage.addEventListener('wheel', onWheel, { passive: false });
     return () => stage.removeEventListener('wheel', onWheel);
-  }, [open, index]);
+  }, [open, index, missing]);
 
   if (!image || index === null) return null;
 
@@ -171,6 +189,7 @@ export default function ImageViewer({
       return;
     }
     event.preventDefault();
+    if (missing && command !== 'previous' && command !== 'next' && command !== 'keys') return;
     if (command === 'previous') go(-1);
     else if (command === 'next') go(1);
     else if (command === 'zoom-at-pointer') zoomTo(stepZoom(view.scale, 1), pointer.current ?? undefined);
@@ -181,7 +200,7 @@ export default function ImageViewer({
   };
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || missing) return;
     drag.current = { startX: event.clientX, startY: event.clientY, viewX: view.x, viewY: view.y, moved: false };
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
@@ -211,6 +230,13 @@ export default function ImageViewer({
   const atFit = view.scale === 1;
   const offerAll = grid && images.length > 1;
   const withAside = aside !== undefined && aside !== null && !all;
+  // A thumbnail in the strip or a tile in All Photos: its picture, or the stand-in, drawn only (its button keeps the photo's name).
+  const picture = (each: ImageViewerImage, size: 'small' | 'large') => {
+    const src = each.thumb ?? each.src;
+    return failed.has(src)
+      ? <ImageFallback iconOnly size={ size } aria-hidden="true" />
+      : <img src={ src } alt="" draggable={ false } onError={ fail(src) } />;
+  };
 
   return (
     <div
@@ -232,10 +258,10 @@ export default function ImageViewer({
           ) : null }
           { all ? null : (
             <>
-              <Button type="ghost" tone="muted" icon="zoom-out" aria-label="Zoom out" disabled={ view.scale <= MIN_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, -1)) } />
+              <Button type="ghost" tone="muted" icon="zoom-out" aria-label="Zoom out" disabled={ missing || view.scale <= MIN_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, -1)) } />
               <output className="image-viewer-zoom" aria-live="polite">{ percentOf(view) }</output>
-              <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ view.scale >= MAX_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, 1)) } />
-              <Button type="ghost" size="small" disabled={ atFit } onClick={ () => setView(FIT) }>Fit</Button>
+              <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ missing || view.scale >= MAX_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, 1)) } />
+              <Button type="ghost" size="small" disabled={ missing || atFit } onClick={ () => setView(FIT) }>Fit</Button>
             </>
           ) }
           { all ? null : actions.map((action) => (
@@ -257,7 +283,7 @@ export default function ImageViewer({
               aria-current={ i === index ? 'true' : undefined }
               onClick={ () => { setAll(false); onIndexChange?.(i); } }
             >
-              <img src={ each.thumb ?? each.src } alt="" draggable={ false } />
+              { picture(each, 'large') }
               <span className="image-viewer-tile-name">{ each.alt }</span>
             </button>
           )) }
@@ -268,12 +294,15 @@ export default function ImageViewer({
         hidden={ all }
         className="image-viewer-stage"
         data-zoomed={ zoomed ? 'true' : 'false' }
+        data-missing={ missing ? 'true' : undefined }
         onPointerDown={ onPointerDown }
         onPointerMove={ onPointerMove }
         onPointerUp={ onPointerUp }
         onPointerCancel={ () => { drag.current = null; } }
       >
-        <img className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } />
+        { missing
+          ? <ImageFallback className="image-viewer-fallback" size="large" label={ `${image.alt}: not available` } />
+          : <img key={ image.src } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } onError={ fail(image.src) } /> }
       </div>
       { images.length > 1 && !all ? (
         <div ref={ stripRef } className="image-viewer-strip" role="group" aria-label="All photos">
@@ -286,7 +315,7 @@ export default function ImageViewer({
               aria-current={ i === index ? 'true' : undefined }
               onClick={ () => onIndexChange?.(i) }
             >
-              <img src={ each.thumb ?? each.src } alt="" draggable={ false } />
+              { picture(each, 'small') }
             </button>
           )) }
         </div>
