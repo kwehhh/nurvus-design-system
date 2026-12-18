@@ -13,7 +13,11 @@ const SIZES = [
 ];
 
 const SETUPS = [
-  { key: 'bundler', setup: 'Vite, webpack 5, Rollup, esbuild, Parcel 2', gets: 'pieces', note: 'Nothing to turn on: they read the package\'s "exports" and pick the pieces.' },
+  { key: 'bundler', setup: 'Vite, webpack 5', gets: 'pieces', note: 'Nothing to turn on: they read the package\'s "exports" and pick the pieces. Tested on every change to NURVUS.' },
+  // Measured 17 Dec 2026 with esbuild 0.28: it drops the parts' scripts but keeps every part's CSS (CSS imported from a
+  // script it leaves out still comes along). Three parts: 29.5 KB gzipped, against 86.9 KB for the one file.
+  { key: 'esbuild', setup: 'esbuild', gets: 'script', note: 'The script holds only what you import, but esbuild keeps the styles of every part, even those it leaves out: 29.5 KB instead of 86.9 KB for three parts.' },
+  { key: 'others', setup: 'Rollup, Parcel 2 and others', gets: 'untested', note: 'Not tested yet. A bundler that reads "exports" and drops the styles of parts it leaves out gets only what you import.' },
   { key: 'node', setup: 'Node, Vitest, Jest, server rendering', gets: 'whole', note: 'The one file, as before: the pieces import their CSS, which only a bundler can load.' },
   { key: 'require', setup: 'require(\'@nurvus/ui\'), webpack 4', gets: 'whole', note: 'The one file, as before.' },
   { key: 'script', setup: 'A <script> tag, no bundler', gets: 'whole', note: 'dist/index.js (React) or dist/respawn.js (Respawn), as before.' },
@@ -21,16 +25,20 @@ const SETUPS = [
 
 const GETS = {
   pieces: <Tag tone="success">Only what you import</Tag>,
+  script: <Tag tone="warning">Script only</Tag>,
+  untested: <Tag tone="warning">Not tested</Tag>,
   whole: <Tag tone="info">Everything</Tag>,
 };
 
 const USE = `// Import from the package, as always: a production build keeps only these three.
 import { OptionCard, ThemeSwatch, ImageFallback } from '@nurvus/ui';`;
 
-const NOT = `// These always bring the whole package:
-import * as nurvus from '@nurvus/ui';          // everything, by name
-import '@nurvus/ui/dist/index.js';             // the one file, by its path
-const { Button } = require('@nurvus/ui');      // require gets the one file`;
+// Checked 17 Dec 2026 with Vite: nurvus.ThemeSwatch from `import * as nurvus` adds 8.8 KB, the same as a named import;
+// Object.keys(nurvus) adds 102.7 KB. So the namespace import is fine; what costs is a part picked while the app runs.
+const NOT = `// These bring the whole package:
+import '@nurvus/ui/dist/index.js';         // the one file, by its path
+const { Button } = require('@nurvus/ui');  // require gets the one file
+const Part = nurvus[name];                 // a part picked by name while the app runs`;
 
 const CHECK = `npx vite build
 # Vite lists each file it wrote, with its size gzipped. NURVUS's styles are in the .css file;
@@ -42,8 +50,8 @@ export default function OnlyWhatYouImport() {
     <div className="dx-page gd">
       <h1 className="dx-page-title">Only What You Import</h1>
       <p className="dx-lede">
-        Your app downloads only the NURVUS parts it imports. With a bundler there is nothing to turn on: import from{' '}
-        <code>@nurvus/ui</code> as usual and build for production.
+        Your app downloads only the NURVUS parts it imports. With Vite or webpack 5 there is nothing to turn on: import
+        from <code>@nurvus/ui</code> as usual and build for production.
       </p>
 
       <h2 className="gd-h2">Why</h2>
@@ -74,7 +82,7 @@ export default function OnlyWhatYouImport() {
       </p>
 
       <h2 className="gd-h2">How to Turn It On</h2>
-      <p className="gd-p">It is on when your app is built by a bundler. What each setup gets:</p>
+      <p className="gd-p">It is on when Vite or webpack 5 builds your app. What each setup gets:</p>
       <div className="dx-table-scroll" data-label="What each setup gets">
         <Table
           className="gd-api"
@@ -90,7 +98,10 @@ export default function OnlyWhatYouImport() {
       <ul className="gd-list">
         <li><strong>Build for production.</strong> A dev server loads more; the production build is what visitors download.</li>
         <li><strong>Use <code>import</code>, not <code>require</code>.</strong></li>
-        <li><strong>Import parts by name</strong>, from <code>@nurvus/ui</code>, not from a file inside the package.</li>
+        <li>
+          <strong>Import parts by name</strong>, from <code>@nurvus/ui</code>, not from a file inside the package.{' '}
+          <code>import * as nurvus</code> works too, as long as the code says which part (<code>nurvus.Button</code>).
+        </li>
         <li><strong>Leave your bundler&apos;s <code>sideEffects</code> setting on</strong> (it is, unless you turned it off).</li>
       </ul>
       <Example owner="Guide" code={ NOT } mode="static" />
@@ -123,7 +134,7 @@ export default function OnlyWhatYouImport() {
       <h2 className="gd-h2">Respawn</h2>
       <p className="gd-p">
         <a href={ href('Respawn') }>Respawn</a> (<code>@nurvus/ui/respawn</code>) is still one file, with every
-        component: in pieces is next.
+        component, whatever you use.
       </p>
     </div>
   );
