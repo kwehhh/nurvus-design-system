@@ -6,8 +6,8 @@
 // Size page: "yeah i like this style of visual analyzer", "use the example I shared"). A whole in the middle, its parts
 // in a ring round it, their parts in the next ring out. The chart rules it keeps: the inner ring's branches take the
 // theme's chart colours in the order given (chart-1 to chart-4: never cycled, a fifth folds into Other) and each branch's
-// rings keep its colour; a 2px gap between arcs; a muted branch (what is left out, "Other") is drawn as an outline, not
-// a fill, so it is never told apart by colour alone; numbers and names in the text colours, never the arcs' colours.
+// outer rings a lighter tint of its colour; a 2px gap between arcs; a muted branch (what is left out, "Other") is plain
+// light grey, no chart colour; numbers and names in the text colours, never the arcs' colours.
 
 /** One arc: a name, and a value (a leaf), or children (a branch, as big as its children together). */
 export interface SunburstChartDatum {
@@ -17,7 +17,7 @@ export interface SunburstChartDatum {
   value?: number;
   /** Its parts, drawn in the next ring out, inside its own share of the circle. */
   children?: SunburstChartDatum[];
-  /** Drawn as an outline, not a fill, with all its parts: what is left out, or "Other". */
+  /** Drawn in plain light grey, not a chart colour, with all its parts: what is left out, or "Other". */
   muted?: boolean;
 }
 
@@ -39,7 +39,7 @@ export interface SunburstChartArc {
   say: string;
   /** The SVG path, in a 200 × 200 box. */
   d: string;
-  /** Its colour, chart-1 to chart-4, or 0 for a muted arc (an outline). */
+  /** Its colour, chart-1 to chart-4 (a lighter tint past the inner ring), or 0 for a muted arc (light grey). */
   series: number;
 }
 

@@ -5,9 +5,13 @@
 // shared"). A whole in the middle, its parts in rings round it.
 //
 // The chart rules: the inner ring's branches in the theme's chart colours (chart-1 to chart-4: 3:1 or more against the
-// page and a Panel in every theme), each branch's rings in its colour; a 2px gap between arcs, drawn into the shapes
-// (src/sunburstChart.ts), so the page shows through on a Panel too; a muted branch an outline in border-strong (3:1
-// against the page) over a faint wash of it. The middle, the legend and the table in the text colours, never the arcs'.
+// page and a Panel in every theme), each branch's outer rings a lighter tint of its colour (depth by lightness, as the
+// analyzers draw it; John, 18 Dec 2026, trying the looks on localhost: "C is best"); a 2px gap between arcs, drawn
+// into the shapes (src/sunburstChart.ts), so the page shows through on a Panel too; a muted branch plain light grey
+// (border-strong, faint), split by the same gaps, no outline. The tints and the grey are under 3:1 against the page:
+// not needed to understand it (W3C, Understanding 1.4.11: "available in another form, such as in a table"), as the
+// table under the chart holds every arc's name and number and the middle says each when pointed at or focused.
+// The middle, the legend and the table in the text colours, never the arcs'.
 // Pointing dims every arc but the one pointed at, its branch and its parts; a focused arc is ringed in the text colour
 // (the accent could be an arc's own colour).
 .#{$cls-prefix}.sunburst-chart {
@@ -42,12 +46,12 @@
     &[data-series="3"] { fill: var(--nv-chart-3); }
     &[data-series="4"] { fill: var(--nv-chart-4); }
 
-    &[data-muted] {
-      fill: color-mix(in srgb, var(--nv-border-strong) 14%, transparent);
-      stroke: var(--nv-border-strong);
-      stroke-width: 1px;
-      vector-effect: non-scaling-stroke;
+    // Past the inner ring: a lighter tint of the branch's colour, mixed with transparent so a Panel shows through.
+    @for $n from 1 through 4 {
+      &[data-series="#{$n}"]:not([data-depth="1"]) { fill: color-mix(in srgb, var(--nv-chart-#{$n}) 62%, transparent); }
     }
+
+    &[data-muted] { fill: color-mix(in srgb, var(--nv-border-strong) 30%, transparent); }
 
     &[data-dim] { opacity: 0.28; }
 
@@ -154,10 +158,7 @@
     &[data-series="3"] { background: var(--nv-chart-3); }
     &[data-series="4"] { background: var(--nv-chart-4); }
 
-    &[data-muted] {
-      border: 1px solid var(--nv-border-strong);
-      background: color-mix(in srgb, var(--nv-border-strong) 14%, transparent);
-    }
+    &[data-muted] { background: color-mix(in srgb, var(--nv-border-strong) 30%, transparent); }
   }
 
   .sunburst-chart-key-value {
@@ -223,12 +224,14 @@
     .sunburst-chart-table > summary::before { transition: none; }
   }
 
-  // Forced colours: the filled arcs in the text colour, the muted ones an outline; the legend and the middle name them.
+  // Forced colours: every coloured arc in the text colour (tints too), the muted ones an outline; the legend and the
+  // middle name them.
   @media (forced-colors: active) {
-    .sunburst-chart-arc { fill: CanvasText; }
-    .sunburst-chart-arc[data-muted] { fill: Canvas; stroke: CanvasText; }
+    .sunburst-chart-arc,
+    .sunburst-chart-arc[data-series]:not([data-depth="1"]) { fill: CanvasText; }
+    .sunburst-chart-arc[data-muted] { fill: Canvas; stroke: CanvasText; stroke-width: 1px; vector-effect: non-scaling-stroke; }
     .sunburst-chart-arc[data-focus] { stroke: Highlight; }
     .sunburst-chart-key { background: CanvasText; forced-color-adjust: none; }
-    .sunburst-chart-key[data-muted] { border-color: CanvasText; background: Canvas; }
+    .sunburst-chart-key[data-muted] { border: 1px solid CanvasText; background: Canvas; }
   }
 }

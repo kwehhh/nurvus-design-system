@@ -11,7 +11,7 @@ export type { SunburstChartDatum, SunburstChartSort } from '../../sunburstChart'
 export interface SunburstChartProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
    * The inner ring, each with its parts outward: a `name`, and a `value` (a leaf) or `children` (a branch, as big as its
-   * children together). `muted: true` draws a branch as an outline: what is left out, or "Other".
+   * children together). `muted: true` draws a branch in plain light grey: what is left out, or "Other".
    */
   data: SunburstChartDatum[];
   /** What the chart shows, in a few words ("What a 3-part app downloads"): it names the arcs' list and the table. */
@@ -47,8 +47,8 @@ export interface SunburstChartProps extends React.HTMLAttributes<HTMLDivElement>
 
 /**
  * A whole and its parts, in rings: the whole in the middle, its parts round it, their parts in the next ring out (the
- * bundle analyzers' sunburst). The inner ring's branches take the theme's chart colours, and each keeps its colour
- * outward; a muted branch (what is left out, "Other") is an outline. Pointing at an arc, or focusing it, writes its
+ * bundle analyzers' sunburst). The inner ring's branches take the theme's chart colours, and each branch's outer rings
+ * a lighter tint of it; a muted branch (what is left out, "Other") is plain light grey. Pointing at an arc, or focusing it, writes its
  * name, value and share in the middle and dims the rest. The arcs are a list named by `label` with one tab stop: ← →
  * move along them, Home and End go to the ends. A legend names the inner ring with its numbers, and a table under the
  * chart holds every number.
