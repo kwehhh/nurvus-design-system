@@ -432,9 +432,9 @@ export const COMPONENT_A11Y = {
   },
   SegmentedControl: {
     meets: {
-      '1.4.1': 'The chosen choice is raised, with a ring and a card fill, not only another colour; in forced colours it is the system\'s Highlight.',
+      '1.4.1': 'The chosen choice is raised, with a ring and a card fill, not only another colour; as pills, it is filled and edged where the others are not. In forced colours it is the system\'s Highlight.',
       '1.4.3': TEXT_CONTRAST,
-      '1.4.11': 'The chosen choice\'s ring is border-strong, 3:1 or more against the track in every theme.',
+      '1.4.11': 'The chosen choice\'s ring is border-strong, 3:1 or more against the track in every theme; as pills, its accent edge is 3:1 or more against the page in every theme.',
       '2.1.1': 'Each choice is a button: Tab reaches it, Space or Enter chooses it.',
       '2.4.7': 'A 2px accent ring round the choice the keyboard is on.',
       '2.5.8': 'Each choice is at least 24 tall and wide (32 at the medium size).',

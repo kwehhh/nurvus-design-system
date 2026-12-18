@@ -5,6 +5,7 @@ import { updatable, NurvusElement } from './update';
 import '../components/SegmentedControl/SegmentedControl.scss';
 
 export type SegmentedControlSize = 'small' | 'medium';
+export type SegmentedControlVariant = 'track' | 'pills';
 
 /** One choice: its value, its words and whether it can be chosen now. */
 export interface SegmentedControlOption {
@@ -24,6 +25,8 @@ export interface SegmentedControlProps extends ElementProps {
   onChange?: (value: string) => void;
   /** small (each choice 24px tall) or medium (32px; the default). */
   size?: SegmentedControlSize;
+  /** track (the default): one rounded track, the chosen one raised. pills: each choice its own pill, the chosen one filled. */
+  variant?: SegmentedControlVariant;
 }
 
 type Root = NurvusElement<HTMLDivElement, SegmentedControlProps>;
@@ -33,7 +36,7 @@ type Root = NurvusElement<HTMLDivElement, SegmentedControlProps>;
  * React SegmentedControl. A press rebuilds it in place with the new `value` (update()), and the focus stays on the choice.
  */
 export default function SegmentedControl(props: SegmentedControlProps = {}): Root {
-  return updatable(({ options = [], label = '', value, onChange, size = 'medium', className, ...rest }: SegmentedControlProps) => {
+  return updatable(({ options = [], label = '', value, onChange, size = 'medium', variant = 'track', className, ...rest }: SegmentedControlProps) => {
     const current = value ?? options[0]?.value;
     const press = (event: Event, choice: string, at: number) => {
       const button = event.currentTarget as HTMLElement;
@@ -48,6 +51,7 @@ export default function SegmentedControl(props: SegmentedControlProps = {}): Roo
       'aria-label': label,
       className: classNames(className, 'segmented-control', CONSTANT.CLASS_PREFIX),
       'data-size': size,
+      'data-variant': variant,
       ...rest,
       tag: 'div',
       children: options.map((o, i) => ({

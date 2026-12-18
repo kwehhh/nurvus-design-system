@@ -54,6 +54,33 @@
 
   &[data-size="medium"] .segmented-control-option { min-height: 2rem; }
 
+  // Pills (17 Dec 2026, from the same stats page's period chips; John: "I want this version on NURVUS"): no track, each
+  // choice its own pill on the card colour with a hairline. The chosen one is filled with accent-fill, its words in
+  // on-accent, and edged in accent: 3:1 or more on the page in every theme, so it is told by more than its fill.
+  &[data-variant="pills"] {
+    gap: $--space--8;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+
+    .segmented-control-option {
+      border: 1px solid var(--nv-border);
+      background: var(--nv-surface);
+      color: var(--nv-text-muted);
+
+      &:hover:not(:disabled) { color: var(--nv-text); background: var(--nv-surface); border-color: var(--nv-accent); }
+
+      &[aria-pressed="true"],
+      &[aria-pressed="true"]:hover:not(:disabled) {
+        color: var(--nv-on-accent);
+        background: var(--nv-accent-fill);
+        border-color: var(--nv-accent);
+        box-shadow: none;
+      }
+    }
+  }
+
   @media (forced-colors: active) {
     .segmented-control-option[aria-pressed="true"] {
       forced-color-adjust: none;
