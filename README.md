@@ -20,7 +20,7 @@ Or pin the range in `package.json`:
 
 > Every version publishes under the `alpha` dist-tag, and until a stable 1.0 `latest` follows it, so `npm install @nurvus/ui` and `@nurvus/ui@alpha` give the same newest build.
 
-> **Publishing is automatic.** Every push to `main` that changes the package (`src/`, `tools/`, build config) publishes `0.1.0-alpha.<build number>` from GitHub Actions (`.github/workflows/publish.yml`, npm Trusted Publishing: no token, no 2FA code). Pick up the newest with `npm update @nurvus/ui`.
+> **Publishing is automatic.** Every push to `main` that changes the package (`src/`, `tools/`, build config) publishes `0.1.0-alpha.<build number>` from GitHub Actions (`.github/workflows/publish.yml`, npm Trusted Publishing: no token, no 2FA code). Pick up the newest with `npm update @nurvus/ui`. The `version` in this repo's `package.json` stays `0.1.0-alpha.1` on purpose: CI writes the real number into the copy it publishes, so what you install from npm always carries its true number.
 
 ### Dependencies
 - React 16.8+, 17, 18 or 19, and the same React DOM (peer dependencies). Tested on 16.14, 18.3 and 19.3.

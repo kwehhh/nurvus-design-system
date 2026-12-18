@@ -37,8 +37,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # After a release, the number it published, worked out as publish.yml does ("Set the version from the run
+      # number": the base in package.json, alpha.<its run number + 1>). npm shows it a minute or two later, so asking
+      # npm here would write in the version before (John, 17 Dec 2026: "couldn't we predict the version number?").
       - name: Build the docs site
-        run: npm run docs:build
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            BASE=$(node -p "require('./package.json').version.split('-')[0]")
+            export NURVUS_VERSION="$BASE-alpha.$(( ${{ github.event.workflow_run.run_number }} + 1 ))"
+            echo "The release this build follows: @nurvus/ui@$NURVUS_VERSION"
+          fi
+          npm run docs:build
 
       - name: Deploy to design.nurvus.ai (rsync as jcage)
         run: |
