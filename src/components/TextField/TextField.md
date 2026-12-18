@@ -1,6 +1,8 @@
 **Rules.** Every field has a label, even when it is hidden (`hideLabel`, for a search box whose icon says it). A hint says what to type before anyone gets it wrong; an error says what is wrong and how to fix it, in words ("Enter a 5-digit ZIP code", not "Invalid"). Match the button beside it: a field next to a `medium` Button is `medium`.
 
-On a phone the text is 16px whatever the size, or iOS zooms the page in when the field takes focus.
+On a touch screen the text is 16px whatever the size, or iOS zooms the page in when the field takes focus. DateField draws the same box, so it does too; Select is a button, not a field you type in, so nothing zooms.
+
+The sizes are design data, in `@nurvus/ui/metrics/text-field.json` (heights, padding, corners, words, the button inside), so an app that is not on the web (React Native) draws the same box.
 
 A read-only field (`readOnly`) holds a value to read or copy, not to change: a link to send, an id. It takes the surface fill; its text keeps its full color and can be selected, which a disabled field's can't. To copy it, put the copy button inside it (`action`, the `copy` icon) rather than a Copy button beside it, and say it worked: the icon turns to a check and its name to Copied, for two seconds.
 
@@ -13,6 +15,45 @@ import { Layout, TextField } from '@nurvus/ui';
   <TextField label="Medium (40, the default)" placeholder="name@company.com" icon="mail" type="email" hint="We send the photos here when they are in." />
   <TextField size="large" label="Large (48)" placeholder="On a phone's main form" />
 </Layout>
+```
+
+### Round
+`shape="round"`: corners of half the height (16, 20, 24) and a round button inside, the sides as they are, as Button's round shape. For an app whose look is round, beside round buttons (John, 18 Dec 2026, of WordMe.sh's search: "I also like the more curved search and input field"). One line only: a multiline field keeps its corners.
+```jsx
+import { Button, Layout, TextField } from '@nurvus/ui';
+
+<Layout display="flex" flexDirection="column" itemSpacing={ 16 } style={ { maxWidth: 420 } }>
+  <TextField shape="round" size="small" label="Small (32, corners 16)" placeholder="Beside a small button" />
+  <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
+    <TextField shape="round" style={ { flex: 1 } } label="Search your notes" hideLabel icon="search" placeholder="Search your notes" defaultValue="Groceries" action={ { icon: 'close', label: 'Clear the search', onClick: () => {} } } />
+    <Button shape="round" icon="add">New Note</Button>
+  </Layout>
+  <TextField shape="round" size="large" label="Large (48, corners 24)" placeholder="On a phone's main form" />
+</Layout>
+```
+
+```js respawn
+import { Button, Layout, TextField } from '@nurvus/ui/respawn';
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  flexDirection: 'column',
+  itemSpacing: 16,
+  style: { maxWidth: 420 },
+  children: [
+    TextField({ shape: 'round', size: 'small', label: 'Small (32, corners 16)', placeholder: 'Beside a small button' }),
+    Layout({
+      display: 'flex',
+      alignItems: 'center',
+      itemSpacing: 8,
+      children: [
+        TextField({ shape: 'round', style: { flex: 1 }, label: 'Search your notes', hideLabel: true, icon: 'search', placeholder: 'Search your notes', value: 'Groceries', action: { icon: 'close', label: 'Clear the search', onClick: () => {} } }),
+        Button({ shape: 'round', icon: 'add', children: 'New Note' }),
+      ],
+    }),
+    TextField({ shape: 'round', size: 'large', label: 'Large (48, corners 24)', placeholder: "On a phone's main form" }),
+  ],
+}));
 ```
 
 ### A Search Box

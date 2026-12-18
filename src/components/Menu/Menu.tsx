@@ -1,13 +1,13 @@
 import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
-import { sectionId, groupId, isGroup, menuGroups, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind } from '../../menu';
+import { sectionId, groupId, isGroup, menuGroups, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind, MenuSize } from '../../menu';
 import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
 import Icon from '../Icon/Icon';
 import type { IconName } from '../../icons';
 import './Menu.scss';
 
-export type { MenuKind };
+export type { MenuKind, MenuSize };
 
 export interface MenuItem {
   /** What the item says. */
@@ -80,6 +80,12 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
    * other in 0.3s; with reduced motion it jumps.
    */
   chevron?: 'start' | 'end';
+  /**
+   * Navigation and actions: how tall the rows are. 'small' (the default): 28, 14px words, for a desk sidebar with many
+   * links. 'medium': 40, 16px words, a medium Button's height, for a menu of a few places. On a touch screen small rows
+   * grow to 40 too, their words and corners as they are (a finger needs 40; the 2px between rows stays dead). Sizes: metrics.json.
+   */
+  size?: MenuSize;
   /** Tree: the rows, each with optional child `items`. */
   items?: MenuTreeItem[];
   /** Tree: the picked row as a path of indexes, e.g. [2, 0] = the first child of the third row. */
@@ -116,7 +122,7 @@ export type { MenuTreeItem };
 export default function Menu(props: MenuProps) {
   const kind = menuKind(props);
   if (kind === 'tree') {
-    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, ...tree } = props;
+    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, size: _sz, ...tree } = props;
     return <MenuTree { ...(tree as MenuTreeBaseProps) } />;
   }
   const { label = kind === 'actions' ? 'Actions' : 'Pages', items: _i, activePath: _a, onClick: _o, itemRenderer: _r, maxIndentDepth: _m, ...rest } = props;
@@ -131,6 +137,7 @@ function MenuNav({
   onToggle,
   onNavigate,
   chevron = 'start',
+  size = 'small',
   label,
   id = 'menu',
   className,
@@ -158,6 +165,7 @@ function MenuNav({
       aria-label={ label }
       data-kind="nav"
       data-chevron={ chevron }
+      data-size={ size }
       { ...restProps }
       onKeyDown={ (e) => { menuKeydown(e.nativeEvent, e.currentTarget); if (onKeyDown) onKeyDown(e); } }
     >
@@ -231,6 +239,7 @@ function MenuActions({
   onToggle: _onToggle,
   onNavigate: _onNavigate,
   chevron: _chevron,
+  size = 'small',
   ...restProps
 }: MenuListProps) {
   let first = true;
@@ -241,6 +250,7 @@ function MenuActions({
       id={ id }
       aria-label={ label }
       data-kind="actions"
+      data-size={ size }
       { ...restProps }
       onKeyDown={ (e) => { menuKeydown(e.nativeEvent, e.currentTarget); if (onKeyDown) onKeyDown(e); } }
       onFocus={ (e) => { menuFocus(e.nativeEvent, e.currentTarget); if (onFocus) onFocus(e); } }

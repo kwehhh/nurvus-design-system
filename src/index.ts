@@ -56,7 +56,7 @@ export { default as NavToggle } from './components/NavToggle/NavToggle';
 export type { NavToggleProps, NavToggleMorph } from './components/NavToggle/NavToggle';
 export { modKey } from './tooltip';
 export { default as Menu } from './components/Menu/Menu';
-export type { MenuProps, MenuListProps, MenuTreeProps, MenuTreeItem, MenuItem, MenuSection, MenuKind } from './components/Menu/Menu';
+export type { MenuProps, MenuListProps, MenuTreeProps, MenuTreeItem, MenuItem, MenuSection, MenuKind, MenuSize } from './components/Menu/Menu';
 export { default as Select } from './components/Select/Select';
 export type { SelectProps, SelectOption, SelectOptionState } from './components/Select/Select';
 export { default as FullPageModal } from './components/FullPageModal/FullPageModal';
@@ -74,7 +74,7 @@ export type { TextProps, TextVariant, TextTone, TextWeight } from './components/
 export { default as Title } from './components/Title/Title';
 export type { TitleProps, TitleLevel, TitleType } from './components/Title/Title';
 export { default as TextField } from './components/TextField/TextField';
-export type { TextFieldProps, TextFieldSize, TextFieldAction } from './components/TextField/TextField';
+export type { TextFieldProps, TextFieldSize, TextFieldShape, TextFieldAction } from './components/TextField/TextField';
 export { default as Checkbox } from './components/Checkbox/Checkbox';
 export type { CheckboxProps } from './components/Checkbox/Checkbox';
 export { default as Callout, CALLOUT_ICON } from './components/Callout/Callout';

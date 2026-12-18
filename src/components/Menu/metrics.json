@@ -1,0 +1,10 @@
+{
+  "about": "Menu's rows (navigation and actions), in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for Menu.scss; apps that are not on the web (React Native) copy them by machine. small is the default: a desk sidebar with many links. medium is a medium Button's height with body-size words, for a menu of a few places,. On a touch screen every row of either size is at least 40 tall (a finger needs 40): a small row keeps its words and corners and takes a 24 line with 8 above and below (touchLineHeight, touchPaddingY), so a Dropdown's rows still nest in its popup's corners. between: the 2px between two rows, dead on purpose (a click there opens nothing; John, 7 Dec 2026). paddingStart is 20 (room for the current page's bar), paddingEnd 10 (see Foundations, Spacing and Sizes: Off the Scale, and Why). Added 18 Dec 2026 (medium: John, of WordMe.sh's 40px menu: \"can we have menu on NURVUS support that\").",
+  "between": 2,
+  "touchLineHeight": 24,
+  "touchPaddingY": 8,
+  "sizes": {
+    "small": { "height": 28, "paddingY": 4, "paddingStart": 20, "paddingEnd": 10, "radius": 6, "fontSize": 14, "lineHeight": 20 },
+    "medium": { "height": 40, "paddingY": 8, "paddingStart": 20, "paddingEnd": 10, "radius": 12, "fontSize": 16, "lineHeight": 24 }
+  }
+}

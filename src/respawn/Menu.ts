@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { sectionId, groupId, isGroup, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind } from '../menu';
+import { sectionId, groupId, isGroup, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind, MenuSize } from '../menu';
 import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
 import Icon from './Icon';
 import type { IconName } from '../icons';
@@ -8,7 +8,7 @@ import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import '../components/Menu/Menu.scss';
 
-export type { MenuKind };
+export type { MenuKind, MenuSize };
 
 export interface MenuItem {
   /** What the item says. */
@@ -64,6 +64,12 @@ interface MenuBaseProps extends ElementProps {
   id?: string;
   /** Navigation: the chevron before the title ('start', the default, with a guide line down the items) or after it ('end'); either way the wings, down when closed and up when open. */
   chevron?: 'start' | 'end';
+  /**
+   * Navigation and actions: how tall the rows are. 'small' (the default): 28, 14px words, for a desk sidebar with many
+   * links. 'medium': 40, 16px words, a medium Button's height, for a menu of a few places. On a touch screen small rows
+   * grow to 40 too, their words and corners as they are (a finger needs 40; the 2px between rows stays dead). Sizes: metrics.json.
+   */
+  size?: MenuSize;
 }
 
 export interface MenuProps extends MenuBaseProps {
@@ -98,12 +104,12 @@ export type { MenuTreeItem };
 export default function Menu(props: MenuProps = { sections: [] }): NurvusElement<HTMLElement, MenuProps> {
   const kind = menuKind(props || {});
   if (kind === 'tree') {
-    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, ...tree } = props;
+    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, size: _sz, ...tree } = props;
     return MenuTree(tree as MenuTreeBaseProps) as any;
   }
   if (kind === 'actions') return MenuActions(props as MenuListProps) as any;
   return updatable<HTMLElement, MenuListProps>(({
-    kind: _kind, sections = [], current, defaultOpen = true, onToggle, onNavigate, chevron = 'start', label = 'Pages', id = 'menu', className, ...rest
+    kind: _kind, sections = [], current, defaultOpen = true, onToggle, onNavigate, chevron = 'start', size = 'small', label = 'Pages', id = 'menu', className, ...rest
   }: MenuListProps, keep) => {
     // As in React: defaultOpen, and the current page's section and group always open.
     const open: Record<string, boolean> = menuOpenState(sections, current, defaultOpen);
@@ -181,6 +187,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
       'aria-label': label,
       'data-kind': 'nav',
       'data-chevron': chevron,
+      'data-size': size,
       ...others,
       events: {
         ...events,
@@ -197,7 +204,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
 /** A menu of actions (role="menu"): one Tab stop that follows the focus, arrow keys, type to find. */
 function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListProps> {
   return updatable(({
-    kind: _kind, sections = [], label = 'Actions', id = 'menu', className, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, ...rest
+    kind: _kind, sections = [], label = 'Actions', id = 'menu', className, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, size = 'small', ...rest
   }: MenuListProps) => {
     let first = true;
     const { events, ...others } = rest;
@@ -207,6 +214,7 @@ function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListP
       id,
       'aria-label': label,
       'data-kind': 'actions',
+      'data-size': size,
       ...others,
       events: {
         ...events,

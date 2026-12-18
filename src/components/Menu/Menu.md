@@ -42,6 +42,32 @@ import { Menu } from '@nurvus/ui';
 </div>
 ```
 
+### Medium Rows
+`size="medium"`: rows 40 tall with 16px words and 12 corners, a medium Button's height, for a menu of a few places (an app's Notes, Reminders, Archive). The default, `small`, is 28 with 14px words, for a desk sidebar with many links. Either way the rows stay 2 apart and that 2 stays dead. Added for WordMe.sh (John, 18 Dec 2026: "I prefer to keep 40px height, can we have menu on NURVUS support that").
+
+**On a touch screen every row is at least 40 tall**, whatever the size: 28 is small for a finger (Apple asks 44). A small row grows to 40 (a 24 line, 8 above and below) and keeps its words and corners, so a Dropdown's rows still sit inside its popup's corners; the rows grow rather than reach past themselves, so the dead 2 between them stays. Section labels in a menu of actions keep their size: they are not tapped.
+
+The sizes are design data, in `@nurvus/ui/metrics/menu.json`, so an app that is not on the web (React Native) draws the same rows.
+```jsx
+import { Menu } from '@nurvus/ui';
+
+<div style={ { maxWidth: 260 } }>
+  <Menu
+    size="medium"
+    current="#/notes"
+    onNavigate={ (href, event) => event.preventDefault() }
+    sections={ [
+      { title: 'Notes', items: [
+        { label: 'Notes', href: '#/notes' },
+        { label: 'Reminders', href: '#/reminders' },
+        { label: 'Archive', href: '#/archive' },
+        { label: 'Trash', href: '#/trash' },
+      ] },
+    ] }
+  />
+</div>
+```
+
 ### Nested Groups
 Any item can have its own `items`, as deep as you like (Tree's shape): it becomes a group that opens and closes like a section, its chevron between the guide line and the words, its title lined up with the items around it, and its own guide line under it. With an `href` its title is a link too. → opens a group and ← closes it, or goes up to the one it is in. The current page opens every group it is in; `defaultOpen` and `onToggle` use the group's `id` (or its section's id and its label: "components-forms").
 ```jsx

@@ -12,6 +12,12 @@
  *    "tree", each row "level 2, 3 of 5, selected". Drawn by Tree.
  */
 export type MenuKind = 'nav' | 'actions' | 'tree';
+/**
+ * A menu's rows (navigation and actions): 'small', 28 tall with 14px words (the default: a desk sidebar with many
+ * links), or 'medium', 40 tall with 16px words, a medium Button's height (a menu of a few places). On a touch screen
+ * small rows grow to 40 too, keeping their words and corners. The sizes: components/Menu/metrics.json.
+ */
+export type MenuSize = 'small' | 'medium';
 
 /** An item as the rules see it: a link, and maybe child items (a nested group). */
 interface NavNode { id?: string; label?: unknown; href?: string; items?: NavNode[] }

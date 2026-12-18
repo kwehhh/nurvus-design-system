@@ -8,6 +8,8 @@ import { updatable, NurvusElement } from './update';
 import '../components/TextField/TextField.scss';
 
 export type TextFieldSize = 'small' | 'medium' | 'large';
+/** 'round': corners of half the height and a round button inside, as Button's round shape. */
+export type TextFieldShape = 'default' | 'round';
 
 export interface TextFieldAction {
   /** The icon on the button. */
@@ -31,6 +33,12 @@ export interface TextFieldProps extends ElementProps {
   icon?: IconName;
   /** Height: 32, 40 or 48. */
   size?: TextFieldSize;
+  /**
+   * `round`: corners of half its height (16, 20, 24) and a round button inside it, the sides as they are: as Button's
+   * round shape, for an app whose look is round (a search box beside round buttons). One line only: a multiline field
+   * keeps its corners. Sizes: metrics.json.
+   */
+  shape?: TextFieldShape;
   /** Several lines: a <textarea>. */
   multiline?: boolean;
   /** A button inside the end of the field. A password field gets Show and Hide on its own. */
@@ -44,7 +52,7 @@ export interface TextFieldProps extends ElementProps {
  */
 export default function TextField(props: TextFieldProps): NurvusElement<HTMLDivElement, TextFieldProps> {
   let revealed = false;
-  return updatable(({ label, hideLabel = false, hint, error, icon, size = 'medium', multiline = false, action, className, style, id, type = 'text', disabled, readOnly, ...rest }: TextFieldProps) => {
+  return updatable(({ label, hideLabel = false, hint, error, icon, size = 'medium', shape = 'default', multiline = false, action, className, style, id, type = 'text', disabled, readOnly, ...rest }: TextFieldProps) => {
     const fid = fieldId(id as string | undefined, 'field');
     const password = type === 'password';
     const input = spawn<HTMLInputElement>({
@@ -86,6 +94,7 @@ export default function TextField(props: TextFieldProps): NurvusElement<HTMLDivE
       className: classNames(className, 'text-field', CONSTANT.CLASS_PREFIX),
       style,
       'data-size': size,
+      'data-shape': shape !== 'default' ? shape : undefined,
       'data-multiline': multiline || undefined,
       'data-invalid': error ? true : undefined,
       'data-disabled': disabled || undefined,

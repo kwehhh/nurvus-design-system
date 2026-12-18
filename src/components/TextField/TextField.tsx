@@ -7,6 +7,8 @@ import { useFieldId } from '../../useFieldId';
 import './TextField.scss';
 
 export type TextFieldSize = 'small' | 'medium' | 'large';
+/** 'round': corners of half the height and a round button inside, as Button's round shape. */
+export type TextFieldShape = 'default' | 'round';
 
 export interface TextFieldAction {
   /** The icon on the button. */
@@ -30,6 +32,12 @@ export interface TextFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
   icon?: IconName;
   /** Height: 32, 40 or 48. Match the button beside it (Button: "Fields match the button beside them"). */
   size?: TextFieldSize;
+  /**
+   * `round`: corners of half its height (16, 20, 24) and a round button inside it, the sides as they are: as Button's
+   * round shape, for an app whose look is round (a search box beside round buttons). One line only: a multiline field
+   * keeps its corners. Sizes: metrics.json.
+   */
+  shape?: TextFieldShape;
   /** Several lines: a <textarea>, 96px tall to start. */
   multiline?: boolean;
   /** A button inside the end of the field that acts on it: clear it, look up an address. A password field gets Show and Hide on its own. */
@@ -56,6 +64,7 @@ export default function TextField({
   error,
   icon,
   size = 'medium',
+  shape = 'default',
   multiline = false,
   action,
   className,
@@ -89,6 +98,7 @@ export default function TextField({
       className={ classNames(className, 'text-field', CONSTANT.CLASS_PREFIX) }
       style={ style }
       data-size={ size }
+      data-shape={ shape !== 'default' ? shape : undefined }
       data-multiline={ multiline || undefined }
       data-invalid={ error ? true : undefined }
       data-disabled={ disabled || undefined }
