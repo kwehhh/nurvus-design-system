@@ -7,6 +7,8 @@
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
+      "node": "./dist/index.js",
+      "import": "./dist/esm/index.js",
       "default": "./dist/index.js"
     },
     "./respawn": {
@@ -28,13 +30,15 @@
     "*.css",
     "*.scss",
     "./src/theme.ts",
-    "./dist/*.js"
+    "./dist/*.js",
+    "./dist/esm/index.js",
+    "./dist/esm/theme.js"
   ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "rimraf dist && npm run build:tokens && webpack --mode=production && node tools/finish-build.mjs && npm run build:types",
+    "build": "rimraf dist && npm run build:tokens && webpack --mode=production && node tools/finish-build.mjs && node tools/build-esm.mjs && npm run build:types",
     "build:tokens": "node ./tools/build-tokens.js",
     "prepare": "npm run build",
     "styleguide": "npm run docs",

@@ -21,6 +21,8 @@ export function navSections(framework = 'react') {
       items: [
         { name: 'Supported Libraries', href: href('Guides', 'Supported libraries'), hint: 'React 16.8 to 19, Respawn, plain HTML, any stack' },
         { name: 'React', href: href('Guides', 'React'), hint: 'Install, render, state, themes, TypeScript' },
+        // John, 17 Dec 2026: NURVUS in pieces, "how to enable it.. and why".
+        { name: 'Only What You Import', href: href('Guides', 'Only what you import'), hint: 'Your app downloads only the parts it imports: how, and why' },
         { name: 'Respawn', href: href('Respawn'), hint: 'Every component as plain DOM, no React' },
         { name: 'AI Agents (MCP)', href: href('Guides', 'AI agents'), hint: 'The design system for Claude Code, Cursor, VS Code: @nurvus/mcp' },
         // Round 18 (John, 13 Dec 2026): what changed in each release, with its commits and the components it touched.

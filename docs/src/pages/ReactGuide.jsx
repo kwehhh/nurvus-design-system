@@ -89,7 +89,9 @@ export default function ReactGuide() {
       <h2 className="gd-h2">Render a Component</h2>
       <p className="gd-p">
         Import what you need from <code>@nurvus/ui</code>. The styles come with the components: the first import adds
-        the core CSS and the default theme (Apollo White) to the page, once. There is nothing else to set up.
+        the core CSS and the default theme (Apollo White) to the page, once. There is nothing else to set up. A
+        production build keeps only the components you import:{' '}
+        <a href={ href('Guides', 'Only what you import') }>Only what you import</a>.
       </p>
       <Example owner="Guide" code={ FIRST } codeOpen />
 

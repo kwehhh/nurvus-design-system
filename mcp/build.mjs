@@ -113,6 +113,7 @@ try {
   const PAGES = [
     ['supported-libraries', 'Supported Libraries', 'SupportedLibraries', ['Guides', 'Supported libraries'], 'React 16.8 to 19, Respawn, plain HTML, any stack'],
     ['react', 'React', 'ReactGuide', ['Guides', 'React'], 'Install, render, state, themes, TypeScript'],
+    ['only-what-you-import', 'Only What You Import', 'OnlyWhatYouImport', ['Guides', 'Only what you import'], 'Your app downloads only the parts it imports: how, and why'],
     ['respawn', 'Respawn', 'RespawnGuide', ['Respawn'], 'Every component as plain DOM, no React'],
     ['applying-a-theme', 'Applying a Theme', 'ApplyingTheme', ['Themes', 'Applying a theme'], 'Default, switching, loading, nesting'],
     ['spacing', 'Spacing', 'Spacing', ['Foundations', 'Spacing'], '4px base, 8px rhythm'],

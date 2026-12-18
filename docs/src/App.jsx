@@ -29,6 +29,7 @@ import ThemeStudio from './pages/ThemeStudio';
 import AccessibilityReport from './pages/AccessibilityReport';
 import RespawnGuide from './pages/RespawnGuide';
 import ReactGuide from './pages/ReactGuide';
+import OnlyWhatYouImport from './pages/OnlyWhatYouImport';
 import { DEMO } from './demo';
 // Review is for the local dev server only (demo.js): a production build leaves it out.
 // import.meta.env.DEV here, not DEMO: only an inline constant lets the build drop the file.
@@ -75,6 +76,8 @@ function resolve(route) {
   // Choices for the owner to review (round 8); local dev server only (round 11).
   if (DEMO && section === 'Review' && !name) return { page: <React.Suspense fallback={ null }><Review /></React.Suspense>, title: 'Review', current: href('Review'), anchor: false };
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
+  // John, 17 Dec 2026: NURVUS in pieces, "how to enable it.. and why".
+  if (section === 'Guides' && name === 'Only what you import' && !kind) return { page: <OnlyWhatYouImport />, title: 'Only What You Import', current: href('Guides', name) };
   if (section === 'Guides' && name === 'Supported libraries' && !kind) return { page: <SupportedLibraries />, title: 'Supported Libraries', current: href('Guides', name) };
   if (section === 'Guides' && name === 'AI agents' && !kind) return { page: <AiAgents />, title: 'AI Agents (MCP)', current: href('Guides', name) };
   if (section === 'Changelog' && !name) return { page: <React.Suspense fallback={ null }><Changelog /></React.Suspense>, title: 'Changelog', current: href('Changelog') };
