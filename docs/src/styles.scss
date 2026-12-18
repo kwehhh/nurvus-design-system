@@ -519,6 +519,10 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 // An example drawn by its Respawn code (Example.jsx's RespawnPreview): the box is not a box, so the parts sit in
 // the preview as the React ones do.
 .dx-respawn-root { display: contents; }
+// The React Native tab (NativePreview.jsx): the example drawn by @nurvus/native in a frame as tall as it, on the
+// preview's own ground; and, for an example it can't draw yet, why.
+.dx-native-frame { display: block; width: 100%; border: 0; background: transparent; }
+.dx-native-not-yet { margin: 0; color: var(--nv-text-muted); font-size: var(--nv-type-caption-size); line-height: var(--nv-type-caption-line); }
 
 .dx-example-isolate {
   margin-left: auto;

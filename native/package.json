@@ -1,0 +1,51 @@
+{
+  "name": "@nurvus/native",
+  "version": "0.1.0-alpha.1",
+  "description": "NURVUS for React Native: the same parts, names and props as @nurvus/ui, drawn with React Native (iPhone, Android, and the web through react-native-web).",
+  "main": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "react-native": "dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "copy": "node build.mjs copy",
+    "check": "node build.mjs check",
+    "build": "node build.mjs build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node test/props.mjs",
+    "prepack": "node build.mjs build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.76",
+    "react-native-svg": ">=15"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.15",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-svg": "15.15.4",
+    "typescript": "^5.9.3"
+  },
+  "keywords": ["react-native", "nurvus", "design-system", "expo"],
+  "homepage": "https://design.nurvus.ai/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwehhh/nurvus-design-system.git",
+    "directory": "native"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}

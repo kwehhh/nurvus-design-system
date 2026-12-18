@@ -1,0 +1,54 @@
+import React, { useContext } from 'react';
+import { Text as RNText, useWindowDimensions, type StyleProp, type TextProps as RNTextProps, type TextStyle } from 'react-native';
+import { InheritContext, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+
+export type TextVariant = 'display' | 'title' | 'body' | 'caption' | 'mono';
+export type TextTone = 'default' | 'muted' | 'subtle';
+export type TextWeight = 'regular' | 'medium' | 'semibold' | 'bold';
+
+export interface TextProps extends RNTextProps {
+  /**
+   * Type role: display (the one big headline), title (section headings),
+   * body (running text), caption (labels and notes), mono (values and code).
+   */
+  variant?: TextVariant;
+  /** Text color from the theme: default (text), muted or subtle. */
+  tone?: TextTone;
+  /** Font weight, overriding the role's own: regular 400, medium 500, semibold 600, bold 700. */
+  weight?: TextWeight;
+  /** The text. */
+  children?: React.ReactNode;
+  /** React Native styles, after NURVUS's (an app's own margin, say). */
+  style?: StyleProp<TextStyle>;
+}
+
+const TONE = { default: 'text', muted: 'text-muted', subtle: 'text-subtle' } as const;
+const WEIGHT = { regular: '400', medium: '500', semibold: '600', bold: '700' } as const;
+/** Inside a NURVUS Text: what it leaves out, the words around it already give (React Native's nested text). */
+const InText = React.createContext(false);
+
+/**
+ * Text in one of the type roles (display, title, body, caption, mono), from NURVUS's type scale, in the theme's text
+ * colours. Without a `variant` it takes the type around it (a Button's label, the Text it sits in), else body. A
+ * heading says so to screen readers with `role="heading"`, as `as="h2"` does on the web (a phone's have no heading levels).
+ */
+export default function Text({ variant, tone, weight, children, style, ...restProps }: TextProps) {
+  const { colors } = useNurvusTheme();
+  const inherited = useContext(InheritContext);
+  const nested = useContext(InText);
+  const fonts = useNurvusFonts();
+  const { width } = useWindowDimensions();
+
+  const base: TextStyle = nested ? {} : { ...(inherited.text ?? typeStyle('body', width, fonts)), color: inherited.color ?? colors.text };
+  const own: TextStyle = {
+    ...(variant ? typeStyle(variant, width, fonts) : null),
+    ...(tone ? { color: colors[TONE[tone]] } : null),
+    // Its own weight in the role's face (mono's, or sans): a face with a family per weight changes family.
+    ...(weight ? face(variant === 'mono' ? 'mono' : 'sans', WEIGHT[weight], fonts) : null),
+  };
+  return (
+    <InText.Provider value>
+      <RNText style={ [base, own, style] } { ...restProps }>{ children }</RNText>
+    </InText.Provider>
+  );
+}

@@ -1,0 +1,74 @@
+// The look probe's page (plan-nurvus-native, "drift checks" 2): every case drawn twice, side by side, in one React 19
+// page: by @nurvus/ui (the web's parts and CSS) and by @nurvus/native (react-native-web). A browser script measures
+// both (size, corners, fill, words' colour and type) and fails on any difference. ?theme=<id> picks the theme.
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import * as Web from '@nurvus/ui';
+import * as Native from '@nurvus/native';
+import '@nurvus/ui/themes/all.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+
+const theme = new URLSearchParams(window.location.search).get('theme') || 'apollo-white';
+document.documentElement.setAttribute('data-theme', theme);
+document.documentElement.style.colorScheme = Native.themes[theme].mode;
+document.body.style.background = Native.themes[theme].colors.bg;
+
+const SIZES = ['extra-large', 'large', 'medium', 'small', 'mini'];
+const TYPES = ['primary', 'secondary', 'ghost', 'danger'];
+
+/** A web Text as a paragraph, the block it is in a page (as="p"; a phone has no elements, so React Native has no as). */
+const para = (L) => (L === Web ? { as: 'p' } : {});
+
+/** Each case: a name, and what to draw with a library's parts. */
+const CASES = [
+  ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
+  ...['accent', 'muted', 'danger'].map((tone) => [`Button ghost tone=${tone}`, (L) => <L.Button type="ghost" tone={ tone }>Save</L.Button>]),
+  ['Button primary tone=ink', (L) => <L.Button tone="ink">Save</L.Button>],
+  ['Button round', (L) => <L.Button shape="round">Save</L.Button>],
+  ['Button icon and words', (L) => <L.Button icon="add">Add Photo</L.Button>],
+  ['Button icon alone', (L) => <L.Button icon="add" aria-label="Add" />],
+  ['Button disabled', (L) => <L.Button disabled>Save</L.Button>],
+  ['Button with a Badge', (L) => <L.Button type="secondary">In progress <L.Badge count={ 4 } /></L.Button>],
+  ['Button primary with a Badge', (L) => <L.Button>Waiting <L.Badge count={ 2 } /></L.Button>],
+  ...['neutral', 'accent', 'danger'].flatMap((tone) => [3, 120].map((count) => [`Badge ${tone} ${count}`, (L) => <L.Badge tone={ tone } count={ count } />])),
+  ...['display', 'title', 'body', 'caption', 'mono'].map((variant) => [`Text ${variant}`, (L) => <L.Text { ...para(L) } variant={ variant }>Field photos</L.Text>]),
+  ...['default', 'muted', 'subtle'].map((tone) => [`Text tone=${tone}`, (L) => <L.Text { ...para(L) } variant="body" tone={ tone }>Field photos</L.Text>]),
+  ['Text weight=bold', (L) => <L.Text { ...para(L) } variant="body" weight="bold">Field photos</L.Text>],
+  ['Icon', (L) => <L.Icon name="add" size={ 20 } />],
+];
+
+/**
+ * An app's own typefaces (NurvusProvider fonts): each case draws in them and says the family and weight it must end up
+ * in. The browser's own families stand in for what an app loads with expo-font. Not compared with the web: checked alone.
+ */
+const PER_WEIGHT = { sans: { 400: 'Georgia', 600: 'Courier New' } };
+const FONT_CASES = [
+  ['one family per weight: body (400)', PER_WEIGHT, <Native.Text>Field photos</Native.Text>, 'Georgia', '400'],
+  ['one family per weight: bold (700) takes the nearest, 600', PER_WEIGHT, <Native.Text weight="bold">Field photos</Native.Text>, 'Courier New', '400'],
+  ['one family per weight: a Button label (500) takes 400, as CSS does', PER_WEIGHT, <Native.Button>Save</Native.Button>, 'Georgia', '400'],
+  ['one family per weight: a Badge (600)', PER_WEIGHT, <Native.Badge count={ 3 } />, 'Courier New', '400'],
+  ['one family for all weights: semibold keeps its weight', { sans: 'Times New Roman' }, <Native.Text weight="semibold">Field photos</Native.Text>, 'Times New Roman', '600'],
+  ['sans given, mono left as NURVUS\'s', PER_WEIGHT, <Native.Text variant="mono">0.1.0</Native.Text>, 'JetBrains Mono', '400'],
+];
+
+function Probe() {
+  return (
+    <Native.NurvusProvider theme={ theme }>
+      { CASES.map(([name, draw]) => (
+        <div className="case" key={ name } data-case={ name }>
+          <div className="side" data-side="web">{ draw(Web) }</div>
+          <div className="side" data-side="native"><Native.Layout>{ draw(Native) }</Native.Layout></div>
+        </div>
+      )) }
+      { FONT_CASES.map(([name, fonts, part, family, weight]) => (
+        <div className="case" key={ name } data-font-case={ name } data-family={ family } data-weight={ weight }>
+          <Native.NurvusProvider theme={ theme } fonts={ fonts }>{ part }</Native.NurvusProvider>
+        </div>
+      )) }
+    </Native.NurvusProvider>
+  );
+}
+
+createRoot(document.getElementById('app')).render(<Probe />);

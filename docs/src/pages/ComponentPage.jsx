@@ -12,6 +12,8 @@ import { reactHref } from '../framework';
 
 /** An example's Respawn code (the docs plugin's, from tools/respawn-code.mjs), if it has one. */
 const respawnOf = (component, part) => (component.respawn && component.respawn[part.code] && component.respawn[part.code].code) || undefined;
+/** An example's React Native code, or why it has none yet (tools/native-code.mjs), when @nurvus/native has the part. */
+const nativeOf = (component, part) => (component.native && component.native[part.code]) || undefined;
 
 /**
  * A component's page. The component first (John, 13 Dec 2026, round 18: "all I see is words, and I have to scroll to
@@ -49,7 +51,7 @@ export default function ComponentPage({ component }) {
       { lead && (
         <section className="dx-hero" aria-labelledby={ heroId }>
           <h2 className="dx-hero-title" id={ heroId }>{ title.replace(/^### /, '') }</h2>
-          <Example owner={ component.name } index={ 0 } code={ parts[first + 1].code } respawn={ respawnOf(component, parts[first + 1]) } mode={ parts[first + 1].mode } />
+          <Example owner={ component.name } index={ 0 } code={ parts[first + 1].code } respawn={ respawnOf(component, parts[first + 1]) } native={ nativeOf(component, parts[first + 1]) } mode={ parts[first + 1].mode } />
           { caption && <div className="dx-prose dx-hero-caption" dangerouslySetInnerHTML={ { __html: blockMarkdown(caption) } } /> }
         </section>
       ) }
@@ -64,7 +66,7 @@ export default function ComponentPage({ component }) {
         const opens = i === 0 && more && <h2 className="dx-section-title">Examples</h2>;
         if (part.type === 'prose') return <React.Fragment key={ i }>{ opens }<div className="dx-prose" dangerouslySetInnerHTML={ { __html: part.html } } /></React.Fragment>;
         if (part.mode !== 'static') exampleIndex += 1;
-        return <React.Fragment key={ `${component.name}-${i}` }>{ opens }<Example owner={ component.name } index={ exampleIndex } code={ part.code } respawn={ respawnOf(component, part) } mode={ part.mode } /></React.Fragment>;
+        return <React.Fragment key={ `${component.name}-${i}` }>{ opens }<Example owner={ component.name } index={ exampleIndex } code={ part.code } respawn={ respawnOf(component, part) } native={ nativeOf(component, part) } mode={ part.mode } /></React.Fragment>;
       }) }
 
       { Measure && (

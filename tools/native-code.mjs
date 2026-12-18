@@ -1,0 +1,134 @@
+// An example's React Native version, made from its React code (18 Dec 2026, the @nurvus/native pilot; John: "on the
+// component examples.. we need a React / React Native / Respawn tabs", and on two copies of anything: "this is really
+// dangerous.. we dont want drift"). As tools/respawn-code.mjs does for Respawn: the docs site
+// (docs/plugins/nurvus-docs.js) calls it on every .md, every build, so an example is written once, in React.
+//
+// @nurvus/native has the same parts, names and props as @nurvus/ui, so the JSX stays as it is. What changes:
+//   onClick={ … }                  → onPress={ … }          (React Native's press)
+//   <Text as="h2">                 → <Text role="heading">   (a phone's screen reader has headings, not levels; as="p",
+//                                    "span"… go: a phone has no elements)
+//   import … from '@nurvus/ui'      → `import { … } from '@nurvus/native'`, naming every part the code uses
+//
+// An example it can't make honestly says why, and the docs show that instead of drawing something else: a part with no
+// native version yet (Panel), an HTML element (<div>), a web-only prop (href, className), web CSS a phone ignores
+// (whiteSpace: React Native has numberOfLines), or words straight in a Layout (React Native needs them in a Text).
+// There is no hand-written React Native copy of an example: a second copy is what drifts.
+import fs from 'node:fs';
+import path from 'node:path';
+import babel from '@babel/core';
+import { FENCE } from './respawn-code.mjs';
+
+/** The value names an index file exports: `export { default as Button, badgeText } from …`. */
+function exportsOf(file) {
+  const names = new Set();
+  for (const m of fs.readFileSync(file, 'utf8').matchAll(/^export \{([^}]*)\}\s*from/gm)) {
+    m[1].split(',').map((s) => s.trim()).filter(Boolean).forEach((spec) => {
+      const parts = spec.split(/\s+as\s+/);
+      names.add((parts[1] || parts[0]).trim());
+    });
+  }
+  return names;
+}
+
+/** What @nurvus/native exports (native/src/index.ts), and what @nurvus/ui does (src/index.ts). */
+export function nativeExports(root) {
+  return { native: exportsOf(path.join(root, 'native/src/index.ts')), ui: exportsOf(path.join(root, 'src/index.ts')) };
+}
+
+/** The props a phone has no use for, by part (native/test/props.mjs lists why). */
+const WEB_ONLY = { '*': ['className', 'href', 'htmlType', 'target', 'rel'] };
+const HEADING = /^h([1-6])$/;
+/** Web CSS with no React Native style: a phone ignores it, so the docs would draw what an app never does. */
+const WEB_CSS = { textOverflow: 'numberOfLines', whiteSpace: 'numberOfLines', wordBreak: null, overflowWrap: null, cursor: null, transition: null, gridTemplateColumns: null, gridTemplateRows: null, float: null };
+const NATIVE_IMPORT = '\u0000native-import\u0000';
+
+/** Every node of a babel AST, depth first, with its parent. */
+function walk(node, visit, parent = null) {
+  if (!node || typeof node.type !== 'string') return;
+  visit(node, parent);
+  for (const key of Object.keys(node)) {
+    if (key === 'loc' || key === 'extra') continue;
+    const value = node[key];
+    if (Array.isArray(value)) value.forEach((child) => walk(child, visit, node));
+    else if (value && typeof value.type === 'string') walk(value, visit, node);
+  }
+}
+
+/**
+ * `source` (an example's React code) as React Native code: { code } or { notYet: [what it uses that isn't native] }.
+ */
+export function nativeCode(source, { native, ui }) {
+  let ast;
+  try {
+    ast = babel.parseSync(source, { babelrc: false, configFile: false, sourceType: 'module', parserOpts: { plugins: ['jsx'] } });
+  } catch (error) {
+    return { notYet: [`does not parse: ${error.message}`] };
+  }
+  const notYet = new Set();
+  const used = new Set();
+  const edits = [];
+  const declared = new Set();
+  walk(ast.program, (node) => {
+    if ((node.type === 'VariableDeclarator' || node.type === 'FunctionDeclaration') && node.id && node.id.type === 'Identifier') declared.add(node.id.name);
+  });
+  // The example's own imports: @nurvus/ui's becomes @nurvus/native's (below); React stays; anything else isn't here yet.
+  ast.program.body.filter((node) => node.type === 'ImportDeclaration').forEach((node) => {
+    const from = node.source.value;
+    if (from === '@nurvus/ui') edits.push([node.start, node.end, NATIVE_IMPORT]);
+    else if (from !== 'react') notYet.add(`import from '${from}'`);
+  });
+  walk(ast.program, (node, parent) => {
+    if (node.type === 'JSXOpeningElement') {
+      const tag = node.name.type === 'JSXIdentifier' ? node.name.name : null;
+      const member = node.name.type === 'JSXMemberExpression' ? `${node.name.object.name}.${node.name.property.name}` : null;
+      if (member && member !== 'React.Fragment') notYet.add(`<${member}>`);
+      if (tag && /^[a-z]/.test(tag)) notYet.add(`<${tag}>`);
+      if (tag && /^[A-Z]/.test(tag) && !declared.has(tag)) {
+        if (native.has(tag)) used.add(tag);
+        else notYet.add(ui.has(tag) ? tag : `<${tag}>`);
+      }
+      for (const attr of node.attributes) {
+        if (attr.type !== 'JSXAttribute' || attr.name.type !== 'JSXIdentifier') continue;
+        const name = attr.name.name;
+        if (WEB_ONLY['*'].includes(name)) notYet.add(`${tag} ${name}`);
+        else if (name === 'onClick') edits.push([attr.name.start, attr.name.end, 'onPress']);
+        else if (name === 'as' && tag === 'Text') {
+          const value = attr.value && attr.value.type === 'StringLiteral' ? attr.value.value : null;
+          const level = value && HEADING.exec(value);
+          if (level) edits.push([attr.start, attr.end, 'role="heading"']);
+          else if (value) edits.push([attr.start - (source[attr.start - 1] === ' ' ? 1 : 0), attr.end, '']);
+          else notYet.add('Text as={ … }');
+        }
+      }
+    }
+    if (node.type === 'ObjectProperty' && node.key.type === 'Identifier' && node.key.name in WEB_CSS) {
+      const instead = WEB_CSS[node.key.name];
+      notYet.add(`web CSS ${node.key.name}${instead ? ` (React Native: ${instead})` : ''}`);
+    }
+    // Words straight in a Layout: a phone needs them in a Text.
+    if (node.type === 'JSXText' && node.value.trim() && parent && parent.type === 'JSXElement') {
+      const name = parent.openingElement.name;
+      if (name.type === 'JSXIdentifier' && name.name === 'Layout') notYet.add('words straight in a Layout (put them in a Text)');
+    }
+  });
+  if (notYet.size) return { notYet: [...notYet] };
+
+  let code = source;
+  edits.sort((a, b) => b[0] - a[0]).forEach(([start, end, text]) => { code = code.slice(0, start) + text + code.slice(end); });
+  const names = [...used].sort();
+  const line = names.length ? `import { ${names.join(', ')} } from '@nurvus/native';` : '';
+  // In the web import's place, or first when the example had none.
+  if (code.includes(NATIVE_IMPORT)) code = code.replace(NATIVE_IMPORT, line).replace(/^\n+/, '');
+  else if (line) code = `${line}\n\n${code}`;
+  return { code: code.endsWith('\n') ? code : `${code}\n` };
+}
+
+/** Every example of a component's .md, keyed by its React code: its React Native code, or why it has none yet. */
+export function nativeForMarkdown(markdown, names) {
+  const out = {};
+  for (const m of markdown.matchAll(FENCE)) {
+    const flags = m[2].trim().split(/\s+/);
+    if ((m[1] || '') === 'jsx' && !flags.includes('static')) out[m[3]] = nativeCode(m[3], names);
+  }
+  return out;
+}

@@ -1,0 +1,95 @@
+#
+# Publish @nurvus/native (React Native, in native/) to npm whenever its version in native/package.json changes on
+# main. As publish-mcp.yml does for @nurvus/mcp: no release step, no login.
+#
+# VERSION: exactly what native/package.json says; bump it there to release. A version npm already has is skipped,
+#   so a re-run is harmless.
+#
+# FIRST PUBLISH (once, by hand): npm Trusted Publishing can only publish a package that already exists. Until
+#   @nurvus/native is on npm this workflow checks everything, says so and stops, green. John, once:
+#     cd native && npm ci && npm publish --tag alpha      (logged in to npm as the @nurvus owner)
+#   then npmjs.com → @nurvus/native → Settings → Trusted Publisher → GitHub Actions:
+#   kwehhh / nurvus-design-system / publish-native.yml, with "Allow npm publish" and dist-tag management ticked.
+#   Every version after that publishes from here.
+#
+# AUTH: npm Trusted Publishing (OIDC). No stored token, no one-time code. Needs `id-token: write` and
+#   npm >= 11.5.1; native/package.json `repository.url` must name this repo, or npm rejects the provenance.
+#
+# DIST-TAGS: published under `alpha`, then `latest` is moved to it too, as @nurvus/ui and @nurvus/mcp do.
+#
+# Not triggered by changes to this file: a workflow edit must not publish by itself. Run it by hand from the Actions
+#   tab when needed.
+#
+name: Publish @nurvus/native to npm
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'native/package.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # required for npm OIDC trusted publishing + provenance
+
+concurrency:
+  group: npm-publish-native
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Use latest npm (trusted publishing needs >= 11.5.1)
+        run: npm install -g npm@latest
+
+      # build.mjs copies the design data from the design system's sources; props.mjs reads both packages' props.
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install @nurvus/native's dependencies
+        working-directory: native
+        run: npm ci
+
+      - name: Check @nurvus/native against @nurvus/ui
+        working-directory: native
+        run: |
+          npm run check
+          npm test
+          npm run typecheck
+
+      - name: Skip a version npm already has, or a package npm doesn't have yet
+        id: check
+        working-directory: native
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if ! npm view "@nurvus/native" name > /dev/null 2>&1; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "@nurvus/native is not on npm yet: its first version is published by hand (see the top of this file)."
+          elif npm view "@nurvus/native@$VERSION" version > /dev/null 2>&1; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "@nurvus/native@$VERSION is already on npm: nothing to publish."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "Publishing @nurvus/native@$VERSION"
+          fi
+
+      - name: Publish under the alpha tag (with provenance)
+        if: steps.check.outputs.publish == 'true'
+        working-directory: native
+        run: npm publish --tag alpha --provenance
+
+      - name: Point the latest tag at it too (until a stable 1.0)
+        if: steps.check.outputs.publish == 'true'
+        run: npm dist-tag add "@nurvus/native@${{ steps.check.outputs.version }}" latest

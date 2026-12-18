@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import nurvusDocs from './plugins/nurvus-docs.js';
+import nurvusNative from './plugins/nurvus-native.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -28,7 +29,7 @@ async function npmLatest() {
 export default defineConfig(async () => ({
   root: here,
   base: './',
-  plugins: [react(), nurvusDocs({ root })],
+  plugins: [react(), nurvusDocs({ root }), nurvusNative({ root })],
   define: {
     // When this site was built: the accessibility report shows it.
     __NURVUS_BUILD_TIME__: JSON.stringify(new Date().toISOString()),
@@ -50,6 +51,8 @@ export default defineConfig(async () => ({
     // One React: the components and the docs must share it.
     dedupe: ['react', 'react-dom'],
   },
+  // The docs page only: docs/native/ is the React Native preview, with its own React and settings (docs/native/vite.config.js).
+  optimizeDeps: { entries: ['index.html'] },
   server: { port: 6061, fs: { allow: [root] } },
   build: { outDir: path.join(root, 'docs/dist'), emptyOutDir: true },
 }));

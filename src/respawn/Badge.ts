@@ -2,6 +2,7 @@ import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
+import { badgeText } from '../components/Badge/badgeText';
 import '../components/Badge/Badge.scss';
 
 export type BadgeTone = 'neutral' | 'accent' | 'danger';
@@ -19,7 +20,6 @@ export interface BadgeProps extends ElementProps {
   children?: Child;
 }
 
-const textOf = (count: number, max = 99) => (count > max ? `${max}+` : String(count));
 
 /** A number in a small pill, beside a label or pinned to an icon. Same markup as the React Badge. */
 export default function Badge(props: BadgeProps): NurvusElement<HTMLSpanElement, BadgeProps> {
@@ -32,8 +32,8 @@ export default function Badge(props: BadgeProps): NurvusElement<HTMLSpanElement,
       ...rest,
       tag: 'span',
       children: label
-        ? [{ tag: 'span', 'aria-hidden': 'true', children: textOf(count, max) }, { tag: 'span', className: classNames('badge-label', CONSTANT.CLASS_PREFIX), children: label }]
-        : textOf(count, max),
+        ? [{ tag: 'span', 'aria-hidden': 'true', children: badgeText(count, max) }, { tag: 'span', className: classNames('badge-label', CONSTANT.CLASS_PREFIX), children: label }]
+        : badgeText(count, max),
     });
     if (!pinned) return badge();
     return spawn<HTMLSpanElement>({

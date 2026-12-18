@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+/**
+ * The props check (plan-nurvus-native, "drift checks" 1): each @nurvus/native part has its React twin's props, by
+ * name, with the same values, defaults and required-ness, read from both sources by react-docgen (as the docs' props
+ * tables are). A prop that only makes sense on one side is listed below with its reason; anything else that differs
+ * fails, so a prop added to a React part is added to its native twin, or listed here on purpose.
+ *
+ *   node native/test/props.mjs        (from the repo root, or `npm test` in native/)
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, '../..');
+// react-docgen is the design system's own (the docs use it), from the repo root's node_modules.
+const { parse, makeFsImporter } = createRequire(path.join(root, 'package.json'))('react-docgen');
+
+/** Props that are the web's alone or the phone's alone, and why. */
+const PARTS = {
+  Text: {
+    webOnly: {
+      as: 'the element to render: a phone has no elements; a heading is role="heading" with aria-level there',
+    },
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
+  Button: {
+    webOnly: {
+      htmlType: "a form's button type: a phone has no forms (onPress does the work)",
+      href: 'a link drawn as a button: on a phone, onPress opens it (Linking)',
+      target: 'with href only',
+      rel: 'with href only',
+    },
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
+  Badge: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
+  Layout: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
+  Icon: {
+    webOnly: {},
+    nativeOnly: {
+      color: "the line's colour: the web's is currentColor, which a phone doesn't have",
+      style: 'React Native styles, where the web has className',
+    },
+  },
+};
+/** On every web part: the web's own styling hook. */
+const WEB_EVERYWHERE = { className: 'a CSS class: a phone has no CSS (style instead)' };
+
+// Follows NURVUS's own imports only (a type alias in icons.ts), never a package's: React Native's source is Flow.
+const fsImporter = makeFsImporter();
+const importer = (importPath, name, file) => {
+  const source = importPath.node?.source?.value;
+  return typeof source === 'string' && source.startsWith('.') ? fsImporter(importPath, name, file) : null;
+};
+const read = (file) => {
+  const docs = parse(fs.readFileSync(file, 'utf8'), { filename: file, importer });
+  return docs[0]?.props ?? {};
+};
+/** A prop's type, the same way for both sides: a union's members sorted, else its name. */
+const typeOf = (t) => {
+  if (!t) return '?';
+  if (t.name === 'union' && t.elements) return t.elements.map((e) => e.value ?? e.name).sort().join(' | ');
+  return t.raw ?? t.name;
+};
+const describe = (p) => ({ type: typeOf(p.tsType), required: !!p.required, default: p.defaultValue?.value ?? null });
+
+const problems = [];
+for (const [name, { webOnly, nativeOnly }] of Object.entries(PARTS)) {
+  const web = read(path.join(root, `src/components/${name}/${name}.tsx`));
+  const native = read(path.join(root, `native/src/${name}.tsx`));
+  const skipWeb = { ...WEB_EVERYWHERE, ...webOnly };
+  for (const [prop, p] of Object.entries(web)) {
+    if (prop in skipWeb) continue;
+    if (!native[prop]) {
+      problems.push(`${name}.${prop}: the React ${name} has it, the native one doesn't (add it, or list it in webOnly with why)`);
+      continue;
+    }
+    const [a, b] = [describe(p), describe(native[prop])];
+    for (const key of ['type', 'required', 'default']) {
+      if (a[key] !== b[key]) problems.push(`${name}.${prop}: ${key} is ${JSON.stringify(a[key])} on the web, ${JSON.stringify(b[key])} native`);
+    }
+  }
+  for (const prop of Object.keys(native)) {
+    if (!web[prop] && !(prop in nativeOnly)) problems.push(`${name}.${prop}: only the native ${name} has it (add it to the React one, or list it in nativeOnly with why)`);
+  }
+  for (const prop of Object.keys(skipWeb)) {
+    if (prop in webOnly && !web[prop]) problems.push(`${name}.${prop}: listed as web-only, but the React ${name} has no such prop any more`);
+  }
+  for (const prop of Object.keys(nativeOnly)) {
+    if (!native[prop]) problems.push(`${name}.${prop}: listed as native-only, but the native ${name} has no such prop`);
+    else if (web[prop]) problems.push(`${name}.${prop}: listed as native-only, but the React ${name} has it now`);
+  }
+}
+
+if (problems.length) {
+  console.error(`@nurvus/native props differ from @nurvus/ui's:\n${problems.map((p) => `  ${p}`).join('\n')}`);
+  process.exit(1);
+}
+console.log(`@nurvus/native props match @nurvus/ui's: ${Object.keys(PARTS).join(', ')}.`);

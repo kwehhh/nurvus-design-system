@@ -37,6 +37,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The docs' React Native tab: @nurvus/native drawn by react-native-web in its own page (docs/native/, React 19;
+      # the docs page keeps React 16). Its own packages; docs:build builds it into docs/dist/native/.
+      - name: Install the React Native preview's packages
+        run: npm ci --prefix docs/native
+
+      # @nurvus/native against @nurvus/ui (18 Dec 2026): its copied design data is current (themes, type, sizes, icons),
+      # and every part takes the web part's props, types and defaults. Either failing stops the deploy.
+      - name: Check @nurvus/native against @nurvus/ui
+        run: |
+          node native/build.mjs check
+          node native/test/props.mjs
+
       # After a release, the number it published, worked out as publish.yml does ("Set the version from the run
       # number": the base in package.json, alpha.<its run number + 1>). npm shows it a minute or two later, so asking
       # npm here would write in the version before (John, 17 Dec 2026: "couldn't we predict the version number?").

@@ -3,6 +3,7 @@ import { Button, SegmentedControl, Tag } from '@nurvus/ui';
 import CodeEditor from './CodeEditor';
 import { compileExample } from './compile';
 import { runRespawn, codeLanguage } from './runRespawn';
+import NativePreview, { NativeNotYet } from './NativePreview';
 import { href } from '../router';
 import { sectionOf } from '../framework';
 
@@ -76,14 +77,21 @@ function RespawnPreview({ code, onError }) {
  * hand for one that keeps state). With it, a React | Respawn switch leads the bar (18 Dec 2026, John: "on the
  * component examples.. we need a React / React Native / Respawn tabs"): it picks the code shown, copied and run
  * in the preview, for every example on the page at once. Each language keeps its own edits and Reset.
+ *
+ * `native`: the same example in React Native (tools/native-code.mjs, made from the React code), or why it isn't yet,
+ * for a part @nurvus/native has. With it, React Native joins the switch, between React and Respawn; its preview is
+ * drawn live by @nurvus/native through react-native-web (NativePreview).
  */
-export default function Example({ owner, index, code: original, respawn: respawnOriginal, mode = 'live', isolated = false, lang = 'jsx', codeOpen = false }) {
+export default function Example({ owner, index, code: original, respawn: respawnOriginal, native, mode = 'live', isolated = false, lang = 'jsx', codeOpen = false }) {
   const [code, setCode] = React.useState(original);
   const [respawnCode, setRespawnCode] = React.useState(respawnOriginal);
   const [respawnError, setRespawnError] = React.useState(null);
+  const nativeOriginal = native && native.code;
+  const [nativeCode, setNativeCode] = React.useState(nativeOriginal);
   const [language, setLanguage] = React.useState(codeLanguage.get);
   React.useEffect(() => codeLanguage.subscribe(() => setLanguage(codeLanguage.get())), []);
   const inRespawn = !!respawnOriginal && language === 'respawn';
+  const inNative = !!native && language === 'native';
   const [result, setResult] = React.useState(() => compile(original, owner));
   const [run, setRun] = React.useState(0);
   const [showCode, setShowCode] = React.useState(codeOpen);
@@ -104,7 +112,7 @@ export default function Example({ owner, index, code: original, respawn: respawn
       clearTimeout(copiedTimer.current);
       copiedTimer.current = setTimeout(() => setCopied(false), 1500);
     };
-    if (navigator.clipboard) navigator.clipboard.writeText(inRespawn ? respawnCode : code).then(done).catch(() => {});
+    if (navigator.clipboard) navigator.clipboard.writeText(inNative ? nativeCode : inRespawn ? respawnCode : code).then(done).catch(() => {});
   };
 
   if (mode === 'static') {
@@ -112,7 +120,11 @@ export default function Example({ owner, index, code: original, respawn: respawn
   }
 
   const { Component, error } = result;
-  const preview = inRespawn ? (
+  const preview = inNative ? (
+    <div className="dx-example-preview" data-preview={ owner } data-language="native">
+      { nativeOriginal ? <NativePreview code={ nativeCode } /> : <NativeNotYet notYet={ native.notYet } /> }
+    </div>
+  ) : inRespawn ? (
     <div className="dx-example-preview" data-preview={ owner } data-language="respawn">
       { respawnError && <ExampleError message={ respawnError } /> }
       <RespawnPreview code={ respawnCode } onError={ setRespawnError } />
@@ -124,9 +136,11 @@ export default function Example({ owner, index, code: original, respawn: respawn
       ) }
     </div>
   );
-  const shown = inRespawn ? respawnCode : code;
-  const shownOriginal = inRespawn ? respawnOriginal : original;
-  const setShown = inRespawn ? setRespawnCode : setCode;
+  const shown = inNative ? nativeCode : inRespawn ? respawnCode : code;
+  const shownOriginal = inNative ? nativeOriginal : inRespawn ? respawnOriginal : original;
+  const setShown = inNative ? setNativeCode : inRespawn ? setRespawnCode : setCode;
+  // In React Native with no React Native code yet, there is no code to show or copy.
+  const hasCode = !inNative || !!nativeOriginal;
 
   if (isolated) return <div className="dx-example" data-isolated="true">{ preview }</div>;
 
@@ -135,21 +149,29 @@ export default function Example({ owner, index, code: original, respawn: respawn
       { preview }
       { mode === 'live' && (
         <div className="dx-example-bar">
-          { respawnOriginal && (
+          { (respawnOriginal || native) && (
             <SegmentedControl
               size="small"
               label="Code in"
               className="dx-example-language"
-              value={ language }
+              value={ (language === 'native' && !native) || (language === 'respawn' && !respawnOriginal) ? 'react' : language }
               onChange={ codeLanguage.set }
-              options={ [{ value: 'react', label: 'React' }, { value: 'respawn', label: 'Respawn' }] }
+              options={ [
+                { value: 'react', label: 'React' },
+                ...(native ? [{ value: 'native', label: 'React Native' }] : []),
+                ...(respawnOriginal ? [{ value: 'respawn', label: 'Respawn' }] : []),
+              ] }
             />
           ) }
-          <Button type="secondary" size="mini" onClick={ () => setShowCode((s) => !s) } aria-expanded={ showCode }>
-            { showCode ? 'Hide Code' : 'Show Code' }
-          </Button>
-          <Button type="secondary" size="mini" onClick={ copy }>{ copied ? 'Copied' : 'Copy Code' }</Button>
-          { shown !== shownOriginal && (
+          { hasCode && (
+            <>
+              <Button type="secondary" size="mini" onClick={ () => setShowCode((s) => !s) } aria-expanded={ showCode }>
+                { showCode ? 'Hide Code' : 'Show Code' }
+              </Button>
+              <Button type="secondary" size="mini" onClick={ copy }>{ copied ? 'Copied' : 'Copy Code' }</Button>
+            </>
+          ) }
+          { hasCode && shown !== shownOriginal && (
             <>
               <Button type="secondary" size="mini" onClick={ () => setShown(shownOriginal) }>Reset</Button>
               <Tag tone="accent">edited</Tag>
@@ -160,12 +182,12 @@ export default function Example({ owner, index, code: original, respawn: respawn
           ) }
         </div>
       ) }
-      { mode === 'live' && showCode && (
+      { mode === 'live' && showCode && hasCode && (
         <CodeEditor
-          key={ inRespawn ? 'respawn' : 'react' }
+          key={ inNative ? 'native' : inRespawn ? 'respawn' : 'react' }
           value={ shown }
           onChange={ setShown }
-          label={ `${index !== undefined ? `${owner} example ${index + 1} code` : 'Example code'}${inRespawn ? ' (Respawn)' : ''}` }
+          label={ `${index !== undefined ? `${owner} example ${index + 1} code` : 'Example code'}${inNative ? ' (React Native)' : inRespawn ? ' (Respawn)' : ''}` }
         />
       ) }
     </div>

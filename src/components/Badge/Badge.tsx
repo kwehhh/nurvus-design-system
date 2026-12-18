@@ -1,6 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
+import { badgeText } from './badgeText';
 import './Badge.scss';
 
 export type BadgeTone = 'neutral' | 'accent' | 'danger';
@@ -20,8 +21,7 @@ export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 
   className?: string;
 }
 
-/** The text a badge shows: the count, or "max+" past max. */
-export const badgeText = (count: number, max = 99) => (count > max ? `${max}+` : String(count));
+export { badgeText };
 
 /**
  * A number in a small pill: how many there are. Beside a label it is quiet

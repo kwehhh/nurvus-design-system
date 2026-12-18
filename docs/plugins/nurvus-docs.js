@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse, makeFsImporter } from 'react-docgen';
 import { respawnExports, respawnForMarkdown } from '../../tools/respawn-code.mjs';
+import { nativeExports, nativeForMarkdown } from '../../tools/native-code.mjs';
 
 const VIRTUAL = 'virtual:nurvus-docs';
 const RESOLVED = `\0${VIRTUAL}`;
@@ -26,6 +27,7 @@ export default function nurvusDocs({ root }) {
     const imports = [];
     const modules = [];
     const respawnNames = respawnExports(root);
+    const nativeNames = nativeExports(root);
     const names = fs.readdirSync(componentsDir)
       .filter((name) => sourceOf(name))
       .sort();
@@ -61,6 +63,8 @@ export default function nurvusDocs({ root }) {
         parseError: doc.parseError || null,
         markdown,
         respawn: respawnForMarkdown(markdown, respawnNames),
+        // Its React Native code (tools/native-code.mjs), when @nurvus/native has this part: the React Native tab.
+        native: nativeNames.native.has(name) ? nativeForMarkdown(markdown, nativeNames) : null,
       };
     });
 
@@ -81,7 +85,8 @@ export default function nurvusDocs({ root }) {
     },
     // A changed component or example: rebuild the docs data and reload.
     handleHotUpdate({ file, server }) {
-      const respawnSide = file === path.join(root, 'tools/respawn-code.mjs') || file === path.join(root, 'src/respawn/index.ts');
+      const respawnSide = file === path.join(root, 'tools/respawn-code.mjs') || file === path.join(root, 'src/respawn/index.ts')
+        || file === path.join(root, 'tools/native-code.mjs') || file === path.join(root, 'native/src/index.ts');
       if (!respawnSide && (!file.startsWith(componentsDir) || !/\.(md|jsx|tsx)$/.test(file))) return undefined;
       const mod = server.moduleGraph.getModuleById(RESOLVED);
       if (mod) server.moduleGraph.invalidateModule(mod);
