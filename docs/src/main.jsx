@@ -10,6 +10,7 @@ import '@fontsource/jetbrains-mono/500.css';
 import '@nurvus/ui/themes/all.css';
 import { THEME_STORAGE_KEY, THEME_CHANGE_EVENT } from '@nurvus/ui';
 import App from './App';
+import { keepScroll } from './scrollKeep';
 import './styles.scss';
 
 // No memory between visits (index.html lists what used to be saved). The site's
@@ -19,4 +20,5 @@ document.addEventListener(THEME_CHANGE_EVENT, () => {
   try { window.localStorage.removeItem(THEME_STORAGE_KEY); } catch (e) { /* storage blocked */ }
 });
 
+keepScroll();
 ReactDOM.render(<App />, document.getElementById('root'));

@@ -42,7 +42,9 @@ export default function CodeEditor({ value, onChange, readOnly = false, label = 
   const changed = React.useRef(onChange);
   changed.current = onChange;
 
-  React.useEffect(() => {
+  // Made before the page is first drawn (a layout effect): the page draws whole, with
+  // its code, instead of growing a frame later (which also threw off a reload's scroll).
+  React.useLayoutEffect(() => {
     view.current = new EditorView({
       parent: host.current,
       state: EditorState.create({

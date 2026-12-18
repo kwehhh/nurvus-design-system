@@ -7,6 +7,7 @@ import Header from './components/Header';
 import PageAnchor from './components/PageAnchor';
 import Footer from './components/Footer';
 import useScrollBoxes from './components/scrollBoxes';
+import { restoreScroll } from './scrollKeep';
 import Sidebar from './components/Sidebar';
 import NotFound from './pages/NotFound';
 import Home from './pages/Home';
@@ -179,9 +180,13 @@ export default function App() {
   const framework = pageFramework || chosen;
   React.useEffect(() => { if (pageFramework) setFramework(pageFramework); }, [pageFramework]);
 
-  React.useEffect(() => {
+  // A new page starts at its top; the first one after a reload, where the reader was
+  // (scrollKeep.js). Before the frame is drawn (a layout effect): no frame of the old place.
+  const firstPage = React.useRef(true);
+  React.useLayoutEffect(() => {
     document.title = `${title} · NURVUS UI`;
-    window.scrollTo(0, 0);
+    if (firstPage.current) restoreScroll(); else window.scrollTo(0, 0);
+    firstPage.current = false;
   }, [title]);
 
   // "Open isolated": one example alone, no header or sidebar.
