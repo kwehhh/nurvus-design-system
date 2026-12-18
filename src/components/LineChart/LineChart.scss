@@ -11,7 +11,8 @@
 // nothing the line does not. Points 8 across, drawn when there are 31 or fewer, and on the point under the pointer or
 // the focus: 10 across, past the accent toward the text, with a 2 ring of the surface, and a hairline down the plot.
 .#{$cls-prefix}.line-chart {
-  --line-chart-stroke: color-mix(in srgb, var(--nv-accent) 88%, var(--nv-bg));
+  // The theme's chart-single (18 Dec 2026): the accent with 12% of the page in it, as before, but Tokyo Neon's deeper violet.
+  --line-chart-stroke: var(--nv-chart-single);
   --line-chart-active: color-mix(in srgb, var(--nv-accent) 75%, var(--nv-text));
   position: relative;
   // The top number sits on the top line, half of it above the plot: half a line of room keeps it inside the chart's

@@ -73,14 +73,15 @@
   tr[data-child] td { color: var(--nv-text-muted); }
   tr[data-child] td:first-child { padding-left: calc(#{$--space--12} + 1.5rem); }
 
-  // A bar under a cell (a column's bar): its row's share of the largest, in BarList's colour. The number is in a cell.
+  // A bar under a cell (a column's bar): its row's share of the largest, in BarList's colour (the theme's chart-single).
+  // The number is in a cell.
   .table-bar {
     display: block;
     width: calc(100% * var(--table-bar-share, 0));
     height: 4px;
     margin-top: 6px;
     border-radius: 0 2px 2px 0;
-    background: color-mix(in srgb, var(--nv-accent) 88%, var(--nv-bg));
+    background: var(--nv-chart-single);
   }
 
   // The footer: "Show all" under the rows, then rows like totals, on the header's tint in semibold.

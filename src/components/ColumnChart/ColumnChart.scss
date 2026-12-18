@@ -13,7 +13,8 @@
 // baseline, at least 2 apart (the card shows between them). Lines at whole numbers are hairlines in the border colour,
 // the baseline in border-strong; the numbers and the labels under the columns are muted text, never the accent.
 .#{$cls-prefix}.column-chart {
-  --column-chart-bar: color-mix(in srgb, var(--nv-accent) 88%, var(--nv-bg));
+  // The theme's chart-single (18 Dec 2026): the accent with 12% of the page in it, as before, but Tokyo Neon's deeper violet.
+  --column-chart-bar: var(--nv-chart-single);
   --column-chart-active: color-mix(in srgb, var(--nv-accent) 75%, var(--nv-text));
   position: relative;
   // The top number sits on the top line, half of it above the plot: half a line of room keeps it inside the chart's

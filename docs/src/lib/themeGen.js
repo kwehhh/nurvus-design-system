@@ -7,7 +7,7 @@
  * alone keeps a color recognisably the same hue. Contrast is measured with the
  * same code the build runs (tools/contrast.mjs), on the final #RRGGBB values.
  */
-import { contrast, pressTokens } from '../../../tools/contrast.mjs';
+import { contrast, mixHex, pressTokens } from '../../../tools/contrast.mjs';
 
 // ---------------------------------------------------------------------------
 // Color conversion
@@ -354,6 +354,8 @@ export function generateColors({ brand, mode }, roles) {
   c['on-danger'] = red.on;
   c.cursor = c.accent;
   chartColors(hex, mode, [c.bg, c.surface]).forEach((color, i) => { c[`chart-${i + 1}`] = color; });
+  // A chart with one series: the accent with 12% of the page in it, as every hand-made theme but Tokyo Neon.
+  c['chart-single'] = mixHex(c.accent, c.bg, 0.88);
   const f = parseInt(fill.slice(1), 16);
   c['accent-soft'] = formatRgba({ r: (f >> 16) & 255, g: (f >> 8) & 255, b: f & 255, a: dark ? 0.16 : 0.1 });
 

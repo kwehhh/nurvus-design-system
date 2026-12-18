@@ -68,7 +68,7 @@ import { ColumnChart } from '@nurvus/ui';
 ```
 
 ### In the Dark Theme
-The same chart in Tokyo Neon (a theme nests: `data-theme` on any element): the accent with 12% of the page in it, brighter under the pointer.
+The same chart in Tokyo Neon (a theme nests: `data-theme` on any element): its `chart-single`, the deeper violet #6E6DF8, brighter under the pointer.
 ```jsx
 import { ColumnChart, Panel } from '@nurvus/ui';
 
@@ -82,7 +82,7 @@ const data = [3, 5, 2, 6, 4, 7, 5, 8, 6, 9, 7, 10, 8, 6].map((value, i) => ({ ke
 ```
 
 ### Rules
-- **One series, one colour, no legend.** A ColumnChart is one measure over its keys, so its columns are one colour, the accent with 12% of the page in it: the chart colour check (its lightness band, chroma and contrast) passes in every theme with it, where the accent alone is too light for a chart in Arcane and Outworld, but one: Newsprint is black and white by design, so its columns are charcoal, which the check reads as grey and darker than its band. They still stand far out from the card (7.1:1), and every number is in words and in the table. Two measures are two charts, never a second axis. Under the pointer or the focus a column goes past the accent toward the text. Measured in the browser on this page:
+- **One series, one colour, no legend.** A ColumnChart is one measure over its keys, so its columns are one colour, the theme's `chart-single` (the accent with 12% of the page in it; Tokyo Neon a deeper violet): the chart colour check (its lightness band, chroma and contrast) passes in every theme with it, where the accent alone is too light for a chart in Arcane and Outworld, but one: Newsprint is black and white by design, so its columns are charcoal, which the check reads as grey and darker than its band. They still stand far out from the card (7.1:1), and every number is in words and in the table. Two measures are two charts, never a second axis. Under the pointer or the focus a column goes past the accent toward the text. Measured in the browser on this page:
 
 | Theme | Column, page | Column, Panel | Under the pointer, Panel |
 |---|---|---|---|

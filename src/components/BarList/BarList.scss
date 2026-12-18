@@ -4,13 +4,14 @@
 // BarList (17 Dec 2026, from johnyagiz.dev's private stats page: "Where they came from", "What they read", "Countries";
 // after ColumnChart, John: "yes to all"). Bars in a list, each as long as its value, the number at its tip.
 //
-// The chart rules: one series, so one colour and no legend, ColumnChart's (the theme's accent with 12% of the page in
-// it: the chart colour check passes in all seven themes, 4.23:1 or more against a Panel, 4.63 against the page). Bars 8
+// The chart rules: one series, so one colour and no legend, ColumnChart's: the theme's chart-single (the accent with 12%
+// of the page in it; Tokyo Neon the stats page's deeper #6E6DF8, John 18 Dec: "bar colors were deeper use them"),
+// 3:1 or more against the page and a Panel in every theme (roles.json checks it). Bars 10 (the stats page's)
 // thick, square where they start and 4 round at the tip, at least 2 long when the value is above zero; the number at the
 // tip is the text colour, never the accent, its digits lined up. The name takes 38% of the width (6rem at the least) and
 // wraps rather than cuts a long name off; in a column narrower than 22rem the name sits over its bar.
 .#{$cls-prefix}.bar-list {
-  --bar-list-bar: color-mix(in srgb, var(--nv-accent) 88%, var(--nv-bg));
+  --bar-list-bar: var(--nv-chart-single);
   container-type: inline-size;
   color: var(--nv-text);
   font-size: var(--nv-type-body-size);
@@ -75,7 +76,7 @@
     flex: none;
     width: calc((100% - var(--bar-list-gutter, 3ch) - #{$--space--8}) * var(--bar-list-share, 0));
     min-width: 2px;
-    height: 8px;
+    height: 10px;
     border-radius: 0 $--radius--4 $--radius--4 0;
     background: var(--bar-list-bar);
   }
