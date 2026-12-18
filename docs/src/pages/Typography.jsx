@@ -86,9 +86,10 @@ export default function Typography() {
         </div>
       </div>
       <p className="gd-note">
-        This site serves both fonts itself; nothing loads from Google. The package names them in{ ' ' }
-        <code>--nv-font-sans</code> and <code>--nv-font-mono</code> but doesn't ship the files: load them in your app
-        (e.g. <code>@fontsource/inter</code>), or the system UI font is used instead.
+        One import loads both: <code>{ "import '@nurvus/ui/fonts.css';" }</code> brings Inter (the variable version, every
+        weight in one file) and JetBrains Mono 400 and 500, the families <code>--nv-font-sans</code> and{ ' ' }
+        <code>--nv-font-mono</code> name. Your app serves them, bundled like any CSS import; nothing loads from Google, and a
+        browser downloads only the alphabets a page uses. Without it the system&apos;s own font is used instead.
       </p>
 
       <h2 className="gd-h2">The Five Type Roles</h2>
@@ -149,6 +150,24 @@ export default function Typography() {
         ] }
       />
       <Example owner="Guide" code={ WHICH } codeOpen />
+
+      <h2 className="gd-h2">A Card&apos;s Title, and Words People Wrote</h2>
+      <ul className="gd-list">
+        <li><strong>A card&apos;s title</strong> (a note, a run, a photo&apos;s name on its card): the body role at semibold,
+          16px on a 24px line, <code>{ '<Text variant="body" weight="semibold">' }</code>. The title role (22px) is for
+          panels and sections; on a card it shouts over the words under it.</li>
+        <li><strong>Words people wrote</strong> (a note, a comment, a list&apos;s items): the body role, 16px, never
+          caption, at any size of card. They are what the card is for; a label beside them can be caption.</li>
+      </ul>
+
+      <h2 className="gd-h2">Fields on a Touch Screen</h2>
+      <p className="gd-p">
+        Everything you type in is 16px on a touch screen, whatever its size: under 16px, iPhone zooms the page in when a
+        field takes focus. <a href={ href('Components', 'TextField') }>TextField</a> and{ ' ' }
+        <a href={ href('Components', 'DateField') }>DateField</a> do it themselves; a field of your own needs{ ' ' }
+        <code>{ '@media (pointer: coarse) { font-size: 1rem }' }</code>. A <a href={ href('Components', 'Select') }>Select</a> is a
+        button, not a field you type in, so it keeps its size.
+      </p>
 
       <h2 className="gd-h2">Bold, Italic, Underline</h2>
       <ul className="gd-list">

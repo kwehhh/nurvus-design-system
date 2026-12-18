@@ -83,9 +83,9 @@ export default function Compatibility() {
 
       <h2 className="gd-h2">What You Install</h2>
       <ul className="gd-list">
-        <li><strong>React apps:</strong> React and React DOM are peer dependencies (you bring your own, 16.8 to 19). The package&apos;s only other dependency is <code>classnames</code>.</li>
-        <li><strong>Everyone else:</strong> nothing else. The Respawn build and the CSS have no dependencies.</li>
-        <li><strong>Fonts:</strong> the CSS names Inter and JetBrains Mono but doesn&apos;t ship them. Load them (e.g. <code>@fontsource-variable/inter</code>, one file with every weight, or <code>@fontsource/inter</code>), or the system font is used.</li>
+        <li><strong>React apps:</strong> React and React DOM are peer dependencies (you bring your own, 16.8 to 19). The package&apos;s other dependencies are <code>classnames</code> and the two fonts below.</li>
+        <li><strong>Everyone else:</strong> nothing else. The Respawn build and the CSS import nothing (the fonts come only with <code>fonts.css</code>).</li>
+        <li><strong>Fonts:</strong> <code>{ "import '@nurvus/ui/fonts.css';" }</code> loads Inter (one variable file, every weight) and JetBrains Mono from <code>@fontsource-variable/inter</code> and <code>@fontsource/jetbrains-mono</code>, which it installs. Without that import the system font is used.</li>
       </ul>
     </div>
   );

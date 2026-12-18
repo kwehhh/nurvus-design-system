@@ -90,6 +90,7 @@ export const GROUPS = [
       field('small'),
       field('medium'),
       field('large'),
+      { id: 'text-field-round', component: 'TextField', name: 'TextField, round', tree: h('TextField', { label: 'Name', shape: 'round' }), pick: '.text-field-box', height: 'control', from: <>{ code('shape="round"') }: corners of half its height, the sides as medium&apos;s</> },
       { id: 'text-field-action', component: 'TextField', name: 'TextField, its button', tree: h('TextField', { label: 'Search', action: { icon: 'close', label: 'Clear', onClick: none } }), pick: '.text-field-action', height: 'control', gap: false, from: (v) => <>{ v('text-field-medium:height', 'text-field-action:height') } short of a medium field&apos;s height, in its end</> },
       { id: 'select', component: 'Select', name: 'Select', tree: h('Select', { id: 'ss-select', label: 'Region', options: OPTIONS, value: 'eu-west', onChange: none }), pick: '.select-trigger', height: 'control' },
       { id: 'date-field', component: 'DateField', name: 'DateField', tree: h('DateField', { label: 'Finish by' }), pick: '.text-field-box', height: 'control', from: <>TextField&apos;s box, medium</> },
@@ -101,6 +102,7 @@ export const GROUPS = [
       avatar('medium'),
       avatar('large'),
       { id: 'menu-item', component: 'Menu', name: 'Menu, an item', tree: h('Menu', { id: 'ss-menu', sections: MENU, current: '#ss-today' }), pick: '.menu-item', between: ['.menu-item'], height: 'grid', gap: false, from: (v) => <>{ v('menu-item:between') } between items, dead (a click there opens nothing)</> },
+      { id: 'menu-item-medium', component: 'Menu', name: 'Menu, an item, medium', tree: h('Menu', { id: 'ss-menu-medium', sections: MENU, current: '#ss-today', size: 'medium' }), pick: '.menu-item', between: ['.menu-item'], height: 'grid', gap: false, from: (v) => <>{ code('size="medium"') }: a medium Button&apos;s height and corners, body words</> },
       { id: 'anchor-row', component: 'Anchor', name: 'Anchor, a row', tree: h('Anchor', { id: 'ss-anchor', items: ANCHOR, current: '#ss-changes', updateHash: false }), pick: '.anchor-link', between: ['.anchor-link'], height: 'grid', gap: false, from: (v) => <>{ v('anchor-row:between') } between rows; see <a href={ href('Components', 'Anchor') }>its Measured section</a></> },
       { id: 'table-cell', component: 'Table', name: 'Table, a cell', tree: h('Table', TABLE), pick: 'tbody td', height: 'grid', gap: false, from: (v) => <>Its { v('table-cell:line') } line in a { v('table-cell:height', 'table-cell:rule') } row, and the { v('table-cell:rule') } rule under it</> },
     ],
@@ -143,6 +145,7 @@ export const GROUPS = [
     title: 'Lists, Popups and Bars',
     parts: [
       { id: 'menu-title', component: 'Menu', name: 'Menu, a section title', in: 'menu-item', pick: '.menu-heading .menu-title', height: 'grid', gap: false, from: <>Its chevron before its words, which start where a linked title&apos;s do</> },
+      { id: 'menu-title-medium', component: 'Menu', name: 'Menu, a section title, medium', in: 'menu-item-medium', pick: '.menu-heading .menu-title', height: 'grid', gap: false },
       { id: 'select-list', component: 'Select', name: 'Select, its list', tree: h('Select', { id: 'ss-select-list', label: 'Region', options: OPTIONS, value: 'eu-west', onChange: none }), open: true, pick: '.select-list', height: false, gap: false },
       { id: 'select-option', component: 'Select', name: 'Select, an option', in: 'select-list', pick: '.select-option', height: 'grid', from: (v) => <>{ v('select-option:right') } at the right: room for the check</> },
       { id: 'dropdown-popup', component: 'Dropdown', name: 'Dropdown, its popup', tree: h('Dropdown', { id: 'ss-dropdown', label: 'Actions', items: ACTIONS }), open: true, pick: '.dropdown-popup', height: false, gap: false },
@@ -178,13 +181,16 @@ export const OFF_SCALE = [
   { id: 'tag', where: 'Tag, above and below, and so its height', at: { 'tag:top': 1, 'tag:bottom': 1, 'tag:height': 22 }, refs: { 'tag:edge': 1, 'tag:line': 18 }, kind: 'follows', why: (v) => <>A { v('tag:edge') } edge, { v('tag:top') } of padding, its { v('tag:line') } line, then { v('tag:bottom') } and { v('tag:edge') }: { v('tag:height') }, Tag&apos;s height.</> },
   { id: 'table-row', where: 'Table row', at: { 'table-cell:height': 41 }, refs: { 'table-cell:rule': 1 }, kind: 'follows', why: (v) => <>{ v('table-cell:height', 'table-cell:rule') }, and the { v('table-cell:rule') } rule under it.</> },
   { id: 'select-option-ends', where: 'Select option, above and below', at: { 'select-option:top': 6, 'select-option:bottom': 6 }, refs: { 'select-option:line': 20, 'select-option:height': 32 }, kind: 'follows', why: (v) => <>Its { v('select-option:line') } line in a { v('select-option:height') } row, a small Button&apos;s height: the padding is what the height leaves, as { spacingLink } keeps it inside a control.</> },
-  { id: 'menu-title-start', where: 'Menu section title, at the start', at: { 'menu-title:left': 30 }, kind: 'follows', why: (v) => <>Its chevron goes before its words, and they start at { v('menu-title:left') }, where a linked title&apos;s do (Menu.scss).</> },
-  { id: 'menu-item-right', where: 'Menu item, at the right', at: { 'menu-item:right': 10 }, kind: 'open', why: () => <>A reason, or 8 or 12.</> },
-  { id: 'menu-rows-right', where: 'Menu section title and Dropdown item, at the right', at: { 'menu-title:right': 10, 'dropdown-item:right': 10 }, kind: 'open', why: (v) => <>A Menu item&apos;s { v('menu-title:right') } (a Dropdown&apos;s items are Menu items). A reason, or 8 or 12.</> },
-  { id: 'button-small-corners', where: 'Button small, corners', at: { 'button-small:corners': 10 }, kind: 'open', why: () => <>Not on Corners ({ CORNERS.slice(1).join(', ') }, round). A reason, or 8.</> },
-  { id: 'corners-10', where: 'NavToggle, Select list and Dropdown popup, corners', at: { 'nav-toggle:corners': 10, 'select-list:corners': 10, 'dropdown-popup:corners': 10 }, refs: { 'nav-toggle:height': 32 }, kind: 'open', why: (v) => <>As Button small&apos;s (NavToggle is { v('nav-toggle:height') } tall too). A reason, or 8 or 12.</> },
-  { id: 'menu-item-corners', where: 'Menu item, corners', at: { 'menu-item:corners': 6 }, kind: 'open', why: () => <>Not on Corners. A reason, or 4 or 8.</> },
-  { id: 'corners-6', where: 'Menu section title, Dropdown item, Select option, Tooltip and TextField’s button, corners', at: { 'menu-title:corners': 6, 'dropdown-item:corners': 6, 'select-option:corners': 6, 'tooltip:corners': 6, 'text-field-action:corners': 6 }, kind: 'open', why: () => <>As a Menu item&apos;s. A reason, or 4 or 8.</> },
+  { id: 'menu-title-start', where: 'Menu section title, at the start', at: { 'menu-title:left': 30, 'menu-title-medium:left': 30 }, kind: 'follows', why: (v) => <>Its chevron goes before its words, and they start at { v('menu-title:left') }, where a linked title&apos;s do (Menu.scss).</> },
+  { id: 'menu-item-right', where: 'Menu item, at the right (both sizes)', at: { 'menu-item:right': 10, 'menu-item-medium:right': 10 }, kind: 'open', why: () => <>A reason, or 8 or 12.</> },
+  { id: 'menu-rows-right', where: 'Menu section title and Dropdown item, at the right', at: { 'menu-title:right': 10, 'menu-title-medium:right': 10, 'dropdown-item:right': 10 }, kind: 'open', why: (v) => <>A Menu item&apos;s { v('menu-title:right') } (a Dropdown&apos;s items are Menu items). A reason, or 8 or 12.</> },
+  // Written down 18 Dec 2026 (John's rule 4 from WordMe.sh's sheet 53, "YES"): a button's corners grow with its height,
+  // and corners nest. What neither explains stays open, for John.
+  { id: 'button-small-corners', where: 'Button small, corners', at: { 'button-small:corners': 10 }, refs: { 'button-mini:corners': 8, 'button-mini:height': 24, 'button-small:height': 32, 'button-medium:corners': 12, 'button-medium:height': 40 }, kind: 'follows', why: (v) => <>A button&apos;s corners grow with its height, 2 a step: { v('button-mini:corners') } at { v('button-mini:height') }, { v('button-small:corners') } at { v('button-small:height') }, { v('button-medium:corners') } from { v('button-medium:height') } up (about a third of the height, at most { v('button-medium:corners') }).</> },
+  { id: 'nav-toggle-corners', where: 'NavToggle, corners', at: { 'nav-toggle:corners': 10 }, refs: { 'nav-toggle:height': 32, 'button-small:height': 32 }, kind: 'follows', why: (v) => <>{ v('nav-toggle:height') } tall, a small Button&apos;s height, so a small Button&apos;s corners.</> },
+  { id: 'popup-corners', where: 'Select list and Dropdown popup, corners', at: { 'select-list:corners': 10, 'dropdown-popup:corners': 10 }, refs: { 'select-option:corners': 6, 'dropdown-item:corners': 6, 'select-list:top': 4, 'dropdown-popup:top': 4 }, kind: 'follows', why: (v) => <>Corners nest: its rows&apos; { v('select-option:corners') } and the { v('select-list:top') } it holds them in, so the two curves run side by side.</> },
+  { id: 'menu-item-corners', where: 'Menu item, corners', at: { 'menu-item:corners': 6 }, kind: 'open', why: () => <>Not on Corners; what a popup&apos;s 10 nests on (a Dropdown&apos;s rows are Menu items). A reason for 6 itself, or 4 or 8.</> },
+  { id: 'corners-6', where: 'Menu section title, Dropdown item, Select option, Tooltip and TextField’s button, corners', at: { 'menu-title:corners': 6, 'dropdown-item:corners': 6, 'select-option:corners': 6, 'tooltip:corners': 6, 'text-field-action:corners': 6 }, kind: 'open', why: () => <>As a Menu item&apos;s (TextField&apos;s button nested in the field&apos;s 8, 4 in, would be 4). A reason, or 4 or 8.</> },
   { id: 'progress-medium', where: 'Progress medium, its bar', at: { 'progress-medium:height': 6 }, refs: { 'progress-small:height': 4, 'progress-large:height': 8 }, kind: 'open', why: (v) => <>Between small&apos;s { v('progress-small:height') } and large&apos;s { v('progress-large:height') }. A reason, or 4 or 8.</> },
 ];
 
@@ -495,6 +501,16 @@ export default function SpacingSizes() {
             : <PartsTable group={ g } measured={ measured } marks={ marks } /> }
         </section>
       )) }
+
+      <h2 className="gd-h2">On a Touch Screen</h2>
+      <p className="gd-p">
+        What you tap reaches a finger. A medium or small Button, and TextField&apos;s button, reach 44 past themselves,
+        invisibly, so they draw at their size. Menu&apos;s rows can&apos;t (the 2 between them is dead, on purpose), so they
+        grow: a small row is 40 tall on a touch screen, a 24 line with 8 above and below, its words and corners as they
+        are (so on a phone this page reads Menu&apos;s and Dropdown&apos;s rows at 40). The words in a field are 16px, or
+        iPhone zooms in (<a href={ href('Foundations', 'Typography') }>Typography</a>). John&apos;s rule, 18 Dec 2026: at
+        least 40 to a finger.
+      </p>
 
       <h2 className="gd-h2">Off the Scale, and Why</h2>
       <p className="gd-p">

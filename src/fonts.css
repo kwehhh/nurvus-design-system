@@ -1,0 +1,12 @@
+/*
+ * NURVUS's fonts, in one import:   import '@nurvus/ui/fonts.css';
+ *
+ * Inter (the variable font: every weight from 100 to 900 in one file) for everything you read, and JetBrains Mono 400
+ * and 500 for code and values: the families --nv-font-sans ('Inter Variable') and --nv-font-mono name. Served by your
+ * app from these packages (bundled, as any CSS import is), nothing from Google; a browser downloads only the alphabets
+ * a page uses. Without it the system's own font is used instead. Added 18 Dec 2026 (John's rule: "one import that
+ * loads Inter, so each app doesn't do it by hand").
+ */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
