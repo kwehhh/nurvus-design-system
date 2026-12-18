@@ -43,6 +43,45 @@ const RunsDue = () => {
 <RunsDue />
 ```
 
+```js respawn
+import { Calendar, Text, spawn } from '@nurvus/ui/respawn';
+
+// What is due on each day, and whether it has been done (photos in, waiting on review).
+const DUE = {
+  '2026-12-03': [{ name: 'Blade sign, 7 Water St', done: true }],
+  '2026-12-04': [{ name: 'Pylon sign, 165 Glasgow St', done: false }, { name: 'Channel letters, 88 Monroe Ave', done: true }],
+  '2026-12-08': [{ name: 'Storefront sign, 21 N Main St' }, { name: 'Window vinyl, 4 Elm Ct' }],
+  '2026-12-10': [{ name: 'House, 14 Birch Rd' }],
+  '2026-12-17': [{ name: 'Monument sign, 900 Lake Dr' }],
+  '2026-12-22': [{ name: 'Banner, Harbor Market' }],
+};
+const TODAY = '2026-12-08';
+const marks = Object.fromEntries(Object.entries(DUE).map(([day, runs]) => {
+  // Overdue: its day has passed and nothing has been done on it yet. Done and waiting on review is not late.
+  const overdue = day < TODAY ? runs.filter((run) => !run.done).length : 0;
+  return [day, {
+    count: runs.length,
+    tone: overdue > 0 ? 'danger' : 'neutral',
+    label: `${runs.length} ${runs.length === 1 ? 'run' : 'runs'} due${overdue > 0 ? `, ${overdue} overdue` : ''}`,
+  }];
+}));
+const said = (day) => {
+  const runs = DUE[day] || [];
+  return runs.length ? `${day}: ${runs.map((run) => run.name).join(' · ')}` : `${day}: nothing due`;
+};
+
+// The calendar keeps the chosen day itself; onChange(day) tells the line under it.
+const note = Text({ as: 'p', tone: 'muted', style: { marginTop: 8 }, children: said(TODAY) });
+document.getElementById('app').append(spawn({
+  tag: 'div',
+  style: { maxWidth: 420 },
+  children: [
+    Calendar({ today: TODAY, value: TODAY, onChange: (day) => note.update({ children: said(day) }), marks, legend: { count: 'Due', danger: 'Overdue' } }),
+    note,
+  ],
+}));
+```
+
 ### One Week
 By itself the calendar draws the week only where a month's days would be under 44 (see the rules). `view="week"` draws only the week that holds the focused day at any width; the buttons and the arrows move it a week at a time.
 ```jsx

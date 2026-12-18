@@ -314,6 +314,37 @@ function Save() {
 <Save />
 ```
 
+```js respawn
+import { Button, Layout, spawn } from '@nurvus/ui/respawn';
+
+// Save Changes works for 2 seconds, then says so.
+let status = null;
+const save = Button({
+  children: 'Save Changes',
+  onClick: () => {
+    save.update({ loading: true });
+    if (status) { status.remove(); status = null; }
+    setTimeout(() => {
+      save.update({ loading: false });
+      status = spawn({ tag: 'span', role: 'status', children: 'Saved' });
+      row.append(status);
+    }, 2000);
+  },
+});
+const row = Layout({
+  display: 'flex',
+  alignItems: 'center',
+  itemSpacing: 8,
+  children: [
+    save,
+    Button({ type: 'secondary', loading: true, children: 'Send' }),
+    Button({ type: 'danger', size: 'small', loading: true, children: 'Remove' }),
+    Button({ type: 'ghost', icon: 'add', loading: true, children: 'Add Files' }),
+  ],
+});
+document.getElementById('app').append(row);
+```
+
 ### A Link That Looks Like a Button
 A call to action that opens another page is a link: give it `href` and it is drawn as this button but made as an `<a>`, so it opens in a new tab, copies as a link, and screen readers say "link". A link can't be disabled, so `disabled` is left off it.
 ```jsx
@@ -348,4 +379,38 @@ function Rename() {
 }
 
 <Rename />
+```
+
+```js respawn
+import { Button, Layout, TextField, spawn } from '@nurvus/ui/respawn';
+
+// Save sends the form; the line under it says what was saved, Cancel takes it away.
+let status = null;
+const say = (name) => {
+  if (status) { status.remove(); status = null; }
+  if (name) { status = spawn({ tag: 'span', role: 'status', children: `Saved: ${name}` }); column.append(status); }
+};
+const column = Layout({
+  display: 'flex',
+  flexDirection: 'column',
+  itemSpacing: 12,
+  style: { maxWidth: 320 },
+  children: [
+    TextField({ label: 'Name', name: 'name', defaultValue: 'Front door' }),
+    Layout({
+      display: 'flex',
+      itemSpacing: 8,
+      children: [
+        Button({ htmlType: 'submit', children: 'Save' }),
+        Button({ htmlType: 'button', type: 'secondary', onClick: () => say(''), children: 'Cancel' }),
+      ],
+    }),
+  ],
+});
+
+document.getElementById('app').append(spawn({
+  tag: 'form',
+  onSubmit: (event) => { event.preventDefault(); say(new FormData(event.currentTarget).get('name')); },
+  children: column,
+}));
 ```

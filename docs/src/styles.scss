@@ -516,6 +516,10 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   border-top: 1px solid var(--nv-border);
 }
 
+// An example drawn by its Respawn code (Example.jsx's RespawnPreview): the box is not a box, so the parts sit in
+// the preview as the React ones do.
+.dx-respawn-root { display: contents; }
+
 .dx-example-isolate {
   margin-left: auto;
   font-size: 13px;

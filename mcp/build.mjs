@@ -17,6 +17,7 @@ import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parse, makeFsImporter } from 'react-docgen';
 import { createServer } from 'vite';
+import { respawnExports, markdownWithRespawn } from '../tools/respawn-code.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -27,6 +28,7 @@ const page = (...parts) => `${SITE}#/${parts.map(encodeURIComponent).join('/')}`
 // Components ---------------------------------------------------------------
 const sourceOf = (name) => [`${name}.tsx`, `${name}.jsx`].map((f) => path.join(componentsDir, name, f)).find((f) => fs.existsSync(f));
 const respawnIndex = fs.readFileSync(path.join(root, 'src/respawn/index.ts'), 'utf8');
+const respawnNames = respawnExports(root);
 const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort().map((name) => {
   const file = sourceOf(name);
   let doc = {};
@@ -53,7 +55,9 @@ const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort
     description: (doc.description || '').replace(/^@\w+.*$/gm, '').trim(),
     props,
     parseError: doc.parseError || undefined,
-    markdown: fs.existsSync(md) ? fs.readFileSync(md, 'utf8') : '',
+    // Each example in React, then in Respawn (```js respawn): made from the React code by tools/respawn-code.mjs, or
+    // the .md's own for one that keeps state; the docs show the same two behind each example's React | Respawn switch.
+    markdown: fs.existsSync(md) ? markdownWithRespawn(fs.readFileSync(md, 'utf8'), respawnNames) : '',
     // Respawn: the same component as plain DOM, when the package has one.
     respawn: new RegExp(`\\b${name}\\b`).test(respawnIndex),
     url: page(category, name),

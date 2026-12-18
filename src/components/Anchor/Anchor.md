@@ -61,3 +61,34 @@ const Controlled = () => {
 };
 <Controlled />
 ```
+
+```js respawn
+import { Anchor, Button, Layout } from '@nurvus/ui/respawn';
+
+const ITEMS = [
+  { href: '#a', label: 'Overview' },
+  { href: '#b', label: 'Install', level: 2 },
+  { href: '#c', label: 'Configure', level: 2 },
+  { href: '#d', label: 'Deploy' },
+];
+
+// The app says which section is current: a link or Next Section moves it.
+let at = 0;
+const anchor = Anchor({
+  id: 'anchor-set',
+  current: ITEMS[at].href,
+  items: ITEMS,
+  onNavigate: (href, event) => { event.preventDefault(); go(ITEMS.findIndex((i) => i.href === href)); },
+});
+const go = (next) => { at = next; anchor.update({ current: ITEMS[at].href }); };
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  itemSpacing: 32,
+  alignItems: 'flex-start',
+  children: [
+    anchor,
+    Button({ size: 'small', type: 'secondary', onClick: () => go((at + 1) % ITEMS.length), children: 'Next Section' }),
+  ],
+}));
+```

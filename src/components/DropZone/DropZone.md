@@ -28,3 +28,27 @@ const [said, setSaid] = React.useState('Nothing dropped yet');
   </DropZone>
 </Panel>
 ```
+
+```js respawn
+import { DropZone, Panel, SummaryRow } from '@nurvus/ui/respawn';
+
+// What happened to the last drop, in Front door's row.
+const front = SummaryRow({ label: 'Front door', value: 'Nothing dropped yet' });
+const say = (value) => front.update({ value });
+
+document.getElementById('app').append(Panel({
+  title: 'Shots',
+  padding: 'small',
+  style: { maxWidth: 480 },
+  children: [
+    DropZone({
+      label: 'Drop to add to Front door',
+      accept: 'image/*,video/*,.heic',
+      onDrop: (files) => say(`${files.length} added to Front door`),
+      onRefuse: (files) => say(`${files.length} turned away: photos and videos only`),
+      children: front,
+    }),
+    DropZone({ label: 'Drop to add to Kitchen', disabled: true, children: SummaryRow({ label: 'Kitchen', value: 'Full: 2 is the limit' }) }),
+  ],
+}));
+```

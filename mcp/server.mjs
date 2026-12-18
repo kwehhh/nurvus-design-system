@@ -77,7 +77,7 @@ const TOOLS = [
   {
     name: 'get_component',
     title: 'Get a NURVUS component',
-    description: 'One component: what it is, its props (type, default, required), the rules for using it, and its examples, as on the docs site.',
+    description: 'One component: what it is, its props (type, default, required), the rules for using it, and its examples, as on the docs site: each in React (```jsx), then the same in Respawn, plain DOM (```js respawn).',
     inputSchema: { type: 'object', properties: { name: { type: 'string', description: 'The component, e.g. "Button", "TextField", "Sheet".' } }, required: ['name'] },
     run: ({ name }) => {
       const c = findComponent(name);

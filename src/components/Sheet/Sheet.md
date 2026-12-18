@@ -26,6 +26,38 @@ const RequestChanges = () => {
 <RequestChanges />
 ```
 
+```js respawn
+import { Button, Layout, Sheet, TextField } from '@nurvus/ui/respawn';
+
+// Mounted on the page's body, closed; update({ visible }) slides it in and out.
+const close = () => sheet.update({ visible: false });
+const sheet = Sheet({
+  visible: false,
+  mountEl: document.body,
+  onClose: close,
+  title: 'Request changes',
+  children: Layout({
+    display: 'flex',
+    flexDirection: 'column',
+    itemSpacing: 16,
+    children: [
+      TextField({ label: 'What needs to change?', multiline: true, placeholder: 'e.g. a wider shot of the front' }),
+      Layout({
+        display: 'flex',
+        itemSpacing: 8,
+        justifyContent: 'flex-end',
+        children: [
+          Button({ onClick: close, children: 'Send to the Runner' }),
+          Button({ type: 'secondary', onClick: close, children: 'Cancel' }),
+        ],
+      }),
+    ],
+  }),
+});
+
+document.getElementById('app').append(Button({ type: 'secondary', onClick: () => sheet.update({ visible: true }), children: 'Request Changes' }));
+```
+
 ### Beside the Page
 `side="right"`: it slides in from the window's right edge, its whole height and at most 25rem wide (the whole width on a narrow screen), for a list to look at beside the page, such as a desk's notifications (John, 8 Dec 2026: FieldRun's notifications, "a sidebar swipe over panel"). Nothing at its foot says how to leave it, so a Close sits beside its title; Esc and a click on the page behind close it too, and focus goes back to the button that opened it.
 
@@ -70,6 +102,52 @@ const Notifications = () => {
 <Notifications />
 ```
 
+```js respawn
+import { Button, Sheet, Text, spawn } from '@nurvus/ui/respawn';
+
+const NOTICES = [
+  { about: 'Method Juice install', time: '2m ago', title: 'Dana Ruiz sent the photos', body: 'They are ready to approve.', unread: true },
+  { about: 'Blade sign, 7 Water St', time: '1h ago', title: 'Kamil accepted the run', body: 'Due Friday.', unread: true },
+  { about: 'Pylon sign', time: 'Yesterday', title: 'A message from Kamil', body: '“Gate code is 4471, the lot is round the back.”', unread: false },
+];
+
+const Notice = ({ about, time, title, body, unread }) => spawn({
+  tag: 'div',
+  style: { display: 'flex', gap: 12, padding: '12px 0', borderBottom: '1px solid var(--nv-border)' },
+  children: [
+    spawn({ tag: 'span', 'aria-hidden': 'true', style: { width: 8, height: 8, marginTop: 6, flex: 'none', borderRadius: 4, background: unread ? 'var(--nv-accent)' : 'transparent' } }),
+    spawn({
+      tag: 'div',
+      style: { flex: 1, minWidth: 0, display: 'grid', gap: 2 },
+      children: [
+        spawn({
+          tag: 'div',
+          style: { display: 'flex', alignItems: 'baseline', gap: 8 },
+          children: [
+            Text({ variant: 'caption', tone: 'muted', weight: 'semibold', style: { flex: 1 }, children: about }),
+            Text({ variant: 'caption', tone: 'subtle', children: time }),
+          ],
+        }),
+        Text({ as: 'p', variant: 'body', weight: unread ? 'semibold' : 'medium', children: title }),
+        Text({ as: 'p', variant: 'caption', tone: unread ? 'default' : 'muted', children: body }),
+      ],
+    }),
+  ],
+});
+
+// Mounted on the page's body, closed; update({ visible }) slides it in from the right.
+const sheet = Sheet({
+  visible: false,
+  mountEl: document.body,
+  onClose: () => sheet.update({ visible: false }),
+  side: 'right',
+  title: 'Notifications',
+  children: spawn({ tag: 'div', children: NOTICES.map((n) => Notice(n)) }),
+});
+
+document.getElementById('app').append(Button({ type: 'secondary', icon: 'bell', onClick: () => sheet.update({ visible: true }), children: 'Notifications' }));
+```
+
 ### A List of Actions
 
 `variant="action"`: a short list, 24 under it instead of 48. With no title, give it a `label`.
@@ -95,4 +173,30 @@ const More = () => {
   );
 };
 <More />
+```
+
+```js respawn
+import { Button, Layout, Sheet } from '@nurvus/ui/respawn';
+
+// Mounted on the page's body, closed; update({ visible }) slides it in and out.
+const close = () => sheet.update({ visible: false });
+const sheet = Sheet({
+  visible: false,
+  mountEl: document.body,
+  onClose: close,
+  variant: 'action',
+  label: 'Run actions',
+  children: Layout({
+    display: 'flex',
+    flexDirection: 'column',
+    itemSpacing: 8,
+    children: [
+      Button({ type: 'secondary', icon: 'share', onClick: close, children: 'Share the Run' }),
+      Button({ type: 'secondary', icon: 'edit', onClick: close, children: 'Edit the Run' }),
+      Button({ type: 'secondary', icon: 'delete', onClick: close, children: 'Cancel the Run' }),
+    ],
+  }),
+});
+
+document.getElementById('app').append(Button({ type: 'secondary', icon: 'more-horizontal', onClick: () => sheet.update({ visible: true }), children: 'More' }));
 ```

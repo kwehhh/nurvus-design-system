@@ -145,3 +145,53 @@ const Run = () => {
 };
 <Run />
 ```
+
+```js respawn
+import { Button, Skeleton, Stack, Text, spawn } from '@nurvus/ui/respawn';
+
+// What loads.
+const page = () => [
+  Text({ variant: 'title', as: 'p', style: { margin: '0 0 4px' }, children: 'Storefront Sign, North Side' }),
+  Text({ as: 'p', style: { margin: 0 }, children: 'Three photos asked for: the sign from across the street, each corner close up, the mounting.' }),
+];
+const skeleton = () => [
+  Text({ variant: 'caption', tone: 'muted', role: 'status', children: 'Loading the run…' }),
+  Skeleton({ kind: 'title', width: 70 }),
+  Skeleton({ width: 96 }),
+];
+const area = spawn({ tag: 'div', 'aria-busy': false, style: { minHeight: 76 }, children: page() });
+
+// The skeleton at once; once shown, at least 400 ms. What loads fades in over 300 ms (not with less motion).
+let loads = 0;
+let since = 0;
+const load = (ms) => {
+  const mine = ++loads;
+  since = Date.now();
+  area.setAttribute('aria-busy', 'true');
+  area.replaceChildren(...skeleton());
+  setTimeout(() => setTimeout(() => {
+    if (mine !== loads) return;
+    area.setAttribute('aria-busy', 'false');
+    const box = spawn({ tag: 'div', children: page() });
+    area.replaceChildren(box);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+  }, Math.max(0, 400 - (Date.now() - since))), ms);
+};
+
+document.getElementById('app').append(Stack({
+  gap: 12,
+  style: { maxWidth: 420 },
+  children: [
+    Stack({
+      direction: 'row',
+      gap: 8,
+      wrap: true,
+      children: [
+        Button({ size: 'small', type: 'secondary', onClick: () => load(150), children: 'Load in 150 ms' }),
+        Button({ size: 'small', type: 'secondary', onClick: () => load(1200), children: 'Load in 1.2 s' }),
+      ],
+    }),
+    area,
+  ],
+}));
+```

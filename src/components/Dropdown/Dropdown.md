@@ -29,6 +29,34 @@ const Demo = () => {
 <Demo />
 ```
 
+```js respawn
+import { Dropdown, Text, spawn } from '@nurvus/ui/respawn';
+
+// The line beside it says what was done last.
+const done = Text({ tone: 'muted', children: 'Nothing yet' });
+const run = (what) => () => done.update({ children: what });
+
+document.getElementById('app').append(spawn({
+  tag: 'div',
+  style: { display: 'flex', alignItems: 'center', gap: 16 },
+  children: [
+    Dropdown({
+      id: 'file-actions',
+      label: 'Actions',
+      sections: [
+        { title: 'File', items: [
+          { label: 'Duplicate', onSelect: run('Duplicated') },
+          { label: 'Rename', onSelect: run('Renamed') },
+          { label: 'Move to…', onSelect: run('Moved'), disabled: true },
+        ] },
+        { items: [{ label: 'Delete', onSelect: run('Deleted') }] },
+      ],
+    }),
+    done,
+  ],
+}));
+```
+
 ### A Choice, with Counts
 A filter: the button names what is chosen and how many it shows, and the menu marks it. Give every item `checked` (true on one) and each becomes a radio item, heard "In progress, 7, radio checked"; `meta` puts its count at the row's end. Choosing one closes the menu, as an action does.
 ```jsx
@@ -51,6 +79,26 @@ const Demo = () => {
   );
 };
 <Demo />
+```
+
+```js respawn
+import { Dropdown } from '@nurvus/ui/respawn';
+
+const counts = { All: 8, 'In progress': 7, Done: 1 };
+let shown = 'In progress';
+// The button says what is shown; a choice moves the check and the words (after the menu has closed).
+const props = () => ({
+  label: `${shown} ${counts[shown]}`,
+  items: Object.keys(counts).map((name) => ({
+    label: name,
+    meta: counts[name],
+    checked: name === shown,
+    onSelect: () => { shown = name; setTimeout(() => filter.update(props())); },
+  })),
+});
+const filter = Dropdown({ id: 'runs-filter', ...props() });
+
+document.getElementById('app').append(filter);
 ```
 
 ### A Flat List, from an Icon

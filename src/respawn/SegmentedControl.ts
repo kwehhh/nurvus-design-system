@@ -21,6 +21,8 @@ export interface SegmentedControlProps extends ElementProps {
   label?: string;
   /** The chosen value (the first option's if you leave it out). A press rebuilds the control with the new one. */
   value?: string;
+  /** The starting choice when `value` is left out (as in React). */
+  defaultValue?: string;
   /** Called with a choice's value when it is pressed. */
   onChange?: (value: string) => void;
   /** small (each choice 24px tall) or medium (32px; the default). */
@@ -36,8 +38,10 @@ type Root = NurvusElement<HTMLDivElement, SegmentedControlProps>;
  * React SegmentedControl. A press rebuilds it in place with the new `value` (update()), and the focus stays on the choice.
  */
 export default function SegmentedControl(props: SegmentedControlProps = {}): Root {
-  return updatable(({ options = [], label = '', value, onChange, size = 'medium', variant = 'track', className, ...rest }: SegmentedControlProps) => {
-    const current = value ?? options[0]?.value;
+  return updatable(({ options = [], label = '', value, defaultValue, onChange, size = 'medium', variant = 'track', className, ...rest }: SegmentedControlProps) => {
+    // value, else defaultValue (the starting choice, as in React), else the first option's. A press rebuilds it with
+    // the new value, so a defaultValue only starts it.
+    const current = value ?? defaultValue ?? options[0]?.value;
     const press = (event: Event, choice: string, at: number) => {
       const button = event.currentTarget as HTMLElement;
       const held = document.activeElement === button;

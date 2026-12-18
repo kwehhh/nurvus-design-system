@@ -86,6 +86,18 @@ function applyStyle(el: HTMLElement, style: Style | string) {
 
 function applyAttribute(el: HTMLElement, key: string, value: unknown) {
   if (value === null || value === undefined) return;
+  // React's starting values for a field that keeps its own (18 Dec 2026, the code tabs' probe: TextField's
+  // defaultValue came out as a `defaultvalue` attribute): an <input> shows defaultValue as its value attribute, a
+  // <textarea> as its text; defaultChecked is the checked attribute.
+  if (key === 'defaultValue') {
+    if (el.localName === 'textarea') el.textContent = String(value);
+    else el.setAttribute('value', String(value));
+    return;
+  }
+  if (key === 'defaultChecked') {
+    if (value) el.setAttribute('checked', '');
+    return;
+  }
   // onClick, onMouseEnter… : listeners, like events: { click, mouseenter }.
   if (typeof value === 'function') {
     if (/^on[A-Z]/.test(key)) {

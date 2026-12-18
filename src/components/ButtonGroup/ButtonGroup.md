@@ -28,6 +28,25 @@ function Filter() {
 <Filter />
 ```
 
+```js respawn
+import { Badge, Button, ButtonGroup } from '@nurvus/ui/respawn';
+
+const options = [['all', 'All', 5], ['active', 'In progress', 4], ['done', 'Done', 1]];
+let shown = 'all';
+// A press marks its button; update() changes each button's look.
+const buttons = options.map(([value, label, count]) => Button({
+  type: shown === value ? 'primary' : 'secondary',
+  'aria-pressed': shown === value,
+  onClick: () => {
+    shown = value;
+    buttons.forEach((button, i) => button.update({ type: shown === options[i][0] ? 'primary' : 'secondary', 'aria-pressed': shown === options[i][0] }));
+  },
+  children: [label, ' ', Badge({ count })],
+}));
+
+document.getElementById('app').append(ButtonGroup({ role: 'group', 'aria-label': 'Filter runs by status', children: buttons }));
+```
+
 ### Icon Buttons
 ```jsx
 import { Button, ButtonGroup, Icon, Layout } from '@nurvus/ui';
@@ -85,4 +104,34 @@ function Choice({ size }) {
     </React.Fragment>
   )) }
 </div>
+```
+
+```js respawn
+import { Button, ButtonGroup, Text, spawn } from '@nurvus/ui/respawn';
+
+// One group at a size: three buttons, the chosen one pressed.
+function Choice({ size }) {
+  const options = [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']];
+  let theme = 'system';
+  const buttons = options.map(([value, label]) => Button({
+    size,
+    type: theme === value ? 'primary' : 'secondary',
+    'aria-pressed': theme === value,
+    onClick: () => {
+      theme = value;
+      buttons.forEach((button, i) => button.update({ type: theme === options[i][0] ? 'primary' : 'secondary', 'aria-pressed': theme === options[i][0] }));
+    },
+    children: label,
+  }));
+  return ButtonGroup({ role: 'group', 'aria-label': `Appearance, ${size}`, children: buttons });
+}
+
+document.getElementById('app').append(spawn({
+  tag: 'div',
+  style: { display: 'grid', gridTemplateColumns: 'max-content max-content', alignItems: 'center', justifyItems: 'start', columnGap: 24, rowGap: 16 },
+  children: [['large', '48px'], ['medium', '40px'], ['small', '32px'], ['mini', '24px']].map(([size, height]) => [
+    Choice({ size }),
+    Text({ variant: 'mono', children: [size, ' · ', height] }),
+  ]),
+}));
 ```

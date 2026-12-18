@@ -24,6 +24,25 @@ function Grouping() {
 <Grouping />
 ```
 
+```js respawn
+import { SegmentedControl, Text, spawn } from '@nurvus/ui/respawn';
+
+// The control keeps its choice itself (a press rebuilds it in place); onChange(value) changes the line under it.
+const note = Text({ as: 'p', variant: 'caption', tone: 'muted', style: { marginTop: 8 }, children: 'People per day' });
+document.getElementById('app').append(spawn({
+  tag: 'div',
+  children: [
+    SegmentedControl({
+      label: 'Group by',
+      value: 'day',
+      onChange: (by) => note.update({ children: `People per ${by}` }),
+      options: [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }],
+    }),
+    note,
+  ],
+}));
+```
+
 ### Small, in a Panel's Header
 `size="small"` (each choice 24px tall) for a [Panel](#/Components/Panel)'s `actions`. Leave `value` out and it keeps its own, starting at `defaultValue` (or the first choice); a choice can be `disabled`.
 ```jsx

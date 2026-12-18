@@ -25,6 +25,24 @@ const Deadline = () => {
 <Deadline />
 ```
 
+```js respawn
+import { DateField } from '@nurvus/ui/respawn';
+
+const today = new Date();
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+// The field keeps the day itself; onChange(day) hands it to the app.
+let day = '';
+document.getElementById('app').append(DateField({
+  label: 'Finish by',
+  hint: 'Runners see it on the run.',
+  value: day,
+  min: ymd(today),
+  onChange: (next) => { day = next; },
+  style: { maxWidth: 280 },
+}));
+```
+
 ### Sizes, and a Deadline
 For a deadline, set `min` to today: a picker that offers a day in the past is a picker that lies. Sizes and the error are TextField's.
 ```jsx
@@ -51,4 +69,15 @@ const Deadline = () => {
   return <DateField label="Finish by" calendar value={ day } min={ ymd(today) } onChange={ setDay } style={ { maxWidth: 280 } } />;
 };
 <Deadline />
+```
+
+```js respawn
+import { DateField } from '@nurvus/ui/respawn';
+
+const today = new Date();
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+// The field keeps the day itself; onChange(day) hands it to the app.
+let day = '';
+document.getElementById('app').append(DateField({ label: 'Finish by', calendar: true, value: day, min: ymd(today), onChange: (next) => { day = next; }, style: { maxWidth: 280 } }));
 ```

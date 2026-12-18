@@ -42,6 +42,41 @@ const Search = () => {
 <Search />
 ```
 
+```js respawn
+import { Button, Layout, TextField } from '@nurvus/ui/respawn';
+
+// The clear button shows while there are words; it comes and goes with update(), and the typing keeps its place.
+let q = 'Glasgow';
+const action = () => (q ? { icon: 'close', label: 'Clear the search', onClick: () => set('', true) } : undefined);
+const set = (next, focus) => {
+  const had = !!q;
+  q = next;
+  if (had === !!q && !focus) return;
+  const input = field.update({ value: q, action: action() }).querySelector('input');
+  input.value = q;
+  input.focus();
+  input.setSelectionRange(q.length, q.length);
+};
+const field = TextField({
+  style: { flex: 1 },
+  label: 'Search your runs',
+  hideLabel: true,
+  icon: 'search',
+  placeholder: 'Search by run, address or person',
+  value: q,
+  onInput: (event) => set(event.target.value),
+  action: action(),
+});
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  alignItems: 'center',
+  itemSpacing: 8,
+  style: { maxWidth: 520 },
+  children: [field, Button({ icon: 'add', children: 'Create Run' })],
+}));
+```
+
 ### An Error, a Password, and Several Lines
 ```jsx
 import { Layout, TextField } from '@nurvus/ui';
@@ -81,4 +116,25 @@ const LinkToCopy = () => {
   );
 };
 <LinkToCopy />
+```
+
+```js respawn
+import { Layout, TextField } from '@nurvus/ui/respawn';
+
+const url = 'https://fieldrun.app/r/7Kq2xW9mPd';
+// Copy swaps the button to Copied for 2 seconds.
+const copy = () => {
+  navigator.clipboard?.writeText(url);
+  field.update({ action: { icon: 'check', label: 'Copied', onClick: copy } });
+  setTimeout(() => field.update({ action: { icon: 'copy', label: 'Copy the link', onClick: copy } }), 2000);
+};
+const field = TextField({
+  label: 'Client photo page',
+  hint: 'Expires January 7, 2027',
+  readOnly: true,
+  value: url,
+  action: { icon: 'copy', label: 'Copy the link', onClick: copy },
+});
+
+document.getElementById('app').append(Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 16, style: { maxWidth: 520 }, children: field }));
 ```

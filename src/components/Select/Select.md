@@ -26,6 +26,33 @@ const Region = () => {
 <Region />
 ```
 
+```js respawn
+import { Layout, Select, Text } from '@nurvus/ui/respawn';
+
+// The Select keeps the picked value itself; onChange(value) changes the line beside it.
+const note = Text({ tone: 'muted', children: 'Deploying to eu-west' });
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  alignItems: 'center',
+  itemSpacing: 12,
+  children: [
+    Select({
+      id: 'region',
+      label: 'Region',
+      value: 'eu-west',
+      onChange: (region) => note.update({ children: `Deploying to ${region}` }),
+      options: [
+        { value: 'us-east', label: 'US East', description: 'Virginia' },
+        { value: 'us-west', label: 'US West', description: 'Oregon' },
+        { value: 'eu-west', label: 'EU West', description: 'Ireland' },
+        { value: 'ap-south', label: 'Asia Pacific', description: 'Mumbai', disabled: true },
+      ],
+    }),
+    note,
+  ],
+}));
+```
+
 ### Groups, and Your Own Options
 Groups, and options drawn your own way: here a swatch beside each theme, in the theme's own colors. `renderValue` draws the picked one inside the button.
 ```jsx
@@ -59,6 +86,33 @@ const ThemePicker = () => {
   );
 };
 <ThemePicker />
+```
+
+```js respawn
+import { Select, spawn, themes } from '@nurvus/ui/respawn';
+
+const Swatch = ({ theme }) => spawn({
+  tag: 'span',
+  style: { width: 16, height: 16, borderRadius: 4, flex: 'none', background: theme.colors.bg, border: `2px solid ${theme.colors['accent-fill']}` },
+});
+const byId = (value) => themes.find((t) => t.id === value);
+
+// The Select keeps the picked value itself; renderValue and renderOption draw a swatch before the words.
+document.getElementById('app').append(Select({
+  id: 'theme-example',
+  label: 'Theme',
+  value: 'tokyo-neon',
+  options: themes.map((t) => ({ value: t.id, label: t.name, description: t.keywords, group: t.mode === 'light' ? 'Light' : 'Dark' })),
+  renderValue: (option) => [Swatch({ theme: byId(option.value) }), option.label],
+  renderOption: (option) => [
+    Swatch({ theme: byId(option.value) }),
+    spawn({
+      tag: 'span',
+      className: 'select-option-text',
+      children: [spawn({ tag: 'span', children: option.label }), spawn({ tag: 'span', className: 'select-option-description', children: option.description })],
+    }),
+  ],
+}));
 ```
 
 ### Nothing Picked Yet

@@ -38,7 +38,7 @@ const TREE = `nurvus-design-system/         github.com/kwehhh/nurvus-design-syst
 
 const TOOLS = [
   { key: 'list_components', tool: 'list_components', gives: 'Every component and what it is for.' },
-  { key: 'get_component', tool: 'get_component', gives: 'One component: what it is, its props (type, default, required), its rules, its examples, the import line. The same as its page here.' },
+  { key: 'get_component', tool: 'get_component', gives: 'One component: what it is, its props (type, default, required), its rules, its examples (each in React, then in Respawn), the import line. The same as its page here.' },
   { key: 'list_themes', tool: 'list_themes', gives: 'The nine themes, light or dark, what each is for, how to load and switch them.' },
   { key: 'get_theme', tool: 'get_theme', gives: 'One theme: the value of every role token in it.' },
   { key: 'get_tokens', tool: 'get_tokens', gives: 'The 33 role tokens (--nv-bg, --nv-text, --nv-accent…), what each is for and the contrast it is checked at; the spacing steps and breakpoints.' },

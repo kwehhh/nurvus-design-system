@@ -63,3 +63,25 @@ const Photo = ({ src, alt }) => {
 
 <Photo src="https://example.invalid/front-door.jpg" alt="The front door" />
 ```
+
+```js respawn
+import { ImageFallback, spawn } from '@nurvus/ui/respawn';
+
+// A photo that can't be loaded gives way to ImageFallback, in its place.
+function Photo({ src, alt }) {
+  const box = spawn({
+    tag: 'div',
+    style: { width: 240, height: 160, overflow: 'hidden', borderRadius: 12, border: '1px solid var(--nv-border)' },
+    children: spawn({
+      tag: 'img',
+      src,
+      alt,
+      onError: () => box.replaceChildren(ImageFallback({ label: `${alt}: not available` })),
+      style: { width: '100%', height: '100%', objectFit: 'cover' },
+    }),
+  });
+  return box;
+}
+
+document.getElementById('app').append(Photo({ src: 'https://example.invalid/front-door.jpg', alt: 'The front door' }));
+```

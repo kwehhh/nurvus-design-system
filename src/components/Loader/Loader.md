@@ -28,4 +28,27 @@ const Fetch = () => {
 <Fetch />
 ```
 
+```js respawn
+import { Button, Layout, Loader, Text, spawn } from '@nurvus/ui/respawn';
+
+// Finish swaps the loader for what loaded; Load again brings it back.
+let loading = true;
+const status = () => (loading ? Loader({ label: 'Loading photos', showLabel: true }) : Text({ children: '12 photos' }));
+let shown = status();
+const button = Button({
+  size: 'small',
+  type: 'secondary',
+  onClick: () => {
+    loading = !loading;
+    const next = status();
+    shown.replaceWith(next);
+    shown = next;
+    button.update({ children: loading ? 'Finish' : 'Load again' });
+  },
+  children: 'Finish',
+});
+
+document.getElementById('app').append(Layout({ itemSpacing: 12, children: [shown, spawn({ tag: 'div', children: button })] }));
+```
+
 From about 64 pixels the segments look better with the logo's gradients: give it an `id` and they are drawn with gradients named after it.

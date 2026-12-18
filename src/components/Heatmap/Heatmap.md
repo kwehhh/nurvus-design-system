@@ -50,6 +50,53 @@ const HowBusy = () => {
 <HowBusy />
 ```
 
+```js respawn
+import { Heatmap, Text, spawn } from '@nurvus/ui/respawn';
+
+// Made up: how many runs are due each day, and how many of those are overdue (the day passed, nobody has been yet).
+const DUE = {
+  '2026-12-03': [1, 1], '2026-12-07': [1, 1], '2026-12-09': [1, 1], '2026-12-10': [1, 1], '2026-12-11': [1, 1],
+  '2026-12-12': [2], '2026-12-14': [1, 1], '2026-12-15': [1], '2026-12-16': [3], '2026-12-17': [4], '2026-12-18': [2],
+  '2026-12-19': [2], '2026-12-20': [2], '2026-12-21': [1], '2026-12-22': [1], '2026-12-23': [1], '2026-12-29': [1],
+  '2026-12-31': [1], '2027-01-05': [1], '2027-01-06': [1], '2027-01-07': [1], '2027-01-08': [1], '2027-01-11': [1],
+  '2027-01-12': [2], '2027-01-13': [1], '2027-01-14': [1], '2027-01-15': [1], '2027-01-20': [1], '2027-01-26': [1],
+  '2027-01-28': [1], '2027-02-01': [1], '2027-02-02': [1], '2027-02-03': [1], '2027-02-04': [1], '2027-02-05': [1],
+  '2027-02-10': [1], '2027-02-17': [1], '2027-02-19': [1], '2027-02-24': [1],
+};
+const SITES = ['Pylon sign, 165 Glasgow St', 'Channel letters, 88 Monroe Ave', 'Storefront sign, 21 N Main St', 'Window vinyl, 4 Elm Ct', 'Monument sign, 900 Lake Dr', 'Banner, Harbor Market'];
+const runs = (n) => (n === 1 ? '1 run' : `${n} runs`);
+const marks = Object.fromEntries(Object.entries(DUE).map(([day, [n, late = 0]]) => [day, {
+  count: n,
+  tone: late ? 'danger' : 'neutral',
+  label: `${runs(n)} due${late ? `, ${late} overdue` : ''}`,
+}]));
+const named = (day) => new Date(day).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const words = (day) => {
+  const n = day && DUE[day] ? DUE[day][0] : 0;
+  const list = Array.from({ length: n }, (_, i) => SITES[(Number(day.slice(8)) + i) % SITES.length]);
+  return day ? `${named(day)}: ${n ? `${marks[day].label} · ${list.join(' · ')}` : 'nothing due'}` : 'Point at or press a day for its runs.';
+};
+
+// The heatmap keeps the chosen day itself; onChange(day) tells the line under it.
+const note = Text({ as: 'p', tone: 'muted', style: { marginTop: 12 }, children: words(null) });
+document.getElementById('app').append(spawn({
+  tag: 'div',
+  children: [
+    Heatmap({
+      month: '2026-12',
+      today: '2026-12-15',
+      marks,
+      value: null,
+      onChange: (day) => note.update({ tone: day ? undefined : 'muted', children: words(day) }),
+      total: (count) => `${count} due`,
+      emptyLabel: 'nothing due',
+      legend: { danger: 'Has one overdue' },
+    }),
+    note,
+  ],
+}));
+```
+
 ### A Busy Quarter, with Overdue Days
 A busy office from January to March: weekdays at every shade, weekends quiet, and a few days before today with one overdue. The darkest square is 5 or more, so a week of them reads at once; the red rings sit only on days before today.
 ```jsx

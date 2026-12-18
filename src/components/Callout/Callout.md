@@ -52,3 +52,22 @@ function Notice() {
 
 <Notice />
 ```
+
+```js respawn
+import { Button, Callout, spawn } from '@nurvus/ui/respawn';
+
+// Dismissed, it gives way to a button that brings it back.
+const notice = Callout({
+  tone: 'info',
+  onDismiss: () => notice.replaceWith(again),
+  style: { maxWidth: 520 },
+  children: [
+    'Signed-out work is deleted after 48 hours. ',
+    spawn({ tag: 'a', className: 'nurvus link', href: '#/Components/Link', children: 'Sign up' }),
+    ' to keep it.',
+  ],
+});
+const again = Button({ type: 'ghost', size: 'small', onClick: () => again.replaceWith(notice), children: 'Show It Again' });
+
+document.getElementById('app').append(notice);
+```

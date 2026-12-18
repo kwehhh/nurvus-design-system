@@ -121,6 +121,38 @@ const Actions = () => {
 <Actions />
 ```
 
+```js respawn
+import { Menu, Text, spawn } from '@nurvus/ui/respawn';
+
+// The line under it says what was done last.
+const done = Text({ variant: 'caption', tone: 'muted', children: 'Nothing yet' });
+const run = (what) => () => done.update({ children: what });
+
+document.getElementById('app').append(spawn({
+  tag: 'div',
+  style: { maxWidth: 260 },
+  children: [
+    Menu({
+      id: 'layer-actions',
+      label: 'Layer actions',
+      sections: [
+        { title: 'Edit', items: [
+          { label: 'Duplicate', onSelect: run('Duplicated') },
+          { label: 'Rename', onSelect: run('Renamed') },
+          { label: 'Group', onSelect: run('Grouped'), disabled: true },
+        ] },
+        { title: 'Arrange', items: [
+          { label: 'Bring to front', onSelect: run('Brought to front') },
+          { label: 'Send to back', onSelect: run('Sent to back') },
+          { label: 'Delete', onSelect: run('Deleted'), divider: true },
+        ] },
+      ],
+    }),
+    done,
+  ],
+}));
+```
+
 ### Account Menu
 Your account's menu, as FieldRun opens it from your photo (John, 15 Dec 2026: "this menu is perfect.. please make sure it is on NURVUS"). Each row has an `icon` at its start: 16, in the muted text colour so the words lead, 8 from them. A section's `title` labels its group ("Appearance"): where its rows have icons, in its own words and in line with the rows' words past them (without icons it stays in capitals, or it would read as one more row), and screen readers hear the group by that name. The choices take `checked`: each is a radio item, and the one in use has the check at its end and its words in medium. A section's `divider` draws the hairline above it. Here it is drawn open, as it is under the photo; to open it from a button, give a [Dropdown](#/Components/Dropdown) the same sections.
 ```jsx
@@ -155,6 +187,41 @@ const AccountMenu = () => {
 <AccountMenu />
 ```
 
+```js respawn
+import { Menu, Text, spawn } from '@nurvus/ui/respawn';
+
+let theme = 'System';
+let done = 'Nothing yet';
+const note = Text({ variant: 'caption', tone: 'muted', children: `${done} · Appearance: ${theme}` });
+const say = () => note.update({ children: `${done} · Appearance: ${theme}` });
+const go = (what) => () => { done = what; say(); };
+// A choice of appearance moves the check: update() draws the menu again with it.
+const choice = (name, icon) => ({ label: name, icon, checked: theme === name, onSelect: () => { theme = name; menu.update({ sections: sections() }); say(); } });
+const sections = () => [
+  { items: [
+    { label: 'Settings', icon: 'settings', onSelect: go('Opened Settings') },
+    { label: 'Notification Settings', icon: 'bell', onSelect: go('Opened Notification Settings') },
+    { label: 'Change Password', icon: 'lock', onSelect: go('Sent the reset link') },
+  ] },
+  { title: 'Appearance', divider: true, items: [choice('System', 'contrast'), choice('Light', 'sun'), choice('Dark', 'moon')] },
+  { divider: true, items: [{ label: 'Sign Out', icon: 'sign-out', onSelect: go('Signed out') }] },
+];
+const menu = Menu({ id: 'account-menu', label: 'Your account', sections: sections() });
+
+document.getElementById('app').append(spawn({
+  tag: 'div',
+  style: { display: 'flex', alignItems: 'flex-start', gap: 24, flexWrap: 'wrap' },
+  children: [
+    spawn({
+      tag: 'div',
+      style: { width: '15.5rem', padding: 4, border: '1px solid var(--nv-border)', borderRadius: 10, background: 'var(--nv-surface)', boxShadow: '0 12px 32px rgb(0 0 0 / 0.16)' },
+      children: menu,
+    }),
+    note,
+  ],
+}));
+```
+
 ### A Tree
 `kind="tree"` makes rows to pick from, like a layers panel (until round 11 this was also its own component, Tree): nested `items`, the `activePath` of the picked row, `onClick(event, path)`, `itemRenderer` to draw a row, and `maxIndentDepth`. One Tab stop: ↑ ↓ move, → ← go in and out, Enter or Space picks.
 ```jsx
@@ -179,4 +246,26 @@ const Layers = () => {
   );
 };
 <Layers />
+```
+
+```js respawn
+import { Menu, spawn } from '@nurvus/ui/respawn';
+
+// A tree keeps the picked row itself (activePath); onClick(event, path) tells the app.
+let path = [1, 0];
+document.getElementById('app').append(spawn({
+  tag: 'div',
+  style: { maxWidth: 260 },
+  children: Menu({
+    kind: 'tree',
+    label: 'Layers',
+    activePath: path,
+    onClick: (event, next) => { path = next; },
+    items: [
+      { label: 'Header' },
+      { label: 'Hero', items: [{ label: 'Title' }, { label: 'Image' }] },
+      { label: 'Footer' },
+    ],
+  }),
+}));
 ```

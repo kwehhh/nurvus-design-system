@@ -26,7 +26,8 @@ export default function RespawnComponent({ component }) {
       <Example owner="Guide" code={ `import { ${name} } from '@nurvus/ui/respawn';\n\nconst el = ${name}({ /* the same props as in React */ });\ndocument.getElementById('app').append(el);` } mode="static" />
       <p className="gd-p">
         Returns a { RETURNS[name] ? <code>{ RETURNS[name] }</code> : 'DOM element' }. { NOTES[name] || 'update(changes) rebuilds it with the changes and swaps it in place.' }
-        {' '}The props are the same as in React: the <a href={ href('Components', name) }>React page</a> has the full table.
+        {' '}The props are the same as in React: the <a href={ href('Components', name) }>React page</a> has the full table,
+        and every example there is in Respawn too: choose Respawn in the example&apos;s bar, and its code and preview switch.
       </p>
       { !demo && <p className="gd-note">No live demo yet.</p> }
       <p className="gd-note">How Respawn versions work, and how to install them: <a href={ href('Respawn') }>Respawn</a>.</p>

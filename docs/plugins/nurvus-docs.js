@@ -3,12 +3,15 @@
 // For every src/components/<Name>/<Name>.tsx (or .jsx) it provides:
 //   - the API from react-docgen (description + props: type, default, required),
 //     read from the component's PropTypes and docblocks (what styleguidist used);
-//   - the raw <Name>.md (prose + ```jsx examples), unchanged from styleguidist.
+//   - the raw <Name>.md (prose + ```jsx examples), unchanged from styleguidist;
+//   - each example's Respawn code (tools/respawn-code.mjs: made from the React code, or the .md's hand-written
+//     ```js respawn block for one that keeps state), keyed by the example's React code.
 // `modules` holds every module an example imports, keyed "<Name>::<specifier>",
 // so the live examples can `import` exactly what the .md file says.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parse, makeFsImporter } from 'react-docgen';
+import { respawnExports, respawnForMarkdown } from '../../tools/respawn-code.mjs';
 
 const VIRTUAL = 'virtual:nurvus-docs';
 const RESOLVED = `\0${VIRTUAL}`;
@@ -22,6 +25,7 @@ export default function nurvusDocs({ root }) {
   function build() {
     const imports = [];
     const modules = [];
+    const respawnNames = respawnExports(root);
     const names = fs.readdirSync(componentsDir)
       .filter((name) => sourceOf(name))
       .sort();
@@ -56,6 +60,7 @@ export default function nurvusDocs({ root }) {
         props: doc.props || {},
         parseError: doc.parseError || null,
         markdown,
+        respawn: respawnForMarkdown(markdown, respawnNames),
       };
     });
 
@@ -76,7 +81,8 @@ export default function nurvusDocs({ root }) {
     },
     // A changed component or example: rebuild the docs data and reload.
     handleHotUpdate({ file, server }) {
-      if (!file.startsWith(componentsDir) || !/\.(md|jsx|tsx)$/.test(file)) return undefined;
+      const respawnSide = file === path.join(root, 'tools/respawn-code.mjs') || file === path.join(root, 'src/respawn/index.ts');
+      if (!respawnSide && (!file.startsWith(componentsDir) || !/\.(md|jsx|tsx)$/.test(file))) return undefined;
       const mod = server.moduleGraph.getModuleById(RESOLVED);
       if (mod) server.moduleGraph.invalidateModule(mod);
       server.ws.send({ type: 'full-reload' });

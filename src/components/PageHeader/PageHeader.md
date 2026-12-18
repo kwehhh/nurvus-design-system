@@ -33,6 +33,30 @@ function Header() {
 <Header />
 ```
 
+```js respawn
+import { Button, PageHeader, SegmentedControl } from '@nurvus/ui/respawn';
+
+// The SegmentedControl keeps its choice itself (a press rebuilds it in place); onChange(value) tells the app.
+let range = '30';
+document.getElementById('app').append(PageHeader({
+  eyebrow: 'Johnyagiz.dev · Private',
+  title: "Who's visiting",
+  description: 'Last updated Wed, Dec 17, 4:20 AM, Seattle time',
+  actions: Button({ size: 'small', type: 'secondary', children: 'Every request' }),
+  children: SegmentedControl({
+    label: 'Period',
+    value: range,
+    onChange: (value) => { range = value; },
+    options: [
+      { value: '7', label: 'Last 7 days' },
+      { value: '30', label: 'Last 30 days' },
+      { value: '90', label: 'Last 90 days' },
+      { value: 'all', label: 'All time' },
+    ],
+  }),
+}));
+```
+
 ### Just the Title
 `title` alone, or with a `description`. Inside a page (a settings section that leads its own part) `level={ 2 }` makes it an `<h2>`, so the page keeps one `<h1>`.
 ```jsx

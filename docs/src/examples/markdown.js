@@ -25,6 +25,9 @@ export function parseExamples(markdown) {
   while ((match = fence.exec(markdown))) {
     pushProse(parts, markdown.slice(last, match.index));
     const flags = match[2].trim().split(/\s+/);
+    // An example's hand-written Respawn code (```js respawn, right after it): not an example of its own; the docs
+    // plugin hands it to the example (tools/respawn-code.mjs).
+    if (flags.includes('respawn')) { last = fence.lastIndex; continue; }
     const mode = flags.includes('static') ? 'static' : flags.includes('noeditor') ? 'noeditor' : 'live';
     parts.push({ type: 'example', code: match[3], mode });
     last = fence.lastIndex;

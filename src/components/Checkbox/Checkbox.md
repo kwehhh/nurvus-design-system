@@ -19,4 +19,23 @@ const Consent = () => {
 <Consent />
 ```
 
+```js respawn
+import { Checkbox, Layout, spawn } from '@nurvus/ui/respawn';
+
+// A checkbox keeps its own tick; onChange(checked) tells the app.
+let agree = false;
+let copy = true;
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  flexDirection: 'column',
+  itemSpacing: 8,
+  children: [
+    Checkbox({ label: ['I agree to the ', spawn({ tag: 'a', href: '#/Components/Checkbox', children: 'terms' })], checked: agree, onChange: (on) => { agree = on; } }),
+    Checkbox({ label: 'Email me a copy', hint: 'Sent to the address on your account.', checked: copy, onChange: (on) => { copy = on; } }),
+    Checkbox({ label: 'Some shots chosen', indeterminate: true }),
+    Checkbox({ label: "Can't change this one", checked: true, disabled: true, readOnly: true }),
+  ],
+}));
+```
+
 A `hint` sits under the label, and a click on it ticks the box too. Screen readers hear it once, as the description after the name; the label alone is the name.

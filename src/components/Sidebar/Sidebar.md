@@ -57,6 +57,71 @@ const App = () => {
 <App />
 ```
 
+```js respawn
+import { Menu, NavToggle, Sidebar, Text, Title, spawn } from '@nurvus/ui/respawn';
+
+// One open state for the toggle and the sidebar; update({ open }) changes each in place, so it slides.
+let open = true;
+const setOpen = (next) => { open = next; toggle.update({ open }); sidebar.update({ open }); };
+const toggle = NavToggle({ open, variant: 'sidebar', label: 'sidebar', controls: 'demo-sidebar', onClick: () => setOpen(!open) });
+const sidebar = Sidebar({
+  id: 'demo-sidebar',
+  label: 'Pages',
+  open,
+  mode: 'docked',
+  onOpenChange: setOpen,
+  style: { '--sidebar-height': '100%' },
+  children: spawn({
+    tag: 'div',
+    style: { padding: '16px 12px' },
+    children: Menu({
+      current: '#/settings/billing',
+      onNavigate: (href, event) => event.preventDefault(),
+      sections: [
+        { title: 'Account', items: [
+          { label: 'Profile', href: '#/account/profile' },
+          { label: 'Security', href: '#/account/security' },
+        ] },
+        { title: 'Settings', items: [
+          { label: 'General', href: '#/settings/general' },
+          { label: 'Billing', href: '#/settings/billing' },
+        ] },
+      ],
+    }),
+  }),
+});
+
+document.getElementById('app').append(spawn({
+  tag: 'div',
+  style: { display: 'grid', gridTemplateRows: '3.5rem 20rem', overflow: 'hidden', border: '1px solid var(--nv-border)', borderRadius: 12 },
+  children: [
+    spawn({
+      tag: 'header',
+      style: { display: 'flex', alignItems: 'center', gap: 8, padding: '0 12px', borderBottom: '1px solid var(--nv-border)', background: 'var(--nv-bg-alt)' },
+      children: [
+        toggle,
+        spawn({ tag: 'a', href: '#/', onClick: (event) => event.preventDefault(), style: { color: 'var(--nv-text)', fontWeight: 600, textDecoration: 'none' }, children: 'Acme' }),
+      ],
+    }),
+    spawn({
+      tag: 'div',
+      style: { display: 'flex', minHeight: 0 },
+      children: [
+        sidebar,
+        spawn({
+          tag: 'main',
+          style: { flex: 1, minWidth: 0, padding: 32 },
+          children: [
+            Title({ level: 3, children: 'Billing' }),
+            Text({ tone: 'muted', children: 'Press the sidebar icon: the sidebar slides away whole and this page takes the room. The icon and the logo stay where they are.' }),
+          ],
+        }),
+      ],
+    }),
+  ],
+}));
+```
+
 ### On a Phone
 The same Sidebar, with `mode="auto"` (the default), becomes a drawer below 761px: narrow this window to see this site's own. Give it `top` (the header's height) so it opens under the header, and let the header's button switch to the hamburger at the same width.
 ```jsx static
