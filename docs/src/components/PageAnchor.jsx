@@ -35,8 +35,9 @@ export default function PageAnchor({ route }) {
         // A release on the Changelog (.cl-release) is not listed: 65 of them would bury the months.
         // A drawing measured (.dx-measured, a Sheet's title in it) is a picture, not a section; so are the parts Spacing and
         // Sizes draws unseen to measure (.ss-source: an EmptyState's title, a Sheet's). Choose a Theme's example (.ct-stage) is
-        // an account panel drawn on the page: its "Light Theme" heading belongs to it, not to the page.
-        .filter((h) => headingLabel(h) && !h.closest('.dx-example, .dx-card-grid, .rv-logos, .nurvus.panel, .anchor, .cl-release, .dx-measured, .ss-source, .ct-stage'))
+        // an account panel drawn on the page: its "Light Theme" heading belongs to it, not to the page. So are Account
+        // Panel's (.ap-stage): Storage, Plus, Sign Out….
+        .filter((h) => headingLabel(h) && !h.closest('.dx-example, .dx-card-grid, .rv-logos, .nurvus.panel, .anchor, .cl-release, .dx-measured, .ss-source, .ct-stage, .ap-stage'))
         .map((h) => {
           const label = headingLabel(h);
           if (!h.id) { let id = `s-${slug(label)}`; while (used.has(id) || (document.getElementById(id) && document.getElementById(id) !== h)) id += '-x'; h.id = id; }

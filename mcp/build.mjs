@@ -135,6 +135,7 @@ try {
     ['loading', 'Loading', 'Loading', ['Patterns', 'Loading'], 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader'],
     ['add-slot', 'Add Slot', 'AddSlot', ['Patterns', 'Add slot'], 'A dashed + the size of a thumbnail, right after the pictures it adds to'],
     ['choose-a-theme', 'Choose a Theme', 'ChooseTheme', ['Patterns', 'Choose a theme'], 'Each theme drawn in its own colors, Surprise me, and what happens'],
+    ['account-panel', 'Account Panel', 'AccountPanel', ['Patterns', 'Account panel'], 'Who, what they use, how it looks, what\'s coming, then the ways out'],
     ['shot-list', 'Shot List', 'ShotList', ['Patterns', 'Shot list'], 'FieldRun\'s capture screen: shots, uploads, retakes, review and send'],
     ['add-a-component', 'Add a Component', 'AddComponent', ['Contributing', 'Add a component'], 'For people building the library'],
   ];
