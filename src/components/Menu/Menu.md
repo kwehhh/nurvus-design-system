@@ -119,7 +119,7 @@ import { Layout, Menu } from '@nurvus/ui';
 ```
 
 ```js respawn
-import { Menu, spawn } from '@nurvus/ui/respawn';
+import { Layout, Menu } from '@nurvus/ui/respawn';
 
 const menu = Menu({
   size: 'medium',
@@ -137,7 +137,7 @@ const menu = Menu({
   ],
 });
 
-document.getElementById('app').append(spawn({ tag: 'div', style: { maxWidth: 260 }, children: [menu] }));
+document.getElementById('app').append(Layout({ style: { maxWidth: 260 }, children: [menu] }));
 ```
 
 ### Nested Groups
@@ -220,14 +220,14 @@ const Actions = () => {
 ```
 
 ```js respawn
-import { Menu, Text, spawn } from '@nurvus/ui/respawn';
+import { Layout, Menu, Text } from '@nurvus/ui/respawn';
 
 // The line under it says what was done last.
 const done = Text({ variant: 'caption', tone: 'muted', children: 'Nothing yet' });
 const run = (what) => () => done.update({ children: what });
 
-document.getElementById('app').append(spawn({
-  tag: 'div',
+document.getElementById('app').append(Layout({
+  itemSpacing: 0,
   style: { maxWidth: 260 },
   children: [
     Menu({
@@ -347,12 +347,11 @@ const Layers = () => {
 ```
 
 ```js respawn
-import { Menu, spawn } from '@nurvus/ui/respawn';
+import { Layout, Menu } from '@nurvus/ui/respawn';
 
 // A tree keeps the picked row itself (activePath); onClick(event, path) tells the app.
 let path = [1, 0];
-document.getElementById('app').append(spawn({
-  tag: 'div',
+document.getElementById('app').append(Layout({
   style: { maxWidth: 260 },
   children: Menu({
     kind: 'tree',
