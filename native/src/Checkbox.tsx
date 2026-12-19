@@ -1,0 +1,79 @@
+import React, { useState } from 'react';
+import { Platform, Pressable, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import Icon from './Icon';
+import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+
+export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style' | 'onPress'> {
+  /** The words beside the box. Pressing them ticks it too. */
+  label: React.ReactNode;
+  /** A quieter line under the label. Screen readers hear it once, as the description: the label alone is the name. Pressing it ticks the box too. */
+  hint?: string;
+  /** Ticked or not, when you hold the value (pair with onChange). */
+  checked?: boolean;
+  /** Neither: some of the things it stands for are ticked ("Select all" when some are). */
+  indeterminate?: boolean;
+  /** Called with the new value, and the event. */
+  onChange?: (checked: boolean, event: GestureResponderEvent) => void;
+  /** React Native styles for the row, after NURVUS's. */
+  style?: StyleProp<ViewStyle>;
+}
+
+// Checkbox.scss: a 20 box (1.5 edge in the strong border colour, 4 corners, the page colour inside) and its words, 8
+// apart; ticked or neither, the box fills with the accent and shows the check or the dash (14, a 3 line) in the words'
+// colour on it. Words 14/20, the hint 13/18 muted, 4 under. Hovered (a mouse): the edge goes muted. On a touch screen
+// the row is 44 tall: 12 above and below the box (the web's pointer: coarse; a phone always is one).
+const BOX = 20;
+// (No DOM types here: on the web, react-native-web's page has matchMedia on globalThis.)
+const touch = (): boolean => Platform.OS !== 'web' || !!(globalThis as { matchMedia?: (q: string) => { matches: boolean } }).matchMedia?.('(pointer: coarse)').matches;
+
+/**
+ * A checkbox, drawn: the whole row (box and words) is one press target, so a
+ * press anywhere on it ticks the box. Screen readers hear a checkbox named by
+ * its label, with the hint as its description, and "mixed" when it is neither.
+ */
+export default function Checkbox({ label, hint, checked, indeterminate = false, onChange, disabled, style, ...restProps }: CheckboxProps) {
+  const { colors } = useNurvusTheme();
+  const fonts = useNurvusFonts();
+  const { width } = useWindowDimensions();
+  // Held here when the caller doesn't hold it (the web's uncontrolled input).
+  const [own, setOwn] = useState(false);
+  const on = checked ?? own;
+  const filled = on || indeterminate;
+  const words = typeStyle('caption', width, fonts);
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={ { checked: indeterminate ? 'mixed' : on, disabled: !!disabled } }
+      { ...(typeof label === 'string' ? { accessibilityLabel: label } : null) }
+      { ...(hint ? { accessibilityHint: hint } : null) }
+      disabled={ disabled }
+      onPress={ (e) => {
+        if (checked === undefined) setOwn(!on);
+        onChange?.(!on, e);
+      } }
+      style={ [{ flexDirection: 'row', alignItems: 'flex-start', alignSelf: 'flex-start', gap: 8, paddingVertical: touch() ? 12 : 0, opacity: disabled ? 0.5 : 1 }, style] }
+      { ...restProps }
+    >
+      { (state) => {
+        const { hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
+        return (
+          <>
+            <View
+              style={ [
+                { width: BOX, height: BOX, borderRadius: 4, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+                filled ? { borderColor: colors['accent-fill'], backgroundColor: colors['accent-fill'] } : { borderColor: hovered && !disabled ? colors['text-muted'] : colors['border-strong'], backgroundColor: colors.bg },
+                focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+              ] }
+            >
+              { filled ? <Icon name={ indeterminate ? 'remove' : 'check' } size={ 14 } strokeWidth={ 3 } color={ colors['on-accent'] } /> : null }
+            </View>
+            <View style={ { flexShrink: 1, gap: 4 } }>
+              <RNText style={ [words, { color: colors.text }] }>{ label }</RNText>
+              { hint ? <RNText style={ [face('sans', '400', fonts), { fontSize: 13, lineHeight: 18, color: colors['text-muted'] }] }>{ hint }</RNText> : null }
+            </View>
+          </>
+        );
+      } }
+    </Pressable>
+  );
+}

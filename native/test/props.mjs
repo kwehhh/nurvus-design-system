@@ -17,7 +17,7 @@ const root = path.resolve(here, '../..');
 // react-docgen is the design system's own (the docs use it), from the repo root's node_modules.
 const { parse, makeFsImporter } = createRequire(path.join(root, 'package.json'))('react-docgen');
 
-/** Props that are the web's alone or the phone's alone, and why. */
+/** Props that are the web's alone or the phone's alone, and why; `typeDiffers`: a prop both have whose type can't be the same, and why. */
 const PARTS = {
   Text: {
     webOnly: {
@@ -49,6 +49,11 @@ const PARTS = {
   Progress: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
+  Checkbox: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+    typeDiffers: { onChange: "its second argument, the event: a press (GestureResponderEvent) on a phone, the <input>'s change on the web; the first, the new value, is the same" },
   },
   Layout: {
     webOnly: {},
@@ -84,7 +89,7 @@ const typeOf = (t) => {
 const describe = (p) => ({ type: typeOf(p.tsType), required: !!p.required, default: p.defaultValue?.value ?? null });
 
 const problems = [];
-for (const [name, { webOnly, nativeOnly }] of Object.entries(PARTS)) {
+for (const [name, { webOnly, nativeOnly, typeDiffers = {} }] of Object.entries(PARTS)) {
   const web = read(path.join(root, `src/components/${name}/${name}.tsx`));
   const native = read(path.join(root, `native/src/${name}.tsx`));
   const skipWeb = { ...WEB_EVERYWHERE, ...webOnly };
@@ -96,6 +101,7 @@ for (const [name, { webOnly, nativeOnly }] of Object.entries(PARTS)) {
     }
     const [a, b] = [describe(p), describe(native[prop])];
     for (const key of ['type', 'required', 'default']) {
+      if (key === 'type' && prop in typeDiffers) continue;
       if (a[key] !== b[key]) problems.push(`${name}.${prop}: ${key} is ${JSON.stringify(a[key])} on the web, ${JSON.stringify(b[key])} native`);
     }
   }
@@ -104,6 +110,9 @@ for (const [name, { webOnly, nativeOnly }] of Object.entries(PARTS)) {
   }
   for (const prop of Object.keys(skipWeb)) {
     if (prop in webOnly && !web[prop]) problems.push(`${name}.${prop}: listed as web-only, but the React ${name} has no such prop any more`);
+  }
+  for (const prop of Object.keys(typeDiffers)) {
+    if (!web[prop] || !native[prop]) problems.push(`${name}.${prop}: listed in typeDiffers, but both ${name}s must have it`);
   }
   for (const prop of Object.keys(nativeOnly)) {
     if (!native[prop]) problems.push(`${name}.${prop}: listed as native-only, but the native ${name} has no such prop`);

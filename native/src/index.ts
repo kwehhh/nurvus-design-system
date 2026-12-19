@@ -22,3 +22,5 @@ export { default as Avatar, initialsOf } from './Avatar';
 export type { AvatarProps, AvatarSize } from './Avatar';
 export { default as Progress } from './Progress';
 export type { ProgressProps, ProgressSize, ProgressStatus } from './Progress';
+export { default as Checkbox } from './Checkbox';
+export type { CheckboxProps } from './Checkbox';
