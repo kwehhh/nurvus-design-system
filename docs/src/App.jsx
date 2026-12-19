@@ -21,6 +21,7 @@ import AddSlot from './pages/AddSlot';
 import ChooseTheme from './pages/ChooseTheme';
 import AccountPanel from './pages/AccountPanel';
 import ShotList from './pages/ShotList';
+import ReportsPage from './pages/ReportsPage';
 import Loading from './pages/Loading';
 import Typography from './pages/Typography';
 import Proportion from './pages/Proportion';
@@ -67,6 +68,8 @@ function resolve(route) {
   if (section === 'Patterns' && name === 'Choose a theme' && !kind) return { page: <ChooseTheme />, title: 'Choose a Theme', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Account panel' && !kind) return { page: <AccountPanel />, title: 'Account Panel', current: href('Patterns', name) };
   // FieldRun's capture flows (John, 13 Dec 2026: "Make sure these work flows are all documented on NURVUS styleguide"). #/Guides/Shot list works too.
+  // John, 19 Dec 2026, of the Menu sizes' test page: "the examples on this page are really nice... ADD them to NURVUS pages".
+  if (section === 'Patterns' && name === 'Reports page' && !kind) return { page: <ReportsPage />, title: 'Reports Page', current: href('Patterns', name) };
   if ((section === 'Patterns' || section === 'Guides') && name === 'Shot list' && !kind) return { page: <ShotList />, title: 'Shot List', current: href('Patterns', name) };
   if (section === 'Foundations' && name === 'Spacing' && !kind) return { page: <Spacing />, title: name, current: href('Foundations', name) };
   // 16 Dec 2026 (John, of "On this page" measured: "keep track of current spacing and sizes"): every part, measured.

@@ -89,6 +89,8 @@ export function navSections(framework = 'react') {
         { name: 'Account Panel', href: href('Patterns', 'Account panel'), hint: 'Who, what they use, how it looks, what’s coming, then the ways out' },
         // John, 13 Dec 2026: FieldRun's capture flows, documented here.
         { name: 'Shot List', href: href('Patterns', 'Shot list'), hint: 'FieldRun’s capture screen: shots, uploads, retakes, review and send' },
+        // 19 Dec 2026 (John, of the Menu sizes' test page: "the examples on this page are really nice... ADD them").
+        { name: 'Reports Page', href: href('Patterns', 'Reports page'), hint: 'A whole page of NURVUS parts: side menu, tools, figures, charts, a to-do list' },
       ],
     },
     {

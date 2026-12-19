@@ -137,6 +137,7 @@ try {
     ['choose-a-theme', 'Choose a Theme', 'ChooseTheme', ['Patterns', 'Choose a theme'], 'Each theme drawn in its own colors, Surprise me, and what happens'],
     ['account-panel', 'Account Panel', 'AccountPanel', ['Patterns', 'Account panel'], 'Who, what they use, how it looks, what\'s coming, then the ways out'],
     ['shot-list', 'Shot List', 'ShotList', ['Patterns', 'Shot list'], 'FieldRun\'s capture screen: shots, uploads, retakes, review and send'],
+    ['reports-page', 'Reports Page', 'ReportsPage', ['Patterns', 'Reports page'], 'A whole page of NURVUS parts: side menu, tools, figures, charts, a to-do list'],
     ['add-a-component', 'Add a Component', 'AddComponent', ['Contributing', 'Add a component'], 'For people building the library'],
   ];
   // Spacing and Typography print the CSS variables' values (--space--8, --nv-type-body-size…) as the browser

@@ -1,0 +1,25 @@
+// Patterns › Reports Page: the page drawn in a frame, two columns on a desk, one when the frame is narrow.
+.rp-frame {
+  container-type: inline-size;
+  margin: var(--space--16) 0 var(--space--32);
+  overflow: hidden;
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-bg);
+  color: var(--nv-text);
+}
+.rp-page { display: grid; grid-template-columns: 15rem minmax(0, 1fr); }
+.rp-side { display: grid; align-content: start; gap: var(--space--16); padding: var(--space--24) var(--space--16); border-right: 1px solid var(--nv-border); }
+.rp-main { display: grid; align-content: start; gap: var(--space--16); min-width: 0; padding: var(--space--24); }
+.rp-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space--16); }
+.rp-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space--8); > .nurvus.text-field { width: 14rem; max-width: 100%; } }
+.rp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: var(--space--16); }
+.rp-stack { display: grid; gap: var(--space--12); }
+.rp-tags { display: flex; flex-wrap: wrap; gap: var(--space--4); }
+
+// Narrow (a phone, or a narrow docs column): one column, the side menu first.
+@container (max-width: 47.5rem) {
+  .rp-page { grid-template-columns: minmax(0, 1fr); }
+  .rp-side { border-right: 0; border-bottom: 1px solid var(--nv-border); }
+  .rp-main { padding: var(--space--16); }
+}
