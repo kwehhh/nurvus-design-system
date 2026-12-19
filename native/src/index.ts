@@ -20,3 +20,5 @@ export { default as Tag } from './Tag';
 export type { TagProps, TagTone } from './Tag';
 export { default as Avatar, initialsOf } from './Avatar';
 export type { AvatarProps, AvatarSize } from './Avatar';
+export { default as Progress } from './Progress';
+export type { ProgressProps, ProgressSize, ProgressStatus } from './Progress';

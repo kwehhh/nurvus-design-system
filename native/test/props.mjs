@@ -46,6 +46,10 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  Progress: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   Layout: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
