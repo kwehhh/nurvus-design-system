@@ -300,6 +300,8 @@ function NavGroup({ ctx, gid, title, href, items, nested }: { ctx: NavContext; g
       role="button"
       aria-label={ named }
       aria-expanded={ shown }
+      // 24 to the eye; to a finger 8 more above, below and before it (40 tall), 4 after, up to its title's own edge.
+      hitSlop={ touch() ? { top: 8, bottom: 8, left: 8, right: 4 } : undefined }
       onPress={ () => toggle(gid) }
       style={ (state) => {
         const { hovered, pressed, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
