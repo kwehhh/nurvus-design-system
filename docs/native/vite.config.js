@@ -32,6 +32,9 @@ export default defineConfig(({ mode }) => ({
       { find: /^react-native$/, replacement: own('react-native-web') },
       // react-native-svg's web build: its main file leads to the phone's native code (TurboModuleRegistry).
       { find: /^react-native-svg$/, replacement: own('react-native-svg/lib/module/ReactNativeSVG.web.js') },
+      // Sheet's insets (19 Dec 2026): native/src is outside this folder, so a package it asks for is found only by name
+      // here (in CI, where native/ has no node_modules of its own). Its module build; the .web.js files come first.
+      { find: /^react-native-safe-area-context$/, replacement: own('react-native-safe-area-context/lib/module/index.js') },
       { find: /^@nurvus\/native$/, replacement: path.join(root, 'native/src/index.ts') },
       { find: /^@nurvus\/ui\/themes\/(.+)$/, replacement: path.join(root, 'src/themes/css/$1') },
       { find: /^@nurvus\/ui$/, replacement: path.join(root, 'src/index.ts') },
