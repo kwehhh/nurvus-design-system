@@ -5,7 +5,7 @@
   "surface": { "group": "Surfaces", "use": "Element fill: tab bars, status bars, cards, table headers.", "check": { "against": ["bg"], "min": 1, "note": "a step away from bg" } },
   "surface-hover": { "group": "Surfaces", "use": "Element fill on hover or press." },
   "border": { "group": "Surfaces", "use": "Hairlines that separate areas. Decorative, so no contrast minimum." },
-  "border-strong": { "group": "Surfaces", "use": "Edges that define a control, like an input box.", "check": { "against": ["bg"], "min": 3 } },
+  "border-strong": { "group": "Surfaces", "use": "Edges that define a control, like an input box.", "check": { "against": ["bg", "surface"], "min": 3 } },
   "text": { "group": "Text", "use": "Body copy and headings.", "check": { "against": ["bg", "surface"], "min": 4.5 } },
   "text-muted": { "group": "Text", "use": "Secondary text: labels, captions, meta.", "check": { "against": ["bg", "surface"], "min": 4.5 } },
   "text-subtle": { "group": "Text", "use": "Disabled controls, large text, decoration, and Anchor's heading (\"On this page\"). Not for other text people need to read: WCAG asks 4.5:1 for normal-size text, and this role only has to reach 3:1. Anchor's heading is read, so every theme keeps text-subtle 4.5:1 on bg for it (16 Dec 2026).", "check": { "against": ["bg"], "min": 3 } },
