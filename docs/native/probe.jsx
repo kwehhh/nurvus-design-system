@@ -38,7 +38,9 @@ const ACCOUNT = [
   { title: 'Settings', items: [{ label: 'General', href: '#/settings/general' }, { label: 'Billing', href: '#/settings/billing' }, { label: 'Danger zone', href: '#/settings/danger', divider: true }] },
 ];
 const menu = (L, props) => <L.Menu style={ { width: 260 } } onNavigate={ () => {} } { ...props } />;
-const MENU_CASES = [
+// Deep (data-deep): the look probe measures inside them too, every run of words and painted rectangle (the rows, the
+// current page's tint and mark, the guide lines, the dividers), past the outer box and the first words.
+const MENU_CASES = ([
   ['Menu navigation', (L) => menu(L, { current: '#/settings/billing', sections: ACCOUNT })],
   ['Menu chevron at the end', (L) => menu(L, { chevron: 'end', current: '#/settings/billing', sections: ACCOUNT })],
   ['Menu medium', (L) => menu(L, { size: 'medium', current: '#/notes', sections: [{ title: 'Notes', items: PLACES.map(({ icon, ...item }) => item) }] })],
@@ -65,9 +67,9 @@ const MENU_CASES = [
     { title: 'Appearance', divider: true, items: [{ label: 'System', icon: 'contrast', checked: true, onSelect: () => {} }, { label: 'Light', icon: 'sun', checked: false, onSelect: () => {} }] },
   ] })],
   ['Menu actions, a choice first', (L) => menu(L, { size: 'medium', label: 'Sort', sections: [{ title: 'Sort by', items: [{ label: 'Newest', checked: true, onSelect: () => {} }, { label: 'Oldest', checked: false, onSelect: () => {} }] }] })],
-];
+]).map(([name, draw]) => [name, draw, { deep: true }]);
 
-/** Each case: a name, and what to draw with a library's parts. */
+/** Each case: a name, what to draw with a library's parts, and { deep: true } to be looked inside too. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
   ...['accent', 'muted', 'danger'].map((tone) => [`Button ghost tone=${tone}`, (L) => <L.Button type="ghost" tone={ tone }>Save</L.Button>]),
@@ -160,8 +162,8 @@ function Probe() {
   }
   return (
     <Native.NurvusProvider theme={ theme }>
-      { CASES.map(([name, draw]) => (
-        <div className="case" key={ name } data-case={ name }>
+      { CASES.map(([name, draw, opts]) => (
+        <div className="case" key={ name } data-case={ name } data-deep={ opts?.deep ? '' : undefined }>
           <div className="side" data-side="web">{ draw(Web) }</div>
           <div className="side" data-side="native"><Native.Layout>{ draw(Native) }</Native.Layout></div>
         </div>
