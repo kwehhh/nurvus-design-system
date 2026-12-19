@@ -109,4 +109,4 @@ document.getElementById('app').append(spawn({
 - **A label, always.** Visible above it, or with `hideLabel` for screen readers only where the words round it say what it sets. With `format`, the words shown are the words read.
 - **For a value you can see change.** A slider is for something shown at once (a divider, a fade, a zoom). For an exact number someone types, use a [TextField](#/Components/TextField).
 - **Seen in every theme.** The thumb and the filled track are accent-fill, 3:1 or more on the page and a card; the rest of the track is border-strong with a tenth of the text in it, 3:1 or more on both too. On keyboard focus the thumb has the 2px accent ring every control has.
-- **Sizes come from one place.** `src/components/Slider/metrics.json` (`@nurvus/ui/metrics/slider.json`): change a size there, never in the CSS, so an app that is not on the web can copy it.
+- **Sizes come from one place,** its `metrics.json` (in the package, `metrics/slider.json`): change a size there, never in the CSS, so an app that is not on the web can copy it.
