@@ -7,7 +7,9 @@
 
   .progress-head {
     display: flex;
-    align-items: baseline;
+    // Centre, not baseline (19 Dec 2026): a status's icon has no text baseline, so lined up by baseline the label's
+    // words sat 2px below the value's ("Done 100%"), and the head grew to 22. Both are 20-line words: centred, they share one line.
+    align-items: center;
     justify-content: space-between;
     gap: var(--space--8);
     margin-bottom: var(--space--4);

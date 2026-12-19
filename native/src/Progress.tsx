@@ -27,7 +27,7 @@ export interface ProgressProps extends Omit<ViewProps, 'children'> {
 
 // Progress.scss: the track 4, 6 or 8 tall with 12 corners, the surface colour with a hairline edge inside it (so an
 // empty track shows on any background), the bar over it; above, the label (caption, 500) and the value (caption,
-// muted, or the status colour), 8 apart, 4 above the track. The web's 0.3s width change is not drawn here yet.
+// muted, or the status colour; all of it tabular figures), 8 apart and centred, 4 above the track. The web's 0.3s width change is not drawn here yet.
 const HEIGHT: Record<ProgressSize, number> = { small: 4, medium: 6, large: 8 };
 const RADIUS = 12;
 
@@ -73,7 +73,7 @@ export default function Progress({
           { showValue ? (
             <View style={ { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto' } }>
               { meaning.icon ? <Icon name={ meaning.icon } size={ caption.fontSize } color={ valueColor } /> : null }
-              { meaning.word ? <RNText style={ [caption, { color: valueColor }] }>{ meaning.word }</RNText> : null }
+              { meaning.word ? <RNText style={ [caption, { color: valueColor, fontVariant: ['tabular-nums'] }] }>{ meaning.word }</RNText> : null }
               <RNText style={ [caption, { color: valueColor, fontVariant: ['tabular-nums'] }] }>{ `${value}%` }</RNText>
             </View>
           ) : null }
