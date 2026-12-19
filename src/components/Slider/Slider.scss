@@ -130,7 +130,9 @@ $slider-medium: map.get($slider-sizes, "medium");
     .slider-control { height: map.get($slider-medium, "height"); }
   }
 
-  &[data-disabled] { opacity: $disabled-opacity; }
+  // Disabled: the row and its value at half strength, as a TextField's box; the label keeps its colour, so it still reads.
+  &[data-disabled] .slider-control,
+  &[data-disabled] .slider-value { opacity: $disabled-opacity; }
 
   // 44 to the finger on a touch screen: the input reaches past the row above and below, invisibly, so the drawn sizes
   // stay the design's (as a Button's). Only up and down: its width is the track's, so the thumb stays where it is drawn.
