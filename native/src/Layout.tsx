@@ -45,5 +45,7 @@ export default function Layout({
     alignItems: display === 'flex' ? (alignItems ?? 'stretch') : itemDisplay === 'block' ? 'stretch' : 'flex-start',
     ...(display === 'flex' && justifyContent ? { justifyContent } : null),
   };
-  return <View style={ [layout, style] } { ...restProps } />;
+  // A block on the web (a div, flex or not): the whole width of what holds it, as the web's Layout is, where a stacked
+  // React Native child keeps its own width (19 Dec 2026: Progress's examples, maxWidth 360, drew as wide as their words).
+  return <View style={ [{ alignSelf: 'stretch' }, layout, style] } { ...restProps } />;
 }
