@@ -42,6 +42,10 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  Avatar: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   Layout: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },

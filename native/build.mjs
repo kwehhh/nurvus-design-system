@@ -9,6 +9,7 @@
  *   ../src/components/Button/iconAlone.ts      ->  src/shared/iconAlone.ts (an icon alone is square)
  *   ../src/components/Button/iconLook.ts       ->  src/shared/iconLook.ts  (a leading icon's size and line)
  *   ../src/components/Badge/badgeText.ts       ->  src/shared/badgeText.ts (the count, or "99+")
+ *   ../src/components/Avatar/initials.ts       ->  src/shared/initials.ts  (a name's initials: first and last word)
  *   ../src/icons.ts                            ->  src/shared/icons.ts     (every icon's shapes and line weight)
  *   ../src/spacing.ts                          ->  src/shared/spacing.ts   (Layout's 4px grid)
  *   ../tools/contrast.mjs                      ->  src/shared/contrast.js  (the press, ghost and ink mixes)
@@ -80,6 +81,7 @@ const outputs = [
   { file: 'iconAlone.ts', text: () => header('src/components/Button/iconAlone.ts') + read('src/components/Button/iconAlone.ts') },
   { file: 'iconLook.ts', text: () => header('src/components/Button/iconLook.ts') + read('src/components/Button/iconLook.ts') },
   { file: 'badgeText.ts', text: () => header('src/components/Badge/badgeText.ts') + read('src/components/Badge/badgeText.ts') },
+  { file: 'initials.ts', text: () => header('src/components/Avatar/initials.ts') + read('src/components/Avatar/initials.ts') },
   { file: 'icons.ts', text: () => header('src/icons.ts') + read('src/icons.ts') },
   { file: 'spacing.ts', text: () => header('src/spacing.ts') + read('src/spacing.ts') },
   { file: 'contrast.js', text: () => header('tools/contrast.mjs') + read('tools/contrast.mjs') },

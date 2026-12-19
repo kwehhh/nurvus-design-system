@@ -18,3 +18,5 @@ export { default as Icon } from './Icon';
 export type { IconName, IconProps } from './Icon';
 export { default as Tag } from './Tag';
 export type { TagProps, TagTone } from './Tag';
+export { default as Avatar, initialsOf } from './Avatar';
+export type { AvatarProps, AvatarSize } from './Avatar';
