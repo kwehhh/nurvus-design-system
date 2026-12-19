@@ -21,6 +21,52 @@ const TYPES = ['primary', 'secondary', 'ghost', 'danger'];
 /** A web Text as a paragraph, the block it is in a page (as="p"; a phone has no elements, so React Native has no as). */
 const para = (L) => (L === Web ? { as: 'p' } : {});
 
+/** Menu's cases: the docs' sections (links, a divider, a nested group, one closed), sizes, the current page's two marks, actions. */
+const PLACES = [
+  { label: 'Notes', href: '#/notes', icon: 'note' },
+  { label: 'Reminders', href: '#/reminders', icon: 'alarm' },
+  { label: 'Archive', href: '#/archive', icon: 'archive' },
+  { label: 'Trash', href: '#/trash', icon: 'delete' },
+];
+const LABELS = { title: 'Labels', collapsible: false, items: [
+  { label: 'Groceries', href: '#/label/groceries', icon: 'tag' },
+  { label: 'Quarterly planning notes and lists', href: '#/label/planning', icon: 'tag' },
+  { label: 'Edit labels', href: '#/labels', icon: 'edit' },
+] };
+const ACCOUNT = [
+  { title: 'Account', href: '#/account', items: [{ label: 'Profile', href: '#/account/profile' }, { label: 'Security', href: '#/account/security' }] },
+  { title: 'Settings', items: [{ label: 'General', href: '#/settings/general' }, { label: 'Billing', href: '#/settings/billing' }, { label: 'Danger zone', href: '#/settings/danger', divider: true }] },
+];
+const menu = (L, props) => <L.Menu style={ { width: 260 } } onNavigate={ () => {} } { ...props } />;
+const MENU_CASES = [
+  ['Menu navigation', (L) => menu(L, { current: '#/settings/billing', sections: ACCOUNT })],
+  ['Menu chevron at the end', (L) => menu(L, { chevron: 'end', current: '#/settings/billing', sections: ACCOUNT })],
+  ['Menu medium', (L) => menu(L, { size: 'medium', current: '#/notes', sections: [{ title: 'Notes', items: PLACES.map(({ icon, ...item }) => item) }] })],
+  ['Menu side menu', (L) => menu(L, { size: 'medium', current: '#/notes', sections: [{ id: 'places', items: PLACES }, LABELS] })],
+  ['Menu side menu, small', (L) => menu(L, { current: '#/reminders', sections: [{ id: 'places', items: PLACES }, LABELS] })],
+  ['Menu labels, the first section', (L) => menu(L, { size: 'medium', current: '#/label/groceries', sections: [LABELS] })],
+  ['Menu a label without icons', (L) => menu(L, { sections: [{ title: 'Projects', collapsible: false, items: [{ label: 'Website', href: '#/p/web' }, { label: 'App', href: '#/p/app' }] }] })],
+  ['Menu current page outline', (L) => menu(L, { size: 'medium', currentStyle: 'outline', current: '#/notes', sections: [{ id: 'places', items: PLACES }] })],
+  ['Menu nested groups', (L) => menu(L, { label: 'Docs', current: '#/c/select', sections: [{ title: 'Components', items: [
+    { label: 'Button', href: '#/c/button' },
+    { label: 'Forms', items: [{ label: 'Select', href: '#/c/select' }, { label: 'Inputs', href: '#/c/inputs', items: [{ label: 'Text field', href: '#/c/text-field' }, { label: 'Checkbox', href: '#/c/checkbox' }] }] },
+    { label: 'Table', href: '#/c/table' },
+  ] }] })],
+  ['Menu a section closed', (L) => menu(L, { defaultOpen: { reports: false }, sections: [
+    { title: 'Projects', items: [{ label: 'Website', href: '#/p/web' }, { label: 'App', href: '#/p/app' }] },
+    { title: 'Reports', items: [{ label: 'Weekly', href: '#/r/week' }, { label: 'Monthly', href: '#/r/month' }] },
+  ] })],
+  ['Menu actions', (L) => menu(L, { label: 'Layer actions', sections: [
+    { title: 'Edit', items: [{ label: 'Duplicate', onSelect: () => {} }, { label: 'Rename', onSelect: () => {} }, { label: 'Group', onSelect: () => {}, disabled: true }] },
+    { title: 'Arrange', items: [{ label: 'Bring to front', onSelect: () => {} }, { label: 'Delete', onSelect: () => {}, divider: true }] },
+  ] })],
+  ['Menu actions with icons, choices and a count', (L) => menu(L, { label: 'Your account', sections: [
+    { items: [{ label: 'Settings', icon: 'settings', onSelect: () => {} }, { label: 'Inbox', meta: '7', onSelect: () => {} }] },
+    { title: 'Appearance', divider: true, items: [{ label: 'System', icon: 'contrast', checked: true, onSelect: () => {} }, { label: 'Light', icon: 'sun', checked: false, onSelect: () => {} }] },
+  ] })],
+  ['Menu actions, a choice first', (L) => menu(L, { size: 'medium', label: 'Sort', sections: [{ title: 'Sort by', items: [{ label: 'Newest', checked: true, onSelect: () => {} }, { label: 'Oldest', checked: false, onSelect: () => {} }] }] })],
+];
+
 /** Each case: a name, and what to draw with a library's parts. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
@@ -77,6 +123,8 @@ const CASES = [
   ['TextField read only', (L) => <L.TextField readOnly label="Invite link" defaultValue="wordme.sh/join" />],
   ['TextField disabled', (L) => <L.TextField disabled label="Title" placeholder="Untitled note" />],
   ['TextField several lines', (L) => <L.TextField multiline label="Note" placeholder="Write something" />],
+  // Menu (19 Dec 2026, for the WordMe.sh app's side menu): 260 wide, so a long label wraps as in the docs.
+  ...MENU_CASES,
 ];
 
 /**

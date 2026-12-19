@@ -5,7 +5,7 @@ The NURVUS design system for React Native: iPhone, Android, and the web through 
 with React Native's own views instead of HTML and CSS. Every component page on [design.nurvus.ai](https://design.nurvus.ai/)
 shows each example in React Native too: pick **React Native** above its code.
 
-So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField and Sheet**. More parts follow the same way, one at a time (19 Dec 2026, for the WordMe.sh app: Menu).
+So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField, Sheet and Menu** (navigation and actions; its tree, `kind="tree"`, not yet). More parts follow the same way, one at a time.
 
 ## Add it
 
@@ -73,6 +73,9 @@ The props are the web's, except where a phone has no such thing:
 | `className` | none: `style` takes React Native styles |
 | words straight in a `Layout` | words in a `Text` (React Native draws words only inside one) |
 | `style={ { whiteSpace: 'nowrap', textOverflow: 'ellipsis' } }` | `numberOfLines={ 1 }` on the Text |
+| A Menu's links follow their `href` | the same `href`s: a press calls `onNavigate(href, event)`, and the app goes there (Expo Router: `router.push(href)`) |
+| A Menu's keys (↑ ↓ Home End, → ← to open and close, a letter to jump) | none: a phone has no keys (a screen reader moves row by row); on the web Tab goes row by row |
+| `Menu kind="tree"` (rows to pick, like layers) | not yet |
 
 ## Kept the same, by machine
 

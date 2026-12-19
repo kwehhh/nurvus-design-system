@@ -36,3 +36,5 @@ export { default as TextField } from './TextField';
 export type { TextFieldAction, TextFieldProps, TextFieldShape, TextFieldSize, TextFieldType } from './TextField';
 export { default as Sheet } from './Sheet';
 export type { SheetProps, SheetSide, SheetVariant } from './Sheet';
+export { default as Menu } from './Menu';
+export type { MenuCurrentStyle, MenuItem, MenuKind, MenuProps, MenuSection, MenuSize } from './Menu';

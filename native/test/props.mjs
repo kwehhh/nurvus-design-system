@@ -84,6 +84,21 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  Menu: {
+    // The tree kind (kind="tree": rows to pick, like layers) is not in React Native yet: its props are the web's alone.
+    webOnly: {
+      items: 'kind="tree" only (its rows): the tree is not in React Native yet',
+      activePath: 'kind="tree" only (the picked row): the tree is not in React Native yet',
+      onClick: 'kind="tree" only (a row picked): the tree is not in React Native yet',
+      itemRenderer: 'kind="tree" only (a row drawn): the tree is not in React Native yet',
+      maxIndentDepth: 'kind="tree" only (how deep rows indent): the tree is not in React Native yet',
+    },
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+    typeDiffers: {
+      kind: "the web's 'nav' | 'actions' | 'tree'; React Native has 'nav' and 'actions' (the tree is not in React Native yet)",
+      onNavigate: "its second argument, the event: a press (GestureResponderEvent) on a phone, the link's click on the web; the first, the href, is the same",
+    },
+  },
   Layout: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
