@@ -16,14 +16,14 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   indeterminate?: boolean;
   /** Called with the new value, and the event. */
   onChange?: (checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
-  /** Custom class name, on the <label> that wraps it. */
+  /** Custom class name, on the `<label>` that wraps it. */
   className?: string;
 }
 
 /**
- * A real checkbox, drawn: the whole row (box and words) is one <label>, so a
+ * A real checkbox, drawn: the whole row (box and words) is one `<label>`, so a
  * click anywhere on it ticks the box, and on a touch screen the row is 44
- * tall. Space ticks it from the keyboard. Any other prop goes on the <input>.
+ * tall. Space ticks it from the keyboard. Any other prop goes on the `<input>`.
  */
 export default function Checkbox({
   label,

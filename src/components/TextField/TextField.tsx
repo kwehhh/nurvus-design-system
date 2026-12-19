@@ -38,7 +38,7 @@ export interface TextFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
    * keeps its corners. Sizes: metrics.json.
    */
   shape?: TextFieldShape;
-  /** Several lines: a <textarea>, 96px tall to start. */
+  /** Several lines: a `<textarea>`, 96px tall to start. */
   multiline?: boolean;
   /** A button inside the end of the field that acts on it: clear it, look up an address. A password field gets Show and Hide on its own. */
   action?: TextFieldAction;
@@ -54,7 +54,7 @@ export interface TextFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
  * A text box with its label, a hint, and an error when there is one. The label
  * is tied to the field (and the hint and error to it through
  * aria-describedby), so a screen reader says all three. Any other prop (value,
- * onChange, placeholder, type, autoComplete) goes on the <input>; className and
+ * onChange, placeholder, type, autoComplete) goes on the `<input>`; className and
  * style go on the wrapper, so a field sizes like any other box in a row.
  */
 export default function TextField({

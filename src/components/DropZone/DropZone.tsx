@@ -11,7 +11,7 @@ export interface DropZoneProps extends Omit<React.HTMLAttributes<HTMLDivElement>
   onDrop: (files: File[]) => void;
   /** The files dropped that `accept` turns away, to say why (a Callout or a toast). */
   onRefuse?: (files: File[]) => void;
-  /** As an <input type="file"> accept: "image/*,video/*,.heic". Left out, every file. */
+  /** As an `<input type="file">` accept: "image/*,video/*,.heic". Left out, every file. */
   accept?: string;
   /** Takes nothing: a drag passes over it as over the page (a shot that is full). */
   disabled?: boolean;

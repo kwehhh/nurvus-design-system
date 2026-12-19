@@ -37,11 +37,11 @@ export interface DateFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
 }
 
 /**
- * A day, in the calendar the browser already has: an <input type="date">
+ * A day, in the calendar the browser already has: an `<input type="date">`
  * in TextField's box, so it opens the system's picker, takes typing in the
  * reader's own order (12/05 or 05/12), and screen readers know it. A click
  * anywhere on the field opens the calendar: the browser's, or with `calendar`
- * NURVUS's own (calendar.ts, shared with Respawn). Any other prop goes on the <input>.
+ * NURVUS's own (calendar.ts, shared with Respawn). Any other prop goes on the `<input>`.
  */
 export default function DateField({
   label,
