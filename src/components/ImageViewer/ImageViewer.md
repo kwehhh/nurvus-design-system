@@ -287,3 +287,117 @@ document.getElementById('app').append(
 ```
 
 On a phone, people pinch and double-tap instead; this component is for the web (FieldRun's phone app draws its own viewer to the same rules).
+
+### Two Images, One Zoom
+Layers over the photo zoom and move with it: put them in as children. They are drawn in the photo's own pixels, in a box as big as it, so an `<img>` (or a `<canvas>` marking the changes, or an `<svg>`) of the same size lies on it exactly, from 10% to 800%. Here the after picture lies on the before: Split clips it from the divider to its end (`clip-path: inset(0 0 0 50%)`), Fade shows it through. `controls` puts your own controls in a row of the bar, on every width: a [SegmentedControl](#/Components/SegmentedControl) for Split or Fade and a [Slider](#/Components/Slider) for each. Keys pressed in them are theirs (← → move the Slider); only Tab and Esc are the viewer's there. The divider's line keeps 2 screen px at any zoom: `--nurvus-image-viewer-scale` is how many screen px one of the photo's px is now, so its width is `calc(2px / var(--nurvus-image-viewer-scale))`. Layers let every press through: a click still zooms, a drag still moves. Made for Image Diff (John, 19 Dec 2026: "OK go AHEAD!").
+```jsx
+import React from 'react';
+import { Button, ImageViewer, SegmentedControl, Slider } from '@nurvus/ui';
+
+// Two pictures of one sign, a little different, drawn here so the example needs nothing from the network.
+const sign = (words, board) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">`
+  + `<rect width="1600" height="1000" fill="hsl(215 35% 42%)"/>`
+  + `<rect x="400" y="300" width="800" height="320" rx="16" fill="${board}"/>`
+  + `<text x="800" y="500" font-family="sans-serif" font-size="110" text-anchor="middle" fill="hsl(215 40% 22%)">${words}</text>`
+  + `<text x="800" y="900" font-family="monospace" font-size="28" text-anchor="middle" fill="white">48 in × 30 in</text>`
+  + `</svg>`,
+)}`;
+const PHOTOS = [{ src: sign('Open', 'hsl(215 30% 88%)'), alt: 'The sign before: Open', caption: 'Before and after' }];
+const AFTER = sign('Open Late', 'hsl(45 80% 82%)');
+const MODES = [{ value: 'split', label: 'Split' }, { value: 'fade', label: 'Fade' }];
+const percent = (v) => `${v}%`;
+// The divider: 2 screen px at any zoom, on a 1px edge of the page's colour so it reads on any picture.
+const line = (at) => ({
+  position: 'absolute', top: 0, bottom: 0, left: `${at}%`, width: 'calc(2px / var(--nurvus-image-viewer-scale))', transform: 'translateX(-50%)',
+  background: 'var(--nv-accent)', boxShadow: '0 0 0 calc(1px / var(--nurvus-image-viewer-scale)) var(--nv-bg)',
+});
+
+const Compare = () => {
+  const [index, setIndex] = React.useState(null);
+  const [mode, setMode] = React.useState('split');
+  const [split, setSplit] = React.useState(50);
+  const [fade, setFade] = React.useState(50);
+  return (
+    <>
+      <Button type="secondary" icon="image" onClick={ () => setIndex(0) }>Compare Before and After</Button>
+      <ImageViewer
+        images={ PHOTOS }
+        index={ index }
+        onClose={ () => setIndex(null) }
+        label="Before and after"
+        controls={ (
+          <>
+            <SegmentedControl size="small" label="Compare by" value={ mode } onChange={ setMode } options={ MODES } />
+            { mode === 'split'
+              ? <Slider key="split" label="Divider" value={ split } onChange={ (v) => setSplit(v) } showValue format={ percent } style={ { flex: '1 1 12rem', maxWidth: 320 } } />
+              : <Slider key="fade" label="Fade" value={ fade } onChange={ (v) => setFade(v) } showValue format={ percent } style={ { flex: '1 1 12rem', maxWidth: 320 } } /> }
+          </>
+        ) }
+      >
+        <img src={ AFTER } alt="The sign after: Open Late" style={ mode === 'split' ? { clipPath: `inset(0 0 0 ${split}%)` } : { opacity: fade / 100 } } />
+        { mode === 'split' ? <div aria-hidden="true" style={ line(split) } /> : null }
+      </ImageViewer>
+    </>
+  );
+};
+<Compare />
+```
+
+```js respawn
+import { Button, ImageViewer, SegmentedControl, Slider, spawn } from '@nurvus/ui/respawn';
+
+// Two pictures of one sign, a little different, drawn here so the example needs nothing from the network.
+const sign = (words, board) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">`
+  + `<rect width="1600" height="1000" fill="hsl(215 35% 42%)"/>`
+  + `<rect x="400" y="300" width="800" height="320" rx="16" fill="${board}"/>`
+  + `<text x="800" y="500" font-family="sans-serif" font-size="110" text-anchor="middle" fill="hsl(215 40% 22%)">${words}</text>`
+  + `<text x="800" y="900" font-family="monospace" font-size="28" text-anchor="middle" fill="white">48 in × 30 in</text>`
+  + `</svg>`,
+)}`;
+const PHOTOS = [{ src: sign('Open', 'hsl(215 30% 88%)'), alt: 'The sign before: Open', caption: 'Before and after' }];
+const AFTER = sign('Open Late', 'hsl(45 80% 82%)');
+const MODES = [{ value: 'split', label: 'Split' }, { value: 'fade', label: 'Fade' }];
+const percent = (v) => `${v}%`;
+let mode = 'split';
+let split = 50;
+let fade = 50;
+
+// The layers and the Sliders are made once and changed in place as they move: update() would rebuild the viewer, at Fit.
+const after = spawn({ tag: 'img', src: AFTER, alt: 'The sign after: Open Late', style: { clipPath: 'inset(0 0 0 50%)' } });
+const line = spawn({
+  'aria-hidden': 'true',
+  style: {
+    position: 'absolute', top: 0, bottom: 0, left: '50%', width: 'calc(2px / var(--nurvus-image-viewer-scale))', transform: 'translateX(-50%)',
+    background: 'var(--nv-accent)', boxShadow: '0 0 0 calc(1px / var(--nurvus-image-viewer-scale)) var(--nv-bg)',
+  },
+});
+const draw = () => {
+  after.style.clipPath = mode === 'split' ? `inset(0 0 0 ${split}%)` : '';
+  after.style.opacity = mode === 'split' ? '' : String(fade / 100);
+  line.style.left = `${split}%`;
+  line.hidden = mode !== 'split';
+  divider.hidden = mode !== 'split';
+  fader.hidden = mode === 'split';
+};
+const size = { flex: '1 1 12rem', maxWidth: 320 };
+const divider = Slider({ label: 'Divider', value: split, showValue: true, format: percent, style: size, onChange: (v) => { split = v; draw(); } });
+const fader = Slider({ label: 'Fade', value: fade, showValue: true, format: percent, style: size, onChange: (v) => { fade = v; draw(); } });
+fader.hidden = true;
+// Made on each open, so it shows the choice last made.
+const modes = () => SegmentedControl({ size: 'small', label: 'Compare by', value: mode, options: MODES, onChange: (v) => { mode = v; draw(); } });
+
+const viewer = ImageViewer({
+  images: PHOTOS,
+  index: null,
+  onClose: () => viewer.update({ index: null }),
+  label: 'Before and after',
+  children: [after, line],
+});
+
+document.getElementById('app').append(
+  Button({ type: 'secondary', icon: 'image', onClick: () => viewer.update({ index: 0, controls: [modes(), divider, fader] }), children: 'Compare Before and After' }),
+  viewer,
+);
+```

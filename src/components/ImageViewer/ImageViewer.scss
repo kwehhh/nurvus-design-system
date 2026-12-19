@@ -83,6 +83,47 @@
   // While dragging the photo follows the pointer at once.
   .image-viewer-stage:active .image-viewer-image { transition: none; }
 
+  // Layers (19 Dec 2026, for Image Diff): the photo and what is drawn over it, in a box of the photo's own size (its
+  // natural pixels), moved by its fit and the view together, so they never drift apart at any zoom.
+  .image-viewer-picture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    transition: transform 0.15s ease-out;
+
+    // In the box the photo is its own size: the box carries the zoom.
+    .image-viewer-image { transform: none; transition: none; }
+  }
+
+  .image-viewer-stage:active .image-viewer-picture { transition: none; }
+
+  // Every press goes through to the stage (a click zooms, a drag moves), and a layer's picture is never dragged out.
+  .image-viewer-layers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    > :is(img, canvas, svg, video) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // Controls of your own (a SegmentedControl, a Slider): a row of the bar, under its tools, on every width.
+  .image-viewer-controls {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: $--space--8 $--space--16;
+    min-width: 0;
+  }
+
   .image-viewer-previous,
   .image-viewer-next {
     position: absolute;
@@ -235,6 +276,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .image-viewer-image { transition: none; }
+    .image-viewer-image,
+    .image-viewer-picture { transition: none; }
   }
 }

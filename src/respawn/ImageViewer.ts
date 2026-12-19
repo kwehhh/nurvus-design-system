@@ -3,7 +3,8 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, wheelScale, zoomAt,
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, fitPicture, percentOf, pictureScaleOf, pictureTransformOf, stepZoom,
+  transformOf, viewerCommand, wheelScale, zoomAt,
 } from '../imageViewer';
 import Button from './Button';
 import ImageFallback from './ImageFallback';
@@ -52,6 +53,13 @@ export interface ImageViewerProps extends ElementProps {
   aside?: Child;
   /** Offer All Photos in the bar: every photo at once; a click asks for it through onIndexChange. */
   grid?: boolean;
+  /**
+   * Layers over the photo shown, in its own pixels, zoomed and moved with it (as the React one's children). Change them
+   * in place (an element's style), not with update(): update() rebuilds the viewer, at Fit.
+   */
+  children?: Child;
+  /** Controls of your own for what is drawn over the photo: a row in the bar, under its tools (as the React one's). */
+  controls?: Child;
   /** Appends it to this element when it is made, e.g. document.body. */
   mountEl?: Element;
 }
@@ -68,7 +76,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   const failed = new Set<string>();
   return updatable((current: ImageViewerProps) => {
     const {
-      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', actions = [], aside, grid = false, className, events, ...rest
+      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', actions = [], aside, grid = false, children, controls, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -96,7 +104,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: missing || FIT.scale <= MIN_ZOOM, onClick: () => zoomTo(stepZoom(view.scale, -1)) });
     const readout = spawn({ tag: 'output', className: 'image-viewer-zoom', 'aria-live': 'polite', children: percentOf(FIT) });
     const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, 1)) });
-    const fit = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => show(FIT), children: 'Fit' });
+    const fitButton = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => show(FIT), children: 'Fit' });
     const keysButton = Button({ type: 'ghost', tone: 'muted', icon: 'help', 'aria-label': 'Keys', 'aria-expanded': false, onClick: () => toggleKeys() });
     const allButton = offerAll ? Button({ type: 'ghost', size: 'small', icon: 'grid', onClick: () => toggleAll(), children: 'All Photos' }) : null;
     const actionButtons = actions.map((action) => Button({
@@ -105,15 +113,57 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const count = spawn({ tag: 'span', className: 'image-viewer-count', children: `${index + 1} of ${images.length}` });
     const caption = image.caption ? spawn({ tag: 'span', className: 'image-viewer-caption', children: image.caption }) : null;
     const asideEl = withAside ? spawn({ tag: 'aside', className: 'image-viewer-aside', 'aria-label': 'About this photo', children: aside }) : null;
+    const controlsEl = controls !== undefined && controls !== null ? spawn({ className: 'image-viewer-controls', children: controls }) : null;
 
     const standIn = () => ImageFallback({ className: 'image-viewer-fallback', size: 'large', label: `${image.alt}: not available` });
+    // Layers (children): the photo and they in a box of the photo's own size, moved by its fit and the view together,
+    // drawn once the photo's size and the stage's are known (as the React one).
+    const layers = spawn({ tag: 'div', children: children as Child });
+    const layered = layers.childNodes.length > 0;
     // Not made at all for a photo known to fail: a new <img> would ask the network again.
     const img = missing ? null : spawn<HTMLImageElement>({
-      tag: 'img', className: 'image-viewer-image', src: image.src, alt: image.alt, draggable: false, style: { transform: transformOf(FIT) }, events: { error: () => lose() },
+      tag: 'img',
+      className: 'image-viewer-image',
+      src: image.src,
+      alt: image.alt,
+      draggable: false,
+      style: layered ? undefined : { transform: transformOf(FIT) },
+      events: { error: () => lose(), load: () => place() },
     });
-    const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', ...(missing ? { 'data-missing': 'true' } : {}), children: missing ? standIn() : img });
+    const picture = layered && img ? spawn<HTMLDivElement>({ className: 'image-viewer-picture', hidden: true, children: [img, { className: 'image-viewer-layers', children: [...layers.childNodes] }] }) : null;
+    const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', ...(missing ? { 'data-missing': 'true' } : {}), children: missing ? standIn() : picture ?? img });
+    // The picture's place: its own size (or the stage's, for one with none), fitted in the stage, then the view.
+    let fit: ImageView | null = null;
+    const draw = () => {
+      if (!picture || !fit) return;
+      picture.style.transform = pictureTransformOf(view, fit);
+      picture.style.setProperty('--nurvus-image-viewer-scale', String(pictureScaleOf(view, fit)));
+    };
+    const place = () => {
+      if (!picture || !img || !img.complete || !picture.isConnected) return;
+      const { width: W, height: H } = stage.getBoundingClientRect();
+      if (!(W > 0 && H > 0)) return;
+      const sized = img.naturalWidth > 0 && img.naturalHeight > 0;
+      const w = sized ? img.naturalWidth : W;
+      const h = sized ? img.naturalHeight : H;
+      fit = fitPicture(w, h, W, H);
+      picture.style.width = `${w}px`;
+      picture.style.height = `${h}px`;
+      draw();
+      picture.hidden = false;
+    };
+    if (picture) {
+      // The stage's size as it is laid out and whenever it changes; let go of once the viewer is off the page.
+      if (typeof ResizeObserver !== 'undefined') {
+        const watch = new ResizeObserver(() => { if (!stage.isConnected) watch.disconnect(); else place(); });
+        watch.observe(stage);
+      } else if (typeof window !== 'undefined') {
+        const onResize = () => { if (!stage.isConnected) window.removeEventListener('resize', onResize); else place(); };
+        window.addEventListener('resize', onResize);
+      }
+    }
     // A thumbnail in the strip or a tile in All Photos: its picture, or the stand-in, drawn only (its button keeps the photo's name).
-    const picture = (each: ImageViewerImage, size: 'small' | 'large'): HTMLElement => {
+    const thumbnail = (each: ImageViewerImage, size: 'small' | 'large'): HTMLElement => {
       const src = each.thumb ?? each.src;
       const drawn = () => ImageFallback({ iconOnly: true, size, 'aria-hidden': 'true' });
       if (failed.has(src)) return drawn();
@@ -139,12 +189,13 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const box = () => stage.getBoundingClientRect();
     const show = (next: ImageView) => {
       view = next;
-      if (img) img.style.transform = transformOf(view);
+      if (picture) draw();
+      else if (img) img.style.transform = transformOf(view);
       readout.textContent = percentOf(view);
       stage.setAttribute('data-zoomed', String(view.scale > 1));
       (zoomOut as HTMLButtonElement).disabled = missing || view.scale <= MIN_ZOOM;
       (zoomIn as HTMLButtonElement).disabled = missing || view.scale >= MAX_ZOOM;
-      (fit as HTMLButtonElement).disabled = missing || view.scale === 1;
+      (fitButton as HTMLButtonElement).disabled = missing || view.scale === 1;
       // A focused button just disabled (Fit, − at 100%) drops focus to the page: back to the viewer.
       if (root.isConnected && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
     };
@@ -166,7 +217,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     // In All Photos the tiles take the stage's place; the strip, the arrows, the aside and the zoom are put away.
     const toggleAll = () => {
       all = !all;
-      const away = [stage, caption, asideEl, zoomOut, readout, zoomIn, fit, ...actionButtons, ...root.querySelectorAll<HTMLElement>('.image-viewer-strip, .image-viewer-previous, .image-viewer-next')];
+      const away = [stage, caption, asideEl, controlsEl, zoomOut, readout, zoomIn, fitButton, ...actionButtons, ...root.querySelectorAll<HTMLElement>('.image-viewer-strip, .image-viewer-previous, .image-viewer-next')];
       away.forEach((el) => { if (el) el.hidden = all; });
       root.classList.toggle('image-viewer-with-aside', withAside && !all);
       count.textContent = all ? `${images.length} photos` : `${index + 1} of ${images.length}`;
@@ -184,7 +235,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
             className: 'image-viewer-tile',
             'aria-current': i === index ? 'true' : undefined,
             events: { click: () => onIndexChange?.(i) },
-            children: [picture(each, 'large'), { tag: 'span', className: 'image-viewer-tile-name', children: each.alt }],
+            children: [thumbnail(each, 'large'), { tag: 'span', className: 'image-viewer-tile-name', children: each.alt }],
           })),
         });
         stage.before(allView);
@@ -245,6 +296,8 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       events: {
         ...(events as object),
         keydown: (event: KeyboardEvent, node: HTMLElement) => {
+          // Keys pressed in your controls are theirs (← → move a Slider): there only Tab and Esc are the viewer's.
+          if (viewerCommand(event) !== 'close' && (event.target as Element).closest?.('.image-viewer-controls')) { dialogKeydown(event, node, onClose); return; }
           const own = actions.find((a) => a.key.toLowerCase() === event.key.toLowerCase());
           if (own && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); own.onAction(index); return; }
           const command = viewerCommand(event);
@@ -274,12 +327,13 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
               className: 'image-viewer-tools',
               children: [
                 allButton,
-                zoomOut, readout, zoomIn, fit,
+                zoomOut, readout, zoomIn, fitButton,
                 ...actionButtons,
                 keysButton,
                 Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => onClose?.() }),
               ],
             },
+            controlsEl,
           ],
         },
         stage,
@@ -296,7 +350,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
               'aria-label': each.alt,
               'aria-current': i === index ? 'true' : undefined,
               events: { click: () => onIndexChange?.(i) },
-              children: picture(each, 'small'),
+              children: thumbnail(each, 'small'),
             })),
           }
           : null,

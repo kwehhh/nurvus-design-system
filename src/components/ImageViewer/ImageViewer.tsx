@@ -8,7 +8,8 @@ import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, percentOf, stepZoom, transformOf, viewerCommand, wheelScale, zoomAt,
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, fitPicture, percentOf, pictureScaleOf, pictureTransformOf, stepZoom,
+  transformOf, viewerCommand, wheelScale, zoomAt,
 } from '../../imageViewer';
 import './ImageViewer.scss';
 
@@ -54,6 +55,21 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   aside?: React.ReactNode;
   /** Offer All Photos in the bar: every photo at once, as tiles; a click opens one. Esc goes back to the photo. */
   grid?: boolean;
+  /**
+   * Layers over the photo shown, drawn in its own pixels: a box as big as the photo (its natural width and height), so
+   * they zoom (10% to 800%) and move with it. An `<img>`, `<canvas>`, `<svg>` or `<video>` among them fills that box
+   * (another picture of the same size, a canvas marking the changes); anything else is placed as you style it, in the
+   * photo's pixels. `--nurvus-image-viewer-scale` is how many screen px one of the photo's px is now: a line
+   * `calc(2px / var(--nurvus-image-viewer-scale))` wide stays 2px at any zoom. They let every press through, so a click
+   * or a drag on them zooms and moves the photo. For a photo that can't be loaded they are not drawn.
+   */
+  children?: React.ReactNode;
+  /**
+   * Controls of your own for what is drawn over the photo (a SegmentedControl, a Slider): a row in the bar, under its
+   * tools, on every width; not zoomed, and put away in All Photos. Keys pressed in them are theirs (← → move a Slider):
+   * there only Tab and Esc are the viewer's.
+   */
+  controls?: React.ReactNode;
   /** Custom class name. */
   className?: string;
 }
@@ -71,7 +87,7 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
  * away; its thumbnail and its tile show the stand-in too. Closing forgets what failed, so the next open tries again.
  */
 export default function ImageViewer({
-  images, index, onIndexChange, onClose, label = 'Photo viewer', actions = [], aside, grid = false, className, ...restProps
+  images, index, onIndexChange, onClose, label = 'Photo viewer', actions = [], aside, grid = false, children, controls, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
   const [view, setView] = useState<ImageView>(FIT);
@@ -93,6 +109,17 @@ export default function ImageViewer({
   const fail = (src: string) => (event: React.SyntheticEvent<HTMLImageElement>) => {
     if (!event.currentTarget.isConnected) return;
     setFailed((f) => (f.has(src) ? f : new Set(f).add(src)));
+  };
+  // Layers (children): the photo and they are drawn in its own pixels, in a box moved by its fit and the view. Its size
+  // is known once it has loaded, the stage's once it is laid out; until both are, the box is not drawn.
+  const layered = React.Children.toArray(children).length > 0;
+  const [natural, setNatural] = useState<{ src: string; w: number; h: number } | null>(null);
+  const [stageSize, setStageSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
+  const pictureRef = useRef<HTMLImageElement>(null);
+  const measure = (img: HTMLImageElement | null) => {
+    if (!img || !img.complete || !img.isConnected) return;
+    const src = img.getAttribute('src') || '';
+    setNatural((n) => (n && n.src === src && n.w === img.naturalWidth && n.h === img.naturalHeight ? n : { src, w: img.naturalWidth, h: img.naturalHeight }));
   };
 
   // All Photos opens on the photo that was shown: its tile has focus, in view.
@@ -155,6 +182,25 @@ export default function ImageViewer({
     return () => stage.removeEventListener('wheel', onWheel);
   }, [open, index, missing]);
 
+  // With layers: the stage's size, as it is laid out and whenever it changes (a window resized, the controls wrapping).
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!open || !layered || !stage) return undefined;
+    const read = () => {
+      const { width, height } = stage.getBoundingClientRect();
+      setStageSize((s) => (s.w === width && s.h === height ? s : { w: width, h: height }));
+    };
+    read();
+    measure(pictureRef.current);
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', read);
+      return () => window.removeEventListener('resize', read);
+    }
+    const watch = new ResizeObserver(read);
+    watch.observe(stage);
+    return () => watch.disconnect();
+  }, [open, layered, index, all, missing]);
+
   if (!image || index === null) return null;
 
   const box = () => {
@@ -173,6 +219,11 @@ export default function ImageViewer({
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    // Keys pressed in your controls are theirs (← → move a Slider, a digit goes into a field): there only Tab and Esc are the viewer's.
+    if (viewerCommand(event) !== 'close' && (event.target as Element).closest?.('.image-viewer-controls')) {
+      if (dialogRef.current) dialogKeydown(event.nativeEvent, dialogRef.current, onClose);
+      return;
+    }
     const own = actions.find((a) => a.key.toLowerCase() === event.key.toLowerCase());
     if (own && !event.metaKey && !event.ctrlKey && !event.altKey) {
       event.preventDefault();
@@ -230,8 +281,27 @@ export default function ImageViewer({
   const atFit = view.scale === 1;
   const offerAll = grid && images.length > 1;
   const withAside = aside !== undefined && aside !== null && !all;
+  // With layers: the photo and its layers in a box of the photo's own size, moved by its fit and the view together.
+  // A picture with no size of its own (an SVG without width and height) is given the stage's, and fills it as before.
+  const picture = () => {
+    const own = natural && natural.src === image.src ? natural : null;
+    const ready = !!own && stageSize.w > 0 && stageSize.h > 0;
+    const w = own && own.w > 0 && own.h > 0 ? own.w : stageSize.w;
+    const h = own && own.w > 0 && own.h > 0 ? own.h : stageSize.h;
+    const fit = fitPicture(w, h, stageSize.w, stageSize.h);
+    return (
+      <div
+        className="image-viewer-picture"
+        hidden={ !ready }
+        style={ ready ? { width: w, height: h, transform: pictureTransformOf(view, fit), '--nurvus-image-viewer-scale': pictureScaleOf(view, fit) } as React.CSSProperties : undefined }
+      >
+        <img key={ image.src } ref={ pictureRef } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } onLoad={ (e) => measure(e.currentTarget) } onError={ fail(image.src) } />
+        <div className="image-viewer-layers">{ children }</div>
+      </div>
+    );
+  };
   // A thumbnail in the strip or a tile in All Photos: its picture, or the stand-in, drawn only (its button keeps the photo's name).
-  const picture = (each: ImageViewerImage, size: 'small' | 'large') => {
+  const thumbnail = (each: ImageViewerImage, size: 'small' | 'large') => {
     const src = each.thumb ?? each.src;
     return failed.has(src)
       ? <ImageFallback iconOnly size={ size } aria-hidden="true" />
@@ -272,6 +342,7 @@ export default function ImageViewer({
           <Button type="ghost" tone="muted" icon="help" aria-label="Keys" aria-expanded={ showKeys } onClick={ () => setShowKeys((s) => !s) } />
           <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
         </div>
+        { controls !== undefined && controls !== null && !all ? <div className="image-viewer-controls">{ controls }</div> : null }
       </div>
       { all ? (
         <div ref={ allRef } className="image-viewer-all" role="group" aria-label="All photos">
@@ -283,7 +354,7 @@ export default function ImageViewer({
               aria-current={ i === index ? 'true' : undefined }
               onClick={ () => { setAll(false); onIndexChange?.(i); } }
             >
-              { picture(each, 'large') }
+              { thumbnail(each, 'large') }
               <span className="image-viewer-tile-name">{ each.alt }</span>
             </button>
           )) }
@@ -302,7 +373,7 @@ export default function ImageViewer({
       >
         { missing
           ? <ImageFallback className="image-viewer-fallback" size="large" label={ `${image.alt}: not available` } />
-          : <img key={ image.src } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } onError={ fail(image.src) } /> }
+          : layered ? picture() : <img key={ image.src } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } onError={ fail(image.src) } /> }
       </div>
       { images.length > 1 && !all ? (
         <div ref={ stripRef } className="image-viewer-strip" role="group" aria-label="All photos">
@@ -315,7 +386,7 @@ export default function ImageViewer({
               aria-current={ i === index ? 'true' : undefined }
               onClick={ () => onIndexChange?.(i) }
             >
-              { picture(each, 'small') }
+              { thumbnail(each, 'small') }
             </button>
           )) }
         </div>

@@ -50,6 +50,33 @@ export function transformOf(view: ImageView): string {
   return `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
 }
 
+/**
+ * Where a picture of its own size (w × h, its pixels) sits in a stage of W × H at Fit: its scale, and how far in from
+ * the stage's top left it starts. The whole picture, in the middle, as `object-fit: contain` draws it. Layers over the
+ * photo are drawn in its pixels and moved by this, so they sit on it exactly (19 Dec 2026, for Image Diff).
+ */
+export function fitPicture(w: number, h: number, W: number, H: number): ImageView {
+  if (!(w > 0 && h > 0 && W > 0 && H > 0)) return FIT;
+  const scale = Math.min(W / w, H / h);
+  return { scale, x: (W - w * scale) / 2, y: (H - h * scale) / 2 };
+}
+
+/**
+ * The CSS transform for the photo and its layers in their own pixels (transform-origin the top left): the picture's
+ * fit, then the view. The same place on the screen as transformOf(view) draws the photo alone.
+ */
+export function pictureTransformOf(view: ImageView, fit: ImageView): string {
+  return `translate(${view.x + view.scale * fit.x}px, ${view.y + view.scale * fit.y}px) scale(${view.scale * fit.scale})`;
+}
+
+/**
+ * How many screen px one of the photo's px is now (the fit times the zoom): set on the layers as
+ * --nurvus-image-viewer-scale, so a layer can keep a line 2 screen px wide at any zoom: calc(2px / var(--nurvus-image-viewer-scale)).
+ */
+export function pictureScaleOf(view: ImageView, fit: ImageView): number {
+  return view.scale * fit.scale;
+}
+
 /** "200%". */
 export function percentOf(view: ImageView): string {
   return `${Math.round(view.scale * 100)}%`;
