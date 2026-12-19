@@ -129,7 +129,7 @@ export default function TextField({
         ] }
       >
         { /* The focus ring's second pixel, inside the edge, so nothing moves. */ }
-        { focused ? <View pointerEvents="none" style={ { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 1, borderColor: ring, borderRadius: Math.max(0, radius - 1) } } /> : null }
+        { focused ? <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 1, borderColor: ring, borderRadius: Math.max(0, radius - 1) } } /> : null }
         { icon ? <View style={ multiline ? { marginTop: 2 } : null }><Icon name={ icon } size={ 16 } color={ colors['text-muted'] } /></View> : null }
         <TextInput
           accessibilityLabel={ label }

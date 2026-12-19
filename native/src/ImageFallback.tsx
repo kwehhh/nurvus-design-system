@@ -48,7 +48,7 @@ export default function ImageFallback({ label = 'Image not available', iconOnly 
       { ...restProps }
     >
       { /* The stripes: a background (the web's is CSS), behind the icon and words. testID marks it for the look check. */ }
-      <View testID="nurvus-background" pointerEvents="none" style={ { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } }>
+      <View testID="nurvus-background" style={ { pointerEvents: 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } }>
       <Svg width="100%" height="100%">
         <Defs>
           <Pattern id={ stripes } patternUnits="userSpaceOnUse" width={ 16 } height={ 16 } patternTransform="rotate(-45)">

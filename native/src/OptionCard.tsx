@@ -85,7 +85,7 @@ export default function OptionCard({ title, description, icon, media, checked, o
     >
       { /* The second pixel of a chosen card's edge, inside the first: accent (outline), or the page colour (compact). */ }
       { on && (compact || emphasis === 'outline') ? (
-        <View pointerEvents="none" style={ { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 1, borderRadius: RADIUS - 1, borderColor: compact ? colors.bg : colors.accent } } />
+        <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 1, borderRadius: RADIUS - 1, borderColor: compact ? colors.bg : colors.accent } } />
       ) : null }
       { media ? <View style={ { flexShrink: 0, ...(compact ? { marginBottom: 8 } : null) } }>{ media }</View> : null }
       { compact ? null : glyph }
