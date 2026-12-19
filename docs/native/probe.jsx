@@ -37,6 +37,17 @@ const CASES = [
   ...['default', 'muted', 'subtle'].map((tone) => [`Text tone=${tone}`, (L) => <L.Text { ...para(L) } variant="body" tone={ tone }>Field photos</L.Text>]),
   ['Text weight=bold', (L) => <L.Text { ...para(L) } variant="body" weight="bold">Field photos</L.Text>],
   ['Icon', (L) => <L.Icon name="add" size={ 20 } />],
+  // 19 Dec 2026, the parts the WordMe.sh app needs.
+  ...['neutral', 'accent', 'success', 'warning', 'danger', 'info'].map((tone) => [`Tag ${tone}`, (L) => <L.Tag tone={ tone }>preview</L.Tag>]),
+  ...['small', 'medium', 'large'].map((size) => [`Avatar ${size}`, (L) => <L.Avatar size={ size } name="Dana Reyes" />]),
+  ['Progress with its label and value', (L) => <L.Progress label="Uploading photos" percent={ 40 } showValue />],
+  ...['success', 'warning', 'critical'].map((status) => [`Progress ${status}`, (L) => <L.Progress label="Backup" status={ status } percent={ 88 } showValue />]),
+  ...['small', 'large'].map((size) => [`Progress ${size}, label hidden`, (L) => <L.Progress size={ size } percent={ 50 } label="Storage" hideLabel />]),
+  ['Checkbox', (L) => <L.Checkbox label="Email me a copy" />],
+  ['Checkbox ticked', (L) => <L.Checkbox label="Email me a copy" checked onChange={ () => {} } />],
+  ['Checkbox neither', (L) => <L.Checkbox label="Some shots chosen" indeterminate />],
+  ['Checkbox with a hint', (L) => <L.Checkbox label="Email me a copy" hint="Sent to the address on your account." />],
+  ['Checkbox disabled', (L) => <L.Checkbox label="Can't change this one" checked disabled onChange={ () => {} } />],
 ];
 
 /**
