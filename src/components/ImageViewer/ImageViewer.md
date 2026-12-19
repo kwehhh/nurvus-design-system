@@ -137,10 +137,10 @@ document.getElementById('app').append(
 ```
 
 ### Beside It, and All at Once
-`aside` puts a panel at the right, beside the photo, about the one shown: its details, its tags. It is 20rem on a window of 60rem or more, and not drawn on a narrower one, so keep what it holds reachable from the page too. `grid` offers All Photos in the bar: every photo at once, as tiles; a click opens one, and Esc goes back to the photo (FieldRun, 11 Dec 2026: "up one level").
+`aside` puts a panel at the right, beside the photo, about the one shown: its details, its tags, a note. A key typed into its note is the note's: a 0, + or ← → stays in the field. It is 20rem on a window of 60rem or more, and not drawn on a narrower one, so keep what it holds reachable from the page too. `grid` offers All Photos in the bar: every photo at once, as tiles; a click opens one, and Esc goes back to the photo (FieldRun, 11 Dec 2026: "up one level").
 ```jsx
 import React from 'react';
-import { Button, ImageViewer, Tag, Text, Title } from '@nurvus/ui';
+import { Button, ImageViewer, Tag, Text, TextField, Title } from '@nurvus/ui';
 
 const photo = (label, hue) => `data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200"><rect width="1600" height="1200" fill="hsl(${hue} 35% 42%)"/>`
@@ -173,6 +173,7 @@ const WithDetails = () => {
             <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
               { shown.tags.length ? shown.tags.map((t) => <Tag key={ t }>{ t }</Tag>) : <Text tone="muted">No tags yet.</Text> }
             </div>
+            <TextField key={ index } label="Note" placeholder="A 0, + or ← → stays in here" />
           </div>
         ) }
       />
@@ -183,7 +184,7 @@ const WithDetails = () => {
 ```
 
 ```js respawn
-import { Button, ImageViewer, Tag, Text, Title, spawn } from '@nurvus/ui/respawn';
+import { Button, ImageViewer, Tag, Text, TextField, Title, spawn } from '@nurvus/ui/respawn';
 
 const photo = (label, hue) => `data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200"><rect width="1600" height="1200" fill="hsl(${hue} 35% 42%)"/>`
@@ -210,6 +211,7 @@ const aside = (index) => {
         style: { display: 'flex', flexWrap: 'wrap', gap: 8 },
         children: shown.tags.length ? shown.tags.map((t) => Tag({ children: t })) : Text({ tone: 'muted', children: 'No tags yet.' }),
       }),
+      TextField({ label: 'Note', placeholder: 'A 0, + or ← → stays in here' }),
     ],
   });
 };
