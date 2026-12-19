@@ -1,7 +1,7 @@
 {
   "name": "@nurvus/ui",
   "version": "0.1.0-alpha.1",
-  "description": "NURVUS Design System",
+  "description": "NURVUS for the web: React components and their Respawn (plain DOM) versions, with themes and CSS. For React Native, @nurvus/native; for coding agents, @nurvus/mcp.",
   "main": "dist/index.js",
   "types": "dist/types/index.d.ts",
   "exports": {
