@@ -7,11 +7,16 @@ const currentTheme = () => document.documentElement.getAttribute('data-theme') |
  * An example drawn in React Native: @nurvus/native through react-native-web, in a frame of its own (docs/native/, its
  * own React 19, as an app runs it; this page keeps React 16). The frame gets the code and the theme, and follows both:
  * an edit in the code editor, or another theme picked, draws it again. It is as tall as what it draws.
+ *
+ * `standIn`: what shows until the frame has drawn (the same example in React, which looks the same by design). The
+ * frame loads out of sight under it and takes its place once drawn, so switching to React Native neither blanks the
+ * example nor jumps the page (18 Dec 2026, John: "the page flickers"). A frame that hasn't drawn in 4s shows anyway.
  */
-export default function NativePreview({ code }) {
+export default function NativePreview({ code, standIn = null }) {
   const frame = React.useRef(null);
   const [ready, setReady] = React.useState(false);
   const [height, setHeight] = React.useState(0);
+  const [drawn, setDrawn] = React.useState(false);
   const [theme, setTheme] = React.useState(currentTheme);
 
   React.useEffect(() => {
@@ -25,10 +30,17 @@ export default function NativePreview({ code }) {
       if (!frame.current || event.source !== frame.current.contentWindow || event.origin !== window.location.origin) return;
       const { type, height: h } = event.data || {};
       if (type === 'nurvus-native-ready') setReady(true);
-      if (type === 'nurvus-native-size') setHeight(h);
+      if (type === 'nurvus-native-size' && event.data.drawn) {
+        setHeight(h);
+        setDrawn(true);
+      }
     };
     window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
+    const giveUp = setTimeout(() => setDrawn(true), 4000);
+    return () => {
+      window.removeEventListener('message', onMessage);
+      clearTimeout(giveUp);
+    };
   }, []);
 
   React.useEffect(() => {
@@ -36,13 +48,17 @@ export default function NativePreview({ code }) {
   }, [ready, code, theme]);
 
   return (
-    <iframe
-      ref={ frame }
-      className="dx-native-frame"
-      title="The example in React Native"
-      src="native/index.html"
-      style={ { height } }
-    />
+    <>
+      { drawn ? null : standIn }
+      <iframe
+        ref={ frame }
+        className="dx-native-frame"
+        title="The example in React Native"
+        src="native/index.html"
+        data-drawn={ drawn || undefined }
+        style={ drawn ? { height } : { height: 0, visibility: 'hidden' } }
+      />
+    </>
   );
 }
 

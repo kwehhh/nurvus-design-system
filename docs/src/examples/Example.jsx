@@ -45,7 +45,9 @@ function compile(code, owner) {
  */
 function RespawnPreview({ code, onError }) {
   const box = React.useRef(null);
-  React.useEffect(() => {
+  // Before the browser paints (a layout effect, not an effect): else the box is drawn empty for a frame first, and the
+  // page jumps on every switch to Respawn (18 Dec 2026, John: "when I switch from React to Respawn the page flickers").
+  React.useLayoutEffect(() => {
     // What the code puts on the page itself (a FullPageModal or a Sheet mounts on document.body) goes when it runs
     // again or the preview goes, as React's portals do.
     const before = new Set(document.body.children);
@@ -120,9 +122,12 @@ export default function Example({ owner, index, code: original, respawn: respawn
   }
 
   const { Component, error } = result;
+  const inReact = error ? <ExampleError message={ error } /> : (
+    <ErrorBoundary key={ run }>{ Component && <Component /> }</ErrorBoundary>
+  );
   const preview = inNative ? (
     <div className="dx-example-preview" data-preview={ owner } data-language="native">
-      { nativeOriginal ? <NativePreview code={ nativeCode } /> : <NativeNotYet notYet={ native.notYet } /> }
+      { nativeOriginal ? <NativePreview code={ nativeCode } standIn={ inReact } /> : <NativeNotYet notYet={ native.notYet } /> }
     </div>
   ) : inRespawn ? (
     <div className="dx-example-preview" data-preview={ owner } data-language="respawn">
@@ -131,9 +136,7 @@ export default function Example({ owner, index, code: original, respawn: respawn
     </div>
   ) : (
     <div className="dx-example-preview" data-preview={ owner } data-language="react">
-      { error ? <ExampleError message={ error } /> : (
-        <ErrorBoundary key={ run }>{ Component && <Component /> }</ErrorBoundary>
-      ) }
+      { inReact }
     </div>
   );
   const shown = inNative ? nativeCode : inRespawn ? respawnCode : code;

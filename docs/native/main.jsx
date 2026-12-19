@@ -105,7 +105,8 @@ function Preview() {
 
 const app = document.getElementById('app');
 createRoot(app).render(<Preview />);
-// The frame is as tall as what it draws.
+// The frame is as tall as what it draws. `drawn`: it has drawn the code (or its error), not the empty page it starts as
+// (the first size, 0, comes before the code does): the docs page keeps the React example in its place until then.
 new ResizeObserver(() => {
-  window.parent.postMessage({ type: 'nurvus-native-size', height: Math.ceil(app.getBoundingClientRect().height) }, window.location.origin);
+  window.parent.postMessage({ type: 'nurvus-native-size', height: Math.ceil(app.getBoundingClientRect().height), drawn: app.childElementCount > 0 }, window.location.origin);
 }).observe(app);
