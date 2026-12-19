@@ -1,0 +1,11 @@
+{
+  "about": "Slider's sizes, in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for Slider.scss; apps that are not on the web (React Native) copy them by machine. height: the row the thumb moves along, a Button's of the same size (32, 40), so a Slider lines up with the controls beside it; the whole row takes a press. track: its line, a Progress bar's of the same size (4, 6: a bar grows 2 a step). thumb: the round handle, 16 and 20, a quarter above and below the row's middle. The track is inset half a thumb at each end, so the thumb's edge lines up with the words above it at the minimum and the maximum. halo: the ring round the thumb under the pointer and while it is held, the accent at 16% (held: 24%). fingerTarget: on a touch screen the row reaches 44 tall to the finger, invisibly, past what is drawn, as a Button does; the drawn sizes stay. The label and the value: 14px words on a 20 line, 0 above the row (the row's own room is the space). Added 19 Dec 2026, for Image Diff's divider and fade (John: \"OK go AHEAD!\").",
+  "fingerTarget": 44,
+  "halo": 4,
+  "fontSize": 14,
+  "lineHeight": 20,
+  "sizes": {
+    "small": { "height": 32, "track": 4, "thumb": 16 },
+    "medium": { "height": 40, "track": 6, "thumb": 20 }
+  }
+}

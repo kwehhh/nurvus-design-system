@@ -140,6 +140,8 @@ export { default as PageHeader } from './PageHeader';
 export type { PageHeaderProps, PageHeaderLevel } from './PageHeader';
 export { default as SegmentedControl } from './SegmentedControl';
 export type { SegmentedControlProps, SegmentedControlOption, SegmentedControlSize } from './SegmentedControl';
+export { default as Slider } from './Slider';
+export type { SliderProps, SliderSize } from './Slider';
 export { default as ToastHost, toast, TOAST_MS } from './ToastHost';
 export type { ToastHostProps, ToastTone } from './ToastHost';
 export { default as Sheet } from './Sheet';

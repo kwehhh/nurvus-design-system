@@ -24,6 +24,7 @@
     "./metrics/button.json": "./src/components/Button/metrics.json",
     "./metrics/menu.json": "./src/components/Menu/metrics.json",
     "./metrics/text-field.json": "./src/components/TextField/metrics.json",
+    "./metrics/slider.json": "./src/components/Slider/metrics.json",
     "./themes/*": "./dist/themes/*",
     "./package.json": "./package.json",
     "./dist/*": "./dist/*",

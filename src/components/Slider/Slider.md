@@ -1,0 +1,112 @@
+For where a divider sits across two pictures, how far one fades into the other, a volume: something shown at once as it moves. Made for Image Diff's divider and fade (John, 19 Dec 2026: "OK go AHEAD!"). `label` names it, `min`, `max` and `step` set the range (0 to 100 in steps of 1 if you leave them out), and `onChange(value, event)` hears every move.
+
+### Pick a Value
+`showValue` puts the value at the right, above the track, and `format` writes it in words ("40%"): what is shown is what a screen reader says. Leave `value` out and it keeps its own, starting at `defaultValue`. From the keyboard: ← and → (or ↓ and ↑) move a step, Page Up and Page Down ten, Home and End go to the ends.
+```jsx
+import { Slider } from '@nurvus/ui';
+
+<Slider label="Volume" defaultValue={ 40 } showValue format={ (v) => `${v}%` } style={ { maxWidth: 320 } } />
+```
+
+### Small and Medium
+The row the thumb moves along is a Button's height: 32 at `size="small"` (the default) and 40 at `medium`, so a Slider lines up with the button beside it. The track is a Progress bar's of the same size, 4 and 6; the thumb 16 and 20. On a touch screen the row reaches 44 to the finger, past what is drawn.
+```jsx
+import { Button, Slider } from '@nurvus/ui';
+
+<div style={ { display: 'grid', gap: 16, maxWidth: 420 } }>
+  <div style={ { display: 'flex', alignItems: 'flex-end', gap: 8 } }>
+    <Slider label="Zoom" defaultValue={ 100 } min={ 10 } max={ 800 } step={ 10 } showValue format={ (v) => `${v}%` } style={ { flex: 1 } } />
+    <Button size="small" type="secondary">Fit</Button>
+  </div>
+  <div style={ { display: 'flex', alignItems: 'flex-end', gap: 8 } }>
+    <Slider size="medium" label="Zoom, medium" defaultValue={ 200 } min={ 10 } max={ 800 } step={ 10 } showValue format={ (v) => `${v}%` } style={ { flex: 1 } } />
+    <Button size="medium" type="secondary">Fit</Button>
+  </div>
+</div>
+```
+
+### Disabled
+`disabled`: drawn at half strength, and Tab goes past it. Say near it why it can't be moved.
+```jsx
+import { Slider } from '@nurvus/ui';
+
+<Slider label="Fade" defaultValue={ 30 } showValue format={ (v) => `${v}%` } disabled style={ { maxWidth: 320 } } />
+```
+
+### Across Two Pictures
+A divider between a before and an after: the after picture is clipped from the divider to its end (`clip-path: inset(0 0 0 50%)`), and a line marks where. The page holds the value (`value` and `onChange`) and moves both as the thumb moves. `hideLabel` would keep "Divider" for screen readers only, where the words round it already say what it sets. To look closely at both, zoomed together, put them in an [ImageViewer](#/Components/ImageViewer) (Two Images, One Zoom).
+```jsx
+import React from 'react';
+import { Slider } from '@nurvus/ui';
+
+// Two pictures of one sign, a little different, drawn here so the example needs nothing from the network.
+const sign = (words, board) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">`
+  + `<rect width="1600" height="1000" fill="hsl(215 35% 42%)"/>`
+  + `<rect x="400" y="300" width="800" height="320" rx="16" fill="${board}"/>`
+  + `<text x="800" y="500" font-family="sans-serif" font-size="110" text-anchor="middle" fill="hsl(215 40% 22%)">${words}</text>`
+  + `</svg>`,
+)}`;
+const BEFORE = sign('Open', 'hsl(215 30% 88%)');
+const AFTER = sign('Open Late', 'hsl(45 80% 82%)');
+const fill = { position: 'absolute', inset: 0, width: '100%', height: '100%' };
+
+function BeforeAndAfter() {
+  const [at, setAt] = React.useState(50);
+  return (
+    <div style={ { maxWidth: 480 } }>
+      <div style={ { position: 'relative', aspectRatio: '16 / 10', overflow: 'hidden', borderRadius: 8 } }>
+        <img src={ BEFORE } alt="The sign before: Open" style={ fill } />
+        <img src={ AFTER } alt="The sign after: Open Late" style={ { ...fill, clipPath: `inset(0 0 0 ${at}%)` } } />
+        <div aria-hidden="true" style={ { position: 'absolute', top: 0, bottom: 0, left: `${at}%`, width: 2, marginLeft: -1, background: 'var(--nv-accent)' } } />
+      </div>
+      <Slider label="Divider" value={ at } onChange={ (v) => setAt(v) } showValue format={ (v) => `${v}%` } style={ { marginTop: 8 } } />
+    </div>
+  );
+}
+
+<BeforeAndAfter />
+```
+
+```js respawn
+import { Slider, spawn } from '@nurvus/ui/respawn';
+
+// Two pictures of one sign, a little different, drawn here so the example needs nothing from the network.
+const sign = (words, board) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">`
+  + `<rect width="1600" height="1000" fill="hsl(215 35% 42%)"/>`
+  + `<rect x="400" y="300" width="800" height="320" rx="16" fill="${board}"/>`
+  + `<text x="800" y="500" font-family="sans-serif" font-size="110" text-anchor="middle" fill="hsl(215 40% 22%)">${words}</text>`
+  + `</svg>`,
+)}`;
+const BEFORE = sign('Open', 'hsl(215 30% 88%)');
+const AFTER = sign('Open Late', 'hsl(45 80% 82%)');
+const fill = { position: 'absolute', inset: 0, width: '100%', height: '100%' };
+
+// The slider moves itself; onChange moves the after picture's edge and the line with it.
+const after = spawn({ tag: 'img', src: AFTER, alt: 'The sign after: Open Late', style: { ...fill, clipPath: 'inset(0 0 0 50%)' } });
+const line = spawn({ 'aria-hidden': 'true', style: { position: 'absolute', top: 0, bottom: 0, left: '50%', width: 2, marginLeft: -1, background: 'var(--nv-accent)' } });
+document.getElementById('app').append(spawn({
+  style: { maxWidth: 480 },
+  children: [
+    spawn({
+      style: { position: 'relative', aspectRatio: '16 / 10', overflow: 'hidden', borderRadius: 8 },
+      children: [spawn({ tag: 'img', src: BEFORE, alt: 'The sign before: Open', style: fill }), after, line],
+    }),
+    Slider({
+      label: 'Divider',
+      value: 50,
+      showValue: true,
+      format: (v) => `${v}%`,
+      style: { marginTop: 8 },
+      onChange: (at) => { after.style.clipPath = `inset(0 0 0 ${at}%)`; line.style.left = `${at}%`; },
+    }),
+  ],
+}));
+```
+
+### Rules
+- **A label, always.** Visible above it, or with `hideLabel` for screen readers only where the words round it say what it sets. With `format`, the words shown are the words read.
+- **For a value you can see change.** A slider is for something shown at once (a divider, a fade, a zoom). For an exact number someone types, use a [TextField](#/Components/TextField).
+- **Seen in every theme.** The thumb and the filled track are accent-fill, 3:1 or more on the page and a card; the rest of the track is border-strong with a tenth of the text in it, 3:1 or more on both too. On keyboard focus the thumb has the 2px accent ring every control has.
+- **Sizes come from one place.** `src/components/Slider/metrics.json` (`@nurvus/ui/metrics/slider.json`): change a size there, never in the CSS, so an app that is not on the web can copy it.

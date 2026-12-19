@@ -454,6 +454,17 @@ export const COMPONENT_A11Y = {
       '4.1.2': 'The choices are buttons named by their words in a group named by label (role="group"); the chosen one alone says so (aria-pressed).',
     },
   },
+  Slider: {
+    meets: {
+      '1.4.3': TEXT_CONTRAST,
+      '1.4.11': 'The thumb and the filled track are accent-fill, 3:1 or more against the page and a card in every theme; the rest of the track is border-strong with a tenth of the text in it, 3:1 or more against both too.',
+      '2.1.1': 'A native range input: Tab reaches it; ← and ↓ go down a step, → and ↑ up a step, Page Up and Page Down ten, Home and End to the ends.',
+      '2.4.7': 'A 2px accent ring round the thumb on keyboard focus.',
+      '2.5.8': 'The whole row is the target: 32 tall (40 at medium) and as wide as the track; on a touch screen it reaches 44 to the finger.',
+      '4.1.2': 'A slider (input type="range") named by its label, with its value, minimum and maximum; with format, screen readers say the words shown ("50%") through aria-valuetext. Hidden, the label is its aria-label.',
+    },
+    gaps: ['On an iPhone, Safari moves a range input by its thumb: a tap elsewhere on the track may not move it, so drag the thumb or use VoiceOver\'s swipe up and down. Not tested here (the checks run in Chromium).'],
+  },
   Progress: {
     meets: {
       '1.4.1': 'With showValue the status is an icon and a word too (Done, Needs attention, Failed), not color alone.',

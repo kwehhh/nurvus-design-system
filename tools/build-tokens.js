@@ -99,8 +99,8 @@ const kebab = (name) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 // Numbers that are not lengths: a weight, an icon's line on its 24 grid.
 const UNITLESS = new Set(['fontWeight', 'iconStroke']);
 // Each component's top-level numbers become $<name>-<key> (a length, or as it is if UNITLESS); words (Menu's "touch")
-// stay in the JSON, for the docs and other platforms. Menu and TextField since 18 Dec 2026.
-const metricsScss = ['Button', 'Menu', 'TextField'].map((name) => {
+// stay in the JSON, for the docs and other platforms. Menu and TextField since 18 Dec 2026; Slider since 19 Dec 2026.
+const metricsScss = ['Button', 'Menu', 'TextField', 'Slider'].map((name) => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/components', name, 'metrics.json'), 'utf8'));
   const prefix = kebab(name).replace(/^-/, '');
   const sizes = Object.entries(m.sizes).map(([size, s]) => `  "${size}": (${Object.entries(s).map(([k, v]) => `${kebab(k)}: ${UNITLESS.has(k) ? v : rem(v)}`).join(', ')}),`).join('\n');

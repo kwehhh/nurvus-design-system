@@ -1,0 +1,157 @@
+@use "sass:map";
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+// Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
+@import "../../styles/metrics.scss";
+
+$slider-small: map.get($slider-sizes, "small");
+$slider-medium: map.get($slider-sizes, "medium");
+
+// Slider (19 Dec 2026, for Image Diff's divider and fade; John: "OK go AHEAD!"): the label and the value on one line,
+// then the row the thumb moves along. A real <input type="range"> is that row, unseen (opacity 0) and as big as it, so
+// the keyboard, a screen reader and a press anywhere on the row reach it; the track, its fill and the thumb are drawn
+// after it, and let every press through to it. The thumb is drawn where the browser has its own (invisible) thumb: the
+// same width, the track inset half of it at each end, so what is drawn and what is pressed are the same place.
+.#{$cls-prefix}.slider {
+  --nurvus-slider-thumb: #{map.get($slider-small, "thumb")};
+  --nurvus-slider-track: #{map.get($slider-small, "track")};
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--nv-text);
+  font-size: $slider-font-size;
+  line-height: $slider-line-height;
+
+  // A display of its own must not undo hidden (one Slider of two put away).
+  &[hidden] { display: none; }
+
+  .slider-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $--space--8;
+  }
+
+  .slider-label { font-weight: 500; }
+
+  .slider-value {
+    margin-left: auto;
+    color: var(--nv-text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .slider-control {
+    position: relative;
+    height: map.get($slider-small, "height");
+  }
+
+  // The input: the whole row, unseen. Its own thumb is as wide as the drawn one, so a press lands where it is drawn.
+  .slider-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+
+    &::-webkit-slider-runnable-track { height: 100%; border: 0; background: transparent; }
+    &::-webkit-slider-thumb { width: var(--nurvus-slider-thumb); height: 100%; border: 0; background: transparent; -webkit-appearance: none; appearance: none; }
+    &::-moz-range-track { height: 100%; border: 0; background: transparent; }
+    &::-moz-range-thumb { width: var(--nurvus-slider-thumb); height: 100%; border: 0; border-radius: 0; background: transparent; }
+
+    &:focus { outline: none; }
+    &:disabled { cursor: not-allowed; }
+  }
+
+  // The track: border-strong with a tenth of the text in it, 3:1 or more against the page and a Panel in every theme
+  // (border-strong alone is under 3:1 on a Panel in Nether: Checkbox's seeThrough edge, the same mix). Round ends.
+  .slider-track {
+    position: absolute;
+    top: calc(50% - var(--nurvus-slider-track) / 2);
+    left: calc(var(--nurvus-slider-thumb) / 2);
+    right: calc(var(--nurvus-slider-thumb) / 2);
+    height: var(--nurvus-slider-track);
+    overflow: hidden;
+    border-radius: $--radius--full;
+    background: color-mix(in srgb, var(--nv-border-strong) 90%, var(--nv-text));
+    pointer-events: none;
+  }
+
+  // The fill: accent-fill (3:1 or more on the page and a card in every theme) from the start to the thumb's middle.
+  .slider-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc(var(--nurvus-slider-at) * 100%);
+    background: var(--nv-accent-fill);
+  }
+
+  // The thumb: a round accent-fill handle. Under the pointer a halo of the accent at 16% (held: 24%); on keyboard focus
+  // the 2px accent ring every control has.
+  .slider-thumb {
+    position: absolute;
+    top: calc(50% - var(--nurvus-slider-thumb) / 2);
+    left: calc((100% - var(--nurvus-slider-thumb)) * var(--nurvus-slider-at));
+    box-sizing: border-box;
+    width: var(--nurvus-slider-thumb);
+    height: var(--nurvus-slider-thumb);
+    border-radius: 50%;
+    background: var(--nv-accent-fill);
+    pointer-events: none;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .slider-control:hover .slider-input:not(:disabled) ~ .slider-thumb {
+    box-shadow: 0 0 0 $slider-halo color-mix(in srgb, var(--nv-accent) 16%, transparent);
+  }
+
+  .slider-input:active:not(:disabled) ~ .slider-thumb {
+    box-shadow: 0 0 0 $slider-halo color-mix(in srgb, var(--nv-accent) 24%, transparent);
+  }
+
+  .slider-input:focus-visible ~ .slider-thumb {
+    outline: 2px solid var(--nv-accent);
+    outline-offset: 2px;
+  }
+
+  &[data-size="medium"] {
+    --nurvus-slider-thumb: #{map.get($slider-medium, "thumb")};
+    --nurvus-slider-track: #{map.get($slider-medium, "track")};
+
+    .slider-control { height: map.get($slider-medium, "height"); }
+  }
+
+  &[data-disabled] { opacity: $disabled-opacity; }
+
+  // 44 to the finger on a touch screen: the input reaches past the row above and below, invisibly, so the drawn sizes
+  // stay the design's (as a Button's). Only up and down: its width is the track's, so the thumb stays where it is drawn.
+  @media (pointer: coarse) {
+    .slider-input {
+      top: calc(50% - #{$slider-finger-target} / 2);
+      height: $slider-finger-target;
+    }
+  }
+
+  // Forced colours paint over backgrounds: the track in the text's colour, the fill and the thumb in Highlight.
+  @media (forced-colors: active) {
+    .slider-track { forced-color-adjust: none; background: CanvasText; }
+    .slider-fill,
+    .slider-thumb { forced-color-adjust: none; background: Highlight; }
+    &[data-disabled] .slider-fill,
+    &[data-disabled] .slider-thumb { background: GrayText; }
+    .slider-input:focus-visible ~ .slider-thumb { outline-color: CanvasText; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slider-thumb { transition: none; }
+  }
+}

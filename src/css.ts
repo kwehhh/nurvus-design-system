@@ -54,5 +54,6 @@ import './components/LineChart/LineChart.scss';
 import './components/SunburstChart/SunburstChart.scss';
 import './components/PageHeader/PageHeader.scss';
 import './components/SegmentedControl/SegmentedControl.scss';
+import './components/Slider/Slider.scss';
 import './components/ToastHost/ToastHost.scss';
 import './components/Sheet/Sheet.scss';

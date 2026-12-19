@@ -74,6 +74,12 @@ const PICTURE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 const button = (size, label) => ({ id: `button-${size}`, component: 'Button', name: `Button, ${label}`, tree: h('Button', { size, type: 'secondary' }, 'Approve'), height: 'control', from: <>{ code('metrics.json') }, Button&apos;s sizes{ size === 'medium' ? '; the default' : '' }</> });
 const field = (size) => ({ id: `text-field-${size}`, component: 'TextField', name: `TextField, ${size}`, tree: h('TextField', { label: 'Name', size }), pick: '.text-field-box', height: 'control', from: size === 'medium' ? <>Button&apos;s heights, so a field and its button line up; the default</> : null });
 const avatar = (size) => ({ id: `avatar-${size}`, component: 'Avatar', name: `Avatar, ${size}`, tree: h('Avatar', { name: 'Dana Reyes', size }), height: 'grid', gap: false });
+// Slider (19 Dec 2026): the row its thumb moves along, its track and its thumb; small is its default.
+const slider = (size) => [
+  { id: `slider-${size}`, component: 'Slider', name: `Slider, ${size}`, tree: h('Slider', { label: 'Divider', defaultValue: 50, showValue: true, size }), pick: '.slider-control', height: 'control', gap: false, from: <>A { size } Button&apos;s height, so it lines up with the button beside it{ size === 'small' ? '; the default' : '' }</> },
+  { id: `slider-track-${size}`, component: 'Slider', name: `Slider, ${size}, its track`, in: `slider-${size}`, pick: '.slider-track', height: 'grid', gap: false, from: <>A { size } Progress bar&apos;s height; half a thumb in from each end</> },
+  { id: `slider-thumb-${size}`, component: 'Slider', name: `Slider, ${size}, its thumb`, in: `slider-${size}`, pick: '.slider-thumb', height: 'grid', gap: false, from: <>Round; at either end its edge lines up with the label</> },
+];
 const bar = (size, props) => ({ id: `progress-${size}`, component: 'Progress', name: `Progress, ${size}, its bar`, tree: h('Progress', { label: 'Uploading', percent: 40, ...props }), pick: '.progress-track', height: 'grid', gap: false });
 
 export const GROUPS = [
@@ -95,6 +101,9 @@ export const GROUPS = [
       { id: 'select', component: 'Select', name: 'Select', tree: h('Select', { id: 'ss-select', label: 'Region', options: OPTIONS, value: 'eu-west', onChange: none }), pick: '.select-trigger', height: 'control' },
       { id: 'date-field', component: 'DateField', name: 'DateField', tree: h('DateField', { label: 'Finish by' }), pick: '.text-field-box', height: 'control', from: <>TextField&apos;s box, medium</> },
       { id: 'nav-toggle', component: 'NavToggle', name: 'NavToggle', tree: h('NavToggle', { open: false, label: 'Show sidebar' }), height: 'control', gap: false },
+      ...slider('small'),
+      ...slider('medium'),
+      { id: 'slider-head', component: 'Slider', name: 'Slider, its label and value', in: 'slider-small', pick: '.slider-head', height: 'grid', from: (v) => <>A { v('slider-head:line') } line straight above the row: the row&apos;s own room is the space</> },
       { id: 'checkbox-box', component: 'Checkbox', name: 'Checkbox, the box', tree: h('Checkbox', { label: 'Email me a copy' }), pick: '.checkbox-box', height: 'grid', gap: false, from: (v) => <>As tall as its { v('checkbox-box:line') } line</> },
       { id: 'tag', component: 'Tag', name: 'Tag', tree: h('Tag', {}, 'Live'), height: 'grid', gap: false, from: (v) => <>A { v('tag:edge') } edge, { v('tag:top') } of padding, its { v('tag:line') } line</> },
       { id: 'badge', component: 'Badge', name: 'Badge', tree: h('Badge', { count: 3 }), height: 'grid', gap: false },
@@ -192,6 +201,7 @@ export const OFF_SCALE = [
   { id: 'menu-item-corners', where: 'Menu item, corners', at: { 'menu-item:corners': 6 }, refs: { 'dropdown-popup:corners': 10, 'dropdown-popup:top': 4 }, kind: 'follows', why: (v) => <>Corners nest: a Dropdown&apos;s rows are Menu items, { v('dropdown-popup:top') } in from its { v('dropdown-popup:corners') }, so { v('menu-item:corners') } keeps the two curves side by side; a sidebar&apos;s rows keep it, so a row looks the same in both (John, 19 Dec 2026: &ldquo;keep 6 for menu corners&rdquo;).</> },
   { id: 'corners-6', where: 'Menu section title, Dropdown item and Select option, corners', at: { 'menu-title:corners': 6, 'dropdown-item:corners': 6, 'select-option:corners': 6 }, refs: { 'menu-item:corners': 6 }, kind: 'follows', why: (v) => <>Rows of a menu, so a Menu item&apos;s { v('menu-item:corners') }: a Select&apos;s options nest in its list as a Dropdown&apos;s rows do in its popup.</> },
   { id: 'tooltip-corners', where: 'Tooltip, corners', at: { 'tooltip:corners': 6 }, kind: 'open', why: () => <>As a menu row&apos;s; it nests in nothing. A reason, or 4 or 8.</> },
+  { id: 'slider-track-medium', where: 'Slider medium, its track', at: { 'slider-track-medium:height': 6 }, refs: { 'progress-medium:height': 6, 'slider-track-small:height': 4 }, kind: 'follows', why: (v) => <>A medium Progress bar&apos;s, { v('progress-medium:height') }, as a small Slider&apos;s is a small bar&apos;s, { v('slider-track-small:height') }: a track is a bar, and a bar grows 2 a step with its size (Slider, 19 Dec 2026).</> },
   { id: 'progress-medium', where: 'Progress medium, its bar', at: { 'progress-medium:height': 6 }, refs: { 'progress-small:height': 4, 'progress-large:height': 8 }, kind: 'follows', why: (v) => <>A bar grows 2 a step with its size: { v('progress-small:height') }, { v('progress-medium:height') }, { v('progress-large:height') } (John, 19 Dec 2026: &ldquo;I agree with this pattern&rdquo;).</> },
 ];
 
@@ -522,8 +532,8 @@ export default function SpacingSizes() {
 
       <h2 className="gd-h2">On a Touch Screen</h2>
       <p className="gd-p">
-        What you tap reaches a finger. A medium or small Button, and TextField&apos;s button, reach 44 past themselves,
-        invisibly, so they draw at their size. Menu&apos;s rows can&apos;t (the 2 between them is dead, on purpose), so they
+        What you tap reaches a finger. A medium or small Button, TextField&apos;s button and a Slider&apos;s row reach 44
+        past themselves, invisibly, so they draw at their size. Menu&apos;s rows can&apos;t (the 2 between them is dead, on purpose), so they
         grow: a small row is 40 tall on a touch screen, a 24 line with 8 above and below, its words and corners as they
         are (so on a phone this page reads Menu&apos;s and Dropdown&apos;s rows at 40). The words in a field are 16px, or
         iPhone zooms in (<a href={ href('Foundations', 'Typography') }>Typography</a>). John&apos;s rule, 18 Dec 2026: at
