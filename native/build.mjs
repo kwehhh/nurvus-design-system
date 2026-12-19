@@ -7,12 +7,14 @@
  *   ../src/styles/type.json                    ->  src/shared/type.json   (the type roles and font stacks)
  *   ../src/components/Button/metrics.json      ->  src/shared/metrics.json (Button's sizes)
  *   ../src/components/TextField/metrics.json   ->  src/shared/textFieldMetrics.json (TextField's box and its button)
+ *   ../src/components/Menu/metrics.json        ->  src/shared/menuMetrics.json (Menu's rows: small, medium, touch)
  *   ../tools/vars.json (its --shadow---*)      ->  src/shared/shadows.json (the shadows, as CSS: React Native's boxShadow)
  *   ../src/components/Button/iconAlone.ts      ->  src/shared/iconAlone.ts (an icon alone is square)
  *   ../src/components/Button/iconLook.ts       ->  src/shared/iconLook.ts  (a leading icon's size and line)
  *   ../src/components/Badge/badgeText.ts       ->  src/shared/badgeText.ts (the count, or "99+")
  *   ../src/components/Avatar/initials.ts       ->  src/shared/initials.ts  (a name's initials: first and last word)
  *   ../src/progress.ts                         ->  src/shared/progress.ts  (Progress: status words and icons, 0 to 100)
+ *   ../src/menuState.ts                        ->  src/shared/menuState.ts (Menu: its kind, the section ids, which start open)
  *   ../src/icons.ts                            ->  src/shared/icons.ts     (every icon's shapes and line weight)
  *   ../src/spacing.ts                          ->  src/shared/spacing.ts   (Layout's 4px grid)
  *   ../tools/contrast.mjs                      ->  src/shared/contrast.js  (the press, ghost and ink mixes)
@@ -90,12 +92,14 @@ const outputs = [
   { file: 'type.json', text: () => read('src/styles/type.json') },
   { file: 'metrics.json', text: () => read('src/components/Button/metrics.json') },
   { file: 'textFieldMetrics.json', text: () => read('src/components/TextField/metrics.json') },
+  { file: 'menuMetrics.json', text: () => read('src/components/Menu/metrics.json') },
   { file: 'shadows.json', text: shadowsFile },
   { file: 'iconAlone.ts', text: () => header('src/components/Button/iconAlone.ts') + read('src/components/Button/iconAlone.ts') },
   { file: 'iconLook.ts', text: () => header('src/components/Button/iconLook.ts') + read('src/components/Button/iconLook.ts') },
   { file: 'badgeText.ts', text: () => header('src/components/Badge/badgeText.ts') + read('src/components/Badge/badgeText.ts') },
   { file: 'initials.ts', text: () => header('src/components/Avatar/initials.ts') + read('src/components/Avatar/initials.ts') },
   { file: 'progress.ts', text: () => header('src/progress.ts') + read('src/progress.ts') },
+  { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },
   { file: 'icons.ts', text: () => header('src/icons.ts') + read('src/icons.ts') },
   { file: 'spacing.ts', text: () => header('src/spacing.ts') + read('src/spacing.ts') },
   { file: 'contrast.js', text: () => header('tools/contrast.mjs') + read('tools/contrast.mjs') },
