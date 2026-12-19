@@ -1,0 +1,107 @@
+// Foundations › Corners (Corners.jsx). Theme roles only, so it reads in every theme. The tables and the marks are
+// Spacing and Sizes' (SpacingSizes.scss).
+
+// Short and small next to wide: side by side on a desk, one under the other on a phone.
+.cn-grow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space--16) var(--space--24);
+  align-items: flex-start;
+
+  > .ss-table { flex: 1 1 18rem; min-width: 0; }
+
+  caption {
+    padding: 0 0 var(--space--8);
+    caption-side: top;
+    text-align: start;
+    font-weight: 600;
+  }
+}
+
+// The nested pairs, each its corner drawn to scale with its numbers.
+.cn-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space--16);
+  margin: var(--space--16) 0 var(--space--24);
+}
+
+.cn-pair {
+  display: grid;
+  align-content: start;
+  gap: var(--space--12);
+  margin: 0;
+  padding: var(--space--12);
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-surface);
+
+  figcaption {
+    display: grid;
+    gap: var(--space--4);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+    color: var(--nv-text-muted);
+  }
+}
+
+// The drawing: on the page's own colour, so the outer part (the surface) stands out from it, as it does on a page.
+.cn-svg {
+  display: block;
+  width: 100%;
+  max-width: 13rem;
+  height: auto;
+  margin-inline: auto;
+  border-radius: var(--radius--4);
+  background: var(--nv-bg);
+  overflow: hidden;
+}
+
+.cn-outer rect { fill: var(--nv-surface); stroke: var(--nv-border-strong); stroke-width: 1.5; }
+.cn-inner rect { fill: color-mix(in srgb, var(--nv-accent) 16%, var(--nv-surface)); stroke: var(--nv-accent); stroke-width: 1.5; }
+// What the rule gives when the gap is as big as the corner: a square corner, dashed.
+.cn-rule rect { fill: none; stroke: var(--nv-danger); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.cn-radius { stroke-width: 1; }
+.cn-radius-outer { stroke: var(--nv-text-muted); }
+.cn-radius-inner { stroke: var(--nv-accent); }
+.cn-center-outer { fill: var(--nv-text-muted); }
+.cn-center-inner { fill: var(--nv-accent); }
+.cn-dim { stroke: var(--nv-text); stroke-width: 1; }
+.cn-label { fill: var(--nv-text); font-size: 12px; font-weight: 600; font-family: var(--nv-font-mono); }
+
+.cn-pair-name { color: var(--nv-text); font-weight: 600; }
+.cn-sum { color: var(--nv-text); font-family: var(--nv-font-mono); }
+
+// The numbers in a caption, underlined in the colour they are drawn in.
+.cn-key { font-weight: 600; text-decoration: underline 2px; text-underline-offset: 3px; }
+.cn-key-outer { text-decoration-color: var(--nv-border-strong); }
+.cn-key-gap { text-decoration-color: var(--nv-text); text-decoration-style: dotted; }
+.cn-key-inner { text-decoration-color: var(--nv-accent); }
+
+.cn-table {
+  margin-bottom: var(--space--8);
+
+  td.cn-corners { min-width: 7rem; white-space: normal; }
+}
+
+// Why a corner is off the scale, under it: its kind, as Spacing and Sizes' Off the Scale, and Why names it.
+.cn-why {
+  display: block;
+  margin-top: var(--space--2);
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+}
+
+.cn-reading li { margin-bottom: var(--space--8); }
+
+// On a phone these tables fit the screen (three or four short columns): the part's name and the "off the scale"
+// words wrap, instead of the site's 36rem for a boxed table that scrolls sideways (styles.scss).
+@media (max-width: 760px) {
+  .cn .ss-table {
+    .dx-table-scroll > table { min-width: 0; width: 100%; }
+    tbody th { min-width: 0; }
+    td.ss-from { min-width: 6rem; }
+    th, td { padding-inline: var(--space--8); }
+  }
+}

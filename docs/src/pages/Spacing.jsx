@@ -228,6 +228,10 @@ export default function Spacing() {
           </figure>
         )) }
       </div>
+      <p className="gd-note">
+        How corners grow with a part&apos;s size, and how one nests in another (the inner corner is the outer one less
+        the gap between them): <a href={ href('Foundations', 'Corners') }>Corners</a>.
+      </p>
 
       <h2 className="gd-h2">Type Is the Exception</h2>
       <p className="gd-p">

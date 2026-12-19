@@ -15,6 +15,7 @@ import AddComponent from './pages/AddComponent';
 import ApplyingTheme from './pages/ApplyingTheme';
 import Spacing from './pages/Spacing';
 import SpacingSizes from './pages/SpacingSizes';
+import Corners from './pages/Corners';
 import Writing from './pages/Writing';
 import Actions from './pages/Actions';
 import AddSlot from './pages/AddSlot';
@@ -74,6 +75,8 @@ function resolve(route) {
   if (section === 'Foundations' && name === 'Spacing' && !kind) return { page: <Spacing />, title: name, current: href('Foundations', name) };
   // 16 Dec 2026 (John, of "On this page" measured: "keep track of current spacing and sizes"): every part, measured.
   if (section === 'Foundations' && name === 'Spacing and sizes' && !kind) return { page: <SpacingSizes />, title: 'Spacing and Sizes', current: href('Foundations', name) };
+  // 19 Dec 2026 (John, of two articles on nested corners: "can we add a page for this about rounded corners").
+  if (section === 'Foundations' && name === 'Corners' && !kind) return { page: <Corners />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Typography' && !kind) return { page: <Typography />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Proportion' && !kind) return { page: <Proportion />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Icons' && !kind) return { page: <Icons />, title: name, current: href('Foundations', name) };

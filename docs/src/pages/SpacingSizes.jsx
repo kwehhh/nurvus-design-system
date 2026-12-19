@@ -31,7 +31,7 @@ const GRID = 4;
 
 // A part is drawn from a small tree, the same for React and Respawn: h('Button', { size: 'medium' }, 'Save'). A
 // capitalised type is the NURVUS component of that name; a lower-case one a plain element.
-const h = (type, props = {}, ...children) => ({ type, props, children: children.flat() });
+export const h = (type, props = {}, ...children) => ({ type, props, children: children.flat() });
 
 function toReact(n) {
   if (n == null || typeof n !== 'object') return n;
@@ -162,7 +162,7 @@ export const GROUPS = [
   },
 ];
 
-const PARTS = GROUPS.flatMap((g) => g.parts);
+export const PARTS = GROUPS.flatMap((g) => g.parts);
 
 // --- Off the scale, and why --------------------------------------------------------------------------------------------
 
@@ -198,15 +198,15 @@ export const OFF_SCALE = [
 /** Every number OFF_SCALE lists (at and refs): what a reason quotes before anything is measured, and on the server. */
 const LISTED = Object.assign({}, ...OFF_SCALE.map((o) => ({ ...o.at, ...o.refs })));
 
-const KIND = { kept: 'Kept', follows: 'Follows from other sizes', open: 'Not written down yet' };
+export const KIND = { kept: 'Kept', follows: 'Follows from other sizes', open: 'Not written down yet' };
 
 // --- Measuring ---------------------------------------------------------------------------------------------------------
 
-const near = (a, b) => Math.abs(a - b) < 0.05;
+export const near = (a, b) => Math.abs(a - b) < 0.05;
 const r1 = (n) => Math.round(n * 10) / 10;
 /** A measure as words: whole px as they are, anything else to one place. */
-const px = (n) => (n === ROUND ? ROUND : Number.isInteger(r1(n)) ? String(r1(n)) : r1(n).toFixed(1));
-const ROUND = 'round';
+export const px = (n) => (n === ROUND ? ROUND : Number.isInteger(r1(n)) ? String(r1(n)) : r1(n).toFixed(1));
+export const ROUND = 'round';
 
 /**
  * Reads a part as it is drawn. Every number is px at the browser's default text size (the tokens are rem, so at another
@@ -239,11 +239,11 @@ function read(el, cornersEl, rem) {
   };
 }
 
-/** Every part, read from the drawings in `root`. */
-function measureAll(root) {
+/** Every part (`parts`: this page's, or another page's own list), read from the drawings in `root`. */
+export function measureAll(root, parts = PARTS) {
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   const out = {};
-  PARTS.forEach((p) => {
+  parts.forEach((p) => {
     const box = root.querySelector(`[data-ss-part="${p.in || p.id}"]`);
     const top = box && box.firstElementChild;
     if (!top) { out[p.id] = { missing: true }; return; }
@@ -276,7 +276,7 @@ function numbers(p, m) {
   return out;
 }
 
-const onScale = (value, scale) => {
+export const onScale = (value, scale) => {
   if (scale === 'content') return true;
   if (scale === 'space') return SPACE.some((s) => near(s, value));
   if (scale === 'height') return near(value / GRID, Math.round(value / GRID));
@@ -398,8 +398,11 @@ function PartsTable({ group, measured, marks }) {
   );
 }
 
-/** The parts, drawn unseen by React or by Respawn, then measured. */
-function Source({ framework, onMeasure }) {
+/**
+ * The parts, drawn unseen by React or by Respawn, then measured. `parts` and `measure` default to this page's; another
+ * page (Foundations › Corners) passes its own list and its own reading, so both draw and measure the same way.
+ */
+export function Source({ framework, onMeasure, parts = PARTS, measure = measureAll }) {
   const root = React.useRef(null);
   const respawn = React.useRef(null);
   React.useEffect(() => {
@@ -408,7 +411,7 @@ function Source({ framework, onMeasure }) {
     el.inert = true;
     el.setAttribute('inert', '');
     if (framework === 'respawn') {
-      host.replaceChildren(...PARTS.filter((p) => p.tree).map((p) => {
+      host.replaceChildren(...parts.filter((p) => p.tree).map((p) => {
         const box = document.createElement('div');
         box.className = 'ss-part';
         box.setAttribute('data-ss-part', p.id);
@@ -417,7 +420,7 @@ function Source({ framework, onMeasure }) {
       }));
     }
     let raf = 0;
-    const run = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => onMeasure(measureAll(el), framework)); };
+    const run = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => onMeasure(measure(el, parts), framework)); };
     run();
     // Again when the page's width or the reader's text size changes, once the fonts are in, and once settled.
     const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(run);
@@ -425,11 +428,11 @@ function Source({ framework, onMeasure }) {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
     const timers = [setTimeout(run, 450), setTimeout(run, 1500)];
     return () => { cancelAnimationFrame(raf); if (watch) watch.disconnect(); timers.forEach(clearTimeout); if (host) host.replaceChildren(); };
-  }, [framework, onMeasure]);
+  }, [framework, onMeasure, parts, measure]);
   return (
     <div className="ss-source-box" aria-hidden="true">
       <div className="ss-source" ref={ root } data-ss-framework={ framework }>
-        { framework === 'respawn' ? <div ref={ respawn } /> : PARTS.filter((p) => p.tree).map((p) => (
+        { framework === 'respawn' ? <div ref={ respawn } /> : parts.filter((p) => p.tree).map((p) => (
           <div key={ p.id } className="ss-part" data-ss-part={ p.id }>{ toReact(p.tree) }</div>
         )) }
       </div>
@@ -572,7 +575,8 @@ export default function SpacingSizes() {
       <p className="gd-note">
         Not listed: Icon and Kbd are sized in em, with the text around them (<a href={ href('Foundations', 'Typography') }>type
         is the exception</a>); Layout, Grid and Stack take their gaps from props on the scale. How a height is worked out
-        from its line: <a href={ href('Foundations', 'Proportion') }>Proportion</a>.
+        from its line: <a href={ href('Foundations', 'Proportion') }>Proportion</a>. How corners nest, and when they
+        don&apos;t: <a href={ href('Foundations', 'Corners') }>Corners</a>.
       </p>
       { !server && <Source framework={ framework } onMeasure={ onMeasure } /> }
     </div>

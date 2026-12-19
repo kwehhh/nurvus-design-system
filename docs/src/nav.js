@@ -39,6 +39,8 @@ export function navSections(framework = 'react') {
         { name: 'Spacing', href: href('Foundations', 'Spacing'), hint: '4px base, 8px rhythm' },
         // 16 Dec 2026 (John, of "On this page" measured: "I want to document or keep track of current spacing and sizes").
         { name: 'Spacing and Sizes', href: href('Foundations', 'Spacing and sizes'), hint: 'Every component part\'s height, padding, gap and corners, measured' },
+        // 19 Dec 2026 (John, of two articles on nested corners: "can we add a page for this about rounded corners").
+        { name: 'Corners', href: href('Foundations', 'Corners'), hint: 'Rounded corners: the scale, how they grow with size, nested corners (outer less the gap)' },
         { name: 'Typography', href: href('Foundations', 'Typography'), hint: 'Inter, the type scale, Text and Title' },
         // 14 Dec 2026 (John: "add a spot on NURVUS"): the golden ratio, the grid's own ratios, others worth knowing.
         { name: 'Proportion', href: href('Foundations', 'Proportion'), hint: 'The golden ratio, heights from a line, the 4px grid\'s own ratios' },
