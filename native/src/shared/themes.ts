@@ -67,7 +67,7 @@ export const THEMES = {
       'accent-soft': 'rgba(36, 92, 199, 0.10)',
       'selection': '#E5EDFF',
       'cursor': '#245CC7',
-      'success': '#168367',
+      'success': '#06785E',
       'warning': '#9A5B00',
       'danger': '#C42B3B',
       'danger-fill': '#C42B3B',
