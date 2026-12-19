@@ -100,7 +100,7 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
   size?: MenuSize;
   /** What screen readers call the menu ("Pages", "Actions"). */
   label?: string;
-  /** Prefix for the ids inside (each section's list is "<id>-<section id>"). Defaults to "menu". A menu of actions also carries it. */
+  /** Prefix for the ids inside (each section’s list is `<id>-<section id>`). Defaults to "menu". A menu of actions also carries it. */
   id?: string;
   /** React Native styles for the menu, after NURVUS's. */
   style?: StyleProp<ViewStyle>;
