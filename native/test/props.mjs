@@ -63,6 +63,15 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  ThemeSwatch: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
+  OptionCard: {
+    webOnly: { name: "the radio group, by name: a phone has no forms or radio groups; the app holds which card is chosen (checked)" },
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+    typeDiffers: { onChange: "its second argument, the event: a press (GestureResponderEvent) on a phone, the <input>'s change on the web; the first, the value, is the same" },
+  },
   Layout: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },

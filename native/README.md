@@ -5,7 +5,7 @@ The NURVUS design system for React Native: iPhone, Android, and the web through 
 with React Native's own views instead of HTML and CSS. Every component page on [design.nurvus.ai](https://design.nurvus.ai/)
 shows each example in React Native too: pick **React Native** above its code.
 
-So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel and ImageFallback**. More parts follow the same way, one at a time (19 Dec 2026, for the WordMe.sh app: TextField, OptionCard, ThemeSwatch, Menu, Sheet).
+So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch and OptionCard**. More parts follow the same way, one at a time (19 Dec 2026, for the WordMe.sh app: TextField, Menu, Sheet).
 
 ## Add it
 

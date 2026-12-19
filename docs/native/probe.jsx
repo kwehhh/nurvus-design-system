@@ -56,6 +56,16 @@ const CASES = [
   ...['small', 'medium', 'large'].map((size) => [`ImageFallback ${size}`, (L) => <L.ImageFallback size={ size } />]),
   ['ImageFallback icon only', (L) => <L.ImageFallback iconOnly />],
   ['ImageFallback with its own words', (L) => <L.ImageFallback label="Image not available (offline?)" />],
+  ...['small', 'medium', 'large'].map((size) => [`ThemeSwatch ${size}`, (L) => <L.ThemeSwatch size={ size } theme="tokyo-neon" />]),
+  ['ThemeSwatch a fan of three', (L) => <L.ThemeSwatch size="large" theme={ ['apollo-white', 'paper', 'outworld'] } />],
+  ['OptionCard', (L) => <L.OptionCard title="I need work documented" description="Photos and notes for every job." />],
+  ['OptionCard chosen', (L) => <L.OptionCard title="I need work documented" description="Photos and notes for every job." checked onChange={ () => {} } />],
+  ['OptionCard chosen, outline', (L) => <L.OptionCard emphasis="outline" title="Weekly" checked onChange={ () => {} } />],
+  ['OptionCard with an icon', (L) => <L.OptionCard icon="camera" title="Photos" />],
+  ['OptionCard with a swatch', (L) => <L.OptionCard media={ <L.ThemeSwatch theme="paper" /> } title="Paper" checked onChange={ () => {} } />],
+  ['OptionCard compact', (L) => <L.OptionCard compact icon="sun" title="Light" />],
+  ['OptionCard compact, chosen', (L) => <L.OptionCard compact icon="moon" title="Dark" checked onChange={ () => {} } />],
+  ['OptionCard disabled', (L) => <L.OptionCard title="Not yet" description="Opens next month." disabled />],
 ];
 
 /**
