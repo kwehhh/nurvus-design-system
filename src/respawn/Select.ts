@@ -45,6 +45,11 @@ export interface SelectProps extends ElementProps {
   renderOption?: (option: SelectOption, state: SelectOptionState) => Child;
   /** Draws the picked option inside the button instead of its label. */
   renderValue?: (option: SelectOption | undefined) => Child;
+  /**
+   * small (the default) is 32 tall, a small Button's height; medium is 40, a medium TextField's, Button's and Dropdown's,
+   * so a Select lines up in a toolbar of them (John, 19 Dec 2026: "we need to make a size 40 version").
+   */
+  size?: 'small' | 'medium';
   /** Which edge of the button the list lines up with. */
   align?: 'start' | 'end';
   /** Can't be opened. */
@@ -62,7 +67,7 @@ export interface SelectProps extends ElementProps {
 export default function Select(props: SelectProps): NurvusElement<HTMLDivElement, SelectProps> {
   return updatable(({
     options = [], value, defaultValue, onChange, label, placeholder = 'Choose…', renderOption, renderValue,
-    align = 'start', disabled = false, id = 'select', className, ...rest
+    align = 'start', size = 'small', disabled = false, id = 'select', className, ...rest
   }: SelectProps, keep) => {
     const { groups, ordered } = groupOptions(options);
     let chosen = value !== undefined ? value : defaultValue;
@@ -183,6 +188,7 @@ export default function Select(props: SelectProps): NurvusElement<HTMLDivElement
       className: classNames(className, 'select', CONSTANT.CLASS_PREFIX),
       'data-open': false,
       'data-align': align,
+      'data-size': size,
       'data-disabled': disabled || undefined,
       ...rest,
       tag: 'div',

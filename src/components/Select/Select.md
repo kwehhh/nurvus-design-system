@@ -127,3 +127,51 @@ import { Select } from '@nurvus/ui';
   options={ [{ value: 's', label: 'Small' }, { value: 'm', label: 'Medium' }, { value: 'l', label: 'Large' }] }
 />
 ```
+
+### In a Row of Fields and Buttons
+`size="medium"` makes the Select 40 tall, a medium TextField's, Button's and Dropdown's height, so a toolbar lines up. Left out it is small, 32 tall, a small Button's height (John, 19 Dec 2026: "we need to make a size 40 version and apply it").
+```jsx
+import React from 'react';
+import { Button, Layout, Select, TextField } from '@nurvus/ui';
+
+const Toolbar = () => {
+  const [period, setPeriod] = React.useState('30');
+  return (
+    <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
+      <TextField label="Search reports" hideLabel icon="search" placeholder="Search reports" />
+      <Select
+        id="period"
+        label="Period"
+        size="medium"
+        value={ period }
+        onChange={ setPeriod }
+        options={ [{ value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' }, { value: '90', label: 'Last 90 days' }] }
+      />
+      <Button type="primary">New report</Button>
+    </Layout>
+  );
+};
+<Toolbar />
+```
+
+```js respawn
+import { Button, Layout, Select, TextField } from '@nurvus/ui/respawn';
+
+// A Select keeps its own value; onChange(value) tells the app.
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  alignItems: 'center',
+  itemSpacing: 8,
+  children: [
+    TextField({ label: 'Search reports', hideLabel: true, icon: 'search', placeholder: 'Search reports' }),
+    Select({
+      id: 'period',
+      label: 'Period',
+      size: 'medium',
+      defaultValue: '30',
+      options: [{ value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' }, { value: '90', label: 'Last 90 days' }],
+    }),
+    Button({ type: 'primary', children: 'New report' }),
+  ],
+}));
+```

@@ -44,6 +44,11 @@ export interface SelectProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   renderOption?: (option: SelectOption, state: SelectOptionState) => React.ReactNode;
   /** Draws the picked option inside the button instead of its label. */
   renderValue?: (option: SelectOption | undefined) => React.ReactNode;
+  /**
+   * small (the default) is 32 tall, a small Button's height; medium is 40, a medium TextField's, Button's and Dropdown's,
+   * so a Select lines up in a toolbar of them (John, 19 Dec 2026: "we need to make a size 40 version").
+   */
+  size?: 'small' | 'medium';
   /** Which edge of the button the list lines up with. */
   align?: 'start' | 'end';
   /** Can't be opened. */
@@ -70,6 +75,7 @@ export default function Select({
   renderOption,
   renderValue,
   align = 'start',
+  size = 'small',
   disabled = false,
   id = 'select',
   className,
@@ -159,6 +165,7 @@ export default function Select({
       className={ classNames(className, 'select', CONSTANT.CLASS_PREFIX) }
       data-open={ open }
       data-align={ align }
+      data-size={ size }
       data-disabled={ disabled || undefined }
       { ...restProps }
     >

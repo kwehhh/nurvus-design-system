@@ -29,6 +29,14 @@ $select-speed: 0.12s;
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
   }
 
+  // medium: 40 tall, a medium TextField's height, so the two line up in a row (John, 19 Dec 2026). The words and the
+  // sides stay; the padding above and below grows.
+  &[data-size="medium"] .select-trigger {
+    min-height: 2.5rem;
+    padding-top: var(--space--8);
+    padding-bottom: var(--space--8);
+  }
+
   &[data-disabled] .select-trigger { opacity: $disabled-opacity; cursor: not-allowed; }
 
   .select-value {
