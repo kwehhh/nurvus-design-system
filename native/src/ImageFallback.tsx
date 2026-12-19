@@ -44,7 +44,7 @@ export default function ImageFallback({ label = 'Image not available', iconOnly 
       accessible
       accessibilityRole="image"
       accessibilityLabel={ label }
-      style={ [{ flexGrow: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', gap: s.gap, padding: s.pad, overflow: 'hidden' }, style] }
+      style={ [{ flexGrow: 1, flexShrink: 1, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', gap: s.gap, padding: s.pad, overflow: 'hidden' }, style] }
       { ...restProps }
     >
       { /* The stripes: a background (the web's is CSS), behind the icon and words. testID marks it for the look check. */ }
