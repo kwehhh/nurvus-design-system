@@ -1,4 +1,5 @@
 import React from 'react';
+import { reactHref } from '../framework';
 
 /** The docs' theme: the data-theme on <html> (ThemeSwitcher sets it), Apollo White without one, as the CSS's :root. */
 const currentTheme = () => document.documentElement.getAttribute('data-theme') || 'apollo-white';
@@ -62,8 +63,18 @@ export default function NativePreview({ code, standIn = null }) {
   );
 }
 
-/** What an example uses that @nurvus/native doesn't have yet, said instead of drawing something else. */
-export function NativeNotYet({ notYet }) {
+/**
+ * What an example uses that @nurvus/native doesn't have yet, said instead of drawing something else; or, for a part it
+ * doesn't have at all (`missing`), that, and the parts it has.
+ */
+export function NativeNotYet({ notYet, missing, has = [] }) {
+  if (missing) {
+    return (
+      <p className="dx-native-not-yet">
+        { missing } isn't in React Native yet. <code>@nurvus/native</code> has { has.map((name, i) => <React.Fragment key={ name }>{ i ? (i === has.length - 1 ? ' and ' : ', ') : '' }<a href={ reactHref(name) }>{ name }</a></React.Fragment>) } so far.
+      </p>
+    );
+  }
   return (
     <p className="dx-native-not-yet">
       Not in React Native yet: this example uses { notYet.map((what, i) => <React.Fragment key={ what }>{ i ? ', ' : '' }<code>{ what }</code></React.Fragment>) }.

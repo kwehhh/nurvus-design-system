@@ -12,8 +12,15 @@ import { reactHref } from '../framework';
 
 /** An example's Respawn code (the docs plugin's, from tools/respawn-code.mjs), if it has one. */
 const respawnOf = (component, part) => (component.respawn && component.respawn[part.code] && component.respawn[part.code].code) || undefined;
-/** An example's React Native code, or why it has none yet (tools/native-code.mjs), when @nurvus/native has the part. */
-const nativeOf = (component, part) => (component.native && component.native[part.code]) || undefined;
+/**
+ * An example's React Native code, or why it has none yet (tools/native-code.mjs); for a part @nurvus/native doesn't
+ * have, that it doesn't and which parts it has. Every live example has one, so every switch offers React Native.
+ */
+const nativeOf = (component, part) => {
+  if (!component.native) return undefined;
+  if (component.native.missing) return { missing: component.name, has: component.native.has };
+  return component.native[part.code] || undefined;
+};
 
 /**
  * A component's page. The component first (John, 13 Dec 2026, round 18: "all I see is words, and I have to scroll to

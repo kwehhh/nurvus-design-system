@@ -127,7 +127,7 @@ export default function Example({ owner, index, code: original, respawn: respawn
   );
   const preview = inNative ? (
     <div className="dx-example-preview" data-preview={ owner } data-language="native">
-      { nativeOriginal ? <NativePreview code={ nativeCode } standIn={ inReact } /> : <NativeNotYet notYet={ native.notYet } /> }
+      { nativeOriginal ? <NativePreview code={ nativeCode } standIn={ inReact } /> : <NativeNotYet { ...native } /> }
     </div>
   ) : inRespawn ? (
     <div className="dx-example-preview" data-preview={ owner } data-language="respawn">
@@ -157,7 +157,7 @@ export default function Example({ owner, index, code: original, respawn: respawn
               size="small"
               label="Code in"
               className="dx-example-language"
-              value={ (language === 'native' && !native) || (language === 'respawn' && !respawnOriginal) ? 'react' : language }
+              value={ language === 'respawn' && !respawnOriginal ? 'react' : language }
               onChange={ codeLanguage.set }
               options={ [
                 { value: 'react', label: 'React' },

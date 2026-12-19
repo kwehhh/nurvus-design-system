@@ -31,6 +31,8 @@ export default function nurvusDocs({ root }) {
     const names = fs.readdirSync(componentsDir)
       .filter((name) => sourceOf(name))
       .sort();
+    // The parts @nurvus/native has (its other exports are helpers: NurvusProvider, themes, mix…).
+    const nativeParts = names.filter((name) => nativeNames.native.has(name));
 
     const components = names.map((name) => {
       const dir = path.join(componentsDir, name);
@@ -63,8 +65,9 @@ export default function nurvusDocs({ root }) {
         parseError: doc.parseError || null,
         markdown,
         respawn: respawnForMarkdown(markdown, respawnNames),
-        // Its React Native code (tools/native-code.mjs), when @nurvus/native has this part: the React Native tab.
-        native: nativeNames.native.has(name) ? nativeForMarkdown(markdown, nativeNames) : null,
+        // Its React Native code (tools/native-code.mjs) for the React Native tab; a part @nurvus/native doesn't have yet
+        // still has the tab, which says so and names the parts it has (18 Dec 2026, John: "it should").
+        native: nativeNames.native.has(name) ? nativeForMarkdown(markdown, nativeNames) : { missing: true, has: nativeParts },
       };
     });
 
