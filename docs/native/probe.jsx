@@ -48,6 +48,7 @@ const CASES = [
   ['Checkbox neither', (L) => <L.Checkbox label="Some shots chosen" indeterminate />],
   ['Checkbox with a hint', (L) => <L.Checkbox label="Email me a copy" hint="Sent to the address on your account." />],
   ['Checkbox disabled', (L) => <L.Checkbox label="Can't change this one" checked disabled onChange={ () => {} } />],
+  ['Checkbox see-through', (L) => <L.Panel title="Groceries"><L.Layout display="flex" flexDirection="column"><L.Checkbox label="Bread" seeThrough /></L.Layout></L.Panel>],
   ['Panel with a title', (L) => <L.Panel title="Field photos"><L.Text { ...para(L) } variant="body">12 shots from today.</L.Text></L.Panel>],
   ['Panel with a subtitle and actions', (L) => <L.Panel title="Storage" subtitle="Last 30 days" actions={ <L.Button size="small" type="secondary">Manage</L.Button> }><L.Text { ...para(L) } variant="body">2.1 GB of 5 GB</L.Text></L.Panel>],
   ['Panel with a caption', (L) => <L.Panel title="Backups" caption="Updated 2 minutes ago"><L.Text { ...para(L) } variant="body">All up to date.</L.Text></L.Panel>],

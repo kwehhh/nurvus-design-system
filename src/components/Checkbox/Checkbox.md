@@ -39,3 +39,43 @@ document.getElementById('app').append(Layout({
 ```
 
 A `hint` sits under the label, and a click on it ticks the box too. Screen readers hear it once, as the description after the name; the label alone is the name.
+
+### See-Through
+`seeThrough` draws no fill in the box while it is off, so what it sits on shows through: a Panel's grey here (the boxes in the first example hold the page's colour), a coloured note in WordMe.sh. Its edge takes a tenth of the text colour, as the ground meets it directly (border-strong alone is under 3:1 on a Panel in Nether); the tick and the fill once ticked stay as they are. On a ground of your own, check the edge clears 3:1 against it. Left out, the box takes the page's colour, so it reads as a box on any ground. Added for WordMe.sh's list notes (John, 19 Dec 2026: "Stay as is, add an option for see through so that Wordme can use it").
+```jsx
+import React from 'react';
+import { Checkbox, Layout, Panel } from '@nurvus/ui';
+
+const Groceries = () => {
+  const [eggs, setEggs] = React.useState(true);
+  const [bread, setBread] = React.useState(false);
+  return (
+    <Panel title="Groceries">
+      <Layout display="flex" flexDirection="column" itemSpacing={ 8 }>
+        <Checkbox label="Eggs" seeThrough checked={ eggs } onChange={ setEggs } />
+        <Checkbox label="Bread" seeThrough checked={ bread } onChange={ setBread } />
+      </Layout>
+    </Panel>
+  );
+};
+<Groceries />
+```
+
+```js respawn
+import { Checkbox, Layout, Panel } from '@nurvus/ui/respawn';
+
+// A checkbox keeps its own tick; onChange(checked) tells the app.
+document.getElementById('app').append(Panel({
+  title: 'Groceries',
+  children: Layout({
+    display: 'flex',
+    flexDirection: 'column',
+    itemSpacing: 8,
+    children: [
+      Checkbox({ label: 'Eggs', seeThrough: true, checked: true }),
+      Checkbox({ label: 'Bread', seeThrough: true }),
+    ],
+  }),
+}));
+```
+

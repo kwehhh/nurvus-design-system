@@ -42,6 +42,15 @@
     .nurvus.icon { display: none; width: 0.875rem; height: 0.875rem; }
   }
 
+  // seeThrough: no fill while off, so a coloured card shows through (WordMe.sh's notes; John, 19 Dec 2026: "Stay as is,
+  // add an option for see through"). With no fill of its own the edge meets the ground directly, so it takes a tenth of
+  // the text colour: border-strong alone is under 3:1 on a Panel in Nether (2.92) and on a row under the pointer in four
+  // themes; this clears 3:1 on the page, a Panel and a hovered row in all nine. Hovered and ticked, as any box (below).
+  &[data-see-through] .checkbox-box {
+    border-color: color-mix(in srgb, var(--nv-border-strong) 90%, var(--nv-text));
+    background: transparent;
+  }
+
   &:hover .checkbox-box { border-color: var(--nv-text-muted); }
 
   .checkbox-input:checked + .checkbox-box,

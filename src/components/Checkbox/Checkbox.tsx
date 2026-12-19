@@ -14,6 +14,8 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   checked?: boolean;
   /** Neither: some of the things it stands for are ticked ("Select all" when some are). */
   indeterminate?: boolean;
+  /** No fill of its own while off, so the card it sits on shows through (a coloured note). Its edge takes a tenth of the text colour (it meets the ground directly), so it clears 3:1 on the page and a Panel in every theme; the tick and the fill once ticked stay as they are. */
+  seeThrough?: boolean;
   /** Called with the new value, and the event. */
   onChange?: (checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
   /** Custom class name, on the `<label>` that wraps it. */
@@ -29,6 +31,7 @@ export default function Checkbox({
   label,
   hint,
   indeterminate = false,
+  seeThrough = false,
   onChange,
   className,
   id,
@@ -43,7 +46,7 @@ export default function Checkbox({
   }, [indeterminate]);
 
   return (
-    <label className={ classNames(className, 'checkbox', CONSTANT.CLASS_PREFIX) } data-disabled={ disabled || undefined }>
+    <label className={ classNames(className, 'checkbox', CONSTANT.CLASS_PREFIX) } data-disabled={ disabled || undefined } data-see-through={ seeThrough || undefined }>
       <input
         ref={ input }
         type="checkbox"

@@ -3,6 +3,7 @@ import { Pressable, Text as RNText, View, useWindowDimensions, type GestureRespo
 import Icon from './Icon';
 import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
+import { mix } from './color';
 
 export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style' | 'onPress'> {
   /** The words beside the box. Pressing them ticks it too. */
@@ -13,6 +14,8 @@ export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style'
   checked?: boolean;
   /** Neither: some of the things it stands for are ticked ("Select all" when some are). */
   indeterminate?: boolean;
+  /** No fill of its own while off, so the card it sits on shows through (a coloured note). Its edge takes a tenth of the text colour (it meets the ground directly), so it clears 3:1 on the page and a Panel in every theme; the tick and the fill once ticked stay as they are. */
+  seeThrough?: boolean;
   /** Called with the new value, and the event. */
   onChange?: (checked: boolean, event: GestureResponderEvent) => void;
   /** React Native styles for the row, after NURVUS's. */
@@ -31,7 +34,7 @@ const BOX = 20;
  * press anywhere on it ticks the box. Screen readers hear a checkbox named by
  * its label, with the hint as its description, and "mixed" when it is neither.
  */
-export default function Checkbox({ label, hint, checked, indeterminate = false, onChange, disabled, style, ...restProps }: CheckboxProps) {
+export default function Checkbox({ label, hint, checked, indeterminate = false, seeThrough = false, onChange, disabled, style, ...restProps }: CheckboxProps) {
   const { colors } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
@@ -61,7 +64,7 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
             <View
               style={ [
                 { width: BOX, height: BOX, borderRadius: 4, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-                filled ? { borderColor: colors['accent-fill'], backgroundColor: colors['accent-fill'] } : { borderColor: hovered && !disabled ? colors['text-muted'] : colors['border-strong'], backgroundColor: colors.bg },
+                filled ? { borderColor: colors['accent-fill'], backgroundColor: colors['accent-fill'] } : { borderColor: hovered && !disabled ? colors['text-muted'] : seeThrough ? mix(colors['border-strong'], colors.text, 0.9) : colors['border-strong'], backgroundColor: seeThrough ? 'transparent' : colors.bg },
                 focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
               ] }
             >
