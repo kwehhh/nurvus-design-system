@@ -91,11 +91,13 @@ function TierDemo() {
   );
 }
 
+// What uses each corner, as the parts measure (Spacing and Sizes). The sizes off this scale, 6 (a small Menu row) and 10
+// (a small Button), are on Corners with their reasons.
 const RADIUS = [
   { id: '2', use: 'Bars, small marks' },
-  { id: '4', use: 'Inputs inside dense UI' },
-  { id: '8', use: 'Buttons, fields, menus' },
-  { id: '12', use: 'Cards, panels, tables' },
+  { id: '4', use: 'A button inside a field' },
+  { id: '8', use: 'Fields at every size, a mini Button' },
+  { id: '12', use: 'Buttons from medium up, medium Menu rows, cards, panels' },
   { id: 'full', use: 'Pills: tags, avatars' },
 ];
 
