@@ -24,3 +24,5 @@ export { default as Progress } from './Progress';
 export type { ProgressProps, ProgressSize, ProgressStatus } from './Progress';
 export { default as Checkbox } from './Checkbox';
 export type { CheckboxProps } from './Checkbox';
+export { default as Panel } from './Panel';
+export type { PanelPadding, PanelProps, PanelTitleLevel } from './Panel';

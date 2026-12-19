@@ -55,6 +55,10 @@ const PARTS = {
     nativeOnly: { style: 'React Native styles, where the web has className' },
     typeDiffers: { onChange: "its second argument, the event: a press (GestureResponderEvent) on a phone, the <input>'s change on the web; the first, the new value, is the same" },
   },
+  Panel: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   Layout: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
