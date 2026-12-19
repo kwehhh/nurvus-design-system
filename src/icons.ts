@@ -86,6 +86,10 @@ const DEFS = {
   // Things
   file: [path('M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'), path('M14 3v5h5')],
   folder: [path('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z')],
+  // A note: the file with three lines of writing (19 Dec 2026, WordMe.sh's Notes).
+  note: [path('M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'), path('M14 3v5h5M9 9h2M9 13h6M9 17h6')],
+  // An archive box: a lid, the box under it, a handle slot (19 Dec 2026, WordMe.sh's Archive).
+  archive: [rect(3, 4, 18, 5), path('M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4')],
   image: [rect(3, 4, 18, 16), circle(9, 10, 1.5), path('M21 15l-5-5L6 20')],
   // A picture that can't be shown (17 Dec 2026, for ImageFallback, from WordMe.sh): image with eye-off's slash. The frame's
   // ends meet the slash where it crosses the corner curves; the hill breaks around it; no sun (a smudge by the slash at 16-20).
@@ -102,6 +106,8 @@ const DEFS = {
   bell: [path('M18 14v-5a6 6 0 0 0-12 0v5l-2 2h16z'), path('M10 19a2 2 0 0 0 4 0')],
   calendar: [rect(3, 5, 18, 16), path('M3 10h18M8 3v4M16 3v4')],
   clock: [ring, path('M12 7v5l3 2')],
+  // An alarm clock: a smaller face with two bells and two feet (19 Dec 2026, WordMe.sh's Reminders).
+  alarm: [circle(12, 13, 7), path('M12 10v3l2 2M4 5l3-2M20 5l-3-2M7 19l-2 2M17 19l2 2')],
   globe: [ring, path('M3 12h18'), path('M12 3c-2.5 2.5-3.8 5.5-3.8 9s1.3 6.5 3.8 9c2.5-2.5 3.8-5.5 3.8-9S14.5 5.5 12 3z')],
   'map-pin': [path('M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z'), circle(12, 9.5, 2.5)],
   tag: [path('M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9z'), dot(8, 8)],

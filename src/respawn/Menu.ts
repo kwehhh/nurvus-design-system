@@ -73,6 +73,12 @@ interface MenuBaseProps extends ElementProps {
   /** Navigation: the chevron before the title ('start', the default, with a guide line down the items) or after it ('end'); either way the wings, down when closed and up when open. */
   chevron?: 'start' | 'end';
   /**
+   * Navigation: how the current page's row is marked. 'bar' (the default): its tint and a small accent bar beside it, as
+   * GitHub Primer's NavList. 'outline': its tint and a thin accent edge round it, no bar (WordMe.sh's; John, 19 Dec 2026:
+   * "instead of having the left pipe on the left of the text, we have the background with the border").
+   */
+  currentStyle?: 'bar' | 'outline';
+  /**
    * Navigation and actions: how tall the rows are. 'small' (the default): 28, 14px words, for a desk sidebar with many
    * links. 'medium': 40, 16px words, a medium Button's height, for a menu of a few places. On a touch screen small rows
    * grow to 40 too, their words and corners as they are (a finger needs 40; the 2px between rows stays dead). Sizes: metrics.json.
@@ -112,12 +118,12 @@ export type { MenuTreeItem };
 export default function Menu(props: MenuProps = { sections: [] }): NurvusElement<HTMLElement, MenuProps> {
   const kind = menuKind(props || {});
   if (kind === 'tree') {
-    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, size: _sz, ...tree } = props;
+    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, currentStyle: _cs, size: _sz, ...tree } = props;
     return MenuTree(tree as MenuTreeBaseProps) as any;
   }
   if (kind === 'actions') return MenuActions(props as MenuListProps) as any;
   return updatable<HTMLElement, MenuListProps>(({
-    kind: _kind, sections = [], current, defaultOpen = true, onToggle, onNavigate, chevron = 'start', size = 'small', label = 'Pages', id = 'menu', className, ...rest
+    kind: _kind, sections = [], current, defaultOpen = true, onToggle, onNavigate, chevron = 'start', currentStyle = 'bar', size = 'small', label = 'Pages', id = 'menu', className, ...rest
   }: MenuListProps, keep) => {
     // As in React: defaultOpen, and the current page's section and group always open.
     const open: Record<string, boolean> = menuOpenState(sections, current, defaultOpen);
@@ -228,6 +234,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
       'aria-label': label,
       'data-kind': 'nav',
       'data-chevron': chevron,
+      'data-current-style': currentStyle === 'outline' ? 'outline' : undefined,
       'data-size': size,
       ...others,
       events: {

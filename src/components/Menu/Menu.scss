@@ -257,6 +257,14 @@ $menu-speed: 0.3s;
     }
   }
 
+  // currentStyle="outline": the current page's row keeps its tint and takes a thin accent edge round it instead of the
+  // bar beside it (WordMe.sh's; John, 19 Dec 2026). The edge is a shadow inside the row, so nothing moves.
+  &[data-current-style="outline"] .menu-item[data-active="true"] {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nv-accent) 24%, transparent);
+
+    &::before { content: none; }
+  }
+
   // A nested group (an item with its own items, round 11): a row like the
   // items around it, a little in, so its title reads as one of them.
   li > .menu-section {

@@ -80,9 +80,9 @@ import { Menu } from '@nurvus/ui';
     onNavigate={ (href, event) => event.preventDefault() }
     sections={ [
       { id: 'places', items: [
-        { label: 'Notes', href: '#/notes', icon: 'file' },
-        { label: 'Reminders', href: '#/reminders', icon: 'clock' },
-        { label: 'Archive', href: '#/archive', icon: 'folder' },
+        { label: 'Notes', href: '#/notes', icon: 'note' },
+        { label: 'Reminders', href: '#/reminders', icon: 'alarm' },
+        { label: 'Archive', href: '#/archive', icon: 'archive' },
         { label: 'Trash', href: '#/trash', icon: 'delete' },
       ] },
       { title: 'Labels', collapsible: false, items: [
@@ -93,6 +93,51 @@ import { Menu } from '@nurvus/ui';
     ] }
   />
 </div>
+```
+
+### The Current Page: a Bar or an Outline
+`currentStyle` says how the current page's row is marked. `'bar'`, the default: its tint and a small accent bar beside it. `'outline'`: its tint and a thin accent edge round it, no bar, for an app whose own buttons and fields are outlined (WordMe.sh's side menu). Either way the words go from grey to the text's color and screen readers hear "current page"; only the mark changes.
+```jsx
+import { Menu } from '@nurvus/ui';
+
+<div style={ { maxWidth: 260 } }>
+  <Menu
+    size="medium"
+    currentStyle="outline"
+    current="#/notes"
+    onNavigate={ (href, event) => event.preventDefault() }
+    sections={ [
+      { id: 'places', items: [
+        { label: 'Notes', href: '#/notes', icon: 'note' },
+        { label: 'Reminders', href: '#/reminders', icon: 'alarm' },
+        { label: 'Archive', href: '#/archive', icon: 'archive' },
+        { label: 'Trash', href: '#/trash', icon: 'delete' },
+      ] },
+    ] }
+  />
+</div>
+```
+
+```js respawn
+import { Menu, spawn } from '@nurvus/ui/respawn';
+
+const menu = Menu({
+  size: 'medium',
+  currentStyle: 'outline',
+  current: '#/notes',
+  // Respawn: move the mark yourself, the page doesn't change here.
+  onNavigate: (href, event) => { event.preventDefault(); menu.update({ current: href }); },
+  sections: [
+    { id: 'places', items: [
+      { label: 'Notes', href: '#/notes', icon: 'note' },
+      { label: 'Reminders', href: '#/reminders', icon: 'alarm' },
+      { label: 'Archive', href: '#/archive', icon: 'archive' },
+      { label: 'Trash', href: '#/trash', icon: 'delete' },
+    ] },
+  ],
+});
+
+document.getElementById('app').append(spawn({ tag: 'div', style: { maxWidth: 260 }, children: [menu] }));
 ```
 
 ### Nested Groups

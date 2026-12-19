@@ -89,6 +89,12 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
    */
   chevron?: 'start' | 'end';
   /**
+   * Navigation: how the current page's row is marked. 'bar' (the default): its tint and a small accent bar beside it, as
+   * GitHub Primer's NavList. 'outline': its tint and a thin accent edge round it, no bar (WordMe.sh's; John, 19 Dec 2026:
+   * "instead of having the left pipe on the left of the text, we have the background with the border").
+   */
+  currentStyle?: 'bar' | 'outline';
+  /**
    * Navigation and actions: how tall the rows are. 'small' (the default): 28, 14px words, for a desk sidebar with many
    * links. 'medium': 40, 16px words, a medium Button's height, for a menu of a few places. On a touch screen small rows
    * grow to 40 too, their words and corners as they are (a finger needs 40; the 2px between rows stays dead). Sizes: metrics.json.
@@ -145,6 +151,7 @@ function MenuNav({
   onToggle,
   onNavigate,
   chevron = 'start',
+  currentStyle = 'bar',
   size = 'small',
   label,
   id = 'menu',
@@ -173,6 +180,7 @@ function MenuNav({
       aria-label={ label }
       data-kind="nav"
       data-chevron={ chevron }
+      data-current-style={ currentStyle === 'outline' ? 'outline' : undefined }
       data-size={ size }
       { ...restProps }
       onKeyDown={ (e) => { menuKeydown(e.nativeEvent, e.currentTarget); if (onKeyDown) onKeyDown(e); } }

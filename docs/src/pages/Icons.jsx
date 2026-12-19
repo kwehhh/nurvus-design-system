@@ -16,10 +16,10 @@ const GROUPS = [
   ['Navigation', ['menu', 'close', 'home', 'panel-left', 'chevron-down', 'chevron-up', 'chevron-left', 'chevron-right', 'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down', 'chevron-up-down', 'external-link', 'more-horizontal', 'more-vertical', 'maximize', 'minimize']],
   ['Actions', ['add', 'remove', 'edit', 'copy', 'delete', 'download', 'upload', 'search', 'filter', 'sliders', 'settings', 'refresh', 'undo', 'redo', 'share', 'play', 'pause', 'sign-out', 'save', 'zoom-in', 'zoom-out', 'scissors', 'crop', 'move', 'flip-horizontal', 'flip-vertical', 'rotate-cw', 'rotate-ccw']],
   ['Status', ['check', 'info', 'warning', 'error', 'help', 'circle', 'check-circle', 'add-circle', 'alert-circle', 'shield-check']],
-  ['People and Time', ['user', 'users', 'mail', 'bell', 'calendar', 'clock', 'globe', 'map-pin', 'navigate', 'compass']],
+  ['People and Time', ['user', 'users', 'mail', 'bell', 'calendar', 'clock', 'alarm', 'globe', 'map-pin', 'navigate', 'compass']],
   ['Talk and Capture', ['chat', 'chat-filled', 'chats', 'phone', 'smartphone', 'radio', 'camera', 'video']],
   ['Work and Places', ['briefcase', 'building', 'storefront', 'hammer']],
-  ['Things', ['file', 'folder', 'image', 'image-off', 'layers', 'grid', 'list', 'align-left', 'tag', 'bookmark', 'star', 'heart', 'eye', 'eye-off', 'lock', 'unlock', 'link']],
+  ['Things', ['file', 'note', 'folder', 'archive', 'image', 'image-off', 'layers', 'grid', 'list', 'align-left', 'tag', 'bookmark', 'star', 'heart', 'eye', 'eye-off', 'lock', 'unlock', 'link']],
   ['Theme and Code', ['sun', 'moon', 'contrast', 'palette', 'sparkles', 'zap', 'code', 'terminal']],
   ['Tab Bar (Ionicons)', ['tab-today', 'tab-add', 'tab-briefcase', 'tab-chats', 'tab-settings', 'tab-compass']],
 ];
