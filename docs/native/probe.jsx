@@ -66,6 +66,16 @@ const CASES = [
   ['OptionCard compact', (L) => <L.OptionCard compact icon="sun" title="Light" />],
   ['OptionCard compact, chosen', (L) => <L.OptionCard compact icon="moon" title="Dark" checked onChange={ () => {} } />],
   ['OptionCard disabled', (L) => <L.OptionCard title="Not yet" description="Opens next month." disabled />],
+  ['TextField', (L) => <L.TextField label="Title" placeholder="Untitled note" />],
+  ['TextField with a hint', (L) => <L.TextField label="Email" type="email" placeholder="you@example.com" hint="We only write about your account." />],
+  ['TextField with an error', (L) => <L.TextField label="Email" type="email" defaultValue="me@" error="That email is missing its end." />],
+  ['TextField search', (L) => <L.TextField label="Search notes" hideLabel icon="search" placeholder="Search notes" />],
+  ...['small', 'large'].map((size) => [`TextField ${size}`, (L) => <L.TextField size={ size } label="Title" placeholder="Untitled note" />]),
+  ['TextField round with a button', (L) => <L.TextField shape="round" label="Search notes" hideLabel icon="search" defaultValue="paper" action={ { icon: 'close', label: 'Clear the search', onClick: () => {} } } />],
+  ['TextField password', (L) => <L.TextField type="password" label="Password" defaultValue="correct horse" />],
+  ['TextField read only', (L) => <L.TextField readOnly label="Invite link" defaultValue="wordme.sh/join" />],
+  ['TextField disabled', (L) => <L.TextField disabled label="Title" placeholder="Untitled note" />],
+  ['TextField several lines', (L) => <L.TextField multiline label="Note" placeholder="Write something" />],
 ];
 
 /**

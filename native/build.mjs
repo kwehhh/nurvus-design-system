@@ -6,6 +6,7 @@
  *   ../src/themes/<id>.json (every theme)      ->  src/shared/themes.ts   (id, name, mode and colour roles of each)
  *   ../src/styles/type.json                    ->  src/shared/type.json   (the type roles and font stacks)
  *   ../src/components/Button/metrics.json      ->  src/shared/metrics.json (Button's sizes)
+ *   ../src/components/TextField/metrics.json   ->  src/shared/textFieldMetrics.json (TextField's box and its button)
  *   ../src/components/Button/iconAlone.ts      ->  src/shared/iconAlone.ts (an icon alone is square)
  *   ../src/components/Button/iconLook.ts       ->  src/shared/iconLook.ts  (a leading icon's size and line)
  *   ../src/components/Badge/badgeText.ts       ->  src/shared/badgeText.ts (the count, or "99+")
@@ -79,6 +80,7 @@ const outputs = [
   { file: 'themes.ts', text: themesFile },
   { file: 'type.json', text: () => read('src/styles/type.json') },
   { file: 'metrics.json', text: () => read('src/components/Button/metrics.json') },
+  { file: 'textFieldMetrics.json', text: () => read('src/components/TextField/metrics.json') },
   { file: 'iconAlone.ts', text: () => header('src/components/Button/iconAlone.ts') + read('src/components/Button/iconAlone.ts') },
   { file: 'iconLook.ts', text: () => header('src/components/Button/iconLook.ts') + read('src/components/Button/iconLook.ts') },
   { file: 'badgeText.ts', text: () => header('src/components/Badge/badgeText.ts') + read('src/components/Badge/badgeText.ts') },

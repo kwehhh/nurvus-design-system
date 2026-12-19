@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Platform, Pressable, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Icon from './Icon';
 import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { touch } from './touch';
 
 export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style' | 'onPress'> {
   /** The words beside the box. Pressing them ticks it too. */
@@ -24,7 +25,6 @@ export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style'
 // the row is 44 tall: 12 above and below the box (the web's pointer: coarse; a phone always is one).
 const BOX = 20;
 // (No DOM types here: on the web, react-native-web's page has matchMedia on globalThis.)
-const touch = (): boolean => Platform.OS !== 'web' || !!(globalThis as { matchMedia?: (q: string) => { matches: boolean } }).matchMedia?.('(pointer: coarse)').matches;
 
 /**
  * A checkbox, drawn: the whole row (box and words) is one press target, so a

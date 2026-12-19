@@ -32,3 +32,5 @@ export { default as ThemeSwatch } from './ThemeSwatch';
 export type { ThemeSwatchProps, ThemeSwatchSize } from './ThemeSwatch';
 export { default as OptionCard } from './OptionCard';
 export type { OptionCardEmphasis, OptionCardProps } from './OptionCard';
+export { default as TextField } from './TextField';
+export type { TextFieldAction, TextFieldProps, TextFieldShape, TextFieldSize, TextFieldType } from './TextField';

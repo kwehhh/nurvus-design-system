@@ -72,6 +72,14 @@ const PARTS = {
     nativeOnly: { style: 'React Native styles, where the web has className' },
     typeDiffers: { onChange: "its second argument, the event: a press (GestureResponderEvent) on a phone, the <input>'s change on the web; the first, the value, is the same" },
   },
+  TextField: {
+    webOnly: {},
+    nativeOnly: { disabled: "the web's is the <input>'s own, passed through; a TextInput has none (it has editable), so the part names it" },
+    typeDiffers: {
+      style: 'on the wrapper either way: CSS on the web, React Native styles on a phone',
+      type: "the web takes any <input> type; a phone has its keyboards: text, password (Show and Hide), email, tel, number, url, search",
+    },
+  },
   Layout: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
