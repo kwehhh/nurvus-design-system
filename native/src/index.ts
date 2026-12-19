@@ -16,3 +16,5 @@ export { default as Layout } from './Layout';
 export type { LayoutProps, LegacySpacing, Spacing } from './Layout';
 export { default as Icon } from './Icon';
 export type { IconName, IconProps } from './Icon';
+export { default as Tag } from './Tag';
+export type { TagProps, TagTone } from './Tag';
