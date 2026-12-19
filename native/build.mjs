@@ -7,6 +7,7 @@
  *   ../src/styles/type.json                    ->  src/shared/type.json   (the type roles and font stacks)
  *   ../src/components/Button/metrics.json      ->  src/shared/metrics.json (Button's sizes)
  *   ../src/components/TextField/metrics.json   ->  src/shared/textFieldMetrics.json (TextField's box and its button)
+ *   ../tools/vars.json (its --shadow---*)      ->  src/shared/shadows.json (the shadows, as CSS: React Native's boxShadow)
  *   ../src/components/Button/iconAlone.ts      ->  src/shared/iconAlone.ts (an icon alone is square)
  *   ../src/components/Button/iconLook.ts       ->  src/shared/iconLook.ts  (a leading icon's size and line)
  *   ../src/components/Badge/badgeText.ts       ->  src/shared/badgeText.ts (the count, or "99+")
@@ -36,6 +37,14 @@ if (!['copy', 'check', 'build'].includes(mode)) {
 
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const header = (from) => `// COPIED by native/build.mjs from NURVUS's ${from}, as it is. Do not edit: change ${from}, then \`npm run copy\` in native/.\n`;
+
+/** The shadows (--shadow---xs … --shadow---3-xl in tools/vars.json), by size: CSS box-shadows, as React Native's boxShadow takes them. */
+const shadowsFile = () => {
+  const vars = JSON.parse(read('tools/vars.json'));
+  const shadows = Object.fromEntries(Object.entries(vars).filter(([k]) => k.startsWith('--shadow---')).map(([k, v]) => [k.slice('--shadow---'.length), v]));
+  if (!shadows.xl) throw new Error('tools/vars.json has no --shadow---xl');
+  return `${JSON.stringify(shadows, null, 2)}\n`;
+};
 
 /** Every theme, in NURVUS's order: what NurvusProvider offers. */
 const themesFile = () => {
@@ -81,6 +90,7 @@ const outputs = [
   { file: 'type.json', text: () => read('src/styles/type.json') },
   { file: 'metrics.json', text: () => read('src/components/Button/metrics.json') },
   { file: 'textFieldMetrics.json', text: () => read('src/components/TextField/metrics.json') },
+  { file: 'shadows.json', text: shadowsFile },
   { file: 'iconAlone.ts', text: () => header('src/components/Button/iconAlone.ts') + read('src/components/Button/iconAlone.ts') },
   { file: 'iconLook.ts', text: () => header('src/components/Button/iconLook.ts') + read('src/components/Button/iconLook.ts') },
   { file: 'badgeText.ts', text: () => header('src/components/Badge/badgeText.ts') + read('src/components/Badge/badgeText.ts') },

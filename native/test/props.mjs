@@ -80,6 +80,10 @@ const PARTS = {
       type: "the web takes any <input> type; a phone has its keyboards: text, password (Show and Hide), email, tel, number, url, search",
     },
   },
+  Sheet: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   Layout: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
@@ -102,7 +106,10 @@ const importer = (importPath, name, file) => {
   return typeof source === 'string' && source.startsWith('.') ? fsImporter(importPath, name, file) : null;
 };
 const read = (file) => {
-  const docs = parse(fs.readFileSync(file, 'utf8'), { filename: file, importer });
+  // A part that draws into <body> (the web Sheet) returns ReactDOM.createPortal(element, …), which react-docgen does
+  // not take for a component; read it as returning the element, for its props only (19 Dec 2026).
+  const source = fs.readFileSync(file, 'utf8').replace(/ReactDOM\.createPortal\((\w+),[^)]*\)/g, '$1');
+  const docs = parse(source, { filename: file, importer });
   return docs[0]?.props ?? {};
 };
 /** A prop's type, the same way for both sides: a union's members sorted, else its name. */

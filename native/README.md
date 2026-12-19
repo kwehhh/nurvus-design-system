@@ -5,15 +5,15 @@ The NURVUS design system for React Native: iPhone, Android, and the web through 
 with React Native's own views instead of HTML and CSS. Every component page on [design.nurvus.ai](https://design.nurvus.ai/)
 shows each example in React Native too: pick **React Native** above its code.
 
-So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard and TextField**. More parts follow the same way, one at a time (19 Dec 2026, for the WordMe.sh app: Menu, Sheet).
+So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField and Sheet**. More parts follow the same way, one at a time (19 Dec 2026, for the WordMe.sh app: Menu).
 
 ## Add it
 
 ```bash
-npm install @nurvus/native react-native-svg
+npm install @nurvus/native react-native-svg react-native-safe-area-context
 ```
 
-It needs React 18 or newer, React Native 0.76 or newer (Expo SDK 52 or newer), and react-native-svg 15 (for the icons).
+It needs React 18 or newer, React Native 0.76 or newer (Expo SDK 52 or newer), react-native-svg 15 (for the icons) and react-native-safe-area-context 4 or newer (Sheet keeps clear of the home bar; an Expo app has it, and Expo Router its SafeAreaProvider; without the provider, Sheet takes no insets).
 
 ```jsx
 import { NurvusProvider, Button, Badge, Layout, Text } from '@nurvus/native';

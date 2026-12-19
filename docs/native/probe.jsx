@@ -92,7 +92,23 @@ const FONT_CASES = [
   ['sans given, mono left as NURVUS\'s', PER_WEIGHT, <Native.Text variant="mono">0.1.0</Native.Text>, 'JetBrains Mono', '400'],
 ];
 
+/**
+ * Cases that cover the screen (a Sheet: over the page, in <body>), so they can't stand side by side: each is drawn
+ * alone and open, ?screen=<name>&side=web|native, and the browser script measures the sheet itself on each side.
+ */
+const SCREEN_CASES = [
+  ['Sheet', (L) => <L.Sheet visible title="Request changes"><L.Text { ...para(L) } variant="body">Tell the office what to change.</L.Text></L.Sheet>],
+  ['Sheet of actions, no title', (L) => <L.Sheet visible variant="action" label="Photo actions"><L.Text { ...para(L) } variant="body">Share or delete this photo.</L.Text></L.Sheet>],
+  ['Sheet from the right', (L) => <L.Sheet visible side="right" title="Notifications"><L.Text { ...para(L) } variant="body">Nothing new.</L.Text></L.Sheet>],
+];
+const params = new URLSearchParams(window.location.search);
+const screen = SCREEN_CASES.find(([name]) => name === params.get('screen'));
+
 function Probe() {
+  if (screen) {
+    const [name, draw] = screen;
+    return <Native.NurvusProvider theme={ theme }><div data-screen={ name }>{ draw(params.get('side') === 'native' ? Native : Web) }</div></Native.NurvusProvider>;
+  }
   return (
     <Native.NurvusProvider theme={ theme }>
       { CASES.map(([name, draw]) => (
@@ -101,6 +117,7 @@ function Probe() {
           <div className="side" data-side="native"><Native.Layout>{ draw(Native) }</Native.Layout></div>
         </div>
       )) }
+      { SCREEN_CASES.map(([name]) => <div key={ name } hidden data-screen-case={ name } />) }
       { FONT_CASES.map(([name, fonts, part, family, weight]) => (
         <div className="case" key={ name } data-font-case={ name } data-family={ family } data-weight={ weight }>
           <Native.NurvusProvider theme={ theme } fonts={ fonts }>{ part }</Native.NurvusProvider>
