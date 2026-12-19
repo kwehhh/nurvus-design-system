@@ -53,6 +53,9 @@ const CASES = [
   ['Panel with a caption', (L) => <L.Panel title="Backups" caption="Updated 2 minutes ago"><L.Text { ...para(L) } variant="body">All up to date.</L.Text></L.Panel>],
   ['Panel padding small', (L) => <L.Panel padding="small"><L.Text { ...para(L) } variant="body">A smaller card.</L.Text></L.Panel>],
   ['Panel padding none', (L) => <L.Panel padding="none" caption="Full bleed"><L.Text { ...para(L) } variant="body">Edge to edge.</L.Text></L.Panel>],
+  ...['small', 'medium', 'large'].map((size) => [`ImageFallback ${size}`, (L) => <L.ImageFallback size={ size } />]),
+  ['ImageFallback icon only', (L) => <L.ImageFallback iconOnly />],
+  ['ImageFallback with its own words', (L) => <L.ImageFallback label="Image not available (offline?)" />],
 ];
 
 /**
