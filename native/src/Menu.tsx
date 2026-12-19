@@ -243,7 +243,11 @@ function MenuNav({
   );
 }
 
-/** A section that doesn't fold: no title (its items always show), or collapsible false (its title a label). */
+/**
+ * A section that doesn't fold: no title (its items always show), or collapsible false (its title a label). Screen
+ * readers hear a titled one as a group by its title (the web's role="group"); on a phone the title is a heading too, so
+ * VoiceOver's and TalkBack's heading jumps find it.
+ */
 function NavPlain({ ctx, section, sid }: { ctx: NavContext; section: MenuSection; sid: string }) {
   const { colors, fonts, rows, current } = ctx;
   const titled = section.title !== undefined && section.title !== null;
@@ -257,7 +261,7 @@ function NavPlain({ ctx, section, sid }: { ctx: NavContext; section: MenuSection
         section.href ? (
           <Title ctx={ ctx } href={ section.href } active={ current === section.href } nested={ false } padLeft={ TITLE_IN }>{ section.title }</Title>
         ) : (
-          <RNText role="heading" style={ [label, { paddingTop: 4, paddingBottom: 4, paddingRight: rows.paddingEnd, paddingLeft: TITLE_IN }] }>{ section.title }</RNText>
+          <RNText role={ Platform.OS === 'web' ? undefined : 'heading' } style={ [label, { paddingTop: 4, paddingBottom: 4, paddingRight: rows.paddingEnd, paddingLeft: TITLE_IN }] }>{ section.title }</RNText>
         )
       ) : null }
       <View nativeID={ `${ctx.id}-${sid}` }>
@@ -541,7 +545,9 @@ function ActionRow({ item, rows, colors, fonts }: { item: MenuItem; rows: Rows; 
     <Pressable
       role={ role }
       aria-checked={ choice ? !!item.checked : undefined }
-      aria-disabled={ off || undefined }
+      // Disabled, it stays in the list and in reach (as the web's aria-disabled row), so people still find it.
+      disabled={ off }
+      tabIndex={ 0 }
       onPress={ (e) => { if (!off && item.onSelect) item.onSelect(e); } }
       style={ (state) => {
         const { hovered, pressed, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
