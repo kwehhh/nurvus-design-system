@@ -37,6 +37,11 @@ export function nativeExports(root) {
 
 /** The props a phone has no use for, by part (native/test/props.mjs lists why). */
 const WEB_ONLY = { '*': ['className', 'href', 'htmlType', 'target', 'rel'] };
+/**
+ * A prop value only the web part has yet, by part: the docs say so instead of drawing something else (19 Dec 2026: the
+ * native Menu draws navigation and actions; its tree is not in React Native yet).
+ */
+const WEB_ONLY_VALUES = { Menu: { kind: ['tree'] } };
 const HEADING = /^h([1-6])$/;
 /** Web CSS with no React Native style: a phone ignores it, so the docs would draw what an app never does. */
 const WEB_CSS = { textOverflow: 'numberOfLines', whiteSpace: 'numberOfLines', wordBreak: null, overflowWrap: null, cursor: null, transition: null, gridTemplateColumns: null, gridTemplateRows: null, float: null };
@@ -90,7 +95,9 @@ export function nativeCode(source, { native, ui }) {
       for (const attr of node.attributes) {
         if (attr.type !== 'JSXAttribute' || attr.name.type !== 'JSXIdentifier') continue;
         const name = attr.name.name;
+        const literal = attr.value && attr.value.type === 'StringLiteral' ? attr.value.value : null;
         if (WEB_ONLY['*'].includes(name)) notYet.add(`${tag} ${name}`);
+        else if (literal !== null && WEB_ONLY_VALUES[tag]?.[name]?.includes(literal)) notYet.add(`${tag} ${name}="${literal}"`);
         else if (name === 'onClick') edits.push([attr.name.start, attr.name.end, 'onPress']);
         else if (name === 'as' && tag === 'Text') {
           const value = attr.value && attr.value.type === 'StringLiteral' ? attr.value.value : null;

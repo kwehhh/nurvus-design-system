@@ -21,9 +21,9 @@ Sections open and close with the chevron (or the whole heading, when it isn't a 
 
 Under the pointer an item takes `surface-hover`. The current page's item answers too: the text's 8% over its accent-soft, so every item shows the pointer, the current one included (John, 8 Dec 2026, of a sidebar in a dark theme: "dosnt show a hover state").
 ```jsx
-import { Menu } from '@nurvus/ui';
+import { Layout, Menu } from '@nurvus/ui';
 
-<div style={ { maxWidth: 260 } }>
+<Layout style={ { maxWidth: 260 } }>
   <Menu
     current="#/settings/billing"
     onNavigate={ (href, event) => event.preventDefault() }
@@ -39,7 +39,7 @@ import { Menu } from '@nurvus/ui';
       ] },
     ] }
   />
-</div>
+</Layout>
 ```
 
 ### Medium Rows
@@ -49,9 +49,9 @@ import { Menu } from '@nurvus/ui';
 
 The sizes are design data, in `@nurvus/ui/metrics/menu.json`, so an app that is not on the web (React Native) draws the same rows.
 ```jsx
-import { Menu } from '@nurvus/ui';
+import { Layout, Menu } from '@nurvus/ui';
 
-<div style={ { maxWidth: 260 } }>
+<Layout style={ { maxWidth: 260 } }>
   <Menu
     size="medium"
     current="#/notes"
@@ -65,15 +65,15 @@ import { Menu } from '@nurvus/ui';
       ] },
     ] }
   />
-</div>
+</Layout>
 ```
 
 ### An App's Side Menu
 A section with no `title` draws no heading, and its items always show: an app's places at the top (Notes, Reminders, Archive, Trash). `collapsible: false` keeps a titled section open, its title a label with no chevron ("Labels"). Either way there is no chevron, so no guide line: the items start where a heading's words do. Items in navigation take an `icon` too, 16 and muted, 8 from the words.
 ```jsx
-import { Menu } from '@nurvus/ui';
+import { Layout, Menu } from '@nurvus/ui';
 
-<div style={ { maxWidth: 260 } }>
+<Layout style={ { maxWidth: 260 } }>
   <Menu
     size="medium"
     current="#/notes"
@@ -92,15 +92,15 @@ import { Menu } from '@nurvus/ui';
       ] },
     ] }
   />
-</div>
+</Layout>
 ```
 
 ### The Current Page: a Bar or an Outline
 `currentStyle` says how the current page's row is marked. `'bar'`, the default: its tint and a small accent bar beside it. `'outline'`: its tint and a thin accent edge round it, no bar, for an app whose own buttons and fields are outlined (WordMe.sh's side menu). Either way the words go from grey to the text's color and screen readers hear "current page"; only the mark changes.
 ```jsx
-import { Menu } from '@nurvus/ui';
+import { Layout, Menu } from '@nurvus/ui';
 
-<div style={ { maxWidth: 260 } }>
+<Layout style={ { maxWidth: 260 } }>
   <Menu
     size="medium"
     currentStyle="outline"
@@ -115,7 +115,7 @@ import { Menu } from '@nurvus/ui';
       ] },
     ] }
   />
-</div>
+</Layout>
 ```
 
 ```js respawn
@@ -143,9 +143,9 @@ document.getElementById('app').append(spawn({ tag: 'div', style: { maxWidth: 260
 ### Nested Groups
 Any item can have its own `items`, as deep as you like (Tree's shape): it becomes a group that opens and closes like a section, its chevron between the guide line and the words, its title lined up with the items around it, and its own guide line under it. With an `href` its title is a link too. → opens a group and ← closes it, or goes up to the one it is in. The current page opens every group it is in; `defaultOpen` and `onToggle` use the group's `id` (or its section's id and its label: "components-forms").
 ```jsx
-import { Menu } from '@nurvus/ui';
+import { Layout, Menu } from '@nurvus/ui';
 
-<div style={ { maxWidth: 260 } }>
+<Layout style={ { maxWidth: 260 } }>
   <Menu
     id="nested-example"
     label="Docs"
@@ -165,15 +165,15 @@ import { Menu } from '@nurvus/ui';
       ] },
     ] }
   />
-</div>
+</Layout>
 ```
 
 ### Some Sections Closed
 Start with some sections closed: `defaultOpen` takes a map of section ids (the title as a slug, or the section's own `id`).
 ```jsx
-import { Menu } from '@nurvus/ui';
+import { Layout, Menu } from '@nurvus/ui';
 
-<div style={ { maxWidth: 260 } }>
+<Layout style={ { maxWidth: 260 } }>
   <Menu
     id="closed-example"
     defaultOpen={ { reports: false } }
@@ -183,19 +183,19 @@ import { Menu } from '@nurvus/ui';
       { title: 'Reports', items: [{ label: 'Weekly', href: '#/r/week' }, { label: 'Monthly', href: '#/r/month' }] },
     ] }
   />
-</div>
+</Layout>
 ```
 
 ### Actions
 Items with `onSelect` and no `href`: a menu of commands. Tab reaches it once (the item you were last on), then ↑ ↓ move and typing a letter jumps to the next item that starts with it. A disabled item stays in the list, so people still find it, but does nothing.
 ```jsx
-import { Menu, Text } from '@nurvus/ui';
+import { Layout, Menu, Text } from '@nurvus/ui';
 
 const Actions = () => {
   const [done, setDone] = React.useState('Nothing yet');
   const run = (what) => () => setDone(what);
   return (
-    <div style={ { maxWidth: 260 } }>
+    <Layout itemSpacing={ 0 } style={ { maxWidth: 260 } }>
       <Menu
         id="layer-actions"
         label="Layer actions"
@@ -213,7 +213,7 @@ const Actions = () => {
         ] }
       />
       <Text variant="caption" tone="muted">{ done }</Text>
-    </div>
+    </Layout>
   );
 };
 <Actions />
@@ -323,12 +323,12 @@ document.getElementById('app').append(spawn({
 ### A Tree
 `kind="tree"` makes rows to pick from, like a layers panel (until round 11 this was also its own component, Tree): nested `items`, the `activePath` of the picked row, `onClick(event, path)`, `itemRenderer` to draw a row, and `maxIndentDepth`. One Tab stop: ↑ ↓ move, → ← go in and out, Enter or Space picks.
 ```jsx
-import { Menu } from '@nurvus/ui';
+import { Layout, Menu } from '@nurvus/ui';
 
 const Layers = () => {
   const [path, setPath] = React.useState([1, 0]);
   return (
-    <div style={ { maxWidth: 260 } }>
+    <Layout style={ { maxWidth: 260 } }>
       <Menu
         kind="tree"
         label="Layers"
@@ -340,7 +340,7 @@ const Layers = () => {
           { label: 'Footer' },
         ] }
       />
-    </div>
+    </Layout>
   );
 };
 <Layers />
