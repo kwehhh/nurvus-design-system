@@ -23,7 +23,7 @@ export interface MenuItem {
   checked?: boolean;
   /** Actions: a short word or number at the row's end, muted: how many there are ("7"), a shortcut. */
   meta?: Child;
-  /** Actions: an icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
+  /** An icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
   icon?: IconName;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
@@ -36,8 +36,16 @@ export interface MenuItem {
 export interface MenuSection {
   /** Stable id: names the section's open state and links its toggle to its list. Defaults to the title. */
   id?: string;
-  /** The section heading. Optional for actions, where it is the group's label ("Appearance"), not a button. */
+  /**
+   * The section heading. Optional: a section without one draws no heading, and in navigation its items always show
+   * (an app's Notes, Reminders, Archive at the top). In actions it is the group's label ("Appearance"), not a button.
+   */
   title?: string;
+  /**
+   * Navigation: false keeps the section open, its heading a label ("Labels") with no chevron, its items flush with
+   * the heading's words. Defaults to true: the heading opens and closes the section.
+   */
+  collapsible?: boolean;
   /** Actions: draws a hairline above this section, to split the menu into groups (a labelled group included). */
   divider?: boolean;
   /** Makes the heading a link too (e.g. to the section's overview page). */
@@ -151,33 +159,66 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
             id: listId,
             children: spawn({
               tag: 'ul',
-              children: items.map((item) => spawn({
-                tag: 'li',
-                'data-divider': item.divider || undefined,
-                children: isGroup(item) ? renderGroup(groupId(item, sid), item.label, item.href, item.items as MenuItem[]) : item.href !== undefined
-                  ? spawn({
-                    tag: 'a',
-                    className: 'menu-item',
-                    href: item.href,
-                    'data-active': current === item.href,
-                    'aria-current': current === item.href ? 'page' : undefined,
-                    events: navigate(item.href),
-                    children: item.label,
-                  })
-                  : spawn({
-                    tag: 'button',
-                    type: 'button',
-                    className: 'menu-item',
-                    disabled: item.disabled,
-                    events: { click: (event: MouseEvent) => { if (item.onSelect) item.onSelect(event); } },
-                    children: item.label,
-                  }),
-              })),
+              children: items.map((item) => renderItem(item, sid)),
             }),
           }),
         ],
       });
       return el;
+    };
+
+    // One row: a link, a button, or a nested group. An icon, when given, before the words (as React's).
+    const renderItem = (item: MenuItem, sid: string): HTMLElement => spawn({
+      tag: 'li',
+      'data-divider': item.divider || undefined,
+      children: isGroup(item) ? renderGroup(groupId(item, sid), item.label, item.href, item.items as MenuItem[]) : item.href !== undefined
+        ? spawn({
+          tag: 'a',
+          className: 'menu-item',
+          href: item.href,
+          'data-active': current === item.href,
+          'data-icon': item.icon ? '' : undefined,
+          'aria-current': current === item.href ? 'page' : undefined,
+          events: navigate(item.href),
+          children: words(item),
+        })
+        : spawn({
+          tag: 'button',
+          type: 'button',
+          className: 'menu-item',
+          'data-icon': item.icon ? '' : undefined,
+          disabled: item.disabled,
+          events: { click: (event: MouseEvent) => { if (item.onSelect) item.onSelect(event); } },
+          children: words(item),
+        }),
+    });
+    const words = (item: MenuItem): Child => (item.icon
+      ? [Icon({ name: item.icon, size: '1rem', className: 'menu-item-icon' }), spawn({ tag: 'span', className: 'menu-item-label', children: item.label })]
+      : item.label) as Child;
+
+    // A section that doesn't fold (as React's): no title (its items always show), or collapsible: false (its title a label).
+    const renderPlain = (section: MenuSection, s: number): HTMLElement => {
+      const sid = sectionId({ id: section.id, title: section.title ?? `section-${s + 1}` });
+      const titleId = `${id}-${sid}-title`;
+      const titled = section.title !== undefined && section.title !== null;
+      return spawn({
+        className: 'menu-section',
+        'data-section': sid,
+        'data-open': 'true',
+        'data-fold': 'false',
+        'data-icons': section.items.some((item) => item.icon) || undefined,
+        role: titled ? 'group' : undefined,
+        'aria-labelledby': titled ? titleId : undefined,
+        children: [
+          titled ? spawn({
+            className: 'menu-heading',
+            children: section.href
+              ? spawn({ tag: 'a', className: 'menu-title', id: titleId, href: section.href, 'data-active': current === section.href, 'aria-current': current === section.href ? 'page' : undefined, events: navigate(section.href), children: section.title })
+              : spawn({ tag: 'span', className: 'menu-title', id: titleId, children: section.title }),
+          }) : null,
+          spawn({ className: 'menu-items', children: spawn({ tag: 'ul', children: section.items.map((item) => renderItem(item, sid)) }) }),
+        ],
+      });
     };
 
     const { events, ...others } = rest;
@@ -196,7 +237,9 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
           if (events && events.keydown) events.keydown(event, el);
         },
       },
-      children: sections.map((section) => renderGroup(sectionId(section), section.title as Child, section.href, section.items)),
+      children: sections.map((section, s) => (section.title === undefined || section.title === null || section.collapsible === false
+        ? renderPlain(section, s)
+        : renderGroup(sectionId(section), section.title as Child, section.href, section.items))),
     });
   }, props as MenuListProps) as any;
 }

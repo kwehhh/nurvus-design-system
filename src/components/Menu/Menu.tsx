@@ -26,7 +26,7 @@ export interface MenuItem {
   checked?: boolean;
   /** Actions: a short word or number at the row's end, muted: how many there are ("7"), a shortcut. */
   meta?: React.ReactNode;
-  /** Actions: an icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
+  /** An icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
   icon?: IconName;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
@@ -43,8 +43,16 @@ export interface MenuItem {
 export interface MenuSection {
   /** Stable id: names the section's open state and links its toggle to its list. Defaults to the title. */
   id?: string;
-  /** The section heading. Optional for actions, where it is the group's label ("Appearance"), not a button. */
+  /**
+   * The section heading. Optional: a section without one draws no heading, and in navigation its items always show
+   * (an app's Notes, Reminders, Archive at the top). In actions it is the group's label ("Appearance"), not a button.
+   */
   title?: React.ReactNode;
+  /**
+   * Navigation: false keeps the section open, its heading a label ("Labels") with no chevron, its items flush with
+   * the heading's words. Defaults to true: the heading opens and closes the section.
+   */
+  collapsible?: boolean;
   /** Actions: draws a hairline above this section, to split the menu into groups (a labelled group included). */
   divider?: boolean;
   /** Makes the heading a link too (e.g. to the section's overview page). */
@@ -169,7 +177,9 @@ function MenuNav({
       { ...restProps }
       onKeyDown={ (e) => { menuKeydown(e.nativeEvent, e.currentTarget); if (onKeyDown) onKeyDown(e); } }
     >
-      { sections.map((section) => renderGroup(sectionId(section), section.title, section.href, section.items)) }
+      { sections.map((section, s) => (section.title === undefined || section.title === null || section.collapsible === false
+        ? renderPlain(section, s)
+        : renderGroup(sectionId(section), section.title, section.href, section.items))) }
     </nav>
   );
 
@@ -200,28 +210,63 @@ function MenuNav({
         </div>
         <div className="menu-items" id={ listId }>
           <ul>
-            { items.map((item, i) => (
-              <li key={ item.href || i } data-divider={ item.divider || undefined }>
-                { isGroup(item) ? renderGroup(groupId(item, gid), item.label, item.href, item.items as MenuItem[]) : item.href !== undefined ? (
-                  <a
-                    className="menu-item"
-                    href={ item.href }
-                    data-active={ current === item.href }
-                    aria-current={ current === item.href ? 'page' : undefined }
-                    onClick={ navigate(item.href) }
-                  >
-                    { item.label }
-                  </a>
-                ) : (
-                  <button type="button" className="menu-item" disabled={ item.disabled } onClick={ item.onSelect }>
-                    { item.label }
-                  </button>
-                ) }
-              </li>
-            )) }
+            { items.map((item, i) => renderItem(item, i, gid)) }
           </ul>
         </div>
       </div>
+    );
+  }
+
+  // A section that doesn't fold: no title (its items always show), or collapsible={ false } (its title a label).
+  function renderPlain(section: MenuSection, s: number): React.ReactNode {
+    const sid = sectionId({ id: section.id, title: section.title ?? `section-${s + 1}` });
+    const titleId = `${id}-${sid}-title`;
+    const titled = section.title !== undefined && section.title !== null;
+    return (
+      <div key={ sid } className="menu-section" data-section={ sid } data-open="true" data-fold="false"
+        data-icons={ section.items.some((item) => item.icon) || undefined }
+        role={ titled ? 'group' : undefined } aria-labelledby={ titled ? titleId : undefined }
+      >
+        { titled && (
+          <div className="menu-heading">
+            { section.href ? (
+              <a className="menu-title" id={ titleId } href={ section.href } data-active={ current === section.href } aria-current={ current === section.href ? 'page' : undefined } onClick={ navigate(section.href) }>
+                { section.title }
+              </a>
+            ) : <span className="menu-title" id={ titleId }>{ section.title }</span> }
+          </div>
+        ) }
+        <div className="menu-items">
+          <ul>{ section.items.map((item, i) => renderItem(item, i, sid)) }</ul>
+        </div>
+      </div>
+    );
+  }
+
+  // One row: a link, a button, or a nested group. An icon, when given, before the words.
+  function renderItem(item: MenuItem, i: number, gid: string): React.ReactNode {
+    const words = item.icon
+      ? <><Icon name={ item.icon } size="1rem" className="menu-item-icon" /><span className="menu-item-label">{ item.label }</span></>
+      : item.label;
+    return (
+      <li key={ item.href || i } data-divider={ item.divider || undefined }>
+        { isGroup(item) ? renderGroup(groupId(item, gid), item.label, item.href, item.items as MenuItem[]) : item.href !== undefined ? (
+          <a
+            className="menu-item"
+            href={ item.href }
+            data-active={ current === item.href }
+            data-icon={ item.icon ? '' : undefined }
+            aria-current={ current === item.href ? 'page' : undefined }
+            onClick={ navigate(item.href) }
+          >
+            { words }
+          </a>
+        ) : (
+          <button type="button" className="menu-item" data-icon={ item.icon ? '' : undefined } disabled={ item.disabled } onClick={ item.onSelect }>
+            { words }
+          </button>
+        ) }
+      </li>
     );
   }
 }

@@ -68,6 +68,33 @@ import { Menu } from '@nurvus/ui';
 </div>
 ```
 
+### An App's Side Menu
+A section with no `title` draws no heading, and its items always show: an app's places at the top (Notes, Reminders, Archive, Trash). `collapsible: false` keeps a titled section open, its title a label with no chevron ("Labels"). Either way there is no chevron, so no guide line: the items start where a heading's words do. Items in navigation take an `icon` too, 16 and muted, 8 from the words.
+```jsx
+import { Menu } from '@nurvus/ui';
+
+<div style={ { maxWidth: 260 } }>
+  <Menu
+    size="medium"
+    current="#/notes"
+    onNavigate={ (href, event) => event.preventDefault() }
+    sections={ [
+      { id: 'places', items: [
+        { label: 'Notes', href: '#/notes', icon: 'file' },
+        { label: 'Reminders', href: '#/reminders', icon: 'clock' },
+        { label: 'Archive', href: '#/archive', icon: 'folder' },
+        { label: 'Trash', href: '#/trash', icon: 'delete' },
+      ] },
+      { title: 'Labels', collapsible: false, items: [
+        { label: 'Groceries', href: '#/label/groceries', icon: 'tag' },
+        { label: 'Quarterly planning notes and lists', href: '#/label/planning', icon: 'tag' },
+        { label: 'Edit labels', href: '#/labels', icon: 'edit' },
+      ] },
+    ] }
+  />
+</div>
+```
+
 ### Nested Groups
 Any item can have its own `items`, as deep as you like (Tree's shape): it becomes a group that opens and closes like a section, its chevron between the guide line and the words, its title lined up with the items around it, and its own guide line under it. With an `href` its title is a link too. → opens a group and ← closes it, or goes up to the one it is in. The current page opens every group it is in; `defaultOpen` and `onToggle` use the group's `id` (or its section's id and its label: "components-forms").
 ```jsx

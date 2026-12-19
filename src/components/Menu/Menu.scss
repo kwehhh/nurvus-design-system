@@ -13,8 +13,10 @@ $menu-medium: map.get($menu-sizes, "medium");
   font-size: map.get($m, "font-size");
   line-height: map.get($m, "line-height");
 
+  .menu-item-icon { margin-top: calc((#{map.get($m, "line-height")} - 1rem) / 2); }
+
   .menu-item,
-  &[data-kind="nav"] .menu-title {
+  &[data-kind="nav"] :is(a, button).menu-title {
     padding-top: map.get($m, "padding-y");
     padding-bottom: map.get($m, "padding-y");
     border-radius: map.get($m, "radius");
@@ -48,7 +50,8 @@ $menu-speed: 0.3s;
   .menu-title {
     flex: 1;
     min-width: 0;
-    padding: map.get($menu-small, "padding-y") 0.625rem;
+    // The right as a row's (12: on the scale, John, 19 Dec 2026), the left where the words have always started.
+    padding: map.get($menu-small, "padding-y") map.get($menu-small, "padding-end") map.get($menu-small, "padding-y") 0.625rem;
     border: 0;
     border-radius: map.get($menu-small, "radius");
     background: none;
@@ -195,6 +198,65 @@ $menu-speed: 0.3s;
     }
   }
 
+  // An icon at the row's start (icon), in navigation and actions: 16, the muted text colour (the words lead), 8 from
+  // them. A disabled row's icon fades with its words.
+  // The icon sits on the first line, so a label that wraps keeps it at the top (John, 19 Dec 2026: "can we make the icon
+  // top aligned to the first row"): centred on that line, half of (line − icon) down; one line, it is the row's middle.
+  .menu-item[data-icon] { display: flex; align-items: flex-start; gap: var(--space--8); }
+  .menu-item-icon { flex: none; width: 1rem; height: 1rem; margin-top: calc((#{map.get($menu-small, "line-height")} - 1rem) / 2); color: var(--nv-text-muted); }
+  .menu-item-label { flex: 1 1 auto; min-width: 0; }
+  .menu-item[aria-disabled="true"] .menu-item-icon,
+  .menu-item:disabled .menu-item-icon { color: inherit; }
+
+  // Navigation: a section that doesn't fold (no title, or collapsible={ false }). No chevron, so no guide line: its
+  // items start where a heading's words do (10 in), the current page's own small bar beside them, as with
+  // chevron="end". A title here is a label, not a button: the muted caption in capitals, or in its own words past
+  // the icons when its rows have them (as an actions menu's labels).
+  &[data-kind="nav"] .menu-section[data-fold="false"] {
+    > .menu-items > ul { margin: 0 0 0 -0.75rem; padding: 0 0 0 0.75rem; }
+    > .menu-items > ul::before { content: none; }
+
+    > .menu-items > ul > li > .menu-item {
+      width: 100%;
+      margin-left: 0;
+      padding-left: 0.625rem;
+    }
+
+    > .menu-items > ul > li > .menu-item[data-active="true"]::before {
+      top: 50%;
+      bottom: auto;
+      left: -0.5rem;
+      width: 0.25rem;
+      height: 1.125rem;
+      border-radius: 2px;
+      transform: translateY(-50%);
+    }
+
+    > .menu-items > ul > li[data-divider] { margin-left: 0; }
+
+    > .menu-heading span.menu-title {
+      cursor: default;
+      color: var(--nv-text-muted);
+      font-size: 0.75rem;
+      line-height: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+
+      &:hover { background: none; }
+    }
+
+    // John, 19 Dec 2026: "the 'Labels' group name... It should be the darker text" and "left aligned with the icons".
+    &[data-icons] > .menu-heading span.menu-title {
+      padding-left: 0.625rem;
+      color: var(--nv-text);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+  }
+
   // A nested group (an item with its own items, round 11): a row like the
   // items around it, a little in, so its title reads as one of them.
   li > .menu-section {
@@ -225,7 +287,7 @@ $menu-speed: 0.3s;
     // where they were.
     .menu-title.menu-toggle {
       justify-content: flex-start;
-      padding-right: 0.625rem;
+      padding-right: map.get($menu-small, "padding-end");
       padding-left: 1.875rem;
 
       &::before,
@@ -317,16 +379,10 @@ $menu-speed: 0.3s;
     .menu-item { padding-left: var(--nurvus-menu-start, 0.625rem); color: var(--nv-text); }
     .menu-item[aria-disabled="true"] { color: var(--nv-text-subtle); }
 
-    // An icon at the row's start (icon): 16, the muted text colour (the words lead), 8 from them. A disabled row's
-    // icon fades with its words.
-    .menu-item-icon { flex: none; width: 1rem; height: 1rem; color: var(--nv-text-muted); }
-    .menu-item[aria-disabled="true"] .menu-item-icon { color: inherit; }
 
     // A count and a check at the row's end (meta, checked): the words first, then the count pushed right, muted,
     // then a 16 box for the check, kept on every choice so the counts line up whichever one is on.
-    .menu-item[data-end],
-    .menu-item[data-icon] { display: flex; align-items: center; gap: var(--space--8); }
-    .menu-item-label { flex: 1 1 auto; min-width: 0; }
+    .menu-item[data-end] { display: flex; align-items: center; gap: var(--space--8); }
     .menu-item-meta { flex: none; color: var(--nv-text-muted); font-variant-numeric: tabular-nums; }
     .menu-item-check { display: inline-flex; flex: none; width: 1rem; height: 1rem; color: var(--nv-accent); }
     .menu-item-check svg { width: 100%; height: 100%; }
@@ -352,8 +408,10 @@ $menu-speed: 0.3s;
     &:not([data-size="medium"]) {
       line-height: $menu-touch-line-height;
 
+      .menu-item-icon { margin-top: calc((#{$menu-touch-line-height} - 1rem) / 2); }
+
       .menu-item,
-      &[data-kind="nav"] .menu-title {
+      &[data-kind="nav"] :is(a, button).menu-title {
         padding-top: $menu-touch-padding-y;
         padding-bottom: $menu-touch-padding-y;
       }
