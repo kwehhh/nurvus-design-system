@@ -2,7 +2,7 @@
 // lines, the words for each column, which labels go under the columns, where a key moves the focus, and the pointer
 // (the tooltip over a column, a finger's slide along them).
 //
-// John, 17 Dec 2026, of johnyagiz.dev's private stats page ("People per day"): "How did you do the CHART? can you
+// John, 17 Dec 2026, of a "People per day" chart: "How did you do the CHART? can you
 // create that as a component on NURVUS as well". The chart rules it keeps: one series in one colour (the accent), so no
 // legend; columns no wider than 24 with 4 round at the top and square on the baseline, 2 apart at the least; hairline
 // lines at whole numbers; a few labels under the columns, never one on each; the number in words for every column (a

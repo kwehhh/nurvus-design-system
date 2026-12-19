@@ -28,7 +28,7 @@ import { Grid, Icon, Stack, Text } from '@nurvus/ui';
 ```
 
 ### Columns of Different Widths
-From johnyagiz.dev's private stats page, where a chart sits beside a narrower list (John, 17 Dec 2026: "add all of these"). `columns` as weights: `[2, 1]` is two thirds and a third, `[1, 2, 1]` a wide middle. They change at the breakpoints like a count: here one column on phones, the weights from lg (64em, 1024 pixels). Columns of weights shrink like equal ones, never past the grid.
+For a chart beside a narrower list (John, 17 Dec 2026: "add all of these"). `columns` as weights: `[2, 1]` is two thirds and a third, `[1, 2, 1]` a wide middle. They change at the breakpoints like a count: here one column on phones, the weights from lg (64em, 1024 pixels). Columns of weights shrink like equal ones, never past the grid.
 ```jsx
 import { Grid, Panel, Text } from '@nurvus/ui';
 

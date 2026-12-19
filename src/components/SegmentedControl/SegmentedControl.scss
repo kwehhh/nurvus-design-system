@@ -1,7 +1,7 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
-// SegmentedControl (17 Dec 2026, from johnyagiz.dev's private stats page's Day / Week / Month; the trial found NURVUS
+// SegmentedControl (17 Dec 2026, for Day / Week / Month; a trial page found NURVUS
 // had only Buttons in a ButtonGroup): a rounded track on the page colour with a hairline, the choices in it as words in
 // the muted text colour. The chosen one is raised: the card colour, the text colour and a ring in border-strong (3:1 on
 // the page in every theme), so it is told by more than its colour. Each choice is at least 24px tall (2.5.8).
@@ -54,7 +54,7 @@
 
   &[data-size="medium"] .segmented-control-option { min-height: 2rem; }
 
-  // Pills (17 Dec 2026, from the same stats page's period chips; John: "I want this version on NURVUS"): no track, each
+  // Pills (17 Dec 2026, for a page's period chips; John: "I want this version on NURVUS"): no track, each
   // choice its own pill on the card colour with a hairline. The chosen one is filled with accent-fill, its words in
   // on-accent, and edged in accent: 3:1 or more on the page in every theme, so it is told by more than its fill.
   &[data-variant="pills"] {

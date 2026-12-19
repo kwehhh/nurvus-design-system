@@ -2,8 +2,7 @@
 // (src/columnChart.ts): the scale and its whole-number lines, the words for each point, the labels under the chart, the
 // keys that move the focus, and the pointer and its tooltip; a LineChart is a ColumnChart drawn as a line.
 //
-// From johnyagiz.dev's private stats page (By hour; and GoAccess's Time Distribution, John, 17 Dec 2026: "can you make
-// a line chart similar to theirs?"), then "YES do all this". The chart rules it keeps: one series in one colour (the
+// John, 17 Dec 2026: "YES do all this". The chart rules it keeps: one series in one colour (the
 // accent), so no legend; a 2 line, smoothed without overshooting (a monotone curve: it never dips under zero or above
 // the top between two points), the area under it a faint wash of the same colour; points 8 across, drawn when there
 // are few enough (31 or fewer) and on the point under the pointer or the focus; the same scale, words and table as

@@ -69,8 +69,8 @@ export function tableSorted<Row extends Record<string, any>>(data: Row[], column
     .map(({ row }) => row);
 }
 
-// Rows that open, "Show all", bars and a footer (17 Dec 2026, John: "add all of these"; the trial rebuilt johnyagiz.dev's
-// private stats page from NURVUS parts and its GoAccess tables needed them): a row's own rows (a browser's versions)
+// Rows that open, "Show all", bars and a footer (17 Dec 2026, John: "add all of these"; a trial page built from
+// NURVUS parts needed them): a row's own rows (a browser's versions)
 // under it behind a button; the first `limit` rows, then every row behind "Show all"; a bar under a cell, as long as
 // its row's share of the largest; and rows in a footer (totals).
 

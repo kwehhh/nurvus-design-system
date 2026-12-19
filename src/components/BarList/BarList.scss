@@ -1,12 +1,12 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
-// BarList (17 Dec 2026, from johnyagiz.dev's private stats page: "Where they came from", "What they read", "Countries";
+// BarList (17 Dec 2026, for "Where they came from", "What they read", "Countries";
 // after ColumnChart, John: "yes to all"). Bars in a list, each as long as its value, the number at its tip.
 //
 // The chart rules: one series, so one colour and no legend, ColumnChart's: the theme's chart-single (the accent with 12%
-// of the page in it; Tokyo Neon the stats page's deeper #6E6DF8, John 18 Dec: "bar colors were deeper use them"),
-// 3:1 or more against the page and a Panel in every theme (roles.json checks it). Bars 10 (the stats page's)
+// of the page in it; Tokyo Neon a deeper #6E6DF8, John 18 Dec: "bar colors were deeper use them"),
+// 3:1 or more against the page and a Panel in every theme (roles.json checks it). Bars 10
 // thick, square where they start and 4 round at the tip, at least 2 long when the value is above zero; the number at the
 // tip is the text colour, never the accent, its digits lined up. The name takes 38% of the width (6rem at the least) and
 // wraps rather than cuts a long name off; in a column narrower than 22rem the name sits over its bar.

@@ -1,8 +1,7 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
-// LineChart (17 Dec 2026, from johnyagiz.dev's private stats page, By hour, and GoAccess's Time Distribution; John: "can
-// you make a line chart similar to theirs?", then "YES do all this"). ColumnChart drawn as a line: the same plot, lines,
+// LineChart (17 Dec 2026, John: "YES do all this"). ColumnChart drawn as a line: the same plot, lines,
 // numbers, labels, table and tooltip, each point's box the whole height of the plot and its share of the width.
 //
 // The chart rules: one series, so one colour and no legend, ColumnChart's (the accent with 12% of the page in it: 4.23:1
@@ -16,7 +15,7 @@
   --line-chart-active: color-mix(in srgb, var(--nv-accent) 75%, var(--nv-text));
   position: relative;
   // The top number sits on the top line, half of it above the plot: half a line of room keeps it inside the chart's
-  // box (17 Dec 2026: it ran into the text over a chart on the stats page trial). Padding, not the plot's margin,
+  // box (17 Dec 2026: it ran into the text over a chart on a trial page). Padding, not the plot's margin,
   // which would fold through the box.
   padding-top: calc(var(--nv-type-caption-line) / 2);
   color: var(--nv-text);

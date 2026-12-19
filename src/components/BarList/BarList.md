@@ -1,7 +1,7 @@
-From johnyagiz.dev's private stats page ("Where they came from", "What they read", "Countries"), after [ColumnChart](#/Visualizations/ColumnChart) (John, 17 Dec 2026: "yes to all"). Bars in a list, each as long as its value, its number written at its tip: which sites sent people, which parts they read, which countries they came from. `data` is the bars, each a `label` and a `value`; `label` names the list. The largest comes first unless `sort="none"`. Every number is on the page, so nothing hides in a tooltip and nothing needs a table: a screen reader hears each name and its number in words (`valueLabel`). For how many each day, over a week or a month, use ColumnChart.
+For lists like "Where they came from", "What they read" and "Countries", after [ColumnChart](#/Visualizations/ColumnChart) (John, 17 Dec 2026: "yes to all"). Bars in a list, each as long as its value, its number written at its tip: which sites sent people, which parts they read, which countries they came from. `data` is the bars, each a `label` and a `value`; `label` names the list. The largest comes first unless `sort="none"`. Every number is on the page, so nothing hides in a tooltip and nothing needs a table: a screen reader hears each name and its number in words (`valueLabel`). For how many each day, over a week or a month, use ColumnChart.
 
 ### Where They Came From
-The stats page's list, with made-up numbers: the site that sent each visit, the largest first. `valueLabel` puts the number in words for a screen reader ("12 visits"); `tag` adds a small Tag after a name, here for a link shared with a tag on it.
+A list with made-up numbers: the site that sent each visit, the largest first. `valueLabel` puts the number in words for a screen reader ("12 visits"); `tag` adds a small Tag after a name, here for a link shared with a tag on it.
 ```jsx
 import { BarList } from '@nurvus/ui';
 
@@ -73,7 +73,7 @@ const data = [
 ```
 
 ### A Badge Before the Name
-`badge` puts a short code in a small [Tag](#/Components/Tag) before a name (17 Dec 2026, from the stats page's countries, as GoAccess shows them: the continent first). Codes of one length line the names up; a long name wraps beside its badge. The badge is read before the name ("NA, United States").
+`badge` puts a short code in a small [Tag](#/Components/Tag) before a name (17 Dec 2026, for countries: the continent first). Codes of one length line the names up; a long name wraps beside its badge. The badge is read before the name ("NA, United States").
 ```jsx
 import { BarList } from '@nurvus/ui';
 
@@ -98,7 +98,7 @@ import { BarList } from '@nurvus/ui';
 ```
 
 ### In the Dark Theme
-The same list in Tokyo Neon (a theme nests: `data-theme` on any element), on a Panel as the stats page has it.
+The same list in Tokyo Neon (a theme nests: `data-theme` on any element), on a Panel.
 ```jsx
 import { BarList, Panel } from '@nurvus/ui';
 
@@ -112,9 +112,9 @@ const data = [['www.google.com', 12], ['www.linkedin.com', 9], ['github.com', 6]
 ```
 
 ### Rules
-- **One series, one colour, no legend.** A BarList is one measure over its names, so its bars are one colour, ColumnChart's: the theme's `chart-single` (the accent with 12% of the page in it; in Tokyo Neon the deeper violet #6E6DF8, the stats page's), which passes the chart colour check (its lightness band, chroma and contrast) in every theme but one: Newsprint is black and white by design, so its bars are charcoal, which the check reads as grey and darker than its band. They still stand far out from the card, and every number is written at its tip. Two measures are two lists. The number at the tip is the text colour, never the accent.
+- **One series, one colour, no legend.** A BarList is one measure over its names, so its bars are one colour, ColumnChart's: the theme's `chart-single` (the accent with 12% of the page in it; in Tokyo Neon a deeper violet, #6E6DF8), which passes the chart colour check (its lightness band, chroma and contrast) in every theme but one: Newsprint is black and white by design, so its bars are charcoal, which the check reads as grey and darker than its band. They still stand far out from the card, and every number is written at its tip. Two measures are two lists. The number at the tip is the text colour, never the accent.
 - **The largest first, unless the order means something.** `sort="value"` (the default) ranks the bars, and the list is an `ol`; `sort="none"` keeps your order (a page's own parts, the days of the week), and the list is a `ul`.
 - **The number at the tip, so no tooltip.** Every bar's number is written beside it, so everything the picture says is already text: nothing is only under a pointer, and no table is needed. A screen reader hears the name, a Tag if there is one, and the number in words (`valueLabel`); the bars themselves are hidden from it.
-- **Thin bars, square where they start.** Each bar 10 thick (as the stats page draws them), 4 round at its tip, 2 long at the least when its value is above zero; zero draws no bar and says 0. `max` sets what a whole bar is (100 for percentages); without it the longest bar is the largest value.
+- **Thin bars, square where they start.** Each bar 10 thick, 4 round at its tip, 2 long at the least when its value is above zero; zero draws no bar and says 0. `max` sets what a whole bar is (100 for percentages); without it the longest bar is the largest value.
 - **Names wrap.** The name takes 38% of the width (6rem at the least) and wraps a long one, an address for one, rather than cutting it off. In a column under 22rem wide the name sits over its bar, and the bar takes the whole width.
 - **A few, then all.** With many names, `limit` shows the first ones and a "Show all" button, a ghost [Button](#/Components/Button): the rest are in the page, folded, and the button's `aria-expanded` says so.

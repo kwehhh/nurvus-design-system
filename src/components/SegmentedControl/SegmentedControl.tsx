@@ -37,7 +37,7 @@ export interface SegmentedControlProps extends Omit<React.HTMLAttributes<HTMLDiv
 
 /**
  * One choice from a few, side by side in a track: the chosen one raised, with a ring and the text colour, and
- * `aria-pressed` on it (from johnyagiz.dev's private stats page's Day / Week / Month, 17 Dec 2026). The choices are
+ * `aria-pressed` on it (Day / Week / Month, 17 Dec 2026). The choices are
  * buttons in a group named by `label`, each its own tab stop; Space or Enter chooses. It changes what is shown, at
  * once: for a choice that is saved or sent, use radio buttons in a form. `variant="pills"` sets each choice apart as its
  * own pill, the chosen one filled with the accent (the same page's period chips).

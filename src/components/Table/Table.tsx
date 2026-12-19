@@ -62,7 +62,7 @@ export interface TableProps<Row extends TableRow = TableRow> {
  *
  * A row with `children` has a button before its first cell that shows the rows under it (and says so: aria-expanded);
  * they sort with the rest. `limit` shows the first rows and a "Show all" button; `footer` adds rows under them all
- * (totals); a column's `bar` draws a bar under its cells (from GoAccess's tables, 17 Dec 2026).
+ * (totals); a column's `bar` draws a bar under its cells (17 Dec 2026).
  */
 export default function Table<Row extends TableRow = TableRow>({ className, columns = [], data = [], sort, onSortChange, limit, footer, id }: TableProps<Row>) {
   const [own, setOwn] = React.useState<TableSort | null>(null);

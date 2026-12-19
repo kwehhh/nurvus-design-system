@@ -44,7 +44,7 @@ export interface ColumnChartProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * Columns from a baseline, one for each key, as tall as its value: how many each day, a month or three at a glance
- * (from johnyagiz.dev's private stats page, "People per day"). One series in the accent, so no legend; columns at most
+ * ("People per day"). One series in the accent, so no legend; columns at most
  * 24 wide, 4 round at the top, square on the baseline, 2 apart; hairline lines at whole numbers, a few labels under the
  * columns. Every column says its number in words (a screen reader, and a tooltip under the pointer or the focus), and
  * a table under the chart holds every number, so the tooltip only adds. The columns are a list named by `label` with one

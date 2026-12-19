@@ -1,7 +1,7 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
-// ColumnChart (17 Dec 2026, from johnyagiz.dev's private stats page, "People per day"; John: "How did you do the CHART?
+// ColumnChart (17 Dec 2026, from a "People per day" chart; John: "How did you do the CHART?
 // can you create that as a component on NURVUS as well"). Columns from a baseline, one for each key.
 //
 // The chart rules: one series, so one colour and no legend: the theme's accent with 12% of the page in it. The chart
@@ -18,7 +18,7 @@
   --column-chart-active: color-mix(in srgb, var(--nv-accent) 75%, var(--nv-text));
   position: relative;
   // The top number sits on the top line, half of it above the plot: half a line of room keeps it inside the chart's
-  // box (17 Dec 2026: it ran into the text over a chart on the stats page trial). Padding, not the plot's margin,
+  // box (17 Dec 2026: it ran into the text over a chart on a trial page). Padding, not the plot's margin,
   // which would fold through the box.
   padding-top: calc(var(--nv-type-caption-line) / 2);
   color: var(--nv-text);

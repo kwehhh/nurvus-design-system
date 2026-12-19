@@ -1,7 +1,7 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
-// PageHeader (17 Dec 2026, from johnyagiz.dev's private stats page; the trial found NURVUS had no part for it): the
+// PageHeader (17 Dec 2026; a trial page found NURVUS had no part for it): the
 // eyebrow in small spaced capitals in the accent (checked at 4.5:1 on the page in every theme), the title in display
 // type, the description muted; actions at the right, wrapping under the words on a phone; anything else under it all.
 .#{$cls-prefix}.page-header {

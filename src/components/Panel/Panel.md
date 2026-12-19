@@ -15,7 +15,7 @@ import { Panel, Tag, Text } from '@nurvus/ui';
 ```
 
 ### A Subtitle and Actions
-From johnyagiz.dev's private stats page, whose cards say their period under the title and hold a toggle beside it (John, 17 Dec 2026: "add all of these"). `subtitle` is a line under the title in muted caption type; `actions` sit at the right of the title and wrap under it when there is no room. `titleLevel` sets the title's heading (`h2` to `h6`; `h3` if you leave it out) so a page's headings go in order: here the cards are the page's sections, so `h2`.
+For cards that say their period under the title and hold a toggle beside it (John, 17 Dec 2026: "add all of these"). `subtitle` is a line under the title in muted caption type; `actions` sit at the right of the title and wrap under it when there is no room. `titleLevel` sets the title's heading (`h2` to `h6`; `h3` if you leave it out) so a page's headings go in order: here the cards are the page's sections, so `h2`.
 ```jsx
 import { Button, Panel, SegmentedControl, Text } from '@nurvus/ui';
 
@@ -23,7 +23,7 @@ import { Button, Panel, SegmentedControl, Text } from '@nurvus/ui';
   <Panel
     title="People"
     titleLevel={ 2 }
-    subtitle="Last 30 days, Seattle time"
+    subtitle="Last 30 days"
     actions={ <SegmentedControl size="small" label="Group by" options={ [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }] } /> }
   >
     <Text variant="display">128</Text>

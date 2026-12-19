@@ -35,7 +35,7 @@ export interface StatTileProps extends React.HTMLAttributes<HTMLDivElement> {
  * One number and what it is, in a tile: people this month, visits, the time a page is read. With `previous` it says how
  * that compares with the period before: ▲ or ▼ (green or red when `upIs` says which is good news), the change in percent
  * against the period named in `compare`, and what it was then. Tiles side by side make a row of headline numbers; one may
- * be the `hero`. From johnyagiz.dev's private stats page.
+ * be the `hero`.
  *
  * @category Visualizations
  */

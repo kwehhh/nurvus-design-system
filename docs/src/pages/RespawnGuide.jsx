@@ -504,7 +504,7 @@ app.append(chart, spawn({ style: { marginTop: '12px' }, children: again }));`,
     code: `import { Button, PageHeader, SegmentedControl } from '@nurvus/ui/respawn';
 
 const header = PageHeader({
-  eyebrow: 'Johnyagiz.dev · Private',
+  eyebrow: 'Reports',
   title: "Who's visiting",
   description: 'Last updated just now',
   actions: Button({ size: 'small', type: 'secondary', children: 'Refresh', events: { click: () => header.update({ description: \`Last updated \${new Date().toLocaleTimeString()}\` }) } }),

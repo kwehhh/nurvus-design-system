@@ -35,7 +35,7 @@ export interface BarListProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * Bars side by side in a list, each as long as its value with the number at its tip, the largest first: where people
- * came from, what they read, which countries (from johnyagiz.dev's private stats page). One series in the accent, so no
+ * came from, what they read, which countries. One series in the accent, so no
  * legend; bars 8 thick, square at the start and 4 round at the tip. Every number is written out, so nothing hides in a
  * tooltip or needs a table: a screen reader hears each name and its number in words. `limit` shows the first few and a
  * "Show all" button for the rest.

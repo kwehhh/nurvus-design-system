@@ -56,7 +56,7 @@ export interface LineChartProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * A line through one value for each key, smoothed, with a faint area under it: how something rises and falls over the
- * hours of a day or the days of a month (from johnyagiz.dev's private stats page and GoAccess's Time Distribution). One
+ * hours of a day or the days of a month. One
  * series in the accent, so no legend; the same scale, words, keys, tooltip and table as ColumnChart. Every point says
  * its number in words (a screen reader, and a tooltip under the pointer or the focus), and a table under the chart holds
  * every number. The points are a list named by `label` with one tab stop: ← → move along them, Home and End go to the ends.

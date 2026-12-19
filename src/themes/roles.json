@@ -28,7 +28,7 @@
   "syntax-attr": { "group": "Code", "use": "Attributes and CSS properties.", "check": { "against": ["bg"], "min": 4.5 } },
   "syntax-string": { "group": "Code", "use": "Strings.", "check": { "against": ["bg"], "min": 4.5 } },
   "syntax-number": { "group": "Code", "use": "Numbers, units and constants.", "check": { "against": ["bg"], "min": 4.5 } },
-  "chart-single": { "group": "Charts", "use": "The one colour of a chart with one series: BarList's bars, ColumnChart's columns, LineChart's line. Most themes: the accent with 12% of the page in it; Tokyo Neon the stats page's deeper violet.", "check": { "against": ["bg", "surface"], "min": 3 } },
+  "chart-single": { "group": "Charts", "use": "The one colour of a chart with one series: BarList's bars, ColumnChart's columns, LineChart's line. Most themes: the accent with 12% of the page in it; Tokyo Neon a deeper violet.", "check": { "against": ["bg", "surface"], "min": 3 } },
   "chart-1": { "group": "Charts", "use": "First series of a chart with more than one (a line, a bar, a dot). Never words: labels and values wear the text colours.", "check": { "against": ["bg", "surface"], "min": 3 } },
   "chart-2": { "group": "Charts", "use": "Second series of a chart. Never words.", "check": { "against": ["bg", "surface"], "min": 3 } },
   "chart-3": { "group": "Charts", "use": "Third series of a chart. Never words.", "check": { "against": ["bg", "surface"], "min": 3 } },

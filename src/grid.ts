@@ -1,6 +1,6 @@
 // Grid's columns as data attributes and custom properties, shared by the React and the Respawn Grid (no React here).
-// A count (1 to 12) is equal columns; an array of weights (17 Dec 2026, from johnyagiz.dev's private stats page, where
-// a chart sits beside a narrower list: [2, 1]) is columns that share the width in those parts. Either can change at the
+// A count (1 to 12) is equal columns; an array of weights (17 Dec 2026, for
+// a chart beside a narrower list: [2, 1]) is columns that share the width in those parts. Either can change at the
 // breakpoints: { base: 1, lg: [2, 1] }.
 import { BREAKPOINTS, Breakpoint, Responsive, responsiveData } from './breakpoints';
 

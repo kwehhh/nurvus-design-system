@@ -8,7 +8,7 @@ export type PageHeaderLevel = 1 | 2 | 3;
 export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The page's name: its one big heading. */
   title: React.ReactNode;
-  /** A short line over the title, in small capitals: where the page sits ("Johnyagiz.dev · Private", "Settings"). */
+  /** A short line over the title, in small capitals: where the page sits ("Reports", "Settings"). */
   eyebrow?: React.ReactNode;
   /** A line or two under the title: what the page is for, or when it was last updated. */
   description?: React.ReactNode;
@@ -24,7 +24,7 @@ export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 
 /**
  * The top of a page: an eyebrow line, the page's title in display type, a line on what it is, buttons at the right and
- * anything under it (from johnyagiz.dev's private stats page, 17 Dec 2026: "Who's visiting"). One per page, and its
+ * anything under it (17 Dec 2026). One per page, and its
  * title the page's h1. The eyebrow and the description are paragraphs, read in order around the heading.
  */
 export default function PageHeader({
