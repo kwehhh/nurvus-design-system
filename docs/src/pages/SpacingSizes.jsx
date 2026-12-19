@@ -452,6 +452,7 @@ export default function SpacingSizes() {
   const staleIds = ready ? Object.keys(stale) : [];
   const drawnMeasured = Object.keys(MEASURED).filter((n) => components.some((c) => c.name === n)).sort();
   const by = FRAMEWORKS.find((f) => f.id === framework).name;
+  const MenuUpClose = MEASURED.Menu;
 
   return (
     <div className="dx-page gd ss" data-ss-ready={ ready ? 'true' : undefined } data-ss-by={ framework }>
@@ -487,6 +488,19 @@ export default function SpacingSizes() {
       { staleIds.length > 0 && (
         <p className="ss-warn" role="status">Off the Scale, and Why lists what is no longer measured: { staleIds.map((id) => `${id} (${stale[id].join(', ')})`).join('; ') }.</p>
       ) }
+
+      <h2 className="gd-h2">One Row Up Close</h2>
+      <p className="gd-p">
+        One of <a href={ href('Components', 'Menu') }>Menu</a>&apos;s rows, drawn as it renders and every number read from
+        the page, as on its own page: <span className="dx-measured-key">red</span> the space between two parts,{ ' ' }
+        <span className="dx-measured-key" data-tone="size">purple</span> a part&apos;s size,{ ' ' }
+        <span className="dx-measured-key" data-tone="inset">green</span> the insets at the sides,{ ' ' }
+        <span className="dx-measured-key" data-tone="mark">blue</span> its corners. Every number is on the scale: 40 tall,
+        12 round, 10 before the icon, 8 to the words, 12 after them, 2 between rows. The tables below hold every part this
+        way, as numbers.
+      </p>
+      { server ? <p className="gd-note">Measured in a browser: the drawing is on this page at design.nurvus.ai.</p> : MenuUpClose && <MenuUpClose /> }
+      <p className="gd-note">&ldquo;This is perfect&hellip; can you add this to the spacing guidelines&rdquo; (John, 19 Dec 2026, of WordMe.sh&apos;s side menu drawn this way).</p>
 
       { GROUPS.map((g, i) => (
         <section key={ g.id } className="ss-group" data-ss-group={ g.id }>

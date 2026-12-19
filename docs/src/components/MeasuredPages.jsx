@@ -1,5 +1,5 @@
 import React from 'react';
-import { Anchor, Button, Layout, Text, Title } from '@nurvus/ui';
+import { Anchor, Button, Layout, Menu, Text, Title } from '@nurvus/ui';
 import Measured, { px } from './Measured';
 
 // The "Measured" section of a component's page (ComponentPage.jsx): the component drawn with its measures, every
@@ -197,6 +197,88 @@ function AnchorMeasured() {
   );
 }
 
+// --- Menu -------------------------------------------------------------------------------------------------------------
+
+// John, 19 Dec 2026, of WordMe.sh's side menu row drawn measured (image 102): "this is perfect.. can you add this to the
+// spacing guidelines". A medium Menu's current row and the row under it, as an app's side menu draws them (Menu.md, "An
+// App's Side Menu"), with currentStyle="outline" so the row's own edge and corners show. Room around it for the numbers:
+// 28 above, 24 at the start. Always at 2×: smaller, the numbers round the 16 icon cover each other. 160 wide, so on a
+// 393 phone the whole row is in view and only the sizes in the margin scroll sideways, in the drawing's own box.
+const MENU_WIDTH = 160;
+const MENU_ROWS = [{ id: 'places', items: [
+  { label: 'Notes', href: '#mx-notes', icon: 'note' },
+  { label: 'Reminders', href: '#mx-reminders', icon: 'alarm' },
+] }];
+const stop = (href, event) => { if (event) event.preventDefault(); };
+
+function MenuRows() {
+  return (
+    <div className="dx-measured-menu">
+      <Menu size="medium" currentStyle="outline" current="#mx-notes" onNavigate={ stop } sections={ MENU_ROWS } />
+    </div>
+  );
+}
+
+function measureMenu(stage, box) {
+  const lit = stage.querySelector('.menu-item[data-active="true"]');
+  const next = box([...stage.querySelectorAll('.menu-item')].find((el) => el !== lit));
+  const row = box(lit);
+  const icon = box(lit.querySelector('.menu-item-icon'));
+  const words = box(lit.querySelector('.menu-item-label'));
+  const cs = getComputedStyle(lit);
+  const r = parseFloat(cs.borderTopRightRadius);
+  const end = parseFloat(cs.paddingRight);
+  const edge = /inset/.test(cs.boxShadow) ? 1 : 0;
+  const mid = row.top + row.height / 2;
+  const iconX = icon.left + icon.width / 2;
+  const wordsX = words.left + 64;
+  const marks = [
+    { kind: 'part', box: icon },
+    { kind: 'part', box: { ...words, right: row.right - end, width: row.right - end - words.left } },
+    { kind: 'space', x: iconX, y1: row.top, y2: icon.top },
+    { kind: 'space', x: iconX, y1: icon.bottom, y2: row.bottom },
+    { kind: 'space', x: wordsX, y1: row.top, y2: words.top },
+    { kind: 'space', x: wordsX, y1: words.bottom, y2: row.bottom },
+    { kind: 'inset', y: mid, x1: row.left, x2: icon.left, below: true },
+    { kind: 'inset', y: mid, x1: icon.right, x2: words.left, below: true },
+    { kind: 'inset', y: mid, x1: row.right - end, x2: row.right },
+    { kind: 'inset', y: row.top - 8, x1: icon.left, x2: icon.right, label: `icon ${px(icon.width)}` },
+    { kind: 'corner', box: row, r },
+    { kind: 'size', y1: row.top, y2: row.bottom, from: row.right, label: `row ${px(row.height)}`, short: px(row.height) },
+    { kind: 'size', y1: words.top, y2: words.bottom, from: row.right - end, at: 64, label: `line ${px(words.height)}`, short: px(words.height) },
+    { kind: 'space', x: words.left + 24, y1: row.bottom, y2: next.top },
+  ];
+  const d = (a, b) => px(b - a);
+  const rows = [
+    { part: 'A row', value: `${px(row.height)} tall`, from: <>{ code('size="medium"') }: a { px(words.height) } line and { d(row.top, words.top) } above and below. A small row is 28: 20 and 4.</> },
+    { part: 'Its corners', value: px(r), from: <>The medium row&apos;s radius; a small row&apos;s is 6. A wider part takes the larger corner, a shorter one the smaller (Spacing).</> },
+    { part: 'Before the icon', value: d(row.left, icon.left), from: <>The row&apos;s padding at its start in a side menu ({ code('0.625rem') }), so the icons line up with a heading&apos;s words.</> },
+    { part: 'The icon', value: `${px(icon.width)} × ${px(icon.height)}`, from: <>{ code('.menu-item-icon') } in text-muted (the words lead), centred on the first line: { d(row.top, icon.top) } from the top and { d(icon.bottom, row.bottom) } from the foot on one line. A label that wraps keeps it at the top.</> },
+    { part: 'Icon to the words', value: d(icon.right, words.left), from: <>The row&apos;s gap, Spacing&apos;s 8.</> },
+    { part: 'The words', value: `${px(words.height)} line`, from: <>16 on 24, the body role.</> },
+    { part: 'After the words', value: px(end), from: <>The row&apos;s padding at its end, so a long label stops short of the edge.</> },
+    { part: 'Between rows', value: d(row.bottom, next.top), from: <>{ code('$menu-between') }: it belongs to neither row, so a click there opens nothing.</> },
+    { part: 'The current row', value: edge ? `its tint and a ${edge} edge` : 'its tint and the bar', from: <>{ code('currentStyle="outline"') }: the accent at 24%, inset, so the row stays { px(row.height) } tall. The default, { code("'bar'") }, puts a small bar beside it instead.</> },
+  ];
+  return { marks, rows };
+}
+
+function MenuMeasured() {
+  return (
+    <Measured
+      label="A medium Menu's current row and the row under it (an app's side menu), measured"
+      width={ MENU_WIDTH }
+      scale={ 2 }
+      minScale={ 2 }
+      gutter={ 150 }
+      narrowGutter={ 64 }
+      measure={ measureMenu }
+    >
+      <MenuRows />
+    </Measured>
+  );
+}
+
 /** Components with a Measured section, by name. */
-const MEASURED = { Sheet: SheetMeasured, Anchor: AnchorMeasured };
+const MEASURED = { Sheet: SheetMeasured, Anchor: AnchorMeasured, Menu: MenuMeasured };
 export default MEASURED;

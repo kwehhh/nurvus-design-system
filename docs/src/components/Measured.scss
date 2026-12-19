@@ -55,6 +55,8 @@
 
 .mx-bar { border: 1.5px solid var(--mx-mark); border-radius: 6px; }
 .mx-level { height: 0; border-top: 1.5px dashed var(--mx-mark); }
+// A corner's radius: its arc, traced over the part's own.
+.mx-corner { border-top: 1.5px solid var(--mx-mark); border-right: 1.5px solid var(--mx-mark); }
 
 .mx-label {
   padding: 0 3px;
@@ -71,6 +73,7 @@
   &.mx-space { color: var(--mx-space); }
   &.mx-inset { color: var(--mx-inset); }
   &.mx-size { color: var(--mx-size); }
+  &.mx-mark { color: var(--mx-mark); }
 }
 
 .dx-measured-caption {
@@ -136,4 +139,9 @@
 
   &[data-tone="size"] { color: var(--nv-syntax-keyword); }
   &[data-tone="inset"] { color: var(--nv-success); }
+  &[data-tone="mark"] { color: var(--nv-info); }
 }
+
+// Menu's drawing: room above its first row for the icon's width and the corner, and at its start for the inset (the
+// menu's own 8 under its last row is enough below).
+.dx-measured-menu { padding: 28px 0 0 24px; }

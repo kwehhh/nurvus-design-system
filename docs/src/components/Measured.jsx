@@ -54,7 +54,8 @@ function spread(labels, tall) {
  *   distance unless given; `at` instead of x puts it in the margin at the right, that far in); `inset` { y, x1, x2,
  *   label?, below? } a green one across, its number above it (or below); `size` { y1, y2, from, label, at? } a purple
  *   bracket in the margin (`at`: how far into it; `short`: its label drawn small), dotted back to x `from`; `bar` { box } a blue ring; `level`
- *   { x1, x2, y } a blue dashed line, two things level with each other.
+ *   { x1, x2, y } a blue dashed line, two things level with each other; `corner` { box, r, label? } a blue arc on the box's
+ *   top-right corner, its radius above it.
  * - rows, the same numbers in a table under it: { part, value, from }.
  */
 export default function Measured({ label, width, scale = 1, minScale = 0.7, gutter = 120, narrowGutter = gutter, measure, children }) {
@@ -79,7 +80,8 @@ export default function Measured({ label, width, scale = 1, minScale = 0.7, gutt
         const room = fr.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
         // Full size labels where it fits at 0.95 or more; under that, the short ones in the narrower margin.
         const roomy = Math.min(scale, (room - gutter) / width);
-        const k = roomy >= 0.95 ? roomy : Math.max(minScale, Math.min(0.94, scale, (room - narrowGutter) / width));
+        // Never under minScale, roomy or not (Menu's row stays at 2×: smaller, its numbers cover each other).
+        const k = Math.max(minScale, roomy >= 0.95 ? roomy : Math.min(0.94, scale, (room - narrowGutter) / width));
         setFit((was) => (Math.abs(was - k) > 0.001 ? k : was));
         setHeight(src.offsetHeight);
         // The picture: a copy of the component as it is now (no ids, so none is twice on the page).
@@ -154,6 +156,11 @@ export default function Measured({ label, width, scale = 1, minScale = 0.7, gutt
       labels.push({ key: i, tone: 'size', text: (small && m.short != null ? m.short : m.label) ?? px(m.y2 - m.y1), x: x + 7, y: (y1 + y2) / 2 });
     } else if (m.kind === 'bar') {
       lines.push(<div key={ i } className="mx-bar" style={ { left: S(m.box.left) - 4, top: S(m.box.top) - 4, width: S(m.box.width) + 8, height: S(m.box.height) + 8 } } />);
+    } else if (m.kind === 'corner') {
+      const r = S(m.r); const x = S(m.box.right) - r; const y = S(m.box.top);
+      lines.push(<div key={ i } className="mx-corner" style={ { left: x, top: y, width: r, height: r, borderTopRightRadius: r } } />);
+      const text = m.label ?? `r ${px(m.r)}`;
+      labels.push({ key: i, tone: 'mark', text, x: x + r - wide(text) / 2, y: y - tall - 4, free: true });
     } else if (m.kind === 'level') {
       lines.push(<div key={ i } className="mx-level" style={ { left: S(m.x1), top: S(m.y), width: Math.max(0, S(m.x2) - S(m.x1)) } } />);
     }
