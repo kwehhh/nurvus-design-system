@@ -9,7 +9,7 @@ import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
   DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, fitPicture, percentOf, pictureScaleOf, pictureTransformOf, stepZoom,
-  transformOf, viewerCommand, wheelScale, zoomAt,
+  keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt,
 } from '../../imageViewer';
 import './ImageViewer.scss';
 
@@ -219,8 +219,9 @@ export default function ImageViewer({
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    // Keys pressed in your controls are theirs (← → move a Slider, a digit goes into a field): there only Tab and Esc are the viewer's.
-    if (viewerCommand(event) !== 'close' && (event.target as Element).closest?.('.image-viewer-controls')) {
+    // Keys pressed in your controls, or in a field anywhere in it, are theirs (← → move a Slider, a "0" goes into a field
+    // in the aside): there only Tab and Esc are the viewer's.
+    if (viewerCommand(event) !== 'close' && keysAreTheirs(event.target)) {
       if (dialogRef.current) dialogKeydown(event.nativeEvent, dialogRef.current, onClose);
       return;
     }

@@ -101,6 +101,21 @@ export function viewerCommand(event: Pick<KeyboardEvent, 'key' | 'metaKey' | 'ct
   }
 }
 
+/**
+ * Whether a key belongs to where it was pressed and not to the viewer: anything in your controls row, and anywhere in the
+ * viewer a place that takes keys of its own (a text field, a text box, a list, a slider, editable text), so a "0" or an
+ * arrow typed into a field in the aside goes into the field. There only Tab and Esc are the viewer's. A button, a link or
+ * a checkbox takes no arrows or digits, so they still page and zoom.
+ */
+export function keysAreTheirs(target: EventTarget | null): boolean {
+  const el = target as HTMLElement | null;
+  if (!el || typeof el.closest !== 'function') return false;
+  if (el.closest('.image-viewer-controls') || el.isContentEditable) return true;
+  if (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
+  if (el.tagName !== 'INPUT') return false;
+  return !['button', 'submit', 'reset', 'checkbox', 'radio', 'image', 'file', 'color'].includes((el as HTMLInputElement).type);
+}
+
 /** A row of the Keys panel: the keys, and what they do. */
 export interface ViewerKey { keys: string[]; does: string }
 

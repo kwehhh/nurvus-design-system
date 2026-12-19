@@ -4,7 +4,7 @@ import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
   DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, fitPicture, percentOf, pictureScaleOf, pictureTransformOf, stepZoom,
-  transformOf, viewerCommand, wheelScale, zoomAt,
+  keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt,
 } from '../imageViewer';
 import Button from './Button';
 import ImageFallback from './ImageFallback';
@@ -296,8 +296,9 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       events: {
         ...(events as object),
         keydown: (event: KeyboardEvent, node: HTMLElement) => {
-          // Keys pressed in your controls are theirs (← → move a Slider): there only Tab and Esc are the viewer's.
-          if (viewerCommand(event) !== 'close' && (event.target as Element).closest?.('.image-viewer-controls')) { dialogKeydown(event, node, onClose); return; }
+          // Keys pressed in your controls, or in a field anywhere in it, are theirs (← → move a Slider, a "0" goes into a
+          // field in the aside): there only Tab and Esc are the viewer's.
+          if (viewerCommand(event) !== 'close' && keysAreTheirs(event.target)) { dialogKeydown(event, node, onClose); return; }
           const own = actions.find((a) => a.key.toLowerCase() === event.key.toLowerCase());
           if (own && !event.metaKey && !event.ctrlKey && !event.altKey) { event.preventDefault(); own.onAction(index); return; }
           const command = viewerCommand(event);

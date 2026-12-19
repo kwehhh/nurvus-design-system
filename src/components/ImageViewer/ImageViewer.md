@@ -67,7 +67,7 @@ document.getElementById('app').append(
 ```
 
 ### Keys for Everything
-Z zooms in where the pointer is; + and − zoom in and out; 0 goes back to Fit; ← → move between photos; Esc closes; ? shows the keys. Give it `actions` for commands of your own, each with a key: they sit in the bar, carry `aria-keyshortcuts`, and join the Keys panel.
+Z zooms in where the pointer is; + and − zoom in and out; 0 goes back to Fit; ← → move between photos; Esc closes; ? shows the keys. Give it `actions` for commands of your own, each with a key: they sit in the bar, carry `aria-keyshortcuts`, and join the Keys panel. A key typed into a field, a list or a slider anywhere in the viewer (the aside's notes, say) is the field's: a 0 goes into it, ← → move in it, and only Tab and Esc are the viewer's. A button or a link still pages and zooms.
 ```jsx
 import React from 'react';
 import { Button, ImageViewer, Text } from '@nurvus/ui';
