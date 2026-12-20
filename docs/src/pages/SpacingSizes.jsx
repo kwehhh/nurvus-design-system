@@ -540,6 +540,16 @@ export default function SpacingSizes() {
         least 40 to a finger.
       </p>
 
+      <h2 className="gd-h2">Sizes That Fill a Row</h2>
+      <p className="gd-p">
+        A tile in a wall of photos has no size of its own: as many fit as can at 72 or more, and they share what is left,
+        so no row ends in a gap (<a href={ href('Components', 'Grid') }>Grid</a>, A Wall of Photos): in a desk&apos;s 736, 9
+        at 74.7; on an iPhone&apos;s 332, 4 at 77. The row decides the size; 72 is only its floor, 9 of 8: the size
+        FieldRun&apos;s run page had (31 Aug 2026), so no photo gets smaller than it was, and well over the 44 a finger
+        needs. The gap and the corners stay on the scale, 8. John, 20 Dec 2026: &ldquo;so 72 is just based on filling the
+        width based on the container? if so, lets just document that reasoning&rdquo;.
+      </p>
+
       <h2 className="gd-h2">Off the Scale, and Why</h2>
       <p className="gd-p">
         Every number above that is not on its scale, and why. <strong>Kept</strong>: {spacingLink} keeps it, and says
