@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform, Text as RNText, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import Icon from './Icon';
 import Progress from './Progress';
-import { DOWNLOAD_HOLD_MS, DOWNLOAD_RISE, DOWNLOAD_SAY_MS, DOWNLOAD_SPEED_MS, downloadDetail, downloadPercent, downloadSaid } from './shared/download';
+import { DOWNLOAD_HOLD_MS, DOWNLOAD_RISE, DOWNLOAD_SAY_MS, DOWNLOAD_SPEED_MS, downloadDetail, downloadLook, downloadSaid, type DownloadStatus } from './shared/download';
 import { face, useNurvusFonts, useNurvusTheme } from './theme';
 
 export interface DownloadCardProps extends Omit<ViewProps, 'children' | 'style'> {
@@ -18,7 +18,13 @@ export interface DownloadCardProps extends Omit<ViewProps, 'children' | 'style'>
   more?: number;
   /** It has all come down: the bar fills and the words say "Downloaded", for 1.5 seconds; then it fades away and onGone is called. */
   done?: boolean;
-  /** false takes it away now, fading (it stopped, or failed: say why where the page says things); then onGone is called. */
+  /** How it ended, when not simply done: 'failed' (it stopped: the bar stays where it got to, in red, and the words say it couldn't) or 'warning' (it finished with a catch). Either stays until visible is false: put Try Again, or what comes next, on the page. */
+  status?: DownloadStatus;
+  /** Why it failed, or the catch, in a few words: "The connection dropped", "2 couldn't be found". Shown after the line's first words and said to screen readers. */
+  note?: string;
+  /** Keeps it up once done, until visible is false, instead of fading after 1.5 seconds: for a page that lists downloads. */
+  stay?: boolean;
+  /** false takes it away now, fading (it was stopped, or a failed one has been dealt with); then onGone is called. */
   visible?: boolean;
   /** Called once it has faded away, done or taken away: take it off the page then. */
   onGone?: () => void;
@@ -43,12 +49,16 @@ export default function DownloadCard({
   total,
   more = 0,
   done = false,
+  status,
+  note,
+  stay = false,
   visible = true,
   onGone,
   style,
   ...restProps
 }: DownloadCardProps) {
   const { colors } = useNurvusTheme();
+  const look = downloadLook({ received, total, done, status, stay });
   const fonts = useNurvusFonts();
   const shown = useRef(new Animated.Value(0)).current;
   const [still, setStill] = useState(false);
@@ -61,13 +71,14 @@ export default function DownloadCard({
     AccessibilityInfo.isReduceMotionEnabled().then((reduce) => { if (live) setStill(reduce); });
     return () => { live = false; };
   }, []);
-  // Done, it waits DOWNLOAD_HOLD_MS before it goes; taken away, it goes now.
+  // Finished, it waits DOWNLOAD_HOLD_MS before it goes; taken away, it goes now. Failed, a warning, or stay: it waits
+  // for visible false.
   useEffect(() => {
     if (!visible) { setLeaving(true); return undefined; }
-    if (!done) { setLeaving(false); return undefined; }
+    if (!look.finished || look.stays) { setLeaving(false); return undefined; }
     const timer = setTimeout(() => setLeaving(true), DOWNLOAD_HOLD_MS);
     return () => clearTimeout(timer);
-  }, [done, visible]);
+  }, [look.finished, look.stays, visible]);
   // In: rising and fading in. Out: fading, then gone.
   useEffect(() => {
     const run = Animated.timing(shown, { toValue: leaving ? 0 : 1, duration: DOWNLOAD_SPEED_MS, easing: EASE, useNativeDriver: Platform.OS !== 'web' });
@@ -76,7 +87,7 @@ export default function DownloadCard({
   }, [leaving, shown]);
   // Said when it starts, when the next one does, and when it is done; never each percent. A phone says it out loud;
   // on the web announce does nothing, so a live region, empty first, does.
-  const said = downloadSaid(name, what, more, done);
+  const said = downloadSaid(name, what, more, done, status, note);
   const [spoken, setSpoken] = useState('');
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -99,13 +110,13 @@ export default function DownloadCard({
       { ...restProps }
     >
       <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={ { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: colors['surface-hover'] } }>
-        <Icon name={ done ? 'check' : 'download' } size={ 20 } color={ done ? colors.success : colors.accent } />
+        <Icon name={ look.icon } size={ 20 } color={ colors[look.tone] } />
       </View>
       <View style={ { flex: 1, minWidth: 0, gap: 4 } }>
         <RNText numberOfLines={ 1 } style={ [face('sans', '600', fonts), words, { color: colors.text }] }>{ name }</RNText>
-        <Progress percent={ done ? 100 : downloadPercent(received, total) } status={ done ? 'success' : 'active' } size="small" label={ `Downloading ${name}` } hideLabel />
+        <Progress percent={ look.percent } status={ look.bar } size="small" label={ `Downloading ${name}` } hideLabel />
         <RNText numberOfLines={ 1 } importantForAccessibility="no" accessibilityElementsHidden { ...({ 'aria-hidden': true } as object) } style={ [face('sans', '400', fonts), words, { color: colors['text-muted'] }] }>
-          { downloadDetail({ what, received, total, more, done }) }
+          { downloadDetail({ what, received, total, more, done, status, note }) }
         </RNText>
       </View>
       { Platform.OS === 'web' ? (

@@ -51,6 +51,9 @@ $download-rise: 16px;
     color: var(--nv-accent);
 
     &[data-done="true"] { color: var(--nv-success); }
+    // Failed: the error sign in the danger colour; finished with a catch: the warning sign in the warning colour.
+    &[data-status="failed"] { color: var(--nv-danger); }
+    &[data-status="warning"] { color: var(--nv-warning); }
 
     .#{$cls-prefix}.icon { width: 1.25rem; height: 1.25rem; }
   }

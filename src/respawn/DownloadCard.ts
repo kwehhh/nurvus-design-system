@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { DOWNLOAD_HOLD_MS, DOWNLOAD_SAY_MS, DOWNLOAD_SPEED_MS, downloadDetail, downloadPercent, downloadSaid } from '../download';
+import { DOWNLOAD_HOLD_MS, DOWNLOAD_SAY_MS, DOWNLOAD_SPEED_MS, downloadDetail, downloadLook, downloadSaid, type DownloadStatus } from '../download';
 import Icon from './Icon';
 import Progress from './Progress';
 import { spawn, toNode, Child, ElementProps } from './spawn';
@@ -20,7 +20,13 @@ export interface DownloadCardProps extends ElementProps {
   more?: number;
   /** It has all come down: the bar fills and the words say "Downloaded", for 1.5 seconds; then it fades away and onGone is called. */
   done?: boolean;
-  /** false takes it away now, fading (it stopped, or failed: say why where the page says things); then onGone is called. */
+  /** How it ended, when not simply done: 'failed' (it stopped: the bar stays where it got to, in red, and the words say it couldn't) or 'warning' (it finished with a catch). Either stays until visible is false: put Try Again, or what comes next, on the page. */
+  status?: DownloadStatus;
+  /** Why it failed, or the catch, in a few words: "The connection dropped", "2 couldn't be found". Shown after the line's first words and said to screen readers. */
+  note?: string;
+  /** Keeps it up once done, until visible is false, instead of fading after 1.5 seconds: for a page that lists downloads. */
+  stay?: boolean;
+  /** false takes it away now, fading (it was stopped, or a failed one has been dealt with); then onGone is called. */
   visible?: boolean;
   /** Called once it has faded away, done or taken away: take it off the page then (card.remove()). */
   onGone?: () => void;
@@ -41,26 +47,29 @@ export default function DownloadCard(props: DownloadCardProps): NurvusElement<HT
   const status = spawn<HTMLSpanElement>({ tag: 'span', className: 'download-card-said', role: 'status' });
   let said = '';
   let sayTimer: ReturnType<typeof setTimeout> | undefined;
-  const say = ({ name, what = 'the file', more = 0, done = false }: DownloadCardProps) => {
-    const words = downloadSaid(name, what, more, done);
+  const say = ({ name, what = 'the file', more = 0, done = false, status: ended, note }: DownloadCardProps) => {
+    const words = downloadSaid(name, what, more, done, ended, note);
     if (words === said) return;
     said = words;
     clearTimeout(sayTimer);
     sayTimer = setTimeout(() => { status.textContent = words; }, DOWNLOAD_SAY_MS);
   };
-  const inside = ({ name, what = 'the file', received = 0, total, more = 0, done = false }: DownloadCardProps): Child[] => [
-    { tag: 'span', className: 'download-card-mark', 'aria-hidden': 'true', ...(done ? { 'data-done': 'true' } : {}), children: Icon({ name: done ? 'check' : 'download' }) },
+  const inside = ({ name, what = 'the file', received = 0, total, more = 0, done = false, status, note, stay = false }: DownloadCardProps): Child[] => {
+    const look = downloadLook({ received, total, done, status, stay });
+    return [
+    { tag: 'span', className: 'download-card-mark', 'aria-hidden': 'true', ...(done && !status ? { 'data-done': 'true' } : {}), ...(status ? { 'data-status': status } : {}), children: Icon({ name: look.icon }) },
     {
       tag: 'div',
       className: 'download-card-body',
       children: [
         { tag: 'span', className: 'download-card-name', children: name },
-        Progress({ percent: done ? 100 : downloadPercent(received, total), status: done ? 'success' : 'active', size: 'small', label: `Downloading ${name}`, hideLabel: true }),
-        { tag: 'span', className: 'download-card-detail', 'aria-hidden': 'true', children: downloadDetail({ what, received, total, more, done }) },
+        Progress({ percent: look.percent, status: look.bar, size: 'small', label: `Downloading ${name}`, hideLabel: true }),
+        { tag: 'span', className: 'download-card-detail', 'aria-hidden': 'true', children: downloadDetail({ what, received, total, more, done, status, note }) },
       ],
     },
-  ];
-  const { name: _n, what: _w, received: _r, total: _t, more: _m, done: _d, visible: _v, onGone: _g, className, ...rest } = first;
+    ];
+  };
+  const { name: _n, what: _w, received: _r, total: _t, more: _m, done: _d, status: _s, note: _o, stay: _y, visible: _v, onGone: _g, className, ...rest } = first;
   const card = spawn<HTMLDivElement>({
     ...rest,
     className: classNames(className, 'download-card', CONSTANT.CLASS_PREFIX),
@@ -82,10 +91,13 @@ export default function DownloadCard(props: DownloadCardProps): NurvusElement<HT
     if (holdTimer || card.dataset.state === 'leaving') return;
     holdTimer = setTimeout(() => leave(true), DOWNLOAD_HOLD_MS);
   };
-  const settle = ({ done = false, visible = true }: DownloadCardProps) => {
+  const settle = ({ received = 0, total, done = false, status, stay = false, visible = true }: DownloadCardProps) => {
     if (!visible) { leave(true); return; }
-    if (done) {
-      if (card.dataset.state !== 'leaving') card.dataset.state = 'done';
+    const look = downloadLook({ received, total, done, status, stay });
+    if (look.finished || status === 'failed') {
+      if (card.dataset.state !== 'leaving') card.dataset.state = look.finished ? 'done' : 'failed';
+      // Failed, a warning, or stay: it waits for visible false.
+      if (look.stays) { clearTimeout(holdTimer); holdTimer = undefined; return; }
       leave(false);
       return;
     }
