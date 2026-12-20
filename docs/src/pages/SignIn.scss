@@ -1,15 +1,17 @@
 // Patterns > Sign In (from WordMe.sh's sign-in page, 19 Dec 2026).
 
 // The pattern's own classes, the same ones How to Build It's code writes. `.sign-in` is the page: a bar the card's
-// width, then the card, 16 apart (24 until John, 19 Dec 2026, of WordMe.sh's: "bring the actions closer to login
-// panel why are they so far away? are they using NURVUS spacing guidelines?"). It is a size container, so the card
+// width, then the card, 8 apart (24 until John, 19 Dec 2026, of WordMe.sh's: "bring the actions closer to login
+// panel why are they so far away? are they using NURVUS spacing guidelines?"; then 16, until John, 20 Dec 2026: "move
+// the back button [and the logo] vertically closer to the modal using NURVUS spacing"). Back is 40 tall, its word in
+// the middle, so the word itself sits 20 over the card. It is a size container, so the card
 // takes its phone padding from its own width (in the docs the page is a box in the column; an app would use
 // @media (max-width: 30rem) instead).
 .sign-in {
   container-type: inline-size;
   display: grid;
   justify-items: center;
-  gap: var(--space--16);
+  gap: var(--space--8);
 }
 
 // The bar: as wide as the card and lined up with it, Back at its left edge and the logo centred over it (John, 19 Dec

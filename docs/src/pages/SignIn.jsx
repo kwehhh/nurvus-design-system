@@ -97,7 +97,7 @@ const ORDER = [
 ];
 
 const MEASURES = [
-  ['The bar', 'The card’s width (440 at most), Back 40 tall at its left edge, the logo centred; 16 above the card', 'Back is a flush ghost Button (arrow-left), so its arrow starts where the card does; three columns, the outer two alike, keep the logo centred. 16, not 24: the bar belongs to the card (John, 19 Dec 2026, of WordMe.sh’s: “bring the actions closer to login panel why are they so far away?”).'],
+  ['The bar', 'The card’s width (440 at most), Back 40 tall at its left edge, the logo centred; 8 above the card', 'Back is a flush ghost Button (arrow-left), so its arrow starts where the card does; three columns, the outer two alike, keep the logo centred. 8: the bar belongs to the card, and Back is 40 tall with its word in the middle, so the word itself sits 20 over the card (John, 19 Dec 2026, of WordMe.sh’s: “bring the actions closer to login panel why are they so far away?”, 24 to 16; 20 Dec: “move the back button … vertically closer to the modal using NURVUS spacing”, 16 to 8).'],
   ['The card', '440 wide at most; 24 in, 16 on a phone; 12 corners, a 1px edge, the surface colour', 'A Panel’s corners and edge. WordMe.sh’s own card is 28 in with 20 corners; NURVUS keeps its 24, 16 and 12.'],
   ['The title', 'The title type role (22 on a 28 line, 600) as the h1; the line under it 16 muted, 4 below', 'The page’s one heading, the size of a panel’s title. WordMe.sh’s is 28, 800.'],
   ['The alerts', 'Callouts at their one size, 14 on a 22 line, 8 apart; 24 under the title’s line, 16 above Email', 'One size for all three, so none reads louder by its type (John, 19 Dec 2026, of WordMe.sh’s: the notice was 14/20 and the error 16).'],
@@ -266,7 +266,7 @@ const SignIn = () => {
   );
 };
 
-/* .sign-in { display: grid; justify-items: center; gap: var(--space--16); }
+/* .sign-in { display: grid; justify-items: center; gap: var(--space--8); }
    .sign-in-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space--16); width: min(27.5rem, 100%); }
    .sign-in-back { justify-self: start; }
    .sign-in-logo { justify-self: center; }

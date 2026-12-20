@@ -109,7 +109,9 @@ export default function Actions() {
         what stays, on the left; the go-ahead is the <code>danger</code> button that names the action, on the right, the
         same size. On a phone too they are one row sharing the width, as Apple&apos;s two-button alerts and
         Material&apos;s dialogs set them, and as rule 5 sets a sheet&apos;s Cancel and its action: one way out, one way on,
-        in the same places everywhere. When a <a href={ href('Components', 'Sheet') }>Sheet</a> asks, the row is its
+        in the same places everywhere. In a <a href={ href('Components', 'Modal') }>Modal</a> from 640 wide up the two sit
+        at its right edge instead, each its own width, as macOS and Material set a dialog&apos;s buttons (John, 20 Dec
+        2026, on the Modal test card: &ldquo;these are the settings I like&rdquo;). When a <a href={ href('Components', 'Sheet') }>Sheet</a> asks, the row is its
         pinned <code>footer</code>. In a short row the two can take the place of the button that asked; otherwise a
         Sheet asks, as FieldRun&apos;s template editor does now that its row has three buttons. John, 19 Dec 2026, of
         FieldRun&apos;s Remove File (stacked, red on top): &ldquo;Should we also update the Remove File Keep file button
