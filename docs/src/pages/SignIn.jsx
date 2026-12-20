@@ -7,7 +7,9 @@ import './Patterns.scss';
 import './SignIn.scss';
 
 // From WordMe.sh's sign-in page (John, 19 Dec 2026, of it: "do we have this sign in pattern on NURVUS? if not add it as
-// well"). Its bar (logo, Back) lined up with the card, and its alerts above Email, are that day's rounds on WordMe.sh.
+// well"). Its bar (Back, the logo centred) lined up with the card, and its alerts above Email, are that day's rounds on
+// WordMe.sh. Under it, FieldRun's way: a sign-in link first, no card (John, 19 Dec 2026: "Also the login on Fieldrun is
+// different, can you add that to the page as well?").
 
 const NOTICE = 'You’re signed out. Your notes are kept in your account.';
 const ERROR = 'Email or password is wrong.';
@@ -16,8 +18,8 @@ const ERROR = 'Email or password is wrong.';
 const stay = (path) => ({ href: path, onClick: (event) => event.preventDefault() });
 
 /**
- * The sign-in page as WordMe.sh has it, from NURVUS's parts: a bar the card's width (the logo, then Back), then the
- * card: its title, a line under it, the alerts (the signed-out notice, this browser's notes, the error), Email,
+ * The sign-in page as WordMe.sh has it, from NURVUS's parts: a bar the card's width (Back, then the logo centred), then
+ * the card: its title, a line under it, the alerts (the signed-out notice, this browser's notes, the error), Email,
  * Password, Forgot your password?, Sign In, and the way to a new account. Everything works and nothing is sent. Its
  * title is an h2 here (the docs page has its own h1); in an app it is the page's h1.
  */
@@ -27,8 +29,8 @@ function SignInPage({ id, stage, notice = false, onDismissNotice, notes = false,
     <div className="si-stage" data-theme={ stage || undefined }>
       <div className="sign-in">
         <header className="sign-in-bar">
+          <Button type="ghost" flush icon="arrow-left" className="sign-in-back" { ...stay('/') }>Back</Button>
           <a className="sign-in-logo" aria-label="Notebook, home" { ...stay('/') }>Notebook</a>
-          <Button type="ghost" flush icon="arrow-left" { ...stay('/') }>Back</Button>
         </header>
         <section className="sign-in-card" aria-labelledby={ `${id}-title` }>
           <div className="sign-in-head">
@@ -50,7 +52,7 @@ function SignInPage({ id, stage, notice = false, onDismissNotice, notes = false,
             <Link className="sign-in-forgot" { ...stay('/forgot-password') }>Forgot your password?</Link>
             <Button type="primary" size="large" htmlType="submit" className="sign-in-submit">Sign In</Button>
           </form>
-          <Text as="p" variant="body" tone="muted" className="sign-in-switch">
+          <Text as="p" variant="caption" tone="muted" className="sign-in-switch">
             { invite ? 'New here? Notebook is invite only for now.' : <>New here? <Link { ...stay('/sign-up') }>Create an account</Link></> }
           </Text>
         </section>
@@ -85,7 +87,7 @@ function TryIt() {
 }
 
 const ORDER = [
-  ['The bar', 'The logo at the card’s left edge, Back at its right', 'Where you are and the way back, lined up with the card, not stuck in the window’s corners. Back goes to the home page.'],
+  ['The bar', 'Back at the card’s left edge, the logo centred over the card', 'The way back and where you are, lined up with the card, not stuck in the window’s corners. Back goes to the home page; it comes first, where a back arrow is looked for.'],
   ['The title', 'Sign In, and one line under it', 'What the page is for. The line is warm and short: “Welcome back. Your notes are waiting.”'],
   ['The alerts', 'The signed-out notice, this browser’s notes, then the error', 'Everything the page has to say, in one place above the first field, where the eye starts: why you are here, what waits on this device, what went wrong. Nothing there, no room taken.'],
   ['The fields', 'Email, then Password (Show and Hide in it)', 'Labels above, large fields: a phone’s keyboard and a password manager both know them.'],
@@ -95,14 +97,14 @@ const ORDER = [
 ];
 
 const MEASURES = [
-  ['The bar', 'The card’s width (440 at most), Back 40 tall; 24 above the card', 'Logo and Back at the card’s edges. Back is a flush ghost Button (arrow-left), so its words end where the card does.'],
+  ['The bar', 'The card’s width (440 at most), Back 40 tall at its left edge, the logo centred; 16 above the card', 'Back is a flush ghost Button (arrow-left), so its arrow starts where the card does; three columns, the outer two alike, keep the logo centred. 16, not 24: the bar belongs to the card (John, 19 Dec 2026, of WordMe.sh’s: “bring the actions closer to login panel why are they so far away?”).'],
   ['The card', '440 wide at most; 24 in, 16 on a phone; 12 corners, a 1px edge, the surface colour', 'A Panel’s corners and edge. WordMe.sh’s own card is 28 in with 20 corners; NURVUS keeps its 24, 16 and 12.'],
   ['The title', 'The title type role (22 on a 28 line, 600) as the h1; the line under it 16 muted, 4 below', 'The page’s one heading, the size of a panel’s title. WordMe.sh’s is 28, 800.'],
   ['The alerts', 'Callouts at their one size, 14 on a 22 line, 8 apart; 24 under the title’s line, 16 above Email', 'One size for all three, so none reads louder by its type (John, 19 Dec 2026, of WordMe.sh’s: the notice was 14/20 and the error 16).'],
   ['The fields', 'TextField large (48), 16 apart', 'Big enough for a thumb; the same gap as the form’s other rows.'],
-  ['Forgot your password?', '14, 600, the accent; 8 under Password', 'Close to its field, a little apart from the button.'],
+  ['Forgot your password?', '14 on a 20 line, 600, the accent; 8 under Password, 32 above Sign In', 'Close to its field, well apart from the button: 32 is twice the form’s 16 (John, 19 Dec 2026: “The gap between forget your password and sign in button is really small? … the gap should be 2x”).'],
   ['Sign In', 'Button primary large (48), the card’s width', 'The one thing to press.'],
-  ['The way to an account', '16 muted, centred; 16 under Sign In', 'A link in a sentence, not a second button.'],
+  ['The way to an account', '14 on a 20 line (the caption type), muted, centred, its link 600; 16 under Sign In', 'A link in a sentence, not a second button, the size and weight of Forgot your password?, so the two read as the same kind of help (John, 19 Dec 2026: “the new here text looks too big”; it was 16, its link 400).'],
 ];
 
 const REACT = `import React from 'react';
@@ -122,8 +124,8 @@ const SignIn = () => {
   return (
     <div className="sign-in">
       <header className="sign-in-bar">
+        <Button type="ghost" flush icon="arrow-left" className="sign-in-back" { ...go('/') }>Back</Button>
         <a className="sign-in-logo" aria-label="Notebook, home" { ...go('/') }>Notebook</a>
-        <Button type="ghost" flush icon="arrow-left" { ...go('/') }>Back</Button>
       </header>
       <section className="sign-in-card" aria-labelledby="sign-in-title">
         <div className="sign-in-head">
@@ -141,14 +143,16 @@ const SignIn = () => {
           <Link className="sign-in-forgot" { ...go('/forgot-password') }>Forgot your password?</Link>
           <Button type="primary" size="large" htmlType="submit" className="sign-in-submit">Sign In</Button>
         </form>
-        <Text as="p" variant="body" tone="muted" className="sign-in-switch">New here? <Link { ...go('/sign-up') }>Create an account</Link></Text>
+        <Text as="p" variant="caption" tone="muted" className="sign-in-switch">New here? <Link { ...go('/sign-up') }>Create an account</Link></Text>
       </section>
     </div>
   );
 };
 
-/* .sign-in { display: grid; justify-items: center; gap: var(--space--24); }
-   .sign-in-bar { display: flex; align-items: center; justify-content: space-between; width: min(27.5rem, 100%); }
+/* .sign-in { display: grid; justify-items: center; gap: var(--space--16); }
+   .sign-in-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space--16); width: min(27.5rem, 100%); }
+   .sign-in-back { justify-self: start; }
+   .sign-in-logo { justify-self: center; }
    .sign-in-card { display: grid; gap: var(--space--16); box-sizing: border-box; width: min(27.5rem, 100%);
      padding: var(--space--24); border: 1px solid var(--nv-border); border-radius: var(--radius--12); background: var(--nv-surface); }
    @media (max-width: 30rem) { .sign-in-card { padding: var(--space--16); } }
@@ -157,8 +161,9 @@ const SignIn = () => {
    .sign-in-alerts:empty { display: none; }
    .sign-in-form { display: grid; gap: var(--space--16); }
    .sign-in-forgot { justify-self: start; margin-top: calc(-1 * var(--space--8)); font-size: 0.875rem; font-weight: 600; }
-   .sign-in-submit { width: 100%; }
-   .sign-in-switch { text-align: center; } */
+   .sign-in-submit { width: 100%; margin-top: var(--space--16); }
+   .sign-in-switch { text-align: center; }
+   .sign-in-switch a { font-weight: 600; } */
 <SignIn />`;
 
 const RESPAWN = `import { Button, Callout, Link, Text, TextField, spawn } from '@nurvus/ui/respawn';
@@ -188,8 +193,8 @@ document.getElementById('app').append(spawn({
       tag: 'header',
       className: 'sign-in-bar',
       children: [
+        Button({ type: 'ghost', flush: true, icon: 'arrow-left', className: 'sign-in-back', ...go('/'), children: 'Back' }),
         spawn({ tag: 'a', className: 'sign-in-logo', 'aria-label': 'Notebook, home', ...go('/'), children: 'Notebook' }),
-        Button({ type: 'ghost', flush: true, icon: 'arrow-left', ...go('/'), children: 'Back' }),
       ],
     }),
     spawn({
@@ -217,7 +222,7 @@ document.getElementById('app').append(spawn({
             Button({ type: 'primary', size: 'large', htmlType: 'submit', className: 'sign-in-submit', children: 'Sign In' }),
           ],
         }),
-        Text({ as: 'p', variant: 'body', tone: 'muted', className: 'sign-in-switch', children: ['New here? ', Link({ ...go('/sign-up'), children: 'Create an account' })] }),
+        Text({ as: 'p', variant: 'caption', tone: 'muted', className: 'sign-in-switch', children: ['New here? ', Link({ ...go('/sign-up'), children: 'Create an account' })] }),
       ],
     }),
   ],
@@ -300,7 +305,7 @@ export default function SignInPattern() {
       <ul className="gd-list">
         <li><strong>Every field has its label.</strong> A real <code>&lt;label&gt;</code> above each; <code>autocomplete=&quot;email&quot;</code> and <code>&quot;current-password&quot;</code>, so a password manager fills both. Password&apos;s Show and Hide is a button named for what it does.</li>
         <li><strong>Each alert is said as it should be.</strong> The error is <code>role=&quot;alert&quot;</code>: said at once when it appears, without moving focus. The notice is <code>role=&quot;status&quot;</code>, said politely; this browser&apos;s notes are <code>role=&quot;note&quot;</code>, a standing note rather than news.</li>
-        <li><strong>Tab goes in reading order.</strong> The logo, Back, the notice&apos;s ×, Email, Password, Show, Forgot your password?, Sign In, Create an account. In an app, Email takes focus when the page opens (<code>autoFocus</code>).</li>
+        <li><strong>Tab goes in reading order.</strong> Back, the logo, the notice&apos;s ×, Email, Password, Show, Forgot your password?, Sign In, Create an account. In an app, Email takes focus when the page opens (<code>autoFocus</code>).</li>
         <li><strong>Enter in either field signs in.</strong> One form, one submit button; <code>noValidate</code>, so the page&apos;s own error speaks, not the browser&apos;s bubble.</li>
         <li><strong>The card is named by its title.</strong> A <code>&lt;section aria-labelledby&gt;</code> on Sign In, inside the app&apos;s <code>&lt;main&gt;</code>.</li>
       </ul>

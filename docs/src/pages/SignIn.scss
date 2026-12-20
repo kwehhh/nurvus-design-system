@@ -1,28 +1,34 @@
 // Patterns > Sign In (from WordMe.sh's sign-in page, 19 Dec 2026).
 
 // The pattern's own classes, the same ones How to Build It's code writes. `.sign-in` is the page: a bar the card's
-// width, then the card. It is a size container, so the card takes its phone padding from its own width (in the docs
-// the page is a box in the column; an app would use @media (max-width: 30rem) instead).
+// width, then the card, 16 apart (24 until John, 19 Dec 2026, of WordMe.sh's: "bring the actions closer to login
+// panel why are they so far away? are they using NURVUS spacing guidelines?"). It is a size container, so the card
+// takes its phone padding from its own width (in the docs the page is a box in the column; an app would use
+// @media (max-width: 30rem) instead).
 .sign-in {
   container-type: inline-size;
   display: grid;
   justify-items: center;
-  gap: var(--space--24);
+  gap: var(--space--16);
 }
 
-// The bar: as wide as the card and lined up with it, the logo at its left edge and Back at its right (John, 19 Dec
-// 2026, of WordMe.sh's: "sign in page needs a back button, also 'WordMe.sh' logo should be aligned to the sign in
-// container.. not top left"). Back is a flush ghost, so its words end at the card's edge too.
+// The bar: as wide as the card and lined up with it, Back at its left edge and the logo centred over it (John, 19 Dec
+// 2026, of WordMe.sh's, "B · Left": "do this configuration"; before, the logo at the left and Back at the right).
+// Three columns, the outer two alike, so the logo stays centred whatever Back's width. Back comes first in the page, so
+// Tab meets it first; it is a flush ghost, so its arrow lines up with the card's edge.
 .sign-in-bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space--16);
   box-sizing: border-box;
   width: min(27.5rem, 100%);
 }
 
+.sign-in-back { justify-self: start; }
+
 .sign-in-logo {
+  justify-self: center;
   display: inline-flex;
   align-items: center;
   gap: var(--space--8);
@@ -91,7 +97,7 @@
   gap: var(--space--16);
 }
 
-// Forgot your password?: 14, under the field it is about, 8 below it.
+// Forgot your password?: 14 on a 20 line, 600, under the field it is about, 8 below it.
 .sign-in-forgot {
   justify-self: start;
   margin-top: calc(-1 * var(--space--8));
@@ -100,9 +106,21 @@
   line-height: 1.25rem;
 }
 
-.sign-in-submit { width: 100%; }
+// Sign In: 32 under Forgot your password? (the form's 16 and 16 more), twice the 16 it had (John, 19 Dec 2026: "The
+// gap between forget your password and sign in button is really small? … the gap should be 2x").
+.sign-in-submit {
+  width: 100%;
+  margin-top: var(--space--16);
+}
 
-.sign-in-switch { text-align: center; }
+// The way to an account: the caption type (14 on a 20 line), muted, its link 600, as Forgot your password? is (John,
+// 19 Dec 2026: "Why is the text from 'Forgot your password?' and 'New here? Create an account' different sizes? the
+// new here text looks too big"; it was the body's 16 on 24, the link 400).
+.sign-in-switch {
+  text-align: center;
+
+  a { font-weight: 600; }
+}
 
 // The docs around it: a stage in the theme it shows, the page's colour, the controls of Try It, the figures.
 .si-stage {
