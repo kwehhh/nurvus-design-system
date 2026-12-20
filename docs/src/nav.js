@@ -108,6 +108,8 @@ export function navSections(framework = 'react') {
         { name: 'Choose a Theme', href: href('Patterns', 'Choose a theme'), hint: 'Each theme drawn in its own colors, Surprise me, and what happens' },
         // 18 Dec 2026 (John, of WordMe.sh's account panel: "this is a really cool structure... please include on NURVUS").
         { name: 'Account Panel', href: href('Patterns', 'Account panel'), hint: 'Who, what they use, how it looks, what’s coming, then the ways out' },
+        // 19 Dec 2026 (John, of WordMe.sh's sign-in page: "do we have this sign in pattern on NURVUS? if not add it as well").
+        { name: 'Sign In', href: href('Patterns', 'Sign in'), hint: 'A bar lined up with one card; every alert in one place above Email; one button' },
         // John, 13 Dec 2026: FieldRun's capture flows, documented here.
         { name: 'Shot List', href: href('Patterns', 'Shot list'), hint: 'FieldRun’s capture screen: shots, uploads, retakes, review and send' },
         // 19 Dec 2026 (John, of the Menu sizes' test page: "the examples on this page are really nice... ADD them").

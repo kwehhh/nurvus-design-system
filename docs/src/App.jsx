@@ -21,6 +21,7 @@ import Actions from './pages/Actions';
 import AddSlot from './pages/AddSlot';
 import ChooseTheme from './pages/ChooseTheme';
 import AccountPanel from './pages/AccountPanel';
+import SignIn from './pages/SignIn';
 import ShotList from './pages/ShotList';
 import ReportsPage from './pages/ReportsPage';
 import Loading from './pages/Loading';
@@ -68,6 +69,7 @@ function resolve(route) {
   if (section === 'Patterns' && name === 'Add slot' && !kind) return { page: <AddSlot />, title: 'Add Slot', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Choose a theme' && !kind) return { page: <ChooseTheme />, title: 'Choose a Theme', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Account panel' && !kind) return { page: <AccountPanel />, title: 'Account Panel', current: href('Patterns', name) };
+  if (section === 'Patterns' && name === 'Sign in' && !kind) return { page: <SignIn />, title: 'Sign In', current: href('Patterns', name) };
   // FieldRun's capture flows (John, 13 Dec 2026: "Make sure these work flows are all documented on NURVUS styleguide"). #/Guides/Shot list works too.
   // John, 19 Dec 2026, of the Menu sizes' test page: "the examples on this page are really nice... ADD them to NURVUS pages".
   if (section === 'Patterns' && name === 'Reports page' && !kind) return { page: <ReportsPage />, title: 'Reports Page', current: href('Patterns', name) };

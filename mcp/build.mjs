@@ -81,7 +81,8 @@ const themes = fs.readdirSync(themesDir).filter((f) => f.endsWith('.json') && f 
   .map((t) => ({ ...t, url: page('Themes', t.name) }));
 
 // The package source and the docs pages, through the docs site's own Vite setup.
-// Example and CodeEditor become plain <pre>: their code goes into an editor only in a browser.
+// Example and CodeEditor become plain <pre>: their code goes into an editor only in a browser. An example with Respawn
+// code too (Patterns › Sign In) gives both, React first.
 const STUB = '\0nurvus-mcp-code';
 const vite = await createServer({
   configFile: path.join(root, 'docs/vite.config.js'),
@@ -101,8 +102,10 @@ const vite = await createServer({
     load(id) {
       if (id !== STUB) return undefined;
       return `import React from 'react';
-export default function Code({ code, value, lang = 'jsx' }) {
-  return React.createElement('pre', { 'data-lang': lang }, React.createElement('code', null, code ?? value ?? ''));
+export default function Code({ code, value, lang = 'jsx', respawn }) {
+  const react = React.createElement('pre', { 'data-lang': lang }, React.createElement('code', null, code ?? value ?? ''));
+  if (!respawn) return react;
+  return React.createElement(React.Fragment, null, react, React.createElement('p', null, 'The same in Respawn:'), React.createElement('pre', { 'data-lang': 'js' }, React.createElement('code', null, respawn)));
 }`;
     },
   }],
@@ -140,6 +143,7 @@ try {
     ['add-slot', 'Add Slot', 'AddSlot', ['Patterns', 'Add slot'], 'A dashed + the size of a thumbnail, right after the pictures it adds to'],
     ['choose-a-theme', 'Choose a Theme', 'ChooseTheme', ['Patterns', 'Choose a theme'], 'Each theme drawn in its own colors, Surprise me, and what happens'],
     ['account-panel', 'Account Panel', 'AccountPanel', ['Patterns', 'Account panel'], 'Who, what they use, how it looks, what\'s coming, then the ways out'],
+    ['sign-in', 'Sign In', 'SignIn', ['Patterns', 'Sign in'], 'A bar lined up with one card; every alert in one place above Email; one button'],
     ['shot-list', 'Shot List', 'ShotList', ['Patterns', 'Shot list'], 'FieldRun\'s capture screen: shots, uploads, retakes, review and send'],
     ['reports-page', 'Reports Page', 'ReportsPage', ['Patterns', 'Reports page'], 'A whole page of NURVUS parts: side menu, tools, figures, charts, a to-do list'],
     ['add-a-component', 'Add a Component', 'AddComponent', ['Contributing', 'Add a component'], 'For people building the library'],

@@ -1,0 +1,149 @@
+// Patterns > Sign In (from WordMe.sh's sign-in page, 19 Dec 2026).
+
+// The pattern's own classes, the same ones How to Build It's code writes. `.sign-in` is the page: a bar the card's
+// width, then the card. It is a size container, so the card takes its phone padding from its own width (in the docs
+// the page is a box in the column; an app would use @media (max-width: 30rem) instead).
+.sign-in {
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
+  gap: var(--space--24);
+}
+
+// The bar: as wide as the card and lined up with it, the logo at its left edge and Back at its right (John, 19 Dec
+// 2026, of WordMe.sh's: "sign in page needs a back button, also 'WordMe.sh' logo should be aligned to the sign in
+// container.. not top left"). Back is a flush ghost, so its words end at the card's edge too.
+.sign-in-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space--16);
+  box-sizing: border-box;
+  width: min(27.5rem, 100%);
+}
+
+.sign-in-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space--8);
+  border-radius: var(--radius--4);
+  color: var(--nv-text);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-decoration: none;
+
+  // The app's mark: here a square in the accent (an app puts its own logo).
+  &::before {
+    content: "";
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--radius--4);
+    background: var(--nv-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--nv-accent);
+    outline-offset: 2px;
+  }
+}
+
+// The card: 440 wide at most, 24 in (16 on a phone), a Panel's corners and edge, on the surface colour. Its rows are
+// 16 apart (the head 8 more, so 24 under it); the spacing is the card's, so the parts keep their own margins (none).
+.sign-in-card {
+  display: grid;
+  gap: var(--space--16);
+  box-sizing: border-box;
+  width: min(27.5rem, 100%);
+  padding: var(--space--24);
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-surface, var(--nv-bg));
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.08);
+  color: var(--nv-text);
+}
+
+@container (max-width: 30rem) {
+  .sign-in-card { padding: var(--space--16); }
+}
+
+// Its title (the title type role, 22 on a 28 line) and the line under it, 4 apart.
+.sign-in-head {
+  display: grid;
+  gap: var(--space--4);
+  margin-bottom: var(--space--8);
+  overflow-wrap: anywhere; // a long address in it breaks inside itself
+}
+
+// The alerts, one under another above Email, every one a Callout at its one size (14 on a 22 line): the signed-out
+// notice, this browser's notes, then the error (John, 19 Dec 2026: "can we make the error message show below the
+// 'You're signed out...' message", then "move this message up where we display the other alerts"). Nothing to say,
+// no room taken.
+.sign-in-alerts {
+  display: grid;
+  gap: var(--space--8);
+
+  &:empty { display: none; }
+}
+
+.sign-in-form {
+  display: grid;
+  gap: var(--space--16);
+}
+
+// Forgot your password?: 14, under the field it is about, 8 below it.
+.sign-in-forgot {
+  justify-self: start;
+  margin-top: calc(-1 * var(--space--8));
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.sign-in-submit { width: 100%; }
+
+.sign-in-switch { text-align: center; }
+
+// The docs around it: a stage in the theme it shows, the page's colour, the controls of Try It, the figures.
+.si-stage {
+  box-sizing: border-box;
+  margin: var(--space--16) 0;
+  padding: var(--space--24) var(--space--16) var(--space--32);
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-bg);
+  color: var(--nv-text);
+
+  .si-figure & { margin: 0; height: 100%; }
+}
+
+.si-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space--12) var(--space--24);
+  margin: var(--space--16) 0 0;
+}
+
+.si-both {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  gap: var(--space--16);
+  margin: var(--space--16) 0;
+}
+
+.si-phone {
+  max-width: 24.5625rem; // 393, an iPhone's width
+}
+
+.si-figure {
+  margin: var(--space--16) 0;
+
+  figcaption {
+    margin-bottom: var(--space--8);
+    color: var(--nv-text-muted);
+    font-size: 0.875rem;
+  }
+
+  .si-both & { margin: 0; }
+}
