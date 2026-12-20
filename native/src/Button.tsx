@@ -17,7 +17,7 @@ export type ButtonShape = 'default' | 'round';
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   /** Size of the button. */
   size?: ButtonSize;
-  /** Look: primary (filled with the accent; `tone="ink"` fills it with the text color), secondary (quiet), outline (the card's color with a hairline, as quiet as secondary: equal choices side by side, or on a tinted page), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). */
+  /** Look: primary (filled with the accent; `tone="ink"` fills it with the text color), secondary (quiet), outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`; as quiet as secondary, for equal choices side by side or a tinted page), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). */
   type?: ButtonType;
   /** An icon before the label, from the NURVUS set. An action that adds something leads with `add` (+ Add Photo, + Create Run). An icon with no label is a square button, named by its accessibilityLabel. */
   icon?: IconName;
@@ -129,9 +129,9 @@ function look(c: NurvusTheme['colors'], type: ButtonType, tone: ButtonTone, icon
     return { fill: seeThrough(c.text, { rest: 0.08, hover: 0.14, pressed: 0.2 }[s]), ink: c.text };
   }
   if (type === 'outline') {
-    // Button.scss: the card's colour (surface), the text washed into it at 6% under the pointer, 12% pressed. Its
-    // hairline is drawn by Button (Hairline), over the fill.
-    return { fill: mix(c.text, c.surface, OUTLINE_MIX[s]), ink: c.text };
+    // Button.scss: raised (white in a light theme: the lighter of the page and the card), the text washed into it at
+    // 6% under the pointer, 12% pressed. Its hairline is drawn by Button (Hairline), over the fill.
+    return { fill: mix(c.text, c.raised, OUTLINE_MIX[s]), ink: c.text };
   }
   // ghost
   const ink = tone === 'accent' ? c.accent : tone === 'danger' ? c.danger : tone === 'muted' ? (iconOnly ? c['text-subtle'] : c['text-muted']) : c.text;

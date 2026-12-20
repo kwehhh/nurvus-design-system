@@ -73,7 +73,7 @@
 
   // Type
   // Hover and press mix a filled button toward --nv-accent-press / --nv-danger-press, the opposite of
-  // its words (every theme derives them; tools/contrast.mjs pressTokens), so the fill moves away from
+  // its words (every theme derives them; tools/contrast.mjs pressTokens, in derivedTokens), so the fill moves away from
   // the words and they only get clearer: 4.5:1 or more, checked in every theme at build. It mixed
   // toward the text color, which in a dark theme is light, and white words fell under 4.5:1 (6 Dec 2026).
   // A theme's CSS made before the press tokens falls back to the text color, as before.
@@ -153,26 +153,29 @@
     }
   }
 
-  // Outline (20 Dec 2026, John: "NURVUS has no white button … how do we add this cleanly?", then "YES white"): the
-  // card's color (--nv-surface: white in Paper, a raised dark in a dark theme) with a 1px hairline in --nv-border, its
-  // words in text. Named by its role, as the other types are, not by a color: it is white only where the card is. The
-  // same weight as secondary, which stays the second button; this one is for equal choices side by side (a sign-in's
-  // Continue with Google / Apple / SSO) and for a tinted page, where a grey fill reads wrong. The hairline is an inset
-  // shadow, not a border, so the button keeps its size's height and width. Hovered and pressed, the text washes into
-  // the fill at 6% then 12% (tools/contrast.mjs OUTLINE_MIX, the WordMe.sh test card's): from a solid fill, smaller
-  // steps than secondary's 8 / 14 / 20 over the page. Every theme checks its words on all three when it is built.
+  // Outline (20 Dec 2026, John: "NURVUS has no white button … how do we add this cleanly?", then "YES white"): white
+  // in a light theme, with a 1px hairline in --nv-border, its words in text. Its fill is --nv-raised, the color a thing
+  // lifted off the page takes: the lighter of the page and the card (tools/contrast.mjs raisedOf), so white in Paper,
+  // Newsprint and Apollo White, the page's near-white in Dopamine, the raised card in a dark theme. Named by its role,
+  // as the other types are, not by a color. The same weight as secondary, which stays the second button; this one is
+  // for equal choices side by side (a sign-in's Continue with Google / Apple / SSO) and for a tinted page, where a grey
+  // fill reads wrong. The hairline is an inset shadow, not a border, so the button keeps its size's height and width.
+  // Hovered and pressed, the text washes into the fill at 6% then 12% (OUTLINE_MIX, the WordMe.sh test card's): from a
+  // solid fill, smaller steps than secondary's 8 / 14 / 20 over the page. Every theme checks its words on all three
+  // when it is built. A theme's CSS made before --nv-raised falls back to the card's color.
   &[data-type="outline"] {
-    background-color: var(--nv-surface);
+    --nurvus-button-fill: var(--nv-raised, var(--nv-surface));
+    background-color: var(--nurvus-button-fill);
     box-shadow: inset 0 0 0 1px var(--nv-border);
     --nurvus-button-ink: var(--nv-text);
     color: var(--nurvus-button-ink);
 
     &:hover {
-      background-color: color-mix(in srgb, var(--nv-text) 6%, var(--nv-surface));
+      background-color: color-mix(in srgb, var(--nv-text) 6%, var(--nurvus-button-fill));
     }
 
     &:active {
-      background-color: color-mix(in srgb, var(--nv-text) 12%, var(--nv-surface));
+      background-color: color-mix(in srgb, var(--nv-text) 12%, var(--nurvus-button-fill));
     }
 
     &:disabled {
@@ -182,7 +185,7 @@
       // Disable event styles
       &:hover,
       &:active {
-        background: var(--nv-surface);
+        background: var(--nurvus-button-fill);
       }
     }
   }

@@ -46,7 +46,7 @@ export default function Actions() {
         The filled <code>primary</code> button is the one thing to do next. Everything beside it is <code>secondary</code>,
         or <code>ghost</code> among words, but a remove, which is red (rule 3). Two blue buttons side by side ask the
         reader to choose between them. Equal choices with no next thing among them (a sign-in&apos;s Continue with
-        Google, Continue with Apple) are each an <code>outline</code>: the card&apos;s color with a hairline.
+        Google, Continue with Apple) are each an <code>outline</code>: white with a hairline.
       </p>
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>The Way Out, Then the Action</h2>
