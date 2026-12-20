@@ -1,5 +1,6 @@
-import React, { useContext, useState } from 'react';
-import { Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Easing, Platform, Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import motion from './shared/motion.json';
 import { seeThrough } from './color';
 import { badgeText } from './shared/badgeText';
 import { InheritContext, face, useNurvusFonts, useNurvusTheme } from './theme';
@@ -28,6 +29,34 @@ export interface BadgeProps extends Omit<ViewProps, 'children'> {
 const SIZE = 20;
 const RING = 2;
 const LABEL: TextStyle = { fontSize: 12, lineHeight: 18, fontVariant: ['tabular-nums'] };
+// How a pinned badge comes in (shared/motion.json, badge, as Badge.scss): fades in and grows from half its size.
+const { in: IN, reducedMotion: CALM } = motion.badge;
+
+/** A pinned badge's way in, from the moment it shows: 0 → 1, and whether the phone asks for less motion. */
+function useComingIn() {
+  const shown = useRef(new Animated.Value(0)).current;
+  const [still, setStill] = useState(false);
+  useEffect(() => {
+    let live = true;
+    let run: Animated.CompositeAnimation | null = null;
+    AccessibilityInfo.isReduceMotionEnabled().then((calm) => {
+      if (!live) return;
+      setStill(calm);
+      const [a, b, c, d] = IN.easing;
+      run = Animated.timing(shown, { toValue: 1, duration: calm ? CALM.inMs : IN.ms, easing: calm ? Easing.linear : Easing.bezier(a, b, c, d), useNativeDriver: Platform.OS !== 'web' });
+      run.start();
+    });
+    return () => { live = false; run?.stop(); };
+  }, [shown]);
+  const scale = shown.interpolate({ inputRange: [0, 1], outputRange: [IN.from.scale, 1] });
+  return { opacity: shown.interpolate({ inputRange: [0, 1], outputRange: [IN.from.opacity, 1] }), transform: still ? [] : [{ scale }] };
+}
+
+/** A pinned pill: it comes in as it mounts, that is when its count first shows. */
+function ComingIn({ style, children, ...rest }: ViewProps) {
+  const look = useComingIn();
+  return <Animated.View style={ [style, look] } { ...rest }>{ children }</Animated.View>;
+}
 
 /**
  * A number in a small pill: how many there are. Beside a label it is quiet ("In progress 4", inside a Button); pinned
@@ -52,8 +81,9 @@ export default function Badge({ count, max = 99, tone, label, children, style, .
             : [seeThrough(colors.text, 0.12), colors.text];
   const a11y = label ? { accessible: true, accessibilityLabel: label } : null;
 
+  const Pill = pinned ? ComingIn : View;
   const pill = (
-    <View
+    <Pill
       style={ [
         { minWidth: SIZE, height: SIZE, paddingHorizontal: 4, borderRadius: SIZE / 2, backgroundColor: fill, alignItems: 'center', justifyContent: 'center' },
         pinned ? { position: 'absolute', top: -SIZE / 2 - RING, right: -width / 2, borderWidth: RING, borderColor: colors.bg, minWidth: SIZE + RING * 2, height: SIZE + RING * 2, borderRadius: SIZE / 2 + RING, pointerEvents: 'none' } : { alignSelf: inButton ? 'center' : 'flex-start' },
@@ -66,7 +96,7 @@ export default function Badge({ count, max = 99, tone, label, children, style, .
       <RNText style={ [LABEL, face('sans', '600', fonts), { color: ink }] } { ...(label ? { importantForAccessibility: 'no' as const } : null) }>
         { badgeText(count, max) }
       </RNText>
-    </View>
+    </Pill>
   );
 
   return pinned ? (

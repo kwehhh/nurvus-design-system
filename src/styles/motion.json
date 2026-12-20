@@ -4,14 +4,54 @@
     "about": "A Modal (centred over a dimmed page) opens by growing from 60% of its size, starting 40% of its own height lower and see-through, in 0.3s on Sheet's curve; it leaves lightly, sinking 12% and shrinking to 90% as it fades, in 0.2s, ease-in. The dimmed page fades in and out with it, in the same times. When the device asks for less motion: a fade alone, 0.15s in and 0.1s out. From WordMe.sh's account panel (John, 19 Dec 2026: \"I want the modal to be like 60% size and about 40% vertically down from loading.. the loading speed is good\"; then, of it: \"motion looks perfect... lets make this the default for NURVUS\").",
     "in": {
       "ms": 300,
-      "easing": [0.2, 0.8, 0.2, 1],
-      "from": { "opacity": 0, "translateY": 0.4, "scale": 0.6 }
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "from": {
+        "opacity": 0,
+        "translateY": 0.4,
+        "scale": 0.6
+      }
     },
     "out": {
       "ms": 200,
-      "easing": [0.42, 0, 1, 1],
-      "to": { "opacity": 0, "translateY": 0.12, "scale": 0.9 }
+      "easing": [
+        0.42,
+        0,
+        1,
+        1
+      ],
+      "to": {
+        "opacity": 0,
+        "translateY": 0.12,
+        "scale": 0.9
+      }
     },
-    "reducedMotion": { "inMs": 150, "outMs": 100 }
+    "reducedMotion": {
+      "inMs": 150,
+      "outMs": 100
+    }
+  },
+  "badge": {
+    "about": "A Badge pinned to an icon comes in when its count first shows (from 0, or as the page loads): it fades in and grows from half its size, in 0.15s, ease-in-out. A new number after that does not move it. When the device asks for less motion, it fades in place. From FieldRun's tab badges, drawn by the tab bar (React Navigation's Badge: the same numbers); John, 19 Dec 2026: \"the alert badges animate on load.. looks really cool...\"; \"everything should come from NURVUS badge\".",
+    "in": {
+      "ms": 150,
+      "easing": [
+        0.42,
+        0,
+        0.58,
+        1
+      ],
+      "from": {
+        "opacity": 0,
+        "scale": 0.5
+      }
+    },
+    "reducedMotion": {
+      "inMs": 150
+    }
   }
 }

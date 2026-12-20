@@ -1,5 +1,6 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/motion.scss";
 
 // A count in a pill: 20 tall, as wide as its number (a circle for one digit),
 // Tag's 12/18 type at 600 with figures of one width, so 9 → 10 doesn't jiggle.
@@ -63,6 +64,26 @@
     transform: translate(50%, -50%);
     box-shadow: 0 0 0 2px var(--badge-ring, var(--nv-bg));
     pointer-events: none;
+    // It comes in when its count first shows (src/styles/motion.json, badge): fades in and grows from half its size.
+    // A new number later keeps the same element, so it does not move again.
+    animation: nv-badge-in $motion-badge-in-duration $motion-badge-in-easing both;
+  }
+}
+
+@keyframes nv-badge-in {
+  from { opacity: $motion-badge-in-from-opacity; transform: translate(50%, -50%) scale($motion-badge-in-from-scale); }
+  to { opacity: 1; transform: translate(50%, -50%) scale(1); }
+}
+
+@keyframes nv-badge-in-calm {
+  from { opacity: $motion-badge-in-from-opacity; }
+  to { opacity: 1; }
+}
+
+// Less motion: it fades in place.
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.badge-anchor > .#{$cls-prefix}.badge {
+    animation: nv-badge-in-calm $motion-badge-reduced-motion-in-duration linear both;
   }
 }
 

@@ -8,6 +8,8 @@
 
 **Rules.** Numbers only (a word belongs in a [Tag](#/Components/Tag)). Past 99 it reads 99+. Give a `label` when nothing beside it says what the number means: a pinned badge on an icon with no text needs "2 unread messages", or a screen reader hears only "2". A pinned badge is ringed in the page's color; on another background (a Panel, a tinted bar) set `--badge-ring` to that color.
 
+**Coming in.** A pinned badge fades in and grows from half its size, in 0.15s, when its count first shows: from 0, or as the page loads. A new number after that does not move it, so a count that changes while you read does not keep catching the eye. With less motion asked for, it fades in place. The numbers are `src/styles/motion.json`'s (badge), which React Native reads too. From FieldRun's tab badges (John, 19 Dec 2026: "the alert badges animate on load.. looks really cool..."; of the bell's, which did not: "everything should come from NURVUS badge").
+
 ### After a Label
 ```jsx
 import { Badge, Button, ButtonGroup, Layout, Text } from '@nurvus/ui';
