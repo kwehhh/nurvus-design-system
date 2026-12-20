@@ -1,5 +1,7 @@
 **Rules.** Every field has a label, even when it is hidden (`hideLabel`, for a search box whose icon says it). A hint says what to type before anyone gets it wrong; an error says what is wrong and how to fix it, in words ("Enter a 5-digit ZIP code", not "Invalid"). Match the button beside it: a field next to a `medium` Button is `medium`.
 
+**Say it under the field it is about.** What a field is for, who reads it, or what happens when it changes is the field's hint, not a sentence above it or under the section's heading. The hint is tied to its field (`aria-describedby` on the web, `accessibilityHint` in React Native), so a screen reader says it with the field, and it sits where the eye is while typing. A line above the fields reads as the whole section's, and someone moving from field to field never hears it. One or two short sentences: "The installer reads this. A change is on the job's history."
+
 On a touch screen the text is 16px whatever the size, or iOS zooms the page in when the field takes focus. DateField draws the same box, so it does too; Select is a button, not a field you type in, so nothing zooms.
 
 The sizes are design data, in `@nurvus/ui/metrics/text-field.json` (heights, padding, corners, words, the button inside), so an app that is not on the web (React Native) draws the same box.
@@ -14,6 +16,16 @@ import { Layout, TextField } from '@nurvus/ui';
   <TextField size="small" label="Small (32)" placeholder="Beside a small button" />
   <TextField label="Medium (40, the default)" placeholder="name@company.com" icon="mail" type="email" hint="We send the photos here when they are in." />
   <TextField size="large" label="Large (48)" placeholder="On a phone's main form" />
+</Layout>
+```
+
+### A Hint That Says Who Reads It
+```jsx
+import { Layout, TextField } from '@nurvus/ui';
+
+<Layout display="flex" flexDirection="column" itemSpacing={ 16 } style={ { maxWidth: 360 } }>
+  <TextField label="Brief" multiline defaultValue="Photos of the sign, lit and unlit, from across the street." hint="The installer reads this. A change is on the job's history." />
+  <TextField label="Your reference" placeholder="WO-2291" hint="Your own, for your records. Nobody else sees it." />
 </Layout>
 ```
 
