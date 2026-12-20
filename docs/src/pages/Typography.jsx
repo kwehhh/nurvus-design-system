@@ -4,6 +4,7 @@ import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
 import './Typography.scss';
+import TypographyInPractice from './TypographyInPractice';
 
 const ROLES = ['display', 'title', 'body', 'caption', 'mono'];
 const USE = {
@@ -108,6 +109,16 @@ export default function Typography() {
           </div>
         )) }
       </div>
+
+      <h2 className="gd-h2">In Practice</h2>
+      <p className="gd-p">
+        A sign-in card from NURVUS&apos;s parts (<a href={ href('Patterns', 'Sign in') }>Patterns › Sign In</a>), every
+        text in it labelled: what draws it, its size on its line, its weight, and the role when the size and the line are
+        a role&apos;s. The labels are read from the card as your browser draws it, so they follow a theme or your text
+        size. Words inside a component (a field&apos;s label, a button&apos;s words) take the component&apos;s own size, on the
+        same scale: most are a role&apos;s size at another weight.
+      </p>
+      <TypographyInPractice />
 
       <h2 className="gd-h2">What is 13px?</h2>
       <p className="gd-p">
