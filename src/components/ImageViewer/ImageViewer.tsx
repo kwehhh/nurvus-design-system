@@ -9,8 +9,8 @@ import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, ViewerKey, MIN_ZOOM, VIEWER_KEYS, ZOOM_SLIDER, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf,
-  pictureTransformOf, stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomOfSlider, zoomPercentText, zoomSliderAt,
+  DRAG_SLOP, FIT, ImageView, ViewerKey, VIEWER_KEYS, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf, pictureTransformOf, realScaleOf,
+  stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
 } from '../../imageViewer';
 import './ImageViewer.scss';
 
@@ -72,7 +72,7 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   grid?: boolean;
   /**
    * Layers over the photo shown, drawn in its own pixels: a box as big as the photo (its natural width and height), so
-   * they zoom (10% to 800%) and move with it. An `<img>`, `<canvas>`, `<svg>` or `<video>` among them fills that box
+   * they zoom and move with it. An `<img>`, `<canvas>`, `<svg>` or `<video>` among them fills that box
    * (another picture of the same size, a canvas marking the changes); anything else is placed as you style it, in the
    * photo's pixels. `--nurvus-image-viewer-scale` is how many screen px one of the photo's px is now: a line
    * `calc(2px / var(--nurvus-image-viewer-scale))` wide stays 2px at any zoom. They let every press through, so a click
@@ -92,13 +92,15 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 /**
  * The zoom as a field (John, 19 Dec 2026: "I want to be able to click 200% and it is an input and you can choose your
  * precent, just like image slicer"), Image Slicer's ZoomControls: it reads "200%"; taking focus it drops the % and
- * selects it all, so a number typed replaces it; Enter, Tab or a click away sets it (10% to 800%), about the photo's
- * middle; Esc leaves the zoom as it was. Enter and Esc then hand focus to the viewer, so its keys work at once and a second
+ * selects it all, so a number typed replaces it; Enter, Tab or a click away sets it, about the photo's middle; Esc leaves
+ * the zoom as it was. The percent is of the photo's own size (100%, its real pixels; Fit is whatever percent fits it). Enter and Esc then hand focus to the viewer, so its keys work at once and a second
  * Esc closes it. Only what was typed is set: focus and leave again and the zoom doesn't move (Image Slicer: at 73.664%,
  * a click in and out had set 73.66%). What is set is read from the field itself, never a state a render behind it.
  */
-function ZoomField({ scale, disabled, onZoom, onDone }: { scale: number; disabled: boolean; onZoom: (scale: number) => void; onDone: () => void }) {
-  const text = zoomPercentText(scale);
+function ZoomField({ scale, fitScale, disabled, onZoom, onDone }: {
+  scale: number; fitScale: number | null; disabled: boolean; onZoom: (scale: number) => void; onDone: () => void;
+}) {
+  const text = zoomPercentText(realScaleOf(scale, fitScale));
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
   const ref = useRef<HTMLInputElement>(null);
@@ -126,7 +128,7 @@ function ZoomField({ scale, disabled, onZoom, onDone }: { scale: number; disable
       onMouseUp={ (e) => { if (byMouse.current) { byMouse.current = false; e.preventDefault(); e.currentTarget.select(); } } }
       onFocus={ () => { typed.current = false; abandoned.current = false; setDraft(text); setEditing(true); } }
       onBlur={ (e) => {
-        const next = typed.current && !abandoned.current ? parseZoomPercent(e.currentTarget.value) : null;
+        const next = typed.current && !abandoned.current ? parseZoomPercent(e.currentTarget.value, fitScale) : null;
         typed.current = false;
         abandoned.current = false;
         byMouse.current = false;
@@ -193,6 +195,14 @@ export default function ImageViewer({
     const src = img.getAttribute('src') || '';
     setNatural((n) => (n && n.src === src && n.w === img.naturalWidth && n.h === img.naturalHeight ? n : { src, w: img.naturalWidth, h: img.naturalHeight }));
   };
+  // The percent is of the photo's own size (100% = its pixels, Fit whatever fits it): fitScale is how many screen px one
+  // of its px is at Fit, from its size and the stage's; null until both are known (then the percent is of Fit).
+  const known = image && natural && natural.src === image.src && natural.w > 0 && natural.h > 0 ? natural : null;
+  const fitScale = known && !missing && stageSize.w > 0 && stageSize.h > 0 ? fitPicture(known.w, known.h, stageSize.w, stageSize.h).scale : null;
+  const limits = zoomLimits(fitScale);
+  // For the wheel's listener, made once per photo: the limits as they are now.
+  const limitsRef = useRef(limits);
+  limitsRef.current = limits;
 
   // All Photos opens on the photo that was shown: its tile has focus, in view.
   useEffect(() => {
@@ -246,18 +256,19 @@ export default function ImageViewer({
       if (missing) return;
       const rect = stage.getBoundingClientRect();
       setView((v) => {
-        const scale = wheelScale(v.scale, event);
-        return scale === null ? v : zoomAt(v, scale, event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height);
+        const scale = wheelScale(v.scale, event, false, limitsRef.current);
+        return scale === null ? v : zoomAt(v, scale, event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height, limitsRef.current);
       });
     };
     stage.addEventListener('wheel', onWheel, { passive: false });
     return () => stage.removeEventListener('wheel', onWheel);
   }, [open, index, missing]);
 
-  // With layers: the stage's size, as it is laid out and whenever it changes (a window resized, the controls wrapping).
+  // The stage's size, as it is laid out and whenever it changes (a window resized, the controls wrapping): the layers'
+  // box is placed by it, and the percent of the photo's own size read from it.
   useEffect(() => {
     const stage = stageRef.current;
-    if (!open || !layered || !stage) return undefined;
+    if (!open || !stage) return undefined;
     const read = () => {
       const { width, height } = stage.getBoundingClientRect();
       setStageSize((s) => (s.w === width && s.h === height ? s : { w: width, h: height }));
@@ -283,7 +294,7 @@ export default function ImageViewer({
     const b = box();
     const px = at ? at.x - b.left : b.width / 2;
     const py = at ? at.y - b.top : b.height / 2;
-    setView((v) => zoomAt(v, scale, px, py, b.width, b.height));
+    setView((v) => zoomAt(v, scale, px, py, b.width, b.height, limits));
   };
   const go = (step: 1 | -1) => {
     if (images.length < 2) return;
@@ -316,9 +327,9 @@ export default function ImageViewer({
     if (missing && command !== 'previous' && command !== 'next' && command !== 'keys') return;
     if (command === 'previous') go(-1);
     else if (command === 'next') go(1);
-    else if (command === 'zoom-at-pointer') zoomTo(stepZoom(view.scale, 1), pointer.current ?? undefined);
-    else if (command === 'zoom-in') zoomTo(stepZoom(view.scale, 1));
-    else if (command === 'zoom-out') zoomTo(stepZoom(view.scale, -1));
+    else if (command === 'zoom-at-pointer') zoomTo(stepZoom(view.scale, 1, fitScale), pointer.current ?? undefined);
+    else if (command === 'zoom-in') zoomTo(stepZoom(view.scale, 1, fitScale));
+    else if (command === 'zoom-out') zoomTo(stepZoom(view.scale, -1, fitScale));
     else if (command === 'fit') setView(FIT);
     else if (command === 'keys') setShowKeys((s) => !s);
   };
@@ -338,7 +349,7 @@ export default function ImageViewer({
     d.moved = true;
     if (view.scale > 1) {
       const b = box();
-      setView((v) => clampView({ ...v, x: d.viewX + dx, y: d.viewY + dy }, b.width, b.height));
+      setView((v) => clampView({ ...v, x: d.viewX + dx, y: d.viewY + dy }, b.width, b.height, limits));
     }
   };
   // A click (no drag) zooms in where it was; a click on a photo zoomed in or out goes back to Fit.
@@ -351,6 +362,7 @@ export default function ImageViewer({
   };
   // Zoomed in: it moves under a drag. Fit: the whole photo, as it opens.
   const zoomed = view.scale > 1;
+  const slider = zoomSliderRange(fitScale);
   const atFit = view.scale === 1;
   const offerAll = grid && images.length > 1;
   const withAside = aside !== undefined && aside !== null && !all;
@@ -402,22 +414,22 @@ export default function ImageViewer({
           ) : null }
           { all ? null : (
             <>
-              <Button type="ghost" tone="muted" icon="zoom-out" aria-label="Zoom out" disabled={ missing || view.scale <= MIN_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, -1)) } />
+              <Button type="ghost" tone="muted" icon="zoom-out" aria-label="Zoom out" disabled={ missing || view.scale <= limits.min * 1.0001 } onClick={ () => zoomTo(stepZoom(view.scale, -1, fitScale)) } />
               <Slider
                 className="image-viewer-zoom-slider"
                 label="Zoom"
                 hideLabel
-                min={ ZOOM_SLIDER.min }
-                max={ ZOOM_SLIDER.max }
-                step={ ZOOM_SLIDER.step }
-                value={ zoomSliderAt(view.scale) }
-                format={ () => percentOf(view) }
+                min={ slider.min }
+                max={ slider.max }
+                step={ slider.step }
+                value={ zoomSliderAt(view.scale, fitScale) }
+                format={ () => percentOf(view, fitScale) }
                 disabled={ missing }
-                onChange={ (value) => zoomTo(zoomOfSlider(value)) }
+                onChange={ (value) => zoomTo(zoomOfSlider(value, fitScale)) }
               />
-              <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ missing || view.scale >= MAX_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, 1)) } />
-              <ZoomField scale={ view.scale } disabled={ missing } onZoom={ (scale) => zoomTo(scale) } onDone={ () => dialogRef.current?.focus({ preventScroll: true }) } />
-              <output className="image-viewer-zoom-said" aria-live="polite">{ percentOf(view) }</output>
+              <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ missing || view.scale >= limits.max * 0.9999 } onClick={ () => zoomTo(stepZoom(view.scale, 1, fitScale)) } />
+              <ZoomField scale={ view.scale } fitScale={ fitScale } disabled={ missing } onZoom={ (scale) => zoomTo(scale) } onDone={ () => dialogRef.current?.focus({ preventScroll: true }) } />
+              <output className="image-viewer-zoom-said" aria-live="polite">{ percentOf(view, fitScale) }</output>
               <Button type="ghost" size="small" disabled={ missing || atFit } onClick={ () => setView(FIT) }>Fit</Button>
             </>
           ) }
@@ -460,7 +472,7 @@ export default function ImageViewer({
       >
         { missing
           ? <ImageFallback className="image-viewer-fallback" size="large" label={ `${image.alt}: not available` } />
-          : layered ? picture() : <img key={ image.src } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } onError={ fail(image.src) } /> }
+          : layered ? picture() : <img key={ image.src } ref={ pictureRef } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } onLoad={ (e) => measure(e.currentTarget) } onError={ fail(image.src) } /> }
       </div>
       { images.length > 1 && !all ? (
         <div ref={ stripRef } className="image-viewer-strip" role="group" aria-label="All photos">

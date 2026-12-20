@@ -1,16 +1,49 @@
 // The rules of the ImageViewer, shared by the React and the Respawn one (no
 // React here): the zoom steps, zooming about a point, keeping the photo over
 // the stage, and what each key does.
+//
+// Two scales. A view's `scale` is of Fit (1 is the whole photo in the stage), and moves and zooms the photo. The
+// percent people read, type and slide is of the photo's own pixels (19 Dec 2026, John: "100% is the image 100% fit is
+// fit to window container"): 100% is one of its pixels to one of the screen's, as in Image Slicer, and Fit is
+// whatever percent that is ("31%" for a big photo). `fitScale` turns one into the other: how many screen px one of
+// the photo's px is at Fit. Until the photo's size is known (it hasn't loaded, or it has none of its own, an SVG
+// without width and height, or it can't be loaded) it is left out, and the percent is of Fit as before.
 
 /**
- * How far out and how close it zooms, of Fit: 10% and 800%, Image Slicer's range (FieldRun, John, 11 Dec 2026: "can
- * we follow the limits set by image slicer? was it like 10% to 800%"). It stopped at Fit and 400%.
+ * How far out and how close it zooms: 10% to 800% of the photo's own size, Image Slicer's CANVAS_ZOOM_MIN and
+ * CANVAS_ZOOM_MAX (FieldRun, John, 11 Dec 2026: "can we follow the limits set by image slicer? was it like 10% to
+ * 800%"), now in its pixels as Image Slicer counts them. Fit is always in reach: for a photo whose Fit is under 10% (a
+ * 20,000 px panorama) or over 800% (a 32 px icon) the range is widened to it (zoomLimits).
  */
 export const MIN_ZOOM = 0.1;
 export const MAX_ZOOM = 8;
 
-/** The steps the − and + buttons and keys move through, Fit (1) among them: Image Slicer's CANVAS_ZOOM_STEPS. */
+/** The steps the − and + buttons and keys move through, of the photo's own size: Image Slicer's CANVAS_ZOOM_STEPS. */
 export const ZOOM_STEPS = [MIN_ZOOM, 0.25, 0.5, 1, 2, 4, MAX_ZOOM];
+
+/** A known fitScale (a number above 0), or 1: the percent of Fit, for a photo whose size isn't known. */
+function perFit(fitScale?: number | null): number {
+  return fitScale && fitScale > 0 && Number.isFinite(fitScale) ? fitScale : 1;
+}
+
+/** A view's scale of the photo's own size (1 = its real size): of Fit while its size isn't known. */
+export function realScaleOf(scale: number, fitScale?: number | null): number {
+  return scale * perFit(fitScale);
+}
+
+/** How far out and how close a view can zoom (of Fit). */
+export interface ZoomLimits { min: number; max: number }
+
+/**
+ * The zoom's limits as views (of Fit): 10% to 800% of the photo's own size, widened to take in Fit (1). Its size not
+ * known: 10% to 800% of Fit.
+ */
+export function zoomLimits(fitScale?: number | null): ZoomLimits {
+  const k = perFit(fitScale);
+  return { min: Math.min(MIN_ZOOM / k, 1), max: Math.max(MAX_ZOOM / k, 1) };
+}
+
+const FIT_LIMITS: ZoomLimits = { min: MIN_ZOOM, max: MAX_ZOOM };
 
 /** Where the photo is: its scale, and how far it is moved (px, from the stage's top left). */
 export interface ImageView { scale: number; x: number; y: number }
@@ -22,8 +55,8 @@ export const FIT: ImageView = { scale: 1, x: 0, y: 0 };
  * Keeps a photo zoomed in covering the stage (no gap at an edge), and one zoomed out in the middle of it: smaller
  * than the stage, there is nothing to move it to. At 1 it is Fit.
  */
-export function clampView(view: ImageView, width: number, height: number): ImageView {
-  const scale = Math.min(Math.max(view.scale, MIN_ZOOM), MAX_ZOOM);
+export function clampView(view: ImageView, width: number, height: number, limits: ZoomLimits = FIT_LIMITS): ImageView {
+  const scale = Math.min(Math.max(view.scale, limits.min), limits.max);
   if (scale === 1) return FIT;
   if (scale < 1) return { scale, x: (width * (1 - scale)) / 2, y: (height * (1 - scale)) / 2 };
   return {
@@ -34,15 +67,24 @@ export function clampView(view: ImageView, width: number, height: number): Image
 }
 
 /** Zoom to `scale`, keeping the point (px, py) of the stage where it is: the spot under the pointer stays under it. */
-export function zoomAt(view: ImageView, scale: number, px: number, py: number, width: number, height: number): ImageView {
-  const k = scale / view.scale;
-  return clampView({ scale, x: px - (px - view.x) * k, y: py - (py - view.y) * k }, width, height);
+export function zoomAt(view: ImageView, scale: number, px: number, py: number, width: number, height: number, limits: ZoomLimits = FIT_LIMITS): ImageView {
+  const to = Math.min(Math.max(scale, limits.min), limits.max);
+  const k = to / view.scale;
+  return clampView({ scale: to, x: px - (px - view.x) * k, y: py - (py - view.y) * k }, width, height, limits);
 }
 
-/** The next step in (1) or out (-1) from a scale. */
-export function stepZoom(scale: number, direction: 1 | -1): number {
-  if (direction > 0) return ZOOM_STEPS.find((s) => s > scale + 0.001) ?? MAX_ZOOM;
-  return [...ZOOM_STEPS].reverse().find((s) => s < scale - 0.001) ?? MIN_ZOOM;
+/**
+ * The next of Image Slicer's steps (10%, 25%, 50%, 100%, 200%, 400%, 800% of the photo's own size) in (1) or out (-1)
+ * from a view, as a view; past the last, the limit. Fit is not a step: from Fit (31%) + goes to 50%, − to 25%, as in
+ * Image Slicer; Fit has its own button and 0.
+ */
+export function stepZoom(scale: number, direction: 1 | -1, fitScale?: number | null): number {
+  const k = perFit(fitScale);
+  const limits = zoomLimits(fitScale);
+  const real = scale * k;
+  const next = direction > 0 ? ZOOM_STEPS.find((s) => s > real * 1.001) : [...ZOOM_STEPS].reverse().find((s) => s < real * 0.999);
+  const view = next === undefined ? (direction > 0 ? limits.max : limits.min) : next / k;
+  return Math.min(Math.max(view, limits.min), limits.max);
 }
 
 /** The CSS transform for a view (transform-origin is the top left). */
@@ -87,41 +129,52 @@ export function zoomPercentText(scale: number): string {
   return String(Math.round(scale * 10000) / 100);
 }
 
-/** "200%", "73.66%". */
-export function percentOf(view: ImageView): string {
-  return `${zoomPercentText(view.scale)}%`;
+/** A view's percent of the photo's own size: "200%", "73.66%" (of Fit while its size isn't known). */
+export function percentOf(view: ImageView, fitScale?: number | null): string {
+  return `${zoomPercentText(view.scale * perFit(fitScale))}%`;
 }
 
 /**
- * The scale typed into the zoom field ("250", "250%", " 73.5 % "), kept inside 10% to 800%; null for anything that is
- * not a number above 0, which leaves the zoom as it was.
+ * The view for a percent typed into the zoom field ("250", "250%", " 73.5 % ") of the photo's own size, kept inside
+ * the limits; null for anything that is not a number above 0, which leaves the zoom as it was.
  */
-export function parseZoomPercent(text: string): number | null {
+export function parseZoomPercent(text: string, fitScale?: number | null): number | null {
   const raw = text.trim().replace(/%$/, '').trim();
   if (raw === '') return null;
   const n = Number(raw);
   if (!Number.isFinite(n) || n <= 0) return null;
-  return Math.min(Math.max(n / 100, MIN_ZOOM), MAX_ZOOM);
+  const limits = zoomLimits(fitScale);
+  return Math.min(Math.max(n / 100 / perFit(fitScale), limits.min), limits.max);
 }
+
+/** The zoom slider's range: its ends and its step. */
+export interface ZoomSliderRange { min: number; max: number; step: number }
 
 /**
- * The zoom slider's range, in tenths of a doubling: 0 is 100%, 10 is 200%, -10 is 50%, so a step of the slider is the
- * same change anywhere along it (about 7%, a × of 2^0.1) and 100% sits where 10% and 800% put it, not crowded at one end.
- * Its ends are 10% and 800%; every one of − and +'s steps is on it.
+ * The zoom slider's range, in tenths of a doubling of the photo's own size: 0 is 100%, 10 is 200%, -10 is 50%, so a
+ * step is the same change anywhere along it (about 7%, a × of 2^0.1) and 100% sits where 10% and 800% put it. Its ends
+ * are the limits (zoomLimits): -33 and 30, 10% and 800%, unless Fit is beyond them.
  */
-export const ZOOM_SLIDER = { min: -33, max: 30, step: 1 } as const;
-
-/** Where a scale sits on the zoom slider. */
-export function zoomSliderAt(scale: number): number {
-  if (!(scale > 0)) return 0;
-  return Math.min(ZOOM_SLIDER.max, Math.max(ZOOM_SLIDER.min, Math.round(Math.log2(scale) * 10)));
+export function zoomSliderRange(fitScale?: number | null): ZoomSliderRange {
+  const k = perFit(fitScale);
+  return { min: Math.ceil(Math.log2(Math.min(MIN_ZOOM, k)) * 10), max: Math.floor(Math.log2(Math.max(MAX_ZOOM, k)) * 10), step: 1 };
 }
 
-/** The scale at a place on the zoom slider; its ends are 10% and 800% exactly. */
-export function zoomOfSlider(value: number): number {
-  if (value <= ZOOM_SLIDER.min) return MIN_ZOOM;
-  if (value >= ZOOM_SLIDER.max) return MAX_ZOOM;
-  return 2 ** (value / 10);
+/** Where a view sits on the zoom slider. */
+export function zoomSliderAt(scale: number, fitScale?: number | null): number {
+  const range = zoomSliderRange(fitScale);
+  const real = scale * perFit(fitScale);
+  if (!(real > 0)) return 0;
+  return Math.min(range.max, Math.max(range.min, Math.round(Math.log2(real) * 10)));
+}
+
+/** The view at a place on the zoom slider; its ends are the limits exactly. */
+export function zoomOfSlider(value: number, fitScale?: number | null): number {
+  const range = zoomSliderRange(fitScale);
+  const limits = zoomLimits(fitScale);
+  if (value <= range.min) return limits.min;
+  if (value >= range.max) return limits.max;
+  return Math.min(Math.max(2 ** (value / 10) / perFit(fitScale), limits.min), limits.max);
 }
 
 /** A command a key asks for. */
@@ -187,6 +240,7 @@ export function wheelScale(
   scale: number,
   event: Pick<WheelEvent, 'deltaY' | 'deltaMode' | 'ctrlKey' | 'metaKey' | 'altKey'>,
   needsModifier = false,
+  limits: ZoomLimits = FIT_LIMITS,
 ): number | null {
   const pinch = event.ctrlKey && !event.metaKey && !event.altKey;
   if (needsModifier && !(event.metaKey || event.altKey || pinch)) return null;
@@ -195,7 +249,7 @@ export function wheelScale(
   if (event.deltaMode === 1) dy *= 16; // lines
   else if (event.deltaMode === 2) dy *= 800; // pages
   const intensity = (Math.LN2 / 500) * (pinch && Math.abs(dy) < 50 ? 10 : 1);
-  return Math.min(Math.max(scale * Math.exp(-dy * intensity), MIN_ZOOM), MAX_ZOOM);
+  return Math.min(Math.max(scale * Math.exp(-dy * intensity), limits.min), limits.max);
 }
 
 /** A click that moved less than this (px) is a click, not a drag. */

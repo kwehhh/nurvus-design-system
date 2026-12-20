@@ -3,8 +3,8 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, ViewerKey, MIN_ZOOM, VIEWER_KEYS, ZOOM_SLIDER, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf,
-  pictureTransformOf, stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomOfSlider, zoomPercentText, zoomSliderAt,
+  DRAG_SLOP, FIT, ImageView, ViewerKey, VIEWER_KEYS, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf, pictureTransformOf, realScaleOf,
+  stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
 } from '../imageViewer';
 import { sliderAt } from '../slider';
 import Button from './Button';
@@ -117,7 +117,11 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
 
     const go = (step: 1 | -1) => { if (images.length > 1) onIndexChange?.((index + step + images.length) % images.length); };
 
-    const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: missing || FIT.scale <= MIN_ZOOM, onClick: () => zoomTo(stepZoom(view.scale, -1)) });
+    // The percent is of the photo's own size (100% = its pixels, Fit whatever fits it): fitScale is how many screen px one
+    // of its px is at Fit, from its size and the stage's (measureFit); null until both are known (the percent is of Fit).
+    let fitScale: number | null = null;
+    const limits = () => zoomLimits(fitScale);
+    const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, -1, fitScale)) });
     // The zoom as a field, as the React one's ZoomField (see there): "200%"; focus selects the number, Enter, Tab or a click
     // away sets what was typed, Esc leaves it. Read from the field itself.
     let editing = false;
@@ -129,16 +133,16 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     });
     field.addEventListener('mousedown', () => { if (document.activeElement !== field) byMouse = true; });
     field.addEventListener('mouseup', (event) => { if (byMouse) { byMouse = false; event.preventDefault(); field.select(); } });
-    field.addEventListener('focus', () => { editing = true; typed = false; abandoned = false; field.value = zoomPercentText(view.scale); field.select(); });
+    field.addEventListener('focus', () => { editing = true; typed = false; abandoned = false; field.value = zoomPercentText(realScaleOf(view.scale, fitScale)); field.select(); });
     field.addEventListener('input', () => { typed = true; });
     field.addEventListener('blur', () => {
-      const next = typed && !abandoned ? parseZoomPercent(field.value) : null;
+      const next = typed && !abandoned ? parseZoomPercent(field.value, fitScale) : null;
       editing = false;
       typed = false;
       abandoned = false;
       byMouse = false;
       if (next !== null) zoomTo(next);
-      else field.value = percentOf(view);
+      else field.value = percentOf(view, fitScale);
     });
     field.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' && event.key !== 'Escape') return;
@@ -150,14 +154,14 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     });
     // Read out as it changes (the field is not a live region): unseen.
     const readout = spawn({ tag: 'output', className: 'image-viewer-zoom-said', 'aria-live': 'polite', children: percentOf(FIT) });
-    // The slider, in tenths of a doubling (ZOOM_SLIDER), about the photo's middle. Kept in step in place by show(): an
+    // The slider, in tenths of a doubling of the photo's own size (zoomSliderRange), about the photo's middle. Kept in step in place by show(): an
     // update() would make a new one, and a drag or the focus on it would be lost.
     const zoomSlider = Slider({
-      className: 'image-viewer-zoom-slider', label: 'Zoom', hideLabel: true, min: ZOOM_SLIDER.min, max: ZOOM_SLIDER.max, step: ZOOM_SLIDER.step,
-      value: zoomSliderAt(FIT.scale), format: (value: number) => `${zoomPercentText(zoomOfSlider(value))}%`, disabled: missing,
-      onChange: (value: number) => zoomTo(zoomOfSlider(value)),
+      className: 'image-viewer-zoom-slider', label: 'Zoom', hideLabel: true, ...zoomSliderRange(null),
+      value: zoomSliderAt(FIT.scale), format: (value: number) => percentOf({ ...FIT, scale: zoomOfSlider(value, fitScale) }, fitScale), disabled: missing,
+      onChange: (value: number) => zoomTo(zoomOfSlider(value, fitScale)),
     });
-    const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, 1)) });
+    const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, 1, fitScale)) });
     const fitButton = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => show(FIT), children: 'Fit' });
     const keysButton = Button({ type: 'ghost', tone: 'muted', icon: 'help', 'aria-label': 'Keys', 'aria-expanded': false, onClick: () => toggleKeys() });
     const allButton = offerAll ? Button({ type: 'ghost', size: 'small', icon: 'grid', onClick: () => toggleAll(), children: 'All Photos' }) : null;
@@ -182,7 +186,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       alt: image.alt,
       draggable: false,
       style: layered ? undefined : { transform: transformOf(FIT) },
-      events: { error: () => lose(), load: () => place() },
+      events: { error: () => lose(), load: () => { place(); measureFit(); } },
     });
     const picture = layered && img ? spawn<HTMLDivElement>({ className: 'image-viewer-picture', hidden: true, children: [img, { className: 'image-viewer-layers', children: [...layers.childNodes] }] }) : null;
     const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', ...(missing ? { 'data-missing': 'true' } : {}), children: missing ? standIn() : picture ?? img });
@@ -206,13 +210,24 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       draw();
       picture.hidden = false;
     };
-    if (picture) {
-      // The stage's size as it is laid out and whenever it changes; let go of once the viewer is off the page.
+    // The photo's own size against the stage's: the percent of its real size, kept in step with the bar.
+    const measureFit = () => {
+      if (!img || missing || !img.complete || !img.isConnected) return;
+      const { width: W, height: H } = stage.getBoundingClientRect();
+      const next = img.naturalWidth > 0 && img.naturalHeight > 0 && W > 0 && H > 0 ? fitPicture(img.naturalWidth, img.naturalHeight, W, H).scale : null;
+      if (next === fitScale) return;
+      fitScale = next;
+      syncZoom();
+    };
+    if (img) {
+      // The stage's size as it is laid out and whenever it changes (the layers' box, the percent); let go of once the
+      // viewer is off the page.
+      const onSize = () => { place(); measureFit(); };
       if (typeof ResizeObserver !== 'undefined') {
-        const watch = new ResizeObserver(() => { if (!stage.isConnected) watch.disconnect(); else place(); });
+        const watch = new ResizeObserver(() => { if (!stage.isConnected) watch.disconnect(); else onSize(); });
         watch.observe(stage);
       } else if (typeof window !== 'undefined') {
-        const onResize = () => { if (!stage.isConnected) window.removeEventListener('resize', onResize); else place(); };
+        const onResize = () => { if (!stage.isConnected) window.removeEventListener('resize', onResize); else onSize(); };
         window.addEventListener('resize', onResize);
       }
     }
@@ -241,26 +256,37 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     let panel: HTMLElement | null = null;
 
     const box = () => stage.getBoundingClientRect();
+    // The bar's zoom (the field, the read-out, the slider, − + and Fit) in step with the view and the photo's size, in place:
+    // the slider's ends, its value and its fill as the React one re-renders them.
+    const syncZoom = () => {
+      const said = percentOf(view, fitScale);
+      readout.textContent = said;
+      if (!editing) { field.value = said; field.defaultValue = said; }
+      field.disabled = missing;
+      const slide = zoomSlider.querySelector<HTMLInputElement>('.slider-input');
+      if (slide) {
+        const range = zoomSliderRange(fitScale);
+        if (slide.min !== String(range.min)) slide.min = String(range.min);
+        if (slide.max !== String(range.max)) slide.max = String(range.max);
+        const at = zoomSliderAt(view.scale, fitScale);
+        if (Number(slide.value) !== at) slide.value = String(at);
+        if (slide.defaultValue !== String(at)) slide.defaultValue = String(at);
+        slide.setAttribute('aria-valuetext', said);
+        slide.disabled = missing;
+        zoomSlider.querySelector<HTMLElement>('.slider-control')?.style.setProperty('--nurvus-slider-at', String(sliderAt(at, range.min, range.max)));
+      }
+      if (missing) zoomSlider.setAttribute('data-disabled', 'true'); else zoomSlider.removeAttribute('data-disabled');
+      const { min, max } = limits();
+      (zoomOut as HTMLButtonElement).disabled = missing || view.scale <= min * 1.0001;
+      (zoomIn as HTMLButtonElement).disabled = missing || view.scale >= max * 0.9999;
+      (fitButton as HTMLButtonElement).disabled = missing || view.scale === 1;
+    };
     const show = (next: ImageView) => {
       view = next;
       if (picture) draw();
       else if (img) img.style.transform = transformOf(view);
-      readout.textContent = percentOf(view);
-      if (!editing) { field.value = percentOf(view); field.defaultValue = field.value; }
-      field.disabled = missing;
-      const slide = zoomSlider.querySelector<HTMLInputElement>('.slider-input');
-      if (slide) {
-        const at = zoomSliderAt(view.scale);
-        if (Number(slide.value) !== at) slide.value = String(at);
-        slide.setAttribute('aria-valuetext', percentOf(view));
-        slide.disabled = missing;
-        zoomSlider.querySelector<HTMLElement>('.slider-control')?.style.setProperty('--nurvus-slider-at', String(sliderAt(at, ZOOM_SLIDER.min, ZOOM_SLIDER.max)));
-      }
-      if (missing) zoomSlider.setAttribute('data-disabled', 'true'); else zoomSlider.removeAttribute('data-disabled');
+      syncZoom();
       stage.setAttribute('data-zoomed', String(view.scale > 1));
-      (zoomOut as HTMLButtonElement).disabled = missing || view.scale <= MIN_ZOOM;
-      (zoomIn as HTMLButtonElement).disabled = missing || view.scale >= MAX_ZOOM;
-      (fitButton as HTMLButtonElement).disabled = missing || view.scale === 1;
       // A focused button just disabled (Fit, − at 100%) drops focus to the page: back to the viewer.
       if (root.isConnected && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
     };
@@ -277,7 +303,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     };
     const zoomTo = (scale: number, at?: { x: number; y: number }) => {
       const b = box();
-      show(zoomAt(view, scale, at ? at.x - b.left : b.width / 2, at ? at.y - b.top : b.height / 2, b.width, b.height));
+      show(zoomAt(view, scale, at ? at.x - b.left : b.width / 2, at ? at.y - b.top : b.height / 2, b.width, b.height, limits()));
     };
     // In All Photos the tiles take the stage's place; the strip, the arrows, the aside and the zoom are put away.
     const toggleAll = () => {
@@ -331,7 +357,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       drag.moved = true;
       if (view.scale > 1) {
         const b = box();
-        show(clampView({ ...view, x: drag.viewX + dx, y: drag.viewY + dy }, b.width, b.height));
+        show(clampView({ ...view, x: drag.viewX + dx, y: drag.viewY + dy }, b.width, b.height, limits()));
       }
     });
     stage.addEventListener('pointerup', (event) => {
@@ -345,7 +371,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     // Wheel and pinch zoom where the pointer is (wheelScale); not passive, so a pinch zooms the photo, not the page.
     stage.addEventListener('wheel', (event) => {
       if (missing) { if (event.deltaY !== 0) event.preventDefault(); return; }
-      const scale = wheelScale(view.scale, event);
+      const scale = wheelScale(view.scale, event, false, limits());
       if (scale === null) return;
       event.preventDefault();
       zoomTo(scale, { x: event.clientX, y: event.clientY });
@@ -376,9 +402,9 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
           if (missing && command !== 'previous' && command !== 'next' && command !== 'keys') return;
           if (command === 'previous') go(-1);
           else if (command === 'next') go(1);
-          else if (command === 'zoom-at-pointer') zoomTo(stepZoom(view.scale, 1), pointer ?? undefined);
-          else if (command === 'zoom-in') zoomTo(stepZoom(view.scale, 1));
-          else if (command === 'zoom-out') zoomTo(stepZoom(view.scale, -1));
+          else if (command === 'zoom-at-pointer') zoomTo(stepZoom(view.scale, 1, fitScale), pointer ?? undefined);
+          else if (command === 'zoom-in') zoomTo(stepZoom(view.scale, 1, fitScale));
+          else if (command === 'zoom-out') zoomTo(stepZoom(view.scale, -1, fitScale));
           else if (command === 'fit') show(FIT);
           else if (command === 'keys') toggleKeys();
         },
