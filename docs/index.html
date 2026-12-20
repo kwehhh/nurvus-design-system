@@ -23,6 +23,7 @@
         else if (section === 'Respawn' && name) title = name + ' (Respawn)';
         else if (parts[2] === 'example') title = name + ' example ' + parts[3];
         else if (name === 'AI agents') title = 'AI Agents (MCP)';
+        else if (name === 'Sign in') title = 'Sign In'; // "in" of "sign in" is part of the verb: Title Case keeps it capital
         else title = (name || section).split(' ').map(function (word, i) {
           return i && small.test(word) ? word : word.charAt(0).toUpperCase() + word.slice(1);
         }).join(' ');
