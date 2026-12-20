@@ -104,6 +104,8 @@ export function navSections(framework = 'react') {
         { name: 'Loading', href: href('Patterns', 'Loading'), hint: 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader' },
         // 14 Dec 2026 (John, of FieldRun's shot list: "the PLUS style is really cool.. mark it as part of NURVUS").
         { name: 'Add Slot', href: href('Patterns', 'Add slot'), hint: 'A dashed + the size of a thumbnail, right after the pictures it adds to' },
+        // 19 Dec 2026 (John, of the header switch's ring while held: "the line that goes around the button is perfect!! add this as a button or pattern").
+        { name: 'Press and Hold', href: href('Patterns', 'Press and hold'), hint: 'A second action on the same button, held 1 s: a ring fills round it; never the only way' },
         // 17 Dec 2026 (John, of WordMe.sh's account panel: "this is very help.. can you add this pattern to NURVUS").
         { name: 'Choose a Theme', href: href('Patterns', 'Choose a theme'), hint: 'Each theme drawn in its own colors, Surprise me, and what happens' },
         // 18 Dec 2026 (John, of WordMe.sh's account panel: "this is a really cool structure... please include on NURVUS").

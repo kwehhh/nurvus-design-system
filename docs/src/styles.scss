@@ -310,7 +310,8 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 
 // The header's Day / Night switch (ThemeSwitcher.jsx, round 11): Apollo White
 // and the sun by day, Tokyo Neon and the moon by night; the two turn and swap.
-.dx-theme-toggle {
+// A NURVUS Button since 19 Dec 2026 (its onHold opens every theme): these win over its ghost small look.
+.nurvus.button.dx-theme-toggle[data-size] {
   display: inline-grid;
   place-items: center;
   width: 32px;
@@ -338,7 +339,7 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dx-theme-toggle .nurvus.icon { transition: none; }
+  .nurvus.button.dx-theme-toggle[data-size] .nurvus.icon { transition: none; }
 }
 
 // Text for screen readers only (e.g. the theme's name in the icon button).

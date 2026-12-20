@@ -27,6 +27,34 @@
     outline-offset: 2px;
   }
 
+  // onHold (useHold.ts): no phone menu or text selection on a long press. Held past the ring's wait (metrics.json
+  // hold.ringDelay), a 2px ring in the accent, 1px out, fills round from the top in the time left; with reduced motion
+  // it is whole at once. ::before, as ::after is the finger's reach. John, 19 Dec 2026, of the docs' header switch:
+  // "the line that goes around the button is perfect!! add this as a button or pattern".
+  &[data-hold] {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  &[data-holding]::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    padding: 2px;
+    background: conic-gradient(var(--nv-accent) var(--nurvus-hold-p), transparent 0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: nurvus-button-hold var(--nurvus-hold-time, 0.7s) linear forwards;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      --nurvus-hold-p: 100%;
+    }
+  }
+
   // 44 to the finger on a touch screen (Apple's 44pt, WCAG 2.5.5): medium (40)
   // and small (32) reach further above and below, invisibly, so the drawn size
   // stays the design's. Mini is for a mouse (see the table on this page).
@@ -279,6 +307,9 @@
     &[data-size="#{$size}"] {
       height: map.get($m, "height");
       border-radius: map.get($m, "radius");
+
+      // The hold ring, 3px out: its corners the button's + 3, so the gap is even all round.
+      &[data-holding]::before { border-radius: map.get($m, "radius") + 0.1875rem; }
       padding: 0 map.get($m, "padding-x");
       font-size: map.get($m, "font-size");
       font-weight: map.get($m, "font-weight");
@@ -301,9 +332,22 @@
       // "I actually prefer the curved buttons ... can we add them to NURVUS").
       &[data-shape="round"] {
         border-radius: math.div(map.get($m, "height"), 2);
+
+        &[data-holding]::before { border-radius: math.div(map.get($m, "height"), 2) + 0.1875rem; }
       }
     }
   }
+}
+
+// The hold ring's sweep (a percentage, so the conic gradient can animate it).
+@property --nurvus-hold-p {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes nurvus-button-hold {
+  to { --nurvus-hold-p: 100%; }
 }
 
 @keyframes nurvus-button-busy {

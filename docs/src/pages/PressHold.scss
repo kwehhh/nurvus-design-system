@@ -1,0 +1,13 @@
+// Patterns › Press and Hold (PressHold.jsx): the try-out row.
+.ph-demo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 32px;
+}
+.ph-count {
+  min-width: 3ch;
+  margin-left: 8px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}

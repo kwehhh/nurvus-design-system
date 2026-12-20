@@ -345,6 +345,52 @@ const row = Layout({
 document.getElementById('app').append(row);
 ```
 
+### Held for a Second Action
+`onHold` gives the same button a second action when it is held: after 1 s (`holdTime`), onHold runs. A ring in the accent starts to draw round the button at 0.3 s, so a click never shows it, and fills as the hold goes on; letting go after it does not also click, and moving 10px or more lets go. On a phone it is the long press. A hold is a shortcut, never the only way: give the same action another way (here, Add Ten) and say so on the tooltip's second line. This site's Day / Night switch, top right, opens every theme this way. When to use it: [Patterns › Press and Hold](#/Patterns/Press%20and%20hold).
+```jsx
+import React from 'react';
+import { Button, Layout, Tooltip } from '@nurvus/ui';
+
+function Counter() {
+  const [count, setCount] = React.useState(0);
+  return (
+    <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
+      <Tooltip id="button-hold-tip" content={ <>Add one<br />Hold to add ten</> }>
+        <Button icon="add" onClick={ () => setCount((n) => n + 1) } onHold={ () => setCount((n) => n + 10) }>Add</Button>
+      </Tooltip>
+      <Button type="secondary" onClick={ () => setCount((n) => n + 10) }>Add Ten</Button>
+      <span role="status">{ count }</span>
+    </Layout>
+  );
+}
+
+<Counter />
+```
+
+```js respawn
+import { Button, Layout, Tooltip, spawn } from '@nurvus/ui/respawn';
+
+// Add adds one, held 1 s it adds ten; Add Ten is the other way.
+let count = 0;
+const shown = spawn({ tag: 'span', role: 'status', children: '0' });
+const add = (n) => { count += n; shown.textContent = String(count); };
+const row = Layout({
+  display: 'flex',
+  alignItems: 'center',
+  itemSpacing: 8,
+  children: [
+    Tooltip({
+      id: 'button-hold-tip',
+      content: ['Add one', { tag: 'br' }, 'Hold to add ten'],
+      children: Button({ icon: 'add', children: 'Add', onClick: () => add(1), onHold: () => add(10) }),
+    }),
+    Button({ type: 'secondary', children: 'Add Ten', onClick: () => add(10) }),
+    shown,
+  ],
+});
+document.getElementById('app').append(row);
+```
+
 ### A Link That Looks Like a Button
 A call to action that opens another page is a link: give it `href` and it is drawn as this button but made as an `<a>`, so it opens in a new tab, copies as a link, and screen readers say "link". A link can't be disabled, so `disabled` is left off it. Drawn as a button, it takes Space as a button does: Space no longer scrolls the page, and the link opens when Space comes up; Enter works as on any link (John, 19 Dec 2026, of WordMe.sh's Sign in: "Pressing space… moves the browser down, it is not a button?").
 ```jsx

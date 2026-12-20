@@ -1,5 +1,6 @@
 import React from 'react';
-import { Icon, Select, Tooltip, themes, setTheme, currentTheme } from '@nurvus/ui';
+import { Button, Icon, Select, Tooltip, themes, setTheme, currentTheme } from '@nurvus/ui';
+import ThemeHoldMenu from './ThemeHoldMenu';
 
 // Round 11 (the user: "remove the select menu.. and just use a TOGGLE"): the
 // header has a Day / Night switch, Apollo White ↔ Tokyo Neon; the Themes page
@@ -32,6 +33,10 @@ function useSiteTheme() {
  * It also keeps data-mode="light|dark" on <html> (the site styles the two
  * kinds apart). Nothing is saved: every visit starts on the device's Light /
  * Dark setting, and follows it until the visitor picks (index.html).
+ *
+ * Held 1 s (Button's onHold: a ring fills round it from 0.3 s), or ↓ on it, it opens every theme in a menu
+ * (ThemeHoldMenu.jsx); letting go after a hold does not flip it. The tooltip's second line says so, and the Themes
+ * page has the same choices (Patterns › Press and Hold). John, 19 Dec 2026.
  */
 export default function ThemeToggle() {
   React.useEffect(() => {
@@ -45,20 +50,34 @@ export default function ThemeToggle() {
   const theme = useSiteTheme();
   const night = theme.mode === 'dark';
   const next = byId(night ? DAY : NIGHT);
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef(null);
+  const close = (focusBack) => { setOpen(false); if (focusBack) ref.current?.focus(); };
   return (
-    <Tooltip id="dx-theme-tip" content={ `${night ? 'Day' : 'Night'}: ${next.name}` } align="end">
-      <button
-        type="button"
-        className="dx-theme-toggle"
-        role="switch"
-        aria-checked={ night }
-        aria-label="Dark mode"
-        onClick={ () => setTheme(next.id, { persist: false }) }
+    <span className="dx-theme-hold">
+      <Tooltip
+        id="dx-theme-tip"
+        content={ <><span className="dx-tip-line">{ `${night ? 'Day' : 'Night'}: ${next.name}` }</span><span className="dx-tip-line dx-tip-hint">Hold, or press ↓, for every theme</span></> }
+        align="end"
       >
-        <Icon name="sun" className="dx-theme-sun" />
-        <Icon name="moon" className="dx-theme-moon" />
-      </button>
-    </Tooltip>
+        <Button
+          ref={ ref }
+          type="ghost"
+          size="small"
+          className="dx-theme-toggle"
+          role="switch"
+          aria-checked={ night }
+          aria-label="Dark mode"
+          onClick={ () => { if (open) close(false); else setTheme(next.id, { persist: false }); } }
+          onHold={ () => setOpen(true) }
+          onKeyDown={ (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); } } }
+        >
+          <Icon name="sun" className="dx-theme-sun" />
+          <Icon name="moon" className="dx-theme-moon" />
+        </Button>
+      </Tooltip>
+      { open ? <ThemeHoldMenu onClose={ close } trigger={ ref } /> : null }
+    </span>
   );
 }
 

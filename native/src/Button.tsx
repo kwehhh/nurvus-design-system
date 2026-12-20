@@ -1,5 +1,6 @@
 import React from 'react';
-import { ActivityIndicator, Pressable, Text as RNText, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Pressable, Text as RNText, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { GHOST_MIX, GHOST_TONE_INK, INK_MIX, PRESS_MIX, mix, opposite, seeThrough } from './color';
 import Icon from './Icon';
 import { iconAlone } from './shared/iconAlone';
@@ -32,11 +33,85 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   children?: React.ReactNode;
   /** Working: for an action that waits on a server. The button keeps its exact size, its words fade out and a spinner in their color turns in their place; presses are ignored and screen readers hear that it is busy. */
   loading?: boolean;
+  /** A second action for the same button, when it is held: held `holdTime` (1 s), onHold runs, and letting go does not also press. A ring in the accent starts to draw round it after 0.3 s and fills as the hold goes on. A shortcut, never the only way. As @nurvus/ui's Button. */
+  onHold?: () => void;
+  /** With onHold: how long to hold, in ms; 1000 (metrics.json hold.time) unless set. */
+  holdTime?: number;
   /** React Native styles for the button, after NURVUS's (an app's own margin, say). */
   style?: StyleProp<ViewStyle>;
 }
 
 type State = 'rest' | 'hover' | 'pressed';
+
+const RingPath = Animated.createAnimatedComponent(Path);
+
+/**
+ * The hold ring (Button.scss's `[data-holding]::before`): 2px in the accent, 1px out from the button, its corners the
+ * button's + 3, drawn from the top middle round to the right as `progress` goes 0 to 1.
+ */
+function HoldRing({ width, height, radius, color, progress }: { width: number; height: number; radius: number; color: string; progress: Animated.Value }) {
+  const w = width + 6;
+  const h = height + 6;
+  // The stroke's middle, 1px in from the ring's outer edge.
+  const r = Math.max(0, Math.min(radius + 2, (h - 2) / 2));
+  const [x0, y0, x1, y1] = [1, 1, w - 1, h - 1];
+  const d = `M ${w / 2} ${y0} H ${x1 - r} A ${r} ${r} 0 0 1 ${x1} ${y0 + r} V ${y1 - r} A ${r} ${r} 0 0 1 ${x1 - r} ${y1} H ${x0 + r} A ${r} ${r} 0 0 1 ${x0} ${y1 - r} V ${y0 + r} A ${r} ${r} 0 0 1 ${x0 + r} ${y0} Z`;
+  const length = 2 * (w - 2 + h - 2) - (8 - 2 * Math.PI) * r;
+  return (
+    <View pointerEvents="none" style={ { position: 'absolute', left: -3, top: -3, width: w, height: h } }>
+      <Svg width={ w } height={ h }>
+        <RingPath
+          d={ d }
+          fill="none"
+          stroke={ color }
+          strokeWidth={ 2 }
+          strokeDasharray={ [length, length] }
+          strokeDashoffset={ progress.interpolate({ inputRange: [0, 1], outputRange: [length, 0] }) }
+        />
+      </Svg>
+    </View>
+  );
+}
+
+/**
+ * onHold on a phone (the web's useHold.ts): Pressable's long press after holdTime, which also keeps the press that
+ * follows from running onPress. The ring starts after metrics.hold.ringDelay and fills the time left; with Reduce
+ * Motion it is whole at once. Letting go stops it.
+ */
+function useHoldRing(on: boolean, holdTime: number) {
+  const progress = React.useRef(new Animated.Value(0)).current;
+  const [shown, setShown] = React.useState(false);
+  const [still, setStill] = React.useState(false);
+  const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const run = React.useRef<Animated.CompositeAnimation | null>(null);
+  React.useEffect(() => {
+    if (!on) return undefined;
+    let live = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => { if (live) setStill(reduce); }).catch(() => {});
+    return () => { live = false; };
+  }, [on]);
+  const stop = React.useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    run.current?.stop();
+    run.current = null;
+    progress.setValue(0);
+    setShown(false);
+  }, [progress]);
+  React.useEffect(() => stop, [stop]);
+  const start = React.useCallback(() => {
+    stop();
+    const { ringDelay } = metrics.hold;
+    if (holdTime <= ringDelay) return;
+    timer.current = setTimeout(() => {
+      setShown(true);
+      if (still) { progress.setValue(1); return; }
+      run.current = Animated.timing(progress, { toValue: 1, duration: holdTime - ringDelay, easing: Easing.linear, useNativeDriver: false });
+      run.current.start();
+    }, ringDelay);
+  }, [holdTime, still, progress, stop]);
+  return { progress, shown, start, stop };
+}
 type Look = { fill: string; ink: string };
 
 /** Button.scss's colours, as values: the fill and the words' colour at rest, under the pointer, and pressed. */
@@ -79,6 +154,8 @@ export default function Button({
   shape = 'default',
   iconSize,
   flush = false,
+  onHold,
+  holdTime,
   disabled,
   style,
   ...restProps
@@ -90,6 +167,17 @@ export default function Button({
   const label: TextStyle = { fontSize: m.fontSize, lineHeight: m.lineHeight, ...face('sans', String(m.fontWeight) as TextStyle['fontWeight'], fonts) };
   const leading = icon ? iconLook(size, iconOnly ? iconSize : undefined) : null;
   const reach = Math.max(0, (metrics.fingerTarget - m.height) / 2);
+  const holds = !!onHold && !disabled && !loading;
+  const holdFor = holdTime ?? metrics.hold.time;
+  const ring = useHoldRing(holds, holdFor);
+  const [box, setBox] = React.useState<{ width: number; height: number } | null>(null);
+  const holdProps: Partial<PressableProps> = holds ? {
+    delayLongPress: holdFor,
+    onLongPress: (event) => { ring.stop(); onHold?.(); restProps.onLongPress?.(event); },
+    onPressIn: (event) => { ring.start(); restProps.onPressIn?.(event); },
+    onPressOut: (event) => { ring.stop(); restProps.onPressOut?.(event); },
+    onLayout: (event) => { const { width, height } = event.nativeEvent.layout; setBox({ width, height }); restProps.onLayout?.(event); },
+  } : {};
 
   return (
     <Pressable
@@ -98,6 +186,7 @@ export default function Button({
       accessibilityState={ { disabled: !!disabled, busy: loading } }
       hitSlop={ size === 'medium' || size === 'small' ? { top: reach, bottom: reach } : undefined }
       { ...restProps }
+      { ...holdProps }
       style={ (state) => {
         const { pressed, hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
         const { fill } = look(colors, type, tone, iconOnly, pressed ? 'pressed' : hovered ? 'hover' : 'rest', !!disabled);
@@ -140,6 +229,9 @@ export default function Button({
               <View style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' } }>
                 <ActivityIndicator size="small" color={ ink } />
               </View>
+            ) : null }
+            { ring.shown && box ? (
+              <HoldRing width={ box.width } height={ box.height } radius={ shape === 'round' ? m.height / 2 : m.radius } color={ colors.accent } progress={ ring.progress } />
             ) : null }
           </InheritContext.Provider>
         );

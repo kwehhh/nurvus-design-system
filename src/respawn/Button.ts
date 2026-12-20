@@ -7,6 +7,7 @@ import type { IconName } from '../icons';
 import metrics from '../components/Button/metrics.json';
 import { iconAlone } from '../components/Button/iconAlone';
 import { iconLook } from '../components/Button/iconLook';
+import { watchHold } from '../components/Button/holdDom';
 import '../components/Button/Button.scss';
 import { linkSpaceDown, linkSpaceUp } from '../linkSpace';
 
@@ -38,6 +39,10 @@ export interface ButtonProps extends ElementProps {
   flush?: boolean;
   /** Working: the button keeps its size, its words fade and a ring turns in their place; clicks are ignored; aria-busy. Not for a link. As the React Button. */
   loading?: boolean;
+  /** A second action, when the button is held `holdTime` (1 s): a ring fills round it from 0.3 s, and letting go does not also click. A shortcut, never the only way. Not with href or loading. As the React Button. */
+  onHold?: () => void;
+  /** With onHold: how long to hold, in ms; 1000 (metrics.json hold.time) unless set. */
+  holdTime?: number;
   /** Content to render inside the button. */
   children?: Child;
 }
@@ -48,14 +53,14 @@ const ICON_SIZE = (size: ButtonSize) => `${sizes[size].icon / 16}rem`;
 
 /** A `<button>`, or an `<a>` with href. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
-  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', iconSize, flush = false, ...rest }: ButtonProps) => {
+  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', iconSize, flush = false, onHold, holdTime, ...rest }: ButtonProps) => {
     const link = href !== undefined;
     if (link) delete (rest as { disabled?: unknown }).disabled;
     // A link does not wait; a busy button stays focusable but a click does nothing.
     const busy = loading && !link;
     const busyRing = busy ? { tag: 'span', className: 'button-busy', 'aria-hidden': 'true', style: { width: ICON_SIZE(size), height: ICON_SIZE(size) } } : null;
     const iconEl = icon ? Icon({ name: icon, ...iconLook(size, iconAlone(children) ? iconSize : undefined) }) : null;
-    return spawn<HTMLButtonElement>({
+    const el = spawn<HTMLButtonElement>({
       className: classNames(className, 'button', CONSTANT.CLASS_PREFIX),
       'data-size': size,
       'data-type': type,
@@ -74,5 +79,8 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
       tag: link ? 'a' : 'button',
       children: icon || busy ? [iconEl, children, busyRing] : children,
     });
+    // A link, a busy or a disabled button is not held (as the React Button).
+    if (onHold && !link && !busy && !(rest as { disabled?: boolean }).disabled) watchHold(el, onHold, holdTime ?? metrics.hold.time);
+    return el;
   }, props);
 }

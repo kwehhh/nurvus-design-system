@@ -1,0 +1,42 @@
+// The header switch's theme menu (ThemeHoldMenu.jsx). The ring while held is Button's own (onHold).
+.dx-theme-hold { position: relative; display: inline-flex; }
+
+// The popup: Dropdown's own look (Dropdown.scss), lined up with the switch's right edge.
+.dx-hold-menu {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 15rem;
+  padding: var(--space--4);
+  border: 1px solid var(--nv-border);
+  border-radius: 0.625rem;
+  background: var(--nv-surface);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
+  transform-origin: top right;
+  animation: dx-hold-in 0.15s ease;
+}
+@keyframes dx-hold-in { from { opacity: 0; transform: translateY(-0.25rem) scale(0.98); } }
+
+.dx-hold-row { display: inline-flex; align-items: center; gap: 8px; }
+.dx-hold-swatch {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  span { width: 6px; height: 6px; border-radius: 50%; }
+}
+
+// The switch's tooltip would sit under the open menu.
+html[data-theme-menu] #dx-theme-tip { display: none; }
+
+// The switch's tooltip in two lines: where it goes, then the hint under it (John, 19 Dec 2026: "separate the
+// instructions on a 2nd paragraph below").
+.dx-tip-line { display: block; }
+.dx-tip-hint { margin-top: 4px; font-size: 0.75rem; opacity: 0.85; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-hold-menu { animation: none; }
+}

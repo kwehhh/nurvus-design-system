@@ -6,6 +6,7 @@ import type { IconName } from '../../icons';
 import metrics from './metrics.json';
 import { iconAlone } from './iconAlone';
 import { iconLook } from './iconLook';
+import { useHold } from './useHold';
 import './Button.scss';
 import { linkSpaceDown, linkSpaceUp } from '../../linkSpace';
 
@@ -72,6 +73,16 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
    * only brightens and dims. Not for a link (href): a link does not wait.
    */
   loading?: boolean;
+  /**
+   * A second action for the same button, when it is held: held `holdTime` (1 s), onHold runs. A ring in the accent
+   * starts to draw round the button after 0.3 s, so a click never shows it, and fills as the hold goes on; letting go
+   * after it does not also click, and moving 10px or more lets go. A shortcut, never the only way: give the same
+   * choices another way (a key, a menu, a page) and say so in the button's tooltip (Patterns › Press and Hold). Not
+   * with href or loading.
+   */
+  onHold?: () => void;
+  /** With onHold: how long to hold, in ms; 1000 (metrics.json hold.time) unless set. */
+  holdTime?: number;
   /** Custom class name. */
   className?: string;
 }
@@ -108,10 +119,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   shape = 'default',
   iconSize,
   flush = false,
+  onHold,
+  holdTime,
   ...restProps
 }, ref) {
   // A link does not wait (see `loading`).
   const busy = loading && href === undefined;
+  // A link, a busy or a disabled button is not held (see `onHold`).
+  const hold = useHold(href === undefined && !busy && !restProps.disabled ? onHold : undefined, holdTime ?? metrics.hold.time, restProps);
   const content = (
     <>
       { icon ? <Icon name={ icon } { ...iconLook(size, iconAlone(children) ? iconSize : undefined) } /> : null }
@@ -171,6 +186,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       ref={ ref }
       { ...restProps }
       { ...busyProps }
+      { ...hold }
     >
       { content }
     </button>

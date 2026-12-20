@@ -19,6 +19,7 @@ import Corners from './pages/Corners';
 import Writing from './pages/Writing';
 import Actions from './pages/Actions';
 import AddSlot from './pages/AddSlot';
+import PressHold from './pages/PressHold';
 import ChooseTheme from './pages/ChooseTheme';
 import AccountPanel from './pages/AccountPanel';
 import SignIn from './pages/SignIn';
@@ -67,6 +68,7 @@ function resolve(route) {
   // 15 Dec 2026 (John, of FieldRun's run page loading: the page skeleton, at once, at least 400 ms, a 300 ms fade).
   if (section === 'Patterns' && name === 'Loading' && !kind) return { page: <Loading />, title: name, current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Add slot' && !kind) return { page: <AddSlot />, title: 'Add Slot', current: href('Patterns', name) };
+  if (section === 'Patterns' && name === 'Press and hold' && !kind) return { page: <PressHold />, title: 'Press and Hold', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Choose a theme' && !kind) return { page: <ChooseTheme />, title: 'Choose a Theme', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Account panel' && !kind) return { page: <AccountPanel />, title: 'Account Panel', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Sign in' && !kind) return { page: <SignIn />, title: 'Sign In', current: href('Patterns', name) };
