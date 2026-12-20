@@ -49,9 +49,11 @@
   color: var(--nv-text);
 }
 
-// Pinned: centered on the top-right corner of what it is pinned to, with a
-// ring of the color behind it so it stands clear of the icon's lines. On
-// anything but the page (a Panel, a tinted bar), set --badge-ring to that color.
+// Pinned: its bottom-left corner, ring included, 8 × 8 over the top-right corner of what it is pinned to, so a wider
+// number grows outward (right and up), never further over the icon; a ring of the color behind it keeps it clear of
+// the icon's lines. John, 20 Dec 2026, of FieldRun's bell: centred on the corner, "23" covered 14 × 12 of the 20 px
+// bell; he chose "B: small fixed overlap". On anything but the page (a Panel, a tinted bar), set --badge-ring to
+// that color.
 .#{$cls-prefix}.badge-anchor {
   position: relative;
   display: inline-flex;
@@ -59,9 +61,10 @@
 
   > .#{$cls-prefix}.badge {
     position: absolute;
-    top: 0;
-    right: 0;
-    transform: translate(50%, -50%);
+    // The ring is drawn outside the box (a 2px shadow), so the box goes 8 − 2 in and the ring makes the 8.
+    left: calc(100% - #{$--space--8} + 2px);
+    bottom: calc(100% - #{$--space--8} + 2px);
+    transform-origin: 0 100%;
     box-shadow: 0 0 0 2px var(--badge-ring, var(--nv-bg));
     pointer-events: none;
     // It comes in when its count first shows (src/styles/motion.json, badge): fades in and grows from half its size.
@@ -71,8 +74,9 @@
 }
 
 @keyframes nv-badge-in {
-  from { opacity: $motion-badge-in-from-opacity; transform: translate(50%, -50%) scale($motion-badge-in-from-scale); }
-  to { opacity: 1; transform: translate(50%, -50%) scale(1); }
+  // It grows from the corner over the icon (transform-origin), so the overlap never moves.
+  from { opacity: $motion-badge-in-from-opacity; transform: scale($motion-badge-in-from-scale); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes nv-badge-in-calm {

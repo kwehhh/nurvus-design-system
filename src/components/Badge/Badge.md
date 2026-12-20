@@ -27,6 +27,7 @@ import { Badge, Button, ButtonGroup, Layout, Text } from '@nurvus/ui';
 ```
 
 ### Pinned to an Icon
+Its bottom-left corner, ring included, sits 8 × 8 over the icon's top-right corner, so a wider number (120 shows as 99+) grows outward, right and up, never further over the icon. John, 20 Dec 2026, of FieldRun's bell: centred on the corner, "23" covered 14 × 12 of the 20 px bell; he chose "B: small fixed overlap".
 ```jsx
 import { Badge, Icon, Layout } from '@nurvus/ui';
 

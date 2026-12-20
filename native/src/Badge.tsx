@@ -28,6 +28,9 @@ export interface BadgeProps extends Omit<ViewProps, 'children'> {
 // figures of one width; pinned, a 2px ring of the colour behind it.
 const SIZE = 20;
 const RING = 2;
+// Pinned: its bottom-left corner, ring included, this far over the top-right corner of what it is pinned to, so a wider
+// number grows outward (Badge.scss; John, 20 Dec 2026: "B: small fixed overlap").
+const OVERLAP = 8;
 const LABEL: TextStyle = { fontSize: 12, lineHeight: 18, fontVariant: ['tabular-nums'] };
 // How a pinned badge comes in (shared/motion.json, badge, as Badge.scss): fades in and grows from half its size.
 const { in: IN, reducedMotion: CALM } = motion.badge;
@@ -68,7 +71,7 @@ export default function Badge({ count, max = 99, tone, label, children, style, .
   const fonts = useNurvusFonts();
   // Inside a Button: its turn (on a primary or ink fill), and its words' type, which says it is in a Button's row.
   const { badge: turn, text: inButton } = useContext(InheritContext);
-  const [width, setWidth] = useState(SIZE);
+  const [width, setWidth] = useState(SIZE + RING * 2);
   const pinned = children !== undefined && children !== null;
   if (pinned && count <= 0) return <>{ children }</>;
 
@@ -86,7 +89,7 @@ export default function Badge({ count, max = 99, tone, label, children, style, .
     <Pill
       style={ [
         { minWidth: SIZE, height: SIZE, paddingHorizontal: 4, borderRadius: SIZE / 2, backgroundColor: fill, alignItems: 'center', justifyContent: 'center' },
-        pinned ? { position: 'absolute', top: -SIZE / 2 - RING, right: -width / 2, borderWidth: RING, borderColor: colors.bg, minWidth: SIZE + RING * 2, height: SIZE + RING * 2, borderRadius: SIZE / 2 + RING, pointerEvents: 'none' } : { alignSelf: inButton ? 'center' : 'flex-start' },
+        pinned ? { position: 'absolute', top: -(SIZE + RING * 2 - OVERLAP), right: -(width - OVERLAP), transformOrigin: '0% 100%', borderWidth: RING, borderColor: colors.bg, minWidth: SIZE + RING * 2, height: SIZE + RING * 2, borderRadius: SIZE / 2 + RING, pointerEvents: 'none' } : { alignSelf: inButton ? 'center' : 'flex-start' },
         style,
       ] }
       onLayout={ pinned ? (e) => setWidth(e.nativeEvent.layout.width) : undefined }
