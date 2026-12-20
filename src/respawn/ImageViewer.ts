@@ -3,7 +3,7 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, ViewerKey, VIEWER_KEYS, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf, pictureTransformOf, realScaleOf,
+  ClickZoom, DRAG_SLOP, FIT, ImageView, ViewerKey, VIEWER_KEYS, clampView, clickZoomTo, fitPicture, parseZoomPercent, percentOf, pictureScaleOf, pictureTransformOf, realScaleOf,
   stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
 } from '../imageViewer';
 import { sliderAt } from '../slider';
@@ -29,6 +29,8 @@ export interface ImageViewerImage {
 
 /** A row of the Keys panel: the keys, and what they do. */
 export type ImageViewerKey = ViewerKey;
+/** Where a click on the photo zooms: 'double' (twice Fit) or 'actual' (the photo's own size). */
+export type ImageViewerClickZoom = ClickZoom;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"). */
@@ -63,6 +65,11 @@ export interface ImageViewerProps extends ElementProps {
    * image diff slogan go?").
    */
   subtitle?: string;
+  /**
+   * Where a click on the photo zooms: 'double' (the default), twice Fit where it was, and a second click back to Fit;
+   * 'actual', the photo's own size (100%) where it was, and a click at or over it back to Fit (clickZoomTo).
+   */
+  clickZoom?: ImageViewerClickZoom;
   /** Commands of your own, each with a key. */
   actions?: ImageViewerAction[];
   /**
@@ -98,7 +105,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   const failed = new Set<string>();
   return updatable((current: ImageViewerProps) => {
     const {
-      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
+      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'double', actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -370,8 +377,9 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       const d = drag;
       drag = null;
       if (!d || d.moved) return;
-      if (view.scale !== 1) show(FIT);
-      else zoomTo(2, { x: event.clientX, y: event.clientY });
+      const to = clickZoomTo(view.scale, clickZoom, fitScale);
+      if (to === null) show(FIT);
+      else zoomTo(to, { x: event.clientX, y: event.clientY });
     });
     stage.addEventListener('pointercancel', () => { drag = null; });
     // Wheel and pinch zoom where the pointer is (wheelScale); not passive, so a pinch zooms the photo, not the page.

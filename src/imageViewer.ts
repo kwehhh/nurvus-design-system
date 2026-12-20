@@ -252,5 +252,22 @@ export function wheelScale(
   return Math.min(Math.max(scale * Math.exp(-dy * intensity), limits.min), limits.max);
 }
 
+/**
+ * Where a click on the photo zooms (a view's scale), or null for back to Fit. 'double', the first: at Fit, twice Fit; zoomed
+ * in or out, back to Fit. 'actual', as a photo app's Actual Size: under the photo's own size (100%), to it; at or over it,
+ * back to Fit. A photo that fits at 100% or more (smaller than the window), or one whose size isn't known yet, has no
+ * real size to zoom in to, so a click there does as 'double'. 19 Dec 2026, John, of a click jumping to 100%: "I need to
+ * try it... show me both version to try".
+ */
+export type ClickZoom = 'double' | 'actual';
+export function clickZoomTo(scale: number, mode: ClickZoom = 'double', fitScale?: number | null): number | null {
+  const k = perFit(fitScale);
+  if (mode === 'actual' && k < 1) {
+    const actual = 1 / k;
+    return scale < actual * 0.999 ? actual : null;
+  }
+  return scale === 1 ? 2 : null;
+}
+
 /** A click that moved less than this (px) is a click, not a drag. */
 export const DRAG_SLOP = 4;

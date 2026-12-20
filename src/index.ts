@@ -45,7 +45,7 @@ export type { DropdownProps } from './components/Dropdown/Dropdown';
 export { default as Kbd } from './components/Kbd/Kbd';
 export type { KbdProps } from './components/Kbd/Kbd';
 export { default as ImageViewer } from './components/ImageViewer/ImageViewer';
-export type { ImageViewerProps, ImageViewerImage, ImageViewerAction, ImageViewerKey } from './components/ImageViewer/ImageViewer';
+export type { ImageViewerProps, ImageViewerImage, ImageViewerAction, ImageViewerKey, ImageViewerClickZoom } from './components/ImageViewer/ImageViewer';
 export { default as ImageFallback } from './components/ImageFallback/ImageFallback';
 export type { ImageFallbackProps, ImageFallbackSize } from './components/ImageFallback/ImageFallback';
 export { default as Island } from './components/Island/Island';
