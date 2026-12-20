@@ -41,8 +41,11 @@ export default function nurvusDocs({ root }) {
       let doc = {};
       try {
         // The fs importer follows imports, so a type from another file (Layout's
-        // Spacing, in spacing.ts) is expanded in the props table too.
-        doc = parse(fs.readFileSync(file, 'utf8'), { filename: file, importer: makeFsImporter() })[0] || {};
+        // Spacing, in spacing.ts) is expanded in the props table too. A part that draws into <body> (Sheet, Dialog)
+        // returns ReactDOM.createPortal(element, …), which react-docgen does not take for a component: read as
+        // returning the element, as native/test/props.mjs does, so its props show (19 Dec 2026).
+        const source = fs.readFileSync(file, 'utf8').replace(/ReactDOM\.createPortal\((\w+),[^)]*\)/g, '$1');
+        doc = parse(source, { filename: file, importer: makeFsImporter() })[0] || {};
       } catch (error) {
         doc = { parseError: error.message };
       }
