@@ -128,7 +128,8 @@ const TOOLS = [
       if (!t) throw new ToolError(`No theme "${id}". The themes: ${data.themes.map((x) => x.id).join(', ')}.`);
       const values = t.colors || t.roles || t.tokens || {};
       const rows = Object.entries(values).map(([role, v]) => `| \`--nv-${role}\` | \`${typeof v === 'object' ? JSON.stringify(v) : v}\` | ${cell(data.roles[role]?.use)} |`);
-      const rest = Object.fromEntries(Object.entries(t).filter(([k]) => !['colors', 'roles', 'tokens', 'description', 'url'].includes(k)));
+      if (t.raised) rows.push(`| \`--nv-raised\` | \`${t.raised}\` | Worked out, not a role: the lighter of bg and surface, the color a thing lifted off the page takes (an outline Button). |`);
+      const rest = Object.fromEntries(Object.entries(t).filter(([k]) => !['colors', 'roles', 'tokens', 'raised', 'description', 'url'].includes(k)));
       return [
         `# ${t.name} (\`${t.id}\`)`,
         '',
@@ -159,6 +160,8 @@ const TOOLS = [
       '| Token | Group | Use | Checked |',
       '|---|---|---|---|',
       ...Object.entries(data.roles).map(([role, r]) => `| \`--nv-${role}\` | ${cell(r.group)} | ${cell(r.use)} | ${r.check ? cell(`${r.check.min}:1 against ${(r.check.against || []).join(', ')}${r.check.note ? ` (${r.check.note})` : ''}`) : ''} |`),
+      '',
+      'Every theme also gets `--nv-raised`, worked out, not picked: the lighter of `--nv-bg` and `--nv-surface`, the color a thing lifted off the page takes (white in a light theme, the raised card in a dark one; an outline Button\'s fill).',
       '',
       `Spacing steps (px, as \`--space--<n>\` in rem): ${data.spacing.join(', ')}. Breakpoints: ${Object.entries(data.breakpoints).map(([k, v]) => `${k} ${v}px`).join(', ')}.`,
     ].join('\n'),

@@ -74,8 +74,9 @@ const primitiveBlock = `:root {\n${keys.map((key) => `  ${key}: ${primitives[key
 const typeLines = [`  --nv-font-sans: ${type.font.sans};`, `  --nv-font-mono: ${type.font.mono};`];
 Object.entries(type.roles).forEach(([role, t]) => ['size', 'line', 'weight', 'tracking'].forEach((k) => typeLines.push(`  --nv-type-${role}-${k}: ${t[k]};`)));
 const typeBlock = `:root {\n${typeLines.join('\n')}\n}\n`;
-// press: contrast.mjs pressTokens, the derived tokens a filled button's hover and press mix toward
-// (the opposite of its words). Not roles: nobody picks them, so they follow the role lines.
+// press: contrast.mjs derivedTokens, the tokens worked out from the roles: the press tokens a filled button's hover and
+// press mix toward (the opposite of its words), and raised (the lighter of bg and surface, 20 Dec 2026). Not roles:
+// nobody picks them, so they follow the role lines.
 const themeBlock = (t, selector, press) => {
   const lines = Object.keys(roles).map((role) => `  --nv-${role}: ${t.colors[role]};`);
   Object.entries(press(t.colors)).forEach(([token, value]) => lines.push(`  --nv-${token}: ${value};`));
@@ -135,8 +136,8 @@ console.log(`Tokens: ${keys.length} primitives, ${themes.length} themes × ${Obj
 
 // Contrast check (WCAG 2). contrast.mjs is an ES module, so load it with import().
 // The press check: words on a hovered and a pressed filled button, 4.5:1 like at rest.
-import('./contrast.mjs').then(({ checkTheme, checkPress, pressTokens }) => {
-  writeThemes(pressTokens);
+import('./contrast.mjs').then(({ checkTheme, checkPress, derivedTokens }) => {
+  writeThemes(derivedTokens);
   let blocking = 0;
   themes.forEach((t) => {
     const fails = [...checkTheme(t, roles), ...checkPress(t)].filter((row) => !row.pass);

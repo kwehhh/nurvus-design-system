@@ -19,6 +19,7 @@ import { parse, makeFsImporter } from 'react-docgen';
 import { createServer } from 'vite';
 import { respawnExports, markdownWithRespawn } from '../tools/respawn-code.mjs';
 import { nativeExports, markdownWithNative } from '../tools/native-code.mjs';
+import { raisedOf } from '../tools/contrast.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -78,7 +79,8 @@ const roles = JSON.parse(fs.readFileSync(path.join(themesDir, 'roles.json'), 'ut
 const themes = fs.readdirSync(themesDir).filter((f) => f.endsWith('.json') && f !== 'roles.json')
   .map((f) => JSON.parse(fs.readFileSync(path.join(themesDir, f), 'utf8')))
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
-  .map((t) => ({ ...t, url: page('Themes', t.name) }));
+  // raised (20 Dec 2026): worked out from bg and surface, not a role; every theme's CSS has it as --nv-raised.
+  .map((t) => ({ ...t, raised: raisedOf(t.colors), url: page('Themes', t.name) }));
 
 // The package source and the docs pages, through the docs site's own Vite setup.
 // Example and CodeEditor become plain <pre>: their code goes into an editor only in a browser. An example with Respawn

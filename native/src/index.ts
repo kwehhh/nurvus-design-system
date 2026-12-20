@@ -4,7 +4,7 @@
  * NurvusProvider to pick the theme.
  */
 export { NurvusProvider, useNurvusTheme, useNurvusFonts, themes, typeStyle, face } from './theme';
-export type { Face, FontWeight, NurvusFonts, NurvusProviderProps, NurvusTheme, ThemeId, ThemeRole, TypeRole } from './theme';
+export type { Face, FontWeight, NurvusFonts, NurvusProviderProps, NurvusTheme, ThemeDerived, ThemeId, ThemeRole, TypeRole } from './theme';
 export { mix, seeThrough } from './color';
 export { default as Text } from './Text';
 export type { TextProps, TextTone, TextVariant, TextWeight } from './Text';

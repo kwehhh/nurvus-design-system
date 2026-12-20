@@ -78,6 +78,28 @@ export function pressTokens(colors) {
 }
 
 /**
+ * Raised (20 Dec 2026): the color a thing lifted off the page takes, the lighter of the page (bg) and the card
+ * (surface). White or near it in a light theme (the page in Apollo White and Dopamine, the card in Paper and
+ * Newsprint), the raised card in a dark one. A derived token, as the press ones are: no theme picks it, every theme
+ * gets it, as --nv-raised. The outline Button's fill (John, 20 Dec 2026: "YES white").
+ */
+export function raisedOf(colors) {
+  const { bg, surface } = colors;
+  if (!isHex(bg) || !isHex(surface)) return isHex(bg) ? bg : surface;
+  return luminance(surface) > luminance(bg) ? surface : bg;
+}
+
+/**
+ * Every derived token a theme gets, by name (without --nv-): the press tokens and raised. The theme CSS writes them
+ * after its roles (tools/build-tokens.js, Theme Studio's preview and its CSS), and @nurvus/native's themes carry them.
+ */
+export function derivedTokens(colors) {
+  const out = pressTokens(colors);
+  if (isHex(colors.bg) && isHex(colors.surface)) out.raised = raisedOf(colors);
+  return out;
+}
+
+/**
  * The ink primary (Button type="primary" tone="ink", 16 Dec 2026): filled with the text color, its words the page's
  * (black on a light theme, white on a dark one). Its fill is already the far end of the page's scale, so moving away
  * from its words leaves nothing to see (a hover 0.1 to 0.6 L* off its rest in the dark themes); it takes the filled
@@ -96,8 +118,8 @@ export const GHOST_MIX = { hover: 0.08, pressed: 0.14 };
 export const GHOST_TONE_INK = { hover: 0.86, pressed: 0.74 };
 
 /**
- * An outline button (Button outline, 20 Dec 2026, John: "YES white"): the card's color (surface) with a hairline in
- * border, its words text. Hovered and pressed, the text washes into that fill at 6% and 12% (the share of text); the
+ * An outline button (Button outline, 20 Dec 2026, John: "YES white"): raised (raisedOf: white in a light theme) with a
+ * hairline in border, its words text. Hovered and pressed, the text washes into that fill at 6% and 12% (the share of text); the
  * words are held to 4.5:1 on all three.
  */
 export const OUTLINE_MIX = { rest: 0, hover: 0.06, pressed: 0.12 };
@@ -153,10 +175,11 @@ export function checkPress(theme) {
       });
     });
   }
-  // The outline button (OUTLINE_MIX): text on the card's color, at rest, hovered and pressed, 4.5:1.
-  if (isHex(text) && isHex(theme.colors.surface)) {
+  // The outline button (OUTLINE_MIX): text on raised, at rest, hovered and pressed, 4.5:1.
+  const raised = raisedOf(theme.colors);
+  if (isHex(text) && isHex(raised)) {
     Object.entries(OUTLINE_MIX).forEach(([state, share]) => {
-      const ratio = contrast(text, mixHex(text, theme.colors.surface, share));
+      const ratio = contrast(text, mixHex(text, raised, share));
       rows.push({ token: 'text', against: `outline ${state}`, ratio, min: 4.5, pass: ratio >= 4.5 });
     });
   }

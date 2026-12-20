@@ -41,6 +41,7 @@
   --nv-chart-4: #B5179E;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
+  --nv-raised: #FFFFFF;
 }
 
 /* Dopamine: Vivid. Joyful. Addictive. (light, demo) */
@@ -85,6 +86,7 @@
   --nv-chart-4: #B03A00;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
+  --nv-raised: #FFFCF7;
 }
 
 /* Paper: Warm. Quiet. Written. (light, demo) */
@@ -129,6 +131,7 @@
   --nv-chart-4: #0092B9;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
+  --nv-raised: #FFFFFF;
 }
 
 /* Newsprint: Crisp. Inked. Unfussy. (light, demo) */
@@ -173,6 +176,7 @@
   --nv-chart-4: #723BA7;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
+  --nv-raised: #FFFFFF;
 }
 
 /* Tokyo Neon: Electric. Immersive. Futuristic. (dark, demo) */
@@ -217,6 +221,7 @@
   --nv-chart-4: #C05361;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
+  --nv-raised: #191B2E;
 }
 
 /* Nether: Deep. Silent. Absolute. (dark, demo) */
@@ -261,6 +266,7 @@
   --nv-chart-4: #0082A5;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
+  --nv-raised: #17181F;
 }
 
 /* Nether Neon: Deep. Wired. Electric. (dark, demo) */
@@ -305,6 +311,7 @@
   --nv-chart-4: #C05361;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
+  --nv-raised: #17181F;
 }
 
 /* Outworld: Alien. Molten. Untamed. (dark, demo) */
@@ -349,6 +356,7 @@
   --nv-chart-4: #009495;
   --nv-accent-press: #E5EFDF;
   --nv-danger-press: #000000;
+  --nv-raised: #24172A;
 }
 
 /* Arcane: Mystic. Charged. Forbidden. (dark, demo) */
@@ -393,4 +401,5 @@
   --nv-chart-4: #B75624;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
+  --nv-raised: #1C1230;
 }

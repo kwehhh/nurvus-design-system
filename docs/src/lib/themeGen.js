@@ -7,7 +7,7 @@
  * alone keeps a color recognisably the same hue. Contrast is measured with the
  * same code the build runs (tools/contrast.mjs), on the final #RRGGBB values.
  */
-import { contrast, mixHex, pressTokens } from '../../../tools/contrast.mjs';
+import { contrast, derivedTokens, mixHex } from '../../../tools/contrast.mjs';
 
 // ---------------------------------------------------------------------------
 // Color conversion
@@ -421,9 +421,9 @@ export function buildTheme({ name, mode, brand, colors, order }, roles) {
   };
 }
 
-/** The theme as the CSS block tools/build-tokens.js writes for it, the press tokens after the roles. */
+/** The theme as the CSS block tools/build-tokens.js writes for it, the derived tokens (press, raised) after the roles. */
 export function themeCss(theme) {
   const lines = Object.entries(theme.colors).map(([role, value]) => `  --nv-${role}: ${value};`);
-  Object.entries(pressTokens(theme.colors)).forEach(([token, value]) => lines.push(`  --nv-${token}: ${value};`));
+  Object.entries(derivedTokens(theme.colors)).forEach(([token, value]) => lines.push(`  --nv-${token}: ${value};`));
   return `/* ${theme.name}: ${theme.keywords} (${theme.mode}, ${theme.status}) */\n[data-theme="${theme.id}"] {\n  color-scheme: ${theme.mode};\n${lines.join('\n')}\n}\n`;
 }

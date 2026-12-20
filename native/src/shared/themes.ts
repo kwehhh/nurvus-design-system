@@ -40,11 +40,20 @@ export type ThemeRole =
   | 'chart-3'
   | 'chart-4';
 
+/**
+ * A colour every NURVUS theme gets, worked out from its roles, not picked (tools/contrast.mjs derivedTokens): the press
+ * tokens, and raised, the lighter of bg and surface (what is lifted off the page takes it: an outline Button).
+ */
+export type ThemeDerived =
+  | 'accent-press'
+  | 'danger-press'
+  | 'raised';
+
 export interface ThemeData {
   id: string;
   name: string;
   mode: 'light' | 'dark';
-  colors: Record<ThemeRole, string>;
+  colors: Record<ThemeRole | ThemeDerived, string>;
 }
 
 export const THEMES = {
@@ -89,6 +98,9 @@ export const THEMES = {
       'chart-2': '#00916A',
       'chart-3': '#D9480F',
       'chart-4': '#B5179E',
+      'accent-press': '#000000',
+      'danger-press': '#000000',
+      'raised': '#FFFFFF',
     },
   },
   'dopamine': {
@@ -132,6 +144,9 @@ export const THEMES = {
       'chart-2': '#1A5FD0',
       'chart-3': '#00744D',
       'chart-4': '#B03A00',
+      'accent-press': '#000000',
+      'danger-press': '#000000',
+      'raised': '#FFFCF7',
     },
   },
   'paper': {
@@ -175,6 +190,9 @@ export const THEMES = {
       'chart-2': '#AE3459',
       'chart-3': '#B17700',
       'chart-4': '#0092B9',
+      'accent-press': '#000000',
+      'danger-press': '#000000',
+      'raised': '#FFFFFF',
     },
   },
   'newsprint': {
@@ -218,6 +236,9 @@ export const THEMES = {
       'chart-2': '#1B8058',
       'chart-3': '#953E00',
       'chart-4': '#723BA7',
+      'accent-press': '#000000',
+      'danger-press': '#000000',
+      'raised': '#FFFFFF',
     },
   },
   'tokyo-neon': {
@@ -261,6 +282,9 @@ export const THEMES = {
       'chart-2': '#D9832F',
       'chart-3': '#3BA98F',
       'chart-4': '#C05361',
+      'accent-press': '#000000',
+      'danger-press': '#000000',
+      'raised': '#191B2E',
     },
   },
   'nether': {
@@ -304,6 +328,9 @@ export const THEMES = {
       'chart-2': '#C68F00',
       'chart-3': '#B94D5B',
       'chart-4': '#0082A5',
+      'accent-press': '#000000',
+      'danger-press': '#000000',
+      'raised': '#17181F',
     },
   },
   'nether-neon': {
@@ -347,6 +374,9 @@ export const THEMES = {
       'chart-2': '#F443CE',
       'chart-3': '#7CAB47',
       'chart-4': '#C05361',
+      'accent-press': '#000000',
+      'danger-press': '#000000',
+      'raised': '#17181F',
     },
   },
   'outworld': {
@@ -390,6 +420,9 @@ export const THEMES = {
       'chart-2': '#B580D7',
       'chart-3': '#B94D5B',
       'chart-4': '#009495',
+      'accent-press': '#E5EFDF',
+      'danger-press': '#000000',
+      'raised': '#24172A',
     },
   },
   'arcane': {
@@ -433,6 +466,9 @@ export const THEMES = {
       'chart-2': '#42B090',
       'chart-3': '#BF9318',
       'chart-4': '#B75624',
+      'accent-press': '#000000',
+      'danger-press': '#000000',
+      'raised': '#1C1230',
     },
   },
 } satisfies Record<string, ThemeData>;

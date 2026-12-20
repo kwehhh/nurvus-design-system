@@ -269,6 +269,14 @@ $tp-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monos
   color: var(--nv-text-muted);
 }
 
+// --nv-raised, under the token table: a token worked out from the roles, not one of them.
+.tp-derived {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--nv-text-muted);
+}
+
 // Components preview
 .tp-components {
   display: grid;

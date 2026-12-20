@@ -1,16 +1,16 @@
 import React, { createContext, useContext } from 'react';
 import { Platform, type TextStyle } from 'react-native';
-import { THEMES, type ThemeId, type ThemeRole } from './shared/themes';
+import { THEMES, type ThemeDerived, type ThemeId, type ThemeRole } from './shared/themes';
 import typeData from './shared/type.json';
 
-export type { ThemeId, ThemeRole };
+export type { ThemeDerived, ThemeId, ThemeRole };
 
-/** A NURVUS theme as the parts draw it: its id, name, light or dark, and every colour role. */
+/** A NURVUS theme as the parts draw it: its id, name, light or dark, every colour role and the colours worked out from them. */
 export interface NurvusTheme {
   id: ThemeId;
   name: string;
   mode: 'light' | 'dark';
-  colors: Record<ThemeRole, string>;
+  colors: Record<ThemeRole | ThemeDerived, string>;
 }
 
 /** Every NURVUS theme, in its order (the same as the web's: src/themes/*.json). */
