@@ -143,7 +143,7 @@ try {
     ['add-slot', 'Add Slot', 'AddSlot', ['Patterns', 'Add slot'], 'A dashed + the size of a thumbnail, right after the pictures it adds to'],
     ['choose-a-theme', 'Choose a Theme', 'ChooseTheme', ['Patterns', 'Choose a theme'], 'Each theme drawn in its own colors, Surprise me, and what happens'],
     ['account-panel', 'Account Panel', 'AccountPanel', ['Patterns', 'Account panel'], 'Who, what they use, how it looks, what\'s coming, then the ways out'],
-    ['sign-in', 'Sign In', 'SignIn', ['Patterns', 'Sign in'], 'A bar lined up with one card; every alert in one place above Email; one button'],
+    ['sign-in', 'Sign In', 'SignIn', ['Patterns', 'Sign in'], 'A bar lined up with one card; every alert in one place above Email; one button. Or a sign-in link first, no card (FieldRun)'],
     ['shot-list', 'Shot List', 'ShotList', ['Patterns', 'Shot list'], 'FieldRun\'s capture screen: shots, uploads, retakes, review and send'],
     ['reports-page', 'Reports Page', 'ReportsPage', ['Patterns', 'Reports page'], 'A whole page of NURVUS parts: side menu, tools, figures, charts, a to-do list'],
     ['add-a-component', 'Add a Component', 'AddComponent', ['Contributing', 'Add a component'], 'For people building the library'],

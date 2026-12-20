@@ -122,6 +122,93 @@
   a { font-weight: 600; }
 }
 
+// Another way: FieldRun's sign-in, a sign-in link first (John, 19 Dec 2026: "Also the login on Fieldrun is different,
+// can you add that to the page as well?"). `.sign-in-link` is the page: no card, one column 480 wide at most, centred,
+// on the page's own colour. Its rows keep their own room (the title's 24, the dividers' 16), so it has no gap.
+.sign-in-link {
+  display: grid;
+  box-sizing: border-box;
+  width: min(30rem, 100%);
+  margin: 0 auto;
+  color: var(--nv-text);
+}
+
+// The top row: 44 tall, in three columns, the outer two 44 (a finger's reach), so the logo stays centred: Back in the
+// first, the logo in the middle, the third empty.
+.sign-in-link-bar {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr 2.75rem;
+  align-items: center;
+  min-height: 2.75rem;
+
+  .sign-in-logo { grid-column: 2; }
+}
+
+// Back: an icon alone (a 40 square, its icon 16 in the middle), pulled left by the 12 round the icon, so the icon's
+// box starts at the page's edge, as FieldRun's chevron does.
+.sign-in-link-back {
+  justify-self: start;
+  margin-left: calc(-1 * var(--space--12));
+}
+
+// Welcome Back: the title type, centred, 24 above and below (padding: Text keeps its margin at 0).
+.sign-in-link-title {
+  padding: var(--space--24) 0;
+  text-align: center;
+}
+
+// The fields, then the door's buttons 24 under them.
+.sign-in-link-form {
+  display: grid;
+  gap: var(--space--24);
+}
+
+// Email, Did You Mean, the code's line and field or the password, the error: 16 apart.
+.sign-in-link-fields {
+  display: grid;
+  gap: var(--space--16);
+}
+
+// Did You Mean …?: a flush ghost, its words at the field's edge.
+.sign-in-link-fix { justify-self: start; }
+
+.sign-in-link-sent { overflow-wrap: anywhere; } // a long address breaks inside itself
+
+// Forgot Your Password? on the Password label's line, at its right end (FieldRun's labelAction; TextField has no place
+// for it, so the page puts it there). After the field in the page, so Tab meets it once the password is typed.
+.sign-in-link-password {
+  position: relative;
+  display: grid;
+}
+
+.sign-in-link-forgot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+// The door's buttons, 8 apart, the page's width; the note under the link button centred.
+.sign-in-link-actions {
+  display: grid;
+  gap: var(--space--8);
+}
+
+.sign-in-link-note {
+  text-align: center;
+  text-wrap: balance; // two lines of a size on a phone, not a word left alone
+}
+
+// The way to an account: each link in a row 44 tall (12 above and below a 20 line), so one link's reach never runs into
+// the next; the words 14 muted (the caption type), the links 600.
+.sign-in-link-row {
+  padding: var(--space--12) 0;
+
+  a { font-weight: 600; }
+}
+
 // The docs around it: a stage in the theme it shows, the page's colour, the controls of Try It, the figures.
 .si-stage {
   box-sizing: border-box;
@@ -164,4 +251,12 @@
   }
 
   .si-both & { margin: 0; }
+}
+
+// Another Way's parts: under its 22 heading, each at the body size, 600.
+.si-h3 {
+  margin: var(--space--32) 0 var(--space--8);
+  font-size: var(--nv-type-body-size);
+  line-height: var(--nv-type-body-line);
+  font-weight: 600;
 }

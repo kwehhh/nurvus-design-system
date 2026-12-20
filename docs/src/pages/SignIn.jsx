@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Callout, Checkbox, Link, SegmentedControl, Text, TextField } from '@nurvus/ui';
+import { Button, Callout, Checkbox, Divider, Link, SegmentedControl, Text, TextField } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
@@ -105,6 +105,123 @@ const MEASURES = [
   ['Forgot your password?', '14 on a 20 line, 600, the accent; 8 under Password, 32 above Sign In', 'Close to its field, well apart from the button: 32 is twice the form’s 16 (John, 19 Dec 2026: “The gap between forget your password and sign in button is really small? … the gap should be 2x”).'],
   ['Sign In', 'Button primary large (48), the card’s width', 'The one thing to press.'],
   ['The way to an account', '14 on a 20 line (the caption type), muted, centred, its link 600; 16 under Sign In', 'A link in a sentence, not a second button, the size and weight of Forgot your password?, so the two read as the same kind of help (John, 19 Dec 2026: “the new here text looks too big”; it was 16, its link 400).'],
+];
+
+// Another way: FieldRun's sign-in (John, 19 Dec 2026: "Also the login on Fieldrun is different, can you add that to the
+// page as well?"). Its layout, rebuilt from NURVUS's parts: no card, a sign-in link first, the code from the email,
+// the password behind "or".
+
+// The commonest slips in a big mail provider's name, and the right one: only these, so a company's own domain is
+// never "corrected".
+const SLIPS = { 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'hotmial.com': 'hotmail.com', 'yaho.com': 'yahoo.com' };
+const fixOf = (address) => {
+  const at = address.trim().lastIndexOf('@');
+  const right = at > 0 ? SLIPS[address.trim().slice(at + 1).toLowerCase()] : null;
+  return right ? `${address.trim().slice(0, at)}@${right}` : null;
+};
+
+// Each door's own field, where focus goes when the door opens (the button pressed is gone by then).
+const FIELD = { link: 'input[type="email"]', code: 'input[autocomplete="one-time-code"]', password: 'input[autocomplete="current-password"]' };
+const LINK_ERROR = 'That code is wrong or has expired.';
+
+/**
+ * FieldRun's sign-in, from NURVUS's parts: a top row (Back, the logo centred), Welcome Back, Email, then one of three
+ * doors: 'link' (the default: Email Me a Sign-In Link), 'code' (after it is "sent": the code from the email) or
+ * 'password'; under "or" the other door; under a line the way to an account. Nothing is sent. Its title is an h2 here
+ * (the docs page has its own h1). “6‑digit” holds a hyphen that never breaks (U+2011): a phone's line never ends on
+ * “6-”.
+ */
+function LinkFirstPage({ stage, initialEmail = '' }) {
+  const [step, setStep] = React.useState('link');
+  const [email, setEmail] = React.useState(initialEmail);
+  const [sentTo, setSentTo] = React.useState('');
+  const [code, setCode] = React.useState('');
+  const [error, setError] = React.useState(null);
+  const page = React.useRef(null);
+  const opened = React.useRef(false);
+  React.useEffect(() => {
+    if (!opened.current) { opened.current = true; return; }
+    page.current.querySelector(FIELD[step]).focus();
+  }, [step]);
+  const open = (next) => { setError(null); setCode(''); setStep(next); };
+  const fix = step === 'code' ? null : fixOf(email);
+  const ready = /^\d{6}$/.test(code.replace(/\s/g, ''));
+  const submit = (event) => {
+    event.preventDefault();
+    if (step === 'link' && email.trim()) { setSentTo(email.trim()); open('code'); }
+    if (step === 'code' && ready) setError(LINK_ERROR);
+    if (step === 'password') setError(ERROR);
+  };
+  const typeEmail = (value) => { setEmail(value); if (step === 'code') open('link'); };
+  const take = () => { setEmail(fix); page.current.querySelector(FIELD.link).focus(); };
+  const again = () => { setError(null); setCode(''); page.current.querySelector(FIELD.code).focus(); };
+  const otherDoor = () => {
+    if (step !== 'password') open('password');
+    else if (email.trim()) { setSentTo(email.trim()); open('code'); }
+    else open('link');
+  };
+  return (
+    <div className="si-stage" data-theme={ stage || undefined }>
+      <div className="sign-in-link" ref={ page }>
+        <header className="sign-in-link-bar">
+          <Button type="ghost" icon="chevron-left" aria-label="Go back" className="sign-in-link-back" { ...stay('/') } />
+          <a className="sign-in-logo" aria-label="Notebook, home" { ...stay('/') }>Notebook</a>
+        </header>
+        <Text as="h2" variant="title" className="sign-in-link-title">Welcome Back</Text>
+        <form className="sign-in-link-form" onSubmit={ submit } noValidate>
+          <div className="sign-in-link-fields">
+            <TextField label="Email" type="email" autoComplete="email" size="large" placeholder="you@example.com" value={ email } onChange={ (event) => typeEmail(event.target.value) } />
+            { fix ? <Button type="ghost" tone="accent" flush htmlType="button" className="sign-in-link-fix" onClick={ take }>{ `Did You Mean ${fix}?` }</Button> : null }
+            { step === 'code' ? <Text as="p" variant="body" tone="muted" className="sign-in-link-sent">{ `Check ${sentTo}. Tap the button in the email, or type its 6‑digit code here.` }</Text> : null }
+            { step === 'code' ? <TextField label="Code from the email" inputMode="numeric" autoComplete="one-time-code" placeholder="123 456" maxLength={ 7 } size="large" value={ code } onChange={ (event) => setCode(event.target.value) } /> : null }
+            { step === 'password' ? (
+              <div className="sign-in-link-password">
+                <TextField label="Password" type="password" autoComplete="current-password" size="large" />
+                <Link className="sign-in-link-forgot" { ...stay('/forgot-password') }>Forgot Your Password?</Link>
+              </div>
+            ) : null }
+            { error ? <Callout tone="danger">{ error }</Callout> : null }
+          </div>
+          <div className="sign-in-link-actions">
+            <Button type="primary" size="large" htmlType="submit" disabled={ step === 'link' ? !email.trim() : step === 'code' ? !ready : false }>
+              { step === 'link' ? 'Email Me a Sign-In Link' : 'Sign In' }
+            </Button>
+            { step === 'link' ? <Text as="p" variant="caption" tone="muted" className="sign-in-link-note">No password needed: we email a link and a 6‑digit code.</Text> : null }
+            { step === 'code' ? <Button type="ghost" htmlType="button" onClick={ again }>Send It Again</Button> : null }
+            { step === 'code' ? <Button type="ghost" htmlType="button" onClick={ () => open('link') }>Wrong Address? Change It</Button> : null }
+          </div>
+        </form>
+        <Divider spacing={ 16 } label="or" labelAlign="center" />
+        <Button type="secondary" size="large" onClick={ otherDoor }>{ step === 'password' ? 'Email Me a Sign-In Link' : 'Use My Password' }</Button>
+        <Divider spacing={ 16 } />
+        <Text as="p" variant="caption" tone="muted" className="sign-in-link-row">New here? <Link { ...stay('/sign-up') }>Create an Account</Link></Text>
+        <Text as="p" variant="caption" className="sign-in-link-row"><Link { ...stay('/') }>See How Notebook Works</Link></Text>
+      </div>
+    </div>
+  );
+}
+
+const LINK_DIFFERS = [
+  ['A link first', 'Email Me a Sign-In Link is the door that opens first: no password to remember, which is what someone sent a job by email needs. The password is still there, behind “or”.'],
+  ['The code too', 'The email holds a link and a 6-digit code: the link for the phone that has the email, the code for an email read on another device. Type it where you are.'],
+  ['No card', 'The page is the card: one column 480 wide at most, centred, on the page’s own colour. Nothing to line up with but the page.'],
+  ['Back and a centred logo', 'Back is an icon alone (named “Go back”) at the left, the logo in the middle, an empty 44 at the right that keeps it there.'],
+  ['Forgot Your Password? on the Password line', 'At the right end of its label, where you look when stuck; it takes no row of its own.'],
+  ['The other door under “or”', 'A secondary button the page’s width: Use My Password, or, from the password, Email Me a Sign-In Link. One primary per view, the other way in beside it, in the same place on every door, so nothing jumps.'],
+  ['Sign-up apart, under a line', 'New here? Create an Account, then See How Notebook Works, each in a row 44 tall, at the left: a different job for different people.'],
+  ['Did You Mean …?', 'A slip in a big mail provider’s name is the commonest wrong address: a ghost button in the accent under Email puts the right one in before anything is sent.'],
+  ['Title Case links', 'FieldRun writes its links in Title Case, as buttons are: “Forgot Your Password?”, “Create an Account”. The card above keeps them sentences (Writing).'],
+];
+
+const LINK_MEASURES = [
+  ['The page', '480 wide at most, centred; no edge, no fill but the page’s; on a phone the screen less 16 at each side', 'FieldRun’s public pages’ reading width.'],
+  ['The top row', '44 tall, in three columns (44, the rest, 44); Back an icon-only ghost Button (40 square, chevron-left), pulled 12 left so its icon’s box starts at the page’s edge; the logo centred', 'The empty 44 at the right balances Back, so the logo stays in the middle.'],
+  ['The title', 'The title type role (22 on a 28 line, 600), centred; 24 above and below', 'The page’s one heading, at a panel title’s size, as the card has it.'],
+  ['The fields', 'TextField large (48), 16 apart; Did You Mean, the code’s line and the error in the same 16', 'One rhythm for everything about the address.'],
+  ['Forgot Your Password?', '14 on a 20 line, 600, the accent, on the Password label’s line at its right end', 'The label’s own line and size, so the row reads as one.'],
+  ['The buttons', '24 under the last field, 8 apart; the primary large (48), the ghosts medium (40), all the page’s width; the note under the link button 14 muted, centred', 'What the door does, a step apart from what you type.'],
+  ['The other door', 'A Divider “or” (16 above and below; 14, 500, muted, centred), then Button secondary large (48), the page’s width', 'As big as the primary, quieter.'],
+  ['The way to an account', 'A Divider (16 above and below), then two rows 44 tall (12 above and below a 20 line); 14, the words muted, the links 600, at the left', 'A finger’s 44 each, so one link’s reach never runs into the next.'],
 ];
 
 const REACT = `import React from 'react';
@@ -228,6 +345,225 @@ document.getElementById('app').append(spawn({
   ],
 }));`;
 
+const REACT_LINK = `import React from 'react';
+import { Button, Callout, Divider, Link, Text, TextField } from '@nurvus/ui';
+
+// A link your app's router follows: here it only keeps the browser on this page.
+const go = (path) => ({ href: path, onClick: (event) => event.preventDefault() });
+
+// The commonest slips in a big mail provider's name, and the right one: only these, so a company's own domain is
+// never "corrected".
+const SLIPS = { 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'hotmial.com': 'hotmail.com', 'yaho.com': 'yahoo.com' };
+const fixOf = (address) => {
+  const at = address.trim().lastIndexOf('@');
+  const right = at > 0 ? SLIPS[address.trim().slice(at + 1).toLowerCase()] : null;
+  return right ? \`\${address.trim().slice(0, at)}@\${right}\` : null;
+};
+
+// Each door's own field, where focus goes when the door opens (the button pressed is gone by then).
+const FIELD = { link: 'input[type="email"]', code: 'input[autocomplete="one-time-code"]', password: 'input[autocomplete="current-password"]' };
+
+// “6‑digit” holds a hyphen that never breaks (U+2011), so a phone's line never ends on “6-”.
+// Three doors, Email always on top: 'link' (the default), 'code' (after the link is sent), 'password'.
+const SignInLinkFirst = () => {
+  const [step, setStep] = React.useState('link');
+  const [email, setEmail] = React.useState('');
+  const [sentTo, setSentTo] = React.useState('');
+  const [code, setCode] = React.useState('');
+  const [error, setError] = React.useState(null);
+  const page = React.useRef(null);
+  const opened = React.useRef(false);
+  React.useEffect(() => {
+    if (!opened.current) { opened.current = true; return; }
+    page.current.querySelector(FIELD[step]).focus();
+  }, [step]);
+  const open = (next) => { setError(null); setCode(''); setStep(next); };
+  const fix = step === 'code' ? null : fixOf(email);
+  const ready = /^\\d{6}$/.test(code.replace(/\\s/g, ''));
+  // Ask your server. Here the link "goes" and the code door opens; the others say what went wrong, under the fields.
+  const submit = (event) => {
+    event.preventDefault();
+    if (step === 'link' && email.trim()) { setSentTo(email.trim()); open('code'); }
+    if (step === 'code' && ready) setError('That code is wrong or has expired.');
+    if (step === 'password') setError('Email or password is wrong.');
+  };
+  // A code belongs to the address it went to: a new address, the link door again.
+  const typeEmail = (value) => { setEmail(value); if (step === 'code') open('link'); };
+  const take = () => { setEmail(fix); page.current.querySelector(FIELD.link).focus(); };
+  const again = () => { setError(null); setCode(''); page.current.querySelector(FIELD.code).focus(); };
+  // From the password with an address typed, the link goes at once.
+  const otherDoor = () => {
+    if (step !== 'password') open('password');
+    else if (email.trim()) { setSentTo(email.trim()); open('code'); }
+    else open('link');
+  };
+  return (
+    <div className="sign-in-link" ref={ page }>
+      <header className="sign-in-link-bar">
+        <Button type="ghost" icon="chevron-left" aria-label="Go back" className="sign-in-link-back" { ...go('/') } />
+        <a className="sign-in-logo" aria-label="Notebook, home" { ...go('/') }>Notebook</a>
+      </header>
+      <Text as="h1" variant="title" className="sign-in-link-title">Welcome Back</Text>
+      <form className="sign-in-link-form" onSubmit={ submit } noValidate>
+        <div className="sign-in-link-fields">
+          <TextField label="Email" type="email" autoComplete="email" size="large" placeholder="you@example.com" value={ email } onChange={ (event) => typeEmail(event.target.value) } />
+          { fix ? <Button type="ghost" tone="accent" flush htmlType="button" className="sign-in-link-fix" onClick={ take }>{ \`Did You Mean \${fix}?\` }</Button> : null }
+          { step === 'code' ? <Text as="p" variant="body" tone="muted" className="sign-in-link-sent">{ \`Check \${sentTo}. Tap the button in the email, or type its 6‑digit code here.\` }</Text> : null }
+          { step === 'code' ? <TextField label="Code from the email" inputMode="numeric" autoComplete="one-time-code" placeholder="123 456" maxLength={ 7 } size="large" value={ code } onChange={ (event) => setCode(event.target.value) } /> : null }
+          { step === 'password' ? (
+            <div className="sign-in-link-password">
+              <TextField label="Password" type="password" autoComplete="current-password" size="large" />
+              <Link className="sign-in-link-forgot" { ...go('/forgot-password') }>Forgot Your Password?</Link>
+            </div>
+          ) : null }
+          { error ? <Callout tone="danger">{ error }</Callout> : null }
+        </div>
+        <div className="sign-in-link-actions">
+          <Button type="primary" size="large" htmlType="submit" disabled={ step === 'link' ? !email.trim() : step === 'code' ? !ready : false }>
+            { step === 'link' ? 'Email Me a Sign-In Link' : 'Sign In' }
+          </Button>
+          { step === 'link' ? <Text as="p" variant="caption" tone="muted" className="sign-in-link-note">No password needed: we email a link and a 6‑digit code.</Text> : null }
+          { step === 'code' ? <Button type="ghost" htmlType="button" onClick={ again }>Send It Again</Button> : null }
+          { step === 'code' ? <Button type="ghost" htmlType="button" onClick={ () => open('link') }>Wrong Address? Change It</Button> : null }
+        </div>
+      </form>
+      <Divider spacing={ 16 } label="or" labelAlign="center" />
+      <Button type="secondary" size="large" onClick={ otherDoor }>{ step === 'password' ? 'Email Me a Sign-In Link' : 'Use My Password' }</Button>
+      <Divider spacing={ 16 } />
+      <Text as="p" variant="caption" tone="muted" className="sign-in-link-row">New here? <Link { ...go('/sign-up') }>Create an Account</Link></Text>
+      <Text as="p" variant="caption" className="sign-in-link-row"><Link { ...go('/') }>See How Notebook Works</Link></Text>
+    </div>
+  );
+};
+
+/* .sign-in-link { display: grid; box-sizing: border-box; width: min(30rem, 100%); margin: 0 auto; }
+   .sign-in-link-bar { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; min-height: 2.75rem; }
+   .sign-in-link-bar .sign-in-logo { grid-column: 2; justify-self: center; }   (.sign-in-logo: the card's, above)
+   .sign-in-link-back { justify-self: start; margin-left: calc(-1 * var(--space--12)); }
+   .sign-in-link-title { padding: var(--space--24) 0; text-align: center; }
+   .sign-in-link-form { display: grid; gap: var(--space--24); }
+   .sign-in-link-fields { display: grid; gap: var(--space--16); }
+   .sign-in-link-fix { justify-self: start; }
+   .sign-in-link-sent { overflow-wrap: anywhere; }
+   .sign-in-link-password { position: relative; display: grid; }
+   .sign-in-link-forgot { position: absolute; top: 0; right: 0; font-size: 0.875rem; font-weight: 600; line-height: 1.25rem; }
+   .sign-in-link-actions { display: grid; gap: var(--space--8); }
+   .sign-in-link-note { text-align: center; text-wrap: balance; }
+   .sign-in-link-row { padding: var(--space--12) 0; }
+   .sign-in-link-row a { font-weight: 600; } */
+<SignInLinkFirst />`;
+
+const RESPAWN_LINK = `import { Button, Callout, Divider, Link, Text, TextField, spawn } from '@nurvus/ui/respawn';
+
+// A link your app's router follows: here it only keeps the browser on this page.
+const go = (path) => ({ href: path, onClick: (event) => event.preventDefault() });
+
+// The commonest slips in a big mail provider's name, and the right one: only these, so a company's own domain is
+// never "corrected".
+const SLIPS = { 'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'hotmial.com': 'hotmail.com', 'yaho.com': 'yahoo.com' };
+const fixOf = (address) => {
+  const at = address.trim().lastIndexOf('@');
+  const right = at > 0 ? SLIPS[address.trim().slice(at + 1).toLowerCase()] : null;
+  return right ? \`\${address.trim().slice(0, at)}@\${right}\` : null;
+};
+
+// Each door's own field, where focus goes when the door opens (the button pressed is gone by then).
+const FIELD = { link: 'input[type="email"]', code: 'input[autocomplete="one-time-code"]', password: 'input[autocomplete="current-password"]' };
+
+// “6‑digit” holds a hyphen that never breaks (U+2011), so a phone's line never ends on “6-”.
+// Three doors, Email always on top: 'link' (the default), 'code' (after the link is sent), 'password'. A new door
+// draws what is under Email again; Email stays, so what is typed in it, and its focus, stay too.
+let step = 'link';
+let sentTo = '';
+let fix = null; let error = null; let codeField = null; let primary = null;
+const email = TextField({ label: 'Email', type: 'email', autoComplete: 'email', size: 'large', placeholder: 'you@example.com', onInput: () => typed() });
+const address = () => email.querySelector('input').value.trim();
+const fields = spawn({ className: 'sign-in-link-fields', children: email });
+const actions = spawn({ className: 'sign-in-link-actions' });
+let other = Button({ type: 'secondary', size: 'large', onClick: () => otherDoor(), children: 'Use My Password' });
+
+const fixButton = () => {
+  const right = step === 'code' ? null : fixOf(email.querySelector('input').value);
+  if (!right) return null;
+  const take = () => { email.querySelector('input').value = right; typed(); email.querySelector('input').focus(); };
+  return Button({ type: 'ghost', tone: 'accent', flush: true, htmlType: 'button', className: 'sign-in-link-fix', onClick: take, children: \`Did You Mean \${right}?\` });
+};
+const ready = () => /^\\d{6}$/.test(codeField.querySelector('input').value.replace(/\\s/g, ''));
+const say = (words) => { if (error) error.remove(); error = Callout({ tone: 'danger', children: words }); fields.append(error); };
+
+const draw = () => {
+  while (email.nextSibling) email.nextSibling.remove();
+  fix = fixButton(); error = null;
+  codeField = step === 'code' ? TextField({ label: 'Code from the email', inputMode: 'numeric', autoComplete: 'one-time-code', placeholder: '123 456', maxLength: 7, size: 'large', onInput: () => { primary = primary.update({ disabled: !ready() }); } }) : null;
+  email.after(...[
+    fix,
+    step === 'code' ? Text({ as: 'p', variant: 'body', tone: 'muted', className: 'sign-in-link-sent', children: \`Check \${sentTo}. Tap the button in the email, or type its 6‑digit code here.\` }) : null,
+    codeField,
+    step === 'password' ? spawn({
+      className: 'sign-in-link-password',
+      children: [
+        TextField({ label: 'Password', type: 'password', autoComplete: 'current-password', size: 'large' }),
+        Link({ className: 'sign-in-link-forgot', ...go('/forgot-password'), children: 'Forgot Your Password?' }),
+      ],
+    }) : null,
+  ].filter(Boolean));
+  primary = Button({ type: 'primary', size: 'large', htmlType: 'submit', disabled: step === 'link' ? !address() : step === 'code', children: step === 'link' ? 'Email Me a Sign-In Link' : 'Sign In' });
+  actions.replaceChildren(...[
+    primary,
+    step === 'link' ? Text({ as: 'p', variant: 'caption', tone: 'muted', className: 'sign-in-link-note', children: 'No password needed: we email a link and a 6‑digit code.' }) : null,
+    step === 'code' ? Button({ type: 'ghost', htmlType: 'button', onClick: () => open('code'), children: 'Send It Again' }) : null,
+    step === 'code' ? Button({ type: 'ghost', htmlType: 'button', onClick: () => open('link'), children: 'Wrong Address? Change It' }) : null,
+  ].filter(Boolean));
+  other = other.update({ children: step === 'password' ? 'Email Me a Sign-In Link' : 'Use My Password' });
+};
+const open = (next) => { step = next; draw(); page.querySelector(FIELD[step]).focus(); };
+// Typing in Email: only Did You Mean and the link button change, so the fields under it keep what is typed in them.
+// A code belongs to the address it went to: a new address, the link door again.
+const typed = () => {
+  if (step === 'code') { open('link'); return; }
+  const next = fixButton();
+  if (fix) fix.remove();
+  fix = next;
+  if (fix) email.after(fix);
+  if (step === 'link') primary = primary.update({ disabled: !address() });
+};
+// From the password with an address typed, the link goes at once.
+const otherDoor = () => {
+  if (step !== 'password') open('password');
+  else if (address()) { sentTo = address(); open('code'); }
+  else open('link');
+};
+// Ask your server. Here the link "goes" and the code door opens; the others say what went wrong, under the fields.
+const submit = (event) => {
+  event.preventDefault();
+  if (step === 'link' && address()) { sentTo = address(); open('code'); }
+  else if (step === 'code' && ready()) say('That code is wrong or has expired.');
+  else if (step === 'password') say('Email or password is wrong.');
+};
+
+const page = spawn({
+  className: 'sign-in-link',
+  children: [
+    spawn({
+      tag: 'header',
+      className: 'sign-in-link-bar',
+      children: [
+        Button({ type: 'ghost', icon: 'chevron-left', 'aria-label': 'Go back', className: 'sign-in-link-back', ...go('/') }),
+        spawn({ tag: 'a', className: 'sign-in-logo', 'aria-label': 'Notebook, home', ...go('/'), children: 'Notebook' }),
+      ],
+    }),
+    Text({ as: 'h1', variant: 'title', className: 'sign-in-link-title', children: 'Welcome Back' }),
+    spawn({ tag: 'form', className: 'sign-in-link-form', noValidate: true, onSubmit: submit, children: [fields, actions] }),
+    Divider({ spacing: 16, label: 'or', labelAlign: 'center' }),
+    other,
+    Divider({ spacing: 16 }),
+    Text({ as: 'p', variant: 'caption', tone: 'muted', className: 'sign-in-link-row', children: ['New here? ', Link({ ...go('/sign-up'), children: 'Create an Account' })] }),
+    Text({ as: 'p', variant: 'caption', className: 'sign-in-link-row', children: Link({ ...go('/'), children: 'See How Notebook Works' }) }),
+  ],
+});
+draw();
+document.getElementById('app').append(page);`;
+
 /** Patterns: signing in, its alerts in one place above the first field. */
 export default function SignInPattern() {
   return (
@@ -261,7 +597,8 @@ export default function SignInPattern() {
 
       <h2 className="gd-h2">When Not To</h2>
       <ul className="gd-list">
-        <li><strong>A sign-in link by email, or a single sign-on button.</strong> Keep the card and the alerts; the fields become one field or one button.</li>
+        <li><strong>A sign-in link by email first.</strong> FieldRun&apos;s way, at the end of this page (Another Way): no card, the link first, the password behind &ldquo;or&rdquo;.</li>
+        <li><strong>A single sign-on button.</strong> Keep the card and the alerts; the fields become one button.</li>
         <li><strong>A short question in the middle of a task.</strong> &ldquo;Sign in to save this&rdquo; can open the same card in a <a href={ href('Components', 'Modal') }>Modal</a>, so the task stays under it.</li>
         <li><strong>A message about one field.</strong> &ldquo;Use at least 8 characters&rdquo; goes under its field (TextField&apos;s hint or error), not in the alerts.</li>
       </ul>
@@ -319,6 +656,60 @@ export default function SignInPattern() {
         <a href={ href('Components', 'Text') }>Text</a>. In React or in Respawn, the same markup:
       </p>
       <Example owner="Guide" code={ REACT } respawn={ RESPAWN } codeOpen />
+
+      <h2 className="gd-h2">Another Way: A Sign-In Link First (FieldRun)</h2>
+      <p className="gd-p">
+        FieldRun lets people in another way: no card, and the first door is a link by email, not a password. Its people
+        sign in rarely, on a phone, from an email that sent them a job; a link, or the 6-digit code in it, needs nothing
+        remembered. The same layout here, from NURVUS&apos;s parts (John, 19 Dec 2026: &ldquo;Also the login on Fieldrun is
+        different, can you add that to the page as well?&rdquo;).
+      </p>
+
+      <h3 className="si-h3">Try the Link First</h3>
+      <p className="gd-p">
+        Type an address and press <strong>Email Me a Sign-In Link</strong> for the code; <strong>Use My Password</strong>{ ' ' }
+        for the third door, where <strong>Sign In</strong> shows the error. Type a slip such as you@gmial.com for Did You
+        Mean. Nothing is sent, and the links stay on this page.
+      </p>
+      <LinkFirstPage />
+      <figure className="si-figure si-phone">
+        <figcaption>393 wide, an address typed</figcaption>
+        <LinkFirstPage initialEmail="you@example.com" />
+      </figure>
+
+      <h3 className="si-h3">How It Differs from the Card</h3>
+      <ul className="gd-list">
+        { LINK_DIFFERS.map(([part, why]) => <li key={ part }><strong>{ /[.?!]$/.test(part) ? part : `${part}.` }</strong> { why }</li>) }
+      </ul>
+
+      <h3 className="si-h3">When to Pick Which</h3>
+      <ul className="gd-list">
+        <li><strong>The card and a password:</strong> an app used every day on one device, a notes app. The password manager fills it, one press signs in, and the alerts above Email say what this device still holds.</li>
+        <li><strong>A link first:</strong> people who sign in rarely, from an email, on a phone: a job sent by email, an invitation, a shared report. Nothing to remember, nothing to reset; the password stays for whoever wants one.</li>
+      </ul>
+
+      <h3 className="si-h3">Link First: Measurements</h3>
+      <ul className="gd-list">
+        { LINK_MEASURES.map(([part, value, why]) => <li key={ part }><strong>{ part }:</strong> { value }. { why }</li>) }
+      </ul>
+
+      <h3 className="si-h3">Link First: Keyboard and Screen Readers</h3>
+      <ul className="gd-list">
+        <li><strong>Tab goes in reading order.</strong> Go back, the logo, Email, Did You Mean when it shows, then the open door&apos;s own: Email Me a Sign-In Link; or the code, Sign In, Send It Again, Wrong Address? Change It; or Password, Show password, Forgot Your Password?, Sign In. Then the other door, Create an Account, See How Notebook Works.</li>
+        <li><strong>Forgot Your Password? comes after its field.</strong> It is drawn on the label&apos;s line but sits after Password and its eye in the page, so Tab meets it once the password is typed, in the card&apos;s order.</li>
+        <li><strong>A new door moves focus to its field.</strong> The button pressed is gone, so focus goes to the code, the password, or Email (Wrong Address?), never back to the top of the page.</li>
+        <li><strong>The code field says what it is.</strong> <code>inputmode=&quot;numeric&quot;</code> for the number keys, <code>autocomplete=&quot;one-time-code&quot;</code>, so a phone offers the code from the email.</li>
+        <li><strong>One error, under the fields.</strong> A danger Callout (<code>role=&quot;alert&quot;</code>), for whichever door is open: said at once, without moving focus.</li>
+        <li><strong>Back is named.</strong> An icon alone, so <code>aria-label=&quot;Go back&quot;</code>.</li>
+      </ul>
+
+      <h3 className="si-h3">Link First: How to Build It</h3>
+      <p className="gd-p">
+        The same parts and <a href={ href('Components', 'Divider') }>Divider</a> for &ldquo;or&rdquo; and the line above the
+        way to an account. Every door is one form, so Enter sends the link, the code or the password. In React or in
+        Respawn:
+      </p>
+      <Example owner="Guide" code={ REACT_LINK } respawn={ RESPAWN_LINK } codeOpen />
     </div>
   );
 }
