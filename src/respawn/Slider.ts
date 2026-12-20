@@ -7,6 +7,7 @@ import { updatable, NurvusElement } from './update';
 import '../components/Slider/Slider.scss';
 
 export type SliderSize = 'small' | 'medium';
+export type SliderLabelPlacement = 'above' | 'beside';
 
 export interface SliderProps extends ElementProps {
   /** What it sets: shown above it and tied to it. */
@@ -33,6 +34,8 @@ export interface SliderProps extends ElementProps {
   disabled?: boolean;
   /** small (32 tall, the default) or medium (40). */
   size?: SliderSize;
+  /** Where the label sits: above the track (the default), or beside it, on one line with the track and the value. */
+  labelPlacement?: SliderLabelPlacement;
 }
 
 type Root = NurvusElement<HTMLDivElement, SliderProps>;
@@ -44,7 +47,7 @@ type Root = NurvusElement<HTMLDivElement, SliderProps>;
  */
 export default function Slider(props: SliderProps): Root {
   return updatable(({
-    label, hideLabel = false, value, defaultValue, min = 0, max = 100, step = 1, onChange, showValue = false, format, disabled, size = 'small', className, style, id, ...rest
+    label, hideLabel = false, labelPlacement = 'above', value, defaultValue, min = 0, max = 100, step = 1, onChange, showValue = false, format, disabled, size = 'small', className, style, id, ...rest
   }: SliderProps, keep) => {
     const fid = fieldId(id as string | undefined, 'slider');
     let current = clampSliderValue(value ?? defaultValue ?? min, min, max);
@@ -83,6 +86,7 @@ export default function Slider(props: SliderProps): Root {
       className: classNames(className, 'slider', CONSTANT.CLASS_PREFIX),
       style,
       'data-size': size,
+      'data-label': labelPlacement === 'beside' ? 'beside' : undefined,
       'data-disabled': disabled || undefined,
       children: [
         head ? {

@@ -6,6 +6,7 @@ import { clampSliderValue, sliderAt, sliderText } from '../../slider';
 import './Slider.scss';
 
 export type SliderSize = 'small' | 'medium';
+export type SliderLabelPlacement = 'above' | 'beside';
 
 export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'type' | 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'onChange'> {
   /** What it sets ("Divider", "Volume"): shown above it and tied to it, so screen readers say it too. */
@@ -24,7 +25,9 @@ export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputEle
   step?: number;
   /** Called with the new value as it moves (every step of a drag, every key), and the event. */
   onChange?: (value: number, event: React.ChangeEvent<HTMLInputElement>) => void;
-  /** Shows the value at the right, above the track. */
+  /** Where the label sits: above the track (the default), or beside it, on one line with the track and the value, for a toolbar with no height to spare. */
+  labelPlacement?: SliderLabelPlacement;
+  /** Shows the value at the right, above the track (beside it, after the track). */
   showValue?: boolean;
   /** The value in words ("50%", "1.5×"): shown with showValue, and what screen readers say for it (aria-valuetext). The number itself if you leave it out. */
   format?: (value: number) => string;
@@ -48,6 +51,7 @@ export interface SliderProps extends Omit<React.InputHTMLAttributes<HTMLInputEle
 export default function Slider({
   label,
   hideLabel = false,
+  labelPlacement = 'above',
   value,
   defaultValue,
   min = 0,
@@ -73,6 +77,7 @@ export default function Slider({
       className={ classNames(className, 'slider', CONSTANT.CLASS_PREFIX) }
       style={ style }
       data-size={ size }
+      data-label={ labelPlacement === 'beside' ? 'beside' : undefined }
       data-disabled={ disabled || undefined }
     >
       { head ? (

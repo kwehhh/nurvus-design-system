@@ -22,6 +22,19 @@ $slider-medium: map.get($slider-sizes, "medium");
   font-size: $slider-font-size;
   line-height: $slider-line-height;
 
+  // The label beside it (labelPlacement="beside"; 19 Dec 2026, John: "support both, but default is on top of slider"):
+  // one line, the label, the track taking what is left, then the value; the head's two parts join the row.
+  &[data-label="beside"] {
+    flex-direction: row;
+    align-items: center;
+    gap: $--space--8;
+
+    .slider-head { display: contents; }
+    .slider-label { order: 0; white-space: nowrap; }
+    .slider-control { order: 1; flex: 1; min-width: 4rem; }
+    .slider-value { order: 2; margin-left: 0; }
+  }
+
   // A display of its own must not undo hidden (one Slider of two put away).
   &[hidden] { display: none; }
 

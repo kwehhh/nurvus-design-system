@@ -25,6 +25,29 @@ import { Button, Slider } from '@nurvus/ui';
 </div>
 ```
 
+### Label Above or Beside
+`labelPlacement="beside"` puts the label on the track's line, the value after it: one row, for a toolbar with no height to spare (Image Diff's beside the photo). Above is the default, and the one to reach for (John, 19 Dec 2026: "support both, but default is on top of slider"). The track takes what the label and the value leave.
+```jsx
+import { Slider } from '@nurvus/ui';
+
+<div style={ { display: 'grid', gap: 16, maxWidth: 360 } }>
+  <Slider label="Divider" defaultValue={ 50 } showValue format={ (v) => `${v}%` } />
+  <Slider label="Divider" labelPlacement="beside" defaultValue={ 50 } showValue format={ (v) => `${v}%` } />
+</div>
+```
+
+```js respawn
+import { Slider, spawn } from '@nurvus/ui/respawn';
+
+document.getElementById('app').append(spawn({
+  style: { display: 'grid', gap: 16, maxWidth: 360 },
+  children: [
+    Slider({ label: 'Divider', defaultValue: 50, showValue: true, format: (v) => `${v}%` }),
+    Slider({ label: 'Divider', labelPlacement: 'beside', defaultValue: 50, showValue: true, format: (v) => `${v}%` }),
+  ],
+}));
+```
+
 ### Disabled
 `disabled`: drawn at half strength, and Tab goes past it. Say near it why it can't be moved.
 ```jsx
@@ -106,7 +129,7 @@ document.getElementById('app').append(spawn({
 ```
 
 ### Rules
-- **A label, always.** Visible above it, or with `hideLabel` for screen readers only where the words round it say what it sets. With `format`, the words shown are the words read.
+- **A label, always.** Visible above it (or beside it, `labelPlacement="beside"`), or with `hideLabel` for screen readers only where the words round it say what it sets. With `format`, the words shown are the words read.
 - **For a value you can see change.** A slider is for something shown at once (a divider, a fade, a zoom). For an exact number someone types, use a [TextField](#/Components/TextField).
 - **Seen in every theme.** The thumb and the filled track are accent-fill, 3:1 or more on the page and a card; the rest of the track is border-strong with a tenth of the text in it, 3:1 or more on both too. On keyboard focus the thumb has the 2px accent ring every control has.
 - **Sizes come from one place,** its `metrics.json` (in the package, `metrics/slider.json`): change a size there, never in the CSS, so an app that is not on the web can copy it.
