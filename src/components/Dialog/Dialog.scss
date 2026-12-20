@@ -1,0 +1,130 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+@import "../../styles/metrics.scss";
+@import "../../styles/motion.scss";
+
+// The sizes are src/components/Dialog/metrics.json's and the motion src/styles/motion.json's (both through
+// tools/build-tokens.js), the numbers React Native reads too. The motion: John, 19 Dec 2026, of WordMe.sh's account
+// panel, "I want the modal to be like 60% size and about 40% vertically down from loading.. the loading speed is good",
+// then "motion looks perfect... lets make this the default for NURVUS".
+
+// Over everything, the dialog in the middle, 16 clear of every edge (and a phone's insets). data-state: closed, it is
+// hidden, so nothing in it takes focus or a click; closing, clicks pass through to the page while it fades.
+.#{$cls-prefix}.dialog-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding:
+    calc(#{$dialog-edge} + env(safe-area-inset-top, 0px))
+    calc(#{$dialog-edge} + env(safe-area-inset-right, 0px))
+    calc(#{$dialog-edge} + env(safe-area-inset-bottom, 0px))
+    calc(#{$dialog-edge} + env(safe-area-inset-left, 0px));
+
+  &[data-state="closed"] { visibility: hidden; }
+  &[data-state="closing"] { pointer-events: none; }
+}
+
+// The page behind, dimmed as a Sheet dims it (black at 30%), fading with the dialog.
+.#{$cls-prefix}.dialog-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+
+  [data-state="open"] > & {
+    opacity: 1;
+    transition: opacity $motion-dialog-in-duration $motion-dialog-in-easing;
+  }
+
+  [data-state="closing"] > & { transition: opacity $motion-dialog-out-duration $motion-dialog-out-easing; }
+}
+
+// Shut, it waits where it grows from: 60% of its size, 40% of its own height lower, see-through. Open, it comes to
+// rest; closing, it sinks 12% and shrinks to 90% as it fades, then (closed) it is put back where it grows from, hidden.
+// Transitions, not keyframes: opened again while it closes, it turns round from where it is.
+.#{$cls-prefix}.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: map-get(map-get($dialog-sizes, "medium"), max-width);
+  max-height: 100%;
+  padding: $dialog-padding;
+  border: 1px solid var(--nv-border);
+  border-radius: $dialog-radius;
+  background: var(--nv-bg);
+  box-shadow: $--shadow---xl;
+  color: var(--nv-text);
+  outline: none;
+  opacity: $motion-dialog-in-from-opacity;
+  transform: translateY($motion-dialog-in-from-translate-y) scale($motion-dialog-in-from-scale);
+
+  [data-state="open"] > & {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity $motion-dialog-in-duration $motion-dialog-in-easing,
+      transform $motion-dialog-in-duration $motion-dialog-in-easing;
+  }
+
+  [data-state="closing"] > & {
+    opacity: $motion-dialog-out-to-opacity;
+    transform: translateY($motion-dialog-out-to-translate-y) scale($motion-dialog-out-to-scale);
+    transition:
+      opacity $motion-dialog-out-duration $motion-dialog-out-easing,
+      transform $motion-dialog-out-duration $motion-dialog-out-easing;
+  }
+
+  @each $size, $s in $dialog-sizes {
+    [data-size="#{$size}"] > & { max-width: map-get($s, max-width); }
+  }
+
+  // 24 in from a wide screen up (the Account Panel's 16, then 24).
+  @media (min-width: $dialog-wide-from) { padding: $dialog-padding-wide; }
+
+  .dialog-head {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: $--space--8;
+    margin: 0 0 $dialog-head-below;
+
+    .dialog-title {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+    }
+  }
+
+  // The title role ("section headings and panel titles"), as a Sheet's and a Panel's titles take it.
+  .dialog-title {
+    font-size: var(--nv-type-title-size);
+    line-height: var(--nv-type-title-line);
+    font-weight: var(--nv-type-title-weight);
+    letter-spacing: var(--nv-type-title-tracking);
+  }
+
+  .dialog-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+// Less motion: a fade alone, 0.15s in and 0.1s out; it neither grows nor moves.
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.dialog,
+  [data-state] > .#{$cls-prefix}.dialog { transform: none; }
+
+  [data-state="open"] > .#{$cls-prefix}.dialog-scrim,
+  [data-state="open"] > .#{$cls-prefix}.dialog { transition: opacity $motion-dialog-reduced-motion-in-duration $motion-dialog-in-easing; }
+
+  [data-state="closing"] > .#{$cls-prefix}.dialog-scrim,
+  [data-state="closing"] > .#{$cls-prefix}.dialog { transition: opacity $motion-dialog-reduced-motion-out-duration $motion-dialog-out-easing; }
+}

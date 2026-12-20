@@ -131,3 +131,6 @@ export { default as ToastHost, toast, TOAST_MS } from './components/ToastHost/To
 export type { ToastHostProps, ToastTone } from './components/ToastHost/ToastHost';
 export { default as Sheet } from './components/Sheet/Sheet';
 export type { SheetProps, SheetVariant } from './components/Sheet/Sheet';
+// Dialog, 19 Dec 2026: centred over the dimmed page, opening as WordMe.sh's account panel does (John: "lets make this the default for NURVUS").
+export { default as Dialog } from './components/Dialog/Dialog';
+export type { DialogProps, DialogSize } from './components/Dialog/Dialog';

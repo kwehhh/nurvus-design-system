@@ -312,6 +312,17 @@ export const COMPONENT_A11Y = {
     },
     note: 'Shut, it is hidden (visibility), so nothing in it takes focus or a click.',
   },
+  Dialog: {
+    meets: {
+      '1.3.1': 'A dialog named by its title (or label), with aria-modal.',
+      '1.4.3': TEXT_CONTRAST,
+      '2.1.1': 'Tab reaches everything in it.',
+      '2.1.2': 'Esc, its Close and a click on the page behind close it, and focus goes back: nothing holds the keyboard.',
+      '2.3.3': 'It fades, without growing or moving, when the system asks for less motion.',
+      '2.4.3': 'Opening moves focus into it, Tab stays inside, and closing gives focus back to the button that opened it.',
+    },
+    note: 'Shut, it is hidden (visibility), so nothing in it takes focus or a click; while it fades away, clicks pass through to the page.',
+  },
   FullPageModal: {
     meets: {
       '1.3.1': 'Its title is a real heading, and it names the dialog.',

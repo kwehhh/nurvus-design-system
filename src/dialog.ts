@@ -1,4 +1,4 @@
-// Dialog rules shared by the React and the Respawn FullPageModal (no React
+// Dialog rules shared by the React and the Respawn FullPageModal, Sheet and Dialog (no React
 // here): what can take focus inside, Tab kept inside, Esc to close.
 
 const FOCUSABLE = [
@@ -44,4 +44,29 @@ export function focusDialog(dialog: HTMLElement): void {
 /** Gives focus back to what had it before the dialog opened, if it is still on the page. */
 export function restoreFocus(opener: Element | null): void {
   if (opener && (opener as HTMLElement).focus && opener.isConnected) (opener as HTMLElement).focus({ preventScroll: true });
+}
+
+let locks = 0;
+let before = '';
+
+/**
+ * What a modal (a Sheet, a Dialog) does when it opens: the page behind stops scrolling, focus moves into it. Returns
+ * what to call when it closes: the page scrolls again (once no other modal is open) and focus goes back to what had
+ * it, usually the button that opened it. One count for every modal on the page, so a Dialog over a Sheet keeps the
+ * page still until both have closed.
+ */
+export function modalOpened(dialog: HTMLElement): () => void {
+  const opener = document.activeElement;
+  const root = document.documentElement;
+  if (locks === 0) {
+    before = root.style.overflow;
+    root.style.overflow = 'hidden';
+  }
+  locks += 1;
+  focusDialog(dialog);
+  return () => {
+    locks -= 1;
+    if (locks === 0) root.style.overflow = before;
+    restoreFocus(opener);
+  };
 }
