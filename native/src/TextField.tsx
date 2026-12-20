@@ -60,9 +60,9 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'editable
 // colour (surface when read only), the icon 16 muted, 8 between its parts; the words at the size's type, 16 on a touch
 // screen (iPhone zooms in on smaller). Focused: an accent edge with a second pixel inside it (danger when invalid). The
 // button inside the end: square, 8 short of the height, as far in from the end as from the top, 6 corners (round when
-// the field is), muted, hovered 8% text; on a touch screen it reaches 44. Under it, 4 down: the hint 13/18 muted, or the
-// error in danger with its icon. Disabled: the box at half strength. Several lines: at least 96 tall, 8 above and below,
-// the words at 1.5 lines.
+// the field is), muted, hovered 8% text, pressed 14%, the icon in the text colour for both; on a touch screen it reaches
+// 44. Under it, 4 down: the hint 13/18 muted, or the error in danger with its icon. Disabled: the box at half strength.
+// Several lines: at least 96 tall, 8 above and below, the words at 1.5 lines.
 const KEYBOARD: Partial<Record<TextFieldType, Pick<TextInputProps, 'keyboardType' | 'autoCapitalize' | 'autoCorrect' | 'inputMode'>>> = {
   email: { keyboardType: 'email-address', autoCapitalize: 'none', autoCorrect: false, inputMode: 'email' },
   tel: { keyboardType: 'phone-pad', inputMode: 'tel' },
@@ -155,15 +155,21 @@ export default function TextField({
             onPress={ end.onClick }
             hitSlop={ finger ? Math.max(0, (44 - m.action) / 2) : undefined }
             style={ (state) => {
-              const { hovered, focused: keyed } = state as typeof state & { hovered?: boolean; focused?: boolean };
+              const { pressed, hovered, focused: keyed } = state as typeof state & { hovered?: boolean; focused?: boolean };
               return [
                 { width: m.action, height: m.action, alignItems: 'center', justifyContent: 'center', borderRadius: round ? m.action / 2 : metrics.actionRadius, marginRight: -(m.paddingX - (m.height - m.action) / 2) },
-                hovered ? { backgroundColor: seeThrough(colors.text, 0.08) } : null,
+                // TextField.scss: the text's wash, 8% hovered, 14% pressed, as a ghost Button's (John, 19 Dec 2026, of the
+                // eye in WordMe.sh's dark theme: "the see password icon, doesnt have a pressed state on this theme?
+                // confirm"). Disabled, the Pressable takes no press; it takes no wash either.
+                !disabled && pressed ? { backgroundColor: seeThrough(colors.text, 0.14) } : !disabled && hovered ? { backgroundColor: seeThrough(colors.text, 0.08) } : null,
                 keyed ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 0 } as ViewStyle : null,
               ] as StyleProp<ViewStyle>;
             } }
           >
-            { (state) => <Icon name={ end.icon } size={ 16 } color={ (state as typeof state & { hovered?: boolean }).hovered ? colors.text : colors['text-muted'] } /> }
+            { (state) => {
+              const { pressed, hovered } = state as typeof state & { hovered?: boolean };
+              return <Icon name={ end.icon } size={ 16 } color={ !disabled && (pressed || hovered) ? colors.text : colors['text-muted'] } />;
+            } }
           </Pressable>
         ) : null }
       </View>

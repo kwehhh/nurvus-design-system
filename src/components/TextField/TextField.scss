@@ -101,7 +101,11 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     color: var(--nv-text-muted);
     cursor: pointer;
 
-    &:hover { background: color-mix(in srgb, var(--nv-text) 8%, transparent); color: var(--nv-text); }
+    // Under the pointer the text's wash at 8%, pressed 14%, as a ghost Button's, the icon in the text colour for both
+    // (John, 19 Dec 2026, of the eye in WordMe.sh's dark theme: "the see password icon, doesnt have a pressed state on
+    // this theme? confirm"). A disabled field's button takes neither.
+    &:not(:disabled):hover { background: color-mix(in srgb, var(--nv-text) 8%, transparent); color: var(--nv-text); }
+    &:not(:disabled):active { background: color-mix(in srgb, var(--nv-text) 14%, transparent); color: var(--nv-text); }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 0; }
     .nurvus.icon { width: 1rem; height: 1rem; }
   }

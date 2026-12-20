@@ -8,6 +8,8 @@ The sizes are design data, in `@nurvus/ui/metrics/text-field.json` (heights, pad
 
 A read-only field (`readOnly`) holds a value to read or copy, not to change: a link to send, an id. It takes the surface fill; its text keeps its full color and can be selected, which a disabled field's can't. To copy it, put the copy button inside it (`action`, the `copy` icon) rather than a Copy button beside it, and say it worked: the icon turns to a check and its name to Copied, for two seconds.
 
+The button inside the end (the password's eye, an `action`) answers as a ghost Button does: under the pointer the text's wash at 8%, pressed 14%, its icon in the text colour for both; on a disabled field, neither (John, 19 Dec 2026, of the eye in WordMe.sh's dark theme: "the see password icon, doesnt have a pressed state on this theme? confirm").
+
 ### Sizes, and a Hint
 ```jsx
 import { Layout, TextField } from '@nurvus/ui';
