@@ -14,6 +14,7 @@
  *   ../src/components/Badge/badgeText.ts       ->  src/shared/badgeText.ts (the count, or "99+")
  *   ../src/components/Avatar/initials.ts       ->  src/shared/initials.ts  (a name's initials: first and last word)
  *   ../src/progress.ts                         ->  src/shared/progress.ts  (Progress: status words and icons, 0 to 100)
+ *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its words, sizes, speed and 1.5 s hold)
  *   ../src/menuState.ts                        ->  src/shared/menuState.ts (Menu: its kind, the section ids, which start open)
  *   ../src/icons.ts                            ->  src/shared/icons.ts     (every icon's shapes and line weight)
  *   ../src/spacing.ts                          ->  src/shared/spacing.ts   (Layout's 4px grid)
@@ -99,6 +100,7 @@ const outputs = [
   { file: 'badgeText.ts', text: () => header('src/components/Badge/badgeText.ts') + read('src/components/Badge/badgeText.ts') },
   { file: 'initials.ts', text: () => header('src/components/Avatar/initials.ts') + read('src/components/Avatar/initials.ts') },
   { file: 'progress.ts', text: () => header('src/progress.ts') + read('src/progress.ts') },
+  { file: 'download.ts', text: () => header('src/download.ts') + read('src/download.ts') },
   { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },
   { file: 'icons.ts', text: () => header('src/icons.ts') + read('src/icons.ts') },
   { file: 'spacing.ts', text: () => header('src/spacing.ts') + read('src/spacing.ts') },

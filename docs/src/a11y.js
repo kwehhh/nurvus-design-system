@@ -177,6 +177,17 @@ export const COMPONENT_A11Y = {
     },
     note: 'It takes no pointer and no focus: it reports, and nothing on it can be pressed. Cancel or Retry belongs on the page.',
   },
+  DownloadCard: {
+    meets: {
+      '1.3.1': 'The bar is a real progressbar named "Downloading Blade Sign, Garland Ave", with its value ("100%, Done" at the end). The words under it say the same for the eye and are hidden from screen readers, so they hear it once.',
+      '1.4.1': 'Done is never the green bar alone: the words say "Downloaded" and the mark turns to a check.',
+      '1.4.3': TEXT_CONTRAST,
+      '2.2.1': 'It goes by itself 1.5 seconds after it is done, but it holds nothing to read that is not said: the status has said "Downloaded" already, and the file is saved.',
+      '2.3.3': 'With less motion asked for (prefers-reduced-motion, Reduce Motion on a phone), it fades without rising or dropping.',
+      '4.1.3': 'A status says "Downloading Blade Sign, Garland Ave, 22 photos." when it starts and when the next one does, and "Downloaded …" when it is done, not at every percent. It is on the page empty first and filled a moment later, the same node throughout.',
+    },
+    note: 'It takes no pointer and no focus: it reports, and nothing on it can be pressed. Stop or Retry belongs on the page, and a failure is said there too (a toast).',
+  },
   OptionCard: {
     meets: {
       '1.3.1': 'A real <input type="radio"> inside its <label>: the card\'s words are its name.',

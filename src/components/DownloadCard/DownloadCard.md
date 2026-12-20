@@ -1,0 +1,105 @@
+### Over the Page
+What is coming down, on a card that floats over the page: what it is of, a small Progress bar and how far in words. It goes **over** the content, not into it, so nothing on the page moves when a download starts or ends. Place it yourself, absolute or fixed, just above the bar it belongs to; it takes no pointer, so the page under it still answers a click or a finger. UploadCard's twin, from FieldRun's Download All (John, 19 Dec 2026: "will be nice to see a progress overlay, similar to how we do with uploading").
+
+Give it `received` and, when the server says it (Content-Length), `total`, both in bytes: the words say "240.3 MB of 734.0 MB · 33%". Without a `total` they count what has come.
+```jsx
+import { DownloadCard, Panel, SummaryRow } from '@nurvus/ui';
+
+<div style={ { position: 'relative', maxWidth: 420, paddingBottom: 72 } }>
+  <Panel title="Files for the Visit" padding="small">
+    <SummaryRow label="Photos" value="22" />
+    <SummaryRow label="Videos" value="2" />
+  </Panel>
+  <DownloadCard
+    name="Blade Sign, Garland Ave"
+    what="22 photos"
+    received={ 240.3e6 }
+    total={ 734e6 }
+    style={ { position: 'absolute', left: 0, right: 0, bottom: 0, width: 'auto' } }
+  />
+</div>
+```
+
+### Starting, and No Size
+Before the first part arrives it says it is starting. A server that doesn't say the size gets the count alone, and the bar waits at the start. `more` says how many wait behind it.
+```jsx
+import { DownloadCard, Layout } from '@nurvus/ui';
+
+<Layout itemSpacing={ 16 } style={ { maxWidth: 420 } }>
+  <DownloadCard name="Blade Sign, Garland Ave" what="22 photos" more={ 1 } />
+  <DownloadCard name="Walk round the sign" what="the video" received={ 96.4e6 } />
+</Layout>
+```
+
+### How It Comes and Goes
+It rises 16 and fades in when it is put on the page. Set `done` when it has all come down: the bar fills, the words say "Downloaded 22 photos · 734.0 MB", and it **stays 1.5 seconds**, long enough to see it finish, then fades away and calls `onGone`: take it off the page there (John, 19 Dec 2026: "animate up and fade in, and fade out when complete, let it sit for about 1.5 seconds, then dismiss"). `visible={ false }` takes it away at once, fading, for one that stopped or failed: say why where the page says things, a toast. Both ways take the toast's 250 ms and curve. With less motion asked for, it fades without moving.
+```jsx
+import React from 'react';
+import { Button, DownloadCard, Layout } from '@nurvus/ui';
+
+function TryIt() {
+  const [received, setReceived] = React.useState(-1);
+  const total = 734e6;
+  React.useEffect(() => {
+    if (received < 0 || received >= total) return undefined;
+    const timer = setTimeout(() => setReceived((got) => Math.min(total, got + 61e6)), 120);
+    return () => clearTimeout(timer);
+  }, [received]);
+  return (
+    <Layout itemSpacing={ 16 } style={ { position: 'relative', maxWidth: 420, minHeight: 140 } }>
+      <Button type="secondary" icon="download" disabled={ received >= 0 } onClick={ () => setReceived(0) }>Download All</Button>
+      { received >= 0 ? (
+        <DownloadCard
+          name="Blade Sign, Garland Ave"
+          what="22 photos"
+          received={ received }
+          total={ total }
+          done={ received >= total }
+          onGone={ () => setReceived(-1) }
+          style={ { position: 'absolute', left: 0, right: 0, bottom: 0, width: 'auto' } }
+        />
+      ) : null }
+    </Layout>
+  );
+}
+
+<TryIt />
+```
+
+```js respawn
+import { Button, DownloadCard, Layout } from '@nurvus/ui/respawn';
+
+const total = 734e6;
+const box = Layout({ itemSpacing: 16, style: { position: 'relative', maxWidth: '420px', minHeight: '140px' } });
+const start = Button({
+  type: 'secondary',
+  icon: 'download',
+  children: 'Download All',
+  onClick: () => {
+    start.disabled = true;
+    let received = 0;
+    const card = DownloadCard({
+      name: 'Blade Sign, Garland Ave',
+      what: '22 photos',
+      total,
+      style: { position: 'absolute', left: '0', right: '0', bottom: '0', width: 'auto' },
+      // Faded away: off the page, and the button back.
+      onGone: () => { card.remove(); start.disabled = false; },
+    });
+    box.append(card);
+    const step = () => {
+      received = Math.min(total, received + 61e6);
+      card.update({ received, done: received >= total });
+      if (received < total) setTimeout(step, 120);
+    };
+    setTimeout(step, 120);
+  },
+});
+box.append(start);
+
+document.getElementById('app').append(box);
+```
+
+Screen readers hear "Downloading Blade Sign, Garland Ave, 22 photos." when it starts and when the next one does, and "Downloaded Blade Sign, Garland Ave, 22 photos." when it is done, not every percent. Its status is on the page empty first and gets the words a moment later, in the same place for as long as the card is up. The bar inside is a progressbar with its value ("100%, Done" at the end), for anyone who asks. Nothing on the card can be pressed: put Stop or Retry on the page.
+
+The words, sizes, speed and hold are `src/download.ts`, which @nurvus/native's DownloadCard is copied from, so a phone app's card says and does the same.
