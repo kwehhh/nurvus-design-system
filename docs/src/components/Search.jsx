@@ -4,12 +4,17 @@ import { navSections } from '../nav';
 import { getFramework } from '../framework';
 import { href } from '../router';
 
+/** A section's pages, flat: a group's (Components › Overlays) under the group's name. */
+const flatItems = (items, group) => items.flatMap((item) => (item.items
+  ? flatItems(item.items, `${group} › ${item.name}`)
+  : [{ name: item.name, href: item.href, group, hint: item.hint || '' }]));
+
 /** Every page the sidebar lists, flat, with the section it belongs to (components in the reader's framework). */
 const pages = (framework) => [
   { name: 'Overview', href: href(), group: 'Get started' },
   ...navSections(framework).flatMap((s) => [
     ...(s.href && s.href !== href() ? [{ name: s.name, href: s.href, group: s.name }] : []),
-    ...s.items.map((item) => ({ name: item.name, href: item.href, group: s.name, hint: item.hint || '' })),
+    ...flatItems(s.items, s.name),
   ]),
 ];
 

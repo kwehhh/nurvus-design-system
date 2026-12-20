@@ -5,12 +5,23 @@ import { href } from './router';
 import { componentHref } from './framework';
 
 /**
+ * The parts that open over the page (John, 19 Dec 2026: "the overlay components... can we group them.. like either a sub
+ * group of components... or in their own group called like Overlay"). Components all the same, at the same addresses
+ * (#/Components/<Name>), listed in a group of their own at the end of Components, and on its index page. Not Menu or
+ * Sidebar: they sit in the page. The name as Mantine and Chakra UI call theirs.
+ */
+export const OVERLAYS = ['Dropdown', 'FullPageModal', 'ImageViewer', 'Modal', 'Sheet', 'ToastHost', 'Tooltip'];
+export const isOverlay = (name) => OVERLAYS.includes(name);
+
+/**
  * The sidebar. People using the library first (Get started, Foundations,
  * Themes, Components, Visualizations (the charts), then Patterns: how components are put together and
  * what their words say); people building it last (Contributing). A section
  * without an href is a plain heading. `divider` draws a hairline above an item.
  * Components are listed once; each links to its React or Respawn page,
- * whichever the reader last chose (`framework`).
+ * whichever the reader last chose (`framework`). An item with `items` is a
+ * group inside its section (Components › Overlays), opening and closing as
+ * a section does.
  */
 export function navSections(framework = 'react') {
   return [
@@ -65,7 +76,15 @@ export function navSections(framework = 'react') {
       id: 'components',
       name: 'Components',
       href: href('Components'),
-      items: components.filter((c) => c.category !== 'Visualizations').map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description })),
+      items: [
+        ...components.filter((c) => c.category !== 'Visualizations' && !isOverlay(c.name)).map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description })),
+        {
+          id: 'components-overlays',
+          name: 'Overlays',
+          hint: 'What opens over the page: Modal, Sheet, FullPageModal, ImageViewer, Dropdown, Tooltip, ToastHost',
+          items: components.filter((c) => isOverlay(c.name)).map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description })),
+        },
+      ],
     },
     // 17 Dec 2026 (John, of ColumnChart: "throw it under a Visualizations category… easier to follow.. and different
     // 'dom space'"): the charts, components all the same (React and Respawn), in their own section and address.

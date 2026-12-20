@@ -3,17 +3,33 @@ import { Panel, Text } from '@nurvus/ui';
 import { components } from 'virtual:nurvus-docs';
 import { href } from '../router';
 import { FRAMEWORKS, useFramework, setFramework, componentHref } from '../framework';
+import { isOverlay } from '../nav';
+import './Guides.scss';
 
 /**
  * Every component of a section as a card: name and the first line of its description. Components, or
  * Visualizations: the charts, components all the same, in a section of their own (John, 17 Dec 2026: "throw it
  * under a Visualizations category… easier to follow"). One list for both frameworks: the switch picks which version
- * the cards (and the sidebar, and search) open, and the docs remember it.
+ * the cards (and the sidebar, and search) open, and the docs remember it. Components ends with its Overlays, the parts
+ * that open over the page, under a heading of their own (John, 19 Dec 2026: "highlight which ones").
  */
 export default function ComponentsIndex({ section = 'Components' }) {
   const framework = useFramework();
   const charts = section === 'Visualizations';
-  const list = components.filter((c) => (charts ? c.category === 'Visualizations' : c.category !== 'Visualizations'));
+  const all = components.filter((c) => (charts ? c.category === 'Visualizations' : c.category !== 'Visualizations'));
+  const list = charts ? all : all.filter((c) => !isOverlay(c.name));
+  const overlays = charts ? [] : all.filter((c) => isOverlay(c.name));
+  const cards = (parts) => (
+    <div className="dx-card-grid">
+      { parts.map((c) => (
+        <a key={ c.name } href={ componentHref(c.name, framework) }>
+          <Panel title={ c.name }>
+            <Text as="p" variant="caption" tone="muted">{ (c.description || 'No description yet.').split('\n')[0] }</Text>
+          </Panel>
+        </a>
+      )) }
+    </div>
+  );
   return (
     <div className="dx-page">
       <h1 className="dx-page-title">{ charts ? 'Visualizations' : 'Components' }</h1>
@@ -36,15 +52,18 @@ export default function ComponentsIndex({ section = 'Components' }) {
           <button key={ f.id } type="button" aria-pressed={ framework === f.id } onClick={ () => setFramework(f.id) }>{ f.name }</button>
         )) }
       </div>
-      <div className="dx-card-grid">
-        { list.map((c) => (
-          <a key={ c.name } href={ componentHref(c.name, framework) }>
-            <Panel title={ c.name }>
-              <Text as="p" variant="caption" tone="muted">{ (c.description || 'No description yet.').split('\n')[0] }</Text>
-            </Panel>
-          </a>
-        )) }
-      </div>
+      { cards(list) }
+      { overlays.length ? (
+        <>
+          <h2 className="gd-h2" id="overlays">Overlays</h2>
+          <p className="gd-p">
+            What opens over the page and goes again: a Modal in the middle, a Sheet from the foot or the side, a
+            FullPageModal over all of it, an ImageViewer for photos, a Dropdown&apos;s menu, a Tooltip, a ToastHost&apos;s
+            notes. Components all the same, at the same addresses; grouped so they are easy to find.
+          </p>
+          { cards(overlays) }
+        </>
+      ) : null }
     </div>
   );
 }

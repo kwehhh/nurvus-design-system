@@ -3,12 +3,20 @@ import { Menu, Sidebar as NurvusSidebar } from '@nurvus/ui';
 import { navSections } from '../nav';
 import Search from './Search';
 
+/** A nav item in Menu's shape; a group (Components › Overlays) keeps its own items, so Menu nests it. */
+const menuItem = (item) => ({
+  label: item.name,
+  href: item.href,
+  divider: item.divider,
+  ...(item.items ? { id: item.id, items: item.items.map(menuItem) } : null),
+});
+
 /** The nav data in Menu's shape; components link to the `framework` version. */
 const menuSections = (framework) => navSections(framework).map((s) => ({
   id: s.id,
   title: s.name,
   href: s.href,
-  items: s.items.map((item) => ({ label: item.name, href: item.href, divider: item.divider })),
+  items: s.items.map(menuItem),
 }));
 
 /**
