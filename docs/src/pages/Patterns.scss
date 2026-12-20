@@ -64,6 +64,17 @@
 
 .pt-row { display: flex; flex-wrap: wrap; gap: var(--space--8); }
 
+// A phone's row of two (19 Dec 2026, a sheet's footer): they share the width, 12 apart, as Sheet's footer draws them.
+.pt-demo-phone .pt-row {
+  flex-wrap: nowrap;
+  gap: var(--space--12);
+
+  > * { flex: 1 1 0; min-width: 0; }
+}
+
+// A remove set apart at the left of a form's row: the space between takes the rest.
+.pt-gap { flex: 1; }
+
 // A phone: the buttons stack at full width, 8 apart (Button: 44 to the finger needs the 8).
 .pt-stack {
   display: flex;

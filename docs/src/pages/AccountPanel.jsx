@@ -107,8 +107,8 @@ function AccountPanel({ id, stage, open = null }) {
               <TextField label="Current password" type="password" name="current" autoComplete="current-password" size="small" />
               <TextField label="New password" type="password" name="new" autoComplete="new-password" size="small" hint="At least 8 characters" error={ error || undefined } />
               <div className="ap-actions">
-                <Button type="primary" size="small" htmlType="submit">Change Password</Button>
                 <Button type="ghost" size="small" htmlType="button" onClick={ close }>Keep It</Button>
+                <Button type="primary" size="small" htmlType="submit">Change Password</Button>
               </div>
             </form>
           ) : (
@@ -126,8 +126,8 @@ function AccountPanel({ id, stage, open = null }) {
               <p className="ap-note ap-note--lead">This deletes your account, every note and picture on the server, and the copy on this device. It can&apos;t be undone.</p>
               <TextField label="Your password, to confirm" type="password" name="confirm" autoComplete="current-password" size="small" />
               <div className="ap-actions">
-                <Button type="danger" size="small" htmlType="submit">Delete My Account</Button>
                 <Button type="ghost" size="small" htmlType="button" onClick={ close }>Keep My Account</Button>
+                <Button type="danger" size="small" htmlType="submit">Delete My Account</Button>
               </div>
             </form>
           ) : (

@@ -48,8 +48,8 @@ const CHOICES = [
   },
   {
     rule: 'A confirm asks what goes, and its buttons answer it.',
-    write: ['\u201cRemove your photo?\u201d Remove Photo, then Keep It', '\u201cDelete your account?\u201d Delete My Account, then Keep My Account'],
-    not: ['\u201cAre you sure?\u201d Yes, then No', '\u201cRemove?\u201d OK, then Cancel'],
+    write: ['\u201cRemove your photo?\u201d Keep It, then Remove Photo', '\u201cDelete your account?\u201d Keep My Account, then Delete My Account'],
+    not: ['\u201cAre you sure?\u201d No, then Yes', '\u201cRemove?\u201d Cancel, then OK'],
     why: (
       <>
         The question names the thing, in sentence case, and ends in a question mark. The go-ahead repeats its verb and

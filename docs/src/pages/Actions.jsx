@@ -4,12 +4,12 @@ import { href } from '../router';
 import './Guides.scss';
 import './Patterns.scss';
 
-/** A drawn example: a desk's row, or a phone's stack, with a caption under it. */
-function Demo({ phone = false, caption, children }) {
+/** A drawn example: a desk's row, or a phone's (a row of two, or a stack), with a caption under it. */
+function Demo({ phone = false, stack = phone, caption, children }) {
   return (
     <figure className={ `pt-demo${phone ? ' pt-demo-phone' : ''}` }>
       <div className="pt-demo-stage">
-        <div className={ phone ? 'pt-stack' : 'pt-row' }>{ children }</div>
+        <div className={ stack ? 'pt-stack' : 'pt-row' }>{ children }</div>
       </div>
       <figcaption>{ caption }</figcaption>
     </figure>
@@ -25,6 +25,8 @@ const FINDINGS = [
   ['FieldRun’s profile photo and company logo', 'had Change Photo, then a red ghost Remove: red words with no box (John, 8 Dec 2026: option 12a).', 'Change Photo stays secondary; Remove is the filled red button, and still asks (John, 9 Dec 2026: “Make the remove buttons actual red buttons.. no ghost button”).'],
   ['FieldRun’s template editor, again', 'had Save Changes, then a secondary Remove Template, and no way out but the back arrow.', 'Save Changes, Cancel, then the red Remove Template (John, 10 Dec 2026: “remove template should be red, also add a cancel button”).'],
   ['FieldRun’s sheets and forms', 'ended with a ghost Cancel: words with no box under a filled action (Company details, Send This Run).', 'Cancel is secondary, a box at the action’s size, as Keep It is (John, 8 Dec 2026: “make cancel a secondary button”).'],
+  ['Every row, NURVUS’s and FieldRun’s', 'put the action first: Save Changes, then Cancel; a confirm’s go-ahead, then Keep It (8 Dec 2026).', 'The way out first, the action at the right edge, as Apple and Material order a row (John, 19 Dec 2026: “Cancel | Save everywhere”). FieldRun’s rows follow one at a time.'],
+  ['FieldRun’s Edit Details', 'had Save Details in the middle of the sheet and Done at its end, and the sheet’s 48 under its content sat outside what scrolls, cutting the last row off.', 'Cancel | Save Details in the sheet’s footer, pinned, sharing the width (option C2; John, 19 Dec 2026: “YES C2 works”).'],
 ];
 
 /** Patterns: where buttons go, in what order, and which kind each one is. */
@@ -45,19 +47,25 @@ export default function Actions() {
         reader to choose between them.
       </p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>The Action First</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>The Way Out, Then the Action</h2>
       <p className="gd-p">
-        In a row, the button the person came for comes first: Save Changes, then Cancel, then Remove Template. On a
-        phone the row stacks, and it is on top. In a confirm, the go-ahead comes first, then the way out. John, 8 Dec
-        2026: &ldquo;save goes first... then on mobile, it will be the top button as well&rdquo;.
+        In a row, the way out comes first and the button the person came for last, at the right edge, where the eye
+        ends and the thumb rests: Cancel, then Save Changes. It is the platforms&apos; order. Apple: &ldquo;Cancel buttons
+        are typically on the leading side of a row&rdquo;; Material: &ldquo;The confirmation button is always closest to
+        the edge&rdquo;. On a phone a row of two stays a row. When buttons must stack (three of them, or long words),
+        the action is on top and the way out under it, as both platforms stack them. John, 19 Dec 2026, for every row:
+        &ldquo;Cancel | Save everywhere&rdquo; (from 8 Dec it was the action first).
       </p>
       <div className="pt-demos">
-        <Demo caption="A desk: the action, the way out, then the remove">
-          <Button>Save Changes</Button>
+        <Demo caption="A desk: the way out, then the action at the edge">
           <Button type="secondary">Cancel</Button>
-          <Button type="danger">Remove Template</Button>
+          <Button>Save Changes</Button>
         </Demo>
-        <Demo phone caption="A phone: the action on top">
+        <Demo phone stack={ false } caption="A phone: a row of two stays a row">
+          <Button type="secondary">Cancel</Button>
+          <Button>Save</Button>
+        </Demo>
+        <Demo phone caption="A phone, three: the action on top">
           <Button>Save Changes</Button>
           <Button type="secondary">Cancel</Button>
           <Button type="danger">Remove Template</Button>
@@ -66,16 +74,18 @@ export default function Actions() {
       <p className="gd-p">
         <strong>The order on screen is the order in the code.</strong> Never move a button with <code>row-reverse</code>{ ' ' }
         or <code>order</code>: Tab and a screen reader follow the code, so they would meet the buttons in a different
-        order from the eye (WCAG 1.3.2 and 2.4.3). Write them in the order they are seen.
+        order from the eye (WCAG 1.3.2 and 2.4.3). Write them in the order they are seen: a stack is written top
+        first, not as the row turned round.
       </p>
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>A Remove Is Red, and Asks First</h2>
       <p className="gd-p">
         A button that removes or deletes is <code>danger</code> wherever it stands, and asks first
         (<a href={ href('Components', 'Button') }>Button</a>). Alone: Delete My Account on a settings page. Beside the thing
-        it removes, after a quiet action of its own: a photo&apos;s Change Photo, then Remove. In a form&apos;s row, last,
-        after its action and Cancel: Save Changes, Cancel, then Remove Template, so the eye meets the action first and the
-        remove last. Pressed, it asks, and the go-ahead in that question is the red one too. John, 10 Dec 2026:
+        it removes, after a quiet action of its own: a photo&apos;s Change Photo, then Remove. In a form&apos;s row, first
+        and set apart at the left, with Cancel and the action together at the right edge: Remove Template, then Cancel,
+        Save Changes, so a hurried press at the edge never lands on the remove. On a phone&apos;s stack it is last, under
+        Cancel. Pressed, it asks, and the go-ahead in that question is the red one too. John, 10 Dec 2026:
         &ldquo;remove template should be red&rdquo; (it was <code>secondary</code> beside Save from 8 Dec).
       </p>
       <div className="pt-demos">
@@ -83,25 +93,28 @@ export default function Actions() {
           <Button type="secondary">Change Photo</Button>
           <Button type="danger">Remove</Button>
         </Demo>
-        <Demo caption="In a form&apos;s row: last, after the action and Cancel">
-          <Button>Save Changes</Button>
-          <Button type="secondary">Cancel</Button>
+        <Demo caption="In a form&apos;s row: the remove apart at the left, the action at the edge">
           <Button type="danger">Remove Template</Button>
+          <span className="pt-gap" aria-hidden="true" />
+          <Button type="secondary">Cancel</Button>
+          <Button>Save Changes</Button>
         </Demo>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>A Confirm: The Red Go-Ahead, Then Keep It, the Same Size</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>A Confirm: Keep It, Then the Red Go-Ahead, the Same Size</h2>
       <p className="gd-p">
-        The confirm says what goes (&ldquo;Remove your photo?&rdquo;). The go-ahead is the same <code>danger</code> button
-        that names the action; the way out is a <code>secondary</code> at the same size that says what stays. In a short
+        The confirm says what goes (&ldquo;Remove your photo?&rdquo;). The way out is a <code>secondary</code> that says
+        what stays, then the go-ahead, the same <code>danger</code> button that names the action, at the same size and
+        at the edge. Stacked on a phone, the go-ahead is on top and Keep It under it, as Apple puts Cancel at the bottom
+        of a stack. In a short
         row the two can take the place of the button that asked; otherwise
         a <a href={ href('Components', 'Sheet') }>Sheet</a> asks, as FieldRun&apos;s template editor does now that its row
         has three buttons.
       </p>
       <div className="pt-demos">
-        <Demo caption="Asked in place: the go-ahead, then the way out">
-          <Button type="danger">Remove Template</Button>
+        <Demo caption="Asked in place: the way out, then the go-ahead">
           <Button type="secondary">Keep It</Button>
+          <Button type="danger">Remove Template</Button>
         </Demo>
         <Demo phone caption="A phone: the go-ahead on top">
           <Button type="danger">Remove Photo</Button>
@@ -109,17 +122,20 @@ export default function Actions() {
         </Demo>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>A Sheet or a Form: Its Action, Then a Secondary Cancel</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>A Sheet: Cancel, Then Its Action, Pinned at Its Foot</h2>
       <p className="gd-p">
-        A sheet or a form that does a task (request changes, give a run back, edit company details) ends with its
-        action, then Cancel as <code>secondary</code>: a box of its own at the action&apos;s size, as Keep It is in a
-        confirm, so the way out reads as a button, not as words under it. A sheet that asks before a remove uses
-        rule 4 instead.
+        A sheet that does a task (request changes, edit the details, give a run back) puts its two buttons in
+        its <a href={ href('Components', 'Sheet') }>Sheet</a>&apos;s <code>footer</code>: Cancel as <code>secondary</code> on
+        the left, the action on the right, sharing the width, pinned under a hairline while the rest scrolls. Both stay
+        in reach however long the sheet, with the keyboard up too: a row of two takes about half the height of a stack,
+        so more of the field being typed in stays in view. A form on a page ends the same way, in a row. A sheet that
+        asks before a remove uses rule 4. John, 19 Dec 2026, of FieldRun&apos;s Edit Details (option C2): &ldquo;YES C2
+        works&rdquo;.
       </p>
       <div className="pt-demos">
-        <Demo caption="Request changes: send, then close">
-          <Button>Send to the Runner</Button>
+        <Demo phone stack={ false } caption="Request changes: close, then send, at the sheet&apos;s foot">
           <Button type="secondary">Cancel</Button>
+          <Button>Send</Button>
         </Demo>
       </div>
 
@@ -136,6 +152,34 @@ export default function Actions() {
         Buttons side by side share a size, and a field beside a button matches its height
         (<a href={ href('Components', 'Button') }>Button</a>). A row of options a person picks from is
         a <a href={ href('Components', 'ButtonGroup') }>ButtonGroup</a>.
+      </p>
+
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">8</span>What Phone Apps Do</h2>
+      <p className="gd-p">
+        Checked 19 Dec 2026 against the platforms&apos; guides and apps people use (John: &ldquo;which method is most
+        common for mobile apps?&rdquo;). Nobody publishes counts; this is what the guides say and the apps do.
+      </p>
+      <ul className="gd-list">
+        <li><strong>Native iPhone apps: Cancel and Save in the top bar.</strong> Apple: &ldquo;for sheets with a single
+          view, the Cancel button belongs on the leading edge of the top toolbar. When present, the Done button belongs on
+          the trailing edge&rdquo; (<a href="https://developer.apple.com/design/human-interface-guidelines/sheets">Human Interface Guidelines: Sheets</a>).
+          SwiftUI places them there by itself (<a href="https://developer.apple.com/documentation/swiftui/toolbaritemplacement/cancellationaction">cancellationAction</a>, <a href="https://developer.apple.com/documentation/swiftui/toolbaritemplacement/confirmationaction">confirmationAction</a>).</li>
+        <li><strong>Native Android apps: a form&apos;s X and Save in the top bar; a short dialog&apos;s buttons in a row.</strong> Material:
+          &ldquo;To save a selection in a full-screen dialog, use Save. The close icon or dismissive action, such as Cancel
+          or Back, should close the dialog&rdquo;; in a dialog, &ldquo;The confirmation button is always closest to the
+          edge&rdquo; and, when it scrolls, &ldquo;buttons pinned at the bottom&rdquo; (<a href="https://m3.material.io/components/dialogs/guidelines">Material 3: Dialogs</a>).
+          Google Calendar: &ldquo;At the top right, tap Save&rdquo; (<a href="https://support.google.com/calendar/answer/72143">Create an event</a>).</li>
+        <li><strong>The web on a phone, and filter sheets: a row pinned at the foot.</strong> The way out on the left,
+          the action on the right: Airbnb&apos;s filters (Clear all, then Show 1,000+ places), Ant Design
+          Mobile&apos;s <a href="https://mobile.ant.design/components/dialog">Dialog</a>. Ionic&apos;s <a href="https://ionicframework.com/docs/api/modal">Modal</a>, made
+          for both, puts them in its top bar, as the native apps do.</li>
+        <li><strong>Stacked, the action on top:</strong> for a yes-or-no question or long words. Material marks it
+          &ldquo;Caution: Stacked buttons accommodate longer button text, but take up more room.&rdquo;</li>
+      </ul>
+      <p className="gd-p">
+        <strong>NURVUS pins the row at the sheet&apos;s foot</strong> (rule 5): one way on the web and in a React Native
+        app, where the thumb is, with the platforms&apos; order. An app that is native only may put Cancel and Save in its
+        top bar instead, as its platform does; keep the order: the way out leading, the action trailing.
       </p>
 
       <h2 className="gd-h2">What the Rules Turned Up</h2>
