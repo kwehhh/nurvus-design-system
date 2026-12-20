@@ -346,7 +346,7 @@ document.getElementById('app').append(row);
 ```
 
 ### A Link That Looks Like a Button
-A call to action that opens another page is a link: give it `href` and it is drawn as this button but made as an `<a>`, so it opens in a new tab, copies as a link, and screen readers say "link". A link can't be disabled, so `disabled` is left off it.
+A call to action that opens another page is a link: give it `href` and it is drawn as this button but made as an `<a>`, so it opens in a new tab, copies as a link, and screen readers say "link". A link can't be disabled, so `disabled` is left off it. Drawn as a button, it takes Space as a button does: Space no longer scrolls the page, and the link opens when Space comes up; Enter works as on any link (John, 19 Dec 2026, of WordMe.sh's Sign in: "Pressing space… moves the browser down, it is not a button?").
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
 

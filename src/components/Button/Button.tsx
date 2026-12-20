@@ -7,6 +7,7 @@ import metrics from './metrics.json';
 import { iconAlone } from './iconAlone';
 import { iconLook } from './iconLook';
 import './Button.scss';
+import { linkSpaceDown, linkSpaceUp } from '../../linkSpace';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
 export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -130,14 +131,23 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     ...(flush && type === 'ghost' && !(icon && iconAlone(children)) ? { 'data-flush': '' } : null),
   };
   if (href !== undefined) {
-    // A link drawn as a button. A link can't be disabled, so `disabled` is left off it.
-    const { disabled, ...linkProps } = restProps;
+    // A link drawn as a button. A link can't be disabled, so `disabled` is left off it. It takes Space as a button
+    // does (linkSpace.ts): no page scroll, followed on release.
+    const { disabled, onKeyDown, onKeyUp, ...linkProps } = restProps;
     return (
       <a
         { ...shared }
         href={ href }
         ref={ ref as unknown as React.Ref<HTMLAnchorElement> }
         { ...(linkProps as React.AnchorHTMLAttributes<HTMLAnchorElement>) }
+        onKeyDown={ (event: React.KeyboardEvent<HTMLAnchorElement>) => {
+          onKeyDown?.(event as unknown as React.KeyboardEvent<HTMLButtonElement>);
+          linkSpaceDown(event.nativeEvent, event.currentTarget);
+        } }
+        onKeyUp={ (event: React.KeyboardEvent<HTMLAnchorElement>) => {
+          onKeyUp?.(event as unknown as React.KeyboardEvent<HTMLButtonElement>);
+          linkSpaceUp(event.nativeEvent, event.currentTarget);
+        } }
       >
         { content }
       </a>

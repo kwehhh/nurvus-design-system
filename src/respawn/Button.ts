@@ -8,6 +8,7 @@ import metrics from '../components/Button/metrics.json';
 import { iconAlone } from '../components/Button/iconAlone';
 import { iconLook } from '../components/Button/iconLook';
 import '../components/Button/Button.scss';
+import { linkSpaceDown, linkSpaceUp } from '../linkSpace';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
 export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'danger';
@@ -64,6 +65,11 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
       ...(flush && type === 'ghost' && !(icon && iconAlone(children)) ? { 'data-flush': '' } : null),
       ...(link ? { href } : { type: htmlType }),
       ...rest,
+      // A link drawn as a button takes Space as a button does (linkSpace.ts): no page scroll, followed on release.
+      ...(link ? {
+        onKeyDown: (event: KeyboardEvent, el: HTMLElement) => { (rest as { onKeyDown?: (e: KeyboardEvent, el: HTMLElement) => void }).onKeyDown?.(event, el); linkSpaceDown(event, el); },
+        onKeyUp: (event: KeyboardEvent, el: HTMLElement) => { (rest as { onKeyUp?: (e: KeyboardEvent, el: HTMLElement) => void }).onKeyUp?.(event, el); linkSpaceUp(event, el); },
+      } : null),
       ...(busy ? { 'data-loading': 'true', 'aria-busy': true, 'aria-disabled': true, onClick: (event: MouseEvent) => event.preventDefault() } : null),
       tag: link ? 'a' : 'button',
       children: icon || busy ? [iconEl, children, busyRing] : children,
