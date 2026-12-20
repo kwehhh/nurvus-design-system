@@ -1,19 +1,24 @@
 import React from 'react';
-import { Button, Layout, Panel, Tag, Text, Title, themes, setTheme, themeRoles } from '@nurvus/ui';
+import { Button, Icon, Layout, Panel, Text, Title, themes, setTheme, themeRoles } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
 import HomeHero from './HomeHero';
 import { HomeBackdrop } from '../components/Backdrop';
 import './Home.scss';
 
-/** One theme, drawn in itself: the same components in its own colors. */
+/**
+ * One theme, drawn in itself: the same components in its own colors. Light or dark is the header's own sun or moon
+ * and a small muted word, no pill (John, 19 Dec 2026: of the grey looks tried, "G is actually my preference.. its the
+ * best and cleanest"; the Tag it replaced was grey on light tiles and accent on dark ones).
+ */
 function ThemeTile({ theme }) {
+  const dark = theme.mode === 'dark';
   return (
     <div className="hm-theme" data-theme={ theme.id }>
       <Layout itemSpacing={ 8 }>
         <Layout display="flex" alignItems="center" justifyContent="space-between">
           <Title level={ 4 }>{ theme.name }</Title>
-          <Tag tone={ theme.mode === 'dark' ? 'accent' : 'neutral' }>{ theme.mode }</Tag>
+          <span className="hm-theme-mode"><Icon name={ dark ? 'moon' : 'sun' } />{ dark ? 'Dark' : 'Light' }</span>
         </Layout>
         <Text as="p" variant="caption" tone="muted">{ theme.keywords }</Text>
         <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
@@ -101,23 +106,26 @@ export default function Home() {
       { /* Behind it, from the top of the page: Pulse field, or the background picked on Brand for this visit. */ }
       <HomeBackdrop />
 
+      { /* The themes, then how theming works, as one section (John, 19 Dec 2026, from the front page test card): the
+          headline in two tones, Title Case as Writing asks of headings, "Every Theme." in the accent; How Theming Works one
+          size down (the title role, 22) under the tiles; each step's title beside its number. */ }
       <section className="hm-section">
-        <h2 className="hm-h2">Same components. Every theme.</h2>
+        <h2 className="hm-h2">Same Components. <span className="hm-h2-accent">Every Theme.</span></h2>
         <p className="dx-lede">
-          Each tile below is the same handful of components, drawn in its own theme. Pick one to switch the whole site.
+          Each tile below is the same handful of components. Only the theme is different. Pick one to switch the whole site.
         </p>
         <div className="hm-themes">
           { themes.map((t) => <ThemeTile key={ t.id } theme={ t } />) }
         </div>
-      </section>
 
-      <section className="hm-section">
-        <h2 className="hm-h2">How It Works</h2>
+        <h3 className="hm-subhead">How Theming Works</h3>
         <ol className="hm-flow">
           { STEPS.map((s) => (
             <li key={ s.n } className="hm-step">
-              <span className="hm-step-n" aria-hidden="true">{ s.n }</span>
-              <h3>{ s.name }</h3>
+              <div className="hm-step-head">
+                <span className="hm-step-n" aria-hidden="true">{ s.n }</span>
+                <h4>{ s.name }</h4>
+              </div>
               <p>{ s.text }</p>
               <code>{ s.code }</code>
             </li>

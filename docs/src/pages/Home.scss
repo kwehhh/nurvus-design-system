@@ -24,6 +24,18 @@
   letter-spacing: -0.01em;
 }
 
+// "Every Theme." in the page's accent (John, 19 Dec 2026: option B of the two-tone headline).
+.hm-h2-accent { color: var(--nv-accent); }
+
+// A heading inside a section, one size down from .hm-h2: the title role (22 on a 28 line). 32 under the block above it.
+.hm-subhead {
+  margin: 32px 0 0;
+  font-size: var(--nv-type-title-size);
+  line-height: var(--nv-type-title-line);
+  font-weight: var(--nv-type-title-weight);
+  letter-spacing: var(--nv-type-title-tracking);
+}
+
 // One tile per theme, each drawn in its own theme.
 .hm-themes {
   display: grid;
@@ -40,6 +52,19 @@
 
   .nurvus.title { font-size: 17px; }
   p { margin: 0; min-height: 40px; }
+}
+
+// Light or dark: the sun or moon 4 from its word (same item), muted, 13 on a 20 line.
+.hm-theme-mode {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--nv-text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+
+  .nurvus.icon { font-size: 14px; }
 }
 
 .hm-theme-link {
@@ -66,7 +91,7 @@
   border-radius: 12px;
   background: var(--nv-surface);
 
-  h3 { margin: 10px 0 6px; font-size: 16px; }
+  h4 { margin: 0; font-size: 16px; line-height: 1.5rem; }
   p { flex: 1; margin: 0 0 14px; color: var(--nv-text-muted); font-size: 14px; line-height: 1.5; }
 
   code {
@@ -92,7 +117,16 @@
   }
 }
 
+// The number, then its title on the same line, 8 apart (same group); the text 8 under them.
+.hm-step-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
 .hm-step-n {
+  flex: none;
   display: inline-grid;
   place-items: center;
   width: 26px;
