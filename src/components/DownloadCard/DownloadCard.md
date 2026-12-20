@@ -33,6 +33,8 @@ import { DownloadCard, Layout } from '@nurvus/ui';
 
 ### How It Comes and Goes
 It rises 16 and fades in when it is put on the page. Set `done` when it has all come down: the bar fills, the words say "Downloaded 22 photos · 734.0 MB", and it **stays 1.5 seconds**, long enough to see it finish, then fades away and calls `onGone`: take it off the page there (John, 19 Dec 2026: "animate up and fade in, and fade out when complete, let it sit for about 1.5 seconds, then dismiss"). `visible={ false }` takes it away at once, fading, for one that stopped or failed: say why where the page says things, a toast. Both ways take the toast's 250 ms and curve. With less motion asked for, it fades without moving.
+
+Its mark says which: the arrow in the accent on its soft wash while it comes down, then a check in the card's color on the success green, the full bar's own green, so the end can't be missed (John, 19 Dec 2026: "make the download icon a blue primary color"; "make the check green and more noticeable"). The bar glides to each new share ([Progress](#/Components/Progress)).
 ```jsx
 import React from 'react';
 import { Button, DownloadCard, Layout } from '@nurvus/ui';

@@ -43,7 +43,16 @@ $download-rise: 16px;
     width: 2.75rem;
     height: 2.75rem;
     border-radius: $--radius--8;
-    background: var(--nv-surface-hover);
+    // Coming down: the arrow in the accent on its soft wash. Done: a check in the card's colour on the success green,
+    // the full bar's own green, so the end can't be missed (John, 19 Dec 2026, FieldRun: "make the download icon a blue
+    // primary color"; "on complete.. can we make the check green and more noticeable"). The words say Downloaded too.
+    background: var(--nv-accent-soft);
+    color: var(--nv-accent);
+
+    &[data-done="true"] {
+      background: var(--nv-success);
+      color: var(--nv-surface);
+    }
 
     .#{$cls-prefix}.icon { width: 1.25rem; height: 1.25rem; }
   }

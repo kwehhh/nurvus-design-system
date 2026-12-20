@@ -1,5 +1,5 @@
 ### How Far Along
-Shows how far along something is. Give it a `label` (what is in progress) and, where the number helps, `showValue`. Screen readers hear "Uploading, progress bar, 40%" and hear it change.
+Shows how far along something is. Give it a `label` (what is in progress) and, where the number helps, `showValue`. Screen readers hear "Uploading, progress bar, 40%" and hear it change. The bar glides to each new share in 0.3 seconds, quick to start so it keeps up with its words, rather than jumping (John, 19 Dec 2026: "can we make it animate instead of jumping, so it 'fills' like water?"); with less motion asked for, it steps.
 ```jsx
 import { Layout, Progress } from '@nurvus/ui';
 

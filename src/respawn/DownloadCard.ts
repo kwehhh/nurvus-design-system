@@ -49,7 +49,7 @@ export default function DownloadCard(props: DownloadCardProps): NurvusElement<HT
     sayTimer = setTimeout(() => { status.textContent = words; }, DOWNLOAD_SAY_MS);
   };
   const inside = ({ name, what = 'the file', received = 0, total, more = 0, done = false }: DownloadCardProps): Child[] => [
-    { tag: 'span', className: 'download-card-mark', 'aria-hidden': 'true', children: Icon({ name: done ? 'check' : 'download' }) },
+    { tag: 'span', className: 'download-card-mark', 'aria-hidden': 'true', ...(done ? { 'data-done': 'true' } : {}), children: Icon({ name: done ? 'check' : 'download' }) },
     {
       tag: 'div',
       className: 'download-card-body',

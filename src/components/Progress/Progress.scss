@@ -41,7 +41,9 @@
 
   .bar {
     height: 100%;
-    transition: width 0.3s ease;
+    // 0.3s on DownloadCard's curve, quick to start: a share that changes often starts a new glide each time, and CSS's
+    // `ease`, slow to start, kept the bar further behind its own words (19 Dec 2026, from FieldRun's download card).
+    transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   // Size

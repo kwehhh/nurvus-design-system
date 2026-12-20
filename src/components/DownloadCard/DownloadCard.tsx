@@ -78,7 +78,7 @@ export default function DownloadCard({
       data-state={ leaving ? 'leaving' : (done ? 'done' : undefined) }
       { ...restProps }
     >
-      <span className="download-card-mark" aria-hidden="true">
+      <span className="download-card-mark" aria-hidden="true" data-done={ done ? 'true' : undefined }>
         <Icon name={ done ? 'check' : 'download' } />
       </span>
       <div className="download-card-body">
