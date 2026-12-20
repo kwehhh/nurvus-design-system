@@ -116,7 +116,7 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   .sheet-body {
     flex: 1 1 auto;
     min-height: 0;
-    margin: 0 (-$--space--16);
+    margin: 0 calc(-1 * #{$--space--16});
     padding: 0 $--space--16;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -130,7 +130,7 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     display: flex;
     flex: none;
     gap: $--space--12;
-    margin: 0 (-$--space--16);
+    margin: 0 calc(-1 * #{$--space--16});
     padding: $--space--16 $--space--16 0;
     border-top: 1px solid var(--nv-border);
 
