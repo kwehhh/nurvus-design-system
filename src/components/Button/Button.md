@@ -3,7 +3,8 @@
 | Pressing it… | Type | Looks | For example |
 |---|---|---|---|
 | does the one thing to do next, here | `primary` | filled with the accent, or in ink: `tone="ink"` | Create Run, Approve Photos, Send Again while an answer is awaited |
-| does something else beside it, or closes without doing it | `secondary` | a box, no fill | Preview Their Page, Cancel, Keep It |
+| does something else beside it, or closes without doing it | `secondary` | a quiet grey box: the text's color at 8% | Preview Their Page, Cancel, Keep It |
+| is one of several equal choices side by side, or sits on a tinted page where a grey box reads wrong | `outline` | the card's color with a hairline | Continue with Google, Continue with Apple, Continue with SSO |
 | deletes something that does not come back, after a confirm; and that confirm's go-ahead | `danger` | filled red | Delete Account, Remove Template, the confirm's Cancel Request |
 | calls off something still going, or removes among words where a box would shout | `ghost` + `tone="danger"` | red words, no box | Cancel Request, Stop Sharing, a toolbar's Remove |
 | is a small action among words: a toolbar, a header, under a label | `ghost` | words, no box | Reassign, See Pricing, + Add Another Approver |
@@ -32,6 +33,7 @@ A ghost that sits under a label or in a column of text takes `flush`, so its wor
 - **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`, a sheet's or a form's Cancel too: a box of its own at the action's size, as a confirm's Keep It is (John, 8 Dec 2026). A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
 - **The primary in ink.** `type="primary" tone="ink"` fills the primary with the text color and writes its words in the page's: black with white words on a light theme, white with dark words on a dark one (John, 16 Dec 2026: "Also add a NURVUS black primary button.. to design system"). It is still the one primary of its view, an alternative to the blue, never a second primary beside it: pick one of the two for a view. Take the ink where color is already speaking (a hero over a colored background, a page of photos or charts, a brand whose color is not the accent) and the blue everywhere else. Its words are 13.45:1 or more on it in every theme (Tokyo Neon the lowest), its fill 12.73:1 or more against a card, both checked when the themes are built. Its sizes, focus ring and disabled half strength are the primary's; its hover and press step toward its words (below). A count in it turns over as in the blue one: the page's color with the text on it.
 - **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: filled red with white words, built the way `primary` is (`danger-fill` with `on-danger`, checked at 4.5:1 in every theme). Pressing it opens a confirm that says what goes ("Remove your photo?"), with a secondary to keep it (Keep It), then the same danger button to go ahead, at the edge. Beside the view's primary it keeps its red too, first in the row and set apart at the left, with Cancel and Save Changes together at the right edge ([Patterns → Actions](#/Patterns/Actions); John, 10 Dec 2026: "remove template should be red, also add a cancel button"; it was `secondary` there from 8 Dec; the way out before the action since 19 Dec: "Cancel | Save everywhere"). Beside the thing it removes, next to a quiet action of its own (a photo's Change Photo, then Remove), it keeps its red, `type="danger"`: Change Photo is the secondary beside it, so nothing filled competes (John, 9 Dec 2026: "Make the remove buttons actual red buttons.. no ghost button", in place of the red ghost he took on 8 Dec, option 12a). It still asks first.
+- **`outline` where a grey box reads wrong.** `type="outline"` is the card's color (`surface`: white in Paper and Newsprint, peach in Dopamine, a light grey in Apollo White, a raised dark in the dark themes) with a 1px hairline in `border`, its words in `text`. It is as quiet as `secondary`, and `secondary` stays the button beside a primary. Take the outline for equal choices side by side, where none is the next thing to do: a sign-in's Continue with Google, Continue with Apple and Continue with SSO, as [Cloudflare's sign-in](https://dash.cloudflare.com/login) draws them. Take it too on a tinted page or a colored band, where the text's grey wash muddies the color under it; the outline is a small card instead. One look per row: never an outline beside a secondary. Hovered, the text washes into its fill at 6%; pressed, 12%: smaller steps than secondary's 8, 14 and 20, as it starts from a solid fill. Its words are 9.42:1 or better on all three in every theme (Tokyo Neon, pressed), checked when the themes are built. The hairline is drawn inside its edge, so it is exactly as tall and as wide as the other types at every size; its sizes, shapes, icons, focus ring, disabled half strength and loading are theirs (John, 20 Dec 2026: "NURVUS has no white button … how do we add this cleanly?", then "YES white").
 - **Calling off is a red ghost; deleting is filled red.** Withdrawing something still going, which can be asked again (Cancel Request, Stop Sharing), is `type="ghost" tone="danger"`: red, because it undoes; without a box, because it is not the next thing to do. It still asks first, and the confirm's go-ahead is the filled `danger`, then a `secondary` to keep it (Keep Asking). Deleting something that does not come back stays the filled `danger` (above). (John, 12 Dec 2026, of a card's Stop Asking: "should be the red ghost button, send again, should be primary button"; and "not clear what stop asking button does... a different name or description may be needed": name it by what stops, Cancel Request, and let the confirm say what happens.)
 - **Among words, `ghost`.** A button in a toolbar or a line of text, or a link that stands alone (See Pricing, a footer's links) is `type="ghost"`: no fill, its words in `text`. Hovered, the words' own color washes over it at 8%; pressed, 14%: the steps `secondary` takes from its own 8% (Material calls this wash a state layer). Disabled, it fades to half, like every control. Every theme checks the words at 4.5:1 on both washes, on the page and on a card, when the themes are built. One that takes you to another page is a link: give it `href` (it is made as an `<a>`, see below). A link inside a sentence stays a [Link](#/Components/Link).
 - **An action that should read as a link is a [LinkButton](#/Components/LinkButton).** No box in any state, the accent's words underlined when hovered: for a small action that belongs to one thing, at the end of a field's label (+ New Template, Use My Location). Beside other buttons, keep a ghost Button, so the row shares a height.
@@ -143,6 +145,40 @@ import { Button, Layout } from '@nurvus/ui';
     <Button type="secondary" disabled={ true } size="medium">Hello</Button>
     <Button type="secondary" disabled={ true } size="small">Hello</Button>
     <Button type="secondary" disabled={ true } size="mini">Hello</Button>
+  </Layout>
+</Layout>
+```
+
+### Outline
+The card's color with a hairline, its words in the text color: white in Paper, a raised dark in a dark theme (switch the theme to see it turn). As quiet as a secondary, for equal choices side by side and for a tinted page. Each size, then disabled; two with an icon; then a sign-in's three ways in, none of them the next thing to do. Point at one, then hold it down: the text washes in at 6%, then 12%.
+```jsx
+import { Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" flexDirection="column" itemSpacing={ 32 }>
+  <Layout display="flex" itemSpacing={ 32 }>
+    <Layout display="flex" flexDirection="column" alignItems="center" justifyContent="center" itemSpacing={ 12 }>
+      <Button type="outline" size="extra-large">Hello</Button>
+      <Button type="outline" size="large">Hello</Button>
+      <Button type="outline" size="medium">Hello</Button>
+      <Button type="outline" size="small">Hello</Button>
+      <Button type="outline" size="mini">Hello</Button>
+    </Layout>
+    <Layout display="flex" flexDirection="column" alignItems="center" justifyContent="center" itemSpacing={ 12 }>
+      <Button type="outline" disabled={ true } size="extra-large">Hello</Button>
+      <Button type="outline" disabled={ true } size="large">Hello</Button>
+      <Button type="outline" disabled={ true } size="medium">Hello</Button>
+      <Button type="outline" disabled={ true } size="small">Hello</Button>
+      <Button type="outline" disabled={ true } size="mini">Hello</Button>
+    </Layout>
+  </Layout>
+  <Layout display="flex" itemSpacing={ 8 }>
+    <Button type="outline" icon="camera">Take a Photo</Button>
+    <Button type="outline" icon="upload">Upload Photos</Button>
+  </Layout>
+  <Layout display="flex" flexDirection="column" itemSpacing={ 8 } style={ { maxWidth: 320 } }>
+    <Button type="outline" size="large">Continue with Google</Button>
+    <Button type="outline" size="large">Continue with Apple</Button>
+    <Button type="outline" size="large">Continue with SSO</Button>
   </Layout>
 </Layout>
 ```
