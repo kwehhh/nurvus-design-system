@@ -22,6 +22,11 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
   size?: ModalSize;
   /** What it holds. A tall one scrolls inside the modal. */
   children?: React.ReactNode;
+  /**
+   * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
+   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   */
+  footer?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
   id?: string;
   /** React Native styles for the modal, after NURVUS's. */
@@ -36,9 +41,17 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
 // its size, starting 40% of its own height lower and see-through, in 0.3s on the web's curve, and leaves sinking 12%
 // to 90% as it fades, in 0.2s ease-in; the dim fades with it. When the phone asks for less motion, a fade alone:
 // 0.15s in, 0.1s out. (John, 19 Dec 2026, of WordMe.sh's account panel: "lets make this the default for NURVUS".)
+// A footer, as a Sheet's: pinned under what scrolls, a hairline across the modal above it, 16 over its buttons, which
+// share the width, 12 apart; what scrolls keeps 16 above the hairline.
 const { in: IN, out: OUT, reducedMotion: CALM } = motion.modal;
 const ease = ([a, b, c, d]: number[]) => Easing.bezier(a, b, c, d);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
+
+/** A footer's buttons, one by one: those in a fragment (<>Cancel Save</>) too. */
+const buttonsOf = (footer: React.ReactNode): React.ReactNode[] =>
+  React.Children.toArray(footer).flatMap((child) =>
+    React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === React.Fragment ? buttonsOf(child.props.children) : [child],
+  );
 
 /**
  * A panel in the middle of the screen over the dimmed page, for something to read or do before going back to the
@@ -48,7 +61,7 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * the phone asks for less motion). On a phone it takes the screen's width, 16 from each edge. Reads the phone's
  * insets from react-native-safe-area-context's SafeAreaProvider (an Expo app has one); without it, none.
  */
-export default function Modal({ visible = false, onClose, title, label, size = 'medium', children, id, style, ...restProps }: ModalProps) {
+export default function Modal({ visible = false, onClose, title, label, size = 'medium', children, footer, id, style, ...restProps }: ModalProps) {
   const { colors } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
@@ -84,6 +97,7 @@ export default function Modal({ visible = false, onClose, title, label, size = '
     transform: still ? [] : [{ translateY: at(0, away.translateY * height) }, { scale: at(1, away.scale) }],
   };
   const edge = metrics.edge;
+  const pad = width >= metrics.wideFrom ? metrics.paddingWide : metrics.padding;
 
   return (
     // React Native's Modal is the dialog (on the web, react-native-web draws it as role="dialog", aria-modal, and closes it on Esc):
@@ -100,7 +114,7 @@ export default function Modal({ visible = false, onClose, title, label, size = '
           onLayout={ (e) => setHeight(e.nativeEvent.layout.height) }
           style={ [
             {
-              zIndex: 1, width: '100%', maxWidth: metrics.sizes[size].maxWidth, maxHeight: '100%', padding: width >= metrics.wideFrom ? metrics.paddingWide : metrics.padding,
+              zIndex: 1, width: '100%', maxWidth: metrics.sizes[size].maxWidth, maxHeight: '100%', padding: pad,
               backgroundColor: colors.bg, borderColor: colors.border, borderWidth: 1, borderRadius: metrics.radius, boxShadow: shadows.xl,
               // The web's outline: none: focus on the modal itself is for a screen reader to say, not a ring to draw.
               outlineWidth: 0,
@@ -116,7 +130,13 @@ export default function Modal({ visible = false, onClose, title, label, size = '
               <Button type="ghost" tone="muted" icon="close" accessibilityLabel="Close" onPress={ () => onClose?.() } />
             </View>
           ) : null }
-          <ScrollView style={ { flexGrow: 0, flexShrink: 1 } }>{ children }</ScrollView>
+          <ScrollView style={ { flexGrow: 0, flexShrink: 1 } } contentContainerStyle={ footer ? { paddingBottom: metrics.footerAbove } : undefined }>{ children }</ScrollView>
+          { /* The footer: pinned under what scrolls, a hairline across the modal above it; its buttons share the width. */ }
+          { footer ? (
+            <View testID="nurvus-modal-footer" style={ { flexDirection: 'row', gap: metrics.footerGap, marginHorizontal: -pad, paddingHorizontal: pad, paddingTop: metrics.footerAbove, borderTopWidth: 1, borderColor: colors.border } }>
+              { buttonsOf(footer).map((child, i) => <View key={ i } style={ { flex: 1, minWidth: 0 } }>{ child }</View>) }
+            </View>
+          ) : null }
         </Animated.View>
         { /* The dimmed page behind, after the modal in the page (drawn under it), so focus lands on the modal first. */ }
         <Animated.View style={ { zIndex: 0, pointerEvents: visible ? 'auto' : 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: shown } }>

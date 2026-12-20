@@ -585,21 +585,21 @@ app.append(Button({ type: 'secondary', children: 'Request changes', onClick: () 
   },
   {
     name: 'Modal',
-    about: 'In the middle of the screen over the dimmed page. update({ visible }) grows it in from 60% and sends it away, in place; focus goes in, and back to the button when it closes.',
-    code: `import { Button, Modal, Text, spawn } from '@nurvus/ui/respawn';
+    about: 'In the middle of the screen over the dimmed page. update({ visible }) grows it in from 60% and sends it away, in place; focus goes in, and back to the button when it closes. footer pins its buttons at its foot.',
+    code: `import { Button, Modal, Text } from '@nurvus/ui/respawn';
 
+const close = () => modal.update({ visible: false });
 const modal = Modal({
   title: 'Delete this note?',
   size: 'small',
   mountEl: document.body,
-  onClose: () => modal.update({ visible: false }),
-  children: spawn({
-    style: { display: 'flex', flexDirection: 'column', gap: '16px' },
-    children: [
-      Text({ as: 'p', variant: 'body', children: 'It goes from every device you sign in on.' }),
-      Button({ type: 'danger', children: 'Delete Note', onClick: () => modal.update({ visible: false }) }),
-    ],
-  }),
+  onClose: close,
+  children: Text({ as: 'p', variant: 'body', children: 'It goes from every device you sign in on.' }),
+  // Its buttons at its foot: the way out first, the action at the edge.
+  footer: [
+    Button({ type: 'secondary', children: 'Keep It', onClick: close }),
+    Button({ type: 'danger', children: 'Delete Note', onClick: close }),
+  ],
 });
 app.append(Button({ type: 'secondary', children: 'Delete Note…', onClick: () => modal.update({ visible: true }) }));`,
   },

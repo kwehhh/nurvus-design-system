@@ -328,7 +328,8 @@ export default function AccountPanelPage() {
         the theme section is <a href={ href('Patterns', 'Choose a theme') }>Choose a Theme</a>. It opens in a{ ' ' }
         <a href={ href('Components', 'Modal') }>Modal</a> (medium, 460 at most) named by the address, at every width:
         on a phone the Modal takes the screen&apos;s width, 16 from each edge (or put it in a{ ' ' }
-        <a href={ href('Components', 'Sheet') }>Sheet</a> there, rising from the foot). React:
+        <a href={ href('Components', 'Sheet') }>Sheet</a> there, rising from the foot). It has no <code>footer</code>: a
+        panel of settings has no one action, so each form keeps its two buttons in its own section. React:
       </p>
       <Example owner="Guide" code={ REACT } mode="static" lang="jsx" />
     </div>

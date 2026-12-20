@@ -4,9 +4,11 @@ A panel in the middle of the screen over the dimmed page, for something to read 
 It is a modal dialog: focus moves into it, Tab stays inside, Esc, its Close or a click on the page behind closes it, and focus goes back to the button that opened it. The page behind stops scrolling. A tall one scrolls inside. `size`: small (400 wide at most), medium (460, the default) or large (640). On a phone it takes the screen's width, 16 from each edge.
 
 **How it moves.** It opens by growing from 60% of its size, starting 40% of its own height lower and see-through, to where it rests, in 0.3s on the curve a Sheet rises on (`cubic-bezier(0.2, 0.8, 0.2, 1)`); it leaves lightly, sinking 12% and shrinking to 90% as it fades, in 0.2s, ease-in. The dimmed page fades with it. When the device asks for less motion it only fades, 0.15s in and 0.1s out. From WordMe.sh's account panel (John, 19 Dec 2026: "I want the modal to be like 60% size and about 40% vertically down from loading.. the loading speed is good", then, of it: "motion looks perfect... lets make this the default for NURVUS"). The numbers are one file, `src/styles/motion.json` (`@nurvus/ui/motion.json`), that the CSS and React Native both read.
+
+**Its buttons go in its `footer`**, as a [Sheet](#/Components/Sheet)'s do: the way out on the left, the action on the right, sharing the width, 12 apart, under a hairline across the modal. The footer stays put while what is above it scrolls, so the buttons are always in reach ([Patterns → Actions](#/Patterns/Actions)). What scrolls keeps 16 above the hairline, and 16 sit between the hairline and the buttons.
 ```jsx
 import React from 'react';
-import { Button, Layout, Modal, TextField } from '@nurvus/ui';
+import { Button, Modal, TextField } from '@nurvus/ui';
 
 const Rename = () => {
   const [open, setOpen] = React.useState(false);
@@ -14,14 +16,18 @@ const Rename = () => {
   return (
     <>
       <Button type="secondary" onClick={ () => setOpen(true) }>Rename the Board</Button>
-      <Modal visible={ open } onClose={ close } title="Rename the board">
-        <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
-          <TextField label="Name" placeholder="e.g. Kitchen notes" />
-          <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
+      <Modal
+        visible={ open }
+        onClose={ close }
+        title="Rename the board"
+        footer={ (
+          <>
             <Button type="secondary" onClick={ close }>Cancel</Button>
             <Button onClick={ close }>Save</Button>
-          </Layout>
-        </Layout>
+          </>
+        ) }
+      >
+        <TextField label="Name" placeholder="e.g. Kitchen notes" />
       </Modal>
     </>
   );
@@ -30,7 +36,7 @@ const Rename = () => {
 ```
 
 ```js respawn
-import { Button, Layout, Modal, TextField } from '@nurvus/ui/respawn';
+import { Button, Modal, TextField } from '@nurvus/ui/respawn';
 
 // Mounted on the page's body, closed; update({ visible }) grows it in and sends it away.
 const close = () => modal.update({ visible: false });
@@ -39,33 +45,22 @@ const modal = Modal({
   mountEl: document.body,
   onClose: close,
   title: 'Rename the board',
-  children: Layout({
-    display: 'flex',
-    flexDirection: 'column',
-    itemSpacing: 16,
-    children: [
-      TextField({ label: 'Name', placeholder: 'e.g. Kitchen notes' }),
-      Layout({
-        display: 'flex',
-        itemSpacing: 8,
-        justifyContent: 'flex-end',
-        children: [
-          Button({ type: 'secondary', onClick: close, children: 'Cancel' }),
-          Button({ onClick: close, children: 'Save' }),
-        ],
-      }),
-    ],
-  }),
+  children: TextField({ label: 'Name', placeholder: 'e.g. Kitchen notes' }),
+  // The way out on the left, the action on the right, at its foot.
+  footer: [
+    Button({ type: 'secondary', onClick: close, children: 'Cancel' }),
+    Button({ onClick: close, children: 'Save' }),
+  ],
 });
 
 document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Rename the Board' }));
 ```
 
 ### A Question
-`size="small"`: a question and its answers. The title asks it; the answers name what happens, the one that loses something first and in red, then the one that keeps it (Patterns › Writing).
+`size="small"`: a question and its answers. The title asks it; the answers name what happens: the one that keeps it first, then the one that loses something, in red, at the edge (Patterns › Writing, Patterns › Actions).
 ```jsx
 import React from 'react';
-import { Button, Layout, Modal, Text } from '@nurvus/ui';
+import { Button, Modal, Text } from '@nurvus/ui';
 
 const DeleteNote = () => {
   const [open, setOpen] = React.useState(false);
@@ -73,14 +68,19 @@ const DeleteNote = () => {
   return (
     <>
       <Button type="secondary" icon="delete" onClick={ () => setOpen(true) }>Delete Note…</Button>
-      <Modal visible={ open } onClose={ close } title="Delete this note?" size="small">
-        <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
-          <Text as="p" variant="body">It goes from every device you sign in on. It can't be undone.</Text>
-          <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
+      <Modal
+        visible={ open }
+        onClose={ close }
+        title="Delete this note?"
+        size="small"
+        footer={ (
+          <>
             <Button type="secondary" onClick={ close }>Keep It</Button>
             <Button type="danger" onClick={ close }>Delete Note</Button>
-          </Layout>
-        </Layout>
+          </>
+        ) }
+      >
+        <Text as="p" variant="body">It goes from every device you sign in on. It can't be undone.</Text>
       </Modal>
     </>
   );
@@ -89,7 +89,7 @@ const DeleteNote = () => {
 ```
 
 ```js respawn
-import { Button, Layout, Modal, Text } from '@nurvus/ui/respawn';
+import { Button, Modal, Text } from '@nurvus/ui/respawn';
 
 const close = () => modal.update({ visible: false });
 const modal = Modal({
@@ -98,33 +98,21 @@ const modal = Modal({
   onClose: close,
   title: 'Delete this note?',
   size: 'small',
-  children: Layout({
-    display: 'flex',
-    flexDirection: 'column',
-    itemSpacing: 16,
-    children: [
-      Text({ as: 'p', variant: 'body', children: 'It goes from every device you sign in on. It can\'t be undone.' }),
-      Layout({
-        display: 'flex',
-        itemSpacing: 8,
-        justifyContent: 'flex-end',
-        children: [
-          Button({ type: 'secondary', onClick: close, children: 'Keep It' }),
-          Button({ type: 'danger', onClick: close, children: 'Delete Note' }),
-        ],
-      }),
-    ],
-  }),
+  children: Text({ as: 'p', variant: 'body', children: 'It goes from every device you sign in on. It can\'t be undone.' }),
+  footer: [
+    Button({ type: 'secondary', onClick: close, children: 'Keep It' }),
+    Button({ type: 'danger', onClick: close, children: 'Delete Note' }),
+  ],
 });
 
 document.getElementById('app').append(Button({ type: 'secondary', icon: 'delete', onClick: () => modal.update({ visible: true }), children: 'Delete Note…' }));
 ```
 
 ### Without a Title
-With no `title` there is no head (no title, no Close): what it holds brings its own, as the [Account Panel](#/Patterns/Account%20panel)'s picture, address and Close do. Name it with a `label` (or `aria-labelledby` on words inside it), and give it a way out of its own; Esc and a click on the page behind still close it.
+With no `title` there is no head (no title, no Close): what it holds brings its own, as the [Account Panel](#/Patterns/Account%20panel)'s picture, address and Close do. Name it with a `label` (or `aria-labelledby` on words inside it), and give it a way out of its own, here a Close in its footer; Esc and a click on the page behind still close it.
 ```jsx
 import React from 'react';
-import { Button, Layout, Modal, Text } from '@nurvus/ui';
+import { Button, Modal, Text } from '@nurvus/ui';
 
 const Shortcuts = () => {
   const [open, setOpen] = React.useState(false);
@@ -132,13 +120,14 @@ const Shortcuts = () => {
   return (
     <>
       <Button type="secondary" onClick={ () => setOpen(true) }>Shortcuts</Button>
-      <Modal visible={ open } onClose={ close } label="Keyboard shortcuts" size="small">
-        <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
-          <Text as="p" variant="body">N starts a note, / searches, and ? shows this list.</Text>
-          <Layout display="flex" justifyContent="flex-end">
-            <Button type="secondary" onClick={ close }>Close</Button>
-          </Layout>
-        </Layout>
+      <Modal
+        visible={ open }
+        onClose={ close }
+        label="Keyboard shortcuts"
+        size="small"
+        footer={ <Button type="secondary" onClick={ close }>Close</Button> }
+      >
+        <Text as="p" variant="body">N starts a note, / searches, and ? shows this list.</Text>
       </Modal>
     </>
   );
@@ -147,7 +136,7 @@ const Shortcuts = () => {
 ```
 
 ```js respawn
-import { Button, Layout, Modal, Text } from '@nurvus/ui/respawn';
+import { Button, Modal, Text } from '@nurvus/ui/respawn';
 
 const close = () => modal.update({ visible: false });
 const modal = Modal({
@@ -156,20 +145,80 @@ const modal = Modal({
   onClose: close,
   label: 'Keyboard shortcuts',
   size: 'small',
+  children: Text({ as: 'p', variant: 'body', children: 'N starts a note, / searches, and ? shows this list.' }),
+  footer: Button({ type: 'secondary', onClick: close, children: 'Close' }),
+});
+
+document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Shortcuts' }));
+```
+
+### A Long One: Its Buttons Stay
+`size="large"` (640 wide at most), for a form. Taller than the screen, what it holds scrolls between the head and the footer; the title, its Close, Cancel and the action stay where they are.
+```jsx
+import React from 'react';
+import { Button, Layout, Modal, TextField } from '@nurvus/ui';
+
+const EditDetails = () => {
+  const [open, setOpen] = React.useState(false);
+  const close = () => setOpen(false);
+  return (
+    <>
+      <Button type="secondary" onClick={ () => setOpen(true) }>Edit Details</Button>
+      <Modal
+        visible={ open }
+        onClose={ close }
+        title="Edit details"
+        size="large"
+        footer={ (
+          <>
+            <Button type="secondary" onClick={ close }>Cancel</Button>
+            <Button onClick={ close }>Save Details</Button>
+          </>
+        ) }
+      >
+        <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
+          <TextField label="Title" placeholder="e.g. Front window sign" />
+          <TextField label="Address" placeholder="e.g. 12 Water St" />
+          <TextField label="Contact" placeholder="e.g. the shop's manager" />
+          <TextField label="What to photograph" multiline placeholder="e.g. the whole sign, then each corner close up" />
+          <TextField label="Notes for the runner" multiline placeholder="e.g. the gate code, where to park" />
+          <TextField label="Anything else" multiline placeholder="e.g. call before you go" />
+        </Layout>
+      </Modal>
+    </>
+  );
+};
+<EditDetails />
+```
+
+```js respawn
+import { Button, Layout, Modal, TextField } from '@nurvus/ui/respawn';
+
+const close = () => modal.update({ visible: false });
+const modal = Modal({
+  visible: false,
+  mountEl: document.body,
+  onClose: close,
+  title: 'Edit details',
+  size: 'large',
   children: Layout({
     display: 'flex',
     flexDirection: 'column',
     itemSpacing: 16,
     children: [
-      Text({ as: 'p', variant: 'body', children: 'N starts a note, / searches, and ? shows this list.' }),
-      Layout({
-        display: 'flex',
-        justifyContent: 'flex-end',
-        children: Button({ type: 'secondary', onClick: close, children: 'Close' }),
-      }),
+      TextField({ label: 'Title', placeholder: 'e.g. Front window sign' }),
+      TextField({ label: 'Address', placeholder: 'e.g. 12 Water St' }),
+      TextField({ label: 'Contact', placeholder: 'e.g. the shop\'s manager' }),
+      TextField({ label: 'What to photograph', multiline: true, placeholder: 'e.g. the whole sign, then each corner close up' }),
+      TextField({ label: 'Notes for the runner', multiline: true, placeholder: 'e.g. the gate code, where to park' }),
+      TextField({ label: 'Anything else', multiline: true, placeholder: 'e.g. call before you go' }),
     ],
   }),
+  footer: [
+    Button({ type: 'secondary', onClick: close, children: 'Cancel' }),
+    Button({ onClick: close, children: 'Save Details' }),
+  ],
 });
 
-document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Shortcuts' }));
+document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Edit Details' }));
 ```

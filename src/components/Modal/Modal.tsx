@@ -24,6 +24,11 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   size?: ModalSize;
   /** What it holds. A tall one scrolls inside the modal. */
   children?: React.ReactNode;
+  /**
+   * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
+   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   */
+  footer?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
   id?: string;
   /** Custom class name. */
@@ -36,7 +41,7 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
  * stays inside, Esc, its Close or a click on the page behind closes it, and focus goes back to the button that opened
  * it. The page behind stops scrolling. It opens by growing from 60% of its size, starting 40% of its own height lower,
  * in 0.3s, and leaves in 0.2s (a fade alone when the device asks for less motion). On a phone it takes the screen's
- * width, 16 from each edge.
+ * width, 16 from each edge. A footer (Cancel, then the action) stays at its foot while the rest scrolls, as a Sheet's.
  */
 export default function Modal({
   visible = false,
@@ -45,6 +50,7 @@ export default function Modal({
   label,
   size = 'medium',
   children,
+  footer,
   id,
   className,
   onKeyDown,
@@ -72,7 +78,7 @@ export default function Modal({
 
   const titleId = `${modalId}-title`;
   const modal = (
-    <div className={ classNames('modal-portal', CONSTANT.CLASS_PREFIX) } data-state={ state } data-size={ size }>
+    <div className={ classNames('modal-portal', CONSTANT.CLASS_PREFIX) } data-state={ state } data-size={ size } data-footer={ footer ? 'true' : undefined }>
       <div className={ classNames('modal-scrim', CONSTANT.CLASS_PREFIX) } aria-hidden="true" onClick={ () => onClose?.() } />
       <div
         ref={ ref }
@@ -93,6 +99,7 @@ export default function Modal({
           </div>
         ) : null }
         <div className="modal-body">{ children }</div>
+        { footer ? <div className="modal-footer">{ footer }</div> : null }
       </div>
     </div>
   );

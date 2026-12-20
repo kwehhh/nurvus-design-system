@@ -22,6 +22,11 @@ export interface ModalProps extends ElementProps {
   size?: 'small' | 'medium' | 'large';
   /** What it holds. */
   children?: Child;
+  /**
+   * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
+   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   */
+  footer?: Child;
   /** Appends it to this element when it is made, e.g. document.body. */
   mountEl?: Element;
   /** Its id; the title gets "<id>-title". */
@@ -50,7 +55,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
   const scrim = spawn({ className: classNames('modal-scrim', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', onClick: () => current.onClose?.() });
 
   const build = () => {
-    const { title, label, children, className, visible: _visible, size: _size, onClose: _onClose, id: _id, events, ...rest } = current;
+    const { title, label, children, footer, className, visible: _visible, size: _size, onClose: _onClose, id: _id, events, ...rest } = current;
     const titleId = `${modalId}-title`;
     return spawn<HTMLDivElement>({
       id: modalId,
@@ -79,6 +84,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
           }
           : null,
         { className: 'modal-body', children },
+        footer ? { className: 'modal-footer', children: footer } : null,
       ],
     });
   };
@@ -89,6 +95,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
   const sync = () => {
     portal.setAttribute('data-state', state);
     portal.setAttribute('data-size', current.size ?? 'medium');
+    if (current.footer) portal.setAttribute('data-footer', 'true'); else portal.removeAttribute('data-footer');
   };
   sync();
 
