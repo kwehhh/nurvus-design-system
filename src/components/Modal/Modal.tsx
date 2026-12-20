@@ -26,7 +26,7 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   children?: React.ReactNode;
   /**
    * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
-   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   * (Cancel, then Save), under a hairline: sharing the width on a phone, at the right edge from 640 wide up. Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
