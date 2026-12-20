@@ -109,7 +109,7 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
 // Menu.scss and metrics.json (copied, never retyped). Rows (metrics.json): small 28 (14/20 words, 4 above and below, 6
 // corners), medium 40 (16/24, 8, 12 corners), 12 at the right; 2 between two rows, dead (a press there opens nothing);
 // on a touch screen a small row takes a 24 line and 8 above and below (40). Words muted; under the pointer or a finger
-// surface-hover and the text colour; the current page accent-soft, the text colour at 500, and its mark: 'bar', a small
+// row-hover and the text colour, pressed row-pressed (each theme's own: 19 Dec 2026); the current page accent-soft, the text colour at 500, and its mark: 'bar', a small
 // accent bar beside it (4 × 18, 8 out, round 2; on the guide line 2 wide, the row's height less 2 at each end), or
 // 'outline', a 1px edge of the accent at 24% inside it. An icon 16, muted, 8 from the words, on the first line. A list's
 // first row 2 down, its last 8 above the next section, which is 8 further; a divider 8 above, a hairline, 8 below.
@@ -305,7 +305,7 @@ function NavGroup({ ctx, gid, title, href, items, nested }: { ctx: NavContext; g
       onPress={ () => toggle(gid) }
       style={ (state) => {
         const { hovered, pressed, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
-        return [{ width: TOGGLE, height: TOGGLE, borderRadius: 6, flexShrink: 0, backgroundColor: hovered || pressed ? colors['surface-hover'] : 'transparent' }, focused ? ring(colors) : null];
+        return [{ width: TOGGLE, height: TOGGLE, borderRadius: 6, flexShrink: 0, backgroundColor: pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent' }, focused ? ring(colors) : null];
       } }
     >
       { (state) => <Wings t={ t } color={ (state as typeof state & { hovered?: boolean }).hovered || state.pressed ? colors.text : colors['text-muted'] } at={ { left: TOGGLE / 2 } } /> }
@@ -388,7 +388,7 @@ function Title({ ctx, children, href, active = false, nested, expanded, onToggle
             paddingLeft: padLeft,
             paddingRight: padRight ?? rows.paddingEnd,
             borderRadius: rows.radius,
-            backgroundColor: active ? colors['accent-soft'] : hovered || pressed ? colors['surface-hover'] : 'transparent',
+            backgroundColor: active ? colors['accent-soft'] : pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent',
           },
           focused ? ring(colors) : null,
         ];
@@ -440,7 +440,7 @@ function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: 
       } }
       style={ (state) => {
         const { hovered, pressed, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
-        const lit = (hovered || pressed) && !(item.href === undefined && item.disabled);
+        const live = !(item.href === undefined && item.disabled);
         return [
           {
             paddingTop: rows.paddingY,
@@ -448,7 +448,7 @@ function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: 
             paddingLeft: padLeft,
             paddingRight: rows.paddingEnd,
             borderRadius: rows.radius,
-            backgroundColor: active ? colors['accent-soft'] : lit ? colors['surface-hover'] : 'transparent',
+            backgroundColor: active ? colors['accent-soft'] : live && pressed ? colors['row-pressed'] : live && hovered ? colors['row-hover'] : 'transparent',
           },
           item.icon ? { flexDirection: 'row', alignItems: 'flex-start', gap: 8 } : null,
           focused ? ring(colors) : null,
@@ -560,7 +560,7 @@ function ActionRow({ item, rows, colors, fonts }: { item: MenuItem; rows: Rows; 
             paddingLeft: TITLE_IN,
             paddingRight: rows.paddingEnd,
             borderRadius: rows.radius,
-            backgroundColor: (hovered || pressed) && !off ? colors['surface-hover'] : 'transparent',
+            backgroundColor: off ? 'transparent' : pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent',
           },
           end ? { flexDirection: 'row', alignItems: 'center', gap: 8 } : item.icon ? { flexDirection: 'row', alignItems: 'flex-start', gap: 8 } : null,
           focused ? ring(colors) : null,

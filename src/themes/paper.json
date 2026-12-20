@@ -26,6 +26,8 @@
     "bg-deep": "#EFEAE2",
     "surface": "#FFFFFF",
     "surface-hover": "#F4F1EB",
+    "row-hover": "rgba(22, 22, 22, 0.06)",
+    "row-pressed": "rgba(22, 22, 22, 0.12)",
     "border": "#DEDAD3",
     "border-strong": "#8A857D",
     "text": "#161616",

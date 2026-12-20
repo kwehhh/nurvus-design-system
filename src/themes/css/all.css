@@ -8,6 +8,8 @@
   --nv-bg-deep: #EEF0F4;
   --nv-surface: #F0F2F5;
   --nv-surface-hover: #E6E9EF;
+  --nv-row-hover: #E6E9EF;
+  --nv-row-pressed: #E6E9EF;
   --nv-border: #E2E5EB;
   --nv-border-strong: #838B9C;
   --nv-text: #242938;
@@ -50,6 +52,8 @@
   --nv-bg-deep: #FDEBDB;
   --nv-surface: #FFEFE4;
   --nv-surface-hover: #FFE3D4;
+  --nv-row-hover: #FFE3D4;
+  --nv-row-pressed: #FFD4BD;
   --nv-border: #F3DACB;
   --nv-border-strong: #A67F72;
   --nv-text: #2B1B3D;
@@ -92,6 +96,8 @@
   --nv-bg-deep: #EFEAE2;
   --nv-surface: #FFFFFF;
   --nv-surface-hover: #F4F1EB;
+  --nv-row-hover: rgba(22, 22, 22, 0.06);
+  --nv-row-pressed: rgba(22, 22, 22, 0.12);
   --nv-border: #DEDAD3;
   --nv-border-strong: #8A857D;
   --nv-text: #161616;
@@ -134,6 +140,8 @@
   --nv-bg-deep: #E9E7E1;
   --nv-surface: #FFFFFF;
   --nv-surface-hover: #F5F4F1;
+  --nv-row-hover: rgba(17, 17, 17, 0.06);
+  --nv-row-pressed: rgba(17, 17, 17, 0.12);
   --nv-border: #DCDAD4;
   --nv-border-strong: #85827B;
   --nv-text: #111111;
@@ -176,6 +184,8 @@
   --nv-bg-deep: #0C0D18;
   --nv-surface: #191B2E;
   --nv-surface-hover: #21243B;
+  --nv-row-hover: #21243B;
+  --nv-row-pressed: #21243B;
   --nv-border: #262A45;
   --nv-border-strong: #697195;
   --nv-text: #D6DEFF;
@@ -218,6 +228,8 @@
   --nv-bg-deep: #08090C;
   --nv-surface: #17181F;
   --nv-surface-hover: #1F2129;
+  --nv-row-hover: #1F2129;
+  --nv-row-pressed: #1F2129;
   --nv-border: #22242D;
   --nv-border-strong: #626676;
   --nv-text: #E7E9EE;
@@ -260,6 +272,8 @@
   --nv-bg-deep: #08090C;
   --nv-surface: #17181F;
   --nv-surface-hover: #1F2129;
+  --nv-row-hover: #1F2129;
+  --nv-row-pressed: #1F2129;
   --nv-border: #22242D;
   --nv-border-strong: #626676;
   --nv-text: #E7E9EE;
@@ -302,6 +316,8 @@
   --nv-bg-deep: #0F0913;
   --nv-surface: #24172A;
   --nv-surface-hover: #2E1E35;
+  --nv-row-hover: rgba(255, 138, 61, 0.08);
+  --nv-row-pressed: rgba(255, 138, 61, 0.14);
   --nv-border: #38253F;
   --nv-border-strong: #7D6385;
   --nv-text: #F3E6E0;
@@ -344,6 +360,8 @@
   --nv-bg-deep: #0A0612;
   --nv-surface: #1C1230;
   --nv-surface-hover: #26193F;
+  --nv-row-hover: #26193F;
+  --nv-row-pressed: #26193F;
   --nv-border: #2E2147;
   --nv-border-strong: #76619F;
   --nv-text: #ECE3FF;

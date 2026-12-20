@@ -19,7 +19,7 @@ Sections open and close with the chevron (or the whole heading, when it isn't a 
 
 **The section folds in the same 0.3s**, so its items and the chevron finish together; with reduced motion both jump. It was 0.2s, and the list stopped while the arrow still turned. John, 15 Dec 2026, choosing between the fold at 0.3s (the wings as he chose them) and every chevron sped up to 0.2s: "go with your recommendation". Anything else that folds open under the wings takes the same 0.3s.
 
-Under the pointer an item takes `surface-hover`. The current page's item answers too: the text's 8% over its accent-soft, so every item shows the pointer, the current one included (John, 8 Dec 2026, of a sidebar in a dark theme: "dosnt show a hover state").
+Under the pointer an item takes `row-hover`, and pressed `row-pressed`, a step more: roles each theme sets so they show on the panel the rows sit on (19 Dec 2026, John, of Dopamine's side menu: "The hover and pressed state are off"). Paper and Newsprint take the text at 6% and 12%, Dopamine its peach and a deeper one, Outworld its accent at 8% and 14%; the other themes their `surface-hover`, as before. The current page's item answers too: the text's 8% over its accent-soft, so every item shows the pointer, the current one included (John, 8 Dec 2026, of a sidebar in a dark theme: "dosnt show a hover state").
 ```jsx
 import { Layout, Menu } from '@nurvus/ui';
 

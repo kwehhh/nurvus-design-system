@@ -62,7 +62,8 @@ $menu-speed: 0.3s;
     text-decoration: none;
     cursor: pointer;
 
-    &:hover { background: var(--nv-surface-hover); }
+    &:hover { background: var(--nv-row-hover); }
+    &:active { background: var(--nv-row-pressed); }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
     &[data-active="true"] { background: var(--nv-accent-soft); }
   }
@@ -93,7 +94,8 @@ $menu-speed: 0.3s;
     color: var(--nv-text-muted);
     cursor: pointer;
 
-    &:hover { background: var(--nv-surface-hover); color: var(--nv-text); }
+    &:hover { background: var(--nv-row-hover); color: var(--nv-text); }
+    &:active { background: var(--nv-row-pressed); }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
   }
 
@@ -168,7 +170,14 @@ $menu-speed: 0.3s;
     &:disabled:hover,
     &[aria-disabled="true"]:hover { background: none; color: var(--nv-text-subtle); }
 
-    &:hover { background: var(--nv-surface-hover); color: var(--nv-text); }
+    // A row under the pointer, and pressed: their own roles, row-hover and row-pressed (19 Dec 2026, John, of
+    // Dopamine's side menu: "The hover and pressed state are off"; surface-hover was too faint on most panels, and a
+    // press looked like a hover). Each theme sets them: Paper and Newsprint the text, Dopamine its peach, Outworld
+    // its accent.
+    &:hover { background: var(--nv-row-hover); color: var(--nv-text); }
+    &:active { background: var(--nv-row-pressed); }
+    &:disabled:active,
+    &[aria-disabled="true"]:active { background: none; }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
 
     &[data-active="true"] {
@@ -181,6 +190,10 @@ $menu-speed: 0.3s;
     // a dark theme: "dosnt show a hover state"), so it answers the pointer as every other item does.
     &[data-active="true"]:hover {
       background-image: linear-gradient(color-mix(in srgb, var(--nv-text) 8%, transparent), color-mix(in srgb, var(--nv-text) 8%, transparent));
+    }
+    // ...and pressed, a step more (14%).
+    &[data-active="true"]:active {
+      background-image: linear-gradient(color-mix(in srgb, var(--nv-text) 14%, transparent), color-mix(in srgb, var(--nv-text) 14%, transparent));
     }
 
     // The current page's marker: its own small rounded bar beside the item

@@ -8,6 +8,8 @@
   --nv-bg-deep: #EFEAE2;
   --nv-surface: #FFFFFF;
   --nv-surface-hover: #F4F1EB;
+  --nv-row-hover: rgba(22, 22, 22, 0.06);
+  --nv-row-pressed: rgba(22, 22, 22, 0.12);
   --nv-border: #DEDAD3;
   --nv-border-strong: #8A857D;
   --nv-text: #161616;

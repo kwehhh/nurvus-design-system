@@ -8,6 +8,8 @@ export type ThemeRole =
   | 'bg-deep'
   | 'surface'
   | 'surface-hover'
+  | 'row-hover'
+  | 'row-pressed'
   | 'border'
   | 'border-strong'
   | 'text'
@@ -56,6 +58,8 @@ export const THEMES = {
       'bg-deep': '#EEF0F4',
       'surface': '#F0F2F5',
       'surface-hover': '#E6E9EF',
+      'row-hover': '#E6E9EF',
+      'row-pressed': '#E6E9EF',
       'border': '#E2E5EB',
       'border-strong': '#838B9C',
       'text': '#242938',
@@ -97,6 +101,8 @@ export const THEMES = {
       'bg-deep': '#FDEBDB',
       'surface': '#FFEFE4',
       'surface-hover': '#FFE3D4',
+      'row-hover': '#FFE3D4',
+      'row-pressed': '#FFD4BD',
       'border': '#F3DACB',
       'border-strong': '#A67F72',
       'text': '#2B1B3D',
@@ -138,6 +144,8 @@ export const THEMES = {
       'bg-deep': '#EFEAE2',
       'surface': '#FFFFFF',
       'surface-hover': '#F4F1EB',
+      'row-hover': 'rgba(22, 22, 22, 0.06)',
+      'row-pressed': 'rgba(22, 22, 22, 0.12)',
       'border': '#DEDAD3',
       'border-strong': '#8A857D',
       'text': '#161616',
@@ -179,6 +187,8 @@ export const THEMES = {
       'bg-deep': '#E9E7E1',
       'surface': '#FFFFFF',
       'surface-hover': '#F5F4F1',
+      'row-hover': 'rgba(17, 17, 17, 0.06)',
+      'row-pressed': 'rgba(17, 17, 17, 0.12)',
       'border': '#DCDAD4',
       'border-strong': '#85827B',
       'text': '#111111',
@@ -220,6 +230,8 @@ export const THEMES = {
       'bg-deep': '#0C0D18',
       'surface': '#191B2E',
       'surface-hover': '#21243B',
+      'row-hover': '#21243B',
+      'row-pressed': '#21243B',
       'border': '#262A45',
       'border-strong': '#697195',
       'text': '#D6DEFF',
@@ -261,6 +273,8 @@ export const THEMES = {
       'bg-deep': '#08090C',
       'surface': '#17181F',
       'surface-hover': '#1F2129',
+      'row-hover': '#1F2129',
+      'row-pressed': '#1F2129',
       'border': '#22242D',
       'border-strong': '#626676',
       'text': '#E7E9EE',
@@ -302,6 +316,8 @@ export const THEMES = {
       'bg-deep': '#08090C',
       'surface': '#17181F',
       'surface-hover': '#1F2129',
+      'row-hover': '#1F2129',
+      'row-pressed': '#1F2129',
       'border': '#22242D',
       'border-strong': '#626676',
       'text': '#E7E9EE',
@@ -343,6 +359,8 @@ export const THEMES = {
       'bg-deep': '#0F0913',
       'surface': '#24172A',
       'surface-hover': '#2E1E35',
+      'row-hover': 'rgba(255, 138, 61, 0.08)',
+      'row-pressed': 'rgba(255, 138, 61, 0.14)',
       'border': '#38253F',
       'border-strong': '#7D6385',
       'text': '#F3E6E0',
@@ -384,6 +402,8 @@ export const THEMES = {
       'bg-deep': '#0A0612',
       'surface': '#1C1230',
       'surface-hover': '#26193F',
+      'row-hover': '#26193F',
+      'row-pressed': '#26193F',
       'border': '#2E2147',
       'border-strong': '#76619F',
       'text': '#ECE3FF',
