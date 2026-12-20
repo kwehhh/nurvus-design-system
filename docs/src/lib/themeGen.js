@@ -337,6 +337,11 @@ export function generateColors({ brand, mode }, roles) {
     c[role] = oklchToHex({ l, c: chroma * k, h: b.h });
   });
 
+  // A row under the pointer and pressed (row-hover, row-pressed, 19 Dec 2026): surface-hover, as the hand-made themes
+  // John left as they were; Paper, Dopamine, Newsprint and Outworld have their own.
+  c['row-hover'] = c['surface-hover'];
+  c['row-pressed'] = c['surface-hover'];
+
   const m = dark ? 'dark' : 'light';
   Object.entries(STATUS).forEach(([role, [h, chroma]]) => { c[role] = oklchToHex({ l: STATUS_L[m], c: chroma, h }); });
   Object.entries(SYNTAX).forEach(([role, offset]) => {
