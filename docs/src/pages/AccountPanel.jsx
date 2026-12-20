@@ -1,5 +1,5 @@
 import React from 'react';
-import { Avatar, Button, Icon, OptionCard, Progress, Tag, TextField, ThemeSwatch } from '@nurvus/ui';
+import { Avatar, Button, Dialog, Icon, OptionCard, Progress, Tag, TextField, ThemeSwatch } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
@@ -37,10 +37,14 @@ function Section({ id, icon, title, aside, tone, label, children }) {
 /**
  * The panel as WordMe.sh has it, from NURVUS's parts: who, what they use, how it looks, what's coming, then the ways out
  * (sign out, password, delete), each in its own section. Everything works but nothing is kept. `stage` freezes the
- * theme around it; `open` shows a form already open (for the light and dark pictures).
+ * theme around it; `open` shows a form already open (for the light and dark pictures). With `onClose` it is the
+ * inside of a Dialog (the Dialog is the dialog, named by the address), Close calls it, and the theme is the
+ * Dialog's (`theme`, `onTheme`).
  */
-function AccountPanel({ id, stage, open = null }) {
-  const [theme, setTheme] = React.useState(null);
+function AccountPanel({ id, stage, open = null, onClose, theme: dialogTheme = null, onTheme }) {
+  const [ownTheme, setOwnTheme] = React.useState(null);
+  const theme = onTheme ? dialogTheme : ownTheme;
+  const setTheme = onTheme || setOwnTheme;
   const [listed, setListed] = React.useState(false);
   const [signedOut, setSignedOut] = React.useState(false);
   const [form, setForm] = React.useState(open);
@@ -56,88 +60,111 @@ function AccountPanel({ id, stage, open = null }) {
     setSaid('Password changed. This device stays signed in; your other devices are signed out.');
   };
 
+  const inside = (
+    <>
+      <header className="ap-header">
+        <Avatar name="You" size="large" />
+        <div className="ap-who">
+          <div className="ap-email" id={ `${id}-who` }>you@example.com</div>
+          <div className="ap-plan">Free plan</div>
+        </div>
+        <Button type="ghost" size="small" onClick={ onClose }>Close</Button>
+      </header>
+
+      <Section id={ `${id}-storage` } icon="folder" title="Storage" aside={ <span className="ap-value">38 MB of 100 MB used</span> }>
+        <Progress percent={ 38 } label="Storage used" hideLabel valueText="38 MB of 100 MB" />
+        <p className="ap-note">12 pictures · 40 notes. Pictures take nearly all the space.</p>
+      </Section>
+
+      <Section id={ `${id}-theme` } icon="palette" title="Light Theme">
+        <div className="ap-themes" role="radiogroup" aria-labelledby={ `${id}-theme-h` }>
+          <OptionCard emphasis="outline" name={ `${id}-theme` } value="surprise" media={ <ThemeSwatch theme={ IDS } /> }
+            title="Surprise me" description="A different one each visit" checked={ theme === null } onChange={ () => setTheme(null) } />
+          { THEMES.map(([t, name, hint]) => (
+            <OptionCard key={ t } emphasis="outline" name={ `${id}-theme` } value={ t } media={ <ThemeSwatch theme={ t } /> }
+              title={ name } description={ hint } checked={ theme === t } onChange={ setTheme } />
+          )) }
+        </div>
+        <p className="ap-note" aria-live="polite">{ theme ? 'Saved with your account, so every device you sign in on uses it.' : 'Pick one to keep it. Dark mode always uses Outworld.' }</p>
+      </Section>
+
+      <Section id={ `${id}-plus` } icon="sparkles" title="Plus" aside={ <Tag tone="warning">Coming soon</Tag> }>
+        <p className="ap-note ap-note--lead">More space for pictures. Paid plans aren&apos;t open yet.</p>
+        <div className="ap-actions">
+          { listed
+            ? <p className="ap-note" role="status">You&apos;re on the list. We&apos;ll email you when Plus opens.</p>
+            : <Button type="secondary" size="small" icon="mail" onClick={ () => setListed(true) }>Email Me When It Opens</Button> }
+        </div>
+      </Section>
+
+      <Section id={ `${id}-out` } label="Sign Out">
+        <div className="ap-actions">
+          <Button type="secondary" size="small" icon="sign-out" onClick={ () => setSignedOut(true) }>Sign Out</Button>
+          <p className="ap-note" role="status">{ signedOut ? 'Signed out (not really: this is an example).' : 'Your notes stay on the server; this device’s copy is removed.' }</p>
+        </div>
+      </Section>
+
+      <Section id={ `${id}-password` } label="Password">
+        { form === 'password' ? (
+          <form className="ap-form" onSubmit={ changePassword } noValidate>
+            <TextField label="Current password" type="password" name="current" autoComplete="current-password" size="small" />
+            <TextField label="New password" type="password" name="new" autoComplete="new-password" size="small" hint="At least 8 characters" error={ error || undefined } />
+            <div className="ap-actions">
+              <Button type="ghost" size="small" htmlType="button" onClick={ close }>Keep It</Button>
+              <Button type="primary" size="small" htmlType="submit">Change Password</Button>
+            </div>
+          </form>
+        ) : (
+          <div className="ap-actions">
+            <Button type="secondary" size="small" icon="lock" onClick={ () => { setSaid(''); setForm('password'); } }>Change Password…</Button>
+            { said ? <p className="ap-note" role="status">{ said }</p> : null }
+          </div>
+        ) }
+      </Section>
+
+      <Section id={ `${id}-delete` } label="Delete Account" tone="danger">
+        { form === 'delete' ? (
+          <form className="ap-form" onSubmit={ (e) => { e.preventDefault(); close(); } } noValidate>
+            <p className="ap-ask">Delete your account?</p>
+            <p className="ap-note ap-note--lead">This deletes your account, every note and picture on the server, and the copy on this device. It can&apos;t be undone.</p>
+            <TextField label="Your password, to confirm" type="password" name="confirm" autoComplete="current-password" size="small" />
+            <div className="ap-actions">
+              <Button type="ghost" size="small" htmlType="button" onClick={ close }>Keep My Account</Button>
+              <Button type="danger" size="small" htmlType="submit">Delete My Account</Button>
+            </div>
+          </form>
+        ) : (
+          <div className="ap-actions">
+            <Button type="ghost" tone="danger" size="small" icon="delete" onClick={ () => setForm('delete') }>Delete Account…</Button>
+          </div>
+        ) }
+      </Section>
+    </>
+  );
+  if (onClose) return inside;
   return (
     <div className="ap-stage" data-theme={ stage || theme || undefined }>
-      <div className="ap-panel" role="dialog" aria-labelledby={ `${id}-who` }>
-        <header className="ap-header">
-          <Avatar name="You" size="large" />
-          <div className="ap-who">
-            <div className="ap-email" id={ `${id}-who` }>you@example.com</div>
-            <div className="ap-plan">Free plan</div>
-          </div>
-          <Button type="ghost" size="small">Close</Button>
-        </header>
-
-        <Section id={ `${id}-storage` } icon="folder" title="Storage" aside={ <span className="ap-value">38 MB of 100 MB used</span> }>
-          <Progress percent={ 38 } label="Storage used" hideLabel valueText="38 MB of 100 MB" />
-          <p className="ap-note">12 pictures · 40 notes. Pictures take nearly all the space.</p>
-        </Section>
-
-        <Section id={ `${id}-theme` } icon="palette" title="Light Theme">
-          <div className="ap-themes" role="radiogroup" aria-labelledby={ `${id}-theme-h` }>
-            <OptionCard emphasis="outline" name={ `${id}-theme` } value="surprise" media={ <ThemeSwatch theme={ IDS } /> }
-              title="Surprise me" description="A different one each visit" checked={ theme === null } onChange={ () => setTheme(null) } />
-            { THEMES.map(([t, name, hint]) => (
-              <OptionCard key={ t } emphasis="outline" name={ `${id}-theme` } value={ t } media={ <ThemeSwatch theme={ t } /> }
-                title={ name } description={ hint } checked={ theme === t } onChange={ setTheme } />
-            )) }
-          </div>
-          <p className="ap-note" aria-live="polite">{ theme ? 'Saved with your account, so every device you sign in on uses it.' : 'Pick one to keep it. Dark mode always uses Outworld.' }</p>
-        </Section>
-
-        <Section id={ `${id}-plus` } icon="sparkles" title="Plus" aside={ <Tag tone="warning">Coming soon</Tag> }>
-          <p className="ap-note ap-note--lead">More space for pictures. Paid plans aren&apos;t open yet.</p>
-          <div className="ap-actions">
-            { listed
-              ? <p className="ap-note" role="status">You&apos;re on the list. We&apos;ll email you when Plus opens.</p>
-              : <Button type="secondary" size="small" icon="mail" onClick={ () => setListed(true) }>Email Me When It Opens</Button> }
-          </div>
-        </Section>
-
-        <Section id={ `${id}-out` } label="Sign Out">
-          <div className="ap-actions">
-            <Button type="secondary" size="small" icon="sign-out" onClick={ () => setSignedOut(true) }>Sign Out</Button>
-            <p className="ap-note" role="status">{ signedOut ? 'Signed out (not really: this is an example).' : 'Your notes stay on the server; this device’s copy is removed.' }</p>
-          </div>
-        </Section>
-
-        <Section id={ `${id}-password` } label="Password">
-          { form === 'password' ? (
-            <form className="ap-form" onSubmit={ changePassword } noValidate>
-              <TextField label="Current password" type="password" name="current" autoComplete="current-password" size="small" />
-              <TextField label="New password" type="password" name="new" autoComplete="new-password" size="small" hint="At least 8 characters" error={ error || undefined } />
-              <div className="ap-actions">
-                <Button type="ghost" size="small" htmlType="button" onClick={ close }>Keep It</Button>
-                <Button type="primary" size="small" htmlType="submit">Change Password</Button>
-              </div>
-            </form>
-          ) : (
-            <div className="ap-actions">
-              <Button type="secondary" size="small" icon="lock" onClick={ () => { setSaid(''); setForm('password'); } }>Change Password…</Button>
-              { said ? <p className="ap-note" role="status">{ said }</p> : null }
-            </div>
-          ) }
-        </Section>
-
-        <Section id={ `${id}-delete` } label="Delete Account" tone="danger">
-          { form === 'delete' ? (
-            <form className="ap-form" onSubmit={ (e) => { e.preventDefault(); close(); } } noValidate>
-              <p className="ap-ask">Delete your account?</p>
-              <p className="ap-note ap-note--lead">This deletes your account, every note and picture on the server, and the copy on this device. It can&apos;t be undone.</p>
-              <TextField label="Your password, to confirm" type="password" name="confirm" autoComplete="current-password" size="small" />
-              <div className="ap-actions">
-                <Button type="ghost" size="small" htmlType="button" onClick={ close }>Keep My Account</Button>
-                <Button type="danger" size="small" htmlType="submit">Delete My Account</Button>
-              </div>
-            </form>
-          ) : (
-            <div className="ap-actions">
-              <Button type="ghost" tone="danger" size="small" icon="delete" onClick={ () => setForm('delete') }>Delete Account…</Button>
-            </div>
-          ) }
-        </Section>
-      </div>
+      <div className="ap-panel" role="dialog" aria-labelledby={ `${id}-who` }>{ inside }</div>
     </div>
+  );
+}
+
+/**
+ * The panel as an app opens it (19 Dec 2026): from a button, in a Dialog (medium, 460 at most), named by the address.
+ * It grows in from 60% of its size, 40% of its height lower, NURVUS's dialog motion (John, of WordMe.sh's: "motion
+ * looks perfect... lets make this the default for NURVUS"). A theme picked in it turns the Dialog.
+ */
+function OpenAccountPanel({ id }) {
+  const [shown, setShown] = React.useState(false);
+  const [theme, setTheme] = React.useState(null);
+  const close = () => setShown(false);
+  return (
+    <>
+      <Button type="secondary" icon="user" onClick={ () => setShown(true) }>Open the Panel</Button>
+      <Dialog visible={ shown } onClose={ close } aria-labelledby={ `${id}-who` } data-theme={ theme || undefined }>
+        <AccountPanel id={ id } onClose={ close } theme={ theme } onTheme={ setTheme } />
+      </Dialog>
+    </>
   );
 }
 
@@ -150,7 +177,7 @@ const ORDER = [
 ];
 
 const MEASURES = [
-  ['The panel', '460 wide at most; 16 in, 24 on a wide screen', 'One column that reads top to bottom; full width on a phone (a Sheet there).'],
+  ['The panel', 'A Dialog, medium: 460 wide at most; 16 in, 24 on a wide screen', 'One column that reads top to bottom. On a phone the Dialog takes the screen\u2019s width, 16 from each edge.'],
   ['Between sections', 'A 1px border, 16 above and below', 'Each section is one subject. The border is the page’s own, so it never fights the content.'],
   ['A section’s heading', '16, 600, an icon 16 and 8 from it', 'Its name and its icon. A value about it (38 MB of 100 MB used) goes at the right of the same line, 14 muted. The ways out have none: their button says it.'],
   ['The theme cards', 'One across, 8 apart', 'OptionCard, outline, with a ThemeSwatch (Choose a Theme). A 460 panel is too narrow for two: the words would break.'],
@@ -160,7 +187,7 @@ const MEASURES = [
   ['Buttons', 'small (32), secondary; danger only inside the confirm', 'A panel of settings has no one main action: every button is the same weight until one is asked for.'],
 ];
 
-const REACT = `import { Avatar, Button, Icon, Progress, Tag } from '@nurvus/ui';
+const REACT = `import { Avatar, Button, Dialog, Icon, Progress, Tag } from '@nurvus/ui';
 
 function Section({ id, icon, title, aside, children }) {
   return (
@@ -174,9 +201,10 @@ function Section({ id, icon, title, aside, children }) {
   );
 }
 
-function AccountPanel({ user, used, limit, onClose, onSignOut }) {
+// Opened from the person's picture: <AccountPanel open={ open } onClose={ () => setOpen(false) } … />
+function AccountPanel({ user, used, limit, open, onClose, onSignOut }) {
   return (
-    <div role="dialog" aria-labelledby="account-who" className="account-panel">
+    <Dialog visible={ open } onClose={ onClose } aria-labelledby="account-who">
       <header className="account-header">
         <Avatar name={ user.name } src={ user.photo } size="large" />
         <div className="account-who">
@@ -196,7 +224,7 @@ function AccountPanel({ user, used, limit, onClose, onSignOut }) {
         <Button type="secondary" size="small" icon="sign-out" onClick={ onSignOut }>Sign Out</Button>
       </section>
       {/* Password, then Delete Account (last, tone="danger"): each opens its form in place */}
-    </div>
+    </Dialog>
   );
 }
 
@@ -219,8 +247,12 @@ export default function AccountPanelPage() {
       <h2 className="gd-h2">Try It</h2>
       <p className="gd-p">
         Everything works and nothing is kept: pick a theme and the panel turns into it, join the list, open Change
-        Password or Delete Account and back out with Keep It.
+        Password or Delete Account and back out with Keep It. <strong>Open the Panel</strong> opens it as an app does, in
+        a <a href={ href('Components', 'Dialog') }>Dialog</a>: it grows in from 60% of its size, starting 40% of its
+        height lower (John, 19 Dec 2026, of WordMe.sh&apos;s: &ldquo;motion looks perfect... lets make this the default
+        for NURVUS&rdquo;). Under it, the same panel in the page, to read.
       </p>
+      <div className="ap-open"><OpenAccountPanel id="ap-open" /></div>
       <AccountPanel id="ap-try" />
 
       <h2 className="gd-h2">The Order, Top to Bottom</h2>
@@ -293,8 +325,10 @@ export default function AccountPanelPage() {
         From NURVUS&apos;s parts: <a href={ href('Components', 'Avatar') }>Avatar</a>,{ ' ' }
         <a href={ href('Components', 'Progress') }>Progress</a>, <a href={ href('Components', 'Tag') }>Tag</a>,{ ' ' }
         <a href={ href('Components', 'Button') }>Button</a> and <a href={ href('Components', 'TextField') }>TextField</a>;
-        the theme section is <a href={ href('Patterns', 'Choose a theme') }>Choose a Theme</a>. On a phone, put it in a{ ' ' }
-        <a href={ href('Components', 'Sheet') }>Sheet</a>. React:
+        the theme section is <a href={ href('Patterns', 'Choose a theme') }>Choose a Theme</a>. It opens in a{ ' ' }
+        <a href={ href('Components', 'Dialog') }>Dialog</a> (medium, 460 at most) named by the address, at every width:
+        on a phone the Dialog takes the screen&apos;s width, 16 from each edge (or put it in a{ ' ' }
+        <a href={ href('Components', 'Sheet') }>Sheet</a> there, rising from the foot). React:
       </p>
       <Example owner="Guide" code={ REACT } mode="static" lang="jsx" />
     </div>
