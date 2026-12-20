@@ -1,5 +1,10 @@
+@use "sass:map";
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+// Sizes: from metrics.json (the one copy), through tools/build-tokens.js: the zoom field is a small TextField's box.
+@import "../../styles/metrics.scss";
+
+$zoom-field: map.get($text-field-sizes, "small");
 
 // Full screen, over everything: a bar at the top (where it is, zoom, the
 // actions, Close), the photo filling the rest, and the arrows at its sides.
@@ -49,11 +54,70 @@
     margin-left: auto;
   }
 
+  // The zoom, a field (John, 19 Dec 2026: "click 200% and it is an input and you can choose your precent, just like image
+  // slicer"): at rest it reads as the words it was; on hover, and while it has focus, it is a small TextField's box (32
+  // tall, 8 round, the accent edge doubled inside for focus), so it says it can be typed in. 64 wide holds "137.42%".
   .image-viewer-zoom {
-    min-width: 3.5em;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
+    box-sizing: border-box;
+    flex: none;
+    width: $--space--64;
+    height: map.get($zoom-field, "height");
+    margin: 0;
+    padding: 0 $--space--4;
+    border: 1px solid transparent;
+    border-radius: map.get($zoom-field, "radius");
+    background: transparent;
     color: var(--nv-text-muted);
+    font: inherit;
+    font-size: map.get($zoom-field, "font-size");
+    line-height: map.get($zoom-field, "line-height");
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover:not(:disabled) {
+      border-color: var(--nv-border-strong);
+      background: var(--nv-bg);
+      color: var(--nv-text);
+      cursor: text;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--nv-accent);
+      box-shadow: inset 0 0 0 1px var(--nv-accent);
+      background: var(--nv-bg);
+      color: var(--nv-text);
+    }
+
+    &:disabled { opacity: $disabled-opacity; }
+
+    // On a touch screen the words are 16px, or iPhone zooms the page in when the field takes focus (as TextField's).
+    @media (pointer: coarse) { font-size: $text-field-touch-font-size; }
+  }
+
+  // The zoom said out loud as it changes (the field is not a live region): unseen.
+  .image-viewer-zoom-said {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // The zoom slider (John, 19 Dec 2026: "I want a slider to zoom in and out as well"), between − and +: 8rem, so each of
+  // its 63 steps (tenths of a doubling, 10% to 800%) is 2px of track. Off the space scale (it stops at 64): a track's
+  // length is its own, as a Slider's is wherever it is put. Where the bar has no room, a phone, it is not drawn: a pinch
+  // zooms there, and the field and − + stay.
+  .image-viewer-zoom-slider {
+    flex: none;
+    width: 8rem;
+  }
+
+  @media (max-width: 40rem) {
+    .image-viewer-zoom-slider { display: none; }
   }
 
   .image-viewer-stage {

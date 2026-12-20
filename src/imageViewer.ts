@@ -77,9 +77,51 @@ export function pictureScaleOf(view: ImageView, fit: ImageView): number {
   return view.scale * fit.scale;
 }
 
-/** "200%". */
+/**
+ * The zoom in percent, as the zoom field writes it: up to two decimals, and only when they say something ("200",
+ * "73.66"), Image Slicer's formatZoomPercent. − and + land on round steps; the wheel and the slider land anywhere, and the
+ * field's value is what is set if it is typed back, so a rounded "74" would become the zoom.
+ */
+export function zoomPercentText(scale: number): string {
+  if (!Number.isFinite(scale)) return '100';
+  return String(Math.round(scale * 10000) / 100);
+}
+
+/** "200%", "73.66%". */
 export function percentOf(view: ImageView): string {
-  return `${Math.round(view.scale * 100)}%`;
+  return `${zoomPercentText(view.scale)}%`;
+}
+
+/**
+ * The scale typed into the zoom field ("250", "250%", " 73.5 % "), kept inside 10% to 800%; null for anything that is
+ * not a number above 0, which leaves the zoom as it was.
+ */
+export function parseZoomPercent(text: string): number | null {
+  const raw = text.trim().replace(/%$/, '').trim();
+  if (raw === '') return null;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return Math.min(Math.max(n / 100, MIN_ZOOM), MAX_ZOOM);
+}
+
+/**
+ * The zoom slider's range, in tenths of a doubling: 0 is 100%, 10 is 200%, -10 is 50%, so a step of the slider is the
+ * same change anywhere along it (about 7%, a × of 2^0.1) and 100% sits where 10% and 800% put it, not crowded at one end.
+ * Its ends are 10% and 800%; every one of − and +'s steps is on it.
+ */
+export const ZOOM_SLIDER = { min: -33, max: 30, step: 1 } as const;
+
+/** Where a scale sits on the zoom slider. */
+export function zoomSliderAt(scale: number): number {
+  if (!(scale > 0)) return 0;
+  return Math.min(ZOOM_SLIDER.max, Math.max(ZOOM_SLIDER.min, Math.round(Math.log2(scale) * 10)));
+}
+
+/** The scale at a place on the zoom slider; its ends are 10% and 800% exactly. */
+export function zoomOfSlider(value: number): number {
+  if (value <= ZOOM_SLIDER.min) return MIN_ZOOM;
+  if (value >= ZOOM_SLIDER.max) return MAX_ZOOM;
+  return 2 ** (value / 10);
 }
 
 /** A command a key asks for. */

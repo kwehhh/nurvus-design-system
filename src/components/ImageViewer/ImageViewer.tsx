@@ -1,15 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Button from '../Button/Button';
 import ImageFallback from '../ImageFallback/ImageFallback';
 import Kbd from '../Kbd/Kbd';
+import Slider from '../Slider/Slider';
 import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, fitPicture, percentOf, pictureScaleOf, pictureTransformOf, stepZoom,
-  keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt,
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, ZOOM_SLIDER, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf,
+  pictureTransformOf, stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomOfSlider, zoomPercentText, zoomSliderAt,
 } from '../../imageViewer';
 import './ImageViewer.scss';
 
@@ -75,8 +76,65 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 }
 
 /**
+ * The zoom as a field (John, 19 Dec 2026: "I want to be able to click 200% and it is an input and you can choose your
+ * precent, just like image slicer"), Image Slicer's ZoomControls: it reads "200%"; taking focus it drops the % and
+ * selects it all, so a number typed replaces it; Enter, Tab or a click away sets it (10% to 800%), about the photo's
+ * middle; Esc leaves the zoom as it was. Enter and Esc then hand focus to the viewer, so its keys work at once and a second
+ * Esc closes it. Only what was typed is set: focus and leave again and the zoom doesn't move (Image Slicer: at 73.664%,
+ * a click in and out had set 73.66%). What is set is read from the field itself, never a state a render behind it.
+ */
+function ZoomField({ scale, disabled, onZoom, onDone }: { scale: number; disabled: boolean; onZoom: (scale: number) => void; onDone: () => void }) {
+  const text = zoomPercentText(scale);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState('');
+  const ref = useRef<HTMLInputElement>(null);
+  // Refs, not state: blur runs in the same moment as the key or the click that causes it, before a render.
+  const typed = useRef(false);
+  const abandoned = useRef(false);
+  const byMouse = useRef(false);
+  // Select it all as editing starts (from the keyboard, in the same commit as the % going, so nothing typed lands between).
+  useLayoutEffect(() => {
+    if (editing && document.activeElement === ref.current) ref.current?.select();
+  }, [editing]);
+  return (
+    <input
+      ref={ ref }
+      type="text"
+      className="image-viewer-zoom"
+      inputMode="decimal"
+      autoComplete="off"
+      aria-label="Zoom percent"
+      disabled={ disabled }
+      value={ editing ? draft : `${text}%` }
+      onChange={ (e) => { typed.current = true; setDraft(e.target.value); } }
+      // A click puts a caret where it lands, after focus has selected it all: the press that focuses it selects it again.
+      onMouseDown={ (e) => { if (document.activeElement !== e.currentTarget) byMouse.current = true; } }
+      onMouseUp={ (e) => { if (byMouse.current) { byMouse.current = false; e.preventDefault(); e.currentTarget.select(); } } }
+      onFocus={ () => { typed.current = false; abandoned.current = false; setDraft(text); setEditing(true); } }
+      onBlur={ (e) => {
+        const next = typed.current && !abandoned.current ? parseZoomPercent(e.currentTarget.value) : null;
+        typed.current = false;
+        abandoned.current = false;
+        byMouse.current = false;
+        setEditing(false);
+        setDraft('');
+        if (next !== null) onZoom(next);
+      } }
+      onKeyDown={ (e) => {
+        if (e.key !== 'Enter' && e.key !== 'Escape') return;
+        // The field's own: Esc here leaves the zoom as it was, and doesn't close the viewer.
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.key === 'Escape') abandoned.current = true;
+        onDone();
+      } }
+    />
+  );
+}
+
+/**
  * Photos, full screen, to look at closely: zoom in where you click and drag
- * to move around; − and + and Fit in the bar; ← → for the next photo, or a
+ * to move around; − and +, a zoom slider, the zoom as a field to type a percent in, and Fit in the bar; ← → for the next photo, or a
  * click on one in the strip along the bottom; keys for everything (? shows them). A modal dialog: Tab stays inside, Esc
  * closes, and focus goes back to what opened it.
  *
@@ -330,8 +388,21 @@ export default function ImageViewer({
           { all ? null : (
             <>
               <Button type="ghost" tone="muted" icon="zoom-out" aria-label="Zoom out" disabled={ missing || view.scale <= MIN_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, -1)) } />
-              <output className="image-viewer-zoom" aria-live="polite">{ percentOf(view) }</output>
+              <Slider
+                className="image-viewer-zoom-slider"
+                label="Zoom"
+                hideLabel
+                min={ ZOOM_SLIDER.min }
+                max={ ZOOM_SLIDER.max }
+                step={ ZOOM_SLIDER.step }
+                value={ zoomSliderAt(view.scale) }
+                format={ () => percentOf(view) }
+                disabled={ missing }
+                onChange={ (value) => zoomTo(zoomOfSlider(value)) }
+              />
               <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ missing || view.scale >= MAX_ZOOM } onClick={ () => zoomTo(stepZoom(view.scale, 1)) } />
+              <ZoomField scale={ view.scale } disabled={ missing } onZoom={ (scale) => zoomTo(scale) } onDone={ () => dialogRef.current?.focus({ preventScroll: true }) } />
+              <output className="image-viewer-zoom-said" aria-live="polite">{ percentOf(view) }</output>
               <Button type="ghost" size="small" disabled={ missing || atFit } onClick={ () => setView(FIT) }>Fit</Button>
             </>
           ) }

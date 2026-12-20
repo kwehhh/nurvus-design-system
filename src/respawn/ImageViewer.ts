@@ -3,12 +3,14 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, clampView, fitPicture, percentOf, pictureScaleOf, pictureTransformOf, stepZoom,
-  keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt,
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, ZOOM_SLIDER, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf,
+  pictureTransformOf, stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomOfSlider, zoomPercentText, zoomSliderAt,
 } from '../imageViewer';
+import { sliderAt } from '../slider';
 import Button from './Button';
 import ImageFallback from './ImageFallback';
 import Kbd from './Kbd';
+import Slider from './Slider';
 import Title from './Title';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
@@ -66,7 +68,7 @@ export interface ImageViewerProps extends ElementProps {
 
 /**
  * Photos, full screen, to look at closely: the same markup and keys as the
- * React ImageViewer. Zooming and dragging change the photo in place; a new
+ * React ImageViewer (the zoom field and the zoom slider among them). Zooming and dragging change the photo in place; a new
  * index (update) starts at Fit. A photo that can't be loaded shows ImageFallback in its place, as the React one does.
  */
 export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement<HTMLDivElement, ImageViewerProps> {
@@ -102,7 +104,45 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const go = (step: 1 | -1) => { if (images.length > 1) onIndexChange?.((index + step + images.length) % images.length); };
 
     const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: missing || FIT.scale <= MIN_ZOOM, onClick: () => zoomTo(stepZoom(view.scale, -1)) });
-    const readout = spawn({ tag: 'output', className: 'image-viewer-zoom', 'aria-live': 'polite', children: percentOf(FIT) });
+    // The zoom as a field, as the React one's ZoomField (see there): "200%"; focus selects the number, Enter, Tab or a click
+    // away sets what was typed, Esc leaves it. Read from the field itself.
+    let editing = false;
+    let typed = false;
+    let abandoned = false;
+    let byMouse = false;
+    const field = spawn<HTMLInputElement>({
+      tag: 'input', type: 'text', className: 'image-viewer-zoom', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Zoom percent', value: percentOf(FIT), disabled: missing,
+    });
+    field.addEventListener('mousedown', () => { if (document.activeElement !== field) byMouse = true; });
+    field.addEventListener('mouseup', (event) => { if (byMouse) { byMouse = false; event.preventDefault(); field.select(); } });
+    field.addEventListener('focus', () => { editing = true; typed = false; abandoned = false; field.value = zoomPercentText(view.scale); field.select(); });
+    field.addEventListener('input', () => { typed = true; });
+    field.addEventListener('blur', () => {
+      const next = typed && !abandoned ? parseZoomPercent(field.value) : null;
+      editing = false;
+      typed = false;
+      abandoned = false;
+      byMouse = false;
+      if (next !== null) zoomTo(next);
+      else field.value = percentOf(view);
+    });
+    field.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== 'Escape') return;
+      // The field's own: Esc here leaves the zoom as it was, and doesn't close the viewer; focus goes to the viewer.
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.key === 'Escape') abandoned = true;
+      root.focus({ preventScroll: true });
+    });
+    // Read out as it changes (the field is not a live region): unseen.
+    const readout = spawn({ tag: 'output', className: 'image-viewer-zoom-said', 'aria-live': 'polite', children: percentOf(FIT) });
+    // The slider, in tenths of a doubling (ZOOM_SLIDER), about the photo's middle. Kept in step in place by show(): an
+    // update() would make a new one, and a drag or the focus on it would be lost.
+    const zoomSlider = Slider({
+      className: 'image-viewer-zoom-slider', label: 'Zoom', hideLabel: true, min: ZOOM_SLIDER.min, max: ZOOM_SLIDER.max, step: ZOOM_SLIDER.step,
+      value: zoomSliderAt(FIT.scale), format: (value: number) => `${zoomPercentText(zoomOfSlider(value))}%`, disabled: missing,
+      onChange: (value: number) => zoomTo(zoomOfSlider(value)),
+    });
     const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, 1)) });
     const fitButton = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => show(FIT), children: 'Fit' });
     const keysButton = Button({ type: 'ghost', tone: 'muted', icon: 'help', 'aria-label': 'Keys', 'aria-expanded': false, onClick: () => toggleKeys() });
@@ -192,6 +232,17 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       if (picture) draw();
       else if (img) img.style.transform = transformOf(view);
       readout.textContent = percentOf(view);
+      if (!editing) { field.value = percentOf(view); field.defaultValue = field.value; }
+      field.disabled = missing;
+      const slide = zoomSlider.querySelector<HTMLInputElement>('.slider-input');
+      if (slide) {
+        const at = zoomSliderAt(view.scale);
+        if (Number(slide.value) !== at) slide.value = String(at);
+        slide.setAttribute('aria-valuetext', percentOf(view));
+        slide.disabled = missing;
+        zoomSlider.querySelector<HTMLElement>('.slider-control')?.style.setProperty('--nurvus-slider-at', String(sliderAt(at, ZOOM_SLIDER.min, ZOOM_SLIDER.max)));
+      }
+      if (missing) zoomSlider.setAttribute('data-disabled', 'true'); else zoomSlider.removeAttribute('data-disabled');
       stage.setAttribute('data-zoomed', String(view.scale > 1));
       (zoomOut as HTMLButtonElement).disabled = missing || view.scale <= MIN_ZOOM;
       (zoomIn as HTMLButtonElement).disabled = missing || view.scale >= MAX_ZOOM;
@@ -217,7 +268,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     // In All Photos the tiles take the stage's place; the strip, the arrows, the aside and the zoom are put away.
     const toggleAll = () => {
       all = !all;
-      const away = [stage, caption, asideEl, controlsEl, zoomOut, readout, zoomIn, fitButton, ...actionButtons, ...root.querySelectorAll<HTMLElement>('.image-viewer-strip, .image-viewer-previous, .image-viewer-next')];
+      const away = [stage, caption, asideEl, controlsEl, zoomOut, zoomSlider, zoomIn, field, readout, fitButton, ...actionButtons, ...root.querySelectorAll<HTMLElement>('.image-viewer-strip, .image-viewer-previous, .image-viewer-next')];
       away.forEach((el) => { if (el) el.hidden = all; });
       root.classList.toggle('image-viewer-with-aside', withAside && !all);
       count.textContent = all ? `${images.length} photos` : `${index + 1} of ${images.length}`;
@@ -328,7 +379,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
               className: 'image-viewer-tools',
               children: [
                 allButton,
-                zoomOut, readout, zoomIn, fitButton,
+                zoomOut, zoomSlider, zoomIn, field, readout, fitButton,
                 ...actionButtons,
                 keysButton,
                 Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => onClose?.() }),
