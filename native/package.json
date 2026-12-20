@@ -1,6 +1,6 @@
 {
   "name": "@nurvus/native",
-  "version": "0.1.0-alpha.8",
+  "version": "0.1.0-alpha.9",
   "description": "NURVUS for React Native: the same parts, names and props as @nurvus/ui, drawn with React Native (iPhone, Android, and the web through react-native-web).",
   "main": "dist/index.js",
   "types": "dist/types/index.d.ts",
