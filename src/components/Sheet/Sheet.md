@@ -1,7 +1,7 @@
 A panel that rises from the foot of the screen over the page (or, with `side="right"`, slides in beside it), for a short task that belongs to the page under it: request changes, give a run back, pick one of a few actions. For a task that needs the whole screen, a [FullPageModal](#/Components/FullPageModal).
 
 ### A Short Task
-It is a modal dialog: focus moves into it, Tab stays inside, Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The page behind stops scrolling. A tall one scrolls inside.
+It is a modal dialog: focus moves into it, Tab stays inside, Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The page behind stops scrolling. A tall one scrolls inside, from edge to edge of the sheet with its content 16 in, so a focus ring or a row's hover fill by the side is never cut off (John, 19 Dec 2026, of FieldRun: "why is focus clipped on here?").
 
 Its buttons go in its `footer`: the way out on the left, the action on the right, sharing the width, pinned under a hairline while the rest scrolls, so both stay in reach with the keyboard up too ([Patterns → Actions](#/Patterns/Actions); John, 19 Dec 2026, of FieldRun's Edit Details, option C2: "YES C2 works"). The sheet's 48 under its content becomes 24 under the buttons.
 ```jsx

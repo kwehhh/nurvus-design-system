@@ -110,9 +110,14 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     letter-spacing: var(--nv-type-title-tracking);
   }
 
+  // From edge to edge of the sheet, its content 16 in (John, 19 Dec 2026, FieldRun: "why is focus clipped on here?"):
+  // a box that scrolls cuts whatever reaches past it, and it scrolled inside the sheet's own 16, so a focus ring or a
+  // row's hover fill at the side was cut off. Its scrollbar is at the sheet's edge now, too.
   .sheet-body {
     flex: 1 1 auto;
     min-height: 0;
+    margin: 0 (-$--space--16);
+    padding: 0 $--space--16;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
