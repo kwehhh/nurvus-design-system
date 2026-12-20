@@ -23,13 +23,25 @@ import { Layout, Progress } from '@nurvus/ui';
 ```
 
 ### Sizes
-Where the words around the bar already say what it is, `hideLabel` keeps the label for screen readers only.
+Small, medium (the default) and large, each with its label over it.
 ```jsx
 import { Layout, Progress } from '@nurvus/ui';
 
-<Layout itemSpacing={ 16 } style={ { maxWidth: 240 } }>
-  <Progress size="small" percent={ 50 } label="Small" hideLabel />
-  <Progress size="medium" percent={ 50 } label="Medium" hideLabel />
-  <Progress size="large" percent={ 50 } label="Large" hideLabel />
+<Layout itemSpacing={ 24 } style={ { maxWidth: 360 } }>
+  <Progress size="small" percent={ 50 } label="Small" showValue />
+  <Progress size="medium" percent={ 50 } label="Medium, the default" showValue />
+  <Progress size="large" percent={ 50 } label="Large" showValue />
+</Layout>
+```
+
+### Its Label for Screen Readers Only
+Give every bar a `label`: it is what a screen reader calls it ("Downloading Blade Sign, Garland Ave, progress bar, 35%"). Where the words beside the bar already say what it is, as on a DownloadCard, `hideLabel` keeps the label for screen readers only, so it is not written twice (John, 20 Dec 2026: "why is there a label, and then hideLabel? I want to see all labels on this example": the Sizes example hid all three).
+```jsx
+import { Layout, Progress, Text } from '@nurvus/ui';
+
+<Layout itemSpacing={ 8 } style={ { maxWidth: 360 } }>
+  <Text weight="semibold">Blade Sign, Garland Ave</Text>
+  <Progress size="small" percent={ 35 } label="Downloading Blade Sign, Garland Ave" hideLabel />
+  <Text variant="caption" tone="muted">Downloading 22 photos · 256.9 MB of 734.0 MB · 35%</Text>
 </Layout>
 ```
