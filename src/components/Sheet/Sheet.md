@@ -2,23 +2,29 @@ A panel that rises from the foot of the screen over the page (or, with `side="ri
 
 ### A Short Task
 It is a modal dialog: focus moves into it, Tab stays inside, Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The page behind stops scrolling. A tall one scrolls inside.
+
+Its buttons go in its `footer`: the way out on the left, the action on the right, sharing the width, pinned under a hairline while the rest scrolls, so both stay in reach with the keyboard up too ([Patterns → Actions](#/Patterns/Actions); John, 19 Dec 2026, of FieldRun's Edit Details, option C2: "YES C2 works"). The sheet's 48 under its content becomes 24 under the buttons.
 ```jsx
 import React from 'react';
-import { Button, Layout, Sheet, TextField } from '@nurvus/ui';
+import { Button, Sheet, TextField } from '@nurvus/ui';
 
 const RequestChanges = () => {
   const [open, setOpen] = React.useState(false);
   return (
     <>
       <Button type="secondary" onClick={ () => setOpen(true) }>Request Changes</Button>
-      <Sheet visible={ open } onClose={ () => setOpen(false) } title="Request changes">
-        <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
-          <TextField label="What needs to change?" multiline placeholder="e.g. a wider shot of the front" />
-          <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
-            <Button onClick={ () => setOpen(false) }>Send to the Runner</Button>
+      <Sheet
+        visible={ open }
+        onClose={ () => setOpen(false) }
+        title="Request changes"
+        footer={ (
+          <>
             <Button type="secondary" onClick={ () => setOpen(false) }>Cancel</Button>
-          </Layout>
-        </Layout>
+            <Button onClick={ () => setOpen(false) }>Send to the Runner</Button>
+          </>
+        ) }
+      >
+        <TextField label="What needs to change?" multiline placeholder="e.g. a wider shot of the front" />
       </Sheet>
     </>
   );
@@ -27,7 +33,7 @@ const RequestChanges = () => {
 ```
 
 ```js respawn
-import { Button, Layout, Sheet, TextField } from '@nurvus/ui/respawn';
+import { Button, Sheet, TextField } from '@nurvus/ui/respawn';
 
 // Mounted on the page's body, closed; update({ visible }) slides it in and out.
 const close = () => sheet.update({ visible: false });
@@ -36,23 +42,12 @@ const sheet = Sheet({
   mountEl: document.body,
   onClose: close,
   title: 'Request changes',
-  children: Layout({
-    display: 'flex',
-    flexDirection: 'column',
-    itemSpacing: 16,
-    children: [
-      TextField({ label: 'What needs to change?', multiline: true, placeholder: 'e.g. a wider shot of the front' }),
-      Layout({
-        display: 'flex',
-        itemSpacing: 8,
-        justifyContent: 'flex-end',
-        children: [
-          Button({ onClick: close, children: 'Send to the Runner' }),
-          Button({ type: 'secondary', onClick: close, children: 'Cancel' }),
-        ],
-      }),
-    ],
-  }),
+  children: TextField({ label: 'What needs to change?', multiline: true, placeholder: 'e.g. a wider shot of the front' }),
+  // The way out on the left, the action on the right, pinned at the foot.
+  footer: [
+    Button({ type: 'secondary', onClick: close, children: 'Cancel' }),
+    Button({ onClick: close, children: 'Send to the Runner' }),
+  ],
 });
 
 document.getElementById('app').append(Button({ type: 'secondary', onClick: () => sheet.update({ visible: true }), children: 'Request Changes' }));

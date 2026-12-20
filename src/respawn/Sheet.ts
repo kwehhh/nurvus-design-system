@@ -24,6 +24,11 @@ export interface SheetProps extends ElementProps {
   side?: 'bottom' | 'right';
   /** What it holds. */
   children?: Child;
+  /**
+   * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
+   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   */
+  footer?: Child;
   /** Appends it to this element when it is made, e.g. document.body. */
   mountEl?: Element;
   /** Its id; the title gets "<id>-title". */
@@ -52,7 +57,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   const scrim = spawn({ className: classNames('sheet-scrim', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', onClick: () => current.onClose?.() });
 
   const build = () => {
-    const { title, label, children, className, visible: _visible, variant: _variant, side, onClose: _onClose, id: _id, events, ...rest } = current;
+    const { title, label, children, footer, className, visible: _visible, variant: _variant, side, onClose: _onClose, id: _id, events, ...rest } = current;
     const titleId = `${sheetId}-title`;
     return spawn<HTMLDivElement>({
       ...rest,
@@ -80,11 +85,13 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
             ],
           },
           { className: 'sheet-body', children },
+          footer ? { className: 'sheet-footer', children: footer } : null,
         ]
         : [
           { className: 'sheet-handle', 'aria-hidden': 'true' },
           title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : null,
           { className: 'sheet-body', children },
+          footer ? { className: 'sheet-footer', children: footer } : null,
         ],
     });
   };
@@ -96,6 +103,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
     portal.setAttribute('data-visible', String(Boolean(current.visible)));
     portal.setAttribute('data-variant', current.variant ?? 'modal');
     portal.setAttribute('data-side', current.side ?? 'bottom');
+    if (current.footer) portal.setAttribute('data-footer', 'true'); else portal.removeAttribute('data-footer');
   };
   sync();
 

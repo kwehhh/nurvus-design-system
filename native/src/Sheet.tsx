@@ -27,6 +27,11 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
   side?: SheetSide;
   /** What it holds. A tall one scrolls inside the sheet. */
   children?: React.ReactNode;
+  /**
+   * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
+   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   */
+  footer?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
   id?: string;
   /** React Native styles for the sheet, after NURVUS's. */
@@ -40,6 +45,12 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
 // role, 16 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
 // (plus the insets), the edge but at the right, 12 corners at the left, Close beside the title, 16 under. It rises (or
 // slides in) and the dim fades over 0.3s on the web's curve; none when the phone asks for less motion.
+/** A footer's buttons, one by one: those in a fragment (<>Cancel Save</>) too. */
+const buttonsOf = (footer: React.ReactNode): React.ReactNode[] =>
+  React.Children.toArray(footer).flatMap((child) =>
+    React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === React.Fragment ? buttonsOf(child.props.children) : [child],
+  );
+
 const SPEED = 300;
 const EASE = Easing.bezier(0.2, 0.8, 0.2, 1);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -54,7 +65,7 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * Close. Reads the phone's insets from react-native-safe-area-context's
  * SafeAreaProvider (an Expo app has one); without it, none.
  */
-export default function Sheet({ visible = false, onClose, title, label, variant = 'modal', side = 'bottom', children, id, style, ...restProps }: SheetProps) {
+export default function Sheet({ visible = false, onClose, title, label, variant = 'modal', side = 'bottom', children, footer, id, style, ...restProps }: SheetProps) {
   const { colors } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width, height } = useWindowDimensions();
@@ -99,7 +110,7 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
             { zIndex: 1, width: '100%', backgroundColor: colors.bg, borderColor: colors.border, borderWidth: 1, boxShadow: shadows.xl, transform: [move] } as ViewStyle,
             right
               ? { maxWidth: 400, height: '100%', paddingTop: 16 + insets.top, paddingHorizontal: 16, paddingBottom: 16 + insets.bottom, borderRightWidth: 0, borderTopLeftRadius: 12, borderBottomLeftRadius: 12 }
-              : { maxWidth: 640, maxHeight: height * 0.92, paddingTop: 8, paddingHorizontal: 16, paddingBottom: (variant === 'action' ? 24 : 48) + insets.bottom, borderBottomWidth: 0, borderTopLeftRadius: 12, borderTopRightRadius: 12 },
+              : { maxWidth: 640, maxHeight: height * 0.92, paddingTop: 8, paddingHorizontal: 16, paddingBottom: (footer || variant === 'action' ? 24 : 48) + insets.bottom, borderBottomWidth: 0, borderTopLeftRadius: 12, borderTopRightRadius: 12 },
             style,
           ] }
           { ...restProps }
@@ -117,7 +128,13 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
               { heading }
             </>
           ) }
-          <ScrollView style={ right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 } }>{ children }</ScrollView>
+          <ScrollView style={ right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 } } contentContainerStyle={ footer ? { paddingBottom: 16 } : undefined }>{ children }</ScrollView>
+          { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width. */ }
+          { footer ? (
+            <View testID="nurvus-sheet-footer" style={ { flexDirection: 'row', gap: 12, marginHorizontal: -16, paddingHorizontal: 16, paddingTop: 16, borderTopWidth: 1, borderColor: colors.border } }>
+              { buttonsOf(footer).map((child, i) => <View key={ i } style={ { flex: 1, minWidth: 0 } }>{ child }</View>) }
+            </View>
+          ) : null }
         </Animated.View>
         { /* The dimmed page behind, after the sheet in the page (drawn under it), so focus lands on the sheet first. */ }
         <Animated.View style={ { zIndex: 0, pointerEvents: visible ? 'auto' : 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: shown } }>

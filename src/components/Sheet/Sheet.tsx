@@ -31,6 +31,11 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   side?: SheetSide;
   /** What it holds. A tall one scrolls inside the sheet. */
   children?: React.ReactNode;
+  /**
+   * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
+   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   */
+  footer?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
   id?: string;
   /** Custom class name. */
@@ -44,7 +49,8 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
  * Tab stays inside, Esc or a click on the page behind closes it, and focus
  * goes back to the button that opened it. The page behind stops scrolling.
  * On a wide screen it stays at the foot, up to 640 wide. side="right": down
- * the window's right edge instead, its whole height, with a Close.
+ * the window's right edge instead, its whole height, with a Close. A footer
+ * (Cancel, then the action) stays at its foot while the rest scrolls.
  */
 export default function Sheet({
   visible = false,
@@ -54,6 +60,7 @@ export default function Sheet({
   variant = 'modal',
   side = 'bottom',
   children,
+  footer,
   id,
   className,
   onKeyDown,
@@ -68,7 +75,7 @@ export default function Sheet({
 
   const titleId = `${sheetId}-title`;
   const sheet = (
-    <div className={ classNames('sheet-portal', CONSTANT.CLASS_PREFIX) } data-visible={ visible } data-variant={ variant } data-side={ side }>
+    <div className={ classNames('sheet-portal', CONSTANT.CLASS_PREFIX) } data-visible={ visible } data-variant={ variant } data-side={ side } data-footer={ footer ? 'true' : undefined }>
       <div className={ classNames('sheet-scrim', CONSTANT.CLASS_PREFIX) } aria-hidden="true" onClick={ () => onClose?.() } />
       <div
         ref={ ref }
@@ -95,6 +102,7 @@ export default function Sheet({
           </>
         ) }
         <div className="sheet-body">{ children }</div>
+        { footer ? <div className="sheet-footer">{ footer }</div> : null }
       </div>
     </div>
   );

@@ -116,6 +116,24 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
+
+  // The footer (19 Dec 2026, FieldRun's Edit Details, option C2: "YES C2 works"): pinned under the scrolling body, a
+  // hairline across the sheet's whole width above it, 16 over and between its buttons, which share the width: the
+  // way out on the left, the action on the right (Patterns › Actions). The sheet's 48 under its content becomes 24
+  // under the buttons, plus the phone's inset; the body keeps 16 above the hairline.
+  .sheet-footer {
+    display: flex;
+    flex: none;
+    gap: $--space--12;
+    margin: 0 (-$--space--16);
+    padding: $--space--16 $--space--16 0;
+    border-top: 1px solid var(--nv-border);
+
+    > * { flex: 1 1 0; min-width: 0; }
+  }
+
+  [data-footer="true"] > & { padding-bottom: calc(#{$--space--24} + env(safe-area-inset-bottom, 0px)); }
+  [data-footer="true"] > & .sheet-body { padding-bottom: $--space--16; }
 }
 
 @media (prefers-reduced-motion: reduce) {
