@@ -32,6 +32,13 @@ $zoom-field: map.get($text-field-sizes, "small");
     background: var(--nv-bg);
   }
 
+  // The title (title): the page's name, before the count, as a heading would read: 600 in the text colour.
+  .image-viewer-title {
+    font-weight: 600;
+    color: var(--nv-text);
+    white-space: nowrap;
+  }
+
   .image-viewer-count {
     font-variant-numeric: tabular-nums;
     font-weight: 600;

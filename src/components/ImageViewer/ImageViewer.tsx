@@ -50,6 +50,11 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   onClose?: () => void;
   /** Its name for screen readers, e.g. "Photos of Wall Sign". */
   label?: string;
+  /**
+   * A title at the start of the bar, before the count: the app or the set being looked at ("Image Diff"), when the
+   * viewer is the whole page (19 Dec 2026, John, of Image Diff: "this should be like the title.. on the top left").
+   */
+  title?: string;
   /** Commands of your own, each with a key: Download (D), a tag (T). In the bar and in the Keys panel. */
   actions?: ImageViewerAction[];
   /**
@@ -154,7 +159,7 @@ function ZoomField({ scale, disabled, onZoom, onDone }: { scale: number; disable
  * away; its thumbnail and its tile show the stand-in too. Closing forgets what failed, so the next open tries again.
  */
 export default function ImageViewer({
-  images, index, onIndexChange, onClose, label = 'Photo viewer', actions = [], keys = [], aside, grid = false, children, controls, className, ...restProps
+  images, index, onIndexChange, onClose, label = 'Photo viewer', title, actions = [], keys = [], aside, grid = false, children, controls, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
   const [view, setView] = useState<ImageView>(FIT);
@@ -388,6 +393,7 @@ export default function ImageViewer({
       { ...restProps }
     >
       <div className="image-viewer-bar">
+        { title ? <span className="image-viewer-title">{ title }</span> : null }
         <span className="image-viewer-count">{ all ? `${images.length} photos` : `${index + 1} of ${images.length}` }</span>
         { image.caption && !all ? <span className="image-viewer-caption">{ image.caption }</span> : null }
         <div className="image-viewer-tools">

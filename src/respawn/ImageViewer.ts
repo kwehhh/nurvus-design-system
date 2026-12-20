@@ -52,6 +52,11 @@ export interface ImageViewerProps extends ElementProps {
   onClose?: () => void;
   /** Its name for screen readers. */
   label?: string;
+  /**
+   * A title at the start of the bar, before the count: the app or the set being looked at ("Image Diff"), when the
+   * viewer is the whole page (19 Dec 2026, John, of Image Diff: "this should be like the title.. on the top left").
+   */
+  title?: string;
   /** Commands of your own, each with a key. */
   actions?: ImageViewerAction[];
   /**
@@ -87,7 +92,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   const failed = new Set<string>();
   return updatable((current: ImageViewerProps) => {
     const {
-      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
+      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -382,6 +387,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
         {
           className: 'image-viewer-bar',
           children: [
+            title ? { tag: 'span', className: 'image-viewer-title', children: title } : null,
             count,
             caption,
             {
