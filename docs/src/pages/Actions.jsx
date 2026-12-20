@@ -26,6 +26,7 @@ const FINDINGS = [
   ['FieldRun’s template editor, again', 'had Save Changes, then a secondary Remove Template, and no way out but the back arrow.', 'Save Changes, Cancel, then the red Remove Template (John, 10 Dec 2026: “remove template should be red, also add a cancel button”).'],
   ['FieldRun’s sheets and forms', 'ended with a ghost Cancel: words with no box under a filled action (Company details, Send This Run).', 'Cancel is secondary, a box at the action’s size, as Keep It is (John, 8 Dec 2026: “make cancel a secondary button”).'],
   ['Every row, NURVUS’s and FieldRun’s', 'put the action first: Save Changes, then Cancel; a confirm’s go-ahead, then Keep It (8 Dec 2026).', 'The way out first, the action at the right edge, as Apple and Material order a row (John, 19 Dec 2026: “Cancel | Save everywhere”). FieldRun’s rows follow one at a time.'],
+  ['FieldRun’s confirms (Remove File and nine more)', 'stacked the red go-ahead on top and Keep under it on a phone (rule 4 until 19 Dec 2026).', 'Keep, then the red go-ahead, in one row at the sheet’s foot, as Cancel | Save Details (John, 19 Dec 2026, of Remove File: “match the Cancel and Save Details button style”).'],
   ['FieldRun’s Edit Details', 'had Save Details in the middle of the sheet and Done at its end, and the sheet’s 48 under its content sat outside what scrolls, cutting the last row off.', 'Cancel | Save Details in the sheet’s footer, pinned, sharing the width (option C2; John, 19 Dec 2026: “YES C2 works”).'],
 ];
 
@@ -101,24 +102,26 @@ export default function Actions() {
         </Demo>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>A Confirm: Keep It, Then the Red Go-Ahead, the Same Size</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>A Confirm: Keep It, Then the Red Go-Ahead, in One Row</h2>
       <p className="gd-p">
-        The confirm says what goes (&ldquo;Remove your photo?&rdquo;). The way out is a <code>secondary</code> that says
-        what stays, then the go-ahead, the same <code>danger</code> button that names the action, at the same size and
-        at the edge. Stacked on a phone, the go-ahead is on top and Keep It under it, as Apple puts Cancel at the bottom
-        of a stack. In a short
-        row the two can take the place of the button that asked; otherwise
-        a <a href={ href('Components', 'Sheet') }>Sheet</a> asks, as FieldRun&apos;s template editor does now that its row
-        has three buttons.
+        The confirm says what goes (&ldquo;Remove this file?&rdquo;). The way out is a <code>secondary</code> that says
+        what stays, on the left; the go-ahead is the <code>danger</code> button that names the action, on the right, the
+        same size. On a phone too they are one row sharing the width, as Apple&apos;s two-button alerts and
+        Material&apos;s dialogs set them, and as rule 5 sets a sheet&apos;s Cancel and its action: one way out, one way on,
+        in the same places everywhere. When a <a href={ href('Components', 'Sheet') }>Sheet</a> asks, the row is its
+        pinned <code>footer</code>. In a short row the two can take the place of the button that asked; otherwise a
+        Sheet asks, as FieldRun&apos;s template editor does now that its row has three buttons. John, 19 Dec 2026, of
+        FieldRun&apos;s Remove File (stacked, red on top): &ldquo;Should we also update the Remove File Keep file button
+        structure to match the Cancel and Save Details button style we just changed?&rdquo;
       </p>
       <div className="pt-demos">
         <Demo caption="Asked in place: the way out, then the go-ahead">
           <Button type="secondary">Keep It</Button>
           <Button type="danger">Remove Template</Button>
         </Demo>
-        <Demo phone caption="A phone: the go-ahead on top">
-          <Button type="danger">Remove Photo</Button>
-          <Button type="secondary">Keep It</Button>
+        <Demo phone stack={ false } caption="A phone: one row, at the sheet&apos;s foot">
+          <Button type="secondary">Keep File</Button>
+          <Button type="danger">Remove File</Button>
         </Demo>
       </div>
 
