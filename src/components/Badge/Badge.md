@@ -28,6 +28,8 @@ import { Badge, Button, ButtonGroup, Layout, Text } from '@nurvus/ui';
 
 ### Pinned to an Icon
 Its bottom-left corner, ring included, sits 8 × 8 over the icon's top-right corner, so a wider number (120 shows as 99+) grows outward, right and up, never further over the icon. John, 20 Dec 2026, of FieldRun's bell: centred on the corner, "23" covered 14 × 12 of the 20 px bell; he chose "B: small fixed overlap".
+
+So it rises 16 above its icon (24 tall, ring included, 8 of it over). Whatever holds the icon leaves it that room inside its own edge: in a tab bar, at least 16 between the bar's top line and the icons' tops, so a badge never crosses the line and sits over the page scrolling under it. John, 20 Dec 2026, of FieldRun's tab bar, where with 11.5 of room the badges rose 4.5 over the line: "I don't want it to block content on the content scrolling area".
 ```jsx
 import { Badge, Icon, Layout } from '@nurvus/ui';
 
