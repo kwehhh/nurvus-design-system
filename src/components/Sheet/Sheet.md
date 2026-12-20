@@ -96,7 +96,7 @@ const Notifications = () => {
       <Button type="secondary" icon="bell" onClick={ () => setOpen(true) }>Notifications</Button>
       <Sheet visible={ open } onClose={ () => setOpen(false) } side="right" title="Notifications">
         <div>
-          { NOTICES.map((n) => <Notice key={ n.title } { ...n } />) }
+          { NOTICES.map((n) => <Notice key={ n.about } { ...n } />) }
         </div>
       </Sheet>
     </>
