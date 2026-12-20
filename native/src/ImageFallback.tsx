@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { Text as RNText, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import Svg, { Defs, Pattern, Rect } from 'react-native-svg';
-import Icon from './Icon';
+import Icon, { type IconName } from './Icon';
 import { seeThrough } from './color';
 import { face, useNurvusFonts, useNurvusTheme } from './theme';
 
@@ -12,6 +12,8 @@ export interface ImageFallbackProps extends Omit<ViewProps, 'children'> {
   label?: string;
   /** The icon alone, for a thumbnail too small for words. Screen readers still read `label`. */
   iconOnly?: boolean;
+  /** The mark over the words: `image-off` (a picture with a slash) by default; `play` for a video whose first frame can't be drawn. */
+  icon?: IconName;
   /** The icon 16, 20 or 32 and the words 12, 14 or 16. */
   size?: ImageFallbackSize;
   /** React Native styles for the stand-in, after NURVUS's (give the box the picture's size, or let it fill its parent). */
@@ -34,7 +36,7 @@ const SIZES: Record<ImageFallbackSize, { icon: number; font: number; line: numbe
  * or tint. It fills the box the picture would have filled (give that box its
  * size), and screen readers read it as an image named by `label`.
  */
-export default function ImageFallback({ label = 'Image not available', iconOnly = false, size = 'medium', style, ...restProps }: ImageFallbackProps) {
+export default function ImageFallback({ label = 'Image not available', iconOnly = false, size = 'medium', icon = 'image-off', style, ...restProps }: ImageFallbackProps) {
   const { colors } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const s = SIZES[size];
@@ -58,7 +60,7 @@ export default function ImageFallback({ label = 'Image not available', iconOnly 
         <Rect x={ 0 } y={ 0 } width="100%" height="100%" fill={ `url(#${stripes})` } />
       </Svg>
       </View>
-      <Icon name="image-off" size={ s.icon } color={ colors.text } />
+      <Icon name={ icon } size={ s.icon } color={ colors.text } />
       { iconOnly ? null : (
         <RNText importantForAccessibility="no" style={ [face('sans', '600', fonts), { fontSize: s.font, lineHeight: s.line, color: colors.text, textAlign: 'center', maxWidth: '100%' }] }>{ label }</RNText>
       ) }

@@ -44,6 +44,20 @@ import { ImageFallback, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
+### A Video Without Its Frame
+A video shows its first frame with a play mark. Where that frame can't be drawn (the file is missing, or the browser can't open its format), it takes the same stripes with `icon="play"` and its own words, so a wall of photos and videos reads as one kind of stand-in, and a video is never mistaken for a photo. John, 20 Dec 2026, of FieldRun's dark Video tiles: "if so they should maintain a similar appearance to the no photo icons".
+```jsx
+import { ImageFallback, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 }>
+  { [['image-off', 'Photo not available'], ['image-off', 'Photo not available'], ['play', 'Video'], ['play', 'Video']].map(([icon, label], n) => (
+    <div key={ n } style={ { width: 96, height: 96, borderRadius: 8, overflow: 'hidden', border: '1px solid var(--nv-border)' } }>
+      <ImageFallback size="small" icon={ icon } label={ label } />
+    </div>
+  )) }
+</Layout>
+```
+
 ### When a Picture Fails to Load
 Swap the picture for its stand-in when the browser says it can't load it (`onError`). This one points at an address that never answers.
 ```jsx
