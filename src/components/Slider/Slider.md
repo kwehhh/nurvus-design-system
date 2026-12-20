@@ -25,29 +25,6 @@ import { Button, Slider } from '@nurvus/ui';
 </div>
 ```
 
-### Label Above or Beside
-`labelPlacement="beside"` puts the label on the track's line, the value after it: one row, for a toolbar with no height to spare (Image Diff's beside the photo). Above is the default, and the one to reach for (John, 19 Dec 2026: "support both, but default is on top of slider"). The track takes what the label and the value leave.
-```jsx
-import { Slider } from '@nurvus/ui';
-
-<div style={ { display: 'grid', gap: 16, maxWidth: 360 } }>
-  <Slider label="Divider" defaultValue={ 50 } showValue format={ (v) => `${v}%` } />
-  <Slider label="Divider" labelPlacement="beside" defaultValue={ 50 } showValue format={ (v) => `${v}%` } />
-</div>
-```
-
-```js respawn
-import { Slider, spawn } from '@nurvus/ui/respawn';
-
-document.getElementById('app').append(spawn({
-  style: { display: 'grid', gap: 16, maxWidth: 360 },
-  children: [
-    Slider({ label: 'Divider', defaultValue: 50, showValue: true, format: (v) => `${v}%` }),
-    Slider({ label: 'Divider', labelPlacement: 'beside', defaultValue: 50, showValue: true, format: (v) => `${v}%` }),
-  ],
-}));
-```
-
 ### Disabled
 `disabled`: drawn at half strength, and Tab goes past it. Say near it why it can't be moved.
 ```jsx
@@ -124,6 +101,29 @@ document.getElementById('app').append(spawn({
       style: { marginTop: 8 },
       onChange: (at) => { after.style.clipPath = `inset(0 0 0 ${at}%)`; line.style.left = `${at}%`; },
     }),
+  ],
+}));
+```
+
+### Label Above or Beside
+`labelPlacement="beside"` puts the label on the track's line, the value after it: one row, for a toolbar with no height to spare (Image Diff's beside the photo). Above is the default, and the one to reach for (John, 19 Dec 2026: "support both, but default is on top of slider"). The track takes what the label and the value leave.
+```jsx
+import { Slider } from '@nurvus/ui';
+
+<div style={ { display: 'grid', gap: 16, maxWidth: 360 } }>
+  <Slider label="Divider" defaultValue={ 50 } showValue format={ (v) => `${v}%` } />
+  <Slider label="Divider" labelPlacement="beside" defaultValue={ 50 } showValue format={ (v) => `${v}%` } />
+</div>
+```
+
+```js respawn
+import { Slider, spawn } from '@nurvus/ui/respawn';
+
+document.getElementById('app').append(spawn({
+  style: { display: 'grid', gap: 16, maxWidth: 360 },
+  children: [
+    Slider({ label: 'Divider', defaultValue: 50, showValue: true, format: (v) => `${v}%` }),
+    Slider({ label: 'Divider', labelPlacement: 'beside', defaultValue: 50, showValue: true, format: (v) => `${v}%` }),
   ],
 }));
 ```
