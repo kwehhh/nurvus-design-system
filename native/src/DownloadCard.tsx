@@ -98,8 +98,8 @@ export default function DownloadCard({
       ] }
       { ...restProps }
     >
-      <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={ { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: done ? colors.success : colors['accent-soft'] } }>
-        <Icon name={ done ? 'check' : 'download' } size={ 20 } color={ done ? colors.surface : colors.accent } />
+      <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={ { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: colors['surface-hover'] } }>
+        <Icon name={ done ? 'check' : 'download' } size={ 20 } color={ done ? colors.success : colors.accent } />
       </View>
       <View style={ { flex: 1, minWidth: 0, gap: 4 } }>
         <RNText numberOfLines={ 1 } style={ [face('sans', '600', fonts), words, { color: colors.text }] }>{ name }</RNText>
