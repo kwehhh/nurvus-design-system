@@ -24,7 +24,7 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
   children?: React.ReactNode;
   /**
    * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
-   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   * (Cancel, then Save), under a hairline: sharing the width on a phone, at the right edge from 640 wide up. Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
@@ -36,13 +36,14 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
 // Modal.scss, from the same numbers (shared/modalMetrics.json and shared/motion.json, copied from NURVUS by
 // build.mjs): over everything, the page behind dimmed (black at 30%) and closing it on a press; the modal in the
 // middle, 16 clear of every edge plus the phone's insets, as wide as that leaves up to its size's width (400, 460,
-// 640), 16 in (24 from 640 wide up), a 1px edge, 12 corners, the page colour, NURVUS's xl shadow; its title in the
+// 640), 16 in (24 from 640 wide up), a 1px edge, 12 corners, the raised colour (the lighter of the page and the card: white in a light theme; John, 20 Dec 2026), NURVUS's xl shadow; its title in the
 // title role with Close beside it, 16 above what it holds, which scrolls when tall. It opens by growing from 60% of
 // its size, starting 40% of its own height lower and see-through, in 0.3s on the web's curve, and leaves sinking 12%
 // to 90% as it fades, in 0.2s ease-in; the dim fades with it. When the phone asks for less motion, a fade alone:
 // 0.15s in, 0.1s out. (John, 19 Dec 2026, of WordMe.sh's account panel: "lets make this the default for NURVUS".)
-// A footer, as a Sheet's: pinned under what scrolls, a hairline across the modal above it, 16 over its buttons, which
-// share the width, 12 apart; what scrolls keeps 16 above the hairline.
+// A footer, as a Sheet's: pinned under what scrolls, a hairline across the modal above it, 16 over its buttons, 12
+// apart: sharing the width on a phone, each its own width at the right edge from 640 wide up (John, 20 Dec 2026, on the
+// Modal test card: "these are the settings I like"); what scrolls keeps 16 above the hairline.
 const { in: IN, out: OUT, reducedMotion: CALM } = motion.modal;
 const ease = ([a, b, c, d]: number[]) => Easing.bezier(a, b, c, d);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -97,7 +98,8 @@ export default function Modal({ visible = false, onClose, title, label, size = '
     transform: still ? [] : [{ translateY: at(0, away.translateY * height) }, { scale: at(1, away.scale) }],
   };
   const edge = metrics.edge;
-  const pad = width >= metrics.wideFrom ? metrics.paddingWide : metrics.padding;
+  const wide = width >= metrics.wideFrom;
+  const pad = wide ? metrics.paddingWide : metrics.padding;
 
   return (
     // React Native's Modal is the dialog (on the web, react-native-web draws it as role="dialog", aria-modal, and closes it on Esc):
@@ -115,7 +117,7 @@ export default function Modal({ visible = false, onClose, title, label, size = '
           style={ [
             {
               zIndex: 1, width: '100%', maxWidth: metrics.sizes[size].maxWidth, maxHeight: '100%', padding: pad,
-              backgroundColor: colors.bg, borderColor: colors.border, borderWidth: 1, borderRadius: metrics.radius, boxShadow: shadows.xl,
+              backgroundColor: colors.raised, borderColor: colors.border, borderWidth: 1, borderRadius: metrics.radius, boxShadow: shadows.xl,
               // The web's outline: none: focus on the modal itself is for a screen reader to say, not a ring to draw.
               outlineWidth: 0,
             } as ViewStyle,
@@ -131,10 +133,10 @@ export default function Modal({ visible = false, onClose, title, label, size = '
             </View>
           ) : null }
           <ScrollView style={ { flexGrow: 0, flexShrink: 1 } } contentContainerStyle={ footer ? { paddingBottom: metrics.footerAbove } : undefined }>{ children }</ScrollView>
-          { /* The footer: pinned under what scrolls, a hairline across the modal above it; its buttons share the width. */ }
+          { /* The footer: pinned under what scrolls, a hairline across the modal above it; its buttons share the width on a phone, at the right edge from 640 wide. */ }
           { footer ? (
-            <View testID="nurvus-modal-footer" style={ { flexDirection: 'row', gap: metrics.footerGap, marginHorizontal: -pad, paddingHorizontal: pad, paddingTop: metrics.footerAbove, borderTopWidth: 1, borderColor: colors.border } }>
-              { buttonsOf(footer).map((child, i) => <View key={ i } style={ { flex: 1, minWidth: 0 } }>{ child }</View>) }
+            <View testID="nurvus-modal-footer" style={ { flexDirection: 'row', justifyContent: wide ? 'flex-end' : 'flex-start', gap: metrics.footerGap, marginHorizontal: -pad, paddingHorizontal: pad, paddingTop: metrics.footerAbove, borderTopWidth: 1, borderColor: colors.border } }>
+              { buttonsOf(footer).map((child, i) => <View key={ i } style={ wide ? { flexGrow: 0, flexShrink: 0 } : { flex: 1, minWidth: 0 } }>{ child }</View>) }
             </View>
           ) : null }
         </Animated.View>
