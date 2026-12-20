@@ -88,6 +88,10 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  Dialog: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   Menu: {
     // The tree kind (kind="tree": rows to pick, like layers) is not in React Native yet: its props are the web's alone.
     webOnly: {

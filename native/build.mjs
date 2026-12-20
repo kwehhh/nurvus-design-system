@@ -8,6 +8,8 @@
  *   ../src/components/Button/metrics.json      ->  src/shared/metrics.json (Button's sizes)
  *   ../src/components/TextField/metrics.json   ->  src/shared/textFieldMetrics.json (TextField's box and its button)
  *   ../src/components/Menu/metrics.json        ->  src/shared/menuMetrics.json (Menu's rows: small, medium, touch)
+ *   ../src/components/Dialog/metrics.json      ->  src/shared/dialogMetrics.json (Dialog's widths, padding, edge, corners)
+ *   ../src/styles/motion.json                  ->  src/shared/motion.json  (how parts move: the Dialog's opening and closing)
  *   ../tools/vars.json (its --shadow---*)      ->  src/shared/shadows.json (the shadows, as CSS: React Native's boxShadow)
  *   ../src/components/Button/iconAlone.ts      ->  src/shared/iconAlone.ts (an icon alone is square)
  *   ../src/components/Button/iconLook.ts       ->  src/shared/iconLook.ts  (a leading icon's size and line)
@@ -94,6 +96,8 @@ const outputs = [
   { file: 'metrics.json', text: () => read('src/components/Button/metrics.json') },
   { file: 'textFieldMetrics.json', text: () => read('src/components/TextField/metrics.json') },
   { file: 'menuMetrics.json', text: () => read('src/components/Menu/metrics.json') },
+  { file: 'dialogMetrics.json', text: () => read('src/components/Dialog/metrics.json') },
+  { file: 'motion.json', text: () => read('src/styles/motion.json') },
   { file: 'shadows.json', text: shadowsFile },
   { file: 'iconAlone.ts', text: () => header('src/components/Button/iconAlone.ts') + read('src/components/Button/iconAlone.ts') },
   { file: 'iconLook.ts', text: () => header('src/components/Button/iconLook.ts') + read('src/components/Button/iconLook.ts') },
@@ -111,7 +115,7 @@ const stale = outputs.filter((o) => !fs.existsSync(o.path) || fs.readFileSync(o.
 
 if (mode === 'check') {
   if (stale.length) {
-    console.error(`@nurvus/native is behind NURVUS: ${stale.map((o) => `src/shared/${o.file}`).join(', ')}.\nA change to the themes, type, sizes or icons reaches React Native this way: run "node native/build.mjs copy" from the repo root, and commit native/src/shared/ with it`);
+    console.error(`@nurvus/native is behind NURVUS: ${stale.map((o) => `src/shared/${o.file}`).join(', ')}.\nA change to the themes, type, sizes, motion or icons reaches React Native this way: run "node native/build.mjs copy" from the repo root, and commit native/src/shared/ with it`);
     process.exit(1);
   }
   console.log(`@nurvus/native is up to date with NURVUS (${outputs.length} files in src/shared/).`);
