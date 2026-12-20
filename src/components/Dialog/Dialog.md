@@ -18,8 +18,8 @@ const Rename = () => {
         <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
           <TextField label="Name" placeholder="e.g. Kitchen notes" />
           <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
-            <Button onClick={ close }>Save</Button>
             <Button type="secondary" onClick={ close }>Cancel</Button>
+            <Button onClick={ close }>Save</Button>
           </Layout>
         </Layout>
       </Dialog>
@@ -50,8 +50,8 @@ const dialog = Dialog({
         itemSpacing: 8,
         justifyContent: 'flex-end',
         children: [
-          Button({ onClick: close, children: 'Save' }),
           Button({ type: 'secondary', onClick: close, children: 'Cancel' }),
+          Button({ onClick: close, children: 'Save' }),
         ],
       }),
     ],
@@ -77,8 +77,8 @@ const DeleteNote = () => {
         <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
           <Text as="p" variant="body">It goes from every device you sign in on. It can't be undone.</Text>
           <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
-            <Button type="danger" onClick={ close }>Delete Note</Button>
             <Button type="secondary" onClick={ close }>Keep It</Button>
+            <Button type="danger" onClick={ close }>Delete Note</Button>
           </Layout>
         </Layout>
       </Dialog>
@@ -109,8 +109,8 @@ const dialog = Dialog({
         itemSpacing: 8,
         justifyContent: 'flex-end',
         children: [
-          Button({ type: 'danger', onClick: close, children: 'Delete Note' }),
           Button({ type: 'secondary', onClick: close, children: 'Keep It' }),
+          Button({ type: 'danger', onClick: close, children: 'Delete Note' }),
         ],
       }),
     ],
