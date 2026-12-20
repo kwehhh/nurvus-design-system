@@ -129,7 +129,7 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
             </>
           ) }
           { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
-          <ScrollView style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -16 }] } contentContainerStyle={ { paddingHorizontal: 16, paddingBottom: footer ? 16 : 0 } }>{ children }</ScrollView>
+          <ScrollView style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -16, marginVertical: -4 }] } contentContainerStyle={ { paddingHorizontal: 16, paddingTop: 4, paddingBottom: (footer ? 16 : 0) + 4 } }>{ children }</ScrollView>
           { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width. */ }
           { footer ? (
             <View testID="nurvus-sheet-footer" style={ { flexDirection: 'row', gap: 12, marginHorizontal: -16, paddingHorizontal: 16, paddingTop: 16, borderTopWidth: 1, borderColor: colors.border } }>

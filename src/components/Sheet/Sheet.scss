@@ -112,12 +112,14 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   // From edge to edge of the sheet, its content 16 in (John, 19 Dec 2026, FieldRun: "why is focus clipped on here?"):
   // a box that scrolls cuts whatever reaches past it, and it scrolled inside the sheet's own 16, so a focus ring or a
-  // row's hover fill at the side was cut off. Its scrollbar is at the sheet's edge now, too.
+  // row's hover fill at the side was cut off. Its scrollbar is at the sheet's edge now, too. And 4 more above and below,
+  // taken back by its margin so nothing moves: a ring is 2 wide, 2 off its control, so the first row's and the last
+  // row's were cut at rest (20 Dec 2026, found by the ring check John said yes to, A List of Actions).
   .sheet-body {
     flex: 1 1 auto;
     min-height: 0;
-    margin: 0 calc(-1 * #{$--space--16});
-    padding: 0 $--space--16;
+    margin: calc(-1 * #{$--space--4}) calc(-1 * #{$--space--16});
+    padding: $--space--4 $--space--16;
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -138,7 +140,7 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   [data-footer="true"] > & { padding-bottom: calc(#{$--space--24} + env(safe-area-inset-bottom, 0px)); }
-  [data-footer="true"] > & .sheet-body { padding-bottom: $--space--16; }
+  [data-footer="true"] > & .sheet-body { padding-bottom: calc(#{$--space--16} + #{$--space--4}); }
 }
 
 @media (prefers-reduced-motion: reduce) {
