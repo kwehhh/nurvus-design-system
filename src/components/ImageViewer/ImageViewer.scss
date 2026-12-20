@@ -39,6 +39,22 @@ $zoom-field: map.get($text-field-sizes, "small");
     white-space: nowrap;
   }
 
+  // With a subtitle: the title over a muted caption line, one block at the start of the bar.
+  .image-viewer-heading {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .image-viewer-subtitle {
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+    color: var(--nv-text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .image-viewer-count {
     font-variant-numeric: tabular-nums;
     font-weight: 600;
@@ -125,6 +141,7 @@ $zoom-field: map.get($text-field-sizes, "small");
 
   @media (max-width: 40rem) {
     .image-viewer-zoom-slider { display: none; }
+    .image-viewer-subtitle { display: none; }
   }
 
   .image-viewer-stage {

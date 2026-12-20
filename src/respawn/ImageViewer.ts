@@ -57,6 +57,12 @@ export interface ImageViewerProps extends ElementProps {
    * viewer is the whole page (19 Dec 2026, John, of Image Diff: "this should be like the title.. on the top left").
    */
   title?: string;
+  /**
+   * A muted line under the title, what the page is for: Image Diff's "Two pictures on top of each other. Nothing leaves
+   * this browser." Only with a title; hidden under 40rem, where the bar has no room (19 Dec 2026, John: "where did the
+   * image diff slogan go?").
+   */
+  subtitle?: string;
   /** Commands of your own, each with a key. */
   actions?: ImageViewerAction[];
   /**
@@ -92,7 +98,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   const failed = new Set<string>();
   return updatable((current: ImageViewerProps) => {
     const {
-      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
+      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -413,7 +419,12 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
         {
           className: 'image-viewer-bar',
           children: [
-            title ? { tag: 'span', className: 'image-viewer-title', children: title } : null,
+            title && subtitle
+              ? { tag: 'span', className: 'image-viewer-heading', children: [
+                { tag: 'span', className: 'image-viewer-title', children: title },
+                { tag: 'span', className: 'image-viewer-subtitle', children: subtitle },
+              ] }
+              : title ? { tag: 'span', className: 'image-viewer-title', children: title } : null,
             count,
             caption,
             {

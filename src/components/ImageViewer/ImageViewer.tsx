@@ -55,6 +55,12 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
    * viewer is the whole page (19 Dec 2026, John, of Image Diff: "this should be like the title.. on the top left").
    */
   title?: string;
+  /**
+   * A muted line under the title, what the page is for: Image Diff's "Two pictures on top of each other. Nothing leaves
+   * this browser." Only with a title; hidden under 40rem, where the bar has no room (19 Dec 2026, John: "where did the
+   * image diff slogan go?").
+   */
+  subtitle?: string;
   /** Commands of your own, each with a key: Download (D), a tag (T). In the bar and in the Keys panel. */
   actions?: ImageViewerAction[];
   /**
@@ -161,7 +167,7 @@ function ZoomField({ scale, fitScale, disabled, onZoom, onDone }: {
  * away; its thumbnail and its tile show the stand-in too. Closing forgets what failed, so the next open tries again.
  */
 export default function ImageViewer({
-  images, index, onIndexChange, onClose, label = 'Photo viewer', title, actions = [], keys = [], aside, grid = false, children, controls, className, ...restProps
+  images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, actions = [], keys = [], aside, grid = false, children, controls, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
   const [view, setView] = useState<ImageView>(FIT);
@@ -405,7 +411,12 @@ export default function ImageViewer({
       { ...restProps }
     >
       <div className="image-viewer-bar">
-        { title ? <span className="image-viewer-title">{ title }</span> : null }
+        { title && subtitle ? (
+          <span className="image-viewer-heading">
+            <span className="image-viewer-title">{ title }</span>
+            <span className="image-viewer-subtitle">{ subtitle }</span>
+          </span>
+        ) : title ? <span className="image-viewer-title">{ title }</span> : null }
         <span className="image-viewer-count">{ all ? `${images.length} photos` : `${index + 1} of ${images.length}` }</span>
         { image.caption && !all ? <span className="image-viewer-caption">{ image.caption }</span> : null }
         <div className="image-viewer-tools">
