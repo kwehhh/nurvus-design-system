@@ -3,7 +3,7 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, ZOOM_SLIDER, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf,
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, ViewerKey, MIN_ZOOM, VIEWER_KEYS, ZOOM_SLIDER, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf,
   pictureTransformOf, stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomOfSlider, zoomPercentText, zoomSliderAt,
 } from '../imageViewer';
 import { sliderAt } from '../slider';
@@ -26,6 +26,9 @@ export interface ImageViewerImage {
   /** A small copy for the strip along the bottom; `src` when there is none. */
   thumb?: string;
 }
+
+/** A row of the Keys panel: the keys, and what they do. */
+export type ImageViewerKey = ViewerKey;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"). */
@@ -51,6 +54,12 @@ export interface ImageViewerProps extends ElementProps {
   label?: string;
   /** Commands of your own, each with a key. */
   actions?: ImageViewerAction[];
+  /**
+   * Keys of your own that are not buttons in the bar, for the Keys panel (?): `[{ keys: ['1'], does: 'Slide' }]`, after
+   * the viewer's own and your actions'. You handle them (a keydown listener on the page); this only says them, as
+   * FieldRun's photo viewer lists its keys (19 Dec 2026, John, of Image Diff: "follow what fieldrun did").
+   */
+  keys?: ImageViewerKey[];
   /** A panel at the right about the photo shown (60rem windows and wider), as the React one's. */
   aside?: Child;
   /** Offer All Photos in the bar: every photo at once; a click asks for it through onIndexChange. */
@@ -78,7 +87,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   const failed = new Set<string>();
   return updatable((current: ImageViewerProps) => {
     const {
-      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', actions = [], aside, grid = false, children, controls, className, events, ...rest
+      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -217,7 +226,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
         Title({ level: 3, children: 'Keys' }),
         {
           tag: 'dl',
-          children: [...VIEWER_KEYS, ...actions.map((a) => ({ keys: [a.key.toUpperCase()], does: a.label }))].map((row) => ({
+          children: [...VIEWER_KEYS, ...actions.map((a) => ({ keys: [a.key.toUpperCase()], does: a.label })), ...keys].map((row) => ({
             className: 'image-viewer-key',
             children: [{ tag: 'dt', children: Kbd({ keys: row.keys }) }, { tag: 'dd', children: row.does }],
           })),

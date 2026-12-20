@@ -62,7 +62,7 @@ export type { DropdownProps } from './Dropdown';
 export { default as Kbd } from './Kbd';
 export type { KbdProps } from './Kbd';
 export { default as ImageViewer } from './ImageViewer';
-export type { ImageViewerProps, ImageViewerImage, ImageViewerAction } from './ImageViewer';
+export type { ImageViewerProps, ImageViewerImage, ImageViewerAction, ImageViewerKey } from './ImageViewer';
 export { default as ImageFallback } from './ImageFallback';
 export type { ImageFallbackProps, ImageFallbackSize } from './ImageFallback';
 export { default as Island } from './Island';

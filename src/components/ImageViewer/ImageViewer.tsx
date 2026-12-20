@@ -9,7 +9,7 @@ import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, MIN_ZOOM, VIEWER_KEYS, ZOOM_SLIDER, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf,
+  DRAG_SLOP, FIT, ImageView, MAX_ZOOM, ViewerKey, MIN_ZOOM, VIEWER_KEYS, ZOOM_SLIDER, clampView, fitPicture, parseZoomPercent, percentOf, pictureScaleOf,
   pictureTransformOf, stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomOfSlider, zoomPercentText, zoomSliderAt,
 } from '../../imageViewer';
 import './ImageViewer.scss';
@@ -24,6 +24,9 @@ export interface ImageViewerImage {
   /** A small copy for the strip along the bottom; `src` when there is none. */
   thumb?: string;
 }
+
+/** A row of the Keys panel: the keys, and what they do. */
+export type ImageViewerKey = ViewerKey;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"), shown in the Keys panel and as aria-keyshortcuts. */
@@ -49,6 +52,12 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   label?: string;
   /** Commands of your own, each with a key: Download (D), a tag (T). In the bar and in the Keys panel. */
   actions?: ImageViewerAction[];
+  /**
+   * Keys of your own that are not buttons in the bar, for the Keys panel (?): `[{ keys: ['1'], does: 'Slide' }]`, after
+   * the viewer's own and your actions'. You handle them (a keydown listener on the page); this only says them, as
+   * FieldRun's photo viewer lists its keys (19 Dec 2026, John, of Image Diff: "follow what fieldrun did").
+   */
+  keys?: ImageViewerKey[];
   /**
    * A panel at the right, beside the photo, about the one shown: its details, its tags. 20rem wide on a window of
    * 60rem or more; not drawn on a narrower one, so what it holds must be reachable from the page as well.
@@ -145,7 +154,7 @@ function ZoomField({ scale, disabled, onZoom, onDone }: { scale: number; disable
  * away; its thumbnail and its tile show the stand-in too. Closing forgets what failed, so the next open tries again.
  */
 export default function ImageViewer({
-  images, index, onIndexChange, onClose, label = 'Photo viewer', actions = [], aside, grid = false, children, controls, className, ...restProps
+  images, index, onIndexChange, onClose, label = 'Photo viewer', actions = [], keys = [], aside, grid = false, children, controls, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
   const [view, setView] = useState<ImageView>(FIT);
@@ -474,7 +483,7 @@ export default function ImageViewer({
         <div className="image-viewer-keys">
           <Title level={ 3 }>Keys</Title>
           <dl>
-            { [...VIEWER_KEYS, ...actions.map((a) => ({ keys: [a.key.toUpperCase()], does: a.label }))].map((row) => (
+            { [...VIEWER_KEYS, ...actions.map((a) => ({ keys: [a.key.toUpperCase()], does: a.label })), ...keys].map((row) => (
               <div key={ row.does } className="image-viewer-key">
                 <dt><Kbd keys={ row.keys } /></dt>
                 <dd>{ row.does }</dd>
