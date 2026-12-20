@@ -584,24 +584,24 @@ const sheet = Sheet({
 app.append(Button({ type: 'secondary', children: 'Request changes', onClick: () => sheet.update({ visible: true }) }));`,
   },
   {
-    name: 'Dialog',
+    name: 'Modal',
     about: 'In the middle of the screen over the dimmed page. update({ visible }) grows it in from 60% and sends it away, in place; focus goes in, and back to the button when it closes.',
-    code: `import { Button, Dialog, Text, spawn } from '@nurvus/ui/respawn';
+    code: `import { Button, Modal, Text, spawn } from '@nurvus/ui/respawn';
 
-const dialog = Dialog({
+const modal = Modal({
   title: 'Delete this note?',
   size: 'small',
   mountEl: document.body,
-  onClose: () => dialog.update({ visible: false }),
+  onClose: () => modal.update({ visible: false }),
   children: spawn({
     style: { display: 'flex', flexDirection: 'column', gap: '16px' },
     children: [
       Text({ as: 'p', variant: 'body', children: 'It goes from every device you sign in on.' }),
-      Button({ type: 'danger', children: 'Delete Note', onClick: () => dialog.update({ visible: false }) }),
+      Button({ type: 'danger', children: 'Delete Note', onClick: () => modal.update({ visible: false }) }),
     ],
   }),
 });
-app.append(Button({ type: 'secondary', children: 'Delete Note…', onClick: () => dialog.update({ visible: true }) }));`,
+app.append(Button({ type: 'secondary', children: 'Delete Note…', onClick: () => modal.update({ visible: true }) }));`,
   },
   {
     name: 'Button',
@@ -1009,7 +1009,7 @@ app.append(Layout({
 
 export const RETURNS = {
   SunburstChart: '<div> (an <svg aria-hidden> of arcs, an <ol role="list"> naming them, a <ul> legend, a <details> table)',
-  Avatar: '<span>', ThemeSwatch: '<span>', ImageFallback: '<span role="img">', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', StatTile: '<div> (its parts in <p>s)', LineChart: '<div> (an <ol role="list"> of points over an <svg aria-hidden>, a <details> table; with series, a <ul> legend first)', PageHeader: '<div> (its title an <h1>, or the level given)', SegmentedControl: '<div role="group"> of <button aria-pressed>s', Slider: '<div> (an <input type="range"> inside, unseen over the drawn track)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Dialog: '<div class="dialog-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DownloadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
+  Avatar: '<span>', ThemeSwatch: '<span>', ImageFallback: '<span role="img">', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', StatTile: '<div> (its parts in <p>s)', LineChart: '<div> (an <ol role="list"> of points over an <svg aria-hidden>, a <details> table; with series, a <ul> legend first)', PageHeader: '<div> (its title an <h1>, or the level given)', SegmentedControl: '<div role="group"> of <button aria-pressed>s', Slider: '<div> (an <input type="range"> inside, unseen over the drawn track)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Modal: '<div class="modal-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DownloadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {

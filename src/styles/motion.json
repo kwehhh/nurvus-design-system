@@ -1,7 +1,7 @@
 {
   "about": "NURVUS's motion, the one copy: how a part moves when it comes and goes. tools/build-tokens.js writes it into src/styles/motion.scss ($motion-*) for the web's CSS; React Native copies it by machine (native/build.mjs) and runs the same numbers with Animated. Times in ms; easing a cubic-bezier's four numbers; translateY a fraction of the part's own height (0.4 is 40%); scale and opacity as CSS has them.",
-  "dialog": {
-    "about": "A Dialog (centred over a dimmed page) opens by growing from 60% of its size, starting 40% of its own height lower and see-through, in 0.3s on Sheet's curve; it leaves lightly, sinking 12% and shrinking to 90% as it fades, in 0.2s, ease-in. The dimmed page fades in and out with it, in the same times. When the device asks for less motion: a fade alone, 0.15s in and 0.1s out. From WordMe.sh's account panel (John, 19 Dec 2026: \"I want the modal to be like 60% size and about 40% vertically down from loading.. the loading speed is good\"; then, of it: \"motion looks perfect... lets make this the default for NURVUS\").",
+  "modal": {
+    "about": "A Modal (centred over a dimmed page) opens by growing from 60% of its size, starting 40% of its own height lower and see-through, in 0.3s on Sheet's curve; it leaves lightly, sinking 12% and shrinking to 90% as it fades, in 0.2s, ease-in. The dimmed page fades in and out with it, in the same times. When the device asks for less motion: a fade alone, 0.15s in and 0.1s out. From WordMe.sh's account panel (John, 19 Dec 2026: \"I want the modal to be like 60% size and about 40% vertically down from loading.. the loading speed is good\"; then, of it: \"motion looks perfect... lets make this the default for NURVUS\").",
     "in": {
       "ms": 300,
       "easing": [0.2, 0.8, 0.2, 1],

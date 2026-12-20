@@ -35,7 +35,7 @@ const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort
   const file = sourceOf(name);
   let doc = {};
   try {
-    // A part that draws into <body> (Sheet, Dialog) returns ReactDOM.createPortal(element, …): read as returning the
+    // A part that draws into <body> (Sheet, Modal) returns ReactDOM.createPortal(element, …): read as returning the
     // element, as the docs do, so its props are here (19 Dec 2026).
     const source = fs.readFileSync(file, 'utf8').replace(/ReactDOM\.createPortal\((\w+),[^)]*\)/g, '$1');
     doc = parse(source, { filename: file, importer: makeFsImporter() })[0] || {};

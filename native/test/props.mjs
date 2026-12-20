@@ -88,7 +88,7 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
-  Dialog: {
+  Modal: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },

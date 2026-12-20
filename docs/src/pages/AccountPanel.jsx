@@ -1,5 +1,5 @@
 import React from 'react';
-import { Avatar, Button, Dialog, Icon, OptionCard, Progress, Tag, TextField, ThemeSwatch } from '@nurvus/ui';
+import { Avatar, Button, Icon, Modal, OptionCard, Progress, Tag, TextField, ThemeSwatch } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
@@ -38,12 +38,12 @@ function Section({ id, icon, title, aside, tone, label, children }) {
  * The panel as WordMe.sh has it, from NURVUS's parts: who, what they use, how it looks, what's coming, then the ways out
  * (sign out, password, delete), each in its own section. Everything works but nothing is kept. `stage` freezes the
  * theme around it; `open` shows a form already open (for the light and dark pictures). With `onClose` it is the
- * inside of a Dialog (the Dialog is the dialog, named by the address), Close calls it, and the theme is the
- * Dialog's (`theme`, `onTheme`).
+ * inside of a Modal (the Modal is the dialog, named by the address), Close calls it, and the theme is the
+ * Modal's (`theme`, `onTheme`).
  */
-function AccountPanel({ id, stage, open = null, onClose, theme: dialogTheme = null, onTheme }) {
+function AccountPanel({ id, stage, open = null, onClose, theme: modalTheme = null, onTheme }) {
   const [ownTheme, setOwnTheme] = React.useState(null);
-  const theme = onTheme ? dialogTheme : ownTheme;
+  const theme = onTheme ? modalTheme : ownTheme;
   const setTheme = onTheme || setOwnTheme;
   const [listed, setListed] = React.useState(false);
   const [signedOut, setSignedOut] = React.useState(false);
@@ -150,9 +150,9 @@ function AccountPanel({ id, stage, open = null, onClose, theme: dialogTheme = nu
 }
 
 /**
- * The panel as an app opens it (19 Dec 2026): from a button, in a Dialog (medium, 460 at most), named by the address.
- * It grows in from 60% of its size, 40% of its height lower, NURVUS's dialog motion (John, of WordMe.sh's: "motion
- * looks perfect... lets make this the default for NURVUS"). A theme picked in it turns the Dialog.
+ * The panel as an app opens it (19 Dec 2026): from a button, in a Modal (medium, 460 at most), named by the address.
+ * It grows in from 60% of its size, 40% of its height lower, NURVUS's modal motion (John, of WordMe.sh's: "motion
+ * looks perfect... lets make this the default for NURVUS"). A theme picked in it turns the Modal.
  */
 function OpenAccountPanel({ id }) {
   const [shown, setShown] = React.useState(false);
@@ -161,9 +161,9 @@ function OpenAccountPanel({ id }) {
   return (
     <>
       <Button type="secondary" icon="user" onClick={ () => setShown(true) }>Open the Panel</Button>
-      <Dialog visible={ shown } onClose={ close } aria-labelledby={ `${id}-who` } data-theme={ theme || undefined }>
+      <Modal visible={ shown } onClose={ close } aria-labelledby={ `${id}-who` } data-theme={ theme || undefined }>
         <AccountPanel id={ id } onClose={ close } theme={ theme } onTheme={ setTheme } />
-      </Dialog>
+      </Modal>
     </>
   );
 }
@@ -177,7 +177,7 @@ const ORDER = [
 ];
 
 const MEASURES = [
-  ['The panel', 'A Dialog, medium: 460 wide at most; 16 in, 24 on a wide screen', 'One column that reads top to bottom. On a phone the Dialog takes the screen\u2019s width, 16 from each edge.'],
+  ['The panel', 'A Modal, medium: 460 wide at most; 16 in, 24 on a wide screen', 'One column that reads top to bottom. On a phone the Modal takes the screen\u2019s width, 16 from each edge.'],
   ['Between sections', 'A 1px border, 16 above and below', 'Each section is one subject. The border is the page’s own, so it never fights the content.'],
   ['A section’s heading', '16, 600, an icon 16 and 8 from it', 'Its name and its icon. A value about it (38 MB of 100 MB used) goes at the right of the same line, 14 muted. The ways out have none: their button says it.'],
   ['The theme cards', 'One across, 8 apart', 'OptionCard, outline, with a ThemeSwatch (Choose a Theme). A 460 panel is too narrow for two: the words would break.'],
@@ -187,7 +187,7 @@ const MEASURES = [
   ['Buttons', 'small (32), secondary; danger only inside the confirm', 'A panel of settings has no one main action: every button is the same weight until one is asked for.'],
 ];
 
-const REACT = `import { Avatar, Button, Dialog, Icon, Progress, Tag } from '@nurvus/ui';
+const REACT = `import { Avatar, Button, Icon, Modal, Progress, Tag } from '@nurvus/ui';
 
 function Section({ id, icon, title, aside, children }) {
   return (
@@ -204,7 +204,7 @@ function Section({ id, icon, title, aside, children }) {
 // Opened from the person's picture: <AccountPanel open={ open } onClose={ () => setOpen(false) } … />
 function AccountPanel({ user, used, limit, open, onClose, onSignOut }) {
   return (
-    <Dialog visible={ open } onClose={ onClose } aria-labelledby="account-who">
+    <Modal visible={ open } onClose={ onClose } aria-labelledby="account-who">
       <header className="account-header">
         <Avatar name={ user.name } src={ user.photo } size="large" />
         <div className="account-who">
@@ -224,7 +224,7 @@ function AccountPanel({ user, used, limit, open, onClose, onSignOut }) {
         <Button type="secondary" size="small" icon="sign-out" onClick={ onSignOut }>Sign Out</Button>
       </section>
       {/* Password, then Delete Account (last, tone="danger"): each opens its form in place */}
-    </Dialog>
+    </Modal>
   );
 }
 
@@ -248,7 +248,7 @@ export default function AccountPanelPage() {
       <p className="gd-p">
         Everything works and nothing is kept: pick a theme and the panel turns into it, join the list, open Change
         Password or Delete Account and back out with Keep It. <strong>Open the Panel</strong> opens it as an app does, in
-        a <a href={ href('Components', 'Dialog') }>Dialog</a>: it grows in from 60% of its size, starting 40% of its
+        a <a href={ href('Components', 'Modal') }>Modal</a>: it grows in from 60% of its size, starting 40% of its
         height lower (John, 19 Dec 2026, of WordMe.sh&apos;s: &ldquo;motion looks perfect... lets make this the default
         for NURVUS&rdquo;). Under it, the same panel in the page, to read.
       </p>
@@ -326,8 +326,8 @@ export default function AccountPanelPage() {
         <a href={ href('Components', 'Progress') }>Progress</a>, <a href={ href('Components', 'Tag') }>Tag</a>,{ ' ' }
         <a href={ href('Components', 'Button') }>Button</a> and <a href={ href('Components', 'TextField') }>TextField</a>;
         the theme section is <a href={ href('Patterns', 'Choose a theme') }>Choose a Theme</a>. It opens in a{ ' ' }
-        <a href={ href('Components', 'Dialog') }>Dialog</a> (medium, 460 at most) named by the address, at every width:
-        on a phone the Dialog takes the screen&apos;s width, 16 from each edge (or put it in a{ ' ' }
+        <a href={ href('Components', 'Modal') }>Modal</a> (medium, 460 at most) named by the address, at every width:
+        on a phone the Modal takes the screen&apos;s width, 16 from each edge (or put it in a{ ' ' }
         <a href={ href('Components', 'Sheet') }>Sheet</a> there, rising from the foot). React:
       </p>
       <Example owner="Guide" code={ REACT } mode="static" lang="jsx" />

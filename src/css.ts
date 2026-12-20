@@ -57,4 +57,4 @@ import './components/SegmentedControl/SegmentedControl.scss';
 import './components/Slider/Slider.scss';
 import './components/ToastHost/ToastHost.scss';
 import './components/Sheet/Sheet.scss';
-import './components/Dialog/Dialog.scss';
+import './components/Modal/Modal.scss';

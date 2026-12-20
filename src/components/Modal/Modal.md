@@ -6,7 +6,7 @@ It is a modal dialog: focus moves into it, Tab stays inside, Esc, its Close or a
 **How it moves.** It opens by growing from 60% of its size, starting 40% of its own height lower and see-through, to where it rests, in 0.3s on the curve a Sheet rises on (`cubic-bezier(0.2, 0.8, 0.2, 1)`); it leaves lightly, sinking 12% and shrinking to 90% as it fades, in 0.2s, ease-in. The dimmed page fades with it. When the device asks for less motion it only fades, 0.15s in and 0.1s out. From WordMe.sh's account panel (John, 19 Dec 2026: "I want the modal to be like 60% size and about 40% vertically down from loading.. the loading speed is good", then, of it: "motion looks perfect... lets make this the default for NURVUS"). The numbers are one file, `src/styles/motion.json` (`@nurvus/ui/motion.json`), that the CSS and React Native both read.
 ```jsx
 import React from 'react';
-import { Button, Dialog, Layout, TextField } from '@nurvus/ui';
+import { Button, Layout, Modal, TextField } from '@nurvus/ui';
 
 const Rename = () => {
   const [open, setOpen] = React.useState(false);
@@ -14,7 +14,7 @@ const Rename = () => {
   return (
     <>
       <Button type="secondary" onClick={ () => setOpen(true) }>Rename the Board</Button>
-      <Dialog visible={ open } onClose={ close } title="Rename the board">
+      <Modal visible={ open } onClose={ close } title="Rename the board">
         <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
           <TextField label="Name" placeholder="e.g. Kitchen notes" />
           <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
@@ -22,7 +22,7 @@ const Rename = () => {
             <Button onClick={ close }>Save</Button>
           </Layout>
         </Layout>
-      </Dialog>
+      </Modal>
     </>
   );
 };
@@ -30,11 +30,11 @@ const Rename = () => {
 ```
 
 ```js respawn
-import { Button, Dialog, Layout, TextField } from '@nurvus/ui/respawn';
+import { Button, Layout, Modal, TextField } from '@nurvus/ui/respawn';
 
 // Mounted on the page's body, closed; update({ visible }) grows it in and sends it away.
-const close = () => dialog.update({ visible: false });
-const dialog = Dialog({
+const close = () => modal.update({ visible: false });
+const modal = Modal({
   visible: false,
   mountEl: document.body,
   onClose: close,
@@ -58,14 +58,14 @@ const dialog = Dialog({
   }),
 });
 
-document.getElementById('app').append(Button({ type: 'secondary', onClick: () => dialog.update({ visible: true }), children: 'Rename the Board' }));
+document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Rename the Board' }));
 ```
 
 ### A Question
 `size="small"`: a question and its answers. The title asks it; the answers name what happens, the one that loses something first and in red, then the one that keeps it (Patterns › Writing).
 ```jsx
 import React from 'react';
-import { Button, Dialog, Layout, Text } from '@nurvus/ui';
+import { Button, Layout, Modal, Text } from '@nurvus/ui';
 
 const DeleteNote = () => {
   const [open, setOpen] = React.useState(false);
@@ -73,7 +73,7 @@ const DeleteNote = () => {
   return (
     <>
       <Button type="secondary" icon="delete" onClick={ () => setOpen(true) }>Delete Note…</Button>
-      <Dialog visible={ open } onClose={ close } title="Delete this note?" size="small">
+      <Modal visible={ open } onClose={ close } title="Delete this note?" size="small">
         <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
           <Text as="p" variant="body">It goes from every device you sign in on. It can't be undone.</Text>
           <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
@@ -81,7 +81,7 @@ const DeleteNote = () => {
             <Button type="danger" onClick={ close }>Delete Note</Button>
           </Layout>
         </Layout>
-      </Dialog>
+      </Modal>
     </>
   );
 };
@@ -89,10 +89,10 @@ const DeleteNote = () => {
 ```
 
 ```js respawn
-import { Button, Dialog, Layout, Text } from '@nurvus/ui/respawn';
+import { Button, Layout, Modal, Text } from '@nurvus/ui/respawn';
 
-const close = () => dialog.update({ visible: false });
-const dialog = Dialog({
+const close = () => modal.update({ visible: false });
+const modal = Modal({
   visible: false,
   mountEl: document.body,
   onClose: close,
@@ -117,14 +117,14 @@ const dialog = Dialog({
   }),
 });
 
-document.getElementById('app').append(Button({ type: 'secondary', icon: 'delete', onClick: () => dialog.update({ visible: true }), children: 'Delete Note…' }));
+document.getElementById('app').append(Button({ type: 'secondary', icon: 'delete', onClick: () => modal.update({ visible: true }), children: 'Delete Note…' }));
 ```
 
 ### Without a Title
 With no `title` there is no head (no title, no Close): what it holds brings its own, as the [Account Panel](#/Patterns/Account%20panel)'s picture, address and Close do. Name it with a `label` (or `aria-labelledby` on words inside it), and give it a way out of its own; Esc and a click on the page behind still close it.
 ```jsx
 import React from 'react';
-import { Button, Dialog, Layout, Text } from '@nurvus/ui';
+import { Button, Layout, Modal, Text } from '@nurvus/ui';
 
 const Shortcuts = () => {
   const [open, setOpen] = React.useState(false);
@@ -132,14 +132,14 @@ const Shortcuts = () => {
   return (
     <>
       <Button type="secondary" onClick={ () => setOpen(true) }>Shortcuts</Button>
-      <Dialog visible={ open } onClose={ close } label="Keyboard shortcuts" size="small">
+      <Modal visible={ open } onClose={ close } label="Keyboard shortcuts" size="small">
         <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
           <Text as="p" variant="body">N starts a note, / searches, and ? shows this list.</Text>
           <Layout display="flex" justifyContent="flex-end">
             <Button type="secondary" onClick={ close }>Close</Button>
           </Layout>
         </Layout>
-      </Dialog>
+      </Modal>
     </>
   );
 };
@@ -147,10 +147,10 @@ const Shortcuts = () => {
 ```
 
 ```js respawn
-import { Button, Dialog, Layout, Text } from '@nurvus/ui/respawn';
+import { Button, Layout, Modal, Text } from '@nurvus/ui/respawn';
 
-const close = () => dialog.update({ visible: false });
-const dialog = Dialog({
+const close = () => modal.update({ visible: false });
+const modal = Modal({
   visible: false,
   mountEl: document.body,
   onClose: close,
@@ -171,5 +171,5 @@ const dialog = Dialog({
   }),
 });
 
-document.getElementById('app').append(Button({ type: 'secondary', onClick: () => dialog.update({ visible: true }), children: 'Shortcuts' }));
+document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Shortcuts' }));
 ```

@@ -6,23 +6,23 @@ import Button from '../Button/Button';
 import Title from '../Title/Title';
 import { dialogKeydown, modalOpened } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
-import { DIALOG_CLOSE_MS, DialogState } from './behaviour';
-import './Dialog.scss';
+import { MODAL_CLOSE_MS, ModalState } from './behaviour';
+import './Modal.scss';
 
-export type DialogSize = 'small' | 'medium' | 'large';
+export type ModalSize = 'small' | 'medium' | 'large';
 
-export interface DialogProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Shows it (it grows in from 60%, starting 40% of its height lower), or hides it (it sinks away as it fades). */
   visible?: boolean;
   /** Called on Esc, on its Close and on a click on the page behind it. Set visible to false in it. */
   onClose?: () => void;
-  /** A heading at its top, with a Close beside it; the dialog is named by it. */
+  /** A heading at its top, with a Close beside it; the modal is named by it. */
   title?: React.ReactNode;
   /** Its name for screen readers when it has no title ("Your account"). Or pass aria-labelledby, for words in it. */
   label?: string;
   /** How wide it gets at most: small 400 (a question), medium 460 (a panel: the Account Panel's), large 640 (a form). */
-  size?: DialogSize;
-  /** What it holds. A tall one scrolls inside the dialog. */
+  size?: ModalSize;
+  /** What it holds. A tall one scrolls inside the modal. */
   children?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
   id?: string;
@@ -38,7 +38,7 @@ export interface DialogProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
  * in 0.3s, and leaves in 0.2s (a fade alone when the device asks for less motion). On a phone it takes the screen's
  * width, 16 from each edge.
  */
-export default function Dialog({
+export default function Modal({
   visible = false,
   onClose,
   title,
@@ -49,10 +49,10 @@ export default function Dialog({
   className,
   onKeyDown,
   ...restProps
-}: DialogProps) {
-  const dialogId = useFieldId(id, 'dialog');
+}: ModalProps) {
+  const modalId = useFieldId(id, 'modal');
   const ref = React.useRef<HTMLDivElement>(null);
-  const [state, setState] = React.useState<DialogState>(visible ? 'open' : 'closed');
+  const [state, setState] = React.useState<ModalState>(visible ? 'open' : 'closed');
   // Changed as it renders, not in an effect after: a frame drawn "closed" between open and closing would snap it to
   // where it grows from instead of letting it sink away.
   const [was, setWas] = React.useState(visible);
@@ -62,7 +62,7 @@ export default function Dialog({
   }
   React.useEffect(() => {
     if (state !== 'closing') return undefined;
-    const timer = setTimeout(() => setState('closed'), DIALOG_CLOSE_MS);
+    const timer = setTimeout(() => setState('closed'), MODAL_CLOSE_MS);
     return () => clearTimeout(timer);
   }, [state]);
   React.useEffect(() => {
@@ -70,14 +70,14 @@ export default function Dialog({
     return modalOpened(ref.current);
   }, [visible]);
 
-  const titleId = `${dialogId}-title`;
-  const dialog = (
-    <div className={ classNames('dialog-portal', CONSTANT.CLASS_PREFIX) } data-state={ state } data-size={ size }>
-      <div className={ classNames('dialog-scrim', CONSTANT.CLASS_PREFIX) } aria-hidden="true" onClick={ () => onClose?.() } />
+  const titleId = `${modalId}-title`;
+  const modal = (
+    <div className={ classNames('modal-portal', CONSTANT.CLASS_PREFIX) } data-state={ state } data-size={ size }>
+      <div className={ classNames('modal-scrim', CONSTANT.CLASS_PREFIX) } aria-hidden="true" onClick={ () => onClose?.() } />
       <div
         ref={ ref }
-        id={ dialogId }
-        className={ classNames(className, 'dialog', CONSTANT.CLASS_PREFIX) }
+        id={ modalId }
+        className={ classNames(className, 'modal-box', CONSTANT.CLASS_PREFIX) }
         role="dialog"
         aria-modal="true"
         aria-labelledby={ title ? titleId : undefined }
@@ -87,16 +87,16 @@ export default function Dialog({
         onKeyDown={ (e) => { dialogKeydown(e.nativeEvent, e.currentTarget, onClose); onKeyDown?.(e); } }
       >
         { title ? (
-          <div className="dialog-head">
-            <Title level={ 2 } id={ titleId } className="dialog-title">{ title }</Title>
+          <div className="modal-head">
+            <Title level={ 2 } id={ titleId } className="modal-title">{ title }</Title>
             <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
           </div>
         ) : null }
-        <div className="dialog-body">{ children }</div>
+        <div className="modal-body">{ children }</div>
       </div>
     </div>
   );
-  // On a server (no document) there is no body to put it in: nothing, so a page holding a Dialog still renders there.
+  // On a server (no document) there is no body to put it in: nothing, so a page holding a Modal still renders there.
   if (typeof document === 'undefined') return null;
-  return ReactDOM.createPortal(dialog, document.body);
+  return ReactDOM.createPortal(modal, document.body);
 }

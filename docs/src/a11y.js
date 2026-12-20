@@ -312,7 +312,7 @@ export const COMPONENT_A11Y = {
     },
     note: 'Shut, it is hidden (visibility), so nothing in it takes focus or a click.',
   },
-  Dialog: {
+  Modal: {
     meets: {
       '1.3.1': 'A dialog named by its title (or label), with aria-modal.',
       '1.4.3': TEXT_CONTRAST,

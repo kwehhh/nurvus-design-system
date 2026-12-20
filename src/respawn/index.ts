@@ -148,5 +148,5 @@ export { default as ToastHost, toast, TOAST_MS } from './ToastHost';
 export type { ToastHostProps, ToastTone } from './ToastHost';
 export { default as Sheet } from './Sheet';
 export type { SheetProps } from './Sheet';
-export { default as Dialog } from './Dialog';
-export type { DialogProps } from './Dialog';
+export { default as Modal } from './Modal';
+export type { ModalProps } from './Modal';

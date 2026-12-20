@@ -1,42 +1,42 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Modal, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Modal as RNModal, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
-import metrics from './shared/dialogMetrics.json';
+import metrics from './shared/modalMetrics.json';
 import motion from './shared/motion.json';
 import shadows from './shared/shadows.json';
 import { typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
-export type DialogSize = 'small' | 'medium' | 'large';
+export type ModalSize = 'small' | 'medium' | 'large';
 
-export interface DialogProps extends Omit<ViewProps, 'children' | 'style'> {
+export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
   /** Shows it (it grows in from 60%, starting 40% of its height lower), or hides it (it sinks away as it fades). */
   visible?: boolean;
   /** Called on Esc, on its Close and on a click on the page behind it. Set visible to false in it. */
   onClose?: () => void;
-  /** A heading at its top, with a Close beside it; the dialog is named by it. */
+  /** A heading at its top, with a Close beside it; the modal is named by it. */
   title?: React.ReactNode;
   /** Its name for screen readers when it has no title ("Your account"). Or pass aria-labelledby, for words in it. */
   label?: string;
   /** How wide it gets at most: small 400 (a question), medium 460 (a panel: the Account Panel's), large 640 (a form). */
-  size?: DialogSize;
-  /** What it holds. A tall one scrolls inside the dialog. */
+  size?: ModalSize;
+  /** What it holds. A tall one scrolls inside the modal. */
   children?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
   id?: string;
-  /** React Native styles for the dialog, after NURVUS's. */
+  /** React Native styles for the modal, after NURVUS's. */
   style?: StyleProp<ViewStyle>;
 }
 
-// Dialog.scss, from the same numbers (shared/dialogMetrics.json and shared/motion.json, copied from NURVUS by
-// build.mjs): over everything, the page behind dimmed (black at 30%) and closing it on a press; the dialog in the
+// Modal.scss, from the same numbers (shared/modalMetrics.json and shared/motion.json, copied from NURVUS by
+// build.mjs): over everything, the page behind dimmed (black at 30%) and closing it on a press; the modal in the
 // middle, 16 clear of every edge plus the phone's insets, as wide as that leaves up to its size's width (400, 460,
 // 640), 16 in (24 from 640 wide up), a 1px edge, 12 corners, the page colour, NURVUS's xl shadow; its title in the
 // title role with Close beside it, 16 above what it holds, which scrolls when tall. It opens by growing from 60% of
 // its size, starting 40% of its own height lower and see-through, in 0.3s on the web's curve, and leaves sinking 12%
 // to 90% as it fades, in 0.2s ease-in; the dim fades with it. When the phone asks for less motion, a fade alone:
 // 0.15s in, 0.1s out. (John, 19 Dec 2026, of WordMe.sh's account panel: "lets make this the default for NURVUS".)
-const { in: IN, out: OUT, reducedMotion: CALM } = motion.dialog;
+const { in: IN, out: OUT, reducedMotion: CALM } = motion.modal;
 const ease = ([a, b, c, d]: number[]) => Easing.bezier(a, b, c, d);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
 
@@ -48,7 +48,7 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * the phone asks for less motion). On a phone it takes the screen's width, 16 from each edge. Reads the phone's
  * insets from react-native-safe-area-context's SafeAreaProvider (an Expo app has one); without it, none.
  */
-export default function Dialog({ visible = false, onClose, title, label, size = 'medium', children, id, style, ...restProps }: DialogProps) {
+export default function Modal({ visible = false, onClose, title, label, size = 'medium', children, id, style, ...restProps }: ModalProps) {
   const { colors } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
@@ -86,14 +86,14 @@ export default function Dialog({ visible = false, onClose, title, label, size = 
   const edge = metrics.edge;
 
   return (
-    // The Modal is the dialog (on the web, react-native-web draws it as role="dialog", aria-modal, and closes it on Esc):
+    // React Native's Modal is the dialog (on the web, react-native-web draws it as role="dialog", aria-modal, and closes it on Esc):
     // it carries the name. Over the whole screen, the phone's bars too, so the insets below are the screen's.
-    <Modal visible={ mounted } transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={ () => onClose?.() } aria-label={ named }>
+    <RNModal visible={ mounted } transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={ () => onClose?.() } aria-label={ named }>
       <View style={ { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: edge + insets.top, paddingBottom: edge + insets.bottom, paddingLeft: edge + insets.left, paddingRight: edge + insets.right } }>
         <Animated.View
           id={ id }
-          testID="nurvus-dialog"
-          // Takes focus as the web's dialog does (its tabIndex -1): react-native-web's Modal focuses it first.
+          testID="nurvus-modal"
+          // Takes focus as the web's modal does (its tabIndex -1): react-native-web's Modal focuses it first.
           tabIndex={ -1 }
           accessibilityViewIsModal
           onAccessibilityEscape={ () => onClose?.() }
@@ -102,7 +102,7 @@ export default function Dialog({ visible = false, onClose, title, label, size = 
             {
               zIndex: 1, width: '100%', maxWidth: metrics.sizes[size].maxWidth, maxHeight: '100%', padding: width >= metrics.wideFrom ? metrics.paddingWide : metrics.padding,
               backgroundColor: colors.bg, borderColor: colors.border, borderWidth: 1, borderRadius: metrics.radius, boxShadow: shadows.xl,
-              // The web's outline: none: focus on the dialog itself is for a screen reader to say, not a ring to draw.
+              // The web's outline: none: focus on the modal itself is for a screen reader to say, not a ring to draw.
               outlineWidth: 0,
             } as ViewStyle,
             moving,
@@ -118,12 +118,12 @@ export default function Dialog({ visible = false, onClose, title, label, size = 
           ) : null }
           <ScrollView style={ { flexGrow: 0, flexShrink: 1 } }>{ children }</ScrollView>
         </Animated.View>
-        { /* The dimmed page behind, after the dialog in the page (drawn under it), so focus lands on the dialog first. */ }
+        { /* The dimmed page behind, after the modal in the page (drawn under it), so focus lands on the modal first. */ }
         <Animated.View style={ { zIndex: 0, pointerEvents: visible ? 'auto' : 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: shown } }>
           { /* Not a stop for the keyboard or a screen reader: Esc, the back button or the escape gesture close it there. */ }
           <Pressable accessible={ false } focusable={ false } importantForAccessibility="no" onPress={ () => onClose?.() } style={ { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.3)' } } />
         </Animated.View>
       </View>
-    </Modal>
+    </RNModal>
   );
 }

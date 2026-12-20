@@ -144,17 +144,17 @@ const FONT_CASES = [
 ];
 
 /**
- * Cases that cover the screen (a Sheet or a Dialog: over the page, in <body>), so they can't stand side by side: each
- * is drawn alone and open, ?screen=<name>&side=web|native, and the browser script measures the sheet or the dialog
- * itself on each side (Dialog since 19 Dec 2026).
+ * Cases that cover the screen (a Sheet or a Modal: over the page, in <body>), so they can't stand side by side: each
+ * is drawn alone and open, ?screen=<name>&side=web|native, and the browser script measures the sheet or the modal
+ * itself on each side (Modal since 19 Dec 2026).
  */
 const SCREEN_CASES = [
   ['Sheet', (L) => <L.Sheet visible title="Request changes"><L.Text { ...para(L) } variant="body">Tell the office what to change.</L.Text></L.Sheet>],
   ['Sheet of actions, no title', (L) => <L.Sheet visible variant="action" label="Photo actions"><L.Text { ...para(L) } variant="body">Share or delete this photo.</L.Text></L.Sheet>],
   ['Sheet from the right', (L) => <L.Sheet visible side="right" title="Notifications"><L.Text { ...para(L) } variant="body">Nothing new.</L.Text></L.Sheet>],
-  ['Dialog', (L) => <L.Dialog visible title="Rename the board"><L.Text { ...para(L) } variant="body">Give it a name you will know it by.</L.Text></L.Dialog>],
-  ['Dialog, small, no title', (L) => <L.Dialog visible size="small" label="Keyboard shortcuts"><L.Text { ...para(L) } variant="body">N starts a note, / searches.</L.Text></L.Dialog>],
-  ['Dialog, large', (L) => <L.Dialog visible size="large" title="Request changes"><L.Text { ...para(L) } variant="body">Tell the office what to change.</L.Text></L.Dialog>],
+  ['Modal', (L) => <L.Modal visible title="Rename the board"><L.Text { ...para(L) } variant="body">Give it a name you will know it by.</L.Text></L.Modal>],
+  ['Modal, small, no title', (L) => <L.Modal visible size="small" label="Keyboard shortcuts"><L.Text { ...para(L) } variant="body">N starts a note, / searches.</L.Text></L.Modal>],
+  ['Modal, large', (L) => <L.Modal visible size="large" title="Request changes"><L.Text { ...para(L) } variant="body">Tell the office what to change.</L.Text></L.Modal>],
 ];
 const params = new URLSearchParams(window.location.search);
 const screen = SCREEN_CASES.find(([name]) => name === params.get('screen'));
