@@ -56,6 +56,8 @@ document.getElementById('app').append(Button({ type: 'secondary', onClick: () =>
 ### Beside the Page
 `side="right"`: it slides in from the window's right edge, its whole height and at most 25rem wide (the whole width on a narrow screen), for a list to look at beside the page, such as a desk's notifications (John, 8 Dec 2026: FieldRun's notifications, "a sidebar swipe over panel"). Nothing at its foot says how to leave it, so a Close sits beside its title; Esc and a click on the page behind close it too, and focus goes back to the button that opened it.
 
+**A line where it is cut** (John, 20 Dec 2026, FieldRun's notifications, option C: "remove the extra space under the horizontal line", then "YES! C is perfect"). Once what a sheet holds has scrolled, a hairline under its head marks where its rows are cut: right on the cut, with no space under it, 16 in from each side as a row's own hairline. Back at the top it goes, and nothing moves. Every sheet does it, bottom or beside the page; one that holds too little to scroll never shows it. Scroll the list below.
+
 **A notice's row** (John, 12 Dec 2026, FieldRun: "this style is good perfect... document on NURVUS"). What it is about comes first, small and muted, as a mail list puts the sender first, so a list read down its first lines finds a thing by name; when it happened sits at the right of that line. Then what happened, in `semibold` while it is unread (`medium` once read), then up to two lines of detail. An unread one has a dot before the row, in the accent, where Mail and Messages put it, and its name for a screen reader ends "Unread". A notice about nothing in particular starts with what happened. Opening a row marks it read and goes where it points.
 ```jsx
 import React from 'react';
@@ -65,6 +67,12 @@ const NOTICES = [
   { about: 'Method Juice install', time: '2m ago', title: 'Dana Ruiz sent the photos', body: 'They are ready to approve.', unread: true },
   { about: 'Blade sign, 7 Water St', time: '1h ago', title: 'Kamil accepted the run', body: 'Due Friday.', unread: true },
   { about: 'Pylon sign', time: 'Yesterday', title: 'A message from Kamil', body: '“Gate code is 4471, the lot is round the back.”', unread: false },
+  { about: 'Channel letters, Northtown Mall', time: 'Yesterday', title: 'Your client approved the photos', body: 'Lee Park approved all 12.', unread: false },
+  { about: 'Menu board, Hamilton St', time: 'Mon', title: 'Dana Ruiz sent the photos', body: 'They are ready to approve.', unread: false },
+  { about: 'Vehicle graphics, van 12', time: 'Mon', title: 'Your client left a comment', body: '“Can we see the passenger side too?”', unread: false },
+  { about: 'Window graphics, library', time: 'Sun', title: 'Kamil accepted the run', body: 'Due next Tuesday.', unread: false },
+  { about: 'Monument sign, Valley', time: 'Sat', title: 'A message from Dana Ruiz', body: '“Sent the wide shot. The light is better after four.”', unread: false },
+  { about: 'ADA signs, 2nd floor', time: 'Fri', title: 'Your client opened the photos', body: 'Someone with the client link opened them.', unread: false },
 ];
 
 const Notice = ({ about, time, title, body, unread }) => (
@@ -104,6 +112,12 @@ const NOTICES = [
   { about: 'Method Juice install', time: '2m ago', title: 'Dana Ruiz sent the photos', body: 'They are ready to approve.', unread: true },
   { about: 'Blade sign, 7 Water St', time: '1h ago', title: 'Kamil accepted the run', body: 'Due Friday.', unread: true },
   { about: 'Pylon sign', time: 'Yesterday', title: 'A message from Kamil', body: '“Gate code is 4471, the lot is round the back.”', unread: false },
+  { about: 'Channel letters, Northtown Mall', time: 'Yesterday', title: 'Your client approved the photos', body: 'Lee Park approved all 12.', unread: false },
+  { about: 'Menu board, Hamilton St', time: 'Mon', title: 'Dana Ruiz sent the photos', body: 'They are ready to approve.', unread: false },
+  { about: 'Vehicle graphics, van 12', time: 'Mon', title: 'Your client left a comment', body: '“Can we see the passenger side too?”', unread: false },
+  { about: 'Window graphics, library', time: 'Sun', title: 'Kamil accepted the run', body: 'Due next Tuesday.', unread: false },
+  { about: 'Monument sign, Valley', time: 'Sat', title: 'A message from Dana Ruiz', body: '“Sent the wide shot. The light is better after four.”', unread: false },
+  { about: 'ADA signs, 2nd floor', time: 'Fri', title: 'Your client opened the photos', body: 'Someone with the client link opened them.', unread: false },
 ];
 
 const Notice = ({ about, time, title, body, unread }) => spawn({

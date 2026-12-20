@@ -6,7 +6,7 @@ import Button from '../Button/Button';
 import Title from '../Title/Title';
 import { dialogKeydown } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
-import { sheetOpened } from './behaviour';
+import { markScrolled, sheetOpened } from './behaviour';
 import './Sheet.scss';
 
 export type SheetVariant = 'modal' | 'action';
@@ -101,7 +101,7 @@ export default function Sheet({
             { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : null }
           </>
         ) }
-        <div className="sheet-body">{ children }</div>
+        <div className="sheet-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
         { footer ? <div className="sheet-footer">{ footer }</div> : null }
       </div>
     </div>

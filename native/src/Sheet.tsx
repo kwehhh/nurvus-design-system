@@ -71,6 +71,8 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
   const { width, height } = useWindowDimensions();
   const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
   const [mounted, setMounted] = useState(visible);
+  // Whether what it holds has scrolled: then a hairline shows where it is cut (as the web Sheet's).
+  const [scrolled, setScrolled] = useState(false);
   const shown = useRef(new Animated.Value(visible ? 1 : 0)).current;
 
   useEffect(() => {
@@ -79,7 +81,7 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
     AccessibilityInfo.isReduceMotionEnabled().then((still) => {
       if (!live) return;
       Animated.timing(shown, { toValue: visible ? 1 : 0, duration: still ? 0 : SPEED, easing: EASE, useNativeDriver: Platform.OS !== 'web' }).start(({ finished }) => {
-        if (finished && !visible && live) setMounted(false);
+        if (finished && !visible && live) { setMounted(false); setScrolled(false); }
       });
     });
     return () => { live = false; };
@@ -128,8 +130,12 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
               { heading }
             </>
           ) }
+          { /* A hairline where what scrolls is cut, once it has scrolled (John, 20 Dec 2026, FieldRun's notifications: "YES! C
+             is perfect"): it takes the 16 under the head, so it sits at the head's foot, 16 in from each side, right on the
+             cut, no space under it; clear at the top. What scrolls starts 15 under it, so its content stays 16 down. */ }
+          <View testID="nurvus-sheet-line" style={ { height: 1, marginTop: -16, backgroundColor: scrolled ? colors.border : 'transparent' } } />
           { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
-          <ScrollView style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -16, marginVertical: -4 }] } contentContainerStyle={ { paddingHorizontal: 16, paddingTop: 4, paddingBottom: (footer ? 16 : 0) + 4 } }>{ children }</ScrollView>
+          <ScrollView onScroll={ (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -16, marginBottom: -4 }] } contentContainerStyle={ { paddingHorizontal: 16, paddingTop: 15, paddingBottom: (footer ? 16 : 0) + 4 } }>{ children }</ScrollView>
           { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width. */ }
           { footer ? (
             <View testID="nurvus-sheet-footer" style={ { flexDirection: 'row', gap: 12, marginHorizontal: -16, paddingHorizontal: 16, paddingTop: 16, borderTopWidth: 1, borderColor: colors.border } }>

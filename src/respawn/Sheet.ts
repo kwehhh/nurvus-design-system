@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { fieldId } from '../fieldId';
 import { dialogKeydown } from '../dialog';
-import { sheetOpened } from '../components/Sheet/behaviour';
+import { markScrolled, sheetOpened } from '../components/Sheet/behaviour';
 import Button from './Button';
 import Title from './Title';
 import { spawn, Child, ElementProps } from './spawn';
@@ -56,6 +56,9 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   const portal = spawn<HTMLDivElement>({ className: classNames('sheet-portal', CONSTANT.CLASS_PREFIX) }) as NurvusElement<HTMLDivElement, SheetProps>;
   const scrim = spawn({ className: classNames('sheet-scrim', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', onClick: () => current.onClose?.() });
 
+  // Its body says when it has scrolled, so the hairline where its rows are cut shows (as the React Sheet).
+  const body = (children: Child) => ({ className: 'sheet-body', events: { scroll: (_event: Event, node: HTMLElement) => markScrolled(node) }, children });
+
   const build = () => {
     const { title, label, children, footer, className, visible: _visible, variant: _variant, side, onClose: _onClose, id: _id, events, ...rest } = current;
     const titleId = `${sheetId}-title`;
@@ -84,13 +87,13 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
               Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => current.onClose?.() }),
             ],
           },
-          { className: 'sheet-body', children },
+          body(children),
           footer ? { className: 'sheet-footer', children: footer } : null,
         ]
         : [
           { className: 'sheet-handle', 'aria-hidden': 'true' },
           title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : null,
-          { className: 'sheet-body', children },
+          body(children),
           footer ? { className: 'sheet-footer', children: footer } : null,
         ],
     });

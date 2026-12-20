@@ -5,3 +5,13 @@
 // scroll lock.
 
 export { modalOpened as sheetOpened } from '../../dialog';
+
+/**
+ * On its body's scroll: says whether it has scrolled (data-scrolled), so the
+ * hairline where its rows are cut shows (Sheet.scss; John, 20 Dec 2026,
+ * FieldRun's notifications: "YES! C is perfect"). Back at the top it goes.
+ */
+export const markScrolled = (body: HTMLElement): void => {
+  const scrolled = String(body.scrollTop > 0);
+  if (body.getAttribute('data-scrolled') !== scrolled) body.setAttribute('data-scrolled', scrolled);
+};
