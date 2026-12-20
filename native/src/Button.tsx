@@ -1,7 +1,7 @@
 import React from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Pressable, Text as RNText, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { GHOST_MIX, GHOST_TONE_INK, INK_MIX, PRESS_MIX, mix, opposite, seeThrough } from './color';
+import { GHOST_MIX, GHOST_TONE_INK, INK_MIX, OUTLINE_MIX, PRESS_MIX, mix, opposite, seeThrough } from './color';
 import Icon from './Icon';
 import { iconAlone } from './shared/iconAlone';
 import { iconLook } from './shared/iconLook';
@@ -10,14 +10,14 @@ import metrics from './shared/metrics.json';
 import { InheritContext, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
-export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonType = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 export type ButtonTone = 'default' | 'accent' | 'muted' | 'danger' | 'ink';
 export type ButtonShape = 'default' | 'round';
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   /** Size of the button. */
   size?: ButtonSize;
-  /** Look: primary (filled with the accent; `tone="ink"` fills it with the text color), secondary (quiet), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). */
+  /** Look: primary (filled with the accent; `tone="ink"` fills it with the text color), secondary (quiet), outline (the card's color with a hairline, as quiet as secondary: equal choices side by side, or on a tinted page), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). */
   type?: ButtonType;
   /** An icon before the label, from the NURVUS set. An action that adds something leads with `add` (+ Add Photo, + Create Run). An icon with no label is a square button, named by its accessibilityLabel. */
   icon?: IconName;
@@ -128,6 +128,11 @@ function look(c: NurvusTheme['colors'], type: ButtonType, tone: ButtonTone, icon
     // Button.scss: the text at 8%, 14% under the pointer, 20% pressed.
     return { fill: seeThrough(c.text, { rest: 0.08, hover: 0.14, pressed: 0.2 }[s]), ink: c.text };
   }
+  if (type === 'outline') {
+    // Button.scss: the card's colour (surface), the text washed into it at 6% under the pointer, 12% pressed. Its
+    // hairline is drawn by Button (Hairline), over the fill.
+    return { fill: mix(c.text, c.surface, OUTLINE_MIX[s]), ink: c.text };
+  }
   // ghost
   const ink = tone === 'accent' ? c.accent : tone === 'danger' ? c.danger : tone === 'muted' ? (iconOnly ? c['text-subtle'] : c['text-muted']) : c.text;
   if (s === 'rest') return { fill: 'transparent', ink };
@@ -137,6 +142,16 @@ function look(c: NurvusTheme['colors'], type: ButtonType, tone: ButtonTone, icon
     return { fill: seeThrough(hue, GHOST_MIX[step]), ink: mix(hue, c.text, GHOST_TONE_INK[step]) };
   }
   return { fill: seeThrough(c.text, GHOST_MIX[step]), ink };
+}
+
+/**
+ * The outline's hairline (Button.scss's `box-shadow: inset 0 0 0 1px var(--nv-border)`): 1px in `border`, inside the
+ * button's edge, over its fill and under its words. A view of its own, not the button's border, so the button keeps
+ * the web's size and its words their place (a border would make it 2px wider). Not an inset boxShadow either: React
+ * Native draws one only on its new architecture.
+ */
+function Hairline({ color, radius }: { color: string; radius: number }) {
+  return <View pointerEvents="none" style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: 1, borderColor: color, borderRadius: radius } } />;
 }
 
 /**
@@ -216,6 +231,7 @@ export default function Button({
         const words = loading ? 'transparent' : ink;
         return (
           <InheritContext.Provider value={ { color: words, text: label, badge: type === 'primary' ? (tone === 'ink' ? 'on-ink' : 'on-primary') : undefined } }>
+            { type === 'outline' ? <Hairline color={ colors.border } radius={ shape === 'round' ? m.height / 2 : m.radius } /> : null }
             { icon && leading ? <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } /> : null }
             { React.Children.map(children, (child) => {
               if (typeof child === 'number') return <RNText style={ [label, { color: words }] }>{ child }</RNText>;

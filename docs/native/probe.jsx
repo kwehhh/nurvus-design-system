@@ -16,7 +16,7 @@ document.documentElement.style.colorScheme = Native.themes[theme].mode;
 document.body.style.background = Native.themes[theme].colors.bg;
 
 const SIZES = ['extra-large', 'large', 'medium', 'small', 'mini'];
-const TYPES = ['primary', 'secondary', 'ghost', 'danger'];
+const TYPES = ['primary', 'secondary', 'outline', 'ghost', 'danger'];
 
 /** A web Text as a paragraph, the block it is in a page (as="p"; a phone has no elements, so React Native has no as). */
 const para = (L) => (L === Web ? { as: 'p' } : {});
@@ -78,6 +78,12 @@ const CASES = [
   ['Button icon and words', (L) => <L.Button icon="add">Add Photo</L.Button>],
   ['Button icon alone', (L) => <L.Button icon="add" aria-label="Add" />],
   ['Button disabled', (L) => <L.Button disabled>Save</L.Button>],
+  // 20 Dec 2026, the outline (John: "YES white"): looked inside too, so its hairline (an inset shadow on the web, a view
+  // in React Native) is drawn alike; with an icon, round, disabled.
+  ['Button outline, its hairline', (L) => <L.Button type="outline">Save</L.Button>, { deep: true }],
+  ['Button outline with an icon', (L) => <L.Button type="outline" icon="download">Download</L.Button>, { deep: true }],
+  ['Button outline round, an icon alone', (L) => <L.Button type="outline" shape="round" icon="close" aria-label="Close" />, { deep: true }],
+  ['Button outline disabled', (L) => <L.Button type="outline" disabled>Save</L.Button>],
   ['Button with a Badge', (L) => <L.Button type="secondary">In progress <L.Badge count={ 4 } /></L.Button>],
   ['Button primary with a Badge', (L) => <L.Button>Waiting <L.Badge count={ 2 } /></L.Button>],
   ...['neutral', 'accent', 'danger'].flatMap((tone) => [3, 120].map((count) => [`Badge ${tone} ${count}`, (L) => <L.Badge tone={ tone } count={ count } />])),
