@@ -146,7 +146,7 @@ const FONT_CASES = [
 /**
  * Cases that cover the screen (a Sheet or a Modal: over the page, in <body>), so they can't stand side by side: each
  * is drawn alone and open, ?screen=<name>&side=web|native, and the browser script measures the sheet or the modal
- * itself on each side (Modal since 19 Dec 2026).
+ * itself on each side (Modal since 19 Dec 2026, its footer too).
  */
 const SCREEN_CASES = [
   ['Sheet', (L) => <L.Sheet visible title="Request changes"><L.Text { ...para(L) } variant="body">Tell the office what to change.</L.Text></L.Sheet>],
@@ -155,6 +155,12 @@ const SCREEN_CASES = [
   ['Modal', (L) => <L.Modal visible title="Rename the board"><L.Text { ...para(L) } variant="body">Give it a name you will know it by.</L.Text></L.Modal>],
   ['Modal, small, no title', (L) => <L.Modal visible size="small" label="Keyboard shortcuts"><L.Text { ...para(L) } variant="body">N starts a note, / searches.</L.Text></L.Modal>],
   ['Modal, large', (L) => <L.Modal visible size="large" title="Request changes"><L.Text { ...para(L) } variant="body">Tell the office what to change.</L.Text></L.Modal>],
+  // Its footer (19 Dec 2026): Cancel, then the action, sharing its width, pinned at its foot.
+  ['Modal with a footer', (L) => (
+    <L.Modal visible size="small" title="Delete this note?" footer={ <><L.Button type="secondary">Keep It</L.Button><L.Button type="danger">Delete Note</L.Button></> }>
+      <L.Text { ...para(L) } variant="body">It goes from every device you sign in on.</L.Text>
+    </L.Modal>
+  )],
 ];
 const params = new URLSearchParams(window.location.search);
 const screen = SCREEN_CASES.find(([name]) => name === params.get('screen'));
