@@ -20,6 +20,10 @@ export default defineConfig(({ mode }) => ({
   define: {
     // React Native libraries ask it; react-native-web ignores it.
     __DEV__: JSON.stringify(mode !== 'production'),
+    // React Native's own code reads `global` (Animated's timing: global.cancelAnimationFrame, when a glide is stopped or
+    // retargeted); Metro gives every app one. Without it, Progress gliding to a new share threw "global is not defined"
+    // and the whole preview went blank (19 Dec 2026).
+    global: 'globalThis',
   },
   resolve: {
     alias: [

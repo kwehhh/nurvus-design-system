@@ -69,7 +69,8 @@ export default function Progress({
     return () => { live = false; };
   }, []);
   useEffect(() => {
-    if (still) { shown.setValue(value); return undefined; }
+    // Reduce Motion: the plain width below, no glide at all.
+    if (still) return undefined;
     const run = Animated.timing(shown, { toValue: value, ...GLIDE, useNativeDriver: false });
     run.start();
     return () => run.stop();
@@ -99,7 +100,7 @@ export default function Progress({
       ) : null }
       <View style={ { height: HEIGHT[size], borderRadius: RADIUS, backgroundColor: colors.surface, overflow: 'hidden' } }>
         <View style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: RADIUS, borderWidth: 1, borderColor: colors.border } } />
-        <Animated.View style={ { position: 'absolute', top: 0, bottom: 0, left: 0, width: barWidth, borderRadius: RADIUS, backgroundColor: fill } } />
+        <Animated.View style={ { position: 'absolute', top: 0, bottom: 0, left: 0, width: still ? `${value}%` : barWidth, borderRadius: RADIUS, backgroundColor: fill } } />
       </View>
     </View>
   );
