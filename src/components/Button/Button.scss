@@ -153,6 +153,40 @@
     }
   }
 
+  // Outline (20 Dec 2026, John: "NURVUS has no white button … how do we add this cleanly?", then "YES white"): the
+  // card's color (--nv-surface: white in Paper, a raised dark in a dark theme) with a 1px hairline in --nv-border, its
+  // words in text. Named by its role, as the other types are, not by a color: it is white only where the card is. The
+  // same weight as secondary, which stays the second button; this one is for equal choices side by side (a sign-in's
+  // Continue with Google / Apple / SSO) and for a tinted page, where a grey fill reads wrong. The hairline is an inset
+  // shadow, not a border, so the button keeps its size's height and width. Hovered and pressed, the text washes into
+  // the fill at 6% then 12% (tools/contrast.mjs OUTLINE_MIX, the WordMe.sh test card's): from a solid fill, smaller
+  // steps than secondary's 8 / 14 / 20 over the page. Every theme checks its words on all three when it is built.
+  &[data-type="outline"] {
+    background-color: var(--nv-surface);
+    box-shadow: inset 0 0 0 1px var(--nv-border);
+    --nurvus-button-ink: var(--nv-text);
+    color: var(--nurvus-button-ink);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--nv-text) 6%, var(--nv-surface));
+    }
+
+    &:active {
+      background-color: color-mix(in srgb, var(--nv-text) 12%, var(--nv-surface));
+    }
+
+    &:disabled {
+      opacity: $disabled-opacity;
+      cursor: not-allowed;
+
+      // Disable event styles
+      &:hover,
+      &:active {
+        background: var(--nv-surface);
+      }
+    }
+  }
+
   // Ghost: no fill at rest. Hovered and pressed, its words' own color washes over
   // whatever it sits on, 8% then 14% (Material calls it a state layer), the steps
   // secondary takes from its own 8%. For a button among words: a link that stands

@@ -12,14 +12,14 @@ import '../components/Button/Button.scss';
 import { linkSpaceDown, linkSpaceUp } from '../linkSpace';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
-export type ButtonType = 'primary' | 'secondary' | 'ghost' | 'danger';
+export type ButtonType = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 export type ButtonTone = 'default' | 'accent' | 'muted' | 'danger' | 'ink';
 export type ButtonShape = 'default' | 'round';
 
 export interface ButtonProps extends ElementProps {
   /** Size of the button. */
   size?: ButtonSize;
-  /** Look: primary (filled with the accent; `tone: 'ink'` fills it with the text color), secondary (quiet), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). Not the HTML type attribute. */
+  /** Look: primary (filled with the accent; `tone: 'ink'` fills it with the text color), secondary (quiet), outline (the card's color with a hairline, as quiet as secondary: equal choices side by side, or on a tinted page), ghost (no fill until hovered or pressed: a link that stands alone, a toolbar, a Cancel) or danger (filled red, white words: removes or deletes something). Not the HTML type attribute. */
   type?: ButtonType;
   /** Called on a click with the event and the button. */
   onClick?: Listener<MouseEvent>;

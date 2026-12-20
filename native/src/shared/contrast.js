@@ -96,6 +96,13 @@ export const GHOST_MIX = { hover: 0.08, pressed: 0.14 };
 export const GHOST_TONE_INK = { hover: 0.86, pressed: 0.74 };
 
 /**
+ * An outline button (Button outline, 20 Dec 2026, John: "YES white"): the card's color (surface) with a hairline in
+ * border, its words text. Hovered and pressed, the text washes into that fill at 6% and 12% (the share of text); the
+ * words are held to 4.5:1 on all three.
+ */
+export const OUTLINE_MIX = { rest: 0, hover: 0.06, pressed: 0.12 };
+
+/**
  * A Callout: its tone (info, success, warning, danger) washes the box at 10% over the page, and
  * the words stay text, held to 4.5:1 on each wash; the tone's icon to 3:1 on it (6 Dec 2026).
  */
@@ -104,7 +111,7 @@ export const CALLOUT_TONES = ['info', 'success', 'warning', 'danger'];
 export const GHOST_GROUNDS = ['bg', 'surface'];
 
 /**
- * The words on a hovered and a pressed filled or ghost button, held to 4.5:1 like the words at rest; the ink
+ * The words on a hovered and a pressed filled, outline or ghost button, held to 4.5:1 like the words at rest; the ink
  * primary's words and shape (INK_MIX); Callout's washes; and Anchor's heading in text-subtle on bg, 4.5:1.
  */
 export function checkPress(theme) {
@@ -144,6 +151,13 @@ export function checkPress(theme) {
         const shape = contrast(fill, theme.colors[g]);
         rows.push({ token: 'text', against: `ink primary ${state} fill on ${g}`, ratio: shape, min: 3, pass: shape >= 3 });
       });
+    });
+  }
+  // The outline button (OUTLINE_MIX): text on the card's color, at rest, hovered and pressed, 4.5:1.
+  if (isHex(text) && isHex(theme.colors.surface)) {
+    Object.entries(OUTLINE_MIX).forEach(([state, share]) => {
+      const ratio = contrast(text, mixHex(text, theme.colors.surface, share));
+      rows.push({ token: 'text', against: `outline ${state}`, ratio, min: 4.5, pass: ratio >= 4.5 });
     });
   }
   GHOST_GROUNDS.filter((g) => isHex(text) && isHex(theme.colors[g])).forEach((g) => {
