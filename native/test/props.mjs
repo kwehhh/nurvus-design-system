@@ -111,6 +111,10 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  SegmentedControl: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   Link: {
     webOnly: {},
     nativeOnly: {

@@ -192,6 +192,13 @@ const CASES = [
   ['Callout with a title and an action', (L) => <L.Callout tone="danger" title="Payment failed" action={ <L.Button type="secondary" size="small">Update Card</L.Button> }>Your card was declined. Pro stays on for 7 more days while you update it.</L.Callout>, { deep: true }],
   ['Callout dismissible', (L) => <L.Callout tone="info" onDismiss={ () => {} } dismissLabel="Dismiss">You're signed out. Sign in to sync your notes.</L.Callout>, { deep: true }],
   ['Callout with a Link', (L) => <L.Callout tone="warning" title="You're offline">Your changes stay on this device. <L.Link href="#/help">What syncs?</L.Link></L.Callout>, { deep: true }],
+  // SegmentedControl (WordMe.sh's Note / List): the track, small with a choice that can't be taken, pills; looked inside
+  // (the chosen one's card colour and ring, or its accent fill and edge).
+  ['SegmentedControl', (L) => <L.SegmentedControl label="Group by" defaultValue="week" options={ [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }] } />, { deep: true }],
+  ['SegmentedControl small, one disabled', (L) => <L.SegmentedControl size="small" label="Group by" defaultValue="day" options={ [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month', disabled: true }] } />, { deep: true }],
+  ['SegmentedControl Note or List', (L) => <L.SegmentedControl label="Kind of note" value="list" onChange={ () => {} } options={ [{ value: 'note', label: 'Note' }, { value: 'list', label: 'List' }] } />, { deep: true }],
+  ['SegmentedControl pills', (L) => <L.SegmentedControl variant="pills" label="Period" defaultValue="7" options={ [{ value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' }, { value: 'all', label: 'All time' }] } />, { deep: true }],
+  ['SegmentedControl pills small', (L) => <L.SegmentedControl variant="pills" size="small" label="Period" defaultValue="30" options={ [{ value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' }] } />, { deep: true }],
 ];
 
 /**
