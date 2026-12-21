@@ -94,11 +94,11 @@ async function emit(entries, { out, external, lib = null, minified = false }) {
     if (seen.has(file)) continue;
     seen.add(file);
     const out1 = target(file, '.js');
-    const node = { js: [], css: [], order: [] };
+    const node = { js: [], css: [] };
     graph.set(key(out1), node);
     const reexports = [];
-    const js = (k) => { node.js.push(k); node.order.push(k); };
-    const css = (k) => { node.css.push(k); node.order.push(k); };
+    const js = (k) => node.js.push(k);
+    const css = (k) => node.css.push(k);
     const map = (spec) => {
       if (!spec.startsWith('.')) {
         const name = spec.startsWith('@') ? spec.split('/').slice(0, 2).join('/') : spec.split('/')[0];
@@ -143,17 +143,28 @@ async function emit(entries, { out, external, lib = null, minified = false }) {
   for (const file of data) {
     const text = `export default ${fs.readFileSync(file, 'utf8').trim()};\n`;
     const name = path.join(out, path.relative(src, file)) + '.js';
-    graph.set(key(name), { js: [], css: [], order: [] });
+    graph.set(key(name), { js: [], css: [] });
     write(name, minified ? (await minify(text, TERSER)).code + '\n' : text);
   }
-  return { graph, exportsOf, modules: seen.size, styles: styles.size, data: data.size, externals: [...externals] };
+  return { graph, exportsOf, modules: seen.size, styles: styles.size, stylesheets: [...styles], data: data.size, externals: [...externals] };
 }
+
+// src/css.ts's stylesheets, in its order: what dist/nurvus.css holds, and the cascade the pieces keep.
+const listed = [...fs.readFileSync(path.join(src, 'css.ts'), 'utf8').matchAll(/^import '\.\/(.+)\.s?css';$/gm)].map((m) => `${m[1]}.css`);
 
 // 1. dist/esm: React and Respawn in one tree (the code both reach is one file, so an app using both has one copy).
 const esm = path.join(root, 'dist/esm');
 fs.rmSync(esm, { recursive: true, force: true });
 const forBundlers = await emit([path.join(src, 'index.ts'), path.join(src, 'respawn/index.ts')], { out: esm, external: EXTERNAL });
 console.log(`dist/esm: ${forBundlers.modules} modules (React and Respawn), ${forBundlers.styles} CSS files, ${forBundlers.data} JSON; imports kept: ${forBundlers.externals.join(', ')}`);
+
+// The guard: every stylesheet a part imports, React's or Respawn's, is in src/css.ts, so dist/nurvus.css styles every
+// part. Calendar's and DownloadCard's were not (until 21 Dec 2026): a page that linked nurvus.css alone drew them bare,
+// while respawn.js and index.js, which load each part's own stylesheet, drew them right.
+const unlisted = forBundlers.stylesheets.map((f) => posix(path.relative(src, f)).replace(/\.scss$/, '.css')).filter((c) => !listed.includes(c)).sort();
+if (unlisted.length) {
+  throw new Error(`src/css.ts is missing ${unlisted.join(', ')}: dist/nurvus.css would draw ${unlisted.length === 1 ? 'that part' : 'those parts'} unstyled. Import ${unlisted.length === 1 ? 'it' : 'each'} in src/css.ts (as './${unlisted[0].replace(/\.css$/, '.scss')}'), after the stylesheets it builds on.`);
+}
 
 // 2. dist/browser: Respawn for a page with no bundler.
 const browser = path.join(root, 'dist/browser');
@@ -169,28 +180,14 @@ const cnWrapped = (await minify(`const classNames = (function () { var module = 
 write(path.join(browser, 'lib/classnames.js'), `${cnNotice.replace(/^\/\*!/, `/*! classnames ${cnVersion}, as an ES module for @nurvus/ui.`)}\n${cnWrapped}\n`);
 const respawnEntry = path.join(src, 'respawn/index.ts');
 const noBundler = await emit([respawnEntry], { out: browser, external: new Set(['classnames']), lib: { classnames: 'lib/classnames.js' }, minified: true });
-noBundler.graph.set('lib/classnames.js', { js: [], css: [], order: [] });
+noBundler.graph.set('lib/classnames.js', { js: [], css: [] });
 // The theme files, as dist/themes has them.
 const themeDir = path.join(src, 'themes/css');
 const themeFiles = fs.readdirSync(themeDir).filter((f) => f.endsWith('.css')).sort();
 for (const f of themeFiles) write(path.join(browser, 'themes', f), fs.readFileSync(path.join(themeDir, f), 'utf8'));
 
-// The cascade: nurvus.css's order (src/css.ts). A stylesheet css.ts doesn't list goes right after the one it follows
-// when respawn.js loads them (its import order).
-const listed = [...fs.readFileSync(path.join(src, 'css.ts'), 'utf8').matchAll(/^import '\.\/(.+)\.s?css';$/gm)].map((m) => `${m[1]}.css`);
-const loadOrder = [];
-(function order(k, done) { // as an ES module runs them: each import in source order, its own imports first
-  if (done.has(k)) return; done.add(k);
-  for (const i of noBundler.graph.get(k).order) {
-    if (i.endsWith('.css')) { if (!loadOrder.includes(i)) loadOrder.push(i); } else order(i, done);
-  }
-})('respawn/index.js', new Set());
-const cascade = [...listed];
-for (const c of loadOrder) {
-  if (cascade.includes(c)) continue;
-  const before = loadOrder.slice(0, loadOrder.indexOf(c)).reverse().find((x) => cascade.includes(x));
-  cascade.splice(before ? cascade.indexOf(before) + 1 : cascade.length, 0, c);
-}
+// The cascade: nurvus.css's order (src/css.ts), which lists every stylesheet (the guard above).
+const cascade = listed;
 const byCascade = (a, b) => cascade.indexOf(a) - cascade.indexOf(b);
 
 // What a module needs: every script it reaches, and every stylesheet they import.
