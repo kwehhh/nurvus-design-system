@@ -1,0 +1,312 @@
+// Button's sizes drawn and measured (ButtonSizes.jsx), in the look of the Measured drawings (Measured.scss): a figure
+// on the page's ground with a hairline frame, the marks in the theme's own roles so they read in every theme, light
+// and dark. Green (success) a button's sides, blue (info) its icon, red (danger) the gap, the text's grey its words,
+// purple (syntax-keyword) a height. Words in the type roles: names in mono, numbers in caption, tabular.
+.bsz {
+  --bsz-side: var(--nv-success);
+  --bsz-icon: var(--nv-info);
+  --bsz-gap: var(--nv-danger);
+  --bsz-words: var(--nv-text-muted);
+  --bsz-height: var(--nv-syntax-keyword);
+
+  position: relative;
+  margin: var(--space--16) 0;
+  padding: var(--space--24);
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  background: var(--nv-bg);
+
+  @media (max-width: 600px) { padding: var(--space--16); }
+
+  ul { margin: 0; padding: 0; list-style: none; }
+  p { margin: 0; }
+}
+
+.bsz-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space--8);
+  margin-bottom: var(--space--16);
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+}
+
+.bsz-name {
+  color: var(--nv-text);
+  font-family: var(--nv-font-mono);
+  font-size: var(--nv-type-mono-size);
+  line-height: var(--nv-type-mono-line);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bsz-num {
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bsz-caption {
+  max-width: 76ch;
+  margin-top: var(--space--16);
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+}
+
+// The colours named in a caption, in the colours they name.
+.bsz-key {
+  font-weight: 600;
+
+  &[data-tone="side"] { color: var(--bsz-side); }
+  &[data-tone="height"] { color: var(--bsz-height); }
+}
+
+// --- 1. Every size side by side: one floor, each with its height at its left and its sides shaded -----------------
+
+// Wider than a phone (and a narrow desk): it scrolls sideways in its own box, never the page; a box that scrolls is a
+// named region Tab reaches (scrollBoxes.js).
+.bsz-scroll { margin: 0 calc(-1 * var(--space--4)); padding: var(--space--4); }
+
+// Room above the tallest for its height, drawn over its line.
+.bsz-side {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+  padding-top: var(--space--24);
+}
+
+.bsz-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  > * { position: absolute; box-sizing: border-box; }
+}
+
+// Over the buttons: their sides and their heights. Under them: the lines.
+.bsz-marks-over { z-index: 2; }
+
+.bsz-cols {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+}
+
+// Room at its right for its height: the line 10 from the button, its number over it. The next, shorter button starts
+// past it, so a number never sits beside a button. The page's ground behind each button, so the lines stop at its
+// edge (a secondary button's grey is a wash).
+.bsz-col { padding-right: var(--space--24); }
+.bsz-pic { display: flex; background: var(--nv-bg); }
+.bsz-col .bsz-name { display: block; margin-top: var(--space--12); }
+.bsz-col .bsz-num { display: block; }
+
+.bsz-line {
+  left: 0;
+  height: 0;
+  border-top: 1px dashed var(--nv-border);
+
+  &[data-floor] { border-top: 1px solid var(--nv-border-strong); }
+}
+
+// A side: the green over it, its inner edge dashed.
+.bsz-band {
+  background: color-mix(in srgb, var(--bsz-side) 30%, transparent);
+  border-right: 1.5px dashed var(--bsz-side);
+
+  &[data-end] { border-right: 0; border-left: 1.5px dashed var(--bsz-side); }
+}
+
+.bsz-ruler {
+  width: 0;
+  border-left: 1.5px solid var(--bsz-height);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: -4.5px;
+    width: 7.5px;
+    border-top: 1.5px solid var(--bsz-height);
+  }
+
+  &::before { top: 0; }
+  &::after { bottom: 0; }
+}
+
+.bsz-ruler-num {
+  transform: translate(-50%, -100%);
+  color: var(--bsz-height);
+  font-family: var(--nv-font-mono);
+  font-size: var(--nv-type-mono-size);
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// --- 2. On top of each other: the outlines, centred on one point --------------------------------------------------
+
+// The five, drawn unseen and measured; the picture is their outlines. A box of no size holds them, so they never
+// widen the page.
+.bsz-source-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.bsz-source {
+  display: flex;
+  width: max-content;
+  gap: var(--space--8);
+}
+
+.bsz-stage-box { display: flex; justify-content: center; }
+.bsz-stage { position: relative; }
+
+.bsz-ring {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid;
+}
+
+.bsz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space--8) var(--space--24);
+  margin-top: var(--space--16) !important;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space--8);
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+  }
+}
+
+.bsz-swatch {
+  width: 24px;
+  height: 12px;
+  border: 2px solid;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.bsz-steps {
+  display: grid;
+  gap: var(--space--4);
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--space--16) auto 0 !important;
+
+  li {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    column-gap: var(--space--12);
+
+    @media (max-width: 600px) { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .bsz-num { white-space: normal; }
+}
+
+// --- 3. Where a button's width comes from: its picture over a bar of its parts -------------------------------------
+
+.bsz-parts { display: grid; gap: var(--space--24); }
+
+.bsz-part-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--space--4) var(--space--24);
+  align-items: start;
+
+  @media (max-width: 600px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.bsz-part-who {
+  display: flex;
+  flex-direction: column;
+}
+
+.bsz-part-draw { min-width: 0; }
+.bsz-part-pic { position: relative; }
+
+.bsz-part-scale {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: max-content;
+  transform-origin: 0 0;
+}
+
+.bsz-over {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+
+  &[data-tone="side"] { background: color-mix(in srgb, var(--bsz-side) 30%, transparent); }
+  &[data-tone="icon"] { outline: 1.5px dashed var(--bsz-icon); outline-offset: -1.5px; }
+  &[data-tone="gap"] { background: color-mix(in srgb, var(--bsz-gap) 30%, transparent); }
+  &[data-tone="words"] { outline: 1.5px dashed var(--bsz-words); outline-offset: -1.5px; }
+}
+
+.bsz-bar {
+  display: flex;
+  margin-top: var(--space--8);
+}
+
+.bsz [data-tone="side"] { --bsz-tone: var(--bsz-side); }
+.bsz [data-tone="icon"] { --bsz-tone: var(--bsz-icon); }
+.bsz [data-tone="gap"] { --bsz-tone: var(--bsz-gap); }
+.bsz [data-tone="words"] { --bsz-tone: var(--bsz-words); }
+
+// A part: its colour along the top, a wash of it under its number (the text colour, so it reads on every wash).
+.bsz-seg {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 24px;
+  overflow: hidden;
+  border-top: 2px solid var(--bsz-tone);
+  background: color-mix(in srgb, var(--bsz-tone) 18%, var(--nv-bg));
+  color: var(--nv-text);
+  font-family: var(--nv-font-mono);
+  font-size: var(--nv-type-mono-size);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  & + & { border-left: 1px solid var(--nv-bg); }
+}
+
+.bsz-total {
+  margin-top: var(--space--4) !important;
+  color: var(--nv-text);
+  font-family: var(--nv-font-mono);
+  font-size: var(--nv-type-mono-size);
+  line-height: var(--nv-type-mono-line);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bsz-legend .bsz-chip {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--bsz-tone);
+}

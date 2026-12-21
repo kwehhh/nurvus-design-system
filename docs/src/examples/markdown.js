@@ -43,6 +43,22 @@ function pushProse(parts, markdown) {
   });
 }
 
+// A drawing of the docs' own among a part's words (examples/figures.js): a line of its own, `<!-- figure <name> -->`.
+const FIGURE = /^<!-- figure ([\w-]+) -->[ \t]*$/m;
+
+/**
+ * Prose as the page draws it: its HTML, split where a `<!-- figure <name> -->` line places a drawing. Returns
+ * [{ html }] for prose with none (the same HTML as `html` gives), else the HTML before, { figure: name }, the HTML
+ * after, and so on (John, 20 Dec 2026, of Button's sizes drawn and measured: "These diagrams are all really
+ * educational, can you add them all to the NURVUS docs").
+ */
+export function proseChunks(markdown) {
+  const pieces = (markdown || '').split(new RegExp(FIGURE.source, 'm'));
+  return pieces
+    .map((piece, i) => (i % 2 ? { figure: piece } : { html: piece.trim() ? html(piece) : '' }))
+    .filter((chunk) => chunk.figure || chunk.html);
+}
+
 /**
  * A description's first sentence, and the rest: "Dated entries along a line." from Timeline's. The first is the
  * line under a component's name; the rest opens its Usage (John, 13 Dec 2026, round 18: "all I see is words, and I

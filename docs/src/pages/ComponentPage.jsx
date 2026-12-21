@@ -5,7 +5,8 @@ import PropsTable from '../examples/PropsTable';
 import ComponentSwitch from '../components/ComponentSwitch';
 import A11yTags from '../components/A11yTags';
 import MEASURED from '../components/MeasuredPages';
-import { parseExamples, blockMarkdown, splitLede } from '../examples/markdown';
+import FIGURES from '../examples/figures';
+import { parseExamples, blockMarkdown, splitLede, proseChunks } from '../examples/markdown';
 import { reactHref } from '../framework';
 
 /* eslint-disable react/no-danger -- the HTML is our own .md / docblocks */
@@ -21,6 +22,19 @@ const nativeOf = (component, part) => {
   if (component.native.missing) return { missing: component.name, has: component.native.has };
   return component.native[part.code] || undefined;
 };
+
+/**
+ * A part of a .md's prose, with the docs' drawings it places (a `<!-- figure <name> -->` line: examples/figures.js)
+ * drawn where it places them. Prose with none is one block, as before.
+ */
+function Prose({ markdown, className = 'dx-prose' }) {
+  const chunks = React.useMemo(() => proseChunks(markdown), [markdown]);
+  return chunks.map((chunk, i) => {
+    if (!chunk.figure) return <div key={ i } className={ className } dangerouslySetInnerHTML={ { __html: chunk.html } } />;
+    const Figure = FIGURES[chunk.figure];
+    return Figure ? <Figure key={ i } /> : null;
+  });
+}
 
 /**
  * A component's page. The component first (John, 13 Dec 2026, round 18: "all I see is words, and I have to scroll to
@@ -59,7 +73,7 @@ export default function ComponentPage({ component }) {
         <section className="dx-hero" aria-labelledby={ heroId }>
           <h2 className="dx-hero-title" id={ heroId }>{ title.replace(/^### /, '') }</h2>
           <Example owner={ component.name } index={ 0 } code={ parts[first + 1].code } respawn={ respawnOf(component, parts[first + 1]) } native={ nativeOf(component, parts[first + 1]) } mode={ parts[first + 1].mode } />
-          { caption && <div className="dx-prose dx-hero-caption" dangerouslySetInnerHTML={ { __html: blockMarkdown(caption) } } /> }
+          { caption && <Prose className="dx-prose dx-hero-caption" markdown={ caption } /> }
         </section>
       ) }
 
@@ -67,11 +81,11 @@ export default function ComponentPage({ component }) {
 
       { (rest || usage.length > 0) && <h2 className="dx-section-title">Usage</h2> }
       { rest && <div className="dx-prose" dangerouslySetInnerHTML={ { __html: blockMarkdown(rest) } } /> }
-      { usage.map((part, i) => <div key={ `usage-${i}` } className="dx-prose" dangerouslySetInnerHTML={ { __html: part.html } } />) }
+      { usage.map((part, i) => <Prose key={ `usage-${i}` } markdown={ part.markdown } />) }
 
       { after.map((part, i) => {
         const opens = i === 0 && more && <h2 className="dx-section-title">Examples</h2>;
-        if (part.type === 'prose') return <React.Fragment key={ i }>{ opens }<div className="dx-prose" dangerouslySetInnerHTML={ { __html: part.html } } /></React.Fragment>;
+        if (part.type === 'prose') return <React.Fragment key={ i }>{ opens }<Prose markdown={ part.markdown } /></React.Fragment>;
         if (part.mode !== 'static') exampleIndex += 1;
         return <React.Fragment key={ `${component.name}-${i}` }>{ opens }<Example owner={ component.name } index={ exampleIndex } code={ part.code } respawn={ respawnOf(component, part) } native={ nativeOf(component, part) } mode={ part.mode } /></React.Fragment>;
       }) }

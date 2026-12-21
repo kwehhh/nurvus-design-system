@@ -49,7 +49,19 @@ A ghost that sits under a label or in a column of text takes `flush`, so its wor
 - **The icon is drawn 2px, heavier than the words' strokes.** Inter 500 at 14px measures 1.50px. A 16px icon at the set's usual 2 on its 24 grid came out 1.33px, so the + looked thinner than "Create Run" beside it; matched to the label (1.5px) it still read thin; twice the label (3px) came next, and John chose 2px. A leading icon is drawn at 2px: `iconStroke` from `metrics.json`, 3 at 16px and 2.4 at 20px, and 3 at 14px for mini (1.75px beside its 12px label). Icons outside a button keep their own weight.
 
 ### Every Size, and When to Use It
-The five sizes side by side, each with its height and where it goes. The words are 16px on extra-large and large and 14px below (12 on mini), all at 500 (John, 20 Dec 2026: "do 16 for these and 500 weight"). The words set the width, with 16px at each side for extra-large and large, then 14, 12 and 10, so a button narrows as it shortens (a round one takes half its height: Round, below); the corners are 12px down to medium, then 10 and 8; mini's words are 12px, the others' 14px (`metrics.json`; John, 8 Dec 2026, of a group measured at each size: "was there a NURVUS page showing variations and when to use each?").
+The five sizes side by side, each with its height and where it goes. The words are 16px on extra-large and large and 14px below (12 on mini), all at 500 (John, 20 Dec 2026: "do 16 for these and 500 weight"). The words set the width, with 16px at each side for extra-large and large, then 14, 12 and 10, so a button narrows as it shortens (a round one takes half its height: Round, below); the corners are 12px down to medium, then 10 and 8; the numbers are in `metrics.json` (John, 8 Dec 2026, of a group measured at each size: "was there a NURVUS page showing variations and when to use each?").
+
+**Drawn and measured.** The five again, on one floor, every number read from the buttons as this page draws them, and the sentences under each drawing too: change a size in `metrics.json` and the drawings change with it. They are drawn as `secondary`, so the marks read in every theme; every type has these sizes. Switch the shape to set a round button's sides, half its height, beside the default's (John, 20 Dec 2026, of these drawings: "These diagrams are all really educational, can you add them all to the NURVUS docs").
+
+<!-- figure button-sizes-side-by-side -->
+
+**On top of each other.** The same five as outlines, centred on one point, so each size shows as a ring around the one under it: a step taller, a little wider at each end, and wider again where its words and its icon step up. Under them, what each step adds.
+
+<!-- figure button-sizes-on-top -->
+
+**Where a button's width comes from.** Its height is its size's; its width is what it holds, left to right: a side, the icon, the gap, the words, the other side. So two buttons of one size differ only by their words, and a longer label makes a button wider, never taller.
+
+<!-- figure button-width-parts -->
 ```jsx
 import React from 'react';
 import { Button, Text } from '@nurvus/ui';
