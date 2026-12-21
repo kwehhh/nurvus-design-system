@@ -115,6 +115,10 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  Select: {
+    webOnly: { id: "the prefix of the ids that tie the web's button to its list and options (aria-controls, aria-activedescendant): a phone's screen reader needs none" },
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   Link: {
     webOnly: {},
     nativeOnly: {

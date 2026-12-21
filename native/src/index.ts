@@ -49,6 +49,8 @@ export { default as Link } from './Link';
 export type { LinkProps } from './Link';
 export { default as SegmentedControl } from './SegmentedControl';
 export type { SegmentedControlOption, SegmentedControlProps, SegmentedControlSize, SegmentedControlVariant } from './SegmentedControl';
+export { default as Select } from './Select';
+export type { SelectOption, SelectOptionState, SelectProps } from './Select';
 export { default as Menu } from './Menu';
 export type { MenuCurrentStyle, MenuItem, MenuKind, MenuProps, MenuSection, MenuSize } from './Menu';
 export { default as RadarChart } from './RadarChart';

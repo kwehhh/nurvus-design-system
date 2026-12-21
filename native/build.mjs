@@ -26,6 +26,7 @@
  *   ../src/progress.ts                         ->  src/shared/progress.ts  (Progress: status words and icons, 0 to 100)
  *   ../src/slider.ts                           ->  src/shared/slider.ts    (Slider: its range, steps, Page Up and Down, marks, words)
  *   ../src/radarChart.ts                       ->  src/shared/radarChart.ts (RadarChart: its axes, rings, labels' places, sizes)
+ *   ../src/select.ts                           ->  src/shared/select.ts    (Select: the options' order under their groups, the one it opens on)
  *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its words, sizes, speed and 1.5 s hold)
  *   ../src/menuState.ts                        ->  src/shared/menuState.ts (Menu: its kind, the section ids, which start open)
  *   ../src/footer.ts                           ->  src/shared/footer.ts    (Modal's and Sheet's footer: when its buttons stack, the action on top)
@@ -166,6 +167,7 @@ const outputs = [
   { file: 'progress.ts', text: () => header('src/progress.ts') + read('src/progress.ts') },
   { file: 'slider.ts', text: () => header('src/slider.ts') + read('src/slider.ts') },
   { file: 'radarChart.ts', text: () => header('src/radarChart.ts') + read('src/radarChart.ts') },
+  { file: 'select.ts', text: () => header('src/select.ts') + read('src/select.ts') },
   { file: 'download.ts', text: () => header('src/download.ts') + read('src/download.ts') },
   { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },
   { file: 'footer.ts', text: () => header('src/footer.ts') + read('src/footer.ts') },

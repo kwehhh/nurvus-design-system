@@ -11,7 +11,10 @@ $select-speed: 0.12s;
   font-size: 0.875rem;
   line-height: 1.25rem;
 
+  // Border-box, so 32 (40) is the whole button and 360 the whole list, whatever the page sets (as Button's own): a
+  // page that leaves boxes content-box drew a 42 tall button (20 Dec 2026, React Native's measured beside it).
   .select-trigger {
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     gap: var(--space--8);
@@ -80,6 +83,7 @@ $select-speed: 0.12s;
   &[data-open="true"] .select-chevron::after { transform: translateY(2px) rotate(225deg); }
 
   .select-list {
+    box-sizing: border-box;
     position: absolute;
     z-index: 1000;
     top: calc(100% + var(--space--4));

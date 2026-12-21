@@ -199,6 +199,11 @@ const CASES = [
   ['SegmentedControl Note or List', (L) => <L.SegmentedControl label="Kind of note" value="list" onChange={ () => {} } options={ [{ value: 'note', label: 'Note' }, { value: 'list', label: 'List' }] } />, { deep: true }],
   ['SegmentedControl pills', (L) => <L.SegmentedControl variant="pills" label="Period" defaultValue="7" options={ [{ value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' }, { value: 'all', label: 'All time' }] } />, { deep: true }],
   ['SegmentedControl pills small', (L) => <L.SegmentedControl variant="pills" size="small" label="Period" defaultValue="30" options={ [{ value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' }] } />, { deep: true }],
+  // Select (WordMe.sh's "Does not repeat"), closed: a value, the placeholder, medium, disabled. Each its own id (the web's).
+  ['Select with a value', (L) => <L.Select id="probe-region" label="Region" value="eu-west" onChange={ () => {} } options={ [{ value: 'us-east', label: 'US East', description: 'Virginia' }, { value: 'eu-west', label: 'EU West', description: 'Ireland' }] } />],
+  ['Select, nothing picked', (L) => <L.Select id="probe-size" label="Size" placeholder="Pick a size" options={ [{ value: 's', label: 'Small' }, { value: 'l', label: 'Large' }] } />],
+  ['Select medium', (L) => <L.Select id="probe-repeat" size="medium" label="Repeat" defaultValue="none" options={ [{ value: 'none', label: 'Does not repeat' }, { value: 'daily', label: 'Daily' }, { value: 'weekly', label: 'Weekly' }] } />],
+  ['Select disabled', (L) => <L.Select id="probe-off" disabled label="Region" defaultValue="us-east" options={ [{ value: 'us-east', label: 'US East' }] } />],
 ];
 
 /**

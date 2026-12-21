@@ -1,0 +1,275 @@
+import React, { useContext, useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Modal, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+import { mix } from './color';
+import { groupOptions, selectKey } from './shared/select';
+import { face, useNurvusFonts, useNurvusTheme } from './theme';
+import { touch } from './touch';
+
+export interface SelectOption {
+  /** The value onChange reports. */
+  value: string;
+  /** What the option says. */
+  label: React.ReactNode;
+  /** A second, quieter line under the label. */
+  description?: React.ReactNode;
+  /** Options with the same group are listed together, under the group as a heading. */
+  group?: string;
+  /** Shown, but can't be picked. */
+  disabled?: boolean;
+  /** The text typing matches, when the label isn't plain text. Defaults to the label. */
+  textValue?: string;
+}
+
+/** Where an option stands while the list is open. */
+export interface SelectOptionState {
+  /** It is the picked value. */
+  selected: boolean;
+  /** The pointer or a finger is on it. */
+  active: boolean;
+}
+
+export interface SelectProps extends Omit<ViewProps, 'children'> {
+  /** The options, in order (grouped ones are listed together under their group). */
+  options: SelectOption[];
+  /** The picked value. Pass it with onChange to control the select yourself. */
+  value?: string;
+  /** The value it starts with, when you don't pass value. */
+  defaultValue?: string;
+  /** Called when an option is picked (not when the same one is picked again). */
+  onChange?: (value: string, option: SelectOption) => void;
+  /** Accessible name (screen readers say it), e.g. "Theme". */
+  label: string;
+  /** Shown while nothing is picked. */
+  placeholder?: React.ReactNode;
+  /** Draws an option's content instead of its label and description. */
+  renderOption?: (option: SelectOption, state: SelectOptionState) => React.ReactNode;
+  /** Draws the picked option inside the button instead of its label. */
+  renderValue?: (option: SelectOption | undefined) => React.ReactNode;
+  /**
+   * small (the default) is 32 tall, a small Button's height; medium is 40, a medium TextField's, Button's and Dropdown's,
+   * so a Select lines up in a row of them.
+   */
+  size?: 'small' | 'medium';
+  /** Which edge of the button the list lines up with. */
+  align?: 'start' | 'end';
+  /** Can't be opened. */
+  disabled?: boolean;
+  /** React Native styles for the select (the button's wrapper, as the web's className), after NURVUS's. */
+  style?: StyleProp<ViewStyle>;
+}
+
+// Select.scss: the button 32 tall (40 medium), 4 / 8 / 4 / 12 inside (8 above and below medium), a 1px edge in
+// border-strong, 8 corners, the card colour (surface; surface-hover hovered), its words 14/20, 8 apart, the placeholder
+// muted; a turned corner for a chevron (6 square, a 1.5 line, down; up while open), 16 wide. The list: 4 under the
+// button, at least as wide, up to 360 tall (it scrolls), 4 inside, a 1px edge in border, 10 corners, the card colour, a
+// 0 12 32 shadow of black at 24%; it fades and slides in over 0.12s (not with less motion). A group: 4 above and a
+// hairline over it, its name 12/16 at 600, spaced 0.04em, in capitals, muted, 4 / 8 in. An option: 6 / 32 / 6 / 8 in, 6
+// corners, its words 14/20 and a description 12/16 muted under them; under the pointer (or a finger) surface-hover and
+// the accent's 2 down its left; picked accent-soft, 500, and a check 12 from the right (5 x 10, a 2 line in the
+// accent); both, the accent at 22%. Disabled: half strength. To a finger the button and each option reach 44.
+const SIZES = { small: { height: 32, padY: 4 }, medium: { height: 40, padY: 8 } } as const;
+const FINGER = 44;
+const SPEED = 120;
+const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
+
+/** Where the button is on the screen, to put the list under it. */
+interface Rect { x: number; y: number; width: number; height: number }
+
+/** The web's turned corner: two sides of a 6 square, turned to point down (or up, open). */
+function Chevron({ color, open }: { color: string; open: boolean }) {
+  return (
+    <View style={ { width: 16, alignItems: 'center', justifyContent: 'center' } } aria-hidden>
+      <View style={ { width: 6, height: 6, borderRightWidth: 1.5, borderBottomWidth: 1.5, borderColor: color, transform: open ? [{ translateY: 2 }, { rotate: '225deg' }] : [{ translateY: -2 }, { rotate: '45deg' }] } } />
+    </View>
+  );
+}
+
+/**
+ * Pick one value from a list: a button that opens the list under it (over the screen, so a scrolling pane does not
+ * cut it off; above it when there is no room below). A press picks; a press outside, the back button (Android) or Esc
+ * (the web) closes it. Options can be grouped, and drawn your own way. Screen readers hear a combo box with its value,
+ * and options, the picked one selected.
+ */
+export default function Select({
+  options = [],
+  value,
+  defaultValue,
+  onChange,
+  label,
+  placeholder = 'Choose…',
+  renderOption,
+  renderValue,
+  align = 'start',
+  size = 'small',
+  disabled = false,
+  style,
+  ...restProps
+}: SelectProps) {
+  const { colors } = useNurvusTheme();
+  const fonts = useNurvusFonts();
+  const { width: screenWidth, height: screenHeight } = useWindowDimensions();
+  const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
+  const { groups, ordered } = React.useMemo(() => groupOptions(options), [options]);
+  const [inner, setInner] = useState(defaultValue);
+  const chosen = value !== undefined ? value : inner;
+  const selected = ordered.findIndex((o) => o.value === chosen);
+  const chosenOption = selected >= 0 ? ordered[selected] : undefined;
+  const [open, setOpen] = useState(false);
+  // The option the list is on (the web's aria-activedescendant): it opens on the picked one, as the web's (select.ts's
+  // own Enter), then follows the pointer, or the finger. The accent bar marks it.
+  const [active, setActive] = useState(-1);
+  const [at, setAt] = useState<Rect | null>(null);
+  const [listHeight, setListHeight] = useState(0);
+  const trigger = useRef<View>(null);
+  const shown = useRef(new Animated.Value(0)).current;
+  const finger = touch();
+  const m = SIZES[size];
+  const words: TextStyle = { ...face('sans', '400', fonts), fontSize: 14, lineHeight: 20, color: colors.text };
+  const small: TextStyle = { ...face('sans', '400', fonts), fontSize: 12, lineHeight: 16, color: colors['text-muted'] };
+
+  useEffect(() => {
+    if (!open) { shown.setValue(0); return undefined; }
+    let live = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((still) => {
+      if (live) Animated.timing(shown, { toValue: 1, duration: still ? 0 : SPEED, useNativeDriver: Platform.OS !== 'web' }).start();
+    });
+    return () => { live = false; };
+  }, [open, shown]);
+
+  const toggle = () => {
+    if (disabled) return;
+    if (open) { setOpen(false); return; }
+    trigger.current?.measureInWindow((x, y, width, height) => {
+      setAt({ x, y, width, height });
+      setListHeight(0);
+      const opened = selectKey('Enter', false, { open: false, active, selected }, ordered);
+      setActive(opened && opened.type === 'open' ? opened.active : -1);
+      setOpen(true);
+    });
+  };
+  const pick = (index: number) => {
+    const option = ordered[index];
+    if (!option || option.disabled) return;
+    if (value === undefined) setInner(option.value);
+    if (onChange && option.value !== chosen) onChange(option.value, option);
+    setOpen(false);
+  };
+
+  // Under the button, 4 down; above it where the list would pass the screen's foot and there is more room above.
+  const below = at ? at.y + at.height + 4 : 0;
+  const roomBelow = screenHeight - insets.bottom - below - 8;
+  const roomAbove = at ? at.y - 4 - insets.top - 8 : 0;
+  const up = !!at && listHeight > roomBelow && roomAbove > roomBelow;
+  const place: ViewStyle = at ? {
+    position: 'absolute',
+    minWidth: at.width,
+    maxHeight: Math.min(360, Math.max(up ? roomAbove : roomBelow, 120)),
+    ...(up ? { top: Math.max(insets.top + 8, at.y - 4 - Math.min(listHeight, 360)) } : { top: below }),
+    // align end: its right edge on the button's (its own width is not known until it is drawn: from the screen's right).
+    ...(align === 'end' ? { right: Math.max(0, screenWidth - (at.x + at.width)) } : { left: at.x }),
+  } : {};
+
+  const drawOption = (option: SelectOption, index: number) => {
+    const isPicked = index === selected;
+    return (
+      <Pressable
+        key={ `${option.value}-${index}` }
+        role="option"
+        accessibilityState={ { selected: isPicked, disabled: !!option.disabled } }
+        disabled={ option.disabled }
+        onPress={ () => pick(index) }
+        onHoverIn={ () => { if (!option.disabled) setActive(index); } }
+        onPressIn={ () => { if (!option.disabled) setActive(index); } }
+        style={ () => {
+          const on = index === active;
+          return [
+            { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 6, paddingBottom: 6, paddingLeft: 8, paddingRight: 32, borderRadius: 6, overflow: 'hidden', opacity: option.disabled ? 0.5 : 1 },
+            finger ? { minHeight: FINGER } : null,
+            isPicked ? { backgroundColor: on ? mix(colors.accent, colors.surface, 0.22) : colors['accent-soft'] } : on ? { backgroundColor: colors['surface-hover'] } : null,
+          ] as StyleProp<ViewStyle>;
+        } }
+      >
+        { () => {
+          const on = index === active;
+          return (
+            <>
+              { on ? <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, bottom: 0, left: 0, width: 2, backgroundColor: colors.accent } } /> : null }
+              { renderOption ? renderOption(option, { selected: isPicked, active: on }) : (
+                <View style={ { flexDirection: 'column', minWidth: 0 } }>
+                  <RNText numberOfLines={ 1 } style={ [words, isPicked ? face('sans', '500', fonts) : null] }>{ option.label }</RNText>
+                  { option.description !== undefined ? <RNText numberOfLines={ 1 } style={ small }>{ option.description }</RNText> : null }
+                </View>
+              ) }
+              { isPicked ? (
+                <View style={ { pointerEvents: 'none', position: 'absolute', right: 12, top: 0, bottom: 0, justifyContent: 'center' } }>
+                  <View style={ { width: 5, height: 10, marginTop: -2, borderRightWidth: 2, borderBottomWidth: 2, borderColor: colors.accent, transform: [{ rotate: '45deg' }] } } />
+                </View>
+              ) : null }
+            </>
+          );
+        } }
+      </Pressable>
+    );
+  };
+
+  const shownValue = chosenOption ? (renderValue ? renderValue(chosenOption) : chosenOption.label) : (renderValue ? renderValue(undefined) : placeholder);
+  const valueWords = typeof chosenOption?.label === 'string' ? chosenOption.label : chosenOption?.textValue;
+
+  return (
+    // The web's wrapper: style and any other prop go on it, the button and its list inside.
+    <View style={ [{ alignSelf: 'flex-start', maxWidth: '100%' }, style] } { ...restProps }>
+      <Pressable
+        ref={ trigger }
+        role="combobox"
+        accessibilityLabel={ label }
+        accessibilityValue={ valueWords ? { text: valueWords } : undefined }
+        accessibilityState={ { expanded: open, disabled } }
+        disabled={ disabled }
+        onPress={ toggle }
+        hitSlop={ finger ? { top: Math.max(0, (FINGER - m.height) / 2), bottom: Math.max(0, (FINGER - m.height) / 2) } : undefined }
+        style={ (state) => {
+          const { hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
+          return [
+            { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, maxWidth: '100%', minHeight: m.height, paddingTop: m.padY, paddingBottom: m.padY, paddingLeft: 12, paddingRight: 8, borderWidth: 1, borderColor: colors['border-strong'], borderRadius: 8, backgroundColor: hovered && !disabled ? colors['surface-hover'] : colors.surface, opacity: disabled ? 0.5 : 1 },
+            focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+          ] as StyleProp<ViewStyle>;
+        } }
+      >
+        <View style={ { flexDirection: 'row', alignItems: 'center', gap: 8, minWidth: 0, flexShrink: 1, overflow: 'hidden' } }>
+          { typeof shownValue === 'string' || typeof shownValue === 'number'
+            ? <RNText numberOfLines={ 1 } style={ [words, chosenOption ? null : { color: colors['text-muted'] }] }>{ shownValue }</RNText>
+            : shownValue }
+        </View>
+        <Chevron color={ colors.text } open={ open } />
+      </Pressable>
+      <Modal visible={ open } transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={ () => setOpen(false) } aria-label={ label }>
+        <Pressable accessibilityLabel="Close the list" style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 } } onPress={ () => setOpen(false) } />
+        <Animated.View
+          // A listbox on the web (react-native-web); React Native's roles have none, a list is the nearest.
+          role={ (Platform.OS === 'web' ? 'listbox' : 'list') as 'list' }
+          aria-label={ label }
+          onLayout={ (e) => setListHeight(e.nativeEvent.layout.height) }
+          style={ [
+            place,
+            { borderWidth: 1, borderColor: colors.border, borderRadius: 10, backgroundColor: colors.surface, boxShadow: '0 12px 32px rgba(0, 0, 0, 0.24)', overflow: 'hidden' },
+            { opacity: shown, transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [-4, 0] }) }, { scale: shown.interpolate({ inputRange: [0, 1], outputRange: [0.98, 1] }) }] },
+          ] as StyleProp<ViewStyle> }
+        >
+          <ScrollView contentContainerStyle={ { padding: 4 } } bounces={ false }>
+            { /* A group after anything has 4 above and a hairline over it; options with no group, none (as the web's). */ }
+            { groups.map((group, g) => {
+              if (!group.name) return <React.Fragment key={ `ungrouped-${g}` }>{ group.options.map(({ option, index }) => drawOption(option, index)) }</React.Fragment>;
+              return (
+                <View key={ group.name } role="group" aria-label={ group.name } style={ g === 0 ? null : { marginTop: 4, paddingTop: 4, borderTopWidth: 1, borderTopColor: colors.border } }>
+                  <RNText style={ [face('sans', '600', fonts), { fontSize: 12, lineHeight: 16, letterSpacing: 0.48, textTransform: 'uppercase', color: colors['text-muted'], paddingVertical: 4, paddingHorizontal: 8 }] }>{ group.name }</RNText>
+                  { group.options.map(({ option, index }) => drawOption(option, index)) }
+                </View>
+              );
+            }) }
+          </ScrollView>
+        </Animated.View>
+      </Modal>
+    </View>
+  );
+}
