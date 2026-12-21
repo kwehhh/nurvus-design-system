@@ -129,6 +129,15 @@ const PARTS = {
     nativeOnly: { style: 'React Native styles, where the web has className' },
     typeDiffers: { onChange: "its second argument, the event: a press (GestureResponderEvent) on a phone, the link's click on the web; the first, the language's code, is the same" },
   },
+  // 21 Dec 2026, with uneven steps, marks and a marked value (John: "YES", to the Slider for the Spacing Sandbox).
+  Slider: {
+    webOnly: {},
+    nativeOnly: {},
+    typeDiffers: {
+      onChange: "its second argument, the event: a drag (GestureResponderEvent), a screen reader's swipe (AccessibilityActionEvent) or, through react-native-web, a key on a phone; the <input>'s change on the web; the first, the new value, is the same",
+      style: 'on the wrapper either way: CSS on the web, React Native styles on a phone',
+    },
+  },
 };
 /** On every web part: the web's own styling hook. */
 const WEB_EVERYWHERE = { className: 'a CSS class: a phone has no CSS (style instead)' };

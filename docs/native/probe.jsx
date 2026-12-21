@@ -21,6 +21,22 @@ const TYPES = ['primary', 'secondary', 'outline', 'ghost', 'danger'];
 /** A web Text as a paragraph, the block it is in a page (as="p"; a phone has no elements, so React Native has no as). */
 const para = (L) => (L === Web ? { as: 'p' } : {});
 
+/** Slider's cases: the docs' examples, 280 wide; deep, so the track, the fill, the thumb and every mark are compared. */
+const SPACE = [0, 4, 8, 12, 16, 24, 32, 48, 64];
+const px = (v) => `${v} px`;
+const pct = (v) => `${v}%`;
+const SLIDER_CASES = [
+  ['Slider with its value', (L) => <L.Slider label="Volume" defaultValue={ 40 } showValue format={ pct } style={ { width: 280 } } />],
+  ['Slider medium', (L) => <L.Slider label="Zoom" size="medium" defaultValue={ 70 } showValue style={ { width: 280 } } />],
+  ['Slider disabled', (L) => <L.Slider label="Fade" disabled defaultValue={ 30 } showValue format={ pct } style={ { width: 280 } } />],
+  ['Slider label beside', (L) => <L.Slider label="Size" labelPlacement="beside" defaultValue={ 50 } showValue style={ { width: 280 } } />],
+  ['Slider label hidden', (L) => <L.Slider label="Divider" hideLabel defaultValue={ 25 } style={ { width: 280 } } />],
+  ['Slider uneven steps, marks and the default', (L) => <L.Slider label="Card padding" steps={ SPACE } defaultValue={ 16 } marks marked={ 16 } showValue format={ px } style={ { width: 280 } } />],
+  ['Slider uneven steps, medium, moved off the default', (L) => <L.Slider label="Gap" size="medium" steps={ SPACE } defaultValue={ 48 } marks marked={ 16 } style={ { width: 280 } } />],
+  ['Slider marks of its own, wide words at the ends', (L) => <L.Slider label="Volume" defaultValue={ 70 } step={ 10 } marks={ [{ value: 0, label: 'Off' }, { value: 50 }, { value: 100, label: 'Full' }] } marked={ 70 } showValue format={ pct } style={ { width: 280 } } />],
+  ['Slider marks, disabled', (L) => <L.Slider label="Stars" min={ 1 } max={ 5 } defaultValue={ 3 } marks disabled style={ { width: 280 } } />],
+].map(([name, draw]) => [name, draw, { deep: true }]);
+
 /** Menu's cases: the docs' sections (links, a divider, a nested group, one closed), sizes, the current page's two marks, actions. */
 const PLACES = [
   { label: 'Notes', href: '#/notes', icon: 'note' },
@@ -161,6 +177,9 @@ const CASES = [
   // Menu (19 Dec 2026, for the WordMe.sh app's side menu): 260 wide, so a long label wraps as in the docs.
   ...MENU_CASES,
   ...LANGUAGE_CASES,
+  // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,
+  // words and marks compared inside.
+  ...SLIDER_CASES,
 ];
 
 /**

@@ -128,25 +128,8 @@
   strong { font-size: 0.9375rem; color: var(--nv-text); }
 }
 
-// The steps under the track, each where the thumb stops for it; the default in the accent.
-.sb-steps {
-  position: relative;
-  height: 1rem;
-  margin-bottom: var(--space--4);
-
-  span {
-    position: absolute;
-    top: 0;
-    transform: translateX(-50%);
-    font-family: var(--nv-font-mono, ui-monospace, monospace);
-    font-size: 0.6875rem;
-    line-height: 1rem;
-    color: var(--nv-text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  span[data-default] { color: var(--nv-accent); font-weight: 700; }
-}
+// The Slider's own marks under its track (the steps, the default in the accent), then 4 to the hint, as before.
+.sb-slider { margin-bottom: var(--space--4); }
 
 .sb-foot { margin-top: var(--space--16); }
 

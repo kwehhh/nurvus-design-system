@@ -508,10 +508,10 @@ export const COMPONENT_A11Y = {
     meets: {
       '1.4.3': TEXT_CONTRAST,
       '1.4.11': 'The thumb and the filled track are accent-fill, 3:1 or more against the page and a card in every theme; the rest of the track is border-strong with a tenth of the text in it, 3:1 or more against both too.',
-      '2.1.1': 'A native range input: Tab reaches it; ← and ↓ go down a step, → and ↑ up a step, Page Up and Page Down ten, Home and End to the ends.',
+      '2.1.1': 'A native range input: Tab reaches it; ← and ↓ go down a step, → and ↑ up a step, Page Up and Page Down ten (kept inside the ends), Home and End to the ends. With steps, each key moves to the next of them.',
       '2.4.7': 'A 2px accent ring round the thumb on keyboard focus.',
       '2.5.8': 'The whole row is the target: 32 tall (40 at medium) and as wide as the track; on a touch screen it reaches 44 to the finger.',
-      '4.1.2': 'A slider (input type="range") named by its label, with its value, minimum and maximum; with format, screen readers say the words shown ("50%") through aria-valuetext. Hidden, the label is its aria-label.',
+      '4.1.2': 'A slider (input type="range") named by its label, with its value, minimum and maximum; with format, screen readers say the words shown ("50%") through aria-valuetext. Hidden, the label is its aria-label. With steps, screen readers hear the values themselves, not their places on the track (aria-valuenow, -valuemin and -valuemax are the steps\' own); on the marked value its name follows ("16 px, the default").',
     },
     gaps: ['On an iPhone, Safari moves a range input by its thumb: a tap elsewhere on the track may not move it, so drag the thumb or use VoiceOver\'s swipe up and down. Not tested here (the checks run in Chromium).'],
   },

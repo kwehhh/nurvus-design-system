@@ -136,6 +136,37 @@ $slider-medium: map.get($slider-sizes, "medium");
     outline-offset: 2px;
   }
 
+  // Marks (21 Dec 2026, uneven steps for the Spacing Sandbox; John: "YES"): words under the track, each centred under
+  // where the thumb's middle stops for its value; at an end, kept inside the slider's width (centred when it fits).
+  // The row is the slider's own room below the thumb's row, so nothing after it is covered; it takes no press (the
+  // input is the row above). The marked value in the accent at 600: the colour and the weight, not the colour alone.
+  &[data-marks] { padding-bottom: $slider-mark-line-height; }
+
+  .slider-marks {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: $slider-mark-line-height;
+    pointer-events: none;
+  }
+
+  .slider-mark {
+    position: absolute;
+    top: 0;
+    left: calc(var(--nurvus-slider-thumb) / 2 + (100% - var(--nurvus-slider-thumb)) * var(--nurvus-slider-mark-at));
+    transform: translateX(-50%);
+    color: var(--nv-text-muted);
+    font-size: $slider-mark-font-size;
+    line-height: $slider-mark-line-height;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    &[data-edge="start"] { transform: translateX(max(-50%, var(--nurvus-slider-thumb) / -2)); }
+    &[data-edge="end"] { transform: translateX(min(-50%, var(--nurvus-slider-thumb) / 2 - 100%)); }
+    &[data-marked] { color: var(--nv-accent); font-weight: 600; }
+  }
+
   &[data-size="medium"] {
     --nurvus-slider-thumb: #{map.get($slider-medium, "thumb")};
     --nurvus-slider-track: #{map.get($slider-medium, "track")};

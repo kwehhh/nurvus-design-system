@@ -5,7 +5,7 @@ The NURVUS design system for React Native: iPhone, Android, and the web through 
 with React Native's own views instead of HTML and CSS. Every component page on [design.nurvus.ai](https://design.nurvus.ai/)
 shows each example in React Native too: pick **React Native** above its code.
 
-So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu** (navigation and actions; its tree, `kind="tree"`, not yet) **and RadarChart**, the first chart. More parts follow the same way, one at a time.
+So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu** (navigation and actions; its tree, `kind="tree"`, not yet) **and RadarChart**, the first chart, **and Slider**. More parts follow the same way, one at a time.
 
 ## Add it
 
@@ -77,6 +77,7 @@ The props are the web's, except where a phone has no such thing:
 | A Menu's keys (↑ ↓ Home End, → ← to open and close, a letter to jump) | none: a phone has no keys (a screen reader moves row by row); on the web Tab goes row by row |
 | `Menu kind="tree"` (rows to pick, like layers) | not yet |
 | A RadarChart's list of points and its table, for a screen reader | one image named by `label`, with every point and its value after it; "Show as a table" opens the rows under it |
+| A Slider's keys (← → ↑ ↓ a step, Page Up and Page Down ten, Home and End) and its `<input type="range">` | an adjustable: a screen reader's swipe up or down moves a step (VoiceOver, TalkBack); a press or a drag on the row moves the thumb; on the web the same keys; `onChange(value, event)`: the event a drag's or a swipe's |
 
 ## Kept the same, by machine
 

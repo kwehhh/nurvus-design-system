@@ -128,8 +128,34 @@ document.getElementById('app').append(spawn({
 }));
 ```
 
+### Uneven Steps
+`steps` gives the values it can take when they are not evenly apart, as spacing's 0 4 8 12 16 24 32 48 64 (John, 21 Dec 2026, for the [Spacing Sandbox](#/Foundations/Spacing): "YES"). They sit evenly along the track, whatever their values; → moves to the next, Page Up and Page Down ten along (here, to the end), and a drag stops only on them. A value between two is taken to the nearer. With it, `min`, `max` and `step` are not used. Screen readers hear the value itself ("16 px"), not its place on the track.
+```jsx
+import { Slider } from '@nurvus/ui';
+
+<Slider label="Card padding" steps={ [0, 4, 8, 12, 16, 24, 32, 48, 64] } defaultValue={ 16 } marks marked={ 16 } showValue format={ (v) => `${v} px` } style={ { maxWidth: 360 } } />
+```
+
+### Marks and a Marked Value
+`marks` writes values under the track: `true` puts one at every value it can take (each of `steps`, or every step: for a short range), or give a list of `{ value, label }` for words of your own. `marked` picks out one value, in the accent and bold: the default, or what it is today, so a change is easy to see and to undo. On that value, screen readers hear its name after it, `markedLabel` ("the default" if you leave it out): here "70%, where it was". A marked value that no mark has gets its number under the track.
+```jsx
+import { Slider } from '@nurvus/ui';
+
+<Slider label="Volume" defaultValue={ 70 } step={ 10 } marks={ [{ value: 0, label: 'Off' }, { value: 50 }, { value: 100, label: 'Full' }] } marked={ 70 } markedLabel="where it was" showValue format={ (v) => `${v}%` } style={ { maxWidth: 360 } } />
+```
+
+### Page Up and Page Down
+Page Up and Page Down move ten steps, further than an arrow, as the WAI-ARIA slider asks of them. A browser's own range input moves a tenth of the range instead: four years here, and only one step on nine steps. So the Slider moves them itself: from 2026, Page Down goes to 2016, Page Up to the end, 2030 (ten steps, kept inside the ends). Home and End go to the ends.
+```jsx
+import { Slider } from '@nurvus/ui';
+
+<Slider label="Year" min={ 1990 } max={ 2030 } defaultValue={ 2026 } showValue style={ { maxWidth: 360 } } />
+```
+
 ### Rules
 - **A label, always.** Visible above it (or beside it, `labelPlacement="beside"`), or with `hideLabel` for screen readers only where the words round it say what it sets. With `format`, the words shown are the words read.
 - **For a value you can see change.** A slider is for something shown at once (a divider, a fade, a zoom). For an exact number someone types, use a [TextField](#/Components/TextField).
-- **Seen in every theme.** The thumb and the filled track are accent-fill, 3:1 or more on the page and a card; the rest of the track is border-strong with a tenth of the text in it, 3:1 or more on both too. On keyboard focus the thumb has the 2px accent ring every control has.
-- **Sizes come from one place,** its `metrics.json` (in the package, `metrics/slider.json`): change a size there, never in the CSS, so an app that is not on the web can copy it.
+- **Steps only where the values are uneven.** Even values are `min`, `max` and `step`. `steps` is for a scale of its own (spacing, sizes): at most a dozen or so, each wide enough apart on the track to hit. Mark them (`marks`), so what each place means can be read.
+- **Seen in every theme.** The thumb and the filled track are accent-fill, 3:1 or more on the page and a card; the rest of the track is border-strong with a tenth of the text in it, 3:1 or more on both too. Marks are text-muted, the marked value accent, both 4.5:1 or more on the page and a card. On keyboard focus the thumb has the 2px accent ring every control has.
+- **Sizes come from one place,** its `metrics.json` (in the package, `metrics/slider.json`): change a size there, never in the CSS, so an app that is not on the web can copy it. The marks are 12 on a 16 line, right under the row.
+- **In React Native,** the same props and the same drawing (`@nurvus/native`). A press puts the thumb there and a drag moves it, stopping on the steps; a screen reader's swipe up or down moves a step (VoiceOver, TalkBack). A phone has no keys; on the web, through react-native-web, it takes the keys above.

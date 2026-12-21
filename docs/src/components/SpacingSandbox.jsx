@@ -9,9 +9,10 @@ import './SpacingSandbox.scss';
 //
 // - A sample page of NURVUS parts (a hero, two sections, a row of cards, a card with two buttons, a footer), drawn at a
 //   phone's width or a desk's, scaled down to fit when it is wider than the room here. Every gap is a real --space--N.
-// - One NURVUS Slider per gap. Slider moves in even steps, and the steps are not even (0 4 8 … 48 64), so each slider
-//   moves along their places (0 to 8, one a step: an arrow key moves one step) and says the px (aria-valuetext). The
-//   steps under the track are drawn here: Slider has no marks of its own.
+// - One NURVUS Slider per gap, on the steps themselves (steps: 0 4 8 … 48 64, evenly along the track; an arrow key moves
+//   one step), each step written under the track (marks) and NURVUS's default for the width in the accent (marked), which
+//   screen readers hear as "16 px, the default". Slider has had uneven steps, marks and a marked value since 21 Dec
+//   2026, for this (John: "YES"); before, the sandbox moved each slider along the steps' places and drew them here.
 // - A slider left at its default follows NURVUS for the width shown (hero top 64 on a desk, 24 on a phone). Moved, the
 //   pick is for every width.
 // - No browser storage: the picks are in the address (?hero=48&width=393…), so a reload or a shared link keeps them.
@@ -196,17 +197,6 @@ function SamplePage({ phone }) {
           <Text as="p" variant="caption" tone="muted">© 2026 Sample Co. · Privacy · Terms</Text>
         </div>
       </div>
-    </div>
-  );
-}
-
-/** The steps under a slider's track, at the thumb's places; its default marked. Drawn only: the slider says its px. */
-function Steps({ def }) {
-  return (
-    <div className="sb-steps" aria-hidden="true">
-      { STEPS.map((s, i) => (
-        <span key={ s } style={ { left: `calc(8px + (100% - 16px) * ${i / 8})` } } data-default={ s === def ? 'true' : undefined }>{ s }</span>
-      )) }
     </div>
   );
 }
@@ -413,17 +403,18 @@ export default function SpacingSandbox() {
                       <Button size="mini" type="outline" aria-label={ `${n.label}: back to the default, ${d}` } onClick={ () => pick(n.k, null) }>Default { d }</Button>
                     ) }
                   </div>
+                  { /* The marks only in a browser: the AI agents' copy of this page (the MCP) has the steps once, in the line below. */ }
                   <Slider
+                    className="sb-slider"
                     label={ n.label }
                     hideLabel
-                    min={ 0 }
-                    max={ STEPS.length - 1 }
-                    step={ 1 }
-                    value={ STEPS.indexOf(v) }
-                    format={ (i) => `${STEPS[i]} px${STEPS[i] === d && atDefault ? ', the default' : ''}` }
-                    onChange={ (i) => pick(n.k, STEPS[i]) }
+                    steps={ STEPS }
+                    value={ v }
+                    marks={ client }
+                    marked={ client ? d : undefined }
+                    format={ (s) => `${s} px` }
+                    onChange={ (s) => pick(n.k, s) }
                   />
-                  { client ? <Steps def={ d } /> : null }
                   <p className="sb-hint">{ n.hint }{ n.phoneOnly && !phone ? ' Pick 320 or 393 to see it.' : '' }</p>
                 </div>
               );
