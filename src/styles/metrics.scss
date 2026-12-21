@@ -60,3 +60,13 @@ $tag-sizes: (
   "medium": (radius: 0.375rem, "variants": ("default": (padding-y: 0.0625rem, padding-x: 0.5rem, border-width: 1px, font-size: 0.75rem, line-height: 1.125rem, font-weight: 500), "code": (padding-y: 0.25rem, padding-x: 0.5rem, border-width: 0px, font-size: 0.75rem, line-height: 1rem, font-weight: 600))),
   "large": (radius: 0.5rem, "variants": ("default": (padding-y: 0.25rem, padding-x: 0.75rem, border-width: 1px, font-size: 0.75rem, line-height: 1.125rem, font-weight: 500), "code": (padding-y: 0.375rem, padding-x: 0.75rem, border-width: 0px, font-size: 0.75rem, line-height: 1rem, font-weight: 600))),
 );
+
+// LanguageSwitcher: src/components/LanguageSwitcher/metrics.json
+$language-switcher-font-weight: 500;
+$language-switcher-current-weight: 600;
+$language-switcher-height: 1.5rem;
+$language-switcher-space: 0.5rem;
+$language-switcher-dot: 0.125rem;
+$language-switcher-mark: 0.125rem;
+$language-switcher-row-gap: 0.5rem;
+$language-switcher-finger-target: 2.75rem;

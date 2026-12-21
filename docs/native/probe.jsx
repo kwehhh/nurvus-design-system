@@ -69,6 +69,22 @@ const MENU_CASES = ([
   ['Menu actions, a choice first', (L) => menu(L, { size: 'medium', label: 'Sort', sections: [{ title: 'Sort by', items: [{ label: 'Newest', checked: true, onSelect: () => {} }, { label: 'Oldest', checked: false, onSelect: () => {} }] }] })],
 ]).map(([name, draw]) => [name, draw, { deep: true }]);
 
+/**
+ * LanguageSwitcher's cases (21 Dec 2026, for johnyagiz.dev): the names, their dots, the current one's weight and bar,
+ * looked inside (deep), with each language current, and a wrapped line.
+ */
+const LANGUAGES = [
+  { code: 'en', name: 'English', href: '/' },
+  { code: 'ja', name: '日本語', href: '/ja/' },
+  { code: 'tr', name: 'Türkçe', href: '/tr/' },
+];
+const LANGUAGE_CASES = ([
+  ['LanguageSwitcher English', (L) => <L.LanguageSwitcher languages={ LANGUAGES } current="en" />],
+  ['LanguageSwitcher 日本語', (L) => <L.LanguageSwitcher languages={ LANGUAGES } current="ja" label="言語" />],
+  ['LanguageSwitcher Türkçe', (L) => <L.LanguageSwitcher languages={ LANGUAGES } current="tr" label="Dil" />],
+  ['LanguageSwitcher five, wrapped at 200', (L) => <L.LanguageSwitcher style={ { maxWidth: 200 } } languages={ [...LANGUAGES, { code: 'de', name: 'Deutsch', href: '/de/' }, { code: 'pt-BR', name: 'Português', href: '/pt-br/' }] } current="de" />],
+]).map(([name, draw]) => [name, draw, { deep: true }]);
+
 /** Each case: a name, what to draw with a library's parts, and { deep: true } to be looked inside too. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
@@ -144,6 +160,7 @@ const CASES = [
   ['TextField several lines', (L) => <L.TextField multiline label="Note" placeholder="Write something" />],
   // Menu (19 Dec 2026, for the WordMe.sh app's side menu): 260 wide, so a long label wraps as in the docs.
   ...MENU_CASES,
+  ...LANGUAGE_CASES,
 ];
 
 /**

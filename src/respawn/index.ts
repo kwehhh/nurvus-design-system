@@ -152,3 +152,5 @@ export { default as Sheet } from './Sheet';
 export type { SheetProps } from './Sheet';
 export { default as Modal } from './Modal';
 export type { ModalProps } from './Modal';
+export { default as LanguageSwitcher } from './LanguageSwitcher';
+export type { LanguageSwitcherProps, LanguageSwitcherLanguage } from './LanguageSwitcher';

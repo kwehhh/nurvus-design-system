@@ -11,6 +11,7 @@
  *   ../src/components/Menu/metrics.json        ->  src/shared/menuMetrics.json (Menu's rows: small, medium, touch)
  *   ../src/components/Modal/metrics.json       ->  src/shared/modalMetrics.json (Modal's widths, padding, edge, corners)
  *   ../src/components/Tag/metrics.json         ->  src/shared/tagMetrics.json (Tag's two looks, default and code, and its corners)
+ *   ../src/components/LanguageSwitcher/metrics.json -> src/shared/languageSwitcherMetrics.json (LanguageSwitcher's names, dots, bar, reach)
  *   ../src/styles/motion.json                  ->  src/shared/motion.json  (how parts move: the Modal's opening and closing)
  *   ../tools/vars.json (its --shadow---*)      ->  src/shared/shadows.json (the shadows, as CSS: React Native's boxShadow)
  *   ../src/components/Button/iconAlone.ts      ->  src/shared/iconAlone.ts (an icon alone is square)
@@ -116,6 +117,7 @@ const outputs = [
   { file: 'menuMetrics.json', text: () => read('src/components/Menu/metrics.json') },
   { file: 'modalMetrics.json', text: () => read('src/components/Modal/metrics.json') },
   { file: 'tagMetrics.json', text: () => read('src/components/Tag/metrics.json') },
+  { file: 'languageSwitcherMetrics.json', text: () => read('src/components/LanguageSwitcher/metrics.json') },
   { file: 'motion.json', text: () => read('src/styles/motion.json') },
   { file: 'shadows.json', text: shadowsFile },
   { file: 'iconAlone.ts', text: () => header('src/components/Button/iconAlone.ts') + read('src/components/Button/iconAlone.ts') },

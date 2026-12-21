@@ -123,6 +123,12 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  // 21 Dec 2026, for johnyagiz.dev's English, 日本語 and Türkçe (John: "does the switcher exist? or can we make it as a nurvus compoentn").
+  LanguageSwitcher: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+    typeDiffers: { onChange: "its second argument, the event: a press (GestureResponderEvent) on a phone, the link's click on the web; the first, the language's code, is the same" },
+  },
 };
 /** On every web part: the web's own styling hook. */
 const WEB_EVERYWHERE = { className: 'a CSS class: a phone has no CSS (style instead)' };

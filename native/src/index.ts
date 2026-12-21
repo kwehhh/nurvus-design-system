@@ -44,3 +44,5 @@ export { default as Menu } from './Menu';
 export type { MenuCurrentStyle, MenuItem, MenuKind, MenuProps, MenuSection, MenuSize } from './Menu';
 export { default as RadarChart } from './RadarChart';
 export type { RadarChartDatum, RadarChartHighlight, RadarChartProps } from './RadarChart';
+export { default as LanguageSwitcher } from './LanguageSwitcher';
+export type { LanguageSwitcherLanguage, LanguageSwitcherProps } from './LanguageSwitcher';

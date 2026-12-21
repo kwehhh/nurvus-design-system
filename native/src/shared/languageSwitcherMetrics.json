@@ -1,0 +1,12 @@
+{
+  "about": "LanguageSwitcher's sizes, in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for LanguageSwitcher.scss; React Native copies them by machine (native/build.mjs). The names are the caption role's words (type.json: 14 on a 20 line), at weight 500, the current one at 600 in the text colour. height: each name is a link 24 tall (WCAG 2.5.8's floor), its 20 line in the middle, as wide as its words (24 at least); no padding at its sides, so the first and last names end where the switcher does and it lines up with the page's edge. space and dot: between two names, a round dot 2 across in text-subtle with 8 on each side of it, so names are 18 apart (8 + 2 + 8: every part on the scale, the 18 follows from them). 2, the size of the middle dot (·) the draft typed in Inter at 14 (4 drawn beside it read heavy, 21 Dec 2026). The dot is drawn, not typed, so a screen reader has nothing to read and it sits in the same place under every script; it is inside the name after it (that name starts with the 18), so nothing is drawn outside the switcher and a wrapped line starts with its dot, as a breadcrumb's does. mark: the bar under the current name, the accent, 2 thick, at the foot of its 24, as wide as its words (drawn, not text-decoration, so it sits at the same height under English, 日本語 and Türkçe whatever the font). rowGap: 8 between lines, if the names ever wrap. fingerTarget: on a touch screen each name reaches 44 tall to the finger, invisibly, past what is drawn, and space (8) to each side, so two names' reaches never meet (the dot's 2 between them stays dead), as a Button reaches. From John's i18n questionnaire draft for johnyagiz.dev (English · 日本語 · Türkçe, dots between, the current one brighter with a short accent underline); John, 21 Dec 2026: \"does the switcher exist? or can we make it as a nurvus compoentn\".",
+  "type": "caption",
+  "fontWeight": 500,
+  "currentWeight": 600,
+  "height": 24,
+  "space": 8,
+  "dot": 2,
+  "mark": 2,
+  "rowGap": 8,
+  "fingerTarget": 44
+}

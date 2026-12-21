@@ -64,3 +64,4 @@ import './components/Slider/Slider.scss';
 import './components/ToastHost/ToastHost.scss';
 import './components/Sheet/Sheet.scss';
 import './components/Modal/Modal.scss';
+import './components/LanguageSwitcher/LanguageSwitcher.scss';

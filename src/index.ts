@@ -137,3 +137,7 @@ export type { SheetProps, SheetVariant } from './components/Sheet/Sheet';
 // then "can we add a Modal Component?": named Modal, as WordMe.sh's AccountModal and NURVUS's FullPageModal).
 export { default as Modal } from './components/Modal/Modal';
 export type { ModalProps, ModalSize } from './components/Modal/Modal';
+// LanguageSwitcher, 21 Dec 2026: the languages a page is in, each in its own words (English · 日本語 · Türkçe), for
+// johnyagiz.dev (John, of the draft on his i18n questionnaire: "does the switcher exist? or can we make it as a nurvus compoentn").
+export { default as LanguageSwitcher } from './components/LanguageSwitcher/LanguageSwitcher';
+export type { LanguageSwitcherProps, LanguageSwitcherLanguage } from './components/LanguageSwitcher/LanguageSwitcher';

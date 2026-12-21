@@ -26,6 +26,7 @@ export const CRITERIA = {
   '2.4.8': { name: 'Location', level: 'AAA', slug: 'location' },
   '2.5.7': { name: 'Dragging Movements', level: 'AA', slug: 'dragging-movements' },
   '2.5.8': { name: 'Target Size (Minimum)', level: 'AA', slug: 'target-size-minimum' },
+  '3.1.2': { name: 'Language of Parts', level: 'AA', slug: 'language-of-parts' },
   '3.3.1': { name: 'Error Identification', level: 'A', slug: 'error-identification' },
   '4.1.2': { name: 'Name, Role, Value', level: 'A', slug: 'name-role-value' },
   '4.1.3': { name: 'Status Messages', level: 'AA', slug: 'status-messages' },
@@ -396,6 +397,20 @@ export const COMPONENT_A11Y = {
       '1.1.1': 'The mark is decorative (hidden from screen readers); the label says what is happening.',
       '2.2.2': 'A loading animation is essential: it shows the page isn\'t stuck. It only changes brightness, nothing moves, so it keeps going with reduced motion.',
       '4.1.3': 'A status (role="status"): screen readers say its label, "Loading", without moving focus.',
+    },
+  },
+  LanguageSwitcher: {
+    meets: {
+      '1.3.1': 'A navigation landmark named by its label ("Language", or the page\'s own word for it) holding a list of links. The dots between them are drawn by CSS, so a screen reader has nothing to read there.',
+      '1.4.1': 'The current language is marked by the accent\'s bar under it and a bolder weight, not by colour alone.',
+      '1.4.3': TEXT_CONTRAST + ' The names are text-muted, the current one the text colour and a name under the pointer the accent, each 4.5:1 or more on the page and on a card in every theme.',
+      '1.4.11': 'The bar under the current language is the accent, 3:1 or more (4.5:1, as a text colour) against the page and a card in every theme.',
+      '2.1.1': 'Native links: Tab reaches each name, Enter opens the page in that language.',
+      '2.4.7': 'A 2px accent ring on keyboard focus, as Link\'s.',
+      '2.4.8': 'The page\'s own language is marked with aria-current="page": a screen reader says "current page" on it.',
+      '2.5.8': 'Each name is at least 24 by 24 pixels, and 18 from the next; on a touch screen it reaches 44 tall to the finger.',
+      '3.1.2': 'Each name carries its own language (lang, and hreflang on its link), so a screen reader says 日本語 in Japanese and Türkçe in Turkish, whatever the page is in.',
+      '4.1.2': 'Each name is a real link, named by its words; the current one says it is the current page.',
     },
   },
   Link: {
