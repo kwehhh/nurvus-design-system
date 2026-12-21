@@ -204,6 +204,11 @@ const CASES = [
   ['Select, nothing picked', (L) => <L.Select id="probe-size" label="Size" placeholder="Pick a size" options={ [{ value: 's', label: 'Small' }, { value: 'l', label: 'Large' }] } />],
   ['Select medium', (L) => <L.Select id="probe-repeat" size="medium" label="Repeat" defaultValue="none" options={ [{ value: 'none', label: 'Does not repeat' }, { value: 'daily', label: 'Daily' }, { value: 'weekly', label: 'Weekly' }] } />],
   ['Select disabled', (L) => <L.Select id="probe-off" disabled label="Region" defaultValue="us-east" options={ [{ value: 'us-east', label: 'US East' }] } />],
+  // DateField (WordMe.sh's reminder day): no day yet with a hint, a day at large, an error, small. Its box is TextField's.
+  ['DateField, no day yet', (L) => <L.DateField label="Finish by" hint="Runners see it on the run." value="" onChange={ () => {} } />],
+  ['DateField large, a day', (L) => <L.DateField label="Remind me on" size="large" value="2026-12-24" onChange={ () => {} } />],
+  ['DateField with an error', (L) => <L.DateField label="Finish by" value="2026-11-02" error="That day has passed. Pick today or later." onChange={ () => {} } />],
+  ['DateField small', (L) => <L.DateField label="From" size="small" value="2026-01-05" onChange={ () => {} } />],
 ];
 
 /**

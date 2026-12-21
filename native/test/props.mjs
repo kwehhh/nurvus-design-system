@@ -119,6 +119,14 @@ const PARTS = {
     webOnly: { id: "the prefix of the ids that tie the web's button to its list and options (aria-controls, aria-activedescendant): a phone's screen reader needs none" },
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  DateField: {
+    webOnly: {},
+    nativeOnly: { disabled: "the web's is the <input>'s own, passed through (not in its props table); a phone has no <input>, so the part names it" },
+    typeDiffers: {
+      onChange: "its second argument, the event: the press on a day (GestureResponderEvent) on a phone, the <input>'s change on the web; the first, the day, is the same",
+      style: 'on the wrapper either way: CSS on the web, React Native styles on a phone',
+    },
+  },
   Link: {
     webOnly: {},
     nativeOnly: {
