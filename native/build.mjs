@@ -21,6 +21,7 @@
  *   ../src/radarChart.ts                       ->  src/shared/radarChart.ts (RadarChart: its axes, rings, labels' places, sizes)
  *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its words, sizes, speed and 1.5 s hold)
  *   ../src/menuState.ts                        ->  src/shared/menuState.ts (Menu: its kind, the section ids, which start open)
+ *   ../src/footer.ts                           ->  src/shared/footer.ts    (Modal's and Sheet's footer: when its buttons stack, the action on top)
  *   ../src/icons.ts                            ->  src/shared/icons.ts     (every icon's shapes and line weight)
  *   ../src/spacing.ts                          ->  src/shared/spacing.ts   (Layout's 4px grid)
  *   ../tools/contrast.mjs                      ->  src/shared/contrast.js  (the press, ghost and ink mixes)
@@ -125,6 +126,7 @@ const outputs = [
   { file: 'radarChart.ts', text: () => header('src/radarChart.ts') + read('src/radarChart.ts') },
   { file: 'download.ts', text: () => header('src/download.ts') + read('src/download.ts') },
   { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },
+  { file: 'footer.ts', text: () => header('src/footer.ts') + read('src/footer.ts') },
   { file: 'icons.ts', text: () => header('src/icons.ts') + read('src/icons.ts') },
   { file: 'spacing.ts', text: () => header('src/spacing.ts') + read('src/spacing.ts') },
   { file: 'contrast.js', text: () => header('tools/contrast.mjs') + read('tools/contrast.mjs') },

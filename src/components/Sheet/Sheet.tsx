@@ -6,6 +6,7 @@ import Button from '../Button/Button';
 import Title from '../Title/Title';
 import { dialogKeydown } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
+import { useFooterStack } from '../../useFooterStack';
 import { markScrolled, sheetOpened } from './behaviour';
 import './Sheet.scss';
 
@@ -33,7 +34,8 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   children?: React.ReactNode;
   /**
    * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
-   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   * (Cancel, then Save), sharing the width, each at least its own width, under a hairline. When they don't fit side by
+   * side they stack, full width, the action on top (first for Tab too). Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
@@ -73,6 +75,8 @@ export default function Sheet({
     return sheetOpened(ref.current);
   }, [visible]);
 
+  const foot = useFooterStack(footer);
+
   const titleId = `${sheetId}-title`;
   const sheet = (
     <div className={ classNames('sheet-portal', CONSTANT.CLASS_PREFIX) } data-visible={ visible } data-variant={ variant } data-side={ side } data-footer={ footer ? 'true' : undefined }>
@@ -102,7 +106,7 @@ export default function Sheet({
           </>
         ) }
         <div className="sheet-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
-        { footer ? <div className="sheet-footer">{ footer }</div> : null }
+        { footer ? <div ref={ foot.ref } className="sheet-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import Button from '../Button/Button';
 import Title from '../Title/Title';
 import { dialogKeydown, modalOpened } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
+import { useFooterStack } from '../../useFooterStack';
 import { MODAL_CLOSE_MS, ModalState } from './behaviour';
 import './Modal.scss';
 
@@ -26,7 +27,8 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   children?: React.ReactNode;
   /**
    * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
-   * (Cancel, then Save), under a hairline: sharing the width on a phone, at the right edge from 640 wide up. Always in reach, the keyboard up too. Patterns › Actions.
+   * (Cancel, then Save), under a hairline: sharing the width on a phone, each at least its own width, at the right edge from 640 wide up.
+   * When they don't fit side by side they stack, full width, the action on top (first for Tab too). Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
@@ -76,6 +78,8 @@ export default function Modal({
     return modalOpened(ref.current);
   }, [visible]);
 
+  const foot = useFooterStack(footer);
+
   const titleId = `${modalId}-title`;
   const modal = (
     <div className={ classNames('modal-portal', CONSTANT.CLASS_PREFIX) } data-state={ state } data-size={ size } data-footer={ footer ? 'true' : undefined }>
@@ -99,7 +103,7 @@ export default function Modal({
           </div>
         ) : null }
         <div className="modal-body">{ children }</div>
-        { footer ? <div className="modal-footer">{ footer }</div> : null }
+        { footer ? <div ref={ foot.ref } className="modal-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
       </div>
     </div>
   );

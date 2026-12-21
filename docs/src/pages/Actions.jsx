@@ -28,6 +28,7 @@ const FINDINGS = [
   ['Every row, NURVUS’s and FieldRun’s', 'put the action first: Save Changes, then Cancel; a confirm’s go-ahead, then Keep It (8 Dec 2026).', 'The way out first, the action at the right edge, as Apple and Material order a row (John, 19 Dec 2026: “Cancel | Save everywhere”). FieldRun’s rows follow one at a time.'],
   ['FieldRun’s confirms (Remove File and nine more)', 'stacked the red go-ahead on top and Keep under it on a phone (rule 4 until 19 Dec 2026).', 'Keep, then the red go-ahead, in one row at the sheet’s foot, as Cancel | Save Details (John, 19 Dec 2026, of Remove File: “match the Cancel and Save Details button style”).'],
   ['FieldRun’s Edit Details', 'had Save Details in the middle of the sheet and Done at its end, and the sheet’s 48 under its content sat outside what scrolls, cutting the last row off.', 'Cancel | Save Details in the sheet’s footer, pinned, sharing the width (option C2; John, 19 Dec 2026: “YES C2 works”).'],
+  ['NURVUS’s Modal and Sheet footers', 'cut their row into two equal halves whatever the words, so on a phone Create Your Account ran past its half (white words on a white Modal) and React Native cut it to “Create Y…”.', 'Side by side while each fits at its own width, the shorter one taking what is left; otherwise stacked, full width, the action on top and first for Tab too, in React, Respawn and React Native (John, 21 Dec 2026: “1A 2B”).'],
 ];
 
 /** Patterns: where buttons go, in what order, and which kind each one is. */
@@ -54,9 +55,12 @@ export default function Actions() {
         In a row, the way out comes first and the button the person came for last, at the right edge, where the eye
         ends and the thumb rests: Cancel, then Save Changes. It is the platforms&apos; order. Apple: &ldquo;Cancel buttons
         are typically on the leading side of a row&rdquo;; Material: &ldquo;The confirmation button is always closest to
-        the edge&rdquo;. On a phone a row of two stays a row. When buttons must stack (three of them, or long words),
-        the action is on top and the way out under it, as both platforms stack them. John, 19 Dec 2026, for every row:
-        &ldquo;Cancel | Save everywhere&rdquo; (from 8 Dec it was the action first).
+        the edge&rdquo;. On a phone a row of two stays a row while each button has room for its own width, its words and
+        its 16 on each side, with the gap between; otherwise the two stack, full width, 8 apart
+        (<a href={ href('Components', 'Button') }>Button</a> › Side by Side, or Stacked; John, 21 Dec 2026: &ldquo;1A&rdquo;).
+        When buttons must stack (three of them, or long words), the action is on top and the way out under it, as both
+        platforms stack them. John, 19 Dec 2026, for every row: &ldquo;Cancel | Save everywhere&rdquo; (from 8 Dec it was
+        the action first).
       </p>
       <div className="pt-demos">
         <Demo caption="A desk: the way out, then the action at the edge">
@@ -66,6 +70,10 @@ export default function Actions() {
         <Demo phone stack={ false } caption="A phone: a row of two stays a row">
           <Button type="secondary">Cancel</Button>
           <Button>Save</Button>
+        </Demo>
+        <Demo phone caption="A phone, two long ones: the action on top">
+          <Button>Create Your Account</Button>
+          <Button type="secondary">Keep Editing</Button>
         </Demo>
         <Demo phone caption="A phone, three: the action on top">
           <Button>Save Changes</Button>
@@ -77,7 +85,10 @@ export default function Actions() {
         <strong>The order on screen is the order in the code.</strong> Never move a button with <code>row-reverse</code>{ ' ' }
         or <code>order</code>: Tab and a screen reader follow the code, so they would meet the buttons in a different
         order from the eye (WCAG 1.3.2 and 2.4.3). Write them in the order they are seen: a stack is written top
-        first, not as the row turned round.
+        first, not as the row turned round. A <a href={ href('Components', 'Modal') }>Modal</a>&apos;s
+        or <a href={ href('Components', 'Sheet') }>Sheet</a>&apos;s <code>footer</code> is written as its row, the way out
+        first; when its buttons stack, the footer turns their order round itself, in the code of the page, not with CSS,
+        so the action comes first there too and Tab still follows the eye (John, 21 Dec 2026: &ldquo;1A&rdquo;).
       </p>
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>A Remove Is Red, and Asks First</h2>
@@ -109,7 +120,8 @@ export default function Actions() {
         what stays, on the left; the go-ahead is the <code>danger</code> button that names the action, on the right, the
         same size. On a phone too they are one row sharing the width, as Apple&apos;s two-button alerts and
         Material&apos;s dialogs set them, and as rule 5 sets a sheet&apos;s Cancel and its action: one way out, one way on,
-        in the same places everywhere. In a <a href={ href('Components', 'Modal') }>Modal</a> from 640 wide up the two sit
+        in the same places everywhere. Each keeps at least its own width; when the two don&apos;t fit side by side at
+        their own widths, they stack, full width, the go-ahead on top (John, 21 Dec 2026: &ldquo;1A 2B&rdquo;). In a <a href={ href('Components', 'Modal') }>Modal</a> from 640 wide up the two sit
         at its right edge instead, each its own width, as macOS and Material set a dialog&apos;s buttons (John, 20 Dec
         2026, on the Modal test card: &ldquo;these are the settings I like&rdquo;). When a <a href={ href('Components', 'Sheet') }>Sheet</a> asks, the row is its
         pinned <code>footer</code>. In a short row the two can take the place of the button that asked; otherwise a
@@ -132,7 +144,8 @@ export default function Actions() {
       <p className="gd-p">
         A sheet that does a task (request changes, edit the details, give a run back) puts its two buttons in
         its <a href={ href('Components', 'Sheet') }>Sheet</a>&apos;s <code>footer</code>: Cancel as <code>secondary</code> on
-        the left, the action on the right, sharing the width, pinned under a hairline while the rest scrolls. Both stay
+        the left, the action on the right, sharing the width (each at least its own width; stacked, the action on top,
+        when the two don&apos;t fit), pinned under a hairline while the rest scrolls. Both stay
         in reach however long the sheet, with the keyboard up too: a row of two takes about half the height of a stack,
         so more of the field being typed in stays in view. A form on a page ends the same way, in a row. A sheet that
         asks before a remove uses rule 4. John, 19 Dec 2026, of FieldRun&apos;s Edit Details (option C2): &ldquo;YES C2

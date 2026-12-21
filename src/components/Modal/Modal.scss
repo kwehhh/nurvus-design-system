@@ -121,19 +121,22 @@
 
   // The footer, as a Sheet's (19 Dec 2026; John, of FieldRun's sheet: "YES C2 works"): pinned under the scrolling
   // body, a hairline across the modal's whole width above it, 16 over its buttons, 12 apart: the way out, then the
-  // action (Patterns › Actions). On a phone they share the width; from 640 wide up each is its own width, at the right
-  // edge, as macOS and Material set a dialog's buttons (John, 20 Dec 2026, on the Modal test card, B · Right: "these
-  // are the settings I like"). The body keeps 16 above the hairline; the modal's own padding stays under the buttons
-  // (16, 24 on a wide screen).
+  // action (Patterns › Actions). On a phone they share the width, each at least its own width (its words and its 16 on
+  // each side), the shorter one taking what is left; from 640 wide up each is its own width, at the right edge, as
+  // macOS and Material set a dialog's buttons (John, 20 Dec 2026, on the Modal test card, B · Right: "these are the
+  // settings I like"). The body keeps 16 above the hairline; the modal's own padding stays under the buttons (16, 24 on
+  // a wide screen).
   .modal-footer {
     display: flex;
     flex: none;
+    // Without its script (a page drawn on a server, until it runs), a row with no room for its buttons still wraps.
+    flex-wrap: wrap;
     gap: $modal-footer-gap;
     margin: 0 (-$modal-padding);
     padding: $modal-footer-above $modal-padding 0;
     border-top: 1px solid var(--nv-border);
 
-    > * { flex: 1 1 0; min-width: 0; }
+    > * { flex: 1 1 0; min-width: max-content; }
 
     @media (min-width: $modal-wide-from) {
       justify-content: flex-end;
@@ -141,6 +144,17 @@
       padding: $modal-footer-above $modal-padding-wide 0;
 
       > * { flex: 0 0 auto; }
+    }
+
+    // Stacked, when its buttons don't fit side by side at their own widths (the Modal measures: src/footer.ts): one
+    // above the other, full width, 8 apart (Button's stackGap), the action on top. The Modal puts it first in the page
+    // itself, never with CSS order, so Tab and a screen reader meet it first, as the eye does (Patterns › Actions).
+    // John, 21 Dec 2026, answering "1A 2B" after "Create Your Account" ran past its half of a phone's footer.
+    &[data-stacked="true"] {
+      flex-direction: column;
+      row-gap: $button-stack-gap;
+
+      > * { flex: none; }
     }
   }
 

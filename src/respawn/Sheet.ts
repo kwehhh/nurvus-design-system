@@ -3,6 +3,7 @@ import CONSTANT from '../constants';
 import { fieldId } from '../fieldId';
 import { dialogKeydown } from '../dialog';
 import { markScrolled, sheetOpened } from '../components/Sheet/behaviour';
+import { restackFooter, watchFooter } from '../stackFooter';
 import Button from './Button';
 import Title from './Title';
 import { spawn, Child, ElementProps } from './spawn';
@@ -26,7 +27,9 @@ export interface SheetProps extends ElementProps {
   children?: Child;
   /**
    * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
-   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   * (Cancel, then Save), sharing the width, each at least its own width, under a hairline. When they don't fit side by
+   * side they stack, full width, the action on top (first for Tab too), as the React Sheet's. Always in reach, the
+   * keyboard up too. Patterns › Actions.
    */
   footer?: Child;
   /** Appends it to this element when it is made, e.g. document.body. */
@@ -102,6 +105,17 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   let sheet = build();
   portal.append(scrim, sheet);
 
+  // Its footer's buttons stack, the action first, when they don't fit side by side (stackFooter.ts): looked at once it
+  // is on the page, whenever the footer's size changes, and after each rebuild.
+  let unwatch: (() => void) | null = null;
+  const watch = () => {
+    unwatch?.();
+    const foot = sheet.querySelector<HTMLElement>(':scope > .sheet-footer');
+    unwatch = foot ? watchFooter(foot, () => restackFooter(foot)) : null;
+    if (foot?.isConnected) restackFooter(foot);
+  };
+  watch();
+
   const sync = () => {
     portal.setAttribute('data-visible', String(Boolean(current.visible)));
     portal.setAttribute('data-variant', current.variant ?? 'modal');
@@ -117,6 +131,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
       const next = build();
       sheet.replaceWith(next);
       sheet = next;
+      watch();
     }
     sync();
     const visible = Boolean(current.visible);

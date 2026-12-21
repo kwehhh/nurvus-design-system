@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Modal, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
+import Footer from './footer';
 import shadows from './shared/shadows.json';
 import { typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
@@ -29,7 +30,8 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
   children?: React.ReactNode;
   /**
    * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
-   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   * (Cancel, then Save), sharing the width, each at least its own width, under a hairline. When they don't fit side by
+   * side they stack, full width, the action on top (first for a screen reader too). Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
@@ -45,12 +47,6 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
 // role, 16 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
 // (plus the insets), the edge but at the right, 12 corners at the left, Close beside the title, 16 under. It rises (or
 // slides in) and the dim fades over 0.3s on the web's curve; none when the phone asks for less motion.
-/** A footer's buttons, one by one: those in a fragment (<>Cancel Save</>) too. */
-const buttonsOf = (footer: React.ReactNode): React.ReactNode[] =>
-  React.Children.toArray(footer).flatMap((child) =>
-    React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === React.Fragment ? buttonsOf(child.props.children) : [child],
-  );
-
 const SPEED = 300;
 const EASE = Easing.bezier(0.2, 0.8, 0.2, 1);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -136,11 +132,9 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
           <View testID="nurvus-sheet-line" style={ { height: 1, marginTop: -16, backgroundColor: scrolled ? colors.border : 'transparent' } } />
           { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
           <ScrollView onScroll={ (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -16, marginBottom: -4 }] } contentContainerStyle={ { paddingHorizontal: 16, paddingTop: 15, paddingBottom: (footer ? 16 : 0) + 4 } }>{ children }</ScrollView>
-          { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width. */ }
+          { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width, or stack when they don't fit (footer.tsx). */ }
           { footer ? (
-            <View testID="nurvus-sheet-footer" style={ { flexDirection: 'row', gap: 12, marginHorizontal: -16, paddingHorizontal: 16, paddingTop: 16, borderTopWidth: 1, borderColor: colors.border } }>
-              { buttonsOf(footer).map((child, i) => <View key={ i } style={ { flex: 1, minWidth: 0 } }>{ child }</View>) }
-            </View>
+            <Footer testID="nurvus-sheet-footer" footer={ footer } gap={ 12 } pad={ 16 } style={ { marginHorizontal: -16, paddingHorizontal: 16, paddingTop: 16, borderTopWidth: 1, borderColor: colors.border } } />
           ) : null }
         </Animated.View>
         { /* The dimmed page behind, after the sheet in the page (drawn under it), so focus lands on the sheet first. */ }

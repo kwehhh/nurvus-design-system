@@ -3,7 +3,7 @@ A panel that rises from the foot of the screen over the page (or, with `side="ri
 ### A Short Task
 It is a modal dialog: focus moves into it, Tab stays inside, Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The page behind stops scrolling. A tall one scrolls inside, from edge to edge of the sheet with its content 16 in, so a focus ring or a row's hover fill by the side is never cut off (John, 19 Dec 2026, of FieldRun: "why is focus clipped on here?").
 
-Its buttons go in its `footer`: the way out on the left, the action on the right, sharing the width, pinned under a hairline while the rest scrolls, so both stay in reach with the keyboard up too ([Patterns → Actions](#/Patterns/Actions); John, 19 Dec 2026, of FieldRun's Edit Details, option C2: "YES C2 works"). The sheet's 48 under its content becomes 24 under the buttons.
+Its buttons go in its `footer`: the way out on the left, the action on the right, sharing the width, each at least its own width (stacked when they don't fit side by side: Two That Don't Fit Side by Side, below), pinned under a hairline while the rest scrolls, so both stay in reach with the keyboard up too ([Patterns → Actions](#/Patterns/Actions); John, 19 Dec 2026, of FieldRun's Edit Details, option C2: "YES C2 works"). The sheet's 48 under its content becomes 24 under the buttons.
 ```jsx
 import React from 'react';
 import { Button, Sheet, TextField } from '@nurvus/ui';
@@ -51,6 +51,88 @@ const sheet = Sheet({
 });
 
 document.getElementById('app').append(Button({ type: 'secondary', onClick: () => sheet.update({ visible: true }), children: 'Request Changes' }));
+```
+
+### Two That Don't Fit Side by Side
+Its two buttons sit side by side only while each has room for its own width, its words and its 16 on each side, with the 12 between; the shorter one takes what is left, as Keep Editing does here on a 375 or 393 phone. Otherwise they stack, full width, one above the other, 8 apart, the action on top. The Sheet measures them, once it is drawn and whenever its width changes, and when they stack it puts the action first in the page itself, never with CSS, so Tab and a screen reader meet it first, as the eye does ([Patterns → Actions](#/Patterns/Actions)). React and Respawn do it alike, and `@nurvus/native` with `onLayout`. Here, with large buttons, Keep Editing and Create Your Account stack at 320 wide and sit side by side from 375; Cancel and Send stay a row at every width. John, 21 Dec 2026, answering "1A 2B" after Create Your Account ran past its half of a phone's footer.
+```jsx
+import React from 'react';
+import { Button, Sheet, TextField } from '@nurvus/ui';
+
+// Two sheets: the first's buttons stack on a narrow phone, the action on top; the second's stay a row.
+const SaveYourBoard = () => {
+  const [open, setOpen] = React.useState(null);
+  const close = () => setOpen(null);
+  return (
+    <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
+      <Button type="secondary" onClick={ () => setOpen('board') }>Save Your Board…</Button>
+      <Button type="secondary" onClick={ () => setOpen('note') }>Add a Note…</Button>
+      <Sheet
+        visible={ open === 'board' }
+        onClose={ close }
+        title="Keep your board?"
+        footer={ (
+          <>
+            <Button type="secondary" size="large" onClick={ close }>Keep Editing</Button>
+            <Button size="large" onClick={ close }>Create Your Account</Button>
+          </>
+        ) }
+      >
+        <TextField label="Email" type="email" placeholder="e.g. you@example.com" />
+      </Sheet>
+      <Sheet
+        visible={ open === 'note' }
+        onClose={ close }
+        title="Add a note"
+        footer={ (
+          <>
+            <Button type="secondary" size="large" onClick={ close }>Cancel</Button>
+            <Button size="large" onClick={ close }>Send</Button>
+          </>
+        ) }
+      >
+        <TextField label="Note" placeholder="e.g. the gate code is 4412" />
+      </Sheet>
+    </div>
+  );
+};
+<SaveYourBoard />
+```
+
+```js respawn
+import { Button, Sheet, TextField, spawn } from '@nurvus/ui/respawn';
+
+// Two sheets: the first's buttons stack on a narrow phone, the action on top; the second's stay a row.
+const board = Sheet({
+  visible: false,
+  mountEl: document.body,
+  onClose: () => board.update({ visible: false }),
+  title: 'Keep your board?',
+  children: TextField({ label: 'Email', type: 'email', placeholder: 'e.g. you@example.com' }),
+  footer: [
+    Button({ type: 'secondary', size: 'large', onClick: () => board.update({ visible: false }), children: 'Keep Editing' }),
+    Button({ size: 'large', onClick: () => board.update({ visible: false }), children: 'Create Your Account' }),
+  ],
+});
+const note = Sheet({
+  visible: false,
+  mountEl: document.body,
+  onClose: () => note.update({ visible: false }),
+  title: 'Add a note',
+  children: TextField({ label: 'Note', placeholder: 'e.g. the gate code is 4412' }),
+  footer: [
+    Button({ type: 'secondary', size: 'large', onClick: () => note.update({ visible: false }), children: 'Cancel' }),
+    Button({ size: 'large', onClick: () => note.update({ visible: false }), children: 'Send' }),
+  ],
+});
+
+document.getElementById('app').append(spawn({
+  style: { display: 'flex', flexWrap: 'wrap', gap: 8 },
+  children: [
+    Button({ type: 'secondary', onClick: () => board.update({ visible: true }), children: 'Save Your Board…' }),
+    Button({ type: 'secondary', onClick: () => note.update({ visible: true }), children: 'Add a Note…' }),
+  ],
+}));
 ```
 
 ### Beside the Page

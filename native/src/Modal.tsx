@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Modal as RNModal, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
+import Footer from './footer';
 import metrics from './shared/modalMetrics.json';
 import motion from './shared/motion.json';
 import shadows from './shared/shadows.json';
@@ -24,7 +25,8 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
   children?: React.ReactNode;
   /**
    * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
-   * (Cancel, then Save), under a hairline: sharing the width on a phone, at the right edge from 640 wide up. Always in reach, the keyboard up too. Patterns › Actions.
+   * (Cancel, then Save), under a hairline: sharing the width on a phone, each at least its own width, at the right edge from 640 wide up.
+   * When they don't fit side by side they stack, full width, the action on top (first for a screen reader too). Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: React.ReactNode;
   /** Its id; the title gets "<id>-title". */
@@ -42,17 +44,13 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
 // to 90% as it fades, in 0.2s ease-in; the dim fades with it. When the phone asks for less motion, a fade alone:
 // 0.15s in, 0.1s out. (John, 19 Dec 2026, of WordMe.sh's account panel: "lets make this the default for NURVUS".)
 // A footer, as a Sheet's: pinned under what scrolls, a hairline across the modal above it, 16 over its buttons, 12
-// apart: sharing the width on a phone, each its own width at the right edge from 640 wide up (John, 20 Dec 2026, on the
-// Modal test card: "these are the settings I like"); what scrolls keeps 16 above the hairline.
+// apart: sharing the width on a phone, each at least its own width, each its own width at the right edge from 640 wide
+// up (John, 20 Dec 2026, on the Modal test card: "these are the settings I like"); stacked, full width, 8 apart, the
+// action on top, when they don't fit side by side (footer.tsx; John, 21 Dec 2026: "1A 2B"); what scrolls keeps 16
+// above the hairline.
 const { in: IN, out: OUT, reducedMotion: CALM } = motion.modal;
 const ease = ([a, b, c, d]: number[]) => Easing.bezier(a, b, c, d);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
-
-/** A footer's buttons, one by one: those in a fragment (<>Cancel Save</>) too. */
-const buttonsOf = (footer: React.ReactNode): React.ReactNode[] =>
-  React.Children.toArray(footer).flatMap((child) =>
-    React.isValidElement<{ children?: React.ReactNode }>(child) && child.type === React.Fragment ? buttonsOf(child.props.children) : [child],
-  );
 
 /**
  * A panel in the middle of the screen over the dimmed page, for something to read or do before going back to the
@@ -133,11 +131,9 @@ export default function Modal({ visible = false, onClose, title, label, size = '
             </View>
           ) : null }
           <ScrollView style={ { flexGrow: 0, flexShrink: 1 } } contentContainerStyle={ footer ? { paddingBottom: metrics.footerAbove } : undefined }>{ children }</ScrollView>
-          { /* The footer: pinned under what scrolls, a hairline across the modal above it; its buttons share the width on a phone, at the right edge from 640 wide. */ }
+          { /* The footer: pinned under what scrolls, a hairline across the modal above it; its buttons share the width on a phone, at the right edge from 640 wide, stacked when they don't fit. */ }
           { footer ? (
-            <View testID="nurvus-modal-footer" style={ { flexDirection: 'row', justifyContent: wide ? 'flex-end' : 'flex-start', gap: metrics.footerGap, marginHorizontal: -pad, paddingHorizontal: pad, paddingTop: metrics.footerAbove, borderTopWidth: 1, borderColor: colors.border } }>
-              { buttonsOf(footer).map((child, i) => <View key={ i } style={ wide ? { flexGrow: 0, flexShrink: 0 } : { flex: 1, minWidth: 0 } }>{ child }</View>) }
-            </View>
+            <Footer testID="nurvus-modal-footer" footer={ footer } gap={ metrics.footerGap } pad={ pad } atEnd={ wide } style={ { marginHorizontal: -pad, paddingHorizontal: pad, paddingTop: metrics.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
           ) : null }
         </Animated.View>
         { /* The dimmed page behind, after the modal in the page (drawn under it), so focus lands on the modal first. */ }

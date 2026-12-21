@@ -7,7 +7,7 @@ It is a modal dialog: focus moves into it, Tab stays inside, Esc, its Close or a
 
 **How it moves.** It opens by growing from 60% of its size, starting 40% of its own height lower and see-through, to where it rests, in 0.3s on the curve a Sheet rises on (`cubic-bezier(0.2, 0.8, 0.2, 1)`); it leaves lightly, sinking 12% and shrinking to 90% as it fades, in 0.2s, ease-in. The dimmed page fades with it. When the device asks for less motion it only fades, 0.15s in and 0.1s out. From WordMe.sh's account panel (John, 19 Dec 2026: "I want the modal to be like 60% size and about 40% vertically down from loading.. the loading speed is good", then, of it: "motion looks perfect... lets make this the default for NURVUS"). The numbers are one file, `src/styles/motion.json` (`@nurvus/ui/motion.json`), that the CSS and React Native both read.
 
-**Its buttons go in its `footer`**, as a [Sheet](#/Components/Sheet)'s do: the way out, then the action, 12 apart, under a hairline across the modal. On a phone they share the width; from 640 wide up each takes its own width, at the modal's right edge, as macOS and Material set a dialog's buttons (John, 20 Dec 2026, on the Modal test card: "these are the settings I like"). The footer stays put while what is above it scrolls, so the buttons are always in reach ([Patterns → Actions](#/Patterns/Actions)). What scrolls keeps 16 above the hairline, and 16 sit between the hairline and the buttons.
+**Its buttons go in its `footer`**, as a [Sheet](#/Components/Sheet)'s do: the way out, then the action, 12 apart, under a hairline across the modal. On a phone they share the width, each at least its own width; when they don't fit side by side, they stack (Two That Don't Fit Side by Side, below); from 640 wide up each takes its own width, at the modal's right edge, as macOS and Material set a dialog's buttons (John, 20 Dec 2026, on the Modal test card: "these are the settings I like"). The footer stays put while what is above it scrolls, so the buttons are always in reach ([Patterns → Actions](#/Patterns/Actions)). What scrolls keeps 16 above the hairline, and 16 sit between the hairline and the buttons.
 ```jsx
 import React from 'react';
 import { Button, Modal, TextField } from '@nurvus/ui';
@@ -56,6 +56,88 @@ const modal = Modal({
 });
 
 document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Rename the Board' }));
+```
+
+### Two That Don't Fit Side by Side
+Its two buttons sit side by side only while each has room for its own width, its words and its 16 on each side, with the 12 between; the shorter one takes what is left. Otherwise they stack, full width, one above the other, 8 apart, the action on top. The Modal measures them, once it is drawn and whenever its width changes, and when they stack it puts the action first in the page itself, never with CSS, so Tab and a screen reader meet it first, as the eye does ([Patterns → Actions](#/Patterns/Actions)). React and Respawn do it alike, and `@nurvus/native` with `onLayout`. Here, with large buttons, Keep Editing and Create Your Account stack on a phone up to 393 wide and sit side by side from 430; Cancel and Save stay a row at every width. John, 21 Dec 2026, answering "1A 2B" after Create Your Account ran past its half of a phone's footer.
+```jsx
+import React from 'react';
+import { Button, Modal, TextField } from '@nurvus/ui';
+
+// Two modals: the first's buttons stack on a phone, the action on top; the second's stay a row.
+const SaveYourBoard = () => {
+  const [open, setOpen] = React.useState(null);
+  const close = () => setOpen(null);
+  return (
+    <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
+      <Button type="secondary" onClick={ () => setOpen('board') }>Save Your Board…</Button>
+      <Button type="secondary" onClick={ () => setOpen('name') }>Rename…</Button>
+      <Modal
+        visible={ open === 'board' }
+        onClose={ close }
+        title="Keep your board?"
+        footer={ (
+          <>
+            <Button type="secondary" size="large" onClick={ close }>Keep Editing</Button>
+            <Button size="large" onClick={ close }>Create Your Account</Button>
+          </>
+        ) }
+      >
+        <TextField label="Email" type="email" placeholder="e.g. you@example.com" />
+      </Modal>
+      <Modal
+        visible={ open === 'name' }
+        onClose={ close }
+        title="Rename the board"
+        footer={ (
+          <>
+            <Button type="secondary" size="large" onClick={ close }>Cancel</Button>
+            <Button size="large" onClick={ close }>Save</Button>
+          </>
+        ) }
+      >
+        <TextField label="Name" placeholder="e.g. Kitchen notes" />
+      </Modal>
+    </div>
+  );
+};
+<SaveYourBoard />
+```
+
+```js respawn
+import { Button, Modal, TextField, spawn } from '@nurvus/ui/respawn';
+
+// Two modals: the first's buttons stack on a phone, the action on top; the second's stay a row.
+const board = Modal({
+  visible: false,
+  mountEl: document.body,
+  onClose: () => board.update({ visible: false }),
+  title: 'Keep your board?',
+  children: TextField({ label: 'Email', type: 'email', placeholder: 'e.g. you@example.com' }),
+  footer: [
+    Button({ type: 'secondary', size: 'large', onClick: () => board.update({ visible: false }), children: 'Keep Editing' }),
+    Button({ size: 'large', onClick: () => board.update({ visible: false }), children: 'Create Your Account' }),
+  ],
+});
+const name = Modal({
+  visible: false,
+  mountEl: document.body,
+  onClose: () => name.update({ visible: false }),
+  title: 'Rename the board',
+  children: TextField({ label: 'Name', placeholder: 'e.g. Kitchen notes' }),
+  footer: [
+    Button({ type: 'secondary', size: 'large', onClick: () => name.update({ visible: false }), children: 'Cancel' }),
+    Button({ size: 'large', onClick: () => name.update({ visible: false }), children: 'Save' }),
+  ],
+});
+
+document.getElementById('app').append(spawn({
+  style: { display: 'flex', flexWrap: 'wrap', gap: 8 },
+  children: [
+    Button({ type: 'secondary', onClick: () => board.update({ visible: true }), children: 'Save Your Board…' }),
+    Button({ type: 'secondary', onClick: () => name.update({ visible: true }), children: 'Rename…' }),
+  ],
+}));
 ```
 
 ### A Question

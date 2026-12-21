@@ -3,6 +3,7 @@ import CONSTANT from '../constants';
 import { fieldId } from '../fieldId';
 import { dialogKeydown, modalOpened } from '../dialog';
 import { MODAL_CLOSE_MS, ModalState } from '../components/Modal/behaviour';
+import { restackFooter, watchFooter } from '../stackFooter';
 import Button from './Button';
 import Title from './Title';
 import { spawn, Child, ElementProps } from './spawn';
@@ -24,7 +25,9 @@ export interface ModalProps extends ElementProps {
   children?: Child;
   /**
    * What stays at its foot while the rest scrolls: the way out on the left, the action on the right
-   * (Cancel, then Save), sharing the width, under a hairline. Always in reach, the keyboard up too. Patterns › Actions.
+   * (Cancel, then Save), under a hairline: sharing the width on a phone, each at least its own width, at the right edge
+   * from 640 wide up. When they don't fit side by side they stack, full width, the action on top (first for Tab too), as
+   * the React Modal's. Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: Child;
   /** Appends it to this element when it is made, e.g. document.body. */
@@ -92,6 +95,17 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
   let box = build();
   portal.append(scrim, box);
 
+  // Its footer's buttons stack, the action first, when they don't fit side by side (stackFooter.ts): looked at once it
+  // is on the page, whenever the footer's size changes, and after each rebuild.
+  let unwatch: (() => void) | null = null;
+  const watch = () => {
+    unwatch?.();
+    const foot = box.querySelector<HTMLElement>(':scope > .modal-footer');
+    unwatch = foot ? watchFooter(foot, () => restackFooter(foot)) : null;
+    if (foot?.isConnected) restackFooter(foot);
+  };
+  watch();
+
   const sync = () => {
     portal.setAttribute('data-state', state);
     portal.setAttribute('data-size', current.size ?? 'medium');
@@ -106,6 +120,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
       const next = build();
       box.replaceWith(next);
       box = next;
+      watch();
     }
     const visible = Boolean(current.visible);
     if (visible !== was) {
