@@ -40,7 +40,11 @@
 .gd-api { width: 100%; }
 .gd-api code { white-space: nowrap; }
 
-// Spacing: the scale as a table with a bar per step.
+// Spacing: the scale as a table with a bar per step. Every header, token and value on one line at every width (John,
+// 21 Dec 2026: "can we make it so At 16px doesnt workd break"): only "Use it for" wraps. On a phone the table drops
+// columns (below); its box scrolls, never the page, if it still has no room (a larger text size).
+.gd-scale-box > .gd-scale { min-width: 0; }
+
 .gd-scale {
   width: 100%;
   border-collapse: separate;
@@ -64,19 +68,34 @@
     vertical-align: middle;
   }
 
+  th, td:not(.gd-use) { white-space: nowrap; }
   td:nth-child(4) { width: 90px; }
 }
 
 .gd-value { font-family: var(--nv-font-mono); color: var(--nv-text-muted); white-space: nowrap; }
 .gd-use { color: var(--nv-text-muted); }
 
+// A step drawn at its width: one look in both tables (John, 21 Dec 2026, of the relationship table's paler, squarer
+// bars: "why are these colros different and not curved?"). The full accent; 12 tall with corners of 4, a third of its
+// height, as a Button's are (Corners), and as a BarList's bars round their tips. A bar narrower than 8 rounds right
+// across, as a Progress bar's ends do.
 .gd-bar {
   display: block;
   min-width: 1px;
-  height: 16px;
-  border-radius: 2px;
+  height: 12px;
+  border-radius: var(--radius--4);
   background: var(--nv-accent);
 }
+
+// Spacing by Relationship: each bar in a slot as wide as the widest step, so the numbers after them line up.
+.gd-bar-slot {
+  display: inline-flex;
+  width: var(--space--32);
+  margin-right: var(--space--8);
+  vertical-align: -1px;
+}
+
+.gd-bar-num { font-variant-numeric: tabular-nums; }
 
 .gd-list {
   max-width: 72ch;
@@ -143,15 +162,6 @@
 // a margin inside a box that scrolls does not merge with the paragraph above, so it would sit 16px lower.
 .gd-tiers-box { margin: var(--space--16) 0; }
 .gd-tiers-box > .gd-tiers { margin: 0; }
-
-.gd-tier-swatch {
-  display: inline-block;
-  height: 12px;
-  margin-right: var(--space--8);
-  vertical-align: -1px;
-  border-radius: 1px;
-  background: color-mix(in srgb, var(--nv-accent) 55%, transparent);
-}
 
 .gd-tier-demo {
   margin: var(--space--16) 0 0;
@@ -254,4 +264,178 @@
   > div { padding: var(--space--8) var(--space--12); border-bottom: 1px solid var(--nv-border); }
   > div:nth-child(-n + 2) { background: var(--nv-surface); color: var(--nv-text-muted); font-weight: 600; }
   > div:nth-last-child(-n + 2) { border-bottom: 0; }
+}
+
+// --- The Three Rules, drawn (Spacing.jsx, RULES; John, 21 Dec 2026: "I need visual examples how this looks on the
+// docs.. like 'Worked Example' is a perfect reference point") ------------------------------------------------------
+// Each rule right and wrong side by side (one over the other in a narrow column), in the Worked Example's look: the
+// spaces hatched at their true size, their numbers in the accent on the page's ground. The drawing keeps its own
+// rules: each side pads 16 all round, and its words, drawing and note are 16 apart.
+
+.gd-rule { margin-top: var(--space--24); }
+.gd-rule > .gd-p { margin: 0; }
+.gd-rule strong { color: var(--nv-text); }
+
+.gd-rule-demo {
+  container-type: inline-size;
+  margin: var(--space--16) 0 0;
+  overflow: hidden;
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  background: var(--nv-bg);
+}
+
+.gd-rule-sides { display: grid; }
+
+.gd-rule-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space--16);
+  min-width: 0;
+  padding: var(--space--16);
+
+  + .gd-rule-side { border-top: 1px solid var(--nv-border); }
+}
+
+@container (min-width: 37.5rem) {
+  .gd-rule-sides { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gd-rule-side + .gd-rule-side { border-top: 0; border-left: 1px solid var(--nv-border); }
+}
+
+.gd-rule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space--8);
+  margin: 0;
+  color: var(--nv-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gd-rule-note {
+  margin: 0;
+  color: var(--nv-text-muted);
+  font-size: 14px;
+
+  code { white-space: nowrap; }
+}
+
+.gd-rule-stage { min-width: 0; }
+
+// A space's number: the Worked Example's mark, in the flow of the drawing.
+.gd-rule-num {
+  color: var(--nv-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+// Each step out doubles: a row of six boxes; each space hatched at its true width, its number under it.
+.gd-rule-row { display: flex; align-items: flex-start; }
+
+.gd-rule-item {
+  flex: none;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--nv-border-strong);
+  border-radius: var(--radius--8);
+  background: var(--nv-surface);
+}
+
+.gd-rule-gap {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+
+  &::before {
+    content: "";
+    align-self: stretch;
+    height: 2rem;
+    background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--nv-accent) 22%, transparent) 0 2px, transparent 2px 6px);
+  }
+
+  .gd-rule-num { margin-top: var(--space--4); }
+}
+
+// A frame is the same on all four sides: a card, its padding hatched, each side's number just outside that side.
+.gd-rule-frame {
+  display: grid;
+  grid-template-columns: auto minmax(0, 18rem) auto;
+  grid-template-areas: ". top ." "left card right" ". bottom .";
+  justify-content: start;
+  align-items: center;
+  justify-items: center;
+  gap: var(--space--4);
+
+  [data-at="top"] { grid-area: top; }
+  [data-at="left"] { grid-area: left; }
+  [data-at="right"] { grid-area: right; }
+  [data-at="bottom"] { grid-area: bottom; }
+}
+
+.gd-rule-card {
+  grid-area: card;
+  justify-self: stretch;
+  border: 1px solid var(--nv-border-strong);
+  border-radius: var(--radius--12);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--nv-accent) 22%, transparent) 0 2px, transparent 2px 6px);
+}
+
+.gd-rule-card-inner { background: var(--nv-bg); }
+
+// Everything inside a frame starts at its edge: a page, its frame hatched, the frame's inside edge dashed.
+.gd-rule-window {
+  position: relative;
+  padding: var(--space--16);
+  border: 1px solid var(--nv-border-strong);
+  border-radius: var(--radius--8);
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--nv-accent) 12%, transparent) 0 2px, transparent 2px 6px);
+}
+
+// The frame's number, centred in its top-left corner (as the Worked Example's on a phone).
+.gd-rule-corner {
+  position: absolute;
+  top: var(--space--8);
+  left: var(--space--8);
+  transform: translate(-50%, -50%);
+  padding: 0 2px;
+  border-radius: 2px;
+  background: var(--nv-bg);
+}
+
+.gd-rule-inside {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space--16);
+  background: var(--nv-bg);
+
+  // The frame's inside edge, both sides: dashed in the accent, just outside the content so it never crosses a word,
+  // and under the parts, so a table that runs past it covers it.
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 -1px;
+    border-inline: 1px dashed var(--nv-accent);
+    pointer-events: none;
+  }
+}
+
+.gd-rule-title { color: var(--nv-text); font-size: 14px; }
+
+.gd-rule-inside .gd-tier-field { flex: none; }
+
+.gd-rule-table { background: var(--nv-bg); }
+
+// Wrong: the table out to the window's edge, past the frame both sides.
+.gd-rule-table[data-out] {
+  margin-inline: calc(-1 * var(--space--16));
+  border-inline: 0;
+  border-radius: 0;
 }

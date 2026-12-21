@@ -1,5 +1,5 @@
 import React from 'react';
-import { Badge, Button, ButtonGroup } from '@nurvus/ui';
+import { Badge, Button, ButtonGroup, Progress, Tag } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
@@ -91,6 +91,91 @@ function TierDemo() {
   );
 }
 
+// --- The Three Rules, drawn ------------------------------------------------------------------------------------------
+// John, 21 Dec 2026: "I need visual examples how this looks on the docs.. like 'Worked Example' is a perfect reference
+// point". Each rule right and wrong side by side, as the Worked Example draws: every space at its true size (the
+// --space--N variables), hatched, its number in px beside it. Real text throughout (the MCP's copy leaves out <svg>);
+// the drawing itself is hidden from screen readers, as each side's words say what it shows.
+
+/** One side of a rule's drawing: Right or Wrong, what it does, the drawing, and what you see. */
+function RuleSide({ ok, title, note, children }) {
+  return (
+    <div className="gd-rule-side" data-rule-side={ ok ? 'right' : 'wrong' }>
+      <p className="gd-rule-head"><Tag tone={ ok ? 'success' : 'danger' }>{ ok ? 'Right' : 'Wrong' }</Tag>{ ' ' }<span>{ title }</span></p>
+      <div className="gd-rule-stage" aria-hidden="true">{ children }</div>
+      <p className="gd-rule-note">{ note }</p>
+    </div>
+  );
+}
+
+/** A space across, at its true size and hatched, its number under it. */
+const Across = ({ n }) => <span className="gd-rule-gap" data-gap={ n } style={ { width: `var(--space--${n})` } }><span className="gd-rule-num">{ n }</span></span>;
+
+/** Each step out doubles: two groups of three, 8 apart inside and `between` apart. */
+function Groups({ between }) {
+  const group = (g) => [0, 1, 2].map((i) => (
+    <React.Fragment key={ `${g}${i}` }>
+      { i > 0 && <>{ ' ' }<Across n={ 8 } />{ ' ' }</> }
+      <span className="gd-rule-item" />
+    </React.Fragment>
+  ));
+  return <div className="gd-rule-row">{ group('a') }{ ' ' }<Across n={ between } />{ ' ' }{ group('b') }</div>;
+}
+
+/** A frame is the same on all four sides: a card, its padding hatched, each side's number outside it. */
+function Frame({ top, side }) {
+  return (
+    <div className="gd-rule-frame">
+      <span className="gd-rule-num" data-at="top">{ top }</span>{ ' ' }
+      <span className="gd-rule-num" data-at="left">{ side }</span>{ ' ' }
+      <div className="gd-rule-card" style={ { padding: `var(--space--${top}) var(--space--${side})` } }>
+        <div className="gd-rule-card-inner"><Progress label="Storage" percent={ 24 } showValue size="small" /></div>
+      </div>{ ' ' }
+      <span className="gd-rule-num" data-at="right">{ side }</span>{ ' ' }
+      <span className="gd-rule-num" data-at="bottom">{ top }</span>
+    </div>
+  );
+}
+
+/** Everything inside a frame starts at its edge: a page, its 16 frame hatched, the frame's inside edge dashed. */
+function Edge({ out }) {
+  return (
+    <div className="gd-rule-window">
+      <span className="gd-rule-num gd-rule-corner">16</span>{ ' ' }
+      <div className="gd-rule-inside">
+        <strong className="gd-rule-title">Your runs</strong>
+        <div className="gd-tier-field"><span>Search runs</span></div>
+        <div className="gd-tier-table gd-rule-table" data-out={ out ? '' : undefined }>
+          <div>Run</div><div>Status</div>
+          <div>Park Ave</div><div>Done</div>
+          <div>Glasgow St</div><div>Open</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const RULES = [
+  {
+    id: 'doubles',
+    rule: <><strong>Each step out doubles.</strong> 4, 8, 16, 32: the space inside a group is always smaller than the space around it, by enough to see. Less than double, and two groups read as one.</>,
+    right: { title: '8 inside each group, 16 between', note: 'Two groups of three.', draw: <Groups between={ 16 } /> },
+    wrong: { title: '8 inside each group, 12 between', note: 'Six in a row: the groups run together.', draw: <Groups between={ 12 } /> },
+  },
+  {
+    id: 'frame',
+    rule: <><strong>A frame is the same on all four sides.</strong> A container&apos;s padding is the step of what it holds: a card holding groups pads 16; a page holding sections has a 32 frame on a desk, as far from the header as from the side. On a phone the frame is 16 all round, and sections are 24 apart.</>,
+    right: { title: '16 on all four sides', note: 'The card holds its content evenly.', draw: <Frame top={ 16 } side={ 16 } /> },
+    wrong: { title: '8 above and below, 16 at the sides', note: <>Squeezed at the top and the foot: the usual slip, <code>padding: 8px 16px</code>.</>, draw: <Frame top={ 8 } side={ 16 } /> },
+  },
+  {
+    id: 'edge',
+    rule: <><strong>Everything inside a frame starts at its edge.</strong> A heading, a search box, a table: all line up on the frame&apos;s inside edge. Nothing runs out to the window while the thing above it stops at the frame.</>,
+    right: { title: 'All start at the frame\'s inside edge', note: 'The heading, the search box and the table line up on the dashed line.', draw: <Edge /> },
+    wrong: { title: 'The table runs out to the window', note: 'The search box stops at the frame; the table under it does not.', draw: <Edge out /> },
+  },
+];
+
 // What uses each corner, as the parts measure (Spacing and Sizes). The sizes off this scale, 6 (a small Menu row) and 10
 // (a small Button), are on Corners with their reasons.
 const RADIUS = [
@@ -124,25 +209,27 @@ export default function Spacing() {
       </p>
 
       <h2 className="gd-h2">The Scale</h2>
-      <table className="gd-scale">
-        <thead>
-          <tr><th>Token</th><th>Value</th><th>At 16px</th><th aria-label="Size" /><th>Use it for</th></tr>
-        </thead>
-        <tbody>
-          { SPACE.map(({ n, use }) => {
-            const value = cssVar(`--space--${n}`) || `${n / 16}rem`;
-            return (
-              <tr key={ n }>
-                <td><code>--space--{ n }</code></td>
-                <td className="gd-value">{ value }</td>
-                <td className="gd-value">{ `${n}px` }</td>
-                <td><span className="gd-bar" style={ { width: `var(--space--${n})` } } /></td>
-                <td className="gd-use">{ use }</td>
-              </tr>
-            );
-          }) }
-        </tbody>
-      </table>
+      <div className="dx-table-scroll gd-scale-box">
+        <table className="gd-scale">
+          <thead>
+            <tr><th>Token</th><th>Value</th><th>At 16px</th><th aria-label="Size" /><th>Use it for</th></tr>
+          </thead>
+          <tbody>
+            { SPACE.map(({ n, use }) => {
+              const value = cssVar(`--space--${n}`) || `${n / 16}rem`;
+              return (
+                <tr key={ n }>
+                  <td><code>--space--{ n }</code></td>
+                  <td className="gd-value">{ value }</td>
+                  <td className="gd-value">{ `${n}px` }</td>
+                  <td><span className="gd-bar" style={ { width: `var(--space--${n})` } } /></td>
+                  <td className="gd-use">{ use }</td>
+                </tr>
+              );
+            }) }
+          </tbody>
+        </table>
+      </div>
 
       <h2 className="gd-h2">Spacing by Relationship</h2>
       <p className="gd-p">
@@ -156,7 +243,7 @@ export default function Spacing() {
           <tbody>
             { TIERS.map((t) => (
               <tr key={ t.n }>
-                <td className="gd-value"><span className="gd-tier-swatch" style={ { width: `var(--space--${t.n})` } } />{ t.n }</td>
+                <td className="gd-value"><span className="gd-bar-slot"><span className="gd-bar" style={ { width: `var(--space--${t.n})` } } /></span><span className="gd-bar-num">{ t.n }</span></td>
                 <td><strong>{ t.name }</strong></td>
                 <td className="gd-use">{ t.says }</td>
                 <td className="gd-use">{ t.eg }</td>
@@ -166,11 +253,21 @@ export default function Spacing() {
         </table>
       </div>
       <h3 className="gd-h3">Three Rules</h3>
-      <ul className="gd-list">
-        <li><strong>Each step out doubles.</strong> 4, 8, 16, 32: the space inside a group is always smaller than the space around it, by enough to see. Less than double, and two groups read as one.</li>
-        <li><strong>A frame is the same on all four sides.</strong> A container&apos;s padding is the step of what it holds: a card holding groups pads 16; a page holding sections has a 32 frame on a desk, as far from the header as from the side. On a phone the frame is 16 all round, and sections are 24 apart.</li>
-        <li><strong>Everything inside a frame starts at its edge.</strong> A heading, a search box, a table: all line up on the frame&apos;s inside edge. Nothing runs out to the window while the thing above it stops at the frame.</li>
-      </ul>
+      <p className="gd-p">
+        Each is drawn under it, right and wrong side by side. As in the Worked Example below, a hatched band is a
+        space at its true size, and its number is in px.
+      </p>
+      { RULES.map((r) => (
+        <section key={ r.id } className="gd-rule" data-rule={ r.id }>
+          <p className="gd-p">{ r.rule }</p>
+          <figure className="gd-rule-demo">
+            <div className="gd-rule-sides">
+              <RuleSide ok title={ r.right.title } note={ r.right.note }>{ r.right.draw }</RuleSide>
+              <RuleSide ok={ false } title={ r.wrong.title } note={ r.wrong.note }>{ r.wrong.draw }</RuleSide>
+            </div>
+          </figure>
+        </section>
+      )) }
       <p className="gd-note">
         12 and 24 are the in-between steps, for when a tier has to give: 12 between the rows of a list and inside a
         control, 24 between sections on a phone. 48 and 64 are for landing pages. Inside a component, the component
