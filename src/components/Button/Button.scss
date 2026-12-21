@@ -12,6 +12,10 @@
   align-items: center;
   justify-content: center;
   gap: $button-gap;
+  // Its words on one line, always (metrics.json labelLines): squeezed, a button keeps them whole and runs past its row,
+  // never "Create / account" on two lines in a box one line tall. A row that is too narrow takes shorter words, or its
+  // buttons stacked (Button › Side by Side, or Stacked). John, 21 Dec 2026, of WordMe.sh's phone bar: answer 2A.
+  @if $button-label-lines == 1 { white-space: nowrap; }
   border: none;
   cursor: pointer;
   // The app's typeface, as every NURVUS part takes it (LinkButton, TextField): a browser's <button> doesn't, and drew

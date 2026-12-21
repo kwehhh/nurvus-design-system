@@ -13,12 +13,12 @@ import { Icon, Layout, Text, Title } from '@nurvus/ui';
 ### In a Button
 Put the icon beside the words. An icon alone needs a `label`, which screen readers read; with words beside it, leave the label out (the icon is decorative).
 ```jsx
-import { Button, Icon, Layout } from '@nurvus/ui';
+import { Button, Icon } from '@nurvus/ui';
 
-<Layout display="flex" alignItems="center" itemSpacing={ 8 }>
+<div style={ { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }>
   <Button type="primary"><Icon name="add" /> New Layer</Button>
   <Button type="secondary"><Icon name="download" /> Export</Button>
   <Button type="secondary" aria-label="Delete layer"><Icon name="delete" /></Button>
   <Icon name="warning" label="Unsaved changes" size={ 24 } style={ { color: 'var(--nv-warning)' } } />
-</Layout>
+</div>
 ```

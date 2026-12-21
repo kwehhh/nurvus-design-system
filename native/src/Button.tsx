@@ -236,12 +236,14 @@ export default function Button({
             { type === 'outline' ? <Hairline color={ colors.border } radius={ shape === 'round' ? m.height / 2 : m.radius } /> : null }
             { icon && leading ? <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } /> : null }
             { React.Children.map(children, (child) => {
-              if (typeof child === 'number') return <RNText style={ [label, { color: words }] }>{ child }</RNText>;
+              if (typeof child === 'number') return <RNText numberOfLines={ metrics.labelLines } style={ [label, { color: words }] }>{ child }</RNText>;
               if (typeof child !== 'string') return child;
               // The web's spaces: runs become one, and none at either end ("In progress " before a Badge), as a
               // browser lays out words beside other parts in a row.
+              // One line (metrics.json labelLines), as the web's white-space: nowrap: squeezed, React Native ends the words
+              // in an ellipsis rather than break them onto a second line (John, 21 Dec 2026, answer 2A).
               const text = child.replace(/\s+/g, ' ').trim();
-              return text ? <RNText style={ [label, { color: words }] }>{ text }</RNText> : null;
+              return text ? <RNText numberOfLines={ metrics.labelLines } style={ [label, { color: words }] }>{ text }</RNText> : null;
             }) }
             { loading ? (
               <View style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' } }>

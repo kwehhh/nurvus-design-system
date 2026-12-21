@@ -86,7 +86,7 @@ let count = 2;
 let unread = Badge({ count, label: '2 unread messages', children: Icon({ name: 'tab-chats', size: 28 }) });
 
 app.append(spawn({
-  style: { display: 'flex', alignItems: 'center', gap: 24 },
+  style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 24 },
   children: [
     Button({ type: 'secondary', children: ['In progress', Badge({ count: 4 })] }),
     unread,

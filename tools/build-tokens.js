@@ -100,8 +100,8 @@ const writeThemes = (press) => {
 // Component sizes: src/components/<Name>/metrics.json -> $<name>-* in src/styles/metrics.scss.
 const rem = (px) => (px === 0 ? '0' : `${+(px / 16).toFixed(4)}rem`);
 const kebab = (name) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
-// Numbers that are not lengths: a weight, an icon's line on its 24 grid.
-const UNITLESS = new Set(['fontWeight', 'iconStroke']);
+// Numbers that are not lengths: a weight, an icon's line on its 24 grid, a count of lines (Button's labelLines).
+const UNITLESS = new Set(['fontWeight', 'iconStroke', 'labelLines']);
 // A hairline stays its px at any text size (Tag's borderWidth, 20 Dec 2026), as a 1px border does in the SCSS.
 const PX = new Set(['borderWidth']);
 const value = (k, v) => (UNITLESS.has(k) ? v : PX.has(k) ? `${v}px` : rem(v));

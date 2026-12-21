@@ -53,10 +53,10 @@ Where something stands, and what to do about it, on one card (John, 12 Dec 2026,
 
 An action on one row sits on that row, at its right (Remove Approver, a red `ghost`), never in the top line. One `primary` on the card; when every row has the same next step, none of them is primary.
 ```jsx
-import { Avatar, Button, Layout, Panel, Tag, Text } from '@nurvus/ui';
+import { Avatar, Button, Panel, Tag, Text } from '@nurvus/ui';
 
 const Row = ({ name, said, children }) => (
-  <div style={ { display: 'flex', alignItems: 'flex-start', gap: 12, paddingTop: 12, borderTop: '1px solid var(--nv-border)' } }>
+  <div style={ { display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 12, paddingTop: 12, borderTop: '1px solid var(--nv-border)' } }>
     <Avatar name={ name } size="small" />
     <div style={ { flex: 1, display: 'grid', gap: 4 } }>
       <Text variant="body" weight="semibold">{ said }</Text>
@@ -79,10 +79,10 @@ const Row = ({ name, said, children }) => (
       </Row>
       <Row name="Dana Lee" said="Waiting for Dana Lee">
         <Text variant="caption" tone="muted">dana@customer.test · Link sent Dec 11</Text>
-        <Layout display="flex" itemSpacing={ 8 } style={ { marginTop: 8 } }>
+        <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 } }>
           <Button type="secondary" size="small">Send Again</Button>
           <Button type="secondary" size="small">Preview Their Page</Button>
-        </Layout>
+        </div>
       </Row>
     </div>
   </Panel>

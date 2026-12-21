@@ -43,6 +43,8 @@ A ghost that sits under a label or in a column of text takes `flush`, so its wor
 - **Hovered and pressed, a filled button moves away from its words.** Its fill is mixed toward the opposite of its words (`--nv-accent-press`, `--nv-danger-press`: black under white words, white under dark ones), so the words only get clearer, never fainter: 4.5:1 or better in every theme, hovered or pressed, checked when the themes are built. Every theme gets the two values; nobody picks them. The ink primary is the one exception: its fill is already the darkest color of a light theme and the lightest of a dark one, so moving away from its words left nothing to see (0.1 to 0.6 L* in the dark themes). It takes the same steps toward its words instead, 86% hovered and 74% pressed, and they stay 6.19:1 or better (Apollo White, pressed); its fill stays 5.52:1 or more against a card.
 - **Disabled is half strength, everywhere.** A button that can't be pressed yet is the whole of itself at 50%, like every disabled control in NURVUS (fields, checkboxes, option cards: `$disabled-opacity`), so it keeps its colour and its words still read: 2.25:1 or more against it in every theme. It was 30% for buttons, where the blue one's words were 1.59:1, too faint to read (John, 6 Dec 2026: "if it is hard to read then update the NURVUS version"). WCAG sets no floor for a disabled control; this one is ours.
 - **One size per row.** Buttons side by side share a size.
+- **Its words stay on one line.** A Button's words always stay on one line, so a row too narrow for them takes shorter words (Save, not Save Changes) or its buttons stacked (the next rule). Squeezed, a button runs past its row rather than break its words, as WordMe.sh's phone bar did ("Create / account"; John, 21 Dec 2026: answer 2A). React Native's label is one line too (`labelLines` in `metrics.json`).
+- **Two side by side, or stacked.** Put two buttons side by side only when each one has room for its words plus 32px (16 on each side); otherwise stack them, full width, one above the other, 8 apart. Stacked, the action goes on top and the way out under it ([Patterns → Actions](#/Patterns/Actions)). John, 21 Dec 2026: answer 1A. Side by Side, or Stacked, below, shows both.
 - **Fields match the button beside them.** A field next to a `small` button is 32px tall; next to `medium`, 40px.
 - **Labels are Title Case.** A button's label capitalizes its words: Create Run, Add Photo, Approve the Photos, Send It Again. In the middle of a label, articles (a, an, the), and, but, or, nor, for, so, yet, and short prepositions (as, at, by, in, of, on, per, to, via, with, from, into) stay lower case; the first and last word never do. A label is a command, set apart from the sentences around it (John, 5 Dec 2026: "all CTA buttons need capitalized"). Headings take the same case ([Title](#/Components/Title), [Anchor](#/Components/Anchor); John, 10 Dec 2026: "Yes, apply to both"). Everything else (field labels, table column titles, tags, messages, links in a sentence) stays sentence case. **A label or heading that asks a question is a sentence**, so it is sentence case and ends in its question mark: "Anything else to mention?", "Which shots need another look?" (John, 14 Dec 2026: "since it is in sentence form").
 - **An action that adds leads with a +.** `icon="add"`: + Add Photo, + Create Run, + Add a Note. The plus says "this makes something new" before the words do, and every add looks the same everywhere. Write the plus as the icon, never as a typed "+" in the label. Other buttons get an icon only when it adds meaning (download, share), never as decoration.
@@ -183,10 +185,10 @@ import { Button, Layout } from '@nurvus/ui';
       <Button type="outline" disabled={ true } size="mini">Hello</Button>
     </Layout>
   </Layout>
-  <Layout display="flex" itemSpacing={ 8 }>
+  <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
     <Button type="outline" icon="camera">Take a Photo</Button>
     <Button type="outline" icon="upload">Upload Photos</Button>
-  </Layout>
+  </div>
   <Layout display="flex" flexDirection="column" itemSpacing={ 8 } style={ { maxWidth: 320 } }>
     <Button type="outline" size="large">Continue with Google</Button>
     <Button type="outline" size="large">Continue with Apple</Button>
@@ -198,13 +200,13 @@ import { Button, Layout } from '@nurvus/ui';
 ### Ghost
 No fill until the pointer is over it (its words' color at 8%) or it is pressed (14%); faded when it can't be pressed. Point at one, then hold it down.
 ```jsx
-import { Button, Layout } from '@nurvus/ui';
+import { Button } from '@nurvus/ui';
 
-<Layout display="flex" itemSpacing={ 4 }>
+<div style={ { display: 'flex', flexWrap: 'wrap', gap: 4 } }>
   <Button type="ghost" role="link">See Pricing</Button>
   <Button type="ghost" icon="add">New Template</Button>
   <Button type="ghost" disabled={ true }>Clear Template</Button>
-</Layout>
+</div>
 ```
 
 ### Flush
@@ -230,73 +232,94 @@ const Column = ({ flush }) => (
 ### One Card, Each Kind
 The table at the top on one card: waiting on someone's answer, Send Again is the one thing to do next (`primary`), Preview Their Page is beside it (`secondary`), + Add Another Approver adds someone (`ghost`, accent), and Remove Approver takes this person off (`ghost`, `tone="danger"`). Its confirm says what stops, then goes ahead with the filled `danger` or keeps it with a `secondary`. The card's layout is on [Panel → A Status Card](#/Components/Panel).
 ```jsx
-import { Button, Layout, Panel, Tag, Text } from '@nurvus/ui';
+import { Button, Panel, Tag, Text } from '@nurvus/ui';
 
 <div style={ { display: 'grid', gap: 16, maxWidth: 560 } }>
   <Panel>
-    <div style={ { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 } }>
+    <div style={ { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 12 } }>
       <Tag>Waiting</Tag>
       <Text variant="body" weight="semibold" style={ { flex: 1 } }>Waiting for Dana Lee</Text>
       <Button type="ghost" tone="accent" icon="add">Add Another Approver</Button>
     </div>
-    <div style={ { display: 'flex', alignItems: 'flex-start', gap: 8 } }>
+    <div style={ { display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', gap: 8 } }>
       <div style={ { flex: 1 } }>
         <Text as="p" variant="caption" tone="muted">We emailed Dana Lee a link of their own, to approve the photos or say what to change.</Text>
-        <Layout display="flex" itemSpacing={ 8 } style={ { marginTop: 12 } }>
+        <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 } }>
           <Button type="primary">Send Again</Button>
           <Button type="secondary">Preview Their Page</Button>
-        </Layout>
+        </div>
       </div>
       <Button type="ghost" tone="danger" size="small">Remove Approver</Button>
     </div>
   </Panel>
   <Panel title="Remove This Approver?">
     <Text as="p" variant="body" tone="muted">Dana Lee's link stops working: they can't approve or comment any more. What they said stays. To have someone approve in their place, while they're away for example, add another approver.</Text>
-    <Layout display="flex" itemSpacing={ 8 } style={ { marginTop: 12 } }>
+    <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 } }>
       <Button type="danger">Remove Approver</Button>
       <Button type="secondary">Keep Approver</Button>
-    </Layout>
+    </div>
   </Panel>
+</div>
+```
+
+### Side by Side, or Stacked
+Two buttons sit side by side only when each one has room for its words plus 32px, 16 on each side. Otherwise they stack, full width, 8 apart. Cancel and Save Changes have that room on a phone, so they stay side by side. Continue with Google and Continue with Apple don't, so on a phone they stack; on a wider screen they sit side by side again. Narrow the window to see them go. These two are equal choices, so their order doesn't change; for a way out and an action, write the stack with the action on top ([Patterns → Actions](#/Patterns/Actions)).
+```jsx
+import { Button } from '@nurvus/ui';
+
+// Each button is never narrower than its words and its 16 on each side. The second pair wraps when the two don't fit
+// side by side, and each then takes the full width.
+const each = { flex: '1 1 0', minWidth: 'max-content' };
+
+<div style={ { display: 'grid', gap: 24, maxWidth: 480 } }>
+  <div style={ { display: 'flex', gap: 8 } }>
+    <Button type="secondary" size="large" style={ each }>Cancel</Button>
+    <Button size="large" style={ each }>Save Changes</Button>
+  </div>
+  <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
+    <Button type="outline" size="large" style={ each }>Continue with Google</Button>
+    <Button type="outline" size="large" style={ each }>Continue with Apple</Button>
+  </div>
 </div>
 ```
 
 ### Ghost Tones
 Blue words for an action that should be found, red ones for a remove among words, grey ones for a quiet control beside content; an icon alone in the lighter grey. The bell is drawn larger, at 20 (`iconSize`). Point at each, then hold it down: the blue and the red words darken as the wash comes in.
 ```jsx
-import { Button, Layout } from '@nurvus/ui';
+import { Button } from '@nurvus/ui';
 
-<Layout display="flex" itemSpacing={ 4 }>
+<div style={ { display: 'flex', flexWrap: 'wrap', gap: 4 } }>
   <Button type="ghost" tone="accent" icon="add">Add a Licence</Button>
   <Button type="ghost" tone="danger">Remove</Button>
   <Button type="ghost" tone="muted" icon="add">Describe It</Button>
   <Button type="ghost" tone="muted" icon="close" aria-label="Remove the close-up" />
   <Button type="ghost" tone="muted" icon="bell" iconSize={ 20 } aria-label="Notifications" />
   <Button type="ghost" tone="accent" icon="add" disabled={ true }>Add a Licence</Button>
-</Layout>
+</div>
 ```
 
 ### Danger
 Filled red with white words, for an action that removes or deletes; it asks before it does.
 ```jsx
-import { Button, Layout } from '@nurvus/ui';
+import { Button } from '@nurvus/ui';
 
-<Layout display="flex" itemSpacing={ 8 }>
+<div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
   <Button type="secondary">Change Photo</Button>
   <Button type="danger">Remove</Button>
   <Button type="danger" disabled={ true }>Remove</Button>
-</Layout>
+</div>
 ```
 
 ### With an Icon
 ```jsx
-import { Button, Layout } from '@nurvus/ui';
+import { Button } from '@nurvus/ui';
 
-<Layout display="flex" itemSpacing={ 8 }>
+<div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
   <Button icon="add">Create Run</Button>
   <Button type="secondary" icon="add">Add Photo</Button>
   <Button type="secondary" size="small" icon="add">Add a Note</Button>
   <Button type="secondary" icon="download">Download</Button>
-</Layout>
+</div>
 ```
 
 ### Round
@@ -317,12 +340,12 @@ import { Button, Layout } from '@nurvus/ui';
 ### With a Count
 A [Badge](#/Components/Badge) after the label says how many; inside a primary button it turns over so it stays a pill.
 ```jsx
-import { Badge, Button, Layout } from '@nurvus/ui';
+import { Badge, Button } from '@nurvus/ui';
 
-<Layout display="flex" itemSpacing={ 8 }>
+<div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
   <Button>Waiting on you <Badge count={ 3 } /></Button>
   <Button type="secondary">Unread <Badge count={ 12 } /></Button>
-</Layout>
+</div>
 ```
 
 ### On Click
@@ -340,7 +363,7 @@ import { Button, Layout } from '@nurvus/ui';
 `loading` for an action that waits on a server. The button keeps its exact size, so nothing around it moves; its words fade out and a ring in their color turns in their place. It stays focusable, but a click, Enter or Space does nothing until the work is done, and screen readers hear that it is busy (`aria-busy`). With reduced motion the ring brightens and dims instead of turning. Say what happened afterwards, in words, near the button ("Saved").
 ```jsx
 import React from 'react';
-import { Button, Layout } from '@nurvus/ui';
+import { Button } from '@nurvus/ui';
 
 function Save() {
   const [working, setWorking] = React.useState(false);
@@ -351,13 +374,13 @@ function Save() {
     setTimeout(() => { setWorking(false); setDone('Saved'); }, 2000);
   };
   return (
-    <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
+    <div style={ { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }>
       <Button loading={ working } onClick={ save }>Save Changes</Button>
       <Button type="secondary" loading={ true }>Send</Button>
       <Button type="danger" size="small" loading={ true }>Remove</Button>
       <Button type="ghost" icon="add" loading={ true }>Add Files</Button>
       { done ? <span role="status">{ done }</span> : null }
-    </Layout>
+    </div>
   );
 }
 
@@ -365,7 +388,7 @@ function Save() {
 ```
 
 ```js respawn
-import { Button, Layout, spawn } from '@nurvus/ui/respawn';
+import { Button, spawn } from '@nurvus/ui/respawn';
 
 // Save Changes works for 2 seconds, then says so.
 let status = null;
@@ -381,10 +404,8 @@ const save = Button({
     }, 2000);
   },
 });
-const row = Layout({
-  display: 'flex',
-  alignItems: 'center',
-  itemSpacing: 8,
+const row = spawn({
+  style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   children: [
     save,
     Button({ type: 'secondary', loading: true, children: 'Send' }),

@@ -3,14 +3,14 @@ Says that something finished, when the work has no obvious place on the page: a 
 ### One at a Time
 One at a time, at the foot of the screen, for 4 seconds; a pointer or focus on it keeps it there. Screen readers hear the words (a status); Dismiss closes it.
 ```jsx
-import { Button, Layout, ToastHost, toast } from '@nurvus/ui';
+import { Button, ToastHost, toast } from '@nurvus/ui';
 
-<Layout display="flex" itemSpacing={ 8 }>
+<div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
   <Button type="secondary" onClick={ () => toast.success('Saved') }>Save</Button>
   <Button type="secondary" icon="copy" onClick={ () => toast.success('Link copied') }>Copy the Link</Button>
   <Button type="secondary" onClick={ () => toast.error('Could not send. Check the connection and try again.') }>Send (Fails)</Button>
   <ToastHost />
-</Layout>
+</div>
 ```
 
 ### Four Tones
