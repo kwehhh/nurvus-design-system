@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
-import { PROGRESS_STATUS, clampPercent, progressValueText, ProgressStatus } from '../../progress';
+import { PROGRESS_STATUS, clampPercent, progressPercentText, progressStatusWord, progressValueText, ProgressStatus } from '../../progress';
 import { SLIDE_IN_MS, ProgressSlide, canSlideIn, whenFirstSeen } from './behaviour';
 import './Progress.scss';
 
@@ -34,6 +34,21 @@ export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
   showValue?: boolean;
   /** What screen readers say for the value, instead of "40%" (e.g. "3 of 8 files"). */
   valueText?: string;
+  /**
+   * The percent written your way, beside the bar and for screen readers: (n) => `${n} percent`. "40%" if you leave it
+   * out (and `locale`).
+   */
+  format?: (percent: number) => string;
+  /**
+   * The language the percent is written in, its own way: 'tr' writes "%40", 'fr' "40 %", 'ja' "40%". "40%" if you leave
+   * it out (and `format`), whatever the reader's language.
+   */
+  locale?: string;
+  /**
+   * The status's word in the page's language, beside its icon and heard after the value ('Tamamlandı'). Done, Needs
+   * attention or Failed (by `status`) if you leave it out. An active bar has none.
+   */
+  statusLabel?: string;
   /** Custom class name. */
   className?: string;
 }
@@ -56,6 +71,9 @@ export default function Progress({
   hideLabel = false,
   showValue = false,
   valueText,
+  format,
+  locale,
+  statusLabel,
   ...restProps
 }: ProgressProps) {
   const value = clampPercent(percent);
@@ -100,7 +118,7 @@ export default function Progress({
       aria-valuemin={ 0 }
       aria-valuemax={ 100 }
       aria-valuenow={ value }
-      aria-valuetext={ valueText || progressValueText(value, status) }
+      aria-valuetext={ valueText || progressValueText(value, status, { format, locale, statusLabel }) }
       { ...restProps }
     >
       { head && (
@@ -109,8 +127,8 @@ export default function Progress({
           { showValue && (
             <span className="progress-value">
               { meaning.icon && <Icon name={ meaning.icon } /> }
-              { meaning.word && <span className="progress-word">{ meaning.word }</span> }
-              <span>{ `${value}%` }</span>
+              { meaning.word && <span className="progress-word">{ progressStatusWord(status, statusLabel) }</span> }
+              <span>{ progressPercentText(value, format, locale) }</span>
             </span>
           ) }
         </div>

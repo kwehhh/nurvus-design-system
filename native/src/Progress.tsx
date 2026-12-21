@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, Easing, Text as RNText, View, useWindowDim
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import Icon from './Icon';
 import motion from './shared/motion.json';
-import { PROGRESS_STATUS, clampPercent, progressValueText, type ProgressStatus } from './shared/progress';
+import { PROGRESS_STATUS, clampPercent, progressPercentText, progressStatusWord, progressValueText, type ProgressStatus } from './shared/progress';
 import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type ProgressSize = 'small' | 'medium' | 'large';
@@ -31,6 +31,21 @@ export interface ProgressProps extends Omit<ViewProps, 'children'> {
   showValue?: boolean;
   /** What screen readers say for the value, instead of "40%" (e.g. "3 of 8 files"). */
   valueText?: string;
+  /**
+   * The percent written your way, beside the bar and for screen readers: (n) => `${n} percent`. "40%" if you leave it
+   * out (and `locale`).
+   */
+  format?: (percent: number) => string;
+  /**
+   * The language the percent is written in, its own way: 'tr' writes "%40", 'fr' "40 %", 'ja' "40%". "40%" if you leave
+   * it out (and `format`), whatever the phone's language.
+   */
+  locale?: string;
+  /**
+   * The status's word in the app's language, beside its icon and heard after the value ('Tamamlandı'). Done, Needs
+   * attention or Failed (by `status`) if you leave it out. An active bar has none.
+   */
+  statusLabel?: string;
   /** React Native styles for the whole, after NURVUS's. */
   style?: StyleProp<ViewStyle>;
 }
@@ -77,6 +92,9 @@ export default function Progress({
   hideLabel = false,
   showValue = false,
   valueText,
+  format,
+  locale,
+  statusLabel,
   style,
   onLayout,
   ...restProps
@@ -146,7 +164,7 @@ export default function Progress({
       accessible
       accessibilityRole="progressbar"
       accessibilityLabel={ label || 'Progress' }
-      accessibilityValue={ { min: 0, max: 100, now: value, text: valueText || progressValueText(value, status) } }
+      accessibilityValue={ { min: 0, max: 100, now: value, text: valueText || progressValueText(value, status, { format, locale, statusLabel }) } }
       // A block on the web (a div): the whole width of what holds it, where a stacked React Native child keeps its own.
       style={ [{ alignSelf: 'stretch' }, style] }
       onLayout={ laidOut }
@@ -158,8 +176,8 @@ export default function Progress({
           { showValue ? (
             <View style={ { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto' } }>
               { meaning.icon ? <Icon name={ meaning.icon } size={ caption.fontSize } color={ valueColor } /> : null }
-              { meaning.word ? <RNText style={ [caption, { color: valueColor, fontVariant: ['tabular-nums'] }] }>{ meaning.word }</RNText> : null }
-              <RNText style={ [caption, valueFace, { color: valueColor, fontVariant: ['tabular-nums'] }] }>{ `${value}%` }</RNText>
+              { meaning.word ? <RNText style={ [caption, { color: valueColor, fontVariant: ['tabular-nums'] }] }>{ progressStatusWord(status, statusLabel) }</RNText> : null }
+              <RNText style={ [caption, valueFace, { color: valueColor, fontVariant: ['tabular-nums'] }] }>{ progressPercentText(value, format, locale) }</RNText>
             </View>
           ) : null }
         </View>

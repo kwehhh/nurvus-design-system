@@ -140,7 +140,7 @@ export interface RadarChartPoint {
   value: number;
   /** Its value, as `format` writes it ("90"), for the table. */
   text: string;
-  /** What a screen reader reads for it: "React: 90", and ", the highest" for a highlighted one. */
+  /** What a screen reader reads for it: "React: 90", and `highestLabel` (", the highest") after a highlighted one's. */
   say: string;
   /** Where its axis ends, on the outer ring, from the middle: x right, y down, the outer ring's radius 1. */
   axisX: number;
@@ -181,11 +181,16 @@ export interface RadarChartOptions {
   highlight?: RadarChartHighlight;
   format?: (value: number) => string;
   valueLabel?: (value: number) => string;
+  /** The words after the highest point's value, for a screen reader, punctuation and all (RADAR_CHART_HIGHEST). */
+  highestLabel?: string;
 }
+
+/** What a screen reader hears after the highest point's value, unless `highestLabel` says. */
+export const RADAR_CHART_HIGHEST = ', the highest';
 
 /** Every point, ring and word of the chart, from the data. */
 export function radarChartModel({
-  data, lang, max = RADAR_CHART.max, rings = RADAR_CHART.rings, highlight = 'max', format, valueLabel,
+  data, lang, max = RADAR_CHART.max, rings = RADAR_CHART.rings, highlight = 'max', format, valueLabel, highestLabel = RADAR_CHART_HIGHEST,
 }: RadarChartOptions): RadarChartModel {
   const n = data.length;
   const values = data.map((d) => (Number.isFinite(d.value) ? d.value : 0));
@@ -210,7 +215,7 @@ export function radarChartModel({
       label: d.label,
       value: values[i],
       text,
-      say: `${d.label}: ${words(values[i])}${peak ? ', the highest' : ''}`,
+      say: `${d.label}: ${words(values[i])}${peak ? highestLabel : ''}`,
       axisX: fine(cos),
       axisY: fine(sin),
       x: fine(cos * share),

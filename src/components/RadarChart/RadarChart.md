@@ -1,4 +1,4 @@
-From the skills radar on John's site (John, 20 Dec 2026: "lets add the radar chart to NURVUS"). Several scores of one thing, each on its own axis out from the middle, joined into a shape: a person's skills, a product's strengths, how a plan meets each of its goals. The shape shows at a glance where it is strong and where it is thin. `data` is the axes, clockwise from the top, each a `label` and a `value`; `max` is what the outer ring stands for (100 if you leave it out); `label` names the chart. The highest point stands out: its dot bigger, in the warning colour, with a glow, and its label bold with a star. A screen reader hears every axis and its value, the highest one said so, and "Show as a table" opens every number. For a few scores of different things, or to rank them, a [BarList](#/Visualizations/BarList) reads closer.
+From the skills radar on John's site (John, 20 Dec 2026: "lets add the radar chart to NURVUS"). Several scores of one thing, each on its own axis out from the middle, joined into a shape: a person's skills, a product's strengths, how a plan meets each of its goals. The shape shows at a glance where it is strong and where it is thin. `data` is the axes, clockwise from the top, each a `label` and a `value`; `max` is what the outer ring stands for (100 if you leave it out); `label` names the chart. The highest point stands out: its dot bigger, in the warning colour, with a glow, and its label bold with a star. A screen reader hears every axis and its value, the highest one said so, and "Show as a table" opens every number. For a few scores of different things, or to rank them, a [BarList](#/Visualizations/BarList) reads closer. On a page in another language every word the chart shows or says is a prop, and `locale` writes its numbers (the example In Another Language).
 
 ### Skills
 John's own, from his site: eight axes out of 100, four rings at a quarter each. Creativity is the highest, so it stands out.
@@ -58,6 +58,22 @@ No axes: `emptyLabel` says so in the chart's place.
 import { RadarChart } from '@nurvus/ui';
 
 <RadarChart label="Skills" data={ [] } emptyLabel="No scores yet" />
+```
+
+### In Another Language
+A coffee's taste in Japanese, as a Japanese café's card draws it, out of 5 (John, 21 Dec 2026, for johnyagiz.dev in Japanese and Turkish: "perhaps we can also add i18n japanese language support?"). Every word is a prop: `label` and the axes' own labels; `valueLabel`, each value in words for a screen reader; `table`, the words that open the table; `keyName` and `valueName`, its column headings; `highestLabel`, what a screen reader hears after the highest point's value, punctuation and all (", the highest" if you leave it out); `emptyLabel`; and `locale`, the language of the numbers. `lang` tells a screen reader to read it all in Japanese. Japanese, Chinese and Korean have no spaces for a label to wrap at, so a long label breaks mid-word on a narrow phone: keep each to about six characters (アクセシビリティ, eight, breaks at 360 wide).
+```jsx
+import { RadarChart } from '@nurvus/ui';
+
+const data = [
+  { label: '酸味', value: 4 },
+  { label: '苦味', value: 2 },
+  { label: '甘み', value: 3 },
+  { label: 'コク', value: 3 },
+  { label: '香り', value: 5 },
+];
+
+<RadarChart lang="ja" label="味のバランス" data={ data } max={ 5 } rings={ 5 } valueLabel={ (n) => `5点中${n}点` } table="表で見る" keyName="味" valueName="点数" highestLabel="（最高）" locale="ja" />
 ```
 
 ### Rules

@@ -37,6 +37,11 @@ export interface RadarChartProps extends Omit<ViewProps, 'children'> {
   valueName?: string;
   /** What the chart says when there are no axes. "Nothing to show" if you leave it out. */
   emptyLabel?: string;
+  /**
+   * What a screen reader hears after the highest point's value, punctuation and all: ", the highest" if you leave it
+   * out. In the app's language: '（最高）' in Japanese, ', en yüksek' in Turkish.
+   */
+  highestLabel?: string;
   /** The language of the numbers. The phone's if you leave it out. */
   locale?: string;
   /** React Native styles for the whole, after NURVUS's. */
@@ -74,6 +79,7 @@ export default function RadarChart({
   keyName = 'Name',
   valueName = 'Value',
   emptyLabel = 'Nothing to show',
+  highestLabel = ', the highest',
   locale,
   style,
   ...restProps
@@ -86,7 +92,7 @@ export default function RadarChart({
   // The column's width, from its layout: nothing is drawn until it is known (one frame).
   const [column, setColumn] = useState(0);
   const [open, setOpen] = useState(false);
-  const model = radarChartModel({ data, lang: locale, max, rings, highlight, format, valueLabel });
+  const model = radarChartModel({ data, lang: locale, max, rings, highlight, format, valueLabel, highestLabel });
   const em = typeof caption.fontSize === 'number' ? caption.fontSize : 14;
   const frame = radarChartFrame(Math.min(column, size), line, model.points, em);
   const half = frame.plot / 2;
@@ -224,7 +230,7 @@ export default function RadarChart({
                   // eslint-disable-next-line react/no-array-index-key
                   key={ `${p.key}-${i}` }
                   accessible
-                  accessibilityLabel={ `${p.label}${p.peak ? ', the highest' : ''}: ${p.text}` }
+                  accessibilityLabel={ `${p.label}${p.peak ? highestLabel : ''}: ${p.text}` }
                   style={ { flexDirection: 'row', gap: 12, paddingVertical: 8, paddingHorizontal: 12, borderTopWidth: 1, borderTopColor: colors.border } }
                 >
                   <RNText style={ [caption, p.peak ? face('sans', '600', fonts) : null, { flex: 1, color: colors.text }] }>{ p.peak ? `${p.label} \u2605` : p.label }</RNText>

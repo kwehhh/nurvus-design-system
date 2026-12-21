@@ -38,6 +38,11 @@ export interface RadarChartProps extends React.HTMLAttributes<HTMLDivElement> {
   valueName?: string;
   /** What the chart says when there are no axes. "Nothing to show" if you leave it out. */
   emptyLabel?: string;
+  /**
+   * What a screen reader hears after the highest point's value, punctuation and all: ", the highest" if you leave it
+   * out. In the page's language: '（最高）' in Japanese, ', en yüksek' in Turkish.
+   */
+  highestLabel?: string;
   /** The language of the numbers. The browser's if you leave it out. */
   locale?: string;
   /** Custom class name. */
@@ -67,6 +72,7 @@ export default function RadarChart({
   keyName = 'Name',
   valueName = 'Value',
   emptyLabel = 'Nothing to show',
+  highestLabel = ', the highest',
   locale,
   className,
   id,
@@ -74,7 +80,7 @@ export default function RadarChart({
   ...restProps
 }: RadarChartProps) {
   const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
-  const model = radarChartModel({ data, lang, max, rings, highlight, format, valueLabel });
+  const model = radarChartModel({ data, lang, max, rings, highlight, format, valueLabel, highestLabel });
   const rootId = useFieldId(id, 'radar-chart');
   const n = model.points.length;
   // The slanted labels that move out on a small chart, clear of the one level with the middle (radarChartClear).
@@ -163,7 +169,7 @@ export default function RadarChart({
                       <th scope="row">
                         { p.label }
                         { p.peak ? <span className="radar-chart-star" aria-hidden="true">{ ' \u2605' }</span> : null }
-                        { p.peak ? <span className="radar-chart-say">, the highest</span> : null }
+                        { p.peak ? <span className="radar-chart-say">{ highestLabel }</span> : null }
                       </th>
                       <td>{ p.text }</td>
                     </tr>

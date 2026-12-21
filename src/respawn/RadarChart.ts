@@ -38,6 +38,8 @@ export interface RadarChartProps extends ElementProps {
   valueName?: string;
   /** What the chart says when there are no axes ("Nothing to show"). */
   emptyLabel?: string;
+  /** What a screen reader hears after the highest point's value, punctuation and all (", the highest"; '（最高）' in Japanese). */
+  highestLabel?: string;
   /** The language of the numbers. */
   locale?: string;
 }
@@ -51,10 +53,10 @@ type Root = NurvusElement<HTMLDivElement, RadarChartProps>;
 export default function RadarChart(props: RadarChartProps = {}): Root {
   return updatable(({
     data = [], label = '', max = 100, rings = 4, highlight = 'max', format, valueLabel, size = 480, table = true,
-    keyName = 'Name', valueName = 'Value', emptyLabel = 'Nothing to show', locale, className, id, style, events, ...rest
+    keyName = 'Name', valueName = 'Value', emptyLabel = 'Nothing to show', highestLabel = ', the highest', locale, className, id, style, events, ...rest
   }: RadarChartProps) => {
     const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
-    const model = radarChartModel({ data, lang, max, rings, highlight, format, valueLabel });
+    const model = radarChartModel({ data, lang, max, rings, highlight, format, valueLabel, highestLabel });
     const n = model.points.length;
     // The slanted labels that move out on a small chart, clear of the one level with the middle (radarChartClear).
     const moved = new Set(radarChartClear(model.points).outs.map((o) => o.point));
@@ -181,7 +183,7 @@ export default function RadarChart(props: RadarChartProps = {}): Root {
                         children: [
                           p.label,
                           p.peak ? star(true) : null,
-                          p.peak ? { tag: 'span', className: 'radar-chart-say', children: ', the highest' } : null,
+                          p.peak ? { tag: 'span', className: 'radar-chart-say', children: highestLabel } : null,
                         ],
                       },
                       { tag: 'td', children: p.text },

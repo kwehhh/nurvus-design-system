@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { PROGRESS_STATUS, clampPercent, progressValueText, ProgressStatus } from '../progress';
+import { PROGRESS_STATUS, clampPercent, progressPercentText, progressStatusWord, progressValueText, ProgressStatus } from '../progress';
 import { SLIDE_IN_MS, canSlideIn, whenFirstSeen } from '../components/Progress/behaviour';
 import Icon from './Icon';
 import { spawn, ElementProps } from './spawn';
@@ -32,6 +32,21 @@ export interface ProgressProps extends ElementProps {
   showValue?: boolean;
   /** What screen readers say for the value, instead of "40%" (e.g. "3 of 8 files"). */
   valueText?: string;
+  /**
+   * The percent written your way, beside the bar and for screen readers: (n) => `${n} percent`. "40%" if you leave it
+   * out (and `locale`).
+   */
+  format?: (percent: number) => string;
+  /**
+   * The language the percent is written in, its own way: 'tr' writes "%40", 'fr' "40 %", 'ja' "40%". "40%" if you leave
+   * it out (and `format`), whatever the reader's language.
+   */
+  locale?: string;
+  /**
+   * The status's word in the page's language, beside its icon and heard after the value ('Tamamlandı'). Done, Needs
+   * attention or Failed (by `status`) if you leave it out. An active bar has none.
+   */
+  statusLabel?: string;
 }
 
 /**
@@ -46,7 +61,7 @@ export default function Progress(props: ProgressProps = {}): NurvusElement<HTMLD
   const slide: { waiting: boolean; stop?: () => void } = { waiting: !!props.slideIn && canSlideIn() };
   return updatable(({
     className, percent = 0, size = 'medium', status = 'active', fill = 'solid', highlight = false, slideIn = false,
-    label, hideLabel = false, showValue = false, valueText, ...rest
+    label, hideLabel = false, showValue = false, valueText, format, locale, statusLabel, ...rest
   }: ProgressProps) => {
     const value = clampPercent(percent);
     const meaning = PROGRESS_STATUS[status] || PROGRESS_STATUS.active;
@@ -66,7 +81,7 @@ export default function Progress(props: ProgressProps = {}): NurvusElement<HTMLD
       'aria-valuemin': 0,
       'aria-valuemax': 100,
       'aria-valuenow': value,
-      'aria-valuetext': valueText || progressValueText(value, status),
+      'aria-valuetext': valueText || progressValueText(value, status, { format, locale, statusLabel }),
       ...rest,
       children: [
         head ? spawn({
@@ -78,8 +93,8 @@ export default function Progress(props: ProgressProps = {}): NurvusElement<HTMLD
               className: 'progress-value',
               children: [
                 meaning.icon ? Icon({ name: meaning.icon }) : null,
-                meaning.word ? spawn({ tag: 'span', className: 'progress-word', children: meaning.word }) : null,
-                spawn({ tag: 'span', children: `${value}%` }),
+                meaning.word ? spawn({ tag: 'span', className: 'progress-word', children: progressStatusWord(status, statusLabel) }) : null,
+                spawn({ tag: 'span', children: progressPercentText(value, format, locale) }),
               ],
             }) : null,
           ],

@@ -1,3 +1,5 @@
+On a page in another language, every word a bar shows or says is a prop: `label`, `statusLabel` for the status's word, and `locale` for how the percent is written (Turkish puts the sign first: %40). Left out, a bar writes "40%" and says Done, Needs attention or Failed, as always. The example In Another Language shows all three.
+
 ### How Far Along
 Shows how far along something is. Give it a `label` (what is in progress) and, where the number helps, `showValue`. Screen readers hear "Uploading, progress bar, 40%" and hear it change. The bar glides to each new share in 0.3 seconds, quick to start so it keeps up with its words, rather than jumping (John, 19 Dec 2026: "can we make it animate instead of jumping, so it 'fills' like water?"); with less motion asked for, it steps.
 ```jsx
@@ -19,6 +21,17 @@ import { Layout, Progress } from '@nurvus/ui';
   <Progress label="Backup" status="success" percent={ 100 } showValue />
   <Progress label="Disk space" status="warning" percent={ 88 } showValue />
   <Progress label="Import" status="critical" percent={ 35 } showValue />
+</Layout>
+```
+
+### In Another Language
+From johnyagiz.dev's Turkish page (John, 21 Dec 2026: "perhaps we can also add i18n japanese language support? And Turkish? My dad will be proud"). `locale` writes the percent the language's way, here with the sign first (%40, %100); `statusLabel` is the status's word ("Tamamlandı", done), beside its icon and heard after the value ("%100, Tamamlandı"); and `label` names the bar, because without one a screen reader hears "Progress". `lang` on each tells a screen reader to read it in Turkish. For any other way of writing the number, `format`: (n) => `${n} percent`.
+```jsx
+import { Layout, Progress } from '@nurvus/ui';
+
+<Layout itemSpacing={ 24 } style={ { maxWidth: 360 } }>
+  <Progress lang="tr" label="Fotoğraflar yükleniyor" percent={ 40 } locale="tr" showValue />
+  <Progress lang="tr" label="Yedekleme" status="success" percent={ 100 } locale="tr" statusLabel="Tamamlandı" showValue />
 </Layout>
 ```
 
