@@ -1,13 +1,14 @@
 // Who picks the parts, and when (RespawnWays.jsx), in the look of the docs' drawings (ButtonSizes.scss): a figure on
 // the page's ground with a hairline frame; the marks in the theme's own roles, so it reads in every theme, light and
-// dark. The accent where the parts get picked once, before a push (A, C); warning where they get picked at every
-// deploy (B); border-strong for the steps every way shares. Words in the type roles, numbers tabular. Coloured words
-// sit on the page's ground (bg), the ground their contrast is checked against; the boxes' words are the text colours.
+// dark. The accent where a bundler picks the parts, at every deploy (the recommended way, 21 Dec 2026); the text
+// colour where nurvus-vendor picks them once, before a push; border-strong for the steps both ways share. Words in the
+// type roles, numbers tabular. Coloured words sit on the page's ground (bg), the ground their contrast is checked
+// against; the boxes' words are the text colours.
 .rpw {
-  --rpw-once: var(--nv-accent);
-  --rpw-deploy: var(--nv-warning);
+  --rpw-once: var(--nv-text);
+  --rpw-deploy: var(--nv-accent);
   --rpw-same: var(--nv-border-strong);
-  // The column at a step's right for B's bracket: kept in every way on a desk, so the three boxes are one width.
+  // The column at a step's right for the bundler's bracket: kept in both ways on a desk, so the boxes are one width.
   --rpw-lane: 0px;
   --rpw-line: 2px;
 
@@ -122,7 +123,7 @@
   [data-tone="same"] i { height: 2px; }
 }
 
-// --- The three ways: a column each, read top to bottom ------------------------------------------------------------
+// --- The two ways: a column each, read top to bottom --------------------------------------------------------------
 
 .rpw-ways {
   display: grid;
@@ -139,14 +140,11 @@
 }
 
 .rpw-way-head {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space--12);
   color: var(--nv-text-muted);
   font-size: var(--nv-type-caption-size);
   line-height: var(--nv-type-caption-line);
 
-  p { display: grid; gap: 2px; }
+  p { display: grid; gap: var(--space--4); }
 
   strong {
     color: var(--nv-text);
@@ -155,19 +153,15 @@
   }
 }
 
-.rpw-letter {
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--nv-border-strong);
-  border-radius: 50%;
-  color: var(--nv-text);
-  font-weight: 600;
+// The way's name, and the recommended one's Tag beside it.
+.rpw-way-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space--8);
 }
 
-// Each step a row of two: the box (and under it, its arrow to the next) and the lane at its right for B's bracket.
+// Each step a row of two: the box (and under it, its arrow to the next) and the lane at its right for the bracket.
 .rpw-steps {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--rpw-lane);
@@ -194,7 +188,8 @@
 
   strong { color: var(--nv-text); }
 
-  // Where B picks the parts: its frame in B's colour (the words stay the text colours, checked on the surface).
+  // Where the bundler picks the parts: its frame in the accent (the words stay the text colours, checked on the
+  // surface).
   &[data-mark="deploy"] {
     padding: calc(var(--space--12) - 1px) calc(var(--space--16) - 1px);
     border: 2px solid var(--rpw-deploy);
@@ -217,7 +212,7 @@
 
   &[data-tone="same"] .rpw-arrow-words { color: var(--nv-text-muted); }
 
-  // B: no arrow down to the repo (NURVUS's files never go into it); the words sit beside the bracket.
+  // The bundler: no arrow down to the repo (NURVUS's files never go into it); the words sit beside the bracket.
   &[data-lane] {
     justify-content: flex-end;
     padding-left: var(--space--8);
@@ -248,7 +243,7 @@
   width: 12px;
   height: 8px;
 
-  // B's, at the end of its bracket: pointing left, its tip on the deploy's box (the bracket's line ends 8 short of it).
+  // The bundler's, at the end of its bracket: pointing left, its tip on the deploy's box (the line ends 8 short of it).
   &[data-left] {
     position: absolute;
     bottom: calc(-1 * (var(--rpw-line) / 2 + 6px));
@@ -263,8 +258,8 @@
   padding: var(--space--8) 0;
 }
 
-// B's bracket, drawn by its first three steps' lanes: out of NURVUS's box at its middle, down past the repo, and into
-// the deploy's box at its middle, its head against the box.
+// The bundler's bracket, drawn by its first three steps' lanes: out of NURVUS's box at its middle, down past the
+// repo, and into the deploy's box at its middle, its head against the box.
 .rpw-lane {
   --rpw-line: 3px;
 
@@ -301,14 +296,13 @@
   }
 }
 
-// A desk: the three side by side, their rows lined up across (NURVUS, the repo, the deploy, the browser), so a row
+// A desk: the two side by side, their rows lined up across (NURVUS, the repo, the deploy, the browser), so a row
 // reads across as well as down. One grid of 9 rows: the heads, the 7 of the steps (a box, an arrow…), the facts.
 @container (min-width: 720px) {
   .rpw-ways {
     --rpw-lane: 32px;
 
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(9, auto);
     gap: 0 var(--space--24);
   }

@@ -1139,20 +1139,26 @@ export default function RespawnGuide() {
       </Step>
 
       <Step n={ 2 } title="Install">
-        <p>From npm. The import brings the styles and the default theme, Apollo White.</p>
-        <Example owner="Guide" code={ INSTALL } mode="static" />
-        <p>Without a build step, add the script. It puts the same functions on <code>window.nurvusRespawn</code>.</p>
-        <Example owner="Guide" code={ SCRIPT } mode="static" />
         <p>
-          Without a bundler, a page can also load only the parts it uses: <code>dist/browser/</code> has each one as
-          an ES module a browser loads as it is, with no import map (every import inside is a relative path).{' '}
-          <code>nurvus-vendor</code> copies the ones you name into your site, with one <code>nurvus.css</code> for
-          them, and prints the tags for the page. Load the pieces or <code>respawn.js</code>, not both: two copies
-          give two fields the same id. A visitor&apos;s saved theme comes back with <code>--theme-api</code>. The
-          sizes, and the three ways to load only some parts drawn side by side (who picks the parts, and when):{' '}
-          <a href={ href('Guides', 'Bundle size') }>Bundle Size</a>, under Respawn.
+          <strong>With a bundler</strong> (recommended): install from npm and import parts by name. Vite or webpack 5
+          keeps only the parts you import, and the import brings their styles and the default theme, Apollo White.
+          Nothing to set up, and a new NURVUS is a new version number.
+        </p>
+        <Example owner="Guide" code={ INSTALL } mode="static" />
+        <p>
+          <strong>No bundler?</strong> <code>nurvus-vendor</code> copies only your parts into your site:{' '}
+          <code>dist/browser/</code> has each one as an ES module a browser loads as it is, with no import map (every
+          import inside is a relative path). It copies the ones you name, with one <code>nurvus.css</code> for them,
+          and prints the tags for the page. A visitor&apos;s saved theme comes back with <code>--theme-api</code>.
         </p>
         <Example owner="Guide" code={ PIECES } mode="static" />
+        <p>Or add <code>dist/respawn.js</code>, one script with every part. It puts the same functions on <code>window.nurvusRespawn</code>.</p>
+        <Example owner="Guide" code={ SCRIPT } mode="static" />
+        <p>
+          Load the pieces or <code>respawn.js</code>, not both: two copies give two fields the same id. The sizes, and
+          both ways to load only your parts drawn side by side (who picks the parts, and when):{' '}
+          <a href={ href('Guides', 'Bundle size') }>Bundle Size</a>, under Respawn.
+        </p>
         <p>
           The styles are also CSS files, for a page that links its CSS itself (for example, HTML made on a server with
           the same classes).

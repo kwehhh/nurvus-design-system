@@ -54,13 +54,7 @@ export const RESPAWN = [
 /** What --theme-api adds to the pieces: setTheme and the rest, and the saved-theme restore (theme.js, the nine themes' colours). */
 export const THEME_API_KB = 10.3;
 
-// For the drawing under Respawn (RespawnWays.jsx, 21 Dec 2026). webpack 5's own size for the 'vite' row, from the same
-// measurement (the table gives Vite's for both). The pieces joined once: the four parts' folder from nurvus-vendor,
-// its nurvus.js joined into one file by esbuild 0.28.2 (npx esbuild js/nurvus/nurvus.js --bundle --minify --format=esm
-// --outfile=js/nurvus.min.js), that file and nurvus.css gzipped each on its own (13.7 + 6.6 KB), no theme file. On the
-// same build as the 'four' row (its folder measured 23.7 KB again); it drew the four parts exactly as the pieces do in
-// all nine themes, with no console errors. The gate doesn't measure this one.
+// For the drawing under Respawn (RespawnWays.jsx, 21 Dec 2026): webpack 5's own size for the 'vite' row, from the same
+// measurement (the table gives Vite's for both).
 /** webpack 5 building the 'vite' row's app (KB, gzipped; its CSS is inside the script). */
 export const RESPAWN_WEBPACK_KB = 25.5;
-/** The 'four' row's pieces, joined into one script by esbuild after nurvus-vendor (KB, gzipped). */
-export const RESPAWN_JOINED = { key: 'joined', how: 'Pieces, joined once by esbuild', parts: 'Button, Tag, Progress, RadarChart', size: 20.4, files: '2' };

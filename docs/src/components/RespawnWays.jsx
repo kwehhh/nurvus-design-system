@@ -1,36 +1,40 @@
 import React from 'react';
-import { RESPAWN, RESPAWN_JOINED, RESPAWN_WEBPACK_KB } from '../pages/bundleSizeData';
+import { Tag } from '@nurvus/ui';
+import { RESPAWN, RESPAWN_WEBPACK_KB } from '../pages/bundleSizeData';
 import './RespawnWays.scss';
 
-// Bundle Size › Respawn › Who Picks the Parts, and When: three ways a page loads only the Respawn parts it uses,
-// drawn as columns read from NURVUS down to a visitor's browser, one coloured arrow at the step where the parts get
-// picked, and what each downloads as bars. First drawn for johnyagiz.dev (no build step) on 20 Dec 2026, when John
-// asked "So? A and C mean my mac split the files? and B means they split on build time? would this be like an es6
-// bundle or soemthing or tree shaking? doesnt NURVUS already do this?"; then, of the drawings: "These diagrams are all
-// really educational, can you add them all to the NURVUS docs" (20 Dec 2026). Docs only: nothing of it ships in
-// @nurvus/ui.
+// Bundle Size › Respawn › Who Picks the Parts, and When: the ways a page loads only the Respawn parts it uses, drawn
+// as columns read from NURVUS down to a visitor's browser, one coloured arrow at the step where the parts get picked,
+// and what each downloads as bars. First drawn for johnyagiz.dev (no build step) on 20 Dec 2026, when John asked "So?
+// A and C mean my mac split the files? and B means they split on build time? would this be like an es6 bundle or
+// soemthing or tree shaking? doesnt NURVUS already do this?"; then, of the drawings: "These diagrams are all really
+// educational, can you add them all to the NURVUS docs" (20 Dec 2026). Docs only: nothing of it ships in @nurvus/ui.
+//
+// Two ways since 21 Dec 2026. John found the bundler (B then) the most consumer-friendly and the industry default,
+// said of joining the pieces with esbuild (C) "dont do C then", and yes to making B the recommended way in the docs.
+// So the bundler comes first, marked Recommended, in the accent; then the pieces, for a page with no bundler. No
+// letters: a reader new to the page sees two names, not "B, A".
 //
 // Real text, not a picture of it: every box and every arrow's words are HTML, each way a list a screen reader reads in
 // order, and the AI agents' copy of this page (mcp/build.mjs, which leaves out <svg>) gets them all. Only the arrows'
 // shafts and heads are drawn, hidden from screen readers. Every size is bundleSizeData.js's (measured), never typed
-// here. Colours are the theme's roles: the accent where the parts get picked once, before a push (A and C); warning
-// where they get picked at every deploy (B); border-strong's grey for the steps every way shares.
+// here. Colours are the theme's roles: the accent where the bundler picks the parts, at every deploy (the recommended
+// way); the text colour where nurvus-vendor picks them once, before a push; border-strong's grey for the steps both
+// ways share.
 
 const ROW = Object.fromEntries(RESPAWN.map((r) => [r.key, r]));
 const ONE_FILE = ROW.umd;
 const PIECES = ROW.four;
 const BUNDLED = ROW.vite;
-const JOINED = RESPAWN_JOINED;
 
 const files = (n) => `${n} ${n === '1' ? 'file' : 'files'}`;
 const kb = (n) => `${n.toFixed(1)} KB`;
 
-/** What the page downloads, each way: respawn.js first, for scale. */
+/** What the page downloads, each way in the columns' order, then respawn.js, for scale. */
 const BARS = [
-  { key: 'umd', tone: 'same', name: <><code>respawn.js</code>, every part</>, size: ONE_FILE.size, meta: files(ONE_FILE.files) },
-  { key: 'a', tone: 'once', letter: 'A', name: 'Pieces, no bundler', size: PIECES.size, meta: files(PIECES.files) },
-  { key: 'b', tone: 'deploy', letter: 'B', name: 'Vite or webpack 5', size: BUNDLED.size, meta: `${files(BUNDLED.files)} (webpack 5: ${kb(RESPAWN_WEBPACK_KB)})` },
-  { key: 'c', tone: 'once', letter: 'C', name: 'Pieces, joined once', size: JOINED.size, meta: files(JOINED.files) },
+  { key: 'bundler', tone: 'deploy', way: 'With a bundler', name: 'Vite or webpack 5', size: BUNDLED.size, meta: `${files(BUNDLED.files)} (webpack 5: ${kb(RESPAWN_WEBPACK_KB)})` },
+  { key: 'pieces', tone: 'once', way: 'No bundler', name: 'the pieces', size: PIECES.size, meta: files(PIECES.files) },
+  { key: 'umd', tone: 'same', way: 'For scale', name: <><code>respawn.js</code>, every part</>, size: ONE_FILE.size, meta: files(ONE_FILE.files) },
 ];
 const MOST = Math.max(...BARS.map((b) => b.size));
 
@@ -40,28 +44,14 @@ const PUSH = 'A push starts the deploy';
 const VISIT = 'A visitor opens a page';
 const AS_IS = 'Copies the files as they are: no build step.';
 
-// Each way, top to bottom. A step's arrow leads to the next step: `tone` once (the accent), deploy (warning) or same
-// (grey); B's first arrow is the bracket at the side, from NURVUS straight to the deploy (`lane`).
+// Each way, top to bottom. A step's arrow leads to the next step: `tone` deploy (the accent), once (the text colour) or
+// same (grey); the bundler's first arrow is the bracket at the side, from NURVUS straight to the deploy (`lane`).
 const WAYS = [
   {
-    letter: 'A',
-    name: 'Pieces, no bundler',
-    who: "NURVUS's own build splits the parts; you copy yours.",
-    steps: [
-      { title: 'NURVUS', text: <><code>dist/browser/</code>: every part its own ES module, as a browser loads it.</>, arrow: { tone: 'once', text: <><code>nurvus-vendor</code> copies only your parts</> } },
-      { title: REPO, text: <><code>js/nurvus/</code>: your parts&apos; scripts, one <code>nurvus.css</code> and <code>VERSION</code>.</>, arrow: { tone: 'same', text: PUSH } },
-      { title: 'Deploy', text: AS_IS, arrow: { tone: 'same', text: VISIT } },
-      { title: BROWSER, text: <>Fetches the small files together (a <code>modulepreload</code> each): { kb(PIECES.size) } in { files(PIECES.files) }.</> },
-    ],
-    facts: [
-      ['When NURVUS updates', <>Run <code>nurvus-vendor</code> again and commit what changed.</>],
-      ['What it needs', 'Nothing at the deploy: the files go up as they are.'],
-    ],
-  },
-  {
-    letter: 'B',
-    name: 'A bundler in the deploy',
-    who: 'Tree shaking, at every deploy.',
+    key: 'bundler',
+    name: 'With a bundler',
+    recommended: true,
+    who: <>Vite or webpack 5 tree-shakes <code>@nurvus/ui/respawn</code>: nothing to set up, and an update is a version change.</>,
     lane: true,
     steps: [
       { title: 'NURVUS', text: <>The npm package, <code>@nurvus/ui</code>.</>, arrow: { tone: 'deploy', lane: true, text: 'Straight to the deploy: installed and tree-shaken every time' } },
@@ -75,26 +65,26 @@ const WAYS = [
     ],
   },
   {
-    letter: 'C',
-    name: 'Bundle once, keep the file',
-    who: "A's pieces, joined into one file by a bundler you run.",
+    key: 'pieces',
+    name: 'No bundler',
+    who: <><code>nurvus-vendor</code> copies only your parts into your site.</>,
     steps: [
-      { title: 'NURVUS', text: <><code>dist/browser/</code>, as in A.</>, arrow: { tone: 'once', text: <><code>nurvus-vendor</code> copies your parts; esbuild joins them into one file</> } },
-      { title: REPO, text: <>One script and <code>nurvus.css</code>.</>, arrow: { tone: 'same', text: PUSH } },
+      { title: 'NURVUS', text: <><code>dist/browser/</code>: every part its own ES module, as a browser loads it.</>, arrow: { tone: 'once', text: <><code>nurvus-vendor</code> copies only your parts</> } },
+      { title: REPO, text: <><code>js/nurvus/</code>: your parts&apos; scripts, one <code>nurvus.css</code> and <code>VERSION</code>.</>, arrow: { tone: 'same', text: PUSH } },
       { title: 'Deploy', text: AS_IS, arrow: { tone: 'same', text: VISIT } },
-      { title: BROWSER, text: <>Fetches { files(JOINED.files) }: { kb(JOINED.size) }.</> },
+      { title: BROWSER, text: <>Fetches the small files together (a <code>modulepreload</code> each): { kb(PIECES.size) } in { files(PIECES.files) }.</> },
     ],
     facts: [
-      ['When NURVUS updates', 'Run both again and commit the new file.'],
-      ['What it needs', 'esbuild on your machine, once per update; nothing at the deploy.'],
+      ['When NURVUS updates', <>Run <code>nurvus-vendor</code> again and commit what changed.</>],
+      ['What it needs', 'Nothing at the deploy: the files go up as they are.'],
     ],
   },
 ];
 
 const KEY = [
-  ['once', 'Picks the parts once, before a push'],
   ['deploy', 'Picks the parts at every deploy'],
-  ['same', 'The same in every way'],
+  ['once', 'Picks the parts once, before a push'],
+  ['same', 'The same both ways'],
 ];
 
 /** An arrowhead, pointing down (or left), in the colour of its arrow. */
@@ -124,15 +114,14 @@ const LANE = [['from', 'down'], ['down'], ['into']];
 
 function Way({ way }) {
   return (
-    <div className="rpw-way" data-lane={ way.lane ? '' : undefined }>
+    <div className="rpw-way" data-way={ way.key } data-lane={ way.lane ? '' : undefined }>
       <div className="rpw-way-head">
-        <span className="rpw-letter">{ way.letter }</span>{ ' ' }
         <p>
-          <strong>{ way.name }</strong>{ ' ' }
+          <span className="rpw-way-name"><strong>{ way.name }</strong>{ way.recommended && <>{ ' ' }<Tag tone="accent">Recommended</Tag></> }</span>{ ' ' }
           <span>{ way.who }</span>
         </p>
       </div>
-      <ol className="rpw-steps" aria-label={ `${way.letter}, from NURVUS to the visitor's browser` }>
+      <ol className="rpw-steps" aria-label={ `${way.name}: from NURVUS to the visitor's browser` }>
         { way.steps.map((step, i) => (
           <li key={ step.title } className="rpw-step">
             <span className="rpw-box" data-mark={ step.mark }>
@@ -158,7 +147,7 @@ function Way({ way }) {
   );
 }
 
-/** Bundle Size › Respawn: who picks the parts a page uses, and when, three ways; what each downloads. */
+/** Bundle Size › Respawn: who picks the parts a page uses, and when, two ways (a bundler first); what each downloads. */
 export default function RespawnWays() {
   return (
     <figure className="rpw" data-rpw="">
@@ -166,7 +155,7 @@ export default function RespawnWays() {
       <ul className="rpw-bars" aria-labelledby="rpw-bars-title">
         { BARS.map((bar) => (
           <li key={ bar.key } className="rpw-bar" data-tone={ bar.tone }>
-            <span className="rpw-bar-name">{ bar.letter && <><strong>{ bar.letter }</strong>: </> }{ bar.name }</span>{ ' ' }
+            <span className="rpw-bar-name"><strong>{ bar.way }</strong>: { bar.name }</span>{ ' ' }
             <span className="rpw-bar-track" aria-hidden="true"><span className="rpw-bar-fill" style={ { width: `${(bar.size / MOST) * 100}%` } } /></span>{ ' ' }
             <span className="rpw-bar-num">{ kb(bar.size) }</span>{ ' ' }
             <span className="rpw-bar-meta">{ bar.meta }</span>
@@ -179,14 +168,14 @@ export default function RespawnWays() {
         )) }
       </ul>
       <div className="rpw-ways">
-        { WAYS.map((way) => <Way key={ way.letter } way={ way } />) }
+        { WAYS.map((way) => <Way key={ way.key } way={ way } />) }
       </div>
       <figcaption className="rpw-caption">
-        The same four parts each way ({ PIECES.parts.replace(/, (?=[^,]+$)/, ' and ') }), gzipped, each file on its own
-        as a server sends it, with no theme file. Read each column top to bottom. The coloured arrow is where the parts
-        get picked: once, before a push, by <code>nurvus-vendor</code> (A and C), or at every deploy, by the bundler&apos;s
-        tree shaking (B). B&apos;s build also brings the saved-theme restore; the pieces add it with{ ' ' }
-        <code>--theme-api</code>.
+        The same four parts both ways ({ PIECES.parts.replace(/, (?=[^,]+$)/, ' and ') }), gzipped, each file on its own
+        as a server sends it, with no theme file. Read each column top to bottom. The heavy arrow is where the parts get
+        picked: at every deploy, by the bundler&apos;s tree shaking, or once, before a push, by{ ' ' }
+        <code>nurvus-vendor</code>. The bundler&apos;s build also brings the saved-theme restore; the pieces add it
+        with <code>--theme-api</code>.
       </figcaption>
     </figure>
   );

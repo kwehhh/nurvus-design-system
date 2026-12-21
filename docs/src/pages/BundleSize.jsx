@@ -66,12 +66,6 @@ const VENDOR_PAGE = `<html data-theme="tokyo-neon">
 </body>
 </html>`;
 
-// C under Who Picks the Parts (21 Dec 2026): the pieces nurvus-vendor copied, joined into one file by esbuild (not part
-// of NURVUS). Checked with esbuild 0.28.2 on the four parts: the same pixels as the pieces in all nine themes.
-const JOIN = `npx -p @nurvus/ui nurvus-vendor --parts Button,Tag,Progress --out js/nurvus
-npx esbuild js/nurvus/nurvus.js --bundle --minify --format=esm --outfile=js/nurvus.min.js
-# The page imports from /js/nurvus.min.js and keeps its link to nurvus.css`;
-
 const ANALYZER = `// vite.config.js, after: npm install --save-dev rollup-plugin-visualizer
 import { visualizer } from 'rollup-plugin-visualizer';
 
@@ -252,18 +246,13 @@ export default function BundleSize() {
       <p className="gd-p">
         Tree shaking is a bundler&apos;s work: Vite or webpack 5 follows your imports, leaves out the parts you
         don&apos;t use and writes the bundle, at every build. NURVUS ships one file per part for it, the React parts
-        and the Respawn parts alike, so an app with a bundler already gets only what it imports (B, below). A page with
-        no build step has no bundler, so NURVUS&apos;s own build splits the parts for it: <code>dist/browser/</code>,
-        which a browser loads as it is (A). Joining those pieces into one file (C) takes a bundler again, run by you,
-        once.
+        and the Respawn parts alike, so an app with a bundler already gets only what it imports. It is the recommended
+        way: most apps have a bundler already, there is nothing to set up, and a new NURVUS is a new version number. A
+        page with no build step has no bundler, so NURVUS&apos;s own build splits the parts for it:{ ' ' }
+        <code>dist/browser/</code>, which a browser loads as it is, and <code>nurvus-vendor</code> copies yours into
+        your site.
       </p>
       <RespawnWays />
-      <p className="gd-p">
-        NURVUS has no command for C. After <code>nurvus-vendor</code>, one esbuild line joins the pieces; the page then
-        imports from that file in place of <code>nurvus.js</code>, keeps its <code>nurvus.css</code> link, and needs
-        no <code>modulepreload</code> tags. Run both again for each new version.
-      </p>
-      <Example owner="Guide" code={ JOIN } mode="static" lang="text" />
     </div>
   );
 }
