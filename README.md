@@ -83,6 +83,7 @@ Themes nest (`<nav data-theme="tokyo-neon">` inside a light page), and your own 
 - **`Icon`**: icons drawn for NURVUS on a 24-unit grid, in the text color, **1em by default** so an icon is as big as the text it sits in (`<Icon name="search" />`; `label` for an icon that stands alone). Names are typed (`IconName`); `ICONS` / `ICON_NAMES` list them. Same markup in `@nurvus/ui/respawn`.
 
 ### New, not yet released
+- **115 icons** (3 new, for WordMe.sh's notes): `pin` (a push pin, for a pinned note), `grip` (a drag handle: two columns of three beads, to reorder rows) and `repeat` (two arrows round a loop, for a reminder that repeats). Drawn for NURVUS on its grid, in its line; on the web, Respawn and React Native (`@nurvus/native` copies the set by machine).
 
 - **`Badge`**, pinned to an icon, **leaves the way it came**: when its count goes back to 0 it fades out and shrinks to half its size in 0.15s, toward the corner over the icon, then goes (motion.json, `badge.out`; with less motion asked for, it fades). On the web, in Respawn and in React Native. In Respawn, `update()` with a count it already showed no longer plays the way in again.
 - **`Badge`**: a new status, `tone="info"`, and **`color`**, a fill of your own in place of a tone's (any CSS colour; a colour in React Native). Its number is drawn in white in every theme, so choose a fill that reads 4.5:1 against white. Tones are named for what the count means (`danger`, `success`, `warning`, `info`, `neutral`, `accent`).

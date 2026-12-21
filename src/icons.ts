@@ -58,6 +58,8 @@ const DEFS = {
   scissors: [circle(6, 6, 3), circle(6, 18, 3), path('M8.44 7.74L20 16M8.44 16.26L20 8')],
   crop: [path('M7 3v12a2 2 0 0 0 2 2h12M3 7h12a2 2 0 0 1 2 2v12')],
   move: [path('M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3')],
+  // A drag handle: two columns of three beads, 6 apart each way (20 Dec 2026, WordMe.sh's list rows, to reorder them).
+  grip: [bead(9, 6), bead(15, 6), bead(9, 12), bead(15, 12), bead(9, 18), bead(15, 18)],
   'flip-horizontal': [path('M12 3v18'), path('M9 7l-5 10h5zM15 7l5 10h-5z')],
   'flip-vertical': [path('M3 12h18'), path('M7 9l10-5v5zM7 15l10 5v-5z')],
   'rotate-cw': [path('M19 12a7 7 0 1 1-7-7'), path('M9.5 2.5L12 5l-2.5 2.5')],
@@ -108,10 +110,16 @@ const DEFS = {
   clock: [ring, path('M12 7v5l3 2')],
   // An alarm clock: a smaller face with two bells and two feet (19 Dec 2026, WordMe.sh's Reminders).
   alarm: [circle(12, 13, 7), path('M12 10v3l2 2M4 5l3-2M20 5l-3-2M7 19l-2 2M17 19l2 2')],
+  // Again and again: two runs round a loop of corners 3, an arrow at each end, right along the top and left along the
+  // foot (20 Dec 2026, WordMe.sh's reminder that repeats).
+  repeat: [path('M4 12v-2a3 3 0 0 1 3-3h12M16 4l3 3-3 3'), path('M20 12v2a3 3 0 0 1-3 3H5M8 14l-3 3 3 3')],
   globe: [ring, path('M3 12h18'), path('M12 3c-2.5 2.5-3.8 5.5-3.8 9s1.3 6.5 3.8 9c2.5-2.5 3.8-5.5 3.8-9S14.5 5.5 12 3z')],
   'map-pin': [path('M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z'), circle(12, 9.5, 2.5)],
   tag: [path('M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9z'), dot(8, 8)],
   bookmark: [path('M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4z')],
+  // A push pin, upright: its head, a stem that flares to the rim, the point under it (20 Dec 2026, WordMe.sh's pinned
+  // notes).
+  pin: [path('M7 3h10'), path('M9 3v5.5L5.5 14h13L15 8.5V3'), path('M12 14v7')],
   star: [path('M12 3.3L14.47 9.4L21.04 9.86L15.99 14.1L17.58 20.49L12 17L6.42 20.49L8.01 14.1L2.96 9.86L9.53 9.4z')],
   heart: [path('M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8 2.4C20 15.4 12 20 12 20z')],
   grid: [rect(4, 4, 6, 6, 1), rect(14, 4, 6, 6, 1), rect(4, 14, 6, 6, 1), rect(14, 14, 6, 6, 1)],
