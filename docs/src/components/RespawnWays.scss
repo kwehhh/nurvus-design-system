@@ -1,0 +1,357 @@
+// Who picks the parts, and when (RespawnWays.jsx), in the look of the docs' drawings (ButtonSizes.scss): a figure on
+// the page's ground with a hairline frame; the marks in the theme's own roles, so it reads in every theme, light and
+// dark. The accent where the parts get picked once, before a push (A, C); warning where they get picked at every
+// deploy (B); border-strong for the steps every way shares. Words in the type roles, numbers tabular. Coloured words
+// sit on the page's ground (bg), the ground their contrast is checked against; the boxes' words are the text colours.
+.rpw {
+  --rpw-once: var(--nv-accent);
+  --rpw-deploy: var(--nv-warning);
+  --rpw-same: var(--nv-border-strong);
+  // The column at a step's right for B's bracket: kept in every way on a desk, so the three boxes are one width.
+  --rpw-lane: 0px;
+  --rpw-line: 2px;
+
+  container-type: inline-size;
+  margin: var(--space--16) 0;
+  padding: var(--space--24);
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  background: var(--nv-bg);
+
+  @media (max-width: 600px) { padding: var(--space--16); }
+
+  ul,
+  ol { margin: 0; padding: 0; list-style: none; }
+
+  p,
+  dl,
+  dd { margin: 0; }
+
+  // A name or a path never splits at its hyphens (nurvus-vendor, --theme-api): the longest fits a 320 phone's box.
+  code { white-space: nowrap; }
+}
+
+.rpw [data-tone="once"] { --rpw-tone: var(--rpw-once); }
+.rpw [data-tone="deploy"] { --rpw-tone: var(--rpw-deploy); }
+.rpw [data-tone="same"] { --rpw-tone: var(--rpw-same); }
+
+// --- What each way downloads: a bar each, respawn.js first for scale ---------------------------------------------
+
+.rpw-title {
+  margin-bottom: var(--space--12) !important;
+  color: var(--nv-text);
+  font-weight: 600;
+}
+
+.rpw-bars { display: grid; gap: var(--space--12); }
+
+// A phone: the name, then the bar and its size, then the files. Wider: the name and the files at the left.
+.rpw-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name name" "track num" "meta meta";
+  align-items: center;
+  column-gap: var(--space--12);
+  color: var(--nv-text);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+}
+
+@container (min-width: 640px) {
+  .rpw-bar {
+    grid-template-columns: 15rem minmax(0, 1fr) 4.5rem;
+    grid-template-areas: "name track num" "meta track num";
+  }
+}
+
+.rpw-bar-name { grid-area: name; }
+
+.rpw-bar-meta {
+  grid-area: meta;
+  color: var(--nv-text-muted);
+}
+
+.rpw-bar-track {
+  grid-area: track;
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--nv-surface);
+  overflow: hidden;
+}
+
+.rpw-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--rpw-tone);
+}
+
+.rpw-bar-num {
+  grid-area: num;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+// --- The key: what the arrows' colours say ------------------------------------------------------------------------
+
+.rpw-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space--8) var(--space--24);
+  margin-top: var(--space--24) !important;
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space--8);
+  }
+
+  i {
+    width: 24px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--rpw-tone);
+  }
+
+  [data-tone="same"] i { height: 2px; }
+}
+
+// --- The three ways: a column each, read top to bottom ------------------------------------------------------------
+
+.rpw-ways {
+  display: grid;
+  gap: var(--space--32);
+  margin-top: var(--space--16);
+}
+
+.rpw-way {
+  display: grid;
+  align-content: start;
+  gap: var(--space--12);
+
+  &[data-lane] { --rpw-lane: 32px; }
+}
+
+.rpw-way-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space--12);
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+
+  p { display: grid; gap: 2px; }
+
+  strong {
+    color: var(--nv-text);
+    font-size: var(--nv-type-body-size);
+    line-height: var(--nv-type-body-line);
+  }
+}
+
+.rpw-letter {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--nv-border-strong);
+  border-radius: 50%;
+  color: var(--nv-text);
+  font-weight: 600;
+}
+
+// Each step a row of two: the box (and under it, its arrow to the next) and the lane at its right for B's bracket.
+.rpw-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rpw-lane);
+}
+
+.rpw-step {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) var(--rpw-lane);
+}
+
+.rpw-box {
+  display: grid;
+  grid-area: 1 / 1;
+  align-content: start;
+  gap: 2px;
+  padding: var(--space--12) var(--space--16);
+  border: 1px solid var(--nv-border);
+  border-radius: 8px;
+  background: var(--nv-surface);
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+
+  strong { color: var(--nv-text); }
+
+  // Where B picks the parts: its frame in B's colour (the words stay the text colours, checked on the surface).
+  &[data-mark="deploy"] {
+    padding: calc(var(--space--12) - 1px) calc(var(--space--16) - 1px);
+    border: 2px solid var(--rpw-deploy);
+  }
+}
+
+// An arrow down to the next step: its shaft under the box's words, its words beside it.
+.rpw-arrow {
+  display: flex;
+  grid-area: 2 / 1;
+  gap: var(--space--8);
+  min-height: 56px;
+  padding-left: var(--space--16);
+  color: var(--rpw-tone);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+
+  &[data-tone="once"],
+  &[data-tone="deploy"] { --rpw-line: 3px; font-weight: 600; }
+
+  &[data-tone="same"] .rpw-arrow-words { color: var(--nv-text-muted); }
+
+  // B: no arrow down to the repo (NURVUS's files never go into it); the words sit beside the bracket.
+  &[data-lane] {
+    justify-content: flex-end;
+    padding-left: var(--space--8);
+    text-align: right;
+  }
+}
+
+.rpw-shaft {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 12px;
+  padding: 3px 0 2px;
+
+  &::before {
+    content: "";
+    flex: 1;
+    width: var(--rpw-line);
+    min-height: 16px;
+    background: currentColor;
+  }
+}
+
+.rpw-head {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 8px;
+
+  // B's, at the end of its bracket: pointing left, its tip on the deploy's box (the bracket's line ends 8 short of it).
+  &[data-left] {
+    position: absolute;
+    bottom: calc(-1 * (var(--rpw-line) / 2 + 6px));
+    left: -8px;
+    width: 8px;
+    height: 12px;
+  }
+}
+
+.rpw-arrow-words {
+  align-self: center;
+  padding: var(--space--8) 0;
+}
+
+// B's bracket, drawn by its first three steps' lanes: out of NURVUS's box at its middle, down past the repo, and into
+// the deploy's box at its middle, its head against the box.
+.rpw-lane {
+  --rpw-line: 3px;
+
+  position: relative;
+  grid-column: 2;
+  margin-right: var(--space--8);
+  border: 0 solid var(--rpw-deploy);
+  color: var(--rpw-deploy);
+
+  &[data-part="from"] {
+    grid-row: 1;
+    align-self: end;
+    // The line's middle on the box's middle.
+    height: calc(50% + var(--rpw-line) / 2);
+    border-width: var(--rpw-line) var(--rpw-line) 0 0;
+    border-top-right-radius: 8px;
+  }
+
+  &[data-part="down"] {
+    grid-row: 2;
+    border-right-width: var(--rpw-line);
+  }
+
+  // The repo's step: down the whole of it.
+  .rpw-step:nth-child(2) > &[data-part="down"] { grid-row: 1 / span 2; }
+
+  &[data-part="into"] {
+    grid-row: 1;
+    align-self: start;
+    height: calc(50% + var(--rpw-line) / 2);
+    margin-left: 8px;
+    border-width: 0 var(--rpw-line) var(--rpw-line) 0;
+    border-bottom-right-radius: 8px;
+  }
+}
+
+// A desk: the three side by side, their rows lined up across (NURVUS, the repo, the deploy, the browser), so a row
+// reads across as well as down. One grid of 9 rows: the heads, the 7 of the steps (a box, an arrow…), the facts.
+@container (min-width: 720px) {
+  .rpw-ways {
+    --rpw-lane: 32px;
+
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(9, auto);
+    gap: 0 var(--space--24);
+  }
+
+  .rpw-way {
+    grid-row: 1 / span 9;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .rpw-way-head { padding-bottom: var(--space--16); }
+
+  .rpw-steps {
+    grid-row: 2 / span 7;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .rpw-step {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+
+    &:last-child { grid-row: span 1; }
+  }
+
+  .rpw-facts { padding-top: var(--space--16); }
+}
+
+.rpw-facts {
+  display: grid;
+  gap: var(--space--8);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+
+  dt { color: var(--nv-text-muted); }
+  dd { color: var(--nv-text); }
+}
+
+.rpw-caption {
+  max-width: 76ch;
+  margin-top: var(--space--24);
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+}

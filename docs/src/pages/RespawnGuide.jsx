@@ -1148,8 +1148,9 @@ export default function RespawnGuide() {
           an ES module a browser loads as it is, with no import map (every import inside is a relative path).{' '}
           <code>nurvus-vendor</code> copies the ones you name into your site, with one <code>nurvus.css</code> for
           them, and prints the tags for the page. Load the pieces or <code>respawn.js</code>, not both: two copies
-          give two fields the same id. A visitor&apos;s saved theme comes back with <code>--theme-api</code>. Sizes
-          and the rest: <a href={ href('Guides', 'Bundle size') }>Bundle Size</a>.
+          give two fields the same id. A visitor&apos;s saved theme comes back with <code>--theme-api</code>. The
+          sizes, and the three ways to load only some parts drawn side by side (who picks the parts, and when):{' '}
+          <a href={ href('Guides', 'Bundle size') }>Bundle Size</a>, under Respawn.
         </p>
         <Example owner="Guide" code={ PIECES } mode="static" />
         <p>
