@@ -118,6 +118,11 @@ const PARTS = {
       style: 'React Native styles, where the web has className',
     },
   },
+  // NURVUS's first chart in React Native (20 Dec 2026, John: "lets add the radar chart to NURVUS").
+  RadarChart: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
 };
 /** On every web part: the web's own styling hook. */
 const WEB_EVERYWHERE = { className: 'a CSS class: a phone has no CSS (style instead)' };

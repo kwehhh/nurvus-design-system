@@ -36,9 +36,9 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'editable
   /** Height: 32, 40 or 48. Match the button beside it (Button: "Fields match the button beside them"). */
   size?: TextFieldSize;
   /**
-   * `round`: corners of half its height (16, 20, 24) and a round button inside it, the sides as they are: as Button's
-   * round shape, for an app whose look is round (a search box beside round buttons). One line only: a multiline field
-   * keeps its corners. Sizes: metrics.json.
+   * `round`: corners of half its height (16, 20, 24) and a round button inside it, its sides half its height too (16,
+   * 20, 24): as Button's round shape, for an app whose look is round (a search box beside round buttons). One line only:
+   * a multiline field keeps its corners and sides. Sizes: metrics.json.
    */
   shape?: TextFieldShape;
   /** Several lines, 96px tall to start. */
@@ -56,9 +56,9 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'editable
 }
 
 // TextField.scss and metrics.json (copied, never retyped): the label 14/20 at 500; the box 4 under it at the size's
-// height, 1px control edge (border-strong), the size's corners (half the height when round, one line only), the page
-// colour (surface when read only), the icon 16 muted, 8 between its parts; the words at the size's type, 16 on a touch
-// screen (iPhone zooms in on smaller). Focused: an accent edge with a second pixel inside it (danger when invalid). The
+// height, 1px control edge (border-strong), the size's corners and sides (both half the height when round, one line
+// only), the page colour (surface when read only), the icon 16 muted, 8 between its parts; the words at the size's type,
+// 16 on a touch screen (iPhone zooms in on smaller). Focused: an accent edge with a second pixel inside it (danger when invalid). The
 // button inside the end: square, 8 short of the height, as far in from the end as from the top, 6 corners (round when
 // the field is), muted, hovered 8% text, pressed 14%, the icon in the text colour for both; on a touch screen it reaches
 // 44. Under it, 4 down: the hint 13/18 muted, or the error in danger with its icon. Disabled: the box at half strength.
@@ -106,6 +106,8 @@ export default function TextField({
   const fontSize = finger ? metrics.touchFontSize : m.fontSize;
   const round = shape === 'round' && !multiline;
   const radius = round ? m.radiusRound : m.radius;
+  // Round: its sides half its height too (metrics.json paddingXRound, 20 Dec 2026), as a round Button's and TextField.scss's.
+  const sides = round ? m.paddingXRound : m.paddingX;
   const password = type === 'password';
   const end: TextFieldAction | null = action ?? (password ? {
     icon: revealed ? 'eye-off' : 'eye',
@@ -124,7 +126,7 @@ export default function TextField({
       ) }
       <View
         style={ [
-          { flexDirection: 'row', alignItems: multiline ? 'flex-start' : 'center', gap: 8, paddingHorizontal: m.paddingX, borderWidth: 1, borderColor: edge, borderRadius: radius, backgroundColor: readOnly ? colors.surface : colors.bg, opacity: disabled ? 0.5 : 1 },
+          { flexDirection: 'row', alignItems: multiline ? 'flex-start' : 'center', gap: 8, paddingHorizontal: sides, borderWidth: 1, borderColor: edge, borderRadius: radius, backgroundColor: readOnly ? colors.surface : colors.bg, opacity: disabled ? 0.5 : 1 },
           multiline ? { minHeight: 96, paddingVertical: 8 } : { height: m.height },
         ] }
       >
@@ -157,7 +159,7 @@ export default function TextField({
             style={ (state) => {
               const { pressed, hovered, focused: keyed } = state as typeof state & { hovered?: boolean; focused?: boolean };
               return [
-                { width: m.action, height: m.action, alignItems: 'center', justifyContent: 'center', borderRadius: round ? m.action / 2 : metrics.actionRadius, marginRight: -(m.paddingX - (m.height - m.action) / 2) },
+                { width: m.action, height: m.action, alignItems: 'center', justifyContent: 'center', borderRadius: round ? m.action / 2 : metrics.actionRadius, marginRight: -(sides - (m.height - m.action) / 2) },
                 // TextField.scss: the text's wash, 8% hovered, 14% pressed, as a ghost Button's (John, 19 Dec 2026, of the
                 // eye in WordMe.sh's dark theme: "the see password icon, doesnt have a pressed state on this theme?
                 // confirm"). Disabled, the Pressable takes no press; it takes no wash either.

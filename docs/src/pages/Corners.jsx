@@ -297,7 +297,7 @@ export default function Corners() {
       <h2 className="gd-h2">The Scale</h2>
       <p className="gd-p">
         A corner is square, { CORNERS.slice(1).join(', ') }, or round: half the part&apos;s height or more, so its ends
-        are half circles (Tag, Badge, Avatar, a round Button or TextField). The tokens, and what each is for, are in
+        are half circles (Badge, Avatar, a round Button or TextField). The tokens, and what each is for, are in
         the Corners section of { spacing }. Every part&apos;s corners next to its height, padding and gap: { sizes }.
       </p>
       { ready && Object.keys(offCorners).length > 0 && (

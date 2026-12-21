@@ -45,3 +45,40 @@ import { Layout, Progress, Text } from '@nurvus/ui';
   <Text variant="caption" tone="muted">Downloading 22 photos · 256.9 MB of 734.0 MB · 35%</Text>
 </Layout>
 ```
+
+### Two Colours
+For a few bars side by side, each saying how much (skills, scores), `fill="gradient"` fades the bar along its length, from the theme's `progress-from` to its `progress-to`, and the number beside it takes the accent. From johnyagiz.dev's skill bars (John, 20 Dec 2026: "I prefer the look and feel of the current site skill bars can we add them to NURVUS?"). Tokyo Neon runs from teal to violet, his pick ("Yes middle is perfect"); the other themes fade from their accent to their accent's fill, except where those are the same colour or nearly (Apollo White, Paper, Dopamine and Outworld): there the bar fades from the accent into the theme's code-keyword purple (John, 20 Dec 2026, picked from flat, that purple, or the code green into the accent). Only an active bar: success, warning and critical keep their one colour, because the colour is what they mean.
+```jsx
+import { Layout, Progress } from '@nurvus/ui';
+
+<Layout itemSpacing={ 16 } style={ { maxWidth: 360 } }>
+  <Progress label="TypeScript" percent={ 90 } fill="gradient" size="large" showValue />
+  <Progress label="React" percent={ 85 } fill="gradient" size="large" showValue />
+  <Progress label="CSS" percent={ 75 } fill="gradient" size="large" showValue />
+  <Progress label="Node.js" percent={ 60 } fill="gradient" size="large" showValue />
+</Layout>
+```
+
+### The Top One
+`highlight` picks one bar out from the others, the one to look at first: it takes two colours of its own, `progress-highlight-from` to `progress-highlight-to`, and its number the warning colour. One to a list, or none stands out. The glow johnyagiz.dev puts around it stays that site's own: a NURVUS bar has no shadow.
+```jsx
+import { Layout, Progress } from '@nurvus/ui';
+
+<Layout itemSpacing={ 16 } style={ { maxWidth: 360 } }>
+  <Progress label="TypeScript" percent={ 95 } highlight size="large" showValue />
+  <Progress label="React" percent={ 85 } fill="gradient" size="large" showValue />
+  <Progress label="CSS" percent={ 75 } fill="gradient" size="large" showValue />
+</Layout>
+```
+
+### Sliding In
+With `slideIn` the bar starts at 0 and slides to its value the first time it is on screen, once, in 1.1 seconds, fast at first and settling slowly; after that a new value glides in 0.3 seconds, as on any bar. It is for bars read as the page comes to them, like these, not for work going on: there a bar that moves by itself says something is happening. Screen readers hear the real value from the start, and with less motion asked for the bar is simply at its value. It waits until 18% of it is in the window, not counting the window's lowest 8%, on the web and in React Native.
+```jsx
+import { Layout, Progress } from '@nurvus/ui';
+
+<Layout itemSpacing={ 16 } style={ { maxWidth: 360 } }>
+  <Progress label="TypeScript" percent={ 95 } highlight slideIn size="large" showValue />
+  <Progress label="React" percent={ 85 } fill="gradient" slideIn size="large" showValue />
+  <Progress label="CSS" percent={ 75 } fill="gradient" slideIn size="large" showValue />
+</Layout>
+```

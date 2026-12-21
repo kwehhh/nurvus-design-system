@@ -56,6 +56,11 @@
     "chart-1": "#E87522",
     "chart-2": "#B580D7",
     "chart-3": "#B94D5B",
-    "chart-4": "#009495"
+    "chart-4": "#009495",
+    "chart-area": "#E87522",
+    "progress-from": "#FF8A3D",
+    "progress-to": "#C792EA",
+    "progress-highlight-from": "#FF8A3D",
+    "progress-highlight-to": "#FF6B5B"
   }
 }

@@ -23,7 +23,7 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   icon?: IconName;
   /** With ghost: the words' color (`accent`, `muted`, `danger`). With primary: `ink`, the fill in the text color and the words in the page's. As @nurvus/ui's Button. */
   tone?: ButtonTone;
-  /** `round`: corners of half its height: a circle for an icon alone, a pill with words. For buttons that float over a photo or a map. */
+  /** `round`: corners of half its height: a circle for an icon alone, a pill with words, its sides half its height too. For buttons that float over a photo or a map. */
   shape?: ButtonShape;
   /** With ghost and words: its words line up with the text above and below it; the padding hangs outside the line. Ignored on other types and on an icon alone. */
   flush?: boolean;
@@ -182,6 +182,8 @@ export default function Button({
   const label: TextStyle = { fontSize: m.fontSize, lineHeight: m.lineHeight, ...face('sans', String(m.fontWeight) as TextStyle['fontWeight'], fonts) };
   const leading = icon ? iconLook(size, iconOnly ? iconSize : undefined) : null;
   const reach = Math.max(0, (metrics.fingerTarget - m.height) / 2);
+  // A round button's sides are half its height (metrics.json paddingXRound, 20 Dec 2026), as Button.scss's.
+  const sides = shape === 'round' ? m.paddingXRound : m.paddingX;
   const holds = !!onHold && !disabled && !loading;
   const holdFor = holdTime ?? metrics.hold.time;
   const ring = useHoldRing(holds, holdFor);
@@ -213,9 +215,9 @@ export default function Button({
             gap: metrics.gap,
             height: m.height,
             borderRadius: shape === 'round' ? m.height / 2 : m.radius,
-            paddingHorizontal: iconOnly ? 0 : m.paddingX,
+            paddingHorizontal: iconOnly ? 0 : sides,
             ...(iconOnly ? { width: m.height } : null),
-            ...(flush && type === 'ghost' && !iconOnly ? { marginHorizontal: -m.paddingX } : null),
+            ...(flush && type === 'ghost' && !iconOnly ? { marginHorizontal: -sides } : null),
             backgroundColor: fill,
             opacity: disabled ? 0.5 : 1,
           },

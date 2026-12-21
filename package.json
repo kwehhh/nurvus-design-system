@@ -26,6 +26,7 @@
     "./metrics/text-field.json": "./src/components/TextField/metrics.json",
     "./metrics/slider.json": "./src/components/Slider/metrics.json",
     "./metrics/modal.json": "./src/components/Modal/metrics.json",
+    "./metrics/tag.json": "./src/components/Tag/metrics.json",
     "./motion.json": "./src/styles/motion.json",
     "./themes/*": "./dist/themes/*",
     "./package.json": "./package.json",

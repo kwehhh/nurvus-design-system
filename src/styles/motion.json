@@ -53,5 +53,30 @@
     "reducedMotion": {
       "inMs": 150
     }
+  },
+  "progress": {
+    "about": "A Progress bar glides to each new share in 0.3s on DownloadCard's curve, quick to start, so it keeps up with its words (19 Dec 2026). With slideIn it starts at 0 and slides to its value the first time it is on screen, once, in 1.1s on a curve that starts fast and settles slowly: johnyagiz.dev's skill bars (John, 20 Dec 2026: \"I prefer the look and feel of the current site skill bars can we add them to NURVUS?\"). On screen means inView.share of it (18%) is in the window, not counting the window's lowest inView.bottomMargin (8%): the site's own reveal. When the device asks for less motion, neither: the bar is at its value.",
+    "glide": {
+      "ms": 300,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ]
+    },
+    "slideIn": {
+      "ms": 1100,
+      "easing": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "inView": {
+        "share": 0.18,
+        "bottomMargin": 0.08
+      }
+    }
   }
 }

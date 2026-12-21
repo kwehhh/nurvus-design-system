@@ -371,6 +371,14 @@
         border-radius: math.div(map.get($m, "height"), 2);
 
         &[data-holding]::before { border-radius: math.div(map.get($m, "height"), 2) + 0.1875rem; }
+
+        // With words, its sides are half its height too (metrics.json paddingXRound: 28, 24, 20, 16, 12): a pill's
+        // curve takes room from its sides, so they match its corner. An icon alone stays a circle with no padding.
+        // John, 20 Dec 2026, of his site's pill buttons: "on the curved buttons... I like how they are wider.. can we
+        // try some nurvus variant of this as well?", then "width in NURVUS for every app".
+        &:not([data-icon-only]) { padding: 0 map.get($m, "padding-x-round"); }
+
+        &[data-flush] { margin-inline: calc(-1 * #{map.get($m, "padding-x-round")}); }
       }
     }
   }

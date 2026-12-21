@@ -5,7 +5,7 @@ The NURVUS design system for React Native: iPhone, Android, and the web through 
 with React Native's own views instead of HTML and CSS. Every component page on [design.nurvus.ai](https://design.nurvus.ai/)
 shows each example in React Native too: pick **React Native** above its code.
 
-So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField, Sheet, DownloadCard, Modal and Menu** (navigation and actions; its tree, `kind="tree"`, not yet). More parts follow the same way, one at a time.
+So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu** (navigation and actions; its tree, `kind="tree"`, not yet) **and RadarChart**, the first chart. More parts follow the same way, one at a time.
 
 ## Add it
 
@@ -13,7 +13,7 @@ So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Pa
 npm install @nurvus/native react-native-svg react-native-safe-area-context
 ```
 
-It needs React 18 or newer, React Native 0.76 or newer (Expo SDK 52 or newer), react-native-svg 15 (for the icons) and react-native-safe-area-context 4 or newer (Sheet and Modal keep clear of the home bar; an Expo app has it, and Expo Router its SafeAreaProvider; without the provider, they take no insets).
+It needs React 18 or newer, React Native 0.76 or newer (Expo SDK 52 or newer), react-native-svg 15 (for the icons and RadarChart) and react-native-safe-area-context 4 or newer (Sheet and Modal keep clear of the home bar; an Expo app has it, and Expo Router its SafeAreaProvider; without the provider, they take no insets).
 
 ```jsx
 import { NurvusProvider, Button, Badge, Layout, Text } from '@nurvus/native';
@@ -76,6 +76,7 @@ The props are the web's, except where a phone has no such thing:
 | A Menu's links follow their `href` | the same `href`s: a press calls `onNavigate(href, event)`, and the app goes there (Expo Router: `router.push(href)`) |
 | A Menu's keys (↑ ↓ Home End, → ← to open and close, a letter to jump) | none: a phone has no keys (a screen reader moves row by row); on the web Tab goes row by row |
 | `Menu kind="tree"` (rows to pick, like layers) | not yet |
+| A RadarChart's list of points and its table, for a screen reader | one image named by `label`, with every point and its value after it; "Show as a table" opens the rows under it |
 
 ## Kept the same, by machine
 

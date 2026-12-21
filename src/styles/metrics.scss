@@ -3,11 +3,11 @@
 $button-gap: 0.5rem;
 $button-finger-target: 2.75rem;
 $button-sizes: (
-  "extra-large": (height: 3.5rem, padding-x: 1rem, radius: 0.75rem, font-size: 0.875rem, line-height: 1.225rem, font-weight: 500, icon: 1.25rem, icon-stroke: 2.4),
-  "large": (height: 3rem, padding-x: 1rem, radius: 0.75rem, font-size: 0.875rem, line-height: 1.225rem, font-weight: 500, icon: 1.25rem, icon-stroke: 2.4),
-  "medium": (height: 2.5rem, padding-x: 0.875rem, radius: 0.75rem, font-size: 0.875rem, line-height: 1.225rem, font-weight: 500, icon: 1rem, icon-stroke: 3),
-  "small": (height: 2rem, padding-x: 0.75rem, radius: 0.625rem, font-size: 0.875rem, line-height: 1.225rem, font-weight: 500, icon: 1rem, icon-stroke: 3),
-  "mini": (height: 1.5rem, padding-x: 0.625rem, radius: 0.5rem, font-size: 0.75rem, line-height: 1.05rem, font-weight: 500, icon: 0.875rem, icon-stroke: 3),
+  "extra-large": (height: 3.5rem, padding-x: 1rem, padding-x-round: 1.75rem, radius: 0.75rem, font-size: 1rem, line-height: 1.4rem, font-weight: 500, icon: 1.25rem, icon-stroke: 2.4),
+  "large": (height: 3rem, padding-x: 1rem, padding-x-round: 1.5rem, radius: 0.75rem, font-size: 1rem, line-height: 1.4rem, font-weight: 500, icon: 1.25rem, icon-stroke: 2.4),
+  "medium": (height: 2.5rem, padding-x: 0.875rem, padding-x-round: 1.25rem, radius: 0.75rem, font-size: 0.875rem, line-height: 1.225rem, font-weight: 500, icon: 1rem, icon-stroke: 3),
+  "small": (height: 2rem, padding-x: 0.75rem, padding-x-round: 1rem, radius: 0.625rem, font-size: 0.875rem, line-height: 1.225rem, font-weight: 500, icon: 1rem, icon-stroke: 3),
+  "mini": (height: 1.5rem, padding-x: 0.625rem, padding-x-round: 0.75rem, radius: 0.5rem, font-size: 0.75rem, line-height: 1.05rem, font-weight: 500, icon: 0.875rem, icon-stroke: 3),
 );
 
 // Menu: src/components/Menu/metrics.json
@@ -23,9 +23,9 @@ $menu-sizes: (
 $text-field-touch-font-size: 1rem;
 $text-field-action-radius: 0.25rem;
 $text-field-sizes: (
-  "small": (height: 2rem, padding-x: 0.5rem, radius: 0.5rem, radius-round: 1rem, font-size: 0.875rem, line-height: 1.25rem, action: 1.5rem),
-  "medium": (height: 2.5rem, padding-x: 0.75rem, radius: 0.5rem, radius-round: 1.25rem, font-size: 0.875rem, line-height: 1.25rem, action: 2rem),
-  "large": (height: 3rem, padding-x: 1rem, radius: 0.5rem, radius-round: 1.5rem, font-size: 1rem, line-height: 1.5rem, action: 2rem),
+  "small": (height: 2rem, padding-x: 0.5rem, padding-x-round: 1rem, radius: 0.5rem, radius-round: 1rem, font-size: 0.875rem, line-height: 1.25rem, action: 1.5rem),
+  "medium": (height: 2.5rem, padding-x: 0.75rem, padding-x-round: 1.25rem, radius: 0.5rem, radius-round: 1.25rem, font-size: 0.875rem, line-height: 1.25rem, action: 2rem),
+  "large": (height: 3rem, padding-x: 1rem, padding-x-round: 1.5rem, radius: 0.5rem, radius-round: 1.5rem, font-size: 1rem, line-height: 1.5rem, action: 2rem),
 );
 
 // Slider: src/components/Slider/metrics.json
@@ -51,4 +51,10 @@ $modal-sizes: (
   "small": (max-width: 25rem),
   "medium": (max-width: 28.75rem),
   "large": (max-width: 40rem),
+);
+
+// Tag: src/components/Tag/metrics.json
+$tag-sizes: (
+  "medium": (radius: 0.375rem, "variants": ("default": (padding-y: 0.0625rem, padding-x: 0.5rem, border-width: 1px, font-size: 0.75rem, line-height: 1.125rem, font-weight: 500), "code": (padding-y: 0.25rem, padding-x: 0.5rem, border-width: 0px, font-size: 0.75rem, line-height: 1rem, font-weight: 600))),
+  "large": (radius: 0.5rem, "variants": ("default": (padding-y: 0.25rem, padding-x: 0.75rem, border-width: 1px, font-size: 0.75rem, line-height: 1.125rem, font-weight: 500), "code": (padding-y: 0.375rem, padding-x: 0.75rem, border-width: 0px, font-size: 0.75rem, line-height: 1rem, font-weight: 600))),
 );

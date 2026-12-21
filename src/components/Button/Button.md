@@ -49,7 +49,7 @@ A ghost that sits under a label or in a column of text takes `flush`, so its wor
 - **The icon is drawn 2px, heavier than the words' strokes.** Inter 500 at 14px measures 1.50px. A 16px icon at the set's usual 2 on its 24 grid came out 1.33px, so the + looked thinner than "Create Run" beside it; matched to the label (1.5px) it still read thin; twice the label (3px) came next, and John chose 2px. A leading icon is drawn at 2px: `iconStroke` from `metrics.json`, 3 at 16px and 2.4 at 20px, and 3 at 14px for mini (1.75px beside its 12px label). Icons outside a button keep their own weight.
 
 ### Every Size, and When to Use It
-The five sizes side by side, each with its height and where it goes. The words set the width, with 16px at each side for extra-large and large, then 14, 12 and 10, so a button narrows as it shortens; the corners are 12px down to medium, then 10 and 8; mini's words are 12px, the others' 14px (`metrics.json`; John, 8 Dec 2026, of a group measured at each size: "was there a NURVUS page showing variations and when to use each?").
+The five sizes side by side, each with its height and where it goes. The words are 16px on extra-large and large and 14px below (12 on mini), all at 500 (John, 20 Dec 2026: "do 16 for these and 500 weight"). The words set the width, with 16px at each side for extra-large and large, then 14, 12 and 10, so a button narrows as it shortens (a round one takes half its height: Round, below); the corners are 12px down to medium, then 10 and 8; mini's words are 12px, the others' 14px (`metrics.json`; John, 8 Dec 2026, of a group measured at each size: "was there a NURVUS page showing variations and when to use each?").
 ```jsx
 import React from 'react';
 import { Button, Text } from '@nurvus/ui';
@@ -289,6 +289,8 @@ import { Button, Layout } from '@nurvus/ui';
 
 ### Round
 A circle for an icon alone, a pill with words: for buttons that float over a photo or a map, and for an app whose look is round (with a round [TextField](#/Components/TextField) beside them). An icon alone is square at any shape and is named by its aria-label.
+
+**A pill is wider.** With words, its sides are half its height, as its corners are: 28 at extra-large, 24, 20, 16 and 12 at mini (`paddingXRound` in `metrics.json`), where the square shape keeps 16, 16, 14, 12 and 10. The curve takes room from the sides, so a pill with the square's padding looked cramped at its ends; 20 and 28 are not 4px steps, they follow the corner. An icon alone stays a circle (John, 20 Dec 2026, of his site's pill buttons: "on the curved buttons... I like how they are wider.. can we try some nurvus variant of this as well?", then "width in NURVUS for every app").
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
 

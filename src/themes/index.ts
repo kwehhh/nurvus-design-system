@@ -13,14 +13,15 @@ import outworld from './outworld.json';
 import arcane from './arcane.json';
 import rolesJson from './roles.json';
 
-/** One of the 36 color roles every theme defines, e.g. 'bg', 'text', 'accent'. */
+/** One of the 41 color roles every theme defines, e.g. 'bg', 'text', 'accent'. */
 export type ThemeRole =
   | 'bg' | 'bg-alt' | 'bg-deep' | 'surface' | 'surface-hover' | 'row-hover' | 'row-pressed' | 'border' | 'border-strong'
   | 'text' | 'text-muted' | 'text-subtle' | 'accent' | 'accent-fill' | 'accent-soft' | 'on-accent'
   | 'success' | 'warning' | 'danger' | 'danger-fill' | 'on-danger' | 'info' | 'cursor' | 'selection'
   | 'syntax-keyword' | 'syntax-string' | 'syntax-function' | 'syntax-number' | 'syntax-comment'
   | 'syntax-tag' | 'syntax-attr'
-  | 'chart-single' | 'chart-1' | 'chart-2' | 'chart-3' | 'chart-4';
+  | 'chart-single' | 'chart-1' | 'chart-2' | 'chart-3' | 'chart-4' | 'chart-area'
+  | 'progress-from' | 'progress-to' | 'progress-highlight-from' | 'progress-highlight-to';
 
 /** A theme, as in src/themes/<id>.json. */
 export interface Theme {

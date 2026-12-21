@@ -39,6 +39,11 @@
   --nv-chart-2: #1B8058;
   --nv-chart-3: #953E00;
   --nv-chart-4: #723BA7;
+  --nv-chart-area: #2161E3;
+  --nv-progress-from: #3B3B3B;
+  --nv-progress-to: #111111;
+  --nv-progress-highlight-from: #111111;
+  --nv-progress-highlight-to: #B0365B;
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;

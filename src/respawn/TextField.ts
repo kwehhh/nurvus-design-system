@@ -34,9 +34,9 @@ export interface TextFieldProps extends ElementProps {
   /** Height: 32, 40 or 48. */
   size?: TextFieldSize;
   /**
-   * `round`: corners of half its height (16, 20, 24) and a round button inside it, the sides as they are: as Button's
-   * round shape, for an app whose look is round (a search box beside round buttons). One line only: a multiline field
-   * keeps its corners. Sizes: metrics.json.
+   * `round`: corners of half its height (16, 20, 24) and a round button inside it, its sides half its height too (16,
+   * 20, 24): as Button's round shape, for an app whose look is round (a search box beside round buttons). One line only:
+   * a multiline field keeps its corners and sides. Sizes: metrics.json.
    */
   shape?: TextFieldShape;
   /** Several lines: a <textarea>. */

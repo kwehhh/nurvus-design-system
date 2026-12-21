@@ -1,0 +1,19 @@
+{
+  "about": "Tag's box, in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for Tag.scss; React Native copies them by machine (native/build.mjs). By size (the size prop: medium, the default, and large), each with its corners and its two looks (the variant prop). default, a status or a label (new, preview, demo): 1 above and below and 8 at the sides inside a 1px edge, 12px words at 500 on an 18 line, so 22 tall. code (20 Dec 2026), a word of code, a tool or a tech stack (TypeScript, React, SCSS): the mono face (--nv-font-mono, type.json) at 600, 12px on a 16 line, 4 above and below and 8 at the sides, no edge, so 24 tall, as johnyagiz.dev's project cards draw their tech words (John: \"these tags are much better shaped and have better color on r0, can we apply this\", then \"Add it to NURVUS Tag: a mono look any app can use, in React, plain DOM and the iPhone app\"); its fill, the accent-fill (or a status tone's own colour) at 12%, is in tools/contrast.mjs (TAG_CODE_TINT), checked with its words in every theme. large (20 Dec 2026), a roomier tag: 28 tall in both looks, 12 at the sides; default 4 above and below inside its 1px edge on its 18 line, code 6 above and below on its 16 line (no edge, so 6, off the 4 / 8 steps, is what 28 leaves it). The words keep their 12px. John, of his site's tags in round r2: \"roomier tags\", then on the decision page (option C): \"A large Tag in NURVUS: size=\"large\": 28 tall, 4 and 12 inside, corners 8 by the size rule. Any app can use it, the iPhone app too.\" borderWidth: a hairline, in px at any text size. radius: 6 at medium, no longer a pill (20 Dec 2026: John picked 6 from pill, 8, 6 and 4 drawn on his site's tech words, having asked \"we talked about smaller elements having a lesser border radius, can you give me some things to try?\"), and 8 at large: a small part's corners step 2 at a time with its size (his rule, 19 Dec 2026: small 4, medium 6, large 8), so a medium Tag sits under a mini Button's 8 and a large one at it.",
+  "sizes": {
+    "medium": {
+      "radius": 6,
+      "variants": {
+        "default": { "paddingY": 1, "paddingX": 8, "borderWidth": 1, "fontSize": 12, "lineHeight": 18, "fontWeight": 500 },
+        "code": { "paddingY": 4, "paddingX": 8, "borderWidth": 0, "fontSize": 12, "lineHeight": 16, "fontWeight": 600 }
+      }
+    },
+    "large": {
+      "radius": 8,
+      "variants": {
+        "default": { "paddingY": 4, "paddingX": 12, "borderWidth": 1, "fontSize": 12, "lineHeight": 18, "fontWeight": 500 },
+        "code": { "paddingY": 6, "paddingX": 12, "borderWidth": 0, "fontSize": 12, "lineHeight": 16, "fontWeight": 600 }
+      }
+    }
+  }
+}

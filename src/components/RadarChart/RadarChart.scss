@@ -1,0 +1,218 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// RadarChart (20 Dec 2026, from the skills radar on John's site; John: "lets add the radar chart to NURVUS"). Several
+// scores of one thing, each on an axis out from the middle, joined into a shape. Its numbers (the sizes, the room for the
+// labels, the strengths) are src/radarChart.ts's RADAR_CHART, written on the chart as CSS variables and SVG attributes,
+// so @nurvus/native draws the same.
+//
+// The chart rules: one series, so no legend: the shape's line in chart-1 (3:1 or more against the page and a Panel in
+// every theme), its fill chart-area at 28% (Tokyo Neon's own blue, John's "Middle"; every other theme its chart-1), a
+// wash that carries nothing the line does not; the rings and the axes the text colour at 12% and 16%, guides only, not
+// needed to read a value (the list and the table hold every one). The dots in the text colour; the highest point's dot
+// bigger, in warning, with a glow, and its label bold in warning with a star, so it is never told by colour alone. The
+// labels muted text at the caption size, never a chart colour.
+//
+// The SVG's box is the labels' circle (118% of the outer ring), stretched to the plot's square; its lines keep their
+// width whatever the size (non-scaling stroke). The dots and the labels are HTML over it, pinned in percent of that
+// square, so they keep their size: a label runs away from the middle from where it is pinned, wraps inside the room it
+// has (from there to the figure's edge), and breaks a word only when one is longer than that.
+//
+// The square as big as the labels let it be (20 Dec 2026, option C): --radar-chart-plot, written by the chart from its
+// labels' widths (src/radarChart.ts, radarChartPlotCss), in cqw of the figure (a container) and ems of the caption; the
+// room beside it, (100cqw - 100%) / 2, is what is left. On a small chart a slanted label moves out, up in the top half
+// and down in the bottom, by its own --radar-chart-out (the chart's --radar-chart-out-<its index>), clear of the label
+// level with the middle beside it (C2, 20 Dec 2026: on a 320 phone "CSS & Motion", on two lines, ran 0.4 into
+// "Accessibility"); the label straight above (below) the middle moves out past them by --radar-chart-push-top
+// (-bottom), and the plot's margin with it. No two labels come closer than RADAR_CHART.gap, 4.
+.#{$cls-prefix}.radar-chart {
+  color: var(--nv-text);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+
+  .radar-chart-figure {
+    position: relative;
+    box-sizing: border-box;
+    width: min(100%, var(--radar-chart-size, 480px));
+    container-type: inline-size;
+  }
+
+  // A line above and below the plot for the top and bottom labels (and what they move out by); beside it, what the plot
+  // leaves, for the others.
+  .radar-chart-plot {
+    position: relative;
+    width: var(--radar-chart-plot, 50%);
+    margin:
+      calc(var(--nv-type-caption-line) + var(--radar-chart-push-top, 0px)) auto
+      calc(var(--nv-type-caption-line) + var(--radar-chart-push-bottom, 0px));
+    aspect-ratio: 1;
+  }
+
+  .radar-chart-svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .radar-chart-ring,
+  .radar-chart-axis {
+    fill: none;
+    stroke: var(--nv-text);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .radar-chart-shape {
+    fill: var(--nv-chart-area);
+    stroke: var(--nv-chart-1);
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .radar-chart-dot {
+    position: absolute;
+    top: var(--radar-chart-y);
+    left: var(--radar-chart-x);
+    width: var(--radar-chart-dot, 7px);
+    height: var(--radar-chart-dot, 7px);
+    border-radius: 50%;
+    background: var(--nv-text);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+
+    &[data-peak] {
+      width: var(--radar-chart-peak, 12px);
+      height: var(--radar-chart-peak, 12px);
+      background: var(--nv-warning);
+      box-shadow: 0 0 var(--radar-chart-glow, 8px) var(--nv-warning);
+    }
+  }
+
+  // A label, pinned where its axis would reach 118%: it runs right of a point on the right, left of one on the left,
+  // centred on one straight up or down; above a point in the top half, below one in the bottom half, level at the sides.
+  .radar-chart-label {
+    --radar-chart-tx: 0;
+    --radar-chart-ty: -50%;
+    position: absolute;
+    top: var(--radar-chart-y);
+    left: var(--radar-chart-x);
+    box-sizing: border-box;
+    width: max-content;
+    color: var(--nv-text-muted);
+    overflow-wrap: anywhere;
+    transform: translate(var(--radar-chart-tx), var(--radar-chart-ty));
+
+    &[data-align="start"] {
+      max-width: calc(100% - var(--radar-chart-x) + (100cqw - 100%) / 2);
+      text-align: left;
+    }
+
+    &[data-align="end"] {
+      --radar-chart-tx: -100%;
+      max-width: calc(var(--radar-chart-x) + (100cqw - 100%) / 2);
+      text-align: right;
+    }
+
+    &[data-align="middle"] {
+      --radar-chart-tx: -50%;
+      max-width: 100cqw;
+      text-align: center;
+    }
+
+    &[data-place="above"] { --radar-chart-ty: -100%; top: calc(var(--radar-chart-y) - var(--radar-chart-out, 0px)); }
+    &[data-place="below"] { --radar-chart-ty: 0; top: calc(var(--radar-chart-y) + var(--radar-chart-out, 0px)); }
+    &[data-align="middle"][data-place="above"] { top: calc(var(--radar-chart-y) - var(--radar-chart-push-top, 0px)); }
+    &[data-align="middle"][data-place="below"] { top: calc(var(--radar-chart-y) + var(--radar-chart-push-bottom, 0px)); }
+
+    &[data-peak] {
+      color: var(--nv-warning);
+      font-weight: 600;
+    }
+  }
+
+  // Every point in words for a screen reader (the drawing is hidden from it), and the table's caption.
+  .radar-chart-points {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .radar-chart-points,
+  .radar-chart-say {
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .radar-chart-say { position: absolute; }
+
+  .radar-chart-empty {
+    margin: 0;
+    padding: $--space--24 0;
+    color: var(--nv-text-muted);
+    text-align: center;
+  }
+
+  // Every number, folded away: the summary is the browser's own button (Enter or Space opens it). SunburstChart's.
+  .radar-chart-table {
+    margin-top: $--space--8;
+
+    > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: $--space--4;
+      min-height: 24px;
+      border-radius: $--radius--4;
+      color: var(--nv-text-muted);
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker { display: none; }
+      &::before {
+        content: "";
+        width: 0.375rem;
+        height: 0.375rem;
+        margin: 0 0.25rem 0 0.125rem;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(-45deg);
+        transition: transform 0.15s ease;
+      }
+
+      &:hover { color: var(--nv-text); }
+      &:focus { outline: none; }
+      &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+    }
+
+    &[open] > summary::before { transform: rotate(45deg); }
+
+    > .table { margin-top: $--space--8; }
+
+    tbody th { font-weight: 400; }
+    tbody tr[data-peak] th { font-weight: 600; }
+    th:nth-child(n + 2),
+    td { text-align: right; font-variant-numeric: tabular-nums; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .radar-chart-table > summary::before { transition: none; }
+  }
+
+  // Forced colours: the shape's line, the dots and the rings in the system's colours, no wash; the highest point's dot
+  // in Highlight, still bigger, and its label still bold with a star.
+  @media (forced-colors: active) {
+    .radar-chart-ring,
+    .radar-chart-axis { stroke: GrayText; }
+    .radar-chart-shape { fill: none; stroke: CanvasText; }
+    .radar-chart-dot { background: CanvasText; forced-color-adjust: none; }
+    .radar-chart-dot[data-peak] { background: Highlight; box-shadow: none; }
+  }
+}

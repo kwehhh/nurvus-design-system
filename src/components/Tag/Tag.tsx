@@ -4,10 +4,24 @@ import CONSTANT from '../../constants';
 import './Tag.scss';
 
 export type TagTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
+export type TagVariant = 'default' | 'code';
+/** 'large': 28 tall in both looks, 12 at the sides, corners 8 (medium, the default: 22, or 24 for code, corners 6). */
+export type TagSize = 'medium' | 'large';
 
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** Color: neutral (muted text) or one of the theme's accent / status colors. */
   tone?: TagTone;
+  /**
+   * Look: `default`, a status or a label (new, preview, demo). `code`, a word of code, a tool or a tech stack
+   * (TypeScript, React, SCSS): the mono face at 600 on a faint tint of the accent's fill, no edge, 24 tall; with a
+   * status tone the tint is that tone's color. Its words are the text color, 4.5:1 on every tint in every theme.
+   */
+  variant?: TagVariant;
+  /**
+   * Size: `medium` (22 tall, 24 for code; corners 6) or `large`, a roomier tag: 28 tall in both looks, 4 above and below
+   * (6 for code, which has no edge) and 12 at the sides, corners 8. The words stay 12px. Sizes: metrics.json.
+   */
+  size?: TagSize;
   /** The label. */
   children?: React.ReactNode;
   /** Custom class name. */
@@ -15,19 +29,28 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 /**
- * A small pill for a status or label ("new", "preview", "demo"). The text and
- * the border take the tone's theme color; the fill is a faint tint of it.
+ * A small label for a status or a name ("new", "preview", "demo"), its corners 6. The text and
+ * the border take the tone's theme color; the fill is a faint tint of it. `variant="code"` is
+ * the look for code words: a tech stack, a file type. `size="large"` is a roomier tag, 28 tall, its corners 8.
  */
 export default function Tag({
   tone = 'neutral',
+  variant = 'default',
+  size = 'medium',
   children,
   className,
   ...restProps
 }: TagProps) {
+  // Only what differs from the default look and size is written, so a plain tag's markup is as it was.
+  const look = {
+    ...(variant !== 'default' ? { 'data-variant': variant } : null),
+    ...(size !== 'medium' ? { 'data-size': size } : null),
+  };
   return (
     <span
       className={ classNames(className, 'tag', CONSTANT.CLASS_PREFIX) }
       data-tone={ tone }
+      { ...look }
       { ...restProps }
     >
       { children }

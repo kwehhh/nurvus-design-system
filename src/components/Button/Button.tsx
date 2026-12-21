@@ -36,7 +36,7 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
    * at 4.5:1 and its fill at 3:1 when it is built. Other tones do nothing on primary, and `ink` nothing on the other types.
    */
   tone?: ButtonTone;
-  /** `round`: corners of half its height: a circle for an icon alone, a pill with words. For buttons that float over a photo or a map (a viewer's Close, Previous, Next), and an app whose look is round (beside a round TextField). */
+  /** `round`: corners of half its height: a circle for an icon alone, a pill with words, its sides half its height too (28, 24, 20, 16, 12: wider than the square shape, as the curve takes room from them). For buttons that float over a photo or a map (a viewer's Close, Previous, Next), and an app whose look is round (beside a round TextField). */
   shape?: ButtonShape;
   /**
    * With ghost and words: its words line up with the text above and below it, as a word in that column would. The

@@ -34,5 +34,10 @@
   "chart-1": { "group": "Charts", "use": "First series of a chart with more than one (a line, a bar, a dot). Never words: labels and values wear the text colours.", "check": { "against": ["bg", "surface"], "min": 3 } },
   "chart-2": { "group": "Charts", "use": "Second series of a chart. Never words.", "check": { "against": ["bg", "surface"], "min": 3 } },
   "chart-3": { "group": "Charts", "use": "Third series of a chart. Never words.", "check": { "against": ["bg", "surface"], "min": 3 } },
-  "chart-4": { "group": "Charts", "use": "Fourth series of a chart. A fifth folds into Other or a chart of its own. Never words.", "check": { "against": ["bg", "surface"], "min": 3 } }
+  "chart-4": { "group": "Charts", "use": "Fourth series of a chart. A fifth folds into Other or a chart of its own. Never words.", "check": { "against": ["bg", "surface"], "min": 3 } },
+  "chart-area": { "group": "Charts", "use": "The fill of an area shape, such as RadarChart's: the chart draws it at 28%, under its chart-1 line. Tokyo Neon a blue of its own (John's pick, 20 Dec 2026), every other theme its chart-1. A wash that carries nothing the line does not, so it has no contrast check. Never words." },
+  "progress-from": { "group": "Charts", "use": "Where a two-colour Progress bar (fill=\"gradient\") starts, at its left. Most themes: the accent; Tokyo Neon a teal. Never words.", "check": { "against": ["bg", "surface"], "min": 3 } },
+  "progress-to": { "group": "Charts", "use": "Where a two-colour Progress bar ends, at its tip. Most themes: the accent's fill. Never words.", "check": { "against": ["bg", "surface"], "min": 3 } },
+  "progress-highlight-from": { "group": "Charts", "use": "Where a highlighted Progress bar (highlight: the one that stands out in a list) starts. Most themes: the accent's fill; Tokyo Neon a lighter violet. Never words.", "check": { "against": ["bg", "surface"], "min": 3 } },
+  "progress-highlight-to": { "group": "Charts", "use": "Where a highlighted Progress bar ends. Most themes: the colour of syntax-tag; Tokyo Neon a hot pink. Never words.", "check": { "against": ["bg", "surface"], "min": 3 } }
 }

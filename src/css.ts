@@ -52,6 +52,7 @@ import './components/ThemeSwatch/ThemeSwatch.scss';
 import './components/StatTile/StatTile.scss';
 import './components/LineChart/LineChart.scss';
 import './components/SunburstChart/SunburstChart.scss';
+import './components/RadarChart/RadarChart.scss';
 import './components/PageHeader/PageHeader.scss';
 import './components/SegmentedControl/SegmentedControl.scss';
 import './components/Slider/Slider.scss';

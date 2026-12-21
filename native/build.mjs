@@ -10,6 +10,7 @@
  *   ../src/components/TextField/metrics.json   ->  src/shared/textFieldMetrics.json (TextField's box and its button)
  *   ../src/components/Menu/metrics.json        ->  src/shared/menuMetrics.json (Menu's rows: small, medium, touch)
  *   ../src/components/Modal/metrics.json       ->  src/shared/modalMetrics.json (Modal's widths, padding, edge, corners)
+ *   ../src/components/Tag/metrics.json         ->  src/shared/tagMetrics.json (Tag's two looks, default and code, and its corners)
  *   ../src/styles/motion.json                  ->  src/shared/motion.json  (how parts move: the Modal's opening and closing)
  *   ../tools/vars.json (its --shadow---*)      ->  src/shared/shadows.json (the shadows, as CSS: React Native's boxShadow)
  *   ../src/components/Button/iconAlone.ts      ->  src/shared/iconAlone.ts (an icon alone is square)
@@ -17,6 +18,7 @@
  *   ../src/components/Badge/badgeText.ts       ->  src/shared/badgeText.ts (the count, or "99+")
  *   ../src/components/Avatar/initials.ts       ->  src/shared/initials.ts  (a name's initials: first and last word)
  *   ../src/progress.ts                         ->  src/shared/progress.ts  (Progress: status words and icons, 0 to 100)
+ *   ../src/radarChart.ts                       ->  src/shared/radarChart.ts (RadarChart: its axes, rings, labels' places, sizes)
  *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its words, sizes, speed and 1.5 s hold)
  *   ../src/menuState.ts                        ->  src/shared/menuState.ts (Menu: its kind, the section ids, which start open)
  *   ../src/icons.ts                            ->  src/shared/icons.ts     (every icon's shapes and line weight)
@@ -112,6 +114,7 @@ const outputs = [
   { file: 'textFieldMetrics.json', text: () => read('src/components/TextField/metrics.json') },
   { file: 'menuMetrics.json', text: () => read('src/components/Menu/metrics.json') },
   { file: 'modalMetrics.json', text: () => read('src/components/Modal/metrics.json') },
+  { file: 'tagMetrics.json', text: () => read('src/components/Tag/metrics.json') },
   { file: 'motion.json', text: () => read('src/styles/motion.json') },
   { file: 'shadows.json', text: shadowsFile },
   { file: 'iconAlone.ts', text: () => header('src/components/Button/iconAlone.ts') + read('src/components/Button/iconAlone.ts') },
@@ -119,6 +122,7 @@ const outputs = [
   { file: 'badgeText.ts', text: () => header('src/components/Badge/badgeText.ts') + read('src/components/Badge/badgeText.ts') },
   { file: 'initials.ts', text: () => header('src/components/Avatar/initials.ts') + read('src/components/Avatar/initials.ts') },
   { file: 'progress.ts', text: () => header('src/progress.ts') + read('src/progress.ts') },
+  { file: 'radarChart.ts', text: () => header('src/radarChart.ts') + read('src/radarChart.ts') },
   { file: 'download.ts', text: () => header('src/download.ts') + read('src/download.ts') },
   { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },
   { file: 'icons.ts', text: () => header('src/icons.ts') + read('src/icons.ts') },

@@ -93,10 +93,19 @@ const CASES = [
   ['Icon', (L) => <L.Icon name="add" size={ 20 } />],
   // 19 Dec 2026, the parts the WordMe.sh app needs.
   ...['neutral', 'accent', 'success', 'warning', 'danger', 'info'].map((tone) => [`Tag ${tone}`, (L) => <L.Tag tone={ tone }>preview</L.Tag>]),
+  // 20 Dec 2026, the large size (28 tall in both looks, 12 at the sides, corners 8) and the code look at both sizes.
+  ['Tag large', (L) => <L.Tag size="large" tone="success">live</L.Tag>],
+  ['Tag code', (L) => <L.Tag variant="code">TypeScript</L.Tag>],
+  ['Tag code large', (L) => <L.Tag size="large" variant="code">TypeScript</L.Tag>],
   ...['small', 'medium', 'large'].map((size) => [`Avatar ${size}`, (L) => <L.Avatar size={ size } name="Dana Reyes" />]),
   ['Progress with its label and value', (L) => <L.Progress label="Uploading photos" percent={ 40 } showValue />],
   ...['success', 'warning', 'critical'].map((status) => [`Progress ${status}`, (L) => <L.Progress label="Backup" status={ status } percent={ 88 } showValue />]),
   ...['small', 'large'].map((size) => [`Progress ${size}, label hidden`, (L) => <L.Progress size={ size } percent={ 50 } label="Storage" hideLabel />]),
+  // 20 Dec 2026, two colours and the highlighted bar: looked inside, so the bar's colour where it ends (under the fade)
+  // and the value's colour and weight are compared; a status keeps its one colour.
+  ['Progress two colours', (L) => <L.Progress label="TypeScript" fill="gradient" size="large" percent={ 72 } showValue />, { deep: true }],
+  ['Progress highlighted', (L) => <L.Progress label="React" highlight size="large" percent={ 92 } showValue />, { deep: true }],
+  ['Progress two colours, success keeps its own', (L) => <L.Progress label="Backup" fill="gradient" status="success" percent={ 100 } showValue />, { deep: true }],
   ['Checkbox', (L) => <L.Checkbox label="Email me a copy" />],
   ['Checkbox ticked', (L) => <L.Checkbox label="Email me a copy" checked onChange={ () => {} } />],
   ['Checkbox neither', (L) => <L.Checkbox label="Some shots chosen" indeterminate />],
@@ -127,6 +136,8 @@ const CASES = [
   ['TextField search', (L) => <L.TextField label="Search notes" hideLabel icon="search" placeholder="Search notes" />],
   ...['small', 'large'].map((size) => [`TextField ${size}`, (L) => <L.TextField size={ size } label="Title" placeholder="Untitled note" />]),
   ['TextField round with a button', (L) => <L.TextField shape="round" label="Search notes" hideLabel icon="search" defaultValue="paper" action={ { icon: 'close', label: 'Clear the search', onClick: () => {} } } />],
+  // 20 Dec 2026: a round field's sides are half its height at every size (16, 24 here), its button as far in as before.
+  ...['small', 'large'].map((size) => [`TextField ${size} round with a button`, (L) => <L.TextField size={ size } shape="round" label="Search notes" hideLabel icon="search" defaultValue="paper" action={ { icon: 'close', label: 'Clear the search', onClick: () => {} } } />]),
   ['TextField password', (L) => <L.TextField type="password" label="Password" defaultValue="correct horse" />],
   ['TextField read only', (L) => <L.TextField readOnly label="Invite link" defaultValue="wordme.sh/join" />],
   ['TextField disabled', (L) => <L.TextField disabled label="Title" placeholder="Untitled note" />],

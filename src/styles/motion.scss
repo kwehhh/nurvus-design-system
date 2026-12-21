@@ -18,3 +18,10 @@ $motion-badge-in-easing: cubic-bezier(0.42, 0, 0.58, 1);
 $motion-badge-in-from-opacity: 0;
 $motion-badge-in-from-scale: 0.5;
 $motion-badge-reduced-motion-in-duration: 0.15s;
+// progress
+$motion-progress-glide-duration: 0.3s;
+$motion-progress-glide-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-progress-slide-in-duration: 1.1s;
+$motion-progress-slide-in-easing: cubic-bezier(0.22, 1, 0.36, 1);
+$motion-progress-slide-in-in-view-share: 0.18;
+$motion-progress-slide-in-in-view-bottom-margin: 0.08;

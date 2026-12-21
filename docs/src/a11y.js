@@ -459,6 +459,18 @@ export const COMPONENT_A11Y = {
     },
     gaps: ['A thin arc is a thin target for a pointer (2.5.8): the keys reach every arc, and the table holds every number.'],
   },
+  RadarChart: {
+    meets: {
+      '1.1.1': 'The drawing is hidden from a screen reader and every point has its words: a list item with its axis and its value ("React: 90 out of 100"), the highest followed by ", the highest". The table under the chart holds every number.',
+      '1.3.1': 'The points are a list (role="list") named by the chart\'s label, clockwise from the top as drawn; the table has the label as its caption, column headers, and a row header for each axis.',
+      '1.4.1': 'The highest point is never told by its colour alone: its dot is bigger (12 across, the others 7) and its label bold with a star; a screen reader hears ", the highest", and its row in the table has the star.',
+      '1.4.3': 'The labels and the table are the theme\'s muted text and text, the highest point\'s label its warning: 4.5:1 or more against the page and against a Panel in every theme.',
+      '1.4.10': 'Nothing scrolls sideways at 320 wide: the rings shrink and the labels keep their size, each wrapping within the room it has.',
+      '1.4.11': 'The shape\'s line is the theme\'s chart-1, 3:1 or more against the page and against a Panel in every theme, and the dots are the text colour. The fill at 28% and the faint rings and axes are not needed to read a value (W3C\'s Understanding 1.4.11: the information "available in another form, such as in a table that follows the graph"): the list and the table hold every one.',
+      '2.1.1': 'Nothing on the chart needs a pointer: its values are in words, and the table opens with Enter or Space on its summary.',
+      '2.4.7': 'The table\'s summary shows a 2px accent ring.',
+    },
+  },
   PageHeader: {
     meets: {
       '1.3.1': 'The title is a real heading, the page\'s <h1> (or the level given); the eyebrow and the description are paragraphs before and after it, in reading order.',

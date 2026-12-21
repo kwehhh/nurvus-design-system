@@ -323,7 +323,7 @@ function solveFill(brand, bg, darkText) {
 }
 
 /**
- * All 34 role colors for a brand color and a mode ('light' or 'dark'),
+ * All 41 role colors for a brand color and a mode ('light' or 'dark'),
  * adjusted so every check in roles.json passes. `roles` is roles.json.
  */
 export function generateColors({ brand, mode }, roles) {
@@ -361,11 +361,20 @@ export function generateColors({ brand, mode }, roles) {
   chartColors(hex, mode, [c.bg, c.surface]).forEach((color, i) => { c[`chart-${i + 1}`] = color; });
   // A chart with one series: the accent with 12% of the page in it, as every hand-made theme but Tokyo Neon.
   c['chart-single'] = mixHex(c.accent, c.bg, 0.88);
+  // A Progress bar in two colours (20 Dec 2026, from johnyagiz.dev's skill bars): the accent fading to its fill, and a
+  // highlighted one from the fill to the code tags' colour, as every hand-made theme but Tokyo Neon.
+  c['progress-from'] = c.accent;
+  c['progress-to'] = c['accent-fill'];
+  c['progress-highlight-from'] = c['accent-fill'];
+  c['progress-highlight-to'] = c['syntax-tag'];
   const f = parseInt(fill.slice(1), 16);
   c['accent-soft'] = formatRgba({ r: (f >> 16) & 255, g: (f >> 8) & 255, b: f & 255, a: dark ? 0.16 : 0.1 });
 
   // Then every check in roles.json: move lightness until it passes.
   const { colors } = fixContrast(c, roles);
+  // An area shape's fill (chart-area, 20 Dec 2026: RadarChart's, drawn at 28%): chart-1, as every hand-made theme but
+  // Tokyo Neon. After the checks, so it is chart-1 as the theme ends up with it.
+  colors['chart-area'] = colors['chart-1'];
   return orderColors(colors, roles);
 }
 

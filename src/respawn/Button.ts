@@ -31,7 +31,7 @@ export interface ButtonProps extends ElementProps {
   href?: string;
   /** With ghost: `accent` (blue words), `muted` (grey words; an icon alone in text-subtle) or `danger` (red words: a remove among words; beside what it removes, a remove is `type: 'danger'`). With primary: `ink`, filled in the text color with the page's color for its words (black on a light theme, white on a dark one), an alternative to the blue. As the React Button. */
   tone?: ButtonTone;
-  /** `round`: a circle for an icon alone, a pill with words. As the React Button. */
+  /** `round`: a circle for an icon alone, a pill with words, its sides half its height. As the React Button. */
   shape?: ButtonShape;
   /** An icon alone drawn larger, in px (a header's bell at 20); its line stays 2px, its square its size's. As the React Button. */
   iconSize?: number;

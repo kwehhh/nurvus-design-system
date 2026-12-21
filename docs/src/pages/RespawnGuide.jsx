@@ -523,6 +523,21 @@ const again = Button({
 app.append(chart, spawn({ style: { marginTop: '12px' }, children: again }));`,
   },
   {
+    name: 'RadarChart',
+    about: 'Several scores of one thing on axes round the middle, joined into a shape, the highest standing out, with a table. update({ data }) redraws it in place.',
+    code: `import { Button, RadarChart, spawn } from '@nurvus/ui/respawn';
+
+const names = ['React', 'TypeScript', 'CSS & Motion', 'Accessibility', 'Design Systems', 'Data Viz', 'Performance', 'Creativity'];
+const scores = () => names.map((label) => ({ label, value: 50 + Math.round(Math.random() * 50) }));
+const chart = RadarChart({ label: 'Skills', data: scores(), valueLabel: (n) => \`\${n} out of 100\`, size: 400 });
+const again = Button({
+  type: 'secondary',
+  children: 'Other Scores',
+  events: { click: () => chart.update({ data: scores() }) },
+});
+app.append(chart, spawn({ style: { marginTop: '12px' }, children: again }));`,
+  },
+  {
     name: 'PageHeader',
     about: 'The top of a page: eyebrow, title (its h1), description, actions and anything under it. update({ description }) redraws it in place.',
     code: `import { Button, PageHeader, SegmentedControl } from '@nurvus/ui/respawn';
@@ -1009,6 +1024,7 @@ app.append(Layout({
 
 export const RETURNS = {
   SunburstChart: '<div> (an <svg aria-hidden> of arcs, an <ol role="list"> naming them, a <ul> legend, a <details> table)',
+  RadarChart: '<div> (an <svg aria-hidden> of rings and the shape, its dots and labels hidden too, an <ol role="list"> of the points in words, a <details> table)',
   Avatar: '<span>', ThemeSwatch: '<span>', ImageFallback: '<span role="img">', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', StatTile: '<div> (its parts in <p>s)', LineChart: '<div> (an <ol role="list"> of points over an <svg aria-hidden>, a <details> table; with series, a <ul> legend first)', PageHeader: '<div> (its title an <h1>, or the level given)', SegmentedControl: '<div role="group"> of <button aria-pressed>s', Slider: '<div> (an <input type="range"> inside, unseen over the drawn track)', Checkbox: '<label>', DateField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Modal: '<div class="modal-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SkeletonRow: '<div>', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DownloadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
@@ -1016,6 +1032,7 @@ export const NOTES = {
   Table: 'A sortable column\'s header is a button: a press rebuilds the table in place with the next sort (its column, turned round, then the order given), keeps it in sort, calls onSortChange(sort), and the focus stays on that header.',
   Heatmap: 'It keeps the focused day itself and the chosen one in value: a key or a choice rebuilds it in place, and the focus follows onto the day (after a press, its tooltip too). Choosing calls onChange(day). The tooltip under the pointer opens and closes in place.',
   BarList: 'It keeps "Show all" itself: pressed, it unfolds the rest in place, without a rebuild (the button\'s words and aria-expanded too), and update() keeps it unfolded.',
+  RadarChart: 'Nothing on it moves or takes the focus but the table\'s summary: update() rebuilds it, and the table folds again.',
   SunburstChart: 'The keys move the tab stop along the arcs in place, without a rebuild; pointing and focusing write the middle in place. update() rebuilds it, and the tab stop goes back to the first arc.',
   LineChart: 'ColumnChart\'s: it keeps the tab stop itself, the keys move it along the points without a rebuild, and update() keeps it on the same point (the last, if there are fewer now). The tooltip opens and closes in place.',
   ColumnChart: 'It keeps the tab stop itself: the keys move it along the columns without a rebuild, and update() keeps it on the same column (the last, if there are fewer now). The tooltip opens and closes in place.',

@@ -98,7 +98,7 @@ const RADIUS = [
   { id: '4', use: 'A button inside a field' },
   { id: '8', use: 'Fields at every size, a mini Button' },
   { id: '12', use: 'Buttons from medium up, medium Menu rows, cards, panels' },
-  { id: 'full', use: 'Pills: tags, avatars' },
+  { id: 'full', use: 'Pills: badges, avatars' },
 ];
 
 const CODE = `.card {

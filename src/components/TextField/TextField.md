@@ -32,7 +32,9 @@ import { Layout, TextField } from '@nurvus/ui';
 ```
 
 ### Round
-`shape="round"`: corners of half the height (16, 20, 24) and a round button inside, the sides as they are, as Button's round shape. For an app whose look is round, beside round buttons (John, 18 Dec 2026, of WordMe.sh's search: "I also like the more curved search and input field"). One line only: a multiline field keeps its corners.
+`shape="round"`: corners of half the height (16, 20, 24), as Button's round shape, and a round button inside. For an app whose look is round, beside round buttons (John, 18 Dec 2026, of WordMe.sh's search: "I also like the more curved search and input field"). One line only: a multiline field keeps its corners and sides.
+
+**Its sides are half its height too**, as a round Button's: 16, 20 and 24 (small, medium, large; `paddingXRound` in `metrics.json`), where the default shape keeps 8, 12 and 16, so a round field has 8 more room each side. A field beside a button reads as one row, so their insides match; the button inside the end still sits as far in from the end as from the top. 20 is not a 4px step: it follows the corner (John, 20 Dec 2026: "Like the buttons: Round fields get sides of half their height too: 16 / 20 / 24px (small / medium / large). WordMe.sh's search box gets 8px more room each side.").
 ```jsx
 import { Button, Layout, TextField } from '@nurvus/ui';
 

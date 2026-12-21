@@ -132,8 +132,18 @@ export const CALLOUT_TONES = ['info', 'success', 'warning', 'danger'];
 export const GHOST_GROUNDS = ['bg', 'surface'];
 
 /**
+ * A code Tag (Tag variant="code", 20 Dec 2026, johnyagiz.dev's tech words: John, "Add it to NURVUS Tag: a mono look any
+ * app can use"): no edge, its fill a tint at 12% over whatever it sits on, its words text. The tint by tone: neutral and
+ * accent take accent-fill (on Tokyo Neon #504FF6 at 12%, his site's), a status tone its own colour. The words are held to
+ * 4.5:1 on each tint over the page and over a card.
+ */
+export const TAG_CODE_TINT = 0.12;
+export const TAG_CODE_TINTS = { neutral: 'accent-fill', accent: 'accent-fill', success: 'success', warning: 'warning', danger: 'danger', info: 'info' };
+
+/**
  * The words on a hovered and a pressed filled, outline or ghost button, held to 4.5:1 like the words at rest; the ink
- * primary's words and shape (INK_MIX); Callout's washes; and Anchor's heading in text-subtle on bg, 4.5:1.
+ * primary's words and shape (INK_MIX); Callout's washes; a code Tag's words on its tints (TAG_CODE_TINT); and Anchor's
+ * heading in text-subtle on bg, 4.5:1.
  */
 export function checkPress(theme) {
   const rows = [];
@@ -186,6 +196,11 @@ export function checkPress(theme) {
     Object.entries(GHOST_MIX).forEach(([state, share]) => {
       const ratio = contrast(text, mixHex(text, theme.colors[g], share));
       rows.push({ token: 'text', against: `ghost ${state} on ${g}`, ratio, min: 4.5, pass: ratio >= 4.5 });
+    });
+    // A code Tag (TAG_CODE_TINT): text on each tone's tint, 4.5:1.
+    Object.entries(TAG_CODE_TINTS).filter(([, role]) => isHex(theme.colors[role])).forEach(([tone, role]) => {
+      const ratio = contrast(text, mixHex(theme.colors[role], theme.colors[g], TAG_CODE_TINT));
+      rows.push({ token: 'text', against: `code tag ${tone} on ${g}`, ratio, min: 4.5, pass: ratio >= 4.5 });
     });
   });
   // Ghost tones (8 Dec 2026). accent (and danger, with the red): blue words at rest, and hovered / pressed darkened toward the text
