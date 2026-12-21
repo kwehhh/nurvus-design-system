@@ -1,8 +1,17 @@
 import React from 'react';
 import { Badge, Button, ButtonGroup, Progress, Tag } from '@nurvus/ui';
 import Example from '../examples/Example';
+import SpacingSandbox from '../components/SpacingSandbox';
 import { href } from '../router';
 import './Guides.scss';
+
+/** The link to the sandbox further down this page: the site routes with the hash, so it scrolls rather than jumps. */
+const toSandbox = (e) => {
+  const to = document.getElementById('spacing-sandbox');
+  if (!to) return;
+  e.preventDefault();
+  to.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 
 // What each step is for. The values themselves are read from the live CSS.
 const SPACE = [
@@ -309,6 +318,30 @@ export default function Spacing() {
         Every component part&apos;s height, padding, gap and corners, measured from the components as this site draws
         them, with each number off the scale and why: <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>.
       </p>
+
+      { /* John, 21 Dec 2026, of the spacing test card on his own site: "we should also document this approach on NURVUS",
+          and "can we add a demo like this on nurvus somewhere for spacing for testing sandbox versions". */ }
+      <h2 className="gd-h2">How to Decide Spacing</h2>
+      <p className="gd-p">
+        The steps and the rules say which spaces to try. Which one is right is decided on the page itself, by looking:
+      </p>
+      <ol className="gd-list">
+        <li><strong>Try it on the real page.</strong> On a test copy, put a card of sliders over the page, one for each gap, each snapping to the steps, so every pick is on the scale. The <a href={ href('Foundations', 'Spacing') } onClick={ toSandbox }>Spacing Sandbox</a> below is one, on a sample page.</li>
+        <li><strong>Mark where you start.</strong> Each slider shows the value today (or NURVUS&apos;s default) and goes back to it in one press, so you see what a change moves.</li>
+        <li><strong>Look on a phone and on a desk.</strong> Picks that read well at 1440 can crowd a 320 or a 393 phone. Check both before you choose.</li>
+        <li><strong>Check the first screen.</strong> A line where the first screen ends shows what a reader sees before they scroll, and how far down the next section starts.</li>
+        <li><strong>Show the px.</strong> Label every gap with its size, measured on the page, so what you see is the number you write down.</li>
+        <li><strong>Write it down.</strong> Copy the picks (they are in the address, not in the browser&apos;s storage), set them in the code as <code>--space--N</code>, and say why. A pick off the scale goes in <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>, under Off the Scale, and Why, with its reason.</li>
+      </ol>
+
+      <h2 className="gd-h2" id="spacing-sandbox">Spacing Sandbox</h2>
+      <p className="gd-p">
+        A sample page made of NURVUS parts, and a card to space it. Each slider moves one gap through the steps (the
+        arrow keys move one step), and Dense, Default and Airy set them all at once. Width draws the page at a
+        phone&apos;s width or a desk&apos;s, as this page is not the one you are building. Your picks stay in the
+        page&apos;s address, so a reload or a shared link keeps them.
+      </p>
+      <SpacingSandbox />
 
       <h2 className="gd-h2">Why 4 and 8</h2>
       <ul className="gd-list">
