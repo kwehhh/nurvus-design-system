@@ -28,6 +28,15 @@ const SCRIPT = `<!-- dist/respawn.js from the @nurvus/ui package, served by your
   document.body.append(Button({ children: 'Hello, World!' }));
 </script>`;
 
+// Without a bundler, only the parts a page uses (20 Dec 2026, Respawn in pieces): dist/browser, copied by nurvus-vendor.
+// No import map: every import inside the files is a relative path.
+const PIECES = `<!-- npx -p @nurvus/ui nurvus-vendor --parts Button,Tag --out js/nurvus -->
+<link rel="stylesheet" href="/js/nurvus/nurvus.css">
+<script type="module">
+  import { Button, Tag } from '/js/nurvus/nurvus.js';
+  document.body.append(Button({ children: 'Hello, World!' }), Tag({ children: 'New' }));
+</script>`;
+
 const CSS_FILES = `// With a bundler
 import '@nurvus/ui/nurvus.css';            // every component, and Apollo White
 import '@nurvus/ui/themes/tokyo-neon.css'; // one more theme (themes/all.css has them all)`;
@@ -1134,6 +1143,15 @@ export default function RespawnGuide() {
         <Example owner="Guide" code={ INSTALL } mode="static" />
         <p>Without a build step, add the script. It puts the same functions on <code>window.nurvusRespawn</code>.</p>
         <Example owner="Guide" code={ SCRIPT } mode="static" />
+        <p>
+          Without a bundler, a page can also load only the parts it uses: <code>dist/browser/</code> has each one as
+          an ES module a browser loads as it is, with no import map (every import inside is a relative path).{' '}
+          <code>nurvus-vendor</code> copies the ones you name into your site, with one <code>nurvus.css</code> for
+          them, and prints the tags for the page. Load the pieces or <code>respawn.js</code>, not both: two copies
+          give two fields the same id. A visitor&apos;s saved theme comes back with <code>--theme-api</code>. Sizes
+          and the rest: <a href={ href('Guides', 'Bundle size') }>Bundle Size</a>.
+        </p>
+        <Example owner="Guide" code={ PIECES } mode="static" />
         <p>
           The styles are also CSS files, for a page that links its CSS itself (for example, HTML made on a server with
           the same classes).

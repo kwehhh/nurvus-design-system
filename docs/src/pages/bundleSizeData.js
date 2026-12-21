@@ -36,3 +36,20 @@ export const BY_PARTS = [
   { label: 'Every part (54)', value: 62.8 },
   { label: 'Before: the one file', value: 76.2 },
 ];
+
+// Respawn in pieces (phase 2; John, 20 Dec 2026: NURVUS ships browser-ready pieces, for johnyagiz.dev, which has no
+// build step). Measured 20 Dec 2026 on the build after 104482f: folders made by nurvus-vendor (no theme file), each
+// file gzipped on its own, as a server sends them; Vite 8 and webpack 5 building an app that imports the four from
+// '@nurvus/ui/respawn' (25.1 and 25.5 KB); respawn.js as built.
+// The gate's probeRespawnPieces.js measures the same and holds them to a budget.
+/** What a Respawn page downloads, by how it loads NURVUS (KB, gzipped). */
+export const RESPAWN = [
+  { key: 'umd', how: 'respawn.js, the one file', parts: 'Every part', size: 98.5, files: '1' },
+  { key: 'vite', how: 'Vite or webpack 5', parts: 'Button, Tag, Progress, RadarChart', size: 25.1, files: '1 or 2', note: 'with the saved-theme restore' },
+  { key: 'button', how: 'Pieces, no bundler', parts: 'Button', size: 14.4, files: '14' },
+  { key: 'four', how: 'Pieces, no bundler', parts: 'Button, Tag, Progress, RadarChart', size: 23.7, files: '22' },
+  { key: 'site', how: 'Pieces, no bundler', parts: 'johnyagiz.dev\'s seven: those, Panel, Link and Icon', size: 24.6, files: '24' },
+  { key: 'all', how: 'Pieces, no bundler', parts: 'Every part', size: 108.1, files: '113' },
+];
+/** What --theme-api adds to the pieces: setTheme and the rest, and the saved-theme restore (theme.js, the nine themes' colours). */
+export const THEME_API_KB = 10.3;

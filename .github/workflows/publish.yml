@@ -69,7 +69,7 @@ jobs:
         run: npm ci
 
       - name: Verify build output
-        run: for f in dist/index.js dist/esm/index.js; do test -f $f || { echo "$f missing after build"; exit 1; }; done
+        run: for f in dist/index.js dist/esm/index.js dist/esm/respawn/index.js dist/browser/manifest.json; do test -f $f || { echo "$f missing after build"; exit 1; }; done
 
       - name: Set the version from the run number
         run: |
