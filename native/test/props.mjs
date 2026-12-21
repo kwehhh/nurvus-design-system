@@ -127,6 +127,10 @@ const PARTS = {
       style: 'on the wrapper either way: CSS on the web, React Native styles on a phone',
     },
   },
+  ToastHost: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className (and its --toast-bottom: style={ { bottom: 80 } })' },
+  },
   Link: {
     webOnly: {},
     nativeOnly: {

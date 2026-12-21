@@ -81,8 +81,14 @@ export function nativeCode(source, { native, ui }) {
   // The example's own imports: @nurvus/ui's becomes @nurvus/native's (below); React stays; anything else isn't here yet.
   ast.program.body.filter((node) => node.type === 'ImportDeclaration').forEach((node) => {
     const from = node.source.value;
-    if (from === '@nurvus/ui') edits.push([node.start, node.end, NATIVE_IMPORT]);
-    else if (from !== 'react') notYet.add(`import from '${from}'`);
+    if (from === '@nurvus/ui') {
+      edits.push([node.start, node.end, NATIVE_IMPORT]);
+      // What it imports that isn't a part drawn as a tag (ToastHost's `toast`, `themes`): @nurvus/native's own, or not yet.
+      node.specifiers.filter((spec) => spec.type === 'ImportSpecifier' && /^[a-z]/.test(spec.imported.name)).forEach((spec) => {
+        if (native.has(spec.imported.name)) used.add(spec.imported.name);
+        else notYet.add(spec.imported.name);
+      });
+    } else if (from !== 'react') notYet.add(`import from '${from}'`);
   });
   walk(ast.program, (node, parent) => {
     if (node.type === 'JSXOpeningElement') {
