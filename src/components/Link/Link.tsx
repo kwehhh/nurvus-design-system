@@ -19,6 +19,8 @@ export interface LinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement>
   external?: boolean;
   /** Content to render. */
   children?: React.ReactNode;
+  /** Where it goes: a page, another site, `mailto:` or `tel:`. */
+  href?: string;
   /** Custom class name. */
   className?: string;
 }

@@ -180,6 +180,11 @@ const CASES = [
   // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,
   // words and marks compared inside.
   ...SLIDER_CASES,
+  // 20 Dec 2026, the WordMe.sh phone app's parts (step 2 of its plan). Link: alone in a sentence's Text, and inside one,
+  // looked inside (where its words sit among the sentence's).
+  ['Text with a Link', (L) => <L.Text { ...para(L) } variant="body"><L.Link href="#/Components/Link">Link on Me</L.Link></L.Text>],
+  ['Text with a Link in a sentence', (L) => <L.Text { ...para(L) } variant="body">New here? <L.Link href="#/sign-up">Create an account</L.Link> to keep them.</L.Text>, { deep: true }],
+  ['Text caption with a Link', (L) => <L.Text { ...para(L) } variant="caption" tone="muted">Remembered it? <L.Link href="#/sign-in">Sign in</L.Link></L.Text>, { deep: true }],
 ];
 
 /**

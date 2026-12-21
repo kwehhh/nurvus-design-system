@@ -107,6 +107,13 @@ const PARTS = {
       onNavigate: "its second argument, the event: a press (GestureResponderEvent) on a phone, the link's click on the web; the first, the href, is the same",
     },
   },
+  Link: {
+    webOnly: {},
+    nativeOnly: {
+      onPress: "a press, before the link opens (event.preventDefault() keeps it from opening): the web's onClick comes with every <a> attribute, which its props table does not list",
+      style: 'React Native styles, where the web has className',
+    },
+  },
   Layout: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },

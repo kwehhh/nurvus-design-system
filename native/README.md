@@ -5,7 +5,7 @@ The NURVUS design system for React Native: iPhone, Android, and the web through 
 with React Native's own views instead of HTML and CSS. Every component page on [design.nurvus.ai](https://design.nurvus.ai/)
 shows each example in React Native too: pick **React Native** above its code.
 
-So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu** (navigation and actions; its tree, `kind="tree"`, not yet) **and RadarChart**, the first chart, **and Slider**. More parts follow the same way, one at a time.
+So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu, Link, RadarChart (the first chart) and Slider** (Menu: navigation and actions; its tree, `kind="tree"`, not yet). More parts follow the same way, one at a time.
 
 ## Add it
 
@@ -70,6 +70,7 @@ The props are the web's, except where a phone has no such thing:
 | `onClick` | `onPress` |
 | `<Text as="h2">` | `<Text role="heading">` (a phone has no elements, and its screen reader no heading levels) |
 | `href`, `target`, `rel`, `htmlType` (Button) | none: open a link in `onPress` (`Linking.openURL`) |
+| A `Link`'s `href` and `onClick` | the same `href`, opened with `Linking` after `onPress` (call `event.preventDefault()` there to go to a screen of the app yourself); `target` and `rel` none: a link out of the app opens the browser |
 | `className` | none: `style` takes React Native styles |
 | words straight in a `Layout` | words in a `Text` (React Native draws words only inside one) |
 | `style={ { whiteSpace: 'nowrap', textOverflow: 'ellipsis' } }` | `numberOfLines={ 1 }` on the Text |

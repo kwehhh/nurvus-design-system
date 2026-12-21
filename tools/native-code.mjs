@@ -37,6 +37,8 @@ export function nativeExports(root) {
 
 /** The props a phone has no use for, by part (native/test/props.mjs lists why). */
 const WEB_ONLY = { '*': ['className', 'href', 'htmlType', 'target', 'rel'] };
+/** One of those a native part takes after all (20 Dec 2026: a Link's href, which a press opens with Linking on a phone). */
+const NATIVE_TAKES = { Link: ['href'] };
 /**
  * A prop value only the web part has yet, by part: the docs say so instead of drawing something else (19 Dec 2026: the
  * native Menu draws navigation and actions; its tree is not in React Native yet).
@@ -96,7 +98,7 @@ export function nativeCode(source, { native, ui }) {
         if (attr.type !== 'JSXAttribute' || attr.name.type !== 'JSXIdentifier') continue;
         const name = attr.name.name;
         const literal = attr.value && attr.value.type === 'StringLiteral' ? attr.value.value : null;
-        if (WEB_ONLY['*'].includes(name)) notYet.add(`${tag} ${name}`);
+        if (WEB_ONLY['*'].includes(name) && !NATIVE_TAKES[tag]?.includes(name)) notYet.add(`${tag} ${name}`);
         else if (literal !== null && WEB_ONLY_VALUES[tag]?.[name]?.includes(literal)) notYet.add(`${tag} ${name}="${literal}"`);
         else if (name === 'onClick') edits.push([attr.name.start, attr.name.end, 'onPress']);
         else if (name === 'as' && tag === 'Text') {

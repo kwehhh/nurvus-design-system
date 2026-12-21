@@ -24,8 +24,8 @@ export interface TextProps extends RNTextProps {
 
 const TONE = { default: 'text', muted: 'text-muted', subtle: 'text-subtle' } as const;
 const WEIGHT = { regular: '400', medium: '500', semibold: '600', bold: '700' } as const;
-/** Inside a NURVUS Text: what it leaves out, the words around it already give (React Native's nested text). */
-const InText = React.createContext(false);
+/** Inside a NURVUS Text: what it leaves out, the words around it already give (React Native's nested text). Link reads it too. */
+export const InText = React.createContext(false);
 
 /**
  * Text in one of the type roles (display, title, body, caption, mono), from NURVUS's type scale, in the theme's text
