@@ -60,6 +60,7 @@ class Boundary extends React.Component {
   }
 }
 
+// A <pre>: probeNative tells the preview's own failure from a part that is an alert (a danger Callout) by it.
 function Failure({ message }) {
   return <pre role="alert" style={ { margin: 0, color: '#C42B3B', font: '13px/20px ui-monospace, Menlo, monospace', whiteSpace: 'pre-wrap' } }>{ message }</pre>;
 }

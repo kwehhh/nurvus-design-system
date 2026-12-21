@@ -43,6 +43,8 @@ export { default as Sheet } from './Sheet';
 export type { SheetProps, SheetSide, SheetVariant } from './Sheet';
 export { default as Modal } from './Modal';
 export type { ModalProps, ModalSize } from './Modal';
+export { default as Callout, CALLOUT_ICON } from './Callout';
+export type { CalloutProps, CalloutTone } from './Callout';
 export { default as Link } from './Link';
 export type { LinkProps } from './Link';
 export { default as Menu } from './Menu';

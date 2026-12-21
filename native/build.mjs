@@ -21,6 +21,8 @@
  *   ../src/components/Button/iconLook.ts       ->  src/shared/iconLook.ts  (a leading icon's size and line)
  *   ../src/components/Badge/badgeText.ts       ->  src/shared/badgeText.ts (the count, or "99+")
  *   ../src/components/Avatar/initials.ts       ->  src/shared/initials.ts  (a name's initials: first and last word)
+ *   ../src/components/Callout/tones.ts         ->  src/shared/calloutTones.ts (Callout: each tone's icon; its import of
+ *                                                 the icons' names pointed at src/shared/icons.ts, the one change)
  *   ../src/progress.ts                         ->  src/shared/progress.ts  (Progress: status words and icons, 0 to 100)
  *   ../src/slider.ts                           ->  src/shared/slider.ts    (Slider: its range, steps, Page Up and Down, marks, words)
  *   ../src/radarChart.ts                       ->  src/shared/radarChart.ts (RadarChart: its axes, rings, labels' places, sizes)
@@ -53,6 +55,17 @@ if (!['copy', 'check', 'build'].includes(mode)) {
 
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const header = (from) => `// COPIED by native/build.mjs from NURVUS's ${from}, as it is. Do not edit: change ${from}, then \`npm run copy\` in native/.\n`;
+/** A file whose imports reach NURVUS's src/ from its own folder: the same, its imports pointed at src/shared/'s copies. */
+const pointed = (from, imports) => {
+  let text = read(from);
+  for (const [was, now] of Object.entries(imports)) {
+    if (!text.includes(`'${was}'`)) throw new Error(`${from} no longer imports '${was}'`);
+    text = text.split(`'${was}'`).join(`'${now}'`);
+  }
+  return `// COPIED by native/build.mjs from NURVUS's ${from}, as it is but its imports (${Object.keys(imports).join(', ')} -> ${Object.values(imports).join(', ')}).
+// Do not edit: change ${from}, then \`npm run copy\` in native/.
+${text}`;
+};
 
 /** The shadows (--shadow---xs … --shadow---3-xl in tools/vars.json), by size: CSS box-shadows, as React Native's boxShadow takes them. */
 const shadowsFile = () => {
@@ -149,6 +162,7 @@ const outputs = [
   { file: 'iconLook.ts', text: () => header('src/components/Button/iconLook.ts') + read('src/components/Button/iconLook.ts') },
   { file: 'badgeText.ts', text: () => header('src/components/Badge/badgeText.ts') + read('src/components/Badge/badgeText.ts') },
   { file: 'initials.ts', text: () => header('src/components/Avatar/initials.ts') + read('src/components/Avatar/initials.ts') },
+  { file: 'calloutTones.ts', text: () => pointed('src/components/Callout/tones.ts', { '../../icons': './icons' }) },
   { file: 'progress.ts', text: () => header('src/progress.ts') + read('src/progress.ts') },
   { file: 'slider.ts', text: () => header('src/slider.ts') + read('src/slider.ts') },
   { file: 'radarChart.ts', text: () => header('src/radarChart.ts') + read('src/radarChart.ts') },

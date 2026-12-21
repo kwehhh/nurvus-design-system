@@ -107,6 +107,10 @@ const PARTS = {
       onNavigate: "its second argument, the event: a press (GestureResponderEvent) on a phone, the link's click on the web; the first, the href, is the same",
     },
   },
+  Callout: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   Link: {
     webOnly: {},
     nativeOnly: {

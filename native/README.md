@@ -5,7 +5,7 @@ The NURVUS design system for React Native: iPhone, Android, and the web through 
 with React Native's own views instead of HTML and CSS. Every component page on [design.nurvus.ai](https://design.nurvus.ai/)
 shows each example in React Native too: pick **React Native** above its code.
 
-So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu, Link, RadarChart (the first chart) and Slider** (Menu: navigation and actions; its tree, `kind="tree"`, not yet). More parts follow the same way, one at a time.
+So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu, Link, Callout, RadarChart (the first chart) and Slider** (Menu: navigation and actions; its tree, `kind="tree"`, not yet). More parts follow the same way, one at a time.
 
 ## Add it
 

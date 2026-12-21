@@ -185,6 +185,13 @@ const CASES = [
   ['Text with a Link', (L) => <L.Text { ...para(L) } variant="body"><L.Link href="#/Components/Link">Link on Me</L.Link></L.Text>],
   ['Text with a Link in a sentence', (L) => <L.Text { ...para(L) } variant="body">New here? <L.Link href="#/sign-up">Create an account</L.Link> to keep them.</L.Text>, { deep: true }],
   ['Text caption with a Link', (L) => <L.Text { ...para(L) } variant="caption" tone="muted">Remembered it? <L.Link href="#/sign-in">Sign in</L.Link></L.Text>, { deep: true }],
+  // Callout: every tone, a title and an action, dismissible (its close button looked inside), a Link in its words. As
+  // wide as the column: a maxWidth would differ by its padding and edge (34), as this page leaves the web's box
+  // content-box (the docs and WordMe.sh make every box border-box, as React Native's are).
+  ...['info', 'success', 'warning', 'danger'].map((tone) => [`Callout ${tone}`, (L) => <L.Callout tone={ tone }>Drafts are kept for 14 days on the Free plan.</L.Callout>]),
+  ['Callout with a title and an action', (L) => <L.Callout tone="danger" title="Payment failed" action={ <L.Button type="secondary" size="small">Update Card</L.Button> }>Your card was declined. Pro stays on for 7 more days while you update it.</L.Callout>, { deep: true }],
+  ['Callout dismissible', (L) => <L.Callout tone="info" onDismiss={ () => {} } dismissLabel="Dismiss">You're signed out. Sign in to sync your notes.</L.Callout>, { deep: true }],
+  ['Callout with a Link', (L) => <L.Callout tone="warning" title="You're offline">Your changes stay on this device. <L.Link href="#/help">What syncs?</L.Link></L.Callout>, { deep: true }],
 ];
 
 /**
