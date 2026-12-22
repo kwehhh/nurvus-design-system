@@ -361,6 +361,8 @@ import { Button, Layout } from '@nurvus/ui';
 
 ### While It Works
 `loading` for an action that waits on a server. The button keeps its exact size, so nothing around it moves; its words fade out and a ring in their color turns in their place. It stays focusable, but a click, Enter or Space does nothing until the work is done, and screen readers hear that it is busy (`aria-busy`). With reduced motion the ring brightens and dims instead of turning. Say what happened afterwards, in words, near the button ("Saved").
+
+Once the ring shows, it stays **at least 400 ms**, even when the server answers sooner, as a skeleton does (Patterns › Loading): a ring seen for a tenth of a second reads as a flicker, not as work. What follows waits for it too: the word that says it is done, the sheet or dialog that closes, the list that changes under it. Wait for the work and the 400 ms together, `Promise.all([work, wait(400)])`, then end `loading` (John, 21 Dec 2026, of FieldRun's Remind: "the load flickers for a moment and closes.. we 'force' slow them down to 300-600 ms.. apply same logic to this").
 ```jsx
 import React from 'react';
 import { Button } from '@nurvus/ui';

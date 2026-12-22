@@ -194,6 +194,7 @@ export default function Loading() {
       <ul className="ld-rules">
         <li><strong>Data already there</strong> (a page opened again, a cache): neither. No skeleton and no fade; the page is simply there.</li>
         <li><strong>Less motion</strong> (the system&apos;s reduced motion): the skeleton holds still, and the page appears without the fade.</li>
+        <li><strong>A button that waits on a server</strong> (Button <code>loading</code>): the same at least 400 ms for its ring, and what follows (the word that says it is done, the sheet that closes) waits for it. John, 21 Dec 2026, of FieldRun&apos;s Remind: &ldquo;the load flickers for a moment and closes.. apply same logic to this&rdquo;.</li>
       </ul>
       <TryIt />
       <div className="ld-tls">
