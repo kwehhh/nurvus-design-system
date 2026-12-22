@@ -1,8 +1,9 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Modal, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Easing, Modal, PanResponder, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type PanResponderGestureState, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
 import Footer from './footer';
+import motion from './shared/motion.json';
 import shadows from './shared/shadows.json';
 import sheetMetrics from './shared/sheetMetrics.json';
 import { corner, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
@@ -13,7 +14,10 @@ export type SheetSide = 'bottom' | 'right';
 export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
   /** Shows it (it rises from the foot of the screen), or hides it (it drops away). */
   visible?: boolean;
-  /** Called on Esc and on a click on the page behind it. Set visible to false in it. */
+  /**
+   * Called on Esc, on a click on the page behind it, and when a bottom sheet is swiped down. Set visible to false in it;
+   * leave it open (to ask "Discard your changes?" first, say) and a swiped sheet settles back.
+   */
   onClose?: () => void;
   /** A heading at its top; the sheet is named by it. */
   title?: React.ReactNode;
@@ -47,9 +51,19 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
 // page colour, NURVUS's xl shadow; the handle 48 x 4, round, border-strong, 16 above the title; the title in the title
 // role, 16 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
 // (plus the insets), the edge but at the right, 12 corners at the left, Close beside the title, 16 under. It rises (or
-// slides in) and the dim fades over 0.3s on the web's curve; none when the phone asks for less motion.
-const SPEED = 300;
-const EASE = Easing.bezier(0.2, 0.8, 0.2, 1);
+// slides in) and the dim fades over 0.3s on the web's curve (motion.json, sheet.move); none when the phone asks for less
+// motion. Swiped down (motion.json, sheet.drag; behaviour.ts sheetDrag on the web): from the handle and title, or from what
+// it holds at its top, after 8 down; let go past a quarter of its height or 96 (the lesser), or flicked down faster than
+// 0.5 a millisecond, it slides away and calls onClose; else it settles back. Pulled up, a fifth, at most 8.
+const SPEED = motion.sheet.move.ms;
+const EASE = Easing.bezier(...(motion.sheet.move.easing as [number, number, number, number]));
+const DRAG = motion.sheet.drag;
+/** How far it moves for a pull (down is more): all of it down; up, a fifth, at most 8 (it never grows). As the web's. */
+const follow = (pull: number) => (pull >= 0 ? pull : Math.max(-DRAG.resistPx, pull * DRAG.resist));
+/** Let go `at` down at `speed` (px/ms, down is more) in a sheet `tall` high: close, or settle back. As the web's. */
+const letGo = (at: number, speed: number, tall: number) => speed > DRAG.flickSpeed || (at > Math.min(tall * DRAG.closeFraction, DRAG.closePx) && speed > -DRAG.flickSpeed);
+/** A move that starts a swipe: 8 down, more down than sideways; by its handle or title, up too (it gives a little). */
+const swipes = (g: PanResponderGestureState, fromBody: boolean) => Math.abs(g.dy) > DRAG.startPx && Math.abs(g.dy) > Math.abs(g.dx) && (g.dy > 0 || !fromBody);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
 
 /**
@@ -75,18 +89,56 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
   // Whether what it holds has scrolled: then a hairline shows where it is cut (as the web Sheet's).
   const [scrolled, setScrolled] = useState(false);
   const shown = useRef(new Animated.Value(visible ? 1 : 0)).current;
+  // The swipe: how far down it is pulled (0 at rest), its height, what it holds scrolled to, and the newest props.
+  const drag = useRef(new Animated.Value(0)).current;
+  const [tall, setTall] = useState(1);
+  const scrollY = useRef(0);
+  const still = useRef(false);
+  const at = useRef(0); // where the swipe has it
+  const parts = useRef({ body: 0, foot: 0 }); // the tops of what scrolls and of the footer (0: none), in the sheet
+  const live = useRef({ visible, onClose, tall, side, high: height });
+  live.current = { visible, onClose, tall, side, high: height };
 
   useEffect(() => {
     if (visible) setMounted(true);
-    let live = true;
-    AccessibilityInfo.isReduceMotionEnabled().then((still) => {
-      if (!live) return;
-      Animated.timing(shown, { toValue: visible ? 1 : 0, duration: still ? 0 : SPEED, easing: EASE, useNativeDriver: Platform.OS !== 'web' }).start(({ finished }) => {
-        if (finished && !visible && live) { setMounted(false); setScrolled(false); }
+    let on = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
+      if (!on) return;
+      still.current = reduce;
+      Animated.timing(shown, { toValue: visible ? 1 : 0, duration: reduce ? 0 : SPEED, easing: EASE, useNativeDriver: Platform.OS !== 'web' }).start(({ finished }) => {
+        if (finished && !visible && on) { setMounted(false); setScrolled(false); drag.setValue(0); at.current = 0; scrollY.current = 0; }
       });
     });
-    return () => { live = false; };
-  }, [visible, shown]);
+    return () => { on = false; };
+  }, [visible, shown, drag]);
+
+  // Swipe down to close (John, 21 Dec 2026, of opening a note on a phone: "should make the bigger modal/swipe mode").
+  const glide = (to: number) => { at.current = to; Animated.timing(drag, { toValue: to, duration: still.current ? 0 : SPEED, easing: EASE, useNativeDriver: Platform.OS !== 'web' }).start(); };
+  const swipe = useMemo(() => PanResponder.create({
+    // A press is left to what was pressed. 8 down takes the move, before a ScrollView under the finger does: from the
+    // handle and title (up too), or from what it holds once that is at its top; never from the footer.
+    onMoveShouldSetPanResponderCapture: (_e, g) => {
+      const now = live.current;
+      if (now.side === 'right' || !now.visible) return false;
+      // Where the press started, in the sheet (at the screen's foot, `tall` high; dy counts from the press).
+      const y = g.moveY - g.dy - (now.high - now.tall + at.current);
+      if (parts.current.foot && y >= parts.current.foot) return false;
+      const fromBody = y >= parts.current.body;
+      return (!fromBody || scrollY.current <= 0) && swipes(g, fromBody);
+    },
+    onPanResponderGrant: () => drag.stopAnimation(),
+    // dy counts from where the swipe was taken (8 or so down), so it doesn't jump by it.
+    onPanResponderMove: (_e, g) => { at.current = follow(g.dy); drag.setValue(at.current); },
+    onPanResponderTerminationRequest: () => false,
+    onPanResponderRelease: (_e, g) => {
+      if (!letGo(follow(g.dy), g.vy, live.current.tall)) { glide(0); return; }
+      glide(live.current.tall);
+      live.current.onClose?.();
+      // Kept open by the app (to ask first): it settles back.
+      setTimeout(() => { if (live.current.visible) glide(0); }, SPEED + 50);
+    },
+    onPanResponderTerminate: () => glide(0),
+  }).panHandlers, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const right = side === 'right';
   const named = typeof title === 'string' ? title : label;
@@ -95,7 +147,9 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
   ) : null;
   const move = right
     ? { translateX: shown.interpolate({ inputRange: [0, 1], outputRange: [width, 0] }) }
-    : { translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [height, 0] }) };
+    : { translateY: Animated.add(shown.interpolate({ inputRange: [0, 1], outputRange: [height, 0] }), drag) };
+  // The dimmed page lightens as the sheet goes down.
+  const dim = right ? shown : Animated.multiply(shown, drag.interpolate({ inputRange: [0, tall], outputRange: [1, 0], extrapolate: 'clamp' }));
 
   return (
     // The Modal is the dialog (on the web, react-native-web draws it as role="dialog", aria-modal, and closes it on Esc):
@@ -109,6 +163,8 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
           tabIndex={ -1 }
           accessibilityViewIsModal
           onAccessibilityEscape={ () => onClose?.() }
+          onLayout={ (e) => setTall(Math.max(1, e.nativeEvent.layout.height)) }
+          { ...swipe }
           style={ [
             { zIndex: 1, width: '100%', backgroundColor: colors.bg, borderColor: colors.border, borderWidth: 1, boxShadow: shadows.xl, transform: [move] } as ViewStyle,
             right
@@ -119,8 +175,8 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
           { ...restProps }
         >
           { right ? null : (
-            // Says "this is a sheet"; it is drawn, not dragged.
-            <View importantForAccessibility="no" accessibilityElementsHidden style={ { width: M.handleWidth, height: M.handleHeight, marginBottom: M.handleBelow, alignSelf: 'center', borderRadius: 9999, backgroundColor: colors['border-strong'] } } />
+            // Says "this is a sheet", and where a swipe down starts (with the title).
+            <View testID="nurvus-sheet-handle" importantForAccessibility="no" accessibilityElementsHidden style={ { width: M.handleWidth, height: M.handleHeight, marginBottom: M.handleBelow, alignSelf: 'center', borderRadius: 9999, backgroundColor: colors['border-strong'] } } />
           ) }
           { /* A Close you can see, beside its title, on every sheet (Patterns › Actions; John, 22 Dec 2026: "for a11y
              rules, all modals popovers need a close button"). It was a side sheet's alone. */ }
@@ -133,14 +189,17 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
              cut, no space under it; clear at the top. What scrolls starts that room less the line's 1 under it. */ }
           <View testID="nurvus-sheet-line" style={ { height: 1, marginTop: -M.headBelow, backgroundColor: scrolled ? colors.border : 'transparent' } } />
           { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
-          <ScrollView onScroll={ (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: M.headBelow - 1, paddingBottom: footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + insets.bottom } }>{ children }</ScrollView>
+          { /* A swipe from here too, once it is scrolled to its top: so scrolling a long list never closes it. */ }
+          <ScrollView onLayout={ (e) => { parts.current.body = e.nativeEvent.layout.y; } } onScroll={ (e) => { scrollY.current = e.nativeEvent.contentOffset.y; setScrolled(e.nativeEvent.contentOffset.y > 0); } } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: M.headBelow - 1, paddingBottom: footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + insets.bottom } }>{ children }</ScrollView>
           { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width, or stack when they don't fit (footer.tsx). */ }
           { footer ? (
-            <Footer testID="nurvus-sheet-footer" footer={ footer } gap={ M.footerGap } pad={ M.paddingX } style={ { marginHorizontal: -M.paddingX, paddingHorizontal: M.paddingX, paddingTop: M.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
+            <Footer testID="nurvus-sheet-footer" onLayout={ (e) => { parts.current.foot = e.nativeEvent.layout.y; } } footer={ footer } gap={ M.footerGap } pad={ M.paddingX } style={ { marginHorizontal: -M.paddingX, paddingHorizontal: M.paddingX, paddingTop: M.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
           ) : null }
+          { /* Pulled up past its rest it gives a little: the page colour carries on under its foot (below the screen at rest). */ }
+          { right ? null : <View importantForAccessibility="no" accessibilityElementsHidden style={ { pointerEvents: 'none', position: 'absolute', top: '100%', left: -1, right: -1, height: DRAG.resistPx, borderLeftWidth: 1, borderRightWidth: 1, borderColor: colors.border, backgroundColor: colors.bg } } /> }
         </Animated.View>
         { /* The dimmed page behind, after the sheet in the page (drawn under it), so focus lands on the sheet first. */ }
-        <Animated.View style={ { zIndex: 0, pointerEvents: visible ? 'auto' : 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: shown } }>
+        <Animated.View style={ { zIndex: 0, pointerEvents: visible ? 'auto' : 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: dim } }>
           { /* Not a stop for the keyboard or a screen reader: Esc, the back button or the escape gesture close it there. */ }
           <Pressable accessible={ false } focusable={ false } importantForAccessibility="no" onPress={ () => onClose?.() } style={ { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.3)' } } />
         </Animated.View>

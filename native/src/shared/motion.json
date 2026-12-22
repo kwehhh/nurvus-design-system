@@ -92,5 +92,26 @@
         "bottomMargin": 0.08
       }
     }
+  },
+  "sheet": {
+    "about": "A bottom Sheet rises from the foot of the screen and drops away in 0.3s on its curve (the dimmed page fades with it), and settles back on the same curve after a drag that did not close it; none of it when the device asks for less motion (it is there, or gone, at once). Swiped down (John, 21 Dec 2026, of opening a note on a phone: \"should make the bigger modal/swipe mode\") it follows the finger from its handle and title, or from what it holds once that is scrolled to its top, after 8px down (so a tap or a scroll is not a drag). Let go past a quarter of its height or 96px, whichever is less, or flicked down faster than 0.5px a millisecond (flickSpeed, over the last 100ms), it closes: onClose, as Esc and a press on the dimmed page. Short of that it settles back. Pulled up, it gives a fifth of the pull and at most 8px, then stops: it never grows. The dimmed page lightens as it goes down.",
+    "move": {
+      "ms": 300,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ]
+    },
+    "drag": {
+      "startPx": 8,
+      "closeFraction": 0.25,
+      "closePx": 96,
+      "flickSpeed": 0.5,
+      "flickWindowMs": 100,
+      "resist": 0.2,
+      "resistPx": 8
+    }
   }
 }

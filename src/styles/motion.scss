@@ -30,3 +30,13 @@ $motion-progress-slide-in-duration: 1.1s;
 $motion-progress-slide-in-easing: cubic-bezier(0.22, 1, 0.36, 1);
 $motion-progress-slide-in-in-view-share: 0.18;
 $motion-progress-slide-in-in-view-bottom-margin: 0.08;
+// sheet
+$motion-sheet-move-duration: 0.3s;
+$motion-sheet-move-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-sheet-drag-start-px: 8;
+$motion-sheet-drag-close-fraction: 0.25;
+$motion-sheet-drag-close-px: 96;
+$motion-sheet-drag-flick-speed: 0.5;
+$motion-sheet-drag-flick-window-duration: 0.1s;
+$motion-sheet-drag-resist: 0.2;
+$motion-sheet-drag-resist-px: 8;

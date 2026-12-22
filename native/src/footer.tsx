@@ -42,10 +42,12 @@ export interface FooterProps {
   /** The footer's own look: its hairline, padding and margins. */
   style: StyleProp<ViewStyle>;
   testID: string;
+  /** Told where the footer lands too (a Sheet: a swipe never starts on its footer). */
+  onLayout?: (event: LayoutChangeEvent) => void;
 }
 
 /** A Modal's or a Sheet's footer: its buttons in a row, or stacked when they don't fit side by side. */
-export default function Footer({ footer, gap, pad, atEnd = false, style, testID }: FooterProps) {
+export default function Footer({ footer, gap, pad, atEnd = false, style, testID, onLayout }: FooterProps) {
   const buttons = buttonsOf(footer);
   const [own, setOwn] = useState<Record<string, number>>({});
   const [room, setRoom] = useState<number | null>(null);
@@ -60,7 +62,7 @@ export default function Footer({ footer, gap, pad, atEnd = false, style, testID 
   return (
     <View
       testID={ testID }
-      onLayout={ (event) => setRoom(event.nativeEvent.layout.width - 2 * pad) }
+      onLayout={ (event) => { setRoom(event.nativeEvent.layout.width - 2 * pad); onLayout?.(event); } }
       style={ [style, stacked ? { flexDirection: 'column', gap: metrics.stackGap } : { flexDirection: 'row', justifyContent: atEnd ? 'flex-end' : 'flex-start', gap }] }
     >
       { drawn.map(({ key, node }) => (

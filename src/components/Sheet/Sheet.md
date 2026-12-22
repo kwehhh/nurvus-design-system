@@ -298,3 +298,46 @@ const sheet = Sheet({
 
 document.getElementById('app').append(Button({ type: 'secondary', icon: 'more-horizontal', onClick: () => sheet.update({ visible: true }), children: 'More' }));
 ```
+
+### Swipe Down to Close
+A sheet at the foot follows a finger dragged down from its handle or its title, and from what it holds once that is scrolled to its top, so scrolling back up a long list never closes it (John, 21 Dec 2026, of opening a note on a phone: "should make the bigger modal/swipe mode"). Let go past a quarter of its height or 96 px, whichever is less, or flick it down, and it slides away and calls `onClose`, as Esc and a press on the dimmed page do; short of that it settles back, in the 0.3 s it rises in. It starts after 8 px down, so a tap, a sideways move or a scroll is left alone. Pulled up, it gives a fifth of the pull and at most 8 px: it never grows. The dimmed page lightens as it goes down. A mouse drags it by its handle or title only: in what it holds, a mouse selects text. The numbers are in `src/styles/motion.json` (`sheet`), the one copy the web, Respawn and React Native read.
+
+Every sheet at the foot does it, with no prop to turn on: every phone's sheet does (iPhone's, Android's), and a handle that can't be dragged is a promise the sheet breaks. A swipe calls the same `onClose` that Esc and the dimmed page already call, so there is nothing new to handle: an app that must ask first ("Discard your changes?") leaves `visible` as it is there, and the sheet settles back. A sheet beside the page (`side="right"`) doesn't move. With less motion asked for, it still follows the finger, then jumps back or away. The keyboard and screen readers close it as before: Esc, or a button in it. Try it below with a finger (or the mouse on its title), and scroll the list first.
+```jsx
+import React from 'react';
+import { Button, Checkbox, Layout, Sheet } from '@nurvus/ui';
+
+const ITEMS = ['Oat milk', 'Sourdough', 'Spinach', 'Lemons', 'Tomatoes', 'Coffee beans', 'Eggs', 'Butter', 'Rice', 'Chickpeas', 'Basil', 'Garlic', 'Onions', 'Apples', 'Yogurt', 'Honey', 'Oats', 'Pasta', 'Olive oil', 'Bananas'];
+
+const Groceries = () => {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <Button type="secondary" onClick={ () => setOpen(true) }>Open Groceries</Button>
+      <Sheet visible={ open } onClose={ () => setOpen(false) } title="Groceries">
+        <Layout display="flex" flexDirection="column" itemSpacing={ 12 }>
+          { ITEMS.map((item) => <Checkbox key={ item } label={ item } />) }
+        </Layout>
+      </Sheet>
+    </>
+  );
+};
+<Groceries />
+```
+
+```js respawn
+import { Button, Checkbox, Layout, Sheet } from '@nurvus/ui/respawn';
+
+const ITEMS = ['Oat milk', 'Sourdough', 'Spinach', 'Lemons', 'Tomatoes', 'Coffee beans', 'Eggs', 'Butter', 'Rice', 'Chickpeas', 'Basil', 'Garlic', 'Onions', 'Apples', 'Yogurt', 'Honey', 'Oats', 'Pasta', 'Olive oil', 'Bananas'];
+
+// Mounted on the page's body, closed; a swipe down calls onClose, as Esc and the dimmed page do.
+const sheet = Sheet({
+  visible: false,
+  mountEl: document.body,
+  onClose: () => sheet.update({ visible: false }),
+  title: 'Groceries',
+  children: Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 12, children: ITEMS.map((item) => Checkbox({ label: item })) }),
+});
+
+document.getElementById('app').append(Button({ type: 'secondary', onClick: () => sheet.update({ visible: true }), children: 'Open Groceries' }));
+```

@@ -1,9 +1,12 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 @import "../../styles/metrics.scss";
+@import "../../styles/motion.scss";
 
-$sheet-speed: 0.3s;
-$sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+// It rises, drops away and settles back after a swipe in 0.3s on this curve: src/styles/motion.json (sheet.move), the
+// one copy React Native reads too, through tools/build-tokens.js.
+$sheet-speed: $motion-sheet-move-duration;
+$sheet-ease: $motion-sheet-move-easing;
 
 // Over everything, the sheet at the foot. Shut, it is hidden once it has
 // dropped away (visibility waits for the slide), so nothing in it takes focus
@@ -92,7 +95,8 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     .sheet-title { flex: 1; margin: 0; }
   }
 
-  // Says "this is a sheet"; it is drawn, not dragged.
+  // Says "this is a sheet", and it is one to swipe down (21 Dec 2026, behaviour.ts sheetDrag): the handle and the title
+  // are where a swipe starts, so a finger there moves the sheet, not the page (touch-action), and a mouse sees a grip.
   .sheet-handle {
     flex: none;
     width: $sheet-handle-width;
@@ -100,6 +104,33 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     margin: 0 auto $sheet-handle-below;
     border-radius: $--radius--full;
     background: var(--nv-border-strong);
+    cursor: grab;
+  }
+
+  [data-side="bottom"] > & .sheet-handle,
+  [data-side="bottom"] > & > .sheet-title { touch-action: none; }
+
+  // Pulled up past its rest it gives a little (motion.json, sheet.drag.resistPx): the page colour carries on under its
+  // foot, so no gap shows there. Below the screen at rest, so nothing changes.
+  [data-side="bottom"] > &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: -1px;
+    left: -1px;
+    height: #{$motion-sheet-drag-resist-px}px;
+    border: solid var(--nv-border);
+    border-width: 0 1px;
+    background: var(--nv-bg);
+  }
+
+  // Mid-swipe: no text is picked up on the way, and the grip is held.
+  &[data-dragging] {
+    cursor: grabbing;
+    -webkit-user-select: none;
+    user-select: none;
+
+    .sheet-handle { cursor: grabbing; }
   }
 
   // The title role ("section headings and panel titles", 22/28 semibold), as Panel's title takes it: the h2's own

@@ -7,7 +7,7 @@ import Title from '../Title/Title';
 import { dialogKeydown } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
 import { useFooterStack } from '../../useFooterStack';
-import { markScrolled, sheetOpened } from './behaviour';
+import { markScrolled, sheetDrag, sheetOpened } from './behaviour';
 import metrics from './metrics.json';
 import './Sheet.scss';
 
@@ -20,7 +20,10 @@ export type SheetSide = 'bottom' | 'right';
 export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** Shows it (it rises from the foot of the screen), or hides it (it drops away). */
   visible?: boolean;
-  /** Called on Esc and on a click on the page behind it. Set visible to false in it. */
+  /**
+   * Called on Esc, on a click on the page behind it, and when a bottom sheet is swiped down. Set visible to false in it;
+   * leave it open (to ask "Discard your changes?" first, say) and a swiped sheet settles back.
+   */
   onClose?: () => void;
   /** A heading at its top; the sheet is named by it. */
   title?: React.ReactNode;
@@ -56,7 +59,9 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
  * goes back to the button that opened it. The page behind stops scrolling.
  * On a wide screen it stays at the foot, up to 640 wide. side="right": down
  * the window's right edge instead, its whole height, with a Close. A footer
- * (Cancel, then the action) stays at its foot while the rest scrolls.
+ * (Cancel, then the action) stays at its foot while the rest scrolls. A bottom
+ * sheet swipes down to close (behaviour.ts, sheetDrag): from its handle and
+ * title, or from what it holds at its top; it calls onClose, as Esc does.
  */
 export default function Sheet({
   visible = false,
@@ -74,16 +79,21 @@ export default function Sheet({
 }: SheetProps) {
   const sheetId = useFieldId(id, 'sheet');
   const ref = React.useRef<HTMLDivElement>(null);
+  const portalRef = React.useRef<HTMLDivElement>(null);
+  // The swipe reads the newest onClose, so it is set up once.
+  const closeRef = React.useRef(onClose);
+  closeRef.current = onClose;
   React.useEffect(() => {
     if (!visible || !ref.current) return undefined;
     return sheetOpened(ref.current);
   }, [visible]);
+  React.useEffect(() => (portalRef.current ? sheetDrag(portalRef.current, () => closeRef.current?.()) : undefined), []);
 
   const foot = useFooterStack(footer);
 
   const titleId = `${sheetId}-title`;
   const sheet = (
-    <div className={ classNames('sheet-portal', CONSTANT.CLASS_PREFIX) } data-visible={ visible } data-variant={ variant } data-side={ side } data-footer={ footer ? 'true' : undefined }>
+    <div ref={ portalRef } className={ classNames('sheet-portal', CONSTANT.CLASS_PREFIX) } data-visible={ visible } data-variant={ variant } data-side={ side } data-footer={ footer ? 'true' : undefined }>
       <div className={ classNames('sheet-scrim', CONSTANT.CLASS_PREFIX) } aria-hidden="true" onClick={ () => onClose?.() } />
       <div
         ref={ ref }

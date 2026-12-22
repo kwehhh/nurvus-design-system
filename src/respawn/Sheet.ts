@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { fieldId } from '../fieldId';
 import { dialogKeydown } from '../dialog';
-import { markScrolled, sheetOpened } from '../components/Sheet/behaviour';
+import { markScrolled, sheetDrag, sheetOpened } from '../components/Sheet/behaviour';
 import metrics from '../components/Sheet/metrics.json';
 import { restackFooter, watchFooter } from '../stackFooter';
 import Button from './Button';
@@ -17,7 +17,7 @@ const CLOSE = metrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; i
 export interface SheetProps extends ElementProps {
   /** Shows it (it rises), or hides it (it drops away). */
   visible?: boolean;
-  /** Called on Esc and on a click on the page behind it. Hide it in it: sheet.update({ visible: false }). */
+  /** Called on Esc, on a click on the page behind it, and when a bottom sheet is swiped down. Hide it in it: sheet.update({ visible: false }); left open, a swiped sheet settles back. */
   onClose?: () => void;
   /** A heading at its top; the sheet is named by it. */
   title?: Child;
@@ -52,7 +52,8 @@ export interface SheetProps extends ElementProps {
  *   sheet.update({ visible: true });   // rises; focus goes in
  *
  * update({ visible }) changes it in place, so it slides; other changes
- * rebuild what is inside.
+ * rebuild what is inside. A bottom sheet swipes down to close, as the React
+ * one: it calls onClose.
  */
 export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElement, SheetProps> {
   const { mountEl, ...initial } = props;
@@ -104,6 +105,8 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
 
   let sheet = build();
   portal.append(scrim, sheet);
+  // Swipe down to close, as the React Sheet (behaviour.ts): on the portal, so a rebuilt sheet inside keeps it.
+  sheetDrag(portal, () => current.onClose?.());
 
   // Its footer's buttons stack, the action first, when they don't fit side by side (stackFooter.ts): looked at once it
   // is on the page, whenever the footer's size changes, and after each rebuild.
