@@ -1,0 +1,73 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+
+// One colour from a few (from WordMe.sh's note colours, 21 Dec 2026; John's pick 1B: "round 24px dots, a tick and a ring
+// on the chosen one, 32px to press"). Sizes on the 4px grid, the same numbers as src/colorSwatch.ts's COLOR_SWATCH: each
+// option a 32 circle to press, 4 apart; in it a dot of 24, the app's colour edged 1 in the control edge (border-strong:
+// 3:1 on the page and on a card, so a white dot shows on a white card); the chosen one a 2 ring in the accent, 2 clear of
+// the dot, and a tick of 16 in the dot. Under the pointer the ring shows in border-strong. The keyboard's focus ring is
+// NURVUS's, 2 out: it stays clear of the next dot, 4 away. Nothing changes size or place on hover, press or choice.
+.#{$cls-prefix}.color-swatch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: $--space--4;
+  vertical-align: middle;
+
+  .color-swatch-option {
+    // The app's typeface: a <button> doesn't take it by itself (as Button.scss).
+    font-family: inherit;
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: $--radius--full;
+    background: transparent;
+    color: var(--color-swatch-ink, var(--nv-text));
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &:hover .color-swatch-ring { border-color: var(--nv-border-strong); }
+    &[aria-checked="true"] .color-swatch-ring { border-color: var(--nv-accent); }
+
+    &:focus { outline: none; }
+    &:focus-visible {
+      outline: 2px solid var(--nv-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  // The ring: the target's own edge, 2 wide, so it sits 2 clear of the 24 dot. An element, not a ::before, as the
+  // phone kit draws it (a view): the same parts on both, so the look probe compares them.
+  .color-swatch-ring {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border: 2px solid transparent;
+    border-radius: $--radius--full;
+    pointer-events: none;
+    transition: border-color 0.15s ease;
+  }
+
+  .color-swatch-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--nv-border-strong);
+    border-radius: $--radius--full;
+    background: var(--color-swatch);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .color-swatch-ring { transition: none; }
+  }
+}

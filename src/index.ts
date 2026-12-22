@@ -113,6 +113,8 @@ export { default as BarList } from './components/BarList/BarList';
 export type { BarListProps, BarListDatum, BarListSort } from './components/BarList/BarList';
 export { default as ThemeSwatch } from './components/ThemeSwatch/ThemeSwatch';
 export type { ThemeSwatchProps, ThemeSwatchSize } from './components/ThemeSwatch/ThemeSwatch';
+export { default as ColorSwatch } from './components/ColorSwatch/ColorSwatch';
+export type { ColorSwatchProps, ColorSwatchOption } from './components/ColorSwatch/ColorSwatch';
 export { default as StatTile } from './components/StatTile/StatTile';
 export type { StatTileProps, StatTileUpIs } from './components/StatTile/StatTile';
 export { default as LineChart } from './components/LineChart/LineChart';

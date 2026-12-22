@@ -53,6 +53,7 @@ import './components/Heatmap/Heatmap.scss';
 import './components/ColumnChart/ColumnChart.scss';
 import './components/BarList/BarList.scss';
 import './components/ThemeSwatch/ThemeSwatch.scss';
+import './components/ColorSwatch/ColorSwatch.scss';
 import './components/StatTile/StatTile.scss';
 import './components/LineChart/LineChart.scss';
 import './components/SunburstChart/SunburstChart.scss';

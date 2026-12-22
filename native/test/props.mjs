@@ -67,6 +67,10 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  ColorSwatch: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   OptionCard: {
     webOnly: { name: "the radio group, by name: a phone has no forms or radio groups; the app holds which card is chosen (checked)" },
     nativeOnly: { style: 'React Native styles, where the web has className' },

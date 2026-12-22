@@ -196,6 +196,16 @@ export const COMPONENT_A11Y = {
     },
     note: 'Name the group: role="radiogroup" with aria-label on the row, or a <fieldset> and its <legend>.',
   },
+  ColorSwatch: {
+    meets: {
+      '1.4.1': 'The chosen colour has a tick and a ring, not only its colour.',
+      '1.4.11': 'Each dot is edged in the control edge, and the ring is the accent: 3:1 or more on the page and on a card, in every theme.',
+      '2.1.1': 'One Tab stop; the arrow keys, Home and End move the choice, Space chooses.',
+      '2.4.7': 'Keyboard focus shows NURVUS\'s ring, 2 outside the dot\'s 32, clear of the next dot.',
+      '2.5.8': 'Each dot is 32 to press, on a phone too.',
+      '4.1.2': 'A radio group named by its label; each dot a radio named by its colour, checked or not.',
+    },
+  },
   DateField: {
     meets: {
       '1.3.1': 'The label is a <label for>, and the hint or error is tied to the field with aria-describedby.',

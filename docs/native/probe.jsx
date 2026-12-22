@@ -36,6 +36,15 @@ const SLIDER_CASES = [
   ['Slider marks of its own, wide words at the ends', (L) => <L.Slider label="Volume" defaultValue={ 70 } step={ 10 } marks={ [{ value: 0, label: 'Off' }, { value: 50 }, { value: 100, label: 'Full' }] } marked={ 70 } showValue format={ pct } style={ { width: 280 } } />],
   ['Slider marks, disabled', (L) => <L.Slider label="Stars" min={ 1 } max={ 5 } defaultValue={ 3 } marks disabled style={ { width: 280 } } />],
 ].map(([name, draw]) => [name, draw, { deep: true }]);
+/** WordMe.sh's six note colours (ColorSwatch). */
+const NOTE_COLOURS = [
+  { value: 'paper', name: 'Paper', color: '#FFFFFF' },
+  { value: 'sun', name: 'Sun', color: '#FFEFBA' },
+  { value: 'mint', name: 'Mint', color: '#D8F7E8' },
+  { value: 'sky', name: 'Sky', color: '#D6EEFF' },
+  { value: 'rose', name: 'Rose', color: '#FFDEEA' },
+  { value: 'slate', name: 'Slate', color: '#F2F4F8' },
+];
 
 /** Menu's cases: the docs' sections (links, a divider, a nested group, one closed), sizes, the current page's two marks, actions. */
 const PLACES = [
@@ -154,6 +163,10 @@ const CASES = [
   ['ImageFallback with its own words', (L) => <L.ImageFallback label="Image not available (offline?)" />],
   ...['small', 'medium', 'large'].map((size) => [`ThemeSwatch ${size}`, (L) => <L.ThemeSwatch size={ size } theme="tokyo-neon" />]),
   ['ThemeSwatch a fan of three', (L) => <L.ThemeSwatch size="large" theme={ ['apollo-white', 'paper', 'outworld'] } />],
+  // ColorSwatch (21 Dec 2026, WordMe.sh's note colours): looked inside (each dot, its edge, the chosen one's ring and tick).
+  ['ColorSwatch, a note\'s colours', (L) => <L.ColorSwatch label="Note colour" defaultValue="sun" options={ NOTE_COLOURS } />, { deep: true }],
+  ['ColorSwatch, dark colours with a white tick', (L) => <L.ColorSwatch label="Label colour" defaultValue="ink" options={ [{ value: 'violet', name: 'Violet', color: '#5B3FD9' }, { value: 'ink', name: 'Ink', color: '#1F2329' }] } />, { deep: true }],
+  ['ColorSwatch, its own ink', (L) => <L.ColorSwatch label="Note colour" defaultValue="mint" options={ [{ value: 'mint', name: 'Mint', color: '#D8F7E8', ink: '#0F766E' }] } />, { deep: true }],
   ['OptionCard', (L) => <L.OptionCard title="I need work documented" description="Photos and notes for every job." />],
   ['OptionCard chosen', (L) => <L.OptionCard title="I need work documented" description="Photos and notes for every job." checked onChange={ () => {} } />],
   ['OptionCard chosen, outline', (L) => <L.OptionCard emphasis="outline" title="Weekly" checked onChange={ () => {} } />],

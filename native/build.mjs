@@ -27,6 +27,7 @@
  *   ../src/slider.ts                           ->  src/shared/slider.ts    (Slider: its range, steps, Page Up and Down, marks, words)
  *   ../src/radarChart.ts                       ->  src/shared/radarChart.ts (RadarChart: its axes, rings, labels' places, sizes)
  *   ../src/select.ts                           ->  src/shared/select.ts    (Select: the options' order under their groups, the one it opens on)
+ *   ../src/colorSwatch.ts                      ->  src/shared/colorSwatch.ts (ColorSwatch: the arrow keys' moves, the tick's ink, its sizes)
  *   ../src/components/Calendar/month.ts        ->  src/shared/month.ts     (DateField: a day as YYYY-MM-DD, its month's weeks,
  *                                                 the first day of the week, the names; DateField's calendar.ts's date math)
  *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its words, sizes, speed and 1.5 s hold)
@@ -171,6 +172,7 @@ const outputs = [
   { file: 'slider.ts', text: () => header('src/slider.ts') + read('src/slider.ts') },
   { file: 'radarChart.ts', text: () => header('src/radarChart.ts') + read('src/radarChart.ts') },
   { file: 'select.ts', text: () => header('src/select.ts') + read('src/select.ts') },
+  { file: 'colorSwatch.ts', text: () => header('src/colorSwatch.ts') + read('src/colorSwatch.ts') },
   { file: 'month.ts', text: () => header('src/components/Calendar/month.ts') + read('src/components/Calendar/month.ts') },
   { file: 'download.ts', text: () => header('src/download.ts') + read('src/download.ts') },
   { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },
