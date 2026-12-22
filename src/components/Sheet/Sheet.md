@@ -138,6 +138,7 @@ document.getElementById('app').append(spawn({
 ### Beside the Page
 `side="right"`: it slides in from the window's right edge, its whole height and at most 25rem wide (the whole width on a narrow screen), for a list to look at beside the page, such as a desk's notifications (John, 8 Dec 2026: FieldRun's notifications, "a sidebar swipe over panel"). Its Close sits beside its title, as on every sheet; Esc and a click on the page behind close it too, and focus goes back to the button that opened it.
 
+**The room under it scrolls** (John, 22 Dec 2026, FieldRun's Watchers, image 59: "we still have this huge padding 48px on bottom which is cutting off content... I thought we fixed this??"). The 24 under a sheet's content, and the phone's inset under its home bar, are inside what scrolls, so rows run to the sheet's foot as it scrolls and the last one comes up clear of it. Nothing sits under what scrolls but a footer. It was 48, outside: a tall sheet's rows stopped 48 above its foot, cut. 19 Dec's footer fix had moved it inside for a sheet with a footer only. From the side, 16, as its other edges.
 **A line where it is cut** (John, 20 Dec 2026, FieldRun's notifications, option C: "remove the extra space under the horizontal line", then "YES! C is perfect"). Once what a sheet holds has scrolled, a hairline under its head marks where its rows are cut: right on the cut, with no space under it, 16 in from each side as a row's own hairline. Back at the top it goes, and nothing moves. Every sheet does it, bottom or beside the page; one that holds too little to scroll never shows it. Scroll the list below.
 
 **A notice's row** (John, 12 Dec 2026, FieldRun: "this style is good perfect... document on NURVUS"). What it is about comes first, small and muted, as a mail list puts the sender first, so a list read down its first lines finds a thing by name; when it happened sits at the right of that line. Then what happened, in `semibold` while it is unread (`medium` once read), then up to two lines of detail. An unread one has a dot before the row, in the accent, where Mail and Messages put it, and its name for a screen reader ends "Unread". A notice about nothing in particular starts with what happened. Opening a row marks it read and goes where it points.
@@ -241,7 +242,7 @@ document.getElementById('app').append(Button({ type: 'secondary', icon: 'bell', 
 
 ### A List of Actions
 
-`variant="action"`: a short list, 24 under it instead of 48. With no title, give it a `label`.
+`variant="action"`: a short list. With no title, give it a `label`.
 
 ```jsx
 import React from 'react';

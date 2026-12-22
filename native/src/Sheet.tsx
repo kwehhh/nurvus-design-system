@@ -18,7 +18,7 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
   title?: React.ReactNode;
   /** Its name for screen readers when it has no title ("Share this run"). */
   label?: string;
-  /** modal: a task in a sheet, up to 92% of the screen, 48 below its content. action: a short list of actions, 24 below. */
+  /** modal: a task in a sheet, up to 92% of the screen. action: a short list of actions. Both keep 24 under their content, inside what scrolls (22 Dec 2026). */
   variant?: SheetVariant;
   /**
    * Where it comes in from. bottom: it rises from the foot. right: it slides in from the window's right edge, its
@@ -41,8 +41,8 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
 }
 
 // Sheet.scss: over everything, the page behind dimmed (black at 30%) and closing it on a press. At the foot: as wide as
-// the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides, 48 under the content (24 for a
-// list of actions) plus the phone's inset under its home bar; a 1px edge but at the foot, 12 corners at the top, the
+// the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides, 24 under the content, inside what scrolls
+// with it, plus the phone's inset under its home bar (John, 22 Dec 2026: the 48 outside it cut rows off); a 1px edge but at the foot, 12 corners at the top, the
 // page colour, NURVUS's xl shadow; the handle 48 x 4, round, border-strong, 16 above the title; the title in the title
 // role, 16 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
 // (plus the insets), the edge but at the right, 12 corners at the left, Close beside the title, 16 under. It rises (or
@@ -107,8 +107,8 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
           style={ [
             { zIndex: 1, width: '100%', backgroundColor: colors.bg, borderColor: colors.border, borderWidth: 1, boxShadow: shadows.xl, transform: [move] } as ViewStyle,
             right
-              ? { maxWidth: 400, height: '100%', paddingTop: 16 + insets.top, paddingHorizontal: 16, paddingBottom: 16 + insets.bottom, borderRightWidth: 0, borderTopLeftRadius: 12, borderBottomLeftRadius: 12 }
-              : { maxWidth: 640, maxHeight: height * 0.92, paddingTop: 8, paddingHorizontal: 16, paddingBottom: (footer || variant === 'action' ? 24 : 48) + insets.bottom, borderBottomWidth: 0, borderTopLeftRadius: 12, borderTopRightRadius: 12 },
+              ? { maxWidth: 400, height: '100%', paddingTop: 16 + insets.top, paddingHorizontal: 16, paddingBottom: footer ? 16 + insets.bottom : 0, borderRightWidth: 0, borderTopLeftRadius: 12, borderBottomLeftRadius: 12 }
+              : { maxWidth: 640, maxHeight: height * 0.92, paddingTop: 8, paddingHorizontal: 16, paddingBottom: footer ? 24 + insets.bottom : 0, borderBottomWidth: 0, borderTopLeftRadius: 12, borderTopRightRadius: 12 },
             style,
           ] }
           { ...restProps }
@@ -128,7 +128,7 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
              cut, no space under it; clear at the top. What scrolls starts 15 under it, so its content stays 16 down. */ }
           <View testID="nurvus-sheet-line" style={ { height: 1, marginTop: -16, backgroundColor: scrolled ? colors.border : 'transparent' } } />
           { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
-          <ScrollView onScroll={ (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -16, marginBottom: -4 }] } contentContainerStyle={ { paddingHorizontal: 16, paddingTop: 15, paddingBottom: (footer ? 16 : 0) + 4 } }>{ children }</ScrollView>
+          <ScrollView onScroll={ (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -16, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: 16, paddingTop: 15, paddingBottom: footer ? 16 + 4 : (right ? 16 : 24) + insets.bottom } }>{ children }</ScrollView>
           { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width, or stack when they don't fit (footer.tsx). */ }
           { footer ? (
             <Footer testID="nurvus-sheet-footer" footer={ footer } gap={ 12 } pad={ 16 } style={ { marginHorizontal: -16, paddingHorizontal: 16, paddingTop: 16, borderTopWidth: 1, borderColor: colors.border } } />
