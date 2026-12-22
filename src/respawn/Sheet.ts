@@ -81,24 +81,20 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
           if (events && (events as any).keydown) (events as any).keydown(event, node);
         },
       },
-      children: side === 'right'
-        ? [
-          {
-            className: 'sheet-head',
-            children: [
-              title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : { tag: 'span' },
-              Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => current.onClose?.() }),
-            ],
-          },
-          body(children),
-          footer ? { className: 'sheet-footer', children: footer } : null,
-        ]
-        : [
-          { className: 'sheet-handle', 'aria-hidden': 'true' },
-          title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : null,
-          body(children),
-          footer ? { className: 'sheet-footer', children: footer } : null,
-        ],
+      // A Close you can see, beside its title, on every sheet (Patterns › Actions, rule 8; John, 22 Dec 2026: "for a11y
+      // rules, all modals popovers need a close button"). It was a side sheet's alone.
+      children: [
+        side === 'right' ? null : { className: 'sheet-handle', 'aria-hidden': 'true' },
+        {
+          className: 'sheet-head',
+          children: [
+            title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : { tag: 'span' },
+            Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => current.onClose?.() }),
+          ],
+        },
+        body(children),
+        footer ? { className: 'sheet-footer', children: footer } : null,
+      ],
     });
   };
 

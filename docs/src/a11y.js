@@ -307,7 +307,7 @@ export const COMPONENT_A11Y = {
     meets: {
       '1.3.1': 'A dialog named by its title (or label), with aria-modal.',
       '2.1.1': 'Tab reaches everything in it.',
-      '2.1.2': 'Esc closes it and focus goes back: nothing holds the keyboard.',
+      '2.1.2': 'Its Close (a button you can see, beside its title), Esc and a click on the page behind close it, and focus goes back: nothing holds the keyboard.',
       '2.3.3': 'It appears at once when the system asks for less motion.',
       '2.4.3': 'Opening moves focus into it, Tab stays inside, and closing gives focus back to the button that opened it.',
     },

@@ -93,18 +93,13 @@ export default function Sheet({
         { ...restProps }
         onKeyDown={ (e) => { dialogKeydown(e.nativeEvent, e.currentTarget, onClose); onKeyDown?.(e); } }
       >
-        { side === 'right' ? (
-          // Nothing at its foot says how to leave it: Close, beside its title.
-          <div className="sheet-head">
-            { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : <span /> }
-            <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
-          </div>
-        ) : (
-          <>
-            <div className="sheet-handle" aria-hidden="true" />
-            { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : null }
-          </>
-        ) }
+        { side === 'right' ? null : <div className="sheet-handle" aria-hidden="true" /> }
+        { /* A Close you can see, beside its title, on every sheet (Patterns › Actions; John, 22 Dec 2026: "for a11y
+             rules, all modals popovers need a close button"). It was a side sheet's alone. */ }
+        <div className="sheet-head">
+          { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : <span /> }
+          <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
+        </div>
         <div className="sheet-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
         { footer ? <div ref={ foot.ref } className="sheet-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
       </div>

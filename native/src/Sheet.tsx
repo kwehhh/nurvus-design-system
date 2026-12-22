@@ -86,7 +86,7 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
   const right = side === 'right';
   const named = typeof title === 'string' ? title : label;
   const heading = title ? (
-    <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [typeStyle('title', width, fonts), { color: colors.text }, right ? { flex: 1 } : { marginBottom: 16 }] }>{ title }</RNText>
+    <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [typeStyle('title', width, fonts), { color: colors.text }, { flex: 1 }] }>{ title }</RNText>
   ) : null;
   const move = right
     ? { translateX: shown.interpolate({ inputRange: [0, 1], outputRange: [width, 0] }) }
@@ -113,19 +113,16 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
           ] }
           { ...restProps }
         >
-          { right ? (
-            // Nothing at its foot says how to leave it: Close, beside its title.
-            <View style={ { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 } }>
-              { heading ?? <View style={ { flex: 1 } } /> }
-              <Button type="ghost" tone="muted" icon="close" accessibilityLabel="Close" onPress={ () => onClose?.() } />
-            </View>
-          ) : (
-            <>
-              { /* Says "this is a sheet"; it is drawn, not dragged. */ }
-              <View importantForAccessibility="no" accessibilityElementsHidden style={ { width: 48, height: 4, marginBottom: 16, alignSelf: 'center', borderRadius: 9999, backgroundColor: colors['border-strong'] } } />
-              { heading }
-            </>
+          { right ? null : (
+            // Says "this is a sheet"; it is drawn, not dragged.
+            <View importantForAccessibility="no" accessibilityElementsHidden style={ { width: 48, height: 4, marginBottom: 16, alignSelf: 'center', borderRadius: 9999, backgroundColor: colors['border-strong'] } } />
           ) }
+          { /* A Close you can see, beside its title, on every sheet (Patterns › Actions; John, 22 Dec 2026: "for a11y
+             rules, all modals popovers need a close button"). It was a side sheet's alone. */ }
+          <View style={ { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 } }>
+            { heading ?? <View style={ { flex: 1 } } /> }
+            <Button type="ghost" tone="muted" icon="close" accessibilityLabel="Close" onPress={ () => onClose?.() } />
+          </View>
           { /* A hairline where what scrolls is cut, once it has scrolled (John, 20 Dec 2026, FieldRun's notifications: "YES! C
              is perfect"): it takes the 16 under the head, so it sits at the head's foot, 16 in from each side, right on the
              cut, no space under it; clear at the top. What scrolls starts 15 under it, so its content stays 16 down. */ }

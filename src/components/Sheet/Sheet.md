@@ -1,7 +1,7 @@
 A panel that rises from the foot of the screen over the page (or, with `side="right"`, slides in beside it), for a short task that belongs to the page under it: request changes, give a run back, pick one of a few actions. For a task that needs the whole screen, a [FullPageModal](#/Components/FullPageModal).
 
 ### A Short Task
-It is a modal dialog: focus moves into it, Tab stays inside, Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The page behind stops scrolling. A tall one scrolls inside, from edge to edge of the sheet with its content 16 in, so a focus ring or a row's hover fill by the side is never cut off (John, 19 Dec 2026, of FieldRun: "why is focus clipped on here?").
+It is a modal dialog: focus moves into it, Tab stays inside, its Close (beside its title, on every sheet), Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The Close is there because Esc and a click behind can't be seen, and a phone has neither ([Patterns → Actions](#/Patterns/Actions), rule 8; John, 22 Dec 2026: "all modals popovers need a close button"). The page behind stops scrolling. A tall one scrolls inside, from edge to edge of the sheet with its content 16 in, so a focus ring or a row's hover fill by the side is never cut off (John, 19 Dec 2026, of FieldRun: "why is focus clipped on here?").
 
 Its buttons go in its `footer`: the way out on the left, the action on the right, sharing the width, each at least its own width (stacked when they don't fit side by side: Two That Don't Fit Side by Side, below), pinned under a hairline while the rest scrolls, so both stay in reach with the keyboard up too ([Patterns → Actions](#/Patterns/Actions); John, 19 Dec 2026, of FieldRun's Edit Details, option C2: "YES C2 works"). The sheet's 48 under its content becomes 24 under the buttons.
 ```jsx
@@ -136,7 +136,7 @@ document.getElementById('app').append(spawn({
 ```
 
 ### Beside the Page
-`side="right"`: it slides in from the window's right edge, its whole height and at most 25rem wide (the whole width on a narrow screen), for a list to look at beside the page, such as a desk's notifications (John, 8 Dec 2026: FieldRun's notifications, "a sidebar swipe over panel"). Nothing at its foot says how to leave it, so a Close sits beside its title; Esc and a click on the page behind close it too, and focus goes back to the button that opened it.
+`side="right"`: it slides in from the window's right edge, its whole height and at most 25rem wide (the whole width on a narrow screen), for a list to look at beside the page, such as a desk's notifications (John, 8 Dec 2026: FieldRun's notifications, "a sidebar swipe over panel"). Its Close sits beside its title, as on every sheet; Esc and a click on the page behind close it too, and focus goes back to the button that opened it.
 
 **A line where it is cut** (John, 20 Dec 2026, FieldRun's notifications, option C: "remove the extra space under the horizontal line", then "YES! C is perfect"). Once what a sheet holds has scrolled, a hairline under its head marks where its rows are cut: right on the cut, with no space under it, 16 in from each side as a row's own hairline. Back at the top it goes, and nothing moves. Every sheet does it, bottom or beside the page; one that holds too little to scroll never shows it. Scroll the list below.
 
