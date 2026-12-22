@@ -202,8 +202,11 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     left: 0;
   }
 
-  // A while after a move the copy's layer is made again, drawn fresh at the photo's new size (src/imageViewerMotion.ts).
-  .image-viewer-stage[data-fresh] .image-viewer-copy { display: none; }
+  // A while after a move the copy's layer is made again, drawn fresh at the photo's new size; while the photo itself moves
+  // (data-moving="true": a zoom out, far in, or far away) the copy is put away, and made again as it stops
+  // (src/imageViewerMotion.ts).
+  .image-viewer-stage[data-fresh] .image-viewer-copy,
+  .image-viewer-stage[data-moving="true"] .image-viewer-copy { display: none; }
 
   .image-viewer-copy .image-viewer-layers * { visibility: hidden; }
   .image-viewer-copy .image-viewer-layers img { visibility: visible; }

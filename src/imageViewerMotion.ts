@@ -10,7 +10,8 @@
 // a click or Fit came 100 to 370 ms late. So the photo is drawn twice: the photo itself, as before, and after it a copy
 // in a layer of its own (will-change), drawn ahead while the photo is still (opacity 0 is not drawn on the screen, but it
 // is kept ready). While the photo moves (the stage carries data-moving) the copy is shown and the photo hidden: the copy
-// is only moved and scaled as it was drawn (a little soft while zooming in), and nothing waits for a decode. Still again,
+// is only moved and scaled as it was drawn (a little soft while zooming in), and nothing waits for a decode; a zoom out,
+// a zoom far in or a move far away goes with the photo itself, as before (copyFor, below). Still again,
 // the photo is shown and the copy hidden in one frame: the browser shows that frame once the photo is drawn, so the copy
 // stays until then, and the photo at rest is drawn as before, in the same place and size. (To the pixel it can differ
 // where the browser now keeps a different decode of the picture, as the viewer before differs from itself with less
@@ -55,6 +56,17 @@ const FRESH_AFTER = 250;
 /** How far a move may zoom in on the moving copy (times the size it began at) before the photo itself takes over. */
 const COPY_REACH = 4;
 
+/** A move zoomed out below this share of the largest size it had goes with the photo itself (none zooms out on the copy). */
+const COPY_OUT = 0.995;
+
+/** A part of the photo, in the stage's own px at Fit (left, top, right, bottom). */
+interface Seen { l: number; t: number; r: number; b: number }
+/** The part of the photo in view at a view, in the stage's px at Fit. */
+const seen = (v: ImageView, el: HTMLElement): Seen => ({ l: -v.x / v.scale, t: -v.y / v.scale, r: (el.clientWidth - v.x) / v.scale, b: (el.clientHeight - v.y) / v.scale });
+/** A part grown by the stage's width and height (as seen at a view) on every side. */
+const around = (a: Seen, v: ImageView, el: HTMLElement): Seen => { const w = el.clientWidth / v.scale; const h = el.clientHeight / v.scale; return { l: a.l - w, t: a.t - h, r: a.r + w, b: a.b + h }; };
+const inside = (a: Seen, b: Seen) => a.l >= b.l - 0.5 && a.t >= b.t - 0.5 && a.r <= b.r + 0.5 && a.b <= b.b + 0.5;
+
 const reduced = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
@@ -72,7 +84,9 @@ export function viewerMotion({ stage, root, draw, beforeMove }: MotionOptions, s
   let from = start;
   let to = start;
   let began = 0;
-  let reach = 0;
+  let began0 = 0;
+  let peak = 0;
+  let room: Seen | null = null;
   let frame = 0;
   let still: ReturnType<typeof setTimeout> | undefined;
   let fresh: ReturnType<typeof setTimeout> | undefined;
@@ -83,11 +97,16 @@ export function viewerMotion({ stage, root, draw, beforeMove }: MotionOptions, s
   // Moving: the stage carries data-moving from the first change to STILL_AFTER after the last frame drawn: "copy" when the
   // moving copy is ready to be shown in the photo's place (its pictures loaded), "true" when it is not (then the photo
   // itself moves, as before).
-  const moving = () => {
+  const moving = (next: ImageView) => {
     const el = stage();
     if (!el) return;
     unfresh(el);
-    if (!el.hasAttribute('data-moving')) { el.setAttribute('data-moving', beforeMove?.() ? 'copy' : 'true'); reach = shown.scale * COPY_REACH; }
+    if (!el.hasAttribute('data-moving')) {
+      began0 = shown.scale;
+      peak = shown.scale;
+      room = around(seen(shown, el), shown, el);
+      el.setAttribute('data-moving', copyFor(next, el) && beforeMove?.() ? 'copy' : 'true');
+    } else if (el.getAttribute('data-moving') === 'copy' && !copyFor(next, el)) el.setAttribute('data-moving', 'true');
     clearTimeout(still);
     still = undefined;
   };
@@ -111,13 +130,22 @@ export function viewerMotion({ stage, root, draw, beforeMove }: MotionOptions, s
       freshFrame = raf(() => { freshFrame = raf(() => { freshFrame = 0; el.removeAttribute('data-fresh'); }); });
     }, FRESH_AFTER);
   };
-  // Zoomed in past COPY_REACH times the size the move began at, the photo itself takes over until the move ends (the copy
-  // stays where it was, unseen, till then): the browser draws the copy again at the new size and doesn't wait for it, and
-  // on Image Diff's 1179 × 30411 page, the slider taken to 20 times and back left parts of it undrawn in 2 to 4 frames.
-  // The photo, drawn again, may come a frame or more late, as before; never blank.
+  // The copy only pans, and zooms in up to COPY_REACH times the size the move began at. A move that zooms out (from the
+  // start, or once it turns: COPY_OUT below the largest size it had), or in past COPY_REACH, goes with the photo itself
+  // until it ends; the copy stays where it was, unseen, till then. On the copy, the browser draws it again at each new
+  // size and doesn't wait for it: in Chromium 143, zooming out after a drag on Image Diff's 2880 × 11334 page drew it
+  // again every frame, ran out of memory for it and left the whole screen blank or half drawn in 7 to 14 frames; on the
+  // 1179 × 30411 page the slider taken to 20 times and back left parts of it undrawn in 2 to 4. The photo itself may come
+  // a frame or more late, as before 21 Dec 2026, but never blank: the browser waits for it.
+  // Whether the copy can show a view: no further in than COPY_REACH, not zoomed out, and only what it has drawn, the
+  // part in view as the move began and a stage's width and height round it (room). A press on the minimap far away, on
+  // Image Diff's 1179 × 30411 page, showed the copy half drawn in Chromium 143.
+  const copyFor = (v: ImageView, el: HTMLElement) => v.scale <= began0 * COPY_REACH && v.scale >= peak * COPY_OUT && !!room && inside(seen(v, el), room);
   const watch = () => {
     const el = stage();
-    if (el && shown.scale > reach && el.getAttribute('data-moving') === 'copy') el.setAttribute('data-moving', 'true');
+    if (!el || el.getAttribute('data-moving') !== 'copy') return;
+    peak = Math.max(peak, shown.scale);
+    if (!copyFor(shown, el)) el.setAttribute('data-moving', 'true');
   };
   const rest = () => { clearTimeout(still); still = undefined; stage()?.removeAttribute('data-moving'); draw(shown); };
   const settle = () => {
@@ -127,10 +155,12 @@ export function viewerMotion({ stage, root, draw, beforeMove }: MotionOptions, s
       if (frame) return;
       const el = stage();
       if (!el) return;
+      // The copy again where the photo is (it may have been left behind), then drawn fresh: put away while the photo itself
+      // moved, it is drawn fresh as it comes back.
+      const away = el.getAttribute('data-moving') === 'true';
       el.removeAttribute('data-moving');
-      // The copy again where the photo is (it may have been left behind), then drawn fresh.
       draw(shown);
-      refresh();
+      if (!away) refresh();
     }, STILL_AFTER);
   };
   const tick = () => {
@@ -145,7 +175,7 @@ export function viewerMotion({ stage, root, draw, beforeMove }: MotionOptions, s
   return {
     go(next, kind) {
       to = next;
-      if (kind !== 'jump') moving();
+      if (kind !== 'jump') moving(next);
       if (eases(kind, root())) {
         // From where it is drawn now, the whole ease again, as a CSS transition given a new end does; a glide (a new place
         // every frame) a little way in, GLIDE_START, so each frame still moves it.
