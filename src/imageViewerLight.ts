@@ -4,7 +4,8 @@
 // Made once per picture, in a worker (22 Dec 2026, measured on Image Diff's 1179 × 28980 page): fetched again (from the
 // browser's cache), opened at the copy's size (createImageBitmap) and saved as a PNG, in 0.3 to 0.6 s; meanwhile the
 // page's frames came on time in Chrome and Safari's engine (the longest gap 9 and 18 ms; made on the page itself, the
-// longest was 224 and 246 ms). A browser with no worker or OffscreenCanvas makes it on the page, once. A picture
+// longest was 224 and 246 ms). Firefox opens it on the page and hands it to the worker (opensOnPage, below). A browser
+// with no worker or OffscreenCanvas makes it on the page, once. A picture
 // another site serves without CORS can't be read, so it gets none and is drawn as before. The copy is a lossless PNG of
 // the same picture with fewer px: in Chrome, 2.2 of 255 a colour off sharp's Lanczos on average, as fine as the screen
 // draws it zoomed out.
@@ -24,18 +25,19 @@ const making = new Map<string, Promise<Light | null>>();
 /** Pictures that need none (LIGHT_OVER px or under) or whose copy could not be made: not asked again. */
 const none = new Set<string>();
 
-// The worker, as text: no file of its own to serve, so it works in any app. Fetches the picture, opens it at the copy's
-// size and saves that as a PNG.
+// The worker, as text: no file of its own to serve, so it works in any app. Fetches the picture (or is handed it opened,
+// in Firefox), opens it at the copy's size and saves that as a PNG.
 const WORKER = `self.onmessage = async (e) => {
-  const { id, url, w, h } = e.data;
+  const { id, url, opened, w, h } = e.data;
   try {
-    const blob = await (await fetch(url)).blob();
-    const bitmap = await createImageBitmap(blob, { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' });
+    const bitmap = await createImageBitmap(opened || await (await fetch(url)).blob(), { resizeWidth: w, resizeHeight: h, resizeQuality: 'high' });
+    if (opened) opened.close();
     const canvas = new OffscreenCanvas(w, h);
     canvas.getContext('2d').drawImage(bitmap, 0, 0);
     bitmap.close();
     self.postMessage({ id, blob: await canvas.convertToBlob({ type: 'image/png' }) });
   } catch (error) {
+    if (opened) opened.close();
     self.postMessage({ id, error: String(error) });
   }
 };`;
@@ -68,14 +70,30 @@ const startWorker = (): Worker | null => {
   return worker;
 };
 
-const inWorker = (url: string, w: number, h: number): Promise<Blob | null> | null => {
+// Firefox (Gecko) only: there the worker opening the picture's file (createImageBitmap of a Blob) held the page's own
+// code up for as long as that took, frames and timers alike (Image Diff's 1179 × 28980 and 2880 × 10518 pages, 22 Dec
+// 2026: 230 to 250 ms, once per picture), while the page opens it out of the way (<img>.decode()). So there the page
+// opens it and hands it over (an ImageBitmap, moved, not copied), and the worker only shrinks and saves it: the longest
+// frame 11 to 12 ms, the copy the same to the last px. Chrome and Safari's engine keep the worker's way: handed over,
+// their page was held up 36 to 108 ms. Gecko is told by a property only it has.
+const opensOnPage = (): boolean => typeof window !== 'undefined' && 'mozInnerScreenX' in window;
+
+/** The picture opened on the page (null if it can't be: the worker fetches it instead). */
+const openedOnPage = (img: HTMLImageElement): Promise<ImageBitmap | null> =>
+  (typeof img.decode === 'function' ? img.decode() : Promise.resolve()).then(() => createImageBitmap(img)).catch(() => null);
+
+const inWorker = (img: HTMLImageElement, url: string, w: number, h: number): Promise<Blob | null> | null => {
   const wk = startWorker();
   if (!wk) return null;
-  return new Promise((resolve) => {
+  const ask = (opened: ImageBitmap | null) => new Promise<Blob | null>((resolve) => {
+    // The worker failed while the page opened the picture (onerror): no copy, as for a worker that never started.
+    if (worker !== wk) { opened?.close(); resolve(null); return; }
     asked += 1;
     waiting.set(asked, resolve);
-    wk.postMessage({ id: asked, url, w, h });
+    if (opened) wk.postMessage({ id: asked, opened, w, h }, [opened]);
+    else wk.postMessage({ id: asked, url, w, h });
   });
+  return opensOnPage() ? openedOnPage(img).then(ask) : ask(null);
 };
 
 // On the page, for a browser with no worker or OffscreenCanvas: the picture already opened, drawn at the copy's size.
@@ -133,7 +151,7 @@ export function makeLight(img: HTMLImageElement): Promise<Light | null> {
   }
   const w = img.naturalWidth;
   const h = img.naturalHeight;
-  const away = inWorker(img.currentSrc || img.src, size.w, size.h);
+  const away = inWorker(img, img.currentSrc || img.src, size.w, size.h);
   const job = (away ?? onPage(img, size.w, size.h)).then((blob): Promise<Light | null> | null => {
     if (!blob) return null;
     const url = URL.createObjectURL(blob);

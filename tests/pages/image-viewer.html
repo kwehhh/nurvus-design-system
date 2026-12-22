@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImageViewer · stress</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="/dist/respawn.js"></script>
+<script>
+  // ?pictures=phone-page,desk-page (from tests/.cache/pictures); ?open opens it at the first at once. window.viewer is
+  // the Respawn ImageViewer: viewer.update({ index: 0 }) opens it.
+  const q = new URLSearchParams(location.search);
+  const pictures = (q.get('pictures') || 'phone-page').split(',');
+  const viewer = nurvusRespawn.ImageViewer({
+    images: pictures.map((name) => ({ src: `/pictures/${name}.png`, alt: name, caption: name })),
+    index: q.has('open') ? 0 : null,
+    label: 'Stress test pictures',
+    onIndexChange: (index) => viewer.update({ index }),
+    onClose: () => viewer.update({ index: null }),
+  });
+  window.viewer = viewer;
+  document.getElementById('app').append(viewer);
+</script>
+</body>
+</html>

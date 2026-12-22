@@ -61,7 +61,8 @@
     "docs": "npm run build:tokens && vite --config docs/vite.config.js",
     "docs:build": "npm run build:tokens && vite build --config docs/vite.config.js",
     "build:types": "tsc -p tsconfig.build.json && node tools/clean-types.mjs",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "test:stress": "npm --prefix tests ci --no-audit --no-fund --silent && npm --prefix tests test"
   },
   "files": [
     "dist",
