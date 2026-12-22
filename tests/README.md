@@ -1,7 +1,7 @@
 # NURVUS stress tests
 
-Components under the heaviest realistic use, in Chrome, Firefox and Safari's engine (WebKit): does the page ever
-wait? Started 22 Dec 2026 with the ImageViewer's lighter copy. They have their own `package.json`, so the package and
+Components under the heaviest realistic use, in Chrome, Firefox and Safari's engine (WebKit, as a desk window and as
+an iPhone 15): does the page ever wait, or warn? Started 22 Dec 2026 with the ImageViewer's lighter copy. They have their own `package.json`, so the package and
 the docs build are untouched.
 
 ## Run them
@@ -13,13 +13,15 @@ npm run test:stress     # installs the tests' one package, builds NURVUS if src/
 ```
 
 Or from `tests/`: `npm ci` once, then `npx playwright test`, `npx playwright test --project=firefox`, `-g "desk-page"`.
+Projects: `chrome`, `firefox`, `webkit` (a 1440 × 820 window) and `iphone` (WebKit as an iPhone 15).
 `SKIP_BUILD=1` never builds; `NURVUS_STRESS_PORT` moves the tests' server (default 4296). The browsers are
 Playwright's: `npx playwright install chromium firefox webkit` if they are missing.
 
 ## How a stress test works
 
 1. A test page (`pages/`) shows the component with the biggest inputs it really gets: whole-page screenshots of
-   1179 × 28,980 and 2880 × 10,518 px (`support/pictures.mjs` draws them, with fine detail, into `.cache/`).
+   1179 × 28,980 and 2880 × 10,518 px (`support/pictures.mjs` draws them, with fine detail, into `.cache/`). The
+   Respawn component is used as is (`dist/respawn.js`); the React one with React from NURVUS's own devDependency.
 2. The page is left at rest, then the test does what a person does (here: opens the picture).
 3. `watchFrames` times every frame and a timer asking to run every 4 ms. A frame late means the screen stuck; the
    timer late means the page's own code was held up, so a click or a key would wait too.
@@ -35,7 +37,13 @@ The measurements go in the report beside each test (`longest: frame … ms, time
 - `stress/image-viewer-light.spec.mjs`: each picture opened, its lighter copy made and drawn; Firefox's copy the same
   to the last px as the worker's way; the calibration (Firefox made to use the worker's way: 206–212 ms).
   - Measured 22 Dec 2026, 4 runs each, this Mac: Firefox 14–22 ms; Chrome 38–46 ms (close to the line);
-    **WebKit 80–119 ms: known**, from the huge picture's first drawing, not the copy; marked `test.fail` until fixed.
+    **WebKit 80–119 ms (as an iPhone, up to 217 ms): known**, from the huge picture's first drawing, not the copy;
+    marked `test.fail` until fixed.
+
+- `stress/image-viewer-size-watch.spec.mjs` (React): the layers changed 20 times as a row comes and goes under the
+  photo (Image Diff's Highlight on a phone): no "ResizeObserver loop". Before the one size watcher (22 Dec 2026):
+  Firefox 20 in 20, Chrome 4 in 20; after: 0 in all four. The calibration makes a new watcher at each change from the
+  page and sees them again (Firefox 20, Chrome 4); WebKit gives none on this page even so, and skips it.
 
 Timings are this Mac's (Apple silicon). Another machine (GitHub's Linux runners) needs its own measured budget
 before these run there.

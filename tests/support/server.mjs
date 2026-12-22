@@ -1,5 +1,5 @@
 // The stress tests' web server: NURVUS as built (dist/ at /dist/), the test pages (tests/pages at /pages/) and the
-// pictures (tests/.cache/pictures at /pictures/, cached as a site would). Usage: node support/server.mjs <port>
+// pictures (tests/.cache/pictures at /pictures/, cached as a site would), React (/vendor/). Usage: node support/server.mjs <port>
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +10,9 @@ const ROOTS = {
   '/dist/': path.resolve(HERE, '..', '..', 'dist'),
   '/pages/': path.resolve(HERE, '..', 'pages'),
   '/pictures/': path.resolve(HERE, '..', '.cache', 'pictures'),
+  // React for the React components' pages: the one NURVUS is built and tested with (its devDependency), as UMD files.
+  '/vendor/react/': path.resolve(HERE, '..', '..', 'node_modules', 'react', 'umd'),
+  '/vendor/react-dom/': path.resolve(HERE, '..', '..', 'node_modules', 'react-dom', 'umd'),
 };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const port = Number(process.argv[2] || 4296);

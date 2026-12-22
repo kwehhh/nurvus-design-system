@@ -23,6 +23,11 @@ const hash = (a, b, c) => {
 };
 const GREYS = [255, 255, 255, 214, 160, 96, 40, 24];
 
+/** Small ones, for what a huge picture would slow down. */
+export const SMALL = {
+  card: { w: 400, h: 300 },
+};
+
 /** A screenshot-like page: lines of text 24 px apart, a coloured block every 1200 px, a margin of 48 px. */
 function page(w, h, seed) {
   const row = Buffer.alloc(w * 4);
@@ -52,7 +57,7 @@ function page(w, h, seed) {
 export function makePictures() {
   fs.mkdirSync(PICTURES, { recursive: true });
   const since = fs.statSync(fileURLToPath(import.meta.url)).mtimeMs;
-  Object.entries(BIG).forEach(([name, { w, h }], i) => {
+  Object.entries({ ...BIG, ...SMALL }).forEach(([name, { w, h }], i) => {
     const file = path.join(PICTURES, `${name}.png`);
     if (fs.existsSync(file) && fs.statSync(file).mtimeMs > since) return;
     fs.writeFileSync(file, page(w, h, i + 1));

@@ -379,10 +379,21 @@ export default function ImageViewer({
   }, [open, index, missing]);
 
   // The stage's size, as it is laid out and whenever it changes (a window resized, the controls wrapping): the layers'
-  // box is placed by it, and the percent of the photo's own size read from it.
+  // box is placed by it, and the percent of the photo's own size read from it. One size watcher for the viewer's life,
+  // moved only when the stage itself is another element (22 Dec 2026): made anew each time the layers changed, a watcher
+  // that started while the browser was handing out sizes (Image Diff's Highlight: the layers change as a row appears
+  // under the photo, the stage 40 px shorter) made it warn "ResizeObserver loop completed with undelivered
+  // notifications", its size a frame late (Firefox each time, Chrome 4 in 20, WebKit as an iPhone 10 in 20 runs). A
+  // change now only reads the stage again.
+  const sizeWatch = useRef<{ watch: ResizeObserver; read: () => void; on: Element | null } | null>(null);
+  useEffect(() => () => { sizeWatch.current?.watch.disconnect(); sizeWatch.current = null; }, []);
   useEffect(() => {
     const stage = stageRef.current;
-    if (!open || !stage) return undefined;
+    const held = sizeWatch.current;
+    if (!open || !stage) {
+      if (held?.on) { held.watch.unobserve(held.on); held.on = null; }
+      return undefined;
+    }
     const read = () => {
       const { top, width, height } = stage.getBoundingClientRect();
       setStageSize((s) => (s.w === width && s.h === height ? s : { w: width, h: height }));
@@ -399,9 +410,14 @@ export default function ImageViewer({
       window.addEventListener('resize', read);
       return () => window.removeEventListener('resize', read);
     }
-    const watch = new ResizeObserver(read);
-    watch.observe(stage);
-    return () => watch.disconnect();
+    const w = held ?? (sizeWatch.current = { watch: new ResizeObserver(() => sizeWatch.current?.read()), read, on: null });
+    w.read = read;
+    if (w.on !== stage) {
+      if (w.on) w.watch.unobserve(w.on);
+      w.watch.observe(stage);
+      w.on = stage;
+    }
+    return undefined;
   }, [open, layered, index, all, missing]);
 
   // After every render: the photo and its copy placed where the motion has it (React leaves their transform alone), the

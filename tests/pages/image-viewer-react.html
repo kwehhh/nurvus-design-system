@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImageViewer (React) · stress</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="/vendor/react/react.production.min.js"></script>
+<script src="/vendor/react-dom/react-dom.production.min.js"></script>
+<script>window.react = window.React; window['react-dom'] = window.ReactDOM; // the names dist/index.js asks for</script>
+<script src="/dist/index.js"></script>
+<script>
+  // The React ImageViewer as Image Diff uses it: a layer over the photo, and controls under it. window.toggle() does what
+  // Image Diff's Highlight did (22 Dec 2026): the layers go while the new one is worked out and come back a moment later,
+  // and a row of text appears in the controls, so the stage gets shorter (on a phone); toggled again, back.
+  // ?old-watcher: the page itself also makes a new size watcher on the stage each time, as the viewer did before 22 Dec
+  // 2026 (the calibration).
+  const h = React.createElement;
+  const OLD = new URLSearchParams(location.search).has('old-watcher');
+  window.addEventListener('error', (e) => console.error(e.message)); // a ResizeObserver loop is an error event, not thrown
+  function App() {
+    const [mode, setMode] = React.useState('slide');
+    const [ready, setReady] = React.useState(true);
+    React.useEffect(() => {
+      window.toggle = () => { setMode((m) => (m === 'slide' ? 'highlight' : 'slide')); setReady(false); setTimeout(() => setReady(true), 30); };
+    }, []);
+    React.useEffect(() => {
+      if (!OLD) return undefined;
+      const watch = new ResizeObserver(() => {});
+      watch.observe(document.querySelector('.image-viewer-stage'));
+      return () => watch.disconnect();
+    }, [mode, ready]);
+    const layers = ready ? [h('img', { key: mode, src: '/pictures/card.png', alt: '', style: { position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.5 } })] : [];
+    const controls = h('div', null,
+      h('button', { type: 'button', onClick: () => window.toggle() }, mode === 'slide' ? 'Highlight' : 'Slide'),
+      mode === 'highlight' ? h('div', { style: { height: '40px' } }, '1,200 of 120,000 pixels changed (1.00%)') : null);
+    return h(ui.ImageViewer, { images: [{ src: '/pictures/card.png', alt: 'card' }], index: 0, label: 'Stress', controls, onIndexChange: () => {}, onClose: () => {} }, ...layers);
+  }
+  ReactDOM.render(h(App), document.getElementById('app'));
+</script>
+</body>
+</html>

@@ -19,5 +19,6 @@ export default defineConfig({
     { name: 'chrome', use: { ...devices['Desktop Chrome'], viewport } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport } },
     { name: 'webkit', use: { ...devices['Desktop Safari'], viewport } },
+    { name: 'iphone', use: { ...devices['iPhone 15'] } }, // WebKit as an iPhone: touch, its screen, 3 px per px
   ],
 });

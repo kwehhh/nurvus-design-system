@@ -39,11 +39,11 @@ async function asBefore(page) {
 }
 
 for (const [picture, { w, h }] of Object.entries(BIG)) {
-  test(`${picture} (${w} × ${h}) opened: no frame or timer waits over ${BUDGET} ms, its lighter copy made and drawn`, async ({ page }, info) => {
+  test(`${picture} (${w} × ${h}) opened: no frame or timer waits over ${BUDGET} ms, its lighter copy made and drawn`, async ({ page, browserName }, info) => {
     // Known, 22 Dec 2026, not the copy being made (WebKit makes it in the worker, 18 ms at most): WebKit's page waits
     // 83–206 ms as the huge picture is first drawn and about 60 ms as its copy takes over (as bare pictures, 18 to 120 ms
     // by how they are laid out). Being found out; this test says so (an unexpected pass) once it no longer waits.
-    test.fail(info.project.name === 'webkit', 'WebKit waits as a huge picture is first drawn: known, being found out');
+    test.fail(browserName === 'webkit', 'WebKit waits as a huge picture is first drawn: known, being found out');
     const t = await openAndTime(page, picture);
     note(info, 'longest', `frame ${t.frame} ms, timer ${t.timer} ms, ${t.frames} frames`);
     const copy = await copyPixels(page);
@@ -53,8 +53,8 @@ for (const [picture, { w, h }] of Object.entries(BIG)) {
     expect(t.timer).toBeLessThanOrEqual(BUDGET);
   });
 
-  test(`${picture}: Firefox's copy is the same to the last px as the worker's own way`, async ({ page, browser }, info) => {
-    test.skip(info.project.name !== 'firefox', 'Firefox only: the others make it the one way');
+  test(`${picture}: Firefox's copy is the same to the last px as the worker's own way`, async ({ page, browser, browserName }, info) => {
+    test.skip(browserName !== 'firefox', 'Firefox only: the others make it the one way');
     await openAndTime(page, picture);
     const now = await copyPixels(page);
     const before = await browser.newPage({ viewport: page.viewportSize() });
@@ -67,8 +67,8 @@ for (const [picture, { w, h }] of Object.entries(BIG)) {
   });
 }
 
-test('calibration: Firefox made to use the worker\'s own way again, the check sees the hold-up', async ({ page }, info) => {
-  test.skip(info.project.name !== 'firefox', 'Firefox only: the hold-up is Firefox\'s');
+test('calibration: Firefox made to use the worker\'s own way again, the check sees the hold-up', async ({ page, browserName }, info) => {
+  test.skip(browserName !== 'firefox', 'Firefox only: the hold-up is Firefox\'s');
   await asBefore(page);
   const t = await openAndTime(page, 'phone-page');
   expect(await page.evaluate(() => 'mozInnerScreenX' in window), 'the calibration could not take the marker away').toBe(false);
