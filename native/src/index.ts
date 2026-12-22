@@ -55,6 +55,8 @@ export { default as Select } from './Select';
 export type { SelectOption, SelectOptionState, SelectProps } from './Select';
 export { default as DateField } from './DateField';
 export type { DateFieldProps } from './DateField';
+export { default as TimeField } from './TimeField';
+export type { TimeFieldProps } from './TimeField';
 export { default as ToastHost, toast, TOAST_MS } from './ToastHost';
 export type { ToastHostProps, ToastTone } from './ToastHost';
 export { default as Menu } from './Menu';

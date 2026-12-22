@@ -120,6 +120,8 @@ export { default as OptionCard } from './OptionCard';
 export type { OptionCardProps } from './OptionCard';
 export { default as DateField } from './DateField';
 export type { DateFieldProps } from './DateField';
+export { default as TimeField } from './TimeField';
+export type { TimeFieldProps } from './TimeField';
 export { default as Calendar } from './Calendar';
 export type { CalendarProps, CalendarMark, CalendarLegend } from './Calendar';
 export { default as Heatmap } from './Heatmap';

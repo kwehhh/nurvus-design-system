@@ -5,6 +5,7 @@ import Sheet from './Sheet';
 import type { TextFieldSize } from './TextField';
 import { dayLabel, formatDay, parseDay, plusDays, plusMonths, sameDay, todayOf, toYmd, weekdays, weeksOf, weekStart, type Day } from './shared/month';
 import metrics from './shared/textFieldMetrics.json';
+import { locale } from './locale';
 import { face, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
@@ -49,13 +50,6 @@ export interface DateFieldProps extends Omit<ViewProps, 'children' | 'style'> {
 // grid; the days of the week 12/16 at 500 muted, 28 tall; six weeks of days 36 square (44 to a finger), 8 corners,
 // their figures all one width: today in the accent at 600, the chosen day accent-fill with on-accent at 600, a day
 // before min or after max text-subtle. The date math is NURVUS's (Calendar's month.ts, copied).
-const locale = (() => {
-  try {
-    return new Intl.DateTimeFormat().resolvedOptions().locale || 'en-US';
-  } catch {
-    return 'en-US';
-  }
-})();
 const FIRST_DAY = weekStart(locale);
 
 /** A day as the browser's date field writes it here (12/24/2026), or its pattern while there is none (mm/dd/yyyy). */

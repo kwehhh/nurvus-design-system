@@ -30,6 +30,8 @@
  *   ../src/colorSwatch.ts                      ->  src/shared/colorSwatch.ts (ColorSwatch: the arrow keys' moves, the tick's ink, its sizes)
  *   ../src/components/Calendar/month.ts        ->  src/shared/month.ts     (DateField: a day as YYYY-MM-DD, its month's weeks,
  *                                                 the first day of the week, the names; DateField's calendar.ts's date math)
+ *   ../src/components/TimeField/time.ts        ->  src/shared/time.ts     (TimeField: a time as HH:MM, the list of times every
+ *                                                 step minutes, the reader's own clock)
  *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its words, sizes, speed and 1.5 s hold)
  *   ../src/menuState.ts                        ->  src/shared/menuState.ts (Menu: its kind, the section ids, which start open)
  *   ../src/footer.ts                           ->  src/shared/footer.ts    (Modal's and Sheet's footer: when its buttons stack, the action on top)
@@ -174,6 +176,7 @@ const outputs = [
   { file: 'select.ts', text: () => header('src/select.ts') + read('src/select.ts') },
   { file: 'colorSwatch.ts', text: () => header('src/colorSwatch.ts') + read('src/colorSwatch.ts') },
   { file: 'month.ts', text: () => header('src/components/Calendar/month.ts') + read('src/components/Calendar/month.ts') },
+  { file: 'time.ts', text: () => header('src/components/TimeField/time.ts') + read('src/components/TimeField/time.ts') },
   { file: 'download.ts', text: () => header('src/download.ts') + read('src/download.ts') },
   { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },
   { file: 'footer.ts', text: () => header('src/footer.ts') + read('src/footer.ts') },

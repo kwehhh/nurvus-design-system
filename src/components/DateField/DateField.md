@@ -1,4 +1,4 @@
-A day, in the calendar the browser already has: an `<input type="date">` in [TextField](#/Components/TextField)'s box. It opens the system's picker (Safari's, Chrome's), takes typing in the reader's own order, and screen readers know it; a hand-made month grid gets none of that right. A click anywhere on the field opens the calendar. With `calendar`, it opens NURVUS's own instead (below).
+A day, in the calendar the browser already has: an `<input type="date">` in [TextField](#/Components/TextField)'s box. It opens the system's picker (Safari's, Chrome's), takes typing in the reader's own order, and screen readers know it; a hand-made month grid gets none of that right. A click anywhere on the field opens the calendar. With `calendar`, it opens NURVUS's own instead (below). For a time of day, put a [TimeField](#/Components/TimeField) beside it: the day and the time, each changed without the other.
 
 ### A Day, Not a Moment
 The value is a day, `YYYY-MM-DD`, not a moment: no time, no time zone, so it is the same day wherever it is read.

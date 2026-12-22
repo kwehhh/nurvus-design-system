@@ -218,6 +218,17 @@ export const COMPONENT_A11Y = {
       '4.1.2': 'A real <input type="date">: screen readers say it as a date. The calendar is a dialog named by the label, the month a grid named by its heading; the chosen day is selected, today is current, and a day it does not take is disabled.',
     },
   },
+  TimeField: {
+    meets: {
+      '1.3.1': 'The label is a <label for>, and the hint or error is tied to the field with aria-describedby.',
+      '1.4.3': TEXT_CONTRAST,
+      '2.1.1': 'Typing the time works, in the reader\'s own clock (9:30 AM, or 09:30); the browser\'s picker is extra, never the only way.',
+      '2.4.7': 'TextField\'s focus: the edge turns accent and a second pixel makes the ring 2px.',
+      '2.5.8': 'The whole field is the target, 32 tall at its smallest.',
+      '3.3.1': 'An error is words under the field, with an icon, and marks it invalid.',
+      '4.1.2': 'A real <input type="time">: screen readers say it as a time, with its value.',
+    },
+  },
   Calendar: {
     meets: {
       '1.3.1': 'A table with role="grid", named by its month\'s heading; the days of the week are column headers with their full names.',

@@ -230,6 +230,12 @@ const CASES = [
   ['DateField large, a day', (L) => <L.DateField label="Remind me on" size="large" value="2026-12-24" onChange={ () => {} } />],
   ['DateField with an error', (L) => <L.DateField label="Finish by" value="2026-11-02" error="That day has passed. Pick today or later." onChange={ () => {} } />],
   ['DateField small', (L) => <L.DateField label="From" size="small" value="2026-01-05" onChange={ () => {} } />],
+  // TimeField (21 Dec 2026, WordMe.sh's reminder time beside its day): no time yet with a hint, a time at large, an
+  // error, small. Its box is TextField's, as DateField's.
+  ['TimeField, no time yet', (L) => <L.TimeField label="Remind me at" hint="We send it to this device." value="" onChange={ () => {} } />],
+  ['TimeField large, a time', (L) => <L.TimeField label="Remind me at" size="large" value="09:00" onChange={ () => {} } />],
+  ['TimeField with an error', (L) => <L.TimeField label="Visit at" value="06:30" min="08:00" error="The office opens at 8:00 AM." onChange={ () => {} } />],
+  ['TimeField small', (L) => <L.TimeField label="From" size="small" value="21:30" onChange={ () => {} } />],
 ];
 
 /**

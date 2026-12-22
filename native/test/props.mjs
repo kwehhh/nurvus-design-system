@@ -132,6 +132,14 @@ const PARTS = {
       style: 'on the wrapper either way: CSS on the web, React Native styles on a phone',
     },
   },
+  TimeField: {
+    webOnly: {},
+    nativeOnly: { disabled: "the web's is the <input>'s own, passed through (not in its props table); a phone has no <input>, so the part names it" },
+    typeDiffers: {
+      onChange: "its second argument, the event: the press on a time in the list (GestureResponderEvent) on a phone, the <input>'s change on the web; the first, the time, is the same",
+      style: 'on the wrapper either way: CSS on the web, React Native styles on a phone',
+    },
+  },
   ToastHost: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className (and its --toast-bottom: style={ { bottom: 80 } })' },
