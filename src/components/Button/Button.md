@@ -164,7 +164,7 @@ import { Button, Layout } from '@nurvus/ui';
 ```
 
 ### Outline
-White with a hairline, its words in the text color; in a dark theme, the raised card's color (switch the theme to see it turn). As quiet as a secondary, for equal choices side by side and for a tinted page. Each size, then disabled; two with an icon; then a sign-in's three ways in, none of them the next thing to do. Point at one, then hold it down: the text washes in at 6%, then 12%.
+White with a field's edge (3:1 on the page), its words in the text color; in a dark theme, the raised card's color (switch the theme to see it turn). As quiet as a secondary, for equal choices side by side and for a tinted page. Each size, then disabled; two with an icon; then a sign-in's three ways in, none of them the next thing to do. Point at one, then hold it down: the text washes in at 6%, then 12%.
 ```jsx
 import { Button, Layout } from '@nurvus/ui';
 
