@@ -88,16 +88,15 @@ export function zoomAt(
 }
 
 /**
- * How long after the last frame of a move the photo counts as still moving (ms): the stage keeps data-moving, and the
- * moving copy is shown in the photo's place, so a wheel turned again soon goes on with the copy
+ * How long after the last frame of a move the photo counts as still moving (ms): the stage keeps data-moving, and a
+ * zoom keeps a huge picture's lighter copy till then (lightShows), so a wheel turned again soon goes on with it
  * (src/imageViewerMotion.ts).
  *
  * The flicker it was made for (21 Dec 2026, Image Diff): an eased zoom drawn by a CSS transition is an animation the
  * browser runs on its own, and each new wheel step started a new one. For every one the browser draws the photo again at
  * the size it zooms to, and on a picture of 2880 × 11334 or 1179 × 30411 px it couldn't in a frame, so it showed the
  * parts it had: the picture vanished or came back half drawn, 2 to 6 times in a 4-second zoom and drag. The viewer now
- * draws its eases itself, a frame at a time (EASE_MS), the moving copy shown while it moves: 0 times, and no frame waits
- * for the picture.
+ * draws its eases itself, a frame at a time (EASE_MS): 0 times.
  */
 export const STILL_AFTER = 150;
 
@@ -453,3 +452,47 @@ export function clickZoomTo(scale: number, mode: ClickZoom = 'double', fitScale?
 
 /** A click that moved less than this (px) is a click, not a drag. */
 export const DRAG_SLOP = 4;
+
+/*
+ * Huge pictures: a lighter copy (22 Dec 2026, Image Diff; John: "Ideally when they are focused in view.. they should see
+ * the full image.. but during zoom or other operations... we could use a lighter or cached image", and "people will not
+ * produce a 'lighter' copy.. it would need to be generated on the fly"). A picture of 2880 × 10518 px is 121 MB once
+ * opened, 1179 × 28980 is 137 MB, and Image Diff shows two at once: too much for the memory Chrome keeps opened pictures
+ * in, so each time one was drawn at a new size Chrome opened the PNG again (85 to 117 ms) and the frame waited. The
+ * zoom stuttered as it began, the iPhone page zoomed at about 10 frames a second, and a divider moved on it froze 4 to 5
+ * times. The same pages at half size (about 30 MB): no frame waited, in Chrome and Safari's engine alike.
+ *
+ * So the viewer makes a copy with at most LIGHT_MOST px of any picture over LIGHT_OVER, in the browser, once
+ * (src/imageViewerLight.ts), and draws it while a move zooms and wherever it is as sharp as the screen (lightShows); still
+ * and zoomed in closer, the picture itself. These are the rules; a React Native viewer keeps the same ones.
+ */
+
+/** A picture over this many px gets a lighter copy: 16 million, 64 MB once opened (Image Diff's tall pages were 30 to 34 million). */
+export const LIGHT_OVER = 16_000_000;
+
+/** The most px a lighter copy has: 8 million, 32 MB once opened, which Chrome keeps (the half-size pages were 8 to 9 million). */
+export const LIGHT_MOST = 8_000_000;
+
+/** A lighter copy's longest side at most: the biggest canvas every browser makes. */
+export const LIGHT_SIDE = 16384;
+
+/** Whether huge pictures get a lighter copy: 'auto' (the default), or 'off' (the picture itself, always). */
+export type LightCopy = 'auto' | 'off';
+
+/** The size of a picture's lighter copy (its px), or null when it needs none: LIGHT_OVER px or under. */
+export function lightSize(w: number, h: number): { w: number; h: number } | null {
+  if (!(w > 0 && h > 0) || w * h <= LIGHT_OVER) return null;
+  const k = Math.min(1, Math.sqrt(LIGHT_MOST / (w * h)), LIGHT_SIDE / Math.max(w, h));
+  return { w: Math.max(1, Math.round(w * k)), h: Math.max(1, Math.round(h * k)) };
+}
+
+/**
+ * Whether the lighter copy is drawn in the picture's place: while a move zooms (a step, the wheel, a pinch, the slider),
+ * however close; still, or moved without zooming (a drag), only where it is as sharp as the screen. `deviceScale`: how
+ * many of the screen's own px one px of the picture is now (the fit times the zoom times devicePixelRatio);
+ * `lightScale`: how many px of the copy one px of the picture is (its width over the picture's).
+ */
+export function lightShows(deviceScale: number, lightScale: number, zooming: boolean): boolean {
+  if (!(lightScale > 0)) return false;
+  return zooming || deviceScale <= lightScale * 1.0001;
+}

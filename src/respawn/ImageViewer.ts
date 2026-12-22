@@ -3,12 +3,13 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  ClickZoom, DRAG_SLOP, FIT, ImageView, MinimapGeometry, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
-  fitPicture, minimapBox, minimapRoom, minimapViewBox, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
+  ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapGeometry, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
+  fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
   transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
 } from '../imageViewer';
 import { newFieldId } from '../fieldId';
-import { MotionKind, copyReady, markCopy, mirrorLayers, viewerMotion } from '../imageViewerMotion';
+import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../imageViewerMotion';
+import { lightSrc, lightsOf } from '../imageViewerLight';
 import { sliderAt } from '../slider';
 import Button from './Button';
 import ImageFallback from './ImageFallback';
@@ -40,6 +41,8 @@ export type ImageViewerMinimap = MinimapMode;
 export type ImageViewerMinimapPlacement = MinimapPlacement;
 /** How big the minimap may be: 'small' (128 × 192 at most) or 'medium' (192 × 288). */
 export type ImageViewerMinimapSize = MinimapSize;
+/** Whether a huge picture gets a lighter copy, drawn while it zooms and wherever it is as sharp: 'auto' or 'off'. */
+export type ImageViewerLightCopy = LightCopy;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"). */
@@ -89,6 +92,11 @@ export interface ImageViewerProps extends ElementProps {
   minimapPlacement?: ImageViewerMinimapPlacement;
   /** How big the minimap may be: 'small' (the default; 128 × 192 at most) or 'medium' (192 × 288). */
   minimapSize?: ImageViewerMinimapSize;
+  /**
+   * A huge picture's lighter copy, as the React one's: 'auto' (the default) makes one of any picture over 16 million px,
+   * drawn while the photo zooms and wherever it is as sharp as the screen; 'off', the picture itself, always.
+   */
+  lightCopy?: ImageViewerLightCopy;
   /** Commands of your own, each with a key. */
   actions?: ImageViewerAction[];
   /**
@@ -125,7 +133,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   return updatable((current: ImageViewerProps) => {
     const {
       images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'double', minimap = 'auto', minimapPlacement = 'bottom-right',
-      minimapSize = 'small', actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
+      minimapSize = 'small', lightCopy = 'auto', actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -226,32 +234,58 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     });
     const ownLayers = spawn<HTMLDivElement>({ className: 'image-viewer-layers', children: [...layers.childNodes] });
     const picture = layered && img ? spawn<HTMLDivElement>({ className: 'image-viewer-picture', hidden: true, children: [img, ownLayers] }) : null;
-    // The moving copy (src/imageViewerMotion.ts): the photo once more, after it, shown while it moves.
+    // A huge picture's lighter copy (src/imageViewerMotion.ts): the photo once more, after it, drawn while it zooms.
     const copyLayers = spawn<HTMLDivElement>({ className: 'image-viewer-layers' });
-    const copyImg = img ? spawn<HTMLImageElement>({ tag: 'img', className: picture ? 'image-viewer-image' : 'image-viewer-image image-viewer-copy', src: image.src, alt: '', draggable: false, style: layered ? undefined : { transform: transformOf(FIT) } }) : null;
+    const copyImg = img ? spawn<HTMLImageElement>({ tag: 'img', className: picture ? 'image-viewer-image' : 'image-viewer-image image-viewer-copy', src: lightSrc(image.src), alt: '', draggable: false, style: layered ? undefined : { transform: transformOf(FIT) } }) : null;
     const copy = picture && copyImg ? spawn<HTMLDivElement>({ className: 'image-viewer-picture image-viewer-copy', hidden: true, children: [copyImg, copyLayers] }) : copyImg;
     markCopy(copy);
     const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', ...(missing ? { 'data-missing': 'true' } : {}), children: missing ? standIn() : [picture ?? img, copy] });
-    const mirror = picture ? mirrorLayers(ownLayers, copyLayers, () => stage.hasAttribute('data-moving')) : null;
+    const mirror = picture ? mirrorLayers(ownLayers, copyLayers, () => stage.hasAttribute('data-moving'), lightSrc) : null;
+    // Whether the lighter copies can stand in for the photo's pictures (lightsOf), as the React one: data-light-ready on
+    // the stage (the copy is not drawn at all till then), the copy and the minimap from them, and the motion told.
+    let lights = { ready: false, scale: 0 };
+    const relight = () => {
+      if (!img || !stage.isConnected) return;
+      const next = lightCopy === 'off' || missing ? { ready: false, scale: 0 } : lightsOf(img, picture ? ownLayers.querySelectorAll('img') : [], () => relight());
+      const changed = next.ready !== lights.ready || next.scale !== lights.scale;
+      lights = next;
+      if (stage.hasAttribute('data-light-ready') !== next.ready) {
+        if (next.ready) stage.setAttribute('data-light-ready', ''); else stage.removeAttribute('data-light-ready');
+      }
+      if (!changed) return;
+      if (copyImg && copyImg.getAttribute('src') !== lightSrc(image.src)) copyImg.src = lightSrc(image.src);
+      if (mapImg.getAttribute('src') !== lightSrc(image.src)) mapImg.src = lightSrc(image.src);
+      if (next.ready) mirror?.redo();
+      motion.relight();
+    };
+    // A picture among the layers that loads may be one that needs a lighter copy: look again.
+    stage.addEventListener('load', (event) => {
+      const t = event.target as Element | null;
+      if (t && t.localName === 'img' && !t.closest('.image-viewer-copy, .image-viewer-minimap')) relight();
+    }, true);
     // The picture's place: its own size (or the stage's, for one with none), fitted in the stage, then the view as drawn
     // (part way through an ease, the motion draws each frame), and the minimap's box with it.
     let fit: ImageView | null = null;
     let mapGeometry: MinimapGeometry | null = null;
     const draw = (at: ImageView = motion.shown()) => {
-      // While the photo itself moves, its copy stays where it was, unseen (src/imageViewerMotion.ts).
-      const own = stage.getAttribute('data-moving') === 'true';
       if (picture && copy && fit) {
-        (own ? [picture] : [picture, copy]).forEach((el) => {
+        [picture, copy].forEach((el) => {
           el.style.transform = pictureTransformOf(at, fit as ImageView);
           el.style.setProperty('--nurvus-image-viewer-scale', String(pictureScaleOf(at, fit as ImageView)));
         });
-      } else if (!picture && img && copy) (own ? [img] : [img, copy]).forEach((el) => { el.style.transform = transformOf(at); });
+      } else if (!picture && img && copy) [img, copy].forEach((el) => { el.style.transform = transformOf(at); });
       if (mapGeometry && map.isConnected) {
         const b = minimapViewBox(at, mapGeometry);
-        Object.assign(mapView.style, { left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` });
+        Object.assign(mapView.style, { transform: `translate(${b.left}px, ${b.top}px)`, width: `${b.width}px`, height: `${b.height}px` });
       }
     };
-    const motion = viewerMotion({ stage: () => stage, root: () => root, draw: (at) => draw(at), beforeMove: () => { mirror?.fresh(); return copyReady(stage); } }, FIT);
+    const dpr = () => (typeof window !== 'undefined' && window.devicePixelRatio > 0 ? window.devicePixelRatio : 1);
+    const motion = viewerMotion({
+      stage: () => stage,
+      root: () => root,
+      draw: (at) => draw(at),
+      light: (at, zooming) => lights.ready && lightShows(pictureScaleOf(at, pictureFit) * dpr(), lights.scale, zooming),
+    }, FIT);
     const place = () => {
       if (!picture || !img || !img.complete || !picture.isConnected) return;
       const { width: W, height: H } = stage.getBoundingClientRect();
@@ -282,6 +316,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
         syncZoom();
       }
       drawMap();
+      relight();
     };
     /*
      * The minimap (as the React one's): the whole photo, small, over a corner of the stage, with a box round the part in
@@ -295,7 +330,8 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     let mapDrag: { dx: number; dy: number } | null = null;
     let viewBox: { left: number; top: number; width: number; height: number } | null = null;
     const mapView = spawn({ className: 'image-viewer-minimap-view' });
-    const mapPicture = spawn({ className: 'image-viewer-minimap-picture', children: [{ tag: 'img', src: image.src, alt: '', draggable: false }, mapView] });
+    const mapImg = spawn<HTMLImageElement>({ tag: 'img', src: lightSrc(image.src), alt: '', draggable: false });
+    const mapPicture = spawn({ className: 'image-viewer-minimap-picture', children: [mapImg, mapView] });
     const mapSaid = spawn({ tag: 'span', className: 'image-viewer-minimap-said', 'aria-live': 'polite' });
     const map = spawn<HTMLDivElement>({
       className: 'image-viewer-minimap',
@@ -328,7 +364,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       // The box, never under 8 by 8, about the same middle (minimapViewBox), round the part in view as drawn.
       mapGeometry = { box: size, w: natural.w, h: natural.h, picture: pictureFit, width: W, height: H, k: textScale };
       viewBox = minimapViewBox(motion.shown(), mapGeometry);
-      Object.assign(mapView.style, { left: `${viewBox.left}px`, top: `${viewBox.top}px`, width: `${viewBox.width}px`, height: `${viewBox.height}px` });
+      Object.assign(mapView.style, { transform: `translate(${viewBox.left}px, ${viewBox.top}px)`, width: `${viewBox.width}px`, height: `${viewBox.height}px` });
       if (!map.isConnected) stage.append(map);
     };
     // Centre the view on the point of the photo under (x, y) of the screen, less where in the box it was taken.

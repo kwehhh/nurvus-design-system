@@ -183,17 +183,19 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     .image-viewer-image { transform: none; }
   }
 
-  // The moving copy (21 Dec 2026, Image Diff's stutter; src/imageViewerMotion.ts): the photo once more, after it, in a
-  // layer of its own that the browser draws ahead while it is still (opacity 0 is kept ready, not shown). While the photo
-  // moves (data-moving="copy", STILL_AFTER after the last frame) the copy is shown and the photo's pictures hidden, so no
-  // frame waits for a huge picture to be decoded again; still, the photo is shown again, drawn as before. Of the layers,
-  // the copy shows only the pictures (<img>); the rest stays in the photo's box, over it, moved with it. Its will-change
-  // never changes: given transform only as a move began, Chrome drew that first frame with parts of the copy missing (8
-  // times in 12 zooms from Fit, in Chrome on a Retina Mac; 0 in 12 kept the same).
+  // A huge picture's lighter copy (22 Dec 2026, Image Diff's stutter; src/imageViewerMotion.ts, src/imageViewerLight.ts):
+  // the photo once more, after it, in a layer of its own, from copies with 8 million px at most. Not drawn at all until
+  // every huge picture has its copy (data-light-ready), so one is never drawn twice; then kept ready (opacity 0 is drawn
+  // ahead, not shown). While the stage carries data-light (a move that zooms; zoomed out) the copy is shown and the
+  // photo's pictures hidden, so no frame waits for a huge picture to be opened again; still and zoomed in closer, the
+  // photo itself. Of the layers, the copy shows only the pictures (<img>); the rest stays in the photo's box, over it.
+  // will-change: opacity only, never transform: with transform, Chrome kept the copy as sharp as it was last drawn, and
+  // zooming out from close in on Image Diff's 2880 × 11334 page it ran out of memory for it and drew only its top band
+  // (in 2 of 2 runs, 22 Dec 2026); without it, the copy is drawn again at each new size, which its few px make quick.
   .image-viewer-copy {
     pointer-events: none;
     opacity: 0;
-    will-change: transform, opacity;
+    will-change: opacity;
   }
 
   img.image-viewer-copy {
@@ -202,16 +204,12 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     left: 0;
   }
 
-  // A while after a move the copy's layer is made again, drawn fresh at the photo's new size; while the photo itself moves
-  // (data-moving="true": a zoom out, far in, or far away) the copy is put away, and made again as it stops
-  // (src/imageViewerMotion.ts).
-  .image-viewer-stage[data-fresh] .image-viewer-copy,
-  .image-viewer-stage[data-moving="true"] .image-viewer-copy { display: none; }
+  .image-viewer-stage:not([data-light-ready]) .image-viewer-copy { display: none; }
 
   .image-viewer-copy .image-viewer-layers * { visibility: hidden; }
   .image-viewer-copy .image-viewer-layers img { visibility: visible; }
 
-  .image-viewer-stage[data-moving="copy"] {
+  .image-viewer-stage[data-light-ready][data-light] {
     .image-viewer-copy { opacity: 1; }
 
     > .image-viewer-image:not(.image-viewer-copy),
@@ -222,7 +220,6 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     .image-viewer-picture:not(.image-viewer-copy) {
       z-index: 1;
       background: transparent !important;
-      will-change: transform;
     }
   }
 
@@ -264,9 +261,13 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     img { display: block; width: 100%; height: 100%; pointer-events: none; }
   }
 
+  // Its box: placed by transform (top left 0), in a layer of its own, so moving it doesn't draw the picture under it again.
   .image-viewer-minimap-view {
     position: absolute;
+    top: 0;
+    left: 0;
     box-sizing: border-box;
+    will-change: transform;
     border: $image-viewer-minimap-view solid var(--nv-accent);
     border-radius: $image-viewer-minimap-view-radius;
     box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--nv-bg-deep) $minimap-dim, transparent);

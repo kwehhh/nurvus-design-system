@@ -9,12 +9,13 @@ import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  ClickZoom, DRAG_SLOP, FIT, ImageView, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
-  fitPicture, minimapBox, minimapRoom, minimapViewBox, MinimapGeometry, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
+  ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
+  fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, MinimapGeometry, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
   transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
 } from '../../imageViewer';
 import { newFieldId } from '../../fieldId';
-import { MotionKind, copyReady, markCopy, mirrorLayers, viewerMotion } from '../../imageViewerMotion';
+import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../../imageViewerMotion';
+import { lightSrc, lightsOf } from '../../imageViewerLight';
 import './ImageViewer.scss';
 
 export interface ImageViewerImage {
@@ -38,6 +39,8 @@ export type ImageViewerMinimap = MinimapMode;
 export type ImageViewerMinimapPlacement = MinimapPlacement;
 /** How big the minimap may be: 'small' (128 × 192 at most) or 'medium' (192 × 288). */
 export type ImageViewerMinimapSize = MinimapSize;
+/** Whether a huge picture gets a lighter copy, drawn while it zooms and wherever it is as sharp: 'auto' or 'off'. */
+export type ImageViewerLightCopy = LightCopy;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"), shown in the Keys panel and as aria-keyshortcuts. */
@@ -89,6 +92,14 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   minimapPlacement?: ImageViewerMinimapPlacement;
   /** How big the minimap may be: 'small' (the default; the photo fitted in 128 × 192) or 'medium' (192 × 288). */
   minimapSize?: ImageViewerMinimapSize;
+  /**
+   * A huge picture's lighter copy (22 Dec 2026, Image Diff's tall pages): 'auto' (the default) makes one, in the browser,
+   * of any picture over 16 million px (the photo's, and the pictures among its layers), with 8 million at most, and draws
+   * it while the photo zooms and wherever it is as sharp as the screen (zoomed out, at Fit); still and zoomed in closer,
+   * the picture itself. A zoom on such a picture no longer waits for the browser to open it again. 'off': the picture
+   * itself, always. The minimap draws the copy too.
+   */
+  lightCopy?: ImageViewerLightCopy;
   /** Commands of your own, each with a key: Download (D), a tag (T). In the bar and in the Keys panel. */
   actions?: ImageViewerAction[];
   /**
@@ -195,7 +206,7 @@ function ZoomField({ scale, fitScale, disabled, onZoom, onDone }: {
  * away; its thumbnail and its tile show the stand-in too. Closing forgets what failed, so the next open tries again.
  */
 export default function ImageViewer({
-  images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'double', minimap = 'auto', minimapPlacement = 'bottom-right', minimapSize = 'small',
+  images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'double', minimap = 'auto', minimapPlacement = 'bottom-right', minimapSize = 'small', lightCopy = 'auto',
   actions = [], keys = [], aside, grid = false, children, controls, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
@@ -245,16 +256,21 @@ export default function ImageViewer({
 
   /*
    * How the photo moves (src/imageViewerMotion.ts): `view` is where it is going (the bar, the field and the slider say it);
-   * the motion draws it there, eased a frame at a time (a step, a glide) or at once (a drag, a new photo), with the moving
-   * copy shown while it moves. React does not write the photo's transform: the motion does (draw), so an ease is never
-   * undone by a render. viewRef is the view to go on from, for listeners made once.
+   * the motion draws it there, eased a frame at a time (a step, a glide) or at once (a drag, a new photo), a huge
+   * picture's lighter copy drawn in its place while it zooms (data-light). React does not write the photo's transform:
+   * the motion does (draw), so an ease is never undone by a render. viewRef is the view to go on from, for listeners made
+   * once.
    */
   const viewRef = useRef<ImageView>(FIT);
   viewRef.current = view;
   const copyRef = useRef<HTMLElement | null>(null);
   const copyLayersRef = useRef<HTMLDivElement>(null);
   const layersRef = useRef<HTMLDivElement>(null);
-  const mirror = useRef<{ el: HTMLElement; copy: HTMLElement; fresh: () => void; destroy: () => void } | null>(null);
+  const mirror = useRef<{ el: HTMLElement; copy: HTMLElement; fresh: () => void; redo: () => void; destroy: () => void } | null>(null);
+  // The lighter copies (src/imageViewerLight.ts): whether they can stand in for the photo's pictures, and how sharp they
+  // are; a copy just made renders again (lightsOf, below).
+  const lights = useRef<{ ready: boolean; scale: number }>({ ready: false, scale: 0 });
+  const [, setLightTick] = useState(0);
   // What draw() needs of the latest render: the photo's place, and the minimap's.
   const drawWith = useRef<{ layered: boolean; fit: ImageView | null; map: MinimapGeometry | null }>({ layered: false, fit: null, map: null });
   const draw = (to: ImageView) => {
@@ -262,10 +278,7 @@ export default function ImageViewer({
     const stage = stageRef.current;
     if (!stage) return;
     const els = at.layered ? stage.querySelectorAll<HTMLElement>(':scope > .image-viewer-picture') : stage.querySelectorAll<HTMLElement>(':scope > .image-viewer-image');
-    // While the photo itself moves, its copy stays where it was, unseen (src/imageViewerMotion.ts).
-    const own = stage.getAttribute('data-moving') === 'true';
     els.forEach((el) => {
-      if (own && el.classList.contains('image-viewer-copy')) return;
       if (at.layered) {
         if (!at.fit) return;
         el.style.transform = pictureTransformOf(to, at.fit);
@@ -274,11 +287,17 @@ export default function ImageViewer({
     });
     const box = at.map ? minimapViewBox(to, at.map) : null;
     const el = box ? mapRef.current?.querySelector<HTMLElement>('.image-viewer-minimap-view') : null;
-    if (el && box) Object.assign(el.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
+    if (el && box) Object.assign(el.style, { transform: `translate(${box.left}px, ${box.top}px)`, width: `${box.width}px`, height: `${box.height}px` });
   };
   const motion = useRef<ReturnType<typeof viewerMotion> | null>(null);
   if (!motion.current) {
-    motion.current = viewerMotion({ stage: () => stageRef.current, root: () => dialogRef.current, draw: (v) => draw(v), beforeMove: () => { mirror.current?.fresh(); return !!stageRef.current && copyReady(stageRef.current); } }, FIT);
+    const dpr = () => (typeof window !== 'undefined' && window.devicePixelRatio > 0 ? window.devicePixelRatio : 1);
+    motion.current = viewerMotion({
+      stage: () => stageRef.current,
+      root: () => dialogRef.current,
+      draw: (v) => draw(v),
+      light: (v, zooming) => lights.current.ready && lightShows(pictureScaleOf(v, pictureFitRef.current) * dpr(), lights.current.scale, zooming),
+    }, FIT);
   }
   useEffect(() => () => { motion.current?.destroy(); mirror.current?.destroy(); mirror.current = null; }, []);
   // Goes to a view (kept on the stage already): drawn by the motion first, then said by the bar.
@@ -386,7 +405,9 @@ export default function ImageViewer({
   }, [open, layered, index, all, missing]);
 
   // After every render: the photo and its copy placed where the motion has it (React leaves their transform alone), the
-  // copy kept from people, and its layers a copy of the photo's (mirrorLayers).
+  // copy kept from people, its layers a copy of the photo's (mirrorLayers) from their lighter copies, and whether the
+  // lighter copies can stand in (lightsOf): the stage carries data-light-ready while they can (the copy is not drawn at
+  // all till then, so a huge picture is never drawn twice), and the motion says again whether they are drawn.
   useLayoutEffect(() => {
     if (motion.current) draw(motion.current.shown());
     markCopy(copyRef.current);
@@ -394,10 +415,34 @@ export default function ImageViewer({
     const copy = copyLayersRef.current;
     if (mirror.current && (mirror.current.el !== el || mirror.current.copy !== copy || !el || !copy)) { mirror.current.destroy(); mirror.current = null; }
     if (!mirror.current && el && copy && el.isConnected) {
-      const m = mirrorLayers(el, copy, () => !!stageRef.current?.hasAttribute('data-moving'));
+      const m = mirrorLayers(el, copy, () => !!stageRef.current?.hasAttribute('data-moving'), lightSrc);
       mirror.current = { el, copy, ...m };
     }
+    const stage = stageRef.current;
+    const pictures = layered && layersRef.current ? layersRef.current.querySelectorAll('img') : [];
+    const next = lightCopy === 'off' || missing || !stage ? { ready: false, scale: 0 } : lightsOf(pictureRef.current, pictures, () => setLightTick((t) => t + 1));
+    const was = lights.current;
+    lights.current = next;
+    if (stage && stage.hasAttribute('data-light-ready') !== next.ready) {
+      if (next.ready) stage.setAttribute('data-light-ready', ''); else stage.removeAttribute('data-light-ready');
+    }
+    if (next.ready !== was.ready || next.scale !== was.scale) {
+      if (next.ready) mirror.current?.redo();
+      motion.current?.relight();
+    }
   });
+
+  // A picture among the layers that loads (Image Diff's After) may be one that needs a lighter copy: look again.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return undefined;
+    const loaded = (event: Event) => {
+      const t = event.target as Element | null;
+      if (t && t.localName === 'img' && !t.closest('.image-viewer-copy, .image-viewer-minimap')) setLightTick((n) => n + 1);
+    };
+    stage.addEventListener('load', loaded, true);
+    return () => stage.removeEventListener('load', loaded, true);
+  }, [open, index, layered, missing, all]);
 
   if (!image || index === null) return null;
 
@@ -504,7 +549,7 @@ export default function ImageViewer({
           <div ref={ layersRef } className="image-viewer-layers">{ children }</div>
         </div>
         <div ref={ (el) => { copyRef.current = el; } } className="image-viewer-picture image-viewer-copy" hidden={ !ready } style={ size }>
-          <img key={ image.src } className="image-viewer-image" src={ image.src } alt="" draggable={ false } />
+          <img key={ image.src } className="image-viewer-image" src={ lightSrc(image.src) } alt="" draggable={ false } />
           <div ref={ copyLayersRef } className="image-viewer-layers" />
         </div>
       </>
@@ -512,8 +557,11 @@ export default function ImageViewer({
   };
   /*
    * The minimap: the whole photo, small, over a corner of the stage, with a box round the part in view (visiblePart). It
-   * draws the photo itself (src), so it is the photo whatever the strip shows; the browser keeps the small copy it
-   * decodes. Shown while the photo doesn't fit ('auto'), at Fit too ('on'), never over the arrow beside it.
+   * draws the photo itself (src), so it is the photo whatever the strip shows, from its lighter copy when it has one: on
+   * Image Diff's 1179 × 28980 page, drawn from the picture itself, a drag on the photo came at half the frame rate (the
+   * minimap's picture drawn again for each move of its box); off, or from the copy, on time. Its box moves by transform,
+   * in a layer of its own, so the picture under it isn't drawn again. Shown while the photo doesn't fit ('auto'), at Fit
+   * too ('on'), never over the arrow beside it.
    */
   const stageKnown = !!known && !missing && !all && stageSize.w > 0 && stageSize.h > 0;
   const mapWanted = stageKnown && minimap !== 'off' && (minimap === 'on' || !pictureFits(view, pictureFit, stageSize.w, stageSize.h));
@@ -599,8 +647,8 @@ export default function ImageViewer({
       onKeyDown={ onMapKey }
     >
       <div className="image-viewer-minimap-picture" style={ { width: mapBox.width, height: mapBox.height } }>
-        <img src={ image.src } alt="" draggable={ false } />
-        <div className="image-viewer-minimap-view" style={ { left: viewBox.left, top: viewBox.top, width: viewBox.width, height: viewBox.height } } />
+        <img src={ lightSrc(image.src) } alt="" draggable={ false } />
+        <div className="image-viewer-minimap-view" style={ { transform: `translate(${viewBox.left}px, ${viewBox.top}px)`, width: viewBox.width, height: viewBox.height } } />
       </div>
       <span id={ hintId } className="image-viewer-minimap-hint">Arrow keys move what you see; Page Up and Page Down a screen; Home and End to the top and the bottom.</span>
       <span className="image-viewer-minimap-said" aria-live="polite">{ mapSaid }</span>
@@ -702,7 +750,7 @@ export default function ImageViewer({
           : layered ? picture() : (
             <>
               <img key={ image.src } ref={ pictureRef } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } onLoad={ (e) => measure(e.currentTarget) } onError={ fail(image.src) } />
-              <img key={ `copy ${image.src}` } ref={ (el) => { copyRef.current = el; } } className="image-viewer-image image-viewer-copy" src={ image.src } alt="" draggable={ false } />
+              <img key={ `copy ${image.src}` } ref={ (el) => { copyRef.current = el; } } className="image-viewer-image image-viewer-copy" src={ lightSrc(image.src) } alt="" draggable={ false } />
             </>
           ) }
         { minimapEl }
