@@ -1,7 +1,7 @@
 Photos, full screen, to look at closely: a measurement on a tape, a wall's surface, a serial number. Made for reviewing site photos quickly (FieldRun, Spokane call, 10 Dec 2026: "fast review with zoom… lets support hot keys").
 
 ### Look Closely
-Click the photo to zoom in where you clicked, then drag to move around; click again for the whole photo. How far a click zooms is `clickZoom`: `'double'` (the default) goes to twice Fit; `'actual'` goes to the photo's own size, 100%, as a photo app's Actual Size, and a click at or over 100% goes back to Fit. A photo smaller than the window (it fits at 100% or more) has no real size to zoom in to, so there a click doubles either way. Image Slicer's own canvas has no click zoom (a click there draws a slice); Cmd/Ctrl + 0 takes it to 100%. A mouse wheel or a trackpad pinch zooms smoothly where the pointer is (`wheelScale`, d3-zoom's curve), and never zooms the page around it. The percent is of the photo's own size, as in Image Slicer: **100% is its real pixels**, one of them to one of the screen's, and **Fit** is the whole photo in the window, whatever percent that is (a 4000 px photo on a laptop fits at about 30%; a small one may fit at 250%). Fit is where each photo opens, its button and 0 go back to it, and it is never 100% unless the photo happens to fit at its own size (19 Dec 2026, John: "100% is the image 100% fit is fit to window container"). − and + step through Image Slicer's 10%, 25%, 50%, 100%, 200%, 400% and 800% (from Fit at 31%, + goes to 50%), the wheel goes anywhere between, and Fit goes back; zoomed out, the photo sits in the middle. It zooms from 10% to 800% of the photo's own size, Image Slicer's limits, so a photo of any size can be seen at its real pixels and 8 times closer; a photo whose Fit is beyond them (a 20,000 px panorama fits under 10%, a 32 px icon over 800%) has the range widened to its Fit, so Fit is always in reach. The zoom between − and + is a field, as in Image Slicer: click it (or Tab to it) and its number is selected, so a percent typed replaces it; Enter, Tab or a click away sets it (100 is the real size, about the photo's middle), and Esc leaves it as it was. A slider beside them zooms too: each step is a tenth of a doubling (about 7%), so 100% sits near its middle, not crowded at one end; on a phone the bar has no room for it, and a pinch zooms there. Until a photo has loaded (or for one with no size of its own, an SVG without width and height) the percent is of Fit. ← and → show the previous and next photo, each starting at Fit; with more than one, every photo sits small in a strip along the bottom, the one shown ringed in the accent, and a click on one goes to it (give each a `thumb`, a small copy, or the strip draws `src`). It is a modal dialog: Tab stays inside, Esc closes, and focus goes back to what opened it. It is controlled, like a Sheet: it shows `images[index]` and asks for another through `onIndexChange`.
+Click the photo to zoom in where you clicked, then drag to move around; click again for the whole photo. How far a click zooms is `clickZoom`: `'double'` (the default) goes to twice Fit; `'actual'` goes to the photo's own size, 100%, as a photo app's Actual Size, and a click at or over 100% goes back to Fit. A photo smaller than the window (it fits at 100% or more) has no real size to zoom in to, so there a click doubles either way. Image Slicer's own canvas has no click zoom (a click there draws a slice); Cmd/Ctrl + 0 takes it to 100%. A mouse wheel or a trackpad pinch zooms smoothly where the pointer is (`wheelScale`, d3-zoom's curve), and never zooms the page around it. The percent is of the photo's own size, as in Image Slicer: **100% is its real pixels**, one of them to one of the screen's, and **Fit** is the whole photo in the window, whatever percent that is (a 4000 px photo on a laptop fits at about 30%; a small one may fit at 250%). Fit is where each photo opens, its button and 0 go back to it, and it is never 100% unless the photo happens to fit at its own size (19 Dec 2026, John: "100% is the image 100% fit is fit to window container"). − and + step through Image Slicer's 10%, 25%, 50%, 100%, 200%, 400% and 800% (from Fit at 31%, + goes to 50%), the wheel goes anywhere between, and Fit goes back; zoomed out, the photo sits in the middle, and a photo narrower than the window (a tall page) stays across its middle as it zooms in, until it is wider than the window, so a zoom with the pointer beside it never pushes it off. It zooms from 10% to 800% of the photo's own size, Image Slicer's limits, so a photo of any size can be seen at its real pixels and 8 times closer; a photo whose Fit is beyond them (a 20,000 px panorama fits under 10%, a 32 px icon over 800%) has the range widened to its Fit, so Fit is always in reach. The zoom between − and + is a field, as in Image Slicer: click it (or Tab to it) and its number is selected, so a percent typed replaces it; Enter, Tab or a click away sets it (100 is the real size, about the photo's middle), and Esc leaves it as it was. A slider beside them zooms too: each step is a tenth of a doubling (about 7%), so 100% sits near its middle, not crowded at one end; on a phone the bar has no room for it, and a pinch zooms there. Until a photo has loaded (or for one with no size of its own, an SVG without width and height) the percent is of Fit. ← and → show the previous and next photo, each starting at Fit; with more than one, every photo sits small in a strip along the bottom, the one shown ringed in the accent, and a click on one goes to it (give each a `thumb`, a small copy, or the strip draws `src`). It is a modal dialog: Tab stays inside, Esc closes, and focus goes back to what opened it. It is controlled, like a Sheet: it shows `images[index]` and asks for another through `onIndexChange`.
 ```jsx
 import React from 'react';
 import { Button, ImageViewer } from '@nurvus/ui';
@@ -400,6 +400,71 @@ const viewer = ImageViewer({
 
 document.getElementById('app').append(
   Button({ type: 'secondary', icon: 'image', onClick: () => viewer.update({ index: 0, controls: [modes(), divider, fader] }), children: 'Compare Before and After' }),
+  viewer,
+);
+```
+
+### A Long Page, and Its Minimap
+A whole web page caught in one picture is many screens tall. Zoomed in on it, a **minimap** sits over a corner of the stage: the whole photo, small, with a box round the part in view. Press anywhere on it to go there, drag the box to move what you see, and with focus on it (Tab) the arrow keys move a tenth of the window, Page Up and Page Down nine tenths, Home and End to the top and the bottom; it says where that is ("40% to 46% down, 0% to 100% across"), and +, − and 0 still zoom. Outside the box the photo sits under the stage's colour at half, so the part in view stands out. It is for the pointer and the keys alike: until now the keys could zoom a photo but not move it. `minimap` is when it shows: `'auto'` (the default) while the photo doesn't fit the window, and not at Fit; `'on'` at Fit too; `'off'` never. `minimapPlacement` is its corner, `'bottom-right'` (the default) or `'top-right'`, 16 in from the edges as the arrows are, and never over the previous / next arrow: it is only as tall as the room between its corner and the arrow. `minimapSize` is how big it may be, the whole photo fitted in `'small'`'s 128 × 192 (the default) or `'medium'`'s 192 × 288; a frame narrower than 24 is widened to 24, the photo in its middle, so a page 25 times taller than wide still has something to press. It draws the photo itself (`src`), so with layers over the photo it shows the photo under them. Its sizes are in ImageViewer's `metrics.json` (`@nurvus/ui/metrics/image-viewer.json`) and its rules, which have no DOM in them, in `src/imageViewer.ts`: React Native has no ImageViewer yet, and one would copy both. Made for Image Diff's whole pages, 2880 × 11334 and 1179 × 30411 (John, 21 Dec 2026: "for big images.. can we use a mini map window thing? so I can quickly scroll to what I want to see and have a reference point").
+
+Huge pictures don't flicker. While a wheel turn, a pinch, a drag, the zoom slider or the minimap moves the photo, it follows at once; only a step (a click, − and +, a key) eases, in 0.15s, and not when it comes right after another change (a key held down). An eased zoom is an animation the browser runs on its own, and one started for every wheel step asked it to draw the whole picture again at the size it was zooming to: on Image Diff's 1179 × 30411 page it could not in a frame, so for a frame it showed what it had, the top of the picture and the rest blank. In a 4-second zoom and drag in Chrome that happened up to 6 times; followed at once, the browser waits for the picture before it shows the frame: 0 times, and still, the photo is drawn to the pixel as it was.
+```jsx
+import React from 'react';
+import { Button, ImageViewer } from '@nurvus/ui';
+
+// A long page, 1200 × 12000, drawn here so the example needs nothing from the network: twelve sections to find.
+const SECTIONS = ['Hero', 'About', 'Numbers', 'Skills', 'Career', 'Projects', 'Writing', 'Talks', 'Press', 'Contact', 'Privacy', 'Footer'];
+const section = (name, i) => {
+  const hue = (i * 30) % 360;
+  const lines = [0, 1, 2, 3].map((n) => `<rect x="140" y="${330 + n * 120}" width="${880 - n * 160}" height="40" rx="8" fill="hsl(${hue} 25% 62%)"/>`).join('');
+  return `<g transform="translate(0 ${i * 1000})"><rect x="80" y="80" width="1040" height="840" rx="24" fill="hsl(${hue} 30% 26%)"/>`
+    + `<text x="140" y="230" font-family="sans-serif" font-size="80" fill="white">${i + 1} · ${name}</text>${lines}</g>`;
+};
+const page = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="12000" viewBox="0 0 1200 12000">`
+  + `<rect width="1200" height="12000" fill="hsl(230 25% 14%)"/>${SECTIONS.map(section).join('')}</svg>`,
+)}`;
+const PAGES = [{ src: page, alt: 'A long page of twelve sections', caption: 'Whole page, 1200 × 12000' }];
+
+const LongPage = () => {
+  const [index, setIndex] = React.useState(null);
+  return (
+    <>
+      <Button type="secondary" icon="image" onClick={ () => setIndex(0) }>Open the Long Page</Button>
+      <ImageViewer images={ PAGES } index={ index } onClose={ () => setIndex(null) } label="A long page" clickZoom="actual" />
+    </>
+  );
+};
+<LongPage />
+```
+
+```js respawn
+import { Button, ImageViewer } from '@nurvus/ui/respawn';
+
+// A long page, 1200 × 12000, drawn here so the example needs nothing from the network: twelve sections to find.
+const SECTIONS = ['Hero', 'About', 'Numbers', 'Skills', 'Career', 'Projects', 'Writing', 'Talks', 'Press', 'Contact', 'Privacy', 'Footer'];
+const section = (name, i) => {
+  const hue = (i * 30) % 360;
+  const lines = [0, 1, 2, 3].map((n) => `<rect x="140" y="${330 + n * 120}" width="${880 - n * 160}" height="40" rx="8" fill="hsl(${hue} 25% 62%)"/>`).join('');
+  return `<g transform="translate(0 ${i * 1000})"><rect x="80" y="80" width="1040" height="840" rx="24" fill="hsl(${hue} 30% 26%)"/>`
+    + `<text x="140" y="230" font-family="sans-serif" font-size="80" fill="white">${i + 1} · ${name}</text>${lines}</g>`;
+};
+const page = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="12000" viewBox="0 0 1200 12000">`
+  + `<rect width="1200" height="12000" fill="hsl(230 25% 14%)"/>${SECTIONS.map(section).join('')}</svg>`,
+)}`;
+const PAGES = [{ src: page, alt: 'A long page of twelve sections', caption: 'Whole page, 1200 × 12000' }];
+
+const viewer = ImageViewer({
+  images: PAGES,
+  index: null,
+  onClose: () => viewer.update({ index: null }),
+  label: 'A long page',
+  clickZoom: 'actual',
+});
+
+document.getElementById('app').append(
+  Button({ type: 'secondary', icon: 'image', onClick: () => viewer.update({ index: 0 }), children: 'Open the Long Page' }),
   viewer,
 );
 ```

@@ -3,9 +3,11 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  ClickZoom, DRAG_SLOP, FIT, ImageView, ViewerKey, VIEWER_KEYS, clampView, clickZoomTo, fitPicture, parseZoomPercent, percentOf, pictureScaleOf, pictureTransformOf, realScaleOf,
-  stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
+  ClickZoom, DRAG_SLOP, FIT, ImageView, MINIMAP, MinimapMode, MinimapPlacement, MinimapSize, STILL_AFTER, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
+  fitPicture, minimapBox, minimapRoom, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
+  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
 } from '../imageViewer';
+import { newFieldId } from '../fieldId';
 import { sliderAt } from '../slider';
 import Button from './Button';
 import ImageFallback from './ImageFallback';
@@ -31,6 +33,12 @@ export interface ImageViewerImage {
 export type ImageViewerKey = ViewerKey;
 /** Where a click on the photo zooms: 'double' (twice Fit) or 'actual' (the photo's own size). */
 export type ImageViewerClickZoom = ClickZoom;
+/** When the minimap shows: 'auto' (while the photo doesn't fit), 'on' (always) or 'off'. */
+export type ImageViewerMinimap = MinimapMode;
+/** Which corner of the stage the minimap sits over: 'bottom-right' or 'top-right'. */
+export type ImageViewerMinimapPlacement = MinimapPlacement;
+/** How big the minimap may be: 'small' (128 × 192 at most) or 'medium' (192 × 288). */
+export type ImageViewerMinimapSize = MinimapSize;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"). */
@@ -70,6 +78,16 @@ export interface ImageViewerProps extends ElementProps {
    * 'actual', the photo's own size (100%) where it was, and a click at or over it back to Fit (clickZoomTo).
    */
   clickZoom?: ImageViewerClickZoom;
+  /**
+   * The minimap, as the React one's: the whole photo, small, over a corner of the stage, with a box round the part in
+   * view; a press goes there, a drag moves the box, the arrow keys move what you see. 'auto' (the default) while the photo
+   * doesn't fit the stage; 'on' at Fit too; 'off' never.
+   */
+  minimap?: ImageViewerMinimap;
+  /** Which corner the minimap sits over: 'bottom-right' (the default) or 'top-right'. */
+  minimapPlacement?: ImageViewerMinimapPlacement;
+  /** How big the minimap may be: 'small' (the default; 128 × 192 at most) or 'medium' (192 × 288). */
+  minimapSize?: ImageViewerMinimapSize;
   /** Commands of your own, each with a key. */
   actions?: ImageViewerAction[];
   /**
@@ -105,7 +123,8 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   const failed = new Set<string>();
   return updatable((current: ImageViewerProps) => {
     const {
-      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'double', actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
+      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'double', minimap = 'auto', minimapPlacement = 'bottom-right',
+      minimapSize = 'small', actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -133,7 +152,23 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     // The percent is of the photo's own size (100% = its pixels, Fit whatever fits it): fitScale is how many screen px one
     // of its px is at Fit, from its size and the stage's (measureFit); null until both are known (the percent is of Fit).
     let fitScale: number | null = null;
+    // Where the photo itself sits in the stage at Fit (its size known): the view keeps it on the stage by it (clampView).
+    let pictureFit: ImageView = FIT;
+    let natural: { w: number; h: number } | null = null;
     const limits = () => zoomLimits(fitScale);
+    // Still or moving (STILL_AFTER), as the React one: while a wheel, a drag, the slider or the minimap moves the photo the
+    // stage carries data-moving and the photo follows at once; a step eases unless it comes right after another change.
+    let lastChange = 0;
+    let stillTimer: ReturnType<typeof setTimeout> | undefined;
+    const moving = (gesture: boolean) => {
+      const now = Date.now();
+      if (gesture || now - lastChange < STILL_AFTER) {
+        stage.setAttribute('data-moving', 'true');
+        clearTimeout(stillTimer);
+        stillTimer = setTimeout(() => stage.removeAttribute('data-moving'), STILL_AFTER);
+      }
+      lastChange = now;
+    };
     const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, -1, fitScale)) });
     // The zoom as a field, as the React one's ZoomField (see there): "200%"; focus selects the number, Enter, Tab or a click
     // away sets what was typed, Esc leaves it. Read from the field itself.
@@ -172,10 +207,10 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const zoomSlider = Slider({
       className: 'image-viewer-zoom-slider', label: 'Zoom', hideLabel: true, ...zoomSliderRange(null),
       value: zoomSliderAt(FIT.scale), format: (value: number) => percentOf({ ...FIT, scale: zoomOfSlider(value, fitScale) }, fitScale), disabled: missing,
-      onChange: (value: number) => zoomTo(zoomOfSlider(value, fitScale)),
+      onChange: (value: number) => zoomTo(zoomOfSlider(value, fitScale), undefined, true),
     });
     const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, 1, fitScale)) });
-    const fitButton = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => show(FIT), children: 'Fit' });
+    const fitButton = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => toFit(), children: 'Fit' });
     const keysButton = Button({ type: 'ghost', tone: 'muted', icon: 'help', 'aria-label': 'Keys', 'aria-expanded': false, onClick: () => toggleKeys() });
     const allButton = offerAll ? Button({ type: 'ghost', size: 'small', icon: 'grid', onClick: () => toggleAll(), children: 'All Photos' }) : null;
     const actionButtons = actions.map((action) => Button({
@@ -227,15 +262,135 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const measureFit = () => {
       if (!img || missing || !img.complete || !img.isConnected) return;
       const { width: W, height: H } = stage.getBoundingClientRect();
-      const next = img.naturalWidth > 0 && img.naturalHeight > 0 && W > 0 && H > 0 ? fitPicture(img.naturalWidth, img.naturalHeight, W, H).scale : null;
-      if (next === fitScale) return;
-      fitScale = next;
-      syncZoom();
+      stageSize = { w: W, h: H };
+      const sized = img.naturalWidth > 0 && img.naturalHeight > 0 && W > 0 && H > 0;
+      natural = sized ? { w: img.naturalWidth, h: img.naturalHeight } : null;
+      pictureFit = sized ? fitPicture(img.naturalWidth, img.naturalHeight, W, H) : FIT;
+      const next = sized ? pictureFit.scale : null;
+      if (next !== fitScale) {
+        fitScale = next;
+        syncZoom();
+      }
+      drawMap();
     };
+    /*
+     * The minimap (as the React one's): the whole photo, small, over a corner of the stage, with a box round the part in
+     * view. Made once with the photo, drawn by drawMap() whenever the view or the stage changes, hidden while not wanted.
+     */
+    // Its hint, named by id (aria-describedby); React and Respawn share the count.
+    const hintId = newFieldId('image-viewer-minimap');
+    let stageSize = { w: 0, h: 0 };
+    let textScale = 1;
+    let arrow: { top: number; bottom: number } | null = null;
+    let mapDrag: { dx: number; dy: number } | null = null;
+    let viewBox: { left: number; top: number; width: number; height: number } | null = null;
+    const mapView = spawn({ className: 'image-viewer-minimap-view' });
+    const mapPicture = spawn({ className: 'image-viewer-minimap-picture', children: [{ tag: 'img', src: image.src, alt: '', draggable: false }, mapView] });
+    const mapSaid = spawn({ tag: 'span', className: 'image-viewer-minimap-said', 'aria-live': 'polite' });
+    const map = spawn<HTMLDivElement>({
+      className: 'image-viewer-minimap',
+      'data-placement': minimapPlacement,
+      'data-size': minimapSize,
+      role: 'application',
+      'aria-roledescription': 'minimap',
+      'aria-label': 'Where you are in the photo',
+      'aria-describedby': hintId,
+      tabindex: 0,
+      children: [
+        mapPicture,
+        { tag: 'span', id: hintId, className: 'image-viewer-minimap-hint', children: 'Arrow keys move what you see; Page Up and Page Down a screen; Home and End to the top and the bottom.' },
+        mapSaid,
+      ],
+    });
+    const drawMap = () => {
+      const { w: W, h: H } = stageSize;
+      const wanted = !!img && !missing && !all && !!natural && W > 0 && H > 0 && minimap !== 'off' && (minimap === 'on' || !pictureFits(view, pictureFit, W, H));
+      const size = wanted && natural ? minimapBox(natural.w, natural.h, minimapSize, minimapRoom(H, minimapPlacement, arrow, textScale), textScale) : null;
+      // On the stage only while it shows, as the React one (none at Fit, 'auto').
+      if (!size || !natural) {
+        viewBox = null;
+        if (map.isConnected) map.remove();
+        return;
+      }
+      mapPicture.style.width = `${size.width}px`;
+      mapPicture.style.height = `${size.height}px`;
+      // The box, never under 8 by 8, about the same middle.
+      const part = visiblePart(view, pictureFit, W, H, natural.w, natural.h);
+      const least = MINIMAP.viewMin * textScale;
+      const side = (at: number, length: number) => (length >= least ? [at, length] : [at - (least - length) / 2, least]);
+      const [left, width] = side(part.x * (size.width / natural.w), part.width * (size.width / natural.w));
+      const [top, height] = side(part.y * (size.height / natural.h), part.height * (size.height / natural.h));
+      viewBox = { left, top, width, height };
+      Object.assign(mapView.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` });
+      if (!map.isConnected) stage.append(map);
+    };
+    // Centre the view on the point of the photo under (x, y) of the screen, less where in the box it was taken.
+    const mapGo = (x: number, y: number, grab: { dx: number; dy: number }) => {
+      const pic = mapPicture.getBoundingClientRect();
+      if (!natural || !(pic.width > 0 && pic.height > 0)) return;
+      const b = box();
+      moving(true);
+      show(centreOn(view, ((x - grab.dx - pic.left) / pic.width) * natural.w, ((y - grab.dy - pic.top) / pic.height) * natural.h, pictureFit, b.width, b.height, limits()));
+    };
+    // A press on it is its own: in the box it takes the box; anywhere else the box jumps there, and the drag goes on.
+    map.addEventListener('pointerdown', (event) => {
+      event.stopPropagation();
+      if (event.button !== 0 || !viewBox) return;
+      const pic = mapPicture.getBoundingClientRect();
+      const cx = pic.left + viewBox.left + viewBox.width / 2;
+      const cy = pic.top + viewBox.top + viewBox.height / 2;
+      const inBox = Math.abs(event.clientX - cx) <= viewBox.width / 2 && Math.abs(event.clientY - cy) <= viewBox.height / 2;
+      mapDrag = inBox ? { dx: event.clientX - cx, dy: event.clientY - cy } : { dx: 0, dy: 0 };
+      map.setPointerCapture?.(event.pointerId);
+      if (!inBox) mapGo(event.clientX, event.clientY, mapDrag);
+    });
+    map.addEventListener('pointermove', (event) => {
+      if (!mapDrag) return;
+      event.stopPropagation();
+      mapGo(event.clientX, event.clientY, mapDrag);
+    });
+    const mapUp = (event: PointerEvent) => { event.stopPropagation(); mapDrag = null; };
+    map.addEventListener('pointerup', mapUp);
+    map.addEventListener('pointercancel', mapUp);
+    // Its keys: the arrows a tenth of the stage, Page Up / Down nine tenths, Home / End the top and the bottom; it says
+    // where that is. Any other key is the viewer's.
+    map.addEventListener('keydown', (event) => {
+      if (event.metaKey || event.ctrlKey || event.altKey || !natural) return;
+      const b = box();
+      const part = visiblePart(view, pictureFit, b.width, b.height, natural.w, natural.h);
+      const by = (dx: number, dy: number) => clampView({ ...view, x: view.x + dx, y: view.y + dy }, b.width, b.height, limits(), pictureFit);
+      const across = part.x + part.width / 2;
+      const h = natural.h;
+      const next = ({
+        ArrowLeft: () => by(b.width / 10, 0),
+        ArrowRight: () => by(-b.width / 10, 0),
+        ArrowUp: () => by(0, b.height / 10),
+        ArrowDown: () => by(0, -b.height / 10),
+        PageUp: () => by(0, (b.height * 9) / 10),
+        PageDown: () => by(0, (-b.height * 9) / 10),
+        Home: () => centreOn(view, across, 0, pictureFit, b.width, b.height, limits()),
+        End: () => centreOn(view, across, h, pictureFit, b.width, b.height, limits()),
+      } as Record<string, () => ImageView>)[event.key];
+      if (!next) return;
+      event.preventDefault();
+      event.stopPropagation();
+      moving(true);
+      show(next());
+      mapSaid.textContent = visibleWords(visiblePart(view, pictureFit, b.width, b.height, natural.w, natural.h), natural.w, natural.h);
+    });
+
     if (img) {
-      // The stage's size as it is laid out and whenever it changes (the layers' box, the percent); let go of once the
-      // viewer is off the page.
-      const onSize = () => { place(); measureFit(); };
+      // The stage's size as it is laid out and whenever it changes (the layers' box, the percent, the minimap's room); let
+      // go of once the viewer is off the page.
+      const onSize = () => {
+        const { top, width, height } = stage.getBoundingClientRect();
+        stageSize = { w: width, h: height };
+        const next = root.isConnected ? root.querySelector('.image-viewer-next')?.getBoundingClientRect() : undefined;
+        arrow = next && next.height > 0 ? { top: next.top - top, bottom: next.bottom - top } : null;
+        textScale = (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16;
+        place();
+        measureFit();
+      };
       if (typeof ResizeObserver !== 'undefined') {
         const watch = new ResizeObserver(() => { if (!stage.isConnected) watch.disconnect(); else onSize(); });
         watch.observe(stage);
@@ -300,6 +455,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       else if (img) img.style.transform = transformOf(view);
       syncZoom();
       stage.setAttribute('data-zoomed', String(view.scale > 1));
+      drawMap();
       // A focused button just disabled (Fit, − at 100%) drops focus to the page: back to the viewer.
       if (root.isConnected && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
     };
@@ -314,10 +470,13 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       });
       show(FIT);
     };
-    const zoomTo = (scale: number, at?: { x: number; y: number }) => {
+    // A zoom about a point of the screen (the stage's middle when none): a step, eased, unless `gesture` (the wheel, the slider).
+    const zoomTo = (scale: number, at?: { x: number; y: number }, gesture = false) => {
       const b = box();
-      show(zoomAt(view, scale, at ? at.x - b.left : b.width / 2, at ? at.y - b.top : b.height / 2, b.width, b.height, limits()));
+      moving(gesture);
+      show(zoomAt(view, scale, at ? at.x - b.left : b.width / 2, at ? at.y - b.top : b.height / 2, b.width, b.height, limits(), pictureFit));
     };
+    const toFit = () => { moving(false); show(FIT); };
     // In All Photos the tiles take the stage's place; the strip, the arrows, the aside and the zoom are put away.
     const toggleAll = () => {
       all = !all;
@@ -370,7 +529,8 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       drag.moved = true;
       if (view.scale > 1) {
         const b = box();
-        show(clampView({ ...view, x: drag.viewX + dx, y: drag.viewY + dy }, b.width, b.height, limits()));
+        moving(true);
+        show(clampView({ ...view, x: drag.viewX + dx, y: drag.viewY + dy }, b.width, b.height, limits(), pictureFit));
       }
     });
     stage.addEventListener('pointerup', (event) => {
@@ -378,7 +538,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       drag = null;
       if (!d || d.moved) return;
       const to = clickZoomTo(view.scale, clickZoom, fitScale);
-      if (to === null) show(FIT);
+      if (to === null) toFit();
       else zoomTo(to, { x: event.clientX, y: event.clientY });
     });
     stage.addEventListener('pointercancel', () => { drag = null; });
@@ -388,7 +548,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       const scale = wheelScale(view.scale, event, false, limits());
       if (scale === null) return;
       event.preventDefault();
-      zoomTo(scale, { x: event.clientX, y: event.clientY });
+      zoomTo(scale, { x: event.clientX, y: event.clientY }, true);
     }, { passive: false });
 
     const root = spawn<HTMLDivElement>({
@@ -419,7 +579,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
           else if (command === 'zoom-at-pointer') zoomTo(stepZoom(view.scale, 1, fitScale), pointer ?? undefined);
           else if (command === 'zoom-in') zoomTo(stepZoom(view.scale, 1, fitScale));
           else if (command === 'zoom-out') zoomTo(stepZoom(view.scale, -1, fitScale));
-          else if (command === 'fit') show(FIT);
+          else if (command === 'fit') toFit();
           else if (command === 'keys') toggleKeys();
         },
       },

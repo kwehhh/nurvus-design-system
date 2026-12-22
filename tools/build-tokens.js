@@ -101,19 +101,21 @@ const writeThemes = (press) => {
 const rem = (px) => (px === 0 ? '0' : `${+(px / 16).toFixed(4)}rem`);
 const kebab = (name) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 // Numbers that are not lengths: a weight, an icon's line on its 24 grid, a count of lines (Button's labelLines), the
-// current name's weight (LanguageSwitcher's currentWeight).
-const UNITLESS = new Set(['fontWeight', 'iconStroke', 'labelLines', 'currentWeight']);
+// current name's weight (LanguageSwitcher's currentWeight), how much the stage's colour dims what is out of view (ImageViewer's
+// minimapDim).
+const UNITLESS = new Set(['fontWeight', 'iconStroke', 'labelLines', 'currentWeight', 'minimapDim']);
 // A hairline stays its px at any text size (Tag's borderWidth, 20 Dec 2026), as a 1px border does in the SCSS.
 const PX = new Set(['borderWidth']);
 const value = (k, v) => (UNITLESS.has(k) ? v : PX.has(k) ? `${v}px` : rem(v));
 // Each component's top-level numbers become $<name>-<key> (a length, or as it is if UNITLESS); words (Menu's "touch")
-// stay in the JSON, for the docs and other platforms. Menu and TextField since 18 Dec 2026; Slider and Modal since 19 Dec 2026.
+// stay in the JSON, for the docs and other platforms. Menu and TextField since 18 Dec 2026; Slider and Modal since 19 Dec 2026;
+// ImageViewer's minimap since 21 Dec 2026.
 // Its sizes become $<name>-sizes, a map by size. A group inside a size is a map in that map, its names quoted as a
 // size's are: Tag's looks (20 Dec 2026), "variants" ("default", "code") in each of its sizes (medium, large), so
 // map.get($tag-sizes, "large", "variants", "code"). A part with one size has no sizes (LanguageSwitcher, 21 Dec 2026):
 // its top-level numbers only.
 const scssMap = (o) => `(${Object.entries(o).map(([k, v]) => (v && typeof v === 'object' ? `"${k}": ${scssMap(v)}` : `${kebab(k)}: ${value(k, v)}`)).join(', ')})`;
-const metricsScss = ['Button', 'Menu', 'TextField', 'Slider', 'Modal', 'Tag', 'LanguageSwitcher'].map((name) => {
+const metricsScss = ['Button', 'Menu', 'TextField', 'Slider', 'Modal', 'Tag', 'LanguageSwitcher', 'ImageViewer'].map((name) => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/components', name, 'metrics.json'), 'utf8'));
   const prefix = kebab(name).replace(/^-/, '');
   const tops = Object.entries(m).filter(([k, v]) => typeof v === 'number').map(([k, v]) => `$${prefix}-${kebab(k)}: ${value(k, v)};\n`).join('');

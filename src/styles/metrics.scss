@@ -72,3 +72,20 @@ $language-switcher-dot: 0.125rem;
 $language-switcher-mark: 0.125rem;
 $language-switcher-row-gap: 0.5rem;
 $language-switcher-finger-target: 2.75rem;
+
+// ImageViewer: src/components/ImageViewer/metrics.json
+$image-viewer-border-width: 1px;
+$image-viewer-minimap-inset: 1rem;
+$image-viewer-minimap-padding: 0.25rem;
+$image-viewer-minimap-radius: 0.5rem;
+$image-viewer-minimap-picture-radius: 0.25rem;
+$image-viewer-minimap-view: 0.125rem;
+$image-viewer-minimap-view-radius: 0.125rem;
+$image-viewer-minimap-view-min: 0.5rem;
+$image-viewer-minimap-min-width: 1.5rem;
+$image-viewer-minimap-clear: 0.5rem;
+$image-viewer-minimap-dim: 0.5;
+$image-viewer-sizes: (
+  "small": (width: 8rem, height: 12rem),
+  "medium": (width: 12rem, height: 18rem),
+);

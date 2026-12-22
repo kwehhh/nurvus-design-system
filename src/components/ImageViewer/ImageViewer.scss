@@ -5,6 +5,8 @@
 @import "../../styles/metrics.scss";
 
 $zoom-field: map.get($text-field-sizes, "small");
+// The minimap's frame, from ImageViewer's metrics.json (its picture's size is worked out in src/imageViewer.ts).
+$minimap-dim: $image-viewer-minimap-dim * 100%;
 
 // Full screen, over everything: a bar at the top (where it is, zoom, the
 // actions, Close), the photo filling the rest, and the arrows at its sides.
@@ -171,6 +173,11 @@ $zoom-field: map.get($text-field-sizes, "small");
   // While dragging the photo follows the pointer at once.
   .image-viewer-stage:active .image-viewer-image { transition: none; }
 
+  // While it moves (a wheel turn, a pinch, a drag, the slider, the minimap; STILL_AFTER in src/imageViewer.ts) it follows
+  // at once too: an eased zoom is an animation the browser runs by itself, and one started for every wheel step left a
+  // huge picture (Image Diff's 1179 × 30411 page) half drawn for a frame. Only a step (a click, − +, a key) eases.
+  .image-viewer-stage[data-moving] :is(.image-viewer-image, .image-viewer-picture) { transition: none; }
+
   // Layers (19 Dec 2026, for Image Diff): the photo and what is drawn over it, in a box of the photo's own size (its
   // natural pixels), moved by its fit and the view together, so they never drift apart at any zoom.
   .image-viewer-picture {
@@ -185,6 +192,67 @@ $zoom-field: map.get($text-field-sizes, "small");
   }
 
   .image-viewer-stage:active .image-viewer-picture { transition: none; }
+
+  // The minimap (21 Dec 2026, for Image Diff's tall pages): the whole photo, small, in a frame over a corner of the stage,
+  // 16 in from its edges as the arrows are, with a box round the part in view; outside the box the photo sits under the
+  // stage's colour at half. Never narrower or shorter than 24, the least a pointer target should be, the picture in the
+  // middle of it. Its sizes: metrics.json, and why in Foundations › Spacing and Sizes.
+  .image-viewer-minimap {
+    position: absolute;
+    right: $image-viewer-minimap-inset;
+    bottom: $image-viewer-minimap-inset;
+    z-index: 1;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: $image-viewer-minimap-min-width;
+    min-height: $image-viewer-minimap-min-width;
+    padding: $image-viewer-minimap-padding;
+    border: $image-viewer-border-width solid var(--nv-border);
+    border-radius: $image-viewer-minimap-radius;
+    background: var(--nv-bg);
+    box-shadow: $--shadow---md;
+    cursor: pointer;
+    touch-action: none;
+    outline: none;
+
+    &[data-placement="top-right"] { top: $image-viewer-minimap-inset; bottom: auto; }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+  }
+
+  .image-viewer-minimap-picture {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    border-radius: $image-viewer-minimap-picture-radius;
+    background: var(--nv-bg-deep);
+
+    img { display: block; width: 100%; height: 100%; pointer-events: none; }
+  }
+
+  .image-viewer-minimap-view {
+    position: absolute;
+    box-sizing: border-box;
+    border: $image-viewer-minimap-view solid var(--nv-accent);
+    border-radius: $image-viewer-minimap-view-radius;
+    box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--nv-bg-deep) $minimap-dim, transparent);
+    cursor: grab;
+  }
+
+  .image-viewer-minimap:active .image-viewer-minimap-view { cursor: grabbing; }
+
+  // Its keys, said to a screen reader (aria-describedby), and where they took it (a live region): unseen.
+  .image-viewer-minimap-hint,
+  .image-viewer-minimap-said {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 
   // Every press goes through to the stage (a click zooms, a drag moves), and a layer's picture is never dragged out.
   .image-viewer-layers {

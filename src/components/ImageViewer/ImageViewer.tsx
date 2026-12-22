@@ -9,9 +9,11 @@ import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  ClickZoom, DRAG_SLOP, FIT, ImageView, ViewerKey, VIEWER_KEYS, clampView, clickZoomTo, fitPicture, parseZoomPercent, percentOf, pictureScaleOf, pictureTransformOf, realScaleOf,
-  stepZoom, keysAreTheirs, transformOf, viewerCommand, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
+  ClickZoom, DRAG_SLOP, FIT, ImageView, MINIMAP, MinimapMode, MinimapPlacement, MinimapSize, STILL_AFTER, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
+  fitPicture, minimapBox, minimapRoom, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
+  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
 } from '../../imageViewer';
+import { newFieldId } from '../../fieldId';
 import './ImageViewer.scss';
 
 export interface ImageViewerImage {
@@ -29,6 +31,12 @@ export interface ImageViewerImage {
 export type ImageViewerKey = ViewerKey;
 /** Where a click on the photo zooms: 'double' (twice Fit) or 'actual' (the photo's own size). */
 export type ImageViewerClickZoom = ClickZoom;
+/** When the minimap shows: 'auto' (while the photo doesn't fit), 'on' (always) or 'off'. */
+export type ImageViewerMinimap = MinimapMode;
+/** Which corner of the stage the minimap sits over: 'bottom-right' or 'top-right'. */
+export type ImageViewerMinimapPlacement = MinimapPlacement;
+/** How big the minimap may be: 'small' (128 × 192 at most) or 'medium' (192 × 288). */
+export type ImageViewerMinimapSize = MinimapSize;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"), shown in the Keys panel and as aria-keyshortcuts. */
@@ -68,6 +76,18 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
    * 'actual', the photo's own size (100%) where it was, and a click at or over it back to Fit (clickZoomTo).
    */
   clickZoom?: ImageViewerClickZoom;
+  /**
+   * The minimap: the whole photo, small, over a corner of the stage, with a box round the part in view. A press on it
+   * goes there, a drag moves the box, and with focus on it the arrow keys move what you see (Page Up / Down a screen,
+   * Home / End the top and bottom). 'auto' (the default) shows it while the photo doesn't fit the stage (zoomed in) and
+   * hides it at Fit; 'on' shows it at Fit too; 'off' never. Made for Image Diff's tall pages (21 Dec 2026, John: "for big
+   * images.. can we use a mini map window thing? so I can quickly scroll to what I want to see and have a reference point").
+   */
+  minimap?: ImageViewerMinimap;
+  /** Which corner the minimap sits over: 'bottom-right' (the default) or 'top-right'. Never over the previous / next arrow. */
+  minimapPlacement?: ImageViewerMinimapPlacement;
+  /** How big the minimap may be: 'small' (the default; the photo fitted in 128 × 192) or 'medium' (192 × 288). */
+  minimapSize?: ImageViewerMinimapSize;
   /** Commands of your own, each with a key: Download (D), a tag (T). In the bar and in the Keys panel. */
   actions?: ImageViewerAction[];
   /**
@@ -174,7 +194,8 @@ function ZoomField({ scale, fitScale, disabled, onZoom, onDone }: {
  * away; its thumbnail and its tile show the stand-in too. Closing forgets what failed, so the next open tries again.
  */
 export default function ImageViewer({
-  images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'double', actions = [], keys = [], aside, grid = false, children, controls, className, ...restProps
+  images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'double', minimap = 'auto', minimapPlacement = 'bottom-right', minimapSize = 'small',
+  actions = [], keys = [], aside, grid = false, children, controls, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
   const [view, setView] = useState<ImageView>(FIT);
@@ -213,9 +234,42 @@ export default function ImageViewer({
   const known = image && natural && natural.src === image.src && natural.w > 0 && natural.h > 0 ? natural : null;
   const fitScale = known && !missing && stageSize.w > 0 && stageSize.h > 0 ? fitPicture(known.w, known.h, stageSize.w, stageSize.h).scale : null;
   const limits = zoomLimits(fitScale);
-  // For the wheel's listener, made once per photo: the limits as they are now.
+  // Where the photo itself sits in the stage at Fit (its size known): the view keeps it on the stage by it (clampView).
+  const pictureFit = known && !missing && stageSize.w > 0 && stageSize.h > 0 ? fitPicture(known.w, known.h, stageSize.w, stageSize.h) : FIT;
+  // For the wheel's listener, made once per photo: the limits and the photo's place as they are now.
   const limitsRef = useRef(limits);
   limitsRef.current = limits;
+  const pictureFitRef = useRef(pictureFit);
+  pictureFitRef.current = pictureFit;
+
+  /*
+   * Still or moving (STILL_AFTER). While a wheel, a drag, the slider or the minimap moves the photo it follows at once:
+   * the stage carries data-moving, which takes the eased transition away. A step (a click, − +, a key) eases, unless it
+   * comes right after another change. Set on the element itself, before the view changes, so the change is drawn with it.
+   */
+  const lastChange = useRef(0);
+  const stillTimer = useRef<number | undefined>(undefined);
+  const moving = (gesture: boolean) => {
+    const now = Date.now();
+    const stage = stageRef.current;
+    if (stage && (gesture || now - lastChange.current < STILL_AFTER)) {
+      stage.setAttribute('data-moving', 'true');
+      window.clearTimeout(stillTimer.current);
+      stillTimer.current = window.setTimeout(() => stage.removeAttribute('data-moving'), STILL_AFTER);
+    }
+    lastChange.current = now;
+  };
+  useEffect(() => () => window.clearTimeout(stillTimer.current), []);
+  // The previous / next arrow on the minimap's side (its top and bottom in the stage), which it keeps clear of.
+  const [arrow, setArrow] = useState<{ top: number; bottom: number } | null>(null);
+  // The minimap: a drag on it (where in its box it was taken), and what its keys last said.
+  const mapDrag = useRef<{ dx: number; dy: number } | null>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [mapSaid, setMapSaid] = useState('');
+  // The minimap's hint, named by id (aria-describedby); React and Respawn share the count.
+  const [hintId] = useState(() => newFieldId('image-viewer-minimap'));
+  // The page's text size over 16: the minimap's sizes are rem, as its frame's are.
+  const [textScale, setTextScale] = useState(1);
 
   // All Photos opens on the photo that was shown: its tile has focus, in view.
   useEffect(() => {
@@ -231,7 +285,9 @@ export default function ImageViewer({
 
   // Each photo starts at Fit, and its thumbnail in the strip is in view.
   useEffect(() => {
+    moving(true);
     setView(FIT);
+    setMapSaid('');
     stripRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   }, [index]);
 
@@ -268,9 +324,10 @@ export default function ImageViewer({
       // Nothing to zoom in a photo that can't be shown; the page still doesn't zoom.
       if (missing) return;
       const rect = stage.getBoundingClientRect();
+      moving(true);
       setView((v) => {
         const scale = wheelScale(v.scale, event, false, limitsRef.current);
-        return scale === null ? v : zoomAt(v, scale, event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height, limitsRef.current);
+        return scale === null ? v : zoomAt(v, scale, event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height, limitsRef.current, pictureFitRef.current);
       });
     };
     stage.addEventListener('wheel', onWheel, { passive: false });
@@ -283,8 +340,14 @@ export default function ImageViewer({
     const stage = stageRef.current;
     if (!open || !stage) return undefined;
     const read = () => {
-      const { width, height } = stage.getBoundingClientRect();
+      const { top, width, height } = stage.getBoundingClientRect();
       setStageSize((s) => (s.w === width && s.h === height ? s : { w: width, h: height }));
+      // The arrow on the minimap's side: the next photo's (both sit at the middle; the minimap is at the right).
+      const next = dialogRef.current?.querySelector('.image-viewer-next')?.getBoundingClientRect();
+      const band = next && next.height > 0 ? { top: next.top - top, bottom: next.bottom - top } : null;
+      setArrow((a) => (a === band || (a && band && a.top === band.top && a.bottom === band.bottom) ? a : band));
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
+      if (rem > 0) setTextScale(rem);
     };
     read();
     measure(pictureRef.current);
@@ -303,12 +366,15 @@ export default function ImageViewer({
     const rect = stageRef.current?.getBoundingClientRect();
     return { left: rect?.left ?? 0, top: rect?.top ?? 0, width: rect?.width ?? 0, height: rect?.height ?? 0 };
   };
-  const zoomTo = (scale: number, at?: { x: number; y: number }) => {
+  // A zoom about a point of the screen (the stage's middle when none): a step, eased, unless `gesture` (the slider).
+  const zoomTo = (scale: number, at?: { x: number; y: number }, gesture = false) => {
     const b = box();
     const px = at ? at.x - b.left : b.width / 2;
     const py = at ? at.y - b.top : b.height / 2;
-    setView((v) => zoomAt(v, scale, px, py, b.width, b.height, limits));
+    moving(gesture);
+    setView((v) => zoomAt(v, scale, px, py, b.width, b.height, limits, pictureFit));
   };
+  const toFit = () => { moving(false); setView(FIT); };
   const go = (step: 1 | -1) => {
     if (images.length < 2) return;
     onIndexChange?.((index + step + images.length) % images.length);
@@ -343,7 +409,7 @@ export default function ImageViewer({
     else if (command === 'zoom-at-pointer') zoomTo(stepZoom(view.scale, 1, fitScale), pointer.current ?? undefined);
     else if (command === 'zoom-in') zoomTo(stepZoom(view.scale, 1, fitScale));
     else if (command === 'zoom-out') zoomTo(stepZoom(view.scale, -1, fitScale));
-    else if (command === 'fit') setView(FIT);
+    else if (command === 'fit') toFit();
     else if (command === 'keys') setShowKeys((s) => !s);
   };
 
@@ -362,7 +428,8 @@ export default function ImageViewer({
     d.moved = true;
     if (view.scale > 1) {
       const b = box();
-      setView((v) => clampView({ ...v, x: d.viewX + dx, y: d.viewY + dy }, b.width, b.height, limits));
+      moving(true);
+      setView((v) => clampView({ ...v, x: d.viewX + dx, y: d.viewY + dy }, b.width, b.height, limits, pictureFit));
     }
   };
   // A click (no drag) zooms in where it was (twice Fit, or with clickZoom 'actual' its own size), or goes back to Fit.
@@ -371,7 +438,7 @@ export default function ImageViewer({
     drag.current = null;
     if (!d || d.moved) return;
     const to = clickZoomTo(view.scale, clickZoom, fitScale);
-    if (to === null) setView(FIT);
+    if (to === null) toFit();
     else zoomTo(to, { x: event.clientX, y: event.clientY });
   };
   // Zoomed in: it moves under a drag. Fit: the whole photo, as it opens.
@@ -399,6 +466,110 @@ export default function ImageViewer({
       </div>
     );
   };
+  /*
+   * The minimap: the whole photo, small, over a corner of the stage, with a box round the part in view (visiblePart). It
+   * draws the photo itself (src), so it is the photo whatever the strip shows; the browser keeps the small copy it
+   * decodes. Shown while the photo doesn't fit ('auto'), at Fit too ('on'), never over the arrow beside it.
+   */
+  const stageKnown = !!known && !missing && !all && stageSize.w > 0 && stageSize.h > 0;
+  const mapWanted = stageKnown && minimap !== 'off' && (minimap === 'on' || !pictureFits(view, pictureFit, stageSize.w, stageSize.h));
+  const mapBox = mapWanted && known ? minimapBox(known.w, known.h, minimapSize, minimapRoom(stageSize.h, minimapPlacement, arrow, textScale), textScale) : null;
+  const inView = known && stageKnown ? visiblePart(view, pictureFit, stageSize.w, stageSize.h, known.w, known.h) : null;
+  // The box, in the minimap's px: never under 8 by 8, about the same middle, so it stays in sight at 800% of a long page.
+  const viewBox = (() => {
+    if (!mapBox || !inView || !known) return null;
+    const kx = mapBox.width / known.w;
+    const ky = mapBox.height / known.h;
+    const least = MINIMAP.viewMin * textScale;
+    const side = (at: number, length: number) => (length >= least ? [at, length] : [at - (least - length) / 2, least]);
+    const [left, width] = side(inView.x * kx, inView.width * kx);
+    const [top, height] = side(inView.y * ky, inView.height * ky);
+    return { left, top, width, height };
+  })();
+  // Centre the view on the point of the photo under (x, y) of the screen, less where in the box it was taken.
+  const mapGo = (x: number, y: number, grab: { dx: number; dy: number }) => {
+    const pic = mapRef.current?.querySelector('.image-viewer-minimap-picture')?.getBoundingClientRect();
+    if (!pic || !known || !(pic.width > 0 && pic.height > 0)) return;
+    const px = ((x - grab.dx - pic.left) / pic.width) * known.w;
+    const py = ((y - grab.dy - pic.top) / pic.height) * known.h;
+    const b = box();
+    moving(true);
+    setView((v) => centreOn(v, px, py, pictureFit, b.width, b.height, limits));
+  };
+  // A press on the minimap is its own (no zoom, no drag of the photo): in the box it takes the box where it was pressed;
+  // anywhere else the box jumps there, centred, and the drag goes on from there.
+  const onMapDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.stopPropagation();
+    if (event.button !== 0 || !viewBox) return;
+    const pic = mapRef.current?.querySelector('.image-viewer-minimap-picture')?.getBoundingClientRect();
+    if (!pic) return;
+    const cx = pic.left + viewBox.left + viewBox.width / 2;
+    const cy = pic.top + viewBox.top + viewBox.height / 2;
+    const inBox = Math.abs(event.clientX - cx) <= viewBox.width / 2 && Math.abs(event.clientY - cy) <= viewBox.height / 2;
+    mapDrag.current = inBox ? { dx: event.clientX - cx, dy: event.clientY - cy } : { dx: 0, dy: 0 };
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    if (!inBox) mapGo(event.clientX, event.clientY, mapDrag.current);
+  };
+  const onMapMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!mapDrag.current) return;
+    event.stopPropagation();
+    mapGo(event.clientX, event.clientY, mapDrag.current);
+  };
+  const onMapUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.stopPropagation();
+    mapDrag.current = null;
+  };
+  // Its keys, with focus on it: the arrows move what you see a tenth of the stage, Page Up / Down nine tenths, Home / End
+  // to the top and the bottom; it says where that is. Any other key is the viewer's (+ − 0 Esc ?).
+  const onMapKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || !known || !inView) return;
+    const b = box();
+    const by = (dx: number, dy: number) => clampView({ ...view, x: view.x + dx, y: view.y + dy }, b.width, b.height, limits, pictureFit);
+    const across = inView.x + inView.width / 2;
+    const next = ({
+      ArrowLeft: () => by(b.width / 10, 0),
+      ArrowRight: () => by(-b.width / 10, 0),
+      ArrowUp: () => by(0, b.height / 10),
+      ArrowDown: () => by(0, -b.height / 10),
+      PageUp: () => by(0, (b.height * 9) / 10),
+      PageDown: () => by(0, (-b.height * 9) / 10),
+      Home: () => centreOn(view, across, 0, pictureFit, b.width, b.height, limits),
+      End: () => centreOn(view, across, known.h, pictureFit, b.width, b.height, limits),
+    } as Record<string, () => ImageView>)[event.key];
+    if (!next) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const to = next();
+    moving(true);
+    setView(to);
+    setMapSaid(visibleWords(visiblePart(to, pictureFit, b.width, b.height, known.w, known.h), known.w, known.h));
+  };
+  const minimapEl = mapBox && viewBox ? (
+    <div
+      ref={ mapRef }
+      className="image-viewer-minimap"
+      data-placement={ minimapPlacement }
+      data-size={ minimapSize }
+      role="application"
+      aria-roledescription="minimap"
+      aria-label="Where you are in the photo"
+      aria-describedby={ hintId }
+      tabIndex={ 0 }
+      onPointerDown={ onMapDown }
+      onPointerMove={ onMapMove }
+      onPointerUp={ onMapUp }
+      onPointerCancel={ onMapUp }
+      onKeyDown={ onMapKey }
+    >
+      <div className="image-viewer-minimap-picture" style={ { width: mapBox.width, height: mapBox.height } }>
+        <img src={ image.src } alt="" draggable={ false } />
+        <div className="image-viewer-minimap-view" style={ { left: viewBox.left, top: viewBox.top, width: viewBox.width, height: viewBox.height } } />
+      </div>
+      <span id={ hintId } className="image-viewer-minimap-hint">Arrow keys move what you see; Page Up and Page Down a screen; Home and End to the top and the bottom.</span>
+      <span className="image-viewer-minimap-said" aria-live="polite">{ mapSaid }</span>
+    </div>
+  ) : null;
+
   // A thumbnail in the strip or a tile in All Photos: its picture, or the stand-in, drawn only (its button keeps the photo's name).
   const thumbnail = (each: ImageViewerImage, size: 'small' | 'large') => {
     const src = each.thumb ?? each.src;
@@ -444,12 +615,12 @@ export default function ImageViewer({
                 value={ zoomSliderAt(view.scale, fitScale) }
                 format={ () => percentOf(view, fitScale) }
                 disabled={ missing }
-                onChange={ (value) => zoomTo(zoomOfSlider(value, fitScale)) }
+                onChange={ (value) => zoomTo(zoomOfSlider(value, fitScale), undefined, true) }
               />
               <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ missing || view.scale >= limits.max * 0.9999 } onClick={ () => zoomTo(stepZoom(view.scale, 1, fitScale)) } />
               <ZoomField scale={ view.scale } fitScale={ fitScale } disabled={ missing } onZoom={ (scale) => zoomTo(scale) } onDone={ () => dialogRef.current?.focus({ preventScroll: true }) } />
               <output className="image-viewer-zoom-said" aria-live="polite">{ percentOf(view, fitScale) }</output>
-              <Button type="ghost" size="small" disabled={ missing || atFit } onClick={ () => setView(FIT) }>Fit</Button>
+              <Button type="ghost" size="small" disabled={ missing || atFit } onClick={ toFit }>Fit</Button>
             </>
           ) }
           { all ? null : actions.map((action) => (
@@ -492,6 +663,7 @@ export default function ImageViewer({
         { missing
           ? <ImageFallback className="image-viewer-fallback" size="large" label={ `${image.alt}: not available` } />
           : layered ? picture() : <img key={ image.src } ref={ pictureRef } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } onLoad={ (e) => measure(e.currentTarget) } onError={ fail(image.src) } /> }
+        { minimapEl }
       </div>
       { images.length > 1 && !all ? (
         <div ref={ stripRef } className="image-viewer-strip" role="group" aria-label="All photos">

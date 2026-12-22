@@ -598,6 +598,22 @@ export default function SpacingSizes() {
         </div>
       </div>
 
+      <p className="gd-p" data-ss-own="image-viewer-minimap">
+        <strong>A size of its own: <a href={ href('Components', 'ImageViewer') }>ImageViewer</a>&apos;s minimap.</strong> Not
+        measured above: it is drawn only over a zoomed photo. The whole photo is fitted in at most 128 by 192 (small, the
+        default) or 192 by 288 (medium), past the spacing scale&apos;s 64 because it is the size of what it shows, not a space,
+        as a track&apos;s length is its own. Small holds a 4:3 photo at 128 by 96, twice the strip&apos;s 64 by 48 thumbnails;
+        tall before wide, because the pictures it is for are whole pages (Image Diff&apos;s are 4 and 26 times taller than
+        wide), and a page is 192 tall in it. Medium is half as big again. It is never taller than the stage leaves it between
+        its corner and the next-photo arrow, 8 clear of it, and never narrower or shorter than 24, the least a pointer target
+        should be (WCAG 2.5.8), so a page 26 times taller than wide still has something to press. Its frame is on the scale:
+        16 in from the stage&apos;s edges, as the arrows are, 4 round the picture, corners 8 and the picture&apos;s 4 (nested: 8
+        less the 4 between), the box round the part in view a 2 line with corners of 2. In ImageViewer&apos;s{ ' ' }
+        <code>metrics.json</code>, which a React Native ImageViewer would copy: <code>@nurvus/native</code> has none yet. John,
+        21 Dec 2026: &ldquo;for big images.. can we use a mini map window thing? so I can quickly scroll to what I want to see
+        and have a reference point&rdquo;.
+      </p>
+
       <h2 className="gd-h2">How It Measures</h2>
       <p className="gd-p">
         Each part above is drawn on this page by its component, unseen, with { server ? 'React or Respawn, as the reader picks' : by } (the switch at the top), then read with

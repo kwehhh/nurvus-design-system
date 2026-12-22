@@ -30,6 +30,7 @@
     "./metrics/modal.json": "./src/components/Modal/metrics.json",
     "./metrics/tag.json": "./src/components/Tag/metrics.json",
     "./metrics/language-switcher.json": "./src/components/LanguageSwitcher/metrics.json",
+    "./metrics/image-viewer.json": "./src/components/ImageViewer/metrics.json",
     "./motion.json": "./src/styles/motion.json",
     "./themes/*": "./dist/themes/*",
     "./package.json": "./package.json",

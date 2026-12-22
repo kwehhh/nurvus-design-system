@@ -8,6 +8,11 @@
 // whatever percent that is ("31%" for a big photo). `fitScale` turns one into the other: how many screen px one of
 // the photo's px is at Fit. Until the photo's size is known (it hasn't loaded, or it has none of its own, an SVG
 // without width and height, or it can't be loaded) it is left out, and the percent is of Fit as before.
+//
+// The minimap's rules are here too (its sizes in ImageViewer's metrics.json), so a native ImageViewer can take them as
+// they are: @nurvus/native has none yet.
+
+import metrics from './components/ImageViewer/metrics.json';
 
 /**
  * How far out and how close it zooms: 10% to 800% of the photo's own size, Image Slicer's CANVAS_ZOOM_MIN and
@@ -52,25 +57,130 @@ export interface ImageView { scale: number; x: number; y: number }
 export const FIT: ImageView = { scale: 1, x: 0, y: 0 };
 
 /**
- * Keeps a photo zoomed in covering the stage (no gap at an edge), and one zoomed out in the middle of it: smaller
- * than the stage, there is nothing to move it to. At 1 it is Fit.
+ * Keeps the photo on the stage, one way at a time: where it is bigger than the stage it covers it (no gap at an edge),
+ * and where it is smaller it sits in the middle, as at Fit, with nothing to move it to. At 1 it is Fit.
+ *
+ * `picture` is where the photo itself sits in the stage at Fit (fitPicture: a tall page is a narrow strip in the middle
+ * of a wide stage). Left out, the photo is taken to fill the stage at Fit, as before it was known. With it, a narrow
+ * photo zoomed in stays across the middle until it is wider than the stage: a zoom with the pointer beside it can no
+ * longer push it off the stage (21 Dec 2026: Image Diff's 1179 px phone page, zoomed at the pointer beside it, went to
+ * x = −196 and the stage was empty).
  */
-export function clampView(view: ImageView, width: number, height: number, limits: ZoomLimits = FIT_LIMITS): ImageView {
+export function clampView(view: ImageView, width: number, height: number, limits: ZoomLimits = FIT_LIMITS, picture: ImageView = FIT): ImageView {
   const scale = Math.min(Math.max(view.scale, limits.min), limits.max);
   if (scale === 1) return FIT;
-  if (scale < 1) return { scale, x: (width * (1 - scale)) / 2, y: (height * (1 - scale)) / 2 };
-  return {
-    scale,
-    x: Math.min(0, Math.max(width * (1 - scale), view.x)),
-    y: Math.min(0, Math.max(height * (1 - scale), view.y)),
+  // One way: the stage's length, how far in the photo starts at Fit, and the view's offset.
+  const keep = (size: number, inset: number, at: number) => {
+    const length = scale * (size - 2 * inset);
+    if (length <= size) return (size * (1 - scale)) / 2;
+    return Math.min(-scale * inset, Math.max(size - length - scale * inset, at));
   };
+  return { scale, x: keep(width, picture.x, view.x), y: keep(height, picture.y, view.y) };
 }
 
 /** Zoom to `scale`, keeping the point (px, py) of the stage where it is: the spot under the pointer stays under it. */
-export function zoomAt(view: ImageView, scale: number, px: number, py: number, width: number, height: number, limits: ZoomLimits = FIT_LIMITS): ImageView {
+export function zoomAt(
+  view: ImageView, scale: number, px: number, py: number, width: number, height: number, limits: ZoomLimits = FIT_LIMITS, picture: ImageView = FIT,
+): ImageView {
   const to = Math.min(Math.max(scale, limits.min), limits.max);
   const k = to / view.scale;
-  return clampView({ scale: to, x: px - (px - view.x) * k, y: py - (py - view.y) * k }, width, height, limits);
+  return clampView({ scale: to, x: px - (px - view.x) * k, y: py - (py - view.y) * k }, width, height, limits, picture);
+}
+
+/**
+ * How long after the last wheel turn, drag or slider move the photo counts as still moving (ms): the length of the
+ * transition that eases a click, a button or a key's zoom (ImageViewer.scss, 0.15s).
+ *
+ * While it moves the photo follows at once, with no transition (21 Dec 2026, Image Diff's flicker): an eased zoom is
+ * an animation the browser runs on its own, and each new wheel step started a new one. For every one the browser draws
+ * the photo again at the size it zooms to, and on a picture of 2880 × 11334 or 1179 × 30411 px it couldn't in a frame,
+ * so it showed the parts it had: the picture vanished or came back half drawn, 2 to 6 times in a 4-second zoom and
+ * drag, on both of Image Diff's whole pages. Followed at once, a frame waits for the picture: 0 times. A step zoom (a
+ * click, − +, a key) still eases, unless it comes within this of another change (a key held down).
+ */
+export const STILL_AFTER = 150;
+
+/** Whether the whole photo is on the stage at a view, nothing out of sight to move to: at Fit, or zoomed out. */
+export function pictureFits(view: ImageView, picture: ImageView, width: number, height: number): boolean {
+  return view.scale * (width - 2 * picture.x) <= width + 0.5 && view.scale * (height - 2 * picture.y) <= height + 0.5;
+}
+
+/** A box in the photo's own pixels. */
+export interface PictureBox { x: number; y: number; width: number; height: number }
+
+/**
+ * The part of the photo the stage shows (its own pixels, w × h), for the minimap's box. `picture` is its fit
+ * (fitPicture(w, h, width, height)).
+ */
+export function visiblePart(view: ImageView, picture: ImageView, width: number, height: number, w: number, h: number): PictureBox {
+  const s = view.scale * picture.scale;
+  if (!(s > 0 && w > 0 && h > 0)) return { x: 0, y: 0, width: w, height: h };
+  const left = view.x + view.scale * picture.x;
+  const top = view.y + view.scale * picture.y;
+  const x0 = Math.min(w, Math.max(0, -left / s));
+  const y0 = Math.min(h, Math.max(0, -top / s));
+  const x1 = Math.min(w, Math.max(0, (width - left) / s));
+  const y1 = Math.min(h, Math.max(0, (height - top) / s));
+  return { x: x0, y: y0, width: x1 - x0, height: y1 - y0 };
+}
+
+/**
+ * The view, at its zoom, with the photo's point (px, py), in its own pixels, in the middle of the stage, kept on the
+ * stage (clampView): where a press on the minimap goes, and its box dragged.
+ */
+export function centreOn(view: ImageView, px: number, py: number, picture: ImageView, width: number, height: number, limits: ZoomLimits = FIT_LIMITS): ImageView {
+  const s = view.scale * picture.scale;
+  return clampView({ scale: view.scale, x: width / 2 - s * px - view.scale * picture.x, y: height / 2 - s * py - view.scale * picture.y }, width, height, limits, picture);
+}
+
+/** The minimap: 'auto' shows it while the photo doesn't fit the stage (hidden at Fit); 'on' whenever there is a photo; 'off' never. */
+export type MinimapMode = 'auto' | 'on' | 'off';
+/** Which corner of the stage it sits over. */
+export type MinimapPlacement = 'bottom-right' | 'top-right';
+/** How big it may be: small at most 128 × 192, medium 192 × 288 (metrics.json). */
+export type MinimapSize = 'small' | 'medium';
+
+/** The minimap's numbers (px), from ImageViewer's metrics.json. */
+export const MINIMAP = {
+  inset: metrics.minimapInset,
+  padding: metrics.minimapPadding,
+  edge: metrics.borderWidth,
+  minWidth: metrics.minimapMinWidth,
+  viewMin: metrics.minimapViewMin,
+  clear: metrics.minimapClear,
+  sizes: metrics.sizes as Record<MinimapSize, { width: number; height: number }>,
+};
+
+/**
+ * The minimap's picture, in px: the whole photo (w × h) at most its size's box, and no taller than `room` (what the stage
+ * leaves it). `k` is the page's text size over 16 (its sizes are rem). Null when it has no room to be of use.
+ */
+export function minimapBox(w: number, h: number, size: MinimapSize = 'small', room = Infinity, k = 1): { width: number; height: number } | null {
+  const max = MINIMAP.sizes[size] ?? MINIMAP.sizes.small;
+  const most = Math.min(max.height * k, room);
+  if (!(w > 0 && h > 0) || most < MINIMAP.minWidth * k) return null;
+  const s = Math.min((max.width * k) / w, most / h);
+  return { width: Math.max(1, Math.round(w * s)), height: Math.max(1, Math.round(h * s)) };
+}
+
+/**
+ * How far the stage lets the minimap's picture reach, in px, from its corner: the stage's height less its inset at both
+ * ends, or, beside the previous / next arrow (`arrow`, its top and bottom in the stage), to 8 short of it; less the
+ * frame round the picture.
+ */
+export function minimapRoom(stageHeight: number, placement: MinimapPlacement, arrow: { top: number; bottom: number } | null, k = 1): number {
+  const inset = MINIMAP.inset * k;
+  const frame = 2 * (MINIMAP.padding * k + MINIMAP.edge);
+  const reach = !arrow
+    ? stageHeight - 2 * inset
+    : placement === 'top-right' ? arrow.top - MINIMAP.clear * k - inset : stageHeight - inset - arrow.bottom - MINIMAP.clear * k;
+  return reach - frame;
+}
+
+/** Where the minimap's words put the part in view: "12% to 18% down, 0% to 100% across" (its keys say it as they move it). */
+export function visibleWords(part: PictureBox, w: number, h: number): string {
+  const p = (n: number) => `${Math.round(Math.min(1, Math.max(0, n)) * 100)}%`;
+  return `${p(part.y / h)} to ${p((part.y + part.height) / h)} down, ${p(part.x / w)} to ${p((part.x + part.width) / w)} across`;
 }
 
 /**
