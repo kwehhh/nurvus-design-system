@@ -21,7 +21,7 @@ export interface MenuItem {
   disabled?: boolean;
   /** Actions: makes the item a choice, on or off (a radio item); a check marks the one on, at the row's end. */
   checked?: boolean;
-  /** Actions: a short word or number at the row's end, muted: how many there are ("7"), a shortcut. */
+  /** A short word or number at the row's end, muted: how many there are ("7"), a shortcut. Navigation and actions. */
   meta?: Child;
   /** An icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
   icon?: IconName;
@@ -84,6 +84,12 @@ interface MenuBaseProps extends ElementProps {
    * grow to 40 too, their words and corners as they are (a finger needs 40; the 2px between rows stays dead). Sizes: metrics.json.
    */
   size?: MenuSize;
+  /**
+   * Navigation and actions: when the rows' `meta` shows. 'always' (the default), or 'hover': only on the row under the
+   * pointer or with keyboard focus (a label's count of notes, John, 21 Dec 2026), so a long list stays quiet. Where
+   * nothing can point (a touch screen) it always shows. Screen readers hear it either way; it keeps its place.
+   */
+  showMeta?: 'always' | 'hover';
 }
 
 export interface MenuProps extends MenuBaseProps {
@@ -123,7 +129,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
   }
   if (kind === 'actions') return MenuActions(props as MenuListProps) as any;
   return updatable<HTMLElement, MenuListProps>(({
-    kind: _kind, sections = [], current, defaultOpen = true, onToggle, onNavigate, chevron = 'start', currentStyle = 'bar', size = 'small', label = 'Pages', id = 'menu', className, ...rest
+    kind: _kind, sections = [], current, defaultOpen = true, onToggle, onNavigate, chevron = 'start', currentStyle = 'bar', size = 'small', showMeta = 'always', label = 'Pages', id = 'menu', className, ...rest
   }: MenuListProps, keep) => {
     // As in React: defaultOpen, and the current page's section and group always open.
     const open: Record<string, boolean> = menuOpenState(sections, current, defaultOpen);
@@ -184,6 +190,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
           href: item.href,
           'data-active': current === item.href,
           'data-icon': item.icon ? '' : undefined,
+          'data-end': item.meta !== undefined || undefined,
           'aria-current': current === item.href ? 'page' : undefined,
           events: navigate(item.href),
           children: words(item),
@@ -193,13 +200,19 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
           type: 'button',
           className: 'menu-item',
           'data-icon': item.icon ? '' : undefined,
+          'data-end': item.meta !== undefined || undefined,
           disabled: item.disabled,
           events: { click: (event: MouseEvent) => { if (item.onSelect) item.onSelect(event); } },
           children: words(item),
         }),
     });
-    const words = (item: MenuItem): Child => (item.icon
-      ? [Icon({ name: item.icon, size: '1rem', className: 'menu-item-icon' }), spawn({ tag: 'span', className: 'menu-item-label', children: item.label })]
+    // As React's: an icon before the words, a count (meta) after them, at the row's end.
+    const words = (item: MenuItem): Child => (item.icon || item.meta !== undefined
+      ? [
+        item.icon ? Icon({ name: item.icon, size: '1rem', className: 'menu-item-icon' }) : null,
+        spawn({ tag: 'span', className: 'menu-item-label', children: item.label }),
+        item.meta !== undefined ? spawn({ tag: 'span', className: 'menu-item-meta', children: item.meta }) : null,
+      ]
       : item.label) as Child;
 
     // A section that doesn't fold (as React's): no title (its items always show), or collapsible: false (its title a label).
@@ -236,6 +249,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
       'data-chevron': chevron,
       'data-current-style': currentStyle === 'outline' ? 'outline' : undefined,
       'data-size': size,
+      'data-show-meta': showMeta === 'hover' ? 'hover' : undefined,
       ...others,
       events: {
         ...events,
@@ -254,7 +268,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
 /** A menu of actions (role="menu"): one Tab stop that follows the focus, arrow keys, type to find. */
 function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListProps> {
   return updatable(({
-    kind: _kind, sections = [], label = 'Actions', id = 'menu', className, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, size = 'small', ...rest
+    kind: _kind, sections = [], label = 'Actions', id = 'menu', className, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, size = 'small', showMeta = 'always', ...rest
   }: MenuListProps) => {
     let first = true;
     const { events, ...others } = rest;
@@ -265,6 +279,7 @@ function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListP
       'aria-label': label,
       'data-kind': 'actions',
       'data-size': size,
+      'data-show-meta': showMeta === 'hover' ? 'hover' : undefined,
       ...others,
       events: {
         ...events,

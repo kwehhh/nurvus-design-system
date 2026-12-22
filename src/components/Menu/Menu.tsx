@@ -24,7 +24,7 @@ export interface MenuItem {
    * group, true on one.
    */
   checked?: boolean;
-  /** Actions: a short word or number at the row's end, muted: how many there are ("7"), a shortcut. */
+  /** A short word or number at the row's end, muted: how many there are ("7"), a shortcut. Navigation and actions. */
   meta?: React.ReactNode;
   /** An icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
   icon?: IconName;
@@ -99,6 +99,12 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
    * grow to 40 too, their words and corners as they are (a finger needs 40; the 2px between rows stays dead). Sizes: metrics.json.
    */
   size?: MenuSize;
+  /**
+   * Navigation and actions: when the rows' `meta` shows. 'always' (the default), or 'hover': only on the row under the
+   * pointer or with keyboard focus (a label's count of notes, John, 21 Dec 2026), so a long list stays quiet. Where
+   * nothing can point (a touch screen) it always shows. Screen readers hear it either way; it keeps its place.
+   */
+  showMeta?: 'always' | 'hover';
   /** Tree: the rows, each with optional child `items`. */
   items?: MenuTreeItem[];
   /** Tree: the picked row as a path of indexes, e.g. [2, 0] = the first child of the third row. */
@@ -135,7 +141,7 @@ export type { MenuTreeItem };
 export default function Menu(props: MenuProps) {
   const kind = menuKind(props);
   if (kind === 'tree') {
-    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, size: _sz, ...tree } = props;
+    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, size: _sz, showMeta: _sm, ...tree } = props;
     return <MenuTree { ...(tree as MenuTreeBaseProps) } />;
   }
   const { label = kind === 'actions' ? 'Actions' : 'Pages', items: _i, activePath: _a, onClick: _o, itemRenderer: _r, maxIndentDepth: _m, ...rest } = props;
@@ -152,6 +158,7 @@ function MenuNav({
   chevron = 'start',
   currentStyle = 'bar',
   size = 'small',
+  showMeta = 'always',
   label,
   id = 'menu',
   className,
@@ -181,6 +188,7 @@ function MenuNav({
       data-chevron={ chevron }
       data-current-style={ currentStyle === 'outline' ? 'outline' : undefined }
       data-size={ size }
+      data-show-meta={ showMeta === 'hover' ? 'hover' : undefined }
       { ...restProps }
       onKeyDown={ (e) => { menuKeydown(e.nativeEvent, e.currentTarget); if (onKeyDown) onKeyDown(e); } }
     >
@@ -250,10 +258,18 @@ function MenuNav({
     );
   }
 
-  // One row: a link, a button, or a nested group. An icon, when given, before the words.
+  // One row: a link, a button, or a nested group. An icon, when given, before the words; a count (meta) after them, at
+  // the row's end, as an actions menu's (21 Dec 2026, WordMe.sh's labels, each with its count of notes).
   function renderItem(item: MenuItem, i: number, gid: string): React.ReactNode {
-    const words = item.icon
-      ? <><Icon name={ item.icon } size="1rem" className="menu-item-icon" /><span className="menu-item-label">{ item.label }</span></>
+    const end = item.meta !== undefined;
+    const words = item.icon || end
+      ? (
+        <>
+          { item.icon ? <Icon name={ item.icon } size="1rem" className="menu-item-icon" /> : null }
+          <span className="menu-item-label">{ item.label }</span>
+          { end ? <span className="menu-item-meta">{ item.meta }</span> : null }
+        </>
+      )
       : item.label;
     return (
       <li key={ item.href || i } data-divider={ item.divider || undefined }>
@@ -263,13 +279,14 @@ function MenuNav({
             href={ item.href }
             data-active={ current === item.href }
             data-icon={ item.icon ? '' : undefined }
+            data-end={ end || undefined }
             aria-current={ current === item.href ? 'page' : undefined }
             onClick={ navigate(item.href) }
           >
             { words }
           </a>
         ) : (
-          <button type="button" className="menu-item" data-icon={ item.icon ? '' : undefined } disabled={ item.disabled } onClick={ item.onSelect }>
+          <button type="button" className="menu-item" data-icon={ item.icon ? '' : undefined } data-end={ end || undefined } disabled={ item.disabled } onClick={ item.onSelect }>
             { words }
           </button>
         ) }
@@ -292,6 +309,7 @@ function MenuActions({
   onNavigate: _onNavigate,
   chevron: _chevron,
   size = 'small',
+  showMeta = 'always',
   ...restProps
 }: MenuListProps) {
   let first = true;
@@ -303,6 +321,7 @@ function MenuActions({
       aria-label={ label }
       data-kind="actions"
       data-size={ size }
+      data-show-meta={ showMeta === 'hover' ? 'hover' : undefined }
       { ...restProps }
       onKeyDown={ (e) => { menuKeydown(e.nativeEvent, e.currentTarget); if (onKeyDown) onKeyDown(e); } }
       onFocus={ (e) => { menuFocus(e.nativeEvent, e.currentTarget); if (onFocus) onFocus(e); } }

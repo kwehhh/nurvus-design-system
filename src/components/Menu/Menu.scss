@@ -221,6 +221,24 @@ $menu-speed: 0.3s;
   .menu-item[aria-disabled="true"] .menu-item-icon,
   .menu-item:disabled .menu-item-icon { color: inherit; }
 
+  // A count at the row's end (meta), in navigation and actions (a link's count since 21 Dec 2026, WordMe.sh's labels):
+  // the words first, then the count pushed right, muted, 8 from them, its figures one width, regular on the current row too.
+  .menu-item[data-end] { display: flex; align-items: center; gap: var(--space--8); }
+  .menu-item-meta { flex: none; color: var(--nv-text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+  // A link's count sits on its first line, with its icon (a label that wraps keeps both at the top, as John asked of
+  // the icons on 19 Dec 2026); on one line it is the row's middle all the same.
+  &[data-kind="nav"] .menu-item[data-end] { align-items: flex-start; }
+
+  // showMeta="hover": the count only on the row under the pointer or with keyboard focus (John, 21 Dec 2026: "on
+  // hover... for the labels rows.. can we make it show the count of how many notes are in each label? on the right side
+  // of the row?"). It keeps its place, so the words never move, and screen readers hear it either way. Where nothing can
+  // hover (a touch screen) it always shows: a finger can't point first.
+  &[data-show-meta="hover"] .menu-item-meta { opacity: 0; transition: opacity 0.15s ease; }
+  &[data-show-meta="hover"] .menu-item:is(:hover, :focus-visible) .menu-item-meta { opacity: 1; }
+  @media (hover: none) {
+    &[data-show-meta="hover"] .menu-item-meta { opacity: 1; }
+  }
+
   // Navigation: a section that doesn't fold (no title, or collapsible={ false }). No chevron, so no guide line: its
   // items start where a heading's words do (10 in), the current page's own small bar beside them, as with
   // chevron="end". A title here is a label, not a button: the muted caption in capitals, or in its own words past
@@ -401,10 +419,8 @@ $menu-speed: 0.3s;
     .menu-item[aria-disabled="true"] { color: var(--nv-text-subtle); }
 
 
-    // A count and a check at the row's end (meta, checked): the words first, then the count pushed right, muted,
-    // then a 16 box for the check, kept on every choice so the counts line up whichever one is on.
-    .menu-item[data-end] { display: flex; align-items: center; gap: var(--space--8); }
-    .menu-item-meta { flex: none; color: var(--nv-text-muted); font-variant-numeric: tabular-nums; }
+    // A check at the row's end (checked), after the count: a 16 box, kept on every choice so the counts line up
+    // whichever one is on.
     .menu-item-check { display: inline-flex; flex: none; width: 1rem; height: 1rem; color: var(--nv-accent); }
     .menu-item-check svg { width: 100%; height: 100%; }
     .menu-item[aria-checked="true"] { font-weight: 500; }
@@ -412,6 +428,7 @@ $menu-speed: 0.3s;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .menu-item-meta,
     .menu-items,
     .menu-toggle::after,
     .menu-toggle::before,

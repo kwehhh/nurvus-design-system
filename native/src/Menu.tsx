@@ -27,7 +27,7 @@ export interface MenuItem {
    * "checked" or "not checked"; a check marks the one on, at the row's end. Give it to every item of the group, true on one.
    */
   checked?: boolean;
-  /** Actions: a short word or number at the row's end, muted: how many there are ("7"), a shortcut. */
+  /** A short word or number at the row's end, muted: how many there are ("7"), a shortcut. Navigation and actions. */
   meta?: React.ReactNode;
   /** An icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
   icon?: IconName;
@@ -98,6 +98,12 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
    * stays dead). Sizes: metrics.json.
    */
   size?: MenuSize;
+  /**
+   * Navigation and actions: when the rows' `meta` shows. 'always' (the default), or 'hover': only on the row under the
+   * pointer or with keyboard focus (a label's count of notes, John, 21 Dec 2026), so a long list stays quiet. Where
+   * nothing can point (a touch screen, a phone always) it always shows. Screen readers hear it either way; it keeps its place.
+   */
+  showMeta?: 'always' | 'hover';
   /** What screen readers call the menu ("Pages", "Actions"). */
   label?: string;
   /** Prefix for the ids inside (each section’s list is `<id>-<section id>`). Defaults to "menu". A menu of actions also carries it. */
@@ -118,7 +124,9 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
 // (no title, or collapsible false): no chevron, no guide, the rows 10 in, the title a label (12/16 capitals at 600,
 // muted, 0.04em apart; with icons in the rows 13/20 at 500 in the text colour). A nested group 12 in, its title muted
 // at 400. Actions: the rows in the text colour, 10 in, labels muted (with icons, 34 in, 13/20 at 500), a hairline above
-// a section (divider), a count and a check at the row's end (choices: the one on at 500, the check in the accent).
+// a section (divider), a count and a check at the row's end (choices: the one on at 500, the check in the accent). A
+// count (meta) at a link's end too, as an action's (21 Dec 2026); with showMeta="hover" and a pointer, only on the row
+// pointed at or focused (opacity: it keeps its place); a phone, with no pointer, always shows it.
 const ROW = metrics.sizes;
 const BETWEEN = metrics.between;
 const TITLE_IN = 10;
@@ -192,6 +200,8 @@ interface NavContext {
   fonts: NurvusFonts;
   still: boolean;
   id: string;
+  /** showMeta="hover", where a pointer can hover (not a touch screen): the count only on the row pointed at or focused. */
+  metaOnHover: boolean;
 }
 
 function MenuNav({
@@ -204,6 +214,7 @@ function MenuNav({
   chevron = 'start',
   currentStyle = 'bar',
   size = 'small',
+  showMeta = 'always',
   label,
   id = 'menu',
   style,
@@ -226,7 +237,7 @@ function MenuNav({
     setOpen((was) => ({ ...was, [gid]: next }));
     if (onToggle) onToggle(gid, next);
   };
-  const ctx: NavContext = { open, toggle, current, onNavigate, start: chevron !== 'end', outline: currentStyle === 'outline', rows: rowsOf(size), colors, fonts, still, id };
+  const ctx: NavContext = { open, toggle, current, onNavigate, start: chevron !== 'end', outline: currentStyle === 'outline', rows: rowsOf(size), colors, fonts, still, id, metaOnHover: showMeta === 'hover' && !touch() };
 
   return (
     <View role="navigation" aria-label={ label } style={ [{ alignSelf: 'stretch' }, style] } { ...restProps }>
@@ -428,7 +439,8 @@ function Wings({ t, color, at }: { t: Animated.Value; color: string; at: ViewSty
 /** A row of navigation: a link (href) or a button (onSelect), its icon before the words. */
 function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: boolean }) {
   const { look: themeLook } = useNurvusTheme();
-  const { colors, fonts, rows, current, onNavigate, start, outline } = ctx;
+  const { colors, fonts, rows, current, onNavigate, start, outline, metaOnHover } = ctx;
+  const end = item.meta !== undefined;
   const active = item.href !== undefined && current === item.href;
   // In a list that hangs off the guide line, 16 past the row's start; in a section that doesn't fold, 10; else 20.
   const padLeft = plain ? TITLE_IN : start ? START.words : rows.paddingStart;
@@ -454,13 +466,14 @@ function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: 
             borderRadius: corner(rows.radius, themeLook),
             backgroundColor: active ? colors['accent-soft'] : live && pressed ? colors['row-pressed'] : live && hovered ? colors['row-hover'] : 'transparent',
           },
-          item.icon ? { flexDirection: 'row', alignItems: 'flex-start', gap: 8 } : null,
+          end || item.icon ? { flexDirection: 'row', alignItems: 'flex-start', gap: 8 } : null,
           focused ? ring(colors) : null,
         ];
       } }
     >
       { (state) => {
         const hovered = (state as typeof state & { hovered?: boolean }).hovered || state.pressed;
+        const keyed = (state as typeof state & { focused?: boolean }).focused;
         const off = item.href === undefined && item.disabled;
         const ink = off ? colors['text-subtle'] : active || hovered ? colors.text : colors['text-muted'];
         return (
@@ -475,7 +488,9 @@ function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: 
               ] } />
             ) : null }
             { item.icon ? <Icon name={ item.icon } size={ 16 } color={ off ? colors['text-subtle'] : colors['text-muted'] } style={ { flexShrink: 0, marginTop: (rows.lineHeight - 16) / 2 } } /> : null }
-            <RNText style={ [{ fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', active ? '500' : '400', fonts), color: ink }, item.icon ? { flex: 1, minWidth: 0 } : null] }>{ item.label }</RNText>
+            <RNText style={ [{ fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', active ? '500' : '400', fonts), color: ink }, item.icon || end ? { flex: 1, minWidth: 0 } : null] }>{ item.label }</RNText>
+            { /* The count at the row's end, as an action's; with showMeta="hover" (and a pointer), only pointed at or focused. */ }
+            { end ? <RNText style={ { fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', '400', fonts), color: colors['text-muted'], fontVariant: ['tabular-nums'], opacity: metaOnHover && !hovered && !keyed ? 0 : 1 } }>{ item.meta }</RNText> : null }
           </>
         );
       } }
@@ -495,12 +510,14 @@ function MenuActions({
   chevron: _chevron,
   currentStyle: _currentStyle,
   size = 'small',
+  showMeta = 'always',
   style,
   ...restProps
 }: MenuProps) {
   const { colors } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const rows = rowsOf(size);
+  const metaOnHover = showMeta === 'hover' && !touch();
   return (
     <View role="menu" aria-label={ label } nativeID={ id } style={ [{ alignSelf: 'stretch' }, style] } { ...restProps }>
       { sections.map((section, s) => {
@@ -529,7 +546,7 @@ function MenuActions({
                   item.divider ? { paddingTop: 8, borderTopWidth: 1, borderTopColor: colors.border } : null,
                 ] }
               >
-                <ActionRow item={ item } rows={ rows } colors={ colors } fonts={ fonts } />
+                <ActionRow item={ item } rows={ rows } colors={ colors } fonts={ fonts } metaOnHover={ metaOnHover } />
               </View>
             )) }
           </View>
@@ -540,7 +557,7 @@ function MenuActions({
 }
 
 /** A command (onSelect), or a choice (checked: the check at its end), its icon before the words and a count after them. */
-function ActionRow({ item, rows, colors, fonts }: { item: MenuItem; rows: Rows; colors: NurvusTheme['colors']; fonts: NurvusFonts }) {
+function ActionRow({ item, rows, colors, fonts, metaOnHover }: { item: MenuItem; rows: Rows; colors: NurvusTheme['colors']; fonts: NurvusFonts; metaOnHover: boolean }) {
   const { look: themeLook } = useNurvusTheme();
   const end = item.checked !== undefined || item.meta !== undefined;
   const off = !!item.disabled;
@@ -572,14 +589,21 @@ function ActionRow({ item, rows, colors, fonts }: { item: MenuItem; rows: Rows; 
         ];
       } }
     >
-      { item.icon ? <Icon name={ item.icon } size={ 16 } color={ off ? colors['text-subtle'] : colors['text-muted'] } style={ { flexShrink: 0, marginTop: (rows.lineHeight - 16) / 2 } } /> : null }
-      <RNText style={ [words, end || item.icon ? { flex: 1, minWidth: 0 } : null] }>{ item.label }</RNText>
-      { item.meta !== undefined ? <RNText style={ { fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', '400', fonts), color: colors['text-muted'], fontVariant: ['tabular-nums'] } }>{ item.meta }</RNText> : null }
-      { choice ? (
-        <View aria-hidden style={ { width: 16, height: 16, flexShrink: 0 } }>
-          { item.checked ? <Icon name="check" size={ 16 } color={ colors.accent } /> : null }
-        </View>
-      ) : null }
+      { (state) => {
+        const { hovered, pressed, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
+        return (
+          <>
+            { item.icon ? <Icon name={ item.icon } size={ 16 } color={ off ? colors['text-subtle'] : colors['text-muted'] } style={ { flexShrink: 0, marginTop: (rows.lineHeight - 16) / 2 } } /> : null }
+            <RNText style={ [words, end || item.icon ? { flex: 1, minWidth: 0 } : null] }>{ item.label }</RNText>
+            { item.meta !== undefined ? <RNText style={ { fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', '400', fonts), color: colors['text-muted'], fontVariant: ['tabular-nums'], opacity: metaOnHover && !hovered && !pressed && !focused ? 0 : 1 } }>{ item.meta }</RNText> : null }
+            { choice ? (
+              <View aria-hidden style={ { width: 16, height: 16, flexShrink: 0 } }>
+                { item.checked ? <Icon name="check" size={ 16 } color={ colors.accent } /> : null }
+              </View>
+            ) : null }
+          </>
+        );
+      } }
     </Pressable>
   );
 }

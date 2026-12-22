@@ -366,3 +366,32 @@ document.getElementById('app').append(Layout({
   }),
 }));
 ```
+
+### A Count on Each Row
+`meta` puts a short word or number at a row's end, muted, its figures one width: how many notes a label holds. In navigation it is drawn as in actions (John, 21 Dec 2026, of WordMe.sh's labels: "on hover... for the labels rows.. can we make it show the count of how many notes are in each label? on the right side of the row?").
+
+`showMeta="hover"` shows the counts only on the row under the pointer or with keyboard focus, so a long list of labels stays quiet. The count keeps its place while hidden, so the words never move, and screen readers hear it on every row ("Groceries 12, link"). Where nothing can point first, a touch screen and every phone (`@nurvus/native`), the counts always show. `always`, the default, shows them on every row.
+```jsx
+import { Layout, Menu } from '@nurvus/ui';
+
+<Layout style={ { maxWidth: 260 } }>
+  <Menu
+    size="medium"
+    showMeta="hover"
+    current="#/notes"
+    onNavigate={ (href, event) => event.preventDefault() }
+    sections={ [
+      { items: [
+        { label: 'Notes', href: '#/notes', icon: 'note', meta: 128 },
+        { label: 'Reminders', href: '#/reminders', icon: 'alarm', meta: 3 },
+        { label: 'Archive', href: '#/archive', icon: 'archive', meta: 41 },
+      ] },
+      { title: 'Labels', collapsible: false, items: [
+        { label: 'Groceries', href: '#/label/groceries', icon: 'tag', meta: 12 },
+        { label: 'Work', href: '#/label/work', icon: 'tag', meta: 7 },
+        { label: 'Garden', href: '#/label/garden', icon: 'tag', meta: 0 },
+      ] },
+    ] }
+  />
+</Layout>
+```

@@ -66,6 +66,10 @@ const menu = (L, props) => <L.Menu style={ { width: 260 } } onNavigate={ () => {
 // Deep (data-deep): the look probe measures inside them too, every run of words and painted rectangle (the rows, the
 // current page's tint and mark, the guide lines, the dividers), past the outer box and the first words.
 const MENU_CASES = ([
+  // A count at a link's end (meta, 21 Dec 2026: WordMe.sh's labels, each with its count of notes): on every row, and
+  // with showMeta="hover" at rest (kept in its place, unseen), one label long enough to wrap.
+  ['Menu a count on each link', (L) => menu(L, { size: 'medium', current: '#/notes', sections: [{ id: 'places', items: PLACES.map((item, i) => ({ ...item, meta: [128, 3, 41, 0][i] })) }, { ...LABELS, items: LABELS.items.map((item, i) => (i < 2 ? { ...item, meta: [12, 7][i] } : item)) }] })],
+  ['Menu a count on hover, at rest', (L) => menu(L, { showMeta: 'hover', current: '#/label/groceries', sections: [{ ...LABELS, items: LABELS.items.map((item, i) => (i < 2 ? { ...item, meta: [12, 7][i] } : item)) }] })],
   ['Menu navigation', (L) => menu(L, { current: '#/settings/billing', sections: ACCOUNT })],
   ['Menu chevron at the end', (L) => menu(L, { chevron: 'end', current: '#/settings/billing', sections: ACCOUNT })],
   ['Menu medium', (L) => menu(L, { size: 'medium', current: '#/notes', sections: [{ title: 'Notes', items: PLACES.map(({ icon, ...item }) => item) }] })],
