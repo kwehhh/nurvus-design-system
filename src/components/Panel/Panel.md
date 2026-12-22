@@ -126,7 +126,7 @@ const Notes = () => {
             <Checkbox label="Bread" checked={ bread } onChange={ setBread } />
           </Layout>
         </Panel>
-        <Panel title="Water the plants" fill="rgba(0, 191, 110, 0.16)" style={ { flex: 1 } } onPress={ () => setOpened('Water the plants') }>
+        <Panel title="Water the Plants" fill="rgba(0, 191, 110, 0.16)" style={ { flex: 1 } } onPress={ () => setOpened('Water the Plants') }>
           <Text as="p" variant="body">The fern on Sunday, the cactus once a month.</Text>
         </Panel>
       </Layout>
@@ -165,10 +165,10 @@ document.getElementById('app').append(Layout({
           children: Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 8, children: [milk, bread] }),
         }),
         Panel({
-          title: 'Water the plants',
+          title: 'Water the Plants',
           fill: 'rgba(0, 191, 110, 0.16)',
           style: { flex: 1 },
-          onPress: () => open('Water the plants'),
+          onPress: () => open('Water the Plants'),
           children: Text({ as: 'p', variant: 'body', children: 'The fern on Sunday, the cactus once a month.' }),
         }),
       ],
