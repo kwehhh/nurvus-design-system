@@ -49,12 +49,6 @@ export interface Motion {
   hold: () => ImageView;
   /** Says again whether the lighter copy is drawn (a copy just made, the stage resized); not while it moves. */
   relight: () => void;
-  /**
-   * A picture among the layers is drawn differently (a divider's clip-path, a fade's opacity): drawn from the lighter
-   * copy, as through a zoom, till STILL_AFTER after the last change. Only where the viewer carries
-   * data-light-layers="move" (a test hook, 22 Dec 2026: John to try a divider dragged on the lighter copy).
-   */
-  busy: () => void;
   /** Lets go of its timers (the viewer closed). */
   destroy: () => void;
 }
@@ -154,14 +148,6 @@ export function viewerMotion({ stage, root, draw, light }: MotionOptions, start:
     relight() {
       if (!stage()?.hasAttribute('data-moving')) lit(shown);
     },
-    busy() {
-      const el = stage();
-      if (!el || root()?.getAttribute('data-light-layers') !== 'move') return;
-      if (!el.hasAttribute('data-moving')) el.setAttribute('data-moving', 'true');
-      zooming = true;
-      lit(shown);
-      if (!frame) settle();
-    },
     destroy() {
       if (frame) caf(frame);
       frame = 0;
@@ -183,10 +169,9 @@ export function markCopy(el: Element | null): void {
  * its src) is changed on its copy at once, the same element kept, so it stays drawn; anything added or taken away, and
  * the copy is made again, a while after (so it is drawn ahead of the next move), when a move begins (`fresh()`) or when
  * asked (`redo()`, a lighter copy just made), never while it moves. No ids in it (they would be twice on the page); a
- * video, a sound or a frame is left out of it (a comment in its place), not loaded twice. `onPicture` is told when a
- * picture's attribute other than its src changes (Motion's busy()).
+ * video, a sound or a frame is left out of it (a comment in its place), not loaded twice.
  */
-export function mirrorLayers(layers: HTMLElement, copy: HTMLElement, isMoving: () => boolean, srcFor: (src: string) => string = (s) => s, onPicture?: () => void): { fresh: () => void; redo: () => void; destroy: () => void } {
+export function mirrorLayers(layers: HTMLElement, copy: HTMLElement, isMoving: () => boolean, srcFor: (src: string) => string = (s) => s): { fresh: () => void; redo: () => void; destroy: () => void } {
   let dirty = true;
   let later: ReturnType<typeof setTimeout> | undefined;
   const leaveOut = (n: Node) => n.nodeType === 1 && /^(video|audio|iframe|object|embed)$/.test((n as Element).localName);
@@ -227,7 +212,6 @@ export function mirrorLayers(layers: HTMLElement, copy: HTMLElement, isMoving: (
   // A while after they change, once the photo is still: so the copy is drawn ahead of the next move.
   const soon = () => { if (later === undefined) later = setTimeout(() => { later = undefined; if (!dirty) return; if (isMoving()) soon(); else make(); }, 120); };
   const watch = typeof MutationObserver === 'undefined' ? null : new MutationObserver((records) => {
-    if (onPicture && records.some((r) => r.type === 'attributes' && r.attributeName !== 'src' && r.attributeName !== 'srcset' && (r.target as Element).localName === 'img')) onPicture();
     if (dirty) { soon(); return; }
     for (const r of records) {
       const name = r.attributeName;

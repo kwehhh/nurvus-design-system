@@ -415,7 +415,7 @@ export default function ImageViewer({
     const copy = copyLayersRef.current;
     if (mirror.current && (mirror.current.el !== el || mirror.current.copy !== copy || !el || !copy)) { mirror.current.destroy(); mirror.current = null; }
     if (!mirror.current && el && copy && el.isConnected) {
-      const m = mirrorLayers(el, copy, () => !!stageRef.current?.hasAttribute('data-moving'), lightSrc, () => motion.current?.busy());
+      const m = mirrorLayers(el, copy, () => !!stageRef.current?.hasAttribute('data-moving'), lightSrc);
       mirror.current = { el, copy, ...m };
     }
     const stage = stageRef.current;
