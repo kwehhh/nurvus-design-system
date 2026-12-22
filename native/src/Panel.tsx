@@ -1,6 +1,7 @@
 import React from 'react';
-import { Text as RNText, View, useWindowDimensions, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { BEVEL_FRAME, TitleBarFill, TitleBarInk } from './Bevel';
+import { OUTLINE_MIX, seeThrough } from './color';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
@@ -22,6 +23,19 @@ export interface PanelProps extends Omit<ViewProps, 'children'> {
   padding?: PanelPadding;
   /** Fill: default (the theme's surface: grey on a white page in a light theme) or outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`, as Button's outline), for panels on a tinted page or panels that hold grey parts, so nothing sits grey on grey. A bevelled theme keeps its window face. */
   variant?: PanelVariant;
+  /**
+   * The card's colour instead of the theme's surface: any colour React Native takes, from the app (a note's colour).
+   * Pick one the theme's text reads on, in every theme the app has: the words keep the theme's text colour. The hairline stays.
+   */
+  fill?: string;
+  /**
+   * Makes the whole card a thing to press (a note that opens): a press anywhere on it but its own controls calls this.
+   * A screen reader finds it first, a button the size of the card, named by the title (or `pressLabel`); the card
+   * washes on hover and press and shows the focus ring. Buttons and fields inside keep working on their own.
+   */
+  onPress?: (event: GestureResponderEvent) => void;
+  /** With onPress: what a screen reader calls the press ("Open Groceries"). Left out, the title names it (with no title, what the card says). */
+  pressLabel?: string;
   /** The panel's content. */
   children?: React.ReactNode;
   /** React Native styles for the card, after NURVUS's. */
@@ -34,14 +48,28 @@ export interface PanelProps extends Omit<ViewProps, 'children'> {
 // in muted caption type.
 const PADDING: Record<PanelPadding, number> = { none: 0, small: 12, medium: 16 };
 
+/** Words in a title, for the press's name: a string or a number as it is, an element's own words, nothing else. */
+const words = (node: React.ReactNode): string => {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(words).join('');
+  if (React.isValidElement(node)) return words((node.props as { children?: React.ReactNode }).children);
+  return '';
+};
+
 /**
  * A card: the theme's surface (or white, with variant="outline"), a hairline
  * border and 12px corners, with an optional title and a caption footer. Use it to group related content. A
  * subtitle under the title and actions beside it make a header row; titleLevel
  * sets its heading (a phone's screen reader hears "heading"; levels are the web's).
+ * `fill` gives it the app's colour and `onPress` makes the whole card a thing to
+ * press, its own controls still working inside it.
  */
-export default function Panel({ title, subtitle, actions, titleLevel = 3, caption, padding = 'medium', variant = 'default', children, style, ...restProps }: PanelProps) {
+export default function Panel({ title, subtitle, actions, titleLevel = 3, caption, padding = 'medium', variant = 'default', fill, onPress, pressLabel, children, style, ...restProps }: PanelProps) {
   const { colors, look, bevelShadows } = useNurvusTheme();
+  // The press's look, from either of its two parts (below): under the pointer, pressed, focused from the keyboard.
+  const [hovered, setHovered] = React.useState(false);
+  const [pressed, setPressed] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
   const small = typeStyle('caption', width, fonts);
@@ -53,15 +81,14 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
   const barWords = bar ? [small, face('ui', '600', fonts), { color: bar.text }] : null;
   // The level reaches the web (react-native-web passes aria-level on); React Native's own types have no levels.
   const level = { 'aria-level': titleLevel } as object;
-  const words = (margin: number) => <RNText accessibilityRole="header" { ...level } style={ [typeStyle('title', width, fonts), { color: colors.text, marginBottom: margin }, barWords] }>{ title }</RNText>;
+  const titleText = (margin: number) => <RNText accessibilityRole="header" { ...level } style={ [typeStyle('title', width, fonts), { color: colors.text, marginBottom: margin }, barWords] }>{ title }</RNText>;
   const heading = (margin: number) => !title ? null : bar ? (
-    <View style={ [barRow, { marginBottom: margin }] }><TitleBarFill bar={ bar } />{ words(0) }</View>
-  ) : words(margin);
-  return (
-    <View
-      style={ [{ alignSelf: 'stretch', overflow: 'hidden', backgroundColor: variant === 'outline' && !look.bevel ? colors.raised : colors.surface, borderWidth: 1, borderColor: look.bevel ? 'transparent' : colors.border, borderRadius: corner(12, look), ...(bevelShadows ? { boxShadow: bevelShadows.raised } : null) }, style] }
-      { ...restProps }
-    >
+    <View style={ [barRow, { marginBottom: margin }] }><TitleBarFill bar={ bar } />{ titleText(0) }</View>
+  ) : titleText(margin);
+  const radius = corner(12, look);
+  const card: ViewStyle = { alignSelf: 'stretch', overflow: 'hidden', backgroundColor: fill ?? (variant === 'outline' && !look.bevel ? colors.raised : colors.surface), borderWidth: 1, borderColor: look.bevel ? 'transparent' : colors.border, borderRadius: radius, ...(bevelShadows ? { boxShadow: bevelShadows.raised } : null) };
+  const inside = (
+    <>
       { title || subtitle || actions || children ? (
         <View style={ { padding: PADDING[padding] } }>
           { subtitle || actions ? (
@@ -69,7 +96,7 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
               { bar ? <TitleBarFill bar={ bar } /> : null }
               { title || subtitle ? (
                 <View style={ { flexShrink: 1, minWidth: 0 } }>
-                  { title ? words(0) : null }
+                  { title ? titleText(0) : null }
                   { subtitle ? <RNText style={ [small, { color: bar ? bar.text : colors['text-muted'], marginTop: 2 }] }>{ subtitle }</RNText> : null }
                 </View>
               ) : null }
@@ -84,6 +111,40 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
           <RNText style={ [small, { color: colors['text-muted'] }] }>{ caption }</RNText>
         </View>
       ) : null }
-    </View>
+    </>
+  );
+  if (!onPress) return <View style={ [card, style] } { ...restProps }>{ inside }</View>;
+  // A card to press (Panel.scss's [data-pressable]). Two parts, as the web's button under the content: the card itself
+  // takes a press anywhere its own controls don't (a press goes to the deepest thing that takes it, so a Checkbox or a
+  // Button inside keeps its own), but it is no element to a screen reader, so the controls inside stay its own stops;
+  // and first inside it, under the content, a button the size of the card, named by the title, is what a screen reader
+  // finds and what the keyboard focuses. The wash is the outline Button's: the text at 6% while the pointer is on the
+  // card, 12% while the card itself is pressed (not a control inside it).
+  const name = pressLabel ?? (words(title) || undefined);
+  const wash = pressed ? OUTLINE_MIX.pressed : hovered ? OUTLINE_MIX.hover : 0;
+  const press = { onPress, onPressIn: () => setPressed(true), onPressOut: () => setPressed(false) };
+  return (
+    <Pressable
+      accessible={ false }
+      focusable={ false }
+      tabIndex={ -1 }
+      style={ [card, focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null, style] }
+      onHoverIn={ () => setHovered(true) }
+      onHoverOut={ () => setHovered(false) }
+      { ...press }
+      { ...restProps }
+    >
+      <Pressable
+        accessibilityRole="button"
+        role="button"
+        accessibilityLabel={ name }
+        aria-label={ name }
+        style={ [StyleSheet.absoluteFill, { borderRadius: Math.max(0, radius - 1) }, wash ? { backgroundColor: seeThrough(colors.text, wash) } : null] }
+        onFocus={ () => setFocused(true) }
+        onBlur={ () => setFocused(false) }
+        { ...press }
+      />
+      { inside }
+    </Pressable>
   );
 }

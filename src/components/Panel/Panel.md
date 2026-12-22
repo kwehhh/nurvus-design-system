@@ -106,3 +106,89 @@ const Row = ({ name, said, children }) => (
   </Panel>
 </div>
 ```
+
+### A Card to Press
+A note on WordMe.sh's board: the card is the note's colour (`fill`), and a press anywhere on it opens the note (`onPress`), while its own controls, the checklist's boxes and the pin, keep working on their own. The colours here are see-through, so they tint the page in every theme (John, 21 Dec 2026, question 2, C: "`fill` (any colour the app passes) and `onPress` (hover, press, focus ring, as NURVUS's other pressable parts). Same props on the phone").
+```jsx
+import React from 'react';
+import { Button, Checkbox, Layout, Panel, Text } from '@nurvus/ui';
+
+const Notes = () => {
+  const [opened, setOpened] = React.useState('none yet');
+  const [milk, setMilk] = React.useState(true);
+  const [bread, setBread] = React.useState(false);
+  return (
+    <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
+      <Layout display="flex" alignItems="flex-start" itemSpacing={ 16 }>
+        <Panel title="Groceries" fill="rgba(255, 191, 0, 0.2)" style={ { flex: 1 } } onPress={ () => setOpened('Groceries') } actions={ <Button type="ghost" tone="muted" size="small" icon="pin" aria-label="Pin Groceries" /> }>
+          <Layout display="flex" flexDirection="column" itemSpacing={ 8 }>
+            <Checkbox label="Milk" checked={ milk } onChange={ setMilk } />
+            <Checkbox label="Bread" checked={ bread } onChange={ setBread } />
+          </Layout>
+        </Panel>
+        <Panel title="Water the plants" fill="rgba(0, 191, 110, 0.16)" style={ { flex: 1 } } onPress={ () => setOpened('Water the plants') }>
+          <Text as="p" variant="body">The fern on Sunday, the cactus once a month.</Text>
+        </Panel>
+      </Layout>
+      <Text variant="caption" tone="muted">{ `Opened: ${opened}` }</Text>
+    </Layout>
+  );
+};
+<Notes />
+```
+
+```js respawn
+import { Button, Checkbox, Layout, Panel, Text } from '@nurvus/ui/respawn';
+
+// onPress opens the note (here: names it under the cards); the boxes and the pin keep their own presses.
+let opened = Text({ variant: 'caption', tone: 'muted', children: 'Opened: none yet' });
+const open = (title) => { opened = opened.update({ children: `Opened: ${title}` }); };
+let milk = Checkbox({ label: 'Milk', checked: true, onChange: (checked) => { milk = milk.update({ checked }); } });
+let bread = Checkbox({ label: 'Bread', checked: false, onChange: (checked) => { bread = bread.update({ checked }); } });
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  flexDirection: 'column',
+  itemSpacing: 16,
+  children: [
+    Layout({
+      display: 'flex',
+      alignItems: 'flex-start',
+      itemSpacing: 16,
+      children: [
+        Panel({
+          title: 'Groceries',
+          fill: 'rgba(255, 191, 0, 0.2)',
+          style: { flex: 1 },
+          onPress: () => open('Groceries'),
+          actions: Button({ type: 'ghost', tone: 'muted', size: 'small', icon: 'pin', 'aria-label': 'Pin Groceries' }),
+          children: Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 8, children: [milk, bread] }),
+        }),
+        Panel({
+          title: 'Water the plants',
+          fill: 'rgba(0, 191, 110, 0.16)',
+          style: { flex: 1 },
+          onPress: () => open('Water the plants'),
+          children: Text({ as: 'p', variant: 'body', children: 'The fern on Sunday, the cactus once a month.' }),
+        }),
+      ],
+    }),
+    opened,
+  ],
+}));
+```
+
+### Its Colour
+`fill` takes any colour the app has and puts it where the theme's surface was. The words keep the theme's text colour and the hairline stays, so a white note still has its edge on a white page. So the colour must let the theme's text read on it (4.5:1) in every theme the app offers:
+
+- **One colour for every theme**: a see-through one (`rgba(255, 191, 0, 0.2)`, above) tints whatever is under it, pale on a light page, dark on a dark one.
+- **A colour per theme**: a solid pastel (`#FFEFBA`, WordMe.sh's Sun) reads only in a light theme; pass a darker one in a dark theme. On the web a CSS variable the app sets per theme does it (`var(--note-sun)`); on a phone, pass the value for the theme the app is in.
+
+### Pressing It: a Button Under the Content
+A card that opens can't be a `<button>`: a button inside a button is not valid HTML (React warns of it, and a press on the inner one presses the card too), and a screen reader would read the whole card, boxes and all, as one long button. So `onPress` puts a real `<button>` first in the card, covering it, under its content (the stretched-link pattern):
+
+- **The pointer**: a press on the card's words or its empty space reaches the button; the card's own controls (buttons, links, fields, a checkbox's label) sit over it and keep their own press. The words can't be selected with the pointer, as on any button.
+- **The keyboard**: the card is one Tab stop, then its controls in order. Enter or Space on it calls `onPress`.
+- **Screen readers**: "Groceries, button", named by the title (or `pressLabel`, "Open Groceries"; with neither, by what the card says), then the heading and the card's contents as usual.
+- **Its look**: while the pointer is on the card it washes in the text, 6%, and 12% while the card itself is pressed (the outline Button's steps); the keyboard's focus ring is NURVUS's, 2 outside the card's edge. Nothing lifts, grows or moves: no shadow on hover, so the cards around it never shift (John, 21 Dec 2026: "the page shouldn't move at all").
+- **On a phone** (`@nurvus/native`, the same props): the card takes a press anywhere its own controls don't, and a screen reader finds a button the size of the card first, named by the title; the controls inside stay their own stops.

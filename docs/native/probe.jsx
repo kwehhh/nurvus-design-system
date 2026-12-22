@@ -158,6 +158,10 @@ const CASES = [
   ['Panel with a caption', (L) => <L.Panel title="Backups" caption="Updated 2 minutes ago"><L.Text { ...para(L) } variant="body">All up to date.</L.Text></L.Panel>],
   ['Panel padding small', (L) => <L.Panel padding="small"><L.Text { ...para(L) } variant="body">A smaller card.</L.Text></L.Panel>],
   ['Panel padding none', (L) => <L.Panel padding="none" caption="Full bleed"><L.Text { ...para(L) } variant="body">Edge to edge.</L.Text></L.Panel>],
+  // fill and onPress (21 Dec 2026, WordMe.sh's note cards): the app's colour, solid and see-through; a card to press,
+  // at rest, with its own controls inside (its press is drawn by nothing until hovered, pressed or focused).
+  ['Panel fill, a note\'s colour', (L) => <L.Panel title="Groceries" fill="#FFEFBA"><L.Text { ...para(L) } variant="body">Milk, bread.</L.Text></L.Panel>, { deep: true }],
+  ['Panel fill see-through, to press', (L) => <L.Panel title="Groceries" fill="rgba(255, 191, 0, 0.2)" onPress={ () => {} } actions={ <L.Button type="ghost" tone="muted" size="small" icon="pin" aria-label="Pin Groceries" /> }><L.Layout display="flex" flexDirection="column" itemSpacing={ 8 }><L.Checkbox label="Milk" checked /><L.Checkbox label="Bread" /></L.Layout></L.Panel>, { deep: true }],
   ...['small', 'medium', 'large'].map((size) => [`ImageFallback ${size}`, (L) => <L.ImageFallback size={ size } />]),
   ['ImageFallback icon only', (L) => <L.ImageFallback iconOnly />],
   ['ImageFallback with its own words', (L) => <L.ImageFallback label="Image not available (offline?)" />],

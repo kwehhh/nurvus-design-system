@@ -462,6 +462,9 @@ export const COMPONENT_A11Y = {
       '1.3.1': 'Its title is a real heading, an <h3> unless titleLevel gives another (so a page\'s headings go in order), and it shows up in a screen reader\'s list of headings; a subtitle is a paragraph under it.',
       '1.4.3': TEXT_CONTRAST,
       '1.4.10': 'Nothing scrolls sideways at 320 wide: actions beside the title wrap under it.',
+      '2.1.1': 'A card to press (onPress) is one Tab stop, then its own controls in order; Enter or Space presses it.',
+      '2.4.7': 'A card to press shows NURVUS\'s focus ring, 2 outside its edge.',
+      '4.1.2': 'A card to press is a real button named by its title (or pressLabel), under the content, not wrapped round it: its checkboxes, links and buttons keep their own names and roles.',
     },
   },
   SunburstChart: {

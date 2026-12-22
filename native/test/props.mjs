@@ -58,6 +58,7 @@ const PARTS = {
   Panel: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
+    typeDiffers: { onPress: 'the event it gets: a press (GestureResponderEvent) on a phone, the button\'s click on the web' },
   },
   ImageFallback: {
     webOnly: {},

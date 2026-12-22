@@ -1,5 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
+import { newFieldId } from '../fieldId';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import '../components/Panel/Panel.scss';
@@ -23,22 +24,50 @@ export interface PanelProps extends ElementProps {
   padding?: PanelPadding;
   /** Fill: default (the theme's surface: grey on a white page in a light theme) or outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`, as Button's outline), for panels on a tinted page or panels that hold grey parts, so nothing sits grey on grey. A bevelled theme keeps its window face. */
   variant?: PanelVariant;
+  /**
+   * The card's colour instead of the theme's surface: any colour CSS takes, from the app (a note's colour). Pick one the
+   * theme's text reads on, in every theme the app has: the words keep the theme's text colour. The hairline stays.
+   */
+  fill?: string;
+  /**
+   * Makes the whole card a thing to press (a note that opens): a press anywhere on it but its own controls calls this.
+   * A real button covers the card under its content, first in the Tab order, named by the title (or `pressLabel`); the
+   * card washes on hover and press and shows the focus ring. Buttons, links and fields inside keep working on their own.
+   */
+  onPress?: (event: MouseEvent) => void;
+  /** With onPress: what a screen reader calls the press ("Open Groceries"). Left out, the title names it (with no title, what the card says). */
+  pressLabel?: string;
   /** The panel's content. */
   children?: Child;
 }
 
-/** A card: the theme's surface (or white, with variant="outline"), a hairline border and 12px corners, with an optional title (a subtitle under it, actions beside it) and caption. */
+/**
+ * A card: the theme's surface (or white, with variant="outline"), a hairline border and 12px corners, with an optional title (a subtitle under it, actions
+ * beside it) and caption. `fill` gives it the app's colour and `onPress` makes the whole card a thing to press, its own
+ * controls still working inside it (21 Dec 2026, WordMe.sh's note cards).
+ */
 export default function Panel(props: PanelProps = {}): NurvusElement<HTMLElement, PanelProps> {
-  return updatable(({ title, subtitle, actions, titleLevel = 3, caption, padding = 'medium', variant = 'default', children, className, ...rest }: PanelProps) => spawn({
+  // An id, made once and only for a card to press (as React's): the press is labelled by the title (or, with neither, the body).
+  let pid = '';
+  return updatable(({ title, subtitle, actions, titleLevel = 3, caption, padding = 'medium', variant = 'default', fill, onPress, pressLabel, children, className, style, ...rest }: PanelProps) => {
+    if (onPress && !pid) pid = newFieldId('panel');
+    const titleId = onPress && title ? `${pid}-title` : undefined;
+    const bodyId = onPress && !title && !pressLabel ? `${pid}-body` : undefined;
+    const heading = () => spawn({ tag: `h${titleLevel}`, className: 'panel-title', id: titleId, children: title });
+    return spawn({
     className: classNames(className, 'panel', CONSTANT.CLASS_PREFIX),
     'data-padding': padding,
     'data-variant': variant,
+    'data-pressable': onPress ? 'true' : undefined,
+    style: fill ? (typeof style === 'string' ? `--panel-fill: ${fill}; ${style}` : { '--panel-fill': fill, ...style }) : style,
     ...rest,
     tag: 'section',
     // Same tests as the React Panel, so the same props give the same parts.
     children: [
+      onPress && spawn({ tag: 'button', type: 'button', className: 'panel-press', 'aria-label': pressLabel, 'aria-labelledby': pressLabel ? undefined : titleId ?? bodyId, onClick: onPress }),
       (title || subtitle || actions || children) && spawn({
         className: 'panel-body',
+        id: bodyId,
         children: [
           subtitle || actions
             ? spawn({
@@ -47,18 +76,19 @@ export default function Panel(props: PanelProps = {}): NurvusElement<HTMLElement
                 (title || subtitle) && spawn({
                   className: 'panel-heading',
                   children: [
-                    title && spawn({ tag: `h${titleLevel}`, className: 'panel-title', children: title }),
+                    title && heading(),
                     subtitle && spawn({ tag: 'p', className: 'panel-subtitle', children: subtitle }),
                   ],
                 }),
                 actions && spawn({ className: 'panel-actions', children: actions }),
               ],
             })
-            : title && spawn({ tag: `h${titleLevel}`, className: 'panel-title', children: title }),
+            : title && heading(),
           children,
         ],
       }),
       caption && spawn({ className: 'panel-caption', children: caption }),
     ],
-  }), props);
+    });
+  }, props);
 }
