@@ -1,26 +1,185 @@
+@use "sass:map";
+@use "sass:math";
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/metrics.scss";
 
-// TextField's box (TextField.scss) with the browser's time input in it, as
-// DateField holds its date input. The picker comes from the theme's
-// color-scheme, so it is light or dark with the page.
+// TextField's box (TextField.scss) with the browser's time input in it, as DateField holds its date input, and a clock
+// at its start that opens NURVUS's own list of times (list.ts), in the theme's colours (21 Dec 2026; John, of Chrome's
+// own popup in a dark theme: "how come the colours are weird? I'm looking at a dark theme").
+
+// The clock is a square button the size of TextField's action, its icon where the field's icon is: it reaches out into
+// the box's padding as the action does at the end, and takes back as much before the time, so the time sits where it
+// always has (16 after the box's padding: the icon, then 8).
+@function time-field-open-start($m) {
+  @return -1 * (map.get($m, "padding-x") - math.div(map.get($m, "height") - map.get($m, "action"), 2));
+}
+@function time-field-open-end($m) {
+  @return -1 * math.div(map.get($m, "action") - 1rem, 2);
+}
+
 .#{$cls-prefix}.time-field {
-  .text-field-box { cursor: pointer; }
+  .text-field-box { position: relative; }
 
   .text-field-input {
-    cursor: pointer;
     // Figures of one width, so 11:11 and 08:00 take the same room.
     font-variant-numeric: tabular-nums;
 
-    // The whole field opens the picker, and the clock at its start says so:
-    // the browser's own small button at the end would be a second one.
+    // The clock at its start opens the list: the browser's own small button at the end (and its own popup, which
+    // takes no theme) would be a second way in.
     &::-webkit-calendar-picker-indicator { display: none; }
     &::-webkit-date-and-time-value { text-align: left; }
+  }
+
+  .time-field-open {
+    // The app's typeface: a <button> doesn't take it by itself (as Button.scss).
+    font-family: inherit;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: map.get(map.get($text-field-sizes, "medium"), "action");
+    height: map.get(map.get($text-field-sizes, "medium"), "action");
+    margin: 0 time-field-open-end(map.get($text-field-sizes, "medium")) 0 time-field-open-start(map.get($text-field-sizes, "medium"));
+    padding: 0;
+    border: 0;
+    border-radius: $text-field-action-radius;
+    background: transparent;
+    color: var(--nv-text-muted);
+    cursor: pointer;
+
+    // As TextField's action: under the pointer the text's wash at 8%, pressed (or its list open) 14%, the clock in the
+    // text colour. A disabled field's takes neither.
+    &:not(:disabled):hover { background: color-mix(in srgb, var(--nv-text) 8%, transparent); color: var(--nv-text); }
+    &:not(:disabled):active,
+    &[aria-expanded="true"] { background: color-mix(in srgb, var(--nv-text) 14%, transparent); color: var(--nv-text); }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 0; }
+    &:disabled { cursor: not-allowed; }
+    .text-field-icon { color: inherit; }
+  }
+
+  @each $size, $m in $text-field-sizes {
+    @if $size != "medium" {
+      &[data-size="#{$size}"] .time-field-open {
+        width: map.get($m, "action");
+        height: map.get($m, "action");
+        margin: 0 time-field-open-end($m) 0 time-field-open-start($m);
+      }
+    }
+  }
+
+  // A touch screen has no typing into a time field (it opens the phone's own wheel): a press anywhere on the field is
+  // a press on the clock, so the list is the one way in, as @nurvus/native's field.
+  @media (pointer: coarse) {
+    .time-field-open::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
   }
 
   // No time yet: the browser's --:-- in the placeholder color.
   &[data-empty] .text-field-input::-webkit-datetime-edit { color: var(--nv-text-muted); }
 
-  &[data-disabled] .text-field-box,
   &[data-disabled] .text-field-input { cursor: not-allowed; }
+
+  // Measures the clock the browser draws the field in (list.ts fieldClock): hidden, and gone in the same moment.
+  .time-field-gauge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: pre;
+
+    > * {
+      flex: none;
+      width: auto;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font: inherit;
+      letter-spacing: inherit;
+    }
+
+    > input::-webkit-calendar-picker-indicator { display: none; }
+  }
 }
+
+// The list of times (list.ts): rows 36 tall (44 to a finger, as the phone's), each time in the middle in figures of one
+// width; the chosen one on the accent fill, as DateField's chosen day and the phone's list; under the pointer the
+// surface's hover; the keys' row ringed in the accent. Only CSS variables, so a copy elsewhere can set them.
+.#{$cls-prefix}.time-list {
+  --nurvus-time-row: 2.25rem;
+  position: relative;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--nv-text);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-variant-numeric: tabular-nums;
+
+  @media (pointer: coarse) { --nurvus-time-row: 2.75rem; }
+
+  // From 640 up: under the field, in a Select's popup look (the surface, its edge, 10 corners, the shadow), at least
+  // as wide as the field, seven rows tall. In the top layer it is a popover: inset, margin, width and height undo the
+  // browser's own popover styles (centred). list.ts sets top, left and the width.
+  &[data-place="menu"] {
+    position: fixed;
+    z-index: 1000;
+    inset: auto;
+    width: auto;
+    height: auto;
+    max-height: calc(#{$--space--4} * 2 + 2px + var(--nurvus-time-row) * 7);
+    margin: $--space--4 0 0;
+    padding: $--space--4;
+    border: 1px solid var(--nv-border);
+    border-radius: 0.625rem;
+    background: var(--nv-surface);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
+  }
+
+  // Under 640: in the field's Sheet, as wide as seven rows are tall (the phone's own list, DateField's month on a
+  // phone), seven rows tall, in the middle.
+  &[data-place="sheet"] {
+    width: calc(var(--nurvus-time-row) * 7);
+    max-width: 100%;
+    max-height: calc(var(--nurvus-time-row) * 7);
+    margin: 0 auto;
+  }
+
+  .time-list-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--nurvus-time-row);
+    // Nested in the popup's 10 corners, 4 in: 6. In the sheet, the phone's 8.
+    border-radius: 0.375rem;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &:hover { background: var(--nv-surface-hover); }
+    &:focus { outline: none; }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
+
+    &[aria-selected="true"] {
+      background: var(--nv-accent-fill);
+      color: var(--nv-on-accent);
+      font-weight: 600;
+
+      // On the fill, the ring is in the fill's own ink, 2 inside.
+      &:focus-visible { outline-color: var(--nv-on-accent); outline-offset: -4px; }
+    }
+  }
+
+  // Opened by a press: the chosen time's fill says where it is; the ring waits for the first key (list.ts data-keys).
+  &[data-keys="false"] .time-list-option:focus-visible { outline: none; }
+
+  &[data-place="sheet"] .time-list-option { border-radius: 0.5rem; }
+}
+
+// The sheet's holder: 12 inside, as the phone's.
+.#{$cls-prefix}.sheet .time-field-sheet { padding: $--space--12; }

@@ -222,11 +222,11 @@ export const COMPONENT_A11Y = {
     meets: {
       '1.3.1': 'The label is a <label for>, and the hint or error is tied to the field with aria-describedby.',
       '1.4.3': TEXT_CONTRAST,
-      '2.1.1': 'Typing the time works, in the reader\'s own clock (9:30 AM, or 09:30); the browser\'s picker is extra, never the only way.',
-      '2.4.7': 'TextField\'s focus: the edge turns accent and a second pixel makes the ring 2px.',
-      '2.5.8': 'The whole field is the target, 32 tall at its smallest.',
+      '2.1.1': 'Typing the time works, in the reader\'s own clock (9:30 AM, or 09:30). The list of times is the keys\' too: Alt+↓ on the field opens it, ↑ ↓ Page Up Page Down Home End move, typing finds a time, Enter takes it, Esc closes it and the focus goes back to the field.',
+      '2.4.7': 'TextField\'s focus: the edge turns accent and a second pixel makes the ring 2px. In the list, the time the keys are on has a 2px ring: the accent, or the fill\'s own ink on the chosen time.',
+      '2.5.8': 'The clock is a button 24 to 32 square, by the field\'s size (the whole field on a touch screen); the field is 32 tall at its smallest; each time in the list is 36 tall (44 to a finger).',
       '3.3.1': 'An error is words under the field, with an icon, and marks it invalid.',
-      '4.1.2': 'A real <input type="time">: screen readers say it as a time, with its value.',
+      '4.1.2': 'A real <input type="time">: screen readers say it as a time, with its value. The clock is a button named "Choose a time" that says it opens a list (aria-haspopup) and whether it is open (aria-expanded); the list is a listbox named by the field, each time an option, the chosen one selected.',
     },
   },
   Calendar: {
