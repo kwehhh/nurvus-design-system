@@ -3,7 +3,7 @@ import { Platform, Pressable, ScrollView, Text as RNText, View, type GestureResp
 import Icon from './Icon';
 import Sheet from './Sheet';
 import type { TextFieldSize } from './TextField';
-import { formatTime, nearestTime, nowOf, parseTime, shownTime, timeSteps, toHm } from './shared/time';
+import { nearestTime, nowOf, parseTime, shownTime, timeLabel, timeSteps, toHm } from './shared/time';
 import metrics from './shared/textFieldMetrics.json';
 import { locale } from './locale';
 import { face, useNurvusFonts, useNurvusTheme } from './theme';
@@ -39,13 +39,14 @@ export interface TimeFieldProps extends Omit<ViewProps, 'children' | 'style'> {
 // TextField's box (textFieldMetrics.json), as DateField draws it: the label 14/20 at 500; the box 4 under it at the
 // size's height, a 1px edge in border-strong (accent while its list is open, with a second pixel inside), 8 corners,
 // the page colour; the clock icon 16 muted, 8 before the time; the time in the size's type (16 to a finger), its
-// figures all one width, the browser's --:-- muted while there is none. Under it, 4 down: the hint 13/18 muted, or the
-// error in danger with its icon. Disabled: half strength.
+// figures all one width, the browser's --:-- muted while there is none. The box and its list write a time alike
+// (time.ts timeLabel: "9:00 AM", no zero in front; until 21 Dec 2026 the box said "09:00 AM" over the list's
+// "9:00 AM"). Under it, 4 down: the hint 13/18 muted, or the error in danger with its icon. Disabled: half strength.
 //
 // Its list (21 Dec 2026, for WordMe.sh's reminder): in a Sheet of actions named by the label, 12 inside, as wide as
 // DateField's month grid (seven 44 squares, 36 off a touch screen); every `step` minutes from min to max (time.ts,
 // NURVUS's, copied), each row as tall as a day, 8 corners, its time 14/20 with figures all one width in the phone's own
-// clock (9:00 AM, or 09:00); the chosen one accent-fill with on-accent at 600. Seven rows show; it opens with the chosen
+// clock (9:00 AM, or 9:00); the chosen one accent-fill with on-accent at 600. Seven rows show; it opens with the chosen
 // time (or the one nearest now) in the middle. NURVUS's own list, not the system's wheel: no new package (DateField's
 // rule), and the same on every phone.
 const ROWS = 7;
@@ -82,7 +83,7 @@ export default function TimeField({
   const edge = error ? colors.danger : open ? colors.accent : colors['border-strong'];
   const ring = error ? colors.danger : colors.accent;
   const note: TextStyle = { ...face('sans', '400', fonts), fontSize: 13, lineHeight: 18 };
-  const said = chosen !== null ? formatTime(locale, { hour: 'numeric', minute: '2-digit' }, chosen) : undefined;
+  const said = chosen !== null ? timeLabel(locale, chosen) : undefined;
 
   const cell = finger ? 44 : 36;
   const times = timeSteps({ step, min, max, value });
@@ -147,7 +148,7 @@ export default function TimeField({
                 <Pressable
                   key={ t }
                   accessibilityRole="button"
-                  accessibilityLabel={ formatTime(locale, { hour: 'numeric', minute: '2-digit' }, t) }
+                  accessibilityLabel={ timeLabel(locale, t) }
                   accessibilityState={ { selected: isChosen } }
                   onPress={ (event) => { setOpen(false); onChange?.(toHm(t), event); } }
                   style={ (state) => {
@@ -160,7 +161,7 @@ export default function TimeField({
                   } }
                 >
                   <RNText style={ [face('sans', isChosen ? '600' : '400', fonts), { fontSize: 14, lineHeight: 20, fontVariant: ['tabular-nums'], color: isChosen ? colors['on-accent'] : colors.text }] }>
-                    { formatTime(locale, { hour: 'numeric', minute: '2-digit' }, t) }
+                    { timeLabel(locale, t) }
                   </RNText>
                 </Pressable>
               );

@@ -61,15 +61,27 @@ export function formatTime(locale: string, options: Intl.DateTimeFormatOptions, 
 }
 
 /**
- * A time as the browser's time field draws it here (09:00 AM in the US, 09:00 in most of Europe), or its pattern while
- * there is none (--:-- --, or --:--).
+ * How NURVUS writes a time, in a field and in its list of times alike: the reader's own clock, and the hour as that
+ * clock writes it, with no zero in front where it puts none ("9:00 AM" in the US, "9:00" in Germany). One form for the
+ * box and the list, so the two never differ (until 21 Dec 2026 the phone's box said "09:00 AM" over its list's
+ * "9:00 AM"). `hourCycle` is for a web list beside a browser's field that keeps the other clock (a Mac set to 24-hour
+ * time draws "14:30" in an American page): 'h23' writes "14:30", 'h12' "2:30 PM".
+ */
+export function timeLabel(locale: string, t: Minutes, hourCycle?: 'h12' | 'h23'): string {
+  return formatTime(locale, hourCycle ? { hour: 'numeric', minute: '2-digit', hourCycle } : { hour: 'numeric', minute: '2-digit' }, t);
+}
+
+/**
+ * A time as a field shows it (timeLabel: "9:00 AM"), or the browser's pattern while there is none (--:-- --, or --:--),
+ * drawn muted.
  */
 export function shownTime(locale: string, t: Minutes | null): string {
-  const at = new Date(Date.UTC(2000, 0, 1, t === null ? 9 : Math.floor(t / 60), t === null ? 0 : t % 60));
+  if (t !== null) return timeLabel(locale, t);
+  const at = new Date(Date.UTC(2000, 0, 1, 9, 0));
   try {
     const parts = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }).formatToParts(at);
-    return parts.map((p) => (t === null && (p.type === 'hour' || p.type === 'minute' || p.type === 'dayPeriod') ? '--' : p.value)).join('');
+    return parts.map((p) => (p.type === 'hour' || p.type === 'minute' || p.type === 'dayPeriod' ? '--' : p.value)).join('');
   } catch {
-    return t === null ? '--:--' : toHm(t);
+    return '--:--';
   }
 }
