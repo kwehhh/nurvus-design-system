@@ -47,3 +47,37 @@ export async function watchFrames(page) {
 export function note(info, type, description) {
   info.annotations.push({ type, description });
 }
+
+/**
+ * A twin for a motion that has no old, slow way to put back: the page held up on purpose for `ms` at the `nth` event
+ * of `type` (a busy loop in a listener, once). The check must see it, so a pass means it can see a wait during that
+ * motion in that browser, not that it is blind.
+ */
+export async function holdUpOnce(page, type, nth = 5, ms = 120) {
+  await page.evaluate(([t, n, wait]) => {
+    let seen = 0;
+    const on = () => {
+      seen += 1;
+      if (seen < n) return;
+      window.removeEventListener(t, on, true);
+      const end = performance.now() + wait;
+      while (performance.now() < end) { /* held up on purpose */ }
+    };
+    window.addEventListener(t, on, true);
+  }, [type, nth, ms]);
+}
+
+/**
+ * Huge pictures (over 16 million px, or a side over 16,384) drawn at least 8 times smaller than they are, without a
+ * layer of their own (will-change transform or opacity): each new frame may draw them again from the full picture
+ * (Image Diff's divider froze 57–133 ms from two of them, 22 Dec 2026). Pictures hidden or not drawn don't count.
+ */
+export function hugeShownSmall(page) {
+  return page.evaluate(() => [...document.images].filter((i) => {
+    const r = i.getBoundingClientRect();
+    const cs = getComputedStyle(i);
+    const huge = Math.max(i.naturalWidth, i.naturalHeight) > 16384 || i.naturalWidth * i.naturalHeight > 16e6;
+    const drawn = r.width > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0;
+    return huge && drawn && i.naturalWidth / r.width >= 8 && !/transform|opacity/.test(cs.willChange);
+  }).map((i) => `${i.className || i.localName} ${i.naturalWidth}×${i.naturalHeight} drawn ${Math.round(i.getBoundingClientRect().width)} wide`));
+}

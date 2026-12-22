@@ -10,14 +10,16 @@
 <div id="app"></div>
 <script src="/dist/respawn.js"></script>
 <script>
-  // ?pictures=phone-page,desk-page (from tests/.cache/pictures); ?open opens it at the first at once. window.viewer is
-  // the Respawn ImageViewer: viewer.update({ index: 0 }) opens it.
+  // ?pictures=phone-page,desk-page (from tests/.cache/pictures); ?open opens it at the first at once; ?light=off draws
+  // the pictures themselves always (lightCopy 'off', the way before 22 Dec 2026). window.viewer is the Respawn
+  // ImageViewer: viewer.update({ index: 0 }) opens it.
   const q = new URLSearchParams(location.search);
   const pictures = (q.get('pictures') || 'phone-page').split(',');
   const viewer = nurvusRespawn.ImageViewer({
     images: pictures.map((name) => ({ src: `/pictures/${name}.png`, alt: name, caption: name })),
     index: q.has('open') ? 0 : null,
     label: 'Stress test pictures',
+    lightCopy: q.get('light') === 'off' ? 'off' : 'auto',
     onIndexChange: (index) => viewer.update({ index }),
     onClose: () => viewer.update({ index: null }),
   });

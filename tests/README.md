@@ -28,6 +28,8 @@ Playwright's: `npx playwright install chromium firefox webkit` if they are missi
 4. Nothing may wait over `BUDGET`, 50 ms (three frames missed at 60 Hz), and any error on the page fails the test,
    browser notices included (a "ResizeObserver loop" is a fault to fix).
 5. **A calibration twin** puts the old way back and expects the wait to return, so a pass means the check can see it.
+   A motion with no old, slow way that fails reliably gets the page held up 120 ms on purpose in the middle of it
+   (`holdUpOnce`): the check must see that.
 6. A change made for speed must look the same: the test compares pixels.
 
 The measurements go in the report beside each test (`longest: frame … ms, timer … ms`).
@@ -38,8 +40,22 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   to the last px as the worker's way; the calibration (Firefox made to use the worker's way: 206–212 ms).
   - Measured 22 Dec 2026, 4 runs each, this Mac: Firefox 14–22 ms; Chrome 38–46 ms (close to the line);
     **WebKit 80–119 ms (as an iPhone, up to 217 ms): known**, from the huge picture's first drawing, not the copy;
-    marked `test.fail` until fixed.
+    marked `test.fail` until fixed. Chrome the same, smaller (37–58 ms in 10 runs): held to 100 ms
+    till then.
 
+## Known, to be found out
+
+WebKit (and Chrome a little) waits whenever it draws part of a huge picture for the first time: opening one (before
+its lighter copy), panning at 100%, zooming far in. Every test that sees it says so; one passing unexpectedly means it
+changed. Found by these tests on their first runs, 22 Dec 2026.
+
+- `stress/image-viewer-motion.spec.mjs`: each picture zoomed in and out (the wheel; on a phone the buttons, to 800%
+  and back to Fit), panned at 100% (60 moves), and its window resized 5 times (not on a phone): no wait over 50 ms;
+  each with its held-up twin (121–192 ms seen). And at Fit and at 25%, no huge picture drawn 8× smaller without a
+  layer of its own (`hugeShownSmall`); its twin puts one on the page small and the audit must find it.
+  - Measured 22 Dec 2026: Chrome and Firefox 11–34 ms in all of them. **WebKit, known** (`test.fail`, 3 runs of 3):
+    panning at 100% 97–173 ms, the desk page zoomed with the wheel 59–66 ms, as an iPhone zoomed to 800% 118–136 ms:
+    parts of the full picture drawn for the first time.
 - `stress/image-viewer-size-watch.spec.mjs` (React): the layers changed 20 times as a row comes and goes under the
   photo (Image Diff's Highlight on a phone): no "ResizeObserver loop". Before the one size watcher (22 Dec 2026):
   Firefox 20 in 20, Chrome 4 in 20; after: 0 in all four. The calibration makes a new watcher at each change from the
