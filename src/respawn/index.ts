@@ -146,7 +146,7 @@ export { default as SegmentedControl } from './SegmentedControl';
 export type { SegmentedControlProps, SegmentedControlOption, SegmentedControlSize } from './SegmentedControl';
 export { default as Slider } from './Slider';
 export type { SliderProps, SliderSize, SliderLabelPlacement, SliderMark } from './Slider';
-export { default as ToastHost, toast, TOAST_MS } from './ToastHost';
+export { default as ToastHost, toast, TOAST_MS, TOAST_MS_PER_WORD, toastMsFor } from './ToastHost';
 export type { ToastHostProps, ToastTone } from './ToastHost';
 export { default as Sheet } from './Sheet';
 export type { SheetProps } from './Sheet';

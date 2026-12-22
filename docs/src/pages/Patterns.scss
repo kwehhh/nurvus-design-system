@@ -64,6 +64,9 @@
 
 .pt-row { display: flex; flex-wrap: wrap; gap: var(--space--8); }
 
+// Rule 8's drawn sheet head: its title, and the Close at its right end, 8 above the words.
+.pt-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space--8); margin-bottom: var(--space--8); }
+
 // A phone's row of two (19 Dec 2026, a sheet's footer): they share the width, 12 apart, as Sheet's footer draws them.
 .pt-demo-phone .pt-row {
   flex-wrap: nowrap;

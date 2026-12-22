@@ -25,8 +25,15 @@ export interface ToastState {
   nonce: number;
 }
 
-/** How long a toast stays, unless a pointer or the keyboard is on it. */
-export const TOAST_MS = 4000;
+/** The shortest a toast stays, unless a pointer or the keyboard is on it: time to read a few words. */
+export const TOAST_MS = 3000;
+
+/** Longer words stay longer: this much a word, once that beats TOAST_MS (eight words or more). */
+export const TOAST_MS_PER_WORD = 400;
+
+/** How long these words stay: 3 s, or 0.4 s a word for a longer message. */
+export const toastMsFor = (message: string): number =>
+  Math.max(TOAST_MS, message.trim().split(/\s+/).filter(Boolean).length * TOAST_MS_PER_WORD);
 
 let state: ToastState = { message: '', tone: 'success', shown: false, nonce: 0 };
 const listeners = new Set<(next: ToastState) => void>();
@@ -44,7 +51,7 @@ const stop = () => {
 
 const start = () => {
   stop();
-  timer = setTimeout(() => set({ shown: false }), TOAST_MS);
+  timer = setTimeout(() => set({ shown: false }), toastMsFor(state.message));
 };
 
 export const toastStore = {

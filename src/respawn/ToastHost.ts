@@ -5,7 +5,7 @@ import { spawn, ElementProps } from './spawn';
 import { TOAST_ICON, toastStore, ToastState } from '../toast';
 import '../components/ToastHost/ToastHost.scss';
 
-export { toast, TOAST_MS } from '../toast';
+export { toast, TOAST_MS, TOAST_MS_PER_WORD, toastMsFor } from '../toast';
 export type { ToastTone } from '../toast';
 
 export type ToastHostProps = ElementProps;

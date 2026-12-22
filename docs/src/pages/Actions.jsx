@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from '@nurvus/ui';
+import { Button, Sheet, Text } from '@nurvus/ui';
 import { href } from '../router';
 import './Guides.scss';
 import './Patterns.scss';
@@ -16,10 +16,40 @@ function Demo({ phone = false, stack = phone, caption, children }) {
   );
 }
 
+/** Rule 8, live: a sheet from the foot and one beside the page, each with the Close beside its title. */
+function CloseDemo() {
+  const [open, setOpen] = React.useState(null);
+  const close = () => setOpen(null);
+  return (
+    <div className="pt-demos">
+      <figure className="pt-demo pt-demo-phone">
+        <div className="pt-demo-stage">
+          <div className="pt-head">
+            <Text weight="semibold">Watchers</Text>
+            <Button type="ghost" tone="muted" icon="close" aria-label="Close" />
+          </div>
+          <Text tone="muted">They&apos;ll get a notification when the photos are in.</Text>
+        </div>
+        <figcaption>The × beside the title, in reach from anywhere in the sheet</figcaption>
+      </figure>
+      <Demo caption="Open one: the × closes it, from the foot or beside the page; Esc and a click behind still work">
+        <Button type="secondary" onClick={ () => setOpen('bottom') }>Open From the Foot</Button>
+        <Button type="secondary" onClick={ () => setOpen('right') }>Open Beside the Page</Button>
+      </Demo>
+      <Sheet visible={ open === 'bottom' } onClose={ close } title="Request Changes" footer={ <><Button type="secondary" onClick={ close }>Cancel</Button><Button onClick={ close }>Send</Button></> }>
+        <Text>The × is the way out from anywhere in it; Cancel is the way out beside Send.</Text>
+      </Sheet>
+      <Sheet visible={ open === 'right' } side="right" onClose={ close } title="Notifications">
+        <Text>Beside the page, the same × in the same place.</Text>
+      </Sheet>
+    </div>
+  );
+}
+
 // What the rules turned up, in NURVUS and in FieldRun.
 const FINDINGS = [
-  ['NURVUS’s Sheet, from the foot', 'had no Close: only Esc and a click behind it, which nobody sees, and a phone has neither.', 'A Close beside its title on every sheet, as the side sheet and Modal had (rule 8; John, 22 Dec 2026). FieldRun’s Sheet the same.'],
-  ['FieldRun’s run page, its foot bar', 'had Finish Run 48 tall, Remind All 32 and Request Changes 40 in one row (rule 7).', 'All three 48, Finish Run’s size (John, 22 Dec 2026, image 54: “how come these buttons are all different sizes in the footer”).'],
+  ['NURVUS’s Sheet, from the foot', 'had no Close: only Esc and a click behind it, which nobody sees, and a phone has neither.', 'A Close beside its title on every sheet, as the side sheet and Modal had (rule 8). FieldRun’s Sheet the same.'],
+  ['FieldRun’s run page, its foot bar', 'had Finish Run 48 tall, Remind All 32 and Request Changes 40 in one row (rule 7).', 'All three 40, the size of the page’s other main buttons.'],
   ['FieldRun’s template editor', 'had Remove Template, then Save Changes, and on a phone Remove on top.', 'Save Changes, then Remove Template; on a phone, Save on top (John, 8 Dec 2026).'],
   ['Its Remove Template', 'was a ghost button, words with no box, beside a filled Save.', 'A secondary button, a box of its own at Save’s height (John, 8 Dec 2026: “the ghost button as a secondary button”).'],
   ['Its confirm', 'had Keep It, then the red Remove Template.', 'The red Remove Template, then Keep It, the same size.'],
@@ -186,10 +216,9 @@ export default function Actions() {
         ARIA dialog pattern asks for a visible close in the tab order). A Cancel in the footer stays: it is the way out
         beside the action (rule 5), and the × is the way out from anywhere in it. Not for a menu or a list that drops
         down: choosing closes it, and Esc, Tab or a click away (the ARIA menu pattern), nor for a Tooltip, which holds
-        nothing to press. John, 22 Dec 2026, of FieldRun&apos;s Watchers sheet: &ldquo;for a11y rules, all modals popovers
-        need a close button.. make sure this is also NOTED in NURVUS&rdquo;. Until then only a side sheet and a Modal had
-        one.
+        nothing to press.
       </p>
+      <CloseDemo />
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">9</span>What Phone Apps Do</h2>
       <p className="gd-p">

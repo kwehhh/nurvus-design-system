@@ -5,7 +5,7 @@ import Icon from '../Icon/Icon';
 import { TOAST_ICON, toastStore, ToastState } from '../../toast';
 import './ToastHost.scss';
 
-export { toast, TOAST_MS } from '../../toast';
+export { toast, TOAST_MS, TOAST_MS_PER_WORD, toastMsFor } from '../../toast';
 export type { ToastTone } from '../../toast';
 
 export interface ToastHostProps extends React.HTMLAttributes<HTMLDivElement> {

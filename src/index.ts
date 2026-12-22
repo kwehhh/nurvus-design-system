@@ -129,7 +129,7 @@ export { default as SegmentedControl } from './components/SegmentedControl/Segme
 export type { SegmentedControlProps, SegmentedControlOption, SegmentedControlSize } from './components/SegmentedControl/SegmentedControl';
 export { default as Slider } from './components/Slider/Slider';
 export type { SliderProps, SliderSize, SliderLabelPlacement, SliderMark } from './components/Slider/Slider';
-export { default as ToastHost, toast, TOAST_MS } from './components/ToastHost/ToastHost';
+export { default as ToastHost, toast, TOAST_MS, TOAST_MS_PER_WORD, toastMsFor } from './components/ToastHost/ToastHost';
 export type { ToastHostProps, ToastTone } from './components/ToastHost/ToastHost';
 export { default as Sheet } from './components/Sheet/Sheet';
 export type { SheetProps, SheetVariant } from './components/Sheet/Sheet';

@@ -1,7 +1,7 @@
 Says that something finished, when the work has no obvious place on the page: a save, a copy, a send. Put one `ToastHost` on the page, once, at the end of the app; then call `toast.success()`, `toast.info()`, `toast.warning()` or `toast.error()` from anywhere, with no provider or prop to pass down.
 
 ### One at a Time
-One at a time, at the foot of the screen, for 4 seconds; a pointer or focus on it keeps it there. Screen readers hear the words (a status); Dismiss closes it.
+One at a time, at the foot of the screen, for 3 seconds, or 0.4 s a word for eight words or more (`toastMsFor`); a pointer or focus on it keeps it there. Screen readers hear the words (a status); Dismiss closes it.
 ```jsx
 import { Button, ToastHost, toast } from '@nurvus/ui';
 

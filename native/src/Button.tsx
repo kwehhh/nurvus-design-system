@@ -233,7 +233,7 @@ export default function Button({
         const words = loading ? 'transparent' : ink;
         return (
           <InheritContext.Provider value={ { color: words, text: label, badge: type === 'primary' ? (tone === 'ink' ? 'on-ink' : 'on-primary') : undefined } }>
-            { type === 'outline' ? <Hairline color={ colors.border } radius={ shape === 'round' ? m.height / 2 : m.radius } /> : null }
+            { type === 'outline' ? <Hairline color={ colors['border-strong'] } radius={ shape === 'round' ? m.height / 2 : m.radius } /> : null }
             { icon && leading ? <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } /> : null }
             { React.Children.map(children, (child) => {
               if (typeof child === 'number') return <RNText numberOfLines={ metrics.labelLines } style={ [label, { color: words }] }>{ child }</RNText>;
