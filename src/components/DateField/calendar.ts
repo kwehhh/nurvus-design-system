@@ -1,7 +1,7 @@
-// DateField's own calendar (`calendar`), shared by the React and the Respawn DateField as picker.ts is: plain DOM,
-// no React and no imports, so whichever DateField opens it draws the same markup (and FieldRun can copy the file
-// by machine; it type-checks under noUncheckedIndexedAccess for that). It lives only while it is open, inside the
-// field's box, under the input.
+// DateField's own calendar (the default since 22 Dec 2026; `calendar={ false }` is the browser's), shared by the React
+// and the Respawn DateField as picker.ts is: plain DOM, no React and no imports, so whichever DateField opens it draws
+// the same markup (and FieldRun can copy the file by machine; it type-checks under noUncheckedIndexedAccess for that).
+// It lives only while it is open, inside the field's box, under the input.
 //
 // It is the date picker dialog of the WAI-ARIA Authoring Practices
 // (w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/): a dialog named by the field's label,

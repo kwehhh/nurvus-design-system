@@ -28,7 +28,10 @@ export interface DateFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
   min?: string;
   /** The latest day it takes, YYYY-MM-DD. */
   max?: string;
-  /** Open NURVUS's own month grid instead of the browser's calendar (Alt+↓ opens it from the keyboard). A touch screen keeps the system's picker. */
+  /**
+   * NURVUS's own month grid, in the theme's colours: the default (Alt+↓ opens it from the keyboard). `false` opens the
+   * browser's own calendar instead, which takes no theme. A touch screen keeps the system's picker either way.
+   */
   calendar?: boolean;
   /** Custom class name, on the wrapper. */
   className?: string;
@@ -37,11 +40,12 @@ export interface DateFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
 }
 
 /**
- * A day, in the calendar the browser already has: an `<input type="date">`
- * in TextField's box, so it opens the system's picker, takes typing in the
- * reader's own order (12/05 or 05/12), and screen readers know it. A click
- * anywhere on the field opens the calendar: the browser's, or with `calendar`
- * NURVUS's own (calendar.ts, shared with Respawn). Any other prop goes on the `<input>`.
+ * A day: TextField's box with the browser's own `<input type="date">` in it, so
+ * it takes typing in the reader's own order (12/05 or 05/12) and screen readers
+ * know it. A click anywhere on the field opens NURVUS's own month grid, in the
+ * theme's colours (calendar.ts, shared with Respawn); `calendar={ false }` opens
+ * the browser's calendar instead, and a touch screen keeps the system's picker.
+ * Any other prop goes on the `<input>`.
  */
 export default function DateField({
   label,
@@ -55,7 +59,7 @@ export default function DateField({
   style,
   id,
   disabled,
-  calendar = false,
+  calendar = true,
   onKeyDown,
   ...restProps
 }: DateFieldProps) {

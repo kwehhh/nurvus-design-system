@@ -80,7 +80,7 @@ The props are the web's, except where a phone has no such thing:
 | A RadarChart's list of points and its table, for a screen reader | one image named by `label`, with every point and its value after it; "Show as a table" opens the rows under it |
 | A Slider's keys (← → ↑ ↓ a step, Page Up and Page Down ten, Home and End) and its `<input type="range">` | an adjustable: a screen reader's swipe up or down moves a step (VoiceOver, TalkBack); a press or a drag on the row moves the thumb; on the web the same keys; `onChange(value, event)`: the event a drag's or a swipe's |
 | A `Select`'s keys (↓ ↑ Home End, typing to find an option, Enter, Esc) and its `id` | none: a phone has no keys, and its screen reader needs no ids; a press opens the list under the button (above it when there is no room below), a press picks, the back button or a press outside closes it; to a finger the button and each option reach 44 |
-| A `DateField` opens the browser's calendar (`calendar`: NURVUS's month grid under it) | NURVUS's month grid, always, in a `Sheet` (a phone has no browser calendar; `calendar` changes nothing); its days 44 to a finger; `onChange(day, event)`'s event is the press on the day |
+| A `DateField` opens NURVUS's month grid under it with a mouse (`calendar={ false }`: the browser's calendar), and the system's picker on a touch screen | NURVUS's month grid, always, in a `Sheet` (a phone has no browser calendar; `calendar` changes nothing); its days 44 to a finger; `onChange(day, event)`'s event is the press on the day |
 | `ToastHost`'s `--toast-bottom` (over a tab bar) | `style={ { bottom: 80 } }`; put the one `ToastHost` last in the app's root view, so it shows over every screen |
 
 ## Kept the same, by machine

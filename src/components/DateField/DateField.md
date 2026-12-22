@@ -1,4 +1,4 @@
-A day, in the calendar the browser already has: an `<input type="date">` in [TextField](#/Components/TextField)'s box. It opens the system's picker (Safari's, Chrome's), takes typing in the reader's own order, and screen readers know it; a hand-made month grid gets none of that right. A click anywhere on the field opens the calendar. With `calendar`, it opens NURVUS's own instead (below). For a time of day, put a [TimeField](#/Components/TimeField) beside it: the day and the time, each changed without the other.
+A day: [TextField](#/Components/TextField)'s box with the browser's own `<input type="date">` in it, so typing a day works in the reader's own order (12/24 or 24.12) and screen readers hear a date. A click anywhere on the field opens NURVUS's own month grid under it, in the theme's colours (below), on a desk; on a touch screen the field keeps the system's picker. `calendar={ false }` keeps the browser's calendar on a desk too. For a time of day, put a [TimeField](#/Components/TimeField) beside it: the day and the time, each changed without the other.
 
 ### A Day, Not a Moment
 The value is a day, `YYYY-MM-DD`, not a moment: no time, no time zone, so it is the same day wherever it is read.
@@ -55,8 +55,13 @@ import { DateField, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### Our Own Calendar
-With `calendar`, a click on the field opens NURVUS's month grid under it, in the theme's colors, instead of the browser's. It is the date picker dialog of the WAI-ARIA Authoring Practices: the arrows move a day or a week, Page Up and Page Down a month (with Shift, a year), Home and End the start and end of the week, Enter or a click takes the day, Escape closes it. Alt+↓ on the field opens it from the keyboard. It opens on the chosen day, or today; days before `min` or after `max` cannot be taken. The field itself is still the browser's: typing works as before, and screen readers still hear a date. On a touch screen the field keeps the system's picker, which is the better one there.
+### Its Own Calendar
+A click on the field opens NURVUS's month grid, not the browser's calendar. The browser's takes no theme: in a dark theme Chrome draws its own grey box with light-blue days, whatever the theme's colours, as it drew TimeField's times (John, 21 Dec 2026: "how come the colours are weird? I'm looking at a dark theme"). NURVUS's is the same in Chrome, Safari and Firefox, in the theme's colours. Until 22 Dec 2026 it was the `calendar` prop's; John made it every DateField's that day (4A: "NURVUS's calendar by default on a desk"). An app that passes `calendar` already gets the same.
+
+- **Where it opens.** Under the field, 4 below it with the left edges lined up, in [Dropdown](#/Components/Dropdown)'s popup look: the surface, its edge, the shadow. Above the field where there is no room below. It is fixed to the window and in the top layer, so a scrolling pane or a layer drawn later never cuts it off, and it follows the field when the page moves.
+- **What it offers.** Six weeks of the month, so it keeps its height, from the reader's first day of the week (Sunday in the US, Monday in most of Europe). It opens on the chosen day, or today. Today is in the accent and the chosen day filled with it; days before `min` or after `max` cannot be taken, and the month buttons stop there.
+- **The keys.** It is the date picker dialog of the WAI-ARIA Authoring Practices. Alt+↓ on the field opens it. The arrows move a day or a week, Page Up and Page Down a month (with Shift, a year), Home and End go to the start and end of the week, Enter or a click takes the day, and Escape closes it. The focus then goes back to the field, and Tab goes round its buttons and the day. A screen reader hears a dialog named by the label, the month, and each day in full. Typing in the field works as before: the calendar is extra.
+- **On a touch screen** (a phone, a tablet) the field keeps the system's picker, which is the better one there.
 ```jsx
 import React from 'react';
 import { DateField } from '@nurvus/ui';
@@ -66,7 +71,7 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 
 const Deadline = () => {
   const [day, setDay] = React.useState('');
-  return <DateField label="Finish by" calendar value={ day } min={ ymd(today) } onChange={ setDay } style={ { maxWidth: 280 } } />;
+  return <DateField label="Finish by" value={ day } min={ ymd(today) } onChange={ setDay } style={ { maxWidth: 280 } } />;
 };
 <Deadline />
 ```
@@ -79,5 +84,26 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 
 // The field keeps the day itself; onChange(day) hands it to the app.
 let day = '';
-document.getElementById('app').append(DateField({ label: 'Finish by', calendar: true, value: day, min: ymd(today), onChange: (next) => { day = next; }, style: { maxWidth: 280 } }));
+document.getElementById('app').append(DateField({ label: 'Finish by', value: day, min: ymd(today), onChange: (next) => { day = next; }, style: { maxWidth: 280 } }));
+```
+
+### The Browser's Calendar
+`calendar={ false }` keeps the browser's own calendar on a desk (Chrome's, Safari's, Firefox's), as every DateField had until 22 Dec 2026: for an app that wants the system's look there too. It takes only light or dark from the theme (its `color-scheme`), never its colours. The field is the same: typing works, and on a touch screen it is the system's picker either way.
+```jsx
+import React from 'react';
+import { DateField } from '@nurvus/ui';
+
+const Due = () => {
+  const [day, setDay] = React.useState('2026-12-24');
+  return <DateField label="Due" calendar={ false } value={ day } onChange={ setDay } style={ { maxWidth: 280 } } />;
+};
+<Due />
+```
+
+```js respawn
+import { DateField } from '@nurvus/ui/respawn';
+
+// calendar: false, the browser's own calendar. The field keeps the day itself; onChange(day) hands it to the app.
+let day = '2026-12-24';
+document.getElementById('app').append(DateField({ label: 'Due', calendar: false, value: day, onChange: (next) => { day = next; }, style: { maxWidth: 280 } }));
 ```

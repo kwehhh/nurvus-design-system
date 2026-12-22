@@ -2,8 +2,8 @@
 @import "../../styles/tokens.scss";
 
 // TextField's box (TextField.scss) with the browser's date input in it. The
-// calendar comes from the theme's color-scheme, so it is light or dark with
-// the page.
+// browser's own calendar (`calendar={ false }`, a touch screen's picker) takes
+// only light or dark from the theme's color-scheme, never its colours.
 .#{$cls-prefix}.date-field {
   .text-field-box { cursor: pointer; }
 
@@ -23,7 +23,7 @@
   &[data-disabled] .text-field-box,
   &[data-disabled] .text-field-input { cursor: not-allowed; }
 
-  // NURVUS's own calendar (`calendar`, calendar.ts): under the box, in
+  // NURVUS's own calendar (the default, calendar.ts): under the box, in
   // Dropdown's popup look. Fixed to the window, so a scrolling pane does not
   // cut it off; calendar.ts sets top and left, the margin is the gap. In the
   // top layer it is a popover: inset, margin and overflow undo the browser's

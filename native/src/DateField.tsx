@@ -29,8 +29,8 @@ export interface DateFieldProps extends Omit<ViewProps, 'children' | 'style'> {
   /** The latest day it takes, YYYY-MM-DD. */
   max?: string;
   /**
-   * NURVUS's own month grid instead of the browser's calendar, on the web. A phone has no browser calendar: it always
-   * opens NURVUS's month grid, in a Sheet. Kept so the same code draws on both.
+   * On the web, NURVUS's own month grid (the default) or, with `false`, the browser's calendar. A phone has no browser
+   * calendar: it always opens NURVUS's month grid, in a Sheet, whatever this says. Kept so the same code draws on both.
    */
   calendar?: boolean;
   /** Shown but not usable: dimmed, and it doesn't open. */
@@ -85,7 +85,7 @@ export default function DateField({
   onChange,
   min,
   max,
-  calendar = false,
+  calendar = true,
   disabled,
   style,
   ...restProps

@@ -28,13 +28,16 @@ export interface DateFieldProps extends ElementProps {
   min?: string;
   /** The latest day it takes, YYYY-MM-DD. */
   max?: string;
-  /** Open NURVUS's own month grid instead of the browser's calendar. */
+  /** NURVUS's own month grid, in the theme's colours: the default. `false`: the browser's own calendar. A touch screen keeps the system's picker. */
   calendar?: boolean;
 }
 
-/** A day, in the browser's own calendar or NURVUS's (`calendar`), as plain DOM: the same markup as the React DateField. Other props go on the <input>. */
+/**
+ * A day, as plain DOM: the same markup as the React DateField, and the same month grid (calendar.ts) from a click on the
+ * field, or Alt+↓; `calendar: false` opens the browser's own calendar instead. Other props go on the <input>.
+ */
 export default function DateField(props: DateFieldProps): NurvusElement<HTMLDivElement, DateFieldProps> {
-  return updatable(({ label, hideLabel = false, hint, error, size = 'medium', value, onChange, className, style, id, disabled, calendar = false, ...rest }: DateFieldProps, keep) => {
+  return updatable(({ label, hideLabel = false, hint, error, size = 'medium', value, onChange, className, style, id, disabled, calendar = true, ...rest }: DateFieldProps, keep) => {
     const fid = fieldId(id as string | undefined, 'date');
     const input = spawn<HTMLInputElement>({
       ...rest,

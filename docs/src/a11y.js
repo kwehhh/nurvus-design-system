@@ -209,7 +209,7 @@ export const COMPONENT_A11Y = {
   DateField: {
     meets: {
       '1.3.1': 'The label is a <label for>, and the hint or error is tied to the field with aria-describedby.',
-      '2.1.1': 'Typing the day works in every browser, in the reader\'s own order. With calendar, every day is reached and taken by the keys alone: the arrows, Page Up and Down (Shift for a year), Home and End, Enter.',
+      '2.1.1': 'Typing the day works in every browser, in the reader\'s own order. The calendar, NURVUS\'s on a desk unless calendar={ false }, is the keys\' too: Alt+↓ on the field opens it, and every day is reached and taken by the keys alone: the arrows, Page Up and Down (Shift for a year), Home and End, Enter.',
       '2.1.2': 'Escape always closes the calendar and puts you back on the field; Tab goes round its controls.',
       '2.4.3': 'The calendar opens on the chosen day, or today, and closing it returns the focus to the field.',
       '2.4.7': 'TextField\'s focus: the edge turns accent and a second pixel makes the ring 2px. In the calendar, a 2px accent ring around the day.',
