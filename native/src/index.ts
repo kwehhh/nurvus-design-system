@@ -40,7 +40,7 @@ export type { ColorSwatchOption, ColorSwatchProps } from './ColorSwatch';
 export { default as OptionCard } from './OptionCard';
 export type { OptionCardEmphasis, OptionCardProps } from './OptionCard';
 export { default as TextField } from './TextField';
-export type { TextFieldAction, TextFieldProps, TextFieldShape, TextFieldSize, TextFieldType } from './TextField';
+export type { TextFieldAction, TextFieldProps, TextFieldShape, TextFieldSize, TextFieldType, TextFieldVariant } from './TextField';
 export { default as Sheet } from './Sheet';
 export type { SheetProps, SheetSide, SheetVariant } from './Sheet';
 export { default as Modal } from './Modal';

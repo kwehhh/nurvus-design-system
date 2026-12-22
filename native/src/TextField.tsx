@@ -10,6 +10,9 @@ export type TextFieldSize = 'small' | 'medium' | 'large';
 /** 'round': corners of half the height and a round button inside, as Button's round shape. */
 export type TextFieldShape = 'default' | 'round';
 
+/** 'quiet': no box until it is pointed at or typed in (a note's title, a checklist's rows). */
+export type TextFieldVariant = 'default' | 'quiet';
+
 export interface TextFieldAction {
   /** The icon on the button. */
   icon: IconName;
@@ -41,6 +44,12 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'editable
    * a multiline field keeps its corners and sides. Sizes: metrics.json.
    */
   shape?: TextFieldShape;
+  /**
+   * `quiet`: no box until it is pointed at (on a phone, with none: tapped) or typed in, then the field's edge and its focus ring, as always: for words
+   * that are the page's own, edited where they are read (a note's title, a checklist's rows). The words sit where they
+   * would in a box, so nothing moves when it shows. An error always shows its box.
+   */
+  variant?: TextFieldVariant;
   /** Several lines, 96px tall to start. */
   multiline?: boolean;
   /** A button inside the end of the field that acts on it: clear it, look up an address. A password field gets Show and Hide on its own. */
@@ -87,6 +96,7 @@ export default function TextField({
   icon,
   size = 'medium',
   shape = 'default',
+  variant = 'default',
   multiline = false,
   action,
   readOnly,
@@ -100,7 +110,9 @@ export default function TextField({
   const { colors, look, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const [focused, setFocused] = useState(false);
+  // Quiet's edge under a pointer (a tablet's, or the web's through react-native-web); a phone's finger never hovers.
   const [hovered, setHovered] = useState(false);
+  const quiet = variant === 'quiet' && !error;
   const [revealed, setRevealed] = useState(false);
   const m = metrics.sizes[size];
   const finger = touch();
@@ -118,8 +130,8 @@ export default function TextField({
   // A bevelled theme (look.bevel), as TextField.scss: the field sunk inside its edge; focused, the accent ring in its place.
   const sunk = !!look.bevel && !focused;
   // Under a pointer the edge darkens to the muted text colour, as TextField.scss; an error, focus and disabled keep
-  // their own edge, and a touch screen has no hover.
-  const edge = error ? colors.danger : focused ? colors.accent : hovered && !disabled && !finger ? colors['text-muted'] : colors['border-strong'];
+  // their own edge, and a touch screen has no hover. Quiet has no edge at rest and takes the plain one under a pointer.
+  const edge = error ? colors.danger : focused ? colors.accent : quiet ? (hovered && !disabled && !finger ? colors['border-strong'] : 'transparent') : hovered && !disabled && !finger ? colors['text-muted'] : colors['border-strong'];
   const hover = { onMouseEnter: () => setHovered(true), onMouseLeave: () => setHovered(false) } as object;
   const ring = error ? colors.danger : colors.accent;
   const words: TextStyle = { ...face('sans', '400', fonts), fontSize, lineHeight: multiline ? fontSize * 1.5 : m.lineHeight, color: colors.text };
@@ -133,7 +145,7 @@ export default function TextField({
       <View
         { ...hover }
         style={ [
-          { flexDirection: 'row', alignItems: multiline ? 'flex-start' : 'center', gap: 8, paddingHorizontal: sides, borderWidth: 1, borderColor: edge, borderRadius: radius, backgroundColor: readOnly ? colors.surface : colors.bg, opacity: disabled ? 0.5 : 1 },
+          { flexDirection: 'row', alignItems: multiline ? 'flex-start' : 'center', gap: 8, paddingHorizontal: sides, borderWidth: 1, borderColor: edge, borderRadius: radius, backgroundColor: quiet ? 'transparent' : readOnly ? colors.surface : colors.bg, opacity: disabled ? 0.5 : 1 },
           sunk && bevelShadows ? { boxShadow: bevelShadows.field } : null,
           multiline ? { minHeight: 96, paddingVertical: 8 } : { height: m.height },
         ] }

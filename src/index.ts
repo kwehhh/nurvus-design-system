@@ -74,7 +74,7 @@ export type { TextProps, TextVariant, TextTone, TextWeight } from './components/
 export { default as Title } from './components/Title/Title';
 export type { TitleProps, TitleLevel, TitleType } from './components/Title/Title';
 export { default as TextField } from './components/TextField/TextField';
-export type { TextFieldProps, TextFieldSize, TextFieldShape, TextFieldAction } from './components/TextField/TextField';
+export type { TextFieldProps, TextFieldSize, TextFieldShape, TextFieldVariant, TextFieldAction } from './components/TextField/TextField';
 export { default as Checkbox } from './components/Checkbox/Checkbox';
 export type { CheckboxProps } from './components/Checkbox/Checkbox';
 export { default as Callout, CALLOUT_ICON } from './components/Callout/Callout';

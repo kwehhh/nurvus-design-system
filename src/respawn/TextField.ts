@@ -10,6 +10,8 @@ import '../components/TextField/TextField.scss';
 export type TextFieldSize = 'small' | 'medium' | 'large';
 /** 'round': corners of half the height and a round button inside, as Button's round shape. */
 export type TextFieldShape = 'default' | 'round';
+/** 'quiet': no box until it is pointed at or typed in (a note's title, a checklist's rows). */
+export type TextFieldVariant = 'default' | 'quiet';
 
 export interface TextFieldAction {
   /** The icon on the button. */
@@ -39,6 +41,12 @@ export interface TextFieldProps extends ElementProps {
    * a multiline field keeps its corners and sides. Sizes: metrics.json.
    */
   shape?: TextFieldShape;
+  /**
+   * `quiet`: no box until it is pointed at or typed in, then the field's edge and its focus ring, as always: for words
+   * that are the page's own, edited where they are read (a note's title, a checklist's rows). The words sit where they
+   * would in a box, so nothing moves when it shows. An error always shows its box.
+   */
+  variant?: TextFieldVariant;
   /** Several lines: a <textarea>. */
   multiline?: boolean;
   /** A button inside the end of the field. A password field gets Show and Hide on its own. */
@@ -52,7 +60,7 @@ export interface TextFieldProps extends ElementProps {
  */
 export default function TextField(props: TextFieldProps): NurvusElement<HTMLDivElement, TextFieldProps> {
   let revealed = false;
-  return updatable(({ label, hideLabel = false, hint, error, icon, size = 'medium', shape = 'default', multiline = false, action, className, style, id, type = 'text', disabled, readOnly, ...rest }: TextFieldProps) => {
+  return updatable(({ label, hideLabel = false, hint, error, icon, size = 'medium', shape = 'default', variant = 'default', multiline = false, action, className, style, id, type = 'text', disabled, readOnly, ...rest }: TextFieldProps) => {
     const fid = fieldId(id as string | undefined, 'field');
     const password = type === 'password';
     const input = spawn<HTMLInputElement>({
@@ -95,6 +103,7 @@ export default function TextField(props: TextFieldProps): NurvusElement<HTMLDivE
       style,
       'data-size': size,
       'data-shape': shape !== 'default' ? shape : undefined,
+      'data-variant': variant !== 'default' ? variant : undefined,
       'data-multiline': multiline || undefined,
       'data-invalid': error ? true : undefined,
       'data-disabled': disabled || undefined,

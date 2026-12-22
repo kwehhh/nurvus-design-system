@@ -568,7 +568,7 @@ export const COMPONENT_A11Y = {
     meets: {
       '1.3.1': 'The label is a <label for>, and the hint or error is tied to the field with aria-describedby.',
       '1.4.1': 'An error is words and an icon, not only a red edge.',
-      '1.4.11': 'The edge is border-strong, checked at 3:1 against the page; focus makes it a 2px accent ring.',
+      '1.4.11': 'The edge is border-strong, checked at 3:1 against the page; focus makes it a 2px accent ring. A quiet field (variant="quiet") has that edge only under the pointer and while typed in, for words edited where they are read (an open note); a form keeps the box.',
       '2.4.7': 'Focus shows however the field got it, mouse or keys.',
       '2.5.8': 'Every size is at least 32 tall; on a touch screen the button inside reaches 44 to the finger.',
       '3.3.1': 'aria-invalid marks the field, and the error says what is wrong in text.',

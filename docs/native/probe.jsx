@@ -191,6 +191,10 @@ const CASES = [
   ['TextField read only', (L) => <L.TextField readOnly label="Invite link" defaultValue="wordme.sh/join" />],
   ['TextField disabled', (L) => <L.TextField disabled label="Title" placeholder="Untitled note" />],
   ['TextField several lines', (L) => <L.TextField multiline label="Note" placeholder="Write something" />],
+  // The quiet look (21 Dec 2026, WordMe.sh's note title and checklist rows): no edge, no fill, at rest; with an error, its box.
+  ['TextField quiet', (L) => <L.TextField variant="quiet" label="Title" hideLabel defaultValue="Groceries" />, { deep: true }],
+  ['TextField quiet, several lines', (L) => <L.TextField variant="quiet" multiline label="Note" hideLabel placeholder="Write something" />, { deep: true }],
+  ['TextField quiet with an error', (L) => <L.TextField variant="quiet" label="Item" defaultValue="" error="Write something, or remove the row." />, { deep: true }],
   // Menu (19 Dec 2026, for the WordMe.sh app's side menu): 260 wide, so a long label wraps as in the docs.
   ...MENU_CASES,
   ...LANGUAGE_CASES,

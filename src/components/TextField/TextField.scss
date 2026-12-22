@@ -178,6 +178,21 @@ $text-field-medium: map.get($text-field-sizes, "medium");
   }
   &[data-shape="round"]:not([data-multiline]) .text-field-action { border-radius: 50%; }
 
+  // Quiet (variant="quiet", 21 Dec 2026, WordMe.sh's note title and checklist rows; John's pick 3B: "no box until you
+  // point at it or type in it, then NURVUS's edge and focus ring"). At rest the edge is clear and the fill is what is
+  // under it (a note's colour); under a pointer the control edge shows, typing in it the focus ring, as any field's. The
+  // box keeps its size and padding, so the words don't move when it shows. Only where a pointer can hover: a touch
+  // screen keeps a hover after a tap, so there the box shows only while you type. An error keeps its box (danger).
+  &[data-variant="quiet"]:not([data-invalid]) .text-field-box {
+    border-color: transparent;
+    background: transparent;
+
+    @media (hover: hover) {
+      &:hover { border-color: var(--nv-border-strong); }
+    }
+    &:focus-within { border-color: var(--nv-accent); }
+  }
+
   // Several lines: the box grows, the icon stays by the first line.
   &[data-multiline] .text-field-box {
     align-items: flex-start;

@@ -212,3 +212,26 @@ const field = TextField({
 
 document.getElementById('app').append(Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 16, style: { maxWidth: 520 }, children: field }));
 ```
+
+### Quiet: No Box Until It Is Used
+For words that are the page's own, edited where they are read: an open note's title and its checklist's rows. `variant="quiet"` draws no box at rest; under the pointer the field's edge shows, and typing in it, its focus ring, as any field's (John, 21 Dec 2026, question 3, B: "no box until you point at it or type in it, then NURVUS's edge and focus ring").
+```jsx
+import { Layout, Panel, TextField } from '@nurvus/ui';
+
+<Panel style={ { maxWidth: 360 } }>
+  <Layout display="flex" flexDirection="column" itemSpacing={ 4 }>
+    <TextField variant="quiet" label="Title" hideLabel placeholder="Title" defaultValue="Groceries" />
+    <TextField variant="quiet" label="Item 1" hideLabel defaultValue="Milk" />
+    <TextField variant="quiet" label="Item 2" hideLabel defaultValue="Bread" />
+    <TextField variant="quiet" label="New item" hideLabel placeholder="List item" />
+  </Layout>
+</Panel>
+```
+
+- **Nothing moves.** The box keeps its height and padding when it is hidden, so the words sit where they would in a box and don't jump when it shows. So quiet fields of one size line up with each other, their words 12 in (8 small, 16 large): mixing sizes in one column puts their words 4 apart.
+- **What is under it shows.** The fill is clear at rest, under the pointer and while typing, so a note's colour runs under its title; only the edge comes and goes. The edge is the control edge (`border-strong`), 3:1 on the theme's page and its cards in every theme; on a colour of the app's, check it: on a see-through yellow in a dark theme it falls to about 2.3:1.
+- **On a phone there is no pointer**, so the edge shows only while you type (and a touch screen on the web, which keeps a hover after a tap, does the same).
+- **An error keeps its box**, in the danger colour, with its words under it.
+- **Only where everything is to edit.** At rest a quiet field doesn't look like a field (WCAG 1.4.11 asks for an edge of 3:1 to see one by), so keep it for a page that is plainly the thing being edited, an open note, where every word is. A form's fields keep their box.
+
+**Why `variant`.** NURVUS names a second look of a part `variant` (Text, SegmentedControl, Sheet); `type` is the `<input>`'s own here (email, password), so a look can't take it as Button's does, and `shape` is the box's corners (`round`), which a quiet field keeps. `default` is the box, as it is for `shape`.
