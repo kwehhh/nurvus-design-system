@@ -9,11 +9,12 @@ import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  ClickZoom, DRAG_SLOP, FIT, ImageView, MINIMAP, MinimapMode, MinimapPlacement, MinimapSize, STILL_AFTER, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
-  fitPicture, minimapBox, minimapRoom, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
+  ClickZoom, DRAG_SLOP, FIT, ImageView, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
+  fitPicture, minimapBox, minimapRoom, minimapViewBox, MinimapGeometry, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
   transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
 } from '../../imageViewer';
 import { newFieldId } from '../../fieldId';
+import { MotionKind, copyReady, markCopy, mirrorLayers, viewerMotion } from '../../imageViewerMotion';
 import './ImageViewer.scss';
 
 export interface ImageViewerImage {
@@ -243,23 +244,49 @@ export default function ImageViewer({
   pictureFitRef.current = pictureFit;
 
   /*
-   * Still or moving (STILL_AFTER). While a wheel, a drag, the slider or the minimap moves the photo it follows at once:
-   * the stage carries data-moving, which takes the eased transition away. A step (a click, − +, a key) eases, unless it
-   * comes right after another change. Set on the element itself, before the view changes, so the change is drawn with it.
+   * How the photo moves (src/imageViewerMotion.ts): `view` is where it is going (the bar, the field and the slider say it);
+   * the motion draws it there, eased a frame at a time (a step, a glide) or at once (a drag, a new photo), with the moving
+   * copy shown while it moves. React does not write the photo's transform: the motion does (draw), so an ease is never
+   * undone by a render. viewRef is the view to go on from, for listeners made once.
    */
-  const lastChange = useRef(0);
-  const stillTimer = useRef<number | undefined>(undefined);
-  const moving = (gesture: boolean) => {
-    const now = Date.now();
+  const viewRef = useRef<ImageView>(FIT);
+  viewRef.current = view;
+  const copyRef = useRef<HTMLElement | null>(null);
+  const copyLayersRef = useRef<HTMLDivElement>(null);
+  const layersRef = useRef<HTMLDivElement>(null);
+  const mirror = useRef<{ el: HTMLElement; copy: HTMLElement; fresh: () => void; destroy: () => void } | null>(null);
+  // What draw() needs of the latest render: the photo's place, and the minimap's.
+  const drawWith = useRef<{ layered: boolean; fit: ImageView | null; map: MinimapGeometry | null }>({ layered: false, fit: null, map: null });
+  const draw = (to: ImageView) => {
+    const at = drawWith.current;
     const stage = stageRef.current;
-    if (stage && (gesture || now - lastChange.current < STILL_AFTER)) {
-      stage.setAttribute('data-moving', 'true');
-      window.clearTimeout(stillTimer.current);
-      stillTimer.current = window.setTimeout(() => stage.removeAttribute('data-moving'), STILL_AFTER);
-    }
-    lastChange.current = now;
+    if (!stage) return;
+    const els = at.layered ? stage.querySelectorAll<HTMLElement>(':scope > .image-viewer-picture') : stage.querySelectorAll<HTMLElement>(':scope > .image-viewer-image');
+    // While the photo itself moves, its copy stays where it was, unseen (src/imageViewerMotion.ts).
+    const own = stage.getAttribute('data-moving') === 'true';
+    els.forEach((el) => {
+      if (own && el.classList.contains('image-viewer-copy')) return;
+      if (at.layered) {
+        if (!at.fit) return;
+        el.style.transform = pictureTransformOf(to, at.fit);
+        el.style.setProperty('--nurvus-image-viewer-scale', String(pictureScaleOf(to, at.fit)));
+      } else el.style.transform = transformOf(to);
+    });
+    const box = at.map ? minimapViewBox(to, at.map) : null;
+    const el = box ? mapRef.current?.querySelector<HTMLElement>('.image-viewer-minimap-view') : null;
+    if (el && box) Object.assign(el.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` });
   };
-  useEffect(() => () => window.clearTimeout(stillTimer.current), []);
+  const motion = useRef<ReturnType<typeof viewerMotion> | null>(null);
+  if (!motion.current) {
+    motion.current = viewerMotion({ stage: () => stageRef.current, root: () => dialogRef.current, draw: (v) => draw(v), beforeMove: () => { mirror.current?.fresh(); return !!stageRef.current && copyReady(stageRef.current); } }, FIT);
+  }
+  useEffect(() => () => { motion.current?.destroy(); mirror.current?.destroy(); mirror.current = null; }, []);
+  // Goes to a view (kept on the stage already): drawn by the motion first, then said by the bar.
+  const apply = (next: ImageView, kind: MotionKind) => {
+    viewRef.current = next;
+    motion.current?.go(next, kind);
+    setView(next);
+  };
   // The previous / next arrow on the minimap's side (its top and bottom in the stage), which it keeps clear of.
   const [arrow, setArrow] = useState<{ top: number; bottom: number } | null>(null);
   // The minimap: a drag on it (where in its box it was taken), and what its keys last said.
@@ -285,8 +312,7 @@ export default function ImageViewer({
 
   // Each photo starts at Fit, and its thumbnail in the strip is in view.
   useEffect(() => {
-    moving(true);
-    setView(FIT);
+    apply(FIT, 'jump');
     setMapSaid('');
     stripRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   }, [index]);
@@ -324,11 +350,10 @@ export default function ImageViewer({
       // Nothing to zoom in a photo that can't be shown; the page still doesn't zoom.
       if (missing) return;
       const rect = stage.getBoundingClientRect();
-      moving(true);
-      setView((v) => {
-        const scale = wheelScale(v.scale, event, false, limitsRef.current);
-        return scale === null ? v : zoomAt(v, scale, event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height, limitsRef.current, pictureFitRef.current);
-      });
+      const v = viewRef.current;
+      const scale = wheelScale(v.scale, event, false, limitsRef.current);
+      if (scale === null) return;
+      apply(zoomAt(v, scale, event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height, limitsRef.current, pictureFitRef.current), 'glide');
     };
     stage.addEventListener('wheel', onWheel, { passive: false });
     return () => stage.removeEventListener('wheel', onWheel);
@@ -360,21 +385,34 @@ export default function ImageViewer({
     return () => watch.disconnect();
   }, [open, layered, index, all, missing]);
 
+  // After every render: the photo and its copy placed where the motion has it (React leaves their transform alone), the
+  // copy kept from people, and its layers a copy of the photo's (mirrorLayers).
+  useLayoutEffect(() => {
+    if (motion.current) draw(motion.current.shown());
+    markCopy(copyRef.current);
+    const el = layersRef.current;
+    const copy = copyLayersRef.current;
+    if (mirror.current && (mirror.current.el !== el || mirror.current.copy !== copy || !el || !copy)) { mirror.current.destroy(); mirror.current = null; }
+    if (!mirror.current && el && copy && el.isConnected) {
+      const m = mirrorLayers(el, copy, () => !!stageRef.current?.hasAttribute('data-moving'));
+      mirror.current = { el, copy, ...m };
+    }
+  });
+
   if (!image || index === null) return null;
 
   const box = () => {
     const rect = stageRef.current?.getBoundingClientRect();
     return { left: rect?.left ?? 0, top: rect?.top ?? 0, width: rect?.width ?? 0, height: rect?.height ?? 0 };
   };
-  // A zoom about a point of the screen (the stage's middle when none): a step, eased, unless `gesture` (the slider).
-  const zoomTo = (scale: number, at?: { x: number; y: number }, gesture = false) => {
+  // A zoom about a point of the screen (the stage's middle when none): a step, or a glide (the slider).
+  const zoomTo = (scale: number, at?: { x: number; y: number }, kind: MotionKind = 'step') => {
     const b = box();
     const px = at ? at.x - b.left : b.width / 2;
     const py = at ? at.y - b.top : b.height / 2;
-    moving(gesture);
-    setView((v) => zoomAt(v, scale, px, py, b.width, b.height, limits, pictureFit));
+    apply(zoomAt(viewRef.current, scale, px, py, b.width, b.height, limits, pictureFit), kind);
   };
-  const toFit = () => { moving(false); setView(FIT); };
+  const toFit = () => apply(FIT, 'step');
   const go = (step: 1 | -1) => {
     if (images.length < 2) return;
     onIndexChange?.((index + step + images.length) % images.length);
@@ -425,11 +463,13 @@ export default function ImageViewer({
     const dx = event.clientX - d.startX;
     const dy = event.clientY - d.startY;
     if (!d.moved && Math.hypot(dx, dy) < DRAG_SLOP) return;
+    const first = !d.moved;
     d.moved = true;
     if (view.scale > 1) {
+      // Taken up while it eases: from where it is drawn, so it doesn't jump; then it follows the pointer at once.
+      if (first && motion.current) { const from = motion.current.hold(); viewRef.current = from; d.viewX = from.x; d.viewY = from.y; }
       const b = box();
-      moving(true);
-      setView((v) => clampView({ ...v, x: d.viewX + dx, y: d.viewY + dy }, b.width, b.height, limits, pictureFit));
+      apply(clampView({ ...viewRef.current, x: d.viewX + dx, y: d.viewY + dy }, b.width, b.height, limits, pictureFit), 'drag');
     }
   };
   // A click (no drag) zooms in where it was (twice Fit, or with clickZoom 'actual' its own size), or goes back to Fit.
@@ -454,16 +494,20 @@ export default function ImageViewer({
     const ready = !!own && stageSize.w > 0 && stageSize.h > 0;
     const w = own && own.w > 0 && own.h > 0 ? own.w : stageSize.w;
     const h = own && own.w > 0 && own.h > 0 ? own.h : stageSize.h;
-    const fit = fitPicture(w, h, stageSize.w, stageSize.h);
+    drawWith.current.fit = ready ? fitPicture(w, h, stageSize.w, stageSize.h) : null;
+    // Its place (transform) is the motion's to write (draw), not React's.
+    const size = ready ? { width: w, height: h } : undefined;
     return (
-      <div
-        className="image-viewer-picture"
-        hidden={ !ready }
-        style={ ready ? { width: w, height: h, transform: pictureTransformOf(view, fit), '--nurvus-image-viewer-scale': pictureScaleOf(view, fit) } as React.CSSProperties : undefined }
-      >
-        <img key={ image.src } ref={ pictureRef } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } onLoad={ (e) => measure(e.currentTarget) } onError={ fail(image.src) } />
-        <div className="image-viewer-layers">{ children }</div>
-      </div>
+      <>
+        <div className="image-viewer-picture" hidden={ !ready } style={ size }>
+          <img key={ image.src } ref={ pictureRef } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } onLoad={ (e) => measure(e.currentTarget) } onError={ fail(image.src) } />
+          <div ref={ layersRef } className="image-viewer-layers">{ children }</div>
+        </div>
+        <div ref={ (el) => { copyRef.current = el; } } className="image-viewer-picture image-viewer-copy" hidden={ !ready } style={ size }>
+          <img key={ image.src } className="image-viewer-image" src={ image.src } alt="" draggable={ false } />
+          <div ref={ copyLayersRef } className="image-viewer-layers" />
+        </div>
+      </>
     );
   };
   /*
@@ -474,18 +518,13 @@ export default function ImageViewer({
   const stageKnown = !!known && !missing && !all && stageSize.w > 0 && stageSize.h > 0;
   const mapWanted = stageKnown && minimap !== 'off' && (minimap === 'on' || !pictureFits(view, pictureFit, stageSize.w, stageSize.h));
   const mapBox = mapWanted && known ? minimapBox(known.w, known.h, minimapSize, minimapRoom(stageSize.h, minimapPlacement, arrow, textScale), textScale) : null;
-  const inView = known && stageKnown ? visiblePart(view, pictureFit, stageSize.w, stageSize.h, known.w, known.h) : null;
-  // The box, in the minimap's px: never under 8 by 8, about the same middle, so it stays in sight at 800% of a long page.
-  const viewBox = (() => {
-    if (!mapBox || !inView || !known) return null;
-    const kx = mapBox.width / known.w;
-    const ky = mapBox.height / known.h;
-    const least = MINIMAP.viewMin * textScale;
-    const side = (at: number, length: number) => (length >= least ? [at, length] : [at - (least - length) / 2, least]);
-    const [left, width] = side(inView.x * kx, inView.width * kx);
-    const [top, height] = side(inView.y * ky, inView.height * ky);
-    return { left, top, width, height };
-  })();
+  // The part in view and the box round it, as drawn now (part way through an ease, the motion moves the box each frame).
+  const drawn = motion.current ? motion.current.shown() : view;
+  const inView = known && stageKnown ? visiblePart(drawn, pictureFit, stageSize.w, stageSize.h, known.w, known.h) : null;
+  const mapGeometry: MinimapGeometry | null = mapBox && known && stageKnown ? { box: mapBox, w: known.w, h: known.h, picture: pictureFit, width: stageSize.w, height: stageSize.h, k: textScale } : null;
+  drawWith.current.map = mapGeometry;
+  drawWith.current.layered = layered && !missing;
+  const viewBox = mapGeometry && inView ? minimapViewBox(drawn, mapGeometry) : null;
   // Centre the view on the point of the photo under (x, y) of the screen, less where in the box it was taken.
   const mapGo = (x: number, y: number, grab: { dx: number; dy: number }) => {
     const pic = mapRef.current?.querySelector('.image-viewer-minimap-picture')?.getBoundingClientRect();
@@ -493,8 +532,7 @@ export default function ImageViewer({
     const px = ((x - grab.dx - pic.left) / pic.width) * known.w;
     const py = ((y - grab.dy - pic.top) / pic.height) * known.h;
     const b = box();
-    moving(true);
-    setView((v) => centreOn(v, px, py, pictureFit, b.width, b.height, limits));
+    apply(centreOn(viewRef.current, px, py, pictureFit, b.width, b.height, limits), 'glide');
   };
   // A press on the minimap is its own (no zoom, no drag of the photo): in the box it takes the box where it was pressed;
   // anywhere else the box jumps there, centred, and the drag goes on from there.
@@ -540,8 +578,7 @@ export default function ImageViewer({
     event.preventDefault();
     event.stopPropagation();
     const to = next();
-    moving(true);
-    setView(to);
+    apply(to, 'step');
     setMapSaid(visibleWords(visiblePart(to, pictureFit, b.width, b.height, known.w, known.h), known.w, known.h));
   };
   const minimapEl = mapBox && viewBox ? (
@@ -615,7 +652,7 @@ export default function ImageViewer({
                 value={ zoomSliderAt(view.scale, fitScale) }
                 format={ () => percentOf(view, fitScale) }
                 disabled={ missing }
-                onChange={ (value) => zoomTo(zoomOfSlider(value, fitScale), undefined, true) }
+                onChange={ (value) => zoomTo(zoomOfSlider(value, fitScale), undefined, 'glide') }
               />
               <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ missing || view.scale >= limits.max * 0.9999 } onClick={ () => zoomTo(stepZoom(view.scale, 1, fitScale)) } />
               <ZoomField scale={ view.scale } fitScale={ fitScale } disabled={ missing } onZoom={ (scale) => zoomTo(scale) } onDone={ () => dialogRef.current?.focus({ preventScroll: true }) } />
@@ -662,7 +699,12 @@ export default function ImageViewer({
       >
         { missing
           ? <ImageFallback className="image-viewer-fallback" size="large" label={ `${image.alt}: not available` } />
-          : layered ? picture() : <img key={ image.src } ref={ pictureRef } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } style={ { transform: transformOf(view) } } onLoad={ (e) => measure(e.currentTarget) } onError={ fail(image.src) } /> }
+          : layered ? picture() : (
+            <>
+              <img key={ image.src } ref={ pictureRef } className="image-viewer-image" src={ image.src } alt={ image.alt } draggable={ false } onLoad={ (e) => measure(e.currentTarget) } onError={ fail(image.src) } />
+              <img key={ `copy ${image.src}` } ref={ (el) => { copyRef.current = el; } } className="image-viewer-image image-viewer-copy" src={ image.src } alt="" draggable={ false } />
+            </>
+          ) }
         { minimapEl }
       </div>
       { images.length > 1 && !all ? (

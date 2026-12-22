@@ -161,22 +161,15 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     &[data-missing="true"] { cursor: default; }
   }
 
+  // The photo. Its zooms and moves are eased by the viewer a frame at a time (EASE_MS in src/imageViewer.ts), not by a CSS
+  // transition: one restarted for every wheel step left a huge picture half drawn for a frame (21 Dec 2026).
   .image-viewer-image {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
     transform-origin: 0 0;
-    transition: transform 0.15s ease-out;
   }
-
-  // While dragging the photo follows the pointer at once.
-  .image-viewer-stage:active .image-viewer-image { transition: none; }
-
-  // While it moves (a wheel turn, a pinch, a drag, the slider, the minimap; STILL_AFTER in src/imageViewer.ts) it follows
-  // at once too: an eased zoom is an animation the browser runs by itself, and one started for every wheel step left a
-  // huge picture (Image Diff's 1179 × 30411 page) half drawn for a frame. Only a step (a click, − +, a key) eases.
-  .image-viewer-stage[data-moving] :is(.image-viewer-image, .image-viewer-picture) { transition: none; }
 
   // Layers (19 Dec 2026, for Image Diff): the photo and what is drawn over it, in a box of the photo's own size (its
   // natural pixels), moved by its fit and the view together, so they never drift apart at any zoom.
@@ -185,13 +178,50 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     top: 0;
     left: 0;
     transform-origin: 0 0;
-    transition: transform 0.15s ease-out;
 
     // In the box the photo is its own size: the box carries the zoom.
-    .image-viewer-image { transform: none; transition: none; }
+    .image-viewer-image { transform: none; }
   }
 
-  .image-viewer-stage:active .image-viewer-picture { transition: none; }
+  // The moving copy (21 Dec 2026, Image Diff's stutter; src/imageViewerMotion.ts): the photo once more, after it, in a
+  // layer of its own that the browser draws ahead while it is still (opacity 0 is kept ready, not shown). While the photo
+  // moves (data-moving="copy", STILL_AFTER after the last frame) the copy is shown and the photo's pictures hidden, so no
+  // frame waits for a huge picture to be decoded again; still, the photo is shown again, drawn as before. Of the layers,
+  // the copy shows only the pictures (<img>); the rest stays in the photo's box, over it, moved with it. Its will-change
+  // never changes: given transform only as a move began, Chrome drew that first frame with parts of the copy missing (8
+  // times in 12 zooms from Fit, in Chrome on a Retina Mac; 0 in 12 kept the same).
+  .image-viewer-copy {
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  img.image-viewer-copy {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  // A while after a move the copy's layer is made again, drawn fresh at the photo's new size (src/imageViewerMotion.ts).
+  .image-viewer-stage[data-fresh] .image-viewer-copy { display: none; }
+
+  .image-viewer-copy .image-viewer-layers * { visibility: hidden; }
+  .image-viewer-copy .image-viewer-layers img { visibility: visible; }
+
+  .image-viewer-stage[data-moving="copy"] {
+    .image-viewer-copy { opacity: 1; }
+
+    > .image-viewer-image:not(.image-viewer-copy),
+    .image-viewer-picture:not(.image-viewer-copy) img { visibility: hidden; }
+
+    // The photo's box: over the copy, its own ground left to the copy, and what is left in it (a line, a canvas) moved as
+    // drawn.
+    .image-viewer-picture:not(.image-viewer-copy) {
+      z-index: 1;
+      background: transparent !important;
+      will-change: transform;
+    }
+  }
 
   // The minimap (21 Dec 2026, for Image Diff's tall pages): the whole photo, small, in a frame over a corner of the stage,
   // 16 in from its edges as the arrows are, with a box round the part in view; outside the box the photo sits under the
@@ -431,8 +461,4 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     font-weight: 600;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .image-viewer-image,
-    .image-viewer-picture { transition: none; }
-  }
 }

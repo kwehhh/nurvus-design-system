@@ -88,17 +88,71 @@ export function zoomAt(
 }
 
 /**
- * How long after the last wheel turn, drag or slider move the photo counts as still moving (ms): the length of the
- * transition that eases a click, a button or a key's zoom (ImageViewer.scss, 0.15s).
+ * How long after the last frame of a move the photo counts as still moving (ms): the stage keeps data-moving, and the
+ * moving copy is shown in the photo's place, so a wheel turned again soon goes on with the copy
+ * (src/imageViewerMotion.ts).
  *
- * While it moves the photo follows at once, with no transition (21 Dec 2026, Image Diff's flicker): an eased zoom is
- * an animation the browser runs on its own, and each new wheel step started a new one. For every one the browser draws
- * the photo again at the size it zooms to, and on a picture of 2880 × 11334 or 1179 × 30411 px it couldn't in a frame,
- * so it showed the parts it had: the picture vanished or came back half drawn, 2 to 6 times in a 4-second zoom and
- * drag, on both of Image Diff's whole pages. Followed at once, a frame waits for the picture: 0 times. A step zoom (a
- * click, − +, a key) still eases, unless it comes within this of another change (a key held down).
+ * The flicker it was made for (21 Dec 2026, Image Diff): an eased zoom drawn by a CSS transition is an animation the
+ * browser runs on its own, and each new wheel step started a new one. For every one the browser draws the photo again at
+ * the size it zooms to, and on a picture of 2880 × 11334 or 1179 × 30411 px it couldn't in a frame, so it showed the
+ * parts it had: the picture vanished or came back half drawn, 2 to 6 times in a 4-second zoom and drag. The viewer now
+ * draws its eases itself, a frame at a time (EASE_MS), the moving copy shown while it moves: 0 times, and no frame waits
+ * for the picture.
  */
 export const STILL_AFTER = 150;
+
+/**
+ * How long a step eases to where it goes (ms): a click, − +, a key, Fit, the field. The ease is drawn by the viewer, a
+ * frame at a time (easeView), not by a CSS transition: one restarted for every wheel step was the flicker STILL_AFTER
+ * tells of. A new step while it eases starts a new ease from where the photo is drawn, as a CSS transition does. The
+ * wheel, a pinch, the slider and the minimap ease so too, a little way in (GLIDE_START). A drag follows the pointer at
+ * once. With prefers-reduced-motion, none eases.
+ */
+export const EASE_MS = 150;
+
+/**
+ * How far into the ease (ms) a new place from the wheel, a pinch, the slider or the minimap starts it, since 21 Dec 2026
+ * (John: "can you make the slider and the mini mouse also mimic the ease effect when you click the +/- actions"). They
+ * give a new place every frame (60 to 120 a second), and an ease started again from its first ms for each hardly moved:
+ * 0.43 s into a wheel zoom on Image Diff the photo had grown 11% as much as with no ease at all. Started a 60th of a
+ * second in, each frame goes a quarter to a third of the way left, so the photo keeps up, and once they stop it comes to
+ * rest within the ease (EASE_MS).
+ */
+export const GLIDE_START = 1000 / 60;
+
+/** CSS's `ease-out`, cubic-bezier(0, 0, 0.58, 1): how far along (0 to 1) an ease is, `t` of its time gone (0 to 1). */
+export function easeOut(t: number): number {
+  if (!(t > 0)) return 0;
+  if (t >= 1) return 1;
+  // x(u) = 3(1−u)u²·0.58 + u³ and y(u) = 3(1−u)u² + u³ (the curve's own parameter u): find the u where x(u) = t.
+  const x = (u: number) => 3 * (1 - u) * u * u * 0.58 + u * u * u;
+  const dx = (u: number) => 3 * 0.58 * (2 * u - 3 * u * u) + 3 * u * u;
+  let u = t;
+  for (let i = 0; i < 8; i += 1) {
+    const d = dx(u);
+    if (Math.abs(d) < 1e-6) break;
+    u = Math.min(1, Math.max(0, u - (x(u) - t) / d));
+  }
+  // A few halvings if Newton's steps did not land (they do, but the curve is flat at 0).
+  let lo = 0; let hi = 1;
+  for (let i = 0; i < 30 && Math.abs(x(u) - t) > 1e-7; i += 1) { u = (lo + hi) / 2; if (x(u) < t) lo = u; else hi = u; }
+  return 3 * (1 - u) * u * u + u * u * u;
+}
+
+/**
+ * A view part of the way (`k`, 0 to 1) from `from` to `to`: its scale and its offsets each by the same share, as a CSS
+ * transition of `translate(x, y) scale(s)` goes. A zoom about a point keeps that point still all the way.
+ */
+export function mixView(from: ImageView, to: ImageView, k: number): ImageView {
+  if (k >= 1) return to;
+  if (k <= 0) return from;
+  return { scale: from.scale + (to.scale - from.scale) * k, x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k };
+}
+
+/** Where an ease is `elapsed` ms after it started from `from` towards `to` (EASE_MS long, CSS's ease-out); `to` once it is done. */
+export function easeView(from: ImageView, to: ImageView, elapsed: number, duration = EASE_MS): ImageView {
+  return elapsed >= duration ? to : mixView(from, to, easeOut(elapsed / duration));
+}
 
 /** Whether the whole photo is on the stage at a view, nothing out of sight to move to: at Fit, or zoomed out. */
 export function pictureFits(view: ImageView, picture: ImageView, width: number, height: number): boolean {
@@ -175,6 +229,24 @@ export function minimapRoom(stageHeight: number, placement: MinimapPlacement, ar
     ? stageHeight - 2 * inset
     : placement === 'top-right' ? arrow.top - MINIMAP.clear * k - inset : stageHeight - inset - arrow.bottom - MINIMAP.clear * k;
   return reach - frame;
+}
+
+/** What the minimap's box needs to know: its picture's size (minimapBox), the photo's (w × h) and fit, the stage's, the text size. */
+export interface MinimapGeometry { box: { width: number; height: number }; w: number; h: number; picture: ImageView; width: number; height: number; k: number }
+
+/**
+ * The minimap's box round the part in view, in the minimap picture's px: never under MINIMAP.viewMin (8) a side, about the
+ * same middle, so it stays in sight at 800% of a long page.
+ */
+export function minimapViewBox(view: ImageView, g: MinimapGeometry): { left: number; top: number; width: number; height: number } {
+  const part = visiblePart(view, g.picture, g.width, g.height, g.w, g.h);
+  const kx = g.box.width / g.w;
+  const ky = g.box.height / g.h;
+  const least = MINIMAP.viewMin * g.k;
+  const side = (at: number, length: number) => (length >= least ? [at, length] : [at - (least - length) / 2, least]);
+  const [left, width] = side(part.x * kx, part.width * kx);
+  const [top, height] = side(part.y * ky, part.height * ky);
+  return { left, top, width, height };
 }
 
 /** Where the minimap's words put the part in view: "12% to 18% down, 0% to 100% across" (its keys say it as they move it). */
