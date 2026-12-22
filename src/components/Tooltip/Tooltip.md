@@ -19,7 +19,7 @@ import { Button, Icon, Layout, Tooltip } from '@nurvus/ui';
 The tooltip describes the control (`aria-describedby`): screen readers say the control's own name first ("Save, button"), then the tooltip. So a tooltip never replaces a name: an icon-only button still needs its `aria-label`. Keep tooltips to a few words, and never put links or buttons in them: nothing inside a tooltip can be reached by keyboard.
 
 ### On Two Lines
-When a control does two things, the tooltip says each on its own line: the first is what a press does, the second the other way in, such as a hold or a key. Break the lines with `<br />`; each line stays on one row, as the tooltip never wraps. Two lines at most, a few words each: a third thing belongs on the page, not in the tooltip. The same rule as Patterns › Press and Hold (John, 21 Dec 2026: "the lines should be broken into two separate paragraphs like NURVUS").
+When a control does two things, the tooltip says each on its own line: the first is what a press does, the second the other way in, such as a hold or a key. Break the lines with `<br />`; each line stays on one row, as the tooltip never wraps. Two lines at most, a few words each: a third thing belongs on the page, not in the tooltip. The same rule as Patterns › Press and Hold.
 ```jsx
 import { Button, Layout, Tooltip } from '@nurvus/ui';
 

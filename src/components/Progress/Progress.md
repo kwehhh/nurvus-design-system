@@ -1,7 +1,7 @@
 On a page in another language, every word a bar shows or says is a prop: `label`, `statusLabel` for the status's word, and `locale` for how the percent is written (Turkish puts the sign first: %40). Left out, a bar writes "40%" and says Done, Needs attention or Failed, as always. The example In Another Language shows all three.
 
 ### How Far Along
-Shows how far along something is. Give it a `label` (what is in progress) and, where the number helps, `showValue`. Screen readers hear "Uploading, progress bar, 40%" and hear it change. The bar glides to each new share in 0.3 seconds, quick to start so it keeps up with its words, rather than jumping (John, 19 Dec 2026: "can we make it animate instead of jumping, so it 'fills' like water?"); with less motion asked for, it steps.
+Shows how far along something is. Give it a `label` (what is in progress) and, where the number helps, `showValue`. Screen readers hear "Uploading, progress bar, 40%" and hear it change. The bar glides to each new share in 0.3 seconds, quick to start so it keeps up with its words, rather than jumping; with less motion asked for, it steps.
 ```jsx
 import { Layout, Progress } from '@nurvus/ui';
 
@@ -25,7 +25,7 @@ import { Layout, Progress } from '@nurvus/ui';
 ```
 
 ### In Another Language
-From johnyagiz.dev's Turkish page (John, 21 Dec 2026: "perhaps we can also add i18n japanese language support? And Turkish? My dad will be proud"). `locale` writes the percent the language's way, here with the sign first (%40, %100); `statusLabel` is the status's word ("Tamamlandı", done), beside its icon and heard after the value ("%100, Tamamlandı"); and `label` names the bar, because without one a screen reader hears "Progress". `lang` on each tells a screen reader to read it in Turkish. For any other way of writing the number, `format`: (n) => `${n} percent`.
+`locale` writes the percent the language's way, here with the sign first (%40, %100); `statusLabel` is the status's word ("Tamamlandı", done), beside its icon and heard after the value ("%100, Tamamlandı"); and `label` names the bar, because without one a screen reader hears "Progress". `lang` on each tells a screen reader to read it in Turkish. For any other way of writing the number, `format`: (n) => `${n} percent`.
 ```jsx
 import { Layout, Progress } from '@nurvus/ui';
 
@@ -48,7 +48,7 @@ import { Layout, Progress } from '@nurvus/ui';
 ```
 
 ### Its Label for Screen Readers Only
-Give every bar a `label`: it is what a screen reader calls it ("Downloading Blade Sign, Garland Ave, progress bar, 35%"). Where the words beside the bar already say what it is, as on a DownloadCard, `hideLabel` keeps the label for screen readers only, so it is not written twice (John, 20 Dec 2026: "why is there a label, and then hideLabel? I want to see all labels on this example": the Sizes example hid all three).
+Give every bar a `label`: it is what a screen reader calls it ("Downloading Blade Sign, Garland Ave, progress bar, 35%"). Where the words beside the bar already say what it is, as on a DownloadCard, `hideLabel` keeps the label for screen readers only, so it is not written twice.
 ```jsx
 import { Layout, Progress, Text } from '@nurvus/ui';
 
@@ -60,7 +60,7 @@ import { Layout, Progress, Text } from '@nurvus/ui';
 ```
 
 ### Two Colours
-For a few bars side by side, each saying how much (skills, scores), `fill="gradient"` fades the bar along its length, from the theme's `progress-from` to its `progress-to`, and the number beside it takes the accent. From johnyagiz.dev's skill bars (John, 20 Dec 2026: "I prefer the look and feel of the current site skill bars can we add them to NURVUS?"). Tokyo Neon runs from teal to violet, his pick ("Yes middle is perfect"); the other themes fade from their accent to their accent's fill, except where those are the same colour or nearly (Apollo White, Paper, Dopamine and Outworld): there the bar fades from the accent into the theme's code-keyword purple (John, 20 Dec 2026, picked from flat, that purple, or the code green into the accent). Only an active bar: success, warning and critical keep their one colour, because the colour is what they mean.
+For a few bars side by side, each saying how much (skills, scores), `fill="gradient"` fades the bar along its length, from the theme's `progress-from` to its `progress-to`, and the number beside it takes the accent. Tokyo Neon runs from teal to violet; the other themes fade from their accent to their accent's fill, except where those are the same colour or nearly (Apollo White, Paper, Dopamine and Outworld): there the bar fades from the accent into the theme's code-keyword purple. Only an active bar: success, warning and critical keep their one colour, because the colour is what they mean.
 ```jsx
 import { Layout, Progress } from '@nurvus/ui';
 

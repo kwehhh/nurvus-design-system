@@ -83,15 +83,14 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
   /**
    * Navigation: where each section's chevron sits. 'start' (the default): before
    * the title, with a guide line down the open section's items. 'end': after the
-   * title. Either way it is the wings (Ant Design's submenu arrow, John, 14 Dec
-   * 2026): down when closed and up when open, its two bars swinging past each
+   * title. Either way it is the wings (Ant Design's submenu arrow): down when closed and up when open, its two bars swinging past each
    * other in 0.3s; with reduced motion it jumps.
    */
   chevron?: 'start' | 'end';
   /**
    * Navigation: how the current page's row is marked. 'bar' (the default): its tint and a small accent bar beside it, as
-   * GitHub Primer's NavList. 'outline': its tint and a thin accent edge round it, no bar (WordMe.sh's; John, 19 Dec 2026:
-   * "instead of having the left pipe on the left of the text, we have the background with the border").
+   * GitHub Primer's NavList. 'outline': its tint and a thin accent edge round it, no bar: the background with the edge in place of a bar at
+   * the words' left.
    */
   currentStyle?: 'bar' | 'outline';
   /**

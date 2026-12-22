@@ -181,7 +181,7 @@ export default function AccessibilityReport() {
             <code>text-subtle</code> is held to 3:1. WCAG accepts 3:1 for large text (at least 24px, or 18.66px bold) and
             sets no minimum for disabled controls. Placeholders and hints in normal-size text need 4.5:1, which
             text-subtle does not promise. One use of it is held to 4.5:1 on <code>bg</code>: Anchor's heading ("On this
-            page"), which people read (16 Dec 2026); the build checks it in every theme.
+            page"), which people read; the build checks it in every theme.
           </li>
         </ul>
         <p className="ar-date">

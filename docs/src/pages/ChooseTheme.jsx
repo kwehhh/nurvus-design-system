@@ -155,8 +155,7 @@ export default function ChooseThemePage() {
       <p className="dx-lede">
         Let people pick the theme they like, each choice drawn small in its own colors, so they can tell the themes
         apart before they pick; and &ldquo;Surprise me&rdquo;, for anyone who&apos;d rather not choose. From
-        WordMe.sh&apos;s account panel (John, 17 Dec 2026: &ldquo;this is very help.. can you add this pattern to
-        NURVUS&rdquo;).
+        WordMe.sh&apos;s account panel.
       </p>
 
       <h2 className="gd-h2">Try It</h2>

@@ -27,7 +27,7 @@ export const BACKDROPS = [
 ];
 export const DEFAULT_BACKDROP = 'pulse-field';
 // No background: the hero's own soft glow, as the front page was before 8 Dec 2026 (Brand's bar offers it).
-export const NO_BACKDROP = { id: 'none', name: 'None', about: 'No background: only the hero’s own soft glow behind the mark, as the front page was before 8 December 2026.' };
+export const NO_BACKDROP = { id: 'none', name: 'None', about: 'No background: only the hero’s own soft glow behind the mark.' };
 // How strong a background is drawn: 25% to 200%, 100% as designed.
 export const STRENGTH = { min: 0.25, max: 2, step: 0.05 };
 

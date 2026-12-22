@@ -45,7 +45,7 @@ import { ImageFallback, Layout } from '@nurvus/ui';
 ```
 
 ### A Video Without Its Frame
-A video shows its first frame with a play mark. Where that frame can't be drawn (the file is missing, or the browser can't open its format), it takes the same stripes with `icon="play"` and its own words, so a wall of photos and videos reads as one kind of stand-in, and a video is never mistaken for a photo. John, 20 Dec 2026, of FieldRun's dark Video tiles: "if so they should maintain a similar appearance to the no photo icons".
+A video shows its first frame with a play mark. Where that frame can't be drawn (the file is missing, or the browser can't open its format), it takes the same stripes with `icon="play"` and its own words, so a wall of photos and videos reads as one kind of stand-in, and a video is never mistaken for a photo.
 ```jsx
 import { ImageFallback, Layout } from '@nurvus/ui';
 

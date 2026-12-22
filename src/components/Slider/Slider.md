@@ -1,4 +1,4 @@
-For where a divider sits across two pictures, how far one fades into the other, a volume: something shown at once as it moves. Made for Image Diff's divider and fade (John, 19 Dec 2026: "OK go AHEAD!"). `label` names it, `min`, `max` and `step` set the range (0 to 100 in steps of 1 if you leave them out), and `onChange(value, event)` hears every move.
+For where a divider sits across two pictures, how far one fades into the other, a volume: something shown at once as it moves. `label` names it, `min`, `max` and `step` set the range (0 to 100 in steps of 1 if you leave them out), and `onChange(value, event)` hears every move.
 
 ### Pick a Value
 `showValue` puts the value at the right, above the track, and `format` writes it in words ("40%"): what is shown is what a screen reader says. Leave `value` out and it keeps its own, starting at `defaultValue`. From the keyboard: ← and → (or ↓ and ↑) move a step, Page Up and Page Down ten, Home and End go to the ends.
@@ -106,7 +106,7 @@ document.getElementById('app').append(spawn({
 ```
 
 ### Label Above or Beside
-`labelPlacement="beside"` puts the label on the track's line, the value after it: one row, for a toolbar with no height to spare (Image Diff's beside the photo). Above is the default, and the one to reach for (John, 19 Dec 2026: "support both, but default is on top of slider"). The track takes what the label and the value leave.
+`labelPlacement="beside"` puts the label on the track's line, the value after it: one row, for a toolbar with no height to spare (Image Diff's beside the photo). Above is the default, and the one to reach for. The track takes what the label and the value leave.
 ```jsx
 import { Slider } from '@nurvus/ui';
 
@@ -129,7 +129,7 @@ document.getElementById('app').append(spawn({
 ```
 
 ### Uneven Steps
-`steps` gives the values it can take when they are not evenly apart, as spacing's 0 4 8 12 16 24 32 48 64 (John, 21 Dec 2026, for the [Spacing Sandbox](#/Foundations/Spacing): "YES"). They sit evenly along the track, whatever their values; → moves to the next, Page Up and Page Down ten along (here, to the end), and a drag stops only on them. A value between two is taken to the nearer. With it, `min`, `max` and `step` are not used. Screen readers hear the value itself ("16 px"), not its place on the track.
+`steps` gives the values it can take when they are not evenly apart, as spacing's 0 4 8 12 16 24 32 48 64 in the [Spacing Sandbox](#/Foundations/Spacing). They sit evenly along the track, whatever their values; → moves to the next, Page Up and Page Down ten along (here, to the end), and a drag stops only on them. A value between two is taken to the nearer. With it, `min`, `max` and `step` are not used. Screen readers hear the value itself ("16 px"), not its place on the track.
 ```jsx
 import { Slider } from '@nurvus/ui';
 

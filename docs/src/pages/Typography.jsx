@@ -170,8 +170,7 @@ export default function Typography() {
         <li><strong>Words people wrote</strong> (a note, a comment): the body role, 16px, never caption, at any size of
           card. They are what the card is for; a label beside them can be caption.</li>
         <li><strong>A list&apos;s items in a card</strong> (a checklist): <a href={ href('Components', 'Checkbox') }>Checkbox</a>&apos;s
-          own size, 14px on a 20px line beside its 20px box, while the note&apos;s text beside them stays 16 (John, 18 Dec
-          2026, of WordMe.sh&apos;s lists: &ldquo;I prefer the R2 format for lists&rdquo;).</li>
+          own size, 14px on a 20px line beside its 20px box, while the note&apos;s text beside them stays 16.</li>
       </ul>
 
       <h2 className="gd-h2">Fields on a Touch Screen</h2>

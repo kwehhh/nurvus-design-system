@@ -112,7 +112,7 @@ export default function BundleSize() {
       <p className="gd-p">
         Which parts counts more than how many. Every app gets what always comes along, about 8 KB, and 3.5 KB more when
         a part it imports draws an icon. Past that, each part adds its own: from 0.1 KB (Link) to 3.5 KB (Menu).
-        webpack 5 gets the same, its styles inside the script. WordMe.sh moved to this on 18 Dec 2026: its sign-in page
+        webpack 5 gets the same, its styles inside the script. WordMe.sh moved to this: its sign-in page
         went from 229.9 KB to 170.4 KB (NURVUS&apos;s share from 75.1 KB to 15.4 KB), and every page looks exactly the same.
       </p>
 

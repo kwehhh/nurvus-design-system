@@ -49,7 +49,7 @@ const TABLES = GROUPS.map((g) => {
 // at the start (top left) or the end (top right). `listed`: its numbers when this was written (see the top).
 const PAIRS = [
   { id: 'dropdown', name: 'Dropdown, its popup and a row', in: 'dropdown-popup', outer: '.dropdown-popup', inner: '.menu-item', side: 'start', listed: { outer: 10, gap: 4, inner: 6 },
-    note: <>John, 19 Dec 2026: &ldquo;keep 6 for menu corners&rdquo;. A sidebar&apos;s rows keep the same 6, so a row looks the same in both.</> },
+    note: <>A sidebar&apos;s rows keep the same 6, so a row looks the same in both.</> },
   { id: 'select', name: 'Select, its list and an option', in: 'select-list', outer: '.select-list', inner: '.select-option', side: 'start', listed: { outer: 10, gap: 4, inner: 6 },
     note: <>Its options nest in its list as a Dropdown&apos;s rows do in its popup.</> },
   { id: 'text-field-medium', name: 'TextField and its button', in: 'text-field-action', outer: '.text-field-box', inner: '.text-field-action', side: 'end', listed: { outer: 8, gap: 4, inner: 4 },
@@ -59,7 +59,7 @@ const PAIRS = [
   { id: 'text-field-round', name: 'TextField, round, and its button', in: 'cn-text-field-round-action', outer: '.text-field-box', inner: '.text-field-action', side: 'end', listed: { outer: 20, gap: 4, inner: 16 },
     note: <>Round in round: half the field&apos;s height, less the gap, is half the button&apos;s.</> },
   { id: 'text-field-large', name: 'TextField, large, and its button', in: 'cn-text-field-large-action', outer: '.text-field-box', inner: '.text-field-action', side: 'end', listed: { outer: 8, gap: 8, inner: 4 },
-    note: <>The rule gives 0; it keeps the 4 it has at the other sizes, as a square button looked wrong (John, 19 Dec 2026: &ldquo;we agreed on 4 right?&rdquo;).</> },
+    note: <>The rule gives 0; it keeps the 4 it has at the other sizes, as a square button looked wrong.</> },
   { id: 'upload-card', name: 'UploadCard and its picture', in: 'upload-card', outer: ':root', inner: '.upload-card-thumb', side: 'start', listed: { outer: 12, gap: 12, inner: 8 },
     note: <>The rule gives 0; the picture keeps its own 8.</> },
   { id: 'panel', name: 'Panel and a card in it', in: 'cn-panel-card', outer: ':root', inner: '.option-card', side: 'start', listed: { outer: 12, gap: 16, inner: 12 },
@@ -289,10 +289,6 @@ export default function Corners() {
         that{ ' ' }<strong>nest</strong>, the inner one the outer one less the gap between them. Every number here is read from
         the components as this site draws them, so it can&apos;t drift from the CSS.
       </p>
-      <p className="ss-said">
-        &ldquo;very accurate.. keep this in mind on NURVUS can we add a page for this about rounded corners..&rdquo;
-        (John, 19 Dec 2026, of the two articles in Further Reading). This page, 19 Dec 2026.
-      </p>
 
       <h2 className="gd-h2">The Scale</h2>
       <p className="gd-p">
@@ -315,7 +311,7 @@ export default function Corners() {
       <h2 className="gd-h2">Corners Grow with Size</h2>
       <p className="gd-p">
         A small, short part steps its corners 2 at a time as it grows; a wide one keeps one calm corner at every
-        height. &ldquo;wider elements 6 works better, shorter or smaller, 2px is better&rdquo; (John, 19 Dec 2026).
+        height.
       </p>
       { server ? (
         <p className="gd-note">Measured in a browser, from the components as drawn: the numbers are on this page at design.nurvus.ai.</p>

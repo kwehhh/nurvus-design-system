@@ -129,7 +129,7 @@ import { Select } from '@nurvus/ui';
 ```
 
 ### In a Row of Fields and Buttons
-`size="medium"` makes the Select 40 tall, a medium TextField's, Button's and Dropdown's height, so a toolbar lines up. Left out it is small, 32 tall, a small Button's height (John, 19 Dec 2026: "we need to make a size 40 version and apply it").
+`size="medium"` makes the Select 40 tall, a medium TextField's, Button's and Dropdown's height, so a toolbar lines up. Left out it is small, 32 tall, a small Button's height.
 ```jsx
 import React from 'react';
 import { Button, Layout, Select, TextField } from '@nurvus/ui';

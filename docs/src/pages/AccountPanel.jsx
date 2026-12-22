@@ -240,8 +240,7 @@ export default function AccountPanelPage() {
       <p className="dx-lede">
         Everything about a signed-in person&apos;s account in one panel, in the order they need it: who they are, what
         they use, how it looks, what&apos;s coming, then the ways out, from the one that loses nothing to the one that
-        loses everything. From WordMe.sh&apos;s account panel (John, 18 Dec 2026: &ldquo;this is a really cool
-        structure... please include on NURVUS&rdquo;).
+        loses everything. From WordMe.sh&apos;s account panel.
       </p>
 
       <h2 className="gd-h2">Try It</h2>
@@ -249,8 +248,7 @@ export default function AccountPanelPage() {
         Everything works and nothing is kept: pick a theme and the panel turns into it, join the list, open Change
         Password or Delete Account and back out with Keep It. <strong>Open the Panel</strong> opens it as an app does, in
         a <a href={ href('Components', 'Modal') }>Modal</a>: it grows in from 60% of its size, starting 40% of its
-        height lower (John, 19 Dec 2026, of WordMe.sh&apos;s: &ldquo;motion looks perfect... lets make this the default
-        for NURVUS&rdquo;). Under it, the same panel in the page, to read.
+        height lower, as every NURVUS Modal does. Under it, the same panel in the page, to read.
       </p>
       <div className="ap-open"><OpenAccountPanel id="ap-open" /></div>
       <AccountPanel id="ap-try" />

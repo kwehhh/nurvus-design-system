@@ -91,7 +91,7 @@ const Person = () => {
     <Layout role="radiogroup" aria-label="Which of your team?" display="flex" flexDirection="column" itemSpacing={ 8 } style={ { maxWidth: 460 } }>
       <OptionCard emphasis="outline" name="person" value="dana" title="Dana Reyes" checked={ person === 'dana' } onChange={ setPerson } />
       <OptionCard emphasis="outline" name="person" value="kamil" title="Kamil" checked={ person === 'kamil' } onChange={ setPerson } />
-      <OptionCard emphasis="outline" name="person" value="john" title="John (has it now)" disabled checked={ false } readOnly />
+      <OptionCard emphasis="outline" name="person" value="sam" title="Sam (has it now)" disabled checked={ false } readOnly />
     </Layout>
   );
 };
@@ -114,7 +114,7 @@ document.getElementById('app').append(Layout({
   children: [
     OptionCard({ emphasis: 'outline', name: 'person', value: 'dana', title: 'Dana Reyes', checked: person === 'dana', onChange: pick }),
     OptionCard({ emphasis: 'outline', name: 'person', value: 'kamil', title: 'Kamil', checked: person === 'kamil', onChange: pick }),
-    OptionCard({ emphasis: 'outline', name: 'person', value: 'john', title: 'John (has it now)', disabled: true, checked: false, readOnly: true }),
+    OptionCard({ emphasis: 'outline', name: 'person', value: 'sam', title: 'Sam (has it now)', disabled: true, checked: false, readOnly: true }),
   ],
 }));
 ```

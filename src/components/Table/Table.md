@@ -99,7 +99,7 @@ const columns = [
 ```
 
 ### Sort by a Column
-John, 15 Dec 2026, of FieldRun's runs due on a day: "make sure this table also has sort controls". A column with `sortable` has a header to press, as on FieldRun's Runs: once for the column's own order (an arrow down), again to turn it round (an arrow up), a third time for the rows as they were given, here what needs you first. An unsorted column shows a faint up-and-down only under the pointer. `sortable: true` compares the cells (words A to Z with their figures in order, numbers, dates; an empty cell last either way); a function compares two rows your way, as Status does in the order of the work. `sortFirst: 'descending'` starts Updated with the newest. The sorted column's header says which way to a screen reader (`aria-sort`). Leave `sort` out and the table keeps its own; give `sort` and `onSortChange` to keep it yourself.
+A column with `sortable` has a header to press, as on FieldRun's Runs: once for the column's own order (an arrow down), again to turn it round (an arrow up), a third time for the rows as they were given, here what needs you first. An unsorted column shows a faint up-and-down only under the pointer. `sortable: true` compares the cells (words A to Z with their figures in order, numbers, dates; an empty cell last either way); a function compares two rows your way, as Status does in the order of the work. `sortFirst: 'descending'` starts Updated with the newest. The sorted column's header says which way to a screen reader (`aria-sort`). Leave `sort` out and the table keeps its own; give `sort` and `onSortChange` to keep it yourself.
 ```jsx
 import React from 'react';
 import { Table, Tag } from '@nurvus/ui';
@@ -138,7 +138,7 @@ const columns = [
 ```
 
 ### Rows That Open, Bars, the First Few and a Total
-Tables of a site's requests (John, 17 Dec 2026: "add all of these"; a trial that built a whole page from NURVUS parts found these four missing). A row with `children` has a button before its first cell: pressed, the rows under it show (a browser's versions), it says so to a screen reader (`aria-expanded`), and they sort with the rest. A column's `bar` draws a bar under its cells, as long as the row's share of the largest: `bar: 'hits'` on the name measures the requests, which keep their own column. `limit` shows the first rows and "Show all" under them. `footer` adds rows under them all, never sorted (the total). Numbers line up on the right with the column's own `style`.
+Tables of a site's requests. A row with `children` has a button before its first cell: pressed, the rows under it show (a browser's versions), it says so to a screen reader (`aria-expanded`), and they sort with the rest. A column's `bar` draws a bar under its cells, as long as the row's share of the largest: `bar: 'hits'` on the name measures the requests, which keep their own column. `limit` shows the first rows and "Show all" under them. `footer` adds rows under them all, never sorted (the total). Numbers line up on the right with the column's own `style`.
 ```jsx
 import { Table } from '@nurvus/ui';
 
@@ -278,7 +278,7 @@ const columns = [
 />
 ```
 ### A Row of Actions on Each File
-A list of files to open, in FieldRun's Files for the Visit (John, 13 Dec 2026: "This table example is also perfect... add it to nurvus as an example"). The file's name is the link that opens it, its icon before it; what it is, in words, or a quiet "Not said"; its size; Edit and Remove at the row's end, ghosts, so a row of them stays quiet. Remove asks first.
+A list of files to open, in FieldRun's Files for the Visit. The file's name is the link that opens it, its icon before it; what it is, in words, or a quiet "Not said"; its size; Edit and Remove at the row's end, ghosts, so a row of them stays quiet. Remove asks first.
 ```jsx
 import React from 'react';
 import { Table, Link, Icon, Button } from '@nurvus/ui';

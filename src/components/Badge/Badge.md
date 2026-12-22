@@ -8,7 +8,7 @@
 
 **Rules.** Numbers only (a word belongs in a [Tag](#/Components/Tag)). Past 99 it reads 99+. Give a `label` when nothing beside it says what the number means: a pinned badge on an icon with no text needs "2 unread messages", or a screen reader hears only "2". A pinned badge is ringed in the page's color; on another background (a Panel, a tinted bar) set `--badge-ring` to that color.
 
-**Coming in.** A pinned badge fades in and grows from half its size, in 0.15s, when its count first shows: from 0, or as the page loads. A new number after that does not move it, so a count that changes while you read does not keep catching the eye. With less motion asked for, it fades in place. The numbers are `src/styles/motion.json`'s (badge), which React Native reads too. From FieldRun's tab badges (John, 19 Dec 2026: "the alert badges animate on load.. looks really cool..."; of the bell's, which did not: "everything should come from NURVUS badge").
+**Coming in.** A pinned badge fades in and grows from half its size, in 0.15s, when its count first shows: from 0, or as the page loads. A new number after that does not move it, so a count that changes while you read does not keep catching the eye. With less motion asked for, it fades in place. The numbers are `src/styles/motion.json`'s (badge), which React Native reads too.
 
 ### After a Label
 ```jsx
@@ -27,9 +27,9 @@ import { Badge, Button, ButtonGroup, Layout, Text } from '@nurvus/ui';
 ```
 
 ### Pinned to an Icon
-Its bottom-left corner, ring included, sits 8 × 8 over the icon's top-right corner, so a wider number (120 shows as 99+) grows outward, right and up, never further over the icon. John, 20 Dec 2026, of FieldRun's bell: centred on the corner, "23" covered 14 × 12 of the 20 px bell; he chose "B: small fixed overlap".
+Its bottom-left corner, ring included, sits 8 × 8 over the icon's top-right corner, so a wider number (120 shows as 99+) grows outward, right and up, never further over the icon. Centred on the corner instead, a "23" covers 14 × 12 of a 20 px bell.
 
-So it rises 16 above its icon (24 tall, ring included, 8 of it over). Whatever holds the icon leaves it that room inside its own edge: in a tab bar, at least 16 between the bar's top line and the icons' tops, so a badge never crosses the line and sits over the page scrolling under it. John, 20 Dec 2026, of FieldRun's tab bar, where with 11.5 of room the badges rose 4.5 over the line: "I don't want it to block content on the content scrolling area".
+So it rises 16 above its icon (24 tall, ring included, 8 of it over). Whatever holds the icon leaves it that room inside its own edge: in a tab bar, at least 16 between the bar's top line and the icons' tops, so a badge never crosses the line and sits over the page scrolling under it. With 11.5 of room, a tab bar's badges rise 4.5 over the line, onto the content scrolling under it.
 ```jsx
 import { Badge, Icon, Layout } from '@nurvus/ui';
 

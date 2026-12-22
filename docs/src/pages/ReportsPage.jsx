@@ -110,8 +110,7 @@ export default function ReportsPage() {
       <h1 className="dx-page-title">Reports Page</h1>
       <p className="dx-lede">
         A whole page made only of NURVUS parts: a side menu, a row of tools, three figures, three charts and a short
-        to-do list. A small team&apos;s reports, made up. It began as the test page for the Menu&apos;s sizes; John, 19 Dec
-        2026: &ldquo;the examples on this page are really nice&rdquo;, so it stays. Try it: search, change the period,
+        to-do list. A small team&apos;s reports, made up. Try it: search, change the period,
         open More, tick the list, point at the charts.
       </p>
 
@@ -130,8 +129,7 @@ export default function ReportsPage() {
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>One Height in a Row</h2>
       <p className="gd-p">
         Everything in the row of tools is 40 tall: the field, the Select, More and New Report. A Select is 32 unless it
-        is told <code>size=&quot;medium&quot;</code>, and beside a field of 40 it looked wrong (John, 19 Dec 2026: &ldquo;how
-        come it is a different height&rdquo;). The same row, on its own, is on <a href={ c('Select') }>Select</a>, under In a
+        is told <code>size=&quot;medium&quot;</code>, and beside a field of 40 it looks wrong: two heights in one row. The same row, on its own, is on <a href={ c('Select') }>Select</a>, under In a
         Row of Fields and Buttons.
       </p>
 

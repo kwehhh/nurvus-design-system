@@ -1,4 +1,4 @@
-**The chevron is the wings**, Ant Design's submenu arrow: two short bars (6 × 1.5, in the button's colour) that swing past each other as the menu opens, so the arrow flips from ⌄ to ⌃ and rises 2, in 0.3s (`cubic-bezier(0.645, 0.045, 0.355, 1)`); with reduced motion it jumps. Menu's chevron is the same. Why: John, 14 Dec 2026, of Ant Design's own docs sidebar: "I really like the menu how it animated like wings", then for FieldRun "For chevron.. do WINGS mode"; NURVUS draws it first. It was a turned corner that turned half a circle.
+**The chevron is the wings**, Ant Design's submenu arrow: two short bars (6 × 1.5, in the button's colour) that swing past each other as the menu opens, so the arrow flips from ⌄ to ⌃ and rises 2, in 0.3s (`cubic-bezier(0.645, 0.045, 0.355, 1)`); with reduced motion it jumps. Menu's chevron is the same.
 
 ### A Menu of Actions
 Screen readers hear "Actions, menu button, collapsed"; once it opens, the menu and its items ("Duplicate, menu item"). A disabled action stays in the list, so people still find it, but does nothing.

@@ -28,7 +28,7 @@ import { Grid, Icon, Stack, Text } from '@nurvus/ui';
 ```
 
 ### A Wall of Photos
-Square photos, as many to a row as fit at 72 or more, sharing what is left, so no row ends in a gap: in a desk's 736, 9 at 74.7; on an iPhone's 332, 4 at 77. The row's width decides the size, and 72 is only its floor: the fixed size FieldRun's run page had (31 Aug 2026), so no photo gets smaller than it was, and well over the 44 a finger needs. The gap and the corners stay 8, on the scale. John, 20 Dec 2026, of FieldRun's 72 tiles, 24 short of the row's end: "so 72 is just based on filling the width based on the container? if so, lets just document that reasoning".
+Square photos, as many to a row as fit at 72 or more, sharing what is left, so no row ends in a gap: in a desk's 736, 9 at 74.7; on an iPhone's 332, 4 at 77. The row's width decides the size, and 72 is only its floor: the fixed size FieldRun's run page had, so no photo gets smaller than it was there, and well over the 44 a finger needs. The gap and the corners stay 8, on the scale.
 ```jsx
 import { Grid, ImageFallback } from '@nurvus/ui';
 
@@ -42,7 +42,7 @@ import { Grid, ImageFallback } from '@nurvus/ui';
 ```
 
 ### Columns of Different Widths
-For a chart beside a narrower list (John, 17 Dec 2026: "add all of these"). `columns` as weights: `[2, 1]` is two thirds and a third, `[1, 2, 1]` a wide middle. They change at the breakpoints like a count: here one column on phones, the weights from lg (64em, 1024 pixels). Columns of weights shrink like equal ones, never past the grid.
+For a chart beside a narrower list. `columns` as weights: `[2, 1]` is two thirds and a third, `[1, 2, 1]` a wide middle. They change at the breakpoints like a count: here one column on phones, the weights from lg (64em, 1024 pixels). Columns of weights shrink like equal ones, never past the grid.
 ```jsx
 import { Grid, Panel, Text } from '@nurvus/ui';
 

@@ -24,7 +24,7 @@ export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElemen
 
 /**
  * The top of a page: an eyebrow line, the page's title in display type, a line on what it is, buttons at the right and
- * anything under it (17 Dec 2026). One per page, and its
+ * anything under it. One per page, and its
  * title the page's h1. The eyebrow and the description are paragraphs, read in order around the heading.
  */
 export default function PageHeader({

@@ -1,5 +1,5 @@
 ### Over the Page
-What is coming down, on a card that floats over the page: what it is of, a small Progress bar and how far in words. It goes **over** the content, not into it, so nothing on the page moves when a download starts or ends. Place it yourself, absolute or fixed, just above the bar it belongs to; it takes no pointer, so the page under it still answers a click or a finger. UploadCard's twin, from FieldRun's Download All (John, 19 Dec 2026: "will be nice to see a progress overlay, similar to how we do with uploading").
+What is coming down, on a card that floats over the page: what it is of, a small Progress bar and how far in words. It goes **over** the content, not into it, so nothing on the page moves when a download starts or ends. Place it yourself, absolute or fixed, just above the bar it belongs to; it takes no pointer, so the page under it still answers a click or a finger. UploadCard's twin.
 
 Give it `received` and, when the server says it (Content-Length), `total`, both in bytes: the words say "240.3 MB of 734.0 MB · 33%". Without a `total` they count what has come.
 ```jsx
@@ -21,7 +21,7 @@ import { DownloadCard, Panel, SummaryRow } from '@nurvus/ui';
 ```
 
 ### Every State
-Each one still, side by side: starting, a third of the way, most of the way with one more waiting, done, done with a catch, and failed (John, 19 Dec 2026: "Where is the success version? failed? and warning? also the progress bars? we need to add more of those on there..."). `stay` keeps the done one up here; on a page it fades 1.5 seconds after it finishes.
+Each one still, side by side: starting, a third of the way, most of the way with one more waiting, done, done with a catch, and failed. `stay` keeps the done one up here; on a page it fades 1.5 seconds after it finishes.
 
 `status="failed"`: it stopped. The mark turns to the error sign in the danger color, the bar stays where it got to, in the same red, and the words say it couldn't, and why: give the why as `note` ("The connection dropped"), or the words say where it stopped. `status="warning"`: it finished with a catch. Say what came as `what` ("20 of 22 photos") and the catch as `note` ("2 couldn't be found"): the warning sign, and a full bar in the warning color. Neither fades by itself: there is something to read, and nothing on the card can be pressed, so put Try Again, or what comes next, on the page beside it, and take the card away with `visible={ false }` once that is dealt with. It is never the color alone: the sign and the words change too.
 ```jsx
@@ -49,9 +49,9 @@ import { DownloadCard, Layout } from '@nurvus/ui';
 ```
 
 ### How It Comes and Goes
-It rises 16 and fades in when it is put on the page. Set `done` when it has all come down: the bar fills, the words say "Downloaded 22 photos · 734.0 MB", and it **stays 1.5 seconds**, long enough to see it finish, then fades away and calls `onGone`: take it off the page there (John, 19 Dec 2026: "animate up and fade in, and fade out when complete, let it sit for about 1.5 seconds, then dismiss"). `visible={ false }` takes it away at once, fading: one that was stopped, or a failed one once the page has dealt with it (Every State, above). Both ways take the toast's 250 ms and curve. With less motion asked for, it fades without moving.
+It rises 16 and fades in when it is put on the page. Set `done` when it has all come down: the bar fills, the words say "Downloaded 22 photos · 734.0 MB", and it **stays 1.5 seconds**, long enough to see it finish, then fades away and calls `onGone`: take it off the page there. `visible={ false }` takes it away at once, fading: one that was stopped, or a failed one once the page has dealt with it (Every State, above). Both ways take the toast's 250 ms and curve. With less motion asked for, it fades without moving.
 
-Its mark says which, on one plain tile throughout: the arrow in the accent while it comes down, then a check in the success green, the full bar's own green (John, 19 Dec 2026: "make the download icon a blue primary color"; then "I just want a green checkmark.. the background container color was fine as it was"). The bar glides to each new share ([Progress](#/Components/Progress)).
+Its mark says which, on one plain tile throughout: the arrow in the accent while it comes down, then a check in the success green, the full bar's own green. The bar glides to each new share ([Progress](#/Components/Progress)).
 ```jsx
 import React from 'react';
 import { Button, DownloadCard, Layout } from '@nurvus/ui';

@@ -209,15 +209,15 @@ export const OFF_SCALE = [
   { id: 'popup-corners', where: 'Select list and Dropdown popup, corners', at: { 'select-list:corners': 10, 'dropdown-popup:corners': 10 }, refs: { 'select-option:corners': 6, 'dropdown-item:corners': 6, 'select-list:top': 4, 'dropdown-popup:top': 4 }, kind: 'follows', why: (v) => <>Corners nest: its rows&apos; { v('select-option:corners') } and the { v('select-list:top') } it holds them in, so the two curves run side by side.</> },
   // Written down 19 Dec 2026 (WordMe.sh's sheets 82 and 84, John): Menu's corners and rows' right, TextField's button,
   // Progress medium. 12 at a row's right is on the scale now ("yes do 12.. because it is baseable by 8px grid").
-  { id: 'menu-item-corners', where: 'Menu item, corners', at: { 'menu-item:corners': 6 }, refs: { 'dropdown-popup:corners': 10, 'dropdown-popup:top': 4 }, kind: 'follows', why: (v) => <>Corners nest: a Dropdown&apos;s rows are Menu items, { v('dropdown-popup:top') } in from its { v('dropdown-popup:corners') }, so { v('menu-item:corners') } keeps the two curves side by side; a sidebar&apos;s rows keep it, so a row looks the same in both (John, 19 Dec 2026: &ldquo;keep 6 for menu corners&rdquo;).</> },
+  { id: 'menu-item-corners', where: 'Menu item, corners', at: { 'menu-item:corners': 6 }, refs: { 'dropdown-popup:corners': 10, 'dropdown-popup:top': 4 }, kind: 'follows', why: (v) => <>Corners nest: a Dropdown&apos;s rows are Menu items, { v('dropdown-popup:top') } in from its { v('dropdown-popup:corners') }, so { v('menu-item:corners') } keeps the two curves side by side; a sidebar&apos;s rows keep it, so a row looks the same in both.</> },
   { id: 'corners-6', where: 'Menu section title, Dropdown item and Select option, corners', at: { 'menu-title:corners': 6, 'dropdown-item:corners': 6, 'select-option:corners': 6 }, refs: { 'menu-item:corners': 6 }, kind: 'follows', why: (v) => <>Rows of a menu, so a Menu item&apos;s { v('menu-item:corners') }: a Select&apos;s options nest in its list as a Dropdown&apos;s rows do in its popup.</> },
   { id: 'tooltip-corners', where: 'Tooltip, corners', at: { 'tooltip:corners': 6 }, kind: 'open', why: () => <>As a menu row&apos;s; it nests in nothing. A reason, or 4 or 8.</> },
-  { id: 'slider-track-medium', where: 'Slider medium, its track', at: { 'slider-track-medium:height': 6 }, refs: { 'progress-medium:height': 6, 'slider-track-small:height': 4 }, kind: 'follows', why: (v) => <>A medium Progress bar&apos;s, { v('progress-medium:height') }, as a small Slider&apos;s is a small bar&apos;s, { v('slider-track-small:height') }: a track is a bar, and a bar grows 2 a step with its size (Slider, 19 Dec 2026).</> },
-  { id: 'progress-medium', where: 'Progress medium, its bar', at: { 'progress-medium:height': 6 }, refs: { 'progress-small:height': 4, 'progress-large:height': 8 }, kind: 'follows', why: (v) => <>A bar grows 2 a step with its size: { v('progress-small:height') }, { v('progress-medium:height') }, { v('progress-large:height') } (John, 19 Dec 2026: &ldquo;I agree with this pattern&rdquo;).</> },
+  { id: 'slider-track-medium', where: 'Slider medium, its track', at: { 'slider-track-medium:height': 6 }, refs: { 'progress-medium:height': 6, 'slider-track-small:height': 4 }, kind: 'follows', why: (v) => <>A medium Progress bar&apos;s, { v('progress-medium:height') }, as a small Slider&apos;s is a small bar&apos;s, { v('slider-track-small:height') }: a track is a bar, and a bar grows 2 a step with its size.</> },
+  { id: 'progress-medium', where: 'Progress medium, its bar', at: { 'progress-medium:height': 6 }, refs: { 'progress-small:height': 4, 'progress-large:height': 8 }, kind: 'follows', why: (v) => <>A bar grows 2 a step with its size: { v('progress-small:height') }, { v('progress-medium:height') }, { v('progress-large:height') }.</> },
   // Written down 20 Dec 2026 (John, of his site's pill buttons and its tech words): a round Button's sides, Tag's corners.
-  { id: 'button-round-sides', where: 'Button extra large and medium, and TextField medium, round, at the sides', at: { 'button-round-extra-large:left': 28, 'button-round-extra-large:right': 28, 'button-round-medium:left': 20, 'button-round-medium:right': 20, 'text-field-round:left': 20, 'text-field-round:right': 20 }, refs: { 'button-round-extra-large:height': 56, 'button-round-medium:height': 40, 'button-round-large:left': 24, 'button-round-small:left': 16, 'button-round-mini:left': 12, 'text-field-round:height': 40 }, kind: 'follows', why: (v) => <>A round Button&apos;s sides are half its height, as its corners are: { v('button-round-extra-large:left') } at { v('button-round-extra-large:height') } tall, { v('button-round-medium:left') } at { v('button-round-medium:height') } ({ v('button-round-large:left') }, { v('button-round-small:left') } and { v('button-round-mini:left') } land on the scale). A pill&apos;s curve takes room from its sides, so they match its corner: off the 4 and 8 steps, they follow the corner. John, 20 Dec 2026, of his site&apos;s pill buttons: &ldquo;on the curved buttons... I like how they are wider.. can we try some nurvus variant of this as well?&rdquo;, then &ldquo;width in NURVUS for every app&rdquo;. A round TextField&apos;s are too, { v('text-field-round:left') } at { v('text-field-round:height') } (small&apos;s and large&apos;s land on the scale): a field beside a button reads as one row, so their insides match (John, 20 Dec 2026: &ldquo;Like the buttons: Round fields get sides of half their height too&rdquo;).</> },
-  { id: 'tag-corners', where: 'Tag and a code Tag, corners', at: { 'tag:corners': 6, 'tag-code:corners': 6 }, refs: { 'button-mini:corners': 8, 'tag-large:corners': 8, 'tag-code-large:corners': 8 }, kind: 'follows', why: (v) => <>A small part&apos;s corners step 2 at a time with its size, so a Tag sits under a mini Button&apos;s { v('button-mini:corners') }: { v('tag:corners') }, not a pill, in both looks, and a large Tag&apos;s are { v('tag-large:corners') }. John picked it from pill, 8, 6 and 4 drawn on his site&apos;s tech words (20 Dec 2026), having asked &ldquo;we talked about smaller elements having a lesser border radius, can you give me some things to try?&rdquo;.</> },
-  { id: 'tag-code-large', where: 'Tag, code, large, above and below', at: { 'tag-code-large:top': 6, 'tag-code-large:bottom': 6 }, refs: { 'tag-code-large:line': 16, 'tag-code-large:height': 28, 'tag-large:height': 28 }, kind: 'follows', why: (v) => <>A large Tag is { v('tag-large:height') } tall in both looks; the code look has no edge, so its { v('tag-code-large:line') } line leaves { v('tag-code-large:top') } above and below: { v('tag-code-large:height') }. John, 20 Dec 2026, of his site&apos;s tags: &ldquo;roomier tags&rdquo;, then &ldquo;A large Tag in NURVUS: size=&quot;large&quot;: 28 tall, 4 and 12 inside, corners 8 by the size rule&rdquo;.</> },
+  { id: 'button-round-sides', where: 'Button extra large and medium, and TextField medium, round, at the sides', at: { 'button-round-extra-large:left': 28, 'button-round-extra-large:right': 28, 'button-round-medium:left': 20, 'button-round-medium:right': 20, 'text-field-round:left': 20, 'text-field-round:right': 20 }, refs: { 'button-round-extra-large:height': 56, 'button-round-medium:height': 40, 'button-round-large:left': 24, 'button-round-small:left': 16, 'button-round-mini:left': 12, 'text-field-round:height': 40 }, kind: 'follows', why: (v) => <>A round Button&apos;s sides are half its height, as its corners are: { v('button-round-extra-large:left') } at { v('button-round-extra-large:height') } tall, { v('button-round-medium:left') } at { v('button-round-medium:height') } ({ v('button-round-large:left') }, { v('button-round-small:left') } and { v('button-round-mini:left') } land on the scale). A pill&apos;s curve takes room from its sides, so they match its corner: off the 4 and 8 steps, they follow the corner. A round TextField&apos;s are too, { v('text-field-round:left') } at { v('text-field-round:height') } (small&apos;s and large&apos;s land on the scale): a field beside a button reads as one row, so their insides match.</> },
+  { id: 'tag-corners', where: 'Tag and a code Tag, corners', at: { 'tag:corners': 6, 'tag-code:corners': 6 }, refs: { 'button-mini:corners': 8, 'tag-large:corners': 8, 'tag-code-large:corners': 8 }, kind: 'follows', why: (v) => <>A small part&apos;s corners step 2 at a time with its size, so a Tag sits under a mini Button&apos;s { v('button-mini:corners') }: { v('tag:corners') }, not a pill, in both looks, and a large Tag&apos;s are { v('tag-large:corners') }.</> },
+  { id: 'tag-code-large', where: 'Tag, code, large, above and below', at: { 'tag-code-large:top': 6, 'tag-code-large:bottom': 6 }, refs: { 'tag-code-large:line': 16, 'tag-code-large:height': 28, 'tag-large:height': 28 }, kind: 'follows', why: (v) => <>A large Tag is { v('tag-large:height') } tall in both looks; the code look has no edge, so its { v('tag-code-large:line') } line leaves { v('tag-code-large:top') } above and below: { v('tag-code-large:height') }.</> },
 ];
 
 /** Every number OFF_SCALE lists (at and refs): what a reason quotes before anything is measured, and on the server. */
@@ -490,10 +490,6 @@ export default function SpacingSizes() {
         this site draws them</strong> (as Anchor&apos;s and Sheet&apos;s Measured sections are), so the list can&apos;t
         drift from the CSS. A number off the scale is <span className="ss-off">marked</span>, with its reason.
       </p>
-      <p className="ss-said">
-        &ldquo;I want to document or keep track of current spacing and sizes&hellip; the patterns should be
-        predictable&rdquo; (John, 15 Dec 2026). This page, 16 Dec 2026.
-      </p>
       <ul className="ss-strip">
         <li><b>{ PARTS.length }</b> parts of { owners } components</li>
         <li><b>{ OFF_SCALE.length }</b> off the scale, each with its reason: { kinds('kept') } kept, { kinds('follows') } follow from other sizes, { kinds('open') } not written down yet</li>
@@ -528,7 +524,6 @@ export default function SpacingSizes() {
         way, as numbers.
       </p>
       { server ? <p className="gd-note">Measured in a browser: the drawing is on this page at design.nurvus.ai.</p> : MenuUpClose && <MenuUpClose /> }
-      <p className="gd-note">&ldquo;This is perfect&hellip; can you add this to the spacing guidelines&rdquo; (John, 19 Dec 2026, of WordMe.sh&apos;s side menu drawn this way).</p>
 
       { GROUPS.map((g, i) => (
         <section key={ g.id } className="ss-group" data-ss-group={ g.id }>
@@ -551,7 +546,7 @@ export default function SpacingSizes() {
         past themselves, invisibly, so they draw at their size. Menu&apos;s rows can&apos;t (the 2 between them is dead, on purpose), so they
         grow: a small row is 40 tall on a touch screen, a 24 line with 8 above and below, its words and corners as they
         are (so on a phone this page reads Menu&apos;s and Dropdown&apos;s rows at 40). The words in a field are 16px, or
-        iPhone zooms in (<a href={ href('Foundations', 'Typography') }>Typography</a>). John&apos;s rule, 18 Dec 2026: at
+        iPhone zooms in (<a href={ href('Foundations', 'Typography') }>Typography</a>). The rule: at
         least 40 to a finger.
       </p>
 
@@ -560,9 +555,8 @@ export default function SpacingSizes() {
         A tile in a wall of photos has no size of its own: as many fit as can at 72 or more, and they share what is left,
         so no row ends in a gap (<a href={ href('Components', 'Grid') }>Grid</a>, A Wall of Photos): in a desk&apos;s 736, 9
         at 74.7; on an iPhone&apos;s 332, 4 at 77. The row decides the size; 72 is only its floor, 9 of 8: the size
-        FieldRun&apos;s run page had (31 Aug 2026), so no photo gets smaller than it was, and well over the 44 a finger
-        needs. The gap and the corners stay on the scale, 8. John, 20 Dec 2026: &ldquo;so 72 is just based on filling the
-        width based on the container? if so, lets just document that reasoning&rdquo;.
+        FieldRun&apos;s run page had, so no photo gets smaller than it was, and well over the 44 a finger
+        needs. The gap and the corners stay on the scale, 8.
       </p>
 
       <h2 className="gd-h2">Off the Scale, and Why</h2>
@@ -609,9 +603,8 @@ export default function SpacingSizes() {
         should be (WCAG 2.5.8), so a page 26 times taller than wide still has something to press. Its frame is on the scale:
         16 in from the stage&apos;s edges, as the arrows are, 4 round the picture, corners 8 and the picture&apos;s 4 (nested: 8
         less the 4 between), the box round the part in view a 2 line with corners of 2. In ImageViewer&apos;s{ ' ' }
-        <code>metrics.json</code>, which a React Native ImageViewer would copy: <code>@nurvus/native</code> has none yet. John,
-        21 Dec 2026: &ldquo;for big images.. can we use a mini map window thing? so I can quickly scroll to what I want to see
-        and have a reference point&rdquo;.
+        <code>metrics.json</code>, which a React Native ImageViewer would copy: <code>@nurvus/native</code> has none yet. It is for big
+        pictures: a quick way to scroll to the part wanted, and a reference point for where you are.
       </p>
 
       <h2 className="gd-h2">How It Measures</h2>

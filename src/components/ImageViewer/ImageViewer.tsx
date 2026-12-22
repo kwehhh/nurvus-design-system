@@ -66,13 +66,12 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   label?: string;
   /**
    * A title at the start of the bar, before the count: the app or the set being looked at ("Image Diff"), when the
-   * viewer is the whole page (19 Dec 2026, John, of Image Diff: "this should be like the title.. on the top left").
+   * viewer is the whole page.
    */
   title?: string;
   /**
    * A muted line under the title, what the page is for: Image Diff's "Two pictures on top of each other. Nothing leaves
-   * this browser." Only with a title; hidden under 40rem, where the bar has no room (19 Dec 2026, John: "where did the
-   * image diff slogan go?").
+   * this browser." Only with a title; hidden under 40rem, where the bar has no room.
    */
   subtitle?: string;
   /**
@@ -84,8 +83,8 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
    * The minimap: the whole photo, small, over a corner of the stage, with a box round the part in view. A press on it
    * goes there, a drag moves the box, and with focus on it the arrow keys move what you see (Page Up / Down a screen,
    * Home / End the top and bottom). 'auto' (the default) shows it while the photo doesn't fit the stage (zoomed in) and
-   * hides it at Fit; 'on' shows it at Fit too; 'off' never. Made for Image Diff's tall pages (21 Dec 2026, John: "for big
-   * images.. can we use a mini map window thing? so I can quickly scroll to what I want to see and have a reference point").
+   * hides it at Fit; 'on' shows it at Fit too; 'off' never. Made for tall pages: a quick way to
+   * scroll to a part, and a reference point.
    */
   minimap?: ImageViewerMinimap;
   /** Which corner the minimap sits over: 'bottom-right' (the default) or 'top-right'. Never over the previous / next arrow. */
@@ -93,7 +92,7 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   /** How big the minimap may be: 'small' (the default; the photo fitted in 128 × 192) or 'medium' (192 × 288). */
   minimapSize?: ImageViewerMinimapSize;
   /**
-   * A huge picture's lighter copy (22 Dec 2026, Image Diff's tall pages): 'auto' (the default) makes one, in the browser,
+   * A huge picture's lighter copy: 'auto' (the default) makes one, in the browser,
    * of any picture over 16 million px (the photo's, and the pictures among its layers), with 8 million at most, and draws
    * it while the photo zooms and wherever it is as sharp as the screen (zoomed out, at Fit); still and zoomed in closer,
    * the picture itself. A zoom on such a picture no longer waits for the browser to open it again. 'off': the picture
@@ -105,7 +104,7 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   /**
    * Keys of your own that are not buttons in the bar, for the Keys panel (?): `[{ keys: ['1'], does: 'Slide' }]`, after
    * the viewer's own and your actions'. You handle them (a keydown listener on the page); this only says them, as
-   * FieldRun's photo viewer lists its keys (19 Dec 2026, John, of Image Diff: "follow what fieldrun did").
+   * a photo viewer lists its keys.
    */
   keys?: ImageViewerKey[];
   /**
@@ -135,8 +134,7 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 }
 
 /**
- * The zoom as a field (John, 19 Dec 2026: "I want to be able to click 200% and it is an input and you can choose your
- * precent, just like image slicer"), Image Slicer's ZoomControls: it reads "200%"; taking focus it drops the % and
+ * The zoom as a field, as image editors draw it: it reads "200%"; taking focus it drops the % and
  * selects it all, so a number typed replaces it; Enter, Tab or a click away sets it, about the photo's middle; Esc leaves
  * the zoom as it was. The percent is of the photo's own size (100%, its real pixels; Fit is whatever percent fits it). Enter and Esc then hand focus to the viewer, so its keys work at once and a second
  * Esc closes it. Only what was typed is set: focus and leave again and the zoom doesn't move (Image Slicer: at 73.664%,

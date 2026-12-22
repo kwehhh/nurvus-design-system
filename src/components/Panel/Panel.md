@@ -15,7 +15,7 @@ import { Panel, Tag, Text } from '@nurvus/ui';
 ```
 
 ### A Subtitle and Actions
-For cards that say their period under the title and hold a toggle beside it (John, 17 Dec 2026: "add all of these"). `subtitle` is a line under the title in muted caption type; `actions` sit at the right of the title and wrap under it when there is no room. `titleLevel` sets the title's heading (`h2` to `h6`; `h3` if you leave it out) so a page's headings go in order: here the cards are the page's sections, so `h2`.
+For cards that say their period under the title and hold a toggle beside it. `subtitle` is a line under the title in muted caption type; `actions` sit at the right of the title and wrap under it when there is no room. `titleLevel` sets the title's heading (`h2` to `h6`; `h3` if you leave it out) so a page's headings go in order: here the cards are the page's sections, so `h2`.
 ```jsx
 import { Button, Panel, SegmentedControl, Text } from '@nurvus/ui';
 
@@ -45,7 +45,7 @@ import { Panel } from '@nurvus/ui';
 ```
 
 ### A Status Card
-Where something stands, and what to do about it, on one card (John, 12 Dec 2026, FieldRun's Client Approval: "document this style in NURVUS"). Top to bottom:
+Where something stands, and what to do about it, on one card. Top to bottom:
 
 1. **The top line**: a [Tag](#/Components/Tag) with the state in a word (Waiting, Approved, Commented), then the headline in `semibold`, saying it with the person in it ("Waiting for Dana Lee"). At the right, at most one quiet action for the whole card: a `ghost` (accent for an add, + Add Another Approver). On a narrow screen the line becomes a column, the action under the headline.
 2. **The body**: what happened and what happens next, in a muted sentence or two, or a row for each person or thing it holds.

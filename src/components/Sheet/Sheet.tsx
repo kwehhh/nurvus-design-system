@@ -22,7 +22,7 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   title?: React.ReactNode;
   /** Its name for screen readers when it has no title ("Share this run"). */
   label?: string;
-  /** modal: a task in a sheet, up to 92% of the screen. action: a short list of actions. Both keep 24 under their content, inside what scrolls (22 Dec 2026). */
+  /** modal: a task in a sheet, up to 92% of the screen. action: a short list of actions. Both keep 24 under their content, inside what scrolls. */
   variant?: SheetVariant;
   /**
    * Where it comes in from. bottom: it rises from the foot. right: it slides in from the window's right edge, its

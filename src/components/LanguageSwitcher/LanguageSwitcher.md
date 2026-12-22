@@ -1,4 +1,4 @@
-For a site or an app in more than one language: johnyagiz.dev in English, Japanese and Turkish, its switcher at the top right (John, 21 Dec 2026, of the draft on his questionnaire: "does the switcher exist? or can we make it as a nurvus compoentn"). `languages` are the languages, each with its `code`, its `name` and its `href`; `current` is the code of the page's own; `label` names the navigation in the page's language.
+For a site or an app in more than one language: johnyagiz.dev in English, Japanese and Turkish, its switcher at the top right. `languages` are the languages, each with its `code`, its `name` and its `href`; `current` is the code of the page's own; `label` names the navigation in the page's language.
 
 - **Each language in its own words**: English, 日本語, Türkçe, not English, Japanese, Turkish. A reader looking for their language finds it in the script they read, whatever the page is in now.
 - **Never flags.** A language is not a country: Portuguese is Brazil's and Portugal's, Turkish is Turkey's and Cyprus's, and a flag says nothing to a screen reader.
@@ -78,12 +78,12 @@ const LANGUAGES = [
 ```
 
 ### In a Header
-At the top right, across from the site's name, where johnyagiz.dev puts it (John, 21 Dec 2026). The names have no padding at their sides, so the last one ends exactly where the header does.
+At the top right, across from the site's name, where johnyagiz.dev puts it. The names have no padding at their sides, so the last one ends exactly where the header does.
 ```jsx
 import { Layout, LanguageSwitcher, Text } from '@nurvus/ui';
 
 <Layout display="flex" justifyContent="space-between" alignItems="center" itemSpacing={ 16 }>
-  <Text variant="body" weight="semibold">John Yagiz</Text>
+  <Text variant="body" weight="semibold">Sam Rivera</Text>
   <LanguageSwitcher
     languages={ [{ code: 'en', name: 'English', href: '/' }, { code: 'ja', name: '日本語', href: '/ja/' }, { code: 'tr', name: 'Türkçe', href: '/tr/' }] }
     current="en"
@@ -98,7 +98,7 @@ The same header on a 320-wide phone, the narrowest, inside the page's 16 at each
 import { Layout, LanguageSwitcher, Text } from '@nurvus/ui';
 
 <Layout display="flex" justifyContent="space-between" alignItems="center" itemSpacing={ 16 } style={ { maxWidth: 288 } }>
-  <Text variant="body" weight="semibold">John Yagiz</Text>
+  <Text variant="body" weight="semibold">Sam Rivera</Text>
   <LanguageSwitcher
     languages={ [{ code: 'en', name: 'English', href: '/' }, { code: 'ja', name: '日本語', href: '/ja/' }, { code: 'tr', name: 'Türkçe', href: '/tr/' }] }
     current="ja"
@@ -120,5 +120,5 @@ import { Layout, LanguageSwitcher, Text } from '@nurvus/ui';
 ### Rules
 - **Every page links to every language**, the same names in the same order; the page you are on is marked, never left out.
 - **Each link goes to the same page in that language** (`/ja/about/` from `/about/`), not to the other language's home page.
-- **The first visit opens in the address's language.** Nothing switches on its own from the browser's language; the switcher is how a reader changes it, as on johnyagiz.dev (John, 21 Dec 2026).
+- **The first visit opens in the address's language.** Nothing switches on its own from the browser's language; the switcher is how a reader changes it, as on johnyagiz.dev.
 - **Tell search engines too**: each page's `<head>` lists every version with `<link rel="alternate" hreflang>`, the same languages as the switcher.

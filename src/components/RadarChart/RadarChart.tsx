@@ -51,7 +51,7 @@ export interface RadarChartProps extends React.HTMLAttributes<HTMLDivElement> {
 
 /**
  * Several scores of one thing, each on its own axis out from the middle, joined into a shape: skills, a product's
- * strengths, how a plan meets each goal (John's site's skills radar). Evenly spaced rings (a quarter of `max` apart
+ * strengths, how a plan meets each goal. Evenly spaced rings (a quarter of `max` apart
  * unless `rings` says); the shape in the theme's chart-1 over chart-area; the highest point's dot bigger, in the warning
  * colour, its label bold with a star. The labels are the caption size at any width, read away from the middle. A screen
  * reader hears each axis and its value in a list named by `label`, the highest one said so, and a table under the chart

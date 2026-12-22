@@ -24,7 +24,7 @@ export interface AnchorProps extends Omit<React.HTMLAttributes<HTMLElement>, 'ti
   updateHash?: boolean;
   /** Called when a row is picked, with its href. Call event.preventDefault() to handle it yourself. */
   onNavigate?: (href: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
-  /** @deprecated Since 15 Dec 2026 the row being read has no wash at rest (its words and the short accent bar mark it). Ignored. */
+  /** @deprecated The row being read has no wash at rest (its words and the short accent bar mark it). Ignored. */
   fade?: boolean;
   /** Custom class name. */
   className?: string;

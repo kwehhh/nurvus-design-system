@@ -97,14 +97,14 @@ const ORDER = [
 ];
 
 const MEASURES = [
-  ['The bar', 'The card’s width (440 at most), Back 40 tall at its left edge, the logo centred; 8 above the card', 'Back is a flush ghost Button (arrow-left), so its arrow starts where the card does; three columns, the outer two alike, keep the logo centred. 8: the bar belongs to the card, and Back is 40 tall with its word in the middle, so the word itself sits 20 over the card (John, 19 Dec 2026, of WordMe.sh’s: “bring the actions closer to login panel why are they so far away?”, 24 to 16; 20 Dec: “move the back button … vertically closer to the modal using NURVUS spacing”, 16 to 8).'],
+  ['The bar', 'The card’s width (440 at most), Back 40 tall at its left edge, the logo centred; 8 above the card', 'Back is a flush ghost Button (arrow-left), so its arrow starts where the card does; three columns, the outer two alike, keep the logo centred. 8: the bar belongs to the card, and Back is 40 tall with its word in the middle, so the word itself sits 20 over the card.'],
   ['The card', '440 wide at most; 24 in, 16 on a phone; 12 corners, a 1px edge, the surface colour', 'A Panel’s corners and edge. WordMe.sh’s own card is 28 in with 20 corners; NURVUS keeps its 24, 16 and 12.'],
   ['The title', 'The title type role (22 on a 28 line, 600) as the h1; the line under it 16 muted, 4 below', 'The page’s one heading, the size of a panel’s title. WordMe.sh’s is 28, 800.'],
-  ['The alerts', 'Callouts at their one size, 14 on a 22 line, 8 apart; 24 under the title’s line, 16 above Email', 'One size for all three, so none reads louder by its type (John, 19 Dec 2026, of WordMe.sh’s: the notice was 14/20 and the error 16).'],
+  ['The alerts', 'Callouts at their one size, 14 on a 22 line, 8 apart; 24 under the title’s line, 16 above Email', 'One size for all three, so none reads louder by its type.'],
   ['The fields', 'TextField large (48), 16 apart', 'Big enough for a thumb; the same gap as the form’s other rows.'],
-  ['Forgot your password?', '14 on a 20 line, 600, the accent; 8 under Password, 32 above Sign In', 'Close to its field, well apart from the button: 32 is twice the form’s 16 (John, 19 Dec 2026: “The gap between forget your password and sign in button is really small? … the gap should be 2x”).'],
+  ['Forgot your password?', '14 on a 20 line, 600, the accent; 8 under Password, 32 above Sign In', 'Close to its field, well apart from the button: 32 is twice the form’s 16.'],
   ['Sign In', 'Button primary large (48), the card’s width', 'The one thing to press.'],
-  ['The way to an account', '14 on a 20 line (the caption type), muted, centred, its link 600; 16 under Sign In', 'A link in a sentence, not a second button, the size and weight of Forgot your password?, so the two read as the same kind of help (John, 19 Dec 2026: “the new here text looks too big”; it was 16, its link 400).'],
+  ['The way to an account', '14 on a 20 line (the caption type), muted, centred, its link 600; 16 under Sign In', 'A link in a sentence, not a second button, the size and weight of Forgot your password?, so the two read as the same kind of help.'],
 ];
 
 // Another way: FieldRun's sign-in (John, 19 Dec 2026: "Also the login on Fieldrun is different, can you add that to the
@@ -572,8 +572,7 @@ export default function SignInPattern() {
       <p className="dx-lede">
         The page that lets someone back into their account: a bar with the logo and the way back, lined up with one
         card; in the card a title, every alert the page has in one place above the first field, Email, Password and one
-        button. From WordMe.sh&apos;s sign-in page (John, 19 Dec 2026: &ldquo;do we have this sign in pattern on NURVUS?
-        if not add it as well&rdquo;).
+        button. From WordMe.sh&apos;s sign-in page.
       </p>
 
       <h2 className="gd-h2">Try It</h2>
@@ -661,8 +660,7 @@ export default function SignInPattern() {
       <p className="gd-p">
         FieldRun lets people in another way: no card, and the first door is a link by email, not a password. Its people
         sign in rarely, on a phone, from an email that sent them a job; a link, or the 6-digit code in it, needs nothing
-        remembered. The same layout here, from NURVUS&apos;s parts (John, 19 Dec 2026: &ldquo;Also the login on Fieldrun is
-        different, can you add that to the page as well?&rdquo;).
+        remembered. The same layout here, from NURVUS&apos;s parts.
       </p>
 
       <h3 className="si-h3">Try the Link First</h3>

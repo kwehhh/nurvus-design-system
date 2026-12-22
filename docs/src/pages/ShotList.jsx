@@ -243,8 +243,7 @@ export default function ShotList() {
         A photo on a shot is a line of its own under the buttons: the picture, small, so &ldquo;this photo&rdquo; is
         never a guess, and + Add a Note beside it. The note is closed until pressed: most photos need nothing said, and a
         field under every one is too many boxes. Once a shot has anything on it, its upload button
-        says <strong>Upload Another</strong> (John, 25 Nov 2026: &ldquo;upload another should be based on at least one
-        item uploaded&rdquo;). The bar counts what is in, 2 of 3 Captured, and is still off. Another way to draw Upload
+        says <strong>Upload Another</strong>. The bar counts what is in, 2 of 3 Captured, and is still off. Another way to draw Upload
         Another, kept for later, is a dashed &ldquo;+&rdquo; right after the pictures: <a href={ href('Patterns', 'Add slot') }>Add Slot</a>.
       </p>
       <div className="sl-demos">
@@ -256,11 +255,10 @@ export default function ShotList() {
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>Uploading</h2>
       <p className="gd-p">
         The button that was pressed says <strong>Uploading…</strong> at full strength: it is busy, not off (greyed, it
-        read as switched off; John, 4 Dec 2026). The shot&apos;s other buttons wait, at half strength.
+        read as switched off). The shot&apos;s other buttons wait, at half strength.
         An <a href={ href('Components', 'UploadCard') }>UploadCard</a> floats over the page on the bar&apos;s top edge:
         the photo, the shot&apos;s name, a Progress bar and the share in words. It is over the list, not in it, so nothing
-        moves while the installer reaches for the next shot (John, 5 Dec 2026: &ldquo;could we add it as an overlay that
-        goes on top of the viewport so it doesn&apos;t change content positions?&rdquo;). Until it is in, the bar
+        moves while the installer reaches for the next shot. Until it is in, the bar
         says <strong>Waiting for Photos to Upload</strong>: sending without it would hand the office a set missing a
         shot that exists.
       </p>
@@ -289,8 +287,7 @@ export default function ShotList() {
 
       <h3 className="gd-h3">The Shot to Redo</h3>
       <p className="gd-p">
-        Under the shot&apos;s name is what the office wrote on it, after <strong>To fix:</strong> in semibold (John, 11
-        Dec 2026). The photo sent before is listed, dimmed: &ldquo;Sent back · replaced when you add a new one&rdquo;,
+        Under the shot&apos;s name is what the office wrote on it, after <strong>To fix:</strong> in semibold. The photo sent before is listed, dimmed: &ldquo;Sent back · replaced when you add a new one&rdquo;,
         with Remove. The upload button says <strong>Upload a Replacement</strong>, and on a phone the camera
         says <strong>Retake</strong>: a new photo replaces the old one, so &ldquo;another&rdquo; would promise an add
         that does not happen.
@@ -321,8 +318,7 @@ export default function ShotList() {
       <p className="gd-p">
         The shots nobody mentioned. Their photos from last time are listed, dimmed, as <strong>Sent before</strong>, with
         the note each went with. Remove takes one out of the next send; nothing is deleted, it stays in the run&apos;s
-        history, and Undo puts it back where it was (it was called Leave Out until John asked, 6 Dec 2026: &ldquo;what
-        does the leave out buttons mean? Just remove? If so change it&rdquo;). A shot holding as many as it can take
+        history, and Undo puts it back where it was. A shot holding as many as it can take
         says <strong>4 is the limit</strong> in place of its button.
       </p>
       <div className="sl-demos">
@@ -345,7 +341,7 @@ export default function ShotList() {
       <p className="gd-p">
         A shot the office added while reviewing, with nothing sent for it before, is new, not a redo: it sits
         under <strong>New Shots</strong>, red as well, and starts from Upload. &ldquo;Needs Another Shot&rdquo; over a
-        photo never taken read as a mistake (the Spokane call, 10 Dec 2026). The three headings, in their order:
+        photo never taken read as a mistake. The three headings, in their order:
       </p>
       <div className="sl-demos">
         <Screen device="desk" caption="What was sent back, what was added, then the rest" bar={ <SendBar disabled>1 of 3 Captured</SendBar> }>

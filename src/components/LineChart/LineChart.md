@@ -1,4 +1,4 @@
-John, 17 Dec 2026: "YES do all this". A line through one value for each key, smoothed, with a faint area under it: how something rises and falls over the hours of a day or the days of a month. `data` is the points in order, each a `key` (a day as `YYYY-MM-DD`, an hour, any name) and a `value`; `label` names the chart. It is [ColumnChart](#/Visualizations/ColumnChart) drawn as a line, with the same scale, words, keys, tooltip and table: every point says its number in words, to a screen reader and in a tooltip under the pointer or the keyboard's focus, and a table under the chart holds every number. Use a line when the shape over time is the point (when in the day, the trend over a month); use columns when each day's own number matters more.
+A line through one value for each key, smoothed, with a faint area under it: how something rises and falls over the hours of a day or the days of a month. `data` is the points in order, each a `key` (a day as `YYYY-MM-DD`, an hour, any name) and a `value`; `label` names the chart. It is [ColumnChart](#/Visualizations/ColumnChart) drawn as a line, with the same scale, words, keys, tooltip and table: every point says its number in words, to a screen reader and in a tooltip under the pointer or the keyboard's focus, and a table under the chart holds every number. Use a line when the shape over time is the point (when in the day, the trend over a month); use columns when each day's own number matters more.
 
 ### Visits per Day
 Thirty days, made up: the points are drawn (31 or fewer), the area under the line is a faint wash of its colour. `valueLabel` puts the number in words for the tooltip and a screen reader ("3 visits"). Point at the chart for a tooltip and a hairline down to the axis, or Tab to it and use ← → (Home and End for the ends); "Show as a table" opens every number.
@@ -48,7 +48,7 @@ const data = Array.from({ length: 90 }, (_, i) => ({
 ```
 
 ### People, Bots and Others
-More than one line on the one scale (John, 17 Dec 2026: "add all of these"; for example people, bots and others each day). `series` names two to four fields of each point; each line takes the theme's chart colours (`--nv-chart-1` to `--nv-chart-4`, chosen for every theme so lines stay apart with full colour vision and the two common colour blindnesses), is named in a legend over the chart and again at its end, and each point says every value. The table has a column for each.
+More than one line on the one scale (for example people, bots and others each day). `series` names two to four fields of each point; each line takes the theme's chart colours (`--nv-chart-1` to `--nv-chart-4`, chosen for every theme so lines stay apart with full colour vision and the two common colour blindnesses), is named in a legend over the chart and again at its end, and each point says every value. The table has a column for each.
 ```jsx
 import { LineChart } from '@nurvus/ui';
 

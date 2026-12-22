@@ -188,13 +188,11 @@ export default function Loading() {
         so the page never sits blank. Once it is up it stays at least 400 ms, so it never blinks: a loading state seen for a
         tenth of a second reads as a flicker, not as loading. A load that takes 150 ms waits until 400 for it; one that
         takes 1.2 s shows it for 1.2 s. When the page replaces it, the page fades in over 300 ms, from nothing to full.
-        John, 15 Dec 2026: &ldquo;can you do min 400? and then when it goes from loading to page... can you make them
-        opacity fade into like .3s or so? so it is a more pleasing transition to the page..&rdquo;.
       </p>
       <ul className="ld-rules">
         <li><strong>Data already there</strong> (a page opened again, a cache): neither. No skeleton and no fade; the page is simply there.</li>
         <li><strong>Less motion</strong> (the system&apos;s reduced motion): the skeleton holds still, and the page appears without the fade.</li>
-        <li><strong>A button that waits on a server</strong> (Button <code>loading</code>): the same at least 400 ms for its ring, and what follows (the word that says it is done, the sheet that closes) waits for it. John, 21 Dec 2026, of FieldRun&apos;s Remind: &ldquo;the load flickers for a moment and closes.. apply same logic to this&rdquo;.</li>
+        <li><strong>A button that waits on a server</strong> (Button <code>loading</code>): the same at least 400 ms for its ring, and what follows (the word that says it is done, the sheet that closes) waits for it, so it never flickers for a moment and closes.</li>
       </ul>
       <TryIt />
       <div className="ld-tls">
@@ -238,8 +236,8 @@ export default function Loading() {
       <h2 className="gd-h2" id="ld-not">Not This</h2>
       <ul className="ld-rules">
         <li>
-          <strong>A 1px line at the top of a blank page.</strong> John, of FieldRun&apos;s run page: &ldquo;this line is
-          hard to read... we need a big loader for a full page... either use skeleton.. or a big loader...&rdquo;.
+          <strong>A 1px line at the top of a blank page.</strong> It is hard to see: a whole page takes a skeleton or a
+          big Loader.
           (<a href={ href('Components', 'SkeletonRow') }>SkeletonRow</a>&apos;s hairlines are a quiet hint inside a page, not a
           page&apos;s loading state.)
         </li>

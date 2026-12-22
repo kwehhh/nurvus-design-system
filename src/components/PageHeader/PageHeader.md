@@ -1,4 +1,4 @@
-From a trial that built a whole page from NURVUS parts and found no part for the top of a page (John, 17 Dec 2026: "add all of these"). The top of a page: a short `eyebrow` line over the `title` (where the page sits), the title in display type as the page's `<h1>`, a `description` under it, `actions` at the right, and anything else under it all as `children` (the period, filters). One per page.
+The top of a page: a short `eyebrow` line over the `title` (where the page sits), the title in display type as the page's `<h1>`, a `description` under it, `actions` at the right, and anything else under it all as `children` (the period, filters). One per page.
 
 ### A Report's Header
 The eyebrow in small spaced capitals in the accent, the title, when it was last updated, a button at the right, and a [SegmentedControl](#/Components/SegmentedControl) for the period under it. On a phone the button wraps under the words.

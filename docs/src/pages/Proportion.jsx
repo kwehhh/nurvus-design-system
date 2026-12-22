@@ -173,7 +173,7 @@ export default function Proportion() {
         <figcaption>Drawn to scale. Small and medium are NURVUS&apos;s Button heights (32 and 40), which is why these rows sit well beside a page&apos;s buttons.</figcaption>
       </figure>
       <p className="gd-note">
-        <strong>32 is the 20 line × 1.618, so it fits the golden ratio</strong> (John, 14 Dec 2026). An{ ' ' }
+        <strong>32 is the 20 line × 1.618, so it fits the golden ratio</strong>. An{ ' ' }
         <a href={ href('Components', 'Anchor') }>Anchor</a> row is drawn 28 (its 20 line and 4 above and below), close
         together for a mouse; 32 is its golden height. Where a finger uses it, draw 40 and reach 44, as a medium Button
         does: 40 is the golden height of the 24 line, and twice the 20. Every part&apos;s height as drawn, and the padding
@@ -213,8 +213,8 @@ export default function Proportion() {
         ratios, below.
       </Callout>
       <p className="gd-p">
-        John, 14 Dec 2026: &ldquo;think of ways how we can incorporate into our spacing and sizing... can we keep our
-        4px system or do we need to make changes?&rdquo; Three things answer it, each read from the tokens.
+        Can φ have a place in NURVUS&apos;s spacing and sizing on the 4px system, or does the system need to change?
+        Three things answer it, each read from the tokens.
       </p>
 
       <h3 className="gd-h3">The Golden Heights on the Grid</h3>

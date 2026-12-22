@@ -24,8 +24,7 @@ $tag-code: map.get($tag-medium, "variants", "code");
   align-items: center;
   padding: map.get($tag-default, "padding-y") map.get($tag-default, "padding-x");
   border: map.get($tag-default, "border-width") solid color-mix(in srgb, var(--tag-color) 45%, transparent);
-  // 6, not a pill (20 Dec 2026): John picked 6 from pill, 8, 6 and 4 on his site's tech words ("we talked about smaller
-  // elements having a lesser border radius, can you give me some things to try?"). Off the corner tokens (2, 4, 8, 12):
+  // 6, not a pill: a smaller part takes smaller corners. Off the corner tokens (2, 4, 8, 12):
   // a small part's corners step 2 at a time with its size, under a mini Button's 8 (metrics.json radius).
   border-radius: map.get($tag-medium, "radius");
   background: color-mix(in srgb, var(--tag-color) 10%, transparent);
@@ -43,9 +42,7 @@ $tag-code: map.get($tag-medium, "variants", "code");
   &[data-tone="danger"] { --tag-color: var(--nv-danger); }
   &[data-tone="info"] { --tag-color: var(--nv-info); }
 
-  // Code (variant="code", 20 Dec 2026): a word of code or a tech stack, as johnyagiz.dev's project cards draw theirs
-  // (John: "these tags are much better shaped and have better color on r0, can we apply this", then "Add it to NURVUS
-  // Tag: a mono look any app can use"). The mono face at 600, 12 on a 16 line, 4 · 8 inside, no edge: 24 tall. Its fill
+  // Code (variant="code"): a word of code or a tech stack, a mono look any app can use. The mono face at 600, 12 on a 16 line, 4 · 8 inside, no edge: 24 tall. Its fill
   // is a tint at 12% (tools/contrast.mjs TAG_CODE_TINT) of the accent's fill, or a status tone's own colour; its words
   // are the text, 4.5:1 on every tint over the page and a card in every theme (checked when the themes are built).
   &[data-variant="code"] {
@@ -65,11 +62,10 @@ $tag-code: map.get($tag-medium, "variants", "code");
     &[data-tone="info"] { --tag-tint: var(--nv-info); }
   }
 
-  // Large (size="large", 20 Dec 2026): a roomier tag, 28 tall in both looks, 12 at the sides, corners 8. The default look
+  // Large (size="large"): a roomier tag, 28 tall in both looks, 12 at the sides, corners 8. The default look
   // 4 above and below inside its edge, the code look 6 (no edge); the words keep their 12px. Every number of the box is
-  // written again for each look, so a large code tag takes none of the large default's. John, of his site's tags in round
-  // r2: "roomier tags", then (option C): "A large Tag in NURVUS: size="large": 28 tall, 4 and 12 inside, corners 8 by the
-  // size rule." Corners: a small part's step 2 with its size (his rule, 19 Dec 2026: small 4, medium 6, large 8).
+  // written again for each look, so a large code tag takes none of the large default's. Corners: a small part's step 2 with its size (small 4,
+  // medium 6, large 8).
   @each $size, $s in $tag-sizes {
     @if $size != "medium" {
       &[data-size="#{$size}"] {

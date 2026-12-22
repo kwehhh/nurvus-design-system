@@ -48,9 +48,7 @@ export interface TimelineProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Dated entries along a line. Two forms, for two uses (John, 10 Dec 2026:
- * "I want to support both versions... they are very similar but have
- * different uses"). A feed, newest first: a changelog, release notes, what
+ * Dated entries along a line. Two forms, for two uses, very similar. A feed, newest first: a changelog, release notes, what
  * happened on a project; each entry is when (muted, "2 days ago") over what,
  * which links when it has an href, and a link to the whole list can close it.
  * A thread, oldest first: a conversation and what happened around it, read

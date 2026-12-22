@@ -1,4 +1,4 @@
-For lists like "Where they came from", "What they read" and "Countries", after [ColumnChart](#/Visualizations/ColumnChart) (John, 17 Dec 2026: "yes to all"). Bars in a list, each as long as its value, its number written at its tip: which sites sent people, which parts they read, which countries they came from. `data` is the bars, each a `label` and a `value`; `label` names the list. The largest comes first unless `sort="none"`. Every number is on the page, so nothing hides in a tooltip and nothing needs a table: a screen reader hears each name and its number in words (`valueLabel`). For how many each day, over a week or a month, use ColumnChart.
+For lists like "Where they came from", "What they read" and "Countries", after [ColumnChart](#/Visualizations/ColumnChart). Bars in a list, each as long as its value, its number written at its tip: which sites sent people, which parts they read, which countries they came from. `data` is the bars, each a `label` and a `value`; `label` names the list. The largest comes first unless `sort="none"`. Every number is on the page, so nothing hides in a tooltip and nothing needs a table: a screen reader hears each name and its number in words (`valueLabel`). For how many each day, over a week or a month, use ColumnChart.
 
 ### Where They Came From
 A list with made-up numbers: the site that sent each visit, the largest first. `valueLabel` puts the number in words for a screen reader ("12 visits"); `tag` adds a small Tag after a name, here for a link shared with a tag on it.
@@ -73,7 +73,7 @@ const data = [
 ```
 
 ### A Badge Before the Name
-`badge` puts a short code in a small [Tag](#/Components/Tag) before a name (17 Dec 2026, for countries: the continent first). Codes of one length line the names up; a long name wraps beside its badge. The badge is read before the name ("NA, United States").
+`badge` puts a short code in a small [Tag](#/Components/Tag) before a name (for countries: the continent first). Codes of one length line the names up; a long name wraps beside its badge. The badge is read before the name ("NA, United States").
 ```jsx
 import { BarList } from '@nurvus/ui';
 

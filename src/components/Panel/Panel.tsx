@@ -28,7 +28,7 @@ export interface PanelProps extends Omit<React.HTMLAttributes<HTMLElement>, 'tit
 /**
  * A card: the theme's surface, a hairline border and 12px corners, with an
  * optional title and a caption footer. Use it to group related content. A
- * subtitle under the title and actions beside it (17 Dec 2026)
+ * subtitle under the title and actions beside it
  * make a header row; titleLevel sets its heading.
  */
 export default function Panel({

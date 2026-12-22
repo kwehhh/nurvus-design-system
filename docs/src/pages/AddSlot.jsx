@@ -184,8 +184,7 @@ export default function AddSlotPage() {
       <p className="dx-lede">
         A dashed &ldquo;+&rdquo; the size of a thumbnail, right after the pictures it adds to: one more goes here, in
         the place the next one will appear. It is a button that opens the file picker, and a drop target of its own.
-        From FieldRun&apos;s shot list (John, 14 Dec 2026: &ldquo;the PLUS style is really cool.. mark it as part of
-        NURVUS... we may use this format later&rdquo;).
+        From FieldRun&apos;s shot list.
       </p>
 
       <h2 className="gd-h2">Try It</h2>

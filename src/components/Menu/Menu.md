@@ -15,11 +15,11 @@ Left out, `kind` follows the items: navigation when any item has an `href`, acti
 ### Navigation
 Sections open and close with the chevron (or the whole heading, when it isn't a link). The chevron sits before the title, so it stays next to the words it belongs to (easier to find for people who zoom in) and every title lines up: ⌄ while a section is closed, ⌃ while it is open. An open section has a hairline guide down its items, and the current page's bar sits on it; the page also opens its section by itself. `chevron="end"` puts the chevron after the title instead, with no guide line.
 
-**The chevron is the wings**, Ant Design's submenu arrow: two short bars (6 × 1.5, in the row's colour) that swing past each other as a section opens, so the arrow flips from ⌄ to ⌃ and rises 2, in 0.3s (`cubic-bezier(0.645, 0.045, 0.355, 1)`); with reduced motion it jumps. Dropdown's chevron is the same. Why: John, 14 Dec 2026, of Ant Design's own docs sidebar: "I really like the menu how it animated like wings", then for FieldRun "For chevron.. do WINGS mode"; NURVUS draws it first. The wings only flip down to up, so a chevron before the title is now ⌄ and ⌃ too (it was › and ⌄, a quarter turn).
+**The chevron is the wings**, Ant Design's submenu arrow: two short bars (6 × 1.5, in the row's colour) that swing past each other as a section opens, so the arrow flips from ⌄ to ⌃ and rises 2, in 0.3s (`cubic-bezier(0.645, 0.045, 0.355, 1)`); with reduced motion it jumps. Dropdown's chevron is the same. The wings only flip down to up, so a chevron before the title is now ⌄ and ⌃ too (it was › and ⌄, a quarter turn).
 
-**The section folds in the same 0.3s**, so its items and the chevron finish together; with reduced motion both jump. It was 0.2s, and the list stopped while the arrow still turned. John, 15 Dec 2026, choosing between the fold at 0.3s (the wings as he chose them) and every chevron sped up to 0.2s: "go with your recommendation". Anything else that folds open under the wings takes the same 0.3s.
+**The section folds in the same 0.3s**, so its items and the chevron finish together; with reduced motion both jump. At 0.2s the list stopped while the arrow still turned. Anything else that folds open under the wings takes the same 0.3s.
 
-Under the pointer an item takes `row-hover`, and pressed `row-pressed`, a step more: roles each theme sets so they show on the panel the rows sit on (19 Dec 2026, John, of Dopamine's side menu: "The hover and pressed state are off"). Paper and Newsprint take the text at 6% and 12%, Dopamine its peach and a deeper one, Outworld its accent at 8% and 14%; the other themes their `surface-hover`, as before. The current page's item answers too: the text's 8% over its accent-soft, so every item shows the pointer, the current one included (John, 8 Dec 2026, of a sidebar in a dark theme: "dosnt show a hover state").
+Under the pointer an item takes `row-hover`, and pressed `row-pressed`, a step more: roles each theme sets so they show on the panel the rows sit on. Paper and Newsprint take the text at 6% and 12%, Dopamine its peach and a deeper one, Outworld its accent at 8% and 14%; the other themes their `surface-hover`, as before. The current page's item answers too: the text's 8% over its accent-soft, so every item shows the pointer, the current one included.
 ```jsx
 import { Layout, Menu } from '@nurvus/ui';
 
@@ -43,7 +43,7 @@ import { Layout, Menu } from '@nurvus/ui';
 ```
 
 ### Medium Rows
-`size="medium"`: rows 40 tall with 16px words and 12 corners, a medium Button's height, for a menu of a few places (an app's Notes, Reminders, Archive). The default, `small`, is 28 with 14px words, for a desk sidebar with many links. Either way the rows stay 2 apart and that 2 stays dead. Added for WordMe.sh (John, 18 Dec 2026: "I prefer to keep 40px height, can we have menu on NURVUS support that").
+`size="medium"`: rows 40 tall with 16px words and 12 corners, a medium Button's height, for a menu of a few places (an app's Notes, Reminders, Archive). The default, `small`, is 28 with 14px words, for a desk sidebar with many links. Either way the rows stay 2 apart and that 2 stays dead.
 
 **On a touch screen every row is at least 40 tall**, whatever the size: 28 is small for a finger (Apple asks 44). A small row grows to 40 (a 24 line, 8 above and below) and keeps its words and corners, so a Dropdown's rows still sit inside its popup's corners; the rows grow rather than reach past themselves, so the dead 2 between them stays. Section labels in a menu of actions keep their size: they are not tapped.
 
@@ -252,7 +252,7 @@ document.getElementById('app').append(Layout({
 ```
 
 ### Account Menu
-Your account's menu, as FieldRun opens it from your photo (John, 15 Dec 2026: "this menu is perfect.. please make sure it is on NURVUS"). Each row has an `icon` at its start: 16, in the muted text colour so the words lead, 8 from them. A section's `title` labels its group ("Appearance"): where its rows have icons, in its own words and in line with the rows' words past them (without icons it stays in capitals, or it would read as one more row), and screen readers hear the group by that name. The choices take `checked`: each is a radio item, and the one in use has the check at its end and its words in medium. A section's `divider` draws the hairline above it. Here it is drawn open, as it is under the photo; to open it from a button, give a [Dropdown](#/Components/Dropdown) the same sections.
+Your account's menu, as FieldRun opens it from your photo. Each row has an `icon` at its start: 16, in the muted text colour so the words lead, 8 from them. A section's `title` labels its group ("Appearance"): where its rows have icons, in its own words and in line with the rows' words past them (without icons it stays in capitals, or it would read as one more row), and screen readers hear the group by that name. The choices take `checked`: each is a radio item, and the one in use has the check at its end and its words in medium. A section's `divider` draws the hairline above it. Here it is drawn open, as it is under the photo; to open it from a button, give a [Dropdown](#/Components/Dropdown) the same sections.
 ```jsx
 import { Menu, Text } from '@nurvus/ui';
 
@@ -321,7 +321,7 @@ document.getElementById('app').append(spawn({
 ```
 
 ### A Tree
-`kind="tree"` makes rows to pick from, like a layers panel (until round 11 this was also its own component, Tree): nested `items`, the `activePath` of the picked row, `onClick(event, path)`, `itemRenderer` to draw a row, and `maxIndentDepth`. One Tab stop: ↑ ↓ move, → ← go in and out, Enter or Space picks.
+`kind="tree"` makes rows to pick from, like a layers panel: nested `items`, the `activePath` of the picked row, `onClick(event, path)`, `itemRenderer` to draw a row, and `maxIndentDepth`. One Tab stop: ↑ ↓ move, → ← go in and out, Enter or Space picks.
 ```jsx
 import { Layout, Menu } from '@nurvus/ui';
 

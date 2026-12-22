@@ -50,17 +50,17 @@ function CloseDemo() {
 const FINDINGS = [
   ['NURVUS’s Sheet, from the foot', 'had no Close: only Esc and a click behind it, which nobody sees, and a phone has neither.', 'A Close beside its title on every sheet, as the side sheet and Modal had (rule 8). FieldRun’s Sheet the same.'],
   ['FieldRun’s run page, its foot bar', 'had Finish Run 48 tall, Remind All 32 and Request Changes 40 in one row (rule 7).', 'All three 40, the size of the page’s other main buttons.'],
-  ['FieldRun’s template editor', 'had Remove Template, then Save Changes, and on a phone Remove on top.', 'Save Changes, then Remove Template; on a phone, Save on top (John, 8 Dec 2026).'],
-  ['Its Remove Template', 'was a ghost button, words with no box, beside a filled Save.', 'A secondary button, a box of its own at Save’s height (John, 8 Dec 2026: “the ghost button as a secondary button”).'],
+  ['FieldRun’s template editor', 'had Remove Template, then Save Changes, and on a phone Remove on top.', 'Save Changes, then Remove Template; on a phone, Save on top.'],
+  ['Its Remove Template', 'was a ghost button, words with no box, beside a filled Save.', 'A secondary button, a box of its own at Save’s height.'],
   ['Its confirm', 'had Keep It, then the red Remove Template.', 'The red Remove Template, then Keep It, the same size.'],
-  ['NURVUS’s own Sheet example', 'had Cancel, then Send to the Runner.', 'Send to the Runner, then Cancel, secondary (John, 8 Dec 2026).'],
-  ['FieldRun’s profile photo and company logo', 'had Change Photo, then a red ghost Remove: red words with no box (John, 8 Dec 2026: option 12a).', 'Change Photo stays secondary; Remove is the filled red button, and still asks (John, 9 Dec 2026: “Make the remove buttons actual red buttons.. no ghost button”).'],
-  ['FieldRun’s template editor, again', 'had Save Changes, then a secondary Remove Template, and no way out but the back arrow.', 'Save Changes, Cancel, then the red Remove Template (John, 10 Dec 2026: “remove template should be red, also add a cancel button”).'],
-  ['FieldRun’s sheets and forms', 'ended with a ghost Cancel: words with no box under a filled action (Company details, Send This Run).', 'Cancel is secondary, a box at the action’s size, as Keep It is (John, 8 Dec 2026: “make cancel a secondary button”).'],
-  ['Every row, NURVUS’s and FieldRun’s', 'put the action first: Save Changes, then Cancel; a confirm’s go-ahead, then Keep It (8 Dec 2026).', 'The way out first, the action at the right edge, as Apple and Material order a row (John, 19 Dec 2026: “Cancel | Save everywhere”). FieldRun’s rows follow one at a time.'],
-  ['FieldRun’s confirms (Remove File and nine more)', 'stacked the red go-ahead on top and Keep under it on a phone (rule 4 until 19 Dec 2026).', 'Keep, then the red go-ahead, in one row at the sheet’s foot, as Cancel | Save Details (John, 19 Dec 2026, of Remove File: “match the Cancel and Save Details button style”).'],
-  ['FieldRun’s Edit Details', 'had Save Details in the middle of the sheet and Done at its end, and the sheet’s 48 under its content sat outside what scrolls, cutting the last row off.', 'Cancel | Save Details in the sheet’s footer, pinned, sharing the width (option C2; John, 19 Dec 2026: “YES C2 works”).'],
-  ['NURVUS’s Modal and Sheet footers', 'cut their row into two equal halves whatever the words, so on a phone Create Your Account ran past its half (white words on a white Modal) and React Native cut it to “Create Y…”.', 'Side by side while each fits at its own width, the shorter one taking what is left; otherwise stacked, full width, the action on top and first for Tab too, in React, Respawn and React Native (John, 21 Dec 2026: “1A 2B”).'],
+  ['NURVUS’s own Sheet example', 'had Cancel, then Send to the Runner.', 'Send to the Runner, then Cancel, secondary.'],
+  ['FieldRun’s profile photo and company logo', 'had Change Photo, then a red ghost Remove: red words with no box.', 'Change Photo stays secondary; Remove is the filled red button, and still asks.'],
+  ['FieldRun’s template editor, again', 'had Save Changes, then a secondary Remove Template, and no way out but the back arrow.', 'Save Changes, Cancel, then the red Remove Template.'],
+  ['FieldRun’s sheets and forms', 'ended with a ghost Cancel: words with no box under a filled action (Company details, Send This Run).', 'Cancel is secondary, a box at the action’s size, as Keep It is.'],
+  ['Every row, NURVUS’s and FieldRun’s', 'put the action first: Save Changes, then Cancel; a confirm’s go-ahead, then Keep It.', 'The way out first, the action at the right edge, as Apple and Material order a row. FieldRun’s rows follow one at a time.'],
+  ['FieldRun’s confirms (Remove File and nine more)', 'stacked the red go-ahead on top and Keep under it on a phone, as rule 4 then said.', 'Keep, then the red go-ahead, in one row at the sheet’s foot, as Cancel | Save Details.'],
+  ['FieldRun’s Edit Details', 'had Save Details in the middle of the sheet and Done at its end, and the sheet’s 48 under its content sat outside what scrolls, cutting the last row off.', 'Cancel | Save Details in the sheet’s footer, pinned, sharing the width.'],
+  ['NURVUS’s Modal and Sheet footers', 'cut their row into two equal halves whatever the words, so on a phone Create Your Account ran past its half (white words on a white Modal) and React Native cut it to “Create Y…”.', 'Side by side while each fits at its own width, the shorter one taking what is left; otherwise stacked, full width, the action on top and first for Tab too, in React, Respawn and React Native.'],
 ];
 
 /** Patterns: where buttons go, in what order, and which kind each one is. */
@@ -89,10 +89,9 @@ export default function Actions() {
         are typically on the leading side of a row&rdquo;; Material: &ldquo;The confirmation button is always closest to
         the edge&rdquo;. On a phone a row of two stays a row while each button has room for its own width, its words and
         its 16 on each side, with the gap between; otherwise the two stack, full width, 8 apart
-        (<a href={ href('Components', 'Button') }>Button</a> › Side by Side, or Stacked; John, 21 Dec 2026: &ldquo;1A&rdquo;).
+        (<a href={ href('Components', 'Button') }>Button</a> › Side by Side, or Stacked).
         When buttons must stack (three of them, or long words), the action is on top and the way out under it, as both
-        platforms stack them. John, 19 Dec 2026, for every row: &ldquo;Cancel | Save everywhere&rdquo; (from 8 Dec it was
-        the action first).
+        platforms stack them.
       </p>
       <div className="pt-demos">
         <Demo caption="A desk: the way out, then the action at the edge">
@@ -120,7 +119,7 @@ export default function Actions() {
         first, not as the row turned round. A <a href={ href('Components', 'Modal') }>Modal</a>&apos;s
         or <a href={ href('Components', 'Sheet') }>Sheet</a>&apos;s <code>footer</code> is written as its row, the way out
         first; when its buttons stack, the footer turns their order round itself, in the code of the page, not with CSS,
-        so the action comes first there too and Tab still follows the eye (John, 21 Dec 2026: &ldquo;1A&rdquo;).
+        so the action comes first there too and Tab still follows the eye.
       </p>
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>A Remove Is Red, and Asks First</h2>
@@ -130,8 +129,7 @@ export default function Actions() {
         it removes, after a quiet action of its own: a photo&apos;s Change Photo, then Remove. In a form&apos;s row, first
         and set apart at the left, with Cancel and the action together at the right edge: Remove Template, then Cancel,
         Save Changes, so a hurried press at the edge never lands on the remove. On a phone&apos;s stack it is last, under
-        Cancel. Pressed, it asks, and the go-ahead in that question is the red one too. John, 10 Dec 2026:
-        &ldquo;remove template should be red&rdquo; (it was <code>secondary</code> beside Save from 8 Dec).
+        Cancel. Pressed, it asks, and the go-ahead in that question is the red one too.
       </p>
       <div className="pt-demos">
         <Demo caption="Beside what it removes: Change Photo, then a red Remove">
@@ -153,13 +151,10 @@ export default function Actions() {
         same size. On a phone too they are one row sharing the width, as Apple&apos;s two-button alerts and
         Material&apos;s dialogs set them, and as rule 5 sets a sheet&apos;s Cancel and its action: one way out, one way on,
         in the same places everywhere. Each keeps at least its own width; when the two don&apos;t fit side by side at
-        their own widths, they stack, full width, the go-ahead on top (John, 21 Dec 2026: &ldquo;1A 2B&rdquo;). In a <a href={ href('Components', 'Modal') }>Modal</a> from 640 wide up the two sit
-        at its right edge instead, each its own width, as macOS and Material set a dialog&apos;s buttons (John, 20 Dec
-        2026, on the Modal test card: &ldquo;these are the settings I like&rdquo;). When a <a href={ href('Components', 'Sheet') }>Sheet</a> asks, the row is its
+        their own widths, they stack, full width, the go-ahead on top. In a <a href={ href('Components', 'Modal') }>Modal</a> from 640 wide up the two sit
+        at its right edge instead, each its own width, as macOS and Material set a dialog&apos;s buttons. When a <a href={ href('Components', 'Sheet') }>Sheet</a> asks, the row is its
         pinned <code>footer</code>. In a short row the two can take the place of the button that asked; otherwise a
-        Sheet asks, as FieldRun&apos;s template editor does now that its row has three buttons. John, 19 Dec 2026, of
-        FieldRun&apos;s Remove File (stacked, red on top): &ldquo;Should we also update the Remove File Keep file button
-        structure to match the Cancel and Save Details button style we just changed?&rdquo;
+        Sheet asks, as FieldRun&apos;s template editor does now that its row has three buttons.
       </p>
       <div className="pt-demos">
         <Demo caption="Asked in place: the way out, then the go-ahead">
@@ -180,8 +175,7 @@ export default function Actions() {
         when the two don&apos;t fit), pinned under a hairline while the rest scrolls. Both stay
         in reach however long the sheet, with the keyboard up too: a row of two takes about half the height of a stack,
         so more of the field being typed in stays in view. A form on a page ends the same way, in a row. A sheet that
-        asks before a remove uses rule 4. John, 19 Dec 2026, of FieldRun&apos;s Edit Details (option C2): &ldquo;YES C2
-        works&rdquo;.
+        asks before a remove uses rule 4.
       </p>
       <div className="pt-demos">
         <Demo phone stack={ false } caption="Request changes: close, then send, at the sheet&apos;s foot">
@@ -222,8 +216,7 @@ export default function Actions() {
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">9</span>What Phone Apps Do</h2>
       <p className="gd-p">
-        Checked 19 Dec 2026 against the platforms&apos; guides and apps people use (John: &ldquo;which method is most
-        common for mobile apps?&rdquo;). Nobody publishes counts; this is what the guides say and the apps do.
+        What the platforms&apos; guides say and the apps people use do. Nobody publishes counts.
       </p>
       <ul className="gd-list">
         <li><strong>Native iPhone apps: Cancel and Save in the top bar.</strong> Apple: &ldquo;for sheets with a single

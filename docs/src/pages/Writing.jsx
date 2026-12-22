@@ -14,10 +14,8 @@ const CHOICES = [
         A label is a command, set apart from the sentences round it. Articles, short joining words and short
         prepositions stay lower case in the middle; a verb&apos;s own particle is part of the verb (Sign In, Set Up).
         A heading is a name set apart in the same way, so it takes the same case: a page&apos;s title, a
-        section&apos;s heading, and the <a href={ href('Components', 'Anchor') }>Anchor</a> rows that repeat them
-        (John, 10 Dec 2026: &ldquo;Yes, apply to both&rdquo;). Field labels, table column titles, tags, messages and a
-        confirm&apos;s question stay sentence case. The full rule is on <a href={ href('Components', 'Button') }>Button</a>
-        (John, 5 Dec 2026: &ldquo;all CTA buttons need capitalized&rdquo;).
+        section&apos;s heading, and the <a href={ href('Components', 'Anchor') }>Anchor</a> rows that repeat them. Field labels, table column titles, tags, messages and a
+        confirm&apos;s question stay sentence case. The full rule is on <a href={ href('Components', 'Button') }>Button</a>.
       </>
     ),
   },
@@ -41,8 +39,7 @@ const CHOICES = [
       <>
         Taking a thing out of a list or off a record is <strong>Remove</strong>: it is what the person sees happen,
         and what was made from it stays (runs already sent from a template are unchanged). <strong>Delete</strong> is
-        kept for the one thing that ends for good: an account (John, 8 Dec 2026: &ldquo;Delete Template should be
-        Remove Template&rdquo;).
+        kept for the one thing that ends for good: an account.
       </>
     ),
   },
@@ -111,8 +108,7 @@ const CHOICES = [
       <>
         The same goes for verbs. Where two buttons do the same thing to two different people or things, they take the
         same verb, and the message after it and the history line repeat it. A second verb makes the person ask whether
-        it does something else (John, 12 Dec 2026, FieldRun: &ldquo;what does change mean here? Is it the same as
-        reassign? keep consistent verbiage&rdquo;). Where the action really is different, the verb says so: Remove takes
+        it does something else. Where the action really is different, the verb says so: Remove takes
         someone off, Reassign hands it to someone else.
       </>
     ),
@@ -137,8 +133,7 @@ export default function Writing() {
       <h1 className="dx-page-title">Writing</h1>
       <p className="dx-lede">
         The words on a control are part of its design. These are the choices NURVUS makes, each with what to write,
-        what not to, and why. Each came from a real screen, in NURVUS or in the first app built on it (FieldRun), and
-        the decision&apos;s date is beside it where one was made.
+        what not to, and why. Each came from a real screen, in NURVUS or in the first app built on it (FieldRun).
       </p>
 
       { CHOICES.map((c, i) => (

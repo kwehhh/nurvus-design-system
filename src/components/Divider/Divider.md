@@ -14,7 +14,7 @@ import { Button, Divider, Text, Title } from '@nurvus/ui';
 ```
 
 ### With a Label
-Where a stream of things changes day or group, the words at the rule's start and the rule running on after them: a conversation's messages, Thursday's then Saturday's (9 Dec 2026, FieldRun's run page: "some visual way to show a grouping that these are like different thread sessions"). Screen readers hear a separator named by the words.
+Where a stream of things changes day or group, the words at the rule's start and the rule running on after them: a conversation's messages, Thursday's then Saturday's. Screen readers hear a separator named by the words.
 ```jsx
 import { Divider, Text } from '@nurvus/ui';
 
@@ -27,7 +27,7 @@ import { Divider, Text } from '@nurvus/ui';
 ```
 
 ### A Choice: Or
-`labelAlign="center"` puts the words in the middle with the rule on both sides: between two ways to do one thing, as "or" between signing in with a password and with an emailed link (FieldRun, 11 Dec 2026: "its awkward on the left").
+`labelAlign="center"` puts the words in the middle with the rule on both sides: between two ways to do one thing, as "or" between signing in with a password and with an emailed link, where an "or" at the start reads awkwardly.
 ```jsx
 import { Button, Divider } from '@nurvus/ui';
 
