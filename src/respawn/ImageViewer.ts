@@ -240,7 +240,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const copy = picture && copyImg ? spawn<HTMLDivElement>({ className: 'image-viewer-picture image-viewer-copy', hidden: true, children: [copyImg, copyLayers] }) : copyImg;
     markCopy(copy);
     const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', ...(missing ? { 'data-missing': 'true' } : {}), children: missing ? standIn() : [picture ?? img, copy] });
-    const mirror = picture ? mirrorLayers(ownLayers, copyLayers, () => stage.hasAttribute('data-moving'), lightSrc) : null;
+    const mirror = picture ? mirrorLayers(ownLayers, copyLayers, () => stage.hasAttribute('data-moving'), lightSrc, () => motion.busy()) : null;
     // Whether the lighter copies can stand in for the photo's pictures (lightsOf), as the React one: data-light-ready on
     // the stage (the copy is not drawn at all till then), the copy and the minimap from them, and the motion told.
     let lights = { ready: false, scale: 0 };
