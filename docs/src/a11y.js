@@ -215,7 +215,7 @@ export const COMPONENT_A11Y = {
       '2.4.7': 'TextField\'s focus: the edge turns accent and a second pixel makes the ring 2px. In the calendar, a 2px accent ring around the day.',
       '2.5.8': 'The calendar\'s days are 36 square and its month buttons 32. On a touch screen the field opens the system\'s picker instead.',
       '3.3.1': 'An error is words under the field, with an icon, and marks it invalid.',
-      '4.1.2': 'A real <input type="date">: screen readers say it as a date. The calendar is a dialog named by the label, the month a grid named by its heading; the chosen day is selected, today is current, and a day it does not take is disabled.',
+      '4.1.2': 'A real <input type="date">: screen readers say it as a date. The calendar icon is a button named "Choose a date" that says it opens a dialog (aria-haspopup) and whether it is open (aria-expanded). The calendar is a dialog named by the label, the month a grid named by its heading; the chosen day is selected, today is current, and a day it does not take is disabled.',
     },
   },
   TimeField: {

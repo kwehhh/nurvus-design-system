@@ -45,6 +45,8 @@ export interface DateFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
  * know it. A click anywhere on the field opens NURVUS's own month grid, in the
  * theme's colours (calendar.ts, shared with Respawn); `calendar={ false }` opens
  * the browser's calendar instead, and a touch screen keeps the system's picker.
+ * The calendar icon is a button that tells screen readers the field opens a
+ * dialog, and whether it is open; the calendar stays inside the window.
  * Any other prop goes on the `<input>`.
  */
 export default function DateField({
@@ -77,7 +79,21 @@ export default function DateField({
     >
       <label className={ classNames('text-field-label', CONSTANT.CLASS_PREFIX) } htmlFor={ fieldId } data-hidden={ hideLabel || undefined }>{ label }</label>
       <div className={ classNames('text-field-box', CONSTANT.CLASS_PREFIX) } onClick={ (e) => { if (!calendar || !openCalendar(e.currentTarget)) openDatePicker(e.currentTarget); } }>
-        <Icon name="calendar" className="text-field-icon" />
+        { calendar ? (
+          /* The box takes the click (it bubbles here); mousedown would move the focus out of an open calendar first. */
+          <button
+            type="button"
+            className={ classNames('date-field-open', CONSTANT.CLASS_PREFIX) }
+            tabIndex={ -1 }
+            aria-label="Choose a date"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            disabled={ disabled }
+            onMouseDown={ (e) => e.preventDefault() }
+          >
+            <Icon name="calendar" className="text-field-icon" />
+          </button>
+        ) : <Icon name="calendar" className="text-field-icon" /> }
         <input
           type="date"
           id={ fieldId }

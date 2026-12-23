@@ -54,6 +54,22 @@ export default function DateField(props: DateFieldProps): NurvusElement<HTMLDivE
       input.defaultValue = value;
       input.value = value;
     }
+    // The calendar icon as a button, as the React DateField: it says the field opens a dialog (calendar.ts keeps its
+    // aria-expanded and aria-controls). The box takes its click.
+    const icon = Icon({ name: 'calendar', className: 'text-field-icon' });
+    const opener = calendar ? spawn<HTMLButtonElement>({
+      tag: 'button',
+      type: 'button',
+      className: classNames('date-field-open', CONSTANT.CLASS_PREFIX),
+      tabindex: -1,
+      'aria-label': 'Choose a date',
+      'aria-haspopup': 'dialog',
+      'aria-expanded': 'false',
+      disabled,
+      // mousedown would move the focus out of an open calendar before the click lands
+      onMouseDown: (event: Event) => event.preventDefault(),
+      children: icon,
+    }) : icon;
     const field = spawn<HTMLDivElement>({
       className: classNames(className, 'text-field', 'date-field', CONSTANT.CLASS_PREFIX),
       style,
@@ -64,7 +80,7 @@ export default function DateField(props: DateFieldProps): NurvusElement<HTMLDivE
       'data-calendar': calendar || undefined,
       children: [
         { tag: 'label', className: classNames('text-field-label', CONSTANT.CLASS_PREFIX), htmlFor: fid, 'data-hidden': hideLabel || undefined, children: label },
-        { tag: 'div', className: classNames('text-field-box', CONSTANT.CLASS_PREFIX), onClick: (_event: Event, el: HTMLElement) => { if (!calendar || !openCalendar(el)) openDatePicker(el); }, children: [Icon({ name: 'calendar', className: 'text-field-icon' }), input] },
+        { tag: 'div', className: classNames('text-field-box', CONSTANT.CLASS_PREFIX), onClick: (_event: Event, el: HTMLElement) => { if (!calendar || !openCalendar(el)) openDatePicker(el); }, children: [opener, input] },
         error
           ? { tag: 'p', className: classNames('text-field-error', CONSTANT.CLASS_PREFIX), id: `${fid}-error`, children: [Icon({ name: 'alert-circle' }), error] }
           : hint ? { tag: 'p', className: classNames('text-field-hint', CONSTANT.CLASS_PREFIX), id: `${fid}-hint`, children: hint } : null,

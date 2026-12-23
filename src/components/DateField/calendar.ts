@@ -14,12 +14,22 @@
 // a modal the field is in still holds the focus. Where the browser has the Popover API it is shown in the top layer,
 // above everything whatever stacking contexts the field is in: React Native Web gives every View one (z-index 0), and
 // a later View painted over the calendar (FieldRun, 7 Dec 2026).
+//
+// It stays in the window: under a field near the right edge its left edge moves in until the whole month shows, 8
+// from the window's edge (EDGE, as ColumnChart's and Heatmap's bubbles keep), and never left of 8.
+//
+// The field's calendar button (`.date-field-open`, where the field has one) says what it opens: DateField writes
+// aria-haspopup="dialog" on it, and this file keeps its aria-expanded and aria-controls (the dialog's id) while open.
 
 type Day = { y: number; m: number; d: number };
+
+/** The least room between the calendar and the window's left and right edges. */
+const EDGE = 8;
 
 interface Opened {
   box: HTMLElement;
   input: HTMLInputElement;
+  button: HTMLElement | null;
   pop: HTMLElement;
   focus: Day;
   chosen: Day | null;
@@ -123,7 +133,8 @@ const focusDay = (o: Opened) => (o.pop.querySelector('td[tabindex="0"]') as HTML
 
 /**
  * Under the box, its left edges lined up; above it where there is no room below and there is above. The gap is the
- * calendar's own margin-top (CSS). Measured from where top 0 lands, so a transformed ancestor (which moves what
+ * calendar's own margin-top (CSS). Where it would pass the window's right edge it moves left until it ends EDGE inside,
+ * and it never starts less than EDGE from the left. Measured from where top 0 lands, so a transformed ancestor (which moves what
  * "fixed" is fixed to) does not move it off the box.
  */
 function place(o: Opened): void {
@@ -136,7 +147,9 @@ function place(o: Opened): void {
   const fitsAbove = box.top - gap - origin.height >= 0;
   const top = !fitsBelow && fitsAbove ? box.top - 2 * gap - origin.height : box.bottom;
   o.pop.style.top = `${Math.round(top - (origin.top - gap))}px`;
-  o.pop.style.left = `${Math.round(box.left - origin.left)}px`;
+  const view = document.documentElement.clientWidth || window.innerWidth;
+  const left = Math.max(EDGE, Math.min(box.left, view - EDGE - origin.width));
+  o.pop.style.left = `${Math.round(left - origin.left)}px`;
 }
 
 /** Moves the focus to a day, never past the earliest or latest one the field takes. */
@@ -203,6 +216,10 @@ export function closeCalendar(back = false): void {
   opened = null;
   document.removeEventListener('mousedown', o.away, true);
   cancelAnimationFrame(o.frame);
+  if (o.button) {
+    o.button.setAttribute('aria-expanded', 'false');
+    o.button.removeAttribute('aria-controls');
+  }
   o.pop.remove();
   if (back) o.input.focus();
 }
@@ -226,8 +243,10 @@ export function openCalendar(box: HTMLElement): boolean {
   const now = new Date();
   const today: Day = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
   const month = `${input.id}-month`;
+  const popId = `${input.id || 'date'}-calendar`;
+  const opener = box.querySelector<HTMLElement>('.date-field-open');
 
-  const pop = make('div', { class: 'date-calendar', role: 'dialog', 'aria-modal': 'true', 'aria-label': label });
+  const pop = make('div', { class: 'date-calendar', id: popId, role: 'dialog', 'aria-modal': 'true', 'aria-label': label });
   const button = (step: number, name: string) => {
     const b = make('button', { type: 'button', class: 'date-calendar-step', 'data-step': String(step), 'aria-label': name });
     b.append(make('span', { class: 'date-calendar-chevron', 'aria-hidden': 'true' }));
@@ -248,14 +267,14 @@ export function openCalendar(box: HTMLElement): boolean {
 
   const min = parse(input.min);
   const max = parse(input.max);
-  const o: Opened = { box, input, pop, focus: today, chosen: parse(input.value), min, max, today, locale, firstDay, away: () => {}, frame: 0, at: '' };
+  const o: Opened = { box, input, button: opener, pop, focus: today, chosen: parse(input.value), min, max, today, locale, firstDay, away: () => {}, frame: 0, at: '' };
   o.focus = clamp(o, o.chosen ?? today);
   // A press anywhere but the field's box closes it, the label included; on the box, the click decides.
   o.away = (event: Event) => { if (!box.contains(event.target as Node)) closeCalendar(false); };
   // Each frame while it is open: one rectangle read, and a move only when the box has moved.
   const follow = () => {
     const r = box.getBoundingClientRect();
-    const at = `${r.left} ${r.top} ${r.bottom} ${window.innerHeight}`;
+    const at = `${r.left} ${r.top} ${r.bottom} ${window.innerHeight} ${document.documentElement.clientWidth}`;
     if (at !== o.at) { o.at = at; place(o); }
     o.frame = requestAnimationFrame(follow);
   };
@@ -278,6 +297,10 @@ export function openCalendar(box: HTMLElement): boolean {
   pop.addEventListener('keydown', (event) => onKey(o, event));
 
   opened = o;
+  if (opener) {
+    opener.setAttribute('aria-expanded', 'true');
+    opener.setAttribute('aria-controls', popId);
+  }
   draw(o);
   box.append(pop);
   // The top layer (popover="manual": no light dismiss, Escape and clicks are ours); else fixed at z-index 1000.

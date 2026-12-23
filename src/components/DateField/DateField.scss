@@ -1,5 +1,17 @@
+@use "sass:map";
+@use "sass:math";
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/metrics.scss";
+
+// The calendar icon is a button the size of TextField's action, as TimeField's clock: it reaches out into the box's
+// padding and takes back as much before the day, so the icon and the day sit where they always have.
+@function date-field-open-start($m) {
+  @return -1 * (map.get($m, "padding-x") - math.div(map.get($m, "height") - map.get($m, "action"), 2));
+}
+@function date-field-open-end($m) {
+  @return -1 * math.div(map.get($m, "action") - 1rem, 2);
+}
 
 // TextField's box (TextField.scss) with the browser's date input in it. The
 // browser's own calendar (`calendar={ false }`, a touch screen's picker) takes
@@ -15,6 +27,38 @@
     // the browser's own small button at the end would be a second one.
     &::-webkit-calendar-picker-indicator { display: none; }
     &::-webkit-date-and-time-value { text-align: left; }
+  }
+
+  // It says the field opens a calendar (aria-haspopup, aria-expanded). No wash of its own: the whole box is the
+  // thing to press, and a press on the button is a press on the box.
+  .date-field-open {
+    font-family: inherit;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: map.get(map.get($text-field-sizes, "medium"), "action");
+    height: map.get(map.get($text-field-sizes, "medium"), "action");
+    margin: 0 date-field-open-end(map.get($text-field-sizes, "medium")) 0 date-field-open-start(map.get($text-field-sizes, "medium"));
+    padding: 0;
+    border: 0;
+    border-radius: $text-field-action-radius;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 0; }
+    &:disabled { cursor: not-allowed; }
+  }
+
+  @each $size, $m in $text-field-sizes {
+    @if $size != "medium" {
+      &[data-size="#{$size}"] .date-field-open {
+        width: map.get($m, "action");
+        height: map.get($m, "action");
+        margin: 0 date-field-open-end($m) 0 date-field-open-start($m);
+      }
+    }
   }
 
   // No day yet: the browser's mm/dd/yyyy in the placeholder color.
