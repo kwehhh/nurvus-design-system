@@ -65,7 +65,7 @@ $toast-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     // shows above the one in front.
     &[data-behind] {
       overflow: hidden;
-      border-radius: $--radius--12;
+      border-radius: corner($--radius--12);
 
       .toast { position: absolute; right: 0; bottom: 0; left: 0; min-height: 100%; }
       .toast > * { opacity: 0; }
