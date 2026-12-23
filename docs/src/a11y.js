@@ -297,7 +297,7 @@ export const COMPONENT_A11Y = {
     meets: {
       '1.4.1': 'The words say success or failure; the icon and the edge only support them.',
       '1.4.3': 'The text color on the page color, a pair every theme checks at 4.5:1.',
-      '2.2.1': 'A pointer or focus on it keeps it there; it goes 4 seconds after they leave.',
+      '2.2.1': 'A pointer or focus on it keeps it there; it goes 3 seconds after they leave (longer for long words).',
       '2.3.3': 'It fades instead of rising when the system asks for less motion.',
       '4.1.3': 'A status region, always on the page: screen readers say the words without focus moving.',
     },
