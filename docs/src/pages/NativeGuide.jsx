@@ -85,7 +85,7 @@ export default function NativeGuide() {
       </p>
       <Example owner="Guide" code={ FIRST } mode="static" />
 
-      <h2 className="gd-h2">The Parts So Far</h2>
+      <h2 className="gd-h2">The Parts Today</h2>
       <p className="gd-p">
         { PARTS.length } of the web&apos;s parts are in the package today, and more follow the same way, one at a time.
         Each links to its page, where the React Native tab shows it running.
@@ -110,7 +110,7 @@ export default function NativeGuide() {
       </p>
       <Example owner="Guide" code={ FONTS } mode="static" />
 
-      <h2 className="gd-h2">What Is Different From the Web</h2>
+      <h2 className="gd-h2">What Differs on a Phone</h2>
       <p className="gd-p">The props are the web&apos;s, except where a phone has no such thing.</p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">

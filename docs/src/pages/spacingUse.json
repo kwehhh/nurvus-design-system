@@ -51,7 +51,7 @@
    ]
   },
   "8": {
-   "uses": 106,
+   "uses": 104,
    "parts": [
     "Anchor",
     "Badge",
@@ -78,7 +78,6 @@
     "RadarChart",
     "SegmentedControl",
     "Select",
-    "Sheet",
     "Slider",
     "SummaryRow",
     "SunburstChart",
@@ -89,7 +88,7 @@
    ]
   },
   "12": {
-   "uses": 41,
+   "uses": 40,
    "parts": [
     "BarList",
     "Callout",
@@ -109,7 +108,6 @@
     "Panel",
     "SegmentedControl",
     "Select",
-    "Sheet",
     "SkeletonRow",
     "SummaryRow",
     "SunburstChart",
@@ -120,7 +118,7 @@
    ]
   },
   "16": {
-   "uses": 61,
+   "uses": 43,
    "parts": [
     "BarList",
     "Calendar",
@@ -146,7 +144,7 @@
    ]
   },
   "24": {
-   "uses": 17,
+   "uses": 15,
    "parts": [
     "ColumnChart",
     "HistoryList",
@@ -154,7 +152,6 @@
     "LineChart",
     "PageHeader",
     "RadarChart",
-    "Sheet",
     "SunburstChart",
     "Timeline",
     "ToastHost"
