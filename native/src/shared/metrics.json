@@ -13,8 +13,8 @@
   "sizes": {
     "extra-large": { "height": 56, "paddingX": 16, "paddingXRound": 28, "radius": 12, "fontSize": 16, "lineHeight": 22.4, "fontWeight": 500, "icon": 20, "iconStroke": 2.4 },
     "large": { "height": 48, "paddingX": 16, "paddingXRound": 24, "radius": 12, "fontSize": 16, "lineHeight": 22.4, "fontWeight": 500, "icon": 20, "iconStroke": 2.4 },
-    "medium": { "height": 40, "paddingX": 14, "paddingXRound": 20, "radius": 12, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 16, "iconStroke": 3 },
+    "medium": { "height": 40, "paddingX": 16, "paddingXRound": 20, "radius": 12, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 16, "iconStroke": 3 },
     "small": { "height": 32, "paddingX": 12, "paddingXRound": 16, "radius": 10, "fontSize": 14, "lineHeight": 19.6, "fontWeight": 500, "icon": 16, "iconStroke": 3 },
-    "mini": { "height": 24, "paddingX": 10, "paddingXRound": 12, "radius": 8, "fontSize": 12, "lineHeight": 16.8, "fontWeight": 500, "icon": 14, "iconStroke": 3 }
+    "mini": { "height": 24, "paddingX": 8, "paddingXRound": 12, "radius": 8, "fontSize": 12, "lineHeight": 16.8, "fontWeight": 500, "icon": 14, "iconStroke": 3 }
   }
 }
