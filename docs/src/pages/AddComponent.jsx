@@ -37,7 +37,7 @@ const STEPS = [
   },
   {
     title: 'Write the examples',
-    body: <>In <code>Tag.md</code>: text in Markdown, examples in <code>```jsx</code> blocks. The last JSX in a block renders. Add <code>noeditor</code> after <code>jsx</code> to hide the code, or <code>static</code> to show code only.</>,
+    body: <>In <code>Tag.md</code>: text in Markdown, examples in <code>```jsx</code> blocks. The last JSX in a block renders. Add <code>noeditor</code> after <code>jsx</code> to hide the code, or <code>static</code> to show code only. <strong>The first example is the overview.</strong> It leads the page, above the words, so it shows what the part can do at a glance: its types and tones, with an icon and without, its sizes in a row, its states (disabled, working, an error). One size, one state or one edge case is a section of its own below it (Sizes, Disabled), never the first: a reader who sees only sizes first takes the part for less than it is.</>,
   },
   {
     title: 'Export it',
@@ -151,7 +151,7 @@ export default function AddComponent() {
         <li>Every prop has a type in its props interface and a one-line comment, and <code>npm run typecheck</code> passes.</li>
         <li>The React and Respawn versions draw the same markup, and both are exported.</li>
         <li>No hex colors in the <code>.scss</code>: theme roles only. Check it in a light and a dark theme.</li>
-        <li>One example per variant, so each shows up on the page.</li>
+        <li>The first example is the overview: every type, icons, sizes and states in one compact example. Then one example per variant, so each shows up on the page.</li>
         <li><code>npm run build</code> passes. It also re-checks every theme's contrast.</li>
       </ul>
     </div>

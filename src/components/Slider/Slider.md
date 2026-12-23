@@ -1,5 +1,21 @@
 For where a divider sits across two pictures, how far one fades into the other, a volume: something shown at once as it moves. `label` names it, `min`, `max` and `step` set the range (0 to 100 in steps of 1 if you leave them out), and `onChange(value, event)` hears every move.
 
+### A Value, Marks, Sizes and Disabled
+What a Slider can be, at a glance: its value in words above the track; words under the track, with one value marked; the taller size; its label beside it; and one that can't be moved. Each has a section below.
+```jsx
+import { Layout, Slider } from '@nurvus/ui';
+
+const percent = (v) => `${v}%`;
+
+<Layout display="flex" flexDirection="column" itemSpacing={ 24 } style={ { maxWidth: 360 } }>
+  <Slider label="Volume" defaultValue={ 40 } showValue format={ percent } />
+  <Slider label="Brightness" defaultValue={ 70 } step={ 10 } marks={ [{ value: 0, label: 'Off' }, { value: 50 }, { value: 100, label: 'Full' }] } marked={ 70 } markedLabel="where it was" showValue format={ percent } />
+  <Slider size="medium" label="Zoom, medium" defaultValue={ 200 } min={ 10 } max={ 800 } step={ 10 } showValue format={ percent } />
+  <Slider label="Divider" labelPlacement="beside" defaultValue={ 50 } showValue format={ percent } />
+  <Slider label="Fade" defaultValue={ 30 } showValue format={ percent } disabled />
+</Layout>
+```
+
 ### Pick a Value
 `showValue` puts the value at the right, above the track, and `format` writes it in words ("40%"): what is shown is what a screen reader says. Leave `value` out and it keeps its own, starting at `defaultValue`. From the keyboard: ← and → (or ↓ and ↑) move a step, Page Up and Page Down ten, Home and End go to the ends.
 ```jsx

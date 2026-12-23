@@ -4,7 +4,7 @@ import metrics from '../../../src/components/Button/metrics.json';
 import { px } from './Measured';
 import './ButtonSizes.scss';
 
-// Three drawings of Button's sizes, under "Every Size, and When to Use It" on Button's page (Button.md places them
+// Three drawings of Button's sizes, under "Sizes, and When to Use Each" on Button's page (Button.md places them
 // with `<!-- figure … -->` lines; examples/figures.js names them). First drawn for johnyagiz.dev's buttons; John,
 // 20 Dec 2026: "These diagrams are all really educational, can you add them all to the NURVUS docs", and "YES" to the
 // side by side one on Button's page.

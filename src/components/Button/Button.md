@@ -32,7 +32,7 @@ A ghost that sits under a label or in a column of text takes `flush`, so its wor
 
 - **One primary per view or section.** The filled `primary` button is the one thing to do next; everything else is `secondary`, a sheet's or a form's Cancel too: a box of its own at the action's size, as a confirm's Keep It is. A section with nothing in it yet makes adding the first thing its primary: + Add Photo where there is no photo.
 - **The primary in ink.** `type="primary" tone="ink"` fills the primary with the text color and writes its words in the page's: black with white words on a light theme, white with dark words on a dark one. It is still the one primary of its view, an alternative to the blue, never a second primary beside it: pick one of the two for a view. Take the ink where color is already speaking (a hero over a colored background, a page of photos or charts, a brand whose color is not the accent) and the blue everywhere else. Its words are 13.45:1 or more on it in every theme (Tokyo Neon the lowest), its fill 12.73:1 or more against a card, both checked when the themes are built. Its sizes, focus ring and disabled half strength are the primary's; its hover and press step toward its words (below). A count in it turns over as in the blue one: the page's color with the text on it.
-- **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: filled red with white words, built the way `primary` is (`danger-fill` with `on-danger`, checked at 4.5:1 in every theme). Pressing it opens a confirm that says what goes ("Remove your photo?"), with a secondary to keep it (Keep It), then the same danger button to go ahead, at the edge. Beside the view's primary it keeps its red too, first in the row and set apart at the left, with Cancel and Save Changes together at the right edge ([Patterns → Actions](#/Patterns/Actions)). Beside the thing it removes, next to a quiet action of its own (a photo's Change Photo, then Remove), it keeps its red, `type="danger"`: Change Photo is the secondary beside it, so nothing filled competes. It still asks first.
+- **Removing is `danger`, and asks first.** A button that removes or deletes something (Remove, Delete Account) is `type="danger"`: filled red with white words, built the way `primary` is (`danger-fill` with `on-danger`, checked at 4.5:1 in every theme). Pressing it opens a confirm that says what goes ("Remove your photo?"), with a secondary to keep it (Keep It), then the same danger button to go ahead, at the edge. Beside the view's primary it keeps its red too, first in the row and set apart at the left, with Cancel and Save Changes together at the right edge ([Patterns → Actions](#/Patterns/Actions)). Beside the thing it removes, next to a quiet action of its own (a photo's Change Photo, then Remove), it keeps its red, `type="danger"`: Change Photo is the secondary beside it, so nothing filled competes. It still asks first. Every remove asks, however small: a row's quiet × opens the same confirm before the row goes ([Patterns → Actions](#/Patterns/Actions), rule 3).
 - **`outline` where a grey box reads wrong.** `type="outline"` is white with a 1px edge in `border-strong`, the edge a field has, its words in `text`. The edge is 3:1 or more against the page and a card in every theme, so it reads as a button and not a label ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)), and a white button beside a field matches it. Its fill is `--nv-raised`, the color a thing lifted off the page takes: the lighter of the page and the card, worked out for every theme, not picked. So it is white in Apollo White, Paper and Newsprint, Dopamine's near-white page (#FFFCF7), and the raised card in a dark theme. On a card of that same color (Paper's white card, a dark theme's) only its edge shows. It is as quiet as `secondary`, and `secondary` stays the button beside a primary. Take the outline for equal choices side by side, where none is the next thing to do: a sign-in's Continue with Google, Continue with Apple and Continue with SSO, as [Cloudflare's sign-in](https://dash.cloudflare.com/login) draws them. Take it too on a tinted page or a colored band, where the text's grey wash muddies the color under it; a white one stays clean. One look per row: never an outline beside a secondary. Hovered, the text washes into its fill at 6%; pressed, 12%: smaller steps than secondary's 8, 14 and 20, as it starts from a solid fill. Its words are 9.42:1 or better on all three in every theme (Tokyo Neon, pressed), checked when the themes are built. The edge is drawn inside it, so it is exactly as tall and as wide as the other types at every size; its sizes, shapes, icons, focus ring, disabled half strength and loading are theirs.
 - **Calling off is a red ghost; deleting is filled red.** Withdrawing something still going, which can be asked again (Cancel Request, Stop Sharing), is `type="ghost" tone="danger"`: red, because it undoes; without a box, because it is not the next thing to do. It still asks first, and the confirm's go-ahead is the filled `danger`, then a `secondary` to keep it (Keep Asking). Deleting something that does not come back stays the filled `danger` (above). Name it by what stops (Cancel Request, not Stop Asking), and let the confirm say what happens.
 - **Among words, `ghost`.** A button in a toolbar or a line of text, or a link that stands alone (See Pricing, a footer's links) is `type="ghost"`: no fill, its words in `text`. Hovered, the words' own color washes over it at 8%; pressed, 14%: the steps `secondary` takes from its own 8% (Material calls this wash a state layer). Disabled, it fades to half, like every control. Every theme checks the words at 4.5:1 on both washes, on the page and on a card, when the themes are built. One that takes you to another page is a link: give it `href` (it is made as an `<a>`, see below). A link inside a sentence stays a [Link](#/Components/Link).
@@ -50,7 +50,60 @@ A ghost that sits under a label or in a column of text takes `flush`, so its wor
 - **An action that adds leads with a +.** `icon="add"`: + Add Photo, + Create Run, + Add a Note. The plus says "this makes something new" before the words do, and every add looks the same everywhere. Write the plus as the icon, never as a typed "+" in the label. Other buttons get an icon only when it adds meaning (download, share), never as decoration.
 - **The icon is drawn 2px, heavier than the words' strokes.** Inter 500 at 14px measures 1.50px. A 16px icon at the set's usual 2 on its 24 grid came out 1.33px, so the + looked thinner than "Create Run" beside it; matched to the label (1.5px) it still read thin; twice the label (3px) came next; 2px, between them, is the one kept. A leading icon is drawn at 2px: `iconStroke` from `metrics.json`, 3 at 16px and 2.4 at 20px, and 3 at 14px for mini (1.75px beside its 12px label). Icons outside a button keep their own weight.
 
-### Every Size, and When to Use It
+### Every Type, with Icons and States
+What a Button can be, at a glance: each type, a ghost's tones, an icon before the words or alone, the five sizes, and how one looks disabled, working and with a count. Each has a section of its own below, with when to use it.
+```jsx
+import { Badge, Button, Stack, Text } from '@nurvus/ui';
+
+const Group = ({ name, children }) => (
+  <Stack gap={ 8 }>
+    <Text variant="caption" tone="muted">{ name }</Text>
+    <Stack direction="row" gap={ 12 } align="center" wrap>{ children }</Stack>
+  </Stack>
+);
+
+<Stack gap={ 24 }>
+  <Group name="Types">
+    <Button type="primary">Primary</Button>
+    <Button type="primary" tone="ink">Primary in Ink</Button>
+    <Button type="secondary">Secondary</Button>
+    <Button type="outline">Outline</Button>
+    <Button type="ghost">Ghost</Button>
+    <Button type="danger">Danger</Button>
+  </Group>
+  <Group name="A ghost's tones">
+    <Button type="ghost" tone="accent">Accent</Button>
+    <Button type="ghost" tone="muted">Muted</Button>
+    <Button type="ghost" tone="danger">Danger</Button>
+  </Group>
+  <Group name="With an icon, and an icon alone">
+    <Button icon="add">Add Photo</Button>
+    <Button type="secondary" icon="download">Download</Button>
+    <Button type="outline" icon="share">Share</Button>
+    <Button type="ghost" tone="accent" icon="add">Add a Note</Button>
+    <Button type="secondary" icon="settings" aria-label="Settings" />
+    <Button type="ghost" tone="muted" icon="close" aria-label="Close" />
+    <Button type="secondary" shape="round" icon="chevron-right" aria-label="Next photo" />
+  </Group>
+  <Group name="Sizes">
+    <Button type="secondary" size="extra-large">Extra Large</Button>
+    <Button type="secondary" size="large">Large</Button>
+    <Button type="secondary" size="medium">Medium</Button>
+    <Button type="secondary" size="small">Small</Button>
+    <Button type="secondary" size="mini">Mini</Button>
+  </Group>
+  <Group name="Disabled, working, with a count, a pill">
+    <Button disabled>Save Changes</Button>
+    <Button type="secondary" disabled>Cancel</Button>
+    <Button loading>Save Changes</Button>
+    <Button type="secondary" loading>Send</Button>
+    <Button>Waiting on You <Badge count={ 3 } /></Button>
+    <Button shape="round" icon="add">Create Run</Button>
+  </Group>
+</Stack>
+```
+
+### Sizes, and When to Use Each
 The five sizes side by side, each with its height and where it goes. The words are 16px on extra-large and large and 14px below (12 on mini), all at 500. The words set the width, with 16px at each side for extra-large and large, then 14, 12 and 10, so a button narrows as it shortens (a round one takes half its height: Round, below); the corners are 12px down to medium, then 10 and 8; the numbers are in `metrics.json`.
 
 **Drawn and measured.** The five again, on one floor, every number read from the buttons as this page draws them, and the sentences under each drawing too: change a size in `metrics.json` and the drawings change with it. They are drawn as `secondary`, so the marks read in every theme; every type has these sizes. Switch the shape to set a round button's sides, half its height, beside the default's.

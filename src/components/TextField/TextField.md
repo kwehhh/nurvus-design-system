@@ -10,6 +10,21 @@ A read-only field (`readOnly`) holds a value to read or copy, not to change: a l
 
 The button inside the end (the password's eye, an `action`) answers as a ghost Button does: under the pointer the text's wash at 8%, pressed 14%, its icon in the text colour for both; on a disabled field, neither.
 
+### A Field, and What It Can Carry
+What a TextField can be, at a glance: a label, a placeholder and a hint; an icon; an error; a password, with its button inside; several lines; one to read, not change; a disabled one. Each has a section below, and so do its sizes, the round shape and a search box.
+```jsx
+import { Layout, TextField } from '@nurvus/ui';
+
+<Layout display="flex" flexDirection="column" itemSpacing={ 16 } style={ { maxWidth: 360 } }>
+  <TextField label="Email" type="email" icon="mail" placeholder="name@company.com" hint="We send the photos here when they are in." />
+  <TextField label="ZIP code" defaultValue="1460" error="Enter a 5-digit ZIP code, like 14607." />
+  <TextField label="Password" type="password" defaultValue="correct horse" autoComplete="current-password" />
+  <TextField label="Notes for the installer" multiline placeholder="Gate code, where to park, who to ask for" />
+  <TextField label="Link to this run" readOnly defaultValue="https://example.com/r/2291" />
+  <TextField label="Work order" defaultValue="WO-2291" disabled />
+</Layout>
+```
+
 ### Sizes, and a Hint
 ```jsx
 import { Layout, TextField } from '@nurvus/ui';
