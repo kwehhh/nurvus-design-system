@@ -3,7 +3,7 @@ import CONSTANT from '../constants';
 import Icon from './Icon';
 import { spawn, ElementProps } from './spawn';
 import { TOAST_ICON, toastStore, ToastItem, ToastState } from '../toast';
-import { placeToasts, TOAST_FIRST_HEIGHT } from '../toastStack';
+import { afterDismiss, placeToasts, TOAST_FIRST_HEIGHT } from '../toastStack';
 import '../components/ToastHost/ToastHost.scss';
 
 export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_CAP, toastMsFor } from '../toast';
@@ -47,7 +47,7 @@ export default function ToastHost(props: ToastHostProps = {}): HTMLDivElement {
           className: classNames('toast-close', CONSTANT.CLASS_PREFIX),
           'aria-label': 'Dismiss',
           title: 'Dismiss',
-          onClick: (event: Event) => { event.stopPropagation(); toastStore.dismiss(item.id); },
+          onClick: (event: MouseEvent) => { event.stopPropagation(); afterDismiss(event.currentTarget as HTMLElement, event.detail === 0); toastStore.dismiss(item.id); },
           children: Icon({ name: 'close' }),
         }),
       ],

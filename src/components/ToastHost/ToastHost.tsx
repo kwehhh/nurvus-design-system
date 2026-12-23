@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
 import { TOAST_ICON, toastStore, ToastState } from '../../toast';
-import { placeToasts, TOAST_FIRST_HEIGHT } from '../../toastStack';
+import { afterDismiss, placeToasts, TOAST_FIRST_HEIGHT } from '../../toastStack';
 import './ToastHost.scss';
 
 export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_CAP, toastMsFor } from '../../toast';
@@ -118,7 +118,7 @@ export default function ToastHost({ className, ...restProps }: ToastHostProps) {
                   aria-label="Dismiss"
                   title="Dismiss"
                   tabIndex={ item.shown ? undefined : -1 }
-                  onClick={ (e) => { e.stopPropagation(); toastStore.dismiss(item.id); } }
+                  onClick={ (e) => { e.stopPropagation(); afterDismiss(e.currentTarget, e.detail === 0); toastStore.dismiss(item.id); } }
                 >
                   <Icon name="close" />
                 </button>

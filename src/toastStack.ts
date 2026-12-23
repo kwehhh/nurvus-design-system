@@ -62,3 +62,15 @@ export function placeToasts(front: number[], heightOf: (id: number) => number, o
   const tall = count === 0 ? 0 : up - TOAST_GAP + Math.max(0, Math.min(count - whole, TOAST_LAYERS - 1)) * TOAST_PEEK;
   return { places, tall, clip: lastHeight, piles };
 }
+
+/**
+ * After a Dismiss is pressed: focus must not stay on a card that is leaving, or the stack would count as focused and
+ * hold the rest for good. By the keyboard (a click with no pointer: detail 0), it moves to the next toast's Dismiss,
+ * the newest first, so Tab keeps its place; by a pointer or a finger, it is let go.
+ */
+export function afterDismiss(button: HTMLElement, byKeyboard: boolean): void {
+  const place = button.closest('.toast-place');
+  const others = [...(place?.parentElement?.querySelectorAll<HTMLElement>('.toast-place:not([data-leaving]) .toast-close') ?? [])].filter((b) => !place?.contains(b));
+  if (byKeyboard && others.length) others[others.length - 1].focus();
+  else button.blur();
+}
