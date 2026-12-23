@@ -257,7 +257,10 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 .dx-main h2[id],
 .dx-main h3[id] { scroll-margin-top: calc(var(--dx-header-h) + 20px); }
 
-// React | Respawn: a small segmented switch above a component's title.
+// React | React Native | Respawn: a small segmented switch above a component's title. A tab that is not the page's
+// washes under the pointer and deeper under a press, as a ghost Button does: the text colour at 8%, then 14%, so
+// the wash shows on the track in every theme, light or dark (the words' own change, muted to text, is too small to
+// see alone on a dark page).
 .dx-switch {
   display: inline-flex;
   margin-bottom: var(--space--12);

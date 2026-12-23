@@ -31,9 +31,17 @@
     white-space: nowrap;
     cursor: pointer;
 
-    &:hover:not(:disabled) { color: var(--nv-text); background: var(--nv-surface-hover); }
+    // A choice that is not the chosen one washes under the pointer and deeper under a press, as a ghost Button does:
+    // the text colour at 8%, then 14%. Mixed from the text, it shows on the track in every theme (surface-hover is
+    // a step from the card colour, and on a dark or a paper track that step is hard to see); the press is a step of
+    // its own, so a press is seen before the choice moves.
+    &:hover:not(:disabled) { color: var(--nv-text); background: color-mix(in srgb, var(--nv-text) 8%, transparent); }
+    &:active:not(:disabled) { color: var(--nv-text); background: color-mix(in srgb, var(--nv-text) 14%, transparent); }
 
-    &[aria-pressed="true"] {
+    // The chosen one keeps its fill under the pointer and a press: there is nothing to choose.
+    &[aria-pressed="true"],
+    &[aria-pressed="true"]:hover:not(:disabled),
+    &[aria-pressed="true"]:active:not(:disabled) {
       color: var(--nv-text);
       background: var(--nv-surface);
       box-shadow: inset 0 0 0 1px var(--nv-border-strong);
