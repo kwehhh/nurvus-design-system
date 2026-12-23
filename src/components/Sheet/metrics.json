@@ -13,7 +13,7 @@
   "bodyBelowFooter": 16,
   "footerAbove": 16,
   "footerGap": 12,
-  "footerBelow": 24,
+  "footerBelow": 16,
   "sideMaxWidth": 400,
   "sidePadding": 16,
   "close": { "type": "ghost", "tone": "muted", "size": "medium", "icon": "close", "label": "Close" }
