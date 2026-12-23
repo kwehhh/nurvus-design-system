@@ -1,5 +1,6 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/closeGrow.scss";
 
 // The tone draws the box's edge and icon, and tints its fill; the words stay `text`, which every theme checks at 4.5:1
 // on each tone's fill, the icon at 3:1 on it, and the edge at 3:1 on the page and on a card, so the box's shape is
@@ -69,6 +70,8 @@
   // 28 square, past the 24 WCAG 2.2 asks (2.5.8), pulled up into the frame's
   // corner; the ghost button's 8% / 14% washes.
   .callout-dismiss {
+    // Its X grows under the pointer and with the keyboard on it, as a close Button's (closeGrow.scss).
+    @include close-grow;
     // The app's typeface: a <button> doesn't take it by itself (as Button.scss).
     font-family: inherit;
     flex: none;

@@ -1,5 +1,6 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/closeGrow.scss";
 
 $toast-speed: 0.25s;
 $toast-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -126,6 +127,8 @@ $toast-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .toast-close {
+    // Its X grows under the pointer and with the keyboard on it, as a close Button's (closeGrow.scss).
+    @include close-grow;
     display: inline-flex;
     flex: none;
     align-items: center;

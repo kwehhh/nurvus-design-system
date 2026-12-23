@@ -2,6 +2,7 @@
 @use "sass:math";
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/closeGrow.scss";
 // Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
 @import "../../styles/metrics.scss";
 
@@ -93,6 +94,9 @@ $text-field-medium: map.get($text-field-sizes, "medium");
 
   // A square button inside the end of the box, 8 short of its height.
   .text-field-action {
+    // A clear button's X grows under the pointer and with the keyboard on it, as a close Button's (closeGrow.scss);
+    // any other icon (the eye) stays as it is.
+    @include close-grow;
     // The app's typeface: a <button> doesn't take it by itself (as Button.scss).
     font-family: inherit;
     display: inline-flex;

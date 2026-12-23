@@ -1,0 +1,27 @@
+// A close button's X grows under the pointer and with the keyboard on it: the X answers before the click, so "this
+// closes" is felt first. Only the icon moves (a transform): the button's box, its reach and its wash stay as they are,
+// so nothing around it shifts. The numbers are motion.json's (close.grow), the copy React Native reads too. A disabled
+// button does not grow; when the system asks for less motion, nothing moves.
+//
+// Include it on the button itself, whose child is the close icon (Icon's data-icon="close"): Button does for every
+// icon-alone button, so Modal's, Sheet's and ImageViewer's Close have it; Callout's dismiss, a toast's and TextField's
+// button draw their own, and include it too.
+@import "./motion.scss";
+
+@mixin close-grow {
+  > .icon[data-icon="close"] { transition: transform $motion-close-grow-duration $motion-close-grow-easing; }
+
+  // Under a pointer only: a touch screen keeps :hover after a tap, and the X would stay big.
+  @media (hover: hover) {
+    &:not(:disabled):not([aria-disabled="true"]):hover > .icon[data-icon="close"] { transform: scale($motion-close-grow-scale); }
+  }
+
+  &:not(:disabled):not([aria-disabled="true"]):focus-visible > .icon[data-icon="close"] { transform: scale($motion-close-grow-scale); }
+
+  @media (prefers-reduced-motion: reduce) {
+    > .icon[data-icon="close"] { transition: none; }
+
+    &:not(:disabled):not([aria-disabled="true"]):hover > .icon[data-icon="close"],
+    &:not(:disabled):not([aria-disabled="true"]):focus-visible > .icon[data-icon="close"] { transform: none; }
+  }
+}

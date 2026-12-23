@@ -40,3 +40,7 @@ $motion-sheet-drag-flick-speed: 0.5;
 $motion-sheet-drag-flick-window-duration: 0.1s;
 $motion-sheet-drag-resist: 0.2;
 $motion-sheet-drag-resist-px: 8;
+// close
+$motion-close-grow-duration: 0.24s;
+$motion-close-grow-easing: cubic-bezier(0.2, 0, 0, 1);
+$motion-close-grow-scale: 1.25;

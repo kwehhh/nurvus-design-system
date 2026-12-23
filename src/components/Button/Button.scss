@@ -4,6 +4,7 @@
 @import "../../styles/tokens.scss";
 // Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
 @import "../../styles/metrics.scss";
+@import "../../styles/closeGrow.scss";
 
 .#{$cls-prefix}.button {
   // A row: a leading icon, the label, a count (Badge), 8 apart, centered.
@@ -31,6 +32,10 @@
     outline: 2px solid var(--nv-accent);
     outline-offset: 2px;
   }
+
+  // A close button (an icon alone, the close icon): its X grows under the pointer and with the keyboard on it; the
+  // button keeps its size (closeGrow.scss; motion.json, close).
+  &[data-icon-only] { @include close-grow; }
 
   // onHold (useHold.ts): no phone menu or text selection on a long press. Held past the ring's wait (metrics.json
   // hold.ringDelay), a 2px ring in the accent, 1px out, fills round from the top in the time left; with reduced motion

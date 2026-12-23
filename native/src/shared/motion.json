@@ -113,5 +113,18 @@
       "resist": 0.2,
       "resistPx": 8
     }
+  },
+  "close": {
+    "about": "A close button's X (an icon-alone Button with the close icon, and the dismiss of a Callout, a toast and a TextField's clear) grows to 1.25 of its size under the pointer and with the keyboard on it, in 0.24s, quick to start and slow to settle, and goes back the same way. The X answers before the click, so that it closes is felt first; only the icon moves, so the button's box, its reach and its wash keep their size and nothing around it shifts. A disabled button does not grow. When the device asks for less motion, nothing moves. A touch screen has no pointer: there the nearest is the same scale while the button is pressed.",
+    "grow": {
+      "ms": 240,
+      "easing": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "scale": 1.25
+    }
   }
 }
