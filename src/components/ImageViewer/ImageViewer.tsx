@@ -15,7 +15,7 @@ import {
 } from '../../imageViewer';
 import { newFieldId } from '../../fieldId';
 import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../../imageViewerMotion';
-import { lightSrc, lightsOf } from '../../imageViewerLight';
+import { lightSrc, lightsOf, openHuge } from '../../imageViewerLight';
 import './ImageViewer.scss';
 
 export interface ImageViewerImage {
@@ -297,6 +297,7 @@ export default function ImageViewer({
       root: () => dialogRef.current,
       draw: (v) => draw(v),
       light: (v, zooming) => lights.current.ready && lightShows(pictureScaleOf(v, pictureFitRef.current) * dpr(), lights.current.scale, zooming),
+      open: () => openHuge(pictureRef.current, layersRef.current ? layersRef.current.querySelectorAll('img') : []),
     }, FIT);
   }
   useEffect(() => () => { motion.current?.destroy(); mirror.current?.destroy(); mirror.current = null; }, []);

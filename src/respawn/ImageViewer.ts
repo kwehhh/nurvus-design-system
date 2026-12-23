@@ -9,7 +9,7 @@ import {
 } from '../imageViewer';
 import { newFieldId } from '../fieldId';
 import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../imageViewerMotion';
-import { lightSrc, lightsOf } from '../imageViewerLight';
+import { lightSrc, lightsOf, openHuge } from '../imageViewerLight';
 import { sliderAt } from '../slider';
 import Button from './Button';
 import ImageFallback from './ImageFallback';
@@ -285,6 +285,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       root: () => root,
       draw: (at) => draw(at),
       light: (at, zooming) => lights.ready && lightShows(pictureScaleOf(at, pictureFit) * dpr(), lights.scale, zooming),
+      open: () => openHuge(img, picture ? ownLayers.querySelectorAll('img') : []),
     }, FIT);
     const place = () => {
       if (!picture || !img || !img.complete || !picture.isConnected) return;

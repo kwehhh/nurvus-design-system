@@ -38,6 +38,11 @@ export interface MotionOptions {
   draw: (view: ImageView) => void;
   /** Whether the lighter copy is drawn at a view (`zooming`: a move that zooms is on): false when the photo has none. */
   light?: (view: ImageView, zooming: boolean) => boolean;
+  /**
+   * Opens the photo's huge pictures out of the way (openHuge, src/imageViewerLight.ts) and says when they are: the
+   * photo takes over from its lighter copy only then, and a zoom in asks as it begins.
+   */
+  open?: () => Promise<unknown>;
 }
 
 export interface Motion {
@@ -65,7 +70,7 @@ export function eases(kind: MotionKind, root: HTMLElement | null): boolean {
   return true;
 }
 
-export function viewerMotion({ stage, root, draw, light }: MotionOptions, start: ImageView): Motion {
+export function viewerMotion({ stage, root, draw, light, open }: MotionOptions, start: ImageView): Motion {
   let shown = start;
   let from = start;
   let to = start;
@@ -76,15 +81,33 @@ export function viewerMotion({ stage, root, draw, light }: MotionOptions, start:
   const raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f: FrameRequestCallback) => setTimeout(() => f(now()), 16) as unknown as number;
   const caf = typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame : (id: number) => clearTimeout(id);
 
-  // The lighter copy drawn, or the photo itself: data-light on the stage.
+  // The lighter copy drawn, or the photo itself: data-light on the stage. From the copy to the photo only once the
+  // photo's huge pictures are opened (22 Dec 2026): Safari's engine opens a huge picture on the page's own thread the
+  // first time it must draw it, and the frame waited (to 100% on Image Diff-sized pages 100–118 ms, as an iPhone to
+  // 800% 118–136 ms); opened out of the way first (70–210 ms, the copy still drawn, frames on time), 19–26 ms.
+  let opening = 0; // the turn of a change to the photo that waits for it to be opened; 0: none
+  let turns = 0;
   const lit = (at: ImageView) => {
     const el = stage();
     if (!el) return;
     const on = !!light?.(at, zooming);
-    if (on !== el.hasAttribute('data-light')) {
-      if (on) el.setAttribute('data-light', '');
-      else el.removeAttribute('data-light');
+    const has = el.hasAttribute('data-light');
+    if (on) {
+      opening = 0;
+      if (!has) el.setAttribute('data-light', '');
+      return;
     }
+    if (!has || opening) return;
+    if (!open) { el.removeAttribute('data-light'); return; }
+    turns += 1;
+    const turn = turns;
+    opening = turn;
+    const opened = () => {
+      if (opening !== turn) return; // the copy is wanted again, or a later change took over
+      opening = 0;
+      stage()?.removeAttribute('data-light');
+    };
+    open().then(opened, opened);
   };
   // Moving: the stage carries data-moving from the first change to STILL_AFTER after the last frame drawn. A move that
   // zooms draws the lighter copy from its first frame to its end.
@@ -92,6 +115,8 @@ export function viewerMotion({ stage, root, draw, light }: MotionOptions, start:
     const el = stage();
     if (!el) return;
     if (!el.hasAttribute('data-moving')) el.setAttribute('data-moving', 'true');
+    // A zoom in that begins on the copy: the photo's pictures asked for now, so they are opened by the time it rests.
+    if (!zooming && next.scale > shown.scale && el.hasAttribute('data-light')) open?.().catch(() => undefined);
     if (next.scale !== shown.scale) zooming = true;
     lit(next);
     clearTimeout(still);

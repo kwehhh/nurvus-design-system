@@ -170,6 +170,24 @@ export function makeLight(img: HTMLImageElement): Promise<Light | null> {
   return job;
 }
 
+// Safari's engine only (told by GestureEvent, which only it has): it opens a huge picture on the page's own thread the
+// first time it must draw its full pixels, so a zoom in waited as the photo took over from its copy (22 Dec 2026: to
+// 100% 97–173 ms, as an iPhone to 800% 118–136 ms; opened out of the way first: 19–29 ms). Chrome and Firefox open it
+// out of the way themselves (11–37 ms without this), and asked to as well, Firefox dropped frames in a zoom (82 and
+// 204 ms, 2 of 24 runs).
+const opensWhenDrawn = (): boolean => typeof window !== 'undefined' && typeof (window as unknown as { GestureEvent?: unknown }).GestureEvent === 'function';
+
+/**
+ * Opens (decodes) a photo's huge pictures out of the way, those the lighter copy stands in for: resolved when they
+ * are, or can't be; at once in a browser that needs no asking. For the motion (src/imageViewerMotion.ts): the photo
+ * takes over from its copy only then.
+ */
+export function openHuge(photo: HTMLImageElement | null, layers: Iterable<HTMLImageElement>): Promise<unknown> {
+  if (!opensWhenDrawn()) return Promise.resolve();
+  const all = [...(photo ? [photo] : []), ...layers].filter((img) => needsLight(img) && typeof img.decode === 'function');
+  return Promise.all(all.map((img) => img.decode().catch(() => undefined)));
+}
+
 /**
  * Where a huge picture's lighter copy can stand in for the photo's pictures (the photo and the pictures among its layers):
  * `ready` once every picture over LIGHT_OVER px has its copy (and at least one has), `scale` the least px of a copy per

@@ -41,8 +41,10 @@ async function asBefore(page) {
 for (const [picture, { w, h }] of Object.entries(BIG)) {
   test(`${picture} (${w} × ${h}) opened: no frame or timer waits over ${BUDGET} ms, its lighter copy made and drawn`, async ({ page, browserName }, info) => {
     // Known, 22 Dec 2026, not the copy being made (WebKit makes it in the worker, 18 ms at most): WebKit's page waits
-    // 83–206 ms as the huge picture is first drawn and about 60 ms as its copy takes over (as bare pictures, 18 to 120 ms
-    // by how they are laid out). Being found out; this test says so (an unexpected pass) once it no longer waits.
+    // 83–206 ms as the huge picture is first drawn and about 60 ms as its copy takes over. Found out since: WebKit opens
+    // a picture on the page's own thread when it is in a layer's very first drawing (the viewer and a picture already
+    // in the cache appearing together, as here; a bare picture put on a page a moment after its box: 18 ms, with it:
+    // 93–95 ms). Opening it first (decode()) made that worse, 124–151 ms. No fix yet; an unexpected pass says it changed.
     test.fail(browserName === 'webkit', 'WebKit waits as a huge picture is first drawn: known, being found out');
     // Chrome, the same, smaller (22 Dec 2026, 10 runs: 37–58 ms): the frame falls while the worker makes the copy, with
     // none of the page's code in it: the full picture's first drawing, before its copy. Held to twice BUDGET so it
