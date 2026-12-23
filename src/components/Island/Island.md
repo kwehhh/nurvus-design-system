@@ -50,6 +50,39 @@ const Picks = () => {
 <Picks />
 ```
 
+```js respawn
+import { Button, Checkbox, Island, Text, spawn } from '@nurvus/ui/respawn';
+
+const shots = ['Wide shot of the site', 'The address on the building', 'The meter', 'The roof, from the street'];
+const picked = new Set();
+const box = spawn({ tag: 'div', style: { height: '280px', overflow: 'auto', padding: '16px', border: '1px solid var(--nv-border)', borderRadius: '12px' } });
+let island = null;
+
+// The island is in the page only while something is picked: made when the first pick comes, removed when none are left.
+const draw = () => {
+  if (island) { island.remove(); island = null; }
+  if (picked.size === 0) return;
+  island = Island({
+    label: 'Your picks',
+    end: Button({ type: 'secondary', onClick: clear, children: 'Clear' }),
+    children: [
+      Button({ type: 'primary', onClick: clear, children: 'Approve' }),
+      Text({ tone: 'muted', children: picked.size === 1 ? '1 photo picked' : `${picked.size} photos picked` }),
+    ],
+  });
+  box.append(island);
+};
+
+const boxes = shots.map((title) => Checkbox({
+  label: title,
+  onChange: (on) => { if (on) picked.add(title); else picked.delete(title); draw(); },
+}));
+function clear() { picked.clear(); boxes.forEach((b) => b.update({ checked: false })); draw(); }
+
+boxes.forEach((b) => box.append(spawn({ tag: 'div', style: { padding: '16px 0', borderBottom: '1px solid var(--nv-border)' }, children: b })));
+document.getElementById('app').append(box);
+```
+
 ### In Its Place
 `floating={ false }`: the same island, where it is in the page, for a decision that should not follow the reader (the end of a short page).
 ```jsx
