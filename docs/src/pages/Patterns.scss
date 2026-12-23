@@ -64,6 +64,11 @@
 
 .pt-row { display: flex; flex-wrap: wrap; gap: var(--space--8); }
 
+// Rule 10's rows: each button's box in dashes (a ghost has none at rest), drawn over the button so nothing moves; a
+// row that ends at the stage's right edge, which a hairline marks, for the flush one's words to end on.
+.pt-boxes > * { outline: 1px dashed var(--nv-border-strong); outline-offset: -1px; }
+.pt-row-end { justify-content: flex-end; border-right: 1px solid var(--nv-border-strong); }
+
 // Rule 8's drawn sheet head: its title, and the Close at its right end, 8 above the words.
 .pt-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space--8); margin-bottom: var(--space--8); }
 

@@ -16,6 +16,38 @@ function Demo({ phone = false, stack = phone, caption, children }) {
   );
 }
 
+/**
+ * Rule 10, drawn: a row of buttons with each one's box outlined (a ghost has no box at rest), and under it the space
+ * between each two, read from the page (getBoundingClientRect), so the words can't drift from what is drawn.
+ */
+function GapDemo({ end = false, caption, children }) {
+  const row = React.useRef(null);
+  const [gaps, setGaps] = React.useState([]);
+  React.useEffect(() => {
+    const read = () => {
+      const boxes = [...row.current.children].map((el) => el.getBoundingClientRect());
+      // Only between two on one line: a row that wrapped has no gap to read across its lines.
+      setGaps(boxes.slice(1).map((box, i) => (Math.abs(box.top - boxes[i].top) < boxes[i].height / 2 ? Math.round(box.left - boxes[i].right) : null)));
+    };
+    read();
+    const resize = new ResizeObserver(read);
+    resize.observe(row.current);
+    return () => resize.disconnect();
+  }, []);
+  const between = gaps.filter((gap) => gap !== null);
+  return (
+    <figure className="pt-demo">
+      <div className="pt-demo-stage">
+        <div className={ `pt-row pt-boxes${end ? ' pt-row-end' : ''}` } ref={ row }>{ children }</div>
+      </div>
+      <figcaption>
+        { caption }
+        { between.length > 0 && <> Measured, box to box: { between.join(', ') } px.</> }
+      </figcaption>
+    </figure>
+  );
+}
+
 /** Rule 8, live: a sheet from the foot and one beside the page, each with the Close beside its title. */
 function CloseDemo() {
   const [open, setOpen] = React.useState(null);
@@ -290,6 +322,36 @@ export default function Actions() {
         app, where the thumb is, with the platforms&apos; order. An app that is native only may put Cancel and Save in its
         top bar instead, as its platform does; keep the order: the way out leading, the action trailing.
       </p>
+
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">10</span>Buttons in a Row Sit 8 Apart</h2>
+      <p className="gd-p">
+        Buttons side by side sit 8 apart, measured from box to box, whatever their type. A <code>ghost</code> has no
+        box at rest, but it has one under the pointer and under a press, and at 8 its fill never touches its
+        neighbour. Measured from the words instead, two ghosts would sit closer and their fills would run together.
+        8 is the scale&apos;s gap for things that work together
+        (<a href={ href('Foundations', 'Spacing') }>Spacing</a>), and what stacked buttons keep between them too. Set it
+        once, on the row (<code>gap: 8px</code>), never as a margin on each button. A <a href={ href('Components', 'Modal') }>Modal</a>&apos;s
+        and a <a href={ href('Components', 'Sheet') }>Sheet</a>&apos;s <code>footer</code> draw their own row, with 12
+        between their two buttons.
+      </p>
+      <p className="gd-p">
+        A <code>flush</code> ghost hangs its padding outside its line on both sides
+        (<a href={ href('Components', 'Button') }>Button</a> › Flush), so in a row its box would lie over its
+        neighbour&apos;s. In a row, only the last button may be flush, where its words end on the row&apos;s edge, and it
+        takes its hanging padding back on the inner side
+        (<code>{ 'style={ { marginInlineStart: 0 } }' }</code>), so its box is still 8 from the one before it.
+      </p>
+      <div className="pt-demos">
+        <GapDemo caption="A secondary and two ghosts. The dashes are each button&rsquo;s box.">
+          <Button type="secondary">Create Link</Button>
+          <Button type="ghost">Download</Button>
+          <Button type="ghost">Download All</Button>
+        </GapDemo>
+        <GapDemo end caption="At the row&rsquo;s end, the last one flush: its words end on the edge, its inner padding given back.">
+          <Button type="ghost">Download</Button>
+          <Button type="ghost" flush style={ { marginInlineStart: 0 } }>Download All</Button>
+        </GapDemo>
+      </div>
 
       <h2 className="gd-h2">What the Rules Turned Up</h2>
       <div className="dx-table-scroll">

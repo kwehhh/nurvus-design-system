@@ -44,6 +44,7 @@ A ghost that sits under a label or in a column of text takes `flush`, so its wor
 - **Hovered and pressed, a filled button moves away from its words.** Its fill is mixed toward the opposite of its words (`--nv-accent-press`, `--nv-danger-press`: black under white words, white under dark ones), so the words only get clearer, never fainter: 4.5:1 or better in every theme, hovered or pressed, checked when the themes are built. Every theme gets the two values; nobody picks them. The ink primary is the one exception: its fill is already the darkest color of a light theme and the lightest of a dark one, so moving away from its words left nothing to see (0.1 to 0.6 L* in the dark themes). It takes the same steps toward its words instead, 86% hovered and 74% pressed, and they stay 6.19:1 or better (Apollo White, pressed); its fill stays 5.52:1 or more against a card.
 - **Disabled is half strength, everywhere.** A button that can't be pressed yet is the whole of itself at 50%, like every disabled control in NURVUS (fields, checkboxes, option cards: `$disabled-opacity`), so it keeps its colour and its words still read: 2.25:1 or more against it in every theme. At 30%, the blue one's words were 1.59:1, too faint to read. WCAG sets no floor for a disabled control; this one is ours.
 - **One size per row.** Buttons side by side share a size.
+- **Side by side, 8 apart.** Buttons in a row sit 8 apart, box to box, whatever their type, so a ghost's hover fill never touches its neighbour: put `gap: 8px` on the row, not a margin on each button ([Patterns → Actions](#/Patterns/Actions), rule 10). A `flush` ghost hangs its padding off both sides, so in a row only the last may be flush, with its hanging padding given back on the inner side (`style={ { marginInlineStart: 0 } }`). A Modal's and a Sheet's `footer` draw their own row, 12 between their two.
 - **Its words stay on one line.** A Button's words always stay on one line, so a row too narrow for them takes shorter words (Save, not Save Changes) or its buttons stacked (the next rule). Squeezed, a button runs past its row rather than break its words onto two lines ("Create / account"). React Native's label is one line too (`labelLines` in `metrics.json`).
 - **Two side by side, or stacked.** Put two buttons side by side only when each one has room for its words plus 32px (16 on each side); otherwise stack them, full width, one above the other, 8 apart. Stacked, the action goes on top and the way out under it ([Patterns → Actions](#/Patterns/Actions)). Side by Side, or Stacked, below, shows both. A [Modal](#/Components/Modal)'s and a [Sheet](#/Components/Sheet)'s `footer` does it by itself, and puts the action first for Tab and a screen reader too. The 8 is `stackGap` in `metrics.json`.
 - **Fields match the button beside them.** A field next to a `small` button is 32px tall; next to `medium`, 40px.
@@ -59,7 +60,7 @@ import { Badge, Button, Stack, Text } from '@nurvus/ui';
 const Group = ({ name, children }) => (
   <Stack gap={ 8 }>
     <Text variant="caption" tone="muted">{ name }</Text>
-    <Stack direction="row" gap={ 12 } align="center" wrap>{ children }</Stack>
+    <Stack direction="row" gap={ 8 } align="center" wrap>{ children }</Stack>
   </Stack>
 );
 
@@ -186,7 +187,7 @@ import { Badge, Button, Layout } from '@nurvus/ui';
       <Button type="primary" tone="ink" disabled={ true } size="mini">Hello</Button>
     </Layout>
   </Layout>
-  <div style={ { display: 'flex', flexWrap: 'wrap', gap: 12 } }>
+  <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
     <Button type="primary" tone="ink" size="large" href="#/Guides/React">Get Started</Button>
     <Button type="secondary" size="large" href="#/Components">Browse Components</Button>
     <Button type="primary" tone="ink" size="large">Waiting on You <Badge count={ 3 } /></Button>
@@ -256,7 +257,7 @@ No fill until the pointer is over it (its words' color at 8%) or it is pressed (
 ```jsx
 import { Button } from '@nurvus/ui';
 
-<div style={ { display: 'flex', flexWrap: 'wrap', gap: 4 } }>
+<div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
   <Button type="ghost" role="link">See Pricing</Button>
   <Button type="ghost" icon="add">New Template</Button>
   <Button type="ghost" disabled={ true }>Clear Template</Button>
@@ -342,7 +343,7 @@ Blue words for an action that should be found, red ones for a remove among words
 ```jsx
 import { Button } from '@nurvus/ui';
 
-<div style={ { display: 'flex', flexWrap: 'wrap', gap: 4 } }>
+<div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
   <Button type="ghost" tone="accent" icon="add">Add a Licence</Button>
   <Button type="ghost" tone="danger">Remove</Button>
   <Button type="ghost" tone="muted" icon="add">Describe It</Button>
