@@ -556,6 +556,67 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 .dx-example[data-mode="static"] > .dx-editor::after { border-radius: 11px; }
 
 .dx-example[data-mode="static"] .dx-editor { border-top: 0; }
+// An example's code beside the page (Example.jsx, CodeBeside): a panel at the window's right edge, under the header,
+// with the example's editor in it. The page keeps the panel's width free, so the panel covers none of the page and
+// the example is in full view while its code is edited; no scrim, as the page is not behind it but beside it. "On
+// this page" gives its column up while the panel is open. Under 1041 wide there is no room for a page and a panel
+// side by side: the button is not shown there (Show Code opens the code under the example), and an open panel goes.
+:root { --dx-code-beside-w: clamp(22.5rem, 38vw, 40rem); }
+
+.dx-code-beside { display: none; }
+
+// (Three classes, to outrank the Button's own display.)
+@media (max-width: 1040px) {
+  .dx-example-bar .button.dx-example-beside { display: none; }
+}
+
+@media (min-width: 1041px) {
+  .dx-code-beside {
+    position: fixed;
+    top: var(--dx-header-h);
+    right: 0;
+    bottom: 0;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    width: var(--dx-code-beside-w);
+    background: var(--nv-surface);
+    color: var(--nv-text);
+    border-left: 1px solid var(--nv-border);
+  }
+
+  body:has(.dx-code-beside) .dx-layout { padding-right: var(--dx-code-beside-w); }
+  body:has(.dx-code-beside) .dx-main-grid { display: block; max-width: 1100px; }
+  body:has(.dx-code-beside) .dx-page-anchor { display: none; }
+
+  // The example whose code it is: marked, as there may be several on the page.
+  .dx-example[data-code-beside] { border-color: var(--nv-accent); }
+}
+
+.dx-code-beside-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space--8);
+  padding: var(--space--12) var(--space--12) var(--space--8) var(--space--16);
+}
+.dx-code-beside-title { flex: 1; min-width: 0; margin: 0; }
+
+.dx-code-beside-bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space--8);
+  padding: 0 var(--space--16) var(--space--12);
+}
+
+// The editor takes the rest of the panel's height and scrolls inside it.
+.dx-code-beside .dx-editor {
+  flex: 1;
+  min-height: 0;
+  .cm-editor { height: 100%; max-height: none; }
+}
+
 
 .dx-example-error {
   margin: 0;

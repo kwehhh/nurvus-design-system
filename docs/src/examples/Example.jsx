@@ -1,5 +1,6 @@
 import React from 'react';
-import { Button, SegmentedControl, Tag } from '@nurvus/ui';
+import { createPortal } from 'react-dom';
+import { Button, SegmentedControl, Tag, Text } from '@nurvus/ui';
 import CodeEditor from './CodeEditor';
 import { compileExample } from './compile';
 import { runRespawn, codeLanguage } from './runRespawn';
@@ -64,10 +65,63 @@ function RespawnPreview({ code, onError }) {
   return <div ref={ box } className="dx-respawn-root" />;
 }
 
+// Which example's code is open beside the page: one at a time, as there is one side of the window to stand at.
+let beside = null;
+let besideCount = 0;
+const besideListeners = new Set();
+const codeBeside = {
+  get: () => beside,
+  set: (next) => { beside = next; besideListeners.forEach((fn) => fn()); },
+  subscribe: (fn) => { besideListeners.add(fn); return () => besideListeners.delete(fn); },
+};
+
+/**
+ * An example's code in a panel at the right edge of the window, so the code and the live example are seen together.
+ * Not a Sheet: a Sheet is a modal (it dims the page, keeps Tab inside and closes on a click behind), and here the
+ * page beside it is the point: the example stays in the light and can be pressed. So the page keeps the panel's
+ * width free at its right (styles.scss, .dx-code-beside) and the panel covers none of it. It has a Close beside its
+ * title, and Esc closes it; focus goes back to the button that opened it.
+ */
+function CodeBeside({ title, edited, copied, onCopy, onReset, onClose, children }) {
+  const panel = React.useRef(null);
+  const close = React.useRef(onClose);
+  close.current = onClose;
+  React.useEffect(() => {
+    // Into the code, without scrolling the page: the example stays where it was.
+    const code = panel.current.querySelector('.cm-content');
+    if (code) code.focus({ preventScroll: true });
+    const onKey = (e) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      // A dialog an example opened is closed by its own Esc first.
+      if (e.target instanceof Element && e.target.closest('[aria-modal="true"]')) return;
+      close.current();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
+  return createPortal(
+    <aside className="dx-code-beside" ref={ panel } aria-label={ title }>
+      <div className="dx-code-beside-head">
+        <Text as="h2" variant="title" className="dx-code-beside-title">{ title }</Text>
+        { edited && <Tag tone="accent">edited</Tag> }
+        <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ onClose } />
+      </div>
+      <div className="dx-code-beside-bar">
+        <Button type="secondary" size="small" onClick={ onCopy }>{ copied ? 'Copied' : 'Copy Code' }</Button>
+        { edited && <Button type="secondary" size="small" onClick={ onReset }>Reset</Button> }
+      </div>
+      { children }
+    </aside>,
+    document.body,
+  );
+}
+
 /**
  * One example: the live preview, then its code in an editor. Edits re-render
  * the preview (after a short pause); a broken edit shows the error instead.
- * Toolbar: show / hide code, copy, reset, open isolated.
+ * Toolbar: show / hide code, code beside (the same editor in a panel at the window's right edge, the page keeping
+ * room for it, so the code is edited with the example in view; not shown under 1041 wide, where there is no room
+ * for both), copy, reset, open isolated.
  *
  * The code starts hidden (John, 13 Dec 2026, round 18: "can we make the code
  * block hidden by default"), so a component page shows components, not code;
@@ -98,6 +152,31 @@ export default function Example({ owner, index, code: original, respawn: respawn
   const [run, setRun] = React.useState(0);
   const [showCode, setShowCode] = React.useState(codeOpen);
   const [copied, setCopied] = React.useState(false);
+  // Code beside the page: this example's, while the one panel is its.
+  const besideId = React.useRef(null);
+  if (besideId.current === null) { besideCount += 1; besideId.current = besideCount; }
+  const [besideOpen, setBesideOpen] = React.useState(false);
+  React.useEffect(() => codeBeside.subscribe(() => setBesideOpen(codeBeside.get() === besideId.current)), []);
+  React.useEffect(() => () => { if (codeBeside.get() === besideId.current) codeBeside.set(null); }, []);
+  const besideButton = React.useRef(null);
+  const exampleBox = React.useRef(null);
+  // The page gets narrower when the panel opens and wider when it closes, so what is above the example changes
+  // height: the example is put back where it was in the window, or it would jump away from the eye.
+  const keptTop = React.useRef(null);
+  const toggleBeside = (open) => {
+    keptTop.current = exampleBox.current ? exampleBox.current.getBoundingClientRect().top : null;
+    codeBeside.set(open ? besideId.current : null);
+  };
+  React.useLayoutEffect(() => {
+    if (keptTop.current === null || !exampleBox.current) return;
+    window.scrollBy(0, exampleBox.current.getBoundingClientRect().top - keptTop.current);
+    keptTop.current = null;
+  }, [besideOpen]);
+  const closeBeside = () => {
+    const inside = document.activeElement && document.activeElement.closest('.dx-code-beside');
+    toggleBeside(false);
+    if (inside && besideButton.current) besideButton.current.focus({ preventScroll: true });
+  };
   const copiedTimer = React.useRef(null);
   React.useEffect(() => () => clearTimeout(copiedTimer.current), []);
 
@@ -145,10 +224,13 @@ export default function Example({ owner, index, code: original, respawn: respawn
   // In React Native with no React Native code yet, there is no code to show or copy.
   const hasCode = !inNative || !!nativeOriginal;
 
+  const inWhich = inNative ? ' (React Native)' : inRespawn ? ' (Respawn)' : '';
+  const codeLabel = `${index !== undefined ? `${owner} example ${index + 1} code` : 'Example code'}${inWhich}`;
+
   if (isolated) return <div className="dx-example" data-isolated="true">{ preview }</div>;
 
   return (
-    <div className="dx-example" data-mode={ mode }>
+    <div className="dx-example" data-mode={ mode } ref={ exampleBox } data-code-beside={ besideOpen || undefined }>
       { preview }
       { mode === 'live' && (
         <div className="dx-example-bar">
@@ -171,6 +253,9 @@ export default function Example({ owner, index, code: original, respawn: respawn
               <Button type="secondary" size="mini" onClick={ () => setShowCode((s) => !s) } aria-expanded={ showCode }>
                 { showCode ? 'Hide Code' : 'Show Code' }
               </Button>
+              <Button ref={ besideButton } className="dx-example-beside" type="secondary" size="mini" onClick={ () => (besideOpen ? closeBeside() : toggleBeside(true)) } aria-expanded={ besideOpen }>
+                { besideOpen ? 'Close Code Beside' : 'Code Beside' }
+              </Button>
               <Button type="secondary" size="mini" onClick={ copy }>{ copied ? 'Copied' : 'Copy Code' }</Button>
             </>
           ) }
@@ -190,8 +275,25 @@ export default function Example({ owner, index, code: original, respawn: respawn
           key={ inNative ? 'native' : inRespawn ? 'respawn' : 'react' }
           value={ shown }
           onChange={ setShown }
-          label={ `${index !== undefined ? `${owner} example ${index + 1} code` : 'Example code'}${inNative ? ' (React Native)' : inRespawn ? ' (Respawn)' : ''}` }
+          label={ codeLabel }
         />
+      ) }
+      { mode === 'live' && besideOpen && hasCode && (
+        <CodeBeside
+          title={ `${owner ? `${owner} ` : ''}Code${inWhich}` }
+          edited={ shown !== shownOriginal }
+          copied={ copied }
+          onCopy={ copy }
+          onReset={ () => setShown(shownOriginal) }
+          onClose={ closeBeside }
+        >
+          <CodeEditor
+            key={ inNative ? 'native' : inRespawn ? 'respawn' : 'react' }
+            value={ shown }
+            onChange={ setShown }
+            label={ `${codeLabel}, beside the page` }
+          />
+        </CodeBeside>
       ) }
     </div>
   );
