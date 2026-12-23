@@ -35,6 +35,7 @@ import ThemeStudio from './pages/ThemeStudio';
 import AccessibilityReport from './pages/AccessibilityReport';
 import RespawnGuide from './pages/RespawnGuide';
 import ReactGuide from './pages/ReactGuide';
+import NativeGuide from './pages/NativeGuide';
 import BundleSize from './pages/BundleSize';
 import { DEMO } from './demo';
 // Review is for the local dev server only (demo.js): a production build leaves it out.
@@ -89,6 +90,7 @@ function resolve(route) {
   // Choices for the owner to review (round 8); local dev server only (round 11).
   if (DEMO && section === 'Review' && !name) return { page: <React.Suspense fallback={ null }><Review /></React.Suspense>, title: 'Review', current: href('Review'), anchor: false };
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
+  if (section === 'Guides' && name === 'React Native' && !kind) return { page: <NativeGuide />, title: 'React Native', current: href('Guides', 'React Native') };
   // John, 17 Dec 2026: NURVUS in pieces, "how to enable it.. and why".
   // Renamed 18 Dec 2026 (John): the old addresses still open them.
   if (section === 'Guides' && (name === 'Bundle size' || name === 'Only what you import') && !kind) return { page: <BundleSize />, title: 'Bundle Size', current: href('Guides', 'Bundle size') };

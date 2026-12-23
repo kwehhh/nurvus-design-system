@@ -189,3 +189,27 @@
 .pr-reach-short { background: var(--nv-danger); }
 
 .pr-steps td:nth-child(2) { width: 6rem; }
+
+// The page's opening line, over the lede: big, in the accent, on a faint drawing of the grid itself (8px lanes).
+.pr-kicker {
+  margin: var(--space--16) 0 var(--space--4);
+  color: var(--nv-accent);
+  font-size: var(--nv-type-title-size);
+  line-height: var(--nv-type-title-line);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pr-kicker-line {
+  margin: 0 0 var(--space--16);
+  padding: var(--space--16);
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--nv-accent) 14%, transparent) 1px, transparent 1px) 0 0 / var(--space--8) var(--space--8),
+    linear-gradient(to bottom, color-mix(in srgb, var(--nv-accent) 14%, transparent) 1px, transparent 1px) 0 0 / var(--space--8) var(--space--8);
+  color: var(--nv-text);
+  font-size: 16px;
+  line-height: 24px;
+}

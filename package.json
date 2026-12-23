@@ -58,8 +58,8 @@
     "prepare": "npm run build",
     "styleguide": "npm run docs",
     "styleguide:build": "npm run docs:build",
-    "docs": "npm run build:tokens && vite --config docs/vite.config.js",
-    "docs:build": "npm run build:tokens && vite build --config docs/vite.config.js",
+    "docs": "npm run build:tokens && node tools/spacing-use.mjs && vite --config docs/vite.config.js",
+    "docs:build": "npm run build:tokens && node tools/spacing-use.mjs && vite build --config docs/vite.config.js",
     "build:types": "tsc -p tsconfig.build.json && node tools/clean-types.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "test:stress": "npm --prefix tests ci --no-audit --no-fund --silent && npm --prefix tests test"

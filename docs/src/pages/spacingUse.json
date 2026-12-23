@@ -1,0 +1,184 @@
+{
+ "about": "Written by tools/spacing-use.mjs: how many times each spacing step is used in src/components/**/*.scss, and by which parts.",
+ "steps": {
+  "0": {
+   "uses": 0,
+   "parts": []
+  },
+  "2": {
+   "uses": 7,
+   "parts": [
+    "BarList",
+    "Dropdown",
+    "Menu",
+    "Panel",
+    "SegmentedControl"
+   ]
+  },
+  "4": {
+   "uses": 67,
+   "parts": [
+    "Anchor",
+    "Badge",
+    "BarList",
+    "Calendar",
+    "Callout",
+    "Checkbox",
+    "ColumnChart",
+    "DateField",
+    "DownloadCard",
+    "Dropdown",
+    "Heatmap",
+    "HistoryList",
+    "ImageFallback",
+    "ImageViewer",
+    "LineChart",
+    "LinkButton",
+    "Menu",
+    "Progress",
+    "RadarChart",
+    "Select",
+    "Sheet",
+    "Skeleton",
+    "StatTile",
+    "SunburstChart",
+    "Table",
+    "TextField",
+    "Timeline",
+    "ToastHost",
+    "Tooltip",
+    "UploadCard"
+   ]
+  },
+  "8": {
+   "uses": 106,
+   "parts": [
+    "Anchor",
+    "Badge",
+    "BarList",
+    "Calendar",
+    "Checkbox",
+    "ColumnChart",
+    "DateField",
+    "DropZone",
+    "Dropdown",
+    "EmptyState",
+    "Heatmap",
+    "HistoryList",
+    "ImageFallback",
+    "ImageViewer",
+    "LineChart",
+    "Loader",
+    "Menu",
+    "Modal",
+    "OptionCard",
+    "PageHeader",
+    "Panel",
+    "Progress",
+    "RadarChart",
+    "SegmentedControl",
+    "Select",
+    "Sheet",
+    "Slider",
+    "SummaryRow",
+    "SunburstChart",
+    "Table",
+    "TextField",
+    "ToastHost",
+    "Tooltip"
+   ]
+  },
+  "12": {
+   "uses": 41,
+   "parts": [
+    "BarList",
+    "Callout",
+    "Checkbox",
+    "ColumnChart",
+    "DateField",
+    "Divider",
+    "DownloadCard",
+    "FullPageModal",
+    "ImageFallback",
+    "ImageViewer",
+    "Island",
+    "LineChart",
+    "Menu",
+    "OptionCard",
+    "PageHeader",
+    "Panel",
+    "SegmentedControl",
+    "Select",
+    "Sheet",
+    "SkeletonRow",
+    "SummaryRow",
+    "SunburstChart",
+    "Table",
+    "Timeline",
+    "ToastHost",
+    "UploadCard"
+   ]
+  },
+  "16": {
+   "uses": 61,
+   "parts": [
+    "BarList",
+    "Calendar",
+    "Callout",
+    "Divider",
+    "EmptyState",
+    "FullPageModal",
+    "Heatmap",
+    "ImageFallback",
+    "ImageViewer",
+    "Island",
+    "LineChart",
+    "Menu",
+    "OptionCard",
+    "PageHeader",
+    "Panel",
+    "Sheet",
+    "StatTile",
+    "SummaryRow",
+    "SunburstChart",
+    "Timeline",
+    "ToastHost"
+   ]
+  },
+  "24": {
+   "uses": 17,
+   "parts": [
+    "ColumnChart",
+    "HistoryList",
+    "ImageViewer",
+    "LineChart",
+    "PageHeader",
+    "RadarChart",
+    "Sheet",
+    "SunburstChart",
+    "Timeline",
+    "ToastHost"
+   ]
+  },
+  "32": {
+   "uses": 3,
+   "parts": [
+    "Divider",
+    "EmptyState",
+    "SunburstChart"
+   ]
+  },
+  "48": {
+   "uses": 1,
+   "parts": [
+    "ImageViewer"
+   ]
+  },
+  "64": {
+   "uses": 3,
+   "parts": [
+    "ImageViewer"
+   ]
+  }
+ }
+}

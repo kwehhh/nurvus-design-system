@@ -323,11 +323,11 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   padding: 0;
   border: 0;
   border-radius: 10px;
-  background: transparent;
   color: var(--nv-text);
   cursor: pointer;
 
-  &:hover { background: color-mix(in srgb, var(--nv-text) 8%, transparent); color: var(--nv-accent); }
+  // The fill is the ghost Button's own: 8% hovered, 14% pressed. Only the icon's colour is this switch's.
+  &:hover { color: var(--nv-accent); }
   &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
 
   .nurvus.icon {

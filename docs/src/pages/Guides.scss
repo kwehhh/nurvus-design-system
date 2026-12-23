@@ -439,3 +439,13 @@
   border-inline: 0;
   border-radius: 0;
 }
+
+// Get Started › React Native: the parts the package has, as tags that link to each part's page.
+.gd-native-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space--8);
+  max-width: none;
+
+  a { text-decoration: none; }
+}

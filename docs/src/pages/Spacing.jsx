@@ -2,6 +2,7 @@ import React from 'react';
 import { Badge, Button, ButtonGroup, Progress, Tag } from '@nurvus/ui';
 import Example from '../examples/Example';
 import SpacingSandbox from '../components/SpacingSandbox';
+import { Fretboard, FormGaps, Gestalt, Keyboard, MostPlayed, StepsSeen, TitleGaps } from './SpacingMusic';
 import { href } from '../router';
 import './Guides.scss';
 
@@ -15,22 +16,22 @@ const toSandbox = (e) => {
 
 // What each step is for. The values themselves are read from the live CSS.
 const SPACE = [
-  { n: 0, use: 'No space: items that touch.' },
-  { n: 2, use: 'The one half-step: hairlines, accent bars, nudging an icon into line.' },
-  { n: 4, use: 'Tight: an icon and its words in a line of text, a title and its subtitle, a tag\'s inner padding.' },
-  { n: 8, use: 'The default gap between related items: buttons in a row, a label and its field. Inside a control: a button\'s icon to its label.' },
-  { n: 12, use: 'Control padding, the gap between rows of a list.' },
-  { n: 16, use: 'Card padding, the gap between groups.' },
-  { n: 24, use: 'Between blocks inside a page section.' },
-  { n: 32, use: 'Between page sections.' },
-  { n: 48, use: 'Large section breaks.' },
-  { n: 64, use: 'Hero and page-level whitespace.' },
+  { n: 0, kind: '', use: 'No space: items that touch.' },
+  { n: 2, kind: 'Quarter step', use: 'The one quarter step: hairlines, accent bars, nudging an icon into line.', see: ['SegmentedControl'] },
+  { n: 4, kind: 'Half step', use: 'Tight: an icon and its words in a line of text, a title and its subtitle, a label and its field, a tag\'s inner padding.', see: ['TextField', 'Checkbox'] },
+  { n: 8, kind: 'Full step', use: 'The default gap between related items: buttons in a row, a search box and the filter beside it. Inside a control: a button\'s icon to its label.', see: ['Button', 'Checkbox'] },
+  { n: 12, kind: 'A fifth over 8', use: 'Control padding, the gap between rows of a list.', see: ['Callout', 'OptionCard'] },
+  { n: 16, kind: 'An octave over 8', use: 'Card padding, the gap between groups.', see: ['Panel', 'Sheet'] },
+  { n: 24, kind: 'A fifth over 16', use: 'Between blocks inside a page section.', see: ['Timeline', 'PageHeader'] },
+  { n: 32, kind: 'An octave over 16', use: 'Between page sections.', see: ['EmptyState', 'Divider'] },
+  { n: 48, kind: 'A fifth over 32', use: 'Large section breaks.' },
+  { n: 64, kind: 'An octave over 32', use: 'Hero and page-level whitespace.' },
 ];
 
 // Spacing by relationship: how related two things are decides the space between them.
 const TIERS = [
-  { n: 4, name: 'Same item', says: 'These are one thing.', eg: 'A title and its subtitle line. An icon and its words in a sentence. A field and its hint.' },
-  { n: 8, name: 'Same group', says: 'These work together.', eg: 'A label and its field. Buttons side by side. A search box, the filter beside it, and the filters under it.' },
+  { n: 4, name: 'Same item', says: 'These are one thing.', eg: 'A title and its subtitle line. An icon and its words in a sentence. A label, its field and its hint.' },
+  { n: 8, name: 'Same group', says: 'These work together.', eg: 'Buttons side by side. A checkbox and its words. A search box, the filter beside it, and the filters under it.' },
   { n: 16, name: 'Same section', says: 'Different groups, one job.', eg: 'The search and filters, then the table they narrow. A form\'s fields, then its buttons. The padding inside a card.' },
   { n: 32, name: 'Different sections', says: 'Separate things.', eg: 'One section of a page to the next. The page\'s own frame on a desk.' },
 ];
@@ -185,6 +186,22 @@ const RULES = [
   },
 ];
 
+// The first two tiers, right and wrong: what a wrong step makes the reader think.
+const TIERS_DRAWN = [
+  {
+    id: 'item',
+    rule: <><strong>4 inside one item.</strong> A title and the line under it are one thing, so they are 4 apart, and what follows is 8 or more away.</>,
+    right: { title: '4 under the title, 8 before the tag', note: 'The title and its line read as one thing.', draw: <TitleGaps inside={ 4 } after={ 8 } /> },
+    wrong: { title: '12 under the title, 4 before the tag', note: 'The line has left its title and joined the tag.', draw: <TitleGaps inside={ 12 } after={ 4 } /> },
+  },
+  {
+    id: 'field',
+    rule: <><strong>A label belongs to its field.</strong> A label is 4 from its own field (a TextField does this for you) and 12 from the field above it, so nobody has to work out which field a label names.</>,
+    right: { title: '4 under each label, 12 between the fields', note: 'Each label sits with its own field.', draw: <FormGaps inside={ 4 } between={ 12 } /> },
+    wrong: { title: '8 under each label, 8 between the fields', note: 'Address is as near to the field above it as to its own.', draw: <FormGaps inside={ 8 } between={ 8 } /> },
+  },
+];
+
 // What uses each corner, as the parts measure (Spacing and Sizes). The sizes off this scale, 6 (a small Menu row) and 10
 // (a small Button), are on Corners with their reasons.
 const RADIUS = [
@@ -213,9 +230,34 @@ export default function Spacing() {
       <h1 className="dx-page-title">Spacing</h1>
       <p className="dx-lede">
         One scale for every gap, margin and padding: an <strong>8px grid</strong> with <strong>4px half steps</strong>,
-        plus one 2px step for hairline nudges. Like a scale in music: 8 is the full step most gaps take (8, 16, 24, 32, 48), and 4 is the half step between them (4, 12) for tight spots. Spacing is the same in every theme. The tokens are in <strong>rem</strong>, so spacing grows with
+        plus one 2px quarter step for hairline nudges. Like a scale in music: 8 is the full step most gaps take (8, 16, 24, 32, 48), and 4 is the half step between them (4, 12) for tight spots. Spacing is the same in every theme. The tokens are in <strong>rem</strong>, so spacing grows with
         the reader's text size: at the browser's default (1rem = 16px) the steps are the pixels below, 0.25rem apart.
       </p>
+
+      <h2 className="gd-h2">Why 4 and 8</h2>
+      <ul className="gd-list">
+        <li><strong>Fewer decisions.</strong> Ten steps instead of any number: no more "is this 14 or 15?".</li>
+        <li><strong>It divides cleanly.</strong> 8 halves to 4 and 2, always whole pixels. A 10px scale halves to 5 and 2.5.</li>
+        <li><strong>Sharp on every screen.</strong> At 1.5× a 4px step is 6px; a 5px step would be a blurry 7.5px.</li>
+        <li><strong>What teams already know.</strong> Material (8dp), GitHub Primer, IBM Carbon, Shopify Polaris and Tailwind all use the same family: 8 with halves of 4.</li>
+      </ul>
+
+      <h2 className="gd-h2">Full Steps, Half Steps, Quarter Steps</h2>
+      <p className="gd-p">
+        On a guitar, one fret is a half step and two frets are a full step. Spacing works the same way: 8 is the full
+        step, 4 is the half step, and 2 is the quarter step.
+      </p>
+      <Fretboard />
+
+      <h3 className="gd-h3">Octaves and Fifths</h3>
+      <p className="gd-p">
+        The steps are not evenly spaced, and that is on purpose: the bigger the space, the bigger the jump to the next
+        one, as notes do. Two ratios make the whole scale.
+      </p>
+      <Keyboard />
+
+      <h3 className="gd-h3">The Five Most Played</h3>
+      <MostPlayed />
 
       <h2 className="gd-h2">The Scale</h2>
       <div className="dx-table-scroll gd-scale-box">
@@ -224,15 +266,18 @@ export default function Spacing() {
             <tr><th>Token</th><th>Value</th><th>At 16px</th><th aria-label="Size" /><th>Use it for</th></tr>
           </thead>
           <tbody>
-            { SPACE.map(({ n, use }) => {
+            { SPACE.map(({ n, kind, use, see }) => {
               const value = cssVar(`--space--${n}`) || `${n / 16}rem`;
               return (
                 <tr key={ n }>
-                  <td><code>--space--{ n }</code></td>
+                  <td><code>--space--{ n }</code>{ n === 8 ? <Tag tone="accent" className="sm-root">Default</Tag> : null }</td>
                   <td className="gd-value">{ value }</td>
                   <td className="gd-value">{ `${n}px` }</td>
                   <td><span className="gd-bar" style={ { width: `var(--space--${n})` } } /></td>
-                  <td className="gd-use">{ use }</td>
+                  <td className="gd-use">
+                    { kind ? <><strong>{ kind }.</strong>{ ' ' }</> : null }{ use }
+                    { see ? <span className="gd-seeit">See it in { see.map((part, i) => <React.Fragment key={ part }>{ i > 0 ? ', ' : '' }<a href={ href('Components', part) }>{ part }</a></React.Fragment>) }</span> : null }
+                  </td>
                 </tr>
               );
             }) }
@@ -240,12 +285,30 @@ export default function Spacing() {
         </table>
       </div>
 
+      <p className="gd-note">
+        8 is the default: when nothing says otherwise, two related things are 8 apart, and every other step is 8
+        halved, doubled, or half way between two doublings.
+      </p>
+
+      <h3 className="gd-h3">Each Step, in a Real Part</h3>
+      <p className="gd-p">
+        One NURVUS part for each step, with that space hatched on it. The number under each is measured on the part
+        as this page draws it, in this theme and at your text size. Each links to the part&apos;s own page.
+      </p>
+      <StepsSeen />
+      <p className="gd-note">
+        48 and 64 are page steps, not part steps: this site puts 48 above its footer and leaves 64 under the last
+        thing on every page. Every part&apos;s spaces, measured:{' '}
+        <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>.
+      </p>
+
       <h2 className="gd-h2">Spacing by Relationship</h2>
       <p className="gd-p">
         Space says how related things are: things close together read as one group, things further apart as separate
         (the Gestalt law of proximity). So the space between two things is not picked by eye. Ask how related they are,
         and the answer is one of four steps:
       </p>
+      <Gestalt />
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
           <thead><tr><th>Space</th><th>How related</th><th>What it says</th><th>For example</th></tr></thead>
@@ -261,6 +324,20 @@ export default function Spacing() {
           </tbody>
         </table>
       </div>
+      <h3 className="gd-h3">The Steps, Drawn</h3>
+      <p className="gd-p">Two of the commonest, right and wrong side by side. Each hatched band is a space at its true size.</p>
+      { TIERS_DRAWN.map((r) => (
+        <section key={ r.id } className="gd-rule" data-rule={ r.id }>
+          <p className="gd-p">{ r.rule }</p>
+          <figure className="gd-rule-demo">
+            <div className="gd-rule-sides">
+              <RuleSide ok title={ r.right.title } note={ r.right.note }>{ r.right.draw }</RuleSide>
+              <RuleSide ok={ false } title={ r.wrong.title } note={ r.wrong.note }>{ r.wrong.draw }</RuleSide>
+            </div>
+          </figure>
+        </section>
+      )) }
+
       <h3 className="gd-h3">Three Rules</h3>
       <p className="gd-p">
         Each is drawn under it, right and wrong side by side. As in the Worked Example below, a hatched band is a
@@ -342,14 +419,6 @@ export default function Spacing() {
         page&apos;s address, so a reload or a shared link keeps them.
       </p>
       <SpacingSandbox />
-
-      <h2 className="gd-h2">Why 4 and 8</h2>
-      <ul className="gd-list">
-        <li><strong>Fewer decisions.</strong> Ten steps instead of any number: no more "is this 14 or 15?".</li>
-        <li><strong>It divides cleanly.</strong> 8 halves to 4 and 2, always whole pixels. A 10px scale halves to 5 and 2.5.</li>
-        <li><strong>Sharp on every screen.</strong> At 1.5× a 4px step is 6px; a 5px step would be a blurry 7.5px.</li>
-        <li><strong>What teams already know.</strong> Material (8dp), GitHub Primer, IBM Carbon, Shopify Polaris and Tailwind all use the same family: 8 with halves of 4.</li>
-      </ul>
 
       <h2 className="gd-h2">Corners</h2>
       <div className="gd-radii">

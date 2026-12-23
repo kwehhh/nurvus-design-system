@@ -96,6 +96,11 @@ export default function Proportion() {
   return (
     <div className="dx-page gd pr">
       <h1 className="dx-page-title">Proportion</h1>
+      <p className="pr-kicker">The Grid. A digital frontier.</p>
+      <p className="pr-kicker-line">
+        Picture every button, row and card as traffic on one highway, all in the same lanes. The lanes are 8px wide.
+        This page is the map.
+      </p>
       <p className="dx-lede">
         How big things are next to each other. The <a href={ href('Foundations', 'Spacing') }>8px grid</a> sets every
         size; the golden ratio is a check on one kind of size, the height of a row that holds a line of text. Every

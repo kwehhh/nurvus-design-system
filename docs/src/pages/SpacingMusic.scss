@@ -1,0 +1,337 @@
+// Foundations › Spacing: the steps as music, each step in a real part, and the laws of grouping (SpacingMusic.jsx).
+// Theme roles only. Every space here is a step.
+
+$hatch: repeating-linear-gradient(135deg, color-mix(in srgb, var(--nv-accent) 28%, transparent) 0 2px, transparent 2px 6px);
+
+.sm-small { color: var(--nv-text-muted); font-size: 12px; font-weight: 400; }
+
+.sm-neck,
+.sm-keys,
+.sm-played,
+.sm-seen,
+.sm-law {
+  margin: var(--space--16) 0 0;
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-bg);
+
+  figcaption {
+    padding: var(--space--16);
+    border-top: 1px solid var(--nv-border);
+    color: var(--nv-text-muted);
+    font-size: 14px;
+
+    strong { color: var(--nv-text); }
+  }
+}
+
+.sm-kinds {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space--8);
+  margin: 0 0 var(--space--8);
+  padding: 0;
+  list-style: none;
+
+  &:last-child { margin-bottom: 0; }
+}
+
+// --- The neck: 64px cut into full, half and quarter steps, at four times its size (256px).
+.sm-neck-strings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space--8);
+  padding: var(--space--16);
+  overflow-x: auto;
+}
+
+.sm-string { display: flex; align-items: center; gap: var(--space--16); }
+
+// A phone: each string's name over its frets, so the 256px neck fits a 320 screen.
+@media (max-width: 760px) {
+  .sm-string { flex-direction: column; align-items: flex-start; gap: var(--space--4); }
+  .sm-string-name { flex-direction: row; gap: var(--space--8); width: auto; align-items: baseline; }
+  .sm-string-ruler .sm-string-name { display: none; }
+}
+
+.sm-string-name {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 6rem;
+  color: var(--nv-text);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.sm-string-px { color: var(--nv-text-muted); font-family: var(--nv-font-mono); font-size: 12px; font-weight: 400; line-height: 16px; }
+
+.sm-frets { display: flex; flex: none; }
+
+.sm-fret {
+  flex: none;
+  box-sizing: border-box;
+  height: var(--space--32);
+  border-right: 1px solid var(--nv-bg);
+  background: var(--nv-accent);
+
+  &:nth-child(even) { background: color-mix(in srgb, var(--nv-accent) 45%, var(--nv-bg)); }
+  &:first-child { border-radius: var(--radius--4) 0 0 var(--radius--4); }
+  &:last-child { border-right: 0; border-radius: 0 var(--radius--4) var(--radius--4) 0; }
+}
+
+.sm-ruler {
+  position: relative;
+  width: calc(var(--space--64) * 4);
+  height: var(--space--16);
+}
+
+.sm-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--nv-text-muted);
+  font-family: var(--nv-font-mono);
+  font-size: 11px;
+  line-height: 16px;
+
+  &:first-child { transform: none; }
+  &:last-child { transform: translateX(-100%); }
+}
+
+// --- The keyboard: white keys double, black keys sit half way.
+.sm-keys-row {
+  display: flex;
+  padding: var(--space--16);
+  overflow-x: auto;
+}
+
+.sm-key {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space--4);
+  box-sizing: border-box;
+  max-width: 7rem;
+  height: 9rem;
+  padding: var(--space--12) var(--space--4);
+  border: 1px solid var(--nv-border-strong);
+  border-left-width: 0;
+  background: var(--nv-surface);
+
+  &:first-child { border-left-width: 1px; border-radius: var(--radius--8) 0 0 var(--radius--8); }
+  &:last-child { border-radius: 0 var(--radius--8) var(--radius--8) 0; }
+  &[data-root] { background: var(--nv-accent-soft); }
+  &[data-root] .sm-key-note { color: var(--nv-accent); font-weight: 600; }
+}
+
+.sm-key-bar { flex: none; height: var(--space--12); border-radius: var(--radius--4); background: var(--nv-accent); }
+.sm-key-num { color: var(--nv-text); font-size: 16px; font-weight: 600; line-height: 24px; }
+.sm-key-note { color: var(--nv-text-muted); font-size: 12px; line-height: 16px; }
+
+// The black key between this white key and the next one.
+.sm-key-black {
+  position: absolute;
+  z-index: 1;
+  top: -1px;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2rem;
+  height: 4rem;
+  padding-bottom: var(--space--8);
+  border-radius: 0 0 var(--radius--4) var(--radius--4);
+  background: var(--nv-text);
+  transform: translateX(50%);
+
+  .sm-key-num { color: var(--nv-bg); font-size: 14px; line-height: 20px; }
+}
+
+// --- The five most played.
+.sm-played-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space--8);
+  margin: 0;
+  padding: var(--space--16);
+  list-style: none;
+}
+
+.sm-played-row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) 7.5rem;
+  align-items: center;
+  gap: var(--space--12);
+  color: var(--nv-text-muted);
+  font-size: 14px;
+
+  &[data-five] { color: var(--nv-text); }
+  &[data-five] .sm-played-step { font-weight: 600; }
+}
+
+.sm-played-step { font-family: var(--nv-font-mono); text-align: right; }
+.sm-played-track { display: block; }
+
+.sm-played-bar {
+  display: block;
+  min-width: 2px;
+  height: var(--space--12);
+  border-radius: var(--radius--4);
+  background: color-mix(in srgb, var(--nv-text) 24%, transparent);
+
+  [data-five] & { background: var(--nv-accent); }
+}
+
+.sm-played-count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+// --- Each step in a real part.
+.sm-seen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space--16);
+  margin-top: var(--space--16);
+}
+
+.sm-seen {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+
+  figcaption {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space--4);
+  }
+}
+
+.sm-seen-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 7rem;
+  padding: var(--space--16);
+
+  > :not(.sm-seen-band) { max-width: 100%; }
+  > .panel, > .timeline, > .callout, > .text-field, > .empty-state { flex: 1; min-width: 0; }
+}
+
+// The measured space: hatched, with a line at each end so a 2px one still shows.
+.sm-seen-band {
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  min-width: 1px;
+  min-height: 1px;
+  outline: 1px solid var(--nv-accent);
+  background: $hatch, color-mix(in srgb, var(--nv-accent) 18%, transparent);
+  pointer-events: none;
+}
+
+.sm-seen-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space--8);
+  font-family: var(--nv-font-mono);
+}
+
+// --- The laws of grouping.
+.sm-laws {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--space--16);
+  margin-top: var(--space--16);
+}
+
+.sm-law {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+
+  figcaption { display: flex; flex: 1; flex-direction: column; gap: var(--space--4); }
+}
+
+.sm-law-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space--32);
+  height: 10rem;
+  padding: var(--space--16);
+}
+
+.sm-dot {
+  flex: none;
+  width: var(--space--24);
+  height: var(--space--24);
+  border-radius: 50%;
+  background: var(--nv-accent);
+}
+
+// Proximity: two clusters of six, 4 apart inside, 32 between.
+.sm-cluster {
+  display: grid;
+  grid-template-columns: repeat(2, var(--space--24));
+  gap: var(--space--4);
+}
+
+// Similarity: every dot 8 from the next both ways; only the shape and the colour change by row.
+.sm-rows { display: flex; flex-direction: column; gap: var(--space--8); }
+.sm-row { display: flex; gap: var(--space--8); }
+.sm-row[data-kind="square"] .sm-dot { border-radius: var(--radius--4); background: color-mix(in srgb, var(--nv-text) 32%, transparent); }
+
+// Closure: four corners of a box that is not drawn.
+.sm-closure {
+  display: grid;
+  grid-template-columns: repeat(2, var(--space--32));
+  gap: var(--space--32);
+
+  span {
+    width: var(--space--32);
+    height: var(--space--32);
+    box-sizing: border-box;
+    border: 4px solid var(--nv-accent);
+  }
+
+  span:nth-child(1) { border-right: 0; border-bottom: 0; border-top-left-radius: var(--radius--12); }
+  span:nth-child(2) { border-left: 0; border-bottom: 0; border-top-right-radius: var(--radius--12); }
+  span:nth-child(3) { border-right: 0; border-top: 0; border-bottom-left-radius: var(--radius--12); }
+  span:nth-child(4) { border-left: 0; border-top: 0; border-bottom-right-radius: var(--radius--12); }
+}
+
+// --- The tiers, drawn: a column whose spaces are hatched at their true height.
+.sm-form {
+  display: flex;
+  flex-direction: column;
+  max-width: 18rem;
+}
+
+.sm-form-label { color: var(--nv-text); font-size: 14px; font-weight: 600; line-height: 20px; }
+.sm-title { color: var(--nv-text); font-size: 16px; line-height: 24px; }
+.sm-sub { color: var(--nv-text-muted); font-size: 14px; line-height: 20px; }
+
+.sm-down {
+  position: relative;
+  display: block;
+  flex: none;
+  background: $hatch;
+
+  .gd-rule-num {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + var(--space--8));
+    transform: translateY(-50%);
+  }
+}
+
+// The default step's mark in The Scale.
+.gd-scale .sm-root { margin-left: var(--space--8); vertical-align: 1px; }
+.gd-seeit { display: block; margin-top: var(--space--4); font-size: 12px; }

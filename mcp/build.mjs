@@ -134,6 +134,7 @@ try {
   const PAGES = [
     ['react', 'React', 'ReactGuide', ['Guides', 'React'], 'Install, render, state, themes, TypeScript'],
     ['respawn', 'Respawn', 'RespawnGuide', ['Respawn'], 'Every component as plain DOM, no React'],
+    ['react-native', 'React Native', 'NativeGuide', ['Guides', 'React Native'], 'iPhone and Android: @nurvus/native, the same parts and props; install, themes, fonts, what differs from the web'],
     ['compatibility', 'Compatibility', 'Compatibility', ['Guides', 'Compatibility'], 'Frameworks, browsers, bundlers, server rendering'],
     ['bundle-size', 'Bundle Size', 'BundleSize', ['Guides', 'Bundle size'], 'À la carte: your app downloads only the parts it imports: what it saves, how, and why'],
     ['applying-a-theme', 'Applying a Theme', 'ApplyingTheme', ['Themes', 'Applying a theme'], 'Default, switching, loading, nesting'],
@@ -141,7 +142,7 @@ try {
     ['spacing-and-sizes', 'Spacing and Sizes', 'SpacingSizes', ['Foundations', 'Spacing and sizes'], 'Every component part\'s height, padding, gap and corners; each number off the scale, and why'],
     ['corners', 'Corners', 'Corners', ['Foundations', 'Corners'], 'Rounded corners: the scale, how they grow with size, nested corners (outer less the gap) and when the gap is bigger'],
     ['typography', 'Typography', 'Typography', ['Foundations', 'Typography'], 'Inter, the type scale, Text and Title'],
-    ['proportion', 'Proportion', 'Proportion', ['Foundations', 'Proportion'], 'The golden ratio, heights from a line, the 4px grid\'s own ratios'],
+    ['proportion', 'Proportion', 'Proportion', ['Foundations', 'Proportion'], 'The golden ratio, heights from a line, the 8px grid\'s own ratios'],
     ['brand', 'Brand', 'Brand', ['Foundations', 'Brand'], 'The logo, its colors and letters, how it moves, the backgrounds'],
     ['writing', 'Writing', 'Writing', ['Patterns', 'Writing'], 'Word choices: Title Case, Remove not Delete, confirms, messages'],
     ['actions', 'Actions', 'Actions', ['Patterns', 'Actions'], 'Where buttons go: the way out first, the action at the end; removes, confirms, sheets; 8 between buttons in a row'],

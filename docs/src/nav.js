@@ -32,6 +32,7 @@ export function navSections(framework = 'react') {
       items: [
         { name: 'React', href: href('Guides', 'React'), hint: 'Install, render, state, themes, TypeScript' },
         { name: 'Respawn', href: href('Respawn'), hint: 'Every component as plain DOM, no React' },
+        { name: 'React Native', href: href('Guides', 'React Native'), hint: 'iPhone and Android: @nurvus/native, the same parts and props' },
         // John, 18 Dec 2026: "Supported Libraries" over React and Respawn read as confusing. The two ways in first, then
         // what NURVUS works with and what it weighs, under a hairline.
         { name: 'Compatibility', href: href('Guides', 'Compatibility'), hint: 'Frameworks, browsers, bundlers, server rendering', divider: true },
@@ -47,14 +48,14 @@ export function navSections(framework = 'react') {
       name: 'Foundations',
       items: [
         { name: 'Brand', href: href('Foundations', 'Brand'), hint: 'The logo, its files and letters, and how it moves' },
-        { name: 'Spacing', href: href('Foundations', 'Spacing'), hint: '4px base, 8px rhythm' },
+        { name: 'Spacing', href: href('Foundations', 'Spacing'), hint: 'An 8px grid with 4px half steps' },
         // 16 Dec 2026 (John, of "On this page" measured: "I want to document or keep track of current spacing and sizes").
         { name: 'Spacing and Sizes', href: href('Foundations', 'Spacing and sizes'), hint: 'Every component part\'s height, padding, gap and corners, measured' },
         // 19 Dec 2026 (John, of two articles on nested corners: "can we add a page for this about rounded corners").
         { name: 'Corners', href: href('Foundations', 'Corners'), hint: 'Rounded corners: the scale, how they grow with size, nested corners (outer less the gap)' },
         { name: 'Typography', href: href('Foundations', 'Typography'), hint: 'Inter, the type scale, Text and Title' },
         // 14 Dec 2026 (John: "add a spot on NURVUS"): the golden ratio, the grid's own ratios, others worth knowing.
-        { name: 'Proportion', href: href('Foundations', 'Proportion'), hint: 'The golden ratio, heights from a line, the 4px grid\'s own ratios' },
+        { name: 'Proportion', href: href('Foundations', 'Proportion'), hint: 'The golden ratio, heights from a line, the 8px grid\'s own ratios' },
         { name: 'Icons', href: href('Foundations', 'Icons'), hint: 'The NURVUS icon set, sized in em' },
         { name: 'Animated Type', href: href('Foundations', 'Animated type'), hint: 'Variable weight, letter by letter, shine, neon' },
         // Local dev server only (demo.js): never on the live site.

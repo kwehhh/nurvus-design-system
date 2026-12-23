@@ -9,13 +9,14 @@ const ROWS = [
   { key: 'html', what: 'No framework (plain HTML and JavaScript)', level: 'full', how: '<script src=".../dist/respawn.js">', note: 'The Respawn build works on any page: window.nurvusRespawn has every component.' },
   { key: 'ts', what: 'TypeScript', level: 'full', how: "import type { ButtonProps } from '@nurvus/ui'", note: 'Types ship with the package, for both React and Respawn.' },
   { key: 'other', what: 'Vue, Svelte, Angular, Solid and others', level: 'styles', how: "@nurvus/ui/nurvus.css + themes/<id>.css", note: 'The themes, the CSS and the theme API (@nurvus/ui/theme). No components wrapped for these frameworks yet; the Respawn elements can be mounted by hand.' },
-  { key: 'native', what: 'React Native, iOS, Android, design tools', level: 'colors', how: "@nurvus/ui/themes/<id>.json", note: 'The theme colors as data: the same files the CSS is built from.' },
+  { key: 'native', what: 'React Native (iPhone, Android)', level: 'native', how: "import { Button } from '@nurvus/native'", note: 'The same parts, props, themes and sizes, drawn with React Native views; not every part yet (Get Started › React Native). Design tools take the theme colors as data: @nurvus/ui/themes/<id>.json.' },
 ];
 
 const LEVEL = {
   full: <Tag tone="success">Full</Tag>,
   styles: <Tag tone="info">Themes and styles</Tag>,
   colors: <Tag tone="info">Colors</Tag>,
+  native: <Tag tone="info">Its own package</Tag>,
   pieces: <Tag tone="success">Only what you import</Tag>,
   script: <Tag tone="warning">Script only</Tag>,
   untested: <Tag tone="warning">Not tested</Tag>,
