@@ -11,6 +11,7 @@ import nether from './nether.json';
 import netherNeon from './nether-neon.json';
 import outworld from './outworld.json';
 import arcane from './arcane.json';
+import desktop95 from './desktop-95.json';
 import rolesJson from './roles.json';
 import lookJson from './look.json';
 
@@ -73,7 +74,7 @@ export interface ThemeRoleInfo {
 }
 
 /** All themes, in display order (light first). */
-export const themes: Theme[] = ([apolloWhite, dopamine, paper, newsprint, tokyoNeon, nether, netherNeon, outworld, arcane] as Theme[])
+export const themes: Theme[] = ([apolloWhite, dopamine, paper, newsprint, desktop95, tokyoNeon, nether, netherNeon, outworld, arcane] as Theme[])
   .sort((a, b) => a.order - b.order);
 
 /** The theme a page gets with no data-theme attribute at all. */

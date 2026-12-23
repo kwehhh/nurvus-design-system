@@ -199,6 +199,75 @@
   --nv-raised: #FFFFFF;
 }
 
+/* Desktop 95: Raised. Pressed. Square. (light, demo) */
+[data-theme="desktop-95"] {
+  color-scheme: light;
+  --nv-theme-id: desktop-95;
+  --nv-bg: #FFFFFF;
+  --nv-bg-alt: #F4F4F4;
+  --nv-bg-deep: #E8E8E8;
+  --nv-surface: #C0C0C0;
+  --nv-surface-hover: #CFCFCF;
+  --nv-row-hover: #DCDCF0;
+  --nv-row-pressed: #C8C8E4;
+  --nv-border: #808080;
+  --nv-border-strong: #404040;
+  --nv-text: #000000;
+  --nv-text-muted: #303030;
+  --nv-text-subtle: #555555;
+  --nv-accent: #000080;
+  --nv-accent-fill: #000080;
+  --nv-on-accent: #FFFFFF;
+  --nv-accent-soft: rgba(0, 0, 128, 0.12);
+  --nv-selection: #C4D0F0;
+  --nv-cursor: #000080;
+  --nv-success: #006F00;
+  --nv-warning: #806000;
+  --nv-danger: #A00000;
+  --nv-danger-fill: #C00000;
+  --nv-on-danger: #FFFFFF;
+  --nv-info: #000080;
+  --nv-syntax-comment: #606060;
+  --nv-syntax-keyword: #800080;
+  --nv-syntax-function: #000080;
+  --nv-syntax-tag: #800000;
+  --nv-syntax-attr: #806000;
+  --nv-syntax-string: #006F00;
+  --nv-syntax-number: #A04000;
+  --nv-chart-single: #000080;
+  --nv-chart-1: #000080;
+  --nv-chart-2: #006F00;
+  --nv-chart-3: #C00000;
+  --nv-chart-4: #800080;
+  --nv-chart-area: #000080;
+  --nv-progress-from: #000080;
+  --nv-progress-to: #10589C;
+  --nv-progress-highlight-from: #000080;
+  --nv-progress-highlight-to: #800080;
+  --nv-accent-press: #000000;
+  --nv-danger-press: #000000;
+  --nv-raised: #FFFFFF;
+  --nv-font-sans: 'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nv-font-ui: 'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nv-corners: 0;
+  --nv-bevel-face: #C0C0C0;
+  --nv-bevel-face-hover: #CFCFCF;
+  --nv-on-bevel: #000000;
+  --nv-bevel-edge: transparent;
+  --nv-bevel-raised: inset -1px -1px 0 #0A0A0A, inset 1px 1px 0 #FFFFFF, inset -2px -2px 0 #808080, inset 2px 2px 0 #DFDFDF;
+  --nv-bevel-pressed: inset -1px -1px 0 #FFFFFF, inset 1px 1px 0 #0A0A0A, inset -2px -2px 0 #DFDFDF, inset 2px 2px 0 #808080;
+  --nv-bevel-field: inset -1px -1px 0 #FFFFFF, inset 1px 1px 0 #808080, inset -2px -2px 0 #DFDFDF, inset 2px 2px 0 #0A0A0A;
+  --nv-bevel-default: 0 0 0 1px #0A0A0A, inset -1px -1px 0 #0A0A0A, inset 1px 1px 0 #FFFFFF, inset -2px -2px 0 #808080, inset 2px 2px 0 #DFDFDF;
+  --nv-bevel-frame: 3px;
+  --nv-title-bar: linear-gradient(90deg, #000080, #1077C0);
+  --nv-on-title-bar: #FFFFFF;
+  --nv-title-bar-on: 1;
+  --nv-title-bar-font: 'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --nv-title-bar-size: var(--nv-type-caption-size);
+  --nv-title-bar-line: var(--nv-type-caption-line);
+  --nv-title-bar-tracking: var(--nv-type-caption-tracking);
+}
+
 /* Tokyo Neon: Electric. Immersive. Futuristic. (dark, demo) */
 [data-theme="tokyo-neon"] {
   color-scheme: dark;

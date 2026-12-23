@@ -6,7 +6,11 @@
  * app from these packages (bundled, as any CSS import is), nothing from Google; a browser downloads only the alphabets
  * a page uses. Without it the system's own font is used instead. Added 18 Dec 2026 (John's rule: "one import that
  * loads Inter, so each app doesn't do it by hand").
+ *
+ * And the fonts a theme's look names (src/themes/look.json): Pixelify Sans (variable, 400 to 700), Desktop 95's. Open
+ * (SIL Open Font License), so a phone app can bundle it too. A browser downloads it only on a page that uses it.
  */
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource-variable/pixelify-sans/wght.css';

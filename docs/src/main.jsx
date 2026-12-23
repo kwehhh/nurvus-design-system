@@ -6,6 +6,8 @@ import ReactDOM from 'react-dom';
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
+// Desktop 95's pixel letters (its look's font: @nurvus/ui/fonts.css has it too), downloaded only when that theme is on.
+import '@fontsource-variable/pixelify-sans/wght.css';
 // The docs offer every theme, so they load all of them (an app loads only the ones it offers).
 import '@nurvus/ui/themes/all.css';
 import { THEME_STORAGE_KEY, THEME_CHANGE_EVENT } from '@nurvus/ui';

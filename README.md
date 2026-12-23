@@ -42,7 +42,7 @@ createRoot(document.getElementById('root')).render(<App />);
 ```
 
 ### Themes
-Nine themes ship with the package, each a complete palette of the same 41 role tokens (`--nv-bg`, `--nv-text`, `--nv-accent`, `--nv-syntax-keyword`…): **Apollo White**, **Dopamine**, **Paper** and **Newsprint** (light), **Tokyo Neon**, **Nether**, **Nether Neon**, **Outworld** and **Arcane** (dark). All are `demo` status while the colors mature.
+Ten themes ship with the package, each a complete palette of the same 41 role tokens (`--nv-bg`, `--nv-text`, `--nv-accent`, `--nv-syntax-keyword`…): **Apollo White**, **Dopamine**, **Paper**, **Newsprint** and **Desktop 95** (light), **Tokyo Neon**, **Nether**, **Nether Neon**, **Outworld** and **Arcane** (dark). All are `demo` status while the colors mature.
 
 No setup: import any component and the page is Apollo White, the only theme in the core CSS. **Every other theme is its own small file (about 1 KB) that an app loads only if it offers it:**
 
@@ -63,6 +63,8 @@ themes.map((t) => t.name); // every theme, for a picker
 
 Step by step (default, theme menu, no flash on reload, nesting, your own CSS): **Applying a theme** on the docs site (https://design.nurvus.ai/#/Themes/Applying%20a%20theme).
 
+A theme can also set a little of its look besides colour (`src/themes/look.json`): its **fonts** (the words, and what you press), its **corners** (times a number, 0 for square), a **bevel** (raised and pressed edges) and **title bars** on panels and dialogs. Each part is optional; a theme that leaves one out looks as NURVUS always has. Desktop 95 sets all four; its font, Pixelify Sans, comes in `@nurvus/ui/fonts.css`. @nurvus/native draws the same look from the same data.
+
 Themes nest (`<nav data-theme="tokyo-neon">` inside a light page), and your own CSS should use the role tokens, never raw hex. Theme files live in `src/themes/*.json`; `npm run build:tokens` turns them into CSS and checks every theme's WCAG contrast (a failing `stable` theme fails the build). Each theme has its own page on the docs site.
 
 ### Without React
@@ -81,6 +83,8 @@ Themes nest (`<nav data-theme="tokyo-neon">` inside a light page), and your own 
 - **`Icon`**: icons drawn for NURVUS on a 24-unit grid, in the text color, **1em by default** so an icon is as big as the text it sits in (`<Icon name="search" />`; `label` for an icon that stands alone). Names are typed (`IconName`); `ICONS` / `ICON_NAMES` list them. Same markup in `@nurvus/ui/respawn`.
 
 ### New, not yet released
+- **Themes can set their look, not only their colours** (`src/themes/look.json`): **fonts** (`sans` for the words, `ui` for buttons, a SegmentedControl's options and title bars), **corners** (every corner times a number: 1 as drawn, 0 square; circles and pills stay round), a **bevel** (primary, secondary and outline buttons and a SegmentedControl's options raised on the bevel's face and pressed in when pressed, the primary in a dark ring; a danger button keeps its red, raised; panels and dialogs raised; fields and checkboxes sunk; drawn inside the edge, so nothing moves) and **title bars** (a Panel's title row and a Modal's head become a bar across the top). Every part is optional and design data, so the web and @nurvus/native draw it alike; a theme without it gets no new tokens and looks as it did (the nine themes are pixel for pixel the same). Themes › More Than Color lists them. `themeLook` and the `ThemeLook` type come from the package; in @nurvus/native, `corner()` and a theme's `look` and `bevelShadows` (inset boxShadows: React Native's new architecture).
+- **Desktop 95**, a light theme: a white page, grey windows with navy title bars, square corners, buttons raised off the page that sink when pressed, fields sunk into it, and pixel letters (**Pixelify Sans**, open, in `@nurvus/ui/fonts.css`). Every contrast check passes. A phone app loads Pixelify Sans itself (expo-font) and gives it to NurvusProvider as `fonts={ { sans, ui } }`.
 - Docs: the spacing scale is named **an 8px grid with 4px half steps** (it was "a 4px base with an 8px rhythm"). No number changes: 8 is the full step most gaps take, 4 the half step between.
 - Docs: **Patterns › Actions, rule 10: buttons in a row sit 8 apart**, box to box, whatever their type, so a ghost's hover fill never touches its neighbour; the gap goes on the row, not on each button. A `flush` ghost hangs its padding off both sides, so in a row only the last may be flush, with its hanging padding given back on the inner side. Two rows drawn with each button's box in dashes and the space between read from the page. **Button › The rules** says the same, and Button's own example rows are 8 apart (two were 12, two rows of ghosts 4). A Modal's and a Sheet's `footer` keep their own 12 between their two buttons.
 - **`SegmentedControl`**: a choice that is not the chosen one shows the pointer and a **press** in every theme: the text's wash at 8%, then 14%, as a ghost Button (hover was `surface-hover`, hard to see on a dark or a paper track, and a press showed nothing). The chosen one keeps its fill. Docs: the React | React Native | Respawn switch above a component's title takes the same two washes (it changed only its words' colour).

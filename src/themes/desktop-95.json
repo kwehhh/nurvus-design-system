@@ -1,0 +1,87 @@
+{
+  "id": "desktop-95",
+  "name": "Desktop 95",
+  "mode": "light",
+  "status": "demo",
+  "order": 5,
+  "keywords": "Raised. Pressed. Square.",
+  "summary": "A white page, grey windows with navy title bars, and buttons that press in.",
+  "description": "The desktop computers of the mid-nineties. Grey windows with navy title bars, square corners, buttons raised off the page that sink when you press them, fields sunk into it, and pixel letters (Pixelify Sans). The page itself stays white, so a screen of it still reads as a page.",
+  "bestFor": "Playful tools, retro looks, and apps that want to feel like the desktops of the time.",
+  "showcase": {
+    "label": "text-subtle",
+    "title": "text",
+    "tagline": "text-subtle",
+    "swatches": [
+      "accent",
+      "surface",
+      "syntax-keyword",
+      "syntax-string",
+      "danger"
+    ]
+  },
+  "colors": {
+    "bg": "#FFFFFF",
+    "bg-alt": "#F4F4F4",
+    "bg-deep": "#E8E8E8",
+    "surface": "#C0C0C0",
+    "surface-hover": "#CFCFCF",
+    "row-hover": "#DCDCF0",
+    "row-pressed": "#C8C8E4",
+    "border": "#808080",
+    "border-strong": "#404040",
+    "text": "#000000",
+    "text-muted": "#303030",
+    "text-subtle": "#555555",
+    "accent": "#000080",
+    "accent-fill": "#000080",
+    "on-accent": "#FFFFFF",
+    "accent-soft": "rgba(0, 0, 128, 0.12)",
+    "selection": "#C4D0F0",
+    "cursor": "#000080",
+    "success": "#006F00",
+    "warning": "#806000",
+    "danger": "#A00000",
+    "danger-fill": "#C00000",
+    "on-danger": "#FFFFFF",
+    "info": "#000080",
+    "syntax-comment": "#606060",
+    "syntax-keyword": "#800080",
+    "syntax-function": "#000080",
+    "syntax-tag": "#800000",
+    "syntax-attr": "#806000",
+    "syntax-string": "#006F00",
+    "syntax-number": "#A04000",
+    "chart-single": "#000080",
+    "chart-1": "#000080",
+    "chart-2": "#006F00",
+    "chart-3": "#C00000",
+    "chart-4": "#800080",
+    "chart-area": "#000080",
+    "progress-from": "#000080",
+    "progress-to": "#10589C",
+    "progress-highlight-from": "#000080",
+    "progress-highlight-to": "#800080"
+  },
+  "look": {
+    "fonts": {
+      "sans": "'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      "ui": "'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    },
+    "corners": 0,
+    "bevel": {
+      "face": "#C0C0C0",
+      "faceHover": "#CFCFCF",
+      "ink": "#000000",
+      "light": "#FFFFFF",
+      "lightInner": "#DFDFDF",
+      "dark": "#0A0A0A",
+      "darkInner": "#808080"
+    },
+    "titleBar": {
+      "from": "#000080",
+      "to": "#1077C0",
+      "text": "#FFFFFF"
+    }
+  }
+}
