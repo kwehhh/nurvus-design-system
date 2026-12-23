@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anchor and Calendar (React) · size watchers · stress</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="/vendor/react/react.production.min.js"></script>
+<script src="/vendor/react-dom/react-dom.production.min.js"></script>
+<script>window.react = window.React; window['react-dom'] = window.ReactDOM; // the names dist/index.js asks for</script>
+<script src="/dist/index.js"></script>
+<script>
+  // Anchor and Calendar each make a size watcher (ResizeObserver) in an effect that runs again when what they show
+  // changes: Anchor on its labels and links, Calendar on `view`. window.toggle() changes exactly that, and the size of
+  // what is watched, in one go, as the ImageViewer's layers did (22 Dec 2026): Anchor gets longer labels and more of
+  // them in a narrower box; Calendar goes week ↔ auto in a box that goes narrow ↔ wide.
+  // ?part=anchor | calendar. ?old-watcher: the page itself also makes a new watcher on the part at each change and
+  // makes what it watches taller each time it is told (the calibration: a watcher that does warn).
+  const h = React.createElement;
+  const Q = new URLSearchParams(location.search);
+  const PART = Q.get('part') || 'anchor';
+  const OLD = Q.has('old-watcher');
+  window.addEventListener('error', (e) => console.error(e.message)); // a ResizeObserver loop is an error event, not thrown
+  const SHORT = ['Intro', 'Props', 'Examples', 'Notes'];
+  const LONG = ['Introduction to the Component and When to Use It', 'Every Prop, With Its Type and Default', 'Examples for React, Respawn and React Native', 'Accessibility Notes', 'Design Decisions and Their Reasons', 'Sizes and Spacing', 'Change Log'];
+  function App() {
+    const [on, setOn] = React.useState(false);
+    const box = React.useRef(null);
+    React.useEffect(() => { window.toggle = () => setOn((v) => !v); }, []);
+    React.useLayoutEffect(() => {
+      if (!OLD) return undefined;
+      // It watches the box and makes the box a pixel taller each time it is told: told again in the same frame, the browser warns.
+      let n = 0;
+      const watch = new ResizeObserver(() => { n += 1; if (n < 4) box.current.style.height = `${box.current.offsetHeight + 1}px`; });
+      watch.observe(box.current);
+      return () => watch.disconnect();
+    }, [on]);
+    const part = PART === 'anchor'
+      ? h(ui.Anchor, { title: 'On this page', items: (on ? LONG : SHORT).map((label, i) => ({ label, href: `#s${i}` })) })
+      : h(ui.Calendar, { view: on ? 'week' : 'auto', month: '2026-12', today: '2026-12-22', value: '2026-12-22', onChange: () => {} });
+    return h('div', { ref: box, id: 'box', style: { width: PART === 'anchor' ? (on ? '140px' : '260px') : (on ? '250px' : '380px') } }, part);
+  }
+  ReactDOM.render(h(App), document.getElementById('app'));
+</script>
+</body>
+</html>

@@ -42,6 +42,10 @@ The measurements go in the report beside each test (`longest: frame … ms, time
     **WebKit 80–119 ms (as an iPhone, up to 217 ms): known**, from the huge picture's first drawing, not the copy;
     marked `test.fail` until fixed. Chrome the same, smaller (37–58 ms in 10 runs): held to 100 ms
     till then.
+- `stress/size-watchers.spec.mjs` (page `size-watchers-react.html`): Anchor and Calendar each make a new size watcher
+  when what they show changes, as the ImageViewer did when it warned. What they show and their size changed together 20
+  times: 0 ResizeObserver loops in all four browsers, 3 runs each (22 Dec 2026), so they were left as they are. Its twin,
+  a watcher that makes what it watches taller each time it is told, warns 62 to 126 times.
 
 ## Known, to be found out
 
