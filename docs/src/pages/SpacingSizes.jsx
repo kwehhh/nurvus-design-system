@@ -195,8 +195,6 @@ export const PARTS = GROUPS.flatMap((g) => g.parts);
 const spacingLink = <a href={ href('Foundations', 'Spacing') }>Spacing</a>;
 const rules = <>{ spacingLink }, What the Rules Turned Up</>;
 export const OFF_SCALE = [
-  { id: 'button-medium-sides', where: 'Button medium, at the sides', at: { 'button-medium:left': 14, 'button-medium:right': 14 }, refs: { 'button-medium:height': 40 }, kind: 'kept', why: (v) => <>Inside a control the height is what sits on the grid ({ v('button-medium:height') }); the padding is what that leaves the label. { rules }.</> },
-  { id: 'button-mini-sides', where: 'Button mini, at the sides', at: { 'button-mini:left': 10, 'button-mini:right': 10 }, refs: { 'button-mini:height': 24 }, kind: 'kept', why: (v) => <>The same, at { v('button-mini:height') }. { rules }.</> },
   { id: 'table-cell-ends', where: 'Table cell, above and below', at: { 'table-cell:top': 10, 'table-cell:bottom': 10 }, refs: { 'table-cell:line': 20 }, kind: 'kept', why: (v) => <>Its { v('table-cell:line') } line in a { v('table-cell:height', 'table-cell:rule') } row. { rules }.</> },
   { id: 'tag', where: 'Tag, above and below, and so its height', at: { 'tag:top': 1, 'tag:bottom': 1, 'tag:height': 22 }, refs: { 'tag:edge': 1, 'tag:line': 18 }, kind: 'follows', why: (v) => <>A { v('tag:edge') } edge, { v('tag:top') } of padding, its { v('tag:line') } line, then { v('tag:bottom') } and { v('tag:edge') }: { v('tag:height') }, Tag&apos;s height.</> },
   { id: 'table-row', where: 'Table row', at: { 'table-cell:height': 41 }, refs: { 'table-cell:rule': 1 }, kind: 'follows', why: (v) => <>{ v('table-cell:height', 'table-cell:rule') }, and the { v('table-cell:rule') } rule under it.</> },
@@ -530,8 +528,8 @@ export default function SpacingSizes() {
           <h2 className="gd-h2">{ g.title }</h2>
           <p className="ss-scale">
             { i === 0
-              ? <>Heights on the 4px grid; a control&apos;s is one of Button&apos;s, { CONTROL_HEIGHTS.join(', ') }.</>
-              : <>Heights on the 4px grid; one in <span className="ss-content">grey</span> is its content&apos;s, not held to it; a dash, a box as tall as what is put in it.</> }
+              ? <>Heights on the grid&apos;s half steps (multiples of 4); a control&apos;s is one of Button&apos;s, { CONTROL_HEIGHTS.join(', ') }.</>
+              : <>Heights on the grid&apos;s half steps (multiples of 4); one in <span className="ss-content">grey</span> is its content&apos;s, not held to it; a dash, a box as tall as what is put in it.</> }
             { ' ' }Spacing: { SPACE.join(', ') }. Corners: square, { CORNERS.slice(1).join(', ') }, round.
           </p>
           { server

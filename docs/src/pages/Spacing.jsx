@@ -212,8 +212,8 @@ export default function Spacing() {
     <div className="dx-page gd">
       <h1 className="dx-page-title">Spacing</h1>
       <p className="dx-lede">
-        One scale for every gap, margin and padding: a <strong>4px base</strong> with an <strong>8px rhythm</strong>,
-        plus one 2px half-step. Spacing is the same in every theme. The tokens are in <strong>rem</strong>, so spacing grows with
+        One scale for every gap, margin and padding: an <strong>8px grid</strong> with <strong>4px half steps</strong>,
+        plus one 2px step for hairline nudges. Like a scale in music: 8 is the full step most gaps take (8, 16, 24, 32, 48), and 4 is the half step between them (4, 12) for tight spots. Spacing is the same in every theme. The tokens are in <strong>rem</strong>, so spacing grows with
         the reader's text size: at the browser's default (1rem = 16px) the steps are the pixels below, 0.25rem apart.
       </p>
 
@@ -348,7 +348,7 @@ export default function Spacing() {
         <li><strong>Fewer decisions.</strong> Ten steps instead of any number: no more "is this 14 or 15?".</li>
         <li><strong>It divides cleanly.</strong> 8 halves to 4 and 2, always whole pixels. A 10px scale halves to 5 and 2.5.</li>
         <li><strong>Sharp on every screen.</strong> At 1.5× a 4px step is 6px; a 5px step would be a blurry 7.5px.</li>
-        <li><strong>What teams already know.</strong> Material (8dp), GitHub Primer, IBM Carbon, Shopify Polaris and Tailwind all use the 4px family.</li>
+        <li><strong>What teams already know.</strong> Material (8dp), GitHub Primer, IBM Carbon, Shopify Polaris and Tailwind all use the same family: 8 with halves of 4.</li>
       </ul>
 
       <h2 className="gd-h2">Corners</h2>

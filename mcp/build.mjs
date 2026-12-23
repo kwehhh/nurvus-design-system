@@ -137,7 +137,7 @@ try {
     ['compatibility', 'Compatibility', 'Compatibility', ['Guides', 'Compatibility'], 'Frameworks, browsers, bundlers, server rendering'],
     ['bundle-size', 'Bundle Size', 'BundleSize', ['Guides', 'Bundle size'], 'À la carte: your app downloads only the parts it imports: what it saves, how, and why'],
     ['applying-a-theme', 'Applying a Theme', 'ApplyingTheme', ['Themes', 'Applying a theme'], 'Default, switching, loading, nesting'],
-    ['spacing', 'Spacing', 'Spacing', ['Foundations', 'Spacing'], '4px base, 8px rhythm'],
+    ['spacing', 'Spacing', 'Spacing', ['Foundations', 'Spacing'], 'An 8px grid with 4px half steps'],
     ['spacing-and-sizes', 'Spacing and Sizes', 'SpacingSizes', ['Foundations', 'Spacing and sizes'], 'Every component part\'s height, padding, gap and corners; each number off the scale, and why'],
     ['corners', 'Corners', 'Corners', ['Foundations', 'Corners'], 'Rounded corners: the scale, how they grow with size, nested corners (outer less the gap) and when the gap is bigger'],
     ['typography', 'Typography', 'Typography', ['Foundations', 'Typography'], 'Inter, the type scale, Text and Title'],

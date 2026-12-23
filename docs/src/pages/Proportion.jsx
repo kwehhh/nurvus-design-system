@@ -97,7 +97,7 @@ export default function Proportion() {
     <div className="dx-page gd pr">
       <h1 className="dx-page-title">Proportion</h1>
       <p className="dx-lede">
-        How big things are next to each other. The <a href={ href('Foundations', 'Spacing') }>4px grid</a> sets every
+        How big things are next to each other. The <a href={ href('Foundations', 'Spacing') }>8px grid</a> sets every
         size; the golden ratio is a check on one kind of size, the height of a row that holds a line of text. Every
         number here is read from NURVUS&apos;s own tokens, and every drawing is to scale: 1px here is 1px of the design,
         at the default 16px text size.
@@ -156,7 +156,7 @@ export default function Proportion() {
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>How a Height Is Worked Out</h2>
       <p className="gd-p">
         <strong>From the line height</strong> of the text the row holds: not the font size, not the width.{ ' ' }
-        <strong>Multiply it by 1.618, then take the nearest step of the 4px grid.</strong> The shaded band is the line;
+        <strong>Multiply it by 1.618, then take the nearest half step of the grid (a multiple of 4).</strong> The shaded band is the line;
         the box around it is the row.
       </p>
       <figure className="pr-fig">
@@ -207,8 +207,8 @@ export default function Proportion() {
       </div>
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>Can We Keep the 4px Grid?</h2>
-      <Callout tone="success" title="Yes: keep the 4px grid, and use φ as a check">
-        Every size stays on the 4px grid with its 8px rhythm. φ is a test for one kind of size, a row or a control
+      <Callout tone="success" title="Yes: keep the 8px grid, and use φ as a check">
+        Every size stays on the 8px grid and its 4px half steps. φ is a test for one kind of size, a row or a control
         against the line it holds (line × 1.618, then the nearest 4), not a new grid: spacing and type keep their own
         ratios, below.
       </Callout>

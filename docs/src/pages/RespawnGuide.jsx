@@ -741,7 +741,7 @@ app.append(Layout({
   },
   {
     name: 'Layout',
-    about: 'Puts its children in a column or a row, with space from the 4px grid between them.',
+    about: 'Puts its children in a column or a row, with space from the 8px grid between them.',
     code: `import { Layout, Tag } from '@nurvus/ui/respawn';
 
 app.append(Layout({
