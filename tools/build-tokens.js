@@ -125,7 +125,7 @@ const value = (k, v) => (UNITLESS.has(k) ? v : PX.has(k) ? `${v}px` : rem(v));
 // map.get($tag-sizes, "large", "variants", "code"). A part with one size has no sizes (LanguageSwitcher, 21 Dec 2026):
 // its top-level numbers only.
 const scssMap = (o) => `(${Object.entries(o).map(([k, v]) => (v && typeof v === 'object' ? `"${k}": ${scssMap(v)}` : `${kebab(k)}: ${value(k, v)}`)).join(', ')})`;
-const metricsScss = ['Button', 'Menu', 'TextField', 'Slider', 'Modal', 'Tag', 'LanguageSwitcher', 'ImageViewer'].map((name) => {
+const metricsScss = ['Button', 'Menu', 'TextField', 'Slider', 'Modal', 'Tag', 'LanguageSwitcher', 'ImageViewer', 'Sheet'].map((name) => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/components', name, 'metrics.json'), 'utf8'));
   const prefix = kebab(name).replace(/^-/, '');
   const tops = Object.entries(m).filter(([k, v]) => typeof v === 'number').map(([k, v]) => `$${prefix}-${kebab(k)}: ${value(k, v)};\n`).join('');

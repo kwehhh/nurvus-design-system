@@ -3,12 +3,16 @@ import CONSTANT from '../constants';
 import { fieldId } from '../fieldId';
 import { dialogKeydown } from '../dialog';
 import { markScrolled, sheetOpened } from '../components/Sheet/behaviour';
+import metrics from '../components/Sheet/metrics.json';
 import { restackFooter, watchFooter } from '../stackFooter';
 import Button from './Button';
 import Title from './Title';
 import { spawn, Child, ElementProps } from './spawn';
 import { NurvusElement } from './update';
 import '../components/Sheet/Sheet.scss';
+
+// The Close beside the title on every sheet: which Button it is, from metrics.json (the one copy).
+const CLOSE = metrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; label: string };
 
 export interface SheetProps extends ElementProps {
   /** Shows it (it rises), or hides it (it drops away). */
@@ -89,7 +93,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
           className: 'sheet-head',
           children: [
             title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : { tag: 'span' },
-            Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => current.onClose?.() }),
+            Button({ type: CLOSE.type, tone: CLOSE.tone, size: CLOSE.size, icon: CLOSE.icon, 'aria-label': CLOSE.label, onClick: () => current.onClose?.() }),
           ],
         },
         body(children),

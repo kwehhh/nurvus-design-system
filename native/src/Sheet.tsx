@@ -4,6 +4,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
 import Footer from './footer';
 import shadows from './shared/shadows.json';
+import sheetMetrics from './shared/sheetMetrics.json';
 import { corner, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type SheetVariant = 'modal' | 'action';
@@ -18,7 +19,7 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
   title?: React.ReactNode;
   /** Its name for screen readers when it has no title ("Share this run"). */
   label?: string;
-  /** modal: a task in a sheet, up to 92% of the screen. action: a short list of actions. Both keep 24 under their content, inside what scrolls (22 Dec 2026). */
+  /** modal: a task in a sheet, up to 92% of the screen. action: a short list of actions. Both keep 16 under their content, as at their sides, inside what scrolls. */
   variant?: SheetVariant;
   /**
    * Where it comes in from. bottom: it rises from the foot. right: it slides in from the window's right edge, its
@@ -41,7 +42,7 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
 }
 
 // Sheet.scss: over everything, the page behind dimmed (black at 30%) and closing it on a press. At the foot: as wide as
-// the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides, 24 under the content, inside what scrolls
+// the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides, 16 under the content, inside what scrolls
 // with it, plus the phone's inset under its home bar (John, 22 Dec 2026: the 48 outside it cut rows off); a 1px edge but at the foot, 12 corners at the top, the
 // page colour, NURVUS's xl shadow; the handle 48 x 4, round, border-strong, 16 above the title; the title in the title
 // role, 16 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
@@ -61,6 +62,10 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * Close. Reads the phone's insets from react-native-safe-area-context's
  * SafeAreaProvider (an Expo app has one); without it, none.
  */
+// Sheet's sizes and its Close, copied from NURVUS's own file by machine (shared/sheetMetrics.json).
+const M = sheetMetrics;
+const CLOSE = sheetMetrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; label: string };
+
 export default function Sheet({ visible = false, onClose, title, label, variant = 'modal', side = 'bottom', children, footer, id, style, ...restProps }: SheetProps) {
   const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
@@ -107,31 +112,31 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
           style={ [
             { zIndex: 1, width: '100%', backgroundColor: colors.bg, borderColor: colors.border, borderWidth: 1, boxShadow: shadows.xl, transform: [move] } as ViewStyle,
             right
-              ? { maxWidth: 400, height: '100%', paddingTop: 16 + insets.top, paddingHorizontal: 16, paddingBottom: footer ? 16 + insets.bottom : 0, borderRightWidth: 0, borderTopLeftRadius: corner(12, themeLook), borderBottomLeftRadius: corner(12, themeLook) }
-              : { maxWidth: 640, maxHeight: height * 0.92, paddingTop: 8, paddingHorizontal: 16, paddingBottom: footer ? 24 + insets.bottom : 0, borderBottomWidth: 0, borderTopLeftRadius: corner(12, themeLook), borderTopRightRadius: corner(12, themeLook) },
+              ? { maxWidth: M.sideMaxWidth, height: '100%', paddingTop: M.sidePadding + insets.top, paddingHorizontal: M.sidePadding, paddingBottom: footer ? M.sidePadding + insets.bottom : 0, borderRightWidth: 0, borderTopLeftRadius: corner(M.radius, themeLook), borderBottomLeftRadius: corner(M.radius, themeLook) }
+              : { maxWidth: M.maxWidth, maxHeight: height * 0.92, paddingTop: M.paddingTop, paddingHorizontal: M.paddingX, paddingBottom: footer ? M.footerBelow + insets.bottom : 0, borderBottomWidth: 0, borderTopLeftRadius: corner(M.radius, themeLook), borderTopRightRadius: corner(M.radius, themeLook) },
             style,
           ] }
           { ...restProps }
         >
           { right ? null : (
             // Says "this is a sheet"; it is drawn, not dragged.
-            <View importantForAccessibility="no" accessibilityElementsHidden style={ { width: 48, height: 4, marginBottom: 16, alignSelf: 'center', borderRadius: 9999, backgroundColor: colors['border-strong'] } } />
+            <View importantForAccessibility="no" accessibilityElementsHidden style={ { width: M.handleWidth, height: M.handleHeight, marginBottom: M.handleBelow, alignSelf: 'center', borderRadius: 9999, backgroundColor: colors['border-strong'] } } />
           ) }
           { /* A Close you can see, beside its title, on every sheet (Patterns › Actions; John, 22 Dec 2026: "for a11y
              rules, all modals popovers need a close button"). It was a side sheet's alone. */ }
-          <View style={ { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 } }>
+          <View style={ { flexDirection: 'row', alignItems: 'center', gap: M.headGap, marginBottom: M.headBelow } }>
             { heading ?? <View style={ { flex: 1 } } /> }
-            <Button type="ghost" tone="muted" icon="close" accessibilityLabel="Close" onPress={ () => onClose?.() } />
+            <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
           </View>
           { /* A hairline where what scrolls is cut, once it has scrolled (John, 20 Dec 2026, FieldRun's notifications: "YES! C
-             is perfect"): it takes the 16 under the head, so it sits at the head's foot, 16 in from each side, right on the
-             cut, no space under it; clear at the top. What scrolls starts 15 under it, so its content stays 16 down. */ }
-          <View testID="nurvus-sheet-line" style={ { height: 1, marginTop: -16, backgroundColor: scrolled ? colors.border : 'transparent' } } />
+             is perfect"): it takes the room under the head (headBelow), so it sits at the head's foot, 16 in from each side, right on the
+             cut, no space under it; clear at the top. What scrolls starts that room less the line's 1 under it. */ }
+          <View testID="nurvus-sheet-line" style={ { height: 1, marginTop: -M.headBelow, backgroundColor: scrolled ? colors.border : 'transparent' } } />
           { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
-          <ScrollView onScroll={ (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -16, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: 16, paddingTop: 15, paddingBottom: footer ? 16 + 4 : (right ? 16 : 24) + insets.bottom } }>{ children }</ScrollView>
+          <ScrollView onScroll={ (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: M.headBelow - 1, paddingBottom: footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + insets.bottom } }>{ children }</ScrollView>
           { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width, or stack when they don't fit (footer.tsx). */ }
           { footer ? (
-            <Footer testID="nurvus-sheet-footer" footer={ footer } gap={ 12 } pad={ 16 } style={ { marginHorizontal: -16, paddingHorizontal: 16, paddingTop: 16, borderTopWidth: 1, borderColor: colors.border } } />
+            <Footer testID="nurvus-sheet-footer" footer={ footer } gap={ M.footerGap } pad={ M.paddingX } style={ { marginHorizontal: -M.paddingX, paddingHorizontal: M.paddingX, paddingTop: M.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
           ) : null }
         </Animated.View>
         { /* The dimmed page behind, after the sheet in the page (drawn under it), so focus lands on the sheet first. */ }

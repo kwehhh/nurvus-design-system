@@ -11,6 +11,7 @@
  *   ../src/components/TextField/metrics.json   ->  src/shared/textFieldMetrics.json (TextField's box and its button)
  *   ../src/components/Menu/metrics.json        ->  src/shared/menuMetrics.json (Menu's rows: small, medium, touch)
  *   ../src/components/Modal/metrics.json       ->  src/shared/modalMetrics.json (Modal's widths, padding, edge, corners)
+ *   ../src/components/Sheet/metrics.json       ->  src/shared/sheetMetrics.json (Sheet's room, head, footer and its Close)
  *   ../src/components/Tag/metrics.json         ->  src/shared/tagMetrics.json (Tag's two looks, default and code, and its corners)
  *   ../src/components/LanguageSwitcher/metrics.json -> src/shared/languageSwitcherMetrics.json (LanguageSwitcher's names, dots, bar, reach)
  *   ../src/components/Slider/metrics.json      ->  src/shared/sliderMetrics.json (Slider's row, track, thumb, halo and marks)
@@ -138,6 +139,7 @@ const outputs = [
   { file: 'textFieldMetrics.json', text: () => read('src/components/TextField/metrics.json') },
   { file: 'menuMetrics.json', text: () => read('src/components/Menu/metrics.json') },
   { file: 'modalMetrics.json', text: () => read('src/components/Modal/metrics.json') },
+  { file: 'sheetMetrics.json', text: () => read('src/components/Sheet/metrics.json') },
   { file: 'tagMetrics.json', text: () => read('src/components/Tag/metrics.json') },
   { file: 'languageSwitcherMetrics.json', text: () => read('src/components/LanguageSwitcher/metrics.json') },
   { file: 'sliderMetrics.json', text: () => read('src/components/Slider/metrics.json') },

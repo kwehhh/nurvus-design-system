@@ -86,7 +86,7 @@ function measureSheet(stage, box) {
     { part: 'Between the parts', value: [d(words.bottom, note.top), d(note.bottom, cancel.top)].join(', '), from: <>Spacing&apos;s 16, the next tier out: the words, the note and Cancel are parts of one task, not one group (a Layout column, itemSpacing 16).</> },
     { part: 'The note', value: px(note.height), from: <>Text caption (14 on 20) in text-subtle, one line.</> },
     { part: 'Cancel', value: `${px(cancel.height)} high, ${px(cancel.width)} wide`, from: <>Button large, a finger&apos;s size on a phone, across the sheet.</> },
-    { part: 'Under Cancel', value: d(cancel.bottom, foot), from: <>The sheet&apos;s padding at the foot for {code('variant="action"')}: 24 (48 for a task), plus the phone&apos;s own inset under its home bar.</> },
+    { part: 'Under Cancel', value: d(cancel.bottom, foot), from: <>The room under what a sheet holds, the same as at its sides (metrics.json bodyBelow), plus the phone&apos;s own inset under its home bar.</> },
     { part: 'At each side', value: `${d(left, cancel.left)} and ${d(cancel.right, right)}`, from: <>The sheet&apos;s padding at the sides, inside its 1px side lines.</> },
     { part: 'The sheet', value: `${px(S.width)} wide`, from: <>The screen&apos;s width here (a {PHONE} phone), up to 40rem (640) on a desk.</> },
   ];

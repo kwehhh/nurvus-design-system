@@ -1,0 +1,20 @@
+{
+  "about": "Sheet's sizes, in px, and its Close: the one copy. tools/build-tokens.js writes the numbers into src/styles/metrics.scss for Sheet.scss; Sheet.tsx and the Respawn Sheet read the Close; @nurvus/native copies the file by machine (native/build.mjs), and so can any app that draws its own sheet. Change a size here, never in Sheet.scss. paddingTop: above the handle. paddingX: at each side, and what the body and the footer run out through. handleBelow: the handle to the head. headGap: the title to the Close. headBelow: the head to what the sheet holds. bodyBelow: under the content of a sheet with no footer, inside what scrolls, the same as its sides (a frame is the same on every side). bodyBelowFooter, footerAbove, footerGap, footerBelow: with a footer, the content to the footer's hairline, the hairline to the buttons, between the buttons side by side, and under them. sideMaxWidth, sidePadding: side=\"right\". close: the Close beside the title on every sheet, a Button with these props and this name.",
+  "maxWidth": 640,
+  "radius": 12,
+  "paddingTop": 8,
+  "paddingX": 16,
+  "handleWidth": 48,
+  "handleHeight": 4,
+  "handleBelow": 16,
+  "headGap": 8,
+  "headBelow": 8,
+  "bodyBelow": 16,
+  "bodyBelowFooter": 16,
+  "footerAbove": 16,
+  "footerGap": 12,
+  "footerBelow": 24,
+  "sideMaxWidth": 400,
+  "sidePadding": 16,
+  "close": { "type": "ghost", "tone": "muted", "size": "medium", "icon": "close", "label": "Close" }
+}

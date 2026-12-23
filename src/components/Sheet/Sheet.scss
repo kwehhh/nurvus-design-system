@@ -39,7 +39,8 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   [data-visible="true"] > & { opacity: 1; }
 }
 
-// 8 above the handle, 16 at the sides, nothing under the body: the room under the content (24, plus the phone's own
+// Every size here is from metrics.json (the one copy), through tools/build-tokens.js.
+// 8 above the handle, 16 at the sides, nothing under the body: the room under the content (16, plus the phone's own
 // inset under its home bar) is inside what scrolls, so rows run to the foot and the last comes up clear of it (John,
 // 22 Dec 2026, FieldRun's Watchers, image 59: "we still have this huge padding 48px on bottom which is cutting off
 // content... I thought we fixed this??"; 19 Dec's fix had moved it inside for a sheet with a footer only).
@@ -49,13 +50,13 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   flex-direction: column;
   box-sizing: border-box;
   width: 100%;
-  max-width: 40rem;
+  max-width: $sheet-max-width;
   max-height: 92vh;
   max-height: 92dvh;
-  padding: $--space--8 $--space--16 0;
+  padding: $sheet-padding-top $sheet-padding-x 0;
   border: 1px solid var(--nv-border);
   border-bottom: 0;
-  border-radius: corner($--radius--12 $--radius--12 0 0);
+  border-radius: corner($sheet-radius $sheet-radius 0 0);
   background: var(--nv-bg);
   box-shadow: $--shadow---xl;
   color: var(--nv-text);
@@ -69,13 +70,13 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   // 25rem wide (the whole width on a narrow one), its edge down the left with those corners rounded; it slides in
   // from the right on the same 0.3s curve.
   [data-side="right"] > & {
-    max-width: 25rem;
+    max-width: $sheet-side-max-width;
     height: 100%;
     max-height: none;
-    padding: calc(#{$--space--16} + env(safe-area-inset-top, 0px)) $--space--16 0;
+    padding: calc(#{$sheet-side-padding} + env(safe-area-inset-top, 0px)) $sheet-side-padding 0;
     border: 1px solid var(--nv-border);
     border-right: 0;
-    border-radius: corner($--radius--12 0 0 $--radius--12);
+    border-radius: corner($sheet-radius 0 0 $sheet-radius);
     transform: translateX(100%);
   }
 
@@ -85,8 +86,8 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     display: flex;
     flex: none;
     align-items: center;
-    gap: $--space--8;
-    margin: 0 0 $--space--16;
+    gap: $sheet-head-gap;
+    margin: 0 0 $sheet-head-below;
 
     .sheet-title { flex: 1; margin: 0; }
   }
@@ -94,9 +95,9 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   // Says "this is a sheet"; it is drawn, not dragged.
   .sheet-handle {
     flex: none;
-    width: 3rem;
-    height: 0.25rem;
-    margin: 0 auto $--space--16;
+    width: $sheet-handle-width;
+    height: $sheet-handle-height;
+    margin: 0 auto $sheet-handle-below;
     border-radius: $--radius--full;
     background: var(--nv-border-strong);
   }
@@ -126,30 +127,30 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   .sheet-body {
     flex: 1 1 auto;
     min-height: 0;
-    margin: calc(-1 * #{$--space--16}) calc(-1 * #{$--space--16}) 0;
-    padding: calc(#{$--space--16} - 1px) $--space--16 calc(#{$--space--24} + env(safe-area-inset-bottom, 0px));
+    margin: calc(-1 * #{$sheet-head-below}) calc(-1 * #{$sheet-padding-x}) 0;
+    padding: calc(#{$sheet-head-below} - 1px) $sheet-padding-x calc(#{$sheet-body-below} + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid transparent;
     overflow-y: auto;
     overscroll-behavior: contain;
 
     &[data-scrolled="true"] {
-      border-image: linear-gradient(to right, transparent $--space--16, var(--nv-border) $--space--16, var(--nv-border) calc(100% - #{$--space--16}), transparent calc(100% - #{$--space--16})) 1;
+      border-image: linear-gradient(to right, transparent $sheet-padding-x, var(--nv-border) $sheet-padding-x, var(--nv-border) calc(100% - #{$sheet-padding-x}), transparent calc(100% - #{$sheet-padding-x})) 1;
     }
   }
 
   // The footer (19 Dec 2026, FieldRun's Edit Details, option C2: "YES C2 works"): pinned under the scrolling body, a
   // hairline across the sheet's whole width above it, 16 over its buttons, 12 between them, which share the width,
   // each at least its own width (its words and its 16 on each side), the shorter one taking what is left: the way out
-  // on the left, the action on the right (Patterns › Actions). The sheet's 48 under its content becomes 24 under the
+  // on the left, the action on the right (Patterns › Actions). With a footer, the room under the content becomes 24 under the
   // buttons, plus the phone's inset; the body keeps 16 above the hairline.
   .sheet-footer {
     display: flex;
     flex: none;
     // Without its script (a page drawn on a server, until it runs), a row with no room for its buttons still wraps.
     flex-wrap: wrap;
-    gap: $--space--12;
-    margin: 0 calc(-1 * #{$--space--16});
-    padding: $--space--16 $--space--16 0;
+    gap: $sheet-footer-gap;
+    margin: 0 calc(-1 * #{$sheet-padding-x});
+    padding: $sheet-footer-above $sheet-padding-x 0;
     border-top: 1px solid var(--nv-border);
 
     > * { flex: 1 1 0; min-width: max-content; }
@@ -167,10 +168,10 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   // From the side, 16 under its content, as its other edges.
-  [data-side="right"] > & .sheet-body { padding-bottom: calc(#{$--space--16} + env(safe-area-inset-bottom, 0px)); }
+  [data-side="right"] > & .sheet-body { padding-bottom: calc(#{$sheet-side-padding} + env(safe-area-inset-bottom, 0px)); }
 
-  [data-footer="true"] > & { padding-bottom: calc(#{$--space--24} + env(safe-area-inset-bottom, 0px)); }
-  [data-footer="true"] > & .sheet-body { margin-bottom: calc(-1 * #{$--space--4}); padding-bottom: calc(#{$--space--16} + #{$--space--4}); }
+  [data-footer="true"] > & { padding-bottom: calc(#{$sheet-footer-below} + env(safe-area-inset-bottom, 0px)); }
+  [data-footer="true"] > & .sheet-body { margin-bottom: calc(-1 * #{$--space--4}); padding-bottom: calc(#{$sheet-body-below-footer} + #{$--space--4}); }
 }
 
 @media (prefers-reduced-motion: reduce) {

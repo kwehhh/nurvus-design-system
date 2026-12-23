@@ -8,7 +8,11 @@ import { dialogKeydown } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
 import { useFooterStack } from '../../useFooterStack';
 import { markScrolled, sheetOpened } from './behaviour';
+import metrics from './metrics.json';
 import './Sheet.scss';
+
+// The Close beside the title on every sheet: which Button it is, from metrics.json (the one copy).
+const CLOSE = metrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; label: string };
 
 export type SheetVariant = 'modal' | 'action';
 export type SheetSide = 'bottom' | 'right';
@@ -22,7 +26,7 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
   title?: React.ReactNode;
   /** Its name for screen readers when it has no title ("Share this run"). */
   label?: string;
-  /** modal: a task in a sheet, up to 92% of the screen. action: a short list of actions. Both keep 24 under their content, inside what scrolls. */
+  /** modal: a task in a sheet, up to 92% of the screen. action: a short list of actions. Both keep 16 under their content, as at their sides, inside what scrolls. */
   variant?: SheetVariant;
   /**
    * Where it comes in from. bottom: it rises from the foot. right: it slides in from the window's right edge, its
@@ -98,7 +102,7 @@ export default function Sheet({
              rules, all modals popovers need a close button"). It was a side sheet's alone. */ }
         <div className="sheet-head">
           { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : <span /> }
-          <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
+          <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } aria-label={ CLOSE.label } onClick={ () => onClose?.() } />
         </div>
         <div className="sheet-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
         { footer ? <div ref={ foot.ref } className="sheet-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }

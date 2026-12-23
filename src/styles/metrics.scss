@@ -89,3 +89,21 @@ $image-viewer-sizes: (
   "small": (width: 8rem, height: 12rem),
   "medium": (width: 12rem, height: 18rem),
 );
+
+// Sheet: src/components/Sheet/metrics.json
+$sheet-max-width: 40rem;
+$sheet-radius: 0.75rem;
+$sheet-padding-top: 0.5rem;
+$sheet-padding-x: 1rem;
+$sheet-handle-width: 3rem;
+$sheet-handle-height: 0.25rem;
+$sheet-handle-below: 1rem;
+$sheet-head-gap: 0.5rem;
+$sheet-head-below: 0.5rem;
+$sheet-body-below: 1rem;
+$sheet-body-below-footer: 1rem;
+$sheet-footer-above: 1rem;
+$sheet-footer-gap: 0.75rem;
+$sheet-footer-below: 1.5rem;
+$sheet-side-max-width: 25rem;
+$sheet-side-padding: 1rem;
