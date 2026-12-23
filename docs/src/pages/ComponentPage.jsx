@@ -5,7 +5,7 @@ import PropsTable from '../examples/PropsTable';
 import ComponentSwitch from '../components/ComponentSwitch';
 import A11yTags from '../components/A11yTags';
 import MEASURED from '../components/MeasuredPages';
-import FIGURES from '../examples/figures';
+import FIGURES, { HERO_EXTRAS } from '../examples/figures';
 import { parseExamples, blockMarkdown, splitLede, proseChunks } from '../examples/markdown';
 import { reactHref } from '../framework';
 
@@ -54,7 +54,10 @@ export default function ComponentPage({ component }) {
   const lead = first >= 0 && parts[first].titled && parts[first + 1]?.type === 'example' && parts[first + 1].mode !== 'static';
   const [title, ...captionLines] = lead ? parts[first].markdown.split('\n') : [];
   const caption = captionLines.join('\n').trim();
-  const [lede, rest] = splitLede(component.description);
+  // The .md's own opening line when it gives one (`<!-- lede: … -->`, the docs plugin); else the docblock's first sentence.
+  const [first1, rest] = splitLede(component.description);
+  const lede = component.lede || first1;
+  const HeroExtra = HERO_EXTRAS[component.name];
   // The .md's guidance before its first example (all of it, when it has none).
   const usage = first < 0 ? parts : parts.slice(0, first);
   const after = parts.slice(first < 0 ? parts.length : lead ? first + 2 : first);
@@ -73,6 +76,7 @@ export default function ComponentPage({ component }) {
         <section className="dx-hero" aria-labelledby={ heroId }>
           <h2 className="dx-hero-title" id={ heroId }>{ title.replace(/^### /, '') }</h2>
           <Example owner={ component.name } index={ 0 } code={ parts[first + 1].code } respawn={ respawnOf(component, parts[first + 1]) } native={ nativeOf(component, parts[first + 1]) } mode={ parts[first + 1].mode } />
+          { HeroExtra && <HeroExtra /> }
           { caption && <Prose className="dx-prose dx-hero-caption" markdown={ caption } /> }
         </section>
       ) }

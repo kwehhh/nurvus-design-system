@@ -17,6 +17,8 @@ import { nativeExports, nativeForMarkdown } from '../../tools/native-code.mjs';
 const VIRTUAL = 'virtual:nurvus-docs';
 const RESOLVED = `\0${VIRTUAL}`;
 const IMPORT_RE = /^\s*import\s+[\s\S]*?from\s+['"]([^'"]+)['"];?/gm;
+// A .md's own opening line for its page: `<!-- lede: … -->` on a line of its own.
+const LEDE_RE = /^<!-- lede: (.+?) -->[ \t]*\n?/m;
 
 export default function nurvusDocs({ root }) {
   const componentsDir = path.join(root, 'src/components');
@@ -49,7 +51,11 @@ export default function nurvusDocs({ root }) {
       } catch (error) {
         doc = { parseError: error.message };
       }
-      const markdown = fs.existsSync(mdFile) ? fs.readFileSync(mdFile, 'utf8') : '';
+      // The page's opening line, when the .md gives one (`<!-- lede: … -->`, a line of its own): what the part is for,
+      // in the reader's words. Without one it is the docblock's first sentence, which is written for someone at the code.
+      const mdSource = fs.existsSync(mdFile) ? fs.readFileSync(mdFile, 'utf8') : '';
+      const lede = (mdSource.match(LEDE_RE) || [])[1] || '';
+      const markdown = mdSource.replace(LEDE_RE, '');
       const specs = new Set([...markdown.matchAll(IMPORT_RE)].map((m) => m[1]));
       specs.forEach((spec) => {
         const target = spec.startsWith('.') ? path.resolve(dir, spec) : spec;
@@ -64,6 +70,7 @@ export default function nurvusDocs({ root }) {
         category: ((doc.description || '').match(/^@category\s+(\w+)/m) || [])[1] || 'Components',
         // JSDoc tags (@returns …) are for code readers, not the docs page.
         description: (doc.description || '').replace(/^@\w+.*$/gm, '').trim(),
+        lede,
         props: doc.props || {},
         parseError: doc.parseError || null,
         markdown,

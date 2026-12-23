@@ -1,0 +1,68 @@
+// The ghost beside "A ghost's tones" on Button's page (ButtonGhost.jsx). Laid over the first example by the page, at
+// the end of that caption; nothing can be pressed through it going missing, as it takes no clicks.
+//
+// Colours are the theme's roles, so it is a ghost in every theme: its sheet is `raised`, the colour a thing lifted off
+// the page takes (white in a light theme, the raised card in a dark one), edged and eyed in `text`; its mouth is the
+// accent. It floats up and down 3px and back, looks to its right now and then, and blinks. When the device asks for
+// less motion it stays still.
+.dx-hero { position: relative; }
+
+.dx-ghost {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space--8);
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  &[hidden] { display: none; }
+}
+
+.dx-ghost-art {
+  flex: none;
+  overflow: visible;
+  animation: dx-ghost-float 2.4s ease-in-out infinite alternate;
+}
+.dx-ghost-sheet { fill: var(--nv-raised); }
+.dx-ghost-edge,
+.dx-ghost-eye { fill: var(--nv-text); }
+.dx-ghost-mouth { fill: var(--nv-accent); }
+
+// One pixel to its right and back, in a step, as a sprite's eyes move.
+.dx-ghost-look { animation: dx-ghost-look 6s steps(1, end) infinite; }
+// The eyes are two pixels tall; a blink closes them to their lower pixel.
+.dx-ghost-blink {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: dx-ghost-blink 4s steps(1, end) infinite;
+}
+
+.dx-ghost-word {
+  color: var(--nv-text-muted);
+  font-family: var(--nv-font-mono);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+  white-space: nowrap;
+}
+
+@keyframes dx-ghost-float {
+  from { transform: translateY(1px); }
+  to { transform: translateY(-2px); }
+}
+@keyframes dx-ghost-look {
+  0%, 100% { transform: none; }
+  55% { transform: translateX(1px); }
+  75% { transform: none; }
+}
+@keyframes dx-ghost-blink {
+  0%, 100% { transform: none; }
+  92% { transform: scaleY(0.5); }
+  96% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-ghost-art,
+  .dx-ghost-look,
+  .dx-ghost-blink { animation: none; }
+}

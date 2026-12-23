@@ -1,3 +1,4 @@
+<!-- lede: A button is an action the person takes, there and then: save, send, add, open a dialog. Reach for `primary` for the one thing to do next, `secondary` for what sits beside it and `ghost` for a small action among words; to take the person to another page, use a [Link](#/Components/Link), which navigates where a button acts. -->
 **Which type, when.** Pick a button by what pressing it does, not by how loud it should look. Read down: the first row that fits is the one.
 
 | Pressing it… | Type | Looks | For example |

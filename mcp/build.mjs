@@ -44,6 +44,10 @@ const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort
     doc = { parseError: error.message };
   }
   const md = path.join(componentsDir, name, `${name}.md`);
+  // The .md's own opening line (`<!-- lede: … -->`), as the docs page opens with it: it leads the description here.
+  const LEDE_RE = /^<!-- lede: (.+?) -->[ \t]*\n?/m;
+  const mdText = fs.existsSync(md) ? fs.readFileSync(md, 'utf8') : '';
+  const lede = (mdText.match(LEDE_RE) || [])[1] || '';
   const props = Object.entries(doc.props || {}).map(([prop, p]) => ({
     name: prop,
     // IconName's own spelling (src/icons.ts), so the type says what to look up: list_icons.
@@ -58,13 +62,13 @@ const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort
   return {
     name,
     category,
-    description: (doc.description || '').replace(/^@\w+.*$/gm, '').trim(),
+    description: [lede, (doc.description || '').replace(/^@\w+.*$/gm, '').trim()].filter(Boolean).join('\n\n'),
     props,
     parseError: doc.parseError || undefined,
     // Each example in React, then in Respawn (```js respawn): made from the React code by tools/respawn-code.mjs, or
     // the .md's own for one that keeps state; then, for a part @nurvus/native has, in React Native (```jsx native, made
     // by tools/native-code.mjs). The docs show the same behind each example's React | React Native | Respawn switch.
-    markdown: fs.existsSync(md) ? ((text) => (nativeNames.native.has(name) ? markdownWithNative(text, nativeNames) : text))(markdownWithRespawn(fs.readFileSync(md, 'utf8'), respawnNames)) : '',
+    markdown: fs.existsSync(md) ? ((text) => (nativeNames.native.has(name) ? markdownWithNative(text, nativeNames) : text))(markdownWithRespawn(mdText.replace(LEDE_RE, ''), respawnNames)) : '',
     // Respawn: the same component as plain DOM, when the package has one.
     respawn: new RegExp(`\\b${name}\\b`).test(respawnIndex),
     // React Native: the same component in @nurvus/native, when it has one.

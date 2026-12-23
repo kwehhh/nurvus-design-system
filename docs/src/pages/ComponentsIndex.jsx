@@ -4,7 +4,13 @@ import { components } from 'virtual:nurvus-docs';
 import { href } from '../router';
 import { FRAMEWORKS, useFramework, setFramework, componentHref } from '../framework';
 import { isOverlay } from '../nav';
+import { splitLede } from '../examples/markdown';
 import './Guides.scss';
+
+// A card's line: the first sentence of the .md's own opening line (as plain words), else the docblock's first line.
+const cardLine = (c) => (c.lede
+  ? splitLede(c.lede)[0].replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '')
+  : (c.description || 'No description yet.').split('\n')[0]);
 
 /**
  * Every component of a section as a card: name and the first line of its description. Components, or
@@ -24,7 +30,7 @@ export default function ComponentsIndex({ section = 'Components' }) {
       { parts.map((c) => (
         <a key={ c.name } href={ componentHref(c.name, framework) }>
           <Panel title={ c.name }>
-            <Text as="p" variant="caption" tone="muted">{ (c.description || 'No description yet.').split('\n')[0] }</Text>
+            <Text as="p" variant="caption" tone="muted">{ cardLine(c) }</Text>
           </Panel>
         </a>
       )) }

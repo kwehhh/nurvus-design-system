@@ -4,7 +4,7 @@ import ComponentSwitch from '../components/ComponentSwitch';
 import A11yTags from '../components/A11yTags';
 import { DEMOS, Demo, RETURNS, NOTES } from './RespawnGuide';
 import { href } from '../router';
-import { splitLede } from '../examples/markdown';
+import { splitLede, inlineMarkdown } from '../examples/markdown';
 import './Guides.scss';
 
 /**
@@ -19,7 +19,8 @@ export default function RespawnComponent({ component }) {
     <div className="dx-page gd rg">
       <ComponentSwitch name={ name } current="respawn" />
       <h1 className="dx-page-title">{ name }</h1>
-      <p className="dx-lede">{ lede }</p>
+      { /* eslint-disable-next-line react/no-danger -- the .md's own line */ }
+      { component.lede ? <p className="dx-lede" dangerouslySetInnerHTML={ { __html: inlineMarkdown(component.lede) } } /> : <p className="dx-lede">{ lede }</p> }
       { demo && <Demo { ...demo } heading={ false } /> }
       <A11yTags name={ name } />
       { rest && <p className="gd-p">{ rest }</p> }
