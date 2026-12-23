@@ -7,7 +7,8 @@ import { iconAlone } from './shared/iconAlone';
 import { iconLook } from './shared/iconLook';
 import type { IconName } from './shared/icons';
 import metrics from './shared/metrics.json';
-import { InheritContext, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
+import { TitleBarInk } from './Bevel';
+import { InheritContext, corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
 export type ButtonType = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
@@ -175,11 +176,18 @@ export default function Button({
   style,
   ...restProps
 }: ButtonProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look: themeLook, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const m = metrics.sizes[size];
+  // A bevelled theme (look.bevel), as Button.scss: primary, secondary and outline take its face and words, raised, and
+  // sink when pressed (a primary in the default button's ring); danger keeps its red, raised; ghost stays flat.
+  const bevel = type === 'ghost' ? undefined : themeLook.bevel;
+  const faced = !!bevel && type !== 'danger';
+  // A ghost in a title bar (a Modal's Close) draws in the bar's words, as Modal.scss's.
+  const barInk = React.useContext(TitleBarInk);
+  const radius = shape === 'round' ? m.height / 2 : corner(m.radius, themeLook);
   const iconOnly = !!icon && iconAlone(children);
-  const label: TextStyle = { fontSize: m.fontSize, lineHeight: m.lineHeight, ...face('sans', String(m.fontWeight) as TextStyle['fontWeight'], fonts) };
+  const label: TextStyle = { fontSize: m.fontSize, lineHeight: m.lineHeight, ...face('ui', String(m.fontWeight) as TextStyle['fontWeight'], fonts) };
   const leading = icon ? iconLook(size, iconOnly ? iconSize : undefined) : null;
   const reach = Math.max(0, (metrics.fingerTarget - m.height) / 2);
   // A round button's sides are half its height (metrics.json paddingXRound, 20 Dec 2026), as Button.scss's.
@@ -214,11 +222,12 @@ export default function Button({
             justifyContent: 'center',
             gap: metrics.gap,
             height: m.height,
-            borderRadius: shape === 'round' ? m.height / 2 : m.radius,
+            borderRadius: radius,
             paddingHorizontal: iconOnly ? 0 : sides,
             ...(iconOnly ? { width: m.height } : null),
             ...(flush && type === 'ghost' && !iconOnly ? { marginHorizontal: -sides } : null),
-            backgroundColor: fill,
+            backgroundColor: faced ? (hovered && !pressed ? bevel.faceHover ?? bevel.face : bevel.face) : fill,
+            ...(bevel && bevelShadows ? { boxShadow: pressed ? bevelShadows.pressed : type === 'primary' ? bevelShadows.default : bevelShadows.raised } : null),
             opacity: disabled ? 0.5 : 1,
           },
           // A keyboard's focus on the web (react-native-web): the accent ring, 2 out, as :focus-visible.
@@ -230,10 +239,11 @@ export default function Button({
       { (state) => {
         const { pressed, hovered } = state as typeof state & { hovered?: boolean };
         const { ink } = look(colors, type, tone, iconOnly, pressed ? 'pressed' : hovered ? 'hover' : 'rest', !!disabled);
-        const words = loading ? 'transparent' : ink;
+        const shown = faced ? bevel.ink : type === 'ghost' && barInk ? barInk : ink;
+        const words = loading ? 'transparent' : shown;
         return (
           <InheritContext.Provider value={ { color: words, text: label, badge: type === 'primary' ? (tone === 'ink' ? 'on-ink' : 'on-primary') : undefined } }>
-            { type === 'outline' ? <Hairline color={ colors['border-strong'] } radius={ shape === 'round' ? m.height / 2 : m.radius } /> : null }
+            { type === 'outline' && !bevel ? <Hairline color={ colors['border-strong'] } radius={ radius } /> : null }
             { icon && leading ? <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } /> : null }
             { React.Children.map(children, (child) => {
               if (typeof child === 'number') return <RNText numberOfLines={ metrics.labelLines } style={ [label, { color: words }] }>{ child }</RNText>;
@@ -247,11 +257,11 @@ export default function Button({
             }) }
             { loading ? (
               <View style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' } }>
-                <ActivityIndicator size="small" color={ ink } />
+                <ActivityIndicator size="small" color={ shown } />
               </View>
             ) : null }
             { ring.shown && box ? (
-              <HoldRing width={ box.width } height={ box.height } radius={ shape === 'round' ? m.height / 2 : m.radius } color={ colors.accent } progress={ ring.progress } />
+              <HoldRing width={ box.width } height={ box.height } radius={ radius } color={ colors.accent } progress={ ring.progress } />
             ) : null }
           </InheritContext.Provider>
         );

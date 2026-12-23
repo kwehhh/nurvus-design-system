@@ -4,7 +4,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
 import Footer from './footer';
 import shadows from './shared/shadows.json';
-import { typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type SheetVariant = 'modal' | 'action';
 export type SheetSide = 'bottom' | 'right';
@@ -62,7 +62,7 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * SafeAreaProvider (an Expo app has one); without it, none.
  */
 export default function Sheet({ visible = false, onClose, title, label, variant = 'modal', side = 'bottom', children, footer, id, style, ...restProps }: SheetProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width, height } = useWindowDimensions();
   const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
@@ -107,8 +107,8 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
           style={ [
             { zIndex: 1, width: '100%', backgroundColor: colors.bg, borderColor: colors.border, borderWidth: 1, boxShadow: shadows.xl, transform: [move] } as ViewStyle,
             right
-              ? { maxWidth: 400, height: '100%', paddingTop: 16 + insets.top, paddingHorizontal: 16, paddingBottom: footer ? 16 + insets.bottom : 0, borderRightWidth: 0, borderTopLeftRadius: 12, borderBottomLeftRadius: 12 }
-              : { maxWidth: 640, maxHeight: height * 0.92, paddingTop: 8, paddingHorizontal: 16, paddingBottom: footer ? 24 + insets.bottom : 0, borderBottomWidth: 0, borderTopLeftRadius: 12, borderTopRightRadius: 12 },
+              ? { maxWidth: 400, height: '100%', paddingTop: 16 + insets.top, paddingHorizontal: 16, paddingBottom: footer ? 16 + insets.bottom : 0, borderRightWidth: 0, borderTopLeftRadius: corner(12, themeLook), borderBottomLeftRadius: corner(12, themeLook) }
+              : { maxWidth: 640, maxHeight: height * 0.92, paddingTop: 8, paddingHorizontal: 16, paddingBottom: footer ? 24 + insets.bottom : 0, borderBottomWidth: 0, borderTopLeftRadius: corner(12, themeLook), borderTopRightRadius: corner(12, themeLook) },
             style,
           ] }
           { ...restProps }

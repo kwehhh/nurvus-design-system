@@ -81,14 +81,14 @@
     -webkit-tap-highlight-color: transparent;
 
     &:focus { outline: none; }
-    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 1px; border-radius: $--radius--4; }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 1px; border-radius: corner($--radius--4); }
   }
 
   .column-chart-bar {
     display: block;
     width: min(24px, calc(100% - 2px));
     min-height: 2px;
-    border-radius: $--radius--4 $--radius--4 0 0;
+    border-radius: corner($--radius--4 $--radius--4 0 0);
     background: var(--column-chart-bar);
   }
 
@@ -139,7 +139,7 @@
       align-items: center;
       gap: $--space--4;
       min-height: 24px;
-      border-radius: $--radius--4;
+      border-radius: corner($--radius--4);
       color: var(--nv-text-muted);
       cursor: pointer;
 

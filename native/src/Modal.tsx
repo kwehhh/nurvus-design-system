@@ -6,7 +6,8 @@ import Footer from './footer';
 import metrics from './shared/modalMetrics.json';
 import motion from './shared/motion.json';
 import shadows from './shared/shadows.json';
-import { typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { BEVEL_FRAME, TitleBarFill, TitleBarInk } from './Bevel';
+import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type ModalSize = 'small' | 'medium' | 'large';
 
@@ -61,7 +62,7 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * insets from react-native-safe-area-context's SafeAreaProvider (an Expo app has one); without it, none.
  */
 export default function Modal({ visible = false, onClose, title, label, size = 'medium', children, footer, id, style, ...restProps }: ModalProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look: themeLook, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
   const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
@@ -98,6 +99,10 @@ export default function Modal({ visible = false, onClose, title, label, size = '
   const edge = metrics.edge;
   const wide = width >= metrics.wideFrom;
   const pad = wide ? metrics.paddingWide : metrics.padding;
+  // A theme with title bars (look.titleBar), as Modal.scss: the head is the window's bar, across the top inside the frame,
+  // the title in the ui font at caption size and the Close in the bar's words.
+  const bar = themeLook.titleBar;
+  const reach = bar ? pad - (themeLook.bevel ? BEVEL_FRAME : 0) : 0;
 
   return (
     // React Native's Modal is the dialog (on the web, react-native-web draws it as role="dialog", aria-modal, and closes it on Esc):
@@ -115,7 +120,7 @@ export default function Modal({ visible = false, onClose, title, label, size = '
           style={ [
             {
               zIndex: 1, width: '100%', maxWidth: metrics.sizes[size].maxWidth, maxHeight: '100%', padding: pad,
-              backgroundColor: colors.raised, borderColor: colors.border, borderWidth: 1, borderRadius: metrics.radius, boxShadow: shadows.xl,
+              backgroundColor: themeLook.bevel ? themeLook.bevel.face : colors.raised, borderColor: themeLook.bevel ? 'transparent' : colors.border, borderWidth: 1, borderRadius: corner(metrics.radius, themeLook), boxShadow: bevelShadows ? bevelShadows.raised : shadows.xl,
               // The web's outline: none: focus on the modal itself is for a screen reader to say, not a ring to draw.
               outlineWidth: 0,
             } as ViewStyle,
@@ -125,9 +130,12 @@ export default function Modal({ visible = false, onClose, title, label, size = '
           { ...restProps }
         >
           { title ? (
-            <View style={ { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: metrics.headBelow } }>
-              <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [typeStyle('title', width, fonts), { color: colors.text, flex: 1 }] }>{ title }</RNText>
-              <Button type="ghost" tone="muted" icon="close" accessibilityLabel="Close" onPress={ () => onClose?.() } />
+            <View style={ [{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: metrics.headBelow }, bar ? { marginTop: -reach, marginHorizontal: -reach, paddingVertical: 2, paddingHorizontal: 4 } : null] }>
+              { bar ? <TitleBarFill bar={ bar } /> : null }
+              <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [typeStyle('title', width, fonts), { color: colors.text, flex: 1 }, bar ? [typeStyle('caption', width, fonts), face('ui', '600', fonts), { color: bar.text }] : null] }>{ title }</RNText>
+              <TitleBarInk.Provider value={ bar?.text }>
+                <Button type="ghost" tone="muted" icon="close" accessibilityLabel="Close" onPress={ () => onClose?.() } />
+              </TitleBarInk.Provider>
             </View>
           ) : null }
           <ScrollView style={ { flexGrow: 0, flexShrink: 1 } } contentContainerStyle={ footer ? { paddingBottom: metrics.footerAbove } : undefined }>{ children }</ScrollView>

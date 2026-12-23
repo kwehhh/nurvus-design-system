@@ -29,7 +29,7 @@
       var(--nurvus-tree-indent-base) +
       var(--nurvus-tree-depth, 0) * var(--nurvus-tree-indent-step)
     );
-    border-radius: $--radius--4;
+    border-radius: corner($--radius--4);
     color: var(--nv-text);
     cursor: pointer;
 
@@ -56,7 +56,7 @@
         top: 0;
         height: 100%;
         width: $--space--2;
-        border-radius: $--radius--2;
+        border-radius: corner($--radius--2);
         background: var(--nv-accent);
       }
 

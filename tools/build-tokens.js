@@ -2,7 +2,10 @@
  * Build the design tokens.
  *
  *   tools/vars.json      -> raw palette ("primitives": base, primary, green…, space, radius, type)
- *   src/themes/*.json    -> themes: one complete set of --nv-* role tokens each
+ *   src/themes/*.json    -> themes: one complete set of --nv-* role tokens each, and the tokens of what
+ *                           its look sets besides colour (src/themes/look.json, tools/look.mjs): its fonts,
+ *                           corners, bevel and title bars. Only the parts it sets; the rest fall back to
+ *                           NURVUS's own (src/styles/variables.scss).
  *
  * Also src/styles/type.json -> the --nv-font-* and --nv-type-<role>-* tokens
  * (theme-invariant).
@@ -44,8 +47,9 @@ const DEFAULT_THEME = 'apollo-white'; // keep in step with src/themes/index.js
 const primitives = JSON.parse(fs.readFileSync(path.join(__dirname, 'vars.json'), 'utf8'));
 const type = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/styles/type.json'), 'utf8'));
 const roles = JSON.parse(fs.readFileSync(path.join(THEMES_DIR, 'roles.json'), 'utf8'));
+const look = JSON.parse(fs.readFileSync(path.join(THEMES_DIR, 'look.json'), 'utf8'));
 const themes = fs.readdirSync(THEMES_DIR)
-  .filter((f) => f.endsWith('.json') && f !== 'roles.json')
+  .filter((f) => f.endsWith('.json') && f !== 'roles.json' && f !== 'look.json')
   .map((f) => JSON.parse(fs.readFileSync(path.join(THEMES_DIR, f), 'utf8')))
   .sort((a, b) => (a.id === DEFAULT_THEME ? -1 : b.id === DEFAULT_THEME ? 1 : a.order - b.order));
 
@@ -73,13 +77,16 @@ const primitiveBlock = `:root {\n${keys.map((key) => `  ${key}: ${primitives[key
 // Type roles (src/styles/type.json): the same in every theme.
 const typeLines = [`  --nv-font-sans: ${type.font.sans};`, `  --nv-font-mono: ${type.font.mono};`];
 Object.entries(type.roles).forEach(([role, t]) => ['size', 'line', 'weight', 'tracking'].forEach((k) => typeLines.push(`  --nv-type-${role}-${k}: ${t[k]};`)));
-const typeBlock = `:root {\n${typeLines.join('\n')}\n}\n`;
+// In :where() (no specificity), as the default theme's block: a theme whose look has its own fonts always wins over it.
+const typeBlock = `:where(:root) {\n${typeLines.join('\n')}\n}\n`;
 // press: contrast.mjs derivedTokens, the tokens worked out from the roles: the press tokens a filled button's hover and
 // press mix toward (the opposite of its words), and raised (the lighter of bg and surface, 20 Dec 2026). Not roles:
 // nobody picks them, so they follow the role lines.
-const themeBlock = (t, selector, press) => {
+// lookOf: tools/look.mjs lookTokens, the tokens of what the theme's look sets besides colour, after the derived ones.
+const themeBlock = (t, selector, press, lookOf) => {
   const lines = Object.keys(roles).map((role) => `  --nv-${role}: ${t.colors[role]};`);
   Object.entries(press(t.colors)).forEach(([token, value]) => lines.push(`  --nv-${token}: ${value};`));
+  lookOf(t, type).forEach(([token, value]) => lines.push(`  --nv-${token}: ${value};`));
   return `/* ${t.name}: ${t.keywords} (${t.mode}, ${t.status}) */\n${selector} {\n  color-scheme: ${t.mode};\n  --nv-theme-id: ${t.id};\n${lines.join('\n')}\n}\n`;
 };
 const defaultTheme = themes.find((t) => t.id === DEFAULT_THEME);
@@ -89,13 +96,13 @@ fs.writeFileSync(path.join(ROOT, 'src/styles/tokens.scss'), `${header}${scss}\n`
 // The theme CSS (theme.scss's default block, one file per theme, all.css) is written once contrast.mjs
 // has loaded, below: each block carries the press tokens it derives.
 const CSS_DIR = path.join(THEMES_DIR, 'css');
-const writeThemes = (press) => {
-  fs.writeFileSync(path.join(ROOT, 'src/styles/theme.scss'), `${header}\n${primitiveBlock}\n${typeBlock}\n${themeBlock(defaultTheme, `:where(:root),\n[data-theme="${DEFAULT_THEME}"]`, press)}`);
+const writeThemes = (press, lookOf) => {
+  fs.writeFileSync(path.join(ROOT, 'src/styles/theme.scss'), `${header}\n${primitiveBlock}\n${typeBlock}\n${themeBlock(defaultTheme, `:where(:root),\n[data-theme="${DEFAULT_THEME}"]`, press, lookOf)}`);
   // One file per theme (opt-in), and all.css for apps that offer every theme.
   fs.mkdirSync(CSS_DIR, { recursive: true });
   fs.readdirSync(CSS_DIR).filter((f) => f.endsWith('.css')).forEach((f) => fs.unlinkSync(path.join(CSS_DIR, f)));
-  themes.forEach((t) => fs.writeFileSync(path.join(CSS_DIR, `${t.id}.css`), `${cssHeader}${themeBlock(t, `[data-theme="${t.id}"]`, press)}`));
-  fs.writeFileSync(path.join(CSS_DIR, 'all.css'), `${cssHeader}${themes.map((t) => themeBlock(t, `[data-theme="${t.id}"]`, press)).join('\n')}`);
+  themes.forEach((t) => fs.writeFileSync(path.join(CSS_DIR, `${t.id}.css`), `${cssHeader}${themeBlock(t, `[data-theme="${t.id}"]`, press, lookOf)}`));
+  fs.writeFileSync(path.join(CSS_DIR, 'all.css'), `${cssHeader}${themes.map((t) => themeBlock(t, `[data-theme="${t.id}"]`, press, lookOf)).join('\n')}`);
 };
 // Component sizes: src/components/<Name>/metrics.json -> $<name>-* in src/styles/metrics.scss.
 const rem = (px) => (px === 0 ? '0' : `${+(px / 16).toFixed(4)}rem`);
@@ -148,18 +155,26 @@ console.log(`Tokens: ${keys.length} primitives, ${themes.length} themes × ${Obj
 
 // Contrast check (WCAG 2). contrast.mjs is an ES module, so load it with import().
 // The press check: words on a hovered and a pressed filled button, 4.5:1 like at rest.
-import('./contrast.mjs').then(({ checkTheme, checkPress, derivedTokens }) => {
-  writeThemes(derivedTokens);
+// The look check (tools/look.mjs checkLook): a part or key look.json doesn't have stops the build in any theme; words under
+// 4.5:1 on a bevel's face or a title bar count as a contrast failure.
+Promise.all([import('./contrast.mjs'), import('./look.mjs')]).then(([{ checkTheme, checkPress, derivedTokens }, { lookTokens, checkLook }]) => {
+  const lookProblems = themes.flatMap((t) => checkLook(t, look).filter((p) => !/:1 < /.test(p)).map((p) => `${t.id}: ${p}`));
+  if (lookProblems.length) {
+    console.error(`Theme looks wrong:\n  ${lookProblems.join('\n  ')}`);
+    process.exit(1);
+  }
+  writeThemes(derivedTokens, lookTokens);
   let blocking = 0;
   themes.forEach((t) => {
-    const fails = [...checkTheme(t, roles), ...checkPress(t)].filter((row) => !row.pass);
+    const lookFails = checkLook(t, look).filter((p) => /:1 < /.test(p)).map((p) => ({ pass: false, text: p }));
+    const fails = [...checkTheme(t, roles), ...checkPress(t)].filter((row) => !row.pass).concat(lookFails);
     if (!fails.length) {
       console.log(`  ✓ ${t.name}: every contrast check passes`);
       return;
     }
     const stable = t.status === 'stable';
     if (stable) blocking += fails.length;
-    console.log(`  ${stable ? '✗' : '!'} ${t.name} (${t.status}): ${fails.map((f) => `${f.token} on ${f.against} ${f.ratio.toFixed(2)}:1 < ${f.min}`).join('; ')}`);
+    console.log(`  ${stable ? '✗' : '!'} ${t.name} (${t.status}): ${fails.map((f) => f.text || `${f.token} on ${f.against} ${f.ratio.toFixed(2)}:1 < ${f.min}`).join('; ')}`);
   });
   if (blocking) {
     console.error(`${blocking} contrast failure(s) in stable themes.`);

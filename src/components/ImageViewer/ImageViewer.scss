@@ -90,7 +90,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     margin: 0;
     padding: 0 $--space--4;
     border: 1px solid transparent;
-    border-radius: map.get($zoom-field, "radius");
+    border-radius: corner(map.get($zoom-field, "radius"));
     background: transparent;
     color: var(--nv-text-muted);
     font: inherit;
@@ -240,7 +240,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     min-height: $image-viewer-minimap-min-width;
     padding: $image-viewer-minimap-padding;
     border: $image-viewer-border-width solid var(--nv-border);
-    border-radius: $image-viewer-minimap-radius;
+    border-radius: corner($image-viewer-minimap-radius);
     background: var(--nv-bg);
     box-shadow: $--shadow---md;
     cursor: pointer;
@@ -255,7 +255,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     position: relative;
     flex: none;
     overflow: hidden;
-    border-radius: $image-viewer-minimap-picture-radius;
+    border-radius: corner($image-viewer-minimap-picture-radius);
     background: var(--nv-bg-deep);
 
     img { display: block; width: 100%; height: 100%; pointer-events: none; }
@@ -269,7 +269,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     box-sizing: border-box;
     will-change: transform;
     border: $image-viewer-minimap-view solid var(--nv-accent);
-    border-radius: $image-viewer-minimap-view-radius;
+    border-radius: corner($image-viewer-minimap-view-radius);
     box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--nv-bg-deep) $minimap-dim, transparent);
     cursor: grab;
   }
@@ -341,7 +341,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     height: $--space--48;
     padding: 0;
     border: 1px solid var(--nv-border);
-    border-radius: $--radius--8;
+    border-radius: corner($--radius--8);
     overflow: hidden;
     background: var(--nv-bg-deep);
     cursor: pointer;
@@ -360,7 +360,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     max-width: 22rem;
     padding: $--space--16;
     border: 1px solid var(--nv-border);
-    border-radius: $--radius--12;
+    border-radius: corner($--radius--12);
     background: var(--nv-bg);
     box-shadow: $--shadow---xl;
 
@@ -440,7 +440,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
       border: 1px solid var(--nv-border);
-      border-radius: $--radius--12;
+      border-radius: corner($--radius--12);
       background: var(--nv-bg);
     }
 
@@ -449,7 +449,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
       aspect-ratio: 4 / 3;
       height: auto;
       border: 1px solid var(--nv-border);
-      border-radius: $--radius--12;
+      border-radius: corner($--radius--12);
       background-color: var(--nv-bg);
     }
 

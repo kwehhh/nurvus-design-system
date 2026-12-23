@@ -8,8 +8,8 @@ export {
   getTheme, currentTheme, setTheme, initTheme, followsSystem, SYSTEM_THEMES,
 } from './theme';
 export type { SetThemeOptions } from './theme';
-export { roles as themeRoles } from './themes';
-export type { Theme, ThemeRole, ThemeRoleInfo } from './themes';
+export { roles as themeRoles, look as themeLook } from './themes';
+export type { Theme, ThemeRole, ThemeRoleInfo, ThemeLook, ThemeLookInfo } from './themes';
 
 // Components, and the types of their props.
 export { default as Button } from './components/Button/Button';

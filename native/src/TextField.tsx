@@ -3,7 +3,7 @@ import { Pressable, Text as RNText, TextInput, View, type StyleProp, type TextIn
 import Icon, { type IconName } from './Icon';
 import { seeThrough } from './color';
 import metrics from './shared/textFieldMetrics.json';
-import { face, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
 export type TextFieldSize = 'small' | 'medium' | 'large';
@@ -97,7 +97,7 @@ export default function TextField({
   onBlur,
   ...restProps
 }: TextFieldProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const [focused, setFocused] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -105,7 +105,7 @@ export default function TextField({
   const finger = touch();
   const fontSize = finger ? metrics.touchFontSize : m.fontSize;
   const round = shape === 'round' && !multiline;
-  const radius = round ? m.radiusRound : m.radius;
+  const radius = round ? m.radiusRound : corner(m.radius, look);
   // Round: its sides half its height too (metrics.json paddingXRound, 20 Dec 2026), as a round Button's and TextField.scss's.
   const sides = round ? m.paddingXRound : m.paddingX;
   const password = type === 'password';
@@ -114,7 +114,10 @@ export default function TextField({
     label: revealed ? 'Hide password' : 'Show password',
     onClick: () => setRevealed((r) => !r),
   } : null);
-  const edge = error ? colors.danger : focused ? colors.accent : colors['border-strong'];
+  // A bevelled theme (look.bevel), as TextField.scss: the field sunk into the page, its hairline gone (an error's or the
+  // focus's edge still shows); focused, the accent ring in its place.
+  const sunk = !!look.bevel && !focused;
+  const edge = sunk && !error ? 'transparent' : error ? colors.danger : focused ? colors.accent : colors['border-strong'];
   const ring = error ? colors.danger : colors.accent;
   const words: TextStyle = { ...face('sans', '400', fonts), fontSize, lineHeight: multiline ? fontSize * 1.5 : m.lineHeight, color: colors.text };
   const note = { fontSize: 13, lineHeight: 18 };
@@ -127,6 +130,7 @@ export default function TextField({
       <View
         style={ [
           { flexDirection: 'row', alignItems: multiline ? 'flex-start' : 'center', gap: 8, paddingHorizontal: sides, borderWidth: 1, borderColor: edge, borderRadius: radius, backgroundColor: readOnly ? colors.surface : colors.bg, opacity: disabled ? 0.5 : 1 },
+          sunk && bevelShadows ? { boxShadow: bevelShadows.field } : null,
           multiline ? { minHeight: 96, paddingVertical: 8 } : { height: m.height },
         ] }
       >

@@ -19,8 +19,9 @@
   border: none;
   cursor: pointer;
   // The app's typeface, as every NURVUS part takes it (LinkButton, TextField): a browser's <button> doesn't, and drew
-  // its own (Arial, or the system font) under Inter text (18 Dec 2026, found by the React Native look probe).
-  font-family: inherit;
+  // its own (Arial, or the system font) under Inter text (18 Dec 2026, found by the React Native look probe). A theme with
+  // its own font for what you press (look.fonts.ui) gives it that one ($font-ui).
+  font-family: $font-ui;
   // With href it is an <a>: no underline, and the button's own colors, not the page's link colors.
   text-decoration: none;
   // Colors fade (theme switches, hover); the focus ring appears at once.
@@ -82,16 +83,18 @@
   // toward the text color, which in a dark theme is light, and white words fell under 4.5:1 (6 Dec 2026).
   // A theme's CSS made before the press tokens falls back to the text color, as before.
   &[data-type="primary"] {
-    background-color: var(--nv-accent-fill);
-    --nurvus-button-ink: var(--nv-on-accent);
+    background-color: face(var(--nv-accent-fill));
+    --nurvus-button-ink: #{on-face(var(--nv-on-accent))};
+    box-shadow: default-button();
     color: var(--nurvus-button-ink);
 
     &:hover {
-      background-color: color-mix(in srgb, var(--nv-accent-fill) 86%, var(--nv-accent-press, var(--nv-text)));
+      background-color: face-hover(color-mix(in srgb, var(--nv-accent-fill) 86%, var(--nv-accent-press, var(--nv-text))));
     }
 
     &:active {
-      background-color: color-mix(in srgb, var(--nv-accent-fill) 74%, var(--nv-accent-press, var(--nv-text)));
+      background-color: face(color-mix(in srgb, var(--nv-accent-fill) 74%, var(--nv-accent-press, var(--nv-text))));
+      box-shadow: pressed();
     }
 
     &:disabled {
@@ -101,7 +104,7 @@
       // Disable event styles
       &:hover,
       &:active {
-        background: var(--nv-accent-fill);
+        background: face(var(--nv-accent-fill));
       }
     }
   }
@@ -113,36 +116,38 @@
   // theme that left 0.1 to 0.6 L* to see); they take the same steps toward them, 86% then 74%, and the words stay
   // 6.19:1 or more. tools/contrast.mjs (INK_MIX) checks the words at 4.5:1 and the fill at 3:1 in every theme.
   &[data-type="primary"][data-tone="ink"] {
-    background-color: var(--nv-text);
-    --nurvus-button-ink: var(--nv-bg);
+    background-color: face(var(--nv-text));
+    --nurvus-button-ink: #{on-face(var(--nv-bg))};
 
     &:hover {
-      background-color: color-mix(in srgb, var(--nv-text) 86%, var(--nv-bg));
+      background-color: face-hover(color-mix(in srgb, var(--nv-text) 86%, var(--nv-bg)));
     }
 
     &:active {
-      background-color: color-mix(in srgb, var(--nv-text) 74%, var(--nv-bg));
+      background-color: face(color-mix(in srgb, var(--nv-text) 74%, var(--nv-bg)));
     }
 
     &:disabled {
       &:hover,
       &:active {
-        background: var(--nv-text);
+        background: face(var(--nv-text));
       }
     }
   }
 
   &[data-type="secondary"] {
-    background-color: color-mix(in srgb, var(--nv-text) 8%, transparent);
-    --nurvus-button-ink: var(--nv-text);
+    background-color: face(color-mix(in srgb, var(--nv-text) 8%, transparent));
+    --nurvus-button-ink: #{on-face(var(--nv-text))};
+    box-shadow: raised();
     color: var(--nurvus-button-ink);
 
     &:hover {
-      background-color: color-mix(in srgb, var(--nv-text) 14%, transparent);
+      background-color: face-hover(color-mix(in srgb, var(--nv-text) 14%, transparent));
     }
 
     &:active {
-      background-color: color-mix(in srgb, var(--nv-text) 20%, transparent);
+      background-color: face(color-mix(in srgb, var(--nv-text) 20%, transparent));
+      box-shadow: pressed();
     }
 
     &:disabled {
@@ -152,7 +157,7 @@
       // Disable event styles
       &:hover,
       &:active {
-        background: color-mix(in srgb, var(--nv-text) 8%, transparent);
+        background: face(color-mix(in srgb, var(--nv-text) 8%, transparent));
       }
     }
   }
@@ -169,18 +174,19 @@
   // solid fill, smaller steps than secondary's 8 / 14 / 20 over the page. Every theme checks its words on all three
   // when it is built. A theme's CSS made before --nv-raised falls back to the card's color.
   &[data-type="outline"] {
-    --nurvus-button-fill: var(--nv-raised, var(--nv-surface));
+    --nurvus-button-fill: #{face(var(--nv-raised, var(--nv-surface)))};
     background-color: var(--nurvus-button-fill);
-    box-shadow: inset 0 0 0 1px var(--nv-border-strong);
-    --nurvus-button-ink: var(--nv-text);
+    box-shadow: raised(inset 0 0 0 1px var(--nv-border-strong));
+    --nurvus-button-ink: #{on-face(var(--nv-text))};
     color: var(--nurvus-button-ink);
 
     &:hover {
-      background-color: color-mix(in srgb, var(--nv-text) 6%, var(--nurvus-button-fill));
+      background-color: face-hover(color-mix(in srgb, var(--nv-text) 6%, var(--nurvus-button-fill)));
     }
 
     &:active {
-      background-color: color-mix(in srgb, var(--nv-text) 12%, var(--nurvus-button-fill));
+      background-color: face(color-mix(in srgb, var(--nv-text) 12%, var(--nurvus-button-fill)));
+      box-shadow: pressed(inset 0 0 0 1px var(--nv-border-strong));
     }
 
     &:disabled {
@@ -287,6 +293,7 @@
   // follows uses the same button for its own Remove / Delete.
   &[data-type="danger"] {
     background-color: var(--nv-danger-fill);
+    box-shadow: raised();
     --nurvus-button-ink: var(--nv-on-danger);
     color: var(--nurvus-button-ink);
 
@@ -296,6 +303,7 @@
 
     &:active {
       background-color: color-mix(in srgb, var(--nv-danger-fill) 74%, var(--nv-danger-press, var(--nv-text)));
+      box-shadow: pressed();
     }
 
     &:disabled {
@@ -348,10 +356,10 @@
   @each $size, $m in $button-sizes {
     &[data-size="#{$size}"] {
       height: map.get($m, "height");
-      border-radius: map.get($m, "radius");
+      border-radius: corner(map.get($m, "radius"));
 
       // The hold ring, 3px out: its corners the button's + 3, so the gap is even all round.
-      &[data-holding]::before { border-radius: map.get($m, "radius") + 0.1875rem; }
+      &[data-holding]::before { border-radius: corner(map.get($m, "radius") + 0.1875rem); }
       padding: 0 map.get($m, "padding-x");
       font-size: map.get($m, "font-size");
       font-weight: map.get($m, "font-weight");

@@ -1,9 +1,9 @@
 import React, { createContext, useContext } from 'react';
 import { Platform, type TextStyle } from 'react-native';
-import { THEMES, type ThemeDerived, type ThemeId, type ThemeRole } from './shared/themes';
+import { THEMES, type ThemeDerived, type ThemeId, type ThemeLook, type ThemeRole } from './shared/themes';
 import typeData from './shared/type.json';
 
-export type { ThemeDerived, ThemeId, ThemeRole };
+export type { ThemeDerived, ThemeId, ThemeLook, ThemeRole };
 
 /** A NURVUS theme as the parts draw it: its id, name, light or dark, every colour role and the colours worked out from them. */
 export interface NurvusTheme {
@@ -11,6 +11,15 @@ export interface NurvusTheme {
   name: string;
   mode: 'light' | 'dark';
   colors: Record<ThemeRole | ThemeDerived, string>;
+  /** What it sets besides colour (fonts, corners, bevel, title bars); empty for NURVUS's own look. */
+  look: ThemeLook;
+  /** A bevelled theme's edges as boxShadows (raised, pressed, field, default): the web's own. None without a bevel. */
+  bevelShadows?: { raised: string; pressed: string; field: string; default: string };
+}
+
+/** A corner of `radius` in this look: times its corners (1 as drawn, 0 square). Circles and pills don't use it. */
+export function corner(radius: number, look: ThemeLook): number {
+  return radius * (look.corners ?? 1);
 }
 
 /** Every NURVUS theme, in its order (the same as the web's: src/themes/*.json). */
@@ -30,6 +39,8 @@ export type Face = string | Partial<Record<FontWeight, string>>;
 export interface NurvusFonts {
   sans?: Face;
   mono?: Face;
+  /** What you press (buttons, title bars), for a theme with its own (look.fonts.ui). Without it, sans. */
+  ui?: Face;
 }
 
 /**
@@ -47,7 +58,7 @@ const FontsContext = createContext<NurvusFonts>(SYSTEM_FONTS);
  * thicken an already-bold family again.
  */
 export function face(kind: keyof NurvusFonts, weight: TextStyle['fontWeight'], fonts: NurvusFonts = SYSTEM_FONTS): TextStyle {
-  const f = fonts[kind] ?? SYSTEM_FONTS[kind];
+  const f = fonts[kind] ?? (kind === 'ui' ? fonts.sans ?? SYSTEM_FONTS.sans : SYSTEM_FONTS[kind]);
   if (f === undefined) return { fontWeight: weight };
   if (typeof f === 'string') return { fontFamily: f, fontWeight: weight };
   const want = Number(weight ?? 400) || 400;
@@ -80,9 +91,13 @@ export function NurvusProvider({ theme = 'apollo-white', fonts, children }: Nurv
   const value = themes[theme];
   if (!value) throw new Error(`@nurvus/native: no theme "${theme}". Themes: ${Object.keys(themes).join(', ')}.`);
   const outer = useContext(FontsContext);
-  const sans = fonts?.sans;
+  // On the web (react-native-web) a theme with its own fonts (look.fonts) draws in its stacks, as @nurvus/ui's CSS does;
+  // a phone has only the faces the app loaded and gives here.
+  const own = Platform.OS === 'web' ? value.look.fonts : undefined;
+  const sans = fonts?.sans ?? own?.sans;
   const mono = fonts?.mono;
-  const merged = React.useMemo(() => (sans === undefined && mono === undefined ? outer : { ...outer, ...(sans !== undefined ? { sans } : null), ...(mono !== undefined ? { mono } : null) }), [outer, sans, mono]);
+  const ui = fonts?.ui ?? own?.ui;
+  const merged = React.useMemo(() => (sans === undefined && mono === undefined && ui === undefined ? outer : { ...outer, ...(sans !== undefined ? { sans } : null), ...(mono !== undefined ? { mono } : null), ...(ui !== undefined ? { ui } : null) }), [outer, sans, mono, ui]);
   return (
     <NurvusContext.Provider value={ value }>
       <FontsContext.Provider value={ merged }>{ children }</FontsContext.Provider>

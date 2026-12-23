@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text as RNText, View, useWindowDimensions, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
-import { typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { BEVEL_FRAME, TitleBarFill, TitleBarInk } from './Bevel';
+import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
@@ -37,29 +38,39 @@ const PADDING: Record<PanelPadding, number> = { none: 0, small: 12, medium: 16 }
  * sets its heading (a phone's screen reader hears "heading"; levels are the web's).
  */
 export default function Panel({ title, subtitle, actions, titleLevel = 3, caption, padding = 'medium', children, style, ...restProps }: PanelProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
   const small = typeStyle('caption', width, fonts);
+  // A theme with title bars (look.titleBar), as Panel.scss: the title row is the window's bar, across the top inside the
+  // frame (its padding less the bevel's), its words in the ui font at caption size.
+  const bar = look.titleBar;
+  const reach = bar ? PADDING[padding] - (look.bevel ? BEVEL_FRAME : 0) : 0;
+  const barRow = bar ? { marginTop: -reach, marginHorizontal: -reach, paddingVertical: 2, paddingHorizontal: 4 } : null;
+  const barWords = bar ? [small, face('ui', '600', fonts), { color: bar.text }] : null;
   // The level reaches the web (react-native-web passes aria-level on); React Native's own types have no levels.
   const level = { 'aria-level': titleLevel } as object;
-  const heading = (margin: number) => title ? <RNText accessibilityRole="header" { ...level } style={ [typeStyle('title', width, fonts), { color: colors.text, marginBottom: margin }] }>{ title }</RNText> : null;
+  const words = (margin: number) => <RNText accessibilityRole="header" { ...level } style={ [typeStyle('title', width, fonts), { color: colors.text, marginBottom: margin }, barWords] }>{ title }</RNText>;
+  const heading = (margin: number) => !title ? null : bar ? (
+    <View style={ [barRow, { marginBottom: margin }] }><TitleBarFill bar={ bar } />{ words(0) }</View>
+  ) : words(margin);
   return (
     <View
-      style={ [{ alignSelf: 'stretch', overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 12 }, style] }
+      style={ [{ alignSelf: 'stretch', overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 1, borderColor: look.bevel ? 'transparent' : colors.border, borderRadius: corner(12, look), ...(bevelShadows ? { boxShadow: bevelShadows.raised } : null) }, style] }
       { ...restProps }
     >
       { title || subtitle || actions || children ? (
         <View style={ { padding: PADDING[padding] } }>
           { subtitle || actions ? (
-            <View style={ { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', rowGap: 8, columnGap: 12, marginBottom: 12 } }>
+            <View style={ [{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', rowGap: 8, columnGap: 12, marginBottom: 12 }, barRow] }>
+              { bar ? <TitleBarFill bar={ bar } /> : null }
               { title || subtitle ? (
                 <View style={ { flexShrink: 1, minWidth: 0 } }>
-                  { heading(0) }
-                  { subtitle ? <RNText style={ [small, { color: colors['text-muted'], marginTop: 2 }] }>{ subtitle }</RNText> : null }
+                  { title ? words(0) : null }
+                  { subtitle ? <RNText style={ [small, { color: bar ? bar.text : colors['text-muted'], marginTop: 2 }] }>{ subtitle }</RNText> : null }
                 </View>
               ) : null }
-              { actions ? <View style={ { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }>{ actions }</View> : null }
+              { actions ? <TitleBarInk.Provider value={ bar?.text }><View style={ { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }>{ actions }</View></TitleBarInk.Provider> : null }
             </View>
           ) : heading(8) }
           { children }

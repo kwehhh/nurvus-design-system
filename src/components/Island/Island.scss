@@ -15,7 +15,7 @@
   background: var(--nv-surface);
   color: var(--nv-text);
   border: 1px solid var(--nv-border);
-  border-radius: $--radius--12;
+  border-radius: corner($--radius--12);
   box-shadow: $--shadow---lg;
 
   // Sticky, not fixed: it floats at the foot of whatever scrolls, and where its section ends it stops, so the page

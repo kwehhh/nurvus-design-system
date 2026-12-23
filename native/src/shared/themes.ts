@@ -54,11 +54,29 @@ export type ThemeDerived =
   | 'danger-press'
   | 'raised';
 
+/**
+ * What a theme sets besides its colours (NURVUS's src/themes/look.json): its fonts (CSS stacks: the web's; a phone app
+ * passes the faces it loaded to NurvusProvider), its corners (times this, 1 as drawn, 0 square), its bevel's face and
+ * edges, its title bars. Empty: NURVUS's own look.
+ */
+export interface ThemeLook {
+  fonts?: { sans?: string; ui?: string };
+  corners?: number;
+  bevel?: { face: string; faceHover?: string; ink: string; light: string; lightInner: string; dark: string; darkInner: string };
+  titleBar?: { from: string; to?: string; text: string };
+}
+
 export interface ThemeData {
   id: string;
   name: string;
   mode: 'light' | 'dark';
   colors: Record<ThemeRole | ThemeDerived, string>;
+  look: ThemeLook;
+  /**
+   * A bevelled theme's edges as boxShadows, the web's own (../tools/look.mjs bevelShadows): raised, pressed, a sunk field,
+   * the default button's ring. Inset boxShadows need React Native's new architecture (on by default since 0.76).
+   */
+  bevelShadows?: { raised: string; pressed: string; field: string; default: string };
 }
 
 export const THEMES = {
@@ -112,6 +130,7 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#FFFFFF',
     },
+    look: {},
   },
   'dopamine': {
     id: 'dopamine',
@@ -163,6 +182,7 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#FFFCF7',
     },
+    look: {},
   },
   'paper': {
     id: 'paper',
@@ -214,6 +234,7 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#FFFFFF',
     },
+    look: {},
   },
   'newsprint': {
     id: 'newsprint',
@@ -265,6 +286,7 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#FFFFFF',
     },
+    look: {},
   },
   'tokyo-neon': {
     id: 'tokyo-neon',
@@ -316,6 +338,7 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#191B2E',
     },
+    look: {},
   },
   'nether': {
     id: 'nether',
@@ -367,6 +390,7 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#17181F',
     },
+    look: {},
   },
   'nether-neon': {
     id: 'nether-neon',
@@ -418,6 +442,7 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#17181F',
     },
+    look: {},
   },
   'outworld': {
     id: 'outworld',
@@ -469,6 +494,7 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#24172A',
     },
+    look: {},
   },
   'arcane': {
     id: 'arcane',
@@ -520,6 +546,7 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#1C1230',
     },
+    look: {},
   },
 } satisfies Record<string, ThemeData>;
 

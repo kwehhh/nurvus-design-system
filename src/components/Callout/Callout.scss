@@ -12,7 +12,7 @@
   gap: $--space--12;
   padding: $--space--12 $--space--16;
   border: 1px solid color-mix(in srgb, var(--callout-tone) 40%, transparent);
-  border-radius: $--radius--12;
+  border-radius: corner($--radius--12);
   background: color-mix(in srgb, var(--callout-tone) 10%, var(--nv-bg));
   color: var(--nv-text);
   font-size: 0.875rem;
@@ -63,7 +63,7 @@
     margin: -0.1875rem -0.5rem -0.1875rem 0;
     padding: 0;
     border: 0;
-    border-radius: $--radius--8;
+    border-radius: corner($--radius--8);
     background: transparent;
     color: var(--nv-text-muted);
     cursor: pointer;

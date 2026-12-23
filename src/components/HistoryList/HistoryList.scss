@@ -21,7 +21,7 @@
     color: var(--nv-text);
     background: transparent;
     border: 1px solid transparent;
-    border-radius: $--radius--4;
+    border-radius: corner($--radius--4);
     cursor: pointer;
 
     &:hover {
@@ -59,7 +59,7 @@
     font-size: 0.6875rem;
     color: var(--nv-text-muted);
     border: 1px solid var(--nv-border);
-    border-radius: $--radius--4;
+    border-radius: corner($--radius--4);
   }
 
   .history-list-text {

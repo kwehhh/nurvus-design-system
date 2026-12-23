@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Icon from './Icon';
-import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 import { mix } from './color';
 
@@ -35,7 +35,7 @@ const BOX = 20;
  * its label, with the hint as its description, and "mixed" when it is neither.
  */
 export default function Checkbox({ label, hint, checked, indeterminate = false, seeThrough = false, onChange, disabled, style, ...restProps }: CheckboxProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look: themeLook, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
   // Held here when the caller doesn't hold it (the web's uncontrolled input).
@@ -63,8 +63,10 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
           <>
             <View
               style={ [
-                { width: BOX, height: BOX, borderRadius: 4, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+                { width: BOX, height: BOX, borderRadius: corner(4, themeLook), borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
                 filled ? { borderColor: colors['accent-fill'], backgroundColor: colors['accent-fill'] } : { borderColor: hovered && !disabled ? colors['text-muted'] : seeThrough ? mix(colors['border-strong'], colors.text, 0.9) : colors['border-strong'], backgroundColor: seeThrough ? 'transparent' : colors.bg },
+                // A bevelled theme (look.bevel), as Checkbox.scss: the box sunk like a field, its edge drawn by the bevel.
+                bevelShadows ? { boxShadow: bevelShadows.field, ...(filled ? null : { borderColor: 'transparent' }) } : null,
                 focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
               ] }
             >

@@ -39,7 +39,7 @@ $dropdown-speed: 0.15s;
     max-width: 20rem;
     padding: var(--space--4);
     border: 1px solid var(--nv-border);
-    border-radius: 0.625rem;
+    border-radius: corner(0.625rem);
     background: var(--nv-surface);
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
     opacity: 0;

@@ -4,7 +4,7 @@ import Icon, { type IconName } from './Icon';
 import { seeThrough } from './color';
 import metrics from './shared/menuMetrics.json';
 import { groupId, isGroup, menuGroups, menuKind, menuOpenState, sectionId, type MenuSize } from './shared/menuState';
-import { face, useNurvusFonts, useNurvusTheme, type NurvusFonts, type NurvusTheme } from './theme';
+import { corner, face, useNurvusFonts, useNurvusTheme, type NurvusFonts, type NurvusTheme } from './theme';
 import { touch } from './touch';
 
 export type { MenuSize };
@@ -273,6 +273,7 @@ function NavPlain({ ctx, section, sid }: { ctx: NavContext; section: MenuSection
 
 /** A section, or a nested group (an item with items): a heading that opens and closes its list. */
 function NavGroup({ ctx, gid, title, href, items, nested }: { ctx: NavContext; gid: string; title: React.ReactNode; href?: string; items: MenuItem[]; nested: boolean }) {
+  const { look: themeLook } = useNurvusTheme();
   const { colors, start, rows, open, toggle, current, still } = ctx;
   const shown = open[gid] !== false;
   // 0 closed, 1 open: the wings turn and the list folds on it, together, in 0.3s.
@@ -305,7 +306,7 @@ function NavGroup({ ctx, gid, title, href, items, nested }: { ctx: NavContext; g
       onPress={ () => toggle(gid) }
       style={ (state) => {
         const { hovered, pressed, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
-        return [{ width: TOGGLE, height: TOGGLE, borderRadius: 6, flexShrink: 0, backgroundColor: pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent' }, focused ? ring(colors) : null];
+        return [{ width: TOGGLE, height: TOGGLE, borderRadius: corner(6, themeLook), flexShrink: 0, backgroundColor: pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent' }, focused ? ring(colors) : null];
       } }
     >
       { (state) => <Wings t={ t } color={ (state as typeof state & { hovered?: boolean }).hovered || state.pressed ? colors.text : colors['text-muted'] } at={ { left: TOGGLE / 2 } } /> }
@@ -368,6 +369,7 @@ function NavLi({ ctx, item, gid, last, plain }: { ctx: NavContext; item: MenuIte
 function Title({ ctx, children, href, active = false, nested, expanded, onToggle, padLeft, padRight, wings }: {
   ctx: NavContext; children: React.ReactNode; href?: string; active?: boolean; nested: boolean; expanded?: boolean; onToggle?: () => void; padLeft: number; padRight?: number; wings?: Animated.Value;
 }) {
+  const { look: themeLook } = useNurvusTheme();
   const { colors, fonts, rows, onNavigate, start } = ctx;
   const a11y = href ? { role: 'link' as const, ...currentPage(active) } : { role: 'button' as const, 'aria-expanded': expanded };
   return (
@@ -387,7 +389,7 @@ function Title({ ctx, children, href, active = false, nested, expanded, onToggle
             paddingBottom: rows.paddingY,
             paddingLeft: padLeft,
             paddingRight: padRight ?? rows.paddingEnd,
-            borderRadius: rows.radius,
+            borderRadius: corner(rows.radius, themeLook),
             backgroundColor: active ? colors['accent-soft'] : pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent',
           },
           focused ? ring(colors) : null,
@@ -411,9 +413,10 @@ function Title({ ctx, children, href, active = false, nested, expanded, onToggle
 
 /** The chevron: the wings (styles/wings.scss). Two bars, 6 × 1.5, ⌄ while closed, ⌃ while open, each turning past the other; the arrow rises 2 as it opens. */
 function Wings({ t, color, at }: { t: Animated.Value; color: string; at: ViewStyle }) {
+  const { look: themeLook } = useNurvusTheme();
   const rise = t.interpolate({ inputRange: [0, 1], outputRange: [1, -1], easing: WINGS_EASE });
   const turn = (from: number) => t.interpolate({ inputRange: [0, 1], outputRange: [`${from}deg`, `${-from}deg`], easing: WINGS_EASE });
-  const bar: ViewStyle = { position: 'absolute', top: -0.75, left: -3, width: 6, height: 1.5, borderRadius: 1.5, backgroundColor: color };
+  const bar: ViewStyle = { position: 'absolute', top: -0.75, left: -3, width: 6, height: 1.5, borderRadius: corner(1.5, themeLook), backgroundColor: color };
   return (
     <View aria-hidden style={ [{ position: 'absolute', top: '50%', width: 0, height: 0, pointerEvents: 'none' }, at] }>
       <Animated.View style={ [bar, { transform: [{ translateY: rise }, { rotate: turn(-45) }, { translateX: 2.5 }] }] } />
@@ -424,6 +427,7 @@ function Wings({ t, color, at }: { t: Animated.Value; color: string; at: ViewSty
 
 /** A row of navigation: a link (href) or a button (onSelect), its icon before the words. */
 function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: boolean }) {
+  const { look: themeLook } = useNurvusTheme();
   const { colors, fonts, rows, current, onNavigate, start, outline } = ctx;
   const active = item.href !== undefined && current === item.href;
   // In a list that hangs off the guide line, 16 past the row's start; in a section that doesn't fold, 10; else 20.
@@ -447,7 +451,7 @@ function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: 
             paddingBottom: rows.paddingY,
             paddingLeft: padLeft,
             paddingRight: rows.paddingEnd,
-            borderRadius: rows.radius,
+            borderRadius: corner(rows.radius, themeLook),
             backgroundColor: active ? colors['accent-soft'] : live && pressed ? colors['row-pressed'] : live && hovered ? colors['row-hover'] : 'transparent',
           },
           item.icon ? { flexDirection: 'row', alignItems: 'flex-start', gap: 8 } : null,
@@ -462,12 +466,12 @@ function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: 
         return (
           <>
             { /* The current row under the pointer: the text's 8% over its tint, so it answers as every row does. */ }
-            { active && hovered ? <View style={ [fill, { borderRadius: rows.radius, backgroundColor: seeThrough(colors.text, 0.08) }] } /> : null }
-            { active && outline ? <View style={ [fill, { borderRadius: rows.radius, borderWidth: 1, borderColor: seeThrough(colors.accent, 0.24) }] } /> : null }
+            { active && hovered ? <View style={ [fill, { borderRadius: corner(rows.radius, themeLook), backgroundColor: seeThrough(colors.text, 0.08) }] } /> : null }
+            { active && outline ? <View style={ [fill, { borderRadius: corner(rows.radius, themeLook), borderWidth: 1, borderColor: seeThrough(colors.accent, 0.24) }] } /> : null }
             { active && !outline ? (
               <View style={ [
                 { position: 'absolute', backgroundColor: colors.accent, pointerEvents: 'none' },
-                onGuide ? { top: 2, bottom: 2, left: -9, width: 2, borderRadius: 1 } : { top: '50%', marginTop: -9, left: -8, width: 4, height: 18, borderRadius: 2 },
+                onGuide ? { top: 2, bottom: 2, left: -9, width: 2, borderRadius: corner(1, themeLook) } : { top: '50%', marginTop: -9, left: -8, width: 4, height: 18, borderRadius: 2 },
               ] } />
             ) : null }
             { item.icon ? <Icon name={ item.icon } size={ 16 } color={ off ? colors['text-subtle'] : colors['text-muted'] } style={ { flexShrink: 0, marginTop: (rows.lineHeight - 16) / 2 } } /> : null }
@@ -537,6 +541,7 @@ function MenuActions({
 
 /** A command (onSelect), or a choice (checked: the check at its end), its icon before the words and a count after them. */
 function ActionRow({ item, rows, colors, fonts }: { item: MenuItem; rows: Rows; colors: NurvusTheme['colors']; fonts: NurvusFonts }) {
+  const { look: themeLook } = useNurvusTheme();
   const end = item.checked !== undefined || item.meta !== undefined;
   const off = !!item.disabled;
   const choice = item.checked !== undefined;
@@ -559,7 +564,7 @@ function ActionRow({ item, rows, colors, fonts }: { item: MenuItem; rows: Rows; 
             paddingBottom: rows.paddingY,
             paddingLeft: TITLE_IN,
             paddingRight: rows.paddingEnd,
-            borderRadius: rows.radius,
+            borderRadius: corner(rows.radius, themeLook),
             backgroundColor: off ? 'transparent' : pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent',
           },
           end ? { flexDirection: 'row', alignItems: 'center', gap: 8 } : item.icon ? { flexDirection: 'row', alignItems: 'flex-start', gap: 8 } : null,

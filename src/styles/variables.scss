@@ -1,3 +1,6 @@
+@use "sass:list";
+@use "sass:math";
+@use "sass:meta";
 // variables.scss
 
 // Class Prefix
@@ -27,3 +30,57 @@ $modal-z-index: 2000;
 // theme. Buttons were 30% (1.59:1, the blue one in Apollo White: too faint); the fields were already
 // 50%. John, 6 Dec 2026: "if it is hard to read then update the NURVUS version".
 $disabled-opacity: 0.5;
+// What a theme sets besides its colours: its look (src/themes/look.json). tools/build-tokens.js writes a theme's look
+// as --nv-* tokens in its [data-theme] block, and only the parts the theme sets: a theme that leaves one out has none of
+// its tokens, so every var() here falls back to the value NURVUS has always drawn, and the theme looks as it did.
+
+// corner(): a corner scaled by the theme's --nv-corners (1 as drawn, 0 square). Round things stay round: a circle (50%)
+// or a dot or pill ($--radius--full) never goes through it. A list (0 $r $r 0) scales each corner.
+@function corner($v) {
+  @if list.length($v) > 1 {
+    $out: ();
+    @each $x in $v { $out: list.append($out, corner($x), space); }
+    @return $out;
+  }
+  @if meta.type-of($v) == number and math.is-unitless($v) and $v == 0 { @return 0; }
+  @return calc(#{$v} * var(--nv-corners, 1));
+}
+
+// A bevelled theme (look.bevel): the old desktop's raised and pressed edges, drawn as inset shadows so nothing moves.
+// face(): a filled button's or a frame's fill; on-face(): its words; edge(): a border's colour (transparent, the bevel
+// draws the edge in its place); raised() / pressed() / field() / default-button(): the shadows. Each takes what the
+// part draws in every other theme.
+@function face($else) { @return var(--nv-bevel-face, #{$else}); }
+@function face-hover($else) { @return var(--nv-bevel-face-hover, #{$else}); }
+@function on-face($else) { @return var(--nv-on-bevel, #{$else}); }
+@function edge($else) { @return var(--nv-bevel-edge, #{$else}); }
+@function raised($else: none) { @return var(--nv-bevel-raised, #{$else}); }
+@function pressed($else: none) { @return var(--nv-bevel-pressed, #{$else}); }
+@function field($else: none) { @return var(--nv-bevel-field, #{$else}); }
+@function default-button($else: none) { @return var(--nv-bevel-default, #{$else}); }
+
+// What you press (look.fonts.ui): a button's, a tab's and a title bar's words. With none, they take the words around them.
+$font-ui: var(--nv-font-ui, inherit);
+
+// A title bar (look.titleBar): a window's title row drawn as its bar, across the top from edge to edge inside the bevel's
+// frame, its words in what-you-press type at the bar's size. With no title bar every value here is the part's own: no
+// reach, no padding, no fill. title-bar-reach($pad): how far the bar reaches out over the part's padding $pad (its
+// padding less the frame), set again wherever that padding changes.
+@mixin title-bar-reach($pad) {
+  $reach: calc(var(--nv-title-bar-on, 0) * (#{$pad} - var(--nv-bevel-frame, 0px)));
+  margin-top: calc(-1 * #{$reach});
+  margin-inline: calc(-1 * #{$reach});
+}
+@mixin title-bar($pad) {
+  @include title-bar-reach($pad);
+  padding: calc(var(--nv-title-bar-on, 0) * #{$--space--2}) calc(var(--nv-title-bar-on, 0) * #{$--space--4});
+  background: var(--nv-title-bar, none);
+  color: var(--nv-on-title-bar, inherit);
+}
+// The title's own words in a bar: the bar's font, size and line (its tracking: --nv-title-bar-tracking, beside the
+// part's own); elsewhere what the part gives it.
+@mixin title-bar-words($size, $line) {
+  font-family: var(--nv-title-bar-font, inherit);
+  font-size: var(--nv-title-bar-size, #{$size});
+  line-height: var(--nv-title-bar-line, #{$line});
+}

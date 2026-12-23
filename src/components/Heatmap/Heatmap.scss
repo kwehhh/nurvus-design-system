@@ -99,7 +99,7 @@
     box-sizing: border-box;
     width: 100%;
     aspect-ratio: 1;
-    border-radius: $--radius--2;
+    border-radius: corner($--radius--2);
     background: var(--heatmap-none);
   }
 
@@ -165,7 +165,7 @@
     box-sizing: border-box;
     width: 0.75rem;
     height: 0.75rem;
-    border-radius: $--radius--2;
+    border-radius: corner($--radius--2);
     background: var(--heatmap-none);
   }
 
@@ -207,6 +207,6 @@
       clip-path: none;
     }
 
-    .heatmap-fill { border-radius: $--radius--4; }
+    .heatmap-fill { border-radius: corner($--radius--4); }
   }
 }

@@ -24,12 +24,12 @@
     box-sizing: border-box;
     overflow: hidden;
     border: 1px solid var(--nv-border-strong);
-    border-radius: $--radius--8;
+    border-radius: corner($--radius--8);
     background: var(--nv-bg);
   }
 
-  &[data-size="small"] .theme-swatch-page { border-radius: $--radius--4; }
-  &[data-size="large"] .theme-swatch-page { border-radius: $--radius--12; }
+  &[data-size="small"] .theme-swatch-page { border-radius: corner($--radius--4); }
+  &[data-size="large"] .theme-swatch-page { border-radius: corner($--radius--12); }
 
   .theme-swatch-card {
     position: absolute;
@@ -39,7 +39,7 @@
     width: 50%;
     height: 46.875%;
     border: 1px solid var(--nv-border);
-    border-radius: $--radius--4;
+    border-radius: corner($--radius--4);
     background: var(--nv-surface);
   }
 
@@ -61,8 +61,8 @@
     left: calc(40% * var(--theme-swatch-i) / (var(--theme-swatch-n) - 1));
     width: 60%;
     height: 75%;
-    border-radius: $--radius--4;
+    border-radius: corner($--radius--4);
   }
 
-  &[data-size="large"]:not([data-count="1"]) .theme-swatch-page { border-radius: $--radius--8; }
+  &[data-size="large"]:not([data-count="1"]) .theme-swatch-page { border-radius: corner($--radius--8); }
 }

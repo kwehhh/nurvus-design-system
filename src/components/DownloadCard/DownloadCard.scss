@@ -22,7 +22,7 @@ $download-rise: 16px;
   max-width: 47.5rem;
   padding: $--space--12;
   border: 1px solid var(--nv-border);
-  border-radius: $--radius--12;
+  border-radius: corner($--radius--12);
   background: var(--nv-surface);
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
   color: var(--nv-text);
@@ -42,7 +42,7 @@ $download-rise: 16px;
     justify-content: center;
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: $--radius--8;
+    border-radius: corner($--radius--8);
     // One plain tile throughout; only its icon takes a colour. Coming down: the arrow in the accent. Done: a check in
     // the success green, the full bar's own green (John, 19 Dec 2026, FieldRun: "make the download icon a blue primary
     // color"; then, of a white check on a green tile: "I just want a green checkmark.. the background container color

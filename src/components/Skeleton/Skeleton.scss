@@ -20,7 +20,7 @@
     content: "";
     position: absolute;
     inset: var(--space--4) 0;
-    border-radius: var(--radius--4);
+    border-radius: corner(var(--radius--4));
     background-color: var(--nurvus-skeleton-fill);
   }
 
@@ -37,8 +37,8 @@
   &[data-kind="button"]::before,
   &[data-kind="picture"]::before,
   &[data-kind="face"]::before { inset: 0; }
-  &[data-kind="button"]::before { border-radius: var(--radius--12); }
-  &[data-kind="picture"]::before { border-radius: var(--radius--8); }
+  &[data-kind="button"]::before { border-radius: corner(var(--radius--12)); }
+  &[data-kind="picture"]::before { border-radius: corner(var(--radius--8)); }
   &[data-kind="face"]::before { border-radius: 50%; }
 
   // The sheen (A): a band of light, the accent at 14% at its middle and nothing at its edges, 18rem wide, fixed to the

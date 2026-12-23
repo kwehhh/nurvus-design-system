@@ -5,7 +5,7 @@ import Icon from './Icon';
 import {
   RADAR_CHART, radarChartAt, radarChartFrame, radarChartModel, radarChartPolygon, type RadarChartDatum, type RadarChartHighlight,
 } from './shared/radarChart';
-import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type { RadarChartDatum, RadarChartHighlight };
 
@@ -84,7 +84,7 @@ export default function RadarChart({
   style,
   ...restProps
 }: RadarChartProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const window = useWindowDimensions();
   const caption = typeStyle('caption', window.width, fonts);
@@ -205,7 +205,7 @@ export default function RadarChart({
             onPress={ () => setOpen((was) => !was) }
             style={ (state) => {
               const { focused } = state as typeof state & { focused?: boolean };
-              return [{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 24, borderRadius: 4 }, focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null];
+              return [{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 24, borderRadius: corner(4, themeLook) }, focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null];
             } }
           >
             { (state) => {
@@ -220,7 +220,7 @@ export default function RadarChart({
             } }
           </Pressable>
           { open ? (
-            <View style={ { alignSelf: 'stretch', marginTop: 8, borderWidth: 1, borderColor: colors.border, borderRadius: RADIUS, overflow: 'hidden' } }>
+            <View style={ { alignSelf: 'stretch', marginTop: 8, borderWidth: 1, borderColor: colors.border, borderRadius: corner(RADIUS, themeLook), overflow: 'hidden' } }>
               <View style={ { flexDirection: 'row', gap: 12, paddingVertical: 8, paddingHorizontal: 12, backgroundColor: colors.surface } }>
                 <RNText style={ [caption, face('sans', '600', fonts), { flex: 1, color: colors.text }] }>{ keyName }</RNText>
                 <RNText style={ [caption, face('sans', '600', fonts), { color: colors.text, textAlign: 'right' }] }>{ valueName }</RNText>

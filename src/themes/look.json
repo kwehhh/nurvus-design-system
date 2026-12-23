@@ -1,0 +1,41 @@
+{
+  "about": "What a theme may set besides its colours: its look. Every part is optional. A theme that leaves a part out looks as NURVUS always has (Inter, the corners in Foundations › Corners, flat edges, no title bars). tools/build-tokens.js turns a theme's look into --nv-* tokens in its [data-theme] block (tools/look.mjs); @nurvus/native reads the same data from its theme.",
+  "fonts": {
+    "group": "Type",
+    "use": "The theme's own typefaces, as CSS font stacks. sans: every word (it replaces --nv-font-sans). ui: what you press (buttons, a SegmentedControl's options, title bars: --nv-font-ui); with none, they take the words around them. The first family must be an open font NURVUS ships (@nurvus/ui/fonts.css), so a phone app can bundle it too.",
+    "keys": {
+      "sans": "The words: a font stack.",
+      "ui": "What you press: a font stack."
+    },
+    "default": "Inter for both (src/styles/type.json)"
+  },
+  "corners": {
+    "group": "Shape",
+    "use": "Every corner times this number: 1 as drawn, 0 square (--nv-corners). Round things stay round: a circle (an avatar, a radio's dot, a slider's thumb) or a pill (a badge, a count).",
+    "default": 1
+  },
+  "bevel": {
+    "group": "Edges",
+    "use": "Raised and pressed edges, as on the old desktops: light along the top and left, dark along the bottom and right; pressed, the other way round. Primary, secondary and outline buttons and a SegmentedControl's options take the face, raised, and sink when pressed (a primary has a dark ring, the default button); a danger button keeps its red, raised. Panels and dialogs are raised frames; fields and checkboxes are sunk into the page. Drawn inside the edge (inset shadows), so nothing moves or changes size. With none, edges are the flat hairlines.",
+    "keys": {
+      "face": "A raised button's fill, and a dialog's.",
+      "faceHover": "That fill under the pointer.",
+      "ink": "The words on the face (4.5:1 or more).",
+      "light": "The outer light edge (top and left).",
+      "lightInner": "The inner light edge.",
+      "dark": "The outer dark edge (bottom and right).",
+      "darkInner": "The inner dark edge."
+    },
+    "default": "none (flat)"
+  },
+  "titleBar": {
+    "group": "Edges",
+    "use": "Panels and dialogs as windows: the title row (a Panel's title, or its header with its actions; a Modal's head with its Close) becomes a bar across the top, edge to edge inside the frame, its words in the ui font at caption size. A gradient from one colour to the other, left to right.",
+    "keys": {
+      "from": "The bar's colour at the left.",
+      "to": "The bar's colour at the right (the same as from for a solid bar).",
+      "text": "The bar's words (4.5:1 or more on both colours)."
+    },
+    "default": "none (a title is words on the card)"
+  }
+}

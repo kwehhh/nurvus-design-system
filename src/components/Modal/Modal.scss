@@ -55,13 +55,13 @@
   max-width: map-get(map-get($modal-sizes, "medium"), max-width);
   max-height: 100%;
   padding: $modal-padding;
-  border: 1px solid var(--nv-border);
-  border-radius: $modal-radius;
+  border: 1px solid edge(var(--nv-border));
+  border-radius: corner($modal-radius);
   // --nv-raised: the lighter of the page and the card (white in a light theme, the raised card in a dark one), the
   // white Button's colour (John, 20 Dec 2026, on the Modal test card, C · Lighter: "these are the settings I like").
   // It was the page colour; the card colour was grey in Apollo White. A theme without it: the page colour.
-  background: var(--nv-raised, var(--nv-bg));
-  box-shadow: $--shadow---xl;
+  background: face(var(--nv-raised, var(--nv-bg)));
+  box-shadow: raised($--shadow---xl);
   color: var(--nv-text);
   outline: none;
   opacity: $motion-modal-in-from-opacity;
@@ -96,20 +96,26 @@
     align-items: center;
     gap: $--space--8;
     margin: 0 0 $modal-head-below;
+    @include title-bar($modal-padding);
+    @media (min-width: $modal-wide-from) { @include title-bar-reach($modal-padding-wide); }
 
     .modal-title {
       flex: 1;
       min-width: 0;
       margin: 0;
+      // In a title bar, the bar's words (a Title draws in the text colour, which it keeps in every other theme).
+      color: var(--nv-on-title-bar, var(--nv-text));
     }
+
+    // The Close (a ghost button) in a title bar: the bar's words too.
+    .nurvus.button[data-type="ghost"] { color: var(--nv-on-title-bar, var(--nurvus-button-ink)); }
   }
 
   // The title role ("section headings and panel titles"), as a Sheet's and a Panel's titles take it.
   .modal-title {
-    font-size: var(--nv-type-title-size);
-    line-height: var(--nv-type-title-line);
+    @include title-bar-words(var(--nv-type-title-size), var(--nv-type-title-line));
     font-weight: var(--nv-type-title-weight);
-    letter-spacing: var(--nv-type-title-tracking);
+    letter-spacing: var(--nv-title-bar-tracking, var(--nv-type-title-tracking));
   }
 
   .modal-body {

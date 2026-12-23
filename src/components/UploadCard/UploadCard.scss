@@ -13,7 +13,7 @@
   max-width: 47.5rem;
   padding: $--space--12;
   border: 1px solid var(--nv-border);
-  border-radius: $--radius--12;
+  border-radius: corner($--radius--12);
   background: var(--nv-surface);
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
   color: var(--nv-text);
@@ -25,7 +25,7 @@
     width: 2.75rem;
     height: 2.75rem;
     overflow: hidden;
-    border-radius: $--radius--8;
+    border-radius: corner($--radius--8);
     background: var(--nv-surface-hover);
 
     img { display: block; width: 100%; height: 100%; object-fit: cover; }

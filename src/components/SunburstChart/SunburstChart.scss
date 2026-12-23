@@ -150,7 +150,7 @@
   .sunburst-chart-key {
     width: 0.75rem;
     height: 0.75rem;
-    border-radius: 2px;
+    border-radius: corner(2px);
     align-self: center;
 
     &[data-series="1"] { background: var(--nv-chart-1); }
@@ -183,7 +183,7 @@
       align-items: center;
       gap: $--space--4;
       min-height: 24px;
-      border-radius: $--radius--4;
+      border-radius: corner($--radius--4);
       color: var(--nv-text-muted);
       cursor: pointer;
       list-style: none;

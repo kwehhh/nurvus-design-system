@@ -46,8 +46,9 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     box-sizing: border-box;
     height: map.get($text-field-medium, "height");
     padding: 0 map.get($text-field-medium, "padding-x");
-    border: 1px solid var(--nv-border-strong);
-    border-radius: map.get($text-field-medium, "radius");
+    border: 1px solid edge(var(--nv-border-strong));
+    border-radius: corner(map.get($text-field-medium, "radius"));
+    box-shadow: field();
     background: var(--nv-bg);
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
@@ -97,7 +98,7 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     margin-right: text-field-action-end($text-field-medium);
     padding: 0;
     border: 0;
-    border-radius: $text-field-action-radius;
+    border-radius: corner($text-field-action-radius);
     background: transparent;
     color: var(--nv-text-muted);
     cursor: pointer;
@@ -163,7 +164,7 @@ $text-field-medium: map.get($text-field-sizes, "medium");
   // too: 16 / 20 / 24px").
   @each $size, $m in $text-field-sizes {
     &[data-shape="round"][data-size="#{$size}"]:not([data-multiline]) {
-      .text-field-box { padding: 0 map.get($m, "padding-x-round"); border-radius: map.get($m, "radius-round"); }
+      .text-field-box { padding: 0 map.get($m, "padding-x-round"); border-radius: corner(map.get($m, "radius-round")); }
       .text-field-action { margin-right: text-field-action-end($m, "padding-x-round"); }
     }
   }

@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, Easing, Platform, Text as RNText, View, ty
 import Icon from './Icon';
 import Progress from './Progress';
 import { DOWNLOAD_HOLD_MS, DOWNLOAD_RISE, DOWNLOAD_SAY_MS, DOWNLOAD_SPEED_MS, downloadDetail, downloadLook, downloadSaid, type DownloadStatus } from './shared/download';
-import { face, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 
 export interface DownloadCardProps extends Omit<ViewProps, 'children' | 'style'> {
   /** What it is of: the run's title, the photo's shot ("Blade Sign, Garland Ave"). One line. */
@@ -57,7 +57,7 @@ export default function DownloadCard({
   style,
   ...restProps
 }: DownloadCardProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look: themeLook } = useNurvusTheme();
   const look = downloadLook({ received, total, done, status, stay });
   const fonts = useNurvusFonts();
   const shown = useRef(new Animated.Value(0)).current;
@@ -104,12 +104,12 @@ export default function DownloadCard({
       testID="nurvus-download-card"
       pointerEvents="none"
       style={ [
-        { flexDirection: 'row', alignItems: 'center', gap: 12, width: '100%', maxWidth: 760, padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: 12, backgroundColor: colors.surface, boxShadow: '0px 6px 20px rgba(0, 0, 0, 0.22)', opacity: shown, transform: rise } as ViewStyle,
+        { flexDirection: 'row', alignItems: 'center', gap: 12, width: '100%', maxWidth: 760, padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: corner(12, themeLook), backgroundColor: colors.surface, boxShadow: '0px 6px 20px rgba(0, 0, 0, 0.22)', opacity: shown, transform: rise } as ViewStyle,
         style,
       ] }
       { ...restProps }
     >
-      <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={ { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 8, backgroundColor: colors['surface-hover'] } }>
+      <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={ { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: corner(8, themeLook), backgroundColor: colors['surface-hover'] } }>
         <Icon name={ look.icon } size={ 20 } color={ colors[look.tone] } />
       </View>
       <View style={ { flex: 1, minWidth: 0, gap: 4 } }>

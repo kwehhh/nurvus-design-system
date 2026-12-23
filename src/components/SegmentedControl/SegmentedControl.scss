@@ -11,9 +11,10 @@
   gap: $--space--2;
   max-width: 100%;
   padding: 3px;
-  border: 1px solid var(--nv-border);
+  border: 1px solid edge(var(--nv-border));
+  box-shadow: field();
   // Half the track's height on one line (a 32px choice + 8): a pill on one line, a rounded box when it wraps on a phone.
-  border-radius: 1.25rem;
+  border-radius: corner(1.25rem);
   background: var(--nv-bg);
 
   .segmented-control-option {
@@ -21,10 +22,12 @@
     margin: 0;
     padding: 0 $--space--12;
     border: 0;
-    border-radius: 999px;
-    background: transparent;
-    color: var(--nv-text-muted);
+    border-radius: corner(999px);
+    background: face(transparent);
+    box-shadow: raised();
+    color: on-face(var(--nv-text-muted));
     font: inherit;
+    font-family: $font-ui;
     font-size: var(--nv-type-caption-size);
     line-height: 1.25rem;
     font-weight: 600;
@@ -35,16 +38,16 @@
     // the text colour at 8%, then 14%. Mixed from the text, it shows on the track in every theme (surface-hover is
     // a step from the card colour, and on a dark or a paper track that step is hard to see); the press is a step of
     // its own, so a press is seen before the choice moves.
-    &:hover:not(:disabled) { color: var(--nv-text); background: color-mix(in srgb, var(--nv-text) 8%, transparent); }
-    &:active:not(:disabled) { color: var(--nv-text); background: color-mix(in srgb, var(--nv-text) 14%, transparent); }
+    &:hover:not(:disabled) { color: var(--nv-text); background: face-hover(color-mix(in srgb, var(--nv-text) 8%, transparent)); }
+    &:active:not(:disabled) { color: var(--nv-text); background: face(color-mix(in srgb, var(--nv-text) 14%, transparent)); box-shadow: pressed(); }
 
     // The chosen one keeps its fill under the pointer and a press: there is nothing to choose.
     &[aria-pressed="true"],
     &[aria-pressed="true"]:hover:not(:disabled),
     &[aria-pressed="true"]:active:not(:disabled) {
       color: var(--nv-text);
-      background: var(--nv-surface);
-      box-shadow: inset 0 0 0 1px var(--nv-border-strong);
+      background: face(var(--nv-surface));
+      box-shadow: pressed(inset 0 0 0 1px var(--nv-border-strong));
     }
 
     &:focus { outline: none; }
@@ -53,7 +56,7 @@
     &:disabled { opacity: 0.45; cursor: not-allowed; }
   }
 
-  &[data-size="small"] { border-radius: 1rem; }
+  &[data-size="small"] { border-radius: corner(1rem); }
 
   &[data-size="small"] .segmented-control-option {
     min-height: 1.5rem;

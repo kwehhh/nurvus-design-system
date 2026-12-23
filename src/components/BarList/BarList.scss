@@ -77,7 +77,7 @@
     width: calc((100% - var(--bar-list-gutter, 3ch) - #{$--space--8}) * var(--bar-list-share, 0));
     min-width: 2px;
     height: 10px;
-    border-radius: 0 $--radius--4 $--radius--4 0;
+    border-radius: corner(0 $--radius--4 $--radius--4 0);
     background: var(--bar-list-bar);
   }
 

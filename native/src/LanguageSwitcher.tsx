@@ -1,6 +1,6 @@
 import { Platform, Pressable, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import metrics from './shared/languageSwitcherMetrics.json';
-import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
 /** One language: its code, its name in its own words, and (on the web) where the page is in it. As @nurvus/ui's. */
@@ -46,7 +46,7 @@ const web = Platform.OS === 'web';
  * (react-native-web) each is a link marked as the current page, as @nurvus/ui's. Sizes: languageSwitcherMetrics.json.
  */
 export default function LanguageSwitcher({ languages = [], current, label = 'Language', onChange, style, ...restProps }: LanguageSwitcherProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
   const words = typeStyle(m.type as 'caption', width, fonts);
@@ -74,7 +74,7 @@ export default function LanguageSwitcher({ languages = [], current, label = 'Lan
                 style={ (state) => {
                   const { focused } = state as typeof state & { focused?: boolean };
                   return [
-                    { minHeight: m.height, minWidth: m.height, alignItems: 'center', justifyContent: 'center', borderRadius: 2 },
+                    { minHeight: m.height, minWidth: m.height, alignItems: 'center', justifyContent: 'center', borderRadius: corner(2, themeLook) },
                     focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
                   ];
                 } }

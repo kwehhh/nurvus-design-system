@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, Text as RNText, View, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Icon, { type IconName } from './Icon';
-import { face, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type OptionCardEmphasis = 'fill' | 'outline';
 
@@ -47,7 +47,7 @@ const RADIUS = 12;
  * groups, so only the card pressed changes by itself.
  */
 export default function OptionCard({ title, description, icon, media, checked, onChange, value, compact = false, emphasis = 'fill', disabled, style, ...restProps }: OptionCardProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   // Held here when the caller doesn't hold it (the web's uncontrolled radio): chosen once pressed.
   const [own, setOwn] = useState(false);
@@ -71,7 +71,7 @@ export default function OptionCard({ title, description, icon, media, checked, o
       style={ (state) => {
         const { hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
         return [
-          { position: 'relative', flexDirection: compact ? 'column' : 'row', alignItems: 'center', justifyContent: compact ? 'center' : 'flex-start', gap: compact ? 0 : 12, minHeight: 48, paddingVertical: 12, paddingHorizontal: compact ? 8 : 16, borderWidth: 1, borderRadius: RADIUS, opacity: disabled ? 0.5 : 1 },
+          { position: 'relative', flexDirection: compact ? 'column' : 'row', alignItems: 'center', justifyContent: compact ? 'center' : 'flex-start', gap: compact ? 0 : 12, minHeight: 48, paddingVertical: 12, paddingHorizontal: compact ? 8 : 16, borderWidth: 1, borderRadius: corner(RADIUS, themeLook), opacity: disabled ? 0.5 : 1 },
           // A block on the web (a flex label): its parent's whole width; compact, also flex: 1, so two or three in a row share it.
           compact ? { flex: 1, alignSelf: 'stretch' } : { alignSelf: 'stretch' },
           solid ? { borderColor: colors['accent-fill'], backgroundColor: colors['accent-fill'] }
@@ -85,7 +85,7 @@ export default function OptionCard({ title, description, icon, media, checked, o
     >
       { /* The second pixel of a chosen card's edge, inside the first: accent (outline), or the page colour (compact). */ }
       { on && (compact || emphasis === 'outline') ? (
-        <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 1, borderRadius: RADIUS - 1, borderColor: compact ? colors.bg : colors.accent } } />
+        <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 1, borderRadius: Math.max(0, corner(RADIUS, themeLook) - 1), borderColor: compact ? colors.bg : colors.accent } } />
       ) : null }
       { media ? <View style={ { flexShrink: 0, ...(compact ? { marginBottom: 8 } : null) } }>{ media }</View> : null }
       { compact ? null : glyph }

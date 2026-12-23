@@ -71,7 +71,7 @@
     width: calc(100% + #{$--space--16});
     padding-left: $--space--8;
     padding-right: $--space--8;
-    border-radius: $--radius--8;
+    border-radius: corner($--radius--8);
     cursor: pointer;
 
     &:hover { background: var(--nv-surface-hover); }

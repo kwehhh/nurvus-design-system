@@ -80,7 +80,7 @@ const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort
 // Themes and tokens --------------------------------------------------------
 const themesDir = path.join(root, 'src/themes');
 const roles = JSON.parse(fs.readFileSync(path.join(themesDir, 'roles.json'), 'utf8'));
-const themes = fs.readdirSync(themesDir).filter((f) => f.endsWith('.json') && f !== 'roles.json')
+const themes = fs.readdirSync(themesDir).filter((f) => f.endsWith('.json') && f !== 'roles.json' && f !== 'look.json')
   .map((f) => JSON.parse(fs.readFileSync(path.join(themesDir, f), 'utf8')))
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
   // raised (20 Dec 2026): worked out from bg and surface, not a role; every theme's CSS has it as --nv-raised.

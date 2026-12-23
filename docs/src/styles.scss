@@ -1063,3 +1063,8 @@ html[data-motion="paused"] .nurvus.portal .modal { animation-play-state: running
 .dx-a11y-gaps-title { margin: var(--space--12) 0 var(--space--4); color: var(--nv-warning); font-weight: 600; }
 .dx-a11y-gaps { margin: 0; padding-left: 20px; }
 .dx-a11y-note { margin: var(--space--8) 0 0; color: var(--nv-text-muted); font-size: 14px; line-height: 20px; }
+
+// Themes › More Than Color: the parts of a theme's look, one a line.
+.dx-look-parts { margin: 0 0 24px; padding-left: 20px; max-width: 72ch; }
+.dx-look-parts li { margin: 0 0 8px; }
+.dx-look-who { color: var(--nv-text-muted); }

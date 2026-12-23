@@ -2,7 +2,7 @@ import React from 'react';
 import { Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import { TAG_CODE_TINT, TAG_CODE_TINTS, mix, seeThrough } from './color';
 import tagMetrics from './shared/tagMetrics.json';
-import { face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
+import { corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
 
 export type TagTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
 export type TagVariant = 'default' | 'code';
@@ -44,7 +44,7 @@ function look(c: NurvusTheme['colors'], tone: TagTone, variant: TagVariant): { e
  * Sizes: tagMetrics.json (Tag's metrics.json, copied).
  */
 export default function Tag({ tone = 'neutral', variant = 'default', size = 'medium', children, style, ...restProps }: TagProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const s = tagMetrics.sizes[size];
   const m = s.variants[variant];
@@ -60,7 +60,7 @@ export default function Tag({ tone = 'neutral', variant = 'default', size = 'med
           paddingVertical: m.paddingY,
           paddingHorizontal: m.paddingX,
           borderWidth: m.borderWidth,
-          borderRadius: s.radius,
+          borderRadius: corner(s.radius, themeLook),
           borderColor: edge,
           backgroundColor: fill,
         },

@@ -33,8 +33,9 @@
     box-sizing: border-box;
     width: 1.25rem;
     height: 1.25rem;
-    border: 1.5px solid var(--nv-border-strong);
-    border-radius: $--radius--4;
+    border: 1.5px solid edge(var(--nv-border-strong));
+    box-shadow: field();
+    border-radius: corner($--radius--4);
     background: var(--nv-bg);
     color: var(--nv-on-accent);
     transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -51,7 +52,7 @@
     background: transparent;
   }
 
-  &:hover .checkbox-box { border-color: var(--nv-text-muted); }
+  &:hover .checkbox-box { border-color: edge(var(--nv-text-muted)); }
 
   .checkbox-input:checked + .checkbox-box,
   .checkbox-input:indeterminate + .checkbox-box {

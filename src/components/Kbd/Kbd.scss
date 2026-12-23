@@ -22,7 +22,7 @@
     // bottom keeps the key shape. Tooltips set their own (inverted) colors.
     border: 1px solid var(--nv-border);
     border-bottom-width: 2px;
-    border-radius: 0.3em;
+    border-radius: corner(0.3em);
     background: var(--nv-surface);
     color: var(--nv-text);
     font-family: var(--nv-font-sans);

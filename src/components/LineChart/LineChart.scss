@@ -99,7 +99,7 @@
     -webkit-tap-highlight-color: transparent;
 
     &:focus { outline: none; }
-    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 1px; border-radius: $--radius--4; }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 1px; border-radius: corner($--radius--4); }
 
     // The hairline down the plot at the point under the pointer or the focus.
     &::before {
@@ -179,7 +179,7 @@
     width: 0.875rem;
     height: 0;
     border-top: 2px solid var(--line-chart-series);
-    border-radius: 1px;
+    border-radius: corner(1px);
   }
 
   .line-chart-ends {
@@ -244,7 +244,7 @@
       align-items: center;
       gap: $--space--4;
       min-height: 24px;
-      border-radius: $--radius--4;
+      border-radius: corner($--radius--4);
       color: var(--nv-text-muted);
       cursor: pointer;
 

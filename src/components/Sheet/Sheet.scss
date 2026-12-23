@@ -55,7 +55,7 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   padding: $--space--8 $--space--16 0;
   border: 1px solid var(--nv-border);
   border-bottom: 0;
-  border-radius: $--radius--12 $--radius--12 0 0;
+  border-radius: corner($--radius--12 $--radius--12 0 0);
   background: var(--nv-bg);
   box-shadow: $--shadow---xl;
   color: var(--nv-text);
@@ -75,7 +75,7 @@ $sheet-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     padding: calc(#{$--space--16} + env(safe-area-inset-top, 0px)) $--space--16 0;
     border: 1px solid var(--nv-border);
     border-right: 0;
-    border-radius: $--radius--12 0 0 $--radius--12;
+    border-radius: corner($--radius--12 0 0 $--radius--12);
     transform: translateX(100%);
   }
 

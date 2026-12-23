@@ -17,7 +17,7 @@
     box-sizing: border-box;
     padding: $--space--8;
     border: 2px dashed var(--nv-accent);
-    border-radius: $--radius--12;
+    border-radius: corner($--radius--12);
     // The page's own colour under the wash, so the words of what it covers do not show through the label.
     background-color: var(--nv-bg);
     background-image: linear-gradient(var(--nv-accent-soft), var(--nv-accent-soft));

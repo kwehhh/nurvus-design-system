@@ -38,7 +38,7 @@
     overflow: visible;
     padding: var(--space--12);
     border: 1px solid var(--nv-border);
-    border-radius: 0.625rem;
+    border-radius: corner(0.625rem);
     background: var(--nv-surface);
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
     color: var(--nv-text);
@@ -73,7 +73,7 @@
     height: 2rem;
     padding: 0;
     border: 0;
-    border-radius: var(--radius--8);
+    border-radius: corner(var(--radius--8));
     background: transparent;
     color: var(--nv-text-muted);
     cursor: pointer;
@@ -112,7 +112,7 @@
   .date-calendar-grid td[data-day] {
     width: 2.25rem;
     height: 2.25rem;
-    border-radius: var(--radius--8);
+    border-radius: corner(var(--radius--8));
     font-variant-numeric: tabular-nums;
     text-align: center;
     cursor: pointer;

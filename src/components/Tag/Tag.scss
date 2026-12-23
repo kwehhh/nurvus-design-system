@@ -26,7 +26,7 @@ $tag-code: map.get($tag-medium, "variants", "code");
   border: map.get($tag-default, "border-width") solid color-mix(in srgb, var(--tag-color) 45%, transparent);
   // 6, not a pill: a smaller part takes smaller corners. Off the corner tokens (2, 4, 8, 12):
   // a small part's corners step 2 at a time with its size, under a mini Button's 8 (metrics.json radius).
-  border-radius: map.get($tag-medium, "radius");
+  border-radius: corner(map.get($tag-medium, "radius"));
   background: color-mix(in srgb, var(--tag-color) 10%, transparent);
   // The tone mixed with a fifth of the text color: on its own tint (and on a
   // Panel's surface) every tone keeps 4.5:1 in every theme.
@@ -70,7 +70,7 @@ $tag-code: map.get($tag-medium, "variants", "code");
     @if $size != "medium" {
       &[data-size="#{$size}"] {
         @include tag-box(map.get($s, "variants", "default"));
-        border-radius: map.get($s, "radius");
+        border-radius: corner(map.get($s, "radius"));
 
         &[data-variant="code"] { @include tag-box(map.get($s, "variants", "code")); }
       }

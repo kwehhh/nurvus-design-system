@@ -4,7 +4,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import Icon from './Icon';
 import motion from './shared/motion.json';
 import { PROGRESS_STATUS, clampPercent, progressPercentText, progressStatusWord, progressValueText, type ProgressStatus } from './shared/progress';
-import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type ProgressSize = 'small' | 'medium' | 'large';
 export type ProgressFill = 'solid' | 'gradient';
@@ -99,7 +99,7 @@ export default function Progress({
   onLayout,
   ...restProps
 }: ProgressProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width, height: windowHeight } = useWindowDimensions();
   const value = clampPercent(percent);
@@ -182,9 +182,9 @@ export default function Progress({
           ) : null }
         </View>
       ) : null }
-      <View style={ { height: HEIGHT[size], borderRadius: RADIUS, backgroundColor: colors.surface, overflow: 'hidden' } }>
-        <View style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: RADIUS, borderWidth: 1, borderColor: colors.border } } />
-        <Animated.View style={ { position: 'absolute', top: 0, bottom: 0, left: 0, width: still ? `${value}%` : barWidth, borderRadius: RADIUS, overflow: 'hidden', backgroundColor: fade ? fade[1] : solid } }>
+      <View style={ { height: HEIGHT[size], borderRadius: corner(RADIUS, themeLook), backgroundColor: colors.surface, overflow: 'hidden' } }>
+        <View style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: corner(RADIUS, themeLook), borderWidth: 1, borderColor: colors.border } } />
+        <Animated.View style={ { position: 'absolute', top: 0, bottom: 0, left: 0, width: still ? `${value}%` : barWidth, borderRadius: corner(RADIUS, themeLook), overflow: 'hidden', backgroundColor: fade ? fade[1] : solid } }>
           { fade ? (
             // React Native has no CSS gradients: the fade is an SVG's, along the bar's own length as on the web, inside
             // its round ends (the bar clips it). A background (the web's is CSS): testID marks it so for the look check.

@@ -13,7 +13,7 @@
   min-height: 3rem;
   padding: $--space--12 $--space--16;
   border: 1px solid var(--nv-border-strong);
-  border-radius: $--radius--12;
+  border-radius: corner($--radius--12);
   background: var(--nv-bg);
   color: var(--nv-text);
   cursor: pointer;

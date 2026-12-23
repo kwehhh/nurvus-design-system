@@ -76,7 +76,7 @@
     box-sizing: border-box;
     margin-left: calc(-1 * var(--space--8));
     padding: var(--space--4) var(--space--8);
-    border-radius: var(--radius--8);
+    border-radius: corner(var(--radius--8));
     color: var(--nv-text-muted);
     line-height: 1.25rem;
     text-decoration: none;
