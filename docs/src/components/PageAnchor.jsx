@@ -1,5 +1,6 @@
 import React from 'react';
 import { Anchor } from '@nurvus/ui';
+import { sectionOf } from '../router';
 
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -17,9 +18,15 @@ const headingLabel = (h) => {
  * built from the page's own section headings (h2, and h3 under them). Headings
  * without an id get one from their text. The site routes with the hash, so the
  * Anchor scrolls without writing #id into the address bar.
+ *
+ * A link to a section: "#/Components/Button#outline". Picking a section here writes it after the page in the address
+ * bar (replaced, not added to the history, and without a route change); opening such an address scrolls to the
+ * section once its heading is on the page.
  */
 export default function PageAnchor({ route }) {
   const [items, setItems] = React.useState([]);
+  // The section the address asked for, until it has been scrolled to once (a page loaded on demand draws late).
+  const wanted = React.useRef('');
 
   React.useEffect(() => {
     // Watched from .dx-main, and the page found again at each scan: a page loaded on demand (the Changelog) is not
@@ -27,6 +34,7 @@ export default function PageAnchor({ route }) {
     const root = document.querySelector('.dx-main');
     if (!root) { setItems([]); return undefined; }
     let timer = 0;
+    wanted.current = sectionOf(window.location.hash);
     const scan = () => {
       const main = root.querySelector('.dx-page');
       if (!main) { setItems((was) => (was.length ? [] : was)); return; }
@@ -45,6 +53,11 @@ export default function PageAnchor({ route }) {
           return { href: `#${h.id}`, label, level: h.tagName === 'H3' ? 2 : 1 };
         });
       setItems((was) => (JSON.stringify(was) === JSON.stringify(found) ? was : found));
+      if (wanted.current) {
+        const to = document.getElementById(`s-${wanted.current}`);
+        // Under the header (the Anchor's own offset), at once: a link opens where it points.
+        if (to) { wanted.current = ''; to.style.scrollMarginTop = '88px'; to.scrollIntoView({ block: 'start' }); }
+      }
     };
     const later = () => { clearTimeout(timer); timer = setTimeout(scan, 120); };
     scan();
@@ -53,9 +66,17 @@ export default function PageAnchor({ route }) {
     return () => { clearTimeout(timer); watch.disconnect(); };
   }, [route]);
 
+  // A section picked: its name goes after the page in the address bar, so the bar holds a link to it.
+  const onPick = (e) => {
+    const a = e.target.closest ? e.target.closest('a[href^="#s-"]') : null;
+    if (!a) return;
+    const page = window.location.hash.replace(/^(#[^#]*).*$/, '$1');
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}${page}#${a.getAttribute('href').slice(3)}`);
+  };
+
   if (items.length < 2) return null;
   return (
-    <aside className="dx-page-anchor">
+    <aside className="dx-page-anchor" onClick={ onPick }>
       <Anchor id="dx-on-this-page" items={ items } offset={ 88 } updateHash={ false } />
     </aside>
   );

@@ -2,10 +2,17 @@ import React from 'react';
 
 /** "#/Themes/Tokyo%20Neon" -> ['Themes', 'Tokyo Neon']. */
 export function parseHash(hash) {
-  return hash.replace(/^#!?\/?/, '').split('/').filter(Boolean).map((part) => {
+  return hash.replace(/^#!?\/?/, '').replace(/#.*$/, '').split('/').filter(Boolean).map((part) => {
     try { return decodeURIComponent(part); } catch (e) { return part; }
   });
 }
+
+/**
+ * A section of a page, after a second #: "#/Components/Button#outline" is Button's Outline section. The page's part
+ * routes as before; the docs' "On this page" scrolls to the section once the page is drawn, and writes it here when a
+ * section is picked, so the address in the bar is a link straight to it.
+ */
+export const sectionOf = (hash) => { const m = /^#[^#]*#(.+)$/.exec(hash); if (!m) return ''; try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } };
 
 /** "#/Themes/Tokyo%20Neon" from ['Themes', 'Tokyo Neon']. */
 export const href = (...parts) => `#/${parts.map((p) => encodeURIComponent(p)).join('/')}`;

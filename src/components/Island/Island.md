@@ -20,6 +20,36 @@ import { Button, Island, Text } from '@nurvus/ui';
 
 A screen reader calls it a region by its `label` ("Your decision, region"), so it is one jump from anywhere on the page.
 
+### Shown Only While There Is a Decision
+An island is on the page only while there is something to decide: render it when the decision opens, and leave it out once it is made. Pick two photos and it comes; Approve, or clear the picks, and it goes. The list under it keeps its place either way, because the island floats over the page and takes no room in it.
+```jsx
+import React from 'react';
+import { Button, Checkbox, Island, Text } from '@nurvus/ui';
+
+const Picks = () => {
+  const shots = ['Wide shot of the site', 'The address on the building', 'The meter', 'The roof, from the street'];
+  const [picked, setPicked] = React.useState([]);
+  const toggle = (title) => setPicked((was) => (was.includes(title) ? was.filter((t) => t !== title) : [...was, title]));
+  return (
+    <div style={ { height: 280, overflow: 'auto', padding: 16, border: '1px solid var(--nv-border)', borderRadius: 12 } }>
+      { shots.map((title) => (
+        <div key={ title } style={ { padding: '16px 0', borderBottom: '1px solid var(--nv-border)' } }>
+          <Checkbox checked={ picked.includes(title) } onChange={ () => toggle(title) } label={ title } />
+        </div>
+      )) }
+      { picked.length > 0 ? (
+        <Island label="Your picks" end={ <Button type="secondary" onClick={ () => setPicked([]) }>Clear</Button> }>
+          <Button type="primary" onClick={ () => setPicked([]) }>Approve</Button>
+          <Text tone="muted">{ picked.length === 1 ? '1 photo picked' : `${picked.length} photos picked` }</Text>
+        </Island>
+      ) : null }
+    </div>
+  );
+};
+
+<Picks />
+```
+
 ### In Its Place
 `floating={ false }`: the same island, where it is in the page, for a decision that should not follow the reader (the end of a short page).
 ```jsx
