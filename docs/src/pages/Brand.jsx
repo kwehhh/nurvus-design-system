@@ -4,7 +4,6 @@ import Logo, { Wordmark, LOGO_MOTIONS } from '../components/Logo';
 import MotionToggle from '../components/MotionToggle';
 import { BACKDROPS, DEFAULT_BACKDROP, NO_BACKDROP, STRENGTH, BackdropPreview, setBackdrop, useBackdrop } from '../components/Backdrop';
 import { useBrandFx, Burst } from '../components/brandFx';
-import { DEMO } from '../demo';
 import { href } from '../router';
 import './Guides.scss';
 import './AnimatedType.scss'; // .at-controls, .at-replay
@@ -447,13 +446,6 @@ export default function Brand() {
       </p>
       <div className="at-controls"><MotionToggle /></div>
       <Backgrounds />
-
-      { DEMO && (
-        <p className="gd-note">
-          Options for the logo at small sizes and on white (deeper colors, a small-size cut, a thicker inside, a tile)
-          are drawn side by side on <a href="#/Review">Review</a>.
-        </p>
-      ) }
 
       <h2 className="gd-h2">Using It</h2>
       <ul className="gd-list">

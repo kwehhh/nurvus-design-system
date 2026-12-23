@@ -37,10 +37,6 @@ import RespawnGuide from './pages/RespawnGuide';
 import ReactGuide from './pages/ReactGuide';
 import NativeGuide from './pages/NativeGuide';
 import BundleSize from './pages/BundleSize';
-import { DEMO } from './demo';
-// Review is for the local dev server only (demo.js): a production build leaves it out.
-// import.meta.env.DEV here, not DEMO: only an inline constant lets the build drop the file.
-const Review = import.meta.env.DEV ? React.lazy(() => import('./pages/Review')) : null;
 // The Changelog carries every release's changes (changelog.json): loaded when it is opened, not with every page.
 const Changelog = React.lazy(() => import('./pages/Changelog'));
 import RespawnComponent from './pages/RespawnComponent';
@@ -88,7 +84,6 @@ function resolve(route) {
   if (section === 'Foundations' && name === 'Brand' && !kind) return { page: <Brand />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Animated type' && !kind) return { page: <AnimatedType />, title: 'Animated Type', current: href('Foundations', name) };
   // Choices for the owner to review (round 8); local dev server only (round 11).
-  if (DEMO && section === 'Review' && !name) return { page: <React.Suspense fallback={ null }><Review /></React.Suspense>, title: 'Review', current: href('Review'), anchor: false };
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
   if (section === 'Guides' && name === 'React Native' && !kind) return { page: <NativeGuide />, title: 'React Native', current: href('Guides', 'React Native') };
   // John, 17 Dec 2026: NURVUS in pieces, "how to enable it.. and why".
