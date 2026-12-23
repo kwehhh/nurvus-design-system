@@ -16,8 +16,9 @@ export function bevelShadows(b) {
     raised,
     // Pressed: the raised edges the other way round.
     pressed: `inset -1px -1px 0 ${b.light}, inset 1px 1px 0 ${b.dark}, inset -2px -2px 0 ${b.lightInner}, inset 2px 2px 0 ${b.darkInner}`,
-    // A field: sunk, its inner edge the darkest.
-    field: `inset -1px -1px 0 ${b.light}, inset 1px 1px 0 ${b.darkInner}, inset -2px -2px 0 ${b.lightInner}, inset 2px 2px 0 ${b.dark}`,
+    // A field: sunk, inside its own edge (border-strong, 3:1 on the page on every side, as every field): a line of the dark
+    // inner edge along its top and left, of the light inner edge along its bottom and right.
+    field: `inset 1px 1px 0 ${b.darkInner}, inset -1px -1px 0 ${b.lightInner}`,
     // The default button (a primary): raised, in a dark ring.
     default: `0 0 0 1px ${b.dark}, ${raised}`,
   };
@@ -39,13 +40,24 @@ export function lookTokens(theme, type) {
   }
   if (l.titleBar) {
     const t = l.titleBar;
-    out.push(['title-bar', t.to && t.to !== t.from ? `linear-gradient(90deg, ${t.from}, ${t.to})` : t.from], ['on-title-bar', t.text],
+    // The gradient over its lighter end's colour: where a gradient isn't drawn, and what a contrast check reads, the words'
+    // hardest ground.
+    out.push(['title-bar', t.to && t.to !== t.from ? `linear-gradient(90deg, ${t.from}, ${t.to}) ${t.to}` : t.from], ['on-title-bar', t.text],
       ['title-bar-on', '1'], ['title-bar-font', l.fonts?.ui || l.fonts?.sans || type.font.sans],
       ['title-bar-size', 'var(--nv-type-caption-size)'], ['title-bar-line', 'var(--nv-type-caption-line)'],
       ['title-bar-tracking', 'var(--nv-type-caption-tracking)']);
   }
   return out;
 }
+
+/**
+ * The look's tokens a theme inside another theme's region must not inherit (all of them but the words' font, which is
+ * the page's): theme.scss sets them to `initial` on every [data-theme] below the root, so a theme that doesn't set them
+ * draws as NURVUS always has, also inside a Desktop 95 page. A theme that sets them sets them on its own block.
+ */
+export const LOOK_TOKENS_NOT_INHERITED = ['font-ui', 'corners', 'bevel-face', 'bevel-face-hover', 'on-bevel', 'bevel-edge', 'bevel-raised',
+  'bevel-pressed', 'bevel-field', 'bevel-default', 'bevel-frame', 'title-bar', 'on-title-bar', 'title-bar-on', 'title-bar-font', 'title-bar-size',
+  'title-bar-line', 'title-bar-tracking'];
 
 /** Problems with a theme's look: unknown parts or keys, and words under 4.5:1 on the bevel's face or a title bar. */
 export function checkLook(theme, look) {

@@ -11,7 +11,7 @@
   gap: $--space--2;
   max-width: 100%;
   padding: 3px;
-  border: 1px solid edge(var(--nv-border));
+  border: 1px solid var(--nv-border);
   box-shadow: field();
   // Half the track's height on one line (a 32px choice + 8): a pill on one line, a rounded box when it wraps on a phone.
   border-radius: corner(1.25rem);

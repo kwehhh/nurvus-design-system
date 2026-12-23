@@ -46,7 +46,7 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     box-sizing: border-box;
     height: map.get($text-field-medium, "height");
     padding: 0 map.get($text-field-medium, "padding-x");
-    border: 1px solid edge(var(--nv-border-strong));
+    border: 1px solid var(--nv-border-strong);
     border-radius: corner(map.get($text-field-medium, "radius"));
     box-shadow: field();
     background: var(--nv-bg);

@@ -1,5 +1,5 @@
 {
-  "about": "What a theme may set besides its colours: its look. Every part is optional. A theme that leaves a part out looks as NURVUS always has (Inter, the corners in Foundations › Corners, flat edges, no title bars). tools/build-tokens.js turns a theme's look into --nv-* tokens in its [data-theme] block (tools/look.mjs); @nurvus/native reads the same data from its theme.",
+  "about": "What a theme may set besides its colours: its look. Every part is optional. A theme that leaves a part out looks as NURVUS always has (Inter, the corners in Foundations › Corners, flat edges, no title bars). tools/build-tokens.js turns a theme's look into --nv-* tokens in its [data-theme] block (tools/look.mjs); @nurvus/native reads the same data from its theme. A theme inside another theme's region (data-theme on an element) draws its own look, or none: only the words' font is the page's.",
   "fonts": {
     "group": "Type",
     "use": "The theme's own typefaces, as CSS font stacks. sans: every word (it replaces --nv-font-sans). ui: what you press (buttons, a SegmentedControl's options, title bars: --nv-font-ui); with none, they take the words around them. The first family must be an open font NURVUS ships (@nurvus/ui/fonts.css), so a phone app can bundle it too.",
@@ -16,7 +16,7 @@
   },
   "bevel": {
     "group": "Edges",
-    "use": "Raised and pressed edges, as on the old desktops: light along the top and left, dark along the bottom and right; pressed, the other way round. Primary, secondary and outline buttons and a SegmentedControl's options take the face, raised, and sink when pressed (a primary has a dark ring, the default button); a danger button keeps its red, raised. Panels and dialogs are raised frames; fields and checkboxes are sunk into the page. Drawn inside the edge (inset shadows), so nothing moves or changes size. With none, edges are the flat hairlines.",
+    "use": "Raised and pressed edges, as on the old desktops: light along the top and left, dark along the bottom and right; pressed, the other way round. Primary, secondary and outline buttons and a SegmentedControl's options take the face, raised, and sink when pressed (a primary has a dark ring, the default button); a danger button keeps its red, raised. Panels and dialogs are raised frames; fields, checkboxes and a SegmentedControl's track are sunk inside their own edge (which stays, 3:1 on the page as always). Drawn inside the edge (inset shadows), so nothing moves or changes size. With none, edges are the flat hairlines.",
     "keys": {
       "face": "A raised button's fill, and a dialog's.",
       "faceHover": "That fill under the pointer.",

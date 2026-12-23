@@ -114,10 +114,9 @@ export default function TextField({
     label: revealed ? 'Hide password' : 'Show password',
     onClick: () => setRevealed((r) => !r),
   } : null);
-  // A bevelled theme (look.bevel), as TextField.scss: the field sunk into the page, its hairline gone (an error's or the
-  // focus's edge still shows); focused, the accent ring in its place.
+  // A bevelled theme (look.bevel), as TextField.scss: the field sunk inside its edge; focused, the accent ring in its place.
   const sunk = !!look.bevel && !focused;
-  const edge = sunk && !error ? 'transparent' : error ? colors.danger : focused ? colors.accent : colors['border-strong'];
+  const edge = error ? colors.danger : focused ? colors.accent : colors['border-strong'];
   const ring = error ? colors.danger : colors.accent;
   const words: TextStyle = { ...face('sans', '400', fonts), fontSize, lineHeight: multiline ? fontSize * 1.5 : m.lineHeight, color: colors.text };
   const note = { fontSize: 13, lineHeight: 18 };

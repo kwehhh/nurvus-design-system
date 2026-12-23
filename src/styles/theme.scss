@@ -321,3 +321,25 @@
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
 }
+
+/* A theme inside another: none of the outer theme's look (tools/look.mjs LOOK_TOKENS_NOT_INHERITED). */
+:where([data-theme]:not(:root)) {
+  --nv-font-ui: initial;
+  --nv-corners: initial;
+  --nv-bevel-face: initial;
+  --nv-bevel-face-hover: initial;
+  --nv-on-bevel: initial;
+  --nv-bevel-edge: initial;
+  --nv-bevel-raised: initial;
+  --nv-bevel-pressed: initial;
+  --nv-bevel-field: initial;
+  --nv-bevel-default: initial;
+  --nv-bevel-frame: initial;
+  --nv-title-bar: initial;
+  --nv-on-title-bar: initial;
+  --nv-title-bar-on: initial;
+  --nv-title-bar-font: initial;
+  --nv-title-bar-size: initial;
+  --nv-title-bar-line: initial;
+  --nv-title-bar-tracking: initial;
+}

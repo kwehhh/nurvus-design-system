@@ -96,8 +96,11 @@ fs.writeFileSync(path.join(ROOT, 'src/styles/tokens.scss'), `${header}${scss}\n`
 // The theme CSS (theme.scss's default block, one file per theme, all.css) is written once contrast.mjs
 // has loaded, below: each block carries the press tokens it derives.
 const CSS_DIR = path.join(THEMES_DIR, 'css');
-const writeThemes = (press, lookOf) => {
-  fs.writeFileSync(path.join(ROOT, 'src/styles/theme.scss'), `${header}\n${primitiveBlock}\n${typeBlock}\n${themeBlock(defaultTheme, `:where(:root),\n[data-theme="${DEFAULT_THEME}"]`, press, lookOf)}`);
+// A theme's region inside another's (a dark example on a light page) starts from none of the outer theme's look, so a
+// theme without one draws as always there too (its own block, (0,1,0), sets them back where it has a look).
+const lookResetBlock = (names) => `/* A theme inside another: none of the outer theme's look (tools/look.mjs LOOK_TOKENS_NOT_INHERITED). */\n:where([data-theme]:not(:root)) {\n${names.map((n) => `  --nv-${n}: initial;`).join('\n')}\n}\n`;
+const writeThemes = (press, lookOf, notInherited) => {
+  fs.writeFileSync(path.join(ROOT, 'src/styles/theme.scss'), `${header}\n${primitiveBlock}\n${typeBlock}\n${themeBlock(defaultTheme, `:where(:root),\n[data-theme="${DEFAULT_THEME}"]`, press, lookOf)}\n${lookResetBlock(notInherited)}`);
   // One file per theme (opt-in), and all.css for apps that offer every theme.
   fs.mkdirSync(CSS_DIR, { recursive: true });
   fs.readdirSync(CSS_DIR).filter((f) => f.endsWith('.css')).forEach((f) => fs.unlinkSync(path.join(CSS_DIR, f)));
@@ -157,13 +160,13 @@ console.log(`Tokens: ${keys.length} primitives, ${themes.length} themes × ${Obj
 // The press check: words on a hovered and a pressed filled button, 4.5:1 like at rest.
 // The look check (tools/look.mjs checkLook): a part or key look.json doesn't have stops the build in any theme; words under
 // 4.5:1 on a bevel's face or a title bar count as a contrast failure.
-Promise.all([import('./contrast.mjs'), import('./look.mjs')]).then(([{ checkTheme, checkPress, derivedTokens }, { lookTokens, checkLook }]) => {
+Promise.all([import('./contrast.mjs'), import('./look.mjs')]).then(([{ checkTheme, checkPress, derivedTokens }, { lookTokens, checkLook, LOOK_TOKENS_NOT_INHERITED }]) => {
   const lookProblems = themes.flatMap((t) => checkLook(t, look).filter((p) => !/:1 < /.test(p)).map((p) => `${t.id}: ${p}`));
   if (lookProblems.length) {
     console.error(`Theme looks wrong:\n  ${lookProblems.join('\n  ')}`);
     process.exit(1);
   }
-  writeThemes(derivedTokens, lookTokens);
+  writeThemes(derivedTokens, lookTokens, LOOK_TOKENS_NOT_INHERITED);
   let blocking = 0;
   themes.forEach((t) => {
     const lookFails = checkLook(t, look).filter((p) => /:1 < /.test(p)).map((p) => ({ pass: false, text: p }));

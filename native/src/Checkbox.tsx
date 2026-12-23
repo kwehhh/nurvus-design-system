@@ -65,8 +65,8 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
               style={ [
                 { width: BOX, height: BOX, borderRadius: corner(4, themeLook), borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
                 filled ? { borderColor: colors['accent-fill'], backgroundColor: colors['accent-fill'] } : { borderColor: hovered && !disabled ? colors['text-muted'] : seeThrough ? mix(colors['border-strong'], colors.text, 0.9) : colors['border-strong'], backgroundColor: seeThrough ? 'transparent' : colors.bg },
-                // A bevelled theme (look.bevel), as Checkbox.scss: the box sunk like a field, its edge drawn by the bevel.
-                bevelShadows ? { boxShadow: bevelShadows.field, ...(filled ? null : { borderColor: 'transparent' }) } : null,
+                // A bevelled theme (look.bevel), as Checkbox.scss: the box sunk like a field, inside its edge.
+                bevelShadows ? { boxShadow: bevelShadows.field } : null,
                 focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
               ] }
             >

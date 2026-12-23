@@ -21,8 +21,8 @@
   --nv-accent-soft: rgba(0, 0, 128, 0.12);
   --nv-selection: #C4D0F0;
   --nv-cursor: #000080;
-  --nv-success: #006F00;
-  --nv-warning: #806000;
+  --nv-success: #005A00;
+  --nv-warning: #5C4600;
   --nv-danger: #A00000;
   --nv-danger-fill: #C00000;
   --nv-on-danger: #FFFFFF;
@@ -56,10 +56,10 @@
   --nv-bevel-edge: transparent;
   --nv-bevel-raised: inset -1px -1px 0 #0A0A0A, inset 1px 1px 0 #FFFFFF, inset -2px -2px 0 #808080, inset 2px 2px 0 #DFDFDF;
   --nv-bevel-pressed: inset -1px -1px 0 #FFFFFF, inset 1px 1px 0 #0A0A0A, inset -2px -2px 0 #DFDFDF, inset 2px 2px 0 #808080;
-  --nv-bevel-field: inset -1px -1px 0 #FFFFFF, inset 1px 1px 0 #808080, inset -2px -2px 0 #DFDFDF, inset 2px 2px 0 #0A0A0A;
+  --nv-bevel-field: inset 1px 1px 0 #808080, inset -1px -1px 0 #DFDFDF;
   --nv-bevel-default: 0 0 0 1px #0A0A0A, inset -1px -1px 0 #0A0A0A, inset 1px 1px 0 #FFFFFF, inset -2px -2px 0 #808080, inset 2px 2px 0 #DFDFDF;
   --nv-bevel-frame: 3px;
-  --nv-title-bar: linear-gradient(90deg, #000080, #1077C0);
+  --nv-title-bar: linear-gradient(90deg, #000080, #1077C0) #1077C0;
   --nv-on-title-bar: #FFFFFF;
   --nv-title-bar-on: 1;
   --nv-title-bar-font: 'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
