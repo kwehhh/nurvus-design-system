@@ -46,6 +46,47 @@ function CloseDemo() {
   );
 }
 
+/** Rule 3, live: a row's × asks before the row goes; Keep It closes, the red go-ahead removes. */
+const PEOPLE = ['dana@example.com', 'kamil@example.com', 'ana@example.com'];
+function RemoveDemo() {
+  const [people, setPeople] = React.useState(PEOPLE);
+  const [asking, setAsking] = React.useState(null);
+  // The name stays in the question while the sheet slides away.
+  const [named, setNamed] = React.useState('');
+  const ask = (who) => { setNamed(who); setAsking(who); };
+  const keep = () => setAsking(null);
+  const remove = () => { setPeople((list) => list.filter((who) => who !== asking)); setAsking(null); };
+  return (
+    <div className="pt-demos">
+      <figure className="pt-demo">
+        <div className="pt-demo-stage">
+          <ul className="pt-people">
+            { people.map((who) => (
+              <li key={ who }>
+                <Text>{ who }</Text>
+                <Button type="ghost" tone="muted" size="small" icon="close" aria-label={ `Remove ${who}` } onClick={ () => ask(who) } />
+              </li>
+            )) }
+          </ul>
+          { people.length === 0 && <Text tone="muted">Nobody is watching this run.</Text> }
+          { people.length < PEOPLE.length && (
+            <div className="pt-people-reset"><Button type="secondary" size="small" onClick={ () => setPeople(PEOPLE) }>Put Them Back</Button></div>
+          ) }
+        </div>
+        <figcaption>Press a row&apos;s ×: it asks first. Keep It closes; the red Remove Watcher takes the row away</figcaption>
+      </figure>
+      <Sheet
+        visible={ asking !== null }
+        onClose={ keep }
+        title={ `Remove ${named}?` }
+        footer={ <><Button type="secondary" onClick={ keep }>Keep It</Button><Button type="danger" onClick={ remove }>Remove Watcher</Button></> }
+      >
+        <Text>They stop getting notifications about this run. You can add them again.</Text>
+      </Sheet>
+    </div>
+  );
+}
+
 // What the rules turned up, in NURVUS and in FieldRun.
 const FINDINGS = [
   ['NURVUS’s Sheet, from the foot', 'had no Close: only Esc and a click behind it, which nobody sees, and a phone has neither.', 'A Close beside its title on every sheet, as the side sheet and Modal had (rule 8). FieldRun’s Sheet the same.'],
@@ -122,7 +163,7 @@ export default function Actions() {
         so the action comes first there too and Tab still follows the eye.
       </p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>A Remove Is Red, and Asks First</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>A Remove Is Red, and Always Asks First</h2>
       <p className="gd-p">
         A button that removes or deletes is <code>danger</code> wherever it stands, and asks first
         (<a href={ href('Components', 'Button') }>Button</a>). Alone: Delete My Account on a settings page. Beside the thing
@@ -143,6 +184,15 @@ export default function Actions() {
           <Button>Save Changes</Button>
         </Demo>
       </div>
+      <p className="gd-p">
+        <strong>Every remove asks, however small.</strong> A red Delete, a Remove among words, the quiet × at the end
+        of one row: pressing it opens a confirm, and nothing goes until the go-ahead in it is pressed. One row out of a
+        list asks too. A × is small and sits beside other things to press, so a slip of the finger lands on it; and
+        if some removes ask and others don&apos;t, nobody can know which are safe to touch. The confirm is rule 4&apos;s:
+        it names what goes, then Keep It, then the red go-ahead, in one row. A × that only closes or hides something
+        (a sheet&apos;s Close, a notification&apos;s Dismiss, clearing a search box) removes nothing, so it doesn&apos;t ask.
+      </p>
+      <RemoveDemo />
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>A Confirm: Keep It, Then the Red Go-Ahead, in One Row</h2>
       <p className="gd-p">

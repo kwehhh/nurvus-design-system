@@ -75,6 +75,26 @@
   > * { flex: 1 1 0; min-width: 0; }
 }
 
+// Rule 3's live list: rows with a × at the end, a hairline between them, 320 at most; the × is a small Button (32),
+// 8 from the words. Put Them Back sits 16 under the list.
+.pt-people {
+  max-width: 20rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space--8);
+    padding: var(--space--4) 0;
+    overflow-wrap: anywhere;
+  }
+  li + li { border-top: 1px solid var(--nv-border); }
+}
+.pt-people-reset { margin-top: var(--space--16); }
+
 // A remove set apart at the left of a form's row: the space between takes the rest.
 .pt-gap { flex: 1; }
 
