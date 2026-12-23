@@ -10,7 +10,7 @@ Left out, `kind` follows the items: navigation when any item has an `href`, acti
 
 **What each row is.** In navigation, a page is a link (`<a href>`): it opens in a new tab, copies, and is listed with the page's links by screen readers, so it stays a link. A section heading without a page, and every chevron, is a `<button>`. Buttons take Enter and Space everywhere; a link on the web takes only Enter (Space scrolls the page), but in a Menu **Space follows a link too**, as the WAI-ARIA navigation tree does, so every row answers the same two keys. Tree rows take Enter and Space.
 
-**A dead gap between rows, on purpose.** Items sit 2px apart, and that 2px belongs to no item: a click that lands between two rows opens neither, so a slightly-off click or tap doesn’t take you to the neighbour. The highlight goes out for that moment as the pointer crosses it.
+**A dead gap between rows, on purpose.** Items sit 4px apart, and that 4px belongs to no item: a click that lands between two rows opens neither, so a slightly-off click or tap doesn’t take you to the neighbour. The highlight goes out for that moment as the pointer crosses it.
 
 ### Navigation
 Sections open and close with the chevron (or the whole heading, when it isn't a link). The chevron sits before the title, so it stays next to the words it belongs to (easier to find for people who zoom in) and every title lines up: ⌄ while a section is closed, ⌃ while it is open. An open section has a hairline guide down its items, and the current page's bar sits on it; the page also opens its section by itself. `chevron="end"` puts the chevron after the title instead, with no guide line.
@@ -43,9 +43,9 @@ import { Layout, Menu } from '@nurvus/ui';
 ```
 
 ### Medium Rows
-`size="medium"`: rows 40 tall with 16px words and 12 corners, a medium Button's height, for a menu of a few places (an app's Notes, Reminders, Archive). The default, `small`, is 28 with 14px words, for a desk sidebar with many links. Either way the rows stay 2 apart and that 2 stays dead.
+`size="medium"`: rows 40 tall with 16px words and 12 corners, a medium Button's height, for a menu of a few places (an app's Notes, Reminders, Archive). The default, `small`, is 28 with 14px words, for a desk sidebar with many links. Either way the rows stay 4 apart and that 4 stays dead.
 
-**On a touch screen every row is at least 40 tall**, whatever the size: 28 is small for a finger (Apple asks 44). A small row grows to 40 (a 24 line, 8 above and below) and keeps its words and corners, so a Dropdown's rows still sit inside its popup's corners; the rows grow rather than reach past themselves, so the dead 2 between them stays. Section labels in a menu of actions keep their size: they are not tapped.
+**On a touch screen every row is at least 40 tall**, whatever the size: 28 is small for a finger (Apple asks 44). A small row grows to 40 (a 24 line, 8 above and below) and keeps its words and corners, so a Dropdown's rows still sit inside its popup's corners; the rows grow rather than reach past themselves, so the dead 4 between them stays. Section labels in a menu of actions keep their size: they are not tapped.
 
 The sizes are design data, in `@nurvus/ui/metrics/menu.json`, so an app that is not on the web (React Native) draws the same rows.
 ```jsx

@@ -516,7 +516,7 @@ export default function SpacingSizes() {
         <span className="dx-measured-key" data-tone="size">purple</span> a part&apos;s size,{ ' ' }
         <span className="dx-measured-key" data-tone="inset">green</span> the insets at the sides,{ ' ' }
         <span className="dx-measured-key" data-tone="mark">blue</span> its corners. Every number is on the scale: 40 tall,
-        12 round, 10 before the icon, 8 to the words, 12 after them, 2 between rows. The tables below hold every part this
+        12 round, 10 before the icon, 8 to the words, 12 after them, 4 between rows. The tables below hold every part this
         way, as numbers.
       </p>
       { server ? <p className="gd-note">Measured in a browser: the drawing is on this page at design.nurvus.ai.</p> : MenuUpClose && <MenuUpClose /> }
@@ -539,7 +539,7 @@ export default function SpacingSizes() {
       <h2 className="gd-h2">On a Touch Screen</h2>
       <p className="gd-p">
         What you tap reaches a finger. A medium or small Button, TextField&apos;s button and a Slider&apos;s row reach 44
-        past themselves, invisibly, so they draw at their size. Menu&apos;s rows can&apos;t (the 2 between them is dead, on purpose), so they
+        past themselves, invisibly, so they draw at their size. Menu&apos;s rows can&apos;t (the 4 between them is dead, on purpose), so they
         grow: a small row is 40 tall on a touch screen, a 24 line with 8 above and below, its words and corners as they
         are (so on a phone this page reads Menu&apos;s and Dropdown&apos;s rows at 40). The words in a field are 16px, or
         iPhone zooms in (<a href={ href('Foundations', 'Typography') }>Typography</a>). The rule: at

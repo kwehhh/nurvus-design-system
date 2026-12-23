@@ -175,7 +175,7 @@ function measureAnchor(stage, box) {
     { part: 'Title to the rows', value: px(body.top - title.bottom), from: <>{ code('.anchor-title') }&apos;s margin under it.</> },
     { part: 'A row of one line', value: px(one.height), from: <>Its 20 line and 4 above and below ({ code('.anchor-link') }: min-height 1.75rem, padding 4 and 8). For a mouse; where a finger uses it, draw 40 and reach 44.</> },
     { part: 'A row of two lines', value: px(rows[at].height), from: <>A long title wraps to a second line, and ends in &ldquo;…&rdquo; after two; the rail is drawn from the rows as they are.</> },
-    { part: 'Between rows', value: px(rows[1].top - rows[0].bottom), from: <>{ code('li + li') }&apos;s margin: it belongs to neither row, so a click there opens nothing (as Menu&apos;s 2).</> },
+    { part: 'Between rows', value: px(rows[1].top - rows[0].bottom), from: <>{ code('li + li') }&apos;s margin: it belongs to neither row, so a click there opens nothing (as the space between Menu&apos;s rows).</> },
     { part: 'The rail to the words', value: px(firstWords.left - rail.left), from: <>{ code('li') }&apos;s 1rem at the start, from the rail&apos;s left edge (the dots&apos; outer edge); the line itself runs { px(lineX(rows[0]) - rail.left) } in.</> },
     ...(level > 0 ? [{ part: 'A level in', value: px(lineX(rows[level]) - lineX(rows[level - 1])), from: <>Each level indents the row and the line 0.75rem; the line bends between them in the 2 between the rows.</> }] : []),
     { part: 'The row reaches', value: `${px(words.left - lit.left)} and ${px(lit.right - words.right)} past its words`, from: <>On either side ({ code('.anchor-link') }: margin -8, padding 8), so its washes have room and its words stay in line with the title.</> },

@@ -81,7 +81,7 @@ interface MenuBaseProps extends ElementProps {
   /**
    * Navigation and actions: how tall the rows are. 'small' (the default): 28, 14px words, for a desk sidebar with many
    * links. 'medium': 40, 16px words, a medium Button's height, for a menu of a few places. On a touch screen small rows
-   * grow to 40 too, their words and corners as they are (a finger needs 40; the 2px between rows stays dead). Sizes: metrics.json.
+   * grow to 40 too, their words and corners as they are (a finger needs 40; the 4px between rows stays dead). Sizes: metrics.json.
    */
   size?: MenuSize;
   /**

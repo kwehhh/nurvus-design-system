@@ -59,7 +59,7 @@ $dropdown-speed: 0.15s;
   }
 
   // 4 all round (19 Dec 2026, John: "set to 4 all round"): the popup's own 4 is all the room above a first row, as at
-  // its sides and below it (it was 6: Menu's 2 above a first row came on top). Under a heading the 2 stays.
+  // its sides and below it (Menu's own space above a first row would come on top). Under a heading that space, Menu's 4, stays.
   .menu-section:first-child > .menu-items:first-child > ul > li:first-child { margin-top: 0; }
   .menu-section + .menu-section { margin-top: var(--space--4); padding-top: var(--space--4); border-top: 1px solid var(--nv-border); }
   .menu-heading { padding: var(--space--4) 0 0; }

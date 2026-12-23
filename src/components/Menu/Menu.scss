@@ -139,10 +139,11 @@ $menu-speed: 0.3s;
 
   li + li { margin-top: $menu-between; }
 
-  // The 2px between two items is nobody’s ON PURPOSE: the pointer there is on
-  // no item, so a click that lands between two rows opens neither (John, 7 Dec
-  // 2026: "keep it... so there is space between links... to avoid accidental
-  // clicks"). Don’t bridge it with a pseudo-element or padding.
+  // The 4px between two items ($menu-between, metrics.json) is nobody’s ON
+  // PURPOSE: the pointer there is on no item, so a click that lands between two
+  // rows opens neither (John, 7 Dec 2026: "keep it... so there is space between
+  // links... to avoid accidental clicks"). Don’t bridge it with a pseudo-element
+  // or padding. 4, a step of the spacing scale (it was 2).
 
   li[data-divider] {
     margin-top: var(--space--8);
@@ -343,7 +344,7 @@ $menu-speed: 0.3s;
     ul::before {
       content: "";
       position: absolute;
-      top: 2px;
+      top: $menu-between; // from the first row's top, which sits this far down
       bottom: var(--space--8);
       left: calc(0.75rem - 0.5px);
       width: 1px;
@@ -439,7 +440,7 @@ $menu-speed: 0.3s;
   // WordMe.sh's 40px menu: "can we have menu on NURVUS support that").
   &[data-size="medium"] { @include menu-rows($menu-medium); }
 
-  // On a touch screen a small menu's rows grow to 40: 28 is small for a finger (Apple asks 44). The 2px between rows
+  // On a touch screen a small menu's rows grow to 40: 28 is small for a finger (Apple asks 44). The 4px between rows
   // stays dead, so the rows grow rather than reach past themselves; their words and corners stay, so a Dropdown's rows
   // still nest in its popup's corners (18 Dec 2026, John's "touch sizes" rule: at least 40 to a finger).
   @media (pointer: coarse) {

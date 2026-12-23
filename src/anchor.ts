@@ -27,7 +27,7 @@ export interface AnchorItem {
 
 /** A row of one line: its 20 line and 4 above and below. A title of two lines makes a row of 48. */
 export const ANCHOR_ROW = 28;
-/** Between two rows, belonging to neither (as Menu's 2): a click that lands there opens nothing (John, 15 Dec 2026: "let's set it to 2px between anchor buttons"). */
+/** Between two rows, belonging to neither (as the space between Menu's rows, which is 4): a click that lands there opens nothing (John, 15 Dec 2026: "let's set it to 2px between anchor buttons"). */
 export const ANCHOR_GAP = 2;
 /** The highlight: a bar this long beside the row being read (3 wide, Anchor.scss), not the row's whole stretch of the rail. */
 export const ANCHOR_BAR = 14;

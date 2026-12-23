@@ -94,7 +94,7 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
   /**
    * Navigation and actions: how tall the rows are. 'small' (the default): 28, 14px words, for a desk sidebar with many
    * links. 'medium': 40, 16px words, a medium Button's height, for a menu of a few places. On a touch screen (a phone
-   * always is one) small rows grow to 40 too, their words and corners as they are (a finger needs 40; the 2 between rows
+   * always is one) small rows grow to 40 too, their words and corners as they are (a finger needs 40; the 4 between rows
    * stays dead). Sizes: metrics.json.
    */
   size?: MenuSize;
@@ -113,12 +113,12 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
 }
 
 // Menu.scss and metrics.json (copied, never retyped). Rows (metrics.json): small 28 (14/20 words, 4 above and below, 6
-// corners), medium 40 (16/24, 8, 12 corners), 12 at the right; 2 between two rows, dead (a press there opens nothing);
+// corners), medium 40 (16/24, 8, 12 corners), 12 at the right; 4 between two rows, dead (a press there opens nothing);
 // on a touch screen a small row takes a 24 line and 8 above and below (40). Words muted; under the pointer or a finger
 // row-hover and the text colour, pressed row-pressed (each theme's own: 19 Dec 2026); the current page accent-soft, the text colour at 500, and its mark: 'bar', a small
 // accent bar beside it (4 × 18, 8 out, round 2; on the guide line 2 wide, the row's height less 2 at each end), or
 // 'outline', a 1px edge of the accent at 24% inside it. An icon 16, muted, 8 from the words, on the first line. A list's
-// first row 2 down, its last 8 above the next section, which is 8 further; a divider 8 above, a hairline, 8 below.
+// first row 4 down, its last 8 above the next section, which is 8 further; a divider 8 above, a hairline, 8 below.
 // Section titles 600 in the text colour, 10 in; with the chevron at the start the wings sit 12 in, the words 30 in, a
 // hairline guide 12 in down the open list, its rows 20 in with their words 16 further. A section that doesn't fold
 // (no title, or collapsible false): no chevron, no guide, the rows 10 in, the title a label (12/16 capitals at 600,
