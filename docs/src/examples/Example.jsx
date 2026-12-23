@@ -65,13 +65,21 @@ function RespawnPreview({ code, onError }) {
   return <div ref={ box } className="dx-respawn-root" />;
 }
 
+// The panel's slide, Sheet's time (Sheet.scss, $sheet-speed; styles.scss runs it). It slides only where it is shown
+// (1041 wide and up) and the device has not asked for less motion.
+const BESIDE_MS = 300;
+const besideSlides = () => window.matchMedia('(min-width: 1041px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Which example's code is open beside the page: one at a time, as there is one side of the window to stand at.
 let beside = null;
 let besideCount = 0;
 const besideListeners = new Set();
+// True while the panel passes from one example to another: it is already out, so it does not slide again.
+let besideSwapped = false;
 const codeBeside = {
   get: () => beside,
-  set: (next) => { beside = next; besideListeners.forEach((fn) => fn()); },
+  swapped: () => besideSwapped,
+  set: (next) => { besideSwapped = beside !== null && next !== null; beside = next; besideListeners.forEach((fn) => fn()); },
   subscribe: (fn) => { besideListeners.add(fn); return () => besideListeners.delete(fn); },
 };
 
@@ -81,8 +89,12 @@ const codeBeside = {
  * page beside it is the point: the example stays in the light and can be pressed. So the page keeps the panel's
  * width free at its right (styles.scss, .dx-code-beside) and the panel covers none of it. It has a Close beside its
  * title, and Esc closes it; focus goes back to the button that opened it.
+ *
+ * It slides in from the window's right edge and out again, in Sheet's time on Sheet's curve, while the page makes
+ * and takes back its room in the same time (styles.scss). `leaving`: it is on its way out; it is still drawn, but
+ * nothing in it can be pressed or focused, and `onGone` is called when its slide ends.
  */
-function CodeBeside({ title, edited, copied, onCopy, onReset, onClose, children }) {
+function CodeBeside({ title, edited, copied, leaving, swapped, onCopy, onReset, onClose, onGone, children }) {
   const panel = React.useRef(null);
   const close = React.useRef(onClose);
   close.current = onClose;
@@ -91,7 +103,7 @@ function CodeBeside({ title, edited, copied, onCopy, onReset, onClose, children 
     const code = panel.current.querySelector('.cm-content');
     if (code) code.focus({ preventScroll: true });
     const onKey = (e) => {
-      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      if (e.key !== 'Escape' || e.defaultPrevented || panel.current.inert) return;
       // A dialog an example opened is closed by its own Esc first.
       if (e.target instanceof Element && e.target.closest('[aria-modal="true"]')) return;
       close.current();
@@ -100,7 +112,15 @@ function CodeBeside({ title, edited, copied, onCopy, onReset, onClose, children 
     return () => document.removeEventListener('keydown', onKey);
   }, []);
   return createPortal(
-    <aside className="dx-code-beside" ref={ panel } aria-label={ title }>
+    <aside
+      className="dx-code-beside"
+      ref={ panel }
+      aria-label={ title }
+      data-leaving={ leaving || undefined }
+      data-swapped={ swapped || undefined }
+      inert={ leaving ? '' : undefined }
+      onTransitionEnd={ (e) => { if (leaving && e.target === panel.current && e.propertyName === 'transform') onGone(); } }
+    >
       <div className="dx-code-beside-head">
         <Text as="h2" variant="title" className="dx-code-beside-title">{ title }</Text>
         { edited && <Tag tone="accent">edited</Tag> }
@@ -156,22 +176,60 @@ export default function Example({ owner, index, code: original, respawn: respawn
   const besideId = React.useRef(null);
   if (besideId.current === null) { besideCount += 1; besideId.current = besideCount; }
   const [besideOpen, setBesideOpen] = React.useState(false);
-  React.useEffect(() => codeBeside.subscribe(() => setBesideOpen(codeBeside.get() === besideId.current)), []);
+  // On its way out: closed, and still drawn until its slide ends. Not when another example takes the panel over
+  // (that one is drawn in its place at once), nor where it does not slide (less motion asked for, a narrow window).
+  const [besideLeaving, setBesideLeaving] = React.useState(false);
+  const [besideSwapped, setBesideSwapped] = React.useState(false);
+  const wasBeside = React.useRef(false);
+  React.useEffect(() => codeBeside.subscribe(() => {
+    const open = codeBeside.get() === besideId.current;
+    if (open) setBesideSwapped(codeBeside.swapped());
+    setBesideLeaving(wasBeside.current && !open && codeBeside.get() === null && besideSlides());
+    wasBeside.current = open;
+    setBesideOpen(open);
+  }), []);
+  // If the slide's end is never told (the window made narrow meanwhile), the panel still goes.
+  React.useEffect(() => {
+    if (!besideLeaving) return undefined;
+    const timer = setTimeout(() => setBesideLeaving(false), BESIDE_MS + 100);
+    return () => clearTimeout(timer);
+  }, [besideLeaving]);
   React.useEffect(() => () => { if (codeBeside.get() === besideId.current) codeBeside.set(null); }, []);
   const besideButton = React.useRef(null);
   const exampleBox = React.useRef(null);
   // The page gets narrower when the panel opens and wider when it closes, so what is above the example changes
   // height: the example is put back where it was in the window, or it would jump away from the eye.
+  // It is held there for as long as the room opens or closes, frame by frame, and let go if the reader scrolls.
   const keptTop = React.useRef(null);
+  const keepFrame = React.useRef(0);
+  const keepTop = () => {
+    if (keptTop.current === null || !exampleBox.current) return;
+    const off = exampleBox.current.getBoundingClientRect().top - keptTop.current;
+    if (off) window.scrollBy(0, off);
+  };
+  const letGo = () => {
+    keptTop.current = null;
+    cancelAnimationFrame(keepFrame.current);
+    window.removeEventListener('wheel', letGo);
+    window.removeEventListener('touchmove', letGo);
+  };
+  React.useEffect(() => letGo, []); // eslint-disable-line react-hooks/exhaustive-deps
   const toggleBeside = (open) => {
+    letGo();
     keptTop.current = exampleBox.current ? exampleBox.current.getBoundingClientRect().top : null;
+    const until = performance.now() + (besideSlides() ? BESIDE_MS + 200 : 0);
+    const frame = () => {
+      keepTop();
+      if (performance.now() < until) keepFrame.current = requestAnimationFrame(frame);
+      else letGo();
+    };
+    window.addEventListener('wheel', letGo, { passive: true });
+    window.addEventListener('touchmove', letGo, { passive: true });
+    keepFrame.current = requestAnimationFrame(frame);
     codeBeside.set(open ? besideId.current : null);
   };
-  React.useLayoutEffect(() => {
-    if (keptTop.current === null || !exampleBox.current) return;
-    window.scrollBy(0, exampleBox.current.getBoundingClientRect().top - keptTop.current);
-    keptTop.current = null;
-  }, [besideOpen]);
+  React.useLayoutEffect(keepTop, [besideOpen, besideLeaving]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Focus goes back to the button as the panel starts to leave: nothing in a leaving panel can hold it.
   const closeBeside = () => {
     const inside = document.activeElement && document.activeElement.closest('.dx-code-beside');
     toggleBeside(false);
@@ -278,11 +336,14 @@ export default function Example({ owner, index, code: original, respawn: respawn
           label={ codeLabel }
         />
       ) }
-      { mode === 'live' && besideOpen && hasCode && (
+      { mode === 'live' && (besideOpen || besideLeaving) && hasCode && (
         <CodeBeside
           title={ `${owner ? `${owner} ` : ''}Code${inWhich}` }
           edited={ shown !== shownOriginal }
           copied={ copied }
+          leaving={ besideLeaving }
+          swapped={ besideSwapped }
+          onGone={ () => setBesideLeaving(false) }
           onCopy={ copy }
           onReset={ () => setShown(shownOriginal) }
           onClose={ closeBeside }

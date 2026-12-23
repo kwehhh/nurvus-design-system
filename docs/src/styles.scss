@@ -279,7 +279,8 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
     text-decoration: none;
     cursor: pointer;
 
-    &:hover { color: var(--nv-text); }
+    &:hover { color: var(--nv-text); background: color-mix(in srgb, var(--nv-text) 8%, transparent); }
+    &:active { color: var(--nv-text); background: color-mix(in srgb, var(--nv-text) 14%, transparent); }
     &[aria-current="page"],
     &[aria-pressed="true"] { background: var(--nv-bg); color: var(--nv-text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 1px; }
@@ -561,7 +562,14 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 // the example is in full view while its code is edited; no scrim, as the page is not behind it but beside it. "On
 // this page" gives its column up while the panel is open. Under 1041 wide there is no room for a page and a panel
 // side by side: the button is not shown there (Show Code opens the code under the example), and an open panel goes.
+//
+// It slides in from the window's right edge and out again, as a Sheet at the right does: Sheet's time and curve
+// (0.3s, Sheet.scss). The page's room opens and closes in the same time on the same curve, so the panel's left edge
+// and the page's right edge travel together and the panel is never over the page. "On this page" goes as the panel
+// starts in and is back when it has gone. When the device asks for less motion, neither moves: the panel is there, or not.
 :root { --dx-code-beside-w: clamp(22.5rem, 38vw, 40rem); }
+$dx-beside-speed: 0.3s;
+$dx-beside-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
 .dx-code-beside { display: none; }
 
@@ -583,14 +591,27 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
     background: var(--nv-surface);
     color: var(--nv-text);
     border-left: 1px solid var(--nv-border);
+    transition: transform $dx-beside-speed $dx-beside-ease;
+
+    // Where it starts from when it is first drawn, and where it goes to (Example.jsx takes it away at the slide's end).
+    @starting-style { transform: translateX(100%); }
+    &[data-leaving] { transform: translateX(100%); }
+    // Passed from one example to another: already out.
+    &[data-swapped] { transition: none; @starting-style { transform: none; } }
   }
 
-  body:has(.dx-code-beside) .dx-layout { padding-right: var(--dx-code-beside-w); }
+  .dx-layout { transition: padding-right $dx-beside-speed $dx-beside-ease; }
+  body:has(.dx-code-beside:not([data-leaving])) .dx-layout { padding-right: var(--dx-code-beside-w); }
   body:has(.dx-code-beside) .dx-main-grid { display: block; max-width: 1100px; }
   body:has(.dx-code-beside) .dx-page-anchor { display: none; }
 
   // The example whose code it is: marked, as there may be several on the page.
   .dx-example[data-code-beside] { border-color: var(--nv-accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-code-beside,
+  .dx-layout { transition: none; }
 }
 
 .dx-code-beside-head {
