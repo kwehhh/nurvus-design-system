@@ -17,7 +17,7 @@ const PHONE = 393;
 /**
  * Sheet's list of actions (variant="action") as FieldRun's Add Approver draws it: the handle, the title, two lines of
  * words, one of a note, Cancel. Sheet itself renders into <body> as a dialog, so this is its markup for side="bottom"
- * (Sheet.tsx: the handle, a Title of level 2 with class sheet-title, the body) under a parent saying
+ * (Sheet.tsx: the handle, the head with a Title of level 2 and the Close, the body) under a parent saying
  * data-visible and data-variant, styled by Sheet.scss itself; only the page behind and its scrim are drawn here.
  */
 function ActionSheet() {
@@ -31,7 +31,10 @@ function ActionSheet() {
       <div className="dx-measured-sheet-at" data-visible="true" data-variant="action" data-side="bottom">
         <div className="nurvus sheet">
           <div className="sheet-handle" />
-          <Title level={ 2 } className="sheet-title">Add Approver</Title>
+          <div className="sheet-head">
+            <Title level={ 2 } className="sheet-title">Add Approver</Title>
+            <Button type="ghost" tone="muted" icon="close" aria-label="Close" />
+          </div>
           <div className="sheet-body">
             <Layout display="flex" flexDirection="column" itemSpacing={ 16 }>
               <Text as="p" variant="caption" tone="muted">They approve in the app, on the run&rsquo;s page. The run can be finished once everyone has.</Text>
@@ -55,7 +58,8 @@ function measureSheet(stage, box) {
   const right = S.right - parseFloat(cs.borderRightWidth);
   const foot = S.bottom - parseFloat(cs.borderBottomWidth);
   const handle = box(sheet.querySelector('.sheet-handle'));
-  const title = box(sheet.querySelector('.sheet-title'));
+  // The head: the title and the Close beside it; its height is the Close's.
+  const title = box(sheet.querySelector('.sheet-head'));
   const [words, note] = [...sheet.querySelectorAll('.sheet-body p')].map(box);
   const cancel = box(sheet.querySelector('.sheet-body .nurvus.button'));
   const x = left + 28;
@@ -66,7 +70,7 @@ function measureSheet(stage, box) {
     { kind: 'inset', y: cancel.top + cancel.height / 2, x1: left, x2: cancel.left },
     { kind: 'inset', y: cancel.top + cancel.height / 2, x1: cancel.right, x2: right },
     { kind: 'size', y1: handle.top, y2: handle.bottom, from: handle.right, label: `handle ${px(handle.height)} × ${px(handle.width)}`, short: `${px(handle.height)} × ${px(handle.width)}` },
-    { kind: 'size', y1: title.top, y2: title.bottom, from: right, label: `title ${px(title.height)}`, short: px(title.height) },
+    { kind: 'size', y1: title.top, y2: title.bottom, from: right, label: `head ${px(title.height)}`, short: px(title.height) },
     { kind: 'size', y1: words.top, y2: words.bottom, from: right, label: `text ${px(words.height)}`, short: px(words.height) },
     { kind: 'size', y1: note.top, y2: note.bottom, from: right, label: `text ${px(note.height)}`, short: px(note.height) },
     { kind: 'size', y1: cancel.top, y2: cancel.bottom, from: right, label: `Cancel ${px(cancel.height)}`, short: px(cancel.height) },
@@ -75,9 +79,9 @@ function measureSheet(stage, box) {
   const rows = [
     { part: 'Above the handle', value: d(top, handle.top), from: <>The sheet&apos;s padding at the top ({ code('.sheet') }), inside its 1px top line.</> },
     { part: 'The handle', value: `${px(handle.height)} × ${px(handle.width)}`, from: <>{ code('.sheet-handle') }: in border-strong, fully round. It says &ldquo;a sheet&rdquo;; it is drawn, not dragged.</> },
-    { part: 'Handle to title', value: d(handle.bottom, title.top), from: <>{ code('.sheet-handle') }&apos;s margin under it.</> },
-    { part: 'The title', value: px(title.height), from: <>The title role&apos;s line (22 on 28, semibold), as a Panel&apos;s title ({ code('.sheet-title') }).</> },
-    { part: 'Title to what follows', value: d(title.bottom, words.top), from: <>{ code('.sheet-title') }&apos;s margin under it.</> },
+    { part: 'Handle to the head', value: d(handle.bottom, title.top), from: <>{ code('.sheet-handle') }&apos;s margin under it.</> },
+    { part: 'The head', value: px(title.height), from: <>The Close&apos;s height, a Button medium ({ code('.sheet-head') }); the title&apos;s line (22 on 28, semibold) is centred beside it.</> },
+    { part: 'Head to what follows', value: d(title.bottom, words.top), from: <>{ code('.sheet-head') }&apos;s margin under it.</> },
     { part: 'The words', value: `${px(words.height)} (${Math.round(words.height / 20)} lines)`, from: <>Text caption (14 on 20) in text-muted; at this width, {Math.round(words.height / 20)} lines.</> },
     { part: 'Between the parts', value: [d(words.bottom, note.top), d(note.bottom, cancel.top)].join(', '), from: <>Spacing&apos;s 16, the next tier out: the words, the note and Cancel are parts of one task, not one group (a Layout column, itemSpacing 16).</> },
     { part: 'The note', value: px(note.height), from: <>Text caption (14 on 20) in text-subtle, one line.</> },
