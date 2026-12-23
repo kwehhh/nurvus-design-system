@@ -28,7 +28,8 @@ const look = EditorView.theme({
   '.cm-gutters': { backgroundColor: 'var(--nv-bg-alt)', color: 'var(--nv-text-subtle)', border: 'none', borderRight: '1px solid var(--nv-border)' },
   '.cm-activeLine': { backgroundColor: 'color-mix(in srgb, var(--nv-text) 5%, transparent)' },
   '.cm-activeLineGutter': { backgroundColor: 'transparent', color: 'var(--nv-text-muted)' },
-  '&.cm-focused': { outline: '2px solid var(--nv-accent)', outlineOffset: '-2px' },
+  // The focus ring is drawn by .dx-editor (styles.scss), over the gutter; one drawn here sits under it.
+  '&.cm-focused': { outline: 'none' },
 });
 
 /**

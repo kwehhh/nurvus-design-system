@@ -535,9 +535,25 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 }
 
 .dx-editor {
+  position: relative;
   border-top: 1px solid var(--nv-border);
   .cm-editor { max-height: 480px; }
 }
+
+// The editor's focus ring, drawn over the editor and not by it. CodeMirror's line-number gutter is a layer of its
+// own (sticky, z-index 200) with a background, so a ring the editor drew inside its own edge was painted under the
+// gutter: the left side was gone, and the top and bottom for the width of the gutter. The corners follow the card's (12, less
+// its 1px border), so the card's rounded corner does not cut the ring either.
+.dx-editor:has(.cm-focused)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 201;
+  border: 2px solid var(--nv-accent);
+  pointer-events: none;
+}
+.dx-example > .dx-editor:last-child::after { border-radius: 0 0 11px 11px; }
+.dx-example[data-mode="static"] > .dx-editor::after { border-radius: 11px; }
 
 .dx-example[data-mode="static"] .dx-editor { border-top: 0; }
 
