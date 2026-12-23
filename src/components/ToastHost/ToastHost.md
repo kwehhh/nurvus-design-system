@@ -1,7 +1,7 @@
 Says that something finished, when the work has no obvious place on the page: a save, a copy, a send. Put one `ToastHost` on the page, once, at the end of the app; then call `toast.success()`, `toast.info()`, `toast.warning()` or `toast.error()` from anywhere, with no provider or prop to pass down.
 
-### One at a Time
-One at a time, at the foot of the screen, for 3 seconds, or 0.4 s a word for eight words or more (`toastMsFor`); a pointer or focus on it keeps it there. Screen readers hear the words (a status); Dismiss closes it.
+### At the Foot of the Screen
+At the foot of the screen, for 3 seconds, or 0.4 s a word for eight words or more (`toastMsFor`); a pointer or focus on it keeps it there. Screen readers hear the words (a status); Dismiss closes it.
 ```jsx
 import { Button, ToastHost, toast } from '@nurvus/ui';
 
@@ -11,6 +11,18 @@ import { Button, ToastHost, toast } from '@nurvus/ui';
   <Button type="secondary" onClick={ () => toast.error('Could not send. Check the connection and try again.') }>Send (Fails)</Button>
   <ToastHost />
 </div>
+```
+
+### Several at Once
+A second toast does not replace the first: they stack, 8 apart, the newest at the front (the foot, nearest where it came from). From three, they pile behind the newest: each one behind shows 8 of its top edge and is drawn 5% smaller, with its words hidden, so three quick saves never cover the page. A pointer on the pile, Tab to one of its Dismiss buttons, or a press opens it into the whole stack, and none leaves while it is open. Let go, and each takes the time it had left, never under 1.5 seconds, so the oldest goes first. At most five show (`TOAST_CAP`): a sixth sends the oldest away. Screen readers hear each one's words as it comes. The page's one `ToastHost`, in the example above, shows these.
+```jsx
+import { Button, Layout, toast } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 }>
+  <Button type="secondary" onClick={ () => { toast.success('Photo 1 saved'); toast.success('Photo 2 saved'); } }>Save Two</Button>
+  <Button type="secondary" onClick={ () => { toast.success('Run sent'); toast.info('Link copied'); toast.warning('Saved. The customer link is switched off.'); } }>Send Three</Button>
+  <Button type="ghost" onClick={ () => toast.dismiss() }>Dismiss All</Button>
+</Layout>
 ```
 
 ### Four Tones

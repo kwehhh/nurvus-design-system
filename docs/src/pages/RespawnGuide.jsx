@@ -388,6 +388,8 @@ app.append(spawn({
   children: [
     Button({ type: 'secondary', children: 'Save', onClick: () => toast.success('Saved') }),
     Button({ type: 'secondary', children: 'Send (fails)', onClick: () => toast.error('Could not send. Try again.') }),
+    // Several at once: two stack, a third piles them behind the newest.
+    Button({ type: 'secondary', children: 'Send Three', onClick: () => { toast.success('Run sent'); toast.info('Link copied'); toast.warning('Saved. The customer link is switched off.'); } }),
   ],
 }));`,
   },

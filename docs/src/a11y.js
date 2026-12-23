@@ -297,9 +297,9 @@ export const COMPONENT_A11Y = {
     meets: {
       '1.4.1': 'The words say success or failure; the icon and the edge only support them.',
       '1.4.3': 'The text color on the page color, a pair every theme checks at 4.5:1.',
-      '2.2.1': 'A pointer or focus on it keeps it there; it goes 3 seconds after they leave (longer for long words).',
+      '2.2.1': 'A pointer or focus on a toast, or on a stack of them, keeps them all there; let go, each takes the time it had left, never under 1.5 seconds.',
       '2.3.3': 'It fades instead of rising when the system asks for less motion.',
-      '4.1.3': 'A status region, always on the page: screen readers say the words without focus moving.',
+      '4.1.3': 'One status region, always on the page: screen readers say each toast\'s words as it comes, without focus moving.',
     },
     note: 'Dismiss is a real button, 44 to a finger on a touch screen.',
   },

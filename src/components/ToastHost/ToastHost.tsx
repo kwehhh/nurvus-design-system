@@ -3,9 +3,10 @@ import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
 import { TOAST_ICON, toastStore, ToastState } from '../../toast';
+import { placeToasts, TOAST_FIRST_HEIGHT } from '../../toastStack';
 import './ToastHost.scss';
 
-export { toast, TOAST_MS, TOAST_MS_PER_WORD, toastMsFor } from '../../toast';
+export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_CAP, toastMsFor } from '../../toast';
 export type { ToastTone } from '../../toast';
 
 export interface ToastHostProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -16,9 +17,12 @@ export interface ToastHostProps extends React.HTMLAttributes<HTMLDivElement> {
 /**
  * Where toasts show: put one on the page, once, at the end of the app.
  * Then `toast.success('Saved')` or `toast.error('Could not save. Try again.')`
- * from anywhere, no provider or prop needed. One at a time, at the foot of the
- * screen, for 4 seconds; a pointer or focus on it keeps it there. Screen
- * readers hear the words (a status), and Dismiss closes it.
+ * from anywhere, no provider or prop needed. At the foot of the screen, each
+ * for 3 seconds (longer words longer). Several at once: two stack, the newest
+ * at the front; a third piles them behind the newest, and a pointer, focus or
+ * a press opens the pile. At most five. None leaves while a pointer or focus
+ * is on them. Screen readers hear each one's words (a status), and Dismiss
+ * closes one.
  *
  * For work with no obvious place on the page: a save, a copy, a send. Not
  * for what is wrong with something typed: that goes under the field.
@@ -26,27 +30,102 @@ export interface ToastHostProps extends React.HTMLAttributes<HTMLDivElement> {
 export default function ToastHost({ className, ...restProps }: ToastHostProps) {
   const [state, setState] = React.useState<ToastState>(toastStore.get);
   React.useEffect(() => toastStore.subscribe(setState), []);
-  const { message, tone, shown, nonce } = state;
+  const [hovered, setHovered] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
+  const [opened, setOpened] = React.useState(false);
+  const [heights, setHeights] = React.useState<Record<number, number>>({});
+  // A new card is drawn below the foot first, then moved to its place, so it rises in.
+  const [risen, setRisen] = React.useState<Record<number, true>>({});
+  const stack = React.useRef<HTMLDivElement>(null);
+  const kept = React.useRef<Record<number, React.CSSProperties>>({});
+
+  const { items, said } = state;
+  const live = items.filter((t) => t.shown);
+  const count = live.length;
+  // The last one gone: closed again, so the next ones come piled (set while rendering, React's way to follow a value).
+  if (count === 0 && (opened || hovered || focused)) { setOpened(false); setHovered(false); setFocused(false); }
+
+  const held = count > 0 && (hovered || focused || opened);
+  React.useEffect(() => { if (held) toastStore.hold(); else toastStore.release(); }, [held]);
+
+  const front = [...live].reverse().map((t) => t.id);
+  const layout = placeToasts(front, (id) => heights[id] ?? TOAST_FIRST_HEIGHT, held);
+
+  // Each card's own height, read once it is drawn and whenever the stack's width changes.
+  React.useLayoutEffect(() => {
+    const el = stack.current;
+    if (!el) return undefined;
+    const measure = () => {
+      const next: Record<number, number> = {};
+      el.querySelectorAll<HTMLElement>('[data-toast]').forEach((place) => {
+        const card = place.firstElementChild as HTMLElement | null;
+        if (card) next[Number(place.dataset.toast)] = card.offsetHeight;
+      });
+      setHeights((was) => (Object.keys(next).length === Object.keys(was).length && Object.keys(next).every((id) => was[Number(id)] === next[Number(id)]) ? was : next));
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const watch = new ResizeObserver(measure);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [items.length]);
+
+  React.useEffect(() => {
+    const fresh = items.filter((t) => !risen[t.id]);
+    if (!fresh.length) return undefined;
+    const frame = requestAnimationFrame(() => setRisen((was) => ({ ...Object.fromEntries(items.map((t) => [t.id, true as const])), ...was })));
+    return () => cancelAnimationFrame(frame);
+  }, [items, risen]);
+
   return (
-    <div className={ classNames(className, 'toast-host', CONSTANT.CLASS_PREFIX) } data-shown={ shown || undefined } { ...restProps }>
+    <div className={ classNames(className, 'toast-host', CONSTANT.CLASS_PREFIX) } data-shown={ count > 0 || undefined } data-piled={ (layout.piles && !held) || undefined } { ...restProps }>
+      { /* Always here, so screen readers are listening before the words come. A new span per toast says the same
+          words again; one leaving changes nothing here, so it is not said again on the way out. */ }
+      <p className="toast-live" role="status">{ said ? <span key={ said.id }>{ said.message }</span> : null }</p>
       <div
-        className={ classNames('toast', CONSTANT.CLASS_PREFIX) }
-        data-tone={ tone }
-        onMouseEnter={ toastStore.hold }
-        onMouseLeave={ toastStore.release }
-        onFocus={ toastStore.hold }
-        onBlur={ toastStore.release }
+        ref={ stack }
+        className="toast-stack"
+        style={ { height: layout.tall } }
+        onMouseEnter={ () => setHovered(true) }
+        onMouseLeave={ () => setHovered(false) }
+        onFocus={ () => setFocused(true) }
+        onBlur={ (e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false); } }
+        // A press opens a pile, and closes it again: a phone has no pointer to rest on it.
+        onClick={ layout.piles ? () => setOpened((o) => !o) : undefined }
       >
-        <span className="toast-mark" aria-hidden="true"><Icon name={ TOAST_ICON[tone] } className="toast-icon" /></span>
-        { /* Always here, so screen readers are listening before the words come. A new
-            span per show says the same words again; dismissing changes nothing here,
-            so it is not said again on the way out. */ }
-        <p className="toast-message" role="status">{ nonce ? <span key={ nonce }>{ message }</span> : null }</p>
-        { shown ? (
-          <button type="button" className={ classNames('toast-close', CONSTANT.CLASS_PREFIX) } aria-label="Dismiss" title="Dismiss" onClick={ toastStore.dismiss }>
-            <Icon name="close" />
-          </button>
-        ) : null }
+        { items.map((item) => {
+          const place = layout.places.get(item.id);
+          // One leaving stays where it was: its place is the one it last had.
+          if (place) kept.current[item.id] = { '--toast-y': `${place.y}px`, '--toast-scale': place.scale, '--toast-seen': place.seen, zIndex: count - place.index, height: place.whole ? undefined : layout.clip } as React.CSSProperties;
+          return (
+            <div
+              key={ item.id }
+              className="toast-place"
+              data-toast={ item.id }
+              data-front={ place?.index === 0 || undefined }
+              data-behind={ (place && !place.whole) || undefined }
+              data-risen={ (risen[item.id] && item.shown) || undefined }
+              data-leaving={ !item.shown || undefined }
+              style={ kept.current[item.id] }
+              aria-hidden={ item.shown ? undefined : true }
+            >
+              <div className={ classNames('toast', CONSTANT.CLASS_PREFIX) } data-tone={ item.tone }>
+                <span className="toast-mark" aria-hidden="true"><Icon name={ TOAST_ICON[item.tone] } className="toast-icon" /></span>
+                <p className="toast-message">{ item.message }</p>
+                <button
+                  type="button"
+                  className={ classNames('toast-close', CONSTANT.CLASS_PREFIX) }
+                  aria-label="Dismiss"
+                  title="Dismiss"
+                  tabIndex={ item.shown ? undefined : -1 }
+                  onClick={ (e) => { e.stopPropagation(); toastStore.dismiss(item.id); } }
+                >
+                  <Icon name="close" />
+                </button>
+              </div>
+            </div>
+          );
+        }) }
       </div>
     </div>
   );

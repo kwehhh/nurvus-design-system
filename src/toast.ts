@@ -1,6 +1,5 @@
-// The toast store, shared by the React ToastHost and the Respawn one (no React
-// here). One message at a time, on purpose: a queue of toasts is a log, and a
-// log belongs on a page, not over one.
+// The toast store, shared by the React ToastHost and the Respawn one (no React here). Several can show at once: two
+// stack, a third piles them behind the newest (toastStack.ts places them). At most TOAST_CAP; one more sends the oldest.
 
 import type { IconName } from './icons';
 
@@ -15,14 +14,21 @@ export const TOAST_ICON: Record<ToastTone, IconName> = {
   danger: 'alert-circle',
 };
 
-export interface ToastState {
+export interface ToastItem {
+  /** Goes up with every toast, so the same words twice are two toasts (and are said twice). */
+  id: number;
   /** The words. Kept after it is dismissed, so it can animate out with them. */
   message: string;
   tone: ToastTone;
-  /** Shown or not. */
+  /** False while it leaves: still drawn, no longer reached or heard. */
   shown: boolean;
-  /** Goes up on every show, so the same words twice show (and are said) twice. */
-  nonce: number;
+}
+
+export interface ToastState {
+  /** Oldest first; the newest is the front one. */
+  items: ToastItem[];
+  /** The newest toast's words and id, for the one status region screen readers listen to. */
+  said: { id: number; message: string } | null;
 }
 
 /** The shortest a toast stays, unless a pointer or the keyboard is on it: time to read a few words. */
@@ -35,23 +41,53 @@ export const TOAST_MS_PER_WORD = 400;
 export const toastMsFor = (message: string): number =>
   Math.max(TOAST_MS, message.trim().split(/\s+/).filter(Boolean).length * TOAST_MS_PER_WORD);
 
-let state: ToastState = { message: '', tone: 'success', shown: false, nonce: 0 };
+/** How many show at once: one more sends the oldest away. */
+export const TOAST_CAP = 5;
+
+/** Let go of a stack that was held: each goes after what it had left, never sooner than this, so the oldest goes first. */
+export const TOAST_AFTER_MS = 1500;
+
+/** How long one takes to leave (ToastHost.scss's $toast-speed): it is dropped from the list after it. */
+export const TOAST_LEAVE_MS = 250;
+
+let state: ToastState = { items: [], said: null };
+let next = 1;
+let held = false;
 const listeners = new Set<(next: ToastState) => void>();
-let timer: ReturnType<typeof setTimeout> | null = null;
+// Each shown toast's clock: what it has left, and its timer while it runs.
+const clocks = new Map<number, { left: number; started: number; timer: ReturnType<typeof setTimeout> | null }>();
 
 const set = (changes: Partial<ToastState>) => {
   state = { ...state, ...changes };
   listeners.forEach((listener) => listener(state));
 };
 
-const stop = () => {
-  if (timer) clearTimeout(timer);
-  timer = null;
+const run = (id: number) => {
+  const clock = clocks.get(id);
+  if (!clock || held || clock.timer !== null) return;
+  clock.started = Date.now();
+  clock.timer = setTimeout(() => toastStore.dismiss(id), clock.left);
 };
 
-const start = () => {
-  stop();
-  timer = setTimeout(() => set({ shown: false }), toastMsFor(state.message));
+const pause = (id: number) => {
+  const clock = clocks.get(id);
+  if (!clock || clock.timer === null) return;
+  clearTimeout(clock.timer);
+  clock.timer = null;
+  clock.left = Math.max(TOAST_AFTER_MS, clock.left - (Date.now() - clock.started));
+};
+
+const leave = (ids: number[]) => {
+  if (!ids.length) return;
+  ids.forEach((id) => {
+    const clock = clocks.get(id);
+    if (clock?.timer) clearTimeout(clock.timer);
+    clocks.delete(id);
+  });
+  set({ items: state.items.map((t) => (ids.includes(t.id) ? { ...t, shown: false } : t)) });
+  // The last one gone: nothing to hold, so the next comes fresh.
+  if (!state.items.some((t) => t.shown)) held = false;
+  setTimeout(() => set({ items: state.items.filter((t) => t.shown || !ids.includes(t.id)) }), TOAST_LEAVE_MS);
 };
 
 export const toastStore = {
@@ -62,20 +98,31 @@ export const toastStore = {
     return () => { listeners.delete(listener); };
   },
   show(message: string, tone: ToastTone) {
-    set({ message, tone, shown: true, nonce: state.nonce + 1 });
-    start();
+    const id = next;
+    next += 1;
+    // Past the cap, the oldest start to leave.
+    const shown = state.items.filter((t) => t.shown);
+    const over = shown.slice(0, Math.max(0, shown.length + 1 - TOAST_CAP)).map((t) => t.id);
+    set({ items: [...state.items, { id, message, tone, shown: true }], said: { id, message } });
+    clocks.set(id, { left: toastMsFor(message), started: 0, timer: null });
+    run(id);
+    leave(over);
   },
-  dismiss() {
-    stop();
-    set({ shown: false });
+  /** Sends one away, or all of them without an id. */
+  dismiss(id?: number) {
+    leave(state.items.filter((t) => t.shown && (id === undefined || t.id === id)).map((t) => t.id));
   },
-  /** A pointer or focus is on it: it stays (WCAG 2.2.1). */
+  /** A pointer or focus is on the stack, or it is open: none leaves (WCAG 2.2.1). */
   hold() {
-    if (state.shown) stop();
+    if (held) return;
+    held = true;
+    clocks.forEach((_clock, id) => pause(id));
   },
-  /** Gone again: the full time starts over. */
+  /** Let go: each takes what it had left, never under TOAST_AFTER_MS. */
   release() {
-    if (state.shown) start();
+    if (!held) return;
+    held = false;
+    clocks.forEach((_clock, id) => run(id));
   },
 };
 
@@ -89,5 +136,6 @@ export const toast = {
   info: (message: string) => toastStore.show(message, 'info'),
   warning: (message: string) => toastStore.show(message, 'warning'),
   error: (message: string) => toastStore.show(message, 'danger'),
+  /** Sends every toast away. */
   dismiss: () => toastStore.dismiss(),
 };
