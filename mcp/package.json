@@ -1,6 +1,6 @@
 {
   "name": "@nurvus/mcp",
-  "version": "0.1.0-alpha.62",
+  "version": "0.1.0-alpha.63",
   "description": "The NURVUS design system for coding agents: components, props, examples, themes, tokens and guides over MCP.",
   "type": "module",
   "bin": {
