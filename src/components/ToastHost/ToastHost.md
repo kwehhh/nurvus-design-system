@@ -31,7 +31,7 @@ When the work can be taken back, the toast carries the way to do it: a second ar
 import { Button, Layout, toast } from '@nurvus/ui';
 
 <Layout display="flex" itemSpacing={ 8 }>
-  <Button type="secondary" icon="trash" onClick={ () => toast.success('Note moved to Trash', { action: { label: 'Undo', onPress: () => toast.info('Note restored') } }) }>Move to Trash</Button>
+  <Button type="secondary" onClick={ () => toast.success('Note moved to Trash', { action: { label: 'Undo', onPress: () => toast.info('Note restored') } }) }>Move to Trash</Button>
   <Button type="secondary" onClick={ () => toast.error('Could not send.', { action: { label: 'Try Again', onPress: () => toast.success('Sent') } }) }>Send (Fails)</Button>
 </Layout>
 ```
