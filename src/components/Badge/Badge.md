@@ -44,7 +44,7 @@ import { Badge, Icon, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### Coming In, and Its Status
+### Entrance, Count and Status
 Show plays the way in: the badge fades in and grows from the corner over the bell. Change the count while it shows and it stays still. Each status is its fill with the page's colour on it, 4.5:1 in every theme: `danger` for what needs you, `success` for done, `warning` for held up, `neutral` for a plain count.
 ```jsx
 import React from 'react';
@@ -76,4 +76,54 @@ function BellCount() {
 }
 
 <BellCount />
+```
+
+```js respawn
+import { Badge, Button, Icon, Layout } from '@nurvus/ui/respawn';
+
+let shown = true;
+let count = 3;
+let tone = 'danger';
+const words = { danger: 'waiting on you', success: 'done', warning: 'held up', neutral: 'notifications' };
+const label = () => `${count} ${words[tone]}`;
+
+// update() builds the badge again, which plays its way in: right for Show and for a new status.
+let bell = Badge({ count, tone, label: label(), children: Icon({ name: 'bell', size: 24 }) });
+const draw = () => { bell = bell.update({ count: shown ? count : 0, tone, label: label() }); };
+// A new number keeps the badge that is there, so it does not move: only its words change.
+const recount = (next) => {
+  count = next;
+  const pill = bell.querySelector('.badge');
+  if (!pill) return;
+  pill.firstChild.textContent = count > 99 ? '99+' : String(count);
+  pill.lastChild.textContent = label();
+};
+
+let toggle = Button({ type: 'secondary', size: 'small', onClick: () => { shown = !shown; toggle = toggle.update({ children: shown ? 'Hide' : 'Show' }); draw(); }, children: 'Hide' });
+const statuses = {};
+const pick = (value) => {
+  tone = value;
+  Object.keys(statuses).forEach((key) => { statuses[key] = statuses[key].update({ type: key === tone ? 'primary' : 'secondary' }); });
+  draw();
+};
+[['danger', 'Red'], ['success', 'Green'], ['warning', 'Yellow'], ['neutral', 'Gray']].forEach(([value, name]) => {
+  statuses[value] = Button({ type: value === tone ? 'primary' : 'secondary', size: 'small', onClick: () => pick(value), children: name });
+});
+
+document.getElementById('app').append(Layout({
+  itemSpacing: 16,
+  children: [
+    Layout({ display: 'flex', alignItems: 'center', itemSpacing: 16, style: { minHeight: 48, paddingTop: 16, paddingLeft: 8 }, children: [bell] }),
+    Layout({
+      display: 'flex', alignItems: 'center', itemSpacing: 8, style: { flexWrap: 'wrap' },
+      children: [
+        toggle,
+        Button({ type: 'secondary', size: 'small', onClick: () => recount(Math.max(1, count - 1)), children: 'Count Down' }),
+        Button({ type: 'secondary', size: 'small', onClick: () => recount(count + 1), children: 'Count Up' }),
+        Button({ type: 'secondary', size: 'small', onClick: () => recount(120), children: 'Set 120' }),
+      ],
+    }),
+    Layout({ display: 'flex', alignItems: 'center', itemSpacing: 8, style: { flexWrap: 'wrap' }, children: Object.values(statuses) }),
+  ],
+}));
 ```
