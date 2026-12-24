@@ -44,6 +44,24 @@ import { Panel } from '@nurvus/ui';
 </Panel>
 ```
 
+### Outline
+`variant="outline"` makes the panel white with a hairline in a light theme, and the raised card in a dark one (`--nv-raised`), as Button's `outline`. Use it on a tinted page (`--nv-bg-alt`), where the grey panel would melt into the page, and for panels that hold grey parts (a `secondary` button, a SegmentedControl), which would otherwise sit grey on grey. Keep one fill on a screen: every panel outline, or none. A bevelled theme keeps its window face.
+```jsx
+import { Button, Panel, Text } from '@nurvus/ui';
+
+<div style={ { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 16, padding: 16, background: 'var(--nv-bg-alt)' } }>
+  <Panel variant="outline" title="Plan" caption="Renews January 24">
+    <Text as="p" variant="body">Pro, billed yearly.</Text>
+  </Panel>
+  <Panel variant="outline" title="Sign-In">
+    <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
+      <Button type="secondary" size="small">Change Email</Button>
+      <Button type="secondary" size="small">Log Out</Button>
+    </div>
+  </Panel>
+</div>
+```
+
 ### A Status Card
 Where something stands, and what to do about it, on one card. Top to bottom:
 

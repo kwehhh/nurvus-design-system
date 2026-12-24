@@ -9,6 +9,10 @@
   border-radius: corner($--radius--12);
   box-shadow: raised();
 
+  // Outline: white with a hairline in a light theme, the raised card in a dark one (--nv-raised), as Button's outline:
+  // for panels on a tinted page, or panels that hold grey parts. A bevelled theme keeps its window face.
+  &[data-variant="outline"] { background: face(var(--nv-raised, var(--nv-surface))); }
+
   .panel-body {
     padding: $--space--16;
   }

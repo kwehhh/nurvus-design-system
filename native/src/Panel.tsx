@@ -5,6 +5,7 @@ import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
+export type PanelVariant = 'default' | 'outline';
 
 export interface PanelProps extends Omit<ViewProps, 'children'> {
   /** Heading at the top of the panel. */
@@ -19,25 +20,27 @@ export interface PanelProps extends Omit<ViewProps, 'children'> {
   caption?: React.ReactNode;
   /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). */
   padding?: PanelPadding;
+  /** Fill: default (the theme's surface: grey on a white page in a light theme) or outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`, as Button's outline), for panels on a tinted page or panels that hold grey parts, so nothing sits grey on grey. A bevelled theme keeps its window face. */
+  variant?: PanelVariant;
   /** The panel's content. */
   children?: React.ReactNode;
   /** React Native styles for the card, after NURVUS's. */
   style?: StyleProp<ViewStyle>;
 }
 
-// Panel.scss: the surface, a 1px edge, 12 corners; the body 16 in (12 small, 0 none); the title in the title role, 8
+// Panel.scss: the surface (outline: raised, but a bevelled theme keeps its face), a 1px edge, 12 corners; the body 16 in (12 small, 0 none); the title in the title role, 8
 // above what follows; with a subtitle or actions, a header row (title and subtitle at the left, 2 apart; actions at the
 // right, 8 apart, wrapping under it: 8 down, 12 across), 12 above what follows; the caption 12 / 16 in, under a hairline,
 // in muted caption type.
 const PADDING: Record<PanelPadding, number> = { none: 0, small: 12, medium: 16 };
 
 /**
- * A card: the theme's surface, a hairline border and 12px corners, with an
- * optional title and a caption footer. Use it to group related content. A
+ * A card: the theme's surface (or white, with variant="outline"), a hairline
+ * border and 12px corners, with an optional title and a caption footer. Use it to group related content. A
  * subtitle under the title and actions beside it make a header row; titleLevel
  * sets its heading (a phone's screen reader hears "heading"; levels are the web's).
  */
-export default function Panel({ title, subtitle, actions, titleLevel = 3, caption, padding = 'medium', children, style, ...restProps }: PanelProps) {
+export default function Panel({ title, subtitle, actions, titleLevel = 3, caption, padding = 'medium', variant = 'default', children, style, ...restProps }: PanelProps) {
   const { colors, look, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
@@ -56,7 +59,7 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
   ) : words(margin);
   return (
     <View
-      style={ [{ alignSelf: 'stretch', overflow: 'hidden', backgroundColor: colors.surface, borderWidth: 1, borderColor: look.bevel ? 'transparent' : colors.border, borderRadius: corner(12, look), ...(bevelShadows ? { boxShadow: bevelShadows.raised } : null) }, style] }
+      style={ [{ alignSelf: 'stretch', overflow: 'hidden', backgroundColor: variant === 'outline' && !look.bevel ? colors.raised : colors.surface, borderWidth: 1, borderColor: look.bevel ? 'transparent' : colors.border, borderRadius: corner(12, look), ...(bevelShadows ? { boxShadow: bevelShadows.raised } : null) }, style] }
       { ...restProps }
     >
       { title || subtitle || actions || children ? (

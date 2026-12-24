@@ -5,6 +5,7 @@ import './Panel.scss';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
+export type PanelVariant = 'default' | 'outline';
 
 export interface PanelProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   /** Heading at the top of the panel. */
@@ -19,6 +20,8 @@ export interface PanelProps extends Omit<React.HTMLAttributes<HTMLElement>, 'tit
   caption?: React.ReactNode;
   /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). */
   padding?: PanelPadding;
+  /** Fill: default (the theme's surface: grey on a white page in a light theme) or outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`, as Button's outline), for panels on a tinted page or panels that hold grey parts, so nothing sits grey on grey. A bevelled theme keeps its window face. */
+  variant?: PanelVariant;
   /** The panel's content. */
   children?: React.ReactNode;
   /** Custom class name. */
@@ -26,8 +29,8 @@ export interface PanelProps extends Omit<React.HTMLAttributes<HTMLElement>, 'tit
 }
 
 /**
- * A card: the theme's surface, a hairline border and 12px corners, with an
- * optional title and a caption footer. Use it to group related content. A
+ * A card: the theme's surface (or white, with variant="outline"), a hairline
+ * border and 12px corners, with an optional title and a caption footer. Use it to group related content. A
  * subtitle under the title and actions beside it
  * make a header row; titleLevel sets its heading.
  */
@@ -38,6 +41,7 @@ export default function Panel({
   titleLevel = 3,
   caption,
   padding = 'medium',
+  variant = 'default',
   children,
   className,
   ...restProps
@@ -46,6 +50,7 @@ export default function Panel({
     <section
       className={ classNames(className, 'panel', CONSTANT.CLASS_PREFIX) }
       data-padding={ padding }
+      data-variant={ variant }
       { ...restProps }
     >
       { (title || subtitle || actions || children) && (
