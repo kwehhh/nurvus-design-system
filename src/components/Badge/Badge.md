@@ -83,13 +83,13 @@ const Pictures = ({ fills, more }) => (
 );
 
 <Layout itemSpacing={ 16 }>
-  <Layout>
-    <Layout display="flex" itemSpacing={ 0 } style={ { flexWrap: 'wrap', gap: 24 } }>
-      <Pictures fills={ ['#B45309', '#0F766E', '#111827'] } more={ 2 } />
-      <Pictures fills={ ['#1D4ED8', '#9D174D', '#F3F4F6'] } more={ 5 } />
-    </Layout>
+  <Layout display="flex" itemSpacing={ 0 } style={ { flexWrap: 'wrap', gap: 24 } }>
+    <Pictures fills={ ['#B45309', '#0F766E', '#111827'] } more={ 2 } />
+    <Pictures fills={ ['#1D4ED8', '#9D174D', '#F3F4F6'] } more={ 5 } />
   </Layout>
-  <Text>Ada, Ben and Chidi <Badge more count={ 3 } /></Text>
+  <Layout display="flex" alignItems="center" itemSpacing={ 16 }>
+    <Text>Ada, Ben and Chidi <Badge more count={ 3 } /></Text>
+  </Layout>
 </Layout>
 ```
 
