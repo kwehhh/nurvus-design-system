@@ -16,7 +16,7 @@
    ]
   },
   "4": {
-   "uses": 67,
+   "uses": 71,
    "parts": [
     "Anchor",
     "Badge",
@@ -24,6 +24,7 @@
     "Calendar",
     "Callout",
     "Checkbox",
+    "ColorSwatch",
     "ColumnChart",
     "DateField",
     "DownloadCard",
@@ -44,6 +45,7 @@
     "SunburstChart",
     "Table",
     "TextField",
+    "TimeField",
     "Timeline",
     "ToastHost",
     "Tooltip",
@@ -88,7 +90,7 @@
    ]
   },
   "12": {
-   "uses": 40,
+   "uses": 41,
    "parts": [
     "BarList",
     "Callout",
@@ -111,6 +113,7 @@
     "SummaryRow",
     "SunburstChart",
     "Table",
+    "TimeField",
     "Timeline",
     "ToastHost",
     "UploadCard"
