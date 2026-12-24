@@ -4,14 +4,14 @@ import CONSTANT from '../../constants';
 import { badgeText } from './badgeText';
 import './Badge.scss';
 
-export type BadgeTone = 'neutral' | 'accent' | 'danger';
+export type BadgeTone = 'neutral' | 'accent' | 'danger' | 'success' | 'warning';
 
 export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** The number to show. */
   count: number;
   /** Above this the badge reads "99+" (or whatever max is), so it never grows past three characters. */
   max?: number;
-  /** neutral: a quiet count after a label ("In progress 4"). accent or danger: a filled count that asks to be seen (waiting, unread). When it is pinned to something and you give no tone, it is danger. */
+  /** neutral: a quiet count after a label ("In progress 4"). accent, danger, success or warning: a filled count that asks to be seen (waiting, unread, done, held up). When it is pinned to something and you give no tone, it is danger; pinned and neutral, it is filled in the muted text colour. */
   tone?: BadgeTone;
   /** What the number means, for screen readers ("3 unread messages"), when nothing beside it says so. Read instead of the bare number. */
   label?: string;

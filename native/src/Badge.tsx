@@ -7,14 +7,14 @@ import { InheritContext, face, useNurvusFonts, useNurvusTheme } from './theme';
 
 export { badgeText };
 
-export type BadgeTone = 'neutral' | 'accent' | 'danger';
+export type BadgeTone = 'neutral' | 'accent' | 'danger' | 'success' | 'warning';
 
 export interface BadgeProps extends Omit<ViewProps, 'children'> {
   /** The number to show. */
   count: number;
   /** Above this the badge reads "99+" (or whatever max is), so it never grows past three characters. */
   max?: number;
-  /** neutral: a quiet count after a label ("In progress 4"). accent or danger: a filled count that asks to be seen (waiting, unread). When it is pinned to something and you give no tone, it is danger. */
+  /** neutral: a quiet count after a label ("In progress 4"). accent, danger, success or warning: a filled count that asks to be seen (waiting, unread, done, held up). When it is pinned to something and you give no tone, it is danger; pinned and neutral, it is filled in the muted text colour. */
   tone?: BadgeTone;
   /** What the number means, for screen readers ("3 unread messages"), when nothing beside it says so. Read instead of the bare number. */
   label?: string;
@@ -79,6 +79,9 @@ export default function Badge({ count, max = 99, tone, label, children, style, .
   const [fill, ink] =
     look === 'accent' ? [colors['accent-fill'], colors['on-accent']]
       : look === 'danger' ? [colors.danger, colors.bg]
+        : look === 'success' ? [colors.success, colors.bg]
+          : look === 'warning' ? [colors.warning, colors.bg]
+            : pinned ? [colors['text-muted'], colors.bg]
         : turn === 'on-primary' ? [colors['on-accent'], colors['accent-fill']]
           : turn === 'on-ink' ? [colors.bg, colors.text]
             : [seeThrough(colors.text, 0.12), colors.text];

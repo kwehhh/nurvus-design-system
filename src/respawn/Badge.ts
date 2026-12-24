@@ -5,14 +5,14 @@ import { updatable, NurvusElement } from './update';
 import { badgeText } from '../components/Badge/badgeText';
 import '../components/Badge/Badge.scss';
 
-export type BadgeTone = 'neutral' | 'accent' | 'danger';
+export type BadgeTone = 'neutral' | 'accent' | 'danger' | 'success' | 'warning';
 
 export interface BadgeProps extends ElementProps {
   /** The number to show. */
   count: number;
   /** Above this the badge reads "99+" (or whatever max is). */
   max?: number;
-  /** neutral: a quiet count after a label. accent or danger: a filled count that asks to be seen. Pinned with no tone: danger. */
+  /** neutral: a quiet count after a label. accent, danger, success or warning: a filled count that asks to be seen. Pinned with no tone: danger; pinned and neutral: filled in the muted text colour. */
   tone?: BadgeTone;
   /** What the number means, for screen readers ("3 unread messages"). */
   label?: string;

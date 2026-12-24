@@ -238,8 +238,6 @@ export default function Loading() {
         <li>
           <strong>A 1px line at the top of a blank page.</strong> It is hard to see: a whole page takes a skeleton or a
           big Loader.
-          (<a href={ href('Components', 'SkeletonRow') }>SkeletonRow</a>&apos;s hairlines are a quiet hint inside a page, not a
-          page&apos;s loading state.)
         </li>
         <li><strong>A flat, still grey block.</strong> It reads as something that failed, and it is the heaviest thing on a page that has nothing on it yet.</li>
         <li><strong>A blink.</strong> A skeleton or a Loader shown for less than 400 ms, or a page that waits blank before it shows one.</li>

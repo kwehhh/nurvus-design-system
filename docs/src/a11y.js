@@ -136,13 +136,6 @@ export const COMPONENT_A11Y = {
     },
     note: 'It changes slowly and only in tint (a band every 3.2 s, a pulse every 3 s): nothing flashes, nothing moves position.',
   },
-  SkeletonRow: {
-    meets: {
-      '1.3.1': 'Hidden from screen readers (aria-hidden): the lines say nothing. The region they fill says "Loading" once, with aria-busy and a status.',
-      '2.3.3': 'It holds still when the system asks for less motion.',
-    },
-    note: 'It pulses below three times a second, and only in opacity.',
-  },
   SummaryRow: {
     meets: {
       '1.3.1': 'A link when it leads somewhere, a button when it does something, a plain row when neither: what it is, not how it looks.',

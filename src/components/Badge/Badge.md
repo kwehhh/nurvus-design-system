@@ -5,6 +5,8 @@
 | After a label: a Button, a ButtonGroup filter, a heading | `neutral` (default) | How many there are. 0 is a fact, so it shows. |
 | Pinned to an icon: a tab, a sidebar row, an inbox | `danger` (default when pinned) | How many need you. Hidden at 0. |
 | Either, when it counts the one thing to do next | `accent` | As above, in the accent. |
+| Pinned, when the count is of things done, or held up | `success`, `warning` | As a pinned badge, in the status colour. The colour alone says nothing to some readers: say which in its `label`. |
+| Pinned, when it only counts | `neutral` | Filled in the muted text colour: a count that does not ask for you. |
 
 **Rules.** Numbers only (a word belongs in a [Tag](#/Components/Tag)). Past 99 it reads 99+. Give a `label` when nothing beside it says what the number means: a pinned badge on an icon with no text needs "2 unread messages", or a screen reader hears only "2". A pinned badge is ringed in the page's color; on another background (a Panel, a tinted bar) set `--badge-ring` to that color.
 
@@ -40,4 +42,38 @@ import { Badge, Icon, Layout } from '@nurvus/ui';
   <Badge count={ 0 } label="No unread messages"><Icon name="tab-chats" size={ 28 } /></Badge>
   <Badge count={ 3 } tone="accent" label="3 to review"><Icon name="check-circle" size={ 24 } /></Badge>
 </Layout>
+```
+
+### Coming In, and Its Status
+Show plays the way in: the badge fades in and grows from the corner over the bell. Change the count while it shows and it stays still. Each status is its fill with the page's colour on it, 4.5:1 in every theme: `danger` for what needs you, `success` for done, `warning` for held up, `neutral` for a plain count.
+```jsx
+import React from 'react';
+import { Badge, Button, Icon, Layout } from '@nurvus/ui';
+
+function BellCount() {
+  const [shown, setShown] = React.useState(true);
+  const [count, setCount] = React.useState(3);
+  const [tone, setTone] = React.useState('danger');
+  const words = { danger: 'waiting on you', success: 'done', warning: 'held up', neutral: 'notifications' };
+  return (
+    <Layout itemSpacing={ 16 }>
+      <Layout display="flex" alignItems="center" itemSpacing={ 16 } style={ { minHeight: 48, paddingTop: 16, paddingLeft: 8 } }>
+        <Badge count={ shown ? count : 0 } tone={ tone } label={ `${count} ${words[tone]}` }><Icon name="bell" size={ 24 } /></Badge>
+      </Layout>
+      <Layout display="flex" alignItems="center" itemSpacing={ 8 } style={ { flexWrap: 'wrap' } }>
+        <Button type="secondary" size="small" onClick={ () => setShown(!shown) }>{ shown ? 'Hide' : 'Show' }</Button>
+        <Button type="secondary" size="small" onClick={ () => setCount(Math.max(1, count - 1)) }>Count Down</Button>
+        <Button type="secondary" size="small" onClick={ () => setCount(count + 1) }>Count Up</Button>
+        <Button type="secondary" size="small" onClick={ () => setCount(120) }>Set 120</Button>
+      </Layout>
+      <Layout display="flex" alignItems="center" itemSpacing={ 8 } style={ { flexWrap: 'wrap' } }>
+        { [['danger', 'Red'], ['success', 'Green'], ['warning', 'Yellow'], ['neutral', 'Gray']].map(([value, name]) => (
+          <Button key={ value } type={ tone === value ? 'primary' : 'secondary' } size="small" onClick={ () => setTone(value) }>{ name }</Button>
+        )) }
+      </Layout>
+    </Layout>
+  );
+}
+
+<BellCount />
 ```

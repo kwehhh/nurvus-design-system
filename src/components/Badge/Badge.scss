@@ -34,6 +34,24 @@
     background: var(--nv-danger);
     color: var(--nv-bg);
   }
+
+  // Done, and held up: the same turn on the other status colours (success and warning against bg, 4.5:1 in every theme).
+  &[data-tone="success"] {
+    background: var(--nv-success);
+    color: var(--nv-bg);
+  }
+
+  &[data-tone="warning"] {
+    background: var(--nv-warning);
+    color: var(--nv-bg);
+  }
+
+  // Pinned and neutral: over an icon a see-through tint would show the icon's lines, so it is filled, in the muted
+  // text colour (text-muted against bg, 4.5:1 in every theme).
+  &[data-tone="neutral"][data-pinned] {
+    background: var(--nv-text-muted);
+    color: var(--nv-bg);
+  }
 }
 
 // Inside a primary Button: the button's colors swapped, so the count is still

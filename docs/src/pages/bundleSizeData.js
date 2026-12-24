@@ -13,7 +13,7 @@ const LEFT_OUT = [
   ['Loader', 516], ['Callout', 501], ['UploadCard', 492], ['Skeleton', 444], ['SummaryRow', 436], ['Panel', 426],
   ['SegmentedControl', 414], ['Badge', 408], ['Stack', 368], ['PageHeader', 365], ['DropZone', 332], ['Text', 315],
   ['Avatar', 307], ['EmptyState', 299], ['Divider', 255], ['Island', 223], ['Tag', 200], ['Kbd', 188],
-  ['Title', 173], ['SkeletonRow', 169], ['ButtonGroup', 135], ['Link', 133], ['Shared code', 1980],
+  ['Title', 173], ['ButtonGroup', 135], ['Link', 133], ['Shared code', 1980],
 ];
 
 /** The sunburst: what the app downloads (four branches), and what it leaves out (muted). Bytes. */

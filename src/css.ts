@@ -42,7 +42,6 @@ import './components/EmptyState/EmptyState.scss';
 import './components/Sidebar/Sidebar.scss';
 import './components/Divider/Divider.scss';
 import './components/Skeleton/Skeleton.scss';
-import './components/SkeletonRow/SkeletonRow.scss';
 import './components/SummaryRow/SummaryRow.scss';
 import './components/UploadCard/UploadCard.scss';
 import './components/DownloadCard/DownloadCard.scss';

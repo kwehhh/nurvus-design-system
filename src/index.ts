@@ -91,8 +91,6 @@ export { default as Divider } from './components/Divider/Divider';
 export type { DividerProps, DividerSpacing } from './components/Divider/Divider';
 export { default as Skeleton } from './components/Skeleton/Skeleton';
 export type { SkeletonProps, SkeletonKind, SkeletonLook } from './components/Skeleton/Skeleton';
-export { default as SkeletonRow } from './components/SkeletonRow/SkeletonRow';
-export type { SkeletonRowProps } from './components/SkeletonRow/SkeletonRow';
 export { default as SummaryRow } from './components/SummaryRow/SummaryRow';
 export type { SummaryRowProps } from './components/SummaryRow/SummaryRow';
 export { default as UploadCard } from './components/UploadCard/UploadCard';
