@@ -4,6 +4,7 @@ A message in the flow of the page, about the page: a failure to fix, a warning, 
 
 - **Say what happened, then what to do.** "Couldn't open billing. Your card details are safe; try again in a minute." The title is optional: use one when the box holds more than one sentence.
 - **The words carry the meaning.** The tone's color and icon only draw the eye (WCAG 1.4.1); the words are the theme's text color, checked at 4.5:1 on every tone's wash in every theme when the themes are built.
+- **The box is seen in every theme.** The tone washes the box at a tenth over the page and draws its edge at full strength, which reads 3:1 or more on the page and on a card, so the box's shape does not depend on the wash alone. A warning's box is its own: a light theme's warning is a dark amber picked to be read as words, and a tenth of it makes a beige that does not read as a warning. So its wash is a clear amber and its edge a brighter step of the same hue, both worked out from the theme's warning (`--nv-warning-wash`, `--nv-warning-edge`); in a dark theme, where the warning is already bright, the wash is 16% of it and the edge the warning itself.
 - **Danger is announced at once** (`role="alert"`), the other tones politely (`role="status"`). Put a danger callout where the failure is: at the top of the form or the page it stops, not under one button.
 - **One action at most**, and only when it is the way out (Try Again, Update Card).
 

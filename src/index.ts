@@ -19,7 +19,7 @@ export type { ButtonGroupProps } from './components/ButtonGroup/ButtonGroup';
 export { default as Badge, badgeText } from './components/Badge/Badge';
 export type { BadgeProps, BadgeTone } from './components/Badge/Badge';
 export { default as Link } from './components/Link/Link';
-export type { LinkProps } from './components/Link/Link';
+export type { LinkProps, LinkTone } from './components/Link/Link';
 export { default as LinkButton } from './components/LinkButton/LinkButton';
 export type { LinkButtonProps } from './components/LinkButton/LinkButton';
 export { default as Progress } from './components/Progress/Progress';

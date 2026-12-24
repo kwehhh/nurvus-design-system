@@ -83,12 +83,85 @@ const codeBeside = {
   subscribe: (fn) => { besideListeners.add(fn); return () => besideListeners.delete(fn); },
 };
 
+// The panel's width, set by dragging its inner edge or with the arrow keys: for this visit only. It is kept here, in
+// memory, and never stored, so a reload gives the panel its own width again. null: the page's own (styles.scss,
+// --dx-code-beside-w). Held between BESIDE_MIN and what leaves the sidebar and the page BESIDE_PAGE_MIN beside it (the
+// page itself then about 400 wide: an example can still be read).
+const BESIDE_MIN = 360;
+const BESIDE_MAX = 960;
+const BESIDE_PAGE_MIN = 720;
+const BESIDE_STEP = 16;
+let besideWidth = null;
+const besideMax = () => Math.max(BESIDE_MIN, Math.min(BESIDE_MAX, window.innerWidth - BESIDE_PAGE_MIN));
+const besideClamp = (w) => Math.round(Math.max(BESIDE_MIN, Math.min(besideMax(), w)));
+const setBesideWidth = (w) => {
+  besideWidth = w === null ? null : besideClamp(w);
+  const root = document.documentElement;
+  if (besideWidth === null) root.style.removeProperty('--dx-code-beside-w');
+  else root.style.setProperty('--dx-code-beside-w', `${besideWidth}px`);
+};
+
+/**
+ * The panel's inner edge: a separator to drag, or to move with the arrow keys once Tab has reached it (Left makes the
+ * panel wider, Right narrower, 16 at a time; Home its widest, End its narrowest), so resizing does not need a pointer
+ * (WCAG 2.1.1). While it is dragged the panel and the page follow the pointer at once, without their slide.
+ */
+function BesideResizer({ panel }) {
+  // What screen readers are told it is now: the set width, or the panel's own as drawn (read once it is on the page).
+  const [width, setWidth] = React.useState(() => besideWidth);
+  const [max, setMax] = React.useState(besideMax);
+  const now = () => (panel.current ? Math.round(panel.current.getBoundingClientRect().width) : BESIDE_MIN);
+  const apply = (w) => { setBesideWidth(w); setWidth(besideWidth); };
+  React.useEffect(() => { if (besideWidth === null) setWidth(now()); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  React.useEffect(() => {
+    // A narrower window: the width is brought back inside what the window leaves it.
+    const onResize = () => { setMax(besideMax()); if (besideWidth !== null) apply(besideWidth); else setWidth(now()); };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const drag = React.useRef(null);
+  const onPointerDown = (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    drag.current = { x: e.clientX, width: now() };
+    document.body.setAttribute('data-beside-resizing', '');
+  };
+  const onPointerMove = (e) => { if (drag.current) apply(drag.current.width + (drag.current.x - e.clientX)); };
+  const stop = () => { drag.current = null; document.body.removeAttribute('data-beside-resizing'); };
+  React.useEffect(() => stop, []);
+  const onKeyDown = (e) => {
+    const to = { ArrowLeft: now() + BESIDE_STEP, ArrowRight: now() - BESIDE_STEP, Home: besideMax(), End: BESIDE_MIN }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    apply(to);
+  };
+  return (
+    <div
+      className="dx-code-beside-resizer"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Resize the code panel"
+      aria-valuemin={ BESIDE_MIN }
+      aria-valuemax={ max }
+      aria-valuenow={ width === null ? BESIDE_MIN : width }
+      tabIndex={ 0 }
+      onPointerDown={ onPointerDown }
+      onPointerMove={ onPointerMove }
+      onPointerUp={ stop }
+      onPointerCancel={ stop }
+      onKeyDown={ onKeyDown }
+    />
+  );
+}
+
 /**
  * An example's code in a panel at the right edge of the window, so the code and the live example are seen together.
  * Not a Sheet: a Sheet is a modal (it dims the page, keeps Tab inside and closes on a click behind), and here the
  * page beside it is the point: the example stays in the light and can be pressed. So the page keeps the panel's
  * width free at its right (styles.scss, .dx-code-beside) and the panel covers none of it. It has a Close beside its
- * title, and Esc closes it; focus goes back to the button that opened it.
+ * title, and Esc closes it; focus goes back to the button that opened it. Its inner edge is dragged, or moved with
+ * the arrow keys, to make it wider or narrower for this visit (BesideResizer).
  *
  * It slides in from the window's right edge and out again, in Sheet's time on Sheet's curve, while the page makes
  * and takes back its room in the same time (styles.scss). `leaving`: it is on its way out; it is still drawn, but
@@ -121,6 +194,7 @@ function CodeBeside({ title, edited, copied, leaving, swapped, onCopy, onReset, 
       inert={ leaving ? '' : undefined }
       onTransitionEnd={ (e) => { if (leaving && e.target === panel.current && e.propertyName === 'transform') onGone(); } }
     >
+      <BesideResizer panel={ panel } />
       <div className="dx-code-beside-head">
         <Text as="h2" variant="title" className="dx-code-beside-title">{ title }</Text>
         { edited && <Tag tone="accent">edited</Tag> }

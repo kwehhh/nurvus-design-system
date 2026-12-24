@@ -196,7 +196,7 @@ function AnchorMeasured() {
       gutter={ 128 }
       measure={ measureAnchor }
     >
-      <Anchor id="measured-anchor" items={ ANCHOR_ITEMS } current="#mx-sent-back" updateHash={ false } />
+      <Anchor id="measured-anchor" showTitle items={ ANCHOR_ITEMS } current="#mx-sent-back" updateHash={ false } />
     </Measured>
   );
 }

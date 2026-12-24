@@ -28,9 +28,11 @@ export interface CalloutProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 
 /**
  * A message in the flow of the page, about the page: a failure to fix, a
- * warning, a result, a hint. The tone's color washes its box at 10% with a 40%
- * edge, its icon leads, and the words stay the theme's text color (checked at
- * 4.5:1 on every tone's wash, in every theme, when the themes are built).
+ * warning, a result, a hint. The tone's color washes its box at 10% and draws
+ * its edge and icon (a warning's wash is a clear amber worked out from the
+ * theme's warning); the words stay the theme's text color. Checked in every
+ * theme when the themes are built: the words 4.5:1 on each wash, the icon 3:1
+ * on it, the edge 3:1 on the page and on a card.
  * Danger is announced at once (role="alert"); the other tones politely
  * (role="status"). For news that comes and goes on its own, use a toast.
  */

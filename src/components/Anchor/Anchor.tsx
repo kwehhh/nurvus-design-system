@@ -10,8 +10,10 @@ export type { AnchorItem };
 export interface AnchorProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
   /** The sections, in page order: each an "#id" href, a label and a level (1, 2…). */
   items: AnchorItem[];
-  /** The heading above the list. */
+  /** The list's name: read to screen readers always, and drawn above the list when `showTitle` is set. */
   title?: string;
+  /** Draws the title above the list. Off unless set: beside a page the list says what it is, and the heading only adds a line. */
+  showTitle?: boolean;
   /** Prefix for the ids inside (the title is "<id>-title"). Defaults to "anchor". */
   id?: string;
   /** How far below the top a section's heading must be scrolled to count as "in view", in pixels (room for a sticky header). */
@@ -36,8 +38,9 @@ const rootOf = (scrollRoot?: Element | string): Element | null => (typeof scroll
 const useLayout = typeof window === 'undefined' ? React.useEffect : React.useLayoutEffect;
 
 /**
- * "On this page": the sections of a long page, the one being read marked as
- * you scroll. A rail runs down beside the rows from a dot to a dot (never lit),
+ * The sections of a long page, the one being read marked as you scroll. Its
+ * name ("On this page") is read to screen readers; `showTitle` draws it above
+ * the list as well. A rail runs down beside the rows from a dot to a dot (never lit),
  * bending in and out with the nesting; that one row's name brightens and a
  * short accent bar slides along the rail to beside it. Every row is a ghost
  * button: no fill at rest, a wash under the pointer and a deeper one pressed;
@@ -49,6 +52,7 @@ const useLayout = typeof window === 'undefined' ? React.useEffect : React.useLay
 export default function Anchor({
   items,
   title = 'On this page',
+  showTitle = false,
   id = 'anchor',
   offset = 96,
   current,
@@ -107,8 +111,13 @@ export default function Anchor({
   };
 
   return (
-    <nav className={ classNames(className, 'anchor', CONSTANT.CLASS_PREFIX) } aria-labelledby={ `${id}-title` } { ...restProps }>
-      <p className="anchor-title"><Icon name="align-left" size="1.125em" /><span id={ `${id}-title` }>{ title }</span></p>
+    <nav
+      className={ classNames(className, 'anchor', CONSTANT.CLASS_PREFIX) }
+      aria-labelledby={ showTitle ? `${id}-title` : undefined }
+      aria-label={ showTitle ? undefined : title }
+      { ...restProps }
+    >
+      { showTitle ? <p className="anchor-title"><Icon name="align-left" size="1.125em" /><span id={ `${id}-title` }>{ title }</span></p> : null }
       <div className="anchor-body">
         <svg className="anchor-rail" viewBox={ `0 0 ${rail.width} ${rail.height}` } style={ { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` } } aria-hidden="true" focusable="false">
           <path className="anchor-track" d={ rail.d } />

@@ -47,6 +47,8 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
+  --nv-warning-wash: #FFF0C2;
+  --nv-warning-edge: #C77600;
 }
 
 /* Dopamine: Vivid. Joyful. Addictive. (light, demo) */
@@ -97,6 +99,8 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFCF7;
+  --nv-warning-wash: #FFEBC2;
+  --nv-warning-edge: #D66C00;
 }
 
 /* Paper: Warm. Quiet. Written. (light, demo) */
@@ -147,6 +151,8 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
+  --nv-warning-wash: #FFE3C2;
+  --nv-warning-edge: #E9600C;
 }
 
 /* Newsprint: Crisp. Inked. Unfussy. (light, demo) */
@@ -197,6 +203,8 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
+  --nv-warning-wash: #FFE3C2;
+  --nv-warning-edge: #E65F0C;
 }
 
 /* Desktop 95: Raised. Pressed. Square. (light, demo) */
@@ -247,6 +255,8 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
+  --nv-warning-wash: #FFFBC2;
+  --nv-warning-edge: #7F6100;
   --nv-font-sans: 'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --nv-font-ui: 'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --nv-corners: 0;
@@ -316,6 +326,8 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #191B2E;
+  --nv-warning-wash: #3A321F;
+  --nv-warning-edge: #FFC500;
 }
 
 /* Nether: Deep. Silent. Absolute. (dark, demo) */
@@ -366,6 +378,8 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #17181F;
+  --nv-warning-wash: #302817;
+  --nv-warning-edge: #F5B83D;
 }
 
 /* Nether Neon: Deep. Wired. Electric. (dark, demo) */
@@ -416,6 +430,8 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #17181F;
+  --nv-warning-wash: #302817;
+  --nv-warning-edge: #F5B83D;
 }
 
 /* Outworld: Alien. Molten. Untamed. (dark, demo) */
@@ -466,6 +482,8 @@
   --nv-accent-press: #E5EFDF;
   --nv-danger-press: #000000;
   --nv-raised: #24172A;
+  --nv-warning-wash: #3F2D29;
+  --nv-warning-edge: #FFC857;
 }
 
 /* Arcane: Mystic. Charged. Forbidden. (dark, demo) */
@@ -516,4 +534,6 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #1C1230;
+  --nv-warning-wash: #382B2A;
+  --nv-warning-edge: #FFD166;
 }

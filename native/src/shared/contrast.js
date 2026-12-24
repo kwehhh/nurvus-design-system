@@ -89,13 +89,67 @@ export function raisedOf(colors) {
   return luminance(surface) > luminance(bg) ? surface : bg;
 }
 
+/** A #RRGGBB color as [hue 0 to 360, saturation 0 to 1, lightness 0 to 1]. */
+export function hslOf(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [16, 8, 0].map((shift) => ((n >> shift) & 255) / 255);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  const d = max - min;
+  if (!d) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, s, l];
+}
+
+/** hsl(h, s, l) as #RRGGBB. */
+export function hexOfHsl(h, s, l) {
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return `#${[r, g, b].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+}
+
 /**
- * Every derived token a theme gets, by name (without --nv-): the press tokens and raised. The theme CSS writes them
+ * A warning Callout's box. A light theme's warning is a dark amber, picked to be read as words on the page, and a tenth
+ * of it washed into white is a tan that reads as beige, not as a warning; its edge at 40% was under 3:1 on the page.
+ * So the box is worked out, in every theme, from the theme's own warning:
+ *   light: the wash is the warning's hue turned 10 degrees toward yellow, fully saturated, at 88% lightness (a clear
+ *          amber; Apollo White: #FFF0C2), and the edge the lightest step of the warning's hue that still reads 3:1 on
+ *          the page and on a card (WARNING_EDGE_MIN: a hair over, so rounding never lands under).
+ *   dark:  the warning is already bright there: the wash is 16% of it over the page, and the edge the warning itself.
+ * The icon stays the warning, and the words text; both are checked on the wash (checkPress).
+ */
+export const WARNING_WASH = { turn: 10, lightness: 0.88, dark: 0.16 };
+export const WARNING_EDGE_MIN = 3.1;
+export function warningBox(colors) {
+  const { warning, bg, surface, text } = colors;
+  if (!isHex(warning) || !isHex(bg)) return null;
+  const grounds = [bg, surface].filter(isHex);
+  // A dark theme: the page is darker than its words.
+  if (isHex(text) && luminance(bg) < luminance(text)) return { wash: mixHex(warning, bg, WARNING_WASH.dark), edge: warning };
+  const [h, s] = hslOf(warning);
+  const sat = Math.max(s, 0.9);
+  let edge = warning;
+  for (let l = 0.6; l > 0.05; l -= 0.005) {
+    const step = hexOfHsl(h, sat, l);
+    if (grounds.every((g) => contrast(step, g) >= WARNING_EDGE_MIN)) { edge = step; break; }
+  }
+  return { wash: hexOfHsl((h + WARNING_WASH.turn) % 360, 1, WARNING_WASH.lightness), edge };
+}
+
+/**
+ * Every derived token a theme gets, by name (without --nv-): the press tokens, raised, and a warning Callout's wash and
+ * edge (warningBox). The theme CSS writes them
  * after its roles (tools/build-tokens.js, Theme Studio's preview and its CSS), and @nurvus/native's themes carry them.
  */
 export function derivedTokens(colors) {
   const out = pressTokens(colors);
   if (isHex(colors.bg) && isHex(colors.surface)) out.raised = raisedOf(colors);
+  const box = warningBox(colors);
+  if (box) { out['warning-wash'] = box.wash; out['warning-edge'] = box.edge; }
   return out;
 }
 
@@ -125,8 +179,10 @@ export const GHOST_TONE_INK = { hover: 0.86, pressed: 0.74 };
 export const OUTLINE_MIX = { rest: 0, hover: 0.06, pressed: 0.12 };
 
 /**
- * A Callout: its tone (info, success, warning, danger) washes the box at 10% over the page, and
- * the words stay text, held to 4.5:1 on each wash; the tone's icon to 3:1 on it (6 Dec 2026).
+ * A Callout: its tone (info, success, danger) washes the box at 10% over the page; a warning's wash is its own
+ * (warningBox). The words stay text, held to 4.5:1 on each wash; the tone's icon to 3:1 on it (6 Dec 2026). The edge
+ * is the tone itself (a warning's: warningBox), held to 3:1 on the page and on a card, so the box's shape is seen
+ * (WCAG 1.4.11); at 40% of the tone it read 1.8 to 2.9:1 in every theme.
  */
 export const CALLOUT_WASH = 0.1;
 export const CALLOUT_TONES = ['info', 'success', 'warning', 'danger'];
@@ -157,13 +213,20 @@ export function checkPress(theme) {
       rows.push({ token: p.on, against: `${p.fill} ${state}`, ratio, min: 4.5, pass: ratio >= 4.5 });
     });
   });
-  // Callout: the words (text) on each tone's 10% wash over the page; the icon (the tone itself) on it at 3:1.
+  // Callout: the words (text) on each tone's wash over the page, 4.5:1; the icon (the tone itself) on it, 3:1; the
+  // edge on the page and on a card, 3:1.
+  const warn = warningBox(theme.colors);
   CALLOUT_TONES.filter((tone) => isHex(theme.colors[tone]) && isHex(theme.colors.bg) && isHex(theme.colors.text)).forEach((tone) => {
-    const wash = mixHex(theme.colors[tone], theme.colors.bg, CALLOUT_WASH);
+    const wash = tone === 'warning' && warn ? warn.wash : mixHex(theme.colors[tone], theme.colors.bg, CALLOUT_WASH);
     const words = contrast(theme.colors.text, wash);
     rows.push({ token: 'text', against: `callout ${tone} wash`, ratio: words, min: 4.5, pass: words >= 4.5 });
     const icon = contrast(theme.colors[tone], wash);
     rows.push({ token: tone, against: `callout ${tone} wash (icon)`, ratio: icon, min: 3, pass: icon >= 3 });
+    const edge = tone === 'warning' && warn ? warn.edge : theme.colors[tone];
+    GHOST_GROUNDS.filter((g) => isHex(theme.colors[g])).forEach((g) => {
+      const shape = contrast(edge, theme.colors[g]);
+      rows.push({ token: tone, against: `callout ${tone} edge on ${g}`, ratio: shape, min: 3, pass: shape >= 3 });
+    });
   });
   // Anchor's heading ("On this page", 13 at 500) is text-subtle on the page: words people read, so 4.5:1, not the
   // role's 3:1 (16 Dec 2026; John, of FieldRun's heading at #646B7B: "your pick is good").

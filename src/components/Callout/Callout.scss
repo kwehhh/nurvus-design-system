@@ -1,25 +1,33 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
-// The tone's color washes the box (10%) and draws its edge (40%) and icon; the
-// words stay `text`, which every theme checks at 4.5:1 on each tone's wash
-// (tools/contrast.mjs CALLOUT_WASH). Spaced by relationship: icon to words 12,
-// title to words 4, words to action 12, inside a 12 / 16 frame.
+// The tone's color washes the box (10%) and draws its edge and icon; the words stay `text`, which every theme checks
+// at 4.5:1 on each tone's wash, and the edge at 3:1 on the page and on a card, so the box's shape is seen
+// (tools/contrast.mjs checkPress). A warning's wash and edge are its own, worked out per theme (warningBox): a tenth
+// of a light theme's dark amber makes a beige that does not read as a warning. Spaced by relationship: icon to words
+// 12, title to words 4, words to action 12, inside a 12 / 16 frame.
 .#{$cls-prefix}.callout {
   --callout-tone: var(--nv-info);
+  --callout-wash: color-mix(in srgb, var(--callout-tone) 10%, var(--nv-bg));
+  --callout-edge: var(--callout-tone);
   display: flex;
   align-items: flex-start;
   gap: $--space--12;
   padding: $--space--12 $--space--16;
-  border: 1px solid color-mix(in srgb, var(--callout-tone) 40%, transparent);
+  border: 1px solid var(--callout-edge);
   border-radius: corner($--radius--12);
-  background: color-mix(in srgb, var(--callout-tone) 10%, var(--nv-bg));
+  background: var(--callout-wash);
   color: var(--nv-text);
   font-size: 0.875rem;
   line-height: 1.375rem;
 
   &[data-tone="success"] { --callout-tone: var(--nv-success); }
-  &[data-tone="warning"] { --callout-tone: var(--nv-warning); }
+  // (The fallbacks: a theme written by hand, without the tokens worked out from it.)
+  &[data-tone="warning"] {
+    --callout-tone: var(--nv-warning);
+    --callout-wash: var(--nv-warning-wash, color-mix(in srgb, var(--nv-warning) 10%, var(--nv-bg)));
+    --callout-edge: var(--nv-warning-edge, var(--nv-warning));
+  }
   &[data-tone="danger"] { --callout-tone: var(--nv-danger); }
 
   // 20px on the 22px first line, lined up with it.

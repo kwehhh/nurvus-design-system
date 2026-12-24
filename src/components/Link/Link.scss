@@ -1,23 +1,45 @@
 @import "../../styles/variables.scss";
 
-// The theme's accent, so links follow every theme (it was a fixed #47c3f3).
+// The theme's accent, so links follow every theme (it was a fixed #47c3f3). Its tone's color is --link-tone: the
+// accent, or the theme's danger.
 .#{$cls-prefix}.link {
-  color: var(--nv-accent);
+  --link-tone: var(--nv-accent);
+  color: var(--link-tone);
   cursor: pointer;
   text-underline-offset: 2px;
 
+  &[data-tone="danger"] { --link-tone: var(--nv-danger); }
+
+  // With an icon or the external mark: the marks sit on the words' line, 4 from them, at the words' own size, and the
+  // link does not break between a mark and its word.
+  &[data-icon] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .link-icon { flex: none; }
+
   // Under the pointer: a step toward the text colour and a 2px underline, so the change shows in shape as well as
   // in colour (colour alone is too faint to count on). Pressed: a further step, the underline kept.
-  &:hover {
-    color: color-mix(in srgb, var(--nv-accent) 80%, var(--nv-text));
+  &:not([aria-disabled="true"]):hover {
+    color: color-mix(in srgb, var(--link-tone) 80%, var(--nv-text));
     text-decoration-line: underline;
     text-decoration-thickness: 2px;
   }
 
-  &:active {
-    color: color-mix(in srgb, var(--nv-accent) 60%, var(--nv-text));
+  &:not([aria-disabled="true"]):active {
+    color: color-mix(in srgb, var(--link-tone) 60%, var(--nv-text));
     text-decoration-line: underline;
     text-decoration-thickness: 2px;
+  }
+
+  // Not available: the grey of every disabled control, no underline to press, the ordinary cursor. It has no href,
+  // so Tab passes it.
+  &[aria-disabled="true"] {
+    color: var(--nv-text-subtle);
+    text-decoration: none;
+    cursor: default;
   }
 
   &:focus-visible {

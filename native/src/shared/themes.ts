@@ -52,7 +52,9 @@ export type ThemeRole =
 export type ThemeDerived =
   | 'accent-press'
   | 'danger-press'
-  | 'raised';
+  | 'raised'
+  | 'warning-wash'
+  | 'warning-edge';
 
 /**
  * What a theme sets besides its colours (NURVUS's src/themes/look.json): its fonts (CSS stacks: the web's; a phone app
@@ -129,6 +131,8 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#FFFFFF',
+      'warning-wash': '#FFF0C2',
+      'warning-edge': '#C77600',
     },
     look: {},
   },
@@ -181,6 +185,8 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#FFFCF7',
+      'warning-wash': '#FFEBC2',
+      'warning-edge': '#D66C00',
     },
     look: {},
   },
@@ -233,6 +239,8 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#FFFFFF',
+      'warning-wash': '#FFE3C2',
+      'warning-edge': '#E9600C',
     },
     look: {},
   },
@@ -285,6 +293,8 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#FFFFFF',
+      'warning-wash': '#FFE3C2',
+      'warning-edge': '#E65F0C',
     },
     look: {},
   },
@@ -337,6 +347,8 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#FFFFFF',
+      'warning-wash': '#FFFBC2',
+      'warning-edge': '#7F6100',
     },
     look: {"fonts":{"sans":"'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif","ui":"'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"},"corners":0,"bevel":{"face":"#C0C0C0","faceHover":"#CFCFCF","ink":"#000000","light":"#FFFFFF","lightInner":"#DFDFDF","dark":"#0A0A0A","darkInner":"#808080"},"titleBar":{"from":"#000080","to":"#1077C0","text":"#FFFFFF"}},
     bevelShadows: {"raised":"inset -1px -1px 0 #0A0A0A, inset 1px 1px 0 #FFFFFF, inset -2px -2px 0 #808080, inset 2px 2px 0 #DFDFDF","pressed":"inset -1px -1px 0 #FFFFFF, inset 1px 1px 0 #0A0A0A, inset -2px -2px 0 #DFDFDF, inset 2px 2px 0 #808080","field":"inset 1px 1px 0 #808080, inset -1px -1px 0 #DFDFDF","default":"0 0 0 1px #0A0A0A, inset -1px -1px 0 #0A0A0A, inset 1px 1px 0 #FFFFFF, inset -2px -2px 0 #808080, inset 2px 2px 0 #DFDFDF"},
@@ -390,6 +402,8 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#191B2E',
+      'warning-wash': '#3A321F',
+      'warning-edge': '#FFC500',
     },
     look: {},
   },
@@ -442,6 +456,8 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#17181F',
+      'warning-wash': '#302817',
+      'warning-edge': '#F5B83D',
     },
     look: {},
   },
@@ -494,6 +510,8 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#17181F',
+      'warning-wash': '#302817',
+      'warning-edge': '#F5B83D',
     },
     look: {},
   },
@@ -546,6 +564,8 @@ export const THEMES = {
       'accent-press': '#E5EFDF',
       'danger-press': '#000000',
       'raised': '#24172A',
+      'warning-wash': '#3F2D29',
+      'warning-edge': '#FFC857',
     },
     look: {},
   },
@@ -598,6 +618,8 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#1C1230',
+      'warning-wash': '#382B2A',
+      'warning-edge': '#FFD166',
     },
     look: {},
   },

@@ -13,8 +13,10 @@ const SVG = 'http://www.w3.org/2000/svg';
 export interface AnchorProps extends ElementProps {
   /** The sections, in page order: each an "#id" href, a label and a level (1, 2…). */
   items: AnchorItem[];
-  /** The heading above the list. */
+  /** The list's name: read to screen readers always, and drawn above the list when `showTitle` is set. */
   title?: string;
+  /** Draws the title above the list. Off unless set: beside a page the list says what it is, and the heading only adds a line. */
+  showTitle?: boolean;
   /** Prefix for the ids inside (the title is "<id>-title"). Defaults to "anchor". */
   id?: string;
   /** How far below the top a section's heading must be scrolled to count as "in view", in pixels. */
@@ -42,7 +44,7 @@ export interface AnchorProps extends ElementProps {
  */
 export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, AnchorProps> {
   return updatable(({
-    items, title = 'On this page', id = 'anchor', offset = 96, current, scrollRoot, updateHash = true, onNavigate, fade: _fade, className, ...rest
+    items, title = 'On this page', showTitle = false, id = 'anchor', offset = 96, current, scrollRoot, updateHash = true, onNavigate, fade: _fade, className, ...rest
   }: AnchorProps) => {
     const controlled = current !== undefined;
     const levels = items.map((item) => item.level || 1);
@@ -106,10 +108,10 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
     const el = spawn<HTMLElement>({
       tag: 'nav',
       className: classNames(className, 'anchor', CONSTANT.CLASS_PREFIX),
-      'aria-labelledby': `${id}-title`,
+      ...(showTitle ? { 'aria-labelledby': `${id}-title` } : { 'aria-label': title }),
       ...rest,
       children: [
-        spawn({ tag: 'p', className: 'anchor-title', children: [Icon({ name: 'align-left', size: '1.125em' }), spawn({ tag: 'span', id: `${id}-title`, children: title })] }),
+        showTitle ? spawn({ tag: 'p', className: 'anchor-title', children: [Icon({ name: 'align-left', size: '1.125em' }), spawn({ tag: 'span', id: `${id}-title`, children: title })] }) : null,
         spawn({
           className: 'anchor-body',
           children: [svg, list],
