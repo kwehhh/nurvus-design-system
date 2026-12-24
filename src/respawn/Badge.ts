@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { spawn, Child, ElementProps, Style } from './spawn';
 import { updatable, NurvusElement } from './update';
-import { badgeText } from '../components/Badge/badgeText';
+import { badgeText, moreLabel } from '../components/Badge/badgeText';
 import motion from '../styles/motion.json';
 import '../components/Badge/Badge.scss';
 
@@ -19,6 +19,10 @@ export interface BadgeProps extends ElementProps {
   color?: string;
   /** What the number means, for screen readers ("3 unread messages"). */
   label?: string;
+  /** The count is how many more there are than are shown: it reads "+2", is said as "2 more" unless you give a `label`, and is hidden at 0. */
+  more?: boolean;
+  /** For sitting on a picture or any busy surface: filled in the text colour, 24 tall, ringed, 8 in from the bottom-right corner of the box that holds it (which needs `position: relative`). Hidden at 0. Not with children. */
+  overlay?: boolean;
   /** Something to pin the badge to, such as an Icon: it sits on the top-right corner, hidden while the count is 0. */
   children?: Child;
 }
@@ -29,24 +33,30 @@ export default function Badge(props: BadgeProps): NurvusElement<HTMLSpanElement,
   // What it showed when it was last built: a count it already showed does not come in again, and one that goes back to
   // 0 leaves the way it came (motion.json, badge.out), then is taken out.
   let before = 0;
-  return updatable(({ count, max = 99, tone, color, label, children, className, style, ...rest }: BadgeProps) => {
+  return updatable(({ count, max = 99, tone, color, label, more = false, overlay = false, children, className, style, ...rest }: BadgeProps) => {
     const pinned = children !== undefined && children !== null && children !== false;
     const leaving = pinned && count <= 0 && before > 0;
     const still = pinned && count > 0 && before > 0;
     const shown = leaving ? before : count;
     before = count;
+    // What a screen reader hears in place of the number: the label, or "2 more".
+    const said = label || (more ? moreLabel(shown) : '');
     const badge = () => spawn<HTMLSpanElement>({
       className: classNames(className, 'badge', CONSTANT.CLASS_PREFIX),
       'data-tone': color ? 'custom' : tone ?? (pinned ? 'danger' : 'neutral'),
       'data-pinned': pinned || undefined,
+      'data-overlay': (overlay && !pinned) || undefined,
       'data-still': still || undefined,
       'data-leaving': leaving || undefined,
       'aria-hidden': leaving ? 'true' : undefined,
       style: color ? { ...(typeof style === 'object' ? style as Style : {}), '--badge-fill': color } as Style : style,
+      // Not pinned: "+0" and a pill on a picture with nothing to count say nothing. It stays in the page, not drawn, so
+      // update() has an element to put the next count in.
+      hidden: (!pinned && count <= 0 && (more || overlay)) || undefined,
       ...rest,
       tag: 'span',
-      children: label
-        ? [{ tag: 'span', 'aria-hidden': 'true', children: badgeText(shown, max) }, { tag: 'span', className: classNames('badge-label', CONSTANT.CLASS_PREFIX), children: label }]
+      children: said
+        ? [{ tag: 'span', 'aria-hidden': 'true', children: badgeText(shown, max, more) }, { tag: 'span', className: classNames('badge-label', CONSTANT.CLASS_PREFIX), children: said }]
         : badgeText(shown, max),
     });
     if (!pinned) return badge();

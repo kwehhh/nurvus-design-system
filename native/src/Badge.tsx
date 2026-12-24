@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform, Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import motion from './shared/motion.json';
 import { seeThrough } from './color';
-import { badgeText } from './shared/badgeText';
+import { badgeText, moreLabel } from './shared/badgeText';
 import { InheritContext, face, useNurvusFonts, useNurvusTheme } from './theme';
 
 export { badgeText };
@@ -20,6 +20,10 @@ export interface BadgeProps extends Omit<ViewProps, 'children'> {
   color?: string;
   /** What the number means, for screen readers ("3 unread messages"), when nothing beside it says so. Read instead of the bare number. */
   label?: string;
+  /** The count is how many more there are than are shown (3 of 5 pictures: 2 more). It reads "+2", is said as "2 more" unless you give a `label`, and is hidden at 0. */
+  more?: boolean;
+  /** For sitting on a picture or any busy surface: the pill is filled in the text colour with the page's colour on it, a little larger (24 tall), ringed so it reads on any picture, and placed 8 in from the bottom-right corner of the view that holds it. Hidden at 0. Give a tone to change its fill. Not with children. */
+  overlay?: boolean;
   /** Something to pin the badge to, such as an Icon: the badge sits on its top-right corner and is hidden while the count is 0. Without it the badge sits in the line, after the text. */
   children?: React.ReactNode;
   /** React Native styles for the pill, after NURVUS's. */
@@ -33,6 +37,9 @@ const RING = 2;
 // Pinned: its bottom-left corner, ring included, this far over the top-right corner of what it is pinned to, so a wider
 // number grows outward (Badge.scss; John, 20 Dec 2026: "B: small fixed overlap").
 const OVERLAP = 8;
+// On a picture (overlay, as Badge.scss): 24 tall, 8 at the sides, 8 in from the bottom-right corner, its ring the page's
+// colour at this much, drawn outside the pill.
+const OVER = { size: 24, sides: 8, inset: 8, ring: 0.8 };
 const LABEL: TextStyle = { fontSize: 12, lineHeight: 18, fontVariant: ['tabular-nums'] };
 // How a pinned badge comes in (shared/motion.json, badge, as Badge.scss): fades in and grows from half its size.
 const { in: IN, out: OUT, reducedMotion: CALM } = motion.badge;
@@ -72,7 +79,7 @@ function ComingIn({ style, children, leaving = false, ...rest }: ViewProps & { l
  * to an icon it is filled, and says something is waiting ("Messages", with 2 on its corner). Inside a primary Button a
  * neutral badge turns over (the button's words colour as its fill), so it stays a pill on the accent.
  */
-export default function Badge({ count, max = 99, tone, color, label, children, style, ...restProps }: BadgeProps) {
+export default function Badge({ count, max = 99, tone, color, label, more = false, overlay = false, children, style, ...restProps }: BadgeProps) {
   const { colors } = useNurvusTheme();
   const fonts = useNurvusFonts();
   // Inside a Button: its turn (on a primary or ink fill), and its words' type, which says it is in a Button's row.
@@ -92,6 +99,9 @@ export default function Badge({ count, max = 99, tone, color, label, children, s
     return () => clearTimeout(timer);
   }, [showing, present]);
   if (pinned && !present) return <>{ children }</>;
+  // Not pinned: "+0" and a pill on a picture with nothing to count say nothing, so neither is drawn.
+  if (!pinned && !showing && (more || overlay)) return null;
+  const over = overlay && !pinned;
   const leaving = pinned && !showing;
   const shown = leaving ? had.current : count;
 
@@ -104,17 +114,20 @@ export default function Badge({ count, max = 99, tone, color, label, children, s
           : look === 'info' ? [colors.info, colors.bg]
           : look === 'warning' ? [colors.warning, colors.bg]
             : pinned ? [colors['text-muted'], colors.bg]
+              : over ? [colors.text, colors.bg]
         : turn === 'on-primary' ? [colors['on-accent'], colors['accent-fill']]
           : turn === 'on-ink' ? [colors.bg, colors.text]
             : [seeThrough(colors.text, 0.12), colors.text];
-  const a11y = label ? { accessible: true, accessibilityLabel: label } : null;
+  // What a screen reader hears in place of the number: the label, or "2 more".
+  const said = label || (more ? moreLabel(shown) : '');
+  const a11y = said ? { accessible: true, accessibilityLabel: said } : null;
 
   const Pill = pinned ? ComingIn : View;
   const pill = (
     <Pill
       style={ [
         { minWidth: SIZE, height: SIZE, paddingHorizontal: 4, borderRadius: SIZE / 2, backgroundColor: fill, alignItems: 'center', justifyContent: 'center' },
-        pinned ? { position: 'absolute', top: -(SIZE + RING * 2 - OVERLAP), right: -(width - OVERLAP), transformOrigin: '0% 100%', borderWidth: RING, borderColor: colors.bg, minWidth: SIZE + RING * 2, height: SIZE + RING * 2, borderRadius: SIZE / 2 + RING, pointerEvents: 'none' } : { alignSelf: inButton ? 'center' : 'flex-start' },
+        pinned ? { position: 'absolute', top: -(SIZE + RING * 2 - OVERLAP), right: -(width - OVERLAP), transformOrigin: '0% 100%', borderWidth: RING, borderColor: colors.bg, minWidth: SIZE + RING * 2, height: SIZE + RING * 2, borderRadius: SIZE / 2 + RING, pointerEvents: 'none' } : over ? { position: 'absolute', right: OVER.inset, bottom: OVER.inset, minWidth: OVER.size, height: OVER.size, paddingHorizontal: OVER.sides, borderRadius: OVER.size / 2, boxShadow: `0px 0px 0px ${RING}px ${seeThrough(colors.bg, OVER.ring)}`, pointerEvents: 'none' } : { alignSelf: inButton ? 'center' : 'flex-start' },
         style,
       ] }
       onLayout={ pinned ? (e) => setWidth(e.nativeEvent.layout.width) : undefined }
@@ -122,8 +135,8 @@ export default function Badge({ count, max = 99, tone, color, label, children, s
       { ...a11y }
       { ...restProps }
     >
-      <RNText style={ [LABEL, face('sans', '600', fonts), { color: ink }] } { ...(label ? { importantForAccessibility: 'no' as const } : null) }>
-        { badgeText(shown, max) }
+      <RNText style={ [LABEL, face('sans', '600', fonts), { color: ink }] } { ...(said ? { importantForAccessibility: 'no' as const } : null) }>
+        { badgeText(shown, max, more) }
       </RNText>
     </Pill>
   );

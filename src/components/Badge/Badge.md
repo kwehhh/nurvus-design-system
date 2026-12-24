@@ -7,15 +7,18 @@
 | Either, when it counts the one thing to do next | `accent` | As above, in the accent. |
 | Pinned, when the count has a status of its own | `success`, `warning`, `info` | Done, held up, or for your information, in that status's colour. The colour alone says nothing to some readers: say which in its `label`. |
 | Pinned, when it only counts | `neutral` | Filled in the muted text colour: a count that does not ask for you. |
+| On a picture, when there are more than fit | `more` with `overlay` | "+2": how many are not shown. Hidden at 0. |
 
 **Status, not colour.** A tone is named for what the count means (`danger`, `success`, `warning`, `info`, `neutral`), so each theme draws it in its own colours and every one is checked at 4.5:1. `color` takes a fill of your own in place of a tone's, for a count that belongs to something with a colour (a project, a calendar). A fill of your own does not change with the theme, so its number is drawn in white in every theme, and the contrast is then yours to keep: choose a fill that reads 4.5:1 against white.
+
+**More than fit.** When a row or a grid shows some of what there is (three pictures of five, four faces of nine), `more` counts the rest: it reads "+2", so it is not taken for a count of what is shown, and a screen reader hears "2 more" (or your `label`: "2 more photos"). `overlay` is for when that count sits on a picture. A picture can be any colour, so a see-through tint or a status colour can vanish into it: the pill is filled in the text colour with the page's colour on it (4.5:1 in every theme) and ringed in the page's colour, so its edge shows on a dark picture and on a light one. It is 24 tall with 8 at its sides, a step up from a count in a line, and sits 8 in from the bottom-right corner of the box that holds it. That box keeps its own layout (a grid, one wide picture) and needs only `position: relative`.
 
 **Rules.** Numbers only (a word belongs in a [Tag](#/Components/Tag)). Past 99 it reads 99+. Give a `label` when nothing beside it says what the number means: a pinned badge on an icon with no text needs "2 unread messages", or a screen reader hears only "2". A pinned badge is ringed in the page's color; on another background (a Panel, a tinted bar) set `--badge-ring` to that color.
 
 **Coming in, and going.** A pinned badge fades in and grows from half its size, in 0.15s, when its count first shows: from 0, or as the page loads. A new number after that does not move it, so a count that changes while you read does not keep catching the eye. When the count goes back to 0 it leaves the way it came, shrinking toward the corner over the icon, so the last notification read is seen to go. With less motion asked for, it fades in place, in and out. The numbers are `src/styles/motion.json`'s (badge), which React Native reads too.
 
 ### Every Status, Count and State
-What a Badge can be, at a glance: quiet after a label, each status pinned to an icon, a number of one, two and three figures and past 99, a fill of your own, and inside a Button.
+What a Badge can be, at a glance: quiet after a label, each status pinned to an icon, a number of one, two and three figures and past 99, a fill of your own, how many more, and inside a Button.
 ```jsx
 import { Badge, Button, Icon, Layout, Text } from '@nurvus/ui';
 
@@ -54,10 +57,39 @@ const Group = ({ name, children }) => (
     <Badge count={ 7 } color="#6D28D9" />
     <Badge count={ 7 } color="#6D28D9" label="7 in Design"><Icon name="bell" size={ 24 } /></Badge>
   </Group>
+  <Group name="How many more: after words, and on a picture">
+    <Badge more count={ 2 } />
+    <Layout style={ { position: 'relative', width: 80, height: 48, borderRadius: 4, background: '#0F766E' } }>
+      <Badge more overlay count={ 2 } label="2 more photos" />
+    </Layout>
+  </Group>
   <Group name="In a Button">
     <Button type="secondary">Unread <Badge count={ 12 } /></Button>
     <Button>Waiting on You <Badge count={ 3 } /></Button>
   </Group>
+</Layout>
+```
+
+### More Than Fit, on a Picture
+Three pictures of five and of eight: the count of the rest sits on the last one's corner, and reads the same on a dark picture and a light one. After words it needs no `overlay`.
+```jsx
+import { Badge, Layout, Text } from '@nurvus/ui';
+
+const Pictures = ({ fills, more }) => (
+  <Layout display="flex" itemSpacing={ 4 } role="group" aria-label={ `${fills.length + more} photos` } style={ { position: 'relative', width: 248 } }>
+    { fills.map((fill) => <Layout key={ fill } style={ { width: 80, height: 80, borderRadius: 4, background: fill } } />) }
+    <Badge more overlay count={ more } label={ `${more} more photos` } />
+  </Layout>
+);
+
+<Layout itemSpacing={ 16 }>
+  <Layout>
+    <Layout display="flex" itemSpacing={ 0 } style={ { flexWrap: 'wrap', gap: 24 } }>
+      <Pictures fills={ ['#B45309', '#0F766E', '#111827'] } more={ 2 } />
+      <Pictures fills={ ['#1D4ED8', '#9D174D', '#F3F4F6'] } more={ 5 } />
+    </Layout>
+  </Layout>
+  <Text>Ada, Ben and Chidi <Badge more count={ 3 } /></Text>
 </Layout>
 ```
 

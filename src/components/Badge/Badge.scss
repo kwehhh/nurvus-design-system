@@ -66,6 +66,30 @@
   }
 }
 
+// On a picture (`overlay`): what is under it can be any colour, so it is filled in the text colour with the page's
+// colour on it (text against bg, 4.5:1 in every theme), and ringed in the page's colour, mostly solid, so its edge
+// shows on a dark picture and a light one. A little larger than a count in a line (24 tall, 8 at the sides): it has a
+// picture to hold its own against. 8 in from the bottom-right corner of the box that holds it; the ring is drawn
+// outside the pill. A tone keeps its own fill here.
+.#{$cls-prefix}.badge[data-overlay] {
+  position: absolute;
+  right: $--space--8;
+  bottom: $--space--8;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding: 0 $--space--8;
+  box-shadow: 0 0 0 2px var(--badge-ring, color-mix(in srgb, var(--nv-bg) 80%, transparent));
+  pointer-events: none;
+
+  &[data-tone="neutral"] {
+    background: var(--nv-text);
+    color: var(--nv-bg);
+  }
+}
+
+// A count with nothing to count and not drawn (Respawn keeps the element for its next update).
+.#{$cls-prefix}.badge[hidden] { display: none; }
+
 // Inside a primary Button: the button's colors swapped, so the count is still
 // a pill on the accent (on-accent against accent-fill, checked at 4.5:1).
 .#{$cls-prefix}.button[data-type="primary"] .#{$cls-prefix}.badge[data-tone="neutral"] {
