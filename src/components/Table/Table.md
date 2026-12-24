@@ -279,7 +279,7 @@ const columns = [
 />
 ```
 ### A Row of Actions on Each File
-A list of files to open, in FieldRun's Files for the Visit. The file's name is the link that opens it, its icon before it; what it is, in words, or a quiet "Not said"; its size; Edit and Remove at the row's end, ghosts, so a row of them stays quiet. Remove asks first.
+A list of files to open, in FieldRun's Files for the Visit. The file's name is the link that opens it, its icon before it; what it is, in words, or a quiet "Not said"; its size; Edit and Remove at the row's end, ghosts, so a row of them stays quiet. Remove asks first. Their column's header has no words: `title: ''`, with `label: 'Actions'` for screen readers.
 ```jsx
 import React from 'react';
 import { Table, Link, Icon, Button } from '@nurvus/ui';
@@ -310,6 +310,7 @@ const columns = [
   {
     dataKey: 'id',
     title: '',
+    label: 'Actions',
     style: { textAlign: 'right' },
     render: (id, key, row) => (
       <span style={{ display: 'inline-flex', gap: '0.25rem' }}>

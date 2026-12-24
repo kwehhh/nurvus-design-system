@@ -2,17 +2,20 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import { badgeText } from './badgeText';
+import motion from '../../styles/motion.json';
 import './Badge.scss';
 
-export type BadgeTone = 'neutral' | 'accent' | 'danger' | 'success' | 'warning';
+export type BadgeTone = 'neutral' | 'accent' | 'danger' | 'success' | 'warning' | 'info';
 
 export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** The number to show. */
   count: number;
   /** Above this the badge reads "99+" (or whatever max is), so it never grows past three characters. */
   max?: number;
-  /** neutral: a quiet count after a label ("In progress 4"). accent, danger, success or warning: a filled count that asks to be seen (waiting, unread, done, held up). When it is pinned to something and you give no tone, it is danger; pinned and neutral, it is filled in the muted text colour. */
+  /** neutral: a quiet count after a label ("In progress 4"). accent, danger, success, warning or info: a filled count that asks to be seen (waiting, unread, done, held up). When it is pinned to something and you give no tone, it is danger; pinned and neutral, it is filled in the muted text colour. */
   tone?: BadgeTone;
+  /** A fill of your own, any CSS colour, in place of a tone's. Its number is drawn in the page's colour, as on every filled status, so choose a fill that reads 4.5:1 against the page. */
+  color?: string;
   /** What the number means, for screen readers ("3 unread messages"), when nothing beside it says so. Read instead of the bare number. */
   label?: string;
   /** Something to pin the badge to, such as an Icon: the badge sits on its top-right corner and is hidden while the count is 0. Without it the badge sits in the line, after the text. */
@@ -34,27 +37,46 @@ export default function Badge({
   count,
   max = 99,
   tone,
+  color,
   label,
   children,
   className,
+  style,
   ...restProps
 }: BadgeProps) {
   const pinned = children !== undefined && children !== null;
-  if (pinned && count <= 0) return <>{ children }</>;
+  const showing = count > 0;
+  // A pinned badge leaves the way it came (motion.json, badge.out): once its count is back to 0 it stays, with the
+  // number it had, for as long as its way out takes, then goes. Up as soon as there is a count again.
+  const [present, setPresent] = React.useState(showing);
+  if (showing && !present) setPresent(true);
+  const had = React.useRef(count);
+  if (showing) had.current = count;
+  React.useEffect(() => {
+    if (showing || !present) return undefined;
+    const timer = setTimeout(() => setPresent(false), Math.max(motion.badge.out.ms, motion.badge.reducedMotion.outMs));
+    return () => clearTimeout(timer);
+  }, [showing, present]);
+  if (pinned && !present) return <>{ children }</>;
+  const leaving = pinned && !showing;
+  const shown = leaving ? had.current : count;
 
   const badge = (
     <span
       className={ classNames(className, 'badge', CONSTANT.CLASS_PREFIX) }
-      data-tone={ tone ?? (pinned ? 'danger' : 'neutral') }
+      data-tone={ color ? 'custom' : tone ?? (pinned ? 'danger' : 'neutral') }
       data-pinned={ pinned || undefined }
+      data-leaving={ leaving || undefined }
+      aria-hidden={ leaving || undefined }
+      style={ color ? { ...style, ['--badge-fill' as string]: color } : style }
       { ...restProps }
     >
       { label ? (
         <>
-          <span aria-hidden="true">{ badgeText(count, max) }</span>
+          <span aria-hidden="true">{ badgeText(shown, max) }</span>
           <span className={ classNames('badge-label', CONSTANT.CLASS_PREFIX) }>{ label }</span>
         </>
-      ) : badgeText(count, max) }
+      ) : badgeText(shown, max) }
     </span>
   );
 

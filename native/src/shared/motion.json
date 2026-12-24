@@ -36,7 +36,7 @@
     }
   },
   "badge": {
-    "about": "A Badge pinned to an icon comes in when its count first shows (from 0, or as the page loads): it fades in and grows from half its size, in 0.15s, ease-in-out. A new number after that does not move it. When the device asks for less motion, it fades in place. From FieldRun's tab badges, drawn by the tab bar (React Navigation's Badge: the same numbers); John, 19 Dec 2026: \"the alert badges animate on load.. looks really cool...\"; \"everything should come from NURVUS badge\".",
+    "about": "A Badge pinned to an icon comes in when its count first shows (from 0, or as the page loads): it fades in and grows from half its size, in 0.15s, ease-in-out. A new number after that does not move it. When the count goes back to 0 it leaves the way it came: it fades out and shrinks to half its size, toward the corner over the icon, in 0.15s. When the device asks for less motion, it fades in place, in and out. From FieldRun's tab badges, drawn by the tab bar (React Navigation's Badge: the same numbers).",
     "in": {
       "ms": 150,
       "easing": [
@@ -50,8 +50,22 @@
         "scale": 0.5
       }
     },
+    "out": {
+      "ms": 150,
+      "easing": [
+        0.42,
+        0,
+        0.58,
+        1
+      ],
+      "to": {
+        "opacity": 0,
+        "scale": 0.5
+      }
+    },
     "reducedMotion": {
-      "inMs": 150
+      "inMs": 150,
+      "outMs": 150
     }
   },
   "progress": {

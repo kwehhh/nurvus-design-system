@@ -16,8 +16,10 @@ export interface TableColumn<Row extends TableRow = TableRow>
   extends Omit<React.TdHTMLAttributes<HTMLTableCellElement>, 'title'> {
   /** Which field of each row this column shows. */
   dataKey: string;
-  /** Header text. Defaults to the dataKey. */
+  /** Header text. Left out, it is the dataKey. Give '' for a header with no words (a column of actions), and say what it is in `label`. */
   title?: React.ReactNode;
+  /** What a header with no words is, for screen readers ("Actions"): read, not drawn. Only used when `title` is ''. */
+  label?: string;
   /** Formats a cell: gets the value, the dataKey and the whole row. */
   render?: (value: any, dataKey: string, row: Row) => React.ReactNode;
   /**
@@ -76,7 +78,7 @@ export default function Table<Row extends TableRow = TableRow>({ className, colu
   const toggle = (key: string) => setOpen((was) => { const next = new Set(was); if (next.has(key)) next.delete(key); else next.add(key); return next; });
   const cells = (row: Row, line?: (typeof lines)[number], subIds?: string) => columns.map((column, j) => {
     // title, render, the sort and the bar describe the column; they are not <td> attributes.
-    const { dataKey, render, title, sortable, sortFirst, bar, ...props } = column;
+    const { dataKey, render, title, label, sortable, sortFirst, bar, ...props } = column;
     const value = row[dataKey];
     const field = tableBarField(column);
     const opener = j === 0 && line && !line.child && line.count > 0 ? (
@@ -111,13 +113,15 @@ export default function Table<Row extends TableRow = TableRow>({ className, colu
         <tr>
           { columns.map((column, i) => {
             // render formats cells; passing it on to <th> made React warn. sortable and sortFirst are the table's.
-            const { dataKey, title, render, sortable, sortFirst, bar, ...props } = column;
-            if (!sortable) return <th key={ dataKey || i } { ...props }>{ title || dataKey }</th>;
+            const { dataKey, title, label, render, sortable, sortFirst, bar, ...props } = column;
+            // A title left out is the dataKey; one given as '' is a header with no words, named by its label.
+            const words = title === undefined ? dataKey : title === '' && label ? <span className="table-unseen">{ label }</span> : title;
+            if (!sortable) return <th key={ dataKey || i } { ...props }>{ words }</th>;
             const way = tableSortOf(column, current);
             return (
               <th key={ dataKey || i } { ...props } aria-sort={ way } data-sortable>
                 <button type="button" className="table-sort" onClick={ () => press(dataKey) }>
-                  { title || dataKey }
+                  { words }
                   <span className="table-sort-mark" aria-hidden="true">
                     <Icon name={ !way ? 'chevron-up-down' : current?.reverse ? 'arrow-up' : 'arrow-down' } size={ 16 } />
                   </span>

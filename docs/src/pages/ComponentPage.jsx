@@ -8,6 +8,7 @@ import MEASURED from '../components/MeasuredPages';
 import FIGURES, { HERO_EXTRAS } from '../examples/figures';
 import { parseExamples, blockMarkdown, splitLede, proseChunks } from '../examples/markdown';
 import { reactHref } from '../framework';
+import Logo from '../components/Logo';
 
 /* eslint-disable react/no-danger -- the HTML is our own .md / docblocks */
 
@@ -128,9 +129,12 @@ export function IsolatedExample({ component, index }) {
   const example = examples[index];
   return (
     <div className="dx-isolated-page">
-      <a className="dx-isolated-back" href={ reactHref(component.name) }>← { component.name }</a>
+      <div className="dx-isolated-head">
+        <a className="dx-isolated-home" href="#/" aria-label="NURVUS UI, home"><Logo id="dx-isolated-logo" tone="mono" className="dx-isolated-mark" /></a>
+        <a className="dx-isolated-back" href={ reactHref(component.name) }>← { component.name }</a>
+      </div>
       { example
-        ? <Example owner={ component.name } index={ index } code={ example.code } mode="noeditor" isolated />
+        ? <Example key={ `${component.name}-${index}` } owner={ component.name } index={ index } code={ example.code } mode="noeditor" isolated />
         : <Text as="p" variant="body">{ component.name } has no example { index }.</Text> }
     </div>
   );

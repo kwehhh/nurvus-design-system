@@ -46,6 +46,17 @@
     color: var(--nv-bg);
   }
 
+  &[data-tone="info"] {
+    background: var(--nv-info);
+    color: var(--nv-bg);
+  }
+
+  // A fill of your own (`color`): the page's colour on it, as on every status. The contrast is the caller's to keep.
+  &[data-tone="custom"] {
+    background: var(--badge-fill);
+    color: var(--nv-bg);
+  }
+
   // Pinned and neutral: over an icon a see-through tint would show the icon's lines, so it is filled, in the muted
   // text colour (text-muted against bg, 4.5:1 in every theme).
   &[data-tone="neutral"][data-pinned] {
@@ -88,7 +99,23 @@
     // It comes in when its count first shows (src/styles/motion.json, badge): fades in and grows from half its size.
     // A new number later keeps the same element, so it does not move again.
     animation: nv-badge-in $motion-badge-in-duration $motion-badge-in-easing both;
+
+    // Built again with a count it already showed (Respawn's update): it is there, so it does not come in again.
+    &[data-still] { animation: none; }
+
+    // Its count is back to 0: it leaves the way it came, toward the corner over the icon (motion.json, badge.out).
+    &[data-leaving] { animation: nv-badge-out $motion-badge-out-duration $motion-badge-out-easing both; }
   }
+}
+
+@keyframes nv-badge-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: $motion-badge-out-to-opacity; transform: scale($motion-badge-out-to-scale); }
+}
+
+@keyframes nv-badge-out-calm {
+  from { opacity: 1; }
+  to { opacity: $motion-badge-out-to-opacity; }
 }
 
 @keyframes nv-badge-in {
@@ -106,6 +133,9 @@
 @media (prefers-reduced-motion: reduce) {
   .#{$cls-prefix}.badge-anchor > .#{$cls-prefix}.badge {
     animation: nv-badge-in-calm $motion-badge-reduced-motion-in-duration linear both;
+
+    &[data-still] { animation: none; }
+    &[data-leaving] { animation: nv-badge-out-calm $motion-badge-reduced-motion-out-duration linear both; }
   }
 }
 

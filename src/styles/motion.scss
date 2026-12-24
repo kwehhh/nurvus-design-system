@@ -17,7 +17,12 @@ $motion-badge-in-duration: 0.15s;
 $motion-badge-in-easing: cubic-bezier(0.42, 0, 0.58, 1);
 $motion-badge-in-from-opacity: 0;
 $motion-badge-in-from-scale: 0.5;
+$motion-badge-out-duration: 0.15s;
+$motion-badge-out-easing: cubic-bezier(0.42, 0, 0.58, 1);
+$motion-badge-out-to-opacity: 0;
+$motion-badge-out-to-scale: 0.5;
 $motion-badge-reduced-motion-in-duration: 0.15s;
+$motion-badge-reduced-motion-out-duration: 0.15s;
 // progress
 $motion-progress-glide-duration: 0.3s;
 $motion-progress-glide-easing: cubic-bezier(0.2, 0.8, 0.2, 1);

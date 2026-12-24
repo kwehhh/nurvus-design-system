@@ -39,6 +39,19 @@
     border-bottom: 0;
   }
 
+  // A header with no words (a column of actions): its label is read by screen readers, not drawn.
+  // In the cell's own flow (not absolute): a table that scrolls sideways in its box then carries it along, where an
+  // absolute one would sit outside the box and widen the page.
+  .table-unseen {
+    display: inline-block;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    vertical-align: top;
+  }
+
   // The last row that shows, when rows under a shut one are hidden after it.
   tbody tr:not(:has(~ tr:not([hidden]))) td {
     border-bottom: 0;

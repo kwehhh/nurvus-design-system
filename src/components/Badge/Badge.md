@@ -5,12 +5,61 @@
 | After a label: a Button, a ButtonGroup filter, a heading | `neutral` (default) | How many there are. 0 is a fact, so it shows. |
 | Pinned to an icon: a tab, a sidebar row, an inbox | `danger` (default when pinned) | How many need you. Hidden at 0. |
 | Either, when it counts the one thing to do next | `accent` | As above, in the accent. |
-| Pinned, when the count is of things done, or held up | `success`, `warning` | As a pinned badge, in the status colour. The colour alone says nothing to some readers: say which in its `label`. |
+| Pinned, when the count has a status of its own | `success`, `warning`, `info` | Done, held up, or for your information, in that status's colour. The colour alone says nothing to some readers: say which in its `label`. |
 | Pinned, when it only counts | `neutral` | Filled in the muted text colour: a count that does not ask for you. |
+
+**Status, not colour.** A tone is named for what the count means (`danger`, `success`, `warning`, `info`, `neutral`), so each theme draws it in its own colours and every one is checked at 4.5:1. `color` takes a fill of your own in place of a tone's, for a count that belongs to something with a colour (a project, a calendar). Its number is drawn in the page's colour, as on every status, so the contrast is then yours to keep: choose a fill that reads 4.5:1 against the page.
 
 **Rules.** Numbers only (a word belongs in a [Tag](#/Components/Tag)). Past 99 it reads 99+. Give a `label` when nothing beside it says what the number means: a pinned badge on an icon with no text needs "2 unread messages", or a screen reader hears only "2". A pinned badge is ringed in the page's color; on another background (a Panel, a tinted bar) set `--badge-ring` to that color.
 
-**Coming in.** A pinned badge fades in and grows from half its size, in 0.15s, when its count first shows: from 0, or as the page loads. A new number after that does not move it, so a count that changes while you read does not keep catching the eye. With less motion asked for, it fades in place. The numbers are `src/styles/motion.json`'s (badge), which React Native reads too.
+**Coming in, and going.** A pinned badge fades in and grows from half its size, in 0.15s, when its count first shows: from 0, or as the page loads. A new number after that does not move it, so a count that changes while you read does not keep catching the eye. When the count goes back to 0 it leaves the way it came, shrinking toward the corner over the icon, so the last notification read is seen to go. With less motion asked for, it fades in place, in and out. The numbers are `src/styles/motion.json`'s (badge), which React Native reads too.
+
+### Every Status, Count and State
+What a Badge can be, at a glance: quiet after a label, each status pinned to an icon, a number of one, two and three figures and past 99, a fill of your own, and inside a Button.
+```jsx
+import { Badge, Button, Icon, Layout, Text } from '@nurvus/ui';
+
+const Group = ({ name, children }) => (
+  <Layout itemSpacing={ 8 }>
+    <Text variant="caption" tone="muted">{ name }</Text>
+    <Layout display="flex" alignItems="center" itemSpacing={ 0 } style={ { flexWrap: 'wrap', gap: '16px 32px', minHeight: 40, paddingTop: 8 } }>{ children }</Layout>
+  </Layout>
+);
+
+<Layout itemSpacing={ 24 }>
+  <Group name="After a label: neutral, accent, each status">
+    <Badge count={ 4 } />
+    <Badge count={ 4 } tone="accent" />
+    <Badge count={ 4 } tone="danger" />
+    <Badge count={ 4 } tone="success" />
+    <Badge count={ 4 } tone="warning" />
+    <Badge count={ 4 } tone="info" />
+  </Group>
+  <Group name="Pinned to an icon: danger (as given), success, warning, info, neutral, accent">
+    <Badge count={ 3 } label="3 waiting on you"><Icon name="bell" size={ 24 } /></Badge>
+    <Badge count={ 3 } tone="success" label="3 done"><Icon name="bell" size={ 24 } /></Badge>
+    <Badge count={ 3 } tone="warning" label="3 held up"><Icon name="bell" size={ 24 } /></Badge>
+    <Badge count={ 3 } tone="info" label="3 for your information"><Icon name="bell" size={ 24 } /></Badge>
+    <Badge count={ 3 } tone="neutral" label="3 notifications"><Icon name="bell" size={ 24 } /></Badge>
+    <Badge count={ 3 } tone="accent" label="3 to review"><Icon name="bell" size={ 24 } /></Badge>
+  </Group>
+  <Group name="One, two and three figures, past 99, and none (hidden at 0)">
+    <Badge count={ 1 } label="1 notification"><Icon name="bell" size={ 24 } /></Badge>
+    <Badge count={ 25 } label="25 notifications"><Icon name="bell" size={ 24 } /></Badge>
+    <Badge count={ 99 } label="99 notifications"><Icon name="bell" size={ 24 } /></Badge>
+    <Badge count={ 120 } label="120 notifications"><Icon name="bell" size={ 24 } /></Badge>
+    <Badge count={ 0 } label="No notifications"><Icon name="bell" size={ 24 } /></Badge>
+  </Group>
+  <Group name="A fill of your own">
+    <Badge count={ 7 } color="#6D28D9" />
+    <Badge count={ 7 } color="#6D28D9" label="7 in Design"><Icon name="bell" size={ 24 } /></Badge>
+  </Group>
+  <Group name="In a Button">
+    <Button type="secondary">Unread <Badge count={ 12 } /></Button>
+    <Button>Waiting on You <Badge count={ 3 } /></Button>
+  </Group>
+</Layout>
+```
 
 ### After a Label
 ```jsx
@@ -44,31 +93,27 @@ import { Badge, Icon, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### Entrance, Count and Status
-Show plays the way in: the badge fades in and grows from the corner over the bell. Change the count while it shows and it stays still. Each status is its fill with the page's colour on it, 4.5:1 in every theme: `danger` for what needs you, `success` for done, `warning` for held up, `neutral` for a plain count.
+### Entrance, Exit, Count and Status
+Hide plays the way out and Show the way in, and so does the count reaching 0 and leaving it. Move the count while the badge shows and it stays still. Each status is its fill with the page's colour on it, 4.5:1 in every theme.
 ```jsx
 import React from 'react';
-import { Badge, Button, Icon, Layout } from '@nurvus/ui';
+import { Badge, Button, Icon, Layout, Slider } from '@nurvus/ui';
 
 function BellCount() {
   const [shown, setShown] = React.useState(true);
   const [count, setCount] = React.useState(3);
   const [tone, setTone] = React.useState('danger');
-  const words = { danger: 'waiting on you', success: 'done', warning: 'held up', neutral: 'notifications' };
+  const words = { danger: 'waiting on you', success: 'done', warning: 'held up', info: 'for your information', neutral: 'notifications' };
   return (
-    <Layout itemSpacing={ 16 }>
+    <Layout itemSpacing={ 16 } style={ { maxWidth: 480 } }>
       <Layout display="flex" alignItems="center" itemSpacing={ 16 } style={ { minHeight: 48, paddingTop: 16, paddingLeft: 8 } }>
         <Badge count={ shown ? count : 0 } tone={ tone } label={ `${count} ${words[tone]}` }><Icon name="bell" size={ 24 } /></Badge>
       </Layout>
-      <Layout display="flex" alignItems="center" itemSpacing={ 8 } style={ { flexWrap: 'wrap' } }>
+      <Slider label="Count" min={ 0 } max={ 200 } value={ count } onChange={ setCount } showValue />
+      <Layout display="flex" alignItems="center" itemSpacing={ 0 } style={ { flexWrap: 'wrap', gap: 8 } }>
         <Button type="secondary" size="small" onClick={ () => setShown(!shown) }>{ shown ? 'Hide' : 'Show' }</Button>
-        <Button type="secondary" size="small" onClick={ () => setCount(Math.max(1, count - 1)) }>Count Down</Button>
-        <Button type="secondary" size="small" onClick={ () => setCount(count + 1) }>Count Up</Button>
-        <Button type="secondary" size="small" onClick={ () => setCount(120) }>Set 120</Button>
-      </Layout>
-      <Layout display="flex" alignItems="center" itemSpacing={ 8 } style={ { flexWrap: 'wrap' } }>
-        { [['danger', 'Red'], ['success', 'Green'], ['warning', 'Yellow'], ['neutral', 'Gray']].map(([value, name]) => (
-          <Button key={ value } type={ tone === value ? 'primary' : 'secondary' } size="small" onClick={ () => setTone(value) }>{ name }</Button>
+        { ['danger', 'success', 'warning', 'info', 'neutral'].map((value) => (
+          <Button key={ value } type={ tone === value ? 'primary' : 'secondary' } size="small" onClick={ () => setTone(value) }>{ value[0].toUpperCase() + value.slice(1) }</Button>
         )) }
       </Layout>
     </Layout>
@@ -79,25 +124,16 @@ function BellCount() {
 ```
 
 ```js respawn
-import { Badge, Button, Icon, Layout } from '@nurvus/ui/respawn';
+import { Badge, Button, Icon, Layout, Slider } from '@nurvus/ui/respawn';
 
 let shown = true;
 let count = 3;
 let tone = 'danger';
-const words = { danger: 'waiting on you', success: 'done', warning: 'held up', neutral: 'notifications' };
-const label = () => `${count} ${words[tone]}`;
+const words = { danger: 'waiting on you', success: 'done', warning: 'held up', info: 'for your information', neutral: 'notifications' };
 
-// update() builds the badge again, which plays its way in: right for Show and for a new status.
-let bell = Badge({ count, tone, label: label(), children: Icon({ name: 'bell', size: 24 }) });
-const draw = () => { bell = bell.update({ count: shown ? count : 0, tone, label: label() }); };
-// A new number keeps the badge that is there, so it does not move: only its words change.
-const recount = (next) => {
-  count = next;
-  const pill = bell.querySelector('.badge');
-  if (!pill) return;
-  pill.firstChild.textContent = count > 99 ? '99+' : String(count);
-  pill.lastChild.textContent = label();
-};
+// update() builds the badge again: a count it already showed stays still, one back at 0 leaves, one from 0 comes in.
+let bell = Badge({ count, tone, label: `${count} ${words[tone]}`, children: Icon({ name: 'bell', size: 24 }) });
+const draw = () => { bell = bell.update({ count: shown ? count : 0, tone, label: `${count} ${words[tone]}` }); };
 
 let toggle = Button({ type: 'secondary', size: 'small', onClick: () => { shown = !shown; toggle = toggle.update({ children: shown ? 'Hide' : 'Show' }); draw(); }, children: 'Hide' });
 const statuses = {};
@@ -106,24 +142,17 @@ const pick = (value) => {
   Object.keys(statuses).forEach((key) => { statuses[key] = statuses[key].update({ type: key === tone ? 'primary' : 'secondary' }); });
   draw();
 };
-[['danger', 'Red'], ['success', 'Green'], ['warning', 'Yellow'], ['neutral', 'Gray']].forEach(([value, name]) => {
-  statuses[value] = Button({ type: value === tone ? 'primary' : 'secondary', size: 'small', onClick: () => pick(value), children: name });
+['danger', 'success', 'warning', 'info', 'neutral'].forEach((value) => {
+  statuses[value] = Button({ type: value === tone ? 'primary' : 'secondary', size: 'small', onClick: () => pick(value), children: value[0].toUpperCase() + value.slice(1) });
 });
 
 document.getElementById('app').append(Layout({
   itemSpacing: 16,
+  style: { maxWidth: 480 },
   children: [
     Layout({ display: 'flex', alignItems: 'center', itemSpacing: 16, style: { minHeight: 48, paddingTop: 16, paddingLeft: 8 }, children: [bell] }),
-    Layout({
-      display: 'flex', alignItems: 'center', itemSpacing: 8, style: { flexWrap: 'wrap' },
-      children: [
-        toggle,
-        Button({ type: 'secondary', size: 'small', onClick: () => recount(Math.max(1, count - 1)), children: 'Count Down' }),
-        Button({ type: 'secondary', size: 'small', onClick: () => recount(count + 1), children: 'Count Up' }),
-        Button({ type: 'secondary', size: 'small', onClick: () => recount(120), children: 'Set 120' }),
-      ],
-    }),
-    Layout({ display: 'flex', alignItems: 'center', itemSpacing: 8, style: { flexWrap: 'wrap' }, children: Object.values(statuses) }),
+    Slider({ label: 'Count', min: 0, max: 200, value: count, onChange: (next) => { count = next; draw(); }, showValue: true }),
+    Layout({ display: 'flex', alignItems: 'center', itemSpacing: 0, style: { flexWrap: 'wrap', gap: 8 }, children: [toggle, ...Object.values(statuses)] }),
   ],
 }));
 ```

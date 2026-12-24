@@ -16,8 +16,10 @@ export type TableRow = Record<string, any>;
 export interface TableColumn<Row extends TableRow = TableRow> extends ElementProps {
   /** Which field of each row this column shows. */
   dataKey: string;
-  /** Header text. Defaults to the dataKey. */
+  /** Header text. Left out, it is the dataKey. Give '' for a header with no words (a column of actions), and say what it is in `label`. */
   title?: Child;
+  /** What a header with no words is, for screen readers ("Actions"): read, not drawn. Only used when `title` is ''. */
+  label?: string;
   /** Formats a cell: gets the value, the dataKey and the whole row. Returns text, an element or spawn props. */
   render?: (value: any, dataKey: string, row: Row) => Child;
   /** Its header sorts the rows by it: true compares its values (an empty cell last); a function compares two rows your way. */
@@ -80,7 +82,7 @@ export default function Table<Row extends TableRow = TableRow>(props: TableProps
     const max = tableBarMax(data, columns);
     const first = columns[0]?.dataKey;
     const cells = (row: Row, line?: (typeof lines)[number], subIds?: string) => columns.map((column, j) => {
-      const { dataKey, render, title, sortable, sortFirst, bar, ...cell } = column;
+      const { dataKey, render, title, label, sortable, sortFirst, bar, ...cell } = column;
       const value = row[dataKey];
       const field = tableBarField(column);
       return spawn({
@@ -113,8 +115,9 @@ export default function Table<Row extends TableRow = TableRow>(props: TableProps
           children: spawn({
             tag: 'tr',
             children: columns.map((column) => {
-              const { dataKey, title, render, sortable, sortFirst, bar, ...cell } = column;
-              if (!sortable) return spawn({ ...cell, tag: 'th', children: title || dataKey });
+              const { dataKey, title, label, render, sortable, sortFirst, bar, ...cell } = column;
+              const words: Child = title === undefined ? dataKey : title === '' && label ? { tag: 'span', className: 'table-unseen', children: label } : title;
+              if (!sortable) return spawn({ ...cell, tag: 'th', children: words });
               const way = tableSortOf(column, sort);
               return spawn({
                 ...cell,
@@ -127,7 +130,7 @@ export default function Table<Row extends TableRow = TableRow>(props: TableProps
                   className: 'table-sort',
                   onClick: (event: Event) => press(event, dataKey),
                   children: [
-                    title || dataKey,
+                    words,
                     { tag: 'span', className: 'table-sort-mark', 'aria-hidden': 'true', children: Icon({ name: !way ? 'chevron-up-down' : sort?.reverse ? 'arrow-up' : 'arrow-down', size: 16 }) },
                   ],
                 },
