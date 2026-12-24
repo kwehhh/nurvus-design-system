@@ -1,4 +1,5 @@
 ### Rows and Columns
+Every table has one look: 14px words on a 20px line, 8 above and below them, 12 at both sides. A row of one line is exactly 40 tall with the hairline under it counted inside, so rows sit on the 8px grid and line up with a 40 button beside them; the words sit centred in the row. A row whose words wrap grows by whole lines of 20. A table drawn as one card per row on a phone keeps its card's own spacing.
 ```jsx
 import React from 'react';
 import { Table } from '@nurvus/ui';

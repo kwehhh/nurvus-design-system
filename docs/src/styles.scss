@@ -465,8 +465,10 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   // Tables in a component's .md (Menu's "The items decide", Button's sizes): hairline rows,
   // headers left-aligned like the cells, prop names kept whole ("extra-large" never breaks).
   .dx-table-scroll { margin: 4px 0 20px; }
-  table { border-collapse: collapse; }
-  th, td { padding: 8px 20px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--nv-border); }
+  // One look for every table (Components › Table, "Rows of 40"): 14px words on a 20 line, 8 above and below, 12 at
+  // both sides, a one-line row held at exactly 40 with its hairline inside.
+  table { border-collapse: collapse; font-size: var(--nv-type-caption-size); line-height: var(--nv-type-caption-line); }
+  th, td { box-sizing: border-box; height: 40px; padding: 8px 12px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--nv-border); }
   th { font-weight: 600; color: var(--nv-text-muted); border-bottom-color: var(--nv-border-strong); }
   td code { white-space: nowrap; }
 }

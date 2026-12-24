@@ -124,7 +124,7 @@ export const GROUPS = [
       { id: 'menu-item', component: 'Menu', name: 'Menu, an item', tree: h('Menu', { id: 'ss-menu', sections: MENU, current: '#ss-today' }), pick: '.menu-item', between: ['.menu-item'], height: 'grid', gap: false, from: (v) => <>{ v('menu-item:between') } between items, dead (a click there opens nothing)</> },
       { id: 'menu-item-medium', component: 'Menu', name: 'Menu, an item, medium', tree: h('Menu', { id: 'ss-menu-medium', sections: MENU, current: '#ss-today', size: 'medium' }), pick: '.menu-item', between: ['.menu-item'], height: 'grid', gap: false, from: (v) => <>{ code('size="medium"') }: a medium Button&apos;s height and corners, body words</> },
       { id: 'anchor-row', component: 'Anchor', name: 'Anchor, a row', tree: h('Anchor', { id: 'ss-anchor', items: ANCHOR, current: '#ss-changes', updateHash: false }), pick: '.anchor-link', between: ['.anchor-link'], height: 'grid', gap: false, from: (v) => <>{ v('anchor-row:between') } between rows; see <a href={ href('Components', 'Anchor') }>its Measured section</a></> },
-      { id: 'table-cell', component: 'Table', name: 'Table, a cell', tree: h('Table', TABLE), pick: 'tbody td', height: 'grid', gap: false, from: (v) => <>Its { v('table-cell:line') } line in a { v('table-cell:height', 'table-cell:rule') } row, and the { v('table-cell:rule') } rule under it</> },
+      { id: 'table-cell', component: 'Table', name: 'Table, a cell', tree: h('Table', TABLE), pick: 'tbody td', height: 'grid', gap: false, from: (v) => <>Its { v('table-cell:line') } line centred in a { v('table-cell:height') } row, the { v('table-cell:rule') } rule under it counted inside</> },
     ],
   },
   {
@@ -195,9 +195,7 @@ export const PARTS = GROUPS.flatMap((g) => g.parts);
 const spacingLink = <a href={ href('Foundations', 'Spacing') }>Spacing</a>;
 const rules = <>{ spacingLink }, What the Rules Turned Up</>;
 export const OFF_SCALE = [
-  { id: 'table-cell-ends', where: 'Table cell, above and below', at: { 'table-cell:top': 10, 'table-cell:bottom': 10 }, refs: { 'table-cell:line': 20 }, kind: 'kept', why: (v) => <>Its { v('table-cell:line') } line in a { v('table-cell:height', 'table-cell:rule') } row. { rules }.</> },
   { id: 'tag', where: 'Tag, above and below, and so its height', at: { 'tag:top': 1, 'tag:bottom': 1, 'tag:height': 22 }, refs: { 'tag:edge': 1, 'tag:line': 18 }, kind: 'follows', why: (v) => <>A { v('tag:edge') } edge, { v('tag:top') } of padding, its { v('tag:line') } line, then { v('tag:bottom') } and { v('tag:edge') }: { v('tag:height') }, Tag&apos;s height.</> },
-  { id: 'table-row', where: 'Table row', at: { 'table-cell:height': 41 }, refs: { 'table-cell:rule': 1 }, kind: 'follows', why: (v) => <>{ v('table-cell:height', 'table-cell:rule') }, and the { v('table-cell:rule') } rule under it.</> },
   { id: 'select-option-ends', where: 'Select option, above and below', at: { 'select-option:top': 6, 'select-option:bottom': 6 }, refs: { 'select-option:line': 20, 'select-option:height': 32 }, kind: 'follows', why: (v) => <>Its { v('select-option:line') } line in a { v('select-option:height') } row, a small Button&apos;s height: the padding is what the height leaves, as { spacingLink } keeps it inside a control.</> },
   { id: 'menu-title-start', where: 'Menu section title, at the start', at: { 'menu-title:left': 30, 'menu-title-medium:left': 30 }, kind: 'follows', why: (v) => <>Its chevron goes before its words, and they start at { v('menu-title:left') }, where a linked title&apos;s do (Menu.scss).</> },
   // Written down 18 Dec 2026 (John's rule 4 from WordMe.sh's sheet 53, "YES"): a button's corners grow with its height,

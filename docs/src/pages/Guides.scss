@@ -53,9 +53,13 @@
   border-radius: 12px;
   overflow: hidden;
   font-size: 14px;
+  line-height: 20px;
+
+  // Rows of 40, as every table (Components › Table).
+  th, td { box-sizing: border-box; height: 40px; }
 
   th {
-    padding: 10px 12px;
+    padding: 8px 12px;
     background: var(--nv-surface);
     color: var(--nv-text-muted);
     font-weight: 600;
@@ -63,7 +67,7 @@
   }
 
   td {
-    padding: 10px 12px;
+    padding: 8px 12px;
     border-top: 1px solid var(--nv-border);
     vertical-align: middle;
   }
@@ -152,8 +156,9 @@
   margin: var(--space--16) 0;
   border-collapse: collapse;
   font-size: 14px;
+  line-height: 20px;
 
-  th, td { padding: var(--space--8) var(--space--16) var(--space--8) 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--nv-border); }
+  th, td { box-sizing: border-box; height: 40px; padding: var(--space--8) var(--space--12); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--nv-border); }
   th { color: var(--nv-text-muted); font-weight: 600; }
   td:first-child { white-space: nowrap; }
 }

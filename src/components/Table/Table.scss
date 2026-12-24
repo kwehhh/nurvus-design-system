@@ -16,10 +16,14 @@
   font-size: var(--nv-type-caption-size);
   line-height: var(--nv-type-caption-line);
 
+  // A row of one line is exactly 40, its hairline counted inside: 8 above and below the words' 20 line would be 37
+  // with the line, so the cell is held at 40 and the words sit centred in it, as a 40 button's do. A row whose words
+  // wrap grows by whole lines of 20. It padded 10, which made a row 41.
   th,
   td {
     box-sizing: border-box;
-    padding: 0.625rem $--space--12;
+    height: 2.5rem;
+    padding: $--space--8 $--space--12;
     text-align: left;
     vertical-align: middle;
     border-bottom: 1px solid var(--nv-border);
@@ -97,7 +101,7 @@
     font-weight: 600;
   }
 
-  .table-more-row td { padding-top: $--space--4; padding-bottom: $--space--4; }
+  .table-more-row td { height: auto; padding-top: $--space--4; padding-bottom: $--space--4; }
 
   // "Show all": its words in line with the column's, as a flush ghost's are, but its padding hangs 8 of its 12 past
   // them, not all 12, so its focus ring (2 wide, 2 off) stays inside the table, which clips at its rounded frame. It was

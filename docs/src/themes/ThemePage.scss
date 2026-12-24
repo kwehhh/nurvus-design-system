@@ -294,8 +294,13 @@ $tp-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monos
   width: 100%;
   border-collapse: collapse;
 
+  font-size: 14px;
+  line-height: 20px;
+
   th, td {
-    padding: 8px 10px 8px 0;
+    box-sizing: border-box;
+    height: 40px;
+    padding: 8px 12px;
     border-bottom: 1px solid var(--nv-border);
     text-align: left;
     vertical-align: middle;
@@ -310,7 +315,7 @@ $tp-mono: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monos
   }
 
   .tp-group th {
-    padding-top: 18px;
+    padding-top: 16px;
     font-weight: 600;
     color: var(--nv-text);
   }
