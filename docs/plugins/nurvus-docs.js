@@ -5,7 +5,8 @@
 //     read from the component's PropTypes and docblocks (what styleguidist used);
 //   - the raw <Name>.md (prose + ```jsx examples), unchanged from styleguidist;
 //   - each example's Respawn code (tools/respawn-code.mjs: made from the React code, or the .md's hand-written
-//     ```js respawn block for one that keeps state), keyed by the example's React code.
+//     ```js respawn block for one that keeps state), keyed by the example's React code;
+//   - its other names (src/components/keywords.json: a ToastHost is a toast, a snackbar), which the search matches.
 // `modules` holds every module an example imports, keyed "<Name>::<specifier>",
 // so the live examples can `import` exactly what the .md file says.
 import fs from 'node:fs';
@@ -34,6 +35,8 @@ export default function nurvusDocs({ root }) {
       .filter((name) => sourceOf(name))
       .sort();
     // The parts @nurvus/native has (its other exports are helpers: NurvusProvider, themes, mix…).
+    // Other names people know a component by: the search and the Components page match them as they do its name.
+    const keywords = JSON.parse(fs.readFileSync(path.join(componentsDir, 'keywords.json'), 'utf8')).components;
     const nativeParts = names.filter((name) => nativeNames.native.has(name));
 
     const components = names.map((name) => {
@@ -71,6 +74,7 @@ export default function nurvusDocs({ root }) {
         // JSDoc tags (@returns …) are for code readers, not the docs page.
         description: (doc.description || '').replace(/^@\w+.*$/gm, '').trim(),
         lede,
+        keywords: keywords[name] || [],
         props: doc.props || {},
         parseError: doc.parseError || null,
         markdown,
@@ -94,13 +98,16 @@ export default function nurvusDocs({ root }) {
       return id === VIRTUAL ? RESOLVED : undefined;
     },
     load(id) {
-      return id === RESOLVED ? build() : undefined;
+      if (id !== RESOLVED) return undefined;
+      // Not imported by anything, so nothing else watches it: a changed keywords.json rebuilds the docs data.
+      this.addWatchFile(path.join(componentsDir, 'keywords.json'));
+      return build();
     },
     // A changed component or example: rebuild the docs data and reload.
     handleHotUpdate({ file, server }) {
       const respawnSide = file === path.join(root, 'tools/respawn-code.mjs') || file === path.join(root, 'src/respawn/index.ts')
         || file === path.join(root, 'tools/native-code.mjs') || file === path.join(root, 'native/src/index.ts');
-      if (!respawnSide && (!file.startsWith(componentsDir) || !/\.(md|jsx|tsx)$/.test(file))) return undefined;
+      if (!respawnSide && file !== path.join(componentsDir, 'keywords.json') && (!file.startsWith(componentsDir) || !/\.(md|jsx|tsx)$/.test(file))) return undefined;
       const mod = server.moduleGraph.getModuleById(RESOLVED);
       if (mod) server.moduleGraph.invalidateModule(mod);
       server.ws.send({ type: 'full-reload' });

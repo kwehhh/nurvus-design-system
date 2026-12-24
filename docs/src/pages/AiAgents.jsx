@@ -37,7 +37,7 @@ const TREE = `nurvus-design-system/         github.com/kwehhh/nurvus-design-syst
     └── package.json          npx -y @nurvus/mcp`;
 
 const TOOLS = [
-  { key: 'list_components', tool: 'list_components', gives: 'Every component and what it is for.' },
+  { key: 'list_components', tool: 'list_components', gives: 'Every component, what it is for and the other names it goes by (toast, popup, chip).' },
   { key: 'get_component', tool: 'get_component', gives: 'One component: what it is, its props (type, default, required), its rules, its examples (each in React, then in Respawn, then in React Native for a component @nurvus/native has), the import line. The same as its page here.' },
   { key: 'list_themes', tool: 'list_themes', gives: 'The nine themes, light or dark, what each is for, how to load and switch them.' },
   { key: 'get_theme', tool: 'get_theme', gives: 'One theme: the value of every role token in it.' },

@@ -77,12 +77,12 @@ export function navSections(framework = 'react') {
       name: 'Components',
       href: href('Components'),
       items: [
-        ...components.filter((c) => c.category !== 'Visualizations' && !isOverlay(c.name)).map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description })),
+        ...components.filter((c) => c.category !== 'Visualizations' && !isOverlay(c.name)).map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description, keywords: c.keywords })),
         {
           id: 'components-overlays',
           name: 'Overlays',
           hint: 'What opens over the page: Modal, Sheet, FullPageModal, ImageViewer, Dropdown, Tooltip, ToastHost',
-          items: components.filter((c) => isOverlay(c.name)).map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description })),
+          items: components.filter((c) => isOverlay(c.name)).map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description, keywords: c.keywords })),
         },
       ],
     },
@@ -92,7 +92,7 @@ export function navSections(framework = 'react') {
       id: 'visualizations',
       name: 'Visualizations',
       href: href('Visualizations'),
-      items: components.filter((c) => c.category === 'Visualizations').map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description })),
+      items: components.filter((c) => c.category === 'Visualizations').map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description, keywords: c.keywords })),
     },
     {
       id: 'patterns',

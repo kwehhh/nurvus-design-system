@@ -3,11 +3,12 @@ import { Kbd } from '@nurvus/ui';
 import { navSections } from '../nav';
 import { getFramework } from '../framework';
 import { href } from '../router';
+import { matchKeyword } from '../lib/keywords';
 
 /** A section's pages, flat: a group's (Components › Overlays) under the group's name. */
 const flatItems = (items, group) => items.flatMap((item) => (item.items
   ? flatItems(item.items, `${group} › ${item.name}`)
-  : [{ name: item.name, href: item.href, group, hint: item.hint || '' }]));
+  : [{ name: item.name, href: item.href, group, hint: item.hint || '', keywords: item.keywords || [] }]));
 
 /** Every page the sidebar lists, flat, with the section it belongs to (components in the reader's framework). */
 const pages = (framework) => [
@@ -21,7 +22,11 @@ const pages = (framework) => [
 const MAX = 8;
 const MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
-/** Pages matching `query`: names that start with it first, then names, then hints that contain it. */
+/**
+ * Pages matching `query`: names that start with it first, then names that contain it, then a component known by it
+ * (its keywords: "toast" finds ToastHost, "popup" every part that opens over the page), then hints that contain it.
+ * A page found by another name carries it as `called`, so the list can say which.
+ */
 export function searchPages(query) {
   const q = query.trim().toLowerCase();
   if (!q) return [];
@@ -30,10 +35,13 @@ export function searchPages(query) {
     if (name.startsWith(q)) return 0;
     if (name.split(/[\s()]+/).some((w) => w.startsWith(q))) return 1;
     if (name.includes(q)) return 2;
-    if ((p.hint || '').toLowerCase().includes(q)) return 3;
+    const other = matchKeyword(p.keywords, q);
+    if (other) return 3 + other.rank;
+    if ((p.hint || '').toLowerCase().includes(q)) return 6;
     return -1;
   };
-  return pages(getFramework()).map((p) => ({ p, s: score(p) })).filter((r) => r.s >= 0).sort((a, b) => a.s - b.s).slice(0, MAX).map((r) => r.p);
+  return pages(getFramework()).map((p) => ({ p, s: score(p) })).filter((r) => r.s >= 0).sort((a, b) => a.s - b.s).slice(0, MAX)
+    .map((r) => (r.s >= 3 && r.s < 6 ? { ...r.p, called: matchKeyword(r.p.keywords, q).keyword } : r.p));
 }
 
 /** The page name with the matched part marked. */
@@ -144,7 +152,10 @@ export default function Search({ id = 'dx-search', shortcut = false, onNavigate,
             onMouseDown={ (e) => { e.preventDefault(); go(page); } }
             onMouseMove={ () => setActive(i) }
           >
-            <span className="dx-search-name"><Highlight text={ page.name } query={ query } /></span>
+            <span className="dx-search-name">
+              <Highlight text={ page.name } query={ query } />
+              { page.called ? <span className="dx-search-called"> also called: <Highlight text={ page.called } query={ query } /></span> : null }
+            </span>
             <span className="dx-search-group">{ page.group }</span>
           </li>
         )) }

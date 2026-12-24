@@ -40,7 +40,7 @@ claude mcp add nurvus -- npx -y @nurvus/mcp
 
 | Tool | What it gives |
 |---|---|
-| `list_components` | Every component and what it is for. |
+| `list_components` | Every component, what it is for and the other names it goes by (toast, popup, chip). |
 | `get_component` | One component: description, props (type, default, required), its rules, its examples (each in React, then in Respawn, then in React Native for a component @nurvus/native has), the import line. |
 | `list_themes` | The nine themes, light or dark, what each is for, how to load and switch them. |
 | `get_theme` | One theme: the value of every role token in it. |

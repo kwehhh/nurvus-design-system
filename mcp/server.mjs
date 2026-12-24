@@ -54,13 +54,14 @@ class ToolError extends Error {}
 
 // Tools --------------------------------------------------------------------
 // A component's line in list_components.
-const line = (c) => `- **${c.name}**: ${c.description.split('\n')[0] || '(no description)'}${[c.respawn && 'Respawn', c.native && 'React Native'].filter(Boolean).length ? ` (also ${[c.respawn && 'Respawn', c.native && 'React Native'].filter(Boolean).join(', ')})` : ''}`;
+const called = (c) => (c.keywords && c.keywords.length ? c.keywords.join(', ') : '');
+const line = (c) => `- **${c.name}**: ${c.description.split('\n')[0] || '(no description)'}${called(c) ? ` Also called: ${called(c)}.` : ''}${[c.respawn && 'Respawn', c.native && 'React Native'].filter(Boolean).length ? ` (also ${[c.respawn && 'Respawn', c.native && 'React Native'].filter(Boolean).join(', ')})` : ''}`;
 
 const TOOLS = [
   {
     name: 'list_components',
     title: 'List NURVUS components',
-    description: 'Every component in @nurvus/ui, with what it is for. Start here, then call get_component for the ones you use.',
+    description: 'Every component in @nurvus/ui, with what it is for and the other names it goes by (a toast, a popup, a chip). Start here, then call get_component for the ones you use.',
     inputSchema: { type: 'object', properties: {} },
     run: () => [
       `# @nurvus/ui components (${data.components.length})`,
@@ -90,6 +91,7 @@ const TOOLS = [
         '',
         c.description,
         '',
+        ...(called(c) ? [`Also called: ${called(c)}.`, ''] : []),
         `\`\`\`js\nimport { ${c.name} } from '@nurvus/ui';${c.respawn ? `\n// without React: import { ${c.name} } from '@nurvus/ui/respawn';` : ''}${c.native ? `\n// React Native: import { ${c.name} } from '@nurvus/native';` : ''}\n\`\`\``,
         '',
         '## Props',
@@ -192,13 +194,13 @@ const TOOLS = [
   {
     name: 'search',
     title: 'Search the NURVUS docs',
-    description: 'Search every component, guide and theme for words, e.g. "disabled", "confirm", "touch target". Returns where each match is and the tool to read it.',
+    description: 'Search every component, guide and theme for words, e.g. "disabled", "confirm", "touch target", or a component by another name ("toast", "popup", "drawer"). Returns where each match is and the tool to read it.',
     inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Words to look for.' } }, required: ['query'] },
     run: ({ query }) => {
       const words = String(query || '').toLowerCase().split(/\s+/).filter(Boolean);
       if (!words.length) throw new ToolError('Give some words to search for.');
       const docs = [
-        ...data.components.map((c) => ({ where: `component ${c.name}`, read: `get_component("${c.name}")`, text: `${c.name}\n${c.description}\n${c.props.map((p) => `${p.name} ${p.description}`).join('\n')}\n${c.markdown}` })),
+        ...data.components.map((c) => ({ where: `component ${c.name}`, read: `get_component("${c.name}")`, called: called(c), text: `${c.name}\n${called(c)}\n${c.description}\n${c.props.map((p) => `${p.name} ${p.description}`).join('\n')}\n${c.markdown}` })),
         ...data.guides.map((g) => ({ where: `guide ${g.title}`, read: `get_guide("${g.id}")`, text: g.text })),
         ...data.themes.map((t) => ({ where: `theme ${t.name}`, read: `get_theme("${t.id}")`, text: JSON.stringify(t) })),
       ];
@@ -206,7 +208,8 @@ const TOOLS = [
       for (const d of docs) {
         const low = d.text.toLowerCase();
         if (!words.every((w) => low.includes(w))) continue;
-        const score = words.reduce((n, w) => n + low.split(w).length - 1, 0) + (words.some((w) => d.where.toLowerCase().includes(w)) ? 20 : 0);
+        // A word in its name, or in one of its other names ("toast" for ToastHost), puts it ahead of a page that only mentions it.
+        const score = words.reduce((n, w) => n + low.split(w).length - 1, 0) + (words.some((w) => d.where.toLowerCase().includes(w)) ? 20 : 0) + (d.called && words.some((w) => d.called.includes(w)) ? 20 : 0);
         const at = low.indexOf(words[0]);
         const snippet = d.text.slice(Math.max(0, at - 120), at + 200).replace(/\s+/g, ' ').trim();
         hits.push({ ...d, score, snippet });

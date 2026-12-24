@@ -32,6 +32,8 @@ const sourceOf = (name) => [`${name}.tsx`, `${name}.jsx`].map((f) => path.join(c
 const respawnIndex = fs.readFileSync(path.join(root, 'src/respawn/index.ts'), 'utf8');
 const respawnNames = respawnExports(root);
 const nativeNames = nativeExports(root);
+// Other names people know a component by (a toast, a popup, a chip): list_components and search answer to them.
+const keywords = JSON.parse(fs.readFileSync(path.join(componentsDir, 'keywords.json'), 'utf8')).components;
 const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort().map((name) => {
   const file = sourceOf(name);
   let doc = {};
@@ -62,6 +64,7 @@ const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort
   return {
     name,
     category,
+    keywords: keywords[name] || [],
     description: [lede, (doc.description || '').replace(/^@\w+.*$/gm, '').trim()].filter(Boolean).join('\n\n'),
     props,
     parseError: doc.parseError || undefined,

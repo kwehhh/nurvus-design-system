@@ -144,6 +144,12 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 }
 
 .dx-search-group { color: var(--nv-text-muted); font-size: 12px; white-space: nowrap; }
+// A component found by another of its names (keywords.json): which one, muted, after its own.
+.dx-search-called { color: var(--nv-text-muted); font-size: 12px; }
+// The Components page's own filter, over its cards, and the same line under a card it found by another name.
+.dx-card-filter { max-width: 320px; margin-bottom: 16px; }
+.dx-card-called { margin-top: 4px; }
+.dx-card-none { margin: 0 0 24px; color: var(--nv-text-muted); &:empty { margin: 0; } }
 .dx-search-empty { padding: 8px 10px; color: var(--nv-text-muted); font-size: 14px; }
 .dx-search-drawer { display: none; margin-bottom: 14px; }
 
