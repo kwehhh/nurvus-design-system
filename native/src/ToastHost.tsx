@@ -4,11 +4,11 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Icon from './Icon';
 import { mix, seeThrough } from './color';
 import shadows from './shared/shadows.json';
-import { TOAST_ICON, toastStore, type ToastState } from './shared/toast';
+import { TOAST_ICON, toastStore, type ToastItem, type ToastState } from './shared/toast';
 import { face, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
-export { toast, TOAST_MS } from './shared/toast';
+export { toast, TOAST_MS, TOAST_MS_PER_WORD, toastMsFor } from './shared/toast';
 export type { ToastTone } from './shared/toast';
 
 export interface ToastHostProps extends Omit<ViewProps, 'children'> {
@@ -28,9 +28,10 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
 
 /**
  * Where toasts show: put one at the end of the app, once, as the last child of its root view (over the screens). Then
- * `toast.success('Saved')` or `toast.error('Could not save. Try again.')` from anywhere, no provider or prop needed. One
- * at a time, at the foot of the screen, for 4 seconds; a finger or the pointer on it keeps it there. Screen readers
- * hear the words, and Dismiss closes it.
+ * `toast.success('Saved')` or `toast.error('Could not save. Try again.')` from anywhere, no provider or prop needed. At
+ * the foot of the screen, each for 3 seconds (longer words longer); a finger or the pointer on it keeps it there. One
+ * card: with several waiting it shows the newest, and the one before it comes back when that one goes (the web stacks
+ * them). Screen readers hear each one's words, and Dismiss closes the one shown.
  */
 export default function ToastHost({ style, ...restProps }: ToastHostProps) {
   const { colors } = useNurvusTheme();
@@ -39,22 +40,29 @@ export default function ToastHost({ style, ...restProps }: ToastHostProps) {
   const [state, setState] = useState<ToastState>(toastStore.get);
   const [still, setStill] = useState(false);
   const [height, setHeight] = useState(56);
-  const shown = useRef(new Animated.Value(state.shown ? 1 : 0)).current;
+  // The store keeps several (the web stacks them); this card is the newest still shown. The last one drawn is kept, so
+  // it leaves with its words.
+  const front = [...state.items].reverse().find((t) => t.shown);
+  const last = useRef<ToastItem | null>(null);
+  if (front) last.current = front;
+  const on = !!front;
+  const shown = useRef(new Animated.Value(on ? 1 : 0)).current;
   useEffect(() => toastStore.subscribe(setState), []);
   useEffect(() => {
     let live = true;
     AccessibilityInfo.isReduceMotionEnabled().then((v) => { if (live) setStill(v); });
     return () => { live = false; };
   }, []);
-  const { message, tone, nonce } = state;
+  const { message, tone } = last.current ?? { message: '', tone: 'success' as const };
+  const said = state.said;
   useEffect(() => {
-    Animated.timing(shown, { toValue: state.shown ? 1 : 0, duration: SPEED, easing: still ? Easing.linear : EASE, useNativeDriver: Platform.OS !== 'web' }).start();
-  }, [state.shown, still, shown]);
-  // iOS has no live regions: each show is said once (a new nonce says the same words again, as the web's new span does).
+    Animated.timing(shown, { toValue: on ? 1 : 0, duration: SPEED, easing: still ? Easing.linear : EASE, useNativeDriver: Platform.OS !== 'web' }).start();
+  }, [on, still, shown]);
+  // iOS has no live regions: each show is said once (a new id says the same words again, as the web's new span does).
   // On Android and the web the status below is the live region, its words a new Text per show for the same reason.
   useEffect(() => {
-    if (Platform.OS === 'ios' && nonce && message) AccessibilityInfo.announceForAccessibility(message);
-  }, [nonce, message]);
+    if (Platform.OS === 'ios' && said?.message) AccessibilityInfo.announceForAccessibility(said.message);
+  }, [said?.id, said?.message]);
 
   const ink = colors[tone]; // each tone is a theme role of its name
   const web = Platform.OS === 'web';
@@ -70,7 +78,7 @@ export default function ToastHost({ style, ...restProps }: ToastHostProps) {
       <Animated.View
         onLayout={ (e) => setHeight(e.nativeEvent.layout.height) }
         style={ {
-          pointerEvents: state.shown ? 'auto' : 'none',
+          pointerEvents: on ? 'auto' : 'none',
           opacity: shown,
           transform: still ? [] : [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [height + 24, 0] }) }],
           width: '100%',
@@ -90,13 +98,13 @@ export default function ToastHost({ style, ...restProps }: ToastHostProps) {
             <Icon name={ TOAST_ICON[tone] } size={ 18 } color={ ink } />
           </View>
           <RNText role="status" accessibilityLiveRegion="polite" style={ [face('sans', '500', fonts), { flex: 1, minWidth: 0, marginVertical: 4, fontSize: 14, lineHeight: 20, color: colors.text }] }>
-            { nonce ? <RNText key={ nonce }>{ message }</RNText> : null }
+            { last.current ? <RNText key={ last.current.id }>{ message }</RNText> : null }
           </RNText>
-          { state.shown ? (
+          { front ? (
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Dismiss"
-              onPress={ toastStore.dismiss }
+              onPress={ () => toastStore.dismiss(front.id) }
               // Focus on it keeps the toast too (a keyboard on the web, or a tablet's).
               onFocus={ toastStore.hold }
               onBlur={ toastStore.release }

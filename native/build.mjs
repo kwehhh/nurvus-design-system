@@ -35,7 +35,7 @@
  *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its words, sizes, speed and 1.5 s hold)
  *   ../src/menuState.ts                        ->  src/shared/menuState.ts (Menu: its kind, the section ids, which start open)
  *   ../src/footer.ts                           ->  src/shared/footer.ts    (Modal's and Sheet's footer: when its buttons stack, the action on top)
- *   ../src/toast.ts                            ->  src/shared/toast.ts     (ToastHost: the one toast at a time, its 4 s, toast.success()…)
+ *   ../src/toast.ts                            ->  src/shared/toast.ts     (ToastHost: the toasts, how long each stays, toast.success()…)
  *   ../src/icons.ts                            ->  src/shared/icons.ts     (every icon's shapes and line weight)
  *   ../src/spacing.ts                          ->  src/shared/spacing.ts   (Layout's 4px grid)
  *   ../tools/contrast.mjs                      ->  src/shared/contrast.js  (the press, ghost and ink mixes)

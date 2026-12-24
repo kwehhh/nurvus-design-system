@@ -83,6 +83,7 @@ The props are the web's, except where a phone has no such thing:
 | A `Select`'s keys (↓ ↑ Home End, typing to find an option, Enter, Esc) and its `id` | none: a phone has no keys, and its screen reader needs no ids; a press opens the list under the button (above it when there is no room below), a press picks, the back button or a press outside closes it; to a finger the button and each option reach 44 |
 | A `DateField` opens NURVUS's month grid under it with a mouse (`calendar={ false }`: the browser's calendar), and the system's picker on a touch screen | NURVUS's month grid, always, in a `Sheet` (a phone has no browser calendar; `calendar` changes nothing); its days 44 to a finger; `onChange(day, event)`'s event is the press on the day |
 | `ToastHost`'s `--toast-bottom` (over a tab bar) | `style={ { bottom: 80 } }`; put the one `ToastHost` last in the app's root view, so it shows over every screen |
+| `ToastHost`: several toasts stacked, a pile from three | One card: the newest shows, and the one before it comes back when that one goes; each still stays its own time (3 seconds, longer words longer) |
 
 ## Kept the same, by machine
 
