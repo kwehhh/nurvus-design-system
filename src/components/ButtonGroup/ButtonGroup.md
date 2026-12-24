@@ -72,6 +72,30 @@ function Range() {
 <Range />
 ```
 
+```js respawn
+import { Button, ButtonGroup, spawn } from '@nurvus/ui/respawn';
+
+const options = [['1d', '24 Hours'], ['7d', '7 Days'], ['30d', '30 Days'], ['all', 'All Time']];
+let range = '7d';
+// A press marks its button; update() changes each button's look.
+const buttons = options.map(([value, label]) => Button({
+  size: 'small',
+  type: range === value ? 'primary' : 'outline',
+  'aria-pressed': range === value,
+  onClick: () => {
+    range = value;
+    buttons.forEach((button, i) => button.update({ type: range === options[i][0] ? 'primary' : 'outline', 'aria-pressed': range === options[i][0] }));
+  },
+  children: label,
+}));
+
+document.getElementById('app').append(spawn({
+  tag: 'div',
+  style: { padding: 16, background: 'var(--nv-bg-alt)' },
+  children: ButtonGroup({ role: 'group', 'aria-label': 'Time range', children: buttons }),
+}));
+```
+
 ### Icon Buttons
 ```jsx
 import { Button, ButtonGroup, Icon, Layout } from '@nurvus/ui';
