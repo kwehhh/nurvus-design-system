@@ -52,6 +52,13 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     background: var(--nv-bg);
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
+    // Under the pointer the edge darkens to the muted text colour, so the box answers before it is pressed, as a
+    // Button's wash does. Only where there is a pointer that hovers; focus, an error and disabled each keep their
+    // own edge (the rules below come later or weigh more).
+    @media (hover: hover) {
+      &:hover { border-color: var(--nv-text-muted); }
+    }
+
     // A field shows focus however it got it: the edge turns accent and a
     // second pixel inside it makes the ring 2px.
     &:focus-within {
@@ -136,6 +143,7 @@ $text-field-medium: map.get($text-field-sizes, "medium");
   &[data-invalid] .text-field-box:focus-within { box-shadow: inset 0 0 0 1px var(--nv-danger); }
 
   &[data-disabled] .text-field-box { opacity: $disabled-opacity; cursor: not-allowed; }
+  &[data-disabled] .text-field-box:hover { border-color: var(--nv-border-strong); }
 
   // Read-only: a value to read and copy, not to type. The surface fill says
   // so; the text keeps its full color and can be selected (disabled dims it),

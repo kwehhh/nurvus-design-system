@@ -25,7 +25,13 @@ $select-speed: 0.12s;
     cursor: pointer;
     user-select: none;
 
+    transition: border-color 0.15s ease;
+
     &:hover { background: var(--nv-surface-hover); }
+    // The edge darkens under the pointer, as a TextField's does, so the two stay one look in a form.
+    @media (hover: hover) {
+      &:hover { border-color: var(--nv-text-muted); }
+    }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
   }
 
@@ -38,6 +44,7 @@ $select-speed: 0.12s;
   }
 
   &[data-disabled] .select-trigger { opacity: $disabled-opacity; cursor: not-allowed; }
+  &[data-disabled] .select-trigger:hover { border-color: var(--nv-border-strong); background: var(--nv-surface); }
 
   .select-value {
     display: inline-flex;

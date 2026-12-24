@@ -1,3 +1,5 @@
+**Under the pointer** the trigger takes the hover surface and its edge darkens to the muted text colour, as a [TextField](#/Components/TextField)'s edge does, so the two read alike in a form. A disabled Select doesn't change.
+
 ### Picking with the Keys
 Click it, or Tab to it and use the keys: ↓ ↑ open the list and move, Home and End jump, typing finds an option by its first letters, Enter or Space picks, Esc closes.
 ```jsx

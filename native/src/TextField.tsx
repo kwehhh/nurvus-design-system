@@ -100,6 +100,7 @@ export default function TextField({
   const { colors, look, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const [focused, setFocused] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const m = metrics.sizes[size];
   const finger = touch();
@@ -116,7 +117,10 @@ export default function TextField({
   } : null);
   // A bevelled theme (look.bevel), as TextField.scss: the field sunk inside its edge; focused, the accent ring in its place.
   const sunk = !!look.bevel && !focused;
-  const edge = error ? colors.danger : focused ? colors.accent : colors['border-strong'];
+  // Under a pointer the edge darkens to the muted text colour, as TextField.scss; an error, focus and disabled keep
+  // their own edge, and a touch screen has no hover.
+  const edge = error ? colors.danger : focused ? colors.accent : hovered && !disabled && !finger ? colors['text-muted'] : colors['border-strong'];
+  const hover = { onMouseEnter: () => setHovered(true), onMouseLeave: () => setHovered(false) } as object;
   const ring = error ? colors.danger : colors.accent;
   const words: TextStyle = { ...face('sans', '400', fonts), fontSize, lineHeight: multiline ? fontSize * 1.5 : m.lineHeight, color: colors.text };
   const note = { fontSize: 13, lineHeight: 18 };
@@ -127,6 +131,7 @@ export default function TextField({
         <RNText importantForAccessibility="no" accessibilityElementsHidden style={ [face('sans', '500', fonts), { fontSize: 14, lineHeight: 20, color: colors.text }] }>{ label }</RNText>
       ) }
       <View
+        { ...hover }
         style={ [
           { flexDirection: 'row', alignItems: multiline ? 'flex-start' : 'center', gap: 8, paddingHorizontal: sides, borderWidth: 1, borderColor: edge, borderRadius: radius, backgroundColor: readOnly ? colors.surface : colors.bg, opacity: disabled ? 0.5 : 1 },
           sunk && bevelShadows ? { boxShadow: bevelShadows.field } : null,
