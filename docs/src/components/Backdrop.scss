@@ -171,3 +171,9 @@ body[data-backdrop="pulse-field"] .hh-glow { display: none; }
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+
+// The front page in a light theme (Backdrop.jsx LIGHT; set by HomeBackdrop, never in a dark theme).
+// Wider than 760: the colors at half, no grain.
+.bd[data-light="soft"] .bd-aurora { --a: calc(var(--s, 1) * 0.13); &::after { display: none; } }
+// 760 and under: no colors behind, the page's own white.
+.bd[data-light="pixels"] .bd-aurora { display: none; }

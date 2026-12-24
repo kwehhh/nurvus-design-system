@@ -442,7 +442,10 @@ export default function Brand() {
         logo's colors or the grid. Every one is drawn around the mark, keeps clear of the name, and fades out under the
         words, so text on it keeps its contrast. Pick one in the bar to see it here, at any strength, or None for the
         hero's own glow; Show on the Front Page puts it there until you reload. Pulse field stands still under Pause
-        motion and when the system asks for less motion.
+        motion and when the system asks for less motion. In a light theme the front page draws it calmer, because on
+        white it competes with the words: on a phone the colors are left out and pixels light up only in a ring round
+        the mark; on a wider screen the colors are at half, with no grain and half the pixels. No pixel lands on the
+        header or the words.
       </p>
       <div className="at-controls"><MotionToggle /></div>
       <Backgrounds />

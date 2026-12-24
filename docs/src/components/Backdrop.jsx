@@ -52,6 +52,20 @@ export function useBackdrop() {
   return value;
 }
 
+// The front page in a light theme is calmer than in a dark one. On white, the colors, the grain, the grid dots and the
+// lit pixels together compete with the words; on dark they sit back. So dark draws all of it (FULL), and light draws:
+// - 760 wide and under ('pixels'): no colors behind, the page's own white; grid dots and lit pixels only in a ring
+//   round the mark. A phone's first screen is all backdrop, so it gets the least.
+// - wider ('soft'): the same parts turned down: the colors at half, no grain, half the dots and pixels.
+// In both, nothing is drawn in the header's band or from the name's top down: no pixel lands on words.
+//   pool, grid: how many lit pixels and how strong the grid dots, against FULL · reach: lit only within this many mark
+//   radii (0 = everywhere) · clear: keep the header's band and the words clear.
+const FULL = { pool: 1, grid: 1, reach: 0, clear: false };
+const LIGHT = {
+  pixels: { pool: 0.55, grid: 0.6, reach: 2.7, clear: true },
+  soft: { pool: 0.5, grid: 0.5, reach: 0, clear: true },
+};
+
 // The logo's colors going round it, top first, clockwise.
 const RING = [
   [0, [70, 100, 238]], // indigo #4664EE
@@ -461,10 +475,12 @@ function PulseField({ g, wave }) {
   const baseRef = React.useRef(null);
   const liveRef = React.useRef(null);
   const still = useStill();
-  const { W, H, cx, cy, R, mode, word, s = 1 } = g;
+  const { W, H, cx, cy, R, mode, word, s = 1, look: k = FULL } = g;
   const dark = mode === 'dark';
   const { step, x0, y0 } = gridOf(g);
   const life = React.useRef(null); // the lit pixels and their clock, kept across redraws
+  // The light front page (LIGHT): nothing in the header's band or from the name's top down; `reach`: only this near the mark.
+  const kept0 = (x, y) => (!k.clear || (y > 64 && (!word || y < word[1] - 12))) && (!k.reach || Math.hypot(x - cx, y - cy) / R < k.reach);
 
   React.useLayoutEffect(() => {
     const c = baseRef.current;
@@ -472,14 +488,15 @@ function PulseField({ g, wave }) {
     c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
     const ctx = c.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = rgba(dotInk(dark), (dark ? 0.16 : 0.12) * s);
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = rgba(dotInk(dark), (dark ? 0.16 : 0.12) * s * k.grid);
     for (let y = y0; y < H; y += step) {
       for (let x = x0; x < W; x += step) {
-        if (Math.hypot(x - cx, y - cy) / R < 1.08 || inBox(word, x, y)) continue;
+        if (!k.grid || Math.hypot(x - cx, y - cy) / R < 1.08 || inBox(word, x, y) || !kept0(x, y)) continue;
         ctx.fillRect(x - 1, y - 1, 2, 2);
       }
     }
-  }, [W, H, cx, cy, R, dark, step, x0, y0, word, s]);
+  }, [W, H, cx, cy, R, dark, step, x0, y0, word, s, k]);
 
   React.useLayoutEffect(() => {
     const c = liveRef.current;
@@ -495,14 +512,14 @@ function PulseField({ g, wave }) {
     for (let y = y0; y < H; y += step) {
       for (let x = x0; x < W; x += step) {
         const d = Math.hypot(x - cx, y - cy) / R;
-        if (d < 1.08 || inBox(word, x, y)) continue;
+        if (d < 1.08 || inBox(word, x, y) || !kept0(x, y)) continue;
         const th = turn(x - cx, y - cy);
         let w = Math.exp(-(((d - 1.55) / 1.15) ** 2)) * (0.72 + 0.28 * Math.cos(th * Math.PI * 16)) + 0.03;
         if (y < 60) w *= 0.3;
         total += w; cells.push({ x, y, th, d }); cum.push(total);
       }
     }
-    if (!cells.length) return undefined;
+    if (!cells.length || !k.pool) { ctx.clearRect(0, 0, W, H); life.current = null; return undefined; }
     const pick = () => {
       const r = rnd() * total; let lo = 0; let hi = cum.length - 1;
       while (lo < hi) { const mid = (lo + hi) >> 1; if (cum[mid] < r) lo = mid + 1; else hi = mid; }
@@ -517,7 +534,7 @@ function PulseField({ g, wave }) {
       p.sweep = (rnd() < 0.5 ? -1 : 1) * (0.18 + rnd() * 0.22); // how far it travels through the colors
       p.t0 = arriving ? t + ((p.d - 1.08) * R) / 650 + rnd() * 0.45 : t + rnd() * 1.2;
     };
-    const size = clamp(Math.round(total * 0.62), 12, 340);
+    const size = clamp(Math.round(total * 0.62 * k.pool), 8, 340);
     let pool;
     if (kept) {
       // The same pixels, moved with the mark; one that no longer fits lights up elsewhere later.
@@ -526,7 +543,7 @@ function PulseField({ g, wave }) {
       for (const p of pool) {
         p.x += dx; p.y += dy;
         p.d = Math.hypot(p.x - cx, p.y - cy) / R;
-        if (p.d < 1.08 || inBox(word, p.x, p.y) || p.x < 0 || p.x > W || p.y < 0 || p.y > H) spawn(p, kept.clock, false);
+        if (p.d < 1.08 || inBox(word, p.x, p.y) || !kept0(p.x, p.y) || p.x < 0 || p.x > W || p.y < 0 || p.y > H) spawn(p, kept.clock, false);
       }
       while (pool.length < size) { const p = {}; spawn(p, kept.clock, false); pool.push(p); } // more room: new ones fade in
     } else {
@@ -580,7 +597,7 @@ function PulseField({ g, wave }) {
     io.observe(c);
     run();
     return () => { stop(); io.disconnect(); };
-  }, [W, H, cx, cy, R, dark, step, x0, y0, word, still, wave, s]);
+  }, [W, H, cx, cy, R, dark, step, x0, y0, word, still, wave, s, k]);
 
   return (
     <>
@@ -658,14 +675,17 @@ export function HomeBackdrop() {
     bottom: document.querySelector('.hh'),
   }));
   const pad = window.matchMedia('(min-width: 761px)').matches ? SLIDE_ROOM : 0;
-  const g = useStrong(measured, strength, pad);
+  const strong = useStrong(measured, strength, pad);
+  // A light theme's calmer look (LIGHT); a dark one draws everything.
+  const light = strong && strong.mode === 'light' ? (pad ? 'soft' : 'pixels') : undefined;
+  const g = React.useMemo(() => (strong ? { ...strong, look: light ? LIGHT[light] : FULL } : null), [strong, light]);
   React.useEffect(() => {
     document.body.setAttribute('data-backdrop', id);
     return () => document.body.removeAttribute('data-backdrop');
   }, [id]);
   if (!g || id === NO_BACKDROP.id) return null; // None: only the hero's own glow
   return createPortal(
-    <div ref={ frameRef } className="bd bd-page" data-bg={ id } data-hole={ HOLED.includes(id) && g.word ? '' : undefined } aria-hidden="true" style={ { ...frameStyle(g, id), height: g.H, '--bd-pad': `${pad}px` } }>
+    <div ref={ frameRef } className="bd bd-page" data-bg={ id } data-light={ light } data-hole={ HOLED.includes(id) && g.word ? '' : undefined } aria-hidden="true" style={ { ...frameStyle(g, id), height: g.H, '--bd-pad': `${pad}px` } }>
       <div className="bd-shift"><Layers id={ id } g={ g } wave /></div>
     </div>,
     document.body,
