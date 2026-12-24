@@ -4,7 +4,7 @@ import Icon from './Icon';
 import { InText } from './Text';
 import { mix, seeThrough } from './color';
 import { CALLOUT_ICON, type CalloutTone } from './shared/calloutTones';
-import { face, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
 export { CALLOUT_ICON };
@@ -60,7 +60,7 @@ export default function Callout({
   style,
   ...restProps
 }: CalloutProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const ink = colors[TONE_ROLE[tone]];
   const words: TextStyle = { ...face('sans', '400', fonts), fontSize: 14, lineHeight: 22, color: colors.text };
@@ -78,7 +78,7 @@ export default function Callout({
       role={ tone === 'danger' ? 'alert' : 'status' }
       accessibilityLiveRegion={ tone === 'danger' ? 'assertive' : 'polite' }
       style={ [
-        { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderWidth: 1, borderColor: seeThrough(ink, 0.4), borderRadius: 12, backgroundColor: mix(ink, colors.bg, 0.1), alignSelf: 'stretch' },
+        { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderWidth: 1, borderColor: seeThrough(ink, 0.4), borderRadius: corner(12, look), backgroundColor: mix(ink, colors.bg, 0.1), alignSelf: 'stretch' },
         style,
       ] }
       { ...restProps }
@@ -100,7 +100,7 @@ export default function Callout({
           style={ (state) => {
             const { pressed, hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
             return [
-              { width: DISMISS, height: DISMISS, marginTop: -3, marginBottom: -3, marginRight: -8, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
+              { width: DISMISS, height: DISMISS, marginTop: -3, marginBottom: -3, marginRight: -8, alignItems: 'center', justifyContent: 'center', borderRadius: corner(8, look) },
               pressed ? { backgroundColor: seeThrough(colors.text, 0.14) } : hovered ? { backgroundColor: seeThrough(colors.text, 0.08) } : null,
               focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
             ] as StyleProp<ViewStyle>;

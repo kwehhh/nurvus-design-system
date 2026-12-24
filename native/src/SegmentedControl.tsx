@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, Text as RNText, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
-import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
 export type SegmentedControlSize = 'small' | 'medium';
@@ -41,14 +41,16 @@ export interface SegmentedControlProps extends Omit<ViewProps, 'children'> {
 // card (surface) with a ring in border-strong inside its edge; disabled at 45%. Pills: no track, 8 apart, each its own
 // pill on the card with a hairline in border; hovered its edge in the accent; chosen accent-fill, edged in accent, its
 // words on-accent. A keyboard's focus (the web) is the accent ring, 2 out. To a finger each choice reaches 44 tall.
+// A theme's look, as the web's: its corners (square in a theme with none), and in a bevelled theme the track sunk like a
+// field, each choice a raised face in the theme's button type with the face's words, the chosen one pressed in (no ring).
 const HEIGHT = { small: 24, medium: 32 } as const;
 const PAD_X = { small: 8, medium: 12 } as const;
 const TRACK_RADIUS = { small: 16, medium: 20 } as const;
 const FINGER = 44;
 
 /** A ring inside a choice's edge (the web's inset box-shadow): a view of its own, so the choice keeps its size. */
-function Ring({ color }: { color: string }) {
-  return <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: 1, borderColor: color, borderRadius: 999 } } />;
+function Ring({ color, radius }: { color: string; radius: number }) {
+  return <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: 1, borderColor: color, borderRadius: radius } } />;
 }
 
 /**
@@ -68,7 +70,9 @@ export default function SegmentedControl({
   style,
   ...restProps
 }: SegmentedControlProps) {
-  const { colors } = useNurvusTheme();
+  const { colors, look, bevelShadows } = useNurvusTheme();
+  const bevel = look.bevel;
+  const round = corner(999, look);
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
   const [own, setOwn] = useState(defaultValue ?? options[0]?.value);
@@ -76,7 +80,7 @@ export default function SegmentedControl({
   const pills = variant === 'pills';
   const h = HEIGHT[size];
   const reach = touch() ? Math.max(0, (FINGER - h) / 2) : 0;
-  const words: TextStyle = { ...typeStyle('caption', width, fonts), ...face('sans', '600', fonts), lineHeight: 20 };
+  const words: TextStyle = { ...typeStyle('caption', width, fonts), ...face('ui', '600', fonts), lineHeight: 20 };
 
   return (
     <View
@@ -86,7 +90,7 @@ export default function SegmentedControl({
         { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'flex-start', maxWidth: '100%' },
         pills
           ? { gap: 8 }
-          : { gap: 2, padding: 3, borderWidth: 1, borderColor: colors.border, borderRadius: TRACK_RADIUS[size], backgroundColor: colors.bg },
+          : { gap: 2, padding: 3, borderWidth: 1, borderColor: colors.border, borderRadius: corner(TRACK_RADIUS[size], look), backgroundColor: colors.bg, ...(bevelShadows ? { boxShadow: bevelShadows.field } : null) },
         style,
       ] }
       { ...restProps }
@@ -104,13 +108,18 @@ export default function SegmentedControl({
             hitSlop={ reach ? { top: reach, bottom: reach } : undefined }
             onPress={ () => { if (value === undefined) setOwn(o.value); onChange?.(o.value); } }
             style={ (state) => {
-              const { hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
+              const { hovered, focused, pressed } = state as typeof state & { hovered?: boolean; focused?: boolean };
               const lit = hovered && !o.disabled;
               const fill = pills
                 ? (chosen ? colors['accent-fill'] : colors.surface)
-                : (chosen ? colors.surface : lit ? colors['surface-hover'] : 'transparent');
+                : bevel
+                  ? (lit && !chosen ? bevel.faceHover ?? bevel.face : bevel.face)
+                  : (chosen ? colors.surface : lit ? colors['surface-hover'] : 'transparent');
+              // A bevelled theme: raised, and pressed in while chosen or under a press (a chosen pill is flat, as the web's).
+              const edge = !bevelShadows || (pills && chosen) ? null : { boxShadow: !pills && (chosen || pressed) ? bevelShadows.pressed : bevelShadows.raised };
               return [
-                { minHeight: h, paddingHorizontal: PAD_X[size], borderRadius: 999, justifyContent: 'center', alignItems: 'center', backgroundColor: fill, opacity: o.disabled ? 0.45 : 1 },
+                { minHeight: h, paddingHorizontal: PAD_X[size], borderRadius: round, justifyContent: 'center', alignItems: 'center', backgroundColor: fill, opacity: o.disabled ? 0.45 : 1 },
+                edge,
                 pills ? { borderWidth: 1, borderColor: chosen || lit ? colors.accent : colors.border } : null,
                 focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
               ] as StyleProp<ViewStyle>;
@@ -119,10 +128,10 @@ export default function SegmentedControl({
             { (state) => {
               const { hovered } = state as typeof state & { hovered?: boolean };
               const lit = hovered && !o.disabled;
-              const ink = pills && chosen ? colors['on-accent'] : chosen || lit ? colors.text : colors['text-muted'];
+              const ink = pills && chosen ? colors['on-accent'] : chosen || lit ? colors.text : !pills && bevel ? bevel.ink : colors['text-muted'];
               return (
                 <>
-                  { !pills && chosen ? <Ring color={ colors['border-strong'] } /> : null }
+                  { !pills && chosen && !bevel ? <Ring color={ colors['border-strong'] } radius={ round } /> : null }
                   { typeof o.label === 'string' || typeof o.label === 'number'
                     ? <RNText numberOfLines={ 1 } style={ [words, { color: ink }] }>{ o.label }</RNText>
                     : o.label }
