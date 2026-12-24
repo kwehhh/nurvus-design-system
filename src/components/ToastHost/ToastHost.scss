@@ -126,6 +126,41 @@ $toast-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     line-height: 1.25rem;
   }
 
+  // A toast's one action (Undo): words in the accent, 32 high as Dismiss, 8 from the words' side of it.
+  .toast-action {
+    flex: none;
+    position: relative;
+    height: 2rem;
+    padding: 0 $--space--8;
+    border: 0;
+    border-radius: corner($--radius--8);
+    background: transparent;
+    color: var(--nv-accent);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    cursor: pointer;
+
+    &:hover { background: color-mix(in srgb, var(--nv-accent) 10%, transparent); }
+    &:active { background: color-mix(in srgb, var(--nv-accent) 16%, transparent); }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 0; }
+
+    // 44 high to a finger.
+    @media (pointer: coarse) {
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        min-width: 2.75rem;
+        height: 2.75rem;
+        transform: translateY(-50%);
+      }
+    }
+  }
+
   .toast-close {
     // Its X grows under the pointer and with the keyboard on it, as a close Button's (closeGrow.scss).
     @include close-grow;

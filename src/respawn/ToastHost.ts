@@ -6,8 +6,8 @@ import { TOAST_ICON, toastStore, ToastItem, ToastState } from '../toast';
 import { afterDismiss, placeToasts, TOAST_FIRST_HEIGHT } from '../toastStack';
 import '../components/ToastHost/ToastHost.scss';
 
-export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_CAP, toastMsFor } from '../toast';
-export type { ToastTone } from '../toast';
+export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, TOAST_CAP, toastMsFor } from '../toast';
+export type { ToastTone, ToastAction, ToastOptions } from '../toast';
 
 export type ToastHostProps = ElementProps;
 
@@ -41,6 +41,13 @@ export default function ToastHost(props: ToastHostProps = {}): HTMLDivElement {
       children: [
         spawn({ tag: 'span', className: 'toast-mark', 'aria-hidden': 'true', children: Icon({ name: TOAST_ICON[item.tone], className: 'toast-icon' }) }),
         spawn({ tag: 'p', className: 'toast-message', children: item.message }),
+        item.action ? spawn({
+          tag: 'button',
+          type: 'button',
+          className: classNames('toast-action', CONSTANT.CLASS_PREFIX),
+          onClick: (event: MouseEvent) => { event.stopPropagation(); afterDismiss(event.currentTarget as HTMLElement, event.detail === 0); toastStore.act(item.id); },
+          children: item.action.label,
+        }) : null,
         spawn({
           tag: 'button',
           type: 'button',
@@ -95,7 +102,7 @@ export default function ToastHost(props: ToastHostProps = {}): HTMLDivElement {
       const place = layout.places.get(item.id);
       flag(el, 'data-leaving', !item.shown);
       flag(el, 'aria-hidden', !item.shown);
-      if (!item.shown) { el.removeAttribute('data-risen'); el.querySelector('button')?.setAttribute('tabindex', '-1'); }
+      if (!item.shown) { el.removeAttribute('data-risen'); el.querySelectorAll('button').forEach((button) => button.setAttribute('tabindex', '-1')); }
       // One leaving stays where it was: its place is the one it last had.
       if (!place) return;
       el.style.setProperty('--toast-y', `${place.y}px`);

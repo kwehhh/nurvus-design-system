@@ -8,8 +8,8 @@ import { TOAST_ICON, toastStore, type ToastItem, type ToastState } from './share
 import { face, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
-export { toast, TOAST_MS, TOAST_MS_PER_WORD, toastMsFor } from './shared/toast';
-export type { ToastTone } from './shared/toast';
+export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, toastMsFor } from './shared/toast';
+export type { ToastTone, ToastAction, ToastOptions } from './shared/toast';
 
 export interface ToastHostProps extends Omit<ViewProps, 'children'> {
   /** React Native styles for the strip it shows in, after NURVUS's: `{ bottom: 80 }` lifts it over a tab bar (the web's --toast-bottom). */
@@ -21,7 +21,8 @@ export interface ToastHostProps extends Omit<ViewProps, 'children'> {
 // inside, 12 apart. The tone is one mark: its icon (18) in its colour on a 32 disc of that colour at 12% over the page.
 // The words 14/20 at 500, 4 above and below. Dismiss: 32 square, 8 corners, text-muted, its cross 16; hovered the
 // text's 8% wash and the text colour; 44 to a finger. It rises from below its own height and 24 more and fades in over
-// 0.25s on cubic-bezier(0.2, 0.8, 0.2, 1), and back; with less motion, it only fades (linearly).
+// 0.25s on cubic-bezier(0.2, 0.8, 0.2, 1), and back; with less motion, it only fades (linearly). Its one action (Undo):
+// words in the accent, 14/20 at 600, 32 high, 8 at its sides, 8 corners; hovered the accent's 10% wash; 44 to a finger.
 const SPEED = 250;
 const EASE = Easing.bezier(0.2, 0.8, 0.2, 1);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -31,7 +32,9 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * `toast.success('Saved')` or `toast.error('Could not save. Try again.')` from anywhere, no provider or prop needed. At
  * the foot of the screen, each for 3 seconds (longer words longer); a finger or the pointer on it keeps it there. One
  * card: with several waiting it shows the newest, and the one before it comes back when that one goes (the web stacks
- * them). Screen readers hear each one's words, and Dismiss closes the one shown.
+ * them). Screen readers hear each one's words, and Dismiss closes the one shown. A toast can carry one action
+ * (`toast.success('Note moved to Trash', { action: { label: 'Undo', onPress } })`): a button after the words, and it
+ * stays at least 8 seconds.
  */
 export default function ToastHost({ style, ...restProps }: ToastHostProps) {
   const { colors } = useNurvusTheme();
@@ -54,6 +57,7 @@ export default function ToastHost({ style, ...restProps }: ToastHostProps) {
     return () => { live = false; };
   }, []);
   const { message, tone } = last.current ?? { message: '', tone: 'success' as const };
+  const action = last.current?.action;
   const said = state.said;
   useEffect(() => {
     Animated.timing(shown, { toValue: on ? 1 : 0, duration: SPEED, easing: still ? Easing.linear : EASE, useNativeDriver: Platform.OS !== 'web' }).start();
@@ -100,6 +104,27 @@ export default function ToastHost({ style, ...restProps }: ToastHostProps) {
           <RNText role="status" accessibilityLiveRegion="polite" style={ [face('sans', '500', fonts), { flex: 1, minWidth: 0, marginVertical: 4, fontSize: 14, lineHeight: 20, color: colors.text }] }>
             { last.current ? <RNText key={ last.current.id }>{ message }</RNText> : null }
           </RNText>
+          { action ? (
+            <Pressable
+              accessibilityRole="button"
+              disabled={ !front }
+              onPress={ () => { if (front) toastStore.act(front.id); } }
+              onFocus={ toastStore.hold }
+              onBlur={ toastStore.release }
+              hitSlop={ touch() ? 6 : undefined }
+              style={ (s) => {
+                const { hovered, focused } = s as typeof s & { hovered?: boolean; focused?: boolean };
+                return [
+                  { height: 32, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
+                  hovered ? { backgroundColor: seeThrough(colors.accent, 0.1) } : null,
+                  s.pressed ? { backgroundColor: seeThrough(colors.accent, 0.16) } : null,
+                  focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 0 } as ViewStyle : null,
+                ] as StyleProp<ViewStyle>;
+              } }
+            >
+              <RNText style={ [face('sans', '600', fonts), { fontSize: 14, lineHeight: 20, color: colors.accent }] }>{ action.label }</RNText>
+            </Pressable>
+          ) : null }
           { front ? (
             <Pressable
               accessibilityRole="button"

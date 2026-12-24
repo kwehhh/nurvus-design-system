@@ -23,6 +23,20 @@ export interface ToastItem {
   tone: ToastTone;
   /** False while it leaves: still drawn, no longer reached or heard. */
   shown: boolean;
+  /** One thing to do about it, as a button after the words: Undo. Pressing it runs `onPress` and sends the toast away. */
+  action?: ToastAction;
+}
+
+/** A toast's one action: its words (`Undo`) and what a press does. */
+export interface ToastAction {
+  label: string;
+  onPress: () => void;
+}
+
+/** What a toast can take besides its words. */
+export interface ToastOptions {
+  /** One thing to do about it: `{ label: 'Undo', onPress }`. The toast stays at least TOAST_ACTION_MS. */
+  action?: ToastAction;
 }
 
 export interface ToastState {
@@ -41,6 +55,9 @@ export const TOAST_MS_PER_WORD = 400;
 /** How long these words stay: 3 s, or 0.4 s a word for a longer message. */
 export const toastMsFor = (message: string): number =>
   Math.max(TOAST_MS, message.trim().split(/\s+/).filter(Boolean).length * TOAST_MS_PER_WORD);
+
+/** The shortest a toast with an action stays: time to read it, reach its button and press (WCAG 2.2.1). */
+export const TOAST_ACTION_MS = 8000;
 
 /** How many show at once: one more sends the oldest away. */
 export const TOAST_CAP = 5;
@@ -98,16 +115,25 @@ export const toastStore = {
     listeners.add(listener);
     return () => { listeners.delete(listener); };
   },
-  show(message: string, tone: ToastTone) {
+  show(message: string, tone: ToastTone, options: ToastOptions = {}) {
+    const { action } = options;
     const id = next;
     next += 1;
     // Past the cap, the oldest start to leave.
     const shown = state.items.filter((t) => t.shown);
     const over = shown.slice(0, Math.max(0, shown.length + 1 - TOAST_CAP)).map((t) => t.id);
-    set({ items: [...state.items, { id, message, tone, shown: true }], said: { id, message } });
-    clocks.set(id, { left: toastMsFor(message), started: 0, timer: null });
+    // Screen readers hear that there is something to press: the words, then the action's.
+    set({ items: [...state.items, { id, message, tone, shown: true, action }], said: { id, message: action ? `${message} ${action.label} available.` : message } });
+    clocks.set(id, { left: action ? Math.max(TOAST_ACTION_MS, toastMsFor(message)) : toastMsFor(message), started: 0, timer: null });
     run(id);
     leave(over);
+  },
+  /** Runs a toast's action, once, and sends the toast away. */
+  act(id: number) {
+    const item = state.items.find((t) => t.id === id && t.shown);
+    if (!item?.action) return;
+    leave([id]);
+    item.action.onPress();
   },
   /** Sends one away, or all of them without an id. */
   dismiss(id?: number) {
@@ -131,12 +157,14 @@ export const toastStore = {
  * Say that something finished, from anywhere: `toast.success('Saved')`,
  * `toast.info('Link copied')`, `toast.warning('Saved, but the map is off')`,
  * `toast.error('Could not save. Try again.')`. Needs one ToastHost on the page.
+ * With something to take back, a second argument adds one button:
+ * `toast.success('Note moved to Trash', { action: { label: 'Undo', onPress: restore } })`.
  */
 export const toast = {
-  success: (message: string) => toastStore.show(message, 'success'),
-  info: (message: string) => toastStore.show(message, 'info'),
-  warning: (message: string) => toastStore.show(message, 'warning'),
-  error: (message: string) => toastStore.show(message, 'danger'),
+  success: (message: string, options?: ToastOptions) => toastStore.show(message, 'success', options),
+  info: (message: string, options?: ToastOptions) => toastStore.show(message, 'info', options),
+  warning: (message: string, options?: ToastOptions) => toastStore.show(message, 'warning', options),
+  error: (message: string, options?: ToastOptions) => toastStore.show(message, 'danger', options),
   /** Sends every toast away. */
   dismiss: () => toastStore.dismiss(),
 };

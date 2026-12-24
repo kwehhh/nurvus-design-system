@@ -6,8 +6,8 @@ import { TOAST_ICON, toastStore, ToastState } from '../../toast';
 import { afterDismiss, placeToasts, TOAST_FIRST_HEIGHT } from '../../toastStack';
 import './ToastHost.scss';
 
-export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_CAP, toastMsFor } from '../../toast';
-export type { ToastTone } from '../../toast';
+export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, TOAST_CAP, toastMsFor } from '../../toast';
+export type { ToastTone, ToastAction, ToastOptions } from '../../toast';
 
 export interface ToastHostProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Custom class name. */
@@ -22,7 +22,8 @@ export interface ToastHostProps extends React.HTMLAttributes<HTMLDivElement> {
  * at the front; a third piles them behind the newest, and a pointer, focus or
  * a press opens the pile. At most five. None leaves while a pointer or focus
  * is on them. Screen readers hear each one's words (a status), and Dismiss
- * closes one.
+ * closes one. A toast can carry one action (`{ action: { label: 'Undo',
+ * onPress } }`): a button after the words, and it stays at least 8 seconds.
  *
  * For work with no obvious place on the page: a save, a copy, a send. Not
  * for what is wrong with something typed: that goes under the field.
@@ -112,6 +113,16 @@ export default function ToastHost({ className, ...restProps }: ToastHostProps) {
               <div className={ classNames('toast', CONSTANT.CLASS_PREFIX) } data-tone={ item.tone }>
                 <span className="toast-mark" aria-hidden="true"><Icon name={ TOAST_ICON[item.tone] } className="toast-icon" /></span>
                 <p className="toast-message">{ item.message }</p>
+                { item.action ? (
+                  <button
+                    type="button"
+                    className={ classNames('toast-action', CONSTANT.CLASS_PREFIX) }
+                    tabIndex={ item.shown ? undefined : -1 }
+                    onClick={ (e) => { e.stopPropagation(); afterDismiss(e.currentTarget, e.detail === 0); toastStore.act(item.id); } }
+                  >
+                    { item.action.label }
+                  </button>
+                ) : null }
                 <button
                   type="button"
                   className={ classNames('toast-close', CONSTANT.CLASS_PREFIX) }

@@ -25,6 +25,17 @@ import { Button, Layout, toast } from '@nurvus/ui';
 </Layout>
 ```
 
+### One Action: Undo
+When the work can be taken back, the toast carries the way to do it: a second argument, `{ action: { label, onPress } }`, puts one button after the words. A press runs it and sends the toast away. Such a toast stays at least 8 seconds (`TOAST_ACTION_MS`), since there is something to read, reach and press, and screen readers hear "Undo available." after its words. One action only, in a word or two; never the only way to do it, because the toast leaves: keep the same action on the page (the Trash still holds the note). The page's one `ToastHost`, in the first example, shows these.
+```jsx
+import { Button, Layout, toast } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 }>
+  <Button type="secondary" icon="trash" onClick={ () => toast.success('Note moved to Trash', { action: { label: 'Undo', onPress: () => toast.info('Note restored') } }) }>Move to Trash</Button>
+  <Button type="secondary" onClick={ () => toast.error('Could not send.', { action: { label: 'Try Again', onPress: () => toast.success('Sent') } }) }>Send (Fails)</Button>
+</Layout>
+```
+
 ### Four Tones
 Success when it worked, info for a fact worth a second (a link copied, a filter on), warning when it worked with a catch, danger when it did not. The card is the same in every tone; only the icon and its disc take the color, and the words say it either way. For something that stays on the page, use a [Callout](#/Components/Callout). The page's one `ToastHost`, in the example above, shows these.
 ```jsx
