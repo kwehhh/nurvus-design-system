@@ -16,4 +16,13 @@
       border-bottom-right-radius: 0;
     }
   }
+
+  // Outline buttons that meet share one hairline. Each draws its edge inside itself (an inset shadow, so it keeps its
+  // size), which made two side by side a 2px line; the second of two leaves its left side out, at rest and pressed. A
+  // bevelled theme draws its own edges.
+  .#{$cls-prefix}.button[data-type="outline"] + .#{$cls-prefix}.button[data-type="outline"] {
+    $line: var(--nv-border-strong);
+    box-shadow: raised((inset -1px 0 0 $line, inset 0 1px 0 $line, inset 0 -1px 0 $line));
+    &:active { box-shadow: pressed((inset -1px 0 0 $line, inset 0 1px 0 $line, inset 0 -1px 0 $line)); }
+  }
 }

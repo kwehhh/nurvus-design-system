@@ -47,6 +47,31 @@ const buttons = options.map(([value, label, count]) => Button({
 document.getElementById('app').append(ButtonGroup({ role: 'group', 'aria-label': 'Filter runs by status', children: buttons }));
 ```
 
+### On a Tinted Page
+On a tinted page (`--nv-bg-alt`), where a grey `secondary` would melt into the page, the choices not taken are `outline`. Where two outline buttons meet they share one hairline.
+```jsx
+import React from 'react';
+import { Button, ButtonGroup } from '@nurvus/ui';
+
+function Range() {
+  const [range, setRange] = React.useState('7d');
+  const options = [['1d', '24 Hours'], ['7d', '7 Days'], ['30d', '30 Days'], ['all', 'All Time']];
+  return (
+    <div style={ { padding: 16, background: 'var(--nv-bg-alt)' } }>
+      <ButtonGroup role="group" aria-label="Time range">
+        { options.map(([value, label]) => (
+          <Button key={ value } size="small" type={ range === value ? 'primary' : 'outline' } aria-pressed={ range === value } onClick={ () => setRange(value) }>
+            { label }
+          </Button>
+        )) }
+      </ButtonGroup>
+    </div>
+  );
+}
+
+<Range />
+```
+
 ### Icon Buttons
 ```jsx
 import { Button, ButtonGroup, Icon, Layout } from '@nurvus/ui';
