@@ -141,7 +141,9 @@ async function emit(entries, { out, external, lib = null, minified = false }) {
   }
   for (const file of styles) write(target(file, '.css'), compileCss(file) + '\n');
   for (const file of data) {
-    const text = `export default ${fs.readFileSync(file, 'utf8').trim()};\n`;
+    // Without its "about" notes: they say what the numbers are to who edits the file, and a bundler can't drop them
+    // from a default export, so every app that imports a part reading the file would carry them.
+    const text = `export default ${JSON.stringify(JSON.parse(fs.readFileSync(file, 'utf8')), (k, v) => (k === 'about' && typeof v === 'string' ? undefined : v), 2)};\n`;
     const name = path.join(out, path.relative(src, file)) + '.js';
     graph.set(key(name), { js: [], css: [] });
     write(name, minified ? (await minify(text, TERSER)).code + '\n' : text);
