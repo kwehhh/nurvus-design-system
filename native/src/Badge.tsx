@@ -16,7 +16,7 @@ export interface BadgeProps extends Omit<ViewProps, 'children'> {
   max?: number;
   /** neutral: a quiet count after a label ("In progress 4"). accent, danger, success, warning or info: a filled count that asks to be seen (waiting, unread, done, held up). When it is pinned to something and you give no tone, it is danger; pinned and neutral, it is filled in the muted text colour. */
   tone?: BadgeTone;
-  /** A fill of your own, any colour, in place of a tone's. Its number is drawn in the page's colour, as on every filled status, so choose a fill that reads 4.5:1 against the page. */
+  /** A fill of your own, any colour, in place of a tone's. Its number is drawn in white, in every theme (a fixed fill needs a fixed colour on it, where a tone's changes with the theme), so choose a fill that reads 4.5:1 against white. */
   color?: string;
   /** What the number means, for screen readers ("3 unread messages"), when nothing beside it says so. Read instead of the bare number. */
   label?: string;
@@ -97,7 +97,7 @@ export default function Badge({ count, max = 99, tone, color, label, children, s
 
   const look = tone ?? (pinned ? 'danger' : 'neutral');
   const [fill, ink] =
-    color ? [color, colors.bg]
+    color ? [color, '#fff']
     : look === 'accent' ? [colors['accent-fill'], colors['on-accent']]
       : look === 'danger' ? [colors.danger, colors.bg]
         : look === 'success' ? [colors.success, colors.bg]

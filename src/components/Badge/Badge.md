@@ -8,7 +8,7 @@
 | Pinned, when the count has a status of its own | `success`, `warning`, `info` | Done, held up, or for your information, in that status's colour. The colour alone says nothing to some readers: say which in its `label`. |
 | Pinned, when it only counts | `neutral` | Filled in the muted text colour: a count that does not ask for you. |
 
-**Status, not colour.** A tone is named for what the count means (`danger`, `success`, `warning`, `info`, `neutral`), so each theme draws it in its own colours and every one is checked at 4.5:1. `color` takes a fill of your own in place of a tone's, for a count that belongs to something with a colour (a project, a calendar). Its number is drawn in the page's colour, as on every status, so the contrast is then yours to keep: choose a fill that reads 4.5:1 against the page.
+**Status, not colour.** A tone is named for what the count means (`danger`, `success`, `warning`, `info`, `neutral`), so each theme draws it in its own colours and every one is checked at 4.5:1. `color` takes a fill of your own in place of a tone's, for a count that belongs to something with a colour (a project, a calendar). A fill of your own does not change with the theme, so its number is drawn in white in every theme, and the contrast is then yours to keep: choose a fill that reads 4.5:1 against white.
 
 **Rules.** Numbers only (a word belongs in a [Tag](#/Components/Tag)). Past 99 it reads 99+. Give a `label` when nothing beside it says what the number means: a pinned badge on an icon with no text needs "2 unread messages", or a screen reader hears only "2". A pinned badge is ringed in the page's color; on another background (a Panel, a tinted bar) set `--badge-ring` to that color.
 

@@ -15,7 +15,7 @@ export interface BadgeProps extends ElementProps {
   max?: number;
   /** neutral: a quiet count after a label. accent, danger, success, warning or info: a filled count that asks to be seen. Pinned with no tone: danger; pinned and neutral: filled in the muted text colour. */
   tone?: BadgeTone;
-  /** A fill of your own, any CSS colour, in place of a tone's. Its number is drawn in the page's colour, as on every filled status, so choose a fill that reads 4.5:1 against the page. */
+  /** A fill of your own, any CSS colour, in place of a tone's. Its number is drawn in white, in every theme (a fixed fill needs a fixed colour on it, where a tone's changes with the theme), so choose a fill that reads 4.5:1 against white. */
   color?: string;
   /** What the number means, for screen readers ("3 unread messages"). */
   label?: string;

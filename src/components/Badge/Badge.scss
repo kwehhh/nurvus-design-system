@@ -51,10 +51,11 @@
     color: var(--nv-bg);
   }
 
-  // A fill of your own (`color`): the page's colour on it, as on every status. The contrast is the caller's to keep.
+  // A fill of your own (`color`): white on it in every theme, since the fill does not change with the theme as a
+  // tone's does. The contrast, against white, is the caller's to keep.
   &[data-tone="custom"] {
     background: var(--badge-fill);
-    color: var(--nv-bg);
+    color: #fff;
   }
 
   // Pinned and neutral: over an icon a see-through tint would show the icon's lines, so it is filled, in the muted
