@@ -195,7 +195,7 @@ export const COMPONENT_A11Y = {
   TransferCard: {
     meets: {
       '1.1.1': 'Its mark, or its picture (alt=""), is decoration, in a box hidden from screen readers: the name beside it says what it is.',
-      '1.3.1': 'The bar is a real progressbar named "Uploading Kitchen, before" or "Downloading …", with its value. The words under it say the same for the eye and are hidden from screen readers, so they hear it once.',
+      '1.3.1': 'The bar is a real progressbar named "Uploading Kitchen, before" or "Downloading …", or in your own words (barLabel) for work that is neither, with its value. The words under it say the same for the eye and are hidden from screen readers, so they hear it once.',
       '1.4.1': 'Done, failed or a warning is never the bar\'s color alone: the words say "Uploaded" or "Couldn\'t upload", and the mark turns to a check, an error sign or a warning sign.',
       '1.4.3': TEXT_CONTRAST,
       '1.4.11': 'Its mark is 3:1 or more against its own tile in every theme: the arrow in the accent, the check in the success green, the error sign in the danger color, the warning sign in the warning color.',
