@@ -32,6 +32,8 @@ $rolling-ease: $motion-rolling-number-roll-easing;
     overflow-x: visible;
     overflow-y: clip;
     pointer-events: none;
+    // Safari still wants its own name for this: without it a selection after a roll copied the old digit too ("109 selected").
+    -webkit-user-select: none;
     user-select: none;
   }
 

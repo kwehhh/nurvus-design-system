@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RollingNumber · selecting it</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<p id="line"></p>
+<script src="/dist/respawn.js"></script>
+<script>
+  // A count in a line of words ("9 selected"), then one more: window.roll() makes it 10. ?old: the drawn digits may be
+  // selected in Safari again, as before -webkit-user-select was set on them (the comparison that must fail there).
+  const count = nurvusRespawn.RollingNumber({ value: 9 });
+  window.count = count;
+  document.getElementById('line').append(count, ' selected');
+  window.roll = () => window.count.update({ value: 10 });
+  if (new URLSearchParams(location.search).has('old')) {
+    const style = document.createElement('style');
+    style.textContent = '.rolling-number-drawn { -webkit-user-select: text !important; }';
+    document.head.append(style);
+  }
+</script>
+</body>
+</html>
