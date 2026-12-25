@@ -12,7 +12,7 @@
       // says Not Found.) It runs above <title> on purpose: with no title yet, setting document.title makes one, and the
       // <title> below then comes second, so it never shows (a browser uses the first). Scripts off: that one names the tab.
       (function () {
-        var small = /^(a|an|and|as|at|by|for|in|of|on|or|the|to|with)$/;
+        var small = /^(a|an|and|as|at|by|for|from|in|of|on|or|the|to|with)$/;
         var parts = location.hash.replace(/^#!?\/?/, '').split('/').filter(Boolean).map(function (part) {
           try { return decodeURIComponent(part); } catch (e) { return part; }
         });

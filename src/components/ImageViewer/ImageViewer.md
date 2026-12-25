@@ -140,7 +140,7 @@ const pictures = PHOTOS.map((each, i) => {
   const button = document.createElement('button');
   button.type = 'button';
   button.setAttribute('aria-label', `Open: ${each.alt}`);
-  Object.assign(button.style, { padding: '0', border: '0', background: 'none', borderRadius: '12px', cursor: 'zoom-in' });
+  Object.assign(button.style, { padding: '0', border: '0', background: 'none', borderRadius: '12px', cursor: 'zoom-in', font: 'inherit' });
   button.append(img);
   button.addEventListener('click', () => viewer.update({ index: i }));
   return { button, img };
