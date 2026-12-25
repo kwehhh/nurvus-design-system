@@ -146,6 +146,7 @@ try {
     ['corners', 'Corners', 'Corners', ['Foundations', 'Corners'], 'Rounded corners: the scale, how they grow with size, nested corners (outer less the gap) and when the gap is bigger'],
     ['typography', 'Typography', 'Typography', ['Foundations', 'Typography'], 'Inter, the type scale, Text and Title'],
     ['proportion', 'Proportion', 'Proportion', ['Foundations', 'Proportion'], 'The golden ratio, heights from a line, the 8px grid\'s own ratios'],
+    ['card-grid', 'Card Grid', 'CardGrid', ['Foundations', 'Card grid'], 'A grid of cards from its width alone: as many 260 columns as fit, cards share the row, a cap (golden 421), two small columns on a phone, each card into the shortest column (cardGridColumns, cardGridPlaces)'],
     ['brand', 'Brand', 'Brand', ['Foundations', 'Brand'], 'The logo, its colors and letters, how it moves, the backgrounds'],
     ['motion', 'Motion', 'Motion', ['Foundations', 'Motion'], 'Animation: how each part comes and goes, its time and curve, and what less motion does'],
     ['writing', 'Writing', 'Writing', ['Patterns', 'Writing'], 'Word choices: Title Case, Remove not Delete, confirms, messages'],

@@ -1,0 +1,104 @@
+// Card Grid (CardGrid.jsx): windows drawn to scale by src/cardGrid.ts, and the tester. Theme roles only.
+
+.cg-window {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cg-window-page { fill: var(--nv-bg-alt); }
+.cg-window-pad { fill: var(--nv-border); }
+.cg-window-card { fill: var(--nv-accent-soft); stroke: var(--nv-accent); }
+
+.cg-window-box {
+  overflow: hidden;
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--8);
+}
+
+// Two windows side by side, to one scale: each figure is as wide as its window, up to the room there is.
+.cg-pair {
+  display: grid;
+  gap: var(--space--16);
+  margin: var(--space--16) 0;
+}
+
+.cg-fig {
+  margin: 0;
+  max-width: 568px;
+
+  .cg-window { border: 1px solid var(--nv-border); border-radius: var(--radius--8); box-sizing: border-box; }
+  figcaption { margin-top: var(--space--8); color: var(--nv-text-muted); font-size: 13px; }
+}
+
+.cg-pair-phone {
+  grid-template-columns: repeat(auto-fit, minmax(0, 320px));
+
+  .cg-fig { max-width: 320px; }
+}
+
+// The tester.
+.cg-tester { margin: var(--space--16) 0 var(--space--24); }
+
+.cg-controls {
+  display: grid;
+  gap: var(--space--16);
+  padding: var(--space--16);
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-surface);
+}
+
+.cg-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space--8);
+}
+
+.cg-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space--16);
+}
+
+.cg-rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space--16);
+  margin-top: var(--space--16);
+}
+
+@media (min-width: 60rem) {
+  .cg-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.cg-rule {
+  min-width: 0;
+  padding: var(--space--16);
+  border: 1px solid var(--nv-border);
+  border-radius: var(--radius--12);
+  background: var(--nv-surface);
+}
+
+.cg-rule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space--8);
+  margin-bottom: var(--space--8);
+}
+
+.cg-rule-name { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+
+.cg-facts {
+  min-height: 40px;
+  margin: var(--space--8) 0 var(--space--4);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--nv-text-muted);
+  font-variant-numeric: tabular-nums;
+
+  strong { color: var(--nv-text); }
+}
+
+.cg-note { margin: 0; font-size: 14px; line-height: 20px; color: var(--nv-text-muted); }

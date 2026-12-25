@@ -29,6 +29,7 @@ import ReportsPage from './pages/ReportsPage';
 import Loading from './pages/Loading';
 import Typography from './pages/Typography';
 import Proportion from './pages/Proportion';
+import CardGrid from './pages/CardGrid';
 import AnimatedType from './pages/AnimatedType';
 import Motion from './pages/Motion';
 import Brand from './pages/Brand';
@@ -89,6 +90,7 @@ function resolve(route) {
   if (section === 'Foundations' && name === 'Corners' && !kind) return { page: <Corners />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Typography' && !kind) return { page: <Typography />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Proportion' && !kind) return { page: <Proportion />, title: name, current: href('Foundations', name) };
+  if (section === 'Foundations' && name === 'Card grid' && !kind) return { page: <CardGrid />, title: 'Card Grid', current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Icons' && !kind) return { page: <Icons />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Brand' && !kind) return { page: <Brand />, title: name, current: href('Foundations', name) };
   // Every part that moves, drawn from src/styles/motion.json.

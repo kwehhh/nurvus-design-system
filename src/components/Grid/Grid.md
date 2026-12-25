@@ -13,7 +13,7 @@ import { Grid, Panel, Text } from '@nurvus/ui';
 ```
 
 ### As Many as Fit
-Or no count at all: `minItemWidth` fits as many columns as there is room for, each at least that wide, and they share what is left. Good for cards and galleries.
+Or no count at all: `minItemWidth` fits as many columns as there is room for, each at least that wide, and they share what is left. Good for cards and galleries. For cards of different heights, each placed in the shortest column, or for the same count as numbers (React Native), see [Card Grid](#/Foundations/Card%20grid).
 ```jsx
 import { Grid, Icon, Stack, Text } from '@nurvus/ui';
 

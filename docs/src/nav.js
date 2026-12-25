@@ -55,6 +55,7 @@ export function navSections(framework = 'react') {
         { name: 'Typography', href: href('Foundations', 'Typography'), hint: 'Inter, the type scale, Text and Title' },
         // 14 Dec 2026 (John: "add a spot on NURVUS"): the golden ratio, the grid's own ratios, others worth knowing.
         { name: 'Proportion', href: href('Foundations', 'Proportion'), hint: 'The golden ratio, heights from a line, the 8px grid\'s own ratios' },
+        { name: 'Card Grid', href: href('Foundations', 'Card grid'), hint: 'A grid of cards from its width alone: columns, card widths, a cap, two small columns on a phone, cards of different heights' },
         { name: 'Icons', href: href('Foundations', 'Icons'), hint: 'The NURVUS icon set, sized in em' },
         { name: 'Motion', href: href('Foundations', 'Motion'), hint: 'Animation: how each part comes and goes, its time and curve, and what less motion does' },
         { name: 'Animated Type', href: href('Foundations', 'Animated type'), hint: 'Variable weight, letter by letter, shine, neon' },
