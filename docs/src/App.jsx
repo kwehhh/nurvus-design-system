@@ -32,6 +32,7 @@ import AnimatedType from './pages/AnimatedType';
 import Brand from './pages/Brand';
 import Icons from './pages/Icons';
 import ThemeStudio from './pages/ThemeStudio';
+import BannerContrast from './pages/BannerContrast';
 import AccessibilityReport from './pages/AccessibilityReport';
 import RespawnGuide from './pages/RespawnGuide';
 import ReactGuide from './pages/ReactGuide';
@@ -59,6 +60,7 @@ function resolve(route) {
   // Guides that live under Themes. #/Guides/Applying a theme was the first address.
   if ((section === 'Themes' || section === 'Guides') && name === 'Applying a theme' && !kind) return { page: <ApplyingTheme />, title: 'Applying a Theme', current: href('Themes', name) };
   if (section === 'Themes' && name === 'Theme Studio' && !kind) return { page: <ThemeStudio />, title: name, current: href('Themes', name) };
+  if (section === 'Themes' && name === 'Banner contrast' && !kind) return { page: <BannerContrast />, title: 'Banner Contrast', current: href('Themes', name), anchor: false };
   if (section === 'Themes' && name === 'Accessibility report' && !kind) return { page: <AccessibilityReport />, title: 'Accessibility Report', current: href('Themes', name) };
   if (section === 'Patterns' && name === 'Writing' && !kind) return { page: <Writing />, title: name, current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Actions' && !kind) return { page: <Actions />, title: name, current: href('Patterns', name) };

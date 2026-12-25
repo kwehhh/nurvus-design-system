@@ -47,6 +47,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFCF7;
+  --nv-danger-wash: #FEECEB;
+  --nv-success-wash: #DEF9E3;
+  --nv-success-edge: #218A45;
+  --nv-info-wash: #E9F1FE;
   --nv-warning-wash: #FFEBC2;
   --nv-warning-edge: #D66C00;
 }

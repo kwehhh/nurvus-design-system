@@ -139,14 +139,85 @@ export function warningBox(colors) {
   return { wash: hexOfHsl((h + WARNING_WASH.turn) % 360, 1, WARNING_WASH.lightness), edge };
 }
 
+/** A #RRGGBB color in OKLCH: { L 0 to 1, C chroma (0 is grey), h hue 0 to 360 }. */
+const linear = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+export function oklchOf(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [16, 8, 0].map((shift) => linear(((n >> shift) & 255) / 255));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const bb = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return { L: 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, C: Math.hypot(a, bb), h: ((Math.atan2(bb, a) * 180) / Math.PI + 360) % 360 };
+}
+
+/** oklch(L C h) as #RRGGBB; a chroma the screen cannot show (sRGB) is lowered, 0.002 at a time, until it can. */
+export function hexOfOklch(L, C, h) {
+  const rad = (h * Math.PI) / 180;
+  for (let c = C; ; c -= 0.002) {
+    const a = Math.max(c, 0) * Math.cos(rad);
+    const b = Math.max(c, 0) * Math.sin(rad);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+    const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+    const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+    const rgb = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s];
+    if (c <= 0 || rgb.every((v) => v >= -0.0005 && v <= 1.0005)) {
+      return `#${rgb.map((v) => Math.round(Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * Math.max(v, 0) ** (1 / 2.4) - 0.055)) * 255).toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+    }
+  }
+}
+
 /**
- * Every derived token a theme gets, by name (without --nv-): the press tokens, raised, and a warning Callout's wash and
- * edge (warningBox). The theme CSS writes them
+ * A danger, success or info Callout's box. A tenth of a light theme's tone washed into white leaves almost no color
+ * in the fill (chroma 0.013 to 0.016 in Apollo White), so the three read as one grey family beside the amber warning.
+ * So a light theme's fill is worked out in OKLCH, where equal numbers look equally light and equally vivid:
+ *   light: the fill is the tone's hue at lightness 0.956 (never lighter than a step under the page) with chroma 0.03;
+ *          success takes 0.04, and a leaf green (hue 150) where the theme's success is a teal, which reads as blue
+ *          beside info. A success whose hue is already a leaf green (130 to 155) keeps its hue and its edge; a teal's
+ *          edge is the leaf green at lightness 0.56, chroma 0.14, darkened until it reads 3:1 on the page and a card.
+ *          Danger's and info's edge is the tone itself.
+ *   dark:  the tones are bright there and a tenth of one over the page already shows: unchanged.
+ * The icon stays the tone, and the words text; both are checked on the fill (checkPress).
+ */
+export const CALLOUT_FILL = { lightness: 0.956, underPage: 0.012, chroma: { danger: 0.03, info: 0.03, success: 0.04 } };
+export const SUCCESS_LEAF = { hue: 150, from: 130, to: 155, lightness: 0.56, chroma: 0.14 };
+export const CALLOUT_WASH_SHARE = 0.1;
+export function calloutBox(colors, tone) {
+  if (tone === 'warning') return warningBox(colors);
+  const { bg, surface, text } = colors;
+  const color = colors[tone];
+  if (!isHex(color) || !isHex(bg)) return null;
+  if (isHex(text) && luminance(bg) < luminance(text)) return { wash: mixHex(color, bg, CALLOUT_WASH_SHARE), edge: color };
+  const grounds = [bg, surface].filter(isHex);
+  let { h } = oklchOf(color);
+  let edge = color;
+  if (tone === 'success' && (h < SUCCESS_LEAF.from || h > SUCCESS_LEAF.to)) {
+    h = SUCCESS_LEAF.hue;
+    for (let L = SUCCESS_LEAF.lightness; L > 0.05; L -= 0.005) {
+      edge = hexOfOklch(L, SUCCESS_LEAF.chroma, h);
+      if (grounds.every((g) => contrast(edge, g) >= WARNING_EDGE_MIN)) break;
+    }
+  }
+  const L = Math.min(CALLOUT_FILL.lightness, oklchOf(bg).L - CALLOUT_FILL.underPage);
+  return { wash: hexOfOklch(L, CALLOUT_FILL.chroma[tone] || 0.03, h), edge };
+}
+
+/**
+ * Every derived token a theme gets, by name (without --nv-): the press tokens, raised, and each Callout tone's fill
+ * (danger-wash, success-wash, info-wash, warning-wash) with the two edges that are not the tone itself (success-edge,
+ * warning-edge): calloutBox, warningBox. The theme CSS writes them
  * after its roles (tools/build-tokens.js, Theme Studio's preview and its CSS), and @nurvus/native's themes carry them.
  */
 export function derivedTokens(colors) {
   const out = pressTokens(colors);
   if (isHex(colors.bg) && isHex(colors.surface)) out.raised = raisedOf(colors);
+  ['danger', 'success', 'info'].forEach((tone) => {
+    const box = calloutBox(colors, tone);
+    if (!box) return;
+    out[`${tone}-wash`] = box.wash;
+    if (tone === 'success') out['success-edge'] = box.edge;
+  });
   const box = warningBox(colors);
   if (box) { out['warning-wash'] = box.wash; out['warning-edge'] = box.edge; }
   return out;
@@ -214,14 +285,14 @@ export function checkPress(theme) {
   });
   // Callout: the words (text) on each tone's wash over the page, 4.5:1; the icon (the tone itself) on it, 3:1; the
   // edge on the page and on a card, 3:1.
-  const warn = warningBox(theme.colors);
   CALLOUT_TONES.filter((tone) => isHex(theme.colors[tone]) && isHex(theme.colors.bg) && isHex(theme.colors.text)).forEach((tone) => {
-    const wash = tone === 'warning' && warn ? warn.wash : mixHex(theme.colors[tone], theme.colors.bg, CALLOUT_WASH);
+    const box = calloutBox(theme.colors, tone);
+    const wash = box ? box.wash : mixHex(theme.colors[tone], theme.colors.bg, CALLOUT_WASH);
     const words = contrast(theme.colors.text, wash);
     rows.push({ token: 'text', against: `callout ${tone} wash`, ratio: words, min: 4.5, pass: words >= 4.5 });
     const icon = contrast(theme.colors[tone], wash);
     rows.push({ token: tone, against: `callout ${tone} wash (icon)`, ratio: icon, min: 3, pass: icon >= 3 });
-    const edge = tone === 'warning' && warn ? warn.edge : theme.colors[tone];
+    const edge = box ? box.edge : theme.colors[tone];
     GHOST_GROUNDS.filter((g) => isHex(theme.colors[g])).forEach((g) => {
       const shape = contrast(edge, theme.colors[g]);
       rows.push({ token: tone, against: `callout ${tone} edge on ${g}`, ratio: shape, min: 3, pass: shape >= 3 });

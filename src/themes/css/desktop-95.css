@@ -47,6 +47,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
+  --nv-danger-wash: #FEECE9;
+  --nv-success-wash: #E2F8DF;
+  --nv-success-edge: #005A00;
+  --nv-info-wash: #EAF1FE;
   --nv-warning-wash: #FFFBC2;
   --nv-warning-edge: #7F6100;
   --nv-font-sans: 'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

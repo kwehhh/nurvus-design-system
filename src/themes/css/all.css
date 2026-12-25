@@ -47,6 +47,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
+  --nv-danger-wash: #FEECEB;
+  --nv-success-wash: #DEF9E3;
+  --nv-success-edge: #218A45;
+  --nv-info-wash: #E9F1FE;
   --nv-warning-wash: #FFF0C2;
   --nv-warning-edge: #C77600;
 }
@@ -99,6 +103,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFCF7;
+  --nv-danger-wash: #FEECEB;
+  --nv-success-wash: #DEF9E3;
+  --nv-success-edge: #218A45;
+  --nv-info-wash: #E9F1FE;
   --nv-warning-wash: #FFEBC2;
   --nv-warning-edge: #D66C00;
 }
@@ -151,6 +159,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
+  --nv-danger-wash: #FEECE9;
+  --nv-success-wash: #DEF9E3;
+  --nv-success-edge: #218A45;
+  --nv-info-wash: #E9F1FE;
   --nv-warning-wash: #FFE3C2;
   --nv-warning-edge: #E9600C;
 }
@@ -203,6 +215,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
+  --nv-danger-wash: #FEE8E5;
+  --nv-success-wash: #DCF6E0;
+  --nv-success-edge: #218A45;
+  --nv-info-wash: #E5EFFF;
   --nv-warning-wash: #FFE3C2;
   --nv-warning-edge: #E65F0C;
 }
@@ -255,6 +271,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
+  --nv-danger-wash: #FEECE9;
+  --nv-success-wash: #E2F8DF;
+  --nv-success-edge: #005A00;
+  --nv-info-wash: #EAF1FE;
   --nv-warning-wash: #FFFBC2;
   --nv-warning-edge: #7F6100;
   --nv-font-sans: 'Pixelify Sans Variable', 'Pixelify Sans', 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -326,6 +346,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #191B2E;
+  --nv-danger-wash: #2C1D2F;
+  --nv-success-wash: #172A2A;
+  --nv-success-edge: #36DA57;
+  --nv-info-wash: #1E243A;
   --nv-warning-wash: #3A321F;
   --nv-warning-edge: #FFC500;
 }
@@ -378,6 +402,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #17181F;
+  --nv-danger-wash: #231619;
+  --nv-success-wash: #13201C;
+  --nv-success-edge: #5FD08A;
+  --nv-info-wash: #181927;
   --nv-warning-wash: #302817;
   --nv-warning-edge: #F5B83D;
 }
@@ -430,6 +458,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #17181F;
+  --nv-danger-wash: #231619;
+  --nv-success-wash: #13201C;
+  --nv-success-edge: #5FD08A;
+  --nv-info-wash: #0A2028;
   --nv-warning-wash: #302817;
   --nv-warning-edge: #F5B83D;
 }
@@ -482,6 +514,10 @@
   --nv-accent-press: #E5EFDF;
   --nv-danger-press: #000000;
   --nv-raised: #24172A;
+  --nv-danger-wash: #311728;
+  --nv-success-wash: #272527;
+  --nv-success-edge: #9BE564;
+  --nv-info-wash: #2B1D34;
   --nv-warning-wash: #3F2D29;
   --nv-warning-edge: #FFC857;
 }
@@ -534,6 +570,10 @@
   --nv-accent-press: #000000;
   --nv-danger-press: #000000;
   --nv-raised: #1C1230;
+  --nv-danger-wash: #2A122A;
+  --nv-success-wash: #1D2130;
+  --nv-success-edge: #7EE8C6;
+  --nv-info-wash: #1C1A35;
   --nv-warning-wash: #382B2A;
   --nv-warning-edge: #FFD166;
 }
