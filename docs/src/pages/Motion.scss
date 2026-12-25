@@ -1,0 +1,49 @@
+// Foundations › Motion. Spacing on the 8px grid's steps (4, 8, 12, 16, 24, 32, 48). Theme roles only.
+
+.mo-part { margin: 0 0 32px; }
+.mo-part .gd-h3 { margin: 24px 0 8px; }
+
+// Which components it is in: a label, then a chip for each, as a component page's other names.
+.mo-used { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+.mo-used-title { color: var(--nv-text-muted); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.mo-used a { display: inline-flex; border-radius: 6px; text-decoration: none; }
+.mo-used a:hover .nurvus.tag { border-color: var(--nv-accent); color: var(--nv-text); }
+.mo-used a:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+
+.mo-moves, .mo-reduced, .mo-others { margin: 0 0 8px; color: var(--nv-text-muted); }
+.mo-reduced strong { color: var(--nv-text); font-weight: 600; }
+.mo-others { margin-top: 12px; font-size: 14px; line-height: 20px; }
+
+// A phase: its curve and facts, then its demo. Two a row where there is room.
+.mo-phases { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 16px; }
+.mo-phase { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--nv-border); border-radius: 12px; background: var(--nv-surface); }
+.mo-phase-head { display: flex; align-items: flex-start; gap: 12px; }
+
+.mo-curve {
+  flex: none;
+  rect { fill: none; stroke: var(--nv-border); stroke-width: 1; }
+  path { fill: none; stroke: var(--nv-accent); stroke-width: 2; stroke-linecap: round; }
+}
+
+.mo-facts {
+  display: grid; gap: 4px; min-width: 0; margin: 0; font-size: 14px; line-height: 20px;
+  > div { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; }
+  dt { color: var(--nv-text-muted); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  code { font-size: 12px; }
+}
+.mo-ms { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+// The demo: a square on a stage, 96 tall, so a move of its own height stays inside.
+.mo-demo { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+.mo-stage {
+  display: flex; align-items: center; justify-content: center; height: 96px; overflow: hidden;
+  border-radius: 8px; background: var(--nv-bg-alt);
+  &[data-travel="true"] { justify-content: flex-start; padding: 0 12px; }
+}
+.mo-square { display: block; width: 32px; height: 32px; border-radius: 8px; background: var(--nv-accent); }
+.mo-demo-foot { display: flex; align-items: center; gap: 12px; min-height: 32px; }
+.mo-demo-note { color: var(--nv-text-muted); font-size: 12px; line-height: 16px; }
+
+.mo-table td { vertical-align: middle; }
+.mo-table .mo-curve { display: block; }

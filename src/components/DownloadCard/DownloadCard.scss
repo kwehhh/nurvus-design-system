@@ -1,10 +1,12 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/motion.scss";
 
 // Its speed and curve are src/download.ts's DOWNLOAD_SPEED_MS and DOWNLOAD_RISE, the toast's: keep them the same.
-$download-speed: 0.25s;
-$download-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-$download-rise: 16px;
+// The numbers are src/styles/motion.json's (floatCard), the one copy the Motion page lists and UploadCard shares.
+$download-speed: $motion-float-card-in-duration;
+$download-ease: $motion-float-card-in-easing;
+$download-rise: $motion-float-card-in-from-translate-px * 1px;
 
 // UploadCard's card: its own surface and edge, and the shadow of a thing that floats, so the content under it never
 // reads through. No pointer: it reports, and a click or a finger on the page under it still lands there.

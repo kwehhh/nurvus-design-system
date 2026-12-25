@@ -111,6 +111,27 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   pointer-events: none;
 }
 
+// Clear, in the same place once something is typed: 24 square (WCAG 2.5.8), its X 16.
+.dx-search-clear {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--nv-text-muted);
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover { background: var(--nv-surface-hover); color: var(--nv-text); }
+  &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 1px; }
+}
+
 .dx-search-list {
   position: absolute;
   top: calc(100% + 4px);
@@ -164,12 +185,7 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 }
 // How many components answer to the name: after a hairline, as an accessibility tag's level.
 .dx-called-count { margin-left: 8px; padding-left: 8px; border-left: 1px solid currentColor; font-weight: 600; font-variant-numeric: tabular-nums; }
-// The sidebar's filter (Sidebar.jsx), over the menu; the line under it when nothing matches.
-// It stays at the top as the menu scrolls (the menu is long, and a component's page opens it far down), on the
-// sidebar's own colour, out to its edges so no row shows beside it. Over the front page the sidebar is see-through,
-// so there it scrolls with the menu.
-.dx-nav-filter-bar { position: sticky; top: 0; z-index: 1; margin: -16px -12px 0; padding: 16px 12px 12px; background: var(--nv-bg-alt); }
-body:has(.dx-header[data-flow="true"]) .dx-nav-filter-bar { position: static; background: none; }
+// The side menu filtered by the header's search (Sidebar.jsx): the line in it when no page has the name.
 .dx-nav-none { margin: 0 0 12px; padding: 0 12px; color: var(--nv-text-muted); font-size: 14px; line-height: 20px; &:empty { display: none; } }
 .dx-search-empty { padding: 8px 10px; color: var(--nv-text-muted); font-size: 14px; }
 .dx-search-drawer { display: none; margin-bottom: 14px; }

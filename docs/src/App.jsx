@@ -29,6 +29,7 @@ import Loading from './pages/Loading';
 import Typography from './pages/Typography';
 import Proportion from './pages/Proportion';
 import AnimatedType from './pages/AnimatedType';
+import Motion from './pages/Motion';
 import Brand from './pages/Brand';
 import Icons from './pages/Icons';
 import ThemeStudio from './pages/ThemeStudio';
@@ -85,6 +86,8 @@ function resolve(route) {
   if (section === 'Foundations' && name === 'Proportion' && !kind) return { page: <Proportion />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Icons' && !kind) return { page: <Icons />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Brand' && !kind) return { page: <Brand />, title: name, current: href('Foundations', name) };
+  // Every part that moves, drawn from src/styles/motion.json.
+  if (section === 'Foundations' && name === 'Motion' && !kind) return { page: <Motion />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Animated type' && !kind) return { page: <AnimatedType />, title: 'Animated Type', current: href('Foundations', name) };
   // Choices for the owner to review (round 8); local dev server only (round 11).
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
@@ -183,6 +186,9 @@ export default function App() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
+  // What is typed in the header's search also filters the side menu (Sidebar.jsx): one field, two views of what it
+  // found. On a phone the header has no search (it is at the drawer's top, over the menu), so nothing filters there.
+  const [navQuery, setNavQuery] = React.useState('');
   const navShown = phone ? menuOpen : !collapsed;
   const { page, isolated, title, current, framework: pageFramework, anchor } = resolve(route);
   // The front page (Crown, round 11): the header goes see-through over it.
@@ -206,10 +212,10 @@ export default function App() {
 
   return (
     <>
-      <Header navShown={ navShown } phone={ phone } onMenu={ toggleNav } flow={ flow } />
+      <Header navShown={ navShown } phone={ phone } onMenu={ toggleNav } flow={ flow } onQuery={ setNavQuery } />
       <div className="dx-layout">
         { /* The drawer always slides; on a desktop only when the button or ⌘B moves it, never on a page change. */ }
-        <Sidebar current={ current } framework={ framework } open={ navShown } filter={ !phone } animate={ phone || nav.slide } onClose={ () => setMenuOpen(false) } onNavigate={ () => setMenuOpen(false) } />
+        <Sidebar current={ current } framework={ framework } open={ navShown } query={ phone ? '' : navQuery } animate={ phone || nav.slide } onClose={ () => setMenuOpen(false) } onNavigate={ () => setMenuOpen(false) } />
         <main className="dx-main" ref={ mainRef }>
           <div className="dx-main-grid" data-anchor={ anchor === false ? 'none' : undefined }>
             { page }

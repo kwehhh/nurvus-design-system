@@ -1,6 +1,12 @@
 // Styles for Tooltip (React and Respawn: same markup). Inverted colors (the
 // theme's text as the background), so it stands out in every theme.
 @import "../../styles/variables.scss";
+@import "../../styles/motion.scss";
+
+// How the bubble comes and goes: src/styles/motion.json (tooltip), the one copy the Motion page lists.
+$tooltip-speed: $motion-tooltip-show-duration;
+$tooltip-ease: $motion-tooltip-show-easing;
+$tooltip-shift: $motion-tooltip-show-from-translate-px * 0.0625rem;
 
 $tooltip-gap: 0.5rem;
 
@@ -28,8 +34,8 @@ $tooltip-gap: 0.5rem;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translate(-50%, -0.25rem);
-    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s 0.15s;
+    transform: translate(-50%, $tooltip-shift);
+    transition: opacity $tooltip-speed $tooltip-ease, transform $tooltip-speed $tooltip-ease, visibility 0s $tooltip-speed;
 
     // A bridge over the gap, so the pointer can move onto the tooltip.
     &::before {
@@ -47,12 +53,12 @@ $tooltip-gap: 0.5rem;
     visibility: visible;
     pointer-events: auto;
     transform: translate(-50%, 0);
-    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s 0s;
+    transition: opacity $tooltip-speed $tooltip-ease, transform $tooltip-speed $tooltip-ease, visibility 0s 0s;
   }
 
-  &[data-align="start"] .tooltip-bubble { left: 0; transform: translate(0, -0.25rem); }
+  &[data-align="start"] .tooltip-bubble { left: 0; transform: translate(0, $tooltip-shift); }
   &[data-align="start"][data-open="true"] .tooltip-bubble { transform: none; }
-  &[data-align="end"] .tooltip-bubble { left: auto; right: 0; transform: translate(0, -0.25rem); }
+  &[data-align="end"] .tooltip-bubble { left: auto; right: 0; transform: translate(0, $tooltip-shift); }
   &[data-align="end"][data-open="true"] .tooltip-bubble { transform: none; }
 
   &[data-placement="top"] .tooltip-bubble {

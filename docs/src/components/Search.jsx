@@ -1,5 +1,5 @@
 import React from 'react';
-import { Kbd } from '@nurvus/ui';
+import { Icon, Kbd } from '@nurvus/ui';
 import { navSections } from '../nav';
 import { getFramework } from '../framework';
 import { href } from '../router';
@@ -57,9 +57,13 @@ function Highlight({ text, query }) {
  * Enter to open, Esc to close. ⌘K / Ctrl+K focuses it from anywhere (only the
  * header one listens: `shortcut`). No single-key shortcut such as "/": WCAG
  * 2.1.4 needs one to be possible to turn off, and a key with ⌘ / Ctrl is exempt.
+ *
+ * `onQuery` hears what is typed, as it is typed, and '' when it is cleared (Esc, the Clear button, or a page
+ * opened from the list): the header's search filters the side menu with it, so one field does both jobs.
  */
-export default function Search({ id = 'dx-search', shortcut = false, onNavigate, className = '', inDrawer = false }) {
-  const [query, setQuery] = React.useState('');
+export default function Search({ id = 'dx-search', shortcut = false, onNavigate, onQuery, className = '', inDrawer = false }) {
+  const [query, setQueryOnly] = React.useState('');
+  const setQuery = (next) => { setQueryOnly(next); if (onQuery) onQuery(next); };
   const [open, setOpen] = React.useState(false);
   const [active, setActive] = React.useState(0);
   const input = React.useRef(null);
@@ -140,6 +144,12 @@ export default function Search({ id = 'dx-search', shortcut = false, onNavigate,
         onKeyDown={ onKeyDown }
       />
       { shortcut && !query && <Kbd className="dx-search-kbd" keys={ [MAC ? '⌘' : 'Ctrl', 'K'] } aria-hidden="true" /> }
+      { query ? (
+        // mousedown keeps the field's focus, so the list does not flicker shut; the click clears and stays in the field.
+        <button type="button" className="dx-search-clear" aria-label="Clear search" onMouseDown={ (e) => e.preventDefault() } onClick={ () => { setQuery(''); setActive(0); input.current.focus(); } }>
+          <Icon name="close" />
+        </button>
+      ) : null }
       <ul id={ listId } className="dx-search-list" role="listbox" aria-label="Pages" hidden={ !expanded }>
         { results.map((page, i) => (
           <li

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, Sidebar as NurvusSidebar, TextField } from '@nurvus/ui';
+import { Menu, Sidebar as NurvusSidebar } from '@nurvus/ui';
 import { navSections } from '../nav';
 import { matchKeyword } from '../lib/keywords';
 import Search from './Search';
@@ -45,10 +45,13 @@ const menuSections = (framework) => navSections(framework).map((s) => ({
  * header's menu button or ⌘B); on a phone it is a drawer with the search at
  * its top.
  *
- * On a desktop a small field at its top, which stays there as the menu scrolls, filters the menu as it is typed in: by a page's name, or by another name a
- * component is known by. The filtered menu is a second Menu, every section open; the whole one waits hidden behind it
- * with its sections as the reader left them, and is back when the field is cleared. A phone's drawer has the search in
- * that place, which finds components by the same names, so it has no second field.
+ * On a desktop the header's search filters the menu as it is typed in (`query`): by a page's name, or by another name
+ * a component is known by. One field does both: its list offers the best eight to open with Enter, and the menu
+ * shows every page it found, in place. The menu has no field of its own, because two fields that find the same pages
+ * make the reader choose between them. The filtered menu is a second Menu, every section open; the whole one waits
+ * hidden behind it with its sections as the reader left them, and is back when the search is cleared. A phone's
+ * drawer has the search at its top, over the menu; its list covers the menu while it is typed in, so the menu under
+ * it is left whole.
  */
 /**
  * The page you are on, in sight: opened from a link (design.nurvus.ai/#/Components/DownloadCard), the menu marked
@@ -70,10 +73,7 @@ function useCurrentInSight(current, open) {
         if (!box) return;
         const b = box.getBoundingClientRect();
         const r = item.getBoundingClientRect();
-        // The filter stays at the menu's top as it scrolls: a row under it is not in sight.
-        const bar = box.querySelector('.dx-nav-filter-bar');
-        const top = b.top + (bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0);
-        if (r.top >= top && r.bottom <= b.bottom) return;
+        if (r.top >= b.top && r.bottom <= b.bottom) return;
         box.scrollTop += r.top - b.top - (b.height - r.height) / 2;
       });
     });
@@ -81,10 +81,10 @@ function useCurrentInSight(current, open) {
   }, [current, open]);
 }
 
-export default function Sidebar({ current, framework, open, animate, filter = true, onClose, onNavigate }) {
+export default function Sidebar({ current, framework, open, animate, query = '', onClose, onNavigate }) {
   const sections = React.useMemo(() => menuSections(framework), [framework]);
-  const [typed, setTyped] = React.useState('');
-  const q = filter ? typed.trim().toLowerCase() : '';
+  const typed = query;
+  const q = typed.trim().toLowerCase();
   const found = React.useMemo(() => (q ? keepSections(sections, q) : null), [sections, q]);
   useCurrentInSight(current, open);
   return (
@@ -99,21 +99,6 @@ export default function Sidebar({ current, framework, open, animate, filter = tr
     >
       <div className="dx-sidebar-body">
         <Search id="dx-search-drawer" className="dx-search-drawer" onNavigate={ onNavigate } inDrawer />
-        { filter ? (
-          <div className="dx-nav-filter-bar">
-            <TextField
-              className="dx-nav-filter"
-              type="search"
-              size="small"
-              label="Filter the menu"
-              hideLabel
-              icon="search"
-              placeholder="Filter: popup, toast"
-              value={ typed }
-              onChange={ (e) => setTyped(e.target.value) }
-            />
-          </div>
-        ) : null }
         <p className="dx-nav-none" role="status">{ found && !found.length ? `No page is called “${typed.trim()}”.` : '' }</p>
         { found && found.length ? (
           <Menu

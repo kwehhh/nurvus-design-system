@@ -33,6 +33,7 @@ $motion-progress-slide-in-in-view-bottom-margin: 0.08;
 // sheet
 $motion-sheet-move-duration: 0.3s;
 $motion-sheet-move-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-sheet-move-from-translate-y: 100%;
 $motion-sheet-drag-start-px: 8;
 $motion-sheet-drag-close-fraction: 0.25;
 $motion-sheet-drag-close-px: 96;
@@ -51,3 +52,55 @@ $motion-theme-toggle-turn-degrees: 90;
 $motion-theme-toggle-turn-scale: 0.5;
 $motion-theme-toggle-fade-duration: 0.3s;
 $motion-theme-toggle-fade-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
+$motion-theme-toggle-fade-from-opacity: 0;
+// tooltip
+$motion-tooltip-show-duration: 0.15s;
+$motion-tooltip-show-easing: ease;
+$motion-tooltip-show-from-opacity: 0;
+$motion-tooltip-show-from-translate-px: -4;
+$motion-tooltip-hide-duration: 0.15s;
+$motion-tooltip-hide-easing: ease;
+$motion-tooltip-hide-to-opacity: 0;
+$motion-tooltip-hide-to-translate-px: -4;
+// dropdown
+$motion-dropdown-show-duration: 0.15s;
+$motion-dropdown-show-easing: ease;
+$motion-dropdown-show-from-opacity: 0;
+$motion-dropdown-show-from-translate-px: -4;
+$motion-dropdown-show-from-scale: 0.98;
+$motion-dropdown-hide-duration: 0.15s;
+$motion-dropdown-hide-easing: ease;
+$motion-dropdown-hide-to-opacity: 0;
+$motion-dropdown-hide-to-translate-px: -4;
+$motion-dropdown-hide-to-scale: 0.98;
+// toast
+$motion-toast-rise-duration: 0.25s;
+$motion-toast-rise-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-toast-rise-from-opacity: 0;
+$motion-toast-rise-from-translate-y: 100%;
+$motion-toast-rise-from-translate-px: 24;
+$motion-toast-leave-duration: 0.25s;
+$motion-toast-leave-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-toast-leave-to-opacity: 0;
+$motion-toast-leave-to-translate-y: 100%;
+$motion-toast-leave-to-translate-px: 24;
+// floatCard
+$motion-float-card-in-duration: 0.25s;
+$motion-float-card-in-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-float-card-in-from-opacity: 0;
+$motion-float-card-in-from-translate-px: 16;
+$motion-float-card-out-duration: 0.25s;
+$motion-float-card-out-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-float-card-out-to-opacity: 0;
+$motion-float-card-out-to-translate-px: 8;
+$motion-float-card-hold-duration: 1.5s;
+// sidebar
+$motion-sidebar-slide-duration: 0.25s;
+$motion-sidebar-slide-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+// skeleton
+$motion-skeleton-sheen-duration: 3.2s;
+$motion-skeleton-sheen-easing: cubic-bezier(0.4, 0, 0.2, 1);
+$motion-skeleton-sheen-loop: true;
+$motion-skeleton-breathe-duration: 3s;
+$motion-skeleton-breathe-easing: ease-in-out;
+$motion-skeleton-breathe-loop: true;

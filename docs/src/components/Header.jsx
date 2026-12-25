@@ -69,7 +69,7 @@ export function useLatestVersion() {
  * `navShown`: whether the navigation is showing (the sidebar on a desktop, the
  * drawer on a phone); the button toggles it.
  */
-export default function Header({ onMenu, navShown, phone, flow = false }) {
+export default function Header({ onMenu, navShown, phone, flow = false, onQuery }) {
   const version = useLatestVersion();
   // See-through over the front page (round 11, under review): solid again once the page scrolls.
   const [scrolled, setScrolled] = React.useState(false);
@@ -106,7 +106,7 @@ export default function Header({ onMenu, navShown, phone, flow = false }) {
           <Wordmark />
         </a>
       </div>
-      <Search id="dx-search" shortcut className="dx-search-header" />
+      <Search id="dx-search" shortcut className="dx-search-header" onQuery={ onQuery } />
       <div className="dx-header-tools">
         { version && (
           <a className="nv-version-link" href={ NPM_URL } target="_blank" rel="noopener noreferrer" title="Latest @nurvus/ui on npm">

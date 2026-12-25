@@ -1105,7 +1105,7 @@ export const NOTES = {
   Anchor: 'Follows the scrolling in place (the element stays the same); update({ current }) sets the section from code.',
   Dropdown: 'Opening, closing and choosing change it in place; choosing calls the action\'s onSelect.',
   DropZone: 'Watches the element it returns for dragged files; update({ disabled, label… }) rebuilds it.',
-  UploadCard: 'update({ percent, name, more… }) changes it in place, so its status stays the same node: the percent alone says nothing new; the next name or count is said once.',
+  UploadCard: 'update({ percent, name, more… }) changes it in place, so its status stays the same node: the percent alone says nothing new; the next name or count is said once. update({ done: true }) fills it, holds 1.5 seconds and takes it away, then onGone.',
   DownloadCard: 'update({ received, total, done… }) changes it in place, card and status the same elements. done: true holds it 1.5 seconds, then it fades and calls onGone: take it off the page there.',
   FullPageModal: 'Mount it on document.body. update({ visible }) animates it in or out and keeps the same element.',
   HistoryList: 'A click calls onJump(step). Move the current step with update({ index }).',

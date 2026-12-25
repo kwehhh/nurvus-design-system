@@ -3,6 +3,7 @@
 // we have them all usable.. they are all good..". Before that, 14 Dec, of the 1px SkeletonRow: "our skeleton rows look
 // terrible... needs to be taller... like button or content size.. and animated.. and some transparencies...".
 @import "../../styles/variables.scss";
+@import "../../styles/motion.scss";
 
 // The element is the room the thing takes (a line of text is its whole line); the block is drawn in it by ::before,
 // a line's 4 above and below left clear, so lines stack as text does (24 + 24, nothing collapses) and nothing moves
@@ -51,13 +52,13 @@
     background-size: 18rem 100%;
     background-attachment: fixed;
     background-position: -18rem 0;
-    animation: nurvus-skeleton-sheen 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation: nurvus-skeleton-sheen $motion-skeleton-sheen-duration $motion-skeleton-sheen-easing infinite;
   }
 
   // The pulse: the whole block (its band too) breathes from itself to 70% of itself and back every 3 s, subtle (John,
   // 15 Dec 2026, of the pulse: "at 3s or 6s, it needs to be really subtle"; he picked 3 s).
   &[data-look="pulse"],
-  &[data-look="combined"] { animation: nurvus-skeleton-breathe 3s ease-in-out infinite; }
+  &[data-look="combined"] { animation: nurvus-skeleton-breathe $motion-skeleton-breathe-duration $motion-skeleton-breathe-easing infinite; }
 }
 
 @keyframes nurvus-skeleton-sheen {

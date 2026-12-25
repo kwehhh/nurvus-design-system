@@ -2,8 +2,9 @@
 @import "../../styles/tokens.scss";
 @import "../../styles/closeGrow.scss";
 
-$toast-speed: 0.25s;
-$toast-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+// src/styles/motion.json (toast), the one copy the Motion page lists. closeGrow.scss brings motion.scss.
+$toast-speed: $motion-toast-rise-duration;
+$toast-ease: $motion-toast-rise-easing;
 
 // At the foot of the screen, centred, up to 448 wide. --toast-bottom lifts it
 // over a tab bar or a pinned action bar, so it never covers the control that

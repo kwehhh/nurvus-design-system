@@ -4,9 +4,11 @@
 // nothing squashes or re-wraps. Fast out, gentle settle, 250ms (NavToggle's
 // own motion). On a phone it is a drawer over the page with a backdrop.
 @import "../../styles/variables.scss";
+@import "../../styles/motion.scss";
 
-$sidebar-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-$sidebar-speed: 0.25s;
+// src/styles/motion.json (sidebar.slide), the one copy the Motion page lists.
+$sidebar-ease: $motion-sidebar-slide-easing;
+$sidebar-speed: $motion-sidebar-slide-duration;
 
 // The frame holds the column and its backdrop and adds no box of its own,
 // so the column is a direct child of the app's layout (a grid or a flex row).

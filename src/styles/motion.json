@@ -1,5 +1,5 @@
 {
-  "about": "NURVUS's motion, the one copy: how a part moves when it comes and goes. tools/build-tokens.js writes it into src/styles/motion.scss ($motion-*) for the web's CSS; React Native copies it by machine (native/build.mjs) and runs the same numbers with Animated. Times in ms; easing a cubic-bezier's four numbers; translateY a fraction of the part's own height (0.4 is 40%); scale and opacity as CSS has them.",
+  "about": "NURVUS's motion, the one copy: how a part moves when it comes and goes. tools/build-tokens.js writes it into src/styles/motion.scss ($motion-*) for the web's CSS; React Native copies it by machine (native/build.mjs) and runs the same numbers with Animated. Times in ms; easing a cubic-bezier's four numbers; translateY a fraction of the part's own height (0.4 is 40%); scale and opacity as CSS has them. Each part's docs says, for the Motion page (Foundations › Motion, drawn from this file): which components it is in (used), what moves (moves) and what happens when the device asks for less motion (reduced); the build skips it. translatePx is a move in px on top of translateY, down when positive.",
   "modal": {
     "about": "A Modal (centred over a dimmed page) opens by growing from 60% of its size, starting 40% of its own height lower and see-through, in 0.3s on Sheet's curve; it leaves lightly, sinking 12% and shrinking to 90% as it fades, in 0.2s, ease-in. The dimmed page fades in and out with it, in the same times. When the device asks for less motion: a fade alone, 0.15s in and 0.1s out. From WordMe.sh's account panel (John, 19 Dec 2026: \"I want the modal to be like 60% size and about 40% vertically down from loading.. the loading speed is good\"; then, of it: \"motion looks perfect... lets make this the default for NURVUS\").",
     "in": {
@@ -33,6 +33,14 @@
     "reducedMotion": {
       "inMs": 150,
       "outMs": 100
+    },
+    "docs": {
+      "name": "Modal",
+      "used": [
+        "Modal"
+      ],
+      "moves": "The card grows from 60% of its size, from 40% of its own height lower, and fades in. It leaves lightly: it sinks 12%, shrinks to 90% and fades. The dimmed page fades with it.",
+      "reduced": "A fade alone: 0.15s in, 0.1s out."
     }
   },
   "badge": {
@@ -66,6 +74,14 @@
     "reducedMotion": {
       "inMs": 150,
       "outMs": 150
+    },
+    "docs": {
+      "name": "Badge",
+      "used": [
+        "Badge"
+      ],
+      "moves": "A count pinned to an icon fades in and grows from half its size when it first shows, and leaves the same way when it goes back to 0. A new number does not move it.",
+      "reduced": "It fades in place, in and out."
     }
   },
   "progress": {
@@ -91,6 +107,16 @@
         "share": 0.18,
         "bottomMargin": 0.08
       }
+    },
+    "docs": {
+      "name": "Progress",
+      "used": [
+        "Progress",
+        "DownloadCard",
+        "UploadCard"
+      ],
+      "moves": "The bar glides to each new share, quick to start, so it keeps up with its words. With slideIn it starts at 0 and slides to its value the first time it is on screen, once.",
+      "reduced": "Neither: the bar is at its value."
     }
   },
   "sheet": {
@@ -102,7 +128,10 @@
         0.8,
         0.2,
         1
-      ]
+      ],
+      "from": {
+        "translateY": 1
+      }
     },
     "drag": {
       "startPx": 8,
@@ -112,6 +141,14 @@
       "flickWindowMs": 100,
       "resist": 0.2,
       "resistPx": 8
+    },
+    "docs": {
+      "name": "Sheet",
+      "used": [
+        "Sheet"
+      ],
+      "moves": "A bottom Sheet rises from the foot of the screen and drops away; the dimmed page fades with it. After a drag that did not close it, it settles back on the same curve.",
+      "reduced": "It is there, or gone, at once."
     }
   },
   "close": {
@@ -125,6 +162,17 @@
         1
       ],
       "scale": 1.25
+    },
+    "docs": {
+      "name": "Close button",
+      "used": [
+        "Button",
+        "Callout",
+        "ToastHost",
+        "TextField"
+      ],
+      "moves": "The X of a close button grows to 1.25 of its size under the pointer or the keyboard, and goes back the same way. Only the icon moves: the button keeps its box.",
+      "reduced": "Nothing moves."
     }
   },
   "themeToggle": {
@@ -147,7 +195,199 @@
         0.1,
         0.25,
         1
+      ],
+      "from": {
+        "opacity": 0
+      }
+    },
+    "docs": {
+      "name": "ThemeToggle",
+      "used": [
+        "ThemeToggle"
+      ],
+      "moves": "The sun and moon swap by turning: the one that leaves turns a quarter circle, shrinks to half its size and fades out; the other turns in, growing, and fades in. The fade is shorter than the turn, so the two are never both solid.",
+      "reduced": "They swap at once."
+    }
+  },
+  "tooltip": {
+    "about": "A Tooltip's bubble fades in and settles 4px into its place, in 0.15s, and leaves the same way. Short, because it answers a pointer: it must not lag the hand. When the device asks for less motion it shows and hides at once.",
+    "docs": {
+      "name": "Tooltip",
+      "used": [
+        "Tooltip"
+      ],
+      "moves": "The bubble fades in and settles 4px into its place, and leaves the same way. Short, so it never lags the pointer.",
+      "reduced": "It shows and hides at once."
+    },
+    "show": {
+      "ms": 150,
+      "easing": "ease",
+      "from": {
+        "opacity": 0,
+        "translatePx": -4
+      }
+    },
+    "hide": {
+      "ms": 150,
+      "easing": "ease",
+      "to": {
+        "opacity": 0,
+        "translatePx": -4
+      }
+    }
+  },
+  "dropdown": {
+    "about": "A Dropdown's popup fades in, drops 4px into place and grows from 98% of its size, from the corner it hangs from, in 0.15s; it leaves the same way. When the device asks for less motion it opens and closes at once.",
+    "docs": {
+      "name": "Dropdown",
+      "used": [
+        "Dropdown"
+      ],
+      "moves": "The popup fades in, drops 4px into place and grows from 98% of its size, from the corner it hangs from. It leaves the same way.",
+      "reduced": "It opens and closes at once."
+    },
+    "show": {
+      "ms": 150,
+      "easing": "ease",
+      "from": {
+        "opacity": 0,
+        "translatePx": -4,
+        "scale": 0.98
+      }
+    },
+    "hide": {
+      "ms": 150,
+      "easing": "ease",
+      "to": {
+        "opacity": 0,
+        "translatePx": -4,
+        "scale": 0.98
+      }
+    }
+  },
+  "toast": {
+    "about": "A toast rises from below the foot of the screen (its own height and 24px more) and fades in, in 0.25s, fast out with a gentle settle; it leaves the way it came. The pile it sits in changes height on the same curve. When the device asks for less motion it fades in place.",
+    "docs": {
+      "name": "Toast",
+      "used": [
+        "ToastHost"
+      ],
+      "moves": "A toast rises from below the foot of the screen and fades in; it leaves the way it came. The cards behind it move to their places on the same curve.",
+      "reduced": "It fades in place, without rising."
+    },
+    "rise": {
+      "ms": 250,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "from": {
+        "opacity": 0,
+        "translateY": 1,
+        "translatePx": 24
+      }
+    },
+    "leave": {
+      "ms": 250,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "to": {
+        "opacity": 0,
+        "translateY": 1,
+        "translatePx": 24
+      }
+    }
+  },
+  "floatCard": {
+    "about": "A card that floats over the page while something comes down or goes up (DownloadCard; UploadCard with animate) rises 16px and fades in, in 0.25s on the toast's curve. Done, it stays 1.5s (holdMs), long enough to see it finish and short enough not to sit over the page, then fades out dropping back 8px. When the device asks for less motion it fades without moving.",
+    "docs": {
+      "name": "Floating card",
+      "used": [
+        "DownloadCard",
+        "UploadCard"
+      ],
+      "moves": "The card rises 16px and fades in. Done, it stays 1.5 seconds, long enough to see it finish, then fades out, dropping back 8px.",
+      "reduced": "It fades in and out without moving."
+    },
+    "in": {
+      "ms": 250,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "from": {
+        "opacity": 0,
+        "translatePx": 16
+      }
+    },
+    "out": {
+      "ms": 250,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "to": {
+        "opacity": 0,
+        "translatePx": 8
+      }
+    },
+    "holdMs": 1500
+  },
+  "sidebar": {
+    "about": "A Sidebar slides shut and open in 0.25s, fast out with a gentle settle: on a desktop the column closes to nothing while its contents, kept at their full width, slide a little and fade; on a phone the drawer slides over the page and the dimmed page fades. When the device asks for less motion it is open, or shut, at once.",
+    "docs": {
+      "name": "Sidebar",
+      "used": [
+        "Sidebar",
+        "NavToggle"
+      ],
+      "moves": "On a desktop the column closes to nothing while its contents, kept whole, slide a little and fade. On a phone the drawer slides over the page and the dimmed page fades. The menu button changes shape in the same time.",
+      "reduced": "It is open, or shut, at once."
+    },
+    "slide": {
+      "ms": 250,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
       ]
+    }
+  },
+  "skeleton": {
+    "about": "A Skeleton's sheen crosses it every 3.2s, and its pulse breathes from itself to 70% and back every 3s: slow and faint, so a waiting page is calm. Both loop. When the device asks for less motion, neither runs.",
+    "docs": {
+      "name": "Skeleton",
+      "used": [
+        "Skeleton"
+      ],
+      "moves": "A band of light crosses the block, or the block breathes to 70% of itself and back. Slow and faint, so a waiting page stays calm. Both repeat.",
+      "reduced": "Neither runs: the block is still."
+    },
+    "sheen": {
+      "ms": 3200,
+      "easing": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "loop": true
+    },
+    "breathe": {
+      "ms": 3000,
+      "easing": "ease-in-out",
+      "loop": true
     }
   }
 }

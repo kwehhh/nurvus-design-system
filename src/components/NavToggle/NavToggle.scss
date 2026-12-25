@@ -1,9 +1,11 @@
 // Styles for NavToggle (React and Respawn: same markup). Every shape is a
 // transition of the same parts, so a change is one smooth motion.
 @import "../../styles/variables.scss";
+@import "../../styles/motion.scss";
 
-$nav-ease: cubic-bezier(0.2, 0.8, 0.2, 1); // fast out, gentle settle (250ms)
-$nav-speed: 0.25s;
+// Fast out, gentle settle (250ms): the Sidebar's, src/styles/motion.json (sidebar.slide).
+$nav-ease: $motion-sidebar-slide-easing;
+$nav-speed: $motion-sidebar-slide-duration;
 $bar-gap: 0.375rem; // 6px at the default text size: the bars sit 0, 6 and 12px down
 
 .#{$cls-prefix}.nav-toggle {

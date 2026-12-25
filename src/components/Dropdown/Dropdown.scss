@@ -1,9 +1,12 @@
 // Styles for Dropdown (React and Respawn: same markup). The popup opens
 // under the button like Select's list.
 @import "../../styles/variables.scss";
+@import "../../styles/motion.scss";
 @import "../../styles/wings.scss";
 
-$dropdown-speed: 0.15s;
+// src/styles/motion.json (dropdown), the one copy the Motion page lists.
+$dropdown-speed: $motion-dropdown-show-duration;
+$dropdown-ease: $motion-dropdown-show-easing;
 
 .#{$cls-prefix}.dropdown {
   position: relative;
@@ -44,9 +47,9 @@ $dropdown-speed: 0.15s;
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-0.25rem) scale(0.98);
+    transform: translateY($motion-dropdown-show-from-translate-px * 0.0625rem) scale($motion-dropdown-show-from-scale);
     transform-origin: top left;
-    transition: opacity $dropdown-speed ease, transform $dropdown-speed ease, visibility 0s $dropdown-speed;
+    transition: opacity $dropdown-speed $dropdown-ease, transform $dropdown-speed $dropdown-ease, visibility 0s $dropdown-speed;
   }
 
   &[data-align="end"] .dropdown-popup { left: auto; right: 0; transform-origin: top right; }
@@ -55,7 +58,7 @@ $dropdown-speed: 0.15s;
     opacity: 1;
     visibility: visible;
     transform: none;
-    transition: opacity $dropdown-speed ease, transform $dropdown-speed ease, visibility 0s 0s;
+    transition: opacity $dropdown-speed $dropdown-ease, transform $dropdown-speed $dropdown-ease, visibility 0s 0s;
   }
 
   // 4 all round (19 Dec 2026, John: "set to 4 all round"): the popup's own 4 is all the room above a first row, as at

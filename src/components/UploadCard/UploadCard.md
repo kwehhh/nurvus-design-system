@@ -36,6 +36,78 @@ import { Layout, UploadCard } from '@nurvus/ui';
 </Layout>
 ```
 
-Screen readers hear "Uploading Front door. 2 more waiting." when it starts and when the next one does, not every percent. Its status is on the page empty first and gets the words a moment later, in the same place for as long as the card is up: some screen readers skip a status that arrives already holding words. The bar inside is a progressbar with its value, for anyone who asks. Nothing on the card can be pressed: put Cancel or Retry on the page.
+### An Icon, Coming and Going
+Three things it does only when asked, so a card already on a page stays as it is.
 
-Its twin for the other way: [DownloadCard](#/Components/DownloadCard), which rises in, fills, says it is done for 1.5 seconds and fades away.
+- `icon`: with no `thumbnail`, a mark at its start: the upload arrow in the accent, then a check in the success green.
+- `animate`: it rises 16 and fades in when it is put on the page, and fades out when it goes, as [DownloadCard](#/Components/DownloadCard) does. With less motion asked for, it fades without moving.
+- `done`: the bar fills, the words say "Uploaded the file", and it **stays 1.5 seconds**, long enough to see it finish, then goes and calls `onGone`: take it off the page there. `visible={ false }` takes it away at once.
+
+```jsx
+import React from 'react';
+import { Button, Layout, UploadCard } from '@nurvus/ui';
+
+function TryIt() {
+  const [percent, setPercent] = React.useState(-1);
+  React.useEffect(() => {
+    if (percent < 0 || percent >= 100) return undefined;
+    const timer = setTimeout(() => setPercent((p) => Math.min(100, p + 10)), 120);
+    return () => clearTimeout(timer);
+  }, [percent]);
+  return (
+    <Layout itemSpacing={ 16 } style={ { position: 'relative', maxWidth: 420, minHeight: 140 } }>
+      <Button type="secondary" icon="upload" disabled={ percent >= 0 } onClick={ () => setPercent(0) }>Upload</Button>
+      { percent >= 0 ? (
+        <UploadCard
+          name="Quote, March.pdf"
+          percent={ percent }
+          icon
+          animate
+          done={ percent >= 100 }
+          onGone={ () => setPercent(-1) }
+          style={ { position: 'absolute', left: 0, right: 0, bottom: 0, width: 'auto' } }
+        />
+      ) : null }
+    </Layout>
+  );
+}
+
+<TryIt />
+```
+
+```js respawn
+import { Button, Layout, UploadCard } from '@nurvus/ui/respawn';
+
+const box = Layout({ itemSpacing: 16, style: { position: 'relative', maxWidth: '420px', minHeight: '140px' } });
+const start = Button({
+  type: 'secondary',
+  icon: 'upload',
+  children: 'Upload',
+  onClick: () => {
+    start.disabled = true;
+    let percent = 0;
+    const card = UploadCard({
+      name: 'Quote, March.pdf',
+      icon: true,
+      animate: true,
+      style: { position: 'absolute', left: '0', right: '0', bottom: '0', width: 'auto' },
+      // Gone: off the page, and the button back.
+      onGone: () => { card.remove(); start.disabled = false; },
+    });
+    box.append(card);
+    const step = () => {
+      percent = Math.min(100, percent + 10);
+      card.update({ percent, done: percent >= 100 });
+      if (percent < 100) setTimeout(step, 120);
+    };
+    setTimeout(step, 120);
+  },
+});
+box.append(start);
+
+document.getElementById('app').append(box);
+```
+
+Screen readers hear "Uploading Front door. 2 more waiting." when it starts and when the next one does, and "Uploaded Front door." once it is `done`, not every percent. Its status is on the page empty first and gets the words a moment later, in the same place for as long as the card is up: some screen readers skip a status that arrives already holding words. The bar inside is a progressbar with its value, for anyone who asks. Nothing on the card can be pressed: put Cancel or Retry on the page.
+
+Its twin for the other way: [DownloadCard](#/Components/DownloadCard), which always rises in, fills, says it is done for 1.5 seconds and fades away, and reports a download that failed.

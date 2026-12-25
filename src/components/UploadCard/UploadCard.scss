@@ -1,5 +1,12 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/motion.scss";
+
+// With animate it comes and goes as DownloadCard does: src/styles/motion.json (floatCard), the one copy.
+$upload-speed: $motion-float-card-in-duration;
+$upload-ease: $motion-float-card-in-easing;
+$upload-rise: $motion-float-card-in-from-translate-px * 1px;
+$upload-drop: $motion-float-card-out-to-translate-px * 1px;
 
 // Over the page, so its own surface and edge, and Tooltip's shadow for a thing
 // that floats: the content under it must not read through. No pointer: it
@@ -18,6 +25,35 @@
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
   color: var(--nv-text);
   pointer-events: none;
+
+  // Going (done and its 1.5 seconds over, or taken away): not seen. Without animate, at once.
+  &[data-state="leaving"] { opacity: 0; }
+
+  // animate: it rises and fades in when it is put on the page (a keyframe from below), and fades out dropping back.
+  &[data-animate="true"] {
+    animation: nurvus-upload-in $upload-speed $upload-ease backwards;
+    transition: opacity $upload-speed $upload-ease, transform $upload-speed $upload-ease;
+
+    &[data-state="leaving"] { transform: translateY($upload-drop); }
+  }
+
+  // icon: DownloadCard's mark, a plain tile the size of the picture; only its icon takes a color. Going up: the arrow
+  // in the accent. Done: a check in the success green, the full bar's own.
+  .upload-card-mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: corner($--radius--8);
+    background: var(--nv-surface-hover);
+    color: var(--nv-accent);
+
+    &[data-done="true"] { color: var(--nv-success); }
+
+    .#{$cls-prefix}.icon { width: 1.25rem; height: 1.25rem; }
+  }
 
   .upload-card-thumb {
     position: relative;
@@ -76,5 +112,26 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
     border: 0;
+  }
+}
+
+@keyframes nurvus-upload-in {
+  from {
+    opacity: 0;
+    transform: translateY($upload-rise);
+  }
+}
+
+@keyframes nurvus-upload-fade-in {
+  from { opacity: 0; }
+}
+
+// It fades without moving when the system asks for less motion.
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.upload-card[data-animate="true"] {
+    animation-name: nurvus-upload-fade-in;
+    transition: opacity $upload-speed linear;
+
+    &[data-state="leaving"] { transform: none; }
   }
 }
