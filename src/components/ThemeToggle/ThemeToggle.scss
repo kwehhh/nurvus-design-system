@@ -1,0 +1,37 @@
+// Styles for ThemeToggle (React and Respawn: same markup): a ghost Button, square, its sun and moon one over the other.
+// The fill under the pointer and pressed, the focus ring and the hold ring are the Button's own; only the swap is here.
+@import "../../styles/variables.scss";
+// How the two swap: src/styles/motion.json, themeToggle (the one copy; React Native runs the same numbers).
+@import "../../styles/motion.scss";
+
+$turn: $motion-theme-toggle-turn-degrees * 1deg;
+
+.#{$cls-prefix}.theme-toggle.button[data-size] {
+  // A square of its size's height, the icons stacked in the middle.
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 1;
+  padding: 0;
+
+  .theme-toggle-sun,
+  .theme-toggle-moon {
+    grid-area: 1 / 1;
+    transition:
+      transform $motion-theme-toggle-turn-duration $motion-theme-toggle-turn-easing,
+      opacity $motion-theme-toggle-fade-duration $motion-theme-toggle-fade-easing;
+  }
+
+  // Day: the sun; the moon waits a quarter turn back, half its size, see-through.
+  .theme-toggle-moon { opacity: 0; transform: rotate(-$turn) scale($motion-theme-toggle-turn-scale); }
+
+  // Night: the sun turns on and out, the moon turns in.
+  &[aria-checked="true"] .theme-toggle-sun { opacity: 0; transform: rotate($turn) scale($motion-theme-toggle-turn-scale); }
+  &[aria-checked="true"] .theme-toggle-moon { opacity: 1; transform: none; }
+}
+
+// Less motion: they swap at once.
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.theme-toggle.button[data-size] .theme-toggle-sun,
+  .#{$cls-prefix}.theme-toggle.button[data-size] .theme-toggle-moon { transition: none; }
+}

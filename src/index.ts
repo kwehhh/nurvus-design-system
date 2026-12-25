@@ -54,6 +54,8 @@ export { default as Tooltip } from './components/Tooltip/Tooltip';
 export type { TooltipProps } from './components/Tooltip/Tooltip';
 export { default as NavToggle } from './components/NavToggle/NavToggle';
 export type { NavToggleProps, NavToggleMorph } from './components/NavToggle/NavToggle';
+export { default as ThemeToggle } from './components/ThemeToggle/ThemeToggle';
+export type { ThemeToggleProps } from './components/ThemeToggle/ThemeToggle';
 export { modKey } from './tooltip';
 export { default as Menu } from './components/Menu/Menu';
 export type { MenuProps, MenuListProps, MenuTreeProps, MenuTreeItem, MenuItem, MenuSection, MenuKind, MenuSize } from './components/Menu/Menu';

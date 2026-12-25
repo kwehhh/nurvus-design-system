@@ -170,6 +170,8 @@ const CASES = [
   ['ImageFallback icon only', (L) => <L.ImageFallback iconOnly />],
   ['ImageFallback with its own words', (L) => <L.ImageFallback label="Image not available (offline?)" />],
   ...['small', 'medium', 'large'].map((size) => [`ThemeSwatch ${size}`, (L) => <L.ThemeSwatch size={ size } theme="tokyo-neon" />]),
+  ...['mini', 'small', 'medium', 'large', 'extra-large'].map((size) => [`ThemeToggle ${size}`, (L) => <L.ThemeToggle size={ size } dark={ false } />]),
+  ['ThemeToggle night, its icons at 20', (L) => <L.ThemeToggle dark iconSize={ 20 } />],
   ['ThemeSwatch a fan of three', (L) => <L.ThemeSwatch size="large" theme={ ['apollo-white', 'paper', 'outworld'] } />],
   // ColorSwatch (21 Dec 2026, WordMe.sh's note colours): looked inside (each dot, its edge, the chosen one's ring and tick).
   ['ColorSwatch, a note\'s colours', (L) => <L.ColorSwatch label="Note colour" defaultValue="sun" options={ NOTE_COLOURS } />, { deep: true }],

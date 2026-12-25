@@ -68,6 +68,10 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  ThemeToggle: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   ColorSwatch: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },

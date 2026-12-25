@@ -126,5 +126,28 @@
       ],
       "scale": 1.25
     }
+  },
+  "themeToggle": {
+    "about": "A ThemeToggle's sun and moon swap by turning: the one that leaves turns a quarter circle on, shrinks to half its size and fades out; the one that arrives turns in from a quarter circle back, growing from half its size, and fades in. The turn and the size take 0.5s, fast out with a gentle settle (Sheet's curve); the fade 0.3s, so the two are never both solid. The sun leaves clockwise and the moon arrives the same way, and back, as a day goes round. The button itself does not move: its box, its reach and its wash stay. When the device asks for less motion, they swap at once.",
+    "turn": {
+      "ms": 500,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "degrees": 90,
+      "scale": 0.5
+    },
+    "fade": {
+      "ms": 300,
+      "easing": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ]
+    }
   }
 }

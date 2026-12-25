@@ -26,6 +26,7 @@ import './components/ImageFallback/ImageFallback.scss';
 import './components/Island/Island.scss';
 import './components/Tooltip/Tooltip.scss';
 import './components/NavToggle/NavToggle.scss';
+import './components/ThemeToggle/ThemeToggle.scss';
 import './components/Select/Select.scss';
 import './components/Panel/Panel.scss';
 import './components/Progress/Progress.scss';

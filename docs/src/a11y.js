@@ -598,6 +598,17 @@ export const COMPONENT_A11Y = {
     },
     note: 'Not a control: in a choice, the OptionCard around it is the target, takes the focus, and its title names the theme.',
   },
+  ThemeToggle: {
+    meets: {
+      '1.4.11': 'The sun and the moon are drawn in the text color: 4.5:1 or more in every theme.',
+      '2.1.1': 'A native <button>: Tab reaches it, Enter and Space switch it. What a hold opens (onHold) must also open another way: a key, a menu or a page.',
+      '2.3.3': 'The sun and the moon swap at once, with no turn, when the system asks for less motion.',
+      '2.4.7': 'A 2px accent ring on keyboard focus.',
+      '2.5.8': '32 by 32 pixels by default, and never under 24 (mini).',
+      '4.1.2': 'A switch (role="switch") named "Dark mode" (or your label) that says on or off (aria-checked); the two icons are hidden from screen readers, so only the name and the state are read.',
+    },
+    note: 'Its name stays the same on both sides: the state says which is on. A name that changed with the side ("Switch to light") would read as on and off of two different things.',
+  },
   Title: {
     meets: {
       '1.3.1': 'Real headings (<h1> to <h6>), so the page\'s outline is there for screen readers.',

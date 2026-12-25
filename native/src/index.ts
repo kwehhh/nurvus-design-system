@@ -35,6 +35,8 @@ export { default as ImageFallback } from './ImageFallback';
 export type { ImageFallbackProps, ImageFallbackSize } from './ImageFallback';
 export { default as ThemeSwatch } from './ThemeSwatch';
 export type { ThemeSwatchProps, ThemeSwatchSize } from './ThemeSwatch';
+export { default as ThemeToggle } from './ThemeToggle';
+export type { ThemeToggleProps } from './ThemeToggle';
 export { default as ColorSwatch } from './ColorSwatch';
 export type { ColorSwatchOption, ColorSwatchProps } from './ColorSwatch';
 export { default as OptionCard } from './OptionCard';

@@ -339,38 +339,12 @@ body:has(.dx-header[data-flow="true"]) .dx-nav-filter-bar { position: static; ba
 }
 
 
-// The header's Day / Night switch (ThemeSwitcher.jsx, round 11): Apollo White
-// and the sun by day, Tokyo Neon and the moon by night; the two turn and swap.
-// A NURVUS Button since 19 Dec 2026 (its onHold opens every theme): these win over its ghost small look.
+// The header's Day / Night switch is @nurvus/ui's ThemeToggle (ThemeSwitcher.jsx): its square, its sun and moon and
+// their turn and swap are the component's own. The header's alone: under the pointer the icon takes the accent, as the
+// NavToggle at the other end does, and the two keep the line an icon draws on a page (2 on its 24 grid).
 .nurvus.button.dx-theme-toggle[data-size] {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 10px;
-  color: var(--nv-text);
-  cursor: pointer;
-
-  // The fill is the ghost Button's own: 8% hovered, 14% pressed. Only the icon's colour is this switch's.
   &:hover { color: var(--nv-accent); }
-  &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
-
-  .nurvus.icon {
-    grid-area: 1 / 1;
-    width: 20px;
-    height: 20px;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s ease;
-  }
-
-  .dx-theme-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
-  &[aria-checked="true"] .dx-theme-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
-  &[aria-checked="true"] .dx-theme-moon { opacity: 1; transform: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nurvus.button.dx-theme-toggle[data-size] .nurvus.icon { transition: none; }
+  .nurvus.icon { stroke-width: 2; }
 }
 
 // Text for screen readers only (e.g. the theme's name in the icon button).

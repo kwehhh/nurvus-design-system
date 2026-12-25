@@ -56,6 +56,7 @@
     "Text": ["paragraph", "body", "caption", "typography", "copy", "span"],
     "TextField": ["input", "text input", "textbox", "textarea", "form field", "search field", "password"],
     "ThemeSwatch": ["theme picker", "theme preview", "color scheme", "theme chooser", "palette"],
+    "ThemeToggle": ["dark mode", "light switch", "day night", "theme switch", "appearance", "sun moon", "color scheme", "night mode"],
     "TimeField": ["time picker", "timepicker", "time input", "clock", "hour picker"],
     "Timeline": ["activity feed", "changelog", "history", "thread", "event list", "audit log"],
     "Title": ["heading", "headline", "h1", "header", "display type", "typography"],

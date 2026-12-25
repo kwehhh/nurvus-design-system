@@ -44,3 +44,10 @@ $motion-sheet-drag-resist-px: 8;
 $motion-close-grow-duration: 0.24s;
 $motion-close-grow-easing: cubic-bezier(0.2, 0, 0, 1);
 $motion-close-grow-scale: 1.25;
+// themeToggle
+$motion-theme-toggle-turn-duration: 0.5s;
+$motion-theme-toggle-turn-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-theme-toggle-turn-degrees: 90;
+$motion-theme-toggle-turn-scale: 0.5;
+$motion-theme-toggle-fade-duration: 0.3s;
+$motion-theme-toggle-fade-easing: cubic-bezier(0.25, 0.1, 0.25, 1);
