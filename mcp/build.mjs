@@ -147,10 +147,16 @@ try {
     ['typography', 'Typography', 'Typography', ['Foundations', 'Typography'], 'Inter, the type scale, Text and Title'],
     ['proportion', 'Proportion', 'Proportion', ['Foundations', 'Proportion'], 'The golden ratio, heights from a line, the 8px grid\'s own ratios'],
     ['brand', 'Brand', 'Brand', ['Foundations', 'Brand'], 'The logo, its colors and letters, how it moves, the backgrounds'],
+    ['motion', 'Motion', 'Motion', ['Foundations', 'Motion'], 'Animation: how each part comes and goes, its time and curve, and what less motion does'],
     ['writing', 'Writing', 'Writing', ['Patterns', 'Writing'], 'Word choices: Title Case, Remove not Delete, confirms, messages'],
     ['actions', 'Actions', 'Actions', ['Patterns', 'Actions'], 'Where buttons go: the way out first, the action at the end; removes, confirms, sheets; 8 between buttons in a row'],
     ['loading', 'Loading', 'Loading', ['Patterns', 'Loading'], 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader'],
     ['add-slot', 'Add Slot', 'AddSlot', ['Patterns', 'Add slot'], 'A dashed + the size of a thumbnail, right after the pictures it adds to'],
+    // A page file that holds several pages names the one it means after a #.
+    ['copy-field', 'Copy Field', 'MotionPatterns#CopyFieldPattern', ['Patterns', 'Copy field'], 'A link or code to take away: read-only, the copy button inside the field, Copied for 1.5 s'],
+    ['expand-from-origin', 'Expand from Origin', 'MotionPatterns#ExpandFromOrigin', ['Patterns', 'Expand from origin'], 'A panel grows out of the card that was pressed and shrinks back into it (Modal and ImageViewer openFrom)'],
+    ['float-up', 'Float Up', 'MotionPatterns#FloatUpPattern', ['Patterns', 'Float up'], 'Content rises 28px into place as it fades in, once: sections scrolled to, a tab\'s content'],
+    ['grow-from-the-button', 'Grow from the Button', 'MotionPatterns#PopFromButton', ['Patterns', 'Grow from the button'], 'A menu or popover grows from 65% out of its button and shrinks back; not a Tooltip'],
     ['choose-a-theme', 'Choose a Theme', 'ChooseTheme', ['Patterns', 'Choose a theme'], 'Each theme drawn in its own colors, Surprise me, and what happens'],
     ['account-panel', 'Account Panel', 'AccountPanel', ['Patterns', 'Account panel'], 'Who, what they use, how it looks, what\'s coming, then the ways out'],
     ['sign-in', 'Sign In', 'SignIn', ['Patterns', 'Sign in'], 'A bar lined up with one card; every alert in one place above Email; one button. Or a sign-in link first, no card (FieldRun)'],
@@ -172,8 +178,9 @@ try {
       globalThis.getComputedStyle = () => ({ getPropertyValue: (n) => vars[n] || '' });
     }
     try {
-      const mod = await vite.ssrLoadModule(`/src/pages/${file}.jsx`);
-      const html = renderToStaticMarkup(React.createElement(mod.default));
+      const [pageFile, pageName = 'default'] = file.split('#');
+      const mod = await vite.ssrLoadModule(`/src/pages/${pageFile}.jsx`);
+      const html = renderToStaticMarkup(React.createElement(mod[pageName]));
       guides.push({ id, title, summary, url: page(...route), text: htmlToText(html) });
     } catch (error) {
       failed.push(`${id}: ${String(error.message || error).split('\n')[0]}`);
