@@ -41,7 +41,8 @@ const stage = spawn({
 document.getElementById('app').append(stage);
 ```
 
-For the whole page, NURVUS's own `setTheme` and `currentTheme` do the work (each theme's CSS must be loaded: `import '@nurvus/ui/themes/tokyo-neon.css'`):
+### For the Whole Page
+The switch only says which side to go to. To turn the whole page, NURVUS's own `setTheme` and `currentTheme` do the work in one line (each theme's CSS must be loaded: `import '@nurvus/ui/themes/tokyo-neon.css'`).
 ```jsx static
 import React from 'react';
 import { ThemeToggle, currentTheme, setTheme } from '@nurvus/ui';
