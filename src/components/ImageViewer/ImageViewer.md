@@ -567,7 +567,7 @@ document.getElementById('app').append(
 ```
 
 ### A Surface to Draw On
-The viewer can frame something that is not a photo: a canvas people draw on, with the same bar, zoom, percent and keys. Two things make it one. `blankPicture(width, height)` is a picture with nothing in it, of that many pixels: give it as `src` and the viewer frames a surface of that size, which your layers fill. `press="layers"` hands the presses on the picture to those layers, so a canvas gets its own `pointerdown`, `pointermove` and `pointerup` and the viewer neither zooms nor moves by them; the wheel and a pinch still zoom where the pointer is, and the bar, the keys and the minimap work as ever. A canvas among the layers is as big as the picture, so a press's `offsetX` and `offsetY` are the picture's own pixels at any zoom, and a line 6 wide stays 6 of the drawing's pixels. Zoomed in, a drag has to mean one thing: offer Draw and Move in `controls` and switch `press` between `'layers'` and `'viewer'`. With no canvas of your own under the pointer, `picturePoint(view, fit, x, y)` gives the same point from the rules alone (`fitPicture`, `zoomAt` and the rest are exported, with no DOM in them, and `@nurvus/native` has the same ones for a phone).
+The viewer can frame something that is not a photo: a canvas people draw on, with the same bar, zoom, percent and keys. Two things make it one. `blankPicture(width, height)` is a picture with nothing in it, of that many pixels: give it as `src` and the viewer frames a surface of that size, which your layers fill. `press="layers"` hands the presses on the picture to those layers, so a canvas gets its own `pointerdown`, `pointermove` and `pointerup` and the viewer neither zooms nor moves by them; the wheel and a pinch still zoom where the pointer is, and the bar, the keys and the minimap work as ever. A canvas among the layers is as big as the picture, so a press's `offsetX` and `offsetY` are the picture's own pixels at any zoom, and a line 6 wide stays 6 of the drawing's pixels. Zoomed in, a drag has to mean one thing: offer Draw and Move in `controls` and switch `press` between `'layers'` and `'viewer'`. On a touch screen two fingers pinch and move the picture in either mode (one finger is still your layer's): when a second finger lands the viewer takes over and the stage carries `data-pinching`, so end the stroke under way when a `pointerdown` arrives that is not the primary one. `onViewChange` tells a layer that draws itself where the picture is now (how many screen px one of its px is, its left and top in the stage, its size, the zoom of Fit): a canvas can draw again at that scale and stay sharp at any zoom. `tools` puts buttons of your own at the end of the bar, before Keys and Close: a primary Done. With no canvas of your own under the pointer, `picturePoint(view, fit, x, y)` gives the same point from the rules alone: `fitPicture`, `zoomAt`, `pinchView`, the zoom slider's and the percent's rules (`zoomSliderRange`, `zoomSliderAt`, `zoomOfSlider`, `percentOf`, `parseZoomPercent`) and the rest are exported, with no DOM in them, and `@nurvus/native` has the same ones for a phone.
 ```jsx
 import React from 'react';
 import { Button, ImageViewer, SegmentedControl, blankPicture } from '@nurvus/ui';
@@ -616,6 +616,7 @@ const Draw = () => {
         onClose={ () => setIndex(null) }
         label="Drawing"
         press={ press }
+        tools={ <Button size="small" onClick={ () => setIndex(null) }>Done</Button> }
         controls={ <SegmentedControl size="small" label="A drag on the drawing" value={ press } onChange={ setPress } options={ TOOLS } /> }
       >
         <canvas ref={ paper } width={ W } height={ H } aria-label="The drawing" onPointerDown={ down } onPointerMove={ move } onPointerUp={ up } onPointerCancel={ up } />
@@ -671,6 +672,7 @@ const viewer = ImageViewer({
   index: null,
   onClose: () => viewer.update({ index: null }),
   label: 'Drawing',
+  tools: Button({ size: 'small', onClick: () => viewer.update({ index: null }), children: 'Done' }),
   children: canvas,
 });
 

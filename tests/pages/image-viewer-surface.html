@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImageViewer · a surface to draw on</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="/vendor/react/react.production.min.js"></script>
+<script src="/vendor/react-dom/react-dom.production.min.js"></script>
+<script>window.react = window.React; window['react-dom'] = window.ReactDOM; // the names dist/index.js asks for</script>
+<script src="/dist/index.js"></script>
+<script src="/dist/respawn.js"></script>
+<script>
+  // A drawing in the viewer's frame: a blank picture of 1200 × 800, a canvas over it that takes the presses
+  // (press="layers"), a Done button in the bar (tools), and every place the picture is drawn at kept in window.views
+  // (onViewChange). ?react: the React viewer; else the Respawn one. window.strokes counts what the canvas was given.
+  const W = 1200; const H = 800;
+  const REACT = new URLSearchParams(location.search).has('react');
+  window.views = []; window.strokes = { down: 0, move: 0, points: [] }; window.done = 0;
+  const onViewChange = (view) => window.views.push(view);
+  const down = (e) => { window.strokes.down += 1; window.strokes.points.push([Math.round(e.offsetX), Math.round(e.offsetY)]); };
+  const move = () => { window.strokes.move += 1; };
+  window.addEventListener('error', (e) => console.error(e.message));
+  if (REACT) {
+    const h = React.createElement;
+    const images = [{ src: ui.blankPicture(W, H), alt: 'A drawing' }];
+    ReactDOM.render(h(ui.ImageViewer, {
+      images, index: 0, label: 'Drawing', press: 'layers', onViewChange, onClose: () => {},
+      tools: h(ui.Button, { size: 'small', onClick: () => { window.done += 1; } }, 'Done'),
+    }, h('canvas', { width: W, height: H, onPointerDown: (e) => down(e.nativeEvent), onPointerMove: move })), document.getElementById('app'));
+  } else {
+    const r = nurvusRespawn;
+    const canvas = r.spawn({ tag: 'canvas', width: W, height: H });
+    canvas.addEventListener('pointerdown', down);
+    canvas.addEventListener('pointermove', move);
+    document.getElementById('app').append(r.ImageViewer({
+      images: [{ src: r.blankPicture(W, H), alt: 'A drawing' }], index: 0, label: 'Drawing', press: 'layers', onViewChange, onClose: () => {},
+      tools: r.Button({ size: 'small', onClick: () => { window.done += 1; }, children: 'Done' }),
+      children: canvas,
+    }));
+  }
+  // Fingers, as the browser reports them: pointer events of type touch on whatever is under them.
+  window.finger = (type, id, x, y) => {
+    const target = document.elementFromPoint(x, y) || document.querySelector('.image-viewer-stage');
+    (type === 'pointerdown' ? target : document.querySelector('.image-viewer-stage canvas')).dispatchEvent(
+      new PointerEvent(type, { pointerType: 'touch', pointerId: id, isPrimary: id === 1, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true }));
+  };
+</script>
+</body>
+</html>

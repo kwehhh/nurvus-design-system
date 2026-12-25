@@ -13,6 +13,9 @@ const ROOTS = {
   // React for the React components' pages: the one NURVUS is built and tested with (its devDependency), as UMD files.
   '/vendor/react/': path.resolve(HERE, '..', '..', 'node_modules', 'react', 'umd'),
   '/vendor/react-dom/': path.resolve(HERE, '..', '..', 'node_modules', 'react-dom', 'umd'),
+  // React 18, the tests' own (tests/package.json), with its development build: StrictMode runs every effect twice there.
+  '/vendor/react-18/': path.resolve(HERE, '..', 'node_modules', 'react-18', 'umd'),
+  '/vendor/react-dom-18/': path.resolve(HERE, '..', 'node_modules', 'react-dom-18', 'umd'),
 };
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const port = Number(process.argv[2] || 4296);

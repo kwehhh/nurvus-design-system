@@ -148,6 +148,13 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     .image-viewer-subtitle { display: none; }
   }
 
+  // Your own buttons at the end of the tools (`tools`): their box takes no room, so they sit in the row as the others do.
+  .image-viewer-own-tools {
+    display: contents;
+
+    &[hidden] { display: none; }
+  }
+
   .image-viewer-stage {
     position: relative;
     flex: 1;

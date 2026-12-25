@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImageViewer in React StrictMode · stress</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="/vendor/react-18/react.development.js"></script>
+<script src="/vendor/react-dom-18/react-dom.development.js"></script>
+<script>window.react = window.React; window['react-dom'] = window.ReactDOM; // the names dist/index.js asks for</script>
+<script src="/dist/index.js"></script>
+<script>
+  // An app as a dev server runs it: React 18's development build inside StrictMode, which mounts every part, takes its
+  // effects away and runs them again. A picture on the page opens the viewer, which grows out of it (openFrom).
+  // ?no-strict: the same page without StrictMode, to compare. window.ghosts counts the flying copies of the picture:
+  // how many were ever made, and the most on the page at once.
+  const h = React.createElement;
+  const STRICT = !new URLSearchParams(location.search).has('no-strict');
+  window.ghosts = { made: 0, most: 0 };
+  new MutationObserver((changes) => {
+    changes.forEach((c) => c.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.classList.contains('image-viewer-ghost')) window.ghosts.made += 1; }));
+    window.ghosts.most = Math.max(window.ghosts.most, document.querySelectorAll('.image-viewer-ghost').length);
+  }).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('error', (e) => console.error(e.message));
+  function App() {
+    const [index, setIndex] = React.useState(null);
+    const thumb = React.useRef(null);
+    return h(React.Fragment, null,
+      h('button', { id: 'open', type: 'button', onClick: () => setIndex(0), style: { margin: '120px', padding: 0, border: 0 } },
+        h('img', { ref: thumb, src: '/pictures/card.png', alt: 'Open the card', width: 160, height: 120, style: { display: 'block', objectFit: 'cover' } })),
+      // Put on the page only once it opens, as many apps do: StrictMode then runs its opening twice.
+      index === null ? null : h(ui.ImageViewer, { images: [{ src: '/pictures/card.png', alt: 'card' }], index, label: 'Strict', openFrom: () => thumb.current, onIndexChange: setIndex, onClose: () => setIndex(null) }));
+  }
+  const app = STRICT ? h(React.StrictMode, null, h(App)) : h(App);
+  ReactDOM.createRoot(document.getElementById('app')).render(app);
+</script>
+</body>
+</html>

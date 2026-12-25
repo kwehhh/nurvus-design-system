@@ -315,6 +315,48 @@ export function blankPicture(width: number, height: number): string {
   return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"/>`)}`;
 }
 
+/** Where the picture is drawn now, for what is drawn on it: told to onViewChange. */
+export interface PictureView {
+  /** How many screen px one of the picture's px is now (the fit times the zoom). */
+  scale: number;
+  /** The picture's left edge, in px from the stage's left. */
+  x: number;
+  /** The picture's top edge, in px from the stage's top. */
+  y: number;
+  /** The picture's own width, in its pixels. */
+  width: number;
+  /** The picture's own height, in its pixels. */
+  height: number;
+  /** The zoom, of Fit: 1 is the whole picture in the stage. */
+  zoom: number;
+}
+
+/** Where a picture of w × h is drawn for a view and its fit (pictureTransformOf, as numbers). */
+export function pictureViewOf(view: ImageView, fit: ImageView, w: number, h: number): PictureView {
+  return { scale: view.scale * fit.scale, x: view.x + view.scale * fit.x, y: view.y + view.scale * fit.y, width: w, height: h, zoom: view.scale };
+}
+
+/** Two fingers on the stage: their middle (px from the stage's top left) and how far apart they are. */
+export interface Pinch { x: number; y: number; distance: number }
+
+export function pinchOf(a: { x: number; y: number }, b: { x: number; y: number }): Pinch {
+  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, distance: Math.hypot(a.x - b.x, a.y - b.y) };
+}
+
+/**
+ * The view two fingers ask for: `from` is the view when the second finger landed and `start` the fingers then; `now`
+ * the fingers now. Spread apart, it zooms by as much; moved together, it moves with them: the point of the picture
+ * that was under their middle stays under it. Kept within the zoom's limits and on the stage (clampView).
+ */
+export function pinchView(
+  from: ImageView, start: Pinch, now: Pinch, width: number, height: number, limits: ZoomLimits = FIT_LIMITS, picture: ImageView = FIT,
+): ImageView {
+  const asked = start.distance > 0 && now.distance > 0 ? from.scale * (now.distance / start.distance) : from.scale;
+  const to = Math.min(Math.max(asked, limits.min), limits.max);
+  const k = to / from.scale;
+  return clampView({ scale: to, x: now.x - (start.x - from.x) * k, y: now.y - (start.y - from.y) * k }, width, height, limits, picture);
+}
+
 /** Who a press on the picture belongs to: the viewer (a click zooms, a drag moves) or your layers (a canvas drawn on). */
 export type ViewerPress = 'viewer' | 'layers';
 

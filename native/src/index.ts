@@ -74,5 +74,5 @@ export type { LanguageSwitcherLanguage, LanguageSwitcherProps } from './Language
 export { cardGridColumns, cardGridPlaces, cardGridRange, cardGridGoldenMax, CARD_GRID, GOLDEN_RATIO } from './shared/cardGrid';
 export type { CardGridOptions, CardGridColumns, CardPlace } from './shared/cardGrid';
 // ImageViewer's rules (a native viewer is to come): where a picture sits at Fit, a zoom about a point, the point of the picture under a press.
-export { picturePoint, fitPicture, zoomAt, clampView, stepZoom, zoomLimits, clickZoomTo, wheelScale, pictureScaleOf, zoomPercentText, MIN_ZOOM, MAX_ZOOM, ZOOM_STEPS } from './shared/imageViewer';
-export type { ImageView, ZoomLimits } from './shared/imageViewer';
+export { picturePoint, fitPicture, zoomAt, clampView, stepZoom, zoomLimits, clickZoomTo, wheelScale, pictureScaleOf, zoomPercentText, MIN_ZOOM, MAX_ZOOM, ZOOM_STEPS, pinchOf, pinchView, pictureViewOf, zoomSliderRange, zoomSliderAt, zoomOfSlider, percentOf, parseZoomPercent, zoomReadoutText, realScaleOf } from './shared/imageViewer';
+export type { ImageView, ZoomLimits, Pinch, PictureView, ZoomSliderRange } from './shared/imageViewer';

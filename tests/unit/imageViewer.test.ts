@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FIT, blankPicture, clickZoomTo, fitPicture, keysAreTheirs, parseZoomPercent, percentOf, picturePoint, pictureScaleOf, zoomAt, zoomReadoutText } from '../../src/imageViewer';
+import { FIT, blankPicture, clickZoomTo, fitPicture, keysAreTheirs, parseZoomPercent, percentOf, picturePoint, pictureScaleOf, pictureViewOf, pinchOf, pinchView, zoomAt, zoomLimits, zoomReadoutText } from '../../src/imageViewer';
 import { containBox, originFor, originPlace } from '../../src/imageViewerOpen';
 
 test('the zoom reads whole percents, one decimal under 10', () => {
@@ -93,4 +93,51 @@ test('keysAreTheirs reads what it is given by shape: a field keeps its keys, a b
   assert.equal(keysAreTheirs(el('BUTTON', '', true)), true);
   assert.equal(keysAreTheirs(null), false);
   assert.equal(keysAreTheirs({}), false);
+});
+
+test('pinchOf: two fingers\' middle and how far apart they are', () => {
+  assert.deepEqual(pinchOf({ x: 100, y: 100 }, { x: 200, y: 100 }), { x: 150, y: 100, distance: 100 });
+  assert.equal(pinchOf({ x: 0, y: 0 }, { x: 30, y: 40 }).distance, 50);
+});
+
+test('pinchView: spread apart it zooms by as much, and the point under the fingers\' middle stays under it', () => {
+  const fit = fitPicture(1200, 800, 600, 600);
+  const start = pinchOf({ x: 250, y: 300 }, { x: 350, y: 300 });
+  const now = pinchOf({ x: 200, y: 300 }, { x: 400, y: 300 }); // twice as far apart, the same middle
+  const to = pinchView(FIT, start, now, 600, 600, zoomLimits(fit.scale), fit);
+  assert.equal(to.scale, 2);
+  const before = picturePoint(FIT, fit, 300, 300);
+  const after = picturePoint(to, fit, 300, 300);
+  assert.ok(Math.abs(after.x - before.x) < 1e-6 && Math.abs(after.y - before.y) < 1e-6);
+});
+
+test('pinchView: two fingers moved together move the photo with them; it stays on the stage and within the limits', () => {
+  const fit = fitPicture(1200, 800, 600, 600);
+  const limits = zoomLimits(fit.scale);
+  const from = zoomAt(FIT, 4, 300, 300, 600, 600, limits, fit);
+  const start = pinchOf({ x: 250, y: 300 }, { x: 350, y: 300 });
+  const moved = pinchView(from, start, pinchOf({ x: 290, y: 320 }, { x: 390, y: 320 }), 600, 600, limits, fit);
+  assert.equal(moved.scale, 4);
+  assert.equal(moved.x - from.x, 40);
+  assert.equal(moved.y - from.y, 20);
+  // pinched in past the least: held at it
+  const least = pinchView(FIT, start, pinchOf({ x: 299, y: 300 }, { x: 301, y: 300 }), 600, 600, limits, fit);
+  assert.equal(least.scale, limits.min);
+  // and spread past the most
+  const most = pinchView(FIT, pinchOf({ x: 299, y: 300 }, { x: 301, y: 300 }), pinchOf({ x: 0, y: 300 }, { x: 600, y: 300 }), 600, 600, limits, fit);
+  assert.equal(most.scale, limits.max);
+  // fingers on one spot at the start change nothing but the place
+  assert.equal(pinchView(FIT, pinchOf({ x: 300, y: 300 }, { x: 300, y: 300 }), now0(), 600, 600, limits, fit).scale, 1);
+});
+const now0 = () => pinchOf({ x: 100, y: 300 }, { x: 500, y: 300 });
+
+test('pictureViewOf: where the picture is drawn, as numbers', () => {
+  const fit = fitPicture(1200, 800, 600, 600);
+  assert.deepEqual(pictureViewOf(FIT, fit, 1200, 800), { scale: 0.5, x: 0, y: 100, width: 1200, height: 800, zoom: 1 });
+  const zoomed = zoomAt(FIT, 2, 0, 0, 600, 600, zoomLimits(fit.scale), fit);
+  const at = pictureViewOf(zoomed, fit, 1200, 800);
+  assert.equal(at.scale, 1);
+  assert.equal(at.zoom, 2);
+  // the picture's own corner is where picturePoint says 0, 0 is
+  assert.deepEqual(picturePoint(zoomed, fit, at.x, at.y), { x: 0, y: 0 });
 });

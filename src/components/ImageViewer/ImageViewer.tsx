@@ -12,6 +12,7 @@ import {
   ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, MinimapGeometry, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
   transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, zoomSliderAt, zoomSliderRange, ViewerPress,
+  Pinch, PictureView, pinchOf, pinchView, pictureViewOf,
 } from '../../imageViewer';
 import { newFieldId } from '../../fieldId';
 import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../../imageViewerMotion';
@@ -44,6 +45,8 @@ export type ImageViewerMinimapPlacement = MinimapPlacement;
 export type ImageViewerMinimapSize = MinimapSize;
 /** Who a press on the picture belongs to: 'viewer' (a click zooms, a drag moves) or 'layers' (your layers take it). */
 export type ImageViewerPress = ViewerPress;
+/** Where the picture is drawn now: `scale` (screen px for one of its px), its left and top in the stage (`x`, `y`), its own `width` and `height`, and the `zoom` of Fit. */
+export type ImageViewerView = PictureView;
 /** Whether a huge picture gets a lighter copy, drawn while it zooms and wherever it is as sharp: 'auto' or 'off'. */
 export type ImageViewerLightCopy = LightCopy;
 
@@ -146,6 +149,18 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
    */
   press?: ImageViewerPress;
   /**
+   * Called with where the picture is drawn, whenever that changes (a zoom, a move, the window's size, another photo):
+   * how many screen px one of its px is (`scale`), its left and top edge in the stage (`x`, `y`), its own `width` and
+   * `height`, and the `zoom` of Fit. For a layer that draws itself (a canvas): draw again at `scale` times the screen's
+   * own px ratio and it stays sharp at any zoom. It is told where the picture is going; the viewer eases it there.
+   */
+  onViewChange?: (view: ImageViewerView) => void;
+  /**
+   * Buttons of your own at the end of the bar's tools, after your `actions` and before Keys and Close: a primary Done.
+   * Any nodes; put away in All Photos.
+   */
+  tools?: React.ReactNode;
+  /**
    * Controls of your own for what is drawn over the photo (a SegmentedControl, a Slider): a row in the bar, under its
    * tools, on every width; not zoomed, and put away in All Photos. Keys pressed in them are theirs (← → move a Slider):
    * there only Tab and Esc are the viewer's.
@@ -227,7 +242,7 @@ function ZoomField({ scale, fitScale, disabled, onZoom, onDone }: {
  */
 export default function ImageViewer({
   images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'actual', openFrom, minimap = 'auto', minimapPlacement = 'bottom-right', minimapSize = 'small', lightCopy = 'auto',
-  actions = [], keys = [], aside, grid = false, children, press = 'viewer', controls, className, ...restProps
+  actions = [], keys = [], aside, grid = false, children, press = 'viewer', onViewChange, tools, controls, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
   const [view, setView] = useState<ImageView>(FIT);
@@ -240,6 +255,9 @@ export default function ImageViewer({
   const stripRef = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
   const drag = useRef<{ startX: number; startY: number; viewX: number; viewY: number; moved: boolean } | null>(null);
+  // The fingers down now, and for a pinch the view and the fingers when the second one landed.
+  const fingers = useRef(new Map<number, { x: number; y: number }>());
+  const pinch = useRef<{ from: ImageView; start: Pinch } | null>(null);
   const opener = useRef<Element | null>(null);
   const open = image !== null;
   // Pictures that could not be loaded, by address: drawn as ImageFallback. Forgotten on close (see below).
@@ -273,6 +291,15 @@ export default function ImageViewer({
   limitsRef.current = limits;
   const pictureFitRef = useRef(pictureFit);
   pictureFitRef.current = pictureFit;
+  // Where the picture is drawn, told to onViewChange whenever it changes (the latest function, without telling again for a new one).
+  const onViewRef = useRef(onViewChange);
+  onViewRef.current = onViewChange;
+  const knownW = known ? known.w : 0;
+  const knownH = known ? known.h : 0;
+  useEffect(() => {
+    if (!open || missing || !(knownW > 0 && knownH > 0) || !(stageSize.w > 0 && stageSize.h > 0)) return;
+    onViewRef.current?.(pictureViewOf(view, pictureFit, knownW, knownH));
+  }, [open, missing, knownW, knownH, stageSize.w, stageSize.h, view.scale, view.x, view.y, pictureFit.scale, pictureFit.x, pictureFit.y]);
 
   /*
    * How the photo moves (src/imageViewerMotion.ts): `view` is where it is going (the bar, the field and the slider say it);
@@ -368,6 +395,9 @@ export default function ImageViewer({
     const from = openFromRef.current;
     if (from === undefined) return;
     if (open) {
+      // One opening at a time: React's StrictMode runs this twice when the viewer is put on the page open, and a second
+      // copy of the picture flew over the first.
+      stopEnter.current?.();
       if (image && index !== null) stopEnter.current = viewerEnter(dialogRef.current, originFor(from, index), image.thumb ?? image.src);
     } else if (kept.current) {
       stopEnter.current?.();
@@ -378,15 +408,25 @@ export default function ImageViewer({
     }
   }, [open]);
 
+  // Taken off the page while it opens: the opening stops with it.
+  useLayoutEffect(() => () => { stopEnter.current?.(); stopEnter.current = null; }, []);
+
   useEffect(() => {
     if (open) {
-      opener.current = document.activeElement;
+      // What had focus before it opened, never the viewer itself (an effect run a second time finds focus in it already).
+      if (!opener.current || !dialogRef.current?.contains(document.activeElement)) opener.current = document.activeElement;
       if (dialogRef.current) focusDialog(dialogRef.current);
     } else if (opener.current) {
       restoreFocus(opener.current);
       opener.current = null;
     }
   }, [open]);
+
+  // Taken off the page while open (an app that draws it only once a photo is picked): focus goes back all the same.
+  useEffect(() => () => {
+    if (opener.current) restoreFocus(opener.current);
+    opener.current = null;
+  }, []);
 
   /*
    * A button that turns disabled while it has focus (Fit, or − back at 100%)
@@ -555,7 +595,36 @@ export default function ImageViewer({
     else if (command === 'keys') setShowKeys((s) => !s);
   };
 
+  // Two fingers on a touch screen pinch and move the photo (pinchView), whoever the presses belong to.
+  const fingersNow = (): Pinch => {
+    const b = box();
+    const [a, c] = Array.from(fingers.current.values());
+    return pinchOf({ x: a.x - b.left, y: a.y - b.top }, { x: c.x - b.left, y: c.y - b.top });
+  };
+  const endFinger = (event: React.PointerEvent<HTMLDivElement>): boolean => {
+    if (event.pointerType !== 'touch') return false;
+    fingers.current.delete(event.pointerId);
+    if (!pinch.current) return false;
+    if (fingers.current.size < 2) {
+      pinch.current = null;
+      stageRef.current?.removeAttribute('data-pinching');
+    }
+    return true;
+  };
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch') {
+      fingers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (fingers.current.size === 2 && !missing) {
+        // The second finger: a drag or a click under way is dropped, and the photo is taken up where it is drawn.
+        drag.current = null;
+        const from = motion.current ? motion.current.hold() : viewRef.current;
+        viewRef.current = from;
+        pinch.current = { from, start: fingersNow() };
+        stageRef.current?.setAttribute('data-pinching', '');
+        return;
+      }
+      if (fingers.current.size > 2) return;
+    }
     if (event.button !== 0 || missing) return;
     // press="layers": a press on the picture's layers is theirs (a canvas drawn on); beside the picture it is the viewer's.
     if (press === 'layers' && (event.target as Element | null)?.closest?.('.image-viewer-layers')) return;
@@ -564,6 +633,14 @@ export default function ImageViewer({
   };
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
     pointer.current = { x: event.clientX, y: event.clientY };
+    if (event.pointerType === 'touch' && fingers.current.has(event.pointerId)) {
+      fingers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pinch.current && fingers.current.size >= 2) {
+        const b = box();
+        apply(pinchView(pinch.current.from, pinch.current.start, fingersNow(), b.width, b.height, limits, pictureFit), 'drag');
+        return;
+      }
+    }
     const d = drag.current;
     if (!d) return;
     const dx = event.clientX - d.startX;
@@ -580,6 +657,8 @@ export default function ImageViewer({
   };
   // A click (no drag) zooms in where it was (twice Fit, or with clickZoom 'actual' its own size), or goes back to Fit.
   const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    // A finger of a pinch lifting is not a click.
+    if (endFinger(event)) { drag.current = null; return; }
     const d = drag.current;
     drag.current = null;
     if (!d || d.moved) return;
@@ -774,6 +853,7 @@ export default function ImageViewer({
               { action.label }
             </Button>
           )) }
+          { all || tools === undefined || tools === null ? null : <span className="image-viewer-own-tools">{ tools }</span> }
           <Button type="ghost" tone="muted" icon="help" aria-label="Keys" aria-expanded={ showKeys } onClick={ () => setShowKeys((s) => !s) } />
           <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
         </div>
@@ -808,7 +888,7 @@ export default function ImageViewer({
         onPointerDown={ onPointerDown }
         onPointerMove={ onPointerMove }
         onPointerUp={ onPointerUp }
-        onPointerCancel={ () => { drag.current = null; } }
+        onPointerCancel={ (event) => { endFinger(event); drag.current = null; } }
       >
         { missing
           ? <ImageFallback className="image-viewer-fallback" size="large" label={ `${image.alt}: not available` } />

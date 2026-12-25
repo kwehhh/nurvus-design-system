@@ -6,6 +6,7 @@ import {
   ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapGeometry, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
   transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, zoomSliderAt, zoomSliderRange, ViewerPress,
+  Pinch, PictureView, pinchOf, pinchView, pictureViewOf,
 } from '../imageViewer';
 import { newFieldId } from '../fieldId';
 import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../imageViewerMotion';
@@ -46,6 +47,8 @@ export type ImageViewerMinimapSize = MinimapSize;
 export type ImageViewerLightCopy = LightCopy;
 /** Who a press on the picture belongs to: 'viewer' (a click zooms, a drag moves) or 'layers' (your layers take it). */
 export type ImageViewerPress = ViewerPress;
+/** Where the picture is drawn now: `scale` (screen px for one of its px), its left and top in the stage, its own size, and the `zoom` of Fit. */
+export type ImageViewerView = PictureView;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"). */
@@ -127,6 +130,10 @@ export interface ImageViewerProps extends ElementProps {
   children?: Child;
   /** Who a press on the picture belongs to: 'viewer' (a click zooms, a drag moves) or 'layers' (your layers take it; as the React one's). */
   press?: ImageViewerPress;
+  /** Called with where the picture is drawn whenever that changes, for a layer that draws itself (as the React one's). */
+  onViewChange?: (view: ImageViewerView) => void;
+  /** Buttons of your own at the end of the bar's tools, after your actions and before Keys and Close (as the React one's). */
+  tools?: Child;
   /** Controls of your own for what is drawn over the photo: a row in the bar, under its tools (as the React one's). */
   controls?: Child;
   /** Appends it to this element when it is made, e.g. document.body. */
@@ -149,7 +156,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   return updatable((current: ImageViewerProps) => {
     const {
       images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'actual', openFrom, minimap = 'auto', minimapPlacement = 'bottom-right',
-      minimapSize = 'small', lightCopy = 'auto', actions = [], keys = [], aside, grid = false, children, press = 'viewer', controls, className, events, ...rest
+      minimapSize = 'small', lightCopy = 'auto', actions = [], keys = [], aside, grid = false, children, press = 'viewer', onViewChange, tools, controls, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -187,6 +194,16 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     let pictureFit: ImageView = FIT;
     let natural: { w: number; h: number } | null = null;
     const limits = () => zoomLimits(fitScale);
+    // Where the picture is drawn, told to onViewChange whenever it changes (not twice for the same place).
+    let told = '';
+    const tell = () => {
+      if (!onViewChange || !natural || missing) return;
+      const at = pictureViewOf(view, pictureFit, natural.w, natural.h);
+      const key = `${at.scale} ${at.x} ${at.y} ${at.width} ${at.height}`;
+      if (key === told) return;
+      told = key;
+      onViewChange(at);
+    };
     const zoomOut = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-out', 'aria-label': 'Zoom out', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, -1, fitScale)) });
     // The zoom as a field, as the React one's ZoomField (see there): "200%"; focus selects the number, Enter, Tab or a click
     // away sets what was typed, Esc leaves it. Read from the field itself.
@@ -237,6 +254,8 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const count = spawn({ tag: 'span', className: 'image-viewer-count', children: `${index + 1} of ${images.length}` });
     const caption = image.caption ? spawn({ tag: 'span', className: 'image-viewer-caption', children: image.caption }) : null;
     const asideEl = withAside ? spawn({ tag: 'aside', className: 'image-viewer-aside', 'aria-label': 'About this photo', children: aside }) : null;
+    // Your own buttons at the end of the tools: in a box that takes no room of its own, so they sit in the row as the others do.
+    const toolsEl = tools !== undefined && tools !== null ? spawn({ tag: 'span', className: 'image-viewer-own-tools', children: tools }) : null;
     const controlsEl = controls !== undefined && controls !== null ? spawn({ className: 'image-viewer-controls', children: controls }) : null;
 
     const standIn = () => ImageFallback({ className: 'image-viewer-fallback', size: 'large', label: `${image.alt}: not available` });
@@ -340,6 +359,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       }
       drawMap();
       relight();
+      tell();
     };
     /*
      * The minimap (as the React one's): the whole photo, small, over a corner of the stage, with a box round the part in
@@ -520,6 +540,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       syncZoom();
       stage.setAttribute('data-zoomed', String(view.scale > 1));
       drawMap();
+      tell();
       // A focused button just disabled (Fit, − at 100%) drops focus to the page: back to the viewer.
       if (root.isConnected && !root.contains(document.activeElement)) root.focus({ preventScroll: true });
     };
@@ -543,7 +564,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     // In All Photos the tiles take the stage's place; the strip, the arrows, the aside and the zoom are put away.
     const toggleAll = () => {
       all = !all;
-      const away = [stage, caption, asideEl, controlsEl, zoomOut, zoomSlider, zoomIn, field, readout, fitButton, ...actionButtons, ...root.querySelectorAll<HTMLElement>('.image-viewer-strip, .image-viewer-previous, .image-viewer-next')];
+      const away = [stage, caption, asideEl, controlsEl, zoomOut, zoomSlider, zoomIn, field, readout, fitButton, ...actionButtons, toolsEl, ...root.querySelectorAll<HTMLElement>('.image-viewer-strip, .image-viewer-previous, .image-viewer-next')];
       away.forEach((el) => { if (el) el.hidden = all; });
       root.classList.toggle('image-viewer-with-aside', withAside && !all);
       count.textContent = all ? `${images.length} photos` : `${index + 1} of ${images.length}`;
@@ -584,7 +605,39 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       if (showKeys) { panel = keysPanel(); root.append(panel); } else { panel?.remove(); panel = null; }
     };
 
+    // Two fingers on a touch screen pinch and move the photo (pinchView), whoever the presses belong to: the fingers down
+    // now, and the view and the fingers when the second one landed.
+    const fingers = new Map<number, { x: number; y: number }>();
+    let pinch: { from: ImageView; start: Pinch } | null = null;
+    const fingersNow = (): Pinch => {
+      const b = box();
+      const [a, c] = Array.from(fingers.values());
+      return pinchOf({ x: a.x - b.left, y: a.y - b.top }, { x: c.x - b.left, y: c.y - b.top });
+    };
+    const endFinger = (event: PointerEvent): boolean => {
+      if (event.pointerType !== 'touch') return false;
+      fingers.delete(event.pointerId);
+      if (!pinch) return false;
+      if (fingers.size < 2) {
+        pinch = null;
+        stage.removeAttribute('data-pinching');
+      }
+      return true;
+    };
     stage.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') {
+        fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (fingers.size === 2 && !missing) {
+          // The second finger: a drag or a click under way is dropped, and the photo is taken up where it is drawn.
+          drag = null;
+          const from = motion.hold();
+          view = from;
+          pinch = { from, start: fingersNow() };
+          stage.setAttribute('data-pinching', '');
+          return;
+        }
+        if (fingers.size > 2) return;
+      }
       if (event.button !== 0 || missing) return;
       // press="layers": a press on the picture's layers is theirs (a canvas drawn on); beside the picture it is the viewer's.
       if (press === 'layers' && (event.target as Element | null)?.closest?.('.image-viewer-layers')) return;
@@ -593,6 +646,14 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     });
     stage.addEventListener('pointermove', (event) => {
       pointer = { x: event.clientX, y: event.clientY };
+      if (event.pointerType === 'touch' && fingers.has(event.pointerId)) {
+        fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (pinch && fingers.size >= 2) {
+          const b = box();
+          show(pinchView(pinch.from, pinch.start, fingersNow(), b.width, b.height, limits(), pictureFit), 'drag');
+          return;
+        }
+      }
       if (!drag) return;
       const dx = event.clientX - drag.startX;
       const dy = event.clientY - drag.startY;
@@ -607,6 +668,8 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       }
     });
     stage.addEventListener('pointerup', (event) => {
+      // A finger of a pinch lifting is not a click.
+      if (endFinger(event)) { drag = null; return; }
       const d = drag;
       drag = null;
       if (!d || d.moved) return;
@@ -614,7 +677,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       if (to === null) toFit();
       else zoomTo(to, { x: event.clientX, y: event.clientY });
     });
-    stage.addEventListener('pointercancel', () => { drag = null; });
+    stage.addEventListener('pointercancel', (event) => { endFinger(event); drag = null; });
     // Wheel and pinch zoom where the pointer is (wheelScale); not passive, so a pinch zooms the photo, not the page.
     stage.addEventListener('wheel', (event) => {
       if (missing) { if (event.deltaY !== 0) event.preventDefault(); return; }
@@ -674,6 +737,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
                 allButton,
                 zoomOut, zoomSlider, zoomIn, field, readout, fitButton,
                 ...actionButtons,
+                toolsEl,
                 keysButton,
                 Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => onClose?.() }),
               ],

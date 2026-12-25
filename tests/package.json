@@ -3,11 +3,15 @@
   "private": true,
   "description": "NURVUS components under the heaviest realistic use, in Chrome, Firefox and Safari's engine. See README.md.",
   "type": "module",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "test": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.57.0"
+    "@playwright/test": "1.57.0",
+    "react-18": "npm:react@18.3.1",
+    "react-dom-18": "npm:react-dom@18.3.1"
   }
 }
