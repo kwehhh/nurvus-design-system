@@ -11,7 +11,7 @@ import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
   ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, MinimapGeometry, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
-  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, zoomSliderAt, zoomSliderRange,
+  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, zoomSliderAt, zoomSliderRange, ViewerPress,
 } from '../../imageViewer';
 import { newFieldId } from '../../fieldId';
 import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../../imageViewerMotion';
@@ -42,6 +42,8 @@ export type ImageViewerMinimap = MinimapMode;
 export type ImageViewerMinimapPlacement = MinimapPlacement;
 /** How big the minimap may be: 'small' (128 × 192 at most) or 'medium' (192 × 288). */
 export type ImageViewerMinimapSize = MinimapSize;
+/** Who a press on the picture belongs to: 'viewer' (a click zooms, a drag moves) or 'layers' (your layers take it). */
+export type ImageViewerPress = ViewerPress;
 /** Whether a huge picture gets a lighter copy, drawn while it zooms and wherever it is as sharp: 'auto' or 'off'. */
 export type ImageViewerLightCopy = LightCopy;
 
@@ -136,6 +138,14 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
    */
   children?: React.ReactNode;
   /**
+   * Who a press on the picture belongs to. 'viewer' (the default): a click zooms and a drag moves, and the layers let
+   * every press through. 'layers': your layers take the presses on the picture (a canvas being drawn on: its own
+   * pointerdown, pointermove and pointerup), and the viewer neither zooms nor moves by them; the wheel and a pinch still
+   * zoom where the pointer is, and the bar, the keys and the minimap work as ever. Switch between the two from your
+   * controls (Draw and Move) so a zoomed picture can still be dragged.
+   */
+  press?: ImageViewerPress;
+  /**
    * Controls of your own for what is drawn over the photo (a SegmentedControl, a Slider): a row in the bar, under its
    * tools, on every width; not zoomed, and put away in All Photos. Keys pressed in them are theirs (← → move a Slider):
    * there only Tab and Esc are the viewer's.
@@ -217,7 +227,7 @@ function ZoomField({ scale, fitScale, disabled, onZoom, onDone }: {
  */
 export default function ImageViewer({
   images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'actual', openFrom, minimap = 'auto', minimapPlacement = 'bottom-right', minimapSize = 'small', lightCopy = 'auto',
-  actions = [], keys = [], aside, grid = false, children, controls, className, ...restProps
+  actions = [], keys = [], aside, grid = false, children, press = 'viewer', controls, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
   const [view, setView] = useState<ImageView>(FIT);
@@ -547,6 +557,8 @@ export default function ImageViewer({
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 || missing) return;
+    // press="layers": a press on the picture's layers is theirs (a canvas drawn on); beside the picture it is the viewer's.
+    if (press === 'layers' && (event.target as Element | null)?.closest?.('.image-viewer-layers')) return;
     drag.current = { startX: event.clientX, startY: event.clientY, viewX: view.x, viewY: view.y, moved: false };
     event.currentTarget.setPointerCapture?.(event.pointerId);
   };
@@ -792,6 +804,7 @@ export default function ImageViewer({
         className="image-viewer-stage"
         data-zoomed={ zoomed ? 'true' : 'false' }
         data-missing={ missing ? 'true' : undefined }
+        data-press={ press === 'layers' ? 'layers' : undefined }
         onPointerDown={ onPointerDown }
         onPointerMove={ onPointerMove }
         onPointerUp={ onPointerUp }

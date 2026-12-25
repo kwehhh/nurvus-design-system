@@ -1,0 +1,18 @@
+{
+  "about": "ImageViewer's sizes, in px: the one copy. tools/build-tokens.js writes the numbers into src/styles/metrics.scss for ImageViewer.scss; src/imageViewer.ts reads the minimap's sizes from here for the React and the Respawn viewer; @nurvus/native has no ImageViewer yet, so a native one copies this file (and the rules in src/imageViewer.ts, which have no DOM in them) as it copies Slider's. The minimap (21 Dec 2026, for Image Diff's tall pages; John: \"for big images.. can we use a mini map window thing? so I can quickly scroll to what I want to see and have a reference point\"): the whole picture, small, over a corner of the stage, with a box for the part in view. minimapInset: from the stage's edges, as far in as the arrows are (16). minimapPadding: round the picture inside its frame (4), minimapRadius the frame's corners (8) and minimapPictureRadius the picture's (4: nested, 8 less the 4 between). borderWidth: the frame's hairline. minimapView: the in-view box's line, in the accent (2), minimapViewRadius its corners (2), minimapViewMin the least it is drawn (8 by 8, so it stays in sight at 800% of a 30,000 px page). minimapDim: outside the box the picture sits under the stage's colour at this much (0.5). minimapMinWidth: the frame is never narrower than this (24, the least a pointer target should be, WCAG 2.5.8), so a page 25 times taller than wide still has something to press. minimapClear: kept between it and the previous / next arrows (8). sizes: the most the picture takes, the whole picture fitted inside: small 128 by 192 (a 4:3 photo is 128 by 96, twice the strip's thumbnails; a tall page is 192 tall), medium half as big again, 192 by 288. Tall before wide, because the long pictures it is for are pages. Never taller than the stage leaves it between its corner and the arrow.",
+  "borderWidth": 1,
+  "minimapInset": 16,
+  "minimapPadding": 4,
+  "minimapRadius": 8,
+  "minimapPictureRadius": 4,
+  "minimapView": 2,
+  "minimapViewRadius": 2,
+  "minimapViewMin": 8,
+  "minimapMinWidth": 24,
+  "minimapClear": 8,
+  "minimapDim": 0.5,
+  "sizes": {
+    "small": { "width": 128, "height": 192 },
+    "medium": { "width": 192, "height": 288 }
+  }
+}

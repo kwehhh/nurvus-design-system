@@ -161,6 +161,11 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     &[data-zoomed="true"]:active { cursor: grabbing; }
     // A photo that can't be loaded: ImageFallback fills the stage, and there is nothing to zoom.
     &[data-missing="true"] { cursor: default; }
+    // press="layers": the picture's layers take the presses on it (a canvas drawn on). The copy drawn while it zooms never does.
+    &[data-press="layers"] .image-viewer-picture:not(.image-viewer-copy) > .image-viewer-layers {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
   }
 
   // The photo. Its zooms and moves are eased by the viewer a frame at a time (EASE_MS in src/imageViewer.ts), not by a CSS

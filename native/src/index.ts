@@ -69,3 +69,10 @@ export { default as RadarChart } from './RadarChart';
 export type { RadarChartDatum, RadarChartHighlight, RadarChartProps } from './RadarChart';
 export { default as LanguageSwitcher } from './LanguageSwitcher';
 export type { LanguageSwitcherLanguage, LanguageSwitcherProps } from './LanguageSwitcher';
+// Rules with no drawing in them, the same files as @nurvus/ui's (src/shared/, copied by machine).
+// A grid of cards: its columns from its width alone, and each card into the shortest column.
+export { cardGridColumns, cardGridPlaces, cardGridRange, cardGridGoldenMax, CARD_GRID, GOLDEN_RATIO } from './shared/cardGrid';
+export type { CardGridOptions, CardGridColumns, CardPlace } from './shared/cardGrid';
+// ImageViewer's rules (a native viewer is to come): where a picture sits at Fit, a zoom about a point, the point of the picture under a press.
+export { picturePoint, fitPicture, zoomAt, clampView, stepZoom, zoomLimits, clickZoomTo, wheelScale, pictureScaleOf, zoomPercentText, MIN_ZOOM, MAX_ZOOM, ZOOM_STEPS } from './shared/imageViewer';
+export type { ImageView, ZoomLimits } from './shared/imageViewer';

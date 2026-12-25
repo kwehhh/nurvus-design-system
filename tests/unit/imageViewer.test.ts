@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FIT, clickZoomTo, parseZoomPercent, percentOf, zoomReadoutText } from '../../src/imageViewer';
+import { FIT, blankPicture, clickZoomTo, fitPicture, keysAreTheirs, parseZoomPercent, percentOf, picturePoint, pictureScaleOf, zoomAt, zoomReadoutText } from '../../src/imageViewer';
 import { containBox, originFor, originPlace } from '../../src/imageViewerOpen';
 
 test('the zoom reads whole percents, one decimal under 10', () => {
@@ -56,4 +56,41 @@ test('openFrom: a place, or a function of the index; nothing to open from gives 
   assert.deepEqual(originPlace(box), { box, radius: '0px', src: null, el: null });
   assert.equal(originPlace(null), null);
   assert.equal(originPlace({ left: 0, top: 0, width: 0, height: 10 }), null);
+});
+
+test('picturePoint: the point of the picture under a press, at Fit and zoomed in', () => {
+  // a 1200 × 800 surface in a 600 × 600 stage: half size, 100 down
+  const fit = fitPicture(1200, 800, 600, 600);
+  assert.deepEqual(fit, { scale: 0.5, x: 0, y: 100 });
+  assert.deepEqual(picturePoint(FIT, fit, 0, 100), { x: 0, y: 0 });
+  assert.deepEqual(picturePoint(FIT, fit, 600, 500), { x: 1200, y: 800 });
+  assert.deepEqual(picturePoint(FIT, fit, 300, 300), { x: 600, y: 400 });
+  // zoomed in about a point, the same point of the picture stays under it
+  const before = picturePoint(FIT, fit, 450, 250);
+  const zoomed = zoomAt(FIT, 3, 450, 250, 600, 600);
+  const after = picturePoint(zoomed, fit, 450, 250);
+  assert.ok(Math.abs(after.x - before.x) < 1e-6 && Math.abs(after.y - before.y) < 1e-6);
+  assert.equal(pictureScaleOf(zoomed, fit), 1.5);
+  // a press beside the picture is outside it, not an error
+  assert.equal(picturePoint(FIT, fit, 300, 50).y, -100);
+  assert.deepEqual(picturePoint({ scale: 0, x: 0, y: 0 }, fit, 10, 10), { x: 0, y: 0 });
+});
+
+test('blankPicture: a picture with nothing in it, of the size asked for', () => {
+  const src = blankPicture(1200, 800.4);
+  assert.ok(src.startsWith('data:image/svg+xml,'));
+  const svg = decodeURIComponent(src.slice('data:image/svg+xml,'.length));
+  assert.equal(svg, '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800"/>');
+  assert.ok(decodeURIComponent(blankPicture(0, -3).split(',')[1]).includes('width="1" height="1"'));
+});
+
+test('keysAreTheirs reads what it is given by shape: a field keeps its keys, a button does not', () => {
+  const el = (tagName: string, type = '', inControls = false) => ({ tagName, type, isContentEditable: false, closest: () => (inControls ? {} : null) });
+  assert.equal(keysAreTheirs(el('INPUT', 'text')), true);
+  assert.equal(keysAreTheirs(el('INPUT', 'checkbox')), false);
+  assert.equal(keysAreTheirs(el('TEXTAREA')), true);
+  assert.equal(keysAreTheirs(el('BUTTON')), false);
+  assert.equal(keysAreTheirs(el('BUTTON', '', true)), true);
+  assert.equal(keysAreTheirs(null), false);
+  assert.equal(keysAreTheirs({}), false);
 });

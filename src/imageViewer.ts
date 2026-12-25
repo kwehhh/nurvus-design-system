@@ -293,6 +293,30 @@ export function pictureTransformOf(view: ImageView, fit: ImageView): string {
 }
 
 /**
+ * The point of the picture, in its own pixels, under a point of the stage (px from the stage's top left): what a press
+ * there touches. The other way round from pictureTransformOf. Not kept inside the picture: a press beside it gives a
+ * point under 0 or over its size.
+ */
+export function picturePoint(view: ImageView, fit: ImageView, x: number, y: number): { x: number; y: number } {
+  const scale = view.scale * fit.scale;
+  if (!(scale > 0)) return { x: 0, y: 0 };
+  return { x: (x - view.x - view.scale * fit.x) / scale, y: (y - view.y - view.scale * fit.y) / scale };
+}
+
+/**
+ * A picture with nothing in it, `width` × `height` of its own pixels, as an address for `src`: the viewer then frames
+ * a surface of that size that your layers draw on (a canvas), with no photo under it.
+ */
+export function blankPicture(width: number, height: number): string {
+  const w = Math.max(1, Math.round(width));
+  const h = Math.max(1, Math.round(height));
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"/>`)}`;
+}
+
+/** Who a press on the picture belongs to: the viewer (a click zooms, a drag moves) or your layers (a canvas drawn on). */
+export type ViewerPress = 'viewer' | 'layers';
+
+/**
  * How many screen px one of the photo's px is now (the fit times the zoom): set on the layers as
  * --nurvus-image-viewer-scale, so a layer can keep a line 2 screen px wide at any zoom: calc(2px / var(--nurvus-image-viewer-scale)).
  */
@@ -374,7 +398,7 @@ export function zoomOfSlider(value: number, fitScale?: number | null): number {
 export type ViewerCommand = 'previous' | 'next' | 'zoom-at-pointer' | 'zoom-in' | 'zoom-out' | 'fit' | 'close' | 'keys';
 
 /** What a key does, or null when it is not one of the viewer's own. Modifier keys are left to the page. */
-export function viewerCommand(event: Pick<KeyboardEvent, 'key' | 'metaKey' | 'ctrlKey' | 'altKey'>): ViewerCommand | null {
+export function viewerCommand(event: { key: string; metaKey: boolean; ctrlKey: boolean; altKey: boolean }): ViewerCommand | null {
   if (event.metaKey || event.ctrlKey || event.altKey) return null;
   switch (event.key) {
     case 'ArrowLeft': return 'previous';
@@ -395,13 +419,14 @@ export function viewerCommand(event: Pick<KeyboardEvent, 'key' | 'metaKey' | 'ct
  * arrow typed into a field in the aside goes into the field. There only Tab and Esc are the viewer's. A button, a link or
  * a checkbox takes no arrows or digits, so they still page and zoom.
  */
-export function keysAreTheirs(target: EventTarget | null): boolean {
-  const el = target as HTMLElement | null;
+export function keysAreTheirs(target: unknown): boolean {
+  // Read by shape, not as an element: this file has no DOM in its types, so React Native takes it as it is.
+  const el = target as { closest?: (selector: string) => unknown; isContentEditable?: boolean; tagName?: string; type?: string } | null;
   if (!el || typeof el.closest !== 'function') return false;
   if (el.closest('.image-viewer-controls') || el.isContentEditable) return true;
   if (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
   if (el.tagName !== 'INPUT') return false;
-  return !['button', 'submit', 'reset', 'checkbox', 'radio', 'image', 'file', 'color'].includes((el as HTMLInputElement).type);
+  return !['button', 'submit', 'reset', 'checkbox', 'radio', 'image', 'file', 'color'].includes(el.type ?? '');
 }
 
 /** A row of the Keys panel: the keys, and what they do. */
@@ -431,7 +456,7 @@ export const VIEWER_KEYS: ViewerKey[] = [
  */
 export function wheelScale(
   scale: number,
-  event: Pick<WheelEvent, 'deltaY' | 'deltaMode' | 'ctrlKey' | 'metaKey' | 'altKey'>,
+  event: { deltaY: number; deltaMode: number; ctrlKey: boolean; metaKey: boolean; altKey: boolean },
   needsModifier = false,
   limits: ZoomLimits = FIT_LIMITS,
 ): number | null {

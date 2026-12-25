@@ -565,3 +565,117 @@ document.getElementById('app').append(
   viewer,
 );
 ```
+
+### A Surface to Draw On
+The viewer can frame something that is not a photo: a canvas people draw on, with the same bar, zoom, percent and keys. Two things make it one. `blankPicture(width, height)` is a picture with nothing in it, of that many pixels: give it as `src` and the viewer frames a surface of that size, which your layers fill. `press="layers"` hands the presses on the picture to those layers, so a canvas gets its own `pointerdown`, `pointermove` and `pointerup` and the viewer neither zooms nor moves by them; the wheel and a pinch still zoom where the pointer is, and the bar, the keys and the minimap work as ever. A canvas among the layers is as big as the picture, so a press's `offsetX` and `offsetY` are the picture's own pixels at any zoom, and a line 6 wide stays 6 of the drawing's pixels. Zoomed in, a drag has to mean one thing: offer Draw and Move in `controls` and switch `press` between `'layers'` and `'viewer'`. With no canvas of your own under the pointer, `picturePoint(view, fit, x, y)` gives the same point from the rules alone (`fitPicture`, `zoomAt` and the rest are exported, with no DOM in them, and `@nurvus/native` has the same ones for a phone).
+```jsx
+import React from 'react';
+import { Button, ImageViewer, SegmentedControl, blankPicture } from '@nurvus/ui';
+
+const W = 1200;
+const H = 800;
+const PAGE = [{ src: blankPicture(W, H), alt: 'A drawing', caption: 'Untitled drawing' }];
+const TOOLS = [{ value: 'layers', label: 'Draw' }, { value: 'viewer', label: 'Move' }];
+
+const Draw = () => {
+  const [index, setIndex] = React.useState(null);
+  const [press, setPress] = React.useState('layers');
+  const last = React.useRef(null);
+  // White paper, once. The canvas is the picture's size, so offsetX and offsetY are the drawing's own pixels.
+  const paper = (canvas) => {
+    if (!canvas || canvas.dataset.ready) return;
+    const c = canvas.getContext('2d');
+    c.fillStyle = 'white';
+    c.fillRect(0, 0, W, H);
+    canvas.dataset.ready = 'true';
+  };
+  const down = (e) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    last.current = { x: e.nativeEvent.offsetX, y: e.nativeEvent.offsetY };
+  };
+  const move = (e) => {
+    if (!last.current) return;
+    const to = { x: e.nativeEvent.offsetX, y: e.nativeEvent.offsetY };
+    const c = e.currentTarget.getContext('2d');
+    c.lineWidth = 6;
+    c.lineCap = 'round';
+    c.strokeStyle = 'black';
+    c.beginPath();
+    c.moveTo(last.current.x, last.current.y);
+    c.lineTo(to.x, to.y);
+    c.stroke();
+    last.current = to;
+  };
+  const up = () => { last.current = null; };
+  return (
+    <>
+      <Button type="secondary" icon="edit" onClick={ () => setIndex(0) }>Open the Drawing</Button>
+      <ImageViewer
+        images={ PAGE }
+        index={ index }
+        onClose={ () => setIndex(null) }
+        label="Drawing"
+        press={ press }
+        controls={ <SegmentedControl size="small" label="A drag on the drawing" value={ press } onChange={ setPress } options={ TOOLS } /> }
+      >
+        <canvas ref={ paper } width={ W } height={ H } aria-label="The drawing" onPointerDown={ down } onPointerMove={ move } onPointerUp={ up } onPointerCancel={ up } />
+      </ImageViewer>
+    </>
+  );
+};
+<Draw />
+```
+
+```js respawn
+import { Button, ImageViewer, SegmentedControl, blankPicture, spawn } from '@nurvus/ui/respawn';
+
+const W = 1200;
+const H = 800;
+const PAGE = [{ src: blankPicture(W, H), alt: 'A drawing', caption: 'Untitled drawing' }];
+const TOOLS = [{ value: 'layers', label: 'Draw' }, { value: 'viewer', label: 'Move' }];
+let press = 'layers';
+let last = null;
+
+// The canvas is made once and kept: update() rebuilds the viewer round it, and what was drawn stays.
+const canvas = spawn({ tag: 'canvas', width: W, height: H, 'aria-label': 'The drawing' });
+const c = canvas.getContext('2d');
+c.fillStyle = 'white';
+c.fillRect(0, 0, W, H);
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  last = { x: e.offsetX, y: e.offsetY };
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (!last) return;
+  c.lineWidth = 6;
+  c.lineCap = 'round';
+  c.strokeStyle = 'black';
+  c.beginPath();
+  c.moveTo(last.x, last.y);
+  c.lineTo(e.offsetX, e.offsetY);
+  c.stroke();
+  last = { x: e.offsetX, y: e.offsetY };
+});
+const up = () => { last = null; };
+canvas.addEventListener('pointerup', up);
+canvas.addEventListener('pointercancel', up);
+
+// A new `press` is an update(): the viewer is rebuilt, at Fit, with the same canvas in it.
+const show = () => viewer.update({
+  index: 0,
+  press,
+  controls: SegmentedControl({ size: 'small', label: 'A drag on the drawing', value: press, options: TOOLS, onChange: (v) => { press = v; show(); } }),
+});
+const viewer = ImageViewer({
+  images: PAGE,
+  index: null,
+  onClose: () => viewer.update({ index: null }),
+  label: 'Drawing',
+  children: canvas,
+});
+
+document.getElementById('app').append(
+  Button({ type: 'secondary', icon: 'edit', onClick: show, children: 'Open the Drawing' }),
+  viewer,
+);
+```

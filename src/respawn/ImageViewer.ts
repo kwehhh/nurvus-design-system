@@ -5,7 +5,7 @@ import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
   ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapGeometry, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
-  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, zoomSliderAt, zoomSliderRange,
+  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, zoomSliderAt, zoomSliderRange, ViewerPress,
 } from '../imageViewer';
 import { newFieldId } from '../fieldId';
 import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../imageViewerMotion';
@@ -44,6 +44,8 @@ export type ImageViewerMinimapPlacement = MinimapPlacement;
 export type ImageViewerMinimapSize = MinimapSize;
 /** Whether a huge picture gets a lighter copy, drawn while it zooms and wherever it is as sharp: 'auto' or 'off'. */
 export type ImageViewerLightCopy = LightCopy;
+/** Who a press on the picture belongs to: 'viewer' (a click zooms, a drag moves) or 'layers' (your layers take it). */
+export type ImageViewerPress = ViewerPress;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"). */
@@ -123,6 +125,8 @@ export interface ImageViewerProps extends ElementProps {
    * in place (an element's style), not with update(): update() rebuilds the viewer, at Fit.
    */
   children?: Child;
+  /** Who a press on the picture belongs to: 'viewer' (a click zooms, a drag moves) or 'layers' (your layers take it; as the React one's). */
+  press?: ImageViewerPress;
   /** Controls of your own for what is drawn over the photo: a row in the bar, under its tools (as the React one's). */
   controls?: Child;
   /** Appends it to this element when it is made, e.g. document.body. */
@@ -145,7 +149,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   return updatable((current: ImageViewerProps) => {
     const {
       images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'actual', openFrom, minimap = 'auto', minimapPlacement = 'bottom-right',
-      minimapSize = 'small', lightCopy = 'auto', actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
+      minimapSize = 'small', lightCopy = 'auto', actions = [], keys = [], aside, grid = false, children, press = 'viewer', controls, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -257,7 +261,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const copyImg = img ? spawn<HTMLImageElement>({ tag: 'img', className: picture ? 'image-viewer-image' : 'image-viewer-image image-viewer-copy', src: lightSrc(image.src), alt: '', draggable: false, style: layered ? undefined : { transform: transformOf(FIT) } }) : null;
     const copy = picture && copyImg ? spawn<HTMLDivElement>({ className: 'image-viewer-picture image-viewer-copy', hidden: true, children: [copyImg, copyLayers] }) : copyImg;
     markCopy(copy);
-    const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', ...(missing ? { 'data-missing': 'true' } : {}), children: missing ? standIn() : [picture ?? img, copy] });
+    const stage = spawn<HTMLDivElement>({ className: 'image-viewer-stage', 'data-zoomed': 'false', ...(missing ? { 'data-missing': 'true' } : {}), ...(press === 'layers' ? { 'data-press': 'layers' } : {}), children: missing ? standIn() : [picture ?? img, copy] });
     const mirror = picture ? mirrorLayers(ownLayers, copyLayers, () => stage.hasAttribute('data-moving'), lightSrc) : null;
     // Whether the lighter copies can stand in for the photo's pictures (lightsOf), as the React one: data-light-ready on
     // the stage (the copy is not drawn at all till then), the copy and the minimap from them, and the motion told.
@@ -582,6 +586,8 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
 
     stage.addEventListener('pointerdown', (event) => {
       if (event.button !== 0 || missing) return;
+      // press="layers": a press on the picture's layers is theirs (a canvas drawn on); beside the picture it is the viewer's.
+      if (press === 'layers' && (event.target as Element | null)?.closest?.('.image-viewer-layers')) return;
       drag = { startX: event.clientX, startY: event.clientY, viewX: view.x, viewY: view.y, moved: false };
       stage.setPointerCapture?.(event.pointerId);
     });
