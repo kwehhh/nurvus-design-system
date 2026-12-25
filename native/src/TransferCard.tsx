@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Platform, Text as RNText, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import Button from './Button';
-import Icon from './Icon';
+import Icon, { type IconName } from './Icon';
 import Progress from './Progress';
 import {
-  TRANSFER_DROP, TRANSFER_EASING, TRANSFER_HOLD_MS, TRANSFER_RISE, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferSaid,
+  TRANSFER_DROP, TRANSFER_EASING, TRANSFER_HOLD_MS, TRANSFER_RISE, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
   type TransferKind, type TransferStatus,
 } from './shared/transfer';
 import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
@@ -31,8 +31,12 @@ export interface TransferCardProps extends Omit<ViewProps, 'children' | 'style'>
   thumbnail?: string;
   /** With a `thumbnail`: a play mark on it, for a video. */
   video?: boolean;
-  /** The mark at its start when there is no `thumbnail`: the arrow in the accent, then a check, an error sign or a warning sign. false: the words and the bar alone. */
-  icon?: boolean;
+  /**
+   * The mark at its start when there is no `thumbnail`: the arrow in the accent, then a check, an error sign or a warning
+   * sign. An icon's name ("image") draws that icon in place of the arrow while it goes, for work that is not a transfer
+   * up or down; the check and the signs still follow. false: the words and the bar alone.
+   */
+  icon?: boolean | IconName;
   /** It rises a little and fades in when it is put on the page, and fades out when it goes. false: it is there and gone at once. */
   animate?: boolean;
   /** It has all gone: the bar fills and the words say so, for 1.5 seconds; then it fades away and onGone is called. */
@@ -51,6 +55,8 @@ export interface TransferCardProps extends Omit<ViewProps, 'children' | 'style'>
   onDismiss?: () => void;
   /** The line under the bar in your own words, in place of the one it writes ("2 of 5", "Kept on this device. It goes up with the next sync."). */
   detail?: string;
+  /** The bar's name for screen readers, in your own words, in place of the one it writes ("Uploading Front door"). */
+  barLabel?: string;
   /** What screen readers hear, in your own words, in place of what it writes. Said when it changes, so keep the percent out of it. */
   said?: string;
   /** React Native styles for the card, after NURVUS's. */
@@ -87,6 +93,7 @@ export default function TransferCard({
   onGone,
   onDismiss,
   detail,
+  barLabel,
   said,
   style,
   ...restProps
@@ -152,7 +159,7 @@ export default function TransferCard({
     >
       { icon && !thumbnail ? (
         <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={ [tile, { alignItems: 'center', justifyContent: 'center' }] }>
-          <Icon name={ look.icon } size={ 20 } color={ colors[look.tone] } />
+          <Icon name={ transferMark(look.icon, icon) } size={ 20 } color={ colors[look.tone] } />
         </View>
       ) : null }
       { thumbnail ? (
@@ -163,7 +170,7 @@ export default function TransferCard({
       ) : null }
       <View style={ { flex: 1, minWidth: 0, gap: 4 } }>
         <RNText numberOfLines={ 1 } style={ [face('sans', '600', fonts), text, { color: colors.text }] }>{ name }</RNText>
-        <Progress percent={ look.percent } status={ look.bar } size="small" label={ transferBarLabel(kind, name) } hideLabel />
+        <Progress percent={ look.percent } status={ look.bar } size="small" label={ barLabel ?? transferBarLabel(kind, name) } hideLabel />
         <RNText numberOfLines={ 1 } importantForAccessibility="no" accessibilityElementsHidden { ...({ 'aria-hidden': true } as object) } style={ [face('sans', '400', fonts), text, { color: colors['text-muted'] }] }>
           { detail ?? transferDetail({ kind, what, loaded, total, percent, more, done, status, note }) }
         </RNText>

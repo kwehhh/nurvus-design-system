@@ -224,3 +224,29 @@ document.getElementById('app').append(
 Screen readers hear "Uploading Kitchen, before, 3 pictures." when it starts and when the next one does, "Uploaded…" once it is done and "Couldn't upload…" with the note when it failed, not every percent. Its status is on the page empty first and gets the words a moment later, in the same place for as long as the card is up: some screen readers skip a status that arrives already filled.
 
 On a phone, `@nurvus/native` has the same card with the same props, times and words.
+
+### Work That Is Not a Transfer
+Work done on the device (pictures being made smaller before they go up) is neither up nor down. Give `icon` a name and that icon is the mark while it goes; the check and the signs still follow when it ends. `barLabel` is the bar's name for screen readers in your own words, and `detail` and `said` the rest. While it goes the line under the bar is one line, cut short with an ellipsis, so the card keeps its height as the numbers change; once it says why it failed, or the catch, the line wraps so that can always be read.
+```jsx
+import { Layout, TransferCard } from '@nurvus/ui';
+
+<Layout itemSpacing={ 16 } style={ { maxWidth: 300 } }>
+  <TransferCard name="Adding pictures" icon="image" percent={ 40 } detail="2 of 5" barLabel="Adding 5 pictures" said="Adding 5 pictures" animate={ false } />
+  <TransferCard kind="upload" name="Kitchen, before" what="pictures from the kitchen walk-through" loaded={ 49e3 } total={ 147e3 } animate={ false } />
+</Layout>
+```
+
+```js respawn
+import { Layout, TransferCard } from '@nurvus/ui/respawn';
+
+document.getElementById('app').append(
+  Layout({
+    itemSpacing: 16,
+    style: { maxWidth: '300px' },
+    children: [
+      TransferCard({ name: 'Adding pictures', icon: 'image', percent: 40, detail: '2 of 5', barLabel: 'Adding 5 pictures', said: 'Adding 5 pictures', animate: false }),
+      TransferCard({ kind: 'upload', name: 'Kitchen, before', what: 'pictures from the kitchen walk-through', loaded: 49e3, total: 147e3, animate: false }),
+    ],
+  }),
+);
+```

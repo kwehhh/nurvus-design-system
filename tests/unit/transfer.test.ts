@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TRANSFER_HOLD_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferPercent, transferSaid, transferSize } from '../../src/transfer';
+import { TRANSFER_HOLD_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferMark, transferPercent, transferSaid, transferSize } from '../../src/transfer';
 import { DOWNLOAD_HOLD_MS, DOWNLOAD_SPEED_MS, downloadDetail, downloadLook, downloadSaid } from '../../src/download';
 import { uploadDetail, uploadParts, uploadSaid } from '../../src/upload';
 import { TOAST_LEAVE_MS } from '../../src/toast';
@@ -81,4 +81,14 @@ test('what screen readers hear, and the bar\'s name', () => {
   assert.equal(transferSaid('upload', 'Kitchen', '3 pictures', 0, false, 'failed', 'The connection dropped'), "Couldn't upload Kitchen, 3 pictures. The connection dropped.");
   assert.equal(transferBarLabel('upload', 'Front door'), 'Uploading Front door');
   assert.equal(transferBarLabel('download', 'Blade Sign'), 'Downloading Blade Sign');
+});
+
+test('the mark: an icon asked for by name stands in for the arrow while it goes, never for how it ended', () => {
+  assert.equal(transferMark('upload', 'image'), 'image');
+  assert.equal(transferMark('download', 'image'), 'image');
+  assert.equal(transferMark('check', 'image'), 'check');
+  assert.equal(transferMark('error', 'image'), 'error');
+  assert.equal(transferMark('warning', 'image'), 'warning');
+  assert.equal(transferMark('upload', true), 'upload');
+  assert.equal(transferMark('download', false), 'download');
 });

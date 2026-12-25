@@ -158,6 +158,14 @@ export function transferSaid(kind: TransferKind, name: string, what: string, mor
 }
 
 /** The bar's name: "Downloading Blade Sign", "Uploading Front door". */
+/**
+ * The mark's icon: the card's own (the arrow while it goes, then a check or a sign), or while it goes the icon asked
+ * for by name. `icon` true or false leaves the card's own.
+ */
+export function transferMark<Name extends string>(own: TransferLook['icon'], icon: boolean | Name): TransferLook['icon'] | Name {
+  return typeof icon === 'string' && (own === 'download' || own === 'upload') ? icon : own;
+}
+
 export function transferBarLabel(kind: TransferKind, name: string): string {
   return `${WORDS[kind].going} ${name}`;
 }

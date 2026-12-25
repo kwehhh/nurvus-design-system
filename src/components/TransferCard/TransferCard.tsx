@@ -1,5 +1,6 @@
 import React from 'react';
 import TransferBase from './Base';
+import type { IconName } from '../../icons';
 import type { TransferKind, TransferStatus } from '../../transfer';
 
 export type TransferCardKind = TransferKind;
@@ -24,8 +25,12 @@ export interface TransferCardProps extends React.HTMLAttributes<HTMLDivElement> 
   thumbnail?: string;
   /** With a `thumbnail`: a play mark on it, for a video. */
   video?: boolean;
-  /** The mark at its start when there is no `thumbnail`: the arrow in the accent, then a check, an error sign or a warning sign. false: the words and the bar alone. */
-  icon?: boolean;
+  /**
+   * The mark at its start when there is no `thumbnail`: the arrow in the accent, then a check, an error sign or a warning
+   * sign. An icon's name ("image") draws that icon in place of the arrow while it goes, for work that is not a transfer
+   * up or down; the check and the signs still follow. false: the words and the bar alone.
+   */
+  icon?: boolean | IconName;
   /** It rises a little and fades in when it is put on the page, and fades out when it goes. false: it is there and gone at once. */
   animate?: boolean;
   /** It has all gone: the bar fills and the words say so, for 1.5 seconds; then it fades away and onGone is called. */
@@ -44,6 +49,8 @@ export interface TransferCardProps extends React.HTMLAttributes<HTMLDivElement> 
   onDismiss?: () => void;
   /** The line under the bar in your own words, in place of the one it writes ("2 of 5", "Kept on this device. It goes up with the next sync."). */
   detail?: string;
+  /** The bar's name for screen readers, in your own words, in place of the one it writes ("Uploading Front door"). */
+  barLabel?: string;
   /** What screen readers hear, in your own words, in place of what it writes. Said when it changes, so keep the percent out of it. */
   said?: string;
   /** Custom class name. */
@@ -79,6 +86,7 @@ export default function TransferCard({
   onGone,
   onDismiss,
   detail,
+  barLabel,
   said,
   className,
   ...restProps
@@ -105,6 +113,7 @@ export default function TransferCard({
       onGone={ onGone }
       onDismiss={ onDismiss }
       detail={ detail }
+      barLabel={ barLabel }
       said={ said }
       { ...restProps }
     />

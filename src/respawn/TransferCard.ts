@@ -1,9 +1,10 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import {
-  TRANSFER_HOLD_MS, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferSaid,
+  TRANSFER_HOLD_MS, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
   type TransferKind, type TransferStatus,
 } from '../transfer';
+import type { IconName } from '../icons';
 import Button from './Button';
 import Icon from './Icon';
 import Progress from './Progress';
@@ -33,8 +34,8 @@ export interface TransferCardProps extends ElementProps {
   thumbnail?: string;
   /** With a `thumbnail`: a play mark on it, for a video. */
   video?: boolean;
-  /** The mark at its start when there is no `thumbnail`: the arrow in the accent, then a check, an error sign or a warning sign. false: the words and the bar alone. */
-  icon?: boolean;
+  /** The mark at its start when there is no `thumbnail`; an icon's name draws that icon in place of the arrow while it goes; false: the words and the bar alone (as the React one's). */
+  icon?: boolean | IconName;
   /** It rises a little and fades in when it is put on the page, and fades out when it goes. false: it is there and gone at once. */
   animate?: boolean;
   /** It has all gone: the bar fills and the words say so, for 1.5 seconds; then it fades away and onGone is called. */
@@ -53,6 +54,8 @@ export interface TransferCardProps extends ElementProps {
   onDismiss?: () => void;
   /** The line under the bar in your own words, in place of the one it writes. */
   detail?: string;
+  /** The bar's name for screen readers, in your own words, in place of the one it writes (as the React one's). */
+  barLabel?: string;
   /** What screen readers hear, in your own words, in place of what it writes. */
   said?: string;
 }
@@ -60,11 +63,11 @@ export interface TransferCardProps extends ElementProps {
 /** What the one card draws from, whoever asks: every choice made (the wrappers fill in their own defaults). */
 export interface TransferParts {
   kind: TransferKind; name: string; what: string; loaded: number; total?: number; percent?: number; more: number; thumbnail?: string;
-  video: boolean; icon: boolean; animate: boolean; done: boolean; status?: TransferStatus; note?: string; stay: boolean; visible: boolean;
-  onGone?: () => void; onDismiss?: () => void; detail?: string; said?: string;
+  video: boolean; icon: boolean | IconName; animate: boolean; done: boolean; status?: TransferStatus; note?: string; stay: boolean; visible: boolean;
+  onGone?: () => void; onDismiss?: () => void; detail?: string; barLabel?: string; said?: string;
 }
 
-const OWN = ['kind', 'name', 'what', 'loaded', 'total', 'percent', 'more', 'thumbnail', 'video', 'icon', 'animate', 'done', 'status', 'note', 'stay', 'visible', 'onGone', 'onDismiss', 'detail', 'said'];
+const OWN = ['kind', 'name', 'what', 'loaded', 'total', 'percent', 'more', 'thumbnail', 'video', 'icon', 'animate', 'done', 'status', 'note', 'stay', 'visible', 'onGone', 'onDismiss', 'detail', 'barLabel', 'said'];
 
 /**
  * The one card behind TransferCard, UploadCard and DownloadCard, as plain DOM. `read` turns a wrapper's props into the
@@ -91,7 +94,7 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
   const inside = (p: TransferParts): Child[] => {
     const look = transferLook(p);
     return [
-      p.icon && !p.thumbnail ? { tag: 'span', className: part('mark'), 'aria-hidden': 'true', ...(p.done && !p.status ? { 'data-done': 'true' } : {}), ...(p.status ? { 'data-status': p.status } : {}), children: Icon({ name: look.icon }) } : null,
+      p.icon && !p.thumbnail ? { tag: 'span', className: part('mark'), 'aria-hidden': 'true', ...(p.done && !p.status ? { 'data-done': 'true' } : {}), ...(p.status ? { 'data-status': p.status } : {}), children: Icon({ name: transferMark(look.icon, p.icon) }) } : null,
       p.thumbnail ? {
         tag: 'span',
         className: part('thumb'),
@@ -103,8 +106,8 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
         className: part('body'),
         children: [
           { tag: 'span', className: part('name'), children: p.name },
-          Progress({ percent: look.percent, status: look.bar, size: 'small', label: transferBarLabel(p.kind, p.name), hideLabel: true }),
-          { tag: 'span', className: part('detail'), 'aria-hidden': 'true', children: p.detail ?? transferDetail(p) },
+          Progress({ percent: look.percent, status: look.bar, size: 'small', label: p.barLabel ?? transferBarLabel(p.kind, p.name), hideLabel: true }),
+          { tag: 'span', className: part('detail'), 'aria-hidden': 'true', ...(p.status ? { 'data-note': 'true' } : {}), children: p.detail ?? transferDetail(p) },
         ],
       },
       p.status === 'failed' && p.onDismiss
@@ -188,6 +191,6 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
 export default function TransferCard(props: TransferCardProps): NurvusElement<HTMLDivElement, TransferCardProps> {
   return transferCard(props, ({
     kind = 'download', name, what = 'the file', loaded = 0, total, percent, more = 0, thumbnail, video = false, icon = true, animate = true,
-    done = false, status, note, stay = false, visible = true, onGone, onDismiss, detail, said,
-  }) => ({ kind, name, what, loaded, total, percent, more, thumbnail, video, icon, animate, done, status, note, stay, visible, onGone, onDismiss, detail, said }));
+    done = false, status, note, stay = false, visible = true, onGone, onDismiss, detail, barLabel, said,
+  }) => ({ kind, name, what, loaded, total, percent, more, thumbnail, video, icon, animate, done, status, note, stay, visible, onGone, onDismiss, detail, barLabel, said }));
 }

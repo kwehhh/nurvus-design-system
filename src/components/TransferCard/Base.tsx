@@ -4,8 +4,9 @@ import CONSTANT from '../../constants';
 import Button from '../Button/Button';
 import Icon from '../Icon/Icon';
 import Progress from '../Progress/Progress';
+import type { IconName } from '../../icons';
 import {
-  TRANSFER_HOLD_MS, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferSaid,
+  TRANSFER_HOLD_MS, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
   type TransferKind, type TransferStatus,
 } from '../../transfer';
 import './TransferCard.scss';
@@ -21,7 +22,7 @@ export interface TransferBaseProps extends React.HTMLAttributes<HTMLDivElement> 
   more: number;
   thumbnail?: string;
   video: boolean;
-  icon: boolean;
+  icon: boolean | IconName;
   animate: boolean;
   done: boolean;
   status?: TransferStatus;
@@ -31,6 +32,7 @@ export interface TransferBaseProps extends React.HTMLAttributes<HTMLDivElement> 
   onGone?: () => void;
   onDismiss?: () => void;
   detail?: string;
+  barLabel?: string;
   said?: string;
   /** The names a card had before it was one card ("upload-card", "download-card"): kept on each part, so a page's own CSS and tests still find them. */
   legacy?: string;
@@ -44,7 +46,7 @@ export interface TransferBaseProps extends React.HTMLAttributes<HTMLDivElement> 
  */
 export default function TransferBase({
   className, kind, name, what, loaded, total, percent, more, thumbnail, video, icon, animate, done, status, note, stay, visible,
-  onGone, onDismiss, detail, said, legacy, ...restProps
+  onGone, onDismiss, detail, barLabel, said, legacy, ...restProps
 }: TransferBaseProps) {
   const look = transferLook({ kind, loaded, total, percent, done, status, stay });
   const part = (name_: string) => classNames(`transfer-card-${name_}`, legacy ? `${legacy}-${name_}` : undefined);
@@ -83,7 +85,7 @@ export default function TransferBase({
     >
       { icon && !thumbnail ? (
         <span className={ part('mark') } aria-hidden="true" data-done={ done && !status ? 'true' : undefined } data-status={ status }>
-          <Icon name={ look.icon } />
+          <Icon name={ transferMark(look.icon, icon) } />
         </span>
       ) : null }
       { thumbnail ? (
@@ -94,8 +96,8 @@ export default function TransferBase({
       ) : null }
       <div className={ part('body') }>
         <span className={ part('name') }>{ name }</span>
-        <Progress percent={ look.percent } status={ look.bar } size="small" label={ transferBarLabel(kind, name) } hideLabel />
-        <span className={ part('detail') } aria-hidden="true">{ detail ?? transferDetail({ kind, what, loaded, total, percent, more, done, status, note }) }</span>
+        <Progress percent={ look.percent } status={ look.bar } size="small" label={ barLabel ?? transferBarLabel(kind, name) } hideLabel />
+        <span className={ part('detail') } aria-hidden="true" data-note={ status ? 'true' : undefined }>{ detail ?? transferDetail({ kind, what, loaded, total, percent, more, done, status, note }) }</span>
       </div>
       { status === 'failed' && onDismiss ? (
         <Button className={ part('dismiss') } type="ghost" tone="muted" size="small" icon="close" aria-label="Dismiss" onClick={ () => onDismiss() } />

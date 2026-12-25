@@ -98,8 +98,9 @@ $transfer-drop: $motion-float-card-out-to-translate-px * 1px;
     line-height: 1.25rem;
   }
 
-  // The name is one line, cut short with an ellipsis. The line under the bar wraps on a narrow card, so why it failed
-  // can always be read.
+  // The name is one line, cut short with an ellipsis. So is the line under the bar while it goes: its numbers change
+  // all the time, and a line that wrapped part way made the card taller mid-transfer. Once it says why it failed, or
+  // the catch (data-note), it wraps on a narrow card, so that can always be read.
   .transfer-card-name {
     overflow: hidden;
     font-weight: 600;
@@ -108,6 +109,12 @@ $transfer-drop: $motion-float-card-out-to-translate-px * 1px;
   }
 
   .transfer-card-detail { color: var(--nv-text-muted); }
+
+  .transfer-card-detail:not([data-note]) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
   // DownloadCard's line has always been one line, cut short: it still is.
   &.download-card .transfer-card-detail {
