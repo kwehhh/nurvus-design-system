@@ -27,8 +27,8 @@ export interface CalloutProps extends Omit<ViewProps, 'children'> {
   style?: StyleProp<ViewStyle>;
 }
 
-// Callout.scss: the tone's colour washes the box (10% over the page) and draws its edge (40%, see-through) and its icon
-// (20, 1 down on the 22 first line); the words stay the theme's text, 14/22; 12 / 16 inside, 12 corners, icon to words
+// Callout.scss: the tone tints the box's fill (the theme's own <tone>-wash, worked out per theme) and draws its edge (the
+// theme's <tone>-edge where it has one, else the tone itself, solid) and its icon (20, 1 down on the 22 first line); the words stay the theme's text, 14/22; 12 / 16 inside, 12 corners, icon to words
 // 12, title (600) to words 4, words to the action 12. The close button: 28 square, pulled 3 up and down and 8 into the
 // right edge, 8 corners, text-muted; hovered the text's 8% wash and the text colour, pressed 14%; 44 to a finger here.
 // Its cross is 13.33 on the web: an icon is 1em, and a <button> takes the browser's own 13.33px type, not the callout's.
@@ -45,8 +45,8 @@ const wordsOf = (node: React.ReactNode): string => {
 };
 
 /**
- * A message in the flow of the screen, about the screen: a failure to fix, a warning, a result, a hint. The tone's
- * color washes its box at 10% with a 40% edge, its icon leads, and the words stay the theme's text color. Danger is
+ * A message in the flow of the screen, about the screen: a failure to fix, a warning, a result, a hint. The tone
+ * tints its box and draws its edge, its icon leads, and the words stay the theme's text color. Danger is
  * announced at once (an alert); the other tones politely (a status). For news that comes and goes on its own, use a
  * toast.
  */
@@ -63,6 +63,11 @@ export default function Callout({
   const { colors, look } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const ink = colors[TONE_ROLE[tone]];
+  // As the web's --callout-wash and --callout-edge: every theme carries each tone's wash; an edge of a tone's own
+  // (success, warning) where the theme has one, else the tone.
+  const all = colors as Record<string, string | undefined>;
+  const wash = all[`${tone}-wash`] ?? mix(ink, colors.bg, 0.1);
+  const edge = all[`${tone}-edge`] ?? ink;
   const words: TextStyle = { ...face('sans', '400', fonts), fontSize: 14, lineHeight: 22, color: colors.text };
   const finger = touch();
 
@@ -78,7 +83,7 @@ export default function Callout({
       role={ tone === 'danger' ? 'alert' : 'status' }
       accessibilityLiveRegion={ tone === 'danger' ? 'assertive' : 'polite' }
       style={ [
-        { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderWidth: 1, borderColor: seeThrough(ink, 0.4), borderRadius: corner(12, look), backgroundColor: mix(ink, colors.bg, 0.1), alignSelf: 'stretch' },
+        { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 12, paddingHorizontal: 16, borderWidth: 1, borderColor: edge, borderRadius: corner(12, look), backgroundColor: wash, alignSelf: 'stretch' },
         style,
       ] }
       { ...restProps }
