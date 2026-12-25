@@ -1,8 +1,10 @@
-// COPIED by native/build.mjs from NURVUS's src/toast.ts, as it is. Do not edit: change src/toast.ts, then `npm run copy` in native/.
+// COPIED by native/build.mjs from NURVUS's src/toast.ts, as it is but its imports (./styles/motion.json -> ./motion.json).
+// Do not edit: change src/toast.ts, then `npm run copy` in native/.
 // The toast store, shared by the React ToastHost and the Respawn one (no React here). Several can show at once: two
 // stack, a third piles them behind the newest (toastStack.ts places them). At most TOAST_CAP; one more sends the oldest.
 
 import type { IconName } from './icons';
+import motion from './motion.json';
 
 /** success, info, warning or danger: the icon and its color. The words say it either way (WCAG 1.4.1). */
 export type ToastTone = 'success' | 'info' | 'warning' | 'danger';
@@ -65,8 +67,8 @@ export const TOAST_CAP = 5;
 /** Let go of a stack that was held: each goes after what it had left, never sooner than this, so the oldest goes first. */
 export const TOAST_AFTER_MS = 1500;
 
-/** How long one takes to leave (ToastHost.scss's $toast-speed): it is dropped from the list after it. */
-export const TOAST_LEAVE_MS = 250;
+/** How long one takes to leave: it is dropped from the list after it. From the one copy, src/styles/motion.json (toast.leave), which ToastHost.scss reads too. */
+export const TOAST_LEAVE_MS: number = motion.toast.leave.ms;
 
 let state: ToastState = { items: [], said: null };
 let next = 1;
