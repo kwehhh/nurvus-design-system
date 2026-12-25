@@ -428,5 +428,30 @@
       "inMs": 150,
       "outMs": 100
     }
+  },
+  "rollingNumber": {
+    "about": "A count that changes (RollingNumber; Badge with animate) rolls only the digits that changed, as on an odometer: a higher value comes from the top and the old digit leaves down, a lower one the other way, in 0.3s on the Modal's curve. One time for every count in an app, so two counts side by side never move at different speeds. When the count gains or loses a digit (9 to 10) that place opens or closes over the same time, so what is beside it slides and does not jump. When the device asks for less motion the new value is simply there. A React Native count keeps these numbers.",
+    "docs": {
+      "name": "Rolling number",
+      "used": [
+        "RollingNumber",
+        "Badge"
+      ],
+      "moves": "Only the digits that changed roll: a higher value comes down from the top as the old digit leaves down, a lower one the other way. A place that comes or goes (9 to 10) opens or closes over the same time.",
+      "reduced": "The new value is simply there."
+    },
+    "roll": {
+      "ms": 300,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "from": {
+        "opacity": 0,
+        "translateY": -1
+      }
+    }
   }
 }

@@ -1,0 +1,131 @@
+@import "../../styles/variables.scss";
+@import "../../styles/motion.scss";
+
+// RollingNumber: a count that shows it has changed, digit by digit. Its time and curve are src/styles/motion.json's
+// (rollingNumber.roll), the one copy; `duration` sets --rolling-number-duration on the element.
+$rolling-speed: $motion-rolling-number-roll-duration;
+$rolling-ease: $motion-rolling-number-roll-easing;
+
+.#{$cls-prefix}.rolling-number {
+  // In the line of text, not a box of its own: a copy of "10 selected" stays one line.
+  display: inline;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  // The value as plain text: what is read, selected and copied, and what gives the box its width. Under the rolling
+  // digits it is not painted (they are drawn over it), but it is still the text that is selected.
+  .rolling-number-value[data-under] {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  // The rolling digits, over the value: a part of no width right after it, on the same baseline, whose digits lie back
+  // over the value (held to its end). One line tall, cut top and bottom only, so a digit on its way in or out never
+  // shows above or below its line. Never selected or copied (the value under them is). It stays in the line (not taken
+  // out of it, and not a flex box), or a copy would break the line there.
+  .rolling-number-drawn {
+    display: inline-block;
+    inline-size: 0;
+    vertical-align: baseline;
+    // A part of no width whose content runs back from its end: right to left; the digits inside read as ever.
+    direction: rtl;
+    overflow-x: visible;
+    overflow-y: clip;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .rolling-number-places {
+    display: inline-block;
+    direction: ltr;
+  }
+
+  .rolling-number-place {
+    position: relative;
+    display: inline-block;
+  }
+
+  .rolling-number-in { display: inline-block; }
+
+  // The old digit: over the new one's place, taking no room.
+  .rolling-number-out {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    display: inline-block;
+    opacity: 0;
+  }
+
+  // A higher value comes from the top and the old digit leaves down; a lower one the other way.
+  [data-moving] > .rolling-number-in { animation: nurvus-rolling-in var(--rolling-number-duration, #{$rolling-speed}) $rolling-ease backwards; }
+  [data-moving] > .rolling-number-out { animation: nurvus-rolling-out var(--rolling-number-duration, #{$rolling-speed}) $rolling-ease backwards; }
+
+  &[data-direction="up"] {
+    --rolling-number-from: -100%;
+    --rolling-number-to: 100%;
+  }
+
+  &[data-direction="down"] {
+    --rolling-number-from: 100%;
+    --rolling-number-to: -100%;
+  }
+
+  // The count gains a digit (9 to 10) or loses one (10 to 9): the value starts as wide as the old one (a margin before
+  // it of the difference, which then goes) and the place that came or went opens or closes with it, so what is beside
+  // the count slides and does not jump. A tabular digit is 1ch wide.
+  .rolling-number-value[data-resize] { animation: nurvus-rolling-resize var(--rolling-number-duration, #{$rolling-speed}) $rolling-ease backwards; }
+  [data-width="come"] { animation: nurvus-rolling-open var(--rolling-number-duration, #{$rolling-speed}) $rolling-ease backwards; }
+
+  [data-width="go"] {
+    inline-size: 0;
+    animation: nurvus-rolling-close var(--rolling-number-duration, #{$rolling-speed}) $rolling-ease backwards;
+  }
+}
+
+@keyframes nurvus-rolling-in {
+  from {
+    transform: translateY(var(--rolling-number-from, -100%));
+    opacity: 0;
+  }
+}
+
+@keyframes nurvus-rolling-out {
+  from {
+    transform: none;
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(var(--rolling-number-to, 100%));
+    opacity: 0;
+  }
+}
+
+@keyframes nurvus-rolling-resize {
+  from { margin-inline-start: calc(var(--rolling-number-by-ch) * 1ch); }
+  to { margin-inline-start: 0; }
+}
+
+@keyframes nurvus-rolling-open {
+  from { inline-size: 0; }
+  to { inline-size: 1ch; }
+}
+
+@keyframes nurvus-rolling-close {
+  from { inline-size: 1ch; }
+  to { inline-size: 0; }
+}
+
+// Less motion asked for: the new value is simply there.
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.rolling-number {
+    .rolling-number-drawn { display: none; }
+
+    .rolling-number-value[data-under] {
+      color: inherit;
+      -webkit-text-fill-color: currentColor;
+    }
+
+    .rolling-number-value[data-resize] { animation: none; }
+  }
+}

@@ -35,7 +35,7 @@ const PARTS = {
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
   Badge: {
-    webOnly: {},
+    webOnly: { animate: 'the digits roll with CSS; a React Native count is to come (motion.json rollingNumber holds its numbers). Until then a new number is simply there' },
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
   Tag: {

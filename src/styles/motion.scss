@@ -113,3 +113,8 @@ $motion-image-viewer-close-easing: cubic-bezier(0.42, 0, 1, 1);
 $motion-image-viewer-close-to-opacity: 0;
 $motion-image-viewer-reduced-motion-in-duration: 0.15s;
 $motion-image-viewer-reduced-motion-out-duration: 0.1s;
+// rollingNumber
+$motion-rolling-number-roll-duration: 0.3s;
+$motion-rolling-number-roll-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-rolling-number-roll-from-opacity: 0;
+$motion-rolling-number-roll-from-translate-y: -100%;

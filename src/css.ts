@@ -45,6 +45,7 @@ import './components/Divider/Divider.scss';
 import './components/Skeleton/Skeleton.scss';
 import './components/SummaryRow/SummaryRow.scss';
 import './components/TransferCard/TransferCard.scss';
+import './components/RollingNumber/RollingNumber.scss';
 import './components/DropZone/DropZone.scss';
 import './components/OptionCard/OptionCard.scss';
 import './components/DateField/DateField.scss';

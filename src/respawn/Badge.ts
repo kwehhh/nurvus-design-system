@@ -3,6 +3,8 @@ import CONSTANT from '../constants';
 import { spawn, Child, ElementProps, Style } from './spawn';
 import { updatable, NurvusElement } from './update';
 import { badgeText, moreLabel } from '../components/Badge/badgeText';
+import { rollingParts } from './RollingNumber';
+import { ROLLING_MS } from '../rollingNumber';
 import motion from '../styles/motion.json';
 import '../components/Badge/Badge.scss';
 
@@ -23,6 +25,8 @@ export interface BadgeProps extends ElementProps {
   more?: boolean;
   /** For sitting on a picture or any busy surface: filled in the text colour, 24 tall, ringed, 8 in from the bottom-right corner of the box that holds it (which needs `position: relative`). Hidden at 0. Not with children. */
   overlay?: boolean;
+  /** A new count rolls in, digit by digit (RollingNumber), so a change is seen: badge.update({ count }). Off, the number is simply the new one. */
+  animate?: boolean;
   /** Something to pin the badge to, such as an Icon: it sits on the top-right corner, hidden while the count is 0. */
   children?: Child;
 }
@@ -33,7 +37,9 @@ export default function Badge(props: BadgeProps): NurvusElement<HTMLSpanElement,
   // What it showed when it was last built: a count it already showed does not come in again, and one that goes back to
   // 0 leaves the way it came (motion.json, badge.out), then is taken out.
   let before = 0;
-  return updatable(({ count, max = 99, tone, color, label, more = false, overlay = false, children, className, style, ...rest }: BadgeProps) => {
+  // What the number read when it was last built, for animate: the new one rolls from it.
+  let read: { count: number; text: string } | null = null;
+  return updatable(({ count, max = 99, tone, color, label, more = false, overlay = false, animate = false, children, className, style, ...rest }: BadgeProps) => {
     const pinned = children !== undefined && children !== null && children !== false;
     const leaving = pinned && count <= 0 && before > 0;
     const still = pinned && count > 0 && before > 0;
@@ -41,6 +47,17 @@ export default function Badge(props: BadgeProps): NurvusElement<HTMLSpanElement,
     before = count;
     // What a screen reader hears in place of the number: the label, or "2 more".
     const said = label || (more ? moreLabel(shown) : '');
+    // The number: plain, or with animate the digits that changed roll (RollingNumber's markup), up for a higher count.
+    const text = badgeText(shown, max, more);
+    const old = read;
+    read = { count: shown, text };
+    const number = (): Child => (animate ? {
+      tag: 'span',
+      className: classNames('rolling-number', CONSTANT.CLASS_PREFIX),
+      'data-direction': !old || shown >= old.count ? 'up' : 'down',
+      style: { '--rolling-number-duration': `${ROLLING_MS}ms` } as Style,
+      children: rollingParts(text, old && old.text !== text ? old.text : null),
+    } : text);
     const badge = () => spawn<HTMLSpanElement>({
       className: classNames(className, 'badge', CONSTANT.CLASS_PREFIX),
       'data-tone': color ? 'custom' : tone ?? (pinned ? 'danger' : 'neutral'),
@@ -56,8 +73,8 @@ export default function Badge(props: BadgeProps): NurvusElement<HTMLSpanElement,
       ...rest,
       tag: 'span',
       children: said
-        ? [{ tag: 'span', 'aria-hidden': 'true', children: badgeText(shown, max, more) }, { tag: 'span', className: classNames('badge-label', CONSTANT.CLASS_PREFIX), children: said }]
-        : badgeText(shown, max),
+        ? [{ tag: 'span', 'aria-hidden': 'true', children: number() }, { tag: 'span', className: classNames('badge-label', CONSTANT.CLASS_PREFIX), children: said }]
+        : (animate ? number() : badgeText(shown, max)),
     });
     if (!pinned) return badge();
     const pill = count > 0 || leaving ? badge() : null;

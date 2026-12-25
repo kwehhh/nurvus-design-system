@@ -2,6 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import { badgeText, moreLabel } from './badgeText';
+import RollingNumber from '../RollingNumber/RollingNumber';
 import motion from '../../styles/motion.json';
 import './Badge.scss';
 
@@ -22,6 +23,8 @@ export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 
   more?: boolean;
   /** For sitting on a picture or any busy surface: the pill is filled in the text colour with the page's colour on it, a little larger (24 tall), ringed so it reads on any picture, and placed 8 in from the bottom-right corner of the box that holds it (which needs `position: relative`). Hidden at 0. Give a tone to change its fill. Not with children. */
   overlay?: boolean;
+  /** A new count rolls in, digit by digit (RollingNumber: a higher one from the top, a lower one from below, in 0.3s), so a change is seen. Off, the number is simply the new one. With less motion asked for it is simply the new one either way. */
+  animate?: boolean;
   /** Something to pin the badge to, such as an Icon: the badge sits on its top-right corner and is hidden while the count is 0. Without it the badge sits in the line, after the text. */
   children?: React.ReactNode;
   /** Custom class name. */
@@ -46,6 +49,7 @@ export default function Badge({
   label,
   more = false,
   overlay = false,
+  animate = false,
   children,
   className,
   style,
@@ -71,6 +75,8 @@ export default function Badge({
   const shown = leaving ? had.current : count;
   // What a screen reader hears in place of the number: the label, or "2 more".
   const said = label || (more ? moreLabel(shown) : '');
+  // The number: plain, or with animate a RollingNumber writing it the same way ("+2", "99+").
+  const number = animate ? <RollingNumber value={ shown } format={ (value) => badgeText(value, max, more) } /> : badgeText(shown, max, more);
 
   const badge = (
     <span
@@ -85,10 +91,10 @@ export default function Badge({
     >
       { said ? (
         <>
-          <span aria-hidden="true">{ badgeText(shown, max, more) }</span>
+          <span aria-hidden="true">{ number }</span>
           <span className={ classNames('badge-label', CONSTANT.CLASS_PREFIX) }>{ said }</span>
         </>
-      ) : badgeText(shown, max, more) }
+      ) : number }
     </span>
   );
 

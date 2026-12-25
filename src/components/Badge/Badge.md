@@ -125,6 +125,47 @@ import { Badge, Icon, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
+### A Count That Rolls
+`animate` rolls a new count in, digit by digit, as [RollingNumber](#/Components/RollingNumber) does: a higher one from the top, a lower one from below, in 0.3s. Use it for a count people watch change: how many are selected, how many are unread. With less motion asked for the number is simply the new one.
+```jsx
+import React from 'react';
+import { Badge, Button, Layout } from '@nurvus/ui';
+
+function Selected() {
+  const [count, setCount] = React.useState(9);
+  return (
+    <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
+      <Button type="secondary" size="small" onClick={ () => setCount(Math.max(1, count - 1)) }>One Fewer</Button>
+      <Button type="secondary" size="small" onClick={ () => setCount(count + 1) }>One More</Button>
+      <Badge count={ count } animate tone="accent" label={ `${count} selected` } />
+    </Layout>
+  );
+}
+
+<Selected />
+```
+
+```js respawn
+import { Badge, Button, Layout } from '@nurvus/ui/respawn';
+
+let count = 9;
+let badge = Badge({ count, animate: true, tone: 'accent', label: `${count} selected` });
+const set = (next) => { count = next; badge = badge.update({ count, label: `${count} selected` }); };
+
+document.getElementById('app').append(
+  Layout({
+    display: 'flex',
+    alignItems: 'center',
+    itemSpacing: 8,
+    children: [
+      Button({ type: 'secondary', size: 'small', onClick: () => set(Math.max(1, count - 1)), children: 'One Fewer' }),
+      Button({ type: 'secondary', size: 'small', onClick: () => set(count + 1), children: 'One More' }),
+      badge,
+    ],
+  }),
+);
+```
+
 ### Entrance, Exit, Count and Status
 Hide plays the way out and Show the way in, and so does the count reaching 0 and leaving it. Move the count while the badge shows and it stays still. Each status is its fill with the page's colour on it, 4.5:1 in every theme.
 ```jsx

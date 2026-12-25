@@ -72,7 +72,16 @@ export const COMPONENT_A11Y = {
       '1.4.1': 'The number says it; the fill only draws the eye.',
       '1.4.3': 'Neutral is the text color on a tint of itself; danger is the page color on danger and accent is on-accent on accent-fill, pairs every theme checks at 4.5:1.',
     },
-    note: 'Not a control: it rides on the button or icon it belongs to, which carries the target and the focus.',
+    note: 'Not a control: it rides on the button or icon it belongs to, which carries the target and the focus. With animate, the digits that roll are drawn over the number and hidden from screen readers, which read it once; with prefers-reduced-motion the number is simply the new one (2.3.3).',
+  },
+  RollingNumber: {
+    meets: {
+      '1.3.1': 'The value is one piece of plain text in the line it belongs to; the rolling digits drawn over it are hidden from screen readers (aria-hidden), so the number is read once, whole.',
+      '1.4.3': 'It takes the color of the text it sits in; the digits that roll are that color too.',
+      '2.2.2': 'A change moves for 0.3 seconds and stops: nothing loops or keeps moving.',
+      '2.3.3': 'With prefers-reduced-motion the rolling digits are not drawn: the new value is simply there.',
+    },
+    note: 'Not a live region: a count that changes is not announced by itself, which would interrupt on every step. What changed it says so (a toast, the control\'s own state). Selecting or copying takes the value once, as text.',
   },
   ButtonGroup: {
     note: 'A row of Buttons. It adds no criteria of its own; each Button brings its own.',
