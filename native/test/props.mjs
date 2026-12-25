@@ -107,7 +107,10 @@ const PARTS = {
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
   Modal: {
-    webOnly: {},
+    webOnly: {
+      openFrom: 'it grows out of the thing pressed with the web\'s animations (src/expandFrom.ts); the frames are plain numbers (expandSteps) for a React Native one to come. Until then it opens its own way',
+      openFromAnchors: 'what keeps its place while it grows from openFrom, which is the web\'s alone for now',
+    },
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
   Menu: {

@@ -308,3 +308,97 @@ const modal = Modal({
 
 document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Edit Details' }));
 ```
+
+### Opens From the Card Pressed
+`openFrom` is the thing that was pressed: the modal grows out of it in 0.28s and shrinks back into it in 0.2s, so it is plain where the modal came from and where it went. The card is hidden while the modal is open, as if it had become it. `openFromAnchors` names what keeps its place while the rest fades: here the title, which starts at the card's text size on the card's own title. With less motion asked for, or when the card is not on screen, the modal comes and goes its usual way. The whole pattern, with its numbers: [Expand from origin](#/Patterns/Expand%20from%20origin).
+```jsx
+import React from 'react';
+import { Button, Layout, Modal, Panel, Text } from '@nurvus/ui';
+
+const NOTES = [
+  { id: 'paint', title: 'Paint for the hallway', text: 'Two coats of the warm white. Ask about the trim.' },
+  { id: 'trip', title: 'Trip in March', text: 'Book the train before the 12th. Window seats.' },
+  { id: 'gift', title: 'Gift ideas', text: 'A good umbrella. The cookbook she borrowed.' },
+];
+
+function Notes() {
+  const [open, setOpen] = React.useState(null);
+  const [last, setLast] = React.useState(NOTES[0]);
+  const note = open || last;
+  return (
+    <>
+      <Layout display="flex" itemSpacing={ 0 } style={ { flexWrap: 'wrap', gap: 16 } }>
+        { NOTES.map((n) => (
+          <Panel
+            key={ n.id }
+            data-note={ n.id }
+            role="button"
+            tabIndex={ 0 }
+            style={ { width: 200, cursor: 'pointer' } }
+            onClick={ () => { setLast(n); setOpen(n); } }
+            onKeyDown={ (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setLast(n); setOpen(n); } } }
+          >
+            <Text className="note-title" style={ { fontWeight: 600, display: 'block' } }>{ n.title }</Text>
+            <Text variant="caption" tone="muted">{ n.text }</Text>
+          </Panel>
+        )) }
+      </Layout>
+      <Modal
+        visible={ Boolean(open) }
+        onClose={ () => setOpen(null) }
+        title={ note.title }
+        openFrom={ () => document.querySelector(`[data-note="${note.id}"]`) }
+        openFromAnchors={ [{ origin: '.note-title', panel: '.modal-title' }] }
+        footer={ <Button type="primary" onClick={ () => setOpen(null) }>Done</Button> }
+      >
+        <Text>{ note.text }</Text>
+      </Modal>
+    </>
+  );
+}
+
+<Notes />
+```
+
+```js respawn
+import { Button, Layout, Modal, Panel, Text } from '@nurvus/ui/respawn';
+
+const NOTES = [
+  { id: 'paint', title: 'Paint for the hallway', text: 'Two coats of the warm white. Ask about the trim.' },
+  { id: 'trip', title: 'Trip in March', text: 'Book the train before the 12th. Window seats.' },
+  { id: 'gift', title: 'Gift ideas', text: 'A good umbrella. The cookbook she borrowed.' },
+];
+
+const modal = Modal({
+  mountEl: document.body,
+  openFromAnchors: [{ origin: '.note-title', panel: '.modal-title' }],
+  onClose: () => modal.update({ visible: false }),
+  footer: Button({ type: 'primary', onClick: () => modal.update({ visible: false }), children: 'Done' }),
+});
+
+// What it holds first, and where it grows from; then it is shown.
+const open = (n, card) => {
+  modal.update({ title: n.title, children: Text({ children: n.text }), openFrom: card });
+  modal.update({ visible: true });
+};
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  itemSpacing: 0,
+  style: { flexWrap: 'wrap', gap: '16px' },
+  children: NOTES.map((n) => {
+    const card = Panel({
+      role: 'button',
+      tabindex: 0,
+      style: { width: '200px', cursor: 'pointer' },
+      onClick: () => open(n, card),
+      onKeyDown: (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(n, card); } },
+      children: [
+        Text({ className: 'note-title', style: { fontWeight: 600, display: 'block' }, children: n.title }),
+        Text({ variant: 'caption', tone: 'muted', children: n.text }),
+      ],
+    });
+    return card;
+  }),
+}));
+```

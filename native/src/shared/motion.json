@@ -453,5 +453,50 @@
         "translateY": -1
       }
     }
+  },
+  "expandFrom": {
+    "about": "Expand from origin (Modal openFrom; src/expandFrom.ts): a panel grows out of the thing that was pressed, a card into its open note, in 0.28s, and shrinks back into it in 0.2s, the Modal's own leaving time, on a curve that starts at once and lands softly. An empty frame grows from the origin's place to the panel's and turns from its color, edge, corners and shadow into the panel's; a copy of the origin fades out over it while the panel's contents fade in (over the first 40% of the time opening, from 15% to 65% closing; the two fades share one window, so the box is never empty). One thing keeps its place: a picture both show, else the title. The dimmed page fades evenly over the same time. When the device asks for less motion nothing grows: the panel fades as a Modal does. A React Native panel keeps these numbers.",
+    "docs": {
+      "name": "Expand from origin",
+      "used": [
+        "Modal"
+      ],
+      "moves": "A frame grows from the pressed thing's place to the panel's, turning from its look into the panel's; the thing's copy fades out as the panel's contents fade in; one picture or title keeps its place. Closing runs it backwards.",
+      "reduced": "Nothing grows: the panel fades in and out as a Modal does."
+    },
+    "open": {
+      "ms": 280,
+      "easing": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "fade": [
+        0,
+        0.4
+      ],
+      "pictureFade": [
+        0.4,
+        0.6
+      ]
+    },
+    "close": {
+      "ms": 200,
+      "easing": [
+        0.2,
+        0,
+        0,
+        1
+      ],
+      "fade": [
+        0.15,
+        0.65
+      ],
+      "pictureFade": [
+        0,
+        0.15
+      ]
+    }
   }
 }

@@ -8,6 +8,7 @@ import { dialogKeydown, modalOpened } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
 import { useFooterStack } from '../../useFooterStack';
 import { MODAL_CLOSE_MS, ModalState } from './behaviour';
+import { expandFrom, originOf, showOrigin, ExpandAnchor, ExpandFlight, ExpandOrigin } from '../../expandFrom';
 import './Modal.scss';
 
 export type ModalSize = 'small' | 'medium' | 'large';
@@ -31,6 +32,14 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
    * When they don't fit side by side they stack, full width, the action on top (first for Tab too). Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: React.ReactNode;
+  /**
+   * What it grows out of, and shrinks back into: the card or row that was pressed (the element, or a function that
+   * finds it). It then opens from that thing's place in 0.28s instead of from below, and the thing is hidden while the
+   * modal is open, as if it had become it. Left out, or nothing found, or with less motion asked for: its own motion.
+   */
+  openFrom?: ExpandOrigin;
+  /** With openFrom, what keeps its place while the rest fades: pairs of CSS selectors, one in the thing pressed and one in the modal (a picture both show, a title both show), in order of choice. */
+  openFromAnchors?: ExpandAnchor[];
   /** Its id; the title gets "<id>-title". */
   id?: string;
   /** Custom class name. */
@@ -53,6 +62,8 @@ export default function Modal({
   size = 'medium',
   children,
   footer,
+  openFrom,
+  openFromAnchors,
   id,
   className,
   onKeyDown,
@@ -77,6 +88,27 @@ export default function Modal({
     if (!visible || !ref.current) return undefined;
     return modalOpened(ref.current);
   }, [visible]);
+
+  // openFrom: it grows out of the thing pressed, and back into it (src/expandFrom.ts), before the first paint of each
+  // state. Its layers and the hidden origin are cleared in the frame it is hidden (closed), and if it is taken away.
+  const flight = React.useRef<{ move: ExpandFlight; origin: HTMLElement | null } | null>(null);
+  const from = React.useRef({ openFrom, openFromAnchors });
+  from.current = { openFrom, openFromAnchors };
+  React.useLayoutEffect(() => {
+    const land = () => { flight.current?.move.clear(); showOrigin(flight.current?.origin); flight.current = null; };
+    if (state === 'closed' || from.current.openFrom === undefined) { land(); return undefined; }
+    const opening = state === 'open';
+    const kept = flight.current?.origin;
+    flight.current?.move.clear();
+    const origin = originOf(from.current.openFrom);
+    const move = expandFrom(ref.current, origin, { opening, anchors: from.current.openFromAnchors });
+    // The thing hidden when it opened may not be the one found now (drawn again): that one is shown.
+    if (kept && kept !== origin) showOrigin(kept);
+    if (!move.ran) showOrigin(origin);
+    flight.current = { move, origin: move.ran ? origin : null };
+    return undefined;
+  }, [state]);
+  React.useEffect(() => () => { flight.current?.move.clear(); showOrigin(flight.current?.origin); }, []);
 
   const foot = useFooterStack(footer);
 

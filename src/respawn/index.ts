@@ -114,6 +114,8 @@ export type { SkeletonProps, SkeletonKind, SkeletonLook } from './Skeleton';
 export { default as SummaryRow } from './SummaryRow';
 export type { SummaryRowProps } from './SummaryRow';
 export { addRecentColor, colorSwatchHex, COLOR_SWATCH_RECENT } from '../colorSwatch';
+export { expandFrom, showOrigin, EXPAND_MS, SHRINK_MS } from '../expandFrom';
+export type { ExpandAnchor, ExpandOrigin, ExpandOptions, ExpandFlight } from '../expandFrom';
 export { default as RollingNumber } from './RollingNumber';
 export type { RollingNumberProps } from './RollingNumber';
 export { default as TransferCard } from './TransferCard';

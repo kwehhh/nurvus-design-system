@@ -96,6 +96,8 @@ export type { SkeletonProps, SkeletonKind, SkeletonLook } from './components/Ske
 export { default as SummaryRow } from './components/SummaryRow/SummaryRow';
 export type { SummaryRowProps } from './components/SummaryRow/SummaryRow';
 export { addRecentColor, colorSwatchHex, COLOR_SWATCH_RECENT } from './colorSwatch';
+export { expandFrom, showOrigin, EXPAND_MS, SHRINK_MS } from './expandFrom';
+export type { ExpandAnchor, ExpandOrigin, ExpandOptions, ExpandFlight } from './expandFrom';
 export { default as RollingNumber } from './components/RollingNumber/RollingNumber';
 export type { RollingNumberProps } from './components/RollingNumber/RollingNumber';
 export { default as TransferCard } from './components/TransferCard/TransferCard';

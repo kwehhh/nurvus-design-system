@@ -3,6 +3,7 @@ import CONSTANT from '../constants';
 import { fieldId } from '../fieldId';
 import { dialogKeydown, modalOpened } from '../dialog';
 import { MODAL_CLOSE_MS, ModalState } from '../components/Modal/behaviour';
+import { expandFrom, originOf, showOrigin, ExpandAnchor, ExpandFlight, ExpandOrigin } from '../expandFrom';
 import { restackFooter, watchFooter } from '../stackFooter';
 import Button from './Button';
 import Title from './Title';
@@ -30,6 +31,10 @@ export interface ModalProps extends ElementProps {
    * the React Modal's. Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: Child;
+  /** What it grows out of, and shrinks back into: the card or row that was pressed (the element, or a function that finds it). Hidden while the modal is open. As the React Modal's. */
+  openFrom?: ExpandOrigin;
+  /** With openFrom, what keeps its place while the rest fades: pairs of CSS selectors, one in the thing pressed and one in the modal. */
+  openFromAnchors?: ExpandAnchor[];
   /** Appends it to this element when it is made, e.g. document.body. */
   mountEl?: Element;
   /** Its id; the title gets "<id>-title". */
@@ -58,7 +63,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
   const scrim = spawn({ className: classNames('modal-scrim', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', onClick: () => current.onClose?.() });
 
   const build = () => {
-    const { title, label, children, footer, className, visible: _visible, size: _size, onClose: _onClose, id: _id, events, ...rest } = current;
+    const { title, label, children, footer, className, visible: _visible, size: _size, onClose: _onClose, id: _id, openFrom: _openFrom, openFromAnchors: _anchors, events, ...rest } = current;
     const titleId = `${modalId}-title`;
     return spawn<HTMLDivElement>({
       id: modalId,
@@ -113,6 +118,20 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
   };
   sync();
 
+  // openFrom: it grows out of the thing pressed, and back into it (src/expandFrom.ts).
+  let flight: { move: ExpandFlight; origin: HTMLElement | null } | null = null;
+  const land = () => { flight?.move.clear(); showOrigin(flight?.origin); flight = null; };
+  const fly = (opening: boolean) => {
+    if (current.openFrom === undefined) { land(); return; }
+    const kept = flight?.origin;
+    flight?.move.clear();
+    const origin = originOf(current.openFrom);
+    const move = expandFrom(box, origin, { opening, anchors: current.openFromAnchors });
+    if (kept && kept !== origin) showOrigin(kept);
+    if (!move.ran) showOrigin(origin);
+    flight = { move, origin: move.ran ? origin : null };
+  };
+
   portal.update = (changes) => {
     const was = Boolean(current.visible);
     current = { ...current, ...changes };
@@ -126,15 +145,20 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
     if (visible !== was) {
       if (timer) { clearTimeout(timer); timer = null; }
       state = visible ? 'open' : 'closing';
-      if (!visible) timer = setTimeout(() => { timer = null; state = 'closed'; sync(); }, MODAL_CLOSE_MS);
+      if (!visible) timer = setTimeout(() => { timer = null; state = 'closed'; sync(); land(); }, MODAL_CLOSE_MS);
     }
     sync();
+    if (visible !== was) fly(visible);
     if (visible && !was) closeModal = modalOpened(box);
     if (!visible && was && closeModal) { closeModal(); closeModal = null; }
     return portal;
   };
 
   if (mountEl) mountEl.appendChild(portal);
-  if (current.visible) closeModal = modalOpened(box);
+  if (current.visible) {
+    closeModal = modalOpened(box);
+    // On the page first: it is measured there.
+    if (current.openFrom !== undefined) queueMicrotask(() => { if (state === 'open' && portal.isConnected) fly(true); });
+  }
   return portal;
 }
