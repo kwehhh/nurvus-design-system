@@ -95,6 +95,8 @@ export { default as Skeleton } from './components/Skeleton/Skeleton';
 export type { SkeletonProps, SkeletonKind, SkeletonLook } from './components/Skeleton/Skeleton';
 export { default as SummaryRow } from './components/SummaryRow/SummaryRow';
 export type { SummaryRowProps } from './components/SummaryRow/SummaryRow';
+export { default as TransferCard } from './components/TransferCard/TransferCard';
+export type { TransferCardProps, TransferCardKind, TransferCardStatus } from './components/TransferCard/TransferCard';
 export { default as UploadCard } from './components/UploadCard/UploadCard';
 export type { UploadCardProps } from './components/UploadCard/UploadCard';
 export { default as DownloadCard } from './components/DownloadCard/DownloadCard';

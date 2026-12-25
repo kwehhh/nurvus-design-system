@@ -25,6 +25,8 @@ export { default as Progress } from './Progress';
 export type { ProgressProps, ProgressSize, ProgressFill, ProgressStatus } from './Progress';
 export { default as Slider } from './Slider';
 export type { SliderChangeEvent, SliderLabelPlacement, SliderMark, SliderProps, SliderSize } from './Slider';
+export { default as TransferCard } from './TransferCard';
+export type { TransferCardProps, TransferCardKind, TransferCardStatus } from './TransferCard';
 export { default as DownloadCard } from './DownloadCard';
 export type { DownloadCardProps } from './DownloadCard';
 export { default as Checkbox } from './Checkbox';

@@ -1,33 +1,43 @@
 import React from 'react';
-import classNames from 'classnames';
-import CONSTANT from '../../constants';
-import Icon from '../Icon/Icon';
-import Progress from '../Progress/Progress';
-import { clampPercent } from '../../progress';
-import { UPLOAD_HOLD_MS, UPLOAD_SAY_MS, UPLOAD_SPEED_MS, uploadDetail, uploadSaid } from '../../upload';
-import './UploadCard.scss';
+import TransferBase from '../TransferCard/Base';
+import { uploadParts } from '../../upload';
+import type { TransferStatus } from '../../transfer';
 
 export interface UploadCardProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** What is going up: the file's name, or what it is of ("Front door"). One line. */
+  /** What is going up, one line: the file's name, or what it is of ("Front door", "Your photo", "3 pictures"). */
   name: string;
-  /** How far along, 0 to 100. */
+  /** How far along, 0 to 100. Leave it out when you give `loaded` and `total`: it is worked out from them. */
   percent?: number;
   /** A picture of it (an image URL), 44 square. Leave it out when there is none. */
   thumbnail?: string;
   /** What it is, in a word: "photo", "video", "file". A video gets a play mark on its picture. */
   kind?: string;
+  /** What is going up, in a few words, when one word won't do: "3 pictures", "your photo". The line then reads "Uploading 3 pictures · 1.2 MB of 4.0 MB · 30%". */
+  what?: string;
+  /** How much has gone up, in bytes. With `total`, the line counts them. */
+  loaded?: number;
+  /** Its whole size, in bytes. */
+  total?: number;
   /** How many more are waiting behind it. */
   more?: number;
-  /** A mark at its start when there is no `thumbnail`: the upload arrow, and a check once it is `done`. */
+  /** A mark at its start when there is no `thumbnail`: the upload arrow, a check once it is `done`, and an error sign when it failed. */
   icon?: boolean;
   /** It rises a little and fades in when it is put on the page, and fades out when it goes (`done`, or `visible` false). Without it, it is there and gone at once. */
   animate?: boolean;
   /** It has all gone up: the bar fills and the words say "Uploaded", for 1.5 seconds; then it goes and onGone is called. */
   done?: boolean;
+  /** How it ended, when not simply done: 'failed' (it stopped: the bar stays where it got to, in red, and the words say it couldn't) or 'warning' (it finished with a catch). Either stays until `visible` is false. */
+  status?: TransferStatus;
+  /** Why it failed, or the catch, in a few words: "The connection dropped". Shown after the line's first words and said to screen readers. */
+  note?: string;
   /** false takes it away now (fading, with `animate`); then onGone is called. */
   visible?: boolean;
   /** Called once it has gone, done or taken away: take it off the page then. */
   onGone?: () => void;
+  /** A failed card gets a Dismiss button (an X at its end) that calls this: set `visible` false there. Without it a failed card has nothing to press. */
+  onDismiss?: () => void;
+  /** The line under the bar in your own words, in place of the one it writes ("2 of 5", "Kept on this device. It goes up with the next sync."). */
+  detail?: string;
   /** Custom class name. */
   className?: string;
 }
@@ -37,77 +47,62 @@ export interface UploadCardProps extends React.HTMLAttributes<HTMLDivElement> {
  * name, a Progress bar and the share in words. It is drawn over the content,
  * not in it, so nothing on the page moves when an upload starts or ends.
  * Place it (absolute or fixed, above the bar it belongs to); it takes no
- * pointer, so the page under it still answers. From FieldRun.
+ * pointer, so the page under it still answers. It is TransferCard going up:
+ * the same card as DownloadCard, with an upload's words.
  *
  * As it was, it is there while the page renders it. Three things are asked
  * for, each on its own: `icon` (a mark when there is no picture), `animate`
  * (it rises in and fades out, as DownloadCard does) and `done` (it says so
- * for 1.5 seconds, then goes and calls onGone).
+ * for 1.5 seconds, then goes and calls onGone). A failed one (`status`) says
+ * why and stays, with a Dismiss button when you give it `onDismiss`.
  */
 export default function UploadCard({
   className,
   name,
-  percent = 0,
+  percent,
   thumbnail,
   kind = 'file',
+  what,
+  loaded,
+  total,
   more = 0,
   icon = false,
   animate = false,
   done = false,
+  status,
+  note,
   visible = true,
   onGone,
+  onDismiss,
+  detail,
   ...restProps
 }: UploadCardProps) {
-  const value = done ? 100 : clampPercent(percent);
-  // Leaving: on its way out. Done, it waits UPLOAD_HOLD_MS first; taken away, it goes now.
-  const [leaving, setLeaving] = React.useState(!visible);
-  React.useEffect(() => {
-    // After the frame, not in the effect's own run: the state follows the props, a step behind.
-    const timer = setTimeout(() => setLeaving(!visible || done), !visible ? 0 : (done ? UPLOAD_HOLD_MS : 0));
-    return () => clearTimeout(timer);
-  }, [done, visible]);
-  // Gone once the fade has run (at once without animate). The latest onGone, without restarting when it is a new function.
-  const goneRef = React.useRef(onGone);
-  goneRef.current = onGone;
-  React.useEffect(() => {
-    if (!leaving) return undefined;
-    const timer = setTimeout(() => goneRef.current?.(), animate ? UPLOAD_SPEED_MS : 0);
-    return () => clearTimeout(timer);
-  }, [leaving, animate]);
-  // The status is on the page empty first and gets its words UPLOAD_SAY_MS later, in
-  // the same node for as long as the card lives: some screen readers skip a status
-  // that arrives already holding words. A new name or count changes the words, so
-  // they are said again; the percent alone changes nothing here.
-  const said = uploadSaid(name, more, done);
-  const [spoken, setSpoken] = React.useState('');
-  React.useEffect(() => {
-    const timer = setTimeout(() => setSpoken(said), UPLOAD_SAY_MS);
-    return () => clearTimeout(timer);
-  }, [said]);
+  const parts = uploadParts({ name, percent, kind, what, loaded, total, more, done, status, note, detail });
   return (
-    <div
-      className={ classNames(className, 'upload-card', CONSTANT.CLASS_PREFIX) }
-      data-animate={ animate || undefined }
-      data-state={ leaving ? 'leaving' : (done ? 'done' : undefined) }
+    <TransferBase
+      className={ className }
+      legacy="upload-card"
+      kind="upload"
+      name={ name }
+      what={ parts.what }
+      loaded={ parts.loaded }
+      total={ parts.total }
+      percent={ parts.percent }
+      more={ more }
+      thumbnail={ thumbnail }
+      video={ parts.video }
+      icon={ icon }
+      animate={ animate }
+      done={ done }
+      status={ status }
+      note={ note }
+      stay={ false }
+      visible={ visible }
+      onGone={ onGone }
+      onDismiss={ onDismiss }
+      detail={ parts.detail }
+      said={ parts.said }
       { ...restProps }
-    >
-      { icon && !thumbnail && (
-        <span className="upload-card-mark" aria-hidden="true" data-done={ done || undefined }>
-          <Icon name={ done ? 'check' : 'upload' } />
-        </span>
-      ) }
-      { thumbnail && (
-        <span className="upload-card-thumb" aria-hidden="true">
-          <img src={ thumbnail } alt="" />
-          { kind === 'video' && <Icon name="play" className="upload-card-play" /> }
-        </span>
-      ) }
-      <div className="upload-card-body">
-        <span className="upload-card-name">{ name }</span>
-        <Progress percent={ value } status={ done ? 'success' : undefined } size="small" label={ `Uploading ${name}` } hideLabel />
-        <span className="upload-card-detail" aria-hidden="true">{ uploadDetail(value, kind, more, done) }</span>
-      </div>
-      <span className="upload-card-said" role="status">{ spoken }</span>
-    </div>
+    />
   );
 }

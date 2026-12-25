@@ -97,6 +97,11 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  // The one card for what goes up and what comes down; DownloadCard is it, coming down.
+  TransferCard: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   Modal: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },

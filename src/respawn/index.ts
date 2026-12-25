@@ -113,6 +113,8 @@ export { default as Skeleton } from './Skeleton';
 export type { SkeletonProps, SkeletonKind, SkeletonLook } from './Skeleton';
 export { default as SummaryRow } from './SummaryRow';
 export type { SummaryRowProps } from './SummaryRow';
+export { default as TransferCard } from './TransferCard';
+export type { TransferCardProps, TransferCardKind, TransferCardStatus } from './TransferCard';
 export { default as UploadCard } from './UploadCard';
 export type { UploadCardProps } from './UploadCard';
 export { default as DownloadCard } from './DownloadCard';

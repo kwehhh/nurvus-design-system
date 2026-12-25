@@ -1,0 +1,179 @@
+import { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Easing, Image, Platform, Text as RNText, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import Button from './Button';
+import Icon from './Icon';
+import Progress from './Progress';
+import {
+  TRANSFER_DROP, TRANSFER_EASING, TRANSFER_HOLD_MS, TRANSFER_RISE, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferSaid,
+  type TransferKind, type TransferStatus,
+} from './shared/transfer';
+import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
+
+export type TransferCardKind = TransferKind;
+export type TransferCardStatus = TransferStatus;
+
+export interface TransferCardProps extends Omit<ViewProps, 'children' | 'style'> {
+  /** Which way it goes: 'upload' or 'download'. It picks the arrow and the words ("Uploading", "Downloaded"). */
+  kind?: TransferCardKind;
+  /** Its title, one line: a file's name, or what it is of ("Front door", "Your photo", "Blade Sign, Garland Ave"). */
+  name: string;
+  /** What is going, in a few words, for the line under the bar: "22 photos", "the video", "3 pictures". */
+  what?: string;
+  /** How much has gone, in bytes. With `total`, the line counts them: "1.2 MB of 4.0 MB · 30%". */
+  loaded?: number;
+  /** Its whole size, in bytes. Leave it out when it isn't known: the words count what has gone. */
+  total?: number;
+  /** How far, 0 to 100, when there are no bytes to count (or to say it yourself): it wins over `loaded` / `total`. */
+  percent?: number;
+  /** How many more are waiting behind it. */
+  more?: number;
+  /** A picture of it (an image URL), 44 square, in place of the mark. */
+  thumbnail?: string;
+  /** With a `thumbnail`: a play mark on it, for a video. */
+  video?: boolean;
+  /** The mark at its start when there is no `thumbnail`: the arrow in the accent, then a check, an error sign or a warning sign. false: the words and the bar alone. */
+  icon?: boolean;
+  /** It rises a little and fades in when it is put on the page, and fades out when it goes. false: it is there and gone at once. */
+  animate?: boolean;
+  /** It has all gone: the bar fills and the words say so, for 1.5 seconds; then it fades away and onGone is called. */
+  done?: boolean;
+  /** How it ended, when not simply done: 'failed' (it stopped: the bar stays where it got to, in red, and the words say it couldn't) or 'warning' (it finished with a catch). Either stays until `visible` is false. */
+  status?: TransferCardStatus;
+  /** Why it failed, or the catch, in a few words: "The connection dropped", "2 couldn't be found". Shown after the line's first words and said to screen readers. */
+  note?: string;
+  /** Keeps it up once done, until `visible` is false, instead of fading after 1.5 seconds: for a page that lists transfers. */
+  stay?: boolean;
+  /** false takes it away now, fading; then onGone is called. */
+  visible?: boolean;
+  /** Called once it has gone, done or taken away: take it off the page then. */
+  onGone?: () => void;
+  /** A failed card gets a Dismiss button (an X at its end) that calls this: set `visible` false there. Without it, a failed card has nothing to press, and the page takes it away. */
+  onDismiss?: () => void;
+  /** The line under the bar in your own words, in place of the one it writes ("2 of 5", "Kept on this device. It goes up with the next sync."). */
+  detail?: string;
+  /** What screen readers hear, in your own words, in place of what it writes. Said when it changes, so keep the percent out of it. */
+  said?: string;
+  /** React Native styles for the card, after NURVUS's. */
+  style?: StyleProp<ViewStyle>;
+}
+
+const EASE = Easing.bezier(TRANSFER_EASING[0], TRANSFER_EASING[1], TRANSFER_EASING[2], TRANSFER_EASING[3]);
+
+/**
+ * A card that floats over the page while something goes up or comes down: a mark (or a picture), what it is, a
+ * Progress bar and how far in words. It rises 16 and fades in when it starts; done, it fills and says so for 1.5
+ * seconds, then fades away and onGone is called; failed, it says why and stays, with a Dismiss button when you give
+ * it `onDismiss`. With Reduce Motion on it fades without moving. Place it (absolute, above the bar it belongs to); it
+ * takes no touch but its Dismiss button, so the page under it still answers. Its speed, hold and words are NURVUS's
+ * src/transfer.ts. DownloadCard is this card coming down.
+ */
+export default function TransferCard({
+  kind = 'download',
+  name,
+  what = 'the file',
+  loaded = 0,
+  total,
+  percent,
+  more = 0,
+  thumbnail,
+  video = false,
+  icon = true,
+  animate = true,
+  done = false,
+  status,
+  note,
+  stay = false,
+  visible = true,
+  onGone,
+  onDismiss,
+  detail,
+  said,
+  style,
+  ...restProps
+}: TransferCardProps) {
+  const { colors, look: themeLook } = useNurvusTheme();
+  const look = transferLook({ kind, loaded, total, percent, done, status, stay });
+  const fonts = useNurvusFonts();
+  const shown = useRef(new Animated.Value(animate ? 0 : 1)).current;
+  const [still, setStill] = useState(false);
+  const [leaving, setLeaving] = useState(!visible);
+  const goneRef = useRef(onGone);
+  goneRef.current = onGone;
+
+  useEffect(() => {
+    let live = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => { if (live) setStill(reduce); });
+    return () => { live = false; };
+  }, []);
+  // Finished, it waits TRANSFER_HOLD_MS before it goes; taken away, it goes now. Failed, a warning, or stay: it waits
+  // for visible false.
+  useEffect(() => {
+    if (!visible) { setLeaving(true); return undefined; }
+    if (!look.finished || look.stays) { setLeaving(false); return undefined; }
+    const timer = setTimeout(() => setLeaving(true), TRANSFER_HOLD_MS);
+    return () => clearTimeout(timer);
+  }, [look.finished, look.stays, visible]);
+  // In: rising and fading in. Out: fading, then gone. Without animate: there, and gone, at once.
+  useEffect(() => {
+    if (!animate) {
+      shown.setValue(leaving ? 0 : 1);
+      if (leaving) goneRef.current?.();
+      return undefined;
+    }
+    const run = Animated.timing(shown, { toValue: leaving ? 0 : 1, duration: TRANSFER_SPEED_MS, easing: EASE, useNativeDriver: Platform.OS !== 'web' });
+    run.start(({ finished }) => { if (finished && leaving) goneRef.current?.(); });
+    return () => run.stop();
+  }, [leaving, shown, animate]);
+  // Said when it starts, when the next one does, and when it ends; never each percent. A phone says it out loud;
+  // on the web announce does nothing, so a live region, empty first, does.
+  const words = said ?? transferSaid(kind, name, what, more, done, status, note);
+  const [spoken, setSpoken] = useState('');
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (Platform.OS === 'web') setSpoken(words);
+      else AccessibilityInfo.announceForAccessibility(words);
+    }, TRANSFER_SAY_MS);
+    return () => clearTimeout(timer);
+  }, [words]);
+
+  const text = { fontSize: 14, lineHeight: 20 };
+  const rise = still || !animate ? [] : [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [leaving ? TRANSFER_DROP : TRANSFER_RISE, 0] }) }];
+  const dismiss = status === 'failed' && !!onDismiss;
+  const tile = { width: 44, height: 44, borderRadius: corner(8, themeLook), backgroundColor: colors['surface-hover'] };
+  return (
+    <Animated.View
+      testID="nurvus-transfer-card"
+      pointerEvents={ dismiss ? 'box-none' : 'none' }
+      style={ [
+        { flexDirection: 'row', alignItems: 'center', gap: 12, width: '100%', maxWidth: 760, padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: corner(12, themeLook), backgroundColor: colors.surface, boxShadow: '0px 6px 20px rgba(0, 0, 0, 0.22)', opacity: shown, transform: rise } as ViewStyle,
+        style,
+      ] }
+      { ...restProps }
+    >
+      { icon && !thumbnail ? (
+        <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={ [tile, { alignItems: 'center', justifyContent: 'center' }] }>
+          <Icon name={ look.icon } size={ 20 } color={ colors[look.tone] } />
+        </View>
+      ) : null }
+      { thumbnail ? (
+        <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={ [tile, { overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }] }>
+          <Image source={ { uri: thumbnail } } resizeMode="cover" style={ { position: 'absolute', top: 0, left: 0, width: 44, height: 44 } } />
+          { video ? <Icon name="play" size={ 16 } color="#fff" /> : null }
+        </View>
+      ) : null }
+      <View style={ { flex: 1, minWidth: 0, gap: 4 } }>
+        <RNText numberOfLines={ 1 } style={ [face('sans', '600', fonts), text, { color: colors.text }] }>{ name }</RNText>
+        <Progress percent={ look.percent } status={ look.bar } size="small" label={ transferBarLabel(kind, name) } hideLabel />
+        <RNText numberOfLines={ 1 } importantForAccessibility="no" accessibilityElementsHidden { ...({ 'aria-hidden': true } as object) } style={ [face('sans', '400', fonts), text, { color: colors['text-muted'] }] }>
+          { detail ?? transferDetail({ kind, what, loaded, total, percent, more, done, status, note }) }
+        </RNText>
+      </View>
+      { dismiss ? <Button type="ghost" tone="muted" size="small" icon="close" accessibilityLabel="Dismiss" onPress={ () => onDismiss?.() } /> : null }
+      { Platform.OS === 'web' ? (
+        <View { ...({ 'aria-live': 'polite' } as object) } style={ { position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0 } }>
+          <RNText>{ spoken }</RNText>
+        </View>
+      ) : null }
+    </Animated.View>
+  );
+}

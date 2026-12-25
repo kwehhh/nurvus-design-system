@@ -32,7 +32,8 @@
  *                                                 the first day of the week, the names; DateField's calendar.ts's date math)
  *   ../src/components/TimeField/time.ts        ->  src/shared/time.ts     (TimeField: a time as HH:MM, the list of times every
  *                                                 step minutes, the reader's own clock)
- *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its words, sizes, speed and 1.5 s hold)
+ *   ../src/transfer.ts                         ->  src/shared/transfer.ts  (TransferCard: the one card's words, sizes, speed and 1.5 s hold, from motion.json)
+ *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its names for transfer.ts's rules)
  *   ../src/menuState.ts                        ->  src/shared/menuState.ts (Menu: its kind, the section ids, which start open)
  *   ../src/footer.ts                           ->  src/shared/footer.ts    (Modal's and Sheet's footer: when its buttons stack, the action on top)
  *   ../src/toast.ts                            ->  src/shared/toast.ts     (ToastHost: the toasts, how long each stays, toast.success()…)
@@ -177,6 +178,7 @@ const outputs = [
   { file: 'colorSwatch.ts', text: () => header('src/colorSwatch.ts') + read('src/colorSwatch.ts') },
   { file: 'month.ts', text: () => header('src/components/Calendar/month.ts') + read('src/components/Calendar/month.ts') },
   { file: 'time.ts', text: () => header('src/components/TimeField/time.ts') + read('src/components/TimeField/time.ts') },
+  { file: 'transfer.ts', text: () => pointed('src/transfer.ts', { './styles/motion.json': './motion.json' }) },
   { file: 'download.ts', text: () => header('src/download.ts') + read('src/download.ts') },
   { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },
   { file: 'footer.ts', text: () => header('src/footer.ts') + read('src/footer.ts') },

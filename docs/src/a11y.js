@@ -171,6 +171,21 @@ export const COMPONENT_A11Y = {
     },
     note: 'It takes no pointer and no focus: it reports, and nothing on it can be pressed. Cancel or Retry belongs on the page. With animate it rises and fades; when the system asks for less motion it fades without moving (2.3.3).',
   },
+  TransferCard: {
+    meets: {
+      '1.1.1': 'Its mark, or its picture (alt=""), is decoration, in a box hidden from screen readers: the name beside it says what it is.',
+      '1.3.1': 'The bar is a real progressbar named "Uploading Kitchen, before" or "Downloading …", with its value. The words under it say the same for the eye and are hidden from screen readers, so they hear it once.',
+      '1.4.1': 'Done, failed or a warning is never the bar\'s color alone: the words say "Uploaded" or "Couldn\'t upload", and the mark turns to a check, an error sign or a warning sign.',
+      '1.4.3': TEXT_CONTRAST,
+      '1.4.11': 'Its mark is 3:1 or more against its own tile in every theme: the arrow in the accent, the check in the success green, the error sign in the danger color, the warning sign in the warning color.',
+      '2.1.1': 'Dismiss, on a failed card, is a real button named "Dismiss": Tab reaches it and Enter or Space presses it.',
+      '2.2.1': 'It goes by itself 1.5 seconds after it is done, but it holds nothing to read that is not said: the status has said so already. A failed one, or one with a warning, stays until it is dismissed or the page takes it away.',
+      '2.3.3': 'With less motion asked for (prefers-reduced-motion, Reduce Motion on a phone), it fades without rising or dropping.',
+      '2.5.8': 'Dismiss is a small button, 32 square: over the 24 a pointer target needs.',
+      '4.1.3': 'A status says "Uploading Kitchen, before, 3 pictures." when it starts and when the next one does, "Uploaded …" when it is done and "Couldn\'t upload …" with the note when it failed, not at every percent. It is on the page empty first and filled a moment later, the same node throughout.',
+    },
+    note: 'It takes no pointer and no focus but its Dismiss button, which only a failed card given onDismiss has: it reports. Stop or Try Again belongs on the page. UploadCard and DownloadCard are this card with their own defaults.',
+  },
   DownloadCard: {
     meets: {
       '1.3.1': 'The bar is a real progressbar named "Downloading Blade Sign, Garland Ave", with its value ("100%, Done" at the end). The words under it say the same for the eye and are hidden from screen readers, so they hear it once.',

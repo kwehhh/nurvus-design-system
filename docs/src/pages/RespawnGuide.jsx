@@ -292,6 +292,30 @@ const zone = DropZone({
 app.append(spawn({ style: { maxWidth: '480px' }, children: [zone] }));`,
   },
   {
+    name: 'TransferCard',
+    about: 'One card for what goes up and what comes down. Each click sends more with update(); done, it says so for 1.5 seconds and fades away.',
+    code: `import { Button, TransferCard, spawn } from '@nurvus/ui/respawn';
+
+const total = 4e6;
+let loaded = 0;
+const box = spawn({ style: { maxWidth: '420px', display: 'grid', gap: '16px' } });
+const fresh = () => TransferCard({ kind: 'upload', name: 'Kitchen, before', what: '3 pictures', total, onGone: () => { card.remove(); loaded = 0; card = fresh(); box.prepend(card); } });
+let card = fresh();
+
+const more = Button({
+  type: 'secondary',
+  size: 'small',
+  children: 'Send 1 MB',
+  onClick: () => {
+    loaded = Math.min(total, loaded + 1e6);
+    card.update({ loaded, done: loaded >= total });
+  },
+});
+
+box.append(card, more);
+app.append(box);`,
+  },
+  {
     name: 'UploadCard',
     about: 'What is uploading, floating over the page. Each click moves it on with update().',
     code: `import { Button, UploadCard, spawn } from '@nurvus/ui/respawn';
@@ -1105,6 +1129,7 @@ export const NOTES = {
   Anchor: 'Follows the scrolling in place (the element stays the same); update({ current }) sets the section from code.',
   Dropdown: 'Opening, closing and choosing change it in place; choosing calls the action\'s onSelect.',
   DropZone: 'Watches the element it returns for dragged files; update({ disabled, label… }) rebuilds it.',
+  TransferCard: 'update({ loaded, total, done, status… }) changes it in place, card and status the same elements. done: true holds it 1.5 seconds, then it fades and calls onGone: take it off the page there (card.remove()). status: "failed" stays; with onDismiss it has a Dismiss button.',
   UploadCard: 'update({ percent, name, more… }) changes it in place, so its status stays the same node: the percent alone says nothing new; the next name or count is said once. update({ done: true }) fills it, holds 1.5 seconds and takes it away, then onGone.',
   DownloadCard: 'update({ received, total, done… }) changes it in place, card and status the same elements. done: true holds it 1.5 seconds, then it fades and calls onGone: take it off the page there.',
   FullPageModal: 'Mount it on document.body. update({ visible }) animates it in or out and keeps the same element.',

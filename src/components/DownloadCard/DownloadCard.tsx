@@ -1,10 +1,6 @@
 import React from 'react';
-import classNames from 'classnames';
-import CONSTANT from '../../constants';
-import Icon from '../Icon/Icon';
-import Progress from '../Progress/Progress';
-import { DOWNLOAD_HOLD_MS, DOWNLOAD_SAY_MS, DOWNLOAD_SPEED_MS, downloadDetail, downloadLook, downloadSaid, type DownloadStatus } from '../../download';
-import './DownloadCard.scss';
+import TransferBase from '../TransferCard/Base';
+import { type DownloadStatus } from '../../download';
 
 export interface DownloadCardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** What it is of: the run's title, the photo's shot ("Blade Sign, Garland Ave"). One line. */
@@ -29,6 +25,8 @@ export interface DownloadCardProps extends React.HTMLAttributes<HTMLDivElement> 
   visible?: boolean;
   /** Called once it has faded away, done or taken away: take it off the page then. */
   onGone?: () => void;
+  /** A failed card gets a Dismiss button (an X at its end) that calls this: set visible false there. Without it a failed card has nothing to press. */
+  onDismiss?: () => void;
   /** Custom class name. */
   className?: string;
 }
@@ -39,7 +37,8 @@ export interface DownloadCardProps extends React.HTMLAttributes<HTMLDivElement> 
  * starts; done, it fills and says so for 1.5 seconds, then fades away. Drawn
  * over the content, not in it, so nothing on the page moves. Place it
  * (absolute or fixed, above the bar it belongs to); it takes no pointer, so
- * the page under it still answers. UploadCard's twin. From FieldRun.
+ * the page under it still answers. It is TransferCard coming down: the same
+ * card as UploadCard, with a download's words.
  */
 export default function DownloadCard({
   className,
@@ -54,56 +53,30 @@ export default function DownloadCard({
   stay = false,
   visible = true,
   onGone,
+  onDismiss,
   ...restProps
 }: DownloadCardProps) {
-  const look = downloadLook({ received, total, done, status, stay });
-  // Leaving: fading out. Finished, it waits DOWNLOAD_HOLD_MS first; taken away, it goes now. Failed, a warning, or
-  // stay: it waits for visible false.
-  const [leaving, setLeaving] = React.useState(!visible);
-  React.useEffect(() => {
-    if (!visible) { setLeaving(true); return undefined; }
-    if (!look.finished || look.stays) { setLeaving(false); return undefined; }
-    const timer = setTimeout(() => setLeaving(true), DOWNLOAD_HOLD_MS);
-    return () => clearTimeout(timer);
-  }, [look.finished, look.stays, visible]);
-  // Gone once the fade has run. The latest onGone, without restarting the fade when it is a new function.
-  const goneRef = React.useRef(onGone);
-  goneRef.current = onGone;
-  React.useEffect(() => {
-    if (!leaving) return undefined;
-    const timer = setTimeout(() => goneRef.current?.(), DOWNLOAD_SPEED_MS);
-    return () => clearTimeout(timer);
-  }, [leaving]);
-  // The status is on the page empty first and gets its words DOWNLOAD_SAY_MS later, in the same node for as long
-  // as the card lives: some screen readers skip a status that arrives already holding words. It speaks when it
-  // starts, when the next one does, and when it is done; the share alone changes nothing here.
-  const said = downloadSaid(name, what, more, done, status, note);
-  const [spoken, setSpoken] = React.useState('');
-  React.useEffect(() => {
-    const timer = setTimeout(() => setSpoken(said), DOWNLOAD_SAY_MS);
-    return () => clearTimeout(timer);
-  }, [said]);
   return (
-    <div
-      className={ classNames(className, 'download-card', CONSTANT.CLASS_PREFIX) }
-      data-state={ leaving ? 'leaving' : (look.finished ? 'done' : (status === 'failed' ? 'failed' : undefined)) }
+    <TransferBase
+      className={ className }
+      legacy="download-card"
+      kind="download"
+      name={ name }
+      what={ what }
+      loaded={ received }
+      total={ total }
+      more={ more }
+      video={ false }
+      icon
+      animate
+      done={ done }
+      status={ status }
+      note={ note }
+      stay={ stay }
+      visible={ visible }
+      onGone={ onGone }
+      onDismiss={ onDismiss }
       { ...restProps }
-    >
-      <span className="download-card-mark" aria-hidden="true" data-done={ done && !status ? 'true' : undefined } data-status={ status }>
-        <Icon name={ look.icon } />
-      </span>
-      <div className="download-card-body">
-        <span className="download-card-name">{ name }</span>
-        <Progress
-          percent={ look.percent }
-          status={ look.bar }
-          size="small"
-          label={ `Downloading ${name}` }
-          hideLabel
-        />
-        <span className="download-card-detail" aria-hidden="true">{ downloadDetail({ what, received, total, more, done, status, note }) }</span>
-      </div>
-      <span className="download-card-said" role="status">{ spoken }</span>
-    </div>
+    />
   );
 }

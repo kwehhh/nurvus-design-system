@@ -24,6 +24,7 @@
     "HistoryList": ["undo history", "history panel", "undo list", "steps", "versions"],
     "Icon": ["glyph", "symbol", "svg", "pictogram", "icon set"],
     "ImageFallback": ["broken image", "image placeholder", "missing picture", "image error", "no image"],
+    "TransferCard": ["upload card", "download card", "upload progress", "download progress", "file transfer", "progress card", "snackbar", "toast"],
     "ImageViewer": ["lightbox", "gallery", "photo viewer", "zoom", "carousel", "slideshow", "overlay"],
     "Island": ["floating bar", "action bar", "sticky footer", "floating toolbar", "bottom bar", "dock"],
     "Kbd": ["keyboard key", "shortcut", "hotkey", "key cap", "keybinding"],

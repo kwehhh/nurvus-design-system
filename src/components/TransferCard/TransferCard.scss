@@ -1,0 +1,158 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+@import "../../styles/motion.scss";
+
+// The one card for what goes up and what comes down (TransferCard; UploadCard and DownloadCard are it, with their own
+// defaults). Its speed, curve, rise and drop are src/styles/motion.json's (floatCard), the one copy the Motion page
+// lists and src/transfer.ts reads for its timers.
+$transfer-speed: $motion-float-card-in-duration;
+$transfer-ease: $motion-float-card-in-easing;
+$transfer-rise: $motion-float-card-in-from-translate-px * 1px;
+$transfer-drop: $motion-float-card-out-to-translate-px * 1px;
+
+// Over the page, so its own surface and edge, and the shadow of a thing that floats: the content under it must not
+// read through. No pointer: it reports, and a click or a finger on the page under it still lands there (its Dismiss
+// button alone takes one).
+.#{$cls-prefix}.transfer-card {
+  display: flex;
+  align-items: center;
+  gap: $--space--12;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 47.5rem;
+  padding: $--space--12;
+  border: 1px solid var(--nv-border);
+  border-radius: corner($--radius--12);
+  background: var(--nv-surface);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.22);
+  color: var(--nv-text);
+  pointer-events: none;
+
+  // Going (done and its 1.5 seconds over, or taken away): not seen. Without animate, at once.
+  &[data-state="leaving"] { opacity: 0; }
+
+  // animate: it rises 16 and fades in when it is put on the page (a keyframe from below, so it plays then), and goes
+  // fading out and dropping back 8 (a transition, once data-state is "leaving").
+  &[data-animate="true"] {
+    animation: nurvus-transfer-in $transfer-speed $transfer-ease backwards;
+    transition: opacity $transfer-speed $transfer-ease, transform $transfer-speed $transfer-ease;
+
+    &[data-state="leaving"] { transform: translateY($transfer-drop); }
+  }
+
+  // The mark: one plain tile throughout, the size of a picture; only its icon takes a color. On its way: the arrow in
+  // the accent. Done: a check in the success green, the full bar's own. Failed: the error sign in the danger color;
+  // finished with a catch: the warning sign in the warning color. The words say it too.
+  .transfer-card-mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: corner($--radius--8);
+    background: var(--nv-surface-hover);
+    color: var(--nv-accent);
+
+    &[data-done="true"] { color: var(--nv-success); }
+    &[data-status="failed"] { color: var(--nv-danger); }
+    &[data-status="warning"] { color: var(--nv-warning); }
+
+    .#{$cls-prefix}.icon { width: 1.25rem; height: 1.25rem; }
+  }
+
+  .transfer-card-thumb {
+    position: relative;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border-radius: corner($--radius--8);
+    background: var(--nv-surface-hover);
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  // White with a shadow: it sits on a picture, whatever its colors.
+  .transfer-card-play {
+    position: absolute;
+    inset: 0;
+    width: 1rem;
+    height: 1rem;
+    margin: auto;
+    color: #fff;
+    filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
+  }
+
+  .transfer-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: $--space--4;
+    min-width: 0;
+  }
+
+  .transfer-card-name,
+  .transfer-card-detail {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  // The name is one line, cut short with an ellipsis. The line under the bar wraps on a narrow card, so why it failed
+  // can always be read.
+  .transfer-card-name {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .transfer-card-detail { color: var(--nv-text-muted); }
+
+  // DownloadCard's line has always been one line, cut short: it still is.
+  &.download-card .transfer-card-detail {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Dismiss, on a failed card: the one thing on it that can be pressed.
+  .transfer-card-dismiss {
+    flex: none;
+    pointer-events: auto;
+  }
+
+  // Read by screen readers, not drawn.
+  .transfer-card-said {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@keyframes nurvus-transfer-in {
+  from {
+    opacity: 0;
+    transform: translateY($transfer-rise);
+  }
+}
+
+@keyframes nurvus-transfer-fade-in {
+  from { opacity: 0; }
+}
+
+// It fades without moving when the system asks for less motion.
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.transfer-card[data-animate="true"] {
+    animation-name: nurvus-transfer-fade-in;
+    transition: opacity $transfer-speed linear;
+
+    &[data-state="leaving"] { transform: none; }
+  }
+}

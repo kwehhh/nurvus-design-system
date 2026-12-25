@@ -1,0 +1,226 @@
+One card for what goes up and what comes down. It floats over the page while a transfer runs: a mark, what it is, a small Progress bar and how far in words. [UploadCard](#/Components/UploadCard) and [DownloadCard](#/Components/DownloadCard) are this card with their own defaults and words, so the two never drift apart: the same box, mark, type, motion and timing.
+
+### Up and Down
+`kind` picks the arrow and the words: `"upload"` or `"download"`. Count it in bytes (`loaded`, `total`) and the line reads "1.2 MB of 4.0 MB · 30%"; with no bytes to count, give a `percent`. `name` is its title, any words: a file's name, or what it is of.
+```jsx
+import { Layout, TransferCard } from '@nurvus/ui';
+
+<Layout itemSpacing={ 16 } style={ { maxWidth: 420 } }>
+  <TransferCard kind="upload" name="Kitchen, before" what="3 pictures" loaded={ 1.2e6 } total={ 4e6 } animate={ false } />
+  <TransferCard kind="download" name="Blade Sign, Garland Ave" what="22 photos" loaded={ 240.3e6 } total={ 734e6 } animate={ false } />
+  <TransferCard kind="upload" name="Your photo" what="your photo" percent={ 60 } animate={ false } />
+</Layout>
+```
+
+```js respawn
+import { Layout, TransferCard } from '@nurvus/ui/respawn';
+
+document.getElementById('app').append(
+  Layout({
+    itemSpacing: 16,
+    style: { maxWidth: '420px' },
+    children: [
+      TransferCard({ kind: 'upload', name: 'Kitchen, before', what: '3 pictures', loaded: 1.2e6, total: 4e6, animate: false }),
+      TransferCard({ kind: 'download', name: 'Blade Sign, Garland Ave', what: '22 photos', loaded: 240.3e6, total: 734e6, animate: false }),
+      TransferCard({ kind: 'upload', name: 'Your photo', what: 'your photo', percent: 60, animate: false }),
+    ],
+  }),
+);
+```
+
+### How It Ends
+Four ends, each said in words and shown by the mark, never by color alone.
+
+- **Done** (`done`): the bar fills, the mark turns to a check in the success green, and the card **stays 1.5 seconds**, long enough to see it finish, then fades away and calls `onGone`. `stay` keeps it until `visible` is false.
+- **A warning** (`status="warning"`): it finished with a catch. It stays, with the `note`.
+- **Failed** (`status="failed"`): the bar stops where it got to, in the danger color, and the line says it couldn't and why (`note`). It stays: there is something to read.
+- **Dismiss**: give a failed card `onDismiss` and it gets an X at its end, the one thing on the card that can be pressed. Set `visible` false there. Try Again belongs on the page.
+
+```jsx
+import React from 'react';
+import { Layout, TransferCard } from '@nurvus/ui';
+
+function Ends() {
+  const [failed, setFailed] = React.useState(true);
+  return (
+    <Layout itemSpacing={ 16 } style={ { maxWidth: 420 } }>
+      <TransferCard kind="upload" name="Kitchen, before" what="3 pictures" total={ 4e6 } done stay animate={ false } />
+      <TransferCard kind="download" name="Pylon Sign, Valley Mall" what="20 of 22 photos" total={ 680.2e6 } status="warning" note="2 couldn't be found" animate={ false } />
+      { failed ? (
+        <TransferCard
+          kind="upload"
+          name="Kitchen, after"
+          what="2 pictures"
+          loaded={ 0.8e6 }
+          total={ 2.6e6 }
+          status="failed"
+          detail="Kept on this device. They go up with the next sync."
+          onDismiss={ () => setFailed(false) }
+          animate={ false }
+        />
+      ) : null }
+    </Layout>
+  );
+}
+
+<Ends />
+```
+
+```js respawn
+import { Layout, TransferCard } from '@nurvus/ui/respawn';
+
+const failed = TransferCard({
+  kind: 'upload',
+  name: 'Kitchen, after',
+  what: '2 pictures',
+  loaded: 0.8e6,
+  total: 2.6e6,
+  status: 'failed',
+  detail: 'Kept on this device. They go up with the next sync.',
+  animate: false,
+  onDismiss: () => failed.remove(),
+});
+
+document.getElementById('app').append(
+  Layout({
+    itemSpacing: 16,
+    style: { maxWidth: '420px' },
+    children: [
+      TransferCard({ kind: 'upload', name: 'Kitchen, before', what: '3 pictures', total: 4e6, done: true, stay: true, animate: false }),
+      TransferCard({ kind: 'download', name: 'Pylon Sign, Valley Mall', what: '20 of 22 photos', total: 680.2e6, status: 'warning', note: "2 couldn't be found", animate: false }),
+      failed,
+    ],
+  }),
+);
+```
+
+### Coming and Going
+It rises 16 and fades in when it is put on the page, in 0.25s; done, it stays 1.5 seconds, then fades out dropping back 8, and calls `onGone`: take it off the page there. When the device asks for less motion it fades without moving. `animate={ false }` puts it there, and takes it away, at once. The numbers are the one copy every card reads ([Motion](#/Foundations/Motion), Floating card). Place it yourself, absolute or fixed, above the bar it belongs to: it goes over the content, so nothing on the page moves.
+```jsx
+import React from 'react';
+import { Button, Layout, TransferCard } from '@nurvus/ui';
+
+function TryIt() {
+  const TOTAL = 4e6;
+  const [run, setRun] = React.useState(null);
+  React.useEffect(() => {
+    if (!run || run.loaded >= TOTAL || run.failed) return undefined;
+    const timer = setTimeout(() => setRun((r) => {
+      const loaded = Math.min(TOTAL, r.loaded + 0.5e6);
+      return { ...r, loaded, failed: r.fails && loaded >= 2e6 };
+    }), 150);
+    return () => clearTimeout(timer);
+  }, [run]);
+  return (
+    <Layout itemSpacing={ 16 } style={ { position: 'relative', maxWidth: 420, minHeight: 140 } }>
+      <Layout direction="row" itemSpacing={ 8 }>
+        <Button type="secondary" icon="upload" disabled={ !!run } onClick={ () => setRun({ loaded: 0, fails: false, failed: false, visible: true }) }>Upload</Button>
+        <Button type="secondary" disabled={ !!run } onClick={ () => setRun({ loaded: 0, fails: true, failed: false, visible: true }) }>Upload That Fails</Button>
+      </Layout>
+      { run ? (
+        <TransferCard
+          kind="upload"
+          name="Kitchen, before"
+          what="3 pictures"
+          loaded={ run.loaded }
+          total={ TOTAL }
+          done={ run.loaded >= TOTAL }
+          status={ run.failed ? 'failed' : undefined }
+          note="The connection dropped"
+          visible={ run.visible }
+          onDismiss={ () => setRun((r) => ({ ...r, visible: false })) }
+          onGone={ () => setRun(null) }
+          style={ { position: 'absolute', left: 0, right: 0, bottom: 0, width: 'auto' } }
+        />
+      ) : null }
+    </Layout>
+  );
+}
+
+<TryIt />
+```
+
+```js respawn
+import { Button, Layout, TransferCard } from '@nurvus/ui/respawn';
+
+const TOTAL = 4e6;
+const box = Layout({ itemSpacing: 16, style: { position: 'relative', maxWidth: '420px', minHeight: '140px' } });
+const start = (fails) => {
+  buttons.forEach((b) => { b.disabled = true; });
+  let loaded = 0;
+  const card = TransferCard({
+    kind: 'upload',
+    name: 'Kitchen, before',
+    what: '3 pictures',
+    total: TOTAL,
+    note: 'The connection dropped',
+    style: { position: 'absolute', left: '0', right: '0', bottom: '0', width: 'auto' },
+    onDismiss: () => card.update({ visible: false }),
+    // Gone: off the page, and the buttons back.
+    onGone: () => { card.remove(); buttons.forEach((b) => { b.disabled = false; }); },
+  });
+  box.append(card);
+  const step = () => {
+    loaded = Math.min(TOTAL, loaded + 0.5e6);
+    if (fails && loaded >= 2e6) { card.update({ loaded, status: 'failed' }); return; }
+    card.update({ loaded, done: loaded >= TOTAL });
+    if (loaded < TOTAL) setTimeout(step, 150);
+  };
+  setTimeout(step, 150);
+};
+const buttons = [
+  Button({ type: 'secondary', icon: 'upload', children: 'Upload', onClick: () => start(false) }),
+  Button({ type: 'secondary', children: 'Upload That Fails', onClick: () => start(true) }),
+];
+box.append(Layout({ direction: 'row', itemSpacing: 8, children: buttons }));
+
+document.getElementById('app').append(box);
+```
+
+### A Picture, and Words of Your Own
+A `thumbnail` takes the mark's place, 44 square; `video` puts a play mark on it. `icon={ false }` leaves the words and the bar alone. `detail` is the line under the bar in your own words ("2 of 5" for work counted in things, not bytes), and `said` what screen readers hear.
+```jsx
+import { Layout, TransferCard } from '@nurvus/ui';
+
+<Layout itemSpacing={ 16 } style={ { maxWidth: 420 } }>
+  <TransferCard
+    kind="upload"
+    name="Walk round the garden"
+    what="the video"
+    percent={ 75 }
+    video
+    animate={ false }
+    thumbnail="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%23586f4a'/%3E%3Crect y='28' width='44' height='16' fill='%233d5232'/%3E%3C/svg%3E"
+  />
+  <TransferCard kind="upload" name="Getting pictures ready" percent={ 40 } detail="2 of 5" said="Getting pictures ready." animate={ false } />
+  <TransferCard kind="download" name="Quote, March.pdf" loaded={ 120e3 } total={ 1e6 } icon={ false } animate={ false } />
+</Layout>
+```
+
+```js respawn
+import { Layout, TransferCard } from '@nurvus/ui/respawn';
+
+document.getElementById('app').append(
+  Layout({
+    itemSpacing: 16,
+    style: { maxWidth: '420px' },
+    children: [
+      TransferCard({
+        kind: 'upload',
+        name: 'Walk round the garden',
+        what: 'the video',
+        percent: 75,
+        video: true,
+        animate: false,
+        thumbnail: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%23586f4a'/%3E%3Crect y='28' width='44' height='16' fill='%233d5232'/%3E%3C/svg%3E",
+      }),
+      TransferCard({ kind: 'upload', name: 'Getting pictures ready', percent: 40, detail: '2 of 5', said: 'Getting pictures ready.', animate: false }),
+      TransferCard({ kind: 'download', name: 'Quote, March.pdf', loaded: 120e3, total: 1e6, icon: false, animate: false }),
+    ],
+  }),
+);
+```
+
+Screen readers hear "Uploading Kitchen, before, 3 pictures." when it starts and when the next one does, "Uploaded…" once it is done and "Couldn't upload…" with the note when it failed, not every percent. Its status is on the page empty first and gets the words a moment later, in the same place for as long as the card is up: some screen readers skip a status that arrives already filled.
+
+On a phone, `@nurvus/native` has the same card with the same props, times and words.
