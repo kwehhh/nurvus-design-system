@@ -73,7 +73,11 @@ const PARTS = {
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
   ColorSwatch: {
-    webOnly: {},
+    webOnly: {
+      custom: "the + opens the browser's color chooser; a phone has none of its own. A chooser for the phone kit is to come; until then an app shows the remembered colors (recent)",
+      customLabel: 'the name of the +, which the phone kit does not draw yet',
+      onCustom: 'called by the +, which the phone kit does not draw yet',
+    },
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
   OptionCard: {

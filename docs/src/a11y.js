@@ -224,11 +224,12 @@ export const COMPONENT_A11Y = {
     meets: {
       '1.4.1': 'The chosen colour has a tick and a ring, not only its colour.',
       '1.4.11': 'Each dot is edged in the control edge, and the ring is the accent: 3:1 or more on the page and on a card, in every theme.',
-      '2.1.1': 'One Tab stop; the arrow keys, Home and End move the choice, Space chooses.',
-      '2.4.7': 'Keyboard focus shows NURVUS\'s ring, 2 outside the dot\'s 32, clear of the next dot.',
+      '2.1.1': 'One Tab stop; the arrow keys, Home and End move the choice, Space chooses. The + for a color of your own is the next Tab stop: a color field, opened with Space or Enter.',
+      '2.4.7': 'Keyboard focus shows NURVUS\'s ring, 2 outside the dot\'s 32, clear of the next dot; the + shows the same ring.',
       '2.5.8': 'Each dot is 32 to press, on a phone too.',
-      '4.1.2': 'A radio group named by its label; each dot a radio named by its colour, checked or not.',
+      '4.1.2': 'A radio group named by its label; each dot a radio named by its colour, checked or not. A remembered color is a radio named by its code; the + is a color field named "Custom color".',
     },
+    note: 'Hover and pressed show a ring and a fill behind the dot; neither changes its size or place. The fills fade in 0.15 seconds, and at once with prefers-reduced-motion.',
   },
   DateField: {
     meets: {

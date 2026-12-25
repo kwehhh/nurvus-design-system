@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import Icon from './Icon';
-import { COLOR_SWATCH, colorSwatchInk } from './shared/colorSwatch';
+import { COLOR_SWATCH, colorSwatchInk, colorSwatchRecent } from './shared/colorSwatch';
 import { useNurvusTheme } from './theme';
 
 /** One colour to choose: its value, its name (what screen readers say) and the colour itself. */
@@ -25,8 +25,10 @@ export interface ColorSwatchProps extends Omit<ViewProps, 'children'> {
   value?: string;
   /** The first choice when the group keeps its own. The first option's if you leave it out. */
   defaultValue?: string;
-  /** Called with a colour's value when it is chosen (a press). */
+  /** Called with a colour's value when it is chosen (a press). A color of the person's own comes as its code ('#00A3A3'). */
   onChange?: (value: string) => void;
+  /** Colors of the person's own to draw after the named ones, newest first, as codes ('#00A3A3'): the ones the app remembers. Each is chosen like a named one. */
+  recent?: string[];
   /** React Native styles for the group, after NURVUS's. */
   style?: StyleProp<ViewStyle>;
 }
@@ -48,6 +50,7 @@ export default function ColorSwatch({
   value,
   defaultValue,
   onChange,
+  recent,
   style,
   ...restProps
 }: ColorSwatchProps) {
@@ -61,7 +64,7 @@ export default function ColorSwatch({
       style={ [{ flexDirection: 'row', flexWrap: 'wrap', gap: between, alignSelf: 'flex-start', maxWidth: '100%' }, style] }
       { ...restProps }
     >
-      { options.map((o) => {
+      { [...options, ...colorSwatchRecent(options, recent, current)].map((o: ColorSwatchOption) => {
         const chosen = o.value === current;
         const ink = o.ink ?? colorSwatchInk(o.color) ?? colors.text;
         return (
