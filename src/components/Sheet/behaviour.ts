@@ -32,8 +32,11 @@ export const sheetLetGo = (at: number, speed: number, height: number): boolean =
 /** How far it moves for a pull of `pull` px (down is more): all of it down; up, a fifth, at most 8 (it never grows). */
 export const sheetFollow = (pull: number): number => (pull >= 0 ? pull : Math.max(-SHEET_DRAG.resistPx, pull * SHEET_DRAG.resist));
 
-/** A press that can't start a swipe: a control that drags or edits text on its own. */
-const OWN_DRAG = 'input[type="range"], textarea, select, [contenteditable=""], [contenteditable="true"]';
+/**
+ * A press that can't start a swipe: a control that drags or edits text on its own, and anything the app marks as
+ * dragged by itself with data-own-drag (a canvas drawn on, a row moved by its grip), or that the browser drags.
+ */
+const OWN_DRAG = 'input[type="range"], textarea, select, [contenteditable=""], [contenteditable="true"], [draggable="true"], [data-own-drag]';
 
 interface Swipe {
   id: number;

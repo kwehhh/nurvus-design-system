@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet · a part that drags by itself</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app"></div>
+<script src="/dist/respawn.js"></script>
+<script>
+  // A sheet at the foot holding a board that is drawn on (data-own-drag) and a line of words (not marked).
+  // window.swiped counts onClose; window.finger sends a touch pointer, as a phone does.
+  const r = nurvusRespawn;
+  window.swiped = 0;
+  const board = r.spawn({ id: 'board', 'data-own-drag': '', style: { height: '200px', background: '#ddd', touchAction: 'none' }, children: 'Draw here' });
+  const words = r.spawn({ tag: 'p', id: 'words', style: { height: '80px', margin: 0 }, children: 'Words in the sheet' });
+  const sheet = r.Sheet({ visible: false, mountEl: document.body, title: 'Drawing', onClose: () => { window.swiped += 1; sheet.update({ visible: false }); }, children: [board, words] });
+  window.sheet = sheet;
+  sheet.update({ visible: true });
+  window.finger = (type, x, y) => {
+    if (type === 'pointerdown') window.pressed = document.elementFromPoint(x, y);
+    window.pressed.dispatchEvent(new PointerEvent(type, { pointerType: 'touch', pointerId: 7, isPrimary: true, clientX: x, clientY: y, button: 0, buttons: type === 'pointerup' ? 0 : 1, bubbles: true, cancelable: true }));
+  };
+</script>
+</body>
+</html>

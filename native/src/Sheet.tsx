@@ -63,6 +63,18 @@ const follow = (pull: number) => (pull >= 0 ? pull : Math.max(-DRAG.resistPx, pu
 /** Let go `at` down at `speed` (px/ms, down is more) in a sheet `tall` high: close, or settle back. As the web's. */
 const letGo = (at: number, speed: number, tall: number) => speed > DRAG.flickSpeed || (at > Math.min(tall * DRAG.closeFraction, DRAG.closePx) && speed > -DRAG.flickSpeed);
 /** A move that starts a swipe: 8 down, more down than sideways; by its handle or title, up too (it gives a little). */
+/*
+ * A part of a sheet that is dragged by itself (a canvas drawn on, a row moved by its grip): spread this on its View and
+ * a finger that starts on it never swipes the sheet away. The web's is the attribute data-own-drag.
+ * <View { ...sheetOwnDrag }>…</View>
+ */
+let ownDrag = false;
+export const sheetOwnDrag = {
+  onTouchStart: () => { ownDrag = true; },
+  onTouchEnd: () => { ownDrag = false; },
+  onTouchCancel: () => { ownDrag = false; },
+};
+
 const swipes = (g: PanResponderGestureState, fromBody: boolean) => Math.abs(g.dy) > DRAG.startPx && Math.abs(g.dy) > Math.abs(g.dx) && (g.dy > 0 || !fromBody);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
 
@@ -119,7 +131,7 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
     // handle and title (up too), or from what it holds once that is at its top; never from the footer.
     onMoveShouldSetPanResponderCapture: (_e, g) => {
       const now = live.current;
-      if (now.side === 'right' || !now.visible) return false;
+      if (now.side === 'right' || !now.visible || ownDrag) return false;
       // Where the press started, in the sheet (at the screen's foot, `tall` high; dy counts from the press).
       const y = g.moveY - g.dy - (now.high - now.tall + at.current);
       if (parts.current.foot && y >= parts.current.foot) return false;
