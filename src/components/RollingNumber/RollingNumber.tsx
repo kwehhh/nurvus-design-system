@@ -27,7 +27,10 @@ export interface RollingNumberProps extends Omit<React.HTMLAttributes<HTMLSpanEl
  * is not painted while they are there. First shown, a value is simply there. With less motion asked for, so is every
  * new one.
  */
-export default function RollingNumber({ value, duration = ROLLING_MS, format = String, className, style, ...restProps }: RollingNumberProps) {
+export default function RollingNumber({ value, duration, format = String, className, style, ...restProps }: RollingNumberProps) {
+  // The default is read here, not in the props above: the docs and @nurvus/mcp read this file's props with a parser
+  // that follows a default to where it is set, and this one is set in a JSON file (motion.json), which it cannot read.
+  const ms = duration ?? ROLLING_MS;
   // The value before this one, kept while it leaves. Set while rendering (React's way to follow a prop): `turn` counts
   // the changes, so each one is a new element and its animation starts again, even part way through the last.
   const [now, setNow] = React.useState(value);
@@ -49,7 +52,7 @@ export default function RollingNumber({ value, duration = ROLLING_MS, format = S
     <span
       className={ classNames(className, 'rolling-number', CONSTANT.CLASS_PREFIX) }
       data-direction={ up ? 'up' : 'down' }
-      style={ { ...style, ['--rolling-number-duration' as string]: `${duration}ms` } }
+      style={ { ...style, ['--rolling-number-duration' as string]: `${ms}ms` } }
       { ...restProps }
     >
       { /* All of it stays in the line of text (no box of its own), so a copy of "10 selected" is one line. */ }
