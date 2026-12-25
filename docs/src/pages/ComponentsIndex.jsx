@@ -1,11 +1,11 @@
 import React from 'react';
 import { Panel, Text, TextField } from '@nurvus/ui';
 import { components } from 'virtual:nurvus-docs';
-import { href } from '../router';
+import { href, queryOf } from '../router';
 import { FRAMEWORKS, useFramework, setFramework, componentHref } from '../framework';
 import { isOverlay } from '../nav';
 import { splitLede } from '../examples/markdown';
-import { matchKeyword } from '../lib/keywords';
+import { foundBy } from '../lib/keywords';
 import './Guides.scss';
 
 // A card's line: the first sentence of the .md's own opening line (as plain words), else the docblock's first line.
@@ -13,29 +13,40 @@ const cardLine = (c) => (c.lede
   ? splitLede(c.lede)[0].replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/`/g, '')
   : (c.description || 'No description yet.').split('\n')[0]);
 
+const isChart = (c) => c.category === 'Visualizations';
+
 /**
  * Every component of a section as a card: name and the first line of its description. Components, or
- * Visualizations: the charts, components all the same, in a section of their own (John, 17 Dec 2026: "throw it
- * under a Visualizations category… easier to follow"). One list for both frameworks: the switch picks which version
- * the cards (and the sidebar, and search) open, and the docs remember it. A field over the cards keeps the ones whose
- * name, or another name people know them by (src/components/keywords.json: toast, popup, chip), matches what is typed,
- * and a card found by another name says which. Components ends with its Overlays, the parts
- * that open over the page, under a heading of their own (John, 19 Dec 2026: "highlight which ones").
+ * Visualizations: the charts, components all the same, in a section of their own. One list for both frameworks: the
+ * switch picks which version the cards (and the sidebar, and search) open, and the docs remember it. A field over the
+ * cards keeps the ones whose name, or another name people know them by (src/components/keywords.json: toast, popup,
+ * chip), matches what is typed, and a card found by another name says which. What is typed is in the address
+ * (#/Components?q=popup), so a filtered list is a link: a component page's "Also called" chips are such links, and
+ * Back returns to the page they were pressed on. Typing rewrites the address in place (no history entry per letter).
+ * Components ends with its Overlays, the parts that open over the page, under a heading of their own; filtered, it
+ * lists the charts that match as well, under Visualizations, since another name ("bar chart") can belong to both.
  */
 export default function ComponentsIndex({ section = 'Components' }) {
   const framework = useFramework();
   const charts = section === 'Visualizations';
-  const [query, setQuery] = React.useState('');
-  const q = query.trim().toLowerCase();
-  // A name that holds what was typed, or another name for it: the card then says which ("also called: toast").
-  const found = (c) => {
-    if (!q || c.name.toLowerCase().includes(q)) return c;
-    const other = matchKeyword(c.keywords, q);
-    return other ? { ...c, called: other.keyword } : null;
+  const [query, setQuery] = React.useState(() => queryOf(window.location.hash));
+  // The address changed under the page (a link to another ?q=, Back): the field follows it.
+  React.useEffect(() => {
+    const onHash = () => setQuery(queryOf(window.location.hash));
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  const type = (value) => {
+    setQuery(value);
+    const q = value.trim();
+    window.history.replaceState(window.history.state, '', `${href(section)}${q ? `?q=${encodeURIComponent(q)}` : ''}`);
   };
-  const all = components.filter((c) => (charts ? c.category === 'Visualizations' : c.category !== 'Visualizations')).map(found).filter(Boolean);
-  const list = charts ? all : all.filter((c) => !isOverlay(c.name));
+  const q = query.trim().toLowerCase();
+  const all = components.filter((c) => (charts ? isChart(c) : q || !isChart(c))).map((c) => foundBy(c, q)).filter(Boolean);
+  const list = charts ? all : all.filter((c) => !isOverlay(c.name) && !isChart(c));
   const overlays = charts ? [] : all.filter((c) => isOverlay(c.name));
+  const chartsFound = charts ? [] : all.filter(isChart);
+  const noun = charts ? 'chart' : 'component';
   const cards = (parts) => (
     <div className="dx-card-grid">
       { parts.map((c) => (
@@ -73,14 +84,16 @@ export default function ComponentsIndex({ section = 'Components' }) {
       <TextField
         className="dx-card-filter"
         type="search"
-        label={ `Find a ${charts ? 'chart' : 'component'}` }
+        label={ `Find a ${noun}` }
         hideLabel
         icon="search"
         placeholder={ charts ? 'Name, or another: pie, graph, trend' : 'Name, or another: toast, popup, chip' }
         value={ query }
-        onChange={ (e) => setQuery(e.target.value) }
+        onChange={ (e) => type(e.target.value) }
       />
-      <p className="dx-card-none" role="status">{ q && !all.length ? `Nothing is called “${query.trim()}”.` : '' }</p>
+      <p className="dx-card-none" role="status">
+        { !q ? '' : !all.length ? `Nothing is called “${query.trim()}”.` : `${all.length} ${noun}${all.length > 1 ? 's' : ''} called “${query.trim()}”.` }
+      </p>
       { list.length ? cards(list) : null }
       { overlays.length ? (
         <>
@@ -91,6 +104,15 @@ export default function ComponentsIndex({ section = 'Components' }) {
             notes. Components all the same, at the same addresses; grouped so they are easy to find.
           </p>
           { cards(overlays) }
+        </>
+      ) : null }
+      { chartsFound.length ? (
+        <>
+          <h2 className="gd-h2" id="visualizations">Visualizations</h2>
+          <p className="gd-p">
+            The charts called “{ query.trim() }”, from their own section, <a href={ href('Visualizations') }>Visualizations</a>.
+          </p>
+          { cards(chartsFound) }
         </>
       ) : null }
     </div>

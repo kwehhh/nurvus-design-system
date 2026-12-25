@@ -150,6 +150,27 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 .dx-card-filter { max-width: 320px; margin-bottom: 16px; }
 .dx-card-called { margin-top: 4px; }
 .dx-card-none { margin: 0 0 24px; color: var(--nv-text-muted); &:empty { margin: 0; } }
+// A component page's other names (AlsoCalled.jsx), under its opening line: a label, then a chip for each, each a link to
+// the Components page filtered by it. The opening line gives up 8 of its 24 below, so the names read as part of it.
+.dx-lede:has(+ .dx-called) { margin-bottom: 16px; }
+.dx-called { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 24px; }
+.dx-called-title { color: var(--nv-text-muted); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.dx-called-tags {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none;
+  li { display: flex; }
+  a { display: inline-flex; border-radius: 6px; text-decoration: none; }
+  a:hover .nurvus.tag { border-color: var(--nv-accent); color: var(--nv-text); }
+  a:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+}
+// How many components answer to the name: after a hairline, as an accessibility tag's level.
+.dx-called-count { margin-left: 8px; padding-left: 8px; border-left: 1px solid currentColor; font-weight: 600; font-variant-numeric: tabular-nums; }
+// The sidebar's filter (Sidebar.jsx), over the menu; the line under it when nothing matches.
+// It stays at the top as the menu scrolls (the menu is long, and a component's page opens it far down), on the
+// sidebar's own colour, out to its edges so no row shows beside it. Over the front page the sidebar is see-through,
+// so there it scrolls with the menu.
+.dx-nav-filter-bar { position: sticky; top: 0; z-index: 1; margin: -16px -12px 0; padding: 16px 12px 12px; background: var(--nv-bg-alt); }
+body:has(.dx-header[data-flow="true"]) .dx-nav-filter-bar { position: static; background: none; }
+.dx-nav-none { margin: 0 0 12px; padding: 0 12px; color: var(--nv-text-muted); font-size: 14px; line-height: 20px; &:empty { display: none; } }
 .dx-search-empty { padding: 8px 10px; color: var(--nv-text-muted); font-size: 14px; }
 .dx-search-drawer { display: none; margin-bottom: 14px; }
 

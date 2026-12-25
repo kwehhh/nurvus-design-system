@@ -2,6 +2,7 @@ import React from 'react';
 import Example from '../examples/Example';
 import ComponentSwitch from '../components/ComponentSwitch';
 import A11yTags from '../components/A11yTags';
+import AlsoCalled from '../components/AlsoCalled';
 import { DEMOS, Demo, RETURNS, NOTES } from './RespawnGuide';
 import { href } from '../router';
 import { splitLede, inlineMarkdown } from '../examples/markdown';
@@ -21,6 +22,7 @@ export default function RespawnComponent({ component }) {
       <h1 className="dx-page-title">{ name }</h1>
       { /* eslint-disable-next-line react/no-danger -- the .md's own line */ }
       { component.lede ? <p className="dx-lede" dangerouslySetInnerHTML={ { __html: inlineMarkdown(component.lede) } } /> : <p className="dx-lede">{ lede }</p> }
+      <AlsoCalled name={ name } keywords={ component.keywords } />
       { demo && <Demo { ...demo } heading={ false } /> }
       <A11yTags name={ name } />
       { rest && <p className="gd-p">{ rest }</p> }

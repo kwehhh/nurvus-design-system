@@ -1,6 +1,7 @@
 import React from 'react';
-import { Menu, Sidebar as NurvusSidebar } from '@nurvus/ui';
+import { Menu, Sidebar as NurvusSidebar, TextField } from '@nurvus/ui';
 import { navSections } from '../nav';
+import { matchKeyword } from '../lib/keywords';
 import Search from './Search';
 
 /** A nav item in Menu's shape; a group (Components › Overlays) keeps its own items, so Menu nests it. */
@@ -8,8 +9,25 @@ const menuItem = (item) => ({
   label: item.name,
   href: item.href,
   divider: item.divider,
+  keywords: item.keywords,
   ...(item.items ? { id: item.id, items: item.items.map(menuItem) } : null),
 });
+
+/**
+ * The pages a filter keeps: the ones whose name holds `q`, and the components known by it (src/components/keywords.json:
+ * "popup" keeps Modal, Sheet, Tooltip…), which say the name that matched at the row's end, muted (Menu's `meta`), so
+ * the reader sees why a row is there. A group or section is kept for the rows left in it.
+ */
+const keep = (items, q) => items.flatMap((item) => {
+  if (item.items) {
+    const items2 = keep(item.items, q);
+    return items2.length ? [{ ...item, items: items2 }] : [];
+  }
+  if (String(item.label).toLowerCase().includes(q)) return [item];
+  const other = matchKeyword(item.keywords, q);
+  return other ? [{ ...item, meta: <><span className="dx-sr-only">, also called </span>{ other.keyword }</> }] : [];
+});
+const keepSections = (sections, q) => sections.map((s) => ({ ...s, items: keep(s.items, q) })).filter((s) => s.items.length);
 
 /** The nav data in Menu's shape; components link to the `framework` version. */
 const menuSections = (framework) => navSections(framework).map((s) => ({
@@ -26,6 +44,11 @@ const menuSections = (framework) => navSections(framework).map((s) => ({
  * them), in @nurvus/ui's own Sidebar: on a desktop it slides shut whole (the
  * header's menu button or ⌘B); on a phone it is a drawer with the search at
  * its top.
+ *
+ * On a desktop a small field at its top, which stays there as the menu scrolls, filters the menu as it is typed in: by a page's name, or by another name a
+ * component is known by. The filtered menu is a second Menu, every section open; the whole one waits hidden behind it
+ * with its sections as the reader left them, and is back when the field is cleared. A phone's drawer has the search in
+ * that place, which finds components by the same names, so it has no second field.
  */
 /**
  * The page you are on, in sight: opened from a link (design.nurvus.ai/#/Components/DownloadCard), the menu marked
@@ -39,14 +62,18 @@ function useCurrentInSight(current, open) {
     let frame = requestAnimationFrame(() => {
       // Twice: Menu opens the current page's section in its own effect, after this one.
       frame = requestAnimationFrame(() => {
-        const item = document.querySelector('.dx-sidebar .menu-item[aria-current="page"]');
+        // The one on screen: while the menu is filtered, the whole menu waits behind it, hidden.
+        const item = [...document.querySelectorAll('.dx-sidebar .menu-item[aria-current="page"]')].find((el) => el.getClientRects().length);
         if (!item) return;
         let box = item.parentElement;
         while (box && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
         if (!box) return;
         const b = box.getBoundingClientRect();
         const r = item.getBoundingClientRect();
-        if (r.top >= b.top && r.bottom <= b.bottom) return;
+        // The filter stays at the menu's top as it scrolls: a row under it is not in sight.
+        const bar = box.querySelector('.dx-nav-filter-bar');
+        const top = b.top + (bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0);
+        if (r.top >= top && r.bottom <= b.bottom) return;
         box.scrollTop += r.top - b.top - (b.height - r.height) / 2;
       });
     });
@@ -54,8 +81,11 @@ function useCurrentInSight(current, open) {
   }, [current, open]);
 }
 
-export default function Sidebar({ current, framework, open, animate, onClose, onNavigate }) {
+export default function Sidebar({ current, framework, open, animate, filter = true, onClose, onNavigate }) {
   const sections = React.useMemo(() => menuSections(framework), [framework]);
+  const [typed, setTyped] = React.useState('');
+  const q = filter ? typed.trim().toLowerCase() : '';
+  const found = React.useMemo(() => (q ? keepSections(sections, q) : null), [sections, q]);
   useCurrentInSight(current, open);
   return (
     <NurvusSidebar
@@ -69,13 +99,40 @@ export default function Sidebar({ current, framework, open, animate, onClose, on
     >
       <div className="dx-sidebar-body">
         <Search id="dx-search-drawer" className="dx-search-drawer" onNavigate={ onNavigate } inDrawer />
-        <Menu
-          id="dx-nav"
-          label="Pages"
-          sections={ sections }
-          current={ current }
-          onNavigate={ () => { if (onNavigate) onNavigate(); } }
-        />
+        { filter ? (
+          <div className="dx-nav-filter-bar">
+            <TextField
+              className="dx-nav-filter"
+              type="search"
+              size="small"
+              label="Filter the menu"
+              hideLabel
+              icon="search"
+              placeholder="Filter: popup, toast"
+              value={ typed }
+              onChange={ (e) => setTyped(e.target.value) }
+            />
+          </div>
+        ) : null }
+        <p className="dx-nav-none" role="status">{ found && !found.length ? `No page is called “${typed.trim()}”.` : '' }</p>
+        { found && found.length ? (
+          <Menu
+            id="dx-nav-found"
+            label={ `Pages called “${typed.trim()}”` }
+            sections={ found }
+            current={ current }
+            onNavigate={ () => { if (onNavigate) onNavigate(); } }
+          />
+        ) : null }
+        <div hidden={ Boolean(found) }>
+          <Menu
+            id="dx-nav"
+            label="Pages"
+            sections={ sections }
+            current={ current }
+            onNavigate={ () => { if (onNavigate) onNavigate(); } }
+          />
+        </div>
       </div>
     </NurvusSidebar>
   );

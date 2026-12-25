@@ -4,6 +4,7 @@ import Example from '../examples/Example';
 import PropsTable from '../examples/PropsTable';
 import ComponentSwitch from '../components/ComponentSwitch';
 import A11yTags from '../components/A11yTags';
+import AlsoCalled from '../components/AlsoCalled';
 import MEASURED from '../components/MeasuredPages';
 import FIGURES, { HERO_EXTRAS } from '../examples/figures';
 import { parseExamples, blockMarkdown, splitLede, proseChunks } from '../examples/markdown';
@@ -40,7 +41,8 @@ function Prose({ markdown, className = 'dx-prose' }) {
 /**
  * A component's page. The component first (John, 13 Dec 2026, round 18: "all I see is words, and I have to scroll to
  * see a first example... ideally I'd like to see what the component is right away on the page"): its name, one line
- * (the description's first sentence), then its first example, live, with the code hidden (Example). Then its
+ * (the description's first sentence), its other names (AlsoCalled: chips that open the Components page filtered by
+ * each), then its first example, live, with the code hidden (Example). Then its
  * accessibility; Usage (the rest of the description, then the .md's guidance before its other examples); the other
  * Examples, each under its own title, so "On this page" lists every one; its props.
  *
@@ -72,6 +74,7 @@ export default function ComponentPage({ component }) {
       <ComponentSwitch name={ component.name } current="react" />
       <h1 className="dx-page-title">{ component.name }</h1>
       { lede && <div className="dx-prose dx-lede" dangerouslySetInnerHTML={ { __html: blockMarkdown(lede) } } /> }
+      <AlsoCalled name={ component.name } keywords={ component.keywords } />
 
       { lead && (
         <section className="dx-hero" aria-labelledby={ heroId }>

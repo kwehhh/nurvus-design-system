@@ -209,7 +209,7 @@ export default function App() {
       <Header navShown={ navShown } phone={ phone } onMenu={ toggleNav } flow={ flow } />
       <div className="dx-layout">
         { /* The drawer always slides; on a desktop only when the button or ⌘B moves it, never on a page change. */ }
-        <Sidebar current={ current } framework={ framework } open={ navShown } animate={ phone || nav.slide } onClose={ () => setMenuOpen(false) } onNavigate={ () => setMenuOpen(false) } />
+        <Sidebar current={ current } framework={ framework } open={ navShown } filter={ !phone } animate={ phone || nav.slide } onClose={ () => setMenuOpen(false) } onNavigate={ () => setMenuOpen(false) } />
         <main className="dx-main" ref={ mainRef }>
           <div className="dx-main-grid" data-anchor={ anchor === false ? 'none' : undefined }>
             { page }
