@@ -11,11 +11,12 @@ import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
   ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, MinimapGeometry, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
-  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
+  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, zoomSliderAt, zoomSliderRange,
 } from '../../imageViewer';
 import { newFieldId } from '../../fieldId';
 import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../../imageViewerMotion';
 import { lightSrc, lightsOf, openHuge } from '../../imageViewerLight';
+import { ViewerOpenFrom, originFor, viewerEnter, viewerLeave } from '../../imageViewerOpen';
 import './ImageViewer.scss';
 
 export interface ImageViewerImage {
@@ -33,6 +34,8 @@ export interface ImageViewerImage {
 export type ImageViewerKey = ViewerKey;
 /** Where a click on the photo zooms: 'double' (twice Fit) or 'actual' (the photo's own size). */
 export type ImageViewerClickZoom = ClickZoom;
+/** Where the viewer opens from and closes to: an element (the picture pressed), its place on the screen, or a function of the photo's index. */
+export type ImageViewerOpenFrom = ViewerOpenFrom;
 /** When the minimap shows: 'auto' (while the photo doesn't fit), 'on' (always) or 'off'. */
 export type ImageViewerMinimap = MinimapMode;
 /** Which corner of the stage the minimap sits over: 'bottom-right' or 'top-right'. */
@@ -75,10 +78,19 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
    */
   subtitle?: string;
   /**
-   * Where a click on the photo zooms: 'double' (the default), twice Fit where it was, and a second click back to Fit;
-   * 'actual', the photo's own size (100%) where it was, and a click at or over it back to Fit (clickZoomTo).
+   * Where a click on the photo zooms: 'actual' (the default), the photo's own size (100%) where it was clicked, and a
+   * click at or over it back to Fit; 'double', twice Fit where it was, and a second click back to Fit (clickZoomTo). A
+   * photo smaller than the window has no bigger real size, so a click there doubles either way.
    */
   clickZoom?: ImageViewerClickZoom;
+  /**
+   * The picture on the page it opens from: the element pressed (an `<img>`, or what holds it), its place on the
+   * screen (`{ left, top, width, height }`), or a function of the photo's index returning either (the viewer may
+   * close on another photo than it opened on). The viewer fades in while the picture grows from there, and closing, the
+   * picture goes back while the viewer fades; with nothing there any more, or less motion asked for, a fade alone.
+   * Not set: it opens and closes at once.
+   */
+  openFrom?: ImageViewerOpenFrom;
   /**
    * The minimap: the whole photo, small, over a corner of the stage, with a box round the part in view. A press on it
    * goes there, a drag moves the box, and with focus on it the arrow keys move what you see (Page Up / Down a screen,
@@ -143,7 +155,7 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
 function ZoomField({ scale, fitScale, disabled, onZoom, onDone }: {
   scale: number; fitScale: number | null; disabled: boolean; onZoom: (scale: number) => void; onDone: () => void;
 }) {
-  const text = zoomPercentText(realScaleOf(scale, fitScale));
+  const text = zoomReadoutText(realScaleOf(scale, fitScale));
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
   const ref = useRef<HTMLInputElement>(null);
@@ -204,7 +216,7 @@ function ZoomField({ scale, fitScale, disabled, onZoom, onDone }: {
  * away; its thumbnail and its tile show the stand-in too. Closing forgets what failed, so the next open tries again.
  */
 export default function ImageViewer({
-  images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'double', minimap = 'auto', minimapPlacement = 'bottom-right', minimapSize = 'small', lightCopy = 'auto',
+  images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'actual', openFrom, minimap = 'auto', minimapPlacement = 'bottom-right', minimapSize = 'small', lightCopy = 'auto',
   actions = [], keys = [], aside, grid = false, children, controls, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
@@ -335,6 +347,27 @@ export default function ImageViewer({
     stripRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   }, [index]);
 
+  // openFrom: it fades in as its picture grows from the place it was pressed, and goes back there as it closes
+  // (src/imageViewerOpen.ts). Before the browser draws, so the viewer is never seen whole for a frame first. Closed, the
+  // viewer is off the page already: what was kept of it (the element, where it sat, the photo shown) is what leaves.
+  const kept = useRef<{ root: HTMLElement; parent: Node | null; index: number; src: string } | null>(null);
+  const stopEnter = useRef<(() => void) | null>(null);
+  const openFromRef = useRef(openFrom);
+  openFromRef.current = openFrom;
+  useLayoutEffect(() => {
+    const from = openFromRef.current;
+    if (from === undefined) return;
+    if (open) {
+      if (image && index !== null) stopEnter.current = viewerEnter(dialogRef.current, originFor(from, index), image.thumb ?? image.src);
+    } else if (kept.current) {
+      stopEnter.current?.();
+      stopEnter.current = null;
+      const was = kept.current;
+      kept.current = null;
+      viewerLeave(was.root, was.parent, originFor(from, was.index), was.src);
+    }
+  }, [open]);
+
   useEffect(() => {
     if (open) {
       opener.current = document.activeElement;
@@ -424,6 +457,7 @@ export default function ImageViewer({
   // lighter copies can stand in (lightsOf): the stage carries data-light-ready while they can (the copy is not drawn at
   // all till then, so a huge picture is never drawn twice), and the motion says again whether they are drawn.
   useLayoutEffect(() => {
+    if (dialogRef.current && image && index !== null) kept.current = { root: dialogRef.current, parent: dialogRef.current.parentNode, index, src: image.thumb ?? image.src };
     if (motion.current) draw(motion.current.shown());
     markCopy(copyRef.current);
     const el = layersRef.current;
@@ -743,7 +777,10 @@ export default function ImageViewer({
               aria-current={ i === index ? 'true' : undefined }
               onClick={ () => { setAll(false); onIndexChange?.(i); } }
             >
-              { thumbnail(each, 'large') }
+              <span className="image-viewer-tile-picture">
+                { thumbnail(each, 'large') }
+                { i === index ? <span className="image-viewer-tile-current" aria-hidden="true">Current</span> : null }
+              </span>
               <span className="image-viewer-tile-name">{ each.alt }</span>
             </button>
           )) }

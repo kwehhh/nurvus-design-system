@@ -1,7 +1,7 @@
 Photos, full screen, to look at closely: a measurement on a tape, a wall's surface, a serial number. Made for reviewing site photos quickly.
 
 ### Look Closely
-Click the photo to zoom in where you clicked, then drag to move around; click again for the whole photo. How far a click zooms is `clickZoom`: `'double'` (the default) goes to twice Fit; `'actual'` goes to the photo's own size, 100%, as a photo app's Actual Size, and a click at or over 100% goes back to Fit. A photo smaller than the window (it fits at 100% or more) has no real size to zoom in to, so there a click doubles either way. Image Slicer's own canvas has no click zoom (a click there draws a slice); Cmd/Ctrl + 0 takes it to 100%. A mouse wheel or a trackpad pinch zooms smoothly where the pointer is (`wheelScale`, d3-zoom's curve), and never zooms the page around it. The percent is of the photo's own size, as in Image Slicer: **100% is its real pixels**, one of them to one of the screen's, and **Fit** is the whole photo in the window, whatever percent that is (a 4000 px photo on a laptop fits at about 30%; a small one may fit at 250%). Fit is where each photo opens, its button and 0 go back to it, and it is never 100% unless the photo happens to fit at its own size. − and + step through Image Slicer's 10%, 25%, 50%, 100%, 200%, 400% and 800% (from Fit at 31%, + goes to 50%), the wheel goes anywhere between, and Fit goes back; zoomed out, the photo sits in the middle, and a photo narrower than the window (a tall page) stays across its middle as it zooms in, until it is wider than the window, so a zoom with the pointer beside it never pushes it off. It zooms from 10% to 800% of the photo's own size, Image Slicer's limits, so a photo of any size can be seen at its real pixels and 8 times closer; a photo whose Fit is beyond them (a 20,000 px panorama fits under 10%, a 32 px icon over 800%) has the range widened to its Fit, so Fit is always in reach. The zoom between − and + is a field, as in Image Slicer: click it (or Tab to it) and its number is selected, so a percent typed replaces it; Enter, Tab or a click away sets it (100 is the real size, about the photo's middle), and Esc leaves it as it was. A slider beside them zooms too: each step is a tenth of a doubling (about 7%), so 100% sits near its middle, not crowded at one end; on a phone the bar has no room for it, and a pinch zooms there. Until a photo has loaded (or for one with no size of its own, an SVG without width and height) the percent is of Fit. ← and → show the previous and next photo, each starting at Fit; with more than one, every photo sits small in a strip along the bottom, the one shown ringed in the accent, and a click on one goes to it (give each a `thumb`, a small copy, or the strip draws `src`). It is a modal dialog: Tab stays inside, Esc closes, and focus goes back to what opened it. It is controlled, like a Sheet: it shows `images[index]` and asks for another through `onIndexChange`.
+Click the photo to zoom in where you clicked, then drag to move around; click again for the whole photo. A click goes between two sizes that have names: from **Fit** to **100%**, the photo's own pixels, where you clicked, and from 100% or closer back to Fit, as a photo app's Actual Size. That is `clickZoom="actual"`, the default, so a click lands on the same percent in every app. `clickZoom="double"` goes to twice Fit instead, whatever percent that comes to (a photo that fits at 27% lands on 54%), and a second click goes back. A photo smaller than the window (it fits at 100% or more) has no bigger real size to zoom in to, so there a click doubles either way. Image Slicer's own canvas has no click zoom (a click there draws a slice); Cmd/Ctrl + 0 takes it to 100%. A mouse wheel or a trackpad pinch zooms smoothly where the pointer is (`wheelScale`, d3-zoom's curve), and never zooms the page around it. The percent is of the photo's own size, as in Image Slicer: **100% is its real pixels**, one of them to one of the screen's, and **Fit** is the whole photo in the window, whatever percent that is (a 4000 px photo on a laptop fits at about 30%; a small one may fit at 250%). Fit is where each photo opens, its button and 0 go back to it, and it is never 100% unless the photo happens to fit at its own size. − and + step through Image Slicer's 10%, 25%, 50%, 100%, 200%, 400% and 800% (from Fit at 31%, + goes to 50%), the wheel goes anywhere between, and Fit goes back; zoomed out, the photo sits in the middle, and a photo narrower than the window (a tall page) stays across its middle as it zooms in, until it is wider than the window, so a zoom with the pointer beside it never pushes it off. It zooms from 10% to 800% of the photo's own size, Image Slicer's limits, so a photo of any size can be seen at its real pixels and 8 times closer; a photo whose Fit is beyond them (a 20,000 px panorama fits under 10%, a 32 px icon over 800%) has the range widened to its Fit, so Fit is always in reach. The zoom reads whole percents (one decimal under 10%, where a whole number would hide a step), in digits of one width, so the readout holds its widest value and is never cut short. The zoom between − and + is a field, as in Image Slicer: click it (or Tab to it) and its number is selected, so a percent typed replaces it; Enter, Tab or a click away sets it (100 is the real size, about the photo's middle), and Esc leaves it as it was. A slider beside them zooms too: each step is a tenth of a doubling (about 7%), so 100% sits near its middle, not crowded at one end; on a phone the bar has no room for it, and a pinch zooms there. Until a photo has loaded (or for one with no size of its own, an SVG without width and height) the percent is of Fit. ← and → show the previous and next photo, each starting at Fit; with more than one, every photo sits small in a strip along the bottom, the one shown lined in the text color, and a click on one goes to it (give each a `thumb`, a small copy, or the strip draws `src`). It is a modal dialog: Tab stays inside, Esc closes, and focus goes back to what opened it. It is controlled, like a Sheet: it shows `images[index]` and asks for another through `onIndexChange`.
 ```jsx
 import React from 'react';
 import { Button, ImageViewer } from '@nurvus/ui';
@@ -64,6 +64,101 @@ document.getElementById('app').append(
   Button({ type: 'secondary', icon: 'image', onClick: () => viewer.update({ index: 0 }), children: 'Open the Photos' }),
   viewer,
 );
+```
+
+### Opens From the Picture Pressed
+Give it the picture on the page that opens it (`openFrom`) and the viewer fades in while that picture grows from where it was pressed to its place in the viewer; closing, it goes back there while the viewer fades. People see where the photo came from and where it went, which a viewer that is simply there, then gone, does not say. `openFrom` is the element pressed (an `<img>`, or what holds it), its place on the screen (`{ left, top, width, height }`), or a function of the photo's index returning either: the viewer may close on another photo than it opened on, and then it goes back to that one's picture. In 0.3s, and 0.2s to close, on Modal's curve ([Motion](#/Foundations/Motion)). With no picture on the page to go back to (scrolled away, taken off), or when the device asks for less motion, it is a fade alone. Not set, the viewer opens and closes at once.
+```jsx
+import React from 'react';
+import { ImageViewer } from '@nurvus/ui';
+
+// Sample photos drawn here, so the example needs nothing from the network.
+const photo = (label, hue) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">`
+  + `<rect width="1600" height="1200" fill="hsl(${hue} 35% 42%)"/>`
+  + `<rect x="420" y="360" width="760" height="300" rx="12" fill="hsl(${hue} 30% 88%)"/>`
+  + `<text x="800" y="540" font-family="sans-serif" font-size="96" text-anchor="middle" fill="hsl(${hue} 40% 22%)">${label}</text>`
+  + `</svg>`,
+)}`;
+const PHOTOS = [
+  { src: photo('Wall Sign', 215), alt: 'The sign wall, straight on' },
+  { src: photo('Width', 150), alt: 'The wall measured with a tape' },
+  { src: photo('J-Box', 25), alt: 'The electrical box behind the sign' },
+];
+const thumb = { display: 'block', width: 128, height: 96, objectFit: 'cover', borderRadius: 12 };
+const press = { padding: 0, border: 0, background: 'none', borderRadius: 12, cursor: 'zoom-in' };
+
+const Gallery = () => {
+  const [index, setIndex] = React.useState(null);
+  const pictures = React.useRef([]);
+  return (
+    <>
+      <div style={ { display: 'flex', flexWrap: 'wrap', gap: 16 } }>
+        { PHOTOS.map((each, i) => (
+          <button key={ each.alt } type="button" style={ press } aria-label={ `Open: ${each.alt}` } onClick={ () => setIndex(i) }>
+            <img ref={ (el) => { pictures.current[i] = el; } } src={ each.src } alt="" style={ thumb } />
+          </button>
+        )) }
+      </div>
+      <ImageViewer
+        images={ PHOTOS }
+        index={ index }
+        onIndexChange={ setIndex }
+        onClose={ () => setIndex(null) }
+        label="Photos of Wall Sign"
+        openFrom={ (i) => pictures.current[i] }
+      />
+    </>
+  );
+};
+<Gallery />
+```
+
+```js respawn
+import { ImageViewer } from '@nurvus/ui/respawn';
+
+// Sample photos drawn here, so the example needs nothing from the network.
+const photo = (label, hue) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">`
+  + `<rect width="1600" height="1200" fill="hsl(${hue} 35% 42%)"/>`
+  + `<rect x="420" y="360" width="760" height="300" rx="12" fill="hsl(${hue} 30% 88%)"/>`
+  + `<text x="800" y="540" font-family="sans-serif" font-size="96" text-anchor="middle" fill="hsl(${hue} 40% 22%)">${label}</text>`
+  + `</svg>`,
+)}`;
+const PHOTOS = [
+  { src: photo('Wall Sign', 215), alt: 'The sign wall, straight on' },
+  { src: photo('Width', 150), alt: 'The wall measured with a tape' },
+  { src: photo('J-Box', 25), alt: 'The electrical box behind the sign' },
+];
+
+// The pictures on the page: each opens the viewer at its photo, and the viewer goes back to the one it closes on.
+const pictures = PHOTOS.map((each, i) => {
+  const img = document.createElement('img');
+  img.src = each.src;
+  img.alt = '';
+  Object.assign(img.style, { display: 'block', width: '128px', height: '96px', objectFit: 'cover', borderRadius: '12px' });
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', `Open: ${each.alt}`);
+  Object.assign(button.style, { padding: '0', border: '0', background: 'none', borderRadius: '12px', cursor: 'zoom-in' });
+  button.append(img);
+  button.addEventListener('click', () => viewer.update({ index: i }));
+  return { button, img };
+});
+const row = document.createElement('div');
+Object.assign(row.style, { display: 'flex', flexWrap: 'wrap', gap: '16px' });
+row.append(...pictures.map((p) => p.button));
+
+const viewer = ImageViewer({
+  images: PHOTOS,
+  index: null,
+  onIndexChange: (index) => viewer.update({ index }),
+  onClose: () => viewer.update({ index: null }),
+  label: 'Photos of Wall Sign',
+  openFrom: (i) => pictures[i].img,
+});
+
+document.getElementById('app').append(row, viewer);
 ```
 
 ### Keys for Everything
@@ -137,7 +232,7 @@ document.getElementById('app').append(
 ```
 
 ### Beside It, and All at Once
-`aside` puts a panel at the right, beside the photo, about the one shown: its details, its tags, a note. A key typed into its note is the note's: a 0, + or ← → stays in the field. It is 20rem on a window of 60rem or more, and not drawn on a narrower one, so keep what it holds reachable from the page too. `grid` offers All Photos in the bar: every photo at once, as tiles; a click opens one, and Esc goes back to the photo.
+`aside` puts a panel at the right, beside the photo, about the one shown: its details, its tags, a note. A key typed into its note is the note's: a 0, + or ← → stays in the field. It is 20rem on a window of 60rem or more, and not drawn on a narrower one, so keep what it holds reachable from the page too. `grid` offers All Photos in the bar: every photo at once, as tiles; a click opens one, and Esc goes back to the photo. A tile's marks each mean one thing. The photo that was shown carries a line in the text color and the word **Current**: it says where you are, and nothing is selected here. The accent ring, set off from the picture, is keyboard focus alone. Under the pointer a tile's edge goes strong and its picture lightens, and more while pressed. The tiles sit 16 in from the sides, as the bar over them does, 16 apart across and 24 between rows, each name 8 under its picture; on a phone they are two across.
 ```jsx
 import React from 'react';
 import { Button, ImageViewer, Tag, Text, TextField, Title } from '@nurvus/ui';

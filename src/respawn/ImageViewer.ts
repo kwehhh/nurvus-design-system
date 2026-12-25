@@ -5,7 +5,7 @@ import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
   ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapGeometry, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
-  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomPercentText, zoomSliderAt, zoomSliderRange,
+  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, zoomSliderAt, zoomSliderRange,
 } from '../imageViewer';
 import { newFieldId } from '../fieldId';
 import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../imageViewerMotion';
@@ -18,6 +18,7 @@ import Slider from './Slider';
 import Title from './Title';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
+import { ViewerOpenFrom, originFor, viewerEnter, viewerLeave } from '../imageViewerOpen';
 import '../components/ImageViewer/ImageViewer.scss';
 
 export interface ImageViewerImage {
@@ -78,10 +79,18 @@ export interface ImageViewerProps extends ElementProps {
    */
   subtitle?: string;
   /**
-   * Where a click on the photo zooms: 'double' (the default), twice Fit where it was, and a second click back to Fit;
-   * 'actual', the photo's own size (100%) where it was, and a click at or over it back to Fit (clickZoomTo).
+   * Where a click on the photo zooms: 'actual' (the default), the photo's own size (100%) where it was clicked, and a
+   * click at or over it back to Fit; 'double', twice Fit where it was, and a second click back to Fit (clickZoomTo). A
+   * photo smaller than the window has no bigger real size, so a click there doubles either way.
    */
   clickZoom?: ImageViewerClickZoom;
+  /**
+   * The picture on the page it opens from: the element pressed (an `<img>`, or what holds it), its place on the
+   * screen (`{ left, top, width, height }`), or a function of the photo's index returning either. The viewer fades in
+   * while the picture grows from there, and closing (update({ index: null })), the picture goes back while the viewer
+   * fades; with nothing there any more, or less motion asked for, a fade alone. Not set: it opens and closes at once.
+   */
+  openFrom?: ViewerOpenFrom;
   /**
    * The minimap, as the React one's: the whole photo, small, over a corner of the stage, with a box round the part in
    * view; a press goes there, a drag moves the box, the arrow keys move what you see. 'auto' (the default) while the photo
@@ -130,13 +139,22 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   let opener: Element | null = null;
   // Pictures that could not be loaded, by address, kept across updates; forgotten on close, so the next open tries again.
   const failed = new Set<string>();
+  // openFrom: the viewer on the page now and the photo it shows, so closing can send its picture back (src/imageViewerOpen.ts).
+  let live: { root: HTMLElement; index: number; src: string } | null = null;
+  let stopEnter: (() => void) | null = null;
   return updatable((current: ImageViewerProps) => {
     const {
-      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'double', minimap = 'auto', minimapPlacement = 'bottom-right',
+      images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'actual', openFrom, minimap = 'auto', minimapPlacement = 'bottom-right',
       minimapSize = 'small', lightCopy = 'auto', actions = [], keys = [], aside, grid = false, children, controls, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
+      if (live && openFrom !== undefined) {
+        stopEnter?.();
+        viewerLeave(live.root, live.root.parentNode, originFor(openFrom, live.index), live.src);
+      }
+      live = null;
+      stopEnter = null;
       if (opener) { restoreFocus(opener); opener = null; }
       failed.clear();
       return spawn<HTMLDivElement>({ className: classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX), hidden: true });
@@ -177,7 +195,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     });
     field.addEventListener('mousedown', () => { if (document.activeElement !== field) byMouse = true; });
     field.addEventListener('mouseup', (event) => { if (byMouse) { byMouse = false; event.preventDefault(); field.select(); } });
-    field.addEventListener('focus', () => { editing = true; typed = false; abandoned = false; field.value = zoomPercentText(realScaleOf(view.scale, fitScale)); field.select(); });
+    field.addEventListener('focus', () => { editing = true; typed = false; abandoned = false; field.value = zoomReadoutText(realScaleOf(view.scale, fitScale)); field.select(); });
     field.addEventListener('input', () => { typed = true; });
     field.addEventListener('blur', () => {
       const next = typed && !abandoned ? parseZoomPercent(field.value, fitScale) : null;
@@ -539,7 +557,13 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
             className: 'image-viewer-tile',
             'aria-current': i === index ? 'true' : undefined,
             events: { click: () => onIndexChange?.(i) },
-            children: [thumbnail(each, 'large'), { tag: 'span', className: 'image-viewer-tile-name', children: each.alt }],
+            children: [
+              { tag: 'span', className: 'image-viewer-tile-picture', children: [
+                thumbnail(each, 'large'),
+                i === index ? { tag: 'span', className: 'image-viewer-tile-current', 'aria-hidden': 'true', children: 'Current' } : null,
+              ] },
+              { tag: 'span', className: 'image-viewer-tile-name', children: each.alt },
+            ],
           })),
         });
         stage.before(allView);
@@ -679,6 +703,15 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       ],
     });
 
+    // Opened just now (not another photo of an open viewer): it fades in as its picture grows from openFrom, once it is on the page.
+    const opening = !live;
+    live = { root, index, src: image.thumb ?? image.src };
+    if (opening && openFrom !== undefined) {
+      const origin = originFor(openFrom, index);
+      const src = image.thumb ?? image.src;
+      root.style.opacity = '0';
+      Promise.resolve().then(() => { root.style.opacity = ''; stopEnter = viewerEnter(root, origin, src); });
+    }
     focusDialog(root);
     root.querySelector('.image-viewer-strip [aria-current="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     return root;

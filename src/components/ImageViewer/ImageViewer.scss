@@ -81,7 +81,9 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
 
   // The zoom, a field (John, 19 Dec 2026: "click 200% and it is an input and you can choose your precent, just like image
   // slicer"): at rest it reads as the words it was; on hover, and while it has focus, it is a small TextField's box (32
-  // tall, 8 round, the accent edge doubled inside for focus), so it says it can be typed in. 64 wide holds "137.42%".
+  // tall, 8 round, the accent edge doubled inside for focus), so it says it can be typed in. It reads whole percents
+  // (one decimal under 10), in digits of one width, so 64 wide holds its widest value, "800%", with room, at the 16px
+  // a touch screen draws it too; a readout with hundredths ("459.48%") was cut short there.
   .image-viewer-zoom {
     box-sizing: border-box;
     flex: none;
@@ -324,8 +326,10 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
   .image-viewer-previous { left: $--space--16; }
   .image-viewer-next { right: $--space--16; }
 
-  // Every photo, small, along the bottom: a click goes to it. The one shown
-  // carries the accent ring; the strip scrolls sideways when they do not fit.
+  // Every photo, small, along the bottom: a click goes to it; the strip scrolls sideways when they do not fit. Three
+  // marks, each meaning one thing: the one shown has a line in the text colour (it is where you are, not something
+  // chosen); the accent ring, set off from the picture, is keyboard focus alone; under the pointer the edge goes
+  // strong and the picture lightens, and more while pressed.
   .image-viewer-strip {
     display: flex;
     gap: $--space--8;
@@ -345,10 +349,25 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     overflow: hidden;
     background: var(--nv-bg-deep);
     cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s ease;
 
     img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-    &[aria-current="true"] { border-color: var(--nv-accent); box-shadow: 0 0 0 1px var(--nv-accent); }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--nv-text);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+
+    &:hover { border-color: var(--nv-border-strong); }
+    &:hover::after { opacity: 0.08; }
+    &:active::after { opacity: 0.16; }
+    &[aria-current="true"] { border-color: var(--nv-text); box-shadow: 0 0 0 1px var(--nv-text); }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
   }
 
@@ -407,7 +426,9 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     .image-viewer-aside { display: none; }
   }
 
-  // All Photos: every photo at once, as tiles that wrap; the one that was shown ringed in the accent.
+  // All Photos: every photo at once, as tiles that wrap. 16 in from the sides, as the bar over it is, so the count and
+  // the first tile share an edge; 16 between tiles across, 24 between rows (a tile's name belongs to the picture over
+  // it, 8 away, not to the row under). On a phone two across, whatever its width.
   .image-viewer-all {
     flex: 1;
     min-height: 0;
@@ -415,16 +436,21 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
     align-content: start;
-    gap: $--space--16;
-    padding: $--space--24;
+    gap: $--space--24 $--space--16;
+    padding: $--space--16;
+
+    @media (max-width: 40rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   // Put away in All Photos (Respawn hides what React leaves out): a button's own display must not undo hidden.
   [hidden] { display: none; }
 
+  // A tile's marks, as the strip's: the one that was shown has a line in the text colour and the word "Current" (where
+  // you are; nothing is selected here); the accent ring is keyboard focus alone; under the pointer the picture's edge
+  // goes strong and it lightens, and more while pressed.
   .image-viewer-tile {
     display: grid;
-    gap: $--space--4;
+    gap: $--space--8;
     min-width: 0;
     padding: 0;
     border: 0;
@@ -453,9 +479,54 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
       background-color: var(--nv-bg);
     }
 
-    &[aria-current="true"] :is(img, .image-fallback) { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
-    &:focus-visible { outline: none; }
+    :is(img, .image-fallback) { transition: border-color 0.15s ease; }
+
+    &:hover :is(img, .image-fallback) { border-color: var(--nv-border-strong); }
+    &:hover .image-viewer-tile-picture::after { opacity: 0.08; }
+    &:active .image-viewer-tile-picture::after { opacity: 0.16; }
+    &[aria-current="true"] :is(img, .image-fallback) { border-color: var(--nv-text); box-shadow: 0 0 0 1px var(--nv-text); }
+    &:focus { outline: none; }
     &:focus-visible :is(img, .image-fallback) { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+  }
+
+  // The picture's frame: it holds the veil (hover, pressed) and the Current mark over the picture.
+  .image-viewer-tile-picture {
+    position: relative;
+    display: block;
+    border-radius: corner($--radius--12);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--nv-text);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+  }
+
+  // "Current": on the picture that was shown, 8 in from its top left, filled in the text colour (not the accent: it
+  // says where you are). Drawn only: the tile carries aria-current.
+  .image-viewer-tile-current {
+    position: absolute;
+    top: $--space--8;
+    left: $--space--8;
+    padding: $--space--4 $--space--8;
+    border-radius: corner($--radius--8);
+    background: var(--nv-text);
+    color: var(--nv-bg);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .image-viewer-thumb,
+    .image-viewer-thumb::after,
+    .image-viewer-tile :is(img, .image-fallback),
+    .image-viewer-tile-picture::after { transition: none; }
   }
 
   .image-viewer-tile-name {

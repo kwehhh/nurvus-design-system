@@ -104,3 +104,12 @@ $motion-skeleton-sheen-loop: true;
 $motion-skeleton-breathe-duration: 3s;
 $motion-skeleton-breathe-easing: ease-in-out;
 $motion-skeleton-breathe-loop: true;
+// imageViewer
+$motion-image-viewer-open-duration: 0.3s;
+$motion-image-viewer-open-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-image-viewer-open-from-opacity: 0;
+$motion-image-viewer-close-duration: 0.2s;
+$motion-image-viewer-close-easing: cubic-bezier(0.42, 0, 1, 1);
+$motion-image-viewer-close-to-opacity: 0;
+$motion-image-viewer-reduced-motion-in-duration: 0.15s;
+$motion-image-viewer-reduced-motion-out-duration: 0.1s;

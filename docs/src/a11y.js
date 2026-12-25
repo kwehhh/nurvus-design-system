@@ -389,7 +389,7 @@ export const COMPONENT_A11Y = {
       '2.5.7': 'Nothing needs a drag: a click zooms in where it was (so any part can be reached), − + and Fit step the zoom, and the keys do the same.',
       '4.1.2': 'role="dialog" with aria-modal and a name; every icon button is named; the zoom level is an <output> read when it changes; an action names its key in aria-keyshortcuts.',
     },
-    note: 'The aside is a complementary landmark named "About this photo". All Photos is a group of buttons, each named by the photo\'s alt text, the one that was shown marked aria-current; it opens with focus on that one, and Esc goes back to the photo. For a photo that can\'t be shown the zoom is put away: its buttons are disabled and its keys do nothing.',
+    note: 'The aside is a complementary landmark named "About this photo". All Photos is a group of buttons, each named by the photo\'s alt text, the one that was shown marked aria-current and, for the eye, lined in the text color with the word "Current" (drawn only); the accent ring is keyboard focus alone (2.4.7), so the two are never mistaken for each other. It opens with focus on that one, and Esc goes back to the photo. With openFrom, the viewer fades in as its picture grows from the one pressed, and goes back as it closes: 0.3s and 0.2s, a fade alone with prefers-reduced-motion (2.3.3); the copy that flies, and the copy of the viewer that fades out, are hidden from screen readers and take no focus or press. For a photo that can\'t be shown the zoom is put away: its buttons are disabled and its keys do nothing.',
   },
   Island: {
     meets: {

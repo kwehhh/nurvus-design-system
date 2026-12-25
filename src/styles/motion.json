@@ -389,5 +389,44 @@
       "easing": "ease-in-out",
       "loop": true
     }
+  },
+  "imageViewer": {
+    "about": "An ImageViewer given the picture it opens from (openFrom) fades in while a copy of the picture grows from that place to where the viewer draws it, in 0.3s on the Modal's curve; closing, the copy goes back into the picture while the viewer fades, in 0.2s, ease-in. People see where the photo came from and where it went. The picture on the page is unseen while its copy is in flight, and the copy's corners go from the picture's own to square. With no picture on the page to go to (scrolled away, taken off): the fade alone. When the device asks for less motion: a fade alone, 0.15s in and 0.1s out. A React Native viewer keeps these numbers.",
+    "docs": {
+      "name": "Image viewer",
+      "used": [
+        "ImageViewer"
+      ],
+      "moves": "The viewer fades in while the picture grows from the place it was pressed to its place in the viewer. Closing, the picture goes back to where it came from while the viewer fades.",
+      "reduced": "A fade alone: 0.15s in, 0.1s out."
+    },
+    "open": {
+      "ms": 300,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "from": {
+        "opacity": 0
+      }
+    },
+    "close": {
+      "ms": 200,
+      "easing": [
+        0.42,
+        0,
+        1,
+        1
+      ],
+      "to": {
+        "opacity": 0
+      }
+    },
+    "reducedMotion": {
+      "inMs": 150,
+      "outMs": 100
+    }
   }
 }

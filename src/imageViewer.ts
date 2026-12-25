@@ -310,9 +310,21 @@ export function zoomPercentText(scale: number): string {
   return String(Math.round(scale * 10000) / 100);
 }
 
-/** A view's percent of the photo's own size: "200%", "73.66%" (of Fit while its size isn't known). */
+/**
+ * The zoom in percent as the bar reads it: a whole number ("459", "74"), and one decimal under 10 ("9.5"), where a
+ * whole number would hide a real step. The wheel and the slider land anywhere ("459.48"), and a field as wide as its
+ * widest whole value ("800%") cut that short; nobody reads a hundredth of a percent of zoom. The field sets only what is
+ * typed into it, so the rounded words never become the zoom.
+ */
+export function zoomReadoutText(scale: number): string {
+  if (!Number.isFinite(scale)) return '100';
+  const percent = scale * 100;
+  return String(percent < 9.95 ? Math.round(percent * 10) / 10 : Math.round(percent));
+}
+
+/** A view's percent of the photo's own size, as the bar reads it: "200%", "74%", "9.5%" (of Fit while its size isn't known). */
 export function percentOf(view: ImageView, fitScale?: number | null): string {
-  return `${zoomPercentText(view.scale * perFit(fitScale))}%`;
+  return `${zoomReadoutText(view.scale * perFit(fitScale))}%`;
 }
 
 /**
@@ -434,14 +446,14 @@ export function wheelScale(
 }
 
 /**
- * Where a click on the photo zooms (a view's scale), or null for back to Fit. 'double', the first: at Fit, twice Fit; zoomed
- * in or out, back to Fit. 'actual', as a photo app's Actual Size: under the photo's own size (100%), to it; at or over it,
- * back to Fit. A photo that fits at 100% or more (smaller than the window), or one whose size isn't known yet, has no
- * real size to zoom in to, so a click there does as 'double'. 19 Dec 2026, John, of a click jumping to 100%: "I need to
- * try it... show me both version to try".
+ * Where a click on the photo zooms (a view's scale), or null for back to Fit. 'actual' (the default), as a photo app's
+ * Actual Size: under the photo's own size (100%), to it; at or over it, back to Fit. So a click goes between two sizes
+ * with names, Fit and 100%, in every app. 'double': at Fit, twice Fit; zoomed in or out, back to Fit (its percent is
+ * whatever twice Fit comes to: 54% for a photo that fits at 27%). A photo that fits at 100% or more (smaller than the
+ * window), or one whose size isn't known yet, has no real size to zoom in to, so a click there does as 'double'.
  */
 export type ClickZoom = 'double' | 'actual';
-export function clickZoomTo(scale: number, mode: ClickZoom = 'double', fitScale?: number | null): number | null {
+export function clickZoomTo(scale: number, mode: ClickZoom = 'actual', fitScale?: number | null): number | null {
   const k = perFit(fitScale);
   if (mode === 'actual' && k < 1) {
     const actual = 1 / k;
