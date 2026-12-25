@@ -1,9 +1,10 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import TextField, { TextFieldProps } from './TextField';
-import { spawn } from './spawn';
+import { spawn, Style } from './spawn';
 import { NurvusElement } from './update';
-import { COPIED_MS, copyText } from '../copyField';
+import { COPIED_MS, COPY_FIELD_SAID, copyText } from '../copyField';
+import '../components/CopyField/CopyField.scss';
 
 export interface CopyFieldProps extends Omit<TextFieldProps, 'value' | 'action' | 'readOnly' | 'type' | 'multiline' | 'onCopy'> {
   /** What is shown and copied: a link, a code, an address. */
@@ -16,66 +17,60 @@ export interface CopyFieldProps extends Omit<TextFieldProps, 'value' | 'action' 
   copiedLabel?: string;
   /** Called after a copy, with the text and whether it reached the clipboard. */
   onCopy?: (value: string, copied: boolean) => void;
+  /** Appends it to this element when it is made. */
+  mountEl?: Element;
 }
-
-const HIDDEN = 'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0';
 
 /**
  * Something to copy, in a read-only field with the copy button inside its right end, as plain DOM: the React
  * CopyField's markup and behavior. One press copies all of it; the button turns to a check named Copied for 1.5
- * seconds, and screen readers hear "Copied". field.update({ value }) changes what it holds.
+ * seconds, and screen readers hear "Copied". field.update({ value }) changes what it holds, in place.
  */
 export default function CopyField(props: CopyFieldProps): NurvusElement<HTMLDivElement, CopyFieldProps> {
-  let current = props;
+  const { mountEl, ...initial } = props;
+  let current: CopyFieldProps = initial;
   let copied = false;
   let timer: ReturnType<typeof setTimeout> | null = null;
-  let field: NurvusElement<HTMLDivElement, TextFieldProps>;
-  // The TextField's own update(), kept: the element's update is CopyField's (it takes CopyField's props).
-  let rebuild: (changes: Partial<TextFieldProps>) => NurvusElement<HTMLDivElement, TextFieldProps>;
-  // Said once when it is copied; empty again after, so the next copy is said too.
-  const said = spawn<HTMLSpanElement>({ tag: 'span', className: classNames('copy-field-said', CONSTANT.CLASS_PREFIX), role: 'status', style: HIDDEN });
 
-  const copy = async () => {
-    const done = await copyText(current.value);
-    current.onCopy?.(current.value, done);
-    if (!done) return;
-    copied = true;
-    draw(true);
-    if (timer) clearTimeout(timer);
-    timer = setTimeout(() => { timer = null; copied = false; draw(true); }, COPIED_MS);
+  const root = spawn<HTMLDivElement>({ tag: 'div' }) as NurvusElement<HTMLDivElement, CopyFieldProps>;
+  // Said once when it is copied; empty again after, so the next copy is said too.
+  const said = spawn<HTMLSpanElement>({ tag: 'span', className: 'copy-field-said', role: 'status', style: COPY_FIELD_SAID as unknown as Style });
+
+  const copy = () => {
+    copyText(current.value).then((done) => {
+      current.onCopy?.(current.value, done);
+      if (!done) return;
+      copied = true;
+      draw();
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => { timer = null; copied = false; draw(); }, COPIED_MS);
+    });
   };
   const fieldProps = (): TextFieldProps => {
-    const { value, copyLabel = 'Copy', copiedLabel = 'Copied', onCopy: _onCopy, className, ...rest } = current;
-    return {
-      ...rest,
-      className: classNames(className as string | undefined, 'copy-field'),
-      readOnly: true,
-      value,
-      action: copied ? { icon: 'check', label: copiedLabel, onClick: copy } : { icon: 'copy', label: copyLabel, onClick: copy },
-    };
+    const { value, copyLabel = 'Copy', copiedLabel = 'Copied', onCopy: _onCopy, className: _className, style: _style, ...rest } = current;
+    return { ...rest, readOnly: true, value, action: copied ? { icon: 'check', label: copiedLabel, onClick: copy } : { icon: 'copy', label: copyLabel, onClick: copy } };
   };
-  // The field is built again with the other button; the focus stays on the button when it was there.
-  const draw = (keepFocus: boolean) => {
-    const held = keepFocus && field.contains(document.activeElement) && document.activeElement?.classList.contains('text-field-action');
+  let field = TextField(fieldProps());
+  // The wrapper's own look, and the field built again with the other button; the focus stays on the button if it was there.
+  const draw = () => {
+    root.className = classNames(current.className as string | undefined, 'copy-field', CONSTANT.CLASS_PREFIX);
+    root.removeAttribute('style');
+    const { style } = current;
+    if (typeof style === 'string') root.setAttribute('style', style);
+    else if (style) Object.entries(style as Style).forEach(([name, v]) => { if (v != null) { if (name.startsWith('--')) root.style.setProperty(name, String(v)); else (root.style as unknown as Record<string, string>)[name] = typeof v === 'number' ? `${v}px` : String(v); } });
+    if (copied) root.setAttribute('data-copied', 'true'); else root.removeAttribute('data-copied');
+    const held = field.contains(document.activeElement) && document.activeElement?.classList.contains('text-field-action');
     said.textContent = copied ? (current.copiedLabel ?? 'Copied') : '';
-    const next = rebuild(fieldProps());
-    next.append(said);
-    if (held) next.querySelector<HTMLElement>('.text-field-action')?.focus();
-    adopt(next);
+    field = field.update(fieldProps());
+    if (held) field.querySelector<HTMLElement>('.text-field-action')?.focus();
   };
-  const adopt = (el: NurvusElement<HTMLDivElement, TextFieldProps>) => {
-    field = el;
-    rebuild = el.update.bind(el);
-    (el as unknown as NurvusElement<HTMLDivElement, CopyFieldProps>).update = (changes) => {
-      current = { ...current, ...changes };
-      draw(false);
-      return field as unknown as NurvusElement<HTMLDivElement, CopyFieldProps>;
-    };
+  root.append(field, said);
+  draw();
+  root.update = (changes) => {
+    current = { ...current, ...changes };
+    draw();
+    return root;
   };
-  const { mountEl, ...initial } = props as CopyFieldProps & { mountEl?: Element };
-  current = initial as CopyFieldProps;
-  adopt(TextField(fieldProps()));
-  field!.append(said);
-  if (mountEl) mountEl.appendChild(field!);
-  return field! as unknown as NurvusElement<HTMLDivElement, CopyFieldProps>;
+  if (mountEl) mountEl.appendChild(root);
+  return root;
 }

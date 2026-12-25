@@ -16,7 +16,7 @@
    ]
   },
   "4": {
-   "uses": 71,
+   "uses": 70,
    "parts": [
     "Anchor",
     "Badge",
@@ -27,7 +27,6 @@
     "ColorSwatch",
     "ColumnChart",
     "DateField",
-    "DownloadCard",
     "Dropdown",
     "Heatmap",
     "HistoryList",
@@ -49,11 +48,11 @@
     "Timeline",
     "ToastHost",
     "Tooltip",
-    "UploadCard"
+    "TransferCard"
    ]
   },
   "8": {
-   "uses": 109,
+   "uses": 113,
    "parts": [
     "Anchor",
     "Badge",
@@ -90,7 +89,7 @@
    ]
   },
   "12": {
-   "uses": 41,
+   "uses": 39,
    "parts": [
     "BarList",
     "Callout",
@@ -98,7 +97,6 @@
     "ColumnChart",
     "DateField",
     "Divider",
-    "DownloadCard",
     "FullPageModal",
     "ImageFallback",
     "ImageViewer",
@@ -116,11 +114,11 @@
     "TimeField",
     "Timeline",
     "ToastHost",
-    "UploadCard"
+    "TransferCard"
    ]
   },
   "16": {
-   "uses": 44,
+   "uses": 45,
    "parts": [
     "BarList",
     "Calendar",

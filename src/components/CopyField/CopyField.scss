@@ -1,0 +1,7 @@
+@import "../../styles/variables.scss";
+
+// CopyField: a TextField (read-only, the copy button its action) and the status that says "Copied", which is on the
+// page for screen readers and not drawn. The box is the TextField's; this only gives the status its place.
+.#{$cls-prefix}.copy-field {
+  position: relative;
+}

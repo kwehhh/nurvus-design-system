@@ -309,8 +309,8 @@ const modal = Modal({
 document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Edit Details' }));
 ```
 
-### Opens From the Card Pressed
-`openFrom` is the thing that was pressed: the modal grows out of it in 0.28s and shrinks back into it in 0.2s, so it is plain where the modal came from and where it went. The card is hidden while the modal is open, as if it had become it. `openFromAnchors` names what keeps its place while the rest fades: here the title, which starts at the card's text size on the card's own title. With less motion asked for, or when the card is not on screen, the modal comes and goes its usual way. The whole pattern, with its numbers: [Expand from origin](#/Patterns/Expand%20from%20origin).
+### Opens from the Card Pressed
+`openFrom` is the thing that was pressed: the modal grows out of it in 0.28s and shrinks back into it in 0.2s, so it is plain where the modal came from and where it went. The card is hidden while the modal is open, as if it had become it. `openFromAnchors` names what keeps its place while the rest fades: here the title, which starts at the card's text size on the card's own title. With less motion asked for, or when the card is not on screen, the modal comes and goes its usual way. The whole pattern, with its numbers: [Expand from Origin](#/Patterns/Expand%20from%20origin).
 ```jsx
 import React from 'react';
 import { Button, Layout, Modal, Panel, Text } from '@nurvus/ui';
@@ -388,6 +388,7 @@ document.getElementById('app').append(Layout({
   style: { flexWrap: 'wrap', gap: '16px' },
   children: NOTES.map((n) => {
     const card = Panel({
+      'data-note': n.id,
       role: 'button',
       tabindex: 0,
       style: { width: '200px', cursor: 'pointer' },

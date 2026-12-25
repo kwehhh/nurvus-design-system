@@ -66,7 +66,7 @@ document.getElementById('app').append(
 );
 ```
 
-### Opens From the Picture Pressed
+### Opens from the Picture Pressed
 Give it the picture on the page that opens it (`openFrom`) and the viewer fades in while that picture grows from where it was pressed to its place in the viewer; closing, it goes back there while the viewer fades. People see where the photo came from and where it went, which a viewer that is simply there, then gone, does not say. `openFrom` is the element pressed (an `<img>`, or what holds it), its place on the screen (`{ left, top, width, height }`), or a function of the photo's index returning either: the viewer may close on another photo than it opened on, and then it goes back to that one's picture. In 0.3s, and 0.2s to close, on Modal's curve ([Motion](#/Foundations/Motion)). With no picture on the page to go back to (scrolled away, taken off), or when the device asks for less motion, it is a fade alone. Not set, the viewer opens and closes at once.
 ```jsx
 import React from 'react';
@@ -86,7 +86,7 @@ const PHOTOS = [
   { src: photo('J-Box', 25), alt: 'The electrical box behind the sign' },
 ];
 const thumb = { display: 'block', width: 128, height: 96, objectFit: 'cover', borderRadius: 12 };
-const press = { padding: 0, border: 0, background: 'none', borderRadius: 12, cursor: 'zoom-in' };
+const press = { padding: 0, border: 0, background: 'none', borderRadius: 12, cursor: 'zoom-in', font: 'inherit' };
 
 const Gallery = () => {
   const [index, setIndex] = React.useState(null);

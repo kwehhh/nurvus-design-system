@@ -108,44 +108,8 @@ box.append(start);
 document.getElementById('app').append(box);
 ```
 
-### When It Fails, and Counting in Bytes
-A failed upload (`status="failed"`) stops the bar where it got to, in the danger color, turns the mark to an error sign and says it couldn't, and why (`note`). It stays until `visible` is false; give it `onDismiss` and it gets an X at its end to press. `name` is any words, not only a file's name ("Your photo"). With `loaded` and `total` in bytes, and `what` in a few words, the line counts them. `detail` is the line in your own words.
-```jsx
-import React from 'react';
-import { Layout, UploadCard } from '@nurvus/ui';
-
-function Failed() {
-  const [shown, setShown] = React.useState(true);
-  return (
-    <Layout itemSpacing={ 16 } style={ { maxWidth: 420 } }>
-      <UploadCard name="Kitchen, before" what="3 pictures" loaded={ 1.2e6 } total={ 4e6 } icon />
-      { shown ? (
-        <UploadCard name="Your photo" kind="photo" percent={ 35 } icon status="failed" note="The connection dropped" onDismiss={ () => setShown(false) } />
-      ) : null }
-    </Layout>
-  );
-}
-
-<Failed />
-```
-
-```js respawn
-import { Layout, UploadCard } from '@nurvus/ui/respawn';
-
-const failed = UploadCard({ name: 'Your photo', kind: 'photo', percent: 35, icon: true, status: 'failed', note: 'The connection dropped', onDismiss: () => failed.remove() });
-
-document.getElementById('app').append(
-  Layout({
-    itemSpacing: 16,
-    style: { maxWidth: '420px' },
-    children: [
-      UploadCard({ name: 'Kitchen, before', what: '3 pictures', loaded: 1.2e6, total: 4e6, icon: true }),
-      failed,
-    ],
-  }),
-);
-```
-
 Screen readers hear "Uploading Front door. 2 more waiting." when it starts and when the next one does, and "Uploaded Front door." once it is `done`, not every percent. Its status is on the page empty first and gets the words a moment later, in the same place for as long as the card is up: some screen readers skip a status that arrives already holding words. The bar inside is a progressbar with its value, for anyone who asks. Nothing on the card can be pressed: put Cancel or Retry on the page.
+
+When it fails (`status="failed"`, `note`, `onDismiss` for a Dismiss button), and for progress counted in bytes (`what`, `loaded`, `total`), see How It Ends on [TransferCard](#/Components/TransferCard): UploadCard takes the same props.
 
 It is [TransferCard](#/Components/TransferCard) going up: one card for uploads and downloads, with [DownloadCard](#/Components/DownloadCard) the other way, which always has its mark and always rises in. UploadCard keeps its own defaults (no mark, no motion until asked) so a card already on a page stays as it is.

@@ -47,6 +47,7 @@ import './components/SummaryRow/SummaryRow.scss';
 import './components/TransferCard/TransferCard.scss';
 import './components/RollingNumber/RollingNumber.scss';
 import './styles/motionClasses.scss';
+import './components/CopyField/CopyField.scss';
 import './components/DropZone/DropZone.scss';
 import './components/OptionCard/OptionCard.scss';
 import './components/DateField/DateField.scss';

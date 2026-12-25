@@ -164,7 +164,7 @@ import { Layout, TextField } from '@nurvus/ui';
 ```
 
 ### A Link to Copy
-Read-only, with the copy button inside it. [CopyField](#/Components/CopyField) is this, ready made: use it, so every copy in an app works the same
+Read-only, with the copy button inside it
 ```jsx
 import React from 'react';
 import { Layout, TextField } from '@nurvus/ui';

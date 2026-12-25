@@ -6,7 +6,7 @@ import './Guides.scss';
 import './Patterns.scss';
 
 // Four patterns that are mostly motion, each with a part of the library behind it: Copy field (CopyField), Expand from
-// origin (Modal openFrom, expandFrom), Float up (useFloatUp, floatUp) and Popup from its button (Dropdown, the
+// origin (Modal openFrom, expandFrom), Float up (useFloatUp, floatUp) and Grow from the button (Dropdown, the
 // nurvus-pop classes). Every number on these pages is read from src/styles/motion.json, the one copy.
 
 const s = (ms) => `${ms / 1000}s`;
@@ -140,7 +140,7 @@ export function ExpandFromOrigin() {
   const { open, close } = motion.expandFrom;
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Expand From Origin</h1>
+      <h1 className="dx-page-title">Expand from Origin</h1>
       <p className="dx-lede">
         A panel grows out of the thing that was pressed, a card into its open note, and shrinks back into it when it
         closes. It is plain where the panel came from and where it went, which a panel that slides up from the edge of
@@ -171,7 +171,7 @@ export function ExpandFromOrigin() {
       <ul className="gd-list">
         <li><strong>A panel that belongs to no one thing</strong>: a new item, settings, a confirm. Those open as a <a href={ href('Components', 'Modal') }>Modal</a> does, from below.</li>
         <li><strong>A phone&apos;s full-height panel.</strong> A <a href={ href('Components', 'Sheet') }>Sheet</a> rises from the bottom edge, where the thumb is, and is dragged back down.</li>
-        <li><strong>A menu or popover.</strong> Those grow from their button: <a href={ href('Patterns', 'Popup from its button') }>Popup From Its Button</a>.</li>
+        <li><strong>A menu or popover.</strong> Those grow from their button: <a href={ href('Patterns', 'Grow from the button') }>Grow from the Button</a>.</li>
       </ul>
 
       <h2 className="gd-h2">Measurements</h2>
@@ -317,7 +317,7 @@ export function PopFromButton() {
   const tip = motion.tooltip.show;
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Popup From Its Button</h1>
+      <h1 className="dx-page-title">Grow from the Button</h1>
       <p className="dx-lede">
         A menu, a popover or a small panel that a button opens grows out of that button: from { pct(show.from.scale) } of
         its size to whole, with a fade, from the corner nearest the button. It leaves the same way, backwards. So it is
