@@ -2,6 +2,4986 @@
  "repo": "kwehhh/nurvus-design-system",
  "releases": [
   {
+   "version": "0.1.0-alpha.130",
+   "publishedAt": "2026-12-25T17:32:01.129Z",
+   "sha": "cf6984b732fc3a83f81deb27cd007b47b0a7dad1",
+   "commits": [
+    {
+     "sha": "013c20b5480a6973c6fefbb8732bf20f9ce05a5c",
+     "date": "2026-12-24T19:40:28-08:00",
+     "subject": "Docs: Banner Contrast becomes Color Contrast, one color tested as text, a graphic, a control and an input",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "e1f3bd872a3552a16a4aee26a0a7b088495568c4",
+     "date": "2026-12-24T19:40:28-08:00",
+     "subject": "MCP 0.1.0-alpha.70: the docs' Color Contrast page",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "d6b8bff0b5c8f8c1a6e0b5c3f74ddb082083a524",
+     "date": "2026-12-20T23:12:55-08:00",
+     "subject": "Icons: pin, grip and repeat, for WordMe.sh's notes on the web and its phone app",
+     "components": [],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "2de5f98e73d62c6a967785c9d6f541dabfd383fa",
+     "date": "2026-12-20T23:26:07-08:00",
+     "subject": "@nurvus/native: Link, for WordMe.sh's phone app",
+     "components": [
+      "Link"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "c3f1a967703fc848c9fe067497c7f19623ad39fb",
+     "date": "2026-12-20T23:27:14-08:00",
+     "subject": "@nurvus/native: Callout, for WordMe.sh's phone app",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "dfdc80580d401b83ebc630a664bb5530a17b6227",
+     "date": "2026-12-20T23:33:24-08:00",
+     "subject": "@nurvus/native: SegmentedControl, for WordMe.sh's phone app",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "1be6b8942ca3c94928a961759ba73037cdec3750",
+     "date": "2026-12-20T23:34:01-08:00",
+     "subject": "@nurvus/native: Select, for WordMe.sh's phone app",
+     "components": [
+      "Select"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "327ba858d7f3c0818fe38099f2472afa1f2565da",
+     "date": "2026-12-20T23:34:36-08:00",
+     "subject": "@nurvus/native: DateField, for WordMe.sh's phone app",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "7c8997f1a51f7b43b30eca30ef26507291dc6e32",
+     "date": "2026-12-20T23:38:10-08:00",
+     "subject": "@nurvus/native: ToastHost and toast, for WordMe.sh's phone app",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "f435a4f1b7634a2bba52cb29088f79274ddfa269",
+     "date": "2026-12-20T23:41:28-08:00",
+     "subject": "README: the six @nurvus/native parts for WordMe.sh's phone app",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "f0272ce3314cdbc201326226aa4b33c1f2331f2b",
+     "date": "2026-12-21T16:14:37-08:00",
+     "subject": "ColorSwatch: one colour from a few, as round dots (React, Respawn, React Native)",
+     "components": [
+      "ColorSwatch"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "4698c5f6601363f86da2299c4690579dd63483fe",
+     "date": "2026-12-21T16:22:18-08:00",
+     "subject": "Panel: fill and onPress, a card in the app's colour that opens (React, Respawn, React Native)",
+     "components": [
+      "Panel"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "6d5086de7b52d581c4c5202ddbbf175502ead5fc",
+     "date": "2026-12-21T16:22:48-08:00",
+     "subject": "TextField: variant=\"quiet\", no box until pointed at or typed in (React, Respawn, React Native)",
+     "components": [
+      "TextField"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "eaacaf681197e31d142da5e7fba4519c91abf327",
+     "date": "2026-12-21T16:18:06-08:00",
+     "subject": "TimeField: a time of day beside DateField's day, for WordMe.sh's reminder (web, Respawn, React Native)",
+     "components": [
+      "DateField",
+      "TimeField"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "0fc9c09dbcc97156252b92b5ddea93d663a58a0b",
+     "date": "2026-12-21T16:32:51-08:00",
+     "subject": "TextField: the quiet look's probe cases show their labels",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "786a3b0a95043578cb763b9481406ea1f6c047a9",
+     "date": "2026-12-21T16:38:52-08:00",
+     "subject": "Menu: a count at a link's end, and showMeta=\"hover\" (React, Respawn, React Native)",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "bd791dd50a1c225f28493dbc047b6a44fdaf97c9",
+     "date": "2026-12-21T16:38:52-08:00",
+     "subject": "Docs: Modal or Sheet for the same window, by width",
+     "components": [
+      "Modal",
+      "Sheet"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "a4b523e78134c23ec0e38ce64561431dee081e24",
+     "date": "2026-12-21T16:33:46-08:00",
+     "subject": "Sheet: swipe down to close, on the web, Respawn and @nurvus/native",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "fae1b7ebb4026edb2bcb6840a28e24b5b991cebb",
+     "date": "2026-12-21T16:46:11-08:00",
+     "subject": "Panel: the card example's titles in Title Case (\"Water the Plants\")",
+     "components": [
+      "Panel"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "cd4e432da9ad99ca54eecd30a23a8782084d3d9e",
+     "date": "2026-12-21T23:47:22-08:00",
+     "subject": "TimeField (@nurvus/native): the box writes a time as its list does, \"9:00 AM\"",
+     "components": [
+      "TimeField"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "0cb57a864ce404fc2ab580315ab08dac2c12a59a",
+     "date": "2026-12-21T23:47:22-08:00",
+     "subject": "TimeField: NURVUS's own list of times, in the theme's colours (web and Respawn)",
+     "components": [
+      "TimeField"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "368ad69a9acbd97206d10f43b7ee24834ea04c3c",
+     "date": "2026-12-22T15:57:43-08:00",
+     "subject": "DateField: NURVUS's own calendar by default on a desk; calendar={ false } keeps the browser's (web, Respawn)",
+     "components": [
+      "DateField"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "21fd85d25650c9b821d46ced4a88b1113d259f48",
+     "date": "2026-12-22T19:10:43-08:00",
+     "subject": "DateField: the calendar stays inside the window, and its icon is a button that says it opens a dialog (web, Respawn)",
+     "components": [
+      "DateField"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "31f8e101ae0632e9d9847360d3d5d82f270c5e0a",
+     "date": "2026-12-23T08:51:14-08:00",
+     "subject": "Menu: rows 4 apart (were 2), a step of the spacing scale; still dead on purpose (web, Respawn, React Native, docs)",
+     "components": [
+      "Dropdown",
+      "Menu"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "bc405f0097283953d8e77cd7c05483e5211b7e2a",
+     "date": "2026-12-23T09:49:47-08:00",
+     "subject": "Button: a close button's X grows under the pointer and on keyboard focus (1.25, 0.24s); Callout, toast and TextField clear the same (web, Respawn; motion.json for React Native)",
+     "components": [
+      "Button",
+      "Callout",
+      "TextField",
+      "ToastHost"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "eb70e14e258606e0146ef73d7c52e6f7e9081448",
+     "date": "2026-12-23T20:35:02-08:00",
+     "subject": "After the rebase: @nurvus/native's ToastHost on the toast store that now keeps several",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "d67788aa98923af5f2ba4bd14ea3159a00123fcc",
+     "date": "2026-12-23T20:37:43-08:00",
+     "subject": "After the rebase: the pieces (dist/esm, dist/browser) leave the \"about\" notes out of their JSON",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "e4f240a9f0ee5ff01544ef9805a20ca9410e0fdf",
+     "date": "2026-12-23T20:37:44-08:00",
+     "subject": "After the rebase: spacingUse.json counts this branch's parts (ColorSwatch, TimeField), by tools/spacing-use.mjs",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "476e9092aa627d0283ceeaa6b4c79664ef6ba30b",
+     "date": "2026-12-23T21:21:12-08:00",
+     "subject": "After the rebase: @nurvus/native's Callout and SegmentedControl take a theme's look (Desktop 95)",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "4b8d476831637ee344d0b928427ccb1a06b69562",
+     "date": "2026-12-23T21:55:47-08:00",
+     "subject": "ToastHost: a toast can carry one action (Undo), on the web, in Respawn and in React Native; it stays at least 8 seconds and is said to screen readers",
+     "components": [
+      "ToastHost"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "61741da00de3b260e8a2d2198a97ba661dc9773a",
+     "date": "2026-12-23T22:39:20-08:00",
+     "subject": "ToastHost's Undo example: no icon the set lacks",
+     "components": [
+      "ToastHost"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "fef50ecf23a3fb7af11413f3ab566ed7dfc1e88e",
+     "date": "2026-12-24T14:17:17-08:00",
+     "subject": "Badge: more counts what is not shown (\"+2\"), and overlay sits it on a picture, filled in the text colour and ringed (React, Respawn, React Native)",
+     "components": [
+      "Badge"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "9df057a84c4511272a1e59ef65c4593d828c657c",
+     "date": "2026-12-24T14:20:22-08:00",
+     "subject": "Other names for components (keywords.json): the docs search and the Components page find a part by them, and @nurvus/mcp lists them",
+     "components": [],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "21c6854773c9ac1968b48b82f336ce800eecd365",
+     "date": "2026-12-24T14:53:19-08:00",
+     "subject": "Badge: the more example's line of words sits a step under its pictures",
+     "components": [
+      "Badge"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "69487707bb32ede4227b568ac53528f0c5f228bb",
+     "date": "2026-12-24T18:17:29-08:00",
+     "subject": "Other names on each component's page: Also called chips that open the Components page filtered by the name (#/Components?q=popup), a count where components share one, and a filter at the top of the sidebar that finds pages by name or other name",
+     "components": [],
+     "areas": [
+      "other",
+      "site"
+     ]
+    },
+    {
+     "sha": "1681edf282d413d5f73b5757368daf8a2b634ff7",
+     "date": "2026-12-24T19:45:13-08:00",
+     "subject": "ThemeToggle: the light / dark switch as a component, its sun and moon turning and swapping (React, Respawn, React Native); the docs header uses it",
+     "components": [
+      "ThemeToggle"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "1fb0b4b56c7248b452f3d4df3f8f23d09407dc53",
+     "date": "2026-12-24T20:23:30-08:00",
+     "subject": "ThemeToggle docs: the whole-page example has its own heading",
+     "components": [
+      "ThemeToggle"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "0a8bcd0f894baedb836bcd65bfd6b813d6c81586",
+     "date": "2026-12-25T00:43:00-08:00",
+     "subject": "Docs: one search that also filters the side menu; Foundations › Motion page drawn from motion.json (12 parts, 21 moves); UploadCard: opt-in icon, enter and leave motion, done state",
+     "components": [
+      "DownloadCard",
+      "Dropdown",
+      "NavToggle",
+      "Sidebar",
+      "Skeleton",
+      "ToastHost",
+      "Tooltip",
+      "UploadCard"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "ebc91fb4495c49b263cf243de44d75f7e59b50a6",
+     "date": "2026-12-25T02:09:08-08:00",
+     "subject": "ImageViewer: a click goes between Fit and 100% by default; the zoom reads whole percents; All Photos tiles get hover, pressed and focus marks and a Current mark; openFrom grows the photo from the picture pressed and sends it back",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "0fde6d3dcbd5f9d532077631afdfda4d93bf2fd8",
+     "date": "2026-12-25T02:16:47-08:00",
+     "subject": "TransferCard: one card for uploads and downloads; UploadCard and DownloadCard are it, with their own defaults",
+     "components": [
+      "DownloadCard",
+      "TransferCard",
+      "UploadCard"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "7bfdc871dfb57a85b6a45ab7689b4f95f50229e7",
+     "date": "2026-12-25T02:17:02-08:00",
+     "subject": "ToastHost: its leave time is read from motion.json (toast.leave), as its CSS is; DownloadCard's and UploadCard's times come from it through transfer.ts",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "2b03ebabac81fb914aa950be64aaa4bcf2d1c8f9",
+     "date": "2026-12-25T02:22:52-08:00",
+     "subject": "RollingNumber: a count that shows it has changed, digit by digit; Badge takes animate; unit tests for the rules",
+     "components": [
+      "Badge",
+      "RollingNumber"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "d8faad6c91e167791ad04963e366767f49151aae",
+     "date": "2026-12-25T02:26:26-08:00",
+     "subject": "ColorSwatch: hover and pressed states, a + for a color of your own, and the remembered colors",
+     "components": [
+      "ColorSwatch"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "35ba67850cf3710b62990395c0b298d8ae3c0240",
+     "date": "2026-12-25T02:32:25-08:00",
+     "subject": "Modal openFrom: it grows out of the thing pressed and shrinks back into it (expand from origin)",
+     "components": [
+      "Modal"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "8438bb86227a6b10fd6964527555b199d3e62d86",
+     "date": "2026-12-25T02:39:38-08:00",
+     "subject": "CopyField, float up, popup from its button, and their Patterns pages",
+     "components": [
+      "CopyField",
+      "Dropdown",
+      "TextField"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "49d632a9fdb5d3f3350562a618602685ab4e17e7",
+     "date": "2026-12-25T03:19:17-08:00",
+     "subject": "Gate fixes: no async in the library, CopyField's wrapper, Title Case headings, the failed upload example moved to TransferCard",
+     "components": [
+      "CopyField",
+      "ImageViewer",
+      "Modal",
+      "TextField",
+      "UploadCard"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "f43ced5eb5ebdbc2490e60891ca4fef330c39274",
+     "date": "2026-12-25T03:52:38-08:00",
+     "subject": "Docs: the tab's first name keeps \"from\" small, as the page's own title; the ImageViewer example's Respawn thumbnails take the page's typeface",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "3fd80dbbd4247c7f3e85f39b8390a05b3b076a91",
+     "date": "2026-12-25T04:09:00-08:00",
+     "subject": "After the rebase: Panel's fill comes before its outline variant on the web too, as in React Native; an outline card to press washes from its own white",
+     "components": [
+      "Panel"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "b90384a9cb6a87224b8042969a97294feaa555c0",
+     "date": "2026-12-25T04:09:00-08:00",
+     "subject": "RollingNumber: its description and props show in the docs and in @nurvus/mcp (the default time is read inside the component, where the props parser does not follow it into motion.json)",
+     "components": [
+      "RollingNumber"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "d0840646a188af0e452dbc356e90ea84489712cd",
+     "date": "2026-12-25T04:09:00-08:00",
+     "subject": "@nurvus/mcp: guides for Motion, Copy Field, Expand from Origin, Float Up and Grow from the Button",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "df06fec9cfd059ff85706266fdfb7067abec9260",
+     "date": "2026-12-25T04:48:59-08:00",
+     "subject": "After the rebase: @nurvus/native's Callout takes each theme's own fill and edge for its tone, as the web's now does",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "d24783b735a6ca8d39f10b1e453b6fe1af3696ba",
+     "date": "2026-12-25T04:48:59-08:00",
+     "subject": "After the rebase: @nurvus/native's Link takes tone, disabled, icon and external, as the web's now does",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "d05580acc25a85d78e269b340f1df110b03e783c",
+     "date": "2026-12-25T05:22:20-08:00",
+     "subject": "MCP 0.1.0-alpha.71: RollingNumber, TransferCard, CopyField, ThemeToggle, ColorSwatch's own and remembered colors, Modal and ImageViewer openFrom, components' other names, and guides for Motion and four patterns",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "cf6984b732fc3a83f81deb27cd007b47b0a7dad1",
+     "date": "2026-12-25T05:22:20-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.31: Link, Callout, SegmentedControl, Select, DateField, TimeField, ToastHost, ColorSwatch, ThemeToggle, TransferCard; Panel fill and onPress; Sheet swipe; Badge more and overlay",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.129",
+   "publishedAt": "2026-12-25T02:41:23.654Z",
+   "sha": "268432b0d26682427e705ce47527b514977d18af",
+   "commits": [
+    {
+     "sha": "0a4d02e24d53faf48158f7b64d0cdfec4cbc5d34",
+     "date": "2026-12-24T18:00:19-08:00",
+     "subject": "Callout: on a light theme every tone's fill is tinted from the theme's own color, and success is a leaf green; docs: Themes > Banner Contrast, the four tones measured with fields to try other colors",
+     "components": [
+      "Callout"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "fcc7d37a9d695d438c52cee76e8f371e756681c6",
+     "date": "2026-12-24T18:06:01-08:00",
+     "subject": "MCP 0.1.0-alpha.69: Callout's fills per theme, and success's leaf green",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "268432b0d26682427e705ce47527b514977d18af",
+     "date": "2026-12-24T18:06:01-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.30: every theme carries each Callout tone's fill and success's edge",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.128",
+   "publishedAt": "2026-12-25T00:10:08.566Z",
+   "sha": "d12de282c0d4b70040a2fd1aa993dc61ea77ed55",
+   "commits": [
+    {
+     "sha": "868ef308d8377648e20faaecd2ceb63e876ff136",
+     "date": "2026-12-24T14:03:56-08:00",
+     "subject": "Callout: a warning's box is a clear amber worked out from each theme's warning, and every tone's edge reads 3:1; Link: a danger tone, disabled, an icon and an external mark; Anchor: its heading is drawn only with showTitle; docs: Code Beside's panel can be resized for the visit",
+     "components": [
+      "Anchor",
+      "Callout",
+      "Link"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "c5d953b35aa80666d216bab45cc65b95255d0240",
+     "date": "2026-12-24T15:07:13-08:00",
+     "subject": "MCP 0.1.0-alpha.68: Callout's warning box and edges; Link's danger, disabled, icon and external; Anchor's showTitle",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "d12de282c0d4b70040a2fd1aa993dc61ea77ed55",
+     "date": "2026-12-24T15:07:13-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.29: every theme carries a warning's wash and edge",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.127",
+   "publishedAt": "2026-12-24T23:07:55.217Z",
+   "sha": "b0c23853b994cb541d99c8ffac710fb9eca66ffb",
+   "commits": [
+    {
+     "sha": "cc63034ca5282ecd53d4a39fef4229485ccdf49b",
+     "date": "2026-12-24T13:56:04-08:00",
+     "subject": "Panel: variant=\"outline\", white with a hairline on a tinted page (web, Respawn, React Native)",
+     "components": [
+      "Panel"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "1bee6c2c0da57cdb711fb1d9e53055fef9288342",
+     "date": "2026-12-24T14:07:02-08:00",
+     "subject": "ButtonGroup: outline buttons that meet share one hairline",
+     "components": [
+      "ButtonGroup"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "d405af530136c69f734d748ae0c075186ff07e3e",
+     "date": "2026-12-24T14:07:02-08:00",
+     "subject": "MCP 0.1.0-alpha.67: Panel's outline variant, and outline buttons joined in a ButtonGroup",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "8f3826976d35e76411eeb3e88960a28605cc4181",
+     "date": "2026-12-24T14:07:02-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.28: Panel's outline variant",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "b0c23853b994cb541d99c8ffac710fb9eca66ffb",
+     "date": "2026-12-24T14:35:26-08:00",
+     "subject": "ButtonGroup docs: On a Tinted Page's Respawn code",
+     "components": [
+      "ButtonGroup"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.126",
+   "publishedAt": "2026-12-24T19:11:33.897Z",
+   "sha": "a077e865ee0197c75b5ca24e85c79b31db941169",
+   "commits": [
+    {
+     "sha": "64306133bc4977bea0060bb59c81267cd4fec411",
+     "date": "2026-12-23T22:50:35-08:00",
+     "subject": "Front page: a calmer Pulse field in a light theme",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "50bcae2d8d5873f222f38dbdd5ec30459c1afa66",
+     "date": "2026-12-23T23:45:24-08:00",
+     "subject": "MCP 0.1.0-alpha.65: the front page's calmer Pulse field in a light theme",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "9b1cd396452fa3f74ed8359274e6b6e843010c78",
+     "date": "2026-12-24T10:38:45-08:00",
+     "subject": "TextField and Select darken their edge under the pointer; Link takes a 2px underline on hover and a pressed step",
+     "components": [
+      "Link",
+      "Select",
+      "TextField"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "4ac688789785f3816e68a9e20a32ad4f4b9b2291",
+     "date": "2026-12-24T10:38:45-08:00",
+     "subject": "MCP 0.1.0-alpha.66: a field's and a Select's hover edge; Link's hover and pressed",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "a077e865ee0197c75b5ca24e85c79b31db941169",
+     "date": "2026-12-24T10:38:45-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.27: TextField darkens its edge under a pointer",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.125",
+   "publishedAt": "2026-12-24T07:29:08.173Z",
+   "sha": "9057a056b31ecab224883d33f7422defdd9276ee",
+   "commits": [
+    {
+     "sha": "940ef04a11541e759c25c3739e61ab69770a39bc",
+     "date": "2026-12-23T22:24:20-08:00",
+     "subject": "Badge leaves the way it came, an info status and a fill of your own; Table: a header with no words; the isolated example's head",
+     "components": [
+      "Badge",
+      "Table"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "88411864b227cb946ca22da9e76c4c111fcad553",
+     "date": "2026-12-23T22:24:20-08:00",
+     "subject": "MCP 0.1.0-alpha.64: Badge's way out, info and color; Table's header with no words",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "0d2c85c84b0f550e26c4e74885bfb79e19399e04",
+     "date": "2026-12-23T22:24:20-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.26: Badge leaves the way it came, an info status and a fill of your own",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "9057a056b31ecab224883d33f7422defdd9276ee",
+     "date": "2026-12-23T22:53:19-08:00",
+     "subject": "Badge: a fill of your own carries its number in white in every theme",
+     "components": [
+      "Badge"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.124",
+   "publishedAt": "2026-12-24T05:24:02.733Z",
+   "sha": "262c5e19eadca5702b9a3fc14170fb70736ad044",
+   "commits": [
+    {
+     "sha": "c6acd65fe5a2a2e7def33fd2bc48a2a75bdef4c1",
+     "date": "2026-12-23T19:48:32-08:00",
+     "subject": "Tables: one look, rows of exactly 40 (they were 41, 42.7, 38.7, 41.8 and 25.7)",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "566b2705c9c1442226f9af6974f7fa5761e810de",
+     "date": "2026-12-23T19:48:36-08:00",
+     "subject": "MCP 0.1.0-alpha.63: tables are one look, rows of 40",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "cfc733ac8c04e47aa8840587ad268cc4564cd7c4",
+     "date": "2026-12-23T20:21:11-08:00",
+     "subject": "Badge: success and warning statuses, a filled neutral when pinned, and a demo that plays its way in; SkeletonRow removed",
+     "components": [
+      "Badge",
+      "SunburstChart"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "93f1b493aa1a79a91f6303c3990fd0948a62314a",
+     "date": "2026-12-23T20:21:11-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.25: Badge's success and warning statuses, a filled neutral when pinned",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "262c5e19eadca5702b9a3fc14170fb70736ad044",
+     "date": "2026-12-23T20:50:56-08:00",
+     "subject": "Badge: its demo is \"Entrance, Count and Status\", with its Respawn code",
+     "components": [
+      "Badge"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.123",
+   "publishedAt": "2026-12-23T21:58:06.006Z",
+   "sha": "f504b47f6133bf1b71fd90866c36e35b8e73850b",
+   "commits": [
+    {
+     "sha": "4f7690fb4e60324750ecc180cf3d85f62e434b16",
+     "date": "2026-12-23T13:04:31-08:00",
+     "subject": "Sheet: 16 under a footer's buttons, as at its sides (it was 24)",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "d2b37385ce37a931cd8ad5a135db106e294abca9",
+     "date": "2026-12-23T13:04:31-08:00",
+     "subject": "MCP 0.1.0-alpha.62: Sheet's foot under its buttons is 16",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "f504b47f6133bf1b71fd90866c36e35b8e73850b",
+     "date": "2026-12-23T13:04:31-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.24: Sheet's foot under its buttons is 16",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.122",
+   "publishedAt": "2026-12-23T20:55:00.081Z",
+   "sha": "58fa0233ceff41f81d9ff13f514f929b2cdd6d1a",
+   "commits": [
+    {
+     "sha": "c6b0fc83781ba214ee15f173a01cc7a2f838381e",
+     "date": "2026-12-23T09:02:35-08:00",
+     "subject": "docs(Spacing): the steps as music (full, half and quarter steps; octaves and fifths; the five most used), each step measured on a real part, the laws of grouping drawn, Why 4 and 8 first",
+     "components": [],
+     "areas": [
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "a8cbf3d3c552463ea0ad93b844a0f908ca552416",
+     "date": "2026-12-23T09:05:19-08:00",
+     "subject": "Sheet: its sizes and its Close are data (metrics.json), read by the web, Respawn and React Native Sheets; 8 under the head, 16 under the content",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "a4edea54f29e5ceecd5511edaa2236a0bece68a7",
+     "date": "2026-12-23T09:10:19-08:00",
+     "subject": "ToastHost: several at once. Two stack, a third piles them behind the newest; a pointer, focus or a press opens the pile; at most five",
+     "components": [
+      "ToastHost"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "5929c235993c0af25ead6ea9cbb43b51c57c7c19",
+     "date": "2026-12-23T09:20:21-08:00",
+     "subject": "docs: the measured page draws a toast's card as markup; React Native's headings in Title Case",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "89252d65ec520ce4563e9f92889109a67553e943",
+     "date": "2026-12-23T09:52:15-08:00",
+     "subject": "ToastHost: a Dismiss lets go of focus (or passes it to the next toast by the keyboard), so the rest of a stack is not held for good",
+     "components": [
+      "ToastHost"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "98c82e4fd7da7f181d60da04865ea51b4901a14b",
+     "date": "2026-12-23T12:20:27-08:00",
+     "subject": "docs: the Review page is removed (its three old choices are settled), with the logo drafts and the header-button switch it alone used",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "958629bb8d08dea724e089c94653ac9ebdfbbb49",
+     "date": "2026-12-23T12:20:27-08:00",
+     "subject": "ToastHost: a piled toast's cut edge follows the theme's corners",
+     "components": [
+      "ToastHost"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "ce065ec106cde52914627be615a262fd4a5e20ea",
+     "date": "2026-12-23T12:20:34-08:00",
+     "subject": "MCP 0.1.0-alpha.61: Spacing's steps as music, React Native guide, Sheet's sizes as data, ToastHost several at once",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "3f7ceda45e80a1d135d21e06b081df6d2f4b87ce",
+     "date": "2026-12-23T12:20:34-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.23: Sheet reads its sizes and Close from NURVUS's data; 8 under the head, 16 under the content",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "58fa0233ceff41f81d9ff13f514f929b2cdd6d1a",
+     "date": "2026-12-23T12:22:00-08:00",
+     "subject": "docs(Spacing): the counts of each step, after the themes' look work",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.121",
+   "publishedAt": "2026-12-23T20:09:57.302Z",
+   "sha": "78aeac532752853995523a8b16c01646c74ef719",
+   "commits": [
+    {
+     "sha": "f4d1b8f223cc79d6d29cb4b197409e7a4d7341ed",
+     "date": "2026-12-23T10:34:20-08:00",
+     "subject": "feat(themes): a theme can set its look besides colour: fonts, corners, a bevel, title bars",
+     "components": [
+      "Anchor",
+      "BarList",
+      "Button",
+      "Callout",
+      "Checkbox",
+      "ColumnChart",
+      "DateField",
+      "DownloadCard",
+      "DropZone",
+      "Dropdown",
+      "Heatmap",
+      "HistoryList",
+      "ImageViewer",
+      "Island",
+      "Kbd",
+      "LanguageSwitcher",
+      "LineChart",
+      "Link",
+      "LinkButton",
+      "Menu",
+      "Modal",
+      "NavToggle",
+      "OptionCard",
+      "Panel",
+      "Progress",
+      "RadarChart",
+      "SegmentedControl",
+      "Select",
+      "Sheet",
+      "Skeleton",
+      "StatTile",
+      "SummaryRow",
+      "SunburstChart",
+      "Table",
+      "Tag",
+      "TextField",
+      "ThemeSwatch",
+      "Timeline",
+      "ToastHost",
+      "Tooltip",
+      "UploadCard"
+     ],
+     "areas": [
+      "site",
+      "mcp",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "a62d10259cefe07ffba59621364e942b7708b22e",
+     "date": "2026-12-23T10:34:30-08:00",
+     "subject": "feat(themes): Desktop 95, a light theme: grey windows with navy title bars, square corners, buttons that press in",
+     "components": [],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "c1b7f22d60fcf5189eb6a6e75629a82d285cd265",
+     "date": "2026-12-23T11:35:00-08:00",
+     "subject": "fix(themes): Desktop 95 passes the gate: darker warning and success, fields keep their edge, a theme inside another starts from no look",
+     "components": [
+      "Checkbox",
+      "SegmentedControl",
+      "TextField"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "bf4c6a3ed4cab2bc7b57b43933134b76bfdb28b9",
+     "date": "2026-12-23T12:03:28-08:00",
+     "subject": "MCP 0.1.0-alpha.60: themes can set their look (fonts, corners, a bevel, title bars), and Desktop 95",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "78aeac532752853995523a8b16c01646c74ef719",
+     "date": "2026-12-23T12:03:28-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.22: a theme's look (corners, bevel, title bars, the ui font) and Desktop 95",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.120",
+   "publishedAt": "2026-12-23T08:24:49.528Z",
+   "sha": "00a3175727a3c5107d3d984a7e30bd17420dc513",
+   "commits": [
+    {
+     "sha": "2cba86dcad61e939300a5419229590ea26bab67c",
+     "date": "2026-12-22T17:41:38-08:00",
+     "subject": "Stress tests: Anchor and Calendar's size watchers, no ResizeObserver loop in four browsers",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "f667b5490006c0a8910f46b875475cecc0d61903",
+     "date": "2026-12-21T21:28:24-08:00",
+     "subject": "docs(tooltip): On Two Lines, the press on the first line and the hold (or key) on the second",
+     "components": [
+      "Tooltip"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "8a2a097db35826de7548d76caa0d0c864772b511",
+     "date": "2026-12-21T21:28:24-08:00",
+     "subject": "docs(button): a loading ring stays at least 400 ms, and what follows waits for it (Patterns > Loading)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "9eefcfe629762019649b16537e290358db5f3ce5",
+     "date": "2026-12-22T13:05:45-08:00",
+     "subject": "feat(sheet): a Close beside the title on every sheet, and Patterns › Actions rule 8: every modal and popover has a Close you can see",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "68d7d13f1dbc30cda0ab51de3dd99b22ca9de3b5",
+     "date": "2026-12-22T13:30:10-08:00",
+     "subject": "fix(sheet): the room under a sheet's content scrolls with it, 24, so a tall sheet's rows are never cut short of its foot",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "90c93775f7ad55d4512de622bf0cac1f39e42ee7",
+     "date": "2026-12-22T13:30:10-08:00",
+     "subject": "docs(island): every button on it one size, the main action's",
+     "components": [
+      "Island"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "6fe3f7660cd3c7d21cf88772f5c28b90a02d10a6",
+     "date": "2026-12-22T15:22:53-08:00",
+     "subject": "feat(button, toast): the outline's edge is a field's, 3:1; a toast stays 3 s, longer words longer; Island one size, medium; rule 8 drawn live",
+     "components": [
+      "Button",
+      "Island",
+      "ToastHost"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "7988dfbb6069e2f3c59c0411abb3333ef3482341",
+     "date": "2026-12-22T15:36:22-08:00",
+     "subject": "docs(button): the Outline section says its edge is a field's, 3:1",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "4aabf459c9e4cad14cb285b4ddcc12bd581761b3",
+     "date": "2026-12-22T15:37:54-08:00",
+     "subject": "docs: the styleguide says the rule and its reason; who asked, when and which picture move to internal notes",
+     "components": [
+      "Anchor",
+      "Badge",
+      "BarList",
+      "Button",
+      "Calendar",
+      "Checkbox",
+      "ColumnChart",
+      "Divider",
+      "DownloadCard",
+      "Dropdown",
+      "Grid",
+      "Heatmap",
+      "ImageFallback",
+      "ImageViewer",
+      "LanguageSwitcher",
+      "LineChart",
+      "LinkButton",
+      "Menu",
+      "Modal",
+      "OptionCard",
+      "PageHeader",
+      "Panel",
+      "Progress",
+      "RadarChart",
+      "SegmentedControl",
+      "Select",
+      "Sheet",
+      "Skeleton",
+      "Slider",
+      "StatTile",
+      "SunburstChart",
+      "Table",
+      "Tag",
+      "TextField",
+      "Timeline",
+      "Title",
+      "Tooltip"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "efde9f6c448454f104c05ca115ea20985c670e02",
+     "date": "2026-12-22T16:07:35-08:00",
+     "subject": "docs: a link to a section of a page (#/Components/Button#outline), and Island shown only while there is a decision",
+     "components": [
+      "Island"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "2a21a40b8156f26def02fb90c4ec177590724857",
+     "date": "2026-12-22T16:55:06-08:00",
+     "subject": "fix(docs): the code editor's focus ring is whole; it is drawn over the line-number gutter, and follows the card's corners",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "f8e8ea34525d33aa949d54a87456a1159fffbcf9",
+     "date": "2026-12-22T16:58:41-08:00",
+     "subject": "docs: Code Beside, an example's code in a panel at the window's right edge, the page keeping room so the example stays in view",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "3ddd73944e85968566604a1867623a8722ac45a4",
+     "date": "2026-12-22T17:04:42-08:00",
+     "subject": "docs: every component page opens with an overview; Button's sizes move under Sizes, and TextField, Slider and Icon get one; the rule in Add a Component",
+     "components": [
+      "Button",
+      "Icon",
+      "Slider",
+      "TextField"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "623fd9371a170e1c69e036e60d67c673ce517e44",
+     "date": "2026-12-22T17:04:42-08:00",
+     "subject": "docs(actions): rule 3, a remove always asks first, however small, with a live row whose × opens the confirm",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "fb4394649bd2cb6134292547e4c8cc6c6a32a192",
+     "date": "2026-12-22T22:43:27-08:00",
+     "subject": "feat(button): side padding on the spacing scale at every size: 16 at medium (was 14), 8 at mini (was 10)",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "4445db6e84e9192c00a321b88ceedf994cd33dd8",
+     "date": "2026-12-22T22:50:23-08:00",
+     "subject": "docs: Code Beside slides in from the right edge and out again, the page's room opening and closing with it, in Sheet's time and curve; still when less motion is asked for",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "f0623b86dbdb80bdd91fab7d0be36d1ab6d883cf",
+     "date": "2026-12-22T22:50:23-08:00",
+     "subject": "fix(segmented-control, docs): a choice that is not chosen washes under the pointer and deeper under a press in every theme, the text at 8% and 14%; the component page's React | React Native | Respawn switch the same",
+     "components": [
+      "SegmentedControl"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "6b1dfaec0976eb3e0b8657ee085f84d19511038c",
+     "date": "2026-12-22T22:50:23-08:00",
+     "subject": "docs(button): the page opens by saying what a button is for (a .md can give its page's opening line); a little ghost says Boooo! beside A ghost's tones",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "9d1ec946cc65f9ab07aa102cb039b0506dde168a",
+     "date": "2026-12-22T22:51:56-08:00",
+     "subject": "docs(readme): the changelog says what changed and why; who asked, when and in what words is out",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "a0212de2bbbc9ad24611e304a84d6aad3641c223",
+     "date": "2026-12-22T22:55:12-08:00",
+     "subject": "docs(actions, button): rule 10, buttons in a row sit 8 apart, box to box, and only the last may be flush; Button's example rows are 8; the README's lines for this round",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "085282c30c0c44275532c2b0d602333a567a98f9",
+     "date": "2026-12-22T22:57:05-08:00",
+     "subject": "docs(image-viewer): the notes main's newer text brought back are out again (who asked, when, in what words)",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "41bddf2d36301854c495e65f354965dcbaba8dda",
+     "date": "2026-12-22T23:13:28-08:00",
+     "subject": "docs: the spacing scale is an 8px grid with 4px half steps (the same numbers, named for the full step); Button's sides are off the Off the Scale list",
+     "components": [
+      "Stack"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "001ee15e253e3972cb7eb249194a6c528c6bab7e",
+     "date": "2026-12-22T23:13:59-08:00",
+     "subject": "docs(a11y): a toast goes 3 seconds after a pointer or focus leaves it",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "61cbb9eec4ebbe5dfeaf84689224b35da040039e",
+     "date": "2026-12-22T23:23:20-08:00",
+     "subject": "docs(Island): the on-and-off example in Respawn, written by hand",
+     "components": [
+      "Island"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "63b7fe70d76b458da0dd87f10421ed85319b0d2b",
+     "date": "2026-12-22T23:33:53-08:00",
+     "subject": "docs(Sheet): the measured drawing is the real sheet, its head with the title and the Close",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "b05b97883df49ab8a6dde611352c27144ae1b8c2",
+     "date": "2026-12-23T00:20:24-08:00",
+     "subject": "MCP 0.1.0-alpha.59: Button's sides 16 and 8, a Close on every sheet, a remove asks first, buttons in a row 8 apart, the 8px grid's wording",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "00a3175727a3c5107d3d984a7e30bd17420dc513",
+     "date": "2026-12-23T00:20:24-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.21: Button's sides 16 at medium and 8 at mini",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.119",
+   "publishedAt": "2026-12-23T00:49:58.875Z",
+   "sha": "f9cd2eb6625514b9b582f2d3d7e628e081bd5ccf",
+   "commits": [
+    {
+     "sha": "424098b8ee8c4620db550a16fe129d96f2d469a5",
+     "date": "2026-12-22T15:37:05-08:00",
+     "subject": "Stress tests: the ImageViewer zoomed, panned, resized and audited for huge pictures drawn small, in four browsers",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "f9cd2eb6625514b9b582f2d3d7e628e081bd5ccf",
+     "date": "2026-12-22T16:44:29-08:00",
+     "subject": "ImageViewer: in Safari the photo takes over from its lighter copy only once opened out of the way (no wait zooming in)",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.118",
+   "publishedAt": "2026-12-22T22:43:33.110Z",
+   "sha": "10f4fcee46cb438e8ba6f182480cfed6f82c625f",
+   "commits": [
+    {
+     "sha": "10f4fcee46cb438e8ba6f182480cfed6f82c625f",
+     "date": "2026-12-22T14:38:21-08:00",
+     "subject": "ImageViewer (React): one size watcher for the viewer's life, no \"ResizeObserver loop\" when the layers change; iPhone stress project",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.117",
+   "publishedAt": "2026-12-22T22:01:03.339Z",
+   "sha": "0b09d9d8647073b84031b517d4d7fece89b3cbd5",
+   "commits": [
+    {
+     "sha": "104482ff6449286f8fdacf52a8eb8788ed6fb79f",
+     "date": "2026-12-20T23:24:58-08:00",
+     "subject": "johnyagiz.dev's parts in NURVUS: Progress gradient, RadarChart, Tag code + large, round sides, 16px big Button text",
+     "components": [
+      "Button",
+      "Progress",
+      "RadarChart",
+      "Tag",
+      "TextField"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "fc6181d82b3a3eb96ca00e95a4cbc7e93a55ee98",
+     "date": "2026-12-21T00:13:54-08:00",
+     "subject": "Respawn in pieces: browser-ready ES modules per part, a nurvus-vendor command, and bundler pieces",
+     "components": [],
+     "areas": [
+      "ci",
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "5b0140ca2f83825cd4f4d84e1e2ed642b514aef9",
+     "date": "2026-12-21T00:33:05-08:00",
+     "subject": "Button docs: the sizes drawn three ways, every number measured from the page",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "689f0fb855b7a733ebea2097e0906cfdcd249507",
+     "date": "2026-12-21T01:08:12-08:00",
+     "subject": "Bundle Size docs: who picks the Respawn parts, and when (three ways, drawn)",
+     "components": [],
+     "areas": [
+      "other",
+      "site"
+     ]
+    },
+    {
+     "sha": "556c8ce823e14b2fa386f29f27a50fe0aa473817",
+     "date": "2026-12-21T10:52:29-08:00",
+     "subject": "nurvus.css: Calendar and DownloadCard styles, and a build check so no part is left out",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "15299c9fc039d4274ca5cd1272be17fb60de6b02",
+     "date": "2026-12-21T10:52:35-08:00",
+     "subject": "Button: words stay on one line; docs: side by side only when they fit, else stack",
+     "components": [
+      "Button",
+      "Icon",
+      "Panel",
+      "ToastHost"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "4cdfcc0f7aabeb2e7f21009bdbac17cf5dcf53a8",
+     "date": "2026-12-21T10:52:48-08:00",
+     "subject": "Spacing docs: the Scale on one line, one bar look, the Three Rules drawn",
+     "components": [],
+     "areas": [
+      "other",
+      "site"
+     ]
+    },
+    {
+     "sha": "3709504eaaac7d4e89e6a55eaa0e3f8f67672417",
+     "date": "2026-12-21T10:52:56-08:00",
+     "subject": "Bundle Size docs: recommend a bundler; two ways, not three",
+     "components": [],
+     "areas": [
+      "other",
+      "site"
+     ]
+    },
+    {
+     "sha": "017e9b38a33c0f8ac4e08df74081a7bd91c2fdcd",
+     "date": "2026-12-21T12:55:49-08:00",
+     "subject": "Modal and Sheet footers: side by side only when both fit, else stacked with the action on top",
+     "components": [
+      "Button",
+      "Modal",
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "53b3479916fdac8b20495901c61d9427c5ebb142",
+     "date": "2026-12-21T12:33:17-08:00",
+     "subject": "Spacing docs: a Spacing Sandbox and How to Decide Spacing",
+     "components": [],
+     "areas": [
+      "other",
+      "site"
+     ]
+    },
+    {
+     "sha": "4bc62e013f914786a78679533a574ae583ba8558",
+     "date": "2026-12-21T13:11:56-08:00",
+     "subject": "LanguageSwitcher: a new part for the languages a page is in (English · 日本語 · Türkçe)",
+     "components": [
+      "LanguageSwitcher"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "8328a23f49a5087ef47c494442bf470d75ba1289",
+     "date": "2026-12-21T13:39:16-08:00",
+     "subject": "Slider: uneven steps, marks and a marked value; Page Up/Down move ten steps; a React Native Slider",
+     "components": [
+      "Slider"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "3ddef31c866f260ce688fbf77a7ac50830a37c70",
+     "date": "2026-12-21T14:21:01-08:00",
+     "subject": "Progress and RadarChart: their built-in English words become props (locale, format, statusLabel, highestLabel)",
+     "components": [
+      "Progress",
+      "RadarChart"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "47d4ea63e9b4dac56d53b047fed4c8d8c803ca1d",
+     "date": "2026-12-21T20:02:20-08:00",
+     "subject": "ImageViewer: no flicker on huge pictures, zoom keeps the photo on the stage, new minimap",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "f82a303aeff50d974d8dc6ebdc2525714e2a3b88",
+     "date": "2026-12-22T09:07:23-08:00",
+     "subject": "ImageViewer attempt 1 (superseded): eased wheel, slider and minimap, and a moving copy of the photo",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "7c96e0ce7aa6a8e378d27efcb0403e4de185569b",
+     "date": "2026-12-22T09:07:37-08:00",
+     "subject": "ImageViewer attempt 2 (in test): the moving copy only pans and zooms in, nearby; no half-drawn frames",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "9c6fb25439d759efd8266ea5a2cad826e4142de0",
+     "date": "2026-12-22T10:12:03-08:00",
+     "subject": "ImageViewer: a lighter copy of huge pictures while they zoom; the minimap draws it and moves its box alone",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "9c958045c638877380bf5dbbae4445f41ec840a3",
+     "date": "2026-12-22T10:46:10-08:00",
+     "subject": "ImageViewer attempt 3 (superseded): the lighter copy while a layer changes, behind data-light-layers=\"move\"",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "9a906b0307c01d1d305aee1b947432ec78b00b01",
+     "date": "2026-12-22T10:46:14-08:00",
+     "subject": "ImageViewer: take attempt 3 out again (the divider's freezes came from outside the viewer)",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "0b09d9d8647073b84031b517d4d7fece89b3cbd5",
+     "date": "2026-12-22T13:55:37-08:00",
+     "subject": "ImageViewer: in Firefox the page opens a huge picture and hands it to the worker (no 0.2 s hold-up); stress tests",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.116",
+   "publishedAt": "2026-12-20T20:44:55.856Z",
+   "sha": "01bd7e94567653b7791cf1b65c968b78b7a507c6",
+   "commits": [
+    {
+     "sha": "896d2c3a483fe3c233eea6f5ac23dda57cfb528d",
+     "date": "2026-12-20T11:53:11-08:00",
+     "subject": "Sheet: a hairline where what it holds is cut, once it has scrolled",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "0677cda3345de4e47ebb288db7e6d1965566d59d",
+     "date": "2026-12-20T12:12:42-08:00",
+     "subject": "Sheet docs: the notices example keys its rows by what each is about (two of the nine share a title)",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "db47ef0ea416593ec225321efece1efa971125ea",
+     "date": "2026-12-20T12:13:04-08:00",
+     "subject": "README: Sheet's hairline where what it holds is cut, at the top of New, not yet released",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "29c37de3e6861def8ddaaa2788de3c89c2a5ae12",
+     "date": "2026-12-20T12:13:04-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.20: Sheet's hairline where what it holds is cut, once it has scrolled",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "01bd7e94567653b7791cf1b65c968b78b7a507c6",
+     "date": "2026-12-20T12:13:04-08:00",
+     "subject": "MCP 0.1.0-alpha.58: Sheet's hairline where what it holds is cut, once it has scrolled; the notices example scrolls",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.115",
+   "publishedAt": "2026-12-20T20:00:25.152Z",
+   "sha": "5dcf6bf4ef26c9f7d032cff26cd7391bd866c21a",
+   "commits": [
+    {
+     "sha": "7fbd3e9a3911c067a83f90f3f94dc2cd62387e1b",
+     "date": "2026-12-20T11:29:57-08:00",
+     "subject": "Modal: its colour is --nv-raised (white in a light theme), and from 640 wide up its buttons sit at its right edge",
+     "components": [
+      "Modal"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "5958d3e1a584fff0d025d20b350b54d2fa7af902",
+     "date": "2026-12-20T11:29:57-08:00",
+     "subject": "@nurvus/native Modal: the raised colour, and its buttons at the right edge from 640 wide up, as the web's",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "daf2f912af74ecc3e5db6a38b41739880aee8ec0",
+     "date": "2026-12-20T11:29:57-08:00",
+     "subject": "Docs: Patterns › Actions rule 4 names the Modal's right-edge buttons; Patterns › Sign In's bar 8 over the card (was 16)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "e4d2401aca259d0b1f629539a28fc9616799032b",
+     "date": "2026-12-20T11:29:57-08:00",
+     "subject": "Docs: Foundations › Typography › In Practice, a sign-in card with every text labelled by what draws it, its size, line and weight, and its role",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "0df07b87d3927077d7235f1ca378afda9a8b8458",
+     "date": "2026-12-20T11:29:57-08:00",
+     "subject": "README: Modal raised and right-edge buttons, Sign In's bar 8, Typography › In Practice, at the top of New, not yet released",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "84f8a57662bdf164f4c41bc2b3241ce962476071",
+     "date": "2026-12-20T11:30:02-08:00",
+     "subject": "@nurvus/mcp 0.1.0-alpha.57: Modal raised with right-edge buttons, Actions rule 4, Sign In's bar 8, Typography › In Practice",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "5dcf6bf4ef26c9f7d032cff26cd7391bd866c21a",
+     "date": "2026-12-20T11:30:02-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.19: Modal raised, its buttons at the right edge from 640 wide up",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.114",
+   "publishedAt": "2026-12-20T19:17:17.193Z",
+   "sha": "5c57a4e79925445db10ea8c28cc334d8118f18be",
+   "commits": [
+    {
+     "sha": "4db33b6166e7b5fba49181e899138ab19b84b85a",
+     "date": "2026-12-20T11:12:22-08:00",
+     "subject": "Sheet: 4 more room above and below its scrolling body, so a focus ring on its first or last row is whole",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "793c0b249854c3b61283a7005f374d95eb63fa47",
+     "date": "2026-12-20T11:12:22-08:00",
+     "subject": "Table: Show all's padding hangs 8 past its words, not 12, so its focus ring stays inside the table",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "82d2a339f2f9cb768efb34a66608d276afa4476d",
+     "date": "2026-12-20T11:12:22-08:00",
+     "subject": "Badge: a bar that holds pinned counts leaves at least 16 above its icons",
+     "components": [
+      "Badge"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "a76ddfaf822bf8ca921e1ac712a4a456ba1e9c77",
+     "date": "2026-12-20T11:12:26-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.18: Sheet's scrolling body has 4 more room above and below (a focus ring on its first or last row is whole)",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "5c57a4e79925445db10ea8c28cc334d8118f18be",
+     "date": "2026-12-20T11:12:26-08:00",
+     "subject": "MCP 0.1.0-alpha.56: Sheet's ring room top and foot; Table's Show all inside its frame; Badge in a bar leaves 16 above its icons",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.113",
+   "publishedAt": "2026-12-20T11:39:27.409Z",
+   "sha": "8e3714344325b9aaea9dca9b96351c5b6a89a5cb",
+   "commits": [
+    {
+     "sha": "94e35ab97a2f332c9c38022d47f1574e1a1e85ae",
+     "date": "2026-12-20T01:33:53-08:00",
+     "subject": "Button: type=\"outline\", the card's color with a hairline; every theme checks its words",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "d7f66b7a079dec4b8faf59e0958963b9693ff7f4",
+     "date": "2026-12-20T01:33:53-08:00",
+     "subject": "@nurvus/native Button: type=\"outline\", its hairline a view inside the edge",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "5cf140e38f9d2c4a166ae0d455a31e9e59ae5673",
+     "date": "2026-12-20T01:33:53-08:00",
+     "subject": "Docs: Button's Outline section and when to take it; Patterns › Actions names it for equal choices",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "8706d2b410384e7e7e81e67f9d1e0c5d20ea9ecc",
+     "date": "2026-12-20T01:33:53-08:00",
+     "subject": "README: Button type=\"outline\" at the top of New, not yet released",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "455b18706af6ccec4978eabb04a33423671625c4",
+     "date": "2026-12-20T02:00:15-08:00",
+     "subject": "Themes: --nv-raised, the lighter of the page and the card, worked out for every theme",
+     "components": [],
+     "areas": [
+      "site",
+      "mcp",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "abd4eca298084177f68dd8eb67b74fd46e6976eb",
+     "date": "2026-12-20T02:00:15-08:00",
+     "subject": "Button outline: its fill is --nv-raised, white in a light theme",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "8edb3016e5f94c0cfb6b41656490620bc3a62939",
+     "date": "2026-12-20T03:10:38-08:00",
+     "subject": "@nurvus/mcp 0.1.0-alpha.55: Button type=\"outline\" and the --nv-raised token",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "8e3714344325b9aaea9dca9b96351c5b6a89a5cb",
+     "date": "2026-12-20T03:10:38-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.17: Button type=\"outline\", white with a hairline (raised)",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.112",
+   "publishedAt": "2026-12-20T10:29:42.930Z",
+   "sha": "3460c2ba278a45dc41ab9a52a8d5de1b35dd09a5",
+   "commits": [
+    {
+     "sha": "734c444d0de58d1481d4f31a6c0a24e39353f858",
+     "date": "2026-12-20T01:32:07-08:00",
+     "subject": "ImageFallback: icon, so a video without its frame is the same striped stand-in with the play mark and \"Video\"",
+     "components": [
+      "ImageFallback"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "59e81aadc44f26c4e7e6bd93acb009dac102bda7",
+     "date": "2026-12-20T01:35:04-08:00",
+     "subject": "Grid: A Wall of Photos; Spacing and Sizes: Sizes That Fill a Row (72 is a floor, the row decides)",
+     "components": [
+      "Grid"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "bd83f8e531a56b882b257e4b045b772c8e61429b",
+     "date": "2026-12-20T01:35:04-08:00",
+     "subject": "Docs: the menu scrolls the page you are on into sight when it opens from a link",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "c48f38301c041632688cac8bc30363d21223239d",
+     "date": "2026-12-20T01:35:04-08:00",
+     "subject": "Progress: Sizes shows its labels; hideLabel gets its own example, where the words beside it say it",
+     "components": [
+      "Progress"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "6d95b0c69bd3bcb06887b7c4540df0515a172cfc",
+     "date": "2026-12-20T01:35:04-08:00",
+     "subject": "Badge: pinned, it overlaps its icon 8 × 8 at the top-right and grows outward",
+     "components": [
+      "Badge"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "dafe7146fe4b0b383f3e757fcb0ef37d3c0a6a8a",
+     "date": "2026-12-20T01:35:13-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.16: ImageFallback's icon (a video's play mark); a pinned Badge overlaps its icon 8 × 8 and grows outward",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "3460c2ba278a45dc41ab9a52a8d5de1b35dd09a5",
+     "date": "2026-12-20T01:35:13-08:00",
+     "subject": "MCP 0.1.0-alpha.54: ImageFallback's video stand-in; Grid's wall of photos and Sizes That Fill a Row; Progress Sizes with labels; Badge's 8 × 8 pin",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.111",
+   "publishedAt": "2026-12-20T08:53:04.581Z",
+   "sha": "4b9d96b06f770baba5571e0872b83acf0ef29aba",
+   "commits": [
+    {
+     "sha": "593ff1dba451cb339eadd449a31e8f0446df1c79",
+     "date": "2026-12-19T23:28:15-08:00",
+     "subject": "TextField: its button (the password's eye) pressed at the text's 14%, as a ghost Button, on the web, Respawn and React Native; a disabled field's button takes no wash",
+     "components": [
+      "TextField"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "44f574874fa80487d18bc83ca2c10a856a99303c",
+     "date": "2026-12-19T23:30:46-08:00",
+     "subject": "Patterns › Sign In: New here? at 14 like Forgot your password? (its link 600), Sign In 32 under Forgot (twice the 16), Back at the card's left edge and first, the logo centred, the bar 16 above the card",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "03d8d51827fc413f6798979f8a051e7b24b3663a",
+     "date": "2026-12-19T23:39:56-08:00",
+     "subject": "Patterns › Sign In: Another Way, FieldRun's sign-in link first (no card; link, code or password; the other door under \"or\"; Did You Mean; Forgot on the Password line), a working demo, a phone figure, measurements, keyboard notes, React and Respawn code",
+     "components": [],
+     "areas": [
+      "site",
+      "mcp"
+     ]
+    },
+    {
+     "sha": "cbd16414b9aed0b409cf90c4c19cb21a4cd2d4b8",
+     "date": "2026-12-19T23:58:28-08:00",
+     "subject": "README: TextField's pressed button, Patterns › Sign In's round 2 and FieldRun's way",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "709c6b0f698d548182149bd44d2fd5b2a01cda91",
+     "date": "2026-12-20T00:23:47-08:00",
+     "subject": "MCP 0.1.0-alpha.53: TextField's pressed button; Patterns › Sign In: New here? at 14, 32 under Forgot, Back left and the logo centred, FieldRun's sign-in link first",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "4b9d96b06f770baba5571e0872b83acf0ef29aba",
+     "date": "2026-12-20T00:23:47-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.15: TextField's button pressed at the text's 14%",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.110",
+   "publishedAt": "2026-12-20T08:26:20.215Z",
+   "sha": "68480b11a444046657ee6d25f09b80dc6f8bfa5d",
+   "commits": [
+    {
+     "sha": "b52751dfcd8d924100b3f66510cd85b0f83ba61b",
+     "date": "2026-12-19T23:25:15-08:00",
+     "subject": "DownloadCard: one plain tile under its mark again; the check itself is the success green",
+     "components": [
+      "DownloadCard"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "79d95dd85b466adc09a63e81d8937fbbe07c9b40",
+     "date": "2026-12-19T23:25:15-08:00",
+     "subject": "Sheet: its body scrolls from edge to edge, content 16 in, so a focus ring at the side isn't cut",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "5d4cb1080d7dfb5917493dd21d34462a30deb308",
+     "date": "2026-12-19T23:26:18-08:00",
+     "subject": "Badge: pinned to an icon, it comes in: fades in and grows from half its size in 0.15s",
+     "components": [
+      "Badge"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "a7bb0cf69e9a3e1ca842ae7cb26f1957dd13ce2a",
+     "date": "2026-12-19T23:26:50-08:00",
+     "subject": "Patterns › Actions, rule 4: a confirm is one row, Keep It then the red go-ahead, on a phone too",
+     "components": [],
+     "areas": [
+      "other",
+      "site",
+      "mcp"
+     ]
+    },
+    {
+     "sha": "de4c4fa275e0b947a8b020a31943973a996c541e",
+     "date": "2026-12-19T23:30:35-08:00",
+     "subject": "DownloadCard: failed, and done with a catch; its page shows every state at once",
+     "components": [
+      "DownloadCard"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "59510f11f57655d32543e2b0a3f9777ef8bd6ae8",
+     "date": "2026-12-19T23:30:42-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.14: DownloadCard failed and warning, its mark on one plain tile; Badge comes in; Sheet's body edge to edge",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "80f4412b017ffdadb9f9d59fe1b927b10a976078",
+     "date": "2026-12-19T23:30:42-08:00",
+     "subject": "MCP 0.1.0-alpha.52: DownloadCard failed, warning, stay and Every State; its mark's tile plain again; Badge comes in; Sheet's body edge to edge; Patterns › Actions rule 4, a confirm is one row",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "68480b11a444046657ee6d25f09b80dc6f8bfa5d",
+     "date": "2026-12-19T23:48:03-08:00",
+     "subject": "Sheet: the body's side margin is calc(-1 * 16); Sass wrote -var(), which a browser drops",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.109",
+   "publishedAt": "2026-12-20T07:12:24.317Z",
+   "sha": "7308270d14b35788da46a105b63ca5bc186ea4ba",
+   "commits": [
+    {
+     "sha": "c735cf6823f3cb7b2e46c6e00f4f77a38aad8028",
+     "date": "2026-12-19T20:29:17-08:00",
+     "subject": "Docs: the front page's themes section with John's picks: \"Same Components. Every Theme.\" in two tones, a new lede, Light / Dark as an icon and a word, How Theming Works in the same section, each step's title beside its number",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "1fa37fa5947561f7c8eb28b107f0db4ec22edc3a",
+     "date": "2026-12-19T21:35:24-08:00",
+     "subject": "Button: onHold, a second action when held (1 s, a ring fills round it from 0.3 s), on React, React Native and Respawn; Patterns › Press and Hold; the docs' Day / Night switch opens every theme when held",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "8c7486bb6b0e414a89520a04d99274acf5962a2d",
+     "date": "2026-12-19T22:43:40-08:00",
+     "subject": "MCP 0.1.0-alpha.51: Button onHold (a second action when held, 1 s, a ring from 0.3 s), Patterns › Press and Hold, the front page's themes section",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "7308270d14b35788da46a105b63ca5bc186ea4ba",
+     "date": "2026-12-19T22:43:40-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.13: Button onHold, the ring drawn round it while held",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.108",
+   "publishedAt": "2026-12-20T06:05:32.799Z",
+   "sha": "5961d6250685ed41e4a69a3a56d3ff486400a2cf",
+   "commits": [
+    {
+     "sha": "d7a25b3c30aacc4db5fc9d016f7c4691a0b80402",
+     "date": "2026-12-19T19:10:19-08:00",
+     "subject": "Button: a link drawn as a button takes Space",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "c663c29e73d7cba09552b871472607a4b20938cc",
+     "date": "2026-12-19T19:10:26-08:00",
+     "subject": "ImageViewer: clickZoom, a click to twice Fit or to the photo's real size",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "42da06e95bab6043e9813f7b40b20fe0b32cd74f",
+     "date": "2026-12-19T19:23:37-08:00",
+     "subject": "Dialog's numbers as design data: its motion (src/styles/motion.json) and sizes",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "8bcd9ba3b6dd994fd35671bcc43c303cb284ac43",
+     "date": "2026-12-19T19:23:50-08:00",
+     "subject": "Dialog: in the middle of the screen, growing in from 60%, 40% lower",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "66630417aeff6e396bbf03312cf099383a810e2e",
+     "date": "2026-12-19T19:23:57-08:00",
+     "subject": "@nurvus/native: Dialog, the same motion from the same numbers",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "7d259d081d88413b426b616207cd0b30bc3d6c89",
+     "date": "2026-12-19T19:24:01-08:00",
+     "subject": "Patterns › Account Panel opens in a Dialog; README",
+     "components": [],
+     "areas": [
+      "other",
+      "site"
+     ]
+    },
+    {
+     "sha": "fc1e8ab1ad09ce4bcd0207607890adb238faecdc",
+     "date": "2026-12-19T19:25:02-08:00",
+     "subject": "Docs and MCP: Sheet's and Dialog's props show (a part that returns a portal)",
+     "components": [],
+     "areas": [
+      "site",
+      "mcp"
+     ]
+    },
+    {
+     "sha": "7dc70b0d285ac1787770a04cf72d80f8839d6eb2",
+     "date": "2026-12-19T20:09:06-08:00",
+     "subject": "Dialog: its examples in the order Patterns › Actions sets (Cancel, then Save; Keep It, then Delete Note), as Sheet's footer",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "c5baf5f4d9dd8f4d8d5a1c409df780e143d5a8c4",
+     "date": "2026-12-19T20:39:01-08:00",
+     "subject": "Dialog is now Modal, before it is published",
+     "components": [
+      "Modal",
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "815eb261b3acad4315c359b87357f85b7aea85fd",
+     "date": "2026-12-19T20:41:45-08:00",
+     "subject": "Modal: a footer, its buttons pinned at its foot (Cancel, then the action), as Sheet's",
+     "components": [
+      "Modal"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "d079013a6a2315f779eee7713dfe51e65ba80a12",
+     "date": "2026-12-19T20:45:09-08:00",
+     "subject": "Docs: Components › Overlays, the parts that open over the page, in a group of their own",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "10fc1de008d563702dbb95ef3b21384eb3cfddc6",
+     "date": "2026-12-19T20:53:01-08:00",
+     "subject": "Patterns: Sign In, from WordMe.sh's sign-in page",
+     "components": [],
+     "areas": [
+      "site",
+      "mcp"
+     ]
+    },
+    {
+     "sha": "499cbf60190b0e54985cd6ab8cd5a19bf2ee0784",
+     "date": "2026-12-19T21:23:38-08:00",
+     "subject": "Native probe page: a Modal with a footer, measured on the web and in React Native",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "6788b3e97aa84e81e02716b768a374690dbdc12b",
+     "date": "2026-12-19T21:30:23-08:00",
+     "subject": "Docs: the Sign In page's tab says Sign In from its first frame",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "403c7c8fba9e1fc34a2a5e9a449382dee2511f3a",
+     "date": "2026-12-19T21:36:39-08:00",
+     "subject": "MCP 0.1.0-alpha.50: Modal (opens from 60%, 40% lower: NURVUS's motion for modals; a footer like Sheet's), Components › Overlays, Patterns › Sign In, Sheet's and Modal's props, ImageViewer clickZoom, Button links take Space",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "5961d6250685ed41e4a69a3a56d3ff486400a2cf",
+     "date": "2026-12-19T21:36:39-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.12: Modal, with a footer",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.107",
+   "publishedAt": "2026-12-20T05:00:15.842Z",
+   "sha": "dc951fac11ffd08810dadcdd3506718e5103b7ae",
+   "commits": [
+    {
+     "sha": "8fdace3d52e8848e59c78a22e0af36c61174c794",
+     "date": "2026-12-19T20:09:32-08:00",
+     "subject": "DownloadCard: a blue arrow, then a white check on green; Progress glides to each share, on React Native too",
+     "components": [
+      "DownloadCard",
+      "Progress"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "5dfe8f3f2b1934fb4d7ce50f7b2fe7deee5672f3",
+     "date": "2026-12-19T20:09:38-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.11: DownloadCard's mark colors, Progress glides",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "83a2e16edf7a937d64a2a16847975a14a2e316c2",
+     "date": "2026-12-19T20:09:38-08:00",
+     "subject": "MCP 0.1.0-alpha.49: DownloadCard's mark (accent arrow, check on the success green), Progress glides",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "dc951fac11ffd08810dadcdd3506718e5103b7ae",
+     "date": "2026-12-19T20:32:07-08:00",
+     "subject": "Progress (React Native): Reduce Motion draws the plain width; the docs' React Native preview gets global",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.106",
+   "publishedAt": "2026-12-20T03:55:30.730Z",
+   "sha": "09def343d4ed878957cc06b76073a411ef478db8",
+   "commits": [
+    {
+     "sha": "be3b855717e4caeb6e051ecf05c60f2613a332f6",
+     "date": "2026-12-19T19:10:58-08:00",
+     "subject": "Sheet: a footer, its buttons pinned at its foot (Cancel, then the action)",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "3cdb645025d696c683acf33351cac31f852f3138",
+     "date": "2026-12-19T19:10:58-08:00",
+     "subject": "Patterns › Actions: the way out first, the action at the edge, and what phone apps do",
+     "components": [
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "3dad910be40fe6fe5c15ed3cebb2df4f148872ac",
+     "date": "2026-12-19T19:10:58-08:00",
+     "subject": "DownloadCard: what is coming down, rising in, done for 1.5 seconds, then gone",
+     "components": [
+      "DownloadCard",
+      "UploadCard"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "86e65e079072ec843589b71d92fbcee002f5e948",
+     "date": "2026-12-19T19:10:58-08:00",
+     "subject": "README: Sheet's footer, Patterns › Actions in the platforms' order, DownloadCard",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "287f537fb2de63d13490673288697a3262a8bd46",
+     "date": "2026-12-19T19:11:06-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.10: Sheet's footer, and DownloadCard",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "09def343d4ed878957cc06b76073a411ef478db8",
+     "date": "2026-12-19T19:11:06-08:00",
+     "subject": "MCP 0.1.0-alpha.48: Sheet's footer, Patterns › Actions in the platforms' order (Cancel | Save) with what phone apps do, DownloadCard",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.105",
+   "publishedAt": "2026-12-20T03:12:28.357Z",
+   "sha": "7d21f19687ee0db53eca96282f7bbcdc1cb45153",
+   "commits": [
+    {
+     "sha": "1e2416a41ad01aadfe9a421d2e4284fc83c63b3b",
+     "date": "2026-12-19T18:35:31-08:00",
+     "subject": "ImageViewer: 100% is the photo's real size, Fit is whatever fits it",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "573e25ccefea57f878cf558cb40b91ee04642c7d",
+     "date": "2026-12-19T18:36:08-08:00",
+     "subject": "MCP 0.1.0-alpha.47: ImageViewer's 100% is the photo's real size, Fit whatever fits it",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "7d21f19687ee0db53eca96282f7bbcdc1cb45153",
+     "date": "2026-12-19T18:46:13-08:00",
+     "subject": "ImageViewer: subtitle, a muted line under the title",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.104",
+   "publishedAt": "2026-12-20T02:31:59.397Z",
+   "sha": "1261e92d08de6b6c13ee5baf64f4dab6989dd56d",
+   "commits": [
+    {
+     "sha": "e0f3759fbe11491c888eb29d498a07525369ff9d",
+     "date": "2026-12-19T18:28:11-08:00",
+     "subject": "TextField: say it under the field it is about (a rule, and an example)",
+     "components": [
+      "TextField"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "1261e92d08de6b6c13ee5baf64f4dab6989dd56d",
+     "date": "2026-12-19T18:28:11-08:00",
+     "subject": "MCP 0.1.0-alpha.46: TextField's hint rule (say it under the field it is about), ImageViewer's title and keys",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.103",
+   "publishedAt": "2026-12-20T02:05:15.355Z",
+   "sha": "d864ba445fa40994c5707410e4bdca44855365d2",
+   "commits": [
+    {
+     "sha": "95900a2ff8b39999494a10e11a1ad554e9114802",
+     "date": "2026-12-19T16:29:03-08:00",
+     "subject": "Menu: a row's hover and press take row-hover and row-pressed, each theme's own",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "885b5542065f1a66bab9674983316cd1ca5a7306",
+     "date": "2026-12-19T16:29:03-08:00",
+     "subject": "Dropdown: 4 all round, the popup's 4 the only room above a first row",
+     "components": [
+      "Dropdown"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "ef2037bb166c23cb6f0ddb468badaa9bb89e2e3d",
+     "date": "2026-12-19T16:29:03-08:00",
+     "subject": "Slider: labelPlacement beside, the label on the track's line",
+     "components": [
+      "Slider"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "9ed3b774af7169b02dd8e52cd7f1fadb9747d093",
+     "date": "2026-12-19T16:44:59-08:00",
+     "subject": "ImageViewer: the zoom is a field to type a percent in, and a zoom slider beside − and +",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "69883ed7b6903a11d02b27be9eeca232558fdcbe",
+     "date": "2026-12-19T16:45:43-08:00",
+     "subject": "README: ImageViewer's zoom field and zoom slider",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "64fd23ff52671c810352121fa810bf87b7781154",
+     "date": "2026-12-19T16:45:43-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.9: Menu's rows take row-hover and row-pressed",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "a19db782fbcbcc3fab87425bebd4a06cffea8441",
+     "date": "2026-12-19T16:45:43-08:00",
+     "subject": "MCP 0.1.0-alpha.45: row-hover and row-pressed (36 roles), Dropdown 4 all round, Slider beside, ImageViewer's zoom field and slider",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "e1751f2f3e59d51e93b594ccb48efe002e69a1c7",
+     "date": "2026-12-19T17:07:11-08:00",
+     "subject": "Theme Studio: a new theme's row-hover and row-pressed are its surface-hover",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "ec0292cdda8f2bda620bbfa2de537cf198eaa33e",
+     "date": "2026-12-19T17:07:11-08:00",
+     "subject": "Slider docs: Label Above or Beside after Across Two Pictures",
+     "components": [
+      "Slider"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "7ce732b26e9bd525711d9ce0ad81b85d8f572165",
+     "date": "2026-12-19T17:37:12-08:00",
+     "subject": "ImageViewer: keys, rows of your own for the Keys panel",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "d864ba445fa40994c5707410e4bdca44855365d2",
+     "date": "2026-12-19T17:38:36-08:00",
+     "subject": "ImageViewer: title, a name at the start of the bar",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.102",
+   "publishedAt": "2026-12-20T00:10:16.063Z",
+   "sha": "0c2a13a36e41384a74184ee961147c2085c54173",
+   "commits": [
+    {
+     "sha": "96c9ea681105280addc5a52d4e8732adcd6358b8",
+     "date": "2026-12-19T13:54:16-08:00",
+     "subject": "Menu currentStyle 'outline'; icons note, archive and alarm",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "024dd654263e6a0d0a8c40076e936052de9687d5",
+     "date": "2026-12-19T14:02:16-08:00",
+     "subject": "Patterns: Reports Page (the Menu sizes' test page, kept)",
+     "components": [],
+     "areas": [
+      "site",
+      "mcp"
+     ]
+    },
+    {
+     "sha": "99a163740292606e7ffd72c6e2f86438dc234a5c",
+     "date": "2026-12-19T14:03:59-08:00",
+     "subject": "Nether, Nether Neon: border-strong #626676 (3.1:1 on a Panel); the check now covers surface",
+     "components": [
+      "Checkbox"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "87fb8554116ae6b7af6012a057c3ee5877f68bbf",
+     "date": "2026-12-19T14:43:47-08:00",
+     "subject": "Spacing and Sizes: One Row Up Close, Menu's row drawn measured (also on Menu's page)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "46b8e3b9465a4576cbfb381bf1c0aafde958e55f",
+     "date": "2026-12-19T14:36:03-08:00",
+     "subject": "Docs: Foundations › Corners",
+     "components": [],
+     "areas": [
+      "other",
+      "site",
+      "mcp"
+     ]
+    },
+    {
+     "sha": "98c231f7c182685b88477a6ca7fb6e130e954397",
+     "date": "2026-12-19T14:49:32-08:00",
+     "subject": "Spacing: what uses each corner, as the parts measure now",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "29078fde4f809ea6904909961058471a075d06a2",
+     "date": "2026-12-19T14:10:27-08:00",
+     "subject": "Menu's rules as data in src/menuState.ts; @nurvus/native copies them and Menu's metrics.json",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "407277744b494fdf6faa4db5395e5333bd655272",
+     "date": "2026-12-19T14:10:27-08:00",
+     "subject": "@nurvus/native Menu: navigation and actions, as the web's",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "4f5d5e95aca5bc8f75cbbbf5dfcc2128e7a79df3",
+     "date": "2026-12-19T14:17:08-08:00",
+     "subject": "@nurvus/native Menu: a disabled action stays in reach; a label is a heading on a phone",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "aefcd98f666ee6abb29852600553ff975d5d5437",
+     "date": "2026-12-19T14:17:08-08:00",
+     "subject": "Docs: the React Native preview's frame reaches 12 past the example at each side",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "3d267b26c1105042ad35929cfef5c4978e923284",
+     "date": "2026-12-19T14:17:08-08:00",
+     "subject": "Menu's examples draw in React Native: 7 of 9",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "2f7c14fd39db7651ce2d5fa51385bb3d984160f6",
+     "date": "2026-12-19T14:33:36-08:00",
+     "subject": "Menu's Respawn examples sit in a Layout too, as their React",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "a086797bb692ddc5269777ab958772fd387dd64c",
+     "date": "2026-12-19T14:33:36-08:00",
+     "subject": "@nurvus/native Menu: the chevron beside a linked title reaches 40 to a finger",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "cb3044c0c05fcd6e4007530c12f4655f4af60b08",
+     "date": "2026-12-19T14:39:40-08:00",
+     "subject": "Native look probe page: Menu's cases are marked data-deep",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "4929ce744d73c7a491686c2456e555eef613b1f7",
+     "date": "2026-12-19T14:18:27-08:00",
+     "subject": "Slider: one value from a range, a real range input drawn (React and Respawn)",
+     "components": [
+      "Slider"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "144d9750353ab770142fdb0c175a76c013742577",
+     "date": "2026-12-19T14:18:27-08:00",
+     "subject": "ImageViewer: layers that zoom with the photo, and controls of your own",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "bfdf13fc59ceb98036dd4cc265c29c70aa6abfb8",
+     "date": "2026-12-19T14:29:54-08:00",
+     "subject": "Slider disabled: the label keeps its colour (the row and value dim), so it still reads 4.5:1",
+     "components": [
+      "Slider"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "404d8d96c9b02633f1e036fabf225d74b7fc6b37",
+     "date": "2026-12-19T15:16:48-08:00",
+     "subject": "Slider docs: the package path short enough for a list at 320px (the page slid 18px sideways)",
+     "components": [
+      "Slider"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "c0b4f8e88da090f965ee065b1127468c4d5ad742",
+     "date": "2026-12-19T15:19:47-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.8: Menu (navigation and actions, both sizes, the outline current row, 40 to a finger)",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "2bd63607f75e50d90ab7519b70588d4e0266e2db",
+     "date": "2026-12-19T15:19:47-08:00",
+     "subject": "MCP 0.1.0-alpha.44: Slider, ImageViewer layers and controls, Foundations › Corners, One Row Up Close, Menu outline, Reports Page",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "953ec10fb1fd0365f97a49c81403cf3214889657",
+     "date": "2026-12-19T15:22:50-08:00",
+     "subject": "ImageViewer: a key typed into a field in the aside is the field's (a 0 went to Fit, → paged); a button there still pages",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "7dbf08ef73a6827ef3cab1a0dce3f78b7da785cd",
+     "date": "2026-12-19T15:45:17-08:00",
+     "subject": "@nurvus/native Menu: the ids' pattern in code marks (a bare <section> tag name in the docs' words)",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "0c2a13a36e41384a74184ee961147c2085c54173",
+     "date": "2026-12-19T15:45:17-08:00",
+     "subject": "ImageViewer docs: a Note in the aside's example, to try that a key typed there is the field's",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.101",
+   "publishedAt": "2026-12-19T21:56:44.563Z",
+   "sha": "fe57bfaee698c985909d51e870c0ea3e981bb25f",
+   "commits": [
+    {
+     "sha": "f377a7cad87933b853cca3c474bf6419864947a4",
+     "date": "2026-12-19T13:07:24-08:00",
+     "subject": "Menu: untitled and open sections, icons in navigation, 12 at a row's right",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "facd08f23a0d69d6b014498ff49549bda3af5a36",
+     "date": "2026-12-19T13:07:24-08:00",
+     "subject": "TextField's button corners 4; Select size medium (40 tall)",
+     "components": [
+      "Select",
+      "TextField"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "1d41ed884770f27260557f7955c764403aba478c",
+     "date": "2026-12-19T13:07:24-08:00",
+     "subject": "Apollo White: the Vivid chart colours",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "74b5c159cfc10580cc7e6d6465eb085995bb4e44",
+     "date": "2026-12-19T13:07:24-08:00",
+     "subject": "Foundations, Off the Scale: the reasons John gave",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "a840d222830a4c27cf2fe468cc83b196a83590ba",
+     "date": "2026-12-19T13:07:27-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.7: TextField's button corners 4, Apollo White's Vivid chart colours",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "fe57bfaee698c985909d51e870c0ea3e981bb25f",
+     "date": "2026-12-19T13:07:27-08:00",
+     "subject": "MCP 0.1.0-alpha.43: Menu's open and untitled sections, Select medium, the sizes' reasons",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.100",
+   "publishedAt": "2026-12-19T20:28:45.872Z",
+   "sha": "41f194cd9f05968e09cc03d1e40f1d40464a6cb4",
+   "commits": [
+    {
+     "sha": "84f72257aa19b8769b1792a48244e0608ae08a96",
+     "date": "2026-12-19T12:24:59-08:00",
+     "subject": "Docs and comments: drop the notes on where some parts came from",
+     "components": [
+      "BarList",
+      "ColumnChart",
+      "Grid",
+      "LineChart",
+      "PageHeader",
+      "Panel",
+      "SegmentedControl",
+      "StatTile",
+      "Table"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "41f194cd9f05968e09cc03d1e40f1d40464a6cb4",
+     "date": "2026-12-19T12:24:59-08:00",
+     "subject": "MCP 0.1.0-alpha.42: the parts' pages without their origin notes",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.99",
+   "publishedAt": "2026-12-19T19:02:01.745Z",
+   "sha": "57985eceae52c25b764e64b0b3ecc385a97a2133",
+   "commits": [
+    {
+     "sha": "247418ec1c2edd28297947d26b8781c4e2a3c4f0",
+     "date": "2026-12-19T01:33:32-08:00",
+     "subject": "@nurvus/native: ImageFallback shrinks to its box, as the web's",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "a63b0f646fbf7df8dab757dd65e724759b41dd51",
+     "date": "2026-12-19T02:17:36-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.5: ImageFallback shrinks to its box",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "76770775506b0618e1e8441cbdf123875ca3969e",
+     "date": "2026-12-19T10:38:04-08:00",
+     "subject": "Checkbox: seeThrough, no fill in the box while it is off",
+     "components": [
+      "Checkbox"
+     ],
+     "areas": [
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "0a00ed885731a0b5aee6833921b0acf80f8c9af1",
+     "date": "2026-12-19T10:38:04-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.6: Checkbox seeThrough",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "57985eceae52c25b764e64b0b3ecc385a97a2133",
+     "date": "2026-12-19T10:38:04-08:00",
+     "subject": "MCP 0.1.0-alpha.41: Checkbox seeThrough",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.98",
+   "publishedAt": "2026-12-19T10:21:39.785Z",
+   "sha": "889e285f2accae6f4803c5152b1449ef38b2447f",
+   "commits": [
+    {
+     "sha": "26166a5d3c071f613250d84d9afc27f3854927be",
+     "date": "2026-12-19T01:55:20-08:00",
+     "subject": "The React Native preview finds react-native-safe-area-context",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "16817afdb3b5fc1991cc6d2ec061333068c92986",
+     "date": "2026-12-19T00:51:41-08:00",
+     "subject": "Docs: tag names in the parts' notes show as words, not as stray boxes",
+     "components": [
+      "Checkbox",
+      "DateField",
+      "DropZone",
+      "OptionCard",
+      "TextField"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "293f5cccef866ff1cad6617c84188c345c59b2a3",
+     "date": "2026-12-19T00:51:41-08:00",
+     "subject": "Apollo White, Tokyo Neon: a control's edge clears 3:1 on every ground",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "0b66bb7088045464991c24d444ebd899ce120771",
+     "date": "2026-12-19T00:51:41-08:00",
+     "subject": "@nurvus/ui: an npm description that says what it is (the web: React and Respawn)",
+     "components": [],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "889e285f2accae6f4803c5152b1449ef38b2447f",
+     "date": "2026-12-19T01:51:10-08:00",
+     "subject": "MCP 0.1.0-alpha.40: a control's edge clears 3:1; the parts' notes show tag names as words",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.97",
+   "publishedAt": "2026-12-19T09:54:16.585Z",
+   "sha": "81218afecc2f76dfd15e92178e622ba88f13e05d",
+   "commits": [
+    {
+     "sha": "1265c366989dd56ff780b366cd6d0018216ce277",
+     "date": "2026-12-19T00:30:57-08:00",
+     "subject": "@nurvus/native: Avatar",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "4619a4ee119bb6226674d46a44e52862802e8904",
+     "date": "2026-12-19T00:33:28-08:00",
+     "subject": "@nurvus/native: Layout as wide as what holds it, as on the web",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "0514c88947c9d5e6b2e789e58e0d344ffd14d872",
+     "date": "2026-12-19T00:33:28-08:00",
+     "subject": "@nurvus/native: Progress",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "ae4df586c78aa710c458e20fcebafa58a1ee124d",
+     "date": "2026-12-19T00:39:43-08:00",
+     "subject": "Progress: the label and the value share one line",
+     "components": [
+      "Progress"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "a4ce256060e408cb1e31612399d0eab2a2ee9999",
+     "date": "2026-12-19T00:39:43-08:00",
+     "subject": "@nurvus/native: Checkbox",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "4dd64bfcd323a79922987158a588e2e4456efd3f",
+     "date": "2026-12-19T00:39:43-08:00",
+     "subject": "React Native look check: Tag, Avatar, Progress and Checkbox",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "4a401b29efe265002c2db11aed5c1eff71afdc80",
+     "date": "2026-12-19T00:43:59-08:00",
+     "subject": "@nurvus/native: Panel",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "ecb8b84aa76543aab97cdcb4df986f20ca4188d1",
+     "date": "2026-12-19T00:46:58-08:00",
+     "subject": "@nurvus/native: ImageFallback",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "ef129c688b74460775f323800762993beb26a74f",
+     "date": "2026-12-19T00:50:20-08:00",
+     "subject": "@nurvus/native: ThemeSwatch and OptionCard",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "f932fe9fdd743578154831bfd3d6e06728a0127b",
+     "date": "2026-12-19T00:56:07-08:00",
+     "subject": "@nurvus/native: TextField",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "d7c360cef6c41ee216935857d52ce9159c4381ee",
+     "date": "2026-12-19T01:26:15-08:00",
+     "subject": "@nurvus/native: pointerEvents in style, not a prop",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "d36d1875f76977448ebc181ec7db9d84c066f290",
+     "date": "2026-12-19T01:26:26-08:00",
+     "subject": "@nurvus/native: Sheet",
+     "components": [],
+     "areas": [
+      "site",
+      "other"
+     ]
+    },
+    {
+     "sha": "cadb4dad0bd3e365acea904aab84e1ff3570c508",
+     "date": "2026-12-19T01:26:35-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.4: Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, OptionCard, TextField and Sheet",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "81218afecc2f76dfd15e92178e622ba88f13e05d",
+     "date": "2026-12-19T01:26:35-08:00",
+     "subject": "MCP 0.1.0-alpha.39: nine more parts in React Native; Progress's label and value on one line",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.96",
+   "publishedAt": "2026-12-19T08:53:05.126Z",
+   "sha": "fce5eae31ae38387fa49d157b085a6d1a00bcb25",
+   "commits": [
+    {
+     "sha": "235cd7845a04cf743e5c29d412e0f30a67e8baf0",
+     "date": "2026-12-19T00:11:21-08:00",
+     "subject": "Apollo White: success a touch darker (#168367 → #06785E)",
+     "components": [],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "fce5eae31ae38387fa49d157b085a6d1a00bcb25",
+     "date": "2026-12-19T00:30:30-08:00",
+     "subject": "MCP 0.1.0-alpha.38: Apollo White's darker success green",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.95",
+   "publishedAt": "2026-12-19T08:33:03.304Z",
+   "sha": "574f39d394782310abfc00c974f07a9a58f69f70",
+   "commits": [
+    {
+     "sha": "d704bc7b1edb3cd147e45a9a93cf7edd59669a55",
+     "date": "2026-12-18T22:34:38-08:00",
+     "subject": "Examples: switching React / React Native / Respawn no longer flickers",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "5aed85a6be3298b5282c51a8931991dc047fd826",
+     "date": "2026-12-18T22:34:38-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.2: its first release from GitHub (trusted publishing)",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "0f8eca8e16541df6160f4dddb6f1ed21dfd1d2c8",
+     "date": "2026-12-18T23:06:17-08:00",
+     "subject": "Patterns › Account Panel",
+     "components": [],
+     "areas": [
+      "site",
+      "mcp"
+     ]
+    },
+    {
+     "sha": "9f4aadea00da33b3bb515287ef89ce27d75c180e",
+     "date": "2026-12-18T23:06:48-08:00",
+     "subject": "MCP 0.1.0-alpha.36: Patterns › Account Panel",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "93f7d6e49a81906d186944687060f685a3676049",
+     "date": "2026-12-18T23:17:10-08:00",
+     "subject": "Docs: React Native on every component page",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "3ade32a10806fb71b7ed9718e4d2ae481fd172a0",
+     "date": "2026-12-19T00:10:10-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.3: Tag",
+     "components": [
+      "Tag"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "574f39d394782310abfc00c974f07a9a58f69f70",
+     "date": "2026-12-19T00:10:10-08:00",
+     "subject": "MCP 0.1.0-alpha.37: Tag in React Native",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.94",
+   "publishedAt": "2026-12-18T22:21:59.244Z",
+   "sha": "155ae44c605feea3837766d202c3a47c8f977cf8",
+   "commits": [
+    {
+     "sha": "9267ebe4d02b2515a2bfda4759a33212a3528a28",
+     "date": "2026-12-18T13:36:43-08:00",
+     "subject": "Typography: a list's items in a card are Checkbox's 14px",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "63fc0bce35a00ac6d3ce2e2c956ee3533627115a",
+     "date": "2026-12-18T13:36:43-08:00",
+     "subject": "MCP 0.1.0-alpha.34: a list's items in a card are Checkbox's 14px",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "c10528406e4b18894ffa5119118fb9dec15808fb",
+     "date": "2026-12-18T13:32:42-08:00",
+     "subject": "@nurvus/native: React Native parts, and a React Native tab on every example",
+     "components": [
+      "Badge"
+     ],
+     "areas": [
+      "ci",
+      "site",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "1f0149d1050b0542fd46ac6b3d71fb92659d9d26",
+     "date": "2026-12-18T13:32:42-08:00",
+     "subject": "Every button takes the app's typeface, not the browser's button font",
+     "components": [
+      "Button",
+      "Callout",
+      "DateField",
+      "Menu",
+      "NavToggle",
+      "Table",
+      "TextField"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "155ae44c605feea3837766d202c3a47c8f977cf8",
+     "date": "2026-12-18T13:36:56-08:00",
+     "subject": "MCP 0.1.0-alpha.35: every example in React Native too, for the parts @nurvus/native has",
+     "components": [],
+     "areas": [
+      "site",
+      "mcp",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.93",
+   "publishedAt": "2026-12-18T20:51:38.168Z",
+   "sha": "f622d40d0549003f1f9aff005b4a2f26356cc112",
+   "commits": [
+    {
+     "sha": "02b7fd6780306fcb8be5cbfdcbe64c586073fce5",
+     "date": "2026-12-18T12:31:40-08:00",
+     "subject": "Menu size=\"medium\" (40px rows) and 40px rows on every touch screen; TextField shape=\"round\"; Button round for a round app",
+     "components": [
+      "Button",
+      "Menu",
+      "TextField"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "f5fbec47a83a67c955a2b414aaee6f0b92410d26",
+     "date": "2026-12-18T12:31:40-08:00",
+     "subject": "One import for the fonts; the sizes rules written down",
+     "components": [],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "f622d40d0549003f1f9aff005b4a2f26356cc112",
+     "date": "2026-12-18T12:31:40-08:00",
+     "subject": "MCP 0.1.0-alpha.33: Menu medium rows, round TextField, fonts.css, the sizes rules",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.92",
+   "publishedAt": "2026-12-18T18:56:39.577Z",
+   "sha": "b0e5b98c142fa32fba9885e166ac73c65612c710",
+   "commits": [
+    {
+     "sha": "31f167bac9157515fa3c525b08e48f6407dfaa8d",
+     "date": "2026-12-18T00:00:30-08:00",
+     "subject": "Tokyo Neon takes Tokyo Night's green, yellow and chart colours",
+     "components": [],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "b0e5b98c142fa32fba9885e166ac73c65612c710",
+     "date": "2026-12-18T10:35:19-08:00",
+     "subject": "MCP 0.1.0-alpha.32: Tokyo Neon's new green, yellow and chart colours",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.91",
+   "publishedAt": "2026-12-18T18:08:24.281Z",
+   "sha": "a451132bb78c4abdb466a77b019ea9d5c871fadf",
+   "commits": [
+    {
+     "sha": "da47a347cb950d8ed8e561a02edf151b75b8db99",
+     "date": "2026-12-18T10:03:02-08:00",
+     "subject": "SunburstChart: outer rings a lighter tint, left-out parts plain grey",
+     "components": [
+      "SunburstChart"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "a451132bb78c4abdb466a77b019ea9d5c871fadf",
+     "date": "2026-12-18T10:03:02-08:00",
+     "subject": "MCP 0.1.0-alpha.31: SunburstChart's outer rings a tint, left-out parts grey",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.90",
+   "publishedAt": "2026-12-18T17:47:55.328Z",
+   "sha": "d0c904860de1ef891c4ff5ad8d4b6be6cb3478cf",
+   "commits": [
+    {
+     "sha": "dbe7731414ed9f10904d1a7695cbc9d002b3bb63",
+     "date": "2026-12-18T09:20:05-08:00",
+     "subject": "Docs: no flicker on a reload or a page change",
+     "components": [],
+     "areas": [
+      "other",
+      "site"
+     ]
+    },
+    {
+     "sha": "d23e58e8ad0b0bd59a4b6d8181fc0c0a16fd67ce",
+     "date": "2026-12-18T09:44:07-08:00",
+     "subject": "chart-single: one-series charts in one theme role; BarList bars deeper and 10 thick",
+     "components": [
+      "BarList",
+      "ColumnChart",
+      "LineChart",
+      "Table"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "d0c904860de1ef891c4ff5ad8d4b6be6cb3478cf",
+     "date": "2026-12-18T09:44:07-08:00",
+     "subject": "MCP 0.1.0-alpha.30: chart-single, deeper BarList bars",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.89",
+   "publishedAt": "2026-12-18T10:24:50.340Z",
+   "sha": "2c204c0b50fc9494f964a80923467115b285ac5d",
+   "commits": [
+    {
+     "sha": "afd5adfa6e5ed2702010c2e68c79a773b1eeda0f",
+     "date": "2026-12-18T01:45:30-08:00",
+     "subject": "MCP 0.1.0-alpha.28: SunburstChart, Compatibility and Bundle Size",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "0ec1e0d3977eaf828a9d9b61b2664f459d77fcb3",
+     "date": "2026-12-18T01:24:16-08:00",
+     "subject": "Code tabs: every component example in React and in Respawn",
+     "components": [
+      "Anchor",
+      "Button",
+      "ButtonGroup",
+      "Calendar",
+      "Callout",
+      "Checkbox",
+      "DateField",
+      "DropZone",
+      "Dropdown",
+      "FullPageModal",
+      "Heatmap",
+      "HistoryList",
+      "ImageFallback",
+      "ImageViewer",
+      "Loader",
+      "Menu",
+      "NavToggle",
+      "OptionCard",
+      "PageHeader",
+      "SegmentedControl",
+      "Select",
+      "Sheet",
+      "Sidebar",
+      "Skeleton",
+      "TextField"
+     ],
+     "areas": [
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "2c204c0b50fc9494f964a80923467115b285ac5d",
+     "date": "2026-12-18T02:01:56-08:00",
+     "subject": "MCP 0.1.0-alpha.29: every example in Respawn too",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.88",
+   "publishedAt": "2026-12-18T09:48:41.805Z",
+   "sha": "42b8ac2f1f1f873336e46946aa6b0a238a6ba8b9",
+   "commits": [
+    {
+     "sha": "42b8ac2f1f1f873336e46946aa6b0a238a6ba8b9",
+     "date": "2026-12-18T01:29:17-08:00",
+     "subject": "SunburstChart; Get Started regrouped: Compatibility, Bundle Size",
+     "components": [
+      "SunburstChart"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.87",
+   "publishedAt": "2026-12-18T08:00:09.175Z",
+   "sha": "ef3385bccb358a451e67bd5b1aae821e2cc36d80",
+   "commits": [
+    {
+     "sha": "1616273d9d313abbb7dd3985f0dd046c5769dca1",
+     "date": "2026-12-17T23:06:53-08:00",
+     "subject": "Only What You Import: say only what was measured (esbuild, namespace imports)",
+     "components": [],
+     "areas": [
+      "other",
+      "site"
+     ]
+    },
+    {
+     "sha": "c707d1f46fe312fdce5e5be5b2528782d7f3bad7",
+     "date": "2026-12-17T23:06:53-08:00",
+     "subject": "MCP 0.1.0-alpha.25: Only What You Import, as measured (esbuild, namespace imports)",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "5d1829b760671e7d080164f94075bb9d5ac459b5",
+     "date": "2026-12-17T23:38:02-08:00",
+     "subject": "Only What You Import: the size table says Vite, not \"Vite (or Rollup)\" (Rollup is untested)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "e0dc24ac13dc233c086f55ca0ed6d64cffbb0f23",
+     "date": "2026-12-17T23:38:02-08:00",
+     "subject": "MCP 0.1.0-alpha.26: Only What You Import's size table",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "e3eb71a7a92896ce9677dc24fdf065ed92b79b7b",
+     "date": "2026-12-17T23:40:25-08:00",
+     "subject": "SegmentedControl: variant=\"pills\", each choice its own pill",
+     "components": [
+      "SegmentedControl"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "ef3385bccb358a451e67bd5b1aae821e2cc36d80",
+     "date": "2026-12-17T23:40:30-08:00",
+     "subject": "MCP 0.1.0-alpha.27: SegmentedControl's pills",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.86",
+   "publishedAt": "2026-12-18T06:37:15.822Z",
+   "sha": "158f7f53431dcbfab5571cf359c539e2905e2c64",
+   "commits": [
+    {
+     "sha": "1daacf41207dbcc5cd75acee8b9096f5e615cb32",
+     "date": "2026-12-17T21:24:24-08:00",
+     "subject": "Docs deploy: write in the version a release published, without asking npm",
+     "components": [],
+     "areas": [
+      "ci",
+      "other",
+      "site"
+     ]
+    },
+    {
+     "sha": "f4ac63adede74d903c4f98657778eb6f6620162f",
+     "date": "2026-12-17T22:33:44-08:00",
+     "subject": "NURVUS in pieces: an ES-module build, so an app keeps only what it imports",
+     "components": [],
+     "areas": [
+      "ci",
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "158f7f53431dcbfab5571cf359c539e2905e2c64",
+     "date": "2026-12-17T22:33:44-08:00",
+     "subject": "MCP 0.1.0-alpha.24: the Only What You Import guide",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.85",
+   "publishedAt": "2026-12-18T04:53:07.615Z",
+   "sha": "bad9ff7d9a9cc2e03f91ae36189564fed7bdbde5",
+   "commits": [
+    {
+     "sha": "42d4dedbc3a292f468c9710d976e862a95951ac9",
+     "date": "2026-12-17T20:27:29-08:00",
+     "subject": "The stats-page trial's missing parts: PageHeader, SegmentedControl, chart colours, and more",
+     "components": [
+      "BarList",
+      "Grid",
+      "LineChart",
+      "PageHeader",
+      "Panel",
+      "SegmentedControl",
+      "Table"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "bad9ff7d9a9cc2e03f91ae36189564fed7bdbde5",
+     "date": "2026-12-17T20:27:43-08:00",
+     "subject": "MCP 0.1.0-alpha.23: PageHeader, SegmentedControl, the chart colours (33 roles), LineChart series, and what Panel, Table, Grid and BarList gained",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.84",
+   "publishedAt": "2026-12-18T04:23:28.460Z",
+   "sha": "8f55383907cd225865f6f2897cde8424c5696a8e",
+   "commits": [
+    {
+     "sha": "6941fdee0b820194a8fefb2f0fe81e18d6f2b492",
+     "date": "2026-12-17T20:20:07-08:00",
+     "subject": "ImageViewer: ImageFallback for a photo that can't be loaded",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "8f55383907cd225865f6f2897cde8424c5696a8e",
+     "date": "2026-12-17T20:20:07-08:00",
+     "subject": "MCP 0.1.0-alpha.22: ImageViewer's stand-in for a photo that can't be loaded",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.83",
+   "publishedAt": "2026-12-17T22:47:11.209Z",
+   "sha": "c1e47de0cc34bc4d631a1e1712dcece9df300ba8",
+   "commits": [
+    {
+     "sha": "ead581c19d9174aca7b357bd3573f8d313068fce",
+     "date": "2026-12-17T14:27:43-08:00",
+     "subject": "ImageFallback: a picture's stand-in when it can't be shown, and the image-off icon",
+     "components": [
+      "ImageFallback"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "c1e47de0cc34bc4d631a1e1712dcece9df300ba8",
+     "date": "2026-12-17T14:27:50-08:00",
+     "subject": "MCP 0.1.0-alpha.21: ImageFallback and the image-off icon",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.82",
+   "publishedAt": "2026-12-17T22:19:56.590Z",
+   "sha": "d425f0755c1ae523698735d90e9f3271dc8d39b4",
+   "commits": [
+    {
+     "sha": "d425f0755c1ae523698735d90e9f3271dc8d39b4",
+     "date": "2026-12-17T14:02:07-08:00",
+     "subject": "ColumnChart, LineChart: the top number inside the chart's box",
+     "components": [
+      "ColumnChart",
+      "LineChart"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.81",
+   "publishedAt": "2026-12-17T22:03:51.623Z",
+   "sha": "c03989381b28f9a5e07c8331be3f6d221a2567b2",
+   "commits": [
+    {
+     "sha": "54c185f2e8ff10707a2db19a6c4d352d890b1bbc",
+     "date": "2026-12-17T13:44:04-08:00",
+     "subject": "StatTile: one number and what it is, with ▲ or ▼ against the period before",
+     "components": [
+      "StatTile"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "ede5726c5d1cae9480f595899d5be59ddf077230",
+     "date": "2026-12-17T13:46:06-08:00",
+     "subject": "LineChart: a line through one value for each key, ColumnChart drawn as a line",
+     "components": [
+      "ColumnChart",
+      "LineChart"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "c03989381b28f9a5e07c8331be3f6d221a2567b2",
+     "date": "2026-12-17T13:46:33-08:00",
+     "subject": "MCP 0.1.0-alpha.20: StatTile and LineChart (Visualizations), and their docs pages",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.80",
+   "publishedAt": "2026-12-17T21:38:11.101Z",
+   "sha": "5fb5fc92dafa177456f0277fc8cf5befcf72c5ea",
+   "commits": [
+    {
+     "sha": "ca23e3ffeb4f3375b8480653e70ff36cbdfe27ad",
+     "date": "2026-12-17T13:34:52-08:00",
+     "subject": "ThemeSwatch, OptionCard media, and Patterns › Choose a Theme",
+     "components": [
+      "OptionCard",
+      "ThemeSwatch"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "5fb5fc92dafa177456f0277fc8cf5befcf72c5ea",
+     "date": "2026-12-17T13:34:52-08:00",
+     "subject": "MCP 0.1.0-alpha.19: Choose a Theme guide, ThemeSwatch, OptionCard media",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.79",
+   "publishedAt": "2026-12-17T18:40:43.558Z",
+   "sha": "8e9b00e29241041c8d2a873a430be78ce07cbb96",
+   "commits": [
+    {
+     "sha": "708f3d9fa9c5e0744337ecfab0eb774357e62070",
+     "date": "2026-12-17T09:57:18-08:00",
+     "subject": "Docs: the charts in a section of their own, Visualizations",
+     "components": [
+      "ColumnChart"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "7798f3e2ff79706ef131bc589ceafd5f053ec044",
+     "date": "2026-12-17T09:57:24-08:00",
+     "subject": "BarList: bars in a list, each as long as its value, its number at the tip",
+     "components": [
+      "BarList",
+      "ColumnChart"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "8e9b00e29241041c8d2a873a430be78ce07cbb96",
+     "date": "2026-12-17T10:21:31-08:00",
+     "subject": "MCP 0.1.0-alpha.18: BarList, and the charts under their own heading (Visualizations) with their new docs pages",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.78",
+   "publishedAt": "2026-12-17T18:26:35.456Z",
+   "sha": "5848f5b012a9aa5358b50f87067e9b837d71dc1e",
+   "commits": [
+    {
+     "sha": "7703a632cfa46041ec505fcb5741d1667cffa470",
+     "date": "2026-12-17T09:48:30-08:00",
+     "subject": "Themes: Paper and Newsprint, two light themes from WordMe.sh",
+     "components": [
+      "Anchor",
+      "ColumnChart",
+      "Heatmap"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "5848f5b012a9aa5358b50f87067e9b837d71dc1e",
+     "date": "2026-12-17T10:02:18-08:00",
+     "subject": "MCP 0.1.0-alpha.17: list_themes has Paper and Newsprint, nine themes in all",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.77",
+   "publishedAt": "2026-12-17T17:45:44.328Z",
+   "sha": "1b04996eb223594f6b1ebe6541a634d6cc035eda",
+   "commits": [
+    {
+     "sha": "702967ec26ff8e58d21b26ef578b9b6fd93d79a2",
+     "date": "2026-12-17T01:59:20-08:00",
+     "subject": "Docs: the front page comes in when it opens, the big name last",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "434773e8c09cb46b1af8ff29f845ed512c091dc9",
+     "date": "2026-12-17T09:23:55-08:00",
+     "subject": "Divider: the 'or' example's buttons span the column, with no block prop",
+     "components": [
+      "Divider"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "b435ada980c8a11de3b8e6af58025ff8826b3386",
+     "date": "2026-12-17T09:27:29-08:00",
+     "subject": "Themes: setTheme('system') follows the device, in the package itself",
+     "components": [],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "1b04996eb223594f6b1ebe6541a634d6cc035eda",
+     "date": "2026-12-17T09:27:29-08:00",
+     "subject": "MCP 0.1.0-alpha.16: setTheme('system') in Applying a Theme, and Divider's 'or' example without the block prop",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.76",
+   "publishedAt": "2026-12-17T10:12:55.152Z",
+   "sha": "f5fe8fba5b9f54c3e9be52cfc1302ff22617f0d4",
+   "commits": [
+    {
+     "sha": "050f206a87f75b0bcbc12083436b59f1f32ee348",
+     "date": "2026-12-16T09:10:32-08:00",
+     "subject": "Docs: the front page's hero buttons in Title Case, Get Started and Browse Components",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "94a0e57fb110b35a03eb0c666dc92d92f7309d12",
+     "date": "2026-12-16T09:20:09-08:00",
+     "subject": "Docs: Foundations > Spacing and Sizes, every component part's height, padding, gap and corners as drawn, and each number off the scale with its reason",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "73cf1eac2494a730193e34825d0c8aa808d7ecae",
+     "date": "2026-12-16T09:20:13-08:00",
+     "subject": "MCP: Spacing and Sizes among the guides",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "80efa3d638638f38e0af5383a3fe06e9f409814a",
+     "date": "2026-12-16T09:20:13-08:00",
+     "subject": "MCP 0.1.0-alpha.13: Spacing and Sizes, every component part's height, padding, gap and corners, and each number off the scale with its reason",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "2e536a08ca829a1dc25b7175e3c516c3a7b53573",
+     "date": "2026-12-16T09:36:21-08:00",
+     "subject": "Docs: Spacing and Sizes, \"On this page\" lists only its own sections, and each table fits a desk's column",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "9f7063aabbc42c23a8c8b431757c0f426ef35c49",
+     "date": "2026-12-16T09:57:06-08:00",
+     "subject": "Docs: the footer's motion button in Title Case, Pause Motion / Play Motion",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "56b9845b298d631de230d129a87b75f0c881dc60",
+     "date": "2026-12-16T09:57:06-08:00",
+     "subject": "MCP 0.1.0-alpha.14: the Brand guide names the motion button Pause Motion, in Title Case",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "9a7397d152bd7aaa00570632141fe581ead90a04",
+     "date": "2026-12-16T23:16:22-08:00",
+     "subject": "Docs: Day / Night starts from the device's Light / Dark setting and follows it until you pick",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "c32c4873fe6432bf1bef80167fd4c15b34fa126a",
+     "date": "2026-12-16T23:41:11-08:00",
+     "subject": "Docs: the header's version label is written in at build time, so it shows with the header",
+     "components": [],
+     "areas": [
+      "ci",
+      "site"
+     ]
+    },
+    {
+     "sha": "b8f8904ec01968fefbfa3b9799f3dad4abc7d6db",
+     "date": "2026-12-17T00:22:16-08:00",
+     "subject": "Docs: the header's version label stays empty when npm can't be reached",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "d2e46d094a362e58b2453394a4b3f9e3a8a8a1c8",
+     "date": "2026-12-17T01:38:39-08:00",
+     "subject": "Docs: the tab shows the page's own name from the first moment",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "0411f7e059706ac3a7a5c6769d4a3426bd4dcce7",
+     "date": "2026-12-17T01:54:54-08:00",
+     "subject": "ColumnChart: a column for each key as tall as its value, from johnyagiz.dev's stats page",
+     "components": [
+      "ColumnChart"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "f5fe8fba5b9f54c3e9be52cfc1302ff22617f0d4",
+     "date": "2026-12-17T02:06:33-08:00",
+     "subject": "MCP 0.1.0-alpha.15: ColumnChart, a column for each key as tall as its value (from johnyagiz.dev's stats page)",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.75",
+   "publishedAt": "2026-12-16T11:17:22.491Z",
+   "sha": "fcf663b81cf257c67ce6a6c0c0ad9d2a8eb6d09e",
+   "commits": [
+    {
+     "sha": "bebb04fa851bc15eb937169a3fc9ad548b07077f",
+     "date": "2026-12-16T03:00:18-08:00",
+     "subject": "Button: the primary in ink, type=\"primary\" tone=\"ink\": the text color with the page's color for its words, black on a light theme, white on a dark one",
+     "components": [
+      "Badge",
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "41ef72b87fe7770d97088726973c2c7d756effa9",
+     "date": "2026-12-16T03:00:18-08:00",
+     "subject": "Docs: the front page's hero as John set it on the test card, the title from before and NURVUS's own Get started and Browse components",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "fcf663b81cf257c67ce6a6c0c0ad9d2a8eb6d09e",
+     "date": "2026-12-16T03:00:18-08:00",
+     "subject": "MCP 0.1.0-alpha.12: Button's primary in ink (tone=\"ink\") and the front page's hero with NURVUS's own buttons",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.74",
+   "publishedAt": "2026-12-16T08:39:52.113Z",
+   "sha": "ac10060a5520c122305702223417f1942e3fc472",
+   "commits": [
+    {
+     "sha": "ec878a1dbe37e3e63adc7a98d8f59494780beb43",
+     "date": "2026-12-16T00:27:18-08:00",
+     "subject": "Anchor: \"On this page\" a step lighter than its rows, in text-subtle; Apollo White's text-subtle #646B7B, Tokyo Neon's #868DAD (from FieldRun)",
+     "components": [
+      "Anchor"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "ac10060a5520c122305702223417f1942e3fc472",
+     "date": "2026-12-16T00:35:57-08:00",
+     "subject": "MCP 0.1.0-alpha.11: Anchor's lighter heading and the new text-subtle in Apollo White and Tokyo Neon",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.73",
+   "publishedAt": "2026-12-16T07:25:08.750Z",
+   "sha": "000f2d82ed04cc8f8ab7d95199e5d2d4c3e9eb3e",
+   "commits": [
+    {
+     "sha": "07680612277a84c43c895d5f74f8ebda304758d6",
+     "date": "2026-12-15T22:34:56-08:00",
+     "subject": "Docs: Pause motion moves from the header to the footer, at the end of every page",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "5343abcc3a632e4521454fad3e622a9893e67b4a",
+     "date": "2026-12-15T22:49:55-08:00",
+     "subject": "Heatmap: months of days shaded by how much falls on each, GitHub's contribution graph a month at a time (from FieldRun)",
+     "components": [
+      "Heatmap"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "000f2d82ed04cc8f8ab7d95199e5d2d4c3e9eb3e",
+     "date": "2026-12-15T23:19:43-08:00",
+     "subject": "MCP 0.1.0-alpha.10: Heatmap, a calendar heat map like GitHub's contribution graph",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.72",
+   "publishedAt": "2026-12-16T03:30:33.836Z",
+   "sha": "daa0ad1afdcb231eb14d7fd3c12d8d77b3ed2128",
+   "commits": [
+    {
+     "sha": "d71cea90f2c28cd83b00e07ca391d152a2e1f89e",
+     "date": "2026-12-15T18:41:45-08:00",
+     "subject": "Calendar: a month wherever seven days of 44 fit, a phone's too; narrower, the week",
+     "components": [
+      "Calendar"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "25c831e5a45e173ea38ab43bab76ad69b60737da",
+     "date": "2026-12-15T18:43:32-08:00",
+     "subject": "Calendar: red means overdue, and only that; the grey under the pointer is not a mark",
+     "components": [
+      "Calendar"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "8a79c9f4c8c4fd1c5ce8709b4f2918505f3e578a",
+     "date": "2026-12-15T18:45:53-08:00",
+     "subject": "Calendar: a key under the grid, in the page's words (legend)",
+     "components": [
+      "Calendar"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "d6fda871b41dab4f787220294eaef8e72477c1b8",
+     "date": "2026-12-15T19:04:43-08:00",
+     "subject": "Table: a column's header sorts it; again turns it round, a third time the rows as given",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "daa0ad1afdcb231eb14d7fd3c12d8d77b3ed2128",
+     "date": "2026-12-15T19:27:15-08:00",
+     "subject": "MCP 0.1.0-alpha.9: Calendar fits the month to its width, red is overdue only, a key; Table sorts by a column",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.71",
+   "publishedAt": "2026-12-16T02:26:08.748Z",
+   "sha": "7a644454f9a257c6cbf8e4921bbae222a7ea1d87",
+   "commits": [
+    {
+     "sha": "a74de0679653208a9b13d1f96fc0577e66a8b5a4",
+     "date": "2026-12-15T17:49:40-08:00",
+     "subject": "Docs: the front page's hero in two columns again, the brief's words on the left, Hello world on the right",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "359278d02a07335825c56158f626a635ff9ab013",
+     "date": "2026-12-15T17:53:47-08:00",
+     "subject": "Menu: a section folds in 0.3s, the time its chevron takes to turn, so the two finish together",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "7a644454f9a257c6cbf8e4921bbae222a7ea1d87",
+     "date": "2026-12-15T18:23:36-08:00",
+     "subject": "MCP 0.1.0-alpha.8: Menu folds in 0.3s, with its chevron",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.70",
+   "publishedAt": "2026-12-15T21:16:49.114Z",
+   "sha": "bdba2607feb975baec1640c506c3f13cb61989d4",
+   "commits": [
+    {
+     "sha": "749bb3c22b25e4372d8a8e354bcbb6a1b44649f0",
+     "date": "2026-12-15T12:21:21-08:00",
+     "subject": "Anchor: a row with keyboard focus keeps the blue wash under its ring",
+     "components": [
+      "Anchor"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "9c8bec2b58c819ff69a8766e92b81a243b4a3d54",
+     "date": "2026-12-15T12:35:04-08:00",
+     "subject": "Docs: the front page's hero is John's brief, word for word; Pause motion in the header on every page",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "689fdf237578c851ea05a59af4ecc9dd523b87ef",
+     "date": "2026-12-15T12:48:04-08:00",
+     "subject": "Skeleton: where something will be while it loads, a block the size of what comes; three looks, combined (the default), sheen and pulse (from FieldRun)",
+     "components": [
+      "Skeleton"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "d80a9ef4e77e9efc01fae2d9b8775a591c93b3ab",
+     "date": "2026-12-15T12:48:11-08:00",
+     "subject": "Docs: Patterns > Loading, published: a page skeleton at once, kept at least 400 ms, then the page fades in over 300 ms; or a big Loader",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "fa1a652f41fcea4a1b90324b9c13744350412721",
+     "date": "2026-12-15T12:48:11-08:00",
+     "subject": "MCP: Loading among the guides",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "bdba2607feb975baec1640c506c3f13cb61989d4",
+     "date": "2026-12-15T13:13:46-08:00",
+     "subject": "MCP 0.1.0-alpha.7: Skeleton (combined, sheen, pulse), the Loading guide, Anchor's keyboard-focus wash",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.69",
+   "publishedAt": "2026-12-15T18:56:17.045Z",
+   "sha": "9f54426d82e8712d19ca6e20f11865a312cc255a",
+   "commits": [
+    {
+     "sha": "f10fbcd6a7d6877896b05d277498c1132f719aa3",
+     "date": "2026-12-15T10:13:21-08:00",
+     "subject": "Anchor: the end dots are never lit, and the row being read has no wash at rest (a ghost button)",
+     "components": [
+      "Anchor"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "68acfc47bc30ccf500d6b579fb5a181a986536e6",
+     "date": "2026-12-15T10:13:26-08:00",
+     "subject": "Timeline: a thread's every entry has its line; a day's last stops at its last words (FieldRun's line)",
+     "components": [
+      "Timeline"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "31ec9db13e4d5182af8b8805d8892fe0cfc5a30c",
+     "date": "2026-12-15T10:29:15-08:00",
+     "subject": "Docs: Measured, a component drawn with its spaces and sizes read from the page (Sheet's list of actions, Anchor)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "9f54426d82e8712d19ca6e20f11865a312cc255a",
+     "date": "2026-12-15T10:52:08-08:00",
+     "subject": "MCP 0.1.0-alpha.6: Anchor's end dots never lit and no wash at rest; Timeline's line beside a day's last entry",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.68",
+   "publishedAt": "2026-12-15T09:55:13.935Z",
+   "sha": "f7debb1e7a0eaeed54c1b4304a370fd9daddded1",
+   "commits": [
+    {
+     "sha": "fa2c3781b49c883c343bd6b9d1cfe4ad34d6c766",
+     "date": "2026-12-13T21:45:00-08:00",
+     "subject": "Docs: Shot List, FieldRun's capture flows (first visit, part done, uploading, sent back, review and send; phone and desk)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "646a75ab9b1be7743f9942e8a813495393fec5a7",
+     "date": "2026-12-15T01:20:50-08:00",
+     "subject": "Docs: the front page's ticks are React, Respawn, TypeScript, Accessible, AI-ready",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "dc1d9914d5fd8bd5a3410fe62d4b3c445bf9009c",
+     "date": "2026-12-15T01:29:11-08:00",
+     "subject": "Menu: an icon at a row's start, a hairline above a section, a group's label in its own words; the Account Menu example (from FieldRun)",
+     "components": [
+      "Dropdown",
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "bd922b34d0a25c80e939aba9570f07c91ad24a51",
+     "date": "2026-12-15T01:29:11-08:00",
+     "subject": "Anchor: the row being read takes an even wash and a short accent bar; rows 2 apart; a long title wraps to two lines",
+     "components": [
+      "Anchor"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "c79b17670582c9c9394e483942f627336fc0d0d0",
+     "date": "2026-12-15T01:30:32-08:00",
+     "subject": "MCP: Shot List among the guides",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "ec5494e550af3a1362cac7779b7baf7207dfa8cc",
+     "date": "2026-12-15T01:37:22-08:00",
+     "subject": "MCP 0.1.0-alpha.5: Shot List; Menu's icons, its hairline between sections and the Account Menu; Anchor's wash and short bar",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "7681f81b6d28dfd9f4f9db07b01c2ec2162ff467",
+     "date": "2026-12-15T01:37:53-08:00",
+     "subject": "Sheet: on a server (no document) it draws nothing, so a page holding one renders there (the Shot List guide for @nurvus/mcp)",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "f7debb1e7a0eaeed54c1b4304a370fd9daddded1",
+     "date": "2026-12-15T01:40:08-08:00",
+     "subject": "Menu: a group's label is in its own words only where its rows have icons; without them it stays in capitals",
+     "components": [
+      "Menu"
+     ],
+     "areas": [
+      "package"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.67",
+   "publishedAt": "2026-12-15T08:00:50.444Z",
+   "sha": "e65e5da7e1d6bb17310f797552c944b9e344f668",
+   "commits": [
+    {
+     "sha": "8d481b2770bdeabbbc99ea22c98dd354f8484116",
+     "date": "2026-12-14T20:13:15-08:00",
+     "subject": "Docs: heights from the golden ratio (Spacing, Anchor's row); a label or heading that asks a question is sentence case (Button) (from FieldRun)",
+     "components": [
+      "Anchor",
+      "Button"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "7933f52cb8976fe3599ff4672ecf68489584d0da",
+     "date": "2026-12-14T21:57:53-08:00",
+     "subject": "Docs: Foundations > Proportion, the golden ratio and the grid's own ratios (from FieldRun)",
+     "components": [
+      "Anchor"
+     ],
+     "areas": [
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "614320f944b948197313c744ac986a3ae85b4d46",
+     "date": "2026-12-14T22:12:23-08:00",
+     "subject": "Docs: Patterns > Add Slot, the dashed \"+\" after a row of pictures (from FieldRun)",
+     "components": [
+      "DropZone"
+     ],
+     "areas": [
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "e626004f82ed31351d2865fc6ba73b9192948f19",
+     "date": "2026-12-14T22:32:11-08:00",
+     "subject": "Menu, Dropdown: the chevron is the wings, Ant Design's submenu arrow (from FieldRun)",
+     "components": [
+      "Dropdown",
+      "Menu",
+      "Select"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "e65e5da7e1d6bb17310f797552c944b9e344f668",
+     "date": "2026-12-14T23:48:13-08:00",
+     "subject": "MCP 0.1.0-alpha.4: Proportion; Add Slot; the wings on Menu and Dropdown",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.66",
+   "publishedAt": "2026-12-14T03:46:03.337Z",
+   "sha": "505befdd1f188088739d9d4d730db39f1d94a9ba",
+   "commits": [
+    {
+     "sha": "517287fc91cd331f1433fe63ee28fe9c689aeac4",
+     "date": "2026-12-12T13:37:41-08:00",
+     "subject": "MCP 0.1.0-alpha.2: today's docs for coding agents (one verb for one action, A Status Card, a notice's row)",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "71610476813bdbb24ca09366687bb37c79b3b304",
+     "date": "2026-12-13T19:42:48-08:00",
+     "subject": "Anchor: the end dots 6 across, as a Timeline event's dot (was 4.5); Table: A Row of Actions on Each File (from FieldRun)",
+     "components": [
+      "Table"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "98abdd557a0006da897d4e822f3d7e0e1d2ec329",
+     "date": "2026-12-13T19:42:48-08:00",
+     "subject": "Docs: a Changelog page (what each release changed, its commits and components); example code hidden until Show Code; a component page leads with its first example",
+     "components": [],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "6fe7f95dc4891159652f5af389ca152f290f2072",
+     "date": "2026-12-13T19:42:48-08:00",
+     "subject": "Island: the page's decision, floating over the foot of the page; the main action and who it waits on at the start, a second action at the right end (from FieldRun)",
+     "components": [
+      "Island"
+     ],
+     "areas": [
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "505befdd1f188088739d9d4d730db39f1d94a9ba",
+     "date": "2026-12-13T19:43:05-08:00",
+     "subject": "MCP 0.1.0-alpha.3: Island; Anchor's end dots; Table's row of actions on each file",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
    "version": "0.1.0-alpha.65",
    "publishedAt": "2026-12-12T20:57:25.954Z",
    "sha": "aea2723ec3d8825c75440439c24b0ceb7d2ad43f",
@@ -298,7 +5278,6 @@
       "Select",
       "Sheet",
       "Sidebar",
-      "SkeletonRow",
       "Stack",
       "SummaryRow",
       "Table",
@@ -926,7 +5905,6 @@
       "Select",
       "Sheet",
       "Sidebar",
-      "SkeletonRow",
       "Stack",
       "SummaryRow",
       "Table",
@@ -1271,7 +6249,6 @@
       "Divider",
       "OptionCard",
       "Sheet",
-      "SkeletonRow",
       "SummaryRow",
       "ToastHost"
      ],
