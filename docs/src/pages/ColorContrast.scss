@@ -1,0 +1,284 @@
+// Color Contrast. Theme roles only; the bars and samples get their colors inline.
+
+.bc p { max-width: 72ch; }
+
+.bc-key {
+  margin-bottom: 24px;
+
+  ul { margin: 0; padding-left: 20px; }
+  li { max-width: 80ch; font-size: 14px; line-height: 22px; color: var(--nv-text-muted); }
+  li + li { margin-top: 8px; }
+  strong { color: var(--nv-text); font-weight: 600; }
+}
+
+.bc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.bc-status { font-size: 14px; line-height: 20px; color: var(--nv-text-muted); }
+
+.bc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 16px;
+}
+
+.bc-banner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bc-h2 {
+  margin: 0 0 8px;
+  font-size: var(--nv-type-title-size);
+  line-height: var(--nv-type-title-line);
+  font-weight: var(--nv-type-title-weight);
+}
+
+.bc-h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+
+.bc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.bc-rows { display: grid; gap: 8px; margin: 16px 0; }
+
+.bc-row {
+  display: grid;
+  grid-template-columns: 136px minmax(48px, 1fr) 56px 56px;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.bc-row-name { color: var(--nv-text-muted); }
+.bc-row-rule { display: block; font-size: 12px; line-height: 16px; color: var(--nv-text-subtle); }
+.bc-row-value { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.bc-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--nv-text) 8%, transparent);
+}
+
+.bc-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+}
+
+.bc-bar-tick {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--nv-text);
+
+  // The stricter level: shorter and dashed, told from the required tick by its shape.
+  &[data-level="aaa"] {
+    top: -2px;
+    bottom: -2px;
+    background: repeating-linear-gradient(to bottom, var(--nv-text-muted) 0 2px, transparent 2px 4px);
+  }
+}
+
+.bc-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--nv-success);
+
+  &[data-pass="false"] { color: var(--nv-danger); }
+  svg { width: 16px; height: 16px; flex: none; }
+}
+
+.bc-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 12px;
+}
+
+.bc-color {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+
+  .nurvus.text-field { flex: 1; min-width: 0; }
+  input[type="text"] { font-family: var(--nv-font-mono); font-variant-ligatures: none; }
+}
+
+// 32 square, the small field's height, lined up with the box under the label (20 + 4).
+.bc-swatch {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-top: 24px;
+  padding: 0;
+  border: 1px solid var(--nv-border-strong);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+
+  &::-webkit-color-swatch-wrapper { padding: 3px; }
+  &::-webkit-color-swatch { border: 0; border-radius: 4px; }
+  &::-moz-color-swatch { border: 0; border-radius: 4px; }
+  &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+}
+
+.bc-section { margin-top: 32px; }
+.bc-values { margin-top: 24px; }
+
+.bc-css {
+  margin: 12px 0 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  background: var(--nv-surface);
+  font: 13px/20px var(--nv-font-mono);
+
+  &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+}
+
+@media (max-width: 480px) {
+  .bc-row { grid-template-columns: 1fr 56px 56px; }
+  .bc-row-name { grid-column: 1 / -1; }
+}
+
+// The tester.
+.cc-test { display: grid; gap: 16px; }
+
+// Lined up from the top, under a field's label (20 + 4), so a field's error opening under it moves nothing beside it.
+.cc-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px 24px;
+
+  .bc-color { width: 168px; }
+}
+
+.cc-on { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+.cc-on > .segmented-control, .cc-buttons { margin-top: 24px; }
+.cc-buttons { display: flex; gap: 8px; margin-left: auto; }
+
+.cc-summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+.cc-ratio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  p { margin: 0; min-width: 0; font-size: 14px; line-height: 20px; color: var(--nv-text-muted); overflow-wrap: anywhere; }
+}
+
+.cc-ratio-number { font-size: 24px; line-height: 32px; font-weight: 600; color: var(--nv-text); font-variant-numeric: tabular-nums; }
+
+.cc-chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--nv-border-strong);
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.cc-uses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    padding: 0 12px 0 8px;
+    border: 1px solid var(--nv-success);
+    border-radius: 14px;
+    background: var(--nv-bg);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--nv-text);
+  }
+  // A failed use: a dashed edge and struck-through words as well as the mark and the red.
+  li[data-pass="false"] { border-color: var(--nv-danger); border-style: dashed; color: var(--nv-text-muted); text-decoration: line-through; }
+  svg { flex: none; width: 16px; height: 16px; color: var(--nv-success); }
+  li[data-pass="false"] svg { color: var(--nv-danger); }
+}
+
+.cc-css {
+  margin: 0;
+  overflow-x: auto;
+  font: 13px/20px var(--nv-font-mono);
+  color: var(--nv-text-muted);
+
+  &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+}
+
+.cc-sample {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 16px 24px;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid var(--nv-border);
+}
+
+.cc-stage {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+  padding: 16px;
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  min-width: 0;
+
+  p { margin: 0; max-width: none; }
+}
+
+.cc-measures { display: grid; gap: 8px; min-width: 0; }
+.cc-h4 { margin: 0; font-size: 14px; line-height: 20px; font-weight: 600; }
+.cc-note { margin: 0; font-size: 12px; line-height: 16px; color: var(--nv-text-muted); }
+.cc-measures .bc-row { grid-template-columns: minmax(136px, 1fr) minmax(48px, 1fr) 64px 56px; }
+
+.cc-icons { display: inline-flex; align-items: center; gap: 24px; }
+.cc-buttons-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cc-wide { flex: 1; min-width: 0; }
+.cc-pair { display: grid; gap: 8px; }
+// A drawing of a state (hovered, pressed, focused): the real button, not pressable here.
+.cc-fixed, .cc-ring { display: inline-flex; pointer-events: none; }
+.cc-ring { border-radius: 10px; outline: 2px solid; outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .cc-sample { grid-template-columns: minmax(0, 1fr); }
+  .cc-buttons { margin-left: 0; }
+}
+
+@media (max-width: 480px) {
+  .cc-measures .bc-row { grid-template-columns: 1fr 64px 56px; }
+}

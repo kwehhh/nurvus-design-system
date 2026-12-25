@@ -67,7 +67,7 @@ export function navSections(framework = 'react') {
       items: [
         { name: 'Applying a Theme', href: href('Themes', 'Applying a theme'), hint: 'Default, switching, loading, nesting' },
         { name: 'Theme Studio', href: href('Themes', 'Theme Studio'), hint: 'Make a theme from your brand colors' },
-        { name: 'Banner Contrast', href: href('Themes', 'Banner contrast'), hint: 'The four Callout tones, measured; try your own colors' },
+        { name: 'Color Contrast', href: href('Themes', 'Color contrast'), hint: 'Test a color as text, a graphic, a control and an input; the four banners' },
         { name: 'Accessibility Report', href: href('Themes', 'Accessibility report'), hint: 'Every contrast pair, every theme' },
         ...themes.map((t, i) => ({ name: t.name, href: href('Themes', t.name), hint: t.keywords, divider: i === 0 })),
       ],
