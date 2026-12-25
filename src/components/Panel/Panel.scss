@@ -11,8 +11,9 @@
   box-shadow: raised();
 
   // Outline: white with a hairline in a light theme, the raised card in a dark one (--nv-raised), as Button's outline:
-  // for panels on a tinted page, or panels that hold grey parts. A bevelled theme keeps its window face.
-  &[data-variant="outline"] { background: face(var(--nv-raised, var(--nv-surface))); }
+  // for panels on a tinted page, or panels that hold grey parts. A bevelled theme keeps its window face. A fill, the
+  // app's own colour, comes first here too (as in React Native).
+  &[data-variant="outline"] { background: var(--panel-fill, face(var(--nv-raised, var(--nv-surface)))); }
 
   .panel-body {
     padding: $--space--16;
@@ -92,6 +93,9 @@
 
     &:hover { background-color: color-mix(in srgb, var(--nv-text) 6%, var(--panel-fill, var(--nv-surface))); }
     &:has(> .panel-press:active) { background-color: color-mix(in srgb, var(--nv-text) 12%, var(--panel-fill, var(--nv-surface))); }
+    // An outline card washes from its own white (--nv-raised), not from the surface's grey.
+    &[data-variant="outline"]:hover { background-color: color-mix(in srgb, var(--nv-text) 6%, var(--panel-fill, var(--nv-raised, var(--nv-surface)))); }
+    &[data-variant="outline"]:has(> .panel-press:active) { background-color: color-mix(in srgb, var(--nv-text) 12%, var(--panel-fill, var(--nv-raised, var(--nv-surface)))); }
     &:has(> .panel-press:focus-visible) {
       outline: 2px solid var(--nv-accent);
       outline-offset: 2px;
