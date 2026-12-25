@@ -242,6 +242,7 @@
       "name": "Grow from the button",
       "used": [
         "Dropdown",
+        "Select",
         "nurvus-pop-in",
         "nurvus-pop-out"
       ],

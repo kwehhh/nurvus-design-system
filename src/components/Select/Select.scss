@@ -1,7 +1,8 @@
 @import "../../styles/variables.scss";
+@import "../../styles/motion.scss";
 
 // Pick one value: a button and the list it opens. The list stays in the page
-// (the button's aria-controls points at it) and fades and slides in.
+// (the button's aria-controls points at it) and grows out of its button as a Dropdown's popup does (motion.json: dropdown).
 $select-speed: 0.12s;
 
 .#{$cls-prefix}.select {
@@ -100,9 +101,10 @@ $select-speed: 0.12s;
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-0.25rem) scale(0.98);
+    // From 65% of its size, from the corner it hangs from; closed, this is where it leaves to, in the leaving time.
+    transform: scale($motion-dropdown-show-from-scale);
     transform-origin: top left;
-    transition: opacity $select-speed ease, transform $select-speed ease, visibility 0s $select-speed;
+    transition: opacity $motion-dropdown-hide-duration $motion-dropdown-hide-easing, transform $motion-dropdown-hide-duration $motion-dropdown-hide-easing, visibility 0s $motion-dropdown-hide-duration;
   }
 
   &[data-align="end"] .select-list { left: auto; right: 0; transform-origin: top right; }
@@ -111,7 +113,7 @@ $select-speed: 0.12s;
     opacity: 1;
     visibility: visible;
     transform: none;
-    transition: opacity $select-speed ease, transform $select-speed ease, visibility 0s 0s;
+    transition: opacity $motion-dropdown-show-duration $motion-dropdown-show-easing, transform $motion-dropdown-show-duration $motion-dropdown-show-easing, visibility 0s 0s;
   }
 
   .select-group + .select-group,

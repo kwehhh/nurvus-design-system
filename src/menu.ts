@@ -71,11 +71,16 @@ function actionsKeydown(event: KeyboardEvent, menu: HTMLElement): boolean {
   return true;
 }
 
+/** Whether a row can be given focus: a link, a button, or anything given a tabindex. */
+const takesFocus = (row: Element): boolean => row.matches('a[href], button:not([disabled]), [tabindex]');
+
 function navKeydown(event: KeyboardEvent, nav: HTMLElement): boolean {
   if (event.shiftKey) return false;
   const target = event.target as HTMLElement;
   const rows = Array.from(nav.querySelectorAll<HTMLElement>('.menu-title, .menu-item'))
-    .filter((row) => !row.closest('.menu-section[data-open="false"] .menu-items'));
+    .filter((row) => !row.closest('.menu-section[data-open="false"] .menu-items'))
+    // A title that is words only (a section's label, not a link or a button) takes no focus: the arrows pass over it.
+    .filter(takesFocus);
   if (!rows.length) return false;
   // The section or nested group the key was pressed in (its own heading, or a row of its list).
   const section = target.closest<HTMLElement>('.menu-section');
@@ -105,7 +110,7 @@ function navKeydown(event: KeyboardEvent, nav: HTMLElement): boolean {
       break;
     case 'ArrowLeft':
       if (!section) return false;
-      if (!onHeading) focus(title);
+      if (!onHeading) { if (!title || !takesFocus(title)) return false; focus(title); }
       else if (isOpen) toggle();
       else if (outer) focus(outer.querySelector(':scope > .menu-heading .menu-title'));
       break;
