@@ -52,7 +52,7 @@ export type { ModalProps, ModalSize } from './Modal';
 export { default as Callout, CALLOUT_ICON } from './Callout';
 export type { CalloutProps, CalloutTone } from './Callout';
 export { default as Link } from './Link';
-export type { LinkProps } from './Link';
+export type { LinkProps, LinkTone } from './Link';
 export { default as SegmentedControl } from './SegmentedControl';
 export type { SegmentedControlOption, SegmentedControlProps, SegmentedControlSize, SegmentedControlVariant } from './SegmentedControl';
 export { default as Select } from './Select';

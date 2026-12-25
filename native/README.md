@@ -70,7 +70,7 @@ The props are the web's, except where a phone has no such thing:
 | `onClick` | `onPress` |
 | `<Text as="h2">` | `<Text role="heading">` (a phone has no elements, and its screen reader no heading levels) |
 | `href`, `target`, `rel`, `htmlType` (Button) | none: open a link in `onPress` (`Linking.openURL`) |
-| A `Link`'s `href` and `onClick` | the same `href`, opened with `Linking` after `onPress` (call `event.preventDefault()` there to go to a screen of the app yourself); `target` and `rel` none: a link out of the app opens the browser |
+| A `Link`'s `href` and `onClick` | the same `href`, opened with `Linking` after `onPress` (call `event.preventDefault()` there to go to a screen of the app yourself); `target` and `rel` none: a link out of the app opens the browser (`external` adds the mark, and on the web a new tab) |
 | `className` | none: `style` takes React Native styles |
 | words straight in a `Layout` | words in a `Text` (React Native draws words only inside one) |
 | `style={ { whiteSpace: 'nowrap', textOverflow: 'ellipsis' } }` | `numberOfLines={ 1 }` on the Text |

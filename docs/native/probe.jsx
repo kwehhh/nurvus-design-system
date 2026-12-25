@@ -212,6 +212,11 @@ const CASES = [
   ['Text with a Link', (L) => <L.Text { ...para(L) } variant="body"><L.Link href="#/Components/Link">Link on Me</L.Link></L.Text>],
   ['Text with a Link in a sentence', (L) => <L.Text { ...para(L) } variant="body">New here? <L.Link href="#/sign-up">Create an account</L.Link> to keep them.</L.Text>, { deep: true }],
   ['Text caption with a Link', (L) => <L.Text { ...para(L) } variant="caption" tone="muted">Remembered it? <L.Link href="#/sign-in">Sign in</L.Link></L.Text>, { deep: true }],
+  // Its danger tone, not available, an icon before the words and the external mark after them.
+  ['Text with a danger Link', (L) => <L.Text { ...para(L) } variant="body"><L.Link href="#/account" tone="danger">Delete Account</L.Link></L.Text>],
+  ['Text with a disabled Link', (L) => <L.Text { ...para(L) } variant="body"><L.Link href="#/export" disabled>Export</L.Link></L.Text>],
+  ['Text with an icon Link', (L) => <L.Text { ...para(L) } variant="body"><L.Link href="#/files" icon="download">Download</L.Link></L.Text>, { deep: true }],
+  ['Text with an external Link', (L) => <L.Text { ...para(L) } variant="body"><L.Link href="https://example.com" external>Read the guide</L.Link></L.Text>, { deep: true }],
   // Callout: every tone, a title and an action, dismissible (its close button looked inside), a Link in its words. As
   // wide as the column: a maxWidth would differ by its padding and edge (34), as this page leaves the web's box
   // content-box (the docs and WordMe.sh make every box border-box, as React Native's are).
