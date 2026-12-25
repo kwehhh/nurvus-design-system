@@ -74,6 +74,18 @@ export const COMPONENT_A11Y = {
     },
     note: 'Not a control: it rides on the button or icon it belongs to, which carries the target and the focus. With animate, the digits that roll are drawn over the number and hidden from screen readers, which read it once; with prefers-reduced-motion the number is simply the new one (2.3.3).',
   },
+  CopyField: {
+    meets: {
+      '1.3.1': 'The label is a <label for> the field, and the hint is tied to it with aria-describedby, as a TextField\'s.',
+      '1.4.1': 'That it was copied is said by the icon (a check) and the button\'s name (Copied), not by a color.',
+      '2.1.1': 'The field and its button are two Tab stops; Enter or Space on the button copies. The text can be selected with the keys.',
+      '2.2.1': 'Copied goes after 1.5 seconds; nothing is lost when it does, and pressing again copies again.',
+      '2.5.8': 'The button is 24 or more to press inside every size of field.',
+      '4.1.2': 'The button is named for what it does ("Copy the link"), then "Copied".',
+      '4.1.3': 'A status region says "Copied" once when the text reaches the clipboard, without moving focus.',
+    },
+    note: 'Read-only, not disabled: the value keeps its contrast, is in the Tab order and is read by screen readers.',
+  },
   RollingNumber: {
     meets: {
       '1.3.1': 'The value is one piece of plain text in the line it belongs to; the rolling digits drawn over it are hidden from screen readers (aria-hidden), so the number is read once, whole.',

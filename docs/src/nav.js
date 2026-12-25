@@ -107,6 +107,10 @@ export function navSections(framework = 'react') {
         { name: 'Add Slot', href: href('Patterns', 'Add slot'), hint: 'A dashed + the size of a thumbnail, right after the pictures it adds to' },
         // 19 Dec 2026 (John, of the header switch's ring while held: "the line that goes around the button is perfect!! add this as a button or pattern").
         { name: 'Press and Hold', href: href('Patterns', 'Press and hold'), hint: 'A second action on the same button, held 1 s: a ring fills round it; never the only way' },
+        { name: 'Copy Field', href: href('Patterns', 'Copy field'), hint: 'A link or code to take away: read-only, the copy button inside the field, Copied for 1.5 s' },
+        { name: 'Expand From Origin', href: href('Patterns', 'Expand from origin'), hint: 'A panel grows out of the card that was pressed and shrinks back into it' },
+        { name: 'Float Up', href: href('Patterns', 'Float up'), hint: 'Content rises 28px into place as it fades in, once: sections scrolled to, a tab’s content' },
+        { name: 'Popup From Its Button', href: href('Patterns', 'Popup from its button'), hint: 'A menu or popover grows from 65% out of its button and shrinks back; not a Tooltip' },
         // 17 Dec 2026 (John, of WordMe.sh's account panel: "this is very help.. can you add this pattern to NURVUS").
         { name: 'Choose a Theme', href: href('Patterns', 'Choose a theme'), hint: 'Each theme drawn in its own colors, Surprise me, and what happens' },
         // 18 Dec 2026 (John, of WordMe.sh's account panel: "this is a really cool structure... please include on NURVUS").

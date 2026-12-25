@@ -237,31 +237,34 @@
     }
   },
   "dropdown": {
-    "about": "A Dropdown's popup fades in, drops 4px into place and grows from 98% of its size, from the corner it hangs from, in 0.15s; it leaves the same way. When the device asks for less motion it opens and closes at once.",
+    "about": "A popup that opens from a button (a Dropdown's; a popover or panel of the app's own with the nurvus-pop classes) grows out of it: from 65% of its size to whole, with a fade, from the corner or edge nearest the button, in 0.18s on a curve that is quick to start and soft to land (0.15s reads as a snap over that distance). It leaves the same way, backwards, in 0.15s. 65% is far enough to see where it came from and near enough that its words never look like they zoom. A Tooltip does not: it is a label, not a panel, and keeps its own 4px slide. When the device asks for less motion a Dropdown opens and closes at once; the classes fade without growing. A React Native popup keeps these numbers.",
     "docs": {
-      "name": "Dropdown",
+      "name": "Popup from its button",
       "used": [
         "Dropdown"
       ],
-      "moves": "The popup fades in, drops 4px into place and grows from 98% of its size, from the corner it hangs from. It leaves the same way.",
-      "reduced": "It opens and closes at once."
+      "moves": "The popup grows from 65% of its size to whole as it fades in, from the corner nearest its button. It leaves the same way, backwards.",
+      "reduced": "A Dropdown opens and closes at once; a panel with the nurvus-pop classes fades without growing."
     },
     "show": {
-      "ms": 150,
-      "easing": "ease",
+      "ms": 180,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
       "from": {
         "opacity": 0,
-        "translatePx": -4,
-        "scale": 0.98
+        "scale": 0.65
       }
     },
     "hide": {
       "ms": 150,
-      "easing": "ease",
+      "easing": "ease-in",
       "to": {
         "opacity": 0,
-        "translatePx": -4,
-        "scale": 0.98
+        "scale": 0.65
       }
     }
   },
@@ -497,6 +500,52 @@
         0,
         0.15
       ]
+    }
+  },
+  "floatUp": {
+    "about": "Float up (floatUp, useFloatUp; the nurvus-float-up class): content comes into view by rising 28px into place as it fades in, in 0.7s, once, when 18% of it is inside the window (8% clear of the bottom edge). The fade is even; the rise is fast at first and settles long, so it reads as floating, not sliding. Things that come in together follow one another 0.08s apart, the fourth and later with the third: a longer queue would keep people waiting for content. Use it for a page's sections as they are scrolled to, and for a view's content when a tab changes. When the device asks for less motion everything is simply there. A React Native list keeps these numbers.",
+    "docs": {
+      "name": "Float up",
+      "used": [],
+      "moves": "Content rises 28px into place as it fades in, once, when it comes into view. Things that arrive together follow one another 0.08s apart, up to the third.",
+      "reduced": "Everything is simply there."
+    },
+    "rise": {
+      "ms": 700,
+      "easing": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "from": {
+        "opacity": 0,
+        "translatePx": 28
+      },
+      "fadeEasing": "ease"
+    },
+    "stagger": {
+      "stepMs": 80,
+      "maxSteps": 3
+    },
+    "view": {
+      "threshold": 0.18,
+      "bottomMarginPercent": 8
+    }
+  },
+  "copyField": {
+    "about": "A CopyField's button says it worked: its icon turns to a check and its name to Copied for 1.5 seconds, then back. Long enough to see on a glance back from the place the link is pasted, short enough that a second copy never meets a stale check. Nothing moves, so less motion changes nothing. A React Native field keeps this number.",
+    "docs": {
+      "name": "Copied",
+      "used": [
+        "CopyField"
+      ],
+      "moves": "The copy button's icon turns to a check, and its name to Copied, for 1.5 seconds. Nothing slides or fades.",
+      "reduced": "The same: nothing moves."
+    },
+    "copied": {
+      "ms": 1500,
+      "easing": "linear"
     }
   }
 }

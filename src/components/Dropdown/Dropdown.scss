@@ -47,9 +47,11 @@ $dropdown-ease: $motion-dropdown-show-easing;
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
     opacity: 0;
     visibility: hidden;
-    transform: translateY($motion-dropdown-show-from-translate-px * 0.0625rem) scale($motion-dropdown-show-from-scale);
+    // It grows out of its button, from 65% of its size, from the corner it hangs from, and shrinks back into it
+    // (motion.json: dropdown). Closed, this is where it leaves to, in the leaving time.
+    transform: scale($motion-dropdown-show-from-scale);
     transform-origin: top left;
-    transition: opacity $dropdown-speed $dropdown-ease, transform $dropdown-speed $dropdown-ease, visibility 0s $dropdown-speed;
+    transition: opacity $motion-dropdown-hide-duration $motion-dropdown-hide-easing, transform $motion-dropdown-hide-duration $motion-dropdown-hide-easing, visibility 0s $motion-dropdown-hide-duration;
   }
 
   &[data-align="end"] .dropdown-popup { left: auto; right: 0; transform-origin: top right; }

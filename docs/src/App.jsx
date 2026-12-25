@@ -20,6 +20,7 @@ import Writing from './pages/Writing';
 import Actions from './pages/Actions';
 import AddSlot from './pages/AddSlot';
 import PressHold from './pages/PressHold';
+import { CopyFieldPattern, ExpandFromOrigin, FloatUpPattern, PopFromButton } from './pages/MotionPatterns';
 import ChooseTheme from './pages/ChooseTheme';
 import AccountPanel from './pages/AccountPanel';
 import SignIn from './pages/SignIn';
@@ -70,6 +71,10 @@ function resolve(route) {
   if (section === 'Patterns' && name === 'Loading' && !kind) return { page: <Loading />, title: name, current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Add slot' && !kind) return { page: <AddSlot />, title: 'Add Slot', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Press and hold' && !kind) return { page: <PressHold />, title: 'Press and Hold', current: href('Patterns', name) };
+  if (section === 'Patterns' && name === 'Copy field' && !kind) return { page: <CopyFieldPattern />, title: 'Copy Field', current: href('Patterns', name) };
+  if (section === 'Patterns' && name === 'Expand from origin' && !kind) return { page: <ExpandFromOrigin />, title: 'Expand From Origin', current: href('Patterns', name) };
+  if (section === 'Patterns' && name === 'Float up' && !kind) return { page: <FloatUpPattern />, title: 'Float Up', current: href('Patterns', name) };
+  if (section === 'Patterns' && name === 'Popup from its button' && !kind) return { page: <PopFromButton />, title: 'Popup From Its Button', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Choose a theme' && !kind) return { page: <ChooseTheme />, title: 'Choose a Theme', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Account panel' && !kind) return { page: <AccountPanel />, title: 'Account Panel', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Sign in' && !kind) return { page: <SignIn />, title: 'Sign In', current: href('Patterns', name) };

@@ -1,0 +1,62 @@
+@import "./motion.scss";
+
+// Motion an app's own parts can take, by class: the numbers are src/styles/motion.json's (floatUp, dropdown), the one
+// copy. Plain class names with the nurvus- prefix (not .nurvus.x): they go on parts that are the app's.
+
+// Float up (src/floatUp.ts adds the class and, when the part comes into view, data-shown): it rises 28px into place as
+// it fades in, once. --float-up-step (0 to 3, set by floatUp) holds back the ones that arrive together, 0.08s apart.
+// `translate`, not `transform`: a part's own transform (a card that lifts under the pointer) is left alone.
+.nurvus-float-up {
+  opacity: 0;
+  translate: 0 ($motion-float-up-rise-from-translate-px * 1px);
+  transition:
+    opacity $motion-float-up-rise-duration $motion-float-up-rise-fade-easing,
+    translate $motion-float-up-rise-duration $motion-float-up-rise-easing;
+  transition-delay: calc(var(--float-up-step, 0) * #{$motion-float-up-stagger-step-duration});
+
+  &[data-shown] {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+// Popup from its button, for a popover or panel of the app's own: nurvus-pop-in when it is shown, nurvus-pop-out on
+// the way out (keep it on the page for 0.15s, or leave a copy behind). It grows from 65% of its size from
+// --nurvus-pop-origin: the point on its edge nearest the button ("top left" if you leave it out). `scale`, not
+// `transform`: where it is placed is untouched.
+.nurvus-pop-in {
+  transform-origin: var(--nurvus-pop-origin, top left);
+  animation: nurvus-pop-in $motion-dropdown-show-duration $motion-dropdown-show-easing both;
+}
+
+.nurvus-pop-out {
+  transform-origin: var(--nurvus-pop-origin, top left);
+  animation: nurvus-pop-out $motion-dropdown-hide-duration $motion-dropdown-hide-easing both;
+  pointer-events: none;
+}
+
+@keyframes nurvus-pop-in {
+  from {
+    opacity: $motion-dropdown-show-from-opacity;
+    scale: var(--nurvus-pop-from, #{$motion-dropdown-show-from-scale});
+  }
+}
+
+@keyframes nurvus-pop-out {
+  to {
+    opacity: $motion-dropdown-hide-to-opacity;
+    scale: var(--nurvus-pop-from, #{$motion-dropdown-hide-to-scale});
+  }
+}
+
+// Less motion asked for: what floats up is simply there; a popup fades without growing.
+@media (prefers-reduced-motion: reduce) {
+  .nurvus-float-up {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .nurvus-pop-in,
+  .nurvus-pop-out { --nurvus-pop-from: 1; }
+}
