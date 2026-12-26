@@ -717,7 +717,7 @@ const modal = Modal({
     Button({ type: 'danger', children: 'Delete Note', onClick: close }),
   ],
 });
-app.append(Button({ type: 'secondary', children: 'Delete Note…', onClick: () => modal.update({ visible: true }) }));`,
+app.append(Button({ type: 'secondary', children: 'Delete Note', onClick: () => modal.update({ visible: true }) }));`,
   },
   {
     name: 'Button',

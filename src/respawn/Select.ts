@@ -66,7 +66,7 @@ export interface SelectProps extends ElementProps {
  */
 export default function Select(props: SelectProps): NurvusElement<HTMLDivElement, SelectProps> {
   return updatable(({
-    options = [], value, defaultValue, onChange, label, placeholder = 'Choose…', renderOption, renderValue,
+    options = [], value, defaultValue, onChange, label, placeholder = 'Choose', renderOption, renderValue,
     align = 'start', size = 'small', disabled = false, id = 'select', className, ...rest
   }: SelectProps, keep) => {
     const { groups, ordered } = groupOptions(options);

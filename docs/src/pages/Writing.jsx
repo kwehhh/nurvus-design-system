@@ -32,6 +32,21 @@ const CHOICES = [
     ),
   },
   {
+    rule: 'A label never ends in three dots.',
+    write: ['Choose Two Pictures', 'Open a Folder', 'Rename', 'Change Password'],
+    not: ['Choose Two Pictures...', 'Open a Folder…', 'Rename…', 'Choose...'],
+    why: (
+      <>
+        A button, a link or a menu&apos;s item that opens a dialog, a picker or a form says so with its words, never
+        with &ldquo;…&rdquo; or &ldquo;...&rdquo; after them (an old desktop habit). The dots add nothing a person acts
+        on: the label already says what happens, and what opens next shows itself. They read as a label that was cut
+        short or is still loading, and they end up on some buttons and not on others. Dots that mean something are
+        different, and stay: a status while work goes on (&ldquo;Saving…&rdquo;, &ldquo;Loading your runs…&rdquo;) is a
+        message, not a label, and a long value cut to fit ends in &ldquo;…&rdquo;.
+      </>
+    ),
+  },
+  {
     rule: 'Remove, not Delete.',
     write: ['Remove Template', 'Remove Photo', 'Delete My Account'],
     not: ['Delete Template', 'Delete Photo'],

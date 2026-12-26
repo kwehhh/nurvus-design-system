@@ -52,7 +52,7 @@ export function navSections(framework = 'react') {
         { name: 'Spacing and Sizes', href: href('Foundations', 'Spacing and sizes'), hint: 'Every component part\'s height, padding, gap and corners, measured' },
         // 19 Dec 2026 (John, of two articles on nested corners: "can we add a page for this about rounded corners").
         { name: 'Corners', href: href('Foundations', 'Corners'), hint: 'Rounded corners: the scale, how they grow with size, nested corners (outer less the gap)' },
-        { name: 'Typography', href: href('Foundations', 'Typography'), hint: 'Inter, the type scale, Text and Title' },
+        { name: 'Typography', href: href('Foundations', 'Typography'), hint: 'Inter, the type scale, Text and Title; text under 14 and the two small roles, hint and eyebrow' },
         // 14 Dec 2026 (John: "add a spot on NURVUS"): the golden ratio, the grid's own ratios, others worth knowing.
         { name: 'Proportion', href: href('Foundations', 'Proportion'), hint: 'The golden ratio, heights from a line, the 8px grid\'s own ratios' },
         { name: 'Card Grid', href: href('Foundations', 'Card grid'), hint: 'A grid of cards from its width alone: columns, card widths, a cap, two small columns on a phone, cards of different heights' },
@@ -100,7 +100,7 @@ export function navSections(framework = 'react') {
       id: 'patterns',
       name: 'Patterns',
       items: [
-        { name: 'Writing', href: href('Patterns', 'Writing'), hint: 'Word choices: Title Case, Remove not Delete, confirms, messages' },
+        { name: 'Writing', href: href('Patterns', 'Writing'), hint: 'Word choices: Title Case, no three dots on a label, Remove not Delete, confirms, messages' },
         { name: 'Actions', href: href('Patterns', 'Actions'), hint: 'Where buttons go: Cancel then Save, removes, confirms, a sheet\u2019s pinned foot, what phone apps do' },
         // 15 Dec 2026 (John, of FieldRun's run page loading): the page skeleton, at once, at least 400 ms, a 300 ms fade.
         { name: 'Loading', href: href('Patterns', 'Loading'), hint: 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader' },

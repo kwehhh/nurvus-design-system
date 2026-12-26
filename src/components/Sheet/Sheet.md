@@ -67,8 +67,8 @@ const SaveYourBoard = () => {
   const close = () => setOpen(null);
   return (
     <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
-      <Button type="secondary" onClick={ () => setOpen('board') }>Save Your Board…</Button>
-      <Button type="secondary" onClick={ () => setOpen('note') }>Add a Note…</Button>
+      <Button type="secondary" onClick={ () => setOpen('board') }>Save Your Board</Button>
+      <Button type="secondary" onClick={ () => setOpen('note') }>Add a Note</Button>
       <Sheet
         visible={ open === 'board' }
         onClose={ close }
@@ -131,8 +131,8 @@ const note = Sheet({
 document.getElementById('app').append(spawn({
   style: { display: 'flex', flexWrap: 'wrap', gap: 8 },
   children: [
-    Button({ type: 'secondary', onClick: () => board.update({ visible: true }), children: 'Save Your Board…' }),
-    Button({ type: 'secondary', onClick: () => note.update({ visible: true }), children: 'Add a Note…' }),
+    Button({ type: 'secondary', onClick: () => board.update({ visible: true }), children: 'Save Your Board' }),
+    Button({ type: 'secondary', onClick: () => note.update({ visible: true }), children: 'Add a Note' }),
   ],
 }));
 ```

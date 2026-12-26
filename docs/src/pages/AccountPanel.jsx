@@ -116,7 +116,7 @@ function AccountPanel({ id, stage, open = null, onClose, theme: modalTheme = nul
           </form>
         ) : (
           <div className="ap-actions">
-            <Button type="secondary" size="small" icon="lock" onClick={ () => { setSaid(''); setForm('password'); } }>Change Password…</Button>
+            <Button type="secondary" size="small" icon="lock" onClick={ () => { setSaid(''); setForm('password'); } }>Change Password</Button>
             { said ? <p className="ap-note" role="status">{ said }</p> : null }
           </div>
         ) }
@@ -135,7 +135,7 @@ function AccountPanel({ id, stage, open = null, onClose, theme: modalTheme = nul
           </form>
         ) : (
           <div className="ap-actions">
-            <Button type="ghost" tone="danger" size="small" icon="delete" onClick={ () => setForm('delete') }>Delete Account…</Button>
+            <Button type="ghost" tone="danger" size="small" icon="delete" onClick={ () => setForm('delete') }>Delete Account</Button>
           </div>
         ) }
       </Section>
@@ -281,7 +281,7 @@ export default function AccountPanelPage() {
       <h2 className="gd-h2">The Words in It</h2>
       <ul className="gd-list">
         <li><strong>Under each action, what happens.</strong> One sentence, muted: &ldquo;Your notes stay on the server; this device&apos;s copy is removed.&rdquo;</li>
-        <li><strong>An ellipsis when it asks more.</strong> Change Password… and Delete Account… open a form; Sign Out acts at once (and asks only when something would be lost).</li>
+        <li><strong>No three dots on a label.</strong> Change Password and Delete Account open a form in place, and say so with their words alone (<a href={ href('Patterns', 'Writing') }>Writing</a>); Sign Out acts at once (and asks only when something would be lost).</li>
         <li><strong>The confirm names what goes.</strong> &ldquo;Delete your account?&rdquo;, then Delete My Account and Keep My Account (<a href={ href('Patterns', 'Writing') }>Writing</a>).</li>
         <li><strong>After it, what happened and what didn&apos;t.</strong> &ldquo;Password changed. This device stays signed in; your other devices are signed out.&rdquo;</li>
         <li><strong>What isn&apos;t ready says so.</strong> A Coming soon tag on the heading, the plan in a sentence, and one way to be told.</li>

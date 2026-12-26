@@ -294,7 +294,7 @@ function Pops() {
   };
   return (
     <Layout display="flex" itemSpacing={ 16 } style={ { minHeight: 220, alignItems: 'flex-start' } }>
-      <Dropdown id="pattern-file" label="File" sections={ [{ items: [{ label: 'Rename', onClick: () => {} }, { label: 'Duplicate', onClick: () => {} }, { label: 'Move to…', onClick: () => {} }] }] } />
+      <Dropdown id="pattern-file" label="File" sections={ [{ items: [{ label: 'Rename', onClick: () => {} }, { label: 'Duplicate', onClick: () => {} }, { label: 'Move to a Folder', onClick: () => {} }] }] } />
       <div style={ { position: 'relative' } }>
         <Button type="secondary" aria-expanded={ state === 'open' } onClick={ toggle }>A Panel of Your Own</Button>
         { state !== 'closed' ? (

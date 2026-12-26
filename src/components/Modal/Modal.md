@@ -72,8 +72,8 @@ const SaveYourBoard = () => {
   const close = () => setOpen(null);
   return (
     <div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
-      <Button type="secondary" onClick={ () => setOpen('board') }>Save Your Board…</Button>
-      <Button type="secondary" onClick={ () => setOpen('name') }>Rename…</Button>
+      <Button type="secondary" onClick={ () => setOpen('board') }>Save Your Board</Button>
+      <Button type="secondary" onClick={ () => setOpen('name') }>Rename</Button>
       <Modal
         visible={ open === 'board' }
         onClose={ close }
@@ -136,8 +136,8 @@ const name = Modal({
 document.getElementById('app').append(spawn({
   style: { display: 'flex', flexWrap: 'wrap', gap: 8 },
   children: [
-    Button({ type: 'secondary', onClick: () => board.update({ visible: true }), children: 'Save Your Board…' }),
-    Button({ type: 'secondary', onClick: () => name.update({ visible: true }), children: 'Rename…' }),
+    Button({ type: 'secondary', onClick: () => board.update({ visible: true }), children: 'Save Your Board' }),
+    Button({ type: 'secondary', onClick: () => name.update({ visible: true }), children: 'Rename' }),
   ],
 }));
 ```
@@ -153,7 +153,7 @@ const DeleteNote = () => {
   const close = () => setOpen(false);
   return (
     <>
-      <Button type="secondary" icon="delete" onClick={ () => setOpen(true) }>Delete Note…</Button>
+      <Button type="secondary" icon="delete" onClick={ () => setOpen(true) }>Delete Note</Button>
       <Modal
         visible={ open }
         onClose={ close }
@@ -191,7 +191,7 @@ const modal = Modal({
   ],
 });
 
-document.getElementById('app').append(Button({ type: 'secondary', icon: 'delete', onClick: () => modal.update({ visible: true }), children: 'Delete Note…' }));
+document.getElementById('app').append(Button({ type: 'secondary', icon: 'delete', onClick: () => modal.update({ visible: true }), children: 'Delete Note' }));
 ```
 
 ### Without a Title

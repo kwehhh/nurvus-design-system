@@ -97,7 +97,7 @@ export default function Select({
   defaultValue,
   onChange,
   label,
-  placeholder = 'Choose…',
+  placeholder = 'Choose',
   renderOption,
   renderValue,
   align = 'start',

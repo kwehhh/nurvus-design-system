@@ -17,7 +17,7 @@ const Demo = () => {
           { title: 'File', items: [
             { label: 'Duplicate', onSelect: run('Duplicated') },
             { label: 'Rename', onSelect: run('Renamed') },
-            { label: 'Move to…', onSelect: run('Moved'), disabled: true },
+            { label: 'Move to a Folder', onSelect: run('Moved'), disabled: true },
           ] },
           { items: [{ label: 'Delete', onSelect: run('Deleted') }] },
         ] }
@@ -47,7 +47,7 @@ document.getElementById('app').append(spawn({
         { title: 'File', items: [
           { label: 'Duplicate', onSelect: run('Duplicated') },
           { label: 'Rename', onSelect: run('Renamed') },
-          { label: 'Move to…', onSelect: run('Moved'), disabled: true },
+          { label: 'Move to a Folder', onSelect: run('Moved'), disabled: true },
         ] },
         { items: [{ label: 'Delete', onSelect: run('Deleted') }] },
       ],

@@ -84,6 +84,7 @@ Themes nest (`<nav data-theme="tokyo-neon">` inside a light page), and your own 
 
 ### New, not yet released
 
+- **A label never ends in three dots** (Patterns › Writing, and Button's rules): a button, a link or a menu's item that opens a dialog, a picker or a form says so with its words alone. The docs' own examples lost theirs (Modal's and Sheet's openers, Dropdown's Move to a Folder, the Account Panel's Change Password and Delete Account, whose page said the opposite), and **`Select`'s `placeholder` is now "Choose"** by default (it was "Choose…"), on the web, in Respawn and in React Native. A status while work goes on ("Saving…") is a message, not a label, and keeps its dots.
 
 - **`@nurvus/native`: eight more parts.** `Divider`, `Kbd`, `Skeleton`, `EmptyState`, `SummaryRow` and `NavToggle` in React Native, with the web's props, sizes and colours (measured against the web parts in every theme); a `SummaryRow` takes `onPress` where the web has `onClick`, and `divided` for the hairline the web draws by itself between two rows. And two parts the web set does not have yet: `Switch` (the device's own switch in the theme's colours, with its label and hint as a row, or alone with `hideLabel`) and `Collapse` (a fold whose height opens and shuts in 0.3s, a Menu section's motion). `useStill()` says whether the device asks for less motion. Each example on those six pages now draws in the React Native tab.
 
