@@ -143,11 +143,12 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
     const now = typeof performance !== 'undefined' ? performance.now() : 0;
     return { waits, moves, phase: ms > 0 ? `-${Math.round(now % ms)}ms` : '' };
   };
-  const setBar = (el: HTMLElement, p: TransferParts) => {
+  // `carry`: at an update only. As it is first made the motion starts from its beginning, and the card carries no style of its own.
+  const setBar = (el: HTMLElement, p: TransferParts, carry: boolean) => {
     const { waits, moves, phase } = bar(p);
     if (moves === 'none') delete el.dataset.barMotion; else el.dataset.barMotion = moves;
     if (waits) el.dataset.waiting = 'true'; else delete el.dataset.waiting;
-    if (phase) el.style.setProperty('--nurvus-transfer-phase', phase); else el.style.removeProperty('--nurvus-transfer-phase');
+    if (phase && carry) el.style.setProperty('--nurvus-transfer-phase', phase); else el.style.removeProperty('--nurvus-transfer-phase');
   };
   const rest: Record<string, unknown> = {};
   Object.keys(first).forEach((key) => { if (!OWN.includes(key) && key !== 'className' && key !== 'received') rest[key] = (first as Record<string, unknown>)[key]; });
@@ -161,7 +162,7 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
     className: names(),
     children: [...inside(start), status],
   }) as NurvusElement<HTMLDivElement, P>;
-  setBar(card, start);
+  setBar(card, start, false);
 
   // Leaving: on its way out, then onGone. Finished, it waits TRANSFER_HOLD_MS first; taken away, it goes now.
   let holdTimer: ReturnType<typeof setTimeout> | undefined;
@@ -207,7 +208,7 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
     card.dataset.kind = p.kind;
     if (p.animate) card.dataset.animate = 'true'; else delete card.dataset.animate;
     if (transferActions(p.status, !!p.onRetry, !!p.onDismiss).retry) card.dataset.retry = 'true'; else delete card.dataset.retry;
-    setBar(card, p);
+    setBar(card, p, true);
     [...card.childNodes].forEach((node) => { if (node !== status) node.remove(); });
     inside(p).forEach((each) => { if (each !== null) card.insertBefore(toNode(each), status); });
     say(p);
