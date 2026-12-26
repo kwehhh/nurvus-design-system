@@ -2,6 +2,55 @@
  "repo": "kwehhh/nurvus-design-system",
  "releases": [
   {
+   "version": "0.1.0-alpha.133",
+   "publishedAt": "2026-12-26T06:57:48.363Z",
+   "sha": "28c48dcd7f5e1c6296f5c5eefda5717ef8a24ffe",
+   "commits": [
+    {
+     "sha": "7c7e10ae704cb80bd3fdcf42643994fea87f37ad",
+     "date": "2026-12-25T22:19:52-08:00",
+     "subject": "TransferCard: Try now on a failed card (onRetry, retryLabel), before Dismiss; under the words on a narrow card; UploadCard, DownloadCard, Respawn and React Native too",
+     "components": [
+      "DownloadCard",
+      "TransferCard",
+      "UploadCard"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "bc1350e70274bdd59b6f362bf0812ddb52b0db82",
+     "date": "2026-12-25T22:20:08-08:00",
+     "subject": "Changelog page to alpha.132",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "719e9f7c1284b68c7fff7689847ca2973a6076f8",
+     "date": "2026-12-25T22:20:08-08:00",
+     "subject": "MCP 0.1.0-alpha.75: TransferCard's Try now (onRetry, retryLabel)",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "28c48dcd7f5e1c6296f5c5eefda5717ef8a24ffe",
+     "date": "2026-12-25T22:20:08-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.34: TransferCard's and DownloadCard's Try now (onRetry, retryLabel)",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
    "version": "0.1.0-alpha.132",
    "publishedAt": "2026-12-26T05:55:55.008Z",
    "sha": "1482eef2d00e40ca64b23e855c3dd6e4e55d610f",
