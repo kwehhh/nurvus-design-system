@@ -1,8 +1,8 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import {
-  TRANSFER_HOLD_MS, TRANSFER_RETRY_LABEL, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferActions, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
-  type TransferKind, type TransferStatus,
+  TRANSFER_HOLD_MS, TRANSFER_RETRY_LABEL, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, TRANSFER_BAR, transferActions, transferBarLabel, transferBarMotion, transferBarValueText, transferDetail, transferLook, transferMark, transferSaid, transferWaits,
+  type TransferBarMotion, type TransferKind, type TransferStatus,
 } from '../transfer';
 import type { IconName } from '../icons';
 import Button from './Button';
@@ -14,6 +14,7 @@ import '../components/TransferCard/TransferCard.scss';
 
 export type TransferCardKind = TransferKind;
 export type TransferCardStatus = TransferStatus;
+export type TransferCardBarMotion = TransferBarMotion;
 
 export interface TransferCardProps extends ElementProps {
   /** Which way it goes: 'upload' or 'download'. It picks the arrow and the words ("Uploading", "Downloaded"). */
@@ -62,16 +63,20 @@ export interface TransferCardProps extends ElementProps {
   barLabel?: string;
   /** What screen readers hear, in your own words, in place of what it writes. */
   said?: string;
+  /** How the bar shows it is alive while it goes: 'sweep', 'stripes' or 'pulse'; 'none', a plain bar (as the React one's). */
+  barMotion?: TransferCardBarMotion;
+  /** Nothing is moving yet, or it has stalled: a piece slides along the track and the words say Waiting (as the React one's). */
+  waiting?: boolean;
 }
 
 /** What the one card draws from, whoever asks: every choice made (the wrappers fill in their own defaults). */
 export interface TransferParts {
   kind: TransferKind; name: string; what: string; loaded: number; total?: number; percent?: number; more: number; thumbnail?: string;
   video: boolean; icon: boolean | IconName; animate: boolean; done: boolean; status?: TransferStatus; note?: string; stay: boolean; visible: boolean;
-  onGone?: () => void; onDismiss?: () => void; onRetry?: () => void; retryLabel?: string; detail?: string; barLabel?: string; said?: string;
+  onGone?: () => void; onDismiss?: () => void; onRetry?: () => void; retryLabel?: string; detail?: string; barLabel?: string; said?: string; barMotion?: TransferBarMotion; waiting?: boolean;
 }
 
-const OWN = ['kind', 'name', 'what', 'loaded', 'total', 'percent', 'more', 'thumbnail', 'video', 'icon', 'animate', 'done', 'status', 'note', 'stay', 'visible', 'onGone', 'onDismiss', 'onRetry', 'retryLabel', 'detail', 'barLabel', 'said'];
+const OWN = ['kind', 'name', 'what', 'loaded', 'total', 'percent', 'more', 'thumbnail', 'video', 'icon', 'animate', 'done', 'status', 'note', 'stay', 'visible', 'onGone', 'onDismiss', 'onRetry', 'retryLabel', 'detail', 'barLabel', 'said', 'barMotion', 'waiting'];
 
 /**
  * The one card behind TransferCard, UploadCard and DownloadCard, as plain DOM. `read` turns a wrapper's props into the
@@ -89,7 +94,7 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
   let said = '';
   let sayTimer: ReturnType<typeof setTimeout> | undefined;
   const say = (p: TransferParts) => {
-    const words = p.said ?? transferSaid(p.kind, p.name, p.what, p.more, p.done, p.status, p.note);
+    const words = p.said ?? transferSaid(p.kind, p.name, p.what, p.more, p.done, p.status, p.note, transferWaits(p.waiting, transferLook(p)));
     if (words === said) return;
     said = words;
     clearTimeout(sayTimer);
@@ -112,8 +117,8 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
         className: part('body'),
         children: [
           { tag: 'span', className: part('name'), children: p.name },
-          Progress({ percent: look.percent, status: look.bar, size: 'small', label: p.barLabel ?? transferBarLabel(p.kind, p.name), hideLabel: true }),
-          { tag: 'span', className: part('detail'), 'aria-hidden': 'true', ...(p.status ? { 'data-note': 'true' } : {}), children: p.detail ?? transferDetail(p) },
+          Progress({ percent: look.percent, status: look.bar, size: 'small', label: p.barLabel ?? transferBarLabel(p.kind, p.name), valueText: transferBarValueText(look, p.waiting), hideLabel: true }),
+          { tag: 'span', className: part('detail'), 'aria-hidden': 'true', ...(p.status ? { 'data-note': 'true' } : {}), children: p.detail ?? transferDetail({ ...p, waiting: transferWaits(p.waiting, look) }) },
         ],
       },
       offers.retry ? {
@@ -127,6 +132,23 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
       offers.dismiss && !offers.retry ? dismiss() : null,
     ];
   };
+  // The bar's motion and the wait (TransferCard.scss draws them from these two names), only while it goes. The bar is
+  // made again at every update: its motion carries on from where the clock is (--nurvus-transfer-phase, a negative
+  // delay), so a share that changes often never starts the sweep over.
+  const bar = (p: TransferParts) => {
+    const look = transferLook(p);
+    const waits = transferWaits(p.waiting, look);
+    const moves = transferBarMotion(p.barMotion, look, p.waiting);
+    const ms = waits ? TRANSFER_BAR.waiting.ms : moves === 'none' ? 0 : TRANSFER_BAR[moves].ms;
+    const now = typeof performance !== 'undefined' ? performance.now() : 0;
+    return { waits, moves, phase: ms > 0 ? `-${Math.round(now % ms)}ms` : '' };
+  };
+  const setBar = (el: HTMLElement, p: TransferParts) => {
+    const { waits, moves, phase } = bar(p);
+    if (moves === 'none') delete el.dataset.barMotion; else el.dataset.barMotion = moves;
+    if (waits) el.dataset.waiting = 'true'; else delete el.dataset.waiting;
+    if (phase) el.style.setProperty('--nurvus-transfer-phase', phase); else el.style.removeProperty('--nurvus-transfer-phase');
+  };
   const rest: Record<string, unknown> = {};
   Object.keys(first).forEach((key) => { if (!OWN.includes(key) && key !== 'className' && key !== 'received') rest[key] = (first as Record<string, unknown>)[key]; });
   const start = read(current);
@@ -139,6 +161,7 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
     className: names(),
     children: [...inside(start), status],
   }) as NurvusElement<HTMLDivElement, P>;
+  setBar(card, start);
 
   // Leaving: on its way out, then onGone. Finished, it waits TRANSFER_HOLD_MS first; taken away, it goes now.
   let holdTimer: ReturnType<typeof setTimeout> | undefined;
@@ -184,6 +207,7 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
     card.dataset.kind = p.kind;
     if (p.animate) card.dataset.animate = 'true'; else delete card.dataset.animate;
     if (transferActions(p.status, !!p.onRetry, !!p.onDismiss).retry) card.dataset.retry = 'true'; else delete card.dataset.retry;
+    setBar(card, p);
     [...card.childNodes].forEach((node) => { if (node !== status) node.remove(); });
     inside(p).forEach((each) => { if (each !== null) card.insertBefore(toNode(each), status); });
     say(p);
@@ -205,6 +229,6 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
 export default function TransferCard(props: TransferCardProps): NurvusElement<HTMLDivElement, TransferCardProps> {
   return transferCard(props, ({
     kind = 'download', name, what = 'the file', loaded = 0, total, percent, more = 0, thumbnail, video = false, icon = true, animate = true,
-    done = false, status, note, stay = false, visible = true, onGone, onDismiss, onRetry, retryLabel = 'Try now', detail, barLabel, said,
-  }) => ({ kind, name, what, loaded, total, percent, more, thumbnail, video, icon, animate, done, status, note, stay, visible, onGone, onDismiss, onRetry, retryLabel, detail, barLabel, said }));
+    done = false, status, note, stay = false, visible = true, onGone, onDismiss, onRetry, retryLabel = 'Try now', detail, barLabel, said, barMotion = 'none', waiting = false,
+  }) => ({ kind, name, what, loaded, total, percent, more, thumbnail, video, icon, animate, done, status, note, stay, visible, onGone, onDismiss, onRetry, retryLabel, detail, barLabel, said, barMotion, waiting }));
 }

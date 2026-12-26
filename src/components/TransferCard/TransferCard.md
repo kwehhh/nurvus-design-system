@@ -316,3 +316,190 @@ document.getElementById('app').append(
   Layout({ itemSpacing: 16, style: { maxWidth: '420px' }, children: [card] }),
 );
 ```
+
+### Live Progress
+Drive the card yourself. The slider sets how far it is; Start runs it to the end and Pause holds it; the status buttons show each state the card has. Watch the bar glide to each new share (0.3s, quick to start, so it keeps up with its words), the check when it is done, and Try now on a failed card, which starts it again here. This card uses `barMotion="sweep"` (the next section).
+```jsx
+import React from 'react';
+import { Button, Layout, SegmentedControl, Slider, TransferCard } from '@nurvus/ui';
+
+function Live() {
+  const [percent, setPercent] = React.useState(40);
+  const [running, setRunning] = React.useState(false);
+  const [status, setStatus] = React.useState('going');
+  // Full, it is done, whatever the buttons say.
+  const shown = status === 'going' && percent >= 100 ? 'done' : status;
+  const runs = running && shown === 'going';
+  React.useEffect(() => {
+    if (!runs) return undefined;
+    const timer = setInterval(() => setPercent((p) => Math.min(100, p + 2)), 200);
+    return () => clearInterval(timer);
+  }, [runs]);
+  const reset = () => { setPercent(0); setRunning(false); setStatus('going'); };
+  return (
+    <Layout itemSpacing={ 16 } style={ { maxWidth: 420 } }>
+      <TransferCard
+        kind="upload"
+        name="Kitchen, before"
+        what="3 pictures"
+        percent={ percent }
+        barMotion="sweep"
+        waiting={ shown === 'waiting' }
+        done={ shown === 'done' }
+        status={ shown === 'failed' ? 'failed' : undefined }
+        note="The connection dropped"
+        onRetry={ () => { setStatus('going'); setRunning(true); } }
+        stay
+        animate={ false }
+      />
+      <Slider label="Percent" value={ percent } onChange={ setPercent } showValue format={ (v) => `${v}%` } />
+      <Layout direction="row" itemSpacing={ 8 }>
+        <Button type="secondary" disabled={ shown !== 'going' } onClick={ () => setRunning(!runs) }>{ runs ? 'Pause' : 'Start' }</Button>
+        <Button type="secondary" onClick={ reset }>Reset</Button>
+      </Layout>
+      <SegmentedControl
+        size="small"
+        label="Status"
+        value={ shown }
+        onChange={ setStatus }
+        options={ [
+          { value: 'going', label: 'Going' },
+          { value: 'waiting', label: 'Waiting' },
+          { value: 'done', label: 'Done' },
+          { value: 'failed', label: 'Failed' },
+        ] }
+      />
+    </Layout>
+  );
+}
+
+<Live />
+```
+
+```js respawn
+import { Button, Layout, SegmentedControl, Slider, TransferCard } from '@nurvus/ui/respawn';
+
+let percent = 40;
+let running = false;
+let status = 'going';
+let timer;
+// Full, it is done, whatever the buttons say.
+const shown = () => (status === 'going' && percent >= 100 ? 'done' : status);
+const runs = () => running && shown() === 'going';
+
+const card = TransferCard({
+  kind: 'upload',
+  name: 'Kitchen, before',
+  what: '3 pictures',
+  percent,
+  barMotion: 'sweep',
+  note: 'The connection dropped',
+  stay: true,
+  animate: false,
+  onRetry: () => { status = 'going'; running = true; draw(); },
+});
+const slider = Slider({ label: 'Percent', value: percent, showValue: true, format: (v) => `${v}%`, onChange: (v) => { percent = v; draw(false); } });
+const startButton = Button({ type: 'secondary', children: 'Start', onClick: () => { running = !runs(); draw(); } });
+const resetButton = Button({ type: 'secondary', children: 'Reset', onClick: () => { percent = 0; running = false; status = 'going'; draw(); } });
+const states = SegmentedControl({
+  size: 'small',
+  label: 'Status',
+  value: status,
+  onChange: (value) => { status = value; draw(); },
+  options: [
+    { value: 'going', label: 'Going' },
+    { value: 'waiting', label: 'Waiting' },
+    { value: 'done', label: 'Done' },
+    { value: 'failed', label: 'Failed' },
+  ],
+});
+
+// Everything from the three values. The slider is left alone while it is the one being moved.
+function draw(moveSlider = true) {
+  const now = shown();
+  card.update({ percent, waiting: now === 'waiting', done: now === 'done', status: now === 'failed' ? 'failed' : undefined });
+  if (moveSlider) slider.update({ value: percent });
+  startButton.update({ children: runs() ? 'Pause' : 'Start', disabled: now !== 'going' });
+  states.update({ value: now });
+  clearInterval(timer);
+  if (runs()) timer = setInterval(() => { percent = Math.min(100, percent + 2); draw(); }, 200);
+}
+
+document.getElementById('app').append(
+  Layout({
+    itemSpacing: 16,
+    style: { maxWidth: '420px' },
+    children: [card, slider, Layout({ direction: 'row', itemSpacing: 8, children: [startButton, resetButton] }), states],
+  }),
+);
+```
+
+### The Bar While It Goes
+`barMotion` lets the filled part show the transfer is alive between two shares, for a share that changes rarely (a large file on a slow connection). It runs only while the card goes with something to show: a bar that is empty, done or failed is still, so the motion never competes with how it ended. When the device asks for less motion nothing moves. The times are the one copy ([Motion](#/Foundations/Motion), Transfer bar).
+
+- **A · None** (the default): a plain bar; the glide to each new share is the only motion. Use it when the share changes several times a second: the bar is already moving.
+- **B · Sweep** (suggested): a soft light crosses the filled part, then rests, every 1.8s. Use it for a card that floats over a page someone is still working in: it shows life and rests long enough not to pull the eye.
+- **C · Stripes**: slanted stripes run along the filled part without a rest. Use it on a screen that is only the transfer (an import step, an installer), where the bar is the thing to watch.
+- **D · Pulse**: the filled part fades to 55% and back every 1.6s. The quietest; use it for a small bar among other content, where a moving light would be lost.
+
+`@nurvus/native` draws None and Sweep; Stripes and Pulse are the web's, and draw a plain bar on a phone.
+```jsx
+import { Layout, TransferCard } from '@nurvus/ui';
+
+<Layout itemSpacing={ 16 } style={ { maxWidth: 420 } }>
+  <TransferCard kind="upload" name="A · None" what="3 pictures" percent={ 60 } animate={ false } />
+  <TransferCard kind="upload" name="B · Sweep" what="3 pictures" percent={ 60 } barMotion="sweep" animate={ false } />
+  <TransferCard kind="upload" name="C · Stripes" what="3 pictures" percent={ 60 } barMotion="stripes" animate={ false } />
+  <TransferCard kind="upload" name="D · Pulse" what="3 pictures" percent={ 60 } barMotion="pulse" animate={ false } />
+</Layout>
+```
+
+```js respawn
+import { Layout, TransferCard } from '@nurvus/ui/respawn';
+
+document.getElementById('app').append(
+  Layout({
+    itemSpacing: 16,
+    style: { maxWidth: '420px' },
+    children: [
+      TransferCard({ kind: 'upload', name: 'A · None', what: '3 pictures', percent: 60, animate: false }),
+      TransferCard({ kind: 'upload', name: 'B · Sweep', what: '3 pictures', percent: 60, barMotion: 'sweep', animate: false }),
+      TransferCard({ kind: 'upload', name: 'C · Stripes', what: '3 pictures', percent: 60, barMotion: 'stripes', animate: false }),
+      TransferCard({ kind: 'upload', name: 'D · Pulse', what: '3 pictures', percent: 60, barMotion: 'pulse', animate: false }),
+    ],
+  }),
+);
+```
+
+### Waiting
+`waiting` says nothing is moving right now: a piece slides along the track, the fill dims where it got to, and the words say "Waiting to upload…" in place of "Uploading…", so it is never read as progress. Screen readers hear it once when it starts to wait and once when it goes again. With less motion asked for, the piece rests at the track's start and the words carry it.
+
+Show it in two cases, and clear it at the next progress:
+
+- **Before the first part**, when the start is not in the app's hands: it is queued behind others, the device is offline, or a server is still preparing the file.
+- **Stalled**: no progress for 5 seconds (`TRANSFER_STALL_MS`; `transferStalled(lastMovedAt, Date.now())` says so). Shorter, and a slow moment on a phone network would be called a stall; longer, and a frozen bar looks broken.
+
+A transfer that has stopped for good is not waiting: that is `status="failed"`, with why, and Try now.
+```jsx
+import { Layout, TransferCard } from '@nurvus/ui';
+
+<Layout itemSpacing={ 16 } style={ { maxWidth: 420 } }>
+  <TransferCard kind="upload" name="Kitchen, before" what="3 pictures" waiting animate={ false } />
+  <TransferCard kind="download" name="Blade Sign, Garland Ave" what="22 photos" loaded={ 240.3e6 } total={ 734e6 } waiting animate={ false } />
+</Layout>
+```
+
+```js respawn
+import { Layout, TransferCard } from '@nurvus/ui/respawn';
+
+document.getElementById('app').append(
+  Layout({
+    itemSpacing: 16,
+    style: { maxWidth: '420px' },
+    children: [
+      TransferCard({ kind: 'upload', name: 'Kitchen, before', what: '3 pictures', waiting: true, animate: false }),
+      TransferCard({ kind: 'download', name: 'Blade Sign, Garland Ave', what: '22 photos', loaded: 240.3e6, total: 734e6, waiting: true, animate: false }),
+    ],
+  }),
+);
+```

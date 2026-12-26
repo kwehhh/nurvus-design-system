@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TRANSFER_HOLD_MS, TRANSFER_RETRY_LABEL, TRANSFER_SPEED_MS, transferActions, transferBarLabel, transferDetail, transferLook, transferMark, transferPercent, transferSaid, transferSize } from '../../src/transfer';
+import { TRANSFER_HOLD_MS, TRANSFER_RETRY_LABEL, TRANSFER_SPEED_MS, transferActions, transferBarLabel, transferDetail, transferLook, transferMark, transferPercent, transferSaid, transferSize, TRANSFER_BAR, TRANSFER_STALL_MS, transferBarMotion, transferBarValueText, transferStalled, transferWaits } from '../../src/transfer';
 import { DOWNLOAD_HOLD_MS, DOWNLOAD_SPEED_MS, downloadDetail, downloadLook, downloadSaid } from '../../src/download';
 import { uploadDetail, uploadParts, uploadSaid } from '../../src/upload';
 import { TOAST_LEAVE_MS } from '../../src/toast';
@@ -102,4 +102,63 @@ test('what a card offers to press: Try now and Dismiss on a failed card alone, e
   // Going, done, or done with a warning: it reports, with nothing to press, whatever the page gave it.
   assert.deepEqual(transferActions(undefined, true, true), { retry: false, dismiss: false });
   assert.deepEqual(transferActions('warning', true, true), { retry: false, dismiss: false });
+});
+
+test('the bar moves only while it goes with something to show', () => {
+  const going = transferLook({ kind: 'upload', percent: 40 });
+  assert.equal(transferBarMotion('sweep', going), 'sweep');
+  assert.equal(transferBarMotion('stripes', going), 'stripes');
+  assert.equal(transferBarMotion('pulse', going), 'pulse');
+  // The default, and anything it does not know: a plain bar.
+  assert.equal(transferBarMotion(undefined, going), 'none');
+  assert.equal(transferBarMotion('none', going), 'none');
+  assert.equal(transferBarMotion('spin' as never, going), 'none');
+  // Empty, waiting, done, failed, a warning: still.
+  assert.equal(transferBarMotion('sweep', transferLook({ kind: 'upload', percent: 0 })), 'none');
+  assert.equal(transferBarMotion('sweep', going, true), 'none');
+  assert.equal(transferBarMotion('sweep', transferLook({ percent: 40, done: true })), 'none');
+  assert.equal(transferBarMotion('sweep', transferLook({ percent: 40, status: 'failed' })), 'none');
+  assert.equal(transferBarMotion('sweep', transferLook({ percent: 40, status: 'warning' })), 'none');
+});
+
+test('a card waits only while it goes, and says so', () => {
+  const going = transferLook({ kind: 'upload', percent: 30 });
+  assert.equal(transferWaits(true, going), true);
+  assert.equal(transferWaits(false, going), false);
+  assert.equal(transferWaits(undefined, going), false);
+  assert.equal(transferWaits(true, transferLook({ done: true })), false);
+  assert.equal(transferWaits(true, transferLook({ status: 'failed' })), false);
+  // The line under the bar: Waiting in place of Uploading / Starting, the numbers kept.
+  assert.equal(transferDetail({ kind: 'upload', what: '3 pictures', loaded: 0, more: 0, done: false, waiting: true }), 'Waiting to upload 3 pictures…');
+  assert.equal(transferDetail({ kind: 'upload', what: '3 pictures', loaded: 0, percent: 30, more: 0, done: false, waiting: true }), 'Waiting to upload 3 pictures · 30%');
+  assert.equal(transferDetail({ kind: 'download', what: '22 photos', loaded: 240.3e6, total: 734e6, more: 2, done: false, waiting: true }), 'Waiting to download 22 photos · 240.3 MB of 734.0 MB · 33% · 2 more');
+  // Not waiting: as it always was. Done or failed: how it ended, whatever waiting says.
+  assert.equal(transferDetail({ kind: 'upload', what: '3 pictures', loaded: 0, more: 0, done: false }), 'Starting the upload of 3 pictures…');
+  assert.equal(transferDetail({ kind: 'upload', what: '3 pictures', loaded: 0, more: 0, done: true, waiting: true }), 'Uploaded 3 pictures');
+  // Screen readers: said when it starts to wait, and again when it goes.
+  assert.equal(transferSaid('upload', 'Front door', '3 pictures', 0, false, undefined, undefined, true), 'Waiting to upload Front door, 3 pictures.');
+  assert.equal(transferSaid('upload', 'Front door', '3 pictures', 0, false), 'Uploading Front door, 3 pictures.');
+  assert.equal(transferSaid('upload', 'Front door', '3 pictures', 0, true, undefined, undefined, true), 'Uploaded Front door, 3 pictures.');
+  // The bar's value for screen readers.
+  assert.equal(transferBarValueText(transferLook({ percent: 0 }), true), 'Waiting');
+  assert.equal(transferBarValueText(going, true), '30%, waiting');
+  assert.equal(transferBarValueText(going, false), undefined);
+  assert.equal(transferBarValueText(transferLook({ percent: 30, done: true }), true), undefined);
+});
+
+test('stalled after 5 seconds with no progress', () => {
+  assert.equal(TRANSFER_STALL_MS, 5000);
+  assert.equal(transferStalled(1000, 5999), false);
+  assert.equal(transferStalled(1000, 6000), true);
+  assert.equal(transferStalled(1000, 3000, 2000), true);
+  assert.equal(transferStalled(NaN, 6000), false);
+});
+
+test('the bar\'s motion numbers are the one copy', () => {
+  // The light is narrower than the fill and rests part of its time; the waiting piece is narrower than the track.
+  assert.ok(TRANSFER_BAR.sweep.widthShare > 0 && TRANSFER_BAR.sweep.widthShare < 1);
+  assert.ok(TRANSFER_BAR.sweep.moveShare > 0 && TRANSFER_BAR.sweep.moveShare < 1);
+  assert.ok(TRANSFER_BAR.waiting.widthShare > 0 && TRANSFER_BAR.waiting.widthShare < 1);
+  // A stripe tile is on the spacing scale.
+  assert.ok([4, 8, 12, 16, 24, 32, 48].includes(TRANSFER_BAR.stripes.sizePx));
 });

@@ -1,10 +1,11 @@
 import React from 'react';
 import TransferBase from './Base';
 import type { IconName } from '../../icons';
-import type { TransferKind, TransferStatus } from '../../transfer';
+import type { TransferBarMotion, TransferKind, TransferStatus } from '../../transfer';
 
 export type TransferCardKind = TransferKind;
 export type TransferCardStatus = TransferStatus;
+export type TransferCardBarMotion = TransferBarMotion;
 
 export interface TransferCardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Which way it goes: 'upload' or 'download'. It picks the arrow and the words ("Uploading", "Downloaded"). */
@@ -60,6 +61,17 @@ export interface TransferCardProps extends React.HTMLAttributes<HTMLDivElement> 
   barLabel?: string;
   /** What screen readers hear, in your own words, in place of what it writes. Said when it changes, so keep the percent out of it. */
   said?: string;
+  /**
+   * How the bar shows it is alive while it goes: 'sweep' (a soft light crosses the filled part, then rests), 'stripes'
+   * (slanted stripes run along it) or 'pulse' (it fades a little and back). 'none': a plain bar. Still once it is done
+   * or failed, and when the device asks for less motion.
+   */
+  barMotion?: TransferCardBarMotion;
+  /**
+   * Nothing is moving yet, or it has stalled: a piece slides along the track, the fill dims where it got to, and the
+   * words say Waiting. Only while it goes: a card that is done or failed says how it ended.
+   */
+  waiting?: boolean;
   /** Custom class name. */
   className?: string;
 }
@@ -98,6 +110,8 @@ export default function TransferCard({
   detail,
   barLabel,
   said,
+  barMotion = 'none',
+  waiting = false,
   className,
   ...restProps
 }: TransferCardProps) {
@@ -127,6 +141,8 @@ export default function TransferCard({
       detail={ detail }
       barLabel={ barLabel }
       said={ said }
+      barMotion={ barMotion }
+      waiting={ waiting }
       { ...restProps }
     />
   );

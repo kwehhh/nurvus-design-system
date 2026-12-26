@@ -6,8 +6,8 @@ import Icon from '../Icon/Icon';
 import Progress from '../Progress/Progress';
 import type { IconName } from '../../icons';
 import {
-  TRANSFER_HOLD_MS, TRANSFER_RETRY_LABEL, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferActions, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
-  type TransferKind, type TransferStatus,
+  TRANSFER_HOLD_MS, TRANSFER_RETRY_LABEL, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferActions, transferBarLabel, transferBarMotion, transferBarValueText, transferDetail, transferLook, transferMark, transferSaid, transferWaits,
+  type TransferBarMotion, type TransferKind, type TransferStatus,
 } from '../../transfer';
 import './TransferCard.scss';
 
@@ -36,6 +36,8 @@ export interface TransferBaseProps extends React.HTMLAttributes<HTMLDivElement> 
   detail?: string;
   barLabel?: string;
   said?: string;
+  barMotion?: TransferBarMotion;
+  waiting?: boolean;
   /** The names a card had before it was one card ("upload-card", "download-card"): kept on each part, so a page's own CSS and tests still find them. */
   legacy?: string;
 }
@@ -48,10 +50,13 @@ export interface TransferBaseProps extends React.HTMLAttributes<HTMLDivElement> 
  */
 export default function TransferBase({
   className, kind, name, what, loaded, total, percent, more, thumbnail, video, icon, animate, done, status, note, stay, visible,
-  onGone, onDismiss, onRetry, retryLabel = TRANSFER_RETRY_LABEL, detail, barLabel, said, legacy, ...restProps
+  onGone, onDismiss, onRetry, retryLabel = TRANSFER_RETRY_LABEL, detail, barLabel, said, barMotion = 'none', waiting = false, legacy, ...restProps
 }: TransferBaseProps) {
   const look = transferLook({ kind, loaded, total, percent, done, status, stay });
   const offers = transferActions(status, !!onRetry, !!onDismiss);
+  // The bar's motion and the wait: only while it goes (transferBarMotion, transferWaits); the CSS draws them (TransferCard.scss).
+  const waits = transferWaits(waiting, look);
+  const moves = transferBarMotion(barMotion, look, waiting);
   const part = (name_: string) => classNames(`transfer-card-${name_}`, legacy ? `${legacy}-${name_}` : undefined);
   // Leaving: on its way out. Finished, it waits TRANSFER_HOLD_MS first; taken away, it goes now. Failed, a warning, or
   // stay: it waits for visible false. After the frame, not in the effect's own run: the state follows the props.
@@ -72,7 +77,7 @@ export default function TransferBase({
   // The status is on the page empty first and gets its words TRANSFER_SAY_MS later, in the same node for as long as
   // the card lives: some screen readers skip a status that arrives already holding words. It speaks when it starts,
   // when the next one does, and when it ends; the share alone changes nothing here.
-  const words = said ?? transferSaid(kind, name, what, more, done, status, note);
+  const words = said ?? transferSaid(kind, name, what, more, done, status, note, waits);
   const [spoken, setSpoken] = React.useState('');
   React.useEffect(() => {
     const timer = setTimeout(() => setSpoken(words), TRANSFER_SAY_MS);
@@ -84,6 +89,8 @@ export default function TransferBase({
       data-kind={ kind }
       data-animate={ animate || undefined }
       data-retry={ offers.retry || undefined }
+      data-bar-motion={ moves === 'none' ? undefined : moves }
+      data-waiting={ waits || undefined }
       data-state={ leaving ? 'leaving' : (look.finished ? 'done' : (status === 'failed' ? 'failed' : undefined)) }
       { ...restProps }
     >
@@ -100,8 +107,8 @@ export default function TransferBase({
       ) : null }
       <div className={ part('body') }>
         <span className={ part('name') }>{ name }</span>
-        <Progress percent={ look.percent } status={ look.bar } size="small" label={ barLabel ?? transferBarLabel(kind, name) } hideLabel />
-        <span className={ part('detail') } aria-hidden="true" data-note={ status ? 'true' : undefined }>{ detail ?? transferDetail({ kind, what, loaded, total, percent, more, done, status, note }) }</span>
+        <Progress percent={ look.percent } status={ look.bar } size="small" label={ barLabel ?? transferBarLabel(kind, name) } valueText={ transferBarValueText(look, waiting) } hideLabel />
+        <span className={ part('detail') } aria-hidden="true" data-note={ status ? 'true' : undefined }>{ detail ?? transferDetail({ kind, what, loaded, total, percent, more, done, status, note, waiting: waits }) }</span>
       </div>
       { offers.retry ? (
         <span className={ part('actions') }>

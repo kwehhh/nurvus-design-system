@@ -92,6 +92,28 @@ $motion-float-card-out-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
 $motion-float-card-out-to-opacity: 0;
 $motion-float-card-out-to-translate-px: 8;
 $motion-float-card-hold-duration: 1.5s;
+// transferBar
+$motion-transfer-bar-sweep-duration: 1.8s;
+$motion-transfer-bar-sweep-easing: cubic-bezier(0.4, 0, 0.2, 1);
+$motion-transfer-bar-sweep-loop: true;
+$motion-transfer-bar-sweep-move-share: 0.67;
+$motion-transfer-bar-sweep-width-share: 0.4;
+$motion-transfer-bar-sweep-opacity: 0.45;
+$motion-transfer-bar-stripes-duration: 0.8s;
+$motion-transfer-bar-stripes-easing: linear;
+$motion-transfer-bar-stripes-loop: true;
+$motion-transfer-bar-stripes-size-px: 16;
+$motion-transfer-bar-stripes-opacity: 0.25;
+$motion-transfer-bar-pulse-duration: 1.6s;
+$motion-transfer-bar-pulse-easing: cubic-bezier(0.42, 0, 0.58, 1);
+$motion-transfer-bar-pulse-loop: true;
+$motion-transfer-bar-pulse-to-opacity: 0.55;
+$motion-transfer-bar-waiting-duration: 1.4s;
+$motion-transfer-bar-waiting-easing: cubic-bezier(0.42, 0, 0.58, 1);
+$motion-transfer-bar-waiting-loop: true;
+$motion-transfer-bar-waiting-width-share: 0.3;
+$motion-transfer-bar-waiting-fill-opacity: 0.4;
+$motion-transfer-bar-stall-duration: 5s;
 // sidebar
 $motion-sidebar-slide-duration: 0.25s;
 $motion-sidebar-slide-easing: cubic-bezier(0.2, 0.8, 0.2, 1);

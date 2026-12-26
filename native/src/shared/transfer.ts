@@ -94,8 +94,8 @@ export function transferLook({ kind = 'download', loaded = 0, total, percent, do
 
 /** The words for each way: going, gone, couldn't, and how it starts. */
 const WORDS = {
-  download: { going: 'Downloading', gone: 'Downloaded', could: "Couldn't download", start: 'Starting the download of' },
-  upload: { going: 'Uploading', gone: 'Uploaded', could: "Couldn't upload", start: 'Starting the upload of' },
+  download: { going: 'Downloading', gone: 'Downloaded', could: "Couldn't download", start: 'Starting the download of', wait: 'Waiting to download' },
+  upload: { going: 'Uploading', gone: 'Uploaded', could: "Couldn't upload", start: 'Starting the upload of', wait: 'Waiting to upload' },
 };
 
 /** A note as the end of a line: no full stop of its own. */
@@ -116,6 +116,8 @@ export interface TransferDetailParts {
   status?: TransferStatus;
   /** Why it failed, or the catch: "The connection dropped", "2 couldn't be found". */
   note?: string;
+  /** Nothing is moving yet, or it has stalled: the line says Waiting in place of Uploading / Downloading. */
+  waiting?: boolean;
 }
 
 /**
@@ -123,10 +125,12 @@ export interface TransferDetailParts {
  * 240.3 MB of 734.0 MB · 33%", "Downloading the video · 240.3 MB" when the size is not known, and "Downloaded 22
  * photos · 734.0 MB" at the end; "Uploading…" and "Uploaded…" the other way. With a percent and no bytes: "Uploading
  * 3 pictures · 40%". " · 2 more" when others wait. Failed: "Couldn't download 22 photos · The connection dropped" (or
- * where it stopped). A warning: "Downloaded 20 of 22 photos · 680.2 MB · 2 couldn't be found".
+ * where it stopped). A warning: "Downloaded 20 of 22 photos · 680.2 MB · 2 couldn't be found". Waiting (while it goes):
+ * "Waiting to upload 3 pictures…" before the first part, "Waiting to upload 3 pictures · 1.2 MB of 4.0 MB · 30%" stalled.
  */
-export function transferDetail({ kind = 'download', what, loaded, total, percent, more, done, status, note }: TransferDetailParts): string {
+export function transferDetail({ kind = 'download', what, loaded, total, percent, more, done, status, note, waiting = false }: TransferDetailParts): string {
   const w = WORDS[kind];
+  const going = waiting ? w.wait : w.going;
   const rest = more > 0 ? ` · ${more} more` : '';
   const why = plain(note);
   const size = loaded > 0 || total ? ` · ${transferSize(total || loaded)}` : '';
@@ -138,23 +142,24 @@ export function transferDetail({ kind = 'download', what, loaded, total, percent
   if (status === 'warning') return `${w.gone} ${what}${size}${why ? ` · ${why}` : ''}${rest}`;
   if (done) return `${w.gone} ${what}${size}${rest}`;
   const share = typeof percent === 'number' && Number.isFinite(percent) ? Math.round(Math.min(100, Math.max(0, percent))) : null;
-  if (loaded <= 0) return share !== null && share > 0 ? `${w.going} ${what} · ${share}%${rest}` : `${w.start} ${what}…${rest}`;
-  if (!total || total <= 0) return `${w.going} ${what} · ${transferSize(loaded)}${rest}`;
-  return `${w.going} ${what} · ${transferSize(loaded)} of ${transferSize(total)} · ${share ?? transferPercent(loaded, total)}%${rest}`;
+  if (loaded <= 0) return share !== null && share > 0 ? `${going} ${what} · ${share}%${rest}` : `${waiting ? w.wait : w.start} ${what}…${rest}`;
+  if (!total || total <= 0) return `${going} ${what} · ${transferSize(loaded)}${rest}`;
+  return `${going} ${what} · ${transferSize(loaded)} of ${transferSize(total)} · ${share ?? transferPercent(loaded, total)}%${rest}`;
 }
 
 /**
  * What screen readers hear when it starts ("Downloading Blade Sign, 22 photos."), when it is done, and when it failed
- * or finished with a catch, with the note: not every percent.
+ * or finished with a catch, with the note: not every percent. While it waits: "Waiting to upload Front door, 3 pictures.",
+ * so a stall is heard, and so is its end (the words go back to "Uploading…").
  */
-export function transferSaid(kind: TransferKind, name: string, what: string, more: number, done: boolean, status?: TransferStatus, note?: string): string {
+export function transferSaid(kind: TransferKind, name: string, what: string, more: number, done: boolean, status?: TransferStatus, note?: string, waiting = false): string {
   const w = WORDS[kind];
   const why = plain(note);
   const of = what ? `${name}, ${what}` : name;
   if (status === 'failed') return `${w.could} ${of}.${why ? ` ${why}.` : ''}`;
   if (status === 'warning') return `${w.gone} ${of}.${why ? ` ${why}.` : ''}`;
   if (done) return `${w.gone} ${of}.`;
-  return `${w.going} ${of}.${more > 0 ? ` ${more} more waiting.` : ''}`;
+  return `${waiting ? w.wait : w.going} ${of}.${more > 0 ? ` ${more} more waiting.` : ''}`;
 }
 
 /** What the Try now button says unless the page names it (`retryLabel`). */
@@ -181,4 +186,47 @@ export function transferMark<Name extends string>(own: TransferLook['icon'], ico
 /** The bar's name: "Downloading Blade Sign", "Uploading Front door". */
 export function transferBarLabel(kind: TransferKind, name: string): string {
   return `${WORDS[kind].going} ${name}`;
+}
+
+/**
+ * How the bar shows it is alive while it goes (motion.json, transferBar): 'none' (a plain bar), 'sweep' (a soft light
+ * crosses the filled part, then rests), 'stripes' (slanted stripes run along it) or 'pulse' (it fades a little and back).
+ */
+export type TransferBarMotion = 'none' | 'sweep' | 'stripes' | 'pulse';
+
+/** The bar's motion numbers, the one copy (motion.json, transferBar): the web's CSS is built from them, React Native runs them. */
+export const TRANSFER_BAR = motion.transferBar;
+
+/** How long with no progress before a transfer is called stalled, in ms: a slow moment on a phone network is not one. */
+export const TRANSFER_STALL_MS: number = motion.transferBar.stallMs;
+
+/**
+ * It is waiting: asked for, and still on its way. A card that is done, failed or finished with a warning never waits:
+ * how it ended is what it says.
+ */
+export function transferWaits(waiting: boolean | undefined, look: Pick<TransferLook, 'bar'>): boolean {
+  return !!waiting && look.bar === 'active';
+}
+
+/**
+ * The bar's motion as it is drawn now: the one asked for, only while it goes with something to show (a share above 0)
+ * and it is not waiting. A bar that is empty, waiting, done or failed is still.
+ */
+export function transferBarMotion(asked: TransferBarMotion | undefined, look: Pick<TransferLook, 'bar' | 'percent'>, waiting?: boolean): TransferBarMotion {
+  if (!asked || asked === 'none' || look.bar !== 'active' || !(look.percent > 0) || transferWaits(waiting, look)) return 'none';
+  return asked === 'sweep' || asked === 'stripes' || asked === 'pulse' ? asked : 'none';
+}
+
+/** What screen readers hear for the bar's value while it waits: "Waiting", or "30%, waiting"; undefined when it is not (the bar says its percent). */
+export function transferBarValueText(look: Pick<TransferLook, 'bar' | 'percent'>, waiting?: boolean): string | undefined {
+  if (!transferWaits(waiting, look)) return undefined;
+  return look.percent > 0 ? `${look.percent}%, waiting` : 'Waiting';
+}
+
+/**
+ * Whether a transfer has stalled: no progress since `lastMovedAt` for TRANSFER_STALL_MS (or `after`), both times in ms
+ * (Date.now()). Set `waiting` from it, and clear it at the next progress.
+ */
+export function transferStalled(lastMovedAt: number, now: number, after: number = TRANSFER_STALL_MS): boolean {
+  return Number.isFinite(lastMovedAt) && Number.isFinite(now) && now - lastMovedAt >= after;
 }

@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Image, Platform, Text as RNText, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, Platform, Text as RNText, View, type LayoutChangeEvent, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import Button from './Button';
 import Icon, { type IconName } from './Icon';
 import Progress from './Progress';
 import {
-  TRANSFER_DROP, TRANSFER_EASING, TRANSFER_HOLD_MS, TRANSFER_RISE, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferActions, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
-  type TransferKind, type TransferStatus,
+  TRANSFER_DROP, TRANSFER_EASING, TRANSFER_HOLD_MS, TRANSFER_RISE, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, TRANSFER_BAR, transferActions, transferBarLabel, transferBarMotion, transferBarValueText, transferDetail, transferLook, transferMark, transferSaid, transferWaits,
+  type TransferBarMotion, type TransferKind, type TransferStatus,
 } from './shared/transfer';
 import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type TransferCardKind = TransferKind;
 export type TransferCardStatus = TransferStatus;
+export type TransferCardBarMotion = TransferBarMotion;
 
 export interface TransferCardProps extends Omit<ViewProps, 'children' | 'style'> {
   /** Which way it goes: 'upload' or 'download'. It picks the arrow and the words ("Uploading", "Downloaded"). */
@@ -66,11 +67,71 @@ export interface TransferCardProps extends Omit<ViewProps, 'children' | 'style'>
   barLabel?: string;
   /** What screen readers hear, in your own words, in place of what it writes. Said when it changes, so keep the percent out of it. */
   said?: string;
+  /**
+   * How the bar shows it is alive while it goes: 'sweep' (a soft light crosses the filled part, then rests), 'stripes'
+   * (slanted stripes run along it) or 'pulse' (it fades a little and back). 'none': a plain bar. Still once it is done
+   * or failed, and when the device asks for less motion.
+   */
+  barMotion?: TransferCardBarMotion;
+  /**
+   * Nothing is moving yet, or it has stalled: a piece slides along the track, the fill dims where it got to, and the
+   * words say Waiting. Only while it goes: a card that is done or failed says how it ended.
+   */
+  waiting?: boolean;
   /** React Native styles for the card, after NURVUS's. */
   style?: StyleProp<ViewStyle>;
 }
 
 const EASE = Easing.bezier(TRANSFER_EASING[0], TRANSFER_EASING[1], TRANSFER_EASING[2], TRANSFER_EASING[3]);
+
+const SWEEP = TRANSFER_BAR.sweep;
+const WAIT = TRANSFER_BAR.waiting;
+const bezier = (e: number[]) => Easing.bezier(e[0], e[1], e[2], e[3]);
+
+/**
+ * The bar's motion, drawn over the Progress bar (TransferCard.scss on the web; motion.json's transferBar here).
+ * sweep: a light 40% of the fill wide crosses the filled part, then rests. waiting: the fill is dimmed (the track's
+ * own color over it) and a piece 30% of the track wide slides along the track. stripes and pulse are the web's: here
+ * they draw a plain bar. With Reduce Motion nothing moves: a plain bar, and a waiting one shows its piece at rest.
+ */
+function BarMotion({ moves, waits, percent, still, color, ground, radius }: {
+  moves: TransferBarMotion; waits: boolean; percent: number; still: boolean; color: string; ground: string; radius: number;
+}) {
+  const [width, setWidth] = useState(0);
+  const at = useRef(new Animated.Value(0)).current;
+  const sweeps = moves === 'sweep' && !waits;
+  const runs = (sweeps || waits) && !still && width > 0;
+  useEffect(() => {
+    at.setValue(0);
+    if (!runs) return undefined;
+    const loop = Animated.loop(waits
+      ? Animated.timing(at, { toValue: 1, duration: WAIT.ms, easing: bezier(WAIT.easing), useNativeDriver: Platform.OS !== 'web' })
+      : Animated.sequence([
+        Animated.timing(at, { toValue: 1, duration: SWEEP.ms * SWEEP.moveShare, easing: bezier(SWEEP.easing), useNativeDriver: Platform.OS !== 'web' }),
+        Animated.delay(SWEEP.ms * (1 - SWEEP.moveShare)),
+      ]));
+    loop.start();
+    return () => loop.stop();
+  }, [runs, waits, at]);
+  const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
+  const box = { position: 'absolute' as const, left: 0, top: 0, bottom: 0, overflow: 'hidden' as const, borderRadius: radius };
+  if (!sweeps && !waits) return null;
+  const fill = (width * percent) / 100;
+  // Waiting: across the whole track. Sweep: across the filled part alone.
+  const over = waits ? width : fill;
+  const piece = over * (waits ? WAIT.widthShare : SWEEP.widthShare);
+  const x = still ? 0 : at.interpolate({ inputRange: [0, 1], outputRange: [-piece, over] });
+  return (
+    <View testID="nurvus-transfer-card-bar-motion" pointerEvents="none" onLayout={ onLayout } style={ { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 } }>
+      { waits && fill > 0 ? <View style={ [box, { width: fill, backgroundColor: ground, opacity: 1 - WAIT.fillOpacity }] } /> : null }
+      { width > 0 && (waits || !still) ? (
+        <View style={ [box, { width: over }] }>
+          <Animated.View style={ { width: piece, height: '100%', borderRadius: radius, backgroundColor: color, opacity: waits ? 1 : SWEEP.opacity, transform: [{ translateX: x }] } } />
+        </View>
+      ) : null }
+    </View>
+  );
+}
 
 /**
  * A card that floats over the page while something goes up or comes down: a mark (or a picture), what it is, a
@@ -105,6 +166,8 @@ export default function TransferCard({
   detail,
   barLabel,
   said,
+  barMotion = 'none',
+  waiting = false,
   style,
   ...restProps
 }: TransferCardProps) {
@@ -143,7 +206,9 @@ export default function TransferCard({
   }, [leaving, shown, animate]);
   // Said when it starts, when the next one does, and when it ends; never each percent. A phone says it out loud;
   // on the web announce does nothing, so a live region, empty first, does.
-  const words = said ?? transferSaid(kind, name, what, more, done, status, note);
+  const waits = transferWaits(waiting, look);
+  const moves = transferBarMotion(barMotion, look, waiting);
+  const words = said ?? transferSaid(kind, name, what, more, done, status, note, waits);
   const [spoken, setSpoken] = useState('');
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -181,9 +246,12 @@ export default function TransferCard({
       { /* With Try now the words keep 144 beside the buttons; on a card too narrow for both, the buttons go under them. */ }
       <View style={ offers.retry ? { flexGrow: 1, flexShrink: 1, flexBasis: 144, minWidth: 0, gap: 4 } : { flex: 1, minWidth: 0, gap: 4 } }>
         <RNText numberOfLines={ 1 } style={ [face('sans', '600', fonts), text, { color: colors.text }] }>{ name }</RNText>
-        <Progress percent={ look.percent } status={ look.bar } size="small" label={ barLabel ?? transferBarLabel(kind, name) } hideLabel />
+        <View>
+          <Progress percent={ look.percent } status={ look.bar } size="small" label={ barLabel ?? transferBarLabel(kind, name) } valueText={ transferBarValueText(look, waiting) } hideLabel />
+          <BarMotion moves={ moves } waits={ waits } percent={ look.percent } still={ still } color={ waits ? colors['accent-fill'] : colors['on-accent'] } ground={ colors.surface } radius={ corner(12, themeLook) } />
+        </View>
         <RNText numberOfLines={ 1 } importantForAccessibility="no" accessibilityElementsHidden { ...({ 'aria-hidden': true } as object) } style={ [face('sans', '400', fonts), text, { color: colors['text-muted'] }] }>
-          { detail ?? transferDetail({ kind, what, loaded, total, percent, more, done, status, note }) }
+          { detail ?? transferDetail({ kind, what, loaded, total, percent, more, done, status, note, waiting: waits }) }
         </RNText>
       </View>
       { offers.retry || offers.dismiss ? (

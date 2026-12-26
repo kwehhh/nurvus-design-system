@@ -438,6 +438,24 @@ export function zoomOfSlider(value: number, fitScale?: number | null): number {
   return Math.min(Math.max(2 ** (value / 10) / perFit(fitScale), limits.min), limits.max);
 }
 
+/** What the bar's zoom shows: the slider's ends, step and place, and the percent read ("28%"). */
+export interface ZoomBar extends ZoomSliderRange { value: number; text: string }
+
+/** The bar's zoom for a view of a photo (of Fit while its size isn't known). */
+export function zoomBarOf(view: ImageView, fitScale?: number | null): ZoomBar {
+  return { ...zoomSliderRange(fitScale), value: zoomSliderAt(view.scale, fitScale), text: percentOf(view, fitScale) };
+}
+
+/**
+ * The bar's zoom as it is shown. A photo just paged to has no size until it has loaded, and "100% of Fit" would be read
+ * for those frames (the slider jumping to its middle and back): while it is `waiting` at Fit, what was shown `last`
+ * stays, so the bar goes from one photo's percent straight to the next one's. A zoom asked for while waiting is shown.
+ */
+export function zoomBarShown(view: ImageView, fitScale: number | null | undefined, waiting: boolean, last: ZoomBar | null): ZoomBar {
+  if (waiting && last && view.scale === 1) return last;
+  return zoomBarOf(view, fitScale);
+}
+
 /** A command a key asks for. */
 export type ViewerCommand = 'previous' | 'next' | 'zoom-at-pointer' | 'zoom-in' | 'zoom-out' | 'fit' | 'close' | 'keys';
 

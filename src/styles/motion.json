@@ -349,6 +349,61 @@
     },
     "holdMs": 1500
   },
+  "transferBar": {
+    "about": "A TransferCard's bar while it goes, as options (barMotion; none unless asked for), and while it waits. sweep: a soft light crosses the filled part, then rests, every 1.8s: it says the transfer is alive without drawing the eye from the page. stripes: slanted stripes run along the filled part, one 16px tile every 0.8s: the busiest, for a screen that is only the transfer. pulse: the filled part fades to 55% and back every 1.6s: the quietest. waiting: nothing is moving yet, or it has stalled (no progress for stallMs, 5s: long enough that a slow moment on a phone network is not called a stall): a piece 30% of the track's width slides along it every 1.4s while the fill, dimmed, keeps its place, and the words say Waiting. All of them stop when the bar finishes or fails. When the device asks for less motion nothing moves: the bar is plain, and a waiting bar shows its piece at rest at the start with the words. React Native runs sweep and waiting from these numbers; stripes and pulse are the web's.",
+    "docs": {
+      "name": "Transfer bar",
+      "used": [
+        "TransferCard"
+      ],
+      "moves": "With barMotion, the filled part of a card's bar shows it is alive while it goes: a light sweeps along it, stripes run along it, or it pulses. While it waits, a piece slides along the track.",
+      "reduced": "Nothing moves: the bar is plain, and a waiting bar shows its piece at rest with the words."
+    },
+    "sweep": {
+      "ms": 1800,
+      "easing": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "loop": true,
+      "moveShare": 0.67,
+      "widthShare": 0.4,
+      "opacity": 0.45
+    },
+    "stripes": {
+      "ms": 800,
+      "easing": "linear",
+      "loop": true,
+      "sizePx": 16,
+      "opacity": 0.25
+    },
+    "pulse": {
+      "ms": 1600,
+      "easing": [
+        0.42,
+        0,
+        0.58,
+        1
+      ],
+      "loop": true,
+      "toOpacity": 0.55
+    },
+    "waiting": {
+      "ms": 1400,
+      "easing": [
+        0.42,
+        0,
+        0.58,
+        1
+      ],
+      "loop": true,
+      "widthShare": 0.3,
+      "fillOpacity": 0.4
+    },
+    "stallMs": 5000
+  },
   "sidebar": {
     "about": "A Sidebar slides shut and open in 0.25s, fast out with a gentle settle: on a desktop the column closes to nothing while its contents, kept at their full width, slide a little and fade; on a phone the drawer slides over the page and the dimmed page fades. When the device asks for less motion it is open, or shut, at once.",
     "docs": {

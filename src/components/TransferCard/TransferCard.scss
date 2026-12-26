@@ -9,6 +9,9 @@ $transfer-speed: $motion-float-card-in-duration;
 $transfer-ease: $motion-float-card-in-easing;
 $transfer-rise: $motion-float-card-in-from-translate-px * 1px;
 $transfer-drop: $motion-float-card-out-to-translate-px * 1px;
+// The bar's motion (motion.json, transferBar).
+$sweep-width: $motion-transfer-bar-sweep-width-share;
+$stripes-size: $motion-transfer-bar-stripes-size-px * 1px;
 
 // Over the page, so its own surface and edge, and the shadow of a thing that floats: the content under it must not
 // read through. No pointer: it reports, and a click or a finger on the page under it still lands there (its Dismiss
@@ -153,6 +156,63 @@ $transfer-drop: $motion-float-card-out-to-translate-px * 1px;
     pointer-events: auto;
   }
 
+  /*
+   * The bar while it goes (barMotion) and while it waits (waiting): src/transfer.ts says when (transferBarMotion,
+   * transferWaits), motion.json's transferBar how fast. Each runs on the filled part alone, so a status color is never
+   * touched: the card names them only while the bar is active. --nurvus-transfer-phase (the Respawn card's, whose bar
+   * is made again at each update) carries a motion on from where the clock is.
+   */
+  &[data-bar-motion] .progress .bar,
+  &[data-waiting] .progress .progress-track {
+    position: relative;
+    overflow: hidden;
+  }
+
+  // sweep: a soft light, 40% of the fill wide, crosses it and rests. The page's own color over the fill, so it shows on
+  // a light fill and a dark one alike.
+  &[data-bar-motion="sweep"] .progress .bar::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: percentage($sweep-width);
+    background: linear-gradient(90deg, transparent, var(--nv-on-accent) 50%, transparent);
+    opacity: $motion-transfer-bar-sweep-opacity;
+    transform: translateX(-100%);
+    animation: nurvus-transfer-sweep $motion-transfer-bar-sweep-duration $motion-transfer-bar-sweep-easing var(--nurvus-transfer-phase, 0s) infinite;
+  }
+
+  // stripes: slanted, one 16 tile, running the way the bar fills.
+  &[data-bar-motion="stripes"] .progress .bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(-45deg, var(--nv-on-accent) 25%, transparent 25%, transparent 50%, var(--nv-on-accent) 50%, var(--nv-on-accent) 75%, transparent 75%);
+    background-size: $stripes-size $stripes-size;
+    opacity: $motion-transfer-bar-stripes-opacity;
+    animation: nurvus-transfer-stripes $motion-transfer-bar-stripes-duration $motion-transfer-bar-stripes-easing var(--nurvus-transfer-phase, 0s) infinite;
+  }
+
+  // pulse: the fill fades a little and comes back.
+  &[data-bar-motion="pulse"] .progress .bar {
+    animation: nurvus-transfer-pulse $motion-transfer-bar-pulse-duration $motion-transfer-bar-pulse-easing var(--nurvus-transfer-phase, 0s) infinite;
+  }
+
+  // waiting: the fill keeps its place, dimmed, and a piece 30% of the track wide slides along the track.
+  &[data-waiting] .progress {
+    .bar { opacity: $motion-transfer-bar-waiting-fill-opacity; }
+
+    .progress-track::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: percentage($motion-transfer-bar-waiting-width-share);
+      border-radius: inherit;
+      background: var(--nv-accent-fill);
+      transform: translateX(-100%);
+      animation: nurvus-transfer-waiting $motion-transfer-bar-waiting-duration $motion-transfer-bar-waiting-easing var(--nurvus-transfer-phase, 0s) infinite;
+    }
+  }
+
   // Read by screen readers, not drawn.
   .transfer-card-said {
     position: absolute;
@@ -178,8 +238,38 @@ $transfer-drop: $motion-float-card-out-to-translate-px * 1px;
   from { opacity: 0; }
 }
 
-// It fades without moving when the system asks for less motion.
+// The light crosses the fill (its own width is 40% of it: 250% of itself takes it past the end) in the first 67% of the
+// time, and rests for the remainder.
+@keyframes nurvus-transfer-sweep {
+  from { transform: translateX(-100%); }
+  #{percentage($motion-transfer-bar-sweep-move-share)}, to { transform: translateX(calc(100% / #{$sweep-width})); }
+}
+
+@keyframes nurvus-transfer-stripes {
+  from { background-position: 0 0; }
+  to { background-position: $stripes-size 0; }
+}
+
+@keyframes nurvus-transfer-pulse {
+  50% { opacity: $motion-transfer-bar-pulse-to-opacity; }
+}
+
+// From before the track's start to past its end: its own width is 30% of the track.
+@keyframes nurvus-transfer-waiting {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(calc(100% / #{$motion-transfer-bar-waiting-width-share})); }
+}
+
+// It fades without moving when the system asks for less motion. The bar's motion stops too: a plain bar, and a waiting
+// one shows its piece at rest at the track's start (the words say Waiting).
 @media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.transfer-card[data-bar-motion] .progress .bar { animation: none; }
+  .#{$cls-prefix}.transfer-card[data-bar-motion] .progress .bar::after { content: none; }
+  .#{$cls-prefix}.transfer-card[data-waiting] .progress .progress-track::after {
+    transform: none;
+    animation: none;
+  }
+
   .#{$cls-prefix}.transfer-card[data-animate="true"] {
     animation-name: nurvus-transfer-fade-in;
     transition: opacity $transfer-speed linear;
