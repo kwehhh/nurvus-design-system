@@ -79,6 +79,15 @@
 .ty-u12-16 { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--nv-text-muted); }
 .ty-u11 { font-size: 11px; line-height: 16px; color: var(--nv-text-muted); }
 
+// The two small roles (hint, eyebrow): drawn by Text itself, their numbers read from the tokens.
+.ty-small { margin-bottom: 16px; }
+.ty-small-role { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 16px; }
+.ty-small-role + .ty-small-role { border-top: 1px solid var(--nv-border); }
+.ty-small-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; grid-row: span 2; align-self: start; color: var(--nv-text-muted); font: 13px/20px var(--nv-font-mono); font-variant-ligatures: none; }
+.ty-small-sample { margin: 0; }
+.ty-small-code { margin: 0 0 16px; padding: 12px 16px; overflow-x: auto; border: 1px solid var(--nv-border); border-radius: 12px; background: var(--nv-surface); font: 13px/20px var(--nv-font-mono); font-variant-ligatures: none; }
+.ty-small-code code { padding: 0; border: 0; background: none; font: inherit; }
+
 // Faint 4px rows behind a paragraph, to show the lines landing on the grid.
 .ty-grid {
   padding: 0 16px;
@@ -97,6 +106,8 @@
   .ty-faces { grid-template-columns: minmax(0, 1fr); }
   .ty-role { grid-template-columns: minmax(0, 1fr); }
   .ty-role-meta { grid-row: auto; }
+  .ty-small-role { grid-template-columns: minmax(0, 1fr); }
+  .ty-small-meta { grid-row: auto; }
   .ty-compare > div { flex-direction: column; gap: 0; }
   .ty-compare-label { width: auto; }
 }

@@ -21,7 +21,8 @@ const signed = (x, d = 1) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).t
 const STEPS = Object.entries(vars).filter(([k]) => /^--space--\d+$/.test(k)).map(([, v]) => px(v)).filter((n) => n > 0).sort((a, b) => a - b);
 // The type roles, smallest first. Display is a clamp: its smallest and largest size.
 const clampRem = (v) => (v.match(/[\d.]+rem/g) || []).map(px);
-const ROLES = Object.entries(typeTokens.roles).map(([role, t]) => {
+// The five roles a page writes in; the two small ones (hint, eyebrow) belong to parts (Typography › Text Under 14).
+const ROLES = Object.entries(typeTokens.roles).filter(([, t]) => !t.small).map(([role, t]) => {
   const sizes = /clamp/.test(t.size) ? clampRem(t.size) : [px(t.size)];
   const line = /rem$/.test(t.line) ? px(t.line) : null; // display's line is a ratio of its size (1.08)
   return { role, sizes, line, ratio: line ? null : parseFloat(t.line) };

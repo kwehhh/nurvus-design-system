@@ -20,6 +20,16 @@ const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyV
 /** "1.375rem" -> "1.375rem (22px)": the token, and what it is at the default 16px. */
 const withPx = (value) => (/^[\d.]+rem$/.test(value) ? `${value} (${+(parseFloat(value) * 16).toFixed(2)}px)` : value);
 
+/** The two small roles, read from the tokens as the five are. */
+const SMALL = ['hint', 'eyebrow'];
+const SMALL_USE = {
+  hint: 'Help and an error under the field or control they are about, 4 under it. Muted for help; an error in the danger colour.',
+  eyebrow: 'A group’s name over the things it names: a menu’s section, a list’s group, the line over a page’s headline. In capitals, semibold, muted.',
+};
+const SMALL_CODE = `<Text as="p" variant="hint" tone="muted">We only use this to send your receipt.</Text>
+
+<Text as="p" variant="eyebrow" tone="muted">Reports</Text>`;
+
 const WHICH = `<>
   <Title level={ 2 }>Billing</Title>
 
@@ -56,12 +66,20 @@ export default function Typography() {
     use: USE[role],
   }));
 
+  const small = SMALL.map((role) => ({
+    role,
+    size: cssVar(`--nv-type-${role}-size`),
+    line: cssVar(`--nv-type-${role}-line`),
+    weight: cssVar(`--nv-type-${role}-weight`),
+    use: SMALL_USE[role],
+  }));
+
   return (
     <div className="dx-page gd ty">
       <h1 className="dx-page-title">Typography</h1>
       <p className="dx-lede">
-        Two typefaces, five type roles, one scale. Sizes come from tokens (<code>--nv-type-*</code>), so every page that
-        uses them matches.
+        Two typefaces, five type roles, one scale, and two small roles for the words a part sets against something
+        bigger. Sizes come from tokens (<code>--nv-type-*</code>), so every page that uses them matches.
       </p>
 
       <h2 className="gd-h2">The Typefaces</h2>
@@ -142,11 +160,11 @@ export default function Typography() {
       </p>
       <div className="ty-compare ty-under">
         <div>
-          <span className="ty-compare-label">13 on 18 · help and error text under a field</span>
+          <span className="ty-compare-label">13 on 18 · help and error text under a field (hint)</span>
           <span className="ty-u13-18">We only use this to send your receipt.</span>
         </div>
         <div>
-          <span className="ty-compare-label">13 on 20 · a tooltip, an Anchor&apos;s rows, the mono role</span>
+          <span className="ty-compare-label">13 on 20 · a tooltip, a page-link row (Anchor), a mono value</span>
           <span className="ty-u13-20">Copy the link</span>
         </div>
         <div>
@@ -154,11 +172,11 @@ export default function Typography() {
           <span className="ty-u12-18">In progress</span>
         </div>
         <div>
-          <span className="ty-compare-label">12 on 16 · a group&apos;s name, in capitals</span>
+          <span className="ty-compare-label">12 on 16 · a group&apos;s name, in capitals (eyebrow)</span>
           <span className="ty-u12-caps">Reports</span>
         </div>
         <div>
-          <span className="ty-compare-label">12 on 16 · a grid&apos;s day names, a legend, an option&apos;s second line</span>
+          <span className="ty-compare-label">12 on 16 · a calendar&apos;s day heads, a legend, the smallest Button</span>
           <span className="ty-u12-16">Mon Tue Wed Thu Fri</span>
         </div>
         <div>
@@ -174,23 +192,58 @@ export default function Typography() {
           { dataKey: 'where', title: 'Where it is today' },
         ] }
         data={ [
-          { key: 1, size: '13 on 18', use: 'Help text and an error under a field.', where: 'TextField, DateField, TimeField, Checkbox' },
-          { key: 2, size: '13 on 20', use: 'Values and code (the mono role); short words that float or index a page.', where: 'Text mono, Tooltip, Anchor, a small Avatar’s initials, a Menu section’s title with an icon' },
+          { key: 1, size: '13 on 18', use: 'Help text and an error under a field: the hint role.', where: 'TextField, DateField, TimeField, Checkbox' },
+          { key: 2, size: '13 on 20', use: 'Values and code (the mono role); short words that float (a tooltip) or index a page (a page-link row).', where: 'Text mono, Tooltip, Anchor, a small Avatar’s initials, a Menu section’s title with an icon' },
           { key: 3, size: '12 on 18', use: 'A count or a status in its own pill.', where: 'Badge, Tag' },
-          { key: 4, size: '12 on 16', use: 'A group’s name in capitals; the heads and legend of a small grid; an option’s second line; a mini Button’s words; a Slider’s marks.', where: 'PageHeader eyebrow, a secondary Title, Menu and Select group names, Calendar, DateField, Heatmap, Select, ImageFallback small' },
+          { key: 4, size: '12 on 16', use: 'A group’s name in capitals: the eyebrow role. A calendar’s day heads and a small grid’s legend; an option’s second line; the smallest (mini) Button’s words; a Slider’s marks.', where: 'PageHeader eyebrow, a secondary Title, Menu and Select group names, Calendar, DateField, Heatmap, Select, Button mini, Slider, ImageFallback small' },
           { key: 5, size: '11', use: 'Nothing new. A row’s number and time in a dense list.', where: 'HistoryList' },
         ] }
       />
       <p className="gd-p">
-        In an app: reach for the part, and its small text comes with it. Where an app draws a field of its own, its help
-        text is 13 on 18 in the muted colour, 4 under the box, as TextField&apos;s is. Nothing an app writes itself is
-        under 12.
+        In an app: reach for the part, and its small text comes with it. Where an app draws a field or a group of its
+        own, it uses one of the two small roles below, never a size written by hand. Nothing an app writes itself is
+        under 12, and 11 stays HistoryList&apos;s alone.
       </p>
+
+      <h3 className="gd-h3" id="small-roles">Two Small Roles: hint and eyebrow</h3>
+      <p className="gd-p">
+        Two of those small sizes have a name, so an app that draws its own field or its own group writes the role and
+        not the numbers: <code>{ '<Text variant="hint">' }</code> and <code>{ '<Text variant="eyebrow">' }</code>. They
+        are the sizes NURVUS&apos;s own parts use (TextField&apos;s help and error, Checkbox&apos;s hint; Menu&apos;s and
+        Select&apos;s group names, PageHeader&apos;s eyebrow), from the same tokens, so an app&apos;s own match them. Neither
+        is for running text: a sentence that stands on its own is <code>caption</code> or <code>body</code>.
+      </p>
+      <div className="ty-roles ty-small">
+        { small.map((r) => (
+          <div key={ r.role } className="ty-small-role">
+            <div className="ty-small-meta">
+              <Tag tone="neutral">{ r.role }</Tag>
+              <span>{ withPx(r.size) } / { withPx(r.line) } · { r.weight }{ r.role === 'eyebrow' ? ' · capitals' : '' }</span>
+            </div>
+            <Text as="p" variant={ r.role } tone="muted" className="ty-small-sample">
+              { r.role === 'hint' ? 'We only use this to send your receipt.' : 'Reports' }
+            </Text>
+            <span className="ty-role-use">{ r.use }</span>
+          </div>
+        )) }
+      </div>
+      <pre className="ty-small-code" tabIndex={ 0 } role="region" aria-label="The two small roles in code"><code>{ SMALL_CODE }</code></pre>
+      <ul className="gd-list">
+        <li><strong>hint</strong> goes under the thing it explains, 4 from it, and is tied to it for screen readers
+          (<code>aria-describedby</code>; in React Native <code>accessibilityHint</code>). Its 18 line is the one line
+          off the 4 grid: two lines of help stay close to their field instead of reading as a paragraph.</li>
+        <li><strong>eyebrow</strong> goes over the things it names, one line, a word or two. Capitals are slower to
+          read, so never a sentence. Over a page&apos;s one headline PageHeader sets its letters wider apart and in the
+          accent; everywhere else it is muted.</li>
+        <li>Not for a table&apos;s cells, a label beside a field, or a note under a paragraph: those are{ ' ' }
+          <code>caption</code>, in the muted colour when they should be quieter.</li>
+      </ul>
 
       <h2 className="gd-h2">Lines on the Grid</h2>
       <p className="gd-p">
-        Every line height is a multiple of 4: title 28, body 24, caption and mono 20. So a block of text is always a
-        whole number of grid steps tall, and spacing below it stays on the grid. The faint lines are every 4px.
+        Every line height of the five roles is a multiple of 4: title 28, body 24, caption and mono 20. So a block of
+        text is always a whole number of grid steps tall, and spacing below it stays on the grid. The faint lines are
+        every 4px. (Of the small roles, eyebrow&apos;s 16 is on it too; hint&apos;s 18 is not, and says why above.)
       </p>
       <div className="ty-grid">
         <Text as="p" variant="body">
@@ -213,6 +266,8 @@ export default function Typography() {
           { key: 4, use: 'A value: color, id, token', how: '<Text variant="mono">' },
           { key: 5, use: 'The one big headline', how: '<Text as="h1" variant="display">' },
           { key: 6, use: 'Words inside a line', how: '<Text> (a span), or just text' },
+          { key: 7, use: 'Help or an error under a field of your own', how: '<Text as="p" variant="hint" tone="muted">' },
+          { key: 8, use: 'A group’s name over its things', how: '<Text variant="eyebrow" tone="muted">' },
         ] }
       />
       <Example owner="Guide" code={ WHICH } codeOpen />

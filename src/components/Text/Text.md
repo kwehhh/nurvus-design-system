@@ -12,6 +12,24 @@ import { Text } from '@nurvus/ui';
 </div>
 ```
 
+### Two Small Roles: Hint and Eyebrow
+For words that sit against something bigger that says what they are about. `hint` (13 on an 18 line) is help or an error under a field or a control of your own, 4 under it; `eyebrow` (12 on a 16 line, semibold, in capitals) is a group's name over the things it names. NURVUS's own fields and menus draw theirs from the same two roles, so yours match. Neither is for running text: a sentence on its own is `caption` or `body`. More on the **Typography** page, under Text Under 14.
+```jsx
+import { Text } from '@nurvus/ui';
+
+<div style={ { display: 'grid', gap: 16 } }>
+  <div style={ { display: 'grid', gap: 4 } }>
+    <Text variant="caption" weight="medium">Email</Text>
+    <Text variant="body">ada@example.com</Text>
+    <Text as="p" variant="hint" tone="muted">We only use this to send your receipt.</Text>
+  </div>
+  <div style={ { display: 'grid', gap: 8 } }>
+    <Text as="p" variant="eyebrow" tone="muted">This week</Text>
+    <Text as="p" variant="body">Three runs finished, one is waiting on you.</Text>
+  </div>
+</div>
+```
+
 ### Plain Text
 ```jsx
 <Text>Hi</Text>
