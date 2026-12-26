@@ -49,3 +49,15 @@ import { Divider, Text } from '@nurvus/ui';
   <Text>Notifications on this device</Text>
 </div>
 ```
+
+### In a Card
+Inside one card, between two groups that are not the same kind of thing: 16, the room for groups inside a section.
+```jsx
+import { Divider, Panel, Text } from '@nurvus/ui';
+
+<Panel style={ { maxWidth: 420 } }>
+  <Text variant="body">Notifications by email</Text>
+  <Divider spacing={ 16 } />
+  <Text variant="body">Notifications on this device</Text>
+</Panel>
+```

@@ -5,7 +5,7 @@ The NURVUS design system for React Native: iPhone, Android, and the web through 
 with React Native's own views instead of HTML and CSS. Every component page on [design.nurvus.ai](https://design.nurvus.ai/)
 shows each example in React Native too: pick **React Native** above its code.
 
-So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, ThemeToggle, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu, Link, Callout, SegmentedControl, Select, DateField, ToastHost, RadarChart (the first chart) and Slider** (Menu: navigation and actions; its tree, `kind="tree"`, not yet). More parts follow the same way, one at a time.
+So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, ThemeToggle, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu, Link, Callout, SegmentedControl, Select, DateField, ToastHost, RadarChart (the first chart), Slider, Divider, Kbd, Skeleton, EmptyState, SummaryRow and NavToggle** (Menu: navigation and actions; its tree, `kind="tree"`, not yet), and two parts the web set does not have yet, **Switch and Collapse** (below). More parts follow the same way, one at a time.
 
 ## Add it
 
@@ -82,8 +82,45 @@ The props are the web's, except where a phone has no such thing:
 | A Slider's keys (← → ↑ ↓ a step, Page Up and Page Down ten, Home and End) and its `<input type="range">` | an adjustable: a screen reader's swipe up or down moves a step (VoiceOver, TalkBack); a press or a drag on the row moves the thumb; on the web the same keys; `onChange(value, event)`: the event a drag's or a swipe's |
 | A `Select`'s keys (↓ ↑ Home End, typing to find an option, Enter, Esc) and its `id` | none: a phone has no keys, and its screen reader needs no ids; a press opens the list under the button (above it when there is no room below), a press picks, the back button or a press outside closes it; to a finger the button and each option reach 44 |
 | A `DateField` opens NURVUS's month grid under it with a mouse (`calendar={ false }`: the browser's calendar), and the system's picker on a touch screen | NURVUS's month grid, always, in a `Sheet` (a phone has no browser calendar; `calendar` changes nothing); its days 44 to a finger; `onChange(day, event)`'s event is the press on the day |
+| A `SummaryRow`'s `onClick`, and the hairline it draws by itself between two rows that touch | `onPress`; with `href` it is called first, then the link opens with `Linking` (call `event.preventDefault()` to go to a screen of the app yourself); `divided` draws the hairline above a row: give it to every row after the first (a phone's part can't see the row before it). Under a finger the row takes the fill the web shows under the pointer |
+| A `Skeleton`'s `width` and `size` as any CSS length | a number as on the web (`width`: a percent; `size`: px), or `'60%'`, `'160px'`, `'6rem'`; every block on the screen is lit by one band and breathes on one clock; with Reduce Motion it is the tint alone |
+| A `Kbd`'s caps sized in em, by the words around it | by the type the part it sits in hands down (a Button's label), else body's 16: 12.8 letters in a 20.5 cap |
+| A `NavToggle`'s `controls` (aria-controls) | on the web only (a phone's screen reader has no such tie); it says "Show navigation" / "Hide navigation" and expanded or collapsed; 32 to the eye, 44 to a finger; with Reduce Motion the shapes change at once |
+| An `EmptyState`'s title as an `<h3>` (`level`) | a heading (`aria-level` on the web; a phone's screen reader has headings, not levels) |
 | `ToastHost`'s `--toast-bottom` (over a tab bar) | `style={ { bottom: 80 } }`; put the one `ToastHost` last in the app's root view, so it shows over every screen |
 | `ToastHost`: several toasts stacked, a pile from three | One card: the newest shows, and the one before it comes back when that one goes; each still stays its own time (3 seconds, longer words longer) |
+
+## Two parts the web does not have yet
+
+`@nurvus/ui` has no switch and no fold of its own yet, so these two have no web twin to be measured against. They follow NURVUS's rules (its colours by role, its type roles, its motion) and take their behaviour from FieldRun's, which the phone kit is being built for. When the web gets them, these keep their props or change with it.
+
+**`Switch`**: the one on and off control, for something that takes effect at once (a `Checkbox` is for a yes or no sent with a form). It is the device's own switch in the theme's colours: off, the track is `border-strong`; on, `accent-fill` with the thumb in `on-accent`; off, the thumb is the page colour in a light theme and the text colour in a dark one.
+
+```jsx
+<Switch label="Available for runs" checked={ on } onChange={ setOn } />
+<Switch label="Required" hideLabel checked={ required } onChange={ setRequired } />
+```
+
+| Prop | What it does |
+| --- | --- |
+| `label` (needed) | What it switches. Drawn before the switch (body, 16/24), and its name to a screen reader |
+| `hideLabel` | The switch alone, for a row that already says what it switches; the label is still its name |
+| `hint` | A quieter line under the label (the `hint` role, 13/18), heard as the description |
+| `checked`, `onChange(checked)` | On or off, and the new value; without `checked` it holds its own |
+| `disabled` | Half strength, does nothing |
+| `style` | The row's (the switch's own with `hideLabel`) |
+
+Only the switch presses, not the words. No haptic: an app that wants one calls it in `onChange`.
+
+**`Collapse`**: what a fold shows and hides. Its height runs from 0 to its content's own and back in 0.3s on CSS's `ease`, nothing fades (a Menu section's motion; `COLLAPSE` holds the numbers). Open and at rest it is as tall as what it holds; shut, what it holds is not drawn; with Reduce Motion it opens and shuts at once.
+
+```jsx
+<Collapse open={ open }><View style={ { paddingTop: 16 } }>…</View></Collapse>
+```
+
+Put the space above the content inside it (its own padding), not between it and what comes before, or that space jumps in at once.
+
+`useStill()` says whether the device asks for less motion, for an app's own moving views.
 
 ## Kept the same, by machine
 

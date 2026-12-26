@@ -75,14 +75,14 @@ import { Grid, Skeleton, Stack, Text } from '@nurvus/ui';
 ### While Loading
 The blocks are hidden from screen readers. Say what is loading once, for the region they fill: `aria-busy` on it, and one status (here a caption that shows; above it is unseen).
 ```jsx
-import { Skeleton, Text } from '@nurvus/ui';
+import { Layout, Skeleton, Text } from '@nurvus/ui';
 
-<div aria-busy="true" style={ { maxWidth: 420 } }>
+<Layout aria-busy="true" itemSpacing={ 0 } style={ { maxWidth: 420 } }>
   <Text variant="caption" tone="muted" role="status">Loading your runs…</Text>
   <Skeleton kind="title" width={ 60 } />
   <Skeleton width={ 92 } />
   <Skeleton width={ 70 } />
-</div>
+</Layout>
 ```
 
 ### When It Shows

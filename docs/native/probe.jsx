@@ -5,6 +5,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import * as Web from '@nurvus/ui';
 import * as Native from '@nurvus/native';
+import { View } from 'react-native';
 import '@nurvus/ui/themes/all.css';
 import '@fontsource-variable/inter/wght.css';
 import '@fontsource/jetbrains-mono/400.css';
@@ -20,6 +21,9 @@ const TYPES = ['primary', 'secondary', 'outline', 'ghost', 'danger'];
 
 /** A web Text as a paragraph, the block it is in a page (as="p"; a phone has no elements, so React Native has no as). */
 const para = (L) => (L === Web ? { as: 'p' } : {});
+
+/** A column `width` wide to draw a part in: the web's a <div>, React Native's a View (a part that fills its row fills a View). */
+const column = (L, width, part, pad = 0) => (L === Web ? <div style={ { width, padding: `0 ${pad}px`, boxSizing: 'content-box' } }>{ part }</div> : <View style={ { width: width + 2 * pad, paddingHorizontal: pad } }>{ part }</View>);
 
 /** Slider's cases: the docs' examples, 280 wide; deep, so the track, the fill, the thumb and every mark are compared. */
 const SPACE = [0, 4, 8, 12, 16, 24, 32, 48, 64];
@@ -247,6 +251,48 @@ const CASES = [
   ['TimeField large, a time', (L) => <L.TimeField label="Remind me at" size="large" value="09:00" onChange={ () => {} } />],
   ['TimeField with an error', (L) => <L.TimeField label="Visit at" value="06:30" min="08:00" error="The office opens at 8:00 AM." onChange={ () => {} } />],
   ['TimeField small', (L) => <L.TimeField label="From" size="small" value="21:30" onChange={ () => {} } />],
+  // The small parts FieldRun shares by name (26 Dec 2026). Each in a 320 column, as a card's.
+  // Divider: the hairline with its room, 16 apart, with a label at the start and in the middle.
+  ['Divider', (L) => <L.Divider style={ { width: 320 } } />],
+  ['Divider 16', (L) => <L.Divider spacing={ 16 } style={ { width: 320 } } />],
+  ['Divider with a label', (L) => <L.Divider label="Thursday, December 4" style={ { width: 320 } } />],
+  ['Divider, or', (L) => <L.Divider label="or" labelAlign="center" spacing={ 16 } style={ { width: 320 } } />],
+  // Kbd: a shortcut of two caps, one key from children.
+  ['Kbd shortcut', (L) => <L.Kbd keys={ ['⌘', 'K'] } />, { deep: true }],
+  ['Kbd one key', (L) => <L.Kbd>Esc</L.Kbd>, { deep: true }],
+  // Skeleton: every kind (the probe asks for less motion: the tint alone on both sides), a line at 60%, sizes of its own.
+  ...['title', 'body', 'caption', 'button', 'picture', 'face'].map((kind) => [`Skeleton ${kind}`, (L) => column(L, 320, <L.Skeleton kind={ kind } />), { deep: true }]),
+  ['Skeleton a line at 60%', (L) => column(L, 320, <L.Skeleton width={ 60 } />), { deep: true }],
+  ['Skeleton a button 160 wide', (L) => column(L, 320, <L.Skeleton kind="button" width="160px" />), { deep: true }],
+  ['Skeleton a face of 64', (L) => column(L, 320, <L.Skeleton kind="face" size={ 64 } />), { deep: true }],
+  // EmptyState: the title alone; the icon, the words and the way out.
+  ['EmptyState title alone', (L) => column(L, 320, <L.EmptyState title="No runs yet" />), { deep: true }],
+  ['EmptyState', (L) => column(L, 320, <L.EmptyState icon="search" title="No runs match" action={ <L.Button type="secondary">Clear the Filters</L.Button> }>Try another word, or clear the filters to see every run.</L.EmptyState>), { deep: true }],
+  ['EmptyState level 2', (L) => column(L, 320, <L.EmptyState icon="folder" title="Nothing here" level={ 2 }>Files you add show up here.</L.EmptyState>), { deep: true }],
+  // SummaryRow: a plain row, an urgent one, one that leads somewhere (the web's onClick is a phone's onPress).
+  ['SummaryRow', (L) => <L.SummaryRow label="Finished this week" value="12" style={ { width: 320 } } />, { deep: true }],
+  ['SummaryRow urgent', (L) => <L.SummaryRow label="Waiting on you" value="3" urgent style={ { width: 320 } } />, { deep: true }],
+  ['SummaryRow that leads somewhere', (L) => column(L, 320, <L.SummaryRow label="Open runs" value="7" { ...(L === Web ? { onClick: () => {} } : { onPress: () => {} }) } />, 8), { deep: true }],
+  // NavToggle: the hamburger shut, open (a cross), its asymmetric lines; the sidebar icon shown and hidden.
+  ['NavToggle', (L) => <L.NavToggle open={ false } />],
+  ['NavToggle open', (L) => <L.NavToggle open />],
+  ['NavToggle asymmetric', (L) => <L.NavToggle open={ false } lines="asymmetric" />],
+  ['NavToggle sidebar, shown', (L) => <L.NavToggle open variant="sidebar" label="sidebar" />],
+  ['NavToggle sidebar, hidden', (L) => <L.NavToggle open={ false } variant="sidebar" label="sidebar" />],
+];
+
+/**
+ * Parts @nurvus/ui does not have yet (no web twin), so nothing to stand beside: drawn alone, in every theme, so a part
+ * that throws fails the page. Checked by hand against the rules they follow (native/README.md).
+ */
+const NATIVE_ONLY = [
+  ['Switch off', <Native.Switch label="Available for runs" />],
+  ['Switch on', <Native.Switch label="Available for runs" checked onChange={ () => {} } />],
+  ['Switch with a hint', <Native.Switch label="Email me a copy" hint="Sent when the run is approved." checked onChange={ () => {} } />],
+  ['Switch alone', <Native.Switch label="Required" hideLabel />],
+  ['Switch disabled', <Native.Switch label="Available for runs" disabled />],
+  ['Collapse open', <Native.Collapse open><Native.Text variant="body">Approvers see the run before it is sent.</Native.Text></Native.Collapse>],
+  ['Collapse shut', <Native.Collapse open={ false }><Native.Text variant="body">Not drawn.</Native.Text></Native.Collapse>],
 ];
 
 /**
@@ -299,6 +345,11 @@ function Probe() {
         </div>
       )) }
       { SCREEN_CASES.map(([name]) => <div key={ name } hidden data-screen-case={ name } />) }
+      { NATIVE_ONLY.map(([name, part]) => (
+        <div className="case" key={ name } data-native-only={ name }>
+          <div className="side" style={ { width: 320 } }><Native.Layout>{ part }</Native.Layout></div>
+        </div>
+      )) }
       { FONT_CASES.map(([name, fonts, part, family, weight]) => (
         <div className="case" key={ name } data-font-case={ name } data-family={ family } data-weight={ weight }>
           <Native.NurvusProvider theme={ theme } fonts={ fonts }>{ part }</Native.NurvusProvider>

@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { Text as RNText, useWindowDimensions, type StyleProp, type TextProps as RNTextProps, type TextStyle } from 'react-native';
+import { StyleSheet, Text as RNText, useWindowDimensions, type StyleProp, type TextProps as RNTextProps, type TextStyle } from 'react-native';
 import { InheritContext, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type TextVariant = 'display' | 'title' | 'body' | 'caption' | 'mono' | 'hint' | 'eyebrow';
@@ -29,6 +29,8 @@ const TONE = { default: 'text', muted: 'text-muted', subtle: 'text-subtle' } as 
 const WEIGHT = { regular: '400', medium: '500', semibold: '600', bold: '700' } as const;
 /** Inside a NURVUS Text: what it leaves out, the words around it already give (React Native's nested text). Link reads it too. */
 export const InText = React.createContext(false);
+/** The size of the words of the NURVUS Text a part sits in, for what the web sizes in em (a Kbd's caps). None outside one. */
+export const TextSize = React.createContext<number | null>(null);
 
 /**
  * Text in one of the type roles (display, title, body, caption, mono, and the small hint and eyebrow), from NURVUS's type scale, in the theme's text
@@ -40,6 +42,7 @@ export default function Text({ variant, tone, weight, children, style, ...restPr
   const inherited = useContext(InheritContext);
   const nested = useContext(InText);
   const fonts = useNurvusFonts();
+  const around = useContext(TextSize);
   const { width } = useWindowDimensions();
 
   const base: TextStyle = nested ? {} : { ...(inherited.text ?? typeStyle('body', width, fonts)), color: inherited.color ?? colors.text };
@@ -49,9 +52,12 @@ export default function Text({ variant, tone, weight, children, style, ...restPr
     // Its own weight in the role's face (mono's, or sans): a face with a family per weight changes family.
     ...(weight ? face(variant === 'mono' ? 'mono' : 'sans', WEIGHT[weight], fonts) : null),
   };
+  const size = StyleSheet.flatten([base, own, style] as StyleProp<TextStyle>)?.fontSize ?? around;
   return (
     <InText.Provider value>
-      <RNText style={ [base, own, style] } { ...restProps }>{ children }</RNText>
+      <TextSize.Provider value={ size ?? null }>
+        <RNText style={ [base, own, style] } { ...restProps }>{ children }</RNText>
+      </TextSize.Provider>
     </InText.Provider>
   );
 }

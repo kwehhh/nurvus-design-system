@@ -7,6 +7,7 @@
 //   onClick={ … }                  → onPress={ … }          (React Native's press)
 //   <Text as="h2">                 → <Text role="heading">   (a phone's screen reader has headings, not levels; as="p",
 //                                    "span"… go: a phone has no elements)
+//   <SummaryRow> after a SummaryRow → <SummaryRow divided>     (the hairline the web's CSS draws between two rows)
 //   import … from '@nurvus/ui'      → `import { … } from '@nurvus/native'`, naming every part the code uses
 //
 // An example it can't make honestly says why, and the docs show that instead of drawing something else: a part with no
@@ -37,8 +38,8 @@ export function nativeExports(root) {
 
 /** The props a phone has no use for, by part (native/test/props.mjs lists why). */
 const WEB_ONLY = { '*': ['className', 'href', 'htmlType', 'target', 'rel'] };
-/** One of those a native part takes after all (20 Dec 2026: a Link's href, which a press opens with Linking on a phone). */
-const NATIVE_TAKES = { Link: ['href'] };
+/** One of those a native part takes after all (20 Dec 2026: a Link's href, which a press opens with Linking on a phone; a SummaryRow's, the same). */
+const NATIVE_TAKES = { Link: ['href'], SummaryRow: ['href'] };
 /**
  * A prop value only the web part has yet, by part: the docs say so instead of drawing something else (19 Dec 2026: the
  * native Menu draws navigation and actions; its tree is not in React Native yet).
@@ -119,6 +120,18 @@ export function nativeCode(source, { native, ui }) {
     if (node.type === 'ObjectProperty' && node.key.type === 'Identifier' && node.key.name in WEB_CSS) {
       const instead = WEB_CSS[node.key.name];
       notYet.add(`web CSS ${node.key.name}${instead ? ` (React Native: ${instead})` : ''}`);
+    }
+    // A SummaryRow right after another: the web draws the hairline between them by itself (CSS); a phone's row is told.
+    if (node.type === 'JSXElement' || node.type === 'JSXFragment') {
+      let before = null;
+      for (const child of node.children) {
+        if (child.type === 'JSXText' && !child.value.trim()) continue;
+        const name = child.type === 'JSXElement' && child.openingElement.name.type === 'JSXIdentifier' ? child.openingElement.name.name : null;
+        if (name === 'SummaryRow' && before === 'SummaryRow' && !child.openingElement.attributes.some((attr) => attr.type === 'JSXAttribute' && attr.name.name === 'divided')) {
+          edits.push([child.openingElement.name.end, child.openingElement.name.end, ' divided']);
+        }
+        before = name;
+      }
     }
     // Words straight in a Layout: a phone needs them in a Text.
     if (node.type === 'JSXText' && node.value.trim() && parent && parent.type === 'JSXElement') {

@@ -198,6 +198,35 @@ const PARTS = {
       style: 'on the wrapper either way: CSS on the web, React Native styles on a phone',
     },
   },
+  // 26 Dec 2026: the small parts FieldRun shares by name (plan-nurvus-native step 2).
+  Divider: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
+  Kbd: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
+  Skeleton: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
+  EmptyState: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
+  SummaryRow: {
+    webOnly: { onClick: "a click: a phone has presses (onPress)" },
+    nativeOnly: {
+      onPress: "a press, where the web has onClick; with href it is called before the link opens",
+      divided: "the hairline above a row: the web draws it by itself between two rows that touch (CSS); a phone's part can't see the row before it, so the app says so",
+      style: 'React Native styles, where the web has className',
+    },
+  },
+  NavToggle: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
 };
 /** On every web part: the web's own styling hook. */
 const WEB_EVERYWHERE = { className: 'a CSS class: a phone has no CSS (style instead)' };
