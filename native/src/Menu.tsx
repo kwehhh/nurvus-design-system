@@ -4,7 +4,7 @@ import Icon, { type IconName } from './Icon';
 import { seeThrough } from './color';
 import metrics from './shared/menuMetrics.json';
 import { groupId, isGroup, menuGroups, menuKind, menuOpenState, sectionId, type MenuSize } from './shared/menuState';
-import { corner, face, useNurvusFonts, useNurvusTheme, type NurvusFonts, type NurvusTheme } from './theme';
+import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme, type NurvusFonts, type NurvusTheme } from './theme';
 import { touch } from './touch';
 
 export type { MenuSize };
@@ -265,7 +265,7 @@ function NavPlain({ ctx, section, sid }: { ctx: NavContext; section: MenuSection
   const icons = section.items.some((item) => item.icon);
   const label: TextStyle = icons
     ? { fontSize: 13, lineHeight: 20, ...face('sans', '500', fonts), color: colors.text }
-    : { fontSize: 12, lineHeight: 16, ...face('sans', '600', fonts), color: colors['text-muted'], letterSpacing: 0.48, textTransform: 'uppercase' };
+    : { ...typeStyle('eyebrow', 0, fonts), color: colors['text-muted'] };
   return (
     <View role={ titled ? 'group' : undefined } aria-label={ titled && typeof section.title === 'string' ? section.title : undefined }>
       { titled ? (
@@ -526,7 +526,7 @@ function MenuActions({
         // A group's label: muted capitals; where its rows have icons, its own words in line with the rows' words past them.
         const title: TextStyle = icons
           ? { fontSize: 13, lineHeight: 20, ...face('sans', '500', fonts), paddingLeft: TITLE_IN + 16 + 8 }
-          : { fontSize: 12, lineHeight: 16, ...face('sans', '600', fonts), paddingLeft: TITLE_IN, letterSpacing: 0.48, textTransform: 'uppercase' };
+          : { ...typeStyle('eyebrow', 0, fonts), paddingLeft: TITLE_IN };
         return (
           <View
             key={ sid }

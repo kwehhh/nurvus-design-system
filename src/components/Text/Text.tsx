@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import './Text.scss';
 
-export type TextVariant = 'display' | 'title' | 'body' | 'caption' | 'mono';
+export type TextVariant = 'display' | 'title' | 'body' | 'caption' | 'mono' | 'hint' | 'eyebrow';
 export type TextTone = 'default' | 'muted' | 'subtle';
 export type TextWeight = 'regular' | 'medium' | 'semibold' | 'bold';
 
@@ -13,6 +13,9 @@ export interface TextProps extends React.HTMLAttributes<HTMLElement> {
   /**
    * Type role: display (the one big headline), title (section headings),
    * body (running text), caption (labels and notes), mono (values and code).
+   * Two small ones, for words that sit against what they are about: hint
+   * (13 on 18, help under a field) and eyebrow (12 on 16, semibold capitals,
+   * a group's name over its things).
    */
   variant?: TextVariant;
   /** Text color from the theme: default (text), muted or subtle. */
@@ -26,7 +29,8 @@ export interface TextProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 /**
- * Text in one of the type roles (display, title, body, caption, mono). The
+ * Text in one of the type roles (display, title, body, caption, mono, and the
+ * small hint and eyebrow). The
  * sizes come from the `--nv-type-*` tokens, so every NURVUS page uses the same
  * scale. Without a `variant` it inherits its parent's type. A paragraph is
  * `<Text as="p" variant="body">`.

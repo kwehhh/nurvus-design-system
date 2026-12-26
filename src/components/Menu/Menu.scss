@@ -269,10 +269,11 @@ $menu-speed: 0.3s;
     > .menu-heading span.menu-title {
       cursor: default;
       color: var(--nv-text-muted);
-      font-size: 0.75rem;
-      line-height: 1rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      // The eyebrow role (type.json): 12 on 16, in capitals; its 600 is .menu-title's own.
+      font-size: var(--nv-type-eyebrow-size);
+      line-height: var(--nv-type-eyebrow-line);
+      letter-spacing: var(--nv-type-eyebrow-tracking);
+      text-transform: var(--nv-type-eyebrow-case);
 
       &:hover { background: none; }
     }
@@ -388,10 +389,11 @@ $menu-speed: 0.3s;
     .menu-title {
       cursor: default;
       color: var(--nv-text-muted);
-      font-size: 0.75rem;
-      line-height: 1rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      // The eyebrow role (type.json): 12 on 16, in capitals; its 600 is .menu-title's own.
+      font-size: var(--nv-type-eyebrow-size);
+      line-height: var(--nv-type-eyebrow-line);
+      letter-spacing: var(--nv-type-eyebrow-tracking);
+      text-transform: var(--nv-type-eyebrow-case);
 
       &:hover { background: none; }
     }

@@ -6,7 +6,7 @@ import type { TextFieldSize } from './TextField';
 import { dayLabel, formatDay, parseDay, plusDays, plusMonths, sameDay, todayOf, toYmd, weekdays, weeksOf, weekStart, type Day } from './shared/month';
 import metrics from './shared/textFieldMetrics.json';
 import { locale } from './locale';
-import { face, useNurvusFonts, useNurvusTheme } from './theme';
+import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
 export interface DateFieldProps extends Omit<ViewProps, 'children' | 'style'> {
@@ -107,7 +107,7 @@ export default function DateField({
 
   const edge = error ? colors.danger : open ? colors.accent : colors['border-strong'];
   const ring = error ? colors.danger : colors.accent;
-  const note: TextStyle = { ...face('sans', '400', fonts), fontSize: 13, lineHeight: 18 };
+  const note: TextStyle = typeStyle('hint', 0, fonts);
   const said = chosen ? formatDay(locale, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }, chosen) : undefined;
 
   const first: Day = { y: focus.y, m: focus.m, d: 1 };

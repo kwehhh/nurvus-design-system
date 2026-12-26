@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Pressable, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Icon from './Icon';
-import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 import { mix } from './color';
 
@@ -74,7 +74,7 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
             </View>
             <View style={ { flexShrink: 1, gap: 4 } }>
               <RNText style={ [words, { color: colors.text }] }>{ label }</RNText>
-              { hint ? <RNText style={ [face('sans', '400', fonts), { fontSize: 13, lineHeight: 18, color: colors['text-muted'] }] }>{ hint }</RNText> : null }
+              { hint ? <RNText style={ [typeStyle('hint', 0, fonts), { color: colors['text-muted'] }] }>{ hint }</RNText> : null }
             </View>
           </>
         );

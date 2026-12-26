@@ -2,7 +2,7 @@
 
 // Type roles: sizes and weights from the --nv-type-* tokens (src/styles/type.json).
 .#{$cls-prefix}.text {
-  @each $role in display, title, body, caption, mono {
+  @each $role in display, title, body, caption, mono, hint, eyebrow {
     &[data-variant="#{$role}"] {
       margin: 0;
       font-size: var(--nv-type-#{$role}-size);
@@ -14,6 +14,11 @@
 
   &[data-variant="mono"] {
     font-family: var(--nv-font-mono);
+  }
+
+  // A group's name is in capitals (type.json: eyebrow's case).
+  &[data-variant="eyebrow"] {
+    text-transform: var(--nv-type-eyebrow-case);
   }
 
   &[data-tone="default"] { color: var(--nv-text); }

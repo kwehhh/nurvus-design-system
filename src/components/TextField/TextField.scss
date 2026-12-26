@@ -129,8 +129,9 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     align-items: flex-start;
     gap: $--space--4;
     margin: 0;
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
+    // The hint role (type.json): 13 on 18.
+    font-size: var(--nv-type-hint-size);
+    line-height: var(--nv-type-hint-line);
   }
 
   .text-field-hint { color: var(--nv-text-muted); }

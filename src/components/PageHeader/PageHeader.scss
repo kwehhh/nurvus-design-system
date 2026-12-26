@@ -23,11 +23,13 @@
   .page-header-eyebrow {
     margin: 0 0 $--space--8;
     color: var(--nv-accent);
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-weight: 600;
+    // The eyebrow role (type.json): 12 on 16, semibold, in capitals; over a page's one headline its letters sit wider
+    // apart (0.12em, not the role's 0.04em).
+    font-size: var(--nv-type-eyebrow-size);
+    line-height: var(--nv-type-eyebrow-line);
+    font-weight: var(--nv-type-eyebrow-weight);
     letter-spacing: 0.12em;
-    text-transform: uppercase;
+    text-transform: var(--nv-type-eyebrow-case);
   }
 
   .page-header-title {

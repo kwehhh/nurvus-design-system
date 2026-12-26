@@ -6,7 +6,7 @@ import type { TextFieldSize } from './TextField';
 import { nearestTime, nowOf, parseTime, shownTime, timeLabel, timeSteps, toHm } from './shared/time';
 import metrics from './shared/textFieldMetrics.json';
 import { locale } from './locale';
-import { face, useNurvusFonts, useNurvusTheme } from './theme';
+import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
 export interface TimeFieldProps extends Omit<ViewProps, 'children' | 'style'> {
@@ -82,7 +82,7 @@ export default function TimeField({
 
   const edge = error ? colors.danger : open ? colors.accent : colors['border-strong'];
   const ring = error ? colors.danger : colors.accent;
-  const note: TextStyle = { ...face('sans', '400', fonts), fontSize: 13, lineHeight: 18 };
+  const note: TextStyle = typeStyle('hint', 0, fonts);
   const said = chosen !== null ? timeLabel(locale, chosen) : undefined;
 
   const cell = finger ? 44 : 36;

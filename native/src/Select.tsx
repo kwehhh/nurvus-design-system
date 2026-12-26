@@ -3,7 +3,7 @@ import { AccessibilityInfo, Animated, Modal, Platform, Pressable, ScrollView, Te
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { mix } from './color';
 import { groupOptions, selectKey } from './shared/select';
-import { face, useNurvusFonts, useNurvusTheme } from './theme';
+import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
 export interface SelectOption {
@@ -262,7 +262,7 @@ export default function Select({
               if (!group.name) return <React.Fragment key={ `ungrouped-${g}` }>{ group.options.map(({ option, index }) => drawOption(option, index)) }</React.Fragment>;
               return (
                 <View key={ group.name } role="group" aria-label={ group.name } style={ g === 0 ? null : { marginTop: 4, paddingTop: 4, borderTopWidth: 1, borderTopColor: colors.border } }>
-                  <RNText style={ [face('sans', '600', fonts), { fontSize: 12, lineHeight: 16, letterSpacing: 0.48, textTransform: 'uppercase', color: colors['text-muted'], paddingVertical: 4, paddingHorizontal: 8 }] }>{ group.name }</RNText>
+                  <RNText style={ [typeStyle('eyebrow', 0, fonts), { color: colors['text-muted'], paddingVertical: 4, paddingHorizontal: 8 }] }>{ group.name }</RNText>
                   { group.options.map(({ option, index }) => drawOption(option, index)) }
                 </View>
               );

@@ -129,17 +129,19 @@ const clamp = (value: string, width: number): number | null => {
 };
 
 /**
- * A type role as React Native styles: size, line height, tracking and weight from NURVUS's src/styles/type.json, in
- * px. `width` is the window's, for display's clamp() (use useWindowDimensions()); `fonts` the app's (useNurvusFonts()).
+ * A type role as React Native styles: size, line height, tracking, weight and (eyebrow) capitals from NURVUS's
+ * src/styles/type.json, in px. `width` is the window's, for display's clamp() (use useWindowDimensions()); `fonts` the app's (useNurvusFonts()).
  */
 export function typeStyle(role: TypeRole, width: number, fonts?: NurvusFonts): TextStyle {
-  const r = typeData.roles[role];
+  const r: { size: string; line: string; weight: string; tracking: string; case?: string } = typeData.roles[role];
   const size = clamp(r.size, width) ?? px(r.size, rem);
   return {
     fontSize: size,
     lineHeight: Math.round(px(r.line, size) * 100) / 100,
     letterSpacing: px(r.tracking, size),
     ...face(role === 'mono' ? 'mono' : 'sans', r.weight as TextStyle['fontWeight'], fonts),
+    // A role in capitals (eyebrow).
+    ...(r.case ? { textTransform: r.case as TextStyle['textTransform'] } : null),
   };
 }
 

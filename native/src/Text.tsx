@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { Text as RNText, useWindowDimensions, type StyleProp, type TextProps as RNTextProps, type TextStyle } from 'react-native';
 import { InheritContext, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
-export type TextVariant = 'display' | 'title' | 'body' | 'caption' | 'mono';
+export type TextVariant = 'display' | 'title' | 'body' | 'caption' | 'mono' | 'hint' | 'eyebrow';
 export type TextTone = 'default' | 'muted' | 'subtle';
 export type TextWeight = 'regular' | 'medium' | 'semibold' | 'bold';
 
@@ -10,6 +10,9 @@ export interface TextProps extends RNTextProps {
   /**
    * Type role: display (the one big headline), title (section headings),
    * body (running text), caption (labels and notes), mono (values and code).
+   * Two small ones, for words that sit against what they are about: hint
+   * (13 on 18, help under a field) and eyebrow (12 on 16, semibold capitals,
+   * a group's name over its things).
    */
   variant?: TextVariant;
   /** Text color from the theme: default (text), muted or subtle. */
@@ -28,7 +31,7 @@ const WEIGHT = { regular: '400', medium: '500', semibold: '600', bold: '700' } a
 export const InText = React.createContext(false);
 
 /**
- * Text in one of the type roles (display, title, body, caption, mono), from NURVUS's type scale, in the theme's text
+ * Text in one of the type roles (display, title, body, caption, mono, and the small hint and eyebrow), from NURVUS's type scale, in the theme's text
  * colours. Without a `variant` it takes the type around it (a Button's label, the Text it sits in), else body. A
  * heading says so to screen readers with `role="heading"`, as `as="h2"` does on the web (a phone's have no heading levels).
  */

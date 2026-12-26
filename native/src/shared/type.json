@@ -38,6 +38,23 @@
       "weight": "400",
       "tracking": "0",
       "use": "Values: hex codes, tokens, numbers, code."
+    },
+    "hint": {
+      "size": "0.8125rem",
+      "line": "1.125rem",
+      "weight": "400",
+      "tracking": "0",
+      "small": true,
+      "use": "Help and error text under the field or control it is about."
+    },
+    "eyebrow": {
+      "size": "0.75rem",
+      "line": "1rem",
+      "weight": "600",
+      "tracking": "0.04em",
+      "case": "uppercase",
+      "small": true,
+      "use": "A group's name, in capitals, over the things it names."
     }
   }
 }

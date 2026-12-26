@@ -126,11 +126,12 @@ $select-speed: 0.12s;
   .select-group-label {
     padding: var(--space--4) var(--space--8);
     color: var(--nv-text-muted);
-    font-size: 0.75rem;
-    line-height: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    // The eyebrow role (type.json): 12 on 16, semibold, in capitals.
+    font-size: var(--nv-type-eyebrow-size);
+    line-height: var(--nv-type-eyebrow-line);
+    font-weight: var(--nv-type-eyebrow-weight);
+    letter-spacing: var(--nv-type-eyebrow-tracking);
+    text-transform: var(--nv-type-eyebrow-case);
   }
 
   .select-option {

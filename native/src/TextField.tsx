@@ -3,7 +3,7 @@ import { Pressable, Text as RNText, TextInput, View, type StyleProp, type TextIn
 import Icon, { type IconName } from './Icon';
 import { seeThrough } from './color';
 import metrics from './shared/textFieldMetrics.json';
-import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
+import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 
 export type TextFieldSize = 'small' | 'medium' | 'large';
@@ -135,7 +135,7 @@ export default function TextField({
   const hover = { onMouseEnter: () => setHovered(true), onMouseLeave: () => setHovered(false) } as object;
   const ring = error ? colors.danger : colors.accent;
   const words: TextStyle = { ...face('sans', '400', fonts), fontSize, lineHeight: multiline ? fontSize * 1.5 : m.lineHeight, color: colors.text };
-  const note = { fontSize: 13, lineHeight: 18 };
+  const note = typeStyle('hint', 0, fonts);
 
   return (
     <View style={ [{ flexDirection: 'column', gap: 4, minWidth: 0, alignSelf: 'stretch' }, style] }>
@@ -198,10 +198,10 @@ export default function TextField({
       { error ? (
         <View style={ { flexDirection: 'row', alignItems: 'flex-start', gap: 4 } }>
           <View style={ { height: 18, justifyContent: 'center' } }><Icon name="alert-circle" size={ 16 } color={ colors.danger } /></View>
-          <RNText style={ [face('sans', '400', fonts), note, { color: colors.danger, flexShrink: 1 }] }>{ error }</RNText>
+          <RNText style={ [note, { color: colors.danger, flexShrink: 1 }] }>{ error }</RNText>
         </View>
       ) : hint ? (
-        <RNText style={ [face('sans', '400', fonts), note, { color: colors['text-muted'] }] }>{ hint }</RNText>
+        <RNText style={ [note, { color: colors['text-muted'] }] }>{ hint }</RNText>
       ) : null }
     </View>
   );
