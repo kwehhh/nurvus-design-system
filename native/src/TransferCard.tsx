@@ -4,7 +4,7 @@ import Button from './Button';
 import Icon, { type IconName } from './Icon';
 import Progress from './Progress';
 import {
-  TRANSFER_DROP, TRANSFER_EASING, TRANSFER_HOLD_MS, TRANSFER_RISE, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
+  TRANSFER_DROP, TRANSFER_EASING, TRANSFER_HOLD_MS, TRANSFER_RISE, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferActions, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
   type TransferKind, type TransferStatus,
 } from './shared/transfer';
 import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
@@ -53,6 +53,13 @@ export interface TransferCardProps extends Omit<ViewProps, 'children' | 'style'>
   onGone?: () => void;
   /** A failed card gets a Dismiss button (an X at its end) that calls this: set `visible` false there. Without it, a failed card has nothing to press, and the page takes it away. */
   onDismiss?: () => void;
+  /**
+   * A failed card gets a small text button before the Dismiss X that calls this: start it again there. For a failure the
+   * person can do something about at once (the connection is back), when the page has no button of its own for it.
+   */
+  onRetry?: () => void;
+  /** What that button says. */
+  retryLabel?: string;
   /** The line under the bar in your own words, in place of the one it writes ("2 of 5", "Kept on this device. It goes up with the next sync."). */
   detail?: string;
   /** The bar's name for screen readers, in your own words, in place of the one it writes ("Uploading Front door"). */
@@ -69,8 +76,9 @@ const EASE = Easing.bezier(TRANSFER_EASING[0], TRANSFER_EASING[1], TRANSFER_EASI
  * A card that floats over the page while something goes up or comes down: a mark (or a picture), what it is, a
  * Progress bar and how far in words. It rises 16 and fades in when it starts; done, it fills and says so for 1.5
  * seconds, then fades away and onGone is called; failed, it says why and stays, with a Dismiss button when you give
- * it `onDismiss`. With Reduce Motion on it fades without moving. Place it (absolute, above the bar it belongs to); it
- * takes no touch but its Dismiss button, so the page under it still answers. Its speed, hold and words are NURVUS's
+ * it `onDismiss` and a Try now button before it when you give it `onRetry`. With Reduce Motion on it fades without
+ * moving. Place it (absolute, above the bar it belongs to); it takes no touch but those buttons, so the page under it
+ * still answers. Its speed, hold and words are NURVUS's
  * src/transfer.ts. DownloadCard is this card coming down.
  */
 export default function TransferCard({
@@ -92,6 +100,8 @@ export default function TransferCard({
   visible = true,
   onGone,
   onDismiss,
+  onRetry,
+  retryLabel = 'Try now',
   detail,
   barLabel,
   said,
@@ -145,14 +155,14 @@ export default function TransferCard({
 
   const text = { fontSize: 14, lineHeight: 20 };
   const rise = still || !animate ? [] : [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [leaving ? TRANSFER_DROP : TRANSFER_RISE, 0] }) }];
-  const dismiss = status === 'failed' && !!onDismiss;
+  const offers = transferActions(status, !!onRetry, !!onDismiss);
   const tile = { width: 44, height: 44, borderRadius: corner(8, themeLook), backgroundColor: colors['surface-hover'] };
   return (
     <Animated.View
       testID="nurvus-transfer-card"
-      pointerEvents={ dismiss ? 'box-none' : 'none' }
+      pointerEvents={ offers.retry || offers.dismiss ? 'box-none' : 'none' }
       style={ [
-        { flexDirection: 'row', alignItems: 'center', gap: 12, width: '100%', maxWidth: 760, padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: corner(12, themeLook), backgroundColor: colors.surface, boxShadow: '0px 6px 20px rgba(0, 0, 0, 0.22)', opacity: shown, transform: rise } as ViewStyle,
+        { flexDirection: 'row', flexWrap: offers.retry ? 'wrap' : 'nowrap', alignItems: 'center', gap: 12, width: '100%', maxWidth: 760, padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: corner(12, themeLook), backgroundColor: colors.surface, boxShadow: '0px 6px 20px rgba(0, 0, 0, 0.22)', opacity: shown, transform: rise } as ViewStyle,
         style,
       ] }
       { ...restProps }
@@ -168,14 +178,20 @@ export default function TransferCard({
           { video ? <Icon name="play" size={ 16 } color="#fff" /> : null }
         </View>
       ) : null }
-      <View style={ { flex: 1, minWidth: 0, gap: 4 } }>
+      { /* With Try now the words keep 144 beside the buttons; on a card too narrow for both, the buttons go under them. */ }
+      <View style={ offers.retry ? { flexGrow: 1, flexShrink: 1, flexBasis: 144, minWidth: 0, gap: 4 } : { flex: 1, minWidth: 0, gap: 4 } }>
         <RNText numberOfLines={ 1 } style={ [face('sans', '600', fonts), text, { color: colors.text }] }>{ name }</RNText>
         <Progress percent={ look.percent } status={ look.bar } size="small" label={ barLabel ?? transferBarLabel(kind, name) } hideLabel />
         <RNText numberOfLines={ 1 } importantForAccessibility="no" accessibilityElementsHidden { ...({ 'aria-hidden': true } as object) } style={ [face('sans', '400', fonts), text, { color: colors['text-muted'] }] }>
           { detail ?? transferDetail({ kind, what, loaded, total, percent, more, done, status, note }) }
         </RNText>
       </View>
-      { dismiss ? <Button type="ghost" tone="muted" size="small" icon="close" accessibilityLabel="Dismiss" onPress={ () => onDismiss?.() } /> : null }
+      { offers.retry || offers.dismiss ? (
+        <View testID="nurvus-transfer-card-actions" style={ { flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 0, marginLeft: 'auto' } }>
+          { offers.retry ? <Button testID="nurvus-transfer-card-retry" type="ghost" size="small" onPress={ () => onRetry?.() }>{ retryLabel }</Button> : null }
+          { offers.dismiss ? <Button type="ghost" tone="muted" size="small" icon="close" accessibilityLabel="Dismiss" onPress={ () => onDismiss?.() } /> : null }
+        </View>
+      ) : null }
       { Platform.OS === 'web' ? (
         <View { ...({ 'aria-live': 'polite' } as object) } style={ { position: 'absolute', width: 1, height: 1, overflow: 'hidden', opacity: 0 } }>
           <RNText>{ spoken }</RNText>

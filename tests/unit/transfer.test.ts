@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TRANSFER_HOLD_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferMark, transferPercent, transferSaid, transferSize } from '../../src/transfer';
+import { TRANSFER_HOLD_MS, TRANSFER_RETRY_LABEL, TRANSFER_SPEED_MS, transferActions, transferBarLabel, transferDetail, transferLook, transferMark, transferPercent, transferSaid, transferSize } from '../../src/transfer';
 import { DOWNLOAD_HOLD_MS, DOWNLOAD_SPEED_MS, downloadDetail, downloadLook, downloadSaid } from '../../src/download';
 import { uploadDetail, uploadParts, uploadSaid } from '../../src/upload';
 import { TOAST_LEAVE_MS } from '../../src/toast';
@@ -91,4 +91,15 @@ test('the mark: an icon asked for by name stands in for the arrow while it goes,
   assert.equal(transferMark('warning', 'image'), 'warning');
   assert.equal(transferMark('upload', true), 'upload');
   assert.equal(transferMark('download', false), 'download');
+});
+
+test('what a card offers to press: Try now and Dismiss on a failed card alone, each only when the page gave it', () => {
+  assert.equal(TRANSFER_RETRY_LABEL, 'Try now');
+  assert.deepEqual(transferActions('failed', true, true), { retry: true, dismiss: true });
+  assert.deepEqual(transferActions('failed', true, false), { retry: true, dismiss: false });
+  assert.deepEqual(transferActions('failed', false, true), { retry: false, dismiss: true });
+  assert.deepEqual(transferActions('failed', false, false), { retry: false, dismiss: false });
+  // Going, done, or done with a warning: it reports, with nothing to press, whatever the page gave it.
+  assert.deepEqual(transferActions(undefined, true, true), { retry: false, dismiss: false });
+  assert.deepEqual(transferActions('warning', true, true), { retry: false, dismiss: false });
 });

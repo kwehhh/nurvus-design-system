@@ -28,6 +28,10 @@ export interface DownloadCardProps extends ElementProps {
   onGone?: () => void;
   /** A failed card gets a Dismiss button (an X at its end) that calls this: card.update({ visible: false }) there. */
   onDismiss?: () => void;
+  /** A failed card gets a small text button before the Dismiss X that calls this: start it again there. */
+  onRetry?: () => void;
+  /** What that button says. */
+  retryLabel?: string;
 }
 
 /**
@@ -38,7 +42,7 @@ export interface DownloadCardProps extends ElementProps {
  * the same elements. Keep the element it returns.
  */
 export default function DownloadCard(props: DownloadCardProps): NurvusElement<HTMLDivElement, DownloadCardProps> {
-  return transferCard(props, ({ name, what = 'the file', received = 0, total, more = 0, done = false, status, note, stay = false, visible = true, onGone, onDismiss }) => ({
-    kind: 'download', name, what, loaded: received, total, more, video: false, icon: true, animate: true, done, status, note, stay, visible, onGone, onDismiss,
+  return transferCard(props, ({ name, what = 'the file', received = 0, total, more = 0, done = false, status, note, stay = false, visible = true, onGone, onDismiss, onRetry, retryLabel = 'Try now' }) => ({
+    kind: 'download', name, what, loaded: received, total, more, video: false, icon: true, animate: true, done, status, note, stay, visible, onGone, onDismiss, onRetry, retryLabel,
   }), 'download-card');
 }

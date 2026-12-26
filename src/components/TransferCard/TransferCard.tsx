@@ -47,6 +47,13 @@ export interface TransferCardProps extends React.HTMLAttributes<HTMLDivElement> 
   onGone?: () => void;
   /** A failed card gets a Dismiss button (an X at its end) that calls this: set `visible` false there. Without it, a failed card has nothing to press, and the page takes it away. */
   onDismiss?: () => void;
+  /**
+   * A failed card gets a small text button before the Dismiss X that calls this: start it again there. For a failure the
+   * person can do something about at once (the connection is back), when the page has no button of its own for it.
+   */
+  onRetry?: () => void;
+  /** What that button says. */
+  retryLabel?: string;
   /** The line under the bar in your own words, in place of the one it writes ("2 of 5", "Kept on this device. It goes up with the next sync."). */
   detail?: string;
   /** The bar's name for screen readers, in your own words, in place of the one it writes ("Uploading Front door"). */
@@ -60,9 +67,10 @@ export interface TransferCardProps extends React.HTMLAttributes<HTMLDivElement> 
 /**
  * A card that floats over the page while something goes up or comes down: a mark (or a picture), what it is, a
  * Progress bar and how far in words. It rises a little and fades in when it starts; done, it fills and says so for
- * 1.5 seconds, then fades away; failed, it says why and stays, with a Dismiss button when you give it `onDismiss`.
+ * 1.5 seconds, then fades away; failed, it says why and stays, with a Dismiss button when you give it `onDismiss`
+ * and a Try now button before it when you give it `onRetry`.
  * Drawn over the content, not in it, so nothing on the page moves. Place it (absolute or fixed, above the bar it
- * belongs to); it takes no pointer but its Dismiss button, so the page under it still answers.
+ * belongs to); it takes no pointer but those buttons, so the page under it still answers.
  *
  * UploadCard and DownloadCard are this card with their own defaults and words.
  */
@@ -85,6 +93,8 @@ export default function TransferCard({
   visible = true,
   onGone,
   onDismiss,
+  onRetry,
+  retryLabel = 'Try now',
   detail,
   barLabel,
   said,
@@ -112,6 +122,8 @@ export default function TransferCard({
       visible={ visible }
       onGone={ onGone }
       onDismiss={ onDismiss }
+      onRetry={ onRetry }
+      retryLabel={ retryLabel }
       detail={ detail }
       barLabel={ barLabel }
       said={ said }

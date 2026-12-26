@@ -110,6 +110,6 @@ document.getElementById('app').append(box);
 
 Screen readers hear "Uploading Front door. 2 more waiting." when it starts and when the next one does, and "Uploaded Front door." once it is `done`, not every percent. Its status is on the page empty first and gets the words a moment later, in the same place for as long as the card is up: some screen readers skip a status that arrives already holding words. The bar inside is a progressbar with its value, for anyone who asks. Nothing on the card can be pressed: put Cancel or Retry on the page.
 
-When it fails (`status="failed"`, `note`, `onDismiss` for a Dismiss button), and for progress counted in bytes (`what`, `loaded`, `total`), see How It Ends on [TransferCard](#/Components/TransferCard): UploadCard takes the same props.
+When it fails (`status="failed"`, `note`, `onRetry` for a Try now button, `onDismiss` for a Dismiss button), and for progress counted in bytes (`what`, `loaded`, `total`), see How It Ends on [TransferCard](#/Components/TransferCard): UploadCard takes the same props.
 
 It is [TransferCard](#/Components/TransferCard) going up: one card for uploads and downloads, with [DownloadCard](#/Components/DownloadCard) the other way, which always has its mark and always rises in. UploadCard keeps its own defaults (no mark, no motion until asked) so a card already on a page stays as it is.

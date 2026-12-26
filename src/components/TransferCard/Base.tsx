@@ -6,7 +6,7 @@ import Icon from '../Icon/Icon';
 import Progress from '../Progress/Progress';
 import type { IconName } from '../../icons';
 import {
-  TRANSFER_HOLD_MS, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
+  TRANSFER_HOLD_MS, TRANSFER_RETRY_LABEL, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferActions, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
   type TransferKind, type TransferStatus,
 } from '../../transfer';
 import './TransferCard.scss';
@@ -31,6 +31,8 @@ export interface TransferBaseProps extends React.HTMLAttributes<HTMLDivElement> 
   visible: boolean;
   onGone?: () => void;
   onDismiss?: () => void;
+  onRetry?: () => void;
+  retryLabel?: string;
   detail?: string;
   barLabel?: string;
   said?: string;
@@ -46,9 +48,10 @@ export interface TransferBaseProps extends React.HTMLAttributes<HTMLDivElement> 
  */
 export default function TransferBase({
   className, kind, name, what, loaded, total, percent, more, thumbnail, video, icon, animate, done, status, note, stay, visible,
-  onGone, onDismiss, detail, barLabel, said, legacy, ...restProps
+  onGone, onDismiss, onRetry, retryLabel = TRANSFER_RETRY_LABEL, detail, barLabel, said, legacy, ...restProps
 }: TransferBaseProps) {
   const look = transferLook({ kind, loaded, total, percent, done, status, stay });
+  const offers = transferActions(status, !!onRetry, !!onDismiss);
   const part = (name_: string) => classNames(`transfer-card-${name_}`, legacy ? `${legacy}-${name_}` : undefined);
   // Leaving: on its way out. Finished, it waits TRANSFER_HOLD_MS first; taken away, it goes now. Failed, a warning, or
   // stay: it waits for visible false. After the frame, not in the effect's own run: the state follows the props.
@@ -80,6 +83,7 @@ export default function TransferBase({
       className={ classNames(className, 'transfer-card', legacy, CONSTANT.CLASS_PREFIX) }
       data-kind={ kind }
       data-animate={ animate || undefined }
+      data-retry={ offers.retry || undefined }
       data-state={ leaving ? 'leaving' : (look.finished ? 'done' : (status === 'failed' ? 'failed' : undefined)) }
       { ...restProps }
     >
@@ -99,8 +103,16 @@ export default function TransferBase({
         <Progress percent={ look.percent } status={ look.bar } size="small" label={ barLabel ?? transferBarLabel(kind, name) } hideLabel />
         <span className={ part('detail') } aria-hidden="true" data-note={ status ? 'true' : undefined }>{ detail ?? transferDetail({ kind, what, loaded, total, percent, more, done, status, note }) }</span>
       </div>
-      { status === 'failed' && onDismiss ? (
-        <Button className={ part('dismiss') } type="ghost" tone="muted" size="small" icon="close" aria-label="Dismiss" onClick={ () => onDismiss() } />
+      { offers.retry ? (
+        <span className={ part('actions') }>
+          <Button className={ part('retry') } type="ghost" size="small" onClick={ () => onRetry?.() }>{ retryLabel }</Button>
+          { offers.dismiss ? (
+            <Button className={ part('dismiss') } type="ghost" tone="muted" size="small" icon="close" aria-label="Dismiss" onClick={ () => onDismiss?.() } />
+          ) : null }
+        </span>
+      ) : null }
+      { offers.dismiss && !offers.retry ? (
+        <Button className={ part('dismiss') } type="ghost" tone="muted" size="small" icon="close" aria-label="Dismiss" onClick={ () => onDismiss?.() } />
       ) : null }
       <span className={ part('said') } role="status">{ spoken }</span>
     </div>

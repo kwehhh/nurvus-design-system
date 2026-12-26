@@ -123,9 +123,33 @@ $transfer-drop: $motion-float-card-out-to-translate-px * 1px;
     white-space: nowrap;
   }
 
-  // Dismiss, on a failed card: the one thing on it that can be pressed.
+  // Dismiss, on a failed card: with Try now, all on it that can be pressed.
   .transfer-card-dismiss {
     flex: none;
+    pointer-events: auto;
+  }
+
+  // Try now and Dismiss together, on a failed card given onRetry: 4 apart, as buttons with no fill of their own sit,
+  // and never squeezed. The words keep 144 of width beside them: on a card too narrow for both (under about 350),
+  // the buttons go to a row of their own under the words, at its end, so the reason it failed is not a column a few
+  // letters wide.
+  &[data-retry="true"] {
+    flex-wrap: wrap;
+
+    .transfer-card-body { flex-basis: 9rem; }
+  }
+
+  .transfer-card-actions {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: $--space--4;
+    margin-inline-start: auto;
+  }
+
+  .transfer-card-retry {
+    flex: none;
+    white-space: nowrap;
     pointer-events: auto;
   }
 

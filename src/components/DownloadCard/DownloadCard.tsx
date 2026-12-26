@@ -15,7 +15,7 @@ export interface DownloadCardProps extends React.HTMLAttributes<HTMLDivElement> 
   more?: number;
   /** It has all come down: the bar fills and the words say "Downloaded", for 1.5 seconds; then it fades away and onGone is called. */
   done?: boolean;
-  /** How it ended, when not simply done: 'failed' (it stopped: the bar stays where it got to, in red, and the words say it couldn't) or 'warning' (it finished with a catch). Either stays until visible is false: put Try Again, or what comes next, on the page. */
+  /** How it ended, when not simply done: 'failed' (it stopped: the bar stays where it got to, in red, and the words say it couldn't) or 'warning' (it finished with a catch). Either stays until visible is false: give it onRetry for a Try now button on the card, or put what comes next on the page. */
   status?: DownloadStatus;
   /** Why it failed, or the catch, in a few words: "The connection dropped", "2 couldn't be found". Shown after the line's first words and said to screen readers. */
   note?: string;
@@ -27,6 +27,13 @@ export interface DownloadCardProps extends React.HTMLAttributes<HTMLDivElement> 
   onGone?: () => void;
   /** A failed card gets a Dismiss button (an X at its end) that calls this: set visible false there. Without it a failed card has nothing to press. */
   onDismiss?: () => void;
+  /**
+   * A failed card gets a small text button before the Dismiss X that calls this: start it again there. For a failure the
+   * person can do something about at once (the connection is back), when the page has no button of its own for it.
+   */
+  onRetry?: () => void;
+  /** What that button says. */
+  retryLabel?: string;
   /** Custom class name. */
   className?: string;
 }
@@ -54,6 +61,8 @@ export default function DownloadCard({
   visible = true,
   onGone,
   onDismiss,
+  onRetry,
+  retryLabel = 'Try now',
   ...restProps
 }: DownloadCardProps) {
   return (
@@ -76,6 +85,8 @@ export default function DownloadCard({
       visible={ visible }
       onGone={ onGone }
       onDismiss={ onDismiss }
+      onRetry={ onRetry }
+      retryLabel={ retryLabel }
       { ...restProps }
     />
   );

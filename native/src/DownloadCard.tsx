@@ -15,7 +15,7 @@ export interface DownloadCardProps extends Omit<ViewProps, 'children' | 'style'>
   more?: number;
   /** It has all come down: the bar fills and the words say "Downloaded", for 1.5 seconds; then it fades away and onGone is called. */
   done?: boolean;
-  /** How it ended, when not simply done: 'failed' (it stopped: the bar stays where it got to, in red, and the words say it couldn't) or 'warning' (it finished with a catch). Either stays until visible is false: put Try Again, or what comes next, on the page. */
+  /** How it ended, when not simply done: 'failed' (it stopped: the bar stays where it got to, in red, and the words say it couldn't) or 'warning' (it finished with a catch). Either stays until visible is false: give it onRetry for a Try now button on the card, or put what comes next on the page. */
   status?: DownloadStatus;
   /** Why it failed, or the catch, in a few words: "The connection dropped", "2 couldn't be found". Shown after the line's first words and said to screen readers. */
   note?: string;
@@ -27,6 +27,13 @@ export interface DownloadCardProps extends Omit<ViewProps, 'children' | 'style'>
   onGone?: () => void;
   /** A failed card gets a Dismiss button (an X at its end) that calls this: set visible false there. Without it a failed card has nothing to press. */
   onDismiss?: () => void;
+  /**
+   * A failed card gets a small text button before the Dismiss X that calls this: start it again there. For a failure the
+   * person can do something about at once (the connection is back), when the page has no button of its own for it.
+   */
+  onRetry?: () => void;
+  /** What that button says. */
+  retryLabel?: string;
   /** React Native styles for the card, after NURVUS's. */
   style?: StyleProp<ViewStyle>;
 }
@@ -36,8 +43,8 @@ export interface DownloadCardProps extends Omit<ViewProps, 'children' | 'style'>
  * Progress bar and how far in words. It rises 16 and fades in when it starts;
  * done, it fills and says so for 1.5 seconds, then fades away and onGone is
  * called. With Reduce Motion on it fades without moving. Place it (absolute,
- * above the bar it belongs to); it takes no touch, so the page under it still
- * answers. It is TransferCard coming down; its speed, hold and words are
+ * above the bar it belongs to); it takes no touch but a failed card's buttons, so the page under
+ * it still answers. It is TransferCard coming down; its speed, hold and words are
  * NURVUS's src/transfer.ts.
  */
 export default function DownloadCard({
@@ -53,6 +60,8 @@ export default function DownloadCard({
   visible = true,
   onGone,
   onDismiss,
+  onRetry,
+  retryLabel = 'Try now',
   style,
   ...restProps
 }: DownloadCardProps) {
@@ -72,6 +81,8 @@ export default function DownloadCard({
       visible={ visible }
       onGone={ onGone }
       onDismiss={ onDismiss }
+      onRetry={ onRetry }
+      retryLabel={ retryLabel }
       style={ style }
       { ...restProps }
     />

@@ -155,7 +155,19 @@ export function transferSaid(kind: TransferKind, name: string, what: string, mor
   return `${w.going} ${of}.${more > 0 ? ` ${more} more waiting.` : ''}`;
 }
 
-/** The bar's name: "Downloading Blade Sign", "Uploading Front door". */
+/** What the Try now button says unless the page names it (`retryLabel`). */
+export const TRANSFER_RETRY_LABEL = 'Try now';
+
+/**
+ * What a card offers to press, in the order it is drawn and Tab reaches it: Try now first, then Dismiss. Only a failed
+ * card offers anything, and only what the page gave it something to call: a card that is going, done, or done with a
+ * warning reports and takes no pointer.
+ */
+export function transferActions(status: TransferStatus | undefined, canRetry: boolean, canDismiss: boolean): { retry: boolean; dismiss: boolean } {
+  const failed = status === 'failed';
+  return { retry: failed && canRetry, dismiss: failed && canDismiss };
+}
+
 /**
  * The mark's icon: the card's own (the arrow while it goes, then a check or a sign), or while it goes the icon asked
  * for by name. `icon` true or false leaves the card's own.
@@ -164,6 +176,7 @@ export function transferMark<Name extends string>(own: TransferLook['icon'], ico
   return typeof icon === 'string' && (own === 'download' || own === 'upload') ? icon : own;
 }
 
+/** The bar's name: "Downloading Blade Sign", "Uploading Front door". */
 export function transferBarLabel(kind: TransferKind, name: string): string {
   return `${WORDS[kind].going} ${name}`;
 }

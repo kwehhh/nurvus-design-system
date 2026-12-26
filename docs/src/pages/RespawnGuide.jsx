@@ -1162,7 +1162,7 @@ export const NOTES = {
   DropZone: 'Watches the element it returns for dragged files; update({ disabled, label… }) rebuilds it.',
   CopyField: 'A press copies the value and its button becomes a check named Copied for 1.5 seconds; update({ value }) changes what it holds, in place.',
   RollingNumber: 'update({ value }) builds it again, and the digits that changed roll from the value it showed before (a higher one from the top, a lower one from below). Keep the element it returns.',
-  TransferCard: 'update({ loaded, total, done, status… }) changes it in place, card and status the same elements. done: true holds it 1.5 seconds, then it fades and calls onGone: take it off the page there (card.remove()). status: "failed" stays; with onDismiss it has a Dismiss button.',
+  TransferCard: 'update({ loaded, total, done, status… }) changes it in place, card and status the same elements. done: true holds it 1.5 seconds, then it fades and calls onGone: take it off the page there (card.remove()). status: "failed" stays; with onDismiss it has a Dismiss button, and with onRetry a Try now button before it (retryLabel names it).',
   UploadCard: 'update({ percent, name, more… }) changes it in place, so its status stays the same node: the percent alone says nothing new; the next name or count is said once. update({ done: true }) fills it, holds 1.5 seconds and takes it away, then onGone.',
   DownloadCard: 'update({ received, total, done… }) changes it in place, card and status the same elements. done: true holds it 1.5 seconds, then it fades and calls onGone: take it off the page there.',
   FullPageModal: 'Mount it on document.body. update({ visible }) animates it in or out and keeps the same element.',

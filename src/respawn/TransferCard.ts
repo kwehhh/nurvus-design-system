@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import {
-  TRANSFER_HOLD_MS, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
+  TRANSFER_HOLD_MS, TRANSFER_RETRY_LABEL, TRANSFER_SAY_MS, TRANSFER_SPEED_MS, transferActions, transferBarLabel, transferDetail, transferLook, transferMark, transferSaid,
   type TransferKind, type TransferStatus,
 } from '../transfer';
 import type { IconName } from '../icons';
@@ -52,6 +52,10 @@ export interface TransferCardProps extends ElementProps {
   onGone?: () => void;
   /** A failed card gets a Dismiss button (an X at its end) that calls this: card.update({ visible: false }) there. */
   onDismiss?: () => void;
+  /** A failed card gets a small text button before the Dismiss X that calls this: start it again there (as the React one's). */
+  onRetry?: () => void;
+  /** What that button says. */
+  retryLabel?: string;
   /** The line under the bar in your own words, in place of the one it writes. */
   detail?: string;
   /** The bar's name for screen readers, in your own words, in place of the one it writes (as the React one's). */
@@ -64,10 +68,10 @@ export interface TransferCardProps extends ElementProps {
 export interface TransferParts {
   kind: TransferKind; name: string; what: string; loaded: number; total?: number; percent?: number; more: number; thumbnail?: string;
   video: boolean; icon: boolean | IconName; animate: boolean; done: boolean; status?: TransferStatus; note?: string; stay: boolean; visible: boolean;
-  onGone?: () => void; onDismiss?: () => void; detail?: string; barLabel?: string; said?: string;
+  onGone?: () => void; onDismiss?: () => void; onRetry?: () => void; retryLabel?: string; detail?: string; barLabel?: string; said?: string;
 }
 
-const OWN = ['kind', 'name', 'what', 'loaded', 'total', 'percent', 'more', 'thumbnail', 'video', 'icon', 'animate', 'done', 'status', 'note', 'stay', 'visible', 'onGone', 'onDismiss', 'detail', 'barLabel', 'said'];
+const OWN = ['kind', 'name', 'what', 'loaded', 'total', 'percent', 'more', 'thumbnail', 'video', 'icon', 'animate', 'done', 'status', 'note', 'stay', 'visible', 'onGone', 'onDismiss', 'onRetry', 'retryLabel', 'detail', 'barLabel', 'said'];
 
 /**
  * The one card behind TransferCard, UploadCard and DownloadCard, as plain DOM. `read` turns a wrapper's props into the
@@ -93,6 +97,8 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
   };
   const inside = (p: TransferParts): Child[] => {
     const look = transferLook(p);
+    const offers = transferActions(p.status, !!p.onRetry, !!p.onDismiss);
+    const dismiss = () => Button({ className: part('dismiss'), type: 'ghost', tone: 'muted', size: 'small', icon: 'close', 'aria-label': 'Dismiss', onClick: () => read(current).onDismiss?.() });
     return [
       p.icon && !p.thumbnail ? { tag: 'span', className: part('mark'), 'aria-hidden': 'true', ...(p.done && !p.status ? { 'data-done': 'true' } : {}), ...(p.status ? { 'data-status': p.status } : {}), children: Icon({ name: transferMark(look.icon, p.icon) }) } : null,
       p.thumbnail ? {
@@ -110,9 +116,15 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
           { tag: 'span', className: part('detail'), 'aria-hidden': 'true', ...(p.status ? { 'data-note': 'true' } : {}), children: p.detail ?? transferDetail(p) },
         ],
       },
-      p.status === 'failed' && p.onDismiss
-        ? Button({ className: part('dismiss'), type: 'ghost', tone: 'muted', size: 'small', icon: 'close', 'aria-label': 'Dismiss', onClick: () => read(current).onDismiss?.() })
-        : null,
+      offers.retry ? {
+        tag: 'span',
+        className: part('actions'),
+        children: [
+          Button({ className: part('retry'), type: 'ghost', size: 'small', children: p.retryLabel ?? TRANSFER_RETRY_LABEL, onClick: () => read(current).onRetry?.() }),
+          offers.dismiss ? dismiss() : null,
+        ],
+      } : null,
+      offers.dismiss && !offers.retry ? dismiss() : null,
     ];
   };
   const rest: Record<string, unknown> = {};
@@ -123,6 +135,7 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
     ...rest,
     'data-kind': start.kind,
     ...(start.animate ? { 'data-animate': 'true' } : {}),
+    ...(transferActions(start.status, !!start.onRetry, !!start.onDismiss).retry ? { 'data-retry': 'true' } : {}),
     className: names(),
     children: [...inside(start), status],
   }) as NurvusElement<HTMLDivElement, P>;
@@ -170,6 +183,7 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
     }
     card.dataset.kind = p.kind;
     if (p.animate) card.dataset.animate = 'true'; else delete card.dataset.animate;
+    if (transferActions(p.status, !!p.onRetry, !!p.onDismiss).retry) card.dataset.retry = 'true'; else delete card.dataset.retry;
     [...card.childNodes].forEach((node) => { if (node !== status) node.remove(); });
     inside(p).forEach((each) => { if (each !== null) card.insertBefore(toNode(each), status); });
     say(p);
@@ -185,12 +199,12 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
 /**
  * The floating card for what goes up or comes down, as plain DOM, the same markup as the React one.
  * card.update({ loaded: 240e6, total: 734e6 }) moves the bar; card.update({ done: true }) fills it, says so for 1.5
- * seconds and fades it away, then onGone; card.update({ status: 'failed', note }) says why and stays. Keep the element
+ * seconds and fades it away, then onGone; card.update({ status: 'failed', note }) says why and stays, with Try now (onRetry) and Dismiss (onDismiss) to press. Keep the element
  * it returns.
  */
 export default function TransferCard(props: TransferCardProps): NurvusElement<HTMLDivElement, TransferCardProps> {
   return transferCard(props, ({
     kind = 'download', name, what = 'the file', loaded = 0, total, percent, more = 0, thumbnail, video = false, icon = true, animate = true,
-    done = false, status, note, stay = false, visible = true, onGone, onDismiss, detail, barLabel, said,
-  }) => ({ kind, name, what, loaded, total, percent, more, thumbnail, video, icon, animate, done, status, note, stay, visible, onGone, onDismiss, detail, barLabel, said }));
+    done = false, status, note, stay = false, visible = true, onGone, onDismiss, onRetry, retryLabel = 'Try now', detail, barLabel, said,
+  }) => ({ kind, name, what, loaded, total, percent, more, thumbnail, video, icon, animate, done, status, note, stay, visible, onGone, onDismiss, onRetry, retryLabel, detail, barLabel, said }));
 }

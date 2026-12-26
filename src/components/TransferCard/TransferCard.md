@@ -34,7 +34,8 @@ Four ends, each said in words and shown by the mark, never by color alone.
 - **Done** (`done`): the bar fills, the mark turns to a check in the success green, and the card **stays 1.5 seconds**, long enough to see it finish, then fades away and calls `onGone`. `stay` keeps it until `visible` is false.
 - **A warning** (`status="warning"`): it finished with a catch. It stays, with the `note`.
 - **Failed** (`status="failed"`): the bar stops where it got to, in the danger color, and the line says it couldn't and why (`note`). It stays: there is something to read.
-- **Dismiss**: give a failed card `onDismiss` and it gets an X at its end, the one thing on the card that can be pressed. Set `visible` false there. Try Again belongs on the page.
+- **Dismiss**: give a failed card `onDismiss` and it gets an X at its end. Set `visible` false there.
+- **Try now**: give a failed card `onRetry` and it gets a small text button before the X (see Try Now, at the end of this page).
 
 ```jsx
 import React from 'react';
@@ -248,5 +249,70 @@ document.getElementById('app').append(
       TransferCard({ kind: 'upload', name: 'Kitchen, before', what: 'pictures from the kitchen walk-through', loaded: 49e3, total: 147e3, animate: false }),
     ],
   }),
+);
+```
+
+### Try Now
+A failed card says why, and the person is looking right at it: give it `onRetry` and it offers **Try now**, a small text button before the Dismiss X, so they can start it again without hunting the page for a button. Start it again in `onRetry` (clear `status`). `retryLabel` names it in your own words. Give `onDismiss` too: trying again is offered, never forced, and a failure that will sort itself out (a note kept on the device goes up with the next sync) can simply be put away. Tab reaches Try now first, then Dismiss; the two sit 4 apart and are never squeezed. The words keep 144 of width beside them, so on a card too narrow for both (under about 350 wide) the buttons go to a row of their own under the words, at its end: the reason it failed is never a column a few letters wide. Leave `onRetry` out when trying again can't help, or when the page has its own Try Again beside what failed.
+```jsx
+import React from 'react';
+import { Layout, TransferCard } from '@nurvus/ui';
+
+function Retry() {
+  const [card, setCard] = React.useState({ failed: true, done: false, hidden: false });
+  // Tried again: this time it goes through.
+  React.useEffect(() => {
+    if (card.failed || card.done) return undefined;
+    const timer = setTimeout(() => setCard((c) => ({ ...c, done: true })), 1200);
+    return () => clearTimeout(timer);
+  }, [card.failed, card.done]);
+  return (
+    <Layout itemSpacing={ 16 } style={ { maxWidth: 420 } }>
+      { card.hidden ? null : (
+        <TransferCard
+          kind="upload"
+          name="Kitchen, after"
+          what="2 pictures"
+          loaded={ card.done ? 2.6e6 : 0.8e6 }
+          total={ 2.6e6 }
+          done={ card.done }
+          stay
+          status={ card.failed ? 'failed' : undefined }
+          note="The connection dropped"
+          onRetry={ () => setCard((c) => ({ ...c, failed: false })) }
+          onDismiss={ () => setCard((c) => ({ ...c, hidden: true })) }
+          animate={ false }
+        />
+      ) }
+    </Layout>
+  );
+}
+
+<Retry />
+```
+
+```js respawn
+import { Layout, TransferCard } from '@nurvus/ui/respawn';
+
+const card = TransferCard({
+  kind: 'upload',
+  name: 'Kitchen, after',
+  what: '2 pictures',
+  loaded: 0.8e6,
+  total: 2.6e6,
+  stay: true,
+  status: 'failed',
+  note: 'The connection dropped',
+  animate: false,
+  // Tried again: this time it goes through.
+  onRetry: () => {
+    card.update({ status: undefined });
+    setTimeout(() => card.update({ loaded: 2.6e6, done: true }), 1200);
+  },
+  onDismiss: () => card.remove(),
+});
+
+document.getElementById('app').append(
+  Layout({ itemSpacing: 16, style: { maxWidth: '420px' }, children: [card] }),
 );
 ```

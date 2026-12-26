@@ -199,13 +199,13 @@ export const COMPONENT_A11Y = {
       '1.4.1': 'Done, failed or a warning is never the bar\'s color alone: the words say "Uploaded" or "Couldn\'t upload", and the mark turns to a check, an error sign or a warning sign.',
       '1.4.3': TEXT_CONTRAST,
       '1.4.11': 'Its mark is 3:1 or more against its own tile in every theme: the arrow in the accent, the check in the success green, the error sign in the danger color, the warning sign in the warning color.',
-      '2.1.1': 'Dismiss, on a failed card, is a real button named "Dismiss": Tab reaches it and Enter or Space presses it.',
+      '2.1.1': 'Dismiss, on a failed card, is a real button named "Dismiss": Tab reaches it and Enter or Space presses it. Try now, when the card has one, is a real button too, named by its words, and Tab reaches it first.',
       '2.2.1': 'It goes by itself 1.5 seconds after it is done, but it holds nothing to read that is not said: the status has said so already. A failed one, or one with a warning, stays until it is dismissed or the page takes it away.',
       '2.3.3': 'With less motion asked for (prefers-reduced-motion, Reduce Motion on a phone), it fades without rising or dropping.',
-      '2.5.8': 'Dismiss is a small button, 32 square: over the 24 a pointer target needs.',
+      '2.5.8': 'Dismiss is a small button, 32 square, and Try now a small button 32 tall: over the 24 a pointer target needs.',
       '4.1.3': 'A status says "Uploading Kitchen, before, 3 pictures." when it starts and when the next one does, "Uploaded …" when it is done and "Couldn\'t upload …" with the note when it failed, not at every percent. It is on the page empty first and filled a moment later, the same node throughout.',
     },
-    note: 'It takes no pointer and no focus but its Dismiss button, which only a failed card given onDismiss has: it reports. Stop or Try Again belongs on the page. UploadCard and DownloadCard are this card with their own defaults.',
+    note: 'It takes no pointer and no focus but a failed card\'s buttons: Dismiss (given onDismiss) and Try now (given onRetry). Any other card reports. Stop belongs on the page. UploadCard and DownloadCard are this card with their own defaults.',
   },
   DownloadCard: {
     meets: {
@@ -217,7 +217,7 @@ export const COMPONENT_A11Y = {
       '2.3.3': 'With less motion asked for (prefers-reduced-motion, Reduce Motion on a phone), it fades without rising or dropping.',
       '4.1.3': 'A status says "Downloading Blade Sign, Garland Ave, 22 photos." when it starts and when the next one does, and "Downloaded …" when it is done, not at every percent. It is on the page empty first and filled a moment later, the same node throughout.',
     },
-    note: 'It takes no pointer and no focus: it reports, and nothing on it can be pressed. Stop or Try Again belongs on the page; a failed one stays on the card (status="failed"), saying why, until the page takes it away.',
+    note: 'As it is, it takes no pointer and no focus: it reports, and nothing on it can be pressed. Stop or Try Again belongs on the page, unless a failed card is given onRetry or onDismiss (TransferCard\'s Try now and Dismiss buttons); a failed one stays on the card (status="failed"), saying why, until the page takes it away.',
   },
   OptionCard: {
     meets: {

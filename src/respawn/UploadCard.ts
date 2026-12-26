@@ -37,6 +37,10 @@ export interface UploadCardProps extends ElementProps {
   onGone?: () => void;
   /** A failed card gets a Dismiss button (an X at its end) that calls this: card.update({ visible: false }) there. */
   onDismiss?: () => void;
+  /** A failed card gets a small text button before the Dismiss X that calls this: start it again there. */
+  onRetry?: () => void;
+  /** What that button says. */
+  retryLabel?: string;
   /** The line under the bar in your own words, in place of the one it writes. */
   detail?: string;
 }
@@ -51,14 +55,14 @@ export interface UploadCardProps extends ElementProps {
  * for, each on its own: `icon` (a mark when there is no picture), `animate`
  * (it rises in and fades out, as DownloadCard does) and `done` (it says so
  * for 1.5 seconds, then goes and calls onGone: card.remove() there). A failed
- * one (`status`) says why and stays, with a Dismiss button when given `onDismiss`.
+ * one (`status`) says why and stays, with a Dismiss button when given `onDismiss` and Try now before it when given `onRetry`.
  */
 export default function UploadCard(props: UploadCardProps): NurvusElement<HTMLDivElement, UploadCardProps> {
-  return transferCard(props, ({ name, percent, thumbnail, kind = 'file', what, loaded, total, more = 0, icon = false, animate = false, done = false, status, note, visible = true, onGone, onDismiss, detail }) => {
+  return transferCard(props, ({ name, percent, thumbnail, kind = 'file', what, loaded, total, more = 0, icon = false, animate = false, done = false, status, note, visible = true, onGone, onDismiss, onRetry, retryLabel = 'Try now', detail }) => {
     const parts = uploadParts({ name, percent, kind, what, loaded, total, more, done, status, note, detail });
     return {
       kind: 'upload', name, what: parts.what, loaded: parts.loaded, total: parts.total, percent: parts.percent, more, thumbnail, video: parts.video, icon, animate,
-      done, status, note, stay: false, visible, onGone, onDismiss, detail: parts.detail, said: parts.said,
+      done, status, note, stay: false, visible, onGone, onDismiss, onRetry, retryLabel, detail: parts.detail, said: parts.said,
     };
   }, 'upload-card');
 }

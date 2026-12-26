@@ -36,6 +36,13 @@ export interface UploadCardProps extends React.HTMLAttributes<HTMLDivElement> {
   onGone?: () => void;
   /** A failed card gets a Dismiss button (an X at its end) that calls this: set `visible` false there. Without it a failed card has nothing to press. */
   onDismiss?: () => void;
+  /**
+   * A failed card gets a small text button before the Dismiss X that calls this: start it again there. For a failure the
+   * person can do something about at once (the connection is back), when the page has no button of its own for it.
+   */
+  onRetry?: () => void;
+  /** What that button says. */
+  retryLabel?: string;
   /** The line under the bar in your own words, in place of the one it writes ("2 of 5", "Kept on this device. It goes up with the next sync."). */
   detail?: string;
   /** Custom class name. */
@@ -54,7 +61,8 @@ export interface UploadCardProps extends React.HTMLAttributes<HTMLDivElement> {
  * for, each on its own: `icon` (a mark when there is no picture), `animate`
  * (it rises in and fades out, as DownloadCard does) and `done` (it says so
  * for 1.5 seconds, then goes and calls onGone). A failed one (`status`) says
- * why and stays, with a Dismiss button when you give it `onDismiss`.
+ * why and stays, with a Dismiss button when you give it `onDismiss` and a
+ * Try now button before it when you give it `onRetry`.
  */
 export default function UploadCard({
   className,
@@ -74,6 +82,8 @@ export default function UploadCard({
   visible = true,
   onGone,
   onDismiss,
+  onRetry,
+  retryLabel = 'Try now',
   detail,
   ...restProps
 }: UploadCardProps) {
@@ -100,6 +110,8 @@ export default function UploadCard({
       visible={ visible }
       onGone={ onGone }
       onDismiss={ onDismiss }
+      onRetry={ onRetry }
+      retryLabel={ retryLabel }
       detail={ parts.detail }
       said={ parts.said }
       { ...restProps }
