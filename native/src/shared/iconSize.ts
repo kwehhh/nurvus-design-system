@@ -1,14 +1,16 @@
-// COPIED by native/build.mjs from NURVUS's src/iconSize.ts, as it is but its imports (./styles/type.json -> ./type.json).
-// Do not edit: change src/iconSize.ts, then `npm run copy` in native/.
+// COPIED by native/build.mjs from NURVUS's src/iconSize.ts, as it is. Do not edit: change src/iconSize.ts, then `npm run copy` in native/.
 // How big an Icon is when no size is given: beside words. No React here; @nurvus/native reads the same file.
-import type from './type.json';
 
 /** The icon grid: 24 units, of which the middle 20 are drawn in (2 units of room on every side). */
 export const ICON_GRID = 24;
 export const ICON_LIVE = 20;
 
-/** A capital letter's height as a share of the text size (src/styles/type.json). */
-export const CAP_HEIGHT: number = type.capHeight.sans;
+/**
+ * A capital letter's height as a share of the text size: the design data's capHeight.sans (src/styles/type.json),
+ * written here too so a page that draws an icon does not carry the whole type scale (tests/unit/iconSize.test.ts
+ * keeps the two the same).
+ */
+export const CAP_HEIGHT = 0.7275;
 
 const round = (n: number) => Math.round(n * 10000) / 10000;
 

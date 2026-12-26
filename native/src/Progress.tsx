@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Text as RNText, View, useWindowDimensions, type LayoutChangeEvent, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import Icon from './Icon';
+import { iconBesideWords } from './shared/iconSize';
 import motion from './shared/motion.json';
 import { PROGRESS_STATUS, clampPercent, progressPercentText, progressStatusWord, progressValueText, type ProgressStatus } from './shared/progress';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
@@ -175,7 +176,7 @@ export default function Progress({
           { label && !hideLabel ? <RNText style={ [caption, face('sans', '500', fonts), { color: colors.text }] }>{ label }</RNText> : null }
           { showValue ? (
             <View style={ { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto' } }>
-              { meaning.icon ? <Icon name={ meaning.icon } size={ caption.fontSize } color={ valueColor } /> : null }
+              { meaning.icon ? <Icon name={ meaning.icon } size={ iconBesideWords(caption.fontSize ?? 14).box } color={ valueColor } /> : null }
               { meaning.word ? <RNText style={ [caption, { color: valueColor, fontVariant: ['tabular-nums'] }] }>{ progressStatusWord(status, statusLabel) }</RNText> : null }
               <RNText style={ [caption, valueFace, { color: valueColor, fontVariant: ['tabular-nums'] }] }>{ progressPercentText(value, format, locale) }</RNText>
             </View>
