@@ -120,3 +120,47 @@
   .ic-grid-row { grid-template-columns: minmax(0, 1fr); }
   .ic-search input { width: 140px; }
 }
+
+// Under review (IconWeights.jsx): line weights in a Button, and an icon's size beside words.
+.iw-options { display: grid; gap: var(--space--16); margin-top: var(--space--16); }
+.iw-option {
+  display: grid;
+  gap: var(--space--12);
+  padding: var(--space--16) var(--space--24);
+  border: 1px solid var(--nv-border);
+  border-radius: 12px;
+  background: var(--nv-surface);
+}
+.iw-option[data-lean] { border-color: var(--nv-accent); }
+.iw-option-name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space--8); margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+.iw-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--nv-text);
+  color: var(--nv-bg);
+  font-size: 14px;
+}
+.iw-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space--8); }
+.iw-label { flex: none; width: 96px; color: var(--nv-text-muted); font-size: 14px; }
+.iw-px { color: var(--nv-text-muted); font: 12px/16px var(--nv-font-mono); }
+.iw-changes { margin: 0; color: var(--nv-text-muted); font-size: 14px; }
+.iw-btn { display: inline-flex; }
+// The option's box and line, over the Button's own (an attribute, so a rule here wins).
+.iw-btn .nurvus.button > svg.icon { width: var(--iw-box); height: var(--iw-box); stroke-width: var(--iw-stroke); }
+.iw-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space--12); }
+.iw-show { margin-top: var(--space--12); }
+.iw-tools .iw-show { margin-top: 0; }
+.iw-fit { display: grid; gap: var(--space--4); }
+.iw-sample { position: relative; display: flex; flex-wrap: wrap; gap: var(--space--4) var(--space--24); line-height: 1.5; color: var(--nv-text); }
+.iw-base { display: inline-block; width: 0; height: 0; }
+.iw-words { white-space: nowrap; }
+.iw-slot { display: inline-flex; justify-content: center; }
+.iw-guide { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--nv-danger, #d33); opacity: 0.6; pointer-events: none; }
+.iw-guide[data-guide="cap"] { border-top-style: dashed; }
+@media (max-width: 760px) {
+  .iw-option { padding: var(--space--16); }
+  .iw-label { width: 100%; }
+}

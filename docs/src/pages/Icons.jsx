@@ -3,6 +3,7 @@ import { Badge, Button, Icon, ICON_NAMES, ICONS, iconWeight } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
+import IconWeights from './IconWeights';
 import './Icons.scss';
 
 const SIZES = [
@@ -216,6 +217,8 @@ export default function Icons() {
         The props: <a href={ href('Components', 'Icon') }>Icon</a>. The names are typed (<code>IconName</code>), so an
         editor lists them and catches a typo.
       </p>
+
+      <IconWeights />
     </div>
   );
 }
