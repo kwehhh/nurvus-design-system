@@ -1,6 +1,6 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { Button, SegmentedControl, Tag, Text } from '@nurvus/ui';
+import { Button, SegmentedControl, Tag, Text, Tooltip } from '@nurvus/ui';
 import CodeEditor from './CodeEditor';
 import { compileExample } from './compile';
 import { runRespawn, codeLanguage } from './runRespawn';
@@ -198,11 +198,15 @@ function CodeBeside({ title, edited, copied, leaving, swapped, onCopy, onReset, 
       <div className="dx-code-beside-head">
         <Text as="h2" variant="title" className="dx-code-beside-title">{ title }</Text>
         { edited && <Tag tone="accent">edited</Tag> }
+        { /* Reset, Copy, Close: icons in one row at the title's end, 8 apart, each named by its tooltip. Reset is off until the code is edited. */ }
+        <Tooltip id="dx-code-beside-reset-tip" content="Reset code" align="end">
+          <Button className="dx-code-beside-reset" type="ghost" tone="muted" icon="undo" aria-label="Reset code" disabled={ !edited } onClick={ onReset } />
+        </Tooltip>
+        <Tooltip id="dx-code-beside-copy-tip" content={ copied ? 'Copied' : 'Copy code' } align="end">
+          <Button className="dx-code-beside-copy" type="ghost" tone="muted" icon={ copied ? 'check' : 'copy' } aria-label={ copied ? 'Copied' : 'Copy code' } onClick={ onCopy } />
+        </Tooltip>
         <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ onClose } />
-      </div>
-      <div className="dx-code-beside-bar">
-        <Button type="secondary" size="small" onClick={ onCopy }>{ copied ? 'Copied' : 'Copy Code' }</Button>
-        { edited && <Button type="secondary" size="small" onClick={ onReset }>Reset</Button> }
+        <span className="dx-sr-only" role="status">{ copied ? 'Copied' : '' }</span>
       </div>
       { children }
     </aside>,
@@ -215,7 +219,8 @@ function CodeBeside({ title, edited, copied, leaving, swapped, onCopy, onReset, 
  * the preview (after a short pause); a broken edit shows the error instead.
  * Toolbar: show / hide code, code beside (the same editor in a panel at the window's right edge, the page keeping
  * room for it, so the code is edited with the example in view; not shown under 1041 wide, where there is no room
- * for both), copy, reset, open isolated.
+ * for both), copy, reset code (the example's code as it was written, and its preview started again; off until the
+ * code is edited), open isolated.
  *
  * The code starts hidden (John, 13 Dec 2026, round 18: "can we make the code
  * block hidden by default"), so a component page shows components, not code;
@@ -391,12 +396,9 @@ export default function Example({ owner, index, code: original, respawn: respawn
               <Button type="secondary" size="mini" onClick={ copy }>{ copied ? 'Copied' : 'Copy Code' }</Button>
             </>
           ) }
-          { hasCode && shown !== shownOriginal && (
-            <>
-              <Button type="secondary" size="mini" onClick={ () => setShown(shownOriginal) }>Reset</Button>
-              <Tag tone="accent">edited</Tag>
-            </>
-          ) }
+          { /* Always in the bar, so it is found before it is needed and the bar doesn't move when it is; off until the code is edited. */ }
+          { hasCode && <Button className="dx-example-reset" type="secondary" size="mini" disabled={ shown === shownOriginal } onClick={ () => setShown(shownOriginal) }>Reset Code</Button> }
+          { hasCode && shown !== shownOriginal && <Tag tone="accent">edited</Tag> }
           { index !== undefined && (
             <a className="dx-example-isolate" href={ href(sectionOf(owner), owner, 'example', String(index)) }>Open isolated</a>
           ) }

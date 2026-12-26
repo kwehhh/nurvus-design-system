@@ -680,13 +680,6 @@ $dx-beside-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .dx-code-beside-title { flex: 1; min-width: 0; margin: 0; }
 
-.dx-code-beside-bar {
-  display: flex;
-  flex: none;
-  flex-wrap: wrap;
-  gap: var(--space--8);
-  padding: 0 var(--space--16) var(--space--12);
-}
 
 // The editor takes the rest of the panel's height and scrolls inside it.
 .dx-code-beside .dx-editor {
