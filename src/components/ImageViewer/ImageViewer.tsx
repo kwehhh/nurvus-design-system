@@ -10,9 +10,9 @@ import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
   ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
-  fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, MinimapGeometry, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
-  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, zoomSliderAt, zoomSliderRange, ViewerPress,
-  Pinch, PictureView, pinchOf, pinchView, pictureViewOf,
+  fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, MinimapGeometry, parseZoomPercent, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
+  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, ViewerPress,
+  Pinch, PictureView, pinchOf, pinchView, pictureViewOf, ZoomBar, zoomBarShown,
 } from '../../imageViewer';
 import { newFieldId } from '../../fieldId';
 import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../../imageViewerMotion';
@@ -177,10 +177,11 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
  * Esc closes it. Only what was typed is set: focus and leave again and the zoom doesn't move (Image Slicer: at 73.664%,
  * a click in and out had set 73.66%). What is set is read from the field itself, never a state a render behind it.
  */
-function ZoomField({ scale, fitScale, disabled, onZoom, onDone }: {
-  scale: number; fitScale: number | null; disabled: boolean; onZoom: (scale: number) => void; onDone: () => void;
+function ZoomField({ scale, fitScale, held, disabled, onZoom, onDone }: {
+  scale: number; fitScale: number | null; held?: string | null; disabled: boolean; onZoom: (scale: number) => void; onDone: () => void;
 }) {
-  const text = zoomReadoutText(realScaleOf(scale, fitScale));
+  // `held`: the percent kept from the photo before, while this one's size isn't known yet (zoomBarShown).
+  const text = held ? held.replace(/%$/, '') : zoomReadoutText(realScaleOf(scale, fitScale));
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
   const ref = useRef<HTMLInputElement>(null);
@@ -274,14 +275,18 @@ export default function ImageViewer({
   const [natural, setNatural] = useState<{ src: string; w: number; h: number } | null>(null);
   const [stageSize, setStageSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const pictureRef = useRef<HTMLImageElement>(null);
+  // The sizes of the photos seen while it is open, by address: one paged back to has its percent at once, before it loads again.
+  const sizes = useRef(new Map<string, { src: string; w: number; h: number }>());
   const measure = (img: HTMLImageElement | null) => {
     if (!img || !img.complete || !img.isConnected) return;
     const src = img.getAttribute('src') || '';
+    if (img.naturalWidth > 0 && img.naturalHeight > 0) sizes.current.set(src, { src, w: img.naturalWidth, h: img.naturalHeight });
     setNatural((n) => (n && n.src === src && n.w === img.naturalWidth && n.h === img.naturalHeight ? n : { src, w: img.naturalWidth, h: img.naturalHeight }));
   };
   // The percent is of the photo's own size (100% = its pixels, Fit whatever fits it): fitScale is how many screen px one
   // of its px is at Fit, from its size and the stage's; null until both are known (then the percent is of Fit).
-  const known = image && natural && natural.src === image.src && natural.w > 0 && natural.h > 0 ? natural : null;
+  const sized = image ? (natural && natural.src === image.src ? natural : sizes.current.get(image.src) ?? null) : null;
+  const known = sized && sized.w > 0 && sized.h > 0 ? sized : null;
   const fitScale = known && !missing && stageSize.w > 0 && stageSize.h > 0 ? fitPicture(known.w, known.h, stageSize.w, stageSize.h).scale : null;
   const limits = zoomLimits(fitScale);
   // Where the photo itself sits in the stage at Fit (its size known): the view keeps it on the stage by it (clampView).
@@ -309,6 +314,9 @@ export default function ImageViewer({
    * once.
    */
   const viewRef = useRef<ImageView>(FIT);
+  // The photo `view` is of (set as each photo starts at Fit), and the bar's zoom as it was last shown for a photo whose size is known.
+  const viewOf = useRef<number | null>(index);
+  const lastBar = useRef<ZoomBar | null>(null);
   viewRef.current = view;
   const copyRef = useRef<HTMLElement | null>(null);
   const copyLayersRef = useRef<HTMLDivElement>(null);
@@ -374,11 +382,14 @@ export default function ImageViewer({
       setAll(false);
       // Closed: what failed is forgotten, so opening again tries once more (a network that came back).
       setFailed((f) => (f.size ? new Set() : f));
+      sizes.current.clear();
+      lastBar.current = null;
     }
   }, [index]);
 
   // Each photo starts at Fit, and its thumbnail in the strip is in view.
   useEffect(() => {
+    viewOf.current = index;
     apply(FIT, 'jump');
     setMapSaid('');
     stripRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
@@ -668,7 +679,16 @@ export default function ImageViewer({
   };
   // Zoomed in: it moves under a drag. Fit: the whole photo, as it opens.
   const zoomed = view.scale > 1;
-  const slider = zoomSliderRange(fitScale);
+  /*
+   * The bar's zoom (the slider, the field, what is read out). A photo just paged to starts at Fit: in the one render before
+   * that is set, the bar already says Fit, not the last photo's zoom of this one. And while this photo's size isn't known
+   * (it is loading), the bar keeps what it showed last (zoomBarShown), so the slider never jumps to "100% of Fit" between two photos.
+   */
+  const barView = viewOf.current === index ? view : FIT;
+  const waiting = fitScale === null && !missing;
+  const bar = zoomBarShown(barView, fitScale, waiting, lastBar.current);
+  if (!waiting) lastBar.current = bar;
+  const heldBar = waiting && bar === lastBar.current;
   const atFit = view.scale === 1;
   const offerAll = grid && images.length > 1;
   const withAside = aside !== undefined && aside !== null && !all;
@@ -834,17 +854,17 @@ export default function ImageViewer({
                 className="image-viewer-zoom-slider"
                 label="Zoom"
                 hideLabel
-                min={ slider.min }
-                max={ slider.max }
-                step={ slider.step }
-                value={ zoomSliderAt(view.scale, fitScale) }
-                format={ () => percentOf(view, fitScale) }
+                min={ bar.min }
+                max={ bar.max }
+                step={ bar.step }
+                value={ bar.value }
+                format={ () => bar.text }
                 disabled={ missing }
                 onChange={ (value) => zoomTo(zoomOfSlider(value, fitScale), undefined, 'glide') }
               />
               <Button type="ghost" tone="muted" icon="zoom-in" aria-label="Zoom in" disabled={ missing || view.scale >= limits.max * 0.9999 } onClick={ () => zoomTo(stepZoom(view.scale, 1, fitScale)) } />
-              <ZoomField scale={ view.scale } fitScale={ fitScale } disabled={ missing } onZoom={ (scale) => zoomTo(scale) } onDone={ () => dialogRef.current?.focus({ preventScroll: true }) } />
-              <output className="image-viewer-zoom-said" aria-live="polite">{ percentOf(view, fitScale) }</output>
+              <ZoomField scale={ barView.scale } fitScale={ fitScale } held={ heldBar ? bar.text : null } disabled={ missing } onZoom={ (scale) => zoomTo(scale) } onDone={ () => dialogRef.current?.focus({ preventScroll: true }) } />
+              <output className="image-viewer-zoom-said" aria-live="polite">{ bar.text }</output>
               <Button type="ghost" size="small" disabled={ missing || atFit } onClick={ toFit }>Fit</Button>
             </>
           ) }

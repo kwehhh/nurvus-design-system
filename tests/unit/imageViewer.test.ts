@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FIT, blankPicture, clickZoomTo, fitPicture, keysAreTheirs, parseZoomPercent, percentOf, picturePoint, pictureScaleOf, pictureViewOf, pinchOf, pinchView, zoomAt, zoomLimits, zoomReadoutText } from '../../src/imageViewer';
+import { FIT, blankPicture, clickZoomTo, fitPicture, keysAreTheirs, parseZoomPercent, percentOf, picturePoint, pictureScaleOf, pictureViewOf, pinchOf, pinchView, zoomAt, zoomBarOf, zoomBarShown, zoomLimits, zoomReadoutText } from '../../src/imageViewer';
 import { containBox, originFor, originPlace } from '../../src/imageViewerOpen';
 
 test('the zoom reads whole percents, one decimal under 10', () => {
@@ -140,4 +140,21 @@ test('pictureViewOf: where the picture is drawn, as numbers', () => {
   assert.equal(at.zoom, 2);
   // the picture's own corner is where picturePoint says 0, 0 is
   assert.deepEqual(picturePoint(zoomed, fit, at.x, at.y), { x: 0, y: 0 });
+});
+
+test('the bar keeps the last photo\'s zoom while the next one\'s size is not known', () => {
+  // A tall screenshot that fits at 28%: its place on the slider, and what is read.
+  const tall = zoomBarOf(FIT, 0.28);
+  assert.equal(tall.text, '28%');
+  assert.equal(tall.value, Math.round(Math.log2(0.28) * 10));
+  // Paged to a photo still loading (no fitScale): not "100%" in the slider's middle, the last photo's reading.
+  assert.deepEqual(zoomBarOf(FIT, null), { min: -33, max: 30, step: 1, value: 0, text: '100%' });
+  assert.equal(zoomBarShown(FIT, null, true, tall), tall);
+  // Its size known: its own.
+  assert.equal(zoomBarShown(FIT, 0.5, false, tall).text, '50%');
+  // Nothing shown before (it has just opened), or a zoom asked for while waiting: as it is.
+  assert.equal(zoomBarShown(FIT, null, true, null).text, '100%');
+  assert.equal(zoomBarShown({ scale: 2, x: 0, y: 0 }, null, true, tall).text, '200%');
+  // A photo that cannot be shown is not waiting: the zoom is put away at 100%.
+  assert.equal(zoomBarShown(FIT, null, false, tall).text, '100%');
 });

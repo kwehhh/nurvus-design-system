@@ -5,7 +5,7 @@ import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
   ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapGeometry, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
-  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, zoomSliderAt, zoomSliderRange, ViewerPress,
+  transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, ViewerPress, ZoomBar, zoomBarShown,
   Pinch, PictureView, pinchOf, pinchView, pictureViewOf,
 } from '../imageViewer';
 import { newFieldId } from '../fieldId';
@@ -152,6 +152,9 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   const failed = new Set<string>();
   // openFrom: the viewer on the page now and the photo it shows, so closing can send its picture back (src/imageViewerOpen.ts).
   let live: { root: HTMLElement; index: number; src: string } | null = null;
+  // The bar's zoom as it was last shown for a photo whose size was known, kept across updates: the next photo's bar starts
+  // from it and keeps it till its own size is known (zoomBarShown), so the slider never jumps to "100% of Fit" between two.
+  let lastBar: ZoomBar | null = null;
   let stopEnter: (() => void) | null = null;
   return updatable((current: ImageViewerProps) => {
     const {
@@ -168,6 +171,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       stopEnter = null;
       if (opener) { restoreFocus(opener); opener = null; }
       failed.clear();
+      lastBar = null;
       return spawn<HTMLDivElement>({ className: classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX), hidden: true });
     }
 
@@ -194,6 +198,14 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     let pictureFit: ImageView = FIT;
     let natural: { w: number; h: number } | null = null;
     const limits = () => zoomLimits(fitScale);
+    // The bar's zoom as shown now: this photo's, or the last one's while this one's size isn't known.
+    const barNow = (): ZoomBar => {
+      const waiting = fitScale === null && !missing;
+      const bar = zoomBarShown(view, fitScale, waiting, lastBar);
+      if (!waiting) lastBar = bar;
+      return bar;
+    };
+    const firstBar = zoomBarShown(FIT, null, !missing, lastBar);
     // Where the picture is drawn, told to onViewChange whenever it changes (not twice for the same place).
     let told = '';
     const tell = () => {
@@ -212,7 +224,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     let abandoned = false;
     let byMouse = false;
     const field = spawn<HTMLInputElement>({
-      tag: 'input', type: 'text', className: 'image-viewer-zoom', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Zoom percent', value: percentOf(FIT), disabled: missing,
+      tag: 'input', type: 'text', className: 'image-viewer-zoom', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Zoom percent', value: firstBar.text, disabled: missing,
     });
     field.addEventListener('mousedown', () => { if (document.activeElement !== field) byMouse = true; });
     field.addEventListener('mouseup', (event) => { if (byMouse) { byMouse = false; event.preventDefault(); field.select(); } });
@@ -236,12 +248,12 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       root.focus({ preventScroll: true });
     });
     // Read out as it changes (the field is not a live region): unseen.
-    const readout = spawn({ tag: 'output', className: 'image-viewer-zoom-said', 'aria-live': 'polite', children: percentOf(FIT) });
+    const readout = spawn({ tag: 'output', className: 'image-viewer-zoom-said', 'aria-live': 'polite', children: firstBar.text });
     // The slider, in tenths of a doubling of the photo's own size (zoomSliderRange), about the photo's middle. Kept in step in place by show(): an
     // update() would make a new one, and a drag or the focus on it would be lost.
     const zoomSlider = Slider({
-      className: 'image-viewer-zoom-slider', label: 'Zoom', hideLabel: true, ...zoomSliderRange(null),
-      value: zoomSliderAt(FIT.scale), format: (value: number) => percentOf({ ...FIT, scale: zoomOfSlider(value, fitScale) }, fitScale), disabled: missing,
+      className: 'image-viewer-zoom-slider', label: 'Zoom', hideLabel: true, min: firstBar.min, max: firstBar.max, step: firstBar.step,
+      value: firstBar.value, format: (value: number) => (fitScale === null && !missing && lastBar && value === lastBar.value ? lastBar.text : percentOf({ ...FIT, scale: zoomOfSlider(value, fitScale) }, fitScale)), disabled: missing,
       onChange: (value: number) => zoomTo(zoomOfSlider(value, fitScale), undefined, 'glide'),
     });
     const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, 1, fitScale)) });
@@ -511,16 +523,17 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     // The bar's zoom (the field, the read-out, the slider, − + and Fit) in step with the view and the photo's size, in place:
     // the slider's ends, its value and its fill as the React one re-renders them.
     const syncZoom = () => {
-      const said = percentOf(view, fitScale);
+      const bar = barNow();
+      const said = bar.text;
       readout.textContent = said;
       if (!editing) { field.value = said; field.defaultValue = said; }
       field.disabled = missing;
       const slide = zoomSlider.querySelector<HTMLInputElement>('.slider-input');
       if (slide) {
-        const range = zoomSliderRange(fitScale);
+        const range = bar;
         if (slide.min !== String(range.min)) slide.min = String(range.min);
         if (slide.max !== String(range.max)) slide.max = String(range.max);
-        const at = zoomSliderAt(view.scale, fitScale);
+        const at = bar.value;
         if (Number(slide.value) !== at) slide.value = String(at);
         if (slide.defaultValue !== String(at)) slide.defaultValue = String(at);
         slide.setAttribute('aria-valuetext', said);

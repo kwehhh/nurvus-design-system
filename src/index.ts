@@ -47,8 +47,8 @@ export type { KbdProps } from './components/Kbd/Kbd';
 export { default as ImageViewer } from './components/ImageViewer/ImageViewer';
 export type { ImageViewerProps, ImageViewerImage, ImageViewerAction, ImageViewerKey, ImageViewerClickZoom, ImageViewerOpenFrom, ImageViewerPress, ImageViewerView } from './components/ImageViewer/ImageViewer';
 // ImageViewer's rules, numbers only: where a picture sits at Fit, a zoom about a point, the point of the picture under a press.
-export { blankPicture, picturePoint, fitPicture, zoomAt, clampView, stepZoom, zoomLimits, clickZoomTo, wheelScale, pictureScaleOf, zoomPercentText, MIN_ZOOM, MAX_ZOOM, ZOOM_STEPS, pinchOf, pinchView, pictureViewOf, zoomSliderRange, zoomSliderAt, zoomOfSlider, percentOf, parseZoomPercent, zoomReadoutText, realScaleOf } from './imageViewer';
-export type { ImageView, ZoomLimits, Pinch, PictureView, ZoomSliderRange } from './imageViewer';
+export { blankPicture, picturePoint, fitPicture, zoomAt, clampView, stepZoom, zoomLimits, clickZoomTo, wheelScale, pictureScaleOf, zoomPercentText, MIN_ZOOM, MAX_ZOOM, ZOOM_STEPS, pinchOf, pinchView, pictureViewOf, zoomSliderRange, zoomSliderAt, zoomOfSlider, percentOf, parseZoomPercent, zoomReadoutText, realScaleOf, zoomBarOf, zoomBarShown } from './imageViewer';
+export type { ImageView, ZoomLimits, Pinch, PictureView, ZoomSliderRange, ZoomBar } from './imageViewer';
 export { default as ImageFallback } from './components/ImageFallback/ImageFallback';
 export type { ImageFallbackProps, ImageFallbackSize } from './components/ImageFallback/ImageFallback';
 export { default as Island } from './components/Island/Island';
