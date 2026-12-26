@@ -72,6 +72,8 @@ export { default as ToastHost, toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_
 export type { ToastHostProps, ToastTone, ToastAction, ToastOptions } from './ToastHost';
 export { default as PageHeader } from './PageHeader';
 export type { PageHeaderLevel, PageHeaderProps } from './PageHeader';
+export { default as Timeline } from './Timeline';
+export type { TimelineDate, TimelineEntry, TimelineProps, TimelineVariant } from './Timeline';
 export { default as Tooltip } from './Tooltip';
 export type { TooltipProps } from './Tooltip';
 export { default as Menu } from './Menu';

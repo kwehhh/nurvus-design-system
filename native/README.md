@@ -94,6 +94,7 @@ The props are the web's, except where a phone has no such thing:
 | A `Calendar`'s keys (the arrows by a day or a week, Page Up and Down by a month, Enter or Space) and its one tab stop | none on a phone: a screen reader goes day by day and hears today in the day's name; on the web the same keys and tab stop; `locale` left out is the phone's own |
 | An `Anchor` follows the page's scrolling itself, scrolls to the section picked and moves focus there (`offset`, `scrollRoot`, `updateHash`, `id`) | the app's part: it says which section is in view (`current`, from its ScrollView's `onScroll`) and scrolls there in `onNavigate(href, event)`; left to itself the row last pressed stays lit. A row reaches 44 to a finger |
 | A `Tooltip` shows while the pointer rests on its control or it has keyboard focus | on a phone a long press shows it, and it stays a moment after the finger lifts; a screen reader hears it as the control's hint (when `content` is words). On the web the same pointer, focus and Esc, drawn at the end of the page so nothing covers it (through `react-dom`, which react-native-web already brings) |
+| A `Timeline`'s title with an `href`, and its link to the whole list, are `<a>`; a date's exact day is its `<time>`'s title | `onNavigate(href, event)` hears the press (call `event.preventDefault()` to go to a screen of the app; else a phone opens it with Linking); a screen reader hears the exact day; a thread takes its phone layout to 640 wide; `title` and `author` can be anything to draw |
 
 ## Two parts the web does not have yet
 

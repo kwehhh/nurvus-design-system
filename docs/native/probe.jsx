@@ -171,6 +171,32 @@ const TOOLTIP_CASES = [
   ['Tooltip above, at the start', (L) => <L.Tooltip id={ `probe-tip-top-${L === Web ? 'web' : 'native'}` } placement="top" align="start" content="Copy the link to this run"><L.Button type="secondary">Copy link</L.Button></L.Tooltip>],
 ];
 
+/**
+ * Timeline's cases, in a box 420 wide: its size, its first words and their place. Not looked inside: the web draws its
+ * dots, its line and a day's rule with CSS alone (::before, ::after), which have no element to measure; every line of
+ * words was compared when the part was written, and the dots and lines are by eye. The feed with its link is in a box
+ * of a set height: the web's link, an inline box on a 24 line, leaves 1 under itself, which is not copied.
+ */
+const AT = new Date(2026, 11, 17, 15, 0).getTime();
+const FEED = [
+  { date: new Date(2026, 11, 15, 9, 0), title: 'Version 0.4 is out: a Timeline with a thread, and a Calendar', href: '#probe-0-4' },
+  { date: new Date(2026, 11, 3, 9, 0), title: 'Nine themes' },
+  { date: 'Last spring', title: 'The first sketch' },
+];
+const THREAD = [
+  { date: new Date(2026, 11, 16, 9, 12), author: 'Dana Whitfield', title: 'Can you get the north side before the scaffolding comes down?' },
+  { date: new Date(2026, 11, 16, 13, 3), author: 'You', marked: true, title: 'On it. I will be there by two.' },
+  { date: new Date(2026, 11, 16, 15, 40), author: 'You', event: true, marked: true, title: 'Photos sent' },
+  { date: new Date(2026, 11, 17, 8, 5), author: 'Dana Whitfield', title: 'These are great, thank you.' },
+  { date: new Date(2026, 11, 17, 8, 6), author: 'Dana Whitfield', event: true, title: 'Run approved' },
+];
+const TIMELINE_CASES = [
+  ['Timeline, a feed', (L) => <div style={ { width: 420 } }><L.Timeline now={ AT } entries={ FEED } /></div>],
+  ['Timeline, a feed with a link to the rest', (L) => <div style={ { width: 420, height: 240 } }><L.Timeline now={ AT } entries={ FEED } moreHref="#probe-changelog" moreLabel="View changelog" /></div>],
+  ['Timeline, a thread over two days', (L) => <div style={ { width: 420 } }><L.Timeline now={ AT } variant="thread" entries={ THREAD } /></div>],
+  ['Timeline, a thread of one', (L) => <div style={ { width: 420 } }><L.Timeline now={ AT } variant="thread" entries={ THREAD.slice(1, 2) } formatDay={ () => 'Yesterday' } formatDate={ () => 'just after one' } /></div>],
+];
+
 /** Each case: a name, what to draw with a library's parts, and { deep: true } to be looked inside too. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
@@ -265,6 +291,7 @@ const CASES = [
   ...CALENDAR_CASES,
   ...ANCHOR_CASES,
   ...TOOLTIP_CASES,
+  ...TIMELINE_CASES,
   ...MENU_CASES,
   ...LANGUAGE_CASES,
   // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,

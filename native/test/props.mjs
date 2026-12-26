@@ -62,6 +62,13 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  Timeline: {
+    webOnly: {},
+    nativeOnly: {
+      style: 'React Native styles, where the web has className',
+      onNavigate: "a press on a title that has an href, or on the link to the whole list: an app goes to its own screen there (the web's router takes the link's click itself)",
+    },
+  },
   Badge: {
     webOnly: { animate: 'the digits roll with CSS; a React Native count is to come (motion.json rollingNumber holds its numbers). Until then a new number is simply there' },
     nativeOnly: { style: 'React Native styles, where the web has className' },
