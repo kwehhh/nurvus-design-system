@@ -9,6 +9,7 @@ import type { IconName } from './shared/icons';
 import metrics from './shared/metrics.json';
 import motion from './shared/motion.json';
 import { TitleBarInk } from './Bevel';
+import { ButtonJoinContext } from './ButtonGroup';
 import { InheritContext, corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
@@ -152,8 +153,15 @@ function look(c: NurvusTheme['colors'], type: ButtonType, tone: ButtonTone, icon
  * the web's size and its words their place (a border would make it 2px wider). Not an inset boxShadow either: React
  * Native draws one only on its new architecture.
  */
-function Hairline({ color, radius }: { color: string; radius: number }) {
-  return <View pointerEvents="none" style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: 1, borderColor: color, borderRadius: radius } } />;
+function Hairline({ color, radius, corners, open }: { color: string; radius: number; corners?: ViewStyle | null; open?: boolean }) {
+  // The second of two outlines in a ButtonGroup (`open`): three sides only, its start side being the first one's line.
+  // On the web the same three inset shadows as ButtonGroup.scss; on a phone the border without its start side.
+  const edge: ViewStyle = !open
+    ? { borderWidth: 1, borderColor: color }
+    : Platform.OS === 'web'
+      ? { boxShadow: `inset -1px 0 0 ${color}, inset 0 1px 0 ${color}, inset 0 -1px 0 ${color}` }
+      : { borderWidth: 1, borderLeftWidth: 0, borderColor: color };
+  return <View pointerEvents="none" style={ [{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: radius }, edge, corners] } />;
 }
 
 const GROW = motion.close.grow;
@@ -216,6 +224,13 @@ export default function Button({
   // A ghost in a title bar (a Modal's Close) draws in the bar's words, as Modal.scss's.
   const barInk = React.useContext(TitleBarInk);
   const radius = shape === 'round' ? m.height / 2 : corner(m.radius, themeLook);
+  // In a ButtonGroup (ButtonGroup.scss): square where it meets the button beside it; of two outlines, the second leaves
+  // its start side's hairline out, so they share one line.
+  const join = React.useContext(ButtonJoinContext);
+  const joined: ViewStyle | null = join && (join.start || join.end) ? {
+    ...(join.start ? { borderTopLeftRadius: 0, borderBottomLeftRadius: 0 } : null),
+    ...(join.end ? { borderTopRightRadius: 0, borderBottomRightRadius: 0 } : null),
+  } : null;
   const iconOnly = !!icon && iconAlone(children);
   const label: TextStyle = { fontSize: m.fontSize, lineHeight: m.lineHeight, ...face('ui', String(m.fontWeight) as TextStyle['fontWeight'], fonts) };
   const leading = icon ? iconLook(size, iconOnly ? iconSize : undefined) : null;
@@ -260,6 +275,7 @@ export default function Button({
             ...(bevel && bevelShadows ? { boxShadow: pressed ? bevelShadows.pressed : type === 'primary' ? bevelShadows.default : bevelShadows.raised } : null),
             opacity: disabled ? 0.5 : 1,
           },
+          joined,
           // A keyboard's focus on the web (react-native-web): the accent ring, 2 out, as :focus-visible.
           focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
           style,
@@ -273,7 +289,7 @@ export default function Button({
         const words = loading ? 'transparent' : shown;
         return (
           <InheritContext.Provider value={ { color: words, text: label, badge: type === 'primary' ? (tone === 'ink' ? 'on-ink' : 'on-primary') : undefined } }>
-            { type === 'outline' && !bevel ? <Hairline color={ colors['border-strong'] } radius={ radius } /> : null }
+            { type === 'outline' && !bevel ? <Hairline color={ colors['border-strong'] } radius={ radius } corners={ joined } open={ !!join?.afterOutline } /> : null }
             { icon && leading ? (
               icon === 'close' && iconOnly ? (
                 <CloseGrow on={ !disabled && !loading && (pressed || !!hovered || !!focused) }>

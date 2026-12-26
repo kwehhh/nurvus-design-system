@@ -11,6 +11,8 @@ export { default as Text } from './Text';
 export type { TextProps, TextTone, TextVariant, TextWeight } from './Text';
 export { default as Button } from './Button';
 export type { ButtonProps, ButtonShape, ButtonSize, ButtonTone, ButtonType } from './Button';
+export { default as ButtonGroup } from './ButtonGroup';
+export type { ButtonGroupProps } from './ButtonGroup';
 export { default as Badge, badgeText } from './Badge';
 export type { BadgeProps, BadgeTone } from './Badge';
 export { default as Layout } from './Layout';

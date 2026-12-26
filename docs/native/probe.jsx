@@ -118,6 +118,18 @@ const LANGUAGE_CASES = ([
   ['LanguageSwitcher five, wrapped at 200', (L) => <L.LanguageSwitcher style={ { maxWidth: 200 } } languages={ [...LANGUAGES, { code: 'de', name: 'Deutsch', href: '/de/' }, { code: 'pt-BR', name: 'Português', href: '/pt-br/' }] } current="de" />],
 ]).map(([name, draw]) => [name, draw, { deep: true }]);
 
+/**
+ * ButtonGroup's cases: joined Buttons, looked inside (deep): each button's fill and its place, the outlines' shared
+ * hairline. In a row that starts at its column's start, as a group sits beside a label.
+ */
+const group = (L, props, buttons) => <L.Layout display="flex" justifyContent="flex-start"><L.ButtonGroup role="group" aria-label="Time range" { ...props }>{ buttons(L) }</L.ButtonGroup></L.Layout>;
+const BUTTON_GROUP_CASES = ([
+  ['ButtonGroup, one chosen', (L) => group(L, {}, (P) => [['Day', 'secondary'], ['Week', 'primary'], ['Month', 'secondary']].map(([label, type]) => <P.Button key={ label } type={ type }>{ label }</P.Button>))],
+  ['ButtonGroup small, outlines that meet', (L) => group(L, {}, (P) => [['7 days', 'primary'], ['30 days', 'outline'], ['90 days', 'outline']].map(([label, type]) => <P.Button key={ label } size="small" type={ type }>{ label }</P.Button>))],
+  ['ButtonGroup of icons', (L) => group(L, {}, (P) => ['add', 'copy', 'eye'].map((icon) => <P.Button key={ icon } type="secondary" icon={ icon } aria-label={ icon } />))],
+  ['ButtonGroup of one', (L) => group(L, {}, (P) => <P.Button type="secondary">Unlock</P.Button>)],
+]).map(([name, draw]) => [name, draw, { deep: true }]);
+
 /** Each case: a name, what to draw with a library's parts, and { deep: true } to be looked inside too. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
@@ -206,6 +218,8 @@ const CASES = [
   ['TextField quiet, several lines', (L) => <L.TextField variant="quiet" multiline label="Note" placeholder="Write something" />, { deep: true }],
   ['TextField quiet with an error', (L) => <L.TextField variant="quiet" label="Item" defaultValue="" error="Write something, or remove the row." />, { deep: true }],
   // Menu (19 Dec 2026, for the WordMe.sh app's side menu): 260 wide, so a long label wraps as in the docs.
+  // 26 Dec 2026, the parts FieldRun has under the same names.
+  ...BUTTON_GROUP_CASES,
   ...MENU_CASES,
   ...LANGUAGE_CASES,
   // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,

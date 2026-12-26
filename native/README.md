@@ -89,6 +89,7 @@ The props are the web's, except where a phone has no such thing:
 | An `EmptyState`'s title as an `<h3>` (`level`) | a heading (`aria-level` on the web; a phone's screen reader has headings, not levels) |
 | `ToastHost`'s `--toast-bottom` (over a tab bar) | `style={ { bottom: 80 } }`; put the one `ToastHost` last in the app's root view, so it shows over every screen |
 | `ToastHost`: several toasts stacked, a pile from three | One card: the newest shows, and the one before it comes back when that one goes; each still stays its own time (3 seconds, longer words longer) |
+| `ButtonGroup`: any prop goes on its `<div>` | the same on its View (`role="radiogroup"` and `aria-label` for a choice); only Buttons straight inside it are joined |
 
 ## Two parts the web does not have yet
 
