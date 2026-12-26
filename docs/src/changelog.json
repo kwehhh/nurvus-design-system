@@ -2,6 +2,181 @@
  "repo": "kwehhh/nurvus-design-system",
  "releases": [
   {
+   "version": "0.1.0-alpha.132",
+   "publishedAt": "2026-12-26T05:55:55.008Z",
+   "sha": "1482eef2d00e40ca64b23e855c3dd6e4e55d610f",
+   "commits": [
+    {
+     "sha": "23218eebd15da654286ae9046f8b704d45c1871a",
+     "date": "2026-12-25T20:46:08-08:00",
+     "subject": "Tooltip: it stays inside the window (shift along a side it would pass, flip where its side has no room); docs: Collisions",
+     "components": [
+      "Tooltip"
+     ],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "1482eef2d00e40ca64b23e855c3dd6e4e55d610f",
+     "date": "2026-12-25T21:11:10-08:00",
+     "subject": "MCP 0.1.0-alpha.74: Tooltip's collisions (shift and flip)",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.131",
+   "publishedAt": "2026-12-26T04:56:31.691Z",
+   "sha": "206eb1f95aa3210d581de3d607ccbcba3397c459",
+   "commits": [
+    {
+     "sha": "836f8365eb7d63be307d1de99a24541c02b743ab",
+     "date": "2026-12-25T09:46:12-08:00",
+     "subject": "Card grid: a grid of cards from its width alone (cardGridColumns, cardGridPlaces, cardGridRange, cardGridGoldenMax), and Foundations › Card Grid with a tester",
+     "components": [
+      "Grid"
+     ],
+     "areas": [
+      "site",
+      "mcp",
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "a4a7286b6dfb40dc5d44d4a50772f4a8ef69bef0",
+     "date": "2026-12-25T09:46:12-08:00",
+     "subject": "ImageViewer: a surface to draw on (press=\"layers\", blankPicture, picturePoint); its rules and the card grid's exported, for React Native too",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "efee5a463a5eb039c49f378063f87c44c85360aa",
+     "date": "2026-12-25T09:46:12-08:00",
+     "subject": "Select's list grows from its button as a Dropdown's popup does (65%, 0.18 s in, 0.15 s out); Menu's arrow keys pass over a title that takes no focus",
+     "components": [
+      "Select"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "f18f40ddaec58ed2d62e8b6f20075e471f047123",
+     "date": "2026-12-25T09:46:20-08:00",
+     "subject": "MCP 0.1.0-alpha.72: the Card Grid guide, ImageViewer press and A Surface to Draw On, Select's motion",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "423fbd5bcb335379c17ddfa6dd81c749f7af0280",
+     "date": "2026-12-25T09:46:20-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.32: the card grid's functions and ImageViewer's rules",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "ed464c7748e71db9c1eaaf1c8c0fea437ff6c3f1",
+     "date": "2026-12-25T09:57:11-08:00",
+     "subject": "Docs: the Changelog page up to 0.1.0-alpha.130 (tools/changelog.mjs)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "acb6b2e612ea86d405453b8f766cd64b02ddeef9",
+     "date": "2026-12-25T10:41:01-08:00",
+     "subject": "RollingNumber: the digits drawn over the value can't be selected in Safari either (-webkit-user-select), so a copy is the value alone; checked in Firefox and WebKit",
+     "components": [
+      "RollingNumber"
+     ],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "48550340d63d5f010a3fc7b17a4a6a027dfc5eed",
+     "date": "2026-12-25T10:41:01-08:00",
+     "subject": "TransferCard: an icon of your own while it goes (icon=\"image\"), a name for its bar (barLabel), and a detail line that stays one line so the card keeps its height",
+     "components": [
+      "TransferCard"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "af6a1e99c99eaaad1132cec3c30d4e9a32fbcc7e",
+     "date": "2026-12-25T10:41:01-08:00",
+     "subject": "ImageViewer: two fingers pinch and move the picture, onViewChange tells a drawn layer where it is, tools puts your own buttons in the bar; opening and focus return hold in React StrictMode; the zoom slider's and percent's rules exported",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "b6f6c96b7441a1e82ee5a0775319436835212d7e",
+     "date": "2026-12-25T10:41:01-08:00",
+     "subject": "MCP 0.1.0-alpha.73: ImageViewer's pinch, onViewChange and tools; TransferCard's icon and barLabel",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "fd3b454cbda20f78ac49bac76ad43d86615acd8e",
+     "date": "2026-12-25T10:41:01-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.33: TransferCard's icon and barLabel, the pinch and zoom slider rules",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "748fd11a49a0a43c84a2695ad30deae22da500b6",
+     "date": "2026-12-25T11:14:12-08:00",
+     "subject": "Docs: TransferCard's accessibility note names a bar named in your own words (barLabel)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "206eb1f95aa3210d581de3d607ccbcba3397c459",
+     "date": "2026-12-25T11:59:09-08:00",
+     "subject": "Sheet: a part that is dragged by itself (data-own-drag; sheetOwnDrag in React Native) never swipes the sheet away, nor does what the browser drags",
+     "components": [
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    }
+   ]
+  },
+  {
    "version": "0.1.0-alpha.130",
    "publishedAt": "2026-12-25T17:32:01.129Z",
    "sha": "cf6984b732fc3a83f81deb27cd007b47b0a7dad1",
