@@ -74,6 +74,8 @@ export { default as PageHeader } from './PageHeader';
 export type { PageHeaderLevel, PageHeaderProps } from './PageHeader';
 export { default as Timeline } from './Timeline';
 export type { TimelineDate, TimelineEntry, TimelineProps, TimelineVariant } from './Timeline';
+export { default as Heatmap } from './Heatmap';
+export type { HeatmapLegend, HeatmapMark, HeatmapProps } from './Heatmap';
 export { default as Table } from './Table';
 export type { TableColumn, TableProps, TableRow, TableSort } from './Table';
 export { default as Tooltip } from './Tooltip';

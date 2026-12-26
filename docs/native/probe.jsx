@@ -216,6 +216,21 @@ const TABLE_CASES = [
   ['Table with a row that opens', (L) => <div style={ { width: 480 } }><L.Table columns={ [{ dataKey: 'site', title: 'Site', ...wide(360) }, { dataKey: 'photos', title: 'Photos', ...wide(120) }] } data={ RUNS.slice(0, 2) } /></div>],
 ];
 
+/**
+ * Heatmap's cases, in boxes whose months come out a whole number of sevenths wide (the web's table gives a left-over
+ * part of a pixel to its last column, and its rows take that column's height): three months with the days of the week
+ * (662: 210 each), two in the middle size (the long name, no days of the week: 340, 162 each), one with its key (210).
+ * Months under 144 wide (a phone's three: "Dec") were compared when the part was written: there the web keeps the long
+ * name in the page, hidden, which the first-words check would read.
+ */
+const BUSY = { '2026-12-03': { count: 1 }, '2026-12-08': { count: 2, label: '2 runs due' }, '2026-12-14': { count: 3, tone: 'danger', label: '3 runs due, 1 overdue' }, '2026-12-17': { count: 5, label: '5 runs due' }, '2026-12-24': { count: 12 }, '2027-01-05': { count: 2 }, '2027-02-11': { count: 4 } };
+const due = (n) => `${n} due`;
+const HEATMAP_CASES = [
+  ['Heatmap, three months', (L) => <div style={ { width: 662 } }><L.Heatmap locale="en-US" month="2026-12" today="2026-12-17" value="2026-12-08" marks={ BUSY } total={ due } /></div>],
+  ['Heatmap, two months in the middle size', (L) => <div style={ { width: 338 } }><L.Heatmap locale="en-US" month="2026-12" months={ 2 } today="2026-12-17" marks={ BUSY } total={ due } legend={ { danger: 'Has one overdue', selected: 'Selected' } } /></div>],
+  ['Heatmap, one month with its key', (L) => <div style={ { width: 210 } }><L.Heatmap locale="en-US" month="2026-12" months={ 1 } today="2026-12-17" marks={ BUSY } steps={ [1, 3] } emptyLabel="nothing due" legend={ {} } /></div>],
+];
+
 /** Each case: a name, what to draw with a library's parts, and { deep: true } to be looked inside too. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
@@ -312,6 +327,7 @@ const CASES = [
   ...TOOLTIP_CASES,
   ...TIMELINE_CASES,
   ...TABLE_CASES,
+  ...HEATMAP_CASES,
   ...MENU_CASES,
   ...LANGUAGE_CASES,
   // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,

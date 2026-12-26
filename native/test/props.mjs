@@ -62,6 +62,10 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  Heatmap: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+  },
   Table: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
