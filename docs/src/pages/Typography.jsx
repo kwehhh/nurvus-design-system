@@ -205,7 +205,7 @@ export default function Typography() {
         under 12, and 11 stays HistoryList&apos;s alone.
       </p>
 
-      <h3 className="gd-h3" id="small-roles">Two Small Roles: hint and eyebrow</h3>
+      <h3 className="gd-h3" id="small-roles">Two Small Roles: Hint and Eyebrow</h3>
       <p className="gd-p">
         Two of those small sizes have a name, so an app that draws its own field or its own group writes the role and
         not the numbers: <code>{ '<Text variant="hint">' }</code> and <code>{ '<Text variant="eyebrow">' }</code>. They
