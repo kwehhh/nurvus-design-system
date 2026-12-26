@@ -2,6 +2,234 @@
  "repo": "kwehhh/nurvus-design-system",
  "releases": [
   {
+   "version": "0.1.0-alpha.135",
+   "publishedAt": "2026-12-26T22:14:46.307Z",
+   "sha": "8a945fd3c6514897f6101b0d341fe7e6f21da6ec",
+   "commits": [
+    {
+     "sha": "b74266f5b6736ac538f168fa6cdb9cd9b504aac7",
+     "date": "2026-12-26T12:41:22-08:00",
+     "subject": "Docs header: on the front page the logo and name are put away until the page's own have scrolled under the header (a 150ms fade, the room kept, no Tab stop while away)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "cb2e8f8b242e4cedcd504165e20ec46dd296468d",
+     "date": "2026-12-26T12:41:22-08:00",
+     "subject": "Icons page, under review: line weight in a Button (A to E, alone and beside words at every size) and size beside words (1em against cap height), with Show px; no rule changed",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "dd86cf8ec47055ce02f7ca9a0fe82e616b46be69",
+     "date": "2026-12-26T12:27:54-08:00",
+     "subject": "Text: two small roles, hint (13 on 18) and eyebrow (12 on 16, semibold capitals), in type.json; TextField's, Checkbox's, DateField's and TimeField's help and Menu's, Select's and PageHeader's group names read them (no size changed); web, Respawn, React Native",
+     "components": [
+      "Checkbox",
+      "Menu",
+      "PageHeader",
+      "Select",
+      "Text",
+      "TextField"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "3f22142b0b9a542b6f3c3a1f6f514ba15b5cea19",
+     "date": "2026-12-26T12:27:54-08:00",
+     "subject": "Typography: Two Small Roles (hint, eyebrow) under Text Under 14, with what each small size is for; Text's page shows both",
+     "components": [
+      "Text"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "1b378a9449b1a68ea61339476a6714b9f6f7cf3a",
+     "date": "2026-12-26T12:52:54-08:00",
+     "subject": "Typography: the Two Small Roles heading in Title Case (Hint and Eyebrow)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "ec3e8cf47a52d55fce2624c1c8dc6ff7e6f036a5",
+     "date": "2026-12-26T12:52:54-08:00",
+     "subject": "@nurvus/native: eight more parts. Divider, Kbd, Skeleton, EmptyState, SummaryRow and NavToggle as their web twins (props compared, looks compared in every theme); Switch and Collapse, which the web does not have yet; useStill for Reduce Motion. Kbd follows the Text it sits in; the docs' React Native tab draws SummaryRow (href, divided), Divider in a card and Skeleton while loading",
+     "components": [
+      "Divider",
+      "Skeleton"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "package"
+     ]
+    },
+    {
+     "sha": "9055770bdd3820f9e1fba837dbd5c579a1994aa5",
+     "date": "2026-12-26T12:52:54-08:00",
+     "subject": "A label never ends in three dots: the rule in Patterns › Writing and on Button's page; the docs' own labels lose theirs (Modal's and Sheet's openers, Dropdown's Move to a Folder, Account Panel's Change Password and Delete Account, whose page said the opposite); Select's placeholder is Choose by default (web, Respawn, React Native)",
+     "components": [
+      "Button",
+      "Dropdown",
+      "Modal",
+      "Select",
+      "Sheet"
+     ],
+     "areas": [
+      "other",
+      "site",
+      "mcp",
+      "package"
+     ]
+    },
+    {
+     "sha": "8e00efc5261ed1bd4347be5d9b6a465563cc2863",
+     "date": "2026-12-26T12:53:06-08:00",
+     "subject": "MCP 0.1.0-alpha.78: Text's hint and eyebrow roles, Typography's Two Small Roles; Writing's and Button's rule that a label never ends in three dots; the React Native code of Divider, Kbd, Skeleton, EmptyState, SummaryRow and NavToggle",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "8a945fd3c6514897f6101b0d341fe7e6f21da6ec",
+     "date": "2026-12-26T12:53:06-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.37: Text's hint and eyebrow roles; Divider, Kbd, Skeleton, EmptyState, SummaryRow, NavToggle, Switch, Collapse, useStill; Select's placeholder is Choose",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "0.1.0-alpha.134",
+   "publishedAt": "2026-12-26T09:05:35.824Z",
+   "sha": "8ae8d95fa23f13f80267d386c317665c46840ff2",
+   "commits": [
+    {
+     "sha": "c8c94c3665f9b4447e8d0bcc06b2d595b127bb6c",
+     "date": "2026-12-25T22:28:48-08:00",
+     "subject": "Typography: Text Under 14 (which parts use 13, 12 and 11, and that running text never does)",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "add0c62e710c6c2fe1442791d294ff01ea713683",
+     "date": "2026-12-25T23:02:27-08:00",
+     "subject": "MCP 0.1.0-alpha.76: Typography's Text Under 14",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "1d9aff22aa3c2fe41d68c7853b87553745df9cc0",
+     "date": "2026-12-25T23:42:08-08:00",
+     "subject": "@nurvus/native Button: a close button's X grows (pressed on a phone; pointer and keyboard on the web), from motion.json close.grow",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "a0b0c9e1e0f9bea513a7b8b67e4b3326ffa8f5b5",
+     "date": "2026-12-25T23:42:08-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.35: Button's close grow",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    },
+    {
+     "sha": "23a826a97889c607666d955e6ff87c397938ec35",
+     "date": "2026-12-25T23:35:47-08:00",
+     "subject": "ImageViewer: the zoom slider and percent never jump to 100% of Fit between two photos",
+     "components": [
+      "ImageViewer"
+     ],
+     "areas": [
+      "package",
+      "other"
+     ]
+    },
+    {
+     "sha": "1c1cf028d90d98dc928678d1740f373b4b48960a",
+     "date": "2026-12-25T23:39:58-08:00",
+     "subject": "Docs: Reset Code in every example's bar; the code panel's Copy and Reset are icons beside Close",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "10881b293972df02ae4b8b416ce522974ea3f16c",
+     "date": "2026-12-25T23:46:40-08:00",
+     "subject": "TransferCard: barMotion (sweep, stripes, pulse) and waiting; docs: Live Progress, The Bar While It Goes, Waiting",
+     "components": [
+      "TransferCard"
+     ],
+     "areas": [
+      "other",
+      "package"
+     ]
+    },
+    {
+     "sha": "e08cb639188d18f167cb61aef633173f919eb24f",
+     "date": "2026-12-25T23:51:49-08:00",
+     "subject": "Changelog page to alpha.133",
+     "components": [],
+     "areas": [
+      "site"
+     ]
+    },
+    {
+     "sha": "1c0323a008a84a6e6cc1ca418c89b0db2421f209",
+     "date": "2026-12-25T23:52:01-08:00",
+     "subject": "MCP 0.1.0-alpha.77: TransferCard's barMotion and waiting, the Transfer bar motion, ImageViewer's zoom bar between photos",
+     "components": [],
+     "areas": [
+      "mcp"
+     ]
+    },
+    {
+     "sha": "9127b847e812621f3bd9a165a7e532b58f44b1be",
+     "date": "2026-12-26T00:25:47-08:00",
+     "subject": "Respawn TransferCard: the bar's phase is carried at an update only, so a card as first made has no style of its own (the same markup as React's)",
+     "components": [
+      "TransferCard"
+     ],
+     "areas": [
+      "package"
+     ]
+    },
+    {
+     "sha": "8ae8d95fa23f13f80267d386c317665c46840ff2",
+     "date": "2026-12-26T00:25:57-08:00",
+     "subject": "@nurvus/native 0.1.0-alpha.36: TransferCard's barMotion (sweep) and waiting",
+     "components": [],
+     "areas": [
+      "other"
+     ]
+    }
+   ]
+  },
+  {
    "version": "0.1.0-alpha.133",
    "publishedAt": "2026-12-26T06:57:48.363Z",
    "sha": "28c48dcd7f5e1c6296f5c5eefda5717ef8a24ffe",
