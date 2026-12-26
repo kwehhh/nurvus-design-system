@@ -1,5 +1,5 @@
 import React from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Pressable, Text as RNText, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Platform, Pressable, Text as RNText, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { GHOST_MIX, GHOST_TONE_INK, INK_MIX, OUTLINE_MIX, PRESS_MIX, mix, opposite, seeThrough } from './color';
 import Icon from './Icon';
@@ -7,6 +7,7 @@ import { iconAlone } from './shared/iconAlone';
 import { iconLook } from './shared/iconLook';
 import type { IconName } from './shared/icons';
 import metrics from './shared/metrics.json';
+import motion from './shared/motion.json';
 import { TitleBarInk } from './Bevel';
 import { InheritContext, corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
 
@@ -155,6 +156,35 @@ function Hairline({ color, radius }: { color: string; radius: number }) {
   return <View pointerEvents="none" style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: 1, borderColor: color, borderRadius: radius } } />;
 }
 
+const GROW = motion.close.grow;
+
+/**
+ * A close button's X (an icon alone, the close icon) grows to 1.25 of its size under the pointer, with the keyboard on
+ * it, and while it is pressed (a touch screen has no pointer), then goes back the same way: motion.json `close`, the
+ * web's closeGrow.scss. Only the icon moves, so the button's box and its reach keep their size. Nothing moves when the
+ * phone asks for less motion.
+ */
+function CloseGrow({ on, children }: { on: boolean; children: React.ReactNode }) {
+  const grown = React.useRef(new Animated.Value(0)).current;
+  const [still, setStill] = React.useState(false);
+  React.useEffect(() => {
+    let live = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => { if (live) setStill(reduce); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  React.useEffect(() => {
+    const [x1, y1, x2, y2] = GROW.easing;
+    const run = Animated.timing(grown, { toValue: on && !still ? 1 : 0, duration: GROW.ms, easing: Easing.bezier(x1, y1, x2, y2), useNativeDriver: Platform.OS !== 'web' });
+    run.start();
+    return () => run.stop();
+  }, [on, still, grown]);
+  return (
+    <Animated.View testID="button-close-grow" style={ { transform: [{ scale: grown.interpolate({ inputRange: [0, 1], outputRange: [1, GROW.scale] }) }] } }>
+      { children }
+    </Animated.View>
+  );
+}
+
 /**
  * A button: NURVUS's sizes (metrics.json), looks and tones, drawn with Pressable. Any other prop (onPress, disabled,
  * accessibilityLabel) goes on the Pressable. Its content is a row, 8 apart: a leading icon, the label, and a Badge if
@@ -237,14 +267,20 @@ export default function Button({
       } }
     >
       { (state) => {
-        const { pressed, hovered } = state as typeof state & { hovered?: boolean };
+        const { pressed, hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
         const { ink } = look(colors, type, tone, iconOnly, pressed ? 'pressed' : hovered ? 'hover' : 'rest', !!disabled);
         const shown = faced ? bevel.ink : type === 'ghost' && barInk ? barInk : ink;
         const words = loading ? 'transparent' : shown;
         return (
           <InheritContext.Provider value={ { color: words, text: label, badge: type === 'primary' ? (tone === 'ink' ? 'on-ink' : 'on-primary') : undefined } }>
             { type === 'outline' && !bevel ? <Hairline color={ colors['border-strong'] } radius={ radius } /> : null }
-            { icon && leading ? <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } /> : null }
+            { icon && leading ? (
+              icon === 'close' && iconOnly ? (
+                <CloseGrow on={ !disabled && !loading && (pressed || !!hovered || !!focused) }>
+                  <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } />
+                </CloseGrow>
+              ) : <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } />
+            ) : null }
             { React.Children.map(children, (child) => {
               if (typeof child === 'number') return <RNText numberOfLines={ metrics.labelLines } style={ [label, { color: words }] }>{ child }</RNText>;
               if (typeof child !== 'string') return child;
