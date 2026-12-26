@@ -137,6 +137,19 @@ const PAGE_HEADER_CASES = ([
   ['PageHeader in a page, level 2, two buttons', (L) => <L.PageHeader level={ 2 } title="Team" description="Who can see this board." actions={ <><L.Button size="small" type="secondary">Export</L.Button><L.Button size="small" icon="add">Invite</L.Button></> } />],
 ]).map(([name, draw]) => [name, draw, { deep: true }]);
 
+/**
+ * Calendar's cases, 420 wide (a month) and 300 (a week): the month's name, the two buttons, the height its weeks make,
+ * the key. Its days are compared by its height and by eye: the web's are table cells whose lines collapse, React
+ * Native's views that each draw two of their sides.
+ */
+const DUE = { '2026-12-03': { count: 1 }, '2026-12-08': { count: 2, label: '2 runs due' }, '2026-12-14': { count: 3, tone: 'danger', label: '3 runs due, 1 overdue' }, '2026-12-24': { count: 12 } };
+const CALENDAR_CASES = [
+  ['Calendar, a month with counts', (L) => <L.Calendar style={ { width: 420 } } locale="en-US" month="2026-12" today="2026-12-17" value="2026-12-08" marks={ DUE } />],
+  ['Calendar, a month with a key', (L) => <L.Calendar style={ { width: 420 } } locale="en-US" month="2026-02" today="2026-12-17" marks={ {} } legend={ { count: 'Due', danger: 'Overdue' } } />],
+  ['Calendar, a week', (L) => <L.Calendar style={ { width: 300 } } locale="en-US" view="week" month="2026-12-17" today="2026-12-17" marks={ DUE } />],
+  ['Calendar auto, too narrow for a month', (L) => <L.Calendar style={ { width: 300 } } locale="en-US" month="2026-12-17" today="2026-12-17" legend={ { count: 'Due' } } />],
+];
+
 /** Each case: a name, what to draw with a library's parts, and { deep: true } to be looked inside too. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
@@ -228,6 +241,7 @@ const CASES = [
   // 26 Dec 2026, the parts FieldRun has under the same names.
   ...BUTTON_GROUP_CASES,
   ...PAGE_HEADER_CASES,
+  ...CALENDAR_CASES,
   ...MENU_CASES,
   ...LANGUAGE_CASES,
   // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,

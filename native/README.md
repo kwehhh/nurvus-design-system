@@ -90,6 +90,8 @@ The props are the web's, except where a phone has no such thing:
 | `ToastHost`'s `--toast-bottom` (over a tab bar) | `style={ { bottom: 80 } }`; put the one `ToastHost` last in the app's root view, so it shows over every screen |
 | `ToastHost`: several toasts stacked, a pile from three | One card: the newest shows, and the one before it comes back when that one goes; each still stays its own time (3 seconds, longer words longer) |
 | `ButtonGroup`: any prop goes on its `<div>` | the same on its View (`role="radiogroup"` and `aria-label` for a choice); only Buttons straight inside it are joined |
+| A `PageHeader`'s title is the page's `<h1>` (`level`: h2, h3) | a heading to a phone's screen reader (levels are the web's) |
+| A `Calendar`'s keys (the arrows by a day or a week, Page Up and Down by a month, Enter or Space) and its one tab stop | none on a phone: a screen reader goes day by day and hears today in the day's name; on the web the same keys and tab stop; `locale` left out is the phone's own |
 
 ## Two parts the web does not have yet
 
