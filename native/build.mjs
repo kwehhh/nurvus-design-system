@@ -36,6 +36,12 @@
  *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its names for transfer.ts's rules)
  *   ../src/menuState.ts                        ->  src/shared/menuState.ts (Menu: its kind, the section ids, which start open)
  *   ../src/footer.ts                           ->  src/shared/footer.ts    (Modal's and Sheet's footer: when its buttons stack, the action on top)
+ *   ../src/tooltipFit.ts                       ->  src/shared/tooltipFit.ts (Tooltip: its shift along a side of the screen it would pass, and its flip to the other side)
+ *   ../src/anchorRail.ts                       ->  src/shared/anchorRail.ts (Anchor: the rail's path beside the rows, the short bar's dash, a row's sizes)
+ *   ../src/timeline.ts                         ->  src/shared/timeline.ts  (Timeline: "2 days ago", a thread's days, the time of day)
+ *   ../src/table.ts                            ->  src/shared/table.ts     (Table: its sort, the rows on show, rows that open, bars, "Show all")
+ *   ../src/heatmapModel.ts                     ->  src/shared/heatmapModel.ts (Heatmap: its months, each day's shade and words, the keys; its import of
+ *                                                 Calendar's month.ts pointed at src/shared/month.ts, the one change)
  *   ../src/toast.ts                            ->  src/shared/toast.ts     (ToastHost: the toasts, how long each stays, toast.success()…)
  *   ../src/icons.ts                            ->  src/shared/icons.ts     (every icon's shapes and line weight)
  *   ../src/spacing.ts                          ->  src/shared/spacing.ts   (Layout's 4px grid)
@@ -182,6 +188,11 @@ const outputs = [
   { file: 'download.ts', text: () => header('src/download.ts') + read('src/download.ts') },
   { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },
   { file: 'footer.ts', text: () => header('src/footer.ts') + read('src/footer.ts') },
+  { file: 'tooltipFit.ts', text: () => header('src/tooltipFit.ts') + read('src/tooltipFit.ts') },
+  { file: 'anchorRail.ts', text: () => header('src/anchorRail.ts') + read('src/anchorRail.ts') },
+  { file: 'timeline.ts', text: () => header('src/timeline.ts') + read('src/timeline.ts') },
+  { file: 'table.ts', text: () => header('src/table.ts') + read('src/table.ts') },
+  { file: 'heatmapModel.ts', text: () => pointed('src/heatmapModel.ts', { './components/Calendar/month': './month' }) },
   { file: 'toast.ts', text: () => pointed('src/toast.ts', { './styles/motion.json': './motion.json' }) },
   { file: 'cardGrid.ts', text: () => header('src/cardGrid.ts') + read('src/cardGrid.ts') },
   { file: 'imageViewerMetrics.json', text: () => read('src/components/ImageViewer/metrics.json') },
