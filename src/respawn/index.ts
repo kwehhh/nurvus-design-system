@@ -47,6 +47,7 @@ export { default as Icon } from './Icon';
 export type { IconProps, IconElement } from './Icon';
 export { ICONS, ICON_NAMES, ICON_WEIGHTS, iconWeight } from '../icons';
 export type { IconName, IconNode } from '../icons';
+export { CAP_HEIGHT, ICON_BESIDE_WORDS, ICON_DEFAULT_SIZE, iconBesideWords } from '../iconSize';
 export { default as Stack } from './Stack';
 export type { StackProps, StackDirection } from './Stack';
 export { default as Grid } from './Grid';

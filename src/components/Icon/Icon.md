@@ -1,5 +1,5 @@
 ### Any Icon, Any Size, Any Color
-What an Icon can be, at a glance: any of the set by `name`, as big as its text or a `size` of its own, in its text's color or one it is given, and with a `label` when it stands alone and means something. Every icon is in **Foundations → Icons**.
+What an Icon can be, at a glance: any of the set by `name`, as tall as its words' capitals or a `size` of its own, in its text's color or one it is given, and with a `label` when it stands alone and means something. Every icon is in **Foundations → Icons**.
 ```jsx
 import { Icon, Layout, Text } from '@nurvus/ui';
 
@@ -26,7 +26,7 @@ const names = ['add', 'search', 'download', 'share', 'settings', 'mail', 'users'
 ```
 
 ### Sized and Colored by Its Text
-Icons are 1em by default, so they are as big as the text they sit in, and they take its color. Every icon is in **Foundations → Icons**.
+With no `size` an icon fits the words beside it: drawn as tall as a capital letter, standing on the baseline, so it is never taller than its words. It takes their color too. `size="1em"` draws a box as tall as the text size instead. Every icon is in **Foundations → Icons**.
 ```jsx
 import { Icon, Layout, Text, Title } from '@nurvus/ui';
 

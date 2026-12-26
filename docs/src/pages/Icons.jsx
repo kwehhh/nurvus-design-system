@@ -32,7 +32,7 @@ const SPEC = [
   ['Line', '2 units, round ends and corners', 'The tab- set: 1.5 (Ionicons\' own).'],
   ['Corners', 'radius 2', 'Circles inside an icon: radius 9.'],
   ['Keylines', 'circle r 10, square 18 (corners 2)', 'So a round shape and a square one look the same size.'],
-  ['Sizes', '1em, 16, 20, 24 px', '1em beside words; the table below says where each fixed size goes.'],
+  ['Sizes', 'Beside words: a capital\'s height. Fixed: 16, 20, 24 px', 'The table below says where each goes.'],
   ['Color', 'currentColor', 'The text\'s color, so it follows every theme.'],
   ['Beside a label', '8 apart in a Button, 4 in running text', 'A Button\'s icon prop sets both the size and the gap.'],
   ['To the finger', '44 by 44', 'An icon button is at least 32 drawn (20 icon), and reaches 44 on a touch screen.'],
@@ -40,7 +40,7 @@ const SPEC = [
 
 const USE = `import { Icon } from '@nurvus/ui';
 
-<Icon name="search" />                     // 1em: the size of the text around it
+<Icon name="search" />                     // beside words: as tall as their capitals
 <Icon name="info" label="Information" />   // standing alone: say what it means
 <Icon name="close" size={ 20 } />          // or a fixed size in pixels
 
@@ -102,11 +102,15 @@ export default function Icons() {
         </table>
       </div>
 
-      <h2 className="gd-h2">Sized in em</h2>
+      <h2 className="gd-h2">Sized by Its Words</h2>
       <p className="gd-p">
-        An icon is <code>1em</code> by default: as tall as the text it sits in. Beside body text it is 16 pixels, in a
-        title 22, in a caption 14, and when someone makes their text bigger, the icons grow with it. It takes the
-        text's color too (<code>currentColor</code>), so it follows every theme.
+        An icon with no <code>size</code> fits the words beside it: its drawing runs from the baseline to the top of a
+        capital letter, so it is never taller than its words. A capital is 0.7275 of the text size in the sans
+        typeface, and the drawing is 20 of the grid&apos;s 24, so the icon&apos;s box is 0.873em: 12.2 pixels beside
+        14px text (10.2 drawn), 14 beside 16px (11.6 drawn). A box as tall as the text size made the icon stand over
+        the capitals and look bigger than its words. When someone makes their text bigger, the icons grow with it. It
+        takes the text&apos;s color too (<code>currentColor</code>), so it follows every theme. The gap to the words
+        is a word space in running text, and 4 in a row that sets its own gap.
       </p>
       <div className="ic-scale">
         <span className="ic-caption"><Icon name="check" /> Caption, 14px</span>
@@ -115,16 +119,17 @@ export default function Icons() {
         <span className="ic-display"><Icon name="check" /> 32px</span>
       </div>
       <p className="gd-p">
-        An icon on its own (in a button with no words) reads better a little bigger: <code>size=&quot;1.25em&quot;</code>.
-        Give it a <code>label</code> then, so screen readers can say what it does.
+        An icon on its own (in a button with no words) takes a fixed size from the table below. Give it a
+        <code>label</code> then, so screen readers can say what it does. <code>size=&quot;1em&quot;</code> still
+        draws a box as tall as the text size, for a mark that is not beside words.
       </p>
 
       <h2 className="gd-h2">Sizes</h2>
-      <p className="gd-p">Four sizes, so icons side by side always match:</p>
+      <p className="gd-p">One size beside words and three fixed ones, so icons side by side always match:</p>
       <table className="gd-scale ic-sizes">
         <thead><tr><th>Size</th><th>Where</th><th aria-label="Example" /></tr></thead>
         <tbody>
-          <tr><td className="gd-value">1em</td><td className="gd-use">Beside words (the default): the icon follows the text, and grows when people enlarge it.</td><td><span className="ic-body"><Icon name="check" /> Saved</span></td></tr>
+          <tr><td className="gd-value">Cap height</td><td className="gd-use">Beside words (no <code>size</code>): drawn as tall as a capital, standing on the baseline; it follows the text, and grows when people enlarge it.</td><td><span className="ic-body"><Icon name="check" /> Saved</span></td></tr>
           <tr><td className="gd-value">16px</td><td className="gd-use">Dense spots: table rows, tags, small buttons.</td><td><Icon name="settings" size={ 16 } /></td></tr>
           <tr><td className="gd-value">20px</td><td className="gd-use">Icon buttons and the header: a 20px icon in a 32 by 32 button. The sidebar button, the theme button and GitHub are all 20.</td><td><Icon name="panel-left" size={ 20 } /> <Icon name="contrast" size={ 20 } /></td></tr>
           <tr><td className="gd-value">24px</td><td className="gd-use">Standing alone, larger: a tab bar or a sidebar (the <code>tab-</code> set), empty states, feature lists.</td><td><Icon name="layers" size={ 24 } /> <Icon name="tab-today" size={ 24 } /></td></tr>
@@ -163,7 +168,7 @@ export default function Icons() {
         <GridPlate name="layers" />
         <ul className="gd-list">
           <li><strong>24 by 24 units</strong>, with 2 units of room on every side: the live area is 20 by 20 (pink).</li>
-          <li><strong>Lines 2 units wide</strong>, round ends and corners. At 1em beside 16px text a line is 1.3 pixels.</li>
+          <li><strong>Lines 2 units wide</strong>, round ends and corners. Beside 16px text a line is 1.2 pixels, at a fixed 16 it is 1.3.</li>
           <li><strong>Keylines</strong> keep different shapes the same visual size: a circle of radius 10, a square of 18 with corners of 2.</li>
           <li><strong>Corners</strong> of radius 2; circles inside icons have radius 9.</li>
           <li>Shapes are lines, not fills, so every icon has the same weight beside text.</li>
@@ -173,7 +178,7 @@ export default function Icons() {
       <h2 className="gd-h2">Every Icon</h2>
       <div className="ic-tools">
         <label className="ic-search">
-          <Icon name="search" />
+          <Icon name="search" size={ 16 } />
           <input type="search" placeholder="Find an icon" aria-label="Find an icon" value={ query } onChange={ (e) => setQuery(e.target.value) } />
         </label>
         <div className="dx-switch" role="group" aria-label="Icon size">

@@ -5,8 +5,8 @@
 // The grid: a 24 x 24 artboard with 2 units of padding (a 20 x 20 live area),
 // 2-unit strokes with round caps and joins, corners of radius 2, circles of
 // radius 9. Every shape is a stroke in currentColor unless it says otherwise,
-// so an icon takes the color of the text around it. Icons are 1em by default:
-// next to 16px text they are 16px, in a 22px title 22px.
+// so an icon takes the color of the text around it. With no size an icon fits the
+// words beside it: drawn as tall as a capital letter (src/iconSize.ts).
 
 /** One SVG element of an icon: its tag and attributes. */
 export type IconNode = [tag: 'path' | 'circle' | 'rect', attrs: Record<string, string | number>];

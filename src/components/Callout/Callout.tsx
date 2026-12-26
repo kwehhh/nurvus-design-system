@@ -61,7 +61,7 @@ export default function Callout({
       </div>
       { onDismiss ? (
         <button type="button" className="callout-dismiss" aria-label={ dismissLabel } onClick={ onDismiss }>
-          <Icon name="close" />
+          <Icon name="close" size="1em" />
         </button>
       ) : null }
     </div>

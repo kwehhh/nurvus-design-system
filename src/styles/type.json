@@ -3,6 +3,10 @@
     "sans": "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
   },
+  "capHeight": {
+    "about": "How tall a capital letter is, as a share of the text size, in the sans typeface (Inter: 1490 of 2048 units). An Icon beside words is drawn this tall, from the baseline to the top of a capital (src/iconSize.ts), on the web and in @nurvus/native.",
+    "sans": 0.7275
+  },
   "roles": {
     "display": {
       "size": "clamp(1.875rem, 4vw, 2.75rem)",

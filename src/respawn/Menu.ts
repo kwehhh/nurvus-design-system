@@ -325,7 +325,7 @@ function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListP
                         item.icon ? Icon({ name: item.icon, size: '1rem', className: 'menu-item-icon' }) : null,
                         item.checked !== undefined || item.meta !== undefined || item.icon ? spawn({ tag: 'span', className: 'menu-item-label', children: item.label }) : item.label,
                         item.meta !== undefined ? spawn({ tag: 'span', className: 'menu-item-meta', children: item.meta }) : null,
-                        item.checked !== undefined ? spawn({ tag: 'span', className: 'menu-item-check', 'aria-hidden': 'true', children: item.checked ? Icon({ name: 'check' }) : null }) : null,
+                        item.checked !== undefined ? spawn({ tag: 'span', className: 'menu-item-check', 'aria-hidden': 'true', children: item.checked ? Icon({ name: 'check', size: '1em' }) : null }) : null,
                       ],
                     }),
                   });

@@ -1,10 +1,16 @@
 @import "../../styles/variables.scss";
 
-// Icons sit on the text's baseline like a letter: 1em tall, nudged down an
-// eighth so their middle lines up with the middle of capitals and lowercase.
+// Icons sit on the text's baseline like a letter. One with a size of its own
+// is nudged down an eighth, so its middle lines up with the middle of capitals
+// and lowercase.
 .#{$cls-prefix}.icon {
   display: inline-block;
   flex: none;
   vertical-align: -0.125em;
   overflow: visible;
+
+  // With no size (beside words): the drawing stands on the baseline and is as
+  // tall as a capital, so only the grid's room hangs below (src/iconSize.ts:
+  // ICON_BESIDE_WORDS.drop; tests/unit/iconSize.test.ts keeps the two the same).
+  &[data-fit="cap"] { vertical-align: -0.0728em; }
 }

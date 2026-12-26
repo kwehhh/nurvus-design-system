@@ -355,7 +355,7 @@ function MenuActions({
                         { item.icon ? <Icon name={ item.icon } size="1rem" className="menu-item-icon" /> : null }
                         { item.checked !== undefined || item.meta !== undefined || item.icon ? <span className="menu-item-label">{ item.label }</span> : item.label }
                         { item.meta !== undefined ? <span className="menu-item-meta">{ item.meta }</span> : null }
-                        { item.checked !== undefined ? <span className="menu-item-check" aria-hidden="true">{ item.checked ? <Icon name="check" /> : null }</span> : null }
+                        { item.checked !== undefined ? <span className="menu-item-check" aria-hidden="true">{ item.checked ? <Icon name="check" size="1em" /> : null }</span> : null }
                       </button>
                     </li>
                   );

@@ -15,6 +15,7 @@
  *   ../src/components/Tag/metrics.json         ->  src/shared/tagMetrics.json (Tag's two looks, default and code, and its corners)
  *   ../src/components/LanguageSwitcher/metrics.json -> src/shared/languageSwitcherMetrics.json (LanguageSwitcher's names, dots, bar, reach)
  *   ../src/components/Slider/metrics.json      ->  src/shared/sliderMetrics.json (Slider's row, track, thumb, halo and marks)
+ *   ../src/iconSize.ts                         ->  src/shared/iconSize.ts  (an Icon beside words: as tall as a capital)
  *   ../src/styles/motion.json                  ->  src/shared/motion.json  (how parts move: the Modal's opening and closing)
  *   ../tools/vars.json (its --shadow---*)      ->  src/shared/shadows.json (the shadows, as CSS: React Native's boxShadow)
  *   ../src/components/Button/iconAlone.ts      ->  src/shared/iconAlone.ts (an icon alone is square)
@@ -184,6 +185,7 @@ const outputs = [
   { file: 'colorSwatch.ts', text: () => header('src/colorSwatch.ts') + read('src/colorSwatch.ts') },
   { file: 'month.ts', text: () => header('src/components/Calendar/month.ts') + read('src/components/Calendar/month.ts') },
   { file: 'time.ts', text: () => header('src/components/TimeField/time.ts') + read('src/components/TimeField/time.ts') },
+  { file: 'iconSize.ts', text: () => pointed('src/iconSize.ts', { './styles/type.json': './type.json' }) },
   { file: 'transfer.ts', text: () => pointed('src/transfer.ts', { './styles/motion.json': './motion.json' }) },
   { file: 'download.ts', text: () => header('src/download.ts') + read('src/download.ts') },
   { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },

@@ -17,6 +17,10 @@
   // never "Create / account" on two lines in a box one line tall. A row that is too narrow takes shorter words, or its
   // buttons stacked (Button › Side by Side, or Stacked). John, 21 Dec 2026, of WordMe.sh's phone bar: answer 2A.
   @if $button-label-lines == 1 { white-space: nowrap; }
+
+  // An Icon put in a button as its content (not the icon prop) keeps a box as tall as the label's text size, as it
+  // always was: a button's icon is sized by the button, not by the rule for an icon beside words (Icon.scss).
+  .#{$cls-prefix}.icon[data-fit="cap"] { width: 1em; height: 1em; vertical-align: -0.125em; }
   border: none;
   cursor: pointer;
   // The app's typeface, as every NURVUS part takes it (LinkButton, TextField): a browser's <button> doesn't, and drew

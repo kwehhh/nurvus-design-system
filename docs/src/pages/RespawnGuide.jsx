@@ -798,7 +798,7 @@ app.append(list);`,
   },
   {
     name: 'Icon',
-    about: 'An <svg> icon from the NURVUS set: 1em, in the text color. update({ name }) swaps it.',
+    about: 'An <svg> icon from the NURVUS set: as tall as its words\' capitals, in the text color. update({ name }) swaps it.',
     code: `import { Button, Icon, Layout, Text } from '@nurvus/ui/respawn';
 
 let state = Icon({ name: 'lock', label: 'Locked', size: 20 });
@@ -810,7 +810,7 @@ app.append(Layout({
   children: [
     state,
     Button({ type: 'secondary', children: [Icon({ name: 'unlock' }), ' Unlock'], onClick: () => { state = state.update({ name: 'unlock', label: 'Unlocked' }); } }),
-    Text({ tone: 'muted', children: [Icon({ name: 'info' }), ' Icons are 1em: as big as this text.'] }),
+    Text({ tone: 'muted', children: [Icon({ name: 'info' }), ' Icons fit their words: as tall as a capital.'] }),
   ],
 }));`,
   },

@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { iconNodes, iconWeight, type IconName } from './shared/icons';
+import { ICON_DEFAULT_SIZE } from './shared/iconSize';
 import { InheritContext, useNurvusTheme } from './theme';
 
 export type { IconName };
@@ -9,7 +10,10 @@ export type { IconName };
 export interface IconProps {
   /** Which icon (Foundations > Icons lists them all). */
   name: IconName;
-  /** Width and height. Defaults to 1em: the icon is as big as the text around it. A number is pixels. */
+  /**
+   * Width and height. A number is pixels. Left out, the icon fits the words it sits beside: drawn as tall as a
+   * capital letter (a 0.873em box, the web's own number). `1em` is a box as tall as the text size.
+   */
   size?: number | string;
   /** Says what the icon means, for an icon that stands alone (screen readers read it). Leave it out when text beside it already says it. */
   label?: string;
@@ -34,14 +38,14 @@ const toPx = (size: number | string, em: number): number => {
 
 /**
  * An icon from the NURVUS set (its own shapes, src/icons.ts): drawn on a 24-unit grid with round 2-unit lines, in the
- * colour of the words around it, and 1em by default so it matches the text it sits in. Decorative unless you give it a
- * label.
+ * colour of the words around it. With no size it fits the words beside it: as tall as a capital letter. Decorative
+ * unless you give it a label.
  */
-export default function Icon({ name, size = '1em', label, strokeWidth = iconWeight(name), color, style }: IconProps) {
+export default function Icon({ name, size, label, strokeWidth = iconWeight(name), color, style }: IconProps) {
   const { colors } = useNurvusTheme();
   const inherited = useContext(InheritContext);
   const ink = color ?? inherited.color ?? colors.text;
-  const px = toPx(size, inherited.text?.fontSize ?? 16);
+  const px = toPx(size ?? ICON_DEFAULT_SIZE, inherited.text?.fontSize ?? 16);
   // Screen readers, with the web's names (React Native 0.76+ reads them: aria-hidden is iOS's accessibilityElementsHidden
   // and Android's no-hide-descendants), on a View round the drawing: react-native-svg would hand them to a browser's <svg>.
   const a11y = label ? { accessible: true, role: 'img' as const, 'aria-label': label } : { 'aria-hidden': true };

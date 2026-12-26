@@ -47,7 +47,7 @@ export default function Callout(props: CalloutProps = {}): NurvusElement<HTMLDiv
         className: 'callout-dismiss',
         'aria-label': dismissLabel,
         onClick: () => onDismiss(),
-        children: Icon({ name: 'close' }),
+        children: Icon({ name: 'close', size: '1em' }),
       } : null,
     ],
   }), props);

@@ -33,6 +33,6 @@ program.emit();
 const built = tests.map((f) => path.join(out, path.relative(root, f).replace(/\.ts$/, '.js')));
 const missing = built.filter((f) => !fs.existsSync(f));
 if (missing.length) { console.error(`not built: ${missing.join(', ')}`); process.exit(1); }
-const run = spawnSync(process.execPath, ['--test', ...built], { stdio: 'inherit' });
+const run = spawnSync(process.execPath, ['--test', ...built], { stdio: 'inherit', cwd: root });
 fs.rmSync(out, { recursive: true, force: true });
 process.exit(run.status ?? 1);
