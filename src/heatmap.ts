@@ -8,7 +8,9 @@ import { keyboardFocus } from './tooltip';
 
 // The rules with no browser in them (months, shades, names, keys): src/heatmapModel.ts.
 export type { HeatmapMark, HeatmapLegend, HeatmapCell, HeatmapMonth, HeatmapModelInput } from './heatmapModel';
-export { HEATMAP_STEPS, heatmapMonths, heatmapRange, heatmapFocus, heatmapSteps, heatmapShade, heatmapStepShade, heatmapStepWords, heatmapModel, heatmapWeekdays, heatmapKey, parseDay, todayOf, toYmd } from './heatmapModel';
+export { HEATMAP_STEPS, heatmapMonths, heatmapRange, heatmapFocus, heatmapSteps, heatmapShade, heatmapStepShade, heatmapStepWords, heatmapModel, heatmapWeekdays, heatmapKey } from './heatmapModel';
+// Calendar's own date math, handed on as it is (never a copy).
+export { parseDay, todayOf, toYmd } from './components/Calendar/month';
 
 /** What a heatmap's pointer does, once it is on the page: what the controller is told, and what it can be asked. */
 export interface HeatmapPointer {
