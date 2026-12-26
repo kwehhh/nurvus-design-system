@@ -25,9 +25,12 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
    * leave it open (to ask "Discard your changes?" first, say) and a swiped sheet settles back.
    */
   onClose?: () => void;
-  /** A heading at its top; the sheet is named by it. */
+  /** A heading at its top, with a Close beside it; the sheet is named by it. */
   title?: React.ReactNode;
-  /** Its name for screen readers when it has no title ("Share this run"). */
+  /**
+   * Its name for screen readers when it has no title ("Share this run"): a sheet must have one or the other. With no
+   * title a sheet from the foot draws no heading row and no Close, so give it a way out of its own (a Cancel row).
+   */
   label?: string;
   /** modal: a task in a sheet, up to 92% of the screen. action: a short list of actions. Both keep 16 under their content, as at their sides, inside what scrolls. */
   variant?: SheetVariant;
@@ -108,12 +111,16 @@ export default function Sheet({
         onKeyDown={ (e) => { dialogKeydown(e.nativeEvent, e.currentTarget, onClose); onKeyDown?.(e); } }
       >
         { side === 'right' ? null : <div className="sheet-handle" aria-hidden="true" /> }
-        { /* A Close you can see, beside its title, on every sheet (Patterns › Actions; John, 22 Dec 2026: "for a11y
-             rules, all modals popovers need a close button"). It was a side sheet's alone. */ }
-        <div className="sheet-head">
-          { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : <span /> }
-          <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } aria-label={ CLOSE.label } onClick={ () => onClose?.() } />
-        </div>
+        { /* A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title
+             draws no head at all: an empty row holding only a Close took a line from a short list of actions, which
+             holds its own way out (a Cancel row) and still closes by Esc, a click behind and a swipe down. A side
+             sheet keeps its Close either way: it has no handle to swipe. */ }
+        { title || side === 'right' ? (
+          <div className="sheet-head">
+            { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : <span /> }
+            <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } aria-label={ CLOSE.label } onClick={ () => onClose?.() } />
+          </div>
+        ) : null }
         <div className="sheet-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
         { footer ? <div ref={ foot.ref } className="sheet-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
       </div>

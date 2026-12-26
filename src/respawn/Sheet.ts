@@ -19,9 +19,9 @@ export interface SheetProps extends ElementProps {
   visible?: boolean;
   /** Called on Esc, on a click on the page behind it, and when a bottom sheet is swiped down. Hide it in it: sheet.update({ visible: false }); left open, a swiped sheet settles back. */
   onClose?: () => void;
-  /** A heading at its top; the sheet is named by it. */
+  /** A heading at its top, with a Close beside it; the sheet is named by it. */
   title?: Child;
-  /** Its name for screen readers when it has no title. */
+  /** Its name for screen readers when it has no title: a sheet must have one or the other. With no title a sheet from the foot draws no heading row and no Close, so give it a way out of its own (a Cancel row). */
   label?: string;
   /** modal: a task in a sheet; action: a short list of actions. */
   variant?: 'modal' | 'action';
@@ -86,11 +86,11 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
           if (events && (events as any).keydown) (events as any).keydown(event, node);
         },
       },
-      // A Close you can see, beside its title, on every sheet (Patterns › Actions, rule 8; John, 22 Dec 2026: "for a11y
-      // rules, all modals popovers need a close button"). It was a side sheet's alone.
+      // A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title draws
+      // no head at all, as the React Sheet; a side sheet keeps its Close either way.
       children: [
         side === 'right' ? null : { className: 'sheet-handle', 'aria-hidden': 'true' },
-        {
+        !title && side !== 'right' ? null : {
           className: 'sheet-head',
           children: [
             title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : { tag: 'span' },

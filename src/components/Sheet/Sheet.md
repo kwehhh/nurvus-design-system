@@ -3,7 +3,7 @@ A panel that rises from the foot of the screen over the page (or, with `side="ri
 **One window, a Modal on a desk.** A window that is the same thing everywhere (a note to edit, a short form) is a Modal on a desk and a Sheet on a phone: a phone-or-desk choice, made by the window's width, not the device. Under 640 wide (NURVUS's `sm` breakpoint, 40em: `isAtLeast('sm')` is false) it opens as a [Sheet](#/Components/Sheet), rising from the foot of the screen, up to 92% of it, so a long list has room and a thumb reaches its buttons. From 640 up it opens as a [Modal](#/Components/Modal) in the middle, `size="large"` for a note (640 at most). 640 is where a Sheet stops widening (it is never wider) and where a Modal's buttons stop sharing the width, so past it a Sheet would be a strip along the foot of a wide screen. Both take the same parts (`title`, what it holds, its buttons in `footer`) and close the same ways (Esc, the dimmed page, Close, the focus going back to what opened it), so one window's contents go in either. A question or a confirm stays a Modal at every width. A phone app on `@nurvus/native` opens such a window as its Sheet. From WordMe.sh's note window (John, 21 Dec 2026, question 5, B: on a phone a "NURVUS Sheet… rises from the foot of the screen, up to 92% of it"; on a desk a NURVUS Modal, large).
 
 ### A Short Task
-It is a modal dialog: focus moves into it, Tab stays inside, its Close (beside its title, on every sheet), Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The Close is there because Esc and a click behind can't be seen, and a phone has neither ([Patterns → Actions](#/Patterns/Actions), rule 8). The page behind stops scrolling. A tall one scrolls inside, from edge to edge of the sheet with its content 16 in, so a focus ring or a row's hover fill by the side is never cut off.
+It is a modal dialog: focus moves into it, Tab stays inside, its Close (beside its title), Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The Close is there because Esc and a click behind can't be seen, and a phone has neither ([Patterns → Actions](#/Patterns/Actions), rule 8). The page behind stops scrolling. A tall one scrolls inside, from edge to edge of the sheet with its content 16 in, so a focus ring or a row's hover fill by the side is never cut off.
 
 Its buttons go in its `footer`: the way out on the left, the action on the right, sharing the width, each at least its own width (stacked when they don't fit side by side: Two That Don't Fit Side by Side, below), pinned under a hairline while the rest scrolls, so both stay in reach with the keyboard up too ([Patterns → Actions](#/Patterns/Actions)). The sheet's 48 under its content becomes 16 under the buttons, as at the sides.
 ```jsx
@@ -143,7 +143,7 @@ document.getElementById('app').append(spawn({
 **The room under it scrolls.** The 16 under a sheet's content (the same as at its sides: a frame is the same on every side), and the phone's inset under its home bar, are inside what scrolls, so rows run to the sheet's foot as it scrolls and the last one comes up clear of it. Nothing sits under what scrolls but a footer. Kept outside what scrolls, it would stop a tall sheet's rows above its foot, cut. From the side, 16, as its other edges.
 **Its sizes are data.** Every size of a sheet, and which Button its Close is, live in one file, `src/components/Sheet/metrics.json` (it ships in the package): 8 above the handle, 16 at the sides, 16 from the handle to the head, 8 from the head to what the sheet holds, 16 under the content; with a footer, 16 over its buttons, 12 between them and 16 under them, as at its sides. The web Sheet's styles, the Respawn Sheet and `@nurvus/native`'s Sheet all read that file, so they cannot drift. An app that draws its own sheet copies the file by machine and reads the same numbers.
 
-**The Close is the Sheet's.** Every sheet draws its own Close beside its title (a ghost, muted, medium Button with the close icon, named "Close"), and calls `onClose`. Never add a second Close at the foot of a sheet that only shows something: the one beside the title is the way out. A footer is for a task's buttons (Cancel, then the action).
+**The Close is the Sheet's.** Every sheet with a title draws its own Close beside it (a ghost, muted, medium Button with the close icon, named "Close"), and calls `onClose`. Never add a second Close at the foot of a sheet that only shows something: the one beside the title is the way out. A footer is for a task's buttons (Cancel, then the action).
 
 **A line where it is cut.** Once what a sheet holds has scrolled, a hairline under its head marks where its rows are cut: right on the cut, with no space under it, 16 in from each side as a row's own hairline. Back at the top it goes, and nothing moves. Every sheet does it, bottom or beside the page; one that holds too little to scroll never shows it. Scroll the list below.
 
@@ -248,7 +248,7 @@ document.getElementById('app').append(Button({ type: 'secondary', icon: 'bell', 
 
 ### A List of Actions
 
-`variant="action"`: a short list. With no title, give it a `label`.
+`variant="action"`: a short list. With no title, give it a `label`: a sheet needs one or the other, so a screen reader can say what opened. A sheet from the foot with no title draws no heading row and no Close (an empty row with only a Close would take a line from a short list), so end the list with a way out people can see: a Close or a Cancel row. It still closes by Esc, a click on the page behind it and a swipe down. A side sheet keeps its Close with or without a title.
 
 ```jsx
 import React from 'react';
@@ -265,6 +265,7 @@ const More = () => {
           <Button type="secondary" icon="share" onClick={ close }>Share the Run</Button>
           <Button type="secondary" icon="edit" onClick={ close }>Edit the Run</Button>
           <Button type="secondary" icon="delete" onClick={ close }>Cancel the Run</Button>
+          <Button type="ghost" onClick={ close }>Close</Button>
         </Layout>
       </Sheet>
     </>
@@ -292,6 +293,7 @@ const sheet = Sheet({
       Button({ type: 'secondary', icon: 'share', onClick: close, children: 'Share the Run' }),
       Button({ type: 'secondary', icon: 'edit', onClick: close, children: 'Edit the Run' }),
       Button({ type: 'secondary', icon: 'delete', onClick: close, children: 'Cancel the Run' }),
+      Button({ type: 'ghost', onClick: close, children: 'Close' }),
     ],
   }),
 });

@@ -19,9 +19,12 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
    * leave it open (to ask "Discard your changes?" first, say) and a swiped sheet settles back.
    */
   onClose?: () => void;
-  /** A heading at its top; the sheet is named by it. */
+  /** A heading at its top, with a Close beside it; the sheet is named by it. */
   title?: React.ReactNode;
-  /** Its name for screen readers when it has no title ("Share this run"). */
+  /**
+   * Its name for screen readers when it has no title ("Share this run"): a sheet must have one or the other. With no
+   * title a sheet from the foot draws no heading row and no Close, so give it a way out of its own (a Cancel row).
+   */
   label?: string;
   /** modal: a task in a sheet, up to 92% of the screen. action: a short list of actions. Both keep 16 under their content, as at their sides, inside what scrolls. */
   variant?: SheetVariant;
@@ -190,12 +193,15 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
             // Says "this is a sheet", and where a swipe down starts (with the title).
             <View testID="nurvus-sheet-handle" importantForAccessibility="no" accessibilityElementsHidden style={ { width: M.handleWidth, height: M.handleHeight, marginBottom: M.handleBelow, alignSelf: 'center', borderRadius: 9999, backgroundColor: colors['border-strong'] } } />
           ) }
-          { /* A Close you can see, beside its title, on every sheet (Patterns › Actions; John, 22 Dec 2026: "for a11y
-             rules, all modals popovers need a close button"). It was a side sheet's alone. */ }
-          <View style={ { flexDirection: 'row', alignItems: 'center', gap: M.headGap, marginBottom: M.headBelow } }>
-            { heading ?? <View style={ { flex: 1 } } /> }
-            <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
-          </View>
+          { /* A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title
+             draws no head at all, as on the web: its room under the head stays (headBelow), so what it holds starts
+             where it did. A side sheet keeps its Close either way: it has no handle to swipe. */ }
+          { heading || right ? (
+            <View testID="nurvus-sheet-head" style={ { flexDirection: 'row', alignItems: 'center', gap: M.headGap, marginBottom: M.headBelow } }>
+              { heading ?? <View style={ { flex: 1 } } /> }
+              <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
+            </View>
+          ) : <View style={ { height: M.headBelow } } /> }
           { /* A hairline where what scrolls is cut, once it has scrolled (John, 20 Dec 2026, FieldRun's notifications: "YES! C
              is perfect"): it takes the room under the head (headBelow), so it sits at the head's foot, 16 in from each side, right on the
              cut, no space under it; clear at the top. What scrolls starts that room less the line's 1 under it. */ }

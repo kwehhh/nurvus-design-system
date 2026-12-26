@@ -121,7 +121,7 @@ function RemoveDemo() {
 
 // What the rules turned up, in NURVUS and in FieldRun.
 const FINDINGS = [
-  ['NURVUS’s Sheet, from the foot', 'had no Close: only Esc and a click behind it, which nobody sees, and a phone has neither.', 'A Close beside its title on every sheet, as the side sheet and Modal had (rule 8). FieldRun’s Sheet the same.'],
+  ['NURVUS’s Sheet, from the foot', 'had no Close: only Esc and a click behind it, which nobody sees, and a phone has neither.', 'A Close beside its title on every sheet that has one, as the side sheet and Modal had (rule 8). FieldRun’s Sheet the same.'],
   ['FieldRun’s run page, its foot bar', 'had Finish Run 48 tall, Remind All 32 and Request Changes 40 in one row (rule 7).', 'All three 40, the size of the page’s other main buttons.'],
   ['FieldRun’s template editor', 'had Remove Template, then Save Changes, and on a phone Remove on top.', 'Save Changes, then Remove Template; on a phone, Save on top.'],
   ['Its Remove Template', 'was a ghost button, words with no box, beside a filled Save.', 'A secondary button, a box of its own at Save’s height.'],
@@ -292,7 +292,8 @@ export default function Actions() {
         ARIA dialog pattern asks for a visible close in the tab order). A Cancel in the footer stays: it is the way out
         beside the action (rule 5), and the × is the way out from anywhere in it. Not for a menu or a list that drops
         down: choosing closes it, and Esc, Tab or a click away (the ARIA menu pattern), nor for a Tooltip, which holds
-        nothing to press.
+        nothing to press. A Sheet from the foot with no title is a short list of actions: it draws no heading row,
+        so no ×, and ends with a way out you can see (a Close or a Cancel row) instead.
       </p>
       <CloseDemo />
 
