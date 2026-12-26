@@ -70,6 +70,14 @@
 .ty-14 { font-size: 14px; line-height: 20px; }
 .ty-13 { font: 13px/20px var(--nv-font-mono); font-variant-ligatures: none; }
 .ty-13-as-14 { font-size: 14px; }
+// Text Under 14: each small size as the part that owns it draws it.
+.ty-under + .nurvus.table, .ty-under { margin-bottom: 16px; }
+.ty-u13-18 { font-size: 13px; line-height: 18px; color: var(--nv-text-muted); }
+.ty-u13-20 { font-size: 13px; line-height: 20px; font-weight: 500; }
+.ty-u12-18 { font-size: 12px; line-height: 18px; font-weight: 500; }
+.ty-u12-caps { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--nv-text-muted); }
+.ty-u12-16 { font-size: 12px; line-height: 16px; font-weight: 500; color: var(--nv-text-muted); }
+.ty-u11 { font-size: 11px; line-height: 16px; color: var(--nv-text-muted); }
 
 // Faint 4px rows behind a paragraph, to show the lines landing on the grid.
 .ty-grid {

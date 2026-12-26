@@ -132,6 +132,61 @@ export default function Typography() {
         <div><span className="ty-compare-label">JetBrains Mono 14px, for comparison</span><span className="ty-13 ty-13-as-14">rows_per_page</span></div>
       </div>
 
+      <h2 className="gd-h2">Text Under 14</h2>
+      <p className="gd-p">
+        Running text is never under 14: a sentence, an address, a table cell or a label is <code>caption</code> (14 on
+        20) or <code>body</code>. A size under 14 belongs to a part, for words that sit against something bigger that
+        says what they are about: a hint under its field, a count after its label. Words on their own at 12 are hard to
+        read at arm&apos;s length, so a page never sets its own text there. To make text quieter, use the muted colour at
+        14, not a smaller size.
+      </p>
+      <div className="ty-compare ty-under">
+        <div>
+          <span className="ty-compare-label">13 on 18 · help and error text under a field</span>
+          <span className="ty-u13-18">We only use this to send your receipt.</span>
+        </div>
+        <div>
+          <span className="ty-compare-label">13 on 20 · a tooltip, an Anchor&apos;s rows, the mono role</span>
+          <span className="ty-u13-20">Copy the link</span>
+        </div>
+        <div>
+          <span className="ty-compare-label">12 on 18 · a Badge&apos;s count, a Tag</span>
+          <span className="ty-u12-18">In progress</span>
+        </div>
+        <div>
+          <span className="ty-compare-label">12 on 16 · a group&apos;s name, in capitals</span>
+          <span className="ty-u12-caps">Reports</span>
+        </div>
+        <div>
+          <span className="ty-compare-label">12 on 16 · a grid&apos;s day names, a legend, an option&apos;s second line</span>
+          <span className="ty-u12-16">Mon Tue Wed Thu Fri</span>
+        </div>
+        <div>
+          <span className="ty-compare-label">11 · a history row&apos;s number and time</span>
+          <span className="ty-u11">12 · 9:41 AM</span>
+        </div>
+      </div>
+      <Table
+        className="gd-api"
+        columns={ [
+          { dataKey: 'size', title: 'Size' },
+          { dataKey: 'use', title: 'What may use it' },
+          { dataKey: 'where', title: 'Where it is today' },
+        ] }
+        data={ [
+          { key: 1, size: '13 on 18', use: 'Help text and an error under a field.', where: 'TextField, DateField, TimeField, Checkbox' },
+          { key: 2, size: '13 on 20', use: 'Values and code (the mono role); short words that float or index a page.', where: 'Text mono, Tooltip, Anchor, a small Avatar’s initials, a Menu section’s title with an icon' },
+          { key: 3, size: '12 on 18', use: 'A count or a status in its own pill.', where: 'Badge, Tag' },
+          { key: 4, size: '12 on 16', use: 'A group’s name in capitals; the heads and legend of a small grid; an option’s second line; a mini Button’s words; a Slider’s marks.', where: 'PageHeader eyebrow, a secondary Title, Menu and Select group names, Calendar, DateField, Heatmap, Select, ImageFallback small' },
+          { key: 5, size: '11', use: 'Nothing new. A row’s number and time in a dense list.', where: 'HistoryList' },
+        ] }
+      />
+      <p className="gd-p">
+        In an app: reach for the part, and its small text comes with it. Where an app draws a field of its own, its help
+        text is 13 on 18 in the muted colour, 4 under the box, as TextField&apos;s is. Nothing an app writes itself is
+        under 12.
+      </p>
+
       <h2 className="gd-h2">Lines on the Grid</h2>
       <p className="gd-p">
         Every line height is a multiple of 4: title 28, body 24, caption and mono 20. So a block of text is always a
