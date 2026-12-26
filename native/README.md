@@ -5,7 +5,7 @@ The NURVUS design system for React Native: iPhone, Android, and the web through 
 with React Native's own views instead of HTML and CSS. Every component page on [design.nurvus.ai](https://design.nurvus.ai/)
 shows each example in React Native too: pick **React Native** above its code.
 
-So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, ThemeToggle, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu, Link, Callout, SegmentedControl, Select, DateField, ToastHost, RadarChart (the first chart), Slider, Divider, Kbd, Skeleton, EmptyState, SummaryRow, NavToggle, ButtonGroup, PageHeader, Calendar, Anchor, Tooltip and Timeline** (Menu: navigation and actions; its tree, `kind="tree"`, not yet), and two parts the web set does not have yet, **Switch and Collapse** (below). More parts follow the same way, one at a time.
+So far: **Text, Button, Badge, Layout, Icon, Tag, Avatar, Progress, Checkbox, Panel, ImageFallback, ThemeSwatch, ThemeToggle, OptionCard, TextField, Sheet, DownloadCard, Modal, Menu, Link, Callout, SegmentedControl, Select, DateField, ToastHost, RadarChart (the first chart), Slider, Divider, Kbd, Skeleton, EmptyState, SummaryRow, NavToggle, ButtonGroup, PageHeader, Calendar, Anchor, Tooltip, Timeline and Table** (Menu: navigation and actions; its tree, `kind="tree"`, not yet), and two parts the web set does not have yet, **Switch and Collapse** (below). More parts follow the same way, one at a time.
 
 ## Add it
 
@@ -127,6 +127,7 @@ Only the switch presses, not the words. No haptic: an app that wants one calls i
 Put the space above the content inside it (its own padding), not between it and what comes before, or that space jumps in at once.
 
 `useStill()` says whether the device asks for less motion, for an app's own moving views.
+| A `Table` sizes each column by its words; any other column prop goes on its `<th>` and `<td>`s | columns share the room equally, or take a column's `style` (`{ width: 96 }`, `{ flex: 2 }`); a table wider than the screen goes in a sideways ScrollView of the app's; `aria-label` names it |
 
 ## Kept the same, by machine
 

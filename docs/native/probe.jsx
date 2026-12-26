@@ -197,6 +197,25 @@ const TIMELINE_CASES = [
   ['Timeline, a thread of one', (L) => <div style={ { width: 420 } }><L.Timeline now={ AT } variant="thread" entries={ THREAD.slice(1, 2) } formatDay={ () => 'Yesterday' } formatDate={ () => 'just after one' } /></div>],
 ];
 
+/**
+ * Table's cases, 480 wide, every column of a set width (the web sizes a column by its words, React Native shares the
+ * room: a width given says the same to both): the frame, the header's words and their place, the height its rows make.
+ */
+const RUNS = [
+  { key: 'a', site: 'Harbor Street', due: 'Dec 18', photos: 12 },
+  { key: 'b', site: 'Mill Lane', due: 'Dec 19', photos: 4, children: [{ key: 'b1', site: 'North side', due: 'Dec 19', photos: 3 }, { key: 'b2', site: 'South side', due: 'Dec 19', photos: 1 }] },
+  { key: 'c', site: 'Quarry Road', due: 'Dec 22', photos: 30 },
+  { key: 'd', site: 'Alder Court', due: 'Dec 23', photos: 9 },
+];
+const wide = (width) => ({ style: { width } });
+const TABLE_CASES = [
+  ['Table, three columns', (L) => <div style={ { width: 480 } }><L.Table columns={ [{ dataKey: 'site', title: 'Site', ...wide(240) }, { dataKey: 'due', title: 'Due', ...wide(120) }, { dataKey: 'photos', title: 'Photos', ...wide(120) }] } data={ RUNS.map(({ children, ...row }) => row) } /></div>],
+  ['Table that sorts, sorted by its second column', (L) => <div style={ { width: 480 } }><L.Table sort={ { dataKey: 'photos', reverse: false } } columns={ [{ dataKey: 'site', title: 'Site', sortable: true, ...wide(240) }, { dataKey: 'photos', title: 'Photos', sortable: true, sortFirst: 'descending', ...wide(240) }] } data={ RUNS.map(({ children, ...row }) => row) } /></div>],
+  ['Table, own sort', (L) => <div style={ { width: 480 } }><L.Table columns={ [{ dataKey: 'site', title: 'Site', sortable: true, ...wide(240) }, { dataKey: 'photos', title: 'Photos', sortable: true, sortFirst: 'descending', ...wide(240) }] } data={ RUNS.map(({ children, ...row }) => row) } /></div>],
+  ['Table with bars, a limit and a footer', (L) => <div style={ { width: 480 } }><L.Table limit={ 3 } footer={ [{ site: 'Total', photos: 55 }] } columns={ [{ dataKey: 'site', title: 'Site', bar: 'photos', ...wide(360) }, { dataKey: 'photos', title: 'Photos', ...wide(120) }] } data={ RUNS.map(({ children, ...row }) => row) } /></div>],
+  ['Table with a row that opens', (L) => <div style={ { width: 480 } }><L.Table columns={ [{ dataKey: 'site', title: 'Site', ...wide(360) }, { dataKey: 'photos', title: 'Photos', ...wide(120) }] } data={ RUNS.slice(0, 2) } /></div>],
+];
+
 /** Each case: a name, what to draw with a library's parts, and { deep: true } to be looked inside too. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
@@ -292,6 +311,7 @@ const CASES = [
   ...ANCHOR_CASES,
   ...TOOLTIP_CASES,
   ...TIMELINE_CASES,
+  ...TABLE_CASES,
   ...MENU_CASES,
   ...LANGUAGE_CASES,
   // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,
