@@ -1,29 +1,36 @@
 import React from 'react';
-import { Button, Icon, Tag } from '@nurvus/ui';
+import { Button, Icon, ICON_BESIDE_WORDS, Tag } from '@nurvus/ui';
 import metrics from '../../../src/components/Button/metrics.json';
 
-// Two choices under review, shown side by side so they can be judged on the page. Nothing here changes a rule:
-// the buttons below are the real Button, with its icon's box and line overridden by this page's own CSS.
+// A Button's icon is under review, shown side by side so it can be judged on the page. Nothing here changes a rule:
+// the buttons below are the real Button, with its icon's box and line overridden by this page's own CSS. Under it,
+// the size of an icon beside words: the fit that was chosen, beside the two it was chosen over.
 
 const SIZES = ['extra-large', 'large', 'medium', 'small', 'mini'];
 const ALONE = [['zoom-out', 'Zoom out'], ['zoom-in', 'Zoom in'], ['help', 'Help'], ['close', 'Close'], ['chevron-left', 'Previous'], ['chevron-right', 'Next'], ['copy', 'Copy']];
-const WORDS = [['add', 'Create Run', 'primary'], ['copy', 'Copy Code', 'secondary'], ['undo', 'Reset Code', 'secondary']];
+const WORDS = [['add', 'Create Run', 'primary'], ['copy', 'Copy Code', 'secondary'], ['undo', 'Reset Code', 'secondary'], ['check', 'Saved', 'secondary']];
+
+/** Beside a label, drawn as tall as the label's capitals (the rule for an icon beside words): its box at a button size. */
+const capBox = (m) => m.fontSize * ICON_BESIDE_WORDS.box;
 
 /** The icon's box (px) and line (grid units) at a button size, for each option. */
 const OPTIONS = [
   {
     id: 'A', name: 'Today: the line 2px', lean: false,
     look: (m) => ({ box: m.icon, stroke: m.iconStroke }),
+    cap: (m) => ({ box: capBox(m), stroke: (2 * 24) / capBox(m) }),
     changes: 'Nothing. A button\'s icon is drawn heavier than the same icon beside text (2px against 1.33px), so its line matches the weight of the label.',
   },
   {
     id: 'B', name: 'The line 1.5px', lean: false,
     look: (m) => ({ box: m.icon, stroke: (1.5 * 24) / m.icon }),
+    cap: (m) => ({ box: capBox(m), stroke: (1.5 * 24) / capBox(m) }),
     changes: 'Every Button\'s icon, with words or alone, draws a 1.5px line: the width of the label\'s own strokes (Inter 500 at 14px). Icons outside buttons keep 1.33px.',
   },
   {
     id: 'C', name: 'The set\'s own line: 2 of 24', lean: true,
     look: (m) => ({ box: m.icon, stroke: 2 }),
+    cap: (m) => ({ box: capBox(m), stroke: 2 }),
     changes: 'Button stops thickening its icon: the line is the set\'s own everywhere (1.33px at 16, 1.67px at 20, 1.17px at 14). An icon in a button, a tag, a table row and beside text all weigh the same. Button\'s iconStroke leaves metrics.json, and @nurvus/native follows from the same file.',
   },
   {
@@ -54,15 +61,31 @@ function Drawn({ shown, deps }) {
   const ref = React.useRef(null);
   const [text, setText] = React.useState('');
   React.useLayoutEffect(() => {
-    const svg = ref.current && ref.current.parentElement.querySelector('.iw-btn svg');
+    let live = true;
+    const measure = () => {
+    const svg = live && ref.current && ref.current.parentElement.querySelector('.iw-btn svg');
     if (!svg) return;
     const box = svg.getBoundingClientRect().width;
-    setText(`${two(box)}px icon, ${two(parseFloat(getComputedStyle(svg).strokeWidth) * box / 24)}px line`);
+    const line = `${two(parseFloat(getComputedStyle(svg).strokeWidth) * box / 24)}px line`;
+    const button = svg.closest('.button');
+    const words = button && button.textContent.trim();
+    setText(words
+      ? `${two(box)}px icon, drawn ${two((box * 20) / 24)}px, label cap ${two(capHeightOf(button))}px, ${line}`
+      : `${two(box)}px icon, ${line}`);
+    };
+    measure();
+    // The label's capitals are measured from its own font, so once more when that font is in.
+    const button = ref.current && ref.current.parentElement.querySelector('.button');
+    if (button && document.fonts && document.fonts.load) {
+      const cs = getComputedStyle(button);
+      document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`).then(measure, () => {});
+    }
+    return () => { live = false; };
   }, [deps, shown]);
   return <span ref={ ref } className="iw-px" data-iw-px hidden={ !shown }>{ text }</span>;
 }
 
-function LineWeights({ showPx }) {
+function LineWeights({ showPx, fit }) {
   return (
     <div className="iw-options">
       { OPTIONS.map((o) => (
@@ -73,11 +96,13 @@ function LineWeights({ showPx }) {
             { ALONE.map(([icon, label]) => <Tried key={ icon } look={ o.look(metrics.sizes.medium) } type="secondary" icon={ icon } aria-label={ label } />) }
             <Drawn shown={ showPx } deps={ o.id } />
           </div>
-          { SIZES.map((size) => (
-            <div key={ size } className="iw-row">
+          { fit === 'cap' && !o.cap ? (
+            <p className="iw-changes" data-iw-none>Not with the cap height: this option makes the icon 20px, taller than the label&apos;s capitals.</p>
+          ) : SIZES.map((size) => (
+            <div key={ size } className="iw-row" data-iw-size={ size }>
               <span className="iw-label">{ size }</span>
-              { WORDS.map(([icon, words, type]) => <Tried key={ icon } look={ o.look(metrics.sizes[size]) } type={ type } size={ size } icon={ icon }>{ words }</Tried>) }
-              <Drawn shown={ showPx } deps={ o.id } />
+              { WORDS.map(([icon, words, type]) => <Tried key={ icon } look={ (fit === 'cap' ? o.cap : o.look)(metrics.sizes[size]) } type={ type } size={ size } icon={ icon }>{ words }</Tried>) }
+              <Drawn shown={ showPx } deps={ o.id + fit } />
             </div>
           )) }
           <p className="iw-changes"><strong>If picked:</strong> { o.changes }</p>
@@ -90,9 +115,9 @@ function LineWeights({ showPx }) {
 // The icon beside words. The set's live area is 20 of the grid's 24, so a box of cap height × 24 ÷ 20 draws the
 // icon exactly as tall as a capital letter.
 const FITS = [
-  { id: '1', name: 'Today: a 1em box', about: 'The box is as tall as the text size, so the drawing (20 of 24) stands taller than a capital letter.' },
-  { id: '2', name: 'Drawn to the cap height', about: 'The drawing runs from the baseline to the top of a capital. The box shrinks with it, so the icon sits closer to its words.', suggest: false },
-  { id: '3', name: 'Drawn to the cap height, in a 1em box', about: 'The same drawing, centered in a box 1em wide: the icon takes the room it takes today, so rows and gaps keep their measure.', suggest: true },
+  { id: '1', name: 'Before: a 1em box', about: 'The box is as tall as the text size, so the drawing (20 of 24) stands taller than a capital letter.' },
+  { id: '2', name: 'Drawn to the cap height', about: 'The drawing runs from the baseline to the top of a capital. The box shrinks with it, so the icon sits closer to its words.', chosen: true },
+  { id: '3', name: 'Drawn to the cap height, in a 1em box', about: 'The same drawing, centered in a box 1em wide: the icon takes the room it takes today, so rows and gaps keep their measure.' },
 ];
 const LINES = [['own', 'Set\'s own'], ['1.33', '1.33px'], ['1.5', '1.5px'], ['2', '2px']];
 const TEXTS = [14, 16];
@@ -155,6 +180,7 @@ function Fit({ fit, px, line, showPx }) {
 export default function IconWeights() {
   const [showPx, setShowPx] = React.useState(true);
   const [line, setLine] = React.useState('own');
+  const [fit, setFit] = React.useState('today');
   const px = (
     <div className="dx-switch iw-show" role="group" aria-label="Measurements">
       <button type="button" aria-pressed={ showPx } onClick={ () => setShowPx((v) => !v) }>Show px</button>
@@ -169,14 +195,26 @@ export default function IconWeights() {
         buttons with words at every size, so the line can be judged against the letters. The rule has not changed:
         this section only shows the choices.
       </p>
-      { px }
-      <LineWeights showPx={ showPx } />
-
-      <h2 className="gd-h2" id="size-beside-words">Under Review: Size Beside Words</h2>
       <p className="gd-p">
-        Most text is 14px on a desk, and 14 or 16 on a phone. An icon in a 1em box stands taller than the capitals
-        beside it, so it can look bigger than its words. Three fits, each at 14 and 16px text. The guide lines mark
-        the baseline and the top of a capital, measured from the font.
+        An icon beside words is now drawn as tall as a capital letter (below). A Button&apos;s icon is not yet: switch
+        the icon beside a label between today&apos;s size and the cap height to see each line both ways. The icon
+        buttons with no words stay as they are.
+      </p>
+      <div className="iw-tools">
+        <div className="dx-switch" role="group" aria-label="Icon beside a label">
+          <button type="button" aria-pressed={ fit === 'today' } onClick={ () => setFit('today') }>Today</button>
+          <button type="button" aria-pressed={ fit === 'cap' } onClick={ () => setFit('cap') }>Cap Height</button>
+        </div>
+        { px }
+      </div>
+      <LineWeights showPx={ showPx } fit={ fit } />
+
+      <h2 className="gd-h2" id="size-beside-words">Size Beside Words: Compared</h2>
+      <p className="gd-p">
+        Most text is 14px on a desk, and 14 or 16 on a phone. An icon in a 1em box stood taller than the capitals
+        beside it, so it looked bigger than its words. Fit 2 is the rule now (Sizes, above): what an Icon does when it
+        is given no size. The other two are kept here to compare. The guide lines mark the baseline and the top of a
+        capital, measured from the font.
       </p>
       <div className="iw-tools">
         <div className="dx-switch" role="group" aria-label="Line weight">
@@ -186,25 +224,17 @@ export default function IconWeights() {
       </div>
       <div className="iw-options">
         { FITS.map((f) => (
-          <section key={ f.id } className="iw-option" data-iw-fit-option={ f.id } data-lean={ f.suggest || undefined }>
-            <h3 className="iw-option-name"><span className="iw-letter">{ f.id }</span> { f.name } { f.suggest && <Tag tone="info">Suggested</Tag> }</h3>
+          <section key={ f.id } className="iw-option" data-iw-fit-option={ f.id } data-lean={ f.chosen || undefined }>
+            <h3 className="iw-option-name"><span className="iw-letter">{ f.id }</span> { f.name } { f.chosen && <Tag tone="success">Chosen</Tag> }</h3>
             <p className="iw-changes">{ f.about }</p>
             { TEXTS.map((t) => <Fit key={ t } fit={ f } px={ t } line={ line } showPx={ showPx } />) }
           </section>
         )) }
       </div>
       <p className="gd-note">
-        Suggested: fit 3 with the set&apos;s own line. The icon is no taller than a capital, and its box stays 1em, so
-        nothing beside it moves. A heavier line on a drawing this small fills in the detailed icons
-        (<code>settings</code>, <code>palette</code>).
-      </p>
-      <p className="gd-note">
-        <strong>If a cap-height fit is picked:</strong> Icon&apos;s default drawing shrinks from 0.83em to the font&apos;s
-        cap height (0.73em in Inter: 10.2px beside 14px text, 11.6px beside 16px), so a Saved line, a tag and a table
-        row all get a smaller icon. Button&apos;s icon follows its label: 10.2px drawn where it is 13.3px today, and
-        11.6px on the two large sizes where it is 16.7px. Icon buttons with no words keep their fixed 16 and 20.
-        @nurvus/native has no cap-height unit, so the ratio is written beside the font in the design data and both
-        packages read it.
+        The rule covers an Icon with no size: beside 14px text its drawing goes from 11.7px to 10.2px, beside 16px from
+        13.3px to 11.6px. An icon with a size of its own (16, 20, 24) and every Button&apos;s icon are as they were.
+        @nurvus/native reads the same ratio from the design data.
       </p>
     </>
   );
