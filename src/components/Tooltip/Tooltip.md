@@ -34,3 +34,89 @@ import { Button, Layout, Tooltip } from '@nurvus/ui';
 ```
 
 Screen readers hear both lines, one after the other, after the control's name: "Remind, button. Remind Patty now. Hold, or press ↓, to add a note."
+
+### Collisions
+A tooltip stays inside the window. There are two rules, and they need no prop:
+
+- **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside. A tooltip wider than the window starts 8 from the left, so its first words are the ones on screen.
+- **Flip.** Where the side asked for (`placement`) has no room for it, 8 from the top or the foot of the window, and the other side has more, it takes the other side.
+
+It is measured each time it opens, so a control that has moved, or a window that has changed size, is taken as it is. The 8 is the padding, the same step as the gap between the control and its tooltip. Press the button to put four controls at the sides of the window, two under the header and two at the foot, then point at each.
+```jsx
+import { Button, Icon, Layout, Tooltip } from '@nurvus/ui';
+
+const Demo = () => {
+  const [corners, setCorners] = React.useState(false);
+  const at = (place) => (corners ? { position: 'fixed', zIndex: 1200, ...place } : undefined);
+  return (
+    <Layout display="flex" itemSpacing={ 16 } style={ { padding: '8px 0 48px', flexWrap: 'wrap' } }>
+      <Button size="small" type="secondary" onClick={ () => setCorners(!corners) }>
+        { corners ? 'Put them back' : 'Put them at the sides' }
+      </Button>
+      <span style={ at({ top: 72, left: 8 }) }>
+        <Tooltip id="tip-corner-1" content="Left side: shifted right">
+          <Button size="small" type="secondary" aria-label="Left side"><Icon name="settings" /></Button>
+        </Tooltip>
+      </span>
+      <span style={ at({ top: 72, right: 8 }) }>
+        <Tooltip id="tip-corner-2" content="Right side: shifted left">
+          <Button size="small" type="secondary" aria-label="Right side"><Icon name="share" /></Button>
+        </Tooltip>
+      </span>
+      <span style={ at({ bottom: 8, left: 8 }) }>
+        <Tooltip id="tip-corner-3" content="Bottom left: shifted right, flipped above">
+          <Button size="small" type="secondary" aria-label="Bottom left"><Icon name="download" /></Button>
+        </Tooltip>
+      </span>
+      <span style={ at({ bottom: 8, right: 8 }) }>
+        <Tooltip id="tip-corner-4" content="Bottom right: shifted left, flipped above">
+          <Button size="small" type="secondary" aria-label="Bottom right"><Icon name="bell" /></Button>
+        </Tooltip>
+      </span>
+    </Layout>
+  );
+};
+
+<Demo />
+```
+
+```js respawn
+import { Button, Icon, Layout, Tooltip, spawn } from '@nurvus/ui/respawn';
+
+// Each control sits in a span: fixed at a side of the window while they are out, in the row otherwise.
+const places = [{ top: 72, left: 8 }, { top: 72, right: 8 }, { bottom: 8, left: 8 }, { bottom: 8, right: 8 }];
+const tips = [
+  ['tip-corner-1', 'Left side: shifted right', 'Left side', 'settings'],
+  ['tip-corner-2', 'Right side: shifted left', 'Right side', 'share'],
+  ['tip-corner-3', 'Bottom left: shifted right, flipped above', 'Bottom left', 'download'],
+  ['tip-corner-4', 'Bottom right: shifted left, flipped above', 'Bottom right', 'bell'],
+];
+const spans = tips.map(([id, content, name, icon]) => spawn({
+  tag: 'span',
+  children: Tooltip({
+    id,
+    content,
+    children: Button({ size: 'small', type: 'secondary', 'aria-label': name, children: Icon({ name: icon }) }),
+  }),
+}));
+
+let corners = false;
+let toggle = Button({ size: 'small', type: 'secondary', onClick: move, children: 'Put them at the sides' });
+function move() {
+  corners = !corners;
+  spans.forEach((span, i) => {
+    span.removeAttribute('style');
+    if (corners) Object.assign(span.style, { position: 'fixed', zIndex: 1200 }, Object.fromEntries(Object.entries(places[i]).map(([side, px]) => [side, `${px}px`])));
+  });
+  toggle = toggle.update({ children: corners ? 'Put them back' : 'Put them at the sides' });
+}
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  itemSpacing: 16,
+  style: { padding: '8px 0 48px', flexWrap: 'wrap' },
+  children: [toggle, ...spans],
+}));
+```
+
+`align="start"` and `align="end"` still say which edge of the control it lines up with where there is room; near a side of the window the shift takes over, whichever is set. The window is what it is kept inside: a box that clips what passes it (`overflow: hidden`) still clips a tooltip, so give such a box the room, or put the control's tooltip on the side that has it.

@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { keyboardFocus } from '../tooltip';
+import { keyboardFocus, fitTooltip } from '../tooltip';
 import Kbd from './Kbd';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
@@ -13,7 +13,7 @@ export interface TooltipProps extends ElementProps {
   shortcut?: string[];
   /** The tooltip's id: the control is described by it (aria-describedby). */
   id: string;
-  /** Below the control (default) or above it. */
+  /** Below the control (default) or above it. It takes the other side where this one has no room in the window. */
   placement?: 'bottom' | 'top';
   /** Which edge it lines up with: centered (default), or the control's start or end edge. */
   align?: 'center' | 'start' | 'end';
@@ -32,6 +32,12 @@ export default function Tooltip(props: TooltipProps): NurvusElement<HTMLSpanElem
     function set(open: boolean) {
       clearTimeout(timer as any);
       el.setAttribute('data-open', String(open));
+      // Collisions: it shifts along a side of the window it would pass, and flips where its side has no room.
+      if (open) {
+        const fit = fitTooltip(el, placement, parseFloat(el.style.getPropertyValue('--tooltip-shift-x')) || 0);
+        if (fit.shift) el.style.setProperty('--tooltip-shift-x', `${fit.shift}px`); else el.style.removeProperty('--tooltip-shift-x');
+        el.setAttribute('data-placement', fit.side);
+      }
       if (open) document.addEventListener('keydown', esc); else document.removeEventListener('keydown', esc);
     }
     children.setAttribute('aria-describedby', id);

@@ -31,6 +31,9 @@ $tooltip-gap: 0.5rem;
     font-weight: 500;
     line-height: 1.25rem;
     white-space: nowrap;
+    // Shift (collisions): set by src/tooltip.ts where it would pass a side of the window. Its own property, so it
+    // adds to the transform below and never slides.
+    translate: var(--tooltip-shift-x, 0px) 0;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
