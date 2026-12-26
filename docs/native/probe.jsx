@@ -165,6 +165,12 @@ const ANCHOR_CASES = ([
   ['Anchor, one level', (L) => <L.Anchor style={ { width: 220 } } title="In this guide" items={ SECTIONS.filter((s) => !s.level) } current="#probe-props" />],
 ]).map(([name, draw]) => [name, draw, { deep: true }]);
 
+/** Tooltip's cases: the control it wraps keeps its place and size. The bubble shows on a pointer or a focus (looked at by the gate's own steps, not here). */
+const TOOLTIP_CASES = [
+  ['Tooltip on a button', (L) => <L.Tooltip id={ `probe-tip-${L === Web ? 'web' : 'native'}` } content="Bold" shortcut={ ['⌘', 'B'] }><L.Button type="secondary" icon="edit">Bold</L.Button></L.Tooltip>],
+  ['Tooltip above, at the start', (L) => <L.Tooltip id={ `probe-tip-top-${L === Web ? 'web' : 'native'}` } placement="top" align="start" content="Copy the link to this run"><L.Button type="secondary">Copy link</L.Button></L.Tooltip>],
+];
+
 /** Each case: a name, what to draw with a library's parts, and { deep: true } to be looked inside too. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
@@ -258,6 +264,7 @@ const CASES = [
   ...PAGE_HEADER_CASES,
   ...CALENDAR_CASES,
   ...ANCHOR_CASES,
+  ...TOOLTIP_CASES,
   ...MENU_CASES,
   ...LANGUAGE_CASES,
   // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,

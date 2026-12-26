@@ -1,0 +1,144 @@
+import React from 'react';
+import { AccessibilityInfo, Animated, Easing, Platform, View, useWindowDimensions, type GestureResponderEvent, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import motion from './shared/motion.json';
+import { TOOLTIP_GAP, TOOLTIP_PADDING, tooltipShift, tooltipSide } from './shared/tooltipFit';
+import OnTop from './onTop';
+import TooltipBubble from './TooltipBubble';
+
+export interface TooltipProps {
+  /** What the tooltip says. */
+  content: React.ReactNode;
+  /** A keyboard shortcut to show after it, as key caps: ['⌘', 'B']. */
+  shortcut?: string[];
+  /** The tooltip's id: the control is described by it (aria-describedby). */
+  id: string;
+  /** Below the control (default) or above it. It takes the other side where this one has no room in the window. */
+  placement?: 'bottom' | 'top';
+  /** Which edge it lines up with: centered (default), or the control's start or end edge. Near a side of the window it moves in by itself, whichever this is. */
+  align?: 'center' | 'start' | 'end';
+  /** How long the pointer must rest on the control before it shows, in ms. Keyboard focus, and a long press, show it at once. */
+  delay?: number;
+  /** The one control it describes. */
+  children: React.ReactElement;
+  /** React Native styles for the box round the control, after NURVUS's (an app's own margin, say). */
+  style?: StyleProp<ViewStyle>;
+}
+
+const { show: SHOW, hide: HIDE } = motion.tooltip;
+/** CSS's "ease", the curve motion.json names for a tooltip. */
+const EASE = Easing.bezier(0.25, 0.1, 0.25, 1);
+/** How long it stays after a long press is let go, in ms: long enough to read a short label, the finger out of its way. */
+const LINGER = 1500;
+
+type Box = { x: number; y: number; width: number; height: number };
+
+// Tooltip.scss: the bubble 8 from the control, under it (or over), centred on it (or at its start or end edge); the
+// theme's text colour as its fill and the page's as its words, so it stands out in every theme; 13/20 at 500, 4 by 8
+// inside, corners 6, a soft shadow. It fades in and settles 4 into place in 0.15s, and leaves the same way
+// (shared/motion.json, tooltip); at once with Reduce Motion. Where it goes is shared/tooltipFit.ts, NURVUS's own:
+// along the screen's width it moves in to stay 8 inside (shift), and it takes the control's other side where the one
+// asked for has no room (flip).
+/**
+ * A short label for a control. On a phone it shows on a long press and stays a moment after the finger lifts (a
+ * finger has no hover); a screen reader hears it as the control's hint. On the web (react-native-web) it is the
+ * web's: shown while the pointer rests on the control or it has keyboard focus, Esc hides it without moving focus,
+ * the pointer can move onto it, and the control is described by it. With `shortcut`, its keys as key caps after the
+ * words. It stays inside the screen: it shifts along a side it would pass and flips to the control's other side
+ * where the one asked for has no room.
+ */
+export default function Tooltip({ content, shortcut, id, placement = 'bottom', align = 'center', delay = 300, children, style }: TooltipProps) {
+  const web = Platform.OS === 'web';
+  const screen = useWindowDimensions();
+  const [open, setOpen] = React.useState(false);
+  // On the page while it shows and while it leaves; the web keeps it there always, for aria-describedby.
+  const [mounted, setMounted] = React.useState(false);
+  const [anchor, setAnchor] = React.useState<Box | null>(null);
+  const [size, setSize] = React.useState<{ width: number; height: number } | null>(null);
+  const root = React.useRef<View>(null);
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const shown = React.useRef(new Animated.Value(0)).current;
+
+  const measure = () => root.current?.measureInWindow((x, y, width, height) => setAnchor((was) => (was && was.x === x && was.y === y && was.width === width && was.height === height ? was : { x, y, width, height })));
+  const hide = () => { clearTimeout(timer.current); setOpen(false); };
+  const show = (now: boolean) => {
+    clearTimeout(timer.current);
+    if (now) setOpen(true); else timer.current = setTimeout(() => setOpen(true), delay);
+  };
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Measured each time it opens (and when the window changes size while it is open); then it fades in, or out.
+  React.useEffect(() => {
+    if (open) { setMounted(true); measure(); }
+    let on = true;
+    AccessibilityInfo.isReduceMotionEnabled().catch(() => false).then((reduce) => {
+      if (!on) return;
+      Animated.timing(shown, { toValue: open ? 1 : 0, duration: reduce ? 0 : (open ? SHOW : HIDE).ms, easing: EASE, useNativeDriver: !web }).start(({ finished }) => {
+        if (finished && !open && on) setMounted(false);
+      });
+    });
+    return () => { on = false; };
+  }, [open, shown, web, screen.width, screen.height]);
+
+  // The web: it follows its control while the page scrolls under it.
+  React.useEffect(() => {
+    const page = (globalThis as { document?: { addEventListener: (type: string, heard: () => void, capture: boolean) => void; removeEventListener: (type: string, heard: () => void, capture: boolean) => void } }).document;
+    if (!open || !web || !page) return undefined;
+    page.addEventListener('scroll', measure, true);
+    return () => page.removeEventListener('scroll', measure, true);
+  }, [open, web]);
+
+  // Esc hides it (focus stays where it is). The web only: a phone has no Esc.
+  React.useEffect(() => {
+    const page = (globalThis as { document?: { addEventListener: (type: string, heard: (event: { key: string }) => void) => void; removeEventListener: (type: string, heard: (event: { key: string }) => void) => void } }).document;
+    if (!open || !web || !page) return undefined;
+    const esc = (event: { key: string }) => { if (event.key === 'Escape') hide(); };
+    page.addEventListener('keydown', esc);
+    return () => page.removeEventListener('keydown', esc);
+  }, [open, web]);
+
+  // Where it goes: unmoved by its `align`, then moved in from a side of the screen, and flipped where it has no room.
+  const fits = !!anchor && !!size && size.width > 0;
+  const left = !fits ? 0 : align === 'start' ? anchor.x : align === 'end' ? anchor.x + anchor.width - size.width : anchor.x + (anchor.width - size.width) / 2;
+  const at = !fits ? 0 : left + tooltipShift(left, size.width, screen.width);
+  const side = !fits ? placement : tooltipSide(placement, anchor.y, anchor.y + anchor.height, size.height, screen.height);
+
+  const child = children as React.ReactElement<Record<string, unknown>>;
+  const own = child.props;
+  const control = React.cloneElement(child, web ? { 'aria-describedby': id } : {
+    // A phone: a long press shows it, and it stays a moment after the finger lifts. A screen reader hears it as the hint.
+    onLongPress: (event: GestureResponderEvent) => { show(true); (own.onLongPress as ((e: GestureResponderEvent) => void) | undefined)?.(event); },
+    onPressOut: (event: GestureResponderEvent) => { clearTimeout(timer.current); timer.current = setTimeout(hide, LINGER); (own.onPressOut as ((e: GestureResponderEvent) => void) | undefined)?.(event); },
+    ...(typeof content === 'string' && own.accessibilityHint === undefined ? { accessibilityHint: content } : null),
+  });
+  // The web's pointer and keyboard (react-native-web passes these on): focus shows it only when a keyboard brought it.
+  const pointer = web ? {
+    onMouseEnter: () => show(false),
+    onMouseLeave: hide,
+    onFocus: (event: { target: { matches?: (selector: string) => boolean } }) => {
+      let keys = true;
+      try { keys = event.target.matches?.(':focus-visible') ?? true; } catch { keys = true; }
+      if (keys) show(true);
+    },
+    onBlur: hide,
+  } as object : null;
+
+  // Counted from the window's own corner: under the control, or over it, with the gap between them inside the
+  // bubble's box (a bridge), so a pointer can cross onto it.
+  const top = !fits ? 0 : side === 'top' ? anchor.y - size.height - TOOLTIP_GAP : anchor.y + anchor.height;
+  return (
+    <View ref={ root } testID="nurvus-tooltip" style={ [{ alignSelf: 'flex-start' }, web ? { display: 'inline-flex' } as unknown as ViewStyle : null, style] } { ...pointer }>
+      { control }
+      <OnTop visible={ mounted } keep onDismiss={ hide }>
+        <Animated.View
+          onLayout={ (event: LayoutChangeEvent) => { const { width, height } = event.nativeEvent.layout; setSize((was) => (was && was.width === width && was.height === height - TOOLTIP_GAP ? was : { width, height: height - TOOLTIP_GAP })); } }
+          style={ [
+            side === 'top' ? { paddingBottom: TOOLTIP_GAP } : { paddingTop: TOOLTIP_GAP },
+            { position: 'absolute', left: at, top, maxWidth: screen.width - TOOLTIP_PADDING * 2, opacity: fits ? shown : 0, transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [SHOW.from.translatePx, 0] }) }], pointerEvents: open ? 'auto' : 'none' },
+          ] as never }
+        >
+          <TooltipBubble shortcut={ shortcut } testID="nurvus-tooltip-bubble" role="tooltip" nativeID={ id }>{ content }</TooltipBubble>
+        </Animated.View>
+      </OnTop>
+    </View>
+  );
+}
