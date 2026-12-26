@@ -194,14 +194,13 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
             <View testID="nurvus-sheet-handle" importantForAccessibility="no" accessibilityElementsHidden style={ { width: M.handleWidth, height: M.handleHeight, marginBottom: M.handleBelow, alignSelf: 'center', borderRadius: 9999, backgroundColor: colors['border-strong'] } } />
           ) }
           { /* A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title
-             draws no head at all, as on the web: its room under the head stays (headBelow), so what it holds starts
-             where it did. A side sheet keeps its Close either way: it has no handle to swipe. */ }
+             draws no head at all, as on the web: what it holds starts 16 under the handle. A side sheet keeps its Close either way: it has no handle to swipe. */ }
           { heading || right ? (
             <View testID="nurvus-sheet-head" style={ { flexDirection: 'row', alignItems: 'center', gap: M.headGap, marginBottom: M.headBelow } }>
               { heading ?? <View style={ { flex: 1 } } /> }
               <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
             </View>
-          ) : <View style={ { height: M.headBelow } } /> }
+          ) : null }
           { /* A hairline where what scrolls is cut, once it has scrolled (John, 20 Dec 2026, FieldRun's notifications: "YES! C
              is perfect"): it takes the room under the head (headBelow), so it sits at the head's foot, 16 in from each side, right on the
              cut, no space under it; clear at the top. What scrolls starts that room less the line's 1 under it. */ }
