@@ -130,6 +130,13 @@ const BUTTON_GROUP_CASES = ([
   ['ButtonGroup of one', (L) => group(L, {}, (P) => <P.Button type="secondary">Unlock</P.Button>)],
 ]).map(([name, draw]) => [name, draw, { deep: true }]);
 
+/** PageHeader's cases, looked inside (deep): the eyebrow, the title in display type, the description, the button's place, what is under it. */
+const PAGE_HEADER_CASES = ([
+  ['PageHeader, a report', (L) => <L.PageHeader eyebrow="Reports" title="Who's visiting" description="Last updated Wed, Dec 17, 9:00 AM" actions={ <L.Button size="small" type="secondary">Every request</L.Button> }><L.SegmentedControl label="Period" defaultValue="30" options={ [{ value: '7', label: 'Last 7 days' }, { value: '30', label: 'Last 30 days' }] } /></L.PageHeader>],
+  ['PageHeader, just the title', (L) => <L.PageHeader title="Settings" style={ { width: 420 } } />],
+  ['PageHeader in a page, level 2, two buttons', (L) => <L.PageHeader level={ 2 } title="Team" description="Who can see this board." actions={ <><L.Button size="small" type="secondary">Export</L.Button><L.Button size="small" icon="add">Invite</L.Button></> } />],
+]).map(([name, draw]) => [name, draw, { deep: true }]);
+
 /** Each case: a name, what to draw with a library's parts, and { deep: true } to be looked inside too. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
@@ -220,6 +227,7 @@ const CASES = [
   // Menu (19 Dec 2026, for the WordMe.sh app's side menu): 260 wide, so a long label wraps as in the docs.
   // 26 Dec 2026, the parts FieldRun has under the same names.
   ...BUTTON_GROUP_CASES,
+  ...PAGE_HEADER_CASES,
   ...MENU_CASES,
   ...LANGUAGE_CASES,
   // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,

@@ -66,6 +66,8 @@ export { default as TimeField } from './TimeField';
 export type { TimeFieldProps } from './TimeField';
 export { default as ToastHost, toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, toastMsFor } from './ToastHost';
 export type { ToastHostProps, ToastTone, ToastAction, ToastOptions } from './ToastHost';
+export { default as PageHeader } from './PageHeader';
+export type { PageHeaderLevel, PageHeaderProps } from './PageHeader';
 export { default as Menu } from './Menu';
 export type { MenuCurrentStyle, MenuItem, MenuKind, MenuProps, MenuSection, MenuSize } from './Menu';
 export { default as RadarChart } from './RadarChart';
