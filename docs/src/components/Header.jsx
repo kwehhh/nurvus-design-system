@@ -5,6 +5,8 @@ import { useNavButton } from './navButton';
 import Logo, { Wordmark } from './Logo';
 import Search from './Search';
 import { useBrandFx, Burst } from './brandFx';
+// The one copy of how parts move: the brand fades as a Tooltip does (a small label that comes and goes).
+import motion from '../../../src/styles/motion.json';
 
 const REPO_URL = 'https://github.com/kwehhh/nurvus-design-system';
 const NPM_URL = 'https://www.npmjs.com/package/@nurvus/ui';
@@ -73,18 +75,33 @@ export default function Header({ onMenu, navShown, phone, flow = false, onQuery 
   const version = useLatestVersion();
   // See-through over the front page (round 11, under review): solid again once the page scrolls.
   const [scrolled, setScrolled] = React.useState(false);
+  // On the front page the big logo and name are the page's own, so the header's are put away until they have gone
+  // under the header (the name's foot at the header's foot): one brand in view at a time. They keep their room, so
+  // nothing in the header moves; while put away the link takes no focus, no pointer and is not read.
+  const [brandAway, setBrandAway] = React.useState(flow);
+  const headerRef = React.useRef(null);
   React.useEffect(() => {
-    if (!flow) return undefined;
-    const on = () => setScrolled(window.scrollY > 4);
+    if (!flow) { setBrandAway(false); return undefined; }
+    const on = () => {
+      setScrolled(window.scrollY > 4);
+      const name = document.querySelector('.hh-name');
+      const foot = headerRef.current ? headerRef.current.getBoundingClientRect().bottom : 0;
+      // Before the page has drawn its name: put away at the top, shown further down.
+      setBrandAway(name ? name.getBoundingClientRect().bottom > foot : window.scrollY <= 4);
+    };
     on();
+    // Once more when the page under the header has been laid out (it is drawn after the header).
+    const frame = requestAnimationFrame(on);
     window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    window.addEventListener('resize', on);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
   }, [flow]);
+  const away = flow && brandAway;
   const fx = useBrandFx();
   const desktopButton = useNavButton();
   const mod = modKey();
   return (
-    <header className="dx-header" data-flow={ flow || undefined } data-scrolled={ flow ? scrolled : undefined }>
+    <header className="dx-header" ref={ headerRef } data-flow={ flow || undefined } data-scrolled={ flow ? scrolled : undefined }>
       <div className="dx-header-start">
         { /* Round 10: the hamburger (Slide, asymmetric lines), or on a desktop the sidebar
             icon when chosen on Review. ⌘B / Ctrl+B toggles it (App.jsx); the tooltip shows
@@ -101,7 +118,15 @@ export default function Header({ onMenu, navShown, phone, flow = false, onQuery 
             onClick={ onMenu }
           />
         </Tooltip>
-        <a className="dx-brand nv-brand-fx" href="#/" { ...fx }>
+        <a
+          className="dx-brand nv-brand-fx"
+          href="#/"
+          data-hidden={ away || undefined }
+          aria-hidden={ away || undefined }
+          tabIndex={ away ? -1 : undefined }
+          style={ { '--dx-brand-in': `${motion.tooltip.show.ms}ms`, '--dx-brand-out': `${motion.tooltip.hide.ms}ms`, '--dx-brand-ease': motion.tooltip.show.easing } }
+          { ...fx }
+        >
           <span className="nv-brand-mark-wrap"><Logo id="dx-brand-logo" motion="assemble" tone="mono" className="dx-brand-mark" /><Burst /></span>
           <Wordmark />
         </a>
