@@ -150,6 +150,21 @@ const CALENDAR_CASES = [
   ['Calendar auto, too narrow for a month', (L) => <L.Calendar style={ { width: 300 } } locale="en-US" month="2026-12-17" today="2026-12-17" legend={ { count: 'Due' } } />],
 ];
 
+/** Anchor's cases, 220 wide, looked inside (deep): each row's words and place, the title; the rail is an svg of the same size. */
+const SECTIONS = [
+  { href: '#probe-overview', label: 'Overview' },
+  { href: '#probe-install', label: 'Install' },
+  { href: '#probe-npm', label: 'With npm', level: 2 },
+  { href: '#probe-cdn', label: 'From a CDN, with no build step at all', level: 2 },
+  { href: '#probe-props', label: 'Props' },
+];
+const ANCHOR_CASES = ([
+  ['Anchor, the second row being read', (L) => <L.Anchor style={ { width: 220 } } items={ SECTIONS } current="#probe-install" />],
+  ['Anchor with its title, a nested row being read', (L) => <L.Anchor style={ { width: 220 } } showTitle items={ SECTIONS } current="#probe-cdn" />],
+  ['Anchor, left to itself', (L) => <L.Anchor style={ { width: 220 } } items={ SECTIONS } />],
+  ['Anchor, one level', (L) => <L.Anchor style={ { width: 220 } } title="In this guide" items={ SECTIONS.filter((s) => !s.level) } current="#probe-props" />],
+]).map(([name, draw]) => [name, draw, { deep: true }]);
+
 /** Each case: a name, what to draw with a library's parts, and { deep: true } to be looked inside too. */
 const CASES = [
   ...TYPES.flatMap((type) => SIZES.map((size) => [`Button ${type} ${size}`, (L) => <L.Button type={ type } size={ size }>Save</L.Button>])),
@@ -242,6 +257,7 @@ const CASES = [
   ...BUTTON_GROUP_CASES,
   ...PAGE_HEADER_CASES,
   ...CALENDAR_CASES,
+  ...ANCHOR_CASES,
   ...MENU_CASES,
   ...LANGUAGE_CASES,
   // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,

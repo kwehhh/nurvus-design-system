@@ -92,6 +92,7 @@ The props are the web's, except where a phone has no such thing:
 | `ButtonGroup`: any prop goes on its `<div>` | the same on its View (`role="radiogroup"` and `aria-label` for a choice); only Buttons straight inside it are joined |
 | A `PageHeader`'s title is the page's `<h1>` (`level`: h2, h3) | a heading to a phone's screen reader (levels are the web's) |
 | A `Calendar`'s keys (the arrows by a day or a week, Page Up and Down by a month, Enter or Space) and its one tab stop | none on a phone: a screen reader goes day by day and hears today in the day's name; on the web the same keys and tab stop; `locale` left out is the phone's own |
+| An `Anchor` follows the page's scrolling itself, scrolls to the section picked and moves focus there (`offset`, `scrollRoot`, `updateHash`, `id`) | the app's part: it says which section is in view (`current`, from its ScrollView's `onScroll`) and scrolls there in `onNavigate(href, event)`; left to itself the row last pressed stays lit. A row reaches 44 to a finger |
 
 ## Two parts the web does not have yet
 

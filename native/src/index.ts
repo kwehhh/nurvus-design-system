@@ -21,6 +21,8 @@ export { default as Icon } from './Icon';
 export type { IconName, IconProps } from './Icon';
 export { default as Tag } from './Tag';
 export type { TagProps, TagSize, TagTone, TagVariant } from './Tag';
+export { default as Anchor } from './Anchor';
+export type { AnchorItem, AnchorProps } from './Anchor';
 export { default as Avatar, initialsOf } from './Avatar';
 export type { AvatarProps, AvatarSize } from './Avatar';
 export { default as Progress } from './Progress';

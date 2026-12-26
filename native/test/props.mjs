@@ -47,6 +47,17 @@ const PARTS = {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  Anchor: {
+    webOnly: {
+      id: "the prefix of the ids inside (its title's): a phone's screen reader needs none, the list is named by its title",
+      offset: 'how far under the top a section counts as in view, for the scroll-spy: a phone has no page to watch; the app says which section is in view (current)',
+      scrollRoot: 'the element whose scrolling it follows: a phone has none; the app says which section is in view (current)',
+      updateHash: "the section's #id in the address bar: a phone has none",
+      fade: 'deprecated on the web and ignored there: never added here',
+    },
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+    typeDiffers: { onNavigate: "its second argument, the event: a press (GestureResponderEvent) on a phone, the link's click on the web; the first, the href, is the same" },
+  },
   Badge: {
     webOnly: { animate: 'the digits roll with CSS; a React Native count is to come (motion.json rollingNumber holds its numbers). Until then a new number is simply there' },
     nativeOnly: { style: 'React Native styles, where the web has className' },
