@@ -112,7 +112,9 @@ export default function Heatmap({
   const [frame, setFrame] = React.useState<{ x: number; height: number }>({ x: 0, height: 0 });
   const root = React.useRef<View>(null);
   const cells = React.useRef<Record<string, { focus?: () => void } | null>>({});
-  const follow = React.useRef(false);
+  const follow = React.useRef<string | null>(null);
+  /** The day that has the focus, whatever put it there. */
+  const on = React.useRef<string | null>(null);
 
   // The tooltip's day: the last one a pointer came onto, a finger pressed or a keyboard's focus reached. A pointer
   // leaving it gives it back to the day a keyboard is on, if one is; a finger lifting leaves it over the day it chose.
@@ -140,8 +142,9 @@ export default function Heatmap({
 
   // After a key moved the focused day (the web), the focus follows it onto its square.
   React.useEffect(() => {
-    if (!follow.current) return;
-    follow.current = false;
+    // Only once the months are drawn with that day as the focused one: a second key can land before they are.
+    if (follow.current !== toYmd(focus)) return;
+    follow.current = null;
     cells.current[toYmd(focus)]?.focus?.();
   });
 
@@ -153,10 +156,11 @@ export default function Heatmap({
   // The web's keys (react-native-web passes onKeyDown on), from the day that has the focus. Enter and Space are the day's own press.
   const keys = web ? {
     onKeyDown: (e: { key: string; shiftKey: boolean; preventDefault: () => void }) => {
-      const next = heatmapKey(e.key, e.shiftKey, parseDay(keyed) ?? focus, firstDay, range);
+      // From the day that has the focus, kept as each key lands: two keys can come before the months are drawn again.
+      const next = heatmapKey(e.key, e.shiftKey, parseDay(on.current) ?? focus, firstDay, range);
       if (!next || next === 'choose') return;
       e.preventDefault();
-      if (next !== 'stay') { follow.current = true; setMoved(toYmd(next)); }
+      if (next !== 'stay') { on.current = toYmd(next); follow.current = on.current; setMoved(on.current); }
     },
   } as object : null;
 
@@ -261,6 +265,7 @@ export default function Heatmap({
                         onHoverIn={ () => setTipDay(cell.ymd) }
                         onHoverOut={ () => setTipDay((was) => (was === cell.ymd ? keyed : was)) }
                         onFocus={ (event) => {
+                          on.current = cell.ymd;
                           let byKeys = true;
                           try { byKeys = (event.target as unknown as { matches?: (selector: string) => boolean }).matches?.(':focus-visible') ?? true; } catch { byKeys = true; }
                           if (byKeys && web) { setKeyed(cell.ymd); setTipDay(cell.ymd); }

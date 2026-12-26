@@ -107,19 +107,22 @@ export default function Calendar({
   const [fits, setFits] = React.useState<CalendarView>('month');
   const drawn: CalendarView = view === 'auto' ? fits : view;
   const cells = React.useRef<Record<string, { focus?: () => void } | null>>({});
-  const moved = React.useRef(false);
+  const moved = React.useRef<string | null>(null);
+  /** The focused day as each key lands: two keys can come before the days are drawn again. */
+  const on = React.useRef<Day | null>(null);
   const web = Platform.OS === 'web';
 
   // After a key moved the focused day (the web), the focus follows it onto its cell.
   React.useEffect(() => {
-    if (!moved.current) return;
-    moved.current = false;
+    if (moved.current !== toYmd(focus)) return;
+    moved.current = null;
     cells.current[toYmd(focus)]?.focus?.();
   });
 
   const go = (day: Day, follow: boolean) => {
-    if (!sameMonth(day, focus)) onMonthChange?.(toYmd(day).slice(0, 7));
-    moved.current = follow;
+    if (!sameMonth(day, on.current ?? focus)) onMonthChange?.(toYmd(day).slice(0, 7));
+    moved.current = follow ? toYmd(day) : null;
+    on.current = day;
     setFocus(day);
   };
   const choose = (day: Day) => {
@@ -132,7 +135,7 @@ export default function Calendar({
   // The web's keys (react-native-web passes onKeyDown on): Enter and Space are the day's own press.
   const keys = web ? {
     onKeyDown: (e: { key: string; shiftKey: boolean; preventDefault: () => void }) => {
-      const next = dayForKey(e.key, e.shiftKey, focus, firstDay);
+      const next = dayForKey(e.key, e.shiftKey, on.current ?? focus, firstDay);
       if (!next) return;
       e.preventDefault();
       go(next, true);
