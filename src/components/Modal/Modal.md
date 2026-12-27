@@ -309,7 +309,7 @@ const modal = Modal({
 document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Edit Details' }));
 ```
 
-### A Long List: A Line Under Its Head
+### A Long List: Its Rows End at a Line
 **A line where it is cut.** Once what a modal holds has scrolled, a hairline under its head marks where its rows are cut: right on the cut, with no space under it, as wide as what the modal holds. Rows that slide under a title with no edge look as if they run into it; the line says the title stays and the rows go under. At the top there is no line, so a modal that holds too little to scroll never shows one. Its room is always there, 1 of the 16 under the head, so nothing moves when it shows. It fades in and out in 0.15s, and at once when the device asks for less motion. A modal with no title has no head for rows to go under, and no line. Its footer's hairline is always there. It is one rule for every window that scrolls under a head: a [Sheet](#/Components/Sheet) does the same. Scroll the list below.
 ```jsx
 import React from 'react';
@@ -319,7 +319,7 @@ const Shortcuts = () => {
   const [open, setOpen] = React.useState(false);
   return (
     <>
-      <Button type="secondary" onClick={ () => setOpen(true) }>Keyboard Shortcuts</Button>
+      <Button type="secondary" onClick={ () => setOpen(true) }>See All Keys</Button>
       <Modal visible={ open } onClose={ () => setOpen(false) } title="Keyboard shortcuts">
         <SummaryRow label="New note" value="N" />
         <SummaryRow label="New list" value="L" />
@@ -392,7 +392,7 @@ const modal = Modal({
   ],
 });
 
-document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Keyboard Shortcuts' }));
+document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'See All Keys' }));
 ```
 
 ### Opens from the Card Pressed
