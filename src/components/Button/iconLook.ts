@@ -1,6 +1,7 @@
 import metrics from './metrics.json';
 
-type Size = keyof typeof metrics.sizes;
+// Written out, not read from the JSON: the package's types then need no JSON file.
+type Size = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
 
 /**
  * A button's icon at a button size, from metrics.json (the one copy).

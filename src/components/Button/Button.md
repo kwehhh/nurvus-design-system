@@ -267,7 +267,19 @@ import { Button } from '@nurvus/ui';
 ```
 
 ### Flush
-A ghost under a label or in a column of text lines up with that text when it is `flush`: the padding is still there, so the hover wash keeps its room, but it hangs outside the line (a negative margin at each side the size of the padding). Without it, the words sit one padding in from the column, which reads as a mistake. Radix Themes draws every ghost button this way ([its Button](https://www.radix-ui.com/themes/docs/components/button): "they use a negative margin to optically align themselves against their siblings while maintaining the padding in active and hover states"; [button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)). The design system owns the margin, so a page never writes one. Only a ghost with words takes it; leave it off in a row of buttons, where the boxes should line up instead. Point at each Reassign to see the wash.
+A ghost under a label or in a column of text lines up with that text when it is `flush`: the padding is still there, so the hover wash keeps its room, but it hangs outside the line (a negative margin at each side the size of the padding). Without it, the words sit one padding in from the column, which reads as a mistake. Radix Themes draws every ghost button this way ([its Button](https://www.radix-ui.com/themes/docs/components/button): "they use a negative margin to optically align themselves against their siblings while maintaining the padding in active and hover states"; [button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)). The design system owns the margin, so a page never writes one. Leave it off in a row of buttons, where the boxes should line up instead.
+
+**The eye lines up the drawing, not its box.** An icon alone sits in the middle of its square, so the drawing ends well inside the button's edge: a medium Close is a 20px icon in a 40px square, 10 in, and its × is drawn 4.17 inside the icon's own box (5 of the set's 24), so the × ends 14.17px short of the edge its button stands on. Under it a line and a column of text run to that edge, and the × reads as out of line. With `flush` the button is pulled out by exactly that room, so the drawn × ends on the edge. Nothing else changes: the square keeps its size, the finger its 44, and what is beside it stays where it was.
+
+- **`flush="end"`** hangs it out at the end of its row (a window's Close), **`flush="start"`** at the start (a Back arrow), `flush` alone on both sides.
+- **How far is worked out, not typed**: (the button's height − the icon) ÷ 2, plus the icon's own margin, from Button's `metrics.json` (`iconInk`: 2 of 24 for the set, 5 for `close`). `flushPull(size, icon)` gives the px, for a part that draws its own.
+- **Its focus ring is drawn inside its square.** 2 out, as on other buttons, it would leave the window the button now stands at the edge of.
+- **Leave it room.** The square hangs into the container's padding, so the padding must be more than the pull: 16 leaves 1.83 between the hover wash and the edge. In less than 16, do not use it.
+- **A ghost only.** A button with a box of its own lines up by its box.
+
+A [Sheet](#/Components/Sheet)'s and a [Modal](#/Components/Modal)'s Close are flush at the end, so an app never sets it there. Words keep the rule above: a ghost with words hangs out by its padding, and takes `start` and `end` too, for the last button of a row.
+
+Point at each Reassign and each × to see the wash.
 ```jsx
 import { Button, Layout, Text } from '@nurvus/ui';
 
@@ -279,25 +291,6 @@ const Column = ({ flush }) => (
     <Text variant="caption" tone="muted">{ flush ? 'flush: the words line up' : 'not flush: one padding in' }</Text>
   </div>
 );
-
-<Layout display="flex" itemSpacing={ 16 }>
-  <Column flush={ false } />
-  <Column flush={ true } />
-</Layout>
-```
-
-### Flush at an Edge: An Icon Alone
-**The eye lines up the drawing, not its box.** An icon alone sits in the middle of its square, so the drawing ends well inside the button's edge: a medium Close is a 20px icon in a 40px square, 10 in, and its × is drawn 4.17 inside the icon's own box (5 of the set's 24), so the × ends 14.17px short of the edge its button stands on. Under it a line and a column of text run to that edge, and the × reads as out of line. With `flush` the button is pulled out by exactly that room, so the drawn × ends on the edge. Nothing else changes: the square keeps its size, the finger its 44, and what is beside it stays where it was.
-
-- **`flush="end"`** hangs it out at the end of its row (a window's Close), **`flush="start"`** at the start (a Back arrow), `flush` alone on both sides.
-- **How far is worked out, not typed**: (the button's height − the icon) ÷ 2, plus the icon's own margin, from Button's `metrics.json` (`iconInk`: 2 of 24 for the set, 5 for `close`). `flushPull(size, icon)` gives the px, for a part that draws its own.
-- **Its focus ring is drawn inside its square.** 2 out, as on other buttons, it would leave the window the button now stands at the edge of.
-- **Leave it room.** The square hangs into the container's padding, so the padding must be more than the pull: 16 leaves 1.83 between the hover wash and the edge. In less than 16, do not use it.
-- **A ghost only.** A button with a box of its own lines up by its box.
-
-A [Sheet](#/Components/Sheet)'s and a [Modal](#/Components/Modal)'s Close are flush at the end, so an app never sets it there. Words keep the rule above: a ghost with words hangs out by its padding, and takes `start` and `end` too, for the last button of a row.
-```jsx
-import { Button, Text } from '@nurvus/ui';
 
 const Head = ({ flush }) => (
   <div style={ { width: 280, padding: 16, border: '1px solid var(--nv-border)', borderRadius: 12 } }>
@@ -312,9 +305,15 @@ const Head = ({ flush }) => (
   </div>
 );
 
-<div style={ { display: 'flex', flexWrap: 'wrap', gap: 16 } }>
-  <Head flush={ false } />
-  <Head flush="end" />
+<div style={ { display: 'grid', gap: 24 } }>
+  <Layout display="flex" itemSpacing={ 16 }>
+    <Column flush={ false } />
+    <Column flush={ true } />
+  </Layout>
+  <div style={ { display: 'flex', flexWrap: 'wrap', gap: 16 } }>
+    <Head flush={ false } />
+    <Head flush="end" />
+  </div>
 </div>
 ```
 
