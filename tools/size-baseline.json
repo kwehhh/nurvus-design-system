@@ -1,0 +1,16 @@
+{
+  "about": "Gzipped bytes of what a page or an app downloads for a few Respawn parts, recorded on purpose. The gate fails when a build is more than 5% over a number here, or more than 30% of the whole (dist/respawn.js). Grown on purpose: npm run build, then RECORD_SIZES=1 DS=<this checkout> node probeRespawnPieces.js (the gate tools), and commit this file with the change.",
+  "cases": {
+    "page-4": "Button, Tag, Progress, RadarChart on a page with no bundler (nurvus-vendor): scripts, nurvus.css and one theme",
+    "site-7": "the same and Panel, Link, Icon, with no bundler",
+    "vite-4": "the four parts in an app built by Vite",
+    "webpack-4": "the four parts in an app built by webpack 5"
+  },
+  "whole": 142026,
+  "gzipBytes": {
+    "page-4": 26726,
+    "site-7": 28578,
+    "vite-4": 28860,
+    "webpack-4": 26612
+  }
+}
