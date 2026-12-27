@@ -15,7 +15,7 @@ export interface ThemeToggleProps extends Omit<PressableProps, 'children' | 'sty
   label?: string;
   /** Its size, a Button's: a square of 56, 48, 40, 32 or 24. */
   size?: ButtonSize;
-  /** The sun and moon drawn larger than the size's own (16, or 20 on the two big ones), in px: 20 in a header's bar, as a Button's `iconSize`. Their line stays 2px and the square stays its size's. */
+  /** The sun and moon drawn at another size than their own 20 (16 on mini), in px, as a Button's `iconSize`. They keep the set's own line and the square stays its size's. */
   iconSize?: number;
   /** A second action when it is held, as a Button's `onHold`: held `holdTime` (1 s), onHold runs, and a ring fills round it from 0.3 s; letting go after it does not also switch. For an app with more than two themes: the hold opens them all. A shortcut, never the only way. */
   onHold?: () => void;
@@ -48,8 +48,8 @@ export default function ThemeToggle({
   ...restProps
 }: ThemeToggleProps) {
   const m = metrics.sizes[size];
-  const look = iconLook(size, iconSize);
-  const box = iconSize ?? m.icon;
+  const look = iconLook(size, true, iconSize);
+  const box = iconSize ?? m.iconAlone;
   // 0: day, 1: night. The turn (and the size) and the fade run side by side, each in its own time.
   const turn = React.useRef(new Animated.Value(dark ? 1 : 0)).current;
   const fade = React.useRef(new Animated.Value(dark ? 1 : 0)).current;

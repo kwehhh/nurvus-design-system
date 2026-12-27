@@ -30,7 +30,7 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   shape?: ButtonShape;
   /** With ghost and words: its words line up with the text above and below it; the padding hangs outside the line. Ignored on other types and on an icon alone. */
   flush?: boolean;
-  /** An icon alone drawn larger than its size's own (16, or 20 on the two big ones), in px. Its line stays 2px and its square stays its size's. Ignored with a label. */
+  /** An icon alone drawn at another size than its own 20 (16 on mini), in px. It keeps the set's own line and its square stays its size's. Ignored with a label. */
   iconSize?: number;
   /** Content to render inside the button: its words, a Badge. */
   children?: React.ReactNode;
@@ -233,7 +233,7 @@ export default function Button({
   } : null;
   const iconOnly = !!icon && iconAlone(children);
   const label: TextStyle = { fontSize: m.fontSize, lineHeight: m.lineHeight, ...face('ui', String(m.fontWeight) as TextStyle['fontWeight'], fonts) };
-  const leading = icon ? iconLook(size, iconOnly ? iconSize : undefined) : null;
+  const leading = icon ? iconLook(size, iconOnly, iconSize) : null;
   const reach = Math.max(0, (metrics.fingerTarget - m.height) / 2);
   // A round button's sides are half its height (metrics.json paddingXRound), as Button.scss's.
   const sides = shape === 'round' ? m.paddingXRound : m.paddingX;

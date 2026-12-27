@@ -145,7 +145,7 @@ export default function ToastHost({ style, ...restProps }: ToastHostProps) {
             >
               { (s) => {
                 const { hovered } = s as typeof s & { hovered?: boolean };
-                return <Icon name="close" size={ 16 } color={ hovered ? colors.text : colors['text-muted'] } />;
+                return <Icon name="close" size={ 20 } color={ hovered ? colors.text : colors['text-muted'] } />;
               } }
             </Pressable>
           ) : null }
