@@ -131,7 +131,7 @@ export default function ToastHost({ className, ...restProps }: ToastHostProps) {
                   tabIndex={ item.shown ? undefined : -1 }
                   onClick={ (e) => { e.stopPropagation(); afterDismiss(e.currentTarget, e.detail === 0); toastStore.dismiss(item.id); } }
                 >
-                  <Icon name="close" size="1em" />
+                  <Icon name="close" size="1.25rem" />
                 </button>
               </div>
             </div>

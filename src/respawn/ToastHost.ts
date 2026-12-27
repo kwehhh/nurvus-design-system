@@ -55,7 +55,7 @@ export default function ToastHost(props: ToastHostProps = {}): HTMLDivElement {
           'aria-label': 'Dismiss',
           title: 'Dismiss',
           onClick: (event: MouseEvent) => { event.stopPropagation(); afterDismiss(event.currentTarget as HTMLElement, event.detail === 0); toastStore.dismiss(item.id); },
-          children: Icon({ name: 'close', size: '1em' }),
+          children: Icon({ name: 'close', size: '1.25rem' }),
         }),
       ],
     }),
