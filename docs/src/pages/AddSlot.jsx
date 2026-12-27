@@ -109,7 +109,7 @@ const MEASURES = [
   ['Corners', '8', 'The thumbnail\'s ($--radius--8, as UploadCard\'s picture).'],
   ['Edge', '1, dashed', 'The accent (--nv-accent): blue in Apollo White, #8A89FA in Tokyo Neon. Dashed says "a place for one more", not "a picture".'],
   ['Fill', 'The page', '--nv-bg at rest; under the pointer the accent\'s wash (--nv-accent-soft), deeper while pressed.'],
-  ['The +', '20, 2px line', 'Icon add at 20 in the accent, its line 2.4 on the 24 grid: 2px, as a Button\'s leading icon is drawn.'],
+  ['The +', '20, 2px line', 'Icon add at 20 in the accent, its line 2.4 on the 24 grid: 2px.'],
   ['Before it', '8', 'The last picture: one group, so 8 apart (Spacing, Same group).'],
   ['A file over it', '2, dashed', 'The edge goes to 2 and the wash comes in, as DropZone draws a zone with files over it.'],
   ['Disabled', '50%', 'The whole slot at half strength ($disabled-opacity), and it takes no drop.'],

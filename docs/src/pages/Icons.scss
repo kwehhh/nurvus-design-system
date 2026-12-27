@@ -147,7 +147,7 @@
 .iw-label { flex: none; width: 96px; color: var(--nv-text-muted); font-size: 14px; }
 .iw-px { color: var(--nv-text-muted); font: 12px/16px var(--nv-font-mono); }
 .iw-changes { margin: 0; color: var(--nv-text-muted); font-size: 14px; }
-.iw-btn { display: inline-flex; }
+.iw-btn, .iw-real { display: inline-flex; }
 // The option's box and line, over the Button's own (an attribute, so a rule here wins).
 .iw-btn .nurvus.button > svg.icon { width: var(--iw-box); height: var(--iw-box); stroke-width: var(--iw-stroke); }
 .iw-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space--12); }

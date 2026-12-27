@@ -142,8 +142,9 @@ export default function Icons() {
 
       <h2 className="gd-h2">In a Button</h2>
       <p className="gd-p">
-        Use the Button&apos;s <code>icon</code> prop: it sizes the icon to the button (16, or 20 on large and
-        extra-large) and puts it 8 before the label. An action that adds leads with <code>add</code>.
+        Use the Button&apos;s <code>icon</code> prop: it sizes the icon to the button and puts it 8 before the
+        label. Beside a label the icon is as tall as the label&apos;s capitals, with a 1.5px line; alone it is 20px
+        (16px on mini) with the set&apos;s own line (A Button&apos;s Icon, Measured, below). An action that adds leads with <code>add</code>.
       </p>
       <div className="ic-scale ic-center">
         <Button icon="add">Create Run</Button>
