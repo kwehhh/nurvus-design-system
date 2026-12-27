@@ -78,6 +78,32 @@ function CloseDemo() {
   );
 }
 
+/**
+ * Under review, live: a side sheet with no title, with its Close (what Sheet does today) and without it. Sheet has no
+ * prop that hides the Close: the second one hides the heading row with a class that lives in these docs only, and
+ * ends with a Close row so a phone, where the sheet covers the window, still has a way out.
+ */
+const UPDATES = ['Photos are in for Run 12', 'Dana asked for changes', 'Run 14 was approved', 'Kamil joined the team'];
+function SideSheetNoTitleDemo() {
+  const [open, setOpen] = React.useState(null);
+  const close = () => setOpen(null);
+  const rows = <ul className="pt-people">{ UPDATES.map((row) => <li key={ row }><Text>{ row }</Text></li>) }</ul>;
+  return (
+    <div className="pt-demos">
+      <Demo caption="The same sheet twice, no title on either: one keeps the × at its top, one has no heading row and ends with a Close of its own. Esc and a click behind close both on a desk">
+        <Button type="secondary" onClick={ () => setOpen('with') }>Open With Close</Button>
+        <Button type="secondary" onClick={ () => setOpen('without') }>Open Without Close</Button>
+      </Demo>
+      <Sheet visible={ open === 'with' } side="right" onClose={ close } label="Notifications">{ rows }</Sheet>
+      <Sheet visible={ open === 'without' } side="right" onClose={ close } label="Notifications" className="pt-sheet-no-close">
+        { rows }
+        { /* On a phone this sheet covers the window and there is no Esc: without a row of its own nothing closes it. */ }
+        <div className="pt-people-reset"><Button type="secondary" onClick={ close }>Close</Button></div>
+      </Sheet>
+    </div>
+  );
+}
+
 /** Rule 3, live: a row's × asks before the row goes; Keep It closes, the red go-ahead removes. */
 const PEOPLE = ['dana@example.com', 'kamil@example.com', 'ana@example.com'];
 function RemoveDemo() {
@@ -296,6 +322,17 @@ export default function Actions() {
         so no ×, and ends with a way out you can see (a Close or a Cancel row) instead.
       </p>
       <CloseDemo />
+
+      <h2 className="gd-h2" id="s-side-sheet-without-a-title">Under Review: Side Sheet Without a Title</h2>
+      <p className="gd-p">
+        A Sheet beside the page with no title still draws its heading row, empty but for the Close: it has no handle
+        to swipe, so the × is its only way out that can be seen. The row costs a line above the content. Should a side
+        sheet with no title keep its Close? Open both and compare, on a desk and on a phone. On a phone the sheet
+        covers the window, so there is no page behind to press and no Esc: with no × the sheet needs a way out of its
+        own, and the second one ends with a Close row, as a sheet from the foot with no title does. The rule has not
+        changed: this section only shows the choice, and the second sheet is drawn for this page alone.
+      </p>
+      <SideSheetNoTitleDemo />
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">9</span>What Phone Apps Do</h2>
       <p className="gd-p">

@@ -115,3 +115,7 @@
 @media (max-width: 760px) {
   .pt-do { grid-template-columns: 1fr; }
 }
+
+// Actions › Under Review: Side Sheet Without a Title. The second sheet of that example only: Sheet has no way to hide
+// its Close, so the heading row is put away here to show the choice. Not for use in a product.
+.sheet-portal .sheet.pt-sheet-no-close .sheet-head { display: none; }
