@@ -6,7 +6,7 @@ import Icon from './Icon';
 import type { IconName } from '../icons';
 import metrics from '../components/Button/metrics.json';
 import { iconAlone } from '../components/Button/iconAlone';
-import { iconLook } from '../components/Button/iconLook';
+import { iconLook, busyRingSize } from '../components/Button/iconLook';
 import { watchHold } from '../components/Button/holdDom';
 import '../components/Button/Button.scss';
 import { linkSpaceDown, linkSpaceUp } from '../linkSpace';
@@ -33,7 +33,7 @@ export interface ButtonProps extends ElementProps {
   tone?: ButtonTone;
   /** `round`: a circle for an icon alone, a pill with words, its sides half its height. As the React Button. */
   shape?: ButtonShape;
-  /** An icon alone drawn larger, in px (a header's bell at 20); its line stays 2px, its square its size's. As the React Button. */
+  /** An icon alone drawn at another size than its own 20 (16 on mini), in px; it keeps the set's own line, its square its size's. As the React Button. */
   iconSize?: number;
   /** With ghost and words: its words line up with the text around it; the padding hangs outside the line. As the React Button. */
   flush?: boolean;
@@ -47,10 +47,6 @@ export interface ButtonProps extends ElementProps {
   children?: Child;
 }
 
-// A leading icon's size and line at each size, from metrics.json (the one copy), as the React Button.
-const sizes = metrics.sizes as Record<ButtonSize, { icon: number; iconStroke: number }>;
-const ICON_SIZE = (size: ButtonSize) => `${sizes[size].icon / 16}rem`;
-
 /** A `<button>`, or an `<a>` with href. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
   return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', iconSize, flush = false, onHold, holdTime, ...rest }: ButtonProps) => {
@@ -58,8 +54,8 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
     if (link) delete (rest as { disabled?: unknown }).disabled;
     // A link does not wait; a busy button stays focusable but a click does nothing.
     const busy = loading && !link;
-    const busyRing = busy ? { tag: 'span', className: 'button-busy', 'aria-hidden': 'true', style: { width: ICON_SIZE(size), height: ICON_SIZE(size) } } : null;
-    const iconEl = icon ? Icon({ name: icon, ...iconLook(size, iconAlone(children) ? iconSize : undefined) }) : null;
+    const busyRing = busy ? { tag: 'span', className: 'button-busy', 'aria-hidden': 'true', style: { width: busyRingSize(size), height: busyRingSize(size) } } : null;
+    const iconEl = icon ? Icon({ name: icon, ...iconLook(size, iconAlone(children), iconSize) }) : null;
     const el = spawn<HTMLButtonElement>({
       className: classNames(className, 'button', CONSTANT.CLASS_PREFIX),
       'data-size': size,

@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
 import type { IconName } from '../../icons';
-import { BUTTON_ICON_SIZE, BUTTON_ICON_STROKE } from '../Button/Button';
+import { iconLook, busyRingSize } from '../Button/iconLook';
 import './LinkButton.scss';
 
 export interface LinkButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
@@ -53,10 +53,10 @@ const LinkButton = React.forwardRef<HTMLButtonElement, LinkButtonProps>(function
       { ...restProps }
       { ...busyProps }
     >
-      { icon ? <Icon name={ icon } size={ BUTTON_ICON_SIZE.small } strokeWidth={ BUTTON_ICON_STROKE.small } /> : null }
+      { icon ? <Icon name={ icon } { ...iconLook('small') } /> : null }
       { /* Its own span, so working can set the words aside and still leave them to be read. */ }
       <span className="link-button-label">{ children }</span>
-      { loading ? <span className="link-button-busy" aria-hidden="true" style={ { width: BUTTON_ICON_SIZE.small, height: BUTTON_ICON_SIZE.small } } /> : null }
+      { loading ? <span className="link-button-busy" aria-hidden="true" style={ { width: busyRingSize('small'), height: busyRingSize('small') } } /> : null }
     </button>
   );
 });

@@ -16,7 +16,7 @@ export interface ThemeToggleProps extends ElementProps {
   label?: string;
   /** Its size, a Button's: a square of 56, 48, 40, 32 or 24. */
   size?: ButtonSize;
-  /** The sun and moon drawn larger than the size's own, in px: 20 in a header's bar. As the React ThemeToggle. */
+  /** The sun and moon drawn at another size than their own 20 (16 on mini), in px. As the React ThemeToggle. */
   iconSize?: number;
   /** A second action when it is held (1 s): a ring fills round it from 0.3 s, and letting go does not also switch. A shortcut, never the only way. As the React ThemeToggle. */
   onHold?: () => void;
@@ -33,7 +33,7 @@ export interface ThemeToggleProps extends ElementProps {
 export default function ThemeToggle(props: ThemeToggleProps): NurvusElement<HTMLButtonElement, ThemeToggleProps> {
   let current = props;
   const draw = ({ dark, onChange, label = 'Dark mode', size = 'small', iconSize, className, onClick, ...rest }: ThemeToggleProps) => {
-    const look = iconLook(size, iconSize);
+    const look = iconLook(size, true, iconSize);
     return Button({
       type: 'ghost',
       size,

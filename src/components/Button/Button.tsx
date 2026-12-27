@@ -5,7 +5,7 @@ import Icon from '../Icon/Icon';
 import type { IconName } from '../../icons';
 import metrics from './metrics.json';
 import { iconAlone } from './iconAlone';
-import { iconLook } from './iconLook';
+import { iconLook, busyRingSize } from './iconLook';
 import { useHold } from './useHold';
 import './Button.scss';
 import { linkSpaceDown, linkSpaceUp } from '../../linkSpace';
@@ -46,9 +46,9 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
    */
   flush?: boolean;
   /**
-   * An icon alone drawn larger than its size's own (16, or 20 on the two big ones), in px: for an icon that is the
-   * control's whole meaning in a bar, a header's bell at 20. Its line stays 2px and its square stays its size's, so the
-   * row and the finger keep their measure. Ignored with a label: words set the icon's size.
+   * An icon alone drawn at another size than its own 20 (16 on mini), in px: for an icon that is the control's whole
+   * meaning in a bar. It keeps the set's own line and its square stays its size's, so the row and the finger keep
+   * their measure. Ignored with a label: words set the icon's size.
    */
   iconSize?: number;
   /** Content to render inside the button. */
@@ -87,15 +87,17 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
   className?: string;
 }
 
-/** How big a leading icon is at each button size (metrics.json): 16, or 20 on the two big ones. */
+/**
+ * How big an icon beside a label is at each button size (metrics.json `icon`): its drawing as tall as the label's
+ * capital letters, so a 13.97px box beside 16px words, 12.22px beside 14px, 10.48px beside 12px.
+ */
 export const BUTTON_ICON_SIZE = Object.fromEntries(
-  Object.entries(metrics.sizes).map(([size, m]) => [size, `${m.icon / 16}rem`]),
+  Object.entries(metrics.sizes).map(([size]) => [size, iconLook(size as ButtonSize).size]),
 ) as Record<ButtonSize, string>;
 
 /**
- * How thick a leading icon's line is at each button size (metrics.json
- * iconStroke): 2px at 16 and 20, a third heavier than the label's own 1.5,
- * so the + reads as heavily as the words beside it. Icons elsewhere keep their own weight.
+ * How thick that icon's line is, on its 24 grid (metrics.json `iconStroke`): drawn 1.5px at every size, the width of
+ * the label's own strokes. An icon with no words keeps the set's own line (iconLook.ts).
  */
 export const BUTTON_ICON_STROKE = Object.fromEntries(
   Object.entries(metrics.sizes).map(([size, m]) => [size, m.iconStroke]),
@@ -129,9 +131,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   const hold = useHold(href === undefined && !busy && !restProps.disabled ? onHold : undefined, holdTime ?? metrics.hold.time, restProps);
   const content = (
     <>
-      { icon ? <Icon name={ icon } { ...iconLook(size, iconAlone(children) ? iconSize : undefined) } /> : null }
+      { icon ? <Icon name={ icon } { ...iconLook(size, iconAlone(children), iconSize) } /> : null }
       { children }
-      { busy ? <span className="button-busy" aria-hidden="true" style={ { width: BUTTON_ICON_SIZE[size], height: BUTTON_ICON_SIZE[size] } } /> : null }
+      { busy ? <span className="button-busy" aria-hidden="true" style={ { width: busyRingSize(size), height: busyRingSize(size) } } /> : null }
     </>
   );
   const shared = {

@@ -15,7 +15,7 @@ export interface ThemeToggleProps extends Omit<React.ButtonHTMLAttributes<HTMLBu
   label?: string;
   /** Its size, a Button's: a square of 56, 48, 40, 32 or 24. */
   size?: ButtonSize;
-  /** The sun and moon drawn larger than the size's own (16, or 20 on the two big ones), in px: 20 in a header's bar, as a Button's `iconSize`. Their line stays 2px and the square stays its size's. */
+  /** The sun and moon drawn at another size than their own 20 (16 on mini), in px, as a Button's `iconSize`. They keep the set's own line and the square stays its size's. */
   iconSize?: number;
   /**
    * A second action when it is held, as a Button's `onHold`: held `holdTime` (1 s), onHold runs, and a ring fills round
@@ -48,7 +48,7 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(functi
   onClick,
   ...restProps
 }, ref) {
-  const look = iconLook(size, iconSize);
+  const look = iconLook(size, true, iconSize);
   return (
     <Button
       ref={ ref }

@@ -183,7 +183,7 @@ document.getElementById('app').append(stage);
 ```
 
 ### In a Header
-Beside other icon buttons it is one of them: the same square, the same wash under the pointer, the same 2px line. In a bar where the icons are the controls' whole meaning, draw them at 20 with `iconSize`, as the [Button](#/Components/Button)s beside it. It goes at the end of the bar, with the account's and the app's own settings.
+Beside other icon buttons it is one of them: the same square, the same wash under the pointer, the same 20px icon (16px on mini) with the set's own line, as the icon [Button](#/Components/Button)s beside it. It goes at the end of the bar, with the account's and the app's own settings.
 ```jsx
 import React from 'react';
 import { Button, Text, ThemeToggle } from '@nurvus/ui';
@@ -193,9 +193,9 @@ function Bar() {
   return (
     <div data-theme={ dark ? 'tokyo-neon' : 'apollo-white' } style={ { display: 'flex', alignItems: 'center', gap: 4, padding: '8px 16px', borderRadius: 12, border: '1px solid var(--nv-border)', background: 'var(--nv-bg)', color: 'var(--nv-text)' } }>
       <Text weight="semibold" style={ { marginRight: 'auto' } }>Notes</Text>
-      <Button type="ghost" size="small" icon="search" iconSize={ 20 } aria-label="Search" />
-      <Button type="ghost" size="small" icon="bell" iconSize={ 20 } aria-label="Notifications" />
-      <ThemeToggle dark={ dark } onChange={ setDark } iconSize={ 20 } />
+      <Button type="ghost" size="small" icon="search" aria-label="Search" />
+      <Button type="ghost" size="small" icon="bell" aria-label="Notifications" />
+      <ThemeToggle dark={ dark } onChange={ setDark } />
     </div>
   );
 }
@@ -209,7 +209,6 @@ import { Button, Text, ThemeToggle, spawn } from '@nurvus/ui/respawn';
 let dark = false;
 const toggle = ThemeToggle({
   dark,
-  iconSize: 20,
   onChange: (next) => {
     dark = next;
     toggle.update({ dark });
@@ -222,8 +221,8 @@ const bar = spawn({
   style: { display: 'flex', alignItems: 'center', gap: 4, padding: '8px 16px', borderRadius: 12, border: '1px solid var(--nv-border)', background: 'var(--nv-bg)', color: 'var(--nv-text)' },
   children: [
     Text({ weight: 'semibold', style: { marginRight: 'auto' }, children: 'Notes' }),
-    Button({ type: 'ghost', size: 'small', icon: 'search', iconSize: 20, 'aria-label': 'Search' }),
-    Button({ type: 'ghost', size: 'small', icon: 'bell', iconSize: 20, 'aria-label': 'Notifications' }),
+    Button({ type: 'ghost', size: 'small', icon: 'search', 'aria-label': 'Search' }),
+    Button({ type: 'ghost', size: 'small', icon: 'bell', 'aria-label': 'Notifications' }),
     toggle,
   ],
 });
@@ -231,7 +230,7 @@ document.getElementById('app').append(bar);
 ```
 
 ### Sizes
-A [Button](#/Components/Button)'s sizes, as a square: 24, 32 (the default), 40, 48 and 56, with the icon each size draws (16, or 20 on the two big ones; 14 on mini). Mini is for a mouse; on a touch screen use 32 or more, which reach 44 to the finger.
+A [Button](#/Components/Button)'s sizes, as a square: 24, 32 (the default), 40, 48 and 56, with the icon each size draws (20; 16 on mini). Mini is for a mouse; on a touch screen use 32 or more, which reach 44 to the finger.
 ```jsx
 import React from 'react';
 import { Layout, ThemeToggle } from '@nurvus/ui';
