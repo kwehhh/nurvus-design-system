@@ -6,23 +6,25 @@ On a touch screen the text is 16px whatever the size, or iOS zooms the page in w
 
 The sizes are design data, in `@nurvus/ui/metrics/text-field.json` (heights, padding, corners, words, the button inside), so an app that is not on the web (React Native) draws the same box.
 
-A read-only field (`readOnly`) holds a value to read or copy, not to change: a link to send, an id. It takes the surface fill; its text keeps its full color and can be selected, which a disabled field's can't. To copy it, put the copy button inside it (`action`, the `copy` icon) rather than a Copy button beside it, and say it worked: the icon turns to a check and its name to Copied, for two seconds.
+A read-only field (`readOnly`) holds a value to read or copy, not to change: a link to send, an id. It takes the surface fill; its text keeps its full color and can be selected, which a disabled field's can't. To copy it, put the copy button inside it (`action`, the `copy` icon) rather than a Copy button beside it, and say it worked: the icon turns to a check and its name to Copied. [CopyField](#/Components/CopyField) is that field made once, so every copy in an app looks and works the same: use it for a link or a code to take away, and a plain read-only TextField only for a value nobody copies.
+
+**An error's icon is 16, beside 12px words.** Icons beside words are drawn to the words' cap height everywhere else; the error line is the exception. At 12 or 14 the alert circle's mark is too small to read as a warning, and the icon is what says "error" to someone who can't tell the red from the text colour, so it keeps the size of the icons inside the field.
 
 **The box answers the pointer.** Under the pointer its edge darkens to the muted text colour, so a field reads as something to press before it is pressed, as a Button's wash does. Focus (the accent ring) and an error (the danger edge) each keep their own edge over it, a disabled field doesn't change, and a touch screen has no hover. [Select](#/Components/Select) and DateField do the same, so a form's boxes stay one look.
 
 The button inside the end (the password's eye, an `action`) answers as a ghost Button does: under the pointer the text's wash at 8%, pressed 14%, its icon in the text colour for both; on a disabled field, neither.
 
 ### A Field, and What It Can Carry
-What a TextField can be, at a glance: a label, a placeholder and a hint; an icon; an error; a password, with its button inside; several lines; one to read, not change; a disabled one. Each has a section below, and so do its sizes, the round shape and a search box.
+What a TextField can be, at a glance: a label, a placeholder and a hint; an icon; an error; a password, with its button inside; several lines; one to read, not change, with its copy button inside ([CopyField](#/Components/CopyField): a read-only TextField and that button, made once); a disabled one. Each has a section below, and so do its sizes, the round shape and a search box.
 ```jsx
-import { Layout, TextField } from '@nurvus/ui';
+import { CopyField, Layout, TextField } from '@nurvus/ui';
 
 <Layout display="flex" flexDirection="column" itemSpacing={ 16 } style={ { maxWidth: 360 } }>
   <TextField label="Email" type="email" icon="mail" placeholder="name@company.com" hint="We send the photos here when they are in." />
   <TextField label="ZIP code" defaultValue="1460" error="Enter a 5-digit ZIP code, like 14607." />
   <TextField label="Password" type="password" defaultValue="correct horse" autoComplete="current-password" />
   <TextField label="Notes for the installer" multiline placeholder="Gate code, where to park, who to ask for" />
-  <TextField label="Link to this run" readOnly defaultValue="https://example.com/r/2291" />
+  <CopyField label="Link to this run" value="https://example.com/r/2291" copyLabel="Copy the link" />
   <TextField label="Work order" defaultValue="WO-2291" disabled />
 </Layout>
 ```
