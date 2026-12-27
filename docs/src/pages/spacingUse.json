@@ -119,7 +119,7 @@
    ]
   },
   "16": {
-   "uses": 45,
+   "uses": 46,
    "parts": [
     "BarList",
     "Calendar",
@@ -145,7 +145,7 @@
    ]
   },
   "24": {
-   "uses": 15,
+   "uses": 16,
    "parts": [
     "ColumnChart",
     "HistoryList",
