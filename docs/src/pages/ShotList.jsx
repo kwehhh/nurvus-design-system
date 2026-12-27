@@ -77,7 +77,7 @@ function Shot({ device, name, description, fix, camera = 'Take a Photo', upload 
           aria-disabled={ busy === i ? 'true' : undefined }
           aria-busy={ busy === i ? 'true' : undefined }
         >
-          { busy === i ? 'Uploading…' : label }
+          { busy === i ? 'Uploading' : label }
         </Button>
       )) }
     </div>
@@ -254,7 +254,7 @@ export default function ShotList() {
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>Uploading</h2>
       <p className="gd-p">
-        The button that was pressed says <strong>Uploading…</strong> at full strength: it is busy, not off (greyed, it
+        The button that was pressed says <strong>Uploading</strong> at full strength: it is busy, not off (greyed, it
         read as switched off). The shot&apos;s other buttons wait, at half strength.
         An <a href={ href('Components', 'UploadCard') }>UploadCard</a> floats over the page on the bar&apos;s top edge:
         the photo, the shot&apos;s name, a Progress bar and the share in words. It is over the list, not in it, so nothing

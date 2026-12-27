@@ -35,7 +35,7 @@ test('the look: the arrow for its way, then a check, a warning or an error; what
 
 test('the line under the bar, both ways', () => {
   const base = { what: '3 pictures', more: 0, done: false };
-  assert.equal(transferDetail({ ...base, kind: 'upload', loaded: 0 }), 'Starting the upload of 3 pictures…');
+  assert.equal(transferDetail({ ...base, kind: 'upload', loaded: 0 }), 'Starting the upload of 3 pictures');
   assert.equal(transferDetail({ ...base, kind: 'upload', loaded: 1.2e6, total: 4e6 }), 'Uploading 3 pictures · 1.2 MB of 4.0 MB · 30%');
   assert.equal(transferDetail({ ...base, kind: 'upload', loaded: 0, percent: 40 }), 'Uploading 3 pictures · 40%');
   assert.equal(transferDetail({ ...base, kind: 'upload', loaded: 4e6, total: 4e6, done: true }), 'Uploaded 3 pictures · 4.0 MB');
@@ -45,7 +45,7 @@ test('the line under the bar, both ways', () => {
 });
 
 test('DownloadCard says what it always said', () => {
-  assert.equal(downloadDetail({ what: '22 photos', received: 0, more: 0, done: false }), 'Starting the download of 22 photos…');
+  assert.equal(downloadDetail({ what: '22 photos', received: 0, more: 0, done: false }), 'Starting the download of 22 photos');
   assert.equal(downloadDetail({ what: '22 photos', received: 240.3e6, total: 734e6, more: 0, done: false }), 'Downloading 22 photos · 240.3 MB of 734.0 MB · 33%');
   assert.equal(downloadDetail({ what: '22 photos', received: 734e6, total: 734e6, more: 0, done: true }), 'Downloaded 22 photos · 734.0 MB');
   assert.equal(downloadDetail({ what: '20 of 22 photos', received: 680.2e6, more: 0, done: true, status: 'warning', note: "2 couldn't be found" }), "Downloaded 20 of 22 photos · 680.2 MB · 2 couldn't be found");
@@ -129,11 +129,11 @@ test('a card waits only while it goes, and says so', () => {
   assert.equal(transferWaits(true, transferLook({ done: true })), false);
   assert.equal(transferWaits(true, transferLook({ status: 'failed' })), false);
   // The line under the bar: Waiting in place of Uploading / Starting, the numbers kept.
-  assert.equal(transferDetail({ kind: 'upload', what: '3 pictures', loaded: 0, more: 0, done: false, waiting: true }), 'Waiting to upload 3 pictures…');
+  assert.equal(transferDetail({ kind: 'upload', what: '3 pictures', loaded: 0, more: 0, done: false, waiting: true }), 'Waiting to upload 3 pictures');
   assert.equal(transferDetail({ kind: 'upload', what: '3 pictures', loaded: 0, percent: 30, more: 0, done: false, waiting: true }), 'Waiting to upload 3 pictures · 30%');
   assert.equal(transferDetail({ kind: 'download', what: '22 photos', loaded: 240.3e6, total: 734e6, more: 2, done: false, waiting: true }), 'Waiting to download 22 photos · 240.3 MB of 734.0 MB · 33% · 2 more');
   // Not waiting: as it always was. Done or failed: how it ended, whatever waiting says.
-  assert.equal(transferDetail({ kind: 'upload', what: '3 pictures', loaded: 0, more: 0, done: false }), 'Starting the upload of 3 pictures…');
+  assert.equal(transferDetail({ kind: 'upload', what: '3 pictures', loaded: 0, more: 0, done: false }), 'Starting the upload of 3 pictures');
   assert.equal(transferDetail({ kind: 'upload', what: '3 pictures', loaded: 0, more: 0, done: true, waiting: true }), 'Uploaded 3 pictures');
   // Screen readers: said when it starts to wait, and again when it goes.
   assert.equal(transferSaid('upload', 'Front door', '3 pictures', 0, false, undefined, undefined, true), 'Waiting to upload Front door, 3 pictures.');

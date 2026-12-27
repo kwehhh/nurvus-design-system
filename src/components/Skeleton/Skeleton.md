@@ -10,7 +10,7 @@ const unseen = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', 
 
 const RunCard = ({ look }) => (
   <div aria-busy="true" style={ { padding: 16, borderRadius: 12, background: 'var(--nv-surface)' } }>
-    <span role="status" style={ unseen }>Loading the run…</span>
+    <span role="status" style={ unseen }>Loading the run</span>
     <Stack direction="row" align="center" gap={ 12 }>
       <Skeleton kind="picture" look={ look } />
       <div style={ { flex: 1 } }>
@@ -78,7 +78,7 @@ The blocks are hidden from screen readers. Say what is loading once, for the reg
 import { Layout, Skeleton, Text } from '@nurvus/ui';
 
 <Layout aria-busy="true" itemSpacing={ 0 } style={ { maxWidth: 420 } }>
-  <Text variant="caption" tone="muted" role="status">Loading your runs…</Text>
+  <Text variant="caption" tone="muted" role="status">Loading your runs</Text>
   <Skeleton kind="title" width={ 60 } />
   <Skeleton width={ 92 } />
   <Skeleton width={ 70 } />
@@ -134,7 +134,7 @@ const Run = () => {
       <div aria-busy={ skeleton } style={ { minHeight: 76 } }>
         { skeleton ? (
           <>
-            <Text variant="caption" tone="muted" role="status">Loading the run…</Text>
+            <Text variant="caption" tone="muted" role="status">Loading the run</Text>
             <Skeleton kind="title" width={ 70 } />
             <Skeleton width={ 96 } />
           </>
@@ -155,7 +155,7 @@ const page = () => [
   Text({ as: 'p', style: { margin: 0 }, children: 'Three photos asked for: the sign from across the street, each corner close up, the mounting.' }),
 ];
 const skeleton = () => [
-  Text({ variant: 'caption', tone: 'muted', role: 'status', children: 'Loading the run…' }),
+  Text({ variant: 'caption', tone: 'muted', role: 'status', children: 'Loading the run' }),
   Skeleton({ kind: 'title', width: 70 }),
   Skeleton({ width: 96 }),
 ];

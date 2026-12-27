@@ -63,14 +63,14 @@ function RunPage({ look = 'skeleton', state = 'loading', bone, fade = false, qui
   if (look === 'loader') {
     return (
       <div className="ld-page" data-state="loading" data-look="loader" style={ style }>
-        <Loader size={ 96 } id="ld-big-loader" label="Loading the run…" showLabel className="ld-big-loader" />
+        <Loader size={ 96 } id="ld-big-loader" label="Loading the run" showLabel className="ld-big-loader" />
       </div>
     );
   }
   return (
     <div className="ld-page" data-state="loading" data-look="skeleton" aria-busy="true" style={ style }>
       <div className="ld-page-in">
-        { !quiet && <span role="status" className="ld-sr">Loading the run…</span> }
+        { !quiet && <span role="status" className="ld-sr">Loading the run</span> }
         <Skeleton kind="title" width={ 62 } look={ bone } />
         <Skeleton kind="caption" width={ 38 } look={ bone } />
         <div className="ld-card">
@@ -105,7 +105,7 @@ function TryIt() {
   const load = (ms) => {
     clearTimeout(timer.current);
     const done = doneAt(ms);
-    setRun((r) => ({ n: r.n + 1, state: 'loading', fade: false, said: `Loading: data in ${ms} ms…` }));
+    setRun((r) => ({ n: r.n + 1, state: 'loading', fade: false, said: `Loading: data in ${ms} ms` }));
     timer.current = setTimeout(() => setRun((r) => ({
       n: r.n + 1,
       state: 'content',

@@ -149,7 +149,7 @@ try {
     ['card-grid', 'Card Grid', 'CardGrid', ['Foundations', 'Card grid'], 'A grid of cards from its width alone: as many 260 columns as fit, cards share the row, a cap (golden 421), two small columns on a phone, each card into the shortest column (cardGridColumns, cardGridPlaces)'],
     ['brand', 'Brand', 'Brand', ['Foundations', 'Brand'], 'The logo, its colors and letters, how it moves, the backgrounds'],
     ['motion', 'Motion', 'Motion', ['Foundations', 'Motion'], 'Animation: how each part comes and goes, its time and curve, and what less motion does'],
-    ['writing', 'Writing', 'Writing', ['Patterns', 'Writing'], 'Word choices: Title Case, no three dots on a label, Remove not Delete, confirms, messages'],
+    ['writing', 'Writing', 'Writing', ['Patterns', 'Writing'], 'Word choices: Title Case, no three dots on a label or a message, Remove not Delete, confirms, messages'],
     ['actions', 'Actions', 'Actions', ['Patterns', 'Actions'], 'Where buttons go: the way out first, the action at the end; removes, confirms, sheets; 8 between buttons in a row'],
     ['loading', 'Loading', 'Loading', ['Patterns', 'Loading'], 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader'],
     ['add-slot', 'Add Slot', 'AddSlot', ['Patterns', 'Add slot'], 'A dashed + the size of a thumbnail, right after the pictures it adds to'],

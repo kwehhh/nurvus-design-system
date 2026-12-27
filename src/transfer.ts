@@ -119,12 +119,12 @@ export interface TransferDetailParts {
 }
 
 /**
- * The line under the bar: "Starting the download of 22 photos…" before the first part, "Downloading 22 photos ·
+ * The line under the bar: "Starting the download of 22 photos" before the first part, "Downloading 22 photos ·
  * 240.3 MB of 734.0 MB · 33%", "Downloading the video · 240.3 MB" when the size is not known, and "Downloaded 22
- * photos · 734.0 MB" at the end; "Uploading…" and "Uploaded…" the other way. With a percent and no bytes: "Uploading
+ * photos · 734.0 MB" at the end; Uploading and Uploaded the other way. With a percent and no bytes: "Uploading
  * 3 pictures · 40%". " · 2 more" when others wait. Failed: "Couldn't download 22 photos · The connection dropped" (or
- * where it stopped). A warning: "Downloaded 20 of 22 photos · 680.2 MB · 2 couldn't be found". Waiting (while it goes):
- * "Waiting to upload 3 pictures…" before the first part, "Waiting to upload 3 pictures · 1.2 MB of 4.0 MB · 30%" stalled.
+ * where it stopped). No line ends in three dots: the bar shows that it is going. A warning: "Downloaded 20 of 22 photos · 680.2 MB · 2 couldn't be found". Waiting (while it goes):
+ * "Waiting to upload 3 pictures" before the first part, "Waiting to upload 3 pictures · 1.2 MB of 4.0 MB · 30%" stalled.
  */
 export function transferDetail({ kind = 'download', what, loaded, total, percent, more, done, status, note, waiting = false }: TransferDetailParts): string {
   const w = WORDS[kind];
@@ -140,7 +140,7 @@ export function transferDetail({ kind = 'download', what, loaded, total, percent
   if (status === 'warning') return `${w.gone} ${what}${size}${why ? ` · ${why}` : ''}${rest}`;
   if (done) return `${w.gone} ${what}${size}${rest}`;
   const share = typeof percent === 'number' && Number.isFinite(percent) ? Math.round(Math.min(100, Math.max(0, percent))) : null;
-  if (loaded <= 0) return share !== null && share > 0 ? `${going} ${what} · ${share}%${rest}` : `${waiting ? w.wait : w.start} ${what}…${rest}`;
+  if (loaded <= 0) return share !== null && share > 0 ? `${going} ${what} · ${share}%${rest}` : `${waiting ? w.wait : w.start} ${what}${rest}`;
   if (!total || total <= 0) return `${going} ${what} · ${transferSize(loaded)}${rest}`;
   return `${going} ${what} · ${transferSize(loaded)} of ${transferSize(total)} · ${share ?? transferPercent(loaded, total)}%${rest}`;
 }
@@ -148,7 +148,7 @@ export function transferDetail({ kind = 'download', what, loaded, total, percent
 /**
  * What screen readers hear when it starts ("Downloading Blade Sign, 22 photos."), when it is done, and when it failed
  * or finished with a catch, with the note: not every percent. While it waits: "Waiting to upload Front door, 3 pictures.",
- * so a stall is heard, and so is its end (the words go back to "Uploading…").
+ * so a stall is heard, and so is its end (the words go back to Uploading).
  */
 export function transferSaid(kind: TransferKind, name: string, what: string, more: number, done: boolean, status?: TransferStatus, note?: string, waiting = false): string {
   const w = WORDS[kind];

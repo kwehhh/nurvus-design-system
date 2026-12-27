@@ -443,7 +443,7 @@ app.append(Text({ children: 'People' }), Divider(), Text({ children: 'Run fields
 app.append(spawn({
   'aria-busy': 'true', style: { maxWidth: '420px' },
   children: [
-    Text({ variant: 'caption', tone: 'muted', role: 'status', children: 'Loading the run…' }),
+    Text({ variant: 'caption', tone: 'muted', role: 'status', children: 'Loading the run' }),
     Skeleton({ kind: 'title', width: 60 }),
     Skeleton({ width: 92 }),
     Skeleton({ width: 70, look: 'sheen' }),

@@ -195,7 +195,7 @@ export const COMPONENT_A11Y = {
   TransferCard: {
     meets: {
       '1.1.1': 'Its mark, or its picture (alt=""), is decoration, in a box hidden from screen readers: the name beside it says what it is.',
-      '1.3.1': 'The bar is a real progressbar named "Uploading Kitchen, before" or "Downloading …", or in your own words (barLabel) for work that is neither, with its value. The words under it say the same for the eye and are hidden from screen readers, so they hear it once.',
+      '1.3.1': 'The bar is a real progressbar named "Uploading Kitchen, before" (or Downloading, and the name), or in your own words (barLabel) for work that is neither, with its value. The words under it say the same for the eye and are hidden from screen readers, so they hear it once.',
       '1.4.1': 'Done, failed or a warning is never the bar\'s color alone: the words say "Uploaded" or "Couldn\'t upload", and the mark turns to a check, an error sign or a warning sign.',
       '1.4.3': TEXT_CONTRAST,
       '1.4.11': 'Its mark is 3:1 or more against its own tile in every theme: the arrow in the accent, the check in the success green, the error sign in the danger color, the warning sign in the warning color.',
@@ -203,7 +203,7 @@ export const COMPONENT_A11Y = {
       '2.2.1': 'It goes by itself 1.5 seconds after it is done, but it holds nothing to read that is not said: the status has said so already. A failed one, or one with a warning, stays until it is dismissed or the page takes it away.',
       '2.3.3': 'With less motion asked for (prefers-reduced-motion, Reduce Motion on a phone), it fades without rising or dropping.',
       '2.5.8': 'Dismiss is a small button, 32 square, and Try now a small button 32 tall: over the 24 a pointer target needs.',
-      '4.1.3': 'A status says "Uploading Kitchen, before, 3 pictures." when it starts and when the next one does, "Uploaded …" when it is done and "Couldn\'t upload …" with the note when it failed, not at every percent. It is on the page empty first and filled a moment later, the same node throughout.',
+      '4.1.3': 'A status says "Uploading Kitchen, before, 3 pictures." when it starts and when the next one does, Uploaded and the same name when it is done and Couldn\'t upload and the name, with the note, when it failed, not at every percent. It is on the page empty first and filled a moment later, the same node throughout.',
     },
     note: 'It takes no pointer and no focus but a failed card\'s buttons: Dismiss (given onDismiss) and Try now (given onRetry). Any other card reports. Stop belongs on the page. UploadCard and DownloadCard are this card with their own defaults.',
   },
@@ -215,7 +215,7 @@ export const COMPONENT_A11Y = {
       '1.4.11': 'Its mark is 3:1 or more against its own tile in every theme: the arrow in the accent while it comes down, the check in the success green when it is done, the error sign in the danger color when it failed, the warning sign in the warning color, all on the same plain tile.',
       '2.2.1': 'It goes by itself 1.5 seconds after it is done, but it holds nothing to read that is not said: the status has said "Downloaded" already, and the file is saved.',
       '2.3.3': 'With less motion asked for (prefers-reduced-motion, Reduce Motion on a phone), it fades without rising or dropping.',
-      '4.1.3': 'A status says "Downloading Blade Sign, Garland Ave, 22 photos." when it starts and when the next one does, and "Downloaded …" when it is done, not at every percent. It is on the page empty first and filled a moment later, the same node throughout.',
+      '4.1.3': 'A status says "Downloading Blade Sign, Garland Ave, 22 photos." when it starts and when the next one does, and Downloaded and the same name when it is done, not at every percent. It is on the page empty first and filled a moment later, the same node throughout.',
     },
     note: 'As it is, it takes no pointer and no focus: it reports, and nothing on it can be pressed. Stop or Try Again belongs on the page, unless a failed card is given onRetry or onDismiss (TransferCard\'s Try now and Dismiss buttons); a failed one stays on the card (status="failed"), saying why, until the page takes it away.',
   },

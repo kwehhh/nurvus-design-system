@@ -222,7 +222,7 @@ document.getElementById('app').append(
 );
 ```
 
-Screen readers hear "Uploading Kitchen, before, 3 pictures." when it starts and when the next one does, "Uploaded…" once it is done and "Couldn't upload…" with the note when it failed, not every percent. Its status is on the page empty first and gets the words a moment later, in the same place for as long as the card is up: some screen readers skip a status that arrives already filled.
+Screen readers hear "Uploading Kitchen, before, 3 pictures." when it starts and when the next one does, "Uploaded Kitchen, before, 3 pictures." once it is done and "Couldn't upload Kitchen, before, 3 pictures." with the note when it failed, not every percent. Its status is on the page empty first and gets the words a moment later, in the same place for as long as the card is up: some screen readers skip a status that arrives already filled.
 
 On a phone, `@nurvus/native` has the same card with the same props, times and words.
 
@@ -472,7 +472,7 @@ document.getElementById('app').append(
 ```
 
 ### Waiting
-`waiting` says nothing is moving right now: a piece slides along the track, the fill dims where it got to, and the words say "Waiting to upload…" in place of "Uploading…", so it is never read as progress. Screen readers hear it once when it starts to wait and once when it goes again. With less motion asked for, the piece rests at the track's start and the words carry it.
+`waiting` says nothing is moving right now: a piece slides along the track, the fill dims where it got to, and the words say Waiting to upload in place of Uploading, so it is never read as progress. Screen readers hear it once when it starts to wait and once when it goes again. With less motion asked for, the piece rests at the track's start and the words carry it.
 
 Show it in two cases, and clear it at the next progress:
 

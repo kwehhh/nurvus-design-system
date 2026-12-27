@@ -63,7 +63,7 @@ export interface DownloadDetailParts {
 }
 
 /**
- * The line under the bar: "Starting the download of 22 photos…" before the first part, "Downloading 22 photos ·
+ * The line under the bar: "Starting the download of 22 photos" before the first part, "Downloading 22 photos ·
  * 240.3 MB of 734.0 MB · 33%", "Downloading the video · 240.3 MB" when the size is not known, and "Downloaded 22
  * photos · 734.0 MB" at the end. " · 2 more" when others wait. Failed: "Couldn't download 22 photos · The connection
  * dropped" (or where it stopped). A warning: "Downloaded 20 of 22 photos · 680.2 MB · 2 couldn't be found".
