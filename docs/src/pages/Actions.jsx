@@ -313,7 +313,7 @@ export default function Actions() {
       </p>
       <CloseDemo />
 
-      <h2 className="gd-h2" id="s-side-sheet-without-a-title">A Side Sheet With No Title Keeps Its ×</h2>
+      <h2 className="gd-h2" id="s-side-sheet-without-a-title">A Side Sheet with No Title Keeps Its ×</h2>
       <p className="gd-p">
         A Sheet beside the page with no title still draws its heading row, empty but for the Close. It has no handle
         to swipe, and on a phone it covers the window, so there is no page behind to press and no Esc: the × is the

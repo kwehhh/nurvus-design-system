@@ -58,7 +58,7 @@ function InAButton({ showPx }) {
   return (
     <div className="iw-options">
       <section className="iw-option" data-iw-rule="words">
-        <h3 className="iw-option-name">With Words: Cap Height, a 1.5px Line</h3>
+        <h3 className="iw-option-name">With Words</h3>
         { SIZES.map((size) => (
           <div key={ size } className="iw-row" data-iw-size={ size }>
             <span className="iw-label">{ size }</span>
@@ -68,7 +68,7 @@ function InAButton({ showPx }) {
         )) }
       </section>
       <section className="iw-option" data-iw-rule="alone">
-        <h3 className="iw-option-name">Alone: 20px, the Set&apos;s Own Line</h3>
+        <h3 className="iw-option-name">Alone</h3>
         { SIZES.map((size) => (
           <div key={ size } className="iw-row" data-iw-size={ size }>
             <span className="iw-label">{ size }</span>
@@ -78,7 +78,7 @@ function InAButton({ showPx }) {
         )) }
       </section>
       <section className="iw-option" data-iw-rule="compare">
-        <h3 className="iw-option-name">Beside a 16px Icon With a 2px Line</h3>
+        <h3 className="iw-option-name">Beside a Heavier Icon</h3>
         <p className="iw-changes">The same buttons at medium. In each pair of rows the first is the rule; the second draws the icon 16px with a 2px line, which is heavier than the label and, in a bar of icon buttons, reads thick.</p>
         <div className="iw-row" data-iw-compare="words-rule">
           <span className="iw-label">The rule</span>
