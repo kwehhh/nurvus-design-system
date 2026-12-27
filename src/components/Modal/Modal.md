@@ -309,6 +309,92 @@ const modal = Modal({
 document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Edit Details' }));
 ```
 
+### A Long List: A Line Under Its Head
+**A line where it is cut.** Once what a modal holds has scrolled, a hairline under its head marks where its rows are cut: right on the cut, with no space under it, as wide as what the modal holds. Rows that slide under a title with no edge look as if they run into it; the line says the title stays and the rows go under. At the top there is no line, so a modal that holds too little to scroll never shows one. Its room is always there, 1 of the 16 under the head, so nothing moves when it shows. It fades in and out in 0.15s, and at once when the device asks for less motion. A modal with no title has no head for rows to go under, and no line. Its footer's hairline is always there. It is one rule for every window that scrolls under a head: a [Sheet](#/Components/Sheet) does the same. Scroll the list below.
+```jsx
+import React from 'react';
+import { Button, Modal, SummaryRow } from '@nurvus/ui';
+
+const Shortcuts = () => {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <Button type="secondary" onClick={ () => setOpen(true) }>Keyboard Shortcuts</Button>
+      <Modal visible={ open } onClose={ () => setOpen(false) } title="Keyboard shortcuts">
+        <SummaryRow label="New note" value="N" />
+        <SummaryRow label="New list" value="L" />
+        <SummaryRow label="New drawing" value="D" />
+        <SummaryRow label="Search" value="/" />
+        <SummaryRow label="Next note" value="J" />
+        <SummaryRow label="Previous note" value="K" />
+        <SummaryRow label="Open the note" value="Enter" />
+        <SummaryRow label="Close the note" value="Esc" />
+        <SummaryRow label="Pin or unpin" value="P" />
+        <SummaryRow label="Archive" value="E" />
+        <SummaryRow label="Delete" value="#" />
+        <SummaryRow label="Change its colour" value="C" />
+        <SummaryRow label="Add a label" value="G" />
+        <SummaryRow label="Select the note" value="X" />
+        <SummaryRow label="Select all" value="Ctrl + A" />
+        <SummaryRow label="Undo" value="Ctrl + Z" />
+        <SummaryRow label="Redo" value="Ctrl + Shift + Z" />
+        <SummaryRow label="Bold" value="Ctrl + B" />
+        <SummaryRow label="Italic" value="Ctrl + I" />
+        <SummaryRow label="Grid or list" value="Ctrl + G" />
+        <SummaryRow label="Light or dark" value="Ctrl + D" />
+        <SummaryRow label="Show or hide the menu" value="Ctrl + M" />
+        <SummaryRow label="Go to Notes" value="G then N" />
+        <SummaryRow label="Go to Archive" value="G then A" />
+        <SummaryRow label="Go to Trash" value="G then T" />
+        <SummaryRow label="Show these shortcuts" value="?" />
+      </Modal>
+    </>
+  );
+};
+<Shortcuts />
+```
+
+```js respawn
+import { Button, Modal, SummaryRow } from '@nurvus/ui/respawn';
+
+const modal = Modal({
+  visible: false,
+  mountEl: document.body,
+  onClose: () => modal.update({ visible: false }),
+  title: 'Keyboard shortcuts',
+  children: [
+    SummaryRow({ label: 'New note', value: 'N' }),
+    SummaryRow({ label: 'New list', value: 'L' }),
+    SummaryRow({ label: 'New drawing', value: 'D' }),
+    SummaryRow({ label: 'Search', value: '/' }),
+    SummaryRow({ label: 'Next note', value: 'J' }),
+    SummaryRow({ label: 'Previous note', value: 'K' }),
+    SummaryRow({ label: 'Open the note', value: 'Enter' }),
+    SummaryRow({ label: 'Close the note', value: 'Esc' }),
+    SummaryRow({ label: 'Pin or unpin', value: 'P' }),
+    SummaryRow({ label: 'Archive', value: 'E' }),
+    SummaryRow({ label: 'Delete', value: '#' }),
+    SummaryRow({ label: 'Change its colour', value: 'C' }),
+    SummaryRow({ label: 'Add a label', value: 'G' }),
+    SummaryRow({ label: 'Select the note', value: 'X' }),
+    SummaryRow({ label: 'Select all', value: 'Ctrl + A' }),
+    SummaryRow({ label: 'Undo', value: 'Ctrl + Z' }),
+    SummaryRow({ label: 'Redo', value: 'Ctrl + Shift + Z' }),
+    SummaryRow({ label: 'Bold', value: 'Ctrl + B' }),
+    SummaryRow({ label: 'Italic', value: 'Ctrl + I' }),
+    SummaryRow({ label: 'Grid or list', value: 'Ctrl + G' }),
+    SummaryRow({ label: 'Light or dark', value: 'Ctrl + D' }),
+    SummaryRow({ label: 'Show or hide the menu', value: 'Ctrl + M' }),
+    SummaryRow({ label: 'Go to Notes', value: 'G then N' }),
+    SummaryRow({ label: 'Go to Archive', value: 'G then A' }),
+    SummaryRow({ label: 'Go to Trash', value: 'G then T' }),
+    SummaryRow({ label: 'Show these shortcuts', value: '?' }),
+  ],
+});
+
+document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Keyboard Shortcuts' }));
+```
+
 ### Opens from the Card Pressed
 `openFrom` is the thing that was pressed: the modal grows out of it in 0.28s and shrinks back into it in 0.2s, so it is plain where the modal came from and where it went. The card is hidden while the modal is open, as if it had become it. `openFromAnchors` names what keeps its place while the rest fades: here the title, which starts at the card's text size on the card's own title. With less motion asked for, or when the card is not on screen, the modal comes and goes its usual way. The whole pattern, with its numbers: [Expand from Origin](#/Patterns/Expand%20from%20origin).
 ```jsx

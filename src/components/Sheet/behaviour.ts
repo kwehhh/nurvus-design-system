@@ -6,17 +6,8 @@
 
 import motion from '../../styles/motion.json';
 
-export { modalOpened as sheetOpened } from '../../dialog';
-
-/**
- * On its body's scroll: says whether it has scrolled (data-scrolled), so the
- * hairline where its rows are cut shows (Sheet.scss; John, 20 Dec 2026,
- * FieldRun's notifications: "YES! C is perfect"). Back at the top it goes.
- */
-export const markScrolled = (body: HTMLElement): void => {
-  const scrolled = String(body.scrollTop > 0);
-  if (body.getAttribute('data-scrolled') !== scrolled) body.setAttribute('data-scrolled', scrolled);
-};
+// markScrolled: the line where its rows are cut, once it has scrolled (every window's that scrolls under a head).
+export { modalOpened as sheetOpened, markScrolled } from '../../dialog';
 
 /** The swipe's numbers (motion.json, sheet: the one copy React Native reads too). */
 export const SHEET_DRAG = motion.sheet.drag;

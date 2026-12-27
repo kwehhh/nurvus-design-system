@@ -70,3 +70,12 @@ export function modalOpened(dialog: HTMLElement): () => void {
     restoreFocus(opener);
   };
 }
+
+/**
+ * On the scroll of what scrolls under a head that stays (a Sheet's body, a Modal's): says whether it has scrolled
+ * (data-scrolled), so the line where its rows are cut shows (variables.scss, cut-line). Back at its top it goes.
+ */
+export const markScrolled = (body: HTMLElement): void => {
+  const scrolled = String(body.scrollTop > 0);
+  if (body.getAttribute('data-scrolled') !== scrolled) body.setAttribute('data-scrolled', scrolled);
+};

@@ -77,6 +77,30 @@ $font-ui: var(--nv-font-ui, inherit);
   background: var(--nv-title-bar, none);
   color: var(--nv-on-title-bar, inherit);
 }
+// A line where what scrolls is cut (cut-line, with cut-line-property once at the top of the part's styles): the part of
+// a window that scrolls under a head that stays (a Sheet's, a Modal's) draws a hairline along its own top edge, in the
+// border colour, once it has scrolled (data-scrolled="true", set by src/dialog.ts's markScrolled), so rows that slide
+// under the head end at an edge. At its top there is no line. The line is that part's top border, 1px, always there
+// and clear at rest, so showing it moves nothing; it stays put while the rows scroll, so it sits right on the cut.
+// $inset: how far in from each side it starts (a part that runs out to the window's edges gives its padding). It
+// fades in and out in a Tooltip's time (motion.json, tooltip.show), not at all when the device asks for less motion.
+// The colour is a registered property so it can fade; a browser without @property shows and hides it at once.
+@mixin cut-line-property {
+  @property --nurvus-cut-line {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: transparent;
+  }
+}
+@mixin cut-line($inset: 0px) {
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(to right, transparent $inset, var(--nurvus-cut-line, transparent) $inset, var(--nurvus-cut-line, transparent) calc(100% - #{$inset}), transparent calc(100% - #{$inset})) 1;
+  transition: --nurvus-cut-line $motion-tooltip-show-duration $motion-tooltip-show-easing;
+
+  &[data-scrolled="true"] { --nurvus-cut-line: var(--nv-border); }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
 // The title's own words in a bar: the bar's font, size and line (its tracking: --nv-title-bar-tracking, beside the
 // part's own); elsewhere what the part gives it.
 @mixin title-bar-words($size, $line) {

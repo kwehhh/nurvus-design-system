@@ -3,6 +3,8 @@
 @import "../../styles/metrics.scss";
 @import "../../styles/motion.scss";
 
+@include cut-line-property;
+
 // The sizes are src/components/Modal/metrics.json's and the motion src/styles/motion.json's (both through
 // tools/build-tokens.js), the numbers React Native reads too. The motion: John, 19 Dec 2026, of WordMe.sh's account
 // panel, "I want the modal to be like 60% size and about 40% vertically down from loading.. the loading speed is good",
@@ -123,6 +125,16 @@
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
+  }
+
+  // Under a head: a line where its rows are cut, once it has scrolled, as a Sheet's (variables.scss, cut-line). The 16
+  // under the head moves inside what scrolls, so its top edge is the head's foot: 15, then the line's 1, and at rest
+  // its content starts 16 under the head as before. The line runs as wide as the content, in from the modal's sides
+  // by its padding, as a row's own hairline. With no title there is no head to scroll under, and no line.
+  .modal-head + .modal-body {
+    margin-top: -$modal-head-below;
+    padding-top: calc(#{$modal-head-below} - 1px);
+    @include cut-line;
   }
 
   // The footer, as a Sheet's (19 Dec 2026; John, of FieldRun's sheet: "YES C2 works"): pinned under the scrolling

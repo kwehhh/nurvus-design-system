@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Button from '../Button/Button';
 import Title from '../Title/Title';
-import { dialogKeydown, modalOpened } from '../../dialog';
+import { dialogKeydown, markScrolled, modalOpened } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
 import { useFooterStack } from '../../useFooterStack';
 import { MODAL_CLOSE_MS, ModalState } from './behaviour';
@@ -134,7 +134,7 @@ export default function Modal({
             <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
           </div>
         ) : null }
-        <div className="modal-body">{ children }</div>
+        <div className="modal-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
         { footer ? <div ref={ foot.ref } className="modal-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
       </div>
     </div>

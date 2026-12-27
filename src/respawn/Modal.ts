@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { fieldId } from '../fieldId';
-import { dialogKeydown, modalOpened } from '../dialog';
+import { dialogKeydown, markScrolled, modalOpened } from '../dialog';
 import { MODAL_CLOSE_MS, ModalState } from '../components/Modal/behaviour';
 import { expandFrom, originOf, showOrigin, ExpandAnchor, ExpandFlight, ExpandOrigin } from '../expandFrom';
 import { restackFooter, watchFooter } from '../stackFooter';
@@ -91,7 +91,8 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
             ],
           }
           : null,
-        { className: 'modal-body', children },
+        // Its body says when it has scrolled, so the line where its rows are cut shows (as the React Modal).
+        { className: 'modal-body', events: { scroll: (_event: Event, node: HTMLElement) => markScrolled(node) }, children },
         footer ? { className: 'modal-footer', children: footer } : null,
       ],
     });

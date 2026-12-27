@@ -3,6 +3,8 @@
 @import "../../styles/metrics.scss";
 @import "../../styles/motion.scss";
 
+@include cut-line-property;
+
 // It rises, drops away and settles back after a swipe in 0.3s on this curve: src/styles/motion.json (sheet.move), the
 // one copy React Native reads too, through tools/build-tokens.js.
 $sheet-speed: $motion-sheet-move-duration;
@@ -154,19 +156,15 @@ $sheet-ease: $motion-sheet-move-easing;
   // moves inside it, so its top edge is the head's foot: 15, then the line's 1, so at rest its content starts 16 under
   // the head as before. The line is its top border, and a border stays put while what is inside scrolls, so it sits
   // right where the rows are cut, no space under it. 16 in from each side, as a row's own hairline; clear until it has
-  // scrolled (data-scrolled, set by behaviour.ts's markScrolled), so nothing changes at the top.
+  // scrolled, so nothing changes at the top (variables.scss, cut-line: the one rule, a Modal's too).
   .sheet-body {
     flex: 1 1 auto;
     min-height: 0;
     margin: calc(-1 * #{$sheet-head-below}) calc(-1 * #{$sheet-padding-x}) 0;
     padding: calc(#{$sheet-head-below} - 1px) $sheet-padding-x calc(#{$sheet-body-below} + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid transparent;
+    @include cut-line($sheet-padding-x);
     overflow-y: auto;
     overscroll-behavior: contain;
-
-    &[data-scrolled="true"] {
-      border-image: linear-gradient(to right, transparent $sheet-padding-x, var(--nv-border) $sheet-padding-x, var(--nv-border) calc(100% - #{$sheet-padding-x}), transparent calc(100% - #{$sheet-padding-x})) 1;
-    }
   }
 
   // The footer (19 Dec 2026, FieldRun's Edit Details, option C2: "YES C2 works"): pinned under the scrolling body, a
