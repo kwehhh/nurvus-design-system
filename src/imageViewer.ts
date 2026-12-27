@@ -88,6 +88,26 @@ export function zoomAt(
 }
 
 /**
+ * A photo's zoom as it was when the viewer moved on to another (keepZoom): its percent of the photo's own size, the
+ * view it was in, and the photo's size in its own pixels.
+ */
+export interface KeptZoom { real: number; view: ImageView; w: number; h: number }
+
+/**
+ * Where the next photo starts when the zoom is kept (keepZoom): at the same percent of its own size. Fit stays Fit. A
+ * photo of the same pixel size is shown at the very place the last one was (the same part of both pictures, to flip
+ * between two versions of one); a photo of another size has no same place, so it starts from its middle. `fitScale`,
+ * `w` and `h` are the next photo's, `width` and `height` the stage's.
+ */
+export function keptView(
+  kept: KeptZoom, fitScale: number, w: number, h: number, width: number, height: number, limits: ZoomLimits = FIT_LIMITS, picture: ImageView = FIT,
+): ImageView {
+  if (kept.view.scale === 1 || !(fitScale > 0)) return FIT;
+  if (kept.w === w && kept.h === h) return clampView(kept.view, width, height, limits, picture);
+  return zoomAt(FIT, kept.real / fitScale, width / 2, height / 2, width, height, limits, picture);
+}
+
+/**
  * How long after the last frame of a move the photo counts as still moving (ms): the stage keeps data-moving, and a
  * zoom keeps a huge picture's lighter copy till then (lightShows), so a wheel turned again soon goes on with it
  * (src/imageViewerMotion.ts).

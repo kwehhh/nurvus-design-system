@@ -3,7 +3,7 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapGeometry, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
+  ClickZoom, DRAG_SLOP, FIT, ImageView, KeptZoom, keptView, LightCopy, MinimapGeometry, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
   transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, ViewerPress, ZoomBar, zoomBarShown,
   Pinch, PictureView, pinchOf, pinchView, pictureViewOf,
@@ -90,6 +90,12 @@ export interface ImageViewerProps extends ElementProps {
    */
   clickZoom?: ImageViewerClickZoom;
   /**
+   * Keeps the zoom when the photo changes (the arrows, ← →, a thumbnail): the next photo opens at the same percent of
+   * its own size, at the same place where it has the same pixel size (two versions of one picture, flipped between),
+   * else from its middle. Fit stays Fit. Left out, each photo starts at Fit.
+   */
+  keepZoom?: boolean;
+  /**
    * The picture on the page it opens from: the element pressed (an `<img>`, or what holds it), its place on the
    * screen (`{ left, top, width, height }`), or a function of the photo's index returning either. The viewer fades in
    * while the picture grows from there, and closing (update({ index: null })), the picture goes back while the viewer
@@ -155,11 +161,13 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   // The bar's zoom as it was last shown for a photo whose size was known, kept across updates: the next photo's bar starts
   // from it and keeps it till its own size is known (zoomBarShown), so the slider never jumps to "100% of Fit" between two.
   let lastBar: ZoomBar | null = null;
+  // keepZoom: the zoom of the photo shown, kept across updates, for the next photo to take once its size is known.
+  let lastZoom: KeptZoom | null = null;
   let stopEnter: (() => void) | null = null;
   return updatable((current: ImageViewerProps) => {
     const {
       images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'actual', openFrom, minimap = 'auto', minimapPlacement = 'bottom-right',
-      minimapSize = 'small', lightCopy = 'auto', actions = [], keys = [], aside, grid = false, children, press = 'viewer', onViewChange, tools, controls, className, events, ...rest
+      minimapSize = 'small', lightCopy = 'auto', actions = [], keys = [], aside, grid = false, children, press = 'viewer', onViewChange, tools, controls, keepZoom = false, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -172,12 +180,16 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       if (opener) { restoreFocus(opener); opener = null; }
       failed.clear();
       lastBar = null;
+      lastZoom = null;
       return spawn<HTMLDivElement>({ className: classNames(className, 'image-viewer', CONSTANT.CLASS_PREFIX), hidden: true });
     }
 
     if (!opener && typeof document !== 'undefined') opener = document.activeElement;
 
     let view: ImageView = FIT;
+    // keepZoom: what this photo takes from the last one, until its own size is known (measureFit); nothing from Fit.
+    let carry: KeptZoom | null = keepZoom && lastZoom && lastZoom.view.scale !== 1 ? lastZoom : null;
+    if (!keepZoom) lastZoom = null;
     let showKeys = false;
     // All Photos: every photo at once, made when asked for and taken away on the way back.
     let all = false;
@@ -369,6 +381,13 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
         fitScale = next;
         syncZoom();
       }
+      // keepZoom: its size known, it takes the last photo's percent, and its place where the two are the same size.
+      if (carry && fitScale !== null && natural) {
+        const kept = carry;
+        carry = null;
+        show(keptView(kept, fitScale, natural.w, natural.h, W, H, limits(), pictureFit), 'jump');
+      }
+      if (keepZoom && !carry && fitScale !== null && natural) lastZoom = { real: view.scale * fitScale, view, w: natural.w, h: natural.h };
       drawMap();
       relight();
       tell();
@@ -549,6 +568,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     // Goes to a view (where the bar says it is): drawn there by the motion, eased or at once by `kind`.
     const show = (next: ImageView, kind: MotionKind) => {
       view = next;
+      if (keepZoom && !carry && fitScale !== null && natural) lastZoom = { real: view.scale * fitScale, view, w: natural.w, h: natural.h };
       motion.go(next, kind);
       syncZoom();
       stage.setAttribute('data-zoomed', String(view.scale > 1));
@@ -566,6 +586,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       root.querySelectorAll<HTMLImageElement>('.image-viewer-thumb img, .image-viewer-tile img').forEach((el) => {
         if (el.getAttribute('src') === image.src) el.replaceWith(ImageFallback({ iconOnly: true, size: el.closest('.image-viewer-tile') ? 'large' : 'small', 'aria-hidden': 'true' }));
       });
+      carry = null;
       show(FIT, 'jump');
     };
     // A zoom about a point of the screen (the stage's middle when none): a step, or a glide (the wheel, the slider).

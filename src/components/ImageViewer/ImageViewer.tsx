@@ -9,7 +9,7 @@ import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  ClickZoom, DRAG_SLOP, FIT, ImageView, LightCopy, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
+  ClickZoom, DRAG_SLOP, FIT, ImageView, KeptZoom, keptView, LightCopy, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, MinimapGeometry, parseZoomPercent, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
   transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, ViewerPress,
   Pinch, PictureView, pinchOf, pinchView, pictureViewOf, ZoomBar, zoomBarShown,
@@ -88,6 +88,12 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
    * photo smaller than the window has no bigger real size, so a click there doubles either way.
    */
   clickZoom?: ImageViewerClickZoom;
+  /**
+   * Keeps the zoom when the photo changes (the arrows, ← →, a thumbnail): the next photo opens at the same percent of
+   * its own size, at the same place where it has the same pixel size (two versions of one picture, flipped between),
+   * else from its middle. Fit stays Fit. Left out, each photo starts at Fit.
+   */
+  keepZoom?: boolean;
   /**
    * The picture on the page it opens from: the element pressed (an `<img>`, or what holds it), its place on the
    * screen (`{ left, top, width, height }`), or a function of the photo's index returning either (the viewer may
@@ -243,7 +249,7 @@ function ZoomField({ scale, fitScale, held, disabled, onZoom, onDone }: {
  */
 export default function ImageViewer({
   images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'actual', openFrom, minimap = 'auto', minimapPlacement = 'bottom-right', minimapSize = 'small', lightCopy = 'auto',
-  actions = [], keys = [], aside, grid = false, children, press = 'viewer', onViewChange, tools, controls, className, ...restProps
+  actions = [], keys = [], aside, grid = false, children, press = 'viewer', onViewChange, tools, controls, keepZoom = false, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
   const [view, setView] = useState<ImageView>(FIT);
@@ -318,6 +324,12 @@ export default function ImageViewer({
   const viewOf = useRef<number | null>(index);
   const lastBar = useRef<ZoomBar | null>(null);
   viewRef.current = view;
+  // keepZoom: the zoom of the photo `view` is of, as it is now (its size known), and the one a new photo waits to take
+  // (until its own size is known).
+  const lastZoom = useRef<KeptZoom | null>(null);
+  const carry = useRef<KeptZoom | null>(null);
+  if (index === null) { lastZoom.current = null; carry.current = null; }
+  else if (viewOf.current === index && !carry.current && fitScale !== null && known) lastZoom.current = { real: view.scale * fitScale, view, w: known.w, h: known.h };
   const copyRef = useRef<HTMLElement | null>(null);
   const copyLayersRef = useRef<HTMLDivElement>(null);
   const layersRef = useRef<HTMLDivElement>(null);
@@ -387,13 +399,28 @@ export default function ImageViewer({
     }
   }, [index]);
 
-  // Each photo starts at Fit, and its thumbnail in the strip is in view.
+  // Each photo starts at Fit, and its thumbnail in the strip is in view. keepZoom: a photo paged to from a zoomed one
+  // keeps that view until its own size is known, then takes the same percent (below).
   useEffect(() => {
     viewOf.current = index;
-    apply(FIT, 'jump');
+    const from = keepZoom && index !== null ? lastZoom.current : null;
+    carry.current = from && from.view.scale !== 1 ? from : null;
+    // Kept: the new photo's picture is drawn where the last one was until its size is known.
+    if (carry.current) motion.current?.go(viewRef.current, 'jump'); else apply(FIT, 'jump');
     setMapSaid('');
     stripRef.current?.querySelector('[aria-current="true"]')?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
   }, [index]);
+
+  // keepZoom: the new photo's size is known (or it could not be loaded): it takes the last one's percent, and its place
+  // where the two are the same size (keptView).
+  useEffect(() => {
+    const kept = carry.current;
+    if (!kept || viewOf.current !== index) return;
+    if (missing) { carry.current = null; apply(FIT, 'jump'); return; }
+    if (fitScale === null || !(stageSize.w > 0 && stageSize.h > 0)) return;
+    carry.current = null;
+    apply(keptView(kept, fitScale, knownW, knownH, stageSize.w, stageSize.h, limits, pictureFit), 'jump');
+  }, [index, missing, fitScale, knownW, knownH, stageSize.w, stageSize.h]);
 
   // openFrom: it fades in as its picture grows from the place it was pressed, and goes back there as it closes
   // (src/imageViewerOpen.ts). Before the browser draws, so the viewer is never seen whole for a frame first. Closed, the

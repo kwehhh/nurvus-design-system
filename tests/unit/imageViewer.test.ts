@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FIT, blankPicture, clickZoomTo, fitPicture, keysAreTheirs, parseZoomPercent, percentOf, picturePoint, pictureScaleOf, pictureViewOf, pinchOf, pinchView, zoomAt, zoomBarOf, zoomBarShown, zoomLimits, zoomReadoutText } from '../../src/imageViewer';
+import { FIT, blankPicture, clampView, clickZoomTo, keptView, fitPicture, keysAreTheirs, parseZoomPercent, percentOf, picturePoint, pictureScaleOf, pictureViewOf, pinchOf, pinchView, zoomAt, zoomBarOf, zoomBarShown, zoomLimits, zoomReadoutText } from '../../src/imageViewer';
 import { containBox, originFor, originPlace } from '../../src/imageViewerOpen';
 
 test('the zoom reads whole percents, one decimal under 10', () => {
@@ -157,4 +157,23 @@ test('the bar keeps the last photo\'s zoom while the next one\'s size is not kno
   assert.equal(zoomBarShown({ scale: 2, x: 0, y: 0 }, null, true, tall).text, '200%');
   // A photo that cannot be shown is not waiting: the zoom is put away at 100%.
   assert.equal(zoomBarShown(FIT, null, false, tall).text, '100%');
+});
+
+test('keepZoom: the next photo takes the same percent; the same place where it is the same size; Fit stays Fit', () => {
+  // A stage 1200 × 800. A 1600 × 1200 photo fits at 2/3 (1066.67 × 800, 66.67 in from each side).
+  const fit = fitPicture(1600, 1200, 1200, 800);
+  const limits = zoomLimits(fit.scale);
+  // At 100% (1.5 of Fit), moved to its bottom right corner.
+  const view = clampView({ scale: 1.5, x: -1e6, y: -1e6 }, 1200, 800, limits, fit);
+  const kept = { real: view.scale * fit.scale, view, w: 1600, h: 1200 };
+  assert.equal(Math.round(kept.real * 100), 100);
+  // The same size: the very same view.
+  assert.deepEqual(keptView(kept, fit.scale, 1600, 1200, 1200, 800, limits, fit), view);
+  // Another size (900 × 1800, Fit at 800 / 1800): the same percent of its own size, from its middle.
+  const tall = fitPicture(900, 1800, 1200, 800);
+  const next = keptView(kept, tall.scale, 900, 1800, 1200, 800, zoomLimits(tall.scale), tall);
+  assert.equal(Math.round(next.scale * tall.scale * 100), 100);
+  assert.equal(Math.round(next.y), Math.round((800 - 1800) / 2));
+  // Fit stays Fit, whatever the next photo's size.
+  assert.equal(keptView({ real: fit.scale, view: FIT, w: 1600, h: 1200 }, tall.scale, 900, 1800, 1200, 800), FIT);
 });

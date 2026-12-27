@@ -499,6 +499,71 @@ document.getElementById('app').append(
 );
 ```
 
+### Keep the Zoom from Photo to Photo
+By itself each photo starts at Fit: photos of different things are looked at whole first. `keepZoom` is for pictures that are compared, two versions of one page flipped between: the next photo opens at the same percent of its own size, and at the very same place where the two have the same pixel size, so the part being compared stays under the eye. A photo of another size has no same place, and opens at that percent from its middle. Fit stays Fit. The percent, the slider, the minimap and `onViewChange` all say the new photo's view. Open it, zoom to 100% at the bottom right, and press →.
+```jsx
+import React from 'react';
+import { Button, ImageViewer } from '@nurvus/ui';
+
+// Two versions of one picture, the same size, and a third of another size; drawn here, so nothing comes from the network.
+const version = (label, hue, w, h) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`
+  + `<rect width="${w}" height="${h}" fill="hsl(${hue} 35% 42%)"/>`
+  + `<rect x="${w - 520}" y="${h - 320}" width="440" height="240" rx="12" fill="hsl(${hue} 30% 88%)"/>`
+  + `<text x="${w - 300}" y="${h - 180}" font-family="sans-serif" font-size="72" text-anchor="middle" fill="hsl(${hue} 40% 22%)">${label}</text>`
+  + `</svg>`,
+)}`;
+const VERSIONS = [
+  { src: version('Before', 215, 1600, 1200), alt: 'The page before the change', caption: 'Before' },
+  { src: version('After', 150, 1600, 1200), alt: 'The page after the change', caption: 'After' },
+  { src: version('Tall', 25, 900, 1800), alt: 'A taller picture', caption: 'Another size' },
+];
+
+const Compare = () => {
+  const [index, setIndex] = React.useState(null);
+  return (
+    <>
+      <Button type="secondary" icon="image" onClick={ () => setIndex(0) }>Open Before and After</Button>
+      <ImageViewer keepZoom images={ VERSIONS } index={ index } onIndexChange={ setIndex } onClose={ () => setIndex(null) } label="Before and after" />
+    </>
+  );
+};
+<Compare />
+```
+
+```js respawn
+import { Button, ImageViewer } from '@nurvus/ui/respawn';
+
+// Two versions of one picture, the same size, and a third of another size; drawn here, so nothing comes from the network.
+const version = (label, hue, w, h) => `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`
+  + `<rect width="${w}" height="${h}" fill="hsl(${hue} 35% 42%)"/>`
+  + `<rect x="${w - 520}" y="${h - 320}" width="440" height="240" rx="12" fill="hsl(${hue} 30% 88%)"/>`
+  + `<text x="${w - 300}" y="${h - 180}" font-family="sans-serif" font-size="72" text-anchor="middle" fill="hsl(${hue} 40% 22%)">${label}</text>`
+  + `</svg>`,
+)}`;
+const VERSIONS = [
+  { src: version('Before', 215, 1600, 1200), alt: 'The page before the change', caption: 'Before' },
+  { src: version('After', 150, 1600, 1200), alt: 'The page after the change', caption: 'After' },
+  { src: version('Tall', 25, 900, 1800), alt: 'A taller picture', caption: 'Another size' },
+];
+
+// keepZoom: the zoom is kept from one update({ index }) to the next.
+const viewer = ImageViewer({
+  keepZoom: true,
+  images: VERSIONS,
+  index: null,
+  onIndexChange: (index) => viewer.update({ index }),
+  onClose: () => viewer.update({ index: null }),
+  label: 'Before and after',
+});
+
+document.getElementById('app').append(
+  Button({ type: 'secondary', icon: 'image', onClick: () => viewer.update({ index: 0 }), children: 'Open Before and After' }),
+  viewer,
+);
+```
+
 ### A Long Page, and Its Minimap
 A whole web page caught in one picture is many screens tall. Zoomed in on it, a **minimap** sits over a corner of the stage: the whole photo, small, with a box round the part in view. Press anywhere on it to go there, drag the box to move what you see, and with focus on it (Tab) the arrow keys move a tenth of the window, Page Up and Page Down nine tenths, Home and End to the top and the bottom; it says where that is ("40% to 46% down, 0% to 100% across"), and +, − and 0 still zoom. Outside the box the photo sits under the stage's colour at half, so the part in view stands out. It is for the pointer and the keys alike: until now the keys could zoom a photo but not move it. `minimap` is when it shows: `'auto'` (the default) while the photo doesn't fit the window, and not at Fit; `'on'` at Fit too; `'off'` never. `minimapPlacement` is its corner, `'bottom-right'` (the default) or `'top-right'`, 16 in from the edges as the arrows are, and never over the previous / next arrow: it is only as tall as the room between its corner and the arrow. `minimapSize` is how big it may be, the whole photo fitted in `'small'`'s 128 × 192 (the default) or `'medium'`'s 192 × 288; a frame narrower than 24 is widened to 24, the photo in its middle, so a page 25 times taller than wide still has something to press. It draws the photo itself (`src`), from its lighter copy when it has one, so with layers over the photo it shows the photo under them; its box moves in a layer of its own, so the picture under it isn't drawn again (drawn from the full picture, a drag on Image Diff's iPhone page came at half the frame rate). Its sizes are in ImageViewer's `metrics.json` (`@nurvus/ui/metrics/image-viewer.json`) and its rules, which have no DOM in them, in `src/imageViewer.ts`: React Native has no ImageViewer yet, and one would copy both. Made for Image Diff's whole pages, 2880 × 11334 and 1179 × 30411.
 
