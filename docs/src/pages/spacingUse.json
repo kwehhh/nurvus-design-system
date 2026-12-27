@@ -16,7 +16,7 @@
    ]
   },
   "4": {
-   "uses": 71,
+   "uses": 72,
    "parts": [
     "Anchor",
     "Badge",
@@ -41,6 +41,7 @@
     "Skeleton",
     "StatTile",
     "SunburstChart",
+    "Switch",
     "Table",
     "TextField",
     "TimeField",
@@ -88,7 +89,7 @@
    ]
   },
   "12": {
-   "uses": 39,
+   "uses": 41,
    "parts": [
     "BarList",
     "Callout",
@@ -109,6 +110,7 @@
     "Select",
     "SummaryRow",
     "SunburstChart",
+    "Switch",
     "Table",
     "TimeField",
     "Timeline",
