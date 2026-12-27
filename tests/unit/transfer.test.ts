@@ -107,12 +107,12 @@ test('what a card offers to press: Try now and Dismiss on a failed card alone, e
 test('the bar moves only while it goes with something to show', () => {
   const going = transferLook({ kind: 'upload', percent: 40 });
   assert.equal(transferBarMotion('sweep', going), 'sweep');
-  assert.equal(transferBarMotion('stripes', going), 'stripes');
   assert.equal(transferBarMotion('pulse', going), 'pulse');
-  // The default, and anything it does not know: a plain bar.
+  // Nothing asked of this function, and anything it does not know (stripes: removed, they mean "nothing to show"): a plain bar.
   assert.equal(transferBarMotion(undefined, going), 'none');
   assert.equal(transferBarMotion('none', going), 'none');
   assert.equal(transferBarMotion('spin' as never, going), 'none');
+  assert.equal(transferBarMotion('stripes' as never, going), 'none');
   // Empty, waiting, done, failed, a warning: still.
   assert.equal(transferBarMotion('sweep', transferLook({ kind: 'upload', percent: 0 })), 'none');
   assert.equal(transferBarMotion('sweep', going, true), 'none');
@@ -159,6 +159,6 @@ test('the bar\'s motion numbers are the one copy', () => {
   assert.ok(TRANSFER_BAR.sweep.widthShare > 0 && TRANSFER_BAR.sweep.widthShare < 1);
   assert.ok(TRANSFER_BAR.sweep.moveShare > 0 && TRANSFER_BAR.sweep.moveShare < 1);
   assert.ok(TRANSFER_BAR.waiting.widthShare > 0 && TRANSFER_BAR.waiting.widthShare < 1);
-  // A stripe tile is on the spacing scale.
-  assert.ok([4, 8, 12, 16, 24, 32, 48].includes(TRANSFER_BAR.stripes.sizePx));
+  // Sweep, pulse and waiting: no stripes among the bar's motions.
+  assert.equal('stripes' in TRANSFER_BAR, false);
 });

@@ -62,9 +62,9 @@ export interface TransferCardProps extends React.HTMLAttributes<HTMLDivElement> 
   /** What screen readers hear, in your own words, in place of what it writes. Said when it changes, so keep the percent out of it. */
   said?: string;
   /**
-   * How the bar shows it is alive while it goes: 'sweep' (a soft light crosses the filled part, then rests), 'stripes'
-   * (slanted stripes run along it) or 'pulse' (it fades a little and back). 'none': a plain bar. Still once it is done
-   * or failed, and when the device asks for less motion.
+   * How the bar shows it is alive while it goes: 'sweep' (a soft light crosses the filled part, then rests: it shows
+   * life without pulling the eye from the page), 'pulse' (it fades a little and back) or 'none' (a plain bar). Still
+   * once it is done or failed, and when the device asks for less motion.
    */
   barMotion?: TransferCardBarMotion;
   /**
@@ -110,7 +110,7 @@ export default function TransferCard({
   detail,
   barLabel,
   said,
-  barMotion = 'none',
+  barMotion = 'sweep',
   waiting = false,
   className,
   ...restProps

@@ -299,13 +299,13 @@
     }
   },
   "toast": {
-    "about": "A toast rises from below the foot of the screen (its own height and 24px more) and fades in, in 0.25s, fast out with a gentle settle; it leaves the way it came. The pile it sits in changes height on the same curve. When the device asks for less motion it fades in place.",
+    "about": "A toast rises from below the foot of the screen (its own height and 24px more) and fades in, in 0.25s, fast out with a gentle settle; it leaves the way it came. Placed at the top of the screen (a bar is pinned at the page's foot), it is the same move mirrored: down from above the top. The pile it sits in changes height on the same curve. When the device asks for less motion it fades in place.",
     "docs": {
       "name": "Toast",
       "used": [
         "ToastHost"
       ],
-      "moves": "A toast rises from below the foot of the screen and fades in; it leaves the way it came. The cards behind it move to their places on the same curve.",
+      "moves": "A toast rises from below the foot of the screen and fades in; it leaves the way it came. Placed at the top, it comes down from above instead. The cards behind it move to their places on the same curve.",
       "reduced": "It fades in place, without rising."
     },
     "rise": {
@@ -377,13 +377,13 @@
     "holdMs": 1500
   },
   "transferBar": {
-    "about": "A TransferCard's bar while it goes, as options (barMotion; none unless asked for), and while it waits. sweep: a soft light crosses the filled part, then rests, every 1.8s: it says the transfer is alive without drawing the eye from the page. stripes: slanted stripes run along the filled part, one 16px tile every 0.8s: the busiest, for a screen that is only the transfer. pulse: the filled part fades to 55% and back every 1.6s: the quietest. waiting: nothing is moving yet, or it has stalled (no progress for stallMs, 5s: long enough that a slow moment on a phone network is not called a stall): a piece 30% of the track's width slides along it every 1.4s while the fill, dimmed, keeps its place, and the words say Waiting. All of them stop when the bar finishes or fails. When the device asks for less motion nothing moves: the bar is plain, and a waiting bar shows its piece at rest at the start with the words. React Native runs sweep and waiting from these numbers; stripes and pulse are the web's.",
+    "about": "A TransferCard's bar while it goes, as options (barMotion; sweep unless another is asked for), and while it waits. sweep: a soft light crosses the filled part, then rests, every 1.8s: it says the transfer is alive without drawing the eye from the page. pulse: the filled part fades to 55% and back every 1.6s: the quietest. none: a plain bar. No moving stripes: stripes mean \"nothing to show here\" (ImageFallback), so they are not a look of progress. waiting: nothing is moving yet, or it has stalled (no progress for stallMs, 5s: long enough that a slow moment on a phone network is not called a stall): a piece 30% of the track's width slides along it every 1.4s while the fill, dimmed, keeps its place, and the words say Waiting. All of them stop when the bar finishes or fails. When the device asks for less motion nothing moves: the bar is plain, and a waiting bar shows its piece at rest at the start with the words. React Native runs sweep and waiting from these numbers; pulse is the web's.",
     "docs": {
       "name": "Transfer bar",
       "used": [
         "TransferCard"
       ],
-      "moves": "With barMotion, the filled part of a card's bar shows it is alive while it goes: a light sweeps along it, stripes run along it, or it pulses. While it waits, a piece slides along the track.",
+      "moves": "With barMotion, the filled part of a card's bar shows it is alive while it goes: a light sweeps along it (the default), or it pulses. While it waits, a piece slides along the track.",
       "reduced": "Nothing moves: the bar is plain, and a waiting bar shows its piece at rest with the words."
     },
     "sweep": {
@@ -398,13 +398,6 @@
       "moveShare": 0.67,
       "widthShare": 0.4,
       "opacity": 0.45
-    },
-    "stripes": {
-      "ms": 800,
-      "easing": "linear",
-      "loop": true,
-      "sizePx": 16,
-      "opacity": 0.25
     },
     "pulse": {
       "ms": 1600,

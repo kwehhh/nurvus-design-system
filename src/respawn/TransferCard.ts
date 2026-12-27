@@ -63,7 +63,7 @@ export interface TransferCardProps extends ElementProps {
   barLabel?: string;
   /** What screen readers hear, in your own words, in place of what it writes. */
   said?: string;
-  /** How the bar shows it is alive while it goes: 'sweep', 'stripes' or 'pulse'; 'none', a plain bar (as the React one's). */
+  /** How the bar shows it is alive while it goes: 'sweep' (the default) or 'pulse'; 'none', a plain bar (as the React one's). */
   barMotion?: TransferCardBarMotion;
   /** Nothing is moving yet, or it has stalled: a piece slides along the track and the words say Waiting (as the React one's). */
   waiting?: boolean;
@@ -230,6 +230,6 @@ export function transferCard<P extends ElementProps>(props: P, read: (props: P) 
 export default function TransferCard(props: TransferCardProps): NurvusElement<HTMLDivElement, TransferCardProps> {
   return transferCard(props, ({
     kind = 'download', name, what = 'the file', loaded = 0, total, percent, more = 0, thumbnail, video = false, icon = true, animate = true,
-    done = false, status, note, stay = false, visible = true, onGone, onDismiss, onRetry, retryLabel = 'Try now', detail, barLabel, said, barMotion = 'none', waiting = false,
+    done = false, status, note, stay = false, visible = true, onGone, onDismiss, onRetry, retryLabel = 'Try now', detail, barLabel, said, barMotion = 'sweep', waiting = false,
   }) => ({ kind, name, what, loaded, total, percent, more, thumbnail, video, icon, animate, done, status, note, stay, visible, onGone, onDismiss, onRetry, retryLabel, detail, barLabel, said, barMotion, waiting }));
 }

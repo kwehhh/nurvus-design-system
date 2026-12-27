@@ -11,7 +11,6 @@ $transfer-rise: $motion-float-card-in-from-translate-px * 1px;
 $transfer-drop: $motion-float-card-out-to-translate-px * 1px;
 // The bar's motion (motion.json, transferBar).
 $sweep-width: $motion-transfer-bar-sweep-width-share;
-$stripes-size: $motion-transfer-bar-stripes-size-px * 1px;
 
 // Over the page, so its own surface and edge, and the shadow of a thing that floats: the content under it must not
 // read through. No pointer: it reports, and a click or a finger on the page under it still lands there (its Dismiss
@@ -181,16 +180,7 @@ $stripes-size: $motion-transfer-bar-stripes-size-px * 1px;
     animation: nurvus-transfer-sweep $motion-transfer-bar-sweep-duration $motion-transfer-bar-sweep-easing var(--nurvus-transfer-phase, 0s) infinite;
   }
 
-  // stripes: slanted, one 16 tile, running the way the bar fills.
-  &[data-bar-motion="stripes"] .progress .bar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: linear-gradient(-45deg, var(--nv-on-accent) 25%, transparent 25%, transparent 50%, var(--nv-on-accent) 50%, var(--nv-on-accent) 75%, transparent 75%);
-    background-size: $stripes-size $stripes-size;
-    opacity: $motion-transfer-bar-stripes-opacity;
-    animation: nurvus-transfer-stripes $motion-transfer-bar-stripes-duration $motion-transfer-bar-stripes-easing var(--nurvus-transfer-phase, 0s) infinite;
-  }
+  // No moving stripes here: stripes mean "nothing to show here" (ImageFallback), so they are not a look of progress.
 
   // pulse: the fill fades a little and comes back.
   &[data-bar-motion="pulse"] .progress .bar {
@@ -243,11 +233,6 @@ $stripes-size: $motion-transfer-bar-stripes-size-px * 1px;
 @keyframes nurvus-transfer-sweep {
   from { transform: translateX(-100%); }
   #{percentage($motion-transfer-bar-sweep-move-share)}, to { transform: translateX(calc(100% / #{$sweep-width})); }
-}
-
-@keyframes nurvus-transfer-stripes {
-  from { background-position: 0 0; }
-  to { background-position: $stripes-size 0; }
 }
 
 @keyframes nurvus-transfer-pulse {

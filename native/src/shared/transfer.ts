@@ -189,10 +189,11 @@ export function transferBarLabel(kind: TransferKind, name: string): string {
 }
 
 /**
- * How the bar shows it is alive while it goes (motion.json, transferBar): 'none' (a plain bar), 'sweep' (a soft light
- * crosses the filled part, then rests), 'stripes' (slanted stripes run along it) or 'pulse' (it fades a little and back).
+ * How the bar shows it is alive while it goes (motion.json, transferBar): 'sweep' (a soft light crosses the filled
+ * part, then rests), 'pulse' (it fades a little and back) or 'none' (a plain bar). No moving stripes: stripes mean
+ * "nothing to show here" (ImageFallback), so they are not a look of progress.
  */
-export type TransferBarMotion = 'none' | 'sweep' | 'stripes' | 'pulse';
+export type TransferBarMotion = 'none' | 'sweep' | 'pulse';
 
 /** The bar's motion numbers, the one copy (motion.json, transferBar): the web's CSS is built from them, React Native runs them. */
 export const TRANSFER_BAR = motion.transferBar;
@@ -214,7 +215,7 @@ export function transferWaits(waiting: boolean | undefined, look: Pick<TransferL
  */
 export function transferBarMotion(asked: TransferBarMotion | undefined, look: Pick<TransferLook, 'bar' | 'percent'>, waiting?: boolean): TransferBarMotion {
   if (!asked || asked === 'none' || look.bar !== 'active' || !(look.percent > 0) || transferWaits(waiting, look)) return 'none';
-  return asked === 'sweep' || asked === 'stripes' || asked === 'pulse' ? asked : 'none';
+  return asked === 'sweep' || asked === 'pulse' ? asked : 'none';
 }
 
 /** What screen readers hear for the bar's value while it waits: "Waiting", or "30%, waiting"; undefined when it is not (the bar says its percent). */

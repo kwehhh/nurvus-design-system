@@ -68,9 +68,9 @@ export interface TransferCardProps extends Omit<ViewProps, 'children' | 'style'>
   /** What screen readers hear, in your own words, in place of what it writes. Said when it changes, so keep the percent out of it. */
   said?: string;
   /**
-   * How the bar shows it is alive while it goes: 'sweep' (a soft light crosses the filled part, then rests), 'stripes'
-   * (slanted stripes run along it) or 'pulse' (it fades a little and back). 'none': a plain bar. Still once it is done
-   * or failed, and when the device asks for less motion.
+   * How the bar shows it is alive while it goes: 'sweep' (a soft light crosses the filled part, then rests: it shows
+   * life without pulling the eye from the page), 'pulse' (it fades a little and back) or 'none' (a plain bar). Still
+   * once it is done or failed, and when the device asks for less motion.
    */
   barMotion?: TransferCardBarMotion;
   /**
@@ -91,8 +91,8 @@ const bezier = (e: number[]) => Easing.bezier(e[0], e[1], e[2], e[3]);
 /**
  * The bar's motion, drawn over the Progress bar (TransferCard.scss on the web; motion.json's transferBar here).
  * sweep: a light 40% of the fill wide crosses the filled part, then rests. waiting: the fill is dimmed (the track's
- * own color over it) and a piece 30% of the track wide slides along the track. stripes and pulse are the web's: here
- * they draw a plain bar. With Reduce Motion nothing moves: a plain bar, and a waiting one shows its piece at rest.
+ * own color over it) and a piece 30% of the track wide slides along the track. pulse is the web's: here
+ * it draws a plain bar. With Reduce Motion nothing moves: a plain bar, and a waiting one shows its piece at rest.
  */
 function BarMotion({ moves, waits, percent, still, color, ground, radius }: {
   moves: TransferBarMotion; waits: boolean; percent: number; still: boolean; color: string; ground: string; radius: number;
@@ -166,7 +166,7 @@ export default function TransferCard({
   detail,
   barLabel,
   said,
-  barMotion = 'none',
+  barMotion = 'sweep',
   waiting = false,
   style,
   ...restProps

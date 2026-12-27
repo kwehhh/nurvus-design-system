@@ -1,7 +1,7 @@
 Where something will be while it loads: a block the size of what comes there (a title, a line of text, a caption, a Button, a picture, a face), the accent at 10% over whatever is under it, moving. Use it for a page, or a part of one, whose shape you know: the blocks stand where the parts will be, so nothing moves when they arrive. Never a flat, still grey block: that reads as something that failed. These are translucent (each takes the tint of the page or the card it is on, in every theme), moving, and shaped like what comes. Three looks, all usable: **combined** (the default), **sheen** and **pulse**. When there is no shape to draw yet, a big [Loader](#/Components/Loader) says it instead; how the two are used and when they show: [Loading](#/Patterns/Loading).
 
 ### Three Looks
-The same run card loading, once in each look. **Combined**, the default: the sheen's band of light crossing every 3.2 s, on the subtle 3 s pulse. **Sheen** (A): the accent at 10%, a band of the accent at 14% crossing left to right every 3.2 s (in its first three quarters, then a rest); the band is fixed to the window, so it crosses every block on the page at once. **Pulse**: the block breathing from itself to 70% of itself and back every 3 s, no band. When the system asks for less motion, every look holds still: the tint alone, at full strength.
+The same run card loading, once in each look. **Combined**, the default: the sheen's band of light crossing every 3.2 s, on the subtle 3 s pulse. **Sheen**: the accent at 10%, a band of the accent at 14% crossing left to right every 3.2 s (in its first three quarters, then a rest); the band is fixed to the window, so it crosses every block on the page at once. **Pulse**: the block breathing from itself to 70% of itself and back every 3 s, no band. When the system asks for less motion, every look holds still: the tint alone, at full strength.
 ```jsx
 import { Grid, Skeleton, Stack, Text } from '@nurvus/ui';
 
@@ -34,7 +34,7 @@ const RunCard = ({ look }) => (
 <Grid columns={ { base: 1, md: 3 } } gap={ 16 }>
   { [
     ['combined', 'Combined (the default)', 'The band every 3.2 s on the 3 s pulse.'],
-    ['sheen', 'Sheen (A)', 'A band of light every 3.2 s.'],
+    ['sheen', 'Sheen', 'A band of light every 3.2 s.'],
     ['pulse', 'Pulse', 'To 70% and back every 3 s.'],
   ].map(([look, name, about]) => (
     <figure key={ look } style={ { margin: 0 } }>

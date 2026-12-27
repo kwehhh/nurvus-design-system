@@ -318,7 +318,7 @@ document.getElementById('app').append(
 ```
 
 ### Live Progress
-Drive the card yourself. The slider sets how far it is; Start runs it to the end and Pause holds it; the status buttons show each state the card has. Watch the bar glide to each new share (0.3s, quick to start, so it keeps up with its words), the check when it is done, and Try now on a failed card, which starts it again here. This card uses `barMotion="sweep"` (the next section).
+Drive the card yourself. The slider sets how far it is; Start runs it to the end and Pause holds it; the status buttons show each state the card has. Watch the bar glide to each new share (0.3s, quick to start, so it keeps up with its words), the check when it is done, and Try now on a failed card, which starts it again here. Its bar sweeps while it goes, the default (`barMotion`, the next section).
 ```jsx
 import React from 'react';
 import { Button, Layout, SegmentedControl, Slider, TransferCard } from '@nurvus/ui';
@@ -437,20 +437,20 @@ document.getElementById('app').append(
 ### The Bar While It Goes
 `barMotion` lets the filled part show the transfer is alive between two shares, for a share that changes rarely (a large file on a slow connection). It runs only while the card goes with something to show: a bar that is empty, done or failed is still, so the motion never competes with how it ended. When the device asks for less motion nothing moves. The times are the one copy ([Motion](#/Foundations/Motion), Transfer bar).
 
-- **A · None** (the default): a plain bar; the glide to each new share is the only motion. Use it when the share changes several times a second: the bar is already moving.
-- **B · Sweep** (suggested): a soft light crosses the filled part, then rests, every 1.8s. Use it for a card that floats over a page someone is still working in: it shows life and rests long enough not to pull the eye.
-- **C · Stripes**: slanted stripes run along the filled part without a rest. Use it on a screen that is only the transfer (an import step, an installer), where the bar is the thing to watch.
-- **D · Pulse**: the filled part fades to 55% and back every 1.6s. The quietest; use it for a small bar among other content, where a moving light would be lost.
+- **Sweep** (the default): a soft light crosses the filled part, then rests, every 1.8s. The card floats over a page someone is still working in, and its share can stand still for a while on a slow connection: the light shows the transfer is alive, and its rest is long enough not to pull the eye from the page.
+- **Pulse**: the filled part fades to 55% and back every 1.6s. The quietest; use it for a small bar among other content, where a moving light would be lost.
+- **None**: a plain bar; the glide to each new share is the only motion. Use it when the share changes several times a second: the bar is already moving.
 
-`@nurvus/native` draws None and Sweep; Stripes and Pulse are the web's, and draw a plain bar on a phone.
+**No moving stripes.** Stripes mean "nothing to show here": [ImageFallback](#/Components/ImageFallback) draws them where a picture can't be shown. A bar with stripes running along it would say two things at once, so stripes are not a look of progress, and `barMotion` has none.
+
+`@nurvus/native` draws Sweep and None; Pulse is the web's, and draws a plain bar on a phone.
 ```jsx
 import { Layout, TransferCard } from '@nurvus/ui';
 
 <Layout itemSpacing={ 16 } style={ { maxWidth: 420 } }>
-  <TransferCard kind="upload" name="A · None" what="3 pictures" percent={ 60 } animate={ false } />
-  <TransferCard kind="upload" name="B · Sweep" what="3 pictures" percent={ 60 } barMotion="sweep" animate={ false } />
-  <TransferCard kind="upload" name="C · Stripes" what="3 pictures" percent={ 60 } barMotion="stripes" animate={ false } />
-  <TransferCard kind="upload" name="D · Pulse" what="3 pictures" percent={ 60 } barMotion="pulse" animate={ false } />
+  <TransferCard kind="upload" name="Sweep" what="3 pictures" percent={ 60 } animate={ false } />
+  <TransferCard kind="upload" name="Pulse" what="3 pictures" percent={ 60 } barMotion="pulse" animate={ false } />
+  <TransferCard kind="upload" name="None" what="3 pictures" percent={ 60 } barMotion="none" animate={ false } />
 </Layout>
 ```
 
@@ -462,10 +462,9 @@ document.getElementById('app').append(
     itemSpacing: 16,
     style: { maxWidth: '420px' },
     children: [
-      TransferCard({ kind: 'upload', name: 'A · None', what: '3 pictures', percent: 60, animate: false }),
-      TransferCard({ kind: 'upload', name: 'B · Sweep', what: '3 pictures', percent: 60, barMotion: 'sweep', animate: false }),
-      TransferCard({ kind: 'upload', name: 'C · Stripes', what: '3 pictures', percent: 60, barMotion: 'stripes', animate: false }),
-      TransferCard({ kind: 'upload', name: 'D · Pulse', what: '3 pictures', percent: 60, barMotion: 'pulse', animate: false }),
+      TransferCard({ kind: 'upload', name: 'Sweep', what: '3 pictures', percent: 60, animate: false }),
+      TransferCard({ kind: 'upload', name: 'Pulse', what: '3 pictures', percent: 60, barMotion: 'pulse', animate: false }),
+      TransferCard({ kind: 'upload', name: 'None', what: '3 pictures', percent: 60, barMotion: 'none', animate: false }),
     ],
   }),
 );
