@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { groupOptions, selectKey, matchOption, typeahead, isPrintable, SelectAction } from '../select';
+import { placePopup, followWindow } from '../popup';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import '../components/Select/Select.scss';
@@ -97,7 +98,13 @@ export default function Select(props: SelectProps): NurvusElement<HTMLDivElement
         if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
       } else trigger.removeAttribute('aria-activedescendant');
     };
+    let unfollow = () => {};
     const setOpen = (next: boolean) => {
+      // Collisions: placed for where the button is now, before it shows; again when the window changes size.
+      if (next !== open) {
+        unfollow();
+        if (next) { placePopup(root, listEl); unfollow = followWindow(root, listEl); } else unfollow = () => {};
+      }
       open = next;
       root.setAttribute('data-open', String(open));
       trigger.setAttribute('aria-expanded', String(open));
@@ -184,6 +191,24 @@ export default function Select(props: SelectProps): NurvusElement<HTMLDivElement
       children: [valueEl, spawn({ tag: 'span', className: 'select-chevron', 'aria-hidden': true })],
     });
 
+    const listEl: HTMLElement = spawn({
+      className: 'select-list',
+      role: 'listbox',
+      id: `${id}-list`,
+      'aria-label': label,
+      // mousedown would move focus off the button and close the list before the click lands
+      events: { mousedown: (event: MouseEvent) => event.preventDefault() },
+      children: groups.map((group, g) => (group.name ? spawn({
+        className: 'select-group',
+        role: 'group',
+        'aria-labelledby': `${id}-group-${g}`,
+        children: [
+          spawn({ className: 'select-group-label', id: `${id}-group-${g}`, role: 'presentation', children: group.name }),
+          ...group.options.map(({ option, index }) => drawOption(option, index)),
+        ],
+      }) : group.options.map(({ option, index }) => drawOption(option, index)))),
+    });
+
     const root: HTMLDivElement = spawn<HTMLDivElement>({
       className: classNames(className, 'select', CONSTANT.CLASS_PREFIX),
       'data-open': false,
@@ -192,26 +217,7 @@ export default function Select(props: SelectProps): NurvusElement<HTMLDivElement
       'data-disabled': disabled || undefined,
       ...rest,
       tag: 'div',
-      children: [
-        trigger,
-        spawn({
-          className: 'select-list',
-          role: 'listbox',
-          id: `${id}-list`,
-          'aria-label': label,
-          // mousedown would move focus off the button and close the list before the click lands
-          events: { mousedown: (event: MouseEvent) => event.preventDefault() },
-          children: groups.map((group, g) => (group.name ? spawn({
-            className: 'select-group',
-            role: 'group',
-            'aria-labelledby': `${id}-group-${g}`,
-            children: [
-              spawn({ className: 'select-group-label', id: `${id}-group-${g}`, role: 'presentation', children: group.name }),
-              ...group.options.map(({ option, index }) => drawOption(option, index)),
-            ],
-          }) : group.options.map(({ option, index }) => drawOption(option, index)))),
-        }),
-      ],
+      children: [trigger, listEl],
     });
     return root;
   }, props);

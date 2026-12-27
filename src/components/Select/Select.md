@@ -177,3 +177,97 @@ document.getElementById('app').append(Layout({
   ],
 }));
 ```
+
+### Collisions
+The list stays inside the window, by [Dropdown](#/Components/Dropdown)'s rules, and they need no prop:
+
+- **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside. A list wider than the window is cut to the window's width less 8 at each side, and words that do not fit end in three dots.
+- **Flip.** Where under the button has no room for it, 8 from the foot of the window, and above has more, it opens above the button, 4 from it.
+- **Room.** Where it is taller than the side it took, it is cut to that side's room, never under 120, and scrolls as a long list does.
+
+It is placed each time it opens, before it shows, and again when the window changes size while it is open. Press the button to put four selects at the sides of the window, two under the header and two at the foot, then open each.
+```jsx
+import { Button, Layout, Select } from '@nurvus/ui';
+
+const Demo = () => {
+  const [sides, setSides] = React.useState(false);
+  const at = (place) => (sides ? { position: 'fixed', zIndex: 1200, ...place } : undefined);
+  const options = [
+    { value: 'none', label: 'Does not repeat' },
+    { value: 'daily', label: 'Every day' },
+    { value: 'weekdays', label: 'Every weekday, Monday to Friday' },
+    { value: 'weekly', label: 'Every week' },
+    { value: 'monthly', label: 'Every month' },
+  ];
+  return (
+    <Layout display="flex" itemSpacing={ 16 } style={ { flexWrap: 'wrap' } }>
+      <Button size="small" type="secondary" onClick={ () => setSides(!sides) }>
+        { sides ? 'Put them back' : 'Put them at the sides' }
+      </Button>
+      <span style={ at({ top: 72, left: 8 }) }>
+        <Select id="edge-select-1" label="Left side" placeholder="Left Side" align="end" options={ options } />
+      </span>
+      <span style={ at({ top: 72, right: 8 }) }>
+        <Select id="edge-select-2" label="Right side" placeholder="Right Side" options={ options } />
+      </span>
+      <span style={ at({ bottom: 8, left: 8 }) }>
+        <Select id="edge-select-3" label="Bottom left" placeholder="Bottom Left" align="end" options={ options } />
+      </span>
+      <span style={ at({ bottom: 8, right: 8 }) }>
+        <Select id="edge-select-4" label="Bottom right" placeholder="Bottom Right" options={ options } />
+      </span>
+    </Layout>
+  );
+};
+
+<Demo />
+```
+
+```js respawn
+import { Button, Layout, Select, spawn } from '@nurvus/ui/respawn';
+
+// Each select sits in a span: fixed at a side of the window while they are out, in the row otherwise.
+const places = [{ top: 72, left: 8 }, { top: 72, right: 8 }, { bottom: 8, left: 8 }, { bottom: 8, right: 8 }];
+const selects = [
+  ['edge-select-1', 'Left side', 'Left Side', 'end'],
+  ['edge-select-2', 'Right side', 'Right Side', 'start'],
+  ['edge-select-3', 'Bottom left', 'Bottom Left', 'end'],
+  ['edge-select-4', 'Bottom right', 'Bottom Right', 'start'],
+];
+const spans = selects.map(([id, label, placeholder, align]) => spawn({
+  tag: 'span',
+  children: Select({
+    id,
+    label,
+    placeholder,
+    align,
+    options: [
+      { value: 'none', label: 'Does not repeat' },
+      { value: 'daily', label: 'Every day' },
+      { value: 'weekdays', label: 'Every weekday, Monday to Friday' },
+      { value: 'weekly', label: 'Every week' },
+      { value: 'monthly', label: 'Every month' },
+    ],
+  }),
+}));
+
+let sides = false;
+let toggle = Button({ size: 'small', type: 'secondary', onClick: move, children: 'Put them at the sides' });
+function move() {
+  sides = !sides;
+  spans.forEach((span, i) => {
+    span.removeAttribute('style');
+    if (sides) Object.assign(span.style, { position: 'fixed', zIndex: 1200 }, Object.fromEntries(Object.entries(places[i]).map(([side, px]) => [side, `${px}px`])));
+  });
+  toggle = toggle.update({ children: sides ? 'Put them back' : 'Put them at the sides' });
+}
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  itemSpacing: 16,
+  style: { flexWrap: 'wrap' },
+  children: [toggle, ...spans],
+}));
+```
+
+The window is what it is kept inside: a box that clips what passes it (`overflow: hidden`) still clips a list, so give such a box the room. It is not placed again while the page scrolls under it: it stays with its button.

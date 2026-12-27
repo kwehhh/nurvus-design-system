@@ -4,6 +4,7 @@ import CONSTANT from '../../constants';
 import Button, { ButtonSize, ButtonType } from '../Button/Button';
 import Menu, { MenuItem, MenuSection } from '../Menu/Menu';
 import { focusItem, triggerKey } from '../../dropdown';
+import { placePopup, followWindow } from '../../popup';
 import './Dropdown.scss';
 
 export interface DropdownProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect'> {
@@ -32,7 +33,9 @@ export interface DropdownProps extends Omit<React.HTMLAttributes<HTMLDivElement>
  * A click, Enter, Space or ↓ opens it on its first item, ↑ on its last; inside,
  * the Menu's keys work (↑ ↓ Home End, type a letter); choosing an action runs
  * it, closes the menu and puts focus back on the button; Esc does the same
- * without choosing; Tab or a click outside closes it.
+ * without choosing; Tab or a click outside closes it. The menu stays inside
+ * the window: it shifts along a side it would pass, and opens above the button
+ * where under it has no room.
  */
 export default function Dropdown({
   label,
@@ -49,6 +52,7 @@ export default function Dropdown({
   const [open, setOpen] = React.useState(false);
   const root = React.useRef<HTMLDivElement>(null);
   const button = React.useRef<HTMLButtonElement>(null);
+  const popup = React.useRef<HTMLDivElement>(null);
   const pending = React.useRef<'first' | 'last' | null>(null);
 
   // Focus goes into the menu once it shows.
@@ -64,7 +68,10 @@ export default function Dropdown({
     return () => document.removeEventListener('mousedown', away);
   }, [open]);
 
-  const show = (which: 'first' | 'last') => { pending.current = which; setOpen(true); };
+  // Collisions: placed for where the button is now, before it shows; again when the window changes size while it is open.
+  React.useEffect(() => (open ? followWindow(root.current, popup.current) : undefined), [open]);
+
+  const show = (which: 'first' | 'last') => { placePopup(root.current, popup.current); pending.current = which; setOpen(true); };
   const close = (refocus: boolean) => { setOpen(false); if (refocus && button.current) button.current.focus(); };
 
   // Choosing an action runs it, then closes the menu with focus on the button.
@@ -102,7 +109,7 @@ export default function Dropdown({
         { label }
         <span className="dropdown-chevron" aria-hidden="true" />
       </Button>
-      <div className="dropdown-popup">
+      <div className="dropdown-popup" ref={ popup }>
         <Menu kind="actions" id={ `${id}-menu` } aria-labelledby={ `${id}-button` } sections={ groups } />
       </div>
     </div>

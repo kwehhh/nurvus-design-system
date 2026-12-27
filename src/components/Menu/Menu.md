@@ -188,6 +188,8 @@ import { Layout, Menu } from '@nurvus/ui';
 
 ### Actions
 Items with `onSelect` and no `href`: a menu of commands. Tab reaches it once (the item you were last on), then ↑ ↓ move and typing a letter jumps to the next item that starts with it. A disabled item stays in the list, so people still find it, but does nothing.
+
+**A Menu has no popup of its own:** it is a list, drawn where it is put, so it has nothing to keep inside the window. Opened from a button it is a [Dropdown](#/Components/Dropdown), whose popup holds this Menu and stays inside the window by itself: it shifts along a side it would pass and opens above its button where under it has no room (Dropdown › Collisions).
 ```jsx
 import { Layout, Menu, Text } from '@nurvus/ui';
 

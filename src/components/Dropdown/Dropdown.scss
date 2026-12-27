@@ -39,7 +39,8 @@ $dropdown-ease: $motion-dropdown-show-easing;
     top: calc(100% + var(--space--4));
     left: 0;
     min-width: max(100%, 12rem);
-    max-width: 20rem;
+    // 20rem, or the window's width less 8 at each side where that is less (src/popup.ts sets --popup-width).
+    max-width: min(20rem, var(--popup-width, 20rem));
     padding: var(--space--4);
     border: 1px solid var(--nv-border);
     border-radius: corner(0.625rem);
@@ -51,10 +52,19 @@ $dropdown-ease: $motion-dropdown-show-easing;
     // (motion.json: dropdown). Closed, this is where it leaves to, in the leaving time.
     transform: scale($motion-dropdown-show-from-scale);
     transform-origin: top left;
+    // Collisions (src/popup.ts): it moves along the window's width to stay 8 inside it. Its own property, so the
+    // growing above is untouched.
+    translate: var(--popup-shift-x, 0px) 0;
     transition: opacity $motion-dropdown-hide-duration $motion-dropdown-hide-easing, transform $motion-dropdown-hide-duration $motion-dropdown-hide-easing, visibility 0s $motion-dropdown-hide-duration;
   }
 
   &[data-align="end"] .dropdown-popup { left: auto; right: 0; transform-origin: top right; }
+
+  // Collisions: above the button where under it has no room in the window and above has more; it still grows from
+  // the corner it hangs from. Taller than the side it took, it is cut to that side's room and scrolls.
+  .dropdown-popup[data-side="top"] { top: auto; bottom: calc(100% + var(--space--4)); transform-origin: bottom left; }
+  &[data-align="end"] .dropdown-popup[data-side="top"] { transform-origin: bottom right; }
+  .dropdown-popup[data-cut] { max-height: var(--popup-room); overflow-y: auto; }
 
   &[data-open="true"] .dropdown-popup {
     opacity: 1;

@@ -121,3 +121,93 @@ import { Dropdown, Icon } from '@nurvus/ui';
   />
 </div>
 ```
+
+### Collisions
+The menu stays inside the window. There are three rules, and they need no prop:
+
+- **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside. `align` still says which edge of the button it hangs from where there is room.
+- **Flip.** Where under the button has no room for it, 8 from the foot of the window, and above has more, it opens above the button, 4 from it, and grows from the corner it hangs from there.
+- **Room.** Where it is taller than the side it took, it is cut to that side's room and scrolls, so its last action can still be reached. It is never cut under 120, about three rows.
+
+It is placed each time it opens, before it shows, so a button that has moved is taken as it is; and again when the window changes size while it is open. The 8 is the padding, [Tooltip](#/Components/Tooltip)'s own: the two share one rule (`src/popupFit.ts`, on `src/tooltipFit.ts`). Press the button to put four menus at the sides of the window, two under the header and two at the foot, then open each.
+```jsx
+import { Button, Dropdown, Layout } from '@nurvus/ui';
+
+const Demo = () => {
+  const [sides, setSides] = React.useState(false);
+  const at = (place) => (sides ? { position: 'fixed', zIndex: 1200, ...place } : undefined);
+  const items = [
+    { label: 'Share with the Team', onSelect: () => {} },
+    { label: 'Download', onSelect: () => {} },
+    { label: 'Archive', onSelect: () => {} },
+  ];
+  return (
+    <Layout display="flex" itemSpacing={ 16 } style={ { flexWrap: 'wrap' } }>
+      <Button size="small" type="secondary" onClick={ () => setSides(!sides) }>
+        { sides ? 'Put them back' : 'Put them at the sides' }
+      </Button>
+      <span style={ at({ top: 72, left: 8 }) }>
+        <Dropdown id="edge-menu-1" size="small" label="Left Side" align="end" items={ items } />
+      </span>
+      <span style={ at({ top: 72, right: 8 }) }>
+        <Dropdown id="edge-menu-2" size="small" label="Right Side" items={ items } />
+      </span>
+      <span style={ at({ bottom: 8, left: 8 }) }>
+        <Dropdown id="edge-menu-3" size="small" label="Bottom Left" align="end" items={ items } />
+      </span>
+      <span style={ at({ bottom: 8, right: 8 }) }>
+        <Dropdown id="edge-menu-4" size="small" label="Bottom Right" items={ items } />
+      </span>
+    </Layout>
+  );
+};
+
+<Demo />
+```
+
+```js respawn
+import { Button, Dropdown, Layout, spawn } from '@nurvus/ui/respawn';
+
+// Each menu sits in a span: fixed at a side of the window while they are out, in the row otherwise.
+const places = [{ top: 72, left: 8 }, { top: 72, right: 8 }, { bottom: 8, left: 8 }, { bottom: 8, right: 8 }];
+const menus = [
+  ['edge-menu-1', 'Left Side', 'end'],
+  ['edge-menu-2', 'Right Side', 'start'],
+  ['edge-menu-3', 'Bottom Left', 'end'],
+  ['edge-menu-4', 'Bottom Right', 'start'],
+];
+const spans = menus.map(([id, label, align]) => spawn({
+  tag: 'span',
+  children: Dropdown({
+    id,
+    size: 'small',
+    label,
+    align,
+    items: [
+      { label: 'Share with the Team', onSelect: () => {} },
+      { label: 'Download', onSelect: () => {} },
+      { label: 'Archive', onSelect: () => {} },
+    ],
+  }),
+}));
+
+let sides = false;
+let toggle = Button({ size: 'small', type: 'secondary', onClick: move, children: 'Put them at the sides' });
+function move() {
+  sides = !sides;
+  spans.forEach((span, i) => {
+    span.removeAttribute('style');
+    if (sides) Object.assign(span.style, { position: 'fixed', zIndex: 1200 }, Object.fromEntries(Object.entries(places[i]).map(([side, px]) => [side, `${px}px`])));
+  });
+  toggle = toggle.update({ children: sides ? 'Put them back' : 'Put them at the sides' });
+}
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  itemSpacing: 16,
+  style: { flexWrap: 'wrap' },
+  children: [toggle, ...spans],
+}));
+```
+
+The window is what it is kept inside: a box that clips what passes it (`overflow: hidden`) still clips a menu, so give such a box the room. It is not placed again while the page scrolls under it: it stays with its button.

@@ -2,6 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import { groupOptions, selectKey, matchOption, typeahead, isPrintable, SelectAction } from '../../select';
+import { placePopup, followWindow } from '../../popup';
 import './Select.scss';
 
 export interface SelectOption {
@@ -63,7 +64,9 @@ export interface SelectProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
  * Pick one value from a list: a button that opens a list of options (the
  * WAI-ARIA select-only combobox). Focus stays on the button: ↓ ↑ move, Home
  * and End jump, typing finds an option by its first letters, Enter or Space
- * picks, Esc closes. Options can be grouped, and drawn your own way.
+ * picks, Esc closes. Options can be grouped, and drawn your own way. The list
+ * stays inside the window: it shifts along a side it would pass, and opens
+ * above the button where under it has no room.
  */
 export default function Select({
   options = [],
@@ -85,11 +88,16 @@ export default function Select({
   const [inner, setInner] = React.useState(defaultValue);
   const chosen = value !== undefined ? value : inner;
   const selected = ordered.findIndex((o) => o.value === chosen);
-  const [open, setOpen] = React.useState(false);
+  const [open, setShown] = React.useState(false);
   const [active, setActive] = React.useState(-1);
+  const root = React.useRef<HTMLDivElement>(null);
   const typed = React.useRef(typeahead());
   const list = React.useRef<HTMLDivElement>(null);
   const optionId = (index: number) => `${id}-option-${index}`;
+
+  // Collisions: placed for where the button is now, before it shows; again when the window changes size while it is open.
+  const setOpen = (next: boolean) => { if (next && !open) placePopup(root.current, list.current); setShown(next); };
+  React.useEffect(() => (open ? followWindow(root.current, list.current) : undefined), [open]);
 
   // Keep the active option in view as the keys move through a long list.
   React.useEffect(() => {
@@ -162,6 +170,7 @@ export default function Select({
 
   return (
     <div
+      ref={ root }
       className={ classNames(className, 'select', CONSTANT.CLASS_PREFIX) }
       data-open={ open }
       data-align={ align }

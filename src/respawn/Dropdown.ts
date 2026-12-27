@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { focusItem, triggerKey } from '../dropdown';
+import { placePopup, followWindow } from '../popup';
 import Button, { ButtonSize, ButtonType } from './Button';
 import Menu, { MenuItem, MenuSection } from './Menu';
 import { spawn, Child, ElementProps } from './spawn';
@@ -37,8 +38,13 @@ export default function Dropdown(props: DropdownProps): NurvusElement<HTMLDivEle
     let open = false;
     let root: HTMLDivElement;
     let button: HTMLButtonElement;
+    let popup: HTMLDivElement;
+    let unfollow = () => {};
     const away = (event: MouseEvent) => { if (!root.contains(event.target as Node)) set(false); };
     function set(next: boolean, which?: 'first' | 'last', refocus = false) {
+      // Collisions: placed for where the button is now, before it shows; again when the window changes size.
+      unfollow();
+      if (next) { placePopup(root, popup); unfollow = followWindow(root, popup); } else unfollow = () => {};
       open = next;
       root.setAttribute('data-open', String(open));
       button.setAttribute('aria-expanded', String(open));
@@ -72,6 +78,7 @@ export default function Dropdown(props: DropdownProps): NurvusElement<HTMLDivEle
       },
       children: [label, spawn({ tag: 'span', className: 'dropdown-chevron', 'aria-hidden': true })],
     });
+    popup = spawn<HTMLDivElement>({ className: 'dropdown-popup', children: Menu({ kind: 'actions', id: `${id}-menu`, 'aria-labelledby': `${id}-button`, sections: groups }) });
     const { events, ...others } = rest;
     root = spawn<HTMLDivElement>({
       className: classNames(className, 'dropdown', CONSTANT.CLASS_PREFIX),
@@ -83,7 +90,7 @@ export default function Dropdown(props: DropdownProps): NurvusElement<HTMLDivEle
         keydown: (event: KeyboardEvent) => { if (event.key === 'Escape' && open) { event.preventDefault(); set(false, undefined, true); } },
         focusout: (event: FocusEvent) => { if (open && !root.contains(event.relatedTarget as Node)) set(false); },
       },
-      children: [button, spawn({ className: 'dropdown-popup', children: Menu({ kind: 'actions', id: `${id}-menu`, 'aria-labelledby': `${id}-button`, sections: groups }) })],
+      children: [button, popup],
     });
     return root;
   }, props);
