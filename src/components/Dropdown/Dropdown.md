@@ -123,13 +123,13 @@ import { Dropdown, Icon } from '@nurvus/ui';
 ```
 
 ### Collisions
-The menu stays inside the window. There are three rules, and they need no prop:
+The menu stays inside the window, by the rules every floating part keeps ([How Floating Parts Are Placed](#/Patterns/Grow%20from%20the%20button#floating-parts)). There are three, and they need no prop:
 
 - **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside. `align` still says which edge of the button it hangs from where there is room.
 - **Flip.** Where under the button has no room for it, 8 from the foot of the window, and above has more, it opens above the button, 4 from it, and grows from the corner it hangs from there.
 - **Room.** Where it is taller than the side it took, it is cut to that side's room and scrolls, so its last action can still be reached. It is never cut under 120, about three rows.
 
-It is placed each time it opens, before it shows, so a button that has moved is taken as it is; and again while it is open: when the window changes size, and as the page (or a box its button is in) scrolls, so a menu that opened under its button goes above it once the button nears the foot of the window. The 8 is the padding, [Tooltip](#/Components/Tooltip)'s own: the two share one rule (`src/popupFit.ts`, on `src/tooltipFit.ts`). Press the button to put four menus at the sides of the window, two under the header and two at the foot, then open each.
+It is placed each time it opens, before it shows, so a button that has moved is taken as it is; and again while it is open in any frame its button has moved: the window changes size, the page (or a box its button is in) scrolls, so a menu that opened under its button goes above it once the button nears the foot of the window. The 8 is the padding, the same for a [Tooltip](#/Components/Tooltip), a [Select](#/Components/Select), a [DateField](#/Components/DateField)'s calendar and a [TimeField](#/Components/TimeField)'s list: one file holds the rules for all of them (`src/floatFit.ts`). Press the button to put four menus at the sides of the window, two under the header and two at the foot, then open each.
 ```jsx
 import { Button, Dropdown, Layout } from '@nurvus/ui';
 

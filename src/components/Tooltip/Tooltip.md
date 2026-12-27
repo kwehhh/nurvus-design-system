@@ -36,12 +36,12 @@ import { Button, Layout, Tooltip } from '@nurvus/ui';
 Screen readers hear both lines, one after the other, after the control's name: "Remind, button. Remind Patty now. Hold, or press ↓, to add a note."
 
 ### Collisions
-A tooltip stays inside the window. There are two rules, and they need no prop:
+A tooltip stays inside the window, by the rules every floating part keeps ([How Floating Parts Are Placed](#/Patterns/Grow%20from%20the%20button#floating-parts)). Two of them apply to it, and they need no prop:
 
 - **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside. A tooltip wider than the window starts 8 from the left, so its first words are the ones on screen.
 - **Flip.** Where the side asked for (`placement`) has no room for it, 8 from the top or the foot of the window, and the other side has more, it takes the other side.
 
-It is measured each time it opens, so a control that has moved, or a window that has changed size, is taken as it is. The 8 is the padding, the same step as the gap between the control and its tooltip. Press the button to put four controls at the sides of the window, two under the header and two at the foot, then point at each.
+It is placed each time it opens, before it shows, so a control that has moved, or a window that has changed size, is taken as it is; and again while it is open in any frame its control has moved, so a tooltip shown by the keyboard takes the other side once the page has scrolled its control to the foot of the window. It is never cut: a label has nothing to scroll to. The 8 is the padding, the same step as the gap between the control and its tooltip. Press the button to put four controls at the sides of the window, two under the header and two at the foot, then point at each.
 ```jsx
 import { Button, Icon, Layout, Tooltip } from '@nurvus/ui';
 

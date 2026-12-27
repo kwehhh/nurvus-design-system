@@ -1,5 +1,6 @@
 import React from 'react';
 import motion from '../../../src/styles/motion.json';
+import { FLOATS, FLOAT_PADDING, FLOAT_MIN_ROOM } from '../../../src/floatFit';
 import Example from '../examples/Example';
 import { href } from '../router';
 import './Guides.scss';
@@ -7,7 +8,8 @@ import './Patterns.scss';
 
 // Four patterns that are mostly motion, each with a part of the library behind it: Copy field (CopyField), Expand from
 // origin (Modal openFrom, expandFrom), Float up (useFloatUp, floatUp) and Grow from the button (Dropdown, the
-// nurvus-pop classes). Every number on these pages is read from src/styles/motion.json, the one copy.
+// nurvus-pop classes). Every number on these pages is read from src/styles/motion.json, the one copy; where a floating
+// part goes is read from src/floatFit.ts, the one copy of those.
 
 const s = (ms) => `${ms / 1000}s`;
 const curve = (easing) => (Array.isArray(easing) ? `cubic-bezier(${easing.join(', ')})` : easing);
@@ -312,6 +314,38 @@ function Pops() {
 
 <Pops />`;
 
+// How Floating Parts Are Placed: each part's own numbers, read from src/floatFit.ts (FLOATS).
+const FLOAT_PARTS = [
+  ['Tooltip', 'Tooltip', FLOATS.tooltip, 'The side and the edge are its placement and align props. A label has nothing to scroll to.'],
+  ['Dropdown', 'Dropdown', FLOATS.dropdown, 'Its align prop picks the edge of the button.'],
+  ['Select', 'Select', FLOATS.select, 'A list wider than the window wraps its long options.'],
+  ['DateField', 'DateField', FLOATS.calendar, 'The calendar. Fixed to the window, so a scrolling pane does not clip it.'],
+  ['TimeField', 'TimeField', FLOATS.times, 'The list of times, from 640 wide; under that it is in a Sheet. At least as wide as its field.'],
+];
+const EDGE = { start: 'its start edge', center: 'its middle', end: 'its end edge' };
+
+function FloatParts() {
+  return (
+    <div className="dx-table-scroll gd-tiers-box">
+      <table className="gd-tiers" id="float-parts">
+        <thead><tr><th>Part</th><th>Gap</th><th>Opens</th><th>Lines up with</th><th>Cut to the room</th><th>Notes</th></tr></thead>
+        <tbody>
+          { FLOAT_PARTS.map(([name, page, rules, note]) => (
+            <tr key={ name }>
+              <td><strong><a href={ href('Components', page) }>{ name }</a></strong></td>
+              <td className="gd-value">{ rules.gap }</td>
+              <td className="gd-value">{ rules.side === 'top' ? 'above' : 'under' }</td>
+              <td className="gd-value">{ EDGE[rules.align] }</td>
+              <td className="gd-value">{ rules.cut ? 'yes' : 'no' }</td>
+              <td className="gd-use">{ note }</td>
+            </tr>
+          )) }
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function PopFromButton() {
   const { show, hide } = motion.dropdown;
   const tip = motion.tooltip.show;
@@ -333,10 +367,30 @@ export function PopFromButton() {
         <li><strong>From the button.</strong> The popup grows from the point on its edge nearest the button: its top left corner when it hangs under the button&apos;s left edge, top right when it lines up with the right, a bottom corner when it stands over the button.</li>
         <li><strong>{ pct(show.from.scale) }, not smaller.</strong> Far enough to see where it came from; near enough that its words never look like they zoom.</li>
         <li><strong>It leaves as it came.</strong> A popup that opens with motion and vanishes without it reads as a fault. Keep it on the page for the { s(hide.ms) } it takes.</li>
-        <li><strong>Its place never changes.</strong> Only its drawn size does, so it is laid out, and can be measured, as if it were whole.</li>
+        <li><strong>Growing does not move it.</strong> Only its drawn size changes, so it is laid out, and can be measured, as if it were whole. Where it is laid out is the next section.</li>
         <li><strong>Not a <a href={ href('Components', 'Tooltip') }>Tooltip</a>.</strong> A tooltip is a label, not a panel: it keeps its own { Math.abs(tip.from.translatePx) }px slide in { s(tip.ms) }, and never grows.</li>
         <li><strong>Not a <a href={ href('Components', 'Modal') }>Modal</a> or a <a href={ href('Components', 'Sheet') }>Sheet</a>.</strong> Those belong to the page, not to a button, and have their own motion.</li>
       </ul>
+
+      <h2 className="gd-h2" id="floating-parts">How Floating Parts Are Placed</h2>
+      <p className="gd-p">
+        Everything that opens beside a control is placed by the same three rules, from one file, so no part has a
+        rule of its own to forget: a tooltip, a menu, a list, a calendar. A part gives only its own numbers. None of
+        the rules needs a prop.
+      </p>
+      <ul className="gd-list">
+        <li><strong>Shift.</strong> Where it would pass the left or right side of the window, it moves along until it ends { FLOAT_PADDING } inside. Its edge still follows the control where there is room.</li>
+        <li><strong>Flip.</strong> Where the side it opens on has no room for it, { FLOAT_PADDING } from that edge of the window, and the other side has more, it takes the other side of the control, at the same gap.</li>
+        <li><strong>Room.</strong> Where it is taller than the side it took, it is cut to that side&apos;s room and scrolls, so its last row can still be reached. It is never cut under { FLOAT_MIN_ROOM }, about three rows. A tooltip is never cut.</li>
+        <li><strong>Before it shows, and while it is open.</strong> It is placed each time it opens, before it is seen, so it never opens in the wrong place. Open, it is placed again in any frame its control has moved: the window changes size, the page or a box the control is in scrolls, the layout shifts above it. Its own scrolling places nothing, and a cut list keeps where it was scrolled to.</li>
+        <li><strong>The window is what it is kept inside.</strong> A box that clips what passes it (<code>overflow: hidden</code>) still clips a tooltip, a menu and a list, which sit beside their control in the page: give such a box the room. A calendar and a list of times are fixed to the window, above the page, and are not clipped.</li>
+      </ul>
+      <FloatParts />
+      <p className="gd-p">
+        In <code>@nurvus/native</code> a Select&apos;s list, a Tooltip and a Heatmap&apos;s bubble keep the same rules
+        with the same numbers, counted inside the screen&apos;s safe area. A DateField and a TimeField open in a Sheet
+        there, so there is nothing to place. Each part&apos;s page has a Collisions example to try them.
+      </p>
 
       <h2 className="gd-h2">Measurements</h2>
       <Measures rows={ [

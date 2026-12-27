@@ -87,32 +87,71 @@ let day = '';
 document.getElementById('app').append(DateField({ label: 'Finish by', value: day, min: ymd(today), onChange: (next) => { day = next; }, style: { maxWidth: 280 } }));
 ```
 
-### It Stays in the Window
-A field at the end of a row, or in a narrow window, has less room to its right than the month is wide (278). The calendar then moves left until the whole month shows, 8 from the window's edge, and never starts less than 8 from the left: a month cut off at the edge hides the days someone came to pick, and a window cannot be scrolled sideways to reach them. With room to spare it keeps its left edge on the field's.
+### Collisions
+The calendar stays inside the window, by the rules every floating part keeps ([How Floating Parts Are Placed](#/Patterns/Grow%20from%20the%20button#floating-parts)), and they need no prop:
+
+- **Shift.** A field at the end of a row, or in a narrow window, has less room to its right than the month is wide (278). The calendar then moves left until the whole month shows, 8 from the window's side, and never starts less than 8 from the left: a month cut off at the side hides the days someone came to pick, and a window cannot be scrolled sideways to reach them. With room it keeps its left edge on the field's.
+- **Flip.** Where under the field has no room for the month, 8 from the foot of the window, and above has more, it opens above the field, 4 from it.
+- **Room.** In a window too short for a month on either side, it is cut to the room on the side it took, never under 120, and scrolls, so every day can still be reached.
+
+It is placed as it opens, and again while it is open in any frame the field has moved: the window changes size, the page or a pane the field is in scrolls. It is fixed to the window, above the page, so a scrolling pane does not clip it. Press the button to put four fields at the sides of the window, two under the header and two at the foot, then open each.
 ```jsx
 import React from 'react';
-import { DateField, Layout } from '@nurvus/ui';
+import { Button, DateField, Layout } from '@nurvus/ui';
 
-const Due = () => {
-  const [day, setDay] = React.useState('2026-12-24');
+const Demo = () => {
+  const [sides, setSides] = React.useState(false);
+  const [values, setValues] = React.useState(['2026-12-24', '2026-12-24', '2026-12-24', '2026-12-24']);
+  const at = (place) => (sides ? { position: 'fixed', zIndex: 1200, ...place } : undefined);
+  const field = (n, label, place) => (
+    <span id={ `edge-date-${n}` } style={ at(place) }>
+      <DateField label={ label } size="small" value={ values[n - 1] } onChange={ (next) => setValues(values.map((was, i) => (i === n - 1 ? next : was))) } style={ { width: 176 } } />
+    </span>
+  );
   return (
-    <Layout display="flex" justifyContent="flex-end">
-      <DateField label="Due date" value={ day } onChange={ setDay } style={ { width: 176 } } />
+    <Layout display="flex" itemSpacing={ 16 } style={ { flexWrap: 'wrap', alignItems: 'flex-end' } }>
+      <Button size="small" type="secondary" onClick={ () => setSides(!sides) }>
+        { sides ? 'Put them back' : 'Put them at the sides' }
+      </Button>
+      { field(1, 'Left Side', { top: 72, left: 8 }) }
+      { field(2, 'Right Side', { top: 72, right: 8 }) }
+      { field(3, 'Bottom Left', { bottom: 8, left: 8 }) }
+      { field(4, 'Bottom Right', { bottom: 8, right: 8 }) }
     </Layout>
   );
 };
-<Due />
+
+<Demo />
 ```
 
 ```js respawn
-import { DateField, Layout } from '@nurvus/ui/respawn';
+import { Button, DateField, Layout, spawn } from '@nurvus/ui/respawn';
 
-// The field keeps the day itself; onChange(day) hands it to the app.
-let day = '2026-12-24';
+// Each field sits in a span: fixed at a side of the window while they are out, in the row otherwise.
+const places = [{ top: 72, left: 8 }, { top: 72, right: 8 }, { bottom: 8, left: 8 }, { bottom: 8, right: 8 }];
+const labels = ['Left Side', 'Right Side', 'Bottom Left', 'Bottom Right'];
+const spans = labels.map((label, i) => spawn({
+  tag: 'span',
+  id: `edge-date-${i + 1}`,
+  children: DateField({ label, size: 'small', value: '2026-12-24', style: { width: 176 } }),
+}));
+
+let sides = false;
+let toggle = Button({ size: 'small', type: 'secondary', onClick: move, children: 'Put them at the sides' });
+function move() {
+  sides = !sides;
+  spans.forEach((span, i) => {
+    span.removeAttribute('style');
+    if (sides) Object.assign(span.style, { position: 'fixed', zIndex: 1200 }, Object.fromEntries(Object.entries(places[i]).map(([side, px]) => [side, `${px}px`])));
+  });
+  toggle = toggle.update({ children: sides ? 'Put them back' : 'Put them at the sides' });
+}
+
 document.getElementById('app').append(Layout({
   display: 'flex',
-  justifyContent: 'flex-end',
-  children: DateField({ label: "Due date", value: day, onChange: (next) => { day = next; }, style: { width: 176 } }),
+  itemSpacing: 16,
+  style: { flexWrap: 'wrap', alignItems: 'flex-end' },
+  children: [toggle, ...spans],
 }));
 ```
 

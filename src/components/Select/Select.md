@@ -179,13 +179,13 @@ document.getElementById('app').append(Layout({
 ```
 
 ### Collisions
-The list stays inside the window, by [Dropdown](#/Components/Dropdown)'s rules, and they need no prop:
+The list stays inside the window, by the rules every floating part keeps ([How Floating Parts Are Placed](#/Patterns/Grow%20from%20the%20button#floating-parts)), and they need no prop:
 
 - **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside. A list wider than the window is kept to the window's width less 8 at each side, and an option that does not fit on one line goes onto a second: every word of a choice shows, since it is read before it is picked.
 - **Flip.** Where under the button has no room for it, 8 from the foot of the window, and above has more, it opens above the button, 4 from it.
 - **Room.** Where it is taller than the side it took, it is cut to that side's room, never under 120, and scrolls as a long list does.
 
-It is placed each time it opens, before it shows, and again while it is open: when the window changes size, and as the page (or a box its button is in) scrolls, so a list that opened under its button goes above it once the button nears the foot of the window. Press the button to put four selects at the sides of the window, two under the header and two at the foot, then open each. On a phone the third option is wider than the window, and takes two lines.
+It is placed each time it opens, before it shows, and again while it is open in any frame its button has moved: the window changes size, the page (or a box its button is in) scrolls, so a list that opened under its button goes above it once the button nears the foot of the window. Press the button to put four selects at the sides of the window, two under the header and two at the foot, then open each. On a phone the third option is wider than the window, and takes two lines.
 ```jsx
 import { Button, Layout, Select } from '@nurvus/ui';
 

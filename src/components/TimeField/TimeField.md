@@ -112,5 +112,73 @@ The clock is a button: it opens NURVUS's list of times, not the browser's. The b
 - **How it writes a time.** In the reader's own clock, as the phone app writes it: "9:00 AM" in the US, "9:00" in most of Europe. The field itself is drawn by the browser, which puts a zero in front ("09:00 AM") and gives a page no way to change it. Chrome and Safari draw the field in the computer's own clock, so on a Mac set to 24-hour time an American page's field says 14:30 where its language says 2:30 PM: the list measures the field's clock as it opens, and writes 14:30 too.
 - **The keys.** Alt+↓ on the field opens it from the keyboard (the browser's own key for its picker). ↑ ↓ move, Page Up and Page Down by seven, Home and End go to the ends, typing a time's first figures finds it, Enter takes one, Escape closes it; the focus goes back to the field. Tab leaves it and closes it. A screen reader hears a list of times named by the field, each time, and which is chosen. Typing in the field stays the first way: the list is extra.
 
+### Collisions
+From 640 wide the list of times stays inside the window, by the rules every floating part keeps ([How Floating Parts Are Placed](#/Patterns/Grow%20from%20the%20button#floating-parts)), and they need no prop:
+
+- **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside.
+- **Flip.** Where under the field has no room for its seven rows, 8 from the foot of the window, and above has more, it opens above the field, 4 from it.
+- **Room.** In a window too short for seven rows on either side, it is cut to the room on the side it took, never under 120, and scrolls as it always does.
+
+It is placed as it opens, and again while it is open in any frame the field has moved: the window changes size, the page or a pane the field is in scrolls. It is fixed to the window, above the page, so a scrolling pane does not clip it. Under 640 wide it is in a Sheet, which has its own place, so there is nothing to keep inside. Press the button to put four fields at the sides of the window, two under the header and two at the foot, then open each from its clock.
+```jsx
+import React from 'react';
+import { Button, TimeField, Layout } from '@nurvus/ui';
+
+const Demo = () => {
+  const [sides, setSides] = React.useState(false);
+  const [values, setValues] = React.useState(['09:00', '09:00', '09:00', '09:00']);
+  const at = (place) => (sides ? { position: 'fixed', zIndex: 1200, ...place } : undefined);
+  const field = (n, label, place) => (
+    <span id={ `edge-time-${n}` } style={ at(place) }>
+      <TimeField label={ label } size="small" value={ values[n - 1] } onChange={ (next) => setValues(values.map((was, i) => (i === n - 1 ? next : was))) } style={ { width: 176 } } />
+    </span>
+  );
+  return (
+    <Layout display="flex" itemSpacing={ 16 } style={ { flexWrap: 'wrap', alignItems: 'flex-end' } }>
+      <Button size="small" type="secondary" onClick={ () => setSides(!sides) }>
+        { sides ? 'Put them back' : 'Put them at the sides' }
+      </Button>
+      { field(1, 'Left Side', { top: 72, left: 8 }) }
+      { field(2, 'Right Side', { top: 72, right: 8 }) }
+      { field(3, 'Bottom Left', { bottom: 8, left: 8 }) }
+      { field(4, 'Bottom Right', { bottom: 8, right: 8 }) }
+    </Layout>
+  );
+};
+
+<Demo />
+```
+
+```js respawn
+import { Button, TimeField, Layout, spawn } from '@nurvus/ui/respawn';
+
+// Each field sits in a span: fixed at a side of the window while they are out, in the row otherwise.
+const places = [{ top: 72, left: 8 }, { top: 72, right: 8 }, { bottom: 8, left: 8 }, { bottom: 8, right: 8 }];
+const labels = ['Left Side', 'Right Side', 'Bottom Left', 'Bottom Right'];
+const spans = labels.map((label, i) => spawn({
+  tag: 'span',
+  id: `edge-time-${i + 1}`,
+  children: TimeField({ label, size: 'small', value: '09:00', style: { width: 176 } }),
+}));
+
+let sides = false;
+let toggle = Button({ size: 'small', type: 'secondary', onClick: move, children: 'Put them at the sides' });
+function move() {
+  sides = !sides;
+  spans.forEach((span, i) => {
+    span.removeAttribute('style');
+    if (sides) Object.assign(span.style, { position: 'fixed', zIndex: 1200 }, Object.fromEntries(Object.entries(places[i]).map(([side, px]) => [side, `${px}px`])));
+  });
+  toggle = toggle.update({ children: sides ? 'Put them back' : 'Put them at the sides' });
+}
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  itemSpacing: 16,
+  style: { flexWrap: 'wrap', alignItems: 'flex-end' },
+  children: [toggle, ...spans],
+}));
+```
+
 ### On a Phone
 In `@nurvus/native` the field is the same box, with the time in the phone's own clock, written as its list writes it ("9:00 AM", no zero in front: the box said "09:00 AM" over the list's "9:00 AM" until 21 Dec 2026). A press opens NURVUS's list of times in a [Sheet](#/Components/Sheet) named by the label: every `step` minutes from `min` to `max`, each row 44 tall to a finger, the chosen time filled with the accent and in the middle of the seven rows that show (or the time nearest now, when none is chosen). A press on a time takes it and closes the sheet. It is NURVUS's own list, not the system's wheel that John's words picture: the same rule as DateField's month grid on a phone, no extra package with native code for an app to install and build, and the same look on every phone. An app that wants the system's wheel can add `@react-native-community/datetimepicker` itself and keep the same `HH:MM` value.
