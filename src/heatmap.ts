@@ -5,6 +5,7 @@
 // John, 15 Dec 2026, of FieldRun's "How busy the next three months are": "this is really helpful.. document on NURVUS
 // also.. reminds me on GITHUB and it was really helpful as well.." (GitHub's contribution graph).
 import { keyboardFocus } from './tooltip';
+import { floatStart, floatShift } from './floatFit';
 
 // The rules with no browser in them (months, shades, names, keys): src/heatmapModel.ts.
 export type { HeatmapMark, HeatmapLegend, HeatmapCell, HeatmapMonth, HeatmapModelInput } from './heatmapModel';
@@ -67,10 +68,11 @@ export function heatmapPointer(root: HTMLElement, choose: (day: string) => void)
     bubble.textContent = cell.dataset.tip || cell.getAttribute('aria-label') || '';
     const box = root.getBoundingClientRect();
     const at = cell.getBoundingClientRect();
-    // Centred over the day, then kept 8 inside the window: the bubble starts where the tooltip is put (data-align="start").
+    // Centred over the day, then kept 8 inside the window (every floating part's shift, src/floatFit.ts): the bubble starts where the tooltip is put (data-align="start").
     const width = bubble.offsetWidth;
     const view = document.documentElement.clientWidth || window.innerWidth;
-    const left = Math.max(8, Math.min(at.left + at.width / 2 - width / 2, view - 8 - width));
+    const start = floatStart(at.left, at.right, width, 'center');
+    const left = start + floatShift(start, width, view);
     tip.style.left = `${Math.round(left - box.left)}px`;
     tip.style.top = `${Math.round(at.top - box.top)}px`;
     tip.dataset.open = 'true';

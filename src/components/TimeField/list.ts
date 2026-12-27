@@ -14,11 +14,16 @@
 // by seven, Home and End to the ends, typing finds a time by its first figures, Enter (or a click) takes one, Escape
 // closes it; the focus goes back to the field. Tab out of the dropdown closes it.
 //
-// The dropdown is fixed to the window and placed again in any frame the field has moved in, in the top layer where the
-// browser has the Popover API, as DateField's calendar (a form in a scrolling pane would cut an absolute one off).
+// The dropdown is fixed to the window, in the top layer where the browser has the Popover API, as DateField's calendar
+// (a form in a scrolling pane would cut an absolute one off). It is placed by the one placer of everything that floats
+// (src/float.ts, with the list's own numbers, FLOATS.times): under the field, its left edges lined up and at least as
+// wide; above it where under it has no room and above has more; 8 inside the window's sides; cut to the room on the
+// side it took, never under 120, where the window is too short for seven rows; and placed again in any frame the
+// field has moved in.
 
 import CONSTANT from '../../constants';
 import { isAtLeast } from '../../breakpoints';
+import { FLOATS, placeFloat, followFloat } from '../../float';
 import { matchOption, typeahead, isPrintable } from '../../select';
 import { formatTime, nearestTime, nowOf, parseTime, timeLabel, timeSteps, toHm, type Minutes } from './time';
 
@@ -28,6 +33,9 @@ import { formatTime, nearestTime, nowOf, parseTime, timeLabel, timeSteps, toHm, 
  * what hides it again.
  */
 export type TimeSheet = (list: HTMLElement, label: string, closed: () => void) => () => void;
+
+/** The list's own numbers for the placer: 4 under its field, at least as wide, fixed to the window, cut to the room. */
+const RULES = { ...FLOATS.times, fixed: true, fill: true };
 
 /** The rows that show at once, as the phone's list: the chosen time in the middle of seven. */
 const ROWS = 7;
@@ -44,7 +52,7 @@ interface Opened {
   hide: (() => void) | null;
   away: (event: Event) => void;
   frame: number;
-  at: string;
+  unfollow: () => void;
 }
 
 let opened: Opened | null = null;
@@ -177,6 +185,7 @@ export function closeTimes(back = false, box?: HTMLElement): void {
   opened = null;
   document.removeEventListener('mousedown', o.away, true);
   cancelAnimationFrame(o.frame);
+  o.unfollow();
   if (o.button) {
     o.button.setAttribute('aria-expanded', 'false');
     o.button.removeAttribute('aria-controls');
@@ -191,26 +200,6 @@ export function closeTimes(back = false, box?: HTMLElement): void {
     o.hide = null;
     hide?.();
   }
-}
-
-/**
- * Under the box, its left edges lined up and at least as wide; above it where there is no room below and there is
- * above. Measured from where top 0 lands, so a transformed ancestor (which moves what "fixed" is fixed to) does not
- * move it off the box (DateField's calendar's own way).
- */
-function place(o: Opened): void {
-  const box = o.box.getBoundingClientRect();
-  const pop = o.list;
-  const gap = parseFloat(getComputedStyle(pop).marginTop) || 0;
-  pop.style.minWidth = `${Math.round(box.width)}px`;
-  pop.style.top = '0px';
-  pop.style.left = '0px';
-  const origin = pop.getBoundingClientRect();
-  const fitsBelow = box.bottom + gap + origin.height <= window.innerHeight;
-  const fitsAbove = box.top - gap - origin.height >= 0;
-  const top = !fitsBelow && fitsAbove ? box.top - 2 * gap - origin.height : box.bottom;
-  pop.style.top = `${Math.round(top - (origin.top - gap))}px`;
-  pop.style.left = `${Math.round(box.left - origin.left)}px`;
 }
 
 /**
@@ -250,7 +239,7 @@ export function openTimes(box: HTMLElement, sheet: TimeSheet, keys = false): voi
   }, timeLabel(locale, t, clock)));
   list.append(...options);
 
-  const o: Opened = { box, input, button, list, options, active: Math.max(0, start === null ? 0 : times.indexOf(start)), place: where, finger, hide: null, away: () => {}, frame: 0, at: '' };
+  const o: Opened = { box, input, button, list, options, active: Math.max(0, start === null ? 0 : times.indexOf(start)), place: where, finger, hide: null, away: () => {}, frame: 0, unfollow: () => {} };
   list.addEventListener('keydown', (event) => { list.setAttribute('data-keys', 'true'); onKey(o, event); });
   list.addEventListener('click', (event) => {
     event.stopPropagation();
@@ -281,15 +270,9 @@ export function openTimes(box: HTMLElement, sheet: TimeSheet, keys = false): voi
       list.setAttribute('popover', 'manual');
       list.showPopover();
     }
-    // Each frame while it is open: one rectangle read, and a move only when the box has moved.
-    const follow = () => {
-      if (!box.isConnected) { closeTimes(false); return; }
-      const r = box.getBoundingClientRect();
-      const at = `${r.left} ${r.top} ${r.bottom} ${r.width} ${window.innerHeight}`;
-      if (at !== o.at) { o.at = at; place(o); }
-      o.frame = requestAnimationFrame(follow);
-    };
-    follow();
+    // Placed now, and again in any frame while it is open in which the box has moved; a box that has left the page closes it.
+    placeFloat(box, list, RULES);
+    o.unfollow = followFloat(box, list, RULES, () => { if (opened === o) closeTimes(false); });
     document.addEventListener('mousedown', o.away, true);
     moveTo(o, o.active, true);
   } else {

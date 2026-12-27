@@ -4,7 +4,7 @@ import CONSTANT from '../../constants';
 import Button, { ButtonSize, ButtonType } from '../Button/Button';
 import Menu, { MenuItem, MenuSection } from '../Menu/Menu';
 import { focusItem, triggerKey } from '../../dropdown';
-import { placePopup, followWindow } from '../../popup';
+import { FLOATS, placeFloat, followFloat } from '../../float';
 import './Dropdown.scss';
 
 export interface DropdownProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSelect'> {
@@ -68,10 +68,12 @@ export default function Dropdown({
     return () => document.removeEventListener('mousedown', away);
   }, [open]);
 
-  // Collisions: placed for where the button is now, before it shows; again when the window changes size or the page scrolls while it is open.
-  React.useEffect(() => (open ? followWindow(root.current, popup.current) : undefined), [open]);
+  // Collisions, by the one placer (src/float.ts) with the menu's own numbers: placed for where the button is now,
+  // before it shows; again while it is open whenever the button moves (the window changes size, the page scrolls).
+  const rules = { ...FLOATS.dropdown, align };
+  React.useEffect(() => (open ? followFloat(root.current, popup.current, rules) : undefined), [open, align]);
 
-  const show = (which: 'first' | 'last') => { placePopup(root.current, popup.current); pending.current = which; setOpen(true); };
+  const show = (which: 'first' | 'last') => { placeFloat(root.current, popup.current, rules); pending.current = which; setOpen(true); };
   const close = (refocus: boolean) => { setOpen(false); if (refocus && button.current) button.current.focus(); };
 
   // Choosing an action runs it, then closes the menu with focus on the button.

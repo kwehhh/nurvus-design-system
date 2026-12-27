@@ -1,6 +1,7 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { keyboardFocus, fitTooltip } from '../tooltip';
+import { keyboardFocus } from '../tooltip';
+import { FLOATS, placeFloat, followFloat } from '../float';
 import Kbd from './Kbd';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
@@ -29,15 +30,17 @@ export default function Tooltip(props: TooltipProps): NurvusElement<HTMLSpanElem
     let timer: ReturnType<typeof setTimeout> | undefined;
     const esc = (event: KeyboardEvent) => { if (event.key === 'Escape') set(false); };
     let el: HTMLSpanElement;
+    let bubble: HTMLSpanElement;
+    let unfollow = () => {};
+    // Its own numbers for the one placer (src/float.ts): 8 from its control, the side and the edge asked for, never cut.
+    const rules = { ...FLOATS.tooltip, side: placement, align };
     function set(open: boolean) {
       clearTimeout(timer as any);
+      // Collisions: it shifts along a side of the window it would pass, and flips where its side has no room; placed
+      // before it shows, and again while it is open whenever its control moves.
+      unfollow();
+      if (open) { placeFloat(el, bubble, rules); unfollow = followFloat(el, bubble, rules, () => set(false)); } else unfollow = () => {};
       el.setAttribute('data-open', String(open));
-      // Collisions: it shifts along a side of the window it would pass, and flips where its side has no room.
-      if (open) {
-        const fit = fitTooltip(el, placement, parseFloat(el.style.getPropertyValue('--tooltip-shift-x')) || 0);
-        if (fit.shift) el.style.setProperty('--tooltip-shift-x', `${fit.shift}px`); else el.style.removeProperty('--tooltip-shift-x');
-        el.setAttribute('data-placement', fit.side);
-      }
       if (open) document.addEventListener('keydown', esc); else document.removeEventListener('keydown', esc);
     }
     children.setAttribute('aria-describedby', id);
@@ -55,7 +58,7 @@ export default function Tooltip(props: TooltipProps): NurvusElement<HTMLSpanElem
       },
       children: [
         children,
-        spawn({
+        bubble = spawn<HTMLSpanElement>({
           tag: 'span',
           className: 'tooltip-bubble',
           role: 'tooltip',

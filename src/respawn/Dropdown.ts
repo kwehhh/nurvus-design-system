@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { focusItem, triggerKey } from '../dropdown';
-import { placePopup, followWindow } from '../popup';
+import { FLOATS, placeFloat, followFloat } from '../float';
 import Button, { ButtonSize, ButtonType } from './Button';
 import Menu, { MenuItem, MenuSection } from './Menu';
 import { spawn, Child, ElementProps } from './spawn';
@@ -40,11 +40,12 @@ export default function Dropdown(props: DropdownProps): NurvusElement<HTMLDivEle
     let button: HTMLButtonElement;
     let popup: HTMLDivElement;
     let unfollow = () => {};
+    const rules = { ...FLOATS.dropdown, align };
     const away = (event: MouseEvent) => { if (!root.contains(event.target as Node)) set(false); };
     function set(next: boolean, which?: 'first' | 'last', refocus = false) {
-      // Collisions: placed for where the button is now, before it shows; again when the window changes size or the page scrolls.
+      // Collisions, by the one placer (src/float.ts): placed for where the button is now, before it shows; again while it is open whenever the button moves.
       unfollow();
-      if (next) { placePopup(root, popup); unfollow = followWindow(root, popup); } else unfollow = () => {};
+      if (next) { placeFloat(root, popup, rules); unfollow = followFloat(root, popup, rules); } else unfollow = () => {};
       open = next;
       root.setAttribute('data-open', String(open));
       button.setAttribute('aria-expanded', String(open));

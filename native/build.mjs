@@ -37,8 +37,8 @@
  *   ../src/download.ts                         ->  src/shared/download.ts  (DownloadCard: its names for transfer.ts's rules)
  *   ../src/menuState.ts                        ->  src/shared/menuState.ts (Menu: its kind, the section ids, which start open)
  *   ../src/footer.ts                           ->  src/shared/footer.ts    (Modal's and Sheet's footer: when its buttons stack, the action on top)
- *   ../src/tooltipFit.ts                       ->  src/shared/tooltipFit.ts (Tooltip: its shift along a side of the screen it would pass, and its flip to the other side)
- *   ../src/popupFit.ts                         ->  src/shared/popupFit.ts  (Select: its list's shift, flip and room, Tooltip's own with a popup's gap)
+ *   ../src/floatFit.ts                         ->  src/shared/floatFit.ts  (everything that floats, Tooltip, Select's list, Heatmap's bubble: its shift along a side
+ *                                                 of the screen it would pass, its flip to the control's other side, its room, and each part's own numbers)
  *   ../src/anchorRail.ts                       ->  src/shared/anchorRail.ts (Anchor: the rail's path beside the rows, the short bar's dash, a row's sizes)
  *   ../src/timeline.ts                         ->  src/shared/timeline.ts  (Timeline: "2 days ago", a thread's days, the time of day)
  *   ../src/table.ts                            ->  src/shared/table.ts     (Table: its sort, the rows on show, rows that open, bars, "Show all")
@@ -191,8 +191,7 @@ const outputs = [
   { file: 'download.ts', text: () => header('src/download.ts') + read('src/download.ts') },
   { file: 'menuState.ts', text: () => header('src/menuState.ts') + read('src/menuState.ts') },
   { file: 'footer.ts', text: () => header('src/footer.ts') + read('src/footer.ts') },
-  { file: 'tooltipFit.ts', text: () => header('src/tooltipFit.ts') + read('src/tooltipFit.ts') },
-  { file: 'popupFit.ts', text: () => header('src/popupFit.ts') + read('src/popupFit.ts') },
+  { file: 'floatFit.ts', text: () => header('src/floatFit.ts') + read('src/floatFit.ts') },
   { file: 'anchorRail.ts', text: () => header('src/anchorRail.ts') + read('src/anchorRail.ts') },
   { file: 'timeline.ts', text: () => header('src/timeline.ts') + read('src/timeline.ts') },
   { file: 'table.ts', text: () => header('src/table.ts') + read('src/table.ts') },

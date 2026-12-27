@@ -126,15 +126,16 @@
 
   // From 640 up: under the field, in a Select's popup look (the surface, its edge, 10 corners, the shadow), at least
   // as wide as the field, seven rows tall. In the top layer it is a popover: inset, margin, width and height undo the
-  // browser's own popover styles (centred). list.ts sets top, left and the width.
+  // browser's own popover styles (centred). The one placer (src/float.ts) sets top, left and the least width, the gap
+  // counted, and where the window is too short for seven rows the room it is cut to (--float-room).
   &[data-place="menu"] {
     position: fixed;
     z-index: 1000;
     inset: auto;
     width: auto;
     height: auto;
-    max-height: calc(#{$--space--4} * 2 + 2px + var(--nurvus-time-row) * 7);
-    margin: $--space--4 0 0;
+    max-height: min(calc(#{$--space--4} * 2 + 2px + var(--nurvus-time-row) * 7), var(--float-room, 100rem));
+    margin: 0;
     padding: $--space--4;
     border: 1px solid var(--nv-border);
     border-radius: 0.625rem;

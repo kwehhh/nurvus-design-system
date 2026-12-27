@@ -91,11 +91,11 @@ $select-speed: 0.12s;
     left: 0;
     min-width: 100%;
     // Set --nurvus-select-list-height to make the list taller or shorter.
-    // Collisions (src/popup.ts): no taller than the room on the side it took (--popup-room), no wider than the window
-    // less 8 at each side (--popup-width, where its long options wrap: data-wrap below); both are set only where the
+    // Collisions (src/float.ts): no taller than the room on the side it took (--float-room), no wider than the window
+    // less 8 at each side (--float-width, where its long options wrap: data-wrap below); both are set only where the
     // list would pass the window.
-    max-height: min(var(--nurvus-select-list-height, 22.5rem), var(--popup-room, 100rem));
-    max-width: var(--popup-width, none);
+    max-height: min(var(--nurvus-select-list-height, 22.5rem), var(--float-room, 100rem));
+    max-width: var(--float-width, none);
     overflow: auto;
     padding: var(--space--4);
     border: 1px solid var(--nv-border);
@@ -126,7 +126,7 @@ $select-speed: 0.12s;
     opacity: 1;
     visibility: visible;
     transform: none;
-    translate: var(--popup-shift-x, 0px) 0;
+    translate: var(--float-shift-x, 0px) 0;
     transition: opacity $motion-dropdown-show-duration $motion-dropdown-show-easing, transform $motion-dropdown-show-duration $motion-dropdown-show-easing, visibility 0s 0s, translate 0s 0s;
   }
 
@@ -193,10 +193,10 @@ $select-speed: 0.12s;
     min-width: 0;
   }
 
-  // In a list cut to the window's width (src/popup.ts: data-wrap), an option's words go onto a second line, so every
+  // In a list cut to the window's width (src/float.ts: data-wrap), an option's words go onto a second line, so every
   // word of a choice can be read before it is picked; a word longer than the list breaks where it must. The list is
   // then exactly that wide: by itself, a list whose words may wrap would shrink to its button's width.
-  .select-list[data-wrap] { width: var(--popup-width); }
+  .select-list[data-wrap] { width: var(--float-width); }
   .select-list[data-wrap] .select-option {
     white-space: normal;
     overflow-wrap: anywhere;

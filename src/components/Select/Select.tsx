@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import { groupOptions, selectKey, matchOption, typeahead, isPrintable, SelectAction } from '../../select';
-import { placePopup, followWindow } from '../../popup';
+import { FLOATS, placeFloat, followFloat } from '../../float';
 import './Select.scss';
 
 export interface SelectOption {
@@ -96,8 +96,9 @@ export default function Select({
   const optionId = (index: number) => `${id}-option-${index}`;
 
   // Collisions: placed for where the button is now, before it shows; again when the window changes size or the page scrolls while it is open.
-  const setOpen = (next: boolean) => { if (next && !open) placePopup(root.current, list.current); setShown(next); };
-  React.useEffect(() => (open ? followWindow(root.current, list.current) : undefined), [open]);
+  const rules = { ...FLOATS.select, align };
+  const setOpen = (next: boolean) => { if (next && !open) placeFloat(root.current, list.current, rules); setShown(next); };
+  React.useEffect(() => (open ? followFloat(root.current, list.current, rules) : undefined), [open, align]);
 
   // Keep the active option in view as the keys move through a long list.
   React.useEffect(() => {

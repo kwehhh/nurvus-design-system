@@ -1,7 +1,7 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { groupOptions, selectKey, matchOption, typeahead, isPrintable, SelectAction } from '../select';
-import { placePopup, followWindow } from '../popup';
+import { FLOATS, placeFloat, followFloat } from '../float';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import '../components/Select/Select.scss';
@@ -99,11 +99,12 @@ export default function Select(props: SelectProps): NurvusElement<HTMLDivElement
       } else trigger.removeAttribute('aria-activedescendant');
     };
     let unfollow = () => {};
+    const rules = { ...FLOATS.select, align };
     const setOpen = (next: boolean) => {
-      // Collisions: placed for where the button is now, before it shows; again when the window changes size or the page scrolls.
+      // Collisions, by the one placer (src/float.ts): placed for where the button is now, before it shows; again while it is open whenever the button moves.
       if (next !== open) {
         unfollow();
-        if (next) { placePopup(root, listEl); unfollow = followWindow(root, listEl); } else unfollow = () => {};
+        if (next) { placeFloat(root, listEl, rules); unfollow = followFloat(root, listEl, rules); } else unfollow = () => {};
       }
       open = next;
       root.setAttribute('data-open', String(open));

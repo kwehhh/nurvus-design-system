@@ -39,8 +39,8 @@ $dropdown-ease: $motion-dropdown-show-easing;
     top: calc(100% + var(--space--4));
     left: 0;
     min-width: max(100%, 12rem);
-    // 20rem, or the window's width less 8 at each side where that is less (src/popup.ts sets --popup-width).
-    max-width: min(20rem, var(--popup-width, 20rem));
+    // 20rem, or the window's width less 8 at each side where that is less (src/float.ts sets --float-width).
+    max-width: min(20rem, var(--float-width, 20rem));
     padding: var(--space--4);
     border: 1px solid var(--nv-border);
     border-radius: corner(0.625rem);
@@ -52,7 +52,7 @@ $dropdown-ease: $motion-dropdown-show-easing;
     // (motion.json: dropdown). Closed, this is where it leaves to, in the leaving time.
     transform: scale($motion-dropdown-show-from-scale);
     transform-origin: top left;
-    // Collisions (src/popup.ts): open, it moves along the window's width to stay 8 inside it (below). Its own
+    // Collisions (src/float.ts): open, it moves along the window's width to stay 8 inside it (below). Its own
     // property, so the growing above is untouched. Closed, the move is taken off once it has left: a hidden popup
     // still counts for how far a page scrolls sideways, and its last place may be past the window after its button
     // has moved.
@@ -66,13 +66,13 @@ $dropdown-ease: $motion-dropdown-show-easing;
   // the corner it hangs from. Taller than the side it took, it is cut to that side's room and scrolls.
   .dropdown-popup[data-side="top"] { top: auto; bottom: calc(100% + var(--space--4)); transform-origin: bottom left; }
   &[data-align="end"] .dropdown-popup[data-side="top"] { transform-origin: bottom right; }
-  .dropdown-popup[data-cut] { max-height: var(--popup-room); overflow-y: auto; }
+  .dropdown-popup[data-cut] { max-height: var(--float-room); overflow-y: auto; }
 
   &[data-open="true"] .dropdown-popup {
     opacity: 1;
     visibility: visible;
     transform: none;
-    translate: var(--popup-shift-x, 0px) 0;
+    translate: var(--float-shift-x, 0px) 0;
     transition: opacity $dropdown-speed $dropdown-ease, transform $dropdown-speed $dropdown-ease, visibility 0s 0s, translate 0s 0s;
   }
 

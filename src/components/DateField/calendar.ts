@@ -1,6 +1,7 @@
 // DateField's own calendar (the default since 22 Dec 2026; `calendar={ false }` is the browser's), shared by the React
-// and the Respawn DateField as picker.ts is: plain DOM, no React and no imports, so whichever DateField opens it draws
-// the same markup (and FieldRun can copy the file by machine; it type-checks under noUncheckedIndexedAccess for that).
+// and the Respawn DateField as picker.ts is: plain DOM, no React, so whichever DateField opens it draws the same markup
+// (it type-checks under noUncheckedIndexedAccess, for an app that copies it; a copy needs src/float.ts and
+// src/floatFit.ts beside it).
 // It lives only while it is open, inside the field's box, under the input.
 //
 // It is the date picker dialog of the WAI-ARIA Authoring Practices
@@ -8,23 +9,27 @@
 // the month's name between two buttons, and a grid of days with one tab stop, the focused day. The input stays the
 // browser's own: typing still works, and screen readers still hear a date. A pick types the day into it.
 //
-// It is fixed to the window, placed from the box's rectangle, and placed again in any frame the box has moved in (a
-// scroll, a resize, the page's layout shifting above it): a form in a scrolling pane (overflow: auto) would cut an
-// absolute one off. It stays inside the field in the DOM, so a sheet or
+// It is fixed to the window and placed by the one placer of everything that floats (src/float.ts, with the calendar's
+// own numbers, FLOATS.calendar), which places it again in any frame the box has moved in (a scroll, a resize, the
+// page's layout shifting above it): a form in a scrolling pane (overflow: auto) would cut an absolute one off. It stays inside the field in the DOM, so a sheet or
 // a modal the field is in still holds the focus. Where the browser has the Popover API it is shown in the top layer,
 // above everything whatever stacking contexts the field is in: React Native Web gives every View one (z-index 0), and
 // a later View painted over the calendar (FieldRun, 7 Dec 2026).
 //
-// It stays in the window: under a field near the right edge its left edge moves in until the whole month shows, 8
-// from the window's edge (EDGE, as ColumnChart's and Heatmap's bubbles keep), and never left of 8.
+// It stays in the window by the rules every floating part keeps: under a field near the right edge its left edge
+// moves in until the whole month shows, 8 from the window's edge, and never left of 8 (shift); above the field where
+// under it has no room, 8 from the foot of the window, and above has more (flip); and in a window too short for a
+// month on either side it is cut to the room on the side it took, never under 120, and scrolls (room).
 //
 // The field's calendar button (`.date-field-open`, where the field has one) says what it opens: DateField writes
 // aria-haspopup="dialog" on it, and this file keeps its aria-expanded and aria-controls (the dialog's id) while open.
 
+import { FLOATS, placeFloat, followFloat } from '../../float';
+
 type Day = { y: number; m: number; d: number };
 
-/** The least room between the calendar and the window's left and right edges. */
-const EDGE = 8;
+/** The calendar's own numbers for the placer: 4 under its field, from the field's start edge, fixed to the window. */
+const RULES = { ...FLOATS.calendar, fixed: true };
 
 interface Opened {
   box: HTMLElement;
@@ -39,8 +44,7 @@ interface Opened {
   locale: string;
   firstDay: number;
   away: (event: Event) => void;
-  frame: number;
-  at: string;
+  unfollow: () => void;
 }
 
 let opened: Opened | null = null;
@@ -131,27 +135,6 @@ function draw(o: Opened): void {
 
 const focusDay = (o: Opened) => (o.pop.querySelector('td[tabindex="0"]') as HTMLElement | null)?.focus({ preventScroll: true });
 
-/**
- * Under the box, its left edges lined up; above it where there is no room below and there is above. The gap is the
- * calendar's own margin-top (CSS). Where it would pass the window's right edge it moves left until it ends EDGE inside,
- * and it never starts less than EDGE from the left. Measured from where top 0 lands, so a transformed ancestor (which moves what
- * "fixed" is fixed to) does not move it off the box.
- */
-function place(o: Opened): void {
-  const box = o.box.getBoundingClientRect();
-  const gap = parseFloat(getComputedStyle(o.pop).marginTop) || 0;
-  o.pop.style.top = '0px';
-  o.pop.style.left = '0px';
-  const origin = o.pop.getBoundingClientRect();
-  const fitsBelow = box.bottom + gap + origin.height <= window.innerHeight;
-  const fitsAbove = box.top - gap - origin.height >= 0;
-  const top = !fitsBelow && fitsAbove ? box.top - 2 * gap - origin.height : box.bottom;
-  o.pop.style.top = `${Math.round(top - (origin.top - gap))}px`;
-  const view = document.documentElement.clientWidth || window.innerWidth;
-  const left = Math.max(EDGE, Math.min(box.left, view - EDGE - origin.width));
-  o.pop.style.left = `${Math.round(left - origin.left)}px`;
-}
-
 /** Moves the focus to a day, never past the earliest or latest one the field takes. */
 function moveTo(o: Opened, day: Day): void {
   o.focus = clamp(o, day);
@@ -215,7 +198,7 @@ export function closeCalendar(back = false): void {
   if (!o) return;
   opened = null;
   document.removeEventListener('mousedown', o.away, true);
-  cancelAnimationFrame(o.frame);
+  o.unfollow();
   if (o.button) {
     o.button.setAttribute('aria-expanded', 'false');
     o.button.removeAttribute('aria-controls');
@@ -267,17 +250,10 @@ export function openCalendar(box: HTMLElement): boolean {
 
   const min = parse(input.min);
   const max = parse(input.max);
-  const o: Opened = { box, input, button: opener, pop, focus: today, chosen: parse(input.value), min, max, today, locale, firstDay, away: () => {}, frame: 0, at: '' };
+  const o: Opened = { box, input, button: opener, pop, focus: today, chosen: parse(input.value), min, max, today, locale, firstDay, away: () => {}, unfollow: () => {} };
   o.focus = clamp(o, o.chosen ?? today);
   // A press anywhere but the field's box closes it, the label included; on the box, the click decides.
   o.away = (event: Event) => { if (!box.contains(event.target as Node)) closeCalendar(false); };
-  // Each frame while it is open: one rectangle read, and a move only when the box has moved.
-  const follow = () => {
-    const r = box.getBoundingClientRect();
-    const at = `${r.left} ${r.top} ${r.bottom} ${window.innerHeight} ${document.documentElement.clientWidth}`;
-    if (at !== o.at) { o.at = at; place(o); }
-    o.frame = requestAnimationFrame(follow);
-  };
 
   // The box opens the calendar on a click: one inside the calendar is the calendar's own.
   pop.addEventListener('click', (event) => {
@@ -308,7 +284,9 @@ export function openCalendar(box: HTMLElement): boolean {
     pop.setAttribute('popover', 'manual');
     pop.showPopover();
   }
-  follow();
+  // Placed now, and again in any frame while it is open in which the box has moved.
+  placeFloat(box, pop, RULES);
+  o.unfollow = followFloat(box, pop, RULES);
   document.addEventListener('mousedown', o.away, true);
   focusDay(o);
   return true;

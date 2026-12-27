@@ -1,7 +1,11 @@
 import React from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform, View, useWindowDimensions, type GestureResponderEvent, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 import motion from './shared/motion.json';
-import { TOOLTIP_GAP, TOOLTIP_PADDING, tooltipShift, tooltipSide } from './shared/tooltipFit';
+import { FLOATS, FLOAT_PADDING, floatFit } from './shared/floatFit';
+
+// Tooltip's own numbers for the rules every floating part keeps (shared/floatFit.ts).
+const TOOLTIP_GAP = FLOATS.tooltip.gap;
+const TOOLTIP_PADDING = FLOAT_PADDING;
 import OnTop from './onTop';
 import TooltipBubble from './TooltipBubble';
 
@@ -35,7 +39,7 @@ type Box = { x: number; y: number; width: number; height: number };
 // Tooltip.scss: the bubble 8 from the control, under it (or over), centred on it (or at its start or end edge); the
 // theme's text colour as its fill and the page's as its words, so it stands out in every theme; 13/20 at 500, 4 by 8
 // inside, corners 6, a soft shadow. It fades in and settles 4 into place in 0.15s, and leaves the same way
-// (shared/motion.json, tooltip); at once with Reduce Motion. Where it goes is shared/tooltipFit.ts, NURVUS's own:
+// (shared/motion.json, tooltip); at once with Reduce Motion. Where it goes is shared/floatFit.ts, the rules every floating part of NURVUS keeps:
 // along the screen's width it moves in to stay 8 inside (shift), and it takes the control's other side where the one
 // asked for has no room (flip).
 /**
@@ -98,9 +102,12 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
 
   // Where it goes: unmoved by its `align`, then moved in from a side of the screen, and flipped where it has no room.
   const fits = !!anchor && !!size && size.width > 0;
-  const left = !fits ? 0 : align === 'start' ? anchor.x : align === 'end' ? anchor.x + anchor.width - size.width : anchor.x + (anchor.width - size.width) / 2;
-  const at = !fits ? 0 : left + tooltipShift(left, size.width, screen.width);
-  const side = !fits ? placement : tooltipSide(placement, anchor.y, anchor.y + anchor.height, size.height, screen.height);
+  const fit = !fits ? null : floatFit(
+    { left: anchor.x, top: anchor.y, right: anchor.x + anchor.width, bottom: anchor.y + anchor.height },
+    size.width, size.height, screen.width, screen.height, { ...FLOATS.tooltip, side: placement, align },
+  );
+  const at = fit ? fit.left : 0;
+  const side = fit ? fit.side : placement;
 
   const child = children as React.ReactElement<Record<string, unknown>>;
   const own = child.props;

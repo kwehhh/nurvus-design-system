@@ -8,7 +8,7 @@ import {
 } from './shared/heatmapModel';
 import motion from './shared/motion.json';
 import { weekStart } from './shared/month';
-import { TOOLTIP_GAP, TOOLTIP_PADDING } from './shared/tooltipFit';
+import { FLOATS, FLOAT_PADDING, floatShift } from './shared/floatFit';
 import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 import TooltipBubble from './TooltipBubble';
 
@@ -197,7 +197,7 @@ export default function Heatmap({
       const top = box.y + HEAD + (box.width >= 168 ? WEEKDAYS : 0) + k * day;
       const centre = frame.x + box.x + (j + 0.5) * day;
       const width = bubble?.width ?? 0;
-      tip = { text: cell.tip || cell.label, left: Math.max(TOOLTIP_PADDING, Math.min(centre - width / 2, screen.width - TOOLTIP_PADDING - width)), bottom: frame.height - top + TOOLTIP_GAP };
+      tip = { text: cell.tip || cell.label, left: centre - width / 2 + floatShift(centre - width / 2, width, screen.width), bottom: frame.height - top + FLOATS.tooltip.gap };
     })));
   }
   const tipAt = tip as { text: string; left: number; bottom: number } | null;
@@ -302,7 +302,7 @@ export default function Heatmap({
         <View aria-hidden importantForAccessibility="no-hide-descendants" style={ { position: 'absolute', left: -frame.x, width: screen.width, bottom: tipAt.bottom, flexDirection: 'row', zIndex: 1100, pointerEvents: 'none' } }>
           <Animated.View
             onLayout={ (event: LayoutChangeEvent) => { const { width, height } = event.nativeEvent.layout; setBubble((was) => (was && was.width === width && was.height === height ? was : { width, height })); } }
-            style={ { marginLeft: tipAt.left, maxWidth: screen.width - TOOLTIP_PADDING * 2, opacity: bubble ? shown : 0, transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [SHOW.from.translatePx, 0] }) }] } }
+            style={ { marginLeft: tipAt.left, maxWidth: screen.width - FLOAT_PADDING * 2, opacity: bubble ? shown : 0, transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [SHOW.from.translatePx, 0] }) }] } }
           >
             <TooltipBubble testID="nurvus-heatmap-tip">{ tipAt.text }</TooltipBubble>
           </Animated.View>

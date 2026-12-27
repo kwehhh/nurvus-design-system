@@ -2,7 +2,11 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Modal, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { mix } from './color';
-import { POPUP_GAP, POPUP_PADDING, popupRoom, popupShift, popupSide } from './shared/popupFit';
+import { FLOATS, FLOAT_PADDING, floatRoom, floatShift, floatSide, floatStart } from './shared/floatFit';
+
+// Select's own numbers for the rules every floating part keeps (shared/floatFit.ts).
+const POPUP_GAP = FLOATS.select.gap;
+const POPUP_PADDING = FLOAT_PADDING;
 import { groupOptions, selectKey } from './shared/select';
 import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
@@ -88,7 +92,7 @@ function Chevron({ color, open }: { color: string; open: boolean }) {
 
 /**
  * Pick one value from a list: a button that opens the list under it (over the screen, so a scrolling pane does not
- * cut it off). The list stays inside the screen, by NURVUS's own rules (shared/popupFit.ts): above the button when
+ * cut it off). The list stays inside the screen, by the rules every floating part of NURVUS keeps (shared/floatFit.ts): above the button when
  * there is no room below, moved in from a side of the screen it would pass, and cut to its side's room, where it scrolls. A press picks; a press outside, the back button (Android) or Esc
  * (the web) closes it. Options can be grouped, and drawn your own way. Screen readers hear a combo box with its value,
  * and options, the picked one selected.
@@ -160,16 +164,16 @@ export default function Select({
     setOpen(false);
   };
 
-  // Collisions, the web's own rules (shared/popupFit.ts), counted inside the safe area: under the button, 4 down; above
+  // Collisions, the web's own rules (shared/floatFit.ts), counted inside the safe area: under the button, 4 down; above
   // it where the list would pass the screen's foot and there is more room above (flip); cut to its side's room, where
   // it scrolls; and moved in from a side of the screen it would pass, to end 8 inside (shift).
   const safeHeight = screenHeight - insets.top - insets.bottom;
   const top = at ? at.y - insets.top : 0;
   const bottom = at ? top + at.height : 0;
   const tall = Math.min(listHeight, 360);
-  const up = !!at && popupSide(top, bottom, tall, safeHeight) === 'top';
-  const room = at ? popupRoom(up ? 'top' : 'bottom', top, bottom, tall, safeHeight) : null;
-  const shift = at && listWidth > 0 ? popupShift(at.x, at.x + at.width, listWidth, screenWidth, align) : 0;
+  const up = !!at && floatSide(FLOATS.select.side || 'bottom', top, bottom, tall, safeHeight, POPUP_GAP) === 'top';
+  const room = at ? floatRoom(up ? 'top' : 'bottom', top, bottom, tall, safeHeight, POPUP_GAP) : null;
+  const shift = at && listWidth > 0 ? floatShift(floatStart(at.x, at.x + at.width, listWidth, align), listWidth, screenWidth) : 0;
   const place: ViewStyle = at ? {
     position: 'absolute',
     minWidth: Math.min(at.width, screenWidth - POPUP_PADDING * 2),

@@ -2,7 +2,8 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Kbd from '../Kbd/Kbd';
-import { keyboardFocus, fitTooltip } from '../../tooltip';
+import { keyboardFocus } from '../../tooltip';
+import { FLOATS, placeFloat, followFloat } from '../../float';
 import './Tooltip.scss';
 
 export interface TooltipProps {
@@ -35,13 +36,17 @@ export interface TooltipProps {
  */
 export default function Tooltip({ content, shortcut, id, placement = 'bottom', align = 'center', delay = 300, children, className }: TooltipProps) {
   const [open, setOpen] = React.useState(false);
-  const [fit, setFit] = React.useState<{ shift: number; side: 'bottom' | 'top' }>({ shift: 0, side: placement });
   const root = React.useRef<HTMLSpanElement>(null);
+  const bubble = React.useRef<HTMLSpanElement>(null);
+  // Its own numbers for the one placer (src/float.ts): 8 from its control, the side and the edge asked for, never cut.
+  const rules = { ...FLOATS.tooltip, side: placement, align };
+  // Collisions: placed for where its control is now, before it shows.
+  const reveal = () => { placeFloat(root.current, bubble.current, rules); setOpen(true); };
   const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hide = () => { clearTimeout(timer.current as any); setOpen(false); };
   const show = (now: boolean) => {
     clearTimeout(timer.current as any);
-    if (now) setOpen(true); else timer.current = setTimeout(() => setOpen(true), delay);
+    if (now) reveal(); else timer.current = setTimeout(reveal, delay);
   };
   React.useEffect(() => () => clearTimeout(timer.current as any), []);
   // Esc hides it (focus stays where it is).
@@ -52,28 +57,19 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
     return () => document.removeEventListener('keydown', esc);
   }, [open]);
 
-  // Collisions: measured each time it opens, and again when the window changes size while it is open.
+  // And again while it is open, whenever its control moves: the window changes size, the page or a box it is in scrolls.
   React.useEffect(() => {
-    if (!open || !root.current) return undefined;
-    const el = root.current;
-    let shifted = fit.shift;
-    const place = () => {
-      const next = fitTooltip(el, placement, shifted);
-      shifted = next.shift;
-      setFit((was) => (was.shift === next.shift && was.side === next.side ? was : next));
-    };
-    place();
-    window.addEventListener('resize', place);
-    return () => window.removeEventListener('resize', place);
-  }, [open, placement]);
+    if (!open) return undefined;
+    placeFloat(root.current, bubble.current, rules);
+    return followFloat(root.current, bubble.current, rules);
+  }, [open, placement, align]);
 
   return (
     <span
       ref={ root }
       className={ classNames(className, 'tooltip', CONSTANT.CLASS_PREFIX) }
       data-open={ open }
-      data-placement={ fit.side }
-      style={ fit.shift ? ({ '--tooltip-shift-x': `${fit.shift}px` } as React.CSSProperties) : undefined }
+      data-placement={ placement }
       data-align={ align }
       onMouseEnter={ () => show(false) }
       onMouseLeave={ hide }
@@ -81,7 +77,7 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
       onBlur={ hide }
     >
       { React.cloneElement(children, { 'aria-describedby': id }) }
-      <span className="tooltip-bubble" role="tooltip" id={ id }>
+      <span className="tooltip-bubble" role="tooltip" id={ id } ref={ bubble }>
         <span className="tooltip-text">{ content }</span>
         { shortcut && shortcut.length > 0 && <Kbd keys={ shortcut } /> }
       </span>

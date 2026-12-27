@@ -8,6 +8,7 @@
 // lines at whole numbers; a few labels under the columns, never one on each; the number in words for every column (a
 // screen reader, the tooltip) and every number in a table, so the tooltip only adds and never gates.
 import { keyboardFocus } from './tooltip';
+import { floatStart, floatShift } from './floatFit';
 
 /** One column: its key (a day as YYYY-MM-DD, or any name) and its value (0 or more). */
 export interface ColumnChartDatum {
@@ -191,10 +192,11 @@ export function columnChartPointer(root: HTMLElement, parts: { cls?: string; mar
     const box = root.getBoundingClientRect();
     const bar = (col.querySelector(`.${mark}`) || col).getBoundingClientRect();
     const plot = col.getBoundingClientRect();
-    // Centred over the column, kept 8 inside the window; its foot at the top of the bar (or the baseline for a zero).
+    // Centred over the column, kept 8 inside the window (every floating part's shift, src/floatFit.ts); its foot at the top of the bar (or the baseline for a zero).
     const width = bubble.offsetWidth;
     const view = document.documentElement.clientWidth || window.innerWidth;
-    const left = Math.max(8, Math.min(plot.left + plot.width / 2 - width / 2, view - 8 - width));
+    const start = floatStart(plot.left, plot.right, width, 'center');
+    const left = start + floatShift(start, width, view);
     tip.style.left = `${Math.round(left - box.left)}px`;
     tip.style.top = `${Math.round((bar.height > 0 ? bar.top : plot.bottom) - box.top)}px`;
     tip.dataset.open = 'true';
