@@ -129,7 +129,7 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     align-items: flex-start;
     gap: $--space--4;
     margin: 0;
-    // The hint role (type.json): 13 on 18.
+    // The hint role (type.json): 12 on 16.
     font-size: var(--nv-type-hint-size);
     line-height: var(--nv-type-hint-line);
   }
@@ -140,7 +140,8 @@ $text-field-medium: map.get($text-field-sizes, "medium");
   // third way to see it (WCAG 1.4.1).
   .text-field-error {
     color: var(--nv-danger);
-    .nurvus.icon { flex: none; width: 1rem; height: 1.125rem; }
+    // As tall as the hint role's line, so the icon is centred on the first line of the words.
+    .nurvus.icon { flex: none; width: 1rem; height: var(--nv-type-hint-line); }
   }
 
   &[data-invalid] .text-field-box,

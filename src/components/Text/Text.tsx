@@ -14,7 +14,7 @@ export interface TextProps extends React.HTMLAttributes<HTMLElement> {
    * Type role: display (the one big headline), title (section headings),
    * body (running text), caption (labels and notes), mono (values and code).
    * Two small ones, for words that sit against what they are about: hint
-   * (13 on 18, help under a field) and eyebrow (12 on 16, semibold capitals,
+   * (12 on 16, help under a field) and eyebrow (12 on 16, semibold capitals,
    * a group's name over its things).
    */
   variant?: TextVariant;

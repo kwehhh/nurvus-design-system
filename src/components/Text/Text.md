@@ -13,7 +13,7 @@ import { Text } from '@nurvus/ui';
 ```
 
 ### Two Small Roles: Hint and Eyebrow
-For words that sit against something bigger that says what they are about. `hint` (13 on an 18 line) is help or an error under a field or a control of your own, 4 under it; `eyebrow` (12 on a 16 line, semibold, in capitals) is a group's name over the things it names. NURVUS's own fields and menus draw theirs from the same two roles, so yours match. Neither is for running text: a sentence on its own is `caption` or `body`. More on the **Typography** page, under Text Under 14.
+For words that sit against something bigger that says what they are about. `hint` (12 on a 16 line) is help or an error under a field or a control of your own, 4 under it; `eyebrow` (12 on a 16 line, semibold, in capitals) is a group's name over the things it names. NURVUS's own fields and menus draw theirs from the same two roles, so yours match. Neither is for running text: a sentence on its own is `caption` or `body`. More on the **Typography** page, under Text Under 14.
 ```jsx
 import { Text } from '@nurvus/ui';
 

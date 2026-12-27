@@ -42,7 +42,7 @@ export interface DateFieldProps extends Omit<ViewProps, 'children' | 'style'> {
 // TextField's box (textFieldMetrics.json, as DateField.scss draws it): the label 14/20 at 500; the box 4 under it at the
 // size's height, a 1px edge in border-strong (accent while its calendar is open, with a second pixel inside), 8 corners,
 // the page colour; the calendar icon 16 muted, 8 before the day; the day in the size's type (16 to a finger), its
-// figures all one width, the browser's mm/dd/yyyy muted while there is none. Under it, 4 down: the hint 13/18 muted, or
+// figures all one width, the browser's mm/dd/yyyy muted while there is none. Under it, 4 down: the hint 12/16 muted, or
 // the error in danger with its icon. Disabled: half strength.
 //
 // Its calendar (DateField.scss's .date-calendar, calendar.ts's month): in a Sheet on a phone (no system picker without
@@ -176,7 +176,7 @@ export default function DateField({
       </Pressable>
       { error ? (
         <View style={ { flexDirection: 'row', alignItems: 'flex-start', gap: 4 } }>
-          <View style={ { height: 18, justifyContent: 'center' } }><Icon name="alert-circle" size={ 16 } color={ colors.danger } /></View>
+          <View style={ { height: note.lineHeight, justifyContent: 'center' } }><Icon name="alert-circle" size={ 16 } color={ colors.danger } /></View>
           <RNText style={ [note, { color: colors.danger, flexShrink: 1 }] }>{ error }</RNText>
         </View>
       ) : hint ? (

@@ -24,7 +24,7 @@ export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style'
 
 // Checkbox.scss: a 20 box (1.5 edge in the strong border colour, 4 corners, the page colour inside) and its words, 8
 // apart; ticked or neither, the box fills with the accent and shows the check or the dash (14, a 3 line) in the words'
-// colour on it. Words 14/20, the hint 13/18 muted, 4 under. Hovered (a mouse): the edge goes muted. On a touch screen
+// colour on it. Words 14/20, the hint 12/16 muted, 4 under. Hovered (a mouse): the edge goes muted. On a touch screen
 // the row is 44 tall: 12 above and below the box (the web's pointer: coarse; a phone always is one).
 const BOX = 20;
 // (No DOM types here: on the web, react-native-web's page has matchMedia on globalThis.)

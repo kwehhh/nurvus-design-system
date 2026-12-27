@@ -70,7 +70,7 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'editable
 // 16 on a touch screen (iPhone zooms in on smaller). Focused: an accent edge with a second pixel inside it (danger when invalid). The
 // button inside the end: square, 8 short of the height, as far in from the end as from the top, 6 corners (round when
 // the field is), muted, hovered 8% text, pressed 14%, the icon in the text colour for both; on a touch screen it reaches
-// 44. Under it, 4 down: the hint 13/18 muted, or the error in danger with its icon. Disabled: the box at half strength.
+// 44. Under it, 4 down: the hint 12/16 muted, or the error in danger with its icon. Disabled: the box at half strength.
 // Several lines: at least 96 tall, 8 above and below, the words at 1.5 lines.
 const KEYBOARD: Partial<Record<TextFieldType, Pick<TextInputProps, 'keyboardType' | 'autoCapitalize' | 'autoCorrect' | 'inputMode'>>> = {
   email: { keyboardType: 'email-address', autoCapitalize: 'none', autoCorrect: false, inputMode: 'email' },
@@ -197,7 +197,7 @@ export default function TextField({
       </View>
       { error ? (
         <View style={ { flexDirection: 'row', alignItems: 'flex-start', gap: 4 } }>
-          <View style={ { height: 18, justifyContent: 'center' } }><Icon name="alert-circle" size={ 16 } color={ colors.danger } /></View>
+          <View style={ { height: note.lineHeight, justifyContent: 'center' } }><Icon name="alert-circle" size={ 16 } color={ colors.danger } /></View>
           <RNText style={ [note, { color: colors.danger, flexShrink: 1 }] }>{ error }</RNText>
         </View>
       ) : hint ? (

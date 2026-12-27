@@ -160,16 +160,16 @@ export default function Typography() {
       </p>
       <div className="ty-compare ty-under">
         <div>
-          <span className="ty-compare-label">13 on 18 · help and error text under a field (hint)</span>
-          <span className="ty-u13-18">We only use this to send your receipt.</span>
-        </div>
-        <div>
           <span className="ty-compare-label">13 on 20 · a tooltip, a page-link row (Anchor), a mono value</span>
           <span className="ty-u13-20">Copy the link</span>
         </div>
         <div>
           <span className="ty-compare-label">12 on 18 · a Badge&apos;s count, a Tag</span>
           <span className="ty-u12-18">In progress</span>
+        </div>
+        <div>
+          <span className="ty-compare-label">12 on 16 · help and error text under a field (hint)</span>
+          <span className="ty-u12-hint">We only use this to send your receipt.</span>
         </div>
         <div>
           <span className="ty-compare-label">12 on 16 · a group&apos;s name, in capitals (eyebrow)</span>
@@ -192,9 +192,9 @@ export default function Typography() {
           { dataKey: 'where', title: 'Where it is today' },
         ] }
         data={ [
-          { key: 1, size: '13 on 18', use: 'Help text and an error under a field: the hint role.', where: 'TextField, DateField, TimeField, Checkbox' },
           { key: 2, size: '13 on 20', use: 'Values and code (the mono role); short words that float (a tooltip) or index a page (a page-link row).', where: 'Text mono, Tooltip, Anchor, a small Avatar’s initials, a Menu section’s title with an icon' },
           { key: 3, size: '12 on 18', use: 'A count or a status in its own pill.', where: 'Badge, Tag' },
+          { key: 1, size: '12 on 16', use: 'Help text and an error under a field: the hint role.', where: 'TextField, DateField, TimeField, Checkbox' },
           { key: 4, size: '12 on 16', use: 'A group’s name in capitals: the eyebrow role. A calendar’s day heads and a small grid’s legend; an option’s second line; the smallest (mini) Button’s words; a Slider’s marks.', where: 'PageHeader eyebrow, a secondary Title, Menu and Select group names, Calendar, DateField, Heatmap, Select, Button mini, Slider, ImageFallback small' },
           { key: 5, size: '11', use: 'Nothing new. A row’s number and time in a dense list.', where: 'HistoryList' },
         ] }
@@ -230,8 +230,9 @@ export default function Typography() {
       <pre className="ty-small-code" tabIndex={ 0 } role="region" aria-label="The two small roles in code"><code>{ SMALL_CODE }</code></pre>
       <ul className="gd-list">
         <li><strong>hint</strong> goes under the thing it explains, 4 from it, and is tied to it for screen readers
-          (<code>aria-describedby</code>; in React Native <code>accessibilityHint</code>). Its 18 line is the one line
-          off the 4 grid: two lines of help stay close to their field instead of reading as a paragraph.</li>
+          (<code>aria-describedby</code>; in React Native <code>accessibilityHint</code>). It is 12 on a 16 line, in the
+          muted colour: smaller than the label and the value of its field, so the three read in that order, and its
+          line is on the 4 grid, so a field with help is a whole number of steps tall (20, 4, 40, 4, 16).</li>
         <li><strong>eyebrow</strong> goes over the things it names, one line, a word or two. Capitals are slower to
           read, so never a sentence. Over a page&apos;s one headline PageHeader sets its letters wider apart and in the
           accent; everywhere else it is muted.</li>
@@ -243,7 +244,7 @@ export default function Typography() {
       <p className="gd-p">
         Every line height of the five roles is a multiple of 4: title 28, body 24, caption and mono 20. So a block of
         text is always a whole number of grid steps tall, and spacing below it stays on the grid. The faint lines are
-        every 4px. (Of the small roles, eyebrow&apos;s 16 is on it too; hint&apos;s 18 is not, and says why above.)
+        every 4px. (The two small roles&apos; 16 is on it too.)
       </p>
       <div className="ty-grid">
         <Text as="p" variant="body">

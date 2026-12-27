@@ -41,7 +41,7 @@ export interface TimeFieldProps extends Omit<ViewProps, 'children' | 'style'> {
 // the page colour; the clock icon 16 muted, 8 before the time; the time in the size's type (16 to a finger), its
 // figures all one width, the browser's --:-- muted while there is none. The box and its list write a time alike
 // (time.ts timeLabel: "9:00 AM", no zero in front; until 21 Dec 2026 the box said "09:00 AM" over the list's
-// "9:00 AM"). Under it, 4 down: the hint 13/18 muted, or the error in danger with its icon. Disabled: half strength.
+// "9:00 AM"). Under it, 4 down: the hint 12/16 muted, or the error in danger with its icon. Disabled: half strength.
 //
 // Its list (21 Dec 2026, for WordMe.sh's reminder): in a Sheet of actions named by the label, 12 inside, as wide as
 // DateField's month grid (seven 44 squares, 36 off a touch screen); every `step` minutes from min to max (time.ts,
@@ -129,7 +129,7 @@ export default function TimeField({
       </Pressable>
       { error ? (
         <View style={ { flexDirection: 'row', alignItems: 'flex-start', gap: 4 } }>
-          <View style={ { height: 18, justifyContent: 'center' } }><Icon name="alert-circle" size={ 16 } color={ colors.danger } /></View>
+          <View style={ { height: note.lineHeight, justifyContent: 'center' } }><Icon name="alert-circle" size={ 16 } color={ colors.danger } /></View>
           <RNText style={ [note, { color: colors.danger, flexShrink: 1 }] }>{ error }</RNText>
         </View>
       ) : hint ? (

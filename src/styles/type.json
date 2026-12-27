@@ -44,8 +44,8 @@
       "use": "Values: hex codes, tokens, numbers, code."
     },
     "hint": {
-      "size": "0.8125rem",
-      "line": "1.125rem",
+      "size": "0.75rem",
+      "line": "1rem",
       "weight": "400",
       "tracking": "0",
       "small": true,
