@@ -88,6 +88,7 @@ The props are the web's, except where a phone has no such thing:
 | A `NavToggle`'s `controls` (aria-controls) | on the web only (a phone's screen reader has no such tie); it says "Show navigation" / "Hide navigation" and expanded or collapsed; 32 to the eye, 44 to a finger; with Reduce Motion the shapes change at once |
 | An `EmptyState`'s title as an `<h3>` (`level`) | a heading (`aria-level` on the web; a phone's screen reader has headings, not levels) |
 | `ToastHost`'s `--toast-bottom` (over a tab bar) | `style={ { bottom: 80 } }`; put the one `ToastHost` last in the app's root view, so it shows over every screen |
+| `ToastHost`'s `placement="top"` and `topOffset` (a bar is pinned at the foot) | the same two props: 16 under `topOffset`, or under the phone's top inset with none; it comes down from above (fades with Reduce Motion) |
 | `ToastHost`: several toasts stacked, a pile from three | One card: the newest shows, and the one before it comes back when that one goes; each still stays its own time (3 seconds, longer words longer) |
 | `ButtonGroup`: any prop goes on its `<div>` | the same on its View (`role="radiogroup"` and `aria-label` for a choice); only Buttons straight inside it are joined |
 | A `PageHeader`'s title is the page's `<h1>` (`level`: h2, h3) | a heading to a phone's screen reader (levels are the web's) |

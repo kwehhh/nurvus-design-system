@@ -1,5 +1,7 @@
 The page's decision, floating over the foot of the page: the main action and who it is waiting on at the start, a second action at the right end. The page scrolls on under it, showing round its edges, and it stops where its section ends, so the last of the page is never hidden behind it. One per page, for the decision the page is for (approve these photos, send this order); a form's own Save stays at the form's foot.
 
+**Toasts go to the top on a page with an island.** A message must never cover the page's main action, and a toast at the foot of the screen lands on the island's button. Give the app's [ToastHost](#/Components/ToastHost) `placement="top"` on such a page (and on any page with an action bar pinned at its foot): toasts then show 16 under the page's top bar, coming from above. Pages with nothing pinned at the foot keep them at the foot.
+
 ### The Page's Decision
 The main action first, then what it is waiting on, in muted type. `end` holds the other way out, apart, at the right end. Scroll the box: the content passes under the island. Every button on it is one size, the same as the page's other main buttons, `end` too ([Patterns → Actions](#/Patterns/Actions), One Size per Row).
 ```jsx

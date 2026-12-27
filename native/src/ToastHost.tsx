@@ -11,7 +11,19 @@ import { touch } from './touch';
 export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, toastMsFor } from './shared/toast';
 export type { ToastTone, ToastAction, ToastOptions } from './shared/toast';
 
+export type ToastPlacement = 'bottom' | 'top';
+
 export interface ToastHostProps extends Omit<ViewProps, 'children'> {
+  /**
+   * Where toasts show. `bottom`: at the foot of the screen. `top`: under the page's top bar, for a page with a bar
+   * pinned at its foot (an action bar, an Island), so a message never covers the page's main action.
+   */
+  placement?: ToastPlacement;
+  /**
+   * With `placement="top"`: the bottom edge of the page's top bar, in px from the top of the window. The toast stands
+   * 16 under it. With none, 16 under the top of the window.
+   */
+  topOffset?: number;
   /** React Native styles for the strip it shows in, after NURVUS's: `{ bottom: 80 }` lifts it over a tab bar (the web's --toast-bottom). */
   style?: StyleProp<ViewStyle>;
 }
@@ -23,6 +35,8 @@ export interface ToastHostProps extends Omit<ViewProps, 'children'> {
 // text's 8% wash and the text colour; 44 to a finger. It rises from below its own height and 24 more and fades in over
 // 0.25s on cubic-bezier(0.2, 0.8, 0.2, 1), and back; with less motion, it only fades (linearly). Its one action (Undo):
 // words in the accent, 14/20 at 600, 32 high, 8 at its sides, 8 corners; hovered the accent's 10% wash; 44 to a finger.
+// At the top (placement="top", a bar is pinned at the page's foot): 16 under topOffset (with none, under the phone's
+// inset at the top), 16 from the sides, and the same move mirrored: down from above, its own height and 24 more.
 const SPEED = 250;
 const EASE = Easing.bezier(0.2, 0.8, 0.2, 1);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -35,8 +49,12 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * them). Screen readers hear each one's words, and Dismiss closes the one shown. A toast can carry one action
  * (`toast.success('Note moved to Trash', { action: { label: 'Undo', onPress } })`): a button after the words, and it
  * stays at least 8 seconds.
+ *
+ * On a screen with a bar pinned at its foot, `placement="top"` shows it under the screen's top bar instead
+ * (`topOffset`: that bar's bottom edge), coming from above: a message never covers the screen's main action.
  */
-export default function ToastHost({ style, ...restProps }: ToastHostProps) {
+export default function ToastHost({ placement = 'bottom', topOffset, style, ...restProps }: ToastHostProps) {
+  const top = placement === 'top';
   const { colors } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
@@ -74,7 +92,8 @@ export default function ToastHost({ style, ...restProps }: ToastHostProps) {
     <View
       style={ [
         // Fixed to the window on the web, as the web's; on a phone over the root view it is the last child of.
-        { pointerEvents: 'box-none', position: (web ? 'fixed' : 'absolute') as ViewStyle['position'], left: 0, right: 0, bottom: 24 + insets.bottom, zIndex: 60, alignItems: 'center', paddingHorizontal: 16 },
+        { pointerEvents: 'box-none', position: (web ? 'fixed' : 'absolute') as ViewStyle['position'], left: 0, right: 0, zIndex: 60, alignItems: 'center', paddingHorizontal: 16 },
+        top ? { top: (topOffset ?? insets.top) + 16 } : { bottom: 24 + insets.bottom },
         style,
       ] }
       { ...restProps }
@@ -84,7 +103,7 @@ export default function ToastHost({ style, ...restProps }: ToastHostProps) {
         style={ {
           pointerEvents: on ? 'auto' : 'none',
           opacity: shown,
-          transform: still ? [] : [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [height + 24, 0] }) }],
+          transform: still ? [] : [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [top ? -(height + 24) : height + 24, 0] }) }],
           width: '100%',
           maxWidth: 448,
         } }

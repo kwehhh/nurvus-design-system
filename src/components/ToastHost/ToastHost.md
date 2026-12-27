@@ -1,16 +1,51 @@
 Says that something finished, when the work has no obvious place on the page: a save, a copy, a send. Put one `ToastHost` on the page, once, at the end of the app; then call `toast.success()`, `toast.info()`, `toast.warning()` or `toast.error()` from anywhere, with no provider or prop to pass down.
 
 ### At the Foot of the Screen
-At the foot of the screen, for 3 seconds, or 0.4 s a word for eight words or more (`toastMsFor`); a pointer or focus on it keeps it there. Screen readers hear the words (a status); Dismiss closes it.
+At the foot of the screen (or at the top, where a bar is pinned at the foot: below), for 3 seconds, or 0.4 s a word for eight words or more (`toastMsFor`); a pointer or focus on it keeps it there. Screen readers hear the words (a status); Dismiss closes it.
 ```jsx
-import { Button, ToastHost, toast } from '@nurvus/ui';
+import React from 'react';
+import { Button, Switch, ToastHost, toast } from '@nurvus/ui';
 
-<div style={ { display: 'flex', flexWrap: 'wrap', gap: 8 } }>
-  <Button type="secondary" onClick={ () => toast.success('Saved') }>Save</Button>
-  <Button type="secondary" icon="copy" onClick={ () => toast.success('Link copied') }>Copy the Link</Button>
-  <Button type="secondary" onClick={ () => toast.error('Could not send. Check the connection and try again.') }>Send (Fails)</Button>
-  <ToastHost />
-</div>
+const Page = () => {
+  // Off: at the foot. On: under this page's top bar, 56 tall (At the Top, below).
+  const [top, setTop] = React.useState(false);
+  return (
+    <div style={ { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }>
+      <Button type="secondary" onClick={ () => toast.success('Saved') }>Save</Button>
+      <Button type="secondary" icon="copy" onClick={ () => toast.success('Link copied') }>Copy the Link</Button>
+      <Button type="secondary" onClick={ () => toast.error('Could not send. Check the connection and try again.') }>Send (Fails)</Button>
+      <ToastHost placement={ top ? 'top' : 'bottom' } topOffset={ 56 } />
+      <Switch label="Show them at the top" checked={ top } onChange={ setTop } />
+    </div>
+  );
+};
+<Page />
+```
+
+```js respawn
+import { Button, Switch, ToastHost, toast, spawn } from '@nurvus/ui/respawn';
+
+// Off: at the foot. On: under this page's top bar, 56 tall (At the Top, below). A host keeps the place it was made
+// with, so the switch puts a new one where the old one was.
+let host = ToastHost();
+const place = (top) => {
+  const next = ToastHost({ placement: top ? 'top' : 'bottom', topOffset: 56 });
+  host.replaceWith(next);
+  host = next;
+};
+
+const el = spawn({
+  tag: 'div',
+  style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  children: [
+    Button({ type: 'secondary', onClick: () => toast.success('Saved'), children: 'Save' }),
+    Button({ type: 'secondary', icon: 'copy', onClick: () => toast.success('Link copied'), children: 'Copy the Link' }),
+    Button({ type: 'secondary', onClick: () => toast.error('Could not send. Check the connection and try again.'), children: 'Send (Fails)' }),
+    host,
+    Switch({ label: 'Show them at the top', onChange: place }),
+  ],
+});
+document.getElementById('app').append(el);
 ```
 
 ### Several at Once
@@ -49,8 +84,15 @@ import { Button, Layout, toast } from '@nurvus/ui';
 </Layout>
 ```
 
+### At the Top, Where a Bar Is Pinned at the Foot
+A message must never cover the page's main action. On a page with a bar pinned at its foot (an action bar with Save, a floating [Island](#/Components/Island)), a toast at the foot lands on that bar's button, and lifting it over the bar leaves it in the middle of a phone's screen. There, `placement="top"` shows toasts at the top instead: 16 under the page's top bar, 16 from the sides. `topOffset` is that bar's bottom edge, in px from the top of the window (leave it out on a page with no top bar; `--toast-top` on the host is the same number for a stylesheet). Everything else is the foot's, mirrored: a toast comes down from above and goes back there, the stack grows downward with the newest nearest the top, and a pile shows 8 of each card's foot. With less motion it fades in place, as at the foot. Pages with nothing pinned at the foot keep the default. Turn on "Show them at the top" in the first example to see it under this page's top bar.
+```jsx static
+// The page's top bar is 56 tall: toasts stand at 72.
+<ToastHost placement="top" topOffset={ 56 } />
+```
+
 ### Over a Tab Bar
-Not for what is wrong with something typed: that goes under the field, where it gets fixed ([TextField](#/Components/TextField)'s `error`). Over a tab bar or a pinned action bar, lift it with `--toast-bottom` on the host, so it never covers the control that caused it:
+Not for what is wrong with something typed: that goes under the field, where it gets fixed ([TextField](#/Components/TextField)'s `error`). Over a phone's tab bar, lift it with `--toast-bottom` on the host, so it never covers the control that caused it. A tab bar is the way around the app, not the page's action, so the toast stays at the foot, above it; a pinned action bar or an Island sends it to the top (above).
 ```jsx static
 <ToastHost style={ { '--toast-bottom': '5rem' } } />
 ```

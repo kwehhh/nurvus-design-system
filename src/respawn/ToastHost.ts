@@ -9,7 +9,20 @@ import '../components/ToastHost/ToastHost.scss';
 export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, TOAST_CAP, toastMsFor } from '../toast';
 export type { ToastTone, ToastAction, ToastOptions } from '../toast';
 
-export type ToastHostProps = ElementProps;
+export type ToastPlacement = 'bottom' | 'top';
+
+export interface ToastHostProps extends ElementProps {
+  /**
+   * Where toasts show. `bottom`: at the foot of the screen. `top`: under the page's top bar, for a page with a bar
+   * pinned at its foot (an action bar, an Island), so a message never covers the page's main action.
+   */
+  placement?: ToastPlacement;
+  /**
+   * With `placement: 'top'`: the bottom edge of the page's top bar, in px from the top of the window. The toast stands
+   * 16 under it. With none, 16 under the top of the window.
+   */
+  topOffset?: number;
+}
 
 /**
  * Where toasts show, as plain DOM: the same markup as the React ToastHost.
@@ -17,13 +30,21 @@ export type ToastHostProps = ElementProps;
  * `toast.success('Saved')` from anywhere. Several at once: two stack, a third
  * piles them behind the newest, and a pointer, focus or a press opens the
  * pile. It follows the store by itself; once it has been on the page and is
- * taken off, it stops listening.
+ * taken off, it stops listening. On a page with a bar pinned at its foot,
+ * `placement: 'top'` shows them under the page's top bar instead
+ * (`topOffset`: that bar's bottom edge), so a message never covers the
+ * page's main action.
  */
 export default function ToastHost(props: ToastHostProps = {}): HTMLDivElement {
-  const { className, ...rest } = props;
+  const { className, placement = 'bottom', topOffset, ...rest } = props;
+  const top = placement === 'top';
   const live = spawn<HTMLParagraphElement>({ tag: 'p', className: 'toast-live', role: 'status' });
   const stack = spawn<HTMLDivElement>({ className: 'toast-stack' });
   const host = spawn<HTMLDivElement>({ ...rest, className: classNames(className, 'toast-host', CONSTANT.CLASS_PREFIX), children: [live, stack] });
+  if (top) {
+    host.setAttribute('data-placement', 'top');
+    if (topOffset != null) host.style.setProperty('--toast-top', `${topOffset}px`);
+  }
 
   let hovered = false;
   let focused = false;
@@ -105,7 +126,8 @@ export default function ToastHost(props: ToastHostProps = {}): HTMLDivElement {
       if (!item.shown) { el.removeAttribute('data-risen'); el.querySelectorAll('button').forEach((button) => button.setAttribute('tabindex', '-1')); }
       // One leaving stays where it was: its place is the one it last had.
       if (!place) return;
-      el.style.setProperty('--toast-y', `${place.y}px`);
+      // At the top the stack grows downward: the same distance, the other way.
+      el.style.setProperty('--toast-y', `${top ? -place.y : place.y}px`);
       el.style.setProperty('--toast-scale', String(place.scale));
       el.style.setProperty('--toast-seen', String(place.seen));
       el.style.zIndex = String(count - place.index);

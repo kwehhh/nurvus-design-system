@@ -158,7 +158,7 @@ export type { SegmentedControlProps, SegmentedControlOption, SegmentedControlSiz
 export { default as Slider } from './components/Slider/Slider';
 export type { SliderProps, SliderSize, SliderLabelPlacement, SliderMark } from './components/Slider/Slider';
 export { default as ToastHost, toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, TOAST_CAP, toastMsFor } from './components/ToastHost/ToastHost';
-export type { ToastHostProps, ToastTone, ToastAction, ToastOptions } from './components/ToastHost/ToastHost';
+export type { ToastHostProps, ToastPlacement, ToastTone, ToastAction, ToastOptions } from './components/ToastHost/ToastHost';
 export { default as Sheet } from './components/Sheet/Sheet';
 export type { SheetProps, SheetVariant } from './components/Sheet/Sheet';
 // Modal: centred over the dimmed page, opening as WordMe.sh's account panel does, NURVUS's default motion for it.

@@ -172,7 +172,7 @@ export type { SegmentedControlProps, SegmentedControlOption, SegmentedControlSiz
 export { default as Slider } from './Slider';
 export type { SliderProps, SliderSize, SliderLabelPlacement, SliderMark } from './Slider';
 export { default as ToastHost, toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, TOAST_CAP, toastMsFor } from './ToastHost';
-export type { ToastHostProps, ToastTone, ToastAction, ToastOptions } from './ToastHost';
+export type { ToastHostProps, ToastPlacement, ToastTone, ToastAction, ToastOptions } from './ToastHost';
 export { default as Sheet } from './Sheet';
 export type { SheetProps } from './Sheet';
 export { default as Modal } from './Modal';

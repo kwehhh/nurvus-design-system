@@ -69,7 +69,7 @@ export type { DateFieldProps } from './DateField';
 export { default as TimeField } from './TimeField';
 export type { TimeFieldProps } from './TimeField';
 export { default as ToastHost, toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, toastMsFor } from './ToastHost';
-export type { ToastHostProps, ToastTone, ToastAction, ToastOptions } from './ToastHost';
+export type { ToastHostProps, ToastPlacement, ToastTone, ToastAction, ToastOptions } from './ToastHost';
 export { default as PageHeader } from './PageHeader';
 export type { PageHeaderLevel, PageHeaderProps } from './PageHeader';
 export { default as Timeline } from './Timeline';

@@ -9,7 +9,19 @@ import './ToastHost.scss';
 export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, TOAST_CAP, toastMsFor } from '../../toast';
 export type { ToastTone, ToastAction, ToastOptions } from '../../toast';
 
+export type ToastPlacement = 'bottom' | 'top';
+
 export interface ToastHostProps extends React.HTMLAttributes<HTMLDivElement> {
+  /**
+   * Where toasts show. `bottom`: at the foot of the screen. `top`: under the page's top bar, for a page with a bar
+   * pinned at its foot (an action bar, an Island), so a message never covers the page's main action.
+   */
+  placement?: ToastPlacement;
+  /**
+   * With `placement="top"`: the bottom edge of the page's top bar, in px from the top of the window. The toast stands
+   * 16 under it. With none, 16 under the top of the window.
+   */
+  topOffset?: number;
   /** Custom class name. */
   className?: string;
 }
@@ -27,8 +39,14 @@ export interface ToastHostProps extends React.HTMLAttributes<HTMLDivElement> {
  *
  * For work with no obvious place on the page: a save, a copy, a send. Not
  * for what is wrong with something typed: that goes under the field.
+ *
+ * On a page with a bar pinned at its foot, `placement="top"` shows them under
+ * the page's top bar instead (`topOffset`: that bar's bottom edge), coming
+ * from above, the stack growing downward: a message never covers the page's
+ * main action.
  */
-export default function ToastHost({ className, ...restProps }: ToastHostProps) {
+export default function ToastHost({ placement = 'bottom', topOffset, className, style, ...restProps }: ToastHostProps) {
+  const top = placement === 'top';
   const [state, setState] = React.useState<ToastState>(toastStore.get);
   React.useEffect(() => toastStore.subscribe(setState), []);
   const [hovered, setHovered] = React.useState(false);
@@ -79,7 +97,14 @@ export default function ToastHost({ className, ...restProps }: ToastHostProps) {
   }, [items, risen]);
 
   return (
-    <div className={ classNames(className, 'toast-host', CONSTANT.CLASS_PREFIX) } data-shown={ count > 0 || undefined } data-piled={ (layout.piles && !held) || undefined } { ...restProps }>
+    <div
+      className={ classNames(className, 'toast-host', CONSTANT.CLASS_PREFIX) }
+      data-placement={ top ? 'top' : undefined }
+      data-shown={ count > 0 || undefined }
+      data-piled={ (layout.piles && !held) || undefined }
+      style={ top && topOffset != null ? { '--toast-top': `${topOffset}px`, ...style } as React.CSSProperties : style }
+      { ...restProps }
+    >
       { /* Always here, so screen readers are listening before the words come. A new span per toast says the same
           words again; one leaving changes nothing here, so it is not said again on the way out. */ }
       <p className="toast-live" role="status">{ said ? <span key={ said.id }>{ said.message }</span> : null }</p>
@@ -97,7 +122,8 @@ export default function ToastHost({ className, ...restProps }: ToastHostProps) {
         { items.map((item) => {
           const place = layout.places.get(item.id);
           // One leaving stays where it was: its place is the one it last had.
-          if (place) kept.current[item.id] = { '--toast-y': `${place.y}px`, '--toast-scale': place.scale, '--toast-seen': place.seen, zIndex: count - place.index, height: place.whole ? undefined : layout.clip } as React.CSSProperties;
+          // (At the top the stack grows downward: the same distance, the other way.)
+          if (place) kept.current[item.id] = { '--toast-y': `${top ? -place.y : place.y}px`, '--toast-scale': place.scale, '--toast-seen': place.seen, zIndex: count - place.index, height: place.whole ? undefined : layout.clip } as React.CSSProperties;
           return (
             <div
               key={ item.id }
