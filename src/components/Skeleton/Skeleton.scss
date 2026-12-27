@@ -43,7 +43,7 @@
 
   // The sheen: a band of light, the accent at 14% at its middle and nothing at its edges, 18rem wide, fixed to the
   // window, so it crosses every block on the page at once, left to right: across in the first three quarters of 3.2 s,
-  // then a rest (a sweep twice as fast, 1.6 s, reads as hurried).
+  // then a rest.
   &[data-look="sheen"]::before,
   &[data-look="combined"]::before {
     background-image: linear-gradient(90deg, transparent, var(--nurvus-skeleton-band), transparent);

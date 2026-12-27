@@ -17,7 +17,7 @@ code, pre, kbd, samp { font-variant-ligatures: none; }
 code { font-family: var(--nv-font-mono); font-size: 0.9em; }
 
 // Header
-// The header's height: 56px. A 64px header with a bigger logo takes too much of the page.
+// The header's height: 56px.
 :root { --dx-header-h: 56px; }
 
 // Three columns so the search sits at the true center: start | search | tools.
@@ -37,7 +37,7 @@ code { font-family: var(--nv-font-mono); font-size: 0.9em; }
   border-bottom: 1px solid var(--nv-border);
 }
 
-// Mark 28px, letters 14px (40 / 20px are too big for the header).
+// Mark 28px, letters 14px.
 .dx-brand {
   display: inline-flex;
   align-items: center;

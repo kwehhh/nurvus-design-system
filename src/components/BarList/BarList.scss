@@ -5,7 +5,7 @@
 // Bars in a list, each as long as its value, the number at its tip.
 //
 // The chart rules: one series, so one colour and no legend, ColumnChart's: the theme's chart-single (the accent with 12%
-// of the page in it; Tokyo Neon a deeper #6E6DF8, so its bars are not pale),
+// of the page in it; Tokyo Neon a deeper #6E6DF8),
 // 3:1 or more against the page and a Panel in every theme (roles.json checks it). Bars 10
 // thick, square where they start and 4 round at the tip, at least 2 long when the value is above zero; the number at the
 // tip is the text colour, never the accent, its digits lined up. The name takes 38% of the width (6rem at the least) and

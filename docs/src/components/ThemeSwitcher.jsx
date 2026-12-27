@@ -2,8 +2,7 @@ import React from 'react';
 import { Select, ThemeToggle as NurvusThemeToggle, Tooltip, themes, setTheme, currentTheme } from '@nurvus/ui';
 import ThemeHoldMenu from './ThemeHoldMenu';
 
-// A toggle reads faster than a select menu, so the
-// header has a Day / Night switch, Apollo White ↔ Tokyo Neon; the Themes page
+// The header has a Day / Night switch (a toggle, not a select menu), Apollo White ↔ Tokyo Neon; the Themes page
 // keeps the full menu (ThemePicker below), and every theme page has its own
 // "Use … for the whole site" button.
 export const DAY = 'apollo-white';

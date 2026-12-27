@@ -117,7 +117,7 @@ function resolve(route) {
     if (theme) return { page: <ThemePage key={ theme.id } id={ theme.id } />, title: theme.name, current: href('Themes', name) };
   }
   if (section === 'Components' && !name) return { page: <ComponentsIndex />, title: 'Components', current: href('Components'), anchor: false };
-  // The charts have their own index and address: a Visualizations section is easier to follow.
+  // The charts have their own index and address: the Visualizations section.
   if (section === 'Visualizations' && !name) return { page: <ComponentsIndex section="Visualizations" />, title: 'Visualizations', current: href('Visualizations'), anchor: false };
   // A component's page is in its own section; a chart's first address (#/Components/ColumnChart) still opens it.
   if ((section === 'Components' || section === 'Visualizations') && name) {
