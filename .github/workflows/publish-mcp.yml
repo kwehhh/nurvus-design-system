@@ -9,7 +9,7 @@
 #
 # AUTH: npm Trusted Publishing (OIDC). No stored token, no one-time code.
 #   npmjs.com → @nurvus/mcp → Settings → Trusted Publisher → GitHub Actions:
-#   kwehhh / nurvus-design-system / publish-mcp.yml (John, 10 Dec 2026),
+#   kwehhh / nurvus-design-system / publish-mcp.yml,
 #   with "Allow npm publish" and dist-tag management ticked. Needs
 #   `id-token: write` and npm >= 11.5.1; mcp/package.json `repository.url`
 #   must name this repo, or npm rejects the provenance.

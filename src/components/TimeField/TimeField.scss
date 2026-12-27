@@ -5,8 +5,8 @@
 @import "../../styles/metrics.scss";
 
 // TextField's box (TextField.scss) with the browser's time input in it, as DateField holds its date input, and a clock
-// at its start that opens NURVUS's own list of times (list.ts), in the theme's colours (21 Dec 2026; John, of Chrome's
-// own popup in a dark theme: "how come the colours are weird? I'm looking at a dark theme").
+// at its start that opens NURVUS's own list of times (list.ts), in the theme's colours (Chrome's
+// own popup takes none of them, so it looks wrong in a dark theme).
 
 // The clock is a square button the size of TextField's action, its icon where the field's icon is: it reaches out into
 // the box's padding as the action does at the end, and takes back as much before the time, so the time sits where it

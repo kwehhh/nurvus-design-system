@@ -1,8 +1,8 @@
 // StatTile's rules, shared by the React and the Respawn StatTile (no React here): the number written out, and the line
 // that compares it with the period before (▲ 12% vs the 30 days before · 34 then).
 //
-// For People, Visits, Typical time on the page, Read to the end, after BarList
-// (John, 17 Dec 2026: "YES do all this"). The chart rules it keeps (the dataviz stat tile): a label in sentence case with
+// For People, Visits, Typical time on the page, Read to the end, beside BarList.
+// The chart rules it keeps (the dataviz stat tile): a label in sentence case with
 // no colon, the value in the same sans as the page, semibold, with its digits as the font draws them (tabular figures
 // only in columns); one hero number per view at the most; the change signed, against a named period, its colour the
 // direction times whether up is good, and never colour alone: an arrow shape and words say it too.

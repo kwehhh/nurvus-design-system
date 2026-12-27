@@ -21,7 +21,7 @@ export function sliderText(value: number, format?: (value: number) => string): s
   return format ? format(value) : String(value);
 }
 
-// Uneven steps, marks and a marked value (21 Dec 2026, for the Spacing Sandbox's 0 4 8 12 16 24 32 48 64; John: "YES").
+// Uneven steps, marks and a marked value (for the Spacing Sandbox's 0 4 8 12 16 24 32 48 64).
 
 /**
  * The values a Slider with `steps` can take: the finite ones, lowest first, each once. Null when there are none (or

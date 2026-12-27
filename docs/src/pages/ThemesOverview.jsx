@@ -12,7 +12,7 @@ export default function ThemesOverview() {
   return (
     <div className="dx-page dx-themes">
       <h1 className="dx-page-title">Themes</h1>
-      { /* Round 11: the full theme menu lives here; the header has a Day / Night switch. */ }
+      { /* The full theme menu lives here; the header has a Day / Night switch. */ }
       <div className="dx-theme-pick">
         <span className="dx-theme-pick-label" aria-hidden="true">Theme for this site</span>
         <ThemePicker />

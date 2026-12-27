@@ -2,13 +2,13 @@
 @import "../../styles/tokens.scss";
 @import "../../styles/wings.scss";
 
-// RadarChart (20 Dec 2026, from the skills radar on John's site; John: "lets add the radar chart to NURVUS"). Several
+// RadarChart (from the skills radar on johnyagiz.dev). Several
 // scores of one thing, each on an axis out from the middle, joined into a shape. Its numbers (the sizes, the room for the
 // labels, the strengths) are src/radarChart.ts's RADAR_CHART, written on the chart as CSS variables and SVG attributes,
 // so @nurvus/native draws the same.
 //
 // The chart rules: one series, so no legend: the shape's line in chart-1 (3:1 or more against the page and a Panel in
-// every theme), its fill chart-area at 28% (Tokyo Neon's own blue, John's "Middle"; every other theme its chart-1), a
+// every theme), its fill chart-area at 28% (Tokyo Neon's own blue; every other theme its chart-1), a
 // wash that carries nothing the line does not; the rings and the axes the text colour at 12% and 16%, guides only, not
 // needed to read a value (the list and the table hold every one). The dots in the text colour; the highest point's dot
 // bigger, in warning, with a glow, and its label bold in warning with a star, so it is never told by colour alone. The
@@ -19,11 +19,11 @@
 // square, so they keep their size: a label runs away from the middle from where it is pinned, wraps inside the room it
 // has (from there to the figure's edge), and breaks a word only when one is longer than that.
 //
-// The square as big as the labels let it be (20 Dec 2026, option C): --radar-chart-plot, written by the chart from its
+// The square as big as the labels let it be: --radar-chart-plot, written by the chart from its
 // labels' widths (src/radarChart.ts, radarChartPlotCss), in cqw of the figure (a container) and ems of the caption; the
 // room beside it, (100cqw - 100%) / 2, is what is left. On a small chart a slanted label moves out, up in the top half
 // and down in the bottom, by its own --radar-chart-out (the chart's --radar-chart-out-<its index>), clear of the label
-// level with the middle beside it (C2, 20 Dec 2026: on a 320 phone "CSS & Motion", on two lines, ran 0.4 into
+// level with the middle beside it (without it, on a 320 phone "CSS & Motion", on two lines, runs 0.4 into
 // "Accessibility"); the label straight above (below) the middle moves out past them by --radar-chart-push-top
 // (-bottom), and the plot's margin with it. No two labels come closer than RADAR_CHART.gap, 4.
 .#{$cls-prefix}.radar-chart {

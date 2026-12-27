@@ -500,7 +500,7 @@ export default function ImageViewer({
 
   // The stage's size, as it is laid out and whenever it changes (a window resized, the controls wrapping): the layers'
   // box is placed by it, and the percent of the photo's own size read from it. One size watcher for the viewer's life,
-  // moved only when the stage itself is another element (22 Dec 2026): made anew each time the layers changed, a watcher
+  // moved only when the stage itself is another element: made anew each time the layers changed, a watcher
   // that started while the browser was handing out sizes (Image Diff's Highlight: the layers change as a row appears
   // under the photo, the stage 40 px shorter) made it warn "ResizeObserver loop completed with undelivered
   // notifications", its size a frame late (Firefox each time, Chrome 4 in 20, WebKit as an iPhone 10 in 20 runs). A

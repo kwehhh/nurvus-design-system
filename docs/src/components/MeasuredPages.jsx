@@ -3,15 +3,13 @@ import { Anchor, Button, Layout, Menu, Text, Title } from '@nurvus/ui';
 import Measured, { px } from './Measured';
 
 // The "Measured" section of a component's page (ComponentPage.jsx): the component drawn with its measures, every
-// number read from the page as it renders. John, 15 Dec 2026, of FieldRun's Add Approver sheet measured (image 97):
-// "this is perfect.. can you document this on NURVUS"; of "On this page" measured (image 104): "I want to document
-// or keep track of current spacing and sizes... the patterns should be predictable".
+// number read from the page as it renders, so spacing and sizes are written down and patterns stay predictable.
 
 const code = (text) => <code>{ text }</code>;
 
 // --- Sheet ------------------------------------------------------------------------------------------------------------
 
-// A phone's width: an iPhone 16, 393 (FieldRun's Add Approver, as John saw it).
+// A phone's width: an iPhone 16, 393 (for FieldRun's Add Approver).
 const PHONE = 393;
 
 /**
@@ -203,9 +201,9 @@ function AnchorMeasured() {
 
 // --- Menu -------------------------------------------------------------------------------------------------------------
 
-// John, 19 Dec 2026, of WordMe.sh's side menu row drawn measured (image 102): "this is perfect.. can you add this to the
-// spacing guidelines". A medium Menu's current row and the row under it, as an app's side menu draws them (Menu.md, "An
-// App's Side Menu"), with currentStyle="outline" so the row's own edge and corners show. Room around it for the numbers:
+// WordMe.sh's side menu row, drawn measured for the spacing guidelines. A medium Menu's current row and the row under
+// it, as an app's side menu draws them (Menu.md, "An App's Side Menu"), with currentStyle="outline" so the row's own
+// edge and corners show. Room around it for the numbers:
 // 28 above, 24 at the start. Always at 2×: smaller, the numbers round the 16 icon cover each other. 160 wide, so on a
 // 393 phone the whole row is in view and only the sizes in the margin scroll sideways, in the drawing's own box.
 const MENU_WIDTH = 160;

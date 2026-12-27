@@ -3,8 +3,8 @@ import { Button, Callout, Link, Text, TextField } from '@nurvus/ui';
 import { href } from '../router';
 import './SignIn.scss';
 
-// Foundations › Typography › In Practice (John, 20 Dec 2026: "is there a page on nurvus that shows all the font sizes
-// in practice?", then of a sign-in card with every text labelled by role and size: "YES"). The card is Patterns ›
+// Foundations › Typography › In Practice: all the type sizes as they are used, on a sign-in card with every text
+// labelled by role and size. The card is Patterns ›
 // Sign In's, from NURVUS's parts. Every label is read from the card as the browser draws it (size, line, weight), and
 // names the type role when the size and the line are a role's, so a label can never say what the CSS no longer does.
 

@@ -8,11 +8,11 @@ import { marked } from 'marked';
  *
  * Every example has a title, a `### ` line above its caption, and prose is
  * split there, so a part that opens with one is `titled`: the page starts its
- * Examples section at the first, and "On this page" lists each (John, 6 Dec
- * 2026: "on the anchor they do not show up like react styleguidist").
+ * Examples section at the first, and "On this page" lists each, as React
+ * Styleguidist's does.
  */
 // Each table in its own box that scrolls sideways when the table is wider than
-// the screen, so the page never does (round 13; components/scrollBoxes.js).
+// the screen, so the page never does (components/scrollBoxes.js).
 function html(markdown) {
   return marked.parse(markdown).replace(/<table>/g, '<div class="dx-table-scroll"><table>').replace(/<\/table>/g, '</table></div>');
 }
@@ -49,8 +49,7 @@ const FIGURE = /^<!-- figure ([\w-]+) -->[ \t]*$/m;
 /**
  * Prose as the page draws it: its HTML, split where a `<!-- figure <name> -->` line places a drawing. Returns
  * [{ html }] for prose with none (the same HTML as `html` gives), else the HTML before, { figure: name }, the HTML
- * after, and so on (John, 20 Dec 2026, of Button's sizes drawn and measured: "These diagrams are all really
- * educational, can you add them all to the NURVUS docs").
+ * after, and so on (a drawing sits in the words it explains, as Button's sizes drawn and measured do).
  */
 export function proseChunks(markdown) {
   const pieces = (markdown || '').split(new RegExp(FIGURE.source, 'm'));
@@ -61,8 +60,8 @@ export function proseChunks(markdown) {
 
 /**
  * A description's first sentence, and the rest: "Dated entries along a line." from Timeline's. The first is the
- * line under a component's name; the rest opens its Usage (John, 13 Dec 2026, round 18: "all I see is words, and I
- * have to scroll to see a first example"). A full stop inside brackets or `code` does not end it.
+ * line under a component's name; the rest opens its Usage (all of it under the name would be words to scroll past
+ * before the first example). A full stop inside brackets or `code` does not end it.
  */
 export function splitLede(text) {
   const t = (text || '').trim();

@@ -34,7 +34,7 @@ export interface MenuTreeBaseProps extends ElementProps {
 }
 
 /**
- * Menu kind: "tree" (inside Menu; the public Tree component until round 11,
+ * Menu kind: "tree" (inside Menu; once the public Tree component,
  * last in commit fa52acb). A nested list of rows to pick from, like a layers panel. Rows indent by
  * depth and the active one is highlighted. A click (or Enter / Space) marks
  * that row active (in place: the element stays the same) and calls

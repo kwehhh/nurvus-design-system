@@ -216,7 +216,7 @@ document.getElementById('app').append(Layout({ display: 'flex', flexDirection: '
 ```
 
 ### Quiet: No Box Until It Is Used
-For words that are the page's own, edited where they are read: an open note's title and its checklist's rows. `variant="quiet"` draws no box at rest; under the pointer the field's edge shows, and typing in it, its focus ring, as any field's (John, 21 Dec 2026, question 3, B: "no box until you point at it or type in it, then NURVUS's edge and focus ring").
+For words that are the page's own, edited where they are read: an open note's title and its checklist's rows. `variant="quiet"` draws no box at rest; under the pointer the field's edge shows, and typing in it, its focus ring, as any field's. So there is no box until you point at it or type in it.
 ```jsx
 import { Layout, Panel, TextField } from '@nurvus/ui';
 

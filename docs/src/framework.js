@@ -40,7 +40,7 @@ export function useFramework() {
 
 /**
  * The section a component's React page is in: Visualizations for a chart ("@category Visualizations" in its
- * docblock; John, 17 Dec 2026: "throw it under a Visualizations category… easier to follow"), Components for the rest.
+ * docblock; a section of their own is easier to follow), Components for the rest.
  */
 export const sectionOf = (name) => (components.find((c) => c.name === name) || {}).category || 'Components';
 

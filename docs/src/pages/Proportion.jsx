@@ -8,9 +8,8 @@ import metrics from '../../../src/components/Button/metrics.json';
 import './Guides.scss';
 import './Proportion.scss';
 
-// John, 14 Dec 2026, of the explainer that put the golden ratio on Spacing: "this whole page is incredibly helpful...
-// add a spot on NURVUS... can we keep our 4px system or do we need to make changes? is there any other ratio systems
-// worth to be aware of?"
+// Whether NURVUS keeps its 4px system or needs changes, and which other ratio systems are worth knowing: the golden
+// ratio (on Spacing) is one of them.
 const PHI = (1 + Math.sqrt(5)) / 2;
 const px = (rem) => parseFloat(rem) * 16;
 const near4 = (x) => Math.round(x / 4) * 4;

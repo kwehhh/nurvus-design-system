@@ -1,8 +1,8 @@
 // BarList's rules, shared by the React and the Respawn BarList (no React here): the order, each bar's share of the
 // longest, the number at its tip and its words, and how many show before "Show all".
 //
-// For lists like "Where they came from", "What they read", "Countries", after ColumnChart
-// (John, 17 Dec 2026: "yes to all"). The chart rules it keeps: one series in one colour (the accent), so no legend; bars
+// For lists like "Where they came from", "What they read", "Countries", beside ColumnChart.
+// The chart rules it keeps: one series in one colour (the accent), so no legend; bars
 // square at the start and 4 round at the tip, thin, with their number written at the tip, so every value is text and
 // nothing needs a tooltip or a table; the largest first unless the order means something (the page's own order).
 
@@ -19,7 +19,7 @@ export interface BarListDatum {
   /** A few words in a small Tag after the name ("your tag"). */
   tag?: string;
   /**
-   * A short code in a small Tag before the name (17 Dec 2026: a continent, "EU", before
+   * A short code in a small Tag before the name (a continent, "EU", before
    * a country): the same width for every row when the codes are the same length, so the names line up after them.
    */
   badge?: string;

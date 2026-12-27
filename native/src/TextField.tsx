@@ -119,7 +119,7 @@ export default function TextField({
   const fontSize = finger ? metrics.touchFontSize : m.fontSize;
   const round = shape === 'round' && !multiline;
   const radius = round ? m.radiusRound : corner(m.radius, look);
-  // Round: its sides half its height too (metrics.json paddingXRound, 20 Dec 2026), as a round Button's and TextField.scss's.
+  // Round: its sides half its height too (metrics.json paddingXRound), as a round Button's and TextField.scss's.
   const sides = round ? m.paddingXRound : m.paddingX;
   const password = type === 'password';
   const end: TextFieldAction | null = action ?? (password ? {
@@ -180,9 +180,9 @@ export default function TextField({
               const { pressed, hovered, focused: keyed } = state as typeof state & { hovered?: boolean; focused?: boolean };
               return [
                 { width: m.action, height: m.action, alignItems: 'center', justifyContent: 'center', borderRadius: round ? m.action / 2 : metrics.actionRadius, marginRight: -(sides - (m.height - m.action) / 2) },
-                // TextField.scss: the text's wash, 8% hovered, 14% pressed, as a ghost Button's (John, 19 Dec 2026, of the
-                // eye in WordMe.sh's dark theme: "the see password icon, doesnt have a pressed state on this theme?
-                // confirm"). Disabled, the Pressable takes no press; it takes no wash either.
+                // TextField.scss: the text's wash, 8% hovered, 14% pressed, as a ghost Button's, so the
+                // password's eye shows it is pressed in every theme, dark ones too. Disabled, the Pressable takes no
+                // press; it takes no wash either.
                 !disabled && pressed ? { backgroundColor: seeThrough(colors.text, 0.14) } : !disabled && hovered ? { backgroundColor: seeThrough(colors.text, 0.08) } : null,
                 keyed ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 0 } as ViewStyle : null,
               ] as StyleProp<ViewStyle>;

@@ -2,7 +2,7 @@ import React from 'react';
 import { Select, ThemeToggle as NurvusThemeToggle, Tooltip, themes, setTheme, currentTheme } from '@nurvus/ui';
 import ThemeHoldMenu from './ThemeHoldMenu';
 
-// Round 11 (the user: "remove the select menu.. and just use a TOGGLE"): the
+// A toggle reads faster than a select menu, so the
 // header has a Day / Night switch, Apollo White ↔ Tokyo Neon; the Themes page
 // keeps the full menu (ThemePicker below), and every theme page has its own
 // "Use … for the whole site" button.
@@ -37,7 +37,7 @@ function useSiteTheme() {
  * It is @nurvus/ui's ThemeToggle (the sun and moon's turn and swap are the component's own).
  * Held 1 s (its onHold: a ring fills round it from 0.3 s), or ↓ on it, it opens every theme in a menu
  * (ThemeHoldMenu.jsx); letting go after a hold does not flip it. The tooltip's second line says so, and the Themes
- * page has the same choices (Patterns › Press and Hold). John, 19 Dec 2026.
+ * page has the same choices (Patterns › Press and Hold).
  */
 export default function ThemeToggle() {
   React.useEffect(() => {

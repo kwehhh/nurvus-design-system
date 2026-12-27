@@ -14,10 +14,10 @@
 <script src="/dist/index.js"></script>
 <script>
   // The React ImageViewer as Image Diff uses it: a layer over the photo, and controls under it. window.toggle() does what
-  // Image Diff's Highlight did (22 Dec 2026): the layers go while the new one is worked out and come back a moment later,
+  // Image Diff's Highlight does: the layers go while the new one is worked out and come back a moment later,
   // and a row of text appears in the controls, so the stage gets shorter (on a phone); toggled again, back.
-  // ?old-watcher: the page itself also makes a new size watcher on the stage each time, as the viewer did before 22 Dec
-  // 2026 (the calibration).
+  // ?old-watcher: the page itself also makes a new size watcher on the stage each time, as a viewer that remakes its
+  // watcher when its layers change would (the calibration).
   const h = React.createElement;
   const OLD = new URLSearchParams(location.search).has('old-watcher');
   window.addEventListener('error', (e) => console.error(e.message)); // a ResizeObserver loop is an error event, not thrown

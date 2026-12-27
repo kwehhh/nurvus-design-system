@@ -2,7 +2,7 @@
 // (src/columnChart.ts): the scale and its whole-number lines, the words for each point, the labels under the chart, the
 // keys that move the focus, and the pointer and its tooltip; a LineChart is a ColumnChart drawn as a line.
 //
-// John, 17 Dec 2026: "YES do all this". The chart rules it keeps: one series in one colour (the
+// The chart rules it keeps: one series in one colour (the
 // accent), so no legend; a 2 line, smoothed without overshooting (a monotone curve: it never dips under zero or above
 // the top between two points), the area under it a faint wash of the same colour; points 8 across, drawn when there
 // are few enough (31 or fewer) and on the point under the pointer or the focus; the same scale, words and table as
@@ -47,7 +47,7 @@ export function lineChartPaths(values: number[], top: number): LineChartPaths {
 }
 
 /**
- * One line of a chart with more than one (John, 17 Dec 2026: "add all of these", the trial's people, bots and others per
+ * One line of a chart with more than one (people, bots and others per
  * day on one chart): which field of each point it reads, and its name, in the legend, at the line's end, in the
  * tooltip, the table and to a screen reader. Keep names short: they sit to the right of the chart.
  */

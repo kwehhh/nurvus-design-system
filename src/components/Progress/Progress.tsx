@@ -79,7 +79,7 @@ export default function Progress({
   const value = clampPercent(percent);
   const meaning = PROGRESS_STATUS[status] || PROGRESS_STATUS.active;
   const head = (label && !hideLabel) || showValue;
-  // slideIn (20 Dec 2026): held at 0 until the bar is first on screen, then it slides in, once (behaviour.ts). Only for
+  // slideIn: held at 0 until the bar is first on screen, then it slides in, once (behaviour.ts). Only for
   // a bar that has it as it mounts: turned on later, or off while it waits, the bar is at its value. The width written
   // is always the value (aria-valuenow's), the CSS holds it at 0 while it waits.
   const root = React.useRef<HTMLDivElement>(null);

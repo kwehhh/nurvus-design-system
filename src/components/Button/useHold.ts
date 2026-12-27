@@ -16,7 +16,7 @@ function chain<E>(ours: (event: E) => void, theirs?: (event: E) => void) {
  * `data-holding` and `--nurvus-hold-time` (the time left), and Button.scss draws its ring filling round it in that
  * time, so a click never shows a ring. Letting go, moving `cancelMove` px or leaving the button stops it. The click
  * that follows a hold is not passed on. `own` are the app's handlers, still called. Off (no onHold): nothing added.
- * The docs' header switch uses it since 19 Dec 2026 (John: hold 1 s, the ring from 0.3 s).
+ * The docs' header switch uses it: hold 1 s, the ring from 0.3 s.
  */
 export function useHold(onHold: (() => void) | undefined, time: number, own: Handlers): Handlers & { 'data-hold'?: '' } {
   const timers = React.useRef<number[]>([]);

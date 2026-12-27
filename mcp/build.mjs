@@ -39,7 +39,7 @@ const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort
   let doc = {};
   try {
     // A part that draws into <body> (Sheet, Modal) returns ReactDOM.createPortal(element, …): read as returning the
-    // element, as the docs do, so its props are here (19 Dec 2026).
+    // element, as the docs do, so its props are here.
     const source = fs.readFileSync(file, 'utf8').replace(/ReactDOM\.createPortal\((\w+),[^)]*\)/g, '$1');
     doc = parse(source, { filename: file, importer: makeFsImporter() })[0] || {};
   } catch (error) {
@@ -59,7 +59,7 @@ const components = fs.readdirSync(componentsDir).filter((n) => sourceOf(n)).sort
     default: p.defaultValue ? p.defaultValue.value : undefined,
     description: (p.description || '').trim(),
   }));
-  // Its docs section: "@category Visualizations" in its docblock for a chart (17 Dec 2026), Components without one.
+  // Its docs section: "@category Visualizations" in its docblock for a chart, Components without one.
   const category = ((doc.description || '').match(/^@category\s+(\w+)/m) || [])[1] || 'Components';
   return {
     name,
@@ -86,7 +86,7 @@ const roles = JSON.parse(fs.readFileSync(path.join(themesDir, 'roles.json'), 'ut
 const themes = fs.readdirSync(themesDir).filter((f) => f.endsWith('.json') && f !== 'roles.json' && f !== 'look.json')
   .map((f) => JSON.parse(fs.readFileSync(path.join(themesDir, f), 'utf8')))
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99))
-  // raised (20 Dec 2026): worked out from bg and surface, not a role; every theme's CSS has it as --nv-raised.
+  // raised: worked out from bg and surface, not a role; every theme's CSS has it as --nv-raised.
   .map((t) => ({ ...t, raised: raisedOf(t.colors), url: page('Themes', t.name) }));
 
 // The package source and the docs pages, through the docs site's own Vite setup.

@@ -108,7 +108,7 @@ const Row = ({ name, said, children }) => (
 ```
 
 ### A Card to Press
-A note on WordMe.sh's board: the card is the note's colour (`fill`), and a press anywhere on it opens the note (`onPress`), while its own controls, the checklist's boxes and the pin, keep working on their own. The colours here are see-through, so they tint the page in every theme (John, 21 Dec 2026, question 2, C: "`fill` (any colour the app passes) and `onPress` (hover, press, focus ring, as NURVUS's other pressable parts). Same props on the phone").
+A note on WordMe.sh's board: the card is the note's colour (`fill`), and a press anywhere on it opens the note (`onPress`), while its own controls, the checklist's boxes and the pin, keep working on their own. The colours here are see-through, so they tint the page in every theme. `fill` takes any colour the app passes; `onPress` has hover, press and focus ring, as NURVUS's other pressable parts. The phone has the same props.
 ```jsx
 import React from 'react';
 import { Button, Checkbox, Layout, Panel, Text } from '@nurvus/ui';
@@ -190,5 +190,5 @@ A card that opens can't be a `<button>`: a button inside a button is not valid H
 - **The pointer**: a press on the card's words or its empty space reaches the button; the card's own controls (buttons, links, fields, a checkbox's label) sit over it and keep their own press. The words can't be selected with the pointer, as on any button.
 - **The keyboard**: the card is one Tab stop, then its controls in order. Enter or Space on it calls `onPress`.
 - **Screen readers**: "Groceries, button", named by the title (or `pressLabel`, "Open Groceries"; with neither, by what the card says), then the heading and the card's contents as usual.
-- **Its look**: while the pointer is on the card it washes in the text, 6%, and 12% while the card itself is pressed (the outline Button's steps); the keyboard's focus ring is NURVUS's, 2 outside the card's edge. Nothing lifts, grows or moves: no shadow on hover, so the cards around it never shift (John, 21 Dec 2026: "the page shouldn't move at all").
+- **Its look**: while the pointer is on the card it washes in the text, 6%, and 12% while the card itself is pressed (the outline Button's steps); the keyboard's focus ring is NURVUS's, 2 outside the card's edge. Nothing lifts, grows or moves: no shadow on hover, so the cards around it never shift and the page holds still.
 - **On a phone** (`@nurvus/native`, the same props): the card takes a press anywhere its own controls don't, and a screen reader finds a button the size of the card first, named by the title; the controls inside stay their own stops.

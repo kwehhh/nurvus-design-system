@@ -1,9 +1,8 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
-// Heatmap (15 Dec 2026, from FieldRun's "How busy the next three months are"; John: "this is really helpful..
-// document on NURVUS also.. reminds me on GITHUB"). Months of days as squares, side by side, each square shaded by how
-// many things fall on it.
+// Heatmap (from FieldRun's "How busy the next three months are", in the manner of GitHub's contribution graph). Months
+// of days as squares, side by side, each square shaded by how many things fall on it.
 //
 // The shades: one hue, the theme's accent, none and then four, each at least 3:1 against the page and against a Panel
 // in every theme (measured: 3.10 is the least, step 1 on Apollo White's Panel), so a day with anything on it
@@ -141,7 +140,7 @@
   [aria-selected="true"][data-step="0"] > .heatmap-fill::after,
   .heatmap-swatch[data-dot]::after { background: var(--nv-text); }
 
-  // The key, as Calendar's (15 Dec 2026, John: "we need a legend"): small and quiet under the months, 8 below them,
+  // The key, as Calendar's: small and quiet under the months, 8 below them,
   // one row that wraps, 16 between entries and 4 between a mark and its word; each mark as the days draw it.
   .heatmap-legend {
     display: flex;

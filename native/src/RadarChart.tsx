@@ -62,7 +62,7 @@ const RADIUS = 12;
 
 /**
  * Several scores of one thing, each on its own axis out from the middle, joined
- * into a shape (John's site's skills radar). The highest point stands out, never
+ * into a shape (johnyagiz.dev's skills radar). The highest point stands out, never
  * by colour alone. A screen reader hears the chart as one image named by `label`
  * with every point and its value; "Show as a table" lists every number.
  */

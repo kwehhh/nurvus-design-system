@@ -70,7 +70,7 @@ const menu = (L, props) => <L.Menu style={ { width: 260 } } onNavigate={ () => {
 // Deep (data-deep): the look probe measures inside them too, every run of words and painted rectangle (the rows, the
 // current page's tint and mark, the guide lines, the dividers), past the outer box and the first words.
 const MENU_CASES = ([
-  // A count at a link's end (meta, 21 Dec 2026: WordMe.sh's labels, each with its count of notes): on every row, and
+  // A count at a link's end (meta: WordMe.sh's labels, each with its count of notes): on every row, and
   // with showMeta="hover" at rest (kept in its place, unseen), one label long enough to wrap.
   ['Menu a count on each link', (L) => menu(L, { size: 'medium', current: '#/notes', sections: [{ id: 'places', items: PLACES.map((item, i) => ({ ...item, meta: [128, 3, 41, 0][i] })) }, { ...LABELS, items: LABELS.items.map((item, i) => (i < 2 ? { ...item, meta: [12, 7][i] } : item)) }] })],
   ['Menu a count on hover, at rest', (L) => menu(L, { showMeta: 'hover', current: '#/label/groceries', sections: [{ ...LABELS, items: LABELS.items.map((item, i) => (i < 2 ? { ...item, meta: [12, 7][i] } : item)) }] })],
@@ -103,7 +103,7 @@ const MENU_CASES = ([
 ]).map(([name, draw]) => [name, draw, { deep: true }]);
 
 /**
- * LanguageSwitcher's cases (21 Dec 2026, for johnyagiz.dev): the names, their dots, the current one's weight and bar,
+ * LanguageSwitcher's cases (for johnyagiz.dev): the names, their dots, the current one's weight and bar,
  * looked inside (deep), with each language current, and a wrapped line.
  */
 const LANGUAGES = [
@@ -240,7 +240,7 @@ const CASES = [
   ['Button icon and words', (L) => <L.Button icon="add">Add Photo</L.Button>],
   ['Button icon alone', (L) => <L.Button icon="add" aria-label="Add" />],
   ['Button disabled', (L) => <L.Button disabled>Save</L.Button>],
-  // 20 Dec 2026, the outline (John: "YES white"): looked inside too, so its hairline (an inset shadow on the web, a view
+  // The outline: looked inside too, so its hairline (an inset shadow on the web, a view
   // in React Native) is drawn alike; with an icon, round, disabled.
   ['Button outline, its hairline', (L) => <L.Button type="outline">Save</L.Button>, { deep: true }],
   ['Button outline with an icon', (L) => <L.Button type="outline" icon="download">Download</L.Button>, { deep: true }],
@@ -253,9 +253,9 @@ const CASES = [
   ...['default', 'muted', 'subtle'].map((tone) => [`Text tone=${tone}`, (L) => <L.Text { ...para(L) } variant="body" tone={ tone }>Field photos</L.Text>]),
   ['Text weight=bold', (L) => <L.Text { ...para(L) } variant="body" weight="bold">Field photos</L.Text>],
   ['Icon', (L) => <L.Icon name="add" size={ 20 } />],
-  // 19 Dec 2026, the parts the WordMe.sh app needs.
+  // The parts the WordMe.sh app needs.
   ...['neutral', 'accent', 'success', 'warning', 'danger', 'info'].map((tone) => [`Tag ${tone}`, (L) => <L.Tag tone={ tone }>preview</L.Tag>]),
-  // 20 Dec 2026, the large size (28 tall in both looks, 12 at the sides, corners 8) and the code look at both sizes.
+  // The large size (28 tall in both looks, 12 at the sides, corners 8) and the code look at both sizes.
   ['Tag large', (L) => <L.Tag size="large" tone="success">live</L.Tag>],
   ['Tag code', (L) => <L.Tag variant="code">TypeScript</L.Tag>],
   ['Tag code large', (L) => <L.Tag size="large" variant="code">TypeScript</L.Tag>],
@@ -263,7 +263,7 @@ const CASES = [
   ['Progress with its label and value', (L) => <L.Progress label="Uploading photos" percent={ 40 } showValue />],
   ...['success', 'warning', 'critical'].map((status) => [`Progress ${status}`, (L) => <L.Progress label="Backup" status={ status } percent={ 88 } showValue />]),
   ...['small', 'large'].map((size) => [`Progress ${size}, label hidden`, (L) => <L.Progress size={ size } percent={ 50 } label="Storage" hideLabel />]),
-  // 20 Dec 2026, two colours and the highlighted bar: looked inside, so the bar's colour where it ends (under the fade)
+  // Two colours and the highlighted bar: looked inside, so the bar's colour where it ends (under the fade)
   // and the value's colour and weight are compared; a status keeps its one colour.
   ['Progress two colours', (L) => <L.Progress label="TypeScript" fill="gradient" size="large" percent={ 72 } showValue />, { deep: true }],
   ['Progress highlighted', (L) => <L.Progress label="React" highlight size="large" percent={ 92 } showValue />, { deep: true }],
@@ -279,7 +279,7 @@ const CASES = [
   ['Panel with a caption', (L) => <L.Panel title="Backups" caption="Updated 2 minutes ago"><L.Text { ...para(L) } variant="body">All up to date.</L.Text></L.Panel>],
   ['Panel padding small', (L) => <L.Panel padding="small"><L.Text { ...para(L) } variant="body">A smaller card.</L.Text></L.Panel>],
   ['Panel padding none', (L) => <L.Panel padding="none" caption="Full bleed"><L.Text { ...para(L) } variant="body">Edge to edge.</L.Text></L.Panel>],
-  // fill and onPress (21 Dec 2026, WordMe.sh's note cards): the app's colour, solid and see-through; a card to press,
+  // fill and onPress (WordMe.sh's note cards): the app's colour, solid and see-through; a card to press,
   // at rest, with its own controls inside (its press is drawn by nothing until hovered, pressed or focused).
   ['Panel fill, a note\'s colour', (L) => <L.Panel title="Groceries" fill="#FFEFBA"><L.Text { ...para(L) } variant="body">Milk, bread.</L.Text></L.Panel>, { deep: true }],
   ['Panel fill see-through, to press', (L) => <L.Panel title="Groceries" fill="rgba(255, 191, 0, 0.2)" onPress={ () => {} } actions={ <L.Button type="ghost" tone="muted" size="small" icon="pin" aria-label="Pin Groceries" /> }><L.Layout display="flex" flexDirection="column" itemSpacing={ 8 }><L.Checkbox label="Milk" checked /><L.Checkbox label="Bread" /></L.Layout></L.Panel>, { deep: true }],
@@ -290,7 +290,7 @@ const CASES = [
   ...['mini', 'small', 'medium', 'large', 'extra-large'].map((size) => [`ThemeToggle ${size}`, (L) => <L.ThemeToggle size={ size } dark={ false } />]),
   ['ThemeToggle night, its icons at 20', (L) => <L.ThemeToggle dark iconSize={ 20 } />],
   ['ThemeSwatch a fan of three', (L) => <L.ThemeSwatch size="large" theme={ ['apollo-white', 'paper', 'outworld'] } />],
-  // ColorSwatch (21 Dec 2026, WordMe.sh's note colours): looked inside (each dot, its edge, the chosen one's ring and tick).
+  // ColorSwatch (WordMe.sh's note colours): looked inside (each dot, its edge, the chosen one's ring and tick).
   ['ColorSwatch, a note\'s colours', (L) => <L.ColorSwatch label="Note colour" defaultValue="sun" options={ NOTE_COLOURS } />, { deep: true }],
   ['ColorSwatch, dark colours with a white tick', (L) => <L.ColorSwatch label="Label colour" defaultValue="ink" options={ [{ value: 'violet', name: 'Violet', color: '#5B3FD9' }, { value: 'ink', name: 'Ink', color: '#1F2329' }] } />, { deep: true }],
   ['ColorSwatch, its own ink', (L) => <L.ColorSwatch label="Note colour" defaultValue="mint" options={ [{ value: 'mint', name: 'Mint', color: '#D8F7E8', ink: '#0F766E' }] } />, { deep: true }],
@@ -308,18 +308,18 @@ const CASES = [
   ['TextField search', (L) => <L.TextField label="Search notes" hideLabel icon="search" placeholder="Search notes" />],
   ...['small', 'large'].map((size) => [`TextField ${size}`, (L) => <L.TextField size={ size } label="Title" placeholder="Untitled note" />]),
   ['TextField round with a button', (L) => <L.TextField shape="round" label="Search notes" hideLabel icon="search" defaultValue="paper" action={ { icon: 'close', label: 'Clear the search', onClick: () => {} } } />],
-  // 20 Dec 2026: a round field's sides are half its height at every size (16, 24 here), its button as far in as before.
+  // A round field's sides are half its height at every size (16, 24 here), its button as far in as before.
   ...['small', 'large'].map((size) => [`TextField ${size} round with a button`, (L) => <L.TextField size={ size } shape="round" label="Search notes" hideLabel icon="search" defaultValue="paper" action={ { icon: 'close', label: 'Clear the search', onClick: () => {} } } />]),
   ['TextField password', (L) => <L.TextField type="password" label="Password" defaultValue="correct horse" />],
   ['TextField read only', (L) => <L.TextField readOnly label="Invite link" defaultValue="wordme.sh/join" />],
   ['TextField disabled', (L) => <L.TextField disabled label="Title" placeholder="Untitled note" />],
   ['TextField several lines', (L) => <L.TextField multiline label="Note" placeholder="Write something" />],
-  // The quiet look (21 Dec 2026, WordMe.sh's note title and checklist rows): no edge, no fill, at rest; with an error, its box.
+  // The quiet look (WordMe.sh's note title and checklist rows): no edge, no fill, at rest; with an error, its box.
   ['TextField quiet', (L) => <L.TextField variant="quiet" label="Title" defaultValue="Groceries" />, { deep: true }],
   ['TextField quiet, several lines', (L) => <L.TextField variant="quiet" multiline label="Note" placeholder="Write something" />, { deep: true }],
   ['TextField quiet with an error', (L) => <L.TextField variant="quiet" label="Item" defaultValue="" error="Write something, or remove the row." />, { deep: true }],
-  // Menu (19 Dec 2026, for the WordMe.sh app's side menu): 260 wide, so a long label wraps as in the docs.
-  // 26 Dec 2026, the parts FieldRun has under the same names.
+  // Menu (for the WordMe.sh app's side menu): 260 wide, so a long label wraps as in the docs.
+  // The parts FieldRun has under the same names.
   ...BUTTON_GROUP_CASES,
   ...PAGE_HEADER_CASES,
   ...CALENDAR_CASES,
@@ -330,10 +330,10 @@ const CASES = [
   ...HEATMAP_CASES,
   ...MENU_CASES,
   ...LANGUAGE_CASES,
-  // Slider (21 Dec 2026, with uneven steps, marks and a marked value; John: "YES"): 280 wide, its track, fill, thumb,
+  // Slider (with uneven steps, marks and a marked value): 280 wide, its track, fill, thumb,
   // words and marks compared inside.
   ...SLIDER_CASES,
-  // 20 Dec 2026, the WordMe.sh phone app's parts (step 2 of its plan). Link: alone in a sentence's Text, and inside one,
+  // The WordMe.sh phone app's parts (step 2 of its plan). Link: alone in a sentence's Text, and inside one,
   // looked inside (where its words sit among the sentence's).
   ['Text with a Link', (L) => <L.Text { ...para(L) } variant="body"><L.Link href="#/Components/Link">Link on Me</L.Link></L.Text>],
   ['Text with a Link in a sentence', (L) => <L.Text { ...para(L) } variant="body">New here? <L.Link href="#/sign-up">Create an account</L.Link> to keep them.</L.Text>, { deep: true }],
@@ -367,13 +367,13 @@ const CASES = [
   ['DateField large, a day', (L) => <L.DateField label="Remind me on" size="large" value="2026-12-24" onChange={ () => {} } />],
   ['DateField with an error', (L) => <L.DateField label="Finish by" value="2026-11-02" error="That day has passed. Pick today or later." onChange={ () => {} } />],
   ['DateField small', (L) => <L.DateField label="From" size="small" value="2026-01-05" onChange={ () => {} } />],
-  // TimeField (21 Dec 2026, WordMe.sh's reminder time beside its day): no time yet with a hint, a time at large, an
+  // TimeField (WordMe.sh's reminder time beside its day): no time yet with a hint, a time at large, an
   // error, small. Its box is TextField's, as DateField's.
   ['TimeField, no time yet', (L) => <L.TimeField label="Remind me at" hint="We send it to this device." value="" onChange={ () => {} } />],
   ['TimeField large, a time', (L) => <L.TimeField label="Remind me at" size="large" value="09:00" onChange={ () => {} } />],
   ['TimeField with an error', (L) => <L.TimeField label="Visit at" value="06:30" min="08:00" error="The office opens at 8:00 AM." onChange={ () => {} } />],
   ['TimeField small', (L) => <L.TimeField label="From" size="small" value="21:30" onChange={ () => {} } />],
-  // The small parts FieldRun shares by name (26 Dec 2026). Each in a 320 column, as a card's.
+  // The small parts FieldRun shares by name. Each in a 320 column, as a card's.
   // Divider: the hairline with its room, 16 apart, with a label at the start and in the middle.
   ['Divider', (L) => <L.Divider style={ { width: 320 } } />],
   ['Divider 16', (L) => <L.Divider spacing={ 16 } style={ { width: 320 } } />],
@@ -434,7 +434,7 @@ const FONT_CASES = [
 /**
  * Cases that cover the screen (a Sheet or a Modal: over the page, in <body>), so they can't stand side by side: each
  * is drawn alone and open, ?screen=<name>&side=web|native, and the browser script measures the sheet or the modal
- * itself on each side (Modal since 19 Dec 2026, its footer too).
+ * itself on each side (a Modal's footer too).
  */
 const SCREEN_CASES = [
   ['Sheet', (L) => <L.Sheet visible title="Request changes"><L.Text { ...para(L) } variant="body">Tell the office what to change.</L.Text></L.Sheet>],
@@ -443,7 +443,7 @@ const SCREEN_CASES = [
   ['Modal', (L) => <L.Modal visible title="Rename the board"><L.Text { ...para(L) } variant="body">Give it a name you will know it by.</L.Text></L.Modal>],
   ['Modal, small, no title', (L) => <L.Modal visible size="small" label="Keyboard shortcuts"><L.Text { ...para(L) } variant="body">N starts a note, / searches.</L.Text></L.Modal>],
   ['Modal, large', (L) => <L.Modal visible size="large" title="Request changes"><L.Text { ...para(L) } variant="body">Tell the office what to change.</L.Text></L.Modal>],
-  // Its footer (19 Dec 2026): Cancel, then the action, sharing its width, pinned at its foot.
+  // Its footer: Cancel, then the action, sharing its width, pinned at its foot.
   ['Modal with a footer', (L) => (
     <L.Modal visible size="small" title="Delete this note?" footer={ <><L.Button type="secondary">Keep It</L.Button><L.Button type="danger">Delete Note</L.Button></> }>
       <L.Text { ...para(L) } variant="body">It goes from every device you sign in on.</L.Text>

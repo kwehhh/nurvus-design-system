@@ -17,7 +17,7 @@ code, pre, kbd, samp { font-variant-ligatures: none; }
 code { font-family: var(--nv-font-mono); font-size: 0.9em; }
 
 // Header
-// The header's height. Round 11 tried 64px with a bigger logo; the user kept the original 56px.
+// The header's height: 56px. A 64px header with a bigger logo takes too much of the page.
 :root { --dx-header-h: 56px; }
 
 // Three columns so the search sits at the true center: start | search | tools.
@@ -37,7 +37,7 @@ code { font-family: var(--nv-font-mono); font-size: 0.9em; }
   border-bottom: 1px solid var(--nv-border);
 }
 
-// Mark 28px, letters 14px (round 11 tried 40 / 20px; the user kept these).
+// Mark 28px, letters 14px (40 / 20px are too big for the header).
 .dx-brand {
   display: inline-flex;
   align-items: center;
@@ -212,8 +212,8 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 }
 
 // The column itself, its slide and its phone drawer are @nurvus/ui's Sidebar
-// (Components > Sidebar; it was this site's own until 5 Dec 2026: the motion
-// study of round 10, closing to 0 while the contents slide and fade). Here: only
+// (Components > Sidebar, with its motion:
+// closing to 0 while the contents slide and fade). Here: only
 // the room around the search and the links.
 .dx-sidebar-body { padding: 16px 12px 32px; }
 
@@ -232,11 +232,11 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 }
 
 // The page: 1100px at most, centered in whatever room the main area has
-// (2026-12-01: it hugged the left edge; with the sidebar hidden on a 1512px
-// screen that left 0px on the left and 348px on the right).
+// (without it, it hugs the left edge: with the sidebar hidden on a 1512px
+// screen that leaves 0px on the left and 348px on the right).
 .dx-page { max-width: 1100px; }
 
-// "On this page" (PageAnchor.jsx, round 9): a column beside the page on wide
+// "On this page" (PageAnchor.jsx): a column beside the page on wide
 // screens, sticky under the header. Narrower than that, the page has the room.
 .dx-main-grid { display: block; max-width: 1100px; margin-inline: auto; }
 .dx-page-anchor { display: none; }
@@ -265,7 +265,7 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 // Pages that have no "On this page" column say so in App.jsx's route table
 // (data-anchor="none": the front page, the Components index, Not found,
 // Review), so they get one centered column from their first frame
-// (2026-12-01: the Components index sat 124px left of center beside an empty
+// (else the Components index sits 124px left of center beside an empty
 // column). Not keyed off the column itself (:has(.dx-page-anchor)): it fills
 // in after the first paint, so some pages were drawn 124px off for a frame.
 .dx-main-grid[data-anchor="none"] {
@@ -291,13 +291,13 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   backdrop-filter: blur(14px) saturate(1.4);
 }
 
-// Not on a phone (round 13): there the sidebar is a drawer over the page, so it
+// Not on a phone: there the sidebar is a drawer over the page, so it
 // keeps its own color, and the header turns solid while the drawer is open.
 @media (min-width: 761px) {
   body:has(.dx-header[data-flow="true"]) .dx-sidebar { background: transparent; }
 
-  // No line beside it either (2026-12-01): the see-through header has no
-  // bottom line for it to meet, so it started in mid-air and looked broken.
+  // No line beside it either: the see-through header has no bottom line for it
+  // to meet, so it would start in mid-air and look broken.
   body:has(.dx-header[data-flow="true"]) .dx-sidebar .sidebar-inner { border-right-color: transparent; }
 }
 
@@ -405,8 +405,8 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 }
 
 
-// The Themes page's theme menu (ThemePicker in ThemeSwitcher.jsx, round 11; it
-// was the header's until the Day / Night switch): @nurvus/ui's Select, a swatch
+// The Themes page's theme menu (ThemePicker in ThemeSwitcher.jsx;
+// the header has the Day / Night switch): @nurvus/ui's Select, a swatch
 // beside each theme. (Doubled up so it outranks the package's .nurvus.select rules.)
 .dx-theme-pick {
   display: flex;
@@ -423,7 +423,7 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 
   .select-value { display: inline-flex; align-items: center; gap: 10px; }
 
-  // Tall enough for every theme (ten since 23 Dec 2026: 620 holds them; probeMotion measures it); on a short window, as tall as fits.
+  // Tall enough for every theme (ten: 620 holds them; probeMotion measures it); on a short window, as tall as fits.
   .select-list { --nurvus-select-list-height: min(620px, calc(100dvh - 72px)); min-width: 270px; background: var(--nv-bg); }
   .select-option { gap: 12px; padding-top: 7px; padding-bottom: 7px; }
 }
@@ -504,7 +504,7 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   td code { white-space: nowrap; }
 }
 
-// A component page's first example, right under its name and one line (ComponentPage.jsx; round 18): its title
+// A component page's first example, right under its name and one line (ComponentPage.jsx): its title
 // as the example titles below are drawn (an <h2> here, as nothing is above it but the page's name), the component,
 // then its caption. 8 from the title to its example, 12 to the caption, 32 to what follows (NURVUS Spacing).
 .dx-hero { margin: 0 0 var(--space--32); }
@@ -714,7 +714,7 @@ $dx-beside-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 // A table wider than the screen scrolls sideways in this box, never the page
-// (round 13). When it scrolls it is in the Tab order (components/scrollBoxes.js).
+// When it scrolls it is in the Tab order (components/scrollBoxes.js).
 .dx-table-scroll {
   overflow-x: auto;
 
@@ -906,7 +906,7 @@ html[data-mode="light"] .nv-wordmark-sheen {
 }
 
 // Hover (brandFx.jsx speeds the turning): the mark lifts a little. No glow
-// (round 8: a colored halo behind it was too strong).
+// (a colored halo behind it is too strong).
 .nv-brand-mark-wrap {
   position: relative;
   display: inline-flex;
@@ -996,8 +996,8 @@ html[data-motion="paused"] *::after { animation-play-state: paused !important; }
 
 // ...except the one-shot entrances, which end by themselves in under 2s (not
 // the looping motion 2.2.2 is about). Frozen on their first frame they hide
-// what they bring in (2026-12-01: the logo pieces start invisible, so with
-// motion paused the header and front-page logos were blank). The logo and
+// what they bring in (the logo pieces start invisible, so with
+// motion paused the header and front-page logos would be blank). The logo and
 // the "Letter by letter" text skip theirs and show finished, as with
 // prefers-reduced-motion; the full-page modal runs its 0.3s slide, because
 // it only settles (opens, or closes and drops the dimmer) when the
@@ -1043,7 +1043,7 @@ html[data-motion="paused"] .nurvus.portal .modal { animation-play-state: running
   }
 }
 
-// The footer at the end of every page (Footer.jsx; John, 15 Dec 2026: "yes right here is good"): whether motion is
+// The footer at the end of every page (Footer.jsx): whether motion is
 // on, and Pause Motion / Play Motion. A line over it, as wide as the page above, its contents centred.
 .dx-footer {
   display: flex;

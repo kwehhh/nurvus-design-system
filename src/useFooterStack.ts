@@ -1,5 +1,5 @@
 // A Modal's or a Sheet's footer in React: its buttons in the order to draw them, and whether they stack. The rule is
-// src/footer.ts's, measured as stackFooter.ts measures it for Respawn (John, 21 Dec 2026: "1A 2B").
+// src/footer.ts's, measured as stackFooter.ts measures it for Respawn.
 
 import React from 'react';
 import { stackOrder } from './footer';

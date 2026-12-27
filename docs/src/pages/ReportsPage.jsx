@@ -8,8 +8,7 @@ import './Guides.scss';
 import './Patterns.scss';
 import './ReportsPage.scss';
 
-// 19 Dec 2026 (John, of the test page made to pick the Menu's sizes: "the examples on this page are really nice, if they
-// do not exist already, ADD them to NURVUS pages"). The same made-up page, kept: a small team's reports, every part NURVUS's.
+// A made-up page that shows the Menu's sizes in place: a small team's reports, every part NURVUS's.
 const DAYS = 30;
 const day = (i) => new Date(Date.UTC(2026, 10, 18 + i)).toISOString().slice(0, 10);
 const PEOPLE = [3, 1, 2, 5, 4, 2, 1, 6, 5, 3, 4, 8, 7, 3, 5, 4, 2, 9, 6, 7, 4, 2, 5, 8, 6, 5, 3, 7, 6, 10];

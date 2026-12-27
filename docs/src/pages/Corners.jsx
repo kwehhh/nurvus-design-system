@@ -6,11 +6,8 @@ import './Guides.scss';
 import './SpacingSizes.scss';
 import './Corners.scss';
 
-// Foundations › Corners. John, 19 Dec 2026, of two articles on nested corners (Further Reading, below): "very
-// accurate.. keep this in mind on NURVUS can we add a page for this about rounded corners.." and "same with this one..
-// very good". His calls on corners, the same day: "wider elements 6 works better, shorter or smaller, 2px is better";
-// "keep 6 for menu corners"; of a large TextField's button, which the nesting rule would make square: "we agreed on 4
-// right?".
+// Foundations › Corners: nested corners (Further Reading, below). Wider elements work better at 6, shorter or smaller
+// ones at 2px; a menu's corners stay 6. A large TextField's button, which the nesting rule would make square, is 4.
 //
 // Every number on this page is measured, as on Spacing and Sizes, and with its code (SpacingSizes.jsx: the parts, how
 // they are drawn unseen by React or Respawn, how they are read). The nested pairs below are read from the same

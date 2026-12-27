@@ -1,5 +1,5 @@
 // ImageViewer (React): its layers changing while the stage changes size, again and again, as Image Diff's Highlight
-// does on a phone: no "ResizeObserver loop completed with undelivered notifications". Before 22 Dec 2026 the viewer
+// does on a phone: no "ResizeObserver loop completed with undelivered notifications". Before the one size watcher, the viewer
 // made a new size watcher each time its layers changed, and when one started in the frame the stage got shorter, the
 // browser warned (Image Diff on alpha.108, WebKit as an iPhone: 10 of 20 runs). The calibration makes a new watcher at
 // each change from the page itself and expects the warning back.
@@ -29,7 +29,7 @@ test(`the layers changed ${TIMES} times as the stage gets shorter and taller: no
   expect(loops(errors.seen)).toBe(0);
 });
 
-test('calibration: a new watcher made at each change, as before 22 Dec 2026, the check sees the loop', async ({ page, errors, browserName }, info) => {
+test('calibration: a new watcher made at each change, the check sees the loop', async ({ page, errors, browserName }, info) => {
   // WebKit gave none on this page in 120 changes, even with a watcher made at each one (Image Diff on alpha.108 as an
   // iPhone did, 10 of 20 runs: timing this page doesn't hit), so it can't show the check sees it there.
   test.skip(browserName === 'webkit', 'WebKit gives no ResizeObserver loop on this page, even the old way');

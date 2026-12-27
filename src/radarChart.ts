@@ -3,7 +3,7 @@
 // each dot and label sits and which way its words run, which point is the highest, the words for each, and the sizes
 // every version draws it at.
 //
-// From the skills radar on John's site, johnyagiz.dev (John, 20 Dec 2026: "lets add the radar chart to NURVUS"). The
+// From the skills radar on johnyagiz.dev. The
 // site's geometry, kept: the first axis straight up and the rest clockwise, evenly round; four rings at a quarter, a half,
 // three quarters and the whole; each label at 118% of the outer ring's radius, read away from the middle (to the right
 // of a point on the right, above a point at the top); dots 7 across, the highest point's 12 with a glow, and its label
@@ -12,7 +12,7 @@
 // chart colour; and the labels at the caption size whatever the chart's size, so they stay readable on a phone
 // (the site's are drawn in its picture, 11 at 440 wide, and shrink with it).
 //
-// The rings as big as the labels let them be (option C, 20 Dec 2026): the room kept beside the rings is worked out from
+// The rings as big as the labels let them be: the room kept beside the rings is worked out from
 // how wide each label's words are (Inter's own widths, below), not a fixed 96, so a chart with short labels, or with none
 // at the sides, gets bigger rings. Every label stays on one line while the rings can still take half the chart's width;
 // past that, the labels wrap at their spaces, the rings as big as the longest word beside them allows; and the rings
@@ -21,9 +21,9 @@
 // middle beside them (as many lines as it may wrap to); the label straight above (or below) the middle moves out past
 // them; and the chart grows by as much, so no two labels come closer than RADAR_CHART.gap and none runs out of the chart.
 //
-// The floor was a quarter until 20 Dec 2026 (C2): on a 320 phone (John's card, the chart 222 wide) a quarter broke
-// "Performance" in two and pushed "CSS & Motion", on two lines, 0.4 into "Accessibility". A fifth keeps every word
-// whole there (the rings 40 across, not 47) and the slanted labels now make room; under a fifth a word breaks, its
+// The floor is a fifth, not a quarter: on a 320 phone (the chart 222 wide) a quarter breaks
+// "Performance" in two and pushes "CSS & Motion", on two lines, 0.4 into "Accessibility". A fifth keeps every word
+// whole there (the rings 40 across, not 47) and the slanted labels make room; under a fifth a word breaks, its
 // extra line counted, so the labels still keep apart.
 
 /** One axis: its name, and its value (0 to `max`). */
@@ -41,7 +41,7 @@ export type RadarChartHighlight = 'max' | 'none';
 
 /**
  * The sizes every version draws it at, in pixels unless said (the web writes them as CSS variables and SVG
- * attributes, @nurvus/native draws with them as they are), 20 Dec 2026.
+ * attributes, @nurvus/native draws with them as they are).
  */
 export const RADAR_CHART = {
   /** How wide it grows (it shrinks to fit a narrower column): the site's is 455 at its widest. */
@@ -78,7 +78,7 @@ export const RADAR_CHART = {
 /**
  * Inter's advance widths at the caption size (its text optical size), in thousandths of an em, for the printable ASCII
  * characters from the space to "~": regular (400) and semibold (600, the highest point's label). Measured in the docs'
- * Inter Variable at 14px, 20 Dec 2026; a label's estimate is within 1% of the browser's (a little over: kerning only
+ * Inter Variable at 14px; a label's estimate is within 1% of the browser's (a little over: kerning only
  * takes away).
  */
 const INTER_400 = [

@@ -54,10 +54,9 @@ const menuSections = (framework) => navSections(framework).map((s) => ({
  * it is left whole.
  */
 /**
- * The page you are on, in sight: opened from a link (design.nurvus.ai/#/Components/DownloadCard), the menu marked
- * DownloadCard but stayed at its top, 1359 down a 900 window (John, 20 Dec 2026: "I have no context... can opening
- * the urls scroll the menu and highlight the menu item?"). When the page changes, or the drawer opens, and its item is
- * out of sight, the menu scrolls it to the middle, at once (no glide: nothing to follow). An item already in sight
+ * The page you are on, in sight: without this, a page opened from a link (design.nurvus.ai/#/Components/DownloadCard)
+ * is marked in a menu still at its top, far above the item, with no context. When the page changes, or the drawer
+ * opens, and its item is out of sight, the menu scrolls it to the middle, at once (no glide: nothing to follow). An item already in sight
  * stays where it is, so a click in the menu never moves it.
  */
 function useCurrentInSight(current, open) {

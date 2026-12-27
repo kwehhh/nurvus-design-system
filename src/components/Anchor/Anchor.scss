@@ -8,9 +8,8 @@
   line-height: 1.25rem;
 
   // The heading ("On this page") and its icon in text-subtle, a step lighter than the rows (text-muted), so it reads as
-  // the list's label and not as a row (John, 15 Dec 2026, of FieldRun's: "can we make the on this page color a lighter
-  // text color than the anchor buttons?"; 16 Dec, of #646B7B: "your pick is good"). It is words people read at 13, so
-  // every theme keeps text-subtle 4.5:1 on bg (tools/contrast.mjs checks it as "anchor heading on bg").
+  // the list's label and not as a row. It is words people read at 13, so every theme keeps text-subtle 4.5:1 on bg
+  // (tools/contrast.mjs checks it as "anchor heading on bg").
   .anchor-title {
     display: flex;
     align-items: center;
@@ -35,14 +34,12 @@
   .anchor-track { stroke: var(--nv-border-strong); stroke-width: 1; }
 
   // A dot where the line starts and one where it ends, in the line's own colour always: never lit, the first or last
-  // row being read or not. They used to take the accent then (John, 15 Dec 2026, image 103: "when first item selected
-  // e.g. Profile, do not make the entry dot blue... it confuses the visual context, same applies for last dot"): the
-  // short bar beside the row says which section is being read, and a blue dot beside it read as a second marker.
+  // row being read or not. The short bar beside the row says which section is being read, and an accent dot beside it
+  // reads as a second marker and confuses it.
   .anchor-cap { fill: var(--nv-border-strong); }
 
-  // The highlight: the same path, a short bar (14, 3 wide) beside the row being read, sliding along the rail. It was
-  // the row's whole stretch of the rail, 2 wide (John, 15 Dec 2026, of D on the Review page: "keep this one's short
-  // access bar.. it's really good").
+  // The highlight: the same path, a short bar (14, 3 wide) beside the row being read, sliding along the rail, not the
+  // row's whole stretch of it.
   .anchor-thumb {
     stroke: var(--nv-accent);
     stroke-width: 3;
@@ -57,17 +54,15 @@
 
   li { padding-left: calc(var(--anchor-level, 0) * 0.75rem + 1rem); }
 
-  // 2 between two rows that belongs to neither, as between Menu's items: a click that lands there opens nothing
-  // (John, 15 Dec 2026: "remember the 4px vertical gap thing? on here.. let's set it to 2px between anchor buttons").
+  // 2 between two rows that belongs to neither, as between Menu's items: a click that lands there opens nothing.
   li + li { margin-top: 0.125rem; }
 
   // A row reaches 8 past its words on either side, so its washes have room while the words stay in line with the
   // title. Every row is a ghost Button: no fill at rest; under the pointer and pressed the text at 8% and 14%, which
-  // show on any ground in every theme (9 Dec 2026, of FieldRun's "On this page": "does the anchor support hover and
-  // pressed states? I dont see any"; the words alone darkening was too little to see).
+  // show on any ground in every theme (the words alone darkening is too little to see).
   //
-  // A long title wraps to a second line and ends in "…" after two (it was one line, cut, its wash fading out to the
-  // right: John, 14 Dec 2026, "the highlighted row looks cut off here"). The words and an unseen copy of them at 500
+  // A long title wraps to a second line and ends in an ellipsis after two (cut at one line, with its wash fading out to
+  // the right, a highlighted row looks cut off). The words and an unseen copy of them at 500
   // share one grid cell, so the row is as tall as its words at 500: the row being read turns 500 without wrapping
   // again, and nothing under it moves.
   .anchor-link {
@@ -102,10 +97,9 @@
     &:active { color: var(--nv-text); background-color: color-mix(in srgb, var(--nv-text) 14%, transparent); }
 
     // Keyboard focus (:focus-visible only, so never after a click or a touch): the 2px accent ring over the accent at
-    // 10%, the wash the row being read had at rest from bd922b3, and the words in the text colour. One rule for every
-    // row, the row being read or not. It comes after :hover and :active, so with the pointer on a focused row the focus
-    // wash stays. John, 15 Dec 2026, of the ring alone on the row being read (image 119, its wash gone at rest): "only
-    // feedback I have.. can we keep the blue background and focus? easier on the eyes". The rest stays a ghost button.
+    // 10%, and the words in the text colour. One rule for every row, the row being read or not. It comes after :hover
+    // and :active, so with the pointer on a focused row the focus wash stays. The ring comes with the wash, not alone:
+    // the blue background is easier on the eyes. The rest stays a ghost button.
     &:focus-visible {
       outline: 2px solid var(--nv-accent);
       outline-offset: -2px;
@@ -114,11 +108,9 @@
     }
 
     // The row being read: its words in the text colour at 500, the short accent bar on the rail beside it, and no
-    // fill at rest. Under the pointer and pressed it takes the same ghost washes as every row, and with keyboard focus
-    // the same focus wash (above). It had the accent at
-    // 10% across the row from 15 Dec 2026 (B on the Review page) until John, the same day, image 107: "thinking more
-    // about this... when there is no mouse hover or pressed... we don't need the background color.. treat this closer
-    // to a ghost button, because the active line already communicates the information".
+    // fill at rest: the bar already says which row is being read, so the row stays close to a ghost button. Under the
+    // pointer and pressed it takes the same ghost washes as every row, and with keyboard focus the same focus wash
+    // (above).
     &[data-active="true"] {
       color: var(--nv-text);
       font-weight: 500;

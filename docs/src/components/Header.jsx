@@ -43,13 +43,13 @@ export function newerVersion(a, b) {
  * The newest @nurvus/ui on npm. package.json holds only the BASE version (CI
  * sets the alpha number while publishing), so it would show a stale label.
  * Starts on the version written in when the site was built, so the label is
- * there with the header (16 Dec 2026: it used to show nothing until npm
- * answered). npm is still asked quietly: a release since the build moves it
+ * there with the header (without it the label shows nothing until npm
+ * answers). npm is still asked quietly: a release since the build moves it
  * on, and a slow npm read (one can lag a publish by minutes) never moves it
  * back. A build that couldn't reach npm shows nothing until npm answers, and
  * stays empty if npm can't be reached either: package.json's number is only
- * the base CI publishes from (it showed v0.1.0-alpha.1; John, 17 Dec 2026:
- * "fine to show nothing... just leave it empty").
+ * the base CI publishes from (shown, it would read v0.1.0-alpha.1, so an empty
+ * label is better).
  */
 export function useLatestVersion() {
   const [version, setVersion] = React.useState(BUILT_WITH);
@@ -73,7 +73,7 @@ export function useLatestVersion() {
  */
 export default function Header({ onMenu, navShown, phone, flow = false, onQuery }) {
   const version = useLatestVersion();
-  // See-through over the front page (round 11, under review): solid again once the page scrolls.
+  // See-through over the front page: solid again once the page scrolls.
   const [scrolled, setScrolled] = React.useState(false);
   // On the front page the big logo and name are the page's own, so the header's are put away until they have gone
   // under the header (the name's foot at the header's foot): one brand in view at a time. They keep their room, so
@@ -103,8 +103,8 @@ export default function Header({ onMenu, navShown, phone, flow = false, onQuery 
   return (
     <header className="dx-header" ref={ headerRef } data-flow={ flow || undefined } data-scrolled={ flow ? scrolled : undefined }>
       <div className="dx-header-start">
-        { /* Round 10: the hamburger (Slide, asymmetric lines), or on a desktop the sidebar
-            icon when chosen on Review. ⌘B / Ctrl+B toggles it (App.jsx); the tooltip shows
+        { /* The hamburger (Slide, asymmetric lines), or on a desktop the sidebar
+            icon that navButton.js gives. ⌘B / Ctrl+B toggles it (App.jsx); the tooltip shows
             the keys, and aria-keyshortcuts tells assistive technology. */ }
         <Tooltip id="dx-nav-tip" content={ navShown ? 'Hide sidebar' : 'Show sidebar' } shortcut={ phone ? undefined : [mod, 'B'] } align="start">
           <NavToggle

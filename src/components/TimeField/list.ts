@@ -1,8 +1,7 @@
-// TimeField's own list of times (21 Dec 2026), shared by the React and the Respawn TimeField as DateField's calendar.ts
-// is: plain DOM, no React, so whichever TimeField opens it draws the same markup and takes the same keys. John, of the
-// browser's own popup in a dark theme: "how come the colours are weird? I'm looking at a dark theme" (Chrome drew its
-// grey box with light-blue cells, whatever the theme). His pick 3A for the phone was "NURVUS's list in a Sheet"; the
-// web now opens the same list, in the theme's colours.
+// TimeField's own list of times, shared by the React and the Respawn TimeField as DateField's calendar.ts
+// is: plain DOM, no React, so whichever TimeField opens it draws the same markup and takes the same keys. The
+// browser's own popup takes no theme (in a dark theme Chrome draws its grey box with light-blue cells, whatever the
+// theme), so the web opens the same list as the phone's Sheet, in the theme's colours.
 //
 // The clock at the field's start is a button that opens it. From 640 wide up (`isAtLeast('sm')`) it drops under the
 // field, in a Select's popup look; under 640 it rises in the TimeField's Sheet, as @nurvus/native's does. The field

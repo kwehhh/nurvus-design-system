@@ -38,8 +38,8 @@ export interface MenuTreeBaseProps extends Omit<React.HTMLAttributes<HTMLDivElem
 }
 
 /**
- * Menu kind="tree" (inside Menu; the public Tree component until round 11,
- * last in commit fa52acb). A nested list of rows to pick from, like a layers panel. Rows indent by
+ * Menu kind="tree" (inside Menu; formerly the public Tree component, last in commit
+ * fa52acb). A nested list of rows to pick from, like a layers panel. Rows indent by
  * depth, the active one is highlighted, and a click reports the row's path.
  * By keyboard (the WAI-ARIA tree pattern): Tab reaches the active row, the
  * arrow keys move between rows, Enter or Space picks one.

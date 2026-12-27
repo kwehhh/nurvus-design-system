@@ -105,9 +105,8 @@
 
 // Pinned: its bottom-left corner, ring included, 8 × 8 over the top-right corner of what it is pinned to, so a wider
 // number grows outward (right and up), never further over the icon; a ring of the color behind it keeps it clear of
-// the icon's lines. John, 20 Dec 2026, of FieldRun's bell: centred on the corner, "23" covered 14 × 12 of the 20 px
-// bell; he chose "B: small fixed overlap". On anything but the page (a Panel, a tinted bar), set --badge-ring to
-// that color.
+// the icon's lines. Centred on the corner, "23" would cover 14 × 12 of the 20 px bell in FieldRun, so the overlap is
+// small and fixed. On anything but the page (a Panel, a tinted bar), set --badge-ring to that color.
 .#{$cls-prefix}.badge-anchor {
   position: relative;
   display: inline-flex;

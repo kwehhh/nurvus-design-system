@@ -2,17 +2,14 @@ import React from 'react';
 import { Button, Panel, SegmentedControl, Slider, Tag, Text } from '@nurvus/ui';
 import './SpacingSandbox.scss';
 
-// The Spacing Sandbox (21 Dec 2026). John, of the spacing test card made for his own site (sliders that snap to the
-// steps, "today" marks, Show px, a first-screen line): "this is really cool can we add a demo like this on nurvus
-// somewhere for spacing for testing sandbox versions". Earlier the same day: "Like if there was a slider to play with
-// spacing steps.. to try manually how each section will fit or groups of sections, that will help a lot".
+// The Spacing Sandbox. Sliders that snap to the spacing steps let a reader try by hand how each section, and each
+// group of sections, will fit.
 //
 // - A sample page of NURVUS parts (a hero, two sections, a row of cards, a card with two buttons, a footer), drawn at a
 //   phone's width or a desk's, scaled down to fit when it is wider than the room here. Every gap is a real --space--N.
 // - One NURVUS Slider per gap, on the steps themselves (steps: 0 4 8 … 48 64, evenly along the track; an arrow key moves
 //   one step), each step written under the track (marks) and NURVUS's default for the width in the accent (marked), which
-//   screen readers hear as "16 px, the default". Slider has had uneven steps, marks and a marked value since 21 Dec
-//   2026, for this (John: "YES"); before, the sandbox moved each slider along the steps' places and drew them here.
+//   screen readers hear as "16 px, the default". Slider has uneven steps, marks and a marked value for this.
 // - A slider left at its default follows NURVUS for the width shown (hero top 64 on a desk, 24 on a phone). Moved, the
 //   pick is for every width.
 // - No browser storage: the picks are in the address (?hero=48&width=393…), so a reload or a shared link keeps them.

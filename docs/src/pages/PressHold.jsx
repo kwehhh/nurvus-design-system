@@ -7,9 +7,8 @@ import './Guides.scss';
 import './Patterns.scss';
 import './PressHold.scss';
 
-// From the docs' header switch (John, 19 Dec 2026: hold it 1 s for every theme; of the ring round it while held: "the
-// line that goes around the button is perfect!! add this as a button or pattern"; the ring from 0.3 s: "when you
-// combine them, its really fluid"). Button's onHold draws it; this page says when to use it.
+// From the docs' header switch: hold it 1 s for every theme, with a line that goes round the button while held, from
+// 0.3 s, so the two read as one fluid motion. Button's onHold draws it; this page says when to use it.
 
 const { time, ringDelay, cancelMove } = metrics.hold;
 const s = (ms) => `${ms / 1000} s`;

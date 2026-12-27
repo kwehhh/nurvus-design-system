@@ -2,7 +2,7 @@ import React from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import './Backdrop.scss';
 
-// The front page's background (2026-12-08). By default Pulse field: the 8px
+// The front page's background. By default Pulse field: the 8px
 // grid over the brand's six colors, pixels lighting up near the mark, drifting
 // through the logo's colors and fading out. Six still ones were drawn with it;
 // Foundations > Brand shows them all, and "Show on the front page" puts one
@@ -26,7 +26,7 @@ export const BACKDROPS = [
   { id: 'currents', name: 'Currents', about: 'The mark’s two currents, turning opposite ways, carried across the page as spiral lines.' },
 ];
 export const DEFAULT_BACKDROP = 'pulse-field';
-// No background: the hero's own soft glow, as the front page was before 8 Dec 2026 (Brand's bar offers it).
+// No background: the hero's own soft glow alone (Brand's bar offers it).
 export const NO_BACKDROP = { id: 'none', name: 'None', about: 'No background: only the hero’s own soft glow behind the mark.' };
 // How strong a background is drawn: 25% to 200%, 100% as designed.
 export const STRENGTH = { min: 0.25, max: 2, step: 0.05 };
@@ -112,16 +112,16 @@ const inBox = (box, x, y, px = 20, py = 12) => box && x > box[0] - px && x < box
  * and the mode, in the frame's own pixels. `frame` null = the whole page.
  *
  * On the front page the sidebar is see-through and the background runs on
- * under it (9 Dec 2026, the user: "the sidebar would open and show"). Opening
- * it moves the mark, and the background follows the mark: the user tried both
- * on localhost (stays put / follows the logo) and picked "Follows the LOGO".
+ * under it, so it shows through the sidebar when that opens. Opening
+ * the sidebar moves the mark, and the background follows the mark rather than
+ * staying put.
  *
  * While the layout moves (a window being resized) it measures every frame
  * and moves what is drawn with the mark (--bd-dx, --bd-dy on the frame), with
  * the words' row (--bd-row-now); it redraws only once nothing has moved for 3
- * frames, then clears those. 8 Dec 2026, the user: "when you show and hide the sidebar.. the
- * animation flickers and takes a moment to reload". It used to wait 120ms after
- * the last change: the slide ended at ~224ms, the background jumped at ~389ms.
+ * frames, then clears those. Waiting for the last change instead (120ms) makes
+ * it flicker when the sidebar is shown or hidden: the slide ends at ~224ms and
+ * the background would jump at ~389ms.
  * Returns [g, frame]: the geometry, and a ref for the frame's element.
  */
 function useGeometry(find) {

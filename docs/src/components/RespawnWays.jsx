@@ -5,15 +5,13 @@ import './RespawnWays.scss';
 
 // Bundle Size › Respawn › Who Picks the Parts, and When: the ways a page loads only the Respawn parts it uses, drawn
 // as columns read from NURVUS down to a visitor's browser, one coloured arrow at the step where the parts get picked,
-// and what each downloads as bars. First drawn for johnyagiz.dev (no build step) on 20 Dec 2026, when John asked "So?
-// A and C mean my mac split the files? and B means they split on build time? would this be like an es6 bundle or
-// soemthing or tree shaking? doesnt NURVUS already do this?"; then, of the drawings: "These diagrams are all really
-// educational, can you add them all to the NURVUS docs" (20 Dec 2026). Docs only: nothing of it ships in @nurvus/ui.
+// and what each downloads as bars. First drawn for johnyagiz.dev (no build step), to answer whether the files are
+// split on the author's machine or at build time, and whether this is tree shaking. Docs only: nothing of it ships
+// in @nurvus/ui.
 //
-// Two ways since 21 Dec 2026. John found the bundler (B then) the most consumer-friendly and the industry default,
-// said of joining the pieces with esbuild (C) "dont do C then", and yes to making B the recommended way in the docs.
-// So the bundler comes first, marked Recommended, in the accent; then the pieces, for a page with no bundler. No
-// letters: a reader new to the page sees two names, not "B, A".
+// Two ways. The bundler is the industry default and the easiest for a consumer, so it comes first, marked
+// Recommended, in the accent; then the pieces, for a page with no bundler. No letters: a reader new to the page
+// sees two names, not "B, A".
 //
 // Real text, not a picture of it: every box and every arrow's words are HTML, each way a list a screen reader reads in
 // order, and the AI agents' copy of this page (mcp/build.mjs, which leaves out <svg>) gets them all. Only the arrows'

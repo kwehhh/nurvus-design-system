@@ -27,12 +27,9 @@ $menu-medium: map.get($menu-sizes, "medium");
 // row, grid-template-rows 1fr <-> 0fr: smooth, no height measuring) or a menu
 // of actions (buttons, data-kind="actions").
 //
-// A section folds in 0.3s, the time its chevron (the wings, styles/wings.scss)
-// takes to turn, so the list and the arrow finish together. It was 0.2s: the
-// list stopped while the arrow still turned for another 0.1s. John, 15 Dec
-// 2026, picking B (fold 0.3s, the wings as he chose them) over A (every
-// chevron sped up to 0.2s): "go with your recommendation". Same ease as before;
-// with reduced motion both jump (below).
+// A section folds in 0.3s, the time its chevron (the wings, styles/wings.scss) takes to turn, so the list and the
+// arrow finish together (at 0.2s the list stops while the arrow still turns for another 0.1s). The fold is timed to
+// the wings, not every chevron sped up to 0.2s. With reduced motion both jump (below).
 $menu-speed: 0.3s;
 
 .#{$cls-prefix}.menu {
@@ -50,7 +47,7 @@ $menu-speed: 0.3s;
   .menu-title {
     flex: 1;
     min-width: 0;
-    // The right as a row's (12: on the scale, John, 19 Dec 2026), the left where the words have always started.
+    // The right as a row's (12: on the scale), the left where the words have always started.
     padding: map.get($menu-small, "padding-y") map.get($menu-small, "padding-end") map.get($menu-small, "padding-y") 0.625rem;
     border: 0;
     border-radius: corner(map.get($menu-small, "radius"));
@@ -69,8 +66,7 @@ $menu-speed: 0.3s;
   }
 
   // The chevron: the wings (styles/wings.scss). ⌄ while the section is closed (there is more below), ⌃ while it
-  // is open, each bar turning the other way (John, 14 Dec 2026: "For chevron.. do WINGS mode"). It was one turned
-  // corner that turned half a circle (a quarter, before the title), in 0.2s.
+  // is open, each bar turning the other way.
   .menu-toggle {
     // The app's typeface: a <button> doesn't take it by itself (as Button.scss).
     font-family: inherit;
@@ -141,9 +137,8 @@ $menu-speed: 0.3s;
 
   // The 4px between two items ($menu-between, metrics.json) is nobody’s ON
   // PURPOSE: the pointer there is on no item, so a click that lands between two
-  // rows opens neither (John, 7 Dec 2026: "keep it... so there is space between
-  // links... to avoid accidental clicks"). Don’t bridge it with a pseudo-element
-  // or padding. 4, a step of the spacing scale (it was 2).
+  // rows opens neither: the space between links keeps clicks from going to the wrong one. Don’t bridge it with a
+  // pseudo-element or padding. 4, a step of the spacing scale (it was 2).
 
   li[data-divider] {
     margin-top: var(--space--8);
@@ -171,10 +166,9 @@ $menu-speed: 0.3s;
     &:disabled:hover,
     &[aria-disabled="true"]:hover { background: none; color: var(--nv-text-subtle); }
 
-    // A row under the pointer, and pressed: their own roles, row-hover and row-pressed (19 Dec 2026, John, of
-    // Dopamine's side menu: "The hover and pressed state are off"; surface-hover was too faint on most panels, and a
-    // press looked like a hover). Each theme sets them: Paper and Newsprint the text, Dopamine its peach, Outworld
-    // its accent.
+    // A row under the pointer, and pressed: their own roles, row-hover and row-pressed (surface-hover is too faint on
+    // most panels, as on Dopamine's side menu, and a press would look like a hover). Each theme sets them: Paper and
+    // Newsprint the text, Dopamine its peach, Outworld its accent.
     &:hover { background: var(--nv-row-hover); color: var(--nv-text); }
     &:active { background: var(--nv-row-pressed); }
     &:disabled:active,
@@ -187,8 +181,8 @@ $menu-speed: 0.3s;
       font-weight: 500;
     }
 
-    // The current item under the pointer: the text's 8% over its accent-soft (8 Dec 2026, John, of a sidebar in
-    // a dark theme: "dosnt show a hover state"), so it answers the pointer as every other item does.
+    // The current item under the pointer: the text's 8% over its accent-soft, so it answers the pointer as every other
+    // item does.
     &[data-active="true"]:hover {
       background-image: linear-gradient(color-mix(in srgb, var(--nv-text) 8%, transparent), color-mix(in srgb, var(--nv-text) 8%, transparent));
     }
@@ -214,26 +208,25 @@ $menu-speed: 0.3s;
 
   // An icon at the row's start (icon), in navigation and actions: 16, the muted text colour (the words lead), 8 from
   // them. A disabled row's icon fades with its words.
-  // The icon sits on the first line, so a label that wraps keeps it at the top (John, 19 Dec 2026: "can we make the icon
-  // top aligned to the first row"): centred on that line, half of (line − icon) down; one line, it is the row's middle.
+  // The icon sits on the first line, so a label that wraps keeps it at the top: centred on that line, half of
+  // (line − icon) down; one line, it is the row's middle.
   .menu-item[data-icon] { display: flex; align-items: flex-start; gap: var(--space--8); }
   .menu-item-icon { flex: none; width: 1rem; height: 1rem; margin-top: calc((#{map.get($menu-small, "line-height")} - 1rem) / 2); color: var(--nv-text-muted); }
   .menu-item-label { flex: 1 1 auto; min-width: 0; }
   .menu-item[aria-disabled="true"] .menu-item-icon,
   .menu-item:disabled .menu-item-icon { color: inherit; }
 
-  // A count at the row's end (meta), in navigation and actions (a link's count since 21 Dec 2026, WordMe.sh's labels):
+  // A count at the row's end (meta), in navigation and actions (a link's count too, as on WordMe.sh's labels):
   // the words first, then the count pushed right, muted, 8 from them, its figures one width, regular on the current row too.
   .menu-item[data-end] { display: flex; align-items: center; gap: var(--space--8); }
   .menu-item-meta { flex: none; color: var(--nv-text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-  // A link's count sits on its first line, with its icon (a label that wraps keeps both at the top, as John asked of
-  // the icons on 19 Dec 2026); on one line it is the row's middle all the same.
+  // A link's count sits on its first line, with its icon (a label that wraps keeps both at the top); on one line it is
+  // the row's middle all the same.
   &[data-kind="nav"] .menu-item[data-end] { align-items: flex-start; }
 
-  // showMeta="hover": the count only on the row under the pointer or with keyboard focus (John, 21 Dec 2026: "on
-  // hover... for the labels rows.. can we make it show the count of how many notes are in each label? on the right side
-  // of the row?"). It keeps its place, so the words never move, and screen readers hear it either way. Where nothing can
-  // hover (a touch screen) it always shows: a finger can't point first.
+  // showMeta="hover": the count only on the row under the pointer or with keyboard focus (how many notes are in a
+  // label, at the right of its row). It keeps its place, so the words never move, and screen readers hear it either way.
+  // Where nothing can hover (a touch screen) it always shows: a finger can't point first.
   &[data-show-meta="hover"] .menu-item-meta { opacity: 0; transition: opacity 0.15s ease; }
   &[data-show-meta="hover"] .menu-item:is(:hover, :focus-visible) .menu-item-meta { opacity: 1; }
   @media (hover: none) {
@@ -278,7 +271,7 @@ $menu-speed: 0.3s;
       &:hover { background: none; }
     }
 
-    // John, 19 Dec 2026: "the 'Labels' group name... It should be the darker text" and "left aligned with the icons".
+    // A group name such as "Labels" is in the darker text and left aligned with the icons.
     &[data-icons] > .menu-heading span.menu-title {
       padding-left: 0.625rem;
       color: var(--nv-text);
@@ -291,14 +284,14 @@ $menu-speed: 0.3s;
   }
 
   // currentStyle="outline": the current page's row keeps its tint and takes a thin accent edge round it instead of the
-  // bar beside it (WordMe.sh's; John, 19 Dec 2026). The edge is a shadow inside the row, so nothing moves.
+  // bar beside it (WordMe.sh's). The edge is a shadow inside the row, so nothing moves.
   &[data-current-style="outline"] .menu-item[data-active="true"] {
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nv-accent) 24%, transparent);
 
     &::before { content: none; }
   }
 
-  // A nested group (an item with its own items, round 11): a row like the
+  // A nested group (an item with its own items): a row like the
   // items around it, a little in, so its title reads as one of them.
   li > .menu-section {
     margin-left: 0.75rem;
@@ -314,7 +307,7 @@ $menu-speed: 0.3s;
 
   // Chevron at the start (data-chevron="start", the default since 0.1.0-alpha.17,
   // as Material UI places it): before the title, the wings as at the end (⌄ closed,
-  // ⌃ open; until 14 Dec 2026 › and ⌄, a quarter turn). Every chevron is centered
+  // ⌃ open). Every chevron is centered
   // 12px from the left, both title kinds start their text at 30px, and a
   // hairline guide runs down an open section's items under the chevron; the
   // current page's bar is drawn on that line.
@@ -399,8 +392,8 @@ $menu-speed: 0.3s;
     }
 
     // A group whose rows have icons ("Appearance" over System, Light, Dark): its label in its own words, 13/20 medium,
-    // muted, in line with the rows' words past their icons, as FieldRun's account menu, which John called "perfect"
-    // (15 Dec 2026). Without icons a label stays in capitals: in words alone it would read as one more row.
+    // muted, in line with the rows' words past their icons, as FieldRun's account menu. Without icons a label stays in
+    // capitals: in words alone it would read as one more row.
     .menu-section[data-icons] > .menu-heading .menu-title {
       padding-left: calc(var(--nurvus-menu-start, 0.625rem) + 1rem + var(--space--8));
       font-size: 0.8125rem;
@@ -438,13 +431,12 @@ $menu-speed: 0.3s;
     .menu-section[data-open="false"] ul { transition: none; }
   }
 
-  // Medium rows (size="medium"): 40 tall, 16px words, a medium Button's height and corners (John, 18 Dec 2026, of
-  // WordMe.sh's 40px menu: "can we have menu on NURVUS support that").
+  // Medium rows (size="medium"): 40 tall, 16px words, a medium Button's height and corners (WordMe.sh's 40px menu).
   &[data-size="medium"] { @include menu-rows($menu-medium); }
 
   // On a touch screen a small menu's rows grow to 40: 28 is small for a finger (Apple asks 44). The 4px between rows
   // stays dead, so the rows grow rather than reach past themselves; their words and corners stay, so a Dropdown's rows
-  // still nest in its popup's corners (18 Dec 2026, John's "touch sizes" rule: at least 40 to a finger).
+  // still nest in its popup's corners (touch sizes: at least 40 to a finger).
   @media (pointer: coarse) {
     &:not([data-size="medium"]) {
       line-height: $menu-touch-line-height;

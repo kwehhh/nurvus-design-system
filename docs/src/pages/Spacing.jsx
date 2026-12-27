@@ -36,7 +36,7 @@ const TIERS = [
   { n: 32, name: 'Different sections', says: 'Separate things.', eg: 'One section of a page to the next. The page\'s own frame on a desk.' },
 ];
 
-// A hero, gap by gap (9 Dec 2026): display type is the one place a tier changes size.
+// A hero, gap by gap: display type is the one place a tier changes size.
 const HERO = [
   ['The header and the hero (desk / phone)', '64 / 24', '64 is hero whitespace; on a phone, sections are 24 apart.'],
   ['A display headline and the line under it', '12', 'Same item, at display size: 4 reads as touching under 28px-and-up type.'],
@@ -102,8 +102,8 @@ function TierDemo() {
 }
 
 // --- The Three Rules, drawn ------------------------------------------------------------------------------------------
-// John, 21 Dec 2026: "I need visual examples how this looks on the docs.. like 'Worked Example' is a perfect reference
-// point". Each rule right and wrong side by side, as the Worked Example draws: every space at its true size (the
+// Visual examples of how the rules look, with Worked Example as the reference. Each rule right and wrong side by side,
+// as the Worked Example draws: every space at its true size (the
 // --space--N variables), hatched, its number in px beside it. Real text throughout (the MCP's copy leaves out <svg>);
 // the drawing itself is hidden from screen readers, as each side's words say what it shows.
 
@@ -396,8 +396,7 @@ export default function Spacing() {
         them, with each number off the scale and why: <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>.
       </p>
 
-      { /* John, 21 Dec 2026, of the spacing test card on his own site: "we should also document this approach on NURVUS",
-          and "can we add a demo like this on nurvus somewhere for spacing for testing sandbox versions". */ }
+      { /* How to pick spacing: try it on a test copy, and the sandbox is a sample to try versions in. */ }
       <h2 className="gd-h2">How to Decide Spacing</h2>
       <p className="gd-p">
         The steps and the rules say which spaces to try. Which one is right is decided on the page itself, by looking:

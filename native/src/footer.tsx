@@ -13,7 +13,7 @@ import { footerStacks, stackOrder } from './shared/footer';
 // size, the typeface arriving, the phone's text size). The widths are rounded up, with half a point spare (the web's
 // react-native-web reports whole pixels), so a label is never cut by a rounding. Until they are known, the buttons
 // share the width (the first frame: the Modal and Sheet are still coming in).
-// John, 21 Dec 2026, answering "1A 2B" after React Native cut "Create Your Account" to "Create Y…".
+// Measured rather than shared equally: an equal share cuts a long label short ("Create Your Account").
 
 /** A footer's buttons, one by one, each with a key of its own: those in a fragment (<>Cancel Save</>) too. */
 const buttonsOf = (nodes: React.ReactNode, at = ''): { key: string; node: React.ReactNode }[] =>

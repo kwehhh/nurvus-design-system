@@ -1,8 +1,8 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
-// StatTile (17 Dec 2026, for People, Visits, Typical time on the page, Read to the
-// end; after BarList, John: "YES do all this"). One number and what it is, in a tile like a Panel's.
+// StatTile (for numbers like People, Visits, Typical time on the page, Read to the
+// end). One number and what it is, in a tile like a Panel's.
 //
 // The chart rules (the dataviz stat tile): the label in the muted text, the number in the page's sans, semibold, with the
 // font's own figures (tabular figures only where numbers stand in a column); a hero number 3rem, one per page. The change

@@ -8,8 +8,8 @@ import './Home.scss';
 
 /**
  * One theme, drawn in itself: the same components in its own colors. Light or dark is the header's own sun or moon
- * and a small muted word, no pill (John, 19 Dec 2026: of the grey looks tried, "G is actually my preference.. its the
- * best and cleanest"; the Tag it replaced was grey on light tiles and accent on dark ones).
+ * and a small muted word, no pill, which reads cleanest. A Tag here would be grey on light tiles and accent on
+ * dark ones.
  */
 function ThemeTile({ theme }) {
   const dark = theme.mode === 'dark';
@@ -100,15 +100,15 @@ export default function Home() {
   const dark = themes.length - light;
   return (
     <div className="dx-page hm">
-      { /* Round 11: the Crown top (the mark, huge, then two columns: John's brief of 15 Dec 2026 on the left, Hello world
-          on the right; HomeHero.jsx). */ }
+      { /* The Crown top (the mark, huge, then two columns: the headline and install on the left, Hello world on the
+          right; HomeHero.jsx). */ }
       <HomeHero />
       { /* Behind it, from the top of the page: Pulse field, or the background picked on Brand for this visit. */ }
       <HomeBackdrop />
 
-      { /* The themes, then how theming works, as one section (John, 19 Dec 2026, from the front page test card): the
-          headline in two tones, Title Case as Writing asks of headings, "Every Theme." in the accent; How Theming Works one
-          size down (the title role, 22) under the tiles; each step's title beside its number. */ }
+      { /* The themes, then how theming works, as one section: the headline in two tones, Title Case as Writing asks of
+          headings, "Every Theme." in the accent; How Theming Works one size down (the title role, 22) under the tiles;
+          each step's title beside its number. */ }
       <section className="hm-section">
         <h2 className="hm-h2">Same Components. <span className="hm-h2-accent">Every Theme.</span></h2>
         <p className="dx-lede">

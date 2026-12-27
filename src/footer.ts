@@ -1,6 +1,6 @@
 // A Modal's or a Sheet's footer: when its buttons stack, and in what order. The same in React, Respawn and
-// @nurvus/native (native/build.mjs copies it). John, 21 Dec 2026, answering "1A 2B" to the footer questions, after
-// "Create Your Account" ran past its half of a phone's footer (Patterns › Actions; Button › Side by Side, or Stacked).
+// @nurvus/native (native/build.mjs copies it). Buttons stack because a long label like
+// "Create Your Account" runs past its half of a phone's footer (Patterns › Actions; Button › Side by Side, or Stacked).
 
 /**
  * Whether a footer's buttons stack. They sit side by side while each has room for its own width (its words, its

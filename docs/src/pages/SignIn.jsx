@@ -6,10 +6,8 @@ import './Guides.scss';
 import './Patterns.scss';
 import './SignIn.scss';
 
-// From WordMe.sh's sign-in page (John, 19 Dec 2026, of it: "do we have this sign in pattern on NURVUS? if not add it as
-// well"). Its bar (Back, the logo centred) lined up with the card, and its alerts above Email, are that day's rounds on
-// WordMe.sh. Under it, FieldRun's way: a sign-in link first, no card (John, 19 Dec 2026: "Also the login on Fieldrun is
-// different, can you add that to the page as well?").
+// From WordMe.sh's sign-in page. Its bar (Back, the logo centred) lines up with the card, and its alerts sit above
+// Email, as on WordMe.sh. Under it, FieldRun's way: a sign-in link first, no card.
 
 const NOTICE = 'You’re signed out. Your notes are kept in your account.';
 const ERROR = 'Email or password is wrong.';
@@ -107,9 +105,8 @@ const MEASURES = [
   ['The way to an account', '14 on a 20 line (the caption type), muted, centred, its link 600; 16 under Sign In', 'A link in a sentence, not a second button, the size and weight of Forgot your password?, so the two read as the same kind of help.'],
 ];
 
-// Another way: FieldRun's sign-in (John, 19 Dec 2026: "Also the login on Fieldrun is different, can you add that to the
-// page as well?"). Its layout, rebuilt from NURVUS's parts: no card, a sign-in link first, the code from the email,
-// the password behind "or".
+// Another way: FieldRun's sign-in. Its layout, rebuilt from NURVUS's parts: no card, a sign-in link first, the code from
+// the email, the password behind "or".
 
 // The commonest slips in a big mail provider's name, and the right one: only these, so a company's own domain is
 // never "corrected".

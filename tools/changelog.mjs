@@ -4,8 +4,8 @@
  * Run it after a release has gone out: `node tools/changelog.mjs`. It needs `gh` (signed in) and `npm`, and this
  * checkout's full history (`git fetch origin`).
  *
- * Every entry comes from the record, never from memory (John, 13 Dec 2026, round 18: "a changelog page... where it
- * links what happened in each release version"):
+ * Every entry comes from the record, never from memory, so that each release version
+ * links to what happened in it:
  *   - a release is a successful run of .github/workflows/publish.yml, which publishes 0.1.0-alpha.<run number + 1>
  *     from the commit it ran on (its head SHA); npm's own publish time dates it, and only versions npm has are kept;
  *   - what changed in it is every commit on main after the previous release's commit, up to its own;
@@ -20,6 +20,15 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Commit subjects that named a person: what each says on the Changelog page, by commit (the page says what
+// changed, not who asked for it).
+const PLAIN = {
+  'c735cf6823f3cb7b2e46c6e00f4f77a38aad8028': "Docs: the front page's themes section: \"Same Components. Every Theme.\" in two tones, a new lede, Light / Dark as an icon and a word, How Theming Works in the same section, each step's title beside its number",
+  '74b5c159cfc10580cc7e6d6465eb085995bb4e44': "Foundations, Off the Scale: the reasons, written down",
+  '41ef72b87fe7770d97088726973c2c7d756effa9': "Docs: the front page's hero as set on its test page, the title from before and NURVUS's own Get started and Browse components",
+  '9c8bec2b58c819ff69a8766e92b81a243b4a3d54': "Docs: the front page's hero in its final words; Pause motion in the header on every page",
+};
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = 'kwehhh/nurvus-design-system';
@@ -41,7 +50,8 @@ function commitsBetween(from, to) {
   const out = sh('git', ['log', '--reverse', '--name-only', '--format=%x1e%H%x1f%aI%x1f%s', range]);
   return out.split('\x1e').filter(Boolean).map((block) => {
     const [head, ...files] = block.trim().split('\n');
-    const [sha, date, subject] = head.split('\x1f');
+    const [sha, date, written] = head.split('\x1f');
+    const subject = PLAIN[sha] ?? written;
     const paths = files.filter(Boolean);
     // A component's own folder, or its Respawn version (src/respawn/<Name>.ts), when the component is still here.
     const components = [...new Set(paths.map((p) => (p.match(/^src\/components\/([^/]+)\/|^src\/respawn\/([A-Z]\w*)\.ts$/) || []).slice(1).find(Boolean))

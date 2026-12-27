@@ -11,7 +11,7 @@ const currentTheme = () => document.documentElement.getAttribute('data-theme') |
  *
  * `standIn`: what shows until the frame has drawn (the same example in React, which looks the same by design). The
  * frame loads out of sight under it and takes its place once drawn, so switching to React Native neither blanks the
- * example nor jumps the page (18 Dec 2026, John: "the page flickers"). A frame that hasn't drawn in 4s shows anyway.
+ * example nor jumps the page (either reads as a flicker). A frame that hasn't drawn in 4s shows anyway.
  */
 export default function NativePreview({ code, standIn = null }) {
   const frame = React.useRef(null);

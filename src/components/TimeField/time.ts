@@ -1,4 +1,4 @@
-// TimeField's times (21 Dec 2026, for WordMe.sh's reminder row): a time of day as minutes after midnight, written
+// TimeField's times (for WordMe.sh's reminder row): a time of day as minutes after midnight, written
 // HH:MM on a 24-hour clock, as <input type="time"> writes it. Plain functions: no DOM, no React and no imports, so the
 // React and the Respawn TimeField share it, and @nurvus/native copies it by machine (native/build.mjs) for its list of
 // times. A time of day, not a moment: no date, no time zone, so 09:00 is nine in the morning wherever it is read.
@@ -63,7 +63,7 @@ export function formatTime(locale: string, options: Intl.DateTimeFormatOptions, 
 /**
  * How NURVUS writes a time, in a field and in its list of times alike: the reader's own clock, and the hour as that
  * clock writes it, with no zero in front where it puts none ("9:00 AM" in the US, "9:00" in Germany). One form for the
- * box and the list, so the two never differ (until 21 Dec 2026 the phone's box said "09:00 AM" over its list's
+ * box and the list, so the two never differ (a box saying "09:00 AM" over its list's
  * "9:00 AM"). `hourCycle` is for a web list beside a browser's field that keeps the other clock (a Mac set to 24-hour
  * time draws "14:30" in an American page): 'h23' writes "14:30", 'h12' "2:30 PM".
  */

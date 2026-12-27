@@ -32,8 +32,7 @@
 // The switch's tooltip would sit under the open menu.
 html[data-theme-menu] #dx-theme-tip { display: none; }
 
-// The switch's tooltip in two lines: where it goes, then the hint under it (John, 19 Dec 2026: "separate the
-// instructions on a 2nd paragraph below").
+// The switch's tooltip in two lines: where it goes, then the hint under it, so the instructions read apart.
 .dx-tip-line { display: block; }
 .dx-tip-hint { margin-top: 4px; font-size: 0.75rem; opacity: 0.85; }
 

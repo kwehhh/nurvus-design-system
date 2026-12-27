@@ -6,18 +6,17 @@ import { href } from '../router';
 import { BY_PARTS, DOWNLOADS, RESPAWN, THEME_API_KB } from './bundleSizeData';
 import './Guides.scss';
 
-// John, 17 Dec 2026: "lets build this.. and add this on the NURVUS Docs page how to enable it.. and why". Renamed from
-// "Only What You Import" on 18 Dec ("just keep Bundle Size", "Ala cart style"), with the bundle analyzer's sunburst at
-// the top ("use the example I shared"). The numbers: ./bundleSizeData.js.
+// The Bundle Size page: how to turn on taking only what you import, and why, with the bundle analyzer's sunburst at
+// the top. The numbers: ./bundleSizeData.js.
 const SETUPS = [
   { key: 'bundler', setup: 'Vite, webpack 5', gets: 'pieces', note: 'Nothing to turn on: they read the package\'s "exports" and pick the pieces, from @nurvus/ui and from @nurvus/ui/respawn. Tested on every change to NURVUS.' },
-  // Measured 17 Dec 2026 with esbuild 0.28: it drops the parts' scripts but keeps every part's CSS (CSS imported from a
+  // Measured with esbuild 0.28: it drops the parts' scripts but keeps every part's CSS (CSS imported from a
   // script it leaves out still comes along). Three parts: 29.5 KB gzipped, against 86.9 KB for the one file.
   { key: 'esbuild', setup: 'esbuild', gets: 'script', note: 'The script holds only what you import, but esbuild keeps the styles of every part, even those it leaves out: 29.5 KB instead of 86.9 KB for three parts.' },
   { key: 'others', setup: 'Rollup, Parcel 2 and others', gets: 'untested', note: 'Not tested yet. A bundler that reads "exports" and drops the styles of parts it leaves out gets only what you import.' },
   { key: 'node', setup: 'Node, Vitest, Jest, server rendering', gets: 'whole', note: 'The one file, as before: the pieces import their CSS, which only a bundler can load.' },
   { key: 'require', setup: 'require(\'@nurvus/ui\'), webpack 4', gets: 'whole', note: 'The one file, as before.' },
-  // 20 Dec 2026 (phase 2, for johnyagiz.dev): Respawn as browser-ready ES modules, dist/browser.
+  // Respawn as browser-ready ES modules, dist/browser (for johnyagiz.dev).
   { key: 'browser', setup: 'Respawn in a browser, no bundler', gets: 'pieces', note: 'dist/browser: each part its own ES module, as a browser loads it. nurvus-vendor copies the parts a page uses into your site (Respawn, below).' },
   { key: 'script', setup: 'A <script> tag, no bundler', gets: 'whole', note: 'dist/index.js (React) or dist/respawn.js (Respawn), as before.' },
 ];
@@ -34,7 +33,7 @@ const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
 const USE = `// Import from the package, as always: a production build keeps only these three.
 import { OptionCard, ThemeSwatch, ImageFallback } from '@nurvus/ui';`;
 
-// Checked 17 Dec 2026 with Vite: nurvus.ThemeSwatch from `import * as nurvus` adds 8.8 KB, the same as a named import;
+// Checked with Vite: nurvus.ThemeSwatch from `import * as nurvus` adds 8.8 KB, the same as a named import;
 // Object.keys(nurvus) adds 102.7 KB. So the namespace import is fine; what costs is a part picked while the app runs.
 const NOT = `// These bring the whole package:
 import '@nurvus/ui/dist/index.js';         // the one file, by its path
@@ -45,7 +44,7 @@ const CHECK = `npx vite build
 # Vite lists each file it wrote, with its size gzipped. NURVUS's styles are in the .css file;
 # the parts you import are in the .js files, with your app and React.`;
 
-// Respawn in pieces: the command, and the page it prints the tags for (20 Dec 2026).
+// Respawn in pieces: the command, and the page it prints the tags for.
 const VENDOR = `npx -p @nurvus/ui nurvus-vendor --parts Button,Tag,Progress --theme tokyo-neon --out js/nurvus
 # In a project that has @nurvus/ui installed: npx nurvus-vendor --parts …
 # Every part and theme: npx -p @nurvus/ui nurvus-vendor --list`;

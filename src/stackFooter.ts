@@ -1,5 +1,5 @@
 // A Modal's or a Sheet's footer on the web, shared by the React and the Respawn parts: whether its buttons stack,
-// and watching for when that changes. The rule and the order are src/footer.ts's (John, 21 Dec 2026: "1A 2B").
+// and watching for when that changes. The rule and the order are src/footer.ts's.
 
 import { stackOrder } from './footer';
 

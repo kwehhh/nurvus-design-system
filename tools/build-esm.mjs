@@ -1,6 +1,5 @@
 // dist/esm/: the React package as ES modules, one file per source file, each part with its own CSS beside it, so an
-// app's bundler (Vite, webpack 5, Rollup, esbuild) keeps only the parts the app imports (tree shaking). John, 17 Dec
-// 2026: "can we update nurvus bundles to have a mode to only provide things that we use... lets build this".
+// app's bundler (Vite, webpack 5, Rollup, esbuild) keeps only the parts the app imports (tree shaking).
 //
 // package.json points bundlers here ("exports" → "import"); Node and test runners keep dist/index.js ("node"), because
 // these files import their CSS (`import './Button.css'`), which only a bundler can load. Files end in .js, not .mjs:
@@ -11,8 +10,8 @@
 // './x.css' (compiled by Sass, nothing shared repeated: the partials hold only variables), './x.json' → './x.json.js'
 // (any bundler reads it). `react`, `react-dom` and `classnames` stay imports: the app has them once.
 //
-// Respawn in pieces (phase 2 of the load-in-pieces plan; John picked "NURVUS ships browser-ready pieces", 20 Dec 2026,
-// for johnyagiz.dev, a static site with no build step). Two more outputs from src/respawn/index.ts:
+// Respawn in pieces (NURVUS ships browser-ready pieces, for a site with no build step, as johnyagiz.dev is). Two more
+// outputs from src/respawn/index.ts:
 //   dist/esm/respawn/  the same tree as above (the code React and Respawn share is one file), for bundler apps:
 //                      "exports" → "./respawn" → "import".
 //   dist/browser/      the same tree again, for a page with no bundler: no CSS imports (the page links the CSS), the
@@ -161,7 +160,7 @@ const forBundlers = await emit([path.join(src, 'index.ts'), path.join(src, 'resp
 console.log(`dist/esm: ${forBundlers.modules} modules (React and Respawn), ${forBundlers.styles} CSS files, ${forBundlers.data} JSON; imports kept: ${forBundlers.externals.join(', ')}`);
 
 // The guard: every stylesheet a part imports, React's or Respawn's, is in src/css.ts, so dist/nurvus.css styles every
-// part. Calendar's and DownloadCard's were not (until 21 Dec 2026): a page that linked nurvus.css alone drew them bare,
+// part. Calendar's and DownloadCard's were once missing: a page that linked nurvus.css alone drew them bare,
 // while respawn.js and index.js, which load each part's own stylesheet, drew them right.
 const unlisted = forBundlers.stylesheets.map((f) => posix(path.relative(src, f)).replace(/\.scss$/, '.css')).filter((c) => !listed.includes(c)).sort();
 if (unlisted.length) {

@@ -70,7 +70,7 @@ export async function holdUpOnce(page, type, nth = 5, ms = 120) {
 /**
  * Huge pictures (over 16 million px, or a side over 16,384) drawn at least 8 times smaller than they are, without a
  * layer of their own (will-change transform or opacity): each new frame may draw them again from the full picture
- * (Image Diff's divider froze 57–133 ms from two of them, 22 Dec 2026). Pictures hidden or not drawn don't count.
+ * (Image Diff's divider froze 57–133 ms from two of them). Pictures hidden or not drawn don't count.
  */
 export function hugeShownSmall(page) {
   return page.evaluate(() => [...document.images].filter((i) => {

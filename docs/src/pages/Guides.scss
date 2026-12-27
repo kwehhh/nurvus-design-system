@@ -40,8 +40,8 @@
 .gd-api { width: 100%; }
 .gd-api code { white-space: nowrap; }
 
-// Spacing: the scale as a table with a bar per step. Every header, token and value on one line at every width (John,
-// 21 Dec 2026: "can we make it so At 16px doesnt workd break"): only "Use it for" wraps. On a phone the table drops
+// Spacing: the scale as a table with a bar per step. Every header, token and value on one line at every width, so
+// none breaks mid-phrase ("At 16px"): only "Use it for" wraps. On a phone the table drops
 // columns (below); its box scrolls, never the page, if it still has no room (a larger text size).
 .gd-scale-box > .gd-scale { min-width: 0; }
 
@@ -79,9 +79,9 @@
 .gd-value { font-family: var(--nv-font-mono); color: var(--nv-text-muted); white-space: nowrap; }
 .gd-use { color: var(--nv-text-muted); }
 
-// A step drawn at its width: one look in both tables (John, 21 Dec 2026, of the relationship table's paler, squarer
-// bars: "why are these colros different and not curved?"). The full accent; 12 tall with corners of 4, a third of its
-// height, as a Button's are (Corners), and as a BarList's bars round their tips. A bar narrower than 8 rounds right
+// A step drawn at its width: one look in both tables, the same color and curve. The full accent; 12 tall with corners
+// of 4, a third of its height, as a Button's are (Corners), and as a BarList's bars round their tips. A bar narrower
+// than 8 rounds right
 // across, as a Progress bar's ends do.
 .gd-bar {
   display: block;
@@ -142,7 +142,7 @@
 
 @media (max-width: 760px) {
   .gd-api code { white-space: normal; overflow-wrap: anywhere; }
-  // A boxed table scrolls instead (round 13): its code breaks only at spaces.
+  // A boxed table scrolls instead: its code breaks only at spaces.
   .dx-table-scroll .gd-api code { overflow-wrap: normal; }
   .gd-scale td:nth-child(4) { width: 70px; }
   .gd-scale td:nth-child(3), .gd-scale th:nth-child(3) { display: none; }
@@ -271,8 +271,7 @@
   > div:nth-last-child(-n + 2) { border-bottom: 0; }
 }
 
-// --- The Three Rules, drawn (Spacing.jsx, RULES; John, 21 Dec 2026: "I need visual examples how this looks on the
-// docs.. like 'Worked Example' is a perfect reference point") ------------------------------------------------------
+// --- The Three Rules, drawn (Spacing.jsx, RULES) ----------------------------------------------------------------------
 // Each rule right and wrong side by side (one over the other in a narrow column), in the Worked Example's look: the
 // spaces hatched at their true size, their numbers in the accent on the page's ground. The drawing keeps its own
 // rules: each side pads 16 all round, and its words, drawing and note are 16 apart.

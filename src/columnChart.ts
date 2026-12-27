@@ -2,8 +2,7 @@
 // lines, the words for each column, which labels go under the columns, where a key moves the focus, and the pointer
 // (the tooltip over a column, a finger's slide along them).
 //
-// John, 17 Dec 2026, of a "People per day" chart: "How did you do the CHART? can you
-// create that as a component on NURVUS as well". The chart rules it keeps: one series in one colour (the accent), so no
+// For charts like "People per day". The chart rules it keeps: one series in one colour (the accent), so no
 // legend; columns no wider than 24 with 4 round at the top and square on the baseline, 2 apart at the least; hairline
 // lines at whole numbers; a few labels under the columns, never one on each; the number in words for every column (a
 // screen reader, the tooltip) and every number in a table, so the tooltip only adds and never gates.
@@ -158,7 +157,7 @@ export const columnChartPointerOf = (root: Element | null): ColumnChartPointer |
  * of the plot, so the target is bigger than what is drawn.
  */
 export function columnChartPointer(root: HTMLElement, parts: { cls?: string; mark?: string } = {}): ColumnChartPointer {
-  // LineChart (17 Dec 2026) is a ColumnChart drawn as a line: its own class, and its dot where the column's bar is.
+  // LineChart is a ColumnChart drawn as a line: its own class, and its dot where the column's bar is.
   const { cls = 'column-chart', mark = `${cls}-bar` } = parts;
   const old = live.get(root);
   if (old) old.detach();

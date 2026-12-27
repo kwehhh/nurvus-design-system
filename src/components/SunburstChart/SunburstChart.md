@@ -5,7 +5,7 @@ The Bundle Size page's own chart, measured: an app that imports OptionCard, Them
 ```jsx
 import { SunburstChart } from '@nurvus/ui';
 
-// Measured 18 Dec 2026: @nurvus/ui 0.1.0-alpha.86, Vite 8, gzipped bytes. The totals are the builds' own; gzip
+// Measured on @nurvus/ui 0.1.0-alpha.86, Vite 8, gzipped bytes. The totals are the builds' own; gzip
 // can't be split by file, so each file's share is its minified size, scaled to them.
 const LEFT_OUT = [
   ['Menu', 3540], ['ImageViewer', 3140], ['Heatmap', 2847], ['LineChart', 2784], ['ColumnChart', 2637],

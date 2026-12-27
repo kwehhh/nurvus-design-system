@@ -8,8 +8,8 @@
 
   .progress-head {
     display: flex;
-    // Centre, not baseline (19 Dec 2026): a status's icon has no text baseline, so lined up by baseline the label's
-    // words sat 2px below the value's ("Done 100%"), and the head grew to 22. Both are 20-line words: centred, they share one line.
+    // Centre, not baseline: a status's icon has no text baseline, so lined up by baseline the label's
+    // words would sit 2px below the value's ("Done 100%"), and the head would grow to 22. Both are 20-line words: centred, they share one line.
     align-items: center;
     justify-content: space-between;
     gap: var(--space--8);
@@ -43,7 +43,7 @@
   .bar {
     height: 100%;
     // 0.3s on DownloadCard's curve, quick to start: a share that changes often starts a new glide each time, and CSS's
-    // `ease`, slow to start, kept the bar further behind its own words (19 Dec 2026, from FieldRun's download card).
+    // `ease`, slow to start, keeps the bar further behind its own words (from FieldRun's download card).
     // The numbers are src/styles/motion.json's (progress.glide), as React Native's.
     transition: width $motion-progress-glide-duration $motion-progress-glide-easing;
   }
@@ -59,8 +59,7 @@
   &[data-status="warning"] { .bar { background-color: var(--nv-warning); } .progress-value { color: var(--nv-warning); } }
   &[data-status="critical"] { .bar { background-color: var(--nv-danger); } .progress-value { color: var(--nv-danger); } }
 
-  // Two colours, and the highlighted bar (20 Dec 2026, johnyagiz.dev's skill bars; John: "I prefer the look and feel of
-  // the current site skill bars can we add them to NURVUS?"). An active bar only: success, warning and critical keep
+  // Two colours, and the highlighted bar (from johnyagiz.dev's skill bars). An active bar only: success, warning and critical keep
   // their one colour, their meaning. The fade runs along the bar's own length, as on the site; the colour under it is
   // where it ends, the one that meets the track. The value beside it takes the accent at 600 (the warning colour on the
   // highlighted one): chart colours are never words. No glow: that is the site's own.

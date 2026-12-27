@@ -1,6 +1,6 @@
 // What a Sheet does when it opens, shared by the React and the Respawn Sheet
 // (no React here): the page behind stops scrolling, focus moves into the
-// sheet; and when it closes, both come back. Since 19 Dec 2026 it is every
+// sheet; and when it closes, both come back. It is every
 // modal's (src/dialog.ts, modalOpened), so a Sheet and a Modal share one
 // scroll lock.
 
@@ -44,7 +44,7 @@ interface Swipe {
 }
 
 /**
- * Swipe down to close (John, 21 Dec 2026, of opening a note on a phone: "should make the bigger modal/swipe mode"), on
+ * Swipe down to close, as a big window on a phone (an opened note) is expected to, on
  * the sheet's portal, for the React and the Respawn Sheet alike. A bottom sheet follows a finger, pen or mouse dragged
  * down from its handle or title; and a finger or pen from what it holds, once that is scrolled to its top (a mouse
  * selects text there, and a list that has scrolled scrolls back up first). It starts after 8px down, so a tap and a

@@ -88,8 +88,7 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
   chevron?: 'start' | 'end';
   /**
    * Navigation: how the current page's row is marked. 'bar' (the default): its tint and a small accent bar beside it, as
-   * GitHub Primer's NavList. 'outline': its tint and a thin accent edge round it, no bar (WordMe.sh's; John, 19 Dec 2026:
-   * "instead of having the left pipe on the left of the text, we have the background with the border").
+   * GitHub Primer's NavList. 'outline': its tint and a thin accent edge round it, no bar (WordMe.sh's).
    */
   currentStyle?: 'bar' | 'outline';
   /**
@@ -101,7 +100,7 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
   size?: MenuSize;
   /**
    * Navigation and actions: when the rows' `meta` shows. 'always' (the default), or 'hover': only on the row under the
-   * pointer or with keyboard focus (a label's count of notes, John, 21 Dec 2026), so a long list stays quiet. Where
+   * pointer or with keyboard focus (a label's count of notes), so a long list stays quiet. Where
    * nothing can point (a touch screen, a phone always) it always shows. Screen readers hear it either way; it keeps its place.
    */
   showMeta?: 'always' | 'hover';
@@ -116,7 +115,7 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
 // Menu.scss and metrics.json (copied, never retyped). Rows (metrics.json): small 28 (14/20 words, 4 above and below, 6
 // corners), medium 40 (16/24, 8, 12 corners), 12 at the right; 4 between two rows, dead (a press there opens nothing);
 // on a touch screen a small row takes a 24 line and 8 above and below (40). Words muted; under the pointer or a finger
-// row-hover and the text colour, pressed row-pressed (each theme's own: 19 Dec 2026); the current page accent-soft, the text colour at 500, and its mark: 'bar', a small
+// row-hover and the text colour, pressed row-pressed (each theme's own); the current page accent-soft, the text colour at 500, and its mark: 'bar', a small
 // accent bar beside it (4 × 18, 8 out, round 2; on the guide line 2 wide, the row's height less 2 at each end), or
 // 'outline', a 1px edge of the accent at 24% inside it. An icon 16, muted, 8 from the words, on the first line. A list's
 // first row 4 down, its last 8 above the next section, which is 8 further; a divider 8 above, a hairline, 8 below.
@@ -126,7 +125,7 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
 // muted, 0.04em apart; with icons in the rows 13/20 at 500 in the text colour). A nested group 12 in, its title muted
 // at 400. Actions: the rows in the text colour, 10 in, labels muted (with icons, 34 in, 13/20 at 500), a hairline above
 // a section (divider), a count and a check at the row's end (choices: the one on at 500, the check in the accent). A
-// count (meta) at a link's end too, as an action's (21 Dec 2026); with showMeta="hover" and a pointer, only on the row
+// count (meta) at a link's end too, as an action's; with showMeta="hover" and a pointer, only on the row
 // pointed at or focused (opacity: it keeps its place); a phone, with no pointer, always shows it.
 const ROW = metrics.sizes;
 const BETWEEN = metrics.between;

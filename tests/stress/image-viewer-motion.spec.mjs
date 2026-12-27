@@ -69,7 +69,7 @@ for (const [what, motion] of Object.entries(MOTIONS)) {
   for (const picture of Object.keys(BIG)) {
     test(`${picture} ${what}: no frame or timer waits over ${BUDGET} ms`, async ({ page, isMobile, browserName }, info) => {
       test.skip(!!motion.desk && isMobile, 'a phone has no window to resize');
-      // WebKit waited here (22 Dec 2026): the jump to 100% before the pan 97–173 ms, the desk page zoomed by wheel
+      // WebKit waited here: the jump to 100% before the pan 97–173 ms, the desk page zoomed by wheel
       // 59–66 ms, as an iPhone to 800% 118–136 ms: it opened the full picture on the page's own thread as the photo
       // took over from its lighter copy. The photo now takes over only once opened out of the way (openHuge): 19–29 ms.
       // Still over the line, as an iPhone on the 28,980 px page: 54–59 ms (3 runs), held to twice BUDGET till found out.

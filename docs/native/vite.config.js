@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => ({
     __DEV__: JSON.stringify(mode !== 'production'),
     // React Native's own code reads `global` (Animated's timing: global.cancelAnimationFrame, when a glide is stopped or
     // retargeted); Metro gives every app one. Without it, Progress gliding to a new share threw "global is not defined"
-    // and the whole preview went blank (19 Dec 2026).
+    // and the whole preview went blank.
     global: 'globalThis',
   },
   resolve: {
@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => ({
       { find: /^react-native$/, replacement: own('react-native-web') },
       // react-native-svg's web build: its main file leads to the phone's native code (TurboModuleRegistry).
       { find: /^react-native-svg$/, replacement: own('react-native-svg/lib/module/ReactNativeSVG.web.js') },
-      // Sheet's insets (19 Dec 2026): native/src is outside this folder, so a package it asks for is found only by name
+      // Sheet's insets: native/src is outside this folder, so a package it asks for is found only by name
       // here (in CI, where native/ has no node_modules of its own). Its module build; the .web.js files come first.
       { find: /^react-native-safe-area-context$/, replacement: own('react-native-safe-area-context/lib/module/index.js') },
       { find: /^@nurvus\/native$/, replacement: path.join(root, 'native/src/index.ts') },

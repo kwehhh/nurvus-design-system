@@ -85,7 +85,7 @@ export default function RadarChart({
   const n = model.points.length;
   // The slanted labels that move out on a small chart, clear of the one level with the middle (radarChartClear).
   const moved = new Set(radarChartClear(model.points).outs.map((o) => o.point));
-  // The sizes are src/radarChart.ts's, so React Native draws the same (20 Dec 2026); the plot's width as big as its
+  // The sizes are src/radarChart.ts's, so React Native draws the same; the plot's width as big as its
   // labels let it be, and how far the labels move out, worked out in CSS from the figure's width (radarChartCss).
   const vars = {
     ...style,

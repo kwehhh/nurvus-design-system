@@ -34,7 +34,7 @@ const PARTS = {
     },
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
-  // 26 Dec 2026, the parts FieldRun has under the same names: joined Buttons.
+  // The parts FieldRun has under the same names: joined Buttons.
   ButtonGroup: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
@@ -221,18 +221,18 @@ const PARTS = {
       style: 'React Native styles, where the web has className',
     },
   },
-  // NURVUS's first chart in React Native (20 Dec 2026, John: "lets add the radar chart to NURVUS").
+  // NURVUS's first chart in React Native.
   RadarChart: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
-  // 21 Dec 2026, for johnyagiz.dev's English, 日本語 and Türkçe (John: "does the switcher exist? or can we make it as a nurvus compoentn").
+  // For johnyagiz.dev's English, 日本語 and Türkçe.
   LanguageSwitcher: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
     typeDiffers: { onChange: "its second argument, the event: a press (GestureResponderEvent) on a phone, the link's click on the web; the first, the language's code, is the same" },
   },
-  // 21 Dec 2026, with uneven steps, marks and a marked value (John: "YES", to the Slider for the Spacing Sandbox).
+  // With uneven steps, marks and a marked value, for the Spacing Sandbox.
   Slider: {
     webOnly: {},
     nativeOnly: {},
@@ -241,7 +241,7 @@ const PARTS = {
       style: 'on the wrapper either way: CSS on the web, React Native styles on a phone',
     },
   },
-  // 26 Dec 2026: the small parts FieldRun shares by name (plan-nurvus-native step 2).
+  // The small parts FieldRun shares by name.
   Divider: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
@@ -282,7 +282,7 @@ const importer = (importPath, name, file) => {
 };
 const read = (file) => {
   // A part that draws into <body> (the web Sheet) returns ReactDOM.createPortal(element, …), which react-docgen does
-  // not take for a component; read it as returning the element, for its props only (19 Dec 2026).
+  // not take for a component; read it as returning the element, for its props only.
   const source = fs.readFileSync(file, 'utf8').replace(/ReactDOM\.createPortal\((\w+),[^)]*\)/g, '$1');
   const docs = parse(source, { filename: file, importer });
   return docs[0]?.props ?? {};

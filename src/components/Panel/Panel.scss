@@ -3,7 +3,7 @@
 
 .#{$cls-prefix}.panel {
   overflow: hidden;
-  // fill (21 Dec 2026, WordMe.sh's note colours): the app's colour, set on the panel as --panel-fill.
+  // fill (WordMe.sh's note colours): the app's colour, set on the panel as --panel-fill.
   background: var(--panel-fill, var(--nv-surface));
   color: var(--nv-text);
   border: 1px solid edge(var(--nv-border));
@@ -29,7 +29,7 @@
     letter-spacing: var(--nv-title-bar-tracking, var(--nv-type-title-tracking));
   }
 
-  // A header row (17 Dec 2026): the title with a line under it, and actions at the right that wrap under it when
+  // A header row: the title with a line under it, and actions at the right that wrap under it when
   // there's no room.
   .panel-header {
     display: flex;
@@ -70,14 +70,14 @@
     gap: $--space--8;
   }
 
-  // onPress (21 Dec 2026, WordMe.sh's note cards; John's pick 2C: "hover, press, focus ring, as NURVUS's other
-  // pressable parts"). A real <button> under the content covers the card (first in the Tab order); the content lets the
+  // onPress (WordMe.sh's note cards): hover, press and focus ring, as NURVUS's other
+  // pressable parts. A real <button> under the content covers the card (first in the Tab order); the content lets the
   // pointer through to it, all but its own controls, which keep their own press. So a card holds buttons without being
   // a button (one inside another is not valid HTML, and a screen reader would read the card as one long button).
   // While the pointer is on the card it washes in the text, 6%, and 12% while the card itself is pressed, not a control
   // in it (the outline Button's steps); the focus ring is
   // NURVUS's, 2 outside the card's edge, drawn on the card itself (the button inside it would be clipped). Nothing
-  // moves or changes size: no lift, no shadow (John, 21 Dec: "the page shouldn't move at all").
+  // moves or changes size: no lift, no shadow, so the page holds still.
   &[data-pressable] {
     position: relative;
     transition: background-color 0.15s ease;

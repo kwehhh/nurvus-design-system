@@ -68,7 +68,7 @@ function resolve(route) {
   if (section === 'Themes' && name === 'Accessibility report' && !kind) return { page: <AccessibilityReport />, title: 'Accessibility Report', current: href('Themes', name) };
   if (section === 'Patterns' && name === 'Writing' && !kind) return { page: <Writing />, title: name, current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Actions' && !kind) return { page: <Actions />, title: name, current: href('Patterns', name) };
-  // 15 Dec 2026 (John, of FieldRun's run page loading: the page skeleton, at once, at least 400 ms, a 300 ms fade).
+  // Loading: the page skeleton, at once, at least 400 ms, a 300 ms fade (FieldRun's run page needs it).
   if (section === 'Patterns' && name === 'Loading' && !kind) return { page: <Loading />, title: name, current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Add slot' && !kind) return { page: <AddSlot />, title: 'Add Slot', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Press and hold' && !kind) return { page: <PressHold />, title: 'Press and Hold', current: href('Patterns', name) };
@@ -79,14 +79,12 @@ function resolve(route) {
   if (section === 'Patterns' && name === 'Choose a theme' && !kind) return { page: <ChooseTheme />, title: 'Choose a Theme', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Account panel' && !kind) return { page: <AccountPanel />, title: 'Account Panel', current: href('Patterns', name) };
   if (section === 'Patterns' && name === 'Sign in' && !kind) return { page: <SignIn />, title: 'Sign In', current: href('Patterns', name) };
-  // FieldRun's capture flows (John, 13 Dec 2026: "Make sure these work flows are all documented on NURVUS styleguide"). #/Guides/Shot list works too.
-  // John, 19 Dec 2026, of the Menu sizes' test page: "the examples on this page are really nice... ADD them to NURVUS pages".
+  // Reports Page, and FieldRun's capture flows (#/Guides/Shot list works too).
   if (section === 'Patterns' && name === 'Reports page' && !kind) return { page: <ReportsPage />, title: 'Reports Page', current: href('Patterns', name) };
   if ((section === 'Patterns' || section === 'Guides') && name === 'Shot list' && !kind) return { page: <ShotList />, title: 'Shot List', current: href('Patterns', name) };
   if (section === 'Foundations' && name === 'Spacing' && !kind) return { page: <Spacing />, title: name, current: href('Foundations', name) };
-  // 16 Dec 2026 (John, of "On this page" measured: "keep track of current spacing and sizes"): every part, measured.
+  // Every part, measured, so spacing and sizes stay predictable.
   if (section === 'Foundations' && name === 'Spacing and sizes' && !kind) return { page: <SpacingSizes />, title: 'Spacing and Sizes', current: href('Foundations', name) };
-  // 19 Dec 2026 (John, of two articles on nested corners: "can we add a page for this about rounded corners").
   if (section === 'Foundations' && name === 'Corners' && !kind) return { page: <Corners />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Typography' && !kind) return { page: <Typography />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Proportion' && !kind) return { page: <Proportion />, title: name, current: href('Foundations', name) };
@@ -96,11 +94,9 @@ function resolve(route) {
   // Every part that moves, drawn from src/styles/motion.json.
   if (section === 'Foundations' && name === 'Motion' && !kind) return { page: <Motion />, title: name, current: href('Foundations', name) };
   if (section === 'Foundations' && name === 'Animated type' && !kind) return { page: <AnimatedType />, title: 'Animated Type', current: href('Foundations', name) };
-  // Choices for the owner to review (round 8); local dev server only (round 11).
   if (section === 'Guides' && name === 'React' && !kind) return { page: <ReactGuide />, title: 'React', current: href('Guides', 'React') };
   if (section === 'Guides' && name === 'React Native' && !kind) return { page: <NativeGuide />, title: 'React Native', current: href('Guides', 'React Native') };
-  // John, 17 Dec 2026: NURVUS in pieces, "how to enable it.. and why".
-  // Renamed 18 Dec 2026 (John): the old addresses still open them.
+  // Bundle Size says how to ship NURVUS in pieces, and why. The old addresses of these two pages still open them.
   if (section === 'Guides' && (name === 'Bundle size' || name === 'Only what you import') && !kind) return { page: <BundleSize />, title: 'Bundle Size', current: href('Guides', 'Bundle size') };
   if (section === 'Guides' && (name === 'Compatibility' || name === 'Supported libraries') && !kind) return { page: <Compatibility />, title: 'Compatibility', current: href('Guides', 'Compatibility') };
   if (section === 'Guides' && name === 'AI agents' && !kind) return { page: <AiAgents />, title: 'AI Agents (MCP)', current: href('Guides', name) };
@@ -121,7 +117,7 @@ function resolve(route) {
     if (theme) return { page: <ThemePage key={ theme.id } id={ theme.id } />, title: theme.name, current: href('Themes', name) };
   }
   if (section === 'Components' && !name) return { page: <ComponentsIndex />, title: 'Components', current: href('Components'), anchor: false };
-  // The charts (John, 17 Dec 2026: "throw it under a Visualizations category"): their own index and address.
+  // The charts have their own index and address: a Visualizations section is easier to follow.
   if (section === 'Visualizations' && !name) return { page: <ComponentsIndex section="Visualizations" />, title: 'Visualizations', current: href('Visualizations'), anchor: false };
   // A component's page is in its own section; a chart's first address (#/Components/ColumnChart) still opens it.
   if ((section === 'Components' || section === 'Visualizations') && name) {
@@ -151,9 +147,9 @@ export default function App() {
   const phone = usePhone();
   const [menuOpen, setMenuOpen] = React.useState(false);
   // Desktop: the sidebar can be collapsed so the page gets the full width.
-  // The front page starts with it closed, docs pages with it shown (round 16,
-  // the user: "I want the menu bar collapsed on first load"; the landing pages
-  // of shadcn/ui, Material UI and Animate UI have no sidebar). Each keeps its
+  // The front page starts with it closed, docs pages with it shown: a landing
+  // page reads better without one (those of shadcn/ui, Material UI and Animate
+  // UI have no sidebar). Each keeps its
   // own state for the visit; arriving on the front page closes it again. Not
   // remembered between visits (index.html).
   // On a page change: arriving on the front page closes it, leaving the front
@@ -198,7 +194,7 @@ export default function App() {
   const [navQuery, setNavQuery] = React.useState('');
   const navShown = phone ? menuOpen : !collapsed;
   const { page, isolated, title, current, framework: pageFramework, anchor } = resolve(route);
-  // The front page (Crown, round 11): the header goes see-through over it.
+  // The front page (Crown): the header goes see-through over it.
   const flow = current === href();
   // A component page in one framework makes it the reader's choice; the sidebar follows.
   const chosen = useFramework();

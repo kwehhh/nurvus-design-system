@@ -58,7 +58,7 @@
     border-bottom: 0;
   }
 
-  // Rows that open (17 Dec 2026: a browser, then its versions):
+  // Rows that open (a browser, then its versions):
   // a 24px button before the first cell's words, its chevron the wings (styles/wings.scss: ⌄, and ⌃ while open); the rows under it start past the
   // button, in the muted text colour.
   .table-open {
@@ -126,8 +126,8 @@
   .table-more-row td { height: auto; padding-top: $--space--4; padding-bottom: $--space--4; }
 
   // "Show all": its words in line with the column's, as a flush ghost's are, but its padding hangs 8 of its 12 past
-  // them, not all 12, so its focus ring (2 wide, 2 off) stays inside the table, which clips at its rounded frame. It was
-  // cut 4 at the left (20 Dec 2026, found by the ring check John said yes to).
+  // them, not all 12, so its focus ring (2 wide, 2 off) stays inside the table, which clips at its rounded frame. All 12
+  // would cut the ring 4 at the left.
   .table-more[data-flush] {
     margin-inline: calc(-1 * #{$--space--8});
     padding-inline: $--space--8;
@@ -137,8 +137,7 @@
     .table-bar { background: CanvasText; forced-color-adjust: none; }
   }
 
-  // A column that sorts (15 Dec 2026, John, of FieldRun's runs due on a day: "make sure this table also has sort
-  // controls"), as FieldRun's Runs header: the header's words are a button, and the button reaches its whole cell (a
+  // A column that sorts (as in FieldRun's table of runs due on a day), as FieldRun's Runs header: the header's words are a button, and the button reaches its whole cell (a
   // ::before over the cell, so a press anywhere in it sorts, however tall a neighbour's words make the row). Its words
   // then a 16 box that is always there, so they never shift. The sorted column: its words in the text colour and an
   // arrow, down for its own first order, up turned round. The others: a faint up-and-down only under the pointer (and

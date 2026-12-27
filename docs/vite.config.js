@@ -11,10 +11,10 @@ const root = path.resolve(here, '..');
 
 /**
  * The newest @nurvus/ui on npm as the site is built, written into the page for the header's version label, so the
- * label is there with the header (John, 16 Dec 2026: it "flickers in", blank for ~80 ms while the page asked npm).
+ * label is there with the header (else it flickers in, blank for ~80 ms while the page asks npm).
  * Nobody types it. The build after a release is told the number it published (NURVUS_VERSION, worked out in deploy.yml
- * the same way publish.yml numbers it), because npm still shows the one before for a minute or two (John, 17 Dec
- * 2026: "couldn't we predict the version number?"). Any other build asks npm. null when npm doesn't answer in 5 s:
+ * the same way publish.yml numbers it), because npm still shows the one before for a minute or two, so the number
+ * is predicted rather than asked. Any other build asks npm. null when npm doesn't answer in 5 s:
  * the page then asks npm itself, as before.
  */
 async function npmLatest() {

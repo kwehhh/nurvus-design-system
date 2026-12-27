@@ -72,8 +72,8 @@ function Release({ release }) {
 }
 
 /**
- * What changed in each release of @nurvus/ui, newest first (John, 13 Dec 2026, round 18: "a changelog page...
- * where it links what happened in each release version, including PR links to affected components"). Drawn from
+ * What changed in each release of @nurvus/ui, newest first: what happened in each release version, with PR links to
+ * the affected components. Drawn from
  * docs/src/changelog.json, which tools/changelog.mjs writes from the record: the runs that published each version,
  * and the commits on main between them. NURVUS's changes go straight to main, so a change links its commit, and a
  * pull request where it had one. A release newer than the file says so, rather than looking like the last.

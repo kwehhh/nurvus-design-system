@@ -1,7 +1,7 @@
 {
   "about": "NURVUS's motion, the one copy: how a part moves when it comes and goes. tools/build-tokens.js writes it into src/styles/motion.scss ($motion-*) for the web's CSS; React Native copies it by machine (native/build.mjs) and runs the same numbers with Animated. Times in ms; easing a cubic-bezier's four numbers; translateY a fraction of the part's own height (0.4 is 40%); scale and opacity as CSS has them. Each part's docs says, for the Motion page (Foundations › Motion, drawn from this file): which components it is in (used), what moves (moves) and what happens when the device asks for less motion (reduced); the build skips it. translatePx is a move in px on top of translateY, down when positive.",
   "modal": {
-    "about": "A Modal (centred over a dimmed page) opens by growing from 60% of its size, starting 40% of its own height lower and see-through, in 0.3s on Sheet's curve; it leaves lightly, sinking 12% and shrinking to 90% as it fades, in 0.2s, ease-in. The dimmed page fades in and out with it, in the same times. When the device asks for less motion: a fade alone, 0.15s in and 0.1s out. From WordMe.sh's account panel (John, 19 Dec 2026: \"I want the modal to be like 60% size and about 40% vertically down from loading.. the loading speed is good\"; then, of it: \"motion looks perfect... lets make this the default for NURVUS\").",
+    "about": "A Modal (centred over a dimmed page) opens by growing from 60% of its size, starting 40% of its own height lower and see-through, in 0.3s on Sheet's curve; it leaves lightly, sinking 12% and shrinking to 90% as it fades, in 0.2s, ease-in. The dimmed page fades in and out with it, in the same times. When the device asks for less motion: a fade alone, 0.15s in and 0.1s out. The motion of WordMe.sh's account panel, NURVUS's default for a Modal.",
     "in": {
       "ms": 300,
       "easing": [
@@ -85,7 +85,7 @@
     }
   },
   "progress": {
-    "about": "A Progress bar glides to each new share in 0.3s on DownloadCard's curve, quick to start, so it keeps up with its words (19 Dec 2026). With slideIn it starts at 0 and slides to its value the first time it is on screen, once, in 1.1s on a curve that starts fast and settles slowly: johnyagiz.dev's skill bars (John, 20 Dec 2026: \"I prefer the look and feel of the current site skill bars can we add them to NURVUS?\"). On screen means inView.share of it (18%) is in the window, not counting the window's lowest inView.bottomMargin (8%): the site's own reveal. When the device asks for less motion, neither: the bar is at its value.",
+    "about": "A Progress bar glides to each new share in 0.3s on DownloadCard's curve, quick to start, so it keeps up with its words. With slideIn it starts at 0 and slides to its value the first time it is on screen, once, in 1.1s on a curve that starts fast and settles slowly: johnyagiz.dev's skill bars. On screen means inView.share of it (18%) is in the window, not counting the window's lowest inView.bottomMargin (8%): the site's own reveal. When the device asks for less motion, neither: the bar is at its value.",
     "glide": {
       "ms": 300,
       "easing": [
@@ -120,7 +120,7 @@
     }
   },
   "sheet": {
-    "about": "A bottom Sheet rises from the foot of the screen and drops away in 0.3s on its curve (the dimmed page fades with it), and settles back on the same curve after a drag that did not close it; none of it when the device asks for less motion (it is there, or gone, at once). Swiped down (John, 21 Dec 2026, of opening a note on a phone: \"should make the bigger modal/swipe mode\") it follows the finger from its handle and title, or from what it holds once that is scrolled to its top, after 8px down (so a tap or a scroll is not a drag). Let go past a quarter of its height or 96px, whichever is less, or flicked down faster than 0.5px a millisecond (flickSpeed, over the last 100ms), it closes: onClose, as Esc and a press on the dimmed page. Short of that it settles back. Pulled up, it gives a fifth of the pull and at most 8px, then stops: it never grows. The dimmed page lightens as it goes down.",
+    "about": "A bottom Sheet rises from the foot of the screen and drops away in 0.3s on its curve (the dimmed page fades with it), and settles back on the same curve after a drag that did not close it; none of it when the device asks for less motion (it is there, or gone, at once). Swiped down (as a big window on a phone, such as an opened note, is expected to be) it follows the finger from its handle and title, or from what it holds once that is scrolled to its top, after 8px down (so a tap or a scroll is not a drag). Let go past a quarter of its height or 96px, whichever is less, or flicked down faster than 0.5px a millisecond (flickSpeed, over the last 100ms), it closes: onClose, as Esc and a press on the dimmed page. Short of that it settles back. Pulled up, it gives a fifth of the pull and at most 8px, then stops: it never grows. The dimmed page lightens as it goes down.",
     "move": {
       "ms": 300,
       "easing": [

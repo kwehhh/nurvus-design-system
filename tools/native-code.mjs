@@ -1,7 +1,6 @@
-// An example's React Native version, made from its React code (18 Dec 2026, the @nurvus/native pilot; John: "on the
-// component examples.. we need a React / React Native / Respawn tabs", and on two copies of anything: "this is really
-// dangerous.. we dont want drift"). As tools/respawn-code.mjs does for Respawn: the docs site
-// (docs/plugins/nurvus-docs.js) calls it on every .md, every build, so an example is written once, in React.
+// An example's React Native version, made from its React code (for the React / React Native / Respawn
+// tabs). As tools/respawn-code.mjs does for Respawn: the docs site (docs/plugins/nurvus-docs.js) calls it on every
+// .md, every build, so an example is written once, in React, and two copies can't drift apart.
 //
 // @nurvus/native has the same parts, names and props as @nurvus/ui, so the JSX stays as it is. What changes:
 //   onClick={ … }                  → onPress={ … }          (React Native's press)
@@ -38,10 +37,10 @@ export function nativeExports(root) {
 
 /** The props a phone has no use for, by part (native/test/props.mjs lists why). */
 const WEB_ONLY = { '*': ['className', 'href', 'htmlType', 'target', 'rel'] };
-/** One of those a native part takes after all (20 Dec 2026: a Link's href, which a press opens with Linking on a phone; a SummaryRow's, the same). */
+/** One of those a native part takes after all (a Link's href, which a press opens with Linking on a phone; a SummaryRow's, the same). */
 const NATIVE_TAKES = { Link: ['href'], SummaryRow: ['href'] };
 /**
- * A prop value only the web part has yet, by part: the docs say so instead of drawing something else (19 Dec 2026: the
+ * A prop value only the web part has yet, by part: the docs say so instead of drawing something else (the
  * native Menu draws navigation and actions; its tree is not in React Native yet).
  */
 const WEB_ONLY_VALUES = { Menu: { kind: ['tree'] } };

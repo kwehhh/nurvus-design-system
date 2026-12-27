@@ -18,8 +18,8 @@ $dropdown-ease: $motion-dropdown-show-easing;
     gap: var(--space--8);
   }
 
-  // The wings (styles/wings.scss): ⌄ while closed, ⌃ while open, each bar turning the other way (John, 14 Dec 2026:
-  // "For chevron.. do WINGS mode"). It was one turned corner, half a circle in 0.15s. The box is the corner's, so
+  // The wings (styles/wings.scss): ⌄ while closed, ⌃ while open, each bar turning the other way. The box is that of a
+  // turned corner, so
   // the button is the same size.
   .dropdown-chevron {
     position: relative;
@@ -76,7 +76,7 @@ $dropdown-ease: $motion-dropdown-show-easing;
     transition: opacity $dropdown-speed $dropdown-ease, transform $dropdown-speed $dropdown-ease, visibility 0s 0s, translate 0s 0s;
   }
 
-  // 4 all round (19 Dec 2026, John: "set to 4 all round"): the popup's own 4 is all the room above a first row, as at
+  // 4 all round: the popup's own 4 is all the room above a first row, as at
   // its sides and below it (Menu's own space above a first row would come on top). Under a heading that space, Menu's 4, stays.
   .menu-section:first-child > .menu-items:first-child > ul > li:first-child { margin-top: 0; }
   .menu-section + .menu-section { margin-top: var(--space--4); padding-top: var(--space--4); border-top: 1px solid var(--nv-border); }

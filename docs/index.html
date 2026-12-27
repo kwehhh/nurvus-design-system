@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>
-      // The tab's name, from the address, before anything loads (John, 17 Dec 2026, of the tab reading "NURVUS UI" and
-      // then "Overview · NURVUS UI" a moment later: "yes fix this"). App.jsx names each page (resolve) and sets the same
+      // The tab's name, from the address, before anything loads, so it does not read "NURVUS UI" and then "Overview ·
+      // NURVUS UI" a moment later. App.jsx names each page (resolve) and sets the same
       // title once the app has loaded; this works it out the same way, so the tab never changes: the page's name from
       // the address in Title Case ("Add slot" → "Add Slot"), and App.jsx's other forms below. probeDocs opens every page
       // and fails if the tab's first name is not the app's. (An address with no page shows its name until the app
@@ -31,10 +31,9 @@
       })();
     </script>
     <title>NURVUS UI</title>
-    <!-- The official tagline, for search results and link previews: "Every pixel has a pulse." (John's hero brief,
-         15 Dec 2026: "retain 'Every pixel has a pulse.' as the official brand tagline for social previews, metadata,
-         and branding materials, even though the homepage itself has three variations"); its description is the
-         brief's own. No picture yet: a preview shows the words alone. -->
+    <!-- The official tagline, for search results, link previews and branding: "Every pixel has a pulse." It stays one
+         line there, even though the home page itself has three variations. No picture yet: a preview shows the words
+         alone. -->
     <meta name="description" content="Every pixel has a pulse. A modern React design system for building beautiful, accessible interfaces that feel alive.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="NURVUS UI">
@@ -45,10 +44,10 @@
     <meta name="twitter:title" content="NURVUS UI: Every pixel has a pulse.">
     <meta name="twitter:description" content="A modern React design system for building beautiful, accessible interfaces that feel alive.">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <!-- This site keeps no memory between visits (the owner's call, 2026-12-01): every visit starts
-         on the device's Day or Night (below, since 2026-12-16; Apollo White before), motion playing, the sidebar shown with its sections at their defaults, React.
-         Choices last while you move around the site and end with a reload. Until then, localStorage
-         remembered (last in 736a14f, to bring any back):
+    <!-- This site keeps no memory between visits, so every visit starts the same way:
+         on the device's Day or Night (below), motion playing, the sidebar shown with its sections at their defaults, React.
+         Choices last while you move around the site and end with a reload. localStorage once
+         remembered them (last in 736a14f, to bring any back):
            nurvus.theme           the theme (Day/Night switch, Themes menu, "Use ... for the whole site";
                                   the package's setTheme saves here and restores it on import)
            nurvus-theme           the 2026-08 light/dark toggle's key (was moved to nurvus.theme)
@@ -56,15 +55,15 @@
            nurvus.docs.nav        sidebar shown / hidden on a desktop (App.jsx, ⌘B)
            nurvus.docs.sections   which sidebar sections were open (Sidebar.jsx)
            nurvus.docs.framework  React or Respawn (framework.js)
-           nurvus.docs.navButton  the header button picked on Review (navButton.js, local dev server only)
+           nurvus.docs.navButton  the header's sidebar button (navButton.js, local dev server only)
          They are deleted here, before the package loads, so a browser that saved them forgets them. -->
     <script>
       try {
         ['nurvus.theme', 'nurvus-theme', 'nurvus.docs.motion', 'nurvus.docs.nav', 'nurvus.docs.sections',
           'nurvus.docs.framework', 'nurvus.docs.navButton'].forEach(function (k) { localStorage.removeItem(k); });
       } catch (e) { /* storage blocked: nothing saved either */ }
-      // Day or Night comes from the device's own Light / Dark setting (John, 16 Dec 2026: "can the default initial
-      // state be system level?"): Dark → Tokyo Neon (night), Light → Apollo White (day), set here so the first paint is
+      // Day or Night comes from the device's own Light / Dark setting, so the site starts as the rest of the device
+      // looks: Dark → Tokyo Neon (night), Light → Apollo White (day), set here so the first paint is
       // already right. While the page is open it keeps following the device (Auto flips at sunset) until the visitor
       // picks a theme: the Day / Night switch, the Themes menu and every "Use …" button go through setTheme, which fires
       // nurvus:themechange (THEME_CHANGE_EVENT) on <html>. This script sets the attribute itself, so it never fires it.

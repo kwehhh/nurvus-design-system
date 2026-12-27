@@ -44,7 +44,7 @@ export interface PanelProps extends ElementProps {
 /**
  * A card: the theme's surface (or white, with variant="outline"), a hairline border and 12px corners, with an optional title (a subtitle under it, actions
  * beside it) and caption. `fill` gives it the app's colour and `onPress` makes the whole card a thing to press, its own
- * controls still working inside it (21 Dec 2026, WordMe.sh's note cards).
+ * controls still working inside it (WordMe.sh's note cards).
  */
 export default function Panel(props: PanelProps = {}): NurvusElement<HTMLElement, PanelProps> {
   // An id, made once and only for a card to press (as React's): the press is labelled by the title (or, with neither, the body).

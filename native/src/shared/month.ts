@@ -1,5 +1,5 @@
 // COPIED by native/build.mjs from NURVUS's src/components/Calendar/month.ts, as it is. Do not edit: change src/components/Calendar/month.ts, then `npm run copy` in native/.
-// Calendar's days (8 Dec 2026): the date math of DateField's calendar (calendar.ts), for a month laid out in a page
+// Calendar's days: the date math of DateField's calendar (calendar.ts), for a month laid out in a page
 // instead of one that pops up from a field. Plain functions: no DOM, no React and no imports, so the React and the
 // Respawn Calendar share it, and FieldRun copies it by machine (it type-checks under noUncheckedIndexedAccess).
 //
@@ -63,8 +63,8 @@ const startOfWeek = (x: Day, firstDay: number) => plusDays(x, -((utc(x).getUTCDa
 
 /**
  * The weeks to draw, each seven days or null for a blank. month: the weeks the day's month touches, blank outside
- * it: four, five or six, so no row is empty (the user, of a page's calendar, 9 Dec 2026: the month "without blank
- * rows"; it was always six, to keep its height). week: the one week that holds the day, whichever months its days
+ * it: four, five or six, so no row is empty (always six would keep its height but leave blank rows). week: the one
+ * week that holds the day, whichever months its days
  * are in.
  */
 export function weeksOf(focus: Day, view: CalendarView, firstDay: number): (Day | null)[][] {
@@ -101,7 +101,7 @@ export function dayForKey(key: string, shift: boolean, focus: Day, firstDay: num
 
 /**
  * The narrowest calendar a month fits in: seven days of a finger's 44 (Button's fingerTarget) and the grid's left line,
- * 309 (John, 15 Dec 2026, of FieldRun's calendar on a phone: "on mobile.. do whole month instead of week"). The docs'
+ * 309, so a phone that fits it shows the whole month, not a week. The docs'
  * calendar on a 393 phone is 311 wide, days of 44.3; on a 375 one 293 and on a 360 one 278, where a month's days would
  * be under 44, so those draw the week, as a phone did before. A week's days are a seventh of the width too (39.6 at
  * 278): fewer rows, not wider days.

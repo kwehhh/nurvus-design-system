@@ -5,8 +5,8 @@
 // the stage, and what each key does.
 //
 // Two scales. A view's `scale` is of Fit (1 is the whole photo in the stage), and moves and zooms the photo. The
-// percent people read, type and slide is of the photo's own pixels (19 Dec 2026, John: "100% is the image 100% fit is
-// fit to window container"): 100% is one of its pixels to one of the screen's, as in Image Slicer, and Fit is
+// percent people read, type and slide is of the photo's own pixels, as
+// 100% means the image at its own size and Fit means fitted to the window: 100% is one of its pixels to one of the screen's, as in Image Slicer, and Fit is
 // whatever percent that is ("31%" for a big photo). `fitScale` turns one into the other: how many screen px one of
 // the photo's px is at Fit. Until the photo's size is known (it hasn't loaded, or it has none of its own, an SVG
 // without width and height, or it can't be loaded) it is left out, and the percent is of Fit as before.
@@ -18,8 +18,7 @@ import metrics from './imageViewerMetrics.json';
 
 /**
  * How far out and how close it zooms: 10% to 800% of the photo's own size, Image Slicer's CANVAS_ZOOM_MIN and
- * CANVAS_ZOOM_MAX (FieldRun, John, 11 Dec 2026: "can we follow the limits set by image slicer? was it like 10% to
- * 800%"), now in its pixels as Image Slicer counts them. Fit is always in reach: for a photo whose Fit is under 10% (a
+ * CANVAS_ZOOM_MAX (FieldRun follows them too), in its pixels as Image Slicer counts them. Fit is always in reach: for a photo whose Fit is under 10% (a
  * 20,000 px panorama) or over 800% (a 32 px icon) the range is widened to it (zoomLimits).
  */
 export const MIN_ZOOM = 0.1;
@@ -64,9 +63,9 @@ export const FIT: ImageView = { scale: 1, x: 0, y: 0 };
  *
  * `picture` is where the photo itself sits in the stage at Fit (fitPicture: a tall page is a narrow strip in the middle
  * of a wide stage). Left out, the photo is taken to fill the stage at Fit, as before it was known. With it, a narrow
- * photo zoomed in stays across the middle until it is wider than the stage: a zoom with the pointer beside it can no
- * longer push it off the stage (21 Dec 2026: Image Diff's 1179 px phone page, zoomed at the pointer beside it, went to
- * x = −196 and the stage was empty).
+ * photo zoomed in stays across the middle until it is wider than the stage: a zoom with the pointer beside it cannot
+ * push it off the stage (without this, Image Diff's 1179 px phone page, zoomed at the pointer beside it, goes to
+ * x = −196 and the stage is empty).
  */
 export function clampView(view: ImageView, width: number, height: number, limits: ZoomLimits = FIT_LIMITS, picture: ImageView = FIT): ImageView {
   const scale = Math.min(Math.max(view.scale, limits.min), limits.max);
@@ -90,11 +89,31 @@ export function zoomAt(
 }
 
 /**
+ * A photo's zoom as it was when the viewer moved on to another (keepZoom): its percent of the photo's own size, the
+ * view it was in, and the photo's size in its own pixels.
+ */
+export interface KeptZoom { real: number; view: ImageView; w: number; h: number }
+
+/**
+ * Where the next photo starts when the zoom is kept (keepZoom): at the same percent of its own size. Fit stays Fit. A
+ * photo of the same pixel size is shown at the very place the last one was (the same part of both pictures, to flip
+ * between two versions of one); a photo of another size has no same place, so it starts from its middle. `fitScale`,
+ * `w` and `h` are the next photo's, `width` and `height` the stage's.
+ */
+export function keptView(
+  kept: KeptZoom, fitScale: number, w: number, h: number, width: number, height: number, limits: ZoomLimits = FIT_LIMITS, picture: ImageView = FIT,
+): ImageView {
+  if (kept.view.scale === 1 || !(fitScale > 0)) return FIT;
+  if (kept.w === w && kept.h === h) return clampView(kept.view, width, height, limits, picture);
+  return zoomAt(FIT, kept.real / fitScale, width / 2, height / 2, width, height, limits, picture);
+}
+
+/**
  * How long after the last frame of a move the photo counts as still moving (ms): the stage keeps data-moving, and a
  * zoom keeps a huge picture's lighter copy till then (lightShows), so a wheel turned again soon goes on with it
  * (src/imageViewerMotion.ts).
  *
- * The flicker it was made for (21 Dec 2026, Image Diff): an eased zoom drawn by a CSS transition is an animation the
+ * The flicker it is made for (Image Diff): an eased zoom drawn by a CSS transition is an animation the
  * browser runs on its own, and each new wheel step started a new one. For every one the browser draws the photo again at
  * the size it zooms to, and on a picture of 2880 × 11334 or 1179 × 30411 px it couldn't in a frame, so it showed the
  * parts it had: the picture vanished or came back half drawn, 2 to 6 times in a 4-second zoom and drag. The viewer now
@@ -112,8 +131,8 @@ export const STILL_AFTER = 150;
 export const EASE_MS = 150;
 
 /**
- * How far into the ease (ms) a new place from the wheel, a pinch, the slider or the minimap starts it, since 21 Dec 2026
- * (John: "can you make the slider and the mini mouse also mimic the ease effect when you click the +/- actions"). They
+ * How far into the ease (ms) a new place from the wheel, a pinch, the slider or the minimap starts it, so that they
+ * ease as the +/- actions do. They
  * give a new place every frame (60 to 120 a second), and an ease started again from its first ms for each hardly moved:
  * 0.43 s into a wheel zoom on Image Diff the photo had grown 11% as much as with no ease at all. Started a 60th of a
  * second in, each frame goes a quarter to a third of the way left, so the photo keeps up, and once they stop it comes to
@@ -278,7 +297,7 @@ export function transformOf(view: ImageView): string {
 /**
  * Where a picture of its own size (w × h, its pixels) sits in a stage of W × H at Fit: its scale, and how far in from
  * the stage's top left it starts. The whole picture, in the middle, as `object-fit: contain` draws it. Layers over the
- * photo are drawn in its pixels and moved by this, so they sit on it exactly (19 Dec 2026, for Image Diff).
+ * photo are drawn in its pixels and moved by this, so they sit on it exactly (for Image Diff).
  */
 export function fitPicture(w: number, h: number, W: number, H: number): ImageView {
   if (!(w > 0 && h > 0 && W > 0 && H > 0)) return FIT;
@@ -509,8 +528,8 @@ export const VIEWER_KEYS: ViewerKey[] = [
  * leave the event to the page. d3-zoom's curve, 2^(-deltaY / 500): smooth on a
  * trackpad and about 15% a mouse notch, rather than a jump to the next step. A
  * pinch arrives as a wheel with ctrlKey and small deltas, so ×10 as d3 does;
- * Ctrl with a real mouse wheel (big deltas) is not. Image Slicer's zoom (John,
- * 11 Dec 2026: "enable the d3 like zoom from image slicer").
+ * Ctrl with a real mouse wheel (big deltas) is not. This is Image Slicer's
+ * d3-like zoom.
  *
  * `needsModifier`: zoom only with ⌘, Alt or a pinch, for a stage inside a page
  * that scrolls (a plain wheel is the page's). Ctrl alone counts as a pinch: it is
@@ -553,9 +572,8 @@ export function clickZoomTo(scale: number, mode: ClickZoom = 'actual', fitScale?
 export const DRAG_SLOP = 4;
 
 /*
- * Huge pictures: a lighter copy (22 Dec 2026, Image Diff; John: "Ideally when they are focused in view.. they should see
- * the full image.. but during zoom or other operations... we could use a lighter or cached image", and "people will not
- * produce a 'lighter' copy.. it would need to be generated on the fly"). A picture of 2880 × 10518 px is 121 MB once
+ * Huge pictures: a lighter copy (Image Diff). In view, the reader sees the full picture; during a zoom and other moves,
+ * a lighter one can stand in. People do not make a lighter copy themselves, so it is made on the fly. A picture of 2880 × 10518 px is 121 MB once
  * opened, 1179 × 28980 is 137 MB, and Image Diff shows two at once: too much for the memory Chrome keeps opened pictures
  * in, so each time one was drawn at a new size Chrome opened the PNG again (85 to 117 ms) and the frame waited. The
  * zoom stuttered as it began, the iPhone page zoomed at about 10 frames a second, and a divider moved on it froze 4 to 5

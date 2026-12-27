@@ -6,9 +6,8 @@ import './Guides.scss';
 import './Patterns.scss';
 import './ChooseTheme.scss';
 
-// From WordMe.sh's account panel (John, 17 Dec 2026, of its light theme choice: "this is very help.. can you add this
-// pattern to NURVUS... also if it needs new components please create them"). The new part is ThemeSwatch, and
-// OptionCard's media to hold it.
+// From WordMe.sh's account panel: its light theme choice. The new part is ThemeSwatch, and OptionCard's media to
+// hold it.
 
 const THEMES = [
   ['paper', 'Paper', 'Warm paper, one blue'],

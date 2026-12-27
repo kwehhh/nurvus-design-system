@@ -9,9 +9,8 @@ import './Guides.scss';
 import './AnimatedType.scss'; // .at-controls, .at-replay
 import './Brand.scss';
 
-// The story (round 13, the user: "some background on its meaning…
-// sophisticated but simple to understand… a section explains the colors… a
-// full comprehensive story"). Where the name came from is left out on purpose.
+// The story: the name's meaning, told simply, with a section that explains the colors. Where the name came from is
+// left out on purpose.
 
 /** The mark, read: what each part stands for. */
 const READING = [
@@ -38,10 +37,8 @@ const COLORS = [
 const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 
 /**
- * What NURVUS stands for, and where each shows in NURVUS UI (8 Dec 2026: the
- * four lines behind the front page's words, on the user's mock-up, "really
- * strong for branding page"; they took the place of five: Interconnection and
- * Exploration live on in the proofs). Each card wears one of the logo's colors.
+ * What NURVUS stands for, and where each shows in NURVUS UI: the four lines behind the front page's words.
+ * Interconnection and Exploration live on in the proofs. Each card wears one of the logo's colors.
  */
 const PILLARS = [
   {

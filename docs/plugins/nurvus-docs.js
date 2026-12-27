@@ -48,7 +48,7 @@ export default function nurvusDocs({ root }) {
         // The fs importer follows imports, so a type from another file (Layout's
         // Spacing, in spacing.ts) is expanded in the props table too. A part that draws into <body> (Sheet, Modal)
         // returns ReactDOM.createPortal(element, …), which react-docgen does not take for a component: read as
-        // returning the element, as native/test/props.mjs does, so its props show (19 Dec 2026).
+        // returning the element, as native/test/props.mjs does, so its props show.
         const source = fs.readFileSync(file, 'utf8').replace(/ReactDOM\.createPortal\((\w+),[^)]*\)/g, '$1');
         doc = parse(source, { filename: file, importer: makeFsImporter() })[0] || {};
       } catch (error) {
@@ -68,8 +68,8 @@ export default function nurvusDocs({ root }) {
       });
       return {
         name,
-        // Its sidebar section: "@category Visualizations" in its docblock puts a chart there (17 Dec 2026, John:
-        // "throw it under a Visualizations category… easier to follow"); Components without one.
+        // Its sidebar section: "@category Visualizations" in its docblock puts a chart there, where charts are easier to
+        // follow; Components without one.
         category: ((doc.description || '').match(/^@category\s+(\w+)/m) || [])[1] || 'Components',
         // JSDoc tags (@returns …) are for code readers, not the docs page.
         description: (doc.description || '').replace(/^@\w+.*$/gm, '').trim(),
@@ -80,7 +80,7 @@ export default function nurvusDocs({ root }) {
         markdown,
         respawn: respawnForMarkdown(markdown, respawnNames),
         // Its React Native code (tools/native-code.mjs) for the React Native tab; a part @nurvus/native doesn't have yet
-        // still has the tab, which says so and names the parts it has (18 Dec 2026, John: "it should").
+        // still has the tab, which says so and names the parts it has (so the gap is said, not hidden).
         native: nativeNames.native.has(name) ? nativeForMarkdown(markdown, nativeNames) : { missing: true, has: nativeParts },
       };
     });

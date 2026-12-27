@@ -115,8 +115,7 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     cursor: pointer;
 
     // Under the pointer the text's wash at 8%, pressed 14%, as a ghost Button's, the icon in the text colour for both
-    // (John, 19 Dec 2026, of the eye in WordMe.sh's dark theme: "the see password icon, doesnt have a pressed state on
-    // this theme? confirm"). A disabled field's button takes neither.
+    // so the see-password eye shows its pressed state in dark themes too. A disabled field's button takes neither.
     &:not(:disabled):hover { background: color-mix(in srgb, var(--nv-text) 8%, transparent); color: var(--nv-text); }
     &:not(:disabled):active { background: color-mix(in srgb, var(--nv-text) 14%, transparent); color: var(--nv-text); }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 0; }
@@ -170,12 +169,11 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     }
   }
 
-  // Round (shape="round"): corners of half the height and a round button inside, as Button's round shape (John, 18 Dec
-  // 2026, of WordMe.sh's search: "I also like the more curved search and input field"). One line only: a multiline field
+  // Round (shape="round"): corners of half the height and a round button inside, as Button's round shape (the curved
+  // look of WordMe.sh's search). One line only: a multiline field
   // keeps its corners. Its sides are half its height too, 16, 20 and 24 (metrics.json paddingXRound), as a round Button's,
   // and the button inside still sits as far in from the end as from the top. A field beside a button reads as one row,
-  // so their insides match (John, 20 Dec 2026, option B: "Like the buttons: Round fields get sides of half their height
-  // too: 16 / 20 / 24px").
+  // so their insides match.
   @each $size, $m in $text-field-sizes {
     &[data-shape="round"][data-size="#{$size}"]:not([data-multiline]) {
       .text-field-box { padding: 0 map.get($m, "padding-x-round"); border-radius: corner(map.get($m, "radius-round")); }
@@ -184,8 +182,8 @@ $text-field-medium: map.get($text-field-sizes, "medium");
   }
   &[data-shape="round"]:not([data-multiline]) .text-field-action { border-radius: 50%; }
 
-  // Quiet (variant="quiet", 21 Dec 2026, WordMe.sh's note title and checklist rows; John's pick 3B: "no box until you
-  // point at it or type in it, then NURVUS's edge and focus ring"). At rest the edge is clear and the fill is what is
+  // Quiet (variant="quiet", WordMe.sh's note title and checklist rows): no box until you
+  // point at it or type in it, then NURVUS's edge and focus ring. At rest the edge is clear and the fill is what is
   // under it (a note's colour); under a pointer the control edge shows, typing in it the focus ring, as any field's. The
   // box keeps its size and padding, so the words don't move when it shows. Only where a pointer can hover: a touch
   // screen keeps a hover after a tap, so there the box shows only while you type. An error keeps its box (danger).

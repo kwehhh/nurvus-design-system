@@ -1,7 +1,7 @@
 # NURVUS stress tests
 
 Components under the heaviest realistic use, in Chrome, Firefox and Safari's engine (WebKit, as a desk window and as
-an iPhone 15): does the page ever wait, or warn? Started 22 Dec 2026 with the ImageViewer's lighter copy. They have their own `package.json`, so the package and
+an iPhone 15): does the page ever wait, or warn? The first cover the ImageViewer's lighter copy. They have their own `package.json`, so the package and
 the docs build are untouched.
 
 ## Run them
@@ -38,18 +38,18 @@ The measurements go in the report beside each test (`longest: frame … ms, time
 
 - `stress/image-viewer-light.spec.mjs`: each picture opened, its lighter copy made and drawn; Firefox's copy the same
   to the last px as the worker's way; the calibration (Firefox made to use the worker's way: 206–212 ms).
-  - Measured 22 Dec 2026, 4 runs each, this Mac: Firefox 14–22 ms; Chrome 38–46 ms (close to the line);
+  - Measured, 4 runs each, this Mac: Firefox 14–22 ms; Chrome 38–46 ms (close to the line);
     **WebKit 80–119 ms (as an iPhone, up to 217 ms): known**, from the huge picture's first drawing, not the copy;
     marked `test.fail` until fixed. Chrome the same, smaller (37–58 ms in 10 runs): held to 100 ms
     till then.
 - `stress/size-watchers.spec.mjs` (page `size-watchers-react.html`): Anchor and Calendar each make a new size watcher
   when what they show changes, as the ImageViewer did when it warned. What they show and their size changed together 20
-  times: 0 ResizeObserver loops in all four browsers, 3 runs each (22 Dec 2026), so they were left as they are. Its twin,
+  times: 0 ResizeObserver loops in all four browsers, 3 runs each, so they stay as they are. Its twin,
   a watcher that makes what it watches taller each time it is told, warns 62 to 126 times.
 
 ## Known, to be found out
 
-Found by these tests on their first runs, 22 Dec 2026: WebKit waited whenever it drew a huge picture's full pixels for
+Found by these tests: WebKit waited whenever it drew a huge picture's full pixels for
 the first time. Zooming in is fixed (above). **Opening one is not**: WebKit 100–160 ms, Chrome 42–57 ms. WebKit opens a
 picture on the page's own thread when it is in a layer's very first drawing, which is the viewer and a picture from
 the cache appearing together; a picture that arrives from the network after the viewer is drawn may not meet it.
@@ -59,12 +59,12 @@ Opening it first (decode()) made it worse. Marked `test.fail` (WebKit) and held 
   and back to Fit), panned at 100% (60 moves), and its window resized 5 times (not on a phone): no wait over 50 ms;
   each with its held-up twin (121–192 ms seen). And at Fit and at 25%, no huge picture drawn 8× smaller without a
   layer of its own (`hugeShownSmall`); its twin puts one on the page small and the audit must find it.
-  - Measured 22 Dec 2026: Chrome and Firefox 11–37 ms in all of them. WebKit waited (the jump to 100% 97–173 ms, the
+  - Measured: Chrome and Firefox 11–37 ms in all of them. WebKit waited (the jump to 100% 97–173 ms, the
     desk page zoomed by wheel 59–66 ms, as an iPhone to 800% 118–136 ms) until the photo took over from its copy only
     once opened out of the way: now 19–29 ms; as an iPhone on the 28,980 px page 54–59 ms, held to 100 ms till found out.
   - At 100% and still the picture itself is drawn, and at Fit its copy again.
 - `stress/image-viewer-size-watch.spec.mjs` (React): the layers changed 20 times as a row comes and goes under the
-  photo (Image Diff's Highlight on a phone): no "ResizeObserver loop". Before the one size watcher (22 Dec 2026):
+  photo (Image Diff's Highlight on a phone): no "ResizeObserver loop". Before the one size watcher:
   Firefox 20 in 20, Chrome 4 in 20; after: 0 in all four. The calibration makes a new watcher at each change from the
   page and sees them again (Firefox 20, Chrome 4); WebKit gives none on this page even so, and skips it.
 

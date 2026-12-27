@@ -6,7 +6,7 @@
 #   so a re-run is harmless.
 #
 # FIRST PUBLISH (once, by hand): npm Trusted Publishing can only publish a package that already exists. Until
-#   @nurvus/native is on npm this workflow checks everything, says so and stops, green. John, once:
+#   @nurvus/native is on npm this workflow checks everything, says so and stops, green. Once:
 #     cd native && npm ci && npm publish --tag alpha      (logged in to npm as the @nurvus owner)
 #   then npmjs.com → @nurvus/native → Settings → Trusted Publisher → GitHub Actions:
 #   kwehhh / nurvus-design-system / publish-native.yml, with "Allow npm publish" and dist-tag management ticked.

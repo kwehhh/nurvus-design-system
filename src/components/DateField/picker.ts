@@ -1,5 +1,5 @@
-// Shared by the React and the Respawn DateField (no React here). TimeField no longer uses it: since 21 Dec 2026 its
-// clock opens NURVUS's own list of times (TimeField/list.ts).
+// Shared by the React and the Respawn DateField (no React here). TimeField does not use it: its clock opens NURVUS's
+// own list of times (TimeField/list.ts).
 
 /**
  * Opens the browser's own picker for the date field in `box`: where DateField

@@ -6,8 +6,7 @@ import './Guides.scss';
 import './Patterns.scss';
 import './AccountPanel.scss';
 
-// From WordMe.sh's account panel (John, 18 Dec 2026, of it in Outworld: "this is a really cool structure... please
-// include on NURVUS somewhere on patterns"). Its light theme choice is already Patterns › Choose a Theme (17 Dec).
+// From WordMe.sh's account panel. Its light theme choice is already Patterns › Choose a Theme.
 
 const THEMES = [
   ['paper', 'Paper', 'Warm paper, one blue'],
@@ -150,9 +149,9 @@ function AccountPanel({ id, stage, open = null, onClose, theme: modalTheme = nul
 }
 
 /**
- * The panel as an app opens it (19 Dec 2026): from a button, in a Modal (medium, 460 at most), named by the address.
- * It grows in from 60% of its size, 40% of its height lower, NURVUS's modal motion (John, of WordMe.sh's: "motion
- * looks perfect... lets make this the default for NURVUS"). A theme picked in it turns the Modal.
+ * The panel as an app opens it: from a button, in a Modal (medium, 460 at most), named by the address.
+ * It grows in from 60% of its size, 40% of its height lower, NURVUS's modal motion. A theme picked in it turns the
+ * Modal.
  */
 function OpenAccountPanel({ id }) {
   const [shown, setShown] = React.useState(false);

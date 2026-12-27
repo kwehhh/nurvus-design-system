@@ -235,7 +235,7 @@ export default function Button({
   const label: TextStyle = { fontSize: m.fontSize, lineHeight: m.lineHeight, ...face('ui', String(m.fontWeight) as TextStyle['fontWeight'], fonts) };
   const leading = icon ? iconLook(size, iconOnly ? iconSize : undefined) : null;
   const reach = Math.max(0, (metrics.fingerTarget - m.height) / 2);
-  // A round button's sides are half its height (metrics.json paddingXRound, 20 Dec 2026), as Button.scss's.
+  // A round button's sides are half its height (metrics.json paddingXRound), as Button.scss's.
   const sides = shape === 'round' ? m.paddingXRound : m.paddingX;
   const holds = !!onHold && !disabled && !loading;
   const holdFor = holdTime ?? metrics.hold.time;
@@ -303,7 +303,7 @@ export default function Button({
               // The web's spaces: runs become one, and none at either end ("In progress " before a Badge), as a
               // browser lays out words beside other parts in a row.
               // One line (metrics.json labelLines), as the web's white-space: nowrap: squeezed, React Native ends the words
-              // in an ellipsis rather than break them onto a second line (John, 21 Dec 2026, answer 2A).
+              // in an ellipsis rather than break them onto a second line.
               const text = child.replace(/\s+/g, ' ').trim();
               return text ? <RNText numberOfLines={ metrics.labelLines } style={ [label, { color: words }] }>{ text }</RNText> : null;
             }) }

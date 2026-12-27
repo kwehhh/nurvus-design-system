@@ -1,7 +1,6 @@
-// Styles for Skeleton (React and Respawn: same markup). John, 15 Dec 2026, of FieldRun's loading looks (image 121,
-// "A + pulse 3 s" picked): "this one A + pulse.. can you also keep 3 version for nurvus.. pulse, combined and A... so
-// we have them all usable.. they are all good..". Before that, 14 Dec, of the 1px SkeletonRow: "our skeleton rows look
-// terrible... needs to be taller... like button or content size.. and animated.. and some transparencies...".
+// Styles for Skeleton (React and Respawn: same markup). Three loading looks, all usable: the sheen, the pulse, and the
+// two combined. A block is as tall as the button or content it stands for, animated and see-through: a 1px row does not
+// read as content on its way.
 @import "../../styles/variables.scss";
 @import "../../styles/motion.scss";
 
@@ -42,9 +41,9 @@
   &[data-kind="picture"]::before { border-radius: corner(var(--radius--8)); }
   &[data-kind="face"]::before { border-radius: 50%; }
 
-  // The sheen (A): a band of light, the accent at 14% at its middle and nothing at its edges, 18rem wide, fixed to the
+  // The sheen: a band of light, the accent at 14% at its middle and nothing at its edges, 18rem wide, fixed to the
   // window, so it crosses every block on the page at once, left to right: across in the first three quarters of 3.2 s,
-  // then a rest (it was 1.6 s; John, 15 Dec 2026: "the sweep is really fast, can it be like half speed").
+  // then a rest (a sweep twice as fast, 1.6 s, reads as hurried).
   &[data-look="sheen"]::before,
   &[data-look="combined"]::before {
     background-image: linear-gradient(90deg, transparent, var(--nurvus-skeleton-band), transparent);
@@ -55,8 +54,8 @@
     animation: nurvus-skeleton-sheen $motion-skeleton-sheen-duration $motion-skeleton-sheen-easing infinite;
   }
 
-  // The pulse: the whole block (its band too) breathes from itself to 70% of itself and back every 3 s, subtle (John,
-  // 15 Dec 2026, of the pulse: "at 3s or 6s, it needs to be really subtle"; he picked 3 s).
+  // The pulse: the whole block (its band too) breathes from itself to 70% of itself and back every 3 s, kept really
+  // subtle.
   &[data-look="pulse"],
   &[data-look="combined"] { animation: nurvus-skeleton-breathe $motion-skeleton-breathe-duration $motion-skeleton-breathe-easing infinite; }
 }

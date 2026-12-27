@@ -1,11 +1,9 @@
-// Patterns > Sign In (from WordMe.sh's sign-in page, 19 Dec 2026).
+// Patterns > Sign In (from WordMe.sh's sign-in page).
 
 // The pattern's own classes, the same ones How to Build It's code writes. `.sign-in` is the page: a bar the card's
-// width, then the card, 8 apart (24 until John, 19 Dec 2026, of WordMe.sh's: "bring the actions closer to login
-// panel why are they so far away? are they using NURVUS spacing guidelines?"; then 16, until John, 20 Dec 2026: "move
-// the back button [and the logo] vertically closer to the modal using NURVUS spacing"). Back is 40 tall, its word in
-// the middle, so the word itself sits 20 over the card. It is a size container, so the card
-// takes its phone padding from its own width (in the docs the page is a box in the column; an app would use
+// width, then the card, 8 apart: a wider gap leaves Back and the logo far from the panel they belong to. Back is 40
+// tall, its word in the middle, so the word itself sits 20 over the card. It is a size container, so the card takes its
+// phone padding from its own width (in the docs the page is a box in the column; an app would use
 // @media (max-width: 30rem) instead).
 .sign-in {
   container-type: inline-size;
@@ -14,8 +12,7 @@
   gap: var(--space--8);
 }
 
-// The bar: as wide as the card and lined up with it, Back at its left edge and the logo centred over it (John, 19 Dec
-// 2026, of WordMe.sh's, "B · Left": "do this configuration"; before, the logo at the left and Back at the right).
+// The bar: as wide as the card and lined up with it, Back at its left edge and the logo centred over it.
 // Three columns, the outer two alike, so the logo stays centred whatever Back's width. Back comes first in the page, so
 // Tab meets it first; it is a flush ghost, so its arrow lines up with the card's edge.
 .sign-in-bar {
@@ -84,9 +81,8 @@
 }
 
 // The alerts, one under another above Email, every one a Callout at its one size (14 on a 22 line): the signed-out
-// notice, this browser's notes, then the error (John, 19 Dec 2026: "can we make the error message show below the
-// 'You're signed out...' message", then "move this message up where we display the other alerts"). Nothing to say,
-// no room taken.
+// notice, this browser's notes, then the error, below the 'You're signed out' message, so every alert is in one place.
+// Nothing to say, no room taken.
 .sign-in-alerts {
   display: grid;
   gap: var(--space--8);
@@ -108,25 +104,23 @@
   line-height: 1.25rem;
 }
 
-// Sign In: 32 under Forgot your password? (the form's 16 and 16 more), twice the 16 it had (John, 19 Dec 2026: "The
-// gap between forget your password and sign in button is really small? … the gap should be 2x").
+// Sign In: 32 under Forgot your password? (the form's 16 and 16 more): at 16 the gap between the two reads too small.
 .sign-in-submit {
   width: 100%;
   margin-top: var(--space--16);
 }
 
-// The way to an account: the caption type (14 on a 20 line), muted, its link 600, as Forgot your password? is (John,
-// 19 Dec 2026: "Why is the text from 'Forgot your password?' and 'New here? Create an account' different sizes? the
-// new here text looks too big"; it was the body's 16 on 24, the link 400).
+// The way to an account: the caption type (14 on a 20 line), muted, its link 600, as Forgot your password? is, so the
+// two read at one size (the body's 16 on 24 looks too big here).
 .sign-in-switch {
   text-align: center;
 
   a { font-weight: 600; }
 }
 
-// Another way: FieldRun's sign-in, a sign-in link first (John, 19 Dec 2026: "Also the login on Fieldrun is different,
-// can you add that to the page as well?"). `.sign-in-link` is the page: no card, one column 480 wide at most, centred,
-// on the page's own colour. Its rows keep their own room (the title's 24, the dividers' 16), so it has no gap.
+// Another way: FieldRun's sign-in, a sign-in link first. `.sign-in-link` is the page: no card, one column 480 wide at
+// most, centred, on the page's own colour. Its rows keep their own room (the title's 24, the dividers' 16), so it has no
+// gap.
 .sign-in-link {
   display: grid;
   box-sizing: border-box;

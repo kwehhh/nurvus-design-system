@@ -39,8 +39,8 @@ function Prose({ markdown, className = 'dx-prose' }) {
 }
 
 /**
- * A component's page. The component first (John, 13 Dec 2026, round 18: "all I see is words, and I have to scroll to
- * see a first example... ideally I'd like to see what the component is right away on the page"): its name, one line
+ * A component's page. The component first, so what it is shows right away, without scrolling past words: its name,
+ * one line
  * (the description's first sentence), its other names (AlsoCalled: chips that open the Components page filtered by
  * each), then its first example, live, with the code hidden (Example). Then its
  * accessibility; Usage (the rest of the description, then the .md's guidance before its other examples); the other
@@ -53,7 +53,7 @@ function Prose({ markdown, className = 'dx-prose' }) {
 export default function ComponentPage({ component }) {
   const parts = React.useMemo(() => parseExamples(component.markdown), [component]);
   const first = parts.findIndex((part) => part.titled || part.type === 'example');
-  // The first example can lead the page when it is a titled, live one (every component's is, 13 Dec 2026).
+  // The first example can lead the page when it is a titled, live one (every component's is).
   const lead = first >= 0 && parts[first].titled && parts[first + 1]?.type === 'example' && parts[first + 1].mode !== 'static';
   const [title, ...captionLines] = lead ? parts[first].markdown.split('\n') : [];
   const caption = captionLines.join('\n').trim();

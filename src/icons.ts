@@ -49,16 +49,16 @@ const DEFS = {
   download: [path('M12 4v11M7 10l5 5 5-5M4 20h16')],
   upload: [path('M12 15V4M7 9l5-5 5 5M4 20h16')],
   search: [circle(11, 11, 6.5), path('M16 16l4 4')],
-  // The search lens with a plus or a minus (drawn for Image Slicer's zoom, 6 Dec 2026).
+  // The search lens with a plus or a minus (drawn for Image Slicer's zoom).
   'zoom-in': [circle(11, 11, 6.5), path('M16 16l4 4M8 11h6M11 8v6')],
   'zoom-out': [circle(11, 11, 6.5), path('M16 16l4 4M8 11h6')],
   save: [path('M6 4h10l4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'), path('M8 4v4h7M8 20v-6h8v6')],
-  // Cutting and arranging (drawn for Image Slicer, 6 Dec 2026): scissors cut, crop marks out a
+  // Cutting and arranging (drawn for Image Slicer): scissors cut, crop marks out a
   // region, move drags something about, flip and rotate turn a picture.
   scissors: [circle(6, 6, 3), circle(6, 18, 3), path('M8.44 7.74L20 16M8.44 16.26L20 8')],
   crop: [path('M7 3v12a2 2 0 0 0 2 2h12M3 7h12a2 2 0 0 1 2 2v12')],
   move: [path('M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3')],
-  // A drag handle: two columns of three beads, 6 apart each way (20 Dec 2026, WordMe.sh's list rows, to reorder them).
+  // A drag handle: two columns of three beads, 6 apart each way (WordMe.sh's list rows, to reorder them).
   grip: [bead(9, 6), bead(15, 6), bead(9, 12), bead(15, 12), bead(9, 18), bead(15, 18)],
   'flip-horizontal': [path('M12 3v18'), path('M9 7l-5 10h5zM15 7l5 10h-5z')],
   'flip-vertical': [path('M3 12h18'), path('M7 9l10-5v5zM7 15l10 5v-5z')],
@@ -88,12 +88,12 @@ const DEFS = {
   // Things
   file: [path('M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'), path('M14 3v5h5')],
   folder: [path('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z')],
-  // A note: the file with three lines of writing (19 Dec 2026, WordMe.sh's Notes).
+  // A note: the file with three lines of writing (WordMe.sh's Notes).
   note: [path('M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'), path('M14 3v5h5M9 9h2M9 13h6M9 17h6')],
-  // An archive box: a lid, the box under it, a handle slot (19 Dec 2026, WordMe.sh's Archive).
+  // An archive box: a lid, the box under it, a handle slot (WordMe.sh's Archive).
   archive: [rect(3, 4, 18, 5), path('M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4')],
   image: [rect(3, 4, 18, 16), circle(9, 10, 1.5), path('M21 15l-5-5L6 20')],
-  // A picture that can't be shown (17 Dec 2026, for ImageFallback, from WordMe.sh): image with eye-off's slash. The frame's
+  // A picture that can't be shown (for ImageFallback, from WordMe.sh): image with eye-off's slash. The frame's
   // ends meet the slash where it crosses the corner curves; the hill breaks around it; no sun (a smudge by the slash at 16-20).
   'image-off': [path('M3 3l18 18'), path('M9 4h10a2 2 0 0 1 2 2v9'), path('M4.18 4.18A2 2 0 0 0 3 6v12a2 2 0 0 0 2 2h14a2 2 0 0 0 .82-.18'), path('M13 13l-7 7'), path('M17 11l4 4')],
   layers: [path('M12 3l9 5-9 5-9-5z'), path('M3 13l9 5 9-5')],
@@ -104,20 +104,20 @@ const DEFS = {
   user: [circle(12, 8, 4), path('M4 21a8 8 0 0 1 16 0')],
   users: [circle(9, 8, 3.5), path('M2 20a7 7 0 0 1 14 0'), path('M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18 13.6a7 7 0 0 1 4 6.4')],
   mail: [rect(3, 5, 18, 14), path('M3 7.5l9 6 9-6')],
-  // Centred on its grid, 3 to 21 (John, 8 Dec 2026, of the header's bell: "the bell is misaligned can you center it"): it sat 2 low, its clapper at 23.
+  // Centred on its grid, 3 to 21: with its clapper at 23 it sits 2 low and looks misaligned in a header.
   bell: [path('M18 14v-5a6 6 0 0 0-12 0v5l-2 2h16z'), path('M10 19a2 2 0 0 0 4 0')],
   calendar: [rect(3, 5, 18, 16), path('M3 10h18M8 3v4M16 3v4')],
   clock: [ring, path('M12 7v5l3 2')],
-  // An alarm clock: a smaller face with two bells and two feet (19 Dec 2026, WordMe.sh's Reminders).
+  // An alarm clock: a smaller face with two bells and two feet (WordMe.sh's Reminders).
   alarm: [circle(12, 13, 7), path('M12 10v3l2 2M4 5l3-2M20 5l-3-2M7 19l-2 2M17 19l2 2')],
   // Again and again: two runs round a loop of corners 3, an arrow at each end, right along the top and left along the
-  // foot (20 Dec 2026, WordMe.sh's reminder that repeats).
+  // foot (WordMe.sh's reminder that repeats).
   repeat: [path('M4 12v-2a3 3 0 0 1 3-3h12M16 4l3 3-3 3'), path('M20 12v2a3 3 0 0 1-3 3H5M8 14l-3 3 3 3')],
   globe: [ring, path('M3 12h18'), path('M12 3c-2.5 2.5-3.8 5.5-3.8 9s1.3 6.5 3.8 9c2.5-2.5 3.8-5.5 3.8-9S14.5 5.5 12 3z')],
   'map-pin': [path('M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21z'), circle(12, 9.5, 2.5)],
   tag: [path('M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9z'), dot(8, 8)],
   bookmark: [path('M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4z')],
-  // A push pin, upright: its head, a stem that flares to the rim, the point under it (20 Dec 2026, WordMe.sh's pinned
+  // A push pin, upright: its head, a stem that flares to the rim, the point under it (WordMe.sh's pinned
   // notes).
   pin: [path('M7 3h10'), path('M9 3v5.5L5.5 14h13L15 8.5V3'), path('M12 14v7')],
   star: [path('M12 3.3L14.47 9.4L21.04 9.86L15.99 14.1L17.58 20.49L12 17L6.42 20.49L8.01 14.1L2.96 9.86L9.53 9.4z')],
@@ -152,9 +152,8 @@ const DEFS = {
   // Tab bar: Ionicons 7.2.2's outline icons (today, add-circle, briefcase,
   // chatbubbles, settings, compass), moved from its 512 grid onto this one by
   // scaling alone (they draw the same, pixel for pixel), at Ionicons' own
-  // weight (ICON_WEIGHTS). Kept for the bottom tab bar, where they were first
-  // (John, 5 Dec 2026: "I like the old icons better… especially the settings
-  // gear, it is cleaner and not so noisy"); inside a page use the drawn ones.
+  // weight (ICON_WEIGHTS). Kept for the bottom tab bar, where their settings
+  // gear is cleaner and less noisy; inside a page use the drawn ones.
   'tab-today': [rect(2.25, 3.75, 19.5, 18, 2.25), path('M6 2.25v1.5M18 2.25v1.5'), rect(5.25, 10.5, 4.5, 4.5, 0.609), path('M21.75 7.5H2.25')],
   'tab-add': [path('M21 12c0-4.969-4.031-9-9-9S3 7.031 3 12s4.031 9 9 9 9-4.031 9-9z'), path('M12 8.25v7.5M15.75 12H8.25')],
   'tab-briefcase': [rect(1.5, 6, 21, 15, 2.25), path('M6.75 6V4.5a1.5 1.5 0 0 1 1.5-1.5h7.5a1.5 1.5 0 0 1 1.5 1.5v1.5M22.5 11.25H1.5M15 11.25v1.125a0.375 0.375 0 0 1-0.375 0.375H9.375a0.375 0.375 0 0 1-0.375-0.375v-1.125')],

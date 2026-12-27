@@ -2,10 +2,9 @@
 // Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
 @import "../../styles/metrics.scss";
 
-// LanguageSwitcher (21 Dec 2026, for johnyagiz.dev in English, 日本語 and Türkçe; John, of the draft on his i18n
-// questionnaire: "does the switcher exist? or can we make it as a nurvus compoentn"). The draft's look: the names as
-// words in the caption role, the muted text colour, a dot between; the page's own in the text colour at 600, with the
-// accent's bar under it. Theme roles only, so it fits every theme.
+// LanguageSwitcher (for johnyagiz.dev in English, 日本語 and Türkçe). The names as words in the caption role, the
+// muted text colour, a dot between; the page's own in the text colour at 600, with the accent's bar under it. Theme
+// roles only, so it fits every theme.
 $language-switcher-between: calc(2 * #{$language-switcher-space} + #{$language-switcher-dot});
 
 .#{$cls-prefix}.language-switcher {

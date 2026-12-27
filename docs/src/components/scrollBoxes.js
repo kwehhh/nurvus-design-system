@@ -1,7 +1,7 @@
 import React from 'react';
 
-// Round 13 (the user, on a phone: the page slid sideways and left a white gap
-// beside the header): a table wider than the screen scrolls sideways in its own
+// On a phone a wide table would slide the page sideways and leave a white gap
+// beside the header: so a table wider than the screen scrolls sideways in its own
 // box, <div class="dx-table-scroll">, never the page. Markdown tables get the
 // box too (markdown.js). A box that does scroll is a named region in the Tab
 // order, so it can be scrolled from the keyboard (Tab to it, then ← →: WCAG

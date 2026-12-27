@@ -407,7 +407,7 @@ export const COMPONENT_A11Y = {
     },
     note: 'Columns only: what you put in them decides the rest. Keep the reading order in the code the order people see (CSS grid can show it differently).',
   },
-  // 17 Dec 2026, from WordMe.sh's "Image not available" (John: "same goes with this view").
+  // WordMe.sh needs it where a picture doesn't load.
   ImageFallback: {
     meets: {
       '1.1.1': 'Read as an image named by its words ("Image not available"), so a screen reader says what is missing, once; the icon inside is hidden.',

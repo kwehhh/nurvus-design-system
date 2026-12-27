@@ -1,11 +1,8 @@
-// The front page's top: Crown (HomeHero.jsx, round 11): the mark and the name, then two columns, the words on the left
+// The front page's top: Crown (HomeHero.jsx): the mark and the name, then two columns, the words on the left
 // and Hello world on the right. Theme roles only, so it follows the Theme menu. Few lines: the command, the Hello world
 // card; everything else is the mark, type and space.
-// 15 Dec 2026: John's brief made it one centred column for a few hours; the same day he kept the layout from before it
-// ("keep the before 2 column style with the logo on top... but only update with your new container style on [the left
-// column] the text copy stuff"). So the room around the mark, the name, the two columns and the phone are as they were
-// (9f54426); the left column holds the brief's words, left-aligned, at the brief's sizes, but for the headline, back at
-// its size from before (16 Dec 2026), and the two buttons, NURVUS's own.
+// The left column's words are left-aligned, with the logo on top; the room around the mark, the name, the two columns
+// and the phone is kept. The headline keeps the smaller size below, and the two buttons are NURVUS's own.
 
 .hh {
   position: relative;
@@ -53,10 +50,8 @@
   &[data-shown="false"] { visibility: hidden; }
 }
 
-// The headline, prominent; the description secondary: muted, smaller, short. The headline is the size it was before
-// the brief (9f54426's line under the name): 32 at 600 on a desk (1333 wide and up), 24 on a phone (667 and under),
-// line 1.2. John, 16 Dec 2026, of the hero test card set to Title "Original": "ok these are the settings"; of the
-// brief's 40 at 700: "title text size was mcuh better on before".
+// The headline, prominent; the description secondary: muted, smaller, short. The headline is 32 at 600 on a desk
+// (1333 wide and up), 24 on a phone (667 and under), line 1.2. It reads better than 40 at 700.
 .hh-headline {
   margin: 0;
   color: var(--nv-text);
@@ -258,13 +253,12 @@
 .hh-mark[data-size="crown"] { width: var(--hh-mark); height: var(--hh-mark); }
 .hh[data-layout="crown"] .hh-name { font-size: clamp(2.25rem, 1rem + 3vw, 3.75rem); }
 
-// ── The entrance, once, when the page opens (John, 17 Dec 2026) ─────────────────────────────────────────────────────
+// ── The entrance, once, when the page opens ─────────────────────────────────────────────────────────────────────────
 // While the logo assembles: the headline rises word by word, each from behind its own edge; under it, one after another,
 // the description, the install line, the buttons and each tick rise; Hello world rises beside them, its code appears line
 // by line, and Result pops in. Last, the big name zooms in from half its size out of a soft blur, on one logo piece's
-// own move (1.4 s on the assemble curve), landing on the same frame as Result: 2.75 s. Picked on a localhost test card
-// over five rounds: "Combined" ("I like this comations the best"), at "Slower" (1.25×: "it feels like its tryin to race
-// to the finsih... cna we slow it down slightly"), the name "Paired · Soft Focus" ("Soft Focus is the winner").
+// own move (1.4 s on the assemble curve), landing on the same frame as Result: 2.75 s. The pace is 1.25× slower than
+// the first cut, which felt like it was racing to the finish; the name comes in paired, in soft focus.
 // HomeHero.jsx sets data-enter until the name lands, so switching React | Respawn later shows its code at once.
 $enter-ease: cubic-bezier(0.2, 0.8, 0.2, 1); // the logo's assemble (styles.scss, nv-assemble)
 $enter-pop: cubic-bezier(0.3, 1.6, 0.5, 1); // the logo's flare pop

@@ -55,7 +55,7 @@ export interface ProgressProps extends ElementProps {
  * when it has a label or showValue. bar.update({ percent: 60 }) moves it.
  */
 export default function Progress(props: ProgressProps = {}): NurvusElement<HTMLDivElement, ProgressProps> {
-  // slideIn (20 Dec 2026, behaviour.ts), kept across update(): the bar waits at 0 until it is first on screen, slides
+  // slideIn (behaviour.ts), kept across update(): the bar waits at 0 until it is first on screen, slides
   // in once, then is done. Only for a bar made with it, as the React one: turned on later, or off while it waits, the
   // bar is at its value. The element update() replaces stops watching; a new one that still waits watches instead.
   const slide: { waiting: boolean; stop?: () => void } = { waiting: !!props.slideIn && canSlideIn() };

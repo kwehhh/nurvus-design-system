@@ -2,8 +2,7 @@
 // dark each day is, what each day is called, where a key moves the focus, and what the pointer does (the tooltip, a
 // press, a slide). The date math is Calendar's (month.ts), so the two read a day the same way.
 //
-// John, 15 Dec 2026, of FieldRun's "How busy the next three months are": "this is really helpful.. document on NURVUS
-// also.. reminds me on GITHUB and it was really helpful as well.." (GitHub's contribution graph).
+// From FieldRun's "How busy the next three months are", which reads like GitHub's contribution graph.
 import { keyboardFocus } from './tooltip';
 import { floatStart, floatShift } from './floatFit';
 

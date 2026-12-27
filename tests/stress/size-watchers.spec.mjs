@@ -1,6 +1,6 @@
 // Anchor and Calendar (React): each makes a new size watcher when what it shows changes (Anchor: its labels and
 // links; Calendar: `view`), the way the ImageViewer did when it warned "ResizeObserver loop completed with undelivered
-// notifications" (22 Dec 2026). Here what they show and the size of what they watch change together, again and again:
+// notifications". Here what they show and the size of what they watch change together, again and again:
 // no warning. The calibration makes a watcher on the page itself that changes a size each time it is told, and expects
 // the warning, so a 0 means the check can see one.
 import { test, expect } from '../support/test.mjs';

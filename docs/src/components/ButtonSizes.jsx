@@ -5,9 +5,8 @@ import { px } from './Measured';
 import './ButtonSizes.scss';
 
 // Three drawings of Button's sizes, under "Sizes, and When to Use Each" on Button's page (Button.md places them
-// with `<!-- figure … -->` lines; examples/figures.js names them). First drawn for johnyagiz.dev's buttons; John,
-// 20 Dec 2026: "These diagrams are all really educational, can you add them all to the NURVUS docs", and "YES" to the
-// side by side one on Button's page.
+// with `<!-- figure … -->` lines; examples/figures.js names them). First drawn for johnyagiz.dev's buttons. They
+// show the sizes side by side, which teaches them faster than words.
 //
 // Every number is read from the buttons as this page draws them (getBoundingClientRect, getComputedStyle, a Range
 // over the words), never typed, and so are the sentences under each drawing, so they follow metrics.json: change a
@@ -29,7 +28,7 @@ const SHAPES = [{ value: 'round', label: 'Round' }, { value: 'default', label: '
 const TWICE = 2;
 
 // The shape the three drawings show: one choice for all three, kept while the page is open (as the examples' React or
-// Respawn switch, examples/runRespawn.js). Round first: the drawings John asked for were of round buttons.
+// Respawn switch, examples/runRespawn.js). Round is shown first.
 let shapeNow = 'round';
 const listeners = new Set();
 const shapeStore = {

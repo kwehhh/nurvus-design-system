@@ -135,7 +135,7 @@
   .br-ui { font-size: 28px; }
 }
 
-// The logo at every size (round 10): the full drawing and the alt mark, on
+// The logo at every size: the full drawing and the alt mark, on
 // white and on dark; the one to use at each size is labelled "use".
 .br-sizes {
   display: grid;
@@ -174,7 +174,7 @@
   .br-sizes-row { min-width: 44rem; }
 }
 
-// The story (round 13): statement, name, the mark read, colors, pillars.
+// The story: statement, name, the mark read, colors, pillars.
 // The brand colors here are the logo's own (fixed, like the panels above);
 // everything else uses theme roles.
 
@@ -352,7 +352,7 @@
   strong { color: var(--nv-text); font-size: 16px; }
 }
 
-// What it stands for (8 Dec 2026): the front page's pair, then four cards, two
+// What it stands for: the front page's pair, then four cards, two
 // by two, each in one of the logo's colors (--br-c: a stripe on top and the
 // icon's tile), with where it shows in NURVUS UI.
 .br-pair {
@@ -423,7 +423,7 @@
   line-height: 1.6;
 }
 
-// Backgrounds (2026-12-08): each drawn live in the site's theme around a still
+// Backgrounds: each drawn live in the site's theme around a still
 // mark (one moving logo per screen), like the Motion cards.
 .br-backdrops {
   display: grid;
@@ -469,8 +469,8 @@
   .br-backdrops { grid-template-columns: minmax(0, 1fr); }
 }
 
-// Backgrounds, first (2026-12-08, round 2): the wide preview and its bar, in one
-// box like the cards. The bar was a floating strip in the demo; here it sits in the page.
+// Backgrounds, first: the wide preview and its bar, in one box like the cards. The bar sits in the page, not as a
+// floating strip.
 .br-studio {
   margin-bottom: var(--space--24);
   border: 1px solid var(--nv-border);

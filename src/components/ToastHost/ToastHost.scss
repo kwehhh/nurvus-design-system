@@ -79,9 +79,9 @@ $toast-ease: $motion-toast-rise-easing;
 
 // A card in the page's own surface, its hairline and a shadow: the same in every
 // tone. The tone is ONE mark, its icon on a soft disc of its color (Callout's
-// 10% wash). The tone colored the whole edge until 11 Dec 2026: a bright green
-// ring on white read as an error state to John ("the colors are really
-// terrible"), and a ring per tone is four loud boxes for one quiet sentence.
+// 10% wash). The tone does not color the whole edge: a bright green
+// ring on white reads as an error state, and a ring per tone is four loud
+// boxes for one quiet sentence.
 // The words say it either way (WCAG 1.4.1).
 .#{$cls-prefix}.toast {
   --toast-color: var(--nv-success);

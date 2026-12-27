@@ -1,5 +1,4 @@
-// Table's sorting (15 Dec 2026, John, of FieldRun's runs due on a day: "make sure this table also has sort
-// controls"): FieldRun's Runs table header (RunsTable's HeaderCell), as plain functions, so the React and the Respawn
+// Table's sorting (for tables such as FieldRun's runs due on a day): FieldRun's Runs table header (RunsTable's HeaderCell), as plain functions, so the React and the Respawn
 // Table sort the one way. A header pressed sorts by its column; pressed again, it turns round; a third time, the rows
 // go back to the order they were given in.
 
@@ -69,8 +68,7 @@ export function tableSorted<Row extends Record<string, any>>(data: Row[], column
     .map(({ row }) => row);
 }
 
-// Rows that open, "Show all", bars and a footer (17 Dec 2026, John: "add all of these"; a trial page built from
-// NURVUS parts needed them): a row's own rows (a browser's versions)
+// Rows that open, "Show all", bars and a footer: a row's own rows (a browser's versions)
 // under it behind a button; the first `limit` rows, then every row behind "Show all"; a bar under a cell, as long as
 // its row's share of the largest; and rows in a footer (totals).
 

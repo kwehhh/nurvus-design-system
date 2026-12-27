@@ -2,8 +2,7 @@
 @import "../../styles/tokens.scss";
 @import "../../styles/wings.scss";
 
-// ColumnChart (17 Dec 2026, from a "People per day" chart; John: "How did you do the CHART?
-// can you create that as a component on NURVUS as well"). Columns from a baseline, one for each key.
+// ColumnChart (from a "People per day" chart). Columns from a baseline, one for each key.
 //
 // The chart rules: one series, so one colour and no legend: the theme's accent with 12% of the page in it. The chart
 // colour check (lightness band, chroma, contrast; the dataviz validator) passes in every theme but Newsprint (black and
@@ -14,12 +13,12 @@
 // baseline, at least 2 apart (the card shows between them). Lines at whole numbers are hairlines in the border colour,
 // the baseline in border-strong; the numbers and the labels under the columns are muted text, never the accent.
 .#{$cls-prefix}.column-chart {
-  // The theme's chart-single (18 Dec 2026): the accent with 12% of the page in it, as before, but Tokyo Neon's deeper violet.
+  // The theme's chart-single: the accent with 12% of the page in it, but Tokyo Neon's deeper violet.
   --column-chart-bar: var(--nv-chart-single);
   --column-chart-active: color-mix(in srgb, var(--nv-accent) 75%, var(--nv-text));
   position: relative;
   // The top number sits on the top line, half of it above the plot: half a line of room keeps it inside the chart's
-  // box (17 Dec 2026: it ran into the text over a chart on a trial page). Padding, not the plot's margin,
+  // box (without it, the number runs into the text over the chart). Padding, not the plot's margin,
   // which would fold through the box.
   padding-top: calc(var(--nv-type-caption-line) / 2);
   color: var(--nv-text);

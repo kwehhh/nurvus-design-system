@@ -101,7 +101,7 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
   size?: MenuSize;
   /**
    * Navigation and actions: when the rows' `meta` shows. 'always' (the default), or 'hover': only on the row under the
-   * pointer or with keyboard focus (a label's count of notes, John, 21 Dec 2026), so a long list stays quiet. Where
+   * pointer or with keyboard focus (a label's count of notes), so a long list stays quiet. Where
    * nothing can point (a touch screen) it always shows. Screen readers hear it either way; it keeps its place.
    */
   showMeta?: 'always' | 'hover';
@@ -125,7 +125,7 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
 
 /** Menu's props for navigation and actions. */
 export type MenuListProps = Omit<MenuProps, 'items' | 'activePath' | 'onClick' | 'itemRenderer' | 'maxIndentDepth'>;
-/** Menu kind="tree": a tree's props (until round 11 also the public Tree component). */
+/** Menu kind="tree": a tree's props (formerly also the public Tree component). */
 export type MenuTreeProps = MenuTreeBaseProps & { kind: 'tree' };
 export type { MenuTreeItem };
 
@@ -259,7 +259,7 @@ function MenuNav({
   }
 
   // One row: a link, a button, or a nested group. An icon, when given, before the words; a count (meta) after them, at
-  // the row's end, as an actions menu's (21 Dec 2026, WordMe.sh's labels, each with its count of notes).
+  // the row's end, as an actions menu's (WordMe.sh's labels, each with its count of notes).
   function renderItem(item: MenuItem, i: number, gid: string): React.ReactNode {
     const end = item.meta !== undefined;
     const words = item.icon || end

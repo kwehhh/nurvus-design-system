@@ -2,7 +2,7 @@
 @import "../../styles/tokens.scss";
 @import "../../styles/wings.scss";
 
-// LineChart (17 Dec 2026, John: "YES do all this"). ColumnChart drawn as a line: the same plot, lines,
+// LineChart. ColumnChart drawn as a line: the same plot, lines,
 // numbers, labels, table and tooltip, each point's box the whole height of the plot and its share of the width.
 //
 // The chart rules: one series, so one colour and no legend, ColumnChart's (the accent with 12% of the page in it: 4.23:1
@@ -11,12 +11,12 @@
 // nothing the line does not. Points 8 across, drawn when there are 31 or fewer, and on the point under the pointer or
 // the focus: 10 across, past the accent toward the text, with a 2 ring of the surface, and a hairline down the plot.
 .#{$cls-prefix}.line-chart {
-  // The theme's chart-single (18 Dec 2026): the accent with 12% of the page in it, as before, but Tokyo Neon's deeper violet.
+  // The theme's chart-single: the accent with 12% of the page in it, but Tokyo Neon's deeper violet.
   --line-chart-stroke: var(--nv-chart-single);
   --line-chart-active: color-mix(in srgb, var(--nv-accent) 75%, var(--nv-text));
   position: relative;
   // The top number sits on the top line, half of it above the plot: half a line of room keeps it inside the chart's
-  // box (17 Dec 2026: it ran into the text over a chart on a trial page). Padding, not the plot's margin,
+  // box (without it, the number runs into the text over the chart). Padding, not the plot's margin,
   // which would fold through the box.
   padding-top: calc(var(--nv-type-caption-line) / 2);
   color: var(--nv-text);
@@ -148,7 +148,7 @@
   }
 
   // Words for a screen reader only (each point's, the table's caption).
-  // More than one line (17 Dec 2026, the trial's people, bots and others per day): each in a chart colour, named twice,
+  // More than one line (people, bots and others per day, say): each in a chart colour, named twice,
   // in a legend over the chart and at its end (the names moved apart so they never touch, a short line of its colour
   // before each), so a line is never told by its colour alone. The names' words are the text colours; the plot and
   // the labels under it leave room on the right for them. The point under the pointer keeps each line's colour.

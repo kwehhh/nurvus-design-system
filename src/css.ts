@@ -1,8 +1,8 @@
 // Build-only entry for dist/nurvus.css: the core CSS as one file (the
 // primitives, the type roles, Apollo White and every component's styles).
 // Every stylesheet a part imports belongs here: tools/build-esm.mjs stops the
-// build when one is missing. Calendar's and DownloadCard's were, so a page with
-// nurvus.css alone drew them bare (21 Dec 2026; John: "yes and show me when done").
+// build when one is missing: a page with
+// nurvus.css alone would draw that part bare.
 import './styles/theme.scss';
 import './components/Button/Button.scss';
 import './components/ButtonGroup/ButtonGroup.scss';

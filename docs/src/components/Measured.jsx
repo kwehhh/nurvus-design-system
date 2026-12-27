@@ -3,11 +3,8 @@ import './Measured.scss';
 
 /* eslint-disable react/no-array-index-key -- the marks are redrawn whole at each measure */
 
-// John, 15 Dec 2026, of FieldRun's Add Approver sheet drawn measured (image 97): "this is perfect.. can you document
-// this on NURVUS, you had pages showing the dimensions, was very helpful"; of "On this page" measured (image 104):
-// "I want to document or keep track of current spacing and sizes... the patterns should be predictable".
-//
-// A component drawn as it renders, with its measures over it in the look of those sheets: red I-beams with the space
+// Pages that show a part's dimensions help keep spacing and sizes predictable. So a component is drawn as it
+// renders, with its measures over it: red I-beams with the space
 // between two parts, dashed red boxes around the parts, purple brackets in the margin with each part's size, green
 // insets at the sides. Every number is read from the page (getBoundingClientRect, getComputedStyle) after the
 // component has laid itself out, never typed, so it can't drift from the CSS: change Sheet.scss and the drawing

@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // nurvus-vendor: copies the Respawn (plain DOM) parts a page uses out of @nurvus/ui's dist/browser/, for a site with no
-// build step that serves its files as they are (johnyagiz.dev; John, 20 Dec 2026, picked "NURVUS ships browser-ready
-// pieces"). Node's own modules only: nothing to install but @nurvus/ui.
+// build step that serves its files as they are (as johnyagiz.dev does). Node's own modules only: nothing to install but @nurvus/ui.
 //
 //   npx -p @nurvus/ui nurvus-vendor --parts Button,Tag,Progress --theme tokyo-neon --out js/nurvus
 //

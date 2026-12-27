@@ -35,7 +35,7 @@ export interface BadgeProps extends Omit<ViewProps, 'children'> {
 const SIZE = 20;
 const RING = 2;
 // Pinned: its bottom-left corner, ring included, this far over the top-right corner of what it is pinned to, so a wider
-// number grows outward (Badge.scss; John, 20 Dec 2026: "B: small fixed overlap").
+// number grows outward (Badge.scss).
 const OVERLAP = 8;
 // On a picture (overlay, as Badge.scss): 24 tall, 8 at the sides, 8 in from the bottom-right corner, its ring the page's
 // colour at this much, drawn outside the pill.

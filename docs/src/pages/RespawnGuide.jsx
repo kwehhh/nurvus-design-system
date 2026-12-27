@@ -28,7 +28,7 @@ const SCRIPT = `<!-- dist/respawn.js from the @nurvus/ui package, served by your
   document.body.append(Button({ children: 'Hello, World!' }));
 </script>`;
 
-// Without a bundler, only the parts a page uses (20 Dec 2026, Respawn in pieces): dist/browser, copied by nurvus-vendor.
+// Without a bundler, only the parts a page uses (Respawn in pieces): dist/browser, copied by nurvus-vendor.
 // No import map: every import inside the files is a relative path.
 const PIECES = `<!-- npx -p @nurvus/ui nurvus-vendor --parts Button,Tag --out js/nurvus -->
 <link rel="stylesheet" href="/js/nurvus/nurvus.css">

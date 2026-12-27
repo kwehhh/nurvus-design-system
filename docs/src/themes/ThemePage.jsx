@@ -212,7 +212,7 @@ export function ThemePage({ id }) {
       <section className="tp-section">
         <h3>Every token ({ Object.keys(themeRoles).length })</h3>
         <TokenTable theme={ theme } />
-        { /* A token every theme gets, worked out from the roles above, not picked (20 Dec 2026: the outline Button's fill). */ }
+        { /* A token every theme gets, worked out from the roles above, not picked (the outline Button's fill). */ }
         <p className="tp-derived">
           Worked out, not picked: <code>--nv-raised</code> <span className="tp-chip" style={ { background: raisedOf(theme.colors) } } /> <span className="tp-hex">{ raisedOf(theme.colors) }</span>,
           the lighter of <code>--nv-bg</code> and <code>--nv-surface</code>: the color a thing lifted off the page takes (an outline Button).

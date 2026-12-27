@@ -2,12 +2,11 @@
 @import "../../styles/tokens.scss";
 @import "../../styles/wings.scss";
 
-// SunburstChart (18 Dec 2026, from the bundle analyzers' sunburst; John, on the Bundle Size page: "use the example I
-// shared"). A whole in the middle, its parts in rings round it.
+// SunburstChart (from the bundle analyzers' sunburst, for the Bundle Size page). A whole in the middle, its parts in rings round it.
 //
 // The chart rules: the inner ring's branches in the theme's chart colours (chart-1 to chart-4: 3:1 or more against the
 // page and a Panel in every theme), each branch's outer rings a lighter tint of its colour (depth by lightness, as the
-// analyzers draw it; John, 18 Dec 2026, trying the looks on localhost: "C is best"); a 2px gap between arcs, drawn
+// analyzers draw it); a 2px gap between arcs, drawn
 // into the shapes (src/sunburstChart.ts), so the page shows through on a Panel too; a muted branch plain light grey
 // (border-strong, faint), split by the same gaps, no outline. The tints and the grey are under 3:1 against the page:
 // not needed to understand it (W3C, Understanding 1.4.11: "available in another form, such as in a table"), as the

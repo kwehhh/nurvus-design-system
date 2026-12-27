@@ -9,7 +9,7 @@ import { splitLede, inlineMarkdown } from '../examples/markdown';
 import './Guides.scss';
 
 /**
- * One component's Respawn version: the component first, as on its React page (round 18): its name, one line, its live
+ * One component's Respawn version: the component first, as on its React page: its name, one line, its live
  * demo; then what it returns and how it updates.
  */
 export default function RespawnComponent({ component }) {

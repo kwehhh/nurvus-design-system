@@ -62,8 +62,8 @@ export function mixHex(a, b, share) {
  * 86% and 74% toward the opposite of its own words, so the fill moves away
  * from them and the words only get clearer. Derived tokens, not roles: no theme
  * picks them, every theme gets them (--nv-accent-press, --nv-danger-press).
- * 2026-12-06: the fill mixed toward the text color, which in a dark theme is
- * light, so white words fell under 4.5:1 on hover and press in all five.
+ * Not toward the text color: in a dark theme that is
+ * light, so white words would fall under 4.5:1 on hover and press in all five.
  */
 export const PRESS = [
   { token: 'accent-press', fill: 'accent-fill', on: 'on-accent' },
@@ -77,10 +77,10 @@ export function pressTokens(colors) {
 }
 
 /**
- * Raised (20 Dec 2026): the color a thing lifted off the page takes, the lighter of the page (bg) and the card
+ * Raised: the color a thing lifted off the page takes, the lighter of the page (bg) and the card
  * (surface). White or near it in a light theme (the page in Apollo White and Dopamine, the card in Paper and
  * Newsprint), the raised card in a dark one. A derived token, as the press ones are: no theme picks it, every theme
- * gets it, as --nv-raised. The outline Button's fill (John, 20 Dec 2026: "YES white").
+ * gets it, as --nv-raised. The outline Button's fill.
  */
 export function raisedOf(colors) {
   const { bg, surface } = colors;
@@ -224,7 +224,7 @@ export function derivedTokens(colors) {
 }
 
 /**
- * The ink primary (Button type="primary" tone="ink", 16 Dec 2026): filled with the text color, its words the page's
+ * The ink primary (Button type="primary" tone="ink"): filled with the text color, its words the page's
  * (black on a light theme, white on a dark one). Its fill is already the far end of the page's scale, so moving away
  * from its words leaves nothing to see (a hover 0.1 to 0.6 L* off its rest in the dark themes); it takes the filled
  * buttons' steps toward its words instead, 86% hovered and 74% pressed. The words are held to 4.5:1 on all three
@@ -242,7 +242,7 @@ export const GHOST_MIX = { hover: 0.08, pressed: 0.14 };
 export const GHOST_TONE_INK = { hover: 0.86, pressed: 0.74 };
 
 /**
- * An outline button (Button outline, 20 Dec 2026, John: "YES white"): raised (raisedOf: white in a light theme) with a
+ * An outline button (Button outline): raised (raisedOf: white in a light theme) with a
  * hairline in border, its words text. Hovered and pressed, the text washes into that fill at 6% and 12% (the share of text); the
  * words are held to 4.5:1 on all three.
  */
@@ -250,7 +250,7 @@ export const OUTLINE_MIX = { rest: 0, hover: 0.06, pressed: 0.12 };
 
 /**
  * A Callout: its tone (info, success, danger) washes the box at 10% over the page; a warning's wash is its own
- * (warningBox). The words stay text, held to 4.5:1 on each wash; the tone's icon to 3:1 on it (6 Dec 2026). The edge
+ * (warningBox). The words stay text, held to 4.5:1 on each wash; the tone's icon to 3:1 on it. The edge
  * is the tone itself (a warning's: warningBox), held to 3:1 on the page and on a card, so the box's shape is seen
  * (WCAG 1.4.11); at 40% of the tone it read 1.8 to 2.9:1 in every theme.
  */
@@ -259,9 +259,9 @@ export const CALLOUT_TONES = ['info', 'success', 'warning', 'danger'];
 export const GHOST_GROUNDS = ['bg', 'surface'];
 
 /**
- * A code Tag (Tag variant="code", 20 Dec 2026, johnyagiz.dev's tech words: John, "Add it to NURVUS Tag: a mono look any
- * app can use"): no edge, its fill a tint at 12% over whatever it sits on, its words text. The tint by tone: neutral and
- * accent take accent-fill (on Tokyo Neon #504FF6 at 12%, his site's), a status tone its own colour. The words are held to
+ * A code Tag (Tag variant="code", a mono look any app can use, from johnyagiz.dev's tech words):
+ * no edge, its fill a tint at 12% over whatever it sits on, its words text. The tint by tone: neutral and
+ * accent take accent-fill (on Tokyo Neon #504FF6 at 12%, johnyagiz.dev's), a status tone its own colour. The words are held to
  * 4.5:1 on each tint over the page and over a card.
  */
 export const TAG_CODE_TINT = 0.12;
@@ -299,7 +299,7 @@ export function checkPress(theme) {
     });
   });
   // Anchor's heading ("On this page", 13 at 500) is text-subtle on the page: words people read, so 4.5:1, not the
-  // role's 3:1 (16 Dec 2026; John, of FieldRun's heading at #646B7B: "your pick is good").
+  // role's 3:1 (FieldRun's heading is #646B7B).
   if (isHex(theme.colors['text-subtle']) && isHex(theme.colors.bg)) {
     const ratio = contrast(theme.colors['text-subtle'], theme.colors.bg);
     rows.push({ token: 'text-subtle', against: 'anchor heading on bg', ratio, min: 4.5, pass: ratio >= 4.5 });
@@ -337,14 +337,14 @@ export function checkPress(theme) {
       rows.push({ token: 'text', against: `code tag ${tone} on ${g}`, ratio, min: 4.5, pass: ratio >= 4.5 });
     });
   });
-  // Ghost tones (8 Dec 2026). accent (and danger, with the red): blue words at rest, and hovered / pressed darkened toward the text
+  // Ghost tones. accent (and danger, with the red): blue words at rest, and hovered / pressed darkened toward the text
   // (GHOST_TONE_INK of the accent) over the accent's own 8% / 14%, held to 4.5:1. muted: text-muted words on
   // the text's wash, 4.5:1; an icon alone in text-subtle on the text's wash, 3:1 (an icon is not text, WCAG 1.4.11).
   GHOST_GROUNDS.filter((g) => isHex(theme.colors[g])).forEach((g) => {
     const ground = theme.colors[g];
     const tones = [
       ['accent', theme.colors.accent, 4.5, true],
-      // danger (8 Dec 2026): a red ghost, built as the accent tone is.
+      // danger: a red ghost, built as the accent tone is.
       ['danger', theme.colors.danger, 4.5, true],
       ['text-muted', theme.colors['text-muted'], 4.5, false],
       ['text-subtle', theme.colors['text-subtle'], 3, false],
@@ -354,13 +354,13 @@ export function checkPress(theme) {
       rows.push({ token, against: `ghost tone at rest on ${g}`, ratio: rest, min, pass: rest >= min });
       Object.entries(GHOST_MIX).forEach(([state, share]) => {
         const words = darkens && isHex(text) ? mixHex(ink, text, GHOST_TONE_INK[state]) : ink;
-        // The wash: the accent's own; a grey ghost takes the text's, as a plain ghost does (8 Dec 2026).
+        // The wash: the accent's own; a grey ghost takes the text's, as a plain ghost does.
         const wash = darkens || !isHex(text) ? ink : text;
         const ratio = contrast(words, mixHex(wash, ground, share));
         rows.push({ token, against: `ghost tone ${state} on ${g}`, ratio, min, pass: ratio >= min });
       });
     });
-    // LinkButton (8 Dec 2026): the accent's words with no wash at all, darkened toward the text hovered and pressed
+    // LinkButton: the accent's words with no wash at all, darkened toward the text hovered and pressed
     // (GHOST_TONE_INK), on the page and a card: 4.5:1 (its rest is the ghost tone's rest above).
     if (isHex(theme.colors.accent) && isHex(text)) {
       Object.entries(GHOST_TONE_INK).forEach(([state, share]) => {

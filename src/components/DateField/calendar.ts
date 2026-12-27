@@ -1,4 +1,4 @@
-// DateField's own calendar (the default since 22 Dec 2026; `calendar={ false }` is the browser's), shared by the React
+// DateField's own calendar (the default; `calendar={ false }` is the browser's), shared by the React
 // and the Respawn DateField as picker.ts is: plain DOM, no React, so whichever DateField opens it draws the same markup
 // (it type-checks under noUncheckedIndexedAccess, for an app that copies it; a copy needs src/float.ts and
 // src/floatFit.ts beside it).
@@ -14,7 +14,7 @@
 // page's layout shifting above it): a form in a scrolling pane (overflow: auto) would cut an absolute one off. It stays inside the field in the DOM, so a sheet or
 // a modal the field is in still holds the focus. Where the browser has the Popover API it is shown in the top layer,
 // above everything whatever stacking contexts the field is in: React Native Web gives every View one (z-index 0), and
-// a later View painted over the calendar (FieldRun, 7 Dec 2026).
+// a later View paints over the calendar (as in FieldRun).
 //
 // It stays in the window by the rules every floating part keeps: under a field near the right edge its left edge
 // moves in until the whole month shows, 8 from the window's edge, and never left of 8 (shift); above the field where

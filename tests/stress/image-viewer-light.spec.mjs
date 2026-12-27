@@ -1,5 +1,5 @@
 // ImageViewer, a huge picture opened: while its lighter copy is made (src/imageViewerLight.ts), the page never waits.
-// Firefox's worker held the page up 230–250 ms opening the picture's file (22 Dec 2026), so there the page opens it and
+// Firefox's worker held the page up 230–250 ms opening the picture's file, so there the page opens it and
 // hands it over; the calibration takes that away (the worker's way again) and expects the hold-up back, and the copy
 // made either way must be the same to the last px.
 import { test, expect, watchFrames, note, BUDGET } from '../support/test.mjs';
@@ -33,20 +33,20 @@ function copyPixels(page) {
   });
 }
 
-/** Firefox as if it were not: the worker's own way (the one used before 22 Dec 2026), for the calibrations. */
+/** Firefox as if it were not: the worker's own way, for the calibrations. */
 async function asBefore(page) {
   await page.addInitScript(() => { for (const o of [window, Window.prototype]) { try { delete o.mozInnerScreenX; } catch { /* not there */ } } });
 }
 
 for (const [picture, { w, h }] of Object.entries(BIG)) {
   test(`${picture} (${w} × ${h}) opened: no frame or timer waits over ${BUDGET} ms, its lighter copy made and drawn`, async ({ page, browserName }, info) => {
-    // Known, 22 Dec 2026, not the copy being made (WebKit makes it in the worker, 18 ms at most): WebKit's page waits
+    // Known, not the copy being made (WebKit makes it in the worker, 18 ms at most): WebKit's page waits
     // 83–206 ms as the huge picture is first drawn and about 60 ms as its copy takes over. Found out since: WebKit opens
     // a picture on the page's own thread when it is in a layer's very first drawing (the viewer and a picture already
     // in the cache appearing together, as here; a bare picture put on a page a moment after its box: 18 ms, with it:
     // 93–95 ms). Opening it first (decode()) made that worse, 124–151 ms. No fix yet; an unexpected pass says it changed.
     test.fail(browserName === 'webkit', 'WebKit waits as a huge picture is first drawn: known, being found out');
-    // Chrome, the same, smaller (22 Dec 2026, 10 runs: 37–58 ms): the frame falls while the worker makes the copy, with
+    // Chrome, the same, smaller (10 runs: 37–58 ms): the frame falls while the worker makes the copy, with
     // none of the page's code in it: the full picture's first drawing, before its copy. Held to twice BUDGET so it
     // can't grow unseen, till it is found out with WebKit's.
     const limit = browserName === 'chromium' ? 2 * BUDGET : BUDGET;

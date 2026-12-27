@@ -3,9 +3,8 @@ import { Menu, themes, setTheme, currentTheme } from '@nurvus/ui';
 import './ThemeHoldMenu.scss';
 
 // Every theme in a menu, from the header's Day / Night switch (ThemeSwitcher.jsx): hold it 1 s (Button's onHold), or
-// press ↓ on it. John, 19 Dec 2026: "I want an easier way to access the theme switcher.. can we do a hold and press
-// the theme switcher toggle for 1s and then it opens the theme switcher dropdown menu?"; the ring round the switch
-// while held: "perfect!!". Light then Dark, each with its swatch; the one in use is checked. Picking applies it (not
+// press ↓ on it, a quicker way to the themes, with a ring round the switch
+// while held. Light then Dark, each with its swatch; the one in use is checked. Picking applies it (not
 // saved, as the rest of the site) and puts focus back on the switch; Esc does the same without picking; a click
 // outside or Tab away closes it. The Themes page has the same choices (Patterns › Press and Hold: never the only way).
 const swatch = (t) => (

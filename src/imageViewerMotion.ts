@@ -2,14 +2,13 @@
 // frame at a time, and a huge picture's lighter copy in its place while it zooms. The rules it goes by are in
 // imageViewer.ts (easeView, EASE_MS, GLIDE_START, STILL_AFTER, lightShows); the copy is made in imageViewerLight.ts.
 //
-// The lighter copy (22 Dec 2026, Image Diff: John, "when I do a mouse wheel scroll... it stutters.. briefly for a moment
-// a few frames, and then becomes smooth"; then "Ideally when they are focused in view.. they should see the full
-// image.. but during zoom or other operations... we could use a lighter or cached image"). A Chrome trace of Image
+// The lighter copy (Image Diff): without it a mouse wheel zoom stutters for a few frames before it turns smooth. In view
+// the reader sees the full picture; during a zoom the lighter one stands in. A Chrome trace of Image
 // Diff's whole pages (2880 × 10518 and 1179 × 28980 px PNGs, 121 and 137 MB once opened, two at once) showed why it
 // stuttered: whenever the photo was drawn at a new size, Chrome opened the whole PNG again (85 to 117 ms a picture), and
-// the frame waited for it. Two tries came first (ImageViewer attempts 1 and 2 in the history): a copy of the full
-// picture drawn ahead in a layer of its own; it left the picture half drawn zooming out, and kept from that, it still
-// waited as a zoom began. The same pages at half size: no frame waited, and none was half drawn.
+// the frame waited for it. A copy of the full
+// picture drawn ahead in a layer of its own is not enough: it leaves the picture half drawn zooming out, and kept from that, it still
+// waits as a zoom begins. The same pages at half size: no frame waited, and none was half drawn.
 //
 // So the copy is a lighter one, made once (8 million px at most): in a layer of its own after the photo, unseen at rest
 // (opacity 0 is kept ready, not shown), and only for a photo with a picture over LIGHT_OVER px. The stage carries
@@ -30,8 +29,8 @@ export interface MotionOptions {
   /** The stage: it carries data-moving while the photo moves, and STILL_AFTER after; data-light while the lighter copy is drawn. */
   stage: () => HTMLElement | null;
   /**
-   * The viewer itself: its data-ease says what eases (a test hook, 21 Dec 2026): none, or "all", every change but a drag;
-   * "steps", only a step (as before 21 Dec); "off", none.
+   * The viewer itself: its data-ease says what eases (a test hook): none, or "all", every change but a drag;
+   * "steps", only a step; "off", none.
    */
   root: () => HTMLElement | null;
   /** Draws a view: the photo and its copy placed, and the minimap's box. */
@@ -82,8 +81,8 @@ export function viewerMotion({ stage, root, draw, light, open }: MotionOptions, 
   const caf = typeof cancelAnimationFrame === 'function' ? cancelAnimationFrame : (id: number) => clearTimeout(id);
 
   // The lighter copy drawn, or the photo itself: data-light on the stage. From the copy to the photo only once the
-  // photo's huge pictures are opened (22 Dec 2026): Safari's engine opens a huge picture on the page's own thread the
-  // first time it must draw it, and the frame waited (to 100% on Image Diff-sized pages 100–118 ms, as an iPhone to
+  // photo's huge pictures are opened: Safari's engine opens a huge picture on the page's own thread the
+  // first time it must draw it, and the frame waits (to 100% on Image Diff-sized pages 100–118 ms, as an iPhone to
   // 800% 118–136 ms); opened out of the way first (70–210 ms, the copy still drawn, frames on time), 19–26 ms.
   let opening = 0; // the turn of a change to the photo that waits for it to be opened; 0: none
   let turns = 0;

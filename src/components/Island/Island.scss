@@ -2,7 +2,7 @@
 @import "../../styles/tokens.scss";
 
 // The page's decision, floating: Panel's surface, hairline and 12px corners, lifted by the large shadow so the page
-// reads as passing under it (from FieldRun's run page, 13 Dec 2026: "visually more like an island").
+// reads as passing under it, visually more like an island (from FieldRun's run page).
 .#{$cls-prefix}.island {
   display: flex;
   flex-wrap: wrap;
@@ -35,8 +35,8 @@
     min-width: 0;
   }
 
-  // The second action at the right end of the island, wherever the start ends (FieldRun, images 274, 281: "move
-  // Request Changes to be right aligned to the container").
+  // The second action at the right end of the island, wherever the start ends (FieldRun's Request Changes lines up with
+  // the container's right edge).
   .island-end {
     margin-left: auto;
   }

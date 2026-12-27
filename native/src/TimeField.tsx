@@ -40,10 +40,10 @@ export interface TimeFieldProps extends Omit<ViewProps, 'children' | 'style'> {
 // size's height, a 1px edge in border-strong (accent while its list is open, with a second pixel inside), 8 corners,
 // the page colour; the clock icon 16 muted, 8 before the time; the time in the size's type (16 to a finger), its
 // figures all one width, the browser's --:-- muted while there is none. The box and its list write a time alike
-// (time.ts timeLabel: "9:00 AM", no zero in front; until 21 Dec 2026 the box said "09:00 AM" over the list's
+// (time.ts timeLabel: "9:00 AM", no zero in front, so the box never says "09:00 AM" over the list's
 // "9:00 AM"). Under it, 4 down: the hint 12/16 muted, or the error in danger with its icon. Disabled: half strength.
 //
-// Its list (21 Dec 2026, for WordMe.sh's reminder): in a Sheet of actions named by the label, 12 inside, as wide as
+// Its list (for WordMe.sh's reminder): in a Sheet of actions named by the label, 12 inside, as wide as
 // DateField's month grid (seven 44 squares, 36 off a touch screen); every `step` minutes from min to max (time.ts,
 // NURVUS's, copied), each row as tall as a day, 8 corners, its time 14/20 with figures all one width in the phone's own
 // clock (9:00 AM, or 9:00); the chosen one accent-fill with on-accent at 600. Seven rows show; it opens with the chosen

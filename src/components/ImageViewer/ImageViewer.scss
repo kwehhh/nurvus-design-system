@@ -79,8 +79,8 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     margin-left: auto;
   }
 
-  // The zoom, a field (John, 19 Dec 2026: "click 200% and it is an input and you can choose your precent, just like image
-  // slicer"): at rest it reads as the words it was; on hover, and while it has focus, it is a small TextField's box (32
+  // The zoom, a field: a click on the percent makes it an input to type your own in, as Image Slicer's does. At rest it
+  // reads as words; on hover, and while it has focus, it is a small TextField's box (32
   // tall, 8 round, the accent edge doubled inside for focus), so it says it can be typed in. It reads whole percents
   // (one decimal under 10), in digits of one width, so 64 wide holds its widest value, "800%", with room, at the 16px
   // a touch screen draws it too; a readout with hundredths ("459.48%") was cut short there.
@@ -134,7 +134,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     white-space: nowrap;
   }
 
-  // The zoom slider (John, 19 Dec 2026: "I want a slider to zoom in and out as well"), between − and +: 8rem, so each of
+  // The zoom slider, between − and +: 8rem, so each of
   // its 63 steps (tenths of a doubling, 10% to 800%) is 2px of track. Off the space scale (it stops at 64): a track's
   // length is its own, as a Slider's is wherever it is put. Where the bar has no room, a phone, it is not drawn: a pinch
   // zooms there, and the field and − + stay.
@@ -176,7 +176,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
   }
 
   // The photo. Its zooms and moves are eased by the viewer a frame at a time (EASE_MS in src/imageViewer.ts), not by a CSS
-  // transition: one restarted for every wheel step left a huge picture half drawn for a frame (21 Dec 2026).
+  // transition: one restarted for every wheel step leaves a huge picture half drawn for a frame.
   .image-viewer-image {
     display: block;
     width: 100%;
@@ -185,7 +185,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     transform-origin: 0 0;
   }
 
-  // Layers (19 Dec 2026, for Image Diff): the photo and what is drawn over it, in a box of the photo's own size (its
+  // Layers (for Image Diff): the photo and what is drawn over it, in a box of the photo's own size (its
   // natural pixels), moved by its fit and the view together, so they never drift apart at any zoom.
   .image-viewer-picture {
     position: absolute;
@@ -197,7 +197,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     .image-viewer-image { transform: none; }
   }
 
-  // A huge picture's lighter copy (22 Dec 2026, Image Diff's stutter; src/imageViewerMotion.ts, src/imageViewerLight.ts):
+  // A huge picture's lighter copy (Image Diff's stutter; src/imageViewerMotion.ts, src/imageViewerLight.ts):
   // the photo once more, after it, in a layer of its own, from copies with 8 million px at most. Not drawn at all until
   // every huge picture has its copy (data-light-ready), so one is never drawn twice; then kept ready (opacity 0 is drawn
   // ahead, not shown). While the stage carries data-light (a move that zooms; zoomed out) the copy is shown and the
@@ -205,7 +205,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
   // photo itself. Of the layers, the copy shows only the pictures (<img>); the rest stays in the photo's box, over it.
   // will-change: opacity only, never transform: with transform, Chrome kept the copy as sharp as it was last drawn, and
   // zooming out from close in on Image Diff's 2880 × 11334 page it ran out of memory for it and drew only its top band
-  // (in 2 of 2 runs, 22 Dec 2026); without it, the copy is drawn again at each new size, which its few px make quick.
+  // (in 2 of 2 runs); without it, the copy is drawn again at each new size, which its few px make quick.
   .image-viewer-copy {
     pointer-events: none;
     opacity: 0;
@@ -237,7 +237,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     }
   }
 
-  // The minimap (21 Dec 2026, for Image Diff's tall pages): the whole photo, small, in a frame over a corner of the stage,
+  // The minimap (for Image Diff's tall pages): the whole photo, small, in a frame over a corner of the stage,
   // 16 in from its edges as the arrows are, with a box round the part in view; outside the box the photo sits under the
   // stage's colour at half. Never narrower or shorter than 24, the least a pointer target should be, the picture in the
   // middle of it. Its sizes: metrics.json, and why in Foundations › Spacing and Sizes.

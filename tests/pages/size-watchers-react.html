@@ -15,7 +15,7 @@
 <script>
   // Anchor and Calendar each make a size watcher (ResizeObserver) in an effect that runs again when what they show
   // changes: Anchor on its labels and links, Calendar on `view`. window.toggle() changes exactly that, and the size of
-  // what is watched, in one go, as the ImageViewer's layers did (22 Dec 2026): Anchor gets longer labels and more of
+  // what is watched, in one go, as the ImageViewer's layers do: Anchor gets longer labels and more of
   // them in a narrower box; Calendar goes week ↔ auto in a box that goes narrow ↔ wide.
   // ?part=anchor | calendar. ?old-watcher: the page itself also makes a new watcher on the part at each change and
   // makes what it watches taller each time it is told (the calibration: a watcher that does warn).

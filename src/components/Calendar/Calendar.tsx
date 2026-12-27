@@ -193,8 +193,7 @@ export default function Calendar({
         </tbody>
       </table>
       { legend ? (
-        // The key (John, 15 Dec 2026, of FieldRun's calendar: "we need a legend .. red = overdue, gray means whatever it
-        // means.. and blue means today?"): each mark as the grid draws it, then its word. Hidden from a screen reader:
+        // The key: each mark as the grid draws it, then its word. Hidden from a screen reader:
         // each day already says its marks ("today", "2 runs due, 1 overdue", selected).
         <div className="calendar-legend" aria-hidden="true">
           <span className="calendar-key"><Badge count={ 2 } tone="neutral" />{ legend.count }</span>

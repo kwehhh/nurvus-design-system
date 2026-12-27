@@ -1,5 +1,5 @@
-// The Bundle Size page's numbers (John, 18 Dec 2026: the analyzer's sunburst, "use the example I shared"). Measured
-// 18 Dec 2026 on @nurvus/ui 0.1.0-alpha.86 from npm, built by Vite 8 for production with React left out, gzipped.
+// The Bundle Size page's numbers, drawn as the bundle analyzer's sunburst. Measured on @nurvus/ui 0.1.0-alpha.86
+// from npm, built by Vite 8 for production with React left out, gzipped.
 // Each total is a build's own: every part, and an app that imports OptionCard, ThemeSwatch and ImageFallback.
 // Gzip can't be split by file, so each file's share is its minified size, scaled to its side's measured total.
 
@@ -37,8 +37,8 @@ export const BY_PARTS = [
   { label: 'Before: the one file', value: 76.2 },
 ];
 
-// Respawn in pieces (phase 2; John, 20 Dec 2026: NURVUS ships browser-ready pieces, for johnyagiz.dev, which has no
-// build step). Measured 20 Dec 2026 on the build after 104482f: folders made by nurvus-vendor (no theme file), each
+// Respawn in pieces: NURVUS ships browser-ready pieces, for a site with no build step, such as johnyagiz.dev.
+// Measured on the build after 104482f: folders made by nurvus-vendor (no theme file), each
 // file gzipped on its own, as a server sends them; Vite 8 and webpack 5 building an app that imports the four from
 // '@nurvus/ui/respawn' (25.1 and 25.5 KB); respawn.js as built.
 // The gate's probeRespawnPieces.js measures the same and holds them to a budget.
@@ -54,7 +54,7 @@ export const RESPAWN = [
 /** What --theme-api adds to the pieces: setTheme and the rest, and the saved-theme restore (theme.js, the nine themes' colours). */
 export const THEME_API_KB = 10.3;
 
-// For the drawing under Respawn (RespawnWays.jsx, 21 Dec 2026): webpack 5's own size for the 'vite' row, from the same
+// For the drawing under Respawn (RespawnWays.jsx): webpack 5's own size for the 'vite' row, from the same
 // measurement (the table gives Vite's for both).
 /** webpack 5 building the 'vite' row's app (KB, gzipped; its CSS is inside the script). */
 export const RESPAWN_WEBPACK_KB = 25.5;

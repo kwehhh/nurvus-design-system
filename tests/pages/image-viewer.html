@@ -11,7 +11,7 @@
 <script src="/dist/respawn.js"></script>
 <script>
   // ?pictures=phone-page,desk-page (from tests/.cache/pictures); ?open opens it at the first at once; ?light=off draws
-  // the pictures themselves always (lightCopy 'off', the way before 22 Dec 2026). window.viewer is the Respawn
+  // the pictures themselves always (lightCopy 'off', no lighter copy). window.viewer is the Respawn
   // ImageViewer: viewer.update({ index: 0 }) opens it.
   const q = new URLSearchParams(location.search);
   const pictures = (q.get('pictures') || 'phone-page').split(',');

@@ -61,7 +61,7 @@ const RADIUS = 12;
 const { glide: GLIDE_DATA, slideIn: SLIDE_DATA } = motion.progress;
 const curve = ([a, b, c, d]: number[]) => Easing.bezier(a, b, c, d);
 const GLIDE = { duration: GLIDE_DATA.ms, easing: curve(GLIDE_DATA.easing) };
-// slideIn (20 Dec 2026, johnyagiz.dev's skill bars): from 0 to the value in 1.1s on (0.22, 1, 0.36, 1), the first time
+// slideIn (johnyagiz.dev's skill bars): from 0 to the value in 1.1s on (0.22, 1, 0.36, 1), the first time
 // the bar is on screen. React Native has no IntersectionObserver: the bar measures where it is in the window as it is
 // laid out, then every 250ms until it is in: 18% of it in the window, not counting the window's lowest 8% (the web's
 // rootMargin), as motion.json's inView.
@@ -108,7 +108,7 @@ export default function Progress({
   const head = (label && !hideLabel) || showValue;
   const caption = typeStyle('caption', width, fonts);
   const solid = status === 'success' ? colors.success : status === 'warning' ? colors.warning : status === 'critical' ? colors.danger : colors['accent-fill'];
-  // Two colours, or the highlighted bar's two (Progress.scss, 20 Dec 2026): an active bar only, its status colour
+  // Two colours, or the highlighted bar's two (Progress.scss): an active bar only, its status colour
   // otherwise. The value beside it takes the accent at 600, or the warning colour on the highlighted one (chart colours
   // are never words). No glow.
   const fade = status !== 'active' ? null

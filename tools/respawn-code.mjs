@@ -1,8 +1,7 @@
-// An example's Respawn version, made from its React code (18 Dec 2026, John: "on the component examples.. we need
-// a React / React Native / Respawn tabs", then "ok, go for it.. add it all.."; and on keeping two copies of
-// anything: "this is really dangerous.. we dont want drift"). The docs site (docs/plugins/nurvus-docs.js) and the
-// MCP (mcp/build.mjs) both call it, on the same .md files, every build: an example is written once, in React, and
-// its Respawn code is made from it, so the two can't drift apart.
+// An example's Respawn version, made from its React code (for the React / React Native / Respawn
+// tabs). The docs site (docs/plugins/nurvus-docs.js) and the MCP (mcp/build.mjs) both call it, on the same .md files,
+// every build: an example is written once, in React, and its Respawn code is made from it, so the two can't drift
+// apart.
 //
 //   <Panel title="People" actions={ <Tag>New</Tag> }>Hi</Panel>
 //     → Panel({ title: 'People', actions: Tag({ children: 'New' }), children: 'Hi' })

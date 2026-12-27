@@ -74,8 +74,8 @@ interface MenuBaseProps extends ElementProps {
   chevron?: 'start' | 'end';
   /**
    * Navigation: how the current page's row is marked. 'bar' (the default): its tint and a small accent bar beside it, as
-   * GitHub Primer's NavList. 'outline': its tint and a thin accent edge round it, no bar (WordMe.sh's; John, 19 Dec 2026:
-   * "instead of having the left pipe on the left of the text, we have the background with the border").
+   * GitHub Primer's NavList. 'outline': its tint and a thin accent edge round it, no bar (WordMe.sh's: the
+   * background with a border, in place of a bar at the left of the text).
    */
   currentStyle?: 'bar' | 'outline';
   /**
@@ -86,7 +86,7 @@ interface MenuBaseProps extends ElementProps {
   size?: MenuSize;
   /**
    * Navigation and actions: when the rows' `meta` shows. 'always' (the default), or 'hover': only on the row under the
-   * pointer or with keyboard focus (a label's count of notes, John, 21 Dec 2026), so a long list stays quiet. Where
+   * pointer or with keyboard focus (a label's count of notes), so a long list stays quiet. Where
    * nothing can point (a touch screen) it always shows. Screen readers hear it either way; it keeps its place.
    */
   showMeta?: 'always' | 'hover';
@@ -110,7 +110,7 @@ export interface MenuListProps extends MenuBaseProps {
   /** 'nav' or 'actions'; left out, it follows the items. */
   kind?: 'nav' | 'actions';
 }
-/** Menu kind: 'tree': a tree's props (until round 11 also the public Tree component). */
+/** Menu kind: 'tree': a tree's props (once also the public Tree component). */
 export type MenuTreeProps = MenuTreeBaseProps & { kind: 'tree' };
 export type { MenuTreeItem };
 

@@ -46,9 +46,8 @@ $sheet-ease: $motion-sheet-move-easing;
 
 // Every size here is from metrics.json (the one copy), through tools/build-tokens.js.
 // 8 above the handle, 16 at the sides, nothing under the body: the room under the content (16, plus the phone's own
-// inset under its home bar) is inside what scrolls, so rows run to the foot and the last comes up clear of it (John,
-// 22 Dec 2026, FieldRun's Watchers, image 59: "we still have this huge padding 48px on bottom which is cutting off
-// content... I thought we fixed this??"; 19 Dec's fix had moved it inside for a sheet with a footer only).
+// inset under its home bar) is inside what scrolls, so rows run to the foot and the last comes up clear of it, with a
+// footer or without: room outside what scrolls is a band of padding that cuts the content off (FieldRun's Watchers).
 .#{$cls-prefix}.sheet {
   position: relative;
   display: flex;
@@ -71,7 +70,7 @@ $sheet-ease: $motion-sheet-move-easing;
 
   [data-visible="true"] > & { transform: none; }
 
-  // side="right" (8 Dec 2026, FieldRun's notifications on a desk, John took 4B): the window's whole height, at most
+  // side="right" (FieldRun's notifications on a desk): the window's whole height, at most
   // 25rem wide (the whole width on a narrow one), its edge down the left with those corners rounded; it slides in
   // from the right on the same 0.3s curve.
   [data-side="right"] > & {
@@ -97,7 +96,7 @@ $sheet-ease: $motion-sheet-move-easing;
     .sheet-title { flex: 1; margin: 0; }
   }
 
-  // Says "this is a sheet", and it is one to swipe down (21 Dec 2026, behaviour.ts sheetDrag): the handle and the title
+  // Says "this is a sheet", and it is one to swipe down (behaviour.ts sheetDrag): the handle and the title
   // are where a swipe starts, so a finger there moves the sheet, not the page (touch-action), and a mouse sees a grip.
   .sheet-handle {
     flex: none;
@@ -136,8 +135,7 @@ $sheet-ease: $motion-sheet-move-easing;
   }
 
   // The title role ("section headings and panel titles", 22/28 semibold), as Panel's title takes it: the h2's own
-  // 20 bold set a sheet's title apart from every other panel's (9 Dec 2026, measuring FieldRun's notifications
-  // panel beside this one).
+  // 20 bold would set a sheet's title apart from every other panel's (as beside FieldRun's notifications panel).
   .sheet-title {
     margin: 0 0 $--space--16;
     font-size: var(--nv-type-title-size);
@@ -146,13 +144,13 @@ $sheet-ease: $motion-sheet-move-easing;
     letter-spacing: var(--nv-type-title-tracking);
   }
 
-  // From edge to edge of the sheet, its content 16 in (John, 19 Dec 2026, FieldRun: "why is focus clipped on here?"):
-  // a box that scrolls cuts whatever reaches past it, and it scrolled inside the sheet's own 16, so a focus ring or a
-  // row's hover fill at the side was cut off. Its scrollbar is at the sheet's edge now, too. And 4 more above and below,
-  // taken back by its margin so nothing moves: a ring is 2 wide, 2 off its control, so the first row's and the last
-  // row's were cut at rest (20 Dec 2026, found by the ring check John said yes to, A List of Actions).
-  // And a hairline where it is cut, once it scrolls (20 Dec 2026, FieldRun's notifications, option C: John, "remove the
-  // extra space under the horizontal line", then "YES! C is perfect"). The 16 under its head (the title, or the handle)
+  // From edge to edge of the sheet, its content 16 in:
+  // a box that scrolls cuts whatever reaches past it, so scrolling inside the sheet's own 16 would cut a focus ring or a
+  // row's hover fill off at the side. Its scrollbar is at the sheet's edge, too. And 4 more above and below,
+  // taken back by its margin so nothing moves: a ring is 2 wide, 2 off its control, so without them the first row's and
+  // the last row's are cut at rest (as in A List of Actions).
+  // And a hairline where it is cut, once it scrolls, with no extra space under it (as in FieldRun's notifications).
+  // The 16 under its head (the title, or the handle)
   // moves inside it, so its top edge is the head's foot: 15, then the line's 1, so at rest its content starts 16 under
   // the head as before. The line is its top border, and a border stays put while what is inside scrolls, so it sits
   // right where the rows are cut, no space under it. 16 in from each side, as a row's own hairline; clear until it has
@@ -167,7 +165,7 @@ $sheet-ease: $motion-sheet-move-easing;
     overscroll-behavior: contain;
   }
 
-  // The footer (19 Dec 2026, FieldRun's Edit Details, option C2: "YES C2 works"): pinned under the scrolling body, a
+  // The footer (as in FieldRun's Edit Details): pinned under the scrolling body, a
   // hairline across the sheet's whole width above it, 16 over its buttons, 12 between them, which share the width,
   // each at least its own width (its words and its 16 on each side), the shorter one taking what is left: the way out
   // on the left, the action on the right (Patterns › Actions). With a footer, the room under the content becomes 16 under the
@@ -187,7 +185,7 @@ $sheet-ease: $motion-sheet-move-easing;
     // Stacked, when its buttons don't fit side by side at their own widths (the Sheet measures: src/footer.ts): one
     // above the other, full width, 8 apart (Button's stackGap), the action on top. The Sheet puts it first in the page
     // itself, never with CSS order, so Tab and a screen reader meet it first, as the eye does (Patterns › Actions).
-    // John, 21 Dec 2026, answering "1A 2B" after "Create Your Account" ran past its half of a phone's footer.
+    // Without stacking, a long label like "Create Your Account" runs past its half of a phone's footer.
     &[data-stacked="true"] {
       flex-direction: column;
       row-gap: $button-stack-gap;

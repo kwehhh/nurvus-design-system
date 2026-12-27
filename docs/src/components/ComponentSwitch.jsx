@@ -6,7 +6,7 @@ import { codeLanguage } from '../examples/runRespawn';
 /**
  * React | React Native | Respawn: the same component's versions, one click apart. React and Respawn are pages of their
  * own; React Native is the React page with its examples in React Native (each example's switch, the same choice), so a
- * part @nurvus/native doesn't have yet says so there (18 Dec 2026, John: "Where I don't see ReactNative on here?").
+ * part @nurvus/native doesn't have yet says so there rather than leaving the choice out.
  */
 export default function ComponentSwitch({ name, current }) {
   const [language, setLanguage] = React.useState(codeLanguage.get);

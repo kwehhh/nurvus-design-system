@@ -1,7 +1,7 @@
 // A huge picture's lighter copy, made in the browser, for the React and the Respawn ImageViewer alike (DOM, no React).
 // When and how big: the rules in imageViewer.ts (LIGHT_OVER, LIGHT_MOST, lightSize, lightShows).
 //
-// Made once per picture, in a worker (22 Dec 2026, measured on Image Diff's 1179 × 28980 page): fetched again (from the
+// Made once per picture, in a worker (measured on Image Diff's 1179 × 28980 page): fetched again (from the
 // browser's cache), opened at the copy's size (createImageBitmap) and saved as a PNG, in 0.3 to 0.6 s; meanwhile the
 // page's frames came on time in Chrome and Safari's engine (the longest gap 9 and 18 ms; made on the page itself, the
 // longest was 224 and 246 ms). Firefox opens it on the page and hands it to the worker (opensOnPage, below). A browser
@@ -71,8 +71,8 @@ const startWorker = (): Worker | null => {
 };
 
 // Firefox (Gecko) only: there the worker opening the picture's file (createImageBitmap of a Blob) held the page's own
-// code up for as long as that took, frames and timers alike (Image Diff's 1179 × 28980 and 2880 × 10518 pages, 22 Dec
-// 2026: 230 to 250 ms, once per picture), while the page opens it out of the way (<img>.decode()). So there the page
+// code up for as long as that took, frames and timers alike (Image Diff's 1179 × 28980 and 2880 × 10518 pages:
+// 230 to 250 ms, once per picture), while the page opens it out of the way (<img>.decode()). So there the page
 // opens it and hands it over (an ImageBitmap, moved, not copied), and the worker only shrinks and saves it: the longest
 // frame 11 to 12 ms, the copy the same to the last px. Chrome and Safari's engine keep the worker's way: handed over,
 // their page was held up 36 to 108 ms. Gecko is told by a property only it has.
@@ -98,7 +98,7 @@ const inWorker = (img: HTMLImageElement, url: string, w: number, h: number): Pro
 
 // On the page, for a browser with no worker or OffscreenCanvas: the picture already opened, drawn at the copy's size.
 // Promises, not async: NURVUS's one-file builds (index.js, respawn.js) are compiled for older browsers, and async there
-// needs a runtime they don't carry (respawn.js failed to load, 22 Dec 2026).
+// needs a runtime they don't carry (respawn.js then fails to load).
 const onPage = (img: HTMLImageElement, w: number, h: number): Promise<Blob | null> => {
   const canvas = document.createElement('canvas');
   canvas.width = w;
@@ -171,7 +171,7 @@ export function makeLight(img: HTMLImageElement): Promise<Light | null> {
 }
 
 // Safari's engine only (told by GestureEvent, which only it has): it opens a huge picture on the page's own thread the
-// first time it must draw its full pixels, so a zoom in waited as the photo took over from its copy (22 Dec 2026: to
+// first time it must draw its full pixels, so a zoom in waits as the photo takes over from its copy (to
 // 100% 97–173 ms, as an iPhone to 800% 118–136 ms; opened out of the way first: 19–29 ms). Chrome and Firefox open it
 // out of the way themselves (11–37 ms without this), and asked to as well, Firefox dropped frames in a zoom (82 and
 // 204 ms, 2 of 24 runs).

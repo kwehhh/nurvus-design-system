@@ -1,7 +1,6 @@
 // Anchor rules shared by the React and the Respawn Anchor (no React here):
-// the rail's drawing and which section is being read: one at a time (8 Dec
-// 2026; it used to light every section on screen, and the user asked
-// "shouldn't it be only one title at a time?").
+// the rail's drawing and which section is being read: one at a time, as
+// lighting every section on screen does not say which one is being read.
 //
 // The rail is drawn from the rows: first from the items alone, so it is the
 // same on the server, in React and in Respawn (every row 1.75rem, 28 units at
@@ -10,11 +9,9 @@
 // 0.75rem (12 units), and between rows at different levels the line bends with
 // a short S-curve, in the middle of the 2 between them. The highlight is the
 // same path with a short dash (14) beside the middle of the row being read;
-// moving the dash slides it along the curves (15 Dec 2026, John's pick of
-// "On this page"'s looks: D's "short access bar"). The bar alone marks the
-// row: the dots at the ends are never lit, and the row has no wash at rest
-// (John, 15 Dec 2026, images 103 and 107); a row with keyboard focus has the
-// accent at 10% under its ring (John, the same day, image 119).
+// moving the dash slides it along the curves. The short accent bar alone marks
+// the row: the dots at the ends are never lit, and the row has no wash at rest;
+// a row with keyboard focus has the accent at 10% under its ring.
 
 import { type AnchorItem, anchorTarget } from './anchorRail';
 
@@ -119,7 +116,7 @@ function scrollerOf(el: HTMLElement): HTMLElement {
  * section can change height on the way: a code editor that measures its lines
  * only once it is scrolled past, a picture that arrives. On the docs' Button
  * page a first click on Props stopped 90 pixels late, its heading under the
- * header (6 Dec 2026). So once the scrolling stops, look where the section is
+ * header. So once the scrolling stops, look where the section is
  * and, if it is not at the top (less its scroll-margin), go the rest of the
  * way: at most twice, never fighting a person who scrolls, clicks or types
  * meanwhile, and done within 3 seconds.

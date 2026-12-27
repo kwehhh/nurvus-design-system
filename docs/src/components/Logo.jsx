@@ -23,7 +23,7 @@ function place([k, d]) {
 const INNER_PLACED = INNER.map(place);
 const OUTER_PLACED = OUTER.map(place);
 
-// The alt logo for small sizes (round 10, "One gradient" on Review): one
+// The alt logo for small sizes: one
 // blue-to-violet gradient over the whole mark, the three specks left out, every
 // piece a touch bolder. Clean at 16 to 32 pixels: the header and the favicon size.
 const SPECKS = ['n', 'q', 'r'];

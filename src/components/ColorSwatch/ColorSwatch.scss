@@ -1,8 +1,8 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
-// One colour from a few (from WordMe.sh's note colours, 21 Dec 2026; John's pick 1B: "round 24px dots, a tick and a ring
-// on the chosen one, 32px to press"). Sizes on the 4px grid, the same numbers as src/colorSwatch.ts's COLOR_SWATCH: each
+// One colour from a few (from WordMe.sh's note colours): round dots, a tick and a ring
+// on the chosen one. Sizes on the 4px grid, the same numbers as src/colorSwatch.ts's COLOR_SWATCH: each
 // option a 32 circle to press, 4 apart; in it a dot of 24, the app's colour edged 1 in the control edge (border-strong:
 // 3:1 on the page and on a card, so a white dot shows on a white card); the chosen one a 2 ring in the accent, 2 clear of
 // the dot, and a tick of 16 in the dot. Under the pointer the ring shows in border-strong. The keyboard's focus ring is

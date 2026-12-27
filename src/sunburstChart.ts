@@ -2,8 +2,8 @@
 // each arc's colour, words and share, the middle's words, the legend and the table's rows; and the pointer and the keys
 // (sunburstChartPointer), which both versions attach to the drawn chart.
 //
-// From the bundle analyzers' sunburst (rollup-plugin-visualizer, the one Vite uses; John, 18 Dec 2026, on the Bundle
-// Size page: "yeah i like this style of visual analyzer", "use the example I shared"). A whole in the middle, its parts
+// From the bundle analyzers' sunburst (rollup-plugin-visualizer, the one Vite uses), for the Bundle
+// Size page. A whole in the middle, its parts
 // in a ring round it, their parts in the next ring out. The chart rules it keeps: the inner ring's branches take the
 // theme's chart colours in the order given (chart-1 to chart-4: never cycled, a fifth folds into Other) and each branch's
 // outer rings a lighter tint of its colour; a 2px gap between arcs; a muted branch (what is left out, "Other") is plain

@@ -7,10 +7,8 @@ import { Icon } from '@nurvus/ui';
 // prefers-reduced-motion stops them anyway. Not remembered (the site keeps no
 // memory between visits, see index.html): it lasts until a reload.
 //
-// Where it is: the footer, at the end of every page (Footer.jsx; John, 15 Dec
-// 2026, of the footer: "yes right here is good"), no longer the header ("remove
-// pause motion in header"). Brand and Animated Type keep their pill beside the
-// motion they show; every copy stays in step.
+// Where it is: the footer, at the end of every page (Footer.jsx), not the header. Brand and Animated Type keep
+// their pill beside the motion they show; every copy stays in step.
 const EVENT = 'nurvus-docs:motion';
 let paused = false;
 

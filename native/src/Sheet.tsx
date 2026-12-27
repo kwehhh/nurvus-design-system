@@ -51,7 +51,7 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
 
 // Sheet.scss: over everything, the page behind dimmed (black at 30%) and closing it on a press. At the foot: as wide as
 // the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides, 16 under the content, inside what scrolls
-// with it, plus the phone's inset under its home bar (John, 22 Dec 2026: the 48 outside it cut rows off); a 1px edge but at the foot, 12 corners at the top, the
+// with it, plus the phone's inset under its home bar (48 outside what scrolls cuts rows off); a 1px edge but at the foot, 12 corners at the top, the
 // page colour, NURVUS's xl shadow; the handle 48 x 4, round, border-strong, 16 above the title; the title in the title
 // role, 16 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
 // (plus the insets), the edge but at the right, 12 corners at the left, Close beside the title, 16 under. It rises (or
@@ -128,7 +128,7 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
     return () => { on = false; };
   }, [visible, shown, drag]);
 
-  // Swipe down to close (John, 21 Dec 2026, of opening a note on a phone: "should make the bigger modal/swipe mode").
+  // Swipe down to close.
   const glide = (to: number) => { at.current = to; Animated.timing(drag, { toValue: to, duration: still.current ? 0 : SPEED, easing: EASE, useNativeDriver: Platform.OS !== 'web' }).start(); };
   const swipe = useMemo(() => PanResponder.create({
     // A press is left to what was pressed. 8 down takes the move, before a ScrollView under the finger does: from the

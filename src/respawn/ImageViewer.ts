@@ -74,13 +74,12 @@ export interface ImageViewerProps extends ElementProps {
   label?: string;
   /**
    * A title at the start of the bar, before the count: the app or the set being looked at ("Image Diff"), when the
-   * viewer is the whole page (19 Dec 2026, John, of Image Diff: "this should be like the title.. on the top left").
+   * viewer is the whole page: it reads as the page's title, at the top left.
    */
   title?: string;
   /**
    * A muted line under the title, what the page is for: Image Diff's "Two pictures on top of each other. Nothing leaves
-   * this browser." Only with a title; hidden under 40rem, where the bar has no room (19 Dec 2026, John: "where did the
-   * image diff slogan go?").
+   * this browser." Only with a title; hidden under 40rem, where the bar has no room.
    */
   subtitle?: string;
   /**
@@ -122,7 +121,7 @@ export interface ImageViewerProps extends ElementProps {
   /**
    * Keys of your own that are not buttons in the bar, for the Keys panel (?): `[{ keys: ['1'], does: 'Slide' }]`, after
    * the viewer's own and your actions'. You handle them (a keydown listener on the page); this only says them, as
-   * FieldRun's photo viewer lists its keys (19 Dec 2026, John, of Image Diff: "follow what fieldrun did").
+   * FieldRun's photo viewer lists its keys.
    */
   keys?: ImageViewerKey[];
   /** A panel at the right about the photo shown (60rem windows and wider), as the React one's. */

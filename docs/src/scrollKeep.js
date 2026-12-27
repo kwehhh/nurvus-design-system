@@ -1,8 +1,8 @@
 // Where the reader was, across a reload (and Back from another site).
 //
 // The browser puts the page back where it was by itself, but only after the page
-// has drawn once at its top: one frame of the wrong place, a flicker (John, 18 Dec
-// 2026: scrolled to the bottom of Bundle Size, reload). So the docs do it
+// has drawn once at its top: one frame of the wrong place, a flicker (seen on a
+// reload at the bottom of Bundle Size). So the docs do it
 // themselves, before the first frame. The place is kept where the browser keeps
 // it: in this tab's history entry (history.state), not in storage. It is gone
 // when the tab closes, and nothing outlasts the visit (index.html).

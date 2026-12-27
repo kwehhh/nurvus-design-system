@@ -4,13 +4,11 @@ import { href } from '../router';
 import './Guides.scss';
 import './Loading.scss';
 
-// Patterns > Loading: what a page shows while its data is on the way. From FieldRun's run page, chosen on the
-// Review page over 14 and 15 Dec 2026 (rounds 24e to 24j). John, 14 Dec, of the page loading as a blank page with a 1px
-// line at the top: "this line is hard to read... we need a big loader for a full page... either use skeleton.. or a big
-// loader...". 15 Dec: the page skeleton (Q), the big Loader (P) kept as the other way; the skeleton's look "A + pulse
-// 3 s" (Skeleton's look="combined", image 121); the timing (image 122): "can you do min 400? and then when it goes from
-// loading to page... can you make them opacity fade into like .3s or so? so it is a more pleasing transition to the
-// page..".
+// Patterns > Loading: what a page shows while its data is on the way. From FieldRun's run page, where a blank page with
+// a 1px line at the top was hard to read: a full page needs a skeleton or a big loader. The page skeleton leads, with
+// the big Loader kept as the other way. The skeleton's look is combined, with a 3 s pulse (Skeleton's
+// look="combined"). The loading state shows for at least 400 ms, then the page fades in over about .3 s, so the change
+// is gentle.
 
 /** The rule: the skeleton from the first frame, kept at least 400 ms once shown, then the page fades in over 300 ms. */
 export const LOADING = Object.freeze({ show: 0, keep: 400, fade: 300 });

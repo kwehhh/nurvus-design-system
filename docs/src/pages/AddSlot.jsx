@@ -8,8 +8,7 @@ import './Guides.scss';
 import './Patterns.scss';
 import './AddSlot.scss';
 
-// From FieldRun's shot list, option b (John, 14 Dec 2026, of "Upload Another" as a dashed "+" the size of the photo:
-// "the PLUS style is really cool.. mark it as part of NURVUS... we may use this format later").
+// From FieldRun's shot list: "Upload Another" as a dashed "+" the size of the photo.
 
 // Pictures for the example: drawn, so nothing loads from elsewhere.
 const pic = (sky, ground, door) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><rect width='44' height='44' fill='${sky}'/><rect y='30' width='44' height='14' fill='${ground}'/><rect x='15' y='10' width='14' height='24' fill='${door}'/></svg>`)}`;

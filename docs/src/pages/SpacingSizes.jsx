@@ -8,9 +8,8 @@ import MEASURED from '../components/MeasuredPages';
 import './Guides.scss';
 import './SpacingSizes.scss';
 
-// Foundations › Spacing and Sizes. John, 15 Dec 2026, of "On this page" drawn measured (image 104): "I want to document
-// or keep track of current spacing and sizes... the patterns should be predictable"; 16 Dec 2026, of the proposal
-// (sheet 872): "yeah this is perfect", and of the mock of this page (sheet 874): "is good".
+// Foundations › Spacing and Sizes. The current spacing and sizes, written down and drawn measured as "On this page" is,
+// so the patterns are predictable.
 //
 // Every number on this page is read from the components as this site draws them: each part below is rendered, unseen,
 // by the real component (React, or Respawn when the reader picks it), and measured with getBoundingClientRect and
@@ -18,7 +17,7 @@ import './SpacingSizes.scss';
 // is typed, so the page can't drift from the CSS: change a component's SCSS and its row changes with it. A number off
 // its scale is marked, with its reason from OFF_SCALE below; one OFF_SCALE does not list is marked "not listed", and the
 // docs gate fails on it, as it does on an entry in OFF_SCALE that no longer matches what is measured (probeDocsHome,
-// "spacing and sizes"). Sizes are not changed here: what is off the scale with no reason waits for John's call.
+// "spacing and sizes"). Sizes are not changed here: what is off the scale with no reason stays until one is decided.
 
 /** The scales a number is held to. */
 export const SPACE = [0, 2, 4, 8, 12, 16, 24, 32, 48, 64];
@@ -72,11 +71,11 @@ const PICTURE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 // between the first two of a selector (one: two rows) or from the first to the second (two); `from`, what sets it,
 // its numbers read from what is measured: v('part:what'), or v(a, b) for a less b.
 const button = (size, label) => ({ id: `button-${size}`, component: 'Button', name: `Button, ${label}`, tree: h('Button', { size, type: 'secondary' }, 'Approve'), height: 'control', from: <>{ code('metrics.json') }, Button&apos;s sizes{ size === 'medium' ? '; the default' : '' }</> });
-// Round (20 Dec 2026): a pill with words, its sides half its height (metrics.json paddingXRound).
+// Round: a pill with words, its sides half its height (metrics.json paddingXRound).
 const roundButton = (size, label) => ({ id: `button-round-${size}`, component: 'Button', name: `Button, ${label}, round`, tree: h('Button', { size, type: 'secondary', shape: 'round' }, 'Approve'), height: 'control', from: (v) => <>{ code('shape="round"') }: its sides { v(`button-round-${size}:left`) }, half its height, as its corners are</> });
 const field = (size) => ({ id: `text-field-${size}`, component: 'TextField', name: `TextField, ${size}`, tree: h('TextField', { label: 'Name', size }), pick: '.text-field-box', height: 'control', from: size === 'medium' ? <>Button&apos;s heights, so a field and its button line up; the default</> : null });
 const avatar = (size) => ({ id: `avatar-${size}`, component: 'Avatar', name: `Avatar, ${size}`, tree: h('Avatar', { name: 'Dana Reyes', size }), height: 'grid', gap: false });
-// Slider (19 Dec 2026): the row its thumb moves along, its track and its thumb; small is its default.
+// Slider: the row its thumb moves along, its track and its thumb; small is its default.
 const slider = (size) => [
   { id: `slider-${size}`, component: 'Slider', name: `Slider, ${size}`, tree: h('Slider', { label: 'Divider', defaultValue: 50, showValue: true, size }), pick: '.slider-control', height: 'control', gap: false, from: <>A { size } Button&apos;s height, so it lines up with the button beside it{ size === 'small' ? '; the default' : '' }</> },
   { id: `slider-track-${size}`, component: 'Slider', name: `Slider, ${size}, its track`, in: `slider-${size}`, pick: '.slider-track', height: 'grid', gap: false, from: <>A { size } Progress bar&apos;s height; half a thumb in from each end</> },
@@ -114,7 +113,7 @@ export const GROUPS = [
       { id: 'checkbox-box', component: 'Checkbox', name: 'Checkbox, the box', tree: h('Checkbox', { label: 'Email me a copy' }), pick: '.checkbox-box', height: 'grid', gap: false, from: (v) => <>As tall as its { v('checkbox-box:line') } line</> },
       { id: 'tag', component: 'Tag', name: 'Tag', tree: h('Tag', {}, 'Live'), height: 'grid', gap: false, from: (v) => <>A { v('tag:edge') } edge, { v('tag:top') } of padding, its { v('tag:line') } line</> },
       { id: 'tag-code', component: 'Tag', name: 'Tag, code', tree: h('Tag', { variant: 'code' }, 'React'), height: 'grid', gap: false, from: (v) => <>{ code('variant="code"') }: no edge, { v('tag-code:top') } of padding, its { v('tag-code:line') } line</> },
-      // Large (20 Dec 2026, John's "roomier tags"): 28 tall in both looks.
+      // Large: 28 tall in both looks, so a tag has more room.
       { id: 'tag-large', component: 'Tag', name: 'Tag, large', tree: h('Tag', { size: 'large' }, 'Live'), height: 'grid', gap: false, from: (v) => <>{ code('size="large"') }: a { v('tag-large:edge') } edge, { v('tag-large:top') } of padding, its { v('tag-large:line') } line</> },
       { id: 'tag-code-large', component: 'Tag', name: 'Tag, code, large', tree: h('Tag', { variant: 'code', size: 'large' }, 'React'), height: 'grid', gap: false, from: (v) => <>{ code('size="large"') }: no edge, { v('tag-code-large:top') } of padding, its { v('tag-code-large:line') } line</> },
       { id: 'badge', component: 'Badge', name: 'Badge', tree: h('Badge', { count: 3 }), height: 'grid', gap: false },
@@ -188,7 +187,7 @@ export const PARTS = GROUPS.flatMap((g) => g.parts);
 
 // Every number off its scale: where, the measures it covers (`at`: part:what → the number; what is height, top, right,
 // bottom, left, gap or corners), and why. `kind`: 'kept' (Spacing keeps it, and says why), 'follows' (what the sizes
-// around it add up to) or 'open' (no reason written down yet: it stays as it is until John decides). `refs`: the other
+// around it add up to) or 'open' (no reason written down yet: it stays as it is until one is decided). `refs`: the other
 // numbers its reason quotes. `why(v)` quotes them as measured (as listed here before anything is measured, and on the
 // server: the MCP). The gate fails on a number off the scale that is not here, and on an entry whose numbers (at and
 // refs) no longer match what is measured, so the list stays exact both ways.
@@ -198,19 +197,17 @@ export const OFF_SCALE = [
   { id: 'tag', where: 'Tag, above and below, and so its height', at: { 'tag:top': 1, 'tag:bottom': 1, 'tag:height': 22 }, refs: { 'tag:edge': 1, 'tag:line': 18 }, kind: 'follows', why: (v) => <>A { v('tag:edge') } edge, { v('tag:top') } of padding, its { v('tag:line') } line, then { v('tag:bottom') } and { v('tag:edge') }: { v('tag:height') }, Tag&apos;s height.</> },
   { id: 'select-option-ends', where: 'Select option, above and below', at: { 'select-option:top': 6, 'select-option:bottom': 6 }, refs: { 'select-option:line': 20, 'select-option:height': 32 }, kind: 'follows', why: (v) => <>Its { v('select-option:line') } line in a { v('select-option:height') } row, a small Button&apos;s height: the padding is what the height leaves, as { spacingLink } keeps it inside a control.</> },
   { id: 'menu-title-start', where: 'Menu section title, at the start', at: { 'menu-title:left': 30, 'menu-title-medium:left': 30 }, kind: 'follows', why: (v) => <>Its chevron goes before its words, and they start at { v('menu-title:left') }, where a linked title&apos;s do (Menu.scss).</> },
-  // Written down 18 Dec 2026 (John's rule 4 from WordMe.sh's sheet 53, "YES"): a button's corners grow with its height,
-  // and corners nest. What neither explains stays open, for John.
+  // A button's corners grow with its height, and corners nest. What neither explains stays open.
   { id: 'button-small-corners', where: 'Button small, corners', at: { 'button-small:corners': 10 }, refs: { 'button-mini:corners': 8, 'button-mini:height': 24, 'button-small:height': 32, 'button-medium:corners': 12, 'button-medium:height': 40 }, kind: 'follows', why: (v) => <>A button&apos;s corners grow with its height, 2 a step: { v('button-mini:corners') } at { v('button-mini:height') }, { v('button-small:corners') } at { v('button-small:height') }, { v('button-medium:corners') } from { v('button-medium:height') } up (about a third of the height, at most { v('button-medium:corners') }).</> },
   { id: 'nav-toggle-corners', where: 'NavToggle, corners', at: { 'nav-toggle:corners': 10 }, refs: { 'nav-toggle:height': 32, 'button-small:height': 32 }, kind: 'follows', why: (v) => <>{ v('nav-toggle:height') } tall, a small Button&apos;s height, so a small Button&apos;s corners.</> },
   { id: 'popup-corners', where: 'Select list and Dropdown popup, corners', at: { 'select-list:corners': 10, 'dropdown-popup:corners': 10 }, refs: { 'select-option:corners': 6, 'dropdown-item:corners': 6, 'select-list:top': 4, 'dropdown-popup:top': 4 }, kind: 'follows', why: (v) => <>Corners nest: its rows&apos; { v('select-option:corners') } and the { v('select-list:top') } it holds them in, so the two curves run side by side.</> },
-  // Written down 19 Dec 2026 (WordMe.sh's sheets 82 and 84, John): Menu's corners and rows' right, TextField's button,
-  // Progress medium. 12 at a row's right is on the scale now ("yes do 12.. because it is baseable by 8px grid").
+  // Menu's corners and rows' right, TextField's button, Progress medium. 12 at a row's right is on the scale.
   { id: 'menu-item-corners', where: 'Menu item, corners', at: { 'menu-item:corners': 6 }, refs: { 'dropdown-popup:corners': 10, 'dropdown-popup:top': 4 }, kind: 'follows', why: (v) => <>Corners nest: a Dropdown&apos;s rows are Menu items, { v('dropdown-popup:top') } in from its { v('dropdown-popup:corners') }, so { v('menu-item:corners') } keeps the two curves side by side; a sidebar&apos;s rows keep it, so a row looks the same in both.</> },
   { id: 'corners-6', where: 'Menu section title, Dropdown item and Select option, corners', at: { 'menu-title:corners': 6, 'dropdown-item:corners': 6, 'select-option:corners': 6 }, refs: { 'menu-item:corners': 6 }, kind: 'follows', why: (v) => <>Rows of a menu, so a Menu item&apos;s { v('menu-item:corners') }: a Select&apos;s options nest in its list as a Dropdown&apos;s rows do in its popup.</> },
   { id: 'tooltip-corners', where: 'Tooltip, corners', at: { 'tooltip:corners': 6 }, kind: 'open', why: () => <>As a menu row&apos;s; it nests in nothing. A reason, or 4 or 8.</> },
   { id: 'slider-track-medium', where: 'Slider medium, its track', at: { 'slider-track-medium:height': 6 }, refs: { 'progress-medium:height': 6, 'slider-track-small:height': 4 }, kind: 'follows', why: (v) => <>A medium Progress bar&apos;s, { v('progress-medium:height') }, as a small Slider&apos;s is a small bar&apos;s, { v('slider-track-small:height') }: a track is a bar, and a bar grows 2 a step with its size.</> },
   { id: 'progress-medium', where: 'Progress medium, its bar', at: { 'progress-medium:height': 6 }, refs: { 'progress-small:height': 4, 'progress-large:height': 8 }, kind: 'follows', why: (v) => <>A bar grows 2 a step with its size: { v('progress-small:height') }, { v('progress-medium:height') }, { v('progress-large:height') }.</> },
-  // Written down 20 Dec 2026 (John, of his site's pill buttons and its tech words): a round Button's sides, Tag's corners.
+  // A round Button's sides, Tag's corners.
   { id: 'button-round-sides', where: 'Button extra large and medium, and TextField medium, round, at the sides', at: { 'button-round-extra-large:left': 28, 'button-round-extra-large:right': 28, 'button-round-medium:left': 20, 'button-round-medium:right': 20, 'text-field-round:left': 20, 'text-field-round:right': 20 }, refs: { 'button-round-extra-large:height': 56, 'button-round-medium:height': 40, 'button-round-large:left': 24, 'button-round-small:left': 16, 'button-round-mini:left': 12, 'text-field-round:height': 40 }, kind: 'follows', why: (v) => <>A round Button&apos;s sides are half its height, as its corners are: { v('button-round-extra-large:left') } at { v('button-round-extra-large:height') } tall, { v('button-round-medium:left') } at { v('button-round-medium:height') } ({ v('button-round-large:left') }, { v('button-round-small:left') } and { v('button-round-mini:left') } land on the scale). A pill&apos;s curve takes room from its sides, so they match its corner: off the 4 and 8 steps, they follow the corner. A round TextField&apos;s are too, { v('text-field-round:left') } at { v('text-field-round:height') } (small&apos;s and large&apos;s land on the scale): a field beside a button reads as one row, so their insides match.</> },
   { id: 'tag-corners', where: 'Tag and a code Tag, corners', at: { 'tag:corners': 6, 'tag-code:corners': 6 }, refs: { 'button-mini:corners': 8, 'tag-large:corners': 8, 'tag-code-large:corners': 8 }, kind: 'follows', why: (v) => <>A small part&apos;s corners step 2 at a time with its size, so a Tag sits under a mini Button&apos;s { v('button-mini:corners') }: { v('tag:corners') }, not a pill, in both looks, and a large Tag&apos;s are { v('tag-large:corners') }.</> },
   { id: 'tag-code-large', where: 'Tag, code, large, above and below', at: { 'tag-code-large:top': 6, 'tag-code-large:bottom': 6 }, refs: { 'tag-code-large:line': 16, 'tag-code-large:height': 28, 'tag-large:height': 28 }, kind: 'follows', why: (v) => <>A large Tag is { v('tag-large:height') } tall in both looks; the code look has no edge, so its { v('tag-code-large:line') } line leaves { v('tag-code-large:top') } above and below: { v('tag-code-large:height') }.</> },

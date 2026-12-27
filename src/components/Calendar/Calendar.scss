@@ -1,11 +1,11 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
-// Calendar (8 Dec 2026, FieldRun round 9: John, "a calendar of the current months.. it shows the runs due on each
-// day"). DateField's month grid laid out in a page: as wide as its box, seven equal columns, a day 52 tall with its
+// Calendar (from FieldRun's calendar of the runs due on each day). DateField's month grid laid out in a page: as wide
+// as its box, seven equal columns, a day 52 tall with its
 // number over its count (a Badge). Colour only where it means something: today filled with the accent, the
 // chosen day on accent-soft, an overdue day's count in Badge's red; every other count is Badge's quiet neutral. Red
-// means overdue only (15 Dec 2026, John: "red = overdue"); the wash under the pointer is not a mark.
+// means overdue only; the wash under the pointer is not a mark.
 .#{$cls-prefix}.calendar {
   color: var(--nv-text);
   font-size: 0.875rem;
@@ -40,7 +40,7 @@
     text-align: center;
   }
 
-  // Gridlines (11 Dec 2026, John: "on the calendar can you add gridlines"): a hairline round every day, blanks
+  // Gridlines: a hairline round every day, blanks
   // included, so the month reads as a grid of boxes and a day's count sits plainly in its own. Square days, so the
   // lines meet; the chosen day fills its box.
   .calendar-grid td {
@@ -79,8 +79,8 @@
     font-variant-numeric: tabular-nums;
   }
 
-  // Today filled (11 Dec 2026, John: "calendar today badge... can we use a filled color"): the number white on the
-  // accent fill, the way a calendar app marks today, where it was a 1.5px ring that read as a focus mark.
+  // Today filled: the number white on the accent fill, the way a calendar app marks today (a 1.5px ring reads as a
+  // focus mark).
   [aria-current="date"] .calendar-day {
     background: var(--nv-accent-fill);
     color: var(--nv-on-accent);
@@ -89,10 +89,10 @@
 
   [aria-selected="true"] .calendar-day { font-weight: 600; }
 
-  // The key (15 Dec 2026, John, of FieldRun's calendar: "we need a legend .. red = overdue, gray means whatever it
-  // means.. and blue means today?"): small and quiet under the grid, 8 below it, one row that wraps (16 between
-  // entries, 4 between a mark and its word). Each mark as the grid draws it: the quiet and the red Badge, a 20 disc of
-  // the accent fill (today), a 20 box of accent-soft in the hairline (the chosen day). The hover wash is not a mark.
+  // The key, so red, grey and blue are explained: small and quiet under the grid, 8 below it, one row that wraps (16
+  // between entries, 4 between a mark and its word). Each mark as the grid draws it: the quiet and the red Badge, a 20
+  // disc of the accent fill (today), a 20 box of accent-soft in the hairline (the chosen day). The hover wash is not a
+  // mark.
   .calendar-legend {
     display: flex;
     flex-wrap: wrap;

@@ -7,7 +7,7 @@
 $slider-small: map.get($slider-sizes, "small");
 $slider-medium: map.get($slider-sizes, "medium");
 
-// Slider (19 Dec 2026, for Image Diff's divider and fade; John: "OK go AHEAD!"): the label and the value on one line,
+// Slider (for Image Diff's divider and fade): the label and the value on one line,
 // then the row the thumb moves along. A real <input type="range"> is that row, unseen (opacity 0) and as big as it, so
 // the keyboard, a screen reader and a press anywhere on the row reach it; the track, its fill and the thumb are drawn
 // after it, and let every press through to it. The thumb is drawn where the browser has its own (invisible) thumb: the
@@ -22,7 +22,7 @@ $slider-medium: map.get($slider-sizes, "medium");
   font-size: $slider-font-size;
   line-height: $slider-line-height;
 
-  // The label beside it (labelPlacement="beside"; 19 Dec 2026, John: "support both, but default is on top of slider"):
+  // The label beside it (labelPlacement="beside"; on top of the slider is the default):
   // one line, the label, the track taking what is left, then the value; the head's two parts join the row.
   &[data-label="beside"] {
     flex-direction: row;
@@ -136,7 +136,7 @@ $slider-medium: map.get($slider-sizes, "medium");
     outline-offset: 2px;
   }
 
-  // Marks (21 Dec 2026, uneven steps for the Spacing Sandbox; John: "YES"): words under the track, each centred under
+  // Marks (for uneven steps, as in the Spacing Sandbox): words under the track, each centred under
   // where the thumb's middle stops for its value; at an end, kept inside the slider's width (centred when it fits).
   // The row is the slider's own room below the thumb's row, so nothing after it is covered; it takes no press (the
   // input is the row above). The marked value in the accent at 600: the colour and the weight, not the colour alone.

@@ -158,11 +158,11 @@ export { default as ToastHost, toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_
 export type { ToastHostProps, ToastTone, ToastAction, ToastOptions } from './components/ToastHost/ToastHost';
 export { default as Sheet } from './components/Sheet/Sheet';
 export type { SheetProps, SheetVariant } from './components/Sheet/Sheet';
-// Modal, 19 Dec 2026: centred over the dimmed page, opening as WordMe.sh's account panel does (John: "lets make this the default for NURVUS";
-// then "can we add a Modal Component?": named Modal, as WordMe.sh's AccountModal and NURVUS's FullPageModal).
+// Modal: centred over the dimmed page, opening as WordMe.sh's account panel does, NURVUS's default motion for it.
+// Named Modal, as WordMe.sh's AccountModal and NURVUS's FullPageModal.
 export { default as Modal } from './components/Modal/Modal';
 export type { ModalProps, ModalSize } from './components/Modal/Modal';
-// LanguageSwitcher, 21 Dec 2026: the languages a page is in, each in its own words (English · 日本語 · Türkçe), for
-// johnyagiz.dev (John, of the draft on his i18n questionnaire: "does the switcher exist? or can we make it as a nurvus compoentn").
+// LanguageSwitcher: the languages a page is in, each in its own words (English · 日本語 · Türkçe), for
+// johnyagiz.dev.
 export { default as LanguageSwitcher } from './components/LanguageSwitcher/LanguageSwitcher';
 export type { LanguageSwitcherProps, LanguageSwitcherLanguage } from './components/LanguageSwitcher/LanguageSwitcher';

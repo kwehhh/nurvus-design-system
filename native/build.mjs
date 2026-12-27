@@ -104,7 +104,7 @@ const themesFile = () => {
     const missing = roles.filter((r) => !(r in t.colors));
     if (missing.length) throw new Error(`NURVUS theme ${t.id} has no ${missing.join(', ')}`);
   }
-  // The colours worked out from the roles, as the web's theme CSS writes them after the roles (20 Dec 2026: raised).
+  // The colours worked out from the roles, as the web's theme CSS writes them after the roles (raised among them).
   const derived = Object.keys(derivedTokens(themes[0].colors));
   const body = themes
     .map((t) => {

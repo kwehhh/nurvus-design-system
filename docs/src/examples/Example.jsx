@@ -47,7 +47,7 @@ function compile(code, owner) {
 function RespawnPreview({ code, onError }) {
   const box = React.useRef(null);
   // Before the browser paints (a layout effect, not an effect): else the box is drawn empty for a frame first, and the
-  // page jumps on every switch to Respawn (18 Dec 2026, John: "when I switch from React to Respawn the page flickers").
+  // page jumps on every switch to Respawn (it flickers).
   React.useLayoutEffect(() => {
     // What the code puts on the page itself (a FullPageModal or a Sheet mounts on document.body) goes when it runs
     // again or the preview goes, as React's portals do.
@@ -222,16 +222,14 @@ function CodeBeside({ title, edited, copied, leaving, swapped, onCopy, onReset, 
  * for both), copy, reset code (the example's code as it was written, and its preview started again; off until the
  * code is edited), open isolated.
  *
- * The code starts hidden (John, 13 Dec 2026, round 18: "can we make the code
- * block hidden by default"), so a component page shows components, not code;
+ * The code starts hidden, so a component page shows components, not code;
  * Show Code opens it and Copy Code copies it either way. `codeOpen` starts it
  * shown, for the guides, where the code is the lesson (React, Typography,
  * Applying a Theme, the front page's Try It).
  *
  * `respawn`: the same example as Respawn code (made from the React code by tools/respawn-code.mjs, or written by
- * hand for one that keeps state). With it, a React | Respawn switch leads the bar (18 Dec 2026, John: "on the
- * component examples.. we need a React / React Native / Respawn tabs"): it picks the code shown, copied and run
- * in the preview, for every example on the page at once. Each language keeps its own edits and Reset.
+ * hand for one that keeps state). With it, a React | Respawn switch leads the bar: it picks the code shown, copied
+ * and run in the preview, for every example on the page at once. Each language keeps its own edits and Reset.
  *
  * `native`: the same example in React Native (tools/native-code.mjs, made from the React code), or why it isn't yet,
  * for a part @nurvus/native has. With it, React Native joins the switch, between React and Respawn; its preview is

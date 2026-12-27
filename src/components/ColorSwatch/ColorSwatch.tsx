@@ -44,7 +44,7 @@ export interface ColorSwatchProps extends Omit<React.HTMLAttributes<HTMLDivEleme
  * One colour from a few: round dots of 24, each 32 to press, the chosen one marked by a tick and a ring in the accent,
  * so it is never told by its colour alone. A radio group to screen readers (each dot a radio named by its colour's
  * name); one Tab stop, the arrow keys move the choice, Space chooses. The app passes the colours (WordMe.sh's six note
- * colours, 21 Dec 2026).
+ * colours).
  */
 export default function ColorSwatch({
   options = [],

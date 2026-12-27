@@ -23,7 +23,7 @@ const LEVEL = {
   whole: <Tag tone="info">Everything</Tag>,
 };
 
-// The Bundle Size page has the why and the numbers; here, what each bundler gets (measured 17 Dec 2026).
+// The Bundle Size page has the why and the numbers; here, what each bundler gets.
 const BUNDLERS = [
   { key: 'pieces', what: 'Vite, webpack 5', level: 'pieces', note: 'Your app downloads only the parts it imports, with nothing to turn on. Tested on every change to NURVUS.' },
   { key: 'esbuild', what: 'esbuild', level: 'script', note: 'The script holds only what you import; the styles of every part come along.' },
