@@ -96,9 +96,9 @@ The props are the web's, except where a phone has no such thing:
 | A `Tooltip` shows while the pointer rests on its control or it has keyboard focus | on a phone a long press shows it, and it stays a moment after the finger lifts; a screen reader hears it as the control's hint (when `content` is words). On the web the same pointer, focus and Esc, drawn at the end of the page so nothing covers it (through `react-dom`, which react-native-web already brings) |
 | A `Timeline`'s title with an `href`, and its link to the whole list, are `<a>`; a date's exact day is its `<time>`'s title | `onNavigate(href, event)` hears the press (call `event.preventDefault()` to go to a screen of the app; else a phone opens it with Linking); a screen reader hears the exact day; a thread takes its phone layout to 640 wide; `title` and `author` can be anything to draw |
 
-## Two parts the web does not have yet
+## Switch and Collapse
 
-`@nurvus/ui` has no switch and no fold of its own yet, so these two have no web twin to be measured against. They follow NURVUS's rules (its colours by role, its type roles, its motion) and take their behaviour from FieldRun's, which the phone kit is being built for. When the web gets them, these keep their props or change with it.
+`Switch` has a web twin with the same props (`label`, `hideLabel`, `hint`, `checked`, `onChange`, `disabled`). The web draws its own (a 36 by 20 track, `src/shared/switchMetrics.json`), built as its Checkbox is, with the words after the switch; a phone keeps the device's own switch, the one its people already know, with the words before it and the switch at the end of the row. `@nurvus/ui` has no fold of its own yet, so `Collapse` has no web twin to be measured against: it follows NURVUS's rules (its colours by role, its type roles, its motion) and takes its behaviour from FieldRun's, which the phone kit is being built for.
 
 **`Switch`**: the one on and off control, for something that takes effect at once (a `Checkbox` is for a yes or no sent with a form). It is the device's own switch in the theme's colours: off, the track is `border-strong`; on, `accent-fill` with the thumb in `on-accent`; off, the thumb is the page colour in a light theme and the text colour in a dark one.
 

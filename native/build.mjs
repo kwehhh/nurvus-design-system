@@ -14,6 +14,7 @@
  *   ../src/components/Sheet/metrics.json       ->  src/shared/sheetMetrics.json (Sheet's room, head, footer and its Close)
  *   ../src/components/Tag/metrics.json         ->  src/shared/tagMetrics.json (Tag's two looks, default and code, and its corners)
  *   ../src/components/LanguageSwitcher/metrics.json -> src/shared/languageSwitcherMetrics.json (LanguageSwitcher's names, dots, bar, reach)
+ *   ../src/components/Switch/metrics.json      ->  src/shared/switchMetrics.json (the web Switch's track, thumb and row)
  *   ../src/components/Slider/metrics.json      ->  src/shared/sliderMetrics.json (Slider's row, track, thumb, halo and marks)
  *   ../src/iconSize.ts                         ->  src/shared/iconSize.ts  (an Icon beside words: as tall as a capital)
  *   ../src/styles/motion.json                  ->  src/shared/motion.json  (how parts move: the Modal's opening and closing)
@@ -172,6 +173,7 @@ const outputs = [
   { file: 'tagMetrics.json', text: () => read('src/components/Tag/metrics.json') },
   { file: 'languageSwitcherMetrics.json', text: () => read('src/components/LanguageSwitcher/metrics.json') },
   { file: 'sliderMetrics.json', text: () => read('src/components/Slider/metrics.json') },
+  { file: 'switchMetrics.json', text: () => read('src/components/Switch/metrics.json') },
   { file: 'motion.json', text: () => read('src/styles/motion.json') },
   { file: 'shadows.json', text: shadowsFile },
   { file: 'iconAlone.ts', text: () => header('src/components/Button/iconAlone.ts') + read('src/components/Button/iconAlone.ts') },

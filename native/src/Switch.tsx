@@ -27,8 +27,9 @@ export interface SwitchProps extends Omit<RNSwitchProps, 'value' | 'onValueChang
  * and a card); on, the accent's fill, with the thumb in the colour made for
  * words on it. With a label it is a row: the words (body, 16/24) take the
  * width and the switch sits at the end, 8 above and below. Only the switch
- * presses. NURVUS's web set has no switch yet; this follows the rules its
- * other controls do.
+ * presses. The web's Switch is drawn (a 36 by 20 track, shared/switchMetrics.json)
+ * and built as its Checkbox is; a phone keeps the device's own switch, the one
+ * its people already know, with the same props.
  */
 export default function Switch({ label, hideLabel = false, hint, checked, onChange, disabled, style, ...restProps }: SwitchProps) {
   const { colors, mode } = useNurvusTheme();

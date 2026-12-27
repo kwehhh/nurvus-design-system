@@ -1,0 +1,11 @@
+{
+  "about": "Switch's sizes, in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for Switch.scss; React Native copies the file by machine (native/build.mjs), though a phone draws its own switch. The switch stands where a Checkbox's box stands, so it takes the box's height: height 20, the label's 20 line, and every rule of the row carries over (8 to the words, the hint 4 under the label, 12 above and below on a touch screen for a 44 row). thumb: a 12 circle. inset: 4 between the thumb and the track's edge all round (20 less 12, halved). travel: the thumb slides 12. width: 32, the thumb, its travel and the inset at both ends (12 + 12 + 4 + 4). Every one is a spacing step but the height, which is Checkbox's box. gap: 8 from the switch to its words. slideMs: the slide and the track's colour take 150 ms, as a Checkbox's fill does; nothing slides when the device asks for less motion. fingerTarget: the row's height on a touch screen.",
+  "width": 32,
+  "height": 20,
+  "thumb": 12,
+  "inset": 4,
+  "travel": 12,
+  "gap": 8,
+  "slideMs": 150,
+  "fingerTarget": 44
+}

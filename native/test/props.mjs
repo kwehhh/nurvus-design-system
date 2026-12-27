@@ -98,6 +98,12 @@ const PARTS = {
     nativeOnly: { style: 'React Native styles, where the web has className' },
     typeDiffers: { onChange: "its second argument, the event: a press (GestureResponderEvent) on a phone, the <input>'s change on the web; the first, the new value, is the same" },
   },
+  // The web's is drawn and built as its Checkbox is; a phone keeps the device's own switch.
+  Switch: {
+    webOnly: {},
+    nativeOnly: { style: 'React Native styles, where the web has className' },
+    typeDiffers: { onChange: "the web's has a second argument, the <input>'s change event; the device's switch gives the new value alone; the first, the new value, is the same" },
+  },
   Panel: {
     webOnly: {},
     nativeOnly: { style: 'React Native styles, where the web has className' },
