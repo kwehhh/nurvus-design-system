@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Modal, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { mix } from './color';
+import { POPUP_GAP, POPUP_PADDING, popupRoom, popupShift, popupSide } from './shared/popupFit';
 import { groupOptions, selectKey } from './shared/select';
 import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
@@ -87,7 +88,8 @@ function Chevron({ color, open }: { color: string; open: boolean }) {
 
 /**
  * Pick one value from a list: a button that opens the list under it (over the screen, so a scrolling pane does not
- * cut it off; above it when there is no room below). A press picks; a press outside, the back button (Android) or Esc
+ * cut it off). The list stays inside the screen, by NURVUS's own rules (shared/popupFit.ts): above the button when
+ * there is no room below, moved in from a side of the screen it would pass, and cut to its side's room, where it scrolls. A press picks; a press outside, the back button (Android) or Esc
  * (the web) closes it. Options can be grouped, and drawn your own way. Screen readers hear a combo box with its value,
  * and options, the picked one selected.
  */
@@ -121,6 +123,7 @@ export default function Select({
   const [active, setActive] = useState(-1);
   const [at, setAt] = useState<Rect | null>(null);
   const [listHeight, setListHeight] = useState(0);
+  const [listWidth, setListWidth] = useState(0);
   const trigger = useRef<View>(null);
   const shown = useRef(new Animated.Value(0)).current;
   const finger = touch();
@@ -143,6 +146,7 @@ export default function Select({
     trigger.current?.measureInWindow((x, y, width, height) => {
       setAt({ x, y, width, height });
       setListHeight(0);
+      setListWidth(0);
       const opened = selectKey('Enter', false, { open: false, active, selected }, ordered);
       setActive(opened && opened.type === 'open' ? opened.active : -1);
       setOpen(true);
@@ -156,16 +160,22 @@ export default function Select({
     setOpen(false);
   };
 
-  // Under the button, 4 down; above it where the list would pass the screen's foot and there is more room above.
-  const below = at ? at.y + at.height + 4 : 0;
-  const roomBelow = screenHeight - insets.bottom - below - 8;
-  const roomAbove = at ? at.y - 4 - insets.top - 8 : 0;
-  const up = !!at && listHeight > roomBelow && roomAbove > roomBelow;
+  // Collisions, the web's own rules (shared/popupFit.ts), counted inside the safe area: under the button, 4 down; above
+  // it where the list would pass the screen's foot and there is more room above (flip); cut to its side's room, where
+  // it scrolls; and moved in from a side of the screen it would pass, to end 8 inside (shift).
+  const safeHeight = screenHeight - insets.top - insets.bottom;
+  const top = at ? at.y - insets.top : 0;
+  const bottom = at ? top + at.height : 0;
+  const tall = Math.min(listHeight, 360);
+  const up = !!at && popupSide(top, bottom, tall, safeHeight) === 'top';
+  const room = at ? popupRoom(up ? 'top' : 'bottom', top, bottom, tall, safeHeight) : null;
+  const shift = at && listWidth > 0 ? popupShift(at.x, at.x + at.width, listWidth, screenWidth, align) : 0;
   const place: ViewStyle = at ? {
     position: 'absolute',
-    minWidth: at.width,
-    maxHeight: Math.min(360, Math.max(up ? roomAbove : roomBelow, 120)),
-    ...(up ? { top: Math.max(insets.top + 8, at.y - 4 - Math.min(listHeight, 360)) } : { top: below }),
+    minWidth: Math.min(at.width, screenWidth - POPUP_PADDING * 2),
+    maxWidth: screenWidth - POPUP_PADDING * 2,
+    maxHeight: Math.min(360, room ?? 360),
+    ...(up ? { top: Math.max(insets.top + POPUP_PADDING, at.y - POPUP_GAP - Math.min(tall, room ?? tall)) } : { top: at.y + at.height + POPUP_GAP }),
     // align end: its right edge on the button's (its own width is not known until it is drawn: from the screen's right).
     ...(align === 'end' ? { right: Math.max(0, screenWidth - (at.x + at.width)) } : { left: at.x }),
   } : {};
@@ -249,14 +259,15 @@ export default function Select({
           // A listbox on the web (react-native-web); React Native's roles have none, a list is the nearest.
           role={ (Platform.OS === 'web' ? 'listbox' : 'list') as 'list' }
           aria-label={ label }
-          onLayout={ (e) => setListHeight(e.nativeEvent.layout.height) }
+          onLayout={ (e) => setListWidth(e.nativeEvent.layout.width) }
           style={ [
             place,
             { borderWidth: 1, borderColor: colors.border, borderRadius: 10, backgroundColor: colors.surface, boxShadow: '0 12px 32px rgba(0, 0, 0, 0.24)', overflow: 'hidden' },
-            { opacity: shown, transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [-4, 0] }) }, { scale: shown.interpolate({ inputRange: [0, 1], outputRange: [0.98, 1] }) }] },
+            { opacity: shown, transform: [{ translateX: shift }, { translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [-4, 0] }) }, { scale: shown.interpolate({ inputRange: [0, 1], outputRange: [0.98, 1] }) }] },
           ] as StyleProp<ViewStyle> }
         >
-          <ScrollView contentContainerStyle={ { padding: 4 } } bounces={ false }>
+          { /* The list's own height, uncut (its rows and the 1 edge at each end): what the flip and the room are worked out from. */ }
+          <ScrollView contentContainerStyle={ { padding: 4 } } bounces={ false } onContentSizeChange={ (_width, height) => setListHeight(height + 2) }>
             { /* A group after anything has 4 above and a hairline over it; options with no group, none (as the web's). */ }
             { groups.map((group, g) => {
               if (!group.name) return <React.Fragment key={ `ungrouped-${g}` }>{ group.options.map(({ option, index }) => drawOption(option, index)) }</React.Fragment>;
