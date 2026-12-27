@@ -45,7 +45,7 @@ A ghost that sits under a label or in a column of text takes `flush`, so its wor
 - **Hovered and pressed, a filled button moves away from its words.** Its fill is mixed toward the opposite of its words (`--nv-accent-press`, `--nv-danger-press`: black under white words, white under dark ones), so the words only get clearer, never fainter: 4.5:1 or better in every theme, hovered or pressed, checked when the themes are built. Every theme gets the two values; nobody picks them. The ink primary is the one exception: its fill is already the darkest color of a light theme and the lightest of a dark one, so moving away from its words left nothing to see (0.1 to 0.6 L* in the dark themes). It takes the same steps toward its words instead, 86% hovered and 74% pressed, and they stay 6.19:1 or better (Apollo White, pressed); its fill stays 5.52:1 or more against a card.
 - **Disabled is half strength, everywhere.** A button that can't be pressed yet is the whole of itself at 50%, like every disabled control in NURVUS (fields, checkboxes, option cards: `$disabled-opacity`), so it keeps its colour and its words still read: 2.25:1 or more against it in every theme. At 30%, the blue one's words were 1.59:1, too faint to read. WCAG sets no floor for a disabled control; this one is ours.
 - **One size per row.** Buttons side by side share a size.
-- **Side by side, 8 apart.** Buttons in a row sit 8 apart, box to box, whatever their type, so a ghost's hover fill never touches its neighbour: put `gap: 8px` on the row, not a margin on each button ([Patterns → Actions](#/Patterns/Actions), rule 10). A `flush` ghost hangs its padding off both sides, so in a row only the last may be flush, with its hanging padding given back on the inner side (`style={ { marginInlineStart: 0 } }`). A Modal's and a Sheet's `footer` draw their own row, 12 between their two.
+- **Side by side, 8 apart.** Buttons in a row sit 8 apart, box to box, whatever their type, so a ghost's hover fill never touches its neighbour: put `gap: 8px` on the row, not a margin on each button ([Patterns → Actions](#/Patterns/Actions), rule 10). A `flush` ghost hangs its padding off both sides, so in a row only the last may be flush, and only on its outer side (`flush="end"`). A Modal's and a Sheet's `footer` draw their own row, 12 between their two.
 - **Its words stay on one line.** A Button's words always stay on one line, so a row too narrow for them takes shorter words (Save, not Save Changes) or its buttons stacked (the next rule). Squeezed, a button runs past its row rather than break its words onto two lines ("Create / account"). React Native's label is one line too (`labelLines` in `metrics.json`).
 - **Two side by side, or stacked.** Put two buttons side by side only when each one has room for its words plus 32px (16 on each side); otherwise stack them, full width, one above the other, 8 apart. Stacked, the action goes on top and the way out under it ([Patterns → Actions](#/Patterns/Actions)). Side by Side, or Stacked, below, shows both. A [Modal](#/Components/Modal)'s and a [Sheet](#/Components/Sheet)'s `footer` does it by itself, and puts the action first for Tab and a screen reader too. The 8 is `stackGap` in `metrics.json`.
 - **Fields match the button beside them.** A field next to a `small` button is 32px tall; next to `medium`, 40px.
@@ -284,6 +284,38 @@ const Column = ({ flush }) => (
   <Column flush={ false } />
   <Column flush={ true } />
 </Layout>
+```
+
+### Flush at an Edge: An Icon Alone
+**The eye lines up the drawing, not its box.** An icon alone sits in the middle of its square, so the drawing ends well inside the button's edge: a medium Close is a 20px icon in a 40px square, 10 in, and its × is drawn 4.17 inside the icon's own box (5 of the set's 24), so the × ends 14.17px short of the edge its button stands on. Under it a line and a column of text run to that edge, and the × reads as out of line. With `flush` the button is pulled out by exactly that room, so the drawn × ends on the edge. Nothing else changes: the square keeps its size, the finger its 44, and what is beside it stays where it was.
+
+- **`flush="end"`** hangs it out at the end of its row (a window's Close), **`flush="start"`** at the start (a Back arrow), `flush` alone on both sides.
+- **How far is worked out, not typed**: (the button's height − the icon) ÷ 2, plus the icon's own margin, from Button's `metrics.json` (`iconInk`: 2 of 24 for the set, 5 for `close`). `flushPull(size, icon)` gives the px, for a part that draws its own.
+- **Its focus ring is drawn inside its square.** 2 out, as on other buttons, it would leave the window the button now stands at the edge of.
+- **Leave it room.** The square hangs into the container's padding, so the padding must be more than the pull: 16 leaves 1.83 between the hover wash and the edge. In less than 16, do not use it.
+- **A ghost only.** A button with a box of its own lines up by its box.
+
+A [Sheet](#/Components/Sheet)'s and a [Modal](#/Components/Modal)'s Close are flush at the end, so an app never sets it there. Words keep the rule above: a ghost with words hangs out by its padding, and takes `start` and `end` too, for the last button of a row.
+```jsx
+import { Button, Text } from '@nurvus/ui';
+
+const Head = ({ flush }) => (
+  <div style={ { width: 280, padding: 16, border: '1px solid var(--nv-border)', borderRadius: 12 } }>
+    <div style={ { display: 'flex', alignItems: 'center', gap: 8 } }>
+      <Text variant="body" weight="semibold" style={ { flex: 1 } }>Notifications</Text>
+      <Button type="ghost" tone="muted" icon="close" flush={ flush } aria-label={ flush ? 'Close, flush' : 'Close, not flush' } />
+    </div>
+    <div style={ { display: 'flex', gap: 8, paddingTop: 8, borderTop: '1px solid var(--nv-border)' } }>
+      <Text variant="caption" tone="muted" style={ { flex: 1 } }>{ flush ? 'flush: the × ends on the line' : 'not flush: 14px short' }</Text>
+      <Text variant="caption" tone="subtle">2m ago</Text>
+    </div>
+  </div>
+);
+
+<div style={ { display: 'flex', flexWrap: 'wrap', gap: 16 } }>
+  <Head flush={ false } />
+  <Head flush="end" />
+</div>
 ```
 
 ### One Card, Each Kind

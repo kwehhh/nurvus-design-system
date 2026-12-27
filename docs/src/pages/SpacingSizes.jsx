@@ -600,6 +600,16 @@ export default function SpacingSizes() {
         pictures: a quick way to scroll to the part wanted, and a reference point for where you are.
       </p>
 
+      <p className="gd-p" data-ss-own="button-flush-icon">
+        <strong>A size of its own: how far a flush <a href={ href('Components', 'Button') }>Close</a> hangs out.</strong> Not
+        measured above: it is a place, not a space. A Sheet&apos;s and a Modal&apos;s Close is pulled out 14.17 at its end, so
+        its drawn × ends on the content&apos;s edge, where the line under the head and the rows end: the eye lines up the
+        drawing, not its box. 14.17 follows from sizes on the scale: a 40 button less its 20 icon, halved (10), plus the
+        × drawing&apos;s own margin in that icon, 5 of the set&apos;s 24 grid (4.17). In Button&apos;s{ ' ' }
+        <code>metrics.json</code> (<code>iconInk</code>), which <code>@nurvus/native</code> copies. In a window&apos;s 16 of
+        padding the button&apos;s square then stands 1.83 from the window&apos;s edge, so its focus ring is drawn inside it.
+      </p>
+
       <h2 className="gd-h2">How It Measures</h2>
       <p className="gd-p">
         Each part above is drawn on this page by its component, unseen, with { server ? 'React or Respawn, as the reader picks' : by } (the switch at the top), then read with
