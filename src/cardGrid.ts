@@ -5,6 +5,7 @@
 // The rule: a card is never narrower than `min`; there are as many columns as fit with `gap` between them; the cards
 // share the row equally, so nothing is left over. A card's widest is then a leftover of `min`, not a number of its own:
 // one px before another column fits. With 260 and 16: 535 in one column (2 × 260 + 16 − 1), 398 in two, 352 in three.
+// The gap is one number at every width, a phone's two small columns too (16: the page's own sides).
 
 /** The golden ratio: a card's widest as its narrowest × 1.618 (cardGridGoldenMax). */
 export const GOLDEN_RATIO = (1 + Math.sqrt(5)) / 2;
@@ -17,8 +18,12 @@ export const CARD_GRID = {
   gap: 16,
   /** Two small columns, where two full ones don't fit: a small card is at least this wide. */
   compactMin: 136,
-  /** Small cards are this far apart. */
-  compactGap: 8,
+  /**
+   * Small cards are this far apart: the same as `gap`. One gap at every width, and the step the page keeps at its two
+   * sides (16), so a phone's two columns sit as far from each other as from the screen's edges; 8 between them with 16
+   * outside read as two cards pushed together. Kept as its own name for the apps that read it.
+   */
+  compactGap: 16,
 } as const;
 
 export interface CardGridOptions {
@@ -35,7 +40,7 @@ export interface CardGridOptions {
    * one column there.
    */
   compactMin?: number;
-  /** Space between the two small columns. 8 when not given. */
+  /** Space between the two small columns. The same as `gap` when not given: one gap at every width. */
   compactGap?: number;
 }
 
@@ -66,7 +71,7 @@ export function cardGridColumns(options: CardGridOptions): CardGridColumns {
   const width = Math.max(0, Math.floor(whole(options.width, 0)));
   const min = Math.max(1, whole(options.min, CARD_GRID.min));
   const fullGap = whole(options.gap, CARD_GRID.gap);
-  const compactGap = whole(options.compactGap, CARD_GRID.compactGap);
+  const compactGap = whole(options.compactGap, fullGap);
   const fit = Math.floor((width + fullGap) / (min + fullGap));
   const compact = fit < 2 && options.compactMin !== undefined && width >= 2 * whole(options.compactMin, CARD_GRID.compactMin) + compactGap;
   const columns = compact ? 2 : Math.max(1, fit);

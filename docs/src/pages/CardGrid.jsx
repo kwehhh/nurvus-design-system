@@ -155,8 +155,8 @@ const { places, height } = cardGridPlaces(heights, grid);
 // places[i] is { column, x, y, width }: position the card there; the grid is \`height\` tall.`;
 
 const PHONE = `// Two small columns on a phone, where two full ones don't fit.
-const grid = cardGridColumns({ width: 358, min: 260, gap: 16, compactMin: 136, compactGap: 8 });
-// { columns: 2, cardWidth: 175, gap: 8, compact: true, … }: give the cards their smaller paddings while \`compact\`.`;
+const grid = cardGridColumns({ width: 358, min: 260, gap: 16, compactMin: 136 });
+// { columns: 2, cardWidth: 171, gap: 16, compact: true, … }: give the cards their smaller paddings while \`compact\`.`;
 
 const CAP = `import { cardGridColumns, cardGridGoldenMax } from '@nurvus/ui';
 
@@ -284,6 +284,13 @@ export default function CardGrid() {
         { ' ' }{ SMALL } or more, { SMALL_GAP } apart. A 320 window with { PAD } each side has { 320 - 2 * PAD } for
         the grid: two cards of { phoneTwo.cardWidth }. Narrower than 2 × { SMALL } + { SMALL_GAP } = { 2 * SMALL + SMALL_GAP },
         one column again. The result says <code>compact</code>, so the cards can take smaller paddings and shorter text.
+      </p>
+      <p className="gd-p">
+        <strong>One gap at every width.</strong> The small columns are { SMALL_GAP } apart, as full ones are, and as
+        far as the page keeps its cards from the screen&apos;s two sides. A smaller gap between two cards than the room
+        outside them reads as one pair pushed together; the same step inside and outside reads as a grid. On a 390
+        phone that is two cards of { cardGridColumns({ width: 390 - 2 * PAD, compactMin: SMALL }).cardWidth }.{' '}
+        <code>compactGap</code> is still read when given, and is the grid&apos;s <code>gap</code> when it is not.
       </p>
       <div className="cg-pair cg-pair-phone">
         <figure className="cg-fig">
