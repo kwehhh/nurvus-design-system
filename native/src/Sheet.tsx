@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Modal, PanResponder, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type PanResponderGestureState, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
+import CutLine from './CutLine';
 import Footer from './footer';
 import motion from './shared/motion.json';
 import shadows from './shared/shadows.json';
@@ -201,10 +202,10 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
               <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
             </View>
           ) : null }
-          { /* A hairline where what scrolls is cut, once it has scrolled (John, 20 Dec 2026, FieldRun's notifications: "YES! C
-             is perfect"): it takes the room under the head (headBelow), so it sits at the head's foot, 16 in from each side, right on the
-             cut, no space under it; clear at the top. What scrolls starts that room less the line's 1 under it. */ }
-          <View testID="nurvus-sheet-line" style={ { height: 1, marginTop: -M.headBelow, backgroundColor: scrolled ? colors.border : 'transparent' } } />
+          { /* A hairline where what scrolls is cut, once it has scrolled (CutLine: the one rule, a Modal's too): it takes the
+             room under the head (headBelow), so it sits at the head's foot, 16 in from each side, right on the cut, no
+             space under it; clear at the top. What scrolls starts that room less the line's 1 under it. */ }
+          <CutLine testID="nurvus-sheet-line" shown={ scrolled } style={ { marginTop: -M.headBelow } } />
           { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
           { /* A swipe from here too, once it is scrolled to its top: so scrolling a long list never closes it. */ }
           <ScrollView onLayout={ (e) => { parts.current.body = e.nativeEvent.layout.y; } } onScroll={ (e) => { scrollY.current = e.nativeEvent.contentOffset.y; setScrolled(e.nativeEvent.contentOffset.y > 0); } } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: M.headBelow - 1, paddingBottom: footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + insets.bottom } }>{ children }</ScrollView>

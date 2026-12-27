@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Modal as RNModal, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
+import CutLine from './CutLine';
 import Footer from './footer';
 import metrics from './shared/modalMetrics.json';
 import motion from './shared/motion.json';
@@ -73,6 +74,9 @@ export default function Modal({ visible = false, onClose, title, label, size = '
   // Its own height, for "40% of its own height" (a transform in React Native moves by points).
   const [height, setHeight] = useState(0);
   const shown = useRef(new Animated.Value(visible ? 1 : 0)).current;
+  // Whether what it holds has scrolled: then a hairline shows where it is cut, under its head (as the web Modal's).
+  const [scrolled, setScrolled] = useState(false);
+  if (!mounted && scrolled) setScrolled(false);
 
   useEffect(() => {
     if (visible) setMounted(true);
@@ -138,7 +142,11 @@ export default function Modal({ visible = false, onClose, title, label, size = '
               </TitleBarInk.Provider>
             </View>
           ) : null }
-          <ScrollView style={ { flexGrow: 0, flexShrink: 1 } } contentContainerStyle={ footer ? { paddingBottom: metrics.footerAbove } : undefined }>{ children }</ScrollView>
+          { /* A hairline where what scrolls is cut, once it has scrolled (CutLine: the one rule, a Sheet's too): it takes the
+             room under the head (headBelow), so it sits at the head's foot, as wide as what the modal holds, right on the
+             cut; clear at the top. What scrolls starts that room less the line's 1 under it. No title, no head, no line. */ }
+          { title ? <CutLine testID="nurvus-modal-line" shown={ scrolled } style={ { marginTop: -metrics.headBelow } } /> : null }
+          <ScrollView onScroll={ (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) } scrollEventThrottle={ 16 } style={ { flexGrow: 0, flexShrink: 1 } } contentContainerStyle={ { paddingTop: title ? metrics.headBelow - 1 : 0, paddingBottom: footer ? metrics.footerAbove : 0 } }>{ children }</ScrollView>
           { /* The footer: pinned under what scrolls, a hairline across the modal above it; its buttons share the width on a phone, at the right edge from 640 wide, stacked when they don't fit. */ }
           { footer ? (
             <Footer testID="nurvus-modal-footer" footer={ footer } gap={ metrics.footerGap } pad={ pad } atEnd={ wide } style={ { marginHorizontal: -pad, paddingHorizontal: pad, paddingTop: metrics.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
