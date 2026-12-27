@@ -97,7 +97,7 @@ export default function Table<Row extends TableRow = TableRow>(props: TableProps
             'aria-controls': subIds,
             'aria-label': tableOpenLabel(row, first, line.count),
             onClick: (event: Event) => again(event, { open: line.open ? open.filter((k) => k !== line.key) : [...open, line.key] }, '.table-open'),
-            children: Icon({ name: 'chevron-right', size: 16 }),
+            children: { tag: 'span', className: 'table-open-wings', 'aria-hidden': 'true' },
           } : null,
           render ? render(value, dataKey, row) : value,
           field && line ? { tag: 'span', className: 'table-bar', 'aria-hidden': 'true', style: { '--table-bar-share': String(tableBarShare(row, field, max)) } } : null,

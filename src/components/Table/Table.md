@@ -139,7 +139,7 @@ const columns = [
 ```
 
 ### Rows That Open, Bars, the First Few and a Total
-Tables of a site's requests. A row with `children` has a button before its first cell: pressed, the rows under it show (a browser's versions), it says so to a screen reader (`aria-expanded`), and they sort with the rest. A column's `bar` draws a bar under its cells, as long as the row's share of the largest: `bar: 'hits'` on the name measures the requests, which keep their own column. `limit` shows the first rows and "Show all" under them. `footer` adds rows under them all, never sorted (the total). Numbers line up on the right with the column's own `style`.
+Tables of a site's requests. A row with `children` has a button before its first cell, its chevron the wings every part that opens something draws (⌄, and ⌃ while open): pressed, the rows under it show (a browser's versions), it says so to a screen reader (`aria-expanded`), and they sort with the rest. A column's `bar` draws a bar under its cells, as long as the row's share of the largest: `bar: 'hits'` on the name measures the requests, which keep their own column. `limit` shows the first rows and "Show all" under them. `footer` adds rows under them all, never sorted (the total). Numbers line up on the right with the column's own `style`.
 ```jsx
 import { Table } from '@nurvus/ui';
 

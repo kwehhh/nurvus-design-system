@@ -124,6 +124,8 @@ export default function Select({
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (disabled) return;
     const typing = isPrintable(event) && (event.key !== ' ' || typed.current.pending());
+    // The keys are in use: the option they are on is ringed (Select.scss), until the pointer moves over the list.
+    list.current?.setAttribute('data-keys', 'true');
     const action = typing ? null : selectKey(event.key, event.altKey, { open, active, selected }, ordered);
     if (action) {
       if (event.key !== 'Tab') event.preventDefault();
@@ -139,6 +141,7 @@ export default function Select({
 
   const toggle = () => {
     if (disabled) return;
+    list.current?.setAttribute('data-keys', 'false');
     if (open) setOpen(false);
     else apply(selectKey('Enter', false, { open: false, active, selected }, ordered) as SelectAction);
   };
@@ -156,7 +159,7 @@ export default function Select({
         aria-selected={ state.selected }
         aria-disabled={ option.disabled || undefined }
         data-active={ state.active }
-        onMouseMove={ () => { if (!option.disabled && active !== index) setActive(index); } }
+        onMouseMove={ () => { list.current?.setAttribute('data-keys', 'false'); if (!option.disabled && active !== index) setActive(index); } }
         onClick={ () => { if (!option.disabled) apply({ type: 'pick', active: index }); } }
       >
         { renderOption ? renderOption(option, state) : (

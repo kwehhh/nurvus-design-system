@@ -103,6 +103,8 @@ export { default as Switch } from './Switch';
 export type { SwitchProps } from './Switch';
 export { default as Collapse, COLLAPSE } from './Collapse';
 export type { CollapseProps } from './Collapse';
+export { default as Wings } from './Wings';
+export type { WingsProps } from './Wings';
 // Whether the device asks for less motion, for an app's own moving views.
 export { useStill } from './still';
 // Rules with no drawing in them, the same files as @nurvus/ui's (src/shared/, copied by machine).

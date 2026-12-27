@@ -90,7 +90,7 @@ export default function Table<Row extends TableRow = TableRow>({ className, colu
         aria-label={ tableOpenLabel(row, first, line.count) }
         onClick={ () => toggle(line.key) }
       >
-        <Icon name="chevron-right" size={ 16 } />
+        <span className="table-open-wings" aria-hidden="true" />
       </button>
     ) : null;
     return (

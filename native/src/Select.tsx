@@ -10,6 +10,7 @@ const POPUP_PADDING = FLOAT_PADDING;
 import { groupOptions, selectKey } from './shared/select';
 import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
+import Wings from './Wings';
 
 export interface SelectOption {
   /** The value onChange reports. */
@@ -66,12 +67,12 @@ export interface SelectProps extends Omit<ViewProps, 'children'> {
 
 // Select.scss: the button 32 tall (40 medium), 4 / 8 / 4 / 12 inside (8 above and below medium), a 1px edge in
 // border-strong, 8 corners, the card colour (surface; surface-hover hovered), its words 14/20, 8 apart, the placeholder
-// muted; a turned corner for a chevron (6 square, a 1.5 line, down; up while open), 16 wide. The list: 4 under the
+// muted; the wings for a chevron (two bars 6 × 1.5: ⌄, and ⌃ while open), 16 wide. The list: 4 under the
 // button, at least as wide, up to 360 tall (it scrolls), 4 inside, a 1px edge in border, 10 corners, the card colour, a
 // 0 12 32 shadow of black at 24%; it fades and slides in over 0.12s (not with less motion). A group: 4 above and a
 // hairline over it, its name 12/16 at 600, spaced 0.04em, in capitals, muted, 4 / 8 in. An option: 6 / 32 / 6 / 8 in, 6
-// corners, its words 14/20 and a description 12/16 muted under them; under the pointer (or a finger) surface-hover and
-// the accent's 2 down its left; picked accent-soft, 500, and a check 12 from the right (5 x 10, a 2 line in the
+// corners, its words 14/20 and a description 12/16 muted under them; under the pointer (or a finger) surface-hover;
+// picked accent-soft, 500, and a check 12 from the right (5 x 10, a 2 line in the
 // accent); both, the accent at 22%. Disabled: half strength. To a finger the button and each option reach 44.
 const SIZES = { small: { height: 32, padY: 4 }, medium: { height: 40, padY: 8 } } as const;
 const FINGER = 44;
@@ -81,11 +82,11 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
 /** Where the button is on the screen, to put the list under it. */
 interface Rect { x: number; y: number; width: number; height: number }
 
-/** The web's turned corner: two sides of a 6 square, turned to point down (or up, open). */
+/** The wings (Wings.tsx), as every chevron that opens something: ⌄, and ⌃ while open, in a box 16 wide. */
 function Chevron({ color, open }: { color: string; open: boolean }) {
   return (
     <View style={ { width: 16, alignItems: 'center', justifyContent: 'center' } } aria-hidden>
-      <View style={ { width: 6, height: 6, borderRightWidth: 1.5, borderBottomWidth: 1.5, borderColor: color, transform: open ? [{ translateY: 2 }, { rotate: '225deg' }] : [{ translateY: -2 }, { rotate: '45deg' }] } } />
+      <Wings open={ open } color={ color } />
     </View>
   );
 }
@@ -123,7 +124,7 @@ export default function Select({
   const chosenOption = selected >= 0 ? ordered[selected] : undefined;
   const [open, setOpen] = useState(false);
   // The option the list is on (the web's aria-activedescendant): it opens on the picked one, as the web's (select.ts's
-  // own Enter), then follows the pointer, or the finger. The accent bar marks it.
+  // own Enter), then follows the pointer, or the finger. The surface's hover marks it.
   const [active, setActive] = useState(-1);
   const [at, setAt] = useState<Rect | null>(null);
   const [listHeight, setListHeight] = useState(0);
@@ -212,7 +213,6 @@ export default function Select({
           const on = index === active;
           return (
             <>
-              { on ? <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, bottom: 0, left: 0, width: 2, backgroundColor: colors.accent } } /> : null }
               { renderOption ? renderOption(option, { selected: isPicked, active: on }) : (
                 // No numberOfLines: in a list as wide as the screen allows, a long option goes onto a second line (the web's rule).
                 <View style={ { flexDirection: 'column', minWidth: 0, flexShrink: 1 } }>

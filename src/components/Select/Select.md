@@ -1,5 +1,9 @@
 **Under the pointer** the trigger takes the hover surface and its edge darkens to the muted text colour, as a [TextField](#/Components/TextField)'s edge does, so the two read alike in a form. A disabled Select doesn't change.
 
+**The chevron is the wings**, as every chevron that opens something ([Motion](#/Foundations/Motion)): ⌄ while the list is closed, ⌃ while it is open, its two bars turning past each other in 0.3s. With reduced motion it jumps.
+
+**Where you are in the list.** The option under the pointer takes the hover surface. The option the keys moved to takes it too, and a 2px ring in the accent inside the row, since focus itself stays on the button. The ring follows the row's corners; a bar down a rounded row's side would bend round them.
+
 ### Picking with the Keys
 Click it, or Tab to it and use the keys: ↓ ↑ open the list and move, Home and End jump, typing finds an option by its first letters, Enter or Space picks, Esc closes.
 ```jsx

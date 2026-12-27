@@ -271,6 +271,33 @@
       }
     }
   },
+  "wings": {
+    "about": "The chevron of everything that opens under it: a Menu's sections, a Dropdown's and a Select's button, a Table's rows that open, a chart's table. Two bars make ⌄ while it is closed and ⌃ while it is open; each turns a quarter about its own middle, the two the opposite way from each other, so half way they lie flat in one line and fold the other way, and the arrow rises 2. One motion for every one of them, so a chevron that opens something always moves the same way. A chevron that points where something leads (a row's ›, Previous and Next) does not toggle, and does not move. When the device asks for less motion it jumps.",
+    "docs": {
+      "name": "Wings",
+      "used": [
+        "Menu",
+        "Dropdown",
+        "Select",
+        "Table",
+        "ColumnChart",
+        "LineChart",
+        "RadarChart",
+        "SunburstChart"
+      ],
+      "moves": "The chevron's two bars each turn a quarter, the opposite way from each other, from ⌄ to ⌃, and the arrow rises 2. Closing, they turn back.",
+      "reduced": "The chevron jumps from ⌄ to ⌃ and back."
+    },
+    "fold": {
+      "ms": 300,
+      "easing": [
+        0.645,
+        0.045,
+        0.355,
+        1
+      ]
+    }
+  },
   "toast": {
     "about": "A toast rises from below the foot of the screen (its own height and 24px more) and fades in, in 0.25s, fast out with a gentle settle; it leaves the way it came. The pile it sits in changes height on the same curve. When the device asks for less motion it fades in place.",
     "docs": {

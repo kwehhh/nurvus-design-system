@@ -2,6 +2,7 @@ import React from 'react';
 import { Platform, Pressable, Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import Button from './Button';
 import Icon from './Icon';
+import Wings from './Wings';
 import { tableBarField, tableBarMax, tableBarShare, tableLines, tableMore, tableNextSort, tableOpenLabel, tableSortOf, type TableSort } from './shared/table';
 import { InheritContext, corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 
@@ -66,7 +67,7 @@ const words = (node: React.ReactNode): node is string | number => typeof node ==
 // column that sorts: its header is a button as large as its cell, its words then a 16 mark 4 after them (an arrow
 // down, or up turned round, with the words in the text colour, for the column sorted; a faint up-and-down under the
 // pointer or a keyboard's focus for the others); the focus ring inside the cell. A row that opens: a 24 button before
-// its first words (4 after it, corners 4), its chevron turned down when open; the rows under it muted, starting past
+// its first words (4 after it, corners 4), its chevron the wings (Wings.tsx: ⌄, and ⌃ while open); the rows under it muted, starting past
 // the button. A bar: 4 tall, 6 under the words, as long as its row's share, in chart-single, its end rounded 2.
 // "Show all": a small ghost Button in a row of its own (4 above and below), its words in line with the column's. The
 // footer's rows on the surface colour at 600, a hairline over each.
@@ -134,9 +135,7 @@ export default function Table<Row extends TableRow = TableRow>({ columns = [], d
         } }
       >
         { (state) => (
-          <View style={ { transform: [{ rotate: line.open ? '90deg' : '0deg' }] } }>
-            <Icon name="chevron-right" size={ 16 } color={ state.pressed || (state as typeof state & { hovered?: boolean }).hovered ? colors.text : colors['text-muted'] } />
-          </View>
+          <Wings open={ !!line.open } color={ state.pressed || (state as typeof state & { hovered?: boolean }).hovered ? colors.text : colors['text-muted'] } />
         ) }
       </Pressable>
     ) : null;

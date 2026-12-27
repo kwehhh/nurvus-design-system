@@ -1,5 +1,6 @@
 @import "../../styles/variables.scss";
 @import "../../styles/motion.scss";
+@import "../../styles/wings.scss";
 
 // Pick one value: a button and the list it opens. The list stays in the page
 // (the button's aria-controls points at it) and grows out of its button as a Dropdown's popup does (motion.json: dropdown).
@@ -62,26 +63,18 @@ $select-speed: 0.12s;
     &[data-placeholder] { color: var(--nv-text-muted); }
   }
 
-  // A turned corner: down when closed, up when open (Menu and Dropdown drew it too until 14 Dec 2026; they are now
-  // the wings, styles/wings.scss).
+  // The wings (styles/wings.scss), as Menu's and Dropdown's: ⌄ while closed, ⌃ while open, each bar turning the
+  // other way. The box is 16 wide and as tall as the turned corner it replaced, so the button is the same size.
   .select-chevron {
-    display: inline-flex;
+    position: relative;
     flex: none;
     width: 1rem;
-    justify-content: center;
-
-    &::after {
-      content: '';
-      width: 0.375rem;
-      height: 0.375rem;
-      border-right: 1.5px solid currentColor;
-      border-bottom: 1.5px solid currentColor;
-      transform: translateY(-2px) rotate(45deg);
-      transition: transform $select-speed ease;
-    }
+    height: 0.375rem;
+    @include wings-bars;
+    @include wings-closed;
   }
 
-  &[data-open="true"] .select-chevron::after { transform: translateY(2px) rotate(225deg); }
+  &[data-open="true"] .select-chevron { @include wings-open; }
 
   .select-list {
     box-sizing: border-box;
@@ -158,12 +151,11 @@ $select-speed: 0.12s;
     cursor: pointer;
     white-space: nowrap;
 
-    // Where the keys (or the pointer) are: a wash and an accent bar, so it
-    // reads as focus even though focus stays on the button.
-    &[data-active="true"] {
-      background: var(--nv-surface-hover);
-      box-shadow: inset 2px 0 0 var(--nv-accent);
-    }
+    // Where the pointer or the keys are: the surface's hover. Moved to by the keys (data-keys on the list), it is
+    // also ringed in the accent, inside the row, as the row the keys are on in TimeField's list: it reads as focus
+    // even though focus stays on the button. A ring follows the row's corners evenly; a bar down a rounded row's
+    // side bends round them.
+    &[data-active="true"] { background: var(--nv-surface-hover); }
 
     // The picked value: tinted, with a check.
     &[aria-selected="true"] {
@@ -186,6 +178,9 @@ $select-speed: 0.12s;
     &[aria-selected="true"][data-active="true"] { background: color-mix(in srgb, var(--nv-accent) 22%, transparent); }
     &[aria-disabled="true"] { opacity: $disabled-opacity; cursor: not-allowed; }
   }
+
+  // The option the keys moved to: ringed in the accent, inside the row.
+  .select-list[data-keys="true"] .select-option[data-active="true"] { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
 
   .select-option-text {
     display: flex;
@@ -211,7 +206,7 @@ $select-speed: 0.12s;
 
   @media (prefers-reduced-motion: reduce) {
     .select-list,
-    .select-chevron::after,
     &[data-open="true"] .select-list { transition: none; }
+    .select-chevron { @include wings-still; }
   }
 }

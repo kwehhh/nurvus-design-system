@@ -71,6 +71,9 @@ $motion-dropdown-hide-duration: 0.15s;
 $motion-dropdown-hide-easing: ease-in;
 $motion-dropdown-hide-to-opacity: 0;
 $motion-dropdown-hide-to-scale: 0.65;
+// wings
+$motion-wings-fold-duration: 0.3s;
+$motion-wings-fold-easing: cubic-bezier(0.645, 0.045, 0.355, 1);
 // toast
 $motion-toast-rise-duration: 0.25s;
 $motion-toast-rise-easing: cubic-bezier(0.2, 0.8, 0.2, 1);

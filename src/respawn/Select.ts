@@ -139,7 +139,7 @@ export default function Select(props: SelectProps): NurvusElement<HTMLDivElement
         'aria-disabled': option.disabled || undefined,
         'data-active': false,
         events: {
-          mousemove: () => { if (!option.disabled && active !== index) setActive(index); },
+          mousemove: () => { listEl.setAttribute('data-keys', 'false'); if (!option.disabled && active !== index) setActive(index); },
           click: () => { if (!option.disabled) apply({ type: 'pick', active: index }); },
         },
         children: renderOption ? renderOption(option, { selected: index === selected, active: false }) : spawn({
@@ -169,11 +169,14 @@ export default function Select(props: SelectProps): NurvusElement<HTMLDivElement
       events: {
         click: () => {
           if (disabled) return;
+          listEl.setAttribute('data-keys', 'false');
           if (open) setOpen(false);
           else apply(selectKey('Enter', false, { open: false, active, selected }, ordered) as SelectAction);
         },
         keydown: (event: KeyboardEvent) => {
           if (disabled) return;
+          // The keys are in use: the option they are on is ringed (Select.scss), until the pointer moves over the list.
+          listEl.setAttribute('data-keys', 'true');
           const typing = isPrintable(event) && (event.key !== ' ' || typed.pending());
           const action = typing ? null : selectKey(event.key, event.altKey, { open, active, selected }, ordered);
           if (action) {

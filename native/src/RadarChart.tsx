@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, Text as RNText, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import Svg, { Circle, Line, Polygon } from 'react-native-svg';
-import Icon from './Icon';
+import Wings from './Wings';
 import {
   RADAR_CHART, radarChartAt, radarChartFrame, radarChartModel, radarChartPolygon, type RadarChartDatum, type RadarChartHighlight,
 } from './shared/radarChart';
@@ -213,7 +213,7 @@ export default function RadarChart({
               const tone = hovered || state.pressed ? colors.text : colors['text-muted'];
               return (
                 <>
-                  <Icon name={ open ? 'chevron-down' : 'chevron-right' } size={ 14 } color={ tone } />
+                  <View style={ { width: 12, alignItems: 'center' } }><Wings open={ open } color={ tone } /></View>
                   <RNText style={ [caption, { color: tone }] }>{ typeof table === 'string' ? table : 'Show as a table' }</RNText>
                 </>
               );

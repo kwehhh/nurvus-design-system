@@ -1,5 +1,6 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/wings.scss";
 
 // ColumnChart (17 Dec 2026, from a "People per day" chart; John: "How did you do the CHART?
 // can you create that as a component on NURVUS as well"). Columns from a baseline, one for each key.
@@ -145,25 +146,20 @@
 
       list-style: none;
 
-      // A small chevron, turned down when open (the browser's own marker goes with display: inline-flex).
+      // The wings (styles/wings.scss), as every chevron that opens something: ⌄, and ⌃ while open, 5 in from the
+      // summary's start, the words 16 in (the browser's own marker goes with display: inline-flex).
+      position: relative;
+      padding-left: 1rem;
       &::-webkit-details-marker { display: none; }
-      &::before {
-        content: "";
-        width: 0.375rem;
-        height: 0.375rem;
-        margin: 0 0.25rem 0 0.125rem;
-        border-right: 1.5px solid currentColor;
-        border-bottom: 1.5px solid currentColor;
-        transform: rotate(-45deg);
-        transition: transform 0.15s ease;
-      }
+      @include wings-bars(0.3125rem);
+      @include wings-closed;
 
       &:hover { color: var(--nv-text); }
       &:focus { outline: none; }
       &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
     }
 
-    &[open] > summary::before { transform: rotate(45deg); }
+    &[open] > summary { @include wings-open; }
 
     > .table { margin-top: $--space--8; }
 
@@ -173,7 +169,7 @@
     td { text-align: right; font-variant-numeric: tabular-nums; }
 
     @media (prefers-reduced-motion: reduce) {
-      > summary::before { transition: none; }
+      > summary { @include wings-still; }
     }
   }
 

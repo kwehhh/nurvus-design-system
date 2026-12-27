@@ -6,6 +6,7 @@ import metrics from './shared/menuMetrics.json';
 import { groupId, isGroup, menuGroups, menuKind, menuOpenState, sectionId, type MenuSize } from './shared/menuState';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme, type NurvusFonts, type NurvusTheme } from './theme';
 import { touch } from './touch';
+import { WingsBars as Wings, WINGS_MS } from './Wings';
 
 export type { MenuSize };
 /** What a Menu is: 'nav' (links to go to) or 'actions' (commands). The web's third, 'tree' (rows to pick, like layers), is not in React Native yet. */
@@ -132,10 +133,10 @@ const BETWEEN = metrics.between;
 const TITLE_IN = 10;
 const START = { guide: 12, rows: 20, words: 16, title: 30, nestedTitle: 24, nested: 12 };
 const TOGGLE = 24;
-const SPEED = 300;
-// The fold's ease (CSS `ease`) and the wings' (styles/wings.scss: Ant Design's).
+// A section folds in the time its chevron takes (Wings.tsx: shared/motion.json, wings.fold), so the two end together.
+const SPEED = WINGS_MS;
+// The fold's ease (CSS `ease`).
 const FOLD_EASE = Easing.bezier(0.25, 0.1, 0.25, 1);
-const WINGS_EASE = Easing.bezier(0.645, 0.045, 0.355, 1);
 
 /** A size's rows, as this screen draws them: a small row grows to 40 on a touch screen. */
 function rowsOf(size: MenuSize) {
@@ -419,20 +420,6 @@ function Title({ ctx, children, href, active = false, nested, expanded, onToggle
         );
       } }
     </Pressable>
-  );
-}
-
-/** The chevron: the wings (styles/wings.scss). Two bars, 6 × 1.5, ⌄ while closed, ⌃ while open, each turning past the other; the arrow rises 2 as it opens. */
-function Wings({ t, color, at }: { t: Animated.Value; color: string; at: ViewStyle }) {
-  const { look: themeLook } = useNurvusTheme();
-  const rise = t.interpolate({ inputRange: [0, 1], outputRange: [1, -1], easing: WINGS_EASE });
-  const turn = (from: number) => t.interpolate({ inputRange: [0, 1], outputRange: [`${from}deg`, `${-from}deg`], easing: WINGS_EASE });
-  const bar: ViewStyle = { position: 'absolute', top: -0.75, left: -3, width: 6, height: 1.5, borderRadius: corner(1.5, themeLook), backgroundColor: color };
-  return (
-    <View aria-hidden style={ [{ position: 'absolute', top: '50%', width: 0, height: 0, pointerEvents: 'none' }, at] }>
-      <Animated.View style={ [bar, { transform: [{ translateY: rise }, { rotate: turn(-45) }, { translateX: 2.5 }] }] } />
-      <Animated.View style={ [bar, { transform: [{ translateY: rise }, { rotate: turn(45) }, { translateX: -2.5 }] }] } />
-    </View>
   );
 }
 
