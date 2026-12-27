@@ -4,7 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 import { GHOST_MIX, GHOST_TONE_INK, INK_MIX, OUTLINE_MIX, PRESS_MIX, mix, opposite, seeThrough } from './color';
 import Icon from './Icon';
 import { iconAlone } from './shared/iconAlone';
-import { iconLook } from './shared/iconLook';
+import { flushPull, iconLook } from './shared/iconLook';
 import type { IconName } from './shared/icons';
 import metrics from './shared/metrics.json';
 import motion from './shared/motion.json';
@@ -28,8 +28,13 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   tone?: ButtonTone;
   /** `round`: corners of half its height: a circle for an icon alone, a pill with words, its sides half its height too. For buttons that float over a photo or a map. */
   shape?: ButtonShape;
-  /** With ghost and words: its words line up with the text above and below it; the padding hangs outside the line. Ignored on other types and on an icon alone. */
-  flush?: boolean;
+  /**
+   * With ghost and words: its words line up with the text above and below it; the padding hangs outside the line.
+   * `start` or `end`: that side only. With ghost and an icon alone: its drawing lines up with the edge beside it (a
+   * window's Close with the right end of its rows): pulled out by the room between its drawing and its own edge
+   * (14.17 for a medium Close: metrics.json `iconInk`); its square and its reach stay. Ignored on other types.
+   */
+  flush?: boolean | 'start' | 'end';
   /** An icon alone drawn at another size than its own 20 (16 on mini), in px. It keeps the set's own line and its square stays its size's. Ignored with a label. */
   iconSize?: number;
   /** Content to render inside the button: its words, a Badge. */
@@ -237,6 +242,10 @@ export default function Button({
   const reach = Math.max(0, (metrics.fingerTarget - m.height) / 2);
   // A round button's sides are half its height (metrics.json paddingXRound), as Button.scss's.
   const sides = shape === 'round' ? m.paddingXRound : m.paddingX;
+  // Flush (Button.scss): a ghost hangs out by its padding with words, by the room round its drawing for an icon alone
+  // (iconLook.ts, flushPull), on both sides or the one named.
+  const pull = flush && type === 'ghost' ? (iconOnly ? flushPull(size, icon, iconSize) : sides) : 0;
+  const hang: ViewStyle | null = pull ? (flush === 'start' ? { marginStart: -pull } : flush === 'end' ? { marginEnd: -pull } : { marginHorizontal: -pull }) : null;
   const holds = !!onHold && !disabled && !loading;
   const holdFor = holdTime ?? metrics.hold.time;
   const ring = useHoldRing(holds, holdFor);
@@ -270,14 +279,15 @@ export default function Button({
             borderRadius: radius,
             paddingHorizontal: iconOnly ? 0 : sides,
             ...(iconOnly ? { width: m.height } : null),
-            ...(flush && type === 'ghost' && !iconOnly ? { marginHorizontal: -sides } : null),
+            ...hang,
             backgroundColor: faced ? (hovered && !pressed ? bevel.faceHover ?? bevel.face : bevel.face) : fill,
             ...(bevel && bevelShadows ? { boxShadow: pressed ? bevelShadows.pressed : type === 'primary' ? bevelShadows.default : bevelShadows.raised } : null),
             opacity: disabled ? 0.5 : 1,
           },
           joined,
           // A keyboard's focus on the web (react-native-web): the accent ring, 2 out, as :focus-visible.
-          focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+          // A flush icon alone draws it inside its square: 2 out, it would leave the window it lines up with.
+          focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: pull && iconOnly ? -2 : 2 } as ViewStyle : null,
           style,
         ];
       } }

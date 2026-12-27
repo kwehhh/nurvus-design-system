@@ -137,7 +137,7 @@ export default function Modal({ visible = false, onClose, title, label, size = '
               { bar ? <TitleBarFill bar={ bar } /> : null }
               <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [typeStyle('title', width, fonts), { color: colors.text, flex: 1 }, bar ? [typeStyle('caption', width, fonts), face('ui', '600', fonts), { color: bar.text }] : null] }>{ title }</RNText>
               <TitleBarInk.Provider value={ bar?.text }>
-                <Button type="ghost" tone="muted" icon="close" accessibilityLabel="Close" onPress={ () => onClose?.() } />
+                <Button type="ghost" tone="muted" icon="close" flush={ bar ? undefined : 'end' } accessibilityLabel="Close" onPress={ () => onClose?.() } />
               </TitleBarInk.Provider>
             </View>
           ) : null }

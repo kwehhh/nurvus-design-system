@@ -94,7 +94,7 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  */
 // Sheet's sizes and its Close, copied from NURVUS's own file by machine (shared/sheetMetrics.json).
 const M = sheetMetrics;
-const CLOSE = sheetMetrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; label: string };
+const CLOSE = sheetMetrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; flush: 'end'; label: string };
 
 export default function Sheet({ visible = false, onClose, title, label, variant = 'modal', side = 'bottom', children, footer, id, style, ...restProps }: SheetProps) {
   const { colors, look: themeLook } = useNurvusTheme();
@@ -199,7 +199,7 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
           { heading || right ? (
             <View testID="nurvus-sheet-head" style={ { flexDirection: 'row', alignItems: 'center', gap: M.headGap, marginBottom: M.headBelow } }>
               { heading ?? <View style={ { flex: 1 } } /> }
-              <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
+              <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } flush={ CLOSE.flush } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
             </View>
           ) : null }
           { /* A hairline where what scrolls is cut, once it has scrolled (CutLine: the one rule, a Modal's too): it takes the
