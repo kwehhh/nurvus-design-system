@@ -176,9 +176,13 @@ export default function Select({
     maxWidth: screenWidth - POPUP_PADDING * 2,
     maxHeight: Math.min(360, room ?? 360),
     ...(up ? { top: Math.max(insets.top + POPUP_PADDING, at.y - POPUP_GAP - Math.min(tall, room ?? tall)) } : { top: at.y + at.height + POPUP_GAP }),
-    // align end: its right edge on the button's (its own width is not known until it is drawn: from the screen's right).
-    ...(align === 'end' ? { right: Math.max(0, screenWidth - (at.x + at.width)) } : { left: at.x }),
+    // Laid out from the screen's own side and moved to its button (`from`, below), not laid out at the button: a list
+    // laid out there is given only the room from the button to the screen's side, and would wrap a long option's
+    // words in that, where it has the whole screen less 8 at each side (maxWidth, above).
+    ...(align === 'end' ? { right: 0 } : { left: 0 }),
   } : {};
+  // Its left edge on the button's; align end: its right edge on the button's.
+  const from = at ? (align === 'end' ? -Math.max(0, screenWidth - (at.x + at.width)) : at.x) : 0;
 
   const drawOption = (option: SelectOption, index: number) => {
     const isPicked = index === selected;
@@ -206,9 +210,10 @@ export default function Select({
             <>
               { on ? <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, bottom: 0, left: 0, width: 2, backgroundColor: colors.accent } } /> : null }
               { renderOption ? renderOption(option, { selected: isPicked, active: on }) : (
-                <View style={ { flexDirection: 'column', minWidth: 0 } }>
-                  <RNText numberOfLines={ 1 } style={ [words, isPicked ? face('sans', '500', fonts) : null] }>{ option.label }</RNText>
-                  { option.description !== undefined ? <RNText numberOfLines={ 1 } style={ small }>{ option.description }</RNText> : null }
+                // No numberOfLines: in a list as wide as the screen allows, a long option goes onto a second line (the web's rule).
+                <View style={ { flexDirection: 'column', minWidth: 0, flexShrink: 1 } }>
+                  <RNText style={ [words, isPicked ? face('sans', '500', fonts) : null] }>{ option.label }</RNText>
+                  { option.description !== undefined ? <RNText style={ small }>{ option.description }</RNText> : null }
                 </View>
               ) }
               { isPicked ? (
@@ -263,7 +268,7 @@ export default function Select({
           style={ [
             place,
             { borderWidth: 1, borderColor: colors.border, borderRadius: 10, backgroundColor: colors.surface, boxShadow: '0 12px 32px rgba(0, 0, 0, 0.24)', overflow: 'hidden' },
-            { opacity: shown, transform: [{ translateX: shift }, { translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [-4, 0] }) }, { scale: shown.interpolate({ inputRange: [0, 1], outputRange: [0.98, 1] }) }] },
+            { opacity: shown, transform: [{ translateX: from + shift }, { translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [-4, 0] }) }, { scale: shown.interpolate({ inputRange: [0, 1], outputRange: [0.98, 1] }) }] },
           ] as StyleProp<ViewStyle> }
         >
           { /* The list's own height, uncut (its rows and the 1 edge at each end): what the flip and the room are worked out from. */ }

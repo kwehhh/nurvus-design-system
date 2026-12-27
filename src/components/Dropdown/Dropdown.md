@@ -129,7 +129,7 @@ The menu stays inside the window. There are three rules, and they need no prop:
 - **Flip.** Where under the button has no room for it, 8 from the foot of the window, and above has more, it opens above the button, 4 from it, and grows from the corner it hangs from there.
 - **Room.** Where it is taller than the side it took, it is cut to that side's room and scrolls, so its last action can still be reached. It is never cut under 120, about three rows.
 
-It is placed each time it opens, before it shows, so a button that has moved is taken as it is; and again when the window changes size while it is open. The 8 is the padding, [Tooltip](#/Components/Tooltip)'s own: the two share one rule (`src/popupFit.ts`, on `src/tooltipFit.ts`). Press the button to put four menus at the sides of the window, two under the header and two at the foot, then open each.
+It is placed each time it opens, before it shows, so a button that has moved is taken as it is; and again while it is open: when the window changes size, and as the page (or a box its button is in) scrolls, so a menu that opened under its button goes above it once the button nears the foot of the window. The 8 is the padding, [Tooltip](#/Components/Tooltip)'s own: the two share one rule (`src/popupFit.ts`, on `src/tooltipFit.ts`). Press the button to put four menus at the sides of the window, two under the header and two at the foot, then open each.
 ```jsx
 import { Button, Dropdown, Layout } from '@nurvus/ui';
 
@@ -210,4 +210,4 @@ document.getElementById('app').append(Layout({
 }));
 ```
 
-The window is what it is kept inside: a box that clips what passes it (`overflow: hidden`) still clips a menu, so give such a box the room. It is not placed again while the page scrolls under it: it stays with its button.
+The window is what it is kept inside: a box that clips what passes it (`overflow: hidden`) still clips a menu, so give such a box the room. While the page scrolls it stays with its button, and takes the side that has the room.

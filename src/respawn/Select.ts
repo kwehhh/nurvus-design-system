@@ -100,7 +100,7 @@ export default function Select(props: SelectProps): NurvusElement<HTMLDivElement
     };
     let unfollow = () => {};
     const setOpen = (next: boolean) => {
-      // Collisions: placed for where the button is now, before it shows; again when the window changes size.
+      // Collisions: placed for where the button is now, before it shows; again when the window changes size or the page scrolls.
       if (next !== open) {
         unfollow();
         if (next) { placePopup(root, listEl); unfollow = followWindow(root, listEl); } else unfollow = () => {};

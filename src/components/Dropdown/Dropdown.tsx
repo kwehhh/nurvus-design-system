@@ -68,7 +68,7 @@ export default function Dropdown({
     return () => document.removeEventListener('mousedown', away);
   }, [open]);
 
-  // Collisions: placed for where the button is now, before it shows; again when the window changes size while it is open.
+  // Collisions: placed for where the button is now, before it shows; again when the window changes size or the page scrolls while it is open.
   React.useEffect(() => (open ? followWindow(root.current, popup.current) : undefined), [open]);
 
   const show = (which: 'first' | 'last') => { placePopup(root.current, popup.current); pending.current = which; setOpen(true); };

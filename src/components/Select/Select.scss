@@ -92,7 +92,8 @@ $select-speed: 0.12s;
     min-width: 100%;
     // Set --nurvus-select-list-height to make the list taller or shorter.
     // Collisions (src/popup.ts): no taller than the room on the side it took (--popup-room), no wider than the window
-    // less 8 at each side (--popup-width); both are set only where the list would pass the window.
+    // less 8 at each side (--popup-width, where its long options wrap: data-wrap below); both are set only where the
+    // list would pass the window.
     max-height: min(var(--nurvus-select-list-height, 22.5rem), var(--popup-room, 100rem));
     max-width: var(--popup-width, none);
     overflow: auto;
@@ -107,9 +108,11 @@ $select-speed: 0.12s;
     // From 65% of its size, from the corner it hangs from; closed, this is where it leaves to, in the leaving time.
     transform: scale($motion-dropdown-show-from-scale);
     transform-origin: top left;
-    // Collisions: it moves along the window's width to stay 8 inside it. Its own property, so the growing is untouched.
-    translate: var(--popup-shift-x, 0px) 0;
-    transition: opacity $motion-dropdown-hide-duration $motion-dropdown-hide-easing, transform $motion-dropdown-hide-duration $motion-dropdown-hide-easing, visibility 0s $motion-dropdown-hide-duration;
+    // Collisions: open, it moves along the window's width to stay 8 inside it (below). Its own property, so the
+    // growing is untouched. Closed, the move is taken off once it has left: a hidden list still counts for how far a
+    // page scrolls sideways, and its last place may be past the window after its button has moved.
+    translate: 0px 0;
+    transition: opacity $motion-dropdown-hide-duration $motion-dropdown-hide-easing, transform $motion-dropdown-hide-duration $motion-dropdown-hide-easing, visibility 0s $motion-dropdown-hide-duration, translate 0s $motion-dropdown-hide-duration;
   }
 
   &[data-align="end"] .select-list { left: auto; right: 0; transform-origin: top right; }
@@ -123,7 +126,8 @@ $select-speed: 0.12s;
     opacity: 1;
     visibility: visible;
     transform: none;
-    transition: opacity $motion-dropdown-show-duration $motion-dropdown-show-easing, transform $motion-dropdown-show-duration $motion-dropdown-show-easing, visibility 0s 0s;
+    translate: var(--popup-shift-x, 0px) 0;
+    transition: opacity $motion-dropdown-show-duration $motion-dropdown-show-easing, transform $motion-dropdown-show-duration $motion-dropdown-show-easing, visibility 0s 0s, translate 0s 0s;
   }
 
   .select-group + .select-group,
@@ -189,11 +193,13 @@ $select-speed: 0.12s;
     min-width: 0;
   }
 
-  // In a list cut to the window's width, words that do not fit end in three dots.
-  .select-option-label,
-  .select-option-description {
-    overflow: hidden;
-    text-overflow: ellipsis;
+  // In a list cut to the window's width (src/popup.ts: data-wrap), an option's words go onto a second line, so every
+  // word of a choice can be read before it is picked; a word longer than the list breaks where it must. The list is
+  // then exactly that wide: by itself, a list whose words may wrap would shrink to its button's width.
+  .select-list[data-wrap] { width: var(--popup-width); }
+  .select-list[data-wrap] .select-option {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .select-option-description {

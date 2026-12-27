@@ -181,11 +181,11 @@ document.getElementById('app').append(Layout({
 ### Collisions
 The list stays inside the window, by [Dropdown](#/Components/Dropdown)'s rules, and they need no prop:
 
-- **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside. A list wider than the window is cut to the window's width less 8 at each side, and words that do not fit end in three dots.
+- **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside. A list wider than the window is kept to the window's width less 8 at each side, and an option that does not fit on one line goes onto a second: every word of a choice shows, since it is read before it is picked.
 - **Flip.** Where under the button has no room for it, 8 from the foot of the window, and above has more, it opens above the button, 4 from it.
 - **Room.** Where it is taller than the side it took, it is cut to that side's room, never under 120, and scrolls as a long list does.
 
-It is placed each time it opens, before it shows, and again when the window changes size while it is open. Press the button to put four selects at the sides of the window, two under the header and two at the foot, then open each.
+It is placed each time it opens, before it shows, and again while it is open: when the window changes size, and as the page (or a box its button is in) scrolls, so a list that opened under its button goes above it once the button nears the foot of the window. Press the button to put four selects at the sides of the window, two under the header and two at the foot, then open each. On a phone the third option is wider than the window, and takes two lines.
 ```jsx
 import { Button, Layout, Select } from '@nurvus/ui';
 
@@ -195,7 +195,7 @@ const Demo = () => {
   const options = [
     { value: 'none', label: 'Does not repeat' },
     { value: 'daily', label: 'Every day' },
-    { value: 'weekdays', label: 'Every weekday, Monday to Friday' },
+    { value: 'weekdays', label: 'Every weekday, Monday to Friday, but not on a public holiday' },
     { value: 'weekly', label: 'Every week' },
     { value: 'monthly', label: 'Every month' },
   ];
@@ -244,7 +244,7 @@ const spans = selects.map(([id, label, placeholder, align]) => spawn({
     options: [
       { value: 'none', label: 'Does not repeat' },
       { value: 'daily', label: 'Every day' },
-      { value: 'weekdays', label: 'Every weekday, Monday to Friday' },
+      { value: 'weekdays', label: 'Every weekday, Monday to Friday, but not on a public holiday' },
       { value: 'weekly', label: 'Every week' },
       { value: 'monthly', label: 'Every month' },
     ],
@@ -270,4 +270,4 @@ document.getElementById('app').append(Layout({
 }));
 ```
 
-The window is what it is kept inside: a box that clips what passes it (`overflow: hidden`) still clips a list, so give such a box the room. It is not placed again while the page scrolls under it: it stays with its button.
+The window is what it is kept inside: a box that clips what passes it (`overflow: hidden`) still clips a list, so give such a box the room. While the page scrolls it stays with its button, and takes the side that has the room.

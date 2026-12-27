@@ -95,7 +95,7 @@ export default function Select({
   const list = React.useRef<HTMLDivElement>(null);
   const optionId = (index: number) => `${id}-option-${index}`;
 
-  // Collisions: placed for where the button is now, before it shows; again when the window changes size while it is open.
+  // Collisions: placed for where the button is now, before it shows; again when the window changes size or the page scrolls while it is open.
   const setOpen = (next: boolean) => { if (next && !open) placePopup(root.current, list.current); setShown(next); };
   React.useEffect(() => (open ? followWindow(root.current, list.current) : undefined), [open]);
 

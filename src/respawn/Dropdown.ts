@@ -42,7 +42,7 @@ export default function Dropdown(props: DropdownProps): NurvusElement<HTMLDivEle
     let unfollow = () => {};
     const away = (event: MouseEvent) => { if (!root.contains(event.target as Node)) set(false); };
     function set(next: boolean, which?: 'first' | 'last', refocus = false) {
-      // Collisions: placed for where the button is now, before it shows; again when the window changes size.
+      // Collisions: placed for where the button is now, before it shows; again when the window changes size or the page scrolls.
       unfollow();
       if (next) { placePopup(root, popup); unfollow = followWindow(root, popup); } else unfollow = () => {};
       open = next;
