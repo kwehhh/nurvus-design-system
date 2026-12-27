@@ -67,7 +67,8 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'editable
 // TextField.scss and metrics.json (copied, never retyped): the label 14/20 at 500; the box 4 under it at the size's
 // height, 1px control edge (border-strong), the size's corners and sides (both half the height when round, one line
 // only), the page colour (surface when read only), the icon 16 muted, 8 between its parts; the words at the size's type,
-// 16 on a touch screen (iPhone zooms in on smaller). Focused: an accent edge with a second pixel inside it (danger when invalid). The
+// 16 on a touch screen (iPhone zooms in on smaller). Focused: an accent edge with a second pixel inside it (danger when invalid);
+// that ring is the input's own focus only, so with a keyboard on the button inside, the button alone is ringed (one ring, as the web's). The
 // button inside the end: square, 8 short of the height, as far in from the end as from the top, 6 corners (round when
 // the field is), muted, hovered 8% text, pressed 14%, the icon in the text colour for both; on a touch screen it reaches
 // 44. Under it, 4 down: the hint 12/16 muted, or the error in danger with its icon. Disabled: the box at half strength.

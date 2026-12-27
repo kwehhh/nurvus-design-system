@@ -66,6 +66,18 @@ $text-field-medium: map.get($text-field-sizes, "medium");
       border-color: var(--nv-accent);
       box-shadow: inset 0 0 0 1px var(--nv-accent);
     }
+
+    // One ring at a time. While a button inside the box has the keyboard's focus (the clear X, the eye, CopyField's
+    // copy, DateField's and TimeField's opener), the box goes back to the edge it has at rest and only the button is
+    // ringed: two accent rings 1px apart read as one thick smudge, and the ring is there to say which one control the
+    // keys are on. With the input focused, the box's ring shows as above. A browser without :has() keeps both rings.
+    &:has(> button:focus-visible) {
+      border-color: var(--nv-border-strong);
+      box-shadow: field();
+    }
+    @media (hover: hover) {
+      &:has(> button:focus-visible):hover { border-color: var(--nv-text-muted); }
+    }
   }
 
   .text-field-icon {
@@ -146,6 +158,8 @@ $text-field-medium: map.get($text-field-sizes, "medium");
   &[data-invalid] .text-field-box,
   &[data-invalid] .text-field-box:focus-within { border-color: var(--nv-danger); }
   &[data-invalid] .text-field-box:focus-within { box-shadow: inset 0 0 0 1px var(--nv-danger); }
+  // The button inside focused by the keyboard: an error keeps its danger edge, 1px, as at rest (one ring, above).
+  &[data-invalid] .text-field-box:has(> button:focus-visible) { border-color: var(--nv-danger); box-shadow: field(); }
 
   &[data-disabled] .text-field-box { opacity: $disabled-opacity; cursor: not-allowed; }
   &[data-disabled] .text-field-box:hover { border-color: var(--nv-border-strong); }
@@ -195,6 +209,11 @@ $text-field-medium: map.get($text-field-sizes, "medium");
       &:hover { border-color: var(--nv-border-strong); }
     }
     &:focus-within { border-color: var(--nv-accent); }
+    // The button inside focused by the keyboard: no box again, as at rest (one ring, above).
+    &:has(> button:focus-visible) { border-color: transparent; }
+    @media (hover: hover) {
+      &:has(> button:focus-visible):hover { border-color: var(--nv-border-strong); }
+    }
   }
 
   // Several lines: the box grows, the icon stays by the first line.

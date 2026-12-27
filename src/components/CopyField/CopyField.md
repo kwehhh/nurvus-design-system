@@ -1,4 +1,4 @@
-Something to copy, in a read-only field with the copy button inside its right end: a link to send, a code, an address. Use it wherever a value is there to be taken away, so every copy in an app looks and works the same. One press copies all of it, and the button says it worked.
+Something to copy, in a read-only field with the copy button inside its right end: a link to send, a code, an address. Use it wherever a value is there to be taken away, so every copy in an app looks and works the same. One press copies all of it, and the button says it worked. With the keyboard on the copy button, only the button shows a focus ring and the box keeps its resting edge, as any [TextField](#/Components/TextField)'s: one ring, on the one control the keys are on.
 
 ### A Link to Send
 Press the button: its icon turns to a check and its name to Copied for 1.5 seconds, then back. The words can still be selected by hand. `onCopy` is for the app's own part: a toast, a count.

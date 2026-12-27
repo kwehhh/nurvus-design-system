@@ -14,6 +14,8 @@ A read-only field (`readOnly`) holds a value to read or copy, not to change: a l
 
 The button inside the end (the password's eye, an `action`) answers as a ghost Button does: under the pointer the text's wash at 8%, pressed 14%, its icon in the text colour for both; on a disabled field, neither.
 
+**One focus ring at a time.** With the field focused, its edge turns accent and a second pixel inside makes the ring 2px. With the keyboard on the button inside it (Tab from the field to the clear X, the eye or the copy button), only that button is ringed, and the box goes back to the edge it has at rest: the plain edge, the danger edge on an error, none on a quiet field. A ring says which one control the keys are on; the box's ring round the button's, 1px apart, read as one thick edge and said two things were focused. [CopyField](#/Components/CopyField), DateField and TimeField draw the same box, so they follow it too.
+
 ### A Field, and What It Can Carry
 What a TextField can be, at a glance: a label, a placeholder and a hint; an icon; an error; a password, with its button inside; several lines; one to read, not change, with its copy button inside ([CopyField](#/Components/CopyField): a read-only TextField and that button, made once); a disabled one. Each has a section below, and so do its sizes, the round shape and a search box.
 ```jsx
