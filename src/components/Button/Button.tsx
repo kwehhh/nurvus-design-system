@@ -5,7 +5,7 @@ import Icon from '../Icon/Icon';
 import type { IconName } from '../../icons';
 import metrics from './metrics.json';
 import { iconAlone } from './iconAlone';
-import { iconLook, busyRingSize } from './iconLook';
+import { busyRingSize, flushPull, iconLook } from './iconLook';
 import { useHold } from './useHold';
 import './Button.scss';
 import { linkSpaceDown, linkSpaceUp } from '../../linkSpace';
@@ -42,9 +42,14 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
    * With ghost and words: its words line up with the text above and below it, as a word in that column would. The
    * padding stays, so the hover wash keeps its room, but hangs outside the line: a negative margin at each side the
    * size of that padding, as Radix Themes draws every ghost button. For a ghost under a label or in a column of text
-   * (a card's Change under Owner). Ignored on other types and on an icon alone.
+   * (a card's Change under Owner). `start` or `end`: that side only, for the last button of a row.
+   *
+   * With ghost and an icon alone: its drawing lines up with the edge beside it, as the eye reads it (a window's Close
+   * with the right end of the line and the rows under it). The button is pulled out by the room between its drawing
+   * and its own edge (14.17px for a medium Close: metrics.json `iconInk`); its square, its reach and its neighbours
+   * stay as they are, and its focus ring is drawn inside the square, so it never leaves the window. Ignored on other types.
    */
-  flush?: boolean;
+  flush?: boolean | 'start' | 'end';
   /**
    * An icon alone drawn at another size than its own 20 (16 on mini), in px: for an icon that is the control's whole
    * meaning in a bar. It keeps the set's own line and its square stays its size's, so the row and the finger keep
@@ -144,9 +149,12 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     ...(tone !== 'default' ? { 'data-tone': tone } : null),
     ...(shape !== 'default' ? { 'data-shape': shape } : null),
     ...(icon && iconAlone(children) ? { 'data-icon-only': '' } : null),
-    // Flush is a ghost's with words only (see `flush`).
-    ...(flush && type === 'ghost' && !(icon && iconAlone(children)) ? { 'data-flush': '' } : null),
+    // Flush is a ghost's (see `flush`): both sides (''), or the one named. An icon alone says how far, in rem.
+    ...(flush && type === 'ghost' ? { 'data-flush': flush === true ? '' : flush } : null),
   };
+  const flushStyle = flush && type === 'ghost' && icon && iconAlone(children)
+    ? { style: { '--nurvus-button-flush': `${+(flushPull(size, icon, iconSize) / 16).toFixed(4)}rem`, ...restProps.style } as React.CSSProperties }
+    : null;
   if (href !== undefined) {
     // A link drawn as a button. A link can't be disabled, so `disabled` is left off it. It takes Space as a button
     // does (linkSpace.ts): no page scroll, followed on release.
@@ -157,6 +165,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
         href={ href }
         ref={ ref as unknown as React.Ref<HTMLAnchorElement> }
         { ...(linkProps as React.AnchorHTMLAttributes<HTMLAnchorElement>) }
+        { ...flushStyle }
         onKeyDown={ (event: React.KeyboardEvent<HTMLAnchorElement>) => {
           onKeyDown?.(event as unknown as React.KeyboardEvent<HTMLButtonElement>);
           linkSpaceDown(event.nativeEvent, event.currentTarget);
@@ -187,6 +196,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       type={ htmlType }
       ref={ ref }
       { ...restProps }
+      { ...flushStyle }
       { ...busyProps }
       { ...hold }
     >

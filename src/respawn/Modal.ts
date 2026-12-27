@@ -87,7 +87,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
             className: 'modal-head',
             children: [
               Title({ level: 2, id: titleId, className: 'modal-title', children: title }),
-              Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => current.onClose?.() }),
+              Button({ type: 'ghost', tone: 'muted', icon: 'close', flush: 'end', 'aria-label': 'Close', onClick: () => current.onClose?.() }),
             ],
           }
           : null,

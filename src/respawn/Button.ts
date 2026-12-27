@@ -6,7 +6,7 @@ import Icon from './Icon';
 import type { IconName } from '../icons';
 import metrics from '../components/Button/metrics.json';
 import { iconAlone } from '../components/Button/iconAlone';
-import { iconLook, busyRingSize } from '../components/Button/iconLook';
+import { iconLook, busyRingSize, flushPull } from '../components/Button/iconLook';
 import { watchHold } from '../components/Button/holdDom';
 import '../components/Button/Button.scss';
 import { linkSpaceDown, linkSpaceUp } from '../linkSpace';
@@ -36,7 +36,7 @@ export interface ButtonProps extends ElementProps {
   /** An icon alone drawn at another size than its own 20 (16 on mini), in px; it keeps the set's own line, its square its size's. As the React Button. */
   iconSize?: number;
   /** With ghost and words: its words line up with the text around it; the padding hangs outside the line. As the React Button. */
-  flush?: boolean;
+  flush?: boolean | 'start' | 'end';
   /** Working: the button keeps its size, its words fade and a ring turns in their place; clicks are ignored; aria-busy. Not for a link. As the React Button. */
   loading?: boolean;
   /** A second action, when the button is held `holdTime` (1 s): a ring fills round it from 0.3 s, and letting go does not also click. A shortcut, never the only way. Not with href or loading. As the React Button. */
@@ -46,6 +46,11 @@ export interface ButtonProps extends ElementProps {
   /** Content to render inside the button. */
   children?: Child;
 }
+
+const flushStyle = (px: number, style: ElementProps['style']): ElementProps['style'] => {
+  const pull = `${+(px / 16).toFixed(4)}rem`;
+  return typeof style === 'string' ? `--nurvus-button-flush: ${pull}; ${style}` : { '--nurvus-button-flush': pull, ...style };
+};
 
 /** A `<button>`, or an `<a>` with href. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
@@ -63,9 +68,11 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
       ...(tone !== 'default' ? { 'data-tone': tone } : null),
       ...(shape !== 'default' ? { 'data-shape': shape } : null),
       ...(icon && iconAlone(children) ? { 'data-icon-only': '' } : null),
-      ...(flush && type === 'ghost' && !(icon && iconAlone(children)) ? { 'data-flush': '' } : null),
+      ...(flush && type === 'ghost' ? { 'data-flush': flush === true ? '' : flush } : null),
       ...(link ? { href } : { type: htmlType }),
       ...rest,
+      // A flush icon alone says how far it hangs out, in rem (iconLook.ts, flushPull), as the React Button.
+      ...(flush && type === 'ghost' && icon && iconAlone(children) ? { style: flushStyle(flushPull(size, icon, iconSize), rest.style) } : null),
       // A link drawn as a button takes Space as a button does (linkSpace.ts): no page scroll, followed on release.
       ...(link ? {
         onKeyDown: (event: KeyboardEvent, el: HTMLElement) => { (rest as { onKeyDown?: (e: KeyboardEvent, el: HTMLElement) => void }).onKeyDown?.(event, el); linkSpaceDown(event, el); },

@@ -108,6 +108,10 @@
       color: var(--nv-on-title-bar, var(--nv-text));
     }
 
+    // Its Close is flush at the end (Button › Flush): the drawn × ends where the modal's content does, the line under
+    // the head and the right end of its rows. In a title bar it stays inside the bar.
+    --nurvus-button-flush-on: calc(1 - var(--nv-title-bar-on, 0));
+
     // The Close (a ghost button) in a title bar: the bar's words too.
     .nurvus.button[data-type="ghost"] { color: var(--nv-on-title-bar, var(--nurvus-button-ink)); }
   }

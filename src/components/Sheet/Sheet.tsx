@@ -12,7 +12,7 @@ import metrics from './metrics.json';
 import './Sheet.scss';
 
 // The Close beside the title on every sheet: which Button it is, from metrics.json (the one copy).
-const CLOSE = metrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; label: string };
+const CLOSE = metrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; flush: 'end'; label: string };
 
 export type SheetVariant = 'modal' | 'action';
 export type SheetSide = 'bottom' | 'right';
@@ -118,7 +118,7 @@ export default function Sheet({
         { title || side === 'right' ? (
           <div className="sheet-head">
             { title ? <Title level={ 2 } id={ titleId } className="sheet-title">{ title }</Title> : <span /> }
-            <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } aria-label={ CLOSE.label } onClick={ () => onClose?.() } />
+            <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } flush={ CLOSE.flush } aria-label={ CLOSE.label } onClick={ () => onClose?.() } />
           </div>
         ) : null }
         <div className="sheet-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>

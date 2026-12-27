@@ -131,7 +131,7 @@ export default function Modal({
         { title ? (
           <div className="modal-head">
             <Title level={ 2 } id={ titleId } className="modal-title">{ title }</Title>
-            <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
+            <Button type="ghost" tone="muted" icon="close" flush="end" aria-label="Close" onClick={ () => onClose?.() } />
           </div>
         ) : null }
         <div className="modal-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>

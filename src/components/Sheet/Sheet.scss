@@ -86,6 +86,8 @@ $sheet-ease: $motion-sheet-move-easing;
 
   [data-side="right"][data-visible="true"] > & { transform: none; }
 
+  // Its Close is flush at the end (Button › Flush; metrics.json close): the drawn × ends where the sheet's content
+  // does, the line under the head and the right end of its rows.
   .sheet-head {
     display: flex;
     flex: none;

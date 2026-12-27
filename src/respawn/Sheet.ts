@@ -12,7 +12,7 @@ import { NurvusElement } from './update';
 import '../components/Sheet/Sheet.scss';
 
 // The Close beside the title on every sheet: which Button it is, from metrics.json (the one copy).
-const CLOSE = metrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; label: string };
+const CLOSE = metrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; flush: 'end'; label: string };
 
 export interface SheetProps extends ElementProps {
   /** Shows it (it rises), or hides it (it drops away). */
@@ -94,7 +94,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
           className: 'sheet-head',
           children: [
             title ? Title({ level: 2, id: titleId, className: 'sheet-title', children: title }) : { tag: 'span' },
-            Button({ type: CLOSE.type, tone: CLOSE.tone, size: CLOSE.size, icon: CLOSE.icon, 'aria-label': CLOSE.label, onClick: () => current.onClose?.() }),
+            Button({ type: CLOSE.type, tone: CLOSE.tone, size: CLOSE.size, icon: CLOSE.icon, flush: CLOSE.flush, 'aria-label': CLOSE.label, onClick: () => current.onClose?.() }),
           ],
         },
         body(children),
