@@ -108,6 +108,18 @@ export const COMPONENT_A11Y = {
       '4.1.2': 'Checked, not checked and mixed are the input\'s own states, so screen readers say them.',
     },
   },
+  Switch: {
+    meets: {
+      '1.3.1': 'A real <input type="checkbox" role="switch"> inside its <label>. With a hint, it is named by the label alone (aria-labelledby) and the hint is its description (aria-describedby), so each is heard once. With hideLabel the words are not drawn and still name it.',
+      '1.4.1': 'On and off differ by where the thumb sits, not by colour alone.',
+      '1.4.11': 'Off, the track is border-strong, checked at 3:1 against the page, and the thumb the page\'s colour, 3:1 on the track; on, the track is the accent\'s fill (3:1 against the page) and the thumb the colour for words on it.',
+      '2.1.1': 'Tab reaches it; Space and Enter switch it.',
+      '2.3.3': 'When the device asks for less motion the thumb does not slide: on and off change at once.',
+      '2.4.7': 'A 2px accent ring around the track on keyboard focus.',
+      '2.5.8': 'The whole row is the target; on a touch screen it is 44 tall.',
+      '4.1.2': 'Its role is switch and on and off are the input\'s own checked state, so screen readers say them.',
+    },
+  },
   Dropdown: {
     meets: {
       '1.4.3': TEXT_CONTRAST,

@@ -36,6 +36,7 @@ import './components/Text/Text.scss';
 import './components/Title/Title.scss';
 import './components/TextField/TextField.scss';
 import './components/Checkbox/Checkbox.scss';
+import './components/Switch/Switch.scss';
 import './components/Callout/Callout.scss';
 import './components/Timeline/Timeline.scss';
 import './components/Avatar/Avatar.scss';

@@ -113,8 +113,8 @@ const rem = (px) => (px === 0 ? '0' : `${+(px / 16).toFixed(4)}rem`);
 const kebab = (name) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 // Numbers that are not lengths: a weight, an icon's line on its 24 grid, a count of lines (Button's labelLines), the
 // current name's weight (LanguageSwitcher's currentWeight), how much the stage's colour dims what is out of view (ImageViewer's
-// minimapDim).
-const UNITLESS = new Set(['fontWeight', 'iconStroke', 'labelLines', 'currentWeight', 'minimapDim']);
+// minimapDim), a time in ms (Switch's slideMs).
+const UNITLESS = new Set(['fontWeight', 'iconStroke', 'labelLines', 'currentWeight', 'minimapDim', 'slideMs']);
 // A hairline stays its px at any text size (Tag's borderWidth), as a 1px border does in the SCSS.
 const PX = new Set(['borderWidth']);
 const value = (k, v) => (UNITLESS.has(k) ? v : PX.has(k) ? `${v}px` : rem(v));
@@ -125,7 +125,7 @@ const value = (k, v) => (UNITLESS.has(k) ? v : PX.has(k) ? `${v}px` : rem(v));
 // map.get($tag-sizes, "large", "variants", "code"). A part with one size has no sizes (LanguageSwitcher):
 // its top-level numbers only.
 const scssMap = (o) => `(${Object.entries(o).map(([k, v]) => (v && typeof v === 'object' ? `"${k}": ${scssMap(v)}` : `${kebab(k)}: ${value(k, v)}`)).join(', ')})`;
-const metricsScss = ['Button', 'Menu', 'TextField', 'Slider', 'Modal', 'Tag', 'LanguageSwitcher', 'ImageViewer', 'Sheet'].map((name) => {
+const metricsScss = ['Button', 'Menu', 'TextField', 'Slider', 'Modal', 'Tag', 'LanguageSwitcher', 'ImageViewer', 'Sheet', 'Switch'].map((name) => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/components', name, 'metrics.json'), 'utf8'));
   const prefix = kebab(name).replace(/^-/, '');
   const tops = Object.entries(m).filter(([k, v]) => typeof v === 'number').map(([k, v]) => `$${prefix}-${kebab(k)}: ${value(k, v)};\n`).join('');

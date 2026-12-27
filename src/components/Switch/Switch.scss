@@ -1,0 +1,111 @@
+@use "sass:math";
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+// Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
+@import "../../styles/metrics.scss";
+
+// A Checkbox's row with a switch where the box stands: a 32 by 20 track and its words, 8 apart.
+.#{$cls-prefix}.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: $switch-gap;
+  color: var(--nv-text);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  cursor: pointer;
+
+  // The real input, on top of the drawn track and as big as it: unseen, but it is what the keyboard, the screen
+  // reader and the click reach.
+  .switch-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: $switch-width;
+    height: $switch-height;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  // Off: the strong border's colour (3:1 on the page and a card in every theme), the thumb in the page's (3:1 on it).
+  .switch-track {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: $switch-width;
+    height: $switch-height;
+    // A pill stays round in every theme.
+    border-radius: math.div($switch-height, 2);
+    background: var(--nv-border-strong);
+    // Seen only where the system draws its own colours (forced colours take the fill away).
+    outline: 1px solid transparent;
+    outline-offset: -1px;
+    transition: background-color #{$switch-slide-ms}ms ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: $switch-inset;
+      left: $switch-inset;
+      width: $switch-thumb;
+      height: $switch-thumb;
+      border-radius: 50%;
+      background: var(--nv-bg);
+      transition: transform #{$switch-slide-ms}ms ease, background-color #{$switch-slide-ms}ms ease;
+    }
+  }
+
+  &:hover .switch-input:not(:checked) + .switch-track { background: var(--nv-text-muted); }
+
+  // On: the accent's fill, the thumb in the colour made for words on it, at the other end.
+  .switch-input:checked + .switch-track {
+    background: var(--nv-accent-fill);
+    &::after { transform: translateX($switch-travel); background: var(--nv-on-accent); }
+  }
+
+  .switch-input:focus-visible + .switch-track {
+    outline: 2px solid var(--nv-accent);
+    outline-offset: 2px;
+  }
+
+  .switch-text { display: flex; flex-direction: column; gap: $--space--4; }
+  .switch-hint { color: var(--nv-text-muted); font-size: var(--nv-type-hint-size); line-height: var(--nv-type-hint-line); }
+
+  // hideLabel: the switch alone. Its words are not drawn, and still name it and describe it.
+  &[data-hide-label] {
+    gap: 0;
+    .switch-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  &[data-disabled] { cursor: not-allowed; opacity: $disabled-opacity; }
+
+  // On a touch screen the row is 44 tall: 12 above and below the 20 track.
+  @media (pointer: coarse) {
+    padding: $--space--12 0;
+    .switch-input { top: $--space--12; }
+  }
+
+  // Less motion asked for: on and off change at once.
+  @media (prefers-reduced-motion: reduce) {
+    .switch-track,
+    .switch-track::after { transition: none; }
+  }
+
+  // The system's own colours: off, an outlined track with a solid thumb; on, the track filled.
+  @media (forced-colors: active) {
+    .switch-track { outline-color: CanvasText; }
+    .switch-track::after { background: CanvasText; }
+    .switch-input:checked + .switch-track { background: Highlight; forced-color-adjust: none; outline-color: Highlight; }
+    .switch-input:checked + .switch-track::after { background: HighlightText; forced-color-adjust: none; }
+    .switch-input:focus-visible + .switch-track { outline: 2px solid Highlight; }
+  }
+}

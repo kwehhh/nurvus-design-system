@@ -83,6 +83,8 @@ export { default as TextField } from './components/TextField/TextField';
 export type { TextFieldProps, TextFieldSize, TextFieldShape, TextFieldVariant, TextFieldAction } from './components/TextField/TextField';
 export { default as Checkbox } from './components/Checkbox/Checkbox';
 export type { CheckboxProps } from './components/Checkbox/Checkbox';
+export { default as Switch } from './components/Switch/Switch';
+export type { SwitchProps } from './components/Switch/Switch';
 export { default as Callout, CALLOUT_ICON } from './components/Callout/Callout';
 export type { CalloutProps, CalloutTone } from './components/Callout/Callout';
 export { default as Timeline } from './components/Timeline/Timeline';
