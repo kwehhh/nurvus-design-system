@@ -6,9 +6,10 @@
    "parts": []
   },
   "2": {
-   "uses": 7,
+   "uses": 8,
    "parts": [
     "BarList",
+    "Button",
     "Dropdown",
     "Menu",
     "Panel",
@@ -91,7 +92,7 @@
    ]
   },
   "12": {
-   "uses": 44,
+   "uses": 45,
    "parts": [
     "BarList",
     "Callout",
@@ -114,6 +115,7 @@
     "SunburstChart",
     "Switch",
     "Table",
+    "TextField",
     "TimeField",
     "Timeline",
     "ToastHost",
