@@ -434,6 +434,32 @@ function TipSwitch({ L, id }) {
   return <L.Tooltip id={ id } content="Your account" disabled={ open }><L.Button type="secondary" { ...press }>Account</L.Button></L.Tooltip>;
 }
 
+/**
+ * A thread drawn again and again (a list that polls, a field typed in beside it). What an entry holds must be put up
+ * once and kept: Counted writes how many times it was put up. Its third entry is something that happened with a box
+ * under it; its fourth, something that happened with nothing more to say.
+ */
+function Counted() {
+  const [times, setTimes] = React.useState(0);
+  React.useEffect(() => { window.__nvPutUp = (window.__nvPutUp || 0) + 1; setTimes(window.__nvPutUp); }, []);
+  return <View testID="own-timeline-held" style={ { height: 30 } }><Native.Text>{ 'Put up ' + times }</Native.Text></View>;
+}
+function ThreadAgain() {
+  const [n, setN] = React.useState(0);
+  return (
+    <div style={ { width: 420 } }>
+      <Native.Button type="secondary" onPress={ () => setN(n + 1) }>{ 'Draw again ' + n }</Native.Button>
+      <Native.Timeline now={ AT } variant="thread" stacked={ false } entries={ [
+        { id: 'a', date: new Date(2026, 11, 16, 9, 12), author: 'Dana Whitfield', title: <Counted />, testID: 'own-timeline-entry' },
+        { id: 'b', date: new Date(2026, 11, 16, 9, 20), author: 'You', marked: true, title: 'On it.' },
+        { id: 'c', date: new Date(2026, 11, 16, 9, 30), author: 'You · Photos sent', event: true, title: <View testID="own-timeline-under" style={ { height: 40, width: 80 } } />, testID: 'own-timeline-event-box' },
+        { id: 'd', date: new Date(2026, 11, 16, 9, 40), author: 'Dana Whitfield · Run approved', event: true, title: null, testID: 'own-timeline-event-bare' },
+        { id: 'e', date: new Date(2026, 11, 16, 9, 50), author: 'Dana Whitfield', title: 'Thank you.' },
+      ] } />
+    </div>
+  );
+}
+
 const RING = 'rgb(1, 2, 3)';
 const held = <View testID="held" style={ { width: 20, height: 20 } } />;
 const OWN_CASES = [
@@ -483,6 +509,18 @@ const OWN_CASES = [
   ['heatmap: native, 662 wide', <div style={ { width: 662 } }><Native.Heatmap locale="en-US" month="2026-12" today="2026-12-17" marks={ BUSY } total={ due } emptyLabel="nothing due" /></div>],
   ['heatmap: native, 320 wide', <div style={ { width: 320 } }><Native.Heatmap locale="en-US" month="2026-12" today="2026-12-17" marks={ BUSY } total={ due } emptyLabel="nothing due" /></div>],
   ['heatmap: web, 662 wide', <div style={ { width: 662 } }><Web.Heatmap locale="en-US" month="2026-12" today="2026-12-17" marks={ BUSY } total={ due } emptyLabel="nothing due" /></div>],
+  // A thread keeps what its entries hold when it is drawn again; an entry can be named and found; something that happened
+  // can hold a box under its line, or nothing; and a thread can say the time goes over who whatever the window's width.
+  ['timeline: native, drawn again', <ThreadAgain />],
+  ['timeline: native, stacked in a wide window', <div style={ { width: 420 } }><Native.Timeline now={ AT } variant="thread" stacked entries={ THREAD.slice(0, 2) } /></div>],
+  ['timeline: native, the window decides', <div style={ { width: 420 } }><Native.Timeline now={ AT } variant="thread" entries={ THREAD.slice(0, 2) } /></div>],
+  ['timeline: web, stacked in a wide window', <div style={ { width: 420 } }><Web.Timeline now={ AT } variant="thread" stacked entries={ THREAD.slice(0, 2) } /></div>],
+  ['timeline: web, the window decides', <div style={ { width: 420 } }><Web.Timeline now={ AT } variant="thread" entries={ THREAD.slice(0, 2) } /></div>],
+  // A Calendar's header takes something of the app's between the month's name and the two buttons; the name stays one line.
+  ['calendar: native, a switch in its header', <Native.Calendar style={ { width: 300 } } locale="en-US" view="month" month="2026-09" today="2026-12-17" headerExtra={ <View testID="own-calendar-extra" style={ { width: 170, height: 32 } } /> } />],
+  ['calendar: web, a switch in its header', <Web.Calendar style={ { width: 300 } } locale="en-US" view="month" month="2026-09" today="2026-12-17" headerExtra={ <span data-testid="own-calendar-extra" style={ { flex: 'none', width: 170, height: 32 } } /> } />],
+  // An Icon takes a View's props on the box round its drawing.
+  ['icon: native, named for a test', <Native.Icon name="calendar" testID="own-icon" />],
   ['heatmap: web, 320 wide', <div style={ { width: 320 } }><Web.Heatmap locale="en-US" month="2026-12" today="2026-12-17" marks={ BUSY } total={ due } emptyLabel="nothing due" /></div>],
 ];
 
