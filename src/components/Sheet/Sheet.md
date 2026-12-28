@@ -7,6 +7,8 @@ A panel that rises from the foot of the screen over the page (or, with `side="ri
 ### A Short Task
 It is a modal dialog: focus moves into it, Tab stays inside, its Close (beside its title), Esc or a click on the page behind closes it, and focus goes back to the button that opened it. The Close is there because Esc and a click behind can't be seen, and a phone has neither ([Patterns → Actions](#/Patterns/Actions), rule 8). The page behind stops scrolling. A tall one scrolls inside, from edge to edge of the sheet with its content 16 in, so a focus ring or a row's hover fill by the side is never cut off.
 
+**The phone's keyboard (React Native).** A sheet that asks for typing stands on the keyboard, its footer's buttons with it, in at most 92% of the room left above: a sheet at the foot of the screen would have its buttons under the keys. A press on a button inside it presses at once, without first putting the keyboard away. While the keyboard is up, a press on the page behind puts the keyboard away and leaves the sheet open: closing it there would lose what was typed to a tap meant to see the page. In a browser the browser moves its own window for its keyboard.
+
 Its buttons go in its `footer`: the way out on the left, the action on the right, sharing the width, each at least its own width (stacked when they don't fit side by side: Two That Don't Fit Side by Side, below), pinned under a hairline while the rest scrolls, so both stay in reach with the keyboard up too ([Patterns → Actions](#/Patterns/Actions)). The sheet's 48 under its content becomes 16 under the buttons, as at the sides.
 ```jsx
 import React from 'react';

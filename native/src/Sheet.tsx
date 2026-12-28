@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Modal, PanResponder, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type PanResponderGestureState, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Keyboard, KeyboardAvoidingView, Modal, PanResponder, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type PanResponderGestureState, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Button from './Button';
 import CutLine from './CutLine';
@@ -84,6 +84,29 @@ export const sheetOwnDrag = {
   onTouchCancel: () => { ownDrag = false; },
 };
 
+// The phone's keyboard (a sheet that asks for typing: a note, a reason). Three things, all inside the Modal, which is a
+// window of its own that a screen's own avoiding view cannot reach:
+// - the sheet stands on the keyboard, its footer's buttons with it (KeyboardAvoidingView, by padding on iPhone and
+//   Android alike: an edge-to-edge Android window no longer resizes for the keyboard), and is at most 92% of the room
+//   left above it, so its head never leaves the screen;
+// - a press on a button in what scrolls presses it at once, the keyboard up (keyboardShouldPersistTaps="handled"): the
+//   first press would only put the keyboard away;
+// - while the keyboard is up, a press on the page behind puts it away and does not close the sheet: closing it there
+//   would lose what was typed to a tap meant to see the page.
+// A browser moves its own window for its keyboard and tells no height: none of this does anything on the web.
+/** How tall the keyboard stands, 0 when it is away. */
+function useKeyboardHeight(): number {
+  const [tall, setTall] = useState(0);
+  useEffect(() => {
+    if (Platform.OS === 'web') return undefined;
+    // iPhone says before it moves (the sheet rises with it); Android only once it has.
+    const up = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow', (e) => setTall(e.endCoordinates?.height ?? 0));
+    const down = Keyboard.addListener(Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide', () => setTall(0));
+    return () => { up.remove(); down.remove(); };
+  }, []);
+  return tall;
+}
+
 const swipes = (g: PanResponderGestureState, fromBody: boolean) => Math.abs(g.dy) > DRAG.startPx && Math.abs(g.dy) > Math.abs(g.dx) && (g.dy > 0 || !fromBody);
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
 
@@ -93,6 +116,8 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * write a note. A modal: screen readers stay inside it, and a press on the
  * page behind, the back button (Android), Esc (the web) or the escape gesture
  * (iOS) closes it. On a wide screen it stays at the foot, up to 640 wide.
+ * With the phone's keyboard up it stands on the keyboard, its footer in reach,
+ * and a press on the page behind puts the keyboard away first.
  * side="right": down the window's right edge instead, its whole height, with a
  * Close. Reads the phone's insets from react-native-safe-area-context's
  * SafeAreaProvider (an Expo app has one); without it, none.
@@ -107,6 +132,11 @@ export default function Sheet({ visible = false, onClose,
   const fonts = useNurvusFonts();
   const { width, height } = useWindowDimensions();
   const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
+  // The keyboard's height while it is up: the sheet stands on it, in the room left above it.
+  const keys = useKeyboardHeight();
+  const room = height - keys;
+  // The room under it for the phone's home bar: none while it stands on the keyboard, which covers the bar.
+  const under = keys > 0 ? 0 : insets.bottom;
   const [mounted, setMounted] = useState(visible);
   // Whether what it holds has scrolled: then a hairline shows where it is cut (as the web Sheet's).
   const [scrolled, setScrolled] = useState(false);
@@ -118,8 +148,9 @@ export default function Sheet({ visible = false, onClose,
   const still = useRef(false);
   const at = useRef(0); // where the swipe has it
   const parts = useRef({ body: 0, foot: 0 }); // the tops of what scrolls and of the footer (0: none), in the sheet
-  const live = useRef({ visible, onClose, tall, side, high: height });
-  live.current = { visible, onClose, tall, side, high: height };
+  const live = useRef({ visible, onClose, tall, side, high: room });
+  // `high`: where its foot stands, the keyboard's top while that is up.
+  live.current = { visible, onClose, tall, side, high: room };
   // The newest onClosed, read when the closing ends.
   const closed = useRef(onClosed);
   closed.current = onClosed;
@@ -182,7 +213,7 @@ export default function Sheet({ visible = false, onClose,
     // The Modal is the dialog (on the web, react-native-web draws it as role="dialog", aria-modal, and closes it on Esc):
     // it carries the name. Over the whole screen, the phone's bars too, so the insets below are the screen's.
     <Modal visible={ mounted } transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={ () => onClose?.() } aria-label={ named }>
-      <View style={ [{ flex: 1 }, right ? { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'stretch' } : { justifyContent: 'flex-end', alignItems: 'center' }] }>
+      <KeyboardAvoidingView testID="nurvus-sheet-keyboard" behavior="padding" style={ [{ flex: 1 }, right ? { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'stretch' } : { justifyContent: 'flex-end', alignItems: 'center' }] }>
         <Animated.View
           id={ id }
           testID="nurvus-sheet"
@@ -195,8 +226,8 @@ export default function Sheet({ visible = false, onClose,
           style={ [
             { zIndex: 1, width: '100%', backgroundColor: colors.bg, borderColor: colors.border, borderWidth: 1, boxShadow: shadows.xl, transform: [move] } as ViewStyle,
             right
-              ? { maxWidth: M.sideMaxWidth, height: '100%', paddingTop: M.sidePadding + insets.top, paddingHorizontal: M.sidePadding, paddingBottom: footer ? M.sidePadding + insets.bottom : 0, borderRightWidth: 0, borderTopLeftRadius: corner(M.radius, themeLook), borderBottomLeftRadius: corner(M.radius, themeLook) }
-              : { maxWidth: M.maxWidth, maxHeight: height * 0.92, paddingTop: M.paddingTop, paddingHorizontal: M.paddingX, paddingBottom: footer ? M.footerBelow + insets.bottom : 0, borderBottomWidth: 0, borderTopLeftRadius: corner(M.radius, themeLook), borderTopRightRadius: corner(M.radius, themeLook) },
+              ? { maxWidth: M.sideMaxWidth, height: '100%', paddingTop: M.sidePadding + insets.top, paddingHorizontal: M.sidePadding, paddingBottom: footer ? M.sidePadding + under : 0, borderRightWidth: 0, borderTopLeftRadius: corner(M.radius, themeLook), borderBottomLeftRadius: corner(M.radius, themeLook) }
+              : { maxWidth: M.maxWidth, maxHeight: room * 0.92, paddingTop: M.paddingTop, paddingHorizontal: M.paddingX, paddingBottom: footer ? M.footerBelow + under : 0, borderBottomWidth: 0, borderTopLeftRadius: corner(M.radius, themeLook), borderTopRightRadius: corner(M.radius, themeLook) },
             style,
           ] }
           { ...restProps }
@@ -219,7 +250,7 @@ export default function Sheet({ visible = false, onClose,
           <CutLine testID="nurvus-sheet-line" shown={ scrolled } style={ { marginTop: -M.headBelow } } />
           { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
           { /* A swipe from here too, once it is scrolled to its top: so scrolling a long list never closes it. */ }
-          <ScrollView onLayout={ (e) => { parts.current.body = e.nativeEvent.layout.y; } } onScroll={ (e) => { scrollY.current = e.nativeEvent.contentOffset.y; setScrolled(e.nativeEvent.contentOffset.y > 0); } } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: M.headBelow - 1, paddingBottom: footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + insets.bottom } }>{ children }</ScrollView>
+          <ScrollView keyboardShouldPersistTaps="handled" onLayout={ (e) => { parts.current.body = e.nativeEvent.layout.y; } } onScroll={ (e) => { scrollY.current = e.nativeEvent.contentOffset.y; setScrolled(e.nativeEvent.contentOffset.y > 0); } } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: M.headBelow - 1, paddingBottom: footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + under } }>{ children }</ScrollView>
           { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width, or stack when they don't fit (footer.tsx). */ }
           { footer ? (
             <Footer testID="nurvus-sheet-footer" onLayout={ (e) => { parts.current.foot = e.nativeEvent.layout.y; } } footer={ footer } gap={ M.footerGap } pad={ M.paddingX } style={ { marginHorizontal: -M.paddingX, paddingHorizontal: M.paddingX, paddingTop: M.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
@@ -229,10 +260,11 @@ export default function Sheet({ visible = false, onClose,
         </Animated.View>
         { /* The dimmed page behind, after the sheet in the page (drawn under it), so focus lands on the sheet first. */ }
         <Animated.View style={ { zIndex: 0, pointerEvents: visible ? 'auto' : 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: dim } }>
-          { /* Not a stop for the keyboard or a screen reader: Esc, the back button or the escape gesture close it there. */ }
-          <Pressable accessible={ false } focusable={ false } importantForAccessibility="no" onPress={ () => onClose?.() } style={ { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.3)' } } />
+          { /* Not a stop for the keyboard or a screen reader: Esc, the back button or the escape gesture close it there.
+             While the phone's keyboard is up, a press here puts it away and leaves the sheet open. */ }
+          <Pressable accessible={ false } focusable={ false } importantForAccessibility="no" onPress={ () => { if (keys > 0) Keyboard.dismiss(); else onClose?.(); } } style={ { flex: 1, backgroundColor: 'rgba(0, 0, 0, 0.3)' } } />
         </Animated.View>
-      </View>
+      </KeyboardAvoidingView>
     </Modal>
   );
 }
