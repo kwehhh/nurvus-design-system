@@ -35,13 +35,15 @@ export interface TimelineProps extends ElementProps {
   formatDate?: (date: Date, now: number) => Child;
   /** A thread: writes a day's name. Defaults to "Saturday, December 5". */
   formatDay?: (date: Date, now: number) => string;
+  /** A thread: the time over who (`true`) or at the end of who's line (`false`). Left out, the window decides: over, to 40em wide. */
+  stacked?: boolean;
   /** The time "ago" counts from, in ms. Defaults to now. */
   now?: number;
 }
 
 /** Dated entries along a line: a feed, newest first, or a thread, oldest first. Same markup as the React Timeline. */
 export default function Timeline(props: TimelineProps): NurvusElement<HTMLDivElement, TimelineProps> {
-  return updatable(({ entries, variant = 'feed', moreHref, moreLabel = 'View all', formatDate, formatDay = dayLabel, now, className, ...rest }: TimelineProps) => {
+  return updatable(({ entries, variant = 'feed', moreHref, moreLabel = 'View all', formatDate, formatDay = dayLabel, stacked, now, className, ...rest }: TimelineProps) => {
     const at = now ?? Date.now();
     const thread = variant === 'thread';
     const write = formatDate ?? (thread ? timeOfDay : relativeDate);
@@ -50,6 +52,7 @@ export default function Timeline(props: TimelineProps): NurvusElement<HTMLDivEle
       ...rest,
       className: classNames(className, 'timeline', CONSTANT.CLASS_PREFIX),
       'data-variant': thread ? 'thread' : undefined,
+      'data-stacked': thread && stacked !== undefined ? String(stacked) : undefined,
       children: [
         {
           tag: 'ol',

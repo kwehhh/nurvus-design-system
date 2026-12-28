@@ -1,6 +1,15 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 
+// A thread's entry with the time over who.
+@mixin timeline-stacked {
+  .timeline-head { flex-direction: column; align-items: flex-start; gap: 0; }
+  .timeline-date { order: -1; }
+
+  // An event is two lines here (the time, then who and what happened): a day's last keeps its line beside them.
+  .timeline-entry[data-last][data-event] > .timeline-item::after { content: ""; }
+}
+
 // Dated entries on a line. The dots sit in a 24 column at the left, centred on
 // the 20 line of the date; the line runs down their middle from the first dot
 // to the end, past the "View all" link. Both are drawn: nothing to read.
@@ -174,13 +183,12 @@
 
     .timeline-date { flex: none; white-space: nowrap; }
 
-    // On a phone the time goes above who, so a long name keeps the width.
+    // On a phone the time goes above who, so a long name keeps the width. The window decides (to 40em) unless the
+    // thread says: data-stacked="true" where its own column is narrow in a wide window, "false" where it is wide.
     @media (max-width: 40em) {
-      .timeline-head { flex-direction: column; align-items: flex-start; gap: 0; }
-      .timeline-date { order: -1; }
-
-      // An event is two lines here (the time, then who and what happened): a day's last keeps its line beside them.
-      .timeline-entry[data-last][data-event] > .timeline-item::after { content: ""; }
+      &:not([data-stacked="false"]) { @include timeline-stacked; }
     }
+
+    &[data-stacked="true"] { @include timeline-stacked; }
   }
 }

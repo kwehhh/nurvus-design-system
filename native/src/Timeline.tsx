@@ -1,5 +1,5 @@
 import React from 'react';
-import { Linking, Platform, Pressable, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { Linking, Platform, Pressable, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type LayoutChangeEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import Icon from './Icon';
 import { dayLabel, longDate, relativeDate, threadDays, timeOfDay, toDate, type TimelineDate } from './shared/timeline';
 import { InText } from './Text';
@@ -26,6 +26,10 @@ export interface TimelineEntry {
   event?: boolean;
   /** A thread: the accent dot, for the reader's own entry or one that is new to them. */
   marked?: boolean;
+  /** Names the entry's own box (its list item), to find it in a test. */
+  testID?: string;
+  /** Called with where the entry's own box is, to scroll to one entry. Nothing drawn changes. */
+  onLayout?: (event: LayoutChangeEvent) => void;
 }
 
 export interface TimelineProps extends Omit<ViewProps, 'children' | 'style'> {
@@ -41,6 +45,11 @@ export interface TimelineProps extends Omit<ViewProps, 'children' | 'style'> {
   formatDate?: (date: Date, now: number) => React.ReactNode;
   /** A thread: writes a day's name. Defaults to "Saturday, December 5". */
   formatDay?: (date: Date, now: number) => string;
+  /**
+   * A thread: the time over who (`true`) or at the end of who's line (`false`). Left out, the window decides: over, to
+   * 640 wide. Say it where the thread's own column is narrow in a wide window, or wide in a narrow one.
+   */
+  stacked?: boolean;
   /** The time "ago" counts from, in ms. Defaults to now. */
   now?: number;
   /**
@@ -69,6 +78,27 @@ const ago = (date: Date, now: number): string => {
 
 const words = (node: React.ReactNode): node is string | number => typeof node === 'string' || typeof node === 'number';
 
+/**
+ * Declared here, not inside Timeline: a part made anew on each draw is a new part to React, which would take down and
+ * put back everything an entry holds (a photo grid, a field with words in it) each time the list is drawn again.
+ */
+/** An entry's words: in the type given; a link when it has an href. Anything that is not words is drawn as it is. */
+const Title = ({ entry, type, go, ring }: { entry: TimelineEntry; type: TextStyle; go: (href: string) => (event: GestureResponderEvent) => void; ring: ViewStyle }) => {
+  const [lit, setLit] = React.useState(false);
+  const [focused, setFocused] = React.useState(false);
+  if (!entry.href) return words(entry.title) ? <RNText style={ type }>{ entry.title }</RNText> : <InText.Provider value={ false }>{ entry.title }</InText.Provider>;
+  const link = {
+    role: 'link', href: entry.href, onPress: go(entry.href),
+    onHoverIn: () => setLit(true), onHoverOut: () => setLit(false), onMouseEnter: () => setLit(true), onMouseLeave: () => setLit(false),
+    onFocus: (event: { target?: { matches?: (selector: string) => boolean } }) => { let keys = true; try { keys = event.target?.matches?.(':focus-visible') ?? true; } catch { keys = true; } setFocused(keys); },
+    onBlur: () => setFocused(false),
+  } as object;
+  return words(entry.title)
+    ? <RNText { ...link } style={ [type, lit ? { textDecorationLine: 'underline' } : null, focused ? ring as TextStyle : null] }>{ entry.title }</RNText>
+    : <Pressable { ...link } style={ focused ? ring : null }>{ entry.title }</Pressable>;
+};
+
+
 // Timeline.scss. A feed: the entries 24 in from the start, 16 apart; each its date (14/20, muted) 4 over its words
 // (16/24); a 10 dot in border-strong on the date's line, and one hairline down the dots' middle from the first to the
 // list's end, past the link to the whole list (14/20, muted, an arrow of 16 after it, 16 under the list).
@@ -85,14 +115,14 @@ const words = (node: React.ReactNode): node is string | number => typeof node ==
  * then who and the time on one line and what they said under it, the reader's own in the accent. Screen readers
  * hear a list; the line and the dots are drawn, nothing to read.
  */
-export default function Timeline({ entries, variant = 'feed', moreHref, moreLabel = 'View all', formatDate, formatDay = dayLabel, now, onNavigate, style, ...restProps }: TimelineProps) {
+export default function Timeline({ entries, variant = 'feed', moreHref, moreLabel = 'View all', formatDate, formatDay = dayLabel, stacked, now, onNavigate, style, ...restProps }: TimelineProps) {
   const { colors, look } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
   const web = Platform.OS === 'web';
   const at = now ?? Date.now();
   const thread = variant === 'thread';
-  const phone = width <= 640;
+  const phone = stacked ?? width <= 640;
   const write = formatDate ?? (thread ? timeOfDay : ago);
   const days = thread ? threadDays(entries.map((e) => e.date)) : [];
   const small: TextStyle = { ...face('sans', '400', fonts), fontSize: 14, lineHeight: 20, color: colors['text-muted'] };
@@ -110,23 +140,8 @@ export default function Timeline({ entries, variant = 'feed', moreHref, moreLabe
     });
   };
 
-  /** An entry's words: in the type given; a link when it has an href. Anything that is not words is drawn as it is. */
-  const Title = ({ entry, type }: { entry: TimelineEntry; type: TextStyle }) => {
-    const [lit, setLit] = React.useState(false);
-    const [focused, setFocused] = React.useState(false);
-    if (!entry.href) return words(entry.title) ? <RNText style={ type }>{ entry.title }</RNText> : <InText.Provider value={ false }>{ entry.title }</InText.Provider>;
-    const link = {
-      role: 'link', href: entry.href, onPress: go(entry.href),
-      onHoverIn: () => setLit(true), onHoverOut: () => setLit(false), onMouseEnter: () => setLit(true), onMouseLeave: () => setLit(false),
-      onFocus: (event: { target?: { matches?: (selector: string) => boolean } }) => { let keys = true; try { keys = event.target?.matches?.(':focus-visible') ?? true; } catch { keys = true; } setFocused(keys); },
-      onBlur: () => setFocused(false),
-    } as object;
-    return words(entry.title)
-      ? <RNText { ...link } style={ [type, lit ? { textDecorationLine: 'underline' } : null, focused ? ring as TextStyle : null] }>{ entry.title }</RNText>
-      : <Pressable { ...link } style={ focused ? ring : null }>{ entry.title }</Pressable>;
-  };
-
-  const When = ({ entry }: { entry: TimelineEntry }) => {
+  // A plain function, not a part: nothing of its own to keep, and nothing to take down when the list is drawn again.
+  const when = (entry: TimelineEntry) => {
     const d = toDate(entry.date);
     const said = d ? write(d, at) : String(entry.date);
     // The exact date, which the web shows as the time's title, is what a screen reader hears.
@@ -140,10 +155,10 @@ export default function Timeline({ entries, variant = 'feed', moreHref, moreLabe
         { entries.map((entry, i) => {
           if (!thread) {
             return (
-              <View key={ entry.id ?? i } role="listitem" style={ { gap: 4 } }>
+              <View key={ entry.id ?? i } role="listitem" testID={ entry.testID } onLayout={ entry.onLayout } style={ { gap: 4 } }>
                 <View style={ { position: 'absolute', top: 5, left: -24, width: 10, height: 10, borderRadius: 5, backgroundColor: colors['border-strong'] } } />
-                <When entry={ entry } />
-                <Title entry={ entry } type={ body } />
+                { when(entry) }
+                <Title entry={ entry } type={ body } go={ go } ring={ ring } />
               </View>
             );
           }
@@ -155,7 +170,7 @@ export default function Timeline({ entries, variant = 'feed', moreHref, moreLabe
           const foot = event ? 16 : 24;
           const drawn = !(day.ends && event && !phone);
           return (
-            <View key={ entry.id ?? i } role="listitem">
+            <View key={ entry.id ?? i } role="listitem" testID={ entry.testID } onLayout={ entry.onLayout }>
               { day.starts && d ? (
                 <View accessible role="separator" aria-label={ formatDay(d, at) } style={ { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: i ? 16 : 0, marginBottom: 16 } }>
                   <RNText aria-hidden style={ [small, face('sans', '500', fonts), { flexShrink: 0 }] }>{ formatDay(d, at) }</RNText>
@@ -169,17 +184,17 @@ export default function Timeline({ entries, variant = 'feed', moreHref, moreLabe
                   { words(entry.author) || entry.author == null ? (
                     <RNText style={ [small, phone ? null : { flex: 1, minWidth: 0 }] }>
                       { entry.author }
-                      { event ? <>{ entry.author ? ' · ' : null }{ words(entry.title) || entry.href ? <Title entry={ entry } type={ small } /> : null }</> : null }
+                      { event && (words(entry.title) || entry.href) ? <>{ entry.author ? ' · ' : null }{ <Title entry={ entry } type={ small } go={ go } ring={ ring } /> }</> : null }
                     </RNText>
                   ) : (
                     <View style={ [{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }, phone ? null : { flex: 1, minWidth: 0 }] }>
                       { entry.author }
-                      { event ? <><RNText style={ small }>{ ' · ' }</RNText><Title entry={ entry } type={ small } /></> : null }
+                      { event ? <><RNText style={ small }>{ ' · ' }</RNText><Title entry={ entry } type={ small } go={ go } ring={ ring } /></> : null }
                     </View>
                   ) }
-                  <When entry={ entry } />
+                  { when(entry) }
                 </View>
-                { event ? ((words(entry.author) || entry.author == null) && !words(entry.title) && !entry.href ? <Title entry={ entry } type={ small } /> : null) : <Title entry={ entry } type={ body } /> }
+                { event ? ((words(entry.author) || entry.author == null) && !words(entry.title) && !entry.href ? <Title entry={ entry } type={ small } go={ go } ring={ ring } /> : null) : <Title entry={ entry } type={ body } go={ go } ring={ ring } /> }
               </View>
             </View>
           );

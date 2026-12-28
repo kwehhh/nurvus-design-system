@@ -8,6 +8,7 @@ Dated entries along a line, in two forms for two uses. A **feed**, newest first:
 - **Link an entry when there is more to read**, and the whole list at the end of a feed ("View changelog"). An entry with nothing behind it stays plain text.
 - **A feed's dates count back from now** ("just now", "yesterday", "2 days ago", "last month"); a thread's are the time of day ("1:03 PM"). The exact date is the `<time>`'s title and its `datetime`. Words that are not a date ("Last week") are shown as they are, and `formatDate` writes your own.
 - The line and the dots are drawn: a screen reader hears an ordered list of dates and words (and a thread's days, as separators named by them), nothing else.
+- **A thread puts the time over who on a phone, beside who on a desk**, by the window's width (to 40em). Say `stacked` where the window is the wrong measure: a thread in a narrow column of a wide page (`stacked`), or a wide one in a narrow window (`stacked={false}`). A long name keeps the width when the time goes over it.
 - **In a thread every entry has its line**, from 4 under its dot. Between entries it runs through the entry's foot to the next dot. A day's last entry (its only one too) keeps its line beside what it says, its photos too, and stops at its last words, never running on past them into nothing. An event on a desk is one line (who, what happened and when) with nothing under its dot, so a day's last event there has no line; on a phone the time goes above who, and its line runs beside the second line.
 
 ### A Changelog in a Card

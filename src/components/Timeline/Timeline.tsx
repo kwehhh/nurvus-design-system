@@ -41,6 +41,11 @@ export interface TimelineProps extends React.HTMLAttributes<HTMLDivElement> {
   formatDate?: (date: Date, now: number) => React.ReactNode;
   /** A thread: writes a day's name. Defaults to "Saturday, December 5". */
   formatDay?: (date: Date, now: number) => string;
+  /**
+   * A thread: the time over who (`true`) or at the end of who's line (`false`). Left out, the window decides: over, to
+   * 40em wide. Say it where the thread's own column is narrow in a wide window, or wide in a narrow one.
+   */
+  stacked?: boolean;
   /** The time "ago" counts from, in ms. Defaults to now. */
   now?: number;
   /** Custom class name. */
@@ -57,13 +62,13 @@ export interface TimelineProps extends React.HTMLAttributes<HTMLDivElement> {
  * An ordered list; the line and the dots are drawn, nothing to read. Put it in
  * a Panel for a card with a title.
  */
-export default function Timeline({ entries, variant = 'feed', moreHref, moreLabel = 'View all', formatDate, formatDay = dayLabel, now, className, ...restProps }: TimelineProps) {
+export default function Timeline({ entries, variant = 'feed', moreHref, moreLabel = 'View all', formatDate, formatDay = dayLabel, stacked, now, className, ...restProps }: TimelineProps) {
   const at = now ?? Date.now();
   const thread = variant === 'thread';
   const write = formatDate ?? (thread ? timeOfDay : relativeDate);
   const days = thread ? threadDays(entries.map((e) => e.date)) : [];
   return (
-    <div className={ classNames(className, 'timeline', CONSTANT.CLASS_PREFIX) } data-variant={ thread ? 'thread' : undefined } { ...restProps }>
+    <div className={ classNames(className, 'timeline', CONSTANT.CLASS_PREFIX) } data-variant={ thread ? 'thread' : undefined } data-stacked={ thread && stacked !== undefined ? String(stacked) : undefined } { ...restProps }>
       <ol className="timeline-list">
         { entries.map((entry, i) => {
           const d = toDate(entry.date);
