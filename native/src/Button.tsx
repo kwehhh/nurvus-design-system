@@ -48,7 +48,7 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   wings?: boolean;
   /** Content to render inside the button: its words, a Badge. */
   children?: React.ReactNode;
-  /** Working: for an action that waits on a server. The button keeps its exact size, its words fade out and a spinner in their color turns in their place; presses are ignored and screen readers hear that it is busy. */
+  /** Working: for an action that waits on a server. The button keeps its exact size, its words fade out and a spinner in their color turns in their place; presses are ignored and screen readers hear that it is busy. It keeps the keyboard's focus (it is not disabled), so the focus does not fall away mid-save. */
   loading?: boolean;
   /** A second action for the same button, when it is held: held `holdTime` (1 s), onHold runs, and letting go does not also press. A ring in the accent starts to draw round it after 0.3 s and fills as the hold goes on. A shortcut, never the only way. As @nurvus/ui's Button. */
   onHold?: () => void;
@@ -210,7 +210,7 @@ function CloseGrow({ on, children }: { on: boolean; children: React.ReactNode })
 /**
  * A button: NURVUS's sizes (metrics.json), looks and tones, drawn with Pressable. Any other prop (onPress, disabled,
  * accessibilityLabel) goes on the Pressable. Its content is a row, 8 apart: a leading icon, the label, and a Badge if
- * it counts something ("In progress 4"). A medium or small button is still 44 tall to the finger (hitSlop), as the web's.
+ * it counts something ("In progress 4"). A medium or small button is still 44 tall to the finger (hitSlop), and 44 wide when it is a square (an icon or the wings alone), as the web's.
  */
 export default function Button({
   children,
@@ -271,18 +271,38 @@ export default function Button({
     onLayout: (event) => { const { width, height } = event.nativeEvent.layout; setBox({ width, height }); restProps.onLayout?.(event); },
   } : {};
 
+  // The web's word for "cannot be pressed" while it works. react-native-web's Pressable writes aria-disabled from its
+  // own `disabled` and drops one passed to it, so it is set on the button itself.
+  const node = React.useRef<View>(null);
+  React.useEffect(() => {
+    const el = node.current as unknown as { setAttribute?: (name: string, value: string) => void; removeAttribute?: (name: string) => void } | null;
+    if (Platform.OS !== 'web' || !el?.setAttribute || !el.removeAttribute) return;
+    if (loading) el.setAttribute('aria-disabled', 'true');
+    else if (!disabled) el.removeAttribute('aria-disabled');
+  }, [loading, disabled]);
+
   return (
     <Pressable
-      disabled={ disabled || loading }
+      ref={ node }
+      // Working is not disabled: a disabled Pressable leaves the keyboard's Tab order in a browser (react-native-web
+      // gives it tabIndex -1), and the focus must not fall away mid-save. As the web Button: it keeps the focus and
+      // its ring, says it is busy and cannot be pressed, and a press, Enter, Space or a hold does nothing.
+      disabled={ disabled }
       accessibilityRole="button"
-      accessibilityState={ { disabled: !!disabled, busy: loading } }
-      // The web's name for busy (react-native-web writes aria-* only; it writes aria-disabled itself, from disabled).
+      accessibilityState={ { disabled: !!disabled || loading, busy: loading } }
+      // The web's name for busy (react-native-web writes aria-* only); aria-disabled is set above.
       aria-busy={ loading ? true : undefined }
-      hitSlop={ size === 'medium' || size === 'small' ? { top: reach, bottom: reach } : undefined }
+      // 44 to the finger (metrics.json fingerTarget): above and below; a square button (an icon or the wings alone)
+      // is as short sideways as it is tall, so it reaches on every side.
+      hitSlop={ size === 'medium' || size === 'small' ? (iconOnly ? { top: reach, bottom: reach, left: reach, right: reach } : { top: reach, bottom: reach }) : undefined }
       { ...restProps }
       { ...holdProps }
+      { ...(loading ? { onPress: undefined, onLongPress: undefined } : null) }
       style={ (state) => {
-        const { pressed, hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
+        // While it works it keeps its resting look: no wash under the pointer or a press, which would promise an answer.
+        const { pressed: down, hovered: over, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
+        const pressed = down && !loading;
+        const hovered = !!over && !loading;
         const { fill } = look(colors, type, tone, iconOnly, pressed ? 'pressed' : hovered ? 'hover' : 'rest', !!disabled);
         return [
           {
@@ -308,7 +328,9 @@ export default function Button({
       } }
     >
       { (state) => {
-        const { pressed, hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
+        const { pressed: down, hovered: over, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
+        const pressed = down && !loading;
+        const hovered = !!over && !loading;
         const { ink } = look(colors, type, tone, iconOnly, pressed ? 'pressed' : hovered ? 'hover' : 'rest', !!disabled);
         const shown = faced ? bevel.ink : type === 'ghost' && barInk ? barInk : ink;
         const words = loading ? 'transparent' : shown;
