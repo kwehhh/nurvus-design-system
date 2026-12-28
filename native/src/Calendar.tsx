@@ -60,6 +60,11 @@ export interface CalendarProps extends Omit<ViewProps, 'children' | 'style'> {
   locale?: string;
   /** Called with YYYY-MM when the month on show changes (the buttons; on the web Page Up and Down, or an arrow across its edge). */
   onMonthChange?: (month: string) => void;
+  /**
+   * Something of the app's in the header, between the month's name and the two buttons: a switch of views (Week, Month)
+   * belongs beside the buttons that step it. The name keeps the room that is left, on one line.
+   */
+  headerExtra?: React.ReactNode;
   /** A key under the grid, saying what each mark means, in these words; none without it. */
   legend?: CalendarLegend;
   /** React Native styles for the calendar, after NURVUS's (an app's own margin, say). */
@@ -91,6 +96,7 @@ export default function Calendar({
   today,
   locale,
   onMonthChange,
+  headerExtra,
   legend,
   style,
   onLayout,
@@ -157,7 +163,8 @@ export default function Calendar({
       { ...restProps }
     >
       <View style={ { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 8 } }>
-        <RNText accessibilityRole="header" aria-live="polite" numberOfLines={ 1 } style={ [face('sans', '600', fonts), words, { flex: 1 }] }>{ title }</RNText>
+        <RNText accessibilityRole="header" aria-live="polite" numberOfLines={ 1 } style={ [face('sans', '600', fonts), words, { flex: 1, minWidth: 0 }] }>{ title }</RNText>
+        { headerExtra }
         <Button type="ghost" tone="muted" size="small" icon="chevron-left" aria-label={ `Previous ${drawn}` } onPress={ () => go(stepFrom(focus, drawn, -1), false) } />
         <Button type="ghost" tone="muted" size="small" icon="chevron-right" aria-label={ `Next ${drawn}` } onPress={ () => go(stepFrom(focus, drawn, 1), false) } />
       </View>

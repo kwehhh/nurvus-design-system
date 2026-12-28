@@ -3,7 +3,7 @@ import CONSTANT from '../constants';
 import { fieldId } from '../fieldId';
 import Badge from './Badge';
 import Button from './Button';
-import { spawn, ElementProps } from './spawn';
+import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import {
   Day, dayForKey, dayLabel, formatDay, parseDay, sameDay, sameMonth, stepFrom, toYmd, todayOf, viewFits, weekStart, weekdays, weeksOf,
@@ -52,6 +52,8 @@ export interface CalendarProps extends ElementProps {
   locale?: string;
   /** Called with YYYY-MM when the month on show changes. */
   onMonthChange?: (month: string) => void;
+  /** Something of the app's in the header, between the month's name and the two buttons: a switch of views, say. */
+  headerExtra?: Child;
   /** A key under the grid, saying what each mark means, in these words; none without it. */
   legend?: CalendarLegend;
 }
@@ -66,7 +68,7 @@ export default function Calendar(props: CalendarProps = {}): Root {
   // view="auto": the view its width fits, measured once it is on the page (the month until then), and its watcher.
   let fits: 'month' | 'week' = 'month';
   let watch: ResizeObserver | null = null;
-  return updatable(({ value, onChange, marks = {}, view: asked = 'auto', month, today, locale, onMonthChange, legend, className, id, events, ...rest }: CalendarProps) => {
+  return updatable(({ value, onChange, marks = {}, view: asked = 'auto', month, today, locale, onMonthChange, headerExtra, legend, className, id, events, ...rest }: CalendarProps) => {
     const view = asked === 'auto' ? fits : asked;
     const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
     const now = parseDay(today) ?? todayOf();
@@ -158,6 +160,7 @@ export default function Calendar(props: CalendarProps = {}): Root {
           className: 'calendar-head',
           children: [
             { tag: 'span', className: 'calendar-title', id: titleId, 'aria-live': 'polite', children: formatDay(lang, { month: 'long', year: 'numeric' }, focus) },
+            headerExtra ?? null,
             step(-1),
             step(1),
           ],

@@ -18,9 +18,14 @@
     margin-bottom: $--space--8;
   }
 
+  // The name keeps the room left by what follows it (the app's own headerExtra, the two buttons), on one line.
   .calendar-title {
     flex: 1;
+    min-width: 0;
+    overflow: hidden;
     font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .calendar-grid {

@@ -93,6 +93,7 @@ import { Calendar } from '@nurvus/ui';
 ```
 
 ### Rules
+- **A switch of views goes in the header** (`headerExtra`), between the month's name and the two buttons: what changes the view belongs beside what steps it, not on a row of its own. The name keeps the room that is left, on one line.
 - **A box for each day.** Hairlines in `--nv-border` round every day, blank ones too, so the month reads as a grid and each count sits in its own box.
 - **A count, not a list.** The grid says how many; what they are goes under it, for the chosen day.
 - **Red means overdue, and only that.** Give `tone: 'danger'` to a day with something overdue on it: its day has passed and nothing has been done on it yet. Not to every day that has passed with something on it: a thing done and waiting on someone (in FieldRun, a run whose photos are in, waiting on review) is not overdue, and its day stays grey. Red on every passed day with something on it makes a day of runs waiting on review read as overdue. The count is still everything due that day; nothing else is coloured.
