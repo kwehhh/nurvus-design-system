@@ -96,8 +96,8 @@
   &[data-flush][data-icon-only]:focus-visible { outline-offset: -2px; }
 
   // 44 to the finger on a touch screen (Apple's 44pt, WCAG 2.5.5): medium (40)
-  // and small (32) reach further above and below, invisibly, so the drawn size
-  // stays the design's. Mini is for a mouse (see the table on this page).
+  // and small (32) reach further above and below (a square one at its sides too),
+  // invisibly, so the drawn size stays the design's. Mini is for a mouse (see the table on this page).
   @media (pointer: coarse) {
     &[data-size="medium"]::after,
     &[data-size="small"]::after {
@@ -108,6 +108,14 @@
       top: 50%;
       height: $button-finger-target;
       transform: translateY(-50%);
+    }
+    // A square button (an icon or the wings alone) is as short sideways as it is tall: it reaches on every side.
+    &[data-size="medium"][data-icon-only]::after,
+    &[data-size="small"][data-icon-only]::after {
+      left: 50%;
+      right: auto;
+      width: $button-finger-target;
+      transform: translate(-50%, -50%);
     }
   }
 
