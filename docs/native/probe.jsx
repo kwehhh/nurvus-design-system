@@ -383,9 +383,11 @@ const CASES = [
   ['Kbd shortcut', (L) => <L.Kbd keys={ ['⌘', 'K'] } />, { deep: true }],
   ['Kbd one key', (L) => <L.Kbd>Esc</L.Kbd>, { deep: true }],
   // Skeleton: every kind (the probe asks for less motion: the tint alone on both sides), a line at 60%, sizes of its own.
-  ...['title', 'body', 'caption', 'button', 'picture', 'face'].map((kind) => [`Skeleton ${kind}`, (L) => column(L, 320, <L.Skeleton kind={ kind } />), { deep: true }]),
+  ...['title', 'body', 'caption', 'eyebrow', 'button', 'button-large', 'field', 'tag', 'picture', 'face'].map((kind) => [`Skeleton ${kind}`, (L) => column(L, 320, <L.Skeleton kind={ kind } />), { deep: true }]),
   ['Skeleton a line at 60%', (L) => column(L, 320, <L.Skeleton width={ 60 } />), { deep: true }],
   ['Skeleton a button 160 wide', (L) => column(L, 320, <L.Skeleton kind="button" width="160px" />), { deep: true }],
+  ['Skeleton a field at 60%', (L) => column(L, 320, <L.Skeleton kind="field" width={ 60 } />), { deep: true }],
+  ['Skeleton a tag 80 wide', (L) => column(L, 320, <L.Skeleton kind="tag" width="80px" />), { deep: true }],
   ['Skeleton a face of 64', (L) => column(L, 320, <L.Skeleton kind="face" size={ 64 } />), { deep: true }],
   // EmptyState: the title alone; the icon, the words and the way out.
   ['EmptyState title alone', (L) => column(L, 320, <L.EmptyState title="No runs yet" />), { deep: true }],
@@ -425,6 +427,9 @@ const NATIVE_ONLY = [
 const RING = 'rgb(1, 2, 3)';
 const held = <View testID="held" style={ { width: 20, height: 20 } } />;
 const OWN_CASES = [
+  // A label that is not words is drawn as it is (a View in a Text does not draw on a phone), and fills a stretched row.
+  ['label: Checkbox with a row', <div style={ { width: 320, display: 'flex', flexDirection: 'column' } }><Native.Checkbox accessibilityLabel="Storefront needs another shot" style={ { alignSelf: 'stretch' } } label={ <div data-row style={ { display: 'flex', gap: 8, alignItems: 'center' } }><span style={ { fontSize: 16, lineHeight: '24px' } }>Storefront</span><Native.Tag>New</Native.Tag></div> } /></div>],
+  ['label: Checkbox with words', <Native.Checkbox label="Email me a copy" />],
   ['state: Checkbox off', <Native.Checkbox label="Email me a copy" />],
   ['state: Checkbox ticked', <Native.Checkbox label="Email me a copy" checked onChange={ () => {} } />],
   ['state: Checkbox neither', <Native.Checkbox label="Some shots chosen" indeterminate />],
