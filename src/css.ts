@@ -62,6 +62,7 @@ import './components/ColorSwatch/ColorSwatch.scss';
 import './components/StatTile/StatTile.scss';
 import './components/LineChart/LineChart.scss';
 import './components/SunburstChart/SunburstChart.scss';
+import './components/WorldMap/WorldMap.scss';
 import './components/RadarChart/RadarChart.scss';
 import './components/PageHeader/PageHeader.scss';
 import './components/SegmentedControl/SegmentedControl.scss';

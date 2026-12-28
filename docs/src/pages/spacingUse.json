@@ -16,7 +16,7 @@
    ]
   },
   "4": {
-   "uses": 72,
+   "uses": 73,
    "parts": [
     "Anchor",
     "Badge",
@@ -48,11 +48,12 @@
     "Timeline",
     "ToastHost",
     "Tooltip",
-    "TransferCard"
+    "TransferCard",
+    "WorldMap"
    ]
   },
   "8": {
-   "uses": 113,
+   "uses": 117,
    "parts": [
     "Anchor",
     "Badge",
@@ -85,11 +86,12 @@
     "Table",
     "TextField",
     "ToastHost",
-    "Tooltip"
+    "Tooltip",
+    "WorldMap"
    ]
   },
   "12": {
-   "uses": 41,
+   "uses": 44,
    "parts": [
     "BarList",
     "Callout",
@@ -115,11 +117,12 @@
     "TimeField",
     "Timeline",
     "ToastHost",
-    "TransferCard"
+    "TransferCard",
+    "WorldMap"
    ]
   },
   "16": {
-   "uses": 46,
+   "uses": 47,
    "parts": [
     "BarList",
     "Calendar",
@@ -141,7 +144,8 @@
     "SummaryRow",
     "SunburstChart",
     "Timeline",
-    "ToastHost"
+    "ToastHost",
+    "WorldMap"
    ]
   },
   "24": {

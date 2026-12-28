@@ -542,6 +542,23 @@ export const COMPONENT_A11Y = {
     },
     gaps: ['A thin arc is a thin target for a pointer (2.5.8): the keys reach every arc, and the table holds every number.'],
   },
+  WorldMap: {
+    meets: {
+      '1.1.1': 'The drawing is hidden from a screen reader and every lit place has its words: a list item with its name, its number and its share ("United States: 31 visits, 48%"). The key names each step, and the table under the map holds every number.',
+      '1.3.1': 'The lit places are a list (role="list") named by the map\'s label, the largest first; the key is a list named "Colours"; the table has the label as its caption, column headers and a row header for each place.',
+      '1.4.1': 'Colour is never the only way to tell: the key names each step in words, a lit place says its name and number under the pointer or the focus, and the table lists every place with its number and its share.',
+      '1.4.3': 'The key, the "Not on the map" line and the table are the theme\'s text and muted text: every theme checks them at 4.5:1. The tooltip is Tooltip\'s inverted pair.',
+      '1.4.10': 'The map is as wide as its box and never scrolls sideways; the key wraps.',
+      '1.4.13': 'The tooltip: Esc hides it without moving the focus and it stays hidden until the pointer moves; the pointer can move onto it; it stays until the pointer or the focus leaves the place.',
+      '2.1.1': 'Every lit place is reached by the keys alone: ← and → (or ↑ and ↓) by a place, from the largest down, Home and End to the ends; the table opens with Enter or Space on its summary.',
+      '2.4.3': 'One tab stop for all the places, then the table\'s summary.',
+      '2.4.7': 'The focused place has NURVUS\'s 2px accent ring at its middle, on a halo in the page\'s colour, and its outline is drawn in the text colour; the table\'s summary shows a 2px accent ring.',
+    },
+    gaps: [
+      'The lowest step is close to the ground on purpose (1.7:1 to 2.2:1 against a place with nothing, by theme; the middle step 3.4:1 or more), and two steps side by side differ by about 1.4:1 (1.4.11). So the steps alone are not enough to read a number: the key names them, every lit place has its tooltip and its words, and the table holds every number. Keep the table, or put the numbers beside the map.',
+      'A small country is a small target for a pointer, and a dot is about 10 across (2.5.8): the keys reach every lit place, and the table lists them all.',
+    ],
+  },
   RadarChart: {
     meets: {
       '1.1.1': 'The drawing is hidden from a screen reader and every point has its words: a list item with its axis and its value ("React: 90 out of 100"), the highest followed by ", the highest". The table under the chart holds every number.',

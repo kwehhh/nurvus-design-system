@@ -73,7 +73,7 @@ import { ColumnChart, Panel, StatTile } from '@nurvus/ui';
   <StatTile variant="gradient" label="People" value={ 72 } hint="Different visitors" locale="en-US" />
   <StatTile variant="gradient" label="Visits" value={ 83 } hint="The same person within 30 min is one visit" locale="en-US" />
   <StatTile variant="gradient" label="Typical time on the page" value="29s" hint="Half the visits stay longer" />
-  <Panel variant="gradient" title="People per day" subtitle="Last 7 days" style={ { gridColumn: '1 / -1' } }>
+  <Panel variant="gradient" title="People per Day" titleLevel={ 2 } subtitle="Last 7 days" style={ { gridColumn: '1 / -1' } }>
     <ColumnChart label="People per day" valueLabel={ (n) => `${n} people` } data={ [
       { key: '2026-12-21', value: 16 }, { key: '2026-12-22', value: 12 }, { key: '2026-12-23', value: 13 }, { key: '2026-12-24', value: 14 },
       { key: '2026-12-25', value: 4 }, { key: '2026-12-26', value: 2 }, { key: '2026-12-27', value: 4 },

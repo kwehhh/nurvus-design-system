@@ -600,6 +600,20 @@ const again = Button({
 app.append(chart, spawn({ style: { marginTop: '12px' }, children: again }));`,
   },
   {
+    name: 'WorldMap',
+    about: 'The world\'s countries, each shaded by its number, with a key, a tooltip and a table. update({ data }) redraws it in place.',
+    code: `import { Button, WorldMap, spawn } from '@nurvus/ui/respawn';
+
+const visits = () => ['US', 'GB', 'CA', 'DE', 'JP', 'BR', 'AU', 'SG'].map((code) => ({ code, value: Math.round(Math.random() * 30) }));
+const map = WorldMap({ label: 'Visits by country', data: visits(), valueLabel: (n) => \`\${n} visits\`, valueName: 'Visits' });
+const again = Button({
+  type: 'secondary',
+  children: 'Another Month',
+  events: { click: () => map.update({ data: visits() }) },
+});
+app.append(map, spawn({ style: { marginTop: '12px' }, children: again }));`,
+  },
+  {
     name: 'SunburstChart',
     about: 'A whole and its parts, in rings, with the middle naming what is pointed at or focused, a legend and a table. update({ data }) redraws it in place.',
     code: `import { Button, SunburstChart, spawn } from '@nurvus/ui/respawn';
@@ -1151,12 +1165,14 @@ app.append(Layout({
 ];
 
 export const RETURNS = {
+  WorldMap: '<div> (an <svg aria-hidden> of the countries, an <ol role="list"> naming the lit ones, a <ul> key, a <details> table)',
   SunburstChart: '<div> (an <svg aria-hidden> of arcs, an <ol role="list"> naming them, a <ul> legend, a <details> table)',
   RadarChart: '<div> (an <svg aria-hidden> of rings and the shape, its dots and labels hidden too, an <ol role="list"> of the points in words, a <details> table)',
   Avatar: '<span>', ThemeSwatch: '<span>', RollingNumber: '<span>', CopyField: '<div> holding a TextField', ColorSwatch: '<div role="radiogroup"> of <button role="radio">s', ImageFallback: '<span role="img">', Callout: '<div role="status"> (danger: role="alert")', Badge: '<span> (pinned: <span class="badge-anchor">)', Calendar: '<div> (a <table role="grid"> inside)', Heatmap: '<div> (a <table role="grid"> for each month)', ColumnChart: '<div> (an <ol role="list"> of columns, a <details> table)', BarList: '<div> (an <ol role="list">, ranked, or a <ul role="list"> in the order given, and a "Show all" <button> with a limit)', StatTile: '<div> (its parts in <p>s)', LineChart: '<div> (an <ol role="list"> of points over an <svg aria-hidden>, a <details> table; with series, a <ul> legend first)', PageHeader: '<div> (its title an <h1>, or the level given)', SegmentedControl: '<div role="group"> of <button aria-pressed>s', Slider: '<div> (an <input type="range"> inside, unseen over the drawn track)', Checkbox: '<label>', Switch: '<label>', DateField: '<div>', TimeField: '<div>', Divider: '<hr>', EmptyState: '<div>', OptionCard: '<label>', Sheet: '<div class="sheet-portal"> (mount it on <body>)', Modal: '<div class="modal-portal"> (mount it on <body>)', Skeleton: '<span aria-hidden="true">', SummaryRow: '<a>, <button> or <div>', Timeline: '<div> holding an <ol>', UploadCard: '<div>', DownloadCard: '<div>', DropZone: '<div>', ToastHost: '<div class="toast-host"> (append it once)', Sidebar: '<div class="sidebar-frame"> (display: contents) holding <aside> and its backdrop', TextField: '<div>', Button: '<button>', ButtonGroup: '<div>', FullPageModal: '<div class="portal">', HistoryList: '<ol>', Icon: '<svg>', Layout: '<div>', Link: '<a>', LinkButton: '<button>',
   LanguageSwitcher: '<nav> (a <ul role="list"> of links, the current one aria-current="page")', Menu: '<nav> (links) or <div role="menu"> (actions)', Loader: '<div role="status">', Anchor: '<nav>', Dropdown: '<div>', Kbd: '<kbd>', ImageViewer: '<div role="dialog">', NavToggle: '<button>', ThemeToggle: '<button role="switch">', Tooltip: '<span>', Grid: '<div>', Stack: '<div>', Panel: '<section>', Island: '<section aria-label> (a region)', Progress: '<div>', Select: '<div>', Table: '<table>', Tag: '<span>', Text: '<span> (or as)', Title: '<h1> to <h6>',
 };
 export const NOTES = {
+  WorldMap: 'The keys move the tab stop along the lit places in place, without a rebuild, and the tooltip opens and closes in place. update() rebuilds it, and the tab stop goes back to the largest.',
   Table: 'A sortable column\'s header is a button: a press rebuilds the table in place with the next sort (its column, turned round, then the order given), keeps it in sort, calls onSortChange(sort), and the focus stays on that header.',
   Heatmap: 'It keeps the focused day itself and the chosen one in value: a key or a choice rebuilds it in place, and the focus follows onto the day (after a press, its tooltip too). Choosing calls onChange(day). The tooltip under the pointer opens and closes in place.',
   BarList: 'It keeps "Show all" itself: pressed, it unfolds the rest in place, without a rebuild (the button\'s words and aria-expanded too), and update() keeps it unfolded.',

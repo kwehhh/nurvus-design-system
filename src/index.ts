@@ -144,11 +144,14 @@ export type { ThemeSwatchProps, ThemeSwatchSize } from './components/ThemeSwatch
 export { default as ColorSwatch } from './components/ColorSwatch/ColorSwatch';
 export type { ColorSwatchProps, ColorSwatchOption } from './components/ColorSwatch/ColorSwatch';
 export { default as StatTile } from './components/StatTile/StatTile';
-export type { StatTileProps, StatTileUpIs } from './components/StatTile/StatTile';
+export type { StatTileProps, StatTileUpIs, StatTileVariant } from './components/StatTile/StatTile';
 export { default as LineChart } from './components/LineChart/LineChart';
 export type { LineChartProps, LineChartDatum, LineChartKeyForm, LineChartRow, LineChartSeries } from './components/LineChart/LineChart';
 export { default as SunburstChart } from './components/SunburstChart/SunburstChart';
 export type { SunburstChartProps, SunburstChartDatum, SunburstChartSort } from './components/SunburstChart/SunburstChart';
+export { default as WorldMap } from './components/WorldMap/WorldMap';
+export type { WorldMapProps, WorldMapDatum, WorldMapShapes, WorldMapShape } from './components/WorldMap/WorldMap';
+export { worldMap } from './worldMapShapes';
 export { default as RadarChart } from './components/RadarChart/RadarChart';
 export type { RadarChartProps, RadarChartDatum, RadarChartHighlight } from './components/RadarChart/RadarChart';
 export { default as PageHeader } from './components/PageHeader/PageHeader';

@@ -1,0 +1,203 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+@import "../../styles/wings.scss";
+
+// WorldMap (from a "Where in the world" card: visits by country). The world's countries, each shaded by its number.
+//
+// The chart rules: one hue, the theme's one-series chart colour (--nv-chart-single), in five steps. The two lowest are
+// that colour with the ground's grey in it, the middle one is the colour itself, and the two highest have the text
+// colour in it: so a place with more is further from the ground, darker in a light theme and brighter in a dark one,
+// with no theme having to pick five colours. A place with nothing is the border's grey, and the lines between places
+// are the page's colour. The place under the pointer or the focus is outlined in the text colour. The key, the table and the
+// "Not on the map" line are in the text colours, never a step's.
+.#{$cls-prefix}.world-map {
+  --world-map-ground: var(--nv-border);
+  --world-map-line: var(--nv-bg);
+  --world-map-1: color-mix(in srgb, var(--nv-chart-single) 45%, var(--world-map-ground));
+  --world-map-2: color-mix(in srgb, var(--nv-chart-single) 72%, var(--world-map-ground));
+  --world-map-3: var(--nv-chart-single);
+  --world-map-4: color-mix(in srgb, var(--nv-chart-single) 68%, var(--nv-text));
+  --world-map-5: color-mix(in srgb, var(--nv-chart-single) 38%, var(--nv-text));
+
+  position: relative;
+  min-width: 0;
+  color: var(--nv-text);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+
+  .world-map-plot { position: relative; }
+
+  .world-map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .world-map-land,
+  .world-map-area {
+    stroke: var(--world-map-line);
+    stroke-width: 0.6px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .world-map-land { fill: var(--world-map-ground); }
+
+  // A dot, for a country too small to see: ringed in the page's colour so it stands off the land under it.
+  .world-map-dot {
+    stroke: var(--world-map-line);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  @for $i from 1 through 5 {
+    .world-map-area[data-step="#{$i}"],
+    .world-map-dot[data-step="#{$i}"] { fill: var(--world-map-#{$i}); }
+    .world-map-swatch[data-step="#{$i}"] { background: var(--world-map-#{$i}); }
+  }
+
+  // Under the pointer or the focus: outlined in the text colour (the tooltip says which it is). A place's outline is
+  // drawn again over its neighbours (src/worldMap.ts gives the ring the place's path), so it shows whole; a dot is
+  // outlined itself.
+  .world-map-ring {
+    fill: none;
+    stroke: var(--nv-text);
+    stroke-width: 1.5px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+  .world-map-dot[data-active] { stroke: var(--nv-text); }
+
+  // The lit places as a list for a screen reader and the keys: one tab stop, each a point at its place's middle. The
+  // focus draws NURVUS's ring there, a 16 circle; the place itself is outlined too.
+  .world-map-places {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  .world-map-place {
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    margin: -0.5rem 0 0 -0.5rem;
+    border-radius: 50%;
+
+    &:focus { outline: none; }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 0; box-shadow: 0 0 0 4px var(--world-map-line); }
+  }
+
+  // Words for a screen reader only (each place's, the table's caption).
+  .world-map-say {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // The key: each step's colour and its words, in a row that wraps.
+  .world-map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $--space--8 $--space--16;
+    margin: $--space--12 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--nv-text-muted);
+  }
+
+  .world-map-key {
+    display: flex;
+    align-items: center;
+    gap: $--space--8;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .world-map-swatch {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: corner(2px);
+
+    &[data-dot] {
+      border-radius: 50%;
+      background: var(--world-map-3);
+    }
+  }
+
+  .world-map-missing {
+    margin: $--space--8 0 0;
+    color: var(--nv-text-muted);
+  }
+
+  .world-map-empty {
+    margin: $--space--12 0 0;
+    color: var(--nv-text-muted);
+    text-align: center;
+  }
+
+  // Every number, folded away: the summary is the browser's own button (Enter or Space opens it). As ColumnChart's.
+  .world-map-table {
+    margin-top: $--space--12;
+
+    > summary {
+      display: inline-flex;
+      align-items: center;
+      gap: $--space--4;
+      min-height: 24px;
+      border-radius: corner($--radius--4);
+      color: var(--nv-text-muted);
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+      padding-left: 1rem;
+      &::-webkit-details-marker { display: none; }
+      @include wings-bars(0.3125rem);
+      @include wings-closed;
+
+      &:hover { color: var(--nv-text); }
+      &:focus { outline: none; }
+      &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+    }
+
+    &[open] > summary { @include wings-open; }
+
+    > .table { margin-top: $--space--8; }
+
+    tbody th { font-weight: 400; }
+    th:not(:first-child),
+    td { text-align: right; font-variant-numeric: tabular-nums; }
+
+    @media (prefers-reduced-motion: reduce) {
+      > summary { @include wings-still; }
+    }
+  }
+
+  // The tooltip: NURVUS's Tooltip bubble, one for the map, put over the place by src/worldMap.ts.
+  .world-map-tip {
+    position: absolute;
+    z-index: 1100;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  // Forced colours: the steps can't be told apart there, so every lit place is the text colour and the key's squares
+  // too; the numbers are in the tooltip and the table.
+  @media (forced-colors: active) {
+    .world-map-land { fill: Canvas; stroke: CanvasText; }
+    .world-map-area,
+    .world-map-dot { fill: CanvasText; stroke: Canvas; forced-color-adjust: none; }
+    .world-map-ring { stroke: Highlight; stroke-width: 3px; }
+    .world-map-dot[data-active] { stroke: Highlight; }
+    .world-map-swatch { background: CanvasText; forced-color-adjust: none; }
+  }
+}
