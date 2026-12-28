@@ -23,6 +23,8 @@ export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 
   more?: boolean;
   /** For sitting on a picture or any busy surface: the pill is filled in the text colour with the page's colour on it, a little larger (24 tall), ringed so it reads on any picture, and placed 8 in from the bottom-right corner of the box that holds it (which needs `position: relative`). Hidden at 0. Give a tone to change its fill. Not with children. */
   overlay?: boolean;
+  /** The colour of the ring round a pinned badge, or one on a picture: the colour of what is behind it, when that is not the page's (a Panel, a tinted bar, a side menu). Any CSS colour; it sets `--badge-ring`. Without it the ring is the page's colour. */
+  ring?: string;
   /** A new count rolls in, digit by digit (RollingNumber: a higher one from the top, a lower one from below, in 0.3s), so a change is seen. Off, the number is simply the new one. With less motion asked for it is simply the new one either way. */
   animate?: boolean;
   /** Something to pin the badge to, such as an Icon: the badge sits on its top-right corner and is hidden while the count is 0. Without it the badge sits in the line, after the text. */
@@ -49,6 +51,7 @@ export default function Badge({
   label,
   more = false,
   overlay = false,
+  ring,
   animate = false,
   children,
   className,
@@ -86,7 +89,7 @@ export default function Badge({
       data-overlay={ (overlay && !pinned) || undefined }
       data-leaving={ leaving || undefined }
       aria-hidden={ leaving || undefined }
-      style={ color ? { ...style, ['--badge-fill' as string]: color } : style }
+      style={ color || ring ? { ...style, ...(color ? { ['--badge-fill' as string]: color } : null), ...(ring ? { ['--badge-ring' as string]: ring } : null) } : style }
       { ...restProps }
     >
       { said ? (

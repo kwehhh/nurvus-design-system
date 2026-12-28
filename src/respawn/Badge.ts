@@ -25,6 +25,8 @@ export interface BadgeProps extends ElementProps {
   more?: boolean;
   /** For sitting on a picture or any busy surface: filled in the text colour, 24 tall, ringed, 8 in from the bottom-right corner of the box that holds it (which needs `position: relative`). Hidden at 0. Not with children. */
   overlay?: boolean;
+  /** The colour of the ring round a pinned badge, or one on a picture: the colour of what is behind it, when that is not the page's. Any CSS colour; it sets `--badge-ring`. */
+  ring?: string;
   /** A new count rolls in, digit by digit (RollingNumber), so a change is seen: badge.update({ count }). Off, the number is simply the new one. */
   animate?: boolean;
   /** Something to pin the badge to, such as an Icon: it sits on the top-right corner, hidden while the count is 0. */
@@ -39,7 +41,7 @@ export default function Badge(props: BadgeProps): NurvusElement<HTMLSpanElement,
   let before = 0;
   // What the number read when it was last built, for animate: the new one rolls from it.
   let read: { count: number; text: string } | null = null;
-  return updatable(({ count, max = 99, tone, color, label, more = false, overlay = false, animate = false, children, className, style, ...rest }: BadgeProps) => {
+  return updatable(({ count, max = 99, tone, color, label, more = false, overlay = false, ring, animate = false, children, className, style, ...rest }: BadgeProps) => {
     const pinned = children !== undefined && children !== null && children !== false;
     const leaving = pinned && count <= 0 && before > 0;
     const still = pinned && count > 0 && before > 0;
@@ -66,7 +68,7 @@ export default function Badge(props: BadgeProps): NurvusElement<HTMLSpanElement,
       'data-still': still || undefined,
       'data-leaving': leaving || undefined,
       'aria-hidden': leaving ? 'true' : undefined,
-      style: color ? { ...(typeof style === 'object' ? style as Style : {}), '--badge-fill': color } as Style : style,
+      style: color || ring ? { ...(typeof style === 'object' ? style as Style : {}), ...(color ? { '--badge-fill': color } : null), ...(ring ? { '--badge-ring': ring } : null) } as Style : style,
       // Not pinned: "+0" and a pill on a picture with nothing to count say nothing. It stays in the page, not drawn, so
       // update() has an element to put the next count in.
       hidden: (!pinned && count <= 0 && (more || overlay)) || undefined,
