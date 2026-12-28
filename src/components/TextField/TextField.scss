@@ -38,6 +38,51 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     }
   }
 
+  // labelAction: the label and, at the line's end, a small text button in the accent (14/20 at 500, as the label),
+  // underlined under the pointer; 44 tall to a finger (its ::after), as a Button's reach.
+  .text-field-label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: $--space--12;
+
+    .text-field-label { min-width: 0; }
+  }
+
+  .text-field-label-action {
+    position: relative;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: corner(0.125rem);
+    background: transparent;
+    color: var(--nv-accent);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    cursor: pointer;
+
+    &:hover,
+    &:active { text-decoration: underline; }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+
+    @media (pointer: coarse) {
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -0.75rem -0.5rem;
+      }
+    }
+  }
+
+  // trailing: the app's own, at the box's end; at its foot in a field of several lines (below).
+  .text-field-trailing {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+  }
+
   // The box carries the edge and the focus, so the icon and the action sit
   // inside the field, not beside it.
   .text-field-box {
@@ -225,6 +270,7 @@ $text-field-medium: map.get($text-field-sizes, "medium");
     padding-bottom: $--space--8;
   }
   &[data-multiline] .text-field-icon { margin-top: 0.125rem; }
+  &[data-multiline] .text-field-trailing { align-self: flex-end; }
   &[data-multiline] .text-field-input { min-height: 4.75rem; resize: vertical; line-height: 1.5; }
 
   // On a phone: 16px text, or iOS zooms the page in when the field takes

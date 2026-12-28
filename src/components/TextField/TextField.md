@@ -167,6 +167,21 @@ import { Layout, TextField } from '@nurvus/ui';
 </Layout>
 ```
 
+### A Button on the Label's Line, and Something at the Field's End
+`labelAction` is a small text button at the end of the label's line, for the one thing a person may need instead of filling the field: "Forgot password?" beside Password. It sits where the field is named, so it is found before typing, and the field keeps its whole width. One per field, in a few words; it is not drawn with `hideLabel`, which leaves it no line.
+
+`trailing` is something of the app's inside the box at its end, after the words and before the field's own button (`action`): a unit ("mi"), a count of characters, the send button of a message box. In a field of several lines it sits at the foot, where the last line ends, so a message's send button stays by the thumb as the box grows. The field does not name it: a control in it needs its own name. For a single button that acts on the field (clear it, look something up), use `action`, which is sized and placed for you.
+
+```jsx
+import { Button, Layout, Text, TextField } from '@nurvus/ui';
+
+<Layout display="flex" flexDirection="column" itemSpacing={ 16 } style={ { maxWidth: 360 } }>
+  <TextField label="Password" type="password" autoComplete="current-password" labelAction={ { label: 'Forgot password?', onClick: () => {} } } />
+  <TextField label="Search radius" defaultValue="25" trailing={ <Text variant="caption" tone="muted">mi</Text> } />
+  <TextField label="Message" hideLabel multiline placeholder="Write a message" trailing={ <Button size="small" icon="arrow-up" aria-label="Send" /> } />
+</Layout>
+```
+
 ### A Link to Copy
 Read-only, with the copy button inside it
 ```jsx

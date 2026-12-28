@@ -3,7 +3,7 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { fieldId } from '../fieldId';
 import Icon from './Icon';
-import { spawn, ElementProps } from './spawn';
+import { spawn, ElementProps, Child } from './spawn';
 import { updatable, NurvusElement } from './update';
 import '../components/TextField/TextField.scss';
 
@@ -22,9 +22,20 @@ export interface TextFieldAction {
   onClick: () => void;
 }
 
+export interface TextFieldLabelAction {
+  /** Its words ("Forgot password?"). */
+  label: string;
+  /** Called on a click. */
+  onClick: () => void;
+}
+
 export interface TextFieldProps extends ElementProps {
   /** The field's name, shown above it and tied to it. */
   label: string;
+  /** A small text button at the end of the label's line ("Forgot password?"). Not drawn with hideLabel. As the React TextField. */
+  labelAction?: TextFieldLabelAction;
+  /** Something of the app's inside the box at its end, before `action`: a unit, a count, a send button; at the foot in a multiline field. As the React TextField. */
+  trailing?: Child;
   /** Keep the label for screen readers only. */
   hideLabel?: boolean;
   /** One line of help under the field. Hidden while an error shows. */
@@ -60,7 +71,7 @@ export interface TextFieldProps extends ElementProps {
  */
 export default function TextField(props: TextFieldProps): NurvusElement<HTMLDivElement, TextFieldProps> {
   let revealed = false;
-  return updatable(({ label, hideLabel = false, hint, error, icon, size = 'medium', shape = 'default', variant = 'default', multiline = false, action, className, style, id, type = 'text', disabled, readOnly, ...rest }: TextFieldProps) => {
+  return updatable(({ label, hideLabel = false, hint, error, icon, size = 'medium', shape = 'default', variant = 'default', multiline = false, action, labelAction, trailing, className, style, id, type = 'text', disabled, readOnly, ...rest }: TextFieldProps) => {
     const fid = fieldId(id as string | undefined, 'field');
     const password = type === 'password';
     const input = spawn<HTMLInputElement>({
@@ -109,12 +120,21 @@ export default function TextField(props: TextFieldProps): NurvusElement<HTMLDivE
       'data-disabled': disabled || undefined,
       'data-readonly': readOnly || undefined,
       children: [
-        { tag: 'label', className: classNames('text-field-label', CONSTANT.CLASS_PREFIX), htmlFor: fid, 'data-hidden': hideLabel || undefined, children: label },
+        labelAction && !hideLabel
+          ? {
+            className: classNames('text-field-label-row', CONSTANT.CLASS_PREFIX),
+            children: [
+              { tag: 'label', className: classNames('text-field-label', CONSTANT.CLASS_PREFIX), htmlFor: fid, children: label },
+              { tag: 'button', type: 'button', className: classNames('text-field-label-action', CONSTANT.CLASS_PREFIX), onClick: labelAction.onClick, children: labelAction.label },
+            ],
+          }
+          : { tag: 'label', className: classNames('text-field-label', CONSTANT.CLASS_PREFIX), htmlFor: fid, 'data-hidden': hideLabel || undefined, children: label },
         {
           className: classNames('text-field-box', CONSTANT.CLASS_PREFIX),
           children: [
             icon ? Icon({ name: icon, className: 'text-field-icon' }) : null,
             input,
+            trailing ? { tag: 'span', className: classNames('text-field-trailing', CONSTANT.CLASS_PREFIX), children: trailing } : null,
             action ? actionButton(action) : password ? reveal() : null,
           ],
         },

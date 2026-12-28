@@ -21,9 +21,22 @@ export interface TextFieldAction {
   onClick: () => void;
 }
 
+export interface TextFieldLabelAction {
+  /** Its words ("Forgot password?"). */
+  label: string;
+  /** Called on a click. */
+  onClick: () => void;
+}
+
 export interface TextFieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
   /** The field's name, shown above it and tied to it, so screen readers say it too. */
   label: string;
+  /**
+   * A small text button at the end of the label's line, for the one thing a person may need instead of filling the
+   * field ("Forgot password?" beside Password). On the label's line, so it is found where the field is named and the
+   * field's own row keeps its width. Not drawn with `hideLabel`: there is no line for it.
+   */
+  labelAction?: TextFieldLabelAction;
   /** Keep the label for screen readers only: a search box whose icon and placeholder already say what it is. */
   hideLabel?: boolean;
   /** One line of help under the field. Hidden while an error shows. */
@@ -48,6 +61,12 @@ export interface TextFieldProps extends Omit<React.InputHTMLAttributes<HTMLInput
   variant?: TextFieldVariant;
   /** Several lines: a `<textarea>`, 96px tall to start. */
   multiline?: boolean;
+  /**
+   * Something of the app's inside the box at its end, after the words and before `action`: a unit ("mi"), a count, a
+   * send button in a message box. In a field of several lines it sits at the foot, where the last line ends. The field
+   * does not name it: give a control in it its own name.
+   */
+  trailing?: React.ReactNode;
   /** A button inside the end of the field that acts on it: clear it, look up an address. A password field gets Show and Hide on its own. */
   action?: TextFieldAction;
   /** A value to read and copy, not to change: a link to send, an id. The box takes the surface fill; the text keeps its full color and can be selected (a disabled field's is dimmed and can't). */
@@ -76,6 +95,8 @@ export default function TextField({
   variant = 'default',
   multiline = false,
   action,
+  labelAction,
+  trailing,
   className,
   style,
   id,
@@ -114,12 +135,20 @@ export default function TextField({
       data-disabled={ disabled || undefined }
       data-readonly={ readOnly || undefined }
     >
-      <label className={ classNames('text-field-label', CONSTANT.CLASS_PREFIX) } htmlFor={ fieldId } data-hidden={ hideLabel || undefined }>{ label }</label>
+      { labelAction && !hideLabel ? (
+        <div className={ classNames('text-field-label-row', CONSTANT.CLASS_PREFIX) }>
+          <label className={ classNames('text-field-label', CONSTANT.CLASS_PREFIX) } htmlFor={ fieldId }>{ label }</label>
+          <button type="button" className={ classNames('text-field-label-action', CONSTANT.CLASS_PREFIX) } onClick={ labelAction.onClick }>{ labelAction.label }</button>
+        </div>
+      ) : (
+        <label className={ classNames('text-field-label', CONSTANT.CLASS_PREFIX) } htmlFor={ fieldId } data-hidden={ hideLabel || undefined }>{ label }</label>
+      ) }
       <div className={ classNames('text-field-box', CONSTANT.CLASS_PREFIX) }>
         { icon ? <Icon name={ icon } className="text-field-icon" /> : null }
         { multiline
           ? <textarea { ...control } { ...(restProps as React.TextareaHTMLAttributes<HTMLTextAreaElement>) } />
           : <input { ...control } type={ password && revealed ? 'text' : type } { ...restProps } /> }
+        { trailing ? <span className={ classNames('text-field-trailing', CONSTANT.CLASS_PREFIX) }>{ trailing }</span> : null }
         { end ? (
           <button type="button" className={ classNames('text-field-action', CONSTANT.CLASS_PREFIX) } aria-label={ end.label } title={ end.label } onClick={ end.onClick } disabled={ disabled }>
             <Icon name={ end.icon } />

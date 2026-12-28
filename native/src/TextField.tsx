@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Text as RNText, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
 import { Pressable } from './Reach';
 import Icon, { type IconName } from './Icon';
+import { byKeys } from './byKeys';
 import { seeThrough } from './color';
 import metrics from './shared/textFieldMetrics.json';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
@@ -23,12 +24,25 @@ export interface TextFieldAction {
   onClick: () => void;
 }
 
+export interface TextFieldLabelAction {
+  /** Its words ("Forgot password?"). */
+  label: string;
+  /** Called on a press. */
+  onClick: () => void;
+}
+
 /** What kind of words: a password gets Show and Hide; email, tel, number, url and search bring their keyboard. */
 export type TextFieldType = 'text' | 'password' | 'email' | 'tel' | 'number' | 'url' | 'search';
 
 export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'editable' | 'multiline' | 'secureTextEntry' | 'readOnly'> {
   /** The field's name, shown above it and tied to it, so screen readers say it too. */
   label: string;
+  /**
+   * A small text button at the end of the label's line, for the one thing a person may need instead of filling the
+   * field ("Forgot password?" beside Password). On the label's line, so it is found where the field is named and the
+   * field's own row keeps its width. Not drawn with `hideLabel`: there is no line for it.
+   */
+  labelAction?: TextFieldLabelAction;
   /** Keep the label for screen readers only: a search box whose icon and placeholder already say what it is. */
   hideLabel?: boolean;
   /** One line of help under the field. Hidden while an error shows. */
@@ -55,6 +69,12 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style' | 'editable
   multiline?: boolean;
   /** A button inside the end of the field that acts on it: clear it, look up an address. A password field gets Show and Hide on its own. */
   action?: TextFieldAction;
+  /**
+   * Something of the app's inside the box at its end, after the words and before `action`: a unit ("mi"), a count, a
+   * send button in a message box. In a field of several lines it sits at the foot, where the last line ends. The field
+   * does not name it: give a control in it its own name.
+   */
+  trailing?: React.ReactNode;
   /** A value to read and copy, not to change: a link to send, an id. The box takes the surface fill; the text keeps its full color and can be selected (a disabled field's is dimmed and can't). */
   readOnly?: boolean;
   /** Shown but not usable: dimmed, and it can't take focus. */
@@ -101,6 +121,8 @@ export default function TextField({
   variant = 'default',
   multiline = false,
   action,
+  labelAction,
+  trailing,
   readOnly,
   disabled,
   type = 'text',
@@ -141,7 +163,27 @@ export default function TextField({
 
   return (
     <View style={ [{ flexDirection: 'column', gap: 4, minWidth: 0, alignSelf: 'stretch' }, style] }>
-      { hideLabel ? null : (
+      { hideLabel ? null : labelAction ? (
+        // The label and, at the line's end, its text button: the accent at 14/20, underlined under a pointer, 44 to a finger.
+        <View testID="nurvus-textfield-label-row" style={ { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 } }>
+          <RNText importantForAccessibility="no" accessibilityElementsHidden style={ [face('sans', '500', fonts), { fontSize: 14, lineHeight: 20, color: colors.text, flexShrink: 1 }] }>{ label }</RNText>
+          <Pressable
+            testID="nurvus-textfield-label-action"
+            accessibilityRole="button"
+            onPress={ labelAction.onClick }
+            hitSlop={ finger ? { top: 12, bottom: 12, left: 8, right: 8 } : undefined }
+            style={ (state) => {
+              const { focused: keyed } = state as typeof state & { focused?: boolean };
+              return [{ flexShrink: 0, borderRadius: corner(2, look) }, byKeys(keyed) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null] as StyleProp<ViewStyle>;
+            } }
+          >
+            { (state) => {
+              const { pressed, hovered: over } = state as typeof state & { hovered?: boolean };
+              return <RNText style={ [face('sans', '500', fonts), { fontSize: 14, lineHeight: 20, color: colors.accent }, pressed || over ? { textDecorationLine: 'underline' } : null] }>{ labelAction.label }</RNText>;
+            } }
+          </Pressable>
+        </View>
+      ) : (
         <RNText importantForAccessibility="no" accessibilityElementsHidden style={ [face('sans', '500', fonts), { fontSize: 14, lineHeight: 20, color: colors.text }] }>{ label }</RNText>
       ) }
       <View
@@ -171,6 +213,10 @@ export default function TextField({
           style={ [words, { flex: 1, minWidth: 0, margin: 0, padding: 0, borderWidth: 0, ...({ outlineStyle: 'none' } as unknown as TextStyle) }, multiline ? { minHeight: 76 } : { height: '100%' }] }
           { ...restProps }
         />
+        { trailing ? (
+          // The app's own, at the box's end: in its middle on one line, at its foot under several.
+          <View testID="nurvus-textfield-trailing" style={ [{ flexShrink: 0, flexDirection: 'row', alignItems: 'center' }, multiline ? { alignSelf: 'flex-end' } : null] }>{ trailing }</View>
+        ) : null }
         { end ? (
           <Pressable
             accessibilityRole="button"
