@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { View, type StyleProp, type ViewStyle } from 'react-native';
+import { View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { iconNodes, iconWeight, type IconName } from './shared/icons';
 import { ICON_DEFAULT_SIZE } from './shared/iconSize';
@@ -7,7 +7,8 @@ import { InheritContext, useNurvusTheme } from './theme';
 
 export type { IconName };
 
-export interface IconProps {
+/** Its own props, and a View's (testID, nativeID, onLayout), which go to the box round the drawing. */
+export interface IconProps extends Omit<ViewProps, 'children' | 'style'> {
   /** Which icon (Foundations > Icons lists them all). */
   name: IconName;
   /**
@@ -41,7 +42,7 @@ const toPx = (size: number | string, em: number): number => {
  * colour of the words around it. With no size it fits the words beside it: as tall as a capital letter. Decorative
  * unless you give it a label.
  */
-export default function Icon({ name, size, label, strokeWidth = iconWeight(name), color, style }: IconProps) {
+export default function Icon({ name, size, label, strokeWidth = iconWeight(name), color, style, ...restProps }: IconProps) {
   const { colors } = useNurvusTheme();
   const inherited = useContext(InheritContext);
   const ink = color ?? inherited.color ?? colors.text;
@@ -50,7 +51,7 @@ export default function Icon({ name, size, label, strokeWidth = iconWeight(name)
   // and Android's no-hide-descendants), on a View round the drawing: react-native-svg would hand them to a browser's <svg>.
   const a11y = label ? { accessible: true, role: 'img' as const, 'aria-label': label } : { 'aria-hidden': true };
   return (
-    <View style={ [{ width: px, height: px }, style] } { ...a11y }>
+    <View style={ [{ width: px, height: px }, style] } { ...a11y } { ...restProps }>
       <Svg
         viewBox="0 0 24 24"
         width={ px }
