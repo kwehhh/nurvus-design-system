@@ -305,6 +305,13 @@ const CASES = [
   ['TextField', (L) => <L.TextField label="Title" placeholder="Untitled note" />],
   ['TextField with a hint', (L) => <L.TextField label="Email" type="email" placeholder="you@example.com" hint="We only write about your account." />],
   ['TextField with an error', (L) => <L.TextField label="Email" type="email" defaultValue="me@" error="That email is missing its end." />],
+  ['Button that opens, shut', (L) => <L.Button type="secondary" wings={ false }>Filters</L.Button>],
+  ['Button that opens, open', (L) => <L.Button type="secondary" wings>Filters</L.Button>],
+  ['Button that opens, alone', (L) => <L.Button type="ghost" wings={ false } { ...(L === Web ? { 'aria-label': 'Show the details' } : { accessibilityLabel: 'Show the details' }) } />],
+  ['Button that opens, small with an icon', (L) => <L.Button size="small" type="outline" icon="calendar" wings={ false }>This week</L.Button>],
+  ['TextField with a label action', (L) => column(L, 280, <L.TextField label="Password" type="password" labelAction={ { label: 'Forgot password?', onClick: () => {} } } />)],
+  ['TextField with a unit at its end', (L) => column(L, 280, <L.TextField label="Radius" defaultValue="25" trailing={ <L.Text variant="caption" tone="muted">mi</L.Text> } />)],
+  ['TextField of several lines with a button at its end', (L) => column(L, 280, <L.TextField multiline label="Message" hideLabel placeholder="Write a message" trailing={ <L.Button size="small" icon="arrow-up" { ...(L === Web ? { 'aria-label': 'Send' } : { accessibilityLabel: 'Send' }) } /> } />)],
   ['TextField search', (L) => <L.TextField label="Search notes" hideLabel icon="search" placeholder="Search notes" />],
   ...['small', 'large'].map((size) => [`TextField ${size}`, (L) => <L.TextField size={ size } label="Title" placeholder="Untitled note" />]),
   ['TextField round with a button', (L) => <L.TextField shape="round" label="Search notes" hideLabel icon="search" defaultValue="paper" action={ { icon: 'close', label: 'Clear the search', onClick: () => {} } } />],
@@ -460,6 +467,52 @@ function ThreadAgain() {
   );
 }
 
+/** Counts its presses, in words a script reads. */
+function Presses({ L, size, id }) {
+  const [n, setN] = React.useState(0);
+  const press = L === Web ? { onClick: () => setN((v) => v + 1) } : { onPress: () => setN((v) => v + 1) };
+  return (
+    <div style={ { padding: '16px 0' } }>
+      <L.Button size={ size } type="secondary" { ...press }>Save</L.Button>
+      <span data-testid={ id }>{ n }</span>
+    </div>
+  );
+}
+
+/** A Button that opens and shuts: each press turns its wings. */
+function Opens({ L, alone }) {
+  const [open, setOpen] = React.useState(false);
+  const press = L === Web ? { onClick: () => setOpen((v) => !v), 'aria-expanded': open, 'aria-label': alone ? 'Show the details' : undefined } : { onPress: () => setOpen((v) => !v), 'aria-expanded': open, accessibilityLabel: alone ? 'Show the details' : undefined };
+  return <L.Button type="secondary" wings={ open } { ...press }>{ alone ? null : 'Details' }</L.Button>;
+}
+
+/** A Sheet that says each time it has finished closing. */
+function SheetCloses({ L, id }) {
+  const [open, setOpen] = React.useState(false);
+  const [n, setN] = React.useState(0);
+  const press = (fn) => (L === Web ? { onClick: fn } : { onPress: fn });
+  return (
+    <div>
+      <L.Button type="secondary" { ...press(() => setOpen(true)) }>Open</L.Button>
+      <span data-testid={ id }>{ n }</span>
+      <L.Sheet visible={ open } title="Closes" id={ `${id}-sheet` } onClose={ () => setOpen(false) } onClosed={ () => setN((v) => v + 1) }>
+        <L.Button type="secondary" { ...press(() => setOpen(false)) }>Done</L.Button>
+      </L.Sheet>
+    </div>
+  );
+}
+
+/** A field whose label action counts its presses. */
+function LabelPress({ L, id }) {
+  const [n, setN] = React.useState(0);
+  return (
+    <div style={ { width: 280 } }>
+      <L.TextField label="Password" type="password" labelAction={ { label: 'Forgot password?', onClick: () => setN((v) => v + 1) } } />
+      <span data-testid={ id }>{ n }</span>
+    </div>
+  );
+}
+
 const RING = 'rgb(1, 2, 3)';
 const held = <View testID="held" style={ { width: 20, height: 20 } } />;
 const OWN_CASES = [
@@ -520,6 +573,21 @@ const OWN_CASES = [
   ['calendar: native, a switch in its header', <Native.Calendar style={ { width: 300 } } locale="en-US" view="month" month="2026-09" today="2026-12-17" headerExtra={ <View testID="own-calendar-extra" style={ { width: 170, height: 32 } } /> } />],
   ['calendar: web, a switch in its header', <Web.Calendar style={ { width: 300 } } locale="en-US" view="month" month="2026-09" today="2026-12-17" headerExtra={ <span data-testid="own-calendar-extra" style={ { flex: 'none', width: 170, height: 32 } } /> } />],
   // An Icon takes a View's props on the box round its drawing.
+  // The finger's reach in a browser (react-native-web has no hitSlop), a Button's wings, a Sheet's onClosed, a field's label action and what it holds at its end.
+  ['reach: native, a medium button', <Presses L={ Native } size="medium" id="own-reach-medium" />],
+  ['reach: native, a small button', <Presses L={ Native } size="small" id="own-reach-small" />],
+  ['wings: native, with words', <Opens L={ Native } />],
+  ['wings: native, alone', <Opens L={ Native } alone />],
+  ['wings: web, with words', <Opens L={ Web } />],
+  ['wings: web, alone', <Opens L={ Web } alone />],
+  ['closed: native', <SheetCloses L={ Native } id="own-closed-native" />],
+  ['closed: web', <SheetCloses L={ Web } id="own-closed-web" />],
+  ['field: native, a label action', <LabelPress L={ Native } id="own-label-native" />],
+  ['field: web, a label action', <LabelPress L={ Web } id="own-label-web" />],
+  ['field: native, a unit at its end', <div style={ { width: 280 } }><Native.TextField label="Radius" defaultValue="25" trailing={ <View testID="own-trailing" style={ { width: 20, height: 16 } } /> } action={ { icon: 'close', label: 'Clear', onClick: () => {} } } /></div>],
+  ['field: native, several lines, a button at its end', <div style={ { width: 280 } }><Native.TextField multiline label="Message" trailing={ <View testID="own-trailing" style={ { width: 32, height: 32 } } /> } /></div>],
+  ['field: web, a unit at its end', <div style={ { width: 280 } }><Web.TextField label="Radius" defaultValue="25" trailing={ <span data-testid="own-trailing" style={ { display: 'block', width: 20, height: 16 } } /> } action={ { icon: 'close', label: 'Clear', onClick: () => {} } } /></div>],
+  ['field: web, several lines, a button at its end', <div style={ { width: 280 } }><Web.TextField multiline label="Message" trailing={ <span data-testid="own-trailing" style={ { display: 'block', width: 32, height: 32 } } /> } /></div>],
   ['icon: native, named for a test', <Native.Icon name="calendar" testID="own-icon" />],
   ['heatmap: web, 320 wide', <div style={ { width: 320 } }><Web.Heatmap locale="en-US" month="2026-12" today="2026-12-17" marks={ BUSY } total={ due } emptyLabel="nothing due" /></div>],
 ];
