@@ -37,6 +37,11 @@ export interface LineChartProps extends ElementProps {
   dots?: boolean;
   /** The table under the chart, behind these words ("Show as a table"); false leaves it out. */
   table?: boolean | string;
+  /**
+   * Where the tooltip goes under a mouse or a pen: 'point' (over the column or the point, the default) or 'pointer'
+   * (beside the pointer, going with it, the number on a line of its own). The keyboard and a finger keep 'point'.
+   */
+  tooltip?: 'point' | 'pointer';
   /** What the chart says when there are no points ("Nothing to show"). */
   emptyLabel?: string;
   /** The language of the numbers and dates. */
@@ -55,7 +60,7 @@ export default function LineChart(props: LineChartProps = {}): Root {
   let moved = 0;
   return updatable(({
     data = [], series, label = '', valueLabel, keyLabel, keyName, valueName = 'Value', height = 160, area = true, dots, table = true,
-    emptyLabel = 'Nothing to show', locale, className, id, style, events, ...rest
+    tooltip = 'point', emptyLabel = 'Nothing to show', locale, className, id, style, events, ...rest
   }: LineChartProps) => {
     const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
     const n = data.length;
@@ -73,6 +78,7 @@ export default function LineChart(props: LineChartProps = {}): Root {
       id: fieldId(id as string | undefined, 'line-chart'),
       style: css,
       'data-dots': (dots ?? n <= LINE_CHART_DOTS) ? '' : undefined,
+      'data-tooltip': tooltip === 'pointer' ? 'pointer' : undefined,
       'data-series': many ? String(model.lines.length) : undefined,
       ...rest,
       events,

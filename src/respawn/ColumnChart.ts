@@ -29,6 +29,11 @@ export interface ColumnChartProps extends ElementProps {
   height?: number;
   /** The table under the chart, behind these words ("Show as a table"); false leaves it out. */
   table?: boolean | string;
+  /**
+   * Where the tooltip goes under a mouse or a pen: 'point' (over the column or the point, the default) or 'pointer'
+   * (beside the pointer, going with it, the number on a line of its own). The keyboard and a finger keep 'point'.
+   */
+  tooltip?: 'point' | 'pointer';
   /** What the chart says when there are no columns ("Nothing to show"). */
   emptyLabel?: string;
   /** The language of the numbers and dates. */
@@ -47,7 +52,7 @@ export default function ColumnChart(props: ColumnChartProps = {}): Root {
   let moved = 0;
   return updatable(({
     data = [], label = '', valueLabel, keyLabel, keyName, valueName = 'Value', height = 160, table = true,
-    emptyLabel = 'Nothing to show', locale, className, id, style, events, ...rest
+    tooltip = 'point', emptyLabel = 'Nothing to show', locale, className, id, style, events, ...rest
   }: ColumnChartProps) => {
     const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
     const n = data.length;
@@ -62,6 +67,7 @@ export default function ColumnChart(props: ColumnChartProps = {}): Root {
       className: classNames(className, 'column-chart', CONSTANT.CLASS_PREFIX),
       id: fieldId(id as string | undefined, 'column-chart'),
       style: css,
+      'data-tooltip': tooltip === 'pointer' ? 'pointer' : undefined,
       ...rest,
       events,
       tag: 'div',

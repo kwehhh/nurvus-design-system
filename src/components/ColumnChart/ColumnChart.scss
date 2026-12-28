@@ -183,4 +183,20 @@
     height: 0;
     pointer-events: none;
   }
+
+  // The scale's numbers and the keys under the columns: the smallest type, as LineChart's.
+  .column-chart-tick, .column-chart-axis { font-size: var(--11--regular); }
+
+  // tooltip="pointer": beside the pointer and going with it, so it never takes the pointer; the number on its own line.
+  &[data-tooltip="pointer"] .column-chart-tip .tooltip-bubble {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: $--space--8 $--space--12;
+    white-space: nowrap;
+
+    strong { font-weight: 600; font-size: var(--nv-type-body-size); }
+    span { opacity: 0.75; }
+  }
+  &[data-tooltip="pointer"] .column-chart-tip[data-open="true"] .tooltip-bubble { pointer-events: none; }
 }

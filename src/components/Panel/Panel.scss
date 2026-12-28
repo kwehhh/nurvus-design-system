@@ -23,6 +23,8 @@
     --panel-from: var(--panel-fill, #{face(var(--nv-raised, var(--nv-surface)))});
     --panel-to: var(--panel-fill, #{face(var(--nv-shade, var(--nv-surface)))});
     background: linear-gradient(180deg, var(--panel-from), var(--panel-to));
+    // A chart's points are ringed in the ground they sit on: the middle of the fade.
+    --nv-chart-ground: color-mix(in srgb, var(--panel-from), var(--panel-to));
   }
 
   .panel-body {

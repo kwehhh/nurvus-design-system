@@ -182,12 +182,41 @@ export function columnChartPointer(root: HTMLElement, parts: { cls?: string; mar
     if (tip) tip.dataset.open = 'false';
     document.removeEventListener('keydown', esc);
   }
-  function showCol(col: HTMLElement) {
+  // tooltip="pointer" (data-tooltip on the root): under a mouse or a pen the tooltip goes with the pointer, beside
+  // it, and its number is on a line of its own. With the keyboard, and under a finger, it is over the column as before.
+  const follows = () => root.dataset.tooltip === 'pointer';
+  function place(x: number, y: number) {
+    if (!tip || !bubble) return;
+    const box = root.getBoundingClientRect();
+    const width = bubble.offsetWidth;
+    const view = document.documentElement.clientWidth || window.innerWidth;
+    const left = Math.max(8, Math.min(x + 14, view - width - 8));
+    tip.style.left = `${Math.round(left - box.left)}px`;
+    tip.style.top = `${Math.round(Math.max(bubble.offsetHeight + 16, y - 4) - box.top)}px`;
+  }
+  function showCol(col: HTMLElement, point?: { x: number; y: number }) {
     if (!tip || !bubble) return;
     if (shown && shown !== col) shown.removeAttribute('data-active');
     shown = col;
     col.setAttribute('data-active', 'true');
-    bubble.textContent = col.dataset.tip || '';
+    const words = col.dataset.tip || '';
+    if (follows()) {
+      // "7 visits · 4 PM – 5 PM": the first part on its own line, the rest under it.
+      const cut = words.indexOf(' · ');
+      const first = document.createElement('strong');
+      first.textContent = cut < 0 ? words : words.slice(0, cut);
+      const rest = document.createElement('span');
+      rest.textContent = cut < 0 ? '' : words.slice(cut + 3);
+      bubble.replaceChildren(first, ...(cut < 0 ? [] : [rest]));
+    } else {
+      bubble.textContent = words;
+    }
+    if (point && follows()) {
+      place(point.x, point.y);
+      tip.dataset.open = 'true';
+      document.addEventListener('keydown', esc);
+      return;
+    }
     const box = root.getBoundingClientRect();
     const bar = (col.querySelector(`.${mark}`) || col).getBoundingClientRect();
     const plot = col.getBoundingClientRect();
@@ -207,7 +236,7 @@ export function columnChartPointer(root: HTMLElement, parts: { cls?: string; mar
     if (quiet && Math.abs(event.clientX - quiet.x) < 2 && Math.abs(event.clientY - quiet.y) < 2) return;
     quiet = null;
     const col = colAt(event.target);
-    if (col) { if (col !== shown) showCol(col); return; }
+    if (col) { if (col !== shown) showCol(col, { x: event.clientX, y: event.clientY }); return; }
     if (tip && tip.contains(event.target as Node)) return;
     if (!root.contains(document.activeElement) || !keyboardFocus(document.activeElement)) hide();
   };
@@ -226,7 +255,10 @@ export function columnChartPointer(root: HTMLElement, parts: { cls?: string; mar
   };
   const move = (event: PointerEvent) => {
     if (event.pointerType !== 'touch') at = { x: event.clientX, y: event.clientY };
-    if (!pressing) return;
+    if (!pressing) {
+      if (event.pointerType !== 'touch' && shown && follows() && !quiet && colAt(event.target) === shown) place(event.clientX, event.clientY);
+      return;
+    }
     const col = colAt(document.elementFromPoint(event.clientX, event.clientY));
     if (col && col !== shown) showCol(col);
   };

@@ -46,6 +46,11 @@ export interface LineChartProps extends React.HTMLAttributes<HTMLDivElement> {
    * leave it out). false leaves the table out: then give the numbers on the page some other way.
    */
   table?: boolean | string;
+  /**
+   * Where the tooltip goes under a mouse or a pen: 'point' (over the column or the point, the default) or 'pointer'
+   * (beside the pointer, going with it, the number on a line of its own). The keyboard and a finger keep 'point'.
+   */
+  tooltip?: 'point' | 'pointer';
   /** What the chart says when there are no points. "Nothing to show" if you leave it out. */
   emptyLabel?: string;
   /** The language of the numbers and dates. The browser's if you leave it out. */
@@ -77,6 +82,7 @@ export default function LineChart({
   area = true,
   dots,
   table = true,
+  tooltip = 'point',
   emptyLabel = 'Nothing to show',
   locale,
   className,
@@ -133,6 +139,7 @@ export default function LineChart({
       id={ rootId }
       style={ vars }
       data-dots={ (dots ?? n <= LINE_CHART_DOTS) ? '' : undefined }
+      data-tooltip={ tooltip === 'pointer' ? 'pointer' : undefined }
       data-series={ many ? model.lines.length : undefined }
       { ...restProps }
     >

@@ -103,6 +103,16 @@ const data = REQUESTS.map((value, h) => ({ key: String(h).padStart(2, '0'), valu
 </div>
 ```
 
+### The Tooltip Beside the Pointer
+`tooltip="pointer"` puts the tooltip beside the mouse and moves it with it, the number on a line of its own. Use it on a page of several charts read with a mouse, where the eye is already at the pointer. The keyboard and a finger keep the tooltip over the point. ColumnChart takes the same prop.
+```jsx
+import { LineChart } from '@nurvus/ui';
+
+<LineChart label="Visits by hour" tooltip="pointer" valueLabel={ (n) => `${n} visits` } data={ [
+  { key: '9 AM', value: 3 }, { key: '10 AM', value: 7 }, { key: '11 AM', value: 2 }, { key: '12 PM', value: 5 }, { key: '1 PM', value: 8 }, { key: '2 PM', value: 4 },
+] } />
+```
+
 ### Rules
 - **One line in the accent; two to four in the chart colours.** One measure is one line in ColumnChart's colour (the theme's `chart-single`), no legend. Measures of the same kind and size (people, bots and others, all visits a day) can share the chart with `series`: each line in a chart colour, named in a legend and at its end (the names moved apart so they never touch), in forced colours dashed or dotted, so a line is never told by colour alone; no area under them. A fifth folds into Other or goes on a chart of its own. Two measures of a different size (requests and visitors) are still two charts, one under the other, never one chart with two scales.
 - **A 2 line, smoothed without overshoot.** The line is 2 wide at any size and curves through every point without going past either point of a stretch: it never bumps over the top or dips under zero where the data does not. The area under it is the same colour at 14%, a wash that carries nothing the line does not.
