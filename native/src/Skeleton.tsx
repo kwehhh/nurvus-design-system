@@ -2,21 +2,24 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Animated, Easing, Platform, View, useWindowDimensions, type DimensionValue, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { seeThrough } from './color';
+import buttonMetrics from './shared/metrics.json';
 import motion from './shared/motion.json';
+import tagMetrics from './shared/tagMetrics.json';
+import fieldMetrics from './shared/textFieldMetrics.json';
 import { useStill } from './still';
 import { corner, typeStyle, useNurvusTheme } from './theme';
 
-/** What loads where the block is: a title, a line of body text, a caption, a medium Button, a picture or a face. */
-export type SkeletonKind = 'title' | 'body' | 'caption' | 'button' | 'picture' | 'face';
+/** What loads where the block is: a title, a line of body text, a caption, an eyebrow, a medium or a large Button, a field, a Tag, a picture or a face. */
+export type SkeletonKind = 'title' | 'body' | 'caption' | 'eyebrow' | 'button' | 'button-large' | 'field' | 'tag' | 'picture' | 'face';
 /** How the block moves: a band of light on a slow pulse (both), the band alone, or the pulse alone. */
 export type SkeletonLook = 'combined' | 'sheen' | 'pulse';
 
 export interface SkeletonProps extends Omit<ViewProps, 'children'> {
-  /** What loads there, so the block is its size: a line of `title` (its 28 line, a block of 20), `body` (24, 16) or `caption` (20, 12) text, a medium `button` (40, rounded 12), a `picture` (a square, rounded 8) or a `face` (a circle). */
+  /** What loads there, so the block is its size: a line of `title` (its 28 line, a block of 20), `body` (24, 16), `caption` (20, 12) or `eyebrow` (16, 8) text, a medium `button` (40, rounded 12) or a large one, `button-large` (48), a large `field` (48, rounded 8, as wide as its row), a `tag` (22, rounded 6), a `picture` (a square, rounded 8) or a `face` (a circle). */
   kind?: SkeletonKind;
   /** How it moves: `combined`, a band of light crossing every 3.2 s on a slow pulse; `sheen`, the band alone; `pulse`, the block breathing to 70% of itself and back every 3 s. Each holds still when the system asks for less motion. */
   look?: SkeletonLook;
-  /** How wide a line or a button is: a percent of the space (a number) or any CSS width. A line fills its row, a button is 6rem. Vary it from line to line, so the lines read as text to come. */
+  /** How wide a line, a button, a field or a tag is: a percent of the space (a number) or any CSS width. A line and a field fill their row, a button is 6rem, a tag 3rem. Vary it from line to line, so the lines read as text to come. */
   width?: number | string;
   /** A picture's or a face's width and height: pixels (a number) or any CSS length. A picture is 64, a face 40. */
   size?: number | string;
@@ -31,6 +34,8 @@ const CROSSING = 0.75;
 /** The pulse: the block at 70% of itself halfway through. */
 const LOW = 0.7;
 const native = Platform.OS !== 'web';
+/** A medium Tag's height: its line, its room above and below, its edge. */
+const TAG = (({ lineHeight, paddingY, borderWidth }) => lineHeight + 2 * paddingY + 2 * borderWidth)(tagMetrics.sizes.medium.variants.default);
 
 /**
  * One clock for every block on the screen (the web's band is fixed to the window, and its pulse starts with the page):
@@ -97,8 +102,9 @@ function Band({ color }: { color: string }) {
 
 // Skeleton.scss: the part is the room the thing takes (a line of text is its whole line); the block is drawn in it, a
 // line's 4 above and below left clear, corners 4, so lines stack as text does and nothing moves when the words arrive.
-// The tint is the accent at 10% over whatever is under it. A medium Button (6rem by 40, corners 12), a picture (64,
-// corners 8) and a face (40, round) are the whole box.
+// The tint is the accent at 10% over whatever is under it. A Button (6rem by 40, or by 48 large; corners 12), a large
+// field (48, corners 8, its row's width), a Tag (3rem by 22, corners 6), a picture (64, corners 8) and a face (40,
+// round) are the whole box.
 /**
  * Where something will be while it loads: a block the size of what comes, a
  * tint of the accent (10%) that moves. The band of light is placed in the
@@ -120,15 +126,23 @@ export default function Skeleton({ kind = 'body', look = 'combined', width, size
   useEffect(() => (moving ? tick() : undefined), [moving]);
 
   const square = kind === 'picture' || kind === 'face';
-  const line = kind === 'title' || kind === 'body' || kind === 'caption';
+  const line = kind === 'title' || kind === 'body' || kind === 'caption' || kind === 'eyebrow';
   const side = length(size, 'px') ?? (kind === 'picture' ? 64 : 40);
   const wide = length(width, '%');
   const room: ViewStyle = square
     ? { width: side, height: side, alignSelf: 'flex-start', flexShrink: 0 }
-    : kind === 'button'
-      ? { width: wide ?? 96, height: 40, alignSelf: 'flex-start', flexShrink: 0 }
-      : { height: typeStyle(kind as 'title' | 'body' | 'caption', 0).lineHeight, ...(wide === undefined ? { alignSelf: 'stretch' } : { width: wide }) };
-  const radius = kind === 'face' ? 9999 : corner(kind === 'button' ? 12 : kind === 'picture' ? 8 : 4, themeLook);
+    : kind === 'button' || kind === 'button-large'
+      ? { width: wide ?? 96, height: buttonMetrics.sizes[kind === 'button' ? 'medium' : 'large'].height, alignSelf: 'flex-start', flexShrink: 0 }
+      : kind === 'tag'
+        ? { width: wide ?? 48, height: TAG, alignSelf: 'flex-start', flexShrink: 0 }
+        : {
+            // A large field's box, or a line of text's whole line; each fills its row unless `width` says.
+            height: kind === 'field' ? fieldMetrics.sizes.large.height : typeStyle(kind as 'title' | 'body' | 'caption' | 'eyebrow', 0).lineHeight,
+            ...(wide === undefined ? { alignSelf: 'stretch' } : { width: wide }),
+          };
+  const radius = kind === 'face'
+    ? 9999
+    : corner(kind === 'button' || kind === 'button-large' ? 12 : kind === 'picture' ? 8 : kind === 'field' ? fieldMetrics.sizes.large.radius : kind === 'tag' ? tagMetrics.sizes.medium.radius : 4, themeLook);
 
   return (
     <View

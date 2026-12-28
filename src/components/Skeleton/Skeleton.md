@@ -49,7 +49,7 @@ const RunCard = ({ look }) => (
 ```
 
 ### The Size of What Comes
-`kind` makes the block the thing it stands for, from the type scale and the components, so the swap moves nothing. A line of text takes its whole line and draws its block with 4 clear above and below: `title` 28 (a block of 20), `body` 24 (16), `caption` 20 (12), each rounded 4, so lines stack as text does. A `button` is a medium Button, 40 tall and rounded 12 (6rem wide unless `width` says). A `picture` is a square rounded 8 (64 unless `size` says), a `face` a circle (40, an Avatar's medium). Vary a line's `width`, so the lines read as text to come.
+`kind` makes the block the thing it stands for, from the type scale and the components, so the swap moves nothing. A line of text takes its whole line and draws its block with 4 clear above and below: `title` 28 (a block of 20), `body` 24 (16), `caption` 20 (12), `eyebrow` 16 (8), each rounded 4, so lines stack as text does. A `button` is a medium Button, 40 tall and rounded 12 (6rem wide unless `width` says); `button-large` is a large one, 48. A `field` is a large TextField, 48 tall and rounded 8, as wide as its row. A `tag` is a Tag, 22 tall and rounded 6 (3rem wide unless `width` says). A `picture` is a square rounded 8 (64 unless `size` says), a `face` a circle (40, an Avatar's medium). Vary a line's `width`, so the lines read as text to come.
 ```jsx
 import { Grid, Skeleton, Stack, Text } from '@nurvus/ui';
 
@@ -58,13 +58,17 @@ import { Grid, Skeleton, Stack, Text } from '@nurvus/ui';
     ['title', 'A title, 22/28'],
     ['body', 'A line of text, 16/24'],
     ['caption', 'A caption, 14/20'],
+    ['eyebrow', 'An eyebrow, 12/16'],
     ['button', 'A Button, medium'],
+    ['button-large', 'A Button, large'],
+    ['field', 'A field, large'],
+    ['tag', 'A Tag'],
     ['picture', 'A picture, 64'],
     ['face', 'A face, 40'],
   ].map(([kind, name]) => (
     <Stack key={ kind } gap={ 8 }>
       <div style={ { display: 'flex', alignItems: 'flex-end', height: 64 } }>
-        <Skeleton kind={ kind } style={ { flex: kind === 'title' || kind === 'body' || kind === 'caption' ? 1 : 'none' } } />
+        <Skeleton kind={ kind } style={ { flex: ['title', 'body', 'caption', 'eyebrow', 'field'].includes(kind) ? 1 : 'none' } } />
       </div>
       <Text variant="caption" tone="muted">{ name }</Text>
     </Stack>

@@ -26,18 +26,31 @@
 
   &[data-kind="title"] { height: var(--nv-type-title-line, 1.75rem); } // 22/28: a block of 20
   &[data-kind="caption"] { height: var(--nv-type-caption-line, 1.25rem); } // 14/20: a block of 12
+  &[data-kind="eyebrow"] { height: var(--nv-type-eyebrow-line, 1rem); } // 12/16: a block of 8
 
-  // A medium Button (40, its own radius 12), a picture (64, rounded 8), a face (40, round): the block is the whole box.
+  // A medium Button (40, its own radius 12) or a large one (48), a large field (48, rounded 8, its row's width), a Tag
+  // (22, rounded 6), a picture (64, rounded 8), a face (40, round): the block is the whole box.
   &[data-kind="button"],
+  &[data-kind="button-large"],
+  &[data-kind="tag"],
   &[data-kind="picture"],
   &[data-kind="face"] { flex: none; } // in a row, never squeezed
   &[data-kind="button"] { width: 6rem; height: 2.5rem; }
+  &[data-kind="button-large"] { width: 6rem; height: 3rem; }
+  &[data-kind="field"] { height: 3rem; }
+  &[data-kind="tag"] { width: 3rem; height: 1.375rem; }
   &[data-kind="picture"] { width: 4rem; height: 4rem; }
   &[data-kind="face"] { width: 2.5rem; height: 2.5rem; }
   &[data-kind="button"]::before,
+  &[data-kind="button-large"]::before,
+  &[data-kind="field"]::before,
+  &[data-kind="tag"]::before,
   &[data-kind="picture"]::before,
   &[data-kind="face"]::before { inset: 0; }
-  &[data-kind="button"]::before { border-radius: corner(var(--radius--12)); }
+  &[data-kind="button"]::before,
+  &[data-kind="button-large"]::before { border-radius: corner(var(--radius--12)); }
+  &[data-kind="field"]::before { border-radius: corner(var(--radius--8)); }
+  &[data-kind="tag"]::before { border-radius: corner(0.375rem); } // a medium Tag's 6
   &[data-kind="picture"]::before { border-radius: corner(var(--radius--8)); }
   &[data-kind="face"]::before { border-radius: 50%; }
 

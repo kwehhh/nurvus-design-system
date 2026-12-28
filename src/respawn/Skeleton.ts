@@ -4,15 +4,15 @@ import { spawn, ElementProps, Style } from './spawn';
 import { updatable, NurvusElement } from './update';
 import '../components/Skeleton/Skeleton.scss';
 
-export type SkeletonKind = 'title' | 'body' | 'caption' | 'button' | 'picture' | 'face';
+export type SkeletonKind = 'title' | 'body' | 'caption' | 'eyebrow' | 'button' | 'button-large' | 'field' | 'tag' | 'picture' | 'face';
 export type SkeletonLook = 'combined' | 'sheen' | 'pulse';
 
 export interface SkeletonProps extends ElementProps {
-  /** What loads there: title, body or caption text, a medium button, a picture or a face. */
+  /** What loads there: title, body, caption or eyebrow text, a medium or a large button, a field, a tag, a picture or a face. */
   kind?: SkeletonKind;
   /** How it moves: combined (the default), sheen or pulse. Each holds still with reduced motion. */
   look?: SkeletonLook;
-  /** How wide a line or a button is: a percent of the space (a number) or any CSS width. */
+  /** How wide a line, a button, a field or a tag is: a percent of the space (a number) or any CSS width. */
   width?: number | string;
   /** A picture's or a face's width and height: pixels (a number) or any CSS length. */
   size?: number | string;
