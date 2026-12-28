@@ -104,6 +104,7 @@ The props are the web's, except where a phone has no such thing:
 | A `Timeline` thread puts the time over who to 40em wide, or as `stacked` says | the same, to 640 wide, or as `stacked` says. What an entry holds is put up once and kept when the list is drawn again. An entry takes a `testID` and an `onLayout` on its own list item, to find it and to scroll to it. Something that happened whose `title` is not words has it under the line of who and when |
 | A `Calendar` takes `headerExtra` between the month's name and the two buttons | the same; the name keeps the room that is left, on one line |
 | An `Icon` takes HTML attributes on its `<svg>` | a View's props (`testID`, `nativeID`, `onLayout`) go to the box round the drawing |
+| A `Panel` with `variant="gradient"` fades from `--nv-raised` to `--nv-shade` with a CSS gradient | the same two colours (`colors.raised`, `colors.shade`), drawn by a layer under the content |
 | A `Timeline`'s title with an `href`, and its link to the whole list, are `<a>`; a date's exact day is its `<time>`'s title | `onNavigate(href, event)` hears the press (call `event.preventDefault()` to go to a screen of the app; else a phone opens it with Linking); a screen reader hears the exact day; a thread takes its phone layout to 640 wide; `title` and `author` can be anything to draw |
 
 ## Switch and Collapse
