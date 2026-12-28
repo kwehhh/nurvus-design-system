@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Linking, Platform, Pressable, Text as RNText, View, type GestureResponderEvent, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Icon from './Icon';
 import { InheritContext, corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { byKeys } from './byKeys';
 
 export interface SummaryRowProps extends Omit<PressableProps, 'children' | 'style' | 'onPress'> {
   /** What it is: "Waiting on you". One line; a long one ends in "…". */
@@ -99,7 +100,7 @@ export default function SummaryRow({ label, value, urgent = false, href, onPress
         return [
           row,
           { marginHorizontal: -REACH, paddingHorizontal: REACH, borderRadius: corner(8, look), backgroundColor: hovered || pressed ? colors['surface-hover'] : 'transparent' },
-          focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 0 } as ViewStyle : null,
+          byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 0 } as ViewStyle : null,
           style,
         ];
       } }

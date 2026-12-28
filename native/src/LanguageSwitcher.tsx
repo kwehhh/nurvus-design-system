@@ -2,6 +2,7 @@ import { Platform, Pressable, Text as RNText, View, useWindowDimensions, type Ge
 import metrics from './shared/languageSwitcherMetrics.json';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
+import { byKeys } from './byKeys';
 
 /** One language: its code, its name in its own words, and (on the web) where the page is in it. As @nurvus/ui's. */
 export interface LanguageSwitcherLanguage {
@@ -75,7 +76,7 @@ export default function LanguageSwitcher({ languages = [], current, label = 'Lan
                   const { focused } = state as typeof state & { focused?: boolean };
                   return [
                     { minHeight: m.height, minWidth: m.height, alignItems: 'center', justifyContent: 'center', borderRadius: corner(2, themeLook) },
-                    focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+                    byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
                   ];
                 } }
               >

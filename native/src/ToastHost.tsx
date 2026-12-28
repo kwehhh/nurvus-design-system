@@ -7,6 +7,7 @@ import shadows from './shared/shadows.json';
 import { TOAST_ICON, toastStore, type ToastItem, type ToastState } from './shared/toast';
 import { face, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
+import { byKeys } from './byKeys';
 
 export { toast, TOAST_MS, TOAST_MS_PER_WORD, TOAST_ACTION_MS, toastMsFor } from './shared/toast';
 export type { ToastTone, ToastAction, ToastOptions } from './shared/toast';
@@ -137,7 +138,7 @@ export default function ToastHost({ placement = 'bottom', topOffset, style, ...r
                   { height: 32, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
                   hovered ? { backgroundColor: seeThrough(colors.accent, 0.1) } : null,
                   s.pressed ? { backgroundColor: seeThrough(colors.accent, 0.16) } : null,
-                  focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 0 } as ViewStyle : null,
+                  byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 0 } as ViewStyle : null,
                 ] as StyleProp<ViewStyle>;
               } }
             >
@@ -158,7 +159,7 @@ export default function ToastHost({ placement = 'bottom', topOffset, style, ...r
                 return [
                   { width: 32, height: 32, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
                   hovered ? { backgroundColor: seeThrough(colors.text, 0.08) } : null,
-                  focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 0 } as ViewStyle : null,
+                  byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 0 } as ViewStyle : null,
                 ] as StyleProp<ViewStyle>;
               } }
             >

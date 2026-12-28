@@ -4,6 +4,7 @@ import Icon from './Icon';
 import { dayLabel, longDate, relativeDate, threadDays, timeOfDay, toDate, type TimelineDate } from './shared/timeline';
 import { InText } from './Text';
 import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
+import { byKeys } from './byKeys';
 
 export type { TimelineDate } from './shared/timeline';
 
@@ -190,7 +191,7 @@ export default function Timeline({ entries, variant = 'feed', moreHref, moreLabe
           role="link"
           { ...({ href: moreHref } as object) }
           onPress={ go(moreHref) }
-          style={ (state) => [{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 16 }, (state as typeof state & { focused?: boolean }).focused ? ring : null] as StyleProp<ViewStyle> }
+          style={ (state) => [{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 16 }, byKeys((state as typeof state & { focused?: boolean }).focused) ? ring : null] as StyleProp<ViewStyle> }
         >
           { (state) => {
             const lit = state.pressed || !!(state as typeof state & { hovered?: boolean }).hovered;

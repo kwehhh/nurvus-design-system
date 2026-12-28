@@ -11,6 +11,7 @@ import { groupOptions, selectKey } from './shared/select';
 import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 import Wings from './Wings';
+import { byKeys } from './byKeys';
 
 export interface SelectOption {
   /** The value onChange reports. */
@@ -255,7 +256,7 @@ export default function Select({
           const { hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
           return [
             { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, maxWidth: '100%', minHeight: m.height, paddingTop: m.padY, paddingBottom: m.padY, paddingLeft: 12, paddingRight: 8, borderWidth: 1, borderColor: colors['border-strong'], borderRadius: 8, backgroundColor: hovered && !disabled ? colors['surface-hover'] : colors.surface, opacity: disabled ? 0.5 : 1 },
-            focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+            byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
           ] as StyleProp<ViewStyle>;
         } }
       >

@@ -8,6 +8,7 @@ import metrics from './shared/textFieldMetrics.json';
 import { locale } from './locale';
 import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
+import { byKeys } from './byKeys';
 
 export interface TimeFieldProps extends Omit<ViewProps, 'children' | 'style'> {
   /** The field's name, shown above it and tied to it. */
@@ -113,7 +114,7 @@ export default function TimeField({
         style={ (state) => {
           const { focused } = state as typeof state & { focused?: boolean };
           return [
-            { flexDirection: 'row', alignItems: 'center', gap: 8, height: m.height, paddingHorizontal: m.paddingX, borderWidth: 1, borderColor: focused && !error ? colors.accent : edge, borderRadius: m.radius, backgroundColor: colors.bg, opacity: disabled ? 0.5 : 1 },
+            { flexDirection: 'row', alignItems: 'center', gap: 8, height: m.height, paddingHorizontal: m.paddingX, borderWidth: 1, borderColor: byKeys(focused) && !error ? colors.accent : edge, borderRadius: m.radius, backgroundColor: colors.bg, opacity: disabled ? 0.5 : 1 },
             Platform.OS === 'web' ? { cursor: disabled ? 'not-allowed' : 'pointer', outlineStyle: 'none' } as unknown as ViewStyle : null,
           ] as StyleProp<ViewStyle>;
         } }
@@ -122,7 +123,7 @@ export default function TimeField({
           const { focused } = state as typeof state & { focused?: boolean };
           return (
             <>
-              { open || focused ? <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 1, borderColor: ring, borderRadius: Math.max(0, m.radius - 1) } } /> : null }
+              { open || byKeys(focused) ? <View style={ { pointerEvents: 'none', position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderWidth: 1, borderColor: ring, borderRadius: Math.max(0, m.radius - 1) } } /> : null }
               <Icon name="clock" size={ 16 } color={ colors['text-muted'] } />
               <RNText numberOfLines={ 1 } style={ [face('sans', '400', fonts), { flex: 1, fontSize, lineHeight: m.lineHeight, fontVariant: ['tabular-nums'], color: chosen !== null ? colors.text : colors['text-muted'] }] }>{ shownTime(locale, chosen) }</RNText>
             </>
@@ -160,7 +161,7 @@ export default function TimeField({
                     return [
                       { height: cell, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
                       isChosen ? { backgroundColor: colors['accent-fill'] } : hovered ? { backgroundColor: colors['surface-hover'] } : null,
-                      focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: -2 } as ViewStyle : null,
+                      byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: -2 } as ViewStyle : null,
                     ] as StyleProp<ViewStyle>;
                   } }
                 >

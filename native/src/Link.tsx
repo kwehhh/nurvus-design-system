@@ -5,6 +5,7 @@ import Icon from './Icon';
 import type { IconName } from './shared/icons';
 import { InText } from './Text';
 import { InheritContext, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { byKeys } from './byKeys';
 
 /** accent: a link. danger: one that leads to something destructive or names what went wrong. */
 export type LinkTone = 'accent' | 'danger';
@@ -85,7 +86,7 @@ export default function Link({ children, href, onPress, style, tone = 'accent', 
           { color, textDecorationLine: disabled ? 'none' : 'underline', textDecorationColor: color },
           web ? { textUnderlineOffset: 2, cursor: disabled ? 'default' : 'pointer' } as TextStyle : null,
           web && marked ? { display: 'inline-flex', alignItems: 'center', gap: 4 } as unknown as TextStyle : null,
-          focused && web ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2, borderRadius: 2 } as TextStyle : null,
+          byKeys(focused) && web ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2, borderRadius: 2 } as TextStyle : null,
           style,
         ] }
         { ...restProps }

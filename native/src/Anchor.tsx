@@ -7,6 +7,7 @@ import { ANCHOR_BAR, ANCHOR_CAP, ANCHOR_GAP, ANCHOR_INDENT, ANCHOR_ROW, anchorDa
 import metrics from './shared/metrics.json';
 import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
+import { byKeys } from './byKeys';
 
 export type { AnchorItem };
 
@@ -130,9 +131,9 @@ export default function Anchor({ items, title = 'On this page', showTitle = fals
                   style={ (state) => {
                     const { pressed: down, hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
                     return [
-                      { minHeight: ANCHOR_ROW, marginLeft: -8, paddingVertical: 4, paddingHorizontal: 8, borderRadius: corner(8, look), backgroundColor: focused ? seeThrough(colors.accent, 0.1) : down ? seeThrough(colors.text, 0.14) : hovered ? seeThrough(colors.text, 0.08) : 'transparent' },
+                      { minHeight: ANCHOR_ROW, marginLeft: -8, paddingVertical: 4, paddingHorizontal: 8, borderRadius: corner(8, look), backgroundColor: byKeys(focused) ? seeThrough(colors.accent, 0.1) : down ? seeThrough(colors.text, 0.14) : hovered ? seeThrough(colors.text, 0.08) : 'transparent' },
                       web ? { cursor: 'pointer', outlineStyle: 'none' } as unknown as ViewStyle : null,
-                      focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: -2 } as ViewStyle : null,
+                      byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: -2 } as ViewStyle : null,
                     ] as StyleProp<ViewStyle>;
                   } }
                 >

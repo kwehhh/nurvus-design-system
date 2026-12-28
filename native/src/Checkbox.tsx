@@ -4,6 +4,7 @@ import Icon from './Icon';
 import { corner, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 import { mix } from './color';
+import { byKeys } from './byKeys';
 
 export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style' | 'onPress'> {
   /** The words beside the box. Pressing them ticks it too. */
@@ -71,7 +72,7 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
                 filled ? { borderColor: colors['accent-fill'], backgroundColor: colors['accent-fill'] } : { borderColor: hovered && !disabled ? colors['text-muted'] : seeThrough ? mix(colors['border-strong'], colors.text, 0.9) : colors['border-strong'], backgroundColor: seeThrough ? 'transparent' : colors.bg },
                 // A bevelled theme (look.bevel), as Checkbox.scss: the box sunk like a field, inside its edge.
                 bevelShadows ? { boxShadow: bevelShadows.field } : null,
-                focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+                byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
               ] }
             >
               { filled ? <Icon name={ indeterminate ? 'remove' : 'check' } size={ 14 } strokeWidth={ 3 } color={ colors['on-accent'] } /> : null }

@@ -6,6 +6,7 @@ import {
   RADAR_CHART, radarChartAt, radarChartFrame, radarChartModel, radarChartPolygon, type RadarChartDatum, type RadarChartHighlight,
 } from './shared/radarChart';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { byKeys } from './byKeys';
 
 export type { RadarChartDatum, RadarChartHighlight };
 
@@ -205,7 +206,7 @@ export default function RadarChart({
             onPress={ () => setOpen((was) => !was) }
             style={ (state) => {
               const { focused } = state as typeof state & { focused?: boolean };
-              return [{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 24, borderRadius: corner(4, themeLook) }, focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null];
+              return [{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 24, borderRadius: corner(4, themeLook) }, byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null];
             } }
           >
             { (state) => {

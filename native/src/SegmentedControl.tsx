@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, Text as RNText, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
+import { byKeys } from './byKeys';
 
 export type SegmentedControlSize = 'small' | 'medium';
 export type SegmentedControlVariant = 'track' | 'pills';
@@ -121,7 +122,7 @@ export default function SegmentedControl({
                 { minHeight: h, paddingHorizontal: PAD_X[size], borderRadius: round, justifyContent: 'center', alignItems: 'center', backgroundColor: fill, opacity: o.disabled ? 0.45 : 1 },
                 edge,
                 pills ? { borderWidth: 1, borderColor: chosen || lit ? colors.accent : colors.border } : null,
-                focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+                byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
               ] as StyleProp<ViewStyle>;
             } }
           >

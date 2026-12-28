@@ -11,6 +11,7 @@ import motion from './shared/motion.json';
 import { TitleBarInk } from './Bevel';
 import { ButtonJoinContext } from './ButtonGroup';
 import { InheritContext, corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
+import { byKeys } from './byKeys';
 
 export type ButtonSize = 'extra-large' | 'large' | 'medium' | 'small' | 'mini';
 export type ButtonType = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
@@ -289,7 +290,7 @@ export default function Button({
           joined,
           // A keyboard's focus on the web (react-native-web): the accent ring, 2 out, as :focus-visible.
           // A flush icon alone draws it inside its square: 2 out, it would leave the window it lines up with.
-          focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: pull && iconOnly ? -2 : 2 } as ViewStyle : null,
+          byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: pull && iconOnly ? -2 : 2 } as ViewStyle : null,
           style,
         ];
       } }

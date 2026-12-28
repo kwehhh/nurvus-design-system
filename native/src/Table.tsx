@@ -5,6 +5,7 @@ import Icon from './Icon';
 import Wings from './Wings';
 import { tableBarField, tableBarMax, tableBarShare, tableLines, tableMore, tableNextSort, tableOpenLabel, tableSortOf, type TableSort } from './shared/table';
 import { InheritContext, corner, face, useNurvusFonts, useNurvusTheme } from './theme';
+import { byKeys } from './byKeys';
 
 export type { TableSort } from './shared/table';
 
@@ -130,7 +131,7 @@ export default function Table<Row extends TableRow = TableRow>({ columns = [], d
           return [
             { width: 24, height: 24, marginVertical: -4, marginLeft: -4, marginRight: 4, alignItems: 'center', justifyContent: 'center', borderRadius: corner(4, look), backgroundColor: hovered || state.pressed ? colors['surface-hover'] : 'transparent' },
             web ? { cursor: 'pointer', outlineStyle: 'none' } as unknown as ViewStyle : null,
-            focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 1 } as ViewStyle : null,
+            byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 1 } as ViewStyle : null,
           ] as StyleProp<ViewStyle>;
         } }
       >
@@ -194,7 +195,7 @@ export default function Table<Row extends TableRow = TableRow>({ columns = [], d
                           </View>
                         </View>
                         { /* The ring round the whole cell, inside it (the frame's rounded corners clip anything outside). */ }
-                        { focused ? <View style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: 2, borderColor: colors.accent, pointerEvents: 'none' } } /> : null }
+                        { byKeys(focused) ? <View style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderWidth: 2, borderColor: colors.accent, pointerEvents: 'none' } } /> : null }
                       </>
                     );
                   } }

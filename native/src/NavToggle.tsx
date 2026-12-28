@@ -6,6 +6,7 @@ import motion from './shared/motion.json';
 import { useStill } from './still';
 import { corner, useNurvusTheme } from './theme';
 import { touch } from './touch';
+import { byKeys } from './byKeys';
 
 export type NavToggleMorph = 'slide' | 'cross' | 'squeeze' | 'elastic' | 'spin' | 'arrow' | 'chevron' | 'collapse';
 
@@ -182,7 +183,7 @@ export default function NavToggle({
         const { focused } = state as typeof state & { focused?: boolean };
         return [
           { width: 32, height: 32, alignSelf: 'flex-start', flexShrink: 0, alignItems: 'center', justifyContent: 'center', borderRadius: corner(10, look), backgroundColor: hovered || state.pressed ? seeThrough(colors.text, 0.08) : 'transparent' },
-          focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+          byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
           style,
         ];
       } }

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, Text as RNText, View, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Icon, { type IconName } from './Icon';
 import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
+import { byKeys } from './byKeys';
 
 export type OptionCardEmphasis = 'fill' | 'outline';
 
@@ -79,7 +80,7 @@ export default function OptionCard({ title, description, icon, media, checked, o
           solid ? { borderColor: colors['accent-fill'], backgroundColor: colors['accent-fill'] }
             : on ? { borderColor: colors.accent, backgroundColor: hovered && !disabled ? colors['surface-hover'] : colors.bg }
               : { borderColor: colors['border-strong'], backgroundColor: hovered && !disabled ? colors['surface-hover'] : colors.bg },
-          focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+          byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
           style,
         ] as StyleProp<ViewStyle>;
       } }

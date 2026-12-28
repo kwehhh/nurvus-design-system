@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text as RNText, View, useWindowDimensions, type 
 import { BEVEL_FRAME, TitleBarFill, TitleBarInk } from './Bevel';
 import { OUTLINE_MIX, seeThrough } from './color';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
+import { byKeys } from './byKeys';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
@@ -128,7 +129,7 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
       accessible={ false }
       focusable={ false }
       tabIndex={ -1 }
-      style={ [card, focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null, style] }
+      style={ [card, byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null, style] }
       onHoverIn={ () => setHovered(true) }
       onHoverOut={ () => setHovered(false) }
       { ...press }

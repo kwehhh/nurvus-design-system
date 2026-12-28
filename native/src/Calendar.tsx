@@ -8,6 +8,7 @@ import {
   type CalendarView, type Day,
 } from './shared/month';
 import { face, useNurvusFonts, useNurvusTheme } from './theme';
+import { byKeys } from './byKeys';
 
 export type { CalendarView } from './shared/month';
 
@@ -200,7 +201,7 @@ export default function Calendar({
                         { alignItems: 'center', paddingTop: 4, gap: 2, backgroundColor: isChosen ? colors['accent-soft'] : hovered ? colors['surface-hover'] : 'transparent' },
                         web ? { cursor: 'pointer', outlineStyle: 'none' } as unknown as ViewStyle : null,
                         // Inside the day, so the ring is not cut by its neighbours.
-                        focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: -2 } as ViewStyle : null,
+                        byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: -2 } as ViewStyle : null,
                       ] as StyleProp<ViewStyle>;
                     } }
                   >

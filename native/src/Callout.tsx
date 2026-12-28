@@ -6,6 +6,7 @@ import { mix, seeThrough } from './color';
 import { CALLOUT_ICON, type CalloutTone } from './shared/calloutTones';
 import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
+import { byKeys } from './byKeys';
 
 export { CALLOUT_ICON };
 export type { CalloutTone };
@@ -107,7 +108,7 @@ export default function Callout({
             return [
               { width: DISMISS, height: DISMISS, marginTop: -3, marginBottom: -3, marginRight: -8, alignItems: 'center', justifyContent: 'center', borderRadius: corner(8, look) },
               pressed ? { backgroundColor: seeThrough(colors.text, 0.14) } : hovered ? { backgroundColor: seeThrough(colors.text, 0.08) } : null,
-              focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+              byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
             ] as StyleProp<ViewStyle>;
           } }
         >

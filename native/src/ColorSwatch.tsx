@@ -3,6 +3,7 @@ import { Pressable, View, type StyleProp, type ViewProps, type ViewStyle } from 
 import Icon from './Icon';
 import { COLOR_SWATCH, colorSwatchInk, colorSwatchRecent } from './shared/colorSwatch';
 import { useNurvusTheme } from './theme';
+import { byKeys } from './byKeys';
 
 /** One colour to choose: its value, its name (what screen readers say) and the colour itself. */
 export interface ColorSwatchOption {
@@ -80,7 +81,7 @@ export default function ColorSwatch({
               const { focused } = state as typeof state & { focused?: boolean };
               return [
                 { width: target, height: target, borderRadius: target / 2, alignItems: 'center', justifyContent: 'center' },
-                focused ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
+                byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
               ] as StyleProp<ViewStyle>;
             } }
           >

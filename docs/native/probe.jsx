@@ -450,6 +450,15 @@ const OWN_CASES = [
   ['badge: pinned in a box that centres', <View testID="row" style={ { width: 40, alignItems: 'center' } }><Native.Badge count={ 2 }>{ held }</Native.Badge></View>],
   ['badge: pinned, no count, in a box that centres', <View testID="row" style={ { width: 40, alignItems: 'center' } }><Native.Badge count={ 0 }>{ held }</Native.Badge></View>],
   ['badge: pinned in a row', <View testID="row" style={ { flexDirection: 'row', alignItems: 'center', height: 40 } }><Native.Badge count={ 2 }>{ held }</Native.Badge></View>],
+  // The accent ring is a keyboard's: pressed with a mouse, a part draws none; reached with Tab, it draws it.
+  ['focus: Button', <Native.Button type="secondary">Save</Native.Button>],
+  ['focus: Checkbox', <Native.Checkbox label="Email me a copy" />],
+  ['focus: NavToggle, the sidebar icon', <Native.NavToggle variant="sidebar" open={ false } />],
+  ['focus: OptionCard', <Native.OptionCard title="Daily" />],
+  ['focus: SegmentedControl', <Native.SegmentedControl label="Group by" defaultValue="week" options={ [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }] } />],
+  ['focus: SummaryRow', <Native.SummaryRow label="Open runs" value="7" onPress={ () => {} } />],
+  ['focus: ColorSwatch', <Native.ColorSwatch label="Note colour" defaultValue="sun" options={ NOTE_COLOURS } />],
+  ['focus: Panel to press', <Native.Panel title="Groceries" onPress={ () => {} }><Native.Text variant="body">Bread</Native.Text></Native.Panel>],
 ];
 
 /**

@@ -7,6 +7,7 @@ import { groupId, isGroup, menuGroups, menuKind, menuOpenState, sectionId, type 
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme, type NurvusFonts, type NurvusTheme } from './theme';
 import { touch } from './touch';
 import { WingsBars as Wings, WINGS_MS } from './Wings';
+import { byKeys } from './byKeys';
 
 export type { MenuSize };
 /** What a Menu is: 'nav' (links to go to) or 'actions' (commands). The web's third, 'tree' (rows to pick, like layers), is not in React Native yet. */
@@ -317,7 +318,7 @@ function NavGroup({ ctx, gid, title, href, items, nested }: { ctx: NavContext; g
       onPress={ () => toggle(gid) }
       style={ (state) => {
         const { hovered, pressed, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
-        return [{ width: TOGGLE, height: TOGGLE, borderRadius: corner(6, themeLook), flexShrink: 0, backgroundColor: pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent' }, focused ? ring(colors) : null];
+        return [{ width: TOGGLE, height: TOGGLE, borderRadius: corner(6, themeLook), flexShrink: 0, backgroundColor: pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent' }, byKeys(focused) ? ring(colors) : null];
       } }
     >
       { (state) => <Wings t={ t } color={ (state as typeof state & { hovered?: boolean }).hovered || state.pressed ? colors.text : colors['text-muted'] } at={ { left: TOGGLE / 2 } } /> }
@@ -403,7 +404,7 @@ function Title({ ctx, children, href, active = false, nested, expanded, onToggle
             borderRadius: corner(rows.radius, themeLook),
             backgroundColor: active ? colors['accent-soft'] : pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent',
           },
-          focused ? ring(colors) : null,
+          byKeys(focused) ? ring(colors) : null,
         ];
       } }
     >
@@ -453,7 +454,7 @@ function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: 
             backgroundColor: active ? colors['accent-soft'] : live && pressed ? colors['row-pressed'] : live && hovered ? colors['row-hover'] : 'transparent',
           },
           end || item.icon ? { flexDirection: 'row', alignItems: 'flex-start', gap: 8 } : null,
-          focused ? ring(colors) : null,
+          byKeys(focused) ? ring(colors) : null,
         ];
       } }
     >
@@ -571,7 +572,7 @@ function ActionRow({ item, rows, colors, fonts, metaOnHover }: { item: MenuItem;
             backgroundColor: off ? 'transparent' : pressed ? colors['row-pressed'] : hovered ? colors['row-hover'] : 'transparent',
           },
           end ? { flexDirection: 'row', alignItems: 'center', gap: 8 } : item.icon ? { flexDirection: 'row', alignItems: 'flex-start', gap: 8 } : null,
-          focused ? ring(colors) : null,
+          byKeys(focused) ? ring(colors) : null,
         ];
       } }
     >
