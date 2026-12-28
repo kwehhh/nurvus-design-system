@@ -418,6 +418,41 @@ const NATIVE_ONLY = [
 ];
 
 /**
+ * What a part is to a screen reader in a browser, and where a Badge stands: drawn by @nurvus/native alone, each read by
+ * the browser script (probeNativeStateBadge.js) by name. react-native-web writes a part's aria-* props into the page and
+ * leaves accessibilityState out, so a state said only that way is never heard in a browser.
+ */
+const RING = 'rgb(1, 2, 3)';
+const held = <View testID="held" style={ { width: 20, height: 20 } } />;
+const OWN_CASES = [
+  ['state: Checkbox off', <Native.Checkbox label="Email me a copy" />],
+  ['state: Checkbox ticked', <Native.Checkbox label="Email me a copy" checked onChange={ () => {} } />],
+  ['state: Checkbox neither', <Native.Checkbox label="Some shots chosen" indeterminate />],
+  ['state: Checkbox disabled', <Native.Checkbox label="Can't change this one" checked disabled onChange={ () => {} } />],
+  ['state: OptionCard chosen', <Native.OptionCard title="Daily" checked onChange={ () => {} } />],
+  ['state: OptionCard not chosen', <Native.OptionCard title="Weekly" checked={ false } onChange={ () => {} } />],
+  ['state: Slider disabled', <Native.Slider label="Fade" disabled defaultValue={ 30 } style={ { width: 280 } } />],
+  ['state: Button busy', <Native.Button loading>Save</Native.Button>],
+  ['state: Select shut', <Native.Select label="Sort" options={ [{ value: 'new', label: 'Newest' }, { value: 'old', label: 'Oldest' }] } defaultValue="new" />],
+  ['state: DateField shut', <Native.DateField label="Due" />],
+  ['state: TimeField shut', <Native.TimeField label="At" />],
+  // A ring of the app's own colour: round a pinned badge, and round one on a picture; and the web's, the same prop.
+  ['badge: ring, pinned', <Native.Badge count={ 2 } ring={ RING } testID="pill">{ held }</Native.Badge>],
+  ['badge: ring, on a picture', <View style={ { width: 80, height: 60 } }><Native.Badge count={ 2 } more overlay ring={ RING } testID="pill" /></View>],
+  ['badge: ring, pinned, web', <Web.Badge count={ 2 } ring={ RING } data-testid="pill"><Web.Icon name="add" size={ 20 } /></Web.Badge>],
+  // In a row it stands at the row's middle: in a row that centres, and in one that says nothing.
+  ['badge: in a row that centres', <View testID="row" style={ { flexDirection: 'row', alignItems: 'center', height: 40, gap: 8 } }><Native.Text variant="title">Runs</Native.Text><Native.Badge count={ 3 } testID="pill" /></View>],
+  ['badge: in a row that says nothing', <View testID="row" style={ { flexDirection: 'row', height: 40, gap: 8 } }><Native.Text variant="title">Runs</Native.Text><Native.Badge count={ 3 } testID="pill" /></View>],
+  // In a column it keeps its own width, at the start; in a column that centres, at the middle.
+  ['badge: in a column', <View testID="row" style={ { width: 200 } }><Native.Badge count={ 3 } testID="pill" /></View>],
+  ['badge: in a column that centres', <View testID="row" style={ { width: 200, alignItems: 'center' } }><Native.Badge count={ 3 } testID="pill" /></View>],
+  // What a badge is pinned to stands where it would without one: at the middle of a box that centres, count or no count.
+  ['badge: pinned in a box that centres', <View testID="row" style={ { width: 40, alignItems: 'center' } }><Native.Badge count={ 2 }>{ held }</Native.Badge></View>],
+  ['badge: pinned, no count, in a box that centres', <View testID="row" style={ { width: 40, alignItems: 'center' } }><Native.Badge count={ 0 }>{ held }</Native.Badge></View>],
+  ['badge: pinned in a row', <View testID="row" style={ { flexDirection: 'row', alignItems: 'center', height: 40 } }><Native.Badge count={ 2 }>{ held }</Native.Badge></View>],
+];
+
+/**
  * An app's own typefaces (NurvusProvider fonts): each case draws in them and says the family and weight it must end up
  * in. The browser's own families stand in for what an app loads with expo-font. Not compared with the web: checked alone.
  */
@@ -470,6 +505,11 @@ function Probe() {
       { NATIVE_ONLY.map(([name, part]) => (
         <div className="case" key={ name } data-native-only={ name }>
           <div className="side" style={ { width: 320 } }><Native.Layout>{ part }</Native.Layout></div>
+        </div>
+      )) }
+      { OWN_CASES.map(([name, part]) => (
+        <div className="case" key={ name } data-own-case={ name }>
+          <div className="side" style={ { width: 320 } }>{ part }</div>
         </div>
       )) }
       { FONT_CASES.map(([name, fonts, part, family, weight]) => (
