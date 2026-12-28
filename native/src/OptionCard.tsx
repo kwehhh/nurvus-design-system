@@ -60,6 +60,8 @@ export default function OptionCard({ title, description, icon, media, checked, o
     <Pressable
       accessibilityRole="radio"
       accessibilityState={ { checked: on, disabled: !!disabled } }
+      // The web's name for the same state (react-native-web writes aria-* only): chosen or not, to a browser's screen reader.
+      aria-checked={ on }
       accessibilityLabel={ title }
       { ...(description ? { accessibilityHint: description } : null) }
       disabled={ disabled }

@@ -263,6 +263,8 @@ export default function Button({
       disabled={ disabled || loading }
       accessibilityRole="button"
       accessibilityState={ { disabled: !!disabled, busy: loading } }
+      // The web's name for busy (react-native-web writes aria-* only; it writes aria-disabled itself, from disabled).
+      aria-busy={ loading ? true : undefined }
       hitSlop={ size === 'medium' || size === 'small' ? { top: reach, bottom: reach } : undefined }
       { ...restProps }
       { ...holdProps }

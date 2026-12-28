@@ -47,6 +47,10 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
     <Pressable
       accessibilityRole="checkbox"
       accessibilityState={ { checked: indeterminate ? 'mixed' : on, disabled: !!disabled } }
+      // The same state under the web's names: react-native-web writes aria-* into the page and leaves accessibilityState out,
+      // so without these a browser's screen reader hears a checkbox and never whether it is ticked. A phone reads either.
+      aria-checked={ indeterminate ? 'mixed' : on }
+      aria-disabled={ !!disabled }
       { ...(typeof label === 'string' ? { accessibilityLabel: label } : null) }
       { ...(hint ? { accessibilityHint: hint } : null) }
       disabled={ disabled }

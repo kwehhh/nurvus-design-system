@@ -153,6 +153,8 @@ export default function DateField({
         { ...(error || hint ? { accessibilityHint: error ?? hint } : null) }
         aria-invalid={ error ? true : undefined }
         accessibilityState={ { disabled: !!disabled, expanded: open } }
+        // The web's name for the same state (react-native-web writes aria-* only): open or shut, to a browser's screen reader.
+        aria-expanded={ open }
         disabled={ disabled }
         onPress={ () => { setFocus(clamp(chosen ?? today)); setOpen(true); } }
         style={ (state) => {
@@ -210,6 +212,8 @@ export default function DateField({
                       accessibilityRole="button"
                       accessibilityLabel={ dayLabel(locale, day, isToday ? 'today' : undefined) }
                       accessibilityState={ { selected: isChosen, disabled: off } }
+                      // The web's aria-pressed (react-native-web passes it on); a phone says "selected".
+                      { ...({ 'aria-pressed': isChosen } as object) }
                       disabled={ off }
                       onPress={ (event) => { setOpen(false); onChange?.(toYmd(day), event); } }
                       style={ (state) => {

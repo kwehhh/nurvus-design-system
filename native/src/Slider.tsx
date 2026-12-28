@@ -260,6 +260,8 @@ export default function Slider({
       accessibilityRole="adjustable"
       accessibilityLabel={ label }
       accessibilityState={ { disabled: !!disabled } }
+      // The web's name for the same state (react-native-web writes aria-* only).
+      aria-disabled={ disabled ? true : undefined }
       accessibilityActions={ disabled ? [] : [{ name: 'increment' }, { name: 'decrement' }] }
       onAccessibilityAction={ onAction }
       aria-valuemin={ range.min }

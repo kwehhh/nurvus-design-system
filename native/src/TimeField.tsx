@@ -106,6 +106,8 @@ export default function TimeField({
         { ...(error || hint ? { accessibilityHint: error ?? hint } : null) }
         aria-invalid={ error ? true : undefined }
         accessibilityState={ { disabled: !!disabled, expanded: open } }
+        // The web's name for the same state (react-native-web writes aria-* only): open or shut, to a browser's screen reader.
+        aria-expanded={ open }
         disabled={ disabled }
         onPress={ () => setOpen(true) }
         style={ (state) => {
@@ -150,6 +152,8 @@ export default function TimeField({
                   accessibilityRole="button"
                   accessibilityLabel={ timeLabel(locale, t) }
                   accessibilityState={ { selected: isChosen } }
+                  // The web's aria-pressed (react-native-web passes it on); a phone says "selected".
+                  { ...({ 'aria-pressed': isChosen } as object) }
                   onPress={ (event) => { setOpen(false); onChange?.(toHm(t), event); } }
                   style={ (state) => {
                     const { hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };

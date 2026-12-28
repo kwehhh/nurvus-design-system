@@ -196,6 +196,8 @@ export default function Select({
         key={ `${option.value}-${index}` }
         role="option"
         accessibilityState={ { selected: isPicked, disabled: !!option.disabled } }
+        // The web's name for the same state (react-native-web writes aria-* only): which option is the chosen one.
+        aria-selected={ isPicked }
         disabled={ option.disabled }
         onPress={ () => pick(index) }
         onHoverIn={ () => { if (!option.disabled) setActive(index); } }
@@ -244,6 +246,8 @@ export default function Select({
         accessibilityLabel={ label }
         accessibilityValue={ valueWords ? { text: valueWords } : undefined }
         accessibilityState={ { expanded: open, disabled } }
+        // The web's name for the same state (react-native-web writes aria-* only): open or shut, to a browser's screen reader.
+        aria-expanded={ open }
         disabled={ disabled }
         onPress={ toggle }
         hitSlop={ finger ? { top: Math.max(0, (FINGER - m.height) / 2), bottom: Math.max(0, (FINGER - m.height) / 2) } : undefined }
