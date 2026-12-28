@@ -1,5 +1,6 @@
 import React from 'react';
-import { AccessibilityInfo, Animated, Easing, Platform, Pressable, Text as RNText, View, type GestureResponderEvent, type LayoutChangeEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Platform, Text as RNText, View, type GestureResponderEvent, type LayoutChangeEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { Pressable } from './Reach';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { seeThrough } from './color';
 import Icon from './Icon';

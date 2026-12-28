@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Pressable, Text as RNText, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Text as RNText, TextInput, View, type StyleProp, type TextInputProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable } from './Reach';
 import Icon, { type IconName } from './Icon';
 import { seeThrough } from './color';
 import metrics from './shared/textFieldMetrics.json';

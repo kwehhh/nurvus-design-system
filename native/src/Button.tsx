@@ -1,5 +1,6 @@
 import React from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Platform, Pressable, Text as RNText, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Platform, Text as RNText, View, type PressableProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable } from './Reach';
 import Svg, { Path } from 'react-native-svg';
 import { GHOST_MIX, GHOST_TONE_INK, INK_MIX, OUTLINE_MIX, PRESS_MIX, mix, opposite, seeThrough } from './color';
 import Icon from './Icon';

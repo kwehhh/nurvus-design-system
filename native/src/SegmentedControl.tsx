@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Pressable, Text as RNText, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { Text as RNText, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { Pressable } from './Reach';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 import { byKeys } from './byKeys';

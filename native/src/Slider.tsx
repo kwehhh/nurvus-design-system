@@ -14,6 +14,7 @@ import {
   type ViewProps,
   type ViewStyle,
 } from 'react-native';
+import { Reach } from './Reach';
 import { mix, seeThrough } from './color';
 import metrics from './shared/sliderMetrics.json';
 import {
@@ -219,6 +220,8 @@ export default function Slider({
       hitSlop={ extra ? { top: extra, bottom: extra } : undefined }
       style={ [{ height: s.height, position: 'relative', opacity: disabled ? 0.5 : 1 }, beside ? { flex: 1, minWidth: 64 } : null] }
     >
+      { /* Its reach on the web, where hitSlop does nothing (Reach.tsx). */ }
+      <Reach slop={ extra ? { top: extra, bottom: extra } : undefined } />
       { /* The track, inset half a thumb at each end; its fill up to the thumb's middle. */ }
       <View style={ { pointerEvents: 'none', position: 'absolute', top: (s.height - s.track) / 2, left: s.thumb / 2, right: s.thumb / 2, height: s.track, borderRadius: FULL, overflow: 'hidden', backgroundColor: mix(colors['border-strong'], colors.text, 0.9) } }>
         <View style={ { position: 'absolute', top: 0, bottom: 0, left: 0, width: `${at * 100}%`, backgroundColor: colors['accent-fill'] } } />

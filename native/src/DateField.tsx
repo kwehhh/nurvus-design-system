@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Platform, Pressable, Text as RNText, View, type GestureResponderEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { Platform, Text as RNText, View, type GestureResponderEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { Pressable } from './Reach';
 import Icon from './Icon';
 import Sheet from './Sheet';
 import type { TextFieldSize } from './TextField';

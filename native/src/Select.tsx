@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Modal, Platform, Pressable, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Modal, Platform, ScrollView, Text as RNText, View, useWindowDimensions, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { Pressable } from './Reach';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { mix } from './color';
 import { FLOATS, FLOAT_PADDING, floatRoom, floatShift, floatSide, floatStart } from './shared/floatFit';

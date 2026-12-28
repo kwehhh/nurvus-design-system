@@ -1,5 +1,6 @@
 import React from 'react';
-import { Platform, Pressable, Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { Platform, Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { Pressable } from './Reach';
 import Button from './Button';
 import Icon from './Icon';
 import Wings from './Wings';

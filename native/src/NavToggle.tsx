@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Platform, Pressable, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Easing, Platform, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable } from './Reach';
 import Svg, { Rect } from 'react-native-svg';
 import { seeThrough } from './color';
 import motion from './shared/motion.json';

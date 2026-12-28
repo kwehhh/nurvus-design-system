@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { AccessibilityInfo, Platform, Pressable, Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Platform, Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
+import { Pressable } from './Reach';
 import Icon from './Icon';
 import { InText } from './Text';
 import { mix, seeThrough } from './color';

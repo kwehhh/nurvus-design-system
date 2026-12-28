@@ -1,5 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Platform, Pressable, Text as RNText, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Platform, Text as RNText, View, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { Pressable } from './Reach';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import Icon from './Icon';
 import { mix, seeThrough } from './color';
