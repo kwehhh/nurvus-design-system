@@ -414,6 +414,7 @@ import { Button } from '@nurvus/ui';
 A button that opens and shuts something under it (a panel of filters, a card's details) says so with `wings`: the chevron of everything that opens, after its words, ⌄ while shut and ⌃ while open. It is the one a Menu's sections, a Select and a Dropdown draw, so everything that opens looks and moves alike; with reduced motion it jumps. Give it the state (`wings={ open }`) and say it too (`aria-expanded`): the chevron is a drawing, not read. With no words and no icon it is a square button, named by its aria-label. For a list of actions under a button, use a [Dropdown](#/Components/Dropdown), which draws this button itself. A chevron that only points where something leads (a row's ›) is not this one.
 
 ```jsx
+import React from 'react';
 import { Button } from '@nurvus/ui';
 
 function Filters() {
@@ -427,6 +428,24 @@ function Filters() {
 }
 
 <Filters />
+```
+
+```js respawn
+import { Button, spawn } from '@nurvus/ui/respawn';
+
+// Each press turns both chevrons and says the state.
+let open = false;
+const toggle = () => {
+  open = !open;
+  filters.update({ wings: open, 'aria-expanded': open });
+  details.update({ wings: open, 'aria-expanded': open, 'aria-label': open ? 'Hide the details' : 'Show the details' });
+};
+const filters = Button({ type: 'secondary', wings: false, 'aria-expanded': false, onClick: toggle, children: 'Filters' });
+const details = Button({ type: 'ghost', wings: false, 'aria-expanded': false, 'aria-label': 'Show the details', onClick: toggle });
+document.getElementById('app').append(spawn({
+  style: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+  children: [filters, details],
+}));
 ```
 
 ### Round
