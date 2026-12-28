@@ -502,6 +502,30 @@ function SheetCloses({ L, id }) {
   );
 }
 
+/** A working Button, which counts the presses it must not get. */
+function Busy({ L, id }) {
+  const [n, setN] = React.useState(0);
+  const press = L === Web ? { onClick: () => setN((v) => v + 1) } : { onPress: () => setN((v) => v + 1) };
+  return (
+    <div style={ { padding: '16px 0' } }>
+      <L.Button type="secondary" loading { ...press }>Save</L.Button>
+      <span data-testid={ id }>{ n }</span>
+    </div>
+  );
+}
+
+/** A square Button (an icon alone), with room round it, which counts its presses. */
+function Square({ L, size, id }) {
+  const [n, setN] = React.useState(0);
+  const press = L === Web ? { onClick: () => setN((v) => v + 1), 'aria-label': 'Close' } : { onPress: () => setN((v) => v + 1), accessibilityLabel: 'Close' };
+  return (
+    <div style={ { padding: 16, display: 'flex', alignItems: 'center', gap: 24 } }>
+      <L.Button size={ size } type="secondary" icon="close" { ...press } />
+      <span data-testid={ id }>{ n }</span>
+    </div>
+  );
+}
+
 /** A field whose label action counts its presses. */
 function LabelPress({ L, id }) {
   const [n, setN] = React.useState(0);
@@ -574,6 +598,13 @@ const OWN_CASES = [
   ['calendar: web, a switch in its header', <Web.Calendar style={ { width: 300 } } locale="en-US" view="month" month="2026-09" today="2026-12-17" headerExtra={ <span data-testid="own-calendar-extra" style={ { flex: 'none', width: 170, height: 32 } } /> } />],
   // An Icon takes a View's props on the box round its drawing.
   // The finger's reach in a browser (react-native-web has no hitSlop), a Button's wings, a Sheet's onClosed, a field's label action and what it holds at its end.
+  // A working Button keeps the keyboard's focus and takes no press; a square Button reaches 44 on every side.
+  ['busy: native', <Busy L={ Native } id="own-busy-native" />],
+  ['busy: web', <Busy L={ Web } id="own-busy-web" />],
+  ['square: native, medium', <Square L={ Native } size="medium" id="own-square-native-medium" />],
+  ['square: native, small', <Square L={ Native } size="small" id="own-square-native-small" />],
+  ['square: web, medium', <Square L={ Web } size="medium" id="own-square-web-medium" />],
+  ['square: web, small', <Square L={ Web } size="small" id="own-square-web-small" />],
   ['reach: native, a medium button', <Presses L={ Native } size="medium" id="own-reach-medium" />],
   ['reach: native, a small button', <Presses L={ Native } size="small" id="own-reach-small" />],
   ['wings: native, with words', <Opens L={ Native } />],
