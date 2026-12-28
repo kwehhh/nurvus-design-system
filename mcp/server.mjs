@@ -131,7 +131,8 @@ const TOOLS = [
       const values = t.colors || t.roles || t.tokens || {};
       const rows = Object.entries(values).map(([role, v]) => `| \`--nv-${role}\` | \`${typeof v === 'object' ? JSON.stringify(v) : v}\` | ${cell(data.roles[role]?.use)} |`);
       if (t.raised) rows.push(`| \`--nv-raised\` | \`${t.raised}\` | Worked out, not a role: the lighter of bg and surface, the color a thing lifted off the page takes (an outline Button). |`);
-      const rest = Object.fromEntries(Object.entries(t).filter(([k]) => !['colors', 'roles', 'tokens', 'raised', 'description', 'url'].includes(k)));
+      if (t.shade) rows.push(`| \`--nv-shade\` | \`${t.shade}\` | Worked out, not a role: the darker of bg and surface, where a card that fades ends (Panel variant="gradient"). |`);
+      const rest = Object.fromEntries(Object.entries(t).filter(([k]) => !['colors', 'roles', 'tokens', 'raised', 'shade', 'description', 'url'].includes(k)));
       return [
         `# ${t.name} (\`${t.id}\`)`,
         '',
@@ -163,7 +164,7 @@ const TOOLS = [
       '|---|---|---|---|',
       ...Object.entries(data.roles).map(([role, r]) => `| \`--nv-${role}\` | ${cell(r.group)} | ${cell(r.use)} | ${r.check ? cell(`${r.check.min}:1 against ${(r.check.against || []).join(', ')}${r.check.note ? ` (${r.check.note})` : ''}`) : ''} |`),
       '',
-      'Every theme also gets `--nv-raised`, worked out, not picked: the lighter of `--nv-bg` and `--nv-surface`, the color a thing lifted off the page takes (white in a light theme, the raised card in a dark one; an outline Button\'s fill).',
+      'Every theme also gets `--nv-raised`, worked out, not picked: the lighter of `--nv-bg` and `--nv-surface`, the color a thing lifted off the page takes (white in a light theme, the raised card in a dark one; an outline Button\'s fill), and `--nv-shade`, the darker of the two: where a card that fades ends (Panel `variant="gradient"` runs from raised at its top to shade at its foot).',
       '',
       `Spacing steps (px, as \`--space--<n>\` in rem): ${data.spacing.join(', ')}. Breakpoints: ${Object.entries(data.breakpoints).map(([k, v]) => `${k} ${v}px`).join(', ')}.`,
     ].join('\n'),

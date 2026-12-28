@@ -7,7 +7,7 @@ import { byKeys } from './byKeys';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
-export type PanelVariant = 'default' | 'outline';
+export type PanelVariant = 'default' | 'outline' | 'gradient';
 
 export interface PanelProps extends Omit<ViewProps, 'children'> {
   /** Heading at the top of the panel. */
@@ -22,7 +22,7 @@ export interface PanelProps extends Omit<ViewProps, 'children'> {
   caption?: React.ReactNode;
   /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). */
   padding?: PanelPadding;
-  /** Fill: default (the theme's surface: grey on a white page in a light theme) or outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`, as Button's outline), for panels on a tinted page or panels that hold grey parts, so nothing sits grey on grey. A bevelled theme keeps its window face. */
+  /** Fill: default (the theme's surface: grey on a white page in a light theme) or outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`, as Button's outline), for panels on a tinted page or panels that hold grey parts, so nothing sits grey on grey. A bevelled theme keeps its window face. gradient: the card fades from top to foot, from `--nv-raised` to `--nv-shade` (white to the grey card in a light theme, the card to the page in a dark one), for a page of figures and charts; one fill on a screen. */
   variant?: PanelVariant;
   /**
    * The card's colour instead of the theme's surface: any colour React Native takes, from the app (a note's colour).
@@ -58,7 +58,8 @@ const words = (node: React.ReactNode): string => {
 };
 
 /**
- * A card: the theme's surface (or white, with variant="outline"), a hairline
+ * A card: the theme's surface (white with variant="outline", fading from top to foot with
+ * variant="gradient"), a hairline
  * border and 12px corners, with an optional title and a caption footer. Use it to group related content. A
  * subtitle under the title and actions beside it make a header row; titleLevel
  * sets its heading (a phone's screen reader hears "heading"; levels are the web's).
@@ -87,7 +88,12 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
     <View style={ [barRow, { marginBottom: margin }] }><TitleBarFill bar={ bar } />{ titleText(0) }</View>
   ) : titleText(margin);
   const radius = corner(12, look);
-  const card: ViewStyle = { alignSelf: 'stretch', overflow: 'hidden', backgroundColor: fill ?? (variant === 'outline' && !look.bevel ? colors.raised : colors.surface), borderWidth: 1, borderColor: look.bevel ? 'transparent' : colors.border, borderRadius: radius, ...(bevelShadows ? { boxShadow: bevelShadows.raised } : null) };
+  // variant="gradient" (Panel.scss): from raised at the top to shade at the foot, drawn by a layer under the content; the
+  // card itself takes shade, what the layer ends on. An app's fill and a bevelled theme's window face come first.
+  const fades = variant === 'gradient' && !fill && !look.bevel;
+  const fade = fades ? `linear-gradient(180deg, ${colors.raised}, ${colors.shade})` : undefined;
+  const fadeLayer = fade ? <View pointerEvents="none" style={ { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundImage: fade, experimental_backgroundImage: fade } as ViewStyle } /> : null;
+  const card: ViewStyle = { alignSelf: 'stretch', overflow: 'hidden', backgroundColor: fill ?? (fades ? colors.shade : variant === 'outline' && !look.bevel ? colors.raised : colors.surface), borderWidth: 1, borderColor: look.bevel ? 'transparent' : colors.border, borderRadius: radius, ...(bevelShadows ? { boxShadow: bevelShadows.raised } : null) };
   const inside = (
     <>
       { title || subtitle || actions || children ? (
@@ -114,7 +120,7 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
       ) : null }
     </>
   );
-  if (!onPress) return <View style={ [card, style] } { ...restProps }>{ inside }</View>;
+  if (!onPress) return <View style={ [card, style] } { ...restProps }>{ fadeLayer }{ inside }</View>;
   // A card to press (Panel.scss's [data-pressable]). Two parts, as the web's button under the content: the card itself
   // takes a press anywhere its own controls don't (a press goes to the deepest thing that takes it, so a Checkbox or a
   // Button inside keeps its own), but it is no element to a screen reader, so the controls inside stay its own stops;
@@ -135,6 +141,7 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
       { ...press }
       { ...restProps }
     >
+      { fadeLayer }
       <Pressable
         accessibilityRole="button"
         role="button"

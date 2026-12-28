@@ -81,7 +81,7 @@ Object.entries(type.roles).forEach(([role, t]) => ['size', 'line', 'weight', 'tr
 // In :where() (no specificity), as the default theme's block: a theme whose look has its own fonts always wins over it.
 const typeBlock = `:where(:root) {\n${typeLines.join('\n')}\n}\n`;
 // press: contrast.mjs derivedTokens, the tokens worked out from the roles: the press tokens a filled button's hover and
-// press mix toward (the opposite of its words), and raised (the lighter of bg and surface). Not roles:
+// press mix toward (the opposite of its words), raised (the lighter of bg and surface) and shade (the darker). Not roles:
 // nobody picks them, so they follow the role lines.
 // lookOf: tools/look.mjs lookTokens, the tokens of what the theme's look sets besides colour, after the derived ones.
 const themeBlock = (t, selector, press, lookOf) => {

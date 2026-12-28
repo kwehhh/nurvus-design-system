@@ -7,7 +7,7 @@ import '../components/Panel/Panel.scss';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
-export type PanelVariant = 'default' | 'outline';
+export type PanelVariant = 'default' | 'outline' | 'gradient';
 
 export interface PanelProps extends ElementProps {
   /** Heading at the top of the panel. */
@@ -22,7 +22,7 @@ export interface PanelProps extends ElementProps {
   caption?: Child;
   /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). */
   padding?: PanelPadding;
-  /** Fill: default (the theme's surface: grey on a white page in a light theme) or outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`, as Button's outline), for panels on a tinted page or panels that hold grey parts, so nothing sits grey on grey. A bevelled theme keeps its window face. */
+  /** Fill: default (the theme's surface: grey on a white page in a light theme) or outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`, as Button's outline), for panels on a tinted page or panels that hold grey parts, so nothing sits grey on grey. A bevelled theme keeps its window face. gradient: the card fades from top to foot, from `--nv-raised` to `--nv-shade` (white to the grey card in a light theme, the card to the page in a dark one), for a page of figures and charts; one fill on a screen. */
   variant?: PanelVariant;
   /**
    * The card's colour instead of the theme's surface: any colour CSS takes, from the app (a note's colour). Pick one the
@@ -42,7 +42,7 @@ export interface PanelProps extends ElementProps {
 }
 
 /**
- * A card: the theme's surface (or white, with variant="outline"), a hairline border and 12px corners, with an optional title (a subtitle under it, actions
+ * A card: the theme's surface (white with variant="outline", fading from top to foot with variant="gradient"), a hairline border and 12px corners, with an optional title (a subtitle under it, actions
  * beside it) and caption. `fill` gives it the app's colour and `onPress` makes the whole card a thing to press, its own
  * controls still working inside it (WordMe.sh's note cards).
  */

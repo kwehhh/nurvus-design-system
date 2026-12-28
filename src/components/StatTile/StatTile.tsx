@@ -6,6 +6,8 @@ import './StatTile.scss';
 
 export type { StatTileUpIs } from '../../statTile';
 
+export type StatTileVariant = 'default' | 'gradient';
+
 export interface StatTileProps extends React.HTMLAttributes<HTMLDivElement> {
   /** What the number is, in sentence case with no colon ("People"). */
   label: string;
@@ -25,6 +27,8 @@ export interface StatTileProps extends React.HTMLAttributes<HTMLDivElement> {
   upIs?: StatTileUpIs;
   /** The one number the page leads with: drawn large. One per page at the most. */
   hero?: boolean;
+  /** Fill: default (the theme's surface) or gradient (fades from top to foot, from `--nv-raised` to `--nv-shade`, as a Panel's `variant="gradient"`: for a page whose panels fade too). */
+  variant?: StatTileVariant;
   /** The language of the numbers. The browser's if you leave it out. */
   locale?: string;
   /** Custom class name. */
@@ -49,6 +53,7 @@ export default function StatTile({
   noPrevious = 'No period before to compare',
   upIs = 'neutral',
   hero,
+  variant = 'default',
   locale,
   className,
   ...restProps
@@ -58,7 +63,7 @@ export default function StatTile({
   const arrow = change && (change.direction === 'up' || change.direction === 'down');
 
   return (
-    <div className={ classNames(className, 'stat-tile', CONSTANT.CLASS_PREFIX) } data-hero={ hero ? '' : undefined } { ...restProps }>
+    <div className={ classNames(className, 'stat-tile', CONSTANT.CLASS_PREFIX) } data-hero={ hero ? '' : undefined } data-variant={ variant } { ...restProps }>
       <p className="stat-tile-label">{ label }</p>
       <p className="stat-tile-value">{ statTileValue(value, lang, format) }</p>
       { hint ? <p className="stat-tile-hint">{ hint }</p> : null }

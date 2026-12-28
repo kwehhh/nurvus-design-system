@@ -7,6 +7,8 @@ import '../components/StatTile/StatTile.scss';
 
 export type { StatTileUpIs } from '../statTile';
 
+export type StatTileVariant = 'default' | 'gradient';
+
 export interface StatTileProps extends ElementProps {
   /** What the number is, in sentence case with no colon ("People"). */
   label?: string;
@@ -26,6 +28,8 @@ export interface StatTileProps extends ElementProps {
   upIs?: StatTileUpIs;
   /** The one number the page leads with, drawn large. */
   hero?: boolean;
+  /** Fill: default (the theme's surface) or gradient (fades from top to foot, as a Panel's variant="gradient"). */
+  variant?: StatTileVariant;
   /** The language of the numbers. */
   locale?: string;
 }
@@ -36,7 +40,7 @@ type Root = NurvusElement<HTMLDivElement, StatTileProps>;
 export default function StatTile(props: StatTileProps = {}): Root {
   return updatable(({
     label = '', value = '', format, hint, previous, compare = 'the period before', noPrevious = 'No period before to compare',
-    upIs = 'neutral', hero, locale, className, ...rest
+    upIs = 'neutral', hero, variant = 'default', locale, className, ...rest
   }: StatTileProps) => {
     const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
     const change = statTileChange({ value, previous, compare, noPrevious, upIs, lang, format });
@@ -45,6 +49,7 @@ export default function StatTile(props: StatTileProps = {}): Root {
     return spawn<HTMLDivElement>({
       className: classNames(className, 'stat-tile', CONSTANT.CLASS_PREFIX),
       'data-hero': hero ? '' : undefined,
+      'data-variant': variant,
       ...rest,
       tag: 'div',
       children: [

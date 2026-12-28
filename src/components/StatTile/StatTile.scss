@@ -17,6 +17,9 @@
   border: 1px solid var(--nv-border);
   border-radius: corner($--radius--12);
 
+  // Gradient, as a Panel's (Panel.scss): from --nv-raised at the top to --nv-shade at the foot; text is checked on both.
+  &[data-variant="gradient"] { background: linear-gradient(180deg, var(--nv-raised, var(--nv-surface)), var(--nv-shade, var(--nv-surface))); }
+
   .stat-tile-label {
     margin: 0;
     color: var(--nv-text-muted);

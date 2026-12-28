@@ -16,6 +16,18 @@ import { Grid, StatTile } from '@nurvus/ui';
 
 A screen reader reads the tile in order: "People, 128, Different visitors (address + browser), Up 23% vs the 30 days before, · 104 then". It hears "Up" or "Down" in words where the screen shows the arrow.
 
+### Gradient
+`variant="gradient"` fades the tile from its top to its foot, as a [Panel](#/Components/Panel)'s does: for a page whose panels fade too. One fill on a screen.
+```jsx
+import { Grid, StatTile } from '@nurvus/ui';
+
+<Grid columns={ { base: 1, sm: 3 } } gap={ 16 }>
+  <StatTile variant="gradient" hero label="People" value={ 72 } hint="Different visitors (address + browser)" locale="en-US" />
+  <StatTile variant="gradient" label="Visits" value={ 83 } hint="The same person within 30 min is one visit" locale="en-US" />
+  <StatTile variant="gradient" label="Typical time on the page" value="29s" hint="Half the visits stay longer" />
+</Grid>
+```
+
 ### Up Is Good, Up Is Bad
 `upIs` says which way is good news, and the arrow takes the theme's success or danger colour. More people is good news (`upIs="good"`), more errors is bad news (`upIs="bad"`), and a number that is neither (`upIs="neutral"`, the default) keeps a muted arrow. The words stay in the text colour; only the arrow is coloured, so the colour never has to carry the news alone.
 ```jsx

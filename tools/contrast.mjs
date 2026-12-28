@@ -88,6 +88,18 @@ export function raisedOf(colors) {
   return luminance(surface) > luminance(bg) ? surface : bg;
 }
 
+/**
+ * Shade: the other one, the darker of the page (bg) and the card (surface). Where a card that fades (Panel
+ * variant="gradient") ends: it runs from raised at its top to shade at its foot, so the grey card in Apollo White, the
+ * page in a dark theme and in Paper. Text is checked on both bg and surface, so it reads at every point between them.
+ * A derived token, as raised is: every theme gets it, as --nv-shade.
+ */
+export function shadeOf(colors) {
+  const { bg, surface } = colors;
+  if (!isHex(bg) || !isHex(surface)) return isHex(surface) ? surface : bg;
+  return luminance(surface) > luminance(bg) ? bg : surface;
+}
+
 /** A #RRGGBB color as [hue 0 to 360, saturation 0 to 1, lightness 0 to 1]. */
 export function hslOf(hex) {
   const n = parseInt(hex.slice(1), 16);
@@ -204,14 +216,14 @@ export function calloutBox(colors, tone) {
 }
 
 /**
- * Every derived token a theme gets, by name (without --nv-): the press tokens, raised, and each Callout tone's fill
+ * Every derived token a theme gets, by name (without --nv-): the press tokens, raised, shade, and each Callout tone's fill
  * (danger-wash, success-wash, info-wash, warning-wash) with the two edges that are not the tone itself (success-edge,
  * warning-edge): calloutBox, warningBox. The theme CSS writes them
  * after its roles (tools/build-tokens.js, Theme Studio's preview and its CSS), and @nurvus/native's themes carry them.
  */
 export function derivedTokens(colors) {
   const out = pressTokens(colors);
-  if (isHex(colors.bg) && isHex(colors.surface)) out.raised = raisedOf(colors);
+  if (isHex(colors.bg) && isHex(colors.surface)) { out.raised = raisedOf(colors); out.shade = shadeOf(colors); }
   ['danger', 'success', 'info'].forEach((tone) => {
     const box = calloutBox(colors, tone);
     if (!box) return;

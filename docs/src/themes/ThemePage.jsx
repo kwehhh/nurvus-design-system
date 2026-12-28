@@ -1,6 +1,6 @@
 import React from 'react';
 import { getTheme, setTheme, themeRoles, Button, Menu, Progress, Table, Title } from '@nurvus/ui';
-import { checkTheme, raisedOf } from '../../../tools/contrast.mjs';
+import { checkTheme, raisedOf, shadeOf } from '../../../tools/contrast.mjs';
 import { CodeBlock } from './ThemeCollection';
 import './ThemePage.scss';
 
@@ -216,6 +216,8 @@ export function ThemePage({ id }) {
         <p className="tp-derived">
           Worked out, not picked: <code>--nv-raised</code> <span className="tp-chip" style={ { background: raisedOf(theme.colors) } } /> <span className="tp-hex">{ raisedOf(theme.colors) }</span>,
           the lighter of <code>--nv-bg</code> and <code>--nv-surface</code>: the color a thing lifted off the page takes (an outline Button).
+          And <code>--nv-shade</code> <span className="tp-chip" style={ { background: shadeOf(theme.colors) } } /> <span className="tp-hex">{ shadeOf(theme.colors) }</span>,
+          the darker of the two: where a card that fades ends (a Panel with <code>variant=&quot;gradient&quot;</code>).
         </p>
       </section>
 

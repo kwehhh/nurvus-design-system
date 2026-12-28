@@ -15,6 +15,16 @@
   // app's own colour, comes first here too (as in React Native).
   &[data-variant="outline"] { background: var(--panel-fill, face(var(--nv-raised, var(--nv-surface)))); }
 
+  // Gradient: the card fades from top to foot, from --nv-raised (the lighter of the page and the card) to --nv-shade
+  // (the darker): white to the grey card in a light theme, the card to the page in a dark one. Text is checked on both,
+  // so it reads all the way down. A fill, the app's own colour, and a bevelled theme's window face come first, at both
+  // ends (so: flat). A theme's CSS made before --nv-shade falls back to the card's colour.
+  &[data-variant="gradient"] {
+    --panel-from: var(--panel-fill, #{face(var(--nv-raised, var(--nv-surface)))});
+    --panel-to: var(--panel-fill, #{face(var(--nv-shade, var(--nv-surface)))});
+    background: linear-gradient(180deg, var(--panel-from), var(--panel-to));
+  }
+
   .panel-body {
     padding: $--space--16;
   }
@@ -96,6 +106,9 @@
     // An outline card washes from its own white (--nv-raised), not from the surface's grey.
     &[data-variant="outline"]:hover { background-color: color-mix(in srgb, var(--nv-text) 6%, var(--panel-fill, var(--nv-raised, var(--nv-surface)))); }
     &[data-variant="outline"]:has(> .panel-press:active) { background-color: color-mix(in srgb, var(--nv-text) 12%, var(--panel-fill, var(--nv-raised, var(--nv-surface)))); }
+    // A card that fades washes at both ends, so it still fades.
+    &[data-variant="gradient"]:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--nv-text) 6%, var(--panel-from)), color-mix(in srgb, var(--nv-text) 6%, var(--panel-to))); }
+    &[data-variant="gradient"]:has(> .panel-press:active) { background: linear-gradient(180deg, color-mix(in srgb, var(--nv-text) 12%, var(--panel-from)), color-mix(in srgb, var(--nv-text) 12%, var(--panel-to))); }
     &:has(> .panel-press:focus-visible) {
       outline: 2px solid var(--nv-accent);
       outline-offset: 2px;

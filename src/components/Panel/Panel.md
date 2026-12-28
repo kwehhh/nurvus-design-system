@@ -62,6 +62,26 @@ import { Button, Panel, Text } from '@nurvus/ui';
 </div>
 ```
 
+### Gradient
+`variant="gradient"` fades the card from its top to its foot: from `--nv-raised` to `--nv-shade`, the lighter and the darker of the page and the card. So white down to the grey card in a light theme, and the card down to the page in a dark one. Use it for a page of figures and charts (a stats page), where a row of flat cards reads as one grey band. The words read at every point: text is checked on both ends. Keep one fill on a screen: every panel gradient, or none. A `fill` wins over it, and a bevelled theme keeps its window face.
+```jsx
+import { ColumnChart, Panel, StatTile } from '@nurvus/ui';
+
+// StatTile is its own card: it has the same variant.
+
+<div style={ { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 16 } }>
+  <StatTile variant="gradient" label="People" value={ 72 } hint="Different visitors" locale="en-US" />
+  <StatTile variant="gradient" label="Visits" value={ 83 } hint="The same person within 30 min is one visit" locale="en-US" />
+  <StatTile variant="gradient" label="Typical time on the page" value="29s" hint="Half the visits stay longer" />
+  <Panel variant="gradient" title="People per day" subtitle="Last 7 days" style={ { gridColumn: '1 / -1' } }>
+    <ColumnChart label="People per day" valueLabel={ (n) => `${n} people` } data={ [
+      { key: '2026-12-21', value: 16 }, { key: '2026-12-22', value: 12 }, { key: '2026-12-23', value: 13 }, { key: '2026-12-24', value: 14 },
+      { key: '2026-12-25', value: 4 }, { key: '2026-12-26', value: 2 }, { key: '2026-12-27', value: 4 },
+    ] } />
+  </Panel>
+</div>
+```
+
 ### A Status Card
 Where something stands, and what to do about it, on one card. Top to bottom:
 

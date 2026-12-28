@@ -47,12 +47,14 @@ export type ThemeRole =
 
 /**
  * A colour every NURVUS theme gets, worked out from its roles, not picked (tools/contrast.mjs derivedTokens): the press
- * tokens, and raised, the lighter of bg and surface (what is lifted off the page takes it: an outline Button).
+ * tokens, raised, the lighter of bg and surface (what is lifted off the page takes it: an outline Button), and shade,
+ * the darker of the two (where a Panel that fades ends).
  */
 export type ThemeDerived =
   | 'accent-press'
   | 'danger-press'
   | 'raised'
+  | 'shade'
   | 'danger-wash'
   | 'success-wash'
   | 'success-edge'
@@ -135,6 +137,7 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#FFFFFF',
+      'shade': '#F0F2F5',
       'danger-wash': '#FEECEB',
       'success-wash': '#DEF9E3',
       'success-edge': '#218A45',
@@ -193,6 +196,7 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#FFFCF7',
+      'shade': '#FFEFE4',
       'danger-wash': '#FEECEB',
       'success-wash': '#DEF9E3',
       'success-edge': '#218A45',
@@ -251,6 +255,7 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#FFFFFF',
+      'shade': '#F7F4EF',
       'danger-wash': '#FEECE9',
       'success-wash': '#DEF9E3',
       'success-edge': '#218A45',
@@ -309,6 +314,7 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#FFFFFF',
+      'shade': '#F3F2EE',
       'danger-wash': '#FEE8E5',
       'success-wash': '#DCF6E0',
       'success-edge': '#218A45',
@@ -367,6 +373,7 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#FFFFFF',
+      'shade': '#C0C0C0',
       'danger-wash': '#FEECE9',
       'success-wash': '#E2F8DF',
       'success-edge': '#005A00',
@@ -426,6 +433,7 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#191B2E',
+      'shade': '#141625',
       'danger-wash': '#2C1D2F',
       'success-wash': '#172A2A',
       'success-edge': '#36DA57',
@@ -484,6 +492,7 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#17181F',
+      'shade': '#0B0C10',
       'danger-wash': '#231619',
       'success-wash': '#13201C',
       'success-edge': '#5FD08A',
@@ -542,6 +551,7 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#17181F',
+      'shade': '#0B0C10',
       'danger-wash': '#231619',
       'success-wash': '#13201C',
       'success-edge': '#5FD08A',
@@ -600,6 +610,7 @@ export const THEMES = {
       'accent-press': '#E5EFDF',
       'danger-press': '#000000',
       'raised': '#24172A',
+      'shade': '#1A1020',
       'danger-wash': '#311728',
       'success-wash': '#272527',
       'success-edge': '#9BE564',
@@ -658,6 +669,7 @@ export const THEMES = {
       'accent-press': '#000000',
       'danger-press': '#000000',
       'raised': '#1C1230',
+      'shade': '#120B1F',
       'danger-wash': '#2A122A',
       'success-wash': '#1D2130',
       'success-edge': '#7EE8C6',

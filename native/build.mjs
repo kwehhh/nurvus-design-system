@@ -123,7 +123,8 @@ ${roles.map((r) => `  | '${r}'`).join('\n')};
 
 /**
  * A colour every NURVUS theme gets, worked out from its roles, not picked (tools/contrast.mjs derivedTokens): the press
- * tokens, and raised, the lighter of bg and surface (what is lifted off the page takes it: an outline Button).
+ * tokens, raised, the lighter of bg and surface (what is lifted off the page takes it: an outline Button), and shade,
+ * the darker of the two (where a Panel that fades ends).
  */
 export type ThemeDerived =
 ${derived.map((d) => `  | '${d}'`).join('\n')};
