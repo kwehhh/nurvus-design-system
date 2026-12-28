@@ -78,6 +78,15 @@ export const floatShift = (left: number, width: number, windowWidth: number, pad
 };
 
 /**
+ * Keep: where a floating part drawn inside its own part starts, so it stays between that part's `from` and `to` (its
+ * left and right edges, in the same coordinates as `left`). What holds a part may cut what passes its edges (a
+ * scrolling page, a card), and the window's own sides are further out than that. One wider than the part is left
+ * where it is: the window's shift has already placed it.
+ */
+export const floatKeep = (left: number, width: number, from: number, to: number): number =>
+  (width > to - from ? left : Math.min(Math.max(left, from), to - width));
+
+/**
  * Flip: the side a floating part takes. The side asked for, unless it would pass that edge of the window (less
  * `padding`) and the other side has more room. `top` and `bottom` are the control's, `height` the floating part's.
  */

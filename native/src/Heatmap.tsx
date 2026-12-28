@@ -8,7 +8,7 @@ import {
 } from './shared/heatmapModel';
 import motion from './shared/motion.json';
 import { weekStart } from './shared/month';
-import { FLOATS, FLOAT_PADDING, floatShift } from './shared/floatFit';
+import { FLOATS, FLOAT_PADDING, floatShift, floatKeep } from './shared/floatFit';
 import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 import TooltipBubble from './TooltipBubble';
 
@@ -62,7 +62,7 @@ const WEEKDAYS = 20;
 // in the danger colour. The chosen day a dot of 40% in its middle (the page's colour on a shade, the text's on none).
 // Under a pointer a hairline round the square; a keyboard's focus the accent ring round the day's box. The key:
 // 12/20 muted, 8 under the months, 16 between entries, 4 between a 12 mark and its word. The tooltip: NURVUS's
-// Tooltip bubble, 8 over the day, centred on it and kept 8 inside the screen.
+// Tooltip bubble, 8 over the day, centred on it, kept 8 inside the screen and between the heatmap's own sides.
 /**
  * Months of days as small squares, each shaded by how many things fall on it, so the busy weeks stand out at a
  * glance. One hue, the accent: none, then four shades. A red ring on a day with something overdue, a ring on today, a
@@ -109,7 +109,7 @@ export default function Heatmap({
   // Where each month is, as it is laid out: its width says which name it shows, whether the days of the week show,
   // and where a day's tooltip goes.
   const [boxes, setBoxes] = React.useState<Record<string, { x: number; y: number; width: number }>>({});
-  const [frame, setFrame] = React.useState<{ x: number; height: number }>({ x: 0, height: 0 });
+  const [frame, setFrame] = React.useState<{ x: number; width: number; height: number }>({ x: 0, width: 0, height: 0 });
   const root = React.useRef<View>(null);
   const cells = React.useRef<Record<string, { focus?: () => void } | null>>({});
   const follow = React.useRef<string | null>(null);
@@ -125,7 +125,7 @@ export default function Heatmap({
   const shown = React.useRef(new Animated.Value(0)).current;
   const open = !!tipDay;
   React.useEffect(() => {
-    if (open) root.current?.measureInWindow((x) => setFrame((was) => (was.x === x ? was : { ...was, x })));
+    if (open) root.current?.measureInWindow((x, _y, width) => setFrame((was) => (was.x === x && was.width === width ? was : { ...was, x, width })));
     let on = true;
     AccessibilityInfo.isReduceMotionEnabled().catch(() => false).then((reduce) => {
       if (on) Animated.timing(shown, { toValue: open ? 1 : 0, duration: reduce ? 0 : SHOW.ms, easing: EASE, useNativeDriver: !web }).start();
@@ -197,7 +197,9 @@ export default function Heatmap({
       const top = box.y + HEAD + (box.width >= 168 ? WEEKDAYS : 0) + k * day;
       const centre = frame.x + box.x + (j + 0.5) * day;
       const width = bubble?.width ?? 0;
-      tip = { text: cell.tip || cell.label, left: centre - width / 2 + floatShift(centre - width / 2, width, screen.width), bottom: frame.height - top + FLOATS.tooltip.gap };
+      // Kept 8 inside the screen, then between the heatmap's own sides: what holds it may cut what passes them.
+      const inScreen = centre - width / 2 + floatShift(centre - width / 2, width, screen.width);
+      tip = { text: cell.tip || cell.label, left: frame.width ? floatKeep(inScreen, width, frame.x, frame.x + frame.width) : inScreen, bottom: frame.height - top + FLOATS.tooltip.gap };
     })));
   }
   const tipAt = tip as { text: string; left: number; bottom: number } | null;
