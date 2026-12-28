@@ -7,7 +7,7 @@ import { mix } from './color';
 import { byKeys } from './byKeys';
 
 export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style' | 'onPress'> {
-  /** The words beside the box. Pressing them ticks it too. */
+  /** The words beside the box. Pressing them ticks it too. Words (a string or a number) are set in the label's 14/20; anything else, a row with a picture or words beside a Tag, is drawn as it is, so give it an `accessibilityLabel`. The row is as wide as its words; `style={ { alignSelf: 'stretch' } }` makes it its holder's width, and what you passed fills the room after the box. */
   label: React.ReactNode;
   /** A quieter line under the label. Screen readers hear it once, as the description: the label alone is the name. Pressing it ticks the box too. */
   hint?: string;
@@ -44,6 +44,9 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
   const on = checked ?? own;
   const filled = on || indeterminate;
   const words = typeStyle('caption', width, fonts);
+  // Words are set in the label's type. Anything else (a row with a picture, words beside a Tag) is drawn as it is: a
+  // View inside a Text does not draw on a phone, and what has its own type keeps it.
+  const plain = typeof label === 'string' || typeof label === 'number';
   return (
     <Pressable
       accessibilityRole="checkbox"
@@ -77,8 +80,8 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
             >
               { filled ? <Icon name={ indeterminate ? 'remove' : 'check' } size={ 14 } strokeWidth={ 3 } color={ colors['on-accent'] } /> : null }
             </View>
-            <View style={ { flexShrink: 1, gap: 4 } }>
-              <RNText style={ [words, { color: colors.text }] }>{ label }</RNText>
+            <View testID="nurvus-checkbox-words" style={ [{ flexShrink: 1, gap: 4 }, plain ? null : { flexGrow: 1 }] }>
+              { plain ? <RNText style={ [words, { color: colors.text }] }>{ label }</RNText> : label }
               { hint ? <RNText style={ [typeStyle('hint', 0, fonts), { color: colors['text-muted'] }] }>{ hint }</RNText> : null }
             </View>
           </>
