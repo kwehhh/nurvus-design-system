@@ -109,6 +109,9 @@ The props are the web's, except where a phone has no such thing:
 | A `Button`'s `wings` (the chevron of what opens, after its words) | the same, drawn by the part every chevron that opens uses; it jumps with Reduce Motion |
 | A `Sheet`'s `onClosed`, after it has dropped away | the same; at once with Reduce Motion |
 | A `TextField`'s `labelAction` and `trailing` | the same; the label's button reaches 44 to a finger |
+| A `Sheet` over a field: the browser moves its own window for its keyboard | the sheet stands on the phone's keyboard with its footer's buttons, at most 92% of the room above it; a press on a button in it presses at once, the keyboard up; a press on the page behind puts the keyboard away first and leaves the sheet open |
+| A `Button` that is `loading` keeps the keyboard's focus (`aria-busy`, `aria-disabled`, not `disabled`) | the same: it stays in the Tab order on the web, a press or a hold does nothing, and it shows no hover or pressed fill |
+| A square `Button` (an icon or the wings alone) at `medium` or `small` reaches 44 on every side | the same (`hitSlop` on all four sides) |
 | A `Timeline`'s title with an `href`, and its link to the whole list, are `<a>`; a date's exact day is its `<time>`'s title | `onNavigate(href, event)` hears the press (call `event.preventDefault()` to go to a screen of the app; else a phone opens it with Linking); a screen reader hears the exact day; a thread takes its phone layout to 640 wide; `title` and `author` can be anything to draw |
 
 ## Switch and Collapse
