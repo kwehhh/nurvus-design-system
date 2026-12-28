@@ -43,6 +43,8 @@ export interface ButtonProps extends ElementProps {
   onHold?: () => void;
   /** With onHold: how long to hold, in ms; 1000 (metrics.json hold.time) unless set. */
   holdTime?: number;
+  /** The button opens and shuts something under it: the wings after its words, ⌄ while `false`, ⌃ while `true`; alone, a square button. As the React Button. */
+  wings?: boolean;
   /** Content to render inside the button. */
   children?: Child;
 }
@@ -54,12 +56,13 @@ const flushStyle = (px: number, style: ElementProps['style']): ElementProps['sty
 
 /** A `<button>`, or an `<a>` with href. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
-  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', iconSize, flush = false, onHold, holdTime, ...rest }: ButtonProps) => {
+  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', iconSize, flush = false, wings, onHold, holdTime, ...rest }: ButtonProps) => {
     const link = href !== undefined;
     if (link) delete (rest as { disabled?: unknown }).disabled;
     // A link does not wait; a busy button stays focusable but a click does nothing.
     const busy = loading && !link;
     const busyRing = busy ? { tag: 'span', className: 'button-busy', 'aria-hidden': 'true', style: { width: busyRingSize(size), height: busyRingSize(size) } } : null;
+    const wingsEl = wings !== undefined ? { tag: 'span', className: 'button-wings', 'data-open': wings ? 'true' : undefined, 'aria-hidden': 'true' } : null;
     const iconEl = icon ? Icon({ name: icon, ...iconLook(size, iconAlone(children), iconSize) }) : null;
     const el = spawn<HTMLButtonElement>({
       className: classNames(className, 'button', CONSTANT.CLASS_PREFIX),
@@ -67,7 +70,7 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
       'data-type': type,
       ...(tone !== 'default' ? { 'data-tone': tone } : null),
       ...(shape !== 'default' ? { 'data-shape': shape } : null),
-      ...(icon && iconAlone(children) ? { 'data-icon-only': '' } : null),
+      ...((icon || wings !== undefined) && iconAlone(children) && !(icon && wings !== undefined) ? { 'data-icon-only': '' } : null),
       ...(flush && type === 'ghost' ? { 'data-flush': flush === true ? '' : flush } : null),
       ...(link ? { href } : { type: htmlType }),
       ...rest,
@@ -80,7 +83,7 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
       } : null),
       ...(busy ? { 'data-loading': 'true', 'aria-busy': true, 'aria-disabled': true, onClick: (event: MouseEvent) => event.preventDefault() } : null),
       tag: link ? 'a' : 'button',
-      children: icon || busy ? [iconEl, children, busyRing] : children,
+      children: icon || busy || wingsEl ? [iconEl, children, wingsEl, busyRing] : children,
     });
     // A link, a busy or a disabled button is not held (as the React Button).
     if (onHold && !link && !busy && !(rest as { disabled?: boolean }).disabled) watchHold(el, onHold, holdTime ?? metrics.hold.time);

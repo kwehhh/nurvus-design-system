@@ -11,6 +11,7 @@ import metrics from './shared/metrics.json';
 import motion from './shared/motion.json';
 import { TitleBarInk } from './Bevel';
 import { ButtonJoinContext } from './ButtonGroup';
+import Wings from './Wings';
 import { InheritContext, corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
 import { byKeys } from './byKeys';
 
@@ -39,6 +40,12 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   flush?: boolean | 'start' | 'end';
   /** An icon alone drawn at another size than its own 20 (16 on mini), in px. It keeps the set's own line and its square stays its size's. Ignored with a label. */
   iconSize?: number;
+  /**
+   * The button opens and shuts something under it: the wings (the chevron of everything that opens) after its words,
+   * as a Dropdown's button on the web: ⌄ while `false` and ⌃ while `true`, turning between them. With no words and no
+   * icon it is a square button, named by its accessibilityLabel, as an icon alone is. Say the state too (`aria-expanded`).
+   */
+  wings?: boolean;
   /** Content to render inside the button: its words, a Badge. */
   children?: React.ReactNode;
   /** Working: for an action that waits on a server. The button keeps its exact size, its words fade out and a spinner in their color turns in their place; presses are ignored and screen readers hear that it is busy. */
@@ -215,6 +222,7 @@ export default function Button({
   shape = 'default',
   iconSize,
   flush = false,
+  wings,
   onHold,
   holdTime,
   disabled,
@@ -238,7 +246,10 @@ export default function Button({
     ...(join.start ? { borderTopLeftRadius: 0, borderBottomLeftRadius: 0 } : null),
     ...(join.end ? { borderTopRightRadius: 0, borderBottomRightRadius: 0 } : null),
   } : null;
-  const iconOnly = !!icon && iconAlone(children);
+  // The wings alone make a square, as an icon alone does.
+  const winged = wings !== undefined;
+  const wingsOnly = winged && !icon && iconAlone(children);
+  const iconOnly = (!!icon && !winged && iconAlone(children)) || wingsOnly;
   const label: TextStyle = { fontSize: m.fontSize, lineHeight: m.lineHeight, ...face('ui', String(m.fontWeight) as TextStyle['fontWeight'], fonts) };
   const leading = icon ? iconLook(size, iconOnly, iconSize) : null;
   const reach = Math.max(0, (metrics.fingerTarget - m.height) / 2);
@@ -246,7 +257,7 @@ export default function Button({
   const sides = shape === 'round' ? m.paddingXRound : m.paddingX;
   // Flush (Button.scss): a ghost hangs out by its padding with words, by the room round its drawing for an icon alone
   // (iconLook.ts, flushPull), on both sides or the one named.
-  const pull = flush && type === 'ghost' ? (iconOnly ? flushPull(size, icon, iconSize) : sides) : 0;
+  const pull = flush && type === 'ghost' ? (wingsOnly ? (m.height - 6) / 2 : iconOnly ? flushPull(size, icon, iconSize) : sides) : 0;
   const hang: ViewStyle | null = pull ? (flush === 'start' ? { marginStart: -pull } : flush === 'end' ? { marginEnd: -pull } : { marginHorizontal: -pull }) : null;
   const holds = !!onHold && !disabled && !loading;
   const holdFor = holdTime ?? metrics.hold.time;
@@ -321,6 +332,12 @@ export default function Button({
               const text = child.replace(/\s+/g, ' ').trim();
               return text ? <RNText numberOfLines={ metrics.labelLines } style={ [label, { color: words }] }>{ text }</RNText> : null;
             }) }
+            { winged ? (
+              // Dropdown.scss's chevron: the wings' own 6 × 6 box, 2 more than the row's 8 after the words; alone, in the square's middle.
+              <View testID="nurvus-button-wings" aria-hidden importantForAccessibility="no" style={ wingsOnly ? null : { marginLeft: 2 } }>
+                <Wings open={ !!wings } color={ words } />
+              </View>
+            ) : null }
             { loading ? (
               <View style={ { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' } }>
                 <ActivityIndicator size="small" color={ shown } />

@@ -88,6 +88,12 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
   onHold?: () => void;
   /** With onHold: how long to hold, in ms; 1000 (metrics.json hold.time) unless set. */
   holdTime?: number;
+  /**
+   * The button opens and shuts something under it: the wings (the chevron of everything that opens) after its words,
+   * as a Dropdown's button: ⌄ while `false` and ⌃ while `true`, turning between them. With no words and no icon it is
+   * a square button, named by its aria-label, as an icon alone is. Say the state too (`aria-expanded`).
+   */
+  wings?: boolean;
   /** Custom class name. */
   className?: string;
 }
@@ -126,6 +132,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   shape = 'default',
   iconSize,
   flush = false,
+  wings,
   onHold,
   holdTime,
   ...restProps
@@ -138,6 +145,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     <>
       { icon ? <Icon name={ icon } { ...iconLook(size, iconAlone(children), iconSize) } /> : null }
       { children }
+      { wings !== undefined ? <span className="button-wings" data-open={ wings ? 'true' : undefined } aria-hidden="true" /> : null }
       { busy ? <span className="button-busy" aria-hidden="true" style={ { width: busyRingSize(size), height: busyRingSize(size) } } /> : null }
     </>
   );
@@ -148,7 +156,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     // Only what differs from the plain button is written, so an untouched button's markup is as it was.
     ...(tone !== 'default' ? { 'data-tone': tone } : null),
     ...(shape !== 'default' ? { 'data-shape': shape } : null),
-    ...(icon && iconAlone(children) ? { 'data-icon-only': '' } : null),
+    // The wings alone make a square, as an icon alone does.
+    ...((icon || wings !== undefined) && iconAlone(children) && !(icon && wings !== undefined) ? { 'data-icon-only': '' } : null),
     // Flush is a ghost's (see `flush`): both sides (''), or the one named. An icon alone says how far, in rem.
     ...(flush && type === 'ghost' ? { 'data-flush': flush === true ? '' : flush } : null),
   };

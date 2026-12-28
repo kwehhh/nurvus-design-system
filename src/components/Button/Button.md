@@ -410,6 +410,25 @@ import { Button } from '@nurvus/ui';
 </div>
 ```
 
+### One That Opens Something
+A button that opens and shuts something under it (a panel of filters, a card's details) says so with `wings`: the chevron of everything that opens, after its words, ⌄ while shut and ⌃ while open. It is the one a Menu's sections, a Select and a Dropdown draw, so everything that opens looks and moves alike; with reduced motion it jumps. Give it the state (`wings={ open }`) and say it too (`aria-expanded`): the chevron is a drawing, not read. With no words and no icon it is a square button, named by its aria-label. For a list of actions under a button, use a [Dropdown](#/Components/Dropdown), which draws this button itself. A chevron that only points where something leads (a row's ›) is not this one.
+
+```jsx
+import { Button } from '@nurvus/ui';
+
+function Filters() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div style={ { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }>
+      <Button type="secondary" wings={ open } aria-expanded={ open } onClick={ () => setOpen(!open) }>Filters</Button>
+      <Button type="ghost" wings={ open } aria-expanded={ open } aria-label={ open ? 'Hide the details' : 'Show the details' } onClick={ () => setOpen(!open) } />
+    </div>
+  );
+}
+
+<Filters />
+```
+
 ### Round
 A circle for an icon alone, a pill with words: for buttons that float over a photo or a map, and for an app whose look is round (with a round [TextField](#/Components/TextField) beside them). An icon alone is square at any shape and is named by its aria-label.
 

@@ -5,6 +5,7 @@
 // Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
 @import "../../styles/metrics.scss";
 @import "../../styles/closeGrow.scss";
+@import "../../styles/wings.scss";
 
 .#{$cls-prefix}.button {
   // A row: a leading icon, the label, a count (Badge), 8 apart, centered.
@@ -40,6 +41,22 @@
   // A close button (an icon alone, the close icon): its X grows under the pointer and with the keyboard on it; the
   // button keeps its size (closeGrow.scss; motion.json, close).
   &[data-icon-only] { @include close-grow; }
+
+  // wings (a button that opens something under it): the one chevron (wings.scss), as a Dropdown's button draws it:
+  // 6 × 6, 2 more than the row's 8 after the words; alone, in the square's middle.
+  .button-wings {
+    position: relative;
+    flex: none;
+    width: 0.375rem;
+    height: 0.375rem;
+    margin-left: var(--space--2);
+    @include wings-bars;
+    @include wings-closed;
+
+    &[data-open="true"] { @include wings-open; }
+    @media (prefers-reduced-motion: reduce) { @include wings-still; }
+  }
+  &[data-icon-only] .button-wings { margin-left: 0; }
 
   // onHold (useHold.ts): no phone menu or text selection on a long press. Held past the ring's wait (metrics.json
   // hold.ringDelay), a 2px ring in the accent, 1px out, fills round from the top in the time left; with reduced motion
