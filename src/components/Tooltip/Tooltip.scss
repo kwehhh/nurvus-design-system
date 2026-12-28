@@ -59,6 +59,9 @@ $tooltip-gap: 0.5rem;
     transition: opacity $tooltip-speed $tooltip-ease, transform $tooltip-speed $tooltip-ease, visibility 0s 0s;
   }
 
+  // Disabled: it goes at once, no way out to run.
+  &[data-disabled="true"] .tooltip-bubble { transition: none; }
+
   &[data-align="start"] .tooltip-bubble { left: 0; transform: translate(0, $tooltip-shift); }
   &[data-align="start"][data-open="true"] .tooltip-bubble { transform: none; }
   &[data-align="end"] .tooltip-bubble { left: auto; right: 0; transform: translate(0, $tooltip-shift); }

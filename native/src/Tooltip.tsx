@@ -22,6 +22,12 @@ export interface TooltipProps {
   align?: 'center' | 'start' | 'end';
   /** How long the pointer must rest on the control before it shows, in ms. Keyboard focus, and a long press, show it at once. */
   delay?: number;
+  /**
+   * It never shows while this is true, and one that is showing goes at once; the control stays as it is, with nothing
+   * of the tooltip's on it (no long press, no hint, no description). For a control whose menu or panel is open under
+   * it, or an app that keeps tooltips to the web.
+   */
+  disabled?: boolean;
   /** The one control it describes. */
   children: React.ReactElement;
   /** React Native styles for the box round the control, after NURVUS's (an app's own margin, say). */
@@ -48,9 +54,9 @@ type Box = { x: number; y: number; width: number; height: number };
  * web's: shown while the pointer rests on the control or it has keyboard focus, Esc hides it without moving focus,
  * the pointer can move onto it, and the control is described by it. With `shortcut`, its keys as key caps after the
  * words. It stays inside the screen: it shifts along a side it would pass and flips to the control's other side
- * where the one asked for has no room.
+ * where the one asked for has no room. `disabled` keeps it away without taking it out of the tree.
  */
-export default function Tooltip({ content, shortcut, id, placement = 'bottom', align = 'center', delay = 300, children, style }: TooltipProps) {
+export default function Tooltip({ content, shortcut, id, placement = 'bottom', align = 'center', delay = 300, disabled = false, children, style }: TooltipProps) {
   const web = Platform.OS === 'web';
   const screen = useWindowDimensions();
   const [open, setOpen] = React.useState(false);
@@ -68,6 +74,13 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
     clearTimeout(timer.current);
     if (now) setOpen(true); else timer.current = setTimeout(() => setOpen(true), delay);
   };
+  // Disabled: one that shows, or waits to, goes at once (no way out to run).
+  React.useEffect(() => {
+    if (!disabled) return;
+    clearTimeout(timer.current);
+    setOpen(false);
+    setMounted(false);
+  }, [disabled]);
   React.useEffect(() => () => clearTimeout(timer.current), []);
 
   // Measured each time it opens (and when the window changes size while it is open); then it fades in, or out.
@@ -111,14 +124,15 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
 
   const child = children as React.ReactElement<Record<string, unknown>>;
   const own = child.props;
-  const control = React.cloneElement(child, web ? { 'aria-describedby': id } : {
+  // Disabled: the control as the app wrote it, the same element in the same place, so it keeps its state and focus.
+  const control = disabled ? child : React.cloneElement(child, web ? { 'aria-describedby': id } : {
     // A phone: a long press shows it, and it stays a moment after the finger lifts. A screen reader hears it as the hint.
     onLongPress: (event: GestureResponderEvent) => { show(true); (own.onLongPress as ((e: GestureResponderEvent) => void) | undefined)?.(event); },
     onPressOut: (event: GestureResponderEvent) => { clearTimeout(timer.current); timer.current = setTimeout(hide, LINGER); (own.onPressOut as ((e: GestureResponderEvent) => void) | undefined)?.(event); },
     ...(typeof content === 'string' && own.accessibilityHint === undefined ? { accessibilityHint: content } : null),
   });
   // The web's pointer and keyboard (react-native-web passes these on): focus shows it only when a keyboard brought it.
-  const pointer = web ? {
+  const pointer = web && !disabled ? {
     onMouseEnter: () => show(false),
     onMouseLeave: hide,
     onFocus: (event: { target: { matches?: (selector: string) => boolean } }) => {
@@ -135,7 +149,7 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
   return (
     <View ref={ root } testID="nurvus-tooltip" style={ [{ alignSelf: 'flex-start' }, web ? { display: 'inline-flex' } as unknown as ViewStyle : null, style] } { ...pointer }>
       { control }
-      <OnTop visible={ mounted } keep onDismiss={ hide }>
+      <OnTop visible={ mounted && !disabled } keep onDismiss={ hide }>
         <Animated.View
           onLayout={ (event: LayoutChangeEvent) => { const { width, height } = event.nativeEvent.layout; setSize((was) => (was && was.width === width && was.height === height - TOOLTIP_GAP ? was : { width, height: height - TOOLTIP_GAP })); } }
           style={ [

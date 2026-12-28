@@ -19,6 +19,8 @@ export interface TooltipProps {
   align?: 'center' | 'start' | 'end';
   /** How long the pointer must rest on the control before it shows, in ms. Keyboard focus shows it at once. */
   delay?: number;
+  /** It never shows while this is true, and one that is showing goes at once; the control and everything on it stay as they are. For a control whose menu or panel is open under it. */
+  disabled?: boolean;
   /** The one control it describes. */
   children: React.ReactElement;
   /** Custom class name. */
@@ -34,7 +36,7 @@ export interface TooltipProps {
  * side it would pass, and flips to the other side of the control where the one
  * asked for has no room.
  */
-export default function Tooltip({ content, shortcut, id, placement = 'bottom', align = 'center', delay = 300, children, className }: TooltipProps) {
+export default function Tooltip({ content, shortcut, id, placement = 'bottom', align = 'center', delay = 300, disabled = false, children, className }: TooltipProps) {
   const [open, setOpen] = React.useState(false);
   const root = React.useRef<HTMLSpanElement>(null);
   const bubble = React.useRef<HTMLSpanElement>(null);
@@ -49,6 +51,8 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
     if (now) reveal(); else timer.current = setTimeout(reveal, delay);
   };
   React.useEffect(() => () => clearTimeout(timer.current as any), []);
+  // Disabled: one that shows, or waits to, goes at once.
+  React.useEffect(() => { if (disabled) hide(); }, [disabled]);
   // Esc hides it (focus stays where it is).
   React.useEffect(() => {
     if (!open) return undefined;
@@ -68,15 +72,17 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
     <span
       ref={ root }
       className={ classNames(className, 'tooltip', CONSTANT.CLASS_PREFIX) }
-      data-open={ open }
+      data-open={ open && !disabled }
+      data-disabled={ disabled || undefined }
       data-placement={ placement }
       data-align={ align }
-      onMouseEnter={ () => show(false) }
+      onMouseEnter={ () => { if (!disabled) show(false); } }
       onMouseLeave={ hide }
-      onFocus={ (event) => { if (keyboardFocus(event.target)) show(true); } }
+      onFocus={ (event) => { if (!disabled && keyboardFocus(event.target)) show(true); } }
       onBlur={ hide }
     >
-      { React.cloneElement(children, { 'aria-describedby': id }) }
+      { /* Disabled: nothing to describe it by. The same element either way, so the control keeps its state and focus. */ }
+      { React.cloneElement(children, { 'aria-describedby': disabled ? undefined : id }) }
       <span className="tooltip-bubble" role="tooltip" id={ id } ref={ bubble }>
         <span className="tooltip-text">{ content }</span>
         { shortcut && shortcut.length > 0 && <Kbd keys={ shortcut } /> }

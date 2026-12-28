@@ -120,3 +120,49 @@ document.getElementById('app').append(Layout({
 ```
 
 `align="start"` and `align="end"` still say which edge of the control it lines up with where there is room; near a side of the window the shift takes over, whichever is set. The window is what it is kept inside: a box that clips what passes it (`overflow: hidden`) still clips a tooltip, so give such a box the room, or put the control's tooltip on the side that has it.
+
+### Disabled
+With `disabled`, the tooltip never shows, and one that is showing goes at once. For a control whose menu or panel is open under it: the tooltip would cover what the control just opened. Press the button to turn its tooltip off, and again to turn it back on.
+
+Set `disabled`; do not take the Tooltip away from round the control. Taking it away makes the control a new element, so it loses the keyboard's focus and whatever state it held. Disabled, the control is the same element with nothing of the tooltip's on it: it is not described by it (`aria-describedby` is left off), since a description nobody can see is not said either.
+```jsx
+import { Button, Layout, Tooltip } from '@nurvus/ui';
+
+const Demo = () => {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <Layout display="flex" itemSpacing={ 16 } style={ { padding: '8px 0 48px' } }>
+      <Tooltip id="tip-account" content="Your account" disabled={ open }>
+        <Button size="small" type="secondary" aria-expanded={ open } onClick={ () => setOpen(!open) }>
+          { open ? 'Menu open: no tooltip' : 'Account' }
+        </Button>
+      </Tooltip>
+    </Layout>
+  );
+};
+
+<Demo />
+```
+
+```js respawn
+import { Button, Layout, Tooltip } from '@nurvus/ui/respawn';
+
+let open = false;
+const button = Button({ size: 'small', type: 'secondary', 'aria-expanded': false, onClick: press, children: 'Account' });
+let tooltip = Tooltip({ id: 'tip-account', content: 'Your account', children: button });
+function press() {
+  open = !open;
+  button.setAttribute('aria-expanded', String(open));
+  button.textContent = open ? 'Menu open: no tooltip' : 'Account';
+  // The same button goes into the rebuilt tooltip, so it keeps the focus.
+  tooltip = tooltip.update({ disabled: open });
+  button.focus();
+}
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  itemSpacing: 16,
+  style: { padding: '8px 0 48px' },
+  children: [tooltip],
+}));
+```
