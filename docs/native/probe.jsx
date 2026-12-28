@@ -424,6 +424,16 @@ const NATIVE_ONLY = [
  * the browser script (probeNativeStateBadge.js) by name. react-native-web writes a part's aria-* props into the page and
  * leaves accessibilityState out, so a state said only that way is never heard in a browser.
  */
+/**
+ * A control whose tooltip is kept away while what it opens is open: a press turns `disabled` on, the next turns it
+ * off. The control must stay the same element across the switch (it keeps its state and the focus).
+ */
+function TipSwitch({ L, id }) {
+  const [open, setOpen] = React.useState(false);
+  const press = L === Web ? { onClick: () => setOpen(!open) } : { onPress: () => setOpen(!open) };
+  return <L.Tooltip id={ id } content="Your account" disabled={ open }><L.Button type="secondary" { ...press }>Account</L.Button></L.Tooltip>;
+}
+
 const RING = 'rgb(1, 2, 3)';
 const held = <View testID="held" style={ { width: 20, height: 20 } } />;
 const OWN_CASES = [
@@ -464,6 +474,16 @@ const OWN_CASES = [
   ['focus: SummaryRow', <Native.SummaryRow label="Open runs" value="7" onPress={ () => {} } />],
   ['focus: ColorSwatch', <Native.ColorSwatch label="Note colour" defaultValue="sun" options={ NOTE_COLOURS } />],
   ['focus: Panel to press', <Native.Panel title="Groceries" onPress={ () => {} }><Native.Text variant="body">Bread</Native.Text></Native.Panel>],
+  // A disabled Tooltip never shows, one that is showing goes at once, and the control stays the same element.
+  ['tooltip: native, disabled', <Native.Tooltip id="own-tip-native-off" content="Never shown" disabled><Native.Button type="secondary">Quiet</Native.Button></Native.Tooltip>],
+  ['tooltip: native, a press disables it', <TipSwitch L={ Native } id="own-tip-native-switch" />],
+  ['tooltip: web, disabled', <Web.Tooltip id="own-tip-web-off" content="Never shown" disabled><Web.Button type="secondary">Quiet</Web.Button></Web.Tooltip>],
+  ['tooltip: web, a press disables it', <TipSwitch L={ Web } id="own-tip-web-switch" />],
+  // A Heatmap's bubble stays between the heatmap's own sides (what holds a heatmap may cut what passes them): a desk's width and a phone's.
+  ['heatmap: native, 662 wide', <div style={ { width: 662 } }><Native.Heatmap locale="en-US" month="2026-12" today="2026-12-17" marks={ BUSY } total={ due } emptyLabel="nothing due" /></div>],
+  ['heatmap: native, 320 wide', <div style={ { width: 320 } }><Native.Heatmap locale="en-US" month="2026-12" today="2026-12-17" marks={ BUSY } total={ due } emptyLabel="nothing due" /></div>],
+  ['heatmap: web, 662 wide', <div style={ { width: 662 } }><Web.Heatmap locale="en-US" month="2026-12" today="2026-12-17" marks={ BUSY } total={ due } emptyLabel="nothing due" /></div>],
+  ['heatmap: web, 320 wide', <div style={ { width: 320 } }><Web.Heatmap locale="en-US" month="2026-12" today="2026-12-17" marks={ BUSY } total={ due } emptyLabel="nothing due" /></div>],
 ];
 
 /**
