@@ -20,6 +20,11 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
    * leave it open (to ask "Discard your changes?" first, say) and a swiped sheet settles back.
    */
   onClose?: () => void;
+  /**
+   * Called once it has finished closing and is gone: the moment to drop what it held, or to open what comes next (two
+   * sheets at once fight for the screen). After its motion; at once when the phone asks for less motion.
+   */
+  onClosed?: () => void;
   /** A heading at its top, with a Close beside it; the sheet is named by it. */
   title?: React.ReactNode;
   /**
@@ -96,7 +101,8 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
 const M = sheetMetrics;
 const CLOSE = sheetMetrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; flush: 'end'; label: string };
 
-export default function Sheet({ visible = false, onClose, title, label, variant = 'modal', side = 'bottom', children, footer, id, style, ...restProps }: SheetProps) {
+export default function Sheet({ visible = false, onClose,
+  onClosed, title, label, variant = 'modal', side = 'bottom', children, footer, id, style, ...restProps }: SheetProps) {
   const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width, height } = useWindowDimensions();
@@ -114,15 +120,20 @@ export default function Sheet({ visible = false, onClose, title, label, variant 
   const parts = useRef({ body: 0, foot: 0 }); // the tops of what scrolls and of the footer (0: none), in the sheet
   const live = useRef({ visible, onClose, tall, side, high: height });
   live.current = { visible, onClose, tall, side, high: height };
+  // The newest onClosed, read when the closing ends.
+  const closed = useRef(onClosed);
+  closed.current = onClosed;
+  // Only a sheet that was open closes: one drawn shut says nothing.
+  const wasOpen = useRef(visible);
 
   useEffect(() => {
-    if (visible) setMounted(true);
+    if (visible) { setMounted(true); wasOpen.current = true; }
     let on = true;
     AccessibilityInfo.isReduceMotionEnabled().then((reduce) => {
       if (!on) return;
       still.current = reduce;
       Animated.timing(shown, { toValue: visible ? 1 : 0, duration: reduce ? 0 : SPEED, easing: EASE, useNativeDriver: Platform.OS !== 'web' }).start(({ finished }) => {
-        if (finished && !visible && on) { setMounted(false); setScrolled(false); drag.setValue(0); at.current = 0; scrollY.current = 0; }
+        if (finished && !visible && on) { setMounted(false); setScrolled(false); drag.setValue(0); at.current = 0; scrollY.current = 0; if (wasOpen.current) { wasOpen.current = false; closed.current?.(); } }
       });
     });
     return () => { on = false; };

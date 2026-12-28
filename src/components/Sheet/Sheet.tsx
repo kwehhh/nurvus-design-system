@@ -7,7 +7,7 @@ import Title from '../Title/Title';
 import { dialogKeydown } from '../../dialog';
 import { useFieldId } from '../../useFieldId';
 import { useFooterStack } from '../../useFooterStack';
-import { markScrolled, sheetDrag, sheetOpened } from './behaviour';
+import { markScrolled, sheetClosed, sheetDrag, sheetOpened } from './behaviour';
 import metrics from './metrics.json';
 import './Sheet.scss';
 
@@ -25,6 +25,11 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
    * leave it open (to ask "Discard your changes?" first, say) and a swiped sheet settles back.
    */
   onClose?: () => void;
+  /**
+   * Called once it has finished closing and is gone: the moment to drop what it held, or to open what comes next (two
+   * sheets at once fight for the screen). After its move; at once when the system asks for less motion.
+   */
+  onClosed?: () => void;
   /** A heading at its top, with a Close beside it; the sheet is named by it. */
   title?: React.ReactNode;
   /**
@@ -69,6 +74,7 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
 export default function Sheet({
   visible = false,
   onClose,
+  onClosed,
   title,
   label,
   variant = 'modal',
@@ -91,6 +97,17 @@ export default function Sheet({
     return sheetOpened(ref.current);
   }, [visible]);
   React.useEffect(() => (portalRef.current ? sheetDrag(portalRef.current, () => closeRef.current?.()) : undefined), []);
+
+  // onClosed: once a sheet that was open has dropped away.
+  const closedRef = React.useRef(onClosed);
+  closedRef.current = onClosed;
+  const wasOpen = React.useRef(false);
+  React.useEffect(() => {
+    if (visible) { wasOpen.current = true; return undefined; }
+    if (!wasOpen.current || !ref.current) return undefined;
+    wasOpen.current = false;
+    return sheetClosed(ref.current, () => closedRef.current?.());
+  }, [visible]);
 
   const foot = useFooterStack(footer);
 

@@ -14,6 +14,26 @@ export const SHEET_DRAG = motion.sheet.drag;
 /** How long it takes to rise, drop away or settle back (motion.json, sheet.move.ms). */
 export const SHEET_MOVE_MS = motion.sheet.move.ms;
 
+/**
+ * Tells when a sheet that was just hidden has finished dropping away: after its move (the end of its transform's
+ * transition, or its time and a little if that never comes), at once when the system asks for less motion (there is
+ * no move). Once. Returns how to call it off (the sheet was shown again first).
+ */
+export function sheetClosed(sheet: HTMLElement, done: () => void): () => void {
+  const still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let over = false;
+  const end = (event?: Event) => {
+    if (over || (event && (event.target !== sheet || (event as TransitionEvent).propertyName !== 'transform'))) return;
+    over = true;
+    sheet.removeEventListener('transitionend', end);
+    clearTimeout(timer);
+    done();
+  };
+  const timer = setTimeout(() => end(), still ? 0 : SHEET_MOVE_MS + 50);
+  if (!still) sheet.addEventListener('transitionend', end);
+  return () => { over = true; sheet.removeEventListener('transitionend', end); clearTimeout(timer); };
+}
+
 /** Where it goes, let go `at` px down (`speed` px/ms, down is more), in a sheet `height` tall: close, or settle back. */
 export const sheetLetGo = (at: number, speed: number, height: number): boolean => {
   const far = at > Math.min(height * SHEET_DRAG.closeFraction, SHEET_DRAG.closePx);

@@ -2,7 +2,7 @@ import classNames from 'classnames';
 import CONSTANT from '../constants';
 import { fieldId } from '../fieldId';
 import { dialogKeydown } from '../dialog';
-import { markScrolled, sheetDrag, sheetOpened } from '../components/Sheet/behaviour';
+import { markScrolled, sheetClosed, sheetDrag, sheetOpened } from '../components/Sheet/behaviour';
 import metrics from '../components/Sheet/metrics.json';
 import { restackFooter, watchFooter } from '../stackFooter';
 import Button from './Button';
@@ -19,6 +19,8 @@ export interface SheetProps extends ElementProps {
   visible?: boolean;
   /** Called on Esc, on a click on the page behind it, and when a bottom sheet is swiped down. Hide it in it: sheet.update({ visible: false }); left open, a swiped sheet settles back. */
   onClose?: () => void;
+  /** Called once it has finished closing and is gone (after its move; at once with less motion). As the React Sheet. */
+  onClosed?: () => void;
   /** A heading at its top, with a Close beside it; the sheet is named by it. */
   title?: Child;
   /** Its name for screen readers when it has no title: a sheet must have one or the other. With no title a sheet from the foot draws no heading row and no Close, so give it a way out of its own (a Cancel row). */
@@ -59,6 +61,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   const { mountEl, ...initial } = props;
   let current: SheetProps = initial;
   let closeSheet: (() => void) | null = null;
+  let stopClosed: (() => void) | null = null;
   const sheetId = fieldId(current.id, 'sheet');
 
   const portal = spawn<HTMLDivElement>({ className: classNames('sheet-portal', CONSTANT.CLASS_PREFIX) }) as NurvusElement<HTMLDivElement, SheetProps>;
@@ -68,7 +71,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   const body = (children: Child) => ({ className: 'sheet-body', events: { scroll: (_event: Event, node: HTMLElement) => markScrolled(node) }, children });
 
   const build = () => {
-    const { title, label, children, footer, className, visible: _visible, variant: _variant, side, onClose: _onClose, id: _id, events, ...rest } = current;
+    const { title, label, children, footer, className, visible: _visible, variant: _variant, side, onClose: _onClose, onClosed: _onClosed, id: _id, events, ...rest } = current;
     const titleId = `${sheetId}-title`;
     return spawn<HTMLDivElement>({
       ...rest,
@@ -138,8 +141,9 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
     }
     sync();
     const visible = Boolean(current.visible);
-    if (visible && !was) closeSheet = sheetOpened(sheet);
+    if (visible && !was) { closeSheet = sheetOpened(sheet); stopClosed?.(); stopClosed = null; }
     if (!visible && was && closeSheet) { closeSheet(); closeSheet = null; }
+    if (!visible && was) { stopClosed?.(); stopClosed = sheetClosed(sheet, () => current.onClosed?.()); }
     return portal;
   };
 
