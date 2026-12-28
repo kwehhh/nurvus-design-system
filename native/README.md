@@ -105,6 +105,10 @@ The props are the web's, except where a phone has no such thing:
 | A `Calendar` takes `headerExtra` between the month's name and the two buttons | the same; the name keeps the room that is left, on one line |
 | An `Icon` takes HTML attributes on its `<svg>` | a View's props (`testID`, `nativeID`, `onLayout`) go to the box round the drawing |
 | A `Panel` with `variant="gradient"` fades from `--nv-raised` to `--nv-shade` with a CSS gradient | the same two colours (`colors.raised`, `colors.shade`), drawn by a layer under the content |
+| A control smaller than 44 reaches 44 to a finger (an unseen margin, `@media (pointer: coarse)`) | `hitSlop` on a phone. In a browser (react-native-web has no `hitSlop`) the same reach is an unseen box inside the control, under a finger only: `Button`, `Anchor`, `Callout`, `DateField`, `LanguageSwitcher`, `Menu`, `NavToggle`, `SegmentedControl`, `Select`, `Slider`, `Table`, `TextField` and `ToastHost` |
+| A `Button`'s `wings` (the chevron of what opens, after its words) | the same, drawn by the part every chevron that opens uses; it jumps with Reduce Motion |
+| A `Sheet`'s `onClosed`, after it has dropped away | the same; at once with Reduce Motion |
+| A `TextField`'s `labelAction` and `trailing` | the same; the label's button reaches 44 to a finger |
 | A `Timeline`'s title with an `href`, and its link to the whole list, are `<a>`; a date's exact day is its `<time>`'s title | `onNavigate(href, event)` hears the press (call `event.preventDefault()` to go to a screen of the app; else a phone opens it with Linking); a screen reader hears the exact day; a thread takes its phone layout to 640 wide; `title` and `author` can be anything to draw |
 
 ## Switch and Collapse
