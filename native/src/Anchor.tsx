@@ -41,8 +41,8 @@ const WORDS = { fontSize: 13, lineHeight: 20 } as const;
 // Anchor.scss: 13/20. The title (showTitle) in text-subtle at 500 with the align-left icon, 8 apart, 8 over the list. A
 // row of one line is 28 (its 20 line, 4 above and below), rows 2 apart, each level 12 further in; a row reaches 8 past
 // its words either side, corners 8: no fill at rest, the text at 8% under the pointer and 14% pressed, with a
-// keyboard's focus the accent ring over the accent at 10%. Its words muted; the row being read in the text colour at
-// 500 (an unseen copy of the words at 500 keeps the row's height, so lighting it re-wraps nothing). A long title
+// keyboard's focus the accent ring over the accent at 10%. Its words muted; the row being read in the text colour, at
+// the same weight as the rest (heavier words are wider, and moved sideways as the marked row changed). A long title
 // wraps to a second line and ends in "…". The rail (src/shared/anchorRail.ts, NURVUS's own) is drawn from the rows as
 // they are measured: a line in border-strong with a dot at each end, and the short accent bar (14, 3 wide) beside the
 // row being read, sliding along it in 0.35s (not with Reduce Motion).
@@ -156,9 +156,9 @@ export default function Anchor({ items, title = 'On this page', showTitle = fals
                     const count = under && under[i] ? <RNText testID="nurvus-anchor-count" style={ [face('sans', '600', fonts), { fontSize: 11, color: colors['text-muted'] }] }>{ '  ' }<RNText style={ { backgroundColor: seeThrough(colors.text, 0.1) } }>{ ` ${under[i]} ` }</RNText></RNText> : null;
                     return (
                       <View>
-                        { /* Under the words, the same at 500, unseen: the row is as tall as they are, so lighting it (400 to 500) re-wraps nothing. */ }
-                        <RNText numberOfLines={ 2 } style={ [face('sans', reading ? '500' : '400', fonts), WORDS, { position: 'absolute', top: 0, left: 0, right: 0, color: lit ? colors.text : colors['text-muted'] }] }>{ item.label }{ count }</RNText>
-                        <RNText aria-hidden importantForAccessibility="no" selectable={ false } numberOfLines={ 2 } style={ [face('sans', '500', fonts), WORDS, (web ? { visibility: 'hidden' } : { opacity: 0 }) as TextStyle] }>{ item.label }{ count }</RNText>
+                        { /* Under the words, the same, unseen: the row is as tall as they are. The row being read keeps its weight (400): only its colour and the rail's bar change, so no word moves. */ }
+                        <RNText numberOfLines={ 2 } style={ [face('sans', '400', fonts), WORDS, { position: 'absolute', top: 0, left: 0, right: 0, color: lit ? colors.text : colors['text-muted'] }] }>{ item.label }{ count }</RNText>
+                        <RNText aria-hidden importantForAccessibility="no" selectable={ false } numberOfLines={ 2 } style={ [face('sans', '400', fonts), WORDS, (web ? { visibility: 'hidden' } : { opacity: 0 }) as TextStyle] }>{ item.label }{ count }</RNText>
                       </View>
                     );
                   } }

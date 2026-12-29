@@ -119,7 +119,6 @@
 
     &::after {
       content: attr(data-label);
-      font-weight: 500;
       visibility: hidden;
     }
 
@@ -146,13 +145,13 @@
       background-color: color-mix(in srgb, var(--nv-accent) 10%, transparent);
     }
 
-    // The row being read: its words in the text colour at 500, the short accent bar on the rail beside it, and no
+    // The row being read: its words in the text colour, at the weight of every row (a heavier weight made the words
+    // wider, so they moved sideways each time the marked row changed), the short accent bar on the rail beside it, and no
     // fill at rest: the bar already says which row is being read, so the row stays close to a ghost button. Under the
     // pointer and pressed it takes the same ghost washes as every row, and with keyboard focus the same focus wash
     // (above).
     &[data-active="true"] {
       color: var(--nv-text);
-      font-weight: 500;
     }
   }
 }
