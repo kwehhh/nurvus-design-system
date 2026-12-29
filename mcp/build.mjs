@@ -127,8 +127,8 @@ try {
   const ui = await vite.ssrLoadModule('@nurvus/ui');
   icons = [...ui.ICON_NAMES];
   breakpoints = { ...ui.BREAKPOINTS };
-  // A phone's spacing (src/phone.ts): 8 where a desk keeps 16, and where a phone ends.
-  phone = ui.PHONE ? { below: ui.PHONE.below, space: ui.PHONE.space, deskSpace: ui.PHONE.deskSpace, frame: { ...ui.PHONE.frame } } : null;
+  // A phone's spacing (src/phone.ts): 16 at the edges and in windows, 8 in cards, and where a phone ends.
+  phone = ui.PHONE ? { below: ui.PHONE.below, space: ui.PHONE.space, deskSpace: ui.PHONE.deskSpace, edge: ui.PHONE.edge, frame: { ...ui.PHONE.frame } } : null;
   const sp = fs.readFileSync(path.join(root, 'src/spacing.ts'), 'utf8').match(/export type Spacing = ([^;]+);/);
   spacing = sp ? sp[1].split('|').map((s) => Number(s.trim())) : [];
 
