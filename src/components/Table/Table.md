@@ -278,6 +278,24 @@ const columns = [
   data={ dataWithBalance }
 />
 ```
+### Plain, Inside a Card
+`variant="plain"` takes the frame, the fill and the tinted header away and leaves the hairlines: for a table inside a [Panel](#/Components/Panel), which is already a frame, where a second frame would box the rows twice. The type is one step smaller, so more rows fit.
+```jsx
+import { Panel, Table } from '@nurvus/ui';
+
+<Panel title="Recent Visits" titleLevel={ 2 } subtitle="Newest first">
+  <Table
+    variant="plain"
+    columns={ [{ dataKey: 'when', title: 'When' }, { dataKey: 'from', title: 'From' }, { dataKey: 'country', title: 'Country' }, { dataKey: 'device', title: 'Device' }] }
+    data={ [
+      { when: 'Sat, Dec 26, 9:52 PM', from: 'Direct', country: 'United States', device: 'Desktop' },
+      { when: 'Fri, Dec 25, 10:10 PM', from: 'A search', country: 'Switzerland', device: 'Desktop' },
+      { when: 'Fri, Dec 25, 8:25 PM', from: 'Direct', country: 'Brazil', device: 'Phone' },
+    ] }
+  />
+</Panel>
+```
+
 ### A Row of Actions on Each File
 A list of files to open, in FieldRun's Files for the Visit. The file's name is the link that opens it, its icon before it; what it is, in words, or a quiet "Not said"; its size; Edit and Remove at the row's end, ghosts, so a row of them stays quiet. Remove asks first. Their column's header has no words: `title: ''`, with `label: 'Actions'` for screen readers.
 ```jsx

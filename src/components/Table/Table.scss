@@ -186,4 +186,25 @@
   th:not([aria-sort]) .table-sort:focus-visible .table-sort-mark {
     opacity: 1;
   }
+
+  // Plain (variant="plain"): for a table inside a card, which is already a frame. No frame, no fill and no tinted
+  // header: hairlines only, the one under the header whole and the rows' fainter. Type one step down (13 on a 20 line),
+  // cells 8 · 12 with their words at the top, so a row whose words wrap reads from its first line; rows are 37 tall.
+  &[data-variant="plain"] {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 0.8125rem;
+
+    th,
+    td {
+      height: auto;
+      vertical-align: top;
+      border-bottom-color: color-mix(in srgb, var(--nv-border) 70%, transparent);
+    }
+
+    thead th { background: none; border-bottom-color: var(--nv-border); white-space: nowrap; }
+    tfoot td, tfoot tr[data-footer] td { background: none; }
+  }
 }

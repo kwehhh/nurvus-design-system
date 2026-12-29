@@ -55,6 +55,11 @@ export interface TableProps<Row extends TableRow = TableRow> extends Omit<ViewPr
   limit?: number;
   /** Rows under the rest, in the table's footer (totals, an average): never sorted, and formatted by each column's render too. */
   footer?: Row[];
+  /**
+   * Its look: 'default' (one rounded frame, a tinted header row) or 'plain' (no frame, no fill and no tinted header,
+   * hairlines only, smaller type), for a table inside a card, which is already a frame.
+   */
+  variant?: 'default' | 'plain';
   /** The table's id; the rows' ids start with it. One is made if you leave it out. */
   id?: string;
   /** React Native styles for the table's frame, after NURVUS's (an app's own margin, say). */
@@ -82,7 +87,7 @@ const words = (node: React.ReactNode): node is string | number => typeof node ==
  * Its columns share the room equally, or take each column's `style` (a width, a share): a phone has no table that
  * sizes columns by their words. A table wider than the screen goes in a sideways ScrollView of the app's.
  */
-export default function Table<Row extends TableRow = TableRow>({ columns = [], data = [], sort, onSortChange, limit, footer, id, style, ...restProps }: TableProps<Row>) {
+export default function Table<Row extends TableRow = TableRow>({ columns = [], data = [], sort, onSortChange, limit, footer, variant = 'default', id, style, ...restProps }: TableProps<Row>) {
   const { colors, look } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const web = Platform.OS === 'web';
@@ -103,7 +108,7 @@ export default function Table<Row extends TableRow = TableRow>({ columns = [], d
     onSortChange?.(next);
   };
 
-  const type = (weight: '400' | '600', color: string): TextStyle => ({ ...face('sans', weight, fonts), fontSize: 14, lineHeight: 20, color });
+  const type = (weight: '400' | '600', color: string): TextStyle => ({ ...face('sans', weight, fonts), fontSize: variant === 'plain' ? 13 : 14, lineHeight: 20, color });
   /** A column's place in a row: its own style (a width, which gives way in step with the others where the table is narrower; a share), else an equal share of the room. */
   const place = (column: TableColumn<Row>): StyleProp<ViewStyle> => (column.style ? [{ flexShrink: 1, minWidth: 0 }, column.style] : { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: 0 });
   const box: ViewStyle = { minHeight: 40, paddingVertical: 8, paddingHorizontal: 12, justifyContent: 'center', borderColor: colors.border };
@@ -160,11 +165,11 @@ export default function Table<Row extends TableRow = TableRow>({ columns = [], d
       testID="nurvus-table"
       role="table"
       nativeID={ id }
-      style={ [{ alignSelf: 'stretch', overflow: 'hidden', borderWidth: 1, borderColor: colors.border, borderRadius: corner(12, look), backgroundColor: colors.bg }, style] }
+      style={ [variant === 'plain' ? { alignSelf: 'stretch' } : { alignSelf: 'stretch', overflow: 'hidden', borderWidth: 1, borderColor: colors.border, borderRadius: corner(12, look), backgroundColor: colors.bg }, style] }
       { ...restProps }
     >
       <View role="rowgroup">
-        <View role="row" style={ { flexDirection: 'row', backgroundColor: colors.surface } }>
+        <View role="row" style={ { flexDirection: 'row', backgroundColor: variant === 'plain' ? undefined : colors.surface } }>
           { columns.map((column, i) => {
             const { dataKey, title, label, sortable } = column;
             // A title left out is the dataKey; one given as '' is a header with no words, named by its label.
@@ -234,7 +239,7 @@ export default function Table<Row extends TableRow = TableRow>({ columns = [], d
             </View>
           ) : null }
           { (footer || []).map((row, i) => (
-            <View key={ `f${i}` } role="row" style={ { flexDirection: 'row', backgroundColor: colors.surface } }>
+            <View key={ `f${i}` } role="row" style={ { flexDirection: 'row', backgroundColor: variant === 'plain' ? undefined : colors.surface } }>
               { cells(row, type('600', colors.text), { borderTopWidth: 1 }) }
             </View>
           )) }

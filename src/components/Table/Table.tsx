@@ -49,6 +49,11 @@ export interface TableProps<Row extends TableRow = TableRow> {
   limit?: number;
   /** Rows under the rest, in the table's footer (totals, an average): never sorted, and formatted by each column's render too. */
   footer?: Row[];
+  /**
+   * Its look: 'default' (one rounded frame, a tinted header row) or 'plain' (no frame, no fill and no tinted header,
+   * hairlines only, smaller type), for a table inside a card, which is already a frame.
+   */
+  variant?: 'default' | 'plain';
   /** The table's id; the rows' ids start with it. One is made if you leave it out. */
   id?: string;
   /** Custom class name. */
@@ -66,7 +71,7 @@ export interface TableProps<Row extends TableRow = TableRow> {
  * they sort with the rest. `limit` shows the first rows and a "Show all" button; `footer` adds rows under them all
  * (totals); a column's `bar` draws a bar under its cells.
  */
-export default function Table<Row extends TableRow = TableRow>({ className, columns = [], data = [], sort, onSortChange, limit, footer, id }: TableProps<Row>) {
+export default function Table<Row extends TableRow = TableRow>({ className, columns = [], data = [], sort, onSortChange, limit, footer, variant = 'default', id }: TableProps<Row>) {
   const [own, setOwn] = React.useState<TableSort | null>(null);
   const [all, setAll] = React.useState(false);
   const [open, setOpen] = React.useState<ReadonlySet<string>>(() => new Set());
@@ -108,7 +113,7 @@ export default function Table<Row extends TableRow = TableRow>({ className, colu
   };
 
   return (
-    <table className={ classNames(className, 'table', CONSTANT.CLASS_PREFIX) } id={ id }>
+    <table className={ classNames(className, 'table', CONSTANT.CLASS_PREFIX) } id={ id } data-variant={ variant === 'plain' ? 'plain' : undefined }>
       <thead>
         <tr>
           { columns.map((column, i) => {

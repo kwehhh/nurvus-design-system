@@ -47,6 +47,11 @@ export interface TableProps<Row extends TableRow = TableRow> {
   open?: string[];
   /** Rows under the rest, in the footer (totals): never sorted, formatted by each column's render too. */
   footer?: Row[];
+  /**
+   * Its look: 'default' (one rounded frame, a tinted header row) or 'plain' (no frame, no fill and no tinted header,
+   * hairlines only, smaller type), for a table inside a card, which is already a frame.
+   */
+  variant?: 'default' | 'plain';
   /** The table's id; the rows' ids start with it. */
   id?: string;
   /** Custom class name. */
@@ -62,7 +67,7 @@ type Root<Row extends TableRow> = NurvusElement<HTMLTableElement, TableProps<Row
 export default function Table<Row extends TableRow = TableRow>(props: TableProps<Row>): Root<Row> {
   // The rows' ids start with the table's, kept between builds.
   const rootId = fieldId(props.id, 'table');
-  return updatable(({ className, columns = [], data = [], sort, onSortChange, limit, all = false, open = [], footer, id }: TableProps<Row>) => {
+  return updatable(({ className, columns = [], data = [], sort, onSortChange, limit, all = false, open = [], footer, variant = 'default', id }: TableProps<Row>) => {
     // A press rebuilds the table in place with the next state (kept in its props), and the focus goes back to the
     // control that was pressed: the nth of its kind (a header, a row's button, "Show all").
     const again = (event: Event, next: Partial<TableProps<Row>>, selector: string) => {
@@ -108,6 +113,7 @@ export default function Table<Row extends TableRow = TableRow>(props: TableProps
     return spawn<HTMLTableElement>({
       tag: 'table',
       className: classNames(className, 'table', CONSTANT.CLASS_PREFIX),
+      'data-variant': variant === 'plain' ? 'plain' : undefined,
       id,
       children: [
         spawn({
