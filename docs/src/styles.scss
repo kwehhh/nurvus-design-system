@@ -366,6 +366,9 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 
   a { text-decoration: none; color: inherit; }
   a:hover .nurvus.panel { border-color: var(--nv-accent); }
+  // A card in a list of many: its name at 16 on a 24 line (a Panel's title is 22, a heading for one card on a page;
+  // sixty of them in a grid read as sixty headings and bury the lines under them).
+  .nurvus.panel .panel-title { font-size: 1rem; line-height: 1.5rem; }
 }
 
 

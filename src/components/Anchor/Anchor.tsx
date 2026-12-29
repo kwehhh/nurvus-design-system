@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
-import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorFill, anchorDot, anchorCounts, anchorActive, anchorPart, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../../anchor';
+import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorFill, anchorDot, anchorCounts, anchorActive, anchorWhere, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../../anchor';
 import './Anchor.scss';
 
 export type { AnchorItem };
@@ -74,8 +74,12 @@ export default function Anchor({
   ...restProps
 }: AnchorProps) {
   const [spied, setSpied] = React.useState(0);
-  // How much of the section being read has gone by (0 to 1): only the fill and the dot move with it.
-  const [part, setPart] = React.useState(0);
+  // Where the reading is, a row and a part of the way on to the next (anchorWhere): only the fill and the dot follow it.
+  const [where, setWhere] = React.useState(0);
+  const whereNow = React.useRef(0);
+  whereNow.current = where;
+  // Where it was when a row was picked: the dot keeps pace with the scroll to that row from there.
+  const from = React.useRef(0);
   const follows = progress || marker === 'dot';
   const controlled = current !== undefined;
   const fixed = Math.max(0, items.findIndex((item) => item.href === current));
@@ -84,7 +88,7 @@ export default function Anchor({
   const listRef = React.useRef<HTMLUListElement>(null);
   const [rows, setRows] = React.useState<[number, number][] | null>(null);
   const rail = anchorRail(items.map((item) => item.level || 1), rows);
-  const along = anchorAlong(rail, at, controlled ? 0 : part);
+  const along = controlled || !follows ? anchorAlong(rail, at) : anchorAlong(rail, Math.floor(where), where % 1);
   const dash = marker === 'dot' ? anchorDot(rail, along) : anchorDash(rail, at);
   const fill = anchorFill(rail, along);
   const under = counts ? anchorCounts(items.map((item) => item.level || 1)) : null;
@@ -110,7 +114,7 @@ export default function Anchor({
     if (controlled || typeof window === 'undefined') return undefined;
     const root = rootOf(scrollRoot);
     let frame = 0;
-    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const kept = pins.get(); const next = kept >= 0 ? kept : anchorActive(list.current, offset, root); setSpied(next); if (follows) setPart(kept >= 0 ? 0 : anchorPart(list.current, next, offset, root)); }); };
+    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const kept = pins.get(); const next = kept >= 0 ? kept : anchorActive(list.current, offset, root); setSpied(next); if (follows) setWhere(anchorWhere(list.current, offset, root, kept, from.current)); }); };
     const pins = anchorPin(update);
     pin.current = pins;
     update();
@@ -123,7 +127,7 @@ export default function Anchor({
   const go = (href: string, i: number) => (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (onNavigate) onNavigate(href, event);
     if (event.defaultPrevented) return;
-    if (anchorGo(href, updateHash)) { event.preventDefault(); if (!controlled) { pin.current?.set(i); setSpied(i); } }
+    if (anchorGo(href, updateHash)) { event.preventDefault(); if (!controlled) { from.current = whereNow.current; pin.current?.set(i); setSpied(i); } }
   };
 
   return (
@@ -156,7 +160,7 @@ export default function Anchor({
                 aria-current={ i === at ? 'location' : undefined }
                 onClick={ go(item.href, i) }
               >
-                <span className="anchor-label">{ item.label }{ under && under[i] ? <span className="anchor-count" aria-hidden="true">{ under[i] }</span> : null }</span>
+                <span className="anchor-label" data-count={ under && under[i] ? under[i] : undefined }>{ item.label }</span>
               </a>
             </li>
           )) }

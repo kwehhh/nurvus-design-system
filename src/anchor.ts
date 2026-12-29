@@ -72,6 +72,19 @@ export function anchorPart(items: AnchorItem[], at: number, offset: number, scro
   return Math.min(1, Math.max(0, Math.round(((offset - a) / (b - a)) * 200) / 200));
 }
 
+/**
+ * Where the reading is, as a row and a part of the way on to the next (2.25: a quarter through the third section),
+ * from the scrolling alone: what the fill and the dot follow. While a picked row is held lit (`held`, with `from`,
+ * where the reading was when it was picked) the page is still scrolling to it: the dot keeps pace with that scroll
+ * and stops at the picked row, never past it (the end of the page can come first).
+ */
+export function anchorWhere(items: AnchorItem[], offset: number, scrollRoot?: Element | null, held: number = -1, from: number = 0): number {
+  const at = anchorActive(items, offset, scrollRoot);
+  const where = at + anchorPart(items, at, offset, scrollRoot);
+  if (held < 0) return where;
+  return from <= held ? Math.min(where, held) : Math.max(where, held);
+}
+
 export interface AnchorPin {
   /** Keep row `i` lit (a row was just picked). */
   set(i: number): void;

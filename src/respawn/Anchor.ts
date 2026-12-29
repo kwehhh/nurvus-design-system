@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { AnchorItem, AnchorPin, AnchorRail, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorFill, anchorDot, anchorCounts, anchorActive, anchorPart, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../anchor';
+import { AnchorItem, AnchorPin, AnchorRail, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorFill, anchorDot, anchorCounts, anchorActive, anchorWhere, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../anchor';
 import Icon from './Icon';
 import { spawn, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
@@ -59,14 +59,17 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
     let rows: [number, number][] | null = null;
     const fixed = controlled ? Math.max(0, items.findIndex((item) => item.href === current)) : 0;
     let at = fixed;
-    let part = 0;
+    // Where the reading is (anchorWhere), and where it was when a row was picked.
+    let where = fixed;
+    let from = 0;
     const follows = progress || marker === 'dot';
     const under = counts ? anchorCounts(levels) : null;
     let pin: AnchorPin | null = null;
     const links: HTMLElement[] = [];
+    const alongOf = (i: number) => (controlled || !follows ? anchorAlong(rail, i) : anchorAlong(rail, Math.floor(where), where % 1));
     const css = (d: { dasharray: string; dashoffset: number }) => ({ 'stroke-dasharray': d.dasharray, 'stroke-dashoffset': String(d.dashoffset) });
-    const dashOf = (i: number) => css(marker === 'dot' ? anchorDot(rail, anchorAlong(rail, i, part)) : anchorDash(rail, i));
-    const fillOf = (i: number) => css(anchorFill(rail, anchorAlong(rail, i, part)));
+    const dashOf = (i: number) => css(marker === 'dot' ? anchorDot(rail, alongOf(i)) : anchorDash(rail, i));
+    const fillOf = (i: number) => css(anchorFill(rail, alongOf(i)));
     const fill = progress ? spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-fill', d: rail.d, style: fillOf(at) }) : null;
     const thumb = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-thumb', d: rail.d, style: dashOf(at) });
     const track = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-track', d: rail.d });
@@ -109,10 +112,10 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
             click: (event: MouseEvent) => {
               if (onNavigate) onNavigate(item.href, event);
               if (event.defaultPrevented) return;
-              if (anchorGo(item.href, updateHash)) { event.preventDefault(); if (!controlled) { pin?.set(i); part = 0; mark(i); } }
+              if (anchorGo(item.href, updateHash)) { event.preventDefault(); if (!controlled) { from = where; pin?.set(i); mark(i); } }
             },
           },
-          children: spawn({ tag: 'span', className: 'anchor-label', children: under && under[i] ? [item.label, spawn({ tag: 'span', className: 'anchor-count', 'aria-hidden': true, children: String(under[i]) })] : item.label }),
+          children: spawn({ tag: 'span', className: 'anchor-label', ...(under && under[i] ? { 'data-count': String(under[i]) } : null), children: item.label }),
         });
         links.push(link);
         return spawn({ tag: 'li', style: { '--anchor-level': String((item.level || 1) - 1) }, children: link });
@@ -170,9 +173,9 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
           seen = true;
           const kept = pin ? pin.get() : -1;
           const next = kept >= 0 ? kept : anchorActive(items, offset, root());
-          const was = part;
-          part = follows && kept < 0 ? anchorPart(items, next, offset, root()) : 0;
-          if (next !== at || part !== was) mark(next);
+          const was = where;
+          if (follows) where = anchorWhere(items, offset, root(), kept, from);
+          if (next !== at || where !== was) mark(next);
         });
       };
       pin = anchorPin(update);

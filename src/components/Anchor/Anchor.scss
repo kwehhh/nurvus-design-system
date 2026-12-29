@@ -67,8 +67,10 @@
     transition: stroke-dashoffset 0.12s linear;
   }
 
-  // counts: how many rows a row has under it, a small quiet chip after its words (4 from them).
-  .anchor-count {
+  // counts: how many rows a row has under it, a small quiet chip after its words (8 from them). Drawn from the
+  // row's data-count, so the row's own text stays the section's name (for a screen reader, and for a search).
+  .anchor-label[data-count]::after {
+    content: attr(data-count);
     display: inline-block;
     min-width: 1rem;
     margin-left: 0.5rem;
