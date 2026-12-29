@@ -15,13 +15,10 @@ $tooltip-gap: 0.5rem;
   display: inline-flex;
 
   .tooltip-bubble {
-    // Fixed to the window, where the one placer (src/float.ts) writes its top and left from its control's box, the
-    // side and the edge asked for and the window's sides. So only the window bounds it: a box that clips its contents
-    // (a card with rounded corners, a scrolling pane) does not cut it.
-    position: fixed;
+    position: absolute;
     z-index: 1100;
-    top: 0;
-    left: 0;
+    top: calc(100% + #{$tooltip-gap});
+    left: 50%;
     display: inline-flex;
     align-items: center;
     gap: var(--space--8);
@@ -34,10 +31,13 @@ $tooltip-gap: 0.5rem;
     font-weight: 500;
     line-height: 1.25rem;
     white-space: nowrap;
+    // Shift (collisions): set by the one placer (src/float.ts) where it would pass a side of the window. Its own
+    // property, so it adds to the transform below and never slides.
+    translate: var(--float-shift-x, 0px) 0;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translate(0, $tooltip-shift);
+    transform: translate(-50%, $tooltip-shift);
     transition: opacity $tooltip-speed $tooltip-ease, transform $tooltip-speed $tooltip-ease, visibility 0s $tooltip-speed;
 
     // A bridge over the gap, so the pointer can move onto the tooltip.
@@ -55,19 +55,43 @@ $tooltip-gap: 0.5rem;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: none;
+    transform: translate(-50%, 0);
     transition: opacity $tooltip-speed $tooltip-ease, transform $tooltip-speed $tooltip-ease, visibility 0s 0s;
   }
 
   // Disabled: it goes at once, no way out to run.
   &[data-disabled="true"] .tooltip-bubble { transition: none; }
 
+  &[data-align="start"] .tooltip-bubble { left: 0; transform: translate(0, $tooltip-shift); }
+  &[data-align="start"][data-open="true"] .tooltip-bubble { transform: none; }
+  &[data-align="end"] .tooltip-bubble { left: auto; right: 0; transform: translate(0, $tooltip-shift); }
+  &[data-align="end"][data-open="true"] .tooltip-bubble { transform: none; }
+
   // Above its control: where it is asked for (data-placement), unless the placer flipped it under (data-side on the
   // bubble), and where the placer flipped one asked for under.
   &[data-placement="top"] .tooltip-bubble:not([data-side="bottom"]),
   .tooltip-bubble[data-side="top"] {
+    top: auto;
+    bottom: calc(100% + #{$tooltip-gap});
+
     &::before { top: auto; bottom: -$tooltip-gap; }
   }
+
+  // A Tooltip's own bubble (data-fixed; a chart's, a Heatmap's and a WorldMap's bubbles are placed by their own code
+  // and stay as above): fixed to the window, where the one placer (src/float.ts) writes its top and left from its
+  // control's box, the side and the edge asked for and the window's sides. So only the window bounds it: a box that
+  // clips its contents (a card with rounded corners, a scrolling pane) does not cut it. These come after the rules
+  // above and are as specific, so they win.
+  &[data-fixed="true"] .tooltip-bubble[role="tooltip"] {
+    position: fixed;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    left: 0;
+    translate: none;
+    transform: translate(0, $tooltip-shift);
+  }
+  &[data-fixed="true"][data-open="true"] .tooltip-bubble[role="tooltip"] { transform: none; }
 
   // Key caps on the inverted background.
   .tooltip-bubble .kbd-key {

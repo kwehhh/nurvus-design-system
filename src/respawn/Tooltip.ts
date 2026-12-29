@@ -53,6 +53,7 @@ export default function Tooltip(props: TooltipProps): NurvusElement<HTMLSpanElem
       className: classNames(className, 'tooltip', CONSTANT.CLASS_PREFIX),
       'data-open': false,
       ...(disabled ? { 'data-disabled': true } : null),
+      'data-fixed': 'true',
       'data-placement': placement,
       'data-align': align,
       events: {

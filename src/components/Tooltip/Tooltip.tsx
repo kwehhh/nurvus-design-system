@@ -76,6 +76,7 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
       className={ classNames(className, 'tooltip', CONSTANT.CLASS_PREFIX) }
       data-open={ open && !disabled }
       data-disabled={ disabled || undefined }
+      data-fixed="true"
       data-placement={ placement }
       data-align={ align }
       onMouseEnter={ () => { if (!disabled) show(false); } }
