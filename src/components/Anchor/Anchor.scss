@@ -59,7 +59,9 @@
   }
 
   // What has been read, as one layer: the fill and the dot the rail starts from, in the same quiet accent, so the dot
-  // matches the line that leaves it (one opacity for the group: where the two overlap is not darker).
+  // matches the line that leaves it (one opacity for the group: where the two overlap is not darker). Under it the
+  // dot is drawn once more in the line's colour, as the track runs under the fill: the two then mix to one colour, and
+  // the dot is solid, not see-through.
   .anchor-read { opacity: 0.55; }
   .anchor-read .anchor-cap { fill: var(--nv-accent); }
 

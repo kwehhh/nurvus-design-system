@@ -145,6 +145,8 @@ export default function Anchor({
       <div className="anchor-body">
         <svg className="anchor-rail" viewBox={ `0 0 ${rail.width} ${rail.height}` } style={ { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` } } aria-hidden="true" focusable="false">
           <path className="anchor-track" d={ rail.d } />
+          { /* The rail's first dot in the line's colour, under what has been read, as the track is under the fill: the read dot over it is then the fill's exact colour, and solid. */ }
+          { items.length > 0 && progress && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } /> }
           { /* What has been read: the fill and, with it, the dot the rail starts from (one group, so where they overlap is not darker). */ }
           { progress ? (
             <g className="anchor-read">

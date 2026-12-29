@@ -76,6 +76,9 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
     const thumb = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-thumb', d: rail.d, style: dashOf(at) });
     const track = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-track', d: rail.d });
     const caps = items.length ? [0, 1].map((k) => spawn<any>({ tag: 'circle', namespace: SVG, className: 'anchor-cap', cx: rail.caps[k][0], cy: rail.caps[k][1], r: String(ANCHOR_CAP) })) : [];
+    // The rail's first dot in the line's colour, under what has been read (as the track is under the fill): the read dot
+    // over it is then the fill's exact colour, and solid.
+    const capUnder = progress && items.length ? spawn<any>({ tag: 'circle', namespace: SVG, className: 'anchor-cap', cx: rail.caps[0][0], cy: rail.caps[0][1], r: String(ANCHOR_CAP) }) : null;
     const mark = (i: number) => {
       at = i;
       const d = dashOf(i);
@@ -100,7 +103,7 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
       focusable: 'false',
       // As React draws it: what has been read (the fill and the rail's first dot) as one group, the marker last so it
       // covers a dot it is on.
-      children: [track, fill ? spawn<any>({ tag: 'g', namespace: SVG, className: 'anchor-read', children: [fill, caps[0]] }) : null, ...(fill ? caps.slice(1) : caps), thumb],
+      children: [track, fill ? capUnder : null, fill ? spawn<any>({ tag: 'g', namespace: SVG, className: 'anchor-read', children: [fill, caps[0]] }) : null, ...(fill ? caps.slice(1) : caps), thumb],
     });
     const list = spawn<HTMLElement>({
       tag: 'ul',
@@ -162,6 +165,7 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
         svg.style.width = `${rail.width / 16}rem`;
         svg.style.height = `${rail.height / 16}rem`;
         caps.forEach((cap, k) => { cap.setAttribute('cx', String(rail.caps[k][0])); cap.setAttribute('cy', String(rail.caps[k][1])); });
+        if (capUnder) { capUnder.setAttribute('cx', String(rail.caps[0][0])); capUnder.setAttribute('cy', String(rail.caps[0][1])); }
         mark(at);
       });
       watch.observe(list);
