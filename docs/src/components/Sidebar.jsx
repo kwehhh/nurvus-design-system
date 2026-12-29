@@ -59,22 +59,26 @@ const menuSections = (framework) => navSections(framework).map((s) => ({
  * opens, and its item is out of sight, the menu scrolls it to the middle, at once (no glide: nothing to follow). An item already in sight
  * stays where it is, so a click in the menu never moves it.
  */
+function currentInSight() {
+  // The one on screen: while the menu is filtered, the whole menu waits behind it, hidden.
+  const item = [...document.querySelectorAll('.dx-sidebar .menu-item[aria-current="page"]')].find((el) => el.getClientRects().length);
+  if (!item) return;
+  let box = item.parentElement;
+  while (box && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+  if (!box) return;
+  const b = box.getBoundingClientRect();
+  const r = item.getBoundingClientRect();
+  if (r.top >= b.top && r.bottom <= b.bottom) return;
+  box.scrollTop += r.top - b.top - (b.height - r.height) / 2;
+}
 function useCurrentInSight(current, open) {
+  // The first time, before the first paint: the page's section is open from the start (Menu), so the menu is drawn
+  // once, already at the item. Two frames later (below) it was drawn at its top first and then jumped.
+  React.useLayoutEffect(currentInSight, []);
   React.useEffect(() => {
     let frame = requestAnimationFrame(() => {
       // Twice: Menu opens the current page's section in its own effect, after this one.
-      frame = requestAnimationFrame(() => {
-        // The one on screen: while the menu is filtered, the whole menu waits behind it, hidden.
-        const item = [...document.querySelectorAll('.dx-sidebar .menu-item[aria-current="page"]')].find((el) => el.getClientRects().length);
-        if (!item) return;
-        let box = item.parentElement;
-        while (box && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
-        if (!box) return;
-        const b = box.getBoundingClientRect();
-        const r = item.getBoundingClientRect();
-        if (r.top >= b.top && r.bottom <= b.bottom) return;
-        box.scrollTop += r.top - b.top - (b.height - r.height) / 2;
-      });
+      frame = requestAnimationFrame(currentInSight);
     });
     return () => cancelAnimationFrame(frame);
   }, [current, open]);
@@ -112,7 +116,6 @@ export default function Sidebar({ current, framework, open, animate, query = '',
           <Menu
             id="dx-nav"
             label="Pages"
-            defaultOpen={ false }
             sections={ sections }
             current={ current }
             onNavigate={ () => { if (onNavigate) onNavigate(); } }
