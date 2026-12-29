@@ -332,7 +332,7 @@ function NavGroup({ ctx, gid, title, href, items, nested }: { ctx: NavContext; g
         { href ? (
           <>
             { start ? toggleButton : null }
-            <Title ctx={ ctx } href={ href } active={ current === href } nested={ nested } padLeft={ start ? 2 : TITLE_IN }>{ title }</Title>
+            <Title ctx={ ctx } href={ href } active={ current === href } nested={ nested } expanded={ shown } onToggle={ () => toggle(gid) } padLeft={ start ? 2 : TITLE_IN }>{ title }</Title>
             { start ? null : toggleButton }
           </>
         ) : (
@@ -389,7 +389,9 @@ function Title({ ctx, children, href, active = false, nested, expanded, onToggle
     <Pressable
       { ...a11y }
       onPress={ (e) => {
-        if (href) onNavigate?.(href, e);
+        // A name that is a link opens its page and its section; pressed again on that page, it folds the section.
+        if (href && active && onToggle) onToggle();
+        else if (href) { if (expanded === false) onToggle?.(); onNavigate?.(href, e); }
         else onToggle?.();
       } }
       style={ (state) => {

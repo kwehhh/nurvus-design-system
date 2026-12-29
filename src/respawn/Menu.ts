@@ -150,10 +150,19 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
         });
         if (onToggle) onToggle(sid, open[sid]);
       };
+      // As in React: the name opens its page and its section; pressed again on that page, it folds the section (and
+      // unfolds it the next time). A press that opens a new tab or window is left to the link.
+      const titlePress = (event: MouseEvent) => {
+        const go = navigate(href as string).click;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) { go(event); return; }
+        if (current === href) { event.preventDefault(); toggle(); return; }
+        if (!open[sid]) toggle();
+        go(event);
+      };
       const toggleProps = (extra: Record<string, unknown>) => ({
         tag: 'button', type: 'button', 'aria-expanded': open[sid], 'aria-controls': listId, events: { click: toggle }, ...extra,
       });
-      const link = () => spawn({ tag: 'a', className: 'menu-title', href, 'data-active': current === href, 'aria-current': current === href ? 'page' : undefined, events: navigate(href as string), children: title });
+      const link = () => spawn({ tag: 'a', className: 'menu-title', href, 'data-active': current === href, 'aria-current': current === href ? 'page' : undefined, events: { click: titlePress }, children: title });
       const chev = () => spawn(toggleProps({ className: 'menu-toggle', 'aria-label': `${open[sid] ? 'Hide' : 'Show'} ${String(title)}` }));
       const heading = href
         ? (chevron === 'start' ? [chev(), link()] : [link(), chev()])

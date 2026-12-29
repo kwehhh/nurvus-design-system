@@ -180,6 +180,15 @@ function MenuNav({
     if (onToggle) onToggle(sid, next);
   };
   const navigate = (href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => { if (onNavigate) onNavigate(href, event); };
+  // A section's name, when it is a link: it opens its page and, with it, its section. Pressed again while that page is
+  // the one showing, there is nowhere to go, so it folds the section (and unfolds it the next time), as its chevron does.
+  // A press that opens a new tab or window (⌘, Ctrl, Shift, the middle button) is left to the link.
+  const titlePress = (gid: string, href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) { navigate(href)(event); return; }
+    if (current === href) { event.preventDefault(); toggle(gid); return; }
+    if (open[gid] === false) toggle(gid);
+    navigate(href)(event);
+  };
 
   return (
     <nav className={ classNames(className, 'menu', CONSTANT.CLASS_PREFIX) }
@@ -214,7 +223,7 @@ function MenuNav({
           { href ? (
             <>
               { chevron === 'start' && <button className="menu-toggle" aria-label={ `${shown ? 'Hide' : 'Show'} ${String(title)}` } { ...toggleProps } /> }
-              <a className="menu-title" href={ href } data-active={ current === href } aria-current={ current === href ? 'page' : undefined } onClick={ navigate(href) }>
+              <a className="menu-title" href={ href } data-active={ current === href } aria-current={ current === href ? 'page' : undefined } onClick={ titlePress(gid, href) }>
                 { title }
               </a>
               { chevron === 'end' && <button className="menu-toggle" aria-label={ `${shown ? 'Hide' : 'Show'} ${String(title)}` } { ...toggleProps } /> }

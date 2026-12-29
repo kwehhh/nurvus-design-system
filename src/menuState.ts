@@ -58,25 +58,29 @@ export const groupId = (item: NavNode, parent: string): string => item.id || `${
 export const holdsCurrent = (items: NavNode[] | undefined, current: string | undefined): boolean =>
   current !== undefined && !!items && items.some((item) => item.href === current || holdsCurrent(item.items, current));
 
-/** Every section and nested group of a navigation menu, by id, and whether the current page is inside it. */
-export function menuGroups(sections: { id?: string; title?: unknown; items?: NavNode[] }[], current?: string): [string, boolean][] {
+/** Whether the current page is this section's or group's: one of its items, at any depth, or its own page (its title's link). */
+const isHome = (own: { href?: string; items?: NavNode[] }, current: string | undefined): boolean =>
+  holdsCurrent(own.items, current) || (current !== undefined && own.href === current);
+
+/** Every section and nested group of a navigation menu, by id, and whether the current page is inside it (or is its own page). */
+export function menuGroups(sections: { id?: string; title?: unknown; href?: string; items?: NavNode[] }[], current?: string): [string, boolean][] {
   const all: [string, boolean][] = [];
   const walk = (items: NavNode[], parent: string) => items.forEach((item) => {
     if (!isGroup(item)) return;
     const gid = groupId(item, parent);
-    all.push([gid, holdsCurrent(item.items, current)]);
+    all.push([gid, isHome(item, current)]);
     walk(item.items as NavNode[], gid);
   });
   sections.forEach((section) => {
     const sid = sectionId(section);
-    all.push([sid, holdsCurrent(section.items, current)]);
+    all.push([sid, isHome(section, current)]);
     walk(section.items || [], sid);
   });
   return all;
 }
 
 /** Which sections and groups start open: as `defaultOpen` says, and always the ones the current page is in. */
-export const menuOpenState = (sections: { id?: string; title?: unknown; items?: NavNode[] }[], current: string | undefined, defaultOpen: boolean | Record<string, boolean> | undefined): Record<string, boolean> =>
+export const menuOpenState = (sections: { id?: string; title?: unknown; href?: string; items?: NavNode[] }[], current: string | undefined, defaultOpen: boolean | Record<string, boolean> | undefined): Record<string, boolean> =>
   Object.fromEntries(menuGroups(sections, current).map(([gid, home]) => [gid, home || startsOpen(defaultOpen, gid)]));
 
 /** Whether a section starts open: true / false for all, or a map of id -> open (missing = open). */
