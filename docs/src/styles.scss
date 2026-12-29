@@ -343,6 +343,8 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
     animation: dx-pagebar-in 0.18s ease-out;
   }
 }
+// On a phone the page is 8 in (Spacing › On a Phone), so the bar reaches 8 out each side, not 16: 16 made every page 8 wider than the window.
+@media (max-width: 639.98px) { .dx-pagebar { margin-inline: -8px; padding-inline: 8px; } }
 @keyframes dx-pagebar-in { from { opacity: 0; transform: translateY(-8px); } }
 @keyframes dx-pagebar-out { to { opacity: 0; transform: translateY(-8px); } }
 .dx-pagebar[data-going] { animation: dx-pagebar-out 0.18s ease-in forwards; pointer-events: none; }
