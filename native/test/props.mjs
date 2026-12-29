@@ -234,7 +234,7 @@ const PARTS = {
   },
   // For johnyagiz.dev's English, 日本語 and Türkçe.
   LanguageSwitcher: {
-    webOnly: {},
+    webOnly: { id: 'names the menu button and its menu for ARIA (aria-controls, aria-labelledby); a phone ties them without ids' },
     nativeOnly: { style: 'React Native styles, where the web has className' },
     typeDiffers: { onChange: "its second argument, the event: a press (GestureResponderEvent) on a phone, the link's click on the web; the first, the language's code, is the same" },
   },
