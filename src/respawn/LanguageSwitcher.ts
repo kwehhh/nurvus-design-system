@@ -55,7 +55,7 @@ export default function LanguageSwitcher(props: LanguageSwitcherProps = {}): Nur
       label: variant === 'globe'
         ? spawn({ tag: 'span', className: 'language-switcher-globe', translate: 'no', children: [
           Icon({ name: 'globe', size: 18 }),
-          spawn({ tag: 'span', 'aria-hidden': 'true', children: String(current || '').toUpperCase() }),
+          spawn({ tag: 'span', className: 'language-switcher-code', 'aria-hidden': 'true', children: String(current || '').toUpperCase() }),
           spawn({ tag: 'span', className: 'language-switcher-name', lang: current, children: (languages.find((l) => l.code === current) || { name: current }).name }),
         ] })
         : spawn({ tag: 'span', lang: current, translate: 'no', children: (languages.find((l) => l.code === current) || { name: current }).name }),

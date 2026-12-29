@@ -85,7 +85,7 @@ export default function LanguageSwitcher({
             // The letters are for the eye; a screen reader hears the language's name, in its own language.
             <span className="language-switcher-globe" translate="no">
               <Icon name="globe" size={ 18 } />
-              <span aria-hidden="true">{ String(current || '').toUpperCase() }</span>
+              <span className="language-switcher-code" aria-hidden="true">{ String(current || '').toUpperCase() }</span>
               <span className="language-switcher-name" lang={ now ? now.code : undefined }>{ now ? now.name : current }</span>
             </span>
           ) : (
