@@ -120,13 +120,15 @@ export default function Code({ code, value, lang = 'jsx', respawn }) {
   }],
 });
 
-let icons = []; let spacing = []; let breakpoints = {};
+let icons = []; let spacing = []; let breakpoints = {}; let phone = null;
 const guides = [];
 const failed = [];
 try {
   const ui = await vite.ssrLoadModule('@nurvus/ui');
   icons = [...ui.ICON_NAMES];
   breakpoints = { ...ui.BREAKPOINTS };
+  // A phone's spacing (src/phone.ts): 8 where a desk keeps 16, and where a phone ends.
+  phone = ui.PHONE ? { below: ui.PHONE.below, space: ui.PHONE.space, deskSpace: ui.PHONE.deskSpace, frame: { ...ui.PHONE.frame } } : null;
   const sp = fs.readFileSync(path.join(root, 'src/spacing.ts'), 'utf8').match(/export type Spacing = ([^;]+);/);
   spacing = sp ? sp[1].split('|').map((s) => Number(s.trim())) : [];
 
@@ -204,7 +206,7 @@ try { commit = execSync('git rev-parse --short HEAD', { cwd: root }).toString().
 const data = {
   builtFrom: { repo: 'kwehhh/nurvus-design-system', commit, date: new Date().toISOString().slice(0, 10) },
   site: SITE,
-  components, themes, roles, icons, spacing, breakpoints, guides,
+  components, themes, roles, icons, spacing, breakpoints, phone, guides,
 };
 fs.writeFileSync(path.join(here, 'data.json'), JSON.stringify(data));
 const kb = Math.round(fs.statSync(path.join(here, 'data.json')).size / 1024);

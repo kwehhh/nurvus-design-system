@@ -167,6 +167,7 @@ const TOOLS = [
       'Every theme also gets `--nv-raised`, worked out, not picked: the lighter of `--nv-bg` and `--nv-surface`, the color a thing lifted off the page takes (white in a light theme, the raised card in a dark one; an outline Button\'s fill), and `--nv-shade`, the darker of the two: where a card that fades ends (Panel `variant="gradient"` runs from raised at its top to shade at its foot).',
       '',
       `Spacing steps (px, as \`--space--<n>\` in rem): ${data.spacing.join(', ')}. Breakpoints: ${Object.entries(data.breakpoints).map(([k, v]) => `${k} ${v}px`).join(', ')}.`,
+      ...(data.phone ? ['', `On a phone (a window under ${data.phone.below}px wide) the page and what holds things on it keep ${data.phone.space} where a desk keeps ${data.phone.deskSpace}: the page's frame (${data.phone.frame.desk} on a desk, ${data.phone.frame.phone} on a phone), the padding inside a card (Panel, StatTile) and inside a window (Modal, Sheet), a Modal's distance from the screen's edge, the gap of a grid of cards and the gap between blocks stacked down the page. Controls keep their sizes, their own padding and the 44px a finger gets; sections stay 24 apart. The parts do it themselves; for an app's own layout use \`PHONE\`, \`isPhone(width)\`, \`phoneSpace(16, width)\` and \`pageFrame(width)\` from @nurvus/ui, @nurvus/ui/respawn or @nurvus/native (get_guide("spacing"), On a Phone).`] : []),
     ].join('\n'),
   },
   {
