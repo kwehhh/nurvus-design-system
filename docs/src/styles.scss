@@ -344,11 +344,13 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   }
 }
 @keyframes dx-pagebar-in { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes dx-pagebar-out { to { opacity: 0; transform: translateY(-8px); } }
+.dx-pagebar[data-going] { animation: dx-pagebar-out 0.18s ease-in forwards; pointer-events: none; }
 .dx-pagebar-name { display: none; color: var(--nv-text); font-weight: 600; font-size: 16px; line-height: 24px; }
 .dx-pagebar[data-stuck] .dx-pagebar-name { display: block; }
 .dx-pagebar-jumps { display: flex; gap: 4px; margin-left: auto; }
 @media (max-width: 760px) { .dx-pagebar-jumps { display: none; } }
-@media (prefers-reduced-motion: reduce) { .dx-pagebar[data-stuck] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .dx-pagebar[data-stuck] { animation: none; } .dx-pagebar[data-going] { visibility: hidden; } }
 
 // React | React Native | Respawn: a small segmented switch above a component's title. A tab that is not the page's
 // washes under the pointer and deeper under a press, as a ghost Button does: the text colour at 8%, then 14%, so
@@ -602,6 +604,20 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   background: var(--nv-surface);
   border-top: 1px solid var(--nv-border);
 }
+
+// The bar's icons move when they do something (Foundations › Motion: a change is shown, not swapped): the code
+// brackets part while the code shows, the copied check pops in, Reset's arrow goes once round, the isolate arrows
+// reach out when pointed at; Code Beside is NavToggle's sidebar icon, mirrored as its panel is on the right.
+.dx-example-bar .button svg { transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dx-example-bar .dx-example-show[data-on] svg { transform: scaleX(1.18); }
+.dx-example-bar .dx-example-copy[data-done] svg { animation: dx-icon-pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.dx-example-bar .dx-example-reset[data-turn] svg { animation: dx-icon-turn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dx-example-bar .dx-example-isolate:hover svg { transform: scale(1.15); }
+.dx-example-bar .dx-example-beside, .dx-example-bar .dx-example-beside:hover { color: var(--nv-text); }
+.dx-example-bar .dx-example-beside svg { transform: scaleX(-1); }
+@keyframes dx-icon-pop { from { transform: scale(0.4); opacity: 0; } }
+@keyframes dx-icon-turn { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: reduce) { .dx-example-bar .button svg { transition: none; animation: none !important; } }
 
 // The code's first lines under the bar (Example.jsx), fading into the bar's colour, with View Code over them.
 .dx-example-bar .dx-example-language { margin-right: auto; }

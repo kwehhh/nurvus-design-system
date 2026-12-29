@@ -1,6 +1,6 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { Button, SegmentedControl, Tag, Text, Tooltip } from '@nurvus/ui';
+import { Button, NavToggle, SegmentedControl, Tag, Text, Tooltip } from '@nurvus/ui';
 import { PageLanguage } from '../components/PageBar';
 import CodePeek from './CodePeek';
 import CodeEditor from './CodeEditor';
@@ -250,6 +250,7 @@ export default function Example({ owner, index, code: original, respawn: respawn
   const [result, setResult] = React.useState(() => compile(original, owner));
   const [run, setRun] = React.useState(0);
   const [showCode, setShowCode] = React.useState(codeOpen);
+  const [turned, setTurned] = React.useState(false); // Reset was pressed: its arrow goes once round
   // On a component page the language is the page's one choice (PageBar); anywhere else the example has its own switch.
   const paged = React.useContext(PageLanguage);
   const [copied, setCopied] = React.useState(false);
@@ -276,7 +277,6 @@ export default function Example({ owner, index, code: original, respawn: respawn
     return () => clearTimeout(timer);
   }, [besideLeaving]);
   React.useEffect(() => () => { if (codeBeside.get() === besideId.current) codeBeside.set(null); }, []);
-  const besideButton = React.useRef(null);
   const exampleBox = React.useRef(null);
   // The page gets narrower when the panel opens and wider when it closes, so what is above the example changes
   // height: the example is put back where it was in the window, or it would jump away from the eye.
@@ -314,7 +314,8 @@ export default function Example({ owner, index, code: original, respawn: respawn
   const closeBeside = () => {
     const inside = document.activeElement && document.activeElement.closest('.dx-code-beside');
     toggleBeside(false);
-    if (inside && besideButton.current) besideButton.current.focus({ preventScroll: true });
+    const back = exampleBox.current && exampleBox.current.querySelector('.dx-example-beside');
+    if (inside && back) back.focus({ preventScroll: true });
   };
   const copiedTimer = React.useRef(null);
   React.useEffect(() => () => clearTimeout(copiedTimer.current), []);
@@ -393,17 +394,18 @@ export default function Example({ owner, index, code: original, respawn: respawn
           { hasCode && (
             <>
               <Tooltip content={ showCode ? 'Hide Code' : 'Show Code' } placement="top">
-                <Button className="dx-example-show" type="ghost" size="small" icon="code" aria-label={ showCode ? 'Hide Code' : 'Show Code' } aria-expanded={ showCode } onClick={ () => setShowCode((s) => !s) } />
+                <Button className="dx-example-show" data-on={ showCode || undefined } type="ghost" size="small" icon="code" aria-label={ showCode ? 'Hide Code' : 'Show Code' } aria-expanded={ showCode } onClick={ () => setShowCode((s) => !s) } />
               </Tooltip>
               <Tooltip content={ besideOpen ? 'Close Code Beside' : 'Code Beside' } placement="top">
-                <Button ref={ besideButton } className="dx-example-beside" type="ghost" size="small" icon="panel-left" aria-label={ besideOpen ? 'Close Code Beside' : 'Code Beside' } aria-expanded={ besideOpen } onClick={ () => (besideOpen ? closeBeside() : toggleBeside(true)) } />
+                { /* NURVUS's own animated sidebar icon (NavToggle): its pane fills while the panel is open. */ }
+                <NavToggle className="dx-example-beside" variant="sidebar" open={ besideOpen } aria-label={ besideOpen ? 'Close Code Beside' : 'Code Beside' } onClick={ () => (besideOpen ? closeBeside() : toggleBeside(true)) } />
               </Tooltip>
               <Tooltip content={ copied ? 'Copied' : 'Copy Code' } placement="top">
-                <Button className="dx-example-copy" type="ghost" size="small" icon={ copied ? 'check' : 'copy' } aria-label={ copied ? 'Copied' : 'Copy Code' } onClick={ copy } />
+                <Button className="dx-example-copy" data-done={ copied || undefined } type="ghost" size="small" icon={ copied ? 'check' : 'copy' } aria-label={ copied ? 'Copied' : 'Copy Code' } onClick={ copy } />
               </Tooltip>
               { /* Always in the bar, so it is found before it is needed and the bar doesn't move when it is; off until the code is edited. */ }
               <Tooltip content="Reset Code" placement="top">
-                <Button className="dx-example-reset" type="ghost" size="small" icon="rotate-ccw" aria-label="Reset Code" disabled={ shown === shownOriginal } onClick={ () => setShown(shownOriginal) } />
+                <Button className="dx-example-reset" type="ghost" size="small" icon="rotate-ccw" aria-label="Reset Code" disabled={ shown === shownOriginal } data-turn={ turned || undefined } onAnimationEnd={ () => setTurned(false) } onClick={ () => { setTurned(true); setShown(shownOriginal); } } />
               </Tooltip>
             </>
           ) }

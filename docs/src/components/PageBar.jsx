@@ -17,6 +17,13 @@ export default function PageBar({ name, native = true, respawn = true }) {
   const [language, setLanguage] = React.useState(codeLanguage.get);
   React.useEffect(() => codeLanguage.subscribe(() => setLanguage(codeLanguage.get())), []);
   const [stuck, setStuck] = React.useState(false);
+  // Going: it stays fixed for the moment it takes to fade and lift away, then goes back to its place above the title.
+  const [going, setGoing] = React.useState(false);
+  const was = React.useRef(false);
+  React.useEffect(() => {
+    if (was.current && !stuck) { setGoing(true); const t = setTimeout(() => setGoing(false), 180); was.current = stuck; return () => clearTimeout(t); }
+    was.current = stuck; setGoing(false); return undefined;
+  }, [stuck]);
   const [jumps, setJumps] = React.useState([]);
   const box = React.useRef(null);
   React.useEffect(() => {
@@ -41,7 +48,7 @@ export default function PageBar({ name, native = true, respawn = true }) {
   const go = (id) => () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); };
   const options = [{ value: 'react', label: 'React' }, ...(native ? [{ value: 'native', label: 'React Native' }] : []), ...(respawn ? [{ value: 'respawn', label: 'Respawn' }] : [])];
   return (
-    <div className="dx-pagebar" ref={ box } data-stuck={ stuck || undefined }>
+    <div className="dx-pagebar" ref={ box } data-stuck={ stuck || going || undefined } data-going={ (going && !stuck) || undefined }>
       <strong className="dx-pagebar-name" aria-hidden="true">{ name }</strong>
       { options.length > 1 && <SegmentedControl size="small" label={ `${name}: code in` } className="dx-example-language" value={ options.some((o) => o.value === language) ? language : 'react' } onChange={ codeLanguage.set } options={ options } /> }
       { jumps.length > 0 && (

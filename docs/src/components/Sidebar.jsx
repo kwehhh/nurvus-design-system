@@ -112,6 +112,7 @@ export default function Sidebar({ current, framework, open, animate, query = '',
           <Menu
             id="dx-nav"
             label="Pages"
+            defaultOpen={ false }
             sections={ sections }
             current={ current }
             onNavigate={ () => { if (onNavigate) onNavigate(); } }
