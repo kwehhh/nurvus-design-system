@@ -145,8 +145,11 @@ export const anchorAtEnd = (rail: AnchorRail, along: number): boolean => rail.le
 /** The dash that fills the rail from its start to `along` (`progress`). */
 export const anchorFill = (rail: AnchorRail, along: number): { dasharray: string; dashoffset: number } => ({ dasharray: `${round(Math.max(0, along))} ${round(rail.length + 1)}`, dashoffset: 0 });
 
-/** The dash that draws the marker as a dot at `along` (`marker="dot"`): no length, so its round ends make a circle. */
-export const anchorDot = (rail: AnchorRail, along: number): { dasharray: string; dashoffset: number } => ({ dasharray: `0 ${round(rail.length + 1)}`, dashoffset: -round(along) });
+/**
+ * The dash that draws the marker as a dot at `along` (`marker="dot"`): no length, so its round ends make a circle. Kept
+ * a hair inside the path's end: a dash of no length exactly at the end of a path is not drawn by every browser.
+ */
+export const anchorDot = (rail: AnchorRail, along: number): { dasharray: string; dashoffset: number } => ({ dasharray: `0 ${round(rail.length + 1)}`, dashoffset: -round(Math.min(along, Math.max(0, rail.length - 0.25))) });
 
 /** For each row, how many rows are under it (the deeper rows that follow it); 0 for a row with none (`counts`). */
 export function anchorCounts(levels: number[]): number[] {
