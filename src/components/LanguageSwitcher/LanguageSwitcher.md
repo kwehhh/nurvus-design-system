@@ -3,7 +3,7 @@ For a site or an app in more than one language: johnyagiz.dev in English, Japane
 - **Each language in its own words**: English, 日本語, Türkçe, not English, Japanese, Turkish. A reader looking for their language finds it in the script they read, whatever the page is in now.
 - **Never flags.** A language is not a country: Portuguese is Brazil's and Portugal's, Turkish is Turkey's and Cyprus's, and a flag says nothing to a screen reader.
 - **The same order on every page.** The current language keeps its place, so the names never move under a finger or the eye.
-- **A few languages, side by side**: two to five. More than that, or a list people search through, belongs in a [Select](#/Components/Select), each name still in its own language. If the names don't fit their line, they wrap, the next line starting with its dot (· Türkçe); nothing scrolls sideways.
+- **A few languages, side by side**: two to five. Six or more, or a header with no room for them, is `variant="menu"` (one button saying the current language) or `variant="globe"` (a globe and its code): the same names in the same order, in a menu. A list long enough to search through belongs in a [Select](#/Components/Select), each name still in its own language. If the names don't fit their line, they wrap, the next line starting with its dot (· Türkçe); nothing scrolls sideways.
 - **Not for a setting inside a form**, saved with the rest: that is a [Select](#/Components/Select) too. This switcher goes somewhere at once, to the page in that language.
 
 ### Three Languages, Each in Its Own Words
@@ -108,6 +108,116 @@ import { Layout, LanguageSwitcher, Text } from '@nurvus/ui';
 </Layout>
 ```
 
+### Six Languages, in a Menu
+`variant="menu"`: one button that says the language in use, in its own words; pressed, a menu of them all, a check on the current one. For six or more, where a row would take the line. It is a [Dropdown](#/Components/Dropdown): its keys, and a menu that stays inside the window. A pick goes to that language's `href`; here `onChange` stops it and only moves the check.
+```jsx
+import React from 'react';
+import { LanguageSwitcher } from '@nurvus/ui';
+
+const LANGUAGES = [
+  { code: 'en', name: 'English', href: '/' },
+  { code: 'ja', name: '日本語', href: '/ja/' },
+  { code: 'tr', name: 'Türkçe', href: '/tr/' },
+  { code: 'ru', name: 'Русский', href: '/ru/' },
+  { code: 'zh', name: '简体中文', href: '/zh/' },
+  { code: 'pt', name: 'Português', href: '/pt/' },
+];
+
+function Switcher() {
+  const [lang, setLang] = React.useState('en');
+  return (
+    <LanguageSwitcher
+      variant="menu"
+      id="language-menu"
+      align="start"
+      languages={ LANGUAGES }
+      current={ lang }
+      onChange={ (code, event) => { event.preventDefault(); setLang(code); } }
+    />
+  );
+}
+
+<Switcher />
+```
+
+```js respawn
+import { LanguageSwitcher } from '@nurvus/ui/respawn';
+
+const LANGUAGES = [
+  { code: 'en', name: 'English', href: '/' },
+  { code: 'ja', name: '日本語', href: '/ja/' },
+  { code: 'tr', name: 'Türkçe', href: '/tr/' },
+  { code: 'ru', name: 'Русский', href: '/ru/' },
+  { code: 'zh', name: '简体中文', href: '/zh/' },
+  { code: 'pt', name: 'Português', href: '/pt/' },
+];
+
+const switcher = LanguageSwitcher({
+  variant: 'menu',
+  id: 'language-menu',
+  align: 'start',
+  languages: LANGUAGES,
+  current: 'en',
+  onChange: (code, event) => { event.preventDefault(); switcher.update({ current: code }); },
+});
+document.getElementById('app').append(switcher);
+```
+
+### A Globe and the Code
+`variant="globe"`: the smallest, for a header already full (a search, a version, a theme button): a globe and the current language's code in capitals. The same menu. The globe is not a flag: it says "languages", not a country. Two letters say little to someone who has not met them, so the button's name for a screen reader is the language's own name, and the menu spells every one out.
+```jsx
+import React from 'react';
+import { LanguageSwitcher } from '@nurvus/ui';
+
+const LANGUAGES = [
+  { code: 'en', name: 'English', href: '/' },
+  { code: 'ja', name: '日本語', href: '/ja/' },
+  { code: 'tr', name: 'Türkçe', href: '/tr/' },
+  { code: 'ru', name: 'Русский', href: '/ru/' },
+  { code: 'zh', name: '简体中文', href: '/zh/' },
+  { code: 'pt', name: 'Português', href: '/pt/' },
+];
+
+function Switcher() {
+  const [lang, setLang] = React.useState('en');
+  return (
+    <LanguageSwitcher
+      variant="globe"
+      id="language-globe"
+      align="start"
+      languages={ LANGUAGES }
+      current={ lang }
+      onChange={ (code, event) => { event.preventDefault(); setLang(code); } }
+    />
+  );
+}
+
+<Switcher />
+```
+
+```js respawn
+import { LanguageSwitcher } from '@nurvus/ui/respawn';
+
+const LANGUAGES = [
+  { code: 'en', name: 'English', href: '/' },
+  { code: 'ja', name: '日本語', href: '/ja/' },
+  { code: 'tr', name: 'Türkçe', href: '/tr/' },
+  { code: 'ru', name: 'Русский', href: '/ru/' },
+  { code: 'zh', name: '简体中文', href: '/zh/' },
+  { code: 'pt', name: 'Português', href: '/pt/' },
+];
+
+const switcher = LanguageSwitcher({
+  variant: 'globe',
+  id: 'language-globe',
+  align: 'start',
+  languages: LANGUAGES,
+  current: 'en',
+  onChange: (code, event) => { event.preventDefault(); switcher.update({ current: code }); },
+});
+document.getElementById('app').append(switcher);
+```
+
 ### What Screen Readers and Keys Do
 - **A navigation landmark**, named by `label`: "Language, navigation", then "list, 3 items". People who use one jump to it from anywhere on the page.
 - **Each name is a link, said in its own language.** Its `lang` is its code, so a screen reader with that voice (VoiceOver, NVDA) says 日本語 in Japanese and Türkçe in Turkish, even on the English page (WCAG 3.1.2), and its `hreflang` says which language the page behind it is in.
@@ -115,6 +225,7 @@ import { Layout, LanguageSwitcher, Text } from '@nurvus/ui';
 - **The dots are not read.** They are drawn, not typed, so there is no "middle dot" between the names.
 - **Tab goes name by name, Enter opens it**, with a 2px accent ring on the one the keyboard is on.
 - **A translator leaves the names alone** (`translate="no"`): a page put through one into Japanese still offers English and Türkçe, not 英語 and トルコ語.
+- **In a menu** (`variant="menu"`, `"globe"`): still the navigation landmark named by `label`, holding one menu button. Enter, Space or ↓ opens it; ↑ ↓ move, Enter picks, Esc closes with focus back on the button. Each language is a menu item said in its own language, the current one "checked". The globe's two letters are for the eye only: its button is named by the language's name.
 - **React Native**: no addresses on a phone, so a press calls `onChange(code)`; each name is a button, the current one selected, and on an iPhone VoiceOver says it in its own language (`accessibilityLanguage`; Android has no way to set it yet).
 
 ### Rules

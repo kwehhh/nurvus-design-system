@@ -111,6 +111,25 @@ $language-switcher-between: calc(2 * #{$language-switcher-space} + #{$language-s
     }
   }
 
+  // variant="menu" and "globe": one button (a small ghost Button, a Dropdown's) in place of the row. The globe and
+  // the code sit 4 apart; the code in capitals with a little letter room, as an abbreviation is set.
+  .language-switcher-globe {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  // The globe's button shows two letters; its name is the language's, for screen readers only.
+  .language-switcher-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
   @media (forced-colors: active) {
     .language-switcher-link[aria-current="page"]::before {
       forced-color-adjust: none;

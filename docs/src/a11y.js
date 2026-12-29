@@ -475,7 +475,7 @@ export const COMPONENT_A11Y = {
       '2.4.8': 'The page\'s own language is marked with aria-current="page": a screen reader says "current page" on it.',
       '2.5.8': 'Each name is at least 24 by 24 pixels, and 18 from the next; on a touch screen it reaches 44 tall to the finger.',
       '3.1.2': 'Each name carries its own language (lang, and hreflang on its link), so a screen reader says 日本語 in Japanese and Türkçe in Turkish, whatever the page is in.',
-      '4.1.2': 'Each name is a real link, named by its words; the current one says it is the current page.',
+      '4.1.2': 'Each name is a real link, named by its words; the current one says it is the current page. In a menu (variant "menu" or "globe") it is a menu button named by the current language\'s own name (the globe\'s two letters are hidden from a screen reader), and each language a menu item that says whether it is checked.',
     },
   },
   Link: {
