@@ -2,6 +2,7 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import { Button, SegmentedControl, Tag, Text, Tooltip } from '@nurvus/ui';
 import { PageLanguage } from '../components/PageBar';
+import CodePeek from './CodePeek';
 import CodeEditor from './CodeEditor';
 import { compileExample } from './compile';
 import { runRespawn, codeLanguage } from './runRespawn';
@@ -416,7 +417,7 @@ export default function Example({ owner, index, code: original, respawn: respawn
       { /* The code's first lines under the bar, fading out, until it is asked for: what the example is made of, at a glance. */ }
       { mode === 'live' && !showCode && hasCode && (
         <div className="dx-example-peek">
-          <div inert="" aria-hidden="true"><CodeEditor key={ `peek-${inNative ? 'native' : inRespawn ? 'respawn' : 'react'}` } value={ shown.split('\n').slice(0, 6).join('\n') } readOnly label={ codeLabel } /></div>
+          <CodePeek code={ shown } />
           <Button className="dx-example-view" type="secondary" size="small" onClick={ () => setShowCode(true) } aria-expanded={ false }>View Code</Button>
         </div>
       ) }

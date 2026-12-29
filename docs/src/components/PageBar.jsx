@@ -9,9 +9,9 @@ export const PageLanguage = React.createContext(false);
 export const PAGE_BAR = 48;
 
 /**
- * A component page's own bar. It sits above the page's title and stays under the header once the page scrolls: the
- * one choice of language for every example on the page (React, React Native, Respawn), and jumps to the page's main
- * sections. Once the title has scrolled away the bar says the page's name too.
+ * A component page's own bar: the one choice of language for every example on the page (React, React Native,
+ * Respawn), and jumps to the page's main sections. It sits above the page's title and scrolls away with it; once the
+ * title is gone it comes back fixed under the header, with the page's name.
  */
 export default function PageBar({ name, native = true, respawn = true }) {
   const [language, setLanguage] = React.useState(codeLanguage.get);
@@ -24,8 +24,10 @@ export default function PageBar({ name, native = true, respawn = true }) {
     const read = () => {
       const bar = box.current; const page = bar && bar.closest('.dx-page'); if (!page) return;
       const title = page.querySelector('.dx-page-title');
-      setStuck(!!title && title.getBoundingClientRect().bottom < bar.getBoundingClientRect().top + 4);
-      const found = [['Examples', page.querySelector('#s-examples')], ['Accessibility', page.querySelector('h2[id^="a11y-"]')], ['Props', page.querySelector('#s-props')]].filter((j) => j[1]).map((j) => [j[0], j[1].id]);
+      // Stuck only once the whole title is under the header: until then the bar scrolls away with the page, so it
+      // never sits over the title.
+      setStuck(!!title && title.getBoundingClientRect().bottom <= (parseFloat(getComputedStyle(bar).getPropertyValue('--dx-header-h')) || 56));
+      const found = [['Accessibility', page.querySelector('h2[id^="a11y-"]')], ['Props', page.querySelector('#s-props')], ['Examples', page.querySelector('#s-examples')]].filter((j) => j[1]).map((j) => [j[0], j[1].id]);
       setJumps((was) => (JSON.stringify(was) === JSON.stringify(found) ? was : found));
     };
     const later = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(read); };

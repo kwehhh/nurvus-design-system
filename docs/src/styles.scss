@@ -320,9 +320,9 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 // language switch for every example on the page, and jumps to its main sections; the page's name joins it once the
 // title has scrolled away.
 .dx-pagebar {
-  position: sticky;
-  top: var(--dx-header-h);
-  z-index: 20;
+  position: relative;
+  // Under the header (20), so the header's menus and tooltips are never behind it.
+  z-index: 10;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -333,19 +333,22 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   border: 1px solid transparent;
   border-top: 0;
   border-radius: 0 0 12px 12px;
-  transition: background-color 0.18s ease, border-color 0.18s ease;
 
   &[data-stuck] {
+    position: sticky;
+    top: var(--dx-header-h);
     border-color: var(--nv-border);
     background: color-mix(in srgb, var(--nv-bg) 88%, transparent);
     backdrop-filter: blur(10px);
+    animation: dx-pagebar-in 0.18s ease-out;
   }
 }
+@keyframes dx-pagebar-in { from { opacity: 0; transform: translateY(-8px); } }
 .dx-pagebar-name { display: none; color: var(--nv-text); font-weight: 600; font-size: 16px; line-height: 24px; }
 .dx-pagebar[data-stuck] .dx-pagebar-name { display: block; }
 .dx-pagebar-jumps { display: flex; gap: 4px; margin-left: auto; }
 @media (max-width: 760px) { .dx-pagebar-jumps { display: none; } }
-@media (prefers-reduced-motion: reduce) { .dx-pagebar { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .dx-pagebar[data-stuck] { animation: none; } }
 
 // React | React Native | Respawn: a small segmented switch above a component's title. A tab that is not the page's
 // washes under the pointer and deeper under a press, as a ghost Button does: the text colour at 8%, then 14%, so
@@ -584,6 +587,10 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 // (overflow-x: auto would clip it, as it makes the other axis scroll too).
 .dx-example-preview:has(.nurvus[data-open="true"]) { overflow: visible; }
 .dx-example:has(.dx-example-preview .nurvus[data-open="true"]) { position: relative; z-index: 5; overflow: visible; }
+// While it does not clip (above), its first and last parts round their own outer corners, one less than its 12 (its
+// border is 1), so a square background never covers the frame's rounded border.
+.dx-example:has(.dx-example-preview .nurvus[data-open="true"]) > :first-child { border-top-left-radius: 11px; border-top-right-radius: 11px; }
+.dx-example:has(.dx-example-preview .nurvus[data-open="true"]) > :last-child { border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
 
 .dx-example-bar {
   display: flex;
@@ -599,7 +606,18 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 // The code's first lines under the bar (Example.jsx), fading into the bar's colour, with View Code over them.
 .dx-example-bar .dx-example-language { margin-right: auto; }
 .dx-example-peek { position: relative; max-height: 112px; overflow: hidden; }
-.dx-example-peek .dx-editor { border-top: 0; pointer-events: none; }
+.dx-peek-code { padding: 10px 0; background: var(--nv-bg); color: var(--nv-text); font-family: var(--nv-font-mono); font-size: 13px; line-height: 1.6; font-variant-ligatures: none; white-space: pre; user-select: none; }
+.dx-peek-line { display: flex; min-height: 1.6em; }
+.dx-peek-number { flex: none; box-sizing: border-box; width: 32px; margin: -10px 0; padding: 10px 8px 10px 0; background: var(--nv-bg-alt); border-right: 1px solid var(--nv-border); color: var(--nv-text-subtle); text-align: right; }
+.dx-peek-text { padding-left: 8px; }
+.dx-tok-comment { color: var(--nv-syntax-comment); }
+.dx-tok-keyword { color: var(--nv-syntax-keyword); }
+.dx-tok-function { color: var(--nv-syntax-function); }
+.dx-tok-tag { color: var(--nv-syntax-tag); }
+.dx-tok-attr { color: var(--nv-syntax-attr); }
+.dx-tok-string { color: var(--nv-syntax-string); }
+.dx-tok-number { color: var(--nv-syntax-number); }
+.dx-tok-mark { color: var(--nv-text-muted); }
 .dx-example-peek::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 10%, var(--nv-surface) 95%); pointer-events: none; }
 .dx-example-peek > .button { position: absolute; left: 50%; bottom: 16px; z-index: 1; transform: translateX(-50%); }
 
@@ -722,8 +740,17 @@ $dx-beside-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   .dx-layout { transition: padding-right $dx-beside-speed $dx-beside-ease; }
   body:has(.dx-code-beside:not([data-leaving])) .dx-layout { padding-right: var(--dx-code-beside-w); }
-  body:has(.dx-code-beside) .dx-main-grid { display: block; max-width: 1100px; }
-  body:has(.dx-code-beside) .dx-page-anchor { display: none; }
+  // The page takes the "On this page" column's room while the panel is open. Where the page has that column (wide
+  // windows), the column closes and opens at the panel's own pace, so the page reaches its place as the panel reaches
+  // its own: taken away at once when the panel had gone, the page jumped sideways a second time.
+  body:has(.dx-code-beside:not([data-leaving])) .dx-main-grid { max-width: 1100px; }
+  body:has(.dx-code-beside:not([data-leaving])) .dx-page-anchor { visibility: hidden; opacity: 0; }
+  @media (min-width: 1280px) {
+    .dx-main-grid:not([data-anchor="none"]) { transition: grid-template-columns $dx-beside-speed $dx-beside-ease, column-gap $dx-beside-speed $dx-beside-ease, max-width $dx-beside-speed $dx-beside-ease; }
+    .dx-page-anchor { min-width: 0; transition: opacity $dx-beside-speed ease, visibility 0s; }
+    body:has(.dx-code-beside:not([data-leaving])) .dx-main-grid:not([data-anchor="none"]) { grid-template-columns: minmax(0, 1fr) 0rem; column-gap: 0; }
+    body:has(.dx-code-beside:not([data-leaving])) .dx-page-anchor { overflow: hidden; transition: opacity 0.1s ease, visibility 0s 0.1s; }
+  }
 
   // The example whose code it is: marked, as there may be several on the page.
   .dx-example[data-code-beside] { border-color: var(--nv-accent); }
@@ -731,7 +758,9 @@ $dx-beside-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
 @media (prefers-reduced-motion: reduce) {
   .dx-code-beside,
-  .dx-layout { transition: none; }
+  .dx-layout,
+  .dx-main-grid,
+  .dx-page-anchor { transition: none !important; }
 }
 
 .dx-code-beside-head {
