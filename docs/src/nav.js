@@ -1,4 +1,5 @@
 import { themes } from '@nurvus/ui';
+import { t } from './i18n';
 import { components } from 'virtual:nurvus-docs';
 import { href } from './router';
 import { componentHref } from './framework';
@@ -21,7 +22,7 @@ export const isOverlay = (name) => OVERLAYS.includes(name);
  * group inside its section (Components › Overlays), opening and closing as
  * a section does.
  */
-export function navSections(framework = 'react') {
+function sections(framework) {
   return [
     {
       id: 'get-started',
@@ -54,6 +55,27 @@ export function navSections(framework = 'react') {
         { name: 'Motion', href: href('Foundations', 'Motion'), hint: 'Animation: how each part comes and goes, its time and curve, and what less motion does' },
         { name: 'Animated Type', href: href('Foundations', 'Animated type'), hint: 'Variable weight, letter by letter, shine, neon' },
         // Local dev server only (demo.js): never on the live site.
+      ],
+    },
+    {
+      id: 'patterns',
+      name: 'Patterns',
+      items: [
+        { name: 'Writing', href: href('Patterns', 'Writing'), hint: 'Word choices: Title Case, no three dots on a label, Remove not Delete, confirms, messages' },
+        { name: 'Actions', href: href('Patterns', 'Actions'), hint: 'Where buttons go: Cancel then Save, removes, confirms, a sheet\u2019s pinned foot, what phone apps do' },
+        // The page skeleton, at once, at least 400 ms, a 300 ms fade.
+        { name: 'Loading', href: href('Patterns', 'Loading'), hint: 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader' },
+        { name: 'Add Slot', href: href('Patterns', 'Add slot'), hint: 'A dashed + the size of a thumbnail, right after the pictures it adds to' },
+        { name: 'Press and Hold', href: href('Patterns', 'Press and hold'), hint: 'A second action on the same button, held 1 s: a ring fills round it; never the only way' },
+        { name: 'Copy Field', href: href('Patterns', 'Copy field'), hint: 'A link or code to take away: read-only, the copy button inside the field, Copied for 1.5 s' },
+        { name: 'Expand from Origin', href: href('Patterns', 'Expand from origin'), hint: 'A panel grows out of the card that was pressed and shrinks back into it' },
+        { name: 'Float Up', href: href('Patterns', 'Float up'), hint: 'Content rises 28px into place as it fades in, once: sections scrolled to, a tab’s content' },
+        { name: 'Grow from the Button', href: href('Patterns', 'Grow from the button'), hint: 'A menu or popover grows from 65% out of its button and shrinks back; not a Tooltip' },
+        { name: 'Choose a Theme', href: href('Patterns', 'Choose a theme'), hint: 'Each theme drawn in its own colors, Surprise me, and what happens' },
+        { name: 'Account Panel', href: href('Patterns', 'Account panel'), hint: 'Who, what they use, how it looks, what’s coming, then the ways out' },
+        { name: 'Sign In', href: href('Patterns', 'Sign in'), hint: 'A bar lined up with one card; every alert in one place above Email; one button. Or a sign-in link first (FieldRun)' },
+        { name: 'Shot List', href: href('Patterns', 'Shot list'), hint: 'FieldRun’s capture screen: shots, uploads, retakes, review and send' },
+        { name: 'Reports Page', href: href('Patterns', 'Reports page'), hint: 'A whole page of NURVUS parts: side menu, tools, figures, charts, a to-do list' },
       ],
     },
     {
@@ -90,30 +112,28 @@ export function navSections(framework = 'react') {
       items: components.filter((c) => c.category === 'Visualizations').map((c) => ({ name: c.name, href: componentHref(c.name, framework), hint: c.description, keywords: c.keywords })),
     },
     {
-      id: 'patterns',
-      name: 'Patterns',
-      items: [
-        { name: 'Writing', href: href('Patterns', 'Writing'), hint: 'Word choices: Title Case, no three dots on a label, Remove not Delete, confirms, messages' },
-        { name: 'Actions', href: href('Patterns', 'Actions'), hint: 'Where buttons go: Cancel then Save, removes, confirms, a sheet\u2019s pinned foot, what phone apps do' },
-        // The page skeleton, at once, at least 400 ms, a 300 ms fade.
-        { name: 'Loading', href: href('Patterns', 'Loading'), hint: 'A page skeleton at once, kept 400 ms, then the page fades in; or a big Loader' },
-        { name: 'Add Slot', href: href('Patterns', 'Add slot'), hint: 'A dashed + the size of a thumbnail, right after the pictures it adds to' },
-        { name: 'Press and Hold', href: href('Patterns', 'Press and hold'), hint: 'A second action on the same button, held 1 s: a ring fills round it; never the only way' },
-        { name: 'Copy Field', href: href('Patterns', 'Copy field'), hint: 'A link or code to take away: read-only, the copy button inside the field, Copied for 1.5 s' },
-        { name: 'Expand from Origin', href: href('Patterns', 'Expand from origin'), hint: 'A panel grows out of the card that was pressed and shrinks back into it' },
-        { name: 'Float Up', href: href('Patterns', 'Float up'), hint: 'Content rises 28px into place as it fades in, once: sections scrolled to, a tab’s content' },
-        { name: 'Grow from the Button', href: href('Patterns', 'Grow from the button'), hint: 'A menu or popover grows from 65% out of its button and shrinks back; not a Tooltip' },
-        { name: 'Choose a Theme', href: href('Patterns', 'Choose a theme'), hint: 'Each theme drawn in its own colors, Surprise me, and what happens' },
-        { name: 'Account Panel', href: href('Patterns', 'Account panel'), hint: 'Who, what they use, how it looks, what’s coming, then the ways out' },
-        { name: 'Sign In', href: href('Patterns', 'Sign in'), hint: 'A bar lined up with one card; every alert in one place above Email; one button. Or a sign-in link first (FieldRun)' },
-        { name: 'Shot List', href: href('Patterns', 'Shot list'), hint: 'FieldRun’s capture screen: shots, uploads, retakes, review and send' },
-        { name: 'Reports Page', href: href('Patterns', 'Reports page'), hint: 'A whole page of NURVUS parts: side menu, tools, figures, charts, a to-do list' },
-      ],
-    },
-    {
       id: 'contributing',
       name: 'Contributing',
       items: [{ name: 'Add a Component', href: href('Contributing', 'Add a component'), hint: 'For people building the library' }],
     },
   ];
+}
+
+/**
+ * A name in the language in use (i18n/words.json). A translated page keeps its English name as another name it is
+ * known by, so the search and the menu's filter still find "Typography" while the site is in Japanese. Component and
+ * theme names have no entry there: they are what is typed in code, the same in every language.
+ */
+const named = (item) => {
+  const name = t(item.name);
+  return {
+    ...item,
+    name,
+    ...(name !== item.name && item.href ? { keywords: [...(item.keywords || []), item.name.toLowerCase()] } : null),
+    ...(item.items ? { items: item.items.map(named) } : null),
+  };
+};
+
+export function navSections(framework = 'react') {
+  return sections(framework).map(named);
 }

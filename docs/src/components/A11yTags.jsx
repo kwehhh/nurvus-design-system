@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '../i18n';
 import { Tag } from '@nurvus/ui';
 import { CRITERIA, COMPONENT_A11Y, understanding } from '../a11y';
 
@@ -13,7 +14,7 @@ export default function A11yTags({ name }) {
   const meets = Object.entries(info.meets || {});
   return (
     <section className="dx-a11y" aria-labelledby={ `a11y-${name}` }>
-      <h2 className="dx-a11y-title" id={ `a11y-${name}` }>Accessibility</h2>
+      <h2 className="dx-a11y-title" id={ `a11y-${name}` }>{ t('Accessibility') }</h2>
       { meets.length > 0 && (
         <ul className="dx-a11y-tags" aria-label="WCAG 2.2 success criteria it supports">
           { meets.map(([id]) => (
@@ -42,7 +43,7 @@ export default function A11yTags({ name }) {
           ) }
           { info.gaps && (
             <>
-              <p className="dx-a11y-gaps-title">Known gaps</p>
+              <p className="dx-a11y-gaps-title">{ t('Known gaps') }</p>
               <ul className="dx-a11y-gaps">{ info.gaps.map((g) => <li key={ g }>{ g }</li>) }</ul>
             </>
           ) }

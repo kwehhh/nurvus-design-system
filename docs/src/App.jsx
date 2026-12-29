@@ -44,6 +44,7 @@ import BundleSize from './pages/BundleSize';
 // The Changelog carries every release's changes (changelog.json): loaded when it is opened, not with every page.
 const Changelog = React.lazy(() => import('./pages/Changelog'));
 import RespawnComponent from './pages/RespawnComponent';
+import { getLang, scrollAtChange, t } from './i18n';
 import Compatibility from './pages/Compatibility';
 import AiAgents from './pages/AiAgents';
 import ComponentsIndex from './pages/ComponentsIndex';
@@ -205,16 +206,31 @@ export default function App() {
   // (scrollKeep.js). Before the frame is drawn (a layout effect): no frame of the old place.
   const firstPage = React.useRef(true);
   React.useLayoutEffect(() => {
-    document.title = `${title} · NURVUS UI`;
+    document.title = `${t(title)} · NURVUS UI`;
     if (firstPage.current) restoreScroll(); else window.scrollTo(0, 0);
     firstPage.current = false;
   }, [title]);
 
+  // A change of language: the title in it, and the page kept where the reader was (everything is drawn again, below).
+  const lang = getLang();
+  const langWas = React.useRef(lang);
+  React.useLayoutEffect(() => {
+    if (langWas.current === lang) return undefined;
+    langWas.current = lang;
+    document.title = `${t(title)} · NURVUS UI`;
+    const y = scrollAtChange();
+    window.scrollTo(0, y);
+    // Once more when the page has its full height again (its examples are drawn a frame later).
+    const frame = requestAnimationFrame(() => window.scrollTo(0, y));
+    return () => cancelAnimationFrame(frame);
+  }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // "Open isolated": one example alone, no header or sidebar.
   if (isolated) return <main className="dx-isolated">{ isolated }</main>;
 
+  // key: every part asks for its words as it is drawn (t), so a new language draws them all again.
   return (
-    <>
+    <React.Fragment key={ lang }>
       <Header navShown={ navShown } phone={ phone } onMenu={ toggleNav } flow={ flow } onQuery={ setNavQuery } />
       <div className="dx-layout">
         { /* The drawer always slides; on a desktop only when the button or ⌘B moves it, never on a page change. */ }
@@ -227,6 +243,6 @@ export default function App() {
           <Footer />
         </main>
       </div>
-    </>
+    </React.Fragment>
   );
 }

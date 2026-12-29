@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '../i18n';
 import { Button, SegmentedControl } from '@nurvus/ui';
 import { codeLanguage } from '../examples/runRespawn';
 
@@ -53,7 +54,7 @@ export default function PageBar({ name, native = true, respawn = true }) {
       { options.length > 1 && <SegmentedControl size="small" label={ `${name}: code in` } className="dx-example-language" value={ options.some((o) => o.value === language) ? language : 'react' } onChange={ codeLanguage.set } options={ options } /> }
       { jumps.length > 0 && (
         <nav className="dx-pagebar-jumps" aria-label={ `${name}: sections` }>
-          { jumps.map(([label, id]) => <Button key={ id } type="ghost" size="small" onClick={ go(id) }>{ label }</Button>) }
+          { jumps.map(([label, id]) => <Button key={ id } type="ghost" size="small" onClick={ go(id) }>{ t(label) }</Button>) }
         </nav>
       ) }
     </div>

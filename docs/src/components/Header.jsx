@@ -1,6 +1,8 @@
 import React from 'react';
 import ThemeToggle from './ThemeSwitcher';
-import { NavToggle, Tooltip, modKey } from '@nurvus/ui';
+import { LanguageSwitcher, NavToggle, Tooltip, modKey } from '@nurvus/ui';
+import { LANGUAGES, getLang, setLang, t } from '../i18n';
+import { hrefIn } from '../router';
 import { useNavButton } from './navButton';
 import Logo, { Wordmark } from './Logo';
 import Search from './Search';
@@ -106,7 +108,7 @@ export default function Header({ onMenu, navShown, phone, flow = false, onQuery 
         { /* The hamburger (Slide, asymmetric lines), or on a desktop the sidebar
             icon that navButton.js gives. ⌘B / Ctrl+B toggles it (App.jsx); the tooltip shows
             the keys, and aria-keyshortcuts tells assistive technology. */ }
-        <Tooltip id="dx-nav-tip" content={ navShown ? 'Hide sidebar' : 'Show sidebar' } shortcut={ phone ? undefined : [mod, 'B'] } align="start">
+        <Tooltip id="dx-nav-tip" content={ navShown ? t('Hide sidebar') : t('Show sidebar') } shortcut={ phone ? undefined : [mod, 'B'] } align="start">
           <NavToggle
             open={ navShown }
             variant={ phone ? 'hamburger' : desktopButton }
@@ -133,6 +135,17 @@ export default function Header({ onMenu, navShown, phone, flow = false, onQuery 
       </div>
       <Search id="dx-search" shortcut className="dx-search-header" onQuery={ onQuery } />
       <div className="dx-header-tools">
+        { /* The site's languages: a globe and the code in use (six names side by side would take the header). Each
+            links to this same page in its language; English is the address without a prefix. */ }
+        <LanguageSwitcher
+          className="dx-language"
+          variant="globe"
+          id="dx-language"
+          label={ t('Language') }
+          current={ getLang() }
+          languages={ LANGUAGES.map((l) => ({ ...l, href: hrefIn(l.code) })) }
+          onChange={ (code) => setLang(code) }
+        />
         { version && (
           <a className="nv-version-link" href={ NPM_URL } target="_blank" rel="noopener noreferrer" title="Latest @nurvus/ui on npm">
             v{ version }

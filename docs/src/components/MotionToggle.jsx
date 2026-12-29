@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icon } from '@nurvus/ui';
+import { t } from '../i18n';
 
 // Pause every animation on the site. WCAG 2.2.2 (Pause, Stop, Hide): anything
 // that moves by itself for more than five seconds needs a way to stop it.
@@ -40,7 +41,7 @@ export function useMotionPaused() {
  */
 export default function MotionToggle({ className = '', icon = false }) {
   const [isPaused, toggle] = useMotionPaused();
-  const label = isPaused ? 'Play Motion' : 'Pause Motion';
+  const label = isPaused ? t('Play Motion') : t('Pause Motion');
   return (
     <button type="button" className={ `dx-motion-toggle ${className}` } aria-pressed={ isPaused } onClick={ toggle }>
       { icon

@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '../i18n'; // the section headings keep their English ids (s-props…): one link to a section works in every language
 import { Panel, Text } from '@nurvus/ui';
 import Example from '../examples/Example';
 import PropsTable from '../examples/PropsTable';
@@ -88,12 +89,12 @@ export default function ComponentPage({ component }) {
 
       <A11yTags name={ component.name } />
 
-      { (rest || usage.length > 0) && <h2 className="dx-section-title">Usage</h2> }
+      { (rest || usage.length > 0) && <h2 className="dx-section-title" id="s-usage">{ t('Usage') }</h2> }
       { rest && <div className="dx-prose" dangerouslySetInnerHTML={ { __html: blockMarkdown(rest) } } /> }
       { usage.map((part, i) => <Prose key={ `usage-${i}` } markdown={ part.markdown } />) }
 
       { after.map((part, i) => {
-        const opens = i === 0 && more && <h2 className="dx-section-title">Examples</h2>;
+        const opens = i === 0 && more && <h2 className="dx-section-title" id="s-examples">{ t('Examples') }</h2>;
         if (part.type === 'prose') return <React.Fragment key={ i }>{ opens }<Prose markdown={ part.markdown } /></React.Fragment>;
         if (part.mode !== 'static') exampleIndex += 1;
         return <React.Fragment key={ `${component.name}-${i}` }>{ opens }<Example owner={ component.name } index={ exampleIndex } code={ part.code } respawn={ respawnOf(component, part) } native={ nativeOf(component, part) } mode={ part.mode } /></React.Fragment>;
@@ -101,7 +102,7 @@ export default function ComponentPage({ component }) {
 
       { Measure && (
         <section className="dx-measured-section">
-          <h2 className="dx-section-title">Measured</h2>
+          <h2 className="dx-section-title" id="s-measured">{ t('Measured') }</h2>
           <p className="dx-lede">
             Drawn as it renders, every number read from the page (getBoundingClientRect), so it can&apos;t drift from
             the CSS: <span className="dx-measured-key">red</span> the space between two parts, a dashed box around each
@@ -112,7 +113,7 @@ export default function ComponentPage({ component }) {
         </section>
       ) }
 
-      <h2 className="dx-section-title">Props</h2>
+      <h2 className="dx-section-title" id="s-props">{ t('Props') }</h2>
       { component.parseError
         ? <Panel title="Couldn't Read the Props" caption={ component.parseError } />
         : <PropsTable props={ component.props } /> }

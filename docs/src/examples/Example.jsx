@@ -8,6 +8,7 @@ import { compileExample } from './compile';
 import { runRespawn, codeLanguage } from './runRespawn';
 import NativePreview, { NativeNotYet } from './NativePreview';
 import { href } from '../router';
+import { t } from '../i18n';
 import { sectionOf } from '../framework';
 
 /** Catches render errors in an example, so one broken example can't take the page down. */
@@ -393,25 +394,25 @@ export default function Example({ owner, index, code: original, respawn: respawn
           { hasCode && shown !== shownOriginal && <Tag tone="accent">edited</Tag> }
           { hasCode && (
             <>
-              <Tooltip content={ showCode ? 'Hide Code' : 'Show Code' } placement="top">
-                <Button className="dx-example-show" data-on={ showCode || undefined } type="ghost" size="small" icon="code" aria-label={ showCode ? 'Hide Code' : 'Show Code' } aria-expanded={ showCode } onClick={ () => setShowCode((s) => !s) } />
+              <Tooltip content={ showCode ? t('Hide Code') : t('Show Code') } placement="top">
+                <Button className="dx-example-show" data-on={ showCode || undefined } type="ghost" size="small" icon="code" aria-label={ showCode ? t('Hide Code') : t('Show Code') } aria-expanded={ showCode } onClick={ () => setShowCode((s) => !s) } />
               </Tooltip>
-              <Tooltip content={ besideOpen ? 'Close Code Beside' : 'Code Beside' } placement="top">
+              <Tooltip content={ besideOpen ? t('Close Code Beside') : t('Code Beside') } placement="top">
                 { /* NURVUS's own animated sidebar icon (NavToggle): its pane fills while the panel is open. */ }
-                <NavToggle className="dx-example-beside" variant="sidebar" open={ besideOpen } aria-label={ besideOpen ? 'Close Code Beside' : 'Code Beside' } onClick={ () => (besideOpen ? closeBeside() : toggleBeside(true)) } />
+                <NavToggle className="dx-example-beside" variant="sidebar" open={ besideOpen } aria-label={ besideOpen ? t('Close Code Beside') : t('Code Beside') } onClick={ () => (besideOpen ? closeBeside() : toggleBeside(true)) } />
               </Tooltip>
-              <Tooltip content={ copied ? 'Copied' : 'Copy Code' } placement="top">
-                <Button className="dx-example-copy" data-done={ copied || undefined } type="ghost" size="small" icon={ copied ? 'check' : 'copy' } aria-label={ copied ? 'Copied' : 'Copy Code' } onClick={ copy } />
+              <Tooltip content={ copied ? t('Copied') : t('Copy Code') } placement="top">
+                <Button className="dx-example-copy" data-done={ copied || undefined } type="ghost" size="small" icon={ copied ? 'check' : 'copy' } aria-label={ copied ? t('Copied') : t('Copy Code') } onClick={ copy } />
               </Tooltip>
               { /* Always in the bar, so it is found before it is needed and the bar doesn't move when it is; off until the code is edited. */ }
-              <Tooltip content="Reset Code" placement="top">
-                <Button className="dx-example-reset" type="ghost" size="small" icon="rotate-ccw" aria-label="Reset Code" disabled={ shown === shownOriginal } data-turn={ turned || undefined } onAnimationEnd={ () => setTurned(false) } onClick={ () => { setTurned(true); setShown(shownOriginal); } } />
+              <Tooltip content={ t('Reset Code') } placement="top">
+                <Button className="dx-example-reset" type="ghost" size="small" icon="rotate-ccw" aria-label={ t('Reset Code') } disabled={ shown === shownOriginal } data-turn={ turned || undefined } onAnimationEnd={ () => setTurned(false) } onClick={ () => { setTurned(true); setShown(shownOriginal); } } />
               </Tooltip>
             </>
           ) }
           { index !== undefined && (
-            <Tooltip content="Open isolated" placement="top">
-              <Button className="dx-example-isolate" type="ghost" size="small" icon="maximize" aria-label="Open isolated" href={ href(sectionOf(owner), owner, 'example', String(index)) } />
+            <Tooltip content={ t('Open isolated') } placement="top">
+              <Button className="dx-example-isolate" type="ghost" size="small" icon="maximize" aria-label={ t('Open isolated') } href={ href(sectionOf(owner), owner, 'example', String(index)) } />
             </Tooltip>
           ) }
         </div>
@@ -420,7 +421,7 @@ export default function Example({ owner, index, code: original, respawn: respawn
       { mode === 'live' && !showCode && hasCode && (
         <div className="dx-example-peek">
           <CodePeek code={ shown } />
-          <Button className="dx-example-view" type="secondary" size="small" onClick={ () => setShowCode(true) } aria-expanded={ false }>View Code</Button>
+          <Button className="dx-example-view" type="secondary" size="small" onClick={ () => setShowCode(true) } aria-expanded={ false }>{ t('View Code') }</Button>
         </div>
       ) }
       { mode === 'live' && showCode && hasCode && (

@@ -1,5 +1,6 @@
 import React from 'react';
 import MotionToggle, { useMotionPaused } from './MotionToggle';
+import { t } from '../i18n';
 
 /**
  * The footer at the end of every page (App.jsx; not on an isolated example):
@@ -17,7 +18,7 @@ export default function Footer() {
   const [isPaused] = useMotionPaused();
   return (
     <footer className="dx-footer">
-      <span className="dx-footer-motion">{ isPaused ? 'Motion is paused' : 'Motion is on' }</span>
+      <span className="dx-footer-motion">{ isPaused ? t('Motion is paused') : t('Motion is on') }</span>
       <MotionToggle icon className="dx-footer-button" />
     </footer>
   );

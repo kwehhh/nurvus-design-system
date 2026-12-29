@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '../i18n';
 import { Select, ThemeToggle as NurvusThemeToggle, Tooltip, themes, setTheme, currentTheme } from '@nurvus/ui';
 import ThemeHoldMenu from './ThemeHoldMenu';
 
@@ -101,7 +102,7 @@ export function ThemePicker() {
     <Select
       id="nv-theme-select"
       className="nv-theme-select"
-      label="Theme for this site"
+      label={ t('Theme for this site') }
       value={ theme.id }
       options={ OPTIONS }
       onChange={ (next) => setTheme(next, { persist: false }) }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Icon, Kbd } from '@nurvus/ui';
 import { navSections } from '../nav';
+import { t } from '../i18n';
 import { getFramework } from '../framework';
 import { href } from '../router';
 import { matchKeyword } from '../lib/keywords';
@@ -12,7 +13,7 @@ const flatItems = (items, group) => items.flatMap((item) => (item.items
 
 /** Every page the sidebar lists, flat, with the section it belongs to (components in the reader's framework). */
 const pages = (framework) => [
-  { name: 'Overview', href: href(), group: 'Get started' },
+  { name: t('Overview'), href: href(), group: t('Get Started') },
   ...navSections(framework).flatMap((s) => [
     ...(s.href && s.href !== href() ? [{ name: s.name, href: s.href, group: s.name }] : []),
     ...flatItems(s.items, s.name),
@@ -129,12 +130,12 @@ export default function Search({ id = 'dx-search', shortcut = false, onNavigate,
         className="dx-search-input"
         type="text"
         role="combobox"
-        aria-label="Search the docs"
+        aria-label={ t('Search the docs') }
         aria-autocomplete="list"
         aria-expanded={ expanded }
         aria-controls={ listId }
         aria-activedescendant={ expanded && results[active] ? optionId(active) : undefined }
-        placeholder="Search components, themes, guides"
+        placeholder={ t('Search components, themes, guides') }
         autoComplete="off"
         spellCheck="false"
         value={ query }
@@ -146,11 +147,11 @@ export default function Search({ id = 'dx-search', shortcut = false, onNavigate,
       { shortcut && !query && <Kbd className="dx-search-kbd" keys={ [MAC ? '⌘' : 'Ctrl', 'K'] } aria-hidden="true" /> }
       { query ? (
         // mousedown keeps the field's focus, so the list does not flicker shut; the click clears and stays in the field.
-        <button type="button" className="dx-search-clear" aria-label="Clear search" onMouseDown={ (e) => e.preventDefault() } onClick={ () => { setQuery(''); setActive(0); input.current.focus(); } }>
+        <button type="button" className="dx-search-clear" aria-label={ t('Clear search') } onMouseDown={ (e) => e.preventDefault() } onClick={ () => { setQuery(''); setActive(0); input.current.focus(); } }>
           <Icon name="close" />
         </button>
       ) : null }
-      <ul id={ listId } className="dx-search-list" role="listbox" aria-label="Pages" hidden={ !expanded }>
+      <ul id={ listId } className="dx-search-list" role="listbox" aria-label={ t('Pages') } hidden={ !expanded }>
         { results.map((page, i) => (
           <li
             key={ page.href }

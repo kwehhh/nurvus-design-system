@@ -440,11 +440,21 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   // Above the drawer (30), so the menu button's tooltip isn't cut off by it.
   .dx-header { padding: 0 12px; display: flex; z-index: 35; }
   .dx-header-tools { margin-left: auto; }
+  // The language button is the globe alone here: the code and the chevron give their room to the site's name. The
+  // menu still names every language and checks the one in use, and the button's name says it to a screen reader.
+  .dx-language .language-switcher-globe > [aria-hidden="true"],
+  .dx-language .dropdown-chevron { display: none; }
   .dx-search-header { display: none; }
   .dx-search-drawer { display: flex; }
   .nv-version-link { display: none; }
   .dx-layout { grid-template-columns: minmax(0, 1fr); }
   .dx-main { padding: var(--space--16) var(--space--16) var(--space--48); }
+}
+
+// The narrowest phones (320): the header holds the menu button, the name, the language and the theme; the link to the
+// source gives its room to them (the name and the language button met without it).
+@media (max-width: 359.98px) {
+  .dx-header-tools .nv-icon-link { display: none; }
 }
 
 // The page's own frame on a phone (under 640, src/phone.ts): 8 all round (Spacing › On a Phone).

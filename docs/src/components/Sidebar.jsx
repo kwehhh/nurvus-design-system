@@ -3,6 +3,7 @@ import { Menu, Sidebar as NurvusSidebar } from '@nurvus/ui';
 import { navSections } from '../nav';
 import { matchKeyword } from '../lib/keywords';
 import Search from './Search';
+import { getLang, t } from '../i18n';
 
 /** A nav item in Menu's shape; a group (Components › Overlays) keeps its own items, so Menu nests it. */
 const menuItem = (item) => ({
@@ -38,7 +39,7 @@ const menuSections = (framework) => navSections(framework).map((s) => ({
 }));
 
 /**
- * Every section and page, drawn by @nurvus/ui's own Menu (sections open and
+ * Every section and page, drawn by @nurvus/ui's own Menu (sections start folded but the current page's, open and
  * close, stay as the reader left them until a reload (nothing is saved
  * between visits, see index.html), and the arrow keys move through
  * them), in @nurvus/ui's own Sidebar: on a desktop it slides shut whole (the
@@ -85,7 +86,8 @@ function useCurrentInSight(current, open) {
 }
 
 export default function Sidebar({ current, framework, open, animate, query = '', onClose, onNavigate }) {
-  const sections = React.useMemo(() => menuSections(framework), [framework]);
+  const lang = getLang();
+  const sections = React.useMemo(() => menuSections(framework), [framework, lang]); // eslint-disable-line react-hooks/exhaustive-deps
   const typed = query;
   const q = typed.trim().toLowerCase();
   const found = React.useMemo(() => (q ? keepSections(sections, q) : null), [sections, q]);
@@ -94,7 +96,7 @@ export default function Sidebar({ current, framework, open, animate, query = '',
     <NurvusSidebar
       id="dx-sidebar"
       className="dx-sidebar"
-      label="Pages"
+      label={ t('Pages') }
       open={ open }
       animate={ animate }
       top="var(--dx-header-h)"
@@ -102,7 +104,7 @@ export default function Sidebar({ current, framework, open, animate, query = '',
     >
       <div className="dx-sidebar-body">
         <Search id="dx-search-drawer" className="dx-search-drawer" onNavigate={ onNavigate } inDrawer />
-        <p className="dx-nav-none" role="status">{ found && !found.length ? `No page is called “${typed.trim()}”.` : '' }</p>
+        <p className="dx-nav-none" role="status">{ found && !found.length ? t('No page is called “{q}”.', { q: typed.trim() }) : '' }</p>
         { found && found.length ? (
           <Menu
             id="dx-nav-found"
@@ -115,7 +117,10 @@ export default function Sidebar({ current, framework, open, animate, query = '',
         <div hidden={ Boolean(found) }>
           <Menu
             id="dx-nav"
-            label="Pages"
+            label={ t('Pages') }
+            // Every section starts folded but the one the page is in: the menu is seven names to choose from, not
+            // a hundred rows to scroll, and the page's own place is open and in sight (useCurrentInSight).
+            defaultOpen={ false }
             sections={ sections }
             current={ current }
             onNavigate={ () => { if (onNavigate) onNavigate(); } }

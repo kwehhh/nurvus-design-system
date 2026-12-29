@@ -1,4 +1,5 @@
 import React from 'react';
+import { t } from '../i18n';
 import { Tag } from '@nurvus/ui';
 import { components } from 'virtual:nurvus-docs';
 import { foundBy, calledHref } from '../lib/keywords';
@@ -17,7 +18,7 @@ export default function AlsoCalled({ name, keywords }) {
   const id = `called-${name}`;
   return (
     <div className="dx-called">
-      <span className="dx-called-title" id={ id }>Also called</span>
+      <span className="dx-called-title" id={ id }>{ t('Also called') }</span>
       <ul className="dx-called-tags" aria-labelledby={ id }>
         { keywords.map((keyword) => {
           const count = countCalled(keyword);
