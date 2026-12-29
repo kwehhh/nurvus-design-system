@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { AnchorItem, AnchorPin, AnchorRail, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorFill, anchorDot, anchorCounts, anchorActive, anchorWhere, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../anchor';
+import { AnchorItem, AnchorPin, AnchorRail, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorAtEnd, anchorFill, anchorDot, anchorCounts, anchorActive, anchorWhere, anchorEnds, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../anchor';
 import Icon from './Icon';
 import { spawn, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
@@ -62,11 +62,13 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
     // Where the reading is (anchorWhere), and where it was when a row was picked.
     let where = fixed;
     let from = 0;
+    // The scrolling's two ends ([lead, tail], anchorEnds): the marker starts on the rail's first dot and ends on its last.
+    let ends: [number, number] = [1, 0];
     const follows = progress || marker === 'dot';
     const under = counts ? anchorCounts(levels) : null;
     let pin: AnchorPin | null = null;
     const links: HTMLElement[] = [];
-    const alongOf = (i: number) => (controlled || !follows ? anchorAlong(rail, i) : anchorAlong(rail, Math.floor(where), where % 1));
+    const alongOf = (i: number) => (controlled || !follows ? anchorAlong(rail, i) : anchorAlong(rail, Math.floor(where), where % 1, ends));
     const css = (d: { dasharray: string; dashoffset: number }) => ({ 'stroke-dasharray': d.dasharray, 'stroke-dashoffset': String(d.dashoffset) });
     const dashOf = (i: number) => css(marker === 'dot' ? anchorDot(rail, alongOf(i)) : anchorDash(rail, i));
     const fillOf = (i: number) => css(anchorFill(rail, alongOf(i)));
@@ -80,6 +82,8 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
       thumb.style.setProperty('stroke-dasharray', d['stroke-dasharray']);
       thumb.style.setProperty('stroke-dashoffset', d['stroke-dashoffset']);
       if (fill) { const f = fillOf(i); fill.style.setProperty('stroke-dasharray', f['stroke-dasharray']); fill.style.setProperty('stroke-dashoffset', f['stroke-dashoffset']); }
+      // The rail's last dot is lit once the reading is on it (the very end of the scrolling).
+      if (caps[1]) { if (follows && anchorAtEnd(rail, alongOf(i))) caps[1].setAttribute('data-end', 'true'); else caps[1].removeAttribute('data-end'); }
       links.forEach((link, k) => {
         link.setAttribute('data-active', String(k === i));
         if (k === i) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
@@ -94,7 +98,9 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
       style: { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` },
       'aria-hidden': true,
       focusable: 'false',
-      children: [track, fill, thumb, ...caps],
+      // As React draws it: what has been read (the fill and the rail's first dot) as one group, the marker last so it
+      // covers a dot it is on.
+      children: [track, fill ? spawn<any>({ tag: 'g', namespace: SVG, className: 'anchor-read', children: [fill, caps[0]] }) : null, ...(fill ? caps.slice(1) : caps), thumb],
     });
     const list = spawn<HTMLElement>({
       tag: 'ul',
@@ -175,7 +181,9 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
           const next = kept >= 0 ? kept : anchorActive(items, offset, root());
           const was = where;
           if (follows) where = anchorWhere(items, offset, root(), kept, from);
-          if (next !== at || where !== was) mark(next);
+          const ended = ends;
+          if (follows) ends = anchorEnds(items, offset, root());
+          if (next !== at || where !== was || ends[0] !== ended[0] || ends[1] !== ended[1]) mark(next);
         });
       };
       pin = anchorPin(update);

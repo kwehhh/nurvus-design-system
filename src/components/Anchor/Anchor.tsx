@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
-import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorFill, anchorDot, anchorCounts, anchorActive, anchorWhere, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../../anchor';
+import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorAtEnd, anchorFill, anchorDot, anchorCounts, anchorActive, anchorWhere, anchorEnds, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../../anchor';
 import './Anchor.scss';
 
 export type { AnchorItem };
@@ -78,6 +78,8 @@ export default function Anchor({
   const [where, setWhere] = React.useState(0);
   const whereNow = React.useRef(0);
   whereNow.current = where;
+  // The scrolling's two ends ([lead, tail], anchorEnds): the marker starts on the rail's first dot and ends on its last.
+  const [ends, setEnds] = React.useState<[number, number]>([1, 0]);
   // Where it was when a row was picked: the dot keeps pace with the scroll to that row from there.
   const from = React.useRef(0);
   const follows = progress || marker === 'dot';
@@ -88,7 +90,7 @@ export default function Anchor({
   const listRef = React.useRef<HTMLUListElement>(null);
   const [rows, setRows] = React.useState<[number, number][] | null>(null);
   const rail = anchorRail(items.map((item) => item.level || 1), rows);
-  const along = controlled || !follows ? anchorAlong(rail, at) : anchorAlong(rail, Math.floor(where), where % 1);
+  const along = controlled || !follows ? anchorAlong(rail, at) : anchorAlong(rail, Math.floor(where), where % 1, ends);
   const dash = marker === 'dot' ? anchorDot(rail, along) : anchorDash(rail, at);
   const fill = anchorFill(rail, along);
   const under = counts ? anchorCounts(items.map((item) => item.level || 1)) : null;
@@ -114,7 +116,7 @@ export default function Anchor({
     if (controlled || typeof window === 'undefined') return undefined;
     const root = rootOf(scrollRoot);
     let frame = 0;
-    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const kept = pins.get(); const next = kept >= 0 ? kept : anchorActive(list.current, offset, root); setSpied(next); if (follows) setWhere(anchorWhere(list.current, offset, root, kept, from.current)); }); };
+    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const kept = pins.get(); const next = kept >= 0 ? kept : anchorActive(list.current, offset, root); setSpied(next); if (follows) setWhere(anchorWhere(list.current, offset, root, kept, from.current)); if (follows) { const e = anchorEnds(list.current, offset, root); setEnds((was) => (was[0] === e[0] && was[1] === e[1] ? was : e)); } }); };
     const pins = anchorPin(update);
     pin.current = pins;
     update();
@@ -143,10 +145,17 @@ export default function Anchor({
       <div className="anchor-body">
         <svg className="anchor-rail" viewBox={ `0 0 ${rail.width} ${rail.height}` } style={ { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` } } aria-hidden="true" focusable="false">
           <path className="anchor-track" d={ rail.d } />
-          { progress ? <path className="anchor-fill" d={ rail.d } style={ { strokeDasharray: fill.dasharray, strokeDashoffset: fill.dashoffset } } /> : null }
+          { /* What has been read: the fill and, with it, the dot the rail starts from (one group, so where they overlap is not darker). */ }
+          { progress ? (
+            <g className="anchor-read">
+              <path className="anchor-fill" d={ rail.d } style={ { strokeDasharray: fill.dasharray, strokeDashoffset: fill.dashoffset } } />
+              { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } /> }
+            </g>
+          ) : null }
+          { items.length > 0 && !progress && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } /> }
+          { items.length > 0 && <circle className="anchor-cap" data-end={ follows && anchorAtEnd(rail, along) ? 'true' : undefined } cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } /> }
+          { /* The marker last, so it covers a dot it is on (the rail's first at the very start, its last at the very end). */ }
           <path className="anchor-thumb" d={ rail.d } style={ { strokeDasharray: dash.dasharray, strokeDashoffset: dash.dashoffset } } />
-          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } /> }
-          { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } /> }
         </svg>
         <ul className="anchor-list" ref={ listRef }>
           { items.map((item, i) => (

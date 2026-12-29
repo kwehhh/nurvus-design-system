@@ -33,10 +33,12 @@
 
   .anchor-track { stroke: var(--nv-border-strong); stroke-width: 1; }
 
-  // A dot where the line starts and one where it ends, in the line's own colour always: never lit, the first or last
-  // row being read or not. The short bar beside the row says which section is being read, and an accent dot beside it
-  // reads as a second marker and confuses it.
+  // A dot where the line starts and one where it ends, in the line's own colour. With the short bar they are never lit:
+  // the bar beside the row says which section is being read, and an accent dot beside it reads as a second marker.
+  // Where the rail follows the scrolling (progress, marker="dot") they are the two ends of the way: the first is part of
+  // what has been read (.anchor-read, below), and the last is lit once the reading is on it, at the very end.
   .anchor-cap { fill: var(--nv-border-strong); }
+  .anchor-cap[data-end="true"] { fill: var(--nv-accent); }
 
   // The highlight: the same path, a short bar (14, 3 wide) beside the row being read, sliding along the rail, not the
   // row's whole stretch of it.
@@ -53,9 +55,13 @@
   .anchor-fill {
     stroke: var(--nv-accent);
     stroke-width: 2;
-    opacity: 0.55;
     transition: stroke-dasharray 0.12s linear;
   }
+
+  // What has been read, as one layer: the fill and the dot the rail starts from, in the same quiet accent, so the dot
+  // matches the line that leaves it (one opacity for the group: where the two overlap is not darker).
+  .anchor-read { opacity: 0.55; }
+  .anchor-read .anchor-cap { fill: var(--nv-accent); }
 
   &[data-progress="true"] .anchor-thumb { transition: stroke-dasharray 0.12s linear, stroke-dashoffset 0.12s linear; }
 

@@ -16,7 +16,7 @@
 import { type AnchorItem, anchorTarget } from './anchorRail';
 
 export type { AnchorItem, AnchorRail } from './anchorRail';
-export { ANCHOR_ROW, ANCHOR_GAP, ANCHOR_BAR, ANCHOR_INDENT, ANCHOR_CAP, ANCHOR_DOT, anchorRows, anchorRowsDiffer, anchorRail, anchorDash, anchorAlong, anchorFill, anchorDot, anchorCounts, anchorTarget } from './anchorRail';
+export { ANCHOR_ROW, ANCHOR_GAP, ANCHOR_BAR, ANCHOR_INDENT, ANCHOR_CAP, ANCHOR_DOT, anchorRows, anchorRowsDiffer, anchorRail, anchorDash, anchorAlong, anchorAtEnd, anchorFill, anchorDot, anchorCounts, anchorTarget } from './anchorRail';
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -70,6 +70,28 @@ export function anchorPart(items: AnchorItem[], at: number, offset: number, scro
   const a = here.getBoundingClientRect().top - top; const b = next.getBoundingClientRect().top - top;
   if (b <= a || a > offset) return 0;
   return Math.min(1, Math.max(0, Math.round(((offset - a) / (b - a)) * 200) / 200));
+}
+
+/**
+ * The scrolling's two ends, for the rail's two dots: [lead, tail], each 0 to 1. lead: from the very start of the
+ * scroll area (0) to the first section's heading reaching `offset` (1). tail: from the last section's heading
+ * reaching `offset` (0) to the end of the scroll area (1). A scroll area with nothing to scroll has no ends to
+ * follow: [1, 0], the marker beside its row.
+ */
+export function anchorEnds(items: AnchorItem[], offset: number, scrollRoot?: Element | null): [number, number] {
+  const el = (i: number) => { const id = items[i] ? anchorTarget(items[i].href) : null; return id ? document.getElementById(id) : null; };
+  const top = scrollRoot ? scrollRoot.getBoundingClientRect().top : 0;
+  const at = scrollRoot ? scrollRoot.scrollTop : window.scrollY;
+  const max = scrollRoot ? scrollRoot.scrollHeight - scrollRoot.clientHeight : document.documentElement.scrollHeight - window.innerHeight;
+  if (max <= 2) return [1, 0];
+  const left = Math.max(0, max - at);
+  const step = (v: number) => Math.min(1, Math.max(0, Math.round(v * 200) / 200));
+  const first = el(0); const last = el(items.length - 1);
+  const toGo = first ? first.getBoundingClientRect().top - top - offset : 0;
+  const lead = toGo <= 0 ? 1 : at <= 0 ? 0 : step(at / (at + toGo));
+  const past = last ? offset - (last.getBoundingClientRect().top - top) : 0;
+  const tail = left <= 2 ? 1 : past <= 0 ? 0 : step(past / (past + left));
+  return [lead, tail];
 }
 
 /**

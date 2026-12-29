@@ -123,14 +123,25 @@ export const ANCHOR_DOT = 8;
 
 /**
  * How far along the rail the reading is: the middle of row `at`, and `part` (0 to 1) of the way on to the next row's
- * middle (how much of that section has gone by).
+ * middle (how much of that section has gone by). With `ends` (anchorEnds: [lead, tail], each 0 to 1) the rail's two
+ * ends are part of the way: at the very start of the scrolling the reading is on the rail's first dot and comes down
+ * to the first row as the first section arrives (lead), and after the last row it goes on to the rail's last dot,
+ * reaching it as the scrolling ends (tail). So the marker starts on the start dot and finishes on the end dot.
  */
-export function anchorAlong(rail: AnchorRail, at: number, part: number = 0): number {
+export function anchorAlong(rail: AnchorRail, at: number, part: number = 0, ends?: [number, number]): number {
   const a = rail.mids[at];
   if (a === undefined) return 0;
   const b = rail.mids[at + 1];
-  return round(b === undefined ? a : a + (b - a) * Math.min(1, Math.max(0, part)));
+  const unit = (v: number) => Math.min(1, Math.max(0, v));
+  if (ends) {
+    if (b === undefined && ends[1] > 0) return round(a + (rail.length - a) * unit(ends[1]));
+    if (at === 0 && !part && ends[0] < 1) return round(a * unit(ends[0]));
+  }
+  return round(b === undefined ? a : a + (b - a) * unit(part));
 }
+
+/** Whether the reading is at the rail's very end (its last dot): the end dot is lit there. */
+export const anchorAtEnd = (rail: AnchorRail, along: number): boolean => rail.length > 0 && along >= rail.length - 0.5;
 
 /** The dash that fills the rail from its start to `along` (`progress`). */
 export const anchorFill = (rail: AnchorRail, along: number): { dasharray: string; dashoffset: number } => ({ dasharray: `${round(Math.max(0, along))} ${round(rail.length + 1)}`, dashoffset: 0 });
