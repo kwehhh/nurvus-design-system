@@ -61,7 +61,7 @@ export default function ComponentPage({ component }) {
   const [title, ...captionLines] = lead ? parts[first].markdown.split('\n') : [];
   const caption = captionLines.join('\n').trim();
   // The .md's own opening line when it gives one (`<!-- lede: … -->`, the docs plugin); else the docblock's first sentence.
-  const local = localDescription(component.name, component.description);
+  const local = localDescription(component.name, component.description, component.lede);
   const [first1, rest] = local || splitLede(component.description);
   const lede = local ? first1 : component.lede || first1;
   const HeroExtra = HERO_EXTRAS[component.name];

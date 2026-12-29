@@ -1,0 +1,511 @@
+{
+  "description": {
+    "en": "A button. Any other prop (onClick, disabled, aria-*) goes on the `<button>`, and a ref reaches it too. Its content is a row, 8 apart: a leading icon, the label, and a Badge if it counts something (\"In progress 4\").",
+    "enLede": "A button is an action the person takes, there and then: save, send, add, open a dialog. Reach for `primary` for the one thing to do next, `secondary` for what sits beside it and `ghost` for a small action among words; to take the person to another page, use a [Link](#/Components/Link), which navigates where a button acts.",
+    "ja": {
+      "lede": "ボタンは、その場ですぐに行う操作です。保存、送信、追加、ダイアログを開くなど。次に行う 1 つの操作には `primary`、その隣に置く操作には `secondary`、文章の中の小さな操作には `ghost` を使ってください。別のページへ移動させるには [Link](#/Components/Link) を使います。ボタンは操作を行い、リンクは移動します。",
+      "rest": "その他のプロパティ（onClick、disabled、aria-*）は `<button>` に渡され、ref もそこに届きます。中身は 8 間隔の 1 行です。先頭のアイコン、ラベル、そして何かを数える場合は Badge（「In progress 4」）。"
+    },
+    "tr": {
+      "lede": "Buton, kişinin o anda yaptığı bir eylemdir: kaydetmek, göndermek, eklemek, bir iletişim kutusu açmak. Sıradaki tek iş için `primary`, onun yanında duran için `secondary`, sözcükler arasındaki küçük bir eylem için `ghost` kullanın; kişiyi başka bir sayfaya götürmek için bir [Link](#/Components/Link) kullanın: buton bir iş yapar, bağlantı ise bir yere götürür.",
+      "rest": "Diğer tüm özellikler (onClick, disabled, aria-*) `<button>` öğesine gider, ref de ona ulaşır. İçeriği 8 aralıklı bir satırdır: baştaki simge, etiket ve bir şey sayıyorsa bir Badge (\"In progress 4\")."
+    },
+    "ru": {
+      "lede": "Кнопка — это действие, которое человек совершает здесь и сейчас: сохранить, отправить, добавить, открыть диалог. Используйте `primary` для главного следующего действия, `secondary` — для того, что стоит рядом с ним, и `ghost` — для небольшого действия среди текста; чтобы перевести человека на другую страницу, используйте [Link](#/Components/Link): ссылка ведёт на страницу, а кнопка выполняет действие.",
+      "rest": "Любое другое свойство (onClick, disabled, aria-*) передаётся элементу `<button>`, ref тоже указывает на него. Содержимое — строка с промежутком 8: значок в начале, подпись и Badge, если кнопка что-то считает («In progress 4»)."
+    },
+    "zh": {
+      "lede": "按钮是用户当场执行的操作：保存、发送、添加、打开对话框。下一步要做的那一件事用 `primary`，它旁边的操作用 `secondary`，文字中的小操作用 `ghost`；要把用户带到另一个页面，请使用 [Link](#/Components/Link)：链接用于跳转，按钮用于执行操作。",
+      "rest": "其他任何属性（onClick、disabled、aria-*）都会传给 `<button>`，ref 也指向它。内容是一行，间距为 8：前置图标、标签，以及在需要计数时的 Badge（“In progress 4”）。"
+    },
+    "pt": {
+      "lede": "Um botão é uma ação que a pessoa executa ali, na hora: salvar, enviar, adicionar, abrir um diálogo. Use `primary` para a única coisa a fazer em seguida, `secondary` para o que fica ao lado dela e `ghost` para uma ação pequena em meio ao texto; para levar a pessoa a outra página, use um [Link](#/Components/Link), que navega onde um botão age.",
+      "rest": "Qualquer outra prop (onClick, disabled, aria-*) vai para o `<button>`, e uma ref também chega a ele. Seu conteúdo é uma linha com 8 de espaço: um ícone à frente, o rótulo e um Badge se ele contar algo (\"In progress 4\")."
+    }
+  },
+  "sections": {
+    "Every Type, with Icons and States": {
+      "en": "What a Button can be, at a glance: each type, a ghost's tones, an icon before the words or alone, the five sizes, and how one looks disabled, working and with a count. Each has a section of its own below, with when to use it.",
+      "ja": {
+        "title": "すべてのタイプ、アイコンと状態",
+        "text": "Button がどんな姿になれるかをひと目で示します。各タイプ、ghost のトーン、文字の前または単独のアイコン、5 つのサイズ、そして無効、処理中、件数付きの見た目です。それぞれについて、使いどころとともに下に専用のセクションがあります。"
+      },
+      "tr": {
+        "title": "Her Tür, Simgeler ve Durumlarla",
+        "text": "Bir Button'ın neler olabileceği, bir bakışta: her tür, bir ghost'un tonları, yazıdan önce ya da tek başına bir simge, beş boyut ve devre dışıyken, çalışırken ve bir sayıyla nasıl göründüğü. Her birinin aşağıda, ne zaman kullanılacağını da anlatan kendi bölümü var."
+      },
+      "ru": {
+        "title": "Все типы, с иконками и состояниями",
+        "text": "Какой может быть Button, с одного взгляда: каждый тип, тона ghost, иконка перед текстом или одна, пять размеров и то, как кнопка выглядит отключённой, в работе и со счётчиком. Ниже у каждого варианта есть свой раздел, где сказано, когда его использовать."
+      },
+      "zh": {
+        "title": "所有类型，含图标与状态",
+        "text": "Button 可以是什么样子，一目了然：每种类型、ghost 的各种色调、位于文字前或单独使用的图标、五种尺寸，以及禁用、处理中和带计数时的样子。下面每一项都有自己的章节，并说明何时使用。"
+      },
+      "pt": {
+        "title": "Todos os Tipos, com Ícones e Estados",
+        "text": "O que um Button pode ser, de relance: cada tipo, os tons de um ghost, um ícone antes do texto ou sozinho, os cinco tamanhos e como ele fica desativado, trabalhando e com uma contagem. Cada um tem a própria seção abaixo, com quando usá-lo."
+      }
+    },
+    "Sizes, and When to Use Each": {
+      "en": "The five sizes side by side, each with its height and where it goes. The words are 16px on extra-large and large and 14px below (12 on mini), all at 500. The words set the width, with 16px at each side for extra-large and large, then 14, 12 and 10, so a button narrows as it shortens (a round one takes half its height: Round, below); the corners are 12px down to medium, then 10 and 8; the numbers are in `metrics.json`.\n\n**Drawn and measured.** The five again, on one floor, every number read from the buttons as this page draws them, and the sentences under each drawing too: change a size in `metrics.json` and the drawings change with it. They are drawn as `secondary`, so the marks read in every theme; every type has these sizes. Switch the shape to set a round button's sides, half its height, beside the default's.\n\n<!-- figure button-sizes-side-by-side -->\n\n**On top of each other.** The same five as outlines, centred on one point, so each size shows as a ring around the one under it: a step taller, a little wider at each end, and wider again where its words and its icon step up. Under them, what each step adds.\n\n<!-- figure button-sizes-on-top -->\n\n**Where a button's width comes from.** Its height is its size's; its width is what it holds, left to right: a side, the icon, the gap, the words, the other side. So two buttons of one size differ only by their words, and a longer label makes a button wider, never taller.\n\n<!-- figure button-width-parts -->",
+      "ja": {
+        "title": "サイズと使い分け",
+        "text": "5 つのサイズを並べ、それぞれの高さと使う場所を示します。文字は extra-large と large で 16px、それより下は 14px（mini は 12）で、太さはすべて 500 です。幅は文字で決まり、左右の余白は extra-large と large で 16px、以下 14、12、10 なので、ボタンは低くなるほど幅も狭くなります（丸いボタンは高さの半分を取ります。下の「丸型」を参照）。角の丸みは medium まで 12px、その下は 10 と 8 です。数値は `metrics.json` にあります。\n\n**描いて、測る。** 同じ 5 つを 1 本の床の上に並べました。数値はすべて、このページが描いたボタンから読み取ったもので、各図の下の文も同じです。`metrics.json` でサイズを変えれば、図も一緒に変わります。目盛りがどのテーマでも読めるように `secondary` で描いていますが、どのタイプにもこれらのサイズがあります。形を切り替えると、高さの半分になる丸いボタンの左右を、既定のものと並べて確認できます。\n\n<!-- figure button-sizes-side-by-side -->\n\n**重ねて見る。** 同じ 5 つを輪郭線にして 1 点を中心に重ねたもので、各サイズがひとつ下のサイズを囲む輪として見えます。一段高く、両端で少し広く、文字とアイコンが大きくなるところでさらに広くなります。その下に、各段階で増える分を示します。\n\n<!-- figure button-sizes-on-top -->\n\n**ボタンの幅はどこから来るか。** 高さはサイズで決まり、幅は中身で決まります。左から順に、余白、アイコン、すき間、文字、反対側の余白です。そのため同じサイズの 2 つのボタンの違いは文字だけで、ラベルが長くなるとボタンは広くなりますが、高くなることはありません。\n\n<!-- figure button-width-parts -->"
+      },
+      "tr": {
+        "title": "Boyutlar ve Hangisi Ne Zaman",
+        "text": "Beş boyut yan yana; her biri yüksekliği ve kullanıldığı yerle. Yazı extra-large ve large'da 16px, altındakilerde 14px'tir (mini'de 12), hepsi 500 kalınlıkta. Genişliği yazı belirler; extra-large ve large'da her yanda 16px, sonra 14, 12 ve 10 vardır, yani bir düğme kısaldıkça daralır (yuvarlak olan yüksekliğinin yarısını alır: aşağıda, Yuvarlak). Köşeler medium'a kadar 12px, sonra 10 ve 8'dir; sayılar `metrics.json` içindedir.\n\n**Çizildi ve ölçüldü.** Aynı beşi, tek bir zeminde; her sayı, bu sayfanın çizdiği düğmelerden okunur, her çizimin altındaki cümleler de öyle: `metrics.json` içinde bir boyutu değiştirin, çizimler de onunla değişir. İşaretler her temada okunsun diye `secondary` olarak çizilirler; her türde bu boyutlar vardır. Yuvarlak bir düğmenin yüksekliğinin yarısı kadar olan yanlarını varsayılanınkilerin yanına koymak için biçimi değiştirin.\n\n<!-- figure button-sizes-side-by-side -->\n\n**Üst üste.** Aynı beşi, tek bir noktaya ortalanmış dış çizgiler olarak; böylece her boyut, altındakinin çevresinde bir halka gibi görünür: bir basamak daha yüksek, her uçta biraz daha geniş, yazısının ve simgesinin büyüdüğü yerde bir kez daha geniş. Altlarında, her basamağın ne eklediği.\n\n<!-- figure button-sizes-on-top -->\n\n**Bir düğmenin genişliği nereden gelir.** Yüksekliği boyutununkidir; genişliği ise içindekilerdir, soldan sağa: bir yan, simge, boşluk, yazı, öteki yan. Yani aynı boyuttaki iki düğme yalnızca yazılarıyla ayrılır; daha uzun bir etiket düğmeyi genişletir, asla yükseltmez.\n\n<!-- figure button-width-parts -->"
+      },
+      "ru": {
+        "title": "Размеры и когда какой использовать",
+        "text": "Пять размеров рядом, у каждого указаны высота и место применения. Текст — 16px у extra-large и large и 14px ниже (12 у mini), везде с насыщенностью 500. Ширину задаёт текст: по 16px с каждой стороны у extra-large и large, затем 14, 12 и 10, так что кнопка сужается, становясь ниже (круглая берёт половину своей высоты: см. «Круглая» ниже); скругление углов — 12px вплоть до medium, затем 10 и 8; числа лежат в `metrics.json`.\n\n**Нарисовано и измерено.** Те же пять, на одной линии пола; каждое число считано с кнопок в том виде, в каком их рисует эта страница, и предложения под каждым рисунком тоже: измените размер в `metrics.json`, и рисунки изменятся вместе с ним. Они нарисованы как `secondary`, чтобы отметки читались в любой теме; эти размеры есть у каждого типа. Переключите форму, чтобы поставить боковые отступы круглой кнопки, равные половине её высоты, рядом с отступами обычной.\n\n<!-- figure button-sizes-side-by-side -->\n\n**Друг на друге.** Те же пять в виде контуров с центром в одной точке, так что каждый размер виден как кольцо вокруг предыдущего: на ступень выше, чуть шире с каждого края и ещё шире там, где становятся крупнее текст и иконка. Под ними — что добавляет каждая ступень.\n\n<!-- figure button-sizes-on-top -->\n\n**Откуда берётся ширина кнопки.** Высота задана размером; ширина — это то, что в кнопке есть, слева направо: боковой отступ, иконка, промежуток, текст, второй боковой отступ. Поэтому две кнопки одного размера различаются только текстом, а более длинная надпись делает кнопку шире, но никогда не выше.\n\n<!-- figure button-width-parts -->"
+      },
+      "zh": {
+        "title": "尺寸及各自的用途",
+        "text": "五种尺寸并排展示，每种都标有高度和使用位置。文字在 extra-large 和 large 上为 16px，更小的尺寸为 14px（mini 为 12），字重均为 500。宽度由文字决定，extra-large 和 large 两侧各留 16px，之后依次为 14、12 和 10，因此按钮越矮也越窄（圆形按钮的两侧取其高度的一半：见下方的“圆形”）；圆角到 medium 为止都是 12px，之后是 10 和 8；这些数值在 `metrics.json` 中。\n\n**绘制并测量。** 还是这五种，放在同一条基线上，每个数值都是从本页绘制出的按钮上读取的，每张图下方的句子也是如此：在 `metrics.json` 中修改某个尺寸，图也会随之改变。它们以 `secondary` 绘制，这样标记在每个主题下都清晰可读；每种类型都有这些尺寸。切换形状，可以把圆形按钮的两侧（高度的一半）与默认形状的两侧放在一起比较。\n\n<!-- figure button-sizes-side-by-side -->\n\n**叠在一起。** 同样的五种以轮廓线呈现，以同一点为中心，因此每个尺寸都像一个环，围在比它小一号的尺寸外面：高一级，两端各宽一点，在文字和图标变大的地方再宽一些。它们下方是每一级增加的量。\n\n<!-- figure button-sizes-on-top -->\n\n**按钮的宽度从何而来。** 高度由尺寸决定；宽度则是它所容纳的内容，从左到右：一侧的边距、图标、间隙、文字、另一侧的边距。因此同一尺寸的两个按钮只在文字上有差别，标签更长会让按钮变宽，但绝不会变高。\n\n<!-- figure button-width-parts -->"
+      },
+      "pt": {
+        "title": "Tamanhos e Quando Usar Cada Um",
+        "text": "Os cinco tamanhos lado a lado, cada um com sua altura e onde é usado. O texto tem 16px no extra-large e no large e 14px abaixo deles (12 no mini), sempre com peso 500. O texto define a largura, com 16px de cada lado no extra-large e no large, depois 14, 12 e 10, então um botão fica mais estreito à medida que fica mais baixo (um redondo usa metade da própria altura: Redondo, abaixo); os cantos são de 12px até o medium, depois 10 e 8; os números estão em `metrics.json`.\n\n**Desenhados e medidos.** Os cinco de novo, sobre um mesmo piso, com cada número lido dos botões tal como esta página os desenha, e as frases sob cada desenho também: mude um tamanho em `metrics.json` e os desenhos mudam junto. Eles são desenhados como `secondary`, para que as marcas sejam legíveis em qualquer tema; todo tipo tem esses tamanhos. Troque a forma para colocar as laterais de um botão redondo, metade da altura dele, ao lado das do padrão.\n\n<!-- figure button-sizes-side-by-side -->\n\n**Um sobre o outro.** Os mesmos cinco como contornos, centralizados em um ponto, de modo que cada tamanho aparece como um anel em volta do que está abaixo dele: um degrau mais alto, um pouco mais largo em cada ponta e mais largo ainda onde o texto e o ícone aumentam. Abaixo deles, o que cada degrau acrescenta.\n\n<!-- figure button-sizes-on-top -->\n\n**De onde vem a largura de um botão.** A altura é a do tamanho; a largura é o que ele contém, da esquerda para a direita: uma lateral, o ícone, o espaço, o texto, a outra lateral. Assim, dois botões de um mesmo tamanho diferem apenas no texto, e um rótulo mais longo deixa o botão mais largo, nunca mais alto.\n\n<!-- figure button-width-parts -->"
+      }
+    },
+    "Primary": {
+      "en": "The one thing to do next, filled with the accent: one per view or section. Each size, then disabled.",
+      "ja": {
+        "title": "プライマリ",
+        "text": "次にすべきただ 1 つのことで、アクセントで塗られます。1 つのビューまたはセクションにつき 1 つです。各サイズ、続いて無効の状態です。"
+      },
+      "tr": {
+        "title": "Birincil",
+        "text": "Sırada yapılacak tek şey; vurgu rengiyle doldurulur: her görünümde ya da bölümde bir tane. Her boyut, sonra devre dışı hali."
+      },
+      "ru": {
+        "title": "Основная",
+        "text": "Единственное, что нужно сделать дальше; залита акцентным цветом: одна на экран или раздел. Каждый размер, затем отключённая."
+      },
+      "zh": {
+        "title": "主要",
+        "text": "接下来要做的那一件事，以强调色填充：每个视图或区块只用一个。先是每种尺寸，然后是禁用状态。"
+      },
+      "pt": {
+        "title": "Primário",
+        "text": "A única coisa a fazer em seguida, preenchida com o destaque: um por tela ou seção. Cada tamanho, depois desativado."
+      }
+    },
+    "Primary in Ink": {
+      "en": "The primary in the text color, its words in the page's: black here, white in a dark theme (switch the theme to see it turn). Each size, then disabled; then as a page's pair, beside a secondary of its size, and with a count. Point at one, then hold it down: it steps toward its words.",
+      "ja": {
+        "title": "インク色のプライマリ",
+        "text": "テキストカラーの primary で、文字はページの色になります。ここでは黒、ダークテーマでは白です（テーマを切り替えると変わるのが見られます）。各サイズ、続いて無効の状態。次に、ページの 2 つ組として同じサイズの secondary と並べたもの、そして件数付きです。ポインターを合わせてから、押したままにしてみてください。文字の色に向かって一段変わります。"
+      },
+      "tr": {
+        "title": "Mürekkep Renginde Birincil",
+        "text": "Metin rengindeki primary; yazısı sayfanın rengindedir: burada siyah, koyu bir temada beyaz (döndüğünü görmek için temayı değiştirin). Her boyut, sonra devre dışı hali; sonra bir sayfanın ikilisi olarak, kendi boyutunda bir secondary'nin yanında ve bir sayıyla. Birinin üzerine gelin, sonra basılı tutun: yazısının rengine doğru bir basamak kayar."
+      },
+      "ru": {
+        "title": "Основная в цвете текста",
+        "text": "Кнопка primary в цвете текста, а её надпись — в цвете страницы: здесь чёрная, в тёмной теме белая (переключите тему, чтобы увидеть, как она меняется). Каждый размер, затем отключённая; затем как пара на странице, рядом с secondary того же размера, и со счётчиком. Наведите указатель на кнопку, затем зажмите её: она делает шаг к цвету своей надписи."
+      },
+      "zh": {
+        "title": "墨色主要按钮",
+        "text": "使用文本颜色的 primary，文字则用页面的颜色：这里是黑色，在深色主题中是白色（切换主题即可看到它变化）。先是每种尺寸，然后是禁用状态；接着是作为页面上的一对，与同尺寸的 secondary 并排，以及带计数的样子。将指针移到其中一个上，然后按住：它会向文字的颜色靠近一级。"
+      },
+      "pt": {
+        "title": "Primário em Tinta",
+        "text": "O primary na cor do texto, com o texto dele na cor da página: preto aqui, branco em um tema escuro (troque o tema para vê-lo mudar). Cada tamanho, depois desativado; depois como o par de uma página, ao lado de um secondary do mesmo tamanho, e com uma contagem. Aponte para um e depois mantenha-o pressionado: ele avança um passo em direção à cor do texto."
+      }
+    },
+    "Secondary": {
+      "en": "Everything else: a quiet fill of the words' own color. Each size, then disabled.",
+      "ja": {
+        "title": "セカンダリ",
+        "text": "それ以外のすべてに使います。文字自身の色による控えめな塗りです。各サイズ、続いて無効の状態です。"
+      },
+      "tr": {
+        "title": "İkincil",
+        "text": "Geri kalan her şey: yazının kendi renginden sakin bir dolgu. Her boyut, sonra devre dışı hali."
+      },
+      "ru": {
+        "title": "Вторичная",
+        "text": "Всё остальное: спокойная заливка собственным цветом надписи. Каждый размер, затем отключённая."
+      },
+      "zh": {
+        "title": "次要",
+        "text": "其余的一切：用文字自身颜色做的低调填充。先是每种尺寸，然后是禁用状态。"
+      },
+      "pt": {
+        "title": "Secundário",
+        "text": "Todo o resto: um preenchimento discreto da própria cor do texto. Cada tamanho, depois desativado."
+      }
+    },
+    "Outline": {
+      "en": "White with a field's edge (3:1 on the page), its words in the text color; in a dark theme, the raised card's color (switch the theme to see it turn). As quiet as a secondary, for equal choices side by side and for a tinted page. Each size, then disabled; two with an icon; then a sign-in's three ways in, none of them the next thing to do. Point at one, then hold it down: the text washes in at 6%, then 12%.",
+      "ja": {
+        "title": "アウトライン",
+        "text": "白地にフィールドの枠線（ページに対して 3:1）で、文字はテキストカラーです。ダークテーマでは、浮き上がったカードの色になります（テーマを切り替えると変わるのが見られます）。secondary と同じくらい控えめで、横に並ぶ対等な選択肢や、色のついたページに向いています。各サイズ、続いて無効の状態。アイコン付きが 2 つ。そしてサインインの 3 つの入り口で、どれも次にすべきことではありません。ポインターを合わせてから、押したままにしてみてください。テキストカラーが 6%、次に 12% で薄く重なります。"
+      },
+      "tr": {
+        "title": "Çerçeveli",
+        "text": "Beyaz, bir alanın kenarlığıyla (sayfada 3:1), yazısı metin renginde; koyu bir temada, yükseltilmiş kartın rengi (döndüğünü görmek için temayı değiştirin). Bir secondary kadar sakindir; yan yana duran eşit seçenekler ve renkli bir sayfa içindir. Her boyut, sonra devre dışı hali; simgeli iki tane; sonra bir oturum açma ekranının üç giriş yolu, hiçbiri sırada yapılacak şey değil. Birinin üzerine gelin, sonra basılı tutun: metin rengi önce %6, sonra %12 olarak üzerine yayılır."
+      },
+      "ru": {
+        "title": "С контуром",
+        "text": "Белая, с рамкой как у поля ввода (3:1 к странице), надпись — цвета текста; в тёмной теме — цвета приподнятой карточки (переключите тему, чтобы увидеть, как она меняется). Такая же спокойная, как secondary; для равнозначных вариантов, стоящих рядом, и для страницы с цветным фоном. Каждый размер, затем отключённая; две с иконкой; затем три способа входа в форме авторизации, ни один из которых не является следующим шагом. Наведите указатель на кнопку, затем зажмите её: цвет текста проступает на 6%, затем на 12%."
+      },
+      "zh": {
+        "title": "描边",
+        "text": "白色底，带输入框那样的边框（与页面的对比度为 3:1），文字为文本颜色；在深色主题中，则是凸起卡片的颜色（切换主题即可看到它变化）。和 secondary 一样低调，用于并排的同等选项，以及带底色的页面。先是每种尺寸，然后是禁用状态；两个带图标的；接着是登录的三种入口，其中没有一个是接下来要做的那件事。将指针移到其中一个上，然后按住：文本颜色先以 6%、再以 12% 叠加上来。"
+      },
+      "pt": {
+        "title": "Contorno",
+        "text": "Branco com a borda de um campo (3:1 sobre a página), com o texto na cor de texto; em um tema escuro, a cor do cartão elevado (troque o tema para vê-lo mudar). Tão discreto quanto um secondary, para escolhas equivalentes lado a lado e para uma página com fundo colorido. Cada tamanho, depois desativado; dois com ícone; depois as três formas de entrar de uma tela de login, nenhuma delas a próxima coisa a fazer. Aponte para um e depois mantenha-o pressionado: a cor do texto entra a 6%, depois a 12%."
+      }
+    },
+    "Ghost": {
+      "en": "No fill until the pointer is over it (its words' color at 8%) or it is pressed (14%); faded when it can't be pressed. Point at one, then hold it down.",
+      "ja": {
+        "title": "ゴースト",
+        "text": "ポインターが重なる（文字の色の 8%）か、押される（14%）まで塗りはありません。押せないときは薄く表示されます。ポインターを合わせてから、押したままにしてみてください。"
+      },
+      "tr": {
+        "title": "Hayalet",
+        "text": "İmleç üzerine gelene (yazı renginin %8'i) ya da basılana (%14) kadar dolgusu yoktur; basılamadığında soluktur. Birinin üzerine gelin, sonra basılı tutun."
+      },
+      "ru": {
+        "title": "Призрачная",
+        "text": "Без заливки, пока на ней нет указателя (цвет надписи на 8%) или пока она не нажата (14%); бледная, когда нажать нельзя. Наведите указатель на кнопку, затем зажмите её."
+      },
+      "zh": {
+        "title": "幽灵",
+        "text": "在指针移到它上面（文字颜色的 8%）或被按下（14%）之前没有填充；不能按时会变淡。将指针移到其中一个上，然后按住。"
+      },
+      "pt": {
+        "title": "Fantasma",
+        "text": "Sem preenchimento até o ponteiro estar sobre ele (a cor do texto a 8%) ou até ser pressionado (14%); esmaecido quando não pode ser pressionado. Aponte para um e depois mantenha-o pressionado."
+      }
+    },
+    "Flush": {
+      "en": "A ghost under a label or in a column of text lines up with that text when it is `flush`: the padding is still there, so the hover wash keeps its room, but it hangs outside the line (a negative margin at each side the size of the padding). Without it, the words sit one padding in from the column, which reads as a mistake. Radix Themes draws every ghost button this way ([its Button](https://www.radix-ui.com/themes/docs/components/button): \"they use a negative margin to optically align themselves against their siblings while maintaining the padding in active and hover states\"; [button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)). The design system owns the margin, so a page never writes one. Leave it off in a row of buttons, where the boxes should line up instead.\n\n**The eye lines up the drawing, not its box.** An icon alone sits in the middle of its square, so the drawing ends well inside the button's edge: a medium Close is a 20px icon in a 40px square, 10 in, and its × is drawn 4.17 inside the icon's own box (5 of the set's 24), so the × ends 14.17px short of the edge its button stands on. Under it a line and a column of text run to that edge, and the × reads as out of line. With `flush` the button is pulled out by exactly that room, so the drawn × ends on the edge. Nothing else changes: the square keeps its size, the finger its 44, and what is beside it stays where it was.\n\n- **`flush=\"end\"`** hangs it out at the end of its row (a window's Close), **`flush=\"start\"`** at the start (a Back arrow), `flush` alone on both sides.\n- **How far is worked out, not typed**: (the button's height − the icon) ÷ 2, plus the icon's own margin, from Button's `metrics.json` (`iconInk`: 2 of 24 for the set, 5 for `close`). `flushPull(size, icon)` gives the px, for a part that draws its own.\n- **Its focus ring is drawn inside its square.** 2 out, as on other buttons, it would leave the window the button now stands at the edge of.\n- **Leave it room.** The square hangs into the container's padding, so the padding must be more than the pull: 16 leaves 1.83 between the hover wash and the edge. In less than 16, do not use it.\n- **A ghost only.** A button with a box of its own lines up by its box.\n\nA [Sheet](#/Components/Sheet)'s and a [Modal](#/Components/Modal)'s Close are flush at the end, so an app never sets it there. Words keep the rule above: a ghost with words hangs out by its padding, and takes `start` and `end` too, for the last button of a row.\n\nPoint at each Reassign and each × to see the wash.",
+      "ja": {
+        "title": "端をそろえる",
+        "text": "ラベルの下やテキストの列の中にある ghost は、`flush` にするとそのテキストとそろいます。パディングは残るのでホバー時の色面の余地は保たれますが、行の外側にはみ出します（両側に、パディングと同じ大きさの負のマージン）。これがないと、文字が列からパディング 1 つ分内側に入り、間違いのように見えます。Radix Themes はすべての ghost ボタンをこのように描きます（[Radix の Button](https://www.radix-ui.com/themes/docs/components/button)：「負のマージンを使って隣の要素と視覚的にそろえつつ、アクティブとホバーの状態ではパディングを保つ」。[button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)）。マージンはデザインシステムが持つので、ページ側で書くことはありません。ボタンが並ぶ行では、箱同士をそろえるべきなので、指定しないでください。\n\n**目がそろえるのは箱ではなく、描かれた形です。** 単独のアイコンは正方形の中央に置かれるので、描かれた形はボタンの端よりかなり内側で終わります。medium の Close は 40px の正方形の中の 20px のアイコンで、10 内側にあり、その × はアイコン自身の箱の 4.17 内側（セットの 24 のうち 5）に描かれるため、× はボタンが接する端より 14.17px 手前で終わります。その下では線やテキストの列がその端まで伸びているので、× がずれて見えます。`flush` を付けると、ボタンはちょうどその分だけ外へ引き出され、描かれた × が端で終わります。ほかは何も変わりません。正方形の大きさも、指のための 44 もそのままで、隣にあるものも元の位置のままです。\n\n- **`flush=\"end\"`** は行の終わり側にはみ出させ（ウィンドウの Close）、**`flush=\"start\"`** は始まり側に（Back の矢印）、`flush` だけなら両側です。\n- **どれだけ出すかは入力せず、計算で決まります**：（ボタンの高さ − アイコン）÷ 2 に、アイコン自身の余白を足したもので、Button の `metrics.json` から求めます（`iconInk`：セットは 24 のうち 2、`close` は 5）。自前で描く部品のために、`flushPull(size, icon)` が px を返します。\n- **フォーカスリングは正方形の内側に描かれます。** ほかのボタンのように 2 外側に描くと、ボタンが端に接しているウィンドウからはみ出してしまいます。\n- **余地を残してください。** 正方形はコンテナのパディングにはみ出すので、パディングは引き出す量より大きくなければなりません。16 なら、ホバー時の色面と端の間に 1.83 残ります。16 未満では使わないでください。\n- **ghost だけです。** 自分の箱を持つボタンは、その箱でそろえます。\n\n[Sheet](#/Components/Sheet) と [Modal](#/Components/Modal) の Close は終わり側で flush になっているので、アプリ側で設定することはありません。文字の場合は上のルールのままです。文字のある ghost はパディングの分だけはみ出し、行の最後のボタンのために `start` と `end` も受け取ります。\n\nそれぞれの Reassign と × にポインターを合わせると、色面が見えます。"
+      },
+      "tr": {
+        "title": "Kenara Hizalı",
+        "text": "Bir etiketin altındaki ya da bir metin sütunundaki ghost, `flush` olduğunda o metinle hizalanır: iç boşluk yerinde durur, böylece üzerine gelince beliren renk yerini korur, ama düğme satırın dışına taşar (her yanda iç boşluk kadar eksi kenar boşluğu). Bu olmadan yazı, sütundan bir iç boşluk kadar içeride durur ve bu bir hata gibi görünür. Radix Themes her ghost düğmeyi böyle çizer ([Radix'in Button'ı](https://www.radix-ui.com/themes/docs/components/button): \"etkin ve üzerine gelinmiş durumlarda iç boşluğu korurken, komşularına göre optik olarak hizalanmak için eksi kenar boşluğu kullanırlar\"; [button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)). Kenar boşluğu tasarım sisteminindir, bu yüzden bir sayfa onu hiç yazmaz. Kutuların hizalanması gereken bir düğme satırında kullanmayın.\n\n**Göz kutuyu değil, çizimi hizalar.** Tek başına bir simge karesinin ortasında durur, bu yüzden çizim düğmenin kenarından epey içeride biter: medium bir Close, 40px'lik bir karede 20px'lik bir simgedir, 10 içeride; ×'i de simgenin kendi kutusunun 4,17 içine çizilir (setin 24'ünün 5'i), yani × düğmenin dayandığı kenardan 14,17px önce biter. Altında bir çizgi ve bir metin sütunu o kenara kadar uzanır ve × hizadan çıkmış gibi görünür. `flush` ile düğme tam o kadar dışarı çekilir, böylece çizilen × kenarda biter. Başka hiçbir şey değişmez: kare boyutunu, parmak 44'ünü korur ve yanındaki şey olduğu yerde kalır.\n\n- **`flush=\"end\"`** onu satırının sonunda dışarı taşırır (bir pencerenin Close'u), **`flush=\"start\"`** başında (bir Back oku), tek başına `flush` iki yanda.\n- **Ne kadar taşacağı yazılmaz, hesaplanır**: (düğmenin yüksekliği − simge) ÷ 2, artı simgenin kendi boşluğu; Button'ın `metrics.json` dosyasından (`iconInk`: set için 24'te 2, `close` için 5). `flushPull(size, icon)`, kendi çizimini yapan bir parça için px değerini verir.\n- **Odak halkası karesinin içine çizilir.** Öteki düğmelerdeki gibi 2 dışarıda olsaydı, düğmenin artık kenarında durduğu pencereden çıkardı.\n- **Ona yer bırakın.** Kare, kapsayıcının iç boşluğuna taşar, bu yüzden iç boşluk çekme miktarından fazla olmalıdır: 16, üzerine gelince beliren renk ile kenar arasında 1,83 bırakır. 16'dan azında kullanmayın.\n- **Yalnızca ghost.** Kendi kutusu olan bir düğme kutusuyla hizalanır.\n\nBir [Sheet](#/Components/Sheet)'in ve bir [Modal](#/Components/Modal)'ın Close'u sonda flush'tır, bu yüzden bir uygulama bunu orada hiç ayarlamaz. Yazı için yukarıdaki kural geçerlidir: yazılı bir ghost iç boşluğu kadar taşar ve bir satırın son düğmesi için `start` ile `end` de alır.\n\nRengi görmek için her Reassign'ın ve her ×'in üzerine gelin."
+      },
+      "ru": {
+        "title": "Вровень с краем",
+        "text": "Кнопка ghost под подписью или в колонке текста выравнивается по этому тексту, когда она `flush`: внутренний отступ остаётся, так что подсветке при наведении хватает места, но кнопка выступает за линию (отрицательное поле с каждой стороны размером с этот отступ). Без этого надпись стоит на один отступ внутрь от колонки, и это выглядит как ошибка. Radix Themes рисует так каждую кнопку ghost ([Button в Radix](https://www.radix-ui.com/themes/docs/components/button): «они используют отрицательное поле, чтобы оптически выровняться по соседним элементам, сохраняя внутренний отступ в активном состоянии и при наведении»; [button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)). Полем владеет дизайн-система, поэтому страница никогда не задаёт его сама. Не включайте его в ряду кнопок, где выравниваться должны сами блоки.\n\n**Глаз выравнивает рисунок, а не его блок.** Одиночная иконка стоит в середине своего квадрата, поэтому рисунок заканчивается далеко от края кнопки: Close размера medium — это иконка 20px в квадрате 40px, то есть 10 внутрь, а её × нарисован на 4,17 внутрь собственного блока иконки (5 из 24 в наборе), так что × не доходит 14,17px до края, у которого стоит кнопка. Под ней линия и колонка текста идут до этого края, и × кажется сдвинутым. С `flush` кнопка выдвигается наружу ровно на это расстояние, и нарисованный × заканчивается на краю. Больше ничего не меняется: квадрат сохраняет размер, палец — свои 44, а то, что стоит рядом, остаётся на месте.\n\n- **`flush=\"end\"`** выдвигает её в конце ряда (Close у окна), **`flush=\"start\"`** — в начале (стрелка Back), просто `flush` — с обеих сторон.\n- **Расстояние вычисляется, а не вводится вручную**: (высота кнопки − иконка) ÷ 2 плюс собственное поле иконки, из `metrics.json` компонента Button (`iconInk`: 2 из 24 для набора, 5 для `close`). `flushPull(size, icon)` возвращает px для элемента, который рисует свою кнопку сам.\n- **Кольцо фокуса рисуется внутри квадрата.** На 2 снаружи, как у других кнопок, оно вышло бы за окно, у края которого теперь стоит кнопка.\n- **Оставьте ей место.** Квадрат выступает во внутренний отступ контейнера, поэтому отступ должен быть больше сдвига: при 16 между подсветкой при наведении и краем остаётся 1,83. Если отступ меньше 16, не используйте его.\n- **Только для ghost.** Кнопка с собственным блоком выравнивается по своему блоку.\n\nClose у [Sheet](#/Components/Sheet) и у [Modal](#/Components/Modal) уже выровнен вровень в конце, поэтому приложению никогда не нужно задавать это там. Для текста действует правило выше: ghost с надписью выступает на свой отступ и тоже принимает `start` и `end` — для последней кнопки в ряду.\n\nНаведите указатель на каждую Reassign и на каждый ×, чтобы увидеть подсветку."
+      },
+      "zh": {
+        "title": "贴边对齐",
+        "text": "位于标签下方或一列文字中的 ghost，在设为 `flush` 时会与这些文字对齐：内边距仍然存在，因此悬停时的底色保有空间，但它会伸出到行外（两侧各有一个与内边距等大的负外边距）。不这样做的话，文字会比这一列向内缩进一个内边距，看起来像个错误。Radix Themes 就是这样绘制每个 ghost 按钮的（[它的 Button](https://www.radix-ui.com/themes/docs/components/button)：“它们使用负外边距，在视觉上与相邻元素对齐，同时在激活和悬停状态下保留内边距”；[button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)）。这个外边距由设计系统负责，因此页面永远不需要自己写。在一排按钮中不要使用它，那里应当让各个方框彼此对齐。\n\n**眼睛对齐的是图形，而不是它的方框。** 单独的图标位于其正方形的正中，因此图形在离按钮边缘相当远的地方就结束了：medium 的 Close 是 40px 正方形中的一个 20px 图标，向内 10，而它的 × 画在图标自身方框内 4.17 处（图标集 24 中的 5），所以 × 距离按钮所靠的边缘还差 14.17px。在它下方，一条线和一列文字一直延伸到那条边缘，× 看起来就没有对齐。使用 `flush` 时，按钮正好向外拉出这段距离，因此画出的 × 结束在边缘上。其他都不变：正方形保持原有尺寸，手指的触控区域仍是 44，它旁边的内容也留在原处。\n\n- **`flush=\"end\"`** 让它在所在行的末端伸出（窗口的 Close），**`flush=\"start\"`** 在起始端伸出（Back 箭头），只写 `flush` 则两侧都伸出。\n- **伸出多少是算出来的，不是手写的**：（按钮高度 − 图标）÷ 2，再加上图标自身的留白，取自 Button 的 `metrics.json`（`iconInk`：图标集为 24 中的 2，`close` 为 5）。`flushPull(size, icon)` 会给出 px 值，供自行绘制的部件使用。\n- **它的焦点环画在正方形内部。** 如果像其他按钮那样向外 2，焦点环就会超出窗口，因为按钮现在就贴在窗口边缘。\n- **给它留出空间。** 正方形会伸入容器的内边距，所以内边距必须大于拉出的距离：16 时，悬停底色与边缘之间还剩 1.83。小于 16 时不要使用。\n- **仅限 ghost。** 自带方框的按钮按它的方框对齐。\n\n[Sheet](#/Components/Sheet) 和 [Modal](#/Components/Modal) 的 Close 在末端贴边对齐，因此应用永远不需要在那里设置。文字仍遵循上面的规则：带文字的 ghost 伸出一个内边距的距离，并且同样接受 `start` 和 `end`，用于一行中的最后一个按钮。\n\n将指针移到每个 Reassign 和每个 × 上，即可看到底色。"
+      },
+      "pt": {
+        "title": "Alinhado à Borda",
+        "text": "Um ghost sob um rótulo ou em uma coluna de texto se alinha a esse texto quando é `flush`: o padding continua lá, então o realce do hover mantém seu espaço, mas ele fica para fora da linha (uma margem negativa de cada lado, do tamanho do padding). Sem isso, o texto fica um padding para dentro da coluna, o que parece um erro. O Radix Themes desenha todo botão ghost assim ([o Button dele](https://www.radix-ui.com/themes/docs/components/button): \"eles usam uma margem negativa para se alinhar opticamente aos elementos vizinhos, mantendo o padding nos estados ativo e hover\"; [button.css](https://github.com/radix-ui/themes/blob/main/packages/radix-ui-themes/src/components/button.css)). A margem pertence ao design system, então uma página nunca escreve uma. Não o use em uma fileira de botões, onde são as caixas que devem se alinhar.\n\n**O olho alinha o desenho, não a caixa dele.** Um ícone sozinho fica no meio do seu quadrado, então o desenho termina bem para dentro da borda do botão: um Close medium é um ícone de 20px em um quadrado de 40px, 10 para dentro, e o × dele é desenhado 4,17 para dentro da caixa do próprio ícone (5 dos 24 do conjunto), então o × termina 14,17px antes da borda em que o botão se apoia. Abaixo dele, uma linha e uma coluna de texto vão até essa borda, e o × parece desalinhado. Com `flush`, o botão é puxado para fora exatamente por esse espaço, e o × desenhado termina na borda. Nada mais muda: o quadrado mantém o tamanho, o dedo mantém os seus 44, e o que está ao lado fica onde estava.\n\n- **`flush=\"end\"`** o coloca para fora no fim da fileira (o Close de uma janela), **`flush=\"start\"`** no início (uma seta Back), `flush` sozinho nos dois lados.\n- **A distância é calculada, não digitada**: (a altura do botão − o ícone) ÷ 2, mais a margem do próprio ícone, a partir do `metrics.json` do Button (`iconInk`: 2 de 24 para o conjunto, 5 para `close`). `flushPull(size, icon)` devolve os px, para uma peça que desenha o seu próprio.\n- **O anel de foco é desenhado dentro do quadrado.** A 2 para fora, como nos outros botões, ele sairia da janela em cuja borda o botão agora está.\n- **Deixe espaço para ele.** O quadrado avança sobre o padding do contêiner, então o padding precisa ser maior que o recuo: 16 deixa 1,83 entre o realce do hover e a borda. Com menos de 16, não o use.\n- **Somente um ghost.** Um botão com caixa própria se alinha pela caixa.\n\nO Close de um [Sheet](#/Components/Sheet) e o de um [Modal](#/Components/Modal) são alinhados à borda no fim, então um app nunca define isso ali. Para texto vale a regra acima: um ghost com texto fica para fora pelo seu padding e também aceita `start` e `end`, para o último botão de uma fileira.\n\nAponte para cada Reassign e cada × para ver o realce."
+      }
+    },
+    "One Card, Each Kind": {
+      "en": "The table at the top on one card: waiting on someone's answer, Send Again is the one thing to do next (`primary`), Preview Their Page is beside it (`secondary`), + Add Another Approver adds someone (`ghost`, accent), and Remove Approver takes this person off (`ghost`, `tone=\"danger\"`). Its confirm says what stops, then goes ahead with the filled `danger` or keeps it with a `secondary`. The card's layout is on [Panel → A Status Card](#/Components/Panel).",
+      "ja": {
+        "title": "1 枚のカードに各種類",
+        "text": "冒頭の表を 1 枚のカードで示します。誰かの返事を待っている場面で、Send Again が次にすべきただ 1 つのこと（`primary`）、Preview Their Page がその隣（`secondary`）、+ Add Another Approver は人を追加し（`ghost`、アクセント）、Remove Approver はこの人を外します（`ghost`、`tone=\"danger\"`）。確認では何が止まるかを伝え、塗りつぶしの `danger` で実行するか、`secondary` でそのままにします。カードのレイアウトは [Panel → ステータスカード](#/Components/Panel) にあります。"
+      },
+      "tr": {
+        "title": "Tek Kart, Her Tür",
+        "text": "En üstteki tablo tek bir kartta: birinin yanıtı beklenirken Send Again sırada yapılacak tek şeydir (`primary`), Preview Their Page onun yanındadır (`secondary`), + Add Another Approver birini ekler (`ghost`, vurgu rengi), Remove Approver ise bu kişiyi çıkarır (`ghost`, `tone=\"danger\"`). Onay kutusu neyin duracağını söyler, sonra dolu `danger` ile devam eder ya da bir `secondary` ile olduğu gibi bırakır. Kartın düzeni [Panel → Bir Durum Kartı](#/Components/Panel) bölümündedir."
+      },
+      "ru": {
+        "title": "Одна карточка, все виды",
+        "text": "Таблица из начала страницы на одной карточке: пока ждём чьего-то ответа, Send Again — единственное, что нужно сделать дальше (`primary`), Preview Their Page стоит рядом (`secondary`), + Add Another Approver добавляет человека (`ghost`, акцентный цвет), а Remove Approver убирает этого человека (`ghost`, `tone=\"danger\"`). Подтверждение говорит, что прекратится, а затем выполняет действие залитой `danger` или оставляет всё как есть кнопкой `secondary`. Раскладка карточки описана в [Panel → Карточка статуса](#/Components/Panel)."
+      },
+      "zh": {
+        "title": "一张卡片，各种类型",
+        "text": "顶部的表格放在一张卡片上：在等待某人答复时，Send Again 是接下来要做的那一件事（`primary`），Preview Their Page 在它旁边（`secondary`），+ Add Another Approver 添加一个人（`ghost`，强调色），Remove Approver 则移除这个人（`ghost`，`tone=\"danger\"`）。它的确认框会说明什么将停止，然后用填充的 `danger` 继续，或用 `secondary` 保留。卡片的布局见 [Panel → 状态卡片](#/Components/Panel)。"
+      },
+      "pt": {
+        "title": "Um Cartão, Cada Tipo",
+        "text": "A tabela do topo em um único cartão: à espera da resposta de alguém, Send Again é a única coisa a fazer em seguida (`primary`), Preview Their Page fica ao lado (`secondary`), + Add Another Approver adiciona alguém (`ghost`, destaque) e Remove Approver retira esta pessoa (`ghost`, `tone=\"danger\"`). A confirmação diz o que para, e então segue em frente com o `danger` preenchido ou mantém tudo com um `secondary`. O layout do cartão está em [Panel → Um Cartão de Status](#/Components/Panel)."
+      }
+    },
+    "Side by Side, or Stacked": {
+      "en": "Two buttons sit side by side only when each one has room for its words plus 32px, 16 on each side. Otherwise they stack, full width, 8 apart. Cancel and Save Changes have that room on a phone, so they stay side by side. Continue with Google and Continue with Apple don't, so on a phone they stack; on a wider screen they sit side by side again. Narrow the window to see them go. These two are equal choices, so their order doesn't change; for a way out and an action, write the stack with the action on top ([Patterns → Actions](#/Patterns/Actions)).",
+      "ja": {
+        "title": "横並びか、縦積みか",
+        "text": "2 つのボタンが横に並ぶのは、それぞれに文字と 32px（左右 16 ずつ）の余地があるときだけです。そうでなければ、全幅で、8 の間隔を空けて縦に積まれます。Cancel と Save Changes はスマートフォンでもその余地があるので、横並びのままです。Continue with Google と Continue with Apple にはないので、スマートフォンでは縦に積まれ、広い画面ではまた横に並びます。ウィンドウを狭めると、切り替わるのが見られます。この 2 つは対等な選択肢なので、順序は変わりません。取り消しと実行の組み合わせでは、実行を上にして積んでください（[パターン → アクション](#/Patterns/Actions)）。"
+      },
+      "tr": {
+        "title": "Yan Yana ya da Alt Alta",
+        "text": "İki düğme, ancak her birinin yazısı artı 32px için, yani her yanda 16 için yeri varsa yan yana durur. Yoksa tam genişlikte, 8 arayla alt alta dizilirler. Cancel ile Save Changes'in telefonda bu yeri vardır, bu yüzden yan yana kalırlar. Continue with Google ile Continue with Apple'ın yoktur, bu yüzden telefonda alt alta dizilirler; daha geniş bir ekranda yine yan yana dururlar. Değiştiklerini görmek için pencereyi daraltın. Bu ikisi eşit seçeneklerdir, bu yüzden sıraları değişmez; bir çıkış yolu ile bir eylem için, yığını eylem üstte olacak biçimde yazın ([Kalıplar → Eylemler](#/Patterns/Actions))."
+      },
+      "ru": {
+        "title": "Рядом или друг под другом",
+        "text": "Две кнопки стоят рядом, только когда у каждой есть место для своей надписи плюс 32px, по 16 с каждой стороны. Иначе они встают друг под другом на всю ширину с промежутком 8. У Cancel и Save Changes такое место на телефоне есть, поэтому они остаются рядом. У Continue with Google и Continue with Apple его нет, поэтому на телефоне они встают друг под другом; на более широком экране они снова стоят рядом. Сузьте окно, чтобы увидеть, как они перестраиваются. Эти две — равнозначные варианты, поэтому их порядок не меняется; для выхода и действия пишите стопку так, чтобы действие было сверху ([Паттерны → Действия](#/Patterns/Actions))."
+      },
+      "zh": {
+        "title": "并排或堆叠",
+        "text": "只有当每个按钮都容得下自己的文字再加 32px（每侧 16）时，两个按钮才会并排。否则它们会全宽堆叠，间隔 8。Cancel 和 Save Changes 在手机上有这样的空间，所以保持并排。Continue with Google 和 Continue with Apple 没有，所以在手机上堆叠；在更宽的屏幕上又会并排。把窗口变窄即可看到它们切换。这两个是同等的选项，所以顺序不变；对于一个退出选项和一个操作，堆叠时要把操作写在上面（[模式 → 操作](#/Patterns/Actions)）。"
+      },
+      "pt": {
+        "title": "Lado a Lado ou Empilhados",
+        "text": "Dois botões ficam lado a lado somente quando cada um tem espaço para o seu texto mais 32px, 16 de cada lado. Caso contrário, eles se empilham, em largura total, com 8 entre eles. Cancel e Save Changes têm esse espaço em um celular, então continuam lado a lado. Continue with Google e Continue with Apple não têm, então em um celular eles se empilham; em uma tela mais larga, voltam a ficar lado a lado. Estreite a janela para vê-los mudar. Esses dois são escolhas equivalentes, então a ordem deles não muda; para uma saída e uma ação, escreva a pilha com a ação em cima ([Padrões → Ações](#/Patterns/Actions))."
+      }
+    },
+    "Ghost Tones": {
+      "en": "Blue words for an action that should be found, red ones for a remove among words, grey ones for a quiet control beside content; an icon alone in the lighter grey. Point at each, then hold it down: the blue and the red words darken as the wash comes in.",
+      "ja": {
+        "title": "ゴーストのトーン",
+        "text": "見つけてほしいアクションには青い文字、文章の中にある削除には赤い文字、コンテンツの横の控えめなコントロールにはグレーの文字を使います。単独のアイコンは、より明るいグレーです。それぞれにポインターを合わせてから、押したままにしてみてください。色面が現れるにつれて、青と赤の文字は濃くなります。"
+      },
+      "tr": {
+        "title": "Hayalet Tonları",
+        "text": "Bulunması gereken bir eylem için mavi yazı, yazılar arasındaki bir kaldırma için kırmızı yazı, içeriğin yanındaki sakin bir denetim için gri yazı; tek başına bir simge daha açık gridir. Her birinin üzerine gelin, sonra basılı tutun: renk belirdikçe mavi ve kırmızı yazılar koyulaşır."
+      },
+      "ru": {
+        "title": "Тона призрачной кнопки",
+        "text": "Синяя надпись — для действия, которое должны найти; красная — для удаления среди текста; серая — для спокойного элемента управления рядом с содержимым; одиночная иконка — более светлого серого. Наведите указатель на каждую, затем зажмите: синяя и красная надписи темнеют по мере появления подсветки."
+      },
+      "zh": {
+        "title": "幽灵按钮的色调",
+        "text": "蓝色文字用于应当被找到的操作，红色文字用于文字之间的移除操作，灰色文字用于内容旁边的低调控件；单独的图标使用更浅的灰色。将指针移到每一个上，然后按住：随着底色出现，蓝色和红色的文字会变深。"
+      },
+      "pt": {
+        "title": "Tons do Fantasma",
+        "text": "Texto azul para uma ação que deve ser encontrada, vermelho para uma remoção em meio ao texto, cinza para um controle discreto ao lado do conteúdo; um ícone sozinho no cinza mais claro. Aponte para cada um e depois mantenha-o pressionado: os textos azul e vermelho escurecem à medida que o realce aparece."
+      }
+    },
+    "Danger": {
+      "en": "Filled red with white words, for an action that removes or deletes; it asks before it does.",
+      "ja": {
+        "title": "危険",
+        "text": "白い文字の赤い塗りで、取り除いたり削除したりするアクションに使います。実行する前に確認します。"
+      },
+      "tr": {
+        "title": "Tehlike",
+        "text": "Beyaz yazılı, kırmızı dolgulu; kaldıran ya da silen bir eylem içindir; yapmadan önce sorar."
+      },
+      "ru": {
+        "title": "Опасное действие",
+        "text": "Красная заливка с белой надписью, для действия, которое убирает или удаляет; перед выполнением оно спрашивает подтверждение."
+      },
+      "zh": {
+        "title": "危险",
+        "text": "红色填充配白色文字，用于移除或删除的操作；它在执行前会先询问。"
+      },
+      "pt": {
+        "title": "Perigo",
+        "text": "Preenchido de vermelho com texto branco, para uma ação que remove ou exclui; ela pergunta antes de agir."
+      }
+    },
+    "With an Icon": {
+      "en": "",
+      "ja": {
+        "title": "アイコン付き",
+        "text": ""
+      },
+      "tr": {
+        "title": "Simgeyle",
+        "text": ""
+      },
+      "ru": {
+        "title": "С иконкой",
+        "text": ""
+      },
+      "zh": {
+        "title": "带图标",
+        "text": ""
+      },
+      "pt": {
+        "title": "Com um Ícone",
+        "text": ""
+      }
+    },
+    "One That Opens Something": {
+      "en": "A button that opens and shuts something under it (a panel of filters, a card's details) says so with `wings`: the chevron of everything that opens, after its words, ⌄ while shut and ⌃ while open. It is the one a Menu's sections, a Select and a Dropdown draw, so everything that opens looks and moves alike; with reduced motion it jumps. Give it the state (`wings={ open }`) and say it too (`aria-expanded`): the chevron is a drawing, not read. With no words and no icon it is a square button, named by its aria-label. For a list of actions under a button, use a [Dropdown](#/Components/Dropdown), which draws this button itself. A chevron that only points where something leads (a row's ›) is not this one.",
+      "ja": {
+        "title": "何かを開くボタン",
+        "text": "下にあるもの（フィルターのパネル、カードの詳細）を開け閉めするボタンは、`wings` でそれを示します。開くものすべてに共通のシェブロンが文字の後ろに付き、閉じているときは ⌄、開いているときは ⌃ です。Menu のセクション、Select、Dropdown が描くのと同じものなので、開くものはすべて同じ見た目で、同じように動きます。動きを減らす設定では、瞬時に切り替わります。状態を渡し（`wings={ open }`）、言葉でも伝えてください（`aria-expanded`）。シェブロンは絵であり、読み上げられません。文字もアイコンもない場合は正方形のボタンになり、aria-label で名前が付きます。ボタンの下にアクションの一覧を出すなら [Dropdown](#/Components/Dropdown) を使ってください。このボタンを自分で描きます。行き先を指すだけのシェブロン（行の ›）は、これとは別のものです。"
+      },
+      "tr": {
+        "title": "Bir Şey Açan Düğme",
+        "text": "Altındaki bir şeyi (bir süzgeç paneli, bir kartın ayrıntıları) açıp kapatan bir düğme bunu `wings` ile söyler: açılan her şeyin köşeli oku, yazısından sonra, kapalıyken ⌄ ve açıkken ⌃. Bir Menu'nün bölümlerinin, bir Select'in ve bir Dropdown'ın çizdiği okla aynıdır, böylece açılan her şey aynı görünür ve aynı hareket eder; azaltılmış hareket ayarında sıçrayarak değişir. Ona durumu verin (`wings={ open }`) ve bunu ayrıca söyleyin (`aria-expanded`): ok bir çizimdir, okunmaz. Yazısı ve simgesi yoksa, aria-label ile adlandırılan kare bir düğmedir. Bir düğmenin altındaki eylem listesi için, bu düğmeyi kendisi çizen bir [Dropdown](#/Components/Dropdown) kullanın. Yalnızca bir şeyin nereye götürdüğünü gösteren bir ok (bir satırın ›'i) bu değildir."
+      },
+      "ru": {
+        "title": "Кнопка, которая что-то открывает",
+        "text": "Кнопка, которая открывает и закрывает что-то под собой (панель фильтров, подробности карточки), сообщает об этом через `wings`: это шеврон всего, что открывается, после надписи — ⌄ в закрытом состоянии и ⌃ в открытом. Это тот же шеврон, который рисуют разделы Menu, Select и Dropdown, поэтому всё, что открывается, выглядит и движется одинаково; при уменьшенном движении он переключается мгновенно. Передайте ему состояние (`wings={ open }`) и сообщите его тоже (`aria-expanded`): шеврон — это рисунок, он не зачитывается. Без надписи и без иконки это квадратная кнопка, название которой задаёт aria-label. Для списка действий под кнопкой используйте [Dropdown](#/Components/Dropdown), который рисует эту кнопку сам. Шеврон, который лишь показывает, куда что-то ведёт (› в строке), — это не он."
+      },
+      "zh": {
+        "title": "用于展开内容的按钮",
+        "text": "用来打开和关闭其下方内容（筛选面板、卡片的详情）的按钮，用 `wings` 来表明这一点：所有可展开内容共用的 V 形箭头，位于文字之后，关闭时为 ⌄，打开时为 ⌃。它就是 Menu 的分区、Select 和 Dropdown 所绘制的那个箭头，因此所有可展开的内容外观一致、动效一致；在减少动态效果时，它会直接切换。把状态传给它（`wings={ open }`），同时也要说明这个状态（`aria-expanded`）：箭头只是图形，不会被朗读。既没有文字也没有图标时，它是一个正方形按钮，由 aria-label 命名。如果要在按钮下方显示操作列表，请使用 [Dropdown](#/Components/Dropdown)，它会自己绘制这个按钮。只用来指示去向的箭头（行尾的 ›）不属于这一种。"
+      },
+      "pt": {
+        "title": "Um que Abre Algo",
+        "text": "Um botão que abre e fecha algo abaixo dele (um painel de filtros, os detalhes de um cartão) diz isso com `wings`: o chevron de tudo o que abre, depois do texto, ⌄ enquanto fechado e ⌃ enquanto aberto. É o mesmo que as seções de um Menu, um Select e um Dropdown desenham, então tudo o que abre tem a mesma aparência e o mesmo movimento; com movimento reduzido, ele muda de uma vez. Passe a ele o estado (`wings={ open }`) e diga-o também (`aria-expanded`): o chevron é um desenho, não é lido. Sem texto e sem ícone, ele é um botão quadrado, nomeado pelo aria-label. Para uma lista de ações sob um botão, use um [Dropdown](#/Components/Dropdown), que desenha este botão por conta própria. Um chevron que apenas aponta para onde algo leva (o › de uma linha) não é este."
+      }
+    },
+    "Round": {
+      "en": "A circle for an icon alone, a pill with words: for buttons that float over a photo or a map, and for an app whose look is round (with a round [TextField](#/Components/TextField) beside them). An icon alone is square at any shape and is named by its aria-label.\n\n**A pill is wider.** With words, its sides are half its height, as its corners are: 28 at extra-large, 24, 20, 16 and 12 at mini (`paddingXRound` in `metrics.json`), where the square shape keeps 16, 16, 14, 12 and 10. The curve takes room from the sides, so a pill with the square's padding looked cramped at its ends; 20 and 28 are not 4px steps, they follow the corner. An icon alone stays a circle.",
+      "ja": {
+        "title": "丸型",
+        "text": "単独のアイコンなら円、文字があればピル型です。写真や地図の上に浮かぶボタンや、丸い見た目のアプリ（隣に丸い [TextField](#/Components/TextField) を置く）に向いています。単独のアイコンはどの形でも正方形で、aria-label で名前が付きます。\n\n**ピル型は幅が広くなります。** 文字がある場合、左右は角と同じく高さの半分です。extra-large で 28、以下 24、20、16、mini で 12（`paddingXRound`、`metrics.json` 内）。四角い形では 16、16、14、12、10 のままです。曲線が左右の余地を取るので、四角い形のパディングのままのピル型は両端が窮屈に見えました。20 と 28 は 4px 刻みではなく、角に従った値です。単独のアイコンは円のままです。"
+      },
+      "tr": {
+        "title": "Yuvarlak",
+        "text": "Tek başına bir simge için daire, yazıyla bir hap: bir fotoğrafın ya da haritanın üzerinde yüzen düğmeler ve görünümü yuvarlak olan bir uygulama için (yanlarında yuvarlak bir [TextField](#/Components/TextField) ile). Tek başına bir simge her biçimde karedir ve aria-label ile adlandırılır.\n\n**Hap daha geniştir.** Yazıyla, yanları da köşeleri gibi yüksekliğinin yarısıdır: extra-large'da 28, sonra 24, 20, 16 ve mini'de 12 (`paddingXRound`, `metrics.json` içinde); kare biçim ise 16, 16, 14, 12 ve 10'u korur. Eğri yanlardan yer alır, bu yüzden karenin iç boşluğunu taşıyan bir hap uçlarında sıkışık görünüyordu; 20 ve 28, 4px'lik basamaklar değildir, köşeyi izlerler. Tek başına bir simge daire olarak kalır."
+      },
+      "ru": {
+        "title": "Круглая",
+        "text": "Круг для одиночной иконки, «пилюля» с надписью: для кнопок, которые парят над фотографией или картой, и для приложения с круглым стилем (с круглым [TextField](#/Components/TextField) рядом). Одиночная иконка квадратна при любой форме, а её название задаёт aria-label.\n\n**«Пилюля» шире.** С надписью её боковые отступы равны половине высоты, как и её углы: 28 у extra-large, 24, 20, 16 и 12 у mini (`paddingXRound` в `metrics.json`), тогда как квадратная форма сохраняет 16, 16, 14, 12 и 10. Кривая отнимает место по бокам, поэтому «пилюля» с отступами квадратной формы выглядела зажатой на концах; 20 и 28 — не шаги по 4px, они следуют за углом. Одиночная иконка остаётся кругом."
+      },
+      "zh": {
+        "title": "圆形",
+        "text": "单独的图标是圆形，带文字则是胶囊形：用于浮在照片或地图上的按钮，以及外观偏圆的应用（旁边配一个圆形的 [TextField](#/Components/TextField)）。单独的图标在任何形状下都是正方形，并由 aria-label 命名。\n\n**胶囊形更宽。** 带文字时，它的两侧是高度的一半，和它的圆角一样：extra-large 为 28，之后是 24、20、16，mini 为 12（`paddingXRound`，位于 `metrics.json`），而方形保持 16、16、14、12 和 10。曲线会占去两侧的空间，所以使用方形内边距的胶囊形两端显得局促；20 和 28 不是 4px 的步进，它们跟随圆角。单独的图标仍然是圆形。"
+      },
+      "pt": {
+        "title": "Redondo",
+        "text": "Um círculo para um ícone sozinho, uma pílula com texto: para botões que flutuam sobre uma foto ou um mapa e para um app de visual arredondado (com um [TextField](#/Components/TextField) redondo ao lado). Um ícone sozinho é quadrado em qualquer forma e é nomeado pelo aria-label.\n\n**Uma pílula é mais larga.** Com texto, as laterais têm metade da altura, como os cantos: 28 no extra-large, 24, 20, 16 e 12 no mini (`paddingXRound` em `metrics.json`), enquanto a forma quadrada mantém 16, 16, 14, 12 e 10. A curva tira espaço das laterais, então uma pílula com o padding da forma quadrada parecia apertada nas pontas; 20 e 28 não são passos de 4px, eles acompanham o canto. Um ícone sozinho continua sendo um círculo."
+      }
+    },
+    "With a Count": {
+      "en": "A [Badge](#/Components/Badge) after the label says how many; inside a primary button it turns over so it stays a pill.",
+      "ja": {
+        "title": "件数付き",
+        "text": "ラベルの後ろの [Badge](#/Components/Badge) が件数を伝えます。primary のボタンの中では色が反転し、ピル型として見えるままになります。"
+      },
+      "tr": {
+        "title": "Sayıyla",
+        "text": "Etiketten sonraki bir [Badge](#/Components/Badge) kaç tane olduğunu söyler; primary bir düğmenin içinde renkleri tersine döner, böylece bir hap olarak kalır."
+      },
+      "ru": {
+        "title": "Со счётчиком",
+        "text": "[Badge](#/Components/Badge) после надписи говорит, сколько; внутри кнопки primary он инвертируется, чтобы оставаться «пилюлей»."
+      },
+      "zh": {
+        "title": "带计数",
+        "text": "标签后面的 [Badge](#/Components/Badge) 表示数量；在 primary 按钮内部它会反色，从而仍然呈现为一个胶囊形。"
+      },
+      "pt": {
+        "title": "Com uma Contagem",
+        "text": "Um [Badge](#/Components/Badge) depois do rótulo diz quantos; dentro de um botão primary ele se inverte, para continuar sendo uma pílula."
+      }
+    },
+    "On Click": {
+      "en": "",
+      "ja": {
+        "title": "クリック時",
+        "text": ""
+      },
+      "tr": {
+        "title": "Tıklandığında",
+        "text": ""
+      },
+      "ru": {
+        "title": "По клику",
+        "text": ""
+      },
+      "zh": {
+        "title": "点击时",
+        "text": ""
+      },
+      "pt": {
+        "title": "Ao Clicar",
+        "text": ""
+      }
+    },
+    "While It Works": {
+      "en": "`loading` for an action that waits on a server. The button keeps its exact size, so nothing around it moves; its words fade out and a ring in their color turns in their place. It stays focusable, but a click, Enter or Space does nothing until the work is done, and screen readers hear that it is busy (`aria-busy`). With reduced motion the ring brightens and dims instead of turning. Say what happened afterwards, in words, near the button (\"Saved\").\n\nOnce the ring shows, it stays **at least 400 ms**, even when the server answers sooner, as a skeleton does (Patterns › Loading): a ring seen for a tenth of a second reads as a flicker, not as work. What follows waits for it too: the word that says it is done, the sheet or dialog that closes, the list that changes under it. Wait for the work and the 400 ms together, `Promise.all([work, wait(400)])`, then end `loading`.",
+      "ja": {
+        "title": "処理中",
+        "text": "`loading` は、サーバーを待つアクションのためのものです。ボタンは大きさをそのまま保つので、周りのものは動きません。文字がフェードアウトし、その位置で文字と同じ色のリングが回ります。フォーカスは受け取れますが、処理が終わるまでクリック、Enter、Space は何もせず、スクリーンリーダーには処理中であることが伝わります（`aria-busy`）。動きを減らす設定では、リングは回る代わりに明るくなったり暗くなったりします。終わったら、何が起きたかをボタンの近くに言葉で伝えてください（「Saved」）。\n\nリングは一度表示されると、サーバーがそれより早く応答しても、**少なくとも 400 ms** は表示され続けます。スケルトンと同じです（パターン › ローディング）。0.1 秒だけ見えるリングは、処理ではなくちらつきに見えるからです。その後に続くものもこれを待ちます。完了を伝える言葉、閉じるシートやダイアログ、その下で変わるリストなどです。処理と 400 ms を一緒に待ち（`Promise.all([work, wait(400)])`）、それから `loading` を終わらせてください。"
+      },
+      "tr": {
+        "title": "Çalışırken",
+        "text": "`loading`, bir sunucuyu bekleyen bir eylem içindir. Düğme boyutunu tam olarak korur, bu yüzden çevresindeki hiçbir şey kıpırdamaz; yazısı solar ve onun yerinde, onun renginde bir halka döner. Odaklanılabilir kalır, ama iş bitene kadar bir tıklama, Enter ya da Space hiçbir şey yapmaz ve ekran okuyucular meşgul olduğunu duyar (`aria-busy`). Azaltılmış hareket ayarında halka dönmek yerine parlayıp söner. Sonrasında ne olduğunu düğmenin yakınında, sözcüklerle söyleyin (\"Saved\").\n\nHalka bir kez göründüğünde, sunucu daha erken yanıt verse bile **en az 400 ms** kalır; bir iskelet de böyle yapar (Kalıplar › Yükleme): saniyenin onda biri kadar görülen bir halka, iş gibi değil, bir titreme gibi algılanır. Ardından gelen de onu bekler: bittiğini söyleyen sözcük, kapanan sayfa ya da iletişim kutusu, altında değişen liste. İşi ve 400 ms'yi birlikte bekleyin, `Promise.all([work, wait(400)])`, sonra `loading` durumunu bitirin."
+      },
+      "ru": {
+        "title": "Пока идёт работа",
+        "text": "`loading` — для действия, которое ждёт сервер. Кнопка сохраняет точный размер, поэтому вокруг неё ничего не сдвигается; надпись гаснет, и на её месте вращается кольцо её цвета. Кнопка остаётся доступной для фокуса, но клик, Enter или Space ничего не делают, пока работа не закончена, а программы чтения с экрана слышат, что она занята (`aria-busy`). При уменьшенном движении кольцо не вращается, а становится то ярче, то тусклее. После этого скажите, что произошло, словами, рядом с кнопкой («Saved»).\n\nПоявившись, кольцо остаётся **не менее 400 ms**, даже если сервер ответил раньше, как и скелетон (Паттерны › Загрузка): кольцо, показанное на десятую долю секунды, воспринимается как мерцание, а не как работа. Его ждёт и то, что следует дальше: слово о том, что всё готово, закрывающийся лист или диалог, список, который меняется под ним. Дождитесь работы и 400 ms вместе, `Promise.all([work, wait(400)])`, и затем завершите `loading`."
+      },
+      "zh": {
+        "title": "处理中",
+        "text": "`loading` 用于需要等待服务器的操作。按钮保持原有的确切尺寸，因此周围的内容不会移动；它的文字淡出，一个与文字同色的圆环在原处旋转。它仍然可以获得焦点，但在处理完成之前，点击、Enter 或 Space 都不起作用，屏幕阅读器会得知它正忙（`aria-busy`）。在减少动态效果时，圆环不旋转，而是明暗交替。之后请在按钮附近用文字说明发生了什么（“Saved”）。\n\n圆环一旦显示，就会停留**至少 400 ms**，即使服务器更早响应也是如此，骨架屏也是这样（模式 › 加载）：只显示十分之一秒的圆环看起来像闪烁，而不像在处理。随后的内容也要等它：表示已完成的文字、关闭的面板或对话框、在它下方变化的列表。请同时等待处理和这 400 ms，`Promise.all([work, wait(400)])`，然后再结束 `loading`。"
+      },
+      "pt": {
+        "title": "Enquanto Trabalha",
+        "text": "`loading` é para uma ação que espera por um servidor. O botão mantém o tamanho exato, então nada em volta se move; o texto desaparece aos poucos e um anel da cor dele gira em seu lugar. Ele continua focalizável, mas um clique, Enter ou Space não faz nada até o trabalho terminar, e os leitores de tela ouvem que ele está ocupado (`aria-busy`). Com movimento reduzido, o anel clareia e escurece em vez de girar. Depois, diga o que aconteceu, em palavras, perto do botão (\"Saved\").\n\nDepois que o anel aparece, ele fica **pelo menos 400 ms**, mesmo quando o servidor responde antes, como faz um esqueleto (Padrões › Carregamento): um anel visto por um décimo de segundo parece uma piscada, não trabalho. O que vem depois também espera por ele: a palavra que diz que terminou, a folha ou o diálogo que fecha, a lista que muda sob ele. Espere pelo trabalho e pelos 400 ms juntos, `Promise.all([work, wait(400)])`, e então encerre o `loading`."
+      }
+    },
+    "Held for a Second Action": {
+      "en": "`onHold` gives the same button a second action when it is held: after 1 s (`holdTime`), onHold runs. A ring in the accent starts to draw round the button at 0.3 s, so a click never shows it, and fills as the hold goes on; letting go after it does not also click, and moving 10px or more lets go. On a phone it is the long press. A hold is a shortcut, never the only way: give the same action another way (here, Add Ten) and say so on the tooltip's second line. This site's Day / Night switch, top right, opens every theme this way. When to use it: [Patterns › Press and Hold](#/Patterns/Press%20and%20hold).",
+      "ja": {
+        "title": "長押しで 2 つ目のアクション",
+        "text": "`onHold` は、同じボタンに、押し続けたときの 2 つ目のアクションを与えます。1 s（`holdTime`）経つと onHold が実行されます。アクセントのリングが 0.3 s でボタンの周りに描かれ始めるので、クリックでは表示されず、押し続けるにつれて満ちていきます。実行後に離してもクリックにはならず、10px 以上動かすと押すのをやめたことになります。スマートフォンでは長押しです。長押しは近道であり、唯一の方法にしてはいけません。同じアクションを別の方法でも用意し（ここでは Add Ten）、ツールチップの 2 行目でそれを伝えてください。このサイトの右上にある Day / Night の切り替えは、この方法ですべてのテーマを開きます。使いどころ：[パターン › 長押し](#/Patterns/Press%20and%20hold)。"
+      },
+      "tr": {
+        "title": "Basılı Tutunca İkinci Eylem",
+        "text": "`onHold`, aynı düğmeye basılı tutulduğunda ikinci bir eylem verir: 1 s (`holdTime`) sonra onHold çalışır. Vurgu renginde bir halka 0,3 s'de düğmenin çevresine çizilmeye başlar, yani bir tıklama onu hiç göstermez; basılı tutma sürdükçe de dolar. Dolduktan sonra bırakmak ayrıca tıklama sayılmaz, 10px ya da daha fazla kaydırmak ise bırakmak sayılır. Telefonda bu, uzun basmadır. Basılı tutma bir kısayoldur, asla tek yol değildir: aynı eylemi başka bir yoldan da verin (burada, Add Ten) ve bunu ipucunun ikinci satırında söyleyin. Bu sitenin sağ üstteki Day / Night anahtarı bütün temaları bu yolla açar. Ne zaman kullanılır: [Kalıplar › Basılı Tutma](#/Patterns/Press%20and%20hold)."
+      },
+      "ru": {
+        "title": "Второе действие по удержанию",
+        "text": "`onHold` даёт той же кнопке второе действие при удержании: через 1 s (`holdTime`) выполняется onHold. Кольцо акцентного цвета начинает рисоваться вокруг кнопки на 0,3 s, так что при клике оно не появляется, и заполняется, пока длится удержание; если отпустить кнопку после этого, клик дополнительно не сработает, а сдвиг на 10px или больше считается отпусканием. На телефоне это долгое нажатие. Удержание — это быстрый путь, но никогда не единственный: дайте то же действие другим способом (здесь — Add Ten) и скажите об этом во второй строке подсказки. Переключатель Day / Night этого сайта, справа вверху, так открывает все темы. Когда использовать: [Паттерны › Нажатие и удержание](#/Patterns/Press%20and%20hold)."
+      },
+      "zh": {
+        "title": "长按触发第二个操作",
+        "text": "`onHold` 让同一个按钮在被按住时有第二个操作：1 s（`holdTime`）之后，onHold 执行。一个强调色的圆环在 0.3 s 时开始沿按钮四周绘制，因此点击时绝不会显示它，并随着按住的时间逐渐填满；填满后松开不会再触发点击，移动 10px 或更多则视为松开。在手机上，这就是长按。长按是一条捷径，绝不能是唯一的途径：请用另一种方式提供同样的操作（这里是 Add Ten），并在工具提示的第二行说明。本站右上角的 Day / Night 开关就是这样打开所有主题的。何时使用：[模式 › 按住](#/Patterns/Press%20and%20hold)。"
+      },
+      "pt": {
+        "title": "Segurado para uma Segunda Ação",
+        "text": "`onHold` dá ao mesmo botão uma segunda ação quando ele é mantido pressionado: depois de 1 s (`holdTime`), onHold é executado. Um anel na cor de destaque começa a ser desenhado em volta do botão aos 0,3 s, então um clique nunca o mostra, e vai se completando enquanto o botão continua pressionado; soltar depois disso não gera também um clique, e mover 10px ou mais conta como soltar. Em um celular, é o toque longo. Manter pressionado é um atalho, nunca o único caminho: ofereça a mesma ação de outra forma (aqui, Add Ten) e diga isso na segunda linha da dica. O interruptor Day / Night deste site, no canto superior direito, abre todos os temas assim. Quando usar: [Padrões › Pressionar e Segurar](#/Patterns/Press%20and%20hold)."
+      }
+    },
+    "A Link That Looks Like a Button": {
+      "en": "A call to action that opens another page is a link: give it `href` and it is drawn as this button but made as an `<a>`, so it opens in a new tab, copies as a link, and screen readers say \"link\". A link can't be disabled, so `disabled` is left off it. Drawn as a button, it takes Space as a button does: Space no longer scrolls the page, and the link opens when Space comes up; Enter works as on any link.",
+      "ja": {
+        "title": "ボタンに見えるリンク",
+        "text": "別のページを開くコールトゥアクションはリンクです。`href` を渡すと、このボタンとして描かれますが `<a>` として作られるので、新しいタブで開け、リンクとしてコピーでき、スクリーンリーダーは「リンク」と読み上げます。リンクは無効にできないので、`disabled` は付きません。ボタンとして描かれるので、ボタンと同じく Space を受け付けます。Space でページがスクロールすることはなくなり、Space を離したときにリンクが開きます。Enter はどのリンクとも同じように働きます。"
+      },
+      "tr": {
+        "title": "Düğme Gibi Görünen Bağlantı",
+        "text": "Başka bir sayfa açan bir eylem çağrısı bir bağlantıdır: ona `href` verin; bu düğme gibi çizilir ama bir `<a>` olarak yapılır, böylece yeni sekmede açılır, bağlantı olarak kopyalanır ve ekran okuyucular \"bağlantı\" der. Bir bağlantı devre dışı bırakılamaz, bu yüzden `disabled` ona uygulanmaz. Düğme gibi çizildiği için Space'i bir düğme gibi alır: Space artık sayfayı kaydırmaz ve bağlantı, Space bırakıldığında açılır; Enter her bağlantıdaki gibi çalışır."
+      },
+      "ru": {
+        "title": "Ссылка, которая выглядит как кнопка",
+        "text": "Призыв к действию, который открывает другую страницу, — это ссылка: задайте `href`, и она будет нарисована как эта кнопка, но сделана как `<a>`, поэтому открывается в новой вкладке, копируется как ссылка, а программы чтения с экрана говорят «ссылка». Ссылку нельзя отключить, поэтому `disabled` к ней не применяется. Нарисованная как кнопка, она принимает Space так же, как кнопка: Space больше не прокручивает страницу, а ссылка открывается, когда Space отпускают; Enter работает как у любой ссылки."
+      },
+      "zh": {
+        "title": "看起来像按钮的链接",
+        "text": "打开另一个页面的行动号召是一个链接：给它 `href`，它就会被绘制成这个按钮，但实际是一个 `<a>`，因此可以在新标签页中打开、作为链接复制，屏幕阅读器也会读作“链接”。链接无法被禁用，所以 `disabled` 对它不起作用。既然绘制成按钮，它就像按钮一样响应 Space：Space 不再滚动页面，链接在 Space 松开时打开；Enter 的作用与任何链接相同。"
+      },
+      "pt": {
+        "title": "Um Link que Parece um Botão",
+        "text": "Uma chamada para ação que abre outra página é um link: passe `href` e ele é desenhado como este botão, mas feito como um `<a>`, então abre em uma nova aba, é copiado como link e os leitores de tela dizem \"link\". Um link não pode ser desativado, então `disabled` não se aplica a ele. Desenhado como um botão, ele aceita Space como um botão: Space deixa de rolar a página, e o link abre quando Space é solto; Enter funciona como em qualquer link."
+      }
+    },
+    "In a Form": {
+      "en": "`type` is the look, so the HTML type is `htmlType`. A `<button>` in a form sends it when pressed; give every other button in the form `htmlType=\"button\"` (Cancel, Show password), and the one that sends it `htmlType=\"submit\"`.",
+      "ja": {
+        "title": "フォームの中で",
+        "text": "`type` は見た目を表すので、HTML の type は `htmlType` です。フォーム内の `<button>` は、押されるとフォームを送信します。フォーム内のほかのボタン（Cancel、Show password）にはすべて `htmlType=\"button\"` を、送信するボタンには `htmlType=\"submit\"` を指定してください。"
+      },
+      "tr": {
+        "title": "Bir Formda",
+        "text": "`type` görünümdür, bu yüzden HTML type'ı `htmlType` olur. Bir formdaki `<button>`, basıldığında formu gönderir; formdaki öteki bütün düğmelere `htmlType=\"button\"` verin (Cancel, Show password), formu gönderene de `htmlType=\"submit\"`."
+      },
+      "ru": {
+        "title": "В форме",
+        "text": "`type` — это вид, поэтому HTML-атрибут type называется `htmlType`. `<button>` в форме отправляет её при нажатии; задайте всем остальным кнопкам формы `htmlType=\"button\"` (Cancel, Show password), а той, что её отправляет, — `htmlType=\"submit\"`."
+      },
+      "zh": {
+        "title": "在表单中",
+        "text": "`type` 表示外观，所以 HTML 的 type 是 `htmlType`。表单中的 `<button>` 在按下时会提交表单；请给表单中的其他每个按钮设置 `htmlType=\"button\"`（Cancel、Show password），给提交表单的那个设置 `htmlType=\"submit\"`。"
+      },
+      "pt": {
+        "title": "Em um Formulário",
+        "text": "`type` é o visual, então o type do HTML é `htmlType`. Um `<button>` em um formulário o envia quando pressionado; dê a todos os outros botões do formulário `htmlType=\"button\"` (Cancel, Show password) e, ao que o envia, `htmlType=\"submit\"`."
+      }
+    }
+  }
+}

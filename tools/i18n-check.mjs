@@ -28,7 +28,7 @@ function sectionsOf(markdown) {
 function descriptionOf(name) {
   const file = ['tsx', 'jsx'].map((x) => path.join(componentsDir, name, `${name}.${x}`)).find((f) => fs.existsSync(f));
   if (!file) return '';
-  const m = /\/\*\*((?:(?!\*\/)[\s\S])*)\*\/\s*export default function/.exec(fs.readFileSync(file, 'utf8'));
+  const m = new RegExp(`/\\*\\*((?:(?!\\*/)[\\s\\S])*)\\*/\\s*(?:export default function ${name}\\b|(?:export )?(?:const|function) ${name}\\b)`).exec(fs.readFileSync(file, 'utf8'));
   return m ? m[1].split('\n').map((l) => l.replace(/^\s*\* ?/, '')).join('\n').replace(/^@\w+.*$/gm, '').trim() : '';
 }
 
@@ -39,7 +39,11 @@ names.forEach((name) => {
   const file = path.join(pagesDir, `${name}.json`);
   const page = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
   const english = { ...sectionsOf(fs.readFileSync(path.join(componentsDir, name, `${name}.md`), 'utf8')) };
-  const rows = [['(opening)', descriptionOf(name), page.description], ...Object.keys(english).map((t) => [t, english[t], page.sections && page.sections[t]])];
+  const md = fs.readFileSync(path.join(componentsDir, name, `${name}.md`), 'utf8');
+  const mdLede = (/^<!-- lede: (.+?) -->[ \t]*$/m.exec(md) || [])[1] || '';
+  // The opening is current while both the description and the .md's own opening line (if any) are unchanged.
+  const opening = page.description && same(page.description.enLede, mdLede) ? page.description : page.description && { ...page.description, en: '\u0000' };
+  const rows = [['(opening)', descriptionOf(name), opening], ...Object.keys(english).map((t) => [t, english[t], page.sections && page.sections[t]])];
   rows.forEach(([title, en, entry]) => LANGS.forEach((lang) => {
     if (!entry || !entry[lang]) { count[lang].missing += 1; missing.push(`${name} › ${title} (${lang})`); return; }
     if (same(entry.en, en)) count[lang].current += 1; else { count[lang].stale += 1; stale.push(`${name} › ${title} (${lang})`); }

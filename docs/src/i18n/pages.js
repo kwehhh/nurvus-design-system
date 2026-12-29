@@ -19,10 +19,14 @@ const same = (a, b) => String(a || '').replace(/\s+/g, ' ').trim() === String(b 
 const english = new Map();
 export const englishTitle = (label) => english.get(label) || label;
 
-/** A component's description as [opening line, the rest] in the language in use, or null (not translated, or stale). */
-export function localDescription(name, description) {
+/**
+ * A component's description as [opening line, the rest] in the language in use, or null (not translated, or stale).
+ * `mdLede` is the .md's own opening line, where it has one: the page shows it in place of the description's first
+ * sentence, so the translation's opening line is of it, and is current only while it too is unchanged.
+ */
+export function localDescription(name, description, mdLede) {
   const lang = getLang(); const entry = PAGES[name] && PAGES[name].description;
-  if (lang === DEFAULT || !entry || !entry[lang] || !same(entry.en, description)) return null;
+  if (lang === DEFAULT || !entry || !entry[lang] || !same(entry.en, description) || !same(entry.enLede, mdLede)) return null;
   return [entry[lang].lede, entry[lang].rest || ''];
 }
 

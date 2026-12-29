@@ -1,0 +1,165 @@
+{
+  "description": {
+    "en": "A data table: one rounded frame, a tinted header row with sentence-case labels, hairlines between rows. Columns describe the fields; each can format its cells with `render`. A column that is `sortable` has a header to press: once for its order (an arrow down), again to turn it round (an arrow up), a third time for the rows as given. A row with `children` has a button before its first cell that shows the rows under it (and says so: aria-expanded); they sort with the rest. `limit` shows the first rows and a \"Show all\" button; `footer` adds rows under them all (totals); a column's `bar` draws a bar under its cells.",
+    "ja": {
+      "lede": "データの表です。角の丸い 1 つの枠、文頭だけ大文字のラベルが並ぶ淡く色づいた見出し行、行の間の細い罫線でできています。",
+      "rest": "列はフィールドを表し、それぞれ `render` でセルの表示を整えられます。`sortable` の列には押せる見出しがあります。1 回押すとその列の順（下向きの矢印）、もう 1 回で逆順（上向きの矢印）、3 回目で渡されたままの行の順になります。`children` を持つ行には最初のセルの前にボタンがあり、その下の行を表示します（そしてそれを aria-expanded で伝えます）。それらの行もほかの行と一緒に並べ替えられます。`limit` は最初の数行と「Show all」ボタンを表示します。`footer` はすべての行の下に行（合計）を追加します。列の `bar` はセルの下にバーを描きます。"
+    },
+    "tr": {
+      "lede": "Bir veri tablosu: yuvarlatılmış tek bir çerçeve, yalnızca ilk harfi büyük etiketleri olan renklendirilmiş bir başlık satırı, satırlar arasında ince çizgiler.",
+      "rest": "Sütunlar alanları tanımlar; her biri hücrelerini `render` ile biçimlendirebilir. `sortable` olan bir sütunun basılabilen bir başlığı vardır: bir kez basınca kendi sırası (aşağı ok), yeniden basınca tersi (yukarı ok), üçüncü kez basınca satırların verildiği sıra. `children` içeren bir satırın ilk hücresinden önce, altındaki satırları gösteren bir düğme bulunur (ve bunu söyler: aria-expanded); bu satırlar ötekilerle birlikte sıralanır. `limit` ilk satırları ve bir \"Show all\" düğmesini gösterir; `footer` hepsinin altına satırlar ekler (toplamlar); bir sütunun `bar` değeri hücrelerinin altına bir çubuk çizer."
+    },
+    "ru": {
+      "lede": "Таблица данных: одна скруглённая рамка, тонированная строка заголовков с подписями, где заглавная только первая буква, тонкие линии между строками.",
+      "rest": "Столбцы описывают поля; каждый может форматировать свои ячейки через `render`. У столбца с `sortable` заголовок можно нажать: один раз — его порядок (стрелка вниз), ещё раз — обратный (стрелка вверх), третий раз — строки в том порядке, в каком они переданы. У строки с `children` перед первой ячейкой есть кнопка, которая показывает строки под ней (и сообщает об этом: aria-expanded); они сортируются вместе с остальными. `limit` показывает первые строки и кнопку «Show all»; `footer` добавляет строки под всеми остальными (итоги); `bar` у столбца рисует полосу под его ячейками."
+    },
+    "zh": {
+      "lede": "数据表格：一个圆角外框，带有句首大写标签的浅色表头行，行与行之间是细线。",
+      "rest": "列用来描述字段；每一列都可以用 `render` 格式化自己的单元格。带 `sortable` 的列有一个可以按下的表头：按一次按该列的顺序排列（向下箭头），再按一次反过来（向上箭头），按第三次恢复为传入时的行顺序。带 `children` 的行在第一个单元格前有一个按钮，用来显示它下面的行（并通过 aria-expanded 说明这一点）；这些行与其余行一起排序。`limit` 显示前几行和一个“Show all”按钮；`footer` 在所有行下方添加行（合计）；列的 `bar` 在其单元格下方绘制一条横条。"
+    },
+    "pt": {
+      "lede": "Uma tabela de dados: uma única moldura arredondada, uma linha de cabeçalho tingida com rótulos só com a inicial maiúscula, linhas finas entre as linhas.",
+      "rest": "As colunas descrevem os campos; cada uma pode formatar suas células com `render`. Uma coluna `sortable` tem um cabeçalho para pressionar: uma vez para a sua ordem (uma seta para baixo), de novo para invertê-la (uma seta para cima), uma terceira vez para as linhas como foram dadas. Uma linha com `children` tem um botão antes da primeira célula que mostra as linhas abaixo dela (e informa isso: aria-expanded); elas são ordenadas com as demais. `limit` mostra as primeiras linhas e um botão \"Show all\"; `footer` acrescenta linhas abaixo de todas (totais); o `bar` de uma coluna desenha uma barra sob suas células."
+    }
+  },
+  "sections": {
+    "Rows and Columns": {
+      "en": "Every table has one look: 14px words on a 20px line, 8 above and below them, 12 at both sides. A row of one line is exactly 40 tall with the hairline under it counted inside, so rows sit on the 8px grid and line up with a 40 button beside them; the words sit centred in the row. A row whose words wrap grows by whole lines of 20. A table drawn as one card per row on a phone keeps its card's own spacing.",
+      "ja": {
+        "title": "行と列",
+        "text": "どの表も見た目は 1 つです。20px の行に 14px の文字、上下 8、左右 12 です。文字が 1 行の行は、下の細い罫線を含めてちょうど高さ 40 なので、行は 8px グリッドに乗り、隣に置いた高さ 40 のボタンとそろいます。文字は行の中央に置かれます。文字が折り返す行は、20 の行単位で高くなります。スマートフォンで 1 行を 1 枚のカードとして描く表は、カード自身の余白を保ちます。"
+      },
+      "tr": {
+        "title": "Satırlar ve Sütunlar",
+        "text": "Her tablonun tek bir görünümü vardır: 20px'lik satırda 14px yazı, üstte ve altta 8, iki yanda 12. Yazısı tek satır olan bir satır, altındaki ince çizgi de içinde sayılarak tam 40 yüksekliğindedir; böylece satırlar 8px'lik ızgaraya oturur ve yanlarındaki 40'lık bir düğmeyle hizalanır; yazı satırın ortasında durur. Yazısı alt satıra geçen bir satır, 20'lik tam satırlarla büyür. Telefonda her satırı bir kart olarak çizilen bir tablo, kartının kendi boşluklarını korur."
+      },
+      "ru": {
+        "title": "Строки и столбцы",
+        "text": "У всех таблиц один вид: текст 14px при высоте строки 20px, по 8 сверху и снизу, по 12 с обеих сторон. Строка таблицы с одной строкой текста имеет высоту ровно 40, включая тонкую линию под ней, поэтому строки ложатся на сетку 8px и выравниваются с кнопкой высотой 40 рядом; текст стоит по центру строки. Строка, в которой текст переносится, растёт на целые строки по 20. Таблица, которая на телефоне рисуется как одна карточка на строку, сохраняет отступы своей карточки."
+      },
+      "zh": {
+        "title": "行与列",
+        "text": "所有表格只有一种样式：14px 的文字配 20px 行高，上下各 8，左右各 12。只有一行文字的行恰好高 40，其下方的细线也算在内，因此各行落在 8px 网格上，并与旁边高 40 的按钮对齐；文字在行内居中。文字换行的行按 20 的整行增高。在手机上以每行一张卡片绘制的表格，保留卡片自身的间距。"
+      },
+      "pt": {
+        "title": "Linhas e Colunas",
+        "text": "Toda tabela tem um único visual: texto de 14px em linha de 20px, 8 acima e abaixo, 12 dos dois lados. Uma linha de tabela com uma só linha de texto tem exatamente 40 de altura, contando a linha fina abaixo dela, de modo que as linhas ficam na grade de 8px e se alinham com um botão de 40 ao lado; o texto fica centralizado na linha. Uma linha cujo texto quebra cresce em linhas inteiras de 20. Uma tabela desenhada como um cartão por linha em um celular mantém o espaçamento do próprio cartão."
+      }
+    },
+    "Sort by a Column": {
+      "en": "A column with `sortable` has a header to press, as on FieldRun's Runs: once for the column's own order (an arrow down), again to turn it round (an arrow up), a third time for the rows as they were given, here what needs you first. An unsorted column shows a faint up-and-down only under the pointer. `sortable: true` compares the cells (words A to Z with their figures in order, numbers, dates; an empty cell last either way); a function compares two rows your way, as Status does in the order of the work. `sortFirst: 'descending'` starts Updated with the newest. The sorted column's header says which way to a screen reader (`aria-sort`). Leave `sort` out and the table keeps its own; give `sort` and `onSortChange` to keep it yourself.",
+      "ja": {
+        "title": "列で並べ替える",
+        "text": "`sortable` を持つ列には、FieldRun の Runs と同じように押せる見出しがあります。1 回押すとその列自身の順（下向きの矢印）、もう 1 回で逆順（上向きの矢印）、3 回目で渡されたままの行の順になります。ここでは、先に対応が必要なものの順です。並べ替えていない列は、ポインターを載せたときだけ薄い上下の矢印を表示します。`sortable: true` はセルを比較します（言葉は A から Z、その中の数字は数の順。数値、日付。空のセルはどちらの向きでも最後）。関数を渡すと 2 つの行を独自の方法で比較でき、Status は作業の順でそうしています。`sortFirst: 'descending'` は Updated を新しい順から始めます。並べ替えた列の見出しは、スクリーンリーダーに向きを伝えます（`aria-sort`）。`sort` を省くと表が自分で並び順を保ち、`sort` と `onSortChange` を渡すと自分で保てます。"
+      },
+      "tr": {
+        "title": "Bir Sütuna Göre Sıralama",
+        "text": "`sortable` olan bir sütunun, FieldRun'daki Runs'ta olduğu gibi basılabilen bir başlığı vardır: bir kez basınca sütunun kendi sırası (aşağı ok), yeniden basınca tersi (yukarı ok), üçüncü kez basınca satırların verildiği sıra; burada bu, önce sizi bekleyenlerdir. Sıralanmamış bir sütun, soluk yukarı-aşağı okunu yalnızca imlecin altındayken gösterir. `sortable: true` hücreleri karşılaştırır (sözcükler A'dan Z'ye, içlerindeki sayılar sırasıyla; sayılar; tarihler; boş bir hücre iki yönde de sonda); bir işlev ise iki satırı sizin istediğiniz gibi karşılaştırır, Status'un işin sırasına göre yaptığı gibi. `sortFirst: 'descending'` Updated sütununu en yeniyle başlatır. Sıralanan sütunun başlığı yönü ekran okuyucuya söyler (`aria-sort`). `sort` verilmezse tablo kendi sıralamasını tutar; kendiniz tutmak için `sort` ve `onSortChange` verin."
+      },
+      "ru": {
+        "title": "Сортировка по столбцу",
+        "text": "У столбца с `sortable` заголовок можно нажать, как в Runs у FieldRun: один раз — собственный порядок столбца (стрелка вниз), ещё раз — обратный (стрелка вверх), третий раз — строки в том порядке, в каком они были переданы, здесь это то, что требует вашего внимания первым. Неотсортированный столбец показывает бледные стрелки вверх-вниз только под указателем. `sortable: true` сравнивает ячейки (слова от A до Z с числами в них по порядку, числа, даты; пустая ячейка в любом направлении последняя); функция сравнивает две строки по-вашему, как это делает Status в порядке работы. `sortFirst: 'descending'` начинает Updated с самых новых. Заголовок отсортированного столбца сообщает направление программе чтения с экрана (`aria-sort`). Если не передавать `sort`, таблица хранит сортировку сама; передайте `sort` и `onSortChange`, чтобы хранить её самостоятельно."
+      },
+      "zh": {
+        "title": "按列排序",
+        "text": "带 `sortable` 的列有一个可以按下的表头，就像 FieldRun 的 Runs 那样：按一次按该列自身的顺序排列（向下箭头），再按一次反过来（向上箭头），按第三次恢复为传入时的行顺序，这里是最先需要你处理的排在前面。未排序的列只有在指针悬停时才显示淡淡的上下箭头。`sortable: true` 比较单元格（文字从 A 到 Z，其中的数字按大小排列；数值；日期；空单元格无论哪个方向都排在最后）；传入函数则按你的方式比较两行，Status 就是这样按工作的先后顺序排列的。`sortFirst: 'descending'` 让 Updated 从最新的开始。已排序列的表头会向屏幕阅读器说明方向（`aria-sort`）。不传 `sort` 时，表格自己保存排序；传入 `sort` 和 `onSortChange` 则由你自己保存。"
+      },
+      "pt": {
+        "title": "Ordenar por uma Coluna",
+        "text": "Uma coluna com `sortable` tem um cabeçalho para pressionar, como em Runs do FieldRun: uma vez para a ordem da própria coluna (uma seta para baixo), de novo para invertê-la (uma seta para cima), uma terceira vez para as linhas como foram dadas, aqui o que precisa de você primeiro. Uma coluna não ordenada mostra setas suaves para cima e para baixo apenas sob o ponteiro. `sortable: true` compara as células (palavras de A a Z com seus números em ordem, números, datas; uma célula vazia por último nos dois sentidos); uma função compara duas linhas do seu jeito, como Status faz na ordem do trabalho. `sortFirst: 'descending'` começa Updated pelo mais recente. O cabeçalho da coluna ordenada informa o sentido a um leitor de tela (`aria-sort`). Omita `sort` e a tabela guarda a própria ordenação; passe `sort` e `onSortChange` para guardá-la você mesmo."
+      }
+    },
+    "Rows That Open, Bars, the First Few and a Total": {
+      "en": "Tables of a site's requests. A row with `children` has a button before its first cell, its chevron the wings every part that opens something draws (⌄, and ⌃ while open): pressed, the rows under it show (a browser's versions), it says so to a screen reader (`aria-expanded`), and they sort with the rest. A column's `bar` draws a bar under its cells, as long as the row's share of the largest: `bar: 'hits'` on the name measures the requests, which keep their own column. `limit` shows the first rows and \"Show all\" under them. `footer` adds rows under them all, never sorted (the total). Numbers line up on the right with the column's own `style`.",
+      "ja": {
+        "title": "開く行、バー、最初の数行、合計",
+        "text": "サイトへのリクエストの表です。`children` を持つ行には最初のセルの前にボタンがあり、そのシェブロンは、何かを開くすべての部品が描く翼の形です（⌄、開いている間は ⌃）。押すと、その下の行（ブラウザーのバージョン）が表示され、スクリーンリーダーにそれを伝え（`aria-expanded`）、それらの行もほかの行と一緒に並べ替えられます。列の `bar` はセルの下にバーを描き、その長さは最大の行に対するその行の割合です。名前の列の `bar: 'hits'` はリクエスト数を測り、リクエスト数は自分の列も保ちます。`limit` は最初の数行と、その下に「Show all」を表示します。`footer` はすべての行の下に、並べ替えられない行（合計）を追加します。数値は列自身の `style` で右にそろえます。"
+      },
+      "tr": {
+        "title": "Açılan Satırlar, Çubuklar, İlk Birkaç Satır ve Bir Toplam",
+        "text": "Bir sitenin isteklerini gösteren tablolar. `children` içeren bir satırın ilk hücresinden önce bir düğme bulunur; okunun biçimi, bir şey açan her parçanın çizdiği kanatlardır (⌄, açıkken ⌃): basılınca altındaki satırlar görünür (bir tarayıcının sürümleri), bunu ekran okuyucuya söyler (`aria-expanded`) ve bu satırlar ötekilerle birlikte sıralanır. Bir sütunun `bar` değeri hücrelerinin altına, satırın en büyüğe oranı kadar uzun bir çubuk çizer: addaki `bar: 'hits'` istekleri ölçer, istekler de kendi sütununu korur. `limit` ilk satırları ve altlarında \"Show all\" gösterir. `footer` hepsinin altına, hiç sıralanmayan satırlar ekler (toplam). Sayılar, sütunun kendi `style` değeriyle sağa hizalanır."
+      },
+      "ru": {
+        "title": "Раскрывающиеся строки, полосы, первые несколько строк и итог",
+        "text": "Таблицы запросов к сайту. У строки с `children` перед первой ячейкой есть кнопка; её шеврон — «крылья», которые рисует каждый элемент, что-то открывающий (⌄, а в открытом состоянии ⌃): по нажатию показываются строки под ней (версии браузера), она сообщает об этом программе чтения с экрана (`aria-expanded`), и они сортируются вместе с остальными. `bar` у столбца рисует под его ячейками полосу, длина которой равна доле строки от наибольшего значения: `bar: 'hits'` у названия измеряет запросы, у которых остаётся свой столбец. `limit` показывает первые строки и «Show all» под ними. `footer` добавляет под всеми строками строки, которые никогда не сортируются (итог). Числа выравниваются по правому краю собственным `style` столбца."
+      },
+      "zh": {
+        "title": "可展开的行、横条、前几行与合计",
+        "text": "一个网站的请求表格。带 `children` 的行在第一个单元格前有一个按钮，它的箭头是所有可展开部件都绘制的翼形（⌄，展开时为 ⌃）：按下后，它下面的行（某个浏览器的各个版本）会显示出来，它会向屏幕阅读器说明这一点（`aria-expanded`），这些行与其余行一起排序。列的 `bar` 在其单元格下方绘制一条横条，长度为该行占最大值的比例：名称列上的 `bar: 'hits'` 度量请求数，而请求数仍保留自己的列。`limit` 显示前几行，并在其下方显示“Show all”。`footer` 在所有行下方添加从不参与排序的行（合计）。数字通过列自身的 `style` 靠右对齐。"
+      },
+      "pt": {
+        "title": "Linhas que Abrem, Barras, as Primeiras e um Total",
+        "text": "Tabelas das requisições de um site. Uma linha com `children` tem um botão antes da primeira célula, e seu chevron são as asas que toda peça que abre algo desenha (⌄, e ⌃ enquanto aberta): ao ser pressionado, as linhas abaixo dela aparecem (as versões de um navegador), ele informa isso a um leitor de tela (`aria-expanded`), e elas são ordenadas com as demais. O `bar` de uma coluna desenha uma barra sob suas células, com o comprimento da fração da linha em relação à maior: `bar: 'hits'` no nome mede as requisições, que mantêm a própria coluna. `limit` mostra as primeiras linhas e \"Show all\" abaixo delas. `footer` acrescenta linhas abaixo de todas, nunca ordenadas (o total). Os números se alinham à direita com o `style` da própria coluna."
+      }
+    },
+    "A Column Drawn Your Own Way": {
+      "en": "",
+      "ja": {
+        "title": "独自に描く列",
+        "text": ""
+      },
+      "tr": {
+        "title": "Kendi İstediğiniz Gibi Çizilen Bir Sütun",
+        "text": ""
+      },
+      "ru": {
+        "title": "Столбец, нарисованный по-своему",
+        "text": ""
+      },
+      "zh": {
+        "title": "按你自己的方式绘制的列",
+        "text": ""
+      },
+      "pt": {
+        "title": "Uma Coluna Desenhada do Seu Jeito",
+        "text": ""
+      }
+    },
+    "Plain, Inside a Card": {
+      "en": "`variant=\"plain\"` takes the frame, the fill and the tinted header away and leaves the hairlines: for a table inside a [Panel](#/Components/Panel), which is already a frame, where a second frame would box the rows twice. The type is one step smaller, so more rows fit.",
+      "ja": {
+        "title": "プレーン、カードの中で",
+        "text": "`variant=\"plain\"` は枠、塗り、色づいた見出しを取り除き、細い罫線だけを残します。すでに枠である [Panel](#/Components/Panel) の中の表のためのもので、そこで 2 つ目の枠があると行を二重に囲んでしまいます。文字は 1 段階小さいので、より多くの行が収まります。"
+      },
+      "tr": {
+        "title": "Sade, Bir Kartın İçinde",
+        "text": "`variant=\"plain\"` çerçeveyi, dolguyu ve renklendirilmiş başlığı kaldırır, ince çizgileri bırakır: zaten bir çerçeve olan bir [Panel](#/Components/Panel) içindeki tablo içindir; orada ikinci bir çerçeve satırları iki kez kutuya alırdı. Yazı bir kademe küçüktür, böylece daha çok satır sığar."
+      },
+      "ru": {
+        "title": "Простой вид внутри карточки",
+        "text": "`variant=\"plain\"` убирает рамку, заливку и тонированный заголовок и оставляет тонкие линии: для таблицы внутри [Panel](#/Components/Panel), которая уже сама является рамкой и где вторая рамка обвела бы строки дважды. Шрифт на одну ступень меньше, поэтому помещается больше строк."
+      },
+      "zh": {
+        "title": "朴素样式，用在卡片内",
+        "text": "`variant=\"plain\"` 去掉外框、填充和浅色表头，只留下细线：用于 [Panel](#/Components/Panel) 内的表格，Panel 本身已经是一个外框，再加一个外框会把行框两次。字号小一级，因此能容纳更多行。"
+      },
+      "pt": {
+        "title": "Simples, Dentro de um Cartão",
+        "text": "`variant=\"plain\"` tira a moldura, o preenchimento e o cabeçalho tingido e deixa as linhas finas: para uma tabela dentro de um [Panel](#/Components/Panel), que já é uma moldura, onde uma segunda moldura cercaria as linhas duas vezes. O texto é um nível menor, então cabem mais linhas."
+      }
+    },
+    "A Row of Actions on Each File": {
+      "en": "A list of files to open, in FieldRun's Files for the Visit. The file's name is the link that opens it, its icon before it; what it is, in words, or a quiet \"Not said\"; its size; Edit and Remove at the row's end, ghosts, so a row of them stays quiet. Remove asks first. Their column's header has no words: `title: ''`, with `label: 'Actions'` for screen readers.",
+      "ja": {
+        "title": "各ファイルに並ぶ操作",
+        "text": "開くファイルの一覧で、FieldRun の Files for the Visit にあります。ファイル名はそのファイルを開くリンクで、前にアイコンが付きます。続いて、それが何かを示す言葉、または控えめな「Not said」。そのサイズ。行の末尾には Edit と Remove があり、ゴーストなので、それらが並んでも行は静かなままです。Remove は先に確認を求めます。この列の見出しには言葉がありません。`title: ''` とし、スクリーンリーダー向けに `label: 'Actions'` を付けます。"
+      },
+      "tr": {
+        "title": "Her Dosyada Bir Dizi İşlem",
+        "text": "Açılacak dosyaların bir listesi; FieldRun'daki Files for the Visit'te. Dosyanın adı onu açan bağlantıdır, simgesi adından önce gelir; ne olduğu, sözcüklerle ya da sessiz bir \"Not said\" ile; boyutu; satırın sonunda Edit ve Remove, hayalet düğmeler olarak, böylece bunlardan oluşan bir sıra sessiz kalır. Remove önce sorar. Sütunlarının başlığında sözcük yoktur: `title: ''`, ekran okuyucular için de `label: 'Actions'`."
+      },
+      "ru": {
+        "title": "Ряд действий у каждого файла",
+        "text": "Список файлов, которые можно открыть, в Files for the Visit у FieldRun. Имя файла — ссылка, которая его открывает, перед ним значок; что это за файл — словами или неброское «Not said»; его размер; в конце строки Edit и Remove — кнопки-«призраки», чтобы ряд таких кнопок оставался спокойным. Remove сначала спрашивает. В заголовке их столбца нет слов: `title: ''` и `label: 'Actions'` для программ чтения с экрана."
+      },
+      "zh": {
+        "title": "每个文件上的一排操作",
+        "text": "一个可打开的文件列表，出自 FieldRun 的 Files for the Visit。文件名就是打开它的链接，前面是它的图标；然后是用文字说明它是什么，或者一个低调的“Not said”；它的大小；行尾是 Edit 和 Remove，采用幽灵样式，这样一排这样的按钮也不显得喧闹。Remove 会先询问。它们所在列的表头没有文字：`title: ''`，并为屏幕阅读器提供 `label: 'Actions'`。"
+      },
+      "pt": {
+        "title": "Uma Fileira de Ações em Cada Arquivo",
+        "text": "Uma lista de arquivos para abrir, em Files for the Visit do FieldRun. O nome do arquivo é o link que o abre, com o ícone antes dele; o que ele é, em palavras, ou um discreto \"Not said\"; seu tamanho; Edit e Remove no fim da linha, como botões fantasma, para que uma fileira deles fique discreta. Remove pergunta antes. O cabeçalho da coluna deles não tem palavras: `title: ''`, com `label: 'Actions'` para leitores de tela."
+      }
+    }
+  }
+}

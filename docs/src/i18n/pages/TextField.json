@@ -1,0 +1,234 @@
+{
+  "description": {
+    "en": "A text box with its label, a hint, and an error when there is one. The label is tied to the field (and the hint and error to it through aria-describedby), so a screen reader says all three. Any other prop (value, onChange, placeholder, type, autoComplete) goes on the `<input>`; className and style go on the wrapper, so a field sizes like any other box in a row.",
+    "ja": {
+      "lede": "ラベル、ヒント、そしてエラーがあればそのエラーを備えたテキストボックスです。",
+      "rest": "ラベルはフィールドに結び付けられ（ヒントとエラーも aria-describedby を通じてフィールドに結び付けられ）るので、スクリーンリーダーは 3 つすべてを読み上げます。それ以外のプロパティ（value、onChange、placeholder、type、autoComplete）は `<input>` に渡されます。className と style はラッパーに付くので、フィールドは行の中のほかのボックスと同じようにサイズが決まります。"
+    },
+    "tr": {
+      "lede": "Etiketi, bir ipucu ve varsa hatasıyla birlikte bir metin kutusu.",
+      "rest": "Etiket alana bağlıdır (ipucu ve hata da aria-describedby ile ona bağlanır), bu yüzden ekran okuyucu üçünü de okur. Diğer tüm prop'lar (value, onChange, placeholder, type, autoComplete) `<input>` öğesine gider; className ve style sarmalayıcıya gider, böylece alan bir satırdaki diğer kutular gibi boyutlanır."
+    },
+    "ru": {
+      "lede": "Текстовое поле с меткой, подсказкой и ошибкой, когда она есть.",
+      "rest": "Метка связана с полем (а подсказка и ошибка — с ним через aria-describedby), поэтому программа чтения с экрана озвучивает все три. Любое другое свойство (value, onChange, placeholder, type, autoComplete) передаётся в `<input>`; className и style попадают на обёртку, поэтому поле получает размер так же, как любой другой блок в ряду."
+    },
+    "zh": {
+      "lede": "带有标签、提示以及（出错时）错误信息的文本框。",
+      "rest": "标签与输入框相关联（提示和错误则通过 aria-describedby 与之关联），因此屏幕阅读器会把三者都读出来。其他属性（value、onChange、placeholder、type、autoComplete）都传给 `<input>`；className 和 style 则作用在外层容器上，因此输入框的尺寸与一行中的其他盒子一样确定。"
+    },
+    "pt": {
+      "lede": "Uma caixa de texto com seu rótulo, uma dica e um erro, quando houver.",
+      "rest": "O rótulo está ligado ao campo (e a dica e o erro, a ele por meio de aria-describedby), então um leitor de tela anuncia os três. Qualquer outra prop (value, onChange, placeholder, type, autoComplete) vai para o `<input>`; className e style vão para o wrapper, então um campo é dimensionado como qualquer outra caixa em uma linha."
+    }
+  },
+  "sections": {
+    "A Field, and What It Can Carry": {
+      "en": "What a TextField can be, at a glance: a label, a placeholder and a hint; an icon; an error; a password, with its button inside; several lines; one to read, not change, with its copy button inside ([CopyField](#/Components/CopyField): a read-only TextField and that button, made once); a disabled one. Each has a section below, and so do its sizes, the round shape and a search box.",
+      "ja": {
+        "title": "フィールドと、それが備えられるもの",
+        "text": "TextField でできることの一覧です。ラベル、プレースホルダー、ヒント。アイコン。エラー。ボタンを内側に持つパスワード。複数行。変更せずに読むためのもので、コピーボタンを内側に持つもの（[CopyField](#/Components/CopyField)：読み取り専用の TextField とそのボタンを、一度で作ったもの）。無効のもの。それぞれに下のセクションがあり、サイズ、丸い形、検索ボックスにもセクションがあります。"
+      },
+      "tr": {
+        "title": "Bir Alan ve Taşıyabildikleri",
+        "text": "Bir TextField'ın neler olabileceği, bir bakışta: bir etiket, bir yer tutucu ve bir ipucu; bir simge; bir hata; düğmesi içinde olan bir parola; birkaç satır; değiştirmek için değil okumak için olan, kopyalama düğmesi içinde bir alan ([CopyField](#/Components/CopyField): salt okunur bir TextField ile o düğme, bir kez yapılmış hâliyle); devre dışı bir alan. Her birinin aşağıda bir bölümü var; boyutlarının, yuvarlak biçimin ve bir arama kutusunun da."
+      },
+      "ru": {
+        "title": "Поле и что оно может нести",
+        "text": "Каким может быть TextField, коротко: метка, заполнитель и подсказка; значок; ошибка; пароль с кнопкой внутри; несколько строк; поле для чтения, а не изменения, с кнопкой копирования внутри ([CopyField](#/Components/CopyField): TextField только для чтения и эта кнопка, собранные один раз); отключённое поле. У каждого ниже есть свой раздел, как и у размеров, круглой формы и поля поиска."
+      },
+      "zh": {
+        "title": "输入框及其可承载的内容",
+        "text": "TextField 可以是什么，一目了然：标签、占位符和提示；图标；错误；密码框，按钮在框内；多行；只读不改的输入框，复制按钮在框内（[CopyField](#/Components/CopyField)：只读的 TextField 加上这个按钮，一次做好）；禁用状态。每一种在下面都有一节，尺寸、圆形形状和搜索框也各有一节。"
+      },
+      "pt": {
+        "title": "Um Campo e o Que Ele Pode Levar",
+        "text": "O que um TextField pode ser, em resumo: um rótulo, um placeholder e uma dica; um ícone; um erro; uma senha, com seu botão dentro; várias linhas; um para ler, não para alterar, com o botão de copiar dentro ([CopyField](#/Components/CopyField): um TextField somente leitura e esse botão, feitos uma única vez); um desabilitado. Cada um tem uma seção abaixo, assim como os tamanhos, a forma redonda e uma caixa de busca."
+      }
+    },
+    "Sizes, and a Hint": {
+      "en": "",
+      "ja": {
+        "title": "サイズと、ヒント",
+        "text": ""
+      },
+      "tr": {
+        "title": "Boyutlar ve Bir İpucu",
+        "text": ""
+      },
+      "ru": {
+        "title": "Размеры и подсказка",
+        "text": ""
+      },
+      "zh": {
+        "title": "尺寸与提示",
+        "text": ""
+      },
+      "pt": {
+        "title": "Tamanhos e uma Dica",
+        "text": ""
+      }
+    },
+    "A Hint That Says Who Reads It": {
+      "en": "",
+      "ja": {
+        "title": "誰が読むかを伝えるヒント",
+        "text": ""
+      },
+      "tr": {
+        "title": "Kimin Okuduğunu Söyleyen Bir İpucu",
+        "text": ""
+      },
+      "ru": {
+        "title": "Подсказка, которая говорит, кто её читает",
+        "text": ""
+      },
+      "zh": {
+        "title": "说明由谁来读的提示",
+        "text": ""
+      },
+      "pt": {
+        "title": "Uma Dica Que Diz Quem a Lê",
+        "text": ""
+      }
+    },
+    "Round": {
+      "en": "`shape=\"round\"`: corners of half the height (16, 20, 24), as Button's round shape, and a round button inside. For an app whose look is round, beside round buttons. One line only: a multiline field keeps its corners and sides.\n\n**Its sides are half its height too**, as a round Button's: 16, 20 and 24 (small, medium, large; `paddingXRound` in `metrics.json`), where the default shape keeps 8, 12 and 16, so a round field has 8 more room each side. A field beside a button reads as one row, so their insides match; the button inside the end still sits as far in from the end as from the top. 20 is not a 4px step: it follows the corner.",
+      "ja": {
+        "title": "丸型",
+        "text": "`shape=\"round\"`：角の丸みは高さの半分（16、20、24）で、Button の丸い形と同じです。内側のボタンも丸くなります。見た目が丸いアプリで、丸いボタンの横に使います。1 行のみです。複数行のフィールドは角と左右の余白をそのまま保ちます。\n\n**左右の余白も高さの半分です**。丸い Button と同じく 16、20、24 です（small、medium、large。値は `paddingXRound` で、`metrics.json` にあります）。既定の形は 8、12、16 のままなので、丸いフィールドは左右それぞれ 8 広くなります。ボタンの横のフィールドは一つの行として読まれるので、内側の余白をそろえます。末尾の内側のボタンは、上からの距離と同じだけ末尾から内側に入った位置のままです。20 は 4px 刻みの値ではありません。角に従った値です。"
+      },
+      "tr": {
+        "title": "Yuvarlak",
+        "text": "`shape=\"round\"`: köşeler yüksekliğin yarısı kadardır (16, 20, 24), Button'ın yuvarlak biçimindeki gibi; içindeki düğme de yuvarlaktır. Görünümü yuvarlak olan bir uygulamada, yuvarlak düğmelerin yanında kullanılır. Yalnızca tek satır: çok satırlı bir alan köşelerini ve yanlarını korur.\n\n**Yanları da yüksekliğinin yarısıdır**, yuvarlak bir Button'ınki gibi: 16, 20 ve 24 (small, medium, large; `paddingXRound`, `metrics.json` içinde); varsayılan biçim ise 8, 12 ve 16'yı korur, yani yuvarlak bir alanın her yanında 8 daha fazla yer vardır. Bir düğmenin yanındaki alan tek bir satır olarak okunur, bu yüzden iç boşlukları eşleşir; sondaki iç düğme yine üstten olduğu kadar sondan içeridedir. 20, 4px'lik bir adım değildir: köşeyi izler."
+      },
+      "ru": {
+        "title": "Круглая форма",
+        "text": "`shape=\"round\"`: скругление углов равно половине высоты (16, 20, 24), как у круглой формы Button, и кнопка внутри тоже круглая. Для приложения с круглым стилем, рядом с круглыми кнопками. Только одна строка: многострочное поле сохраняет свои углы и боковые отступы.\n\n**Боковые отступы тоже равны половине высоты**, как у круглой Button: 16, 20 и 24 (small, medium, large; `paddingXRound` в `metrics.json`), тогда как форма по умолчанию сохраняет 8, 12 и 16, так что у круглого поля на 8 больше места с каждой стороны. Поле рядом с кнопкой читается как один ряд, поэтому их внутренние отступы совпадают; кнопка внутри в конце по-прежнему отстоит от конца настолько же, насколько от верха. 20 — не шаг в 4px: оно следует за углом."
+      },
+      "zh": {
+        "title": "圆形",
+        "text": "`shape=\"round\"`：圆角为高度的一半（16、20、24），与 Button 的圆形形状相同，框内的按钮也是圆的。用于外观为圆形的应用，放在圆形按钮旁边。仅限单行：多行输入框保持原有的圆角和左右内边距。\n\n**它的左右内边距也是高度的一半**，与圆形 Button 相同：16、20 和 24（small、medium、large；即 `paddingXRound`，在 `metrics.json` 中），而默认形状保持 8、12 和 16，因此圆形输入框每侧多出 8 的空间。按钮旁边的输入框读起来是同一行，所以两者的内边距要一致；末端的框内按钮距末端的距离仍与距顶部的距离相同。20 不是 4px 的步进：它跟随圆角。"
+      },
+      "pt": {
+        "title": "Redondo",
+        "text": "`shape=\"round\"`: cantos com metade da altura (16, 20, 24), como a forma redonda do Button, e um botão redondo dentro. Para um app de visual redondo, ao lado de botões redondos. Somente uma linha: um campo de várias linhas mantém seus cantos e suas laterais.\n\n**As laterais também têm metade da altura**, como as de um Button redondo: 16, 20 e 24 (small, medium, large; `paddingXRound` em `metrics.json`), enquanto a forma padrão mantém 8, 12 e 16; assim, um campo redondo tem 8 a mais de espaço de cada lado. Um campo ao lado de um botão é lido como uma única linha, então seus espaços internos coincidem; o botão dentro, no fim, continua tão afastado do fim quanto do topo. 20 não é um passo de 4px: ele acompanha o canto."
+      }
+    },
+    "A Search Box": {
+      "en": "The label hidden, an action to clear it",
+      "ja": {
+        "title": "検索ボックス",
+        "text": "ラベルは非表示、クリアするためのアクション付き"
+      },
+      "tr": {
+        "title": "Bir Arama Kutusu",
+        "text": "Etiket gizli, temizlemek için bir eylem"
+      },
+      "ru": {
+        "title": "Поле поиска",
+        "text": "Метка скрыта, есть действие для очистки"
+      },
+      "zh": {
+        "title": "搜索框",
+        "text": "标签隐藏，带一个清除操作"
+      },
+      "pt": {
+        "title": "Uma Caixa de Busca",
+        "text": "O rótulo oculto, uma ação para limpar"
+      }
+    },
+    "An Error, a Password, and Several Lines": {
+      "en": "",
+      "ja": {
+        "title": "エラー、パスワード、複数行",
+        "text": ""
+      },
+      "tr": {
+        "title": "Bir Hata, Bir Parola ve Birkaç Satır",
+        "text": ""
+      },
+      "ru": {
+        "title": "Ошибка, пароль и несколько строк",
+        "text": ""
+      },
+      "zh": {
+        "title": "错误、密码和多行",
+        "text": ""
+      },
+      "pt": {
+        "title": "Um Erro, uma Senha e Várias Linhas",
+        "text": ""
+      }
+    },
+    "A Button on the Label's Line, and Something at the Field's End": {
+      "en": "`labelAction` is a small text button at the end of the label's line, for the one thing a person may need instead of filling the field: \"Forgot password?\" beside Password. It sits where the field is named, so it is found before typing, and the field keeps its whole width. One per field, in a few words; it is not drawn with `hideLabel`, which leaves it no line.\n\n`trailing` is something of the app's inside the box at its end, after the words and before the field's own button (`action`): a unit (\"mi\"), a count of characters, the send button of a message box. In a field of several lines it sits at the foot, where the last line ends, so a message's send button stays by the thumb as the box grows. The field does not name it: a control in it needs its own name. For a single button that acts on the field (clear it, look something up), use `action`, which is sized and placed for you.",
+      "ja": {
+        "title": "ラベルの行のボタンと、フィールドの末尾に置くもの",
+        "text": "`labelAction` はラベルの行の末尾にある小さなテキストボタンで、フィールドに入力する代わりに必要になるかもしれない一つのことのためのものです。たとえば Password の横の「Forgot password?」です。フィールドの名前がある場所に置かれるので、入力する前に見つかり、フィールドは幅全体を保ちます。1 つのフィールドに 1 つ、数語で書きます。`hideLabel` のときは描かれません。置く行がなくなるためです。\n\n`trailing` はアプリ側のもので、ボックスの内側の末尾、文字の後ろ、フィールド自身のボタン（`action`）の前に置かれます。単位（「mi」）、文字数、メッセージボックスの送信ボタンなどです。複数行のフィールドでは、最後の行が終わる下端に置かれるので、ボックスが大きくなってもメッセージの送信ボタンは親指の近くにとどまります。フィールドはそれに名前を付けません。その中のコントロールには自身の名前が必要です。フィールドに作用するボタンが 1 つだけの場合（クリアする、何かを調べる）は、サイズと位置が自動で決まる `action` を使ってください。"
+      },
+      "tr": {
+        "title": "Etiketin Satırında Bir Düğme ve Alanın Sonunda Bir Şey",
+        "text": "`labelAction`, etiket satırının sonundaki küçük bir metin düğmesidir; kişinin alanı doldurmak yerine ihtiyaç duyabileceği tek şey içindir: Password'ün yanında \"Forgot password?\". Alanın adlandırıldığı yerde durur, bu yüzden yazmadan önce bulunur ve alan tüm genişliğini korur. Alan başına bir tane, birkaç sözcükle; `hideLabel` ile çizilmez, çünkü ona satır kalmaz.\n\n`trailing`, uygulamaya ait, kutunun içinde ve sonunda duran bir şeydir; yazıdan sonra, alanın kendi düğmesinden (`action`) önce gelir: bir birim (\"mi\"), bir karakter sayısı, bir mesaj kutusunun gönder düğmesi. Birkaç satırlı bir alanda en altta, son satırın bittiği yerde durur; böylece kutu büyürken mesajın gönder düğmesi başparmağın yanında kalır. Alan onu adlandırmaz: içindeki bir denetimin kendi adı olmalıdır. Alan üzerinde işlem yapan tek bir düğme için (temizlemek, bir şeye bakmak) `action` kullanın; boyutu ve yeri sizin için ayarlanır."
+      },
+      "ru": {
+        "title": "Кнопка в строке метки и что-то в конце поля",
+        "text": "`labelAction` — небольшая текстовая кнопка в конце строки метки для того единственного, что может понадобиться человеку вместо заполнения поля: «Forgot password?» рядом с Password. Она находится там, где поле названо, поэтому её находят до ввода, а поле сохраняет всю ширину. Одна на поле, в нескольких словах; с `hideLabel` она не рисуется: для неё не остаётся строки.\n\n`trailing` — это что-то от приложения внутри поля в его конце, после текста и перед собственной кнопкой поля (`action`): единица измерения («mi»), счётчик символов, кнопка отправки в поле сообщения. В многострочном поле оно стоит внизу, там, где кончается последняя строка, поэтому кнопка отправки сообщения остаётся под большим пальцем, когда поле растёт. Поле не даёт ему имени: элементу управления в нём нужно собственное имя. Для одной кнопки, которая действует на поле (очистить его, что-то найти), используйте `action`: её размер и место заданы за вас."
+      },
+      "zh": {
+        "title": "标签行上的按钮，以及输入框末端的内容",
+        "text": "`labelAction` 是标签行末端的一个小文字按钮，用于人们可能不填写该字段而需要做的那一件事：Password 旁边的“Forgot password?”。它位于字段名称所在的位置，因此在输入之前就能找到，输入框也保持完整宽度。每个字段一个，用几个词；使用 `hideLabel` 时不会绘制它，因为那样它就没有可放的行。\n\n`trailing` 是应用自己放在框内末端的内容，位于文字之后、输入框自身的按钮（`action`）之前：单位（“mi”）、字符计数、消息框的发送按钮。在多行输入框中，它位于底部最后一行结束的地方，因此输入框变高时，消息的发送按钮仍在拇指旁边。输入框不会为它命名：其中的控件需要有自己的名称。如果只是一个作用于输入框的按钮（清除、查找），请使用 `action`，它的尺寸和位置已为你设定好。"
+      },
+      "pt": {
+        "title": "Um Botão na Linha do Rótulo e Algo no Fim do Campo",
+        "text": "`labelAction` é um pequeno botão de texto no fim da linha do rótulo, para a única coisa de que uma pessoa pode precisar em vez de preencher o campo: \"Forgot password?\" ao lado de Password. Ele fica onde o campo é nomeado, então é encontrado antes de digitar, e o campo mantém toda a largura. Um por campo, em poucas palavras; não é desenhado com `hideLabel`, que não lhe deixa linha.\n\n`trailing` é algo do app dentro da caixa, no fim dela, depois do texto e antes do botão do próprio campo (`action`): uma unidade (\"mi\"), uma contagem de caracteres, o botão de enviar de uma caixa de mensagem. Em um campo de várias linhas ele fica na base, onde a última linha termina, então o botão de enviar de uma mensagem continua perto do polegar à medida que a caixa cresce. O campo não lhe dá nome: um controle dentro dele precisa do próprio nome. Para um único botão que age sobre o campo (limpar, consultar algo), use `action`, que já vem dimensionado e posicionado para você."
+      }
+    },
+    "A Link to Copy": {
+      "en": "Read-only, with the copy button inside it",
+      "ja": {
+        "title": "コピーするリンク",
+        "text": "読み取り専用で、コピーボタンを内側に持ちます"
+      },
+      "tr": {
+        "title": "Kopyalanacak Bir Bağlantı",
+        "text": "Salt okunur, kopyalama düğmesi içinde"
+      },
+      "ru": {
+        "title": "Ссылка для копирования",
+        "text": "Только для чтения, с кнопкой копирования внутри"
+      },
+      "zh": {
+        "title": "可复制的链接",
+        "text": "只读，复制按钮在框内"
+      },
+      "pt": {
+        "title": "Um Link para Copiar",
+        "text": "Somente leitura, com o botão de copiar dentro"
+      }
+    },
+    "Quiet: No Box Until It Is Used": {
+      "en": "For words that are the page's own, edited where they are read: an open note's title and its checklist's rows. `variant=\"quiet\"` draws no box at rest; under the pointer the field's edge shows, and typing in it, its focus ring, as any field's. So there is no box until you point at it or type in it.",
+      "ja": {
+        "title": "控えめ：使われるまでボックスなし",
+        "text": "ページ自身の言葉で、読まれるその場で編集されるもののためのものです。開いているノートのタイトルや、そのチェックリストの行などです。`variant=\"quiet\"` は、何もしていないときはボックスを描きません。ポインターを重ねるとフィールドの縁が現れ、入力中はほかのフィールドと同じようにフォーカスリングが現れます。つまり、ポインターを合わせるか入力するまで、ボックスはありません。"
+      },
+      "tr": {
+        "title": "Sessiz: Kullanılana Kadar Kutu Yok",
+        "text": "Sayfanın kendi sözleri olan ve okundukları yerde düzenlenen metinler içindir: açık bir notun başlığı ve yapılacaklar listesinin satırları. `variant=\"quiet\"` dururken kutu çizmez; imlecin altında alanın kenarı görünür, içine yazarken de her alandaki gibi odak halkası. Yani üzerine gelene ya da içine yazana kadar kutu yoktur."
+      },
+      "ru": {
+        "title": "Тихий вариант: без рамки, пока не используется",
+        "text": "Для слов, которые принадлежат самой странице и редактируются там же, где читаются: заголовок открытой заметки и строки её списка дел. `variant=\"quiet\"` в покое не рисует рамку; под указателем показывается край поля, а при вводе — его кольцо фокуса, как у любого поля. Так что рамки нет, пока вы не наведёте на поле указатель или не начнёте в нём печатать."
+      },
+      "zh": {
+        "title": "安静：使用前没有边框",
+        "text": "用于属于页面本身、在阅读处直接编辑的文字：打开的笔记的标题及其清单的各行。`variant=\"quiet\"` 在静止时不绘制边框；指针悬停时显示输入框的边缘，在其中输入时显示焦点环，与任何输入框一样。因此，在你指向它或在其中输入之前，没有边框。"
+      },
+      "pt": {
+        "title": "Discreto: Sem Caixa Até Ser Usado",
+        "text": "Para palavras que são da própria página, editadas onde são lidas: o título de uma nota aberta e as linhas da sua lista de tarefas. `variant=\"quiet\"` não desenha caixa em repouso; sob o ponteiro, a borda do campo aparece e, ao digitar nele, seu anel de foco, como em qualquer campo. Assim, não há caixa até você apontar para ele ou digitar nele."
+      }
+    }
+  }
+}
