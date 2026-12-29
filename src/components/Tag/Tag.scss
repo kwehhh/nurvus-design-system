@@ -8,6 +8,7 @@
 $tag-medium: map.get($tag-sizes, "medium");
 $tag-default: map.get($tag-medium, "variants", "default");
 $tag-code: map.get($tag-medium, "variants", "code");
+$tag-solid: map.get($tag-medium, "variants", "solid");
 
 // A look's box at a size: what metrics.json gives each (the colours are the look's own, below).
 @mixin tag-box($v) {
@@ -62,6 +63,26 @@ $tag-code: map.get($tag-medium, "variants", "code");
     &[data-tone="info"] { --tag-tint: var(--nv-info); }
   }
 
+  // Solid (variant="solid"): a filled chip for a short code that must stand out in a row of text. Its fill is the
+  // tone's fill and its words the colour made for that fill: accent and danger have theirs (--nv-accent-fill and
+  // --nv-on-accent, as a primary Button); success, warning and info are their own colour under the page's, the pair
+  // every theme already keeps at 4.5:1 the other way round; neutral is the text colour at 80% (tools/contrast.mjs
+  // TAG_SOLID_MIX) with the page's under it. Checked in every theme when the themes are built. The edge stays, see-through, so it is as tall as default.
+  &[data-variant="solid"] {
+    --tag-fill: color-mix(in srgb, var(--nv-text) 80%, var(--nv-bg));
+    --tag-on: var(--nv-bg);
+    @include tag-box($tag-solid);
+    border-color: transparent;
+    background: var(--tag-fill);
+    color: var(--tag-on);
+
+    &[data-tone="accent"] { --tag-fill: var(--nv-accent-fill); --tag-on: var(--nv-on-accent); }
+    &[data-tone="danger"] { --tag-fill: var(--nv-danger-fill, var(--nv-danger)); --tag-on: var(--nv-on-danger, var(--nv-bg)); }
+    &[data-tone="success"] { --tag-fill: var(--nv-success); }
+    &[data-tone="warning"] { --tag-fill: var(--nv-warning); }
+    &[data-tone="info"] { --tag-fill: var(--nv-info); }
+  }
+
   // Large (size="large"): a roomier tag, 28 tall in both looks, 12 at the sides, corners 8. The default look
   // 4 above and below inside its edge, the code look 6 (no edge); the words keep their 12px. Every number of the box is
   // written again for each look, so a large code tag takes none of the large default's. Corners: a small part's step 2 with its size (small 4,
@@ -73,6 +94,7 @@ $tag-code: map.get($tag-medium, "variants", "code");
         border-radius: corner(map.get($s, "radius"));
 
         &[data-variant="code"] { @include tag-box(map.get($s, "variants", "code")); }
+        &[data-variant="solid"] { @include tag-box(map.get($s, "variants", "solid")); }
       }
     }
   }

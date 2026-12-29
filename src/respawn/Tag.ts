@@ -5,9 +5,10 @@ import { updatable, NurvusElement } from './update';
 import '../components/Tag/Tag.scss';
 
 export type TagTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
-export type TagVariant = 'default' | 'code';
+export type TagVariant = 'default' | 'code' | 'solid';
 /** 'large': 28 tall in both looks, 12 at the sides, corners 8. As the React Tag. */
-export type TagSize = 'medium' | 'large';
+/** 'small': 18 tall in every look, 4 at the sides, 11px words, corners 4: for a tag in a table's row or a line of small type. */
+export type TagSize = 'small' | 'medium' | 'large';
 
 export interface TagProps extends ElementProps {
   /** Color: neutral (muted text) or one of the theme's accent / status colors. */
@@ -20,7 +21,7 @@ export interface TagProps extends ElementProps {
   children?: Child;
 }
 
-/** A small label for a status or a name ("new", "preview", "demo"), its corners 6; `variant: 'code'` for code words, `size: 'large'` for a roomier one. */
+/** A small label for a status or a name ("new", "preview", "demo"), its corners 6; `variant: 'code'` for code words, `'solid'` for a filled chip; `size: 'large'` for a roomier one, `'small'` (18 tall) for one in a table's row. */
 export default function Tag(props: TagProps = {}): NurvusElement<HTMLSpanElement, TagProps> {
   return updatable(({ tone = 'neutral', variant = 'default', size = 'medium', children, className, ...rest }: TagProps) => spawn<HTMLSpanElement>({
     className: classNames(className, 'tag', CONSTANT.CLASS_PREFIX),

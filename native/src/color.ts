@@ -1,10 +1,10 @@
-import { GHOST_MIX, GHOST_TONE_INK, INK_MIX, OUTLINE_MIX, PRESS_MIX, TAG_CODE_TINT, TAG_CODE_TINTS, opposite } from './shared/contrast';
+import { GHOST_MIX, GHOST_TONE_INK, INK_MIX, OUTLINE_MIX, PRESS_MIX, TAG_CODE_TINT, TAG_CODE_TINTS, TAG_SOLID, TAG_SOLID_MIX, opposite } from './shared/contrast';
 
 /**
  * NURVUS's colour mixes, as values: what its CSS does with color-mix() on the web. The steps are NURVUS's own
  * (tools/contrast.mjs, copied as it is), so a part here changes with them.
  */
-export { GHOST_MIX, GHOST_TONE_INK, INK_MIX, OUTLINE_MIX, PRESS_MIX, TAG_CODE_TINT, TAG_CODE_TINTS, opposite };
+export { GHOST_MIX, GHOST_TONE_INK, INK_MIX, OUTLINE_MIX, PRESS_MIX, TAG_CODE_TINT, TAG_CODE_TINTS, TAG_SOLID, TAG_SOLID_MIX, opposite };
 
 /**
  * color-mix(in srgb, a share, b): `share` of a (0 to 1), each channel as a browser works it out: from 0 to 1, kept to 6

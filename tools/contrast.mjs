@@ -277,6 +277,10 @@ export const GHOST_GROUNDS = ['bg', 'surface'];
  * 4.5:1 on each tint over the page and over a card.
  */
 export const TAG_CODE_TINT = 0.12;
+// A solid Tag: neutral's fill is the text colour at this share with the page's; its words are the page's colour.
+export const TAG_SOLID_MIX = 0.8;
+// A solid Tag's fill and its words, by tone (roles; 'mix' = the text at TAG_SOLID_MIX with bg).
+export const TAG_SOLID = { neutral: ['mix', 'bg'], accent: ['accent-fill', 'on-accent'], danger: ['danger-fill', 'on-danger'], success: ['success', 'bg'], warning: ['warning', 'bg'], info: ['info', 'bg'] };
 export const TAG_CODE_TINTS = { neutral: 'accent-fill', accent: 'accent-fill', success: 'success', warning: 'warning', danger: 'danger', info: 'info' };
 
 /**
@@ -338,6 +342,14 @@ export function checkPress(theme) {
       rows.push({ token: 'text', against: `outline ${state}`, ratio, min: 4.5, pass: ratio >= 4.5 });
     });
   }
+  // A solid Tag (TAG_SOLID): its words on its fill, 4.5:1, each tone.
+  Object.entries(TAG_SOLID).forEach(([tone, [fillRole, onRole]]) => {
+    const fill = fillRole === 'mix' ? (isHex(text) && isHex(theme.colors.bg) ? mixHex(text, theme.colors.bg, TAG_SOLID_MIX) : null) : theme.colors[fillRole] || theme.colors[tone];
+    const on = theme.colors[onRole] || theme.colors.bg;
+    if (!isHex(fill) || !isHex(on)) return;
+    const ratio = contrast(on, fill);
+    rows.push({ token: onRole, against: `solid tag ${tone}`, ratio, min: 4.5, pass: ratio >= 4.5 });
+  });
   GHOST_GROUNDS.filter((g) => isHex(text) && isHex(theme.colors[g])).forEach((g) => {
     Object.entries(GHOST_MIX).forEach(([state, share]) => {
       const ratio = contrast(text, mixHex(text, theme.colors[g], share));

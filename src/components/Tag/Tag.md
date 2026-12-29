@@ -38,3 +38,32 @@ import { Layout, Tag } from '@nurvus/ui';
   <Tag size="large" variant="code">React</Tag>
 </Layout>
 ```
+
+### Solid
+`variant="solid"` is a filled chip, for a short code that must stand out in a row of text: a continent beside a country, a request's method beside its address. The fill is the tone's own and the words the colour made for it, 4.5:1 in every theme. Use it for a few codes in a row; a page of filled chips shouts, and for a status the default look is enough.
+```jsx
+import { Layout, Tag } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 } style={ { flexWrap: 'wrap' } }>
+  <Tag variant="solid">EU</Tag>
+  <Tag variant="solid" tone="accent">GET</Tag>
+  <Tag variant="solid" tone="warning">POST</Tag>
+  <Tag variant="solid" tone="success">200</Tag>
+  <Tag variant="solid" tone="danger">500</Tag>
+  <Tag variant="solid" tone="info">HEAD</Tag>
+</Layout>
+```
+
+### Small
+`size="small"` is 18 tall in every look, 4 at the sides, the words 11px, corners 4: for a tag in a table's row or a line of small type, where a 22 tag would push the row taller.
+```jsx
+import { Layout, Tag, Text } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 8 } style={ { flexWrap: 'wrap', alignItems: 'center' } }>
+  <Tag size="small" variant="solid">NA</Tag>
+  <Text variant="caption">United States</Text>
+  <Tag size="small" variant="solid" tone="accent">GET</Tag>
+  <Tag size="small">HTTP/1.1</Tag>
+  <Tag size="small" variant="code">SCSS</Tag>
+</Layout>
+```

@@ -1,13 +1,14 @@
 import React from 'react';
 import { Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
-import { TAG_CODE_TINT, TAG_CODE_TINTS, mix, seeThrough } from './color';
+import { TAG_CODE_TINT, TAG_CODE_TINTS, TAG_SOLID, TAG_SOLID_MIX, mix, seeThrough } from './color';
 import tagMetrics from './shared/tagMetrics.json';
 import { corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
 
 export type TagTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
-export type TagVariant = 'default' | 'code';
+export type TagVariant = 'default' | 'code' | 'solid';
 /** 'large': 28 tall in both looks, 12 at the sides, corners 8. As @nurvus/ui's Tag. */
-export type TagSize = 'medium' | 'large';
+/** 'small': 18 tall in every look, 4 at the sides, 11px words, corners 4: for a tag in a table's row or a line of small type. */
+export type TagSize = 'small' | 'medium' | 'large';
 
 export interface TagProps extends Omit<ViewProps, 'children'> {
   /** Color: neutral (muted text) or one of the theme's accent / status colors. */
@@ -32,6 +33,12 @@ function look(c: NurvusTheme['colors'], tone: TagTone, variant: TagVariant): { e
   if (variant === 'code') {
     const tint = c[TAG_CODE_TINTS[tone] as keyof typeof c];
     return { edge: 'transparent', fill: seeThrough(tint, TAG_CODE_TINT), ink: c.text };
+  }
+  if (variant === 'solid') {
+    // Tag.scss: the tone's fill and the words made for it (TAG_SOLID, tools/contrast.mjs).
+    const [fillRole, onRole] = TAG_SOLID[tone];
+    const all = c as unknown as Record<string, string>;
+    return { edge: 'transparent', fill: fillRole === 'mix' ? mix(c.text, c.bg, TAG_SOLID_MIX) : all[fillRole] || all[tone], ink: all[onRole] || c.bg };
   }
   const color = tone === 'neutral' ? c['text-muted'] : c[tone];
   return { edge: seeThrough(color, 0.45), fill: seeThrough(color, 0.1), ink: mix(color, c.text, 0.8) };

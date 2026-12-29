@@ -59,8 +59,9 @@ $modal-sizes: (
 
 // Tag: src/components/Tag/metrics.json
 $tag-sizes: (
-  "medium": (radius: 0.375rem, "variants": ("default": (padding-y: 0.0625rem, padding-x: 0.5rem, border-width: 1px, font-size: 0.75rem, line-height: 1.125rem, font-weight: 500), "code": (padding-y: 0.25rem, padding-x: 0.5rem, border-width: 0px, font-size: 0.75rem, line-height: 1rem, font-weight: 600))),
-  "large": (radius: 0.5rem, "variants": ("default": (padding-y: 0.25rem, padding-x: 0.75rem, border-width: 1px, font-size: 0.75rem, line-height: 1.125rem, font-weight: 500), "code": (padding-y: 0.375rem, padding-x: 0.75rem, border-width: 0px, font-size: 0.75rem, line-height: 1rem, font-weight: 600))),
+  "small": (radius: 0.25rem, "variants": ("default": (padding-y: 0, padding-x: 0.25rem, border-width: 1px, font-size: 0.6875rem, line-height: 1rem, font-weight: 500), "code": (padding-y: 0.0625rem, padding-x: 0.25rem, border-width: 0px, font-size: 0.6875rem, line-height: 1rem, font-weight: 600), "solid": (padding-y: 0, padding-x: 0.25rem, border-width: 1px, font-size: 0.6875rem, line-height: 1rem, font-weight: 700))),
+  "medium": (radius: 0.375rem, "variants": ("default": (padding-y: 0.0625rem, padding-x: 0.5rem, border-width: 1px, font-size: 0.75rem, line-height: 1.125rem, font-weight: 500), "code": (padding-y: 0.25rem, padding-x: 0.5rem, border-width: 0px, font-size: 0.75rem, line-height: 1rem, font-weight: 600), "solid": (padding-y: 0.0625rem, padding-x: 0.5rem, border-width: 1px, font-size: 0.75rem, line-height: 1.125rem, font-weight: 600))),
+  "large": (radius: 0.5rem, "variants": ("default": (padding-y: 0.25rem, padding-x: 0.75rem, border-width: 1px, font-size: 0.75rem, line-height: 1.125rem, font-weight: 500), "code": (padding-y: 0.375rem, padding-x: 0.75rem, border-width: 0px, font-size: 0.75rem, line-height: 1rem, font-weight: 600), "solid": (padding-y: 0.25rem, padding-x: 0.75rem, border-width: 1px, font-size: 0.75rem, line-height: 1.125rem, font-weight: 600))),
 );
 
 // LanguageSwitcher: src/components/LanguageSwitcher/metrics.json

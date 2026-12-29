@@ -4,9 +4,9 @@ import CONSTANT from '../../constants';
 import './Tag.scss';
 
 export type TagTone = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info';
-export type TagVariant = 'default' | 'code';
-/** 'large': 28 tall in both looks, 12 at the sides, corners 8 (medium, the default: 22, or 24 for code, corners 6). */
-export type TagSize = 'medium' | 'large';
+export type TagVariant = 'default' | 'code' | 'solid';
+/** 'large': 28 tall in both looks, 12 at the sides, corners 8 (medium, the default: 22, or 24 for code, corners 6); 'small': 18, corners 4. */
+export type TagSize = 'small' | 'medium' | 'large';
 
 export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   /** Color: neutral (muted text) or one of the theme's accent / status colors. */
@@ -14,11 +14,11 @@ export interface TagProps extends React.HTMLAttributes<HTMLSpanElement> {
   /**
    * Look: `default`, a status or a label (new, preview, demo). `code`, a word of code, a tool or a tech stack
    * (TypeScript, React, SCSS): the mono face at 600 on a faint tint of the accent's fill, no edge, 24 tall; with a
-   * status tone the tint is that tone's color. Its words are the text color, 4.5:1 on every tint in every theme.
+   * status tone the tint is that tone's color. Its words are the text color, 4.5:1 on every tint in every theme. `solid`: filled with its tone.
    */
   variant?: TagVariant;
   /**
-   * Size: `medium` (22 tall, 24 for code; corners 6) or `large`, a roomier tag: 28 tall in both looks, 4 above and below
+   * Size: `small` (18 tall), `medium` (22 tall, 24 for code; corners 6) or `large`, a roomier tag: 28 tall in both looks, 4 above and below
    * (6 for code, which has no edge) and 12 at the sides, corners 8. The words stay 12px. Sizes: metrics.json.
    */
   size?: TagSize;
