@@ -303,10 +303,11 @@
     padding: $--space--8 $--space--12;
     white-space: nowrap;
 
-    font-size: var(--nv-type-caption-size);
+    // The number 14, the rest 12: the number is what was asked for, the key under it only says which point.
+    font-size: var(--12--regular);
     line-height: 1.5;
 
-    strong { font-weight: 600; font-size: var(--nv-type-body-size); }
+    strong { font-weight: 600; font-size: var(--14--regular); }
     span { opacity: 0.75; }
   }
   &[data-tooltip="pointer"] .line-chart-tip[data-open="true"] .tooltip-bubble { pointer-events: none; }
