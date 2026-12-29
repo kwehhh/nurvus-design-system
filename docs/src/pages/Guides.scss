@@ -249,12 +249,12 @@
 
 .gd-phone-only { display: none; }
 
-// On a phone (under 640, src/phone.ts) the example keeps its own rule: the frame is 8 all round and the blocks 8
+// On a phone (under 640, src/phone.ts) the example keeps its own rule: the frame is 16 all round and the blocks 8
 // apart. 8 has no room for a number, so each number is a chip at its band's right end, over the band; the frame's is at
 // the frame's top left corner.
 @media (max-width: 639.98px) {
-  .gd-tier-header { padding: var(--space--8); }
-  .gd-tier-frame { padding: var(--space--8); }
+  .gd-tier-header { padding: var(--space--16); }
+  .gd-tier-frame { padding: var(--space--16); }
   .gd-tier-gap { height: var(--gd-gap-phone); }
   .gd-tier-mark { left: auto; right: var(--space--4); transform: translateY(-50%); z-index: 1; border: 1px solid var(--nv-border); }
   .gd-tier-frame-mark { top: 0; left: 0; right: auto; transform: none; }

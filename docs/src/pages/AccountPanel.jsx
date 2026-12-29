@@ -176,8 +176,8 @@ const ORDER = [
 ];
 
 const MEASURES = [
-  ['The panel', 'A Modal, medium: 460 wide at most; 24 in, 8 on a phone', 'One column that reads top to bottom. On a phone the Modal takes the screen\u2019s width, 8 from each edge.'],
-  ['Between sections', 'A 1px border, 16 above and below; 8 on a phone', 'Each section is one subject. A phone keeps 8 where a desk keeps 16, so more of the panel fits a short screen. The border is the page’s own, so it never fights the content.'],
+  ['The panel', 'A Modal, medium: 460 wide at most; 24 in, 16 on a phone', 'One column that reads top to bottom. On a phone the Modal takes the screen\u2019s width, 16 from each edge: a window keeps 16 there (Spacing › On a Phone).'],
+  ['Between sections', 'A 1px border, 16 above and below', 'Each section is one subject. The same on a phone: a window keeps a desk’s numbers there. The border is the page’s own, so it never fights the content.'],
   ['A section’s heading', '16, 600, an icon 16 and 8 from it', 'Its name and its icon. A value about it (38 MB of 100 MB used) goes at the right of the same line, 14 muted. The ways out have none: their button says it.'],
   ['The theme cards', 'One across, 8 apart', 'OptionCard, outline, with a ThemeSwatch (Choose a Theme). A 460 panel is too narrow for two: the words would break.'],
   ['Inside a section', '8 apart', 'One group (Spacing, Same group): heading, bar, the words under it.'],
@@ -227,8 +227,7 @@ function AccountPanel({ user, used, limit, open, onClose, onSignOut }) {
   );
 }
 
-/* .account-section { display: grid; gap: var(--space--8); padding: var(--space--8) 0; border-top: 1px solid var(--nv-border); }
-   @media (min-width: 40rem) { .account-section { padding: var(--space--16) 0; } }   (a phone keeps 8 where a desk keeps 16)
+/* .account-section { display: grid; gap: var(--space--8); padding: var(--space--16) 0; border-top: 1px solid var(--nv-border); }
    .account-head { display: flex; align-items: center; gap: var(--space--8); }
    .account-head > :last-child:not(h3) { margin-left: auto; } */`;
 
@@ -325,7 +324,7 @@ export default function AccountPanelPage() {
         <a href={ href('Components', 'Button') }>Button</a> and <a href={ href('Components', 'TextField') }>TextField</a>;
         the theme section is <a href={ href('Patterns', 'Choose a theme') }>Choose a Theme</a>. It opens in a{ ' ' }
         <a href={ href('Components', 'Modal') }>Modal</a> (medium, 460 at most) named by the address, at every width:
-        on a phone the Modal takes the screen&apos;s width, 8 from each edge (or put it in a{ ' ' }
+        on a phone the Modal takes the screen&apos;s width, 16 from each edge (or put it in a{ ' ' }
         <a href={ href('Components', 'Sheet') }>Sheet</a> there, rising from the foot). It has no <code>footer</code>: a
         panel of settings has no one action, so each form keeps its two buttons in its own section. React:
       </p>

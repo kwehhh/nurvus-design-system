@@ -37,7 +37,7 @@ import { Button, Panel, SegmentedControl, Text } from '@nurvus/ui';
 ### No Padding
 With `padding="none"`, content runs to the edges, for an image or a table.
 
-**On a phone a card is 8 in.** `padding` is 16 (`medium`, the default) or 12 (`small`) from 640 wide up; under 640 both are 8, and a caption's sides too. A card sits in a page that keeps 8 at its sides on a phone, and 16 inside every card as well would take 48 of a 390 screen from the words; 8 and 8 take 32. What the card holds keeps its own sizes, and what a finger presses is still 44 ([Spacing → On a Phone](#/Foundations/Spacing)). `@nurvus/native`'s Panel does the same from the window's width.
+**On a phone a card is 8 in.** `padding` is 16 (`medium`, the default) or 12 (`small`) from 640 wide up; under 640 both are 8, and a caption's sides too. A card sits in a page that keeps 16 at its sides on a phone, and 16 inside every card as well would take 64 of a 390 screen from the words; 16 and 8 take 48, and the card's words still start clear of the screen's edge. What the card holds keeps its own sizes, and what a finger presses is still 44 ([Spacing → On a Phone](#/Foundations/Spacing)). `@nurvus/native`'s Panel does the same from the window's width.
 ```jsx
 import { Panel } from '@nurvus/ui';
 

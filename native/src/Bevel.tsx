@@ -22,8 +22,8 @@ export const BEVEL_FRAME = 3;
 export const TitleBarInk = createContext<string | undefined>(undefined);
 
 /**
- * How far a flush Button may hang where it sits, in px (Button.scss, --nurvus-button-flush-max): a phone's Modal and
- * Sheet are 8 in, less than a Close's hang, so its square stays inside the window and its icon is drawn the rest of
- * the way off the square's middle, the drawing still ending on the content's edge.
+ * How far a flush Button may hang where it sits, in px (Button.scss, --nurvus-button-flush-max): where a window
+ * is less in than a Close's hang, its square stays inside the window and its icon is drawn the rest of the way off the
+ * square's middle, the drawing still ending on the content's edge. A Modal and a Sheet set it; at 16 in they have room.
  */
 export const FlushMax = createContext<number | undefined>(undefined);

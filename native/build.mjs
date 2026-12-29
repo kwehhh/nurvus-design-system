@@ -48,7 +48,7 @@
  *   ../src/toast.ts                            ->  src/shared/toast.ts     (ToastHost: the toasts, how long each stays, toast.success()…)
  *   ../src/icons.ts                            ->  src/shared/icons.ts     (every icon's shapes and line weight)
  *   ../src/spacing.ts                          ->  src/shared/spacing.ts   (Layout's 4px grid)
- *   ../src/phone.ts                            ->  src/shared/phone.ts     (a phone's spacing: 8 where a desk keeps 16, and where a phone starts)
+ *   ../src/phone.ts                            ->  src/shared/phone.ts     (a phone's spacing: 16 at the edges and in windows, 8 in cards, and where a phone starts)
  *   ../tools/contrast.mjs                      ->  src/shared/contrast.js  (the press, ghost and ink mixes)
  *
  *   node build.mjs copy     write src/shared/ from NURVUS

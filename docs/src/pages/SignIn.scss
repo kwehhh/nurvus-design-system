@@ -55,7 +55,7 @@
 
 // The card: 440 wide at most, 24 in (8 on a phone: Spacing › On a Phone), a Panel's corners and edge, on the surface colour. Its rows are
 // 16 apart (the head 8 more, so 24 under it); the spacing is the card's, so the parts keep their own margins (none).
-// On a phone the rows are 8 apart, as every 16 between stacked blocks is: the head 8 more (16 under it), Forgot your
+// On a phone the card is 8 in and its rows are 8 apart, as a card's are there (the page keeps 16 at its sides): the head 8 more (16 under it), Forgot your
 // password? still 8 under its field, Sign In 16 under it (the form's 8 and 8 more: twice the form's gap, as on a desk).
 .sign-in-card {
   display: grid;
@@ -135,7 +135,7 @@
   color: var(--nv-text);
 }
 
-// On a phone, 8 where a desk keeps 16: the fields, and above and below each Divider. The title's 24 and the 24 over
+// On a phone, 8 between stacked blocks where a desk keeps 16: the fields, and above and below each Divider. The title's 24 and the 24 over
 // the buttons stay: the rule moves 16 alone. The page is 480 at most at any width, so it asks the box it is in (the
 // docs' stage) for the width; an app would use @media (max-width: 30rem).
 @container si-stage (max-width: 30rem) {
@@ -250,9 +250,6 @@
 
 .si-phone {
   max-width: 24.5625rem; // 393, an iPhone's width
-
-  // A phone's page keeps 8 at its sides (Spacing › On a Phone).
-  .si-stage { padding-inline: var(--space--8); }
 }
 
 .si-figure {

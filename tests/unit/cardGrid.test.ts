@@ -45,9 +45,9 @@ test('the px left over go one each to the first columns, so the row ends on the 
 test('a phone: the gap is 8 for one column under 640 and for two small columns, each 136 or more', () => {
   assert.deepEqual([at(358).columns, at(358).compact], [1, false]);
   assert.equal(at(358).gap, 8); // one column on a phone: the cards are 8 apart down the page
-  const phone = at(374, { compactMin: CARD_GRID.compactMin }); // a 390 phone, 8 at each side
-  assert.deepEqual([phone.columns, phone.gap, phone.compact, phone.cardWidth], [2, 8, true, 183]);
-  assert.equal(CARD_GRID.compactGap, 8); // a phone's step: its page's own sides
+  const phone = at(358, { compactMin: CARD_GRID.compactMin }); // a 390 phone, 16 at each side
+  assert.deepEqual([phone.columns, phone.gap, phone.compact, phone.cardWidth], [2, 8, true, 175]);
+  assert.equal(CARD_GRID.compactGap, 8); // a phone's step for cards: what a card keeps inside
   assert.equal(CARD_GRID.gap, 16); // a desk's is as it was
   assert.equal(at(358, { compactMin: 136, gap: 4 }).gap, 4); // never wider than the grid's own gap
   assert.equal(at(358, { compactMin: 136, gap: 24 }).gap, 8);

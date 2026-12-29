@@ -129,10 +129,11 @@ export default function NativeGuide() {
         each release measures every native part against the web one in every theme: size, corners, colours and type.
       </p>
       <p className="gd-p">
-        On a phone (a window under 640 wide) the page and what holds things on it keep 8 where a wider window keeps
-        16 (<a href={ href('Foundations', 'Spacing') }>Spacing › On a Phone</a>): <code>Panel</code>, <code>Modal</code>{ ' ' }
-        and <code>Sheet</code> do it from the window&apos;s width, and <code>PHONE</code>, <code>isPhone(width)</code>,{ ' ' }
-        <code>phoneSpace(16, width)</code> and <code>pageFrame(width)</code> give your own screens the same numbers.
+        On a phone (a window under 640 wide) the screen&apos;s edges and windows keep 16, and cards take 8 where a
+        wider window keeps 16 (<a href={ href('Foundations', 'Spacing') }>Spacing › On a Phone</a>): <code>Panel</code>{ ' ' }
+        is 8 in from the window&apos;s width, <code>Modal</code> and <code>Sheet</code> keep 16, and <code>PHONE</code>,{ ' ' }
+        <code>isPhone(width)</code>, <code>phoneSpace(16, width)</code> (a card&apos;s step) and{ ' ' }
+        <code>pageFrame(width)</code> (the page&apos;s frame) give your own screens the same numbers.
       </p>
 
       <h2 className="gd-h2">Versions</h2>

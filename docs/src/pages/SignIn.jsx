@@ -99,7 +99,7 @@ const MEASURES = [
   ['The card', '440 wide at most; 24 in, 8 on a phone; 12 corners, a 1px edge, the surface colour', 'A Panel’s corners and edge. WordMe.sh’s own card is 28 in with 20 corners; NURVUS keeps its 24 and 12, and a phone’s 8 (Spacing › On a Phone).'],
   ['The title', 'The title type role (22 on a 28 line, 600) as the h1; the line under it 16 muted, 4 below', 'The page’s one heading, the size of a panel’s title. WordMe.sh’s is 28, 800.'],
   ['The alerts', 'Callouts at their one size, 14 on a 22 line, 8 apart; 24 under the title’s line, 16 above Email (16 and 8 on a phone)', 'One size for all three, so none reads louder by its type.'],
-  ['The fields', 'TextField large (48), 16 apart; 8 on a phone', 'Big enough for a thumb; the same gap as the form’s other rows. A phone keeps 8 where a desk keeps 16 (Spacing › On a Phone).'],
+  ['The fields', 'TextField large (48), 16 apart; 8 on a phone', 'Big enough for a thumb; the same gap as the form’s other rows. In a card a phone keeps 8 where a desk keeps 16 (Spacing › On a Phone).'],
   ['Forgot your password?', '14 on a 20 line, 600, the accent; 8 under Password, 32 above Sign In (16 on a phone)', 'Close to its field, well apart from the button: twice the form’s gap, 16 on a desk and 8 on a phone.'],
   ['Sign In', 'Button primary large (48), the card’s width', 'The one thing to press.'],
   ['The way to an account', '14 on a 20 line (the caption type), muted, centred, its link 600; 16 under Sign In, 8 on a phone', 'A link in a sentence, not a second button, the size and weight of Forgot your password?, so the two read as the same kind of help.'],
@@ -211,7 +211,7 @@ const LINK_DIFFERS = [
 ];
 
 const LINK_MEASURES = [
-  ['The page', '480 wide at most, centred; no edge, no fill but the page’s; on a phone the screen less 8 at each side', 'FieldRun’s public pages’ reading width.'],
+  ['The page', '480 wide at most, centred; no edge, no fill but the page’s; on a phone the screen less 16 at each side', 'FieldRun’s public pages’ reading width.'],
   ['The top row', '44 tall, in three columns (44, the rest, 44); Back an icon-only ghost Button (40 square, chevron-left), pulled 12 left so its icon’s box starts at the page’s edge; the logo centred', 'The empty 44 at the right balances Back, so the logo stays in the middle.'],
   ['The title', 'The title type role (22 on a 28 line, 600), centred; 24 above and below', 'The page’s one heading, at a panel title’s size, as the card has it.'],
   ['The fields', 'TextField large (48), 16 apart, 8 on a phone; Did You Mean, the code’s line and the error in the same gap', 'One rhythm for everything about the address.'],
@@ -277,7 +277,7 @@ const SignIn = () => {
    .sign-in-submit { width: 100%; margin-top: var(--space--16); }
    .sign-in-switch { text-align: center; }
    .sign-in-switch a { font-weight: 600; }
-   @media (max-width: 30rem) {   (a phone keeps 8 where a desk keeps 16)
+   @media (max-width: 30rem) {   (in a card a phone keeps 8 where a desk keeps 16)
      .sign-in-card { gap: var(--space--8); padding: var(--space--8); }
      .sign-in-form { gap: var(--space--8); }
      .sign-in-forgot { margin-top: 0; }
@@ -445,7 +445,7 @@ const SignInLinkFirst = () => {
    .sign-in-link-title { padding: var(--space--24) 0; text-align: center; }
    .sign-in-link-form { display: grid; gap: var(--space--24); }
    .sign-in-link-fields { display: grid; gap: var(--space--16); }
-   @media (max-width: 30rem) {   (a phone keeps 8 where a desk keeps 16)
+   @media (max-width: 30rem) {   (between stacked blocks a phone keeps 8 where a desk keeps 16)
      .sign-in-link-fields { gap: var(--space--8); }
      .sign-in-link > .nurvus.divider[data-spacing] { margin-block: var(--space--8); }
    }
@@ -624,9 +624,9 @@ export default function SignInPattern() {
 
       <h2 className="gd-h2">On a Phone</h2>
       <p className="gd-p">
-        The same page at an iPhone&apos;s width (393): the bar and the card take the screen&apos;s width less 8 at each
-        side, the card 8 in (<a href={ href('Foundations', 'Spacing') }>Spacing › On a Phone</a>: a phone keeps 8 where
-        a desk keeps 16, so the fields get the width). The fields stay large and the button the card&apos;s width, so everything is a thumb&apos;s
+        The same page at an iPhone&apos;s width (393): the bar and the card take the screen&apos;s width less 16 at each
+        side, the card 8 in (<a href={ href('Foundations', 'Spacing') }>Spacing › On a Phone</a>: the page keeps 16
+        at the screen&apos;s edges and a card takes 8, so the fields get the width). The fields stay large and the button the card&apos;s width, so everything is a thumb&apos;s
         reach; the alerts wrap, never scroll.
       </p>
       <figure className="si-figure si-phone">

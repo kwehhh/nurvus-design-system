@@ -39,13 +39,13 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
 
 // Modal.scss, from the same numbers (shared/modalMetrics.json and shared/motion.json, copied from NURVUS by
 // build.mjs): over everything, the page behind dimmed (black at 30%) and closing it on a press; the modal in the
-// middle, 8 clear of every edge of a phone plus its insets (16 of a wider window), as wide as that leaves up to its size's width (400, 460,
-// 640), 8 in on a phone (24 from 640 wide up), a 1px edge, 12 corners, the raised colour (the lighter of the page and the card: white in a light theme), NURVUS's xl shadow; its title in the
-// title role with Close beside it, 16 above what it holds (8 on a phone), which scrolls when tall. It opens by growing from 60% of
+// middle, 16 clear of every edge plus a phone's insets, as wide as that leaves up to its size's width (400, 460,
+// 640), 16 in on a phone (24 from 640 wide up), a 1px edge, 12 corners, the raised colour (the lighter of the page and the card: white in a light theme), NURVUS's xl shadow; its title in the
+// title role with Close beside it, 16 above what it holds, which scrolls when tall. It opens by growing from 60% of
 // its size, starting 40% of its own height lower and see-through, in 0.3s on the web's curve, and leaves sinking 12%
 // to 90% as it fades, in 0.2s ease-in; the dim fades with it. When the phone asks for less motion, a fade alone:
 // 0.15s in, 0.1s out.
-// A footer, as a Sheet's: pinned under what scrolls, a hairline across the modal above it, 16 over its buttons (8 on a phone), 12
+// A footer, as a Sheet's: pinned under what scrolls, a hairline across the modal above it, 16 over its buttons, 12
 // apart: sharing the width on a phone, each at least its own width, each its own width at the right edge from 640 wide
 // up; stacked, full width, 8 apart, the action on top, when they don't fit side by side (footer.tsx); what scrolls
 // keeps as much above the hairline.
@@ -58,7 +58,7 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * page: a question, a short form, a person's account. A modal: screen readers stay inside it, and a press on the page
  * behind, its Close, the back button (Android), Esc (the web) or the escape gesture (iOS) closes it. It opens by
  * growing from 60% of its size, starting 40% of its own height lower, in 0.3s, and leaves in 0.2s (a fade alone when
- * the phone asks for less motion). On a phone it takes the screen's width, 8 from each edge. Reads the phone's
+ * the phone asks for less motion). On a phone it takes the screen's width, 16 from each edge. Reads the phone's
  * insets from react-native-safe-area-context's SafeAreaProvider (an Expo app has one); without it, none.
  */
 export default function Modal({ visible = false, onClose, title, label, size = 'medium', children, footer, id, style, ...restProps }: ModalProps) {

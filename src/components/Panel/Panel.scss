@@ -29,7 +29,7 @@
   }
 
   // The room inside: 16 (12 small). On a phone (under the sm breakpoint, src/phone.ts) both are 8: a card sits in a
-  // page that keeps 8 at its sides there, and 16 inside every card as well would take the width its words need.
+  // page that keeps 16 at its sides there, and 16 inside every card as well would take the width its words need.
   --nurvus-panel-pad: #{$--space--8};
   @media (min-width: map-get($nurvus-breakpoints, sm)) {
     --nurvus-panel-pad: #{$--space--16};

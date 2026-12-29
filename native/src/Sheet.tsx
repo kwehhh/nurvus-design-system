@@ -56,7 +56,7 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
 }
 
 // Sheet.scss: over everything, the page behind dimmed (black at 30%) and closing it on a press. At the foot: as wide as
-// the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides and 16 under the content (8 and 8 on a phone, under 640 wide), inside what scrolls
+// the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides and 16 under the content, inside what scrolls
 // with it, plus the phone's inset under its home bar (48 outside what scrolls cuts rows off); a 1px edge but at the foot, 12 corners at the top, the
 // page colour, NURVUS's xl shadow; the handle 48 x 4, round, border-strong, 16 above the title; the title in the title
 // role, 16 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in

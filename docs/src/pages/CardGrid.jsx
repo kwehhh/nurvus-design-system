@@ -294,13 +294,12 @@ export default function CardGrid() {
       </p>
       <p className="gd-p">
         <strong>On a phone the gap is { SMALL_GAP }.</strong> The two small columns are { SMALL_GAP } apart, across
-        and down, and so is one column in a grid under { PHONE_RULE.below } wide: the step a phone&apos;s page keeps at
-        its two sides (<a href={ href('Foundations', 'Spacing') }>Spacing › On a Phone</a>). A phone is narrow, and{ ' ' }
-        { GAP } between the cards and { GAP } at each side would take { 3 * GAP } of a 390 screen; { SMALL_GAP } takes{ ' ' }
-        { 3 * SMALL_GAP }, and the cards get the rest: two of { cardGridColumns({ width: 390 - 2 * PHONE_PAD, compactMin: SMALL }).cardWidth },
+        and down, and so is one column in a grid under { PHONE_RULE.below } wide: the step a card keeps inside on a phone
+        (<a href={ href('Foundations', 'Spacing') }>Spacing › On a Phone</a>). A phone is narrow: the page keeps{ ' ' }
+        { PHONE_PAD } at each side, clear of the screen&apos;s edge, and { SMALL_GAP } between the cards gives them
+        the rest: two of { cardGridColumns({ width: 390 - 2 * PHONE_PAD, compactMin: SMALL }).cardWidth },
         not { cardGridColumns({ width: 390 - 2 * PAD, compactMin: SMALL, compactGap: GAP }).cardWidth }. The gap is the same step as the
-        room outside the cards, so they read as a grid; a smaller gap than the room outside reads as one pair pushed
-        together. From two full columns up the gap is { GAP }, and one column in a grid { PHONE_RULE.below } wide or more (a list on a desk) keeps { GAP } too. <code>compactGap</code> is read when
+        room inside each card, so the cards read as one grid inside the page&apos;s frame. From two full columns up the gap is { GAP }, and one column in a grid { PHONE_RULE.below } wide or more (a list on a desk) keeps { GAP } too. <code>compactGap</code> is read when
         given; when it is not, it is { SMALL_GAP }, or the grid&apos;s <code>gap</code> if that is smaller.
       </p>
       <div className="cg-pair cg-pair-phone">

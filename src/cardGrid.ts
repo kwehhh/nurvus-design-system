@@ -6,7 +6,7 @@ import { PHONE } from './phone';
 // The rule: a card is never narrower than `min`; there are as many columns as fit with `gap` between them; the cards
 // share the row equally, so nothing is left over. A card's widest is then a leftover of `min`, not a number of its own:
 // one px before another column fits. With 260 and 16: 535 in one column (2 × 260 + 16 − 1), 398 in two, 352 in three.
-// On a phone the gap is 8, the page's own sides there (src/phone.ts): two small columns are `compactGap` apart, and so
+// On a phone the gap is 8, a card's own padding there (src/phone.ts): two small columns are `compactGap` apart, and so
 // is one column in a grid under 640 wide (a phone's, or a column as narrow). One column in a wider grid (a list on a
 // desk) keeps `gap`.
 
@@ -22,9 +22,8 @@ export const CARD_GRID = {
   /** Two small columns, where two full ones don't fit: a small card is at least this wide. */
   compactMin: 136,
   /**
-   * On a phone, cards are this far apart, across and down: 8, the step a phone's page keeps at its two sides, so two
-   * small columns sit as far from each other as from the screen's edges, and the cards keep the width. One column in a
-   * grid under 640 wide is 8 apart too.
+   * On a phone, cards are this far apart, across and down: 8, the step a card keeps inside there, so the cards keep the
+   * width (the page keeps 16 at its two sides). One column in a grid under 640 wide is 8 apart too.
    */
   compactGap: 8,
 } as const;

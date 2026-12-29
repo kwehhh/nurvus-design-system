@@ -259,7 +259,7 @@ export default function Button({
   // Flush (Button.scss): a ghost hangs out by its padding with words, by the room round its drawing for an icon alone
   // (iconLook.ts, flushPull), on both sides or the one named.
   const pull = flush && type === 'ghost' ? (wingsOnly ? (m.height - 6) / 2 : iconOnly ? flushPull(size, icon, iconSize) : sides) : 0;
-  // Where the part it sits in has less room than its hang (FlushMax: a phone's Modal and Sheet), it hangs that far and
+  // Where the part it sits in has less room than its hang (FlushMax: a window less in than the hang), it hangs that far and
   // an icon alone is drawn the rest of the way off its square's middle (Button.scss, --nurvus-button-flush-max).
   const hangBy = flushMax === undefined ? pull : Math.min(pull, Math.max(0, flushMax));
   const flushRest = iconOnly && !wingsOnly && (flush === 'start' || flush === 'end') ? pull - hangBy : 0;

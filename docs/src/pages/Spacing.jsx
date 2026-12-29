@@ -49,26 +49,27 @@ const HERO = [
   ['The hero and the next section', '48', 'A large section break.'],
 ];
 
-// On a phone: what the page and its containers keep, beside a desk's. The numbers are the design data's own
+// On a phone: what the screen's edges, windows and cards keep, beside a desk's. The numbers are the design data's own
 // (src/phone.ts, src/cardGrid.ts, the Modal's and the Sheet's metrics.json), so this table cannot drift from the parts.
 const ON_A_PHONE = [
   ['The page\'s frame, on all four sides', PHONE.frame.desk, PHONE.frame.phone],
-  ['Inside a card (a Panel, a StatTile)', PHONE.deskSpace, PHONE.space],
-  ['Between the cards of a grid, across and down', CARD_GRID.gap, CARD_GRID.compactGap],
-  ['Between blocks stacked down the page (the filters, then the list they narrow)', PHONE.deskSpace, PHONE.space],
-  ['Between the sections or rows inside a card or a window (a form\'s fields, a panel\'s sections, above and below a Divider)', PHONE.deskSpace, PHONE.space],
   ['A Modal, from the screen\'s edge', modalMetrics.edgeWide, modalMetrics.edge],
   ['Inside a Modal', modalMetrics.paddingWide, modalMetrics.padding],
   ['Inside a Sheet, at its sides and under what it holds', sheetMetrics.paddingXWide, sheetMetrics.paddingX],
+  ['Between the sections or rows inside a window (a panel\'s sections, a form\'s fields)', PHONE.deskSpace, PHONE.deskSpace],
+  ['Inside a card (a Panel, a StatTile)', PHONE.deskSpace, PHONE.space],
+  ['Between the cards of a grid, across and down', CARD_GRID.gap, CARD_GRID.compactGap],
+  ['Between blocks stacked down the page (the filters, then the list they narrow)', PHONE.deskSpace, PHONE.space],
+  ['Between the rows of a list, and the rows or fields inside a card', PHONE.deskSpace, PHONE.space],
 ];
 
 // What the rules turned up, in NURVUS and in the first app built on it (FieldRun).
 const FINDINGS = [
-  ['This site\'s own page frame', 'was 28 from the top and 32 from the sides on a desk, and 20 and 16 on a phone: off the scale, and different on each axis.', 'Now 32 all round on a desk and 8 on a phone.'],
+  ['This site\'s own page frame', 'was 28 from the top and 32 from the sides on a desk, and 20 and 16 on a phone: off the scale, and different on each axis.', 'Now 32 all round on a desk and 16 on a phone.'],
   ['Inside a control', 'a table cell padded 10 above and below, so a row was 41: off the scale and off the grid.', 'A control\'s height is what sits on the grid (24, 32, 40, 48, 56); its padding above and below is what that height leaves. A table cell now pads 8, and a one-line row is held at exactly 40 with its line counted inside. A Button\'s side padding is on the scale: 16 at 40 tall and up, 12 at 32, 8 at 24 (it was 14 and 10).'],
   ['A display headline', 'had no tier. "A title and its subtitle: 4" reads as touching under a 42px headline, so pages picked their own: FieldRun\'s home page put its line 16 under the headline and its button 28 under that (16 + 12, off the scale).', 'At display size (28px and up) a headline and its line are 12 apart; the rest of a hero keeps its tiers (Big type, above).'],
   ['"4: an icon and its label"', 'said this scale, while a Button puts its icon 8 from the label.', 'Both are right: 4 in a line of text, 8 inside a control. The scale above now says so.'],
-  ['FieldRun\'s runs page', 'had a 32 frame at the sides but 12 under the header (16 and 12 on a phone), the filters 12 under the search, and its table ran to the window\'s edges while the search box above it stopped at the frame.', 'The frame is the same on every side, 32 on a desk and 8 on a phone; the search and the filters are 8 apart; the table (or the list) is 16 below them (8 on a phone), and the table sits inside the frame like everything else.'],
+  ['FieldRun\'s runs page', 'had a 32 frame at the sides but 12 under the header (16 and 12 on a phone), the filters 12 under the search, and its table ran to the window\'s edges while the search box above it stopped at the frame.', 'The frame is the same on every side, 32 on a desk and 16 on a phone; the search and the filters are 8 apart; the table (or the list) is 16 below them (8 on a phone), and the table sits inside the frame like everything else.'],
 ];
 
 /** A worked example: the runs page's top, with each space marked by its tier. */
@@ -109,7 +110,7 @@ function TierDemo() {
         </div>
       </div>
       <figcaption>
-        Every hatched band is a space at its true size. The frame is the same on all four sides: 32 on a desk, 8 on a
+        Every hatched band is a space at its true size. The frame is the same on all four sides: 32 on a desk, 16 on a
         phone (as the second rule says, and as this example does at a phone&apos;s width). Inside it, the search box
         and the Who filter are 8 apart and the filters 8 under them (same group: they all narrow one list); the table
         is 16 under those on a desk (same section: it is what they narrow) and 8 on a phone. The table sits inside the frame like everything
@@ -192,7 +193,7 @@ const RULES = [
   },
   {
     id: 'frame',
-    rule: <><strong>A frame is the same on all four sides.</strong> A container&apos;s padding is the step of what it holds: a card holding groups pads 16; a page holding sections has a 32 frame on a desk, as far from the header as from the side. On a phone the frame is 8 all round, a card pads 8, and sections are 24 apart (On a Phone, below).</>,
+    rule: <><strong>A frame is the same on all four sides.</strong> A container&apos;s padding is the step of what it holds: a card holding groups pads 16; a page holding sections has a 32 frame on a desk, as far from the header as from the side. On a phone the frame is 16 all round, a card pads 8, and sections are 24 apart (On a Phone, below).</>,
     right: { title: '16 on all four sides', note: 'The card holds its content evenly.', draw: <Frame top={ 16 } side={ 16 } /> },
     wrong: { title: '8 above and below, 16 at the sides', note: <>Squeezed at the top and the foot: the usual slip, <code>padding: 8px 16px</code>.</>, draw: <Frame top={ 8 } side={ 16 } /> },
   },
@@ -378,12 +379,13 @@ export default function Spacing() {
         sets its own spacing (a Button puts its icon 8 from its label): the tiers are for what you put on a page.
       </p>
 
-      <h3 className="gd-h3">On a Phone: 8 Where a Desk Keeps 16</h3>
+      <h3 className="gd-h3">On a Phone: 16 at the Edges, 8 in Cards</h3>
       <p className="gd-p">
-        On a phone (a window under { PHONE.below } wide, the <code>sm</code> breakpoint) the page and what holds things
-        on it keep <strong>{ PHONE.space }</strong> where a desk keeps { PHONE.deskSpace }: the page&apos;s frame, the
-        room inside a card and inside a window, a window&apos;s distance from the screen&apos;s edge, the gap of a grid
-        of cards, and the gap between blocks stacked down the page.
+        On a phone (a window under { PHONE.below } wide, the <code>sm</code> breakpoint) the screen&apos;s edges and
+        windows keep <strong>{ PHONE.edge }</strong>: the page&apos;s frame, a top bar&apos;s sides, a window&apos;s
+        distance from the screen and the room inside it. Cards take <strong>{ PHONE.space }</strong> where a desk
+        keeps { PHONE.deskSpace }: the room inside a card, the gap of a grid of cards, the gap between blocks stacked
+        down the page, and between the rows of a list.
       </p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers gd-on-a-phone">
@@ -397,10 +399,11 @@ export default function Spacing() {
         </table>
       </div>
       <ul className="gd-list">
-        <li><strong>Why.</strong> A phone is about 390 wide, and the levels nest: a page, a card in it, a row in the card. { PHONE.deskSpace } at each side of each level takes { 4 * PHONE.deskSpace } of the 390 before any content; { PHONE.space } takes { 4 * PHONE.space }, so words and pictures get the width. A grid&apos;s two small cards are { Math.floor((390 - 2 * PHONE.frame.phone - CARD_GRID.compactGap) / 2) } wide, not { Math.floor((390 - 2 * PHONE.deskSpace - PHONE.deskSpace) / 2) }.</li>
+        <li><strong>Why 16 at the edges.</strong> A phone&apos;s screen has rounded corners and often a case round it. Content { PHONE.space } from the glass reads as cut off, and a window { PHONE.space } from the screen no longer reads as lying over the page. { PHONE.edge } is the least that keeps both clear.</li>
+        <li><strong>Why 8 in cards.</strong> A phone is about 390 wide, and inside the page the levels still nest: a card, a row in the card. { PHONE.deskSpace } at each side of each level takes the width from the words; { PHONE.space } inside a card and between two cards gives it back. A grid&apos;s two small cards are { Math.floor((390 - 2 * PHONE.frame.phone - CARD_GRID.compactGap) / 2) } wide, not { Math.floor((390 - 2 * PHONE.deskSpace - PHONE.deskSpace) / 2) }.</li>
+        <li><strong>A window is not a card.</strong> A Modal, a Sheet and a panel in one keep a desk&apos;s numbers on a phone: { PHONE.edge } inside, and their sections and fields as far apart as on a desk. A card on the page takes { PHONE.space }, and so do the rows and fields inside it.</li>
         <li><strong>What stays.</strong> What a finger presses is still 44, so nothing is harder to hit. A control keeps its own height and the padding inside it (a button, a field), a row of controls keeps its gaps (8 between buttons, 12 in a window&apos;s footer), text keeps its sizes, and a page&apos;s sections stay 24 apart.</li>
-        <li><strong>One step, not a mix.</strong> The frame, the card and the gap between cards are all { PHONE.space }, so two cards sit as far from each other as from the screen&apos;s edges. { PHONE.space } between them with { PHONE.deskSpace } outside reads as two cards pushed together.</li>
-        <li><strong>The parts do it themselves.</strong> <a href={ href('Components', 'Panel') }>Panel</a>, StatTile, <a href={ href('Components', 'Modal') }>Modal</a> and <a href={ href('Components', 'Sheet') }>Sheet</a> take the phone&apos;s numbers under { PHONE.below }, on the web and in React Native, and <a href={ href('Foundations', 'Card grid') }>a grid of cards</a> does for a phone&apos;s two small columns and for one column under { PHONE.below } wide. For your own page, the numbers are data: <code>PHONE</code>, <code>isPhone(width)</code>, <code>phoneSpace(16, width)</code> and <code>pageFrame(width)</code> from <code>@nurvus/ui</code>, <code>@nurvus/ui/respawn</code> and <code>@nurvus/native</code>.</li>
+        <li><strong>The parts do it themselves.</strong> <a href={ href('Components', 'Panel') }>Panel</a> and StatTile take the phone&apos;s { PHONE.space } under { PHONE.below }, on the web and in React Native; <a href={ href('Components', 'Modal') }>Modal</a> and <a href={ href('Components', 'Sheet') }>Sheet</a> keep { PHONE.edge }; and <a href={ href('Foundations', 'Card grid') }>a grid of cards</a> does for a phone&apos;s two small columns and for one column under { PHONE.below } wide. For your own page, the numbers are data: <code>PHONE</code>, <code>isPhone(width)</code>, <code>phoneSpace(16, width)</code> (a card&apos;s step) and <code>pageFrame(width)</code> (the page&apos;s frame) from <code>@nurvus/ui</code>, <code>@nurvus/ui/respawn</code> and <code>@nurvus/native</code>.</li>
       </ul>
 
       <h3 className="gd-h3">Big Type</h3>

@@ -89,8 +89,8 @@
   // an icon alone, on both sides or the one named. --nurvus-button-flush-on: 0 where a part can't let it hang (a
   // title bar, whose Close stays inside the bar). An icon alone at an edge draws its focus ring inside its square: 2
   // out, as elsewhere, it would leave the window it lines up with.
-  // --nurvus-button-flush-max: where there is less room beside the button than its hang (a phone's Modal and Sheet are
-  // 8 in, and an icon alone hangs 14.17), the part says how far it may hang. An icon alone then draws its icon the
+  // --nurvus-button-flush-max: where there is less room beside the button than its hang (a window
+  // less in than an icon's 14.17; a Modal and a Sheet set it, and at 16 in they have room), the part says how far it may hang. An icon alone then draws its icon the
   // rest of the way off its square's middle, so the drawing still ends on the content's edge and the square stays
   // inside the window. With room to spare (every desk window) nothing changes.
   &[data-flush] {

@@ -9,9 +9,10 @@
 // tools/build-tokens.js), the numbers React Native reads too. The motion is NURVUS's default, from WordMe.sh's account
 // panel: it grows from 60% of its size, about 40% of its height lower.
 
-// A phone's numbers first, a wider window's from $modal-wide-from up (src/phone.ts: on a phone the page and what holds
-// things keep 8 where a desk keeps 16), as custom properties, so each size is written once below.
-// Over everything, the modal in the middle, 8 clear of every edge of a phone (and its insets), 16 of a wider window. data-state: closed, it is
+// A phone's numbers first, a wider window's from $modal-wide-from up (src/phone.ts: a window keeps 16 on a phone, from
+// the screen and inside, so only its padding differs: 16, and 24 from there up), as custom properties, so each size is
+// written once below.
+// Over everything, the modal in the middle, 16 clear of every edge (and a phone's insets). data-state: closed, it is
 // hidden, so nothing in it takes focus or a click; closing, clicks pass through to the page while it fades.
 .#{$cls-prefix}.modal-portal {
   position: fixed;
@@ -121,7 +122,7 @@
     // Its Close is flush at the end (Button › Flush): the drawn × ends where the modal's content does, the line under
     // the head and the right end of its rows. In a title bar it stays inside the bar.
     --nurvus-button-flush-on: calc(1 - var(--nv-title-bar-on, 0));
-    // On a phone the modal is 8 in, less than the Close's hang: its square stays inside the modal (Button.scss).
+    // Were the modal less in than the Close's hang, its square would stay inside the modal (Button.scss).
     --nurvus-button-flush-max: var(--nurvus-modal-pad);
 
     // The Close (a ghost button) in a title bar: the bar's words too.
@@ -143,7 +144,7 @@
   }
 
   // Under a head: a line where its rows are cut, once it has scrolled, as a Sheet's (variables.scss, cut-line). The room
-  // under the head (16; 8 on a phone) moves inside what scrolls, so its top edge is the head's foot: the room less 1,
+  // under the head (16) moves inside what scrolls, so its top edge is the head's foot: the room less 1,
   // then the line's 1, and at rest its content starts as far under the head as before. The line runs as wide as the content, in from the modal's sides
   // by its padding, as a row's own hairline. With no title there is no head to scroll under, and no line.
   .modal-head + .modal-body {
@@ -153,11 +154,11 @@
   }
 
   // The footer, as a Sheet's: pinned under the scrolling
-  // body, a hairline across the modal's whole width above it, 16 over its buttons (8 on a phone), 12 apart: the way out, then the
+  // body, a hairline across the modal's whole width above it, 16 over its buttons, 12 apart: the way out, then the
   // action (Patterns › Actions). On a phone they share the width, each at least its own width (its words and its 16 on
   // each side), the shorter one taking what is left; from 640 wide up each is its own width, at the right edge, as
   // macOS and Material set a dialog's buttons. The body keeps as much above the hairline; the modal's own padding stays
-  // under the buttons (8 on a phone, 24 on a wide screen).
+  // under the buttons (16 on a phone, 24 on a wide screen).
   .modal-footer {
     display: flex;
     flex: none;

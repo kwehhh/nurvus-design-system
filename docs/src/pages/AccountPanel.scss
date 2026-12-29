@@ -16,7 +16,7 @@
 .ap-panel {
   box-sizing: border-box;
   max-width: 28.75rem; // 460
-  padding: var(--space--8); // a Modal's on a phone (Spacing › On a Phone), 24 from 640 wide up
+  padding: var(--space--16); // a Modal's on a phone (a window keeps 16: Spacing › On a Phone), 24 from 640 wide up
   border: 1px solid var(--nv-border);
   border-radius: var(--radius--12);
   background: var(--nv-surface, var(--nv-bg));
@@ -29,9 +29,7 @@
   display: flex;
   align-items: center;
   gap: var(--space--12);
-  padding-bottom: var(--space--8); // on a phone, 8 where a desk keeps 16 (Spacing › On a Phone)
-
-  @media (min-width: 40rem) { padding-bottom: var(--space--16); }
+  padding-bottom: var(--space--16);
 }
 
 .ap-who {
@@ -59,10 +57,8 @@
 .ap-section {
   display: grid;
   gap: var(--space--8);
-  padding: var(--space--8) 0; // on a phone; 16 from 640 wide up
+  padding: var(--space--16) 0; // at every width: a window keeps a desk's numbers on a phone
   border-top: 1px solid var(--nv-border);
-
-  @media (min-width: 40rem) { padding: var(--space--16) 0; }
 
   &:last-child { padding-bottom: 0; }
 }

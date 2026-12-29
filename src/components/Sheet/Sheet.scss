@@ -45,9 +45,9 @@ $sheet-ease: $motion-sheet-move-easing;
 }
 
 // Every size here is from metrics.json (the one copy), through tools/build-tokens.js.
-// A phone's numbers first, a wider window's from $sheet-wide-from up (src/phone.ts: on a phone the page and what holds
-// things keep 8 where a desk keeps 16), as custom properties, so each size is written once below.
-// 8 above the handle, 8 at the sides of a phone (16 of a wider window), nothing under the body: the room under the
+// A phone's numbers first, a wider window's from $sheet-wide-from up (src/phone.ts: a window keeps 16 on a phone, so
+// the two are the same numbers today), as custom properties, so each size is written once below.
+// 8 above the handle, 16 at the sides, nothing under the body: the room under the
 // content (as at its sides, plus the phone's own inset under its home bar) is inside what scrolls, so rows run to the foot and the last comes up clear of it, with a
 // footer or without: room outside what scrolls is a band of padding that cuts the content off (FieldRun's Watchers).
 .#{$cls-prefix}.sheet {
@@ -113,8 +113,8 @@ $sheet-ease: $motion-sheet-move-easing;
     align-items: center;
     gap: $sheet-head-gap;
     margin: 0 0 $sheet-head-below;
-    // On a phone the sheet is 8 in, less than the Close's hang: its square stays inside the sheet (Button.scss), 1
-    // short of its edge, as a sheet from the side has no edge of its own at the screen's.
+    // Were the sheet less in than the Close's hang, its square would stay inside the sheet (Button.scss), 1 short of
+    // its edge, as a sheet from the side has no edge of its own at the screen's.
     --nurvus-button-flush-max: calc(var(--nurvus-sheet-pad-x) - 1px);
 
     .sheet-title { flex: 1; margin: 0; }
@@ -168,7 +168,7 @@ $sheet-ease: $motion-sheet-move-easing;
     letter-spacing: var(--nv-type-title-tracking);
   }
 
-  // From edge to edge of the sheet, its content in by the sheet's sides (8 on a phone, 16 from 640 wide up):
+  // From edge to edge of the sheet, its content in by the sheet's sides (16):
   // a box that scrolls cuts whatever reaches past it, so scrolling inside the sheet's own 16 would cut a focus ring or a
   // row's hover fill off at the side. Its scrollbar is at the sheet's edge, too. And 4 more above and below,
   // taken back by its margin so nothing moves: a ring is 2 wide, 2 off its control, so without them the first row's and
