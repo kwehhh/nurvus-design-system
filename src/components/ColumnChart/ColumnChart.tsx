@@ -39,6 +39,12 @@ export interface ColumnChartProps extends React.HTMLAttributes<HTMLDivElement> {
    * (beside the pointer, going with it, the number on a line of its own). The keyboard and a finger keep 'point'.
    */
   tooltip?: 'point' | 'pointer';
+  /**
+   * The tooltip's colours: 'inverse' (the default: the text colour as its fill, as every Tooltip) or 'surface' (a
+   * raised card of the theme's own surface with a hairline, the number in the text colour and the rest muted), for
+   * a page of charts where a bright bubble would shout over the data.
+   */
+  tooltipVariant?: 'inverse' | 'surface';
   /** What the chart says when there are no columns. "Nothing to show" if you leave it out. */
   emptyLabel?: string;
   /** The language of the numbers and dates. The browser's if you leave it out. */
@@ -67,6 +73,7 @@ export default function ColumnChart({
   height = 160,
   table = true,
   tooltip = 'point',
+  tooltipVariant = 'inverse',
   emptyLabel = 'Nothing to show',
   locale,
   className,
@@ -114,7 +121,7 @@ export default function ColumnChart({
   } as React.CSSProperties;
 
   return (
-    <div ref={ root } className={ classNames(className, 'column-chart', CONSTANT.CLASS_PREFIX) } id={ rootId } style={ vars } data-tooltip={ tooltip === 'pointer' ? 'pointer' : undefined } { ...restProps }>
+    <div ref={ root } className={ classNames(className, 'column-chart', CONSTANT.CLASS_PREFIX) } id={ rootId } style={ vars } data-tooltip={ tooltip === 'pointer' ? 'pointer' : undefined } data-tooltip-variant={ tooltipVariant === 'surface' ? 'surface' : undefined } { ...restProps }>
       { n ? (
         <>
           <div className="column-chart-plot">

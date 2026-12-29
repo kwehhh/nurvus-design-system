@@ -104,11 +104,11 @@ const data = REQUESTS.map((value, h) => ({ key: String(h).padStart(2, '0'), valu
 ```
 
 ### The Tooltip Beside the Pointer
-`tooltip="pointer"` puts the tooltip beside the mouse and moves it with it, the number on a line of its own. Use it on a page of several charts read with a mouse, where the eye is already at the pointer. The keyboard and a finger keep the tooltip over the point. ColumnChart takes the same prop.
+`tooltip="pointer"` puts the tooltip beside the mouse and moves it with it, the number on a line of its own. Use it on a page of several charts read with a mouse, where the eye is already at the pointer. The keyboard and a finger keep the tooltip over the point. `tooltipVariant="surface"` makes the tooltip a raised card of the theme's own surface, where the default bubble would shout over the data. ColumnChart takes both props.
 ```jsx
 import { LineChart } from '@nurvus/ui';
 
-<LineChart label="Visits by hour" tooltip="pointer" valueLabel={ (n) => `${n} visits` } data={ [
+<LineChart label="Visits by hour" tooltip="pointer" tooltipVariant="surface" valueLabel={ (n) => `${n} visits` } data={ [
   { key: '9 AM', value: 3 }, { key: '10 AM', value: 7 }, { key: '11 AM', value: 2 }, { key: '12 PM', value: 5 }, { key: '1 PM', value: 8 }, { key: '2 PM', value: 4 },
 ] } />
 ```

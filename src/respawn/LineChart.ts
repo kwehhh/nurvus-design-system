@@ -42,6 +42,12 @@ export interface LineChartProps extends ElementProps {
    * (beside the pointer, going with it, the number on a line of its own). The keyboard and a finger keep 'point'.
    */
   tooltip?: 'point' | 'pointer';
+  /**
+   * The tooltip's colours: 'inverse' (the default: the text colour as its fill, as every Tooltip) or 'surface' (a
+   * raised card of the theme's own surface with a hairline, the number in the text colour and the rest muted), for
+   * a page of charts where a bright bubble would shout over the data.
+   */
+  tooltipVariant?: 'inverse' | 'surface';
   /** What the chart says when there are no points ("Nothing to show"). */
   emptyLabel?: string;
   /** The language of the numbers and dates. */
@@ -60,7 +66,7 @@ export default function LineChart(props: LineChartProps = {}): Root {
   let moved = 0;
   return updatable(({
     data = [], series, label = '', valueLabel, keyLabel, keyName, valueName = 'Value', height = 160, area = true, dots, table = true,
-    tooltip = 'point', emptyLabel = 'Nothing to show', locale, className, id, style, events, ...rest
+    tooltip = 'point', tooltipVariant = 'inverse', emptyLabel = 'Nothing to show', locale, className, id, style, events, ...rest
   }: LineChartProps) => {
     const lang = locale || (typeof navigator !== 'undefined' && navigator.language) || 'en-US';
     const n = data.length;
@@ -79,6 +85,7 @@ export default function LineChart(props: LineChartProps = {}): Root {
       style: css,
       'data-dots': (dots ?? n <= LINE_CHART_DOTS) ? '' : undefined,
       'data-tooltip': tooltip === 'pointer' ? 'pointer' : undefined,
+      'data-tooltip-variant': tooltipVariant === 'surface' ? 'surface' : undefined,
       'data-series': many ? String(model.lines.length) : undefined,
       ...rest,
       events,

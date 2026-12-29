@@ -195,8 +195,24 @@
     padding: $--space--8 $--space--12;
     white-space: nowrap;
 
+    font-size: var(--nv-type-caption-size);
+    line-height: 1.5;
+
     strong { font-weight: 600; font-size: var(--nv-type-body-size); }
     span { opacity: 0.75; }
   }
   &[data-tooltip="pointer"] .column-chart-tip[data-open="true"] .tooltip-bubble { pointer-events: none; }
+
+  // tooltipVariant="surface": a raised card of the theme's own surface. Its fill is the surface with 8% of the text
+  // colour, its hairline 16%, so it stands off a card in a light theme and a dark one; text and muted text read on it.
+  &[data-tooltip-variant="surface"] .column-chart-tip .tooltip-bubble {
+    border: 1px solid color-mix(in srgb, var(--nv-text) 16%, var(--nv-surface));
+    border-radius: corner(0.625rem);
+    background: color-mix(in srgb, var(--nv-text) 8%, var(--nv-surface));
+    color: var(--nv-text);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+    font-weight: 400;
+
+    span { color: var(--nv-text-muted); opacity: 1; }
+  }
 }

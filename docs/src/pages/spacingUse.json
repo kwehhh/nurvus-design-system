@@ -54,7 +54,7 @@
    ]
   },
   "8": {
-   "uses": 117,
+   "uses": 119,
    "parts": [
     "Anchor",
     "Badge",
@@ -92,7 +92,7 @@
    ]
   },
   "12": {
-   "uses": 45,
+   "uses": 47,
    "parts": [
     "BarList",
     "Callout",

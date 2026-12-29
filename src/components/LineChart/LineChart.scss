@@ -119,8 +119,8 @@
   .line-chart-dot {
     position: absolute;
     left: 50%;
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--line-chart-series, var(--line-chart-stroke));
     transform: translate(-50%, 50%);
@@ -303,10 +303,26 @@
     padding: $--space--8 $--space--12;
     white-space: nowrap;
 
+    font-size: var(--nv-type-caption-size);
+    line-height: 1.5;
+
     strong { font-weight: 600; font-size: var(--nv-type-body-size); }
     span { opacity: 0.75; }
   }
   &[data-tooltip="pointer"] .line-chart-tip[data-open="true"] .tooltip-bubble { pointer-events: none; }
+
+  // tooltipVariant="surface": a raised card of the theme's own surface. Its fill is the surface with 8% of the text
+  // colour, its hairline 16%, so it stands off a card in a light theme and a dark one; text and muted text read on it.
+  &[data-tooltip-variant="surface"] .line-chart-tip .tooltip-bubble {
+    border: 1px solid color-mix(in srgb, var(--nv-text) 16%, var(--nv-surface));
+    border-radius: corner(0.625rem);
+    background: color-mix(in srgb, var(--nv-text) 8%, var(--nv-surface));
+    color: var(--nv-text);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+    font-weight: 400;
+
+    span { color: var(--nv-text-muted); opacity: 1; }
+  }
 
   @media (forced-colors: active) {
     .line-chart-path { stroke: CanvasText; }
