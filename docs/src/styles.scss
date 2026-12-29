@@ -506,6 +506,9 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 }
 
 // The version label: the latest @nurvus/ui on npm (NavBar.jsx).
+// The header's words are one quiet colour (the language's code, the version); its icons stay the text colour.
+.dx-language .language-switcher-code { color: var(--nv-text-muted); }
+
 .nv-version-link {
   color: var(--nv-text-muted);
   font: 500 14px var(--nv-font-sans);
@@ -625,12 +628,16 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 .dx-example-bar .dx-example-show[data-on] svg { transform: scaleX(1.18); }
 .dx-example-bar .dx-example-copy[data-done] svg { animation: dx-icon-pop 0.3s cubic-bezier(0.2, 1.4, 0.4, 1); }
 .dx-example-bar .dx-example-reset[data-turn] svg { animation: dx-icon-turn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.dx-example-bar .dx-example-isolate:hover svg { transform: scale(1.15); }
+// Under the pointer every icon reaches out a little (1.15), so each button answers the same way; a button that
+// cannot be pressed (Reset with nothing to reset) stays still.
+.dx-example-bar .button:not(:disabled):hover svg { transform: scale(1.15); }
+.dx-example-bar .dx-example-show[data-on]:hover svg { transform: scale(1.3, 1.15); }
 .dx-example-bar .dx-example-beside, .dx-example-bar .dx-example-beside:hover { color: var(--nv-text); }
-.dx-example-bar .dx-example-beside svg { transform: scaleX(-1); }
+.dx-example-bar .dx-example-beside svg { transform: scaleX(-1); transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.dx-example-bar .dx-example-beside:hover svg { transform: scale(-1.15, 1.15); }
 @keyframes dx-icon-pop { from { transform: scale(0.4); opacity: 0; } }
 @keyframes dx-icon-turn { to { transform: rotate(-360deg); } }
-@media (prefers-reduced-motion: reduce) { .dx-example-bar .button svg { transition: none; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .dx-example-bar .button svg, .dx-example-bar .dx-example-beside svg { transition: none; animation: none !important; } }
 
 // The code's first lines under the bar (Example.jsx), fading into the bar's colour, with View Code over them.
 .dx-example-bar .dx-example-language { margin-right: auto; }
