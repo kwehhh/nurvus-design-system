@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
-import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorActive, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../../anchor';
+import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorFill, anchorDot, anchorCounts, anchorActive, anchorPart, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../../anchor';
 import './Anchor.scss';
 
 export type { AnchorItem };
@@ -26,6 +26,12 @@ export interface AnchorProps extends Omit<React.HTMLAttributes<HTMLElement>, 'ti
   updateHash?: boolean;
   /** Called when a row is picked, with its href. Call event.preventDefault() to handle it yourself. */
   onNavigate?: (href: string, event: React.MouseEvent<HTMLAnchorElement>) => void;
+  /** Fills the rail with the accent from its start down to where the reading is, moving with the scrolling. */
+  progress?: boolean;
+  /** The marker beside the section being read: `bar` (a short bar beside its row) or `dot` (a dot that rides the rail with the scrolling). */
+  marker?: 'bar' | 'dot';
+  /** A row with rows under it says how many. */
+  counts?: boolean;
   /** @deprecated The row being read has no wash at rest (its words and the short accent bar mark it). Ignored. */
   fade?: boolean;
   /** Custom class name. */
@@ -47,7 +53,8 @@ const useLayout = typeof window === 'undefined' ? React.useEffect : React.useLay
  * with keyboard focus, the accent ring over the accent at 10%.
  * A long title wraps to a second line.
  * Picking a row scrolls to the section, moves focus there and keeps that row
- * lit until you scroll yourself.
+ * lit until you scroll yourself. `progress` fills the rail down to where you are, `marker="dot"` makes the marker a
+ * dot that rides the rail with the scrolling, and `counts` says how many rows a row has under it.
  */
 export default function Anchor({
   items,
@@ -59,11 +66,17 @@ export default function Anchor({
   scrollRoot,
   updateHash = true,
   onNavigate,
+  progress = false,
+  marker = 'bar',
+  counts = false,
   fade: _fade,
   className,
   ...restProps
 }: AnchorProps) {
   const [spied, setSpied] = React.useState(0);
+  // How much of the section being read has gone by (0 to 1): only the fill and the dot move with it.
+  const [part, setPart] = React.useState(0);
+  const follows = progress || marker === 'dot';
   const controlled = current !== undefined;
   const fixed = Math.max(0, items.findIndex((item) => item.href === current));
   const at = controlled ? fixed : spied;
@@ -71,7 +84,10 @@ export default function Anchor({
   const listRef = React.useRef<HTMLUListElement>(null);
   const [rows, setRows] = React.useState<[number, number][] | null>(null);
   const rail = anchorRail(items.map((item) => item.level || 1), rows);
-  const dash = anchorDash(rail, at);
+  const along = anchorAlong(rail, at, controlled ? 0 : part);
+  const dash = marker === 'dot' ? anchorDot(rail, along) : anchorDash(rail, at);
+  const fill = anchorFill(rail, along);
+  const under = counts ? anchorCounts(items.map((item) => item.level || 1)) : null;
   const pin = React.useRef<AnchorPin | null>(null);
 
   const list = React.useRef(items);
@@ -94,7 +110,7 @@ export default function Anchor({
     if (controlled || typeof window === 'undefined') return undefined;
     const root = rootOf(scrollRoot);
     let frame = 0;
-    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const kept = pins.get(); setSpied(kept >= 0 ? kept : anchorActive(list.current, offset, root)); }); };
+    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const kept = pins.get(); const next = kept >= 0 ? kept : anchorActive(list.current, offset, root); setSpied(next); if (follows) setPart(kept >= 0 ? 0 : anchorPart(list.current, next, offset, root)); }); };
     const pins = anchorPin(update);
     pin.current = pins;
     update();
@@ -102,7 +118,7 @@ export default function Anchor({
     target.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     return () => { cancelAnimationFrame(frame); pins.stop(); pin.current = null; target.removeEventListener('scroll', update); window.removeEventListener('resize', update); };
-  }, [controlled, hrefs, offset, scrollRoot]);
+  }, [controlled, hrefs, offset, scrollRoot, follows]);
 
   const go = (href: string, i: number) => (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (onNavigate) onNavigate(href, event);
@@ -115,12 +131,15 @@ export default function Anchor({
       className={ classNames(className, 'anchor', CONSTANT.CLASS_PREFIX) }
       aria-labelledby={ showTitle ? `${id}-title` : undefined }
       aria-label={ showTitle ? undefined : title }
+      data-marker={ marker === 'dot' ? 'dot' : undefined }
+      data-progress={ progress ? 'true' : undefined }
       { ...restProps }
     >
       { showTitle ? <p className="anchor-title"><Icon name="align-left" size="1.125em" /><span id={ `${id}-title` }>{ title }</span></p> : null }
       <div className="anchor-body">
         <svg className="anchor-rail" viewBox={ `0 0 ${rail.width} ${rail.height}` } style={ { width: `${rail.width / 16}rem`, height: `${rail.height / 16}rem` } } aria-hidden="true" focusable="false">
           <path className="anchor-track" d={ rail.d } />
+          { progress ? <path className="anchor-fill" d={ rail.d } style={ { strokeDasharray: fill.dasharray, strokeDashoffset: fill.dashoffset } } /> : null }
           <path className="anchor-thumb" d={ rail.d } style={ { strokeDasharray: dash.dasharray, strokeDashoffset: dash.dashoffset } } />
           { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } /> }
           { items.length > 0 && <circle className="anchor-cap" cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } /> }
@@ -137,7 +156,7 @@ export default function Anchor({
                 aria-current={ i === at ? 'location' : undefined }
                 onClick={ go(item.href, i) }
               >
-                <span className="anchor-label">{ item.label }</span>
+                <span className="anchor-label">{ item.label }{ under && under[i] ? <span className="anchor-count" aria-hidden="true">{ under[i] }</span> : null }</span>
               </a>
             </li>
           )) }

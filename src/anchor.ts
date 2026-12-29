@@ -16,7 +16,7 @@
 import { type AnchorItem, anchorTarget } from './anchorRail';
 
 export type { AnchorItem, AnchorRail } from './anchorRail';
-export { ANCHOR_ROW, ANCHOR_GAP, ANCHOR_BAR, ANCHOR_INDENT, ANCHOR_CAP, anchorRows, anchorRowsDiffer, anchorRail, anchorDash, anchorTarget } from './anchorRail';
+export { ANCHOR_ROW, ANCHOR_GAP, ANCHOR_BAR, ANCHOR_INDENT, ANCHOR_CAP, ANCHOR_DOT, anchorRows, anchorRowsDiffer, anchorRail, anchorDash, anchorAlong, anchorFill, anchorDot, anchorCounts, anchorTarget } from './anchorRail';
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -55,6 +55,21 @@ export function anchorActive(items: AnchorItem[], offset: number, scrollRoot?: E
     for (let i = ids.length - 1; i >= 0; i -= 1) if (ids[i] && document.getElementById(ids[i] as string)) return i;
   }
   return active;
+}
+
+/**
+ * How much of section `at` has gone by, 0 to 1: from its heading reaching `offset` to the next section's heading
+ * reaching it. 0 for the last section, for one not reached yet and at the end of the scroll area (the last row is
+ * lit there, whole).
+ */
+export function anchorPart(items: AnchorItem[], at: number, offset: number, scrollRoot?: Element | null): number {
+  const el = (i: number) => { const id = items[i] ? anchorTarget(items[i].href) : null; return id ? document.getElementById(id) : null; };
+  const here = el(at); const next = el(at + 1);
+  if (!here || !next) return 0;
+  const top = scrollRoot ? scrollRoot.getBoundingClientRect().top : 0;
+  const a = here.getBoundingClientRect().top - top; const b = next.getBoundingClientRect().top - top;
+  if (b <= a || a > offset) return 0;
+  return Math.min(1, Math.max(0, Math.round(((offset - a) / (b - a)) * 200) / 200));
 }
 
 export interface AnchorPin {

@@ -77,7 +77,7 @@ export default function PageAnchor({ route }) {
   if (items.length < 2) return null;
   return (
     <aside className="dx-page-anchor" onClick={ onPick }>
-      <Anchor id="dx-on-this-page" items={ items } offset={ 88 } updateHash={ false } />
+      <Anchor id="dx-on-this-page" items={ items } offset={ 88 } updateHash={ false } progress marker="dot" counts />
     </aside>
   );
 }

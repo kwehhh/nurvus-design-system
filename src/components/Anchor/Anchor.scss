@@ -46,6 +46,43 @@
     transition: stroke-dasharray 0.35s cubic-bezier(0.4, 0, 0.2, 1), stroke-dashoffset 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
+  // progress: the rail filled from its start to where the reading is, a thinner and quieter stroke than the marker so
+  // the marker still reads as the one place. It and the dot (marker="dot": the same path, a dash of no length whose
+  // round ends make a circle 8 across) move with the scrolling, so their slide is short and even: a long eased one
+  // would trail the page.
+  .anchor-fill {
+    stroke: var(--nv-accent);
+    stroke-width: 2;
+    opacity: 0.55;
+    transition: stroke-dasharray 0.12s linear;
+  }
+
+  &[data-progress="true"] .anchor-thumb { transition: stroke-dasharray 0.12s linear, stroke-dashoffset 0.12s linear; }
+
+  // The dot is 8 across on a line 3 from the edge: 1 more at the left, so a scrolling parent does not cut it flat.
+  &[data-marker="dot"] .anchor-body { margin-left: 0.0625rem; }
+
+  &[data-marker="dot"] .anchor-thumb {
+    stroke-width: 8;
+    transition: stroke-dashoffset 0.12s linear;
+  }
+
+  // counts: how many rows a row has under it, a small quiet chip after its words (4 from them).
+  .anchor-count {
+    display: inline-block;
+    min-width: 1rem;
+    margin-left: 0.5rem;
+    padding: 0 0.25rem;
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--nv-text) 10%, transparent);
+    color: var(--nv-text-muted);
+    font-weight: 600;
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    text-align: center;
+    vertical-align: 0.0625rem;
+  }
+
   .anchor-list {
     margin: 0;
     padding: 0;
@@ -120,5 +157,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .#{$cls-prefix}.anchor .anchor-thumb,
+  .#{$cls-prefix}.anchor[data-progress] .anchor-thumb,
+  .#{$cls-prefix}.anchor[data-marker] .anchor-thumb,
+  .#{$cls-prefix}.anchor .anchor-fill,
   .#{$cls-prefix}.anchor .anchor-link { transition: none; }
 }

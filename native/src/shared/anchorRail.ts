@@ -118,5 +118,30 @@ export function anchorDash(rail: AnchorRail, from: number, to: number = from): {
   return { dasharray: `${round(b[1] - a[0])} ${round(rail.length + 1)}`, dashoffset: -a[0] };
 }
 
+/** The marker as a dot (`marker="dot"`): this many units across, drawn as a dash of no length with round ends. */
+export const ANCHOR_DOT = 8;
+
+/**
+ * How far along the rail the reading is: the middle of row `at`, and `part` (0 to 1) of the way on to the next row's
+ * middle (how much of that section has gone by).
+ */
+export function anchorAlong(rail: AnchorRail, at: number, part: number = 0): number {
+  const a = rail.mids[at];
+  if (a === undefined) return 0;
+  const b = rail.mids[at + 1];
+  return round(b === undefined ? a : a + (b - a) * Math.min(1, Math.max(0, part)));
+}
+
+/** The dash that fills the rail from its start to `along` (`progress`). */
+export const anchorFill = (rail: AnchorRail, along: number): { dasharray: string; dashoffset: number } => ({ dasharray: `${round(Math.max(0, along))} ${round(rail.length + 1)}`, dashoffset: 0 });
+
+/** The dash that draws the marker as a dot at `along` (`marker="dot"`): no length, so its round ends make a circle. */
+export const anchorDot = (rail: AnchorRail, along: number): { dasharray: string; dashoffset: number } => ({ dasharray: `0 ${round(rail.length + 1)}`, dashoffset: -round(along) });
+
+/** For each row, how many rows are under it (the deeper rows that follow it); 0 for a row with none (`counts`). */
+export function anchorCounts(levels: number[]): number[] {
+  return levels.map((level, i) => { let n = 0; for (let j = i + 1; j < levels.length && levels[j] > level; j += 1) n += 1; return n; });
+}
+
 /** The id an "#id" href points at, or null for other links. */
 export const anchorTarget = (href: string): string | null => (href.startsWith('#') && href.length > 1 ? decodeURIComponent(href.slice(1)) : null);

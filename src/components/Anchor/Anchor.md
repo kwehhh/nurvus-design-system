@@ -110,3 +110,25 @@ import { Anchor } from '@nurvus/ui';
   onNavigate={ (href, event) => event.preventDefault() }
 />
 ```
+
+### Filling as You Read, a Dot and Counts
+`progress` fills the rail from its start down to where you are. `marker="dot"` makes the marker a dot that rides the rail with the scrolling, part of the way between two rows when you are part of the way through a section. `counts` puts a number after a row that has rows under it. Use them beside a long page read from top to bottom, where how far along matters; the plain bar is enough for a short list or one set by the page.
+```jsx
+import { Anchor } from '@nurvus/ui';
+
+<Anchor
+  id="anchor-progress"
+  progress
+  marker="dot"
+  counts
+  current="#c"
+  items={ [
+    { href: '#a', label: 'Overview' },
+    { href: '#b', label: 'Examples' },
+    { href: '#c', label: 'Sizes', level: 2 },
+    { href: '#d', label: 'Tones', level: 2 },
+    { href: '#e', label: 'Props' },
+  ] }
+  onNavigate={ (href, event) => event.preventDefault() }
+/>
+```

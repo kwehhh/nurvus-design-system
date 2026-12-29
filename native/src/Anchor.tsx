@@ -4,7 +4,7 @@ import { Pressable } from './Reach';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { seeThrough } from './color';
 import Icon from './Icon';
-import { ANCHOR_BAR, ANCHOR_CAP, ANCHOR_GAP, ANCHOR_INDENT, ANCHOR_ROW, anchorDash, anchorRail, anchorRowsDiffer, type AnchorItem } from './shared/anchorRail';
+import { ANCHOR_BAR, ANCHOR_CAP, ANCHOR_DOT, ANCHOR_GAP, ANCHOR_INDENT, ANCHOR_ROW, anchorAlong, anchorCounts, anchorDash, anchorDot, anchorRail, anchorRowsDiffer, type AnchorItem } from './shared/anchorRail';
 import metrics from './shared/metrics.json';
 import { corner, face, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
@@ -23,6 +23,12 @@ export interface AnchorProps extends Omit<ViewProps, 'children' | 'style'> {
   current?: string;
   /** Called when a row is pressed, with its href: scroll the screen to that section here. */
   onNavigate?: (href: string, event: GestureResponderEvent) => void;
+  /** Fills the rail with the accent from its start down to the section in view. */
+  progress?: boolean;
+  /** The marker beside the section in view: `bar` (a short bar beside its row) or `dot` (a dot on the rail). */
+  marker?: 'bar' | 'dot';
+  /** A row with rows under it says how many. */
+  counts?: boolean;
   /** React Native styles for the list, after NURVUS's (an app's own width, say). */
   style?: StyleProp<ViewStyle>;
 }
@@ -48,7 +54,7 @@ const WORDS = { fontSize: 13, lineHeight: 20 } as const;
  * scrolls to one when its row is pressed (`onNavigate`). Screen readers hear a list of links, the one being read
  * selected.
  */
-export default function Anchor({ items, title = 'On this page', showTitle = false, current, onNavigate, style, ...restProps }: AnchorProps) {
+export default function Anchor({ items, title = 'On this page', showTitle = false, current, onNavigate, progress = false, marker = 'bar', counts = false, style, ...restProps }: AnchorProps) {
   const { colors, look } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const web = Platform.OS === 'web';
@@ -66,7 +72,10 @@ export default function Anchor({ items, title = 'On this page', showTitle = fals
     if (next.every(Boolean)) setRows((was) => (anchorRowsDiffer(was, next as [number, number][]) ? next as [number, number][] : was));
   };
   const rail = anchorRail(items.map((item) => item.level || 1), rows && rows.length === items.length ? rows : null);
-  const dash = anchorDash(rail, at);
+  // The phone has no page to watch, so the dot and the fill go to the section in view's row, not part of the way on.
+  const dot = marker === 'dot';
+  const dash = dot ? anchorDot(rail, anchorAlong(rail, at)) : anchorDash(rail, at);
+  const under = counts ? anchorCounts(items.map((item) => item.level || 1)) : null;
 
   // The bar slides to its row; it is simply there the first time, and with Reduce Motion.
   // The value is followed into state and drawn from there: an Animated path would hand react-native-svg's web build a
@@ -105,7 +114,9 @@ export default function Anchor({ items, title = 'On this page', showTitle = fals
           <View testID="nurvus-anchor-rail" aria-hidden importantForAccessibility="no-hide-descendants" style={ { position: 'absolute', top: 0, left: 0, pointerEvents: 'none' } }>
             <Svg width={ rail.width } height={ rail.height } viewBox={ `0 0 ${rail.width} ${rail.height}` } style={ { overflow: 'visible' } }>
               <Path d={ rail.d } fill="none" stroke={ colors['border-strong'] } strokeWidth={ 1 } strokeLinecap="round" />
-              <Path d={ rail.d } fill="none" stroke={ colors.accent } strokeWidth={ 3 } strokeLinecap="round" strokeDasharray={ [ANCHOR_BAR, rail.length + 1] } strokeDashoffset={ slid } />
+              { /* Anchor.scss .anchor-fill: from the rail's start to the marker's middle, 2 wide at 55%. */ }
+              { progress ? <Path testID="nurvus-anchor-fill" d={ rail.d } fill="none" stroke={ colors.accent } strokeOpacity={ 0.55 } strokeWidth={ 2 } strokeLinecap="round" strokeDasharray={ [Math.max(0, -slid + (dot ? 0 : ANCHOR_BAR / 2)), rail.length + 1] } /> : null }
+              <Path d={ rail.d } fill="none" stroke={ colors.accent } strokeWidth={ dot ? ANCHOR_DOT : 3 } strokeLinecap="round" strokeDasharray={ [dot ? 0 : ANCHOR_BAR, rail.length + 1] } strokeDashoffset={ slid } />
               <Circle cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } fill={ colors['border-strong'] } />
               <Circle cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } fill={ colors['border-strong'] } />
             </Svg>
@@ -141,11 +152,13 @@ export default function Anchor({ items, title = 'On this page', showTitle = fals
                   { (state) => {
                     const { pressed: down, hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
                     const lit = reading || down || !!hovered || !!focused;
+                    // Anchor.scss .anchor-count: 11px at 600 in the muted colour on the text colour at 10%, 8 after the words.
+                    const count = under && under[i] ? <RNText testID="nurvus-anchor-count" style={ [face('sans', '600', fonts), { fontSize: 11, color: colors['text-muted'] }] }>{ '  ' }<RNText style={ { backgroundColor: seeThrough(colors.text, 0.1) } }>{ ` ${under[i]} ` }</RNText></RNText> : null;
                     return (
                       <View>
                         { /* Under the words, the same at 500, unseen: the row is as tall as they are, so lighting it (400 to 500) re-wraps nothing. */ }
-                        <RNText numberOfLines={ 2 } style={ [face('sans', reading ? '500' : '400', fonts), WORDS, { position: 'absolute', top: 0, left: 0, right: 0, color: lit ? colors.text : colors['text-muted'] }] }>{ item.label }</RNText>
-                        <RNText aria-hidden importantForAccessibility="no" selectable={ false } numberOfLines={ 2 } style={ [face('sans', '500', fonts), WORDS, (web ? { visibility: 'hidden' } : { opacity: 0 }) as TextStyle] }>{ item.label }</RNText>
+                        <RNText numberOfLines={ 2 } style={ [face('sans', reading ? '500' : '400', fonts), WORDS, { position: 'absolute', top: 0, left: 0, right: 0, color: lit ? colors.text : colors['text-muted'] }] }>{ item.label }{ count }</RNText>
+                        <RNText aria-hidden importantForAccessibility="no" selectable={ false } numberOfLines={ 2 } style={ [face('sans', '500', fonts), WORDS, (web ? { visibility: 'hidden' } : { opacity: 0 }) as TextStyle] }>{ item.label }{ count }</RNText>
                       </View>
                     );
                   } }
