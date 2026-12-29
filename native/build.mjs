@@ -48,6 +48,7 @@
  *   ../src/toast.ts                            ->  src/shared/toast.ts     (ToastHost: the toasts, how long each stays, toast.success()…)
  *   ../src/icons.ts                            ->  src/shared/icons.ts     (every icon's shapes and line weight)
  *   ../src/spacing.ts                          ->  src/shared/spacing.ts   (Layout's 4px grid)
+ *   ../src/phone.ts                            ->  src/shared/phone.ts     (a phone's spacing: 8 where a desk keeps 16, and where a phone starts)
  *   ../tools/contrast.mjs                      ->  src/shared/contrast.js  (the press, ghost and ink mixes)
  *
  *   node build.mjs copy     write src/shared/ from NURVUS
@@ -201,6 +202,7 @@ const outputs = [
   { file: 'heatmapModel.ts', text: () => pointed('src/heatmapModel.ts', { './components/Calendar/month': './month' }) },
   { file: 'toast.ts', text: () => pointed('src/toast.ts', { './styles/motion.json': './motion.json' }) },
   { file: 'cardGrid.ts', text: () => header('src/cardGrid.ts') + read('src/cardGrid.ts') },
+  { file: 'phone.ts', text: () => header('src/phone.ts') + read('src/phone.ts') },
   { file: 'imageViewerMetrics.json', text: () => read('src/components/ImageViewer/metrics.json') },
   { file: 'imageViewer.ts', text: () => pointed('src/imageViewer.ts', { './components/ImageViewer/metrics.json': './imageViewerMetrics.json' }) },
   { file: 'icons.ts', text: () => header('src/icons.ts') + read('src/icons.ts') },

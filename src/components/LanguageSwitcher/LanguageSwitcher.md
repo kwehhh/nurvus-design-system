@@ -93,7 +93,7 @@ import { Layout, LanguageSwitcher, Text } from '@nurvus/ui';
 ```
 
 ### On a Phone
-The same header on a 320-wide phone, the narrowest, inside the page's 16 at each side: 288 for the name and the switcher, the three names 173 of it, on one line. Narrower than that (this page on a 320 phone), the names wrap, the next line starting with its dot; nothing scrolls sideways. What is drawn stays 24 tall; on a touch screen each name reaches 44 tall and 8 to each side to the finger, invisibly, so two names' reaches never meet (the dot's 2 between them is left).
+The same header on a 320-wide phone, the narrowest, with 16 at each side: 288 for the name and the switcher, the three names 173 of it, on one line. Narrower than that (this page on a 320 phone), the names wrap, the next line starting with its dot; nothing scrolls sideways. What is drawn stays 24 tall; on a touch screen each name reaches 44 tall and 8 to each side to the finger, invisibly, so two names' reaches never meet (the dot's 2 between them is left).
 ```jsx
 import { Layout, LanguageSwitcher, Text } from '@nurvus/ui';
 

@@ -111,6 +111,7 @@ export { useStill } from './still';
 // A grid of cards: its columns from its width alone, and each card into the shortest column.
 export { cardGridColumns, cardGridPlaces, cardGridRange, cardGridGoldenMax, CARD_GRID, GOLDEN_RATIO } from './shared/cardGrid';
 export type { CardGridOptions, CardGridColumns, CardPlace } from './shared/cardGrid';
+export { PHONE, isPhone, phoneSpace, pageFrame } from './shared/phone';
 // How far a flush icon alone hangs out, so its drawing ends on the edge beside it (Button's flush).
 export { flushPull } from './shared/iconLook';
 // ImageViewer's rules (a native viewer is to come): where a picture sits at Fit, a zoom about a point, the point of the picture under a press.

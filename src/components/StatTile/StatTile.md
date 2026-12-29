@@ -1,5 +1,7 @@
 For numbers like People, Visits, Typical time on the page and Read to the end. One number and what it is, in a tile: how many people came this month, how many visits, how long a page is read. `label` says what it is and `value` is the number; `hint` adds a line on what it counts. With `previous`, the number for the period before, the tile also says how it compares: ▲ or ▼, the change in percent against the period named in `compare`, and what it was then. When the number is the whole story, a tile says it better than a chart with one bar. For how it went day by day, put a [ColumnChart](#/Visualizations/ColumnChart) under the tiles.
 
+A tile is 16 in, as a [Panel](#/Components/Panel); on a phone (under 640 wide) it is 8 in, as a Panel is there, so a number and its line keep the width ([Spacing → On a Phone](#/Foundations/Spacing)).
+
 ### A Row of Headline Numbers
 Tiles with made-up numbers, in a [Grid](#/Components/Grid): People is the `hero`, the number the page leads with, drawn large. A `value` that is text ("2m 10s") is written as it is.
 ```jsx

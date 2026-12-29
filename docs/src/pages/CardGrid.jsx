@@ -4,6 +4,7 @@ import Example from '../examples/Example';
 import { href } from '../router';
 // The rule itself, as apps get it: every number and drawing on this page is worked out by these, never typed.
 import { CARD_GRID, GOLDEN_RATIO, cardGridColumns, cardGridGoldenMax, cardGridPlaces, cardGridRange } from '../../../src/cardGrid';
+import { PHONE as PHONE_RULE, isPhone } from '../../../src/phone';
 import './Guides.scss';
 import './CardGrid.scss';
 
@@ -12,6 +13,10 @@ import './CardGrid.scss';
 const { min: MIN, gap: GAP, compactMin: SMALL, compactGap: SMALL_GAP } = CARD_GRID;
 /** The page's own padding at each side of the grid, in the drawings. */
 const PAD = 16;
+/** The same on a phone: its frame (src/phone.ts). */
+const PHONE_PAD = PHONE_RULE.frame.phone;
+/** The page's padding in a window `win` wide: a phone's frame under 640. */
+const padAt = (win) => (isPhone(win) ? PHONE_PAD : PAD);
 /** A card's own padding at each side of its text, for the letters a line holds. */
 const CARD_PAD = 16;
 /** The widest window a single column is drawn in, and the first that holds two. */
@@ -87,13 +92,14 @@ function Tester() {
   const [minText, setMinText] = useState(String(MIN));
   const [gapText, setGapText] = useState(String(GAP));
   const [maxText, setMaxText] = useState('400');
-  const [padText, setPadText] = useState(String(PAD));
+  // Until someone types a padding, a phone's window takes a phone's frame.
+  const [padText, setPadText] = useState('');
   const [compact, setCompact] = useState(false);
   const letter = useLetter();
   const min = whole(minText, MIN, 40);
   const gap = whole(gapText, GAP);
   const max = whole(maxText, 400, 40);
-  const pad = whole(padText, PAD);
+  const pad = padText === '' ? padAt(win) : whole(padText, padAt(win));
   const rules = rulesFor({ min, gap, max, compact });
   const letters = (card) => Math.max(0, Math.floor((card - CARD_PAD * 2) / letter));
   const first = layout(rules[0], win, pad);
@@ -110,7 +116,7 @@ function Tester() {
           <TextField label="Narrowest card" size="small" type="number" inputMode="numeric" min="40" value={ minText } onChange={ (event) => setMinText(event.target.value) } />
           <TextField label="Gap" size="small" type="number" inputMode="numeric" min="0" value={ gapText } onChange={ (event) => setGapText(event.target.value) } />
           <TextField label="Widest card (rule B)" size="small" type="number" inputMode="numeric" min="40" value={ maxText } onChange={ (event) => setMaxText(event.target.value) } />
-          <TextField label="Page padding, each side" size="small" type="number" inputMode="numeric" min="0" value={ padText } onChange={ (event) => setPadText(event.target.value) } />
+          <TextField label="Page padding, each side" size="small" type="number" inputMode="numeric" min="0" placeholder={ String(padAt(win)) } hint={ `${PAD}, and ${PHONE_PAD} under ${PHONE_RULE.below} wide, when empty.` } value={ padText } onChange={ (event) => setPadText(event.target.value) } />
         </div>
         <Checkbox label={ `Two small columns where two of ${min} don't fit` } hint={ `Each ${SMALL} or more, ${SMALL_GAP} apart: a phone.` } checked={ compact } onChange={ (checked) => setCompact(checked) } />
       </div>
@@ -155,8 +161,9 @@ const { places, height } = cardGridPlaces(heights, grid);
 // places[i] is { column, x, y, width }: position the card there; the grid is \`height\` tall.`;
 
 const PHONE = `// Two small columns on a phone, where two full ones don't fit.
-const grid = cardGridColumns({ width: 358, min: 260, gap: 16, compactMin: 136 });
-// { columns: 2, cardWidth: 171, gap: 16, compact: true, … }: give the cards their smaller paddings while \`compact\`.`;
+// A 390 phone with 8 of page padding each side has 374 for the grid.
+const grid = cardGridColumns({ width: 374, min: 260, gap: 16, compactMin: 136 });
+// { columns: 2, cardWidth: 183, gap: 8, compact: true, … }: 8 apart, the phone's step. \`compact\` says the cards are small ones.`;
 
 const CAP = `import { cardGridColumns, cardGridGoldenMax } from '@nurvus/ui';
 
@@ -174,8 +181,8 @@ export default function CardGrid() {
   const smallWidest = cardGridColumns({ width: 2 * MIN + GAP - 1, compactMin: SMALL, compactGap: SMALL_GAP });
   const one = cardGridColumns({ width: ONE - 2 * PAD });
   const two = cardGridColumns({ width: TWO - 2 * PAD });
-  const phoneOne = cardGridColumns({ width: 320 - 2 * PAD });
-  const phoneTwo = cardGridColumns({ width: 320 - 2 * PAD, compactMin: SMALL, compactGap: SMALL_GAP });
+  const phoneOne = cardGridColumns({ width: 320 - 2 * PHONE_PAD });
+  const phoneTwo = cardGridColumns({ width: 320 - 2 * PHONE_PAD, compactMin: SMALL, compactGap: SMALL_GAP });
   return (
     <div className="dx-page gd cg">
       <h1 className="dx-page-title">Card Grid</h1>
@@ -259,7 +266,7 @@ export default function CardGrid() {
         <li><strong>Fixed columns</strong> (the narrowest and the widest the same) never change a card&apos;s size, and leave room at both sides at almost every width.</li>
       </ul>
       <Example owner="Guide" code={ CAP } mode="static" lang="js" />
-      <p className="gd-p">Columns and card width for each rule at common window widths, with { PAD } of page padding each side. Only the 540 row is in the band where a cap shows.</p>
+      <p className="gd-p">Columns and card width for each rule at common window widths, with { PAD } of page padding each side ({ PHONE_PAD } on a phone, under { PHONE_RULE.below }). Only the 540 row is in the band where a cap shows.</p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers" data-cg-table>
           <thead><tr><th>Window</th>{ defaults.map((rule) => <th key={ rule.id }>{ rule.name }</th>) }</tr></thead>
@@ -268,7 +275,7 @@ export default function CardGrid() {
               <tr key={ size }>
                 <td><strong>{ size }</strong></td>
                 { defaults.map((rule) => {
-                  const grid = layout(rule, size, PAD);
+                  const grid = layout(rule, size, padAt(size));
                   return <td key={ rule.id } className="gd-value">{ grid.columns } × { grid.cardWidth }</td>;
                 }) }
               </tr>
@@ -281,24 +288,28 @@ export default function CardGrid() {
       <p className="gd-p">
         On a phone two cards of { MIN } don&apos;t fit, so the rule gives one column, and a grid looks the same as a
         list. Give <code>compactMin</code> and the grid has two small columns there instead, as long as each card is
-        { ' ' }{ SMALL } or more, { SMALL_GAP } apart. A 320 window with { PAD } each side has { 320 - 2 * PAD } for
+        { ' ' }{ SMALL } or more, { SMALL_GAP } apart. A 320 window with { PHONE_PAD } each side has { 320 - 2 * PHONE_PAD } for
         the grid: two cards of { phoneTwo.cardWidth }. Narrower than 2 × { SMALL } + { SMALL_GAP } = { 2 * SMALL + SMALL_GAP },
         one column again. The result says <code>compact</code>, so the cards can take smaller paddings and shorter text.
       </p>
       <p className="gd-p">
-        <strong>One gap at every width.</strong> The small columns are { SMALL_GAP } apart, as full ones are, and as
-        far as the page keeps its cards from the screen&apos;s two sides. A smaller gap between two cards than the room
-        outside them reads as one pair pushed together; the same step inside and outside reads as a grid. On a 390
-        phone that is two cards of { cardGridColumns({ width: 390 - 2 * PAD, compactMin: SMALL }).cardWidth }.{' '}
-        <code>compactGap</code> is still read when given, and is the grid&apos;s <code>gap</code> when it is not.
+        <strong>On a phone the gap is { SMALL_GAP }.</strong> The two small columns are { SMALL_GAP } apart, across
+        and down, and so is one column in a grid under { PHONE_RULE.below } wide: the step a phone&apos;s page keeps at
+        its two sides (<a href={ href('Foundations', 'Spacing') }>Spacing › On a Phone</a>). A phone is narrow, and{ ' ' }
+        { GAP } between the cards and { GAP } at each side would take { 3 * GAP } of a 390 screen; { SMALL_GAP } takes{ ' ' }
+        { 3 * SMALL_GAP }, and the cards get the rest: two of { cardGridColumns({ width: 390 - 2 * PHONE_PAD, compactMin: SMALL }).cardWidth },
+        not { cardGridColumns({ width: 390 - 2 * PAD, compactMin: SMALL, compactGap: GAP }).cardWidth }. The gap is the same step as the
+        room outside the cards, so they read as a grid; a smaller gap than the room outside reads as one pair pushed
+        together. From two full columns up the gap is { GAP }, and one column in a grid { PHONE_RULE.below } wide or more (a list on a desk) keeps { GAP } too. <code>compactGap</code> is read when
+        given; when it is not, it is { SMALL_GAP }, or the grid&apos;s <code>gap</code> if that is smaller.
       </p>
       <div className="cg-pair cg-pair-phone">
         <figure className="cg-fig">
-          <Window win={ 320 } pad={ PAD } grid={ phoneOne } height={ 300 } label={ `A window 320 wide with one column: a card ${phoneOne.cardWidth} wide.` } />
+          <Window win={ 320 } pad={ PHONE_PAD } grid={ phoneOne } height={ 300 } label={ `A window 320 wide with one column: a card ${phoneOne.cardWidth} wide.` } />
           <figcaption>Without: one card, { phoneOne.cardWidth } wide.</figcaption>
         </figure>
         <figure className="cg-fig">
-          <Window win={ 320 } pad={ PAD } grid={ phoneTwo } height={ 300 } label={ `A window 320 wide with two small columns: cards ${phoneTwo.cardWidth} wide, ${SMALL_GAP} apart.` } />
+          <Window win={ 320 } pad={ PHONE_PAD } grid={ phoneTwo } height={ 300 } label={ `A window 320 wide with two small columns: cards ${phoneTwo.cardWidth} wide, ${SMALL_GAP} apart.` } />
           <figcaption>With <code>compactMin</code>: two cards, { phoneTwo.cardWidth } each, { SMALL_GAP } apart.</figcaption>
         </figure>
       </div>

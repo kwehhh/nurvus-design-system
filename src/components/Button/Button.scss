@@ -89,7 +89,18 @@
   // an icon alone, on both sides or the one named. --nurvus-button-flush-on: 0 where a part can't let it hang (a
   // title bar, whose Close stays inside the bar). An icon alone at an edge draws its focus ring inside its square: 2
   // out, as elsewhere, it would leave the window it lines up with.
-  &[data-flush] { --nurvus-button-hang: calc(-1 * var(--nurvus-button-flush-on, 1) * var(--nurvus-button-flush, 0px)); }
+  // --nurvus-button-flush-max: where there is less room beside the button than its hang (a phone's Modal and Sheet are
+  // 8 in, and an icon alone hangs 14.17), the part says how far it may hang. An icon alone then draws its icon the
+  // rest of the way off its square's middle, so the drawing still ends on the content's edge and the square stays
+  // inside the window. With room to spare (every desk window) nothing changes.
+  &[data-flush] {
+    --nurvus-button-hang-by: min(var(--nurvus-button-flush, 0px), var(--nurvus-button-flush-max, 100rem));
+    --nurvus-button-hang: calc(-1 * var(--nurvus-button-flush-on, 1) * var(--nurvus-button-hang-by));
+    --nurvus-button-flush-rest: calc(var(--nurvus-button-flush-on, 1) * (var(--nurvus-button-flush, 0px) - var(--nurvus-button-hang-by)));
+  }
+  // In a centred row a margin of twice the way moves the icon the way.
+  &[data-flush="end"][data-icon-only] > .icon { margin-inline-start: calc(2 * var(--nurvus-button-flush-rest)); }
+  &[data-flush="start"][data-icon-only] > .icon { margin-inline-end: calc(2 * var(--nurvus-button-flush-rest)); }
   &[data-flush=""] { margin-inline: var(--nurvus-button-hang); }
   &[data-flush="start"] { margin-inline-start: var(--nurvus-button-hang); }
   &[data-flush="end"] { margin-inline-end: var(--nurvus-button-hang); }

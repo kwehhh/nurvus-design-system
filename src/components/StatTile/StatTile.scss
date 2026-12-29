@@ -1,5 +1,6 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/breakpoints.scss";
 
 // StatTile (for numbers like People, Visits, Typical time on the page, Read to the
 // end). One number and what it is, in a tile like a Panel's.
@@ -11,7 +12,9 @@
 // would need 4.5:1, which Apollo White's green misses on a tile. The words say up or down too, so colour is never alone.
 .#{$cls-prefix}.stat-tile {
   min-width: 0;
-  padding: $--space--16;
+  // 16 in, as a Panel; 8 on a phone (under the sm breakpoint, src/phone.ts), as a Panel there.
+  padding: $--space--8;
+  @media (min-width: map-get($nurvus-breakpoints, sm)) { padding: $--space--16; }
   background: var(--nv-surface);
   color: var(--nv-text);
   border: 1px solid var(--nv-border);

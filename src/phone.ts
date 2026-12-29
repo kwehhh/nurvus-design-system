@@ -1,0 +1,37 @@
+// A phone's spacing, as numbers: no DOM and no React here, so the web, Respawn and React Native (@nurvus/native copies
+// this file) read the same rule.
+//
+// The rule: on a phone, the page and what holds things on it keep 8 where a desk keeps 16: the page's frame (32 on a
+// desk), the room inside a card and inside a window (a Modal, a Sheet), a window's distance from the screen's edge, the
+// gap of a grid of cards, and the gap between blocks stacked down the page.
+// Why: a phone is about 390 wide and the levels nest (a page, a card in it, a row in the card). 16 at each side of each
+// level takes 64 of the 390 before any content; 8 takes 32. What a finger presses is still 44, so nothing is harder to
+// hit.
+// What stays: every control's own size and the padding inside it (a button, a field), the gaps inside a row of
+// controls, text sizes, the 44 reach, and the 24 between a page's sections.
+
+/** A phone's spacing. */
+export const PHONE = {
+  /** A phone is a window narrower than this, in px: the `sm` breakpoint (40em), where a Modal and a Sheet turn wide. */
+  below: 640,
+  /** On a phone, the step the page and its containers keep. */
+  space: 8,
+  /** The desk's step it stands in for. */
+  deskSpace: 16,
+  /** The page's frame, the same on all four sides: on a desk, and on a phone. */
+  frame: { desk: 32, phone: 8 },
+} as const;
+
+/** True when a window `width` px wide is a phone's. */
+export const isPhone = (width: number): boolean => Number.isFinite(width) && width < PHONE.below;
+
+/**
+ * A container's step at a window `width` px wide: `space` on a desk; on a phone a 16 (or a 12, which would otherwise
+ * be the larger of the two there) becomes 8. Smaller steps, and the larger ones between sections, are as they are.
+ */
+export function phoneSpace(space: number, width: number): number {
+  return isPhone(width) && space > PHONE.space && space <= PHONE.deskSpace ? PHONE.space : space;
+}
+
+/** The page's frame at a window `width` px wide: 32 on a desk, 8 on a phone. */
+export const pageFrame = (width: number): number => (isPhone(width) ? PHONE.frame.phone : PHONE.frame.desk);

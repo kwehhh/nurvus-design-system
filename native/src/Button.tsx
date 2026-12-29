@@ -9,7 +9,7 @@ import { flushPull, iconLook } from './shared/iconLook';
 import type { IconName } from './shared/icons';
 import metrics from './shared/metrics.json';
 import motion from './shared/motion.json';
-import { TitleBarInk } from './Bevel';
+import { FlushMax, TitleBarInk } from './Bevel';
 import { ButtonJoinContext } from './ButtonGroup';
 import Wings from './Wings';
 import { InheritContext, corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
@@ -238,6 +238,7 @@ export default function Button({
   const faced = !!bevel && type !== 'danger';
   // A ghost in a title bar (a Modal's Close) draws in the bar's words, as Modal.scss's.
   const barInk = React.useContext(TitleBarInk);
+  const flushMax = React.useContext(FlushMax);
   const radius = shape === 'round' ? m.height / 2 : corner(m.radius, themeLook);
   // In a ButtonGroup (ButtonGroup.scss): square where it meets the button beside it; of two outlines, the second leaves
   // its start side's hairline out, so they share one line.
@@ -258,7 +259,11 @@ export default function Button({
   // Flush (Button.scss): a ghost hangs out by its padding with words, by the room round its drawing for an icon alone
   // (iconLook.ts, flushPull), on both sides or the one named.
   const pull = flush && type === 'ghost' ? (wingsOnly ? (m.height - 6) / 2 : iconOnly ? flushPull(size, icon, iconSize) : sides) : 0;
-  const hang: ViewStyle | null = pull ? (flush === 'start' ? { marginStart: -pull } : flush === 'end' ? { marginEnd: -pull } : { marginHorizontal: -pull }) : null;
+  // Where the part it sits in has less room than its hang (FlushMax: a phone's Modal and Sheet), it hangs that far and
+  // an icon alone is drawn the rest of the way off its square's middle (Button.scss, --nurvus-button-flush-max).
+  const hangBy = flushMax === undefined ? pull : Math.min(pull, Math.max(0, flushMax));
+  const flushRest = iconOnly && !wingsOnly && (flush === 'start' || flush === 'end') ? pull - hangBy : 0;
+  const hang: ViewStyle | null = pull ? (flush === 'start' ? { marginStart: -hangBy } : flush === 'end' ? { marginEnd: -hangBy } : { marginHorizontal: -hangBy }) : null;
   const holds = !!onHold && !disabled && !loading;
   const holdFor = holdTime ?? metrics.hold.time;
   const ring = useHoldRing(holds, holdFor);
@@ -337,13 +342,14 @@ export default function Button({
         return (
           <InheritContext.Provider value={ { color: words, text: label, badge: type === 'primary' ? (tone === 'ink' ? 'on-ink' : 'on-primary') : undefined } }>
             { type === 'outline' && !bevel ? <Hairline color={ colors['border-strong'] } radius={ radius } corners={ joined } open={ !!join?.afterOutline } /> : null }
-            { icon && leading ? (
-              icon === 'close' && iconOnly ? (
+            { icon && leading ? (() => {
+              const drawn = icon === 'close' && iconOnly ? (
                 <CloseGrow on={ !disabled && !loading && (pressed || !!hovered || !!focused) }>
                   <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } />
                 </CloseGrow>
-              ) : <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } />
-            ) : null }
+              ) : <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } />;
+              return flushRest ? <View style={ { transform: [{ translateX: flush === 'end' ? flushRest : -flushRest }] } }>{ drawn }</View> : drawn;
+            })() : null }
             { React.Children.map(children, (child) => {
               if (typeof child === 'number') return <RNText numberOfLines={ metrics.labelLines } style={ [label, { color: words }] }>{ child }</RNText>;
               if (typeof child !== 'string') return child;

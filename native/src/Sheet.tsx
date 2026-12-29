@@ -7,6 +7,7 @@ import Footer from './footer';
 import motion from './shared/motion.json';
 import shadows from './shared/shadows.json';
 import sheetMetrics from './shared/sheetMetrics.json';
+import { FlushMax } from './Bevel';
 import { corner, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type SheetVariant = 'modal' | 'action';
@@ -55,7 +56,7 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
 }
 
 // Sheet.scss: over everything, the page behind dimmed (black at 30%) and closing it on a press. At the foot: as wide as
-// the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides, 16 under the content, inside what scrolls
+// the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides and 16 under the content (8 and 8 on a phone, under 640 wide), inside what scrolls
 // with it, plus the phone's inset under its home bar (48 outside what scrolls cuts rows off); a 1px edge but at the foot, 12 corners at the top, the
 // page colour, NURVUS's xl shadow; the handle 48 x 4, round, border-strong, 16 above the title; the title in the title
 // role, 16 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
@@ -123,7 +124,10 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * SafeAreaProvider (an Expo app has one); without it, none.
  */
 // Sheet's sizes and its Close, copied from NURVUS's own file by machine (shared/sheetMetrics.json).
-const M = sheetMetrics;
+// A name alone is a phone's number; from wideFrom up (640, where a phone ends: shared/phone.ts) its Wide twin holds: a
+// phone's sheet keeps 8 where a wider window's keeps 16.
+const PHONE_SHEET = sheetMetrics;
+const WIDE_SHEET = { ...sheetMetrics, paddingX: sheetMetrics.paddingXWide, handleBelow: sheetMetrics.handleBelowWide, bodyBelow: sheetMetrics.bodyBelowWide, bodyBelowFooter: sheetMetrics.bodyBelowFooterWide, footerAbove: sheetMetrics.footerAboveWide, footerBelow: sheetMetrics.footerBelowWide, sidePadding: sheetMetrics.sidePaddingWide };
 const CLOSE = sheetMetrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; flush: 'end'; label: string };
 
 export default function Sheet({ visible = false, onClose,
@@ -131,6 +135,7 @@ export default function Sheet({ visible = false, onClose,
   const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width, height } = useWindowDimensions();
+  const M = width >= sheetMetrics.wideFrom ? WIDE_SHEET : PHONE_SHEET;
   const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
   // The keyboard's height while it is up: the sheet stands on it, in the room left above it.
   const keys = useKeyboardHeight();
@@ -241,11 +246,14 @@ export default function Sheet({ visible = false, onClose,
           { heading || right ? (
             <View testID="nurvus-sheet-head" style={ { flexDirection: 'row', alignItems: 'center', gap: M.headGap, marginBottom: M.headBelow } }>
               { heading ?? <View style={ { flex: 1 } } /> }
-              <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } flush={ CLOSE.flush } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
+              { /* On a phone the sheet is 8 in, less than the Close's hang: its square stays inside the sheet, 1 short of its edge. */ }
+              <FlushMax.Provider value={ (right ? M.sidePadding : M.paddingX) - 1 }>
+                <Button type={ CLOSE.type } tone={ CLOSE.tone } size={ CLOSE.size } icon={ CLOSE.icon } flush={ CLOSE.flush } accessibilityLabel={ CLOSE.label } onPress={ () => onClose?.() } />
+              </FlushMax.Provider>
             </View>
           ) : null }
           { /* A hairline where what scrolls is cut, once it has scrolled (CutLine: the one rule, a Modal's too): it takes the
-             room under the head (headBelow), so it sits at the head's foot, 16 in from each side, right on the cut, no
+             room under the head (headBelow), so it sits at the head's foot, in from each side as the content is, right on the cut, no
              space under it; clear at the top. What scrolls starts that room less the line's 1 under it. */ }
           <CutLine testID="nurvus-sheet-line" shown={ scrolled } style={ { marginTop: -M.headBelow } } />
           { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }

@@ -1,5 +1,6 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/breakpoints.scss";
 
 .#{$cls-prefix}.panel {
   overflow: hidden;
@@ -27,12 +28,16 @@
     --nv-chart-ground: color-mix(in srgb, var(--panel-from), var(--panel-to));
   }
 
-  .panel-body {
-    padding: $--space--16;
+  // The room inside: 16 (12 small). On a phone (under the sm breakpoint, src/phone.ts) both are 8: a card sits in a
+  // page that keeps 8 at its sides there, and 16 inside every card as well would take the width its words need.
+  --nurvus-panel-pad: #{$--space--8};
+  @media (min-width: map-get($nurvus-breakpoints, sm)) {
+    --nurvus-panel-pad: #{$--space--16};
+    &[data-padding="small"] { --nurvus-panel-pad: #{$--space--12}; }
   }
+  &[data-padding="none"] { --nurvus-panel-pad: 0px; }
 
-  &[data-padding="small"] .panel-body { padding: $--space--12; }
-  &[data-padding="none"] .panel-body { padding: 0; }
+  .panel-body { padding: var(--nurvus-panel-pad); }
 
   .panel-title {
     margin: 0 0 $--space--8;
@@ -57,11 +62,7 @@
   // The title row (the header, or the title alone) is the bar in a theme with title bars; the body's padding is what it
   // reaches across.
   .panel-body > .panel-title,
-  .panel-header { @include title-bar($--space--16); }
-  &[data-padding="small"] .panel-body > .panel-title,
-  &[data-padding="small"] .panel-header { @include title-bar-reach($--space--12); }
-  &[data-padding="none"] .panel-body > .panel-title,
-  &[data-padding="none"] .panel-header { @include title-bar-reach(0px); }
+  .panel-header { @include title-bar(var(--nurvus-panel-pad)); }
   .panel-header .panel-subtitle { color: var(--nv-on-title-bar, var(--nv-text-muted)); }
   // A ghost action in a title bar takes the bar's words (filled ones take the bevel's face).
   .panel-header .panel-actions .nurvus.button[data-type="ghost"] { color: var(--nv-on-title-bar, var(--nurvus-button-ink)); }
@@ -136,7 +137,9 @@
   }
 
   .panel-caption {
-    padding: $--space--12 $--space--16;
+    // 16 at its sides, 8 on a phone: the body's own sides (a card with padding none keeps the caption's 16, 8 on a phone).
+    padding: $--space--12 $--space--8;
+    @media (min-width: map-get($nurvus-breakpoints, sm)) { padding: $--space--12 $--space--16; }
     border-top: 1px solid var(--nv-border);
     color: var(--nv-text-muted);
     font-size: var(--nv-type-caption-size);

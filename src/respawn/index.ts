@@ -126,6 +126,7 @@ export type { CopyFieldProps } from './CopyField';
 export { copyText, COPIED_MS } from '../copyField';
 export { cardGridColumns, cardGridPlaces, cardGridRange, cardGridGoldenMax, CARD_GRID, GOLDEN_RATIO } from '../cardGrid';
 export type { CardGridOptions, CardGridColumns, CardPlace } from '../cardGrid';
+export { PHONE, isPhone, phoneSpace, pageFrame } from '../phone';
 export { floatUp, floatUpStep, FLOAT_UP } from '../floatUp';
 export type { FloatUpOptions } from '../floatUp';
 export { default as RollingNumber } from './RollingNumber';

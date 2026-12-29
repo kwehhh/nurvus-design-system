@@ -42,18 +42,26 @@ test('the px left over go one each to the first columns, so the row ends on the 
   }
 });
 
-test('a phone: two small columns when asked for, 16 apart as full ones are, as long as each is 136 or more', () => {
+test('a phone: the gap is 8 for one column under 640 and for two small columns, each 136 or more', () => {
   assert.deepEqual([at(358).columns, at(358).compact], [1, false]);
-  const phone = at(358, { compactMin: CARD_GRID.compactMin });
-  assert.deepEqual([phone.columns, phone.gap, phone.compact, phone.cardWidth], [2, 16, true, 171]);
-  assert.equal(CARD_GRID.compactGap, CARD_GRID.gap); // one gap at every width
-  assert.equal(at(358, { compactMin: 136, gap: 12 }).gap, 12); // not given, it is the grid's gap
-  assert.deepEqual([at(358, { compactMin: 136, compactGap: 8 }).gap, at(358, { compactMin: 136, compactGap: 8 }).cardWidth], [8, 175]); // given, it is read
-  assert.equal(at(288, { compactMin: 136 }).columns, 2); // 2 × 136 + 16: a 320 phone with 16 each side
-  assert.equal(at(287, { compactMin: 136 }).columns, 1);
-  assert.equal(at(287, { compactMin: 136 }).gap, 16);
-  // where two full columns fit, they are full ones
+  assert.equal(at(358).gap, 8); // one column on a phone: the cards are 8 apart down the page
+  const phone = at(374, { compactMin: CARD_GRID.compactMin }); // a 390 phone, 8 at each side
+  assert.deepEqual([phone.columns, phone.gap, phone.compact, phone.cardWidth], [2, 8, true, 183]);
+  assert.equal(CARD_GRID.compactGap, 8); // a phone's step: its page's own sides
+  assert.equal(CARD_GRID.gap, 16); // a desk's is as it was
+  assert.equal(at(358, { compactMin: 136, gap: 4 }).gap, 4); // never wider than the grid's own gap
+  assert.equal(at(358, { compactMin: 136, gap: 24 }).gap, 8);
+  assert.deepEqual([at(358, { compactMin: 136, compactGap: 16 }).gap, at(358, { compactMin: 136, compactGap: 16 }).cardWidth], [16, 171]); // given, it is read
+  assert.equal(at(358, { compactGap: 12 }).gap, 12); // one column too
+  assert.equal(at(280, { compactMin: 136 }).columns, 2); // 2 × 136 + 8
+  assert.equal(at(279, { compactMin: 136 }).columns, 1);
+  assert.equal(at(279, { compactMin: 136 }).gap, 8);
+  // where two full columns fit, they are full ones, 16 apart: a desk is as it was
   assert.deepEqual([at(536, { compactMin: 136 }).compact, at(536, { compactMin: 136 }).gap], [false, 16]);
+  assert.deepEqual([at(535).columns, at(535).gap, at(536).columns, at(536).gap], [1, 8, 2, 16]);
+  // one column in a grid 640 wide or more (a list on a desk: its narrowest card is the grid's width) keeps the desk's gap
+  assert.deepEqual([at(1000, { min: 1000 }).columns, at(1000, { min: 1000 }).gap], [1, 16]);
+  assert.deepEqual([at(640, { min: 640 }).gap, at(639, { min: 639 }).gap], [16, 8]);
 });
 
 test('max holds a card; the room left over goes to the two sides', () => {

@@ -60,7 +60,9 @@ const PAIRS = [
   { id: 'upload-card', name: 'UploadCard and its picture', in: 'upload-card', outer: ':root', inner: '.upload-card-thumb', side: 'start', listed: { outer: 12, gap: 12, inner: 8 },
     note: <>The rule gives 0; the picture keeps its own 8.</> },
   { id: 'panel', name: 'Panel and a card in it', in: 'cn-panel-card', outer: ':root', inner: '.option-card', side: 'start', listed: { outer: 12, gap: 16, inner: 12 },
-    note: <>The gap is more than the corner, so the card keeps its own 12: the Panel&apos;s curve has ended before the card starts.</> },
+    // On a phone a Panel is 8 in (Spacing › On a Phone): the pair's numbers there, and the card keeps its corner.
+    listedPhone: { outer: 12, gap: 8, inner: 12 }, keeps: true,
+    note: <>From 640 wide up the gap is more than the corner, so the card keeps its own 12: the Panel&apos;s curve has ended before the card starts. On a phone a Panel is 8 in and the rule gives 4; the card keeps its 12 there too, as a card has one corner wherever it sits.</> },
 ];
 
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -103,11 +105,15 @@ function readPair(root, pair, rem) {
   };
 }
 
-/** What a pair shows: the rule's corner (outer − gap), and whether the inner one nests, keeps its own, or neither. */
-function verdict(m) {
+/**
+ * What a pair shows: the rule's corner (outer − gap), and whether the inner one nests, keeps its own, or neither.
+ * `keeps`: a pair listed as keeping its own corner at every width (a card in a Panel, whose gap is 8 on a phone).
+ */
+function verdict(m, keeps = false) {
   const rule = r1(m.outer - m.gap);
   if (rule <= 0.05) return { rule, state: m.inner > 0 ? 'keeps' : 'square' };
-  return { rule, state: near(m.inner, rule) ? 'nests' : 'off' };
+  if (near(m.inner, rule)) return { rule, state: 'nests' };
+  return { rule, state: keeps && m.inner > 0 ? 'keeps' : 'off' };
 }
 
 /** Every part (as Spacing and Sizes reads them) and every pair. */
@@ -122,7 +128,7 @@ function measure(root, parts) {
 
 /** One pair's corner, drawn to scale and labelled: the outer corner, the gap and the inner corner. */
 function PairFigure({ pair, m }) {
-  const { rule, state } = verdict(m);
+  const { rule, state } = verdict(m, pair.keeps);
   const end = pair.side === 'end';
   const span = Math.max(m.gap, m.above) + Math.max(m.inner, 4) + 10;
   const S = Math.max(2, Math.min(8, Math.floor(160 / span))); // drawn S times its size, a whole number
@@ -147,7 +153,7 @@ function PairFigure({ pair, m }) {
     <figure className="cn-pair" data-cn-pair={ pair.id } data-cn-state={ state } data-cn-outer={ m.outer } data-cn-gap={ m.gap } data-cn-above={ m.above } data-cn-inner={ m.inner }>
       <svg className="cn-svg" viewBox={ `0 0 ${W} ${W}` } width={ W } height={ W } role="img" aria-label={ words }>
         <g className="cn-outer">{ rect(0, 0, R) }</g>
-        { (state === 'keeps' || state === 'square') && <g className="cn-rule">{ rect(m.gap, m.above, 0) }</g> }
+        { (state === 'keeps' || state === 'square') && <g className="cn-rule">{ rect(m.gap, m.above, Math.max(0, rule)) }</g> }
         <g className="cn-inner">{ rect(m.gap, m.above, r) }</g>
         <line className="cn-radius cn-radius-outer" x1={ X(co[0] * S) } y1={ Y(co[1] * S) } x2={ X(ao[0] * S) } y2={ Y(ao[1] * S) } />
         <line className="cn-radius cn-radius-inner" x1={ X(ci[0] * S) } y1={ Y(ci[1] * S) } x2={ X(ai[0] * S) } y2={ Y(ai[1] * S) } />
@@ -262,10 +268,10 @@ export default function Corners() {
 
   // A pair as measured (as listed, before it is measured and on the server), and the pairs whose numbers have moved.
   const pairOf = (p) => (pairs[p.id] && !pairs[p.id].missing ? pairs[p.id] : { ...p.listed, above: p.listed.gap, innerRound: false });
-  const moved = ready ? PAIRS.filter((p) => { const m = pairs[p.id]; return !m || m.missing || ['outer', 'gap', 'inner'].some((k) => !near(m[k], p.listed[k])); }) : [];
-  const astray = ready ? PAIRS.filter((p) => pairs[p.id] && !pairs[p.id].missing && verdict(pairs[p.id]).state === 'off') : [];
-  const nesting = PAIRS.filter((p) => verdict(pairOf(p)).state === 'nests');
-  const keeping = PAIRS.filter((p) => verdict(pairOf(p)).state !== 'nests');
+  const moved = ready ? PAIRS.filter((p) => { const m = pairs[p.id]; return !m || m.missing || ![p.listed, p.listedPhone].some((l) => l && ['outer', 'gap', 'inner'].every((k) => near(m[k], l[k]))); }) : [];
+  const astray = ready ? PAIRS.filter((p) => pairs[p.id] && !pairs[p.id].missing && verdict(pairs[p.id], p.keeps).state === 'off') : [];
+  const nesting = PAIRS.filter((p) => verdict(pairOf(p), p.keeps).state === 'nests');
+  const keeping = PAIRS.filter((p) => verdict(pairOf(p), p.keeps).state !== 'nests');
 
   // The corners off the scale today, each with what Spacing and Sizes says about it.
   const offCorners = {};
@@ -347,7 +353,7 @@ export default function Corners() {
         Reading teach it.
       </p>
       { astray.length > 0 && (
-        <p className="ss-warn" role="status">Nested the wrong way: { astray.map((p) => `${p.name} (its corner ${px(pairs[p.id].inner)}, the rule ${signed(verdict(pairs[p.id]).rule)})`).join('; ') }.</p>
+        <p className="ss-warn" role="status">Nested the wrong way: { astray.map((p) => `${p.name} (its corner ${px(pairs[p.id].inner)}, the rule ${signed(verdict(pairs[p.id], p.keeps).rule)})`).join('; ') }.</p>
       ) }
       { moved.length > 0 && (
         <p className="ss-warn" role="status">These pairs no longer measure what this page was written for: { moved.map((p) => p.name).join('; ') }. Look at the pictures again, then update their numbers.</p>

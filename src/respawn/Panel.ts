@@ -20,7 +20,7 @@ export interface PanelProps extends ElementProps {
   titleLevel?: PanelTitleLevel;
   /** Footer line under a hairline, in caption type. */
   caption?: Child;
-  /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). */
+  /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). On a phone small and medium are both 8px. */
   padding?: PanelPadding;
   /** Fill: default (the theme's surface: grey on a white page in a light theme) or outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`, as Button's outline), for panels on a tinted page or panels that hold grey parts, so nothing sits grey on grey. A bevelled theme keeps its window face. gradient: the card fades from top to foot, from `--nv-raised` to `--nv-shade` (white to the grey card in a light theme, the card to the page in a dark one), for a page of figures and charts; one fill on a screen. */
   variant?: PanelVariant;

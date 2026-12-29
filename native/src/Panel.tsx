@@ -4,6 +4,7 @@ import { BEVEL_FRAME, TitleBarFill, TitleBarInk } from './Bevel';
 import { OUTLINE_MIX, seeThrough } from './color';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { byKeys } from './byKeys';
+import { phoneSpace } from './shared/phone';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
@@ -20,7 +21,7 @@ export interface PanelProps extends Omit<ViewProps, 'children'> {
   titleLevel?: PanelTitleLevel;
   /** Footer line under a hairline, in caption type. */
   caption?: React.ReactNode;
-  /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). */
+  /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). On a phone small and medium are both 8px. */
   padding?: PanelPadding;
   /** Fill: default (the theme's surface: grey on a white page in a light theme) or outline (white with a hairline in a light theme, the raised card in a dark one: `--nv-raised`, as Button's outline), for panels on a tinted page or panels that hold grey parts, so nothing sits grey on grey. A bevelled theme keeps its window face. gradient: the card fades from top to foot, from `--nv-raised` to `--nv-shade` (white to the grey card in a light theme, the card to the page in a dark one), for a page of figures and charts; one fill on a screen. */
   variant?: PanelVariant;
@@ -43,9 +44,9 @@ export interface PanelProps extends Omit<ViewProps, 'children'> {
   style?: StyleProp<ViewStyle>;
 }
 
-// Panel.scss: the surface (outline: raised, but a bevelled theme keeps its face), a 1px edge, 12 corners; the body 16 in (12 small, 0 none); the title in the title role, 8
+// Panel.scss: the surface (outline: raised, but a bevelled theme keeps its face), a 1px edge, 12 corners; the body 16 in (12 small, 0 none; on a phone 8 for both, shared/phone.ts); the title in the title role, 8
 // above what follows; with a subtitle or actions, a header row (title and subtitle at the left, 2 apart; actions at the
-// right, 8 apart, wrapping under it: 8 down, 12 across), 12 above what follows; the caption 12 / 16 in, under a hairline,
+// right, 8 apart, wrapping under it: 8 down, 12 across), 12 above what follows; the caption 12 / 16 in (12 / 8 on a phone), under a hairline,
 // in muted caption type.
 const PADDING: Record<PanelPadding, number> = { none: 0, small: 12, medium: 16 };
 
@@ -78,7 +79,9 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
   // A theme with title bars (look.titleBar), as Panel.scss: the title row is the window's bar, across the top inside the
   // frame (its padding less the bevel's), its words in the ui font at caption size.
   const bar = look.titleBar;
-  const reach = bar ? PADDING[padding] - (look.bevel ? BEVEL_FRAME : 0) : 0;
+  // On a phone the room inside is 8 where a desk keeps 16 (and small's 12): phoneSpace, the one rule.
+  const pad = phoneSpace(PADDING[padding], width);
+  const reach = bar ? pad - (look.bevel ? BEVEL_FRAME : 0) : 0;
   const barRow = bar ? { marginTop: -reach, marginHorizontal: -reach, paddingVertical: 2, paddingHorizontal: 4 } : null;
   const barWords = bar ? [small, face('ui', '600', fonts), { color: bar.text }] : null;
   // The level reaches the web (react-native-web passes aria-level on); React Native's own types have no levels.
@@ -97,7 +100,7 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
   const inside = (
     <>
       { title || subtitle || actions || children ? (
-        <View style={ { padding: PADDING[padding] } }>
+        <View style={ { padding: pad } }>
           { subtitle || actions ? (
             <View style={ [{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', rowGap: 8, columnGap: 12, marginBottom: 12 }, barRow] }>
               { bar ? <TitleBarFill bar={ bar } /> : null }
@@ -114,7 +117,7 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
         </View>
       ) : null }
       { caption ? (
-        <View style={ { paddingVertical: 12, paddingHorizontal: 16, borderTopWidth: 1, borderTopColor: colors.border } }>
+        <View style={ { paddingVertical: 12, paddingHorizontal: phoneSpace(16, width), borderTopWidth: 1, borderTopColor: colors.border } }>
           <RNText style={ [small, { color: colors['text-muted'] }] }>{ caption }</RNText>
         </View>
       ) : null }

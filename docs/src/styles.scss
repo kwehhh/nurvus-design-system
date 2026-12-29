@@ -407,6 +407,11 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   .dx-main { padding: var(--space--16) var(--space--16) var(--space--48); }
 }
 
+// The page's own frame on a phone (under 640, src/phone.ts): 8 all round (Spacing › On a Phone).
+@media (max-width: 639.98px) {
+  .dx-main { padding: var(--space--8) var(--space--8) var(--space--48); }
+}
+
 
 // The Themes page's theme menu (ThemePicker in ThemeSwitcher.jsx;
 // the header has the Day / Night switch): @nurvus/ui's Select, a swatch
@@ -735,7 +740,7 @@ $dx-beside-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   .dx-table-scroll > table { min-width: 36rem; }
 }
 
-// One example alone ("Open isolated"). The page's own frame: 32 all round on a desk, 16 on a phone (Spacing). Its head
+// One example alone ("Open isolated"). The page's own frame: 32 all round on a desk, 8 on a phone (Spacing). Its head
 // is the mark (home) and the way back, 12 apart, 24 over the example; the example starts at the head's left edge and
 // ends at its right, so there is one gutter. The preview keeps 4 of room all round, taken back by its margin, so a
 // focus ring at its edge is not cut.
@@ -750,6 +755,10 @@ $dx-beside-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
 @media (max-width: 760px) {
   .dx-isolated { padding: var(--space--16); }
+}
+
+@media (max-width: 639.98px) {
+  .dx-isolated { padding: var(--space--8); }
 }
 
 // The NURVUS logo (Logo.jsx). Each "current" (ring of segments) turns about

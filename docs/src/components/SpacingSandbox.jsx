@@ -29,18 +29,18 @@ export const WIDTHS = {
 export const KNOBS = [
   { k: 'hero', label: 'Hero top', def: { desk: 64, phone: 24 }, hint: 'Above the headline. NURVUS: 64 on a desk, the hero\'s whitespace; 24 on a phone.' },
   { k: 'sections', label: 'Between sections', def: { desk: 32, phone: 24 }, hint: 'Between the hero, each section and the footer. NURVUS: 32 on a desk, 24 on a phone.' },
-  { k: 'inside', label: 'Inside a section', def: 16, hint: 'From a section\'s heading to what it holds. NURVUS: 16, same section.' },
-  { k: 'cards', label: 'Between cards', def: 16, hint: 'Between the cards in a row, and between rows. NURVUS: 16, the gap between groups.' },
-  { k: 'pad', label: 'Card padding', def: 16, hint: 'Inside every card, all four sides. NURVUS: 16.' },
+  { k: 'inside', label: 'Inside a section', def: { desk: 16, phone: 8 }, hint: 'From a section\'s heading to what it holds. NURVUS: 16, same section; 8 on a phone.' },
+  { k: 'cards', label: 'Between cards', def: { desk: 16, phone: 8 }, hint: 'Between the cards in a row, and between rows. NURVUS: 16, the gap between groups; 8 on a phone.' },
+  { k: 'pad', label: 'Card padding', def: { desk: 16, phone: 8 }, hint: 'Inside every card, all four sides. NURVUS: 16; 8 on a phone.' },
   { k: 'buttons', label: 'Between buttons', def: 8, hint: 'Between two buttons side by side. NURVUS: 8, same group.' },
-  { k: 'sides', label: 'Page sides on a phone', def: 16, phoneOnly: true, hint: 'From the screen\'s edge to everything on it, at 320 and 393. NURVUS: 16. On a desk the frame is 32.' },
+  { k: 'sides', label: 'Page sides on a phone', def: 8, phoneOnly: true, hint: 'From the screen\'s edge to everything on it, at 320 and 393. NURVUS: 8. On a desk the frame is 32.' },
 ];
 const KEY = Object.fromEntries(KNOBS.map((n) => [n.k, n]));
 
 /** Starting points, each made of steps only. Default: every slider at NURVUS's own step. */
 export const PRESETS = [
   { id: 'dense', name: 'Dense', v: { hero: 32, sections: 24, inside: 12, cards: 12, pad: 12, buttons: 8, sides: 12 }, says: 'hero top 32, sections 24 apart, 12 inside a section, between cards and in a card, buttons 8 apart, page sides 12.' },
-  { id: 'default', name: 'Default', v: {}, says: 'NURVUS\'s own step for each gap: hero top 64 (24 on a phone), sections 32 apart (24 on a phone), 16 inside a section, between cards and in a card, buttons 8 apart, page sides 16 on a phone.' },
+  { id: 'default', name: 'Default', v: {}, says: 'NURVUS\'s own step for each gap: hero top 64 (24 on a phone), sections 32 apart (24 on a phone), 16 inside a section, between cards and in a card (8 for each on a phone), buttons 8 apart, page sides 8 on a phone.' },
   { id: 'airy', name: 'Airy', v: { hero: 64, sections: 48, inside: 24, cards: 24, pad: 24, buttons: 12, sides: 24 }, says: 'hero top 64, sections 48 apart, 24 inside a section, between cards and in a card, buttons 12 apart, page sides 24.' },
 ];
 

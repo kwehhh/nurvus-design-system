@@ -52,7 +52,7 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
  * stays inside, Esc, its Close or a click on the page behind closes it, and focus goes back to the button that opened
  * it. The page behind stops scrolling. It opens by growing from 60% of its size, starting 40% of its own height lower,
  * in 0.3s, and leaves in 0.2s (a fade alone when the device asks for less motion). On a phone it takes the screen's
- * width, 16 from each edge. A footer (Cancel, then the action) stays at its foot while the rest scrolls, as a Sheet's.
+ * width, 8 from each edge. A footer (Cancel, then the action) stays at its foot while the rest scrolls, as a Sheet's.
  */
 export default function Modal({
   visible = false,

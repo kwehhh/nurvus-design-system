@@ -9,7 +9,9 @@
 // tools/build-tokens.js), the numbers React Native reads too. The motion is NURVUS's default, from WordMe.sh's account
 // panel: it grows from 60% of its size, about 40% of its height lower.
 
-// Over everything, the modal in the middle, 16 clear of every edge (and a phone's insets). data-state: closed, it is
+// A phone's numbers first, a wider window's from $modal-wide-from up (src/phone.ts: on a phone the page and what holds
+// things keep 8 where a desk keeps 16), as custom properties, so each size is written once below.
+// Over everything, the modal in the middle, 8 clear of every edge of a phone (and its insets), 16 of a wider window. data-state: closed, it is
 // hidden, so nothing in it takes focus or a click; closing, clicks pass through to the page while it fades.
 .#{$cls-prefix}.modal-portal {
   position: fixed;
@@ -19,11 +21,13 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
+  --nurvus-modal-edge: #{$modal-edge};
+  @media (min-width: $modal-wide-from) { --nurvus-modal-edge: #{$modal-edge-wide}; }
   padding:
-    calc(#{$modal-edge} + env(safe-area-inset-top, 0px))
-    calc(#{$modal-edge} + env(safe-area-inset-right, 0px))
-    calc(#{$modal-edge} + env(safe-area-inset-bottom, 0px))
-    calc(#{$modal-edge} + env(safe-area-inset-left, 0px));
+    calc(var(--nurvus-modal-edge) + env(safe-area-inset-top, 0px))
+    calc(var(--nurvus-modal-edge) + env(safe-area-inset-right, 0px))
+    calc(var(--nurvus-modal-edge) + env(safe-area-inset-bottom, 0px))
+    calc(var(--nurvus-modal-edge) + env(safe-area-inset-left, 0px));
 
   &[data-state="closed"] { visibility: hidden; }
   &[data-state="closing"] { pointer-events: none; }
@@ -55,7 +59,17 @@
   width: 100%;
   max-width: map-get(map-get($modal-sizes, "medium"), max-width);
   max-height: 100%;
-  padding: $modal-padding;
+  // 8 in on a phone, 8 under its head and round its footer's hairline; 24 in from a wide screen up (the Account
+  // Panel's), with 16 for the other two.
+  --nurvus-modal-pad: #{$modal-padding};
+  --nurvus-modal-head-below: #{$modal-head-below};
+  --nurvus-modal-footer-above: #{$modal-footer-above};
+  @media (min-width: $modal-wide-from) {
+    --nurvus-modal-pad: #{$modal-padding-wide};
+    --nurvus-modal-head-below: #{$modal-head-below-wide};
+    --nurvus-modal-footer-above: #{$modal-footer-above-wide};
+  }
+  padding: var(--nurvus-modal-pad);
   border: 1px solid edge(var(--nv-border));
   border-radius: corner($modal-radius);
   // --nv-raised: the lighter of the page and the card (white in a light theme, the raised card in a dark one), the
@@ -88,17 +102,13 @@
     [data-size="#{$size}"] > & { max-width: map-get($s, max-width); }
   }
 
-  // 24 in from a wide screen up (the Account Panel's 16, then 24).
-  @media (min-width: $modal-wide-from) { padding: $modal-padding-wide; }
-
   .modal-head {
     display: flex;
     flex: none;
     align-items: center;
     gap: $--space--8;
-    margin: 0 0 $modal-head-below;
-    @include title-bar($modal-padding);
-    @media (min-width: $modal-wide-from) { @include title-bar-reach($modal-padding-wide); }
+    margin: 0 0 var(--nurvus-modal-head-below);
+    @include title-bar(var(--nurvus-modal-pad));
 
     .modal-title {
       flex: 1;
@@ -111,6 +121,8 @@
     // Its Close is flush at the end (Button › Flush): the drawn × ends where the modal's content does, the line under
     // the head and the right end of its rows. In a title bar it stays inside the bar.
     --nurvus-button-flush-on: calc(1 - var(--nv-title-bar-on, 0));
+    // On a phone the modal is 8 in, less than the Close's hang: its square stays inside the modal (Button.scss).
+    --nurvus-button-flush-max: var(--nurvus-modal-pad);
 
     // The Close (a ghost button) in a title bar: the bar's words too.
     .nurvus.button[data-type="ghost"] { color: var(--nv-on-title-bar, var(--nurvus-button-ink)); }
@@ -130,39 +142,36 @@
     overscroll-behavior: contain;
   }
 
-  // Under a head: a line where its rows are cut, once it has scrolled, as a Sheet's (variables.scss, cut-line). The 16
-  // under the head moves inside what scrolls, so its top edge is the head's foot: 15, then the line's 1, and at rest
-  // its content starts 16 under the head as before. The line runs as wide as the content, in from the modal's sides
+  // Under a head: a line where its rows are cut, once it has scrolled, as a Sheet's (variables.scss, cut-line). The room
+  // under the head (16; 8 on a phone) moves inside what scrolls, so its top edge is the head's foot: the room less 1,
+  // then the line's 1, and at rest its content starts as far under the head as before. The line runs as wide as the content, in from the modal's sides
   // by its padding, as a row's own hairline. With no title there is no head to scroll under, and no line.
   .modal-head + .modal-body {
-    margin-top: -$modal-head-below;
-    padding-top: calc(#{$modal-head-below} - 1px);
+    margin-top: calc(-1 * var(--nurvus-modal-head-below));
+    padding-top: calc(var(--nurvus-modal-head-below) - 1px);
     @include cut-line;
   }
 
   // The footer, as a Sheet's: pinned under the scrolling
-  // body, a hairline across the modal's whole width above it, 16 over its buttons, 12 apart: the way out, then the
+  // body, a hairline across the modal's whole width above it, 16 over its buttons (8 on a phone), 12 apart: the way out, then the
   // action (Patterns › Actions). On a phone they share the width, each at least its own width (its words and its 16 on
   // each side), the shorter one taking what is left; from 640 wide up each is its own width, at the right edge, as
-  // macOS and Material set a dialog's buttons. The body keeps 16 above the hairline; the modal's own padding stays
-  // under the buttons (16, 24 on
-  // a wide screen).
+  // macOS and Material set a dialog's buttons. The body keeps as much above the hairline; the modal's own padding stays
+  // under the buttons (8 on a phone, 24 on a wide screen).
   .modal-footer {
     display: flex;
     flex: none;
     // Without its script (a page drawn on a server, until it runs), a row with no room for its buttons still wraps.
     flex-wrap: wrap;
     gap: $modal-footer-gap;
-    margin: 0 (-$modal-padding);
-    padding: $modal-footer-above $modal-padding 0;
+    margin: 0 calc(-1 * var(--nurvus-modal-pad));
+    padding: var(--nurvus-modal-footer-above) var(--nurvus-modal-pad) 0;
     border-top: 1px solid var(--nv-border);
 
     > * { flex: 1 1 0; min-width: max-content; }
 
     @media (min-width: $modal-wide-from) {
       justify-content: flex-end;
-      margin: 0 (-$modal-padding-wide);
-      padding: $modal-footer-above $modal-padding-wide 0;
 
       > * { flex: 0 0 auto; }
     }
@@ -179,7 +188,7 @@
     }
   }
 
-  [data-footer="true"] > & .modal-body { padding-bottom: $modal-footer-above; }
+  [data-footer="true"] > & .modal-body { padding-bottom: var(--nurvus-modal-footer-above); }
 }
 
 // Less motion: a fade alone, 0.15s in and 0.1s out; it neither grows nor moves.

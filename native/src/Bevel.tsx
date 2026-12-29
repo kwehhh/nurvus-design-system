@@ -20,3 +20,10 @@ export const BEVEL_FRAME = 3;
 
 /** The words' colour of a title bar a part sits in (look.titleBar text): a ghost Button there draws in it (its Close). */
 export const TitleBarInk = createContext<string | undefined>(undefined);
+
+/**
+ * How far a flush Button may hang where it sits, in px (Button.scss, --nurvus-button-flush-max): a phone's Modal and
+ * Sheet are 8 in, less than a Close's hang, so its square stays inside the window and its icon is drawn the rest of
+ * the way off the square's middle, the drawing still ending on the content's edge.
+ */
+export const FlushMax = createContext<number | undefined>(undefined);

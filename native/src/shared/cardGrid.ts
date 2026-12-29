@@ -2,11 +2,14 @@
 // A grid of cards, from its width alone: how many columns, how wide each card is, and where every card goes when the
 // cards are of different heights (each into the shortest column, in order). Numbers only: no DOM and no React here, so
 // the web, Respawn and React Native (@nurvus/native copies this file) lay cards out by the same rule.
+import { PHONE } from './phone';
 //
 // The rule: a card is never narrower than `min`; there are as many columns as fit with `gap` between them; the cards
 // share the row equally, so nothing is left over. A card's widest is then a leftover of `min`, not a number of its own:
 // one px before another column fits. With 260 and 16: 535 in one column (2 × 260 + 16 − 1), 398 in two, 352 in three.
-// The gap is one number at every width, a phone's two small columns too (16: the page's own sides).
+// On a phone the gap is 8, the page's own sides there (src/phone.ts): two small columns are `compactGap` apart, and so
+// is one column in a grid under 640 wide (a phone's, or a column as narrow). One column in a wider grid (a list on a
+// desk) keeps `gap`.
 
 /** The golden ratio: a card's widest as its narrowest × 1.618 (cardGridGoldenMax). */
 export const GOLDEN_RATIO = (1 + Math.sqrt(5)) / 2;
@@ -20,11 +23,11 @@ export const CARD_GRID = {
   /** Two small columns, where two full ones don't fit: a small card is at least this wide. */
   compactMin: 136,
   /**
-   * Small cards are this far apart: the same as `gap`. One gap at every width, and the step the page keeps at its two
-   * sides (16), so a phone's two columns sit as far from each other as from the screen's edges; 8 between them with 16
-   * outside read as two cards pushed together. Kept as its own name for the apps that read it.
+   * On a phone, cards are this far apart, across and down: 8, the step a phone's page keeps at its two sides, so two
+   * small columns sit as far from each other as from the screen's edges, and the cards keep the width. One column in a
+   * grid under 640 wide is 8 apart too.
    */
-  compactGap: 16,
+  compactGap: 8,
 } as const;
 
 export interface CardGridOptions {
@@ -41,7 +44,10 @@ export interface CardGridOptions {
    * one column there.
    */
   compactMin?: number;
-  /** Space between the two small columns. The same as `gap` when not given: one gap at every width. */
+  /**
+   * Space between cards on a phone: the two small columns, or one column in a grid under 640 wide. 8 when not given,
+   * or the grid's `gap` when that is smaller.
+   */
   compactGap?: number;
 }
 
@@ -50,7 +56,7 @@ export interface CardGridColumns {
   columns: number;
   /** How wide a card is, in whole px (the first `leftover` columns are 1 wider when no `max` holds them). */
   cardWidth: number;
-  /** Space between two cards, across and down. */
+  /** Space between two cards, across and down: `gap`, or `compactGap` on a phone (two small columns, or one column under 640 wide). */
   gap: number;
   /** True for the two small columns: the cards take smaller paddings. */
   compact: boolean;
@@ -66,17 +72,18 @@ const whole = (n: number | undefined, fallback: number): number => (typeof n ===
 
 /**
  * The columns of a grid of cards `width` wide. As many `min` columns as fit, `gap` apart; where not even two fit and
- * `compactMin` is given, two small columns `compactGap` apart; else one. The cards share the row equally, up to `max`.
+ * `compactMin` is given, two small columns `compactGap` apart; else one, `compactGap` apart in a grid under 640 wide (a
+ * phone) and `gap` apart in a wider one. The cards share the row equally, up to `max`.
  */
 export function cardGridColumns(options: CardGridOptions): CardGridColumns {
   const width = Math.max(0, Math.floor(whole(options.width, 0)));
   const min = Math.max(1, whole(options.min, CARD_GRID.min));
   const fullGap = whole(options.gap, CARD_GRID.gap);
-  const compactGap = whole(options.compactGap, fullGap);
+  const compactGap = whole(options.compactGap, Math.min(fullGap, CARD_GRID.compactGap));
   const fit = Math.floor((width + fullGap) / (min + fullGap));
   const compact = fit < 2 && options.compactMin !== undefined && width >= 2 * whole(options.compactMin, CARD_GRID.compactMin) + compactGap;
   const columns = compact ? 2 : Math.max(1, fit);
-  const gap = compact ? compactGap : fullGap;
+  const gap = compact || (fit < 2 && width < PHONE.below) ? compactGap : fullGap;
   const room = Math.max(0, width - gap * (columns - 1));
   const shared = Math.floor(room / columns);
   const max = options.max !== undefined && Number.isFinite(options.max) && options.max > 0 ? Math.floor(options.max) : Infinity;

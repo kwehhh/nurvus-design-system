@@ -96,7 +96,7 @@ const ORDER = [
 
 const MEASURES = [
   ['The bar', 'The card’s width (440 at most), Back 40 tall at its left edge, the logo centred; 8 above the card', 'Back is a flush ghost Button (arrow-left), so its arrow starts where the card does; three columns, the outer two alike, keep the logo centred. 8: the bar belongs to the card, and Back is 40 tall with its word in the middle, so the word itself sits 20 over the card.'],
-  ['The card', '440 wide at most; 24 in, 16 on a phone; 12 corners, a 1px edge, the surface colour', 'A Panel’s corners and edge. WordMe.sh’s own card is 28 in with 20 corners; NURVUS keeps its 24, 16 and 12.'],
+  ['The card', '440 wide at most; 24 in, 8 on a phone; 12 corners, a 1px edge, the surface colour', 'A Panel’s corners and edge. WordMe.sh’s own card is 28 in with 20 corners; NURVUS keeps its 24 and 12, and a phone’s 8 (Spacing › On a Phone).'],
   ['The title', 'The title type role (22 on a 28 line, 600) as the h1; the line under it 16 muted, 4 below', 'The page’s one heading, the size of a panel’s title. WordMe.sh’s is 28, 800.'],
   ['The alerts', 'Callouts at their one size, 14 on a 22 line, 8 apart; 24 under the title’s line, 16 above Email', 'One size for all three, so none reads louder by its type.'],
   ['The fields', 'TextField large (48), 16 apart', 'Big enough for a thumb; the same gap as the form’s other rows.'],
@@ -211,7 +211,7 @@ const LINK_DIFFERS = [
 ];
 
 const LINK_MEASURES = [
-  ['The page', '480 wide at most, centred; no edge, no fill but the page’s; on a phone the screen less 16 at each side', 'FieldRun’s public pages’ reading width.'],
+  ['The page', '480 wide at most, centred; no edge, no fill but the page’s; on a phone the screen less 8 at each side', 'FieldRun’s public pages’ reading width.'],
   ['The top row', '44 tall, in three columns (44, the rest, 44); Back an icon-only ghost Button (40 square, chevron-left), pulled 12 left so its icon’s box starts at the page’s edge; the logo centred', 'The empty 44 at the right balances Back, so the logo stays in the middle.'],
   ['The title', 'The title type role (22 on a 28 line, 600), centred; 24 above and below', 'The page’s one heading, at a panel title’s size, as the card has it.'],
   ['The fields', 'TextField large (48), 16 apart; Did You Mean, the code’s line and the error in the same 16', 'One rhythm for everything about the address.'],
@@ -269,7 +269,7 @@ const SignIn = () => {
    .sign-in-logo { justify-self: center; }
    .sign-in-card { display: grid; gap: var(--space--16); box-sizing: border-box; width: min(27.5rem, 100%);
      padding: var(--space--24); border: 1px solid var(--nv-border); border-radius: var(--radius--12); background: var(--nv-surface); }
-   @media (max-width: 30rem) { .sign-in-card { padding: var(--space--16); } }
+   @media (max-width: 30rem) { .sign-in-card { padding: var(--space--8); } }
    .sign-in-head { display: grid; gap: var(--space--4); margin-bottom: var(--space--8); }
    .sign-in-alerts { display: grid; gap: var(--space--8); }
    .sign-in-alerts:empty { display: none; }
@@ -615,8 +615,9 @@ export default function SignInPattern() {
 
       <h2 className="gd-h2">On a Phone</h2>
       <p className="gd-p">
-        The same page at an iPhone&apos;s width (393): the bar and the card take the screen&apos;s width less 16 at each
-        side, the card 16 in. The fields stay large and the button the card&apos;s width, so everything is a thumb&apos;s
+        The same page at an iPhone&apos;s width (393): the bar and the card take the screen&apos;s width less 8 at each
+        side, the card 8 in (<a href={ href('Foundations', 'Spacing') }>Spacing › On a Phone</a>: a phone keeps 8 where
+        a desk keeps 16, so the fields get the width). The fields stay large and the button the card&apos;s width, so everything is a thumb&apos;s
         reach; the alerts wrap, never scroll.
       </p>
       <figure className="si-figure si-phone">

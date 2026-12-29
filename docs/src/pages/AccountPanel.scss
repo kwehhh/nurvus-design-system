@@ -16,7 +16,7 @@
 .ap-panel {
   box-sizing: border-box;
   max-width: 28.75rem; // 460
-  padding: var(--space--16);
+  padding: var(--space--8); // a Modal's on a phone (Spacing › On a Phone), 24 from 640 wide up
   border: 1px solid var(--nv-border);
   border-radius: var(--radius--12);
   background: var(--nv-surface, var(--nv-bg));
