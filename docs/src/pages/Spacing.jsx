@@ -56,6 +56,7 @@ const ON_A_PHONE = [
   ['Inside a card (a Panel, a StatTile)', PHONE.deskSpace, PHONE.space],
   ['Between the cards of a grid, across and down', CARD_GRID.gap, CARD_GRID.compactGap],
   ['Between blocks stacked down the page (the filters, then the list they narrow)', PHONE.deskSpace, PHONE.space],
+  ['Between the sections or rows inside a card or a window (a form\'s fields, a panel\'s sections, above and below a Divider)', PHONE.deskSpace, PHONE.space],
   ['A Modal, from the screen\'s edge', modalMetrics.edgeWide, modalMetrics.edge],
   ['Inside a Modal', modalMetrics.paddingWide, modalMetrics.padding],
   ['Inside a Sheet, at its sides and under what it holds', sheetMetrics.paddingXWide, sheetMetrics.paddingX],

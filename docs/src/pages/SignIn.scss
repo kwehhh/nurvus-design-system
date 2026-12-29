@@ -55,6 +55,8 @@
 
 // The card: 440 wide at most, 24 in (8 on a phone: Spacing › On a Phone), a Panel's corners and edge, on the surface colour. Its rows are
 // 16 apart (the head 8 more, so 24 under it); the spacing is the card's, so the parts keep their own margins (none).
+// On a phone the rows are 8 apart, as every 16 between stacked blocks is: the head 8 more (16 under it), Forgot your
+// password? still 8 under its field, Sign In 16 under it (the form's 8 and 8 more: twice the form's gap, as on a desk).
 .sign-in-card {
   display: grid;
   gap: var(--space--16);
@@ -66,10 +68,6 @@
   background: var(--nv-surface, var(--nv-bg));
   box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.08);
   color: var(--nv-text);
-}
-
-@container (max-width: 30rem) {
-  .sign-in-card { padding: var(--space--8); }
 }
 
 // Its title (the title type role, 22 on a 28 line) and the line under it, 4 apart.
@@ -118,6 +116,14 @@
   a { font-weight: 600; }
 }
 
+// A phone's card: 8 in and its rows 8 apart. After the rules it changes, so it wins.
+@container (max-width: 30rem) {
+  .sign-in-card { gap: var(--space--8); padding: var(--space--8); }
+  .sign-in-form { gap: var(--space--8); }
+  .sign-in-forgot { margin-top: 0; }
+  .sign-in-submit { margin-top: var(--space--8); }
+}
+
 // Another way: FieldRun's sign-in, a sign-in link first. `.sign-in-link` is the page: no card, one column 480 wide at
 // most, centred, on the page's own colour. Its rows keep their own room (the title's 24, the dividers' 16), so it has no
 // gap.
@@ -127,6 +133,14 @@
   width: min(30rem, 100%);
   margin: 0 auto;
   color: var(--nv-text);
+}
+
+// On a phone, 8 where a desk keeps 16: the fields, and above and below each Divider. The title's 24 and the 24 over
+// the buttons stay: the rule moves 16 alone. The page is 480 at most at any width, so it asks the box it is in (the
+// docs' stage) for the width; an app would use @media (max-width: 30rem).
+@container si-stage (max-width: 30rem) {
+  .sign-in-link-fields { gap: var(--space--8); }
+  .sign-in-link > .nurvus.divider[data-spacing] { margin-block: var(--space--8); }
 }
 
 // The top row: 44 tall, in three columns, the outer two 44 (a finger's reach), so the logo stays centred: Back in the
@@ -214,6 +228,7 @@
   border-radius: var(--radius--12);
   background: var(--nv-bg);
   color: var(--nv-text);
+  container: si-stage / inline-size; // the link-first page reads a phone's width from it
 
   .si-figure & { margin: 0; height: 100%; }
 }
