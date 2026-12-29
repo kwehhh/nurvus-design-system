@@ -1,0 +1,142 @@
+{
+  "description": {
+    "en": "A small label for a status or a name (\"new\", \"preview\", \"demo\"), its corners 6. The text and the border take the tone's theme color; the fill is a faint tint of it. `variant=\"code\"` is the look for code words: a tech stack, a file type. `size=\"large\"` is a roomier tag, 28 tall, its corners 8.",
+    "ja": {
+      "lede": "ステータスや名前を示す小さなラベル（「new」「preview」「demo」など）。角の丸みは 6 です。",
+      "rest": "文字と枠線はトーンのテーマカラーになり、塗りはその淡い色合いです。`variant=\"code\"` はコードの言葉（技術スタックやファイルの種類）のための見た目です。`size=\"large\"` は余裕のあるタグで、高さ 28、角の丸みは 8 です。"
+    },
+    "tr": {
+      "lede": "Bir durum ya da ad için küçük bir etiket (\"new\", \"preview\", \"demo\"); köşeleri 6.",
+      "rest": "Yazı ve kenarlık, tonun tema rengini alır; dolgu o rengin soluk bir tonudur. `variant=\"code\"` kod sözcükleri içindir: bir teknoloji yığını, bir dosya türü. `size=\"large\"` daha ferah bir etikettir: 28 yüksekliğinde, köşeleri 8."
+    },
+    "ru": {
+      "lede": "Небольшая метка для статуса или названия («new», «preview», «demo»); скругление углов 6.",
+      "rest": "Текст и рамка берут цвет тона из темы; заливка — его бледный оттенок. `variant=\"code\"` — вид для слов из кода: стек технологий, тип файла. `size=\"large\"` — более просторный тег высотой 28 со скруглением 8."
+    },
+    "zh": {
+      "lede": "用于状态或名称的小标签（如“new”“preview”“demo”），圆角为 6。",
+      "rest": "文字和边框采用该色调在主题中的颜色，填充是它的浅色。`variant=\"code\"` 是用于代码词汇的样式：技术栈、文件类型。`size=\"large\"` 是更宽松的标签，高 28，圆角为 8。"
+    },
+    "pt": {
+      "lede": "Uma etiqueta pequena para um status ou um nome (\"new\", \"preview\", \"demo\"), com cantos de 6.",
+      "rest": "O texto e a borda usam a cor do tom no tema; o preenchimento é um matiz suave dela. `variant=\"code\"` é o visual para palavras de código: uma stack de tecnologias, um tipo de arquivo. `size=\"large\"` é uma etiqueta mais espaçosa, com 28 de altura e cantos de 8."
+    }
+  },
+  "sections": {
+    "Tones": {
+      "en": "A small label for a status or a name. Each tone uses the theme's own color, so it reads in every theme. Its corners are 6, not a pill: a small part's corners step 2 at a time with its size, under a mini Button's 8.",
+      "ja": {
+        "title": "トーン",
+        "text": "ステータスや名前を示す小さなラベルです。各トーンはテーマ自身の色を使うので、どのテーマでも読み取れます。角の丸みは 6 で、ピル型ではありません。小さな部品の角はサイズに合わせて 2 ずつ変わり、ミニの Button の 8 より小さくなります。"
+      },
+      "tr": {
+        "title": "Tonlar",
+        "text": "Bir durum ya da ad için küçük bir etiket. Her ton temanın kendi rengini kullanır, bu yüzden her temada okunur. Köşeleri 6'dır, hap biçiminde değildir: küçük bir parçanın köşeleri boyutuyla birlikte ikişer ikişer artar ve mini bir Button'ın 8'inin altında kalır."
+      },
+      "ru": {
+        "title": "Тона",
+        "text": "Небольшая метка для статуса или названия. Каждый тон использует собственный цвет темы, поэтому читается в любой теме. Скругление углов — 6, это не «пилюля»: углы небольших элементов меняются с шагом 2 вместе с размером и остаются меньше 8 у мини-кнопки Button."
+      },
+      "zh": {
+        "title": "色调",
+        "text": "用于状态或名称的小标签。每种色调都使用主题自身的颜色，因此在任何主题下都清晰可读。它的圆角是 6，不是胶囊形：小部件的圆角随尺寸每次变化 2，比迷你 Button 的 8 更小。"
+      },
+      "pt": {
+        "title": "Tons",
+        "text": "Uma etiqueta pequena para um status ou um nome. Cada tom usa a cor do próprio tema, então é legível em qualquer tema. Os cantos são de 6, não uma pílula: os cantos de uma peça pequena variam de 2 em 2 conforme o tamanho, abaixo dos 8 de um Button mini."
+      }
+    },
+    "Code Words": {
+      "en": "`variant=\"code\"` is the look for words of code: a project's tech stack, a tool, a file type. The mono face at 600, 12px on a 16 line, 4 above and below and 8 at the sides, no edge, so 24 tall; its fill is the accent's fill at 12%, its words the text color, as johnyagiz.dev's project cards draw their tech words. A status tone tints it with its own color instead. The words are 9.92:1 or better on every tint, over the page and over a card, in every theme (Tokyo Neon's warning on a card the lowest), checked when the themes are built. For a status or a label, keep the default look.",
+      "ja": {
+        "title": "コードの言葉",
+        "text": "`variant=\"code\"` はコードの言葉のための見た目です。プロジェクトの技術スタック、ツール、ファイルの種類などに使います。等幅フォントの 600、16 の行に 12px、上下 4、左右 8、枠線なしで、高さは 24 です。塗りはアクセントの塗りの 12%、文字はテキストカラーで、johnyagiz.dev のプロジェクトカードが技術名を描くのと同じです。ステータスのトーンを指定すると、そのトーンの色合いになります。文字はどの色合いの上でも、ページの上でもカードの上でも、すべてのテーマで 9.92:1 以上です（最も低いのは Tokyo Neon のカード上の warning）。これはテーマのビルド時に確認されます。ステータスやラベルには、既定の見た目を使ってください。"
+      },
+      "tr": {
+        "title": "Kod Sözcükleri",
+        "text": "`variant=\"code\"` kod sözcükleri için olan görünümdür: bir projenin teknoloji yığını, bir araç, bir dosya türü. Eş aralıklı yazı tipi 600 kalınlıkta, 16'lık satırda 12px, üstte ve altta 4, yanlarda 8, kenarlıksız; yani 24 yüksekliğinde. Dolgusu vurgu renginin %12'lik dolgusu, yazısı metin rengidir; johnyagiz.dev'in proje kartları teknoloji sözcüklerini böyle çizer. Bir durum tonu verilirse onun rengine boyanır. Yazı, her tonun üzerinde, sayfada da kartta da, her temada 9,92:1 ya da daha iyidir (en düşüğü Tokyo Neon'da kart üzerindeki warning); bu, temalar oluşturulurken denetlenir. Bir durum ya da etiket için varsayılan görünümü kullanın."
+      },
+      "ru": {
+        "title": "Слова из кода",
+        "text": "`variant=\"code\"` — вид для слов из кода: стек технологий проекта, инструмент, тип файла. Моноширинный шрифт с насыщенностью 600, 12px при высоте строки 16, по 4 сверху и снизу и по 8 по бокам, без рамки — итого высота 24. Заливка — акцентная заливка на 12%, текст — основного цвета текста; так карточки проектов на johnyagiz.dev показывают названия технологий. Тон статуса окрашивает тег в свой цвет. Контраст текста — 9,92:1 или выше на любом оттенке, на странице и на карточке, во всех темах (самый низкий — warning на карточке в Tokyo Neon); это проверяется при сборке тем. Для статуса или метки оставляйте вид по умолчанию."
+      },
+      "zh": {
+        "title": "代码词汇",
+        "text": "`variant=\"code\"` 是用于代码词汇的样式：项目的技术栈、工具、文件类型。等宽字体，字重 600，12px 字号配 16 行高，上下各 4、左右各 8，没有边框，因此高 24；填充为强调色填充的 12%，文字为文本颜色，与 johnyagiz.dev 的项目卡片展示技术名称的方式相同。指定状态色调时，它会改用该色调的颜色。在所有主题中，无论在页面上还是卡片上，文字在每种底色上的对比度都不低于 9.92:1（最低的是 Tokyo Neon 卡片上的 warning），并在构建主题时进行检查。用于状态或普通标签时，请保持默认样式。"
+      },
+      "pt": {
+        "title": "Palavras de Código",
+        "text": "`variant=\"code\"` é o visual para palavras de código: a stack de tecnologias de um projeto, uma ferramenta, um tipo de arquivo. Fonte monoespaçada com peso 600, 12px em linha de 16, 4 acima e abaixo e 8 nas laterais, sem borda; portanto, 24 de altura. O preenchimento é o do destaque a 12% e o texto usa a cor de texto, como os cartões de projeto de johnyagiz.dev mostram suas tecnologias. Um tom de status o tinge com a própria cor. O texto tem 9,92:1 ou mais em qualquer matiz, sobre a página e sobre um cartão, em todos os temas (o mais baixo é o warning do Tokyo Neon em um cartão), verificado quando os temas são gerados. Para um status ou um rótulo, mantenha o visual padrão."
+      }
+    },
+    "Large": {
+      "en": "`size=\"large\"` is a roomier tag: 28 tall in both looks, 12 at the sides, the words still 12px. The default look has 4 above and below inside its edge; the code look, with no edge, 6. Its corners are 8, by NURVUS's rule for small parts: corners step 2 at a time with the size (small 4, medium 6, large 8). For tags that are read more than glanced at, such as a project's tech stack on a card. Medium stays the default: 22 tall, 24 in the code look, corners 6.",
+      "ja": {
+        "title": "大きいサイズ",
+        "text": "`size=\"large\"` は余裕のあるタグです。どちらの見た目でも高さ 28、左右 12 で、文字は 12px のままです。既定の見た目では枠線の内側に上下 4、枠線のないコードの見た目では 6 の余白があります。角の丸みは 8 です。NURVUS の小さな部品のルールでは、角はサイズに合わせて 2 ずつ変わります（small 4、medium 6、large 8）。カード上のプロジェクトの技術スタックのように、ちらっと見るよりも読まれるタグに向いています。既定は medium のままで、高さ 22、コードの見た目では 24、角の丸みは 6 です。"
+      },
+      "tr": {
+        "title": "Büyük",
+        "text": "`size=\"large\"` daha ferah bir etikettir: iki görünümde de 28 yüksekliğinde, yanlarda 12, yazı yine 12px. Varsayılan görünümde kenarlığın içinde üstte ve altta 4, kenarlığı olmayan kod görünümünde 6 boşluk vardır. Köşeleri 8'dir; NURVUS'un küçük parçalar kuralına göre köşeler boyutla birlikte ikişer ikişer artar (small 4, medium 6, large 8). Bir kartın üzerindeki teknoloji yığını gibi, göz atılmaktan çok okunan etiketler içindir. Varsayılan medium olarak kalır: 22 yüksekliğinde, kod görünümünde 24, köşeleri 6."
+      },
+      "ru": {
+        "title": "Большой",
+        "text": "`size=\"large\"` — более просторный тег: высота 28 в обоих видах, по 12 по бокам, текст по-прежнему 12px. В виде по умолчанию внутри рамки по 4 сверху и снизу; в виде для кода, где рамки нет, — по 6. Скругление — 8, по правилу NURVUS для небольших элементов: углы меняются с шагом 2 вместе с размером (small 4, medium 6, large 8). Подходит для тегов, которые читают, а не просматривают мельком, — например, стек технологий проекта на карточке. По умолчанию остаётся medium: высота 22, в виде для кода — 24, скругление 6."
+      },
+      "zh": {
+        "title": "大号",
+        "text": "`size=\"large\"` 是更宽松的标签：两种样式下都高 28，左右各 12，文字仍为 12px。默认样式在边框内上下各留 4；没有边框的代码样式则留 6。圆角为 8，遵循 NURVUS 对小部件的规则：圆角随尺寸每次变化 2（small 4、medium 6、large 8）。适合需要阅读而不只是扫一眼的标签，例如卡片上的项目技术栈。默认仍是 medium：高 22，代码样式下为 24，圆角 6。"
+      },
+      "pt": {
+        "title": "Grande",
+        "text": "`size=\"large\"` é uma etiqueta mais espaçosa: 28 de altura nos dois visuais, 12 nas laterais, com o texto ainda em 12px. O visual padrão tem 4 acima e abaixo dentro da borda; o de código, sem borda, 6. Os cantos são de 8, pela regra do NURVUS para peças pequenas: os cantos variam de 2 em 2 com o tamanho (small 4, medium 6, large 8). Para etiquetas que são lidas, e não apenas vistas de relance, como a stack de tecnologias de um projeto em um cartão. O medium continua sendo o padrão: 22 de altura, 24 no visual de código, cantos de 6."
+      }
+    },
+    "Solid": {
+      "en": "`variant=\"solid\"` is a filled chip, for a short code that must stand out in a row of text: a continent beside a country, a request's method beside its address. The fill is the tone's own and the words the colour made for it, 4.5:1 in every theme. Use it for a few codes in a row; a page of filled chips shouts, and for a status the default look is enough.",
+      "ja": {
+        "title": "塗りつぶし",
+        "text": "`variant=\"solid\"` は塗りつぶしのチップで、文章の並びの中で目立たせたい短いコードに使います。国名の横の大陸、アドレスの横のリクエストメソッドなどです。塗りはトーン自身の色、文字はその上のために作られた色で、すべてのテーマで 4.5:1 です。一列に数個のコードに使ってください。塗りつぶしのチップだらけのページはうるさくなります。ステータスには既定の見た目で十分です。"
+      },
+      "tr": {
+        "title": "Dolu",
+        "text": "`variant=\"solid\"` dolu bir çiptir; bir metin satırında öne çıkması gereken kısa bir kod içindir: bir ülkenin yanındaki kıta, bir adresin yanındaki istek yöntemi. Dolgu tonun kendi rengidir, yazı da onun için yapılmış renk; her temada 4,5:1. Bir satırdaki birkaç kod için kullanın; dolu çiplerle kaplı bir sayfa bağırır, bir durum için de varsayılan görünüm yeter."
+      },
+      "ru": {
+        "title": "Сплошной",
+        "text": "`variant=\"solid\"` — чип со сплошной заливкой для короткого кода, который должен выделяться в строке текста: континент рядом со страной, метод запроса рядом с адресом. Заливка — собственный цвет тона, текст — цвет, подобранный для неё, 4,5:1 во всех темах. Используйте его для нескольких кодов в строке: страница, полная залитых чипов, «кричит», а для статуса достаточно вида по умолчанию."
+      },
+      "zh": {
+        "title": "实心",
+        "text": "`variant=\"solid\"` 是实心填充的标签，用于需要在一行文字中突出显示的简短代码：国家旁边的大洲、地址旁边的请求方法。填充为色调自身的颜色，文字为与之配套的颜色，在所有主题中对比度均为 4.5:1。一行里用几个即可；满页的实心标签会显得喧闹，表示状态时默认样式就足够了。"
+      },
+      "pt": {
+        "title": "Sólido",
+        "text": "`variant=\"solid\"` é um chip preenchido, para um código curto que precisa se destacar em uma linha de texto: um continente ao lado de um país, o método de uma requisição ao lado do endereço. O preenchimento é o do próprio tom e o texto, a cor feita para ele, com 4,5:1 em todos os temas. Use-o para alguns códigos em uma linha; uma página cheia de chips preenchidos grita, e para um status o visual padrão basta."
+      }
+    },
+    "Small": {
+      "en": "`size=\"small\"` is 18 tall in every look, 4 at the sides, the words 11px, corners 4: for a tag in a table's row or a line of small type, where a 22 tag would push the row taller.",
+      "ja": {
+        "title": "小さいサイズ",
+        "text": "`size=\"small\"` はどの見た目でも高さ 18、左右 4、文字 11px、角の丸み 4 です。表の行や小さな文字の行の中のタグに使います。そこでは高さ 22 のタグが行を押し広げてしまいます。"
+      },
+      "tr": {
+        "title": "Küçük",
+        "text": "`size=\"small\"` her görünümde 18 yüksekliğinde, yanlarda 4, yazı 11px, köşeler 4: bir tablo satırındaki ya da küçük yazılı bir satırdaki etiket içindir; orada 22'lik bir etiket satırı yükseltirdi."
+      },
+      "ru": {
+        "title": "Маленький",
+        "text": "`size=\"small\"` — высота 18 в любом виде, по 4 по бокам, текст 11px, скругление 4: для тега в строке таблицы или в строке мелкого текста, где тег высотой 22 увеличил бы высоту строки."
+      },
+      "zh": {
+        "title": "小号",
+        "text": "`size=\"small\"` 在任何样式下都高 18，左右各 4，文字 11px，圆角 4：用于表格行或小字号文字行中的标签，在那里高 22 的标签会把行撑高。"
+      },
+      "pt": {
+        "title": "Pequeno",
+        "text": "`size=\"small\"` tem 18 de altura em qualquer visual, 4 nas laterais, texto de 11px e cantos de 4: para uma etiqueta na linha de uma tabela ou em uma linha de texto pequeno, onde uma etiqueta de 22 deixaria a linha mais alta."
+      }
+    }
+  }
+}

@@ -10,6 +10,7 @@ import MEASURED from '../components/MeasuredPages';
 import FIGURES, { HERO_EXTRAS } from '../examples/figures';
 import { parseExamples, blockMarkdown, splitLede, proseChunks } from '../examples/markdown';
 import { reactHref } from '../framework';
+import { localDescription, localMarkdown } from '../i18n/pages';
 import Logo from '../components/Logo';
 
 /* eslint-disable react/no-danger -- the HTML is our own .md / docblocks */
@@ -52,15 +53,17 @@ function Prose({ markdown, className = 'dx-prose' }) {
  * under it, after the component.
  */
 export default function ComponentPage({ component }) {
-  const parts = React.useMemo(() => parseExamples(component.markdown), [component]);
+  // The page's own words in the language in use, where they are translated and current (i18n/pages.js); the code is the English page's.
+  const parts = React.useMemo(() => parseExamples(localMarkdown(component.name, component.markdown)), [component]);
   const first = parts.findIndex((part) => part.titled || part.type === 'example');
   // The first example can lead the page when it is a titled, live one (every component's is).
   const lead = first >= 0 && parts[first].titled && parts[first + 1]?.type === 'example' && parts[first + 1].mode !== 'static';
   const [title, ...captionLines] = lead ? parts[first].markdown.split('\n') : [];
   const caption = captionLines.join('\n').trim();
   // The .md's own opening line when it gives one (`<!-- lede: … -->`, the docs plugin); else the docblock's first sentence.
-  const [first1, rest] = splitLede(component.description);
-  const lede = component.lede || first1;
+  const local = localDescription(component.name, component.description);
+  const [first1, rest] = local || splitLede(component.description);
+  const lede = local ? first1 : component.lede || first1;
   const HeroExtra = HERO_EXTRAS[component.name];
   // The .md's guidance before its first example (all of it, when it has none).
   const usage = first < 0 ? parts : parts.slice(0, first);

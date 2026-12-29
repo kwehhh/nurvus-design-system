@@ -1,4 +1,5 @@
 import React from 'react';
+import { englishTitle } from '../i18n/pages';
 import { Anchor } from '@nurvus/ui';
 import { sectionOf } from '../router';
 import { PAGE_BAR } from './PageBar';
@@ -51,7 +52,7 @@ export default function PageAnchor({ route }) {
         .filter((h) => headingLabel(h) && !h.closest('.dx-example, .dx-card-grid, .rv-logos, .nurvus.panel, .anchor, .cl-release, .dx-measured, .ss-source, .ct-stage, .ap-stage, .si-stage'))
         .map((h) => {
           const label = headingLabel(h);
-          if (!h.id) { let id = `s-${slug(label)}`; while (used.has(id) || (document.getElementById(id) && document.getElementById(id) !== h)) id += '-x'; h.id = id; }
+          if (!h.id) { let id = `s-${slug(englishTitle(label))}`; /* a translated section keeps its English address */ while (used.has(id) || (document.getElementById(id) && document.getElementById(id) !== h)) id += '-x'; h.id = id; }
           used.add(h.id);
           return { href: `#${h.id}`, label, level: h.tagName === 'H3' ? 2 : 1 };
         });
