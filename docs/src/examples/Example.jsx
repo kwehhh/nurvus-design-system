@@ -1,6 +1,7 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { Button, SegmentedControl, Tag, Text, Tooltip } from '@nurvus/ui';
+import { PageLanguage } from '../components/PageBar';
 import CodeEditor from './CodeEditor';
 import { compileExample } from './compile';
 import { runRespawn, codeLanguage } from './runRespawn';
@@ -200,7 +201,7 @@ function CodeBeside({ title, edited, copied, leaving, swapped, onCopy, onReset, 
         { edited && <Tag tone="accent">edited</Tag> }
         { /* Reset, Copy, Close: icons in one row at the title's end, 8 apart, each named by its tooltip. Reset is off until the code is edited. */ }
         <Tooltip id="dx-code-beside-reset-tip" content="Reset code" align="end">
-          <Button className="dx-code-beside-reset" type="ghost" tone="muted" icon="undo" aria-label="Reset code" disabled={ !edited } onClick={ onReset } />
+          <Button className="dx-code-beside-reset" type="ghost" tone="muted" icon="rotate-ccw" aria-label="Reset code" disabled={ !edited } onClick={ onReset } />
         </Tooltip>
         <Tooltip id="dx-code-beside-copy-tip" content={ copied ? 'Copied' : 'Copy code' } align="end">
           <Button className="dx-code-beside-copy" type="ghost" tone="muted" icon={ copied ? 'check' : 'copy' } aria-label={ copied ? 'Copied' : 'Copy code' } onClick={ onCopy } />
@@ -248,6 +249,8 @@ export default function Example({ owner, index, code: original, respawn: respawn
   const [result, setResult] = React.useState(() => compile(original, owner));
   const [run, setRun] = React.useState(0);
   const [showCode, setShowCode] = React.useState(codeOpen);
+  // On a component page the language is the page's one choice (PageBar); anywhere else the example has its own switch.
+  const paged = React.useContext(PageLanguage);
   const [copied, setCopied] = React.useState(false);
   // Code beside the page: this example's, while the one panel is its.
   const besideId = React.useRef(null);
@@ -369,7 +372,9 @@ export default function Example({ owner, index, code: original, respawn: respawn
       { preview }
       { mode === 'live' && (
         <div className="dx-example-bar">
-          { (respawnOriginal || native) && (
+          { /* Every action, always shown, an icon each with its name in a tooltip, at the right. The language (React,
+              React Native, Respawn) is the page's choice, in the bar under the header (PageBar), not each example's. */ }
+          { !paged && (respawnOriginal || native) && (
             <SegmentedControl
               size="small"
               label="Code in"
@@ -383,23 +388,36 @@ export default function Example({ owner, index, code: original, respawn: respawn
               ] }
             />
           ) }
+          { hasCode && shown !== shownOriginal && <Tag tone="accent">edited</Tag> }
           { hasCode && (
             <>
-              <Button type="secondary" size="mini" onClick={ () => setShowCode((s) => !s) } aria-expanded={ showCode }>
-                { showCode ? 'Hide Code' : 'Show Code' }
-              </Button>
-              <Button ref={ besideButton } className="dx-example-beside" type="secondary" size="mini" onClick={ () => (besideOpen ? closeBeside() : toggleBeside(true)) } aria-expanded={ besideOpen }>
-                { besideOpen ? 'Close Code Beside' : 'Code Beside' }
-              </Button>
-              <Button type="secondary" size="mini" onClick={ copy }>{ copied ? 'Copied' : 'Copy Code' }</Button>
+              <Tooltip content={ showCode ? 'Hide Code' : 'Show Code' } placement="top">
+                <Button className="dx-example-show" type="ghost" size="small" icon="code" aria-label={ showCode ? 'Hide Code' : 'Show Code' } aria-expanded={ showCode } onClick={ () => setShowCode((s) => !s) } />
+              </Tooltip>
+              <Tooltip content={ besideOpen ? 'Close Code Beside' : 'Code Beside' } placement="top">
+                <Button ref={ besideButton } className="dx-example-beside" type="ghost" size="small" icon="panel-left" aria-label={ besideOpen ? 'Close Code Beside' : 'Code Beside' } aria-expanded={ besideOpen } onClick={ () => (besideOpen ? closeBeside() : toggleBeside(true)) } />
+              </Tooltip>
+              <Tooltip content={ copied ? 'Copied' : 'Copy Code' } placement="top">
+                <Button className="dx-example-copy" type="ghost" size="small" icon={ copied ? 'check' : 'copy' } aria-label={ copied ? 'Copied' : 'Copy Code' } onClick={ copy } />
+              </Tooltip>
+              { /* Always in the bar, so it is found before it is needed and the bar doesn't move when it is; off until the code is edited. */ }
+              <Tooltip content="Reset Code" placement="top">
+                <Button className="dx-example-reset" type="ghost" size="small" icon="rotate-ccw" aria-label="Reset Code" disabled={ shown === shownOriginal } onClick={ () => setShown(shownOriginal) } />
+              </Tooltip>
             </>
           ) }
-          { /* Always in the bar, so it is found before it is needed and the bar doesn't move when it is; off until the code is edited. */ }
-          { hasCode && <Button className="dx-example-reset" type="secondary" size="mini" disabled={ shown === shownOriginal } onClick={ () => setShown(shownOriginal) }>Reset Code</Button> }
-          { hasCode && shown !== shownOriginal && <Tag tone="accent">edited</Tag> }
           { index !== undefined && (
-            <a className="dx-example-isolate" href={ href(sectionOf(owner), owner, 'example', String(index)) }>Open isolated</a>
+            <Tooltip content="Open isolated" placement="top">
+              <Button className="dx-example-isolate" type="ghost" size="small" icon="maximize" aria-label="Open isolated" href={ href(sectionOf(owner), owner, 'example', String(index)) } />
+            </Tooltip>
           ) }
+        </div>
+      ) }
+      { /* The code's first lines under the bar, fading out, until it is asked for: what the example is made of, at a glance. */ }
+      { mode === 'live' && !showCode && hasCode && (
+        <div className="dx-example-peek">
+          <div inert="" aria-hidden="true"><CodeEditor key={ `peek-${inNative ? 'native' : inRespawn ? 'respawn' : 'react'}` } value={ shown.split('\n').slice(0, 6).join('\n') } readOnly label={ codeLabel } /></div>
+          <Button className="dx-example-view" type="secondary" size="small" onClick={ () => setShowCode(true) } aria-expanded={ false }>View Code</Button>
         </div>
       ) }
       { mode === 'live' && showCode && hasCode && (

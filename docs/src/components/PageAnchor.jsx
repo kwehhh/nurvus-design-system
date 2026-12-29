@@ -1,6 +1,7 @@
 import React from 'react';
 import { Anchor } from '@nurvus/ui';
 import { sectionOf } from '../router';
+import { PAGE_BAR } from './PageBar';
 
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -25,6 +26,8 @@ const headingLabel = (h) => {
  */
 export default function PageAnchor({ route }) {
   const [items, setItems] = React.useState([]);
+  // A component page has its own bar under the header (PageBar): a section counts as reached that much lower.
+  const [barred, setBarred] = React.useState(false);
   // The section the address asked for, until it has been scrolled to once (a page loaded on demand draws late).
   const wanted = React.useRef('');
 
@@ -53,10 +56,11 @@ export default function PageAnchor({ route }) {
           return { href: `#${h.id}`, label, level: h.tagName === 'H3' ? 2 : 1 };
         });
       setItems((was) => (JSON.stringify(was) === JSON.stringify(found) ? was : found));
+      setBarred(!!main.querySelector('.dx-pagebar'));
       if (wanted.current) {
         const to = document.getElementById(`s-${wanted.current}`);
         // Under the header (the Anchor's own offset), at once: a link opens where it points.
-        if (to) { wanted.current = ''; to.style.scrollMarginTop = '88px'; to.scrollIntoView({ block: 'start' }); }
+        if (to) { wanted.current = ''; to.style.scrollMarginTop = `${document.querySelector('.dx-pagebar') ? 88 + PAGE_BAR : 88}px`; to.scrollIntoView({ block: 'start' }); }
       }
     };
     const later = () => { clearTimeout(timer); timer = setTimeout(scan, 120); };
@@ -77,7 +81,7 @@ export default function PageAnchor({ route }) {
   if (items.length < 2) return null;
   return (
     <aside className="dx-page-anchor" onClick={ onPick }>
-      <Anchor id="dx-on-this-page" items={ items } offset={ 88 } updateHash={ false } progress marker="dot" counts />
+      <Anchor id="dx-on-this-page" items={ items } offset={ barred ? 88 + PAGE_BAR : 88 } updateHash={ false } progress marker="dot" counts />
     </aside>
   );
 }

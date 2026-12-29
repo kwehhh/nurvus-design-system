@@ -313,6 +313,39 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 // Section headings stop below the sticky header when the anchor scrolls to them.
 .dx-main h2[id],
 .dx-main h3[id] { scroll-margin-top: calc(var(--dx-header-h) + 20px); }
+// ...and below the page's own bar (PageBar, 48) on a page that has one.
+.dx-page:has(.dx-pagebar) :is(h2, h3)[id] { scroll-margin-top: calc(var(--dx-header-h) + 48px + 20px) !important; }
+
+// A component page's own bar (PageBar.jsx): above the title, and under the header once the page scrolls. The one
+// language switch for every example on the page, and jumps to its main sections; the page's name joins it once the
+// title has scrolled away.
+.dx-pagebar {
+  position: sticky;
+  top: var(--dx-header-h);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 0 -16px var(--space--12);
+  padding: 4px 16px;
+  border: 1px solid transparent;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+
+  &[data-stuck] {
+    border-color: var(--nv-border);
+    background: color-mix(in srgb, var(--nv-bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+  }
+}
+.dx-pagebar-name { display: none; color: var(--nv-text); font-weight: 600; font-size: 16px; line-height: 24px; }
+.dx-pagebar[data-stuck] .dx-pagebar-name { display: block; }
+.dx-pagebar-jumps { display: flex; gap: 4px; margin-left: auto; }
+@media (max-width: 760px) { .dx-pagebar-jumps { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dx-pagebar { transition: none; } }
 
 // React | React Native | Respawn: a small segmented switch above a component's title. A tab that is not the page's
 // washes under the pointer and deeper under a press, as a ghost Button does: the text colour at 8%, then 14%, so
@@ -556,11 +589,19 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 4px 8px;
   background: var(--nv-surface);
   border-top: 1px solid var(--nv-border);
 }
+
+// The code's first lines under the bar (Example.jsx), fading into the bar's colour, with View Code over them.
+.dx-example-bar .dx-example-language { margin-right: auto; }
+.dx-example-peek { position: relative; max-height: 112px; overflow: hidden; }
+.dx-example-peek .dx-editor { border-top: 0; pointer-events: none; }
+.dx-example-peek::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 10%, var(--nv-surface) 95%); pointer-events: none; }
+.dx-example-peek > .button { position: absolute; left: 50%; bottom: 16px; z-index: 1; transform: translateX(-50%); }
 
 // An example drawn by its Respawn code (Example.jsx's RespawnPreview): the box is not a box, so the parts sit in
 // the preview as the React ones do.

@@ -2,7 +2,7 @@ import React from 'react';
 import { Panel, Text } from '@nurvus/ui';
 import Example from '../examples/Example';
 import PropsTable from '../examples/PropsTable';
-import ComponentSwitch from '../components/ComponentSwitch';
+import PageBar, { PageLanguage } from '../components/PageBar';
 import A11yTags from '../components/A11yTags';
 import AlsoCalled from '../components/AlsoCalled';
 import MEASURED from '../components/MeasuredPages';
@@ -71,7 +71,8 @@ export default function ComponentPage({ component }) {
 
   return (
     <div className="dx-page" data-component={ component.name }>
-      <ComponentSwitch name={ component.name } current="react" />
+      <PageBar name={ component.name } />
+      <PageLanguage.Provider value>
       <h1 className="dx-page-title">{ component.name }</h1>
       { lede && <div className="dx-prose dx-lede" dangerouslySetInnerHTML={ { __html: blockMarkdown(lede) } } /> }
       <AlsoCalled name={ component.name } keywords={ component.keywords } />
@@ -122,6 +123,7 @@ export default function ComponentPage({ component }) {
         description on hover.
       </p>
       <Example owner={ component.name } code={ `import { ${component.name} } from '@nurvus/ui';\nimport type { ${component.name}Props } from '@nurvus/ui';` } mode="static" />
+      </PageLanguage.Provider>
     </div>
   );
 }
