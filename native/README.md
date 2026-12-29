@@ -151,6 +151,21 @@ Put the space above the content inside it (its own padding), not between it and 
 | A `Table` sizes each column by its words; any other column prop goes on its `<th>` and `<td>`s | columns share the room equally, or take a column's `style` (`{ width: 96 }`, `{ flex: 2 }`); a table wider than the screen goes in a sideways ScrollView of the app's; `aria-label` names it |
 | A `Heatmap`'s tooltip under the pointer; a sideways slide of a finger along its days | the tooltip shows over the day a finger pressed and stays there; a press chooses the day (no slide); on the web the same pointer, keys and one tab stop; `locale` left out is the phone's own |
 
+## A phone's spacing
+
+On a phone (a window under 640 wide) the page and what holds things on it keep 8 where a wider window keeps 16, so
+content keeps the width while what a finger presses stays 44. `Panel`, `Modal` and `Sheet` do it themselves from the
+window's width (a Panel is 8 in; a Modal sits 8 from the screen's edges and is 8 in; a Sheet keeps 8 at its sides), and
+`cardGridColumns` gives a gap of 8 for a phone's two small columns and for one column under 640 wide. For your own screens the numbers are data, the same
+ones `@nurvus/ui` has:
+
+```tsx
+import { PHONE, isPhone, pageFrame, phoneSpace } from '@nurvus/native';
+
+const { width } = useWindowDimensions();
+<View style={ { padding: pageFrame(width), gap: phoneSpace(16, width) } }>…</View> // 8 and 8 on a phone, 32 and 16 from 640 up
+```
+
 ## Kept the same, by machine
 
 Nothing here is typed twice. `node build.mjs copy` copies the themes, type scale, sizes, icons and the colour maths
