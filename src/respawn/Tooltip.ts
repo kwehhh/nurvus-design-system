@@ -35,7 +35,7 @@ export default function Tooltip(props: TooltipProps): NurvusElement<HTMLSpanElem
     let bubble: HTMLSpanElement;
     let unfollow = () => {};
     // Its own numbers for the one placer (src/float.ts): 8 from its control, the side and the edge asked for, never cut.
-    const rules = { ...FLOATS.tooltip, side: placement, align };
+    const rules = { ...FLOATS.tooltip, side: placement, align, fixed: true };
     function set(asked: boolean) {
       const open = asked && !disabled;
       clearTimeout(timer as any);

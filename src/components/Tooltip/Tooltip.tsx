@@ -34,14 +34,16 @@ export interface TooltipProps {
  * it, and it stays until the pointer or focus leaves. Screen readers get it as
  * the control's description. It stays inside the window: it shifts along a
  * side it would pass, and flips to the other side of the control where the one
- * asked for has no room.
+ * asked for has no room. Only the window bounds it: a box that clips its
+ * contents (a card with rounded corners, a scrolling pane) does not cut it.
  */
 export default function Tooltip({ content, shortcut, id, placement = 'bottom', align = 'center', delay = 300, disabled = false, children, className }: TooltipProps) {
   const [open, setOpen] = React.useState(false);
   const root = React.useRef<HTMLSpanElement>(null);
   const bubble = React.useRef<HTMLSpanElement>(null);
   // Its own numbers for the one placer (src/float.ts): 8 from its control, the side and the edge asked for, never cut.
-  const rules = { ...FLOATS.tooltip, side: placement, align };
+  // Fixed to the window, so only the window bounds it: a card or a pane that clips what passes its edge does not cut it.
+  const rules = { ...FLOATS.tooltip, side: placement, align, fixed: true };
   // Collisions: placed for where its control is now, before it shows.
   const reveal = () => { placeFloat(root.current, bubble.current, rules); setOpen(true); };
   const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);

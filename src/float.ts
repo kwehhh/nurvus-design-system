@@ -60,9 +60,12 @@ export function placeFloat(control: HTMLElement | null, float: HTMLElement | nul
     float.style.top = '0px';
     float.style.left = '0px';
     const origin = float.getBoundingClientRect();
+    // Its own slide (a Tooltip rises 4 as it shows) is in that box too and is gone once it has shown: taken off, so it
+    // lands where it rests, not that much short.
+    const own = typeof DOMMatrixReadOnly === 'function' ? new DOMMatrixReadOnly(getComputedStyle(float).transform) : { m41: 0, m42: 0 };
     const top = fit.side === 'top' ? at.top - options.gap - float.offsetHeight : at.bottom + options.gap;
-    float.style.top = px(Math.round(top - origin.top));
-    float.style.left = px(Math.round(fit.left - fit.shift + shift - origin.left));
+    float.style.top = px(Math.round(top - (origin.top - own.m42)));
+    float.style.left = px(Math.round(fit.left - fit.shift + shift - (origin.left - own.m41)));
   } else if (shift) float.style.setProperty('--float-shift-x', px(shift));
   else float.style.removeProperty('--float-shift-x');
   if (scrolled && float.scrollTop !== scrolled) float.scrollTop = scrolled;
