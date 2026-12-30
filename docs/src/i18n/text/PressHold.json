@@ -1,0 +1,303 @@
+{
+  "Part": {
+    "ja": "部分",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部分",
+    "pt": "Parte"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por quê"
+  },
+  "Hold": {
+    "ja": "長押し",
+    "tr": "Basılı tutma",
+    "ru": "Удержание",
+    "zh": "长按",
+    "pt": "Segurar"
+  },
+  "1 s": {
+    "ja": "1 s",
+    "tr": "1 s",
+    "ru": "1 s",
+    "zh": "1 s",
+    "pt": "1 s"
+  },
+  "Long enough that nobody does it by chance, short enough to feel like a shortcut. Button’s holdTime.": {
+    "ja": "偶然には起こらないほど長く、ショートカットと感じられるほど短い時間です。Button の holdTime です。",
+    "tr": "Kimsenin yanlışlıkla yapmayacağı kadar uzun, kısayol gibi hissettirecek kadar kısa. Button'ın holdTime değeri.",
+    "ru": "Достаточно долго, чтобы никто не сделал этого случайно, и достаточно коротко, чтобы это ощущалось как быстрый способ. Это holdTime у Button.",
+    "zh": "足够长，不会有人无意中触发；又足够短，用起来像快捷方式。即 Button 的 holdTime。",
+    "pt": "Longo o bastante para ninguém fazer sem querer, curto o bastante para parecer um atalho. É o holdTime do Button."
+  },
+  "Ring starts": {
+    "ja": "リングの開始",
+    "tr": "Halka başlar",
+    "ru": "Кольцо появляется",
+    "zh": "圆环开始",
+    "pt": "O anel começa"
+  },
+  "after 0.3 s": {
+    "ja": "0.3 s 後",
+    "tr": "0,3 s sonra",
+    "ru": "через 0,3 s",
+    "zh": "0.3 s 后",
+    "pt": "após 0,3 s"
+  },
+  "A click is over well before it, so a click never shows a ring (at once, it “looks weird for a single click”).": {
+    "ja": "クリックはそれよりずっと前に終わるので、クリックでリングが出ることはありません（すぐに出すと「1 回のクリックには変に見える」ためです）。",
+    "tr": "Bir tıklama bundan çok önce biter, bu yüzden tıklamada halka hiç görünmez (hemen başlasaydı “tek bir tıklama için tuhaf görünürdü”).",
+    "ru": "Щелчок заканчивается намного раньше, поэтому при щелчке кольцо не появляется (если показывать его сразу, оно «странно выглядит для одного щелчка»).",
+    "zh": "点击早在此之前就已结束，所以点击时不会出现圆环（如果立即出现，“对一次点击来说看起来很奇怪”）。",
+    "pt": "Um clique termina bem antes disso, então um clique nunca mostra o anel (se aparecesse na hora, “fica estranho para um único clique”)."
+  },
+  "Ring fills": {
+    "ja": "リングが満ちる",
+    "tr": "Halka dolar",
+    "ru": "Кольцо заполняется",
+    "zh": "圆环填满",
+    "pt": "O anel se enche"
+  },
+  "in 0.7 s": {
+    "ja": "0.7 s で",
+    "tr": "0,7 s içinde",
+    "ru": "за 0,7 s",
+    "zh": "0.7 s 内",
+    "pt": "em 0,7 s"
+  },
+  "The time left, from the top, round to the right; full the moment the hold is done.": {
+    "ja": "残りの時間をかけて、上から右回りに満ちます。長押しが成立した瞬間にちょうど一周します。",
+    "tr": "Kalan süre boyunca, tepeden başlayıp sağa doğru döner; basılı tutma tamamlandığı anda dolmuş olur.",
+    "ru": "Оставшееся время: сверху и по кругу вправо; кольцо полное в тот момент, когда удержание завершено.",
+    "zh": "用剩下的时间，从顶部开始向右绕一圈；长按完成的那一刻正好填满。",
+    "pt": "O tempo que resta, a partir do topo, girando para a direita; completo no instante em que o toque longo termina."
+  },
+  "Ring": {
+    "ja": "リング",
+    "tr": "Halka",
+    "ru": "Кольцо",
+    "zh": "圆环",
+    "pt": "Anel"
+  },
+  "2 wide, 1 out, the accent": {
+    "ja": "幅 2、外側に 1、アクセントカラー",
+    "tr": "2 genişlik, 1 dışarıda, vurgu rengi",
+    "ru": "ширина 2, отступ наружу 1, акцентный цвет",
+    "zh": "宽 2，向外 1，强调色",
+    "pt": "2 de largura, 1 para fora, a cor de destaque"
+  },
+  "Where the focus ring is, so it reads as “this button”. Its corners are the button’s + 3.": {
+    "ja": "フォーカスリングと同じ位置なので、「このボタン」のものだと伝わります。角はボタンの角 + 3 です。",
+    "tr": "Odak halkasının olduğu yerde durur, böylece “bu düğme” diye okunur. Köşeleri düğmeninkiler + 3'tür.",
+    "ru": "Там же, где кольцо фокуса, поэтому оно читается как «эта кнопка». Его углы — углы кнопки + 3.",
+    "zh": "位于焦点环所在的位置，所以看起来就是“这个按钮”的。它的圆角是按钮的圆角 + 3。",
+    "pt": "Fica onde está o anel de foco, por isso se lê como “este botão”. Seus cantos são os do botão + 3."
+  },
+  "Lets go": {
+    "ja": "解除",
+    "tr": "Bırakır",
+    "ru": "Отпускает",
+    "zh": "取消",
+    "pt": "Solta"
+  },
+  "moving 10px": {
+    "ja": "10px 動いたとき",
+    "tr": "10px hareket edince",
+    "ru": "при сдвиге на 10px",
+    "zh": "移动 10px 时",
+    "pt": "ao mover 10px"
+  },
+  "A finger that slides off a button is scrolling or changing its mind.": {
+    "ja": "ボタンから滑り出た指は、スクロールしているか、気が変わったかのどちらかです。",
+    "tr": "Düğmeden kayan bir parmak ya kaydırıyordur ya da fikrini değiştirmiştir.",
+    "ru": "Палец, который соскальзывает с кнопки, либо прокручивает страницу, либо человек передумал.",
+    "zh": "手指从按钮上滑开，要么是在滚动，要么是改了主意。",
+    "pt": "Um dedo que escorrega para fora de um botão está rolando a página ou mudou de ideia."
+  },
+  "A second action on the same button: press it for its own action, hold it 1 s for another. While it is held, a ring in the accent fills round it, so the wait shows it is working. It is a shortcut, never the only way. From this site's Day / Night switch, top right: hold it for every theme.": {
+    "ja": "同じボタンに 2 つ目のアクションを持たせます。押すとボタン本来のアクション、1 s 長押しすると別のアクションです。押している間、アクセントカラーのリングがボタンの周りを満ちていくので、待ち時間そのものが動作中であることを示します。これはショートカットであり、唯一の方法にはしません。このサイトの右上にある Day / Night スイッチが元になっています。長押しするとすべてのテーマが出ます。",
+    "tr": "Aynı düğmede ikinci bir eylem: kendi eylemi için basın, başka bir eylem için 1 s basılı tutun. Basılı tutulurken vurgu renginde bir halka çevresinde dolar; böylece bekleyiş, çalıştığını gösterir. Bu bir kısayoldur, asla tek yol değildir. Bu sitenin sağ üstteki Day / Night anahtarından gelir: her tema için onu basılı tutun.",
+    "ru": "Второе действие на той же кнопке: нажмите её — выполнится её собственное действие, удерживайте 1 s — другое. Пока кнопку удерживают, вокруг неё заполняется кольцо акцентного цвета, и по ожиданию видно, что она работает. Это быстрый способ, но никогда не единственный. Взято из переключателя Day / Night на этом сайте, справа вверху: удерживайте его, чтобы увидеть все темы.",
+    "zh": "同一个按钮上的第二个操作：按一下执行它本身的操作，长按 1 s 执行另一个操作。按住期间，一个强调色的圆环会绕着它逐渐填满，让等待的过程显示它正在起作用。它是一种快捷方式，绝不是唯一的途径。源自本站右上角的 Day / Night 开关：长按它可查看所有主题。",
+    "pt": "Uma segunda ação no mesmo botão: pressione para a ação dele, segure por 1 s para outra. Enquanto ele é segurado, um anel na cor de destaque se enche ao redor, e assim a espera mostra que está funcionando. É um atalho, nunca o único caminho. Vem do interruptor Day / Night deste site, no canto superior direito: segure-o para ver todos os temas."
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "Press Add for one; hold it for ten. Add Ten does the same as the hold, for a keyboard, a screen reader, or anyone who never finds the hold.": {
+    "ja": "Add を押すと 1 つ、長押しすると 10 追加します。Add Ten は長押しと同じことをします。キーボード、スクリーンリーダー、そして長押しに気づかない人のためのものです。",
+    "tr": "Bir tane için Add'e basın; on tane için basılı tutun. Add Ten, basılı tutmayla aynı işi yapar: klavye, ekran okuyucu ya da basılı tutmayı hiç keşfetmeyenler için.",
+    "ru": "Нажмите Add, чтобы добавить один; удерживайте, чтобы добавить десять. Add Ten делает то же, что и удержание: для клавиатуры, программы чтения с экрана и всех, кто так и не обнаружит удержание.",
+    "zh": "按 Add 加一；长按加十。Add Ten 的作用与长按相同，供键盘、屏幕阅读器以及始终没发现长按的人使用。",
+    "pt": "Pressione Add para somar um; segure para somar dez. Add Ten faz o mesmo que segurar, para um teclado, um leitor de tela ou quem nunca descobrir que dá para segurar."
+  },
+  "When to Use It": {
+    "ja": "使う場面",
+    "tr": "Ne Zaman Kullanılır",
+    "ru": "Когда использовать",
+    "zh": "何时使用",
+    "pt": "Quando Usar"
+  },
+  "<1>More of the same choice:</1> the Day / Night switch flips between two themes, held it offers all of them.": {
+    "ja": "<1>同じ選択肢をもっと：</1>Day / Night スイッチは 2 つのテーマを切り替え、長押しするとすべてのテーマを出します。",
+    "tr": "<1>Aynı seçimin daha fazlası:</1> Day / Night anahtarı iki tema arasında geçiş yapar, basılı tutulunca hepsini sunar.",
+    "ru": "<1>Больше вариантов того же выбора:</1> переключатель Day / Night меняет одну из двух тем на другую, а при удержании предлагает все.",
+    "zh": "<1>同一选择的更多选项：</1>Day / Night 开关在两个主题之间切换，长按则提供全部主题。",
+    "pt": "<1>Mais opções da mesma escolha:</1> o interruptor Day / Night alterna entre dois temas; segurado, oferece todos."
+  },
+  "<1>A bigger step:</1> + adds one, held it adds ten.": {
+    "ja": "<1>より大きなステップ：</1>+ は 1 を足し、長押しすると 10 を足します。",
+    "tr": "<1>Daha büyük bir adım:</1> + bir ekler, basılı tutulunca on ekler.",
+    "ru": "<1>Шаг побольше:</1> + добавляет один, а при удержании — десять.",
+    "zh": "<1>更大的一步：</1>+ 加一，长按则加十。",
+    "pt": "<1>Um passo maior:</1> + soma um; segurado, soma dez."
+  },
+  "<1>Something easy to take back.</1> Opening a menu (Esc closes it), a step you can step back. The hold acts while the finger is still down, so it must be easy to undo (WCAG 2.5.2).": {
+    "ja": "<1>簡単に取り消せること。</1>メニューを開く（Esc で閉じます）、戻せるステップなどです。長押しは指がまだ触れている間に実行されるため、簡単に元に戻せなければなりません（WCAG 2.5.2）。",
+    "tr": "<1>Geri alması kolay bir şey.</1> Bir menü açmak (Esc kapatır), geri atılabilen bir adım. Basılı tutma, parmak hâlâ basılıyken etki eder; bu yüzden geri alması kolay olmalıdır (WCAG 2.5.2).",
+    "ru": "<1>То, что легко отменить.</1> Открытие меню (Esc его закрывает), шаг, который можно сделать обратно. Удержание срабатывает, пока палец ещё на кнопке, поэтому его должно быть легко отменить (WCAG 2.5.2).",
+    "zh": "<1>容易撤回的操作。</1>打开菜单（按 Esc 关闭），或可以退回的一步。长按在手指尚未抬起时就会生效，所以必须容易撤销（WCAG 2.5.2）。",
+    "pt": "<1>Algo fácil de desfazer.</1> Abrir um menu (Esc o fecha), um passo que dá para voltar. A ação acontece com o dedo ainda pressionado, então precisa ser fácil de desfazer (WCAG 2.5.2)."
+  },
+  "When Not To": {
+    "ja": "使わない場面",
+    "tr": "Ne Zaman Kullanılmaz",
+    "ru": "Когда не использовать",
+    "zh": "何时不用",
+    "pt": "Quando Não Usar"
+  },
+  "<1>The only way to something.</1> Nobody sees a hold. The same choice must be somewhere else too: a key (↓ on the switch), a menu, a page (Themes).": {
+    "ja": "<1>何かへの唯一の方法。</1>長押しは誰の目にも見えません。同じ選択肢が別の場所にもなければなりません。キー（スイッチ上の ↓）、メニュー、ページ（テーマ）などです。",
+    "tr": "<1>Bir şeye giden tek yol.</1> Basılı tutmayı kimse görmez. Aynı seçim başka bir yerde de bulunmalıdır: bir tuş (anahtarda ↓), bir menü, bir sayfa (Temalar).",
+    "ru": "<1>Единственный путь к чему-либо.</1> Удержание никому не видно. Тот же выбор должен быть доступен и в другом месте: клавиша (↓ на переключателе), меню, страница (Темы).",
+    "zh": "<1>通往某项功能的唯一途径。</1>没有人看得见长按。同样的选择还必须出现在别处：一个按键（开关上的 ↓）、一个菜单、一个页面（主题）。",
+    "pt": "<1>O único caminho para algo.</1> Ninguém vê que dá para segurar. A mesma escolha precisa estar em outro lugar também: uma tecla (↓ no interruptor), um menu, uma página (Temas)."
+  },
+  "<1>Anything that removes, sends or pays.</1> Those ask first, with a <2>Button</2> that says what happens.": {
+    "ja": "<1>削除、送信、支払いをするもの。</1>これらはまず確認し、何が起こるかを伝える <2>Button</2> を使います。",
+    "tr": "<1>Silen, gönderen ya da ödeme yapan her şey.</1> Bunlar önce sorar; ne olacağını söyleyen bir <2>Button</2> ile.",
+    "ru": "<1>Всё, что удаляет, отправляет или платит.</1> Такие действия сначала спрашивают — с помощью <2>Button</2>, на которой написано, что произойдёт.",
+    "zh": "<1>任何会删除、发送或付款的操作。</1>这些操作要先询问，并用一个说明后果的 <2>Button</2>。",
+    "pt": "<1>Qualquer coisa que remove, envia ou paga.</1> Essas perguntam primeiro, com um <2>Button</2> que diz o que acontece."
+  },
+  "<1>A link.</1> A held link opens the phone's own menu (Open in New Tab, Copy); Button's onHold is off with <2>href</2>.": {
+    "ja": "<1>リンク。</1>リンクを長押しすると、スマートフォン自体のメニュー（新しいタブで開く、コピー）が開きます。Button の onHold は <2>href</2> があると無効になります。",
+    "tr": "<1>Bir bağlantı.</1> Basılı tutulan bağlantı telefonun kendi menüsünü açar (Yeni Sekmede Aç, Kopyala); Button'ın onHold'u <2>href</2> ile birlikte kapalıdır.",
+    "ru": "<1>Ссылка.</1> Удержание ссылки открывает собственное меню телефона (Открыть в новой вкладке, Скопировать); onHold у Button отключён, когда задан <2>href</2>.",
+    "zh": "<1>链接。</1>长按链接会打开手机自带的菜单（在新标签页中打开、复制）；Button 的 onHold 在有 <2>href</2> 时不起作用。",
+    "pt": "<1>Um link.</1> Um link segurado abre o menu do próprio telefone (Abrir em Nova Aba, Copiar); o onHold do Button fica desligado com <2>href</2>."
+  },
+  "<1>Two holds side by side.</1> One button with a hold per view, so it stays a surprise worth learning.": {
+    "ja": "<1>長押しを 2 つ並べること。</1>長押しのあるボタンは 1 画面に 1 つにします。そうすれば、覚える価値のある発見であり続けます。",
+    "tr": "<1>Yan yana iki basılı tutma.</1> Her görünümde basılı tutmalı tek bir düğme olsun; böylece öğrenmeye değer bir sürpriz olarak kalır.",
+    "ru": "<1>Два удержания рядом.</1> Одна кнопка с удержанием на экран, чтобы оно оставалось сюрпризом, который стоит запомнить.",
+    "zh": "<1>两个长按并排。</1>每个视图只放一个带长按的按钮，这样它才一直是值得学会的惊喜。",
+    "pt": "<1>Dois botões de segurar lado a lado.</1> Um botão com essa ação por tela, para que continue sendo uma surpresa que vale a pena aprender."
+  },
+  "Say It": {
+    "ja": "伝え方",
+    "tr": "Söyleyin",
+    "ru": "Скажите об этом",
+    "zh": "说出来",
+    "pt": "Diga"
+  },
+  "<1>In the tooltip, on its own line.</1> The first line is the press (“Night: Tokyo Neon”), the second the hold (“Hold, or press ↓, for every theme”). The tooltip describes the button (<2>aria-describedby</2>), so a screen reader hears both.": {
+    "ja": "<1>ツールチップの中に、独立した行で。</1>1 行目は押したときの動作（「Night: Tokyo Neon」）、2 行目は長押しの動作（「Hold, or press ↓, for every theme」）です。ツールチップはボタンを説明するもの（<2>aria-describedby</2>）なので、スクリーンリーダーは両方を読み上げます。",
+    "tr": "<1>İpucu balonunda, kendi satırında.</1> İlk satır basmadır (“Night: Tokyo Neon”), ikincisi basılı tutma (“Hold, or press ↓, for every theme”). İpucu balonu düğmeyi açıklar (<2>aria-describedby</2>), böylece ekran okuyucu ikisini de okur.",
+    "ru": "<1>В подсказке, отдельной строкой.</1> Первая строка — нажатие («Night: Tokyo Neon»), вторая — удержание («Hold, or press ↓, for every theme»). Подсказка описывает кнопку (<2>aria-describedby</2>), поэтому программа чтения с экрана озвучивает обе.",
+    "zh": "<1>写在工具提示里，单独占一行。</1>第一行是按下的操作（“Night: Tokyo Neon”），第二行是长按的操作（“Hold, or press ↓, for every theme”）。工具提示是对按钮的描述（<2>aria-describedby</2>），所以屏幕阅读器两行都会读出。",
+    "pt": "<1>No tooltip, em uma linha própria.</1> A primeira linha é o pressionar (“Night: Tokyo Neon”), a segunda é o segurar (“Hold, or press ↓, for every theme”). O tooltip descreve o botão (<2>aria-describedby</2>), então um leitor de tela lê as duas."
+  },
+  "<1>Name the other way in the same line</1>, when there is a key for it.": {
+    "ja": "キーがあるときは、<1>同じ行でもう一つの方法も示します</1>。",
+    "tr": "Bunun için bir tuş varsa, <1>öteki yolu da aynı satırda belirtin</1>.",
+    "ru": "<1>Назовите другой способ в той же строке</1>, если для него есть клавиша.",
+    "zh": "有对应的按键时，<1>在同一行里写出另一种方式</1>。",
+    "pt": "<1>Cite o outro caminho na mesma linha</1>, quando houver uma tecla para ele."
+  },
+  "Measurements": {
+    "ja": "寸法",
+    "tr": "Ölçüler",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Medidas"
+  },
+  "In Button's metrics.json (<1>hold</1>), which @nurvus/native reads too.": {
+    "ja": "Button の metrics.json（<1>hold</1>）にあり、@nurvus/native もこれを読み込みます。",
+    "tr": "Button'ın metrics.json dosyasında (<1>hold</1>); @nurvus/native de bunu okur.",
+    "ru": "В metrics.json у Button (<1>hold</1>), который читает и @nurvus/native.",
+    "zh": "位于 Button 的 metrics.json（<1>hold</1>）中，@nurvus/native 也会读取它。",
+    "pt": "No metrics.json do Button (<1>hold</1>), que o @nurvus/native também lê."
+  },
+  "Keyboard, Screen Readers and Motion": {
+    "ja": "キーボード、スクリーンリーダー、モーション",
+    "tr": "Klavye, Ekran Okuyucular ve Hareket",
+    "ru": "Клавиатура, программы чтения с экрана и анимация",
+    "zh": "键盘、屏幕阅读器与动效",
+    "pt": "Teclado, Leitores de Tela e Movimento"
+  },
+  "<1>A keyboard has its own way</1> (WCAG 2.1.1): a key on the button (↓ for a menu), or the button the hold stands in for. A key's Enter or Space is always the press.": {
+    "ja": "<1>キーボードには専用の方法があります</1>（WCAG 2.1.1）。ボタン上のキー（メニューなら ↓）か、長押しが代わりを務めている別のボタンです。キーボードの Enter や Space は常に「押す」動作です。",
+    "tr": "<1>Klavyenin kendi yolu vardır</1> (WCAG 2.1.1): düğme üzerinde bir tuş (menü için ↓) ya da basılı tutmanın yerine geçtiği düğme. Klavyede Enter ya da Space her zaman basmadır.",
+    "ru": "<1>У клавиатуры свой способ</1> (WCAG 2.1.1): клавиша на кнопке (↓ для меню) или кнопка, которую удержание заменяет. Enter или Space на клавиатуре — это всегда нажатие.",
+    "zh": "<1>键盘有自己的方式</1>（WCAG 2.1.1）：按钮上的一个按键（↓ 打开菜单），或者长按所替代的那个按钮。键盘上的 Enter 或 Space 始终是按下操作。",
+    "pt": "<1>O teclado tem seu próprio caminho</1> (WCAG 2.1.1): uma tecla no botão (↓ para um menu) ou o botão que o segurar substitui. Enter ou Space no teclado é sempre o pressionar."
+  },
+  "<1>Letting go after a hold does nothing more.</1> The press does not also run, so a hold never flips the switch as well.": {
+    "ja": "<1>長押しの後に指を離しても、それ以上は何も起こりません。</1>押したときのアクションは重ねて実行されないので、長押しでスイッチまで切り替わることはありません。",
+    "tr": "<1>Basılı tutmadan sonra bırakmak başka bir şey yapmaz.</1> Basma eylemi ayrıca çalışmaz; yani basılı tutma anahtarı da çevirmez.",
+    "ru": "<1>Отпускание после удержания больше ничего не делает.</1> Действие нажатия дополнительно не выполняется, поэтому удержание никогда не переключает ещё и сам переключатель.",
+    "zh": "<1>长按之后松开，不会再发生别的事。</1>按下的操作不会跟着执行，所以长按绝不会同时切换开关。",
+    "pt": "<1>Soltar depois de segurar não faz mais nada.</1> A ação de pressionar não roda junto, então segurar nunca vira o interruptor também."
+  },
+  "<1>Not a gesture to learn</1> (WCAG 2.5.1): one finger, held still, no path.": {
+    "ja": "<1>覚える必要のあるジェスチャーではありません</1>（WCAG 2.5.1）。指 1 本を動かさずに押し続けるだけで、軌跡はありません。",
+    "tr": "<1>Öğrenilecek bir hareket değildir</1> (WCAG 2.5.1): tek parmak, yerinde sabit, izlenecek bir yol yok.",
+    "ru": "<1>Это не жест, который нужно заучивать</1> (WCAG 2.5.1): один палец, неподвижно, без траектории.",
+    "zh": "<1>不是需要学习的手势</1>（WCAG 2.5.1）：一根手指，按住不动，没有路径。",
+    "pt": "<1>Não é um gesto a aprender</1> (WCAG 2.5.1): um dedo, parado, sem trajeto."
+  },
+  "<1>Reduced motion:</1> the ring is whole at once, without sweeping round.": {
+    "ja": "<1>モーションを減らす設定：</1>リングは回りながら満ちるのではなく、一度に全体が現れます。",
+    "tr": "<1>Azaltılmış hareket:</1> halka dönerek dolmadan, bir anda bütün olarak görünür.",
+    "ru": "<1>Уменьшенное движение:</1> кольцо появляется сразу целым, без заполнения по кругу.",
+    "zh": "<1>减少动态效果：</1>圆环一次性完整出现，不再绕圈填满。",
+    "pt": "<1>Movimento reduzido:</1> o anel aparece inteiro de uma vez, sem dar a volta."
+  },
+  "<1>On a phone</1> it is the long press: no copy or look-up bubble, no menu of the browser's own.": {
+    "ja": "<1>スマートフォンでは</1>、OS のロングプレスにあたります。コピーや調べるの吹き出しも、ブラウザー独自のメニューも出ません。",
+    "tr": "<1>Telefonda</1> bu, uzun basmadır: kopyalama ya da arama balonu yok, tarayıcının kendi menüsü yok.",
+    "ru": "<1>На телефоне</1> это долгое нажатие: без пузырька копирования или поиска, без собственного меню браузера.",
+    "zh": "<1>在手机上</1>，它就是系统的长按手势：不会出现复制或查询气泡，也不会出现浏览器自带的菜单。",
+    "pt": "<1>No telefone</1>, é o toque longo: sem balão de copiar ou pesquisar, sem menu do próprio navegador."
+  },
+  "How to Build It": {
+    "ja": "作り方",
+    "tr": "Nasıl Yapılır",
+    "ru": "Как это сделать",
+    "zh": "如何实现",
+    "pt": "Como Construir"
+  },
+  "<1>Button</1>'s <2>onHold</2>, and <3>holdTime</3> when it should not be 1 s. The ring, the wait before it, the click that is not passed on and the phone's long press are Button's own.": {
+    "ja": "<1>Button</1> の <2>onHold</2> を使い、1 s 以外にしたいときは <3>holdTime</3> を指定します。リング、その前の待ち時間、先へ伝えないクリック、スマートフォンのロングプレスは、Button 自身が受け持ちます。",
+    "tr": "<1>Button</1>'ın <2>onHold</2>'u; 1 s olmaması gerektiğinde de <3>holdTime</3>. Halka, ondan önceki bekleme, iletilmeyen tıklama ve telefonun uzun basması Button'ın kendi işidir.",
+    "ru": "<2>onHold</2> у <1>Button</1> и <3>holdTime</3>, когда нужно не 1 s. Кольцо, пауза перед ним, щелчок, который не передаётся дальше, и долгое нажатие на телефоне — забота самой Button.",
+    "zh": "使用 <1>Button</1> 的 <2>onHold</2>，不想用 1 s 时再加上 <3>holdTime</3>。圆环、圆环出现前的等待、不再传递的点击以及手机上的长按，都由 Button 自己处理。",
+    "pt": "O <2>onHold</2> do <1>Button</1>, e <3>holdTime</3> quando não deve ser 1 s. O anel, a espera antes dele, o clique que não é repassado e o toque longo do telefone ficam por conta do próprio Button."
+  }
+}

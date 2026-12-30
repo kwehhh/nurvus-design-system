@@ -18,6 +18,8 @@ const same = (a, b) => String(a || '').replace(/\s+/g, ' ').trim() === String(b 
 // in every language, so one link works in all of them (PageAnchor asks englishTitle()).
 const english = new Map();
 export const englishTitle = (label) => english.get(label) || label;
+/** Says that a heading shown as `label` is `title` in English (a hand-written page's headings: T.jsx). */
+export const nameEnglish = (label, title) => { english.set(label, title); };
 
 /**
  * A component's description as [opening line, the rest] in the language in use, or null (not translated, or stale).

@@ -3,6 +3,8 @@ import { Button, Tooltip } from '@nurvus/ui';
 import metrics from '../../../src/components/Button/metrics.json';
 import Example from '../examples/Example';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './Patterns.scss';
 import './PressHold.scss';
@@ -48,69 +50,69 @@ function Counter() {
 export default function PressHoldPage() {
   return (
     <div className="dx-page gd ph">
-      <h1 className="dx-page-title">Press and Hold</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Press and Hold') }</h1>
+      <p className="dx-lede"><T>
         A second action on the same button: press it for its own action, hold it { s(time) } for another. While it is
         held, a ring in the accent fills round it, so the wait shows it is working. It is a shortcut, never the only way.
         From this site&apos;s Day / Night switch, top right: hold it for every theme.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Try It</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Try It</T></h2>
+      <p className="gd-p"><T>
         Press Add for one; hold it for ten. Add Ten does the same as the hold, for a keyboard, a screen reader, or anyone
         who never finds the hold.
-      </p>
+      </T></p>
       <Counter />
 
-      <h2 className="gd-h2">When to Use It</h2>
+      <h2 className="gd-h2"><T>When to Use It</T></h2>
       <ul className="gd-list">
-        <li><strong>More of the same choice:</strong> the Day / Night switch flips between two themes, held it offers all of them.</li>
-        <li><strong>A bigger step:</strong> + adds one, held it adds ten.</li>
-        <li><strong>Something easy to take back.</strong> Opening a menu (Esc closes it), a step you can step back. The hold acts while the finger is still down, so it must be easy to undo (WCAG 2.5.2).</li>
+        <li><T><strong>More of the same choice:</strong> the Day / Night switch flips between two themes, held it offers all of them.</T></li>
+        <li><T><strong>A bigger step:</strong> + adds one, held it adds ten.</T></li>
+        <li><T><strong>Something easy to take back.</strong> Opening a menu (Esc closes it), a step you can step back. The hold acts while the finger is still down, so it must be easy to undo (WCAG 2.5.2).</T></li>
       </ul>
 
-      <h2 className="gd-h2">When Not To</h2>
+      <h2 className="gd-h2"><T>When Not To</T></h2>
       <ul className="gd-list">
-        <li><strong>The only way to something.</strong> Nobody sees a hold. The same choice must be somewhere else too: a key (↓ on the switch), a menu, a page (Themes).</li>
-        <li><strong>Anything that removes, sends or pays.</strong> Those ask first, with a <a href={ href('Components', 'Button') }>Button</a> that says what happens.</li>
-        <li><strong>A link.</strong> A held link opens the phone&apos;s own menu (Open in New Tab, Copy); Button&apos;s onHold is off with <code>href</code>.</li>
-        <li><strong>Two holds side by side.</strong> One button with a hold per view, so it stays a surprise worth learning.</li>
+        <li><T><strong>The only way to something.</strong> Nobody sees a hold. The same choice must be somewhere else too: a key (↓ on the switch), a menu, a page (Themes).</T></li>
+        <li><T><strong>Anything that removes, sends or pays.</strong> Those ask first, with a <a href={ href('Components', 'Button') }>Button</a> that says what happens.</T></li>
+        <li><T><strong>A link.</strong> A held link opens the phone&apos;s own menu (Open in New Tab, Copy); Button&apos;s onHold is off with <code>href</code>.</T></li>
+        <li><T><strong>Two holds side by side.</strong> One button with a hold per view, so it stays a surprise worth learning.</T></li>
       </ul>
 
-      <h2 className="gd-h2">Say It</h2>
+      <h2 className="gd-h2"><T>Say It</T></h2>
       <ul className="gd-list">
-        <li><strong>In the tooltip, on its own line.</strong> The first line is the press (&ldquo;Night: Tokyo Neon&rdquo;), the second the hold (&ldquo;Hold, or press ↓, for every theme&rdquo;). The tooltip describes the button (<code>aria-describedby</code>), so a screen reader hears both.</li>
-        <li><strong>Name the other way in the same line</strong>, when there is a key for it.</li>
+        <li><T><strong>In the tooltip, on its own line.</strong> The first line is the press (&ldquo;Night: Tokyo Neon&rdquo;), the second the hold (&ldquo;Hold, or press ↓, for every theme&rdquo;). The tooltip describes the button (<code>aria-describedby</code>), so a screen reader hears both.</T></li>
+        <li><T><strong>Name the other way in the same line</strong>, when there is a key for it.</T></li>
       </ul>
 
-      <h2 className="gd-h2">Measurements</h2>
-      <p className="gd-p">In Button&apos;s metrics.json (<code>hold</code>), which @nurvus/native reads too.</p>
+      <h2 className="gd-h2"><T>Measurements</T></h2>
+      <p className="gd-p"><T>In Button&apos;s metrics.json (<code>hold</code>), which @nurvus/native reads too.</T></p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>Part</th><th>Value</th><th>Why</th></tr></thead>
+          <thead><tr><th>{ tx('Part') }</th><th>{ tx('Value') }</th><th>{ tx('Why') }</th></tr></thead>
           <tbody>
             { MEASURES.map(([part, value, why]) => (
-              <tr key={ part }><td><strong>{ part }</strong></td><td className="gd-value">{ value }</td><td className="gd-use">{ why }</td></tr>
+              <tr key={ part }><td><strong>{ tx(part) }</strong></td><td className="gd-value">{ tx(value) }</td><td className="gd-use">{ tx(why) }</td></tr>
             )) }
           </tbody>
         </table>
       </div>
 
-      <h2 className="gd-h2">Keyboard, Screen Readers and Motion</h2>
+      <h2 className="gd-h2"><T>Keyboard, Screen Readers and Motion</T></h2>
       <ul className="gd-list">
-        <li><strong>A keyboard has its own way</strong> (WCAG 2.1.1): a key on the button (↓ for a menu), or the button the hold stands in for. A key&apos;s Enter or Space is always the press.</li>
-        <li><strong>Letting go after a hold does nothing more.</strong> The press does not also run, so a hold never flips the switch as well.</li>
-        <li><strong>Not a gesture to learn</strong> (WCAG 2.5.1): one finger, held still, no path.</li>
-        <li><strong>Reduced motion:</strong> the ring is whole at once, without sweeping round.</li>
-        <li><strong>On a phone</strong> it is the long press: no copy or look-up bubble, no menu of the browser&apos;s own.</li>
+        <li><T><strong>A keyboard has its own way</strong> (WCAG 2.1.1): a key on the button (↓ for a menu), or the button the hold stands in for. A key&apos;s Enter or Space is always the press.</T></li>
+        <li><T><strong>Letting go after a hold does nothing more.</strong> The press does not also run, so a hold never flips the switch as well.</T></li>
+        <li><T><strong>Not a gesture to learn</strong> (WCAG 2.5.1): one finger, held still, no path.</T></li>
+        <li><T><strong>Reduced motion:</strong> the ring is whole at once, without sweeping round.</T></li>
+        <li><T><strong>On a phone</strong> it is the long press: no copy or look-up bubble, no menu of the browser&apos;s own.</T></li>
       </ul>
 
-      <h2 className="gd-h2">How to Build It</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>How to Build It</T></h2>
+      <p className="gd-p"><T>
         <a href={ href('Components', 'Button') }>Button</a>&apos;s <code>onHold</code>, and <code>holdTime</code> when it
         should not be { s(time) }. The ring, the wait before it, the click that is not passed on and the phone&apos;s long
         press are Button&apos;s own.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ CODE } mode="static" lang="text" />
     </div>
   );
