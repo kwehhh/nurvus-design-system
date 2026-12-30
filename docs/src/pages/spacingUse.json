@@ -92,7 +92,7 @@
    ]
   },
   "12": {
-   "uses": 47,
+   "uses": 48,
    "parts": [
     "BarList",
     "Callout",
@@ -111,6 +111,7 @@
     "Panel",
     "SegmentedControl",
     "Select",
+    "Sheet",
     "SummaryRow",
     "SunburstChart",
     "Switch",
@@ -124,7 +125,7 @@
    ]
   },
   "16": {
-   "uses": 46,
+   "uses": 47,
    "parts": [
     "BarList",
     "Calendar",
