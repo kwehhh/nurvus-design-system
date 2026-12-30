@@ -21,6 +21,8 @@ Sections open and close with the chevron (or the whole heading, when it isn't a 
 
 **The section folds in the same 0.3s**, so its items and the chevron finish together; with reduced motion both jump. At 0.2s the list stopped while the arrow still turned. Anything else that folds open under the wings takes the same 0.3s.
 
+**Its rows come in one after the other.** As a section opens, each row fades in and settles 6 down into place, 25ms after the row above; from the 14th row on they come in together, so a long list is not kept waiting. Folding, the rows all go at once, in 0.12s: what is being put away is not shown off. With reduced motion nothing moves.
+
 Under the pointer an item takes `row-hover`, and pressed `row-pressed`, a step more: roles each theme sets so they show on the panel the rows sit on. Paper and Newsprint take the text at 6% and 12%, Dopamine its peach and a deeper one, Outworld its accent at 8% and 14%; the other themes their `surface-hover`, as before. The current page's item answers too: the text's 8% over its accent-soft, so every item shows the pointer, the current one included.
 ```jsx
 import { Layout, Menu } from '@nurvus/ui';

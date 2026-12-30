@@ -136,8 +136,12 @@ const START = { guide: 12, rows: 20, words: 16, title: 30, nestedTitle: 24, nest
 const TOGGLE = 24;
 // A section folds in the time its chevron takes (Wings.tsx: shared/motion.json, wings.fold), so the two end together.
 const SPEED = WINGS_MS;
-// The fold's ease (CSS `ease`).
-const FOLD_EASE = Easing.bezier(0.25, 0.1, 0.25, 1);
+// The fold's ease: fast away, a soft landing (Menu.scss, $menu-soft).
+const FOLD_EASE = Easing.bezier(0.2, 0, 0, 1);
+// The cascade, Menu.scss's numbers: opening, each row fades in (250) and settles 6 down into place (in the fold's 300),
+// 25 after the row above; the 14th row on come in together. Folding, they all go in 120.
+const CASCADE = { step: 25, rows: 13, fade: 250, rise: 6, away: 120 };
+const CASCADE_MS = CASCADE.rows * CASCADE.step + SPEED;
 
 /** A size's rows, as this screen draws them: a small row grows to 40 on a touch screen. */
 function rowsOf(size: MenuSize) {
@@ -291,6 +295,8 @@ function NavGroup({ ctx, gid, title, href, items, nested }: { ctx: NavContext; g
   const shown = open[gid] !== false;
   // 0 closed, 1 open: the wings turn and the list folds on it, together, in 0.3s.
   const t = useRef(new Animated.Value(shown ? 1 : 0)).current;
+  // The rows' own clock, in ms since the section began to open (CASCADE): each row reads its turn from it.
+  const rise = useRef(new Animated.Value(shown ? CASCADE_MS : 0)).current;
   const [moving, setMoving] = useState(false);
   const [height, setHeight] = useState<number | null>(null);
   const was = useRef(shown);
@@ -299,10 +305,12 @@ function NavGroup({ ctx, gid, title, href, items, nested }: { ctx: NavContext; g
     was.current = shown;
     if (still) {
       t.setValue(shown ? 1 : 0);
+      rise.setValue(shown ? CASCADE_MS : 0);
       setMoving(false);
       return;
     }
     setMoving(true);
+    Animated.timing(rise, { toValue: shown ? CASCADE_MS : 0, duration: shown ? CASCADE_MS : CASCADE.away, easing: Easing.linear, useNativeDriver: false }).start();
     Animated.timing(t, { toValue: shown ? 1 : 0, duration: SPEED, easing: Easing.linear, useNativeDriver: false }).start(({ finished }) => {
       if (finished) setMoving(false);
     });
@@ -347,7 +355,20 @@ function NavGroup({ ctx, gid, title, href, items, nested }: { ctx: NavContext; g
       >
         <View nativeID={ `${ctx.id}-${gid}` } onLayout={ (e) => setHeight(e.nativeEvent.layout.height) }>
           { start ? <View style={ { position: 'absolute', top: BETWEEN, bottom: 8, left: START.guide - 0.5, width: 1, backgroundColor: colors.border } } /> : null }
-          { items.map((item, i) => <NavLi key={ item.href || i } ctx={ ctx } item={ item } gid={ gid } last={ i === items.length - 1 } plain={ false } />) }
+          { items.map((item, i) => {
+            const at = Math.min(i, CASCADE.rows) * CASCADE.step;
+            return (
+              <Animated.View
+                key={ item.href || i }
+                style={ {
+                  opacity: rise.interpolate({ inputRange: [at, at + CASCADE.fade], outputRange: [0, 1], extrapolate: 'clamp' }),
+                  transform: [{ translateY: rise.interpolate({ inputRange: [at, at + SPEED], outputRange: [-CASCADE.rise, 0], extrapolate: 'clamp', easing: FOLD_EASE }) }],
+                } }
+              >
+                <NavLi ctx={ ctx } item={ item } gid={ gid } last={ i === items.length - 1 } plain={ false } />
+              </Animated.View>
+            );
+          }) }
         </View>
       </Animated.View>
     </View>
