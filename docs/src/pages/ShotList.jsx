@@ -1,6 +1,8 @@
 import React from 'react';
 import { Button, Panel, Sheet, Tag, Text, TextField, UploadCard } from '@nurvus/ui';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './Patterns.scss';
 import './ShotList.scss';
@@ -31,7 +33,7 @@ function Screen({ device, caption, bar, children }) {
         <div className="sl-page">{ children }</div>
         { bar }
       </div>
-      <figcaption>{ caption }</figcaption>
+      <figcaption>{ typeof caption === 'string' ? tx(caption) : caption }</figcaption>
     </figure>
   );
 }
@@ -165,7 +167,7 @@ function ReviewAndSend() {
     <Screen
       device="phone"
       caption={ sent
-        ? <span className="sl-caption-row">After sending: the list is gone, and the run waits on the office. <Button type="ghost" size="small" onClick={ () => setState('ready') }>Start Again</Button></span>
+        ? <span className="sl-caption-row"><T>After sending: the list is gone, and the run waits on the office. <Button type="ghost" size="small" onClick={ () => setState('ready') }>Start Again</Button></T></span>
         : 'Every shot is in: Review and Submit opens the sheet' }
       bar={ sent ? null : <SendBar onClick={ () => setState('reviewing') }>Review and Submit</SendBar> }
     >
@@ -199,32 +201,32 @@ function ReviewAndSend() {
 export default function ShotList() {
   return (
     <div className="dx-page gd sl">
-      <h1 className="dx-page-title">Shot List</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Shot List') }</h1>
+      <p className="dx-lede"><T>
         The list of shots an installer works through on a job, in FieldRun: each shot by name, a way to take it or
         upload it, and a send button at the foot that counts until every shot is in. Then what changes when the office
         sends the set back, and how it is sent. FieldRun as it is today, on a phone and on a desk, drawn with NURVUS
         parts. The button kinds are on <a href={ href('Patterns', 'Actions') }>Actions</a>; the words on them
         on <a href={ href('Patterns', 'Writing') }>Writing</a>.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span>The First Visit</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span><T>The First Visit</T></h2>
+      <p className="gd-p"><T>
         The list is headed Subject Checklist, with the limits in a muted line under it. One card holds the shots, a
         hairline between them. Each shot is its name, in semibold: it is the instruction, and everything round it is
         about it. What the office wrote under the shot, if anything, follows in muted type.
-      </p>
-      <p className="gd-p">
+      </T></p>
+      <p className="gd-p"><T>
         <strong>On a phone</strong>, three buttons under the name: Take a Photo, Record a Video, Upload. The camera comes
         first: taking the photo there is the usual way, and the one that knows where it was taken. Upload is for a shot
         the installer already has. <strong>On a desk</strong> there is no camera, so a shot is one row, its name and
         Upload at the right, and the limits line adds &ldquo;Or drag them from your computer onto a shot&rdquo;: each
         row takes files dropped on it, a <a href={ href('Components', 'DropZone') }>DropZone</a>.
-      </p>
-      <p className="gd-p">
+      </T></p>
+      <p className="gd-p"><T>
         The send button sits in a bar pinned at the foot, so it is never somewhere to go looking for. It is never a bare
         off button: it counts, <strong>0 of 3 Captured</strong>, and stays off until every shot has something on it.
-      </p>
+      </T></p>
       <div className="sl-demos">
         <Screen device="phone" caption="A phone: three buttons under each name" bar={ <SendBar disabled>0 of 3 Captured</SendBar> }>
           <FirstRun device="phone" />
@@ -233,27 +235,27 @@ export default function ShotList() {
           <FirstRun device="desk" />
         </Screen>
       </div>
-      <p className="gd-note">
+      <p className="gd-note"><T>
         FieldRun draws the phone&apos;s three as one row of tiles, the icon above the words, each a third of the width.
         NURVUS has no tile button, so here they stack, the camera on top, 8 apart.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>Part Done: 2 of 3 Captured</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span><T>Part Done: 2 of 3 Captured</T></h2>
+      <p className="gd-p"><T>
         A photo on a shot is a line of its own under the buttons: the picture, small, so &ldquo;this photo&rdquo; is
         never a guess, and + Add a Note beside it. The note is closed until pressed: most photos need nothing said, and a
         field under every one is too many boxes. Once a shot has anything on it, its upload button
         says <strong>Upload Another</strong>. The bar counts what is in, 2 of 3 Captured, and is still off. Another way to draw Upload
         Another, kept for later, is a dashed &ldquo;+&rdquo; right after the pictures: <a href={ href('Patterns', 'Add slot') }>Add Slot</a>.
-      </p>
+      </T></p>
       <div className="sl-demos">
         <Screen device="desk" caption="Two in: Upload Another on each, the bar still off. Press Add a Note to open its field." bar={ <SendBar disabled>2 of 3 Captured</SendBar> }>
           <FirstRun device="desk" taken={ 2 } />
         </Screen>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>Uploading</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span><T>Uploading</T></h2>
+      <p className="gd-p"><T>
         The button that was pressed says <strong>Uploading</strong> at full strength: it is busy, not off (greyed, it
         read as switched off). The shot&apos;s other buttons wait, at half strength.
         An <a href={ href('Components', 'UploadCard') }>UploadCard</a> floats over the page on the bar&apos;s top edge:
@@ -261,7 +263,7 @@ export default function ShotList() {
         moves while the installer reaches for the next shot. Until it is in, the bar
         says <strong>Waiting for Photos to Upload</strong>: sending without it would hand the office a set missing a
         shot that exists.
-      </p>
+      </T></p>
       <div className="sl-demos">
         <Screen
           device="phone"
@@ -276,26 +278,26 @@ export default function ShotList() {
         </Screen>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>Sent Back for Changes</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span><T>Sent Back for Changes</T></h2>
+      <p className="gd-p"><T>
         When the office sends the set back, the list splits under headings, so the work asked for comes
         first: <strong>Needs Another Shot</strong>, then <strong>New Shots</strong>, both in red, then <strong>Everything
         Else</strong> in the page&apos;s own ink. Every shot stays on the list: the office gets the whole set again, not
         only what changed. Everything Else is not called &ldquo;accepted&rdquo;: nothing is approved shot by shot, and
         the office may ask about any of it next time.
-      </p>
+      </T></p>
 
-      <h3 className="gd-h3">The Shot to Redo</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>The Shot to Redo</T></h3>
+      <p className="gd-p"><T>
         Under the shot&apos;s name is what the office wrote on it, after <strong>To fix:</strong> in semibold. The photo sent before is listed, dimmed: &ldquo;Sent back · replaced when you add a new one&rdquo;,
         with Remove. The upload button says <strong>Upload a Replacement</strong>, and on a phone the camera
         says <strong>Retake</strong>: a new photo replaces the old one, so &ldquo;another&rdquo; would promise an add
         that does not happen.
-      </p>
-      <p className="gd-p">
+      </T></p>
+      <p className="gd-p"><T>
         Once one is in, the old photo leaves the list for one line, <strong>Replaces the one sent back.</strong>, and the
         button says <strong>Upload Another</strong>: the next one joins the new one.
-      </p>
+      </T></p>
       <div className="sl-demos">
         <Screen device="desk" caption="Before: Upload a Replacement, the old photo dimmed" bar={ <SendBar disabled>2 of 3 Captured</SendBar> }>
           <Group title="Needs Another Shot" flagged hint={ LIMITS_DESK }>
@@ -314,13 +316,13 @@ export default function ShotList() {
         </Screen>
       </div>
 
-      <h3 className="gd-h3">Everything Else</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>Everything Else</T></h3>
+      <p className="gd-p"><T>
         The shots nobody mentioned. Their photos from last time are listed, dimmed, as <strong>Sent before</strong>, with
         the note each went with. Remove takes one out of the next send; nothing is deleted, it stays in the run&apos;s
         history, and Undo puts it back where it was. A shot holding as many as it can take
         says <strong>4 is the limit</strong> in place of its button.
-      </p>
+      </T></p>
       <div className="sl-demos">
         <Screen device="desk" caption="A full shot, then one with room. Press Remove, then Undo." bar={ <SendBar>Review and Submit</SendBar> }>
           <Group title="Everything Else">
@@ -337,12 +339,12 @@ export default function ShotList() {
         </Screen>
       </div>
 
-      <h3 className="gd-h3">New Shots</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>New Shots</T></h3>
+      <p className="gd-p"><T>
         A shot the office added while reviewing, with nothing sent for it before, is new, not a redo: it sits
         under <strong>New Shots</strong>, red as well, and starts from Upload. &ldquo;Needs Another Shot&rdquo; over a
         photo never taken read as a mistake. The three headings, in their order:
-      </p>
+      </T></p>
       <div className="sl-demos">
         <Screen device="desk" caption="What was sent back, what was added, then the rest" bar={ <SendBar disabled>1 of 3 Captured</SendBar> }>
           <Group title="Needs Another Shot" flagged hint={ LIMITS_DESK }>
@@ -361,29 +363,29 @@ export default function ShotList() {
         </Screen>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>Review and Submit, Then Send</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span><T>Review and Submit, Then Send</T></h2>
+      <p className="gd-p"><T>
         With every shot in, the bar&apos;s button says <strong>Review and Submit</strong>. It opens
         a <a href={ href('Components', 'Sheet') }>Sheet</a> holding the whole set as the office will get it, in one
         look, not a wizard: each shot&apos;s photos, the notes that go with them, and &ldquo;Harbor Signs will see exactly
         this.&rdquo; On a run sent back, a redone shot shows only its new photos: the old ones are replaced, not
         sent. <strong>Send to the Office</strong> is the primary. <strong>Keep Editing</strong> is a ghost under it,
         never Cancel, which would read as throwing the photos away.
-      </p>
-      <p className="gd-p">
+      </T></p>
+      <p className="gd-p"><T>
         Sent, the list and the bar are gone. The run&apos;s tag says Sent · awaiting review, and a card
         says <strong>Submitted. Waiting on requester review.</strong>
-      </p>
+      </T></p>
       <div className="sl-demos">
         <ReviewAndSend />
       </div>
 
-      <h2 className="gd-h2">Not in NURVUS Yet</h2>
+      <h2 className="gd-h2"><T>Not in NURVUS Yet</T></h2>
       <ul className="gd-list">
-        <li><strong>A tile button.</strong> The phone&apos;s row of three: the icon above the words, each an equal third, a second line for a long label (Upload a Replacement). The examples stack Buttons instead.</li>
-        <li><strong>A thumbnail.</strong> A photo or a video small (44 in the list, 72 in the sheet), a play mark on a video, dimmed when sent before. The examples use a plain picture.</li>
-        <li><strong>The pinned bar.</strong> A strip at the foot with one full-width button. <a href={ href('Components', 'Island') }>Island</a> is the page&apos;s decision floating as a pill, which this is not.</li>
-        <li><strong>A red heading.</strong> <a href={ href('Components', 'Text') }>Text</a>&apos;s tones are default, muted and subtle; the two red headings take the theme&apos;s danger color.</li>
+        <li><T><strong>A tile button.</strong> The phone&apos;s row of three: the icon above the words, each an equal third, a second line for a long label (Upload a Replacement). The examples stack Buttons instead.</T></li>
+        <li><T><strong>A thumbnail.</strong> A photo or a video small (44 in the list, 72 in the sheet), a play mark on a video, dimmed when sent before. The examples use a plain picture.</T></li>
+        <li><T><strong>The pinned bar.</strong> A strip at the foot with one full-width button. <a href={ href('Components', 'Island') }>Island</a> is the page&apos;s decision floating as a pill, which this is not.</T></li>
+        <li><T><strong>A red heading.</strong> <a href={ href('Components', 'Text') }>Text</a>&apos;s tones are default, muted and subtle; the two red headings take the theme&apos;s danger color.</T></li>
       </ul>
     </div>
   );

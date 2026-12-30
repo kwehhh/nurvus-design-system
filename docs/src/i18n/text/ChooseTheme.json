@@ -1,0 +1,381 @@
+{
+  "8": {
+    "ja": "8",
+    "tr": "8",
+    "ru": "8",
+    "zh": "8",
+    "pt": "8"
+  },
+  "@page": "Patterns/Choose a theme",
+  "Part": {
+    "ja": "部分",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部分",
+    "pt": "Parte"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por quê"
+  },
+  "A card": {
+    "ja": "カード",
+    "tr": "Bir kart",
+    "ru": "Карточка",
+    "zh": "一张卡片",
+    "pt": "Um cartão"
+  },
+  "OptionCard, outline": {
+    "ja": "OptionCard、outline",
+    "tr": "OptionCard, outline",
+    "ru": "OptionCard, outline",
+    "zh": "OptionCard，outline",
+    "pt": "OptionCard, outline"
+  },
+  "A real radio drawn as a card: the whole card is the target, at least 48 tall. Outline, not fill, when it is chosen: a filled card would put the accent around the swatch, and the swatch has to show its own theme's colors.": {
+    "ja": "カードとして描かれた本物のラジオボタンです。カード全体が押せる範囲で、高さは 48 以上です。選ばれたときは fill ではなく outline にします。塗りつぶしたカードではスウォッチの周りがアクセントカラーになってしまいますが、スウォッチはそのテーマ自身の色を見せなければならないからです。",
+    "tr": "Kart olarak çizilmiş gerçek bir radyo düğmesi: kartın tamamı hedeftir, en az 48 yüksekliğinde. Seçildiğinde fill değil, outline: dolu bir kart vurgu rengini renk örneğinin çevresine koyardı, oysa renk örneği kendi temasının renklerini göstermek zorundadır.",
+    "ru": "Настоящая радиокнопка, нарисованная как карточка: вся карточка — область нажатия, высотой не меньше 48. Когда она выбрана — outline, а не fill: залитая карточка окружила бы образец акцентным цветом, а образец должен показывать цвета своей темы.",
+    "zh": "一个画成卡片的真正单选按钮：整张卡片都是点击目标，高度至少 48。选中时用 outline 而不是 fill：填充的卡片会让强调色包围色样，而色样必须展示它自己主题的颜色。",
+    "pt": "Um botão de opção de verdade desenhado como cartão: o cartão inteiro é o alvo, com pelo menos 48 de altura. Outline, e não fill, quando está escolhido: um cartão preenchido colocaria a cor de destaque ao redor da amostra, e a amostra precisa mostrar as cores do próprio tema."
+  },
+  "Across": {
+    "ja": "横の並び",
+    "tr": "Yan yana",
+    "ru": "В ряд",
+    "zh": "横向",
+    "pt": "Lado a lado"
+  },
+  "2, each at least 240": {
+    "ja": "2 つ、それぞれ 240 以上",
+    "tr": "2, her biri en az 240",
+    "ru": "2, каждая не уже 240",
+    "zh": "2 个，每个至少 240",
+    "pt": "2, cada um com pelo menos 240"
+  },
+  "Two across where each card gets 240 (15rem) or more; one under the other below that (an iPhone). Four choices make a square, as WordMe.sh's panel has them.": {
+    "ja": "各カードに 240（15rem）以上の幅が取れるところでは横に 2 枚、それより狭いところ（iPhone）では縦に 1 枚ずつ並べます。選択肢が 4 つなら正方形になり、WordMe.sh のパネルもそうなっています。",
+    "tr": "Her karta 240 (15rem) ya da daha fazlası düştüğü yerde yan yana iki tane; bunun altında (bir iPhone) alt alta. Dört seçenek bir kare oluşturur, WordMe.sh'in panelinde olduğu gibi.",
+    "ru": "По две в ряд там, где каждой карточке достаётся 240 (15rem) или больше; если места меньше (iPhone) — одна под другой. Четыре варианта образуют квадрат, как в панели WordMe.sh.",
+    "zh": "每张卡片能有 240（15rem）或更宽时，一排两张；窄于此（iPhone）则上下排列。四个选项正好排成一个方形，WordMe.sh 的面板就是这样。",
+    "pt": "Dois lado a lado onde cada cartão fica com 240 (15rem) ou mais; um embaixo do outro abaixo disso (um iPhone). Quatro opções formam um quadrado, como no painel do WordMe.sh."
+  },
+  "Between them": {
+    "ja": "カードの間隔",
+    "tr": "Aralarında",
+    "ru": "Между ними",
+    "zh": "卡片之间",
+    "pt": "Entre eles"
+  },
+  "One group of choices (Spacing, Same group).": {
+    "ja": "ひとまとまりの選択肢です（スペーシング、同じグループ）。",
+    "tr": "Tek bir seçenek grubu (Boşluklar, Aynı grup).",
+    "ru": "Одна группа вариантов (Отступы, Одна группа).",
+    "zh": "一组选项（间距，同一组）。",
+    "pt": "Um grupo de opções (Espaçamento, Mesmo grupo)."
+  },
+  "The swatch": {
+    "ja": "スウォッチ",
+    "tr": "Renk örneği",
+    "ru": "Образец",
+    "zh": "色样",
+    "pt": "A amostra"
+  },
+  "40 × 32, corners 8": {
+    "ja": "40 × 32、角 8",
+    "tr": "40 × 32, köşeler 8",
+    "ru": "40 × 32, углы 8",
+    "zh": "40 × 32，圆角 8",
+    "pt": "40 × 32, cantos 8"
+  },
+  "ThemeSwatch at its default size, in the icon's place: the theme's page with its control edge, a card on it, a dot of its accent.": {
+    "ja": "既定サイズの ThemeSwatch を、アイコンの位置に置きます。テーマのページとそのコントロールの縁、その上のカード、アクセントカラーの点が描かれます。",
+    "tr": "Varsayılan boyutunda ThemeSwatch, simgenin yerinde: temanın sayfası ve kontrol kenarı, üzerinde bir kart, vurgu renginden bir nokta.",
+    "ru": "ThemeSwatch стандартного размера на месте значка: страница темы с краем элемента управления, карточка на ней и точка акцентного цвета.",
+    "zh": "默认尺寸的 ThemeSwatch，放在图标的位置：主题的页面及其控件边缘、页面上的一张卡片，以及一个强调色的圆点。",
+    "pt": "ThemeSwatch no tamanho padrão, no lugar do ícone: a página do tema com sua borda de controle, um cartão sobre ela, um ponto na cor de destaque."
+  },
+  "Surprise me": {
+    "ja": "Surprise me",
+    "tr": "Surprise me",
+    "ru": "Surprise me",
+    "zh": "Surprise me",
+    "pt": "Surprise me"
+  },
+  "A fan of the themes": {
+    "ja": "テーマを扇状に重ねたもの",
+    "tr": "Temalardan bir yelpaze",
+    "ru": "Веер из тем",
+    "zh": "各主题排成的扇形",
+    "pt": "Um leque dos temas"
+  },
+  "ThemeSwatch with the themes it picks from: each 60% of the box, top left to bottom right.": {
+    "ja": "選ぶ候補のテーマを渡した ThemeSwatch です。それぞれが枠の 60% の大きさで、左上から右下へ並びます。",
+    "tr": "Aralarından seçtiği temalarla ThemeSwatch: her biri kutunun %60'ı, sol üstten sağ alta.",
+    "ru": "ThemeSwatch с темами, из которых он выбирает: каждая занимает 60% рамки, от левого верхнего угла к правому нижнему.",
+    "zh": "带有候选主题的 ThemeSwatch：每个占方框的 60%，从左上排到右下。",
+    "pt": "ThemeSwatch com os temas entre os quais sorteia: cada um com 60% da caixa, do canto superior esquerdo ao inferior direito."
+  },
+  "The words under it": {
+    "ja": "その下の言葉",
+    "tr": "Altındaki sözler",
+    "ru": "Слова под ними",
+    "zh": "下方的文字",
+    "pt": "As palavras embaixo"
+  },
+  "14, muted, 8 below": {
+    "ja": "14、控えめな色、下に 8",
+    "tr": "14, soluk, 8 aşağıda",
+    "ru": "14, приглушённый, на 8 ниже",
+    "zh": "14，弱化色，下方 8",
+    "pt": "14, esmaecido, 8 abaixo"
+  },
+  "Body small in the muted text: what happens now, in a sentence.": {
+    "ja": "Body small を控えめな文字色で。いま何が起こるかを 1 文で伝えます。",
+    "tr": "Soluk metin renginde Body small: şimdi ne olduğu, tek cümleyle.",
+    "ru": "Body small приглушённым цветом текста: что происходит сейчас, одним предложением.",
+    "zh": "用弱化文字色的 Body small：用一句话说明现在会发生什么。",
+    "pt": "Body small no texto esmaecido: o que acontece agora, em uma frase."
+  },
+  "Its name": {
+    "ja": "名前",
+    "tr": "Adı",
+    "ru": "Название",
+    "zh": "名称",
+    "pt": "O nome"
+  },
+  "A heading": {
+    "ja": "見出し",
+    "tr": "Bir başlık",
+    "ru": "Заголовок",
+    "zh": "一个标题",
+    "pt": "Um título"
+  },
+  "The section's heading names the group (aria-labelledby): \"Light Theme\".": {
+    "ja": "セクションの見出しがグループの名前になります（aria-labelledby）：「Light Theme」。",
+    "tr": "Bölümün başlığı gruba adını verir (aria-labelledby): “Light Theme”.",
+    "ru": "Заголовок раздела даёт группе имя (aria-labelledby): «Light Theme».",
+    "zh": "区块的标题为这一组命名（aria-labelledby）：“Light Theme”。",
+    "pt": "O título da seção dá nome ao grupo (aria-labelledby): “Light Theme”."
+  },
+  "Let people pick the theme they like, each choice drawn small in its own colors, so they can tell the themes apart before they pick; and “Surprise me”, for anyone who'd rather not choose. From WordMe.sh's account panel.": {
+    "ja": "好きなテーマを選んでもらいます。それぞれの選択肢はそのテーマ自身の色で小さく描かれるので、選ぶ前にテーマを見分けられます。選びたくない人のために「Surprise me」も用意します。WordMe.sh のアカウントパネルが元になっています。",
+    "tr": "İnsanların beğendikleri temayı seçmesini sağlayın; her seçenek kendi renkleriyle küçük çizilir, böylece seçmeden önce temaları birbirinden ayırabilirler. Bir de seçmek istemeyenler için “Surprise me”. WordMe.sh'in hesap panelinden gelir.",
+    "ru": "Дайте людям выбрать тему по вкусу: каждый вариант нарисован в миниатюре в своих цветах, чтобы темы можно было различить до выбора; и «Surprise me» — для тех, кто предпочитает не выбирать. Взято из панели аккаунта WordMe.sh.",
+    "zh": "让人们挑选自己喜欢的主题：每个选项都用它自己的颜色画成小图，这样在选之前就能分清各个主题；还有“Surprise me”，留给不想做选择的人。源自 WordMe.sh 的账户面板。",
+    "pt": "Deixe as pessoas escolherem o tema de que gostam, cada opção desenhada em miniatura nas próprias cores, para que consigam distinguir os temas antes de escolher; e “Surprise me”, para quem prefere não escolher. Vem do painel da conta do WordMe.sh."
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "Pick a theme: the example turns into it at once, and the line under the cards says it is kept. “Surprise me” drew one when this page loaded, and says which.": {
+    "ja": "テーマを選んでみてください。例がすぐにそのテーマに変わり、カードの下の行が保存されたことを伝えます。「Surprise me」はこのページを読み込んだときに 1 つ引いていて、どれを引いたかを示します。",
+    "tr": "Bir tema seçin: örnek hemen o temaya dönüşür ve kartların altındaki satır bunun saklandığını söyler. “Surprise me”, bu sayfa yüklenirken bir tema çekti ve hangisi olduğunu söylüyor.",
+    "ru": "Выберите тему: пример сразу превращается в неё, а строка под карточками сообщает, что выбор сохранён. «Surprise me» вытянул одну тему при загрузке этой страницы и говорит, какую.",
+    "zh": "选一个主题：示例会立即变成这个主题，卡片下方的那行文字会说明它已保存。“Surprise me”在本页加载时抽了一个主题，并说明抽到的是哪个。",
+    "pt": "Escolha um tema: o exemplo se transforma nele na hora, e a linha sob os cartões diz que ele foi guardado. “Surprise me” sorteou um quando esta página carregou, e diz qual."
+  },
+  "When to Use It": {
+    "ja": "使う場面",
+    "tr": "Ne Zaman Kullanılır",
+    "ru": "Когда использовать",
+    "zh": "何时使用",
+    "pt": "Quando Usar"
+  },
+  "<1>Settings, where the theme is a taste.</1> An account panel or a preferences page: a few themes that all work, and the person picks the one they like.": {
+    "ja": "<1>テーマが好みの問題である設定画面。</1>アカウントパネルや環境設定ページです。どれを使っても問題のないテーマがいくつかあり、その中から気に入ったものを選んでもらいます。",
+    "tr": "<1>Temanın bir zevk meselesi olduğu ayarlar.</1> Bir hesap paneli ya da tercihler sayfası: hepsi işe yarayan birkaç tema, kişi de beğendiğini seçer.",
+    "ru": "<1>Настройки, где тема — дело вкуса.</1> Панель аккаунта или страница настроек: несколько тем, каждая из которых подходит, и человек выбирает ту, что ему нравится.",
+    "zh": "<1>主题属于个人喜好的设置。</1>账户面板或偏好设置页面：几个都好用的主题，由用户挑自己喜欢的那个。",
+    "pt": "<1>Configurações, onde o tema é questão de gosto.</1> Um painel da conta ou uma página de preferências: alguns temas que funcionam todos, e a pessoa escolhe o que prefere."
+  },
+  "<1>Two to five themes.</1> Each needs its own card and its own swatch; more than five is a gallery, not a choice (the <2>Themes</2> page is one).": {
+    "ja": "<1>テーマが 2 つから 5 つ。</1>それぞれに専用のカードとスウォッチが必要です。5 つを超えると、それは選択ではなくギャラリーです（<2>テーマ</2>のページがその例です）。",
+    "tr": "<1>İki ila beş tema.</1> Her birinin kendi kartı ve kendi renk örneği gerekir; beşten fazlası bir seçim değil, bir galeridir (<2>Temalar</2> sayfası öyledir).",
+    "ru": "<1>От двух до пяти тем.</1> Каждой нужна своя карточка и свой образец; больше пяти — это уже галерея, а не выбор (такова страница <2>Темы</2>).",
+    "zh": "<1>两到五个主题。</1>每个主题都需要自己的卡片和色样；超过五个就是画廊而不是选择了（<2>主题</2>页面就是一个画廊）。",
+    "pt": "<1>De dois a cinco temas.</1> Cada um precisa do próprio cartão e da própria amostra; mais de cinco é uma galeria, não uma escolha (a página <2>Temas</2> é uma)."
+  },
+  "<1>When picking is optional.</1> “Surprise me” first, and chosen until they pick: nobody has to decide anything to start.": {
+    "ja": "<1>選ぶかどうかが任意のとき。</1>「Surprise me」を先頭に置き、何かを選ぶまではこれを選択状態にします。始めるために何かを決める必要は誰にもありません。",
+    "tr": "<1>Seçmek isteğe bağlı olduğunda.</1> “Surprise me” en başta durur ve kişi seçim yapana kadar seçili kalır: başlamak için kimsenin bir şeye karar vermesi gerekmez.",
+    "ru": "<1>Когда выбирать необязательно.</1> «Surprise me» идёт первым и остаётся выбранным, пока человек не выберет сам: чтобы начать, никому не нужно ничего решать.",
+    "zh": "<1>选不选都可以的时候。</1>“Surprise me”排在最前，在用户做出选择之前一直处于选中状态：谁都不必先做决定才能开始。",
+    "pt": "<1>Quando escolher é opcional.</1> “Surprise me” vem primeiro e fica escolhido até a pessoa escolher: ninguém precisa decidir nada para começar."
+  },
+  "When Not To": {
+    "ja": "使わない場面",
+    "tr": "Ne Zaman Kullanılmaz",
+    "ru": "Когда не использовать",
+    "zh": "何时不用",
+    "pt": "Quando Não Usar"
+  },
+  "<1>Light or dark.</1> That is a mode, not a taste: a switch, or <2>setTheme('system')</2> to follow the device (<3>Applying a Theme</3>).": {
+    "ja": "<1>ライトかダークか。</1>これは好みではなくモードです。スイッチを使うか、<2>setTheme('system')</2> でデバイスに合わせます（<3>テーマの適用</3>）。",
+    "tr": "<1>Açık ya da koyu.</1> Bu bir zevk değil, bir moddur: bir anahtar ya da cihazı izlemek için <2>setTheme('system')</2> (<3>Tema Uygulama</3>).",
+    "ru": "<1>Светлая или тёмная.</1> Это режим, а не вкус: переключатель или <2>setTheme('system')</2>, чтобы следовать за устройством (<3>Применение темы</3>).",
+    "zh": "<1>浅色还是深色。</1>这是模式，不是喜好：用一个开关，或用 <2>setTheme('system')</2> 跟随设备（<3>应用主题</3>）。",
+    "pt": "<1>Claro ou escuro.</1> Isso é um modo, não um gosto: um interruptor, ou <2>setTheme('system')</2> para seguir o dispositivo (<3>Aplicar um Tema</3>)."
+  },
+  "<1>Themes for one mode, shown in the other.</1> Offer the themes that fit the mode the choice is for, and say what the other mode does in the words under it (“Dark mode always uses Outworld”).": {
+    "ja": "<1>あるモード用のテーマを、別のモードで見せること。</1>その選択が対象とするモードに合うテーマを出し、もう一方のモードがどうなるかは下の言葉で伝えます（「Dark mode always uses Outworld」）。",
+    "tr": "<1>Bir mod için olan temaları ötekinde göstermek.</1> Seçimin ait olduğu moda uyan temaları sunun, öteki modun ne yaptığını da altındaki sözlerde söyleyin (“Dark mode always uses Outworld”).",
+    "ru": "<1>Темы для одного режима, показанные в другом.</1> Предлагайте темы, подходящие режиму, для которого делается выбор, а что делает другой режим, скажите в словах под ними («Dark mode always uses Outworld»).",
+    "zh": "<1>把一种模式的主题放在另一种模式里展示。</1>只提供适合该选择所对应模式的主题，并在下方的文字里说明另一种模式会怎样（“Dark mode always uses Outworld”）。",
+    "pt": "<1>Temas de um modo, mostrados no outro.</1> Ofereça os temas que servem ao modo a que a escolha se refere e diga o que o outro modo faz nas palavras embaixo (“Dark mode always uses Outworld”)."
+  },
+  "<1>Swatches alone.</1> A row of colored squares with no names asks people to read colors; the title names each one, and the swatch only shows it.": {
+    "ja": "<1>スウォッチだけにすること。</1>名前のない色付きの四角を並べると、色を読み取ることを人に求めることになります。タイトルがそれぞれの名前を伝え、スウォッチはそれを見せるだけです。",
+    "tr": "<1>Yalnızca renk örnekleri.</1> Adı olmayan bir sıra renkli kare, insanlardan renkleri okumasını ister; her birinin adını başlık söyler, renk örneği yalnızca gösterir.",
+    "ru": "<1>Одни только образцы.</1> Ряд цветных квадратов без названий заставляет людей читать цвета; каждую тему называет заголовок, а образец её лишь показывает.",
+    "zh": "<1>只有色样。</1>一排没有名称的彩色方块，是在让人去读颜色；标题说出每个主题的名字，色样只负责展示。",
+    "pt": "<1>Só amostras.</1> Uma fileira de quadrados coloridos sem nomes pede que as pessoas leiam cores; o título dá nome a cada um, e a amostra apenas o mostra."
+  },
+  "The Words Under It": {
+    "ja": "その下の言葉",
+    "tr": "Altındaki Sözler",
+    "ru": "Слова под ними",
+    "zh": "下方的文字",
+    "pt": "As Palavras Embaixo"
+  },
+  "One sentence that says what happens now, and changes when the choice does:": {
+    "ja": "いま何が起こるかを伝える 1 文で、選択が変わるとこの文も変わります：",
+    "tr": "Şimdi ne olduğunu söyleyen ve seçim değişince değişen tek bir cümle:",
+    "ru": "Одно предложение, которое говорит, что происходит сейчас, и меняется вместе с выбором:",
+    "zh": "用一句话说明现在会发生什么，并随选择而变化：",
+    "pt": "Uma frase que diz o que acontece agora e muda quando a escolha muda:"
+  },
+  "<1>Surprise me:</1> which theme this visit drew, and how to keep it: “This visit: Paper. Pick one to keep it.”": {
+    "ja": "<1>Surprise me：</1>今回の訪問で引いたテーマと、それを保存する方法を伝えます。「This visit: Paper. Pick one to keep it.」",
+    "tr": "<1>Surprise me:</1> bu ziyarette hangi temanın çekildiği ve nasıl saklanacağı: “This visit: Paper. Pick one to keep it.”",
+    "ru": "<1>Surprise me:</1> какую тему вытянул этот визит и как её сохранить: «This visit: Paper. Pick one to keep it.»",
+    "zh": "<1>Surprise me：</1>这次访问抽到了哪个主题，以及如何保留它：“This visit: Paper. Pick one to keep it.”",
+    "pt": "<1>Surprise me:</1> qual tema esta visita sorteou e como mantê-lo: “This visit: Paper. Pick one to keep it.”"
+  },
+  "<1>A theme picked:</1> where it is kept: “Saved with your account, so every device you sign in on uses it.” (Or “on this device”, if that is where.)": {
+    "ja": "<1>テーマを選んだとき：</1>どこに保存されるかを伝えます。「Saved with your account, so every device you sign in on uses it.」（保存先がこのデバイスなら「on this device」とします。）",
+    "tr": "<1>Bir tema seçildiğinde:</1> nerede saklandığı: “Saved with your account, so every device you sign in on uses it.” (Ya da saklandığı yer orasıysa “on this device”.)",
+    "ru": "<1>Тема выбрана:</1> где она хранится: «Saved with your account, so every device you sign in on uses it.» (Или «on this device», если она хранится там.)",
+    "zh": "<1>选了某个主题：</1>它保存在哪里：“Saved with your account, so every device you sign in on uses it.”（如果保存在本设备上，就写“on this device”。）",
+    "pt": "<1>Um tema escolhido:</1> onde ele fica guardado: “Saved with your account, so every device you sign in on uses it.” (Ou “on this device”, se for o caso.)"
+  },
+  "<1>The other mode:</1> what it does, if the choice doesn't cover it: “Dark mode always uses Outworld.”": {
+    "ja": "<1>もう一方のモード：</1>この選択が及ばない場合に、そちらがどうなるかを伝えます。「Dark mode always uses Outworld.」",
+    "tr": "<1>Öteki mod:</1> seçim onu kapsamıyorsa ne yaptığı: “Dark mode always uses Outworld.”",
+    "ru": "<1>Другой режим:</1> что делает он, если выбор на него не распространяется: «Dark mode always uses Outworld.»",
+    "zh": "<1>另一种模式：</1>如果这个选择不涵盖它，它会怎样：“Dark mode always uses Outworld.”",
+    "pt": "<1>O outro modo:</1> o que ele faz, se a escolha não o cobre: “Dark mode always uses Outworld.”"
+  },
+  "Measurements": {
+    "ja": "寸法",
+    "tr": "Ölçüler",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Medidas"
+  },
+  "In a Light and a Dark Theme": {
+    "ja": "ライトテーマとダークテーマで",
+    "tr": "Açık ve Koyu Bir Temada",
+    "ru": "В светлой и тёмной теме",
+    "zh": "在浅色和深色主题中",
+    "pt": "Em um Tema Claro e um Escuro"
+  },
+  "The same choice on an Apollo White page and a Tokyo Neon one, with Paper picked. The cards follow the page; each swatch keeps its own theme's colors, because it carries that theme itself.": {
+    "ja": "同じ選択肢を Apollo White のページと Tokyo Neon のページに置き、Paper を選んだ状態です。カードはページに従いますが、各スウォッチは自分のテーマの色を保ちます。スウォッチがそのテーマ自体を持っているからです。",
+    "tr": "Aynı seçim, Apollo White bir sayfada ve Tokyo Neon bir sayfada, Paper seçiliyken. Kartlar sayfaya uyar; her renk örneği kendi temasının renklerini korur, çünkü o temayı kendisi taşır.",
+    "ru": "Тот же выбор на странице Apollo White и на странице Tokyo Neon, выбрана Paper. Карточки следуют за страницей; каждый образец сохраняет цвета своей темы, потому что несёт эту тему в себе.",
+    "zh": "同一个选择分别放在 Apollo White 页面和 Tokyo Neon 页面上，已选中 Paper。卡片跟随页面；每个色样保持它自己主题的颜色，因为它自身就带着那个主题。",
+    "pt": "A mesma escolha em uma página Apollo White e em uma Tokyo Neon, com Paper escolhido. Os cartões seguem a página; cada amostra mantém as cores do próprio tema, porque carrega esse tema consigo."
+  },
+  "Apollo White (light)": {
+    "ja": "Apollo White（ライト）",
+    "tr": "Apollo White (açık)",
+    "ru": "Apollo White (светлая)",
+    "zh": "Apollo White（浅色）",
+    "pt": "Apollo White (claro)"
+  },
+  "Tokyo Neon (dark)": {
+    "ja": "Tokyo Neon（ダーク）",
+    "tr": "Tokyo Neon (koyu)",
+    "ru": "Tokyo Neon (тёмная)",
+    "zh": "Tokyo Neon（深色）",
+    "pt": "Tokyo Neon (escuro)"
+  },
+  "Keyboard and Screen Readers": {
+    "ja": "キーボードとスクリーンリーダー",
+    "tr": "Klavye ve Ekran Okuyucular",
+    "ru": "Клавиатура и программы чтения с экрана",
+    "zh": "键盘与屏幕阅读器",
+    "pt": "Teclado e Leitores de Tela"
+  },
+  "<1>One group of real radios.</1> Tab enters the group once, on the chosen card; the arrow keys move the choice, and the page turns into it as they do. Its focus ring is the accent, 2 wide and 2 out.": {
+    "ja": "<1>本物のラジオボタンによる 1 つのグループ。</1>Tab でグループに入るのは 1 回だけで、選ばれているカードに移動します。矢印キーで選択が動き、それに合わせてページもそのテーマに変わります。フォーカスリングはアクセントカラーで、幅 2、外側に 2 です。",
+    "tr": "<1>Gerçek radyo düğmelerinden tek bir grup.</1> Tab gruba bir kez, seçili kartta girer; ok tuşları seçimi taşır ve sayfa da onlarla birlikte o temaya dönüşür. Odak halkası vurgu rengindedir, 2 genişliğinde ve 2 dışarıda.",
+    "ru": "<1>Одна группа настоящих радиокнопок.</1> Tab входит в группу один раз, на выбранную карточку; клавиши со стрелками перемещают выбор, и страница превращается в выбранную тему вслед за ними. Кольцо фокуса — акцентного цвета, ширина 2, отступ наружу 2.",
+    "zh": "<1>一组真正的单选按钮。</1>按 Tab 只进入该组一次，落在选中的卡片上；方向键移动选择，页面也随之变成对应的主题。焦点环为强调色，宽 2，向外 2。",
+    "pt": "<1>Um grupo de botões de opção de verdade.</1> Tab entra no grupo uma vez, no cartão escolhido; as setas movem a escolha, e a página se transforma nela conforme se movem. O anel de foco é a cor de destaque, com 2 de largura e 2 para fora."
+  },
+  "<1>Named by its heading.</1> The cards sit in <2>role=\"radiogroup\"</2> with <3>aria-labelledby</3> on the heading, so screen readers hear “Light Theme, radio group”, then “Paper, Warm paper, one blue, radio button, 2 of 4”.": {
+    "ja": "<1>見出しが名前になります。</1>カードは <2>role=\"radiogroup\"</2> の中にあり、<3>aria-labelledby</3> が見出しを指しているので、スクリーンリーダーは「Light Theme, radio group」、続いて「Paper, Warm paper, one blue, radio button, 2 of 4」と読み上げます。",
+    "tr": "<1>Adını başlığından alır.</1> Kartlar, başlığı gösteren <3>aria-labelledby</3> ile <2>role=\"radiogroup\"</2> içinde durur; böylece ekran okuyucular önce “Light Theme, radio group”, sonra “Paper, Warm paper, one blue, radio button, 2 of 4” okur.",
+    "ru": "<1>Имя даёт заголовок.</1> Карточки находятся в <2>role=\"radiogroup\"</2> с <3>aria-labelledby</3>, указывающим на заголовок, поэтому программы чтения с экрана озвучивают «Light Theme, radio group», а затем «Paper, Warm paper, one blue, radio button, 2 of 4».",
+    "zh": "<1>由标题命名。</1>卡片放在 <2>role=\"radiogroup\"</2> 中，并用 <3>aria-labelledby</3> 指向标题，所以屏幕阅读器会读出“Light Theme, radio group”，然后是“Paper, Warm paper, one blue, radio button, 2 of 4”。",
+    "pt": "<1>Nomeado pelo título.</1> Os cartões ficam em <2>role=\"radiogroup\"</2> com <3>aria-labelledby</3> apontando para o título, então os leitores de tela leem “Light Theme, radio group” e depois “Paper, Warm paper, one blue, radio button, 2 of 4”."
+  },
+  "<1>The swatches say nothing.</1> They are hidden (the title says the theme's name), so nothing is read twice.": {
+    "ja": "<1>スウォッチは何も読み上げません。</1>スウォッチは隠されている（テーマの名前はタイトルが伝えます）ので、同じ内容が 2 回読まれることはありません。",
+    "tr": "<1>Renk örnekleri bir şey söylemez.</1> Gizlidirler (temanın adını başlık söyler), böylece hiçbir şey iki kez okunmaz.",
+    "ru": "<1>Образцы ничего не говорят.</1> Они скрыты (название темы сообщает заголовок), поэтому ничего не читается дважды.",
+    "zh": "<1>色样不发声。</1>它们是隐藏的（主题的名称由标题说出），所以不会有内容被读两遍。",
+    "pt": "<1>As amostras não dizem nada.</1> Ficam ocultas (o título diz o nome do tema), então nada é lido duas vezes."
+  },
+  "<1>Chosen is never color alone.</1> The radio's own state, the filled disc, and a 2px accent edge.": {
+    "ja": "<1>選択状態を色だけで示すことはありません。</1>ラジオボタン自身の状態、塗りつぶされた円、そして 2px のアクセントカラーの縁で示します。",
+    "tr": "<1>Seçili olmak asla yalnızca renkle anlatılmaz.</1> Radyo düğmesinin kendi durumu, dolu daire ve 2px vurgu renginde bir kenar.",
+    "ru": "<1>Выбор никогда не показан одним цветом.</1> Собственное состояние радиокнопки, закрашенный кружок и край акцентного цвета в 2px.",
+    "zh": "<1>选中状态从不只靠颜色表示。</1>还有单选按钮自身的状态、实心圆点，以及 2px 的强调色边缘。",
+    "pt": "<1>O escolhido nunca é só cor.</1> O estado do próprio botão de opção, o disco preenchido e uma borda de 2px na cor de destaque."
+  },
+  "<1>What happened is said.</1> The line under the cards is <2>aria-live=\"polite\"</2>: after a pick, screen readers hear where it was saved.": {
+    "ja": "<1>何が起きたかを伝えます。</1>カードの下の行は <2>aria-live=\"polite\"</2> です。選んだあと、スクリーンリーダーはどこに保存されたかを読み上げます。",
+    "tr": "<1>Ne olduğu söylenir.</1> Kartların altındaki satır <2>aria-live=\"polite\"</2> taşır: bir seçimden sonra ekran okuyucular nereye kaydedildiğini okur.",
+    "ru": "<1>О том, что произошло, сказано.</1> У строки под карточками <2>aria-live=\"polite\"</2>: после выбора программы чтения с экрана озвучивают, где он сохранён.",
+    "zh": "<1>发生了什么会被说出来。</1>卡片下方的那一行是 <2>aria-live=\"polite\"</2>：选择之后，屏幕阅读器会读出它保存在哪里。",
+    "pt": "<1>O que aconteceu é dito.</1> A linha sob os cartões é <2>aria-live=\"polite\"</2>: depois de uma escolha, os leitores de tela leem onde ela foi salva."
+  },
+  "How to Build It": {
+    "ja": "作り方",
+    "tr": "Nasıl Yapılır",
+    "ru": "Как это сделать",
+    "zh": "如何实现",
+    "pt": "Como Construir"
+  },
+  "From NURVUS's parts: <1>OptionCard</1> with <2>emphasis=\"outline\"</2>, and a <3>ThemeSwatch</3> in its <4>media</4>. Load the CSS of every theme a swatch draws. React:": {
+    "ja": "NURVUS のパーツで作ります。<2>emphasis=\"outline\"</2> の <1>OptionCard</1> と、その <4>media</4> に入れる <3>ThemeSwatch</3> です。スウォッチが描くテーマの CSS はすべて読み込んでください。React：",
+    "tr": "NURVUS'un parçalarından: <2>emphasis=\"outline\"</2> ile <1>OptionCard</1> ve onun <4>media</4> alanında bir <3>ThemeSwatch</3>. Bir renk örneğinin çizdiği her temanın CSS'ini yükleyin. React:",
+    "ru": "Из частей NURVUS: <1>OptionCard</1> с <2>emphasis=\"outline\"</2> и <3>ThemeSwatch</3> в его <4>media</4>. Загрузите CSS каждой темы, которую рисует образец. React:",
+    "zh": "用 NURVUS 的部件搭建：带 <2>emphasis=\"outline\"</2> 的 <1>OptionCard</1>，并在它的 <4>media</4> 中放一个 <3>ThemeSwatch</3>。色样所画的每个主题的 CSS 都要加载。React：",
+    "pt": "Com as peças do NURVUS: <1>OptionCard</1> com <2>emphasis=\"outline\"</2>, e um <3>ThemeSwatch</3> em seu <4>media</4>. Carregue o CSS de cada tema que uma amostra desenha. React:"
+  },
+  "Respawn, the same markup as plain DOM:": {
+    "ja": "Respawn、同じマークアップを素の DOM で：",
+    "tr": "Respawn, aynı işaretleme düz DOM olarak:",
+    "ru": "Respawn, та же разметка в виде обычного DOM:",
+    "zh": "Respawn，同样的标记，用原生 DOM 写成：",
+    "pt": "Respawn, a mesma marcação como DOM puro:"
+  }
+}

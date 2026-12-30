@@ -1,0 +1,94 @@
+{
+  "@page": "Patterns/Reports page",
+  "A whole page made only of NURVUS parts: a side menu, a row of tools, three figures, three charts and a short to-do list. A small team's reports, made up. Try it: search, change the period, open More, tick the list, point at the charts.": {
+    "ja": "NURVUS のパーツだけで作ったページ全体です。サイドメニュー、ツールの行、3 つの数値、3 つのチャート、短い To-Do リストがあります。小さなチームのレポートという架空の例です。試してみてください。検索する、期間を変える、More を開く、リストにチェックを入れる、チャートにポインターを合わせる。",
+    "tr": "Yalnızca NURVUS parçalarından yapılmış koca bir sayfa: bir yan menü, bir araç sırası, üç rakam, üç grafik ve kısa bir yapılacaklar listesi. Küçük bir ekibin raporları, uydurma. Deneyin: arayın, dönemi değiştirin, More'u açın, listeyi işaretleyin, grafiklerin üzerine gelin.",
+    "ru": "Целая страница, собранная только из частей NURVUS: боковое меню, ряд инструментов, три показателя, три графика и короткий список дел. Отчёты небольшой команды, выдуманные. Попробуйте: поищите, смените период, откройте More, отметьте пункты списка, наведите указатель на графики.",
+    "zh": "只用 NURVUS 部件搭成的一整个页面：一个侧边菜单、一排工具、三个数字、三个图表和一份简短的待办清单。一个小团队的报表，内容是虚构的。试一试：搜索、更改时间段、打开 More、勾选清单、把指针移到图表上。",
+    "pt": "Uma página inteira feita só com peças do NURVUS: um menu lateral, uma fileira de ferramentas, três números, três gráficos e uma pequena lista de tarefas. Os relatórios de uma equipe pequena, inventados. Experimente: pesquise, mude o período, abra More, marque a lista, aponte para os gráficos."
+  },
+  "The Page": {
+    "ja": "ページ",
+    "tr": "Sayfa",
+    "ru": "Страница",
+    "zh": "页面",
+    "pt": "A Página"
+  },
+  "A reports page, drawn": {
+    "ja": "描かれたレポートページ",
+    "tr": "Çizilmiş bir raporlar sayfası",
+    "ru": "Страница отчётов, нарисованная",
+    "zh": "一个画出来的报表页面",
+    "pt": "Uma página de relatórios, desenhada"
+  },
+  "What It's Made Of": {
+    "ja": "何でできているか",
+    "tr": "Nelerden Oluşur",
+    "ru": "Из чего она состоит",
+    "zh": "由什么组成",
+    "pt": "Do Que É Feita"
+  },
+  "<1>The side.</1> <2>Title</2> for the workspace's name, then <3>Menu</3>: two sections of links, the current page marked, a long name wrapping under itself.": {
+    "ja": "<1>サイド。</1>ワークスペースの名前に <2>Title</2>、続いて <3>Menu</3> です。リンクのセクションが 2 つあり、現在のページには印が付き、長い名前は自分の下に折り返します。",
+    "tr": "<1>Yan taraf.</1> Çalışma alanının adı için <2>Title</2>, sonra <3>Menu</3>: iki bölüm bağlantı, geçerli sayfa işaretli, uzun bir ad kendi altına kayıyor.",
+    "ru": "<1>Боковая часть.</1> <2>Title</2> для названия рабочего пространства, затем <3>Menu</3>: два раздела ссылок, текущая страница отмечена, длинное название переносится под себя.",
+    "zh": "<1>侧边。</1>用 <2>Title</2> 显示工作区名称，然后是 <3>Menu</3>：两组链接，当前页面有标记，过长的名称在自身下方折行。",
+    "pt": "<1>A lateral.</1> <2>Title</2> para o nome do espaço de trabalho, depois <3>Menu</3>: duas seções de links, a página atual marcada, um nome longo quebrando para baixo de si mesmo."
+  },
+  "<1>The row of tools.</1> <2>TextField</2> as a search, its × clearing it; <3>Select</3> for the period; <4>Dropdown</4> for the rarer actions, Delete apart under a line; then the one primary <5>Button</5>, last (<6>Actions</6> says why).": {
+    "ja": "<1>ツールの行。</1>検索として使う <2>TextField</2> は × で内容を消せます。期間には <3>Select</3>、使う頻度の低いアクションには <4>Dropdown</4> を使い、Delete は線の下に離して置きます。そして最後に、ただ 1 つの primary の <5>Button</5> です（理由は<6>アクション</6>にあります）。",
+    "tr": "<1>Araç sırası.</1> Arama olarak <2>TextField</2>, × işareti onu temizler; dönem için <3>Select</3>; daha seyrek eylemler için <4>Dropdown</4>, Delete bir çizginin altında ayrı durur; sonra en sonda tek primary <5>Button</5> (nedenini <6>Eylemler</6> anlatır).",
+    "ru": "<1>Ряд инструментов.</1> <2>TextField</2> в роли поиска, его × очищает поле; <3>Select</3> для периода; <4>Dropdown</4> для более редких действий, Delete отдельно под линией; затем единственная primary <5>Button</5>, последней (почему — сказано в <6>Действия</6>).",
+    "zh": "<1>一排工具。</1>用作搜索的 <2>TextField</2>，它的 × 可清空内容；选时间段的 <3>Select</3>；放较少用操作的 <4>Dropdown</4>，其中 Delete 单独放在一条线下面；最后是唯一的 primary <5>Button</5>（原因见<6>操作</6>）。",
+    "pt": "<1>A fileira de ferramentas.</1> <2>TextField</2> como busca, com o × que o limpa; <3>Select</3> para o período; <4>Dropdown</4> para as ações mais raras, Delete à parte sob uma linha; e então o único <5>Button</5> primary, por último (<6>Ações</6> diz por quê)."
+  },
+  "<1>The figures.</1> Three <2>StatTile</2>s in a <3>Grid</3>, the first one the hero; each says what it is compared with.": {
+    "ja": "<1>数値。</1><2>StatTile</2> を 3 つ、<3>Grid</3> に並べ、最初の 1 つを hero にします。それぞれが何と比べているかを示します。",
+    "tr": "<1>Rakamlar.</1> Üç <2>StatTile</2>, bir <3>Grid</3> içinde; ilki hero, her biri neyle karşılaştırıldığını söyler.",
+    "ru": "<1>Показатели.</1> Три <2>StatTile</2> в <3>Grid</3>, первый — hero; каждый говорит, с чем его сравнивают.",
+    "zh": "<1>数字。</1>三个 <2>StatTile</2> 放在 <3>Grid</3> 中，第一个是 hero；每个都说明它在与什么比较。",
+    "pt": "<1>Os números.</1> Três <2>StatTile</2> em um <3>Grid</3>, o primeiro como hero; cada um diz com o que é comparado."
+  },
+  "<1>The charts.</1> Each in a <2>Panel</2> with a title: <3>LineChart</3> for three series over time, <4>SunburstChart</4> for parts of a whole, <5>ColumnChart</5> for one count a day.": {
+    "ja": "<1>チャート。</1>それぞれタイトル付きの <2>Panel</2> に入れます。時間に沿った 3 つの系列には <3>LineChart</3>、全体に対する部分には <4>SunburstChart</4>、1 日ごとの件数には <5>ColumnChart</5> です。",
+    "tr": "<1>Grafikler.</1> Her biri başlıklı bir <2>Panel</2> içinde: zaman içinde üç seri için <3>LineChart</3>, bir bütünün parçaları için <4>SunburstChart</4>, günde bir sayım için <5>ColumnChart</5>.",
+    "ru": "<1>Графики.</1> Каждый в <2>Panel</2> с заголовком: <3>LineChart</3> для трёх рядов во времени, <4>SunburstChart</4> для частей целого, <5>ColumnChart</5> для одного значения в день.",
+    "zh": "<1>图表。</1>每个都放在带标题的 <2>Panel</2> 中：<3>LineChart</3> 用于随时间变化的三个系列，<4>SunburstChart</4> 用于整体的各个部分，<5>ColumnChart</5> 用于每天一个计数。",
+    "pt": "<1>Os gráficos.</1> Cada um em um <2>Panel</2> com título: <3>LineChart</3> para três séries ao longo do tempo, <4>SunburstChart</4> para partes de um todo, <5>ColumnChart</5> para uma contagem por dia."
+  },
+  "<1>The to-do list.</1> <2>Progress</2> in its three sizes, <3>Checkbox</3>es, and <4>Tag</4>s in the four tones.": {
+    "ja": "<1>To-Do リスト。</1>3 つのサイズの <2>Progress</2>、<3>Checkbox</3>、そして 4 つのトーンの <4>Tag</4> です。",
+    "tr": "<1>Yapılacaklar listesi.</1> Üç boyutuyla <2>Progress</2>, <3>Checkbox</3> ögeleri ve dört tondaki <4>Tag</4> ögeleri.",
+    "ru": "<1>Список дел.</1> <2>Progress</2> в трёх размерах, несколько <3>Checkbox</3> и <4>Tag</4> в четырёх тонах.",
+    "zh": "<1>待办清单。</1>三种尺寸的 <2>Progress</2>、若干 <3>Checkbox</3>，以及四种色调的 <4>Tag</4>。",
+    "pt": "<1>A lista de tarefas.</1> <2>Progress</2> em seus três tamanhos, <3>Checkbox</3> e <4>Tag</4> nos quatro tons."
+  },
+  "One Height in a Row": {
+    "ja": "1 行に 1 つの高さ",
+    "tr": "Bir Sırada Tek Yükseklik",
+    "ru": "Одна высота в ряду",
+    "zh": "一排一个高度",
+    "pt": "Uma Altura por Fileira"
+  },
+  "Everything in the row of tools is 40 tall: the field, the Select, More and New Report. A Select is 32 unless it is told <1>size=\"medium\"</1>, and beside a field of 40 it looks wrong: two heights in one row. The same row, on its own, is on <2>Select</2>, under In a Row of Fields and Buttons.": {
+    "ja": "ツールの行にあるものはすべて高さ 40 です。フィールド、Select、More、New Report がそうです。Select は <1>size=\"medium\"</1> を指定しないかぎり 32 で、高さ 40 のフィールドの隣では不自然に見えます。1 行に 2 つの高さがあるからです。同じ行だけを取り出したものが <2>Select</2> の「フィールドとボタンの並びの中で」にあります。",
+    "tr": "Araç sırasındaki her şey 40 yüksekliğindedir: alan, Select, More ve New Report. Bir Select, <1>size=\"medium\"</1> verilmedikçe 32'dir ve 40'lık bir alanın yanında yanlış görünür: tek sırada iki yükseklik. Aynı sıra, tek başına, <2>Select</2> sayfasında, Alanlar ve Düğmeler Sırasında başlığı altındadır.",
+    "ru": "Всё в ряду инструментов высотой 40: поле, Select, More и New Report. Select имеет высоту 32, если ему не задан <1>size=\"medium\"</1>, и рядом с полем в 40 он смотрится неверно: две высоты в одном ряду. Тот же ряд отдельно показан на странице <2>Select</2>, в разделе «В ряду полей и кнопок».",
+    "zh": "这排工具里的一切都高 40：输入框、Select、More 和 New Report。Select 除非指定 <1>size=\"medium\"</1>，否则高 32，放在高 40 的输入框旁边就显得不对：一排里有两种高度。同样的一排单独放在 <2>Select</2> 页面的“在一排输入框和按钮中”一节。",
+    "pt": "Tudo na fileira de ferramentas tem 40 de altura: o campo, o Select, More e New Report. Um Select tem 32 a menos que receba <1>size=\"medium\"</1>, e ao lado de um campo de 40 fica errado: duas alturas em uma fileira. A mesma fileira, sozinha, está em <2>Select</2>, em Em uma Fileira de Campos e Botões."
+  },
+  "On a Phone": {
+    "ja": "スマートフォンでは",
+    "tr": "Telefonda",
+    "ru": "На телефоне",
+    "zh": "在手机上",
+    "pt": "No Telefone"
+  },
+  "One column: the side menu first, then the title, and the tools wrap onto as many lines as they need. The figures stack, and the two panels side by side become one under the other. Nothing scrolls sideways.": {
+    "ja": "1 列になります。まずサイドメニュー、次にタイトルが来て、ツールは必要なだけの行に折り返します。数値は縦に積み重なり、横に並んでいた 2 つのパネルは上下に並びます。横にスクロールするものはありません。",
+    "tr": "Tek sütun: önce yan menü, sonra başlık; araçlar da gerektiği kadar satıra kayar. Rakamlar üst üste dizilir, yan yana duran iki panel alt alta gelir. Hiçbir şey yana kaymaz.",
+    "ru": "Одна колонка: сначала боковое меню, затем заголовок, а инструменты переносятся на столько строк, сколько им нужно. Показатели выстраиваются друг под другом, а две панели, стоявшие рядом, становятся одна под другой. Ничего не прокручивается вбок.",
+    "zh": "一列：先是侧边菜单，然后是标题，工具按需要折成多行。数字上下堆叠，并排的两个面板变成上下排列。没有任何内容需要横向滚动。",
+    "pt": "Uma coluna: primeiro o menu lateral, depois o título, e as ferramentas quebram em quantas linhas precisarem. Os números se empilham, e os dois painéis lado a lado ficam um embaixo do outro. Nada rola para os lados."
+  }
+}

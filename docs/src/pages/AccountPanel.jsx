@@ -2,6 +2,8 @@ import React from 'react';
 import { Avatar, Button, Icon, Modal, OptionCard, Progress, Tag, TextField, ThemeSwatch } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './Patterns.scss';
 import './AccountPanel.scss';
@@ -235,90 +237,90 @@ function AccountPanel({ user, used, limit, open, onClose, onSignOut }) {
 export default function AccountPanelPage() {
   return (
     <div className="dx-page gd ap">
-      <h1 className="dx-page-title">Account Panel</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Account Panel') }</h1>
+      <p className="dx-lede"><T>
         Everything about a signed-in person&apos;s account in one panel, in the order they need it: who they are, what
         they use, how it looks, what&apos;s coming, then the ways out, from the one that loses nothing to the one that
         loses everything. From WordMe.sh&apos;s account panel.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Try It</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Try It</T></h2>
+      <p className="gd-p"><T>
         Everything works and nothing is kept: pick a theme and the panel turns into it, join the list, open Change
         Password or Delete Account and back out with Keep It. <strong>Open the Panel</strong> opens it as an app does, in
         a <a href={ href('Components', 'Modal') }>Modal</a>: it grows in from 60% of its size, starting 40% of its
         height lower, as every NURVUS Modal does. Under it, the same panel in the page, to read.
-      </p>
+      </T></p>
       <div className="ap-open"><OpenAccountPanel id="ap-open" /></div>
       <AccountPanel id="ap-try" />
 
-      <h2 className="gd-h2">The Order, Top to Bottom</h2>
+      <h2 className="gd-h2"><T>The Order, Top to Bottom</T></h2>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>Section</th><th>What it holds</th><th>Why there</th></tr></thead>
+          <thead><tr><th>{ tx('Section') }</th><th>{ tx('What it holds') }</th><th>{ tx('Why there') }</th></tr></thead>
           <tbody>
             { ORDER.map(([part, what, why]) => (
-              <tr key={ part }><td><strong>{ part }</strong></td><td className="gd-value">{ what }</td><td className="gd-use">{ why }</td></tr>
+              <tr key={ part }><td><strong>{ tx(part) }</strong></td><td className="gd-value">{ tx(what) }</td><td className="gd-use">{ tx(why) }</td></tr>
             )) }
           </tbody>
         </table>
       </div>
 
-      <h2 className="gd-h2">When to Use It</h2>
+      <h2 className="gd-h2"><T>When to Use It</T></h2>
       <ul className="gd-list">
-        <li><strong>An app with accounts and a handful of settings.</strong> Opened from the person&apos;s picture at the top right; one panel, no tabs, so nothing is hidden behind a click.</li>
-        <li><strong>Up to six or seven sections.</strong> Each a subject with its own heading, so the panel can be scanned by its headings alone.</li>
+        <li><T><strong>An app with accounts and a handful of settings.</strong> Opened from the person&apos;s picture at the top right; one panel, no tabs, so nothing is hidden behind a click.</T></li>
+        <li><T><strong>Up to six or seven sections.</strong> Each a subject with its own heading, so the panel can be scanned by its headings alone.</T></li>
       </ul>
 
-      <h2 className="gd-h2">When Not To</h2>
+      <h2 className="gd-h2"><T>When Not To</T></h2>
       <ul className="gd-list">
-        <li><strong>Many settings.</strong> Past a screen and a half, make a settings page with a contents list (a Sidebar), and keep the panel for who, storage and Sign Out.</li>
-        <li><strong>A team&apos;s settings.</strong> Members, billing and roles belong to the team, not to the person: their own page.</li>
-        <li><strong>Anything that acts at once and can&apos;t be undone.</strong> Delete Account opens its own confirm in place, with the password; it never deletes on the first press.</li>
+        <li><T><strong>Many settings.</strong> Past a screen and a half, make a settings page with a contents list (a Sidebar), and keep the panel for who, storage and Sign Out.</T></li>
+        <li><T><strong>A team&apos;s settings.</strong> Members, billing and roles belong to the team, not to the person: their own page.</T></li>
+        <li><T><strong>Anything that acts at once and can&apos;t be undone.</strong> Delete Account opens its own confirm in place, with the password; it never deletes on the first press.</T></li>
       </ul>
 
-      <h2 className="gd-h2">The Words in It</h2>
+      <h2 className="gd-h2"><T>The Words in It</T></h2>
       <ul className="gd-list">
-        <li><strong>Under each action, what happens.</strong> One sentence, muted: &ldquo;Your notes stay on the server; this device&apos;s copy is removed.&rdquo;</li>
-        <li><strong>No three dots on a label.</strong> Change Password and Delete Account open a form in place, and say so with their words alone (<a href={ href('Patterns', 'Writing') }>Writing</a>); Sign Out acts at once (and asks only when something would be lost).</li>
-        <li><strong>The confirm names what goes.</strong> &ldquo;Delete your account?&rdquo;, then Delete My Account and Keep My Account (<a href={ href('Patterns', 'Writing') }>Writing</a>).</li>
-        <li><strong>After it, what happened and what didn&apos;t.</strong> &ldquo;Password changed. This device stays signed in; your other devices are signed out.&rdquo;</li>
-        <li><strong>What isn&apos;t ready says so.</strong> A Coming soon tag on the heading, the plan in a sentence, and one way to be told.</li>
+        <li><T><strong>Under each action, what happens.</strong> One sentence, muted: &ldquo;Your notes stay on the server; this device&apos;s copy is removed.&rdquo;</T></li>
+        <li><T><strong>No three dots on a label.</strong> Change Password and Delete Account open a form in place, and say so with their words alone (<a href={ href('Patterns', 'Writing') }>Writing</a>); Sign Out acts at once (and asks only when something would be lost).</T></li>
+        <li><T><strong>The confirm names what goes.</strong> &ldquo;Delete your account?&rdquo;, then Delete My Account and Keep My Account (<a href={ href('Patterns', 'Writing') }>Writing</a>).</T></li>
+        <li><T><strong>After it, what happened and what didn&apos;t.</strong> &ldquo;Password changed. This device stays signed in; your other devices are signed out.&rdquo;</T></li>
+        <li><T><strong>What isn&apos;t ready says so.</strong> A Coming soon tag on the heading, the plan in a sentence, and one way to be told.</T></li>
       </ul>
 
-      <h2 className="gd-h2">Measurements</h2>
+      <h2 className="gd-h2"><T>Measurements</T></h2>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>Part</th><th>Value</th><th>Why</th></tr></thead>
+          <thead><tr><th>{ tx('Part') }</th><th>{ tx('Value') }</th><th>{ tx('Why') }</th></tr></thead>
           <tbody>
             { MEASURES.map(([part, value, why]) => (
-              <tr key={ part }><td><strong>{ part }</strong></td><td className="gd-value">{ value }</td><td className="gd-use">{ why }</td></tr>
+              <tr key={ part }><td><strong>{ tx(part) }</strong></td><td className="gd-value">{ tx(value) }</td><td className="gd-use">{ tx(why) }</td></tr>
             )) }
           </tbody>
         </table>
       </div>
 
-      <h2 className="gd-h2">In a Light and a Dark Theme</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>In a Light and a Dark Theme</T></h2>
+      <p className="gd-p"><T>
         The same panel on an Apollo White page and a Tokyo Neon one, with Delete Account open in the dark one. Each
         swatch keeps its own theme&apos;s colors; everything else follows the page.
-      </p>
+      </T></p>
       <div className="ap-both">
-        <figure className="ap-figure"><figcaption>Apollo White (light)</figcaption><AccountPanel id="ap-light" stage="apollo-white" /></figure>
-        <figure className="ap-figure"><figcaption>Tokyo Neon (dark), Delete Account open</figcaption><AccountPanel id="ap-dark" stage="tokyo-neon" open="delete" /></figure>
+        <figure className="ap-figure"><figcaption><T>Apollo White (light)</T></figcaption><AccountPanel id="ap-light" stage="apollo-white" /></figure>
+        <figure className="ap-figure"><figcaption><T>Tokyo Neon (dark), Delete Account open</T></figcaption><AccountPanel id="ap-dark" stage="tokyo-neon" open="delete" /></figure>
       </div>
 
-      <h2 className="gd-h2">Keyboard and Screen Readers</h2>
+      <h2 className="gd-h2"><T>Keyboard and Screen Readers</T></h2>
       <ul className="gd-list">
-        <li><strong>A dialog named by the address.</strong> <code>role=&quot;dialog&quot;</code> with <code>aria-labelledby</code> on the address; Escape and Close shut it, and focus goes back to the picture that opened it.</li>
-        <li><strong>Each section named.</strong> <code>&lt;section aria-labelledby&gt;</code> on its heading, or <code>aria-label</code> where the button is the heading (Sign Out, Password, Delete Account), so screen readers can jump section to section and hear &ldquo;Storage, region&rdquo;.</li>
-        <li><strong>The bar says its amount.</strong> Progress with its label hidden and the amount as its value: &ldquo;Storage used, 38 MB of 100 MB&rdquo;.</li>
-        <li><strong>What happened is said.</strong> The line after an action is <code>role=&quot;status&quot;</code>; a field&apos;s error is tied to its field.</li>
-        <li><strong>Passwords fill in.</strong> <code>autocomplete=&quot;current-password&quot;</code> and <code>&quot;new-password&quot;</code>, so a password manager offers the saved one and saves the new one.</li>
+        <li><T><strong>A dialog named by the address.</strong> <code>role=&quot;dialog&quot;</code> with <code>aria-labelledby</code> on the address; Escape and Close shut it, and focus goes back to the picture that opened it.</T></li>
+        <li><T><strong>Each section named.</strong> <code>&lt;section aria-labelledby&gt;</code> on its heading, or <code>aria-label</code> where the button is the heading (Sign Out, Password, Delete Account), so screen readers can jump section to section and hear &ldquo;Storage, region&rdquo;.</T></li>
+        <li><T><strong>The bar says its amount.</strong> Progress with its label hidden and the amount as its value: &ldquo;Storage used, 38 MB of 100 MB&rdquo;.</T></li>
+        <li><T><strong>What happened is said.</strong> The line after an action is <code>role=&quot;status&quot;</code>; a field&apos;s error is tied to its field.</T></li>
+        <li><T><strong>Passwords fill in.</strong> <code>autocomplete=&quot;current-password&quot;</code> and <code>&quot;new-password&quot;</code>, so a password manager offers the saved one and saves the new one.</T></li>
       </ul>
 
-      <h2 className="gd-h2">How to Build It</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>How to Build It</T></h2>
+      <p className="gd-p"><T>
         From NURVUS&apos;s parts: <a href={ href('Components', 'Avatar') }>Avatar</a>,{ ' ' }
         <a href={ href('Components', 'Progress') }>Progress</a>, <a href={ href('Components', 'Tag') }>Tag</a>,{ ' ' }
         <a href={ href('Components', 'Button') }>Button</a> and <a href={ href('Components', 'TextField') }>TextField</a>;
@@ -327,7 +329,7 @@ export default function AccountPanelPage() {
         on a phone the Modal takes the screen&apos;s width, 16 from each edge (or put it in a{ ' ' }
         <a href={ href('Components', 'Sheet') }>Sheet</a> there, rising from the foot). It has no <code>footer</code>: a
         panel of settings has no one action, so each form keeps its two buttons in its own section. React:
-      </p>
+      </T></p>
       <Example owner="Guide" code={ REACT } mode="static" lang="jsx" />
     </div>
   );

@@ -1,0 +1,647 @@
+{
+  "@page": "Patterns/Actions",
+  "Where": {
+    "ja": "場所",
+    "tr": "Nerede",
+    "ru": "Где",
+    "zh": "位置",
+    "pt": "Onde"
+  },
+  "Was": {
+    "ja": "以前",
+    "tr": "Önce",
+    "ru": "Было",
+    "zh": "之前",
+    "pt": "Antes"
+  },
+  "Now": {
+    "ja": "現在",
+    "tr": "Şimdi",
+    "ru": "Стало",
+    "zh": "现在",
+    "pt": "Agora"
+  },
+  "NURVUS’s Sheet, from the foot": {
+    "ja": "NURVUS の Sheet（下端から出るもの）",
+    "tr": "NURVUS'un Sheet'i, alt kenardan",
+    "ru": "Sheet в NURVUS, от нижнего края",
+    "zh": "NURVUS 的 Sheet（从底部升起）",
+    "pt": "O Sheet do NURVUS, vindo da base"
+  },
+  "had no Close: only Esc and a click behind it, which nobody sees, and a phone has neither.": {
+    "ja": "Close がありませんでした。あったのは Esc と背後のクリックだけで、どちらも目に見えず、スマートフォンにはどちらもありません。",
+    "tr": "Close'u yoktu: yalnızca Esc ve arkasına tıklamak vardı; bunları kimse görmez, telefonda ise ikisi de yoktur.",
+    "ru": "не имела Close: только Esc и щелчок позади неё, которых никто не видит, а на телефоне нет ни того, ни другого.",
+    "zh": "没有 Close：只有 Esc 和点击后面的页面，这两种方式谁也看不见，手机上更是两者都没有。",
+    "pt": "não tinha Close: só Esc e um clique atrás dele, que ninguém vê, e um telefone não tem nenhum dos dois."
+  },
+  "A Close beside its title on every sheet that has one, as the side sheet and Modal had (rule 8). FieldRun’s Sheet the same.": {
+    "ja": "タイトルのあるすべてのシートで、タイトルの横に Close を置きます。サイドシートと Modal がそうだったのと同じです（ルール 8）。FieldRun の Sheet も同じです。",
+    "tr": "Başlığı olan her sheet'te başlığın yanında bir Close; yan sheet'te ve Modal'da olduğu gibi (kural 8). FieldRun'ın Sheet'i de aynı.",
+    "ru": "Close рядом с заголовком на каждой шторке, у которой он есть, как уже было у боковой шторки и Modal (правило 8). У Sheet в FieldRun так же.",
+    "zh": "每个有标题的 Sheet 都在标题旁放一个 Close，与侧边 Sheet 和 Modal 原有的做法一致（规则 8）。FieldRun 的 Sheet 也一样。",
+    "pt": "Um Close ao lado do título em todo sheet que tem título, como o sheet lateral e o Modal já tinham (regra 8). O Sheet do FieldRun, igual."
+  },
+  "FieldRun’s run page, its foot bar": {
+    "ja": "FieldRun のランのページ、下端のバー",
+    "tr": "FieldRun'ın run sayfası, alt çubuğu",
+    "ru": "Страница выезда в FieldRun, нижняя панель",
+    "zh": "FieldRun 的任务页面，底部栏",
+    "pt": "A página do run no FieldRun, a barra da base"
+  },
+  "had Finish Run 48 tall, Remind All 32 and Request Changes 40 in one row (rule 7).": {
+    "ja": "1 つの行に、高さ 48 の Finish Run、32 の Remind All、40 の Request Changes が並んでいました（ルール 7）。",
+    "tr": "tek satırda 48 yüksekliğinde Finish Run, 32'lik Remind All ve 40'lık Request Changes vardı (kural 7).",
+    "ru": "в одном ряду стояли Finish Run высотой 48, Remind All — 32 и Request Changes — 40 (правило 7).",
+    "zh": "同一行里有高 48 的 Finish Run、高 32 的 Remind All 和高 40 的 Request Changes（规则 7）。",
+    "pt": "tinha Finish Run com 48 de altura, Remind All com 32 e Request Changes com 40 em uma só linha (regra 7)."
+  },
+  "All three 40, the size of the page’s other main buttons.": {
+    "ja": "3 つとも 40。このページのほかの主要なボタンと同じサイズです。",
+    "tr": "Üçü de 40; sayfanın öteki ana düğmelerinin boyutu.",
+    "ru": "Все три — 40, как остальные основные кнопки страницы.",
+    "zh": "三个都是 40，与页面上其他主要按钮的尺寸相同。",
+    "pt": "Os três com 40, o tamanho dos outros botões principais da página."
+  },
+  "FieldRun’s template editor": {
+    "ja": "FieldRun のテンプレートエディター",
+    "tr": "FieldRun'ın şablon düzenleyicisi",
+    "ru": "Редактор шаблонов в FieldRun",
+    "zh": "FieldRun 的模板编辑器",
+    "pt": "O editor de modelos do FieldRun"
+  },
+  "had Remove Template, then Save Changes, and on a phone Remove on top.": {
+    "ja": "Remove Template、次に Save Changes の順で、スマートフォンでは Remove が一番上でした。",
+    "tr": "önce Remove Template, sonra Save Changes vardı; telefonda Remove en üstteydi.",
+    "ru": "сначала шла Remove Template, затем Save Changes, а на телефоне Remove была сверху.",
+    "zh": "先是 Remove Template，然后是 Save Changes；在手机上 Remove 在最上面。",
+    "pt": "tinha Remove Template, depois Save Changes, e no telefone Remove ficava em cima."
+  },
+  "Save Changes, then Remove Template; on a phone, Save on top.": {
+    "ja": "Save Changes、次に Remove Template。スマートフォンでは Save が一番上です。",
+    "tr": "Save Changes, sonra Remove Template; telefonda Save en üstte.",
+    "ru": "Save Changes, затем Remove Template; на телефоне Save сверху.",
+    "zh": "先是 Save Changes，然后是 Remove Template；在手机上 Save 在最上面。",
+    "pt": "Save Changes, depois Remove Template; no telefone, Save em cima."
+  },
+  "Its Remove Template": {
+    "ja": "その Remove Template",
+    "tr": "Onun Remove Template'i",
+    "ru": "Его Remove Template",
+    "zh": "它的 Remove Template",
+    "pt": "O Remove Template dele"
+  },
+  "was a ghost button, words with no box, beside a filled Save.": {
+    "ja": "ghost ボタン、つまりボックスのない文字だけのボタンが、塗りつぶしの Save の横にありました。",
+    "tr": "dolu bir Save'in yanında, kutusu olmayan sözcüklerden ibaret bir ghost düğmeydi.",
+    "ru": "была кнопкой ghost, словами без рамки, рядом с залитой Save.",
+    "zh": "是一个 ghost 按钮，只有文字没有方框，旁边却是填充的 Save。",
+    "pt": "era um botão ghost, palavras sem caixa, ao lado de um Save preenchido."
+  },
+  "A secondary button, a box of its own at Save’s height.": {
+    "ja": "secondary ボタン。Save と同じ高さの、自分のボックスを持ちます。",
+    "tr": "Bir secondary düğme; Save'in yüksekliğinde, kendi kutusu olan.",
+    "ru": "Кнопка secondary, со своей рамкой, высотой как Save.",
+    "zh": "一个 secondary 按钮，有自己的方框，与 Save 同高。",
+    "pt": "Um botão secondary, com caixa própria, na altura do Save."
+  },
+  "Its confirm": {
+    "ja": "その確認",
+    "tr": "Onun onay sorusu",
+    "ru": "Его запрос подтверждения",
+    "zh": "它的确认提示",
+    "pt": "A confirmação dele"
+  },
+  "had Keep It, then the red Remove Template.": {
+    "ja": "Keep It、次に赤い Remove Template の順でした。",
+    "tr": "önce Keep It, sonra kırmızı Remove Template vardı.",
+    "ru": "сначала шла Keep It, затем красная Remove Template.",
+    "zh": "先是 Keep It，然后是红色的 Remove Template。",
+    "pt": "tinha Keep It, depois o Remove Template vermelho."
+  },
+  "The red Remove Template, then Keep It, the same size.": {
+    "ja": "赤い Remove Template、次に Keep It。同じサイズです。",
+    "tr": "Kırmızı Remove Template, sonra Keep It; aynı boyutta.",
+    "ru": "Красная Remove Template, затем Keep It, того же размера.",
+    "zh": "先是红色的 Remove Template，然后是 Keep It，尺寸相同。",
+    "pt": "O Remove Template vermelho, depois Keep It, do mesmo tamanho."
+  },
+  "NURVUS’s own Sheet example": {
+    "ja": "NURVUS 自身の Sheet の例",
+    "tr": "NURVUS'un kendi Sheet örneği",
+    "ru": "Собственный пример Sheet в NURVUS",
+    "zh": "NURVUS 自己的 Sheet 示例",
+    "pt": "O exemplo de Sheet do próprio NURVUS"
+  },
+  "had Cancel, then Send to the Runner.": {
+    "ja": "Cancel、次に Send to the Runner の順でした。",
+    "tr": "önce Cancel, sonra Send to the Runner vardı.",
+    "ru": "сначала шла Cancel, затем Send to the Runner.",
+    "zh": "先是 Cancel，然后是 Send to the Runner。",
+    "pt": "tinha Cancel, depois Send to the Runner."
+  },
+  "Send to the Runner, then Cancel, secondary.": {
+    "ja": "Send to the Runner、次に secondary の Cancel。",
+    "tr": "Send to the Runner, sonra secondary olarak Cancel.",
+    "ru": "Send to the Runner, затем Cancel, secondary.",
+    "zh": "先是 Send to the Runner，然后是 secondary 的 Cancel。",
+    "pt": "Send to the Runner, depois Cancel, secondary."
+  },
+  "FieldRun’s profile photo and company logo": {
+    "ja": "FieldRun のプロフィール写真と会社ロゴ",
+    "tr": "FieldRun'ın profil fotoğrafı ve şirket logosu",
+    "ru": "Фото профиля и логотип компании в FieldRun",
+    "zh": "FieldRun 的个人头像和公司徽标",
+    "pt": "A foto de perfil e o logotipo da empresa no FieldRun"
+  },
+  "had Change Photo, then a red ghost Remove: red words with no box.": {
+    "ja": "Change Photo、次に赤い ghost の Remove がありました。ボックスのない赤い文字です。",
+    "tr": "önce Change Photo, sonra kırmızı bir ghost Remove vardı: kutusu olmayan kırmızı sözcükler.",
+    "ru": "сначала шла Change Photo, затем красная ghost-кнопка Remove: красные слова без рамки.",
+    "zh": "先是 Change Photo，然后是红色的 ghost Remove：没有方框的红字。",
+    "pt": "tinha Change Photo, depois um Remove ghost vermelho: palavras vermelhas sem caixa."
+  },
+  "Change Photo stays secondary; Remove is the filled red button, and still asks.": {
+    "ja": "Change Photo は secondary のまま。Remove は塗りつぶしの赤いボタンで、これまでどおり確認します。",
+    "tr": "Change Photo secondary kalır; Remove dolu kırmızı düğmedir ve yine sorar.",
+    "ru": "Change Photo остаётся secondary; Remove — залитая красная кнопка, и она по-прежнему спрашивает.",
+    "zh": "Change Photo 仍是 secondary；Remove 是填充的红色按钮，并且仍然会先询问。",
+    "pt": "Change Photo continua secondary; Remove é o botão vermelho preenchido, e ainda pergunta."
+  },
+  "FieldRun’s template editor, again": {
+    "ja": "FieldRun のテンプレートエディター（再び）",
+    "tr": "FieldRun'ın şablon düzenleyicisi, yeniden",
+    "ru": "Редактор шаблонов в FieldRun, ещё раз",
+    "zh": "FieldRun 的模板编辑器（再次）",
+    "pt": "O editor de modelos do FieldRun, de novo"
+  },
+  "had Save Changes, then a secondary Remove Template, and no way out but the back arrow.": {
+    "ja": "Save Changes、次に secondary の Remove Template があり、出口は戻る矢印しかありませんでした。",
+    "tr": "önce Save Changes, sonra secondary bir Remove Template vardı; geri okundan başka çıkış yolu yoktu.",
+    "ru": "сначала шла Save Changes, затем secondary-кнопка Remove Template, а выхода, кроме стрелки «назад», не было.",
+    "zh": "先是 Save Changes，然后是 secondary 的 Remove Template，除了返回箭头之外没有退路。",
+    "pt": "tinha Save Changes, depois um Remove Template secondary, e nenhuma saída além da seta de voltar."
+  },
+  "Save Changes, Cancel, then the red Remove Template.": {
+    "ja": "Save Changes、Cancel、次に赤い Remove Template。",
+    "tr": "Save Changes, Cancel, sonra kırmızı Remove Template.",
+    "ru": "Save Changes, Cancel, затем красная Remove Template.",
+    "zh": "Save Changes、Cancel，然后是红色的 Remove Template。",
+    "pt": "Save Changes, Cancel, depois o Remove Template vermelho."
+  },
+  "FieldRun’s sheets and forms": {
+    "ja": "FieldRun のシートとフォーム",
+    "tr": "FieldRun'ın sheet'leri ve formları",
+    "ru": "Шторки и формы в FieldRun",
+    "zh": "FieldRun 的 Sheet 和表单",
+    "pt": "Os sheets e formulários do FieldRun"
+  },
+  "ended with a ghost Cancel: words with no box under a filled action (Company details, Send This Run).": {
+    "ja": "ghost の Cancel で終わっていました。塗りつぶしのアクションの下に、ボックスのない文字だけがありました（Company details、Send This Run）。",
+    "tr": "bir ghost Cancel ile bitiyordu: dolu bir eylemin altında kutusu olmayan sözcükler (Company details, Send This Run).",
+    "ru": "заканчивались ghost-кнопкой Cancel: слова без рамки под залитым действием (Company details, Send This Run).",
+    "zh": "以一个 ghost 的 Cancel 结尾：填充的操作按钮下面只有没有方框的文字（Company details、Send This Run）。",
+    "pt": "terminavam com um Cancel ghost: palavras sem caixa sob uma ação preenchida (Company details, Send This Run)."
+  },
+  "Cancel is secondary, a box at the action’s size, as Keep It is.": {
+    "ja": "Cancel は secondary で、アクションと同じサイズのボックスを持ちます。Keep It と同じです。",
+    "tr": "Cancel secondary'dir; eylemin boyutunda bir kutu, Keep It gibi.",
+    "ru": "Cancel — secondary, с рамкой размером с действие, как Keep It.",
+    "zh": "Cancel 是 secondary，有一个与操作按钮同尺寸的方框，与 Keep It 一样。",
+    "pt": "Cancel é secondary, uma caixa do tamanho da ação, como Keep It."
+  },
+  "Every row, NURVUS’s and FieldRun’s": {
+    "ja": "NURVUS と FieldRun のすべての行",
+    "tr": "NURVUS'un ve FieldRun'ın her satırı",
+    "ru": "Каждый ряд, и в NURVUS, и в FieldRun",
+    "zh": "NURVUS 和 FieldRun 的每一行",
+    "pt": "Todas as linhas, do NURVUS e do FieldRun"
+  },
+  "put the action first: Save Changes, then Cancel; a confirm’s go-ahead, then Keep It.": {
+    "ja": "アクションを先に置いていました。Save Changes、次に Cancel。確認では実行ボタン、次に Keep It でした。",
+    "tr": "eylemi başa koyuyordu: Save Changes, sonra Cancel; onay sorusunda onay düğmesi, sonra Keep It.",
+    "ru": "ставил действие первым: Save Changes, затем Cancel; в запросе подтверждения — кнопка подтверждения, затем Keep It.",
+    "zh": "把操作放在前面：先是 Save Changes，然后是 Cancel；确认提示里先是确认按钮，然后是 Keep It。",
+    "pt": "punham a ação primeiro: Save Changes, depois Cancel; na confirmação, o botão de confirmação, depois Keep It."
+  },
+  "The way out first, the action at the right edge, as Apple and Material order a row. FieldRun’s rows follow one at a time.": {
+    "ja": "出口が先、アクションは右端。Apple と Material が行を並べる順序です。FieldRun の行は 1 つずつこれに合わせていきます。",
+    "tr": "Önce çıkış yolu, eylem sağ kenarda; Apple ve Material bir satırı böyle sıralar. FieldRun'ın satırları buna birer birer uyar.",
+    "ru": "Сначала выход, действие у правого края, как упорядочивают ряд Apple и Material. Ряды FieldRun переходят на это по одному.",
+    "zh": "退路在前，操作在右边缘，与 Apple 和 Material 排列一行的顺序一致。FieldRun 的各行会逐一跟进。",
+    "pt": "A saída primeiro, a ação na borda direita, como Apple e Material ordenam uma linha. As linhas do FieldRun seguem uma de cada vez."
+  },
+  "FieldRun’s confirms (Remove File and nine more)": {
+    "ja": "FieldRun の確認（Remove File とほか 9 つ）",
+    "tr": "FieldRun'ın onay soruları (Remove File ve dokuz tane daha)",
+    "ru": "Запросы подтверждения в FieldRun (Remove File и ещё девять)",
+    "zh": "FieldRun 的确认提示（Remove File 及另外九个）",
+    "pt": "As confirmações do FieldRun (Remove File e mais nove)"
+  },
+  "stacked the red go-ahead on top and Keep under it on a phone, as rule 4 then said.": {
+    "ja": "スマートフォンでは、赤い実行ボタンを上に、Keep をその下に積んでいました。当時のルール 4 のとおりです。",
+    "tr": "telefonda kırmızı onay düğmesini üste, Keep'i altına diziyordu; kural 4 o zaman böyle diyordu.",
+    "ru": "на телефоне ставили красную кнопку подтверждения сверху, а Keep под ней, как тогда требовало правило 4.",
+    "zh": "在手机上把红色的确认按钮叠在上面、Keep 放在下面，这是规则 4 当时的说法。",
+    "pt": "empilhavam o botão vermelho de confirmação em cima e Keep embaixo no telefone, como a regra 4 dizia então."
+  },
+  "Keep, then the red go-ahead, in one row at the sheet’s foot, as Cancel | Save Details.": {
+    "ja": "Keep、次に赤い実行ボタン。シートの下端で 1 行に並べます。Cancel | Save Details と同じです。",
+    "tr": "Keep, sonra kırmızı onay düğmesi; sheet'in alt kenarında tek satırda, Cancel | Save Details gibi.",
+    "ru": "Keep, затем красная кнопка подтверждения, в один ряд у нижнего края шторки, как Cancel | Save Details.",
+    "zh": "先是 Keep，然后是红色的确认按钮，在 Sheet 底部排成一行，与 Cancel | Save Details 一样。",
+    "pt": "Keep, depois o botão vermelho de confirmação, em uma linha na base do sheet, como Cancel | Save Details."
+  },
+  "FieldRun’s Edit Details": {
+    "ja": "FieldRun の Edit Details",
+    "tr": "FieldRun'ın Edit Details'i",
+    "ru": "Edit Details в FieldRun",
+    "zh": "FieldRun 的 Edit Details",
+    "pt": "O Edit Details do FieldRun"
+  },
+  "had Save Details in the middle of the sheet and Done at its end, and the sheet’s 48 under its content sat outside what scrolls, cutting the last row off.": {
+    "ja": "Save Details がシートの途中に、Done が末尾にあり、コンテンツの下にあるシートの 48 がスクロール領域の外にあったため、最後の行が切れていました。",
+    "tr": "Save Details sheet'in ortasında, Done sonundaydı; sheet'in içeriğinin altındaki 48'i kaydırılan alanın dışında kalıyor, son satırı kesiyordu.",
+    "ru": "Save Details стояла посреди шторки, а Done в её конце, и 48 под содержимым шторки оказывались вне прокручиваемой области, обрезая последнюю строку.",
+    "zh": "Save Details 在 Sheet 中间，Done 在末尾，而 Sheet 内容下方的 48 落在滚动区域之外，把最后一行截断了。",
+    "pt": "tinha Save Details no meio do sheet e Done no fim, e os 48 do sheet sob o conteúdo ficavam fora da área que rola, cortando a última linha."
+  },
+  "Cancel | Save Details in the sheet’s footer, pinned, sharing the width.": {
+    "ja": "Cancel | Save Details をシートのフッターに置き、固定して、幅を分け合います。",
+    "tr": "Cancel | Save Details sheet'in alt bölümünde, sabitlenmiş, genişliği paylaşarak.",
+    "ru": "Cancel | Save Details в футере шторки, закреплены и делят ширину.",
+    "zh": "Cancel | Save Details 放在 Sheet 的页脚里，固定在底部，平分宽度。",
+    "pt": "Cancel | Save Details no rodapé do sheet, fixados, dividindo a largura."
+  },
+  "NURVUS’s Modal and Sheet footers": {
+    "ja": "NURVUS の Modal と Sheet のフッター",
+    "tr": "NURVUS'un Modal ve Sheet alt bölümleri",
+    "ru": "Футеры Modal и Sheet в NURVUS",
+    "zh": "NURVUS 的 Modal 和 Sheet 页脚",
+    "pt": "Os rodapés de Modal e Sheet do NURVUS"
+  },
+  "cut their row into two equal halves whatever the words, so on a phone Create Your Account ran past its half (white words on a white Modal) and React Native cut it to “Create Y…”.": {
+    "ja": "文字の長さにかかわらず行を 2 等分していたため、スマートフォンでは Create Your Account が自分の半分からはみ出し（白い Modal の上に白い文字）、React Native では「Create Y…」と切れていました。",
+    "tr": "sözcükler ne olursa olsun satırı iki eşit yarıya bölüyordu; bu yüzden telefonda Create Your Account kendi yarısından taşıyor (beyaz Modal üzerinde beyaz sözcükler), React Native ise onu “Create Y…” diye kesiyordu.",
+    "ru": "делили ряд на две равные половины, какими бы ни были слова, поэтому на телефоне Create Your Account выходила за свою половину (белые слова на белом Modal), а React Native обрезал её до «Create Y…».",
+    "zh": "不管文字多长都把一行切成相等的两半，所以在手机上 Create Your Account 超出了自己的那一半（白色 Modal 上的白字），React Native 则把它截成了“Create Y…”。",
+    "pt": "cortavam a linha em duas metades iguais, fossem quais fossem as palavras, então no telefone Create Your Account passava da sua metade (palavras brancas em um Modal branco) e o React Native cortava para “Create Y…”."
+  },
+  "Side by side while each fits at its own width, the shorter one taking what is left; otherwise stacked, full width, the action on top and first for Tab too, in React, Respawn and React Native.": {
+    "ja": "それぞれが自分の幅で収まる間は横に並び、短いほうが残りを取ります。収まらなければ全幅で縦に積み、アクションが上で、Tab でも最初になります。React、Respawn、React Native で共通です。",
+    "tr": "Her biri kendi genişliğinde sığdığı sürece yan yana, kısa olan kalan yeri alır; sığmazsa alt alta, tam genişlikte, eylem üstte ve Tab için de ilk sırada; React, Respawn ve React Native'de.",
+    "ru": "Рядом, пока каждая помещается в свою ширину, причём более короткая занимает остаток; иначе друг под другом, во всю ширину, действие сверху и первое для Tab, в React, Respawn и React Native.",
+    "zh": "只要各自按自身宽度放得下就并排，较短的一个占用剩余空间；否则全宽堆叠，操作在上，Tab 也先到它，React、Respawn 和 React Native 中都是如此。",
+    "pt": "Lado a lado enquanto cada um cabe na própria largura, o mais curto ficando com o que sobra; senão empilhados, em largura total, a ação em cima e primeira também para o Tab, em React, Respawn e React Native."
+  },
+  "Where buttons go, in what order, and which kind each is. The kinds themselves are on <1>Button</1> and <2>LinkButton</2>; the words on them are on <3>Writing</3>.": {
+    "ja": "ボタンをどこに、どの順番で置き、それぞれをどの種類にするか。種類そのものは <1>Button</1> と <2>LinkButton</2> に、ボタンに書く言葉は<3>文章</3>にあります。",
+    "tr": "Düğmeler nereye, hangi sırayla konur ve her biri hangi türdendir. Türlerin kendisi <1>Button</1> ve <2>LinkButton</2> sayfalarında; üzerlerindeki sözcükler <3>Yazım</3> sayfasında.",
+    "ru": "Где стоят кнопки, в каком порядке и какого вида каждая. Сами виды описаны на страницах <1>Button</1> и <2>LinkButton</2>; слова на них — на странице <3>Тексты</3>.",
+    "zh": "按钮放在哪里、按什么顺序、每个属于哪一种。种类本身见 <1>Button</1> 和 <2>LinkButton</2>；按钮上的文字见<3>文案</3>。",
+    "pt": "Onde ficam os botões, em que ordem e de que tipo é cada um. Os tipos em si estão em <1>Button</1> e <2>LinkButton</2>; as palavras neles estão em <3>Redação</3>."
+  },
+  "One Primary per View or Section": {
+    "ja": "ビューまたはセクションごとに primary は 1 つ",
+    "tr": "Her Görünümde ya da Bölümde Tek Primary",
+    "ru": "Одна primary на экран или раздел",
+    "zh": "每个视图或分区只有一个 primary",
+    "pt": "Um Primary por Tela ou Seção"
+  },
+  "The filled <1>primary</1> button is the one thing to do next. Everything beside it is <2>secondary</2>, or <3>ghost</3> among words, but a remove, which is red (rule 3). Two blue buttons side by side ask the reader to choose between them. Equal choices with no next thing among them (a sign-in's Continue with Google, Continue with Apple) are each an <4>outline</4>: white with a hairline.": {
+    "ja": "塗りつぶしの <1>primary</1> ボタンは、次にすべきただ 1 つのことです。その横にあるものはすべて <2>secondary</2>、文中では <3>ghost</3> です。ただし削除ボタンは別で、赤にします（ルール 3）。青いボタンが 2 つ並ぶと、読む人にどちらかを選ばせることになります。次にすべきものがその中にない対等な選択肢（サインインの Continue with Google、Continue with Apple）は、それぞれ <4>outline</4> にします。白地にヘアラインです。",
+    "tr": "Dolu <1>primary</1> düğme, sıradaki tek iştir. Yanındaki her şey <2>secondary</2>, sözcükler arasındaysa <3>ghost</3> olur; kaldırma düğmesi dışında, o kırmızıdır (kural 3). Yan yana iki mavi düğme okurdan aralarında seçim yapmasını ister. Aralarında bir sonraki adım bulunmayan eşit seçeneklerin (bir oturum açma ekranındaki Continue with Google, Continue with Apple) her biri <4>outline</4> olur: beyaz, ince çizgili.",
+    "ru": "Залитая кнопка <1>primary</1> — то единственное, что нужно сделать дальше. Всё рядом с ней — <2>secondary</2> или <3>ghost</3> среди слов, кроме кнопки удаления: она красная (правило 3). Две синие кнопки рядом заставляют читателя выбирать между ними. Равные варианты, среди которых нет следующего шага (Continue with Google, Continue with Apple при входе), — каждый <4>outline</4>: белый с тонкой линией.",
+    "zh": "填充的 <1>primary</1> 按钮是接下来要做的那一件事。它旁边的一切都是 <2>secondary</2>，夹在文字中间时用 <3>ghost</3>；移除按钮除外，它是红色的（规则 3）。两个蓝色按钮并排，等于让读者在二者之间做选择。彼此平等、其中没有“下一步”的选项（登录时的 Continue with Google、Continue with Apple）各自用 <4>outline</4>：白底加细线。",
+    "pt": "O botão <1>primary</1> preenchido é a única coisa a fazer em seguida. Tudo ao lado dele é <2>secondary</2>, ou <3>ghost</3> em meio a palavras, menos um botão de remover, que é vermelho (regra 3). Dois botões azuis lado a lado pedem que o leitor escolha entre eles. Escolhas iguais, sem um próximo passo entre elas (Continue with Google, Continue with Apple em um login), são cada uma um <4>outline</4>: branco com uma linha fina."
+  },
+  "The Way Out, Then the Action": {
+    "ja": "出口が先、アクションが後",
+    "tr": "Önce Çıkış Yolu, Sonra Eylem",
+    "ru": "Сначала выход, затем действие",
+    "zh": "退路在前，操作在后",
+    "pt": "A Saída, Depois a Ação"
+  },
+  "In a row, the way out comes first and the button the person came for last, at the right edge, where the eye ends and the thumb rests: Cancel, then Save Changes. It is the platforms' order. Apple: “Cancel buttons are typically on the leading side of a row”; Material: “The confirmation button is always closest to the edge”. On a phone a row of two stays a row while each button has room for its own width, its words and its 16 on each side, with the gap between; otherwise the two stack, full width, 8 apart (<1>Button</1> › Side by Side, or Stacked). When buttons must stack (three of them, or long words), the action is on top and the way out under it, as both platforms stack them.": {
+    "ja": "行の中では、出口が先に来て、その人が目当てにしていたボタンは最後、右端に置きます。視線が行き着き、親指が休む場所です。Cancel、次に Save Changes。これは各プラットフォームの順序です。Apple は「キャンセルボタンは通常、行の先頭側に置く」、Material は「確認ボタンは常に端に最も近い」としています。スマートフォンでは、2 つのボタンの行は、それぞれのボタンに自分の幅（文字と左右の 16）と間のすき間の余裕がある間は行のままです。そうでなければ 2 つは全幅で縦に積まれ、間隔は 8 です（<1>Button</1> › 横並びか、縦積みか）。ボタンを積まなければならないとき（3 つある、または文字が長い）は、アクションが上、出口がその下です。どちらのプラットフォームもそう積みます。",
+    "tr": "Bir satırda çıkış yolu önce gelir, kişinin uğruna geldiği düğme ise sonda, sağ kenarda durur; gözün vardığı ve başparmağın dinlendiği yerde: Cancel, sonra Save Changes. Bu, platformların sırasıdır. Apple: “İptal düğmeleri genellikle satırın baş tarafında yer alır”; Material: “Onay düğmesi her zaman kenara en yakın olandır”. Telefonda iki düğmeli bir satır, her düğmenin kendi genişliğine (sözcükleri ve her yanda 16'sı) ve aradaki boşluğa yeri oldukça satır kalır; yoksa ikisi alt alta, tam genişlikte, 8 arayla dizilir (<1>Button</1> › Yan Yana ya da Alt Alta). Düğmelerin alt alta dizilmesi gerektiğinde (üç tane varsa ya da sözcükler uzunsa) eylem üstte, çıkış yolu altındadır; iki platform da böyle dizer.",
+    "ru": "В ряду выход идёт первым, а кнопка, ради которой человек пришёл, — последней, у правого края, где заканчивает путь взгляд и отдыхает большой палец: Cancel, затем Save Changes. Это порядок платформ. Apple: «Кнопки отмены обычно находятся в начале ряда»; Material: «Кнопка подтверждения всегда ближе всего к краю». На телефоне ряд из двух кнопок остаётся рядом, пока каждой хватает места на собственную ширину (слова и по 16 с каждой стороны) с промежутком между ними; иначе они встают друг под другом, во всю ширину, с промежутком 8 (<1>Button</1> › Рядом или друг под другом). Когда кнопки приходится ставить друг под другом (их три или слова длинные), действие сверху, а выход под ним, как их ставят обе платформы.",
+    "zh": "在一行里，退路排在最前，用户为之而来的那个按钮排在最后，位于右边缘，也就是视线停下、拇指歇息的地方：先 Cancel，再 Save Changes。这是各平台的顺序。Apple：“取消按钮通常位于一行的起始侧”；Material：“确认按钮始终最靠近边缘”。在手机上，只要每个按钮都放得下自身的宽度（文字加两侧各 16）以及中间的间隙，两个按钮的一行就保持为一行；否则两者全宽堆叠，相距 8（<1>Button</1> › 并排或堆叠）。按钮必须堆叠时（有三个，或文字很长），操作在上，退路在下，两个平台都是这样堆叠的。",
+    "pt": "Em uma linha, a saída vem primeiro e o botão que a pessoa veio procurar vem por último, na borda direita, onde o olho termina e o polegar descansa: Cancel, depois Save Changes. É a ordem das plataformas. Apple: “Os botões de cancelar normalmente ficam no lado inicial de uma linha”; Material: “O botão de confirmação é sempre o mais próximo da borda”. Em um telefone, uma linha de dois continua uma linha enquanto cada botão tem espaço para a própria largura, suas palavras e seus 16 de cada lado, com o espaço entre eles; senão os dois se empilham, em largura total, com 8 entre eles (<1>Button</1> › Lado a Lado ou Empilhados). Quando os botões precisam se empilhar (são três, ou as palavras são longas), a ação fica em cima e a saída embaixo, como as duas plataformas os empilham."
+  },
+  "A desk: the way out, then the action at the edge": {
+    "ja": "デスクトップ：出口、次に端のアクション",
+    "tr": "Masaüstü: önce çıkış yolu, sonra kenarda eylem",
+    "ru": "Десктоп: выход, затем действие у края",
+    "zh": "桌面端：先是退路，然后是边缘处的操作",
+    "pt": "Um desktop: a saída, depois a ação na borda"
+  },
+  "A phone: a row of two stays a row": {
+    "ja": "スマートフォン：2 つの行は行のまま",
+    "tr": "Telefon: iki düğmeli satır satır kalır",
+    "ru": "Телефон: ряд из двух остаётся рядом",
+    "zh": "手机：两个按钮的一行仍是一行",
+    "pt": "Um telefone: uma linha de dois continua uma linha"
+  },
+  "A phone, two long ones: the action on top": {
+    "ja": "スマートフォン、長いものが 2 つ：アクションが上",
+    "tr": "Telefon, iki uzun düğme: eylem üstte",
+    "ru": "Телефон, две длинные: действие сверху",
+    "zh": "手机，两个长按钮：操作在上",
+    "pt": "Um telefone, dois longos: a ação em cima"
+  },
+  "A phone, three: the action on top": {
+    "ja": "スマートフォン、3 つ：アクションが上",
+    "tr": "Telefon, üç düğme: eylem üstte",
+    "ru": "Телефон, три: действие сверху",
+    "zh": "手机，三个按钮：操作在上",
+    "pt": "Um telefone, três: a ação em cima"
+  },
+  "<1>The order on screen is the order in the code.</1> Never move a button with <2>row-reverse</2> or <3>order</3>: Tab and a screen reader follow the code, so they would meet the buttons in a different order from the eye (WCAG 1.3.2 and 2.4.3). Write them in the order they are seen: a stack is written top first, not as the row turned round. A <4>Modal</4>'s or <5>Sheet</5>'s <6>footer</6> is written as its row, the way out first; when its buttons stack, the footer turns their order round itself, in the code of the page, not with CSS, so the action comes first there too and Tab still follows the eye.": {
+    "ja": "<1>画面上の順序はコード上の順序です。</1><2>row-reverse</2> や <3>order</3> でボタンを動かしてはいけません。Tab とスクリーンリーダーはコードに従うため、目で見る順序とは違う順序でボタンに出会うことになります（WCAG 1.3.2 と 2.4.3）。見える順序で書いてください。縦積みは上から順に書き、行を逆にしたものとしては書きません。<4>Modal</4> や <5>Sheet</5> の <6>footer</6> は、行として、出口を先に書きます。ボタンが積まれるときは、フッター自身が CSS ではなくページのコードの中で順序を入れ替えるので、そこでもアクションが先に来て、Tab は視線のとおりに進みます。",
+    "tr": "<1>Ekrandaki sıra, koddaki sıradır.</1> Bir düğmeyi asla <2>row-reverse</2> ya da <3>order</3> ile taşımayın: Tab ve ekran okuyucu kodu izler, bu yüzden düğmelerle gözden farklı bir sırada karşılaşırlar (WCAG 1.3.2 ve 2.4.3). Onları görüldükleri sırayla yazın: alt alta dizi, ters çevrilmiş satır olarak değil, üstten başlayarak yazılır. Bir <4>Modal</4>'ın ya da <5>Sheet</5>'in <6>footer</6>'ı satır olarak, önce çıkış yolu gelecek biçimde yazılır; düğmeleri alt alta dizildiğinde alt bölüm sıralarını kendisi çevirir, CSS ile değil sayfanın kodunda; böylece eylem orada da önce gelir ve Tab yine gözü izler.",
+    "ru": "<1>Порядок на экране — это порядок в коде.</1> Никогда не переставляйте кнопку с помощью <2>row-reverse</2> или <3>order</3>: Tab и программа чтения с экрана следуют коду, поэтому встретят кнопки не в том порядке, в каком их видит глаз (WCAG 1.3.2 и 2.4.3). Пишите их в том порядке, в котором они видны: стопка пишется сверху вниз, а не как перевёрнутый ряд. <6>footer</6> у <4>Modal</4> или <5>Sheet</5> пишется как ряд, выход первым; когда его кнопки встают друг под другом, футер сам меняет их порядок, в коде страницы, а не через CSS, так что действие и там идёт первым, а Tab по-прежнему следует за взглядом.",
+    "zh": "<1>屏幕上的顺序就是代码中的顺序。</1>切勿用 <2>row-reverse</2> 或 <3>order</3> 移动按钮：Tab 和屏幕阅读器跟随代码，这样它们遇到按钮的顺序就会与眼睛看到的不同（WCAG 1.3.2 和 2.4.3）。按看到的顺序来写：堆叠时从最上面的写起，而不是把一行倒过来。<4>Modal</4> 或 <5>Sheet</5> 的 <6>footer</6> 按它的一行来写，退路在前；按钮堆叠时，页脚会自己把顺序调过来，是在页面的代码里，而不是用 CSS，因此操作在那里同样排在最前，Tab 仍然跟随视线。",
+    "pt": "<1>A ordem na tela é a ordem no código.</1> Nunca mova um botão com <2>row-reverse</2> ou <3>order</3>: o Tab e um leitor de tela seguem o código, então encontrariam os botões em uma ordem diferente da do olho (WCAG 1.3.2 e 2.4.3). Escreva-os na ordem em que são vistos: uma pilha é escrita de cima para baixo, não como a linha invertida. O <6>footer</6> de um <4>Modal</4> ou de um <5>Sheet</5> é escrito como a sua linha, a saída primeiro; quando os botões se empilham, o próprio rodapé inverte a ordem, no código da página, não com CSS, então a ação vem primeiro ali também e o Tab continua seguindo o olho."
+  },
+  "A Remove Is Red, and Always Asks First": {
+    "ja": "削除ボタンは赤で、必ず先に確認する",
+    "tr": "Kaldırma Düğmesi Kırmızıdır ve Her Zaman Önce Sorar",
+    "ru": "Кнопка удаления красная и всегда сначала спрашивает",
+    "zh": "移除按钮是红色的，并且总是先询问",
+    "pt": "Um Botão de Remover É Vermelho e Sempre Pergunta Antes"
+  },
+  "A button that removes or deletes is <1>danger</1> wherever it stands, and asks first (<2>Button</2>). Alone: Delete My Account on a settings page. Beside the thing it removes, after a quiet action of its own: a photo's Change Photo, then Remove. In a form's row, first and set apart at the left, with Cancel and the action together at the right edge: Remove Template, then Cancel, Save Changes, so a hurried press at the edge never lands on the remove. On a phone's stack it is last, under Cancel. Pressed, it asks, and the go-ahead in that question is the red one too.": {
+    "ja": "取り除く、または削除するボタンは、どこにあっても <1>danger</1> で、先に確認します（<2>Button</2>）。単独の場合：設定ページの Delete My Account。削除する対象の横で、その対象の控えめなアクションの後に置く場合：写真の Change Photo、次に Remove。フォームの行では、先頭に置いて左に離し、Cancel とアクションは右端にまとめます。Remove Template、次に Cancel、Save Changes。こうすれば、端を急いで押しても削除ボタンに当たることはありません。スマートフォンの縦積みでは最後、Cancel の下です。押すと確認し、その質問の実行ボタンも赤です。",
+    "tr": "Kaldıran ya da silen bir düğme, nerede durursa dursun <1>danger</1> olur ve önce sorar (<2>Button</2>). Tek başına: bir ayarlar sayfasında Delete My Account. Kaldırdığı şeyin yanında, o şeyin sakin bir eyleminden sonra: bir fotoğrafın Change Photo'su, sonra Remove. Bir formun satırında ilk sırada ve solda ayrı durur; Cancel ile eylem sağ kenarda birliktedir: Remove Template, sonra Cancel, Save Changes; böylece kenara aceleyle basılan bir parmak asla kaldırma düğmesine denk gelmez. Telefondaki alt alta dizide sondadır, Cancel'ın altında. Basıldığında sorar ve o sorudaki onay düğmesi de kırmızıdır.",
+    "ru": "Кнопка, которая убирает или удаляет, — <1>danger</1>, где бы она ни стояла, и сначала спрашивает (<2>Button</2>). Отдельно: Delete My Account на странице настроек. Рядом с тем, что она удаляет, после спокойного действия с тем же объектом: у фотографии Change Photo, затем Remove. В ряду формы — первой и отдельно слева, а Cancel и действие вместе у правого края: Remove Template, затем Cancel, Save Changes, чтобы поспешное нажатие у края никогда не попало на удаление. В стопке на телефоне она последняя, под Cancel. При нажатии она спрашивает, и кнопка подтверждения в этом вопросе тоже красная.",
+    "zh": "执行移除或删除的按钮，无论放在哪里都是 <1>danger</1>，并且先询问（<2>Button</2>）。单独出现：设置页面上的 Delete My Account。放在它要移除的东西旁边，排在该东西自己的一个低调操作之后：照片的 Change Photo，然后是 Remove。在表单的一行里，它排在最前并单独靠左，Cancel 和操作一起放在右边缘：Remove Template，然后是 Cancel、Save Changes，这样在边缘处匆忙一按也绝不会落在移除按钮上。在手机的堆叠中它排在最后，在 Cancel 下面。按下后它会询问，而那个问题里的确认按钮同样是红色的。",
+    "pt": "Um botão que remove ou exclui é <1>danger</1> onde quer que esteja, e pergunta antes (<2>Button</2>). Sozinho: Delete My Account em uma página de configurações. Ao lado do que ele remove, depois de uma ação discreta da própria coisa: Change Photo de uma foto, depois Remove. Na linha de um formulário, primeiro e separado à esquerda, com Cancel e a ação juntos na borda direita: Remove Template, depois Cancel, Save Changes, para que um toque apressado na borda nunca caia no botão de remover. Na pilha de um telefone ele é o último, sob Cancel. Pressionado, ele pergunta, e o botão de confirmação dessa pergunta também é o vermelho."
+  },
+  "Beside what it removes: Change Photo, then a red Remove": {
+    "ja": "削除する対象の横：Change Photo、次に赤い Remove",
+    "tr": "Kaldırdığı şeyin yanında: Change Photo, sonra kırmızı bir Remove",
+    "ru": "Рядом с тем, что удаляется: Change Photo, затем красная Remove",
+    "zh": "放在要移除的东西旁边：先是 Change Photo，然后是红色的 Remove",
+    "pt": "Ao lado do que ele remove: Change Photo, depois um Remove vermelho"
+  },
+  "In a form's row: the remove apart at the left, the action at the edge": {
+    "ja": "フォームの行：削除ボタンは左に離し、アクションは端に",
+    "tr": "Bir formun satırında: kaldırma düğmesi solda ayrı, eylem kenarda",
+    "ru": "В ряду формы: удаление отдельно слева, действие у края",
+    "zh": "在表单的一行里：移除按钮单独靠左，操作在边缘",
+    "pt": "Na linha de um formulário: o botão de remover separado à esquerda, a ação na borda"
+  },
+  "<1>Every remove asks, however small.</1> A red Delete, a Remove among words, the quiet × at the end of one row: pressing it opens a confirm, and nothing goes until the go-ahead in it is pressed. One row out of a list asks too. A × is small and sits beside other things to press, so a slip of the finger lands on it; and if some removes ask and others don't, nobody can know which are safe to touch. The confirm is rule 4's: it names what goes, then Keep It, then the red go-ahead, in one row. A × that only closes or hides something (a sheet's Close, a notification's Dismiss, clearing a search box) removes nothing, so it doesn't ask.": {
+    "ja": "<1>どんなに小さくても、削除は必ず確認します。</1>赤い Delete、文中の Remove、1 つの行の端にある控えめな ×。どれも押すと確認が開き、その中の実行ボタンが押されるまで何も消えません。リストの中の 1 行でも確認します。× は小さく、ほかの押せるものの横にあるので、指が滑ると当たってしまいます。それに、確認する削除としない削除があると、どれが触っても安全なのか誰にも分かりません。確認はルール 4 のものです。何が消えるかを示し、次に Keep It、次に赤い実行ボタンを、1 行に並べます。何かを閉じるか隠すだけの ×（シートの Close、通知の Dismiss、検索ボックスのクリア）は何も削除しないので、確認しません。",
+    "tr": "<1>Ne kadar küçük olursa olsun her kaldırma sorar.</1> Kırmızı bir Delete, sözcükler arasında bir Remove, bir satırın sonundaki sakin ×: basmak bir onay sorusu açar ve içindeki onay düğmesine basılana kadar hiçbir şey gitmez. Listeden tek bir satır da sorar. × küçüktür ve basılacak başka şeylerin yanında durur, bu yüzden parmak kayınca ona denk gelir; üstelik bazı kaldırmalar sorup bazıları sormazsa, hangisine dokunmanın güvenli olduğunu kimse bilemez. Onay sorusu kural 4'ünküdür: neyin gideceğini söyler, sonra Keep It, sonra kırmızı onay düğmesi, tek satırda. Yalnızca bir şeyi kapatan ya da gizleyen bir × (bir sheet'in Close'u, bir bildirimin Dismiss'i, arama kutusunu temizlemek) hiçbir şeyi kaldırmaz, bu yüzden sormaz.",
+    "ru": "<1>Любое удаление спрашивает, каким бы малым оно ни было.</1> Красная Delete, Remove среди слов, тихий × в конце одной строки: нажатие открывает запрос подтверждения, и ничего не исчезает, пока в нём не нажата кнопка подтверждения. Одна строка из списка тоже спрашивает. × маленький и стоит рядом с другими нажимаемыми вещами, так что соскользнувший палец попадает на него; а если одни удаления спрашивают, а другие нет, никто не может знать, какие из них безопасно трогать. Запрос подтверждения — из правила 4: он называет то, что исчезнет, затем Keep It, затем красная кнопка подтверждения, в один ряд. ×, который только закрывает или скрывает что-то (Close у шторки, Dismiss у уведомления, очистка поля поиска), ничего не удаляет, поэтому не спрашивает.",
+    "zh": "<1>每一次移除都要询问，无论多小。</1>红色的 Delete、文字中间的 Remove、某一行末尾那个低调的 ×：按下它会打开确认提示，在按下其中的确认按钮之前什么都不会消失。从列表里移除一行也要询问。× 很小，又挨着其他可按的东西，手指一滑就会落在它上面；而如果有的移除会询问、有的不会，谁也无从知道哪些碰了是安全的。确认提示遵循规则 4：先说明要移除什么，然后是 Keep It，再是红色的确认按钮，排成一行。只是关闭或隐藏某样东西的 ×（Sheet 的 Close、通知的 Dismiss、清空搜索框）什么也不移除，所以不询问。",
+    "pt": "<1>Toda remoção pergunta, por menor que seja.</1> Um Delete vermelho, um Remove em meio a palavras, o × discreto no fim de uma linha: pressioná-lo abre uma confirmação, e nada some até que o botão de confirmação dela seja pressionado. Uma linha tirada de uma lista também pergunta. Um × é pequeno e fica ao lado de outras coisas de pressionar, então um deslize do dedo cai nele; e, se algumas remoções perguntam e outras não, ninguém consegue saber quais são seguras de tocar. A confirmação é a da regra 4: ela diz o que some, depois Keep It, depois o botão vermelho de confirmação, em uma linha. Um × que só fecha ou esconde algo (o Close de um sheet, o Dismiss de uma notificação, limpar uma caixa de busca) não remove nada, então não pergunta."
+  },
+  "Press a row's ×: it asks first. Keep It closes; the red Remove Watcher takes the row away": {
+    "ja": "行の × を押すと、まず確認します。Keep It は閉じ、赤い Remove Watcher はその行を取り除きます",
+    "tr": "Bir satırın ×'ine basın: önce sorar. Keep It kapatır; kırmızı Remove Watcher satırı kaldırır",
+    "ru": "Нажмите × в строке: сначала он спрашивает. Keep It закрывает; красная Remove Watcher убирает строку",
+    "zh": "按某一行的 ×：它会先询问。Keep It 关闭提示；红色的 Remove Watcher 移除这一行",
+    "pt": "Pressione o × de uma linha: ele pergunta antes. Keep It fecha; o Remove Watcher vermelho tira a linha"
+  },
+  "A Confirm: Keep It, Then the Red Go-Ahead, in One Row": {
+    "ja": "確認：Keep It、次に赤い実行ボタンを 1 行に",
+    "tr": "Onay Sorusu: Keep It, Sonra Kırmızı Onay Düğmesi, Tek Satırda",
+    "ru": "Запрос подтверждения: Keep It, затем красная кнопка подтверждения, в один ряд",
+    "zh": "确认提示：先 Keep It，再红色确认按钮，排成一行",
+    "pt": "Uma Confirmação: Keep It, Depois o Botão Vermelho de Confirmação, em Uma Linha"
+  },
+  "The confirm says what goes (“Remove this file?”). The way out is a <1>secondary</1> that says what stays, on the left; the go-ahead is the <2>danger</2> button that names the action, on the right, the same size. On a phone too they are one row sharing the width, as Apple's two-button alerts and Material's dialogs set them, and as rule 5 sets a sheet's Cancel and its action: one way out, one way on, in the same places everywhere. Each keeps at least its own width; when the two don't fit side by side at their own widths, they stack, full width, the go-ahead on top. In a <3>Modal</3> from 640 wide up the two sit at its right edge instead, each its own width, as macOS and Material set a dialog's buttons. When a <4>Sheet</4> asks, the row is its pinned <5>footer</5>. In a short row the two can take the place of the button that asked; otherwise a Sheet asks, as FieldRun's template editor does now that its row has three buttons.": {
+    "ja": "確認は何が消えるかを伝えます（「Remove this file?」）。出口は、何が残るかを伝える <1>secondary</1> で、左に置きます。実行ボタンは、アクションの名前を示す <2>danger</2> ボタンで、右に、同じサイズで置きます。スマートフォンでも、2 つは幅を分け合う 1 行です。Apple の 2 ボタンのアラートや Material のダイアログがそうしているとおりで、ルール 5 がシートの Cancel とアクションを並べるのとも同じです。戻る道が 1 つ、進む道が 1 つ、どこでも同じ場所にあります。それぞれ少なくとも自分の幅を保ちます。2 つが自分の幅で横に並ばないときは、全幅で縦に積み、実行ボタンが上です。幅 640 以上の <3>Modal</3> では、代わりに 2 つは右端に、それぞれ自分の幅で並びます。macOS と Material がダイアログのボタンを置くのと同じです。<4>Sheet</4> が確認するときは、その行は固定された <5>footer</5> です。短い行では、確認を出したボタンの場所に 2 つを置けます。そうでなければ Sheet が確認します。行に 3 つのボタンがある現在の FieldRun のテンプレートエディターがそうしています。",
+    "tr": "Onay sorusu neyin gideceğini söyler (“Remove this file?”). Çıkış yolu, neyin kalacağını söyleyen bir <1>secondary</1>'dir, solda; onay düğmesi eylemin adını taşıyan <2>danger</2> düğmedir, sağda, aynı boyutta. Telefonda da genişliği paylaşan tek bir satırdırlar; Apple'ın iki düğmeli uyarıları ve Material'ın iletişim kutuları onları böyle yerleştirir, kural 5 de bir sheet'in Cancel'ını ve eylemini böyle yerleştirir: bir çıkış yolu, bir ilerleme yolu, her yerde aynı yerlerde. Her biri en az kendi genişliğini korur; ikisi kendi genişliklerinde yan yana sığmadığında alt alta, tam genişlikte dizilir, onay düğmesi üstte. 640 ve üzeri genişlikteki bir <3>Modal</3>'da ise ikisi sağ kenarda, her biri kendi genişliğinde durur; macOS ve Material bir iletişim kutusunun düğmelerini böyle yerleştirir. Bir <4>Sheet</4> sorduğunda satır onun sabitlenmiş <5>footer</5>'ıdır. Kısa bir satırda ikisi, soran düğmenin yerini alabilir; aksi halde bir Sheet sorar; satırında artık üç düğme olan FieldRun'ın şablon düzenleyicisi böyle yapar.",
+    "ru": "Запрос подтверждения говорит, что исчезнет («Remove this file?»). Выход — кнопка <1>secondary</1>, которая говорит, что останется, слева; кнопка подтверждения — кнопка <2>danger</2>, называющая действие, справа, того же размера. На телефоне они тоже стоят в один ряд и делят ширину, как их ставят оповещения Apple с двумя кнопками и диалоги Material и как правило 5 ставит Cancel и действие шторки: один путь назад, один путь вперёд, везде на одних и тех же местах. Каждая сохраняет хотя бы собственную ширину; когда две не помещаются рядом при своей ширине, они встают друг под другом, во всю ширину, кнопка подтверждения сверху. В <3>Modal</3> шириной от 640 они вместо этого стоят у его правого края, каждая своей ширины, как ставят кнопки диалога macOS и Material. Когда спрашивает <4>Sheet</4>, этот ряд — её закреплённый <5>footer</5>. В коротком ряду эти две могут занять место кнопки, которая спросила; иначе спрашивает Sheet, как теперь делает редактор шаблонов FieldRun, в ряду которого три кнопки.",
+    "zh": "确认提示说明要移除什么（“Remove this file?”）。退路是一个说明保留什么的 <1>secondary</1>，在左边；确认按钮是写明操作名称的 <2>danger</2> 按钮，在右边，尺寸相同。在手机上它们同样排成一行、平分宽度，这是 Apple 的双按钮提醒和 Material 的对话框的排法，也是规则 5 对 Sheet 的 Cancel 及其操作的排法：一条退路，一条前进的路，处处都在相同的位置。每个按钮至少保有自身的宽度；两者按自身宽度无法并排时，就全宽堆叠，确认按钮在上。在宽度 640 及以上的 <3>Modal</3> 中，两者改为放在它的右边缘，各取自身宽度，与 macOS 和 Material 摆放对话框按钮的方式一致。由 <4>Sheet</4> 询问时，这一行就是它固定的 <5>footer</5>。在较短的一行里，这两个按钮可以取代发起询问的那个按钮；否则由 Sheet 来询问，FieldRun 的模板编辑器现在一行有三个按钮，就是这样做的。",
+    "pt": "A confirmação diz o que some (“Remove this file?”). A saída é um <1>secondary</1> que diz o que fica, à esquerda; o botão de confirmação é o botão <2>danger</2> que dá nome à ação, à direita, do mesmo tamanho. Em um telefone também eles são uma linha que divide a largura, como os alertas de dois botões da Apple e os diálogos do Material os dispõem, e como a regra 5 dispõe o Cancel de um sheet e a sua ação: um caminho para sair, um caminho para seguir, nos mesmos lugares em toda parte. Cada um mantém pelo menos a própria largura; quando os dois não cabem lado a lado nas próprias larguras, eles se empilham, em largura total, o botão de confirmação em cima. Em um <3>Modal</3> a partir de 640 de largura, os dois ficam na borda direita dele, cada um com a própria largura, como o macOS e o Material dispõem os botões de um diálogo. Quando um <4>Sheet</4> pergunta, a linha é o seu <5>footer</5> fixado. Em uma linha curta os dois podem tomar o lugar do botão que perguntou; senão um Sheet pergunta, como faz o editor de modelos do FieldRun agora que a linha dele tem três botões."
+  },
+  "Asked in place: the way out, then the go-ahead": {
+    "ja": "その場で確認：出口、次に実行ボタン",
+    "tr": "Yerinde sorulur: önce çıkış yolu, sonra onay düğmesi",
+    "ru": "Вопрос на месте: выход, затем кнопка подтверждения",
+    "zh": "就地询问：先是退路，然后是确认按钮",
+    "pt": "Perguntado no lugar: a saída, depois o botão de confirmação"
+  },
+  "A phone: one row, at the sheet's foot": {
+    "ja": "スマートフォン：シートの下端に 1 行",
+    "tr": "Telefon: tek satır, sheet'in alt kenarında",
+    "ru": "Телефон: один ряд, у нижнего края шторки",
+    "zh": "手机：一行，位于 Sheet 底部",
+    "pt": "Um telefone: uma linha, na base do sheet"
+  },
+  "A Sheet: Cancel, Then Its Action, Pinned at Its Foot": {
+    "ja": "シート：Cancel、次にアクションを下端に固定",
+    "tr": "Sheet: Cancel, Sonra Eylemi, Alt Kenarına Sabitlenmiş",
+    "ru": "Шторка: Cancel, затем её действие, закреплены у нижнего края",
+    "zh": "Sheet：先 Cancel，再是它的操作，固定在底部",
+    "pt": "Um Sheet: Cancel, Depois a Ação Dele, Fixados na Base"
+  },
+  "A sheet that does a task (request changes, edit the details, give a run back) puts its two buttons in its <1>Sheet</1>'s <2>footer</2>: Cancel as <3>secondary</3> on the left, the action on the right, sharing the width (each at least its own width; stacked, the action on top, when the two don't fit), pinned under a hairline while the rest scrolls. Both stay in reach however long the sheet, with the keyboard up too: a row of two takes about half the height of a stack, so more of the field being typed in stays in view. A form on a page ends the same way, in a row. A sheet that asks before a remove uses rule 4.": {
+    "ja": "タスクを行うシート（変更を依頼する、詳細を編集する、ランを差し戻す）は、2 つのボタンを <1>Sheet</1> の <2>footer</2> に置きます。左に <3>secondary</3> の Cancel、右にアクションを置き、幅を分け合い（それぞれ少なくとも自分の幅。2 つが収まらないときは、アクションを上にして積みます）、残りがスクロールする間もヘアラインの下に固定します。シートがどれだけ長くても、キーボードが出ていても、どちらも手の届く場所にとどまります。2 つの行は縦積みの約半分の高さなので、入力中のフィールドがより多く見えたままになります。ページ上のフォームも同じように、行で終わります。削除の前に確認するシートはルール 4 を使います。",
+    "tr": "Bir iş yapan sheet (değişiklik istemek, ayrıntıları düzenlemek, bir run'ı geri vermek) iki düğmesini <1>Sheet</1>'inin <2>footer</2>'ına koyar: solda <3>secondary</3> olarak Cancel, sağda eylem; genişliği paylaşırlar (her biri en az kendi genişliğinde; ikisi sığmadığında alt alta, eylem üstte) ve geri kalanı kaydırılırken ince bir çizginin altında sabit dururlar. Sheet ne kadar uzun olursa olsun, klavye açıkken de ikisi erişilebilir kalır: iki düğmeli bir satır, alt alta dizinin yaklaşık yarısı kadar yükseklik tutar, böylece yazılan alanın daha fazlası görünür kalır. Sayfadaki bir form da aynı biçimde, bir satırla biter. Kaldırmadan önce soran bir sheet kural 4'ü kullanır.",
+    "ru": "Шторка, которая выполняет задачу (запросить изменения, изменить сведения, вернуть выезд), помещает две свои кнопки в <2>footer</2> своей <1>Sheet</1>: Cancel как <3>secondary</3> слева, действие справа, делят ширину (каждая не уже собственной ширины; друг под другом, действие сверху, когда две не помещаются), закреплены под тонкой линией, пока остальное прокручивается. Обе остаются под рукой, какой бы длинной ни была шторка, и при открытой клавиатуре тоже: ряд из двух занимает примерно половину высоты стопки, так что в поле зрения остаётся больше того поля, в которое вводят текст. Форма на странице заканчивается так же, рядом. Шторка, которая спрашивает перед удалением, следует правилу 4.",
+    "zh": "执行一项任务的 Sheet（请求修改、编辑详情、退回一个任务）把它的两个按钮放在其 <1>Sheet</1> 的 <2>footer</2> 里：左边是 <3>secondary</3> 的 Cancel，右边是操作，平分宽度（各自至少保有自身宽度；两者放不下时堆叠，操作在上），在其余内容滚动时固定在一条细线下方。无论 Sheet 多长，两者都触手可及，键盘弹出时也一样：两个按钮的一行大约只占堆叠高度的一半，所以正在输入的字段能有更多部分留在视野里。页面上的表单也以同样的方式结尾，排成一行。在移除之前询问的 Sheet 使用规则 4。",
+    "pt": "Um sheet que faz uma tarefa (pedir alterações, editar os detalhes, devolver um run) põe seus dois botões no <2>footer</2> do seu <1>Sheet</1>: Cancel como <3>secondary</3> à esquerda, a ação à direita, dividindo a largura (cada um com pelo menos a própria largura; empilhados, a ação em cima, quando os dois não cabem), fixados sob uma linha fina enquanto o resto rola. Os dois ficam ao alcance por mais longo que seja o sheet, com o teclado aberto também: uma linha de dois ocupa cerca de metade da altura de uma pilha, então mais do campo em que se digita continua à vista. Um formulário em uma página termina do mesmo jeito, em uma linha. Um sheet que pergunta antes de uma remoção usa a regra 4."
+  },
+  "Request changes: close, then send, at the sheet's foot": {
+    "ja": "変更の依頼：閉じる、次に送信を、シートの下端に",
+    "tr": "Değişiklik isteme: önce kapat, sonra gönder, sheet'in alt kenarında",
+    "ru": "Запрос изменений: закрыть, затем отправить, у нижнего края шторки",
+    "zh": "请求修改：先关闭，再发送，位于 Sheet 底部",
+    "pt": "Pedir alterações: fechar, depois enviar, na base do sheet"
+  },
+  "A Small Action for One Field Sits at the End of Its Label": {
+    "ja": "1 つのフィールドのための小さなアクションは、そのラベルの端に置く",
+    "tr": "Tek Bir Alana Ait Küçük Eylem, Etiketinin Sonunda Durur",
+    "ru": "Небольшое действие для одного поля стоит в конце его подписи",
+    "zh": "只属于一个字段的小操作放在其标签末尾",
+    "pt": "Uma Ação Pequena para Um Campo Fica no Fim do Rótulo Dele"
+  },
+  "An action that belongs to one field (+ New Template beside a template picker, Use My Location beside an address) is a <1>LinkButton</1> at the end of that field's label: no box, 24 tall, its keyboard focus a slim ring. Working, its ring stands on the field's right edge. Among other buttons, use a ghost Button instead, so the row shares a height.": {
+    "ja": "1 つのフィールドに属するアクション（テンプレートピッカーの横の + New Template、住所の横の Use My Location）は、そのフィールドのラベルの端に置く <1>LinkButton</1> です。ボックスはなく、高さは 24、キーボードフォーカスは細いリングです。処理中は、そのリングがフィールドの右端に表示されます。ほかのボタンと並ぶ場合は、行の高さがそろうように、代わりに ghost の Button を使ってください。",
+    "tr": "Tek bir alana ait eylem (bir şablon seçicinin yanında + New Template, bir adresin yanında Use My Location), o alanın etiketinin sonunda duran bir <1>LinkButton</1>'dır: kutusu yoktur, 24 yüksekliğindedir, klavye odağı ince bir halkadır. Çalışırken halkası alanın sağ kenarında durur. Başka düğmelerin arasında ise bunun yerine ghost bir Button kullanın; böylece satır tek bir yüksekliği paylaşır.",
+    "ru": "Действие, которое относится к одному полю (+ New Template рядом с выбором шаблона, Use My Location рядом с адресом), — это <1>LinkButton</1> в конце подписи этого поля: без рамки, высотой 24, с тонким кольцом фокуса клавиатуры. Пока оно выполняется, его кольцо стоит у правого края поля. Среди других кнопок используйте вместо него Button вида ghost, чтобы у ряда была общая высота.",
+    "zh": "只属于一个字段的操作（模板选择器旁的 + New Template、地址旁的 Use My Location）是放在该字段标签末尾的 <1>LinkButton</1>：没有方框，高 24，键盘焦点是一圈细环。处理中时，它的加载环位于字段的右边缘。与其他按钮放在一起时，请改用 ghost 的 Button，使这一行高度一致。",
+    "pt": "Uma ação que pertence a um campo (+ New Template ao lado de um seletor de modelos, Use My Location ao lado de um endereço) é um <1>LinkButton</1> no fim do rótulo desse campo: sem caixa, 24 de altura, o foco do teclado um anel fino. Trabalhando, o anel dele fica na borda direita do campo. Entre outros botões, use um Button ghost no lugar, para que a linha tenha uma só altura."
+  },
+  "One Size per Row": {
+    "ja": "1 つの行に 1 つのサイズ",
+    "tr": "Her Satırda Tek Boyut",
+    "ru": "Один размер на ряд",
+    "zh": "每行一种尺寸",
+    "pt": "Um Tamanho por Linha"
+  },
+  "Buttons side by side share a size, and a field beside a button matches its height (<1>Button</1>). A row of options a person picks from is a <2>ButtonGroup</2>.": {
+    "ja": "横に並ぶボタンは同じサイズにし、ボタンの横のフィールドはその高さに合わせます（<1>Button</1>）。人が選ぶ選択肢の行は <2>ButtonGroup</2> です。",
+    "tr": "Yan yana düğmeler aynı boyutu paylaşır, bir düğmenin yanındaki alan da onun yüksekliğine uyar (<1>Button</1>). Kişinin içinden seçim yaptığı bir seçenek satırı bir <2>ButtonGroup</2>'tur.",
+    "ru": "Кнопки, стоящие рядом, одного размера, а поле рядом с кнопкой совпадает с ней по высоте (<1>Button</1>). Ряд вариантов, из которых человек выбирает, — это <2>ButtonGroup</2>.",
+    "zh": "并排的按钮使用同一尺寸，按钮旁的字段与它同高（<1>Button</1>）。供人从中挑选的一行选项是 <2>ButtonGroup</2>。",
+    "pt": "Botões lado a lado têm o mesmo tamanho, e um campo ao lado de um botão acompanha a altura dele (<1>Button</1>). Uma linha de opções entre as quais a pessoa escolhe é um <2>ButtonGroup</2>."
+  },
+  "Every Modal and Popover Has a Close You Can See": {
+    "ja": "すべてのモーダルとポップオーバーに、目に見える Close がある",
+    "tr": "Her Modalın ve Açılır Pencerenin Görünen Bir Close'u Vardır",
+    "ru": "У каждого модального окна и поповера есть видимая Close",
+    "zh": "每个模态框和弹出层都有一个看得见的 Close",
+    "pt": "Todo Modal e Popover Tem um Close Visível"
+  },
+  "Whatever opens over the page and holds the keyboard inside it (a <1>Sheet</1>, a <2>Modal</2>, a <3>FullPageModal</3>, a popover with controls in it) has a Close you can see: a ghost × named “Close”, beside its title, the same on every side it comes from. Esc and a click on the page behind close it too, but neither can be seen, and on a phone neither exists: a person who doesn't know them, or uses a switch or a screen reader, needs a button (WCAG 2.1.2, No Keyboard Trap; the ARIA dialog pattern asks for a visible close in the tab order). A Cancel in the footer stays: it is the way out beside the action (rule 5), and the × is the way out from anywhere in it. Not for a menu or a list that drops down: choosing closes it, and Esc, Tab or a click away (the ARIA menu pattern), nor for a Tooltip, which holds nothing to press. A Sheet from the foot with no title is a short list of actions: it draws no heading row, so no ×, and ends with a way out you can see (a Close or a Cancel row) instead.": {
+    "ja": "ページの上に開いてキーボードを中に閉じ込めるもの（<1>Sheet</1>、<2>Modal</2>、<3>FullPageModal</3>、コントロールを含むポップオーバー）にはすべて、目に見える Close があります。「Close」という名前の ghost の × で、タイトルの横に置き、どの側から出てくる場合も同じです。Esc や背後のページのクリックでも閉じますが、どちらも目に見えず、スマートフォンにはどちらもありません。それを知らない人や、スイッチやスクリーンリーダーを使う人にはボタンが必要です（WCAG 2.1.2 キーボードトラップなし。ARIA のダイアログパターンは、タブ順序の中に目に見える閉じるボタンを求めています）。フッターの Cancel は残します。それはアクションの横の出口であり（ルール 5）、× は中のどこからでも使える出口です。ドロップダウンするメニューやリストには付けません。選ぶと閉じ、Esc、Tab、外側のクリックでも閉じます（ARIA のメニューパターン）。Tooltip にも付けません。押すものを何も持たないからです。下端から出るタイトルのない Sheet は、アクションの短いリストです。見出し行を描かないので × はなく、代わりに目に見える出口（Close または Cancel の行）で終わります。",
+    "tr": "Sayfanın üzerine açılan ve klavyeyi içinde tutan her şeyin (bir <1>Sheet</1>, bir <2>Modal</2>, bir <3>FullPageModal</3>, içinde denetimler bulunan bir açılır pencere) görünen bir Close'u vardır: “Close” adlı bir ghost ×, başlığının yanında, hangi kenardan gelirse gelsin aynı. Esc ve arkadaki sayfaya tıklamak da onu kapatır, ama ikisi de görünmez, telefonda ise ikisi de yoktur: bunları bilmeyen ya da anahtar veya ekran okuyucu kullanan birinin bir düğmeye ihtiyacı vardır (WCAG 2.1.2, Klavye Tuzağı Yok; ARIA iletişim kutusu kalıbı sekme sırasında görünen bir kapatma ister). Alt bölümdeki Cancel kalır: o, eylemin yanındaki çıkış yoludur (kural 5), × ise içindeki her yerden çıkış yoludur. Açılan bir menü ya da liste için değildir: seçmek onu kapatır; Esc, Tab ya da dışarıya tıklamak da (ARIA menü kalıbı); basılacak hiçbir şey taşımayan Tooltip için de değildir. Alt kenardan gelen başlıksız bir Sheet kısa bir eylem listesidir: başlık satırı çizmez, dolayısıyla × de yoktur; bunun yerine görünen bir çıkış yoluyla (bir Close ya da Cancel satırı) biter.",
+    "ru": "Всё, что открывается поверх страницы и удерживает клавиатуру внутри (<1>Sheet</1>, <2>Modal</2>, <3>FullPageModal</3>, поповер с элементами управления), имеет видимую Close: ghost-кнопку × с именем «Close» рядом с заголовком, одинаковую, с какой бы стороны оно ни появлялось. Esc и щелчок по странице позади тоже его закрывают, но ни то, ни другое не видно, а на телефоне не существует: человеку, который о них не знает или пользуется переключателем либо программой чтения с экрана, нужна кнопка (WCAG 2.1.2, «Без ловушки для клавиатуры»; шаблон диалога ARIA требует видимой кнопки закрытия в порядке табуляции). Cancel в футере остаётся: это выход рядом с действием (правило 5), а × — выход из любого места внутри. Не для меню или выпадающего списка: его закрывает выбор, а также Esc, Tab или щелчок в стороне (шаблон меню ARIA); и не для Tooltip, в котором нечего нажимать. Sheet от нижнего края без заголовка — это короткий список действий: она не рисует строку заголовка, поэтому × нет, и заканчивается видимым выходом (строкой Close или Cancel).",
+    "zh": "凡是在页面之上打开并把键盘留在其内部的东西（<1>Sheet</1>、<2>Modal</2>、<3>FullPageModal</3>、带控件的弹出层）都有一个看得见的 Close：一个名为“Close”的 ghost ×，位于标题旁，无论它从哪一侧出现都一样。Esc 和点击后面的页面也能关闭它，但两者都看不见，手机上更是两者都不存在：不知道这些方式的人，或使用开关设备或屏幕阅读器的人，需要一个按钮（WCAG 2.1.2 无键盘陷阱；ARIA 对话框模式要求 Tab 顺序中有一个可见的关闭按钮）。页脚里的 Cancel 保留：它是操作旁边的退路（规则 5），而 × 是从其中任何位置都能用的退路。下拉的菜单或列表不需要：做出选择就会关闭它，Esc、Tab 或点击别处也会（ARIA 菜单模式）；Tooltip 也不需要，它里面没有可按的东西。从底部升起且没有标题的 Sheet 是一份简短的操作列表：它不绘制标题行，所以没有 ×，而是以一个看得见的退路（一行 Close 或 Cancel）结尾。",
+    "pt": "Tudo o que abre sobre a página e mantém o teclado dentro de si (um <1>Sheet</1>, um <2>Modal</2>, um <3>FullPageModal</3>, um popover com controles) tem um Close visível: um × ghost chamado “Close”, ao lado do título, igual de qualquer lado que venha. Esc e um clique na página atrás também o fecham, mas nenhum dos dois pode ser visto, e em um telefone nenhum existe: quem não os conhece, ou usa um acionador ou um leitor de tela, precisa de um botão (WCAG 2.1.2, Sem Bloqueio do Teclado; o padrão de diálogo da ARIA pede um fechar visível na ordem de tabulação). Um Cancel no rodapé continua: ele é a saída ao lado da ação (regra 5), e o × é a saída de qualquer ponto dentro dele. Não vale para um menu ou uma lista que se abre para baixo: escolher o fecha, assim como Esc, Tab ou um clique fora (o padrão de menu da ARIA); nem para um Tooltip, que não tem nada para pressionar. Um Sheet vindo da base sem título é uma lista curta de ações: não desenha a linha de título, portanto não tem ×, e termina com uma saída visível (uma linha Close ou Cancel)."
+  },
+  "The × beside the title, in reach from anywhere in the sheet": {
+    "ja": "タイトルの横の ×。シートのどこからでも手が届きます",
+    "tr": "Başlığın yanındaki ×; sheet'in her yerinden erişilebilir",
+    "ru": "× рядом с заголовком, под рукой из любого места шторки",
+    "zh": "标题旁的 ×，在 Sheet 的任何位置都够得着",
+    "pt": "O × ao lado do título, ao alcance de qualquer ponto do sheet"
+  },
+  "Open one: the × closes it, from the foot or beside the page; Esc and a click behind still work": {
+    "ja": "1 つ開いてみてください。下端からでもページの横からでも、× で閉じます。Esc と背後のクリックも引き続き使えます",
+    "tr": "Birini açın: alt kenardan da sayfanın yanından da × onu kapatır; Esc ve arkaya tıklamak yine çalışır",
+    "ru": "Откройте одну: × закрывает её, от нижнего края или сбоку от страницы; Esc и щелчок позади по-прежнему работают",
+    "zh": "打开一个：无论从底部还是在页面旁边，× 都能关闭它；Esc 和点击后面仍然有效",
+    "pt": "Abra um: o × o fecha, vindo da base ou ao lado da página; Esc e um clique atrás continuam funcionando"
+  },
+  "The × is the way out from anywhere in it; Cancel is the way out beside Send.": {
+    "ja": "× は中のどこからでも使える出口で、Cancel は Send の横の出口です。",
+    "tr": "×, içindeki her yerden çıkış yoludur; Cancel ise Send'in yanındaki çıkış yoludur.",
+    "ru": "× — выход из любого места внутри; Cancel — выход рядом с Send.",
+    "zh": "× 是从其中任何位置都能用的退路；Cancel 是 Send 旁边的退路。",
+    "pt": "O × é a saída de qualquer ponto dentro dele; Cancel é a saída ao lado de Send."
+  },
+  "Beside the page, the same × in the same place.": {
+    "ja": "ページの横でも、同じ × が同じ場所にあります。",
+    "tr": "Sayfanın yanında, aynı × aynı yerde.",
+    "ru": "Сбоку от страницы — тот же × на том же месте.",
+    "zh": "在页面旁边，同样的 × 在同样的位置。",
+    "pt": "Ao lado da página, o mesmo × no mesmo lugar."
+  },
+  "A Side Sheet with No Title Keeps Its ×": {
+    "ja": "タイトルのないサイドシートも × を保つ",
+    "tr": "Başlıksız Yan Sheet ×'ini Korur",
+    "ru": "Боковая шторка без заголовка сохраняет свой ×",
+    "zh": "没有标题的侧边 Sheet 仍保留 ×",
+    "pt": "Um Sheet Lateral sem Título Mantém o ×"
+  },
+  "A Sheet beside the page with no title still draws its heading row, empty but for the Close. It has no handle to swipe, and on a phone it covers the window, so there is no page behind to press and no Esc: the × is the only way out a person can see. The row costs one line above the content, and every side sheet closes from the same place.": {
+    "ja": "ページの横に出るタイトルのない Sheet も、見出し行を描きます。Close のほかは空です。スワイプするハンドルがなく、スマートフォンではウィンドウを覆うので、押せる背後のページも Esc もありません。× が、人の目に見える唯一の出口です。この行はコンテンツの上の 1 行分を使いますが、どのサイドシートも同じ場所から閉じられます。",
+    "tr": "Sayfanın yanındaki başlıksız bir Sheet yine de başlık satırını çizer; Close dışında boştur. Kaydırılacak bir tutamacı yoktur ve telefonda pencereyi kaplar; bu yüzden arkada basılacak bir sayfa da Esc de yoktur: ×, kişinin görebildiği tek çıkış yoludur. Satır, içeriğin üstünde bir satırlık yere mal olur ve her yan sheet aynı yerden kapanır.",
+    "ru": "Sheet сбоку от страницы без заголовка всё равно рисует строку заголовка, пустую, если не считать Close. У неё нет ручки для смахивания, а на телефоне она закрывает всё окно, так что нет ни страницы позади, на которую можно нажать, ни Esc: × — единственный выход, который человек видит. Эта строка стоит одной строки над содержимым, зато каждая боковая шторка закрывается из одного и того же места.",
+    "zh": "在页面旁边且没有标题的 Sheet 仍然绘制标题行，里面除了 Close 什么都没有。它没有可滑动的拖动条，在手机上又盖住整个窗口，所以后面没有页面可按，也没有 Esc：× 是人能看见的唯一退路。这一行在内容上方占去一行的高度，而每个侧边 Sheet 都从同一个位置关闭。",
+    "pt": "Um Sheet ao lado da página sem título ainda desenha a linha de título, vazia a não ser pelo Close. Ele não tem alça para deslizar, e em um telefone cobre a janela, então não há página atrás para pressionar nem Esc: o × é a única saída que a pessoa consegue ver. A linha custa uma linha acima do conteúdo, e todo sheet lateral fecha no mesmo lugar."
+  },
+  "A sheet beside the page with no title: its × stays at the top. Esc and a click behind close it too on a desk; on a phone the × is the only way out": {
+    "ja": "ページの横に出るタイトルのないシート：× は上部に残ります。デスクトップでは Esc と背後のクリックでも閉じます。スマートフォンでは × が唯一の出口です",
+    "tr": "Sayfanın yanında başlıksız bir sheet: ×'i üstte kalır. Masaüstünde Esc ve arkaya tıklamak da onu kapatır; telefonda × tek çıkış yoludur",
+    "ru": "Шторка сбоку от страницы без заголовка: её × остаётся наверху. На десктопе её закрывают также Esc и щелчок позади; на телефоне × — единственный выход",
+    "zh": "页面旁边没有标题的 Sheet：它的 × 留在顶部。在桌面端 Esc 和点击后面也能关闭它；在手机上 × 是唯一的退路",
+    "pt": "Um sheet ao lado da página sem título: o × dele fica no topo. Em um desktop, Esc e um clique atrás também o fecham; em um telefone o × é a única saída"
+  },
+  "What Phone Apps Do": {
+    "ja": "スマートフォンアプリのやり方",
+    "tr": "Telefon Uygulamaları Ne Yapar",
+    "ru": "Как делают приложения на телефоне",
+    "zh": "手机应用的做法",
+    "pt": "O Que os Apps de Telefone Fazem"
+  },
+  "What the platforms' guides say and the apps people use do. Nobody publishes counts.": {
+    "ja": "各プラットフォームのガイドが述べていること、そして人々が使うアプリが実際にしていることです。件数を公表しているところはありません。",
+    "tr": "Platformların kılavuzlarının söylediği ve insanların kullandığı uygulamaların yaptığı şeyler. Kimse sayı yayımlamıyor.",
+    "ru": "Что говорят руководства платформ и что делают приложения, которыми пользуются люди. Подсчётов никто не публикует.",
+    "zh": "各平台的指南怎么说，人们常用的应用怎么做。没有人公布过统计数字。",
+    "pt": "O que os guias das plataformas dizem e o que fazem os apps que as pessoas usam. Ninguém publica contagens."
+  },
+  "<1>Native iPhone apps: Cancel and Save in the top bar.</1> Apple: “for sheets with a single view, the Cancel button belongs on the leading edge of the top toolbar. When present, the Done button belongs on the trailing edge” (<2>Human Interface Guidelines: Sheets</2>). SwiftUI places them there by itself (<3>cancellationAction</3>, <4>confirmationAction</4>).": {
+    "ja": "<1>iPhone のネイティブアプリ：Cancel と Save は上部のバーに。</1>Apple は「単一のビューを持つシートでは、キャンセルボタンは上部ツールバーの先頭側の端に置く。完了ボタンがある場合は、末尾側の端に置く」としています（<2>Human Interface Guidelines: Sheets</2>）。SwiftUI は自動的にそこへ配置します（<3>cancellationAction</3>、<4>confirmationAction</4>）。",
+    "tr": "<1>Yerel iPhone uygulamaları: Cancel ve Save üst çubukta.</1> Apple: “tek görünümlü sheet'lerde İptal düğmesi üst araç çubuğunun baş kenarında yer alır. Varsa, Bitti düğmesi son kenarda yer alır” (<2>Human Interface Guidelines: Sheets</2>). SwiftUI onları oraya kendiliğinden yerleştirir (<3>cancellationAction</3>, <4>confirmationAction</4>).",
+    "ru": "<1>Нативные приложения для iPhone: Cancel и Save в верхней панели.</1> Apple: «в шторках с одним экраном кнопка отмены должна находиться у начального края верхней панели инструментов. Кнопка „Готово“, если она есть, должна находиться у конечного края» (<2>Human Interface Guidelines: Sheets</2>). SwiftUI размещает их там сам (<3>cancellationAction</3>, <4>confirmationAction</4>).",
+    "zh": "<1>iPhone 原生应用：Cancel 和 Save 在顶部栏。</1>Apple：“对于只有单个视图的 Sheet，取消按钮应位于顶部工具栏的起始边缘。如果有完成按钮，它应位于末尾边缘”（<2>Human Interface Guidelines: Sheets</2>）。SwiftUI 会自行把它们放在那里（<3>cancellationAction</3>、<4>confirmationAction</4>）。",
+    "pt": "<1>Apps nativos de iPhone: Cancel e Save na barra superior.</1> Apple: “em sheets com uma única tela, o botão Cancelar fica na borda inicial da barra de ferramentas superior. Quando presente, o botão Concluir fica na borda final” (<2>Human Interface Guidelines: Sheets</2>). O SwiftUI os coloca ali por conta própria (<3>cancellationAction</3>, <4>confirmationAction</4>)."
+  },
+  "<1>Native Android apps: a form's X and Save in the top bar; a short dialog's buttons in a row.</1> Material: “To save a selection in a full-screen dialog, use Save. The close icon or dismissive action, such as Cancel or Back, should close the dialog”; in a dialog, “The confirmation button is always closest to the edge” and, when it scrolls, “buttons pinned at the bottom” (<2>Material 3: Dialogs</2>). Google Calendar: “At the top right, tap Save” (<3>Create an event</3>).": {
+    "ja": "<1>Android のネイティブアプリ：フォームの X と Save は上部のバーに、短いダイアログのボタンは 1 行に。</1>Material は「全画面ダイアログで選択を保存するには、Save を使う。閉じるアイコン、または Cancel や Back などの取り消しアクションは、ダイアログを閉じなければならない」とし、ダイアログでは「確認ボタンは常に端に最も近い」、スクロールする場合は「ボタンを下端に固定する」としています（<2>Material 3: Dialogs</2>）。Google カレンダー：「右上の Save をタップします」（<3>Create an event</3>）。",
+    "tr": "<1>Yerel Android uygulamaları: bir formun X'i ve Save'i üst çubukta; kısa bir iletişim kutusunun düğmeleri tek satırda.</1> Material: “Tam ekran bir iletişim kutusunda seçimi kaydetmek için Save kullanın. Kapatma simgesi ya da Cancel veya Back gibi vazgeçme eylemi iletişim kutusunu kapatmalıdır”; bir iletişim kutusunda, “Onay düğmesi her zaman kenara en yakın olandır” ve kaydırıldığında “altta sabitlenmiş düğmeler” (<2>Material 3: Dialogs</2>). Google Takvim: “Sağ üstte Save'e dokunun” (<3>Create an event</3>).",
+    "ru": "<1>Нативные приложения для Android: X и Save формы в верхней панели; кнопки короткого диалога в ряд.</1> Material: «Чтобы сохранить выбор в полноэкранном диалоге, используйте Save. Значок закрытия или отменяющее действие, например Cancel или Back, должны закрывать диалог»; в диалоге «Кнопка подтверждения всегда ближе всего к краю», а когда он прокручивается — «кнопки, закреплённые внизу» (<2>Material 3: Dialogs</2>). Google Календарь: «В правом верхнем углу нажмите Save» (<3>Create an event</3>).",
+    "zh": "<1>Android 原生应用：表单的 X 和 Save 在顶部栏；简短对话框的按钮排成一行。</1>Material：“要在全屏对话框中保存选择，请使用 Save。关闭图标或 Cancel、Back 之类的取消性操作应当关闭对话框”；在对话框中，“确认按钮始终最靠近边缘”，而当对话框滚动时，“按钮固定在底部”（<2>Material 3: Dialogs</2>）。Google 日历：“点按右上角的 Save”（<3>Create an event</3>）。",
+    "pt": "<1>Apps nativos de Android: o X e o Save de um formulário na barra superior; os botões de um diálogo curto em uma linha.</1> Material: “Para salvar uma seleção em um diálogo de tela cheia, use Save. O ícone de fechar ou a ação de dispensar, como Cancel ou Back, deve fechar o diálogo”; em um diálogo, “O botão de confirmação é sempre o mais próximo da borda” e, quando ele rola, “botões fixados na parte de baixo” (<2>Material 3: Dialogs</2>). Google Agenda: “No canto superior direito, toque em Save” (<3>Create an event</3>)."
+  },
+  "<1>The web on a phone, and filter sheets: a row pinned at the foot.</1> The way out on the left, the action on the right: Airbnb's filters (Clear all, then Show 1,000+ places), Ant Design Mobile's <2>Dialog</2>. Ionic's <3>Modal</3>, made for both, puts them in its top bar, as the native apps do.": {
+    "ja": "<1>スマートフォンのウェブとフィルターのシート：下端に固定した行。</1>出口が左、アクションが右です。Airbnb のフィルター（Clear all、次に Show 1,000+ places）、Ant Design Mobile の <2>Dialog</2>。両方に向けて作られた Ionic の <3>Modal</3> は、ネイティブアプリと同じく上部のバーに置きます。",
+    "tr": "<1>Telefonda web ve filtre sheet'leri: alt kenara sabitlenmiş bir satır.</1> Çıkış yolu solda, eylem sağda: Airbnb'nin filtreleri (Clear all, sonra Show 1,000+ places), Ant Design Mobile'ın <2>Dialog</2>'u. İkisi için de yapılmış olan Ionic'in <3>Modal</3>'ı, yerel uygulamalar gibi onları üst çubuğuna koyar.",
+    "ru": "<1>Веб на телефоне и шторки фильтров: ряд, закреплённый у нижнего края.</1> Выход слева, действие справа: фильтры Airbnb (Clear all, затем Show 1,000+ places), <2>Dialog</2> в Ant Design Mobile. <3>Modal</3> в Ionic, сделанный для обоих случаев, помещает их в верхнюю панель, как нативные приложения.",
+    "zh": "<1>手机上的网页，以及筛选 Sheet：一行固定在底部。</1>退路在左，操作在右：Airbnb 的筛选器（Clear all，然后是 Show 1,000+ places）、Ant Design Mobile 的 <2>Dialog</2>。Ionic 的 <3>Modal</3> 两者兼顾，把它们放在顶部栏，与原生应用一样。",
+    "pt": "<1>A web no telefone e os sheets de filtros: uma linha fixada na base.</1> A saída à esquerda, a ação à direita: os filtros do Airbnb (Clear all, depois Show 1,000+ places), o <2>Dialog</2> do Ant Design Mobile. O <3>Modal</3> do Ionic, feito para os dois, os põe na barra superior, como fazem os apps nativos."
+  },
+  "<1>Stacked, the action on top:</1> for a yes-or-no question or long words. Material marks it “Caution: Stacked buttons accommodate longer button text, but take up more room.”": {
+    "ja": "<1>縦積みで、アクションが上：</1>はい・いいえの質問や長い文字の場合です。Material は「注意：縦積みのボタンは長いボタンテキストを収められますが、より多くの場所を取ります。」と記しています。",
+    "tr": "<1>Alt alta, eylem üstte:</1> evet-hayır sorusu ya da uzun sözcükler için. Material bunu şöyle işaretler: “Dikkat: Alt alta dizilen düğmeler daha uzun düğme metnini alır, ama daha çok yer kaplar.”",
+    "ru": "<1>Друг под другом, действие сверху:</1> для вопроса «да или нет» или длинных слов. Material помечает это так: «Осторожно: кнопки, поставленные друг под другом, вмещают более длинный текст, но занимают больше места».",
+    "zh": "<1>堆叠，操作在上：</1>用于是非问题或文字较长的情况。Material 的标注是：“注意：堆叠的按钮可以容纳更长的按钮文字，但会占用更多空间。”",
+    "pt": "<1>Empilhados, a ação em cima:</1> para uma pergunta de sim ou não ou palavras longas. O Material marca isso com “Cuidado: botões empilhados acomodam textos de botão mais longos, mas ocupam mais espaço.”"
+  },
+  "<1>NURVUS pins the row at the sheet's foot</1> (rule 5): one way on the web and in a React Native app, where the thumb is, with the platforms' order. An app that is native only may put Cancel and Save in its top bar instead, as its platform does; keep the order: the way out leading, the action trailing.": {
+    "ja": "<1>NURVUS は行をシートの下端に固定します</1>（ルール 5）。ウェブでも React Native アプリでも 1 つのやり方で、親指のある場所に、各プラットフォームの順序で置きます。ネイティブ専用のアプリは、そのプラットフォームにならって、代わりに Cancel と Save を上部のバーに置いてもかまいません。順序は守ってください。出口が先頭側、アクションが末尾側です。",
+    "tr": "<1>NURVUS satırı sheet'in alt kenarına sabitler</1> (kural 5): webde ve bir React Native uygulamasında tek bir yol, başparmağın olduğu yerde, platformların sırasıyla. Yalnızca yerel olan bir uygulama, platformunun yaptığı gibi Cancel ve Save'i bunun yerine üst çubuğuna koyabilir; sırayı koruyun: çıkış yolu başta, eylem sonda.",
+    "ru": "<1>NURVUS закрепляет ряд у нижнего края шторки</1> (правило 5): один способ и в вебе, и в приложении на React Native, там, где большой палец, в порядке платформ. Приложение, которое существует только как нативное, может вместо этого поместить Cancel и Save в верхнюю панель, как делает его платформа; сохраняйте порядок: выход в начале, действие в конце.",
+    "zh": "<1>NURVUS 把这一行固定在 Sheet 底部</1>（规则 5）：网页和 React Native 应用用同一种方式，放在拇指所在的位置，并采用各平台的顺序。纯原生的应用可以像它的平台那样，改为把 Cancel 和 Save 放在顶部栏；顺序要保持：退路在起始侧，操作在末尾侧。",
+    "pt": "<1>O NURVUS fixa a linha na base do sheet</1> (regra 5): um só jeito na web e em um app React Native, onde está o polegar, com a ordem das plataformas. Um app que é só nativo pode pôr Cancel e Save na barra superior, como faz a plataforma dele; mantenha a ordem: a saída no início, a ação no fim."
+  },
+  "Buttons in a Row Sit 8 Apart": {
+    "ja": "行のボタンは 8 ずつ離す",
+    "tr": "Bir Satırdaki Düğmeler 8 Arayla Durur",
+    "ru": "Кнопки в ряду стоят на расстоянии 8",
+    "zh": "一行中的按钮相距 8",
+    "pt": "Botões em Uma Linha Ficam a 8 Um do Outro"
+  },
+  "Buttons side by side sit 8 apart, measured from box to box, whatever their type. A <1>ghost</1> has no box at rest, but it has one under the pointer and under a press, and at 8 its fill never touches its neighbour. Measured from the words instead, two ghosts would sit closer and their fills would run together. 8 is the scale's gap for things that work together (<2>Spacing</2>), and what stacked buttons keep between them too. Set it once, on the row (<3>gap: 8px</3>), never as a margin on each button. A <4>Modal</4>'s and a <5>Sheet</5>'s <6>footer</6> draw their own row, with 12 between their two buttons.": {
+    "ja": "横に並ぶボタンは、種類にかかわらず、ボックスからボックスまで測って 8 離します。<1>ghost</1> は静止時にはボックスがありませんが、ポインターの下や押している間にはボックスがあり、8 あればその塗りが隣に触れることはありません。代わりに文字から測ると、2 つの ghost はもっと近くなり、塗りがつながってしまいます。8 は、一緒に働くもののためのスケール上のすき間で（<2>スペーシング</2>）、縦に積んだボタンの間隔でもあります。行に 1 回だけ設定し（<3>gap: 8px</3>）、ボタンごとのマージンにはしないでください。<4>Modal</4> と <5>Sheet</5> の <6>footer</6> は自分で行を描き、2 つのボタンの間は 12 です。",
+    "tr": "Yan yana düğmeler, türleri ne olursa olsun, kutudan kutuya ölçülerek 8 arayla durur. Bir <1>ghost</1>'un dururken kutusu yoktur, ama imlecin altında ve basılıyken vardır; 8'de dolgusu komşusuna hiç değmez. Bunun yerine sözcüklerden ölçülseydi, iki ghost daha yakın durur ve dolguları birbirine karışırdı. 8, birlikte çalışan şeyler için ölçeğin boşluğudur (<2>Boşluklar</2>); alt alta dizilen düğmelerin aralarında tuttuğu da budur. Bunu bir kez, satırda ayarlayın (<3>gap: 8px</3>), asla her düğmede bir kenar boşluğu olarak değil. Bir <4>Modal</4>'ın ve bir <5>Sheet</5>'in <6>footer</6>'ı kendi satırını çizer; iki düğmesinin arasında 12 vardır.",
+    "ru": "Кнопки, стоящие рядом, находятся на расстоянии 8, считая от рамки до рамки, какого бы вида они ни были. У <1>ghost</1> в покое рамки нет, но она есть под указателем и при нажатии, и при 8 её заливка никогда не касается соседа. Если мерить от слов, две ghost стояли бы ближе и их заливки сливались бы. 8 — это промежуток шкалы для вещей, которые работают вместе (<2>Отступы</2>), и его же держат между собой кнопки, стоящие друг под другом. Задавайте его один раз, на ряду (<3>gap: 8px</3>), и никогда как отступ у каждой кнопки. <6>footer</6> у <4>Modal</4> и у <5>Sheet</5> рисует собственный ряд, с 12 между двумя кнопками.",
+    "zh": "并排的按钮相距 8，从方框量到方框，无论是什么类型。<1>ghost</1> 在静止时没有方框，但在指针下和按下时有，而相距 8 时它的填充绝不会碰到相邻的按钮。如果改从文字量起，两个 ghost 会靠得更近，它们的填充就会连在一起。8 是间距刻度中用于协同工作之物的间隙（<2>间距</2>），也是堆叠的按钮之间保持的距离。只在这一行上设置一次（<3>gap: 8px</3>），切勿在每个按钮上设外边距。<4>Modal</4> 和 <5>Sheet</5> 的 <6>footer</6> 自己绘制一行，两个按钮之间为 12。",
+    "pt": "Botões lado a lado ficam a 8 um do outro, medidos de caixa a caixa, seja qual for o tipo. Um <1>ghost</1> não tem caixa em repouso, mas tem uma sob o ponteiro e ao ser pressionado, e a 8 o preenchimento dele nunca toca o vizinho. Medidos a partir das palavras, dois ghosts ficariam mais perto e os preenchimentos se juntariam. 8 é o espaço da escala para coisas que trabalham juntas (<2>Espaçamento</2>), e também o que botões empilhados mantêm entre si. Defina uma vez, na linha (<3>gap: 8px</3>), nunca como margem em cada botão. O <6>footer</6> de um <4>Modal</4> e o de um <5>Sheet</5> desenham a própria linha, com 12 entre os dois botões."
+  },
+  "A <1>flush</1> ghost hangs its padding outside its line on both sides (<2>Button</2> › Flush), so in a row its box would lie over its neighbour's. In a row, only the last button may be flush, where its words end on the row's edge, and it takes its hanging padding back on the inner side (<3>style={ { marginInlineStart: 0 } }</3>), so its box is still 8 from the one before it.": {
+    "ja": "<1>flush</1> の ghost は、パディングを両側とも自分の行の外にはみ出させます（<2>Button</2> › 端をそろえる）。そのため行の中では、そのボックスが隣のボックスに重なってしまいます。行の中で flush にできるのは最後のボタンだけです。そこでは文字が行の端で終わり、内側のはみ出したパディングは元に戻します（<3>style={ { marginInlineStart: 0 } }</3>）。こうすれば、ボックスは前のボタンから 8 のままです。",
+    "tr": "<1>flush</1> bir ghost, iç boşluğunu her iki yanda da kendi hizasının dışına taşırır (<2>Button</2> › Kenara Hizalı); bu yüzden bir satırda kutusu komşusunun kutusunun üstüne binerdi. Bir satırda yalnızca son düğme flush olabilir; orada sözcükleri satırın kenarında biter ve iç taraftaki taşan boşluğunu geri alır (<3>style={ { marginInlineStart: 0 } }</3>); böylece kutusu kendinden öncekinden yine 8 uzaktadır.",
+    "ru": "Ghost с <1>flush</1> выносит свои внутренние отступы за пределы своей линии с обеих сторон (<2>Button</2> › Вровень с краем), поэтому в ряду его рамка легла бы на рамку соседа. В ряду flush может быть только последняя кнопка, где её слова заканчиваются на краю ряда, и она возвращает вынесенный отступ с внутренней стороны (<3>style={ { marginInlineStart: 0 } }</3>), так что её рамка по-прежнему в 8 от предыдущей.",
+    "zh": "<1>flush</1> 的 ghost 会把两侧的内边距都挂到自身所在线之外（<2>Button</2> › 贴边对齐），所以在一行里它的方框会压在相邻按钮的方框上。在一行里，只有最后一个按钮可以是 flush，它的文字止于这一行的边缘，并在内侧收回挂出去的内边距（<3>style={ { marginInlineStart: 0 } }</3>），这样它的方框与前一个按钮仍然相距 8。",
+    "pt": "Um ghost <1>flush</1> pendura seu espaçamento interno para fora da própria linha dos dois lados (<2>Button</2> › Alinhado à Borda), então em uma linha a caixa dele ficaria sobre a do vizinho. Em uma linha, só o último botão pode ser flush, onde as palavras dele terminam na borda da linha, e ele recolhe o espaçamento pendurado do lado de dentro (<3>style={ { marginInlineStart: 0 } }</3>), então a caixa dele continua a 8 do anterior."
+  },
+  "A secondary and two ghosts. The dashes are each button’s box.": {
+    "ja": "secondary が 1 つと ghost が 2 つ。破線はそれぞれのボタンのボックスです。",
+    "tr": "Bir secondary ve iki ghost. Kesik çizgiler her düğmenin kutusudur.",
+    "ru": "Одна secondary и две ghost. Пунктир — рамка каждой кнопки.",
+    "zh": "一个 secondary 和两个 ghost。虚线是每个按钮的方框。",
+    "pt": "Um secondary e dois ghosts. Os tracejados são a caixa de cada botão."
+  },
+  "At the row’s end, the last one flush: its words end on the edge, its inner padding given back.": {
+    "ja": "行の端では、最後のボタンが flush です。文字は端で終わり、内側のパディングは元に戻しています。",
+    "tr": "Satırın sonunda, sonuncusu flush: sözcükleri kenarda biter, iç taraftaki boşluğu geri verilmiştir.",
+    "ru": "В конце ряда последняя — flush: её слова заканчиваются на краю, внутренний отступ возвращён.",
+    "zh": "在这一行的末尾，最后一个是 flush：它的文字止于边缘，内侧的内边距已收回。",
+    "pt": "No fim da linha, o último flush: as palavras dele terminam na borda, o espaçamento de dentro devolvido."
+  },
+  "What the Rules Turned Up": {
+    "ja": "ルールで見つかったこと",
+    "tr": "Kuralların Ortaya Çıkardıkları",
+    "ru": "Что выявили правила",
+    "zh": "这些规则查出了什么",
+    "pt": "O Que as Regras Revelaram"
+  },
+  "Measured, box to box:": {
+    "ja": "実測、ボックスからボックスまで：",
+    "tr": "Ölçülen, kutudan kutuya:",
+    "ru": "Измерено, от рамки до рамки:",
+    "zh": "实测，方框到方框：",
+    "pt": "Medido, de caixa a caixa:"
+  }
+}

@@ -2,6 +2,8 @@ import React from 'react';
 import { Button, Callout, Checkbox, Divider, Link, SegmentedControl, Text, TextField } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './Patterns.scss';
 import './SignIn.scss';
@@ -67,16 +69,16 @@ function TryIt() {
   const [invite, setInvite] = React.useState(false);
   return (
     <>
-      <div className="si-controls" role="group" aria-label="Show on the page">
-        <Checkbox label="Signed-out notice" checked={ notice } onChange={ setNotice } />
-        <Checkbox label="This browser’s notes" checked={ notes } onChange={ setNotes } />
-        <Checkbox label="Wrong password" checked={ error } onChange={ setError } />
+      <div className="si-controls" role="group" aria-label={ tx('Show on the page') }>
+        <Checkbox label={ tx('Signed-out notice') } checked={ notice } onChange={ setNotice } />
+        <Checkbox label={ tx('This browser’s notes') } checked={ notes } onChange={ setNotes } />
+        <Checkbox label={ tx('Wrong password') } checked={ error } onChange={ setError } />
         <SegmentedControl
           size="small"
-          label="New accounts"
+          label={ tx('New accounts') }
           value={ invite ? 'invite' : 'open' }
           onChange={ (value) => setInvite(value === 'invite') }
-          options={ [{ value: 'open', label: 'Open' }, { value: 'invite', label: 'Invite Only' }] }
+          options={ [{ value: 'open', label: tx('Open') }, { value: 'invite', label: tx('Invite Only') }] }
         />
       </div>
       <SignInPage id="si-try" notice={ notice } onDismissNotice={ () => setNotice(false) } notes={ notes } error={ error } onSignIn={ () => setError(true) } invite={ invite } />
@@ -574,146 +576,146 @@ document.getElementById('app').append(page);`;
 export default function SignInPattern() {
   return (
     <div className="dx-page gd si">
-      <h1 className="dx-page-title">Sign In</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Sign In') }</h1>
+      <p className="dx-lede"><T>
         The page that lets someone back into their account: a bar with the logo and the way back, lined up with one
         card; in the card a title, every alert the page has in one place above the first field, Email, Password and one
         button. From WordMe.sh&apos;s sign-in page.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Try It</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Try It</T></h2>
+      <p className="gd-p"><T>
         Show each alert, alone or together: they stack in one place, the notice first and the error last. Press{ ' ' }
         <strong>Sign In</strong> for the error, × to dismiss the notice, the eye to show the password. Nothing is sent,
         and the links stay on this page.
-      </p>
+      </T></p>
       <TryIt />
 
-      <h2 className="gd-h2">The Order, Top to Bottom</h2>
+      <h2 className="gd-h2"><T>The Order, Top to Bottom</T></h2>
       <ol className="gd-list">
-        { ORDER.map(([part, what, why]) => <li key={ part }><strong>{ part }:</strong> { what }. { why }</li>) }
+        { ORDER.map(([part, what, why]) => <li key={ part }><T><strong>{ part }:</strong> { what }. { why }</T></li>) }
       </ol>
 
-      <h2 className="gd-h2">When to Use It</h2>
+      <h2 className="gd-h2"><T>When to Use It</T></h2>
       <ul className="gd-list">
-        <li><strong>An app with accounts, signed in with an email and a password.</strong> Its own page (/sign-in), so a link, the back button and a password manager all find it.</li>
-        <li><strong>Anything to say before the first field.</strong> Why they are signed out, what this device still holds, what went wrong: one place for all of it.</li>
+        <li><T><strong>An app with accounts, signed in with an email and a password.</strong> Its own page (/sign-in), so a link, the back button and a password manager all find it.</T></li>
+        <li><T><strong>Anything to say before the first field.</strong> Why they are signed out, what this device still holds, what went wrong: one place for all of it.</T></li>
       </ul>
 
-      <h2 className="gd-h2">When Not To</h2>
+      <h2 className="gd-h2"><T>When Not To</T></h2>
       <ul className="gd-list">
-        <li><strong>A sign-in link by email first.</strong> FieldRun&apos;s way, at the end of this page (Another Way): no card, the link first, the password behind &ldquo;or&rdquo;.</li>
-        <li><strong>A single sign-on button.</strong> Keep the card and the alerts; the fields become one button.</li>
-        <li><strong>A short question in the middle of a task.</strong> &ldquo;Sign in to save this&rdquo; can open the same card in a <a href={ href('Components', 'Modal') }>Modal</a>, so the task stays under it.</li>
-        <li><strong>A message about one field.</strong> &ldquo;Use at least 8 characters&rdquo; goes under its field (TextField&apos;s hint or error), not in the alerts.</li>
+        <li><T><strong>A sign-in link by email first.</strong> FieldRun&apos;s way, at the end of this page (Another Way): no card, the link first, the password behind &ldquo;or&rdquo;.</T></li>
+        <li><T><strong>A single sign-on button.</strong> Keep the card and the alerts; the fields become one button.</T></li>
+        <li><T><strong>A short question in the middle of a task.</strong> &ldquo;Sign in to save this&rdquo; can open the same card in a <a href={ href('Components', 'Modal') }>Modal</a>, so the task stays under it.</T></li>
+        <li><T><strong>A message about one field.</strong> &ldquo;Use at least 8 characters&rdquo; goes under its field (TextField&apos;s hint or error), not in the alerts.</T></li>
       </ul>
 
-      <h2 className="gd-h2">The Words in It</h2>
+      <h2 className="gd-h2"><T>The Words in It</T></h2>
       <ul className="gd-list">
-        <li><strong>The error says what to check, not who is wrong.</strong> &ldquo;Email or password is wrong.&rdquo; One sentence; it never says which of the two, so nobody learns whether an address has an account.</li>
-        <li><strong>The notice says what happened and what is safe.</strong> &ldquo;You&apos;re signed out. Your notes are kept in your account.&rdquo; Or &ldquo;Your account and all its notes and pictures were deleted.&rdquo;</li>
-        <li><strong>This browser&apos;s notes name the account they belong to.</strong> &ldquo;This browser still has 3 notes of you@example.com. Sign in to that account to keep syncing them.&rdquo;</li>
-        <li><strong>The button and the title are Title Case; the links are sentences.</strong> Sign In; &ldquo;Forgot your password?&rdquo;, &ldquo;New here? Create an account&rdquo; (<a href={ href('Patterns', 'Writing') }>Writing</a>). WordMe.sh writes &ldquo;Sign in&rdquo;.</li>
-        <li><strong>Closed to new accounts, it says so in the same place.</strong> &ldquo;New here? Notebook is invite only for now.&rdquo;, no link.</li>
+        <li><T><strong>The error says what to check, not who is wrong.</strong> &ldquo;Email or password is wrong.&rdquo; One sentence; it never says which of the two, so nobody learns whether an address has an account.</T></li>
+        <li><T><strong>The notice says what happened and what is safe.</strong> &ldquo;You&apos;re signed out. Your notes are kept in your account.&rdquo; Or &ldquo;Your account and all its notes and pictures were deleted.&rdquo;</T></li>
+        <li><T><strong>This browser&apos;s notes name the account they belong to.</strong> &ldquo;This browser still has 3 notes of you@example.com. Sign in to that account to keep syncing them.&rdquo;</T></li>
+        <li><T><strong>The button and the title are Title Case; the links are sentences.</strong> Sign In; &ldquo;Forgot your password?&rdquo;, &ldquo;New here? Create an account&rdquo; (<a href={ href('Patterns', 'Writing') }>Writing</a>). WordMe.sh writes &ldquo;Sign in&rdquo;.</T></li>
+        <li><T><strong>Closed to new accounts, it says so in the same place.</strong> &ldquo;New here? Notebook is invite only for now.&rdquo;, no link.</T></li>
       </ul>
 
-      <h2 className="gd-h2">Measurements</h2>
+      <h2 className="gd-h2"><T>Measurements</T></h2>
       <ul className="gd-list">
-        { MEASURES.map(([part, value, why]) => <li key={ part }><strong>{ part }:</strong> { value }. { why }</li>) }
+        { MEASURES.map(([part, value, why]) => <li key={ part }><T><strong>{ part }:</strong> { value }. { why }</T></li>) }
       </ul>
 
-      <h2 className="gd-h2">On a Phone</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>On a Phone</T></h2>
+      <p className="gd-p"><T>
         The same page at an iPhone&apos;s width (393): the bar and the card take the screen&apos;s width less 16 at each
         side, the card 8 in (<a href={ href('Foundations', 'Spacing') }>Spacing › On a Phone</a>: the page keeps 16
         at the screen&apos;s edges and a card takes 8, so the fields get the width). The fields stay large and the button the card&apos;s width, so everything is a thumb&apos;s
         reach; the alerts wrap, never scroll.
-      </p>
+      </T></p>
       <figure className="si-figure si-phone">
-        <figcaption>393 wide, every alert shown</figcaption>
+        <figcaption><T>393 wide, every alert shown</T></figcaption>
         <SignInPage id="si-phone" notice notes error />
       </figure>
 
-      <h2 className="gd-h2">In a Light and a Dark Theme</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>In a Light and a Dark Theme</T></h2>
+      <p className="gd-p"><T>
         Every alert at once on an Apollo White page and a Tokyo Neon one. Each alert is a Callout, so its colours are the
         theme&apos;s own.
-      </p>
+      </T></p>
       <div className="si-both">
-        <figure className="si-figure"><figcaption>Apollo White (light)</figcaption><SignInPage id="si-light" stage="apollo-white" notice notes error /></figure>
-        <figure className="si-figure"><figcaption>Tokyo Neon (dark)</figcaption><SignInPage id="si-dark" stage="tokyo-neon" notice notes error /></figure>
+        <figure className="si-figure"><figcaption><T>Apollo White (light)</T></figcaption><SignInPage id="si-light" stage="apollo-white" notice notes error /></figure>
+        <figure className="si-figure"><figcaption><T>Tokyo Neon (dark)</T></figcaption><SignInPage id="si-dark" stage="tokyo-neon" notice notes error /></figure>
       </div>
 
-      <h2 className="gd-h2">Keyboard and Screen Readers</h2>
+      <h2 className="gd-h2"><T>Keyboard and Screen Readers</T></h2>
       <ul className="gd-list">
-        <li><strong>Every field has its label.</strong> A real <code>&lt;label&gt;</code> above each; <code>autocomplete=&quot;email&quot;</code> and <code>&quot;current-password&quot;</code>, so a password manager fills both. Password&apos;s Show and Hide is a button named for what it does.</li>
-        <li><strong>Each alert is said as it should be.</strong> The error is <code>role=&quot;alert&quot;</code>: said at once when it appears, without moving focus. The notice is <code>role=&quot;status&quot;</code>, said politely; this browser&apos;s notes are <code>role=&quot;note&quot;</code>, a standing note rather than news.</li>
-        <li><strong>Tab goes in reading order.</strong> Back, the logo, the notice&apos;s ×, Email, Password, Show, Forgot your password?, Sign In, Create an account. In an app, Email takes focus when the page opens (<code>autoFocus</code>).</li>
-        <li><strong>Enter in either field signs in.</strong> One form, one submit button; <code>noValidate</code>, so the page&apos;s own error speaks, not the browser&apos;s bubble.</li>
-        <li><strong>The card is named by its title.</strong> A <code>&lt;section aria-labelledby&gt;</code> on Sign In, inside the app&apos;s <code>&lt;main&gt;</code>.</li>
+        <li><T><strong>Every field has its label.</strong> A real <code>&lt;label&gt;</code> above each; <code>autocomplete=&quot;email&quot;</code> and <code>&quot;current-password&quot;</code>, so a password manager fills both. Password&apos;s Show and Hide is a button named for what it does.</T></li>
+        <li><T><strong>Each alert is said as it should be.</strong> The error is <code>role=&quot;alert&quot;</code>: said at once when it appears, without moving focus. The notice is <code>role=&quot;status&quot;</code>, said politely; this browser&apos;s notes are <code>role=&quot;note&quot;</code>, a standing note rather than news.</T></li>
+        <li><T><strong>Tab goes in reading order.</strong> Back, the logo, the notice&apos;s ×, Email, Password, Show, Forgot your password?, Sign In, Create an account. In an app, Email takes focus when the page opens (<code>autoFocus</code>).</T></li>
+        <li><T><strong>Enter in either field signs in.</strong> One form, one submit button; <code>noValidate</code>, so the page&apos;s own error speaks, not the browser&apos;s bubble.</T></li>
+        <li><T><strong>The card is named by its title.</strong> A <code>&lt;section aria-labelledby&gt;</code> on Sign In, inside the app&apos;s <code>&lt;main&gt;</code>.</T></li>
       </ul>
 
-      <h2 className="gd-h2">How to Build It</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>How to Build It</T></h2>
+      <p className="gd-p"><T>
         From NURVUS&apos;s parts: <a href={ href('Components', 'Callout') }>Callout</a> for every alert,{ ' ' }
         <a href={ href('Components', 'TextField') }>TextField</a>, <a href={ href('Components', 'Button') }>Button</a>{ ' ' }
         (Back is a link drawn as a ghost button: it takes Space as a button does),{ ' ' }
         <a href={ href('Components', 'Link') }>Link</a> and{ ' ' }
         <a href={ href('Components', 'Text') }>Text</a>. In React or in Respawn, the same markup:
-      </p>
+      </T></p>
       <Example owner="Guide" code={ REACT } respawn={ RESPAWN } codeOpen />
 
-      <h2 className="gd-h2">Another Way: A Sign-In Link First (FieldRun)</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Another Way: A Sign-In Link First (FieldRun)</T></h2>
+      <p className="gd-p"><T>
         FieldRun lets people in another way: no card, and the first door is a link by email, not a password. Its people
         sign in rarely, on a phone, from an email that sent them a job; a link, or the 6-digit code in it, needs nothing
         remembered. The same layout here, from NURVUS&apos;s parts.
-      </p>
+      </T></p>
 
-      <h3 className="si-h3">Try the Link First</h3>
-      <p className="gd-p">
+      <h3 className="si-h3"><T>Try the Link First</T></h3>
+      <p className="gd-p"><T>
         Type an address and press <strong>Email Me a Sign-In Link</strong> for the code; <strong>Use My Password</strong>{ ' ' }
         for the third door, where <strong>Sign In</strong> shows the error. Type a slip such as you@gmial.com for Did You
         Mean. Nothing is sent, and the links stay on this page.
-      </p>
+      </T></p>
       <LinkFirstPage />
       <figure className="si-figure si-phone">
-        <figcaption>393 wide, an address typed</figcaption>
+        <figcaption><T>393 wide, an address typed</T></figcaption>
         <LinkFirstPage initialEmail="you@example.com" />
       </figure>
 
-      <h3 className="si-h3">How It Differs from the Card</h3>
+      <h3 className="si-h3"><T>How It Differs from the Card</T></h3>
       <ul className="gd-list">
-        { LINK_DIFFERS.map(([part, why]) => <li key={ part }><strong>{ /[.?!]$/.test(part) ? part : `${part}.` }</strong> { why }</li>) }
+        { LINK_DIFFERS.map(([part, why]) => <li key={ part }><T><strong>{ /[.?!]$/.test(part) ? part : `${part}.` }</strong> { why }</T></li>) }
       </ul>
 
-      <h3 className="si-h3">When to Pick Which</h3>
+      <h3 className="si-h3"><T>When to Pick Which</T></h3>
       <ul className="gd-list">
-        <li><strong>The card and a password:</strong> an app used every day on one device, a notes app. The password manager fills it, one press signs in, and the alerts above Email say what this device still holds.</li>
-        <li><strong>A link first:</strong> people who sign in rarely, from an email, on a phone: a job sent by email, an invitation, a shared report. Nothing to remember, nothing to reset; the password stays for whoever wants one.</li>
+        <li><T><strong>The card and a password:</strong> an app used every day on one device, a notes app. The password manager fills it, one press signs in, and the alerts above Email say what this device still holds.</T></li>
+        <li><T><strong>A link first:</strong> people who sign in rarely, from an email, on a phone: a job sent by email, an invitation, a shared report. Nothing to remember, nothing to reset; the password stays for whoever wants one.</T></li>
       </ul>
 
-      <h3 className="si-h3">Link First: Measurements</h3>
+      <h3 className="si-h3"><T>Link First: Measurements</T></h3>
       <ul className="gd-list">
-        { LINK_MEASURES.map(([part, value, why]) => <li key={ part }><strong>{ part }:</strong> { value }. { why }</li>) }
+        { LINK_MEASURES.map(([part, value, why]) => <li key={ part }><T><strong>{ part }:</strong> { value }. { why }</T></li>) }
       </ul>
 
-      <h3 className="si-h3">Link First: Keyboard and Screen Readers</h3>
+      <h3 className="si-h3"><T>Link First: Keyboard and Screen Readers</T></h3>
       <ul className="gd-list">
-        <li><strong>Tab goes in reading order.</strong> Go back, the logo, Email, Did You Mean when it shows, then the open door&apos;s own: Email Me a Sign-In Link; or the code, Sign In, Send It Again, Wrong Address? Change It; or Password, Show password, Forgot Your Password?, Sign In. Then the other door, Create an Account, See How Notebook Works.</li>
-        <li><strong>Forgot Your Password? comes after its field.</strong> It is drawn on the label&apos;s line but sits after Password and its eye in the page, so Tab meets it once the password is typed, in the card&apos;s order.</li>
-        <li><strong>A new door moves focus to its field.</strong> The button pressed is gone, so focus goes to the code, the password, or Email (Wrong Address?), never back to the top of the page.</li>
-        <li><strong>The code field says what it is.</strong> <code>inputmode=&quot;numeric&quot;</code> for the number keys, <code>autocomplete=&quot;one-time-code&quot;</code>, so a phone offers the code from the email.</li>
-        <li><strong>One error, under the fields.</strong> A danger Callout (<code>role=&quot;alert&quot;</code>), for whichever door is open: said at once, without moving focus.</li>
-        <li><strong>Back is named.</strong> An icon alone, so <code>aria-label=&quot;Go back&quot;</code>.</li>
+        <li><T><strong>Tab goes in reading order.</strong> Go back, the logo, Email, Did You Mean when it shows, then the open door&apos;s own: Email Me a Sign-In Link; or the code, Sign In, Send It Again, Wrong Address? Change It; or Password, Show password, Forgot Your Password?, Sign In. Then the other door, Create an Account, See How Notebook Works.</T></li>
+        <li><T><strong>Forgot Your Password? comes after its field.</strong> It is drawn on the label&apos;s line but sits after Password and its eye in the page, so Tab meets it once the password is typed, in the card&apos;s order.</T></li>
+        <li><T><strong>A new door moves focus to its field.</strong> The button pressed is gone, so focus goes to the code, the password, or Email (Wrong Address?), never back to the top of the page.</T></li>
+        <li><T><strong>The code field says what it is.</strong> <code>inputmode=&quot;numeric&quot;</code> for the number keys, <code>autocomplete=&quot;one-time-code&quot;</code>, so a phone offers the code from the email.</T></li>
+        <li><T><strong>One error, under the fields.</strong> A danger Callout (<code>role=&quot;alert&quot;</code>), for whichever door is open: said at once, without moving focus.</T></li>
+        <li><T><strong>Back is named.</strong> An icon alone, so <code>aria-label=&quot;Go back&quot;</code>.</T></li>
       </ul>
 
-      <h3 className="si-h3">Link First: How to Build It</h3>
-      <p className="gd-p">
+      <h3 className="si-h3"><T>Link First: How to Build It</T></h3>
+      <p className="gd-p"><T>
         The same parts and <a href={ href('Components', 'Divider') }>Divider</a> for &ldquo;or&rdquo; and the line above the
         way to an account. Every door is one form, so Enter sends the link, the code or the password. In React or in
         Respawn:
-      </p>
+      </T></p>
       <Example owner="Guide" code={ REACT_LINK } respawn={ RESPAWN_LINK } codeOpen />
     </div>
   );

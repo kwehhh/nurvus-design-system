@@ -1,0 +1,395 @@
+{
+  "8": {
+    "ja": "8",
+    "tr": "8",
+    "ru": "8",
+    "zh": "8",
+    "pt": "8"
+  },
+  "@page": "Patterns/Add slot",
+  "Part": {
+    "ja": "部分",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部分",
+    "pt": "Parte"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por quê"
+  },
+  "Size": {
+    "ja": "サイズ",
+    "tr": "Boyut",
+    "ru": "Размер",
+    "zh": "尺寸",
+    "pt": "Tamanho"
+  },
+  "44 × 44": {
+    "ja": "44 × 44",
+    "tr": "44 × 44",
+    "ru": "44 × 44",
+    "zh": "44 × 44",
+    "pt": "44 × 44"
+  },
+  "The thumbnail it follows, square. It is also a finger's 44 (Button's fingerTarget), so it needs no reach beyond what is drawn.": {
+    "ja": "後に続くサムネイルと同じ、正方形です。指の 44（Button の fingerTarget）でもあるので、描かれている以上のタッチ領域は必要ありません。",
+    "tr": "Ardından geldiği küçük resim kadar, kare. Aynı zamanda parmağın 44'üdür (Button'ın fingerTarget değeri), bu yüzden çizilenin ötesinde bir dokunma alanı gerekmez.",
+    "ru": "Как у миниатюры, за которой он идёт, квадрат. Это ещё и 44 для пальца (fingerTarget у Button), так что ему не нужна область нажатия больше нарисованной.",
+    "zh": "与它紧跟的缩略图一样大，正方形。这也正是手指所需的 44（Button 的 fingerTarget），所以不需要比画出来的更大的触控范围。",
+    "pt": "A miniatura que ele segue, quadrado. É também o 44 de um dedo (o fingerTarget do Button), então não precisa de área de toque além do que está desenhado."
+  },
+  "Corners": {
+    "ja": "角",
+    "tr": "Köşeler",
+    "ru": "Углы",
+    "zh": "圆角",
+    "pt": "Cantos"
+  },
+  "The thumbnail's ($--radius--8, as UploadCard's picture).": {
+    "ja": "サムネイルと同じです（$--radius--8。UploadCard の画像と同じ）。",
+    "tr": "Küçük resminki ($--radius--8, UploadCard'ın resmi gibi).",
+    "ru": "Как у миниатюры ($--radius--8, как у изображения в UploadCard).",
+    "zh": "与缩略图相同（$--radius--8，与 UploadCard 的图片一样）。",
+    "pt": "Os da miniatura ($--radius--8, como a imagem do UploadCard)."
+  },
+  "Edge": {
+    "ja": "縁",
+    "tr": "Kenar",
+    "ru": "Граница",
+    "zh": "边线",
+    "pt": "Borda"
+  },
+  "1, dashed": {
+    "ja": "1、破線",
+    "tr": "1, kesik çizgili",
+    "ru": "1, пунктир",
+    "zh": "1，虚线",
+    "pt": "1, tracejada"
+  },
+  "The accent (--nv-accent): blue in Apollo White, #8A89FA in Tokyo Neon. Dashed says \"a place for one more\", not \"a picture\".": {
+    "ja": "アクセント（--nv-accent）です。Apollo White では青、Tokyo Neon では #8A89FA。破線は「画像」ではなく「もう 1 つ入る場所」を意味します。",
+    "tr": "Vurgu rengi (--nv-accent): Apollo White'ta mavi, Tokyo Neon'da #8A89FA. Kesik çizgi “bir resim” değil, “bir tane daha için yer” der.",
+    "ru": "Акцентный цвет (--nv-accent): синий в Apollo White, #8A89FA в Tokyo Neon. Пунктир говорит «место ещё для одной», а не «изображение».",
+    "zh": "强调色（--nv-accent）：在 Apollo White 中为蓝色，在 Tokyo Neon 中为 #8A89FA。虚线表示“还能再放一张的位置”，而不是“一张图片”。",
+    "pt": "A cor de destaque (--nv-accent): azul no Apollo White, #8A89FA no Tokyo Neon. Tracejada diz “um lugar para mais uma”, não “uma imagem”."
+  },
+  "Fill": {
+    "ja": "塗り",
+    "tr": "Dolgu",
+    "ru": "Заливка",
+    "zh": "填充",
+    "pt": "Preenchimento"
+  },
+  "The page": {
+    "ja": "ページ",
+    "tr": "Sayfa",
+    "ru": "Страница",
+    "zh": "页面",
+    "pt": "A página"
+  },
+  "--nv-bg at rest; under the pointer the accent's wash (--nv-accent-soft), deeper while pressed.": {
+    "ja": "静止時は --nv-bg。ポインターの下ではアクセントの淡い塗り（--nv-accent-soft）になり、押している間はさらに濃くなります。",
+    "tr": "Dururken --nv-bg; imlecin altında vurgu renginin hafif tonu (--nv-accent-soft), basılıyken daha koyu.",
+    "ru": "В покое --nv-bg; под указателем — лёгкий тон акцентного цвета (--nv-accent-soft), при нажатии глубже.",
+    "zh": "静止时为 --nv-bg；指针下为强调色的淡染（--nv-accent-soft），按下时更深。",
+    "pt": "--nv-bg em repouso; sob o ponteiro, o tom suave da cor de destaque (--nv-accent-soft), mais intenso enquanto pressionado."
+  },
+  "The +": {
+    "ja": "+ 記号",
+    "tr": "+ işareti",
+    "ru": "Знак +",
+    "zh": "+ 号",
+    "pt": "O +"
+  },
+  "20, 2px line": {
+    "ja": "20、線は 2px",
+    "tr": "20, 2px çizgi",
+    "ru": "20, линия 2px",
+    "zh": "20，线宽 2px",
+    "pt": "20, traço de 2px"
+  },
+  "Icon add at 20 in the accent, its line 2.4 on the 24 grid: 2px.": {
+    "ja": "Icon の add を 20 で、アクセントの色で描きます。線は 24 のグリッド上で 2.4、つまり 2px です。",
+    "tr": "Icon add, 20 boyutunda, vurgu renginde; çizgisi 24'lük ızgarada 2,4: 2px.",
+    "ru": "Icon add размером 20 в акцентном цвете, линия 2,4 на сетке 24: 2px.",
+    "zh": "Icon 的 add，大小 20，使用强调色，线宽在 24 网格上为 2.4，即 2px。",
+    "pt": "Icon add em 20 na cor de destaque, o traço 2,4 na grade de 24: 2px."
+  },
+  "Before it": {
+    "ja": "その前",
+    "tr": "Ondan önce",
+    "ru": "Перед ним",
+    "zh": "它之前",
+    "pt": "Antes dele"
+  },
+  "The last picture: one group, so 8 apart (Spacing, Same group).": {
+    "ja": "最後の画像です。1 つのグループなので、8 離します（スペーシング、同じグループ）。",
+    "tr": "Son resim: tek bir grup, bu yüzden 8 arayla (Boşluklar, Aynı grup).",
+    "ru": "Последнее изображение: одна группа, поэтому на расстоянии 8 (Отступы, Одна группа).",
+    "zh": "最后一张图片：属于同一组，所以相距 8（间距，同一组）。",
+    "pt": "A última imagem: um só grupo, então a 8 (Espaçamento, Mesmo grupo)."
+  },
+  "A file over it": {
+    "ja": "ファイルが上にあるとき",
+    "tr": "Üzerinde bir dosya varken",
+    "ru": "Файл над ним",
+    "zh": "文件悬于其上",
+    "pt": "Um arquivo sobre ele"
+  },
+  "2, dashed": {
+    "ja": "2、破線",
+    "tr": "2, kesik çizgili",
+    "ru": "2, пунктир",
+    "zh": "2，虚线",
+    "pt": "2, tracejada"
+  },
+  "The edge goes to 2 and the wash comes in, as DropZone draws a zone with files over it.": {
+    "ja": "縁が 2 になり、淡い塗りが入ります。DropZone がファイルを上に載せたゾーンを描くのと同じです。",
+    "tr": "Kenar 2'ye çıkar ve hafif ton gelir; DropZone'un üzerinde dosya bulunan bir bölgeyi çizdiği gibi.",
+    "ru": "Граница становится 2, и появляется лёгкий тон, как DropZone рисует зону с файлами над ней.",
+    "zh": "边线变为 2，并出现淡染，与 DropZone 绘制有文件悬于其上的区域时一样。",
+    "pt": "A borda passa a 2 e o tom suave entra, como o DropZone desenha uma zona com arquivos sobre ela."
+  },
+  "Disabled": {
+    "ja": "無効",
+    "tr": "Devre dışı",
+    "ru": "Отключён",
+    "zh": "禁用",
+    "pt": "Desativado"
+  },
+  "50%": {
+    "ja": "50%",
+    "tr": "50%",
+    "ru": "50%",
+    "zh": "50%",
+    "pt": "50%"
+  },
+  "The whole slot at half strength ($disabled-opacity), and it takes no drop.": {
+    "ja": "スロット全体が半分の濃さになり（$disabled-opacity）、ドロップも受け付けません。",
+    "tr": "Yuvanın tamamı yarı güçte ($disabled-opacity) ve bırakılan dosyayı almaz.",
+    "ru": "Весь слот вполовину силы ($disabled-opacity), и он не принимает перетаскивание.",
+    "zh": "整个占位减半显示（$disabled-opacity），并且不接受拖放。",
+    "pt": "O espaço inteiro a meia força ($disabled-opacity), e ele não aceita soltar arquivos."
+  },
+  "A dashed “+” the size of a thumbnail, right after the pictures it adds to: one more goes here, in the place the next one will appear. It is a button that opens the file picker, and a drop target of its own. From FieldRun's shot list.": {
+    "ja": "サムネイルと同じ大きさの破線の「+」を、追加先の画像のすぐ後に置きます。もう 1 つがここに、次の画像が現れる場所に入ります。ファイルピッカーを開くボタンであり、それ自体がドロップ先でもあります。FieldRun のショットリストから生まれました。",
+    "tr": "Küçük resim boyutunda, kesik çizgili bir “+”; ekleme yaptığı resimlerin hemen ardında: bir tane daha buraya, bir sonrakinin belireceği yere gelir. Dosya seçiciyi açan bir düğmedir ve kendi başına bir bırakma hedefidir. FieldRun'ın çekim listesinden.",
+    "ru": "Пунктирный «+» размером с миниатюру, сразу после изображений, к которым он добавляет: ещё одно попадёт сюда, на место, где появится следующее. Это кнопка, которая открывает выбор файлов, и самостоятельная цель для перетаскивания. Из списка кадров FieldRun.",
+    "zh": "一个与缩略图同样大小的虚线“+”，紧跟在它要添加到的图片之后：再来一张就放在这里，也就是下一张将要出现的位置。它是一个打开文件选择器的按钮，本身也是一个拖放目标。源自 FieldRun 的拍摄清单。",
+    "pt": "Um “+” tracejado do tamanho de uma miniatura, logo depois das imagens às quais ele adiciona: mais uma entra aqui, no lugar onde a próxima vai aparecer. É um botão que abre o seletor de arquivos e, por si só, um alvo para soltar arquivos. Da lista de fotos do FieldRun."
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "Press a “+” to choose pictures, or drag some from your computer onto it. Kitchen is full, so its slot is disabled. Back garden has no picture yet, so it has no slot: the first upload is a button with words.": {
+    "ja": "「+」を押して画像を選ぶか、コンピューターから画像をその上にドラッグしてください。Kitchen はいっぱいなので、そのスロットは無効です。Back garden にはまだ画像がないので、スロットがありません。最初のアップロードは文字のあるボタンです。",
+    "tr": "Resim seçmek için bir “+”ya basın ya da bilgisayarınızdan birkaçını üzerine sürükleyin. Kitchen dolu, bu yüzden yuvası devre dışı. Back garden'ın henüz resmi yok, bu yüzden yuvası da yok: ilk yükleme, üzerinde sözcük olan bir düğmedir.",
+    "ru": "Нажмите «+», чтобы выбрать изображения, или перетащите несколько на него с компьютера. Kitchen заполнен, поэтому его слот отключён. У Back garden пока нет изображения, поэтому нет и слота: первая загрузка — это кнопка со словами.",
+    "zh": "按“+”选择图片，或从电脑把图片拖到它上面。Kitchen 已满，所以它的占位被禁用。Back garden 还没有图片，所以没有占位：第一次上传用的是带文字的按钮。",
+    "pt": "Pressione um “+” para escolher imagens, ou arraste algumas do computador para cima dele. Kitchen está cheio, então o espaço dele está desativado. Back garden ainda não tem imagem, então não tem espaço: o primeiro envio é um botão com palavras."
+  },
+  "When to Use It": {
+    "ja": "使う場面",
+    "tr": "Ne Zaman Kullanılır",
+    "ru": "Когда использовать",
+    "zh": "何时使用",
+    "pt": "Quando Usar"
+  },
+  "<1>After pictures that take more of the same:</1> a shot's photos, a report's attachments, a gallery. The pictures say what the “+” adds, so it needs no words on the screen.": {
+    "ja": "<1>同じ種類をさらに受け入れる画像の後：</1>ショットの写真、レポートの添付ファイル、ギャラリーなど。「+」が何を追加するかは画像が伝えるので、画面上に文字は要りません。",
+    "tr": "<1>Aynısından daha fazlasını alan resimlerin ardında:</1> bir çekimin fotoğrafları, bir raporun ekleri, bir galeri. “+”nın ne eklediğini resimler söyler, bu yüzden ekranda sözcük gerekmez.",
+    "ru": "<1>После изображений, к которым добавляют ещё такие же:</1> фотографии кадра, вложения отчёта, галерея. Изображения говорят, что добавляет «+», поэтому слова на экране ему не нужны.",
+    "zh": "<1>放在还能再加同类内容的图片之后：</1>一个拍摄项的照片、一份报告的附件、一个图库。图片已经说明了“+”添加的是什么，所以屏幕上不需要文字。",
+    "pt": "<1>Depois de imagens que aceitam mais do mesmo:</1> as fotos de um item, os anexos de um relatório, uma galeria. As imagens dizem o que o “+” adiciona, então ele não precisa de palavras na tela."
+  },
+  "<1>Where there is room beside them.</1> On a desk, a row of pictures and its slot leave the name plenty of width (FieldRun: 402 wide on a 1440 screen).": {
+    "ja": "<1>横に余裕がある場所。</1>デスクトップでは、画像の行とそのスロットを置いても、名前には十分な幅が残ります（FieldRun：1440 の画面で幅 402）。",
+    "tr": "<1>Yanlarında yer olan yerde.</1> Masaüstünde bir resim satırı ve yuvası, ada bol bol genişlik bırakır (FieldRun: 1440'lık ekranda 402 genişlik).",
+    "ru": "<1>Там, где рядом с ними есть место.</1> На десктопе ряд изображений и его слот оставляют названию достаточно ширины (FieldRun: 402 в ширину на экране 1440).",
+    "zh": "<1>放在图片旁边有空间的地方。</1>在桌面端，一行图片加上它的占位仍给名称留出充足的宽度（FieldRun：在 1440 的屏幕上宽 402）。",
+    "pt": "<1>Onde há lugar ao lado delas.</1> Em um desktop, uma fileira de imagens e o seu espaço deixam bastante largura para o nome (FieldRun: 402 de largura em uma tela de 1440)."
+  },
+  "<1>Once there is a picture.</1> The slot reads as “another” only next to the first one.": {
+    "ja": "<1>画像が 1 つでもあるとき。</1>スロットは、最初の画像の隣にあって初めて「もう 1 つ」と読めます。",
+    "tr": "<1>Bir resim olduktan sonra.</1> Yuva ancak ilk resmin yanında “bir tane daha” diye okunur.",
+    "ru": "<1>Когда уже есть изображение.</1> Слот читается как «ещё одно» только рядом с первым.",
+    "zh": "<1>已经有一张图片之后。</1>只有挨着第一张图片，这个占位才会被读作“再来一张”。",
+    "pt": "<1>Quando já há uma imagem.</1> O espaço só é lido como “mais uma” ao lado da primeira."
+  },
+  "When Not To": {
+    "ja": "使わない場面",
+    "tr": "Ne Zaman Kullanılmaz",
+    "ru": "Когда не использовать",
+    "zh": "何时不用",
+    "pt": "Quando Não Usar"
+  },
+  "<1>The first upload.</1> With nothing beside it, a lone “+” doesn't say what it adds: use a <2>Button</2> with words (Upload, Take a Photo).": {
+    "ja": "<1>最初のアップロード。</1>横に何もないと、「+」だけでは何を追加するのか伝わりません。文字のある <2>Button</2>（Upload、Take a Photo）を使ってください。",
+    "tr": "<1>İlk yükleme.</1> Yanında hiçbir şey yokken tek başına bir “+” ne eklediğini söylemez: üzerinde sözcük olan bir <2>Button</2> kullanın (Upload, Take a Photo).",
+    "ru": "<1>Первая загрузка.</1> Когда рядом ничего нет, одинокий «+» не говорит, что он добавляет: используйте <2>Button</2> со словами (Upload, Take a Photo).",
+    "zh": "<1>第一次上传。</1>旁边什么都没有时，孤零零的“+”说明不了它添加的是什么：请使用带文字的 <2>Button</2>（Upload、Take a Photo）。",
+    "pt": "<1>O primeiro envio.</1> Sem nada ao lado, um “+” sozinho não diz o que adiciona: use um <2>Button</2> com palavras (Upload, Take a Photo)."
+  },
+  "<1>Where the name gets narrow.</1> On a phone, the slot beside the photo took 52 from the row (44 and its 8): on an iPhone 16 (393 wide) FieldRun's shot name was left 129 wide, and “Wide shot of the site” wrapped to two lines. There, put Upload Another on its own line under the name, as a Button, or in the row's “…” menu.": {
+    "ja": "<1>名前の幅が狭くなる場所。</1>スマートフォンでは、写真の横のスロットが行から 52（44 とその 8）を取りました。iPhone 16（幅 393）では FieldRun のショット名に残った幅は 129 で、「Wide shot of the site」が 2 行に折り返されました。そこでは Upload Another を、名前の下の独立した行に Button として置くか、行の「…」メニューに入れてください。",
+    "tr": "<1>Adın daraldığı yerde.</1> Telefonda fotoğrafın yanındaki yuva satırdan 52 aldı (44 ve 8'i): iPhone 16'da (393 genişlik) FieldRun'ın çekim adına 129 genişlik kaldı ve “Wide shot of the site” iki satıra bölündü. Orada Upload Another'ı adın altında kendi satırına, bir Button olarak ya da satırın “…” menüsüne koyun.",
+    "ru": "<1>Там, где названию становится тесно.</1> На телефоне слот рядом с фотографией забирал у строки 52 (44 и его 8): на iPhone 16 (ширина 393) названию кадра в FieldRun оставалось 129, и «Wide shot of the site» переносилось на две строки. Там поместите Upload Another на отдельную строку под названием, в виде Button, или в меню «…» этой строки.",
+    "zh": "<1>名称会变窄的地方。</1>在手机上，照片旁的占位从这一行里占去 52（44 加上它的 8）：在 iPhone 16（宽 393）上，FieldRun 的拍摄项名称只剩 129 宽，“Wide shot of the site”折成了两行。在那里，请把 Upload Another 作为 Button 单独放在名称下面的一行，或放进这一行的“…”菜单。",
+    "pt": "<1>Onde o nome fica estreito.</1> Em um telefone, o espaço ao lado da foto tirava 52 da linha (44 e os seus 8): em um iPhone 16 (393 de largura) o nome do item no FieldRun ficava com 129 de largura, e “Wide shot of the site” quebrava em duas linhas. Ali, ponha Upload Another em uma linha própria sob o nome, como um Button, ou no menu “…” da linha."
+  },
+  "<1>Anything that is not a picture.</1> A row in a table, a person, a note: a Button that says it (+ Add Row). The square is the picture's shape; it means “one more of these”.": {
+    "ja": "<1>画像ではないもの。</1>表の行、人、メモなどには、それを言葉で伝える Button（+ Add Row）を使います。正方形は画像の形で、「これをもう 1 つ」という意味です。",
+    "tr": "<1>Resim olmayan her şey.</1> Tablodaki bir satır, bir kişi, bir not: bunu söyleyen bir Button (+ Add Row). Kare, resmin biçimidir; “bunlardan bir tane daha” demektir.",
+    "ru": "<1>Всё, что не является изображением.</1> Строка таблицы, человек, заметка: Button, которая это говорит (+ Add Row). Квадрат — форма изображения; он означает «ещё одно такое же».",
+    "zh": "<1>任何不是图片的东西。</1>表格里的一行、一个人、一条备注：用一个把话说明白的 Button（+ Add Row）。正方形是图片的形状，它的意思是“再来一个这样的”。",
+    "pt": "<1>Qualquer coisa que não seja uma imagem.</1> Uma linha em uma tabela, uma pessoa, uma nota: um Button que diga isso (+ Add Row). O quadrado é o formato da imagem; ele significa “mais uma dessas”."
+  },
+  "<1>Inside a <2>DropZone</2>.</1> When the whole row takes a drop, leave the drop to the zone; the slot is then only the button.": {
+    "ja": "<1><2>DropZone</2> の中。</1>行全体がドロップを受け取るときは、ドロップはゾーンに任せます。その場合、スロットはボタンとしてだけ働きます。",
+    "tr": "<1>Bir <2>DropZone</2>'un içinde.</1> Satırın tamamı bırakılanı aldığında bırakmayı bölgeye bırakın; yuva o zaman yalnızca düğmedir.",
+    "ru": "<1>Внутри <2>DropZone</2>.</1> Когда перетаскивание принимает вся строка, оставьте его зоне; тогда слот — только кнопка.",
+    "zh": "<1>在 <2>DropZone</2> 内部。</1>当整行都接受拖放时，把拖放交给这个区域；此时占位就只是按钮。",
+    "pt": "<1>Dentro de um <2>DropZone</2>.</1> Quando a linha inteira aceita arquivos soltos, deixe isso para a zona; o espaço então é só o botão."
+  },
+  "Measurements": {
+    "ja": "寸法",
+    "tr": "Ölçüler",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Medidas"
+  },
+  "States, in Both Themes": {
+    "ja": "両方のテーマでの状態",
+    "tr": "Durumlar, Her İki Temada",
+    "ru": "Состояния в обеих темах",
+    "zh": "两种主题下的状态",
+    "pt": "Estados, nos Dois Temas"
+  },
+  "Each state frozen, beside the thumbnail it follows, in a light theme and a dark one. The accent is the theme's own, so the slot is blue in Apollo White and violet in Tokyo Neon.": {
+    "ja": "それぞれの状態を、後に続くサムネイルの横に固定して、ライトテーマとダークテーマで示します。アクセントはテーマ自身のものなので、スロットは Apollo White では青、Tokyo Neon では紫になります。",
+    "tr": "Her durum dondurulmuş olarak, ardından geldiği küçük resmin yanında, açık bir temada ve koyu bir temada. Vurgu rengi temanın kendisinindir; bu yüzden yuva Apollo White'ta mavi, Tokyo Neon'da mordur.",
+    "ru": "Каждое состояние зафиксировано, рядом с миниатюрой, за которой идёт слот, в светлой теме и в тёмной. Акцентный цвет у каждой темы свой, поэтому слот синий в Apollo White и фиолетовый в Tokyo Neon.",
+    "zh": "每种状态都被定格，挨着它紧跟的缩略图，分别显示在浅色主题和深色主题中。强调色是主题自己的，所以占位在 Apollo White 中是蓝色，在 Tokyo Neon 中是紫色。",
+    "pt": "Cada estado congelado, ao lado da miniatura que ele segue, em um tema claro e em um escuro. A cor de destaque é a do próprio tema, então o espaço é azul no Apollo White e violeta no Tokyo Neon."
+  },
+  "Apollo White (light)": {
+    "ja": "Apollo White（ライト）",
+    "tr": "Apollo White (açık)",
+    "ru": "Apollo White (светлая)",
+    "zh": "Apollo White（浅色）",
+    "pt": "Apollo White (claro)"
+  },
+  "Rest": {
+    "ja": "静止",
+    "tr": "Durağan",
+    "ru": "Покой",
+    "zh": "静止",
+    "pt": "Repouso"
+  },
+  "Hover": {
+    "ja": "ホバー",
+    "tr": "Üzerine Gelme",
+    "ru": "Наведение",
+    "zh": "悬停",
+    "pt": "Sob o Ponteiro"
+  },
+  "Pressed": {
+    "ja": "押下",
+    "tr": "Basılı",
+    "ru": "Нажатие",
+    "zh": "按下",
+    "pt": "Pressionado"
+  },
+  "Focus": {
+    "ja": "フォーカス",
+    "tr": "Odak",
+    "ru": "Фокус",
+    "zh": "焦点",
+    "pt": "Foco"
+  },
+  "A File Over It": {
+    "ja": "ファイルが上にあるとき",
+    "tr": "Üzerinde Bir Dosya",
+    "ru": "Файл над ним",
+    "zh": "文件悬于其上",
+    "pt": "Um Arquivo Sobre Ele"
+  },
+  "Tokyo Neon (dark)": {
+    "ja": "Tokyo Neon（ダーク）",
+    "tr": "Tokyo Neon (koyu)",
+    "ru": "Tokyo Neon (тёмная)",
+    "zh": "Tokyo Neon（深色）",
+    "pt": "Tokyo Neon (escuro)"
+  },
+  "Keyboard and Screen Readers": {
+    "ja": "キーボードとスクリーンリーダー",
+    "tr": "Klavye ve Ekran Okuyucular",
+    "ru": "Клавиатура и программы чтения с экрана",
+    "zh": "键盘与屏幕阅读器",
+    "pt": "Teclado e Leitores de Tela"
+  },
+  "<1>A real button.</1> Tab reaches it after the pictures; Enter or Space opens the file picker. Its focus ring is the accent, 2 wide and 2 out.": {
+    "ja": "<1>本物のボタンです。</1>Tab は画像の後にここへ届き、Enter または Space でファイルピッカーが開きます。フォーカスリングはアクセントの色で、幅 2、外側に 2 です。",
+    "tr": "<1>Gerçek bir düğme.</1> Tab ona resimlerden sonra ulaşır; Enter ya da Space dosya seçiciyi açar. Odak halkası vurgu rengindedir, 2 genişliğinde ve 2 dışarıda.",
+    "ru": "<1>Настоящая кнопка.</1> Tab доходит до неё после изображений; Enter или Space открывает выбор файлов. Её кольцо фокуса — акцентного цвета, шириной 2 и с отступом 2 наружу.",
+    "zh": "<1>一个真正的按钮。</1>Tab 在图片之后到达它；Enter 或 Space 打开文件选择器。它的焦点环使用强调色，宽 2，向外 2。",
+    "pt": "<1>Um botão de verdade.</1> O Tab chega a ele depois das imagens; Enter ou Space abre o seletor de arquivos. O anel de foco dele é a cor de destaque, 2 de largura e 2 para fora."
+  },
+  "<1>It says what it adds, and to what.</1> Screen readers hear “Upload another for Front door, button”: the name is <2>aria-label</2>, and the “+” is hidden from them. Every slot on a page has its own name, so a list of buttons tells them apart.": {
+    "ja": "<1>何を、何に追加するかを伝えます。</1>スクリーンリーダーには「Upload another for Front door, button」と聞こえます。名前は <2>aria-label</2> で、「+」はスクリーンリーダーから隠されています。ページ上のスロットはそれぞれ自分の名前を持つので、ボタンの一覧でも区別できます。",
+    "tr": "<1>Neyi, neye eklediğini söyler.</1> Ekran okuyucular “Upload another for Front door, button” duyar: ad <2>aria-label</2>'dır, “+” ise onlardan gizlenir. Sayfadaki her yuvanın kendi adı vardır; böylece bir düğme listesi onları birbirinden ayırır.",
+    "ru": "<1>Он говорит, что добавляет и к чему.</1> Программы чтения с экрана слышат «Upload another for Front door, button»: имя задано через <2>aria-label</2>, а «+» от них скрыт. У каждого слота на странице своё имя, поэтому в списке кнопок их можно различить.",
+    "zh": "<1>它会说明添加什么、加到哪里。</1>屏幕阅读器听到的是“Upload another for Front door, button”：名称来自 <2>aria-label</2>，而“+”对它们是隐藏的。页面上的每个占位都有自己的名称，所以在按钮列表里能把它们区分开。",
+    "pt": "<1>Ele diz o que adiciona, e a quê.</1> Leitores de tela ouvem “Upload another for Front door, button”: o nome é o <2>aria-label</2>, e o “+” fica oculto para eles. Cada espaço em uma página tem o próprio nome, então uma lista de botões os distingue."
+  },
+  "<1>What happened is said.</1> After a pick or a drop, a status line (on the page from the start, empty) says “1 added to Front door”, or what was turned away and why.": {
+    "ja": "<1>何が起きたかを伝えます。</1>選択またはドロップの後、ステータス行（最初からページ上にあり、空です）が「1 added to Front door」と伝えるか、何が受け付けられなかったかとその理由を伝えます。",
+    "tr": "<1>Ne olduğu söylenir.</1> Bir seçimden ya da bırakmadan sonra bir durum satırı (baştan beri sayfada, boş) “1 added to Front door” der ya da neyin geri çevrildiğini ve nedenini söyler.",
+    "ru": "<1>О том, что произошло, сообщается.</1> После выбора или перетаскивания строка состояния (она на странице с самого начала, пустая) говорит «1 added to Front door» либо что было отклонено и почему.",
+    "zh": "<1>发生了什么会被说出来。</1>选择或拖放之后，一行状态文字（从一开始就在页面上，内容为空）会说“1 added to Front door”，或者说明哪些被拒收以及原因。",
+    "pt": "<1>O que aconteceu é dito.</1> Depois de uma escolha ou de soltar arquivos, uma linha de status (na página desde o início, vazia) diz “1 added to Front door”, ou o que foi recusado e por quê."
+  },
+  "<1>Disabled says why.</1> A full shot's slot is disabled, so it leaves the Tab order, and the row says why in words (“Full: 2 is the limit”), not only by fading.": {
+    "ja": "<1>無効のときは理由を伝えます。</1>いっぱいになったショットのスロットは無効になるので Tab の順序から外れ、行は薄くするだけでなく、言葉で理由を伝えます（「Full: 2 is the limit」）。",
+    "tr": "<1>Devre dışıyken nedenini söyler.</1> Dolu bir çekimin yuvası devre dışıdır, bu yüzden Tab sırasından çıkar; satır nedenini yalnızca soluklaşarak değil, sözcüklerle söyler (“Full: 2 is the limit”).",
+    "ru": "<1>Отключённый слот объясняет почему.</1> Слот заполненного кадра отключён, поэтому он выходит из порядка Tab, а строка объясняет причину словами («Full: 2 is the limit»), а не только блёклостью.",
+    "zh": "<1>禁用时会说明原因。</1>已满的拍摄项的占位被禁用，因此退出 Tab 顺序，而这一行会用文字说明原因（“Full: 2 is the limit”），不只是变淡。",
+    "pt": "<1>Desativado diz por quê.</1> O espaço de um item cheio fica desativado, então sai da ordem do Tab, e a linha diz o motivo em palavras (“Full: 2 is the limit”), não só esmaecendo."
+  },
+  "<1>A drag is extra.</1> Dropping files on it is a shortcut for a mouse; the button is the way for everyone else.": {
+    "ja": "<1>ドラッグは追加の手段です。</1>ファイルをドロップするのはマウス向けのショートカットで、それ以外のすべての人にとってはボタンが手段です。",
+    "tr": "<1>Sürükleme ek bir yoldur.</1> Üzerine dosya bırakmak fare için bir kısayoldur; düğme ise herkesin yoludur.",
+    "ru": "<1>Перетаскивание — дополнение.</1> Бросить на него файлы — быстрый способ для мыши; для всех остальных путь — кнопка.",
+    "zh": "<1>拖放是额外的途径。</1>把文件拖放到它上面是给鼠标用的快捷方式；对其他所有人来说，按钮才是途径。",
+    "pt": "<1>Arrastar é um extra.</1> Soltar arquivos nele é um atalho para o mouse; o botão é o caminho para todos os outros."
+  },
+  "How to Build It": {
+    "ja": "作り方",
+    "tr": "Nasıl Yapılır",
+    "ru": "Как это сделать",
+    "zh": "如何实现",
+    "pt": "Como Construir"
+  },
+  "From NURVUS's parts: a <1>button</1> with <2>Icon</2> <3>add</3>, a hidden file input it clicks, and for the drop the same helpers DropZone uses (a drag that carries files, sorted by <4>accept</4>).": {
+    "ja": "NURVUS の部品から作ります。<2>Icon</2> の <3>add</3> を入れた <1>button</1>、それがクリックする非表示のファイル入力、そしてドロップには DropZone が使うのと同じヘルパー（ファイルを運ぶドラッグだけを扱い、<4>accept</4> で振り分けます）です。",
+    "tr": "NURVUS'un parçalarından: <2>Icon</2> <3>add</3> içeren bir <1>button</1>, onun tıkladığı gizli bir dosya girdisi ve bırakma için DropZone'un kullandığı aynı yardımcılar (dosya taşıyan bir sürükleme, <4>accept</4> ile ayıklanır).",
+    "ru": "Из частей NURVUS: <1>button</1> с <2>Icon</2> <3>add</3>, скрытое поле выбора файла, по которому она щёлкает, а для перетаскивания — те же вспомогательные функции, что использует DropZone (перетаскивание, которое несёт файлы, отсортированные по <4>accept</4>).",
+    "zh": "用 NURVUS 的部件来做：一个带 <2>Icon</2> <3>add</3> 的 <1>button</1>、一个由它点击的隐藏文件输入框，而拖放则使用 DropZone 所用的同一组辅助函数（携带文件的拖动，按 <4>accept</4> 分拣）。",
+    "pt": "Das peças do NURVUS: um <1>button</1> com <2>Icon</2> <3>add</3>, um campo de arquivo oculto em que ele clica e, para soltar arquivos, os mesmos auxiliares que o DropZone usa (um arrasto que carrega arquivos, separados por <4>accept</4>)."
+  }
+}

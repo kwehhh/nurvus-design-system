@@ -1,5 +1,7 @@
 import React from 'react';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './Patterns.scss';
 
@@ -65,6 +67,7 @@ const CHOICES = [
   },
   {
     rule: 'A confirm asks what goes, and its buttons answer it.',
+    told: ['write', 'not'],
     write: ['\u201cRemove your photo?\u201d Keep It, then Remove Photo', '\u201cDelete your account?\u201d Keep My Account, then Delete My Account'],
     not: ['\u201cAre you sure?\u201d No, then Yes', '\u201cRemove?\u201d Cancel, then OK'],
     why: (
@@ -99,6 +102,7 @@ const CHOICES = [
   },
   {
     rule: 'An action that adds leads with a +.',
+    told: ['not'],
     write: ['+ Add Photo', '+ Create Run', '+ New Template'],
     not: ['Add Photo (no icon)', 'A typed “+”'],
     why: (
@@ -111,6 +115,7 @@ const CHOICES = [
   },
   {
     rule: 'One word for one thing, everywhere.',
+    told: ['write', 'not'],
     write: ['a run, a runner: on the landing page, a button, a heading, a mail, the database'],
     not: ['a job here, a run there, a task in the mail'],
     why: (
@@ -122,6 +127,7 @@ const CHOICES = [
   },
   {
     rule: 'One verb for one action, everywhere.',
+    told: ['write', 'not'],
     write: ['Reassign beside the reviewer, Reassign beside the runner, “Reassigned to Rick” after'],
     not: ['Change beside one person, Reassign beside the other, Switch in the mail'],
     why: (
@@ -146,30 +152,34 @@ const CHOICES = [
   },
 ];
 
+// The examples are English labels and stay as they are in every language; a list named in `told` is a description
+// of them (“Keep It, then Remove Photo”), whose joining words are translated.
+const said = (c, list) => (c.told || []).includes(list);
+
 /** Patterns: the words on controls and in messages, and why each choice was made. */
 export default function Writing() {
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Writing</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Writing') }</h1>
+      <p className="dx-lede"><T>
         The words on a control are part of its design. These are the choices NURVUS makes, each with what to write,
         what not to, and why. Each came from a real screen, in NURVUS or in the first app built on it (FieldRun).
-      </p>
+      </T></p>
 
       { CHOICES.map((c, i) => (
         <section key={ c.rule } className="pt-choice" aria-labelledby={ `pt-choice-${i}` }>
-          <h2 className="gd-h2" id={ `pt-choice-${i}` }><span className="gd-n" aria-hidden="true">{ i + 1 }</span>{ c.rule }</h2>
+          <h2 className="gd-h2" id={ `pt-choice-${i}` }><span className="gd-n" aria-hidden="true">{ i + 1 }</span>{ tx(c.rule) }</h2>
           <div className="pt-do">
             <div className="pt-yes">
-              <p className="pt-tag">Write</p>
-              <ul>{ c.write.map((w) => <li key={ w }>{ w }</li>) }</ul>
+              <p className="pt-tag">{ tx('Write') }</p>
+              <ul>{ c.write.map((w) => <li key={ w }>{ said(c, 'write') ? tx(w) : w }</li>) }</ul>
             </div>
             <div className="pt-no">
-              <p className="pt-tag">Not</p>
-              <ul>{ c.not.map((w) => <li key={ w }>{ w }</li>) }</ul>
+              <p className="pt-tag">{ tx('Not') }</p>
+              <ul>{ c.not.map((w) => <li key={ w }>{ said(c, 'not') ? tx(w) : w }</li>) }</ul>
             </div>
           </div>
-          <p className="gd-p">{ c.why }</p>
+          <p className="gd-p"><T>{ c.why }</T></p>
         </section>
       )) }
     </div>

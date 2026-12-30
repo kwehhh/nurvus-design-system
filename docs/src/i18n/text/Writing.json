@@ -1,0 +1,248 @@
+{
+  "@page": "Patterns/Writing",
+  "Buttons and headings are Title Case; everything else is sentence case.": {
+    "ja": "ボタンと見出しはタイトルケース、それ以外はすべてセンテンスケースです。",
+    "tr": "Düğmeler ve başlıklar Title Case, geri kalan her şey sentence case yazılır.",
+    "ru": "Кнопки и заголовки пишутся в Title Case, всё остальное — в sentence case.",
+    "zh": "按钮和标题使用标题式大小写，其余一律使用句子式大小写。",
+    "pt": "Botões e títulos usam Title Case; todo o resto usa sentence case."
+  },
+  "Write": {
+    "ja": "書く",
+    "tr": "Yazın",
+    "ru": "Пишите",
+    "zh": "这样写",
+    "pt": "Escreva"
+  },
+  "Not": {
+    "ja": "書かない",
+    "tr": "Yazmayın",
+    "ru": "Не пишите",
+    "zh": "不这样写",
+    "pt": "Não escreva"
+  },
+  "Say what it does, to what.": {
+    "ja": "何を、何に対して行うのかを書きます。",
+    "tr": "Ne yaptığını ve neye yaptığını söyleyin.",
+    "ru": "Скажите, что оно делает и с чем.",
+    "zh": "说清它做什么、对什么做。",
+    "pt": "Diga o que faz, e a quê."
+  },
+  "No label or message ends in three dots.": {
+    "ja": "ラベルもメッセージも 3 つの点で終わらせません。",
+    "tr": "Hiçbir etiket ya da mesaj üç noktayla bitmez.",
+    "ru": "Ни одна подпись и ни одно сообщение не заканчиваются тремя точками.",
+    "zh": "标签和消息都不以三个点结尾。",
+    "pt": "Nenhum rótulo ou mensagem termina em três pontos."
+  },
+  "Remove, not Delete.": {
+    "ja": "Delete ではなく Remove。",
+    "tr": "Remove, Delete değil.",
+    "ru": "Remove, а не Delete.",
+    "zh": "用 Remove，不用 Delete。",
+    "pt": "Remove, não Delete."
+  },
+  "A confirm asks what goes, and its buttons answer it.": {
+    "ja": "確認では何がなくなるのかを尋ね、ボタンがそれに答えます。",
+    "tr": "Onay, neyin gideceğini sorar; düğmeleri de bu soruyu yanıtlar.",
+    "ru": "Подтверждение спрашивает, что исчезнет, а его кнопки отвечают на этот вопрос.",
+    "zh": "确认框问的是什么会消失，按钮则回答这个问题。",
+    "pt": "Uma confirmação pergunta o que vai embora, e seus botões respondem."
+  },
+  "“Remove your photo?” Keep It, then Remove Photo": {
+    "ja": "“Remove your photo?” Keep It、次に Remove Photo",
+    "tr": "“Remove your photo?” Keep It, sonra Remove Photo",
+    "ru": "“Remove your photo?” Keep It, затем Remove Photo",
+    "zh": "“Remove your photo?” Keep It，然后是 Remove Photo",
+    "pt": "“Remove your photo?” Keep It, depois Remove Photo"
+  },
+  "“Delete your account?” Keep My Account, then Delete My Account": {
+    "ja": "“Delete your account?” Keep My Account、次に Delete My Account",
+    "tr": "“Delete your account?” Keep My Account, sonra Delete My Account",
+    "ru": "“Delete your account?” Keep My Account, затем Delete My Account",
+    "zh": "“Delete your account?” Keep My Account，然后是 Delete My Account",
+    "pt": "“Delete your account?” Keep My Account, depois Delete My Account"
+  },
+  "“Are you sure?” No, then Yes": {
+    "ja": "“Are you sure?” No、次に Yes",
+    "tr": "“Are you sure?” No, sonra Yes",
+    "ru": "“Are you sure?” No, затем Yes",
+    "zh": "“Are you sure?” No，然后是 Yes",
+    "pt": "“Are you sure?” No, depois Yes"
+  },
+  "“Remove?” Cancel, then OK": {
+    "ja": "“Remove?” Cancel、次に OK",
+    "tr": "“Remove?” Cancel, sonra OK",
+    "ru": "“Remove?” Cancel, затем OK",
+    "zh": "“Remove?” Cancel，然后是 OK",
+    "pt": "“Remove?” Cancel, depois OK"
+  },
+  "After it, say what happened, and what did not change.": {
+    "ja": "終わったら、何が起きたか、何が変わっていないかを伝えます。",
+    "tr": "Sonrasında ne olduğunu ve neyin değişmediğini söyleyin.",
+    "ru": "После действия скажите, что произошло и что не изменилось.",
+    "zh": "完成之后，说明发生了什么，以及什么没有变。",
+    "pt": "Depois, diga o que aconteceu e o que não mudou."
+  },
+  "When it fails, say what did not happen, then what to do.": {
+    "ja": "失敗したら、何が行われなかったか、次に何をすればよいかを伝えます。",
+    "tr": "Başarısız olduğunda neyin olmadığını, ardından ne yapılacağını söyleyin.",
+    "ru": "При сбое скажите, что не произошло, а затем — что делать.",
+    "zh": "失败时，先说什么没有完成，再说该怎么做。",
+    "pt": "Quando falhar, diga o que não aconteceu e, em seguida, o que fazer."
+  },
+  "An action that adds leads with a +.": {
+    "ja": "追加するアクションは + で始めます。",
+    "tr": "Ekleyen bir eylem + ile başlar.",
+    "ru": "Действие, которое что-то добавляет, начинается с +.",
+    "zh": "用于添加的操作以 + 开头。",
+    "pt": "Uma ação que adiciona começa com um +."
+  },
+  "Add Photo (no icon)": {
+    "ja": "Add Photo（アイコンなし）",
+    "tr": "Add Photo (simge yok)",
+    "ru": "Add Photo (без значка)",
+    "zh": "Add Photo（没有图标）",
+    "pt": "Add Photo (sem ícone)"
+  },
+  "A typed “+”": {
+    "ja": "文字として入力した “+”",
+    "tr": "Klavyeyle yazılmış bir “+”",
+    "ru": "Набранный с клавиатуры “+”",
+    "zh": "手动输入的 “+”",
+    "pt": "Um “+” digitado"
+  },
+  "One word for one thing, everywhere.": {
+    "ja": "1 つのものには、どこでも 1 つの言葉。",
+    "tr": "Bir şey için her yerde tek bir sözcük.",
+    "ru": "Одно слово для одной вещи — везде.",
+    "zh": "一样东西，处处只用一个词。",
+    "pt": "Uma palavra para uma coisa, em todo lugar."
+  },
+  "a run, a runner: on the landing page, a button, a heading, a mail, the database": {
+    "ja": "a run、a runner: ランディングページでも、ボタンでも、見出しでも、メールでも、データベースでも",
+    "tr": "a run, a runner: açılış sayfasında, bir düğmede, bir başlıkta, bir e-postada, veritabanında",
+    "ru": "a run, a runner: на лендинге, на кнопке, в заголовке, в письме, в базе данных",
+    "zh": "a run、a runner：在落地页、按钮、标题、邮件和数据库里都是如此",
+    "pt": "a run, a runner: na landing page, em um botão, em um título, em um e-mail, no banco de dados"
+  },
+  "a job here, a run there, a task in the mail": {
+    "ja": "ここでは a job、あちらでは a run、メールでは a task",
+    "tr": "burada a job, şurada a run, e-postada a task",
+    "ru": "здесь a job, там a run, в письме a task",
+    "zh": "这里叫 a job，那里叫 a run，邮件里又叫 a task",
+    "pt": "a job aqui, a run ali, a task no e-mail"
+  },
+  "One verb for one action, everywhere.": {
+    "ja": "1 つのアクションには、どこでも 1 つの動詞。",
+    "tr": "Bir eylem için her yerde tek bir fiil.",
+    "ru": "Один глагол для одного действия — везде.",
+    "zh": "一个操作，处处只用一个动词。",
+    "pt": "Um verbo para uma ação, em todo lugar."
+  },
+  "Reassign beside the reviewer, Reassign beside the runner, “Reassigned to Rick” after": {
+    "ja": "レビュアーの横に Reassign、ランナーの横にも Reassign、その後は “Reassigned to Rick”",
+    "tr": "İnceleyenin yanında Reassign, runner'ın yanında Reassign, sonrasında “Reassigned to Rick”",
+    "ru": "Reassign рядом с проверяющим, Reassign рядом с исполнителем, а после — “Reassigned to Rick”",
+    "zh": "审核人旁边是 Reassign，执行人旁边也是 Reassign，之后显示 “Reassigned to Rick”",
+    "pt": "Reassign ao lado do revisor, Reassign ao lado do runner, “Reassigned to Rick” depois"
+  },
+  "Change beside one person, Reassign beside the other, Switch in the mail": {
+    "ja": "ある人の横では Change、別の人の横では Reassign、メールでは Switch",
+    "tr": "Bir kişinin yanında Change, diğerinin yanında Reassign, e-postada Switch",
+    "ru": "Change рядом с одним человеком, Reassign рядом с другим, Switch в письме",
+    "zh": "一个人旁边是 Change，另一个人旁边是 Reassign，邮件里又是 Switch",
+    "pt": "Change ao lado de uma pessoa, Reassign ao lado da outra, Switch no e-mail"
+  },
+  "Typographer’s marks.": {
+    "ja": "組版用の記号。",
+    "tr": "Tipografik işaretler.",
+    "ru": "Типографские знаки.",
+    "zh": "印刷体标点。",
+    "pt": "Sinais tipográficos."
+  },
+  "The words on a control are part of its design. These are the choices NURVUS makes, each with what to write, what not to, and why. Each came from a real screen, in NURVUS or in the first app built on it (FieldRun).": {
+    "ja": "コントロールに書かれた言葉は、そのデザインの一部です。ここにあるのは NURVUS の選択で、それぞれに書くもの、書かないもの、その理由を示します。どれも NURVUS か、その上に作られた最初のアプリ（FieldRun）の実際の画面から生まれました。",
+    "tr": "Bir kontrolün üzerindeki sözcükler tasarımının parçasıdır. Bunlar NURVUS'un yaptığı seçimlerdir; her birinde ne yazılacağı, ne yazılmayacağı ve nedeni yer alır. Her biri gerçek bir ekrandan geldi: NURVUS'tan ya da onun üzerine kurulan ilk uygulamadan (FieldRun).",
+    "ru": "Слова на элементе управления — часть его дизайна. Здесь собраны решения NURVUS: в каждом — что писать, чего не писать и почему. Каждое пришло с реального экрана — в NURVUS или в первом приложении, построенном на нём (FieldRun).",
+    "zh": "控件上的文字是其设计的一部分。以下是 NURVUS 做出的选择，每一条都写明该怎么写、不该怎么写以及原因。每一条都来自真实的界面：NURVUS 自身，或基于它构建的第一个应用（FieldRun）。",
+    "pt": "As palavras em um controle fazem parte do seu design. Estas são as escolhas que o NURVUS faz, cada uma com o que escrever, o que não escrever e por quê. Cada uma veio de uma tela real, no NURVUS ou no primeiro aplicativo construído sobre ele (FieldRun)."
+  },
+  "<1>A label is a command, set apart from the sentences round it. Articles, short joining words and short prepositions stay lower case in the middle; a verb's own particle is part of the verb (Sign In, Set Up). A heading is a name set apart in the same way, so it takes the same case: a page's title, a section's heading, and the <2>Anchor</2> rows that repeat them. Field labels, table column titles, tags, messages and a confirm's question stay sentence case. The full rule is on <3>Button</3>.</1>": {
+    "ja": "<1>ラベルは命令であり、周りの文とは区別されます。冠詞、短い接続語、短い前置詞は途中では小文字のままにし、動詞に付く不変化詞は動詞の一部として扱います（Sign In、Set Up）。見出しも同じように区別される名前なので、同じ大文字小文字の規則に従います。ページのタイトル、セクションの見出し、そしてそれらを繰り返す <2>Anchor</2> の行です。フィールドのラベル、表の列見出し、タグ、メッセージ、確認の質問はセンテンスケースのままです。規則の全体は <3>Button</3> にあります。</1>",
+    "tr": "<1>Etiket bir komuttur ve çevresindeki cümlelerden ayrı durur. Tanımlıklar, kısa bağlaçlar ve kısa edatlar ortada küçük harfle kalır; bir fiilin kendi edatı fiilin parçasıdır (Sign In, Set Up). Başlık da aynı şekilde ayrı duran bir addır, bu yüzden aynı düzeni alır: bir sayfanın başlığı, bir bölümün başlığı ve bunları yineleyen <2>Anchor</2> satırları. Alan etiketleri, tablo sütun başlıkları, tag'ler, mesajlar ve bir onayın sorusu sentence case kalır. Kuralın tamamı <3>Button</3> sayfasındadır.</1>",
+    "ru": "<1>Подпись — это команда, отделённая от предложений вокруг неё. Артикли, короткие союзы и короткие предлоги в середине остаются строчными; частица, принадлежащая глаголу, — часть глагола (Sign In, Set Up). Заголовок — это имя, выделенное таким же образом, поэтому для него действует тот же регистр: заголовок страницы, заголовок раздела и строки <2>Anchor</2>, которые их повторяют. Подписи полей, заголовки столбцов таблиц, теги, сообщения и вопрос в подтверждении остаются в sentence case. Полное правило — на странице <3>Button</3>.</1>",
+    "zh": "<1>标签是一条命令，与周围的句子区分开来。冠词、短连接词和短介词在中间保持小写；动词自带的小品词是动词的一部分（Sign In、Set Up）。标题是以同样方式区分开来的名称，所以采用同样的大小写：页面的标题、区块的标题，以及重复它们的 <2>Anchor</2> 行。字段标签、表格列标题、标签（tag）、消息和确认框的问题保持句子式大小写。完整规则见 <3>Button</3>。</1>",
+    "pt": "<1>Um rótulo é um comando, destacado das frases ao redor. Artigos, conectivos curtos e preposições curtas ficam em minúsculas no meio; a partícula própria de um verbo faz parte do verbo (Sign In, Set Up). Um título é um nome destacado da mesma forma, então segue a mesma regra: o título de uma página, o título de uma seção e as linhas do <2>Anchor</2> que os repetem. Rótulos de campos, títulos de colunas de tabela, tags, mensagens e a pergunta de uma confirmação ficam em sentence case. A regra completa está em <3>Button</3>.</1>"
+  },
+  "<1>A verb and the thing it acts on. A label is often read alone: a screen reader lists a page's buttons by their words, and a hurried eye reads only the button. The same action on something new and on something that exists can differ: Save Template on a new one, Save Changes on one being edited.</1>": {
+    "ja": "<1>動詞と、その対象です。ラベルは単独で読まれることがよくあります。スクリーンリーダーはページのボタンをその言葉で一覧にし、急いでいる人はボタンだけを読みます。同じアクションでも、新しいものと既にあるものとでは変わることがあります。新しいものには Save Template、編集中のものには Save Changes です。</1>",
+    "tr": "<1>Bir fiil ve etki ettiği şey. Etiket çoğu zaman tek başına okunur: ekran okuyucu bir sayfanın düğmelerini sözcükleriyle listeler, acelesi olan bir göz de yalnızca düğmeyi okur. Aynı eylem yeni bir şeyde ve var olan bir şeyde farklı olabilir: yenisinde Save Template, düzenlenmekte olanda Save Changes.</1>",
+    "ru": "<1>Глагол и то, на что он действует. Подпись часто читают отдельно: программа чтения с экрана перечисляет кнопки страницы по их словам, а торопливый взгляд читает только кнопку. Одно и то же действие над новым и над уже существующим может называться по-разному: Save Template для нового, Save Changes для редактируемого.</1>",
+    "zh": "<1>一个动词，加上它作用的对象。标签常常被单独阅读：屏幕阅读器按文字列出页面上的按钮，匆忙的目光只读按钮。同一个操作，对新建的东西和已有的东西可以不同：新建时用 Save Template，编辑已有的时用 Save Changes。</1>",
+    "pt": "<1>Um verbo e a coisa sobre a qual ele age. Um rótulo muitas vezes é lido sozinho: um leitor de tela lista os botões de uma página pelas suas palavras, e um olhar apressado lê só o botão. A mesma ação em algo novo e em algo que já existe pode ser diferente: Save Template em um novo, Save Changes em um que está sendo editado.</1>"
+  },
+  "<1>A button, a link or a menu's item that opens a dialog, a picker or a form says so with its words, never with “…” or “...” after them (an old desktop habit). The dots add nothing a person acts on: the label already says what happens, and what opens next shows itself. They read as a label that was cut short, and they end up on some buttons and not on others. The same goes for a status while work goes on: “Uploading 3 pictures”, “Loading your runs”, “Saving”, with no dots after. What shows that something is going is what moves: a <2>Loader</2>, a <3>Progress</3> bar, a <4>Skeleton</4>, a button's ring. Dots are punctuation standing in for that motion: they never move, a screen reader reads them aloud or drops them, and they say nothing the words have not. One thing is left alone, because nobody wrote it: words the layout cuts because they do not fit on their line (a long value in a narrow row) end in “…” drawn by the browser or the phone, and the whole text is still there to be read.</1>": {
+    "ja": "<1>ダイアログ、ピッカー、フォームを開くボタン、リンク、メニュー項目は、そのことを言葉で伝え、後ろに “…” や “...” を付けません（昔のデスクトップの習慣です）。点は、人が行動するための情報を何も加えません。ラベルが何が起きるかをすでに伝えており、次に開くものは自分で姿を見せます。点は途中で切れたラベルのように読め、あるボタンには付き、別のボタンには付かないということになります。作業中の状態表示も同じです。“Uploading 3 pictures”、“Loading your runs”、“Saving” とし、後ろに点は付けません。何かが進んでいることを示すのは、動くものです。<2>Loader</2>、<3>Progress</3> のバー、<4>Skeleton</4>、ボタンのリングです。点はその動きの代わりをする句読点にすぎません。動くことはなく、スクリーンリーダーは読み上げるか読み飛ばし、言葉が伝えていないことは何も伝えません。ただし、1 つだけそのままにするものがあります。誰かが書いたものではないからです。行に収まらないためにレイアウトが切り詰めた言葉（狭い行にある長い値）は、ブラウザーやスマートフォンが描く “…” で終わりますが、全文は読める形で残っています。</1>",
+    "tr": "<1>Bir iletişim kutusu, seçici ya da form açan düğme, bağlantı ya da menü öğesi bunu sözcükleriyle söyler; sözcüklerin ardına asla “…” ya da “...” koymaz (eski bir masaüstü alışkanlığı). Noktalar, kişinin harekete geçeceği hiçbir şey eklemez: etiket ne olacağını zaten söyler, ardından açılan şey de kendini gösterir. Yarıda kesilmiş bir etiket gibi okunurlar ve bazı düğmelerde bulunup bazılarında bulunmazlar. İş sürerken gösterilen durum için de aynısı geçerlidir: “Uploading 3 pictures”, “Loading your runs”, “Saving”; arkalarında nokta olmadan. Bir şeyin sürdüğünü gösteren, hareket eden şeydir: bir <2>Loader</2>, bir <3>Progress</3> çubuğu, bir <4>Skeleton</4>, bir düğmenin halkası. Noktalar, o hareketin yerini tutan noktalama işaretleridir: hiç hareket etmezler, ekran okuyucu onları ya sesli okur ya da atlar ve sözcüklerin söylemediği hiçbir şeyi söylemezler. Tek bir şeye dokunulmaz, çünkü onu kimse yazmamıştır: satırına sığmadığı için düzenin kestiği sözcükler (dar bir satırdaki uzun bir değer), tarayıcının ya da telefonun çizdiği “…” ile biter ve metnin tamamı okunmak üzere hâlâ oradadır.</1>",
+    "ru": "<1>Кнопка, ссылка или пункт меню, которые открывают диалог, окно выбора или форму, сообщают об этом словами и никогда — знаками “…” или “...” после них (старая привычка настольных программ). Точки не добавляют ничего, на что человек мог бы опереться: подпись уже говорит, что произойдёт, а то, что откроется дальше, покажет себя само. Они читаются как оборванная подпись и к тому же оказываются на одних кнопках, а на других нет. То же относится к статусу, пока идёт работа: “Uploading 3 pictures”, “Loading your runs”, “Saving” — без точек в конце. То, что процесс идёт, показывает движение: <2>Loader</2>, полоса <3>Progress</3>, <4>Skeleton</4>, кольцо кнопки. Точки — это пунктуация, подменяющая такое движение: они не двигаются, программа чтения с экрана зачитывает их вслух или пропускает, и они не говорят ничего сверх слов. Одно остаётся как есть, потому что этого никто не писал: слова, которые макет обрезает, когда они не помещаются в строку (длинное значение в узкой строке), заканчиваются знаком “…”, нарисованным браузером или телефоном, а весь текст по-прежнему доступен для чтения.</1>",
+    "zh": "<1>会打开对话框、选择器或表单的按钮、链接或菜单项，用文字本身说明这一点，绝不在后面加 “…” 或 “...”（这是旧时桌面软件的习惯）。这些点没有给人任何可据以行动的信息：标签已经说明会发生什么，接下来打开的东西自己会出现。它们读起来像被截断的标签，而且会出现在一些按钮上，另一些上却没有。工作进行中的状态也是一样：“Uploading 3 pictures”、“Loading your runs”、“Saving”，后面都不加点。表明事情正在进行的，是会动的东西：<2>Loader</2>、<3>Progress</3> 进度条、<4>Skeleton</4>、按钮的圆环。点只是替代这种动效的标点：它们从不移动，屏幕阅读器要么把它们读出来，要么略过，而且它们没有说出文字之外的任何内容。只有一种情况不做处理，因为那不是谁写的：因一行放不下而被布局截断的文字（窄行里的长值）会以浏览器或手机绘制的 “…” 结尾，而完整的文字仍然可以读到。</1>",
+    "pt": "<1>Um botão, um link ou um item de menu que abre um diálogo, um seletor ou um formulário diz isso com suas palavras, nunca com “…” ou “...” depois delas (um velho hábito do desktop). Os pontos não acrescentam nada sobre o que a pessoa possa agir: o rótulo já diz o que acontece, e o que abre em seguida se mostra sozinho. Eles parecem um rótulo cortado, e acabam aparecendo em alguns botões e não em outros. O mesmo vale para um status enquanto o trabalho acontece: “Uploading 3 pictures”, “Loading your runs”, “Saving”, sem pontos depois. O que mostra que algo está em andamento é o que se move: um <2>Loader</2>, uma barra de <3>Progress</3>, um <4>Skeleton</4>, o anel de um botão. Pontos são pontuação no lugar desse movimento: nunca se movem, um leitor de tela os lê em voz alta ou os ignora, e não dizem nada que as palavras já não tenham dito. Uma coisa fica como está, porque ninguém a escreveu: palavras que o layout corta por não caberem na linha (um valor longo em uma linha estreita) terminam em “…” desenhado pelo navegador ou pelo telefone, e o texto inteiro continua lá para ser lido.</1>"
+  },
+  "<1>Taking a thing out of a list or off a record is <2>Remove</2>: it is what the person sees happen, and what was made from it stays (runs already sent from a template are unchanged). <3>Delete</3> is kept for the one thing that ends for good: an account.</1>": {
+    "ja": "<1>リストやレコードから何かを取り除くことは <2>Remove</2> です。それが利用者の目に見える出来事であり、そこから作られたものは残ります（テンプレートから送信済みのランは変わりません）。<3>Delete</3> は、完全に終わるただ 1 つのもの、つまりアカウントのために取っておきます。</1>",
+    "tr": "<1>Bir şeyi bir listeden ya da kayıttan çıkarmak <2>Remove</2>'dur: kişinin olduğunu gördüğü şey budur ve ondan yapılmış olanlar kalır (bir şablondan daha önce gönderilmiş run'lar değişmez). <3>Delete</3>, temelli sona eren tek şeye ayrılmıştır: bir hesaba.</1>",
+    "ru": "<1>Убрать что-то из списка или из записи — это <2>Remove</2>: именно это человек видит, а то, что было из этого создано, остаётся (выезды, уже отправленные по шаблону, не меняются). <3>Delete</3> оставлено для единственного, что заканчивается навсегда: учётной записи.</1>",
+    "zh": "<1>把某样东西从列表或记录中拿掉，用 <2>Remove</2>：这正是用户看到发生的事，而由它生成的东西会保留（已通过模板发出的任务不变）。<3>Delete</3> 只留给唯一会彻底终结的东西：账户。</1>",
+    "pt": "<1>Tirar uma coisa de uma lista ou de um registro é <2>Remove</2>: é o que a pessoa vê acontecer, e o que foi feito a partir dela permanece (os runs já enviados a partir de um modelo não mudam). <3>Delete</3> fica reservado para a única coisa que acaba de vez: uma conta.</1>"
+  },
+  "<1>The question names the thing, in sentence case, and ends in a question mark. The go-ahead repeats its verb and its thing, so it reads the same on its own. The way out says what stays: <2>Keep It</2>, never Cancel, which is itself an action where Cancel the Run exists, and never Yes or No, which mean nothing without the question. Where the buttons go is on <3>Actions</3>.</1>": {
+    "ja": "<1>質問は対象の名前をセンテンスケースで挙げ、疑問符で終わります。実行するボタンは質問の動詞と対象を繰り返すので、単独でも同じ意味に読めます。やめるボタンは何が残るかを伝えます。<2>Keep It</2> とし、Cancel は使いません。Cancel the Run があるところでは Cancel そのものがアクションになるからです。Yes や No も使いません。質問がなければ何の意味も持たないからです。ボタンの置き場所は<3>アクション</3>にあります。</1>",
+    "tr": "<1>Soru, şeyin adını sentence case ile söyler ve soru işaretiyle biter. Onay düğmesi sorunun fiilini ve nesnesini yineler, böylece tek başına da aynı şekilde okunur. Çıkış yolu neyin kalacağını söyler: <2>Keep It</2>; asla Cancel değil, çünkü Cancel the Run'ın bulunduğu yerde Cancel'ın kendisi bir eylemdir; asla Yes ya da No da değil, çünkü soru olmadan hiçbir anlam taşımazlar. Düğmelerin nereye konacağı <3>Eylemler</3> sayfasındadır.</1>",
+    "ru": "<1>Вопрос называет предмет, пишется в sentence case и заканчивается вопросительным знаком. Кнопка согласия повторяет его глагол и предмет, поэтому и сама по себе читается так же. Кнопка отказа говорит, что останется: <2>Keep It</2>, но не Cancel, ведь там, где есть Cancel the Run, это само по себе действие, и не Yes или No, которые без вопроса ничего не значат. Где размещать кнопки, сказано на странице <3>Действия</3>.</1>",
+    "zh": "<1>问题点明对象，使用句子式大小写，并以问号结尾。执行按钮重复问题中的动词和对象，所以单独读也是同一个意思。退出按钮说明什么会保留：用 <2>Keep It</2>，绝不用 Cancel，因为在有 Cancel the Run 的地方，Cancel 本身就是一个操作；也绝不用 Yes 或 No，离开问题它们毫无意义。按钮放在哪里，见<3>操作</3>。</1>",
+    "pt": "<1>A pergunta nomeia a coisa, em sentence case, e termina com um ponto de interrogação. O botão que confirma repete o verbo e a coisa, então ele diz o mesmo quando lido sozinho. A saída diz o que fica: <2>Keep It</2>, nunca Cancel, que é uma ação em si onde existe Cancel the Run, e nunca Yes ou No, que não significam nada sem a pergunta. Onde os botões ficam está em <3>Ações</3>.</1>"
+  },
+  "<1>Past tense, the thing by its own name in quotation marks, then the answer to the worry the action raises (what about the runs I already sent?). One or two short sentences.</1>": {
+    "ja": "<1>過去形で書き、対象はその名前を引用符で囲み、続けてそのアクションが生む心配（すでに送ったランはどうなるのか）に答えます。短い文を 1 つか 2 つです。</1>",
+    "tr": "<1>Geçmiş zaman, şeyin kendi adı tırnak içinde, ardından eylemin doğurduğu kaygının yanıtı (daha önce gönderdiğim run'lar ne olacak?). Bir ya da iki kısa cümle.</1>",
+    "ru": "<1>Прошедшее время, предмет под собственным именем в кавычках, затем ответ на тревогу, которую вызывает действие (а что с выездами, которые я уже отправил?). Одно-два коротких предложения.</1>",
+    "zh": "<1>用过去时，对象用它自己的名称并加引号，然后回答这个操作引起的担心（我已经发出的任务怎么办？）。一两个短句即可。</1>",
+    "pt": "<1>Tempo passado, a coisa pelo próprio nome entre aspas, depois a resposta à preocupação que a ação levanta (e os runs que eu já enviei?). Uma ou duas frases curtas.</1>"
+  },
+  "<1>The person needs to know where they stand and what to do next, not what broke. A code helps nobody reading it.</1>": {
+    "ja": "<1>利用者が知る必要があるのは、何が壊れたかではなく、今どういう状況で次に何をすればよいかです。コードは、読む人の誰の役にも立ちません。</1>",
+    "tr": "<1>Kişinin bilmesi gereken, neyin bozulduğu değil, nerede durduğu ve sırada ne yapacağıdır. Bir kod, onu okuyan kimseye yardımcı olmaz.</1>",
+    "ru": "<1>Человеку нужно знать, в каком он положении и что делать дальше, а не что сломалось. Код не помогает никому из читающих.</1>",
+    "zh": "<1>用户需要知道的是自己现在的处境和下一步该做什么，而不是什么坏了。代码对读到它的人毫无帮助。</1>",
+    "pt": "<1>A pessoa precisa saber em que pé está e o que fazer em seguida, não o que quebrou. Um código não ajuda ninguém que o lê.</1>"
+  },
+  "<1>The plus is the <2>add</2> icon, never a typed character, and it says “this makes something new” before the words do. A button that finishes an add form (Add to Team, Create Account) does not take it (<3>Button</3>).</1>": {
+    "ja": "<1>プラスは <2>add</2> アイコンであり、入力した文字ではありません。言葉より先に「これは新しいものを作ります」と伝えます。追加フォームを完了するボタン（Add to Team、Create Account）には付けません（<3>Button</3>）。</1>",
+    "tr": "<1>Artı, <2>add</2> simgesidir, asla yazılmış bir karakter değildir ve sözcüklerden önce “bu yeni bir şey oluşturur” der. Bir ekleme formunu tamamlayan düğme (Add to Team, Create Account) onu almaz (<3>Button</3>).</1>",
+    "ru": "<1>Плюс — это значок <2>add</2>, а не набранный символ, и он говорит «здесь создаётся что-то новое» раньше слов. Кнопка, завершающая форму добавления (Add to Team, Create Account), его не получает (<3>Button</3>).</1>",
+    "zh": "<1>加号是 <2>add</2> 图标，绝不是输入的字符，它先于文字说出“这会创建新东西”。用于完成添加表单的按钮（Add to Team、Create Account）不带加号（<3>Button</3>）。</1>",
+    "pt": "<1>O mais é o ícone <2>add</2>, nunca um caractere digitado, e diz “isto cria algo novo” antes das palavras. Um botão que conclui um formulário de adição (Add to Team, Create Account) não o leva (<3>Button</3>).</1>"
+  },
+  "<1>Pick the word once and use it in every label, heading, message and mail. Two words for one thing read as two things.</1>": {
+    "ja": "<1>言葉は一度決めたら、すべてのラベル、見出し、メッセージ、メールで使います。1 つのものに 2 つの言葉があると、2 つのものとして読まれます。</1>",
+    "tr": "<1>Sözcüğü bir kez seçin ve her etikette, başlıkta, mesajda ve e-postada kullanın. Tek bir şey için iki sözcük, iki ayrı şey gibi okunur.</1>",
+    "ru": "<1>Выберите слово один раз и используйте его в каждой подписи, заголовке, сообщении и письме. Два слова для одной вещи читаются как две вещи.</1>",
+    "zh": "<1>词只选一次，然后在每个标签、标题、消息和邮件里都用它。一样东西用两个词，读起来就像两样东西。</1>",
+    "pt": "<1>Escolha a palavra uma vez e use-a em todo rótulo, título, mensagem e e-mail. Duas palavras para uma coisa são lidas como duas coisas.</1>"
+  },
+  "<1>The same goes for verbs. Where two buttons do the same thing to two different people or things, they take the same verb, and the message after it and the history line repeat it. A second verb makes the person ask whether it does something else. Where the action really is different, the verb says so: Remove takes someone off, Reassign hands it to someone else.</1>": {
+    "ja": "<1>動詞も同じです。2 つのボタンが別々の人やものに同じことをするなら、同じ動詞を使い、その後のメッセージと履歴の行でもその動詞を繰り返します。動詞が 2 つあると、別のことをするのかと利用者に考えさせてしまいます。アクションが本当に違う場合は、動詞がそれを伝えます。Remove は人を外し、Reassign は別の人に引き継ぎます。</1>",
+    "tr": "<1>Aynısı fiiller için de geçerlidir. İki düğme iki farklı kişiye ya da şeye aynı şeyi yapıyorsa aynı fiili alır; sonrasındaki mesaj ve geçmiş satırı da onu yineler. İkinci bir fiil, kişiye bunun başka bir şey yapıp yapmadığını sordurur. Eylem gerçekten farklıysa bunu fiil söyler: Remove birini çıkarır, Reassign işi başka birine devreder.</1>",
+    "ru": "<1>То же относится к глаголам. Если две кнопки делают одно и то же с двумя разными людьми или вещами, у них один глагол, и сообщение после действия и строка истории его повторяют. Второй глагол заставляет человека гадать, не делает ли он что-то другое. Там, где действие действительно другое, об этом говорит глагол: Remove снимает человека, Reassign передаёт дело другому.</1>",
+    "zh": "<1>动词也是如此。两个按钮对两个不同的人或事物做同一件事时，就用同一个动词，之后的消息和历史记录行也重复这个动词。出现第二个动词，会让人疑惑它是不是做别的事。操作确实不同的地方，由动词来说明：Remove 是把某人移出，Reassign 是交给另一个人。</1>",
+    "pt": "<1>O mesmo vale para os verbos. Onde dois botões fazem a mesma coisa com duas pessoas ou coisas diferentes, eles levam o mesmo verbo, e a mensagem depois e a linha do histórico o repetem. Um segundo verbo faz a pessoa se perguntar se ele faz outra coisa. Onde a ação é realmente diferente, o verbo diz isso: Remove tira alguém, Reassign passa para outra pessoa.</1>"
+  },
+  "<1>Curly apostrophes and quotation marks in every string a person reads. A middle dot joins two short facts on one line.</1>": {
+    "ja": "<1>人が読むすべての文字列で、曲線のアポストロフィと引用符を使います。中黒は、1 行の中で 2 つの短い事実をつなぎます。</1>",
+    "tr": "<1>Kişinin okuduğu her metinde kıvrık kesme işaretleri ve tırnak işaretleri. Orta nokta, tek satırdaki iki kısa bilgiyi birleştirir.</1>",
+    "ru": "<1>Типографские апострофы и кавычки в каждой строке, которую читает человек. Точка по центру соединяет два коротких факта в одной строке.</1>",
+    "zh": "<1>凡是人会读到的字符串，都使用弯引号和弯撇号。间隔号把同一行里的两个简短信息连接起来。</1>",
+    "pt": "<1>Apóstrofos e aspas curvos em toda string que uma pessoa lê. Um ponto mediano une dois fatos curtos em uma linha.</1>"
+  }
+}

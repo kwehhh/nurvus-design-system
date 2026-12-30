@@ -1,0 +1,262 @@
+{
+  "@page": "Patterns/Loading",
+  "Show What Loads": {
+    "ja": "読み込まれる内容を表示",
+    "tr": "Yükleneni Göster",
+    "ru": "Показать загруженное",
+    "zh": "显示加载后的内容",
+    "pt": "Mostrar o Que Carrega"
+  },
+  "What a page shows while its data is on the way: a skeleton the shape of the page, there at once and kept at least 400 ms, then the page fading in over 300 ms. A big Loader is the other way, for when there is no shape to draw yet.": {
+    "ja": "データが届くまでのあいだページが表示するもの: ページの形をしたスケルトンをすぐに表示して少なくとも 400 ms 保ち、その後ページが 300 ms かけてフェードインします。もう 1 つの方法は大きな Loader で、まだ描ける形がないときに使います。",
+    "tr": "Verisi yoldayken bir sayfanın gösterdiği şey: sayfanın biçiminde bir iskelet, hemen orada ve en az 400 ms tutulur, ardından sayfa 300 ms içinde belirerek gelir. Büyük bir Loader öteki yoldur; henüz çizilecek bir biçim olmadığında kullanılır.",
+    "ru": "Что страница показывает, пока её данные в пути: скелетон в форме страницы, который появляется сразу и держится не менее 400 ms, после чего страница плавно проявляется за 300 ms. Большой Loader — другой способ, для случаев, когда рисовать форму ещё не из чего.",
+    "zh": "数据还在路上时页面显示什么：与页面形状一致的骨架屏，立即出现并至少保留 400 ms，然后页面在 300 ms 内淡入。大号 Loader 是另一种方式，用于还没有形状可画的时候。",
+    "pt": "O que uma página mostra enquanto seus dados estão a caminho: um esqueleto com a forma da página, presente de imediato e mantido por pelo menos 400 ms, e depois a página surgindo gradualmente em 300 ms. Um Loader grande é a outra forma, para quando ainda não há forma a desenhar."
+  },
+  "When to Show It": {
+    "ja": "表示するタイミング",
+    "tr": "Ne Zaman Gösterilir",
+    "ru": "Когда показывать",
+    "zh": "何时显示",
+    "pt": "Quando Mostrar"
+  },
+  "<1>At once, kept at least 400 ms, then a 300 ms fade.</1> The skeleton is on screen from the first frame, so the page never sits blank. Once it is up it stays at least 400 ms, so it never blinks: a loading state seen for a tenth of a second reads as a flicker, not as loading. A load that takes 150 ms waits until 400 for it; one that takes 1.2 s shows it for 1.2 s. When the page replaces it, the page fades in over 300 ms, from nothing to full.": {
+    "ja": "<1>すぐに表示し、少なくとも 400 ms 保ち、その後 300 ms のフェード。</1>スケルトンは最初のフレームから画面にあるので、ページが空白のままになることはありません。表示されたら少なくとも 400 ms はそのままなので、ちらつくこともありません。10 分の 1 秒だけ見える読み込み状態は、読み込みではなくちらつきに見えるからです。150 ms で終わる読み込みは 400 ms まで待ち、1.2 s かかる読み込みは 1.2 s のあいだスケルトンを表示します。ページがスケルトンと入れ替わるとき、ページは 300 ms かけて、何もない状態から完全な状態へフェードインします。",
+    "tr": "<1>Hemen, en az 400 ms tutulur, sonra 300 ms'lik bir geçiş.</1> İskelet ilk kareden itibaren ekrandadır, bu yüzden sayfa hiç boş durmaz. Bir kez göründüğünde en az 400 ms kalır, bu yüzden hiç göz kırpmaz: saniyenin onda biri kadar görülen bir yükleme durumu yükleme gibi değil, titreme gibi okunur. 150 ms süren bir yükleme onun için 400'e kadar bekler; 1,2 s süren bir yükleme onu 1,2 s gösterir. Sayfa onun yerini aldığında, 300 ms içinde hiçten tama doğru belirerek gelir.",
+    "ru": "<1>Сразу, не менее 400 ms, затем проявление за 300 ms.</1> Скелетон на экране с первого кадра, поэтому страница никогда не стоит пустой. Появившись, он держится не менее 400 ms и поэтому не мигает: состояние загрузки, показанное на десятую долю секунды, воспринимается как мерцание, а не как загрузка. Загрузка длиной 150 ms ждёт ради него до 400; загрузка длиной 1,2 s показывает его 1,2 s. Когда страница сменяет его, она проявляется за 300 ms, от нуля до полной видимости.",
+    "zh": "<1>立即出现，至少保留 400 ms，然后是 300 ms 的淡入。</1>骨架屏从第一帧起就在屏幕上，所以页面不会空白。它一旦出现就至少停留 400 ms，所以不会一闪而过：只看到十分之一秒的加载状态，读起来像闪烁，而不是加载。耗时 150 ms 的加载会为它等到 400；耗时 1.2 s 的加载则显示它 1.2 s。页面替换它时，会在 300 ms 内从无到有淡入。",
+    "pt": "<1>De imediato, mantido por pelo menos 400 ms, depois um fade de 300 ms.</1> O esqueleto está na tela desde o primeiro quadro, então a página nunca fica em branco. Uma vez visível, ele fica pelo menos 400 ms, então nunca pisca: um estado de carregamento visto por um décimo de segundo parece uma cintilação, não um carregamento. Um carregamento que leva 150 ms espera até os 400 por ele; um que leva 1,2 s o mostra por 1,2 s. Quando a página o substitui, ela surge gradualmente em 300 ms, do nada ao total."
+  },
+  "<1>Data already there</1> (a page opened again, a cache): neither. No skeleton and no fade; the page is simply there.": {
+    "ja": "<1>データがすでにある場合</1>（もう一度開いたページ、キャッシュ）: どちらもなし。スケルトンもフェードもなく、ページはただそこにあります。",
+    "tr": "<1>Veri zaten orada</1> (yeniden açılan bir sayfa, bir önbellek): ikisi de yok. İskelet de yok, geçiş de; sayfa doğrudan oradadır.",
+    "ru": "<1>Данные уже есть</1> (страница открыта повторно, кэш): ни того, ни другого. Ни скелетона, ни проявления; страница просто на месте.",
+    "zh": "<1>数据已经就绪</1>（再次打开的页面、缓存）：两者都不要。没有骨架屏，也没有淡入；页面直接就在那里。",
+    "pt": "<1>Dados já presentes</1> (uma página aberta de novo, um cache): nenhum dos dois. Sem esqueleto e sem fade; a página simplesmente está lá."
+  },
+  "<1>Less motion</1> (the system's reduced motion): the skeleton holds still, and the page appears without the fade.": {
+    "ja": "<1>動きを減らす場合</1>（システムの「動きを減らす」設定）: スケルトンは静止し、ページはフェードなしで現れます。",
+    "tr": "<1>Daha az hareket</1> (sistemin azaltılmış hareket ayarı): iskelet sabit durur ve sayfa geçiş olmadan görünür.",
+    "ru": "<1>Меньше движения</1> (системная настройка уменьшения движения): скелетон неподвижен, а страница появляется без проявления.",
+    "zh": "<1>减少动效</1>（系统的“减弱动态效果”设置）：骨架屏保持静止，页面不经淡入直接出现。",
+    "pt": "<1>Menos movimento</1> (o movimento reduzido do sistema): o esqueleto fica parado, e a página aparece sem o fade."
+  },
+  "<1>A button that waits on a server</1> (Button <2>loading</2>): the same at least 400 ms for its ring, and what follows (the word that says it is done, the sheet that closes) waits for it, so it never flickers for a moment and closes.": {
+    "ja": "<1>サーバーを待つボタン</1>（Button の <2>loading</2>）: リングにも同じく少なくとも 400 ms を適用し、その後に続くもの（完了を伝える言葉、閉じるシート）はそれを待ちます。一瞬ちらついて閉じることはありません。",
+    "tr": "<1>Sunucuyu bekleyen bir düğme</1> (Button <2>loading</2>): halkası için aynı en az 400 ms geçerlidir ve ardından gelen şey (bittiğini söyleyen sözcük, kapanan alt sayfa) onu bekler; böylece bir an titreyip kapanmaz.",
+    "ru": "<1>Кнопка, которая ждёт сервер</1> (Button <2>loading</2>): те же не менее 400 ms для её кольца, и то, что следует дальше (слово о том, что всё готово, закрывающаяся шторка), ждёт их, поэтому ничего не мелькает на миг перед закрытием.",
+    "zh": "<1>等待服务器的按钮</1>（Button 的 <2>loading</2>）：它的圆环同样至少保留 400 ms，后面的东西（表示已完成的文字、关闭的面板）要等它，所以不会闪一下就关闭。",
+    "pt": "<1>Um botão que espera por um servidor</1> (Button <2>loading</2>): os mesmos pelo menos 400 ms para o seu anel, e o que vem depois (a palavra que diz que terminou, a folha que se fecha) espera por ele, então nunca pisca por um instante e fecha."
+  },
+  "Load in 150 ms": {
+    "ja": "150 ms で読み込む",
+    "tr": "150 ms'de Yükle",
+    "ru": "Загрузить за 150 ms",
+    "zh": "150 ms 加载",
+    "pt": "Carregar em 150 ms"
+  },
+  "Load in 1.2 s": {
+    "ja": "1.2 s で読み込む",
+    "tr": "1,2 s'de Yükle",
+    "ru": "Загрузить за 1,2 s",
+    "zh": "1.2 s 加载",
+    "pt": "Carregar em 1,2 s"
+  },
+  "Already There": {
+    "ja": "すでにある",
+    "tr": "Zaten Orada",
+    "ru": "Уже есть",
+    "zh": "已经就绪",
+    "pt": "Já Está Lá"
+  },
+  "The data is already there: no skeleton and no fade.": {
+    "ja": "データはすでにあります: スケルトンもフェードもありません。",
+    "tr": "Veri zaten orada: iskelet de yok, geçiş de.",
+    "ru": "Данные уже есть: ни скелетона, ни проявления.",
+    "zh": "数据已经就绪：没有骨架屏，也没有淡入。",
+    "pt": "Os dados já estão lá: sem esqueleto e sem fade."
+  },
+  "Data in 150 ms": {
+    "ja": "データは 150 ms で到着",
+    "tr": "Veri 150 ms'de",
+    "ru": "Данные за 150 ms",
+    "zh": "数据 150 ms 到达",
+    "pt": "Dados em 150 ms"
+  },
+  "The skeleton shows 400 ms (the page waits 250 ms for it), then the page fades in by 700 ms.": {
+    "ja": "スケルトンを 400 ms 表示し（ページはそのために 250 ms 待ちます）、その後 700 ms までにページがフェードインします。",
+    "tr": "İskelet 400 ms görünür (sayfa onun için 250 ms bekler), ardından sayfa 700 ms'ye kadar belirerek gelir.",
+    "ru": "Скелетон виден 400 ms (страница ждёт его 250 ms), затем страница проявляется к 700 ms.",
+    "zh": "骨架屏显示 400 ms（页面为它等待 250 ms），然后页面在 700 ms 前完成淡入。",
+    "pt": "O esqueleto aparece por 400 ms (a página espera 250 ms por ele), depois a página surge gradualmente até os 700 ms."
+  },
+  "skeleton": {
+    "ja": "スケルトン",
+    "tr": "iskelet",
+    "ru": "скелетон",
+    "zh": "骨架屏",
+    "pt": "esqueleto"
+  },
+  "fade": {
+    "ja": "フェード",
+    "tr": "geçiş",
+    "ru": "проявление",
+    "zh": "淡入",
+    "pt": "fade"
+  },
+  "the page": {
+    "ja": "ページ",
+    "tr": "sayfa",
+    "ru": "страница",
+    "zh": "页面",
+    "pt": "a página"
+  },
+  "the data arrives": {
+    "ja": "データが届く",
+    "tr": "veri gelir",
+    "ru": "данные приходят",
+    "zh": "数据到达",
+    "pt": "os dados chegam"
+  },
+  "Data in 600 ms": {
+    "ja": "データは 600 ms で到着",
+    "tr": "Veri 600 ms'de",
+    "ru": "Данные за 600 ms",
+    "zh": "数据 600 ms 到达",
+    "pt": "Dados em 600 ms"
+  },
+  "The skeleton shows 600 ms, then the page fades in by 900 ms.": {
+    "ja": "スケルトンを 600 ms 表示し、その後 900 ms までにページがフェードインします。",
+    "tr": "İskelet 600 ms görünür, ardından sayfa 900 ms'ye kadar belirerek gelir.",
+    "ru": "Скелетон виден 600 ms, затем страница проявляется к 900 ms.",
+    "zh": "骨架屏显示 600 ms，然后页面在 900 ms 前完成淡入。",
+    "pt": "O esqueleto aparece por 600 ms, depois a página surge gradualmente até os 900 ms."
+  },
+  "A Page Skeleton": {
+    "ja": "ページのスケルトン",
+    "tr": "Sayfa İskeleti",
+    "ru": "Скелетон страницы",
+    "zh": "页面骨架屏",
+    "pt": "Um Esqueleto de Página"
+  },
+  "The page drawn in <1>Skeleton</1> blocks where its parts will be: the title, its line, the card, the list. Each block is the size of what loads there, so nothing moves when it arrives: a title 20 tall in its 28 line, a line of body text 16 in its 24, a caption 12 in its 20, a medium Button 40, a picture 64 square. Radii are tokens: 4 for text, the Button's own 12, 8 for a picture.": {
+    "ja": "各部分が入る場所に <1>Skeleton</1> のブロックでページを描きます。タイトル、その下の行、カード、リストです。各ブロックはそこに読み込まれるものと同じ大きさなので、届いたときに何も動きません。タイトルは 28 の行の中で高さ 20、本文の行は 24 の中で 16、キャプションは 20 の中で 12、medium の Button は 40、画像は 64 四方です。角の半径はトークンです。テキストは 4、Button はそれ自身の 12、画像は 8 です。",
+    "tr": "Sayfa, parçalarının olacağı yerlere <1>Skeleton</1> bloklarıyla çizilir: başlık, onun satırı, kart, liste. Her blok orada yüklenecek şeyin boyutundadır, bu yüzden veri geldiğinde hiçbir şey oynamaz: 28'lik satırında 20 yüksekliğinde bir başlık, 24'lük satırında 16'lık bir gövde metni satırı, 20'lik satırında 12'lik bir alt yazı, 40'lık bir medium Button, 64'lük kare bir resim. Köşe yarıçapları token'dır: metin için 4, Button'ın kendi 12'si, resim için 8.",
+    "ru": "Страница, нарисованная блоками <1>Skeleton</1> там, где будут её части: заголовок, его строка, карточка, список. Каждый блок — размера того, что туда загрузится, поэтому при появлении данных ничего не сдвигается: заголовок высотой 20 в строке 28, строка основного текста 16 в строке 24, подпись 12 в строке 20, Button размера medium — 40, картинка — квадрат 64. Радиусы — токены: 4 для текста, собственные 12 у Button, 8 для картинки.",
+    "zh": "在页面各部分将要出现的位置，用 <1>Skeleton</1> 块把页面画出来：标题、它下面的一行、卡片、列表。每个块的大小与将在那里加载的内容一致，所以内容到达时什么都不会移动：标题在 28 的行高里高 20，正文行在 24 里高 16，说明文字在 20 里高 12，medium 的 Button 高 40，图片为 64 见方。圆角半径都是令牌：文字为 4，Button 用它自己的 12，图片为 8。",
+    "pt": "A página desenhada em blocos de <1>Skeleton</1> onde suas partes vão ficar: o título, sua linha, o cartão, a lista. Cada bloco tem o tamanho do que carrega ali, então nada se move quando chega: um título com 20 de altura em sua linha de 28, uma linha de texto de corpo com 16 em seus 24, uma legenda com 12 em seus 20, um Button medium com 40, uma imagem de 64 de lado. Os raios são tokens: 4 para texto, os 12 do próprio Button, 8 para uma imagem."
+  },
+  "A block is a moving tint, never a flat, still grey: the accent at 10% over whatever is under it, so it takes the tint of the page or the card in every theme, and a motion that says “on its way”. FieldRun uses the default look, <1>combined</1> (a band of light every 3.2 s on a subtle 3 s pulse); <2>sheen</2> and <3>pulse</3> are there too, all three usable. The area is <4>aria-busy</4> and screen readers hear “Loading the run…” once, from a status line nobody sees; the blocks say nothing.": {
+    "ja": "ブロックは動く色合いであり、平坦で動かないグレーにはしません。下にあるものの上に 10% のアクセントを重ねるので、どのテーマでもページやカードの色合いを帯びます。そこに「もうすぐ届く」と伝える動きが加わります。FieldRun は既定の見た目である <1>combined</1>（控えめな 3 s のパルスの上に、3.2 s ごとの光の帯）を使います。<2>sheen</2> と <3>pulse</3> もあり、3 つとも使えます。この領域は <4>aria-busy</4> で、スクリーンリーダーは誰にも見えないステータス行から “Loading the run…” を一度だけ聞きます。ブロック自体は何も伝えません。",
+    "tr": "Blok hareket eden bir tondur, asla düz ve durağan bir gri değildir: altında ne varsa onun üzerine %10 vurgu rengi; böylece her temada sayfanın ya da kartın tonunu alır ve “yolda” diyen bir hareket taşır. FieldRun varsayılan görünümü, <1>combined</1> görünümünü kullanır (hafif bir 3 s'lik nabız üzerinde her 3,2 s'de bir ışık bandı); <2>sheen</2> ve <3>pulse</3> da vardır, üçü de kullanılabilir. Alan <4>aria-busy</4> durumundadır ve ekran okuyucular “Loading the run…” sözünü kimsenin görmediği bir durum satırından bir kez duyar; bloklar hiçbir şey söylemez.",
+    "ru": "Блок — это движущийся оттенок, а не плоский неподвижный серый: акцентный цвет на 10% поверх того, что под ним, так что в любой теме он принимает оттенок страницы или карточки, и движение, которое говорит «уже в пути». FieldRun использует вид по умолчанию, <1>combined</1> (полоса света каждые 3,2 s на едва заметной пульсации в 3 s); <2>sheen</2> и <3>pulse</3> тоже есть, пригодны все три. Область помечена <4>aria-busy</4>, и программы чтения с экрана один раз слышат “Loading the run…” из строки состояния, которую никто не видит; сами блоки ничего не сообщают.",
+    "zh": "块是一层会动的色调，绝不是平板、静止的灰色：在它下面的任何东西之上叠加 10% 的强调色，因此在每个主题里都会带上页面或卡片的色调，再加上表示“正在路上”的动效。FieldRun 使用默认外观 <1>combined</1>（在轻微的 3 s 脉动之上，每 3.2 s 扫过一道光带）；<2>sheen</2> 和 <3>pulse</3> 也有，三种都可用。该区域带有 <4>aria-busy</4>，屏幕阅读器会从一条谁也看不见的状态行里听到一次 “Loading the run…”；块本身什么也不说。",
+    "pt": "Um bloco é uma tonalidade em movimento, nunca um cinza chapado e parado: o destaque a 10% sobre o que estiver embaixo, de modo que ele assume a tonalidade da página ou do cartão em todos os temas, e um movimento que diz “a caminho”. O FieldRun usa a aparência padrão, <1>combined</1> (uma faixa de luz a cada 3,2 s sobre uma pulsação sutil de 3 s); <2>sheen</2> e <3>pulse</3> também existem, e as três podem ser usadas. A área é <4>aria-busy</4> e os leitores de tela ouvem “Loading the run…” uma vez, de uma linha de status que ninguém vê; os blocos não dizem nada."
+  },
+  "The run page, loading": {
+    "ja": "読み込み中のランのページ",
+    "tr": "Run sayfası, yüklenirken",
+    "ru": "Страница выезда во время загрузки",
+    "zh": "加载中的任务页面",
+    "pt": "A página do run, carregando"
+  },
+  "The Other Way: A Big Loader": {
+    "ja": "もう 1 つの方法: 大きな Loader",
+    "tr": "Öteki Yol: Büyük Bir Loader",
+    "ru": "Другой способ: большой Loader",
+    "zh": "另一种方式：大号 Loader",
+    "pt": "A Outra Forma: Um Loader Grande"
+  },
+  "The <1>Loader</1> (the logo's Pulse) at 96 with the logo's gradients, centred, its words under it. It says loudly that something is coming and shows nothing of what: for a start where the page's shape is not known yet, not for a page whose parts are. The same timing: at once, at least 400 ms, then the page fades in.": {
+    "ja": "<1>Loader</1>（ロゴの Pulse）を 96 で、ロゴのグラデーション付きで中央に置き、その下に言葉を添えます。何かが来ることをはっきり伝えますが、何が来るかは何も見せません。ページの形がまだ分からない最初の表示のためのもので、各部分が分かっているページには使いません。タイミングは同じです。すぐに表示し、少なくとも 400 ms 保ち、その後ページがフェードインします。",
+    "tr": "<1>Loader</1> (logonun Pulse'ı) 96 boyutunda, logonun gradyanlarıyla, ortada, sözcükleri altında. Bir şeyin geldiğini yüksek sesle söyler ve ne olduğuna dair hiçbir şey göstermez: sayfanın biçiminin henüz bilinmediği bir başlangıç içindir, parçaları bilinen bir sayfa için değil. Zamanlama aynıdır: hemen, en az 400 ms, sonra sayfa belirerek gelir.",
+    "ru": "<1>Loader</1> (Pulse из логотипа) размером 96 с градиентами логотипа, по центру, со словами под ним. Он громко говорит, что что-то на подходе, и ничего не показывает из того, что именно: для запуска, когда форма страницы ещё неизвестна, а не для страницы, части которой известны. Тайминг тот же: сразу, не менее 400 ms, затем страница проявляется.",
+    "zh": "<1>Loader</1>（徽标里的 Pulse）大小为 96，带徽标的渐变，居中，文字在它下方。它响亮地告诉人有东西要来，却不显示来的是什么：用于页面形状尚不清楚的起始阶段，而不是各部分已知的页面。时序相同：立即出现，至少 400 ms，然后页面淡入。",
+    "pt": "O <1>Loader</1> (o Pulse do logotipo) em 96 com os gradientes do logotipo, centralizado, com suas palavras embaixo. Ele diz bem alto que algo está chegando e não mostra nada do quê: para um início em que a forma da página ainda não é conhecida, não para uma página cujas partes já são. O mesmo tempo: de imediato, pelo menos 400 ms, depois a página surge gradualmente."
+  },
+  "The Loader, big and centred": {
+    "ja": "大きく中央に置いた Loader",
+    "tr": "Loader, büyük ve ortada",
+    "ru": "Loader, большой и по центру",
+    "zh": "大号居中的 Loader",
+    "pt": "O Loader, grande e centralizado"
+  },
+  "Not This": {
+    "ja": "こうしない",
+    "tr": "Böyle Değil",
+    "ru": "Так не надо",
+    "zh": "不要这样",
+    "pt": "Assim Não"
+  },
+  "<1>A 1px line at the top of a blank page.</1> It is hard to see: a whole page takes a skeleton or a big Loader.": {
+    "ja": "<1>空白のページの上端に 1px の線。</1>見えにくいからです。ページ全体にはスケルトンか大きな Loader を使います。",
+    "tr": "<1>Boş bir sayfanın tepesinde 1px'lik bir çizgi.</1> Görmesi zordur: bütün bir sayfa bir iskelet ya da büyük bir Loader alır.",
+    "ru": "<1>Линия в 1px вверху пустой страницы.</1> Её трудно заметить: целой странице нужен скелетон или большой Loader.",
+    "zh": "<1>空白页面顶部的一条 1px 线。</1>它很难看清：整个页面要用骨架屏或大号 Loader。",
+    "pt": "<1>Uma linha de 1px no topo de uma página em branco.</1> É difícil de ver: uma página inteira pede um esqueleto ou um Loader grande."
+  },
+  "<1>A flat, still grey block.</1> It reads as something that failed, and it is the heaviest thing on a page that has nothing on it yet.": {
+    "ja": "<1>平坦で動かないグレーのブロック。</1>何かが失敗したように見え、まだ何もないページの上で最も重いものになります。",
+    "tr": "<1>Düz, durağan gri bir blok.</1> Başarısız olmuş bir şey gibi okunur ve üzerinde henüz hiçbir şey olmayan bir sayfadaki en ağır şeydir.",
+    "ru": "<1>Плоский неподвижный серый блок.</1> Он воспринимается как сбой и оказывается самым тяжёлым элементом на странице, где ещё ничего нет.",
+    "zh": "<1>平板、静止的灰色块。</1>它读起来像是出了故障，而且在一个还什么都没有的页面上，它是最重的东西。",
+    "pt": "<1>Um bloco cinza chapado e parado.</1> Parece algo que falhou, e é a coisa mais pesada em uma página que ainda não tem nada."
+  },
+  "<1>A blink.</1> A skeleton or a Loader shown for less than 400 ms, or a page that waits blank before it shows one.": {
+    "ja": "<1>一瞬の点滅。</1>400 ms 未満しか表示されないスケルトンや Loader、あるいはそれらを表示する前に空白で待つページです。",
+    "tr": "<1>Göz kırpma.</1> 400 ms'den kısa gösterilen bir iskelet ya da Loader ya da birini göstermeden önce boş bekleyen bir sayfa.",
+    "ru": "<1>Мигание.</1> Скелетон или Loader, показанный меньше чем на 400 ms, либо страница, которая стоит пустой, прежде чем его показать.",
+    "zh": "<1>一闪而过。</1>显示不到 400 ms 的骨架屏或 Loader，或者在显示它们之前先空白等待的页面。",
+    "pt": "<1>Uma piscada.</1> Um esqueleto ou um Loader mostrado por menos de 400 ms, ou uma página que espera em branco antes de mostrar um."
+  },
+  "<1>A pop.</1> The page swapped in at full strength the instant it is there: let it fade in over 300 ms (unless less motion is asked for).": {
+    "ja": "<1>突然の出現。</1>届いた瞬間にページを最大の濃さで差し替えることです。300 ms かけてフェードインさせます（動きを減らす設定の場合を除く）。",
+    "tr": "<1>Birden belirme.</1> Sayfanın hazır olduğu anda tam gücüyle yerine konması: bırakın 300 ms içinde belirerek gelsin (daha az hareket istenmediyse).",
+    "ru": "<1>Резкое появление.</1> Страница подставлена в полную силу в тот же миг, как она готова: дайте ей проявиться за 300 ms (если не запрошено меньше движения).",
+    "zh": "<1>突然弹出。</1>页面一就绪就以完整强度直接换上：让它在 300 ms 内淡入（除非要求减少动效）。",
+    "pt": "<1>Um estalo.</1> A página trocada com força total no instante em que está pronta: deixe-a surgir gradualmente em 300 ms (a menos que se peça menos movimento)."
+  },
+  "<1>A jump.</1> Blocks of another size than what loads, so the page shifts when it arrives.": {
+    "ja": "<1>ずれ。</1>読み込まれるものと大きさが違うブロックで、届いたときにページが動いてしまいます。",
+    "tr": "<1>Sıçrama.</1> Yüklenenden farklı boyutta bloklar; bu yüzden veri geldiğinde sayfa kayar.",
+    "ru": "<1>Скачок.</1> Блоки другого размера, чем то, что загружается, из-за чего страница сдвигается, когда данные приходят.",
+    "zh": "<1>跳动。</1>块的大小与加载的内容不同，内容到达时页面就会移位。",
+    "pt": "<1>Um salto.</1> Blocos de tamanho diferente do que carrega, de modo que a página se desloca quando chega."
+  },
+  "Show the Skeleton": {
+    "ja": "スケルトンを表示",
+    "tr": "İskeleti Göster",
+    "ru": "Показать скелетон",
+    "zh": "显示骨架屏",
+    "pt": "Mostrar o Esqueleto"
+  },
+  "Loading: data in 150 ms": {
+    "ja": "読み込み中: データは 150 ms で到着",
+    "tr": "Yükleniyor: veri 150 ms'de",
+    "ru": "Загрузка: данные за 150 ms",
+    "zh": "加载中：数据 150 ms 到达",
+    "pt": "Carregando: dados em 150 ms"
+  },
+  "Loading: data in 1200 ms": {
+    "ja": "読み込み中: データは 1200 ms で到着",
+    "tr": "Yükleniyor: veri 1200 ms'de",
+    "ru": "Загрузка: данные за 1200 ms",
+    "zh": "加载中：数据 1200 ms 到达",
+    "pt": "Carregando: dados em 1200 ms"
+  },
+  "Data in 150 ms: the skeleton stayed 400 ms (never a blink), then the page faded in over 300 ms.": {
+    "ja": "データは 150 ms で到着: スケルトンは 400 ms 表示され（点滅はしません）、その後ページが 300 ms かけてフェードインしました。",
+    "tr": "Veri 150 ms'de: iskelet 400 ms kaldı (hiç göz kırpmadan), ardından sayfa 300 ms içinde belirerek geldi.",
+    "ru": "Данные за 150 ms: скелетон держался 400 ms (без мигания), затем страница проявилась за 300 ms.",
+    "zh": "数据 150 ms 到达：骨架屏停留了 400 ms（不会一闪而过），然后页面在 300 ms 内淡入。",
+    "pt": "Dados em 150 ms: o esqueleto ficou 400 ms (nunca uma piscada), depois a página surgiu gradualmente em 300 ms."
+  },
+  "Data in 1200 ms: the skeleton for 1200 ms, then the page faded in over 300 ms.": {
+    "ja": "データは 1200 ms で到着: スケルトンを 1200 ms 表示し、その後ページが 300 ms かけてフェードインしました。",
+    "tr": "Veri 1200 ms'de: 1200 ms boyunca iskelet, ardından sayfa 300 ms içinde belirerek geldi.",
+    "ru": "Данные за 1200 ms: скелетон 1200 ms, затем страница проявилась за 300 ms.",
+    "zh": "数据 1200 ms 到达：骨架屏显示 1200 ms，然后页面在 300 ms 内淡入。",
+    "pt": "Dados em 1200 ms: o esqueleto por 1200 ms, depois a página surgiu gradualmente em 300 ms."
+  }
+}

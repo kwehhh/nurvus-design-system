@@ -2,6 +2,8 @@ import React from 'react';
 import { Button, Icon } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 // The drop helpers DropZone uses: only a drag that carries files counts, and `accept` sorts what lands.
 import { sortDrop, watchDrop } from '../../../src/drop';
 import './Guides.scss';
@@ -159,7 +161,7 @@ const CODE = `<!-- The pictures and the slot: one group, 8 apart -->
 function StateRow({ theme, title }) {
   return (
     <figure className="as-states" data-theme={ theme }>
-      <figcaption>{ title }</figcaption>
+      <figcaption>{ tx(title) }</figcaption>
       <div className="as-states-row">
         { STATES.map(([state, label]) => (
           <div key={ state } className="as-state">
@@ -167,7 +169,7 @@ function StateRow({ theme, title }) {
               <img className="as-thumb" src={ FRONT } alt="" />
               <span className="as-slot" data-look={ state } aria-hidden="true"><Icon name="add" size={ 20 } strokeWidth={ 2.4 } /></span>
             </div>
-            <span>{ label }</span>
+            <span>{ tx(label) }</span>
           </div>
         )) }
       </div>
@@ -179,18 +181,18 @@ function StateRow({ theme, title }) {
 export default function AddSlotPage() {
   return (
     <div className="dx-page gd as">
-      <h1 className="dx-page-title">Add Slot</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Add Slot') }</h1>
+      <p className="dx-lede"><T>
         A dashed &ldquo;+&rdquo; the size of a thumbnail, right after the pictures it adds to: one more goes here, in
         the place the next one will appear. It is a button that opens the file picker, and a drop target of its own.
         From FieldRun&apos;s shot list.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Try It</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Try It</T></h2>
+      <p className="gd-p"><T>
         Press a &ldquo;+&rdquo; to choose pictures, or drag some from your computer onto it. Kitchen is full, so its slot
         is disabled. Back garden has no picture yet, so it has no slot: the first upload is a button with words.
-      </p>
+      </T></p>
       <div className="as-demo">
         <ul className="as-list" aria-label="Shots">
           <Shot name="Front door" start={ [FRONT] } />
@@ -199,56 +201,56 @@ export default function AddSlotPage() {
         </ul>
       </div>
 
-      <h2 className="gd-h2">When to Use It</h2>
+      <h2 className="gd-h2"><T>When to Use It</T></h2>
       <ul className="gd-list">
-        <li><strong>After pictures that take more of the same:</strong> a shot&apos;s photos, a report&apos;s attachments, a gallery. The pictures say what the &ldquo;+&rdquo; adds, so it needs no words on the screen.</li>
-        <li><strong>Where there is room beside them.</strong> On a desk, a row of pictures and its slot leave the name plenty of width (FieldRun: 402 wide on a 1440 screen).</li>
-        <li><strong>Once there is a picture.</strong> The slot reads as &ldquo;another&rdquo; only next to the first one.</li>
+        <li><T><strong>After pictures that take more of the same:</strong> a shot&apos;s photos, a report&apos;s attachments, a gallery. The pictures say what the &ldquo;+&rdquo; adds, so it needs no words on the screen.</T></li>
+        <li><T><strong>Where there is room beside them.</strong> On a desk, a row of pictures and its slot leave the name plenty of width (FieldRun: 402 wide on a 1440 screen).</T></li>
+        <li><T><strong>Once there is a picture.</strong> The slot reads as &ldquo;another&rdquo; only next to the first one.</T></li>
       </ul>
 
-      <h2 className="gd-h2">When Not To</h2>
+      <h2 className="gd-h2"><T>When Not To</T></h2>
       <ul className="gd-list">
-        <li><strong>The first upload.</strong> With nothing beside it, a lone &ldquo;+&rdquo; doesn&apos;t say what it adds: use a <a href={ href('Components', 'Button') }>Button</a> with words (Upload, Take a Photo).</li>
-        <li><strong>Where the name gets narrow.</strong> On a phone, the slot beside the photo took 52 from the row (44 and its 8): on an iPhone 16 (393 wide) FieldRun&apos;s shot name was left 129 wide, and &ldquo;Wide shot of the site&rdquo; wrapped to two lines. There, put Upload Another on its own line under the name, as a Button, or in the row&apos;s &ldquo;…&rdquo; menu.</li>
-        <li><strong>Anything that is not a picture.</strong> A row in a table, a person, a note: a Button that says it (+ Add Row). The square is the picture&apos;s shape; it means &ldquo;one more of these&rdquo;.</li>
-        <li><strong>Inside a <a href={ href('Components', 'DropZone') }>DropZone</a>.</strong> When the whole row takes a drop, leave the drop to the zone; the slot is then only the button.</li>
+        <li><T><strong>The first upload.</strong> With nothing beside it, a lone &ldquo;+&rdquo; doesn&apos;t say what it adds: use a <a href={ href('Components', 'Button') }>Button</a> with words (Upload, Take a Photo).</T></li>
+        <li><T><strong>Where the name gets narrow.</strong> On a phone, the slot beside the photo took 52 from the row (44 and its 8): on an iPhone 16 (393 wide) FieldRun&apos;s shot name was left 129 wide, and &ldquo;Wide shot of the site&rdquo; wrapped to two lines. There, put Upload Another on its own line under the name, as a Button, or in the row&apos;s &ldquo;…&rdquo; menu.</T></li>
+        <li><T><strong>Anything that is not a picture.</strong> A row in a table, a person, a note: a Button that says it (+ Add Row). The square is the picture&apos;s shape; it means &ldquo;one more of these&rdquo;.</T></li>
+        <li><T><strong>Inside a <a href={ href('Components', 'DropZone') }>DropZone</a>.</strong> When the whole row takes a drop, leave the drop to the zone; the slot is then only the button.</T></li>
       </ul>
 
-      <h2 className="gd-h2">Measurements</h2>
+      <h2 className="gd-h2"><T>Measurements</T></h2>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>Part</th><th>Value</th><th>Why</th></tr></thead>
+          <thead><tr><th>{ tx('Part') }</th><th>{ tx('Value') }</th><th>{ tx('Why') }</th></tr></thead>
           <tbody>
             { MEASURES.map(([part, value, why]) => (
-              <tr key={ part }><td><strong>{ part }</strong></td><td className="gd-value">{ value }</td><td className="gd-use">{ why }</td></tr>
+              <tr key={ part }><td><strong>{ tx(part) }</strong></td><td className="gd-value">{ tx(value) }</td><td className="gd-use">{ tx(why) }</td></tr>
             )) }
           </tbody>
         </table>
       </div>
 
-      <h2 className="gd-h2">States, in Both Themes</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>States, in Both Themes</T></h2>
+      <p className="gd-p"><T>
         Each state frozen, beside the thumbnail it follows, in a light theme and a dark one. The accent is the theme&apos;s
         own, so the slot is blue in Apollo White and violet in Tokyo Neon.
-      </p>
+      </T></p>
       <StateRow theme="apollo-white" title="Apollo White (light)" />
       <StateRow theme="tokyo-neon" title="Tokyo Neon (dark)" />
 
-      <h2 className="gd-h2">Keyboard and Screen Readers</h2>
+      <h2 className="gd-h2"><T>Keyboard and Screen Readers</T></h2>
       <ul className="gd-list">
-        <li><strong>A real button.</strong> Tab reaches it after the pictures; Enter or Space opens the file picker. Its focus ring is the accent, 2 wide and 2 out.</li>
-        <li><strong>It says what it adds, and to what.</strong> Screen readers hear &ldquo;Upload another for Front door, button&rdquo;: the name is <code>aria-label</code>, and the &ldquo;+&rdquo; is hidden from them. Every slot on a page has its own name, so a list of buttons tells them apart.</li>
-        <li><strong>What happened is said.</strong> After a pick or a drop, a status line (on the page from the start, empty) says &ldquo;1 added to Front door&rdquo;, or what was turned away and why.</li>
-        <li><strong>Disabled says why.</strong> A full shot&apos;s slot is disabled, so it leaves the Tab order, and the row says why in words (&ldquo;Full: 2 is the limit&rdquo;), not only by fading.</li>
-        <li><strong>A drag is extra.</strong> Dropping files on it is a shortcut for a mouse; the button is the way for everyone else.</li>
+        <li><T><strong>A real button.</strong> Tab reaches it after the pictures; Enter or Space opens the file picker. Its focus ring is the accent, 2 wide and 2 out.</T></li>
+        <li><T><strong>It says what it adds, and to what.</strong> Screen readers hear &ldquo;Upload another for Front door, button&rdquo;: the name is <code>aria-label</code>, and the &ldquo;+&rdquo; is hidden from them. Every slot on a page has its own name, so a list of buttons tells them apart.</T></li>
+        <li><T><strong>What happened is said.</strong> After a pick or a drop, a status line (on the page from the start, empty) says &ldquo;1 added to Front door&rdquo;, or what was turned away and why.</T></li>
+        <li><T><strong>Disabled says why.</strong> A full shot&apos;s slot is disabled, so it leaves the Tab order, and the row says why in words (&ldquo;Full: 2 is the limit&rdquo;), not only by fading.</T></li>
+        <li><T><strong>A drag is extra.</strong> Dropping files on it is a shortcut for a mouse; the button is the way for everyone else.</T></li>
       </ul>
 
-      <h2 className="gd-h2">How to Build It</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>How to Build It</T></h2>
+      <p className="gd-p"><T>
         From NURVUS&apos;s parts: a <code>button</code> with <a href={ href('Components', 'Icon') }>Icon</a>{ ' ' }
         <code>add</code>, a hidden file input it clicks, and for the drop the same helpers DropZone uses (a drag that
         carries files, sorted by <code>accept</code>).
-      </p>
+      </T></p>
       <Example owner="Guide" code={ CODE } mode="static" lang="text" />
     </div>
   );

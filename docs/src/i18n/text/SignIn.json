@@ -1,0 +1,647 @@
+{
+  "@page": "Patterns/Sign in",
+  "The page that lets someone back into their account: a bar with the logo and the way back, lined up with one card; in the card a title, every alert the page has in one place above the first field, Email, Password and one button. From WordMe.sh's sign-in page.": {
+    "ja": "アカウントに戻るためのページです。ロゴと戻る手段を置いたバーを 1 枚のカードに揃え、カードの中にはタイトル、ページが出すすべてのアラートを最初のフィールドの上の 1 か所にまとめ、続いて Email、Password、ボタンを 1 つ置きます。WordMe.sh のサインインページが元になっています。",
+    "tr": "Birini hesabına geri alan sayfa: logonun ve geri dönüş yolunun bulunduğu, tek bir kartla hizalı bir çubuk; kartta bir başlık, sayfanın tüm uyarıları ilk alanın üstünde tek bir yerde, sonra Email, Password ve tek bir düğme. WordMe.sh'in oturum açma sayfasından gelir.",
+    "ru": "Страница, которая возвращает человека в его аккаунт: панель с логотипом и путём назад, выровненная по одной карточке; в карточке — заголовок, все оповещения страницы в одном месте над первым полем, Email, Password и одна кнопка. Взято со страницы входа WordMe.sh.",
+    "zh": "让人重新进入自己账户的页面：一条带有标志和返回途径的顶栏，与一张卡片对齐；卡片里有标题，页面的所有提醒集中在第一个输入框上方的同一处，然后是 Email、Password 和一个按钮。源自 WordMe.sh 的登录页面。",
+    "pt": "A página que deixa alguém voltar à sua conta: uma barra com o logotipo e o caminho de volta, alinhada a um único cartão; no cartão, um título, todos os alertas da página em um só lugar acima do primeiro campo, Email, Password e um botão. Vem da página de login do WordMe.sh."
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "Show each alert, alone or together: they stack in one place, the notice first and the error last. Press <1>Sign In</1> for the error, × to dismiss the notice, the eye to show the password. Nothing is sent, and the links stay on this page.": {
+    "ja": "各アラートを単独で、または一緒に表示してみてください。アラートは 1 か所に積み重なり、お知らせが最初、エラーが最後です。<1>Sign In</1> を押すとエラーが出ます。× でお知らせを閉じ、目のアイコンでパスワードを表示します。何も送信されず、リンクはこのページにとどまります。",
+    "tr": "Her uyarıyı tek başına ya da birlikte gösterin: tek bir yerde üst üste dizilirler, bildirim en başta, hata en sonda. Hata için <1>Sign In</1> düğmesine, bildirimi kapatmak için × işaretine, parolayı göstermek için göze basın. Hiçbir şey gönderilmez ve bağlantılar bu sayfada kalır.",
+    "ru": "Покажите каждое оповещение, отдельно или вместе: они складываются в одном месте, уведомление первым, ошибка последней. Нажмите <1>Sign In</1>, чтобы увидеть ошибку, × — чтобы закрыть уведомление, глаз — чтобы показать пароль. Ничего не отправляется, а ссылки остаются на этой странице.",
+    "zh": "单独或同时显示各个提醒：它们叠放在同一处，通知在最前，错误在最后。按 <1>Sign In</1> 显示错误，按 × 关闭通知，按眼睛图标显示密码。不会发送任何内容，链接也都停留在本页。",
+    "pt": "Mostre cada alerta, sozinho ou junto com os outros: eles se empilham em um só lugar, o aviso primeiro e o erro por último. Pressione <1>Sign In</1> para ver o erro, × para dispensar o aviso, o olho para mostrar a senha. Nada é enviado, e os links ficam nesta página."
+  },
+  "Show on the page": {
+    "ja": "ページに表示するもの",
+    "tr": "Sayfada göster",
+    "ru": "Показать на странице",
+    "zh": "在页面上显示",
+    "pt": "Mostrar na página"
+  },
+  "Signed-out notice": {
+    "ja": "サインアウトのお知らせ",
+    "tr": "Oturum kapandı bildirimi",
+    "ru": "Уведомление о выходе",
+    "zh": "已退出通知",
+    "pt": "Aviso de sessão encerrada"
+  },
+  "This browser’s notes": {
+    "ja": "このブラウザーのノート",
+    "tr": "Bu tarayıcının notları",
+    "ru": "Заметки этого браузера",
+    "zh": "此浏览器的笔记",
+    "pt": "Notas deste navegador"
+  },
+  "Wrong password": {
+    "ja": "パスワードの誤り",
+    "tr": "Yanlış parola",
+    "ru": "Неверный пароль",
+    "zh": "密码错误",
+    "pt": "Senha errada"
+  },
+  "New accounts": {
+    "ja": "新規アカウント",
+    "tr": "Yeni hesaplar",
+    "ru": "Новые аккаунты",
+    "zh": "新账户",
+    "pt": "Novas contas"
+  },
+  "Open": {
+    "ja": "受付中",
+    "tr": "Açık",
+    "ru": "Открыто",
+    "zh": "开放",
+    "pt": "Aberto"
+  },
+  "Invite Only": {
+    "ja": "招待のみ",
+    "tr": "Yalnızca Davetle",
+    "ru": "Только по приглашению",
+    "zh": "仅限邀请",
+    "pt": "Só por Convite"
+  },
+  "The Order, Top to Bottom": {
+    "ja": "上から下への順序",
+    "tr": "Yukarıdan Aşağıya Sıra",
+    "ru": "Порядок сверху вниз",
+    "zh": "从上到下的顺序",
+    "pt": "A Ordem, de Cima para Baixo"
+  },
+  "<1>The bar:</1> Back at the card’s left edge, the logo centred over the card. The way back and where you are, lined up with the card, not stuck in the window’s corners. Back goes to the home page; it comes first, where a back arrow is looked for.": {
+    "ja": "<1>バー：</1>Back はカードの左端に、ロゴはカードの中央の上に置きます。戻る手段と現在地を、ウィンドウの隅に貼り付けるのではなく、カードに揃えます。Back はホームページへ戻ります。戻る矢印が探される場所である先頭に置きます。",
+    "tr": "<1>Çubuk:</1> Back kartın sol kenarında, logo kartın üstünde ortada. Geri dönüş yolu ve nerede olduğunuz, pencerenin köşelerine yapışık değil, kartla hizalı durur. Back ana sayfaya gider; en başta gelir, geri okunun arandığı yerde.",
+    "ru": "<1>Панель:</1> Back у левого края карточки, логотип по центру над карточкой. Путь назад и то, где вы находитесь, выровнены по карточке, а не прижаты к углам окна. Back ведёт на главную страницу; он стоит первым — там, где ищут стрелку назад.",
+    "zh": "<1>顶栏：</1>Back 位于卡片左边缘，标志在卡片上方居中。返回途径和当前位置与卡片对齐，而不是贴在窗口的角落。Back 回到首页；它排在最前面，也就是人们寻找返回箭头的地方。",
+    "pt": "<1>A barra:</1> Back na borda esquerda do cartão, o logotipo centralizado sobre o cartão. O caminho de volta e onde você está, alinhados ao cartão, não presos aos cantos da janela. Back leva à página inicial; vem primeiro, onde se procura uma seta de voltar."
+  },
+  "<1>The title:</1> Sign In, and one line under it. What the page is for. The line is warm and short: “Welcome back. Your notes are waiting.”": {
+    "ja": "<1>タイトル：</1>Sign In と、その下に 1 行。このページが何のためのものかを伝えます。その 1 行は温かく短くします：「Welcome back. Your notes are waiting.」",
+    "tr": "<1>Başlık:</1> Sign In ve altında tek bir satır. Sayfanın ne için olduğunu söyler. Satır sıcak ve kısadır: “Welcome back. Your notes are waiting.”",
+    "ru": "<1>Заголовок:</1> Sign In и одна строка под ним. Для чего эта страница. Строка тёплая и короткая: «Welcome back. Your notes are waiting.»",
+    "zh": "<1>标题：</1>Sign In，以及它下面的一行文字。说明这个页面的用途。这行文字亲切而简短：“Welcome back. Your notes are waiting.”",
+    "pt": "<1>O título:</1> Sign In e uma linha abaixo dele. Para que serve a página. A linha é calorosa e curta: “Welcome back. Your notes are waiting.”"
+  },
+  "<1>The alerts:</1> The signed-out notice, this browser’s notes, then the error. Everything the page has to say, in one place above the first field, where the eye starts: why you are here, what waits on this device, what went wrong. Nothing there, no room taken.": {
+    "ja": "<1>アラート：</1>サインアウトのお知らせ、このブラウザーのノート、そしてエラーの順です。ページが伝えるべきことはすべて、視線が始まる最初のフィールドの上の 1 か所にまとめます。なぜここにいるのか、この端末に何が残っているのか、何がうまくいかなかったのか、です。何もなければ、場所も取りません。",
+    "tr": "<1>Uyarılar:</1> Oturum kapandı bildirimi, bu tarayıcının notları, sonra hata. Sayfanın söyleyeceği her şey, gözün başladığı yerde, ilk alanın üstünde tek bir yerdedir: neden buradasınız, bu cihazda ne bekliyor, ne ters gitti. Bir şey yoksa yer de kaplamaz.",
+    "ru": "<1>Оповещения:</1> Уведомление о выходе, заметки этого браузера, затем ошибка. Всё, что странице нужно сказать, — в одном месте над первым полем, откуда начинает взгляд: почему вы здесь, что ждёт на этом устройстве, что пошло не так. Если сказать нечего, место не занято.",
+    "zh": "<1>提醒：</1>先是已退出通知，再是此浏览器的笔记，最后是错误。页面要说的一切都集中在第一个输入框上方的同一处，也就是视线开始的地方：你为什么在这里、这台设备上还留着什么、哪里出了错。没有内容时，就不占任何空间。",
+    "pt": "<1>Os alertas:</1> O aviso de sessão encerrada, as notas deste navegador e depois o erro. Tudo o que a página tem a dizer, em um só lugar acima do primeiro campo, onde o olhar começa: por que você está aqui, o que espera neste dispositivo, o que deu errado. Sem nada a dizer, não ocupa espaço."
+  },
+  "<1>The fields:</1> Email, then Password (Show and Hide in it). Labels above, large fields: a phone’s keyboard and a password manager both know them.": {
+    "ja": "<1>フィールド：</1>Email、次に Password（その中に Show と Hide）。ラベルは上、フィールドは large です。スマートフォンのキーボードもパスワードマネージャーも、これらを認識します。",
+    "tr": "<1>Alanlar:</1> Email, sonra Password (içinde Show ve Hide). Etiketler üstte, alanlar büyük: telefonun klavyesi de parola yöneticisi de bunları tanır.",
+    "ru": "<1>Поля:</1> Email, затем Password (с Show и Hide внутри). Подписи сверху, поля крупные: их знают и клавиатура телефона, и менеджер паролей.",
+    "zh": "<1>输入框：</1>先是 Email，再是 Password（其中带有 Show 和 Hide）。标签在上方，输入框为大号：手机键盘和密码管理器都能识别它们。",
+    "pt": "<1>Os campos:</1> Email, depois Password (com Show e Hide dentro). Rótulos acima, campos grandes: o teclado de um telefone e um gerenciador de senhas conhecem os dois."
+  },
+  "<1>The help:</1> Forgot your password?, under Password. Next to the field it is about, before the button, so nobody presses Sign In just to find it.": {
+    "ja": "<1>ヘルプ：</1>Forgot your password? を Password の下に置きます。関係するフィールドのそばで、ボタンの前にあるので、これを探すためだけに Sign In を押す人はいません。",
+    "tr": "<1>Yardım:</1> Forgot your password?, Password'ün altında. İlgili olduğu alanın yanında, düğmeden önce durur; böylece kimse onu bulmak için Sign In'e basmaz.",
+    "ru": "<1>Помощь:</1> Forgot your password? под Password. Рядом с полем, к которому относится, и перед кнопкой, чтобы никто не нажимал Sign In только ради того, чтобы её найти.",
+    "zh": "<1>帮助：</1>Forgot your password? 位于 Password 下方。紧挨着它所对应的输入框，在按钮之前，这样就不会有人只为了找到它而去按 Sign In。",
+    "pt": "<1>A ajuda:</1> Forgot your password?, abaixo de Password. Ao lado do campo a que se refere, antes do botão, para que ninguém pressione Sign In só para encontrá-la."
+  },
+  "<1>The action:</1> Sign In, the card’s width. One primary button, the last thing in the form.": {
+    "ja": "<1>アクション：</1>Sign In をカードの幅いっぱいに置きます。プライマリボタンは 1 つだけで、フォームの最後に置きます。",
+    "tr": "<1>Eylem:</1> Sign In, kart genişliğinde. Tek bir birincil düğme, formdaki son şey.",
+    "ru": "<1>Действие:</1> Sign In во всю ширину карточки. Одна основная кнопка, последняя в форме.",
+    "zh": "<1>操作：</1>Sign In，与卡片同宽。只有一个主按钮，是表单中的最后一项。",
+    "pt": "<1>A ação:</1> Sign In, na largura do cartão. Um único botão primário, a última coisa do formulário."
+  },
+  "<1>The way to an account:</1> New here? Create an account (or: invite only for now). Last, for the few who came to the wrong door.": {
+    "ja": "<1>アカウント作成への道：</1>New here? Create an account（または invite only for now）。最後に置きます。入り口を間違えた少数の人のためのものです。",
+    "tr": "<1>Hesaba giden yol:</1> New here? Create an account (ya da: invite only for now). En sonda, yanlış kapıya gelen az sayıda kişi için.",
+    "ru": "<1>Путь к аккаунту:</1> New here? Create an account (или: invite only for now). В самом конце, для тех немногих, кто пришёл не в ту дверь.",
+    "zh": "<1>创建账户的途径：</1>New here? Create an account（或：invite only for now）。放在最后，留给少数走错门的人。",
+    "pt": "<1>O caminho para uma conta:</1> New here? Create an account (ou: invite only for now). Por último, para os poucos que vieram à porta errada."
+  },
+  "When to Use It": {
+    "ja": "使う場面",
+    "tr": "Ne Zaman Kullanılır",
+    "ru": "Когда использовать",
+    "zh": "何时使用",
+    "pt": "Quando Usar"
+  },
+  "<1>An app with accounts, signed in with an email and a password.</1> Its own page (/sign-in), so a link, the back button and a password manager all find it.": {
+    "ja": "<1>アカウントがあり、メールアドレスとパスワードでサインインするアプリ。</1>専用のページ（/sign-in）にするので、リンクも、戻るボタンも、パスワードマネージャーも、このページを見つけられます。",
+    "tr": "<1>Hesapları olan, e-posta ve parolayla oturum açılan bir uygulama.</1> Kendi sayfası (/sign-in) vardır; böylece bir bağlantı, geri düğmesi ve parola yöneticisi onu bulur.",
+    "ru": "<1>Приложение с аккаунтами, куда входят по адресу почты и паролю.</1> Отдельная страница (/sign-in), чтобы её находили и ссылка, и кнопка «назад», и менеджер паролей.",
+    "zh": "<1>有账户、用邮箱和密码登录的应用。</1>它有自己的页面（/sign-in），所以链接、返回按钮和密码管理器都能找到它。",
+    "pt": "<1>Um aplicativo com contas, em que se entra com um e-mail e uma senha.</1> Sua própria página (/sign-in), para que um link, o botão de voltar e um gerenciador de senhas a encontrem."
+  },
+  "<1>Anything to say before the first field.</1> Why they are signed out, what this device still holds, what went wrong: one place for all of it.": {
+    "ja": "<1>最初のフィールドの前に伝えることがあるとき。</1>なぜサインアウトされたのか、この端末に何がまだ残っているのか、何がうまくいかなかったのか。そのすべてを 1 か所にまとめます。",
+    "tr": "<1>İlk alandan önce söylenecek herhangi bir şey.</1> Oturum neden kapandı, bu cihazda hâlâ ne var, ne ters gitti: hepsi için tek bir yer.",
+    "ru": "<1>Что угодно, что нужно сказать до первого поля.</1> Почему человек вышел из аккаунта, что ещё хранится на этом устройстве, что пошло не так: одно место для всего этого.",
+    "zh": "<1>在第一个输入框之前有话要说时。</1>为什么已退出、这台设备上还保留着什么、哪里出了错：全都放在同一处。",
+    "pt": "<1>Qualquer coisa a dizer antes do primeiro campo.</1> Por que a sessão foi encerrada, o que este dispositivo ainda guarda, o que deu errado: um só lugar para tudo isso."
+  },
+  "When Not To": {
+    "ja": "使わない場面",
+    "tr": "Ne Zaman Kullanılmaz",
+    "ru": "Когда не использовать",
+    "zh": "何时不用",
+    "pt": "Quando Não Usar"
+  },
+  "<1>A sign-in link by email first.</1> FieldRun's way, at the end of this page (Another Way): no card, the link first, the password behind “or”.": {
+    "ja": "<1>まずメールでサインインリンクを送る場合。</1>FieldRun の方法で、このページの最後（Another Way）にあります。カードはなく、リンクが最初で、パスワードは「or」の後ろにあります。",
+    "tr": "<1>Önce e-postayla gelen bir oturum açma bağlantısı.</1> FieldRun'ın yolu, bu sayfanın sonunda (Another Way): kart yok, önce bağlantı, parola “or”un arkasında.",
+    "ru": "<1>Сначала ссылка для входа по почте.</1> Так делает FieldRun, см. конец этой страницы (Another Way): без карточки, сначала ссылка, пароль — за «or».",
+    "zh": "<1>先通过邮件发送登录链接。</1>这是 FieldRun 的做法，见本页末尾（Another Way）：没有卡片，链接在先，密码放在“or”之后。",
+    "pt": "<1>Primeiro um link de acesso por e-mail.</1> O jeito do FieldRun, no fim desta página (Another Way): sem cartão, o link primeiro, a senha atrás do “or”."
+  },
+  "<1>A single sign-on button.</1> Keep the card and the alerts; the fields become one button.": {
+    "ja": "<1>シングルサインオンのボタン。</1>カードとアラートはそのままにして、フィールドを 1 つのボタンに置き換えます。",
+    "tr": "<1>Tek oturum açma (single sign-on) düğmesi.</1> Kartı ve uyarıları koruyun; alanlar tek bir düğmeye dönüşür.",
+    "ru": "<1>Кнопка единого входа.</1> Оставьте карточку и оповещения; поля превращаются в одну кнопку.",
+    "zh": "<1>单点登录按钮。</1>保留卡片和提醒；输入框换成一个按钮。",
+    "pt": "<1>Um botão de login único (single sign-on).</1> Mantenha o cartão e os alertas; os campos viram um botão."
+  },
+  "<1>A short question in the middle of a task.</1> “Sign in to save this” can open the same card in a <2>Modal</2>, so the task stays under it.": {
+    "ja": "<1>作業の途中での短い確認。</1>「Sign in to save this」は同じカードを <2>Modal</2> の中に開けるので、作業はその下に残ります。",
+    "tr": "<1>Bir işin ortasında kısa bir soru.</1> “Sign in to save this” aynı kartı bir <2>Modal</2> içinde açabilir; böylece iş onun altında kalır.",
+    "ru": "<1>Короткий вопрос посреди задачи.</1> «Sign in to save this» может открыть ту же карточку в <2>Modal</2>, и задача останется под ним.",
+    "zh": "<1>任务进行中的一个简短提问。</1>“Sign in to save this”可以在 <2>Modal</2> 中打开同一张卡片，这样任务仍留在它下面。",
+    "pt": "<1>Uma pergunta curta no meio de uma tarefa.</1> “Sign in to save this” pode abrir o mesmo cartão em um <2>Modal</2>, e a tarefa fica por baixo dele."
+  },
+  "<1>A message about one field.</1> “Use at least 8 characters” goes under its field (TextField's hint or error), not in the alerts.": {
+    "ja": "<1>1 つのフィールドについてのメッセージ。</1>「Use at least 8 characters」はアラートではなく、そのフィールドの下（TextField の hint または error）に出します。",
+    "tr": "<1>Tek bir alanla ilgili ileti.</1> “Use at least 8 characters” uyarılara değil, kendi alanının altına gider (TextField'ın hint ya da error'ı).",
+    "ru": "<1>Сообщение об одном поле.</1> «Use at least 8 characters» ставится под своим полем (hint или error у TextField), а не в оповещения.",
+    "zh": "<1>只针对某一个输入框的消息。</1>“Use at least 8 characters”放在该输入框下方（TextField 的 hint 或 error），而不是放进提醒里。",
+    "pt": "<1>Uma mensagem sobre um só campo.</1> “Use at least 8 characters” vai abaixo do seu campo (hint ou error do TextField), não nos alertas."
+  },
+  "The Words in It": {
+    "ja": "使う言葉",
+    "tr": "İçindeki Sözler",
+    "ru": "Слова на странице",
+    "zh": "其中的用语",
+    "pt": "As Palavras"
+  },
+  "<1>The error says what to check, not who is wrong.</1> “Email or password is wrong.” One sentence; it never says which of the two, so nobody learns whether an address has an account.": {
+    "ja": "<1>エラーは、誰が悪いかではなく、何を確かめるかを伝えます。</1>「Email or password is wrong.」1 文だけです。どちらが違うのかは決して言わないので、あるアドレスにアカウントがあるかどうかは誰にもわかりません。",
+    "tr": "<1>Hata, kimin hatalı olduğunu değil, neyin kontrol edileceğini söyler.</1> “Email or password is wrong.” Tek cümle; ikisinden hangisi olduğunu asla söylemez, böylece kimse bir adresin hesabı olup olmadığını öğrenemez.",
+    "ru": "<1>Ошибка говорит, что проверить, а не кто виноват.</1> «Email or password is wrong.» Одно предложение; оно никогда не говорит, что именно из двух неверно, поэтому никто не узнает, есть ли у адреса аккаунт.",
+    "zh": "<1>错误说明该检查什么，而不是谁错了。</1>“Email or password is wrong.”只有一句话；它从不说明是两者中的哪一个，所以没人能得知某个地址是否有账户。",
+    "pt": "<1>O erro diz o que conferir, não quem errou.</1> “Email or password is wrong.” Uma frase; nunca diz qual dos dois, então ninguém descobre se um endereço tem conta."
+  },
+  "<1>The notice says what happened and what is safe.</1> “You're signed out. Your notes are kept in your account.” Or “Your account and all its notes and pictures were deleted.”": {
+    "ja": "<1>お知らせは、何が起きたか、何が無事かを伝えます。</1>「You're signed out. Your notes are kept in your account.」または「Your account and all its notes and pictures were deleted.」",
+    "tr": "<1>Bildirim, ne olduğunu ve neyin güvende olduğunu söyler.</1> “You're signed out. Your notes are kept in your account.” Ya da “Your account and all its notes and pictures were deleted.”",
+    "ru": "<1>Уведомление говорит, что произошло и что в сохранности.</1> «You're signed out. Your notes are kept in your account.» Или «Your account and all its notes and pictures were deleted.»",
+    "zh": "<1>通知说明发生了什么、什么是安全的。</1>“You're signed out. Your notes are kept in your account.”或者“Your account and all its notes and pictures were deleted.”",
+    "pt": "<1>O aviso diz o que aconteceu e o que está a salvo.</1> “You're signed out. Your notes are kept in your account.” Ou “Your account and all its notes and pictures were deleted.”"
+  },
+  "<1>This browser's notes name the account they belong to.</1> “This browser still has 3 notes of you@example.com. Sign in to that account to keep syncing them.”": {
+    "ja": "<1>このブラウザーのノートは、それが属するアカウントの名前を示します。</1>「This browser still has 3 notes of you@example.com. Sign in to that account to keep syncing them.」",
+    "tr": "<1>Bu tarayıcının notları, ait oldukları hesabın adını verir.</1> “This browser still has 3 notes of you@example.com. Sign in to that account to keep syncing them.”",
+    "ru": "<1>Заметки этого браузера называют аккаунт, которому принадлежат.</1> «This browser still has 3 notes of you@example.com. Sign in to that account to keep syncing them.»",
+    "zh": "<1>此浏览器的笔记会写明它们所属的账户。</1>“This browser still has 3 notes of you@example.com. Sign in to that account to keep syncing them.”",
+    "pt": "<1>As notas deste navegador dizem a que conta pertencem.</1> “This browser still has 3 notes of you@example.com. Sign in to that account to keep syncing them.”"
+  },
+  "<1>The button and the title are Title Case; the links are sentences.</1> Sign In; “Forgot your password?”, “New here? Create an account” (<2>Writing</2>). WordMe.sh writes “Sign in”.": {
+    "ja": "<1>ボタンとタイトルは Title Case、リンクは文の形です。</1>Sign In、「Forgot your password?」、「New here? Create an account」（<2>文章</2>）。WordMe.sh は「Sign in」と書きます。",
+    "tr": "<1>Düğme ve başlık Title Case'tir; bağlantılar cümledir.</1> Sign In; “Forgot your password?”, “New here? Create an account” (<2>Yazım</2>). WordMe.sh “Sign in” yazar.",
+    "ru": "<1>Кнопка и заголовок пишутся в Title Case; ссылки — как предложения.</1> Sign In; «Forgot your password?», «New here? Create an account» (<2>Тексты</2>). WordMe.sh пишет «Sign in».",
+    "zh": "<1>按钮和标题用 Title Case；链接用句子写法。</1>Sign In；“Forgot your password?”、“New here? Create an account”（<2>文案</2>）。WordMe.sh 写作“Sign in”。",
+    "pt": "<1>O botão e o título ficam em Title Case; os links são frases.</1> Sign In; “Forgot your password?”, “New here? Create an account” (<2>Redação</2>). O WordMe.sh escreve “Sign in”."
+  },
+  "<1>Closed to new accounts, it says so in the same place.</1> “New here? Notebook is invite only for now.”, no link.": {
+    "ja": "<1>新規アカウントを受け付けていないときは、同じ場所でそう伝えます。</1>「New here? Notebook is invite only for now.」とし、リンクは付けません。",
+    "tr": "<1>Yeni hesaplara kapalıysa bunu aynı yerde söyler.</1> “New here? Notebook is invite only for now.”, bağlantı yok.",
+    "ru": "<1>Если новые аккаунты закрыты, об этом сказано в том же месте.</1> «New here? Notebook is invite only for now.», без ссылки.",
+    "zh": "<1>不开放新账户时，在同一处说明。</1>“New here? Notebook is invite only for now.”，不带链接。",
+    "pt": "<1>Fechada a novas contas, ela diz isso no mesmo lugar.</1> “New here? Notebook is invite only for now.”, sem link."
+  },
+  "Measurements": {
+    "ja": "寸法",
+    "tr": "Ölçüler",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Medidas"
+  },
+  "<1>The bar:</1> The card’s width (440 at most), Back 40 tall at its left edge, the logo centred; 8 above the card. Back is a flush ghost Button (arrow-left), so its arrow starts where the card does; three columns, the outer two alike, keep the logo centred. 8: the bar belongs to the card, and Back is 40 tall with its word in the middle, so the word itself sits 20 over the card.": {
+    "ja": "<1>バー：</1>カードの幅（最大 440）、Back は高さ 40 で左端、ロゴは中央、カードの上に 8。Back は flush の ghost Button（arrow-left）なので、矢印はカードが始まる位置から始まります。3 列にして外側の 2 列を同じ幅にすると、ロゴが中央に保たれます。8 の理由：バーはカードに属していて、Back は高さ 40 で文字がその中央にあるため、文字そのものはカードの 20 上に来ます。",
+    "tr": "<1>Çubuk:</1> Kartın genişliği (en çok 440), Back 40 yüksekliğinde ve sol kenarda, logo ortada; kartın 8 üstünde. Back, flush bir ghost Button'dır (arrow-left); bu yüzden oku kartın başladığı yerde başlar. Dıştaki ikisi eşit olan üç sütun logoyu ortada tutar. 8: çubuk karta aittir ve Back 40 yüksekliğinde, sözcüğü ortasında olduğundan sözcüğün kendisi kartın 20 üstünde durur.",
+    "ru": "<1>Панель:</1> Ширина карточки (не больше 440), Back высотой 40 у левого края, логотип по центру; 8 над карточкой. Back — это ghost Button с flush (arrow-left), поэтому его стрелка начинается там же, где карточка; три колонки, две крайние одинаковые, держат логотип по центру. 8: панель относится к карточке, а Back высотой 40 со словом посередине, так что само слово стоит на 20 выше карточки.",
+    "zh": "<1>顶栏：</1>与卡片同宽（最多 440），Back 高 40，位于左边缘，标志居中；距卡片上方 8。Back 是一个 flush 的 ghost Button（arrow-left），所以它的箭头从卡片开始的位置起；三列布局，外侧两列等宽，让标志保持居中。8 的原因：顶栏属于卡片，而 Back 高 40、文字在正中，所以文字本身位于卡片上方 20 处。",
+    "pt": "<1>A barra:</1> A largura do cartão (440 no máximo), Back com 40 de altura na borda esquerda, o logotipo centralizado; 8 acima do cartão. Back é um Button ghost com flush (arrow-left), então sua seta começa onde o cartão começa; três colunas, as duas de fora iguais, mantêm o logotipo no centro. 8: a barra pertence ao cartão, e Back tem 40 de altura com a palavra no meio, então a própria palavra fica 20 acima do cartão."
+  },
+  "<1>The card:</1> 440 wide at most; 24 in, 8 on a phone; 12 corners, a 1px edge, the surface colour. A Panel’s corners and edge. WordMe.sh’s own card is 28 in with 20 corners; NURVUS keeps its 24 and 12, and a phone’s 8 (Spacing › On a Phone).": {
+    "ja": "<1>カード：</1>幅は最大 440、内側の余白は 24、スマートフォンでは 8。角は 12、縁は 1px、色はサーフェスカラーです。角と縁は Panel のものです。WordMe.sh 自身のカードは内側 28、角 20 ですが、NURVUS は自分の 24 と 12、スマートフォンでは 8 を保ちます（スペーシング › スマートフォンでは）。",
+    "tr": "<1>Kart:</1> En çok 440 genişlik; iç boşluk 24, telefonda 8; köşeler 12, 1px kenar, yüzey rengi. Bir Panel'in köşeleri ve kenarı. WordMe.sh'in kendi kartı 28 iç boşluklu ve 20 köşelidir; NURVUS kendi 24 ve 12'sini, telefonda da 8'ini korur (Boşluklar › Telefonda).",
+    "ru": "<1>Карточка:</1> Ширина не больше 440; внутренний отступ 24, на телефоне 8; углы 12, край 1px, цвет поверхности. Углы и край как у Panel. У собственной карточки WordMe.sh отступ 28 и углы 20; NURVUS сохраняет свои 24 и 12, а на телефоне 8 (Отступы › На телефоне).",
+    "zh": "<1>卡片：</1>最宽 440；内边距 24，手机上为 8；圆角 12，1px 边线，表面色。圆角和边线与 Panel 相同。WordMe.sh 自己的卡片内边距为 28、圆角为 20；NURVUS 保持自己的 24 和 12，手机上为 8（间距 › 在手机上）。",
+    "pt": "<1>O cartão:</1> 440 de largura no máximo; 24 por dentro, 8 no telefone; cantos de 12, borda de 1px, a cor de superfície. Os cantos e a borda de um Panel. O cartão do próprio WordMe.sh tem 28 por dentro e cantos de 20; o NURVUS mantém seus 24 e 12, e os 8 do telefone (Espaçamento › No Telefone)."
+  },
+  "<1>The title:</1> The title type role (22 on a 28 line, 600) as the h1; the line under it 16 muted, 4 below. The page’s one heading, the size of a panel’s title. WordMe.sh’s is 28, 800.": {
+    "ja": "<1>タイトル：</1>title のタイプロール（22、行の高さ 28、太さ 600）を h1 として使います。その下の行は 16 の muted で、4 下に置きます。ページでただ 1 つの見出しで、パネルのタイトルと同じサイズです。WordMe.sh では 28、800 です。",
+    "tr": "<1>Başlık:</1> h1 olarak title yazı rolü (28'lik satırda 22, 600); altındaki satır 16, muted, 4 aşağıda. Sayfanın tek başlığı, bir panel başlığının boyutunda. WordMe.sh'inki 28, 800'dür.",
+    "ru": "<1>Заголовок:</1> Типографская роль title (22 при строке 28, 600) в качестве h1; строка под ним — 16, muted, на 4 ниже. Единственный заголовок страницы, размером с заголовок панели. У WordMe.sh он 28, 800.",
+    "zh": "<1>标题：</1>以 title 文字角色（字号 22、行高 28、字重 600）作为 h1；其下的一行为 16、muted，位于下方 4 处。这是页面唯一的标题，大小与面板标题相同。WordMe.sh 的是 28、800。",
+    "pt": "<1>O título:</1> O papel tipográfico title (22 em linha de 28, 600) como o h1; a linha abaixo dele em 16 muted, 4 abaixo. O único título da página, do tamanho do título de um painel. O do WordMe.sh é 28, 800."
+  },
+  "<1>The alerts:</1> Callouts at their one size, 14 on a 22 line, 8 apart; 24 under the title’s line, 16 above Email (16 and 8 on a phone). One size for all three, so none reads louder by its type.": {
+    "ja": "<1>アラート：</1>Callout をその唯一のサイズで使います。14、行の高さ 22、間隔 8。タイトルの下の行から 24 下、Email の 16 上（スマートフォンでは 16 と 8）。3 つとも同じサイズなので、文字の大きさでどれかが目立つことはありません。",
+    "tr": "<1>Uyarılar:</1> Tek boyutlarındaki Callout'lar, 22'lik satırda 14, aralarında 8; başlığın satırının 24 altında, Email'in 16 üstünde (telefonda 16 ve 8). Üçü için tek boyut; böylece hiçbiri yazısıyla daha yüksek sesle okunmaz.",
+    "ru": "<1>Оповещения:</1> Callout в их единственном размере, 14 при строке 22, с промежутком 8; на 24 ниже строки под заголовком, на 16 выше Email (на телефоне 16 и 8). Один размер для всех трёх, чтобы ни одно не звучало громче из-за шрифта.",
+    "zh": "<1>提醒：</1>Callout 使用它唯一的尺寸，字号 14、行高 22，彼此间隔 8；位于标题下那一行的下方 24 处、Email 上方 16 处（手机上为 16 和 8）。三者同一尺寸，所以没有哪一个因字号而显得更响。",
+    "pt": "<1>Os alertas:</1> Callouts no seu único tamanho, 14 em linha de 22, com 8 entre eles; 24 abaixo da linha do título, 16 acima de Email (16 e 8 no telefone). Um tamanho para os três, então nenhum fala mais alto pela tipografia."
+  },
+  "<1>The fields:</1> TextField large (48), 16 apart; 8 on a phone. Big enough for a thumb; the same gap as the form’s other rows. In a card a phone keeps 8 where a desk keeps 16 (Spacing › On a Phone).": {
+    "ja": "<1>フィールド：</1>TextField large（48）、間隔 16、スマートフォンでは 8。親指で押せる大きさで、フォームのほかの行と同じ間隔です。カードの中では、デスクトップで 16 のところをスマートフォンでは 8 にします（スペーシング › スマートフォンでは）。",
+    "tr": "<1>Alanlar:</1> TextField large (48), aralarında 16; telefonda 8. Başparmak için yeterince büyük; formun öteki satırlarıyla aynı aralık. Bir kartta, masaüstünün 16 tuttuğu yerde telefon 8 tutar (Boşluklar › Telefonda).",
+    "ru": "<1>Поля:</1> TextField large (48), с промежутком 16; на телефоне 8. Достаточно крупные для большого пальца; тот же промежуток, что и у других строк формы. В карточке на телефоне 8 там, где на компьютере 16 (Отступы › На телефоне).",
+    "zh": "<1>输入框：</1>TextField large（48），间隔 16；手机上为 8。大到足以用拇指点按；间隔与表单的其他行相同。在卡片里，桌面端用 16 的地方，手机上用 8（间距 › 在手机上）。",
+    "pt": "<1>Os campos:</1> TextField large (48), com 16 entre eles; 8 no telefone. Grandes o bastante para um polegar; o mesmo espaço das outras linhas do formulário. Em um cartão, o telefone fica com 8 onde o desktop fica com 16 (Espaçamento › No Telefone)."
+  },
+  "<1>Forgot your password?:</1> 14 on a 20 line, 600, the accent; 8 under Password, 32 above Sign In (16 on a phone). Close to its field, well apart from the button: twice the form’s gap, 16 on a desk and 8 on a phone.": {
+    "ja": "<1>Forgot your password?：</1>14、行の高さ 20、太さ 600、アクセントカラー。Password の 8 下、Sign In の 32 上（スマートフォンでは 16）。自分のフィールドには近く、ボタンからは十分に離します。フォームの間隔の 2 倍で、デスクトップでは 16、スマートフォンでは 8 が基準です。",
+    "tr": "<1>Forgot your password?:</1> 20'lik satırda 14, 600, vurgu rengi; Password'ün 8 altında, Sign In'in 32 üstünde (telefonda 16). Alanına yakın, düğmeden iyice ayrı: formun aralığının iki katı; aralık masaüstünde 16, telefonda 8'dir.",
+    "ru": "<1>Forgot your password?:</1> 14 при строке 20, 600, акцентный цвет; на 8 ниже Password, на 32 выше Sign In (на телефоне 16). Близко к своему полю и заметно отдельно от кнопки: вдвое больше промежутка формы, который равен 16 на компьютере и 8 на телефоне.",
+    "zh": "<1>Forgot your password?：</1>字号 14、行高 20、字重 600，强调色；位于 Password 下方 8 处、Sign In 上方 32 处（手机上为 16）。贴近它的输入框，又与按钮明显分开：是表单间隔的两倍，表单间隔在桌面端为 16、手机上为 8。",
+    "pt": "<1>Forgot your password?:</1> 14 em linha de 20, 600, a cor de destaque; 8 abaixo de Password, 32 acima de Sign In (16 no telefone). Perto do seu campo, bem separado do botão: o dobro do espaço do formulário, que é 16 no desktop e 8 no telefone."
+  },
+  "<1>Sign In:</1> Button primary large (48), the card’s width. The one thing to press.": {
+    "ja": "<1>Sign In：</1>Button primary large（48）、カードの幅いっぱい。押すものはこれ 1 つです。",
+    "tr": "<1>Sign In:</1> Button primary large (48), kart genişliğinde. Basılacak tek şey.",
+    "ru": "<1>Sign In:</1> Button primary large (48), во всю ширину карточки. Единственное, что нужно нажать.",
+    "zh": "<1>Sign In：</1>Button primary large（48），与卡片同宽。唯一要按的东西。",
+    "pt": "<1>Sign In:</1> Button primary large (48), na largura do cartão. A única coisa a pressionar."
+  },
+  "<1>The way to an account:</1> 14 on a 20 line (the caption type), muted, centred, its link 600; 16 under Sign In, 8 on a phone. A link in a sentence, not a second button, the size and weight of Forgot your password?, so the two read as the same kind of help.": {
+    "ja": "<1>アカウント作成への道：</1>14、行の高さ 20（caption のタイプ）、muted、中央揃え、リンクは太さ 600。Sign In の 16 下、スマートフォンでは 8。2 つ目のボタンではなく文の中のリンクで、Forgot your password? と同じサイズと太さにするので、2 つは同じ種類のヘルプとして読めます。",
+    "tr": "<1>Hesaba giden yol:</1> 20'lik satırda 14 (caption yazısı), muted, ortalı, bağlantısı 600; Sign In'in 16 altında, telefonda 8. İkinci bir düğme değil, cümle içinde bir bağlantı; Forgot your password? ile aynı boyut ve kalınlıkta, böylece ikisi aynı tür yardım olarak okunur.",
+    "ru": "<1>Путь к аккаунту:</1> 14 при строке 20 (шрифт caption), muted, по центру, ссылка 600; на 16 ниже Sign In, на телефоне 8. Ссылка в предложении, а не вторая кнопка, того же размера и насыщенности, что Forgot your password?, чтобы обе читались как помощь одного рода.",
+    "zh": "<1>创建账户的途径：</1>字号 14、行高 20（caption 文字），muted，居中，链接字重 600；位于 Sign In 下方 16 处，手机上为 8。它是句子里的一个链接，而不是第二个按钮，大小和字重与 Forgot your password? 相同，所以两者读起来是同一类帮助。",
+    "pt": "<1>O caminho para uma conta:</1> 14 em linha de 20 (a tipografia caption), muted, centralizado, seu link em 600; 16 abaixo de Sign In, 8 no telefone. Um link dentro de uma frase, não um segundo botão, com o tamanho e o peso de Forgot your password?, para que os dois sejam lidos como o mesmo tipo de ajuda."
+  },
+  "On a Phone": {
+    "ja": "スマートフォンでは",
+    "tr": "Telefonda",
+    "ru": "На телефоне",
+    "zh": "在手机上",
+    "pt": "No Telefone"
+  },
+  "The same page at an iPhone's width (393): the bar and the card take the screen's width less 16 at each side, the card 8 in (<1>Spacing › On a Phone</1>: the page keeps 16 at the screen's edges and a card takes 8, so the fields get the width). The fields stay large and the button the card's width, so everything is a thumb's reach; the alerts wrap, never scroll.": {
+    "ja": "同じページを iPhone の幅（393）で表示したものです。バーとカードは画面の幅から両側 16 ずつ引いた幅になり、カードの内側の余白は 8 です（<1>スペーシング › スマートフォンでは</1>：ページは画面の端に 16 を保ち、カードは 8 にするので、その分フィールドが広くなります）。フィールドは large のまま、ボタンはカードの幅いっぱいなので、すべてに親指が届きます。アラートは折り返し、スクロールはしません。",
+    "tr": "Aynı sayfa, bir iPhone genişliğinde (393): çubuk ve kart, ekran genişliğinden her yanda 16 eksiğini alır, kartın iç boşluğu 8'dir (<1>Boşluklar › Telefonda</1>: sayfa ekranın kenarlarında 16 tutar, kart 8 alır; böylece genişlik alanlara kalır). Alanlar büyük, düğme de kart genişliğinde kalır; böylece her şey başparmağın erişimindedir. Uyarılar alt satıra geçer, asla kaymaz.",
+    "ru": "Та же страница на ширине iPhone (393): панель и карточка занимают ширину экрана минус 16 с каждой стороны, внутренний отступ карточки 8 (<1>Отступы › На телефоне</1>: страница держит 16 у краёв экрана, а карточка берёт 8, поэтому ширина достаётся полям). Поля остаются крупными, а кнопка — во всю ширину карточки, так что до всего дотягивается большой палец; оповещения переносятся по строкам и никогда не прокручиваются.",
+    "zh": "同一页面在 iPhone 宽度（393）下的样子：顶栏和卡片占屏幕宽度减去两侧各 16，卡片内边距为 8（<1>间距 › 在手机上</1>：页面在屏幕边缘保持 16，卡片取 8，把宽度让给输入框）。输入框保持大号，按钮与卡片同宽，所以一切都在拇指够得到的范围内；提醒会换行，绝不滚动。",
+    "pt": "A mesma página na largura de um iPhone (393): a barra e o cartão ocupam a largura da tela menos 16 de cada lado, o cartão com 8 por dentro (<1>Espaçamento › No Telefone</1>: a página mantém 16 nas bordas da tela e um cartão fica com 8, então a largura vai para os campos). Os campos continuam grandes e o botão na largura do cartão, então tudo fica ao alcance do polegar; os alertas quebram a linha, nunca rolam."
+  },
+  "393 wide, every alert shown": {
+    "ja": "幅 393、すべてのアラートを表示",
+    "tr": "393 genişlik, tüm uyarılar görünür",
+    "ru": "Ширина 393, показаны все оповещения",
+    "zh": "宽 393，显示所有提醒",
+    "pt": "393 de largura, todos os alertas à mostra"
+  },
+  "In a Light and a Dark Theme": {
+    "ja": "ライトテーマとダークテーマで",
+    "tr": "Açık ve Koyu Bir Temada",
+    "ru": "В светлой и тёмной теме",
+    "zh": "在浅色和深色主题中",
+    "pt": "Em um Tema Claro e um Escuro"
+  },
+  "Every alert at once on an Apollo White page and a Tokyo Neon one. Each alert is a Callout, so its colours are the theme's own.": {
+    "ja": "Apollo White のページと Tokyo Neon のページに、すべてのアラートを一度に表示しています。どのアラートも Callout なので、色はテーマ自身のものです。",
+    "tr": "Tüm uyarılar aynı anda, bir Apollo White sayfasında ve bir Tokyo Neon sayfasında. Her uyarı bir Callout'tur, bu yüzden renkleri temanın kendi renkleridir.",
+    "ru": "Все оповещения сразу на странице Apollo White и на странице Tokyo Neon. Каждое оповещение — это Callout, поэтому его цвета — цвета самой темы.",
+    "zh": "在 Apollo White 页面和 Tokyo Neon 页面上同时显示所有提醒。每个提醒都是一个 Callout，所以它的颜色就是主题自己的颜色。",
+    "pt": "Todos os alertas de uma vez em uma página Apollo White e em uma Tokyo Neon. Cada alerta é um Callout, então suas cores são as do próprio tema."
+  },
+  "Apollo White (light)": {
+    "ja": "Apollo White（ライト）",
+    "tr": "Apollo White (açık)",
+    "ru": "Apollo White (светлая)",
+    "zh": "Apollo White（浅色）",
+    "pt": "Apollo White (claro)"
+  },
+  "Tokyo Neon (dark)": {
+    "ja": "Tokyo Neon（ダーク）",
+    "tr": "Tokyo Neon (koyu)",
+    "ru": "Tokyo Neon (тёмная)",
+    "zh": "Tokyo Neon（深色）",
+    "pt": "Tokyo Neon (escuro)"
+  },
+  "Keyboard and Screen Readers": {
+    "ja": "キーボードとスクリーンリーダー",
+    "tr": "Klavye ve Ekran Okuyucular",
+    "ru": "Клавиатура и программы чтения с экрана",
+    "zh": "键盘与屏幕阅读器",
+    "pt": "Teclado e Leitores de Tela"
+  },
+  "<1>Every field has its label.</1> A real <2><label></2> above each; <3>autocomplete=\"email\"</3> and <4>\"current-password\"</4>, so a password manager fills both. Password's Show and Hide is a button named for what it does.": {
+    "ja": "<1>すべてのフィールドにラベルがあります。</1>それぞれの上に本物の <2><label></2> を置き、<3>autocomplete=\"email\"</3> と <4>\"current-password\"</4> を付けるので、パスワードマネージャーが両方を入力します。Password の Show と Hide は、その動作を名前にしたボタンです。",
+    "tr": "<1>Her alanın etiketi vardır.</1> Her birinin üstünde gerçek bir <2><label></2>; <3>autocomplete=\"email\"</3> ve <4>\"current-password\"</4>, böylece parola yöneticisi ikisini de doldurur. Password'ün Show ve Hide'ı, ne yaptığıyla adlandırılmış bir düğmedir.",
+    "ru": "<1>У каждого поля есть подпись.</1> Настоящий <2><label></2> над каждым; <3>autocomplete=\"email\"</3> и <4>\"current-password\"</4>, чтобы менеджер паролей заполнял оба. Show и Hide в Password — это кнопка, названная по тому, что она делает.",
+    "zh": "<1>每个输入框都有自己的标签。</1>每个上方都有一个真正的 <2><label></2>；加上 <3>autocomplete=\"email\"</3> 和 <4>\"current-password\"</4>，密码管理器就能填好这两项。Password 的 Show 和 Hide 是一个按其作用命名的按钮。",
+    "pt": "<1>Todo campo tem seu rótulo.</1> Um <2><label></2> de verdade acima de cada um; <3>autocomplete=\"email\"</3> e <4>\"current-password\"</4>, para que um gerenciador de senhas preencha os dois. O Show e Hide de Password é um botão com o nome do que ele faz."
+  },
+  "<1>Each alert is said as it should be.</1> The error is <2>role=\"alert\"</2>: said at once when it appears, without moving focus. The notice is <3>role=\"status\"</3>, said politely; this browser's notes are <4>role=\"note\"</4>, a standing note rather than news.": {
+    "ja": "<1>各アラートは、それぞれにふさわしい形で読み上げられます。</1>エラーは <2>role=\"alert\"</2> です。現れるとすぐに読み上げられ、フォーカスは動きません。お知らせは <3>role=\"status\"</3> で、控えめに読み上げられます。このブラウザーのノートは <4>role=\"note\"</4> で、新しい知らせではなく、そこにあり続ける注記です。",
+    "tr": "<1>Her uyarı olması gerektiği gibi söylenir.</1> Hata <2>role=\"alert\"</2> taşır: göründüğü anda, odak taşınmadan söylenir. Bildirim <3>role=\"status\"</3> taşır, kibarca söylenir; bu tarayıcının notları <4>role=\"note\"</4> taşır: haber değil, kalıcı bir not.",
+    "ru": "<1>Каждое оповещение произносится так, как нужно.</1> У ошибки <2>role=\"alert\"</2>: она произносится сразу при появлении, без перемещения фокуса. У уведомления <3>role=\"status\"</3>, оно произносится вежливо; у заметок этого браузера <4>role=\"note\"</4> — это постоянная заметка, а не новость.",
+    "zh": "<1>每个提醒都以应有的方式读出。</1>错误是 <2>role=\"alert\"</2>：一出现就立即读出，且不移动焦点。通知是 <3>role=\"status\"</3>，以礼貌方式读出；此浏览器的笔记是 <4>role=\"note\"</4>，是一条常驻的说明，而不是新消息。",
+    "pt": "<1>Cada alerta é anunciado como deve ser.</1> O erro é <2>role=\"alert\"</2>: anunciado na hora em que aparece, sem mover o foco. O aviso é <3>role=\"status\"</3>, anunciado com educação; as notas deste navegador são <4>role=\"note\"</4>, uma nota permanente, não uma novidade."
+  },
+  "<1>Tab goes in reading order.</1> Back, the logo, the notice's ×, Email, Password, Show, Forgot your password?, Sign In, Create an account. In an app, Email takes focus when the page opens (<2>autoFocus</2>).": {
+    "ja": "<1>Tab は読む順に進みます。</1>Back、ロゴ、お知らせの ×、Email、Password、Show、Forgot your password?、Sign In、Create an account の順です。アプリでは、ページが開くと Email にフォーカスが入ります（<2>autoFocus</2>）。",
+    "tr": "<1>Tab okuma sırasıyla ilerler.</1> Back, logo, bildirimin × işareti, Email, Password, Show, Forgot your password?, Sign In, Create an account. Bir uygulamada, sayfa açıldığında odağı Email alır (<2>autoFocus</2>).",
+    "ru": "<1>Tab идёт в порядке чтения.</1> Back, логотип, × уведомления, Email, Password, Show, Forgot your password?, Sign In, Create an account. В приложении при открытии страницы фокус получает Email (<2>autoFocus</2>).",
+    "zh": "<1>Tab 按阅读顺序移动。</1>Back、标志、通知的 ×、Email、Password、Show、Forgot your password?、Sign In、Create an account。在应用中，页面打开时焦点落在 Email 上（<2>autoFocus</2>）。",
+    "pt": "<1>Tab segue a ordem de leitura.</1> Back, o logotipo, o × do aviso, Email, Password, Show, Forgot your password?, Sign In, Create an account. Em um aplicativo, Email recebe o foco quando a página abre (<2>autoFocus</2>)."
+  },
+  "<1>Enter in either field signs in.</1> One form, one submit button; <2>noValidate</2>, so the page's own error speaks, not the browser's bubble.": {
+    "ja": "<1>どちらのフィールドでも Enter でサインインします。</1>フォームは 1 つ、送信ボタンも 1 つです。<2>noValidate</2> を付けるので、ブラウザーの吹き出しではなく、ページ自身のエラーが伝えます。",
+    "tr": "<1>İki alanda da Enter oturum açar.</1> Tek form, tek gönder düğmesi; <2>noValidate</2>, böylece tarayıcının balonu değil, sayfanın kendi hatası konuşur.",
+    "ru": "<1>Enter в любом из полей выполняет вход.</1> Одна форма, одна кнопка отправки; <2>noValidate</2>, чтобы говорила собственная ошибка страницы, а не пузырёк браузера.",
+    "zh": "<1>在任一输入框中按 Enter 即可登录。</1>一个表单，一个提交按钮；加上 <2>noValidate</2>，这样说话的是页面自己的错误，而不是浏览器的气泡。",
+    "pt": "<1>Enter em qualquer um dos campos faz o login.</1> Um formulário, um botão de envio; <2>noValidate</2>, para que fale o erro da própria página, não o balão do navegador."
+  },
+  "<1>The card is named by its title.</1> A <2><section aria-labelledby></2> on Sign In, inside the app's <3><main></3>.": {
+    "ja": "<1>カードはそのタイトルで名付けられます。</1>アプリの <3><main></3> の中で、Sign In を指す <2><section aria-labelledby></2> にします。",
+    "tr": "<1>Kart adını başlığından alır.</1> Uygulamanın <3><main></3> öğesi içinde, Sign In'e bağlı bir <2><section aria-labelledby></2>.",
+    "ru": "<1>Карточка названа своим заголовком.</1> <2><section aria-labelledby></2> на Sign In, внутри <3><main></3> приложения.",
+    "zh": "<1>卡片以它的标题命名。</1>在应用的 <3><main></3> 内，用一个指向 Sign In 的 <2><section aria-labelledby></2>。",
+    "pt": "<1>O cartão recebe o nome do seu título.</1> Um <2><section aria-labelledby></2> apontando para Sign In, dentro do <3><main></3> do aplicativo."
+  },
+  "How to Build It": {
+    "ja": "作り方",
+    "tr": "Nasıl Yapılır",
+    "ru": "Как это сделать",
+    "zh": "如何实现",
+    "pt": "Como Construir"
+  },
+  "From NURVUS's parts: <1>Callout</1> for every alert, <2>TextField</2>, <3>Button</3> (Back is a link drawn as a ghost button: it takes Space as a button does), <4>Link</4> and <5>Text</5>. In React or in Respawn, the same markup:": {
+    "ja": "NURVUS のパーツで作ります。すべてのアラートに <1>Callout</1>、<2>TextField</2>、<3>Button</3>（Back は ghost ボタンとして描いたリンクで、ボタンと同じく Space を受け付けます）、<4>Link</4>、<5>Text</5> です。React でも Respawn でも、マークアップは同じです：",
+    "tr": "NURVUS'un parçalarından: her uyarı için <1>Callout</1>, <2>TextField</2>, <3>Button</3> (Back, ghost düğme olarak çizilmiş bir bağlantıdır: bir düğme gibi Space'i kabul eder), <4>Link</4> ve <5>Text</5>. React'te ya da Respawn'da, aynı işaretleme:",
+    "ru": "Из частей NURVUS: <1>Callout</1> для каждого оповещения, <2>TextField</2>, <3>Button</3> (Back — это ссылка, нарисованная как ghost-кнопка: она принимает Space, как кнопка), <4>Link</4> и <5>Text</5>. В React или в Respawn разметка одна и та же:",
+    "zh": "用 NURVUS 的组件搭建：每个提醒用 <1>Callout</1>，再加上 <2>TextField</2>、<3>Button</3>（Back 是画成 ghost 按钮的链接：它像按钮一样响应 Space）、<4>Link</4> 和 <5>Text</5>。在 React 或 Respawn 中，标记相同：",
+    "pt": "Com as partes do NURVUS: <1>Callout</1> para cada alerta, <2>TextField</2>, <3>Button</3> (Back é um link desenhado como botão ghost: aceita Space como um botão), <4>Link</4> e <5>Text</5>. Em React ou em Respawn, a mesma marcação:"
+  },
+  "Another Way: A Sign-In Link First (FieldRun)": {
+    "ja": "別の方法：まずサインインリンク（FieldRun）",
+    "tr": "Başka Bir Yol: Önce Oturum Açma Bağlantısı (FieldRun)",
+    "ru": "Другой способ: сначала ссылка для входа (FieldRun)",
+    "zh": "另一种方式：登录链接优先（FieldRun）",
+    "pt": "Outro Jeito: Primeiro um Link de Acesso (FieldRun)"
+  },
+  "FieldRun lets people in another way: no card, and the first door is a link by email, not a password. Its people sign in rarely, on a phone, from an email that sent them a job; a link, or the 6-digit code in it, needs nothing remembered. The same layout here, from NURVUS's parts.": {
+    "ja": "FieldRun は別の方法で人を中に入れます。カードはなく、最初の入り口はパスワードではなく、メールで届くリンクです。FieldRun を使う人たちは、仕事を知らせるメールから、スマートフォンで、たまにしかサインインしません。リンク、またはその中の 6 桁のコードなら、何も覚えておく必要がありません。ここでは同じレイアウトを NURVUS のパーツで作っています。",
+    "tr": "FieldRun insanları başka bir yoldan içeri alır: kart yok ve ilk kapı parola değil, e-postayla gelen bir bağlantıdır. Kullanıcıları seyrek olarak, telefonda, kendilerine bir iş gönderen e-postadan oturum açar; bir bağlantı ya da içindeki 6 haneli kod, hatırlanacak hiçbir şey gerektirmez. Burada aynı düzen, NURVUS'un parçalarından.",
+    "ru": "FieldRun впускает людей иначе: без карточки, и первая дверь — ссылка по почте, а не пароль. Его пользователи входят редко, с телефона, из письма, которым им прислали задание; ссылка или 6-значный код в ней не требуют ничего помнить. Здесь та же компоновка из частей NURVUS.",
+    "zh": "FieldRun 用另一种方式让人进入：没有卡片，第一个入口是邮件里的链接，而不是密码。它的用户很少登录，而且是在手机上、从一封给他们派活的邮件里登录；一个链接，或其中的 6 位验证码，不需要记住任何东西。这里用 NURVUS 的组件搭出同样的布局。",
+    "pt": "O FieldRun deixa as pessoas entrarem de outro jeito: sem cartão, e a primeira porta é um link por e-mail, não uma senha. Seu público entra raramente, pelo telefone, a partir de um e-mail que lhe enviou um trabalho; um link, ou o código de 6 dígitos que vem nele, não exige lembrar nada. O mesmo layout aqui, com as partes do NURVUS."
+  },
+  "Try the Link First": {
+    "ja": "リンク優先を試す",
+    "tr": "Önce Bağlantıyı Deneyin",
+    "ru": "Попробуйте вход по ссылке",
+    "zh": "试试链接优先",
+    "pt": "Experimente o Link Primeiro"
+  },
+  "Type an address and press <1>Email Me a Sign-In Link</1> for the code; <2>Use My Password</2> for the third door, where <3>Sign In</3> shows the error. Type a slip such as you@gmial.com for Did You Mean. Nothing is sent, and the links stay on this page.": {
+    "ja": "アドレスを入力して <1>Email Me a Sign-In Link</1> を押すと、コードの入り口になります。<2>Use My Password</2> は 3 つ目の入り口で、そこで <3>Sign In</3> を押すとエラーが出ます。you@gmial.com のような打ち間違いを入力すると Did You Mean が出ます。何も送信されず、リンクはこのページにとどまります。",
+    "tr": "Bir adres yazın ve kod için <1>Email Me a Sign-In Link</1> düğmesine basın; <2>Use My Password</2> üçüncü kapıyı açar, orada <3>Sign In</3> hatayı gösterir. Did You Mean için you@gmial.com gibi hatalı bir adres yazın. Hiçbir şey gönderilmez ve bağlantılar bu sayfada kalır.",
+    "ru": "Введите адрес и нажмите <1>Email Me a Sign-In Link</1>, чтобы перейти к коду; <2>Use My Password</2> открывает третью дверь, где <3>Sign In</3> показывает ошибку. Введите адрес с опечаткой, например you@gmial.com, чтобы увидеть Did You Mean. Ничего не отправляется, а ссылки остаются на этой странице.",
+    "zh": "输入一个地址并按 <1>Email Me a Sign-In Link</1> 进入验证码一步；按 <2>Use My Password</2> 进入第三个入口，在那里按 <3>Sign In</3> 会显示错误。输入一个打错的地址，比如 you@gmial.com，可以看到 Did You Mean。不会发送任何内容，链接也都停留在本页。",
+    "pt": "Digite um endereço e pressione <1>Email Me a Sign-In Link</1> para o código; <2>Use My Password</2> para a terceira porta, onde <3>Sign In</3> mostra o erro. Digite um deslize como you@gmial.com para ver Did You Mean. Nada é enviado, e os links ficam nesta página."
+  },
+  "393 wide, an address typed": {
+    "ja": "幅 393、アドレスを入力済み",
+    "tr": "393 genişlik, bir adres yazılı",
+    "ru": "Ширина 393, адрес введён",
+    "zh": "宽 393，已输入地址",
+    "pt": "393 de largura, um endereço digitado"
+  },
+  "How It Differs from the Card": {
+    "ja": "カードとの違い",
+    "tr": "Karttan Farkı",
+    "ru": "Чем отличается от карточки",
+    "zh": "与卡片的不同之处",
+    "pt": "Como Difere do Cartão"
+  },
+  "<1>A link first.</1> Email Me a Sign-In Link is the door that opens first: no password to remember, which is what someone sent a job by email needs. The password is still there, behind “or”.": {
+    "ja": "<1>リンクが最初。</1>最初に開く入り口は Email Me a Sign-In Link です。覚えておくパスワードがなく、メールで仕事を受け取った人に必要なのはまさにそれです。パスワードも「or」の後ろに残っています。",
+    "tr": "<1>Önce bağlantı.</1> İlk açılan kapı Email Me a Sign-In Link'tir: hatırlanacak parola yok; kendisine e-postayla iş gönderilen birinin ihtiyacı da budur. Parola hâlâ orada, “or”un arkasında.",
+    "ru": "<1>Сначала ссылка.</1> Email Me a Sign-In Link — дверь, которая открывается первой: не нужно помнить пароль, а это и нужно тому, кому задание прислали по почте. Пароль по-прежнему есть, за «or».",
+    "zh": "<1>链接优先。</1>Email Me a Sign-In Link 是最先打开的入口：没有需要记住的密码，这正是通过邮件收到工作的人所需要的。密码仍然在，放在“or”之后。",
+    "pt": "<1>Um link primeiro.</1> Email Me a Sign-In Link é a porta que abre primeiro: nenhuma senha para lembrar, que é o que precisa quem recebeu um trabalho por e-mail. A senha continua lá, atrás do “or”."
+  },
+  "<1>The code too.</1> The email holds a link and a 6-digit code: the link for the phone that has the email, the code for an email read on another device. Type it where you are.": {
+    "ja": "<1>コードも。</1>メールにはリンクと 6 桁のコードが入っています。リンクはそのメールを受け取ったスマートフォン用、コードは別の端末でメールを読んだとき用です。今いる場所でコードを入力します。",
+    "tr": "<1>Kod da var.</1> E-postada bir bağlantı ve 6 haneli bir kod bulunur: bağlantı e-postanın geldiği telefon için, kod başka bir cihazda okunan e-posta için. Kodu bulunduğunuz yerde yazın.",
+    "ru": "<1>И код тоже.</1> В письме есть ссылка и 6-значный код: ссылка — для телефона, на котором открыто письмо, код — для письма, прочитанного на другом устройстве. Введите его там, где вы сейчас.",
+    "zh": "<1>还有验证码。</1>邮件里有一个链接和一个 6 位验证码：链接给收到邮件的那部手机用，验证码给在另一台设备上读邮件的情况用。在你所在的设备上输入它。",
+    "pt": "<1>O código também.</1> O e-mail traz um link e um código de 6 dígitos: o link para o telefone que tem o e-mail, o código para um e-mail lido em outro dispositivo. Digite-o onde você está."
+  },
+  "<1>No card.</1> The page is the card: one column 480 wide at most, centred, on the page’s own colour. Nothing to line up with but the page.": {
+    "ja": "<1>カードなし。</1>ページそのものがカードです。最大幅 480 の 1 列を中央に置き、背景はページ自身の色です。揃える相手はページだけです。",
+    "tr": "<1>Kart yok.</1> Sayfanın kendisi karttır: en çok 480 genişliğinde, ortalanmış tek sütun, sayfanın kendi renginde. Hizalanacak tek şey sayfadır.",
+    "ru": "<1>Без карточки.</1> Страница и есть карточка: одна колонка шириной не больше 480, по центру, на собственном цвете страницы. Выравнивать не по чему, кроме страницы.",
+    "zh": "<1>没有卡片。</1>页面本身就是卡片：一列，最宽 480，居中，用页面自己的颜色。除了页面，没有别的东西需要对齐。",
+    "pt": "<1>Sem cartão.</1> A página é o cartão: uma coluna de 480 de largura no máximo, centralizada, na cor da própria página. Nada com que se alinhar além da página."
+  },
+  "<1>Back and a centred logo.</1> Back is an icon alone (named “Go back”) at the left, the logo in the middle, an empty 44 at the right that keeps it there.": {
+    "ja": "<1>Back と中央のロゴ。</1>Back は左にあるアイコンだけのボタン（名前は「Go back」）、ロゴは中央、右には幅 44 の空きがあり、それがロゴを中央に保ちます。",
+    "tr": "<1>Back ve ortalanmış bir logo.</1> Back solda tek başına bir simgedir (adı “Go back”), logo ortada, sağda da onu orada tutan 44'lük bir boşluk.",
+    "ru": "<1>Back и логотип по центру.</1> Back — один значок (с именем «Go back») слева, логотип посередине, справа пустые 44, которые удерживают его там.",
+    "zh": "<1>Back 和居中的标志。</1>Back 是左侧一个单独的图标（名称为“Go back”），标志在中间，右侧留出 44 的空位让它保持居中。",
+    "pt": "<1>Back e um logotipo centralizado.</1> Back é só um ícone (com o nome “Go back”) à esquerda, o logotipo no meio, um espaço vazio de 44 à direita que o mantém ali."
+  },
+  "<1>Forgot Your Password? on the Password line.</1> At the right end of its label, where you look when stuck; it takes no row of its own.": {
+    "ja": "<1>Forgot Your Password? は Password の行に。</1>ラベルの右端、困ったときに目が向く場所に置きます。専用の行は取りません。",
+    "tr": "<1>Forgot Your Password?, Password satırında.</1> Etiketinin sağ ucunda, takıldığınızda baktığınız yerde; kendine ait bir satır kaplamaz.",
+    "ru": "<1>Forgot Your Password? в строке Password.</1> У правого конца подписи, куда смотрят, когда застряли; отдельной строки не занимает.",
+    "zh": "<1>Forgot Your Password? 放在 Password 那一行。</1>位于标签的右端，也就是卡住时会去看的地方；它不单独占一行。",
+    "pt": "<1>Forgot Your Password? na linha de Password.</1> Na ponta direita do rótulo, para onde se olha quando se está travado; não ocupa uma linha própria."
+  },
+  "<1>The other door under “or”.</1> A secondary button the page’s width: Use My Password, or, from the password, Email Me a Sign-In Link. One primary per view, the other way in beside it, in the same place on every door, so nothing jumps.": {
+    "ja": "<1>もう 1 つの入り口は「or」の下に。</1>ページの幅いっぱいの secondary ボタンです。Use My Password、またはパスワードの入り口からは Email Me a Sign-In Link になります。1 つの画面に primary は 1 つ、もう 1 つの入り方はそのそばに、どの入り口でも同じ場所にあるので、何も動きません。",
+    "tr": "<1>Öteki kapı “or”un altında.</1> Sayfa genişliğinde bir secondary düğme: Use My Password ya da, paroladan gelindiğinde, Email Me a Sign-In Link. Her görünümde tek bir primary, içeri girmenin öteki yolu onun yanında, her kapıda aynı yerde; böylece hiçbir şey yerinden oynamaz.",
+    "ru": "<1>Другая дверь — под «or».</1> Кнопка secondary во всю ширину страницы: Use My Password или, со стороны пароля, Email Me a Sign-In Link. Одна primary на экран, другой способ войти рядом с ней, на одном и том же месте у каждой двери, так что ничего не прыгает.",
+    "zh": "<1>另一个入口在“or”下方。</1>一个与页面同宽的 secondary 按钮：Use My Password，或者从密码入口看则是 Email Me a Sign-In Link。每个视图只有一个 primary，另一种进入方式就在它旁边，在每个入口中都处于同一位置，所以什么都不会跳动。",
+    "pt": "<1>A outra porta abaixo do “or”.</1> Um botão secondary na largura da página: Use My Password ou, a partir da senha, Email Me a Sign-In Link. Um primary por tela, o outro jeito de entrar ao lado dele, no mesmo lugar em todas as portas, para que nada pule."
+  },
+  "<1>Sign-up apart, under a line.</1> New here? Create an Account, then See How Notebook Works, each in a row 44 tall, at the left: a different job for different people.": {
+    "ja": "<1>サインアップは線の下に分けて。</1>New here? Create an Account、次に See How Notebook Works を、それぞれ高さ 44 の行に左揃えで置きます。別の人たちのための、別の用件だからです。",
+    "tr": "<1>Kayıt ayrı, bir çizginin altında.</1> New here? Create an Account, sonra See How Notebook Works; her biri 44 yüksekliğinde bir satırda, solda: farklı kişiler için farklı bir iş.",
+    "ru": "<1>Регистрация отдельно, под линией.</1> New here? Create an Account, затем See How Notebook Works, каждая в строке высотой 44, слева: другое дело для других людей.",
+    "zh": "<1>注册单独放在一条线下方。</1>New here? Create an Account，然后是 See How Notebook Works，各占高 44 的一行，靠左：这是给另一些人的另一件事。",
+    "pt": "<1>O cadastro à parte, abaixo de uma linha.</1> New here? Create an Account, depois See How Notebook Works, cada um em uma linha de 44 de altura, à esquerda: uma tarefa diferente para pessoas diferentes."
+  },
+  "<1>Did You Mean …?</1> A slip in a big mail provider’s name is the commonest wrong address: a ghost button in the accent under Email puts the right one in before anything is sent.": {
+    "ja": "<1>Did You Mean …?</1> 大手メールプロバイダーの名前の打ち間違いは、いちばんよくある間違ったアドレスです。Email の下にアクセントカラーの ghost ボタンを出し、何かが送信される前に正しいアドレスを入れられるようにします。",
+    "tr": "<1>Did You Mean …?</1> Büyük bir e-posta sağlayıcısının adındaki bir yazım hatası en sık rastlanan yanlış adrestir: Email'in altındaki vurgu renginde bir ghost düğme, herhangi bir şey gönderilmeden önce doğrusunu yerine koyar.",
+    "ru": "<1>Did You Mean …?</1> Опечатка в названии крупного почтового сервиса — самый частый неверный адрес: ghost-кнопка акцентного цвета под Email подставляет правильный адрес до того, как что-либо отправлено.",
+    "zh": "<1>Did You Mean …?</1> 大型邮箱服务商名称里的笔误是最常见的错误地址：Email 下方一个强调色的 ghost 按钮，会在发送任何内容之前把正确的地址填进去。",
+    "pt": "<1>Did You Mean …?</1> Um deslize no nome de um grande provedor de e-mail é o endereço errado mais comum: um botão ghost na cor de destaque abaixo de Email coloca o certo antes que qualquer coisa seja enviada."
+  },
+  "<1>Title Case links.</1> FieldRun writes its links in Title Case, as buttons are: “Forgot Your Password?”, “Create an Account”. The card above keeps them sentences (Writing).": {
+    "ja": "<1>Title Case のリンク。</1>FieldRun はリンクをボタンと同じく Title Case で書きます：「Forgot Your Password?」、「Create an Account」。上のカードでは文の形のままです（文章）。",
+    "tr": "<1>Title Case bağlantılar.</1> FieldRun bağlantılarını düğmeler gibi Title Case yazar: “Forgot Your Password?”, “Create an Account”. Yukarıdaki kart onları cümle olarak bırakır (Yazım).",
+    "ru": "<1>Ссылки в Title Case.</1> FieldRun пишет ссылки в Title Case, как кнопки: «Forgot Your Password?», «Create an Account». Карточка выше оставляет их предложениями (Тексты).",
+    "zh": "<1>Title Case 的链接。</1>FieldRun 的链接和按钮一样用 Title Case 书写：“Forgot Your Password?”、“Create an Account”。上面的卡片则保持句子写法（文案）。",
+    "pt": "<1>Links em Title Case.</1> O FieldRun escreve seus links em Title Case, como os botões: “Forgot Your Password?”, “Create an Account”. O cartão acima os mantém como frases (Redação)."
+  },
+  "When to Pick Which": {
+    "ja": "どちらを選ぶか",
+    "tr": "Hangisi Ne Zaman Seçilir",
+    "ru": "Когда что выбирать",
+    "zh": "何时选哪一种",
+    "pt": "Quando Escolher Qual"
+  },
+  "<1>The card and a password:</1> an app used every day on one device, a notes app. The password manager fills it, one press signs in, and the alerts above Email say what this device still holds.": {
+    "ja": "<1>カードとパスワード：</1>1 台の端末で毎日使うアプリ、たとえばノートアプリ向けです。パスワードマネージャーが入力し、1 回押せばサインインでき、Email の上のアラートがこの端末にまだ残っているものを伝えます。",
+    "tr": "<1>Kart ve parola:</1> tek bir cihazda her gün kullanılan bir uygulama, örneğin bir not uygulaması. Parola yöneticisi doldurur, tek basış oturum açar ve Email'in üstündeki uyarılar bu cihazda hâlâ ne olduğunu söyler.",
+    "ru": "<1>Карточка и пароль:</1> приложение, которым пользуются каждый день на одном устройстве, например заметки. Менеджер паролей заполняет поля, одно нажатие выполняет вход, а оповещения над Email говорят, что ещё хранится на этом устройстве.",
+    "zh": "<1>卡片加密码：</1>每天在同一台设备上使用的应用，比如笔记应用。密码管理器自动填写，按一下就登录，Email 上方的提醒说明这台设备上还保留着什么。",
+    "pt": "<1>O cartão e uma senha:</1> um aplicativo usado todo dia em um só dispositivo, um aplicativo de notas. O gerenciador de senhas preenche, um toque faz o login, e os alertas acima de Email dizem o que este dispositivo ainda guarda."
+  },
+  "<1>A link first:</1> people who sign in rarely, from an email, on a phone: a job sent by email, an invitation, a shared report. Nothing to remember, nothing to reset; the password stays for whoever wants one.": {
+    "ja": "<1>リンク優先：</1>メールから、スマートフォンで、たまにしかサインインしない人向けです。メールで届く仕事、招待、共有されたレポートなどです。覚えるものも、リセットするものもありません。パスワードは、使いたい人のために残します。",
+    "tr": "<1>Önce bağlantı:</1> seyrek olarak, bir e-postadan, telefonda oturum açan kişiler: e-postayla gönderilen bir iş, bir davet, paylaşılan bir rapor. Hatırlanacak bir şey yok, sıfırlanacak bir şey yok; parola, isteyen için kalır.",
+    "ru": "<1>Сначала ссылка:</1> люди, которые входят редко, из письма, с телефона: задание, присланное по почте, приглашение, общий отчёт. Нечего помнить, нечего сбрасывать; пароль остаётся для тех, кому он нужен.",
+    "zh": "<1>链接优先：</1>很少登录、从邮件进入、用手机的人：通过邮件派发的工作、邀请、共享的报告。没有要记的，也没有要重置的；密码留给想用的人。",
+    "pt": "<1>Um link primeiro:</1> pessoas que entram raramente, a partir de um e-mail, pelo telefone: um trabalho enviado por e-mail, um convite, um relatório compartilhado. Nada para lembrar, nada para redefinir; a senha fica para quem quiser uma."
+  },
+  "Link First: Measurements": {
+    "ja": "リンク優先：寸法",
+    "tr": "Önce Bağlantı: Ölçüler",
+    "ru": "Вход по ссылке: размеры",
+    "zh": "链接优先：尺寸",
+    "pt": "Link Primeiro: Medidas"
+  },
+  "<1>The page:</1> 480 wide at most, centred; no edge, no fill but the page’s; on a phone the screen less 16 at each side. FieldRun’s public pages’ reading width.": {
+    "ja": "<1>ページ：</1>最大幅 480、中央揃え。縁はなく、塗りはページ自身の色だけです。スマートフォンでは画面の幅から両側 16 ずつ引いた幅です。FieldRun の公開ページの読みやすい幅です。",
+    "tr": "<1>Sayfa:</1> En çok 480 genişlik, ortalı; kenar yok, sayfanınkinden başka dolgu yok; telefonda ekranın her yanda 16 eksiği. FieldRun'ın herkese açık sayfalarının okuma genişliği.",
+    "ru": "<1>Страница:</1> Ширина не больше 480, по центру; без края, без заливки, кроме цвета самой страницы; на телефоне — экран минус 16 с каждой стороны. Ширина чтения публичных страниц FieldRun.",
+    "zh": "<1>页面：</1>最宽 480，居中；没有边线，除页面自身的颜色外没有填充；手机上为屏幕宽度减去两侧各 16。这是 FieldRun 公开页面的阅读宽度。",
+    "pt": "<1>A página:</1> 480 de largura no máximo, centralizada; sem borda, sem preenchimento além do da página; no telefone, a tela menos 16 de cada lado. A largura de leitura das páginas públicas do FieldRun."
+  },
+  "<1>The top row:</1> 44 tall, in three columns (44, the rest, 44); Back an icon-only ghost Button (40 square, chevron-left), pulled 12 left so its icon’s box starts at the page’s edge; the logo centred. The empty 44 at the right balances Back, so the logo stays in the middle.": {
+    "ja": "<1>最上段：</1>高さ 44、3 列（44、残り、44）。Back はアイコンだけの ghost Button（40 四方、chevron-left）で、アイコンの枠がページの端から始まるように左へ 12 ずらします。ロゴは中央です。右の空いた 44 が Back と釣り合うので、ロゴは中央にとどまります。",
+    "tr": "<1>Üst satır:</1> 44 yüksekliğinde, üç sütunlu (44, kalan, 44); Back yalnızca simgeli bir ghost Button'dır (40'lık kare, chevron-left), simgesinin kutusu sayfanın kenarında başlasın diye 12 sola çekilmiştir; logo ortada. Sağdaki boş 44, Back'i dengeler; böylece logo ortada kalır.",
+    "ru": "<1>Верхняя строка:</1> Высота 44, три колонки (44, остальное, 44); Back — ghost Button только со значком (квадрат 40, chevron-left), сдвинутый на 12 влево, чтобы рамка значка начиналась у края страницы; логотип по центру. Пустые 44 справа уравновешивают Back, поэтому логотип остаётся посередине.",
+    "zh": "<1>顶部一行：</1>高 44，分三列（44、其余、44）；Back 是只有图标的 ghost Button（40 见方，chevron-left），向左拉 12，让图标的框从页面边缘开始；标志居中。右侧空出的 44 与 Back 平衡，所以标志保持在中间。",
+    "pt": "<1>A linha do topo:</1> 44 de altura, em três colunas (44, o resto, 44); Back é um Button ghost só com ícone (quadrado de 40, chevron-left), puxado 12 para a esquerda para que a caixa do ícone comece na borda da página; o logotipo centralizado. Os 44 vazios à direita equilibram Back, então o logotipo fica no meio."
+  },
+  "<1>The title:</1> The title type role (22 on a 28 line, 600), centred; 24 above and below. The page’s one heading, at a panel title’s size, as the card has it.": {
+    "ja": "<1>タイトル：</1>title のタイプロール（22、行の高さ 28、太さ 600）、中央揃え、上下に 24。ページでただ 1 つの見出しで、カードと同じくパネルのタイトルのサイズです。",
+    "tr": "<1>Başlık:</1> title yazı rolü (28'lik satırda 22, 600), ortalı; üstünde ve altında 24. Sayfanın tek başlığı, kartta olduğu gibi bir panel başlığının boyutunda.",
+    "ru": "<1>Заголовок:</1> Типографская роль title (22 при строке 28, 600), по центру; 24 сверху и снизу. Единственный заголовок страницы, размером с заголовок панели, как и в карточке.",
+    "zh": "<1>标题：</1>title 文字角色（字号 22、行高 28、字重 600），居中；上下各 24。这是页面唯一的标题，和卡片里一样采用面板标题的大小。",
+    "pt": "<1>O título:</1> O papel tipográfico title (22 em linha de 28, 600), centralizado; 24 acima e abaixo. O único título da página, do tamanho do título de um painel, como no cartão."
+  },
+  "<1>The fields:</1> TextField large (48), 16 apart, 8 on a phone; Did You Mean, the code’s line and the error in the same gap. One rhythm for everything about the address.": {
+    "ja": "<1>フィールド：</1>TextField large（48）、間隔 16、スマートフォンでは 8。Did You Mean、コードの案内の行、エラーも同じ間隔です。アドレスに関するものすべてを 1 つのリズムにします。",
+    "tr": "<1>Alanlar:</1> TextField large (48), aralarında 16, telefonda 8; Did You Mean, kodun satırı ve hata da aynı aralıkta. Adresle ilgili her şey için tek ritim.",
+    "ru": "<1>Поля:</1> TextField large (48), с промежутком 16, на телефоне 8; Did You Mean, строка о коде и ошибка — с тем же промежутком. Один ритм для всего, что касается адреса.",
+    "zh": "<1>输入框：</1>TextField large（48），间隔 16，手机上为 8；Did You Mean、验证码那一行说明和错误也用同样的间隔。与地址有关的一切都用同一个节奏。",
+    "pt": "<1>Os campos:</1> TextField large (48), com 16 entre eles, 8 no telefone; Did You Mean, a linha do código e o erro no mesmo espaço. Um ritmo só para tudo o que diz respeito ao endereço."
+  },
+  "<1>Forgot Your Password?:</1> 14 on a 20 line, 600, the accent, on the Password label’s line at its right end. The label’s own line and size, so the row reads as one.": {
+    "ja": "<1>Forgot Your Password?：</1>14、行の高さ 20、太さ 600、アクセントカラー。Password のラベルの行の右端に置きます。ラベルと同じ行、同じサイズなので、その行は 1 つのまとまりとして読めます。",
+    "tr": "<1>Forgot Your Password?:</1> 20'lik satırda 14, 600, vurgu rengi; Password etiketinin satırında, sağ ucunda. Etiketin kendi satırı ve boyutu; böylece satır tek parça olarak okunur.",
+    "ru": "<1>Forgot Your Password?:</1> 14 при строке 20, 600, акцентный цвет, в строке подписи Password у её правого конца. Строка и размер самой подписи, поэтому ряд читается как одно целое.",
+    "zh": "<1>Forgot Your Password?：</1>字号 14、行高 20、字重 600，强调色，位于 Password 标签那一行的右端。与标签同行、同字号，所以这一行读起来是一个整体。",
+    "pt": "<1>Forgot Your Password?:</1> 14 em linha de 20, 600, a cor de destaque, na linha do rótulo de Password, na ponta direita. A mesma linha e o mesmo tamanho do rótulo, então a linha é lida como uma só."
+  },
+  "<1>The buttons:</1> 24 under the last field, 8 apart; the primary large (48), the ghosts medium (40), all the page’s width; the note under the link button 14 muted, centred. What the door does, a step apart from what you type.": {
+    "ja": "<1>ボタン：</1>最後のフィールドの 24 下、間隔 8。primary は large（48）、ghost は medium（40）で、どれもページの幅いっぱいです。リンクのボタンの下の注記は 14 の muted、中央揃えです。入り口がすることを、入力するものから 1 段離して置きます。",
+    "tr": "<1>Düğmeler:</1> Son alanın 24 altında, aralarında 8; primary large (48), ghost'lar medium (40), hepsi sayfa genişliğinde; bağlantı düğmesinin altındaki not 14, muted, ortalı. Kapının yaptığı şey, yazdıklarınızdan bir adım ayrı durur.",
+    "ru": "<1>Кнопки:</1> На 24 ниже последнего поля, с промежутком 8; primary — large (48), ghost — medium (40), все во всю ширину страницы; примечание под кнопкой ссылки — 14, muted, по центру. То, что делает дверь, — на шаг в стороне от того, что вы вводите.",
+    "zh": "<1>按钮：</1>位于最后一个输入框下方 24 处，彼此间隔 8；primary 为 large（48），ghost 为 medium（40），全部与页面同宽；链接按钮下方的说明为 14、muted、居中。入口要做的事，与你输入的内容隔开一步。",
+    "pt": "<1>Os botões:</1> 24 abaixo do último campo, com 8 entre eles; o primary large (48), os ghost medium (40), todos na largura da página; a nota abaixo do botão do link em 14 muted, centralizada. O que a porta faz, a um passo de distância do que você digita."
+  },
+  "<1>The other door:</1> A Divider “or” (16 above and below, 8 on a phone; 14, 500, muted, centred), then Button secondary large (48), the page’s width. As big as the primary, quieter.": {
+    "ja": "<1>もう 1 つの入り口：</1>Divider「or」（上下に 16、スマートフォンでは 8。14、太さ 500、muted、中央揃え）、次に Button secondary large（48）をページの幅いっぱいに置きます。primary と同じ大きさで、より控えめです。",
+    "tr": "<1>Öteki kapı:</1> Bir Divider “or” (üstünde ve altında 16, telefonda 8; 14, 500, muted, ortalı), sonra sayfa genişliğinde Button secondary large (48). Primary kadar büyük, daha sessiz.",
+    "ru": "<1>Другая дверь:</1> Divider «or» (16 сверху и снизу, на телефоне 8; 14, 500, muted, по центру), затем Button secondary large (48) во всю ширину страницы. Такая же большая, как primary, но тише.",
+    "zh": "<1>另一个入口：</1>一个 Divider“or”（上下各 16，手机上为 8；字号 14、字重 500、muted、居中），然后是与页面同宽的 Button secondary large（48）。和 primary 一样大，但更安静。",
+    "pt": "<1>A outra porta:</1> Um Divider “or” (16 acima e abaixo, 8 no telefone; 14, 500, muted, centralizado), depois Button secondary large (48), na largura da página. Tão grande quanto o primary, mais discreto."
+  },
+  "<1>The way to an account:</1> A Divider (16 above and below, 8 on a phone), then two rows 44 tall (12 above and below a 20 line); 14, the words muted, the links 600, at the left. A finger’s 44 each, so one link’s reach never runs into the next.": {
+    "ja": "<1>アカウント作成への道：</1>Divider（上下に 16、スマートフォンでは 8）、次に高さ 44 の行が 2 つ（高さ 20 の行の上下に 12）。14、文字は muted、リンクは太さ 600、左揃えです。それぞれ指 1 本分の 44 なので、あるリンクの押せる範囲が次のリンクにかかることはありません。",
+    "tr": "<1>Hesaba giden yol:</1> Bir Divider (üstünde ve altında 16, telefonda 8), sonra 44 yüksekliğinde iki satır (20'lik satırın üstünde ve altında 12); 14, sözcükler muted, bağlantılar 600, solda. Her biri bir parmağın 44'ü; böylece bir bağlantının erişim alanı asla bir sonrakine taşmaz.",
+    "ru": "<1>Путь к аккаунту:</1> Divider (16 сверху и снизу, на телефоне 8), затем две строки высотой 44 (12 сверху и снизу от строки 20); 14, слова muted, ссылки 600, слева. По 44 на палец каждая, так что область нажатия одной ссылки никогда не заходит на следующую.",
+    "zh": "<1>创建账户的途径：</1>一个 Divider（上下各 16，手机上为 8），然后是两行，各高 44（行高 20 的文字上下各 12）；字号 14，文字为 muted，链接字重 600，靠左。每行都有手指所需的 44，所以一个链接的点按范围绝不会碰到下一个。",
+    "pt": "<1>O caminho para uma conta:</1> Um Divider (16 acima e abaixo, 8 no telefone), depois duas linhas de 44 de altura (12 acima e abaixo de uma linha de 20); 14, as palavras muted, os links em 600, à esquerda. Os 44 de um dedo para cada uma, então o alcance de um link nunca invade o do seguinte."
+  },
+  "Link First: Keyboard and Screen Readers": {
+    "ja": "リンク優先：キーボードとスクリーンリーダー",
+    "tr": "Önce Bağlantı: Klavye ve Ekran Okuyucular",
+    "ru": "Вход по ссылке: клавиатура и программы чтения с экрана",
+    "zh": "链接优先：键盘与屏幕阅读器",
+    "pt": "Link Primeiro: Teclado e Leitores de Tela"
+  },
+  "<1>Tab goes in reading order.</1> Go back, the logo, Email, Did You Mean when it shows, then the open door's own: Email Me a Sign-In Link; or the code, Sign In, Send It Again, Wrong Address? Change It; or Password, Show password, Forgot Your Password?, Sign In. Then the other door, Create an Account, See How Notebook Works.": {
+    "ja": "<1>Tab は読む順に進みます。</1>Go back、ロゴ、Email、表示されていれば Did You Mean、続いて開いている入り口のものです。Email Me a Sign-In Link、またはコード、Sign In、Send It Again、Wrong Address? Change It、または Password、Show password、Forgot Your Password?、Sign In。その後、もう 1 つの入り口、Create an Account、See How Notebook Works と進みます。",
+    "tr": "<1>Tab okuma sırasıyla ilerler.</1> Go back, logo, Email, göründüğünde Did You Mean, sonra açık kapının kendi öğeleri: Email Me a Sign-In Link; ya da kod, Sign In, Send It Again, Wrong Address? Change It; ya da Password, Show password, Forgot Your Password?, Sign In. Sonra öteki kapı, Create an Account, See How Notebook Works.",
+    "ru": "<1>Tab идёт в порядке чтения.</1> Go back, логотип, Email, Did You Mean, когда он показан, затем своё у открытой двери: Email Me a Sign-In Link; или код, Sign In, Send It Again, Wrong Address? Change It; или Password, Show password, Forgot Your Password?, Sign In. Затем другая дверь, Create an Account, See How Notebook Works.",
+    "zh": "<1>Tab 按阅读顺序移动。</1>Go back、标志、Email、出现时的 Did You Mean，然后是当前打开的入口自己的内容：Email Me a Sign-In Link；或者验证码、Sign In、Send It Again、Wrong Address? Change It；或者 Password、Show password、Forgot Your Password?、Sign In。接着是另一个入口、Create an Account、See How Notebook Works。",
+    "pt": "<1>Tab segue a ordem de leitura.</1> Go back, o logotipo, Email, Did You Mean quando aparece, depois o que é da porta aberta: Email Me a Sign-In Link; ou o código, Sign In, Send It Again, Wrong Address? Change It; ou Password, Show password, Forgot Your Password?, Sign In. Depois a outra porta, Create an Account, See How Notebook Works."
+  },
+  "<1>Forgot Your Password? comes after its field.</1> It is drawn on the label's line but sits after Password and its eye in the page, so Tab meets it once the password is typed, in the card's order.": {
+    "ja": "<1>Forgot Your Password? はフィールドの後に来ます。</1>ラベルの行に描かれますが、ページの中では Password とその目のアイコンの後にあります。そのため Tab は、カードと同じ順序で、パスワードを入力した後にここへ来ます。",
+    "tr": "<1>Forgot Your Password? alanından sonra gelir.</1> Etiketin satırında çizilir ama sayfada Password'den ve gözünden sonra durur; böylece Tab ona, karttaki sırayla, parola yazıldıktan sonra ulaşır.",
+    "ru": "<1>Forgot Your Password? идёт после своего поля.</1> Она нарисована в строке подписи, но в странице стоит после Password и его глаза, поэтому Tab доходит до неё, когда пароль уже введён, в том же порядке, что и в карточке.",
+    "zh": "<1>Forgot Your Password? 排在它的输入框之后。</1>它画在标签那一行，但在页面中位于 Password 及其眼睛图标之后，所以 Tab 会在输入密码之后才到达它，与卡片中的顺序一致。",
+    "pt": "<1>Forgot Your Password? vem depois do seu campo.</1> É desenhado na linha do rótulo, mas na página fica depois de Password e do seu olho, então o Tab chega a ele depois de a senha ser digitada, na ordem do cartão."
+  },
+  "<1>A new door moves focus to its field.</1> The button pressed is gone, so focus goes to the code, the password, or Email (Wrong Address?), never back to the top of the page.": {
+    "ja": "<1>新しい入り口は、そのフィールドにフォーカスを移します。</1>押したボタンはもうないので、フォーカスはコード、パスワード、または Email（Wrong Address?）に移り、ページの先頭に戻ることはありません。",
+    "tr": "<1>Yeni bir kapı odağı kendi alanına taşır.</1> Basılan düğme artık yoktur; bu yüzden odak koda, parolaya ya da Email'e (Wrong Address?) gider, asla sayfanın başına dönmez.",
+    "ru": "<1>Новая дверь переносит фокус в своё поле.</1> Нажатой кнопки уже нет, поэтому фокус переходит на код, пароль или Email (Wrong Address?) и никогда не возвращается в начало страницы.",
+    "zh": "<1>新的入口把焦点移到它的输入框。</1>刚才按下的按钮已经消失，所以焦点会移到验证码、密码或 Email（Wrong Address?），绝不会回到页面顶部。",
+    "pt": "<1>Uma porta nova leva o foco ao seu campo.</1> O botão pressionado sumiu, então o foco vai para o código, a senha ou Email (Wrong Address?), nunca de volta ao topo da página."
+  },
+  "<1>The code field says what it is.</1> <2>inputmode=\"numeric\"</2> for the number keys, <3>autocomplete=\"one-time-code\"</3>, so a phone offers the code from the email.": {
+    "ja": "<1>コードのフィールドは、それが何であるかを伝えます。</1>数字キーのための <2>inputmode=\"numeric\"</2> と <3>autocomplete=\"one-time-code\"</3> を付けるので、スマートフォンがメールのコードを候補として出します。",
+    "tr": "<1>Kod alanı ne olduğunu söyler.</1> Sayı tuşları için <2>inputmode=\"numeric\"</2> ve <3>autocomplete=\"one-time-code\"</3>, böylece telefon e-postadaki kodu önerir.",
+    "ru": "<1>Поле кода сообщает, что это такое.</1> <2>inputmode=\"numeric\"</2> для цифровых клавиш и <3>autocomplete=\"one-time-code\"</3>, чтобы телефон предлагал код из письма.",
+    "zh": "<1>验证码输入框会说明自己是什么。</1><2>inputmode=\"numeric\"</2> 用来调出数字键，再加上 <3>autocomplete=\"one-time-code\"</3>，手机就会提供邮件中的验证码。",
+    "pt": "<1>O campo do código diz o que ele é.</1> <2>inputmode=\"numeric\"</2> para as teclas numéricas, <3>autocomplete=\"one-time-code\"</3>, para que um telefone ofereça o código do e-mail."
+  },
+  "<1>One error, under the fields.</1> A danger Callout (<2>role=\"alert\"</2>), for whichever door is open: said at once, without moving focus.": {
+    "ja": "<1>エラーは 1 つ、フィールドの下に。</1>開いている入り口がどれであっても、danger の Callout（<2>role=\"alert\"</2>）です。すぐに読み上げられ、フォーカスは動きません。",
+    "tr": "<1>Tek hata, alanların altında.</1> Hangi kapı açıksa onun için bir danger Callout (<2>role=\"alert\"</2>): hemen, odak taşınmadan söylenir.",
+    "ru": "<1>Одна ошибка, под полями.</1> Callout с тоном danger (<2>role=\"alert\"</2>) для той двери, которая открыта: произносится сразу, без перемещения фокуса.",
+    "zh": "<1>只有一个错误，位于输入框下方。</1>无论打开的是哪个入口，都是一个 danger Callout（<2>role=\"alert\"</2>）：立即读出，且不移动焦点。",
+    "pt": "<1>Um só erro, abaixo dos campos.</1> Um Callout danger (<2>role=\"alert\"</2>), para a porta que estiver aberta: anunciado na hora, sem mover o foco."
+  },
+  "<1>Back is named.</1> An icon alone, so <2>aria-label=\"Go back\"</2>.": {
+    "ja": "<1>Back には名前があります。</1>アイコンだけなので、<2>aria-label=\"Go back\"</2> を付けます。",
+    "tr": "<1>Back'in bir adı vardır.</1> Tek başına bir simge olduğundan <2>aria-label=\"Go back\"</2>.",
+    "ru": "<1>У Back есть имя.</1> Это один значок, поэтому <2>aria-label=\"Go back\"</2>.",
+    "zh": "<1>Back 有名称。</1>它只是一个图标，所以加上 <2>aria-label=\"Go back\"</2>。",
+    "pt": "<1>Back tem nome.</1> É só um ícone, por isso <2>aria-label=\"Go back\"</2>."
+  },
+  "Link First: How to Build It": {
+    "ja": "リンク優先：作り方",
+    "tr": "Önce Bağlantı: Nasıl Yapılır",
+    "ru": "Вход по ссылке: как это сделать",
+    "zh": "链接优先：如何实现",
+    "pt": "Link Primeiro: Como Construir"
+  },
+  "The same parts and <1>Divider</1> for “or” and the line above the way to an account. Every door is one form, so Enter sends the link, the code or the password. In React or in Respawn:": {
+    "ja": "同じパーツに加えて、「or」とアカウント作成への道の上の線に <1>Divider</1> を使います。どの入り口も 1 つのフォームなので、Enter でリンク、コード、またはパスワードを送信します。React または Respawn で：",
+    "tr": "Aynı parçalar; “or” ve hesaba giden yolun üstündeki çizgi için de <1>Divider</1>. Her kapı tek bir formdur; bu yüzden Enter bağlantıyı, kodu ya da parolayı gönderir. React'te ya da Respawn'da:",
+    "ru": "Те же части и <1>Divider</1> для «or» и для линии над путём к аккаунту. Каждая дверь — одна форма, поэтому Enter отправляет ссылку, код или пароль. В React или в Respawn:",
+    "zh": "同样的组件，再加上 <1>Divider</1>，用于“or”以及创建账户途径上方的那条线。每个入口都是一个表单，所以按 Enter 就会发送链接、验证码或密码。在 React 或 Respawn 中：",
+    "pt": "As mesmas partes e <1>Divider</1> para o “or” e para a linha acima do caminho para uma conta. Cada porta é um formulário, então Enter envia o link, o código ou a senha. Em React ou em Respawn:"
+  }
+}

@@ -1,6 +1,8 @@
 import React from 'react';
 import { Button, Sheet, Text } from '@nurvus/ui';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './Patterns.scss';
 
@@ -11,7 +13,7 @@ function Demo({ phone = false, stack = phone, caption, children }) {
       <div className="pt-demo-stage">
         <div className={ stack ? 'pt-stack' : 'pt-row' }>{ children }</div>
       </div>
-      <figcaption>{ caption }</figcaption>
+      <figcaption>{ tx(caption) }</figcaption>
     </figure>
   );
 }
@@ -41,8 +43,8 @@ function GapDemo({ end = false, caption, children }) {
         <div className={ `pt-row pt-boxes${end ? ' pt-row-end' : ''}` } ref={ row }>{ children }</div>
       </div>
       <figcaption>
-        { caption }
-        { between.length > 0 && <> Measured, box to box: { between.join(', ') } px.</> }
+        { tx(caption) }
+        { between.length > 0 && <> { tx('Measured, box to box:') } { between.join(', ') } px.</> }
       </figcaption>
     </figure>
   );
@@ -62,17 +64,17 @@ function CloseDemo() {
           </div>
           <Text tone="muted">They&apos;ll get a notification when the photos are in.</Text>
         </div>
-        <figcaption>The × beside the title, in reach from anywhere in the sheet</figcaption>
+        <figcaption><T>The × beside the title, in reach from anywhere in the sheet</T></figcaption>
       </figure>
       <Demo caption="Open one: the × closes it, from the foot or beside the page; Esc and a click behind still work">
         <Button type="secondary" onClick={ () => setOpen('bottom') }>Open From the Foot</Button>
         <Button type="secondary" onClick={ () => setOpen('right') }>Open Beside the Page</Button>
       </Demo>
       <Sheet visible={ open === 'bottom' } onClose={ close } title="Request Changes" footer={ <><Button type="secondary" onClick={ close }>Cancel</Button><Button onClick={ close }>Send</Button></> }>
-        <Text>The × is the way out from anywhere in it; Cancel is the way out beside Send.</Text>
+        <Text><T>The × is the way out from anywhere in it; Cancel is the way out beside Send.</T></Text>
       </Sheet>
       <Sheet visible={ open === 'right' } side="right" onClose={ close } title="Notifications">
-        <Text>Beside the page, the same × in the same place.</Text>
+        <Text><T>Beside the page, the same × in the same place.</T></Text>
       </Sheet>
     </div>
   );
@@ -121,7 +123,7 @@ function RemoveDemo() {
             <div className="pt-people-reset"><Button type="secondary" size="small" onClick={ () => setPeople(PEOPLE) }>Put Them Back</Button></div>
           ) }
         </div>
-        <figcaption>Press a row&apos;s ×: it asks first. Keep It closes; the red Remove Watcher takes the row away</figcaption>
+        <figcaption><T>Press a row&apos;s ×: it asks first. Keep It closes; the red Remove Watcher takes the row away</T></figcaption>
       </figure>
       <Sheet
         visible={ asking !== null }
@@ -156,23 +158,23 @@ const FINDINGS = [
 export default function Actions() {
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Actions</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Actions') }</h1>
+      <p className="dx-lede"><T>
         Where buttons go, in what order, and which kind each is. The kinds themselves are
         on <a href={ href('Components', 'Button') }>Button</a> and <a href={ href('Components', 'LinkButton') }>LinkButton</a>;
         the words on them are on <a href={ href('Patterns', 'Writing') }>Writing</a>.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span>One Primary per View or Section</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span><T>One Primary per View or Section</T></h2>
+      <p className="gd-p"><T>
         The filled <code>primary</code> button is the one thing to do next. Everything beside it is <code>secondary</code>,
         or <code>ghost</code> among words, but a remove, which is red (rule 3). Two blue buttons side by side ask the
         reader to choose between them. Equal choices with no next thing among them (a sign-in&apos;s Continue with
         Google, Continue with Apple) are each an <code>outline</code>: white with a hairline.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>The Way Out, Then the Action</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span><T>The Way Out, Then the Action</T></h2>
+      <p className="gd-p"><T>
         In a row, the way out comes first and the button the person came for last, at the right edge, where the eye
         ends and the thumb rests: Cancel, then Save Changes. It is the platforms&apos; order. Apple: &ldquo;Cancel buttons
         are typically on the leading side of a row&rdquo;; Material: &ldquo;The confirmation button is always closest to
@@ -181,7 +183,7 @@ export default function Actions() {
         (<a href={ href('Components', 'Button') }>Button</a> › Side by Side, or Stacked).
         When buttons must stack (three of them, or long words), the action is on top and the way out under it, as both
         platforms stack them.
-      </p>
+      </T></p>
       <div className="pt-demos">
         <Demo caption="A desk: the way out, then the action at the edge">
           <Button type="secondary">Cancel</Button>
@@ -201,7 +203,7 @@ export default function Actions() {
           <Button type="danger">Remove Template</Button>
         </Demo>
       </div>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         <strong>The order on screen is the order in the code.</strong> Never move a button with <code>row-reverse</code>{ ' ' }
         or <code>order</code>: Tab and a screen reader follow the code, so they would meet the buttons in a different
         order from the eye (WCAG 1.3.2 and 2.4.3). Write them in the order they are seen: a stack is written top
@@ -209,17 +211,17 @@ export default function Actions() {
         or <a href={ href('Components', 'Sheet') }>Sheet</a>&apos;s <code>footer</code> is written as its row, the way out
         first; when its buttons stack, the footer turns their order round itself, in the code of the page, not with CSS,
         so the action comes first there too and Tab still follows the eye.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>A Remove Is Red, and Always Asks First</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span><T>A Remove Is Red, and Always Asks First</T></h2>
+      <p className="gd-p"><T>
         A button that removes or deletes is <code>danger</code> wherever it stands, and asks first
         (<a href={ href('Components', 'Button') }>Button</a>). Alone: Delete My Account on a settings page. Beside the thing
         it removes, after a quiet action of its own: a photo&apos;s Change Photo, then Remove. In a form&apos;s row, first
         and set apart at the left, with Cancel and the action together at the right edge: Remove Template, then Cancel,
         Save Changes, so a hurried press at the edge never lands on the remove. On a phone&apos;s stack it is last, under
         Cancel. Pressed, it asks, and the go-ahead in that question is the red one too.
-      </p>
+      </T></p>
       <div className="pt-demos">
         <Demo caption="Beside what it removes: Change Photo, then a red Remove">
           <Button type="secondary">Change Photo</Button>
@@ -232,18 +234,18 @@ export default function Actions() {
           <Button>Save Changes</Button>
         </Demo>
       </div>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         <strong>Every remove asks, however small.</strong> A red Delete, a Remove among words, the quiet × at the end
         of one row: pressing it opens a confirm, and nothing goes until the go-ahead in it is pressed. One row out of a
         list asks too. A × is small and sits beside other things to press, so a slip of the finger lands on it; and
         if some removes ask and others don&apos;t, nobody can know which are safe to touch. The confirm is rule 4&apos;s:
         it names what goes, then Keep It, then the red go-ahead, in one row. A × that only closes or hides something
         (a sheet&apos;s Close, a notification&apos;s Dismiss, clearing a search box) removes nothing, so it doesn&apos;t ask.
-      </p>
+      </T></p>
       <RemoveDemo />
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>A Confirm: Keep It, Then the Red Go-Ahead, in One Row</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span><T>A Confirm: Keep It, Then the Red Go-Ahead, in One Row</T></h2>
+      <p className="gd-p"><T>
         The confirm says what goes (&ldquo;Remove this file?&rdquo;). The way out is a <code>secondary</code> that says
         what stays, on the left; the go-ahead is the <code>danger</code> button that names the action, on the right, the
         same size. On a phone too they are one row sharing the width, as Apple&apos;s two-button alerts and
@@ -253,7 +255,7 @@ export default function Actions() {
         at its right edge instead, each its own width, as macOS and Material set a dialog&apos;s buttons. When a <a href={ href('Components', 'Sheet') }>Sheet</a> asks, the row is its
         pinned <code>footer</code>. In a short row the two can take the place of the button that asked; otherwise a
         Sheet asks, as FieldRun&apos;s template editor does now that its row has three buttons.
-      </p>
+      </T></p>
       <div className="pt-demos">
         <Demo caption="Asked in place: the way out, then the go-ahead">
           <Button type="secondary">Keep It</Button>
@@ -265,8 +267,8 @@ export default function Actions() {
         </Demo>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>A Sheet: Cancel, Then Its Action, Pinned at Its Foot</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span><T>A Sheet: Cancel, Then Its Action, Pinned at Its Foot</T></h2>
+      <p className="gd-p"><T>
         A sheet that does a task (request changes, edit the details, give a run back) puts its two buttons in
         its <a href={ href('Components', 'Sheet') }>Sheet</a>&apos;s <code>footer</code>: Cancel as <code>secondary</code> on
         the left, the action on the right, sharing the width (each at least its own width; stacked, the action on top,
@@ -274,7 +276,7 @@ export default function Actions() {
         in reach however long the sheet, with the keyboard up too: a row of two takes about half the height of a stack,
         so more of the field being typed in stays in view. A form on a page ends the same way, in a row. A sheet that
         asks before a remove uses rule 4.
-      </p>
+      </T></p>
       <div className="pt-demos">
         <Demo phone stack={ false } caption="Request changes: close, then send, at the sheet&apos;s foot">
           <Button type="secondary">Cancel</Button>
@@ -282,23 +284,23 @@ export default function Actions() {
         </Demo>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">6</span>A Small Action for One Field Sits at the End of Its Label</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">6</span><T>A Small Action for One Field Sits at the End of Its Label</T></h2>
+      <p className="gd-p"><T>
         An action that belongs to one field (+ New Template beside a template picker, Use My Location beside an address)
         is a <a href={ href('Components', 'LinkButton') }>LinkButton</a> at the end of that field&apos;s label: no box,
         24 tall, its keyboard focus a slim ring. Working, its ring stands on the field&apos;s right edge. Among other
         buttons, use a ghost Button instead, so the row shares a height.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">7</span>One Size per Row</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">7</span><T>One Size per Row</T></h2>
+      <p className="gd-p"><T>
         Buttons side by side share a size, and a field beside a button matches its height
         (<a href={ href('Components', 'Button') }>Button</a>). A row of options a person picks from is
         a <a href={ href('Components', 'ButtonGroup') }>ButtonGroup</a>.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">8</span>Every Modal and Popover Has a Close You Can See</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">8</span><T>Every Modal and Popover Has a Close You Can See</T></h2>
+      <p className="gd-p"><T>
         Whatever opens over the page and holds the keyboard inside it
         (a <a href={ href('Components', 'Sheet') }>Sheet</a>, a <a href={ href('Components', 'Modal') }>Modal</a>,
         a <a href={ href('Components', 'FullPageModal') }>FullPageModal</a>, a popover with controls in it) has a Close
@@ -310,47 +312,47 @@ export default function Actions() {
         down: choosing closes it, and Esc, Tab or a click away (the ARIA menu pattern), nor for a Tooltip, which holds
         nothing to press. A Sheet from the foot with no title is a short list of actions: it draws no heading row,
         so no ×, and ends with a way out you can see (a Close or a Cancel row) instead.
-      </p>
+      </T></p>
       <CloseDemo />
 
-      <h2 className="gd-h2" id="s-side-sheet-without-a-title">A Side Sheet with No Title Keeps Its ×</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2" id="s-side-sheet-without-a-title"><T>A Side Sheet with No Title Keeps Its ×</T></h2>
+      <p className="gd-p"><T>
         A Sheet beside the page with no title still draws its heading row, empty but for the Close. It has no handle
         to swipe, and on a phone it covers the window, so there is no page behind to press and no Esc: the × is the
         only way out a person can see. The row costs one line above the content, and every side sheet closes from the
         same place.
-      </p>
+      </T></p>
       <SideSheetNoTitleDemo />
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">9</span>What Phone Apps Do</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">9</span><T>What Phone Apps Do</T></h2>
+      <p className="gd-p"><T>
         What the platforms&apos; guides say and the apps people use do. Nobody publishes counts.
-      </p>
+      </T></p>
       <ul className="gd-list">
-        <li><strong>Native iPhone apps: Cancel and Save in the top bar.</strong> Apple: &ldquo;for sheets with a single
+        <li><T><strong>Native iPhone apps: Cancel and Save in the top bar.</strong> Apple: &ldquo;for sheets with a single
           view, the Cancel button belongs on the leading edge of the top toolbar. When present, the Done button belongs on
           the trailing edge&rdquo; (<a href="https://developer.apple.com/design/human-interface-guidelines/sheets">Human Interface Guidelines: Sheets</a>).
-          SwiftUI places them there by itself (<a href="https://developer.apple.com/documentation/swiftui/toolbaritemplacement/cancellationaction">cancellationAction</a>, <a href="https://developer.apple.com/documentation/swiftui/toolbaritemplacement/confirmationaction">confirmationAction</a>).</li>
-        <li><strong>Native Android apps: a form&apos;s X and Save in the top bar; a short dialog&apos;s buttons in a row.</strong> Material:
+          SwiftUI places them there by itself (<a href="https://developer.apple.com/documentation/swiftui/toolbaritemplacement/cancellationaction">cancellationAction</a>, <a href="https://developer.apple.com/documentation/swiftui/toolbaritemplacement/confirmationaction">confirmationAction</a>).</T></li>
+        <li><T><strong>Native Android apps: a form&apos;s X and Save in the top bar; a short dialog&apos;s buttons in a row.</strong> Material:
           &ldquo;To save a selection in a full-screen dialog, use Save. The close icon or dismissive action, such as Cancel
           or Back, should close the dialog&rdquo;; in a dialog, &ldquo;The confirmation button is always closest to the
           edge&rdquo; and, when it scrolls, &ldquo;buttons pinned at the bottom&rdquo; (<a href="https://m3.material.io/components/dialogs/guidelines">Material 3: Dialogs</a>).
-          Google Calendar: &ldquo;At the top right, tap Save&rdquo; (<a href="https://support.google.com/calendar/answer/72143">Create an event</a>).</li>
-        <li><strong>The web on a phone, and filter sheets: a row pinned at the foot.</strong> The way out on the left,
+          Google Calendar: &ldquo;At the top right, tap Save&rdquo; (<a href="https://support.google.com/calendar/answer/72143">Create an event</a>).</T></li>
+        <li><T><strong>The web on a phone, and filter sheets: a row pinned at the foot.</strong> The way out on the left,
           the action on the right: Airbnb&apos;s filters (Clear all, then Show 1,000+ places), Ant Design
           Mobile&apos;s <a href="https://mobile.ant.design/components/dialog">Dialog</a>. Ionic&apos;s <a href="https://ionicframework.com/docs/api/modal">Modal</a>, made
-          for both, puts them in its top bar, as the native apps do.</li>
-        <li><strong>Stacked, the action on top:</strong> for a yes-or-no question or long words. Material marks it
-          &ldquo;Caution: Stacked buttons accommodate longer button text, but take up more room.&rdquo;</li>
+          for both, puts them in its top bar, as the native apps do.</T></li>
+        <li><T><strong>Stacked, the action on top:</strong> for a yes-or-no question or long words. Material marks it
+          &ldquo;Caution: Stacked buttons accommodate longer button text, but take up more room.&rdquo;</T></li>
       </ul>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         <strong>NURVUS pins the row at the sheet&apos;s foot</strong> (rule 5): one way on the web and in a React Native
         app, where the thumb is, with the platforms&apos; order. An app that is native only may put Cancel and Save in its
         top bar instead, as its platform does; keep the order: the way out leading, the action trailing.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">10</span>Buttons in a Row Sit 8 Apart</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">10</span><T>Buttons in a Row Sit 8 Apart</T></h2>
+      <p className="gd-p"><T>
         Buttons side by side sit 8 apart, measured from box to box, whatever their type. A <code>ghost</code> has no
         box at rest, but it has one under the pointer and under a press, and at 8 its fill never touches its
         neighbour. Measured from the words instead, two ghosts would sit closer and their fills would run together.
@@ -360,14 +362,14 @@ export default function Actions() {
         and a <a href={ href('Components', 'Sheet') }>Sheet</a>&apos;s <code>footer</code> draw their own row, with 12
         between their two buttons, and frame it as the window is framed: the same room above the buttons as under them
         and beside them.
-      </p>
-      <p className="gd-p">
+      </T></p>
+      <p className="gd-p"><T>
         A <code>flush</code> ghost hangs its padding outside its line on both sides
         (<a href={ href('Components', 'Button') }>Button</a> › Flush), so in a row its box would lie over its
         neighbour&apos;s. In a row, only the last button may be flush, where its words end on the row&apos;s edge, and it
         takes its hanging padding back on the inner side
         (<code>{ 'style={ { marginInlineStart: 0 } }' }</code>), so its box is still 8 from the one before it.
-      </p>
+      </T></p>
       <div className="pt-demos">
         <GapDemo caption="A secondary and two ghosts. The dashes are each button&rsquo;s box.">
           <Button type="secondary">Create Link</Button>
@@ -380,13 +382,13 @@ export default function Actions() {
         </GapDemo>
       </div>
 
-      <h2 className="gd-h2">What the Rules Turned Up</h2>
+      <h2 className="gd-h2"><T>What the Rules Turned Up</T></h2>
       <div className="dx-table-scroll">
         <table className="gd-tiers">
-          <thead><tr><th>Where</th><th>Was</th><th>Now</th></tr></thead>
+          <thead><tr><th>{ tx('Where') }</th><th>{ tx('Was') }</th><th>{ tx('Now') }</th></tr></thead>
           <tbody>
             { FINDINGS.map(([where, was, now]) => (
-              <tr key={ where }><td><strong>{ where }</strong></td><td className="gd-use">{ was }</td><td className="gd-use">{ now }</td></tr>
+              <tr key={ where }><td><strong>{ tx(where) }</strong></td><td className="gd-use">{ tx(was) }</td><td className="gd-use">{ tx(now) }</td></tr>
             )) }
           </tbody>
         </table>

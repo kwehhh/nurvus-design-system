@@ -1,6 +1,7 @@
 import React from 'react';
 import { DEFAULT, getLang } from './index';
 import { nameEnglish } from './pages';
+import { parseHash } from '../router';
 
 /**
  * The words of a hand-written page (Foundations, Patterns, the guides) in the language in use.
@@ -17,7 +18,15 @@ import { nameEnglish } from './pages';
  * Drafts: written by machine, each waits for a read by someone who speaks the language.
  */
 const files = import.meta.glob('./text/*.json', { eager: true });
-const TEXT = Object.assign({}, ...Object.values(files).map((mod) => mod.default || mod));
+// Each file is one page's, and says which ("@page": "Patterns/Press and hold"): a passage is looked up in the file of the
+// page being shown first, so a short heading two pages share ("The Words in It") can mean a different thing on each. A
+// passage its own page's file does not have (a part shown on several pages) is looked up in all of them.
+const BY_PAGE = {}; const ALL = {};
+Object.values(files).forEach((mod) => { const { '@page': page, ...rows } = mod.default || mod; if (page) BY_PAGE[page.toLowerCase()] = rows; Object.keys(rows).forEach((k) => { if (!(k in ALL)) ALL[k] = rows[k]; }); });
+const rowOf = (key) => {
+  const page = typeof window === 'undefined' ? '' : parseHash(window.location.hash).slice(0, 2).join('/').toLowerCase();
+  return (BY_PAGE[page] && BY_PAGE[page][key]) || ALL[key];
+};
 
 const squash = (s) => s.replace(/\s+/g, ' ');
 // In development every passage asked for is listed (window.__nvText), which is where a translator's list comes from.
@@ -49,7 +58,7 @@ function build(text, parts) {
 
 /** A plain string of a hand-written page (a table's cell, a label), from the same files. */
 export function tx(text) {
-  const lang = getLang(); const row = TEXT[seen(squash(String(text)).trim())];
+  const lang = getLang(); const row = rowOf(seen(squash(String(text)).trim()));
   return (lang !== DEFAULT && row && row[lang]) || text;
 }
 
@@ -57,7 +66,7 @@ export default function T({ children }) {
   const lang = getLang();
   if (lang === DEFAULT && !import.meta.env.DEV) return children;
   const parts = []; const key = seen(squash(keyOf(children, parts)).trim());
-  const row = TEXT[key];
+  const row = rowOf(key);
   if (lang === DEFAULT || !row || !row[lang]) return children;
   // A heading keeps its English address in every language (PageAnchor asks for the English of what it reads).
   if (!parts.length) nameEnglish(row[lang], key);

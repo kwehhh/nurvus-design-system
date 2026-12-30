@@ -1,0 +1,521 @@
+{
+  "@page": "Patterns/Account panel",
+  "Section": {
+    "ja": "セクション",
+    "tr": "Bölüm",
+    "ru": "Раздел",
+    "zh": "区块",
+    "pt": "Seção"
+  },
+  "What it holds": {
+    "ja": "内容",
+    "tr": "Ne içerir",
+    "ru": "Что в нём",
+    "zh": "包含什么",
+    "pt": "O que contém"
+  },
+  "Why there": {
+    "ja": "そこに置く理由",
+    "tr": "Neden orada",
+    "ru": "Почему там",
+    "zh": "为何在此",
+    "pt": "Por que ali"
+  },
+  "Who": {
+    "ja": "誰か",
+    "tr": "Kim",
+    "ru": "Кто",
+    "zh": "是谁",
+    "pt": "Quem"
+  },
+  "Their picture or initial, their address, their plan; Close at the right": {
+    "ja": "本人の写真またはイニシャル、メールアドレス、プラン。右端に Close",
+    "tr": "Resmi ya da baş harfi, e-posta adresi, planı; sağda Close",
+    "ru": "Фото или инициал, адрес почты, тариф; справа Close",
+    "zh": "头像或首字母、邮箱地址、套餐；右侧是 Close",
+    "pt": "A foto ou a inicial, o endereço de e-mail, o plano; Close à direita"
+  },
+  "The first thing anyone checks: is this my account? The address names the panel for screen readers.": {
+    "ja": "誰もが最初に確かめることです。これは自分のアカウントか？ メールアドレスは、スクリーンリーダー向けのパネルの名前になります。",
+    "tr": "Herkesin ilk baktığı şey: bu benim hesabım mı? E-posta adresi, ekran okuyucular için panelin adıdır.",
+    "ru": "Первое, что проверяет каждый: это мой аккаунт? Адрес почты служит именем панели для программ чтения с экрана.",
+    "zh": "每个人最先确认的事：这是我的账户吗？邮箱地址就是屏幕阅读器读到的面板名称。",
+    "pt": "A primeira coisa que qualquer pessoa confere: esta é a minha conta? O endereço de e-mail dá nome ao painel para os leitores de tela."
+  },
+  "What they use": {
+    "ja": "使っている量",
+    "tr": "Ne kadar kullanıyor",
+    "ru": "Что используется",
+    "zh": "用了多少",
+    "pt": "O que usa"
+  },
+  "Storage: the amount at the right of the heading, a bar, what takes the space": {
+    "ja": "Storage：見出しの右に使用量、バー、何が容量を使っているか",
+    "tr": "Storage: başlığın sağında miktar, bir çubuk, yeri neyin kapladığı",
+    "ru": "Storage: объём справа от заголовка, полоса и то, что занимает место",
+    "zh": "Storage：标题右侧的用量、一个进度条、什么占用了空间",
+    "pt": "Storage: a quantidade à direita do título, uma barra, o que ocupa o espaço"
+  },
+  "The number people come to the panel for. One line says what fills it, so they know what to remove.": {
+    "ja": "人がこのパネルを開く目的の数字です。何が容量を埋めているかを 1 行で伝えるので、何を削除すればよいかがわかります。",
+    "tr": "İnsanların panele uğruna geldiği sayı. Tek bir satır onu neyin doldurduğunu söyler, böylece neyi kaldıracaklarını bilirler.",
+    "ru": "Число, ради которого люди открывают панель. Одна строка говорит, чем занято место, чтобы было понятно, что удалить.",
+    "zh": "人们打开面板就是为了看这个数字。用一行说明是什么占满了空间，他们就知道该删什么。",
+    "pt": "O número pelo qual as pessoas vêm ao painel. Uma linha diz o que o preenche, para saberem o que remover."
+  },
+  "How it looks": {
+    "ja": "見た目",
+    "tr": "Nasıl görünüyor",
+    "ru": "Как выглядит",
+    "zh": "外观",
+    "pt": "A aparência"
+  },
+  "Settings that are a taste: the theme": {
+    "ja": "好みで決める設定：テーマ",
+    "tr": "Zevk meselesi olan ayarlar: tema",
+    "ru": "Настройки на вкус: тема",
+    "zh": "属于个人喜好的设置：主题",
+    "pt": "Configurações que são questão de gosto: o tema"
+  },
+  "Safe to change and easy to change back, so it sits high (Choose a Theme).": {
+    "ja": "変えても安全で、元に戻すのも簡単なので、上のほうに置きます（テーマを選ぶ）。",
+    "tr": "Değiştirmesi güvenli, geri almak kolay; bu yüzden yukarıda durur (Tema Seçimi).",
+    "ru": "Менять безопасно и легко вернуть обратно, поэтому стоит высоко (Выбор темы).",
+    "zh": "改起来安全，也容易改回去，所以放在靠上的位置（选择主题）。",
+    "pt": "Seguro de mudar e fácil de voltar atrás, por isso fica no alto (Escolher um Tema)."
+  },
+  "What’s coming": {
+    "ja": "今後の予定",
+    "tr": "Yakında ne var",
+    "ru": "Что будет дальше",
+    "zh": "即将推出",
+    "pt": "O que vem aí"
+  },
+  "The next plan, a Coming soon tag, one action to be told": {
+    "ja": "次のプラン、Coming soon のタグ、知らせを受け取るためのアクション 1 つ",
+    "tr": "Bir sonraki plan, bir Coming soon etiketi, haber almak için tek bir eylem",
+    "ru": "Следующий тариф, тег Coming soon, одно действие, чтобы получить уведомление",
+    "zh": "下一个套餐、一个 Coming soon 标签、一个用于接收通知的操作",
+    "pt": "O próximo plano, uma tag Coming soon, uma ação para ser avisado"
+  },
+  "Below what they have, never above it: the panel is theirs first, a sale second.": {
+    "ja": "すでに持っているものの下に置き、上には決して置きません。このパネルはまず本人のもので、売り込みはその次です。",
+    "tr": "Sahip olduklarının altında, asla üstünde değil: panel önce onlarındır, satış ikinci sırada gelir.",
+    "ru": "Ниже того, что у человека уже есть, и никогда не выше: панель в первую очередь его, и только во вторую — продажа.",
+    "zh": "放在他们已有内容的下方，绝不放在上方：面板首先是属于他们的，其次才是推销。",
+    "pt": "Abaixo do que a pessoa já tem, nunca acima: o painel é dela em primeiro lugar, uma venda em segundo."
+  },
+  "Ways out": {
+    "ja": "出口",
+    "tr": "Çıkış yolları",
+    "ru": "Пути выхода",
+    "zh": "离开的方式",
+    "pt": "Saídas"
+  },
+  "Sign Out, then Password, then Delete Account, last and in red": {
+    "ja": "Sign Out、次に Password、次に Delete Account（最後に、赤で）",
+    "tr": "Sign Out, sonra Password, sonra Delete Account; en sonda ve kırmızı",
+    "ru": "Sign Out, затем Password, затем Delete Account — последним и красным",
+    "zh": "先是 Sign Out，再是 Password，最后是红色的 Delete Account",
+    "pt": "Sign Out, depois Password, depois Delete Account, por último e em vermelho"
+  },
+  "From the one that loses nothing to the one that loses everything. The further down, the more it asks before it acts.": {
+    "ja": "何も失わないものから、すべてを失うものへ。下にあるものほど、実行する前に多くを確認します。",
+    "tr": "Hiçbir şey kaybettirmeyenden her şeyi kaybettirene doğru. Ne kadar aşağıdaysa, harekete geçmeden önce o kadar çok sorar.",
+    "ru": "От того, при котором ничего не теряется, до того, при котором теряется всё. Чем ниже, тем больше оно спрашивает, прежде чем действовать.",
+    "zh": "从什么都不会丢的那个，到会丢掉一切的那个。越靠下，执行之前问得越多。",
+    "pt": "Da que não perde nada à que perde tudo. Quanto mais abaixo, mais ela pergunta antes de agir."
+  },
+  "Part": {
+    "ja": "部分",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部分",
+    "pt": "Parte"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por quê"
+  },
+  "The panel": {
+    "ja": "パネル",
+    "tr": "Panel",
+    "ru": "Панель",
+    "zh": "面板",
+    "pt": "O painel"
+  },
+  "A Modal, medium: 460 wide at most; 24 in, 16 on a phone": {
+    "ja": "Modal、medium：幅は最大 460。内側の余白 24、スマートフォンでは 16",
+    "tr": "Bir Modal, medium: en çok 460 genişlik; iç boşluk 24, telefonda 16",
+    "ru": "Modal, medium: ширина не больше 460; внутренний отступ 24, на телефоне 16",
+    "zh": "Modal，medium：最宽 460；内边距 24，手机上 16",
+    "pt": "Um Modal, medium: 460 de largura no máximo; 24 por dentro, 16 no telefone"
+  },
+  "One column that reads top to bottom. On a phone the Modal takes the screen’s width, 16 from each edge: a window keeps 16 there (Spacing › On a Phone).": {
+    "ja": "上から下へ読む 1 列です。スマートフォンでは Modal が画面の幅いっぱいになり、両端から 16 空けます。ウィンドウはそこでも 16 を保ちます（スペーシング › スマートフォンでは）。",
+    "tr": "Yukarıdan aşağıya okunan tek sütun. Telefonda Modal ekranın genişliğini alır, her kenardan 16 içeride: bir pencere orada 16'yı korur (Boşluklar › Telefonda).",
+    "ru": "Одна колонка, которая читается сверху вниз. На телефоне Modal занимает ширину экрана, по 16 от каждого края: окно сохраняет там 16 (Отступы › На телефоне).",
+    "zh": "一列，从上往下读。在手机上，Modal 占满屏幕宽度，距两边各 16：窗口在那里保持 16（间距 › 在手机上）。",
+    "pt": "Uma coluna que se lê de cima para baixo. No telefone o Modal ocupa a largura da tela, a 16 de cada borda: uma janela mantém 16 ali (Espaçamento › No Telefone)."
+  },
+  "Between sections": {
+    "ja": "セクションの間",
+    "tr": "Bölümler arasında",
+    "ru": "Между разделами",
+    "zh": "区块之间",
+    "pt": "Entre seções"
+  },
+  "A 1px border, 16 above and below": {
+    "ja": "1px の境界線、上下に 16",
+    "tr": "1px kenarlık, üstünde ve altında 16",
+    "ru": "Граница 1px, по 16 сверху и снизу",
+    "zh": "1px 边框，上下各 16",
+    "pt": "Uma borda de 1px, 16 acima e abaixo"
+  },
+  "Each section is one subject. The same on a phone: a window keeps a desk’s numbers there. The border is the page’s own, so it never fights the content.": {
+    "ja": "各セクションは 1 つの話題です。スマートフォンでも同じです。ウィンドウはそこでもデスクトップの数値を保ちます。境界線はページ自身のものなので、内容とぶつかることはありません。",
+    "tr": "Her bölüm tek bir konudur. Telefonda da aynı: bir pencere orada masaüstünün sayılarını korur. Kenarlık sayfanın kendi kenarlığıdır, bu yüzden içerikle asla çatışmaz.",
+    "ru": "Каждый раздел — одна тема. На телефоне так же: окно сохраняет там числа настольного экрана. Граница — собственная граница страницы, поэтому она никогда не спорит с содержимым.",
+    "zh": "每个区块讲一件事。手机上也一样：窗口在那里保持桌面端的数值。边框用的是页面自己的边框，所以从不与内容抢眼。",
+    "pt": "Cada seção é um assunto. O mesmo no telefone: uma janela mantém ali os números do desktop. A borda é a da própria página, então nunca briga com o conteúdo."
+  },
+  "A section’s heading": {
+    "ja": "セクションの見出し",
+    "tr": "Bir bölümün başlığı",
+    "ru": "Заголовок раздела",
+    "zh": "区块的标题",
+    "pt": "O título de uma seção"
+  },
+  "16, 600, an icon 16 and 8 from it": {
+    "ja": "16、600、アイコンは 16 で間隔 8",
+    "tr": "16, 600, 16'lık bir simge, 8 uzağında",
+    "ru": "16, 600, значок 16 на расстоянии 8",
+    "zh": "16，600，图标 16，相距 8",
+    "pt": "16, 600, um ícone de 16 a 8 dele"
+  },
+  "Its name and its icon. A value about it (38 MB of 100 MB used) goes at the right of the same line, 14 muted. The ways out have none: their button says it.": {
+    "ja": "名前とアイコンです。それに関する値（38 MB of 100 MB used）は同じ行の右に、14 の控えめな色で置きます。出口のセクションには見出しがありません。ボタンがそれを伝えるからです。",
+    "tr": "Adı ve simgesi. Onunla ilgili bir değer (38 MB of 100 MB used) aynı satırın sağına gider, 14 soluk. Çıkış yollarında başlık yoktur: bunu düğmeleri söyler.",
+    "ru": "Его название и значок. Значение, которое к нему относится (38 MB of 100 MB used), стоит справа в той же строке, 14, приглушённым цветом. У путей выхода заголовка нет: всё говорит их кнопка.",
+    "zh": "它的名称和图标。与它有关的数值（38 MB of 100 MB used）放在同一行的右侧，14，弱化色。离开的方式没有标题：按钮本身就说明了。",
+    "pt": "O nome e o ícone. Um valor sobre ela (38 MB of 100 MB used) vai à direita da mesma linha, 14 esmaecido. As saídas não têm título: o botão delas já diz."
+  },
+  "The theme cards": {
+    "ja": "テーマのカード",
+    "tr": "Tema kartları",
+    "ru": "Карточки тем",
+    "zh": "主题卡片",
+    "pt": "Os cartões de tema"
+  },
+  "One across, 8 apart": {
+    "ja": "横に 1 枚、間隔 8",
+    "tr": "Satırda bir tane, 8 arayla",
+    "ru": "По одной в ряд, через 8",
+    "zh": "一排一张，间隔 8",
+    "pt": "Um por linha, a 8 de distância"
+  },
+  "OptionCard, outline, with a ThemeSwatch (Choose a Theme). A 460 panel is too narrow for two: the words would break.": {
+    "ja": "OptionCard、outline に ThemeSwatch を入れます（テーマを選ぶ）。460 のパネルは 2 枚並べるには狭すぎ、言葉が折り返してしまいます。",
+    "tr": "OptionCard, outline, bir ThemeSwatch ile (Tema Seçimi). 460'lık bir panel iki tanesi için fazla dardır: sözcükler bölünürdü.",
+    "ru": "OptionCard, outline, с ThemeSwatch (Выбор темы). Панель в 460 слишком узка для двух: слова стали бы переноситься.",
+    "zh": "OptionCard，outline，带一个 ThemeSwatch（选择主题）。460 的面板放两张太窄：文字会折行。",
+    "pt": "OptionCard, outline, com um ThemeSwatch (Escolher um Tema). Um painel de 460 é estreito demais para dois: as palavras quebrariam."
+  },
+  "Inside a section": {
+    "ja": "セクションの中",
+    "tr": "Bir bölümün içinde",
+    "ru": "Внутри раздела",
+    "zh": "区块内部",
+    "pt": "Dentro de uma seção"
+  },
+  "8 apart": {
+    "ja": "間隔 8",
+    "tr": "8 arayla",
+    "ru": "Через 8",
+    "zh": "间隔 8",
+    "pt": "A 8 de distância"
+  },
+  "One group (Spacing, Same group): heading, bar, the words under it.": {
+    "ja": "1 つのグループです（スペーシング、同じグループ）：見出し、バー、その下の言葉。",
+    "tr": "Tek bir grup (Boşluklar, Aynı grup): başlık, çubuk, altındaki sözler.",
+    "ru": "Одна группа (Отступы, Одна группа): заголовок, полоса, слова под ней.",
+    "zh": "一组（间距，同一组）：标题、进度条、下方的文字。",
+    "pt": "Um grupo (Espaçamento, Mesmo grupo): título, barra, as palavras embaixo."
+  },
+  "Avatar large (64), 12 to the address; the address 18 bold, one line, … when long": {
+    "ja": "Avatar large（64）、メールアドレスまで 12。メールアドレスは 18 の太字、1 行、長いときは …",
+    "tr": "Avatar large (64), e-posta adresine 12; adres 18 kalın, tek satır, uzunsa …",
+    "ru": "Avatar large (64), 12 до адреса почты; адрес — 18, полужирный, в одну строку, длинный обрезается …",
+    "zh": "Avatar large（64），距邮箱地址 12；邮箱地址 18 粗体，单行，过长时显示 …",
+    "pt": "Avatar large (64), 12 até o endereço de e-mail; o endereço em 18 negrito, uma linha, … quando é longo"
+  },
+  "A long address shortens instead of running under Close. The plan under it, 14 muted.": {
+    "ja": "長いメールアドレスは、Close の下にもぐり込まずに省略されます。プランはその下に、14 の控えめな色で置きます。",
+    "tr": "Uzun bir adres Close'un altına girmek yerine kısalır. Plan onun altında, 14 soluk.",
+    "ru": "Длинный адрес сокращается, а не уходит под Close. Тариф под ним, 14, приглушённым цветом.",
+    "zh": "过长的邮箱地址会被截短，而不是钻到 Close 下面。套餐在它下方，14，弱化色。",
+    "pt": "Um endereço longo é encurtado em vez de passar por baixo de Close. O plano embaixo dele, 14 esmaecido."
+  },
+  "The words under an action": {
+    "ja": "アクションの下の言葉",
+    "tr": "Bir eylemin altındaki sözler",
+    "ru": "Слова под действием",
+    "zh": "操作下方的文字",
+    "pt": "As palavras sob uma ação"
+  },
+  "14, muted": {
+    "ja": "14、控えめな色",
+    "tr": "14, soluk",
+    "ru": "14, приглушённый",
+    "zh": "14，弱化色",
+    "pt": "14, esmaecido"
+  },
+  "What happens if you press it, in one sentence, beside or under the button.": {
+    "ja": "押すと何が起こるかを 1 文で、ボタンの横か下に置きます。",
+    "tr": "Basarsanız ne olacağı, tek cümleyle, düğmenin yanında ya da altında.",
+    "ru": "Что произойдёт, если нажать, — одним предложением, рядом с кнопкой или под ней.",
+    "zh": "按下后会发生什么，用一句话写在按钮旁边或下方。",
+    "pt": "O que acontece se você pressionar, em uma frase, ao lado ou embaixo do botão."
+  },
+  "Buttons": {
+    "ja": "ボタン",
+    "tr": "Düğmeler",
+    "ru": "Кнопки",
+    "zh": "按钮",
+    "pt": "Botões"
+  },
+  "small (32), secondary; danger only inside the confirm": {
+    "ja": "small（32）、secondary。danger は確認の中だけ",
+    "tr": "small (32), secondary; danger yalnızca onayın içinde",
+    "ru": "small (32), secondary; danger только внутри подтверждения",
+    "zh": "small（32），secondary；danger 只用在确认里",
+    "pt": "small (32), secondary; danger só dentro da confirmação"
+  },
+  "A panel of settings has no one main action: every button is the same weight until one is asked for.": {
+    "ja": "設定のパネルには、主となるアクションが 1 つあるわけではありません。どれかが求められるまで、どのボタンも同じ重みです。",
+    "tr": "Bir ayarlar panelinin tek bir ana eylemi yoktur: biri istenene kadar her düğme aynı ağırlıktadır.",
+    "ru": "У панели настроек нет одного главного действия: все кнопки одного веса, пока одна из них не понадобится.",
+    "zh": "设置面板没有唯一的主操作：在用户要用到某一个之前，每个按钮的分量都一样。",
+    "pt": "Um painel de configurações não tem uma ação principal única: todos os botões têm o mesmo peso até que um seja pedido."
+  },
+  "Everything about a signed-in person's account in one panel, in the order they need it: who they are, what they use, how it looks, what's coming, then the ways out, from the one that loses nothing to the one that loses everything. From WordMe.sh's account panel.": {
+    "ja": "サインインしている人のアカウントに関するすべてを、必要とされる順に 1 つのパネルにまとめます。誰なのか、どれだけ使っているか、見た目、今後の予定、そして出口の順で、出口は何も失わないものからすべてを失うものへと並べます。WordMe.sh のアカウントパネルが元になっています。",
+    "tr": "Oturum açmış birinin hesabıyla ilgili her şey tek bir panelde, ihtiyaç duyduğu sırayla: kim olduğu, ne kadar kullandığı, nasıl göründüğü, yakında ne geleceği, sonra da çıkış yolları; hiçbir şey kaybettirmeyenden her şeyi kaybettirene doğru. WordMe.sh'in hesap panelinden gelir.",
+    "ru": "Всё об аккаунте вошедшего человека в одной панели, в том порядке, в каком это ему нужно: кто он, что использует, как всё выглядит, что будет дальше, а затем пути выхода — от того, при котором ничего не теряется, до того, при котором теряется всё. Взято из панели аккаунта WordMe.sh.",
+    "zh": "把已登录用户账户的一切放在一个面板里，按他们需要的顺序排列：是谁、用了多少、外观如何、即将推出什么，然后是离开的方式，从什么都不会丢的那个到会丢掉一切的那个。源自 WordMe.sh 的账户面板。",
+    "pt": "Tudo sobre a conta de uma pessoa conectada em um só painel, na ordem em que ela precisa: quem ela é, o que usa, a aparência, o que vem aí e, depois, as saídas, da que não perde nada à que perde tudo. Vem do painel da conta do WordMe.sh."
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "Everything works and nothing is kept: pick a theme and the panel turns into it, join the list, open Change Password or Delete Account and back out with Keep It. <1>Open the Panel</1> opens it as an app does, in a <2>Modal</2>: it grows in from 60% of its size, starting 40% of its height lower, as every NURVUS Modal does. Under it, the same panel in the page, to read.": {
+    "ja": "すべて動きますが、何も保存されません。テーマを選ぶとパネルがそのテーマに変わります。リストに登録したり、Change Password や Delete Account を開いて Keep It で引き返したりしてみてください。<1>Open the Panel</1> を押すと、アプリと同じように <2>Modal</2> の中で開きます。NURVUS のどの Modal とも同じく、大きさの 60% から、高さの 40% ぶん下の位置から広がって現れます。その下には、読むための同じパネルをページ内に置いています。",
+    "tr": "Her şey çalışır ve hiçbir şey saklanmaz: bir tema seçin, panel ona dönüşsün; listeye katılın; Change Password ya da Delete Account'u açıp Keep It ile geri dönün. <1>Open the Panel</1>, paneli bir uygulamanın açtığı gibi, bir <2>Modal</2> içinde açar: her NURVUS Modal'ı gibi, boyutunun %60'ından ve yüksekliğinin %40'ı kadar aşağıdan başlayarak büyür. Altında, okumak için aynı panel sayfanın içinde durur.",
+    "ru": "Всё работает, и ничего не сохраняется: выберите тему — и панель превратится в неё, запишитесь в список, откройте Change Password или Delete Account и вернитесь назад кнопкой Keep It. <1>Open the Panel</1> открывает её так, как это делает приложение, — в <2>Modal</2>: она вырастает от 60% своего размера, начиная на 40% своей высоты ниже, как любой Modal в NURVUS. Под ней — та же панель прямо на странице, чтобы её можно было прочитать.",
+    "zh": "一切都能用，但什么都不会保存：选一个主题，面板就变成它；加入名单；打开 Change Password 或 Delete Account，再用 Keep It 退出。<1>Open the Panel</1> 会像应用那样在 <2>Modal</2> 中打开它：从自身尺寸的 60%、低于自身高度 40% 的位置放大出现，NURVUS 的每个 Modal 都是如此。它下面是放在页面里的同一个面板，供阅读。",
+    "pt": "Tudo funciona e nada é guardado: escolha um tema e o painel se transforma nele, entre na lista, abra Change Password ou Delete Account e volte atrás com Keep It. <1>Open the Panel</1> abre o painel como um app faz, em um <2>Modal</2>: ele cresce a partir de 60% do tamanho, começando 40% da altura mais abaixo, como todo Modal do NURVUS. Embaixo, o mesmo painel na página, para ler."
+  },
+  "The Order, Top to Bottom": {
+    "ja": "上から下への順序",
+    "tr": "Yukarıdan Aşağıya Sıra",
+    "ru": "Порядок сверху вниз",
+    "zh": "从上到下的顺序",
+    "pt": "A Ordem, de Cima para Baixo"
+  },
+  "When to Use It": {
+    "ja": "使う場面",
+    "tr": "Ne Zaman Kullanılır",
+    "ru": "Когда использовать",
+    "zh": "何时使用",
+    "pt": "Quando Usar"
+  },
+  "<1>An app with accounts and a handful of settings.</1> Opened from the person's picture at the top right; one panel, no tabs, so nothing is hidden behind a click.": {
+    "ja": "<1>アカウントがあり、設定が少しだけあるアプリ。</1>右上にある本人の写真から開きます。パネルは 1 つでタブはないので、クリックの奥に隠れるものはありません。",
+    "tr": "<1>Hesapları ve bir avuç ayarı olan bir uygulama.</1> Sağ üstteki kişinin resminden açılır; tek panel, sekme yok, böylece hiçbir şey bir tıklamanın ardına gizlenmez.",
+    "ru": "<1>Приложение с аккаунтами и горсткой настроек.</1> Открывается по фото человека справа вверху; одна панель, без вкладок, так что ничего не спрятано за щелчком.",
+    "zh": "<1>有账户、设置不多的应用。</1>从右上角的用户头像打开；只有一个面板，没有标签页，所以没有什么要点一下才看得到。",
+    "pt": "<1>Um app com contas e um punhado de configurações.</1> Aberto pela foto da pessoa no canto superior direito; um painel, sem abas, então nada fica escondido atrás de um clique."
+  },
+  "<1>Up to six or seven sections.</1> Each a subject with its own heading, so the panel can be scanned by its headings alone.": {
+    "ja": "<1>セクションは 6 つか 7 つまで。</1>それぞれが見出しを持つ 1 つの話題なので、見出しだけでパネルを見渡せます。",
+    "tr": "<1>En çok altı ya da yedi bölüm.</1> Her biri kendi başlığı olan bir konudur, böylece panel yalnızca başlıklarıyla taranabilir.",
+    "ru": "<1>До шести-семи разделов.</1> Каждый — отдельная тема со своим заголовком, поэтому панель можно просмотреть по одним заголовкам.",
+    "zh": "<1>最多六七个区块。</1>每个区块是一件事，有自己的标题，所以只看标题就能扫完整个面板。",
+    "pt": "<1>Até seis ou sete seções.</1> Cada uma é um assunto com título próprio, então dá para percorrer o painel só pelos títulos."
+  },
+  "When Not To": {
+    "ja": "使わない場面",
+    "tr": "Ne Zaman Kullanılmaz",
+    "ru": "Когда не использовать",
+    "zh": "何时不用",
+    "pt": "Quando Não Usar"
+  },
+  "<1>Many settings.</1> Past a screen and a half, make a settings page with a contents list (a Sidebar), and keep the panel for who, storage and Sign Out.": {
+    "ja": "<1>設定が多いとき。</1>1 画面半を超えるなら、目次（Sidebar）のある設定ページを作り、パネルには誰か、ストレージ、Sign Out だけを残します。",
+    "tr": "<1>Çok sayıda ayar.</1> Bir buçuk ekranı geçince, içindekiler listesi (bir Sidebar) olan bir ayarlar sayfası yapın; paneli de kim olduğu, depolama ve Sign Out için tutun.",
+    "ru": "<1>Много настроек.</1> Если их больше, чем на полтора экрана, сделайте страницу настроек с оглавлением (Sidebar), а в панели оставьте то, кто это, хранилище и Sign Out.",
+    "zh": "<1>设置很多。</1>超过一屏半时，做一个带目录（Sidebar）的设置页面，面板只留给“是谁”、存储空间和 Sign Out。",
+    "pt": "<1>Muitas configurações.</1> Passando de uma tela e meia, faça uma página de configurações com uma lista de conteúdo (uma Sidebar) e deixe o painel para quem é, armazenamento e Sign Out."
+  },
+  "<1>A team's settings.</1> Members, billing and roles belong to the team, not to the person: their own page.": {
+    "ja": "<1>チームの設定。</1>メンバー、請求、役割は個人ではなくチームのものなので、専用のページにします。",
+    "tr": "<1>Bir ekibin ayarları.</1> Üyeler, faturalandırma ve roller kişiye değil ekibe aittir: kendi sayfaları olur.",
+    "ru": "<1>Настройки команды.</1> Участники, оплата и роли принадлежат команде, а не человеку: для них своя страница.",
+    "zh": "<1>团队的设置。</1>成员、账单和角色属于团队而不是个人：放在它们自己的页面。",
+    "pt": "<1>As configurações de uma equipe.</1> Membros, cobrança e funções pertencem à equipe, não à pessoa: têm a própria página."
+  },
+  "<1>Anything that acts at once and can't be undone.</1> Delete Account opens its own confirm in place, with the password; it never deletes on the first press.": {
+    "ja": "<1>すぐに実行され、元に戻せないもの。</1>Delete Account はその場で専用の確認を開き、パスワードを求めます。最初の 1 回の押下で削除することは決してありません。",
+    "tr": "<1>Hemen etki eden ve geri alınamayan her şey.</1> Delete Account kendi onayını yerinde, parolayla açar; ilk basışta asla silmez.",
+    "ru": "<1>Всё, что срабатывает сразу и не может быть отменено.</1> Delete Account открывает собственное подтверждение на месте, с паролем; с первого нажатия ничего не удаляется.",
+    "zh": "<1>任何立即生效且无法撤销的操作。</1>Delete Account 会在原处打开它自己的确认，并要求输入密码；绝不会按一下就删除。",
+    "pt": "<1>Qualquer coisa que age na hora e não pode ser desfeita.</1> Delete Account abre a própria confirmação no lugar, com a senha; nunca exclui no primeiro toque."
+  },
+  "The Words in It": {
+    "ja": "使う言葉",
+    "tr": "İçindeki Sözler",
+    "ru": "Слова на странице",
+    "zh": "其中的用语",
+    "pt": "As Palavras"
+  },
+  "<1>Under each action, what happens.</1> One sentence, muted: “Your notes stay on the server; this device's copy is removed.”": {
+    "ja": "<1>各アクションの下に、何が起こるかを。</1>控えめな色の 1 文です。「Your notes stay on the server; this device's copy is removed.」",
+    "tr": "<1>Her eylemin altında, ne olacağı.</1> Tek cümle, soluk: “Your notes stay on the server; this device's copy is removed.”",
+    "ru": "<1>Под каждым действием — что произойдёт.</1> Одно предложение приглушённым цветом: «Your notes stay on the server; this device's copy is removed.»",
+    "zh": "<1>每个操作下方写明会发生什么。</1>一句话，弱化色：“Your notes stay on the server; this device's copy is removed.”",
+    "pt": "<1>Sob cada ação, o que acontece.</1> Uma frase, esmaecida: “Your notes stay on the server; this device's copy is removed.”"
+  },
+  "<1>No three dots on a label.</1> Change Password and Delete Account open a form in place, and say so with their words alone (<2>Writing</2>); Sign Out acts at once (and asks only when something would be lost).": {
+    "ja": "<1>ラベルに三点リーダーは付けません。</1>Change Password と Delete Account はその場でフォームを開き、それを言葉だけで伝えます（<2>文章</2>）。Sign Out はすぐに実行されます（何かが失われる場合にだけ確認します）。",
+    "tr": "<1>Etikette üç nokta olmaz.</1> Change Password ve Delete Account yerinde bir form açar ve bunu yalnızca sözcükleriyle söyler (<2>Yazım</2>); Sign Out hemen etki eder (ve yalnızca bir şey kaybolacaksa sorar).",
+    "ru": "<1>Никаких трёх точек в подписи.</1> Change Password и Delete Account открывают форму на месте и сообщают об этом одними словами (<2>Тексты</2>); Sign Out срабатывает сразу (и спрашивает, только если что-то будет потеряно).",
+    "zh": "<1>标签上不加省略号。</1>Change Password 和 Delete Account 在原处打开表单，只靠文字本身说明这一点（<2>文案</2>）；Sign Out 立即执行（只有会丢失内容时才询问）。",
+    "pt": "<1>Nada de três pontos em um rótulo.</1> Change Password e Delete Account abrem um formulário no lugar e dizem isso só com as palavras (<2>Redação</2>); Sign Out age na hora (e só pergunta quando algo seria perdido)."
+  },
+  "<1>The confirm names what goes.</1> “Delete your account?”, then Delete My Account and Keep My Account (<2>Writing</2>).": {
+    "ja": "<1>確認では、何がなくなるかを名指しします。</1>「Delete your account?」、続いて Delete My Account と Keep My Account です（<2>文章</2>）。",
+    "tr": "<1>Onay, neyin gideceğini adıyla söyler.</1> “Delete your account?”, ardından Delete My Account ve Keep My Account (<2>Yazım</2>).",
+    "ru": "<1>Подтверждение называет то, что исчезнет.</1> «Delete your account?», затем Delete My Account и Keep My Account (<2>Тексты</2>).",
+    "zh": "<1>确认要说出将失去什么。</1>“Delete your account?”，然后是 Delete My Account 和 Keep My Account（<2>文案</2>）。",
+    "pt": "<1>A confirmação diz o que vai embora.</1> “Delete your account?”, depois Delete My Account e Keep My Account (<2>Redação</2>)."
+  },
+  "<1>After it, what happened and what didn't.</1> “Password changed. This device stays signed in; your other devices are signed out.”": {
+    "ja": "<1>実行後は、何が起きて何が起きなかったかを。</1>「Password changed. This device stays signed in; your other devices are signed out.」",
+    "tr": "<1>Ardından, ne olduğu ve ne olmadığı.</1> “Password changed. This device stays signed in; your other devices are signed out.”",
+    "ru": "<1>После него — что произошло, а что нет.</1> «Password changed. This device stays signed in; your other devices are signed out.»",
+    "zh": "<1>操作之后，说明发生了什么、没发生什么。</1>“Password changed. This device stays signed in; your other devices are signed out.”",
+    "pt": "<1>Depois dela, o que aconteceu e o que não aconteceu.</1> “Password changed. This device stays signed in; your other devices are signed out.”"
+  },
+  "<1>What isn't ready says so.</1> A Coming soon tag on the heading, the plan in a sentence, and one way to be told.": {
+    "ja": "<1>まだ準備できていないものは、そう伝えます。</1>見出しに Coming soon のタグ、プランを説明する 1 文、そして知らせを受け取る方法を 1 つ置きます。",
+    "tr": "<1>Hazır olmayan, hazır olmadığını söyler.</1> Başlıkta bir Coming soon etiketi, tek cümleyle plan ve haber almanın tek bir yolu.",
+    "ru": "<1>То, что ещё не готово, так и говорит.</1> Тег Coming soon у заголовка, тариф одним предложением и один способ получить уведомление.",
+    "zh": "<1>还没准备好的，就直说。</1>标题上放一个 Coming soon 标签，用一句话介绍套餐，再给一种接收通知的方式。",
+    "pt": "<1>O que não está pronto diz isso.</1> Uma tag Coming soon no título, o plano em uma frase e uma forma de ser avisado."
+  },
+  "Measurements": {
+    "ja": "寸法",
+    "tr": "Ölçüler",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Medidas"
+  },
+  "In a Light and a Dark Theme": {
+    "ja": "ライトテーマとダークテーマで",
+    "tr": "Açık ve Koyu Bir Temada",
+    "ru": "В светлой и тёмной теме",
+    "zh": "在浅色和深色主题中",
+    "pt": "Em um Tema Claro e um Escuro"
+  },
+  "The same panel on an Apollo White page and a Tokyo Neon one, with Delete Account open in the dark one. Each swatch keeps its own theme's colors; everything else follows the page.": {
+    "ja": "同じパネルを Apollo White のページと Tokyo Neon のページに置き、ダークのほうでは Delete Account を開いています。各スウォッチは自分のテーマの色を保ち、それ以外はすべてページに従います。",
+    "tr": "Aynı panel, Apollo White bir sayfada ve Tokyo Neon bir sayfada; koyu olanda Delete Account açık. Her renk örneği kendi temasının renklerini korur; geri kalan her şey sayfaya uyar.",
+    "ru": "Та же панель на странице Apollo White и на странице Tokyo Neon; в тёмной открыт Delete Account. Каждый образец сохраняет цвета своей темы; всё остальное следует за страницей.",
+    "zh": "同一个面板分别放在 Apollo White 页面和 Tokyo Neon 页面上，深色的那个打开了 Delete Account。每个色样保持它自己主题的颜色；其余一切都跟随页面。",
+    "pt": "O mesmo painel em uma página Apollo White e em uma Tokyo Neon, com Delete Account aberto na escura. Cada amostra mantém as cores do próprio tema; todo o resto segue a página."
+  },
+  "Apollo White (light)": {
+    "ja": "Apollo White（ライト）",
+    "tr": "Apollo White (açık)",
+    "ru": "Apollo White (светлая)",
+    "zh": "Apollo White（浅色）",
+    "pt": "Apollo White (claro)"
+  },
+  "Tokyo Neon (dark), Delete Account open": {
+    "ja": "Tokyo Neon（ダーク）、Delete Account を開いた状態",
+    "tr": "Tokyo Neon (koyu), Delete Account açık",
+    "ru": "Tokyo Neon (тёмная), открыт Delete Account",
+    "zh": "Tokyo Neon（深色），Delete Account 已打开",
+    "pt": "Tokyo Neon (escuro), Delete Account aberto"
+  },
+  "Keyboard and Screen Readers": {
+    "ja": "キーボードとスクリーンリーダー",
+    "tr": "Klavye ve Ekran Okuyucular",
+    "ru": "Клавиатура и программы чтения с экрана",
+    "zh": "键盘与屏幕阅读器",
+    "pt": "Teclado e Leitores de Tela"
+  },
+  "<1>A dialog named by the address.</1> <2>role=\"dialog\"</2> with <3>aria-labelledby</3> on the address; Escape and Close shut it, and focus goes back to the picture that opened it.": {
+    "ja": "<1>メールアドレスが名前になるダイアログ。</1><2>role=\"dialog\"</2> で、<3>aria-labelledby</3> がメールアドレスを指します。Escape と Close で閉じ、フォーカスは開くときに押した写真に戻ります。",
+    "tr": "<1>Adını e-posta adresinden alan bir iletişim kutusu.</1> E-posta adresini gösteren <3>aria-labelledby</3> ile <2>role=\"dialog\"</2>; Escape ve Close onu kapatır, odak da onu açan resme döner.",
+    "ru": "<1>Диалог, имя которому даёт адрес почты.</1> <2>role=\"dialog\"</2> с <3>aria-labelledby</3>, указывающим на адрес; Escape и Close закрывают его, а фокус возвращается к фото, которое его открыло.",
+    "zh": "<1>以邮箱地址命名的对话框。</1><2>role=\"dialog\"</2>，并用 <3>aria-labelledby</3> 指向邮箱地址；Escape 和 Close 关闭它，焦点回到打开它的头像上。",
+    "pt": "<1>Um diálogo nomeado pelo endereço de e-mail.</1> <2>role=\"dialog\"</2> com <3>aria-labelledby</3> apontando para o endereço; Escape e Close o fecham, e o foco volta para a foto que o abriu."
+  },
+  "<1>Each section named.</1> <2><section aria-labelledby></2> on its heading, or <3>aria-label</3> where the button is the heading (Sign Out, Password, Delete Account), so screen readers can jump section to section and hear “Storage, region”.": {
+    "ja": "<1>各セクションに名前を付けます。</1>見出しを指す <2><section aria-labelledby></2> か、ボタンが見出しの役をする場合（Sign Out、Password、Delete Account）は <3>aria-label</3> を使います。そうすればスクリーンリーダーはセクションからセクションへ移動でき、「Storage, region」と読み上げます。",
+    "tr": "<1>Her bölümün bir adı vardır.</1> Başlığını gösteren <2><section aria-labelledby></2> ya da düğmenin başlık olduğu yerlerde (Sign Out, Password, Delete Account) <3>aria-label</3>; böylece ekran okuyucular bölümden bölüme atlayabilir ve “Storage, region” okur.",
+    "ru": "<1>У каждого раздела есть имя.</1> <2><section aria-labelledby></2>, указывающий на его заголовок, или <3>aria-label</3> там, где заголовком служит кнопка (Sign Out, Password, Delete Account), чтобы программы чтения с экрана могли переходить от раздела к разделу и озвучивать «Storage, region».",
+    "zh": "<1>每个区块都有名称。</1>用 <2><section aria-labelledby></2> 指向它的标题，或者在按钮充当标题的地方（Sign Out、Password、Delete Account）用 <3>aria-label</3>，这样屏幕阅读器就能在区块之间跳转，并读出“Storage, region”。",
+    "pt": "<1>Cada seção tem nome.</1> <2><section aria-labelledby></2> apontando para o título, ou <3>aria-label</3> onde o botão é o título (Sign Out, Password, Delete Account), para que os leitores de tela possam pular de seção em seção e ler “Storage, region”."
+  },
+  "<1>The bar says its amount.</1> Progress with its label hidden and the amount as its value: “Storage used, 38 MB of 100 MB”.": {
+    "ja": "<1>バーは量を読み上げます。</1>ラベルを隠し、量を値として持たせた Progress です。「Storage used, 38 MB of 100 MB」。",
+    "tr": "<1>Çubuk miktarını söyler.</1> Etiketi gizli, miktar da değeri olan bir Progress: “Storage used, 38 MB of 100 MB”.",
+    "ru": "<1>Полоса сообщает свой объём.</1> Progress со скрытой подписью и объёмом в качестве значения: «Storage used, 38 MB of 100 MB».",
+    "zh": "<1>进度条会说出用量。</1>隐藏标签、以用量作为值的 Progress：“Storage used, 38 MB of 100 MB”。",
+    "pt": "<1>A barra diz a quantidade.</1> Progress com o rótulo oculto e a quantidade como valor: “Storage used, 38 MB of 100 MB”."
+  },
+  "<1>What happened is said.</1> The line after an action is <2>role=\"status\"</2>; a field's error is tied to its field.": {
+    "ja": "<1>何が起きたかを伝えます。</1>アクションのあとの行は <2>role=\"status\"</2> です。フィールドのエラーはそのフィールドに結び付けられます。",
+    "tr": "<1>Ne olduğu söylenir.</1> Bir eylemden sonraki satır <2>role=\"status\"</2> taşır; bir alanın hatası kendi alanına bağlıdır.",
+    "ru": "<1>О том, что произошло, сказано.</1> У строки после действия <2>role=\"status\"</2>; ошибка поля привязана к своему полю.",
+    "zh": "<1>发生了什么会被说出来。</1>操作之后的那一行是 <2>role=\"status\"</2>；字段的错误与该字段关联。",
+    "pt": "<1>O que aconteceu é dito.</1> A linha depois de uma ação é <2>role=\"status\"</2>; o erro de um campo fica ligado ao próprio campo."
+  },
+  "<1>Passwords fill in.</1> <2>autocomplete=\"current-password\"</2> and <3>\"new-password\"</3>, so a password manager offers the saved one and saves the new one.": {
+    "ja": "<1>パスワードは自動入力されます。</1><2>autocomplete=\"current-password\"</2> と <3>\"new-password\"</3> を指定するので、パスワードマネージャーが保存済みのものを提案し、新しいものを保存します。",
+    "tr": "<1>Parolalar kendiliğinden dolar.</1> <2>autocomplete=\"current-password\"</2> ve <3>\"new-password\"</3>; böylece bir parola yöneticisi kayıtlı olanı önerir, yenisini de kaydeder.",
+    "ru": "<1>Пароли подставляются сами.</1> <2>autocomplete=\"current-password\"</2> и <3>\"new-password\"</3>, чтобы менеджер паролей предложил сохранённый пароль и сохранил новый.",
+    "zh": "<1>密码可自动填充。</1><2>autocomplete=\"current-password\"</2> 和 <3>\"new-password\"</3>，这样密码管理器会提供已保存的密码，并保存新密码。",
+    "pt": "<1>As senhas são preenchidas.</1> <2>autocomplete=\"current-password\"</2> e <3>\"new-password\"</3>, para que um gerenciador de senhas ofereça a salva e salve a nova."
+  },
+  "How to Build It": {
+    "ja": "作り方",
+    "tr": "Nasıl Yapılır",
+    "ru": "Как это сделать",
+    "zh": "如何实现",
+    "pt": "Como Construir"
+  },
+  "From NURVUS's parts: <1>Avatar</1>, <2>Progress</2>, <3>Tag</3>, <4>Button</4> and <5>TextField</5>; the theme section is <6>Choose a Theme</6>. It opens in a <7>Modal</7> (medium, 460 at most) named by the address, at every width: on a phone the Modal takes the screen's width, 16 from each edge (or put it in a <8>Sheet</8> there, rising from the foot). It has no <9>footer</9>: a panel of settings has no one action, so each form keeps its two buttons in its own section. React:": {
+    "ja": "NURVUS のパーツで作ります。<1>Avatar</1>、<2>Progress</2>、<3>Tag</3>、<4>Button</4>、<5>TextField</5> を使い、テーマのセクションは<6>テーマを選ぶ</6>のとおりです。どの幅でも、メールアドレスを名前とする <7>Modal</7>（medium、最大 460）の中で開きます。スマートフォンでは Modal が画面の幅いっぱいになり、両端から 16 空けます（または、そこでは下からせり上がる <8>Sheet</8> に入れます）。<9>footer</9> はありません。設定のパネルには 1 つのアクションがあるわけではないので、各フォームは 2 つのボタンを自分のセクションの中に持ちます。React：",
+    "tr": "NURVUS'un parçalarından: <1>Avatar</1>, <2>Progress</2>, <3>Tag</3>, <4>Button</4> ve <5>TextField</5>; tema bölümü <6>Tema Seçimi</6> sayfasındadır. Her genişlikte, adını e-posta adresinden alan bir <7>Modal</7> (medium, en çok 460) içinde açılır: telefonda Modal ekranın genişliğini alır, her kenardan 16 içeride (ya da orada, alttan yükselen bir <8>Sheet</8> içine koyun). <9>footer</9> yoktur: bir ayarlar panelinin tek bir eylemi olmaz, bu yüzden her form iki düğmesini kendi bölümünde tutar. React:",
+    "ru": "Из частей NURVUS: <1>Avatar</1>, <2>Progress</2>, <3>Tag</3>, <4>Button</4> и <5>TextField</5>; раздел темы — это <6>Выбор темы</6>. Панель открывается в <7>Modal</7> (medium, не больше 460), имя которому даёт адрес почты, при любой ширине: на телефоне Modal занимает ширину экрана, по 16 от каждого края (или поместите её там в <8>Sheet</8>, который поднимается снизу). У него нет <9>footer</9>: у панели настроек нет одного действия, поэтому каждая форма держит свои две кнопки в собственном разделе. React:",
+    "zh": "用 NURVUS 的部件搭建：<1>Avatar</1>、<2>Progress</2>、<3>Tag</3>、<4>Button</4> 和 <5>TextField</5>；主题区块见<6>选择主题</6>。在任何宽度下，它都在一个以邮箱地址命名的 <7>Modal</7>（medium，最宽 460）中打开：在手机上，Modal 占满屏幕宽度，距两边各 16（或者在手机上把它放进从底部升起的 <8>Sheet</8>）。它没有 <9>footer</9>：设置面板没有唯一的操作，所以每个表单把自己的两个按钮留在自己的区块里。React：",
+    "pt": "Com as peças do NURVUS: <1>Avatar</1>, <2>Progress</2>, <3>Tag</3>, <4>Button</4> e <5>TextField</5>; a seção de tema é <6>Escolher um Tema</6>. Ele abre em um <7>Modal</7> (medium, 460 no máximo) nomeado pelo endereço de e-mail, em qualquer largura: no telefone o Modal ocupa a largura da tela, a 16 de cada borda (ou coloque-o em um <8>Sheet</8> ali, subindo a partir de baixo). Não tem <9>footer</9>: um painel de configurações não tem uma ação única, então cada formulário mantém seus dois botões na própria seção. React:"
+  }
+}

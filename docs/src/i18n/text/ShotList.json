@@ -1,0 +1,262 @@
+{
+  "@page": "Patterns/Shot list",
+  "The list of shots an installer works through on a job, in FieldRun: each shot by name, a way to take it or upload it, and a send button at the foot that counts until every shot is in. Then what changes when the office sends the set back, and how it is sent. FieldRun as it is today, on a phone and on a desk, drawn with NURVUS parts. The button kinds are on <1>Actions</1>; the words on them on <2>Writing</2>.": {
+    "ja": "FieldRun で施工担当者が現場で順にこなしていくショットのリストです。各ショットには名前と、撮影またはアップロードする手段があり、下端にはすべてのショットがそろうまで数を数える送信ボタンがあります。続いて、オフィスがセットを差し戻したときに何が変わるか、そしてどのように送信するかを示します。現在の FieldRun を、スマートフォンとデスクトップの両方で、NURVUS のパーツで描いています。ボタンの種類は<1>アクション</1>に、ボタンの文言は<2>文章</2>にあります。",
+    "tr": "FieldRun'da bir montajcının bir işte sırayla tamamladığı çekimlerin listesi: adıyla her çekim, onu çekmenin ya da yüklemenin bir yolu ve en altta, her çekim tamamlanana kadar sayan bir gönder düğmesi. Ardından ofis seti geri gönderdiğinde nelerin değiştiği ve setin nasıl gönderildiği. FieldRun'ın bugünkü hali, telefonda ve masaüstünde, NURVUS parçalarıyla çizildi. Düğme türleri <1>Eylemler</1> sayfasında, üzerlerindeki sözcükler <2>Yazım</2> sayfasında.",
+    "ru": "Список кадров, по которому монтажник идёт на объекте в FieldRun: каждый кадр с названием, способ снять его или загрузить и кнопка отправки внизу, которая считает, пока не будут готовы все кадры. Затем — что меняется, когда офис возвращает набор, и как он отправляется. FieldRun как он есть сегодня, на телефоне и на компьютере, нарисованный частями NURVUS. Виды кнопок описаны на странице <1>Действия</1>, слова на них — на странице <2>Тексты</2>.",
+    "zh": "FieldRun 中安装人员在一次作业里逐项完成的拍摄清单：每个拍摄项有名称，有拍摄或上传的方式，底部还有一个发送按钮，在所有拍摄项齐全之前一直计数。接着是办公室退回整组照片时会有哪些变化，以及如何发送。这是 FieldRun 目前的样子，包括手机和桌面，用 NURVUS 的部件绘制。按钮的种类见<1>操作</1>，按钮上的文字见<2>文案</2>。",
+    "pt": "A lista de tomadas que um instalador percorre em um trabalho, no FieldRun: cada tomada pelo nome, um jeito de fotografá-la ou de fazer o upload, e um botão de envio no rodapé que conta até todas as tomadas estarem prontas. Depois, o que muda quando o escritório devolve o conjunto, e como ele é enviado. O FieldRun como é hoje, no celular e no computador, desenhado com peças do NURVUS. Os tipos de botão estão em <1>Ações</1>; as palavras neles, em <2>Redação</2>."
+  },
+  "The First Visit": {
+    "ja": "最初の訪問",
+    "tr": "İlk Ziyaret",
+    "ru": "Первый визит",
+    "zh": "首次上门",
+    "pt": "A Primeira Visita"
+  },
+  "The list is headed Subject Checklist, with the limits in a muted line under it. One card holds the shots, a hairline between them. Each shot is its name, in semibold: it is the instruction, and everything round it is about it. What the office wrote under the shot, if anything, follows in muted type.": {
+    "ja": "リストの見出しは Subject Checklist で、その下に控えめな色の 1 行で上限が示されます。1 枚のカードがショットをまとめ、ショットの間にはヘアラインが入ります。各ショットはセミボールドの名前そのものです。名前が指示であり、周りにあるものはすべてそれに関するものです。オフィスがショットの下に書いたものがあれば、控えめな色の文字で続きます。",
+    "tr": "Listenin başlığı Subject Checklist'tir; altında soluk bir satırda sınırlar yazar. Çekimleri tek bir kart tutar, aralarında ince bir çizgi vardır. Her çekim, yarı kalın yazılmış adından ibarettir: talimat odur ve çevresindeki her şey onunla ilgilidir. Ofisin çekimin altına yazdığı bir şey varsa soluk yazıyla ardından gelir.",
+    "ru": "Список озаглавлен Subject Checklist, под заголовком приглушённой строкой указаны ограничения. Кадры лежат на одной карточке, между ними тонкая линия. Каждый кадр — это его название полужирным: оно и есть инструкция, а всё вокруг относится к нему. То, что офис написал под кадром, если написал, идёт следом приглушённым текстом.",
+    "zh": "清单的标题是 Subject Checklist，下方用一行弱化的文字写明限制。所有拍摄项放在一张卡片里，彼此之间有一条细线。每个拍摄项就是它的名称，用半粗体显示：名称就是指示，周围的一切都围绕它。办公室在拍摄项下方写的内容（如果有）以弱化的文字跟在后面。",
+    "pt": "A lista tem o título Subject Checklist, com os limites em uma linha esmaecida abaixo dele. Um cartão reúne as tomadas, com um fio fino entre elas. Cada tomada é o seu nome, em seminegrito: ele é a instrução, e tudo ao redor é sobre ele. O que o escritório escreveu abaixo da tomada, se houver, vem em seguida em texto esmaecido."
+  },
+  "<1>On a phone</1>, three buttons under the name: Take a Photo, Record a Video, Upload. The camera comes first: taking the photo there is the usual way, and the one that knows where it was taken. Upload is for a shot the installer already has. <2>On a desk</2> there is no camera, so a shot is one row, its name and Upload at the right, and the limits line adds “Or drag them from your computer onto a shot”: each row takes files dropped on it, a <3>DropZone</3>.": {
+    "ja": "<1>スマートフォンでは</1>、名前の下に 3 つのボタンがあります。Take a Photo、Record a Video、Upload です。カメラが最初に来ます。その場で写真を撮るのが普通のやり方であり、どこで撮ったかがわかる方法でもあります。Upload は、施工担当者がすでに持っているショットのためのものです。<2>デスクトップでは</2>カメラがないので、ショットは 1 行になり、名前と右端の Upload が並びます。上限の行には「Or drag them from your computer onto a shot」が加わります。各行はドロップされたファイルを受け取る <3>DropZone</3> です。",
+    "tr": "<1>Telefonda</1>, adın altında üç düğme vardır: Take a Photo, Record a Video, Upload. Kamera önce gelir: fotoğrafı orada çekmek olağan yoldur ve nerede çekildiğini bilen yol da odur. Upload, montajcının elinde zaten bulunan bir çekim içindir. <2>Masaüstünde</2> kamera yoktur; bu yüzden bir çekim tek satırdır, adı ve sağda Upload bulunur, sınırlar satırına da “Or drag them from your computer onto a shot” eklenir: her satır üzerine bırakılan dosyaları alır, yani bir <3>DropZone</3>'dur.",
+    "ru": "<1>На телефоне</1> под названием три кнопки: Take a Photo, Record a Video, Upload. Камера стоит первой: снять фото на месте — обычный способ, и только он знает, где сделан снимок. Upload — для кадра, который у монтажника уже есть. <2>На компьютере</2> камеры нет, поэтому кадр — это одна строка: название и Upload справа, а к строке ограничений добавляется «Or drag them from your computer onto a shot»: каждая строка принимает перетащенные на неё файлы, это <3>DropZone</3>.",
+    "zh": "<1>在手机上</1>，名称下方有三个按钮：Take a Photo、Record a Video、Upload。相机排在最前：当场拍照是通常的做法，也是能记录拍摄地点的做法。Upload 用于安装人员手头已有的照片。<2>在桌面上</2>没有相机，所以一个拍摄项只占一行，名称在左，Upload 在右，限制那一行还会加上“Or drag them from your computer onto a shot”：每一行都能接收拖放到它上面的文件，是一个 <3>DropZone</3>。",
+    "pt": "<1>No celular</1>, três botões abaixo do nome: Take a Photo, Record a Video, Upload. A câmera vem primeiro: tirar a foto ali é o jeito habitual, e o que sabe onde ela foi tirada. Upload é para uma tomada que o instalador já tem. <2>No computador</2> não há câmera, então uma tomada é uma linha só, com o nome e Upload à direita, e a linha dos limites acrescenta “Or drag them from your computer onto a shot”: cada linha recebe os arquivos soltos sobre ela, é um <3>DropZone</3>."
+  },
+  "The send button sits in a bar pinned at the foot, so it is never somewhere to go looking for. It is never a bare off button: it counts, <1>0 of 3 Captured</1>, and stays off until every shot has something on it.": {
+    "ja": "送信ボタンは下端に固定されたバーにあるので、探し回る必要はありません。ただのオフのボタンになることもありません。<1>0 of 3 Captured</1> と数を数え、すべてのショットに何かが入るまでオフのままです。",
+    "tr": "Gönder düğmesi en alta sabitlenmiş bir çubukta durur; böylece hiçbir zaman aranacak bir yerde olmaz. Asla yalın bir kapalı düğme değildir: sayar, <1>0 of 3 Captured</1>, ve her çekimde bir şey olana kadar kapalı kalır.",
+    "ru": "Кнопка отправки находится на панели, закреплённой внизу, так что искать её не приходится. Она никогда не бывает просто выключенной кнопкой: она считает, <1>0 of 3 Captured</1>, и остаётся выключенной, пока в каждом кадре что-нибудь не появится.",
+    "zh": "发送按钮位于固定在底部的栏里，因此永远不用去找。它从不只是一个不可用的按钮：它会计数，<1>0 of 3 Captured</1>，并在每个拍摄项都有内容之前保持不可用。",
+    "pt": "O botão de envio fica em uma barra fixa no rodapé, então nunca é preciso procurá-lo. Ele nunca é só um botão desligado: ele conta, <1>0 of 3 Captured</1>, e fica desligado até que cada tomada tenha alguma coisa."
+  },
+  "A phone: three buttons under each name": {
+    "ja": "スマートフォン: 各名前の下に 3 つのボタン",
+    "tr": "Telefon: her adın altında üç düğme",
+    "ru": "Телефон: три кнопки под каждым названием",
+    "zh": "手机：每个名称下方有三个按钮",
+    "pt": "Celular: três botões abaixo de cada nome"
+  },
+  "A desk: one row a shot, Upload at the right": {
+    "ja": "デスクトップ: 1 ショット 1 行、Upload は右端",
+    "tr": "Masaüstü: çekim başına bir satır, Upload sağda",
+    "ru": "Компьютер: одна строка на кадр, Upload справа",
+    "zh": "桌面：每个拍摄项一行，Upload 在右侧",
+    "pt": "Computador: uma linha por tomada, Upload à direita"
+  },
+  "FieldRun draws the phone's three as one row of tiles, the icon above the words, each a third of the width. NURVUS has no tile button, so here they stack, the camera on top, 8 apart.": {
+    "ja": "FieldRun はスマートフォンの 3 つを 1 行のタイルとして描きます。アイコンが文字の上にあり、それぞれ幅の 3 分の 1 です。NURVUS にはタイルボタンがないので、ここではカメラを一番上にして、8 の間隔で縦に積んでいます。",
+    "tr": "FieldRun, telefondaki üç düğmeyi tek sıra kutucuk olarak çizer: simge sözcüklerin üstünde, her biri genişliğin üçte biri. NURVUS'ta kutucuk düğme yoktur; bu yüzden burada kamera en üstte olacak şekilde, 8 aralıkla alt alta dizilirler.",
+    "ru": "FieldRun рисует три кнопки телефона одним рядом плиток: значок над словами, каждая в треть ширины. В NURVUS нет кнопки-плитки, поэтому здесь они стоят столбиком, камера сверху, с шагом 8.",
+    "zh": "FieldRun 把手机上的三个按钮画成一行磁贴，图标在文字上方，每个占三分之一宽度。NURVUS 没有磁贴按钮，所以这里把它们上下堆叠，相机在最上面，间距为 8。",
+    "pt": "O FieldRun desenha os três do celular como uma fileira de blocos, o ícone acima das palavras, cada um com um terço da largura. O NURVUS não tem botão em bloco, então aqui eles ficam empilhados, a câmera em cima, com 8 de distância."
+  },
+  "Part Done: 2 of 3 Captured": {
+    "ja": "途中まで完了: 2 of 3 Captured",
+    "tr": "Kısmen Tamam: 2 of 3 Captured",
+    "ru": "Сделано частично: 2 of 3 Captured",
+    "zh": "部分完成：2 of 3 Captured",
+    "pt": "Feito em Parte: 2 of 3 Captured"
+  },
+  "A photo on a shot is a line of its own under the buttons: the picture, small, so “this photo” is never a guess, and + Add a Note beside it. The note is closed until pressed: most photos need nothing said, and a field under every one is too many boxes. Once a shot has anything on it, its upload button says <1>Upload Another</1>. The bar counts what is in, 2 of 3 Captured, and is still off. Another way to draw Upload Another, kept for later, is a dashed “+” right after the pictures: <2>Add Slot</2>.": {
+    "ja": "ショットに入った写真は、ボタンの下に独立した 1 行として並びます。小さな画像があるので「この写真」がどれなのか迷うことはなく、その横に + Add a Note があります。メモは押されるまで閉じています。ほとんどの写真には何も書く必要がなく、すべての写真の下に入力欄があると枠が多すぎるからです。ショットに何かが入ると、そのアップロードボタンは <1>Upload Another</1> になります。バーは入った数を 2 of 3 Captured と数え、まだオフのままです。後のために残してある Upload Another の別の描き方は、画像のすぐ後ろに置く破線の「+」です: <2>追加スロット</2>。",
+    "tr": "Bir çekimdeki fotoğraf, düğmelerin altında kendi satırıdır: küçük resmi vardır, böylece “bu fotoğraf” hiçbir zaman tahmin olmaz; yanında da + Add a Note bulunur. Not, basılana kadar kapalıdır: çoğu fotoğraf için söylenecek bir şey yoktur ve her birinin altında bir alan çok fazla kutu demektir. Bir çekimde herhangi bir şey olduğunda yükleme düğmesi <1>Upload Another</1> der. Çubuk gelenleri sayar, 2 of 3 Captured, ve hâlâ kapalıdır. Upload Another'ı çizmenin sonraya saklanan bir başka yolu, resimlerin hemen ardındaki kesikli bir “+” işaretidir: <2>Ekleme Yuvası</2>.",
+    "ru": "Фото в кадре — отдельная строка под кнопками: маленькая картинка, чтобы не гадать, что такое «это фото», и рядом + Add a Note. Заметка закрыта, пока её не нажмут: к большинству фото сказать нечего, а поле под каждым — слишком много рамок. Как только в кадре что-то есть, его кнопка загрузки говорит <1>Upload Another</1>. Панель считает то, что уже есть, 2 of 3 Captured, и по-прежнему выключена. Другой способ нарисовать Upload Another, отложенный на потом, — пунктирный «+» сразу после картинок: <2>Слот добавления</2>.",
+    "zh": "拍摄项里的一张照片在按钮下方单独占一行：一张小图，让“这张照片”指的是哪张一目了然，旁边是 + Add a Note。备注在按下之前是收起的：大多数照片不需要说明，每张下面都放一个输入框就太多框了。拍摄项里一旦有了内容，它的上传按钮就显示 <1>Upload Another</1>。栏会统计已有的数量，2 of 3 Captured，仍然不可用。Upload Another 的另一种画法留待以后使用，是紧跟在图片后面的虚线“+”：<2>添加占位</2>。",
+    "pt": "Uma foto em uma tomada é uma linha própria abaixo dos botões: a imagem, pequena, para que “esta foto” nunca seja um palpite, e + Add a Note ao lado. A nota fica fechada até ser pressionada: a maioria das fotos não precisa de comentário, e um campo abaixo de cada uma são caixas demais. Assim que uma tomada tem alguma coisa, o botão de upload dela diz <1>Upload Another</1>. A barra conta o que já entrou, 2 of 3 Captured, e continua desligada. Outro jeito de desenhar Upload Another, guardado para depois, é um “+” tracejado logo após as imagens: <2>Espaço para Adicionar</2>."
+  },
+  "Two in: Upload Another on each, the bar still off. Press Add a Note to open its field.": {
+    "ja": "2 つ入った状態: それぞれに Upload Another があり、バーはまだオフです。Add a Note を押すと入力欄が開きます。",
+    "tr": "İkisi tamam: her birinde Upload Another, çubuk hâlâ kapalı. Alanını açmak için Add a Note'a basın.",
+    "ru": "Два готовы: у каждого Upload Another, панель всё ещё выключена. Нажмите Add a Note, чтобы открыть поле.",
+    "zh": "已有两项：每项都显示 Upload Another，栏仍不可用。按 Add a Note 可打开输入框。",
+    "pt": "Duas prontas: Upload Another em cada uma, a barra ainda desligada. Pressione Add a Note para abrir o campo."
+  },
+  "Uploading": {
+    "ja": "アップロード中",
+    "tr": "Yükleniyor",
+    "ru": "Загрузка",
+    "zh": "上传中",
+    "pt": "Fazendo Upload"
+  },
+  "The button that was pressed says <1>Uploading</1> at full strength: it is busy, not off (greyed, it read as switched off). The shot's other buttons wait, at half strength. An <2>UploadCard</2> floats over the page on the bar's top edge: the photo, the shot's name, a Progress bar and the share in words. It is over the list, not in it, so nothing moves while the installer reaches for the next shot. Until it is in, the bar says <3>Waiting for Photos to Upload</3>: sending without it would hand the office a set missing a shot that exists.": {
+    "ja": "押されたボタンは、通常の濃さのまま <1>Uploading</1> と表示します。処理中であって、オフではありません（グレーにすると、オフに切り替わったように見えました）。そのショットのほかのボタンは半分の濃さで待ちます。<2>UploadCard</2> がバーの上端に接してページの上に浮かびます。写真、ショットの名前、Progress のバー、そして割合を言葉で示します。リストの中ではなく上にあるので、施工担当者が次のショットに手を伸ばしている間も何も動きません。それが入るまで、バーは <3>Waiting for Photos to Upload</3> と表示します。それを待たずに送信すると、実際にはあるショットが欠けたセットをオフィスに渡すことになるからです。",
+    "tr": "Basılan düğme tam güçte <1>Uploading</1> der: meşguldür, kapalı değildir (grileştiğinde kapatılmış gibi okunuyordu). Çekimin diğer düğmeleri yarı güçte bekler. Bir <2>UploadCard</2>, çubuğun üst kenarında sayfanın üzerinde süzülür: fotoğraf, çekimin adı, bir Progress çubuğu ve sözcüklerle oran. Listenin içinde değil üzerindedir; böylece montajcı sonraki çekime uzanırken hiçbir şey yerinden oynamaz. Yükleme bitene kadar çubuk <3>Waiting for Photos to Upload</3> der: onsuz göndermek, ofise var olan bir çekimi eksik bir set vermek olurdu.",
+    "ru": "Нажатая кнопка говорит <1>Uploading</1> в полную силу: она занята, а не выключена (серой она читалась как выключенная). Остальные кнопки кадра ждут вполсилы. <2>UploadCard</2> парит над страницей у верхнего края панели: фото, название кадра, полоса Progress и доля словами. Она над списком, а не в нём, поэтому ничего не сдвигается, пока монтажник тянется к следующему кадру. Пока фото не загрузится, панель говорит <3>Waiting for Photos to Upload</3>: отправка без него дала бы офису набор, в котором не хватает существующего кадра.",
+    "zh": "被按下的按钮以完整的强度显示 <1>Uploading</1>：它是忙碌，而不是不可用（变灰时看起来像是被关掉了）。该拍摄项的其他按钮以一半的强度等待。一个 <2>UploadCard</2> 浮在页面上方，贴着栏的上边缘：照片、拍摄项的名称、一个 Progress 进度条，以及用文字表示的进度。它在清单之上而不在清单之中，所以安装人员去点下一个拍摄项时什么都不会移动。在它上传完之前，栏显示 <3>Waiting for Photos to Upload</3>：不等它就发送，办公室拿到的那组照片就会缺少一个其实已有的拍摄项。",
+    "pt": "O botão que foi pressionado diz <1>Uploading</1> com força total: está ocupado, não desligado (acinzentado, parecia desligado). Os outros botões da tomada esperam, com meia força. Um <2>UploadCard</2> flutua sobre a página, na borda superior da barra: a foto, o nome da tomada, uma barra de Progress e a parcela em palavras. Ele fica sobre a lista, não dentro dela, então nada se move enquanto o instalador vai para a próxima tomada. Até a foto entrar, a barra diz <3>Waiting for Photos to Upload</3>: enviar sem ela entregaria ao escritório um conjunto sem uma tomada que existe."
+  },
+  "A photo of the second shot on its way": {
+    "ja": "アップロード中の 2 番目のショットの写真",
+    "tr": "İkinci çekimin bir fotoğrafı yolda",
+    "ru": "Фото второго кадра в пути",
+    "zh": "第二个拍摄项的一张照片正在上传",
+    "pt": "Uma foto da segunda tomada a caminho"
+  },
+  "Sent Back for Changes": {
+    "ja": "変更のために差し戻されたとき",
+    "tr": "Değişiklik İçin Geri Gönderildi",
+    "ru": "Возвращено на доработку",
+    "zh": "被退回修改",
+    "pt": "Devolvido para Alterações"
+  },
+  "When the office sends the set back, the list splits under headings, so the work asked for comes first: <1>Needs Another Shot</1>, then <2>New Shots</2>, both in red, then <3>Everything Else</3> in the page's own ink. Every shot stays on the list: the office gets the whole set again, not only what changed. Everything Else is not called “accepted”: nothing is approved shot by shot, and the office may ask about any of it next time.": {
+    "ja": "オフィスがセットを差し戻すと、リストは見出しごとに分かれ、求められた作業が最初に来ます。<1>Needs Another Shot</1>、次に <2>New Shots</2>（どちらも赤）、そしてページ本来のインクの色で <3>Everything Else</3> です。すべてのショットがリストに残ります。オフィスが受け取るのは変更された部分だけでなく、セット全体だからです。Everything Else を「accepted」（承認済み）とは呼びません。ショットごとに承認されるものはなく、オフィスは次回そのどれについても尋ねるかもしれないからです。",
+    "tr": "Ofis seti geri gönderdiğinde liste başlıklar altında bölünür; böylece istenen iş önce gelir: <1>Needs Another Shot</1>, sonra <2>New Shots</2>, ikisi de kırmızı, ardından sayfanın kendi mürekkebiyle <3>Everything Else</3>. Her çekim listede kalır: ofis yalnızca değişeni değil, setin tamamını yeniden alır. Everything Else'e “accepted” (kabul edildi) denmez: hiçbir şey çekim çekim onaylanmaz ve ofis bir dahaki sefere bunların herhangi birini sorabilir.",
+    "ru": "Когда офис возвращает набор, список делится заголовками, чтобы запрошенная работа шла первой: <1>Needs Another Shot</1>, затем <2>New Shots</2>, оба красные, затем <3>Everything Else</3> обычным цветом текста страницы. Все кадры остаются в списке: офис снова получает весь набор, а не только изменённое. Everything Else не называется «accepted» («принято»): ничто не утверждается по одному кадру, и в следующий раз офис может спросить о любом из них.",
+    "zh": "办公室把整组照片退回时，清单会按标题分开，让被要求的工作排在最前：<1>Needs Another Shot</1>，然后是 <2>New Shots</2>，两者都是红色，再然后是使用页面本身墨色的 <3>Everything Else</3>。每个拍摄项都留在清单上：办公室会再次收到整组照片，而不只是有变动的部分。Everything Else 不叫“accepted”（已接受）：没有哪个拍摄项是逐个批准的，办公室下次可能问到其中任何一个。",
+    "pt": "Quando o escritório devolve o conjunto, a lista se divide sob títulos, para que o trabalho pedido venha primeiro: <1>Needs Another Shot</1>, depois <2>New Shots</2>, ambos em vermelho, depois <3>Everything Else</3> na tinta própria da página. Todas as tomadas continuam na lista: o escritório recebe o conjunto inteiro de novo, não só o que mudou. Everything Else não se chama “accepted” (aceito): nada é aprovado tomada por tomada, e o escritório pode perguntar sobre qualquer uma delas na próxima vez."
+  },
+  "The Shot to Redo": {
+    "ja": "やり直すショット",
+    "tr": "Yeniden Çekilecek Çekim",
+    "ru": "Кадр, который нужно переснять",
+    "zh": "需要重拍的拍摄项",
+    "pt": "A Tomada a Refazer"
+  },
+  "Under the shot's name is what the office wrote on it, after <1>To fix:</1> in semibold. The photo sent before is listed, dimmed: “Sent back · replaced when you add a new one”, with Remove. The upload button says <2>Upload a Replacement</2>, and on a phone the camera says <3>Retake</3>: a new photo replaces the old one, so “another” would promise an add that does not happen.": {
+    "ja": "ショットの名前の下に、セミボールドの <1>To fix:</1> に続けて、オフィスがそのショットに書いた内容があります。以前に送った写真は暗くした状態で並び、「Sent back · replaced when you add a new one」と Remove が付きます。アップロードボタンは <2>Upload a Replacement</2> になり、スマートフォンではカメラが <3>Retake</3> になります。新しい写真は古い写真を置き換えるので、「another」（もう 1 枚）と書くと、実際には起こらない追加を約束することになるからです。",
+    "tr": "Çekimin adının altında, yarı kalın <1>To fix:</1> ifadesinin ardından ofisin onun için yazdığı şey bulunur. Daha önce gönderilen fotoğraf soluk olarak listelenir: “Sent back · replaced when you add a new one”, yanında Remove ile. Yükleme düğmesi <2>Upload a Replacement</2> der, telefonda kamera da <3>Retake</3> der: yeni fotoğraf eskisinin yerini alır, bu yüzden “another” (bir tane daha) gerçekleşmeyecek bir ekleme vaat ederdi.",
+    "ru": "Под названием кадра — то, что офис о нём написал, после полужирного <1>To fix:</1>. Отправленное ранее фото показано приглушённым: «Sent back · replaced when you add a new one», с кнопкой Remove. Кнопка загрузки говорит <2>Upload a Replacement</2>, а на телефоне камера говорит <3>Retake</3>: новое фото заменяет старое, так что «another» («ещё одно») обещало бы добавление, которого не будет.",
+    "zh": "拍摄项名称下方是办公室针对它写的内容，跟在半粗体的 <1>To fix:</1> 之后。之前发送的照片以变暗的样子列出：“Sent back · replaced when you add a new one”，并带有 Remove。上传按钮显示 <2>Upload a Replacement</2>，在手机上相机按钮显示 <3>Retake</3>：新照片会替换旧照片，所以“another”（再来一张）会许诺一次并不会发生的添加。",
+    "pt": "Abaixo do nome da tomada está o que o escritório escreveu sobre ela, depois de <1>To fix:</1> em seminegrito. A foto enviada antes aparece listada, esmaecida: “Sent back · replaced when you add a new one”, com Remove. O botão de upload diz <2>Upload a Replacement</2>, e no celular a câmera diz <3>Retake</3>: uma foto nova substitui a antiga, então “another” (outra) prometeria um acréscimo que não acontece."
+  },
+  "Once one is in, the old photo leaves the list for one line, <1>Replaces the one sent back.</1>, and the button says <2>Upload Another</2>: the next one joins the new one.": {
+    "ja": "1 枚入ると、古い写真はリストから消えて <1>Replaces the one sent back.</1> という 1 行になり、ボタンは <2>Upload Another</2> になります。次の 1 枚は新しい写真に加わります。",
+    "tr": "Bir tane geldiğinde eski fotoğraf listeden çıkar, yerini tek bir satır alır, <1>Replaces the one sent back.</1>, ve düğme <2>Upload Another</2> der: sonraki fotoğraf yenisine eklenir.",
+    "ru": "Как только одно фото загружено, старое уходит из списка, уступая место одной строке, <1>Replaces the one sent back.</1>, а кнопка говорит <2>Upload Another</2>: следующее фото добавится к новому.",
+    "zh": "一旦有一张上传完成，旧照片就从清单中消失，换成一行文字 <1>Replaces the one sent back.</1>，按钮显示 <2>Upload Another</2>：下一张会和新照片放在一起。",
+    "pt": "Assim que uma entra, a foto antiga sai da lista e dá lugar a uma linha, <1>Replaces the one sent back.</1>, e o botão diz <2>Upload Another</2>: a próxima se junta à nova."
+  },
+  "Before: Upload a Replacement, the old photo dimmed": {
+    "ja": "前: Upload a Replacement、古い写真は暗く表示",
+    "tr": "Önce: Upload a Replacement, eski fotoğraf soluk",
+    "ru": "До: Upload a Replacement, старое фото приглушено",
+    "zh": "之前：Upload a Replacement，旧照片变暗",
+    "pt": "Antes: Upload a Replacement, a foto antiga esmaecida"
+  },
+  "One in: it replaces the old one; Upload Another": {
+    "ja": "1 枚入った状態: 古い写真を置き換えます。Upload Another",
+    "tr": "Bir tane geldi: eskisinin yerini alır; Upload Another",
+    "ru": "Одно загружено: оно заменяет старое; Upload Another",
+    "zh": "已有一张：它替换旧照片；Upload Another",
+    "pt": "Uma entrou: ela substitui a antiga; Upload Another"
+  },
+  "Everything Else": {
+    "ja": "Everything Else",
+    "tr": "Everything Else",
+    "ru": "Everything Else",
+    "zh": "Everything Else",
+    "pt": "Everything Else"
+  },
+  "The shots nobody mentioned. Their photos from last time are listed, dimmed, as <1>Sent before</1>, with the note each went with. Remove takes one out of the next send; nothing is deleted, it stays in the run's history, and Undo puts it back where it was. A shot holding as many as it can take says <2>4 is the limit</2> in place of its button.": {
+    "ja": "誰も触れなかったショットです。前回の写真は暗くした状態で <1>Sent before</1> として並び、それぞれに付いていたメモも表示されます。Remove は 1 枚を次回の送信から外します。何も削除されず、ランの履歴に残り、Undo で元の場所に戻ります。入れられる上限まで入ったショットは、ボタンの代わりに <2>4 is the limit</2> と表示します。",
+    "tr": "Kimsenin değinmediği çekimler. Geçen seferki fotoğrafları soluk olarak, <1>Sent before</1> diye, her birinin birlikte gittiği notla listelenir. Remove bir fotoğrafı sonraki gönderimden çıkarır; hiçbir şey silinmez, run'ın geçmişinde kalır ve Undo onu olduğu yere geri koyar. Alabileceği kadar fotoğraf tutan bir çekim, düğmesinin yerinde <2>4 is the limit</2> der.",
+    "ru": "Кадры, о которых никто не упомянул. Их фото с прошлого раза показаны приглушёнными, как <1>Sent before</1>, с заметкой, с которой каждое было отправлено. Remove убирает одно фото из следующей отправки; ничего не удаляется, оно остаётся в истории выезда, а Undo возвращает его на место. Кадр, в котором уже столько фото, сколько он вмещает, говорит <2>4 is the limit</2> вместо своей кнопки.",
+    "zh": "没有人提到的拍摄项。它们上次的照片以变暗的样子列出，标为 <1>Sent before</1>，并附上各自当时带的备注。Remove 会把一张照片从下次发送中拿掉；什么都不会被删除，它仍留在任务的历史记录里，Undo 会把它放回原处。照片数量已达上限的拍摄项，会在按钮的位置显示 <2>4 is the limit</2>。",
+    "pt": "As tomadas que ninguém mencionou. As fotos da última vez aparecem listadas, esmaecidas, como <1>Sent before</1>, com a nota que acompanhou cada uma. Remove tira uma do próximo envio; nada é apagado, ela fica no histórico do run, e Undo a coloca de volta onde estava. Uma tomada com tantas fotos quantas pode ter diz <2>4 is the limit</2> no lugar do botão."
+  },
+  "A full shot, then one with room. Press Remove, then Undo.": {
+    "ja": "上限まで入ったショットと、まだ余裕のあるショット。Remove を押してから Undo を押してみてください。",
+    "tr": "Dolu bir çekim, ardından yeri olan bir çekim. Remove'a, sonra Undo'ya basın.",
+    "ru": "Заполненный кадр, затем кадр, где ещё есть место. Нажмите Remove, затем Undo.",
+    "zh": "一个已满的拍摄项，然后是一个还有空位的。按 Remove，再按 Undo。",
+    "pt": "Uma tomada cheia, depois uma com espaço. Pressione Remove e depois Undo."
+  },
+  "New Shots": {
+    "ja": "New Shots",
+    "tr": "New Shots",
+    "ru": "New Shots",
+    "zh": "New Shots",
+    "pt": "New Shots"
+  },
+  "A shot the office added while reviewing, with nothing sent for it before, is new, not a redo: it sits under <1>New Shots</1>, red as well, and starts from Upload. “Needs Another Shot” over a photo never taken read as a mistake. The three headings, in their order:": {
+    "ja": "オフィスがレビュー中に追加し、これまで何も送られていないショットは、やり直しではなく新規です。同じく赤の <1>New Shots</1> の下に置かれ、Upload から始まります。一度も撮っていない写真の上に「Needs Another Shot」とあると、間違いのように見えました。3 つの見出しを順番に示します:",
+    "tr": "Ofisin inceleme sırasında eklediği, daha önce hiçbir şey gönderilmemiş bir çekim yenidir, yeniden çekim değildir: yine kırmızı olan <1>New Shots</1> altında durur ve Upload ile başlar. Hiç çekilmemiş bir fotoğrafın üzerindeki “Needs Another Shot” bir hata gibi okunuyordu. Üç başlık, sırasıyla:",
+    "ru": "Кадр, который офис добавил при проверке и для которого раньше ничего не отправлялось, — новый, а не пересъёмка: он стоит под <1>New Shots</1>, тоже красным, и начинается с Upload. «Needs Another Shot» над фото, которого никогда не снимали, читалось как ошибка. Три заголовка по порядку:",
+    "zh": "办公室在审核时添加、此前没有为它发送过任何内容的拍摄项是新的，而不是重拍：它放在 <1>New Shots</1> 下，同样是红色，并从 Upload 开始。在一张从未拍过的照片上方写“Needs Another Shot”，看起来像是出了错。三个标题按顺序如下：",
+    "pt": "Uma tomada que o escritório acrescentou durante a revisão, sem nada enviado para ela antes, é nova, não um refazer: fica sob <1>New Shots</1>, também em vermelho, e começa por Upload. “Needs Another Shot” sobre uma foto nunca tirada parecia um erro. Os três títulos, na ordem:"
+  },
+  "What was sent back, what was added, then the rest": {
+    "ja": "差し戻されたもの、追加されたもの、そして残り",
+    "tr": "Geri gönderilen, eklenen, sonra geri kalanı",
+    "ru": "Что вернули, что добавили, затем остальное",
+    "zh": "被退回的、新添加的，然后是其余的",
+    "pt": "O que foi devolvido, o que foi acrescentado, depois o resto"
+  },
+  "Review and Submit, Then Send": {
+    "ja": "Review and Submit、そして送信",
+    "tr": "Review and Submit, Sonra Gönder",
+    "ru": "Review and Submit, затем отправка",
+    "zh": "Review and Submit，然后发送",
+    "pt": "Review and Submit, Depois Enviar"
+  },
+  "With every shot in, the bar's button says <1>Review and Submit</1>. It opens a <2>Sheet</2> holding the whole set as the office will get it, in one look, not a wizard: each shot's photos, the notes that go with them, and “Harbor Signs will see exactly this.” On a run sent back, a redone shot shows only its new photos: the old ones are replaced, not sent. <3>Send to the Office</3> is the primary. <4>Keep Editing</4> is a ghost under it, never Cancel, which would read as throwing the photos away.": {
+    "ja": "すべてのショットが入ると、バーのボタンは <1>Review and Submit</1> になります。これは <2>Sheet</2> を開き、オフィスが受け取るとおりのセット全体を、ウィザードではなくひと目で見せます。各ショットの写真、それに付くメモ、そして「Harbor Signs will see exactly this.」です。差し戻されたランでは、やり直したショットは新しい写真だけを表示します。古い写真は置き換えられ、送信されません。<3>Send to the Office</3> がプライマリーです。<4>Keep Editing</4> はその下のゴーストで、Cancel にはしません。Cancel だと写真を捨てるように読めるからです。",
+    "tr": "Her çekim tamamlandığında çubuğun düğmesi <1>Review and Submit</1> der. Bu, setin tamamını ofisin alacağı haliyle, bir sihirbazla değil tek bakışta gösteren bir <2>Sheet</2> açar: her çekimin fotoğrafları, onlarla giden notlar ve “Harbor Signs will see exactly this.” Geri gönderilmiş bir run'da yeniden çekilen bir çekim yalnızca yeni fotoğraflarını gösterir: eskilerin yerine yenileri geçer, eskiler gönderilmez. <3>Send to the Office</3> birincil düğmedir. <4>Keep Editing</4> onun altında bir hayalet düğmedir; asla Cancel değildir, çünkü Cancel fotoğrafları atmak gibi okunurdu.",
+    "ru": "Когда все кадры готовы, кнопка панели говорит <1>Review and Submit</1>. Она открывает <2>Sheet</2> со всем набором в том виде, в каком его получит офис, одним взглядом, а не мастером по шагам: фото каждого кадра, заметки к ним и «Harbor Signs will see exactly this.» В возвращённом выезде переснятый кадр показывает только новые фото: старые заменены и не отправляются. <3>Send to the Office</3> — основная кнопка. <4>Keep Editing</4> — призрачная кнопка под ней, и никогда не Cancel: это читалось бы как «выбросить фото».",
+    "zh": "所有拍摄项都齐全后，栏上的按钮显示 <1>Review and Submit</1>。它会打开一个 <2>Sheet</2>，按办公室将要收到的样子呈现整组照片，一眼看完，而不是分步向导：每个拍摄项的照片、随附的备注，以及“Harbor Signs will see exactly this.”。在被退回的任务中，重拍的拍摄项只显示新照片：旧照片已被替换，不会发送。<3>Send to the Office</3> 是主按钮。<4>Keep Editing</4> 是它下方的幽灵按钮，绝不用 Cancel，那会让人以为照片要被丢弃。",
+    "pt": "Com todas as tomadas prontas, o botão da barra diz <1>Review and Submit</1>. Ele abre um <2>Sheet</2> com o conjunto inteiro como o escritório vai receber, de uma só vez, não em um assistente passo a passo: as fotos de cada tomada, as notas que as acompanham e “Harbor Signs will see exactly this.” Em um run devolvido, uma tomada refeita mostra só as fotos novas: as antigas são substituídas, não enviadas. <3>Send to the Office</3> é o primário. <4>Keep Editing</4> é um ghost abaixo dele, nunca Cancel, que soaria como jogar as fotos fora."
+  },
+  "Sent, the list and the bar are gone. The run's tag says Sent · awaiting review, and a card says <1>Submitted. Waiting on requester review.</1>": {
+    "ja": "送信すると、リストとバーは消えます。ランのタグは Sent · awaiting review と表示し、カードは <1>Submitted. Waiting on requester review.</1> と表示します。",
+    "tr": "Gönderildiğinde liste ve çubuk kaybolur. Run'ın etiketi Sent · awaiting review der, bir kart da şunu söyler: <1>Submitted. Waiting on requester review.</1>",
+    "ru": "После отправки списка и панели больше нет. Тег выезда говорит Sent · awaiting review, а карточка — <1>Submitted. Waiting on requester review.</1>",
+    "zh": "发送之后，清单和栏都消失了。任务的标签显示 Sent · awaiting review，一张卡片显示 <1>Submitted. Waiting on requester review.</1>",
+    "pt": "Depois do envio, a lista e a barra somem. A tag do run diz Sent · awaiting review, e um cartão diz <1>Submitted. Waiting on requester review.</1>"
+  },
+  "Every shot is in: Review and Submit opens the sheet": {
+    "ja": "すべてのショットが入った状態: Review and Submit がシートを開きます",
+    "tr": "Her çekim tamam: Review and Submit sayfayı açar",
+    "ru": "Все кадры готовы: Review and Submit открывает лист",
+    "zh": "所有拍摄项都已齐全：Review and Submit 打开面板",
+    "pt": "Todas as tomadas prontas: Review and Submit abre a folha"
+  },
+  "Not in NURVUS Yet": {
+    "ja": "NURVUS にまだないもの",
+    "tr": "Henüz NURVUS'ta Olmayanlar",
+    "ru": "Чего пока нет в NURVUS",
+    "zh": "NURVUS 中尚未提供的",
+    "pt": "Ainda Não Está no NURVUS"
+  },
+  "<1>A tile button.</1> The phone's row of three: the icon above the words, each an equal third, a second line for a long label (Upload a Replacement). The examples stack Buttons instead.": {
+    "ja": "<1>タイルボタン。</1>スマートフォンの 3 つ並びです。アイコンが文字の上にあり、それぞれ均等に 3 分の 1 で、長いラベル（Upload a Replacement）には 2 行目があります。サンプルでは代わりに Button を縦に積んでいます。",
+    "tr": "<1>Kutucuk düğme.</1> Telefondaki üçlü sıra: simge sözcüklerin üstünde, her biri eşit üçte bir, uzun bir etiket (Upload a Replacement) için ikinci bir satır. Örnekler bunun yerine Button'ları alt alta dizer.",
+    "ru": "<1>Кнопка-плитка.</1> Ряд из трёх на телефоне: значок над словами, каждая ровно в треть, вторая строка для длинной подписи (Upload a Replacement). В примерах вместо этого Button стоят столбиком.",
+    "zh": "<1>磁贴按钮。</1>手机上的三个一行：图标在文字上方，每个均分三分之一，长标签（Upload a Replacement）可占第二行。示例中改为堆叠 Button。",
+    "pt": "<1>Um botão em bloco.</1> A fileira de três do celular: o ícone acima das palavras, cada um com um terço igual, uma segunda linha para um rótulo longo (Upload a Replacement). Os exemplos empilham Buttons no lugar."
+  },
+  "<1>A thumbnail.</1> A photo or a video small (44 in the list, 72 in the sheet), a play mark on a video, dimmed when sent before. The examples use a plain picture.": {
+    "ja": "<1>サムネイル。</1>小さく表示した写真や動画（リストでは 44、シートでは 72）で、動画には再生マークが付き、以前に送ったものは暗くなります。サンプルでは普通の画像を使っています。",
+    "tr": "<1>Küçük resim.</1> Küçük boyda bir fotoğraf ya da video (listede 44, sayfada 72), videoda bir oynat işareti, daha önce gönderildiyse soluk. Örnekler düz bir resim kullanır.",
+    "ru": "<1>Миниатюра.</1> Фото или видео в малом размере (44 в списке, 72 на листе), метка воспроизведения на видео, приглушение для отправленного ранее. В примерах используется обычная картинка.",
+    "zh": "<1>缩略图。</1>小尺寸的照片或视频（清单中为 44，面板中为 72），视频上有播放标记，之前发送过的会变暗。示例中使用普通图片。",
+    "pt": "<1>Uma miniatura.</1> Uma foto ou um vídeo em tamanho pequeno (44 na lista, 72 na folha), uma marca de reprodução no vídeo, esmaecida quando enviada antes. Os exemplos usam uma imagem simples."
+  },
+  "<1>The pinned bar.</1> A strip at the foot with one full-width button. <2>Island</2> is the page's decision floating as a pill, which this is not.": {
+    "ja": "<1>固定されたバー。</1>全幅のボタンを 1 つ持つ、下端の帯です。<2>Island</2> はページの決定がピル形で浮かぶもので、これはそれとは違います。",
+    "tr": "<1>Sabit çubuk.</1> En altta, tam genişlikte tek düğmesi olan bir şerit. <2>Island</2>, sayfanın kararının hap biçiminde süzülmesidir; bu öyle değildir.",
+    "ru": "<1>Закреплённая панель.</1> Полоса внизу с одной кнопкой во всю ширину. <2>Island</2> — это решение страницы, парящее в виде пилюли, а здесь не так.",
+    "zh": "<1>固定栏。</1>底部的一条，带一个全宽按钮。<2>Island</2> 是以胶囊形状浮动的页面决定，而这不是。",
+    "pt": "<1>A barra fixa.</1> Uma faixa no rodapé com um botão de largura total. <2>Island</2> é a decisão da página flutuando como uma pílula, o que não é o caso aqui."
+  },
+  "<1>A red heading.</1> <2>Text</2>'s tones are default, muted and subtle; the two red headings take the theme's danger color.": {
+    "ja": "<1>赤い見出し。</1><2>Text</2> のトーンは default、muted、subtle です。2 つの赤い見出しはテーマの danger の色を使います。",
+    "tr": "<1>Kırmızı başlık.</1> <2>Text</2>'in tonları default, muted ve subtle'dır; iki kırmızı başlık temanın danger rengini alır.",
+    "ru": "<1>Красный заголовок.</1> Тона у <2>Text</2> — default, muted и subtle; два красных заголовка берут цвет danger из темы.",
+    "zh": "<1>红色标题。</1><2>Text</2> 的色调有 default、muted 和 subtle；两个红色标题使用主题的 danger 颜色。",
+    "pt": "<1>Um título vermelho.</1> Os tons de <2>Text</2> são default, muted e subtle; os dois títulos vermelhos usam a cor danger do tema."
+  },
+  "After sending: the list is gone, and the run waits on the office. <1>Start Again</1>": {
+    "ja": "送信後: リストは消え、ランはオフィスを待ちます。<1>最初からやり直す</1>",
+    "tr": "Gönderdikten sonra: liste kaybolur ve run ofisi bekler. <1>Baştan Başla</1>",
+    "ru": "После отправки: списка больше нет, выезд ждёт офис. <1>Начать заново</1>",
+    "zh": "发送之后：清单消失，任务等待办公室处理。<1>重新开始</1>",
+    "pt": "Depois do envio: a lista some, e o run espera pelo escritório. <1>Recomeçar</1>"
+  }
+}

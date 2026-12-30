@@ -4,6 +4,8 @@ import {
   TextField, Title,
 } from '@nurvus/ui';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './Patterns.scss';
 import './ReportsPage.scss';
@@ -31,7 +33,7 @@ function Reports() {
   const [done, setDone] = React.useState({ a: true, b: false, c: false });
   const tick = (k) => (on) => setDone((d) => ({ ...d, [k]: on }));
   return (
-    <div className="rp-frame" role="region" aria-label="A reports page, drawn">
+    <div className="rp-frame" role="region" aria-label={ tx('A reports page, drawn') }>
       <div className="rp-page">
         <div className="rp-side">
           <Title level={ 3 }>Northwind</Title>
@@ -106,37 +108,37 @@ const v = (name) => href('Visualizations', name);
 export default function ReportsPage() {
   return (
     <div className="dx-page gd rp">
-      <h1 className="dx-page-title">Reports Page</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Reports Page') }</h1>
+      <p className="dx-lede"><T>
         A whole page made only of NURVUS parts: a side menu, a row of tools, three figures, three charts and a short
         to-do list. A small team&apos;s reports, made up. Try it: search, change the period,
         open More, tick the list, point at the charts.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span>The Page</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span><T>The Page</T></h2>
       <Reports />
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>What It&apos;s Made Of</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span><T>What It&apos;s Made Of</T></h2>
       <ul className="gd-list">
-        <li><strong>The side.</strong> <a href={ c('Title') }>Title</a> for the workspace&apos;s name, then <a href={ c('Menu') }>Menu</a>: two sections of links, the current page marked, a long name wrapping under itself.</li>
-        <li><strong>The row of tools.</strong> <a href={ c('TextField') }>TextField</a> as a search, its × clearing it; <a href={ c('Select') }>Select</a> for the period; <a href={ c('Dropdown') }>Dropdown</a> for the rarer actions, Delete apart under a line; then the one primary <a href={ c('Button') }>Button</a>, last (<a href={ href('Patterns', 'Actions') }>Actions</a> says why).</li>
-        <li><strong>The figures.</strong> Three <a href={ v('StatTile') }>StatTile</a>s in a <a href={ c('Grid') }>Grid</a>, the first one the hero; each says what it is compared with.</li>
-        <li><strong>The charts.</strong> Each in a <a href={ c('Panel') }>Panel</a> with a title: <a href={ v('LineChart') }>LineChart</a> for three series over time, <a href={ v('SunburstChart') }>SunburstChart</a> for parts of a whole, <a href={ v('ColumnChart') }>ColumnChart</a> for one count a day.</li>
-        <li><strong>The to-do list.</strong> <a href={ c('Progress') }>Progress</a> in its three sizes, <a href={ c('Checkbox') }>Checkbox</a>es, and <a href={ c('Tag') }>Tag</a>s in the four tones.</li>
+        <li><T><strong>The side.</strong> <a href={ c('Title') }>Title</a> for the workspace&apos;s name, then <a href={ c('Menu') }>Menu</a>: two sections of links, the current page marked, a long name wrapping under itself.</T></li>
+        <li><T><strong>The row of tools.</strong> <a href={ c('TextField') }>TextField</a> as a search, its × clearing it; <a href={ c('Select') }>Select</a> for the period; <a href={ c('Dropdown') }>Dropdown</a> for the rarer actions, Delete apart under a line; then the one primary <a href={ c('Button') }>Button</a>, last (<a href={ href('Patterns', 'Actions') }>Actions</a> says why).</T></li>
+        <li><T><strong>The figures.</strong> Three <a href={ v('StatTile') }>StatTile</a>s in a <a href={ c('Grid') }>Grid</a>, the first one the hero; each says what it is compared with.</T></li>
+        <li><T><strong>The charts.</strong> Each in a <a href={ c('Panel') }>Panel</a> with a title: <a href={ v('LineChart') }>LineChart</a> for three series over time, <a href={ v('SunburstChart') }>SunburstChart</a> for parts of a whole, <a href={ v('ColumnChart') }>ColumnChart</a> for one count a day.</T></li>
+        <li><T><strong>The to-do list.</strong> <a href={ c('Progress') }>Progress</a> in its three sizes, <a href={ c('Checkbox') }>Checkbox</a>es, and <a href={ c('Tag') }>Tag</a>s in the four tones.</T></li>
       </ul>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>One Height in a Row</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span><T>One Height in a Row</T></h2>
+      <p className="gd-p"><T>
         Everything in the row of tools is 40 tall: the field, the Select, More and New Report. A Select is 32 unless it
         is told <code>size=&quot;medium&quot;</code>, and beside a field of 40 it looks wrong: two heights in one row. The same row, on its own, is on <a href={ c('Select') }>Select</a>, under In a
         Row of Fields and Buttons.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>On a Phone</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span><T>On a Phone</T></h2>
+      <p className="gd-p"><T>
         One column: the side menu first, then the title, and the tools wrap onto as many lines as they need. The
         figures stack, and the two panels side by side become one under the other. Nothing scrolls sideways.
-      </p>
+      </T></p>
     </div>
   );
 }
