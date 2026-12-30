@@ -133,3 +133,17 @@ export const floatFit = (
   const tall = room === null ? height : room;
   return { side, shift, left: start + shift, top: side === 'top' ? control.top - gap - tall : control.bottom + gap, width: wide, room };
 };
+
+/**
+ * A floating part's computed `scale` ("none", "0", "1 0.5") as its two numbers, along the window's width and its
+ * height. At rest a Tooltip's bubble, a Dropdown's popup and a Select's list are shrunk to nothing (`scale: 0`), so
+ * one that is not showing takes no room in the page; the placer reads it to know how much of a part's own slide is in
+ * the box it measures.
+ */
+export function restScale(scale: string | undefined | null): [number, number] {
+  if (!scale || scale === 'none') return [1, 1];
+  const parts = scale.trim().split(/\s+/).map(Number);
+  const x = Number.isFinite(parts[0]) ? parts[0] : 1;
+  const y = parts.length > 1 && Number.isFinite(parts[1]) ? parts[1] : x;
+  return [x, y];
+}

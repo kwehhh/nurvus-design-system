@@ -189,6 +189,8 @@ The list stays inside the window, by the rules every floating part keeps ([How F
 - **Flip.** Where under the button has no room for it, 8 from the foot of the window, and above has more, it opens above the button, 4 from it.
 - **Room.** Where it is taller than the side it took, it is cut to that side's room, never under 120, and scrolls as a long list does.
 
+A closed list takes no room, so a field at the window's right edge does not make the page wider than the window.
+
 It is placed each time it opens, before it shows, and again while it is open in any frame its button has moved: the window changes size, the page (or a box its button is in) scrolls, so a list that opened under its button goes above it once the button nears the foot of the window. Press the button to put four selects at the sides of the window, two under the header and two at the foot, then open each. On a phone the third option is wider than the window, and takes two lines.
 ```jsx
 import { Button, Layout, Select } from '@nurvus/ui';

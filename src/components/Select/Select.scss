@@ -105,7 +105,11 @@ $select-speed: 0.12s;
     // growing is untouched. Closed, the move is taken off once it has left: a hidden list still counts for how far a
     // page scrolls sideways, and its last place may be past the window after its button has moved.
     translate: 0px 0;
-    transition: opacity $motion-dropdown-hide-duration $motion-dropdown-hide-easing, transform $motion-dropdown-hide-duration $motion-dropdown-hide-easing, visibility 0s $motion-dropdown-hide-duration, translate 0s $motion-dropdown-hide-duration;
+    // And it takes no room at rest: shrunk to nothing into the corner it hangs from once it has left (Dropdown's
+    // popup, the same, and a variable for the same reason). Its size in the layout is untouched, so the placer
+    // measures it as before.
+    scale: var(--nv-float-rest-scale, 0);
+    transition: opacity $motion-dropdown-hide-duration $motion-dropdown-hide-easing, transform $motion-dropdown-hide-duration $motion-dropdown-hide-easing, visibility 0s $motion-dropdown-hide-duration, translate 0s $motion-dropdown-hide-duration, scale 0s $motion-dropdown-hide-duration;
   }
 
   &[data-align="end"] .select-list { left: auto; right: 0; transform-origin: top right; }
@@ -120,7 +124,8 @@ $select-speed: 0.12s;
     visibility: visible;
     transform: none;
     translate: var(--float-shift-x, 0px) 0;
-    transition: opacity $motion-dropdown-show-duration $motion-dropdown-show-easing, transform $motion-dropdown-show-duration $motion-dropdown-show-easing, visibility 0s 0s, translate 0s 0s;
+    scale: var(--nv-float-open-scale, 1);
+    transition: opacity $motion-dropdown-show-duration $motion-dropdown-show-easing, transform $motion-dropdown-show-duration $motion-dropdown-show-easing, visibility 0s 0s, translate 0s 0s, scale 0s 0s;
   }
 
   .select-group + .select-group,

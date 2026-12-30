@@ -38,7 +38,9 @@ $tooltip-gap: 0.5rem;
     visibility: hidden;
     pointer-events: none;
     transform: translate(-50%, $tooltip-shift);
-    transition: opacity $tooltip-speed $tooltip-ease, transform $tooltip-speed $tooltip-ease, visibility 0s $tooltip-speed;
+    // scale: only a Tooltip's own bubble uses it (below, where it rests); it is in the list here so the rules for
+    // disabled and for less motion still take every move off.
+    transition: opacity $tooltip-speed $tooltip-ease, transform $tooltip-speed $tooltip-ease, visibility 0s $tooltip-speed, scale 0s $tooltip-speed;
 
     // A bridge over the gap, so the pointer can move onto the tooltip.
     &::before {
@@ -56,7 +58,7 @@ $tooltip-gap: 0.5rem;
     visibility: visible;
     pointer-events: auto;
     transform: translate(-50%, 0);
-    transition: opacity $tooltip-speed $tooltip-ease, transform $tooltip-speed $tooltip-ease, visibility 0s 0s;
+    transition: opacity $tooltip-speed $tooltip-ease, transform $tooltip-speed $tooltip-ease, visibility 0s 0s, scale 0s 0s;
   }
 
   // Disabled: it goes at once, no way out to run.
@@ -90,8 +92,18 @@ $tooltip-gap: 0.5rem;
     left: 0;
     translate: none;
     transform: translate(0, $tooltip-shift);
+    // At rest it takes no room: shrunk to nothing into its own top left corner once it has left (the step comes
+    // after the fade, so the way out is as it was). A hidden bubble still counts for how far a page can be slid, and
+    // inside a box that moves (a transform makes "fixed" fixed to that box) it waited at that box's corner with its
+    // whole width past it: a row of buttons at a phone's right edge made the page wider than the window. Its size
+    // in the layout is untouched, so the placer measures it as before.
+    // The scale is a variable on purpose: a build step that folds a plain `scale` into `transform` for older
+    // browsers would give it transform's timing (the bubble would shrink as it fades) and hide it from the placer.
+    // Nothing sets the variable.
+    transform-origin: 0 0;
+    scale: var(--nv-float-rest-scale, 0);
   }
-  &[data-fixed="true"][data-open="true"] .tooltip-bubble[role="tooltip"] { transform: none; }
+  &[data-fixed="true"][data-open="true"] .tooltip-bubble[role="tooltip"] { transform: none; scale: var(--nv-float-open-scale, 1); }
 
   // Key caps on the inverted background.
   .tooltip-bubble .kbd-key {

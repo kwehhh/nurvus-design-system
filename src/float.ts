@@ -2,7 +2,7 @@
 // Select's list, DateField's calendar and TimeField's list, in React and in Respawn, all call it as they open and are
 // followed by it while they are open. The numbers are src/floatFit.ts (shift, flip, room); a part passes only its own
 // (FLOATS there), and whether it is fixed to the window.
-import { FLOAT_PADDING, floatFit, floatWidth } from './floatFit';
+import { FLOAT_PADDING, floatFit, floatWidth, restScale } from './floatFit';
 import type { FloatRules, FloatFit } from './floatFit';
 
 export { FLOAT_PADDING, FLOAT_MIN_ROOM, FLOATS, floatStart, floatShift, floatSide, floatRoom, floatWidth, floatFit } from './floatFit';
@@ -62,10 +62,14 @@ export function placeFloat(control: HTMLElement | null, float: HTMLElement | nul
     const origin = float.getBoundingClientRect();
     // Its own slide (a Tooltip rises 4 as it shows) is in that box too and is gone once it has shown: taken off, so it
     // lands where it rests, not that much short.
-    const own = typeof DOMMatrixReadOnly === 'function' ? new DOMMatrixReadOnly(getComputedStyle(float).transform) : { m41: 0, m42: 0 };
+    const style = getComputedStyle(float);
+    const own = typeof DOMMatrixReadOnly === 'function' ? new DOMMatrixReadOnly(style.transform) : { m41: 0, m42: 0 };
+    // At rest a Tooltip's bubble is shrunk to nothing (its `scale`, so it takes no room in the page), and that takes
+    // its slide to nothing with it: only what of the slide is in the box is taken off.
+    const [scaleX, scaleY] = restScale(style.scale);
     const top = fit.side === 'top' ? at.top - options.gap - float.offsetHeight : at.bottom + options.gap;
-    float.style.top = px(Math.round(top - (origin.top - own.m42)));
-    float.style.left = px(Math.round(fit.left - fit.shift + shift - (origin.left - own.m41)));
+    float.style.top = px(Math.round(top - (origin.top - own.m42 * scaleY)));
+    float.style.left = px(Math.round(fit.left - fit.shift + shift - (origin.left - own.m41 * scaleX)));
   } else if (shift) float.style.setProperty('--float-shift-x', px(shift));
   else float.style.removeProperty('--float-shift-x');
   if (scrolled && float.scrollTop !== scrolled) float.scrollTop = scrolled;

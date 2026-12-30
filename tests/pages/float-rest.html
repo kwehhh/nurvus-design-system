@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A floating part that is not showing takes no room</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+<style>
+  body { margin: 0; }
+  /* A card at the window's right edge holding a row of buttons; ?box= says what the row is:
+     plain (nothing special), moved (a transform, so "fixed" inside it is fixed to the row), clip (the card clips). */
+  .card { margin: 40px 8px 0 auto; width: 150px; padding: 8px; border: 1px solid #999; border-radius: 12px; }
+  .row { display: flex; justify-content: flex-end; gap: 4px; }
+  .row.moved { transform: translateY(0); }
+  .card.clip { overflow: hidden; }
+  .tall { height: 1200px; }
+</style>
+</head>
+<body>
+<div class="card" id="card"><div class="row" id="row"></div></div>
+<div class="tall"></div>
+<script src="/dist/respawn.js"></script>
+<script>
+  // Three buttons at the window's right edge, each with a Tooltip whose words are far wider than its button.
+  const r = nurvusRespawn;
+  const q = new URLSearchParams(location.search);
+  const box = q.get('box') || 'plain';
+  const row = document.getElementById('row');
+  if (box === 'moved' || box === 'moved-clip') row.classList.add('moved');
+  if (box === 'clip' || box === 'moved-clip') document.getElementById('card').classList.add('clip');
+  const part = q.get('part') || 'tooltip';
+  // The other parts that float beside a control and wait in the page while closed, for the same reading.
+  if (part === 'dropdown') row.appendChild(r.Dropdown({ id: 'dd', label: 'More', align: q.get('align') === 'end' ? 'end' : 'start', items: ['Archive this note for later', 'Remove this note for good', 'Copy this note to another place'].map((label) => ({ label, onSelect() {} })) }));
+  if (part === 'select') row.appendChild(r.Select({ id: 'sel', label: 'Sort', options: ['Newest notes first, then the oldest', 'By the name of the note, A to Z'].map((label, i) => ({ value: String(i), label })) }));
+  if (part === 'date') row.appendChild(r.DateField({ id: 'date', label: 'Day', hideLabel: true }));
+  if (part === 'time') row.appendChild(r.TimeField({ id: 'time', label: 'Time', hideLabel: true }));
+  // The charts' own bubbles (one bubble for the whole chart, placed by the chart's code inside the chart's sides).
+  const days = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05'].map((key, i) => ({ key, value: 1000000 + i * 250000 }));
+  if (part === 'line') row.appendChild(r.LineChart({ id: 'lc', label: 'Notes written each day of the week', data: days, valueLabel: (v) => `${v.toLocaleString()} notes written that day` }));
+  if (part === 'column') row.appendChild(r.ColumnChart({ id: 'cc', label: 'Notes written each day of the week', data: days, valueLabel: (v) => `${v.toLocaleString()} notes written that day` }));
+  if (part === 'heatmap') row.appendChild(r.Heatmap({ id: 'hm', month: '2026-12', marks: { '2026-12-28': { value: 3, label: 'Three notes written on this day' } } }));
+  if (part === 'tooltip') ['Archive this note for later', 'Remove this note for good', 'Copy this note to another place'].forEach((words, i) => {
+    const button = r.spawn({ tag: 'button', id: `b${i}`, type: 'button', style: { width: '32px', height: '32px' }, children: String(i) });
+    row.appendChild(r.Tooltip({ id: `tip${i}`, content: words, delay: 0, placement: q.get('placement') || 'bottom', align: q.get('align') || 'center', children: button }));
+  });
+  // What a test reads: how wide the page can be slid, and each bubble's box.
+  window.read = () => ({
+    window: document.documentElement.clientWidth,
+    page: document.documentElement.scrollWidth,
+    tall: document.documentElement.scrollHeight,
+    bubbles: [...document.querySelectorAll('.tooltip-bubble, .dropdown-popup, .select-popup, .select-list, .date-calendar, .time-list')].map((b) => { const q = b.getBoundingClientRect(); return { left: q.left, right: q.right, top: q.top, bottom: q.bottom, width: q.width, height: q.height, opacity: getComputedStyle(b).opacity, visibility: getComputedStyle(b).visibility }; }),
+  });
+</script>
+</body>
+</html>

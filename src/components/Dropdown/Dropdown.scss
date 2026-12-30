@@ -57,7 +57,14 @@ $dropdown-ease: $motion-dropdown-show-easing;
     // still counts for how far a page scrolls sideways, and its last place may be past the window after its button
     // has moved.
     translate: 0px 0;
-    transition: opacity $motion-dropdown-hide-duration $motion-dropdown-hide-easing, transform $motion-dropdown-hide-duration $motion-dropdown-hide-easing, visibility 0s $motion-dropdown-hide-duration, translate 0s $motion-dropdown-hide-duration;
+    // And it takes no room at rest: shrunk to nothing into the corner it hangs from once it has left (after the way
+    // out, which is as it was). Closed and as wide as it is, a popup whose button is at the window's right edge made
+    // the page wider than the window. Its size in the layout is untouched, so the placer measures it as before.
+    // The scale is a variable on purpose: a build step that folds a plain `scale` into `transform` for older
+    // browsers would give it transform's timing (the popup would shrink to nothing as it fades). Nothing sets the
+    // variable.
+    scale: var(--nv-float-rest-scale, 0);
+    transition: opacity $motion-dropdown-hide-duration $motion-dropdown-hide-easing, transform $motion-dropdown-hide-duration $motion-dropdown-hide-easing, visibility 0s $motion-dropdown-hide-duration, translate 0s $motion-dropdown-hide-duration, scale 0s $motion-dropdown-hide-duration;
   }
 
   &[data-align="end"] .dropdown-popup { left: auto; right: 0; transform-origin: top right; }
@@ -73,7 +80,8 @@ $dropdown-ease: $motion-dropdown-show-easing;
     visibility: visible;
     transform: none;
     translate: var(--float-shift-x, 0px) 0;
-    transition: opacity $dropdown-speed $dropdown-ease, transform $dropdown-speed $dropdown-ease, visibility 0s 0s, translate 0s 0s;
+    scale: var(--nv-float-open-scale, 1);
+    transition: opacity $dropdown-speed $dropdown-ease, transform $dropdown-speed $dropdown-ease, visibility 0s 0s, translate 0s 0s, scale 0s 0s;
   }
 
   // 4 all round: the popup's own 4 is all the room above a first row, as at
