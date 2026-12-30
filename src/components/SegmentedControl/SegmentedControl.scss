@@ -5,6 +5,7 @@
 // do not show as one choice): a rounded track on the page colour with a hairline, the choices in it as words in
 // the muted text colour. The chosen one is raised: the card colour, the text colour and a ring in border-strong (3:1 on
 // the page in every theme), so it is told by more than its colour. Each choice is at least 24px tall (2.5.8).
+$segmented-lift: 8%; // sunken: the white in the chosen one's fill (tools/contrast.mjs: SEGMENTED_LIFT)
 .#{$cls-prefix}.segmented-control {
   display: inline-flex;
   flex-wrap: wrap;
@@ -89,6 +90,21 @@
         border-color: var(--nv-accent);
         box-shadow: none;
       }
+    }
+  }
+
+  // Sunken (for a control that should sit back in its page, with the chosen one the brightest thing in it): the track
+  // takes the theme's shade, a step under the page, and the chosen one the raised colour with a tenth of white in it
+  // ($segmented-lift): white on a light theme, a lit chip on a dark one, where raised alone is the card colour. The
+  // ring stays: border-strong is 3:1 on shade in every theme (tools/contrast.mjs), so the chosen one is still told
+  // by more than its fill. A bevelled theme keeps its own faces.
+  &[data-variant="sunken"] {
+    background: var(--nv-shade, var(--nv-bg));
+
+    .segmented-control-option[aria-pressed="true"],
+    .segmented-control-option[aria-pressed="true"]:hover:not(:disabled),
+    .segmented-control-option[aria-pressed="true"]:active:not(:disabled) {
+      background: face(color-mix(in srgb, #fff #{$segmented-lift}, var(--nv-raised, var(--nv-surface))));
     }
   }
 

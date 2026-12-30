@@ -69,6 +69,29 @@
         "text": "`size=\"small\"` (cada escolha com 24px de altura) para as `actions` de um [Panel](#/Components/Panel). Deixe `value` de fora e ele mantém o seu próprio, começando em `defaultValue` (ou na primeira escolha); uma escolha pode ser `disabled`."
       }
     },
+    "Sunken": {
+      "en": "`variant=\"sunken\"` sets the control back into its page: the track takes the theme's shade, a step under the page, and the chosen one is the brightest thing in it (white on a light theme, a lit chip on a dark one). The ring on the chosen one stays, so it is still told by more than its fill. Use it where the plain track reads too flat, such as over a dark dashboard.",
+      "ja": {
+        "title": "サンケン",
+        "text": "`variant=\"sunken\"` は、コントロールをページの奥に沈めます。トラックはテーマのシェード（ページより一段暗い色）になり、選ばれたものがその中でいちばん明るくなります（ライトテーマでは白、ダークテーマでは明るく灯ったチップ）。選ばれたもののリングは残るので、塗りだけに頼らず見分けられます。通常のトラックでは平坦に見える場所、たとえばダークなダッシュボードの上で使ってください。"
+      },
+      "tr": {
+        "title": "Gömük",
+        "text": "`variant=\"sunken\"` denetimi sayfasının içine doğru geri çeker: ray, temanın gölge rengini (sayfanın bir basamak altı) alır ve seçili olan onun içindeki en parlak şey olur (açık temada beyaz, koyu temada aydınlanmış bir çip). Seçili olanın halkası yerinde kalır, böylece yalnızca dolgusuyla değil, fazlasıyla anlatılır. Düz rayın fazla sönük kaldığı yerlerde, örneğin koyu bir panonun üzerinde kullanın."
+      },
+      "ru": {
+        "title": "Утопленный",
+        "text": "`variant=\"sunken\"` утапливает элемент в страницу: дорожка берёт тёмный тон темы, на шаг ниже страницы, а выбранный вариант становится самым светлым в ней (белым в светлой теме, подсвеченной плашкой в тёмной). Кольцо на выбранном остаётся, так что он по-прежнему различим не только по заливке. Используйте там, где обычная дорожка выглядит слишком плоской, например на тёмной панели показателей."
+      },
+      "zh": {
+        "title": "下沉",
+        "text": "`variant=\"sunken\"` 让控件沉入页面：轨道采用主题的暗色（比页面低一级），选中的那个是其中最亮的（浅色主题下为白色，深色主题下为一枚亮起的色块）。选中项的环保留，因此仍然不只靠填充来区分。在普通轨道显得过于平淡的地方使用，例如深色的仪表板上。"
+      },
+      "pt": {
+        "title": "Afundado",
+        "text": "`variant=\"sunken\"` recua o controle para dentro da página: o trilho assume a sombra do tema, um degrau abaixo da página, e a escolhida é a coisa mais clara dentro dele (branca em um tema claro, uma ficha acesa em um escuro). O anel na escolhida permanece, então ela continua indicada por mais do que o preenchimento. Use onde o trilho comum fica plano demais, como sobre um painel escuro."
+      }
+    },
     "Pills": {
       "en": "`variant=\"pills\"` for a row of periods or filters at the top of a page (\"Last 7 days\", \"Last 30 days\"…): no track, each choice its own pill, and the chosen one filled with the accent and edged in it. Keep the track for a few words inside a card.",
       "ja": {
@@ -116,26 +139,26 @@
       }
     },
     "Rules": {
-      "en": "- **Two to five short choices.** More, or long words, belong in a [Select](#/Components/Select).\n- **Told by more than colour.** The chosen choice has the card colour, the text colour and a ring in border-strong (3:1 on the page in every theme). As pills, the chosen one is filled with accent-fill, its words in on-accent, and edged in accent (3:1 on the page in every theme). In forced colours it is the system's Highlight.\n- **It shows, it does not save.** A press changes what is on the page at once. A setting that is saved goes in a form with radio buttons.",
+      "en": "- **Two to five short choices.** More, or long words, belong in a [Select](#/Components/Select).\n- **Told by more than colour.** The chosen choice has the card colour, the text colour and a ring in border-strong (3:1 on the page in every theme, and on the shade of a sunken track). As pills, the chosen one is filled with accent-fill, its words in on-accent, and edged in accent (3:1 on the page in every theme). In forced colours it is the system's Highlight.\n- **It shows, it does not save.** A press changes what is on the page at once. A setting that is saved goes in a form with radio buttons.",
       "ja": {
         "title": "ルール",
-        "text": "- **2 〜 5 個の短い選択肢**。それより多い場合や長い言葉の場合は、[Select](#/Components/Select) が適しています。\n- **色以外でも伝える**。選ばれた選択肢には、カードの色、テキストの色、border-strong のリングが付きます（どのテーマでもページ上で 3:1）。ピルの場合、選ばれたものは accent-fill で塗りつぶされ、文字は on-accent、縁は accent です（どのテーマでもページ上で 3:1）。強制カラーでは、システムの Highlight になります。\n- **表示するもので、保存するものではありません**。押すと、ページ上のものがその場で変わります。保存される設定は、ラジオボタンのあるフォームに入れます。"
+        "text": "- **2 〜 5 個の短い選択肢**。それより多い場合や長い言葉の場合は、[Select](#/Components/Select) が適しています。\n- **色以外でも伝える**。選ばれた選択肢には、カードの色、テキストの色、border-strong のリングが付きます（どのテーマでもページ上で 3:1、sunken のトラックのシェード上でも同じです）。ピルの場合、選ばれたものは accent-fill で塗りつぶされ、文字は on-accent、縁は accent です（どのテーマでもページ上で 3:1）。強制カラーでは、システムの Highlight になります。\n- **表示するもので、保存するものではありません**。押すと、ページ上のものがその場で変わります。保存される設定は、ラジオボタンのあるフォームに入れます。"
       },
       "tr": {
         "title": "Kurallar",
-        "text": "- **İki ile beş arası kısa seçenek.** Daha fazlası ya da uzun sözcükler bir [Select](#/Components/Select) işidir.\n- **Renkten fazlasıyla anlatılır.** Seçili seçenek kart rengini, metin rengini ve border-strong renginde bir halkayı taşır (her temada sayfa üzerinde 3:1). Hap olarak, seçili olan accent-fill ile doldurulur, yazısı on-accent rengindedir ve accent ile çevrelenir (her temada sayfa üzerinde 3:1). Zorunlu renklerde sistemin Highlight rengidir.\n- **Gösterir, kaydetmez.** Bir basış sayfadakini hemen değiştirir. Kaydedilen bir ayar, radyo düğmeleri olan bir forma girer."
+        "text": "- **İki ile beş arası kısa seçenek.** Daha fazlası ya da uzun sözcükler bir [Select](#/Components/Select) işidir.\n- **Renkten fazlasıyla anlatılır.** Seçili seçenek kart rengini, metin rengini ve border-strong renginde bir halkayı taşır (her temada sayfa üzerinde 3:1, sunken bir rayın gölge renginde de). Hap olarak, seçili olan accent-fill ile doldurulur, yazısı on-accent rengindedir ve accent ile çevrelenir (her temada sayfa üzerinde 3:1). Zorunlu renklerde sistemin Highlight rengidir.\n- **Gösterir, kaydetmez.** Bir basış sayfadakini hemen değiştirir. Kaydedilen bir ayar, radyo düğmeleri olan bir forma girer."
       },
       "ru": {
         "title": "Правила",
-        "text": "- **От двух до пяти коротких вариантов.** Если их больше или слова длинные, им место в [Select](#/Components/Select).\n- **Различим не только по цвету.** У выбранного варианта цвет карточки, цвет текста и кольцо цвета border-strong (3:1 на странице в любой теме). В виде «пилюль» выбранный залит accent-fill, его текст — on-accent, а обводка — accent (3:1 на странице в любой теме). В режиме принудительных цветов это системный Highlight.\n- **Он показывает, а не сохраняет.** Нажатие сразу меняет то, что на странице. Настройка, которая сохраняется, идёт в форму с радиокнопками."
+        "text": "- **От двух до пяти коротких вариантов.** Если их больше или слова длинные, им место в [Select](#/Components/Select).\n- **Различим не только по цвету.** У выбранного варианта цвет карточки, цвет текста и кольцо цвета border-strong (3:1 на странице в любой теме, и на тёмном тоне дорожки sunken). В виде «пилюль» выбранный залит accent-fill, его текст — on-accent, а обводка — accent (3:1 на странице в любой теме). В режиме принудительных цветов это системный Highlight.\n- **Он показывает, а не сохраняет.** Нажатие сразу меняет то, что на странице. Настройка, которая сохраняется, идёт в форму с радиокнопками."
       },
       "zh": {
         "title": "规则",
-        "text": "- **两到五个简短的选项**。更多选项或较长的文字应放在 [Select](#/Components/Select) 中。\n- **不只靠颜色来区分**。选中的选项具有卡片颜色、文本颜色和一个 border-strong 的环（在每个主题中相对页面均为 3:1）。作为胶囊时，选中的那个用 accent-fill 填充，文字为 on-accent，并以 accent 描边（在每个主题中相对页面均为 3:1）。在强制颜色模式下，它使用系统的 Highlight。\n- **它用于显示，而不是保存**。按一下就会立即改变页面上的内容。需要保存的设置应放在带单选按钮的表单中。"
+        "text": "- **两到五个简短的选项**。更多选项或较长的文字应放在 [Select](#/Components/Select) 中。\n- **不只靠颜色来区分**。选中的选项具有卡片颜色、文本颜色和一个 border-strong 的环（在每个主题中相对页面均为 3:1，在 sunken 轨道的暗色上也一样）。作为胶囊时，选中的那个用 accent-fill 填充，文字为 on-accent，并以 accent 描边（在每个主题中相对页面均为 3:1）。在强制颜色模式下，它使用系统的 Highlight。\n- **它用于显示，而不是保存**。按一下就会立即改变页面上的内容。需要保存的设置应放在带单选按钮的表单中。"
       },
       "pt": {
         "title": "Regras",
-        "text": "- **De duas a cinco escolhas curtas.** Mais do que isso, ou palavras longas, pertencem a um [Select](#/Components/Select).\n- **Indicado por mais do que a cor.** A escolha selecionada tem a cor do cartão, a cor do texto e um anel em border-strong (3:1 sobre a página em todos os temas). Como pílulas, a escolhida é preenchida com accent-fill, com o texto em on-accent, e contornada em accent (3:1 sobre a página em todos os temas). Em cores forçadas, é o Highlight do sistema.\n- **Ele mostra, não salva.** Um toque muda na hora o que está na página. Uma configuração que é salva vai em um formulário com botões de opção."
+        "text": "- **De duas a cinco escolhas curtas.** Mais do que isso, ou palavras longas, pertencem a um [Select](#/Components/Select).\n- **Indicado por mais do que a cor.** A escolha selecionada tem a cor do cartão, a cor do texto e um anel em border-strong (3:1 sobre a página em todos os temas, e sobre a sombra de um trilho sunken). Como pílulas, a escolhida é preenchida com accent-fill, com o texto em on-accent, e contornada em accent (3:1 sobre a página em todos os temas). Em cores forçadas, é o Highlight do sistema.\n- **Ele mostra, não salva.** Um toque muda na hora o que está na página. Uma configuração que é salva vai em um formulário com botões de opção."
       }
     }
   }

@@ -281,6 +281,8 @@ export const TAG_CODE_TINT = 0.12;
 export const TAG_SOLID_MIX = 0.8;
 // A solid Tag's fill and its words, by tone (roles; 'mix' = the text at TAG_SOLID_MIX with bg).
 export const TAG_SOLID = { neutral: ['mix', 'bg'], accent: ['accent-fill', 'on-accent'], danger: ['danger-fill', 'on-danger'], success: ['success', 'bg'], warning: ['warning', 'bg'], info: ['info', 'bg'] };
+// A sunken SegmentedControl: the white in its chosen one's fill (over raised); its track is shade.
+export const SEGMENTED_LIFT = 0.08;
 export const TAG_CODE_TINTS = { neutral: 'accent-fill', accent: 'accent-fill', success: 'success', warning: 'warning', danger: 'danger', info: 'info' };
 
 /**
@@ -350,6 +352,18 @@ export function checkPress(theme) {
     const ratio = contrast(on, fill);
     rows.push({ token: onRole, against: `solid tag ${tone}`, ratio, min: 4.5, pass: ratio >= 4.5 });
   });
+  // A sunken SegmentedControl (SEGMENTED_LIFT): its words on its track (shade) and on the chosen one, 4.5:1; the chosen
+  // one's ring (border-strong) on the track, 3:1, what tells it by more than its fill.
+  const both = isHex(theme.colors.bg) && isHex(theme.colors.surface);
+  const shade = both ? shadeOf(theme.colors) : null;
+  const lifted = both ? raisedOf(theme.colors) : null;
+  if (isHex(shade) && isHex(lifted) && isHex(text)) {
+    const muted = theme.colors['text-muted'];
+    const ring = theme.colors['border-strong'];
+    if (isHex(muted)) { const ratio = contrast(muted, shade); rows.push({ token: 'text-muted', against: 'sunken segmented track', ratio, min: 4.5, pass: ratio >= 4.5 }); }
+    { const ratio = contrast(text, mixHex('#FFFFFF', lifted, SEGMENTED_LIFT)); rows.push({ token: 'text', against: 'sunken segmented chosen', ratio, min: 4.5, pass: ratio >= 4.5 }); }
+    if (isHex(ring)) { const ratio = contrast(ring, shade); rows.push({ token: 'border-strong', against: 'sunken segmented track', ratio, min: 3, pass: ratio >= 3 }); }
+  }
   GHOST_GROUNDS.filter((g) => isHex(text) && isHex(theme.colors[g])).forEach((g) => {
     Object.entries(GHOST_MIX).forEach(([state, share]) => {
       const ratio = contrast(text, mixHex(text, theme.colors[g], share));

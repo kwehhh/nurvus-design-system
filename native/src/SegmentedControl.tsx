@@ -4,9 +4,10 @@ import { Pressable } from './Reach';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 import { byKeys } from './byKeys';
+import { mix } from './color';
 
 export type SegmentedControlSize = 'small' | 'medium';
-export type SegmentedControlVariant = 'track' | 'pills';
+export type SegmentedControlVariant = 'track' | 'sunken' | 'pills';
 
 /** One choice: its value, its words and whether it can be chosen now. */
 export interface SegmentedControlOption {
@@ -29,8 +30,9 @@ export interface SegmentedControlProps extends Omit<ViewProps, 'children'> {
   /** small (each choice 24px tall) or medium (32px; the default). */
   size?: SegmentedControlSize;
   /**
-   * track (the default): the choices in one rounded track, the chosen one raised. pills: each choice its own pill, the
-   * chosen one filled with the accent (a page's period or filter row).
+   * track (the default): the choices in one rounded track, the chosen one raised. sunken: the track a step under the
+   * page (the theme's shade) and the chosen one the brightest thing in it. pills: each choice its own pill, the chosen
+   * one filled with the accent (a page's period or filter row).
    */
   variant?: SegmentedControlVariant;
   /** React Native styles for the group, after NURVUS's. */
@@ -45,6 +47,8 @@ export interface SegmentedControlProps extends Omit<ViewProps, 'children'> {
 // words on-accent. A keyboard's focus (the web) is the accent ring, 2 out. To a finger each choice reaches 44 tall.
 // A theme's look, as the web's: its corners (square in a theme with none), and in a bevelled theme the track sunk like a
 // field, each choice a raised face in the theme's button type with the face's words, the chosen one pressed in (no ring).
+// Sunken: the white in the chosen one's fill (SegmentedControl.scss, $segmented-lift).
+const SEGMENTED_LIFT = 0.08;
 const HEIGHT = { small: 24, medium: 32 } as const;
 const PAD_X = { small: 8, medium: 12 } as const;
 const TRACK_RADIUS = { small: 16, medium: 20 } as const;
@@ -80,6 +84,9 @@ export default function SegmentedControl({
   const [own, setOwn] = useState(defaultValue ?? options[0]?.value);
   const current = value === undefined ? own : value;
   const pills = variant === 'pills';
+  // Sunken (SegmentedControl.scss): the track in shade, the chosen one raised with SEGMENTED_LIFT of white in it.
+  const sunken = variant === 'sunken';
+  const chip = sunken ? mix('#FFFFFF', colors.raised, SEGMENTED_LIFT) : colors.surface;
   const h = HEIGHT[size];
   const reach = touch() ? Math.max(0, (FINGER - h) / 2) : 0;
   const words: TextStyle = { ...typeStyle('caption', width, fonts), ...face('ui', '600', fonts), lineHeight: 20 };
@@ -92,7 +99,7 @@ export default function SegmentedControl({
         { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'flex-start', maxWidth: '100%' },
         pills
           ? { gap: 8 }
-          : { gap: 2, padding: 3, borderWidth: 1, borderColor: colors.border, borderRadius: corner(TRACK_RADIUS[size], look), backgroundColor: colors.bg, ...(bevelShadows ? { boxShadow: bevelShadows.field } : null) },
+          : { gap: 2, padding: 3, borderWidth: 1, borderColor: colors.border, borderRadius: corner(TRACK_RADIUS[size], look), backgroundColor: sunken ? colors.shade : colors.bg, ...(bevelShadows ? { boxShadow: bevelShadows.field } : null) },
         style,
       ] }
       { ...restProps }
@@ -116,7 +123,7 @@ export default function SegmentedControl({
                 ? (chosen ? colors['accent-fill'] : colors.surface)
                 : bevel
                   ? (lit && !chosen ? bevel.faceHover ?? bevel.face : bevel.face)
-                  : (chosen ? colors.surface : lit ? colors['surface-hover'] : 'transparent');
+                  : (chosen ? chip : lit ? colors['surface-hover'] : 'transparent');
               // A bevelled theme: raised, and pressed in while chosen or under a press (a chosen pill is flat, as the web's).
               const edge = !bevelShadows || (pills && chosen) ? null : { boxShadow: !pills && (chosen || pressed) ? bevelShadows.pressed : bevelShadows.raised };
               return [

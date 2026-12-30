@@ -5,7 +5,7 @@ import { updatable, NurvusElement } from './update';
 import '../components/SegmentedControl/SegmentedControl.scss';
 
 export type SegmentedControlSize = 'small' | 'medium';
-export type SegmentedControlVariant = 'track' | 'pills';
+export type SegmentedControlVariant = 'track' | 'sunken' | 'pills';
 
 /** One choice: its value, its words and whether it can be chosen now. */
 export interface SegmentedControlOption {
@@ -27,7 +27,7 @@ export interface SegmentedControlProps extends ElementProps {
   onChange?: (value: string) => void;
   /** small (each choice 24px tall) or medium (32px; the default). */
   size?: SegmentedControlSize;
-  /** track (the default): one rounded track, the chosen one raised. pills: each choice its own pill, the chosen one filled. */
+  /** track (the default): one rounded track, the chosen one raised. sunken: the track a step under the page, the chosen one the brightest thing in it. pills: each choice its own pill, the chosen one filled. */
   variant?: SegmentedControlVariant;
 }
 

@@ -4,7 +4,7 @@ import CONSTANT from '../../constants';
 import './SegmentedControl.scss';
 
 export type SegmentedControlSize = 'small' | 'medium';
-export type SegmentedControlVariant = 'track' | 'pills';
+export type SegmentedControlVariant = 'track' | 'sunken' | 'pills';
 
 /** One choice: its value, its words and whether it can be chosen now. */
 export interface SegmentedControlOption {
@@ -27,8 +27,9 @@ export interface SegmentedControlProps extends Omit<React.HTMLAttributes<HTMLDiv
   /** small (each choice 24px tall) or medium (32px; the default). */
   size?: SegmentedControlSize;
   /**
-   * track (the default): the choices in one rounded track, the chosen one raised. pills: each choice its own pill, the
-   * chosen one filled with the accent (a page's period or filter row).
+   * track (the default): the choices in one rounded track, the chosen one raised. sunken: the track a step under the
+   * page (the theme's shade) and the chosen one the brightest thing in it. pills: each choice its own pill, the chosen
+   * one filled with the accent (a page's period or filter row).
    */
   variant?: SegmentedControlVariant;
   /** Custom class name. */
