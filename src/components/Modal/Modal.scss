@@ -60,14 +60,17 @@
   width: 100%;
   max-width: map-get(map-get($modal-sizes, "medium"), max-width);
   max-height: 100%;
-  // 8 in on a phone, 8 under its head and round its footer's hairline; 24 in from a wide screen up (the Account
-  // Panel's), with 16 for the other two.
+  // 16 in on a phone, 16 under its head, 16 over its footer's hairline and 16 from the hairline to the buttons; 24 in
+  // from a wide screen up (the Account Panel's), and 24 from the hairline to the buttons with it: the footer is framed
+  // as the window is. Under the head and over the hairline stay 16 there.
   --nurvus-modal-pad: #{$modal-padding};
   --nurvus-modal-head-below: #{$modal-head-below};
+  --nurvus-modal-body-below-footer: #{$modal-body-below-footer};
   --nurvus-modal-footer-above: #{$modal-footer-above};
   @media (min-width: $modal-wide-from) {
     --nurvus-modal-pad: #{$modal-padding-wide};
     --nurvus-modal-head-below: #{$modal-head-below-wide};
+    --nurvus-modal-body-below-footer: #{$modal-body-below-footer-wide};
     --nurvus-modal-footer-above: #{$modal-footer-above-wide};
   }
   padding: var(--nurvus-modal-pad);
@@ -154,11 +157,12 @@
   }
 
   // The footer, as a Sheet's: pinned under the scrolling
-  // body, a hairline across the modal's whole width above it, 16 over its buttons, 12 apart: the way out, then the
+  // body, a hairline across the modal's whole width above it, the window's own padding over its buttons (16 on a phone, 24 on a
+  // wide screen: the same above them as under them and beside them, the hairline's 1px not counted), 12 apart: the way out, then the
   // action (Patterns › Actions). On a phone they share the width, each at least its own width (its words and its 16 on
   // each side), the shorter one taking what is left; from 640 wide up each is its own width, at the right edge, as
-  // macOS and Material set a dialog's buttons. The body keeps as much above the hairline; the modal's own padding stays
-  // under the buttons (16 on a phone, 24 on a wide screen).
+  // macOS and Material set a dialog's buttons. The body keeps 16 above the hairline at every width; the modal's own
+  // padding stays under the buttons (16 on a phone, 24 on a wide screen).
   .modal-footer {
     display: flex;
     flex: none;
@@ -189,7 +193,7 @@
     }
   }
 
-  [data-footer="true"] > & .modal-body { padding-bottom: var(--nurvus-modal-footer-above); }
+  [data-footer="true"] > & .modal-body { padding-bottom: var(--nurvus-modal-body-below-footer); }
 }
 
 // Less motion: a fade alone, 0.15s in and 0.1s out; it neither grows nor moves.

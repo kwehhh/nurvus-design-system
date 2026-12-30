@@ -104,7 +104,10 @@ export default function Modal({ visible = false, onClose, title, label, size = '
   const edge = wide ? metrics.edgeWide : metrics.edge;
   const pad = wide ? metrics.paddingWide : metrics.padding;
   const headBelow = wide ? metrics.headBelowWide : metrics.headBelow;
+  // The footer is framed as the window is: from its hairline to the buttons is the window's own padding (footerAbove),
+  // the same as under them and beside them; what scrolls keeps bodyBelowFooter over the hairline.
   const footerAbove = wide ? metrics.footerAboveWide : metrics.footerAbove;
+  const bodyBelowFooter = wide ? metrics.bodyBelowFooterWide : metrics.bodyBelowFooter;
   // A theme with title bars (look.titleBar), as Modal.scss: the head is the window's bar, across the top inside the frame,
   // the title in the ui font at caption size and the Close in the bar's words.
   const bar = themeLook.titleBar;
@@ -151,7 +154,7 @@ export default function Modal({ visible = false, onClose, title, label, size = '
              room under the head (headBelow), so it sits at the head's foot, as wide as what the modal holds, right on the
              cut; clear at the top. What scrolls starts that room less the line's 1 under it. No title, no head, no line. */ }
           { title ? <CutLine testID="nurvus-modal-line" shown={ scrolled } style={ { marginTop: -headBelow } } /> : null }
-          <ScrollView onScroll={ (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) } scrollEventThrottle={ 16 } style={ { flexGrow: 0, flexShrink: 1 } } contentContainerStyle={ { paddingTop: title ? headBelow - 1 : 0, paddingBottom: footer ? footerAbove : 0 } }>{ children }</ScrollView>
+          <ScrollView onScroll={ (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) } scrollEventThrottle={ 16 } style={ { flexGrow: 0, flexShrink: 1 } } contentContainerStyle={ { paddingTop: title ? headBelow - 1 : 0, paddingBottom: footer ? bodyBelowFooter : 0 } }>{ children }</ScrollView>
           { /* The footer: pinned under what scrolls, a hairline across the modal above it; its buttons share the width on a phone, at the right edge from 640 wide, stacked when they don't fit. */ }
           { footer ? (
             <Footer testID="nurvus-modal-footer" footer={ footer } gap={ metrics.footerGap } pad={ pad } atEnd={ wide } style={ { marginHorizontal: -pad, paddingHorizontal: pad, paddingTop: footerAbove, borderTopWidth: 1, borderColor: colors.border } } />

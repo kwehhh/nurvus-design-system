@@ -358,7 +358,8 @@ export default function Actions() {
         (<a href={ href('Foundations', 'Spacing') }>Spacing</a>), and what stacked buttons keep between them too. Set it
         once, on the row (<code>gap: 8px</code>), never as a margin on each button. A <a href={ href('Components', 'Modal') }>Modal</a>&apos;s
         and a <a href={ href('Components', 'Sheet') }>Sheet</a>&apos;s <code>footer</code> draw their own row, with 12
-        between their two buttons.
+        between their two buttons, and frame it as the window is framed: the same room above the buttons as under them
+        and beside them.
       </p>
       <p className="gd-p">
         A <code>flush</code> ghost hangs its padding outside its line on both sides
