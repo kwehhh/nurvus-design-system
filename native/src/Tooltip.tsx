@@ -44,7 +44,7 @@ type Box = { x: number; y: number; width: number; height: number };
 
 // Tooltip.scss: the bubble 8 from the control, under it (or over), centred on it (or at its start or end edge); the
 // theme's text colour as its fill and the page's as its words, so it stands out in every theme; 13/20 at 500, 4 by 8
-// inside, corners 6, a soft shadow. It fades in and settles 4 into place in 0.15s, and leaves the same way
+// inside, corners 6, a soft shadow. It fades in and comes 4 out of its control (from nearer it, whichever side it is on) in 0.15s, and leaves the same way
 // (shared/motion.json, tooltip); at once with Reduce Motion. Where it goes is shared/floatFit.ts, the rules every floating part of NURVUS keeps:
 // along the screen's width it moves in to stay 8 inside (shift), and it takes the control's other side where the one
 // asked for has no room (flip).
@@ -154,7 +154,7 @@ export default function Tooltip({ content, shortcut, id, placement = 'bottom', a
           onLayout={ (event: LayoutChangeEvent) => { const { width, height } = event.nativeEvent.layout; setSize((was) => (was && was.width === width && was.height === height - TOOLTIP_GAP ? was : { width, height: height - TOOLTIP_GAP })); } }
           style={ [
             side === 'top' ? { paddingBottom: TOOLTIP_GAP } : { paddingTop: TOOLTIP_GAP },
-            { position: 'absolute', left: at, top, maxWidth: screen.width - TOOLTIP_PADDING * 2, opacity: fits ? shown : 0, transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [SHOW.from.translatePx, 0] }) }], pointerEvents: open ? 'auto' : 'none' },
+            { position: 'absolute', left: at, top, maxWidth: screen.width - TOOLTIP_PADDING * 2, opacity: fits ? shown : 0, transform: [{ translateY: shown.interpolate({ inputRange: [0, 1], outputRange: [side === 'top' ? -SHOW.from.translatePx : SHOW.from.translatePx, 0] }) }], pointerEvents: open ? 'auto' : 'none' },
           ] as never }
         >
           <TooltipBubble shortcut={ shortcut } testID="nurvus-tooltip-bubble" role="tooltip" nativeID={ id }>{ content }</TooltipBubble>

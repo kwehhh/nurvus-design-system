@@ -93,26 +93,26 @@
         "text": "A única coisa a fazer em seguida, preenchida com o destaque: um por tela ou seção. Cada tamanho, depois desativado."
       }
     },
-    "Primary in Ink": {
+    "Primary Ink": {
       "en": "The primary in the text color, its words in the page's: black here, white in a dark theme (switch the theme to see it turn). Each size, then disabled; then as a page's pair, beside a secondary of its size, and with a count. Point at one, then hold it down: it steps toward its words.",
       "ja": {
-        "title": "インク色のプライマリ",
+        "title": "プライマリ インク",
         "text": "テキストカラーの primary で、文字はページの色になります。ここでは黒、ダークテーマでは白です（テーマを切り替えると変わるのが見られます）。各サイズ、続いて無効の状態。次に、ページの 2 つ組として同じサイズの secondary と並べたもの、そして件数付きです。ポインターを合わせてから、押したままにしてみてください。文字の色に向かって一段変わります。"
       },
       "tr": {
-        "title": "Mürekkep Renginde Birincil",
+        "title": "Birincil Mürekkep",
         "text": "Metin rengindeki primary; yazısı sayfanın rengindedir: burada siyah, koyu bir temada beyaz (döndüğünü görmek için temayı değiştirin). Her boyut, sonra devre dışı hali; sonra bir sayfanın ikilisi olarak, kendi boyutunda bir secondary'nin yanında ve bir sayıyla. Birinin üzerine gelin, sonra basılı tutun: yazısının rengine doğru bir basamak kayar."
       },
       "ru": {
-        "title": "Основная в цвете текста",
+        "title": "Основная Ink",
         "text": "Кнопка primary в цвете текста, а её надпись — в цвете страницы: здесь чёрная, в тёмной теме белая (переключите тему, чтобы увидеть, как она меняется). Каждый размер, затем отключённая; затем как пара на странице, рядом с secondary того же размера, и со счётчиком. Наведите указатель на кнопку, затем зажмите её: она делает шаг к цвету своей надписи."
       },
       "zh": {
-        "title": "墨色主要按钮",
+        "title": "主要按钮 Ink",
         "text": "使用文本颜色的 primary，文字则用页面的颜色：这里是黑色，在深色主题中是白色（切换主题即可看到它变化）。先是每种尺寸，然后是禁用状态；接着是作为页面上的一对，与同尺寸的 secondary 并排，以及带计数的样子。将指针移到其中一个上，然后按住：它会向文字的颜色靠近一级。"
       },
       "pt": {
-        "title": "Primário em Tinta",
+        "title": "Primário Tinta",
         "text": "O primary na cor do texto, com o texto dele na cor da página: preto aqui, branco em um tema escuro (troque o tema para vê-lo mudar). Cada tamanho, depois desativado; depois como o par de uma página, ao lado de um secondary do mesmo tamanho, e com uma contagem. Aponte para um e depois mantenha-o pressionado: ele avança um passo em direção à cor do texto."
       }
     },

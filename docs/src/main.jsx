@@ -13,6 +13,7 @@ import '@nurvus/ui/themes/all.css';
 import { THEME_STORAGE_KEY, THEME_CHANGE_EVENT } from '@nurvus/ui';
 import App from './App';
 import { keepScroll } from './scrollKeep';
+import { keepFresh } from './fresh';
 import './styles.scss';
 
 // No memory between visits (index.html lists what used to be saved). The site's
@@ -23,4 +24,5 @@ document.addEventListener(THEME_CHANGE_EVENT, () => {
 });
 
 keepScroll();
+keepFresh();
 ReactDOM.render(<App />, document.getElementById('root'));

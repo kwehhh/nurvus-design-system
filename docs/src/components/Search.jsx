@@ -5,6 +5,8 @@ import { t } from '../i18n';
 import { getFramework } from '../framework';
 import { href } from '../router';
 import { matchKeyword } from '../lib/keywords';
+import { components } from 'virtual:nurvus-docs';
+import { localMarkdown } from '../i18n/pages';
 
 /** A section's pages, flat: a group's (Components › Overlays) under the group's name. */
 const flatItems = (items, group) => items.flatMap((item) => (item.items
@@ -19,6 +21,24 @@ const pages = (framework) => [
     ...flatItems(s.items, s.name),
   ]),
 ];
+
+/** A heading's address on its page, as the page's own list of sections writes it (PageAnchor). */
+const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/** A .md's section headings (## and ###), in order, outside its code samples. */
+const headings = (markdown) => markdown.replace(/```[\s\S]*?```/g, '').split('\n').filter((line) => /^#{2,3} \S/.test(line)).map((line) => line.replace(/^#+ /, '').replace(/`/g, '').trim());
+const MARKDOWN = Object.fromEntries(components.map((c) => [c.name, c.markdown || '']));
+
+/**
+ * The sections of the component pages in `list` (Secondary on Button): each opens its page at that section. Named in
+ * the reader's language where the page is translated; the address is always the English heading's.
+ */
+const sections = (list) => list.flatMap((p) => {
+  const markdown = MARKDOWN[p.name];
+  if (!markdown) return [];
+  const english = headings(markdown);
+  const local = headings(localMarkdown(p.name, markdown));
+  return english.map((title, i) => ({ name: local.length === english.length ? local[i] : title, english: title, href: `${p.href}#${slug(title)}`, group: `${p.group.split(' › ')[0]} › ${p.name}`, section: true }));
+});
 
 const MAX = 8;
 const MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -41,7 +61,14 @@ export function searchPages(query) {
     if ((p.hint || '').toLowerCase().includes(q)) return 6;
     return -1;
   };
-  return pages(getFramework()).map((p) => ({ p, s: score(p) })).filter((r) => r.s >= 0).sort((a, b) => a.s - b.s).slice(0, MAX)
+  const all = pages(getFramework());
+  // A section of a component page, after the pages themselves: its name starts with what was typed, or a word in it does.
+  const part = (p) => [p.name.toLowerCase().replace(/\u0307/g, ''), p.english.toLowerCase()].reduce((best, name) => Math.min(best, name.startsWith(q) ? 7 : name.split(/[\s(),]+/).some((w) => w.startsWith(q)) ? 8 : q.length > 2 && name.includes(q) ? 9 : 99), 99);
+  const found = [
+    ...all.map((p) => ({ p, s: score(p) })).filter((r) => r.s >= 0),
+    ...sections(all).map((p) => ({ p, s: part(p) })).filter((r) => r.s < 99),
+  ];
+  return found.sort((a, b) => a.s - b.s).slice(0, MAX)
     .map((r) => (r.s >= 3 && r.s < 6 ? { ...r.p, called: matchKeyword(r.p.keywords, q).keyword } : r.p));
 }
 

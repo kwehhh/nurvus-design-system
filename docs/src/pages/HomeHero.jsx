@@ -3,6 +3,7 @@ import { Button, Icon } from '@nurvus/ui';
 import Example from '../examples/Example';
 import Logo, { Wordmark } from '../components/Logo';
 import { useBrandFx, Burst } from '../components/brandFx';
+import { critters } from '../components/critters';
 import { FRAMEWORKS, useFramework, setFramework } from '../framework';
 import { href } from '../router';
 import { tx } from '../i18n/T';
@@ -139,10 +140,10 @@ function Hello() {
   );
 }
 
-/** The mark, huge: assembles when the page opens, then its currents turn. Hover spins it up, a click flares it. */
+/** The mark, huge: assembles when the page opens, then its currents turn. Hover spins it up, a click flares it and lets a few ghosts out (critters.js). */
 function BigMark({ size, fx, motion = 'assemble' }) {
   return (
-    <span className="nv-brand-fx hh-mark" data-size={ size } { ...fx }>
+    <span className="nv-brand-fx hh-mark" data-size={ size } { ...fx } onClick={ (event) => { if (fx.onClick) fx.onClick(event); critters(event.currentTarget); } }>
       <span className="nv-brand-mark-wrap"><Logo id={ `hh-mark-${size}` } motion={ motion } className="hh-mark-svg" /><Burst /></span>
     </span>
   );

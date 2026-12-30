@@ -69,7 +69,7 @@ const Group = ({ name, children }) => (
 <Stack gap={ 24 }>
   <Group name="Types">
     <Button type="primary">Primary</Button>
-    <Button type="primary" tone="ink">Primary in Ink</Button>
+    <Button type="primary" tone="ink">Primary Ink</Button>
     <Button type="secondary">Secondary</Button>
     <Button type="outline">Outline</Button>
     <Button type="ghost">Ghost</Button>
@@ -167,7 +167,7 @@ import { Button, Layout } from '@nurvus/ui';
 </Layout>
 ```
 
-### Primary in Ink
+### Primary Ink
 The primary in the text color, its words in the page's: black here, white in a dark theme (switch the theme to see it turn). Each size, then disabled; then as a page's pair, beside a secondary of its size, and with a count. Point at one, then hold it down: it steps toward its words.
 ```jsx
 import { Badge, Button, Layout } from '@nurvus/ui';

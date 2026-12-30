@@ -323,3 +323,28 @@ html[data-motion="paused"] .hh[data-enter] { @include entered; }
   .hh-works { margin-top: 14px; }
   .hh-hello .dx-example { font-size: 12px; }
 }
+
+// The mark's ghosts (critters.js): drawn over the page from the mark's middle, moved by script, never in the way.
+.nv-critter {
+  position: fixed;
+  z-index: 60;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 4px 12px rgb(0 0 0 / 0.25));
+}
+
+.nv-critter-word {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--nv-text);
+  color: var(--nv-bg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+}

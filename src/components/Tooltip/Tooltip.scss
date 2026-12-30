@@ -34,10 +34,13 @@ $tooltip-gap: 0.5rem;
     // Shift (collisions): set by the one placer (src/float.ts) where it would pass a side of the window. Its own
     // property, so it adds to the transform below and never slides.
     translate: var(--float-shift-x, 0px) 0;
+    // Where it starts from and goes back to: 4 nearer its control, so it comes out of what it names (under a control it
+    // starts 4 higher; over one, 4 lower, set below).
+    --tooltip-from: #{$tooltip-shift};
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translate(-50%, $tooltip-shift);
+    transform: translate(-50%, var(--tooltip-from));
     // scale: only a Tooltip's own bubble uses it (below, where it rests); it is in the list here so the rules for
     // disabled and for less motion still take every move off.
     transition: opacity $tooltip-speed $tooltip-ease, transform $tooltip-speed $tooltip-ease, visibility 0s $tooltip-speed, scale 0s $tooltip-speed;
@@ -64,9 +67,9 @@ $tooltip-gap: 0.5rem;
   // Disabled: it goes at once, no way out to run.
   &[data-disabled="true"] .tooltip-bubble { transition: none; }
 
-  &[data-align="start"] .tooltip-bubble { left: 0; transform: translate(0, $tooltip-shift); }
+  &[data-align="start"] .tooltip-bubble { left: 0; transform: translate(0, var(--tooltip-from)); }
   &[data-align="start"][data-open="true"] .tooltip-bubble { transform: none; }
-  &[data-align="end"] .tooltip-bubble { left: auto; right: 0; transform: translate(0, $tooltip-shift); }
+  &[data-align="end"] .tooltip-bubble { left: auto; right: 0; transform: translate(0, var(--tooltip-from)); }
   &[data-align="end"][data-open="true"] .tooltip-bubble { transform: none; }
 
   // Above its control: where it is asked for (data-placement), unless the placer flipped it under (data-side on the
@@ -75,6 +78,7 @@ $tooltip-gap: 0.5rem;
   .tooltip-bubble[data-side="top"] {
     top: auto;
     bottom: calc(100% + #{$tooltip-gap});
+    --tooltip-from: #{-$tooltip-shift};
 
     &::before { top: auto; bottom: -$tooltip-gap; }
   }
@@ -91,7 +95,7 @@ $tooltip-gap: 0.5rem;
     bottom: auto;
     left: 0;
     translate: none;
-    transform: translate(0, $tooltip-shift);
+    transform: translate(0, var(--tooltip-from));
     // At rest it takes no room: shrunk to nothing into its own top left corner once it has left (the step comes
     // after the fade, so the way out is as it was). A hidden bubble still counts for how far a page can be slid, and
     // inside a box that moves (a transform makes "fixed" fixed to that box) it waited at that box's corner with its

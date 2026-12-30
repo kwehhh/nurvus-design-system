@@ -66,9 +66,12 @@ export default function PageAnchor({ route }) {
     };
     const later = () => { clearTimeout(timer); timer = setTimeout(scan, 120); };
     scan();
+    // The same page asked for at another section (the search opens "Secondary" from Button itself): go to it.
+    const onHash = () => { const next = sectionOf(window.location.hash); if (next) { wanted.current = next; scan(); } };
+    window.addEventListener('hashchange', onHash);
     const watch = new MutationObserver(later);
     watch.observe(root, { childList: true, subtree: true });
-    return () => { clearTimeout(timer); watch.disconnect(); };
+    return () => { clearTimeout(timer); watch.disconnect(); window.removeEventListener('hashchange', onHash); };
   }, [route]);
 
   // A section picked: its name goes after the page in the address bar, so the bar holds a link to it.
