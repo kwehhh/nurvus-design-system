@@ -1,0 +1,142 @@
+{
+  "description": {
+    "en": "Lays its children out in columns: a fixed count that changes at the breakpoints (1 on phones, 3 on desktops), or as many as fit at a minimum width. Columns share the width equally and never overflow it.",
+    "ja": {
+      "lede": "子要素を列に並べます。ブレークポイントで変わる固定の列数（スマートフォンでは 1、デスクトップでは 3）か、最小幅で収まるだけの列数にできます。",
+      "rest": "列は幅を均等に分け合い、幅からはみ出すことはありません。"
+    },
+    "tr": {
+      "lede": "Alt öğelerini sütunlara dizer: kesme noktalarında değişen sabit bir sayı (telefonlarda 1, masaüstlerinde 3) ya da en az bir genişlikte sığdığı kadar sütun.",
+      "rest": "Sütunlar genişliği eşit paylaşır ve hiçbir zaman dışına taşmaz."
+    },
+    "ru": {
+      "lede": "Раскладывает дочерние элементы по колонкам: фиксированное число, которое меняется на контрольных точках (1 на телефонах, 3 на настольных экранах), или столько, сколько помещается при минимальной ширине.",
+      "rest": "Колонки делят ширину поровну и никогда не выходят за её пределы."
+    },
+    "zh": {
+      "lede": "把子元素排成多列：可以是在断点处变化的固定列数（手机上 1 列，桌面上 3 列），也可以是按最小宽度能放下多少就放多少。",
+      "rest": "各列平分宽度，绝不会溢出。"
+    },
+    "pt": {
+      "lede": "Dispõe seus filhos em colunas: uma quantidade fixa que muda nos breakpoints (1 em celulares, 3 em desktops), ou quantas couberem em uma largura mínima.",
+      "rest": "As colunas dividem a largura igualmente e nunca a ultrapassam."
+    }
+  },
+  "sections": {
+    "Columns by Breakpoint": {
+      "en": "`columns` can change at the breakpoints: `{ base: 1, sm: 2, lg: 3 }` is one column on phones, two from sm (40em, 640 pixels) and three from lg (64em, 1024 pixels). Make the window narrower to see it.",
+      "ja": {
+        "title": "ブレークポイントごとの列数",
+        "text": "`columns` はブレークポイントで変えられます。`{ base: 1, sm: 2, lg: 3 }` は、スマートフォンでは 1 列、sm（40em、640 ピクセル）から 2 列、lg（64em、1024 ピクセル）から 3 列です。ウィンドウを狭くすると確認できます。"
+      },
+      "tr": {
+        "title": "Kesme Noktasına Göre Sütunlar",
+        "text": "`columns` kesme noktalarında değişebilir: `{ base: 1, sm: 2, lg: 3 }` telefonlarda bir sütun, sm'den (40em, 640 piksel) itibaren iki, lg'den (64em, 1024 piksel) itibaren üç sütundur. Görmek için pencereyi daraltın."
+      },
+      "ru": {
+        "title": "Колонки по контрольным точкам",
+        "text": "`columns` может меняться на контрольных точках: `{ base: 1, sm: 2, lg: 3 }` — это одна колонка на телефонах, две начиная с sm (40em, 640 пикселей) и три начиная с lg (64em, 1024 пикселя). Сузьте окно, чтобы это увидеть."
+      },
+      "zh": {
+        "title": "按断点设置列数",
+        "text": "`columns` 可以在断点处变化：`{ base: 1, sm: 2, lg: 3 }` 表示手机上一列，从 sm（40em，640 像素）起两列，从 lg（64em，1024 像素）起三列。把窗口调窄就能看到效果。"
+      },
+      "pt": {
+        "title": "Colunas por Breakpoint",
+        "text": "`columns` pode mudar nos breakpoints: `{ base: 1, sm: 2, lg: 3 }` é uma coluna em celulares, duas a partir de sm (40em, 640 pixels) e três a partir de lg (64em, 1024 pixels). Estreite a janela para ver."
+      }
+    },
+    "As Many as Fit": {
+      "en": "Or no count at all: `minItemWidth` fits as many columns as there is room for, each at least that wide, and they share what is left. Good for cards and galleries. For cards of different heights, each placed in the shortest column, or for the same count as numbers (React Native), see [Card Grid](#/Foundations/Card%20grid).",
+      "ja": {
+        "title": "収まるだけ並べる",
+        "text": "列数をまったく指定しない方法もあります。`minItemWidth` は、それぞれが少なくともその幅になるように、余地があるだけの列を収め、残りを列どうしで分け合います。カードやギャラリーに向いています。高さの異なるカードをそれぞれ最も短い列に置く場合や、同じ列数を数値として得る場合（React Native）は、[カードグリッド](#/Foundations/Card%20grid) を参照してください。"
+      },
+      "tr": {
+        "title": "Sığdığı Kadar",
+        "text": "Ya da hiç sayı vermeden: `minItemWidth`, her biri en az o genişlikte olmak üzere yer olduğu kadar sütun sığdırır ve sütunlar kalanı paylaşır. Kartlar ve galeriler için iyidir. Her biri en kısa sütuna yerleştirilen, farklı yükseklikte kartlar için ya da aynı sayıyı rakam olarak almak için (React Native) [Kart Izgarası](#/Foundations/Card%20grid) sayfasına bakın."
+      },
+      "ru": {
+        "title": "Сколько поместится",
+        "text": "Или вообще без числа: `minItemWidth` размещает столько колонок, сколько помещается, каждая не уже этой ширины, а остаток они делят между собой. Подходит для карточек и галерей. Для карточек разной высоты, каждая из которых ставится в самую короткую колонку, или для того же числа колонок в виде чисел (React Native) см. [Сетка карточек](#/Foundations/Card%20grid)."
+      },
+      "zh": {
+        "title": "能放多少放多少",
+        "text": "也可以完全不指定列数：`minItemWidth` 会在空间允许的范围内放下尽可能多的列，每列至少这么宽，剩余的宽度由各列平分。适合卡片和图库。对于高度不同、每张都放入最短一列的卡片，或者需要以数字形式得到同样的列数时（React Native），请参见[卡片网格](#/Foundations/Card%20grid)。"
+      },
+      "pt": {
+        "title": "Quantas Couberem",
+        "text": "Ou sem quantidade nenhuma: `minItemWidth` encaixa tantas colunas quantas couberem, cada uma com pelo menos essa largura, e elas dividem o que sobra. Bom para cartões e galerias. Para cartões de alturas diferentes, cada um colocado na coluna mais curta, ou para a mesma quantidade em números (React Native), veja [Grade de Cartões](#/Foundations/Card%20grid)."
+      }
+    },
+    "A Wall of Photos": {
+      "en": "Square photos, as many to a row as fit at 72 or more, sharing what is left, so no row ends in a gap: in a desk's 736, 9 at 74.7; on an iPhone's 332, 4 at 77. The row's width decides the size, and 72 is only its floor: the fixed size FieldRun's run page had, so no photo gets smaller than it was there, and well over the 44 a finger needs. The gap and the corners stay 8, on the scale.",
+      "ja": {
+        "title": "写真の壁",
+        "text": "正方形の写真を、72 以上で 1 行に収まるだけ並べ、残りを分け合うので、行の終わりにすき間はできません。デスクトップの 736 では 74.7 で 9 枚、iPhone の 332 では 77 で 4 枚です。サイズは行の幅で決まり、72 はその下限にすぎません。これは FieldRun の run ページが使っていた固定サイズなので、どの写真もそこでのサイズより小さくならず、指に必要な 44 も十分に上回ります。すき間と角丸はスケールどおりの 8 のままです。"
+      },
+      "tr": {
+        "title": "Bir Fotoğraf Duvarı",
+        "text": "Kare fotoğraflar; 72 ya da daha büyük olarak bir satıra sığdığı kadarı, kalanı paylaşarak dizilir, böylece hiçbir satır boşlukla bitmez: bir masaüstünün 736'sında 74,7'lik 9 tane; bir iPhone'un 332'sinde 77'lik 4 tane. Boyutu satırın genişliği belirler, 72 yalnızca alt sınırıdır: FieldRun'ın run sayfasındaki sabit boyut budur, yani hiçbir fotoğraf oradakinden küçük olmaz ve bir parmağın gerektirdiği 44'ün epey üzerindedir. Aralık ve köşeler ölçekteki 8 olarak kalır."
+      },
+      "ru": {
+        "title": "Стена фотографий",
+        "text": "Квадратные фотографии: в ряд помещается столько, сколько умещается при размере 72 или больше, а остаток делится между ними, так что ни один ряд не заканчивается пустотой: в 736 на настольном экране — 9 по 74,7; в 332 на iPhone — 4 по 77. Размер определяется шириной ряда, а 72 — лишь его нижняя граница: это фиксированный размер, который был на странице run в FieldRun, так что ни одна фотография не становится меньше, чем была там, и это заметно больше 44, нужных пальцу. Промежуток и скругления остаются 8, по шкале."
+      },
+      "zh": {
+        "title": "照片墙",
+        "text": "正方形照片，每行按 72 或更大的尺寸能放多少就放多少，并平分剩余宽度，因此没有哪一行会以空隙结尾：在桌面的 736 中，是 9 张、每张 74.7；在 iPhone 的 332 中，是 4 张、每张 77。尺寸由行宽决定，72 只是下限：它是 FieldRun 的 run 页面原先使用的固定尺寸，所以没有哪张照片会比在那里时更小，而且远大于手指所需的 44。间隙和圆角保持为 8，符合刻度。"
+      },
+      "pt": {
+        "title": "Um Mural de Fotos",
+        "text": "Fotos quadradas, tantas por linha quantas couberem com 72 ou mais, dividindo o que sobra, de modo que nenhuma linha termina em um vão: nos 736 de um desktop, 9 de 74,7; nos 332 de um iPhone, 4 de 77. A largura da linha decide o tamanho, e 72 é apenas o piso: o tamanho fixo que a página de run do FieldRun tinha, então nenhuma foto fica menor do que era lá, e bem acima dos 44 de que um dedo precisa. O vão e os cantos continuam em 8, na escala."
+      }
+    },
+    "Columns of Different Widths": {
+      "en": "For a chart beside a narrower list. `columns` as weights: `[2, 1]` is two thirds and a third, `[1, 2, 1]` a wide middle. They change at the breakpoints like a count: here one column on phones, the weights from lg (64em, 1024 pixels). Columns of weights shrink like equal ones, never past the grid.",
+      "ja": {
+        "title": "幅の異なる列",
+        "text": "グラフの横に、それより狭いリストを置く場合に使います。`columns` を重みとして渡します。`[2, 1]` は 3 分の 2 と 3 分の 1、`[1, 2, 1]` は中央が広くなります。列数と同じようにブレークポイントで変えられます。ここではスマートフォンで 1 列、lg（64em、1024 ピクセル）から重みが使われます。重みによる列も均等な列と同じように縮み、グリッドからはみ出すことはありません。"
+      },
+      "tr": {
+        "title": "Farklı Genişlikte Sütunlar",
+        "text": "Daha dar bir listenin yanındaki bir grafik için. `columns` ağırlıklar olarak verilir: `[2, 1]` üçte iki ve üçte birdir, `[1, 2, 1]` ise geniş bir orta. Bir sayı gibi kesme noktalarında değişirler: burada telefonlarda tek sütun, lg'den (64em, 1024 piksel) itibaren ağırlıklar. Ağırlıklı sütunlar eşit sütunlar gibi daralır, hiçbir zaman ızgaranın dışına taşmaz."
+      },
+      "ru": {
+        "title": "Колонки разной ширины",
+        "text": "Для графика рядом с более узким списком. `columns` в виде весов: `[2, 1]` — это две трети и треть, `[1, 2, 1]` — широкая середина. Они меняются на контрольных точках так же, как число: здесь одна колонка на телефонах, веса начиная с lg (64em, 1024 пикселя). Колонки с весами сжимаются так же, как равные, и никогда не выходят за пределы сетки."
+      },
+      "zh": {
+        "title": "不同宽度的列",
+        "text": "用于图表旁边放一个较窄的列表。把 `columns` 写成权重：`[2, 1]` 是三分之二和三分之一，`[1, 2, 1]` 是中间较宽。它们和列数一样可以在断点处变化：这里手机上是一列，从 lg（64em，1024 像素）起使用权重。按权重划分的列与等宽列一样会收缩，绝不会超出网格。"
+      },
+      "pt": {
+        "title": "Colunas de Larguras Diferentes",
+        "text": "Para um gráfico ao lado de uma lista mais estreita. `columns` como pesos: `[2, 1]` é dois terços e um terço, `[1, 2, 1]` um meio largo. Eles mudam nos breakpoints como uma quantidade: aqui, uma coluna em celulares e os pesos a partir de lg (64em, 1024 pixels). Colunas com pesos encolhem como as iguais, nunca além da grade."
+      }
+    },
+    "Spanning Two Columns": {
+      "en": "A fixed count, and a child that spans two columns with `style={ { gridColumn: 'span 2' } }`.",
+      "ja": {
+        "title": "2 列にまたがる",
+        "text": "固定の列数と、`style={ { gridColumn: 'span 2' } }` で 2 列にまたがる子要素です。"
+      },
+      "tr": {
+        "title": "İki Sütuna Yayılma",
+        "text": "Sabit bir sayı ve `style={ { gridColumn: 'span 2' } }` ile iki sütuna yayılan bir alt öğe."
+      },
+      "ru": {
+        "title": "На две колонки",
+        "text": "Фиксированное число и дочерний элемент, который занимает две колонки с помощью `style={ { gridColumn: 'span 2' } }`."
+      },
+      "zh": {
+        "title": "跨两列",
+        "text": "固定的列数，以及一个用 `style={ { gridColumn: 'span 2' } }` 跨两列的子元素。"
+      },
+      "pt": {
+        "title": "Ocupando Duas Colunas",
+        "text": "Uma quantidade fixa, e um filho que ocupa duas colunas com `style={ { gridColumn: 'span 2' } }`."
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "description": {
+    "en": "Joins Buttons into one row: square corners where they meet, rounded at the two outer ends. Any other prop goes on the wrapping `<div>`.",
+    "ja": {
+      "lede": "Button を 1 つの並びにつなげます。接する部分の角は四角く、両端の外側は丸くなります。",
+      "rest": "それ以外の prop は、外側を包む `<div>` に渡されます。"
+    },
+    "tr": {
+      "lede": "Button'ları tek bir sırada birleştirir: buluştukları yerde köşeler düz, iki dış uçta yuvarlaktır.",
+      "rest": "Başka her prop, saran `<div>` öğesine gider."
+    },
+    "ru": {
+      "lede": "Объединяет Button в один ряд: прямые углы там, где они соприкасаются, и скруглённые на двух внешних концах.",
+      "rest": "Любой другой prop передаётся оборачивающему `<div>`."
+    },
+    "zh": {
+      "lede": "把多个 Button 连成一排：相接处是直角，两个外端是圆角。",
+      "rest": "其他任何 prop 都会传给外层的 `<div>`。"
+    },
+    "pt": {
+      "lede": "Une Buttons em uma única fileira: cantos retos onde eles se encontram, arredondados nas duas extremidades externas.",
+      "rest": "Qualquer outra prop vai para a `<div>` que os envolve."
+    }
+  },
+  "sections": {
+    "A Filter, with Counts": {
+      "en": "One choice from a few: the chosen one is `primary` with `aria-pressed`, the rest `secondary`, and each says how many with a [Badge](#/Components/Badge). Readers hear \"In progress, 4, toggle button, not pressed\".",
+      "ja": {
+        "title": "件数付きのフィルター",
+        "text": "いくつかの中から 1 つを選びます。選ばれたものは `primary` で `aria-pressed` が付き、残りは `secondary` です。それぞれが [Badge](#/Components/Badge) で件数を示します。スクリーンリーダーでは \"In progress, 4, toggle button, not pressed\" と読み上げられます。"
+      },
+      "tr": {
+        "title": "Sayılarla Bir Filtre",
+        "text": "Birkaç seçenekten biri: seçilen, `aria-pressed` ile `primary` olur, ötekiler `secondary`; her biri kaç tane olduğunu bir [Badge](#/Components/Badge) ile söyler. Ekran okuyucu kullananlar \"In progress, 4, toggle button, not pressed\" duyar."
+      },
+      "ru": {
+        "title": "Фильтр со счётчиками",
+        "text": "Один вариант из нескольких: выбранный — `primary` с `aria-pressed`, остальные — `secondary`, и каждый показывает количество с помощью [Badge](#/Components/Badge). Пользователи программ экранного доступа слышат \"In progress, 4, toggle button, not pressed\"."
+      },
+      "zh": {
+        "title": "带计数的筛选",
+        "text": "从几项中选一项：选中的那项是带 `aria-pressed` 的 `primary`，其余是 `secondary`，每一项都用 [Badge](#/Components/Badge) 说明数量。屏幕阅读器用户听到的是 \"In progress, 4, toggle button, not pressed\"。"
+      },
+      "pt": {
+        "title": "Um Filtro, com Contagens",
+        "text": "Uma escolha entre algumas: a escolhida é `primary` com `aria-pressed`, as demais são `secondary`, e cada uma diz quantos há com um [Badge](#/Components/Badge). Quem usa leitor de tela ouve \"In progress, 4, toggle button, not pressed\"."
+      }
+    },
+    "On a Tinted Page": {
+      "en": "On a tinted page (`--nv-bg-alt`), where a grey `secondary` would melt into the page, the choices not taken are `outline`. Where two outline buttons meet they share one hairline.",
+      "ja": {
+        "title": "色付きのページの上で",
+        "text": "色付きのページ（`--nv-bg-alt`）では、グレーの `secondary` がページに溶け込んでしまうので、選ばれていない選択肢は `outline` にします。2 つの outline ボタンが接するところでは、1 本の細い線を共有します。"
+      },
+      "tr": {
+        "title": "Renkli Bir Sayfada",
+        "text": "Gri bir `secondary` düğmenin sayfaya karışacağı renkli bir sayfada (`--nv-bg-alt`), seçilmeyen seçenekler `outline` olur. İki outline düğmenin buluştuğu yerde tek bir ince çizgiyi paylaşırlar."
+      },
+      "ru": {
+        "title": "На тонированной странице",
+        "text": "На тонированной странице (`--nv-bg-alt`), где серая `secondary` слилась бы со страницей, невыбранные варианты — `outline`. Там, где встречаются две кнопки outline, у них одна общая тонкая линия."
+      },
+      "zh": {
+        "title": "在有底色的页面上",
+        "text": "在有底色的页面（`--nv-bg-alt`）上，灰色的 `secondary` 会融进页面，因此未选中的选项用 `outline`。两个 outline 按钮相接处共用一条细线。"
+      },
+      "pt": {
+        "title": "Em uma Página Tingida",
+        "text": "Em uma página tingida (`--nv-bg-alt`), onde um `secondary` cinza se fundiria com a página, as opções não escolhidas são `outline`. Onde dois botões outline se encontram, eles compartilham um único fio."
+      }
+    },
+    "Icon Buttons": {
+      "en": "",
+      "ja": {
+        "title": "アイコンボタン",
+        "text": ""
+      },
+      "tr": {
+        "title": "Simge Düğmeleri",
+        "text": ""
+      },
+      "ru": {
+        "title": "Кнопки с иконками",
+        "text": ""
+      },
+      "zh": {
+        "title": "图标按钮",
+        "text": ""
+      },
+      "pt": {
+        "title": "Botões de Ícone",
+        "text": ""
+      }
+    },
+    "Sizes, and When to Use Each": {
+      "en": "A group takes its buttons' size: give every button in it the same one. One choice from a few, at each size, with where it goes. A group's widths come from its words; mini also has smaller words (12px), so it narrows most.\n\n| Size | Height | A group of choices for |\n|---|---|---|\n| `large` | 48px | The main choice on a phone's screen, where it is the thing to do there. |\n| `medium` | 40px | A setting in a form or a card: a theme's System, Light and Dark. On a touch screen it reaches 44px to the finger. |\n| `small` | 32px | A view switch in a toolbar or a card's header, beside a title. It reaches 44px to the finger, too. |\n| `mini` | 24px | A dense table's filter, with a mouse only: it does not grow for a finger. |",
+      "ja": {
+        "title": "サイズと使い分け",
+        "text": "グループはボタンのサイズに従います。グループ内のボタンにはすべて同じサイズを指定してください。いくつかの中から 1 つを選ぶ例を、各サイズで、使う場所とともに示します。グループの幅は文字で決まります。mini は文字も小さい（12px）ので、最も狭くなります。\n\n| サイズ | 高さ | 選択肢のグループの用途 |\n|---|---|---|\n| `large` | 48px | スマートフォンの画面での主要な選択。そこで行うべきことそのものである場合。 |\n| `medium` | 40px | フォームやカードの中の設定。テーマの System、Light、Dark など。タッチ画面では、指に対して 44px まで広がります。 |\n| `small` | 32px | ツールバーやカードのヘッダーで、タイトルの横に置くビューの切り替え。こちらも指に対して 44px まで広がります。 |\n| `mini` | 24px | 密度の高い表のフィルター。マウス専用で、指に合わせて大きくなりません。 |"
+      },
+      "tr": {
+        "title": "Boyutlar ve Hangisi Ne Zaman",
+        "text": "Bir grup, düğmelerinin boyutunu alır: içindeki her düğmeye aynı boyutu verin. Birkaç seçenekten biri, her boyutta, nerede kullanılacağıyla birlikte. Bir grubun genişlikleri yazılarından gelir; mini'nin yazıları da daha küçüktür (12px), bu yüzden en çok o daralır.\n\n| Boyut | Yükseklik | Bir seçenek grubunun kullanım yeri |\n|---|---|---|\n| `large` | 48px | Bir telefon ekranındaki ana seçim; orada yapılacak asıl şey olduğunda. |\n| `medium` | 40px | Bir formdaki ya da karttaki bir ayar: bir temanın System, Light ve Dark seçenekleri. Dokunmatik ekranda parmak için 44px'e ulaşır. |\n| `small` | 32px | Bir araç çubuğunda ya da bir kartın üst kısmında, bir başlığın yanında görünüm değiştirici. O da parmak için 44px'e ulaşır. |\n| `mini` | 24px | Yoğun bir tablonun filtresi, yalnızca fareyle: parmak için büyümez. |"
+      },
+      "ru": {
+        "title": "Размеры и когда какой использовать",
+        "text": "Группа принимает размер своих кнопок: задайте всем кнопкам в ней один и тот же. Один вариант из нескольких, в каждом размере, с указанием, где он уместен. Ширина группы определяется её надписями; у mini ещё и надписи меньше (12px), поэтому она сужается сильнее всех.\n\n| Размер | Высота | Группа вариантов для |\n|---|---|---|\n| `large` | 48px | Главный выбор на экране телефона, когда именно его и нужно там сделать. |\n| `medium` | 40px | Настройка в форме или карточке: System, Light и Dark для темы. На сенсорном экране область нажатия достигает 44px. |\n| `small` | 32px | Переключатель вида в панели инструментов или в шапке карточки, рядом с заголовком. Область нажатия тоже достигает 44px. |\n| `mini` | 24px | Фильтр плотной таблицы, только для мыши: под палец он не увеличивается. |"
+      },
+      "zh": {
+        "title": "尺寸及各自的用途",
+        "text": "按钮组采用其中按钮的尺寸：请给组内每个按钮设置相同的尺寸。下面是每种尺寸下的“几选一”，以及各自适用的位置。按钮组的宽度由文字决定；mini 的文字也更小（12px），所以它收得最窄。\n\n| 尺寸 | 高度 | 一组选项用于 |\n|---|---|---|\n| `large` | 48px | 手机屏幕上的主要选择，也就是在那里要做的那件事。 |\n| `medium` | 40px | 表单或卡片中的一项设置：主题的 System、Light 和 Dark。在触摸屏上，它的触控区域达到 44px。 |\n| `small` | 32px | 工具栏或卡片页眉中、标题旁边的视图切换。它的触控区域同样达到 44px。 |\n| `mini` | 24px | 密集表格的筛选，仅限鼠标操作：它不会为手指而变大。 |"
+      },
+      "pt": {
+        "title": "Tamanhos e Quando Usar Cada Um",
+        "text": "Um grupo assume o tamanho dos seus botões: dê o mesmo tamanho a todos os botões dele. Uma escolha entre algumas, em cada tamanho, com onde ela se encaixa. As larguras de um grupo vêm do seu texto; o mini também tem texto menor (12px), por isso é o que mais estreita.\n\n| Tamanho | Altura | Um grupo de opções para |\n|---|---|---|\n| `large` | 48px | A escolha principal na tela de um celular, onde ela é o que há para fazer ali. |\n| `medium` | 40px | Uma configuração em um formulário ou em um cartão: System, Light e Dark de um tema. Em uma tela sensível ao toque, alcança 44px para o dedo. |\n| `small` | 32px | Um seletor de visualização em uma barra de ferramentas ou no cabeçalho de um cartão, ao lado de um título. Também alcança 44px para o dedo. |\n| `mini` | 24px | O filtro de uma tabela densa, só com mouse: não cresce para o dedo. |"
+      }
+    }
+  }
+}

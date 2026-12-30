@@ -1,0 +1,165 @@
+{
+  "description": {
+    "en": "One colour from a few: round dots of 24, each 32 to press, the chosen one marked by a tick and a ring in the accent, so it is never told by its colour alone. A radio group to screen readers (each dot a radio named by its colour's name); one Tab stop, the arrow keys move the choice, Space chooses. The app passes the colours (WordMe.sh's six note colours).",
+    "ja": {
+      "lede": "いくつかの色から 1 つを選びます。24 の丸いドットで、押せる範囲はそれぞれ 32、選ばれたドットにはアクセントカラーのチェックマークとリングが付くので、色だけで示されることはありません。",
+      "rest": "スクリーンリーダーにはラジオグループとして伝わります（各ドットは色の名前を持つラジオです）。Tab の停止位置は 1 つで、矢印キーで選択が移動し、Space で選びます。色はアプリが渡します（WordMe.sh の 6 つのノートの色）。"
+    },
+    "tr": {
+      "lede": "Birkaç renkten biri: 24'lük yuvarlak noktalar, her birinin basılacak alanı 32; seçilen, vurgu renginde bir onay işareti ve bir halkayla belirtilir, böylece hiçbir zaman yalnızca rengiyle anlatılmaz.",
+      "rest": "Ekran okuyucular için bir radyo grubu (her nokta, renginin adıyla adlandırılmış bir radyo düğmesi); tek bir Tab durağı, ok tuşları seçimi taşır, Space seçer. Renkleri uygulama verir (WordMe.sh'in altı not rengi)."
+    },
+    "ru": {
+      "lede": "Один цвет из нескольких: круглые точки по 24, область нажатия у каждой — 32, выбранная отмечена галочкой и кольцом акцентного цвета, поэтому её никогда не обозначает один только цвет.",
+      "rest": "Для программ чтения с экрана это группа радиокнопок (каждая точка — радиокнопка, названная именем своего цвета); одна остановка Tab, клавиши со стрелками перемещают выбор, Space выбирает. Цвета передаёт приложение (шесть цветов заметок WordMe.sh)."
+    },
+    "zh": {
+      "lede": "从几种颜色中选一种：直径 24 的圆点，每个的可按区域为 32，选中的那个用强调色的对勾和圆环标记，因此绝不会只靠颜色来表示。",
+      "rest": "对屏幕阅读器来说是一个单选组（每个圆点是一个以其颜色名称命名的单选按钮）；只有一个 Tab 停靠点，方向键移动选择，Space 选定。颜色由应用传入（WordMe.sh 的六种便签颜色）。"
+    },
+    "pt": {
+      "lede": "Uma cor entre algumas: pontos redondos de 24, cada um com 32 para pressionar, o escolhido marcado por um tique e um anel na cor de destaque, de modo que nunca é indicado só pela cor.",
+      "rest": "Um grupo de rádio para leitores de tela (cada ponto é um rádio com o nome da sua cor); uma única parada de Tab, as setas movem a escolha, Space escolhe. O app passa as cores (as seis cores de nota do WordMe.sh)."
+    }
+  },
+  "sections": {
+    "A Note's Colour": {
+      "en": "The dots at the top of an open note. Choosing one changes the note at once; `onChange` gets the colour's value.",
+      "ja": {
+        "title": "ノートの色",
+        "text": "開いたノートの上部にあるドットです。1 つ選ぶと、ノートがすぐに変わります。`onChange` は色の値を受け取ります。"
+      },
+      "tr": {
+        "title": "Bir Notun Rengi",
+        "text": "Açık bir notun üstündeki noktalar. Birini seçmek notu hemen değiştirir; `onChange` rengin değerini alır."
+      },
+      "ru": {
+        "title": "Цвет заметки",
+        "text": "Точки в верхней части открытой заметки. Выбор одной из них сразу меняет заметку; `onChange` получает значение цвета."
+      },
+      "zh": {
+        "title": "便签的颜色",
+        "text": "打开的便签顶部的圆点。选择其中一个会立即改变便签；`onChange` 会收到该颜色的值。"
+      },
+      "pt": {
+        "title": "A Cor de uma Nota",
+        "text": "Os pontos no topo de uma nota aberta. Escolher um muda a nota na hora; `onChange` recebe o valor da cor."
+      }
+    },
+    "Marked by More Than Its Colour": {
+      "en": "The chosen dot has a **tick** and a **ring** in the accent, 2 clear of it. Colour alone would fail anyone who can't tell Sun from Paper, and a faint ring alone is hard to see on a pale dot.\n\nThe tick is black or white, whichever stands out more from the dot (dark colours get a white one, below). For a colour NURVUS can't read, a CSS variable of the app's such as `var(--note-sun)`, the tick takes the theme's text colour: the right one for a fill made for the theme's text to read on, as a note's colour is. `ink` on an option sets it yourself.",
+      "ja": {
+        "title": "色以外でも示す",
+        "text": "選ばれたドットには、アクセントカラーの**チェックマーク**と**リング**が付き、リングはドットから 2 離れています。色だけでは、Sun と Paper を見分けられない人には伝わりませんし、淡いリングだけでは薄い色のドットの上で見えにくくなります。\n\nチェックマークは黒か白で、ドットからより目立つほうになります（下の例のように、暗い色には白が付きます）。NURVUS が読み取れない色、たとえば `var(--note-sun)` のようなアプリの CSS 変数では、チェックマークはテーマの文字色になります。ノートの色のように、テーマの文字が読めるように作られた塗りには、それが正しい色です。選択肢に `ink` を指定すれば、自分で決められます。"
+      },
+      "tr": {
+        "title": "Renginden Fazlasıyla Belirtilir",
+        "text": "Seçilen noktanın vurgu renginde bir **onay işareti** ve ondan 2 açıkta duran bir **halkası** vardır. Yalnızca renk, Sun ile Paper'ı ayırt edemeyenler için yetersiz kalırdı; tek başına soluk bir halkayı da açık renkli bir noktada görmek zordur.\n\nOnay işareti siyah ya da beyazdır; hangisi noktadan daha çok ayrışıyorsa o (koyu renkler beyaz olanı alır, aşağıda). NURVUS'un okuyamadığı bir renkte, örneğin uygulamanın `var(--note-sun)` gibi bir CSS değişkeninde, onay işareti temanın yazı rengini alır: bir notun rengi gibi, temanın yazısı üzerinde okunsun diye yapılmış bir dolgu için doğru olan budur. Bir seçenekteki `ink` bunu sizin belirlemenizi sağlar."
+      },
+      "ru": {
+        "title": "Отмечен не только цветом",
+        "text": "У выбранной точки есть **галочка** и **кольцо** акцентного цвета, в 2 от неё. Одного цвета не хватило бы тем, кто не отличает Sun от Paper, а одно бледное кольцо плохо видно на светлой точке.\n\nГалочка чёрная или белая — та, что сильнее выделяется на точке (у тёмных цветов она белая, см. ниже). Для цвета, который NURVUS не может прочитать, например переменной CSS из приложения вроде `var(--note-sun)`, галочка берёт цвет текста темы: он подходит для заливки, сделанной так, чтобы на ней читался текст темы, каким и бывает цвет заметки. `ink` у варианта позволяет задать его самостоятельно."
+      },
+      "zh": {
+        "title": "不只靠颜色来标记",
+        "text": "选中的圆点带有强调色的**对勾**和**圆环**，圆环与圆点相距 2。只靠颜色，分不清 Sun 和 Paper 的人就无从判断；只靠一个浅淡的圆环，在浅色圆点上又很难看清。\n\n对勾为黑色或白色，取与圆点反差更大的那个（深色配白色对勾，见下文）。对于 NURVUS 无法读取的颜色，例如 `var(--note-sun)` 这样的应用自己的 CSS 变量，对勾采用主题的文字颜色：对于一种专为让主题文字清晰可读而设计的填充（便签的颜色正是如此），这就是合适的颜色。在选项上设置 `ink` 可以自行指定。"
+      },
+      "pt": {
+        "title": "Marcado por Mais do que a Cor",
+        "text": "O ponto escolhido tem um **tique** e um **anel** na cor de destaque, a 2 de distância dele. Só a cor não serviria a quem não consegue distinguir Sun de Paper, e só um anel fraco é difícil de ver em um ponto claro.\n\nO tique é preto ou branco, o que mais se destacar do ponto (cores escuras recebem um branco, abaixo). Para uma cor que o NURVUS não consegue ler, uma variável CSS do app como `var(--note-sun)`, o tique usa a cor de texto do tema: a cor certa para um preenchimento feito para que o texto do tema seja lido sobre ele, como é a cor de uma nota. `ink` em uma opção permite defini-la você mesmo."
+      }
+    },
+    "A Color of Your Own, and the Ones Remembered": {
+      "en": "`custom` adds a dashed **+** after the named colors: it opens the browser's own color chooser. The color is taken once, when the chooser closes, not at every shade passed on the way: `onCustom` gets its code, and `onChange` too. Keep it in `recent` (`addRecentColor` puts it first, once, and keeps six at most) and it is drawn after the +, chosen like a named one and named by its code. Where the list is kept (this device, the person's account) is the app's to say.",
+      "ja": {
+        "title": "独自の色と、記憶された色",
+        "text": "`custom` を指定すると、名前付きの色の後に破線の **+** が加わり、ブラウザー標準のカラーピッカーを開きます。色は、途中で通ったすべての色合いではなく、ピッカーが閉じたときに 1 回だけ受け取ります。`onCustom` がそのコードを受け取り、`onChange` も受け取ります。その色を `recent` に入れておくと（`addRecentColor` は先頭に 1 回だけ追加し、最大 6 つまで保持します）、+ の後に描かれ、名前付きの色と同じように選べ、コードが名前になります。リストをどこに保存するか（この端末か、その人のアカウントか）は、アプリが決めることです。"
+      },
+      "tr": {
+        "title": "Kendi Renginiz ve Hatırlananlar",
+        "text": "`custom`, adlandırılmış renklerin ardına kesik çizgili bir **+** ekler: tarayıcının kendi renk seçicisini açar. Renk, yolda geçilen her tonda değil, seçici kapandığında bir kez alınır: kodunu `onCustom` alır, `onChange` de. Onu `recent` içinde tutun (`addRecentColor` onu bir kez, başa koyar ve en çok altı tane tutar); o zaman + işaretinin ardına çizilir, adlandırılmış bir renk gibi seçilir ve koduyla adlandırılır. Listenin nerede tutulacağına (bu cihaz, kişinin hesabı) uygulama karar verir."
+      },
+      "ru": {
+        "title": "Собственный цвет и запомненные цвета",
+        "text": "`custom` добавляет после именованных цветов пунктирный **+**: он открывает окно выбора цвета самого браузера. Цвет берётся один раз, когда окно закрывается, а не на каждом оттенке по пути: его код получает `onCustom`, а также `onChange`. Сохраните его в `recent` (`addRecentColor` ставит его первым, один раз, и хранит не больше шести), и он будет нарисован после +, выбирается как именованный и называется своим кодом. Где хранить список (это устройство, аккаунт человека), решает приложение."
+      },
+      "zh": {
+        "title": "自定义颜色与记住的颜色",
+        "text": "`custom` 会在具名颜色之后添加一个虚线的 **+**：它会打开浏览器自带的颜色选择器。颜色只在选择器关闭时取一次，而不是途中经过的每个色调都取：`onCustom` 会收到它的色值代码，`onChange` 也会。把它保存在 `recent` 中（`addRecentColor` 会把它放在最前面，只放一次，最多保留六个），它就会绘制在 + 之后，像具名颜色一样可以选择，并以其代码命名。列表保存在哪里（这台设备、用户的账户）由应用决定。"
+      },
+      "pt": {
+        "title": "Uma Cor Sua e as Lembradas",
+        "text": "`custom` adiciona um **+** tracejado depois das cores nomeadas: ele abre o seletor de cores do próprio navegador. A cor é obtida uma vez, quando o seletor fecha, e não a cada tonalidade pelo caminho: `onCustom` recebe o código dela, e `onChange` também. Guarde-a em `recent` (`addRecentColor` a coloca em primeiro, uma vez só, e mantém no máximo seis) e ela é desenhada depois do +, escolhida como uma cor nomeada e nomeada pelo seu código. Onde a lista fica guardada (neste dispositivo, na conta da pessoa) cabe ao app decidir."
+      }
+    },
+    "Its States": {
+      "en": "- **Rest**: the dot, edged 1 in the control edge. No ring.\n- **Under the pointer**: a ring of 2 in the control edge and the row hover fill behind the dot (`--nv-row-hover`).\n- **Pressed**: the ring in the text color and the deeper fill (`--nv-row-pressed`).\n- **Chosen**: the accent ring and the tick. It keeps both under the pointer and when pressed.\n- **Keyboard focus**: NURVUS's focus ring, 2 outside the 32, on a dot or on the +. Never on a click.\n- **The +**: a dashed edge, no fill, a plus of 16 in the muted text color; the text color under the pointer. It is not one of the radios (it is a color still to be made), so it has its own Tab stop, where it sits in the row.\n- Nothing changes size or place in any of them. The fills fade in 0.15s; with less motion asked for they change at once.",
+      "ja": {
+        "title": "状態",
+        "text": "- **静止時**：ドットで、コントロールの縁の色で 1 の縁取りがあります。リングはありません。\n- **ポインターの下**：コントロールの縁の色の 2 のリングと、ドットの後ろの行ホバーの塗り（`--nv-row-hover`）。\n- **押下時**：文字色のリングと、より濃い塗り（`--nv-row-pressed`）。\n- **選択済み**：アクセントカラーのリングとチェックマーク。ポインターの下でも押下時でも、両方を保ちます。\n- **キーボードフォーカス**：NURVUS のフォーカスリングで、32 の 2 外側に、ドットまたは + に付きます。クリックでは付きません。\n- **+**：破線の縁、塗りなし、控えめな文字色の 16 のプラス。ポインターの下では文字色になります。ラジオの 1 つではないので（これから作る色です）、行の中のその位置に独自の Tab 停止位置を持ちます。\n- どの状態でも、サイズや位置は変わりません。塗りは 0.15s でフェードし、動きを減らす設定ではすぐに切り替わります。"
+      },
+      "tr": {
+        "title": "Durumları",
+        "text": "- **Dinlenme**: nokta, denetim kenarı renginde 1'lik kenarla. Halka yok.\n- **İşaretçinin altında**: denetim kenarı renginde 2'lik bir halka ve noktanın arkasında satır hover dolgusu (`--nv-row-hover`).\n- **Basılı**: yazı renginde halka ve daha koyu dolgu (`--nv-row-pressed`).\n- **Seçili**: vurgu rengindeki halka ve onay işareti. İşaretçinin altında da basılıyken de ikisini korur.\n- **Klavye odağı**: NURVUS'un odak halkası, 32'nin 2 dışında, bir noktada ya da + işaretinde. Tıklamada asla.\n- **+**: kesik çizgili bir kenar, dolgu yok, soluk yazı renginde 16'lık bir artı; işaretçinin altında yazı rengi. Radyo düğmelerinden biri değildir (henüz yapılacak bir renktir), bu yüzden satırda durduğu yerde kendi Tab durağı vardır.\n- Hiçbirinde boyut ya da yer değişmez. Dolgular 0,15 sn'de belirir; daha az hareket istendiğinde hemen değişir."
+      },
+      "ru": {
+        "title": "Состояния",
+        "text": "- **Покой**: точка с краем 1 цвета края элементов управления. Кольца нет.\n- **Под указателем**: кольцо 2 цвета края элементов управления и заливка строки при наведении позади точки (`--nv-row-hover`).\n- **Нажатие**: кольцо цвета текста и более глубокая заливка (`--nv-row-pressed`).\n- **Выбрано**: акцентное кольцо и галочка. И то и другое сохраняется под указателем и при нажатии.\n- **Фокус с клавиатуры**: кольцо фокуса NURVUS, в 2 снаружи от 32, на точке или на +. По щелчку — никогда.\n- **+**: пунктирный край, без заливки, плюс 16 приглушённого цвета текста; под указателем — цвета текста. Это не одна из радиокнопок (это цвет, который ещё предстоит создать), поэтому у него своя остановка Tab — там, где он стоит в ряду.\n- Ни в одном из состояний ничего не меняет размер или место. Заливки проявляются за 0,15 с; если запрошено меньше движения, они меняются сразу."
+      },
+      "zh": {
+        "title": "它的状态",
+        "text": "- **静止**：圆点，带 1 的描边，颜色为控件边缘色。没有圆环。\n- **指针悬停**：2 的圆环，颜色为控件边缘色，圆点后面是行悬停填充（`--nv-row-hover`）。\n- **按下**：文字颜色的圆环和更深的填充（`--nv-row-pressed`）。\n- **已选中**：强调色圆环和对勾。指针悬停和按下时两者都保留。\n- **键盘焦点**：NURVUS 的焦点环，位于 32 之外 2 处，出现在圆点或 + 上。点击时绝不出现。\n- **+**：虚线边缘，无填充，一个 16 的加号，颜色为弱化的文字颜色；指针悬停时为文字颜色。它不是单选按钮之一（它是一种尚待创建的颜色），所以在行中所在的位置有自己的 Tab 停靠点。\n- 在任何状态下，尺寸和位置都不变。填充在 0.15s 内淡入；在要求减少动态效果时则立即切换。"
+      },
+      "pt": {
+        "title": "Seus Estados",
+        "text": "- **Repouso**: o ponto, com borda de 1 na cor de borda dos controles. Sem anel.\n- **Sob o ponteiro**: um anel de 2 na cor de borda dos controles e o preenchimento de hover de linha atrás do ponto (`--nv-row-hover`).\n- **Pressionado**: o anel na cor do texto e o preenchimento mais forte (`--nv-row-pressed`).\n- **Escolhido**: o anel na cor de destaque e o tique. Mantém os dois sob o ponteiro e quando pressionado.\n- **Foco do teclado**: o anel de foco do NURVUS, 2 para fora dos 32, em um ponto ou no +. Nunca em um clique.\n- **O +**: uma borda tracejada, sem preenchimento, um sinal de mais de 16 na cor de texto suave; a cor do texto sob o ponteiro. Não é um dos rádios (é uma cor ainda a ser criada), então tem sua própria parada de Tab, no lugar em que fica na fileira.\n- Nada muda de tamanho nem de lugar em nenhum deles. Os preenchimentos aparecem gradualmente em 0,15s; quando se pede menos movimento, mudam na hora."
+      }
+    },
+    "Its Sizes": {
+      "en": "- **Dot 24**, round, the colour edged **1** in the control edge (`--nv-border-strong`, 3:1 on the page and on a card), so a white dot shows on a white card.\n- **Ring 2** in the accent, **2 clear** of the dot: the dot, the gap and the ring make **32**, the target to press. Under the pointer the ring shows in the control edge, to say it can be chosen.\n- **Tick 16**, in the middle of the dot.\n- **4 between** the 32 targets, so the dots are 12 apart. Targets that touch would put the dots 8 apart; 4 more keeps the keyboard's focus ring, 2 outside the 32, from covering the next dot.\n- **32 on a phone too**, not Apple's 44: WCAG's 24 is met with room, and a row of dots stays short. Six of them take 212, so a note's colours fit beside its other tools on a 393-wide phone. Nothing changes size or moves on hover, press or choice.",
+      "ja": {
+        "title": "サイズ",
+        "text": "- **ドット 24**、円形で、色にはコントロールの縁の色（`--nv-border-strong`、ページ上とカード上で 3:1）で **1** の縁取りがあるので、白いドットも白いカードの上で見えます。\n- **リング 2**、アクセントカラーで、ドットから **2 離れています**。ドット、すき間、リングを合わせて **32** になり、これが押せる範囲です。ポインターの下では、選べることを示すために、リングがコントロールの縁の色で表示されます。\n- **チェックマーク 16**、ドットの中央に置きます。\n- 32 のターゲットの**間は 4** なので、ドット同士は 12 離れます。ターゲットが接するとドット同士は 8 になりますが、4 を足すことで、32 の 2 外側にあるキーボードのフォーカスリングが隣のドットに重なりません。\n- **スマートフォンでも 32** で、Apple の 44 ではありません。WCAG の 24 は余裕をもって満たしており、ドットの列が短く保たれます。6 つで 212 なので、393 幅のスマートフォンでもノートの色がほかのツールの横に収まります。ホバー、押下、選択のいずれでも、サイズや位置は変わりません。"
+      },
+      "tr": {
+        "title": "Boyutları",
+        "text": "- **Nokta 24**, yuvarlak; renk, denetim kenarı renginde (`--nv-border-strong`, sayfada ve bir kartta 3:1) **1**'lik kenarla çevrilidir, böylece beyaz bir nokta beyaz bir kartta görünür.\n- **Halka 2**, vurgu renginde, noktadan **2 açıkta**: nokta, boşluk ve halka birlikte **32** eder; basılacak hedef budur. İşaretçinin altında halka, seçilebileceğini söylemek için denetim kenarı renginde görünür.\n- **Onay işareti 16**, noktanın ortasında.\n- 32'lik hedefler **arasında 4**, böylece noktalar birbirinden 12 uzaktadır. Birbirine değen hedefler noktaları 8 arayla koyardı; 4 fazlası, 32'nin 2 dışındaki klavye odak halkasının yandaki noktayı örtmesini önler.\n- **Telefonda da 32**, Apple'ın 44'ü değil: WCAG'nin 24'ü rahatça karşılanır ve bir sıra nokta kısa kalır. Altısı 212 tutar, böylece bir notun renkleri 393 genişliğindeki bir telefonda öteki araçlarının yanına sığar. Üzerine gelindiğinde, basıldığında ya da seçildiğinde hiçbir şey boyut ya da yer değiştirmez."
+      },
+      "ru": {
+        "title": "Размеры",
+        "text": "- **Точка 24**, круглая, цвет обведён краем **1** цвета края элементов управления (`--nv-border-strong`, 3:1 на странице и на карточке), поэтому белая точка видна на белой карточке.\n- **Кольцо 2** акцентного цвета, **в 2** от точки: точка, зазор и кольцо вместе дают **32** — область нажатия. Под указателем кольцо показывается цветом края элементов управления, чтобы было видно, что точку можно выбрать.\n- **Галочка 16**, в середине точки.\n- **4 между** областями по 32, так что между точками 12. Если бы области соприкасались, между точками было бы 8; ещё 4 не дают кольцу фокуса с клавиатуры, в 2 снаружи от 32, закрыть соседнюю точку.\n- **32 и на телефоне**, а не 44, как у Apple: требование WCAG в 24 выполнено с запасом, а ряд точек остаётся коротким. Шесть точек занимают 212, так что цвета заметки помещаются рядом с другими её инструментами на телефоне шириной 393. При наведении, нажатии или выборе ничего не меняет размер и не сдвигается."
+      },
+      "zh": {
+        "title": "它的尺寸",
+        "text": "- **圆点 24**，圆形，颜色带有 **1** 的描边，用控件边缘色（`--nv-border-strong`，在页面和卡片上为 3:1），所以白色圆点在白色卡片上也看得见。\n- **圆环 2**，强调色，与圆点**相距 2**：圆点、间隙和圆环合计 **32**，即可按的目标区域。指针悬停时，圆环以控件边缘色显示，表示它可以选择。\n- **对勾 16**，位于圆点中央。\n- 各个 32 的目标之间**相隔 4**，所以圆点之间相距 12。目标相互贴紧的话，圆点之间只有 8；多出的 4 让位于 32 之外 2 处的键盘焦点环不会盖住旁边的圆点。\n- **在手机上也是 32**，而不是 Apple 的 44：WCAG 的 24 绰绰有余，一排圆点也保持得短。六个圆点占 212，所以在 393 宽的手机上，便签的颜色可以与其他工具并排放下。悬停、按下或选中时，尺寸和位置都不变。"
+      },
+      "pt": {
+        "title": "Seus Tamanhos",
+        "text": "- **Ponto de 24**, redondo, a cor com borda de **1** na cor de borda dos controles (`--nv-border-strong`, 3:1 na página e em um cartão), para que um ponto branco apareça em um cartão branco.\n- **Anel de 2** na cor de destaque, **a 2 de distância** do ponto: o ponto, o vão e o anel somam **32**, o alvo para pressionar. Sob o ponteiro, o anel aparece na cor de borda dos controles, para dizer que pode ser escolhido.\n- **Tique de 16**, no meio do ponto.\n- **4 entre** os alvos de 32, de modo que os pontos ficam a 12 um do outro. Alvos encostados deixariam os pontos a 8; 4 a mais impedem que o anel de foco do teclado, 2 para fora dos 32, cubra o ponto seguinte.\n- **32 no celular também**, não os 44 da Apple: os 24 das WCAG são atendidos com folga, e uma fileira de pontos continua curta. Seis deles ocupam 212, então as cores de uma nota cabem ao lado das outras ferramentas dela em um celular de 393 de largura. Nada muda de tamanho nem se move ao passar o ponteiro, pressionar ou escolher."
+      }
+    },
+    "Keys and Screen Readers": {
+      "en": "A radio group (the WAI-ARIA pattern), named by `label`: each dot is a radio named by its colour's name (\"Sun, radio button, checked, 2 of 6\"), and the name is its tooltip too. It is one Tab stop, on the chosen dot. ← and ↑ go back, → and ↓ go on (round from the last to the first), Home and End go to the first and the last; the choice follows the keys, as radio buttons do. Space or a click chooses. The remembered colors are radios in the same group, after the named ones; the + is a color field named \"Custom color\" (`customLabel`), reached with Tab, opened with Space or Enter.\n\nOn a phone (`@nurvus/native`, the same props but the +: it draws the remembered colors, and a chooser for the phone is to come): a screen reader moves from dot to dot and a double tap chooses; there are no arrow keys to take.",
+      "ja": {
+        "title": "キーとスクリーンリーダー",
+        "text": "ラジオグループ（WAI-ARIA のパターン）で、`label` が名前になります。各ドットは色の名前を持つラジオで（「Sun, radio button, checked, 2 of 6」）、その名前はツールチップにもなります。Tab の停止位置は 1 つで、選ばれたドットにあります。← と ↑ で戻り、→ と ↓ で進み（最後から最初へ回ります）、Home と End で最初と最後に移動します。ラジオボタンと同じく、選択はキーに従います。Space またはクリックで選びます。記憶された色は同じグループのラジオで、名前付きの色の後に並びます。+ は「Custom color」（`customLabel`）という名前のカラーフィールドで、Tab で移動し、Space または Enter で開きます。\n\nスマートフォンでは（`@nurvus/native`。prop は + を除いて同じです。記憶された色は描画し、スマートフォン用のピッカーは今後対応します）、スクリーンリーダーはドットからドットへ移動し、ダブルタップで選びます。使える矢印キーはありません。"
+      },
+      "tr": {
+        "title": "Tuşlar ve Ekran Okuyucular",
+        "text": "`label` ile adlandırılan bir radyo grubu (WAI-ARIA kalıbı): her nokta, renginin adıyla adlandırılmış bir radyo düğmesidir (\"Sun, radio button, checked, 2 of 6\") ve bu ad aynı zamanda ipucu balonudur. Seçili noktada tek bir Tab durağıdır. ← ve ↑ geri gider, → ve ↓ ileri gider (sondan başa döner), Home ve End ilke ve sona gider; radyo düğmelerinde olduğu gibi seçim tuşları izler. Space ya da bir tıklama seçer. Hatırlanan renkler aynı gruptaki radyo düğmeleridir, adlandırılmışlardan sonra gelir; + ise \"Custom color\" (`customLabel`) adlı bir renk alanıdır: Tab ile ulaşılır, Space ya da Enter ile açılır.\n\nTelefonda (`@nurvus/native`; + dışında aynı prop'lar: hatırlanan renkleri çizer, telefon için bir seçici ise ileride gelecek): ekran okuyucu noktadan noktaya geçer ve çift dokunuş seçer; kullanılacak ok tuşu yoktur."
+      },
+      "ru": {
+        "title": "Клавиши и программы чтения с экрана",
+        "text": "Группа радиокнопок (паттерн WAI-ARIA), названная через `label`: каждая точка — радиокнопка, названная именем своего цвета («Sun, radio button, checked, 2 of 6»), и это же имя служит ей всплывающей подсказкой. Это одна остановка Tab — на выбранной точке. ← и ↑ идут назад, → и ↓ — вперёд (с последней по кругу на первую), Home и End — к первой и последней; выбор следует за клавишами, как у радиокнопок. Space или щелчок выбирает. Запомненные цвета — радиокнопки той же группы, после именованных; + — это поле цвета с названием «Custom color» (`customLabel`), до него доходят клавишей Tab, открывают клавишей Space или Enter.\n\nНа телефоне (`@nurvus/native`, те же prop, кроме +: он рисует запомненные цвета, а окно выбора цвета для телефона появится позже): программа чтения с экрана переходит от точки к точке, а двойное касание выбирает; клавиш со стрелками там нет."
+      },
+      "zh": {
+        "title": "按键与屏幕阅读器",
+        "text": "一个单选组（WAI-ARIA 模式），由 `label` 命名：每个圆点是一个以其颜色名称命名的单选按钮（“Sun, radio button, checked, 2 of 6”），这个名称同时也是它的工具提示。它只有一个 Tab 停靠点，位于选中的圆点上。← 和 ↑ 后退，→ 和 ↓ 前进（从最后一个绕回第一个），Home 和 End 跳到第一个和最后一个；与单选按钮一样，选择跟随按键移动。Space 或点击即可选定。记住的颜色是同一组中的单选按钮，排在具名颜色之后；+ 是一个名为“Custom color”（`customLabel`）的颜色字段，用 Tab 到达，用 Space 或 Enter 打开。\n\n在手机上（`@nurvus/native`，除 + 以外 prop 相同：它会绘制记住的颜色，手机用的选择器日后提供）：屏幕阅读器在圆点之间逐个移动，双击选定；没有方向键可用。"
+      },
+      "pt": {
+        "title": "Teclas e Leitores de Tela",
+        "text": "Um grupo de rádio (o padrão do WAI-ARIA), nomeado por `label`: cada ponto é um rádio com o nome da sua cor (\"Sun, radio button, checked, 2 of 6\"), e o nome também é o seu tooltip. É uma única parada de Tab, no ponto escolhido. ← e ↑ voltam, → e ↓ avançam (do último dá a volta para o primeiro), Home e End vão para o primeiro e o último; a escolha acompanha as teclas, como nos botões de rádio. Space ou um clique escolhe. As cores lembradas são rádios do mesmo grupo, depois das nomeadas; o + é um campo de cor chamado \"Custom color\" (`customLabel`), alcançado com Tab, aberto com Space ou Enter.\n\nEm um celular (`@nurvus/native`, as mesmas props exceto o +: ele desenha as cores lembradas, e um seletor para o celular ainda está por vir): um leitor de tela passa de ponto em ponto e um toque duplo escolhe; não há setas para usar."
+      }
+    }
+  }
+}

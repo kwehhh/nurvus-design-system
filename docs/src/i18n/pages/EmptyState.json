@@ -1,0 +1,73 @@
+{
+  "description": {
+    "en": "What a list, a table or a search shows when there is nothing in it: what is missing, why, and the one thing to do about it. Spaced by relationship: the icon 16 above the title, the words 8 under it, the action 16 under those, all inside a 32 frame.",
+    "ja": {
+      "lede": "リスト、表、検索に何もないときに表示するものです。何がないのか、なぜないのか、そしてそれに対してできる 1 つのことを伝えます。",
+      "rest": "間隔は関係の近さで決まります。アイコンはタイトルの 16 上、説明の言葉はタイトルの 8 下、アクションはその 16 下にあり、すべてが 32 の枠の内側に入ります。"
+    },
+    "tr": {
+      "lede": "Bir listenin, bir tablonun ya da bir aramanın içinde hiçbir şey olmadığında gösterdiği şey: neyin eksik olduğu, neden eksik olduğu ve bu konuda yapılacak tek şey.",
+      "rest": "Aralıklar ilişkiye göre verilir: simge başlığın 16 üstünde, sözcükler 8 altında, eylem de onların 16 altında; hepsi 32'lik bir çerçevenin içinde."
+    },
+    "ru": {
+      "lede": "То, что показывает список, таблица или поиск, когда в них ничего нет: чего не хватает, почему и что с этим можно сделать — одно действие.",
+      "rest": "Отступы заданы по связи между частями: иконка на 16 выше заголовка, слова на 8 ниже него, действие на 16 ниже слов, и всё это внутри рамки 32."
+    },
+    "zh": {
+      "lede": "列表、表格或搜索中没有任何内容时显示的东西：缺少什么、为什么，以及对此可以做的那一件事。",
+      "rest": "间距按关系远近来定：图标在标题上方 16，说明文字在标题下方 8，操作在文字下方 16，全部位于 32 的边框之内。"
+    },
+    "pt": {
+      "lede": "O que uma lista, uma tabela ou uma busca mostra quando não há nada nela: o que está faltando, por quê, e a única coisa a fazer a respeito.",
+      "rest": "O espaçamento segue a relação entre as partes: o ícone 16 acima do título, as palavras 8 abaixo dele, a ação 16 abaixo delas, tudo dentro de uma moldura de 32."
+    }
+  },
+  "sections": {
+    "Nothing Yet": {
+      "en": "",
+      "ja": {
+        "title": "まだ何もないとき",
+        "text": ""
+      },
+      "tr": {
+        "title": "Henüz Bir Şey Yok",
+        "text": ""
+      },
+      "ru": {
+        "title": "Пока ничего нет",
+        "text": ""
+      },
+      "zh": {
+        "title": "尚无内容",
+        "text": ""
+      },
+      "pt": {
+        "title": "Nada Ainda",
+        "text": ""
+      }
+    },
+    "Nothing Matches": {
+      "en": "",
+      "ja": {
+        "title": "一致するものがないとき",
+        "text": ""
+      },
+      "tr": {
+        "title": "Eşleşen Bir Şey Yok",
+        "text": ""
+      },
+      "ru": {
+        "title": "Ничего не найдено",
+        "text": ""
+      },
+      "zh": {
+        "title": "没有匹配项",
+        "text": ""
+      },
+      "pt": {
+        "title": "Nada Corresponde",
+        "text": ""
+      }
+    }
+  }
+}

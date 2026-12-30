@@ -1,0 +1,73 @@
+{
+  "description": {
+    "en": "A real checkbox, drawn: the whole row (box and words) is one `<label>`, so a click anywhere on it ticks the box, and on a touch screen the row is 44 tall. Space ticks it from the keyboard. Any other prop goes on the `<input>`.",
+    "ja": {
+      "lede": "描画された、本物のチェックボックスです。行全体（ボックスと文字）が 1 つの `<label>` なので、行のどこをクリックしてもチェックが入り、タッチスクリーンでは行の高さが 44 になります。",
+      "rest": "キーボードでは Space でチェックを入れます。それ以外の prop は `<input>` に渡されます。"
+    },
+    "tr": {
+      "lede": "Çizilmiş, gerçek bir onay kutusu: satırın tamamı (kutu ve sözcükler) tek bir `<label>` öğesidir, bu yüzden üzerinde herhangi bir yere tıklamak kutuyu işaretler; dokunmatik ekranda satır 44 yüksekliğindedir.",
+      "rest": "Klavyeden Space ile işaretlenir. Diğer tüm prop'lar `<input>` öğesine gider."
+    },
+    "ru": {
+      "lede": "Настоящий флажок, нарисованный заново: вся строка (квадрат и слова) — это один `<label>`, поэтому щелчок в любом её месте ставит флажок, а на сенсорном экране высота строки — 44.",
+      "rest": "С клавиатуры его ставит Space. Любой другой prop передаётся в `<input>`."
+    },
+    "zh": {
+      "lede": "一个真正的复选框，只是自行绘制：整行（方框和文字）是一个 `<label>`，因此点击行内任意位置都会勾选方框，在触摸屏上该行高 44。",
+      "rest": "用键盘时按 Space 勾选。其他任何 prop 都会传给 `<input>`。"
+    },
+    "pt": {
+      "lede": "Uma caixa de seleção de verdade, desenhada: a linha inteira (caixa e palavras) é um único `<label>`, então um clique em qualquer ponto dela marca a caixa, e em uma tela sensível ao toque a linha tem 44 de altura.",
+      "rest": "Space marca a caixa pelo teclado. Qualquer outra prop vai para o `<input>`."
+    }
+  },
+  "sections": {
+    "With a Hint": {
+      "en": "For a yes or no that takes effect when the form is sent (\"I agree\", \"Email me a copy\"). For something that takes effect at once, a [Switch](#/Components/Switch) is clearer; for one choice from a few, a [ButtonGroup](#/Components/ButtonGroup) or a [Select](#/Components/Select).",
+      "ja": {
+        "title": "ヒント付き",
+        "text": "フォームを送信したときに有効になる、はい・いいえの選択に使います（「I agree」「Email me a copy」）。すぐに有効になるものには [Switch](#/Components/Switch) のほうがわかりやすく、いくつかの中から 1 つを選ぶ場合は [ButtonGroup](#/Components/ButtonGroup) または [Select](#/Components/Select) を使います。"
+      },
+      "tr": {
+        "title": "İpucuyla",
+        "text": "Form gönderildiğinde geçerli olan bir evet ya da hayır için (\"I agree\", \"Email me a copy\"). Hemen geçerli olan bir şey için [Switch](#/Components/Switch) daha açıktır; birkaç seçenekten biri için [ButtonGroup](#/Components/ButtonGroup) ya da [Select](#/Components/Select)."
+      },
+      "ru": {
+        "title": "С подсказкой",
+        "text": "Для ответа «да» или «нет», который вступает в силу при отправке формы («I agree», «Email me a copy»). Для того, что вступает в силу сразу, понятнее [Switch](#/Components/Switch); для одного варианта из нескольких — [ButtonGroup](#/Components/ButtonGroup) или [Select](#/Components/Select)."
+      },
+      "zh": {
+        "title": "带提示",
+        "text": "用于在表单提交时才生效的是或否（“I agree”“Email me a copy”）。对于立即生效的内容，[Switch](#/Components/Switch) 更清楚；从少数几项中选一项，则用 [ButtonGroup](#/Components/ButtonGroup) 或 [Select](#/Components/Select)。"
+      },
+      "pt": {
+        "title": "Com uma Dica",
+        "text": "Para um sim ou não que passa a valer quando o formulário é enviado (\"I agree\", \"Email me a copy\"). Para algo que passa a valer na hora, um [Switch](#/Components/Switch) é mais claro; para uma escolha entre poucas, um [ButtonGroup](#/Components/ButtonGroup) ou um [Select](#/Components/Select)."
+      }
+    },
+    "See-Through": {
+      "en": "`seeThrough` draws no fill in the box while it is off, so what it sits on shows through: a Panel's grey here (the boxes in the first example hold the page's colour), a coloured note in WordMe.sh. Its edge takes a tenth of the text colour, as the ground meets it directly (border-strong alone is under 3:1 on a Panel in Nether); the tick and the fill once ticked stay as they are. On a ground of your own, check the edge clears 3:1 against it. Left out, the box takes the page's colour, so it reads as a box on any ground.",
+      "ja": {
+        "title": "透過",
+        "text": "`seeThrough` を指定すると、オフの間はボックスに塗りを描かないので、下にあるものが透けて見えます。ここでは Panel のグレー（最初の例のボックスはページの色を保っています）、WordMe.sh では色付きのノートです。下地が縁に直接接するため、縁には文字色が 10 分の 1 加わります（border-strong だけでは、Nether の Panel 上で 3:1 に届きません）。チェックマークと、チェック後の塗りはそのままです。独自の下地の上では、縁がその下地に対して 3:1 を満たすことを確認してください。指定しない場合、ボックスはページの色になるので、どんな下地の上でもボックスとして読み取れます。"
+      },
+      "tr": {
+        "title": "Saydam",
+        "text": "`seeThrough`, kapalıyken kutuya dolgu çizmez; böylece üzerinde durduğu şey arkasından görünür: burada bir Panel'in grisi (ilk örnekteki kutular sayfanın rengini taşır), WordMe.sh'te renkli bir not. Zemin ona doğrudan değdiği için kenarı yazı renginin onda birini alır (border-strong tek başına Nether'de bir Panel üzerinde 3:1'in altındadır); onay işareti ve işaretlendikten sonraki dolgu olduğu gibi kalır. Kendi zemininizde, kenarın ona karşı 3:1'i geçtiğini denetleyin. Verilmezse kutu sayfanın rengini alır, böylece her zeminde bir kutu olarak okunur."
+      },
+      "ru": {
+        "title": "Прозрачный",
+        "text": "`seeThrough` не рисует заливку в квадрате, пока флажок снят, поэтому сквозь него видно то, на чём он лежит: здесь это серый цвет Panel (квадраты в первом примере сохраняют цвет страницы), в WordMe.sh — цветная заметка. Его край получает десятую часть цвета текста, так как фон подходит к нему вплотную (один border-strong даёт меньше 3:1 на Panel в теме Nether); галочка и заливка поставленного флажка остаются прежними. На собственном фоне проверьте, что край даёт по отношению к нему больше 3:1. Без этого prop квадрат берёт цвет страницы, поэтому читается как квадрат на любом фоне."
+      },
+      "zh": {
+        "title": "透底",
+        "text": "`seeThrough` 在未勾选时不为方框绘制填充，因此它下面的内容会透出来：这里是 Panel 的灰色（第一个示例中的方框保持页面的颜色），在 WordMe.sh 中是一张彩色便签。由于底色直接与它的边缘相接，边缘会带上十分之一的文字颜色（单用 border-strong，在 Nether 的 Panel 上不足 3:1）；勾号和勾选后的填充保持不变。在你自己的底色上，请检查边缘与它的对比度超过 3:1。不指定时，方框采用页面的颜色，因此在任何底色上都能看出是一个方框。"
+      },
+      "pt": {
+        "title": "Transparente",
+        "text": "`seeThrough` não desenha preenchimento na caixa enquanto ela está desmarcada, então o que está por baixo aparece através dela: aqui o cinza de um Panel (as caixas do primeiro exemplo mantêm a cor da página), no WordMe.sh uma nota colorida. A borda recebe um décimo da cor do texto, já que o fundo encosta diretamente nela (border-strong sozinho fica abaixo de 3:1 em um Panel no Nether); a marca e o preenchimento depois de marcada ficam como estão. Em um fundo seu, verifique se a borda passa de 3:1 em relação a ele. Sem a prop, a caixa usa a cor da página, então é lida como uma caixa em qualquer fundo."
+      }
+    }
+  }
+}

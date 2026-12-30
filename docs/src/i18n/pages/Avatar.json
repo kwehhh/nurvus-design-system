@@ -1,0 +1,50 @@
+{
+  "description": {
+    "en": "A person: their photo in a circle, or their initials when there is none, so two people with one first name can still be told apart. Decorative unless `labelled`: the name is usually written beside it.",
+    "ja": {
+      "lede": "人を表します。円の中に写真を、写真がないときはイニシャルを表示するので、同じ名前の 2 人でも見分けられます。",
+      "rest": "`labelled` を付けない限り装飾扱いです。名前はたいてい横に書かれているからです。"
+    },
+    "tr": {
+      "lede": "Bir kişi: bir dairenin içinde fotoğrafı ya da fotoğraf yoksa adının baş harfleri; böylece aynı ada sahip iki kişi yine de ayırt edilebilir.",
+      "rest": "`labelled` verilmedikçe dekoratiftir: ad çoğunlukla yanında yazılıdır."
+    },
+    "ru": {
+      "lede": "Человек: его фото в круге или инициалы, когда фото нет, чтобы двух людей с одним именем всё равно можно было различить.",
+      "rest": "Декоративен, если не задан `labelled`: имя обычно написано рядом."
+    },
+    "zh": {
+      "lede": "一个人：圆形中的照片，没有照片时显示姓名首字母，这样两个同名的人也能区分开。",
+      "rest": "除非设置 `labelled`，否则它只是装饰：名字通常就写在旁边。"
+    },
+    "pt": {
+      "lede": "Uma pessoa: a foto dela em um círculo, ou as iniciais quando não há foto, para que duas pessoas com o mesmo primeiro nome ainda possam ser distinguidas.",
+      "rest": "Decorativo, a menos que seja `labelled`: o nome geralmente está escrito ao lado."
+    }
+  },
+  "sections": {
+    "Beside a Name": {
+      "en": "So two people called Dana can be told apart. When there is no photo, or it fails to load, the initials show: the first and last word of the name.",
+      "ja": {
+        "title": "名前の横に",
+        "text": "Dana という名前の 2 人を見分けられるようにします。写真がないとき、または読み込みに失敗したときは、イニシャルが表示されます。名前の最初と最後の単語の頭文字です。"
+      },
+      "tr": {
+        "title": "Bir Adın Yanında",
+        "text": "Böylece Dana adlı iki kişi ayırt edilebilir. Fotoğraf yoksa ya da yüklenemezse baş harfler görünür: adın ilk ve son sözcüğünün baş harfleri."
+      },
+      "ru": {
+        "title": "Рядом с именем",
+        "text": "Чтобы двух людей по имени Dana можно было различить. Когда фото нет или оно не загрузилось, показываются инициалы: первые буквы первого и последнего слова имени."
+      },
+      "zh": {
+        "title": "在名字旁边",
+        "text": "这样两个都叫 Dana 的人就能区分开。没有照片或照片加载失败时，显示首字母：取名字的第一个词和最后一个词的首字母。"
+      },
+      "pt": {
+        "title": "Ao Lado de um Nome",
+        "text": "Para que duas pessoas chamadas Dana possam ser distinguidas. Quando não há foto, ou ela não carrega, aparecem as iniciais: a da primeira e a da última palavra do nome."
+      }
+    }
+  }
+}

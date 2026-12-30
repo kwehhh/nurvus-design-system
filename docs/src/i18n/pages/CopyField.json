@@ -1,0 +1,73 @@
+{
+  "description": {
+    "en": "Something to copy, in a read-only field with the copy button inside its right end: a link to send, a code, an address. One press copies all of it; the button's icon turns to a check and its name to Copied for 1.5 seconds, and screen readers hear \"Copied\". The words can still be selected by hand. It holds a TextField (read-only, with its action), so it takes a TextField's label, hint and size.",
+    "ja": {
+      "lede": "コピーするためのものを、読み取り専用のフィールドに入れ、その右端の内側にコピーボタンを置きます。送るリンク、コード、アドレスなどです。",
+      "rest": "1 回押すと全体がコピーされます。ボタンのアイコンが 1.5 秒間チェックマークに変わり、名前は Copied になり、スクリーンリーダーには「Copied」と伝わります。文字は手で選択することもできます。中身は TextField（読み取り専用で、アクション付き）なので、TextField のラベル、ヒント、サイズを受け取ります。"
+    },
+    "tr": {
+      "lede": "Kopyalanacak bir şey; sağ ucunun içinde kopyalama düğmesi olan salt okunur bir alanda: gönderilecek bir bağlantı, bir kod, bir adres.",
+      "rest": "Tek basış tamamını kopyalar; düğmenin simgesi 1,5 saniyeliğine bir onay işaretine, adı da Copied'e döner ve ekran okuyucular \"Copied\" duyar. Sözcükler yine de elle seçilebilir. İçinde bir TextField vardır (salt okunur, eylemiyle birlikte), bu yüzden TextField'ın etiketini, ipucunu ve boyutunu alır."
+    },
+    "ru": {
+      "lede": "То, что нужно скопировать, в поле только для чтения с кнопкой копирования внутри его правого края: ссылка для отправки, код, адрес.",
+      "rest": "Одно нажатие копирует всё целиком; значок кнопки на 1,5 секунды превращается в галочку, а её название — в Copied, и программы чтения с экрана слышат «Copied». Слова по-прежнему можно выделить вручную. Внутри него TextField (только для чтения, со своим действием), поэтому он принимает метку, подсказку и размер TextField."
+    },
+    "zh": {
+      "lede": "需要复制的内容，放在一个只读字段里，复制按钮位于字段右端内侧：要发送的链接、代码、地址。",
+      "rest": "按一下即可复制全部内容；按钮的图标变为对勾、名称变为 Copied，持续 1.5 秒，屏幕阅读器会读出“Copied”。文字仍然可以手动选择。它内部是一个 TextField（只读，带有其操作按钮），因此可以使用 TextField 的标签、提示和尺寸。"
+    },
+    "pt": {
+      "lede": "Algo para copiar, em um campo somente leitura com o botão de copiar dentro da extremidade direita: um link para enviar, um código, um endereço.",
+      "rest": "Um toque copia tudo; o ícone do botão vira uma marca de confirmação e o nome vira Copied por 1,5 segundo, e os leitores de tela ouvem \"Copied\". As palavras ainda podem ser selecionadas à mão. Ele contém um TextField (somente leitura, com sua ação), então aceita o rótulo, a dica e o tamanho de um TextField."
+    }
+  },
+  "sections": {
+    "A Link to Send": {
+      "en": "Press the button: its icon turns to a check and its name to Copied for 1.5 seconds, then back. The words can still be selected by hand. `onCopy` is for the app's own part: a toast, a count.",
+      "ja": {
+        "title": "送るリンク",
+        "text": "ボタンを押すと、アイコンが 1.5 秒間チェックマークに、名前が Copied に変わり、その後元に戻ります。文字は手で選択することもできます。`onCopy` はアプリ側の処理のためのものです。トーストや回数の記録などです。"
+      },
+      "tr": {
+        "title": "Gönderilecek Bir Bağlantı",
+        "text": "Düğmeye basın: simgesi 1,5 saniyeliğine bir onay işaretine, adı da Copied'e döner, sonra eski hâline gelir. Sözcükler yine de elle seçilebilir. `onCopy` uygulamanın kendi payı içindir: bir toast, bir sayaç."
+      },
+      "ru": {
+        "title": "Ссылка для отправки",
+        "text": "Нажмите кнопку: её значок на 1,5 секунды превращается в галочку, а название — в Copied, затем всё возвращается. Слова по-прежнему можно выделить вручную. `onCopy` — для того, что делает само приложение: тост, счётчик."
+      },
+      "zh": {
+        "title": "要发送的链接",
+        "text": "按下按钮：它的图标变为对勾、名称变为 Copied，持续 1.5 秒后恢复。文字仍然可以手动选择。`onCopy` 留给应用自己的部分：一条 toast、一次计数。"
+      },
+      "pt": {
+        "title": "Um Link para Enviar",
+        "text": "Pressione o botão: o ícone vira uma marca de confirmação e o nome vira Copied por 1,5 segundo, depois voltam. As palavras ainda podem ser selecionadas à mão. `onCopy` é para a parte do próprio app: um toast, uma contagem."
+      }
+    },
+    "Sizes, and a Long Value": {
+      "en": "It is a [TextField](#/Components/TextField), so it takes its sizes (32, 40, 48: match the button beside it) and its width. A value longer than the field is cut at the button, never under it; the whole of it is copied.",
+      "ja": {
+        "title": "サイズと長い値",
+        "text": "これは [TextField](#/Components/TextField) なので、そのサイズ（32、40、48。横に置くボタンに合わせます）と幅を受け取ります。フィールドより長い値はボタンの手前で切られ、ボタンの下に入り込むことはありません。コピーされるのは値の全体です。"
+      },
+      "tr": {
+        "title": "Boyutlar ve Uzun Bir Değer",
+        "text": "Bu bir [TextField](#/Components/TextField) bileşenidir, bu yüzden onun boyutlarını (32, 40, 48: yanındaki düğmeyle eşleştirin) ve genişliğini alır. Alandan uzun bir değer düğmede kesilir, asla altına girmez; tamamı kopyalanır."
+      },
+      "ru": {
+        "title": "Размеры и длинное значение",
+        "text": "Это [TextField](#/Components/TextField), поэтому он принимает его размеры (32, 40, 48: подберите под кнопку рядом) и его ширину. Значение длиннее поля обрезается у кнопки и никогда не уходит под неё; копируется оно целиком."
+      },
+      "zh": {
+        "title": "尺寸与长值",
+        "text": "它是一个 [TextField](#/Components/TextField)，因此可以使用它的尺寸（32、40、48：与旁边的按钮保持一致）和宽度。比字段更长的值会在按钮处截断，绝不会伸到按钮下面；复制的是完整的值。"
+      },
+      "pt": {
+        "title": "Tamanhos e um Valor Longo",
+        "text": "Ele é um [TextField](#/Components/TextField), então aceita os tamanhos dele (32, 40, 48: combine com o botão ao lado) e a largura. Um valor mais longo que o campo é cortado no botão, nunca por baixo dele; o valor inteiro é copiado."
+      }
+    }
+  }
+}

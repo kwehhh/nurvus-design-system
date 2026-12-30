@@ -1,0 +1,119 @@
+{
+  "description": {
+    "en": "The sections of a long page, the one being read marked as you scroll. Its name (\"On this page\") is read to screen readers; `showTitle` draws it above the list as well. A rail runs down beside the rows from a dot to a dot (never lit), bending in and out with the nesting; that one row's name brightens and a short accent bar slides along the rail to beside it. Every row is a ghost button: no fill at rest, a wash under the pointer and a deeper one pressed; with keyboard focus, the accent ring over the accent at 10%. A long title wraps to a second line. Picking a row scrolls to the section, moves focus there and keeps that row lit until you scroll yourself. `progress` fills the rail down to where you are, `marker=\"dot\"` makes the marker a dot that rides the rail with the scrolling, and `counts` says how many rows a row has under it.",
+    "ja": {
+      "lede": "長いページのセクション一覧です。スクロールに合わせて、いま読んでいるセクションに印が付きます。",
+      "rest": "名前（\"On this page\"）はスクリーンリーダーに読み上げられ、`showTitle` を付けるとリストの上にも描かれます。行の横にはレールが点から点まで（点は光りません）縦に走り、入れ子に合わせて内側へ外側へと折れ曲がります。いま読んでいる行の名前が明るくなり、短いアクセントのバーがレールに沿ってその横まで滑ります。どの行も ghost ボタンです。通常は塗りがなく、ポインターを載せると薄い色面、押すとより濃い色面になり、キーボードフォーカスでは 10% のアクセントの上にアクセントのリングが付きます。長いタイトルは 2 行目に折り返されます。行を選ぶとそのセクションまでスクロールし、フォーカスをそこへ移し、自分でスクロールするまでその行を光らせたままにします。`progress` はいまいる位置までレールを塗り、`marker=\"dot\"` はマーカーを、スクロールとともにレールの上を動く点にし、`counts` は行の下にいくつ行があるかを示します。"
+    },
+    "tr": {
+      "lede": "Uzun bir sayfanın bölümleri; siz kaydırdıkça okunan bölüm işaretlenir.",
+      "rest": "Adı (\"On this page\") ekran okuyuculara okunur; `showTitle` onu listenin üstüne de çizer. Satırların yanında bir noktadan bir noktaya (noktalar hiç yanmaz) bir ray iner ve iç içeliğe göre içeri ve dışarı kıvrılır; okunan satırın adı parlar ve kısa bir vurgu çubuğu ray boyunca onun yanına kayar. Her satır bir ghost düğmedir: dururken dolgusu yoktur, imlecin altında hafif bir dolgu, basılıyken daha koyu bir dolgu alır; klavye odağında, %10 vurgu renginin üzerinde vurgu halkası görünür. Uzun bir başlık ikinci satıra geçer. Bir satırı seçmek o bölüme kaydırır, odağı oraya taşır ve siz kendiniz kaydırana kadar o satırı yanık tutar. `progress` rayı bulunduğunuz yere kadar doldurur, `marker=\"dot\"` işaretçiyi kaydırmayla birlikte ray üzerinde ilerleyen bir nokta yapar, `counts` ise bir satırın altında kaç satır olduğunu söyler."
+    },
+    "ru": {
+      "lede": "Разделы длинной страницы; тот, который сейчас читают, отмечается по мере прокрутки.",
+      "rest": "Его название (\"On this page\") зачитывается программами экранного доступа; `showTitle` ещё и рисует его над списком. Рядом со строками от точки до точки (точки никогда не подсвечиваются) идёт направляющая, которая изгибается внутрь и наружу вместе с вложенностью; название читаемой строки становится ярче, а короткая акцентная полоска скользит по направляющей и встаёт рядом с ним. Каждая строка — кнопка ghost: без заливки в покое, с лёгкой подсветкой под указателем и более плотной при нажатии; при фокусе с клавиатуры — акцентное кольцо поверх акцентного цвета в 10%. Длинный заголовок переносится на вторую строку. Выбор строки прокручивает к разделу, переносит туда фокус и держит эту строку подсвеченной, пока вы не прокрутите сами. `progress` заливает направляющую до того места, где вы находитесь, `marker=\"dot\"` делает маркер точкой, которая едет по направляющей вместе с прокруткой, а `counts` сообщает, сколько строк находится под строкой."
+    },
+    "zh": {
+      "lede": "长页面的各个章节，滚动时会标出正在阅读的那一节。",
+      "rest": "它的名称（\"On this page\"）会读给屏幕阅读器；`showTitle` 还会把它绘制在列表上方。各行旁边有一条轨道，从一个圆点延伸到另一个圆点（圆点从不点亮），随嵌套层级向内向外弯折；正在阅读的那一行名称变亮，一条短的强调色条沿轨道滑到它旁边。每一行都是一个 ghost 按钮：静止时没有填充，指针悬停时有一层底色，按下时更深；获得键盘焦点时，在 10% 的强调色之上显示强调色环。较长的标题会换到第二行。选择某一行会滚动到该章节，把焦点移到那里，并让该行保持点亮，直到你自己滚动。`progress` 把轨道填充到你所在的位置，`marker=\"dot\"` 把标记变成一个随滚动沿轨道移动的圆点，`counts` 则说明某一行下面有多少行。"
+    },
+    "pt": {
+      "lede": "As seções de uma página longa, com a que está sendo lida marcada conforme você rola.",
+      "rest": "Seu nome (\"On this page\") é lido para leitores de tela; `showTitle` também o desenha acima da lista. Um trilho desce ao lado das linhas, de um ponto a outro ponto (que nunca se acendem), dobrando para dentro e para fora conforme o aninhamento; o nome da linha que está sendo lida fica mais claro e uma barra curta de destaque desliza pelo trilho até ficar ao lado dele. Cada linha é um botão ghost: sem preenchimento em repouso, com um realce sob o ponteiro e outro mais forte ao ser pressionado; com foco do teclado, o anel de destaque sobre o destaque a 10%. Um título longo quebra para uma segunda linha. Escolher uma linha rola até a seção, move o foco para lá e mantém essa linha acesa até que você mesmo role. `progress` preenche o trilho até onde você está, `marker=\"dot\"` transforma o marcador em um ponto que percorre o trilho junto com a rolagem, e `counts` diz quantas linhas uma linha tem abaixo dela."
+    }
+  },
+  "sections": {
+    "Following the Scroll": {
+      "en": "Scroll the box on the left: the highlight follows, bending in and out with the levels. Click a row to jump.",
+      "ja": {
+        "title": "スクロールに追従",
+        "text": "左のボックスをスクロールしてみてください。ハイライトが追従し、階層に合わせて内側へ外側へと折れ曲がります。行をクリックするとジャンプします。"
+      },
+      "tr": {
+        "title": "Kaydırmayı İzleme",
+        "text": "Soldaki kutuyu kaydırın: vurgu izler, düzeylere göre içeri ve dışarı kıvrılır. Atlamak için bir satıra tıklayın."
+      },
+      "ru": {
+        "title": "Следование за прокруткой",
+        "text": "Прокрутите блок слева: подсветка следует за прокруткой, изгибаясь внутрь и наружу вместе с уровнями. Нажмите на строку, чтобы перейти."
+      },
+      "zh": {
+        "title": "跟随滚动",
+        "text": "滚动左边的框：高亮会跟随，并随层级向内向外弯折。点击某一行即可跳转。"
+      },
+      "pt": {
+        "title": "Acompanhando a Rolagem",
+        "text": "Role a caixa à esquerda: o realce acompanha, dobrando para dentro e para fora conforme os níveis. Clique em uma linha para saltar."
+      }
+    },
+    "Set by the Page": {
+      "en": "Set the section yourself with `current` (for a page that tracks it already, or a demo).",
+      "ja": {
+        "title": "ページ側で指定",
+        "text": "`current` でセクションを自分で指定します（すでに位置を追跡しているページや、デモ向け）。"
+      },
+      "tr": {
+        "title": "Sayfanın Belirlediği",
+        "text": "Bölümü `current` ile kendiniz belirleyin (onu zaten izleyen bir sayfa ya da bir demo için)."
+      },
+      "ru": {
+        "title": "Задаётся страницей",
+        "text": "Задайте раздел сами через `current` (для страницы, которая уже отслеживает его, или для демо)."
+      },
+      "zh": {
+        "title": "由页面指定",
+        "text": "用 `current` 自己指定章节（适用于已经在跟踪它的页面，或演示）。"
+      },
+      "pt": {
+        "title": "Definido pela Página",
+        "text": "Defina você mesmo a seção com `current` (para uma página que já a acompanha, ou para uma demonstração)."
+      }
+    },
+    "With Its Heading": {
+      "en": "`showTitle` draws the list's name above it.",
+      "ja": {
+        "title": "見出し付き",
+        "text": "`showTitle` はリストの名前をその上に描きます。"
+      },
+      "tr": {
+        "title": "Başlığıyla",
+        "text": "`showTitle` listenin adını üstüne çizer."
+      },
+      "ru": {
+        "title": "С заголовком",
+        "text": "`showTitle` рисует название списка над ним."
+      },
+      "zh": {
+        "title": "带标题",
+        "text": "`showTitle` 把列表的名称绘制在它上方。"
+      },
+      "pt": {
+        "title": "Com o Título",
+        "text": "`showTitle` desenha o nome da lista acima dela."
+      }
+    },
+    "Filling as You Read, a Dot and Counts": {
+      "en": "`progress` fills the rail from its start down to where you are. `marker=\"dot\"` makes the marker a dot that rides the rail with the scrolling, part of the way between two rows when you are part of the way through a section. Where the rail follows the scrolling (`progress`, `marker=\"dot\"`), its two end dots are the two ends of the way: at the very top of the page the marker sits on the first dot and comes down to the first row as the first section arrives, and at the very end it sits on the last dot. The first dot takes the fill's colour (it is part of what has been read), and the last is lit once the reading reaches it. `counts` puts a number after a row that has rows under it. Use them beside a long page read from top to bottom, where how far along matters; the plain bar is enough for a short list or one set by the page.",
+      "ja": {
+        "title": "読み進めると塗られるレール、点、件数",
+        "text": "`progress` は、レールを始点からいまいる位置まで塗ります。`marker=\"dot\"` はマーカーを、スクロールとともにレールの上を動く点にします。セクションの途中にいるときは、2 つの行の間の途中にあります。レールがスクロールに追従する場合（`progress`、`marker=\"dot\"`）、両端の 2 つの点は道のりの両端です。ページの一番上ではマーカーは最初の点の上にあり、最初のセクションが来ると最初の行まで下りてきます。一番最後では最後の点の上にあります。最初の点は塗りの色になり（すでに読んだ部分の一部だからです）、最後の点は読み進めてそこに届くと光ります。`counts` は、下に行を持つ行の後ろに数を置きます。上から下へ読む長いページの横で、どこまで進んだかが大事なときに使ってください。短いリストや、ページ側で指定するリストには、ただのバーで十分です。"
+      },
+      "tr": {
+        "title": "Okudukça Dolan Ray, Nokta ve Sayılar",
+        "text": "`progress` rayı başından bulunduğunuz yere kadar doldurur. `marker=\"dot\"` işaretçiyi kaydırmayla birlikte ray üzerinde ilerleyen bir nokta yapar; bir bölümün ortasındayken iki satırın arasında bir yerde durur. Rayın kaydırmayı izlediği durumlarda (`progress`, `marker=\"dot\"`) iki uç noktası yolun iki ucudur: sayfanın en başında işaretçi ilk noktanın üzerinde durur ve ilk bölüm geldikçe ilk satıra iner, en sonda ise son noktanın üzerinde durur. İlk nokta dolgunun rengini alır (okunmuş olanın bir parçasıdır), son nokta ise okuma ona ulaşınca yanar. `counts`, altında satırlar olan bir satırın ardına bir sayı koyar. Bunları, baştan sona okunan ve ne kadar ilerlendiğinin önemli olduğu uzun bir sayfanın yanında kullanın; kısa bir liste ya da sayfanın belirlediği bir liste için düz çubuk yeterlidir."
+      },
+      "ru": {
+        "title": "Заливка по мере чтения, точка и счётчики",
+        "text": "`progress` заливает направляющую от её начала до того места, где вы находитесь. `marker=\"dot\"` делает маркер точкой, которая едет по направляющей вместе с прокруткой и стоит на части пути между двумя строками, когда вы прошли часть раздела. Там, где направляющая следует за прокруткой (`progress`, `marker=\"dot\"`), две её концевые точки — это два конца пути: в самом верху страницы маркер стоит на первой точке и спускается к первой строке, когда подходит первый раздел, а в самом конце стоит на последней точке. Первая точка принимает цвет заливки (она часть уже прочитанного), а последняя загорается, когда чтение доходит до неё. `counts` ставит число после строки, под которой есть строки. Используйте их рядом с длинной страницей, которую читают сверху вниз и где важно, как далеко вы продвинулись; для короткого списка или списка, который задаёт страница, достаточно простой полоски."
+      },
+      "zh": {
+        "title": "随阅读填充、圆点与计数",
+        "text": "`progress` 把轨道从起点填充到你所在的位置。`marker=\"dot\"` 把标记变成一个随滚动沿轨道移动的圆点，当你读到某一节的中途时，它就停在两行之间的中途。在轨道跟随滚动的情况下（`progress`、`marker=\"dot\"`），它两端的圆点就是这段路程的两端：在页面最顶部，标记停在第一个圆点上，随着第一节到来而下移到第一行；在最末尾，它停在最后一个圆点上。第一个圆点采用填充的颜色（它属于已读的部分），最后一个圆点则在阅读到达它时点亮。`counts` 在下面还有行的那一行后面放一个数字。把它们用在从上到下阅读的长页面旁边，那里读到了哪里很重要；对于短列表或由页面指定的列表，普通的色条就够了。"
+      },
+      "pt": {
+        "title": "Preenchendo Conforme Você Lê, um Ponto e Contagens",
+        "text": "`progress` preenche o trilho do início até onde você está. `marker=\"dot\"` transforma o marcador em um ponto que percorre o trilho junto com a rolagem, ficando a meio caminho entre duas linhas quando você está no meio de uma seção. Onde o trilho acompanha a rolagem (`progress`, `marker=\"dot\"`), seus dois pontos das extremidades são as duas pontas do caminho: bem no topo da página o marcador fica no primeiro ponto e desce até a primeira linha quando a primeira seção chega, e bem no fim ele fica no último ponto. O primeiro ponto recebe a cor do preenchimento (ele faz parte do que já foi lido), e o último se acende quando a leitura chega a ele. `counts` coloca um número depois de uma linha que tem linhas abaixo dela. Use-os ao lado de uma página longa lida de cima a baixo, onde importa o quanto se avançou; a barra simples basta para uma lista curta ou uma definida pela página."
+      }
+    }
+  }
+}

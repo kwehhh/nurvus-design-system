@@ -1,0 +1,188 @@
+{
+  "description": {
+    "en": "Columns from a baseline, one for each key, as tall as its value: how many each day, a month or three at a glance (\"People per day\"). One series in the accent, so no legend; columns at most 24 wide, 4 round at the top, square on the baseline, 2 apart; hairline lines at whole numbers, a few labels under the columns. Every column says its number in words (a screen reader, and a tooltip under the pointer or the focus), and a table under the chart holds every number, so the tooltip only adds. The columns are a list named by `label` with one tab stop: ← → move along them, Home and End go to the ends.",
+    "ja": {
+      "lede": "基線から伸びる棒で、キーごとに 1 本、高さは値に応じます。1 日ごとの数を、1 か月でも 3 か月でもひと目で示します（「People per day」）。",
+      "rest": "系列はアクセントカラーの 1 つだけなので、凡例はありません。棒の幅は最大 24、上端は 4 の丸み、基線側は角のまま、間隔は 2 です。整数の位置に極細の線を引き、棒の下にはラベルを少しだけ置きます。どの棒も数値を言葉で伝え（スクリーンリーダー、およびポインターやフォーカスの下のツールチップ）、チャートの下の表にすべての数値があるので、ツールチップは補足にすぎません。棒は `label` を名前とするリストで、Tab の停止位置は 1 つです。← → で棒を移動し、Home と End で両端に移動します。"
+    },
+    "tr": {
+      "lede": "Bir taban çizgisinden yükselen sütunlar; her anahtar için bir tane, değeri kadar yüksek: her gün kaç tane, bir ya da üç ay tek bakışta (\"People per day\").",
+      "rest": "Vurgu renginde tek bir seri, bu yüzden gösterge yok; sütunlar en çok 24 genişliğinde, üstte 4 yuvarlak, taban çizgisinde köşeli, aralarında 2; tam sayılarda kıl inceliğinde çizgiler, sütunların altında birkaç etiket. Her sütun sayısını sözcüklerle söyler (bir ekran okuyucu ve işaretçinin ya da odağın altında bir ipucu balonu), grafiğin altındaki bir tablo da her sayıyı içerir, yani ipucu balonu yalnızca ek bilgidir. Sütunlar, `label` ile adlandırılan ve tek Tab durağı olan bir listedir: ← → sütunlar boyunca ilerler, Home ve End uçlara gider."
+    },
+    "ru": {
+      "lede": "Столбцы от базовой линии, по одному на каждый ключ, высотой в его значение: сколько за каждый день, месяц или три — с одного взгляда («People per day»).",
+      "rest": "Один ряд акцентного цвета, поэтому без легенды; столбцы шириной не больше 24, сверху скруглены на 4, у базовой линии прямые, в 2 друг от друга; волосяные линии на целых числах, несколько подписей под столбцами. Каждый столбец сообщает своё число словами (программе чтения с экрана и во всплывающей подсказке под указателем или фокусом), а таблица под диаграммой содержит все числа, так что подсказка только дополняет. Столбцы — это список, названный через `label`, с одной остановкой Tab: ← → перемещают по ним, Home и End переходят к краям."
+    },
+    "zh": {
+      "lede": "从基线向上的柱，每个键一根，高度等于它的值：每天有多少，一个月或三个月一目了然（“People per day”）。",
+      "rest": "只有一个强调色的系列，所以没有图例；柱宽最多 24，顶部圆角 4，基线一端为直角，彼此相隔 2；整数处有极细的线，柱下方有少量标签。每根柱都用文字说出它的数值（面向屏幕阅读器，以及指针或焦点下的工具提示），图表下方的表格包含所有数值，因此工具提示只是补充。这些柱是一个由 `label` 命名的列表，只有一个 Tab 停靠点：← → 在柱之间移动，Home 和 End 跳到两端。"
+    },
+    "pt": {
+      "lede": "Colunas a partir de uma linha de base, uma para cada chave, com a altura do seu valor: quantos por dia, um mês ou três de relance (\"People per day\").",
+      "rest": "Uma única série na cor de destaque, portanto sem legenda; colunas com no máximo 24 de largura, arredondadas em 4 no topo, retas na linha de base, a 2 uma da outra; linhas finíssimas nos números inteiros, alguns rótulos sob as colunas. Cada coluna diz o seu número em palavras (a um leitor de tela, e em um tooltip sob o ponteiro ou o foco), e uma tabela sob o gráfico contém todos os números, então o tooltip só acrescenta. As colunas são uma lista nomeada por `label` com uma única parada de Tab: ← → percorrem as colunas, Home e End vão para as pontas."
+    }
+  },
+  "sections": {
+    "People per Day": {
+      "en": "A chart with made-up numbers: 30 days, one column each, the number of people who came. `valueLabel` puts the number in words for the tooltip and a screen reader (\"3 people\"), `keyName` and `valueName` head the table's columns. Point at a column for its tooltip, or Tab to the chart and use ← → (Home and End for the ends); \"Show as a table\" opens every number.",
+      "ja": {
+        "title": "1 日あたりの人数",
+        "text": "架空の数値を使ったチャートです。30 日分、1 日 1 本で、来た人の数を示します。`valueLabel` はツールチップとスクリーンリーダーのために数値を言葉にし（「3 people」）、`keyName` と `valueName` は表の列見出しになります。棒にポインターを合わせるとツールチップが表示されます。または Tab でチャートに移動して ← → を使います（Home と End で両端へ）。「Show as a table」ですべての数値が開きます。"
+      },
+      "tr": {
+        "title": "Günlük Kişi Sayısı",
+        "text": "Uydurma sayılarla bir grafik: 30 gün, her biri için bir sütun, gelen kişi sayısı. `valueLabel` sayıyı ipucu balonu ve ekran okuyucu için sözcüklere döker (\"3 people\"), `keyName` ve `valueName` tablonun sütun başlıklarıdır. İpucu balonu için bir sütunun üzerine gelin ya da Tab ile grafiğe gidip ← → kullanın (uçlar için Home ve End); \"Show as a table\" bütün sayıları açar."
+      },
+      "ru": {
+        "title": "Людей в день",
+        "text": "Диаграмма с выдуманными числами: 30 дней, по столбцу на каждый, число пришедших людей. `valueLabel` записывает число словами для подсказки и программы чтения с экрана («3 people»), `keyName` и `valueName` — заголовки столбцов таблицы. Наведите указатель на столбец, чтобы увидеть подсказку, или перейдите к диаграмме клавишей Tab и пользуйтесь ← → (Home и End — к краям); «Show as a table» открывает все числа."
+      },
+      "zh": {
+        "title": "每天的人数",
+        "text": "一个使用虚构数字的图表：30 天，每天一根柱，表示到来的人数。`valueLabel` 把数值写成文字，供工具提示和屏幕阅读器使用（“3 people”），`keyName` 和 `valueName` 是表格各列的表头。把指针指向一根柱可查看它的工具提示，或用 Tab 移到图表上再使用 ← →（Home 和 End 跳到两端）；“Show as a table”会展开所有数值。"
+      },
+      "pt": {
+        "title": "Pessoas por Dia",
+        "text": "Um gráfico com números inventados: 30 dias, uma coluna para cada, o número de pessoas que vieram. `valueLabel` põe o número em palavras para o tooltip e para um leitor de tela (\"3 people\"), `keyName` e `valueName` são os cabeçalhos das colunas da tabela. Aponte para uma coluna para ver o tooltip, ou chegue ao gráfico com Tab e use ← → (Home e End para as pontas); \"Show as a table\" abre todos os números."
+      }
+    },
+    "A Week": {
+      "en": "Up to seven columns, each gets its label under it; more, the first, the middle and the last, so the labels never crowd.",
+      "ja": {
+        "title": "1 週間",
+        "text": "棒が 7 本までなら、それぞれの下にラベルが付きます。それより多いときは最初、中央、最後だけなので、ラベルが混み合うことはありません。"
+      },
+      "tr": {
+        "title": "Bir Hafta",
+        "text": "Yedi sütuna kadar her birinin etiketi altında yer alır; daha fazlaysa ilk, orta ve son etiket, böylece etiketler hiç sıkışmaz."
+      },
+      "ru": {
+        "title": "Неделя",
+        "text": "До семи столбцов — у каждого своя подпись под ним; если больше — у первого, среднего и последнего, так что подписям никогда не тесно."
+      },
+      "zh": {
+        "title": "一周",
+        "text": "不超过七根柱时，每根柱下方都有标签；更多时，只标第一根、中间一根和最后一根，因此标签绝不会拥挤。"
+      },
+      "pt": {
+        "title": "Uma Semana",
+        "text": "Com até sete colunas, cada uma recebe o seu rótulo embaixo; com mais, a primeira, a do meio e a última, para que os rótulos nunca se amontoem."
+      }
+    },
+    "Ninety Days": {
+      "en": "Three months in the same width: the columns get thinner (still 2 apart), the scale the same. On a phone a column can be under a finger's width: a press shows the tooltip over the column under it, and sliding left or right moves it along; the table has every day.",
+      "ja": {
+        "title": "90 日間",
+        "text": "同じ幅に 3 か月分です。棒は細くなり（間隔は 2 のまま）、目盛りは同じです。スマートフォンでは棒が指の幅より細くなることがあります。押すと指の下の棒の上にツールチップが表示され、左右にスライドするとツールチップが移動します。表にはすべての日があります。"
+      },
+      "tr": {
+        "title": "Doksan Gün",
+        "text": "Aynı genişlikte üç ay: sütunlar incelir (araları yine 2), ölçek aynı kalır. Telefonda bir sütun parmak genişliğinden dar olabilir: basmak, parmağın altındaki sütunun üzerinde ipucu balonunu gösterir, sola ya da sağa kaydırmak onu ilerletir; tabloda her gün vardır."
+      },
+      "ru": {
+        "title": "Девяносто дней",
+        "text": "Три месяца в той же ширине: столбцы становятся тоньше (по-прежнему в 2 друг от друга), шкала та же. На телефоне столбец может быть уже пальца: нажатие показывает подсказку над столбцом под пальцем, а движение влево или вправо перемещает её; в таблице есть каждый день."
+      },
+      "zh": {
+        "title": "九十天",
+        "text": "同样的宽度里放三个月：柱变得更细（仍相隔 2），刻度不变。在手机上，一根柱可能比手指还窄：按下时，工具提示会显示在手指下那根柱的上方，向左或向右滑动会让它随之移动；表格里有每一天。"
+      },
+      "pt": {
+        "title": "Noventa Dias",
+        "text": "Três meses na mesma largura: as colunas ficam mais finas (ainda a 2 uma da outra), a escala é a mesma. Em um celular, uma coluna pode ser mais estreita que um dedo: um toque mostra o tooltip acima da coluna sob o dedo, e deslizar para a esquerda ou para a direita o move; a tabela tem todos os dias."
+      }
+    },
+    "Not Days": {
+      "en": "Any keys: here the 24 hours of a day. `keyLabel` writes a key for each place it goes: `axis` under a column, `short` in the tooltip and the table, `full` for a screen reader.",
+      "ja": {
+        "title": "日付以外",
+        "text": "キーは何でもかまいません。ここでは 1 日の 24 時間です。`keyLabel` は、キーを表示する場所ごとに書き分けます。`axis` は棒の下、`short` はツールチップと表、`full` はスクリーンリーダー向けです。"
+      },
+      "tr": {
+        "title": "Gün Olmayanlar",
+        "text": "Her türlü anahtar: burada bir günün 24 saati. `keyLabel` bir anahtarı gittiği her yer için yazar: `axis` sütunun altında, `short` ipucu balonunda ve tabloda, `full` ekran okuyucu için."
+      },
+      "ru": {
+        "title": "Не дни",
+        "text": "Любые ключи: здесь это 24 часа суток. `keyLabel` записывает ключ для каждого места, где он появляется: `axis` — под столбцом, `short` — в подсказке и таблице, `full` — для программы чтения с экрана."
+      },
+      "zh": {
+        "title": "不是日期",
+        "text": "任何键都可以：这里是一天的 24 个小时。`keyLabel` 为键出现的每个位置分别书写：`axis` 用在柱下方，`short` 用在工具提示和表格中，`full` 供屏幕阅读器使用。"
+      },
+      "pt": {
+        "title": "Não São Dias",
+        "text": "Quaisquer chaves: aqui, as 24 horas de um dia. `keyLabel` escreve uma chave para cada lugar em que ela aparece: `axis` sob uma coluna, `short` no tooltip e na tabela, `full` para um leitor de tela."
+      }
+    },
+    "Nothing in This Range": {
+      "en": "No columns: the chart says so, in your words.",
+      "ja": {
+        "title": "この範囲にデータがないとき",
+        "text": "棒はありません。チャートがそのことを、あなたの言葉で伝えます。"
+      },
+      "tr": {
+        "title": "Bu Aralıkta Bir Şey Yok",
+        "text": "Sütun yok: grafik bunu sizin sözcüklerinizle söyler."
+      },
+      "ru": {
+        "title": "В этом диапазоне ничего нет",
+        "text": "Столбцов нет: диаграмма сообщает об этом вашими словами."
+      },
+      "zh": {
+        "title": "此范围内没有数据",
+        "text": "没有柱：图表会用你的文字说明这一点。"
+      },
+      "pt": {
+        "title": "Nada Neste Intervalo",
+        "text": "Sem colunas: o gráfico diz isso, com as suas palavras."
+      }
+    },
+    "In the Dark Theme": {
+      "en": "The same chart in Tokyo Neon (a theme nests: `data-theme` on any element): its `chart-single`, the deeper violet #6E6DF8, brighter under the pointer.",
+      "ja": {
+        "title": "ダークテーマで",
+        "text": "同じチャートを Tokyo Neon で表示しています（テーマは入れ子にできます。任意の要素に `data-theme` を付けます）。その `chart-single` は深めのバイオレット #6E6DF8 で、ポインターの下では明るくなります。"
+      },
+      "tr": {
+        "title": "Koyu Temada",
+        "text": "Aynı grafik Tokyo Neon'da (temalar iç içe geçer: herhangi bir öğede `data-theme`): onun `chart-single` değeri, daha koyu mor #6E6DF8, işaretçinin altında daha parlak."
+      },
+      "ru": {
+        "title": "В тёмной теме",
+        "text": "Та же диаграмма в Tokyo Neon (темы вкладываются: `data-theme` на любом элементе): её `chart-single` — более глубокий фиолетовый #6E6DF8, под указателем он ярче."
+      },
+      "zh": {
+        "title": "在深色主题中",
+        "text": "同一个图表放在 Tokyo Neon 中（主题可以嵌套：在任意元素上设置 `data-theme`）：它的 `chart-single` 是更深的紫罗兰色 #6E6DF8，指针悬停时更亮。"
+      },
+      "pt": {
+        "title": "No Tema Escuro",
+        "text": "O mesmo gráfico no Tokyo Neon (um tema pode ser aninhado: `data-theme` em qualquer elemento): o `chart-single` dele, o violeta mais profundo #6E6DF8, mais claro sob o ponteiro."
+      }
+    },
+    "Rules": {
+      "en": "- **One series, one colour, no legend.** A ColumnChart is one measure over its keys, so its columns are one colour, the theme's `chart-single` (the accent with 12% of the page in it; Tokyo Neon a deeper violet): the chart colour check (its lightness band, chroma and contrast) passes in every theme with it, where the accent alone is too light for a chart in Arcane and Outworld, but one: Newsprint is black and white by design, so its columns are charcoal, which the check reads as grey and darker than its band. They still stand far out from the card (7.1:1), and every number is in words and in the table. Two measures are two charts, never a second axis. Under the pointer or the focus a column goes past the accent toward the text. Measured in the browser on this page:\n\n| Theme | Column, page | Column, Panel | Under the pointer, Panel |\n|---|---|---|---|\n| Apollo White | 4.78 | 4.26 | 6.86 |\n| Dopamine | 4.63 | 4.23 | 6.63 |\n| Tokyo Neon | 4.93 | 4.67 | 7.06 |\n| Arcane | 5.75 | 5.33 | 8.08 |\n| Outworld | 6.32 | 5.84 | 8.47 |\n| Nether, Nether Neon | 5.28 | 4.78 | 7.55 |\n| Paper | 4.32 | 4.74 | 8.00 |\n| Newsprint | 7.09 | 7.95 | 13.20 |\n\n- **Thin columns, square on the baseline.** Each column at most 24 wide, 4 round at its top and square where it stands, at least 2 apart so the card shows between them. A value above zero is never drawn under 2 tall; zero draws nothing over the baseline.\n- **Lines at whole numbers, a few labels.** The scale goes up in steps of 1, 2 or 5 (times 10, 100…), four at most above zero; its lines are hairlines, the baseline a little stronger, the numbers muted text on the left. Under the columns: each one's label up to seven, more, the first, the middle and the last. Text is never the accent.\n- **The number in words, everywhere.** Every column is a list item that says its key and value (\"Wednesday, December 17, 2026: 5 people\"); the tooltip says the number first (\"5 people · Wed, Dec 17\"). The table under the chart (\"Show as a table\") holds every number, headed by `keyName` and `valueName`: the tooltip only adds, it never holds a number nothing else has. Leave the table out (`table={ false }`) only where the numbers are on the page already.\n- **One tab stop.** Tab reaches the chart's first column (then the table's \"Show as a table\"); ← → move along the columns, Home and End to the ends, and the tooltip follows. Esc hides the tooltip; it stays hidden until the pointer moves.\n- **Values of 0 or more.** A ColumnChart counts things. Values under zero are drawn as zero; for money in and out, use two charts or a table.",
+      "ja": {
+        "title": "ルール",
+        "text": "- **系列は 1 つ、色は 1 色、凡例なし。** ColumnChart は 1 つの指標をキーごとに示すものなので、棒は 1 色、テーマの `chart-single` です（アクセントカラーにページの色を 12% 混ぜたもの。Tokyo Neon では深めのバイオレット）。これなら、チャートの色のチェック（明度の範囲、彩度、コントラスト）はすべてのテーマで通ります。アクセントカラーだけでは、Arcane と Outworld でチャートには明るすぎます。ただし例外が 1 つあります。Newsprint は意図して白黒なので、棒はチャコールになり、チェックはこれをグレーで、範囲より暗いと判定します。それでもカードからははっきり際立ち（7.1:1）、すべての数値は言葉と表で示されます。指標が 2 つなら、チャートを 2 つにします。第 2 の軸は決して使いません。ポインターやフォーカスの下では、棒はアクセントカラーを越えて文字色に近づきます。このページのブラウザーでの実測値です。\n\n| テーマ | 棒、ページ上 | 棒、Panel 上 | ポインターの下、Panel 上 |\n|---|---|---|---|\n| Apollo White | 4.78 | 4.26 | 6.86 |\n| Dopamine | 4.63 | 4.23 | 6.63 |\n| Tokyo Neon | 4.93 | 4.67 | 7.06 |\n| Arcane | 5.75 | 5.33 | 8.08 |\n| Outworld | 6.32 | 5.84 | 8.47 |\n| Nether, Nether Neon | 5.28 | 4.78 | 7.55 |\n| Paper | 4.32 | 4.74 | 8.00 |\n| Newsprint | 7.09 | 7.95 | 13.20 |\n\n- **細い棒、基線側は角のまま。** 棒の幅は最大 24、上端は 4 の丸み、立っている側は角のままで、カードが間から見えるよう少なくとも 2 離します。0 より大きい値は、高さ 2 未満では描きません。0 は基線の上に何も描きません。\n- **整数の位置に線、ラベルは少しだけ。** 目盛りは 1、2、5（の 10 倍、100 倍…）刻みで上がり、0 より上は最大 4 本です。線は極細で、基線は少し強く、数値は左側に控えめな文字色で置きます。棒の下には、7 本までならそれぞれのラベル、それより多いときは最初、中央、最後のラベルを置きます。文字にアクセントカラーは使いません。\n- **数値を言葉で、どこでも。** どの棒もリスト項目で、キーと値を伝えます（「Wednesday, December 17, 2026: 5 people」）。ツールチップは数値を先に伝えます（「5 people · Wed, Dec 17」）。チャートの下の表（「Show as a table」）にはすべての数値があり、見出しは `keyName` と `valueName` です。ツールチップは補足にすぎず、ほかにない数値を持つことはありません。表を省く（`table={ false }`）のは、数値がすでにページにある場合だけにしてください。\n- **Tab の停止位置は 1 つ。** Tab でチャートの最初の棒に移動します（次は表の「Show as a table」）。← → で棒を移動し、Home と End で両端に移動し、ツールチップがそれに従います。Esc でツールチップを隠し、ポインターが動くまで隠れたままです。\n- **値は 0 以上。** ColumnChart は物を数えます。0 未満の値は 0 として描かれます。お金の出入りには、チャートを 2 つ使うか、表を使ってください。"
+      },
+      "tr": {
+        "title": "Kurallar",
+        "text": "- **Tek seri, tek renk, gösterge yok.** ColumnChart, anahtarları boyunca tek bir ölçüdür; bu yüzden sütunları tek renktir: temanın `chart-single` değeri (içinde sayfanın %12'si olan vurgu rengi; Tokyo Neon'da daha koyu bir mor). Grafik rengi denetimi (açıklık bandı, kroma ve kontrast) onunla her temada geçer; vurgu rengi tek başına Arcane ve Outworld'de bir grafik için fazla açıktır. Biri dışında: Newsprint tasarım gereği siyah beyazdır, bu yüzden sütunları kömür rengidir; denetim bunu gri ve bandından daha koyu olarak okur. Yine de karttan belirgin biçimde ayrışırlar (7,1:1) ve her sayı sözcüklerle ve tabloda yer alır. İki ölçü iki grafiktir, asla ikinci bir eksen değil. İşaretçinin ya da odağın altında sütun, vurgu rengini geçip yazı rengine doğru gider. Bu sayfada tarayıcıda ölçüldü:\n\n| Tema | Sütun, sayfa | Sütun, Panel | İşaretçinin altında, Panel |\n|---|---|---|---|\n| Apollo White | 4,78 | 4,26 | 6,86 |\n| Dopamine | 4,63 | 4,23 | 6,63 |\n| Tokyo Neon | 4,93 | 4,67 | 7,06 |\n| Arcane | 5,75 | 5,33 | 8,08 |\n| Outworld | 6,32 | 5,84 | 8,47 |\n| Nether, Nether Neon | 5,28 | 4,78 | 7,55 |\n| Paper | 4,32 | 4,74 | 8,00 |\n| Newsprint | 7,09 | 7,95 | 13,20 |\n\n- **İnce sütunlar, taban çizgisinde köşeli.** Her sütun en çok 24 genişliğinde, üstünde 4 yuvarlak ve durduğu yerde köşeli, kart aralarından görünsün diye en az 2 aralıklı. Sıfırın üstündeki bir değer asla 2'den kısa çizilmez; sıfır taban çizgisinin üstüne hiçbir şey çizmez.\n- **Tam sayılarda çizgiler, birkaç etiket.** Ölçek 1, 2 ya da 5'lik (çarpı 10, 100…) adımlarla yükselir, sıfırın üstünde en çok dört adım; çizgileri kıl inceliğindedir, taban çizgisi biraz daha güçlüdür, sayılar solda soluk yazıyla durur. Sütunların altında: yediye kadar her birinin etiketi, daha fazlaysa ilk, orta ve son. Yazı asla vurgu renginde olmaz.\n- **Sayı sözcüklerle, her yerde.** Her sütun, anahtarını ve değerini söyleyen bir liste öğesidir (\"Wednesday, December 17, 2026: 5 people\"); ipucu balonu önce sayıyı söyler (\"5 people · Wed, Dec 17\"). Grafiğin altındaki tablo (\"Show as a table\") her sayıyı içerir, başlıkları `keyName` ve `valueName` olur: ipucu balonu yalnızca ek bilgidir, başka hiçbir yerde olmayan bir sayıyı asla taşımaz. Tabloyu yalnızca sayılar zaten sayfadaysa çıkarın (`table={ false }`).\n- **Tek Tab durağı.** Tab grafiğin ilk sütununa ulaşır (sonra tablonun \"Show as a table\" düğmesine); ← → sütunlar boyunca ilerler, Home ve End uçlara gider ve ipucu balonu izler. Esc ipucu balonunu gizler; işaretçi hareket edene kadar gizli kalır.\n- **0 ya da daha büyük değerler.** ColumnChart bir şeyleri sayar. Sıfırın altındaki değerler sıfır olarak çizilir; giren ve çıkan para için iki grafik ya da bir tablo kullanın."
+      },
+      "ru": {
+        "title": "Правила",
+        "text": "- **Один ряд, один цвет, без легенды.** ColumnChart — это одна величина по своим ключам, поэтому его столбцы одного цвета — `chart-single` темы (акцентный цвет с 12% цвета страницы; в Tokyo Neon — более глубокий фиолетовый): с ним проверка цвета диаграмм (диапазон светлоты, хрома и контраст) проходит в каждой теме, тогда как один акцентный цвет слишком светел для диаграммы в Arcane и Outworld. Кроме одной: Newsprint намеренно чёрно-белая, поэтому её столбцы угольного цвета, который проверка считает серым и темнее своего диапазона. Они всё равно хорошо выделяются на карточке (7,1:1), а каждое число есть в словах и в таблице. Две величины — это две диаграммы, но никогда не вторая ось. Под указателем или фокусом столбец уходит от акцентного цвета в сторону цвета текста. Измерено в браузере на этой странице:\n\n| Тема | Столбец, страница | Столбец, Panel | Под указателем, Panel |\n|---|---|---|---|\n| Apollo White | 4,78 | 4,26 | 6,86 |\n| Dopamine | 4,63 | 4,23 | 6,63 |\n| Tokyo Neon | 4,93 | 4,67 | 7,06 |\n| Arcane | 5,75 | 5,33 | 8,08 |\n| Outworld | 6,32 | 5,84 | 8,47 |\n| Nether, Nether Neon | 5,28 | 4,78 | 7,55 |\n| Paper | 4,32 | 4,74 | 8,00 |\n| Newsprint | 7,09 | 7,95 | 13,20 |\n\n- **Тонкие столбцы, прямые у базовой линии.** Каждый столбец шириной не больше 24, скруглён на 4 сверху и прямой там, где стоит, не ближе 2 к соседнему, чтобы между ними была видна карточка. Значение больше нуля никогда не рисуется ниже 2; ноль ничего не рисует над базовой линией.\n- **Линии на целых числах, несколько подписей.** Шкала растёт шагами по 1, 2 или 5 (умноженным на 10, 100…), не больше четырёх выше нуля; её линии волосяные, базовая линия чуть сильнее, числа — приглушённым текстом слева. Под столбцами: подпись каждого, если их до семи, а если больше — первого, среднего и последнего. Текст никогда не бывает акцентного цвета.\n- **Число словами — везде.** Каждый столбец — элемент списка, который сообщает свой ключ и значение («Wednesday, December 17, 2026: 5 people»); подсказка сначала называет число («5 people · Wed, Dec 17»). Таблица под диаграммой («Show as a table») содержит все числа под заголовками `keyName` и `valueName`: подсказка только дополняет и никогда не содержит числа, которого нет больше нигде. Убирайте таблицу (`table={ false }`) только там, где числа уже есть на странице.\n- **Одна остановка Tab.** Tab приводит к первому столбцу диаграммы (затем к «Show as a table» у таблицы); ← → перемещают по столбцам, Home и End — к краям, и подсказка следует за ними. Esc скрывает подсказку; она остаётся скрытой, пока указатель не сдвинется.\n- **Значения от 0 и больше.** ColumnChart считает предметы. Значения меньше нуля рисуются как ноль; для прихода и расхода денег используйте две диаграммы или таблицу."
+      },
+      "zh": {
+        "title": "规则",
+        "text": "- **一个系列，一种颜色，没有图例。** ColumnChart 是沿着它的键展示的一个度量，所以它的柱只有一种颜色，即主题的 `chart-single`（混入 12% 页面颜色的强调色；Tokyo Neon 中是更深的紫罗兰色）：用它，图表颜色检查（明度范围、色度和对比度）在每个主题中都能通过，而单用强调色，在 Arcane 和 Outworld 中对图表来说太浅。只有一个例外：Newsprint 有意设计成黑白，所以它的柱是炭灰色，检查会把它判为灰色，并且比其范围更暗。它们仍然与卡片反差很大（7.1:1），而且每个数值都有文字，也都在表格里。两个度量就用两个图表，绝不用第二条坐标轴。在指针或焦点下，柱会越过强调色，向文字颜色靠近。以下是在本页面的浏览器中实测的结果：\n\n| 主题 | 柱，页面上 | 柱，Panel 上 | 指针悬停，Panel 上 |\n|---|---|---|---|\n| Apollo White | 4.78 | 4.26 | 6.86 |\n| Dopamine | 4.63 | 4.23 | 6.63 |\n| Tokyo Neon | 4.93 | 4.67 | 7.06 |\n| Arcane | 5.75 | 5.33 | 8.08 |\n| Outworld | 6.32 | 5.84 | 8.47 |\n| Nether, Nether Neon | 5.28 | 4.78 | 7.55 |\n| Paper | 4.32 | 4.74 | 8.00 |\n| Newsprint | 7.09 | 7.95 | 13.20 |\n\n- **细柱，基线一端为直角。** 每根柱宽最多 24，顶部圆角 4，立足的一端为直角，彼此至少相隔 2，让卡片从中间露出来。大于零的值，绘制高度绝不低于 2；零在基线上方什么也不画。\n- **整数处画线，少量标签。** 刻度按 1、2 或 5（乘以 10、100…）的步长递增，零以上最多四级；刻度线为极细线，基线略粗，数字以弱化的文字显示在左侧。柱下方：不超过七根时每根都有标签，更多时只标第一根、中间一根和最后一根。文字绝不使用强调色。\n- **处处用文字表达数值。** 每根柱都是一个列表项，会说出它的键和值（“Wednesday, December 17, 2026: 5 people”）；工具提示先说数值（“5 people · Wed, Dec 17”）。图表下方的表格（“Show as a table”）包含所有数值，表头为 `keyName` 和 `valueName`：工具提示只是补充，绝不会包含别处没有的数值。只有当数值已经在页面上时，才省略表格（`table={ false }`）。\n- **一个 Tab 停靠点。** Tab 到达图表的第一根柱（然后是表格的“Show as a table”）；← → 在柱之间移动，Home 和 End 跳到两端，工具提示随之移动。Esc 隐藏工具提示；在指针移动之前它保持隐藏。\n- **值为 0 或更大。** ColumnChart 用来计数。小于零的值按零绘制；对于收入和支出，请使用两个图表或一个表格。"
+      },
+      "pt": {
+        "title": "Regras",
+        "text": "- **Uma série, uma cor, sem legenda.** Um ColumnChart é uma medida ao longo das suas chaves, então as colunas têm uma só cor, o `chart-single` do tema (a cor de destaque com 12% da página nela; no Tokyo Neon, um violeta mais profundo): com ele, a verificação de cores de gráfico (faixa de luminosidade, croma e contraste) passa em todos os temas, enquanto a cor de destaque sozinha é clara demais para um gráfico no Arcane e no Outworld. Com uma exceção: o Newsprint é preto e branco por definição, então as colunas dele são cor de carvão, que a verificação lê como cinza e mais escura que a sua faixa. Mesmo assim elas se destacam bem do cartão (7,1:1), e todos os números estão em palavras e na tabela. Duas medidas são dois gráficos, nunca um segundo eixo. Sob o ponteiro ou o foco, uma coluna passa da cor de destaque em direção à cor do texto. Medido no navegador nesta página:\n\n| Tema | Coluna, página | Coluna, Panel | Sob o ponteiro, Panel |\n|---|---|---|---|\n| Apollo White | 4,78 | 4,26 | 6,86 |\n| Dopamine | 4,63 | 4,23 | 6,63 |\n| Tokyo Neon | 4,93 | 4,67 | 7,06 |\n| Arcane | 5,75 | 5,33 | 8,08 |\n| Outworld | 6,32 | 5,84 | 8,47 |\n| Nether, Nether Neon | 5,28 | 4,78 | 7,55 |\n| Paper | 4,32 | 4,74 | 8,00 |\n| Newsprint | 7,09 | 7,95 | 13,20 |\n\n- **Colunas finas, retas na linha de base.** Cada coluna tem no máximo 24 de largura, arredondada em 4 no topo e reta onde se apoia, com pelo menos 2 entre elas para que o cartão apareça no meio. Um valor acima de zero nunca é desenhado com menos de 2 de altura; zero não desenha nada acima da linha de base.\n- **Linhas nos números inteiros, alguns rótulos.** A escala sobe em passos de 1, 2 ou 5 (vezes 10, 100…), no máximo quatro acima de zero; as linhas são finíssimas, a linha de base um pouco mais forte, os números em texto suave à esquerda. Sob as colunas: o rótulo de cada uma até sete; com mais, a primeira, a do meio e a última. O texto nunca usa a cor de destaque.\n- **O número em palavras, em todo lugar.** Cada coluna é um item de lista que diz a sua chave e o seu valor (\"Wednesday, December 17, 2026: 5 people\"); o tooltip diz o número primeiro (\"5 people · Wed, Dec 17\"). A tabela sob o gráfico (\"Show as a table\") contém todos os números, com os cabeçalhos `keyName` e `valueName`: o tooltip só acrescenta, nunca contém um número que nada mais tenha. Deixe a tabela de fora (`table={ false }`) só onde os números já estão na página.\n- **Uma única parada de Tab.** Tab chega à primeira coluna do gráfico (depois ao \"Show as a table\" da tabela); ← → percorrem as colunas, Home e End vão para as pontas, e o tooltip acompanha. Esc oculta o tooltip; ele continua oculto até o ponteiro se mover.\n- **Valores de 0 ou mais.** Um ColumnChart conta coisas. Valores abaixo de zero são desenhados como zero; para dinheiro que entra e sai, use dois gráficos ou uma tabela."
+      }
+    }
+  }
+}

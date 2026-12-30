@@ -1,0 +1,50 @@
+{
+  "description": {
+    "en": "Shows content over the whole screen, rendered into `<body>`: a modal dialog (the WAI-ARIA dialog pattern). Opening it moves focus into it, and screen readers say its title and \"dialog\"; Tab stays inside; Esc calls onClose; closing it gives focus back to where it was.",
+    "ja": {
+      "lede": "コンテンツを画面全体に重ねて表示し、`<body>` の中にレンダリングします。モーダルダイアログです（WAI-ARIA の dialog パターン）。",
+      "rest": "開くとフォーカスがその中に移り、スクリーンリーダーはタイトルと「dialog」を読み上げます。Tab は中にとどまり、Esc は onClose を呼び、閉じるとフォーカスは元の場所に戻ります。"
+    },
+    "tr": {
+      "lede": "İçeriği tüm ekranın üzerinde gösterir ve `<body>` içine çizer: kalıcı bir iletişim kutusu (WAI-ARIA'nın dialog kalıbı).",
+      "rest": "Açılması odağı içine taşır ve ekran okuyucular başlığını ve \"dialog\" sözünü söyler; Tab içeride kalır; Esc onClose'u çağırır; kapanması odağı eski yerine geri verir."
+    },
+    "ru": {
+      "lede": "Показывает содержимое поверх всего экрана, отрисовывая его в `<body>`: модальный диалог (паттерн dialog из WAI-ARIA).",
+      "rest": "При открытии фокус переходит внутрь него, а программы чтения с экрана произносят его заголовок и «dialog»; Tab остаётся внутри; Esc вызывает onClose; при закрытии фокус возвращается туда, где был."
+    },
+    "zh": {
+      "lede": "在整个屏幕之上显示内容，并渲染到 `<body>` 中：一个模态对话框（即 WAI-ARIA 的 dialog 模式）。",
+      "rest": "打开时焦点会移入其中，屏幕阅读器会读出它的标题和“dialog”；Tab 始终留在其中；Esc 调用 onClose；关闭时焦点回到原来的位置。"
+    },
+    "pt": {
+      "lede": "Mostra conteúdo sobre a tela inteira, renderizado no `<body>`: um diálogo modal (o padrão dialog do WAI-ARIA).",
+      "rest": "Abri-lo move o foco para dentro dele, e os leitores de tela dizem seu título e \"dialog\"; Tab fica dentro dele; Esc chama onClose; fechá-lo devolve o foco para onde estava."
+    }
+  },
+  "sections": {
+    "Over the Whole Screen": {
+      "en": "A modal dialog over the whole screen. When it opens, focus moves into it and screen readers say its title and \"dialog\"; Tab stays inside it; Esc calls `onClose`; when it closes, focus goes back to the button that opened it. Close buttons belong in `headerActions`, and they should be real buttons.",
+      "ja": {
+        "title": "画面全体に重ねて",
+        "text": "画面全体を覆うモーダルダイアログです。開くとフォーカスがその中に移り、スクリーンリーダーはタイトルと「dialog」を読み上げます。Tab は中にとどまり、Esc は `onClose` を呼びます。閉じると、フォーカスは開いたボタンに戻ります。閉じるボタンは `headerActions` に置き、本物のボタンにしてください。"
+      },
+      "tr": {
+        "title": "Tüm Ekranın Üzerinde",
+        "text": "Tüm ekranın üzerinde kalıcı bir iletişim kutusu. Açıldığında odak içine taşınır ve ekran okuyucular başlığını ve \"dialog\" sözünü söyler; Tab içinde kalır; Esc `onClose` çağırır; kapandığında odak onu açan düğmeye geri döner. Kapatma düğmelerinin yeri `headerActions`'tır ve bunlar gerçek düğmeler olmalıdır."
+      },
+      "ru": {
+        "title": "Поверх всего экрана",
+        "text": "Модальный диалог поверх всего экрана. Когда он открывается, фокус переходит внутрь него, а программы чтения с экрана произносят его заголовок и «dialog»; Tab остаётся внутри него; Esc вызывает `onClose`; когда он закрывается, фокус возвращается на кнопку, которая его открыла. Кнопкам закрытия место в `headerActions`, и это должны быть настоящие кнопки."
+      },
+      "zh": {
+        "title": "覆盖整个屏幕",
+        "text": "覆盖整个屏幕的模态对话框。打开时，焦点移入其中，屏幕阅读器会读出它的标题和“dialog”；Tab 始终留在其中；Esc 调用 `onClose`；关闭时，焦点回到打开它的按钮上。关闭按钮应放在 `headerActions` 中，而且应当是真正的按钮。"
+      },
+      "pt": {
+        "title": "Sobre a Tela Inteira",
+        "text": "Um diálogo modal sobre a tela inteira. Quando ele abre, o foco vai para dentro dele e os leitores de tela dizem seu título e \"dialog\"; Tab fica dentro dele; Esc chama `onClose`; quando ele fecha, o foco volta para o botão que o abriu. Os botões de fechar ficam em `headerActions`, e devem ser botões de verdade."
+      }
+    }
+  }
+}

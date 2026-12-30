@@ -1,0 +1,73 @@
+{
+  "description": {
+    "en": "Stacks its children in a column (`block`) or a row (`flex`) with even space between them, from the 4px spacing grid. Any other prop goes on the wrapping `<div>`.",
+    "ja": {
+      "lede": "子要素を縦の列（`block`）または横の行（`flex`）に並べ、そのあいだに 4px のスペーシンググリッドに基づく均等な間隔を置きます。",
+      "rest": "その他の prop はすべて、外側を包む `<div>` に渡されます。"
+    },
+    "tr": {
+      "lede": "Alt öğelerini bir sütunda (`block`) ya da bir satırda (`flex`), aralarında 4px'lik boşluk ızgarasından gelen eşit boşlukla dizer.",
+      "rest": "Diğer tüm prop'lar sarmalayan `<div>` öğesine gider."
+    },
+    "ru": {
+      "lede": "Располагает дочерние элементы в столбец (`block`) или в ряд (`flex`) с равными промежутками между ними из сетки отступов с шагом 4px.",
+      "rest": "Любой другой проп передаётся обёртке `<div>`."
+    },
+    "zh": {
+      "lede": "把子元素排成一列（`block`）或一行（`flex`），彼此之间留出均匀的间距，取自 4px 间距网格。",
+      "rest": "其他任何 prop 都会传给外层的 `<div>`。"
+    },
+    "pt": {
+      "lede": "Empilha seus filhos em uma coluna (`block`) ou em uma linha (`flex`), com espaço uniforme entre eles, a partir da grade de espaçamento de 4px.",
+      "rest": "Qualquer outra prop vai para o `<div>` que os envolve."
+    }
+  },
+  "sections": {
+    "Stacked": {
+      "en": "",
+      "ja": {
+        "title": "縦に積む",
+        "text": ""
+      },
+      "tr": {
+        "title": "Üst Üste",
+        "text": ""
+      },
+      "ru": {
+        "title": "В столбец",
+        "text": ""
+      },
+      "zh": {
+        "title": "堆叠",
+        "text": ""
+      },
+      "pt": {
+        "title": "Empilhado",
+        "text": ""
+      }
+    },
+    "In a Row": {
+      "en": "",
+      "ja": {
+        "title": "横に並べる",
+        "text": ""
+      },
+      "tr": {
+        "title": "Bir Satırda",
+        "text": ""
+      },
+      "ru": {
+        "title": "В ряд",
+        "text": ""
+      },
+      "zh": {
+        "title": "排成一行",
+        "text": ""
+      },
+      "pt": {
+        "title": "Em uma Fileira",
+        "text": ""
+      }
+    }
+  }
+}

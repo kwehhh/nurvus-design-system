@@ -1,0 +1,119 @@
+{
+  "description": {
+    "en": "The page's decision, floating over the foot of the page: the main action and who it is waiting on at the start, a second action at the right end. The page scrolls on under it, showing round its edges, and its last section ends above it. One per page. A region named by label, so a screen reader can jump to it.",
+    "ja": {
+      "lede": "ページの下端の上に浮かぶ、そのページの決定です。先頭に主要なアクションとそれが誰を待っているか、右端に 2 つ目のアクションを置きます。",
+      "rest": "ページはその下でスクロールし続け、縁のまわりから見えます。ページの最後のセクションはその上で終わります。1 ページに 1 つです。label で名前が付いたリージョンなので、スクリーンリーダーはそこへジャンプできます。"
+    },
+    "tr": {
+      "lede": "Sayfanın kararı, sayfanın alt ucunun üzerinde süzülür: başta ana eylem ve kimi beklediği, sağ uçta ikinci bir eylem.",
+      "rest": "Sayfa onun altında kaymayı sürdürür ve kenarlarının çevresinden görünür; sayfanın son bölümü de onun üstünde biter. Sayfa başına bir tane. label ile adlandırılan bir bölgedir, böylece ekran okuyucu ona atlayabilir."
+    },
+    "ru": {
+      "lede": "Решение страницы, парящее над её нижним краем: в начале — главное действие и тот, кого оно ждёт, у правого края — второе действие.",
+      "rest": "Страница продолжает прокручиваться под ним, виднеясь вокруг его краёв, а её последний раздел заканчивается над ним. Один на страницу. Это область, названная через label, поэтому программа чтения с экрана может перейти к ней."
+    },
+    "zh": {
+      "lede": "页面的决定，浮在页面底部之上：开头是主要操作以及它在等谁，右端是第二个操作。",
+      "rest": "页面在它下方继续滚动，从它的边缘四周露出来，页面的最后一节在它上方结束。每个页面一个。它是一个由 label 命名的区域，因此屏幕阅读器可以跳转到它。"
+    },
+    "pt": {
+      "lede": "A decisão da página, flutuando sobre o pé da página: a ação principal e por quem ela espera no início, uma segunda ação na ponta direita.",
+      "rest": "A página continua rolando por baixo dela, aparecendo ao redor das suas bordas, e a última seção da página termina acima dela. Uma por página. Uma região nomeada por label, para que um leitor de tela possa saltar até ela."
+    }
+  },
+  "sections": {
+    "The Page's Decision": {
+      "en": "The main action first, then what it is waiting on, in muted type. `end` holds the other way out, apart, at the right end. Scroll the box: the content passes under the island. Every button on it is one size, the same as the page's other main buttons, `end` too ([Patterns → Actions](#/Patterns/Actions), One Size per Row).",
+      "ja": {
+        "title": "ページの決定",
+        "text": "まず主要なアクション、続いてそれが何を待っているかを控えめな文字で示します。`end` にはもう一方の出口を、離して右端に置きます。ボックスをスクロールしてみてください。コンテンツは Island の下を通ります。その上のボタンはすべて 1 つのサイズで、ページの他の主要なボタンと同じです。`end` も同じです（[パターン → アクション](#/Patterns/Actions)、「1 行に 1 サイズ」）。"
+      },
+      "tr": {
+        "title": "Sayfanın Kararı",
+        "text": "Önce ana eylem, sonra neyi beklediği, soluk yazıyla. `end` öteki çıkış yolunu ayrı olarak, sağ uçta tutar. Kutuyu kaydırın: içerik Island'ın altından geçer. Üzerindeki her düğme tek boyuttadır, sayfanın öteki ana düğmeleriyle aynı; `end` de öyle ([Kalıplar → Eylemler](#/Patterns/Actions), Satır Başına Tek Boyut)."
+      },
+      "ru": {
+        "title": "Решение страницы",
+        "text": "Сначала главное действие, затем то, чего оно ждёт, приглушённым текстом. `end` держит другой выход — отдельно, у правого края. Прокрутите блок: содержимое проходит под Island. Все кнопки на нём одного размера, того же, что и у остальных главных кнопок страницы, включая `end` ([Паттерны → Действия](#/Patterns/Actions), «Один размер в ряду»)."
+      },
+      "zh": {
+        "title": "页面的决定",
+        "text": "先是主要操作，然后是它在等什么，用弱化的文字显示。`end` 放另一条出路，单独放在右端。滚动这个框：内容会从 Island 下方经过。它上面的每个按钮都是同一个尺寸，与页面上其他主要按钮相同，`end` 也一样（[模式 → 操作](#/Patterns/Actions)，“每行一个尺寸”）。"
+      },
+      "pt": {
+        "title": "A Decisão da Página",
+        "text": "Primeiro a ação principal, depois o que ela está esperando, em texto esmaecido. `end` guarda a outra saída, à parte, na ponta direita. Role a caixa: o conteúdo passa por baixo do Island. Todos os botões nele têm um só tamanho, o mesmo dos outros botões principais da página, `end` também ([Padrões → Ações](#/Patterns/Actions), Um Tamanho por Fileira)."
+      }
+    },
+    "Shown Only While There Is a Decision": {
+      "en": "An island is on the page only while there is something to decide: render it when the decision opens, and leave it out once it is made. Pick two photos and it comes; Approve, or clear the picks, and it goes. The list under it keeps its place either way, because the island floats over the page and takes no room in it.",
+      "ja": {
+        "title": "決定があるあいだだけ表示",
+        "text": "Island は決めることがあるあいだだけページに表示します。決定が始まったらレンダーし、決定が済んだら外します。写真を 2 枚選ぶと現れ、Approve を押すか選択を解除すると消えます。その下のリストはどちらの場合も位置が変わりません。Island はページの上に浮かび、ページ内に場所を取らないからです。"
+      },
+      "tr": {
+        "title": "Yalnızca Bir Karar Varken Gösterilir",
+        "text": "Bir Island, yalnızca karar verilecek bir şey varken sayfadadır: karar açıldığında oluşturun, verildiğinde kaldırın. İki fotoğraf seçin, gelir; Approve'a basın ya da seçimleri temizleyin, gider. Altındaki liste her iki durumda da yerini korur, çünkü Island sayfanın üzerinde süzülür ve sayfada yer kaplamaz."
+      },
+      "ru": {
+        "title": "Показывается, только пока есть решение",
+        "text": "Island находится на странице, только пока есть что решать: отрисуйте его, когда решение открывается, и уберите, когда оно принято. Выберите две фотографии — и он появится; нажмите Approve или снимите выбор — и он исчезнет. Список под ним в любом случае остаётся на месте, потому что Island парит над страницей и не занимает в ней места."
+      },
+      "zh": {
+        "title": "仅在有决定时显示",
+        "text": "只有在有事情要决定时，Island 才出现在页面上：决定开始时渲染它，决定做出后就去掉它。选两张照片，它就出现；点 Approve 或清除所选，它就消失。它下方的列表在两种情况下都保持原位，因为 Island 浮在页面之上，不占页面的空间。"
+      },
+      "pt": {
+        "title": "Exibido Apenas Enquanto Há uma Decisão",
+        "text": "Um Island fica na página apenas enquanto há algo a decidir: renderize-o quando a decisão se abre e retire-o quando ela é tomada. Escolha duas fotos e ele aparece; pressione Approve, ou limpe as escolhas, e ele some. A lista abaixo dele mantém o lugar nos dois casos, porque o Island flutua sobre a página e não ocupa espaço nela."
+      }
+    },
+    "In Its Place": {
+      "en": "`floating={ false }`: the same island, where it is in the page, for a decision that should not follow the reader (the end of a short page).",
+      "ja": {
+        "title": "本来の場所に置く",
+        "text": "`floating={ false }`：同じ Island を、ページ内の本来の場所に置きます。読者についてこなくてよい決定（短いページの末尾）のためのものです。"
+      },
+      "tr": {
+        "title": "Kendi Yerinde",
+        "text": "`floating={ false }`: aynı Island, sayfadaki kendi yerinde; okuyanı izlememesi gereken bir karar için (kısa bir sayfanın sonu)."
+      },
+      "ru": {
+        "title": "На своём месте",
+        "text": "`floating={ false }`: тот же Island там, где он стоит в странице, — для решения, которое не должно следовать за читателем (конец короткой страницы)."
+      },
+      "zh": {
+        "title": "放在原位",
+        "text": "`floating={ false }`：同一个 Island，放在它在页面中的位置，用于不应跟随读者的决定（短页面的末尾）。"
+      },
+      "pt": {
+        "title": "No Seu Lugar",
+        "text": "`floating={ false }`: o mesmo Island, onde ele está na página, para uma decisão que não deve acompanhar o leitor (o fim de uma página curta)."
+      }
+    },
+    "On a Phone": {
+      "en": "On a narrow page the start and the end each keep their row: `end` wraps under the main action rather than squeezing it.",
+      "ja": {
+        "title": "スマートフォンで",
+        "text": "幅の狭いページでは、先頭と末尾がそれぞれ自分の行を保ちます。`end` は主要なアクションを押しつぶさず、その下に折り返します。"
+      },
+      "tr": {
+        "title": "Telefonda",
+        "text": "Dar bir sayfada baş ve son kendi satırlarını korur: `end`, ana eylemi sıkıştırmak yerine onun altına kayar."
+      },
+      "ru": {
+        "title": "На телефоне",
+        "text": "На узкой странице начало и конец сохраняют каждый свою строку: `end` переносится под главное действие, а не сжимает его."
+      },
+      "zh": {
+        "title": "在手机上",
+        "text": "在窄页面上，开头和末尾各自保留一行：`end` 会换行到主要操作下方，而不是挤压它。"
+      },
+      "pt": {
+        "title": "Em um Celular",
+        "text": "Em uma página estreita, o início e o fim mantêm cada um a sua linha: `end` quebra para baixo da ação principal em vez de espremê-la."
+      }
+    }
+  }
+}

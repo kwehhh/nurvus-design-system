@@ -1,0 +1,165 @@
+{
+  "description": {
+    "en": "A number in a small pill: how many there are. Beside a label it is quiet (\"In progress 4\", inside a Button or a ButtonGroup); pinned to an icon it is filled, and says something is waiting (\"Messages\", with 2 on its corner). Inside a primary Button a neutral badge turns over (the button's text color as its fill), so it stays a pill on the accent. With `more` it counts what is not shown (\"+2\"), and with `overlay` it sits on a picture's corner.",
+    "ja": {
+      "lede": "小さなピルの中の数字です。いくつあるかを示します。",
+      "rest": "ラベルの横では控えめで（\"In progress 4\"。Button や ButtonGroup の中）、アイコンに留めると塗りつぶされ、何かが待っていることを伝えます（\"Messages\" の角に 2）。primary の Button の中では、neutral のバッジは反転する（ボタンの文字色が塗りになる）ので、アクセントの上でもピルのままです。`more` を付けると表示されていない分を数え（\"+2\"）、`overlay` を付けると画像の角に載ります。"
+    },
+    "tr": {
+      "lede": "Küçük bir hapın içinde bir sayı: kaç tane olduğu.",
+      "rest": "Bir etiketin yanında sakindir (\"In progress 4\", bir Button ya da ButtonGroup içinde); bir simgeye iliştirildiğinde doludur ve bir şeyin beklediğini söyler (\"Messages\", köşesinde 2 ile). primary bir Button içinde neutral bir rozet ters döner (düğmenin yazı rengi onun dolgusu olur), böylece vurgu renginin üzerinde de bir hap olarak kalır. `more` ile gösterilmeyenleri sayar (\"+2\"), `overlay` ile de bir resmin köşesine oturur."
+    },
+    "ru": {
+      "lede": "Число в маленькой «пилюле»: сколько их.",
+      "rest": "Рядом с подписью он неброский (\"In progress 4\", внутри Button или ButtonGroup); прикреплённый к иконке — залитый и говорит, что что-то ждёт (\"Messages\" с цифрой 2 на углу). Внутри Button типа primary бейдж neutral инвертируется (цвет текста кнопки становится его заливкой), так что на акцентном цвете он остаётся «пилюлей». С `more` он считает то, что не показано (\"+2\"), а с `overlay` располагается на углу изображения."
+    },
+    "zh": {
+      "lede": "小胶囊里的一个数字：表示有多少个。",
+      "rest": "在标签旁边时它很低调（\"In progress 4\"，位于 Button 或 ButtonGroup 内）；固定在图标上时它是填充的，表示有东西在等待（\"Messages\"，角上有个 2）。在 primary 的 Button 内，neutral 的徽标会反转（以按钮的文字颜色作为填充），因此在强调色上它仍是一个胶囊。加上 `more`，它统计未显示的数量（\"+2\"）；加上 `overlay`，它位于图片的角上。"
+    },
+    "pt": {
+      "lede": "Um número em uma pequena pílula: quantos há.",
+      "rest": "Ao lado de um rótulo ele é discreto (\"In progress 4\", dentro de um Button ou de um ButtonGroup); preso a um ícone ele é preenchido e diz que algo está esperando (\"Messages\", com 2 no canto). Dentro de um Button primary, um badge neutral se inverte (a cor do texto do botão vira seu preenchimento), de modo que continua sendo uma pílula sobre o destaque. Com `more` ele conta o que não é mostrado (\"+2\"), e com `overlay` fica no canto de uma imagem."
+    }
+  },
+  "sections": {
+    "Every Status, Count and State": {
+      "en": "What a Badge can be, at a glance: quiet after a label, each status pinned to an icon, a number of one, two and three figures and past 99, a fill of your own, how many more, and inside a Button.",
+      "ja": {
+        "title": "すべてのステータス、件数と状態",
+        "text": "Badge がどんな姿になれるかをひと目で示します。ラベルの後ろの控えめなもの、アイコンに留めた各ステータス、1 桁、2 桁、3 桁と 99 を超える数、独自の塗り、あといくつあるか、そして Button の中です。"
+      },
+      "tr": {
+        "title": "Her Durum Türü, Sayı ve Hâl",
+        "text": "Bir Badge'in neler olabileceği, bir bakışta: bir etiketin ardında sakin, her durum türü bir simgeye iliştirilmiş, bir, iki ve üç basamaklı ve 99'u aşan bir sayı, kendi dolgunuz, kaç tane daha olduğu ve bir Button içinde."
+      },
+      "ru": {
+        "title": "Все статусы, числа и состояния",
+        "text": "Каким может быть Badge, с одного взгляда: неброский после подписи, каждый статус на иконке, число из одной, двух и трёх цифр и больше 99, собственная заливка, сколько ещё осталось, и внутри Button."
+      },
+      "zh": {
+        "title": "所有状态类型、计数与状态",
+        "text": "Badge 可以是什么样子，一目了然：标签后面的低调样式、固定在图标上的每种状态类型、一位数、两位数、三位数以及超过 99 的数字、自定义填充、还有多少个，以及在 Button 内。"
+      },
+      "pt": {
+        "title": "Cada Status, Contagem e Estado",
+        "text": "O que um Badge pode ser, de relance: discreto depois de um rótulo, cada status preso a um ícone, um número de um, dois e três algarismos e acima de 99, um preenchimento próprio, quantos mais há, e dentro de um Button."
+      }
+    },
+    "More Than Fit, on a Picture": {
+      "en": "Three pictures of five and of eight: the count of the rest sits on the last one's corner, and reads the same on a dark picture and a light one. After words it needs no `overlay`.",
+      "ja": {
+        "title": "収まりきらない分を画像の上に",
+        "text": "5 枚中の 3 枚と、8 枚中の 3 枚の画像です。残りの数は最後の画像の角に載り、暗い画像でも明るい画像でも同じように読めます。言葉の後ろに置くときは `overlay` は要りません。"
+      },
+      "tr": {
+        "title": "Sığandan Fazlası, Bir Resmin Üzerinde",
+        "text": "Beş resimden ve sekiz resimden üçer tane: kalanların sayısı sonuncunun köşesine oturur ve koyu bir resimde de açık bir resimde de aynı okunur. Sözcüklerin ardında `overlay` gerekmez."
+      },
+      "ru": {
+        "title": "Больше, чем поместилось, на изображении",
+        "text": "Три изображения из пяти и из восьми: число остальных стоит на углу последнего и одинаково читается на тёмном и на светлом изображении. После слов `overlay` ему не нужен."
+      },
+      "zh": {
+        "title": "放不下的数量，显示在图片上",
+        "text": "五张中的三张和八张中的三张图片：剩余的数量位于最后一张的角上，在深色图片和浅色图片上读起来都一样。放在文字后面时不需要 `overlay`。"
+      },
+      "pt": {
+        "title": "Mais do que Cabe, sobre uma Imagem",
+        "text": "Três imagens de cinco e de oito: a contagem do restante fica no canto da última e é lida do mesmo jeito sobre uma imagem escura e uma clara. Depois de palavras ele não precisa de `overlay`."
+      }
+    },
+    "After a Label": {
+      "en": "",
+      "ja": {
+        "title": "ラベルの後ろに",
+        "text": ""
+      },
+      "tr": {
+        "title": "Bir Etiketin Ardında",
+        "text": ""
+      },
+      "ru": {
+        "title": "После подписи",
+        "text": ""
+      },
+      "zh": {
+        "title": "在标签之后",
+        "text": ""
+      },
+      "pt": {
+        "title": "Depois de um Rótulo",
+        "text": ""
+      }
+    },
+    "Pinned to an Icon": {
+      "en": "Its bottom-left corner, ring included, sits 8 × 8 over the icon's top-right corner, so a wider number (120 shows as 99+) grows outward, right and up, never further over the icon. Centred on the corner instead, a \"23\" covers 14 × 12 of a 20 px bell.\n\nSo it rises 16 above its icon (24 tall, ring included, 8 of it over). Whatever holds the icon leaves it that room inside its own edge: in a tab bar, at least 16 between the bar's top line and the icons' tops, so a badge never crosses the line and sits over the page scrolling under it. With 11.5 of room, a tab bar's badges rise 4.5 over the line, onto the content scrolling under it.",
+      "ja": {
+        "title": "アイコンに留める",
+        "text": "バッジの左下の角は、リングを含めて、アイコンの右上の角に 8 × 8 だけ重なります。そのため、桁の多い数（120 は 99+ と表示されます）は右と上の外側へ伸び、アイコンにそれ以上かぶさることはありません。角を中心に置いた場合、\"23\" は 20 px のベルのうち 14 × 12 を覆ってしまいます。\n\nそのため、バッジはアイコンの上に 16 はみ出します（リングを含めた高さ 24 のうち、8 が重なります）。アイコンを入れるものは、自分の端の内側にその分の余地を残します。タブバーでは、バーの上の線とアイコンの上端の間を少なくとも 16 空けます。こうすると、バッジが線を越えて、下をスクロールするページの上に載ることはありません。余地が 11.5 だと、タブバーのバッジは線を 4.5 越え、下をスクロールするコンテンツの上に載ってしまいます。"
+      },
+      "tr": {
+        "title": "Bir Simgeye İliştirilmiş",
+        "text": "Sol alt köşesi, halkası dahil, simgenin sağ üst köşesinin üzerine 8 × 8 biner; böylece daha geniş bir sayı (120, 99+ olarak görünür) dışa doğru, sağa ve yukarı büyür, simgenin üzerine asla daha fazla binmez. Bunun yerine köşeye ortalansaydı, bir \"23\" 20 px'lik bir zilin 14 × 12'lik kısmını kapatırdı.\n\nBu yüzden simgesinin 16 üstüne çıkar (halkası dahil 24 yüksekliğinde, bunun 8'i simgenin üzerinde). Simgeyi tutan her şey, kendi kenarının içinde ona bu yeri bırakır: bir sekme çubuğunda, çubuğun üst çizgisi ile simgelerin üst kenarları arasında en az 16; böylece bir rozet asla çizgiyi aşıp altında kayan sayfanın üzerine binmez. 11,5 yer olduğunda, bir sekme çubuğunun rozetleri çizgiyi 4,5 aşar ve altında kayan içeriğin üzerine biner."
+      },
+      "ru": {
+        "title": "На иконке",
+        "text": "Его левый нижний угол, вместе с кольцом, заходит на 8 × 8 на правый верхний угол иконки, поэтому более широкое число (120 показывается как 99+) растёт наружу, вправо и вверх, и никогда не заходит на иконку дальше. Если бы он был центрирован по углу, \"23\" закрывало бы 14 × 12 колокольчика размером 20 px.\n\nПоэтому он поднимается на 16 над своей иконкой (высота 24 вместе с кольцом, из них 8 — поверх иконки). То, что содержит иконку, оставляет ему это место внутри собственного края: в панели вкладок — не меньше 16 между верхней линией панели и верхом иконок, чтобы бейдж никогда не пересекал линию и не оказывался поверх страницы, которая прокручивается под ней. Если места 11,5, бейджи панели вкладок поднимаются на 4,5 над линией и ложатся на контент, прокручивающийся под ней."
+      },
+      "zh": {
+        "title": "固定在图标上",
+        "text": "它的左下角（含外环）压在图标右上角上 8 × 8 的范围，因此更宽的数字（120 显示为 99+）会向外、向右和向上生长，绝不会更多地盖住图标。如果改为以该角为中心，一个 \"23\" 会盖住 20 px 铃铛图标中 14 × 12 的范围。\n\n因此它比图标高出 16（含外环高 24，其中 8 压在图标上）。容纳图标的东西要在自己的边缘之内给它留出这些空间：在标签栏中，栏的顶线与图标顶部之间至少留 16，这样徽标就不会越过那条线，压在下方滚动的页面上。如果只留 11.5 的空间，标签栏的徽标会高出那条线 4.5，压到下方滚动的内容上。"
+      },
+      "pt": {
+        "title": "Preso a um Ícone",
+        "text": "Seu canto inferior esquerdo, anel incluído, fica 8 × 8 sobre o canto superior direito do ícone, de modo que um número mais largo (120 aparece como 99+) cresce para fora, para a direita e para cima, nunca mais para cima do ícone. Centralizado no canto, um \"23\" cobre 14 × 12 de um sino de 20 px.\n\nPor isso ele sobe 16 acima do seu ícone (24 de altura, anel incluído, 8 deles sobre o ícone). O que quer que contenha o ícone deixa esse espaço dentro da própria borda: em uma barra de abas, pelo menos 16 entre a linha superior da barra e o topo dos ícones, para que um badge nunca cruze a linha e fique sobre a página que rola por baixo dela. Com 11,5 de espaço, os badges de uma barra de abas sobem 4,5 acima da linha, para cima do conteúdo que rola por baixo dela."
+      }
+    },
+    "A Count That Rolls": {
+      "en": "`animate` rolls a new count in, digit by digit, as [RollingNumber](#/Components/RollingNumber) does: a higher one from the top, a lower one from below, in 0.3s. Use it for a count people watch change: how many are selected, how many are unread. With less motion asked for the number is simply the new one.",
+      "ja": {
+        "title": "回転して変わる件数",
+        "text": "`animate` は、[RollingNumber](#/Components/RollingNumber) と同じように、新しい件数を 1 桁ずつ回転させて表示します。増えたときは上から、減ったときは下から、0.3s で入ります。選択中の件数や未読の件数など、変化を見守る件数に使ってください。動きを減らす設定のときは、数字は単に新しい値になります。"
+      },
+      "tr": {
+        "title": "Dönerek Değişen Bir Sayı",
+        "text": "`animate` yeni bir sayıyı, [RollingNumber](#/Components/RollingNumber) gibi, basamak basamak döndürerek getirir: daha büyüğü üstten, daha küçüğü alttan, 0,3s içinde. İnsanların değişimini izlediği bir sayı için kullanın: kaç tanesi seçili, kaç tanesi okunmamış. Daha az hareket istendiğinde sayı doğrudan yeni değer olur."
+      },
+      "ru": {
+        "title": "Число, которое прокручивается",
+        "text": "`animate` вкатывает новое число цифра за цифрой, как это делает [RollingNumber](#/Components/RollingNumber): большее — сверху, меньшее — снизу, за 0,3s. Используйте его для числа, за изменением которого следят: сколько выбрано, сколько не прочитано. Если запрошено меньше движения, число просто становится новым."
+      },
+      "zh": {
+        "title": "滚动变化的计数",
+        "text": "`animate` 让新的计数逐位滚入，就像 [RollingNumber](#/Components/RollingNumber) 那样：变大时从上方滚入，变小时从下方滚入，用时 0.3s。把它用在人们会看着它变化的计数上：选中了多少、有多少未读。在要求减少动效时，数字会直接变成新值。"
+      },
+      "pt": {
+        "title": "Uma Contagem que Rola",
+        "text": "`animate` faz uma nova contagem entrar rolando, algarismo por algarismo, como faz o [RollingNumber](#/Components/RollingNumber): uma maior vem de cima, uma menor vem de baixo, em 0,3s. Use para uma contagem que as pessoas veem mudar: quantos estão selecionados, quantos não foram lidos. Quando se pede menos movimento, o número simplesmente passa a ser o novo."
+      }
+    },
+    "Entrance, Exit, Count and Status": {
+      "en": "Hide plays the way out and Show the way in, and so does the count reaching 0 and leaving it. Move the count while the badge shows and it stays still. Each status is its fill with the page's colour on it, 4.5:1 in every theme.",
+      "ja": {
+        "title": "登場、退場、件数とステータス",
+        "text": "Hide は退場を、Show は登場を再生します。件数が 0 になるとき、0 でなくなるときも同じです。バッジが表示されている間に件数を動かしても、バッジは動きません。各ステータスは、その塗りの上にページの色を載せたもので、どのテーマでも 4.5:1 です。"
+      },
+      "tr": {
+        "title": "Giriş, Çıkış, Sayı ve Durum",
+        "text": "Hide çıkışı, Show ise girişi oynatır; sayının 0'a ulaşması ve 0'dan ayrılması da öyle. Rozet görünürken sayıyı değiştirdiğinizde rozet yerinde durur. Her durum türü, üzerinde sayfanın rengi bulunan kendi dolgusudur; her temada 4,5:1."
+      },
+      "ru": {
+        "title": "Появление, исчезновение, число и статус",
+        "text": "Hide проигрывает исчезновение, а Show — появление; то же происходит, когда число доходит до 0 и уходит от него. Если менять число, пока бейдж виден, он остаётся на месте. Каждый статус — это его заливка с цветом страницы поверх неё, 4,5:1 в каждой теме."
+      },
+      "zh": {
+        "title": "进入、退出、计数与状态类型",
+        "text": "Hide 播放退出，Show 播放进入；计数变为 0 和离开 0 时也是如此。在徽标显示期间改变计数，它保持不动。每种状态类型都是它的填充色加上页面的颜色，在每个主题中都是 4.5:1。"
+      },
+      "pt": {
+        "title": "Entrada, Saída, Contagem e Status",
+        "text": "Hide reproduz a saída e Show a entrada, e o mesmo acontece quando a contagem chega a 0 e quando sai dele. Mude a contagem enquanto o badge está visível e ele fica parado. Cada status é o seu preenchimento com a cor da página sobre ele, 4,5:1 em todos os temas."
+      }
+    }
+  }
+}

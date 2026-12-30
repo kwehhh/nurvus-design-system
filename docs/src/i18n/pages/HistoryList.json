@@ -1,0 +1,73 @@
+{
+  "description": {
+    "en": "Undo history as a list (Photoshop's History panel): every step newest first with its number, what it did and when, the current step marked, the undone steps faded above it, and a \"start\" row at the bottom. Clicking any row jumps to that step. Purely presentational: the app owns the history and passes `steps` (oldest first) plus `index`, the number of steps currently applied.",
+    "ja": {
+      "lede": "取り消し履歴をリストにしたものです（Photoshop のヒストリーパネル）。すべてのステップを新しい順に、番号、行った内容、時刻とともに並べ、現在のステップに印を付け、取り消されたステップはその上に薄く表示し、いちばん下に「start」の行を置きます。",
+      "rest": "どの行をクリックしても、そのステップに移ります。表示専用のコンポーネントです。履歴はアプリが持ち、`steps`（古い順）と、現在適用されているステップ数である `index` を渡します。"
+    },
+    "tr": {
+      "lede": "Liste olarak geri alma geçmişi (Photoshop'un History paneli): her adım en yeniden eskiye, numarasıyla, ne yaptığıyla ve zamanıyla; geçerli adım işaretli, geri alınan adımlar onun üstünde soluk ve en altta bir \"start\" satırı.",
+      "rest": "Herhangi bir satıra tıklamak o adıma atlar. Yalnızca görünümden ibarettir: geçmiş uygulamaya aittir; uygulama `steps` (en eskiden yeniye) ile o anda uygulanmış adım sayısı olan `index` değerini verir."
+    },
+    "ru": {
+      "lede": "История отмены в виде списка (панель History в Photoshop): все шаги, начиная с самого нового, с номером, тем, что шаг сделал, и временем; текущий шаг отмечен, отменённые шаги над ним приглушены, а внизу — строка «start».",
+      "rest": "Щелчок по любой строке переходит к этому шагу. Компонент только отображает: историей владеет приложение, оно передаёт `steps` (начиная с самого старого) и `index` — число шагов, применённых сейчас."
+    },
+    "zh": {
+      "lede": "以列表形式呈现的撤销历史（类似 Photoshop 的 History 面板）：每一步按从新到旧排列，带有编号、所做的操作和时间，当前步骤带有标记，已撤销的步骤在它上方淡显，底部有一行“start”。",
+      "rest": "点击任意一行即可跳到该步骤。它纯粹用于展示：历史由应用持有，应用传入 `steps`（从旧到新）以及 `index`，即当前已应用的步骤数。"
+    },
+    "pt": {
+      "lede": "O histórico de desfazer como uma lista (o painel History do Photoshop): cada passo, do mais novo para o mais antigo, com seu número, o que ele fez e quando, o passo atual marcado, os passos desfeitos esmaecidos acima dele e uma linha \"start\" no final.",
+      "rest": "Clicar em qualquer linha salta para aquele passo. É puramente de apresentação: o app é dono do histórico e passa `steps` (do mais antigo para o mais novo) e `index`, o número de passos aplicados no momento."
+    }
+  },
+  "sections": {
+    "Undo History": {
+      "en": "Newest first. Click a row to jump to it: the rows above it fade (undone, one click redoes), and the bottom row returns to the start.",
+      "ja": {
+        "title": "取り消し履歴",
+        "text": "新しい順です。行をクリックするとそこに移ります。その上の行は薄くなり（取り消された状態で、1 回のクリックでやり直せます）、いちばん下の行は開始時点に戻します。"
+      },
+      "tr": {
+        "title": "Geri Alma Geçmişi",
+        "text": "En yeni en üstte. Bir satıra atlamak için ona tıklayın: üstündeki satırlar solar (geri alınmıştır, tek tıklama yeniden yapar), en alttaki satır ise başlangıca döndürür."
+      },
+      "ru": {
+        "title": "История отмены",
+        "text": "Сначала самые новые. Щёлкните по строке, чтобы перейти к ней: строки над ней приглушаются (они отменены, один щелчок возвращает их), а нижняя строка возвращает к началу."
+      },
+      "zh": {
+        "title": "撤销历史",
+        "text": "最新的在最前。点击某一行即可跳到它：它上方的行会淡显（已撤销，点击一次即可重做），底部那一行则回到起点。"
+      },
+      "pt": {
+        "title": "Histórico de Desfazer",
+        "text": "Os mais novos primeiro. Clique em uma linha para saltar até ela: as linhas acima dela ficam esmaecidas (desfeitas, um clique as refaz), e a linha do final volta ao início."
+      }
+    },
+    "Nothing to Show Yet": {
+      "en": "With no steps it renders nothing, so the host can show its own empty message.",
+      "ja": {
+        "title": "まだ表示するものがないとき",
+        "text": "ステップがないときは何もレンダリングしないので、ホスト側で独自の空のメッセージを表示できます。"
+      },
+      "tr": {
+        "title": "Henüz Gösterilecek Bir Şey Yok",
+        "text": "Hiç adım yokken hiçbir şey çizmez, böylece onu barındıran yer kendi boş iletisini gösterebilir."
+      },
+      "ru": {
+        "title": "Пока нечего показывать",
+        "text": "Без шагов он ничего не отрисовывает, так что содержащий его элемент может показать собственное сообщение о пустом состоянии."
+      },
+      "zh": {
+        "title": "尚无内容可显示",
+        "text": "没有步骤时它不渲染任何内容，这样宿主就可以显示自己的空状态信息。"
+      },
+      "pt": {
+        "title": "Nada para Mostrar Ainda",
+        "text": "Sem passos, ele não renderiza nada, para que o hospedeiro possa mostrar sua própria mensagem de vazio."
+      }
+    }
+  }
+}

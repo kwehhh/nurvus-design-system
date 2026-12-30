@@ -1,0 +1,50 @@
+{
+  "description": {
+    "en": "Somewhere on a page that takes files dragged from the computer. It draws nothing of its own until files are over it; then a dashed outline in the accent, over what it wraps, says what a drop does. A drag of text or a link leaves it alone. It is an addition, never the only way: keep a button that opens the file picker beside it. From FieldRun.",
+    "ja": {
+      "lede": "コンピューターからドラッグしたファイルを受け取る、ページ上の場所です。",
+      "rest": "ファイルがその上に来るまでは、自分では何も描きません。上に来ると、包んでいるものの上にアクセントの色の破線の枠が現れ、ドロップすると何が起こるかを伝えます。テキストやリンクのドラッグには反応しません。これは追加の手段であり、唯一の方法にはしません。ファイル選択を開くボタンを横に残してください。FieldRun から来たものです。"
+    },
+    "tr": {
+      "lede": "Sayfada, bilgisayardan sürüklenen dosyaları alan bir yer.",
+      "rest": "Dosyalar üzerine gelene kadar kendisi hiçbir şey çizmez; geldiğinde, sardığı şeyin üzerinde vurgu renginde kesikli bir çerçeve, bırakmanın ne yapacağını söyler. Sürüklenen bir metne ya da bağlantıya karışmaz. Bir eklentidir, hiçbir zaman tek yol değildir: yanında dosya seçiciyi açan bir düğme bulundurun. FieldRun'dan."
+    },
+    "ru": {
+      "lede": "Место на странице, которое принимает файлы, перетащенные с компьютера.",
+      "rest": "Само оно ничего не рисует, пока над ним нет файлов; тогда пунктирный контур акцентного цвета поверх того, что оно оборачивает, говорит, что произойдёт при отпускании. Перетаскивание текста или ссылки оно не трогает. Это дополнение, но никогда не единственный способ: оставьте рядом кнопку, которая открывает выбор файлов. Из FieldRun."
+    },
+    "zh": {
+      "lede": "页面上接收从电脑拖入的文件的区域。",
+      "rest": "在文件拖到它上方之前，它自己什么都不绘制；拖到上方后，会在它所包裹的内容之上出现一圈强调色的虚线轮廓，说明松手后会发生什么。拖动文字或链接时它不作反应。它只是一种补充，绝不是唯一的方式：请在旁边保留一个打开文件选择器的按钮。来自 FieldRun。"
+    },
+    "pt": {
+      "lede": "Um lugar na página que recebe arquivos arrastados do computador.",
+      "rest": "Ele não desenha nada por conta própria até que haja arquivos sobre ele; então, um contorno tracejado na cor de destaque, sobre o que ele envolve, diz o que acontece ao soltar. Um arrasto de texto ou de um link não o afeta. É um complemento, nunca o único caminho: mantenha ao lado um botão que abra o seletor de arquivos. Veio do FieldRun."
+    }
+  },
+  "sections": {
+    "Over a Row": {
+      "en": "Drag a file from your computer over the row.",
+      "ja": {
+        "title": "行の上に",
+        "text": "コンピューターからファイルを行の上にドラッグしてください。"
+      },
+      "tr": {
+        "title": "Bir Satırın Üzerinde",
+        "text": "Bilgisayarınızdan bir dosyayı satırın üzerine sürükleyin."
+      },
+      "ru": {
+        "title": "Над строкой",
+        "text": "Перетащите файл с компьютера на строку."
+      },
+      "zh": {
+        "title": "在一行之上",
+        "text": "从电脑中把一个文件拖到这一行上。"
+      },
+      "pt": {
+        "title": "Sobre uma Linha",
+        "text": "Arraste um arquivo do seu computador para cima da linha."
+      }
+    }
+  }
+}

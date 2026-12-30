@@ -1,0 +1,142 @@
+{
+  "description": {
+    "en": "A rule between two things that are not the same kind of thing: sections whose only other separator is space, where space has not been enough. Not between the rows of a list: a rule under every row turns a list into a table. A real <hr>, so screen readers say \"separator\"; with a label, a separator named by it (an <hr> can hold no words).",
+    "ja": {
+      "lede": "種類の異なる 2 つのものの間に引く罫線です。ほかの区切りが余白しかなく、その余白だけでは足りなかったセクションの間に使います。",
+      "rest": "リストの行の間には使いません。すべての行の下に罫線を引くと、リストが表になってしまいます。本物の <hr> なので、スクリーンリーダーは「separator」と読み上げます。ラベルを付けると、そのラベルで名前が付いた区切りになります（<hr> は言葉を含められません）。"
+    },
+    "tr": {
+      "lede": "Aynı türden olmayan iki şeyin arasındaki bir çizgi: başka tek ayırıcısı boşluk olan ve boşluğun yetmediği bölümler arasında.",
+      "rest": "Bir listenin satırları arasında değil: her satırın altındaki bir çizgi listeyi tabloya çevirir. Gerçek bir <hr> olduğu için ekran okuyucular \"separator\" der; etiketi varsa, onunla adlandırılmış bir ayırıcı olur (bir <hr> sözcük içeremez)."
+    },
+    "ru": {
+      "lede": "Линия между двумя вещами разного рода: между разделами, у которых нет другого разделителя, кроме отступа, и где отступа оказалось мало.",
+      "rest": "Не между строками списка: линия под каждой строкой превращает список в таблицу. Это настоящий <hr>, поэтому программы чтения с экрана произносят «separator»; с подписью это разделитель, названный ею (в <hr> не может быть слов)."
+    },
+    "zh": {
+      "lede": "两个不同类事物之间的一条分隔线：用在除了留白之外没有其他分隔、而留白又不够的区块之间。",
+      "rest": "不要用在列表的行与行之间：每一行下面都画线，列表就变成了表格。它是真正的 <hr>，所以屏幕阅读器会读出“separator”；带标签时，它是以该标签命名的分隔符（<hr> 里不能放文字）。"
+    },
+    "pt": {
+      "lede": "Uma linha entre duas coisas que não são do mesmo tipo: seções cujo único outro separador é o espaço, onde o espaço não foi suficiente.",
+      "rest": "Não entre as linhas de uma lista: uma linha sob cada item transforma a lista em tabela. É um <hr> de verdade, então os leitores de tela dizem \"separator\"; com um rótulo, é um separador nomeado por ele (um <hr> não pode conter palavras)."
+    }
+  },
+  "sections": {
+    "Between Sections": {
+      "en": "Between two sections that are not the same kind of thing, when the space between them has not been enough: a team's people, then the fields its runs ask for. Not between the rows of a list; rows carry their own hairline (see [SummaryRow](#/Components/SummaryRow)).",
+      "ja": {
+        "title": "セクションの間",
+        "text": "種類の異なる 2 つのセクションの間で、間の余白だけでは足りなかったときに使います。たとえばチームのメンバーと、そのチームの run が求めるフィールドです。リストの行の間には使いません。行にはそれぞれのヘアラインがあります（[SummaryRow](#/Components/SummaryRow) を参照）。"
+      },
+      "tr": {
+        "title": "Bölümler Arasında",
+        "text": "Aynı türden olmayan iki bölümün arasında, aralarındaki boşluk yetmediğinde: bir ekibin kişileri, sonra o ekibin run'larının istediği alanlar. Bir listenin satırları arasında değil; satırların kendi ince çizgisi vardır (bkz. [SummaryRow](#/Components/SummaryRow))."
+      },
+      "ru": {
+        "title": "Между разделами",
+        "text": "Между двумя разделами разного рода, когда отступа между ними оказалось мало: люди команды, затем поля, которые запрашивают её run. Не между строками списка; у строк есть своя тонкая линия (см. [SummaryRow](#/Components/SummaryRow))."
+      },
+      "zh": {
+        "title": "区块之间",
+        "text": "用在两个不同类的区块之间，且它们之间的留白不够时：先是团队的成员，然后是该团队的 run 要求填写的字段。不要用在列表的行与行之间；行有自己的细线（参见 [SummaryRow](#/Components/SummaryRow)）。"
+      },
+      "pt": {
+        "title": "Entre Seções",
+        "text": "Entre duas seções que não são do mesmo tipo, quando o espaço entre elas não foi suficiente: as pessoas de uma equipe e, depois, os campos que os runs dela pedem. Não entre as linhas de uma lista; as linhas têm seu próprio fio (veja [SummaryRow](#/Components/SummaryRow))."
+      }
+    },
+    "With a Label": {
+      "en": "Where a stream of things changes day or group, the words at the rule's start and the rule running on after them: a conversation's messages, Thursday's then Saturday's. Screen readers hear a separator named by the words.",
+      "ja": {
+        "title": "ラベル付き",
+        "text": "連続するものの日付やグループが変わるところで、罫線の始まりに言葉を置き、その後ろに罫線を続けます。たとえば会話のメッセージで、木曜日の分、次に土曜日の分です。スクリーンリーダーには、その言葉で名前が付いた区切りとして聞こえます。"
+      },
+      "tr": {
+        "title": "Etiketli",
+        "text": "Bir şeyler akışının gün ya da grup değiştirdiği yerde, sözcükler çizginin başında durur ve çizgi onlardan sonra sürer: bir konuşmanın iletileri, önce perşembeninkiler, sonra cumartesininkiler. Ekran okuyucular, bu sözcüklerle adlandırılmış bir ayırıcı duyar."
+      },
+      "ru": {
+        "title": "С подписью",
+        "text": "Там, где в потоке элементов меняется день или группа, слова стоят в начале линии, а линия продолжается после них: сообщения в разговоре, сначала за четверг, затем за субботу. Программы чтения с экрана слышат разделитель, названный этими словами."
+      },
+      "zh": {
+        "title": "带标签",
+        "text": "在一连串内容更换日期或分组的地方，文字位于分隔线的起点，线在文字之后继续延伸：比如一段对话里的消息，先是星期四的，然后是星期六的。屏幕阅读器听到的是以这些文字命名的分隔符。"
+      },
+      "pt": {
+        "title": "Com um Rótulo",
+        "text": "Onde uma sequência de coisas muda de dia ou de grupo, as palavras ficam no início da linha e a linha continua depois delas: as mensagens de uma conversa, as de quinta-feira e depois as de sábado. Os leitores de tela ouvem um separador nomeado pelas palavras."
+      }
+    },
+    "A Choice: Or": {
+      "en": "`labelAlign=\"center\"` puts the words in the middle with the rule on both sides: between two ways to do one thing, as \"or\" between signing in with a password and with an emailed link, where an \"or\" at the start reads awkwardly.",
+      "ja": {
+        "title": "選択: Or",
+        "text": "`labelAlign=\"center\"` は言葉を中央に置き、その両側に罫線を引きます。1 つのことを行う 2 つの方法の間に使います。たとえば、パスワードでのサインインとメールで届くリンクでのサインインの間の「or」です。ここでは「or」が始まりにあると不自然に読めます。"
+      },
+      "tr": {
+        "title": "Bir Seçim: Or",
+        "text": "`labelAlign=\"center\"` sözcükleri ortaya koyar, çizgi iki yanda kalır: bir işi yapmanın iki yolu arasında, örneğin parolayla oturum açmak ile e-postayla gönderilen bir bağlantıyla oturum açmak arasındaki \"or\" gibi; burada başta duran bir \"or\" tuhaf okunur."
+      },
+      "ru": {
+        "title": "Выбор: Or",
+        "text": "`labelAlign=\"center\"` ставит слова посередине, а линия идёт по обе стороны: между двумя способами сделать одно и то же, как «or» между входом по паролю и входом по ссылке из письма, где «or» в начале читается неловко."
+      },
+      "zh": {
+        "title": "二选一：Or",
+        "text": "`labelAlign=\"center\"` 把文字放在中间，两侧都是分隔线：用在做同一件事的两种方式之间，例如用密码登录和用邮件链接登录之间的“or”，这时把“or”放在起点读起来会很别扭。"
+      },
+      "pt": {
+        "title": "Uma Escolha: Or",
+        "text": "`labelAlign=\"center\"` coloca as palavras no meio, com a linha dos dois lados: entre duas maneiras de fazer a mesma coisa, como o \"or\" entre entrar com uma senha e entrar com um link enviado por e-mail, onde um \"or\" no início soa estranho."
+      }
+    },
+    "Spacing": {
+      "en": "`spacing={ 16 }` for groups inside one section; 32, the default, between sections ([Spacing](#/Foundations/Spacing)).",
+      "ja": {
+        "title": "スペーシング",
+        "text": "`spacing={ 16 }` は 1 つのセクションの中のグループ用です。既定の 32 はセクションの間に使います（[スペーシング](#/Foundations/Spacing)）。"
+      },
+      "tr": {
+        "title": "Boşluklar",
+        "text": "`spacing={ 16 }` tek bir bölümün içindeki gruplar içindir; varsayılan olan 32 ise bölümler arasında kullanılır ([Boşluklar](#/Foundations/Spacing))."
+      },
+      "ru": {
+        "title": "Отступы",
+        "text": "`spacing={ 16 }` — для групп внутри одного раздела; 32, значение по умолчанию, — между разделами ([Отступы](#/Foundations/Spacing))."
+      },
+      "zh": {
+        "title": "间距",
+        "text": "`spacing={ 16 }` 用于同一区块内的分组；默认值 32 用于区块之间（[间距](#/Foundations/Spacing)）。"
+      },
+      "pt": {
+        "title": "Espaçamento",
+        "text": "`spacing={ 16 }` para grupos dentro de uma seção; 32, o padrão, entre seções ([Espaçamento](#/Foundations/Spacing))."
+      }
+    },
+    "In a Card": {
+      "en": "Inside one card, between two groups that are not the same kind of thing: 16, the room for groups inside a section.",
+      "ja": {
+        "title": "カードの中で",
+        "text": "1 枚のカードの中で、種類の異なる 2 つのグループの間に使います。16 は、セクションの中のグループのための余白です。"
+      },
+      "tr": {
+        "title": "Bir Kartın İçinde",
+        "text": "Tek bir kartın içinde, aynı türden olmayan iki grubun arasında: 16, bir bölümün içindeki gruplar için ayrılan boşluk."
+      },
+      "ru": {
+        "title": "В карточке",
+        "text": "Внутри одной карточки, между двумя группами разного рода: 16 — отступ для групп внутри раздела."
+      },
+      "zh": {
+        "title": "在卡片中",
+        "text": "在一张卡片内，用在两个不同类的分组之间：16，即区块内分组所用的间距。"
+      },
+      "pt": {
+        "title": "Em um Cartão",
+        "text": "Dentro de um cartão, entre dois grupos que não são do mesmo tipo: 16, o espaço para grupos dentro de uma seção."
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "description": {
+    "en": "A message in the flow of the page, about the page: a failure to fix, a warning, a result, a hint. The tone's color tints its box and draws its edge and icon (each fill is worked out from the theme's own tone, so it reads as that tone); the words stay the theme's text color. Checked in every theme when the themes are built: the words 4.5:1 on each wash, the icon 3:1 on it, the edge 3:1 on the page and on a card. Danger is announced at once (role=\"alert\"); the other tones politely (role=\"status\"). For news that comes and goes on its own, use a toast.",
+    "ja": {
+      "lede": "ページの流れの中に置く、そのページについてのメッセージです。直すべき失敗、警告、結果、ヒントなどです。",
+      "rest": "トーンの色がボックスを淡く染め、縁とアイコンを描きます（それぞれの塗りはテーマ自身のトーンから算出されるので、そのトーンとして読み取れます）。文字はテーマの文字色のままです。テーマのビルド時に、すべてのテーマで確認しています。文字は各淡色の上で 4.5:1、アイコンはその上で 3:1、縁はページ上とカード上で 3:1 です。danger はただちに読み上げられ（role=\"alert\"）、ほかのトーンは控えめに読み上げられます（role=\"status\"）。ひとりでに現れて消えるお知らせには、トーストを使ってください。"
+    },
+    "tr": {
+      "lede": "Sayfanın akışı içinde, sayfayla ilgili bir ileti: düzeltilecek bir hata, bir uyarı, bir sonuç, bir ipucu.",
+      "rest": "Tonun rengi kutusunu hafifçe boyar, kenarını ve simgesini çizer (her dolgu temanın kendi tonundan hesaplanır, bu yüzden o ton olarak okunur); sözcükler temanın yazı renginde kalır. Temalar oluşturulurken her temada denetlenir: sözcükler her soluk dolgu üzerinde 4,5:1, simge onun üzerinde 3:1, kenar sayfada ve bir kartta 3:1. danger tonu hemen duyurulur (role=\"alert\"); öteki tonlar kibarca (role=\"status\"). Kendiliğinden gelip giden haberler için bir toast kullanın."
+    },
+    "ru": {
+      "lede": "Сообщение в потоке страницы о самой странице: ошибка, которую нужно исправить, предупреждение, результат, подсказка.",
+      "rest": "Цвет тона слегка окрашивает блок и рисует его край и значок (каждая заливка вычисляется из собственного тона темы, поэтому читается как этот тон); слова остаются цвета текста темы. Проверяется в каждой теме при сборке тем: слова — 4,5:1 на каждой заливке, значок — 3:1 на ней, край — 3:1 на странице и на карточке. Тон danger объявляется сразу (role=\"alert\"), остальные тона — вежливо (role=\"status\"). Для новостей, которые появляются и исчезают сами, используйте тост."
+    },
+    "zh": {
+      "lede": "位于页面内容流中、与页面本身有关的消息：需要修正的失败、警告、结果、提示。",
+      "rest": "色调的颜色为它的方框染上浅色，并绘制它的边缘和图标（每种填充都由主题自身的色调计算得出，因此看起来就是那种色调）；文字保持主题的文字颜色。构建主题时会在每个主题中检查：文字在每种浅色填充上为 4.5:1，图标在其上为 3:1，边缘在页面和卡片上为 3:1。danger 会立即播报（role=\"alert\"）；其他色调则礼貌地播报（role=\"status\"）。对于自行出现又消失的消息，请使用 toast。"
+    },
+    "pt": {
+      "lede": "Uma mensagem no fluxo da página, sobre a página: uma falha a corrigir, um aviso, um resultado, uma dica.",
+      "rest": "A cor do tom tinge a caixa e desenha a borda e o ícone (cada preenchimento é calculado a partir do tom do próprio tema, então é lido como esse tom); as palavras mantêm a cor de texto do tema. Verificado em todos os temas quando os temas são gerados: as palavras com 4,5:1 sobre cada preenchimento suave, o ícone com 3:1 sobre ele, a borda com 3:1 sobre a página e sobre um cartão. O tom danger é anunciado na hora (role=\"alert\"); os outros tons, de forma educada (role=\"status\"). Para novidades que aparecem e somem sozinhas, use um toast."
+    }
+  },
+  "sections": {
+    "Tones": {
+      "en": "info for a notice or a hint, success when it worked, warning when it may not, danger when it failed.",
+      "ja": {
+        "title": "トーン",
+        "text": "info はお知らせやヒントに、success はうまくいったときに、warning はうまくいかないかもしれないときに、danger は失敗したときに使います。"
+      },
+      "tr": {
+        "title": "Tonlar",
+        "text": "Bir bildirim ya da ipucu için info, işe yaradığında success, yaramayabileceğinde warning, başarısız olduğunda danger."
+      },
+      "ru": {
+        "title": "Тона",
+        "text": "info — для уведомления или подсказки, success — когда получилось, warning — когда может не получиться, danger — когда не получилось."
+      },
+      "zh": {
+        "title": "色调",
+        "text": "info 用于通知或提示，success 用于成功时，warning 用于可能不成功时，danger 用于失败时。"
+      },
+      "pt": {
+        "title": "Tons",
+        "text": "info para um aviso ou uma dica, success quando deu certo, warning quando pode não dar, danger quando falhou."
+      }
+    },
+    "With a Title and an Action": {
+      "en": "",
+      "ja": {
+        "title": "タイトルとアクション付き",
+        "text": ""
+      },
+      "tr": {
+        "title": "Başlık ve Eylemle",
+        "text": ""
+      },
+      "ru": {
+        "title": "С заголовком и действием",
+        "text": ""
+      },
+      "zh": {
+        "title": "带标题和操作",
+        "text": ""
+      },
+      "pt": {
+        "title": "Com um Título e uma Ação",
+        "text": ""
+      }
+    },
+    "Dismissible": {
+      "en": "`onDismiss` adds a close button (28px, named \"Dismiss\" for screen readers, or `dismissLabel`). Hide the callout in it.",
+      "ja": {
+        "title": "閉じられる",
+        "text": "`onDismiss` を渡すと閉じるボタンが付きます（28px、スクリーンリーダー向けの名前は「Dismiss」、または `dismissLabel`）。その中で Callout を非表示にしてください。"
+      },
+      "tr": {
+        "title": "Kapatılabilir",
+        "text": "`onDismiss` bir kapatma düğmesi ekler (28px, ekran okuyucular için adı \"Dismiss\" ya da `dismissLabel`). Callout'u onun içinde gizleyin."
+      },
+      "ru": {
+        "title": "Закрываемый",
+        "text": "`onDismiss` добавляет кнопку закрытия (28px, для программ чтения с экрана она называется «Dismiss» или так, как задано в `dismissLabel`). Скройте Callout в этом обработчике."
+      },
+      "zh": {
+        "title": "可关闭",
+        "text": "`onDismiss` 会添加一个关闭按钮（28px，对屏幕阅读器的名称为“Dismiss”，或由 `dismissLabel` 指定）。请在其中隐藏 Callout。"
+      },
+      "pt": {
+        "title": "Dispensável",
+        "text": "`onDismiss` adiciona um botão de fechar (28px, com o nome \"Dismiss\" para leitores de tela, ou `dismissLabel`). Oculte o Callout nele."
+      }
+    }
+  }
+}

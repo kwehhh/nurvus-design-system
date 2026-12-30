@@ -1,0 +1,96 @@
+{
+  "description": {
+    "en": "An icon from the NURVUS set: drawn on a 24-unit grid with round 2-unit lines, in the text's color (currentColor). With no size it fits the words beside it: as tall as a capital letter. Decorative unless you give it a label.",
+    "ja": {
+      "lede": "NURVUS のセットに含まれるアイコンです。24 単位のグリッドの上に、丸みのある 2 単位の線で、テキストの色（currentColor）で描かれます。",
+      "rest": "size を指定しない場合は、横にある言葉に合わせた大きさ、つまり大文字と同じ高さになります。label を渡さないかぎり、装飾として扱われます。"
+    },
+    "tr": {
+      "lede": "NURVUS setinden bir simge: 24 birimlik bir ızgarada, yuvarlak uçlu 2 birimlik çizgilerle, metnin renginde (currentColor) çizilir.",
+      "rest": "size verilmediğinde yanındaki sözcüklere uyar: bir büyük harf kadar yüksektir. Ona bir label vermediğiniz sürece süs amaçlıdır."
+    },
+    "ru": {
+      "lede": "Иконка из набора NURVUS: нарисована на сетке в 24 единицы скруглёнными линиями толщиной 2 единицы, в цвете текста (currentColor).",
+      "rest": "Без size она подстраивается под слова рядом: высотой с заглавную букву. Декоративная, если не задать ей label."
+    },
+    "zh": {
+      "lede": "NURVUS 图标集中的一个图标：绘制在 24 单位的网格上，线条为 2 单位的圆头线，颜色取文字的颜色（currentColor）。",
+      "rest": "不指定 size 时，它会与旁边的文字相配：与大写字母等高。除非给它一个 label，否则它只是装饰。"
+    },
+    "pt": {
+      "lede": "Um ícone do conjunto do NURVUS: desenhado em uma grade de 24 unidades, com linhas arredondadas de 2 unidades, na cor do texto (currentColor).",
+      "rest": "Sem size, ele se ajusta às palavras ao lado: da altura de uma letra maiúscula. É decorativo, a menos que você lhe dê um label."
+    }
+  },
+  "sections": {
+    "Any Icon, Any Size, Any Color": {
+      "en": "What an Icon can be, at a glance: any of the set by `name`, as tall as its words' capitals or a `size` of its own, in its text's color or one it is given, and with a `label` when it stands alone and means something. Every icon is in **Foundations → Icons**.",
+      "ja": {
+        "title": "どのアイコンも、どのサイズでも、どの色でも",
+        "text": "Icon にできることをひと目で示します。`name` でセットの中のどれでも選べ、言葉の大文字と同じ高さにも、独自の `size` にもでき、テキストの色にも、指定した色にもなり、単独で置かれて意味を持つときは `label` を付けられます。すべてのアイコンは**基礎 → アイコン**にあります。"
+      },
+      "tr": {
+        "title": "Her Simge, Her Boyut, Her Renk",
+        "text": "Bir Icon'un neler olabileceği, bir bakışta: `name` ile setteki herhangi biri, sözcüklerinin büyük harfleri kadar yüksek ya da kendine ait bir `size` ile, metninin renginde ya da ona verilen bir renkte, tek başına durup bir anlam taşıdığında da bir `label` ile. Bütün simgeler **Temeller → Simgeler** sayfasındadır."
+      },
+      "ru": {
+        "title": "Любая иконка, любой размер, любой цвет",
+        "text": "Какой может быть Icon, с одного взгляда: любая из набора по `name`, высотой с заглавные буквы своих слов или с собственным `size`, в цвете своего текста или в заданном цвете, и с `label`, когда она стоит одна и что-то означает. Все иконки находятся в разделе **Основы → Иконки**."
+      },
+      "zh": {
+        "title": "任意图标、任意尺寸、任意颜色",
+        "text": "Icon 能做到什么，一目了然：通过 `name` 选用图标集中的任意一个，与文字的大写字母等高或使用自己的 `size`，采用文字的颜色或指定的颜色，并在它单独出现且有含义时加上 `label`。所有图标都在**基础 → 图标**中。"
+      },
+      "pt": {
+        "title": "Qualquer Ícone, Qualquer Tamanho, Qualquer Cor",
+        "text": "O que um Icon pode ser, de relance: qualquer um do conjunto pelo `name`, da altura das maiúsculas de suas palavras ou com um `size` próprio, na cor do seu texto ou em uma cor que lhe é dada, e com um `label` quando está sozinho e significa algo. Todos os ícones estão em **Fundamentos → Ícones**."
+      }
+    },
+    "Sized and Colored by Its Text": {
+      "en": "With no `size` an icon fits the words beside it: drawn as tall as a capital letter, standing on the baseline, so it is never taller than its words. It takes their color too. `size=\"1em\"` draws a box as tall as the text size instead. Every icon is in **Foundations → Icons**.",
+      "ja": {
+        "title": "テキストに合わせたサイズと色",
+        "text": "`size` を指定しない場合、アイコンは横にある言葉に合わせた大きさになります。大文字と同じ高さで、ベースラインの上に立つように描かれるので、言葉より高くなることはありません。色も言葉と同じになります。`size=\"1em\"` にすると、代わりに文字サイズと同じ高さのボックスで描かれます。すべてのアイコンは**基礎 → アイコン**にあります。"
+      },
+      "tr": {
+        "title": "Boyutu ve Rengi Metninden",
+        "text": "`size` verilmediğinde bir simge yanındaki sözcüklere uyar: bir büyük harf kadar yüksek ve taban çizgisine oturacak biçimde çizilir, bu yüzden hiçbir zaman sözcüklerinden yüksek olmaz. Rengini de onlardan alır. `size=\"1em\"` ise bunun yerine yazı boyutu kadar yüksek bir kutu çizer. Bütün simgeler **Temeller → Simgeler** sayfasındadır."
+      },
+      "ru": {
+        "title": "Размер и цвет от текста",
+        "text": "Без `size` иконка подстраивается под слова рядом: она рисуется высотой с заглавную букву и стоит на базовой линии, поэтому никогда не бывает выше своих слов. Их цвет она тоже перенимает. `size=\"1em\"` вместо этого рисует блок высотой с размер шрифта. Все иконки находятся в разделе **Основы → Иконки**."
+      },
+      "zh": {
+        "title": "尺寸和颜色随文字而定",
+        "text": "不指定 `size` 时，图标会与旁边的文字相配：绘制成与大写字母等高，并立在基线上，因此绝不会比文字更高。它也会采用文字的颜色。`size=\"1em\"` 则改为绘制一个与字号等高的方框。所有图标都在**基础 → 图标**中。"
+      },
+      "pt": {
+        "title": "Tamanho e Cor Dados pelo Texto",
+        "text": "Sem `size`, um ícone se ajusta às palavras ao lado: é desenhado da altura de uma letra maiúscula, apoiado na linha de base, então nunca fica mais alto que suas palavras. Ele também assume a cor delas. `size=\"1em\"` desenha, em vez disso, uma caixa da altura do tamanho do texto. Todos os ícones estão em **Fundamentos → Ícones**."
+      }
+    },
+    "In a Button": {
+      "en": "Put the icon beside the words. An icon alone needs a `label`, which screen readers read; with words beside it, leave the label out (the icon is decorative).",
+      "ja": {
+        "title": "ボタンの中で",
+        "text": "アイコンを言葉の横に置きます。アイコンだけの場合は `label` が必要で、スクリーンリーダーはそれを読み上げます。横に言葉があるときは、label を省いてください（アイコンは装飾になります）。"
+      },
+      "tr": {
+        "title": "Bir Düğmenin İçinde",
+        "text": "Simgeyi sözcüklerin yanına koyun. Tek başına bir simgeye, ekran okuyucuların okuduğu bir `label` gerekir; yanında sözcükler varsa label'ı vermeyin (simge süs amaçlıdır)."
+      },
+      "ru": {
+        "title": "В кнопке",
+        "text": "Поставьте иконку рядом со словами. Иконке без слов нужен `label`, его читают программы чтения с экрана; если рядом есть слова, label не задавайте (иконка декоративная)."
+      },
+      "zh": {
+        "title": "在按钮中",
+        "text": "把图标放在文字旁边。单独的图标需要 `label`，屏幕阅读器会读出它；旁边有文字时，不要加 label（图标只是装饰）。"
+      },
+      "pt": {
+        "title": "Em um Botão",
+        "text": "Coloque o ícone ao lado das palavras. Um ícone sozinho precisa de um `label`, que os leitores de tela leem; com palavras ao lado, deixe o label de fora (o ícone é decorativo)."
+      }
+    }
+  }
+}

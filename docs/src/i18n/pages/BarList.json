@@ -1,0 +1,211 @@
+{
+  "description": {
+    "en": "Bars side by side in a list, each as long as its value with the number at its tip, the largest first: where people came from, what they read, which countries. One series in the accent, so no legend; bars 8 thick, square at the start and 4 round at the tip. Every number is written out, so nothing hides in a tooltip or needs a table: a screen reader hears each name and its number in words. `limit` shows the first few and a \"Show all\" button for the rest.",
+    "ja": {
+      "lede": "リストに並んだバーです。それぞれが値に応じた長さで、先端に数値が付き、大きい順に並びます。人がどこから来たか、何を読んだか、どの国からか、といった内容に使います。",
+      "rest": "系列は 1 つでアクセント色なので、凡例はありません。バーの太さは 8 で、始点は四角く、先端は 4 の丸みです。すべての数値が書き出されているので、ツールチップに隠れるものはなく、表も必要ありません。スクリーンリーダーでは、それぞれの名前とその数値が言葉で読み上げられます。`limit` を付けると、最初のいくつかと、残りを表示する \"Show all\" ボタンが表示されます。"
+    },
+    "tr": {
+      "lede": "Bir listede yan yana çubuklar; her biri değeri kadar uzun, sayısı ucunda, en büyüğü en başta: insanların nereden geldiği, ne okudukları, hangi ülkeler.",
+      "rest": "Vurgu renginde tek bir seri, bu yüzden gösterge yok; çubuklar 8 kalınlığında, başlangıçta köşeli, uçta 4 yuvarlak. Her sayı yazıyla verilir, böylece hiçbir şey bir ipucu balonunda saklanmaz ve tablo gerekmez: ekran okuyucu her adı ve sayısını sözcüklerle duyar. `limit` ilk birkaçını ve geri kalanı için bir \"Show all\" düğmesini gösterir."
+    },
+    "ru": {
+      "lede": "Полосы друг под другом в списке, каждая длиной в своё значение, с числом на конце, самая большая — первая: откуда пришли люди, что они читали, из каких стран.",
+      "rest": "Одна серия акцентного цвета, поэтому без легенды; полосы толщиной 8, прямые в начале и со скруглением 4 на конце. Каждое число написано, так что ничего не прячется в подсказке и таблица не нужна: программа экранного доступа произносит каждое название и его число словами. `limit` показывает первые несколько и кнопку \"Show all\" для остальных."
+    },
+    "zh": {
+      "lede": "列表中并排的条形，每一条的长度与其数值相当，数字位于末端，最大的排在最前：人们从哪里来、读了什么、来自哪些国家。",
+      "rest": "只有一个系列，使用强调色，所以没有图例；条形粗 8，起点为直角，末端圆角为 4。每个数字都写了出来，所以没有内容藏在工具提示里，也不需要表格：屏幕阅读器会用文字读出每个名称及其数字。`limit` 显示前几项，并用一个 \"Show all\" 按钮显示其余的。"
+    },
+    "pt": {
+      "lede": "Barras lado a lado em uma lista, cada uma com o comprimento do seu valor e o número na ponta, a maior primeiro: de onde as pessoas vieram, o que leram, quais países.",
+      "rest": "Uma única série na cor de destaque, portanto sem legenda; barras com 8 de espessura, retas no início e com 4 de arredondamento na ponta. Todo número é escrito por extenso, então nada fica escondido em um tooltip nem precisa de uma tabela: um leitor de tela ouve cada nome e seu número em palavras. `limit` mostra os primeiros e um botão \"Show all\" para o restante."
+    }
+  },
+  "sections": {
+    "Where They Came From": {
+      "en": "A list with made-up numbers: the site that sent each visit, the largest first. `valueLabel` puts the number in words for a screen reader (\"12 visits\"); `tag` adds a small Tag after a name, here for a link shared with a tag on it.",
+      "ja": {
+        "title": "どこから来たか",
+        "text": "架空の数値を使ったリストです。各訪問の送り元のサイトを、大きい順に並べています。`valueLabel` はスクリーンリーダー向けに数値を言葉にします（\"12 visits\"）。`tag` は名前の後ろに小さな Tag を追加します。ここでは、タグ付きで共有されたリンクに使っています。"
+      },
+      "tr": {
+        "title": "Nereden Geldiler",
+        "text": "Uydurma sayılarla bir liste: her ziyareti gönderen site, en büyüğü en başta. `valueLabel` sayıyı ekran okuyucu için sözcüklere döker (\"12 visits\"); `tag` bir adın ardına küçük bir Tag ekler, burada üzerinde etiket bulunan paylaşılmış bir bağlantı için."
+      },
+      "ru": {
+        "title": "Откуда они пришли",
+        "text": "Список с выдуманными числами: сайт, с которого пришло каждое посещение, самый большой — первым. `valueLabel` передаёт число словами для программы экранного доступа (\"12 visits\"); `tag` добавляет маленький Tag после названия, здесь — для ссылки, которой поделились с меткой."
+      },
+      "zh": {
+        "title": "他们从哪里来",
+        "text": "一个使用虚构数字的列表：带来每次访问的站点，最大的排在最前。`valueLabel` 为屏幕阅读器把数字写成文字（\"12 visits\"）；`tag` 在名称后面加一个小的 Tag，这里用于带标签分享的链接。"
+      },
+      "pt": {
+        "title": "De Onde Vieram",
+        "text": "Uma lista com números inventados: o site que enviou cada visita, o maior primeiro. `valueLabel` coloca o número em palavras para um leitor de tela (\"12 visits\"); `tag` adiciona uma pequena Tag depois de um nome, aqui para um link compartilhado com uma tag."
+      }
+    },
+    "What They Read": {
+      "en": "Shares in the page's own order: `sort=\"none\"` keeps the order given (a list, not a ranking), `max={ 100 }` makes a whole bar 100%, and `format` writes the number at the tip.",
+      "ja": {
+        "title": "何を読んだか",
+        "text": "ページ自体の順序で並べた割合です。`sort=\"none\"` は渡された順序を保ち（ランキングではなく一覧です）、`max={ 100 }` はバー全体を 100% にし、`format` は先端の数値の書き方を決めます。"
+      },
+      "tr": {
+        "title": "Ne Okudular",
+        "text": "Sayfanın kendi sırasıyla paylar: `sort=\"none\"` verilen sırayı korur (bir sıralama değil, bir liste), `max={ 100 }` tam bir çubuğu %100 yapar, `format` ise uçtaki sayıyı yazar."
+      },
+      "ru": {
+        "title": "Что они читали",
+        "text": "Доли в порядке самой страницы: `sort=\"none\"` сохраняет заданный порядок (список, а не рейтинг), `max={ 100 }` делает целую полосу равной 100%, а `format` записывает число на конце."
+      },
+      "zh": {
+        "title": "他们读了什么",
+        "text": "按页面自身顺序排列的占比：`sort=\"none\"` 保持给定的顺序（是列表，不是排名），`max={ 100 }` 让整条为 100%，`format` 则写出末端的数字。"
+      },
+      "pt": {
+        "title": "O que Leram",
+        "text": "Participações na ordem da própria página: `sort=\"none\"` mantém a ordem dada (uma lista, não um ranking), `max={ 100 }` faz uma barra inteira valer 100%, e `format` escreve o número na ponta."
+      }
+    },
+    "The First Five, Then All": {
+      "en": "`limit` shows the first few and a \"Show all\" button under them; pressed, it shows the rest and turns into \"Show fewer\". The button says whether the list is open (`aria-expanded`) and which list it opens.",
+      "ja": {
+        "title": "最初の 5 件、そのあとすべて",
+        "text": "`limit` は最初のいくつかを表示し、その下に \"Show all\" ボタンを置きます。押すと残りが表示され、ボタンは \"Show fewer\" に変わります。ボタンは、リストが開いているかどうか（`aria-expanded`）と、どのリストを開くのかを伝えます。"
+      },
+      "tr": {
+        "title": "Önce İlk Beşi, Sonra Hepsi",
+        "text": "`limit` ilk birkaçını ve altlarında bir \"Show all\" düğmesini gösterir; basıldığında geri kalanı gösterir ve \"Show fewer\" olur. Düğme, listenin açık olup olmadığını (`aria-expanded`) ve hangi listeyi açtığını söyler."
+      },
+      "ru": {
+        "title": "Сначала первые пять, затем все",
+        "text": "`limit` показывает первые несколько и кнопку \"Show all\" под ними; при нажатии она показывает остальные и превращается в \"Show fewer\". Кнопка сообщает, открыт ли список (`aria-expanded`) и какой список она открывает."
+      },
+      "zh": {
+        "title": "先显示前五项，再显示全部",
+        "text": "`limit` 显示前几项，并在它们下方放一个 \"Show all\" 按钮；按下后显示其余的，并变成 \"Show fewer\"。按钮会说明列表是否已展开（`aria-expanded`）以及它展开的是哪个列表。"
+      },
+      "pt": {
+        "title": "Os Cinco Primeiros, Depois Todos",
+        "text": "`limit` mostra os primeiros e um botão \"Show all\" abaixo deles; pressionado, ele mostra o restante e vira \"Show fewer\". O botão diz se a lista está aberta (`aria-expanded`) e qual lista ele abre."
+      }
+    },
+    "Names That Link": {
+      "en": "`href` makes a name a link: here each page that sent people, to open it. A long name wraps rather than being cut off.",
+      "ja": {
+        "title": "リンクになる名前",
+        "text": "`href` は名前をリンクにします。ここでは、人を送ってきた各ページを開けるようにしています。長い名前は切り取られず、折り返されます。"
+      },
+      "tr": {
+        "title": "Bağlantı Olan Adlar",
+        "text": "`href` bir adı bağlantı yapar: burada, insanları gönderen her sayfayı açmak için. Uzun bir ad kesilmek yerine alt satıra geçer."
+      },
+      "ru": {
+        "title": "Названия-ссылки",
+        "text": "`href` делает название ссылкой: здесь — на каждую страницу, с которой пришли люди, чтобы её открыть. Длинное название переносится, а не обрезается."
+      },
+      "zh": {
+        "title": "可链接的名称",
+        "text": "`href` 把名称变成链接：这里指向带来访客的每个页面，可以打开它。较长的名称会换行，而不是被截断。"
+      },
+      "pt": {
+        "title": "Nomes que São Links",
+        "text": "`href` transforma um nome em link: aqui, cada página que enviou pessoas, para abri-la. Um nome longo quebra de linha em vez de ser cortado."
+      }
+    },
+    "A Badge Before the Name": {
+      "en": "`badge` puts a short code in a small [Tag](#/Components/Tag) before a name (for countries: the continent first). Codes of one length line the names up; a long name wraps beside its badge. The badge is read before the name (\"NA, United States\").",
+      "ja": {
+        "title": "名前の前のバッジ",
+        "text": "`badge` は、短いコードを小さな [Tag](#/Components/Tag) に入れて名前の前に置きます（国の場合は、先に大陸）。同じ長さのコードなら名前の位置がそろいます。長い名前はバッジの横で折り返されます。バッジは名前より先に読み上げられます（\"NA, United States\"）。"
+      },
+      "tr": {
+        "title": "Addan Önce Bir Rozet",
+        "text": "`badge`, kısa bir kodu küçük bir [Tag](#/Components/Tag) içinde bir adın önüne koyar (ülkeler için: önce kıta). Aynı uzunluktaki kodlar adları hizalar; uzun bir ad rozetinin yanında alt satıra geçer. Rozet addan önce okunur (\"NA, United States\")."
+      },
+      "ru": {
+        "title": "Бейдж перед названием",
+        "text": "`badge` ставит короткий код в маленьком [Tag](#/Components/Tag) перед названием (для стран — сначала континент). Коды одной длины выравнивают названия; длинное название переносится рядом со своим бейджем. Бейдж читается перед названием (\"NA, United States\")."
+      },
+      "zh": {
+        "title": "名称前的徽标",
+        "text": "`badge` 把一个短代码放进小的 [Tag](#/Components/Tag) 里，置于名称之前（对国家来说：先写大洲）。长度相同的代码能让名称对齐；较长的名称会在徽标旁边换行。徽标会在名称之前读出（\"NA, United States\"）。"
+      },
+      "pt": {
+        "title": "Um Badge Antes do Nome",
+        "text": "`badge` coloca um código curto em uma pequena [Tag](#/Components/Tag) antes de um nome (para países: o continente primeiro). Códigos do mesmo comprimento alinham os nomes; um nome longo quebra de linha ao lado do seu badge. O badge é lido antes do nome (\"NA, United States\")."
+      }
+    },
+    "Nothing in This Range": {
+      "en": "No bars: the list says so (`emptyLabel`), in muted text where the bars would be.",
+      "ja": {
+        "title": "この範囲には何もない",
+        "text": "バーがないときは、リストがそのことを伝えます（`emptyLabel`）。バーがあるはずの場所に、控えめな色の文字で表示されます。"
+      },
+      "tr": {
+        "title": "Bu Aralıkta Bir Şey Yok",
+        "text": "Çubuk yok: liste bunu söyler (`emptyLabel`), çubukların olacağı yerde soluk yazıyla."
+      },
+      "ru": {
+        "title": "В этом диапазоне ничего нет",
+        "text": "Полос нет: список сообщает об этом (`emptyLabel`) приглушённым текстом там, где были бы полосы."
+      },
+      "zh": {
+        "title": "此范围内没有数据",
+        "text": "没有条形：列表会说明这一点（`emptyLabel`），用弱化的文字显示在原本放条形的位置。"
+      },
+      "pt": {
+        "title": "Nada Neste Intervalo",
+        "text": "Sem barras: a lista diz isso (`emptyLabel`), em texto esmaecido onde as barras estariam."
+      }
+    },
+    "In the Dark Theme": {
+      "en": "The same list in Tokyo Neon (a theme nests: `data-theme` on any element), on a Panel.",
+      "ja": {
+        "title": "ダークテーマで",
+        "text": "同じリストを、Tokyo Neon で（テーマは入れ子にできます。任意の要素に `data-theme` を付けます）、Panel の上に置いたものです。"
+      },
+      "tr": {
+        "title": "Koyu Temada",
+        "text": "Aynı liste Tokyo Neon'da (temalar iç içe kullanılabilir: herhangi bir öğede `data-theme`), bir Panel üzerinde."
+      },
+      "ru": {
+        "title": "В тёмной теме",
+        "text": "Тот же список в Tokyo Neon (темы можно вкладывать: `data-theme` на любом элементе), на Panel."
+      },
+      "zh": {
+        "title": "在深色主题中",
+        "text": "同一个列表，使用 Tokyo Neon（主题可以嵌套：在任意元素上加 `data-theme`），放在 Panel 上。"
+      },
+      "pt": {
+        "title": "No Tema Escuro",
+        "text": "A mesma lista em Tokyo Neon (um tema pode ser aninhado: `data-theme` em qualquer elemento), sobre um Panel."
+      }
+    },
+    "Rules": {
+      "en": "- **One series, one colour, no legend.** A BarList is one measure over its names, so its bars are one colour, ColumnChart's: the theme's `chart-single` (the accent with 12% of the page in it; in Tokyo Neon a deeper violet, #6E6DF8), which passes the chart colour check (its lightness band, chroma and contrast) in every theme but one: Newsprint is black and white by design, so its bars are charcoal, which the check reads as grey and darker than its band. They still stand far out from the card, and every number is written at its tip. Two measures are two lists. The number at the tip is the text colour, never the accent.\n- **The largest first, unless the order means something.** `sort=\"value\"` (the default) ranks the bars, and the list is an `ol`; `sort=\"none\"` keeps your order (a page's own parts, the days of the week), and the list is a `ul`.\n- **The number at the tip, so no tooltip.** Every bar's number is written beside it, so everything the picture says is already text: nothing is only under a pointer, and no table is needed. A screen reader hears the name, a Tag if there is one, and the number in words (`valueLabel`); the bars themselves are hidden from it.\n- **Thin bars, square where they start.** Each bar 10 thick, 4 round at its tip, 2 long at the least when its value is above zero; zero draws no bar and says 0. `max` sets what a whole bar is (100 for percentages); without it the longest bar is the largest value.\n- **Names wrap.** The name takes 38% of the width (6rem at the least) and wraps a long one, an address for one, rather than cutting it off. In a column under 22rem wide the name sits over its bar, and the bar takes the whole width.\n- **A few, then all.** With many names, `limit` shows the first ones and a \"Show all\" button, a ghost [Button](#/Components/Button): the rest are in the page, folded, and the button's `aria-expanded` says so.",
+      "ja": {
+        "title": "ルール",
+        "text": "- **1 つの系列、1 つの色、凡例なし**。BarList は、名前ごとの 1 つの指標です。そのためバーは 1 色で、ColumnChart と同じ色です。テーマの `chart-single`（アクセントにページの色を 12% 混ぜたもの。Tokyo Neon ではより深い紫、#6E6DF8）で、1 つを除くすべてのテーマでチャートの色のチェック（明度の範囲、彩度、コントラスト）を通ります。Newsprint は意図して白黒にしているのでバーはチャコールになり、チェックではグレーで、範囲より暗いと判定されます。それでもカードからはっきり際立ち、すべての数値が先端に書かれています。指標が 2 つあるなら、リストも 2 つにします。先端の数値は文字色で、アクセント色にはしません。\n- **順序に意味がない限り、大きい順**。`sort=\"value\"`（既定）はバーを順位付けし、リストは `ol` になります。`sort=\"none\"` は渡した順序を保ち（ページ自体の構成、曜日など）、リストは `ul` になります。\n- **数値は先端に。だからツールチップは不要**。すべてのバーの数値が横に書かれているので、図が伝えることはすでにすべて文字になっています。ポインターを載せないと見えないものはなく、表も必要ありません。スクリーンリーダーでは、名前、Tag があればそれ、そして言葉にした数値（`valueLabel`）が読み上げられます。バーそのものはスクリーンリーダーから隠されています。\n- **細いバー、始点は四角く**。各バーの太さは 10、先端の丸みは 4 で、値が 0 より大きければ長さは最小でも 2 です。0 のときはバーを描かず、0 と表示します。`max` はバー全体が何を表すかを決めます（パーセントなら 100）。指定しない場合、最も長いバーが最大の値になります。\n- **名前は折り返す**。名前は幅の 38%（最小 6rem）を取り、アドレスのような長い名前は切り取らずに折り返します。幅が 22rem 未満のカラムでは、名前がバーの上に来て、バーは幅いっぱいを使います。\n- **まず数件、そのあとすべて**。名前が多いときは、`limit` が最初のいくつかと \"Show all\" ボタン（ghost の [Button](#/Components/Button)）を表示します。残りはページの中に折りたたまれていて、ボタンの `aria-expanded` がそのことを伝えます。"
+      },
+      "tr": {
+        "title": "Kurallar",
+        "text": "- **Tek seri, tek renk, gösterge yok.** Bir BarList, adları üzerinden tek bir ölçüdür, bu yüzden çubukları tek renktir, ColumnChart'ınki: temanın `chart-single` rengi (içinde %12 sayfa rengi bulunan vurgu rengi; Tokyo Neon'da daha derin bir mor, #6E6DF8). Bu renk, biri dışında her temada grafik rengi denetimini (açıklık aralığı, doygunluk ve kontrast) geçer: Newsprint bilerek siyah beyazdır, bu yüzden çubukları kömür rengidir; denetim bunu gri ve aralığından daha koyu olarak okur. Yine de karttan belirgin biçimde ayrışırlar ve her sayı ucunda yazılıdır. İki ölçü, iki liste demektir. Uçtaki sayı yazı rengindedir, asla vurgu renginde değildir.\n- **Sıra bir anlam taşımıyorsa en büyüğü en başta.** `sort=\"value\"` (varsayılan) çubukları sıralar ve liste bir `ol` olur; `sort=\"none\"` sizin sıranızı korur (bir sayfanın kendi bölümleri, haftanın günleri) ve liste bir `ul` olur.\n- **Sayı uçta, bu yüzden ipucu balonu yok.** Her çubuğun sayısı yanında yazılıdır, yani görselin söylediği her şey zaten metindir: hiçbir şey yalnızca imlecin altında değildir ve tablo gerekmez. Ekran okuyucu adı, varsa bir Tag'i ve sayıyı sözcüklerle (`valueLabel`) duyar; çubukların kendisi ondan gizlenir.\n- **İnce çubuklar, başladıkları yerde köşeli.** Her çubuk 10 kalınlığında, ucunda 4 yuvarlak, değeri sıfırın üzerindeyse en az 2 uzunluğunda; sıfır çubuk çizmez ve 0 yazar. `max` tam bir çubuğun ne olduğunu belirler (yüzdeler için 100); verilmezse en uzun çubuk en büyük değerdir.\n- **Adlar alt satıra geçer.** Ad, genişliğin %38'ini alır (en az 6rem) ve uzun bir adı, örneğin bir adresi, kesmek yerine alt satıra geçirir. 22rem'den dar bir sütunda ad çubuğunun üstünde durur ve çubuk tüm genişliği alır.\n- **Önce birkaçı, sonra hepsi.** Çok ad olduğunda `limit` ilklerini ve bir \"Show all\" düğmesini, ghost bir [Button](#/Components/Button) olarak gösterir: geri kalanlar sayfada, katlanmış durumdadır ve düğmenin `aria-expanded` değeri bunu söyler."
+      },
+      "ru": {
+        "title": "Правила",
+        "text": "- **Одна серия, один цвет, без легенды.** BarList — это один показатель по названиям, поэтому его полосы одного цвета, того же, что у ColumnChart: `chart-single` темы (акцентный цвет с 12% цвета страницы; в Tokyo Neon — более глубокий фиолетовый, #6E6DF8). Он проходит проверку цвета диаграмм (диапазон светлоты, насыщенность и контраст) во всех темах, кроме одной: Newsprint намеренно чёрно-белая, поэтому её полосы угольного цвета, который проверка считает серым и темнее своего диапазона. Они всё равно заметно выделяются на карточке, и каждое число написано на конце полосы. Два показателя — это два списка. Число на конце — цвета текста, никогда не акцентного.\n- **Самая большая — первой, если порядок ничего не значит.** `sort=\"value\"` (по умолчанию) ранжирует полосы, и список становится `ol`; `sort=\"none\"` сохраняет ваш порядок (собственные части страницы, дни недели), и список становится `ul`.\n- **Число на конце, поэтому без подсказки.** Число каждой полосы написано рядом с ней, так что всё, что говорит картинка, уже есть в тексте: ничто не доступно только под указателем, и таблица не нужна. Программа экранного доступа произносит название, Tag, если он есть, и число словами (`valueLabel`); сами полосы от неё скрыты.\n- **Тонкие полосы, прямые в начале.** Каждая полоса толщиной 10, со скруглением 4 на конце и длиной не меньше 2, когда её значение больше нуля; ноль не рисует полосу и показывает 0. `max` задаёт, чему равна целая полоса (100 для процентов); без него самая длинная полоса — это наибольшее значение.\n- **Названия переносятся.** Название занимает 38% ширины (не меньше 6rem) и переносит длинное название, например адрес, а не обрезает его. В колонке уже 22rem название стоит над своей полосой, а полоса занимает всю ширину.\n- **Сначала несколько, затем все.** Когда названий много, `limit` показывает первые и кнопку \"Show all\" — [Button](#/Components/Button) типа ghost: остальные находятся на странице в свёрнутом виде, и `aria-expanded` кнопки сообщает об этом."
+      },
+      "zh": {
+        "title": "规则",
+        "text": "- **一个系列，一种颜色，没有图例**。BarList 是各个名称上的同一项度量，所以它的条形只有一种颜色，与 ColumnChart 相同：主题的 `chart-single`（混入 12% 页面颜色的强调色；在 Tokyo Neon 中是更深的紫色，#6E6DF8），它在除一个主题之外的所有主题中都能通过图表颜色检查（明度范围、色度和对比度）：Newsprint 有意设计成黑白，所以它的条形是炭灰色，检查会把它判为灰色，且比其范围更暗。它们仍然在卡片上非常醒目，而且每个数字都写在末端。两项度量就用两个列表。末端的数字使用文字颜色，绝不使用强调色。\n- **最大的排在最前，除非顺序本身有含义**。`sort=\"value\"`（默认）对条形进行排名，列表是 `ol`；`sort=\"none\"` 保持你的顺序（页面自身的各部分、一周的各天），列表是 `ul`。\n- **数字在末端，所以不需要工具提示**。每个条形的数字都写在它旁边，因此图形所表达的一切都已经是文字：没有内容只在指针下才出现，也不需要表格。屏幕阅读器会读出名称、Tag（如果有）以及用文字表达的数字（`valueLabel`）；条形本身对它隐藏。\n- **细条形，起点为直角**。每个条形粗 10，末端圆角为 4，数值大于零时长度至少为 2；零不绘制条形，并显示 0。`max` 设定整条代表多少（百分比用 100）；不指定时，最长的条形就是最大的数值。\n- **名称会换行**。名称占宽度的 38%（至少 6rem），较长的名称（例如一个地址）会换行，而不是被截断。在宽度小于 22rem 的列中，名称位于条形上方，条形占满整个宽度。\n- **先显示几项，再显示全部**。名称很多时，`limit` 显示前面几项和一个 \"Show all\" 按钮，即一个 ghost 的 [Button](#/Components/Button)：其余的仍在页面中，只是折叠起来，按钮的 `aria-expanded` 会说明这一点。"
+      },
+      "pt": {
+        "title": "Regras",
+        "text": "- **Uma série, uma cor, sem legenda.** Um BarList é uma única medida sobre seus nomes, então suas barras têm uma só cor, a do ColumnChart: o `chart-single` do tema (o destaque com 12% da página nele; em Tokyo Neon, um violeta mais profundo, #6E6DF8), que passa na verificação de cores de gráfico (sua faixa de luminosidade, croma e contraste) em todos os temas menos um: Newsprint é preto e branco por design, então suas barras são cor de carvão, que a verificação lê como cinza e mais escuro que a sua faixa. Ainda assim elas se destacam bem do cartão, e todo número está escrito na ponta. Duas medidas são duas listas. O número na ponta tem a cor do texto, nunca a de destaque.\n- **A maior primeiro, a menos que a ordem signifique algo.** `sort=\"value\"` (o padrão) classifica as barras, e a lista é uma `ol`; `sort=\"none\"` mantém a sua ordem (as partes de uma página, os dias da semana), e a lista é uma `ul`.\n- **O número na ponta, portanto sem tooltip.** O número de cada barra está escrito ao lado dela, então tudo o que a imagem diz já é texto: nada fica apenas sob o ponteiro, e nenhuma tabela é necessária. Um leitor de tela ouve o nome, uma Tag se houver, e o número em palavras (`valueLabel`); as barras em si ficam ocultas para ele.\n- **Barras finas, retas onde começam.** Cada barra com 10 de espessura, 4 de arredondamento na ponta e no mínimo 2 de comprimento quando seu valor está acima de zero; zero não desenha barra e mostra 0. `max` define o que é uma barra inteira (100 para porcentagens); sem ele, a barra mais longa é o maior valor.\n- **Os nomes quebram de linha.** O nome ocupa 38% da largura (no mínimo 6rem) e quebra um nome longo, um endereço por exemplo, em vez de cortá-lo. Em uma coluna com menos de 22rem de largura, o nome fica acima da sua barra, e a barra ocupa toda a largura.\n- **Alguns, depois todos.** Com muitos nomes, `limit` mostra os primeiros e um botão \"Show all\", um [Button](#/Components/Button) ghost: o restante está na página, recolhido, e o `aria-expanded` do botão diz isso."
+      }
+    }
+  }
+}

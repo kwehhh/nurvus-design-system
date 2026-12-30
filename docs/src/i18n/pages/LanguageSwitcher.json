@@ -1,0 +1,211 @@
+{
+  "description": {
+    "en": "The languages a page is in, each named in its own words: English · 日本語 · Türkçe. Each is a link to this page in that language; the page's own is marked by the text colour, a bolder weight and the accent's bar under it. A `<nav>` landmark named by `label`, holding a list of real links: each has its `hreflang` and its name its `lang`, the current one `aria-current=\"page\"`, and the dots between them are drawn, so a screen reader skips them. Each name is 24 tall and as wide as its words; on a touch screen it reaches 44 tall to the finger. Any other prop goes on the `<nav>`. `variant=\"menu\"` and `variant=\"globe\"` offer the same languages from one button (a Dropdown: its keys, its menu that stays inside the window), each still in its own words, a check on the current one.",
+    "ja": {
+      "lede": "ページが用意されている言語を、それぞれその言語自身の言葉で示します：English · 日本語 · Türkçe。",
+      "rest": "それぞれが、その言語でのこのページへのリンクです。ページ自身の言語は、テキストカラー、太めのウェイト、その下のアクセントのバーで示されます。`label` で名前が付いた `<nav>` ランドマークで、本物のリンクのリストを持ちます。各リンクには `hreflang`、その名前には `lang`、現在のものには `aria-current=\"page\"` が付き、あいだの点は描画されたものなので、スクリーンリーダーは読み飛ばします。各名前は高さ 24 で、幅はその言葉の分です。タッチスクリーンでは、指に対して高さ 44 まで届きます。その他の prop はすべて `<nav>` に渡されます。`variant=\"menu\"` と `variant=\"globe\"` は、同じ言語を 1 つのボタンから提供します（Dropdown です。そのキー操作と、ウィンドウの内側に収まるメニューを備えます）。それぞれ自身の言葉のままで、現在のものにはチェックが付きます。"
+    },
+    "tr": {
+      "lede": "Bir sayfanın bulunduğu diller, her biri kendi sözcükleriyle adlandırılmış: English · 日本語 · Türkçe.",
+      "rest": "Her biri bu sayfanın o dildeki sürümüne bir bağlantıdır; sayfanın kendi dili metin rengi, daha kalın bir yazı ve altındaki vurgu çubuğuyla işaretlenir. `label` ile adlandırılan bir `<nav>` yer işaretidir ve gerçek bağlantılardan oluşan bir liste tutar: her bağlantının `hreflang` değeri, adının `lang` değeri vardır, geçerli olanda `aria-current=\"page\"` bulunur; aralarındaki noktalar çizilmiştir, bu yüzden ekran okuyucu onları atlar. Her ad 24 yüksekliğinde ve sözcükleri kadar geniştir; dokunmatik ekranda parmak için 44 yüksekliğe ulaşır. Diğer tüm prop'lar `<nav>` öğesine gider. `variant=\"menu\"` ve `variant=\"globe\"` aynı dilleri tek bir düğmeden sunar (bir Dropdown: onun tuşları, pencerenin içinde kalan menüsü); her biri yine kendi sözcükleriyle, geçerli olanda bir onay işareti."
+    },
+    "ru": {
+      "lede": "Языки, на которых есть страница, каждый назван своими словами: English · 日本語 · Türkçe.",
+      "rest": "Каждый — ссылка на эту страницу на соответствующем языке; язык самой страницы отмечен цветом текста, более жирным начертанием и акцентной полосой под ним. Ориентир `<nav>`, названный через `label`, содержит список настоящих ссылок: у каждой есть свой `hreflang`, у её названия — свой `lang`, у текущей — `aria-current=\"page\"`, а точки между ними нарисованы, поэтому программа чтения с экрана их пропускает. Каждое название высотой 24 и шириной по своим словам; на сенсорном экране область нажатия для пальца достигает 44 в высоту. Любой другой проп передаётся в `<nav>`. `variant=\"menu\"` и `variant=\"globe\"` предлагают те же языки из одной кнопки (это Dropdown: его клавиши, его меню, которое остаётся внутри окна), каждый по-прежнему своими словами, с галочкой у текущего."
+    },
+    "zh": {
+      "lede": "页面所提供的语言，每一种都用它自己的文字命名：English · 日本語 · Türkçe。",
+      "rest": "每一个都是指向本页面该语言版本的链接；页面自身的语言用文本颜色、更粗的字重和下方的强调色横条来标示。它是一个由 `label` 命名的 `<nav>` 地标，里面是一个由真实链接组成的列表：每个链接有自己的 `hreflang`，它的名称有自己的 `lang`，当前的那个带 `aria-current=\"page\"`，它们之间的圆点是画出来的，所以屏幕阅读器会跳过。每个名称高 24，宽度与文字相同；在触摸屏上，它供手指触及的范围高达 44。其他任何 prop 都会传给 `<nav>`。`variant=\"menu\"` 和 `variant=\"globe\"` 用一个按钮提供同样的语言（一个 Dropdown：有它的按键，以及始终留在窗口内的菜单），每一种仍用它自己的文字，当前的那个带勾选标记。"
+    },
+    "pt": {
+      "lede": "Os idiomas em que uma página existe, cada um nomeado em suas próprias palavras: English · 日本語 · Türkçe.",
+      "rest": "Cada um é um link para esta página naquele idioma; o da própria página é marcado pela cor do texto, por um peso mais forte e pela barra do destaque sob ele. Um landmark `<nav>` nomeado por `label`, contendo uma lista de links de verdade: cada um tem seu `hreflang` e seu nome o seu `lang`, o atual `aria-current=\"page\"`, e os pontos entre eles são desenhados, então um leitor de tela os ignora. Cada nome tem 24 de altura e a largura das suas palavras; em uma tela de toque ele alcança 44 de altura para o dedo. Qualquer outra prop vai para o `<nav>`. `variant=\"menu\"` e `variant=\"globe\"` oferecem os mesmos idiomas a partir de um único botão (um Dropdown: suas teclas, seu menu que fica dentro da janela), cada um ainda em suas próprias palavras, com uma marca de seleção no atual."
+    }
+  },
+  "sections": {
+    "Three Languages, Each in Its Own Words": {
+      "en": "The current one is in the text colour, bolder, with the accent's bar under it; the others are links to the same page in their language. Here a press only moves the mark (`onChange` stops the link), so this page stays where it is.",
+      "ja": {
+        "title": "3 つの言語、それぞれ自身の言葉で",
+        "text": "現在の言語はテキストカラーで、太めで、下にアクセントのバーが付きます。他は、その言語での同じページへのリンクです。ここでは押しても印が移るだけなので（`onChange` がリンクを止めます）、このページはそのままです。"
+      },
+      "tr": {
+        "title": "Üç Dil, Her Biri Kendi Sözcükleriyle",
+        "text": "Geçerli olan metin rengindedir, daha kalındır ve altında vurgu çubuğu vardır; ötekiler aynı sayfanın kendi dillerindeki sürümüne bağlantıdır. Burada bir basış yalnızca işareti taşır (`onChange` bağlantıyı durdurur), bu yüzden bu sayfa olduğu yerde kalır."
+      },
+      "ru": {
+        "title": "Три языка, каждый своими словами",
+        "text": "Текущий — цветом текста, жирнее, с акцентной полосой под ним; остальные — ссылки на ту же страницу на своём языке. Здесь нажатие только переносит отметку (`onChange` останавливает ссылку), так что эта страница остаётся на месте."
+      },
+      "zh": {
+        "title": "三种语言，各用自己的文字",
+        "text": "当前的语言用文本颜色，更粗，下方有强调色横条；其他的是指向同一页面各自语言版本的链接。在这里，按一下只会移动标记（`onChange` 拦住了链接），所以本页面留在原处。"
+      },
+      "pt": {
+        "title": "Três Idiomas, Cada Um em Suas Próprias Palavras",
+        "text": "O atual fica na cor do texto, mais forte, com a barra do destaque sob ele; os outros são links para a mesma página no idioma de cada um. Aqui um toque apenas move a marca (`onChange` interrompe o link), então esta página fica onde está."
+      }
+    },
+    "The Page You Are On": {
+      "en": "The same three names on each page, in the same order; only the mark moves. `label` is the page's own word for language, so a screen reader on the Japanese page says 言語, and on the Turkish one Dil.",
+      "ja": {
+        "title": "いまいるページ",
+        "text": "どのページにも同じ 3 つの名前が同じ順序で並び、印だけが移ります。`label` はそのページ自身の言葉での「言語」なので、スクリーンリーダーは日本語のページでは 言語、トルコ語のページでは Dil と読み上げます。"
+      },
+      "tr": {
+        "title": "Bulunduğunuz Sayfa",
+        "text": "Her sayfada aynı üç ad, aynı sırayla; yalnızca işaret yer değiştirir. `label`, sayfanın dil için kendi sözcüğüdür; bu yüzden ekran okuyucu Japonca sayfada 言語, Türkçe sayfada Dil der."
+      },
+      "ru": {
+        "title": "Страница, на которой вы находитесь",
+        "text": "Те же три названия на каждой странице в том же порядке; перемещается только отметка. `label` — это слово «язык» на языке самой страницы, поэтому программа чтения с экрана на японской странице говорит 言語, а на турецкой — Dil."
+      },
+      "zh": {
+        "title": "你所在的页面",
+        "text": "每个页面上都是同样的三个名称，顺序相同；只有标记在移动。`label` 是页面自己语言中表示“语言”的词，所以屏幕阅读器在日语页面上读作 言語，在土耳其语页面上读作 Dil。"
+      },
+      "pt": {
+        "title": "A Página em que Você Está",
+        "text": "Os mesmos três nomes em cada página, na mesma ordem; só a marca se move. `label` é a palavra da própria página para idioma, então um leitor de tela na página em japonês diz 言語, e na página em turco, Dil."
+      }
+    },
+    "In a Header": {
+      "en": "At the top right, across from the site's name, where johnyagiz.dev puts it. The names have no padding at their sides, so the last one ends exactly where the header does.",
+      "ja": {
+        "title": "ヘッダーの中で",
+        "text": "右上、サイト名の反対側で、johnyagiz.dev が置いている場所です。名前の左右にはパディングがないので、最後の名前はヘッダーの終わりとちょうど同じ位置で終わります。"
+      },
+      "tr": {
+        "title": "Üst Çubukta",
+        "text": "Sağ üstte, site adının karşısında; johnyagiz.dev'in koyduğu yerde. Adların yanlarında iç boşluk yoktur, bu yüzden sonuncusu tam üst çubuğun bittiği yerde biter."
+      },
+      "ru": {
+        "title": "В шапке",
+        "text": "Вверху справа, напротив названия сайта, — там, где его размещает johnyagiz.dev. У названий нет отступов по бокам, поэтому последнее заканчивается ровно там же, где и шапка."
+      },
+      "zh": {
+        "title": "在页眉中",
+        "text": "在右上角，与站点名称相对，也就是 johnyagiz.dev 放置它的位置。名称两侧没有内边距，所以最后一个名称正好在页眉结束的地方结束。"
+      },
+      "pt": {
+        "title": "Em um Cabeçalho",
+        "text": "No canto superior direito, do lado oposto ao nome do site, onde johnyagiz.dev o coloca. Os nomes não têm preenchimento nas laterais, então o último termina exatamente onde o cabeçalho termina."
+      }
+    },
+    "On a Phone": {
+      "en": "The same header on a 320-wide phone, the narrowest, with 16 at each side: 288 for the name and the switcher, the three names 173 of it, on one line. Narrower than that (this page on a 320 phone), the names wrap, the next line starting with its dot; nothing scrolls sideways. What is drawn stays 24 tall; on a touch screen each name reaches 44 tall and 8 to each side to the finger, invisibly, so two names' reaches never meet (the dot's 2 between them is left).",
+      "ja": {
+        "title": "スマートフォンで",
+        "text": "同じヘッダーを、最も狭い幅 320 のスマートフォンで、左右に 16 ずつ取って表示したものです。サイト名とスイッチャーに 288、そのうち 3 つの名前が 173 で、1 行に収まります。それより狭いと（幅 320 のスマートフォンでのこのページ）、名前は折り返し、次の行は点から始まります。横にスクロールするものはありません。描かれるものは高さ 24 のままです。タッチスクリーンでは、各名前は指に対して高さ 44、左右 8 ずつまで見えない形で届くので、2 つの名前の届く範囲が重なることはありません（あいだの点の 2 が残ります）。"
+      },
+      "tr": {
+        "title": "Telefonda",
+        "text": "Aynı üst çubuk, en dar olan 320 genişliğindeki bir telefonda, her yanda 16 ile: site adı ve dil değiştirici için 288, bunun 173'ü üç ad, tek satırda. Bundan daha dar olduğunda (bu sayfa, 320'lik bir telefonda) adlar alt satıra geçer ve sonraki satır kendi noktasıyla başlar; hiçbir şey yana kaymaz. Çizilen şey 24 yüksekliğinde kalır; dokunmatik ekranda her ad parmak için görünmez biçimde 44 yüksekliğe ve her yana 8'e ulaşır, böylece iki adın dokunma alanları hiç buluşmaz (aralarında noktanın 2'si kalır)."
+      },
+      "ru": {
+        "title": "На телефоне",
+        "text": "Та же шапка на телефоне шириной 320, самом узком, с 16 с каждой стороны: 288 на название сайта и переключатель, из них 173 — три названия, в одну строку. Если ещё уже (эта страница на телефоне шириной 320), названия переносятся, и следующая строка начинается со своей точки; ничего не прокручивается вбок. Нарисованное остаётся высотой 24; на сенсорном экране область нажатия каждого названия незаметно достигает 44 в высоту и 8 в каждую сторону, так что области двух названий никогда не соприкасаются (между ними остаются 2 от точки)."
+      },
+      "zh": {
+        "title": "在手机上",
+        "text": "同样的页眉，放在最窄的 320 宽手机上，两侧各留 16：站点名称和切换器共 288，其中三个名称占 173，排在一行。比这更窄时（本页面在 320 宽的手机上），名称会换行，下一行以它的圆点开头；没有任何东西横向滚动。画出来的部分仍然高 24；在触摸屏上，每个名称供手指触及的范围以不可见的方式达到高 44、两侧各 8，所以两个名称的触及范围永远不会相接（它们之间留有圆点的 2）。"
+      },
+      "pt": {
+        "title": "Em um Celular",
+        "text": "O mesmo cabeçalho em um celular de 320 de largura, o mais estreito, com 16 de cada lado: 288 para o nome do site e o seletor, sendo 173 dos três nomes, em uma linha. Mais estreito do que isso (esta página em um celular de 320), os nomes quebram, e a linha seguinte começa com o seu ponto; nada rola para os lados. O que é desenhado continua com 24 de altura; em uma tela de toque cada nome alcança, de forma invisível, 44 de altura e 8 para cada lado para o dedo, de modo que os alcances de dois nomes nunca se encontram (restam os 2 do ponto entre eles)."
+      }
+    },
+    "Six Languages, in a Menu": {
+      "en": "`variant=\"menu\"`: one button that says the language in use, in its own words; pressed, a menu of them all, a check on the current one. For six or more, where a row would take the line. It is a [Dropdown](#/Components/Dropdown): its keys, and a menu that stays inside the window. A pick goes to that language's `href`; here `onChange` stops it and only moves the check.",
+      "ja": {
+        "title": "6 つの言語をメニューで",
+        "text": "`variant=\"menu\"`：使用中の言語をその言語自身の言葉で示す 1 つのボタンです。押すとすべての言語のメニューが開き、現在のものにチェックが付きます。6 つ以上で、横一列では行を占めてしまう場合に使います。これは [Dropdown](#/Components/Dropdown) です。そのキー操作と、ウィンドウの内側に収まるメニューを備えます。選ぶとその言語の `href` に移動します。ここでは `onChange` がそれを止め、チェックだけを移します。"
+      },
+      "tr": {
+        "title": "Altı Dil, Bir Menüde",
+        "text": "`variant=\"menu\"`: kullanılan dili kendi sözcükleriyle söyleyen tek bir düğme; basıldığında hepsinin menüsü açılır, geçerli olanda bir onay işareti vardır. Altı ya da daha fazla dil için, bir sıranın satırı kaplayacağı yerde. Bu bir [Dropdown](#/Components/Dropdown) bileşenidir: onun tuşları ve pencerenin içinde kalan bir menü. Bir seçim o dilin `href` adresine gider; burada `onChange` bunu durdurur ve yalnızca onay işaretini taşır."
+      },
+      "ru": {
+        "title": "Шесть языков в меню",
+        "text": "`variant=\"menu\"`: одна кнопка, которая называет используемый язык его же словами; по нажатию — меню со всеми языками, с галочкой у текущего. Для шести и более, когда ряд занял бы всю строку. Это [Dropdown](#/Components/Dropdown): его клавиши и меню, которое остаётся внутри окна. Выбор ведёт на `href` этого языка; здесь `onChange` останавливает переход и только переносит галочку."
+      },
+      "zh": {
+        "title": "六种语言，放在菜单里",
+        "text": "`variant=\"menu\"`：一个按钮，用当前所用语言自己的文字显示它；按下后是包含所有语言的菜单，当前的那个带勾选标记。用于六种或更多语言，这时排成一行会占满整行。它是一个 [Dropdown](#/Components/Dropdown)：有它的按键，以及始终留在窗口内的菜单。选择后会前往该语言的 `href`；在这里 `onChange` 拦住了它，只移动勾选标记。"
+      },
+      "pt": {
+        "title": "Seis Idiomas, em um Menu",
+        "text": "`variant=\"menu\"`: um único botão que diz o idioma em uso, em suas próprias palavras; pressionado, um menu com todos eles, com uma marca de seleção no atual. Para seis ou mais, quando uma fileira ocuparia a linha. É um [Dropdown](#/Components/Dropdown): suas teclas e um menu que fica dentro da janela. Uma escolha vai para o `href` daquele idioma; aqui `onChange` a interrompe e apenas move a marca de seleção."
+      }
+    },
+    "A Globe and the Code": {
+      "en": "`variant=\"globe\"`: the smallest, for a header already full (a search, a version, a theme button): a globe and the current language's code in capitals. The same menu. The globe is not a flag: it says \"languages\", not a country. Two letters say little to someone who has not met them, so the button's name for a screen reader is the language's own name, and the menu spells every one out.",
+      "ja": {
+        "title": "地球儀とコード",
+        "text": "`variant=\"globe\"`：最も小さい形で、すでにいっぱいのヘッダー（検索、バージョン、テーマボタン）のためのものです。地球儀と、現在の言語のコードを大文字で示します。メニューは同じです。地球儀は旗ではありません。国ではなく「言語」を表します。2 文字は、それを知らない人にはほとんど何も伝えないので、スクリーンリーダー向けのボタンの名前は言語自身の名前にし、メニューではすべてを省略せずに書きます。"
+      },
+      "tr": {
+        "title": "Bir Küre ve Kod",
+        "text": "`variant=\"globe\"`: en küçüğü, zaten dolu bir üst çubuk için (bir arama, bir sürüm, bir tema düğmesi): bir küre ve geçerli dilin büyük harflerle kodu. Menü aynıdır. Küre bir bayrak değildir: bir ülkeyi değil, \"diller\"i söyler. İki harf, onlarla daha önce karşılaşmamış birine pek bir şey anlatmaz; bu yüzden düğmenin ekran okuyucu için adı dilin kendi adıdır ve menü her birini açıkça yazar."
+      },
+      "ru": {
+        "title": "Глобус и код",
+        "text": "`variant=\"globe\"`: самый компактный вариант, для шапки, которая уже заполнена (поиск, версия, кнопка темы): глобус и код текущего языка заглавными буквами. Меню то же. Глобус — не флаг: он означает «языки», а не страну. Две буквы мало что говорят тому, кто с ними не знаком, поэтому имя кнопки для программы чтения с экрана — собственное название языка, а меню приводит каждое название полностью."
+      },
+      "zh": {
+        "title": "地球图标与代码",
+        "text": "`variant=\"globe\"`：最小的一种，用于已经放满的页眉（搜索、版本、主题按钮）：一个地球图标加上大写的当前语言代码。菜单相同。地球图标不是旗帜：它表示“语言”，而不是国家。两个字母对没见过它们的人来说说明不了什么，所以按钮给屏幕阅读器的名称是该语言自己的名称，菜单里则把每一种都完整写出。"
+      },
+      "pt": {
+        "title": "Um Globo e o Código",
+        "text": "`variant=\"globe\"`: o menor, para um cabeçalho já cheio (uma busca, uma versão, um botão de tema): um globo e o código do idioma atual em maiúsculas. O mesmo menu. O globo não é uma bandeira: ele diz \"idiomas\", não um país. Duas letras dizem pouco a quem nunca as viu, então o nome do botão para um leitor de tela é o nome do próprio idioma, e o menu escreve cada um por extenso."
+      }
+    },
+    "What Screen Readers and Keys Do": {
+      "en": "- **A navigation landmark**, named by `label`: \"Language, navigation\", then \"list, 3 items\". People who use one jump to it from anywhere on the page.\n- **Each name is a link, said in its own language.** Its `lang` is its code, so a screen reader with that voice (VoiceOver, NVDA) says 日本語 in Japanese and Türkçe in Turkish, even on the English page (WCAG 3.1.2), and its `hreflang` says which language the page behind it is in.\n- **The current one says so**: \"English, current page, link\" (`aria-current=\"page\"`), not only by its look.\n- **The dots are not read.** They are drawn, not typed, so there is no \"middle dot\" between the names.\n- **Tab goes name by name, Enter opens it**, with a 2px accent ring on the one the keyboard is on.\n- **A translator leaves the names alone** (`translate=\"no\"`): a page put through one into Japanese still offers English and Türkçe, not 英語 and トルコ語.\n- **In a menu** (`variant=\"menu\"`, `\"globe\"`): still the navigation landmark named by `label`, holding one menu button. Enter, Space or ↓ opens it; ↑ ↓ move, Enter picks, Esc closes with focus back on the button. Each language is a menu item said in its own language, the current one \"checked\". The globe's two letters are for the eye only: its button is named by the language's name.\n- **React Native**: no addresses on a phone, so a press calls `onChange(code)`; each name is a button, the current one selected, and on an iPhone VoiceOver says it in its own language (`accessibilityLanguage`; Android has no way to set it yet).",
+      "ja": {
+        "title": "スクリーンリーダーとキーの動作",
+        "text": "- **ナビゲーションランドマーク**で、`label` で名前が付きます。「Language, navigation」、続いて「list, 3 items」です。スクリーンリーダーを使う人は、ページのどこからでもそこへジャンプできます。\n- **各名前はリンクで、その言語自身で読み上げられます**。`lang` はその言語のコードなので、その音声を持つスクリーンリーダー（VoiceOver、NVDA）は、英語のページでも 日本語 を日本語で、Türkçe をトルコ語で読み上げます（WCAG 3.1.2）。`hreflang` は、その先のページがどの言語かを伝えます。\n- **現在のものはそう伝えます**：「English, current page, link」（`aria-current=\"page\"`）。見た目だけではありません。\n- **点は読み上げられません**。入力された文字ではなく描画されたものなので、名前のあいだに「middle dot」は入りません。\n- **Tab で名前から名前へ進み、Enter で開きます**。キーボードがあるものには 2px のアクセントのリングが付きます。\n- **翻訳ツールは名前をそのままにします**（`translate=\"no\"`）。翻訳ツールで日本語にしたページでも、英語 や トルコ語 ではなく、English と Türkçe が表示されます。\n- **メニューの場合**（`variant=\"menu\"`、`\"globe\"`）：やはり `label` で名前が付いたナビゲーションランドマークで、メニューボタンを 1 つ持ちます。Enter、Space、↓ で開きます。↑ ↓ で移動、Enter で選択、Esc で閉じてフォーカスがボタンに戻ります。各言語はその言語自身で読み上げられるメニュー項目で、現在のものは「checked」です。地球儀の 2 文字は目のためだけのものです。ボタンには言語の名前が付きます。\n- **React Native**：スマートフォンにはアドレスがないので、押すと `onChange(code)` が呼ばれます。各名前はボタンで、現在のものは選択状態です。iPhone では VoiceOver がその言語自身で読み上げます（`accessibilityLanguage`。Android にはまだ設定する方法がありません）。"
+      },
+      "tr": {
+        "title": "Ekran Okuyucular ve Tuşlar Ne Yapar",
+        "text": "- **Bir gezinme yer işareti**, `label` ile adlandırılır: \"Language, navigation\", ardından \"list, 3 items\". Ekran okuyucu kullananlar sayfanın herhangi bir yerinden ona atlar.\n- **Her ad bir bağlantıdır ve kendi dilinde söylenir.** `lang` değeri dilin kodudur, bu yüzden o sese sahip bir ekran okuyucu (VoiceOver, NVDA) İngilizce sayfada bile 日本語 adını Japonca, Türkçe adını Türkçe söyler (WCAG 3.1.2); `hreflang` değeri de arkasındaki sayfanın hangi dilde olduğunu söyler.\n- **Geçerli olan bunu söyler**: \"English, current page, link\" (`aria-current=\"page\"`), yalnızca görünüşüyle değil.\n- **Noktalar okunmaz.** Yazılmamış, çizilmişlerdir; bu yüzden adların arasında \"middle dot\" olmaz.\n- **Tab ad ad ilerler, Enter açar**; klavyenin üzerinde olduğu adda 2px'lik bir vurgu halkası vardır.\n- **Çeviri aracı adlara dokunmaz** (`translate=\"no\"`): çeviri aracıyla Japoncaya çevrilen bir sayfa yine English ve Türkçe sunar, 英語 ve トルコ語 değil.\n- **Bir menüde** (`variant=\"menu\"`, `\"globe\"`): yine `label` ile adlandırılan gezinme yer işaretidir ve tek bir menü düğmesi tutar. Enter, Space ya da ↓ onu açar; ↑ ↓ hareket ettirir, Enter seçer, Esc kapatır ve odak düğmeye döner. Her dil, kendi dilinde söylenen bir menü öğesidir; geçerli olan \"checked\" olarak duyurulur. Kürenin iki harfi yalnızca göz içindir: düğmesi dilin adıyla adlandırılır.\n- **React Native**: telefonda adres yoktur, bu yüzden bir basış `onChange(code)` çağırır; her ad bir düğmedir, geçerli olan seçilidir ve iPhone'da VoiceOver onu kendi dilinde söyler (`accessibilityLanguage`; Android'de bunu ayarlamanın henüz bir yolu yok)."
+      },
+      "ru": {
+        "title": "Что делают программы чтения с экрана и клавиши",
+        "text": "- **Навигационный ориентир**, названный через `label`: «Language, navigation», затем «list, 3 items». Те, кто пользуется программой чтения с экрана, переходят к нему из любого места страницы.\n- **Каждое название — ссылка, произносимая на своём языке.** Её `lang` — код языка, поэтому программа чтения с экрана с таким голосом (VoiceOver, NVDA) произносит 日本語 по-японски, а Türkçe по-турецки даже на английской странице (WCAG 3.1.2), а её `hreflang` сообщает, на каком языке страница за ссылкой.\n- **Текущий сообщает об этом**: «English, current page, link» (`aria-current=\"page\"`), а не только видом.\n- **Точки не читаются.** Они нарисованы, а не набраны, поэтому между названиями нет «middle dot».\n- **Tab переходит от названия к названию, Enter открывает**, с акцентным кольцом 2px на том, где находится клавиатура.\n- **Переводчик не трогает названия** (`translate=\"no\"`): страница, переведённая им на японский, по-прежнему предлагает English и Türkçe, а не 英語 и トルコ語.\n- **В меню** (`variant=\"menu\"`, `\"globe\"`): это по-прежнему навигационный ориентир, названный через `label`, с одной кнопкой меню внутри. Enter, Space или ↓ открывает его; ↑ ↓ перемещают, Enter выбирает, Esc закрывает и возвращает фокус на кнопку. Каждый язык — пункт меню, произносимый на своём языке, текущий — «checked». Две буквы у глобуса — только для глаз: кнопка названа названием языка.\n- **React Native**: на телефоне нет адресов, поэтому нажатие вызывает `onChange(code)`; каждое название — кнопка, текущее выбрано, а на iPhone VoiceOver произносит его на своём языке (`accessibilityLanguage`; в Android задать это пока нельзя)."
+      },
+      "zh": {
+        "title": "屏幕阅读器和按键的行为",
+        "text": "- **一个导航地标**，由 `label` 命名：“Language, navigation”，然后是“list, 3 items”。使用屏幕阅读器的人可以从页面任何位置跳转到它。\n- **每个名称都是链接，用它自己的语言读出**。它的 `lang` 是它的语言代码，所以带有相应语音的屏幕阅读器（VoiceOver、NVDA）即使在英语页面上，也会用日语读 日本語，用土耳其语读 Türkçe（WCAG 3.1.2），它的 `hreflang` 则说明链接后面的页面是哪种语言。\n- **当前的那个会说明这一点**：“English, current page, link”（`aria-current=\"page\"`），而不只是靠外观。\n- **圆点不会被读出**。它们是画出来的，不是输入的字符，所以名称之间没有“middle dot”。\n- **Tab 逐个名称移动，Enter 打开它**，键盘所在的那个名称带有 2px 的强调色环。\n- **翻译工具不会改动这些名称**（`translate=\"no\"`）：经翻译工具转成日语的页面，提供的仍然是 English 和 Türkçe，而不是 英語 和 トルコ語。\n- **在菜单中**（`variant=\"menu\"`、`\"globe\"`）：仍然是由 `label` 命名的导航地标，里面是一个菜单按钮。Enter、Space 或 ↓ 打开它；↑ ↓ 移动，Enter 选定，Esc 关闭并让焦点回到按钮上。每种语言是一个用它自己的语言读出的菜单项，当前的那个为“checked”。地球图标旁的两个字母只给眼睛看：它的按钮以该语言的名称命名。\n- **React Native**：手机上没有地址，所以按一下会调用 `onChange(code)`；每个名称是一个按钮，当前的那个处于选中状态，在 iPhone 上 VoiceOver 会用它自己的语言读出（`accessibilityLanguage`；Android 目前还没有办法设置）。"
+      },
+      "pt": {
+        "title": "O Que Leitores de Tela e Teclas Fazem",
+        "text": "- **Um landmark de navegação**, nomeado por `label`: \"Language, navigation\", depois \"list, 3 items\". Quem usa um leitor de tela salta até ele de qualquer ponto da página.\n- **Cada nome é um link, dito em seu próprio idioma.** Seu `lang` é o código dele, então um leitor de tela com essa voz (VoiceOver, NVDA) diz 日本語 em japonês e Türkçe em turco, mesmo na página em inglês (WCAG 3.1.2), e seu `hreflang` diz em que idioma está a página por trás dele.\n- **O atual diz que é**: \"English, current page, link\" (`aria-current=\"page\"`), não só pela aparência.\n- **Os pontos não são lidos.** Eles são desenhados, não digitados, então não há \"middle dot\" entre os nomes.\n- **Tab vai de nome em nome, Enter o abre**, com um anel de destaque de 2px naquele em que o teclado está.\n- **Um tradutor deixa os nomes como estão** (`translate=\"no\"`): uma página passada por um tradutor para o japonês ainda oferece English e Türkçe, não 英語 e トルコ語.\n- **Em um menu** (`variant=\"menu\"`, `\"globe\"`): ainda o landmark de navegação nomeado por `label`, contendo um único botão de menu. Enter, Space ou ↓ o abre; ↑ ↓ movem, Enter escolhe, Esc fecha com o foco de volta no botão. Cada idioma é um item de menu dito em seu próprio idioma, o atual \"checked\". As duas letras do globo são só para os olhos: o botão é nomeado pelo nome do idioma.\n- **React Native**: não há endereços em um celular, então um toque chama `onChange(code)`; cada nome é um botão, o atual selecionado, e em um iPhone o VoiceOver o diz em seu próprio idioma (`accessibilityLanguage`; o Android ainda não tem como definir isso)."
+      }
+    },
+    "Rules": {
+      "en": "- **Every page links to every language**, the same names in the same order; the page you are on is marked, never left out.\n- **Each link goes to the same page in that language** (`/ja/about/` from `/about/`), not to the other language's home page.\n- **The first visit opens in the address's language.** Nothing switches on its own from the browser's language; the switcher is how a reader changes it, as on johnyagiz.dev.\n- **Tell search engines too**: each page's `<head>` lists every version with `<link rel=\"alternate\" hreflang>`, the same languages as the switcher.",
+      "ja": {
+        "title": "ルール",
+        "text": "- **どのページもすべての言語にリンクします**。同じ名前を同じ順序で並べ、いまいるページには印を付け、決して省きません。\n- **各リンクはその言語の同じページに移動します**（`/about/` から `/ja/about/`）。その言語のホームページにではありません。\n- **最初の訪問はアドレスの言語で開きます**。ブラウザーの言語から勝手に切り替わるものはありません。読者が言語を変える手段はスイッチャーで、johnyagiz.dev と同じです。\n- **検索エンジンにも伝えます**：各ページの `<head>` に、`<link rel=\"alternate\" hreflang>` ですべてのバージョンを、スイッチャーと同じ言語で並べます。"
+      },
+      "tr": {
+        "title": "Kurallar",
+        "text": "- **Her sayfa her dile bağlantı verir**; aynı adlar, aynı sırayla. Bulunduğunuz sayfa işaretlenir, asla çıkarılmaz.\n- **Her bağlantı o dildeki aynı sayfaya gider** (`/about/` sayfasından `/ja/about/` sayfasına), öteki dilin ana sayfasına değil.\n- **İlk ziyaret adresin dilinde açılır.** Tarayıcının diline göre hiçbir şey kendiliğinden değişmez; okuyan dili dil değiştiriciyle değiştirir, johnyagiz.dev'deki gibi.\n- **Arama motorlarına da söyleyin**: her sayfanın `<head>` bölümü, `<link rel=\"alternate\" hreflang>` ile her sürümü listeler; dil değiştiricidekiyle aynı diller."
+      },
+      "ru": {
+        "title": "Правила",
+        "text": "- **Каждая страница ссылается на каждый язык**: те же названия в том же порядке; страница, на которой вы находитесь, отмечена и никогда не пропускается.\n- **Каждая ссылка ведёт на ту же страницу на этом языке** (`/ja/about/` из `/about/`), а не на главную страницу другого языка.\n- **Первое посещение открывается на языке адреса.** Ничто не переключается само по языку браузера; язык читатель меняет переключателем, как на johnyagiz.dev.\n- **Сообщите и поисковым системам**: в `<head>` каждой страницы перечислены все версии через `<link rel=\"alternate\" hreflang>` — те же языки, что и в переключателе."
+      },
+      "zh": {
+        "title": "规则",
+        "text": "- **每个页面都链接到每一种语言**，名称相同，顺序相同；你所在的页面会被标出，绝不省略。\n- **每个链接都指向该语言的同一页面**（从 `/about/` 到 `/ja/about/`），而不是另一种语言的首页。\n- **首次访问以地址中的语言打开**。不会根据浏览器的语言自行切换；读者通过切换器更改语言，与 johnyagiz.dev 一样。\n- **也要告诉搜索引擎**：每个页面的 `<head>` 用 `<link rel=\"alternate\" hreflang>` 列出每个版本，语言与切换器中的相同。"
+      },
+      "pt": {
+        "title": "Regras",
+        "text": "- **Toda página tem link para todos os idiomas**, os mesmos nomes na mesma ordem; a página em que você está é marcada, nunca omitida.\n- **Cada link vai para a mesma página naquele idioma** (`/ja/about/` a partir de `/about/`), não para a página inicial do outro idioma.\n- **A primeira visita abre no idioma do endereço.** Nada muda sozinho a partir do idioma do navegador; o seletor é como o leitor o altera, como em johnyagiz.dev.\n- **Avise também os mecanismos de busca**: o `<head>` de cada página lista todas as versões com `<link rel=\"alternate\" hreflang>`, os mesmos idiomas do seletor."
+      }
+    }
+  }
+}

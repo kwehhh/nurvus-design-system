@@ -1,0 +1,142 @@
+{
+  "description": {
+    "en": "A day: TextField's box with the browser's own `<input type=\"date\">` in it, so it takes typing in the reader's own order (12/05 or 05/12) and screen readers know it. A click anywhere on the field opens NURVUS's own month grid, in the theme's colours (calendar.ts, shared with Respawn); `calendar={ false }` opens the browser's calendar instead, and a touch screen keeps the system's picker. The calendar icon is a button that tells screen readers the field opens a dialog, and whether it is open; the calendar stays inside the window. Any other prop goes on the `<input>`.",
+    "ja": {
+      "lede": "1 つの日付です。TextField のボックスの中にブラウザー標準の `<input type=\"date\">` が入っているので、読む人自身の順序（12/05 または 05/12）で入力でき、スクリーンリーダーにも認識されます。",
+      "rest": "フィールドのどこをクリックしても、テーマの色で描かれた NURVUS 独自の月のグリッドが開きます（calendar.ts、Respawn と共有）。`calendar={ false }` にすると代わりにブラウザーのカレンダーが開き、タッチスクリーンではシステムのピッカーのままです。カレンダーアイコンはボタンで、フィールドがダイアログを開くことと、開いているかどうかをスクリーンリーダーに伝えます。カレンダーはウィンドウの内側に収まります。それ以外の prop は `<input>` に渡されます。"
+    },
+    "tr": {
+      "lede": "Bir gün: içinde tarayıcının kendi `<input type=\"date\">` öğesi bulunan TextField kutusu; bu yüzden okuyanın kendi sırasıyla (12/05 ya da 05/12) yazmayı kabul eder ve ekran okuyucular onu tanır.",
+      "rest": "Alanın herhangi bir yerine tıklamak, NURVUS'un tema renklerindeki kendi ay ızgarasını açar (calendar.ts, Respawn ile ortak); `calendar={ false }` bunun yerine tarayıcının takvimini açar, dokunmatik ekranda ise sistemin seçicisi kalır. Takvim simgesi, ekran okuyuculara alanın bir iletişim kutusu açtığını ve açık olup olmadığını söyleyen bir düğmedir; takvim pencerenin içinde kalır. Diğer tüm prop'lar `<input>` öğesine gider."
+    },
+    "ru": {
+      "lede": "День: рамка TextField, а в ней — собственный `<input type=\"date\">` браузера, поэтому он принимает ввод в привычном для читателя порядке (12/05 или 05/12), и программы чтения с экрана его знают.",
+      "rest": "Щелчок в любом месте поля открывает собственную сетку месяца NURVUS в цветах темы (calendar.ts, общий с Respawn); `calendar={ false }` открывает вместо неё календарь браузера, а на сенсорном экране остаётся системное средство выбора. Значок календаря — это кнопка, которая сообщает программам чтения с экрана, что поле открывает диалог и открыт ли он; календарь остаётся внутри окна. Любой другой prop передаётся в `<input>`."
+    },
+    "zh": {
+      "lede": "一个日期：TextField 的方框里放着浏览器自带的 `<input type=\"date\">`，因此可以按读者自己的顺序输入（12/05 或 05/12），屏幕阅读器也认识它。",
+      "rest": "点击字段的任意位置，会打开 NURVUS 自己的月份网格，采用主题的颜色（calendar.ts，与 Respawn 共用）；`calendar={ false }` 则改为打开浏览器的日历，触摸屏上保留系统的选择器。日历图标是一个按钮，它告诉屏幕阅读器该字段会打开一个对话框，以及对话框是否已打开；日历始终留在窗口内。其他任何 prop 都会传给 `<input>`。"
+    },
+    "pt": {
+      "lede": "Um dia: a caixa do TextField com o `<input type=\"date\">` do próprio navegador dentro, de modo que aceita digitação na ordem do próprio leitor (12/05 ou 05/12) e os leitores de tela o reconhecem.",
+      "rest": "Um clique em qualquer ponto do campo abre a grade de mês do próprio NURVUS, nas cores do tema (calendar.ts, compartilhado com o Respawn); `calendar={ false }` abre o calendário do navegador no lugar, e uma tela sensível ao toque mantém o seletor do sistema. O ícone de calendário é um botão que informa aos leitores de tela que o campo abre um diálogo, e se ele está aberto; o calendário fica dentro da janela. Qualquer outra prop vai para o `<input>`."
+    }
+  },
+  "sections": {
+    "A Day, Not a Moment": {
+      "en": "The value is a day, `YYYY-MM-DD`, not a moment: no time, no time zone, so it is the same day wherever it is read.",
+      "ja": {
+        "title": "瞬間ではなく、日付",
+        "text": "値は `YYYY-MM-DD` の日付であり、瞬間ではありません。時刻もタイムゾーンもないので、どこで読んでも同じ日です。"
+      },
+      "tr": {
+        "title": "Bir An Değil, Bir Gün",
+        "text": "Değer bir gündür, `YYYY-MM-DD`, bir an değil: saat yok, saat dilimi yok, bu yüzden nerede okunursa okunsun aynı gündür."
+      },
+      "ru": {
+        "title": "День, а не момент",
+        "text": "Значение — это день, `YYYY-MM-DD`, а не момент времени: без времени и без часового пояса, поэтому это один и тот же день, где бы его ни читали."
+      },
+      "zh": {
+        "title": "是一天，不是一个时刻",
+        "text": "值是一个日期，`YYYY-MM-DD`，而不是一个时刻：没有时间，没有时区，因此无论在哪里读取，都是同一天。"
+      },
+      "pt": {
+        "title": "Um Dia, Não um Momento",
+        "text": "O valor é um dia, `YYYY-MM-DD`, não um momento: sem hora, sem fuso horário, então é o mesmo dia onde quer que seja lido."
+      }
+    },
+    "Sizes, and a Deadline": {
+      "en": "For a deadline, set `min` to today: a picker that offers a day in the past is a picker that lies. Sizes and the error are TextField's.",
+      "ja": {
+        "title": "サイズと締め切り",
+        "text": "締め切りには、`min` を今日に設定します。過去の日付を選ばせるピッカーは、嘘をつくピッカーです。サイズとエラーは TextField と同じです。"
+      },
+      "tr": {
+        "title": "Boyutlar ve Bir Son Tarih",
+        "text": "Bir son tarih için `min` değerini bugüne ayarlayın: geçmişte bir gün sunan seçici, yalan söyleyen bir seçicidir. Boyutlar ve hata TextField'ınkilerdir."
+      },
+      "ru": {
+        "title": "Размеры и крайний срок",
+        "text": "Для крайнего срока задайте в `min` сегодняшний день: средство выбора, которое предлагает день в прошлом, — это средство выбора, которое лжёт. Размеры и ошибка — как у TextField."
+      },
+      "zh": {
+        "title": "尺寸与截止日期",
+        "text": "对于截止日期，请把 `min` 设为今天：一个提供过去日期的选择器，是一个会说谎的选择器。尺寸和错误状态与 TextField 相同。"
+      },
+      "pt": {
+        "title": "Tamanhos e um Prazo",
+        "text": "Para um prazo, defina `min` como hoje: um seletor que oferece um dia no passado é um seletor que mente. Os tamanhos e o erro são os do TextField."
+      }
+    },
+    "Its Own Calendar": {
+      "en": "A click on the field opens NURVUS's month grid, not the browser's calendar. The browser's takes no theme: in a dark theme Chrome draws its own grey box with light-blue days, whatever the theme's colours. NURVUS's is the same in Chrome, Safari and Firefox, in the theme's colours. An app that passes `calendar` already gets the same.\n\n- **Where it opens.** Under the field, 4 below it with the left edges lined up, in [Dropdown](#/Components/Dropdown)'s popup look: the surface, its edge, the shadow. Above the field where there is no room below. It is fixed to the window and in the top layer, so a scrolling pane or a layer drawn later never cuts it off, and it follows the field when the page moves. It stays inside the window (below).\n- **What it offers.** Six weeks of the month, so it keeps its height, from the reader's first day of the week (Sunday in the US, Monday in most of Europe). It opens on the chosen day, or today. Today is in the accent and the chosen day filled with it; days before `min` or after `max` cannot be taken, and the month buttons stop there.\n- **The keys.** It is the date picker dialog of the WAI-ARIA Authoring Practices. Alt+↓ on the field opens it. The arrows move a day or a week, Page Up and Page Down a month (with Shift, a year), Home and End go to the start and end of the week, Enter or a click takes the day, and Escape closes it. The focus then goes back to the field, and Tab goes round its buttons and the day. A screen reader hears a dialog named by the label, the month, and each day in full. The calendar icon is a button named \"Choose a date\" that says the field opens a dialog (`aria-haspopup`) and whether it is open (`aria-expanded`), so the calendar is no surprise to someone who cannot see it. It is not a Tab stop: the field stays one stop, and Alt+↓ is the keys' way in. Typing in the field works as before: the calendar is extra.\n- **On a touch screen** (a phone, a tablet) the field keeps the system's picker, which is the better one there.",
+      "ja": {
+        "title": "独自のカレンダー",
+        "text": "フィールドをクリックすると、ブラウザーのカレンダーではなく、NURVUS の月のグリッドが開きます。ブラウザーのカレンダーはテーマを受け付けません。ダークテーマでは、テーマの色が何であれ、Chrome は独自のグレーのボックスに水色の日付を描きます。NURVUS のカレンダーは Chrome、Safari、Firefox で同じで、テーマの色になります。すでに `calendar` を渡しているアプリも、同じものが得られます。\n\n- **開く場所。** フィールドの下、4 離して左端をそろえ、[Dropdown](#/Components/Dropdown) のポップアップの見た目（サーフェス、その縁、影）で開きます。下に余地がないときはフィールドの上に開きます。ウィンドウに固定され、最上位レイヤーにあるので、スクロールするペインや後から描かれたレイヤーに切り取られることはなく、ページが動くとフィールドに追従します。ウィンドウの内側に収まります（後述）。\n- **表示する内容。** その月の 6 週間分を表示するので高さは変わらず、読む人の週の最初の曜日から始まります（米国では日曜日、ヨーロッパの大半では月曜日）。選ばれた日、なければ今日の位置で開きます。今日はアクセントカラーで、選ばれた日はアクセントカラーで塗られます。`min` より前、`max` より後の日は選べず、月のボタンもそこで止まります。\n- **キー。** WAI-ARIA Authoring Practices の日付ピッカーダイアログです。フィールドで Alt+↓ を押すと開きます。矢印キーで 1 日または 1 週間、Page Up と Page Down で 1 か月（Shift と一緒なら 1 年）移動し、Home と End で週の最初と最後に移動し、Enter またはクリックで日を選び、Escape で閉じます。その後フォーカスはフィールドに戻り、Tab はカレンダーのボタンと日を巡回します。スクリーンリーダーには、ラベルを名前とするダイアログ、月、そして各日が省略なしで伝わります。カレンダーアイコンは「Choose a date」という名前のボタンで、フィールドがダイアログを開くこと（`aria-haspopup`）と、開いているかどうか（`aria-expanded`）を伝えるので、見えない人にとってもカレンダーは不意打ちになりません。これは Tab の停止位置ではありません。フィールドは 1 つの停止位置のままで、キーでの入口は Alt+↓ です。フィールドへの入力はこれまでどおり使えます。カレンダーは追加の手段です。\n- **タッチスクリーンでは**（スマートフォン、タブレット）、フィールドはシステムのピッカーのままです。そこではそのほうが優れているからです。"
+      },
+      "tr": {
+        "title": "Kendi Takvimi",
+        "text": "Alana tıklamak tarayıcının takvimini değil, NURVUS'un ay ızgarasını açar. Tarayıcınınki tema almaz: koyu bir temada Chrome, temanın renkleri ne olursa olsun, açık mavi günleri olan kendi gri kutusunu çizer. NURVUS'unki Chrome, Safari ve Firefox'ta aynıdır ve temanın renklerindedir. `calendar` veren bir uygulama zaten aynısını alır.\n\n- **Nerede açılır.** Alanın altında, 4 aşağısında ve sol kenarları hizalı olarak, [Dropdown](#/Components/Dropdown) bileşeninin açılır pencere görünümünde: yüzey, kenarı, gölge. Altta yer olmadığında alanın üstünde. Pencereye sabitlenmiştir ve en üst katmandadır; bu yüzden kayan bir bölme ya da sonradan çizilen bir katman onu asla kesmez ve sayfa hareket ettiğinde alanı izler. Pencerenin içinde kalır (aşağıda).\n- **Ne sunar.** Ayın altı haftası, böylece yüksekliğini korur; okuyanın haftasının ilk gününden başlar (ABD'de pazar, Avrupa'nın çoğunda pazartesi). Seçili günde ya da bugünde açılır. Bugün vurgu rengindedir, seçili gün ise onunla doldurulur; `min` öncesindeki ya da `max` sonrasındaki günler seçilemez ve ay düğmeleri orada durur.\n- **Tuşlar.** WAI-ARIA Authoring Practices'in tarih seçici iletişim kutusudur. Alanda Alt+↓ onu açar. Oklar bir gün ya da bir hafta, Page Up ve Page Down bir ay (Shift ile bir yıl) ilerletir, Home ve End haftanın başına ve sonuna gider, Enter ya da bir tıklama günü seçer, Escape kapatır. Odak sonra alana döner, Tab ise düğmeleri ile gün arasında dolaşır. Ekran okuyucu, etiketle adlandırılmış bir iletişim kutusu, ayı ve her günü tam olarak duyar. Takvim simgesi, alanın bir iletişim kutusu açtığını (`aria-haspopup`) ve açık olup olmadığını (`aria-expanded`) söyleyen \"Choose a date\" adlı bir düğmedir; böylece takvim, onu göremeyen biri için sürpriz olmaz. Bir Tab durağı değildir: alan tek durak olarak kalır ve Alt+↓ tuşlarla giriş yoludur. Alana yazmak eskisi gibi çalışır: takvim ektir.\n- **Dokunmatik ekranda** (telefon, tablet) alan sistemin seçicisini korur; orada daha iyi olan odur."
+      },
+      "ru": {
+        "title": "Собственный календарь",
+        "text": "Щелчок по полю открывает сетку месяца NURVUS, а не календарь браузера. Календарь браузера не принимает тему: в тёмной теме Chrome рисует собственный серый блок со светло-голубыми днями, какими бы ни были цвета темы. Календарь NURVUS одинаков в Chrome, Safari и Firefox и выполнен в цветах темы. Приложение, которое уже передаёт `calendar`, получает то же самое.\n\n- **Где он открывается.** Под полем, на 4 ниже него, с выровненными левыми краями, в виде всплывающего окна [Dropdown](#/Components/Dropdown): поверхность, её край, тень. Над полем, если внизу нет места. Он закреплён относительно окна и находится в верхнем слое, поэтому прокручиваемая панель или слой, нарисованный позже, никогда его не обрезают, и он следует за полем, когда страница движется. Он остаётся внутри окна (см. ниже).\n- **Что он предлагает.** Шесть недель месяца, поэтому его высота не меняется, начиная с первого дня недели читателя (воскресенье в США, понедельник в большей части Европы). Он открывается на выбранном дне или на сегодняшнем. Сегодняшний день — акцентного цвета, а выбранный залит им; дни раньше `min` или позже `max` выбрать нельзя, и кнопки месяцев на этом останавливаются.\n- **Клавиши.** Это диалог выбора даты из WAI-ARIA Authoring Practices. Alt+↓ в поле открывает его. Стрелки перемещают на день или на неделю, Page Up и Page Down — на месяц (с Shift — на год), Home и End переходят к началу и концу недели, Enter или щелчок выбирает день, а Escape закрывает его. После этого фокус возвращается в поле, а Tab обходит его кнопки и день. Программа чтения с экрана слышит диалог, названный меткой, месяц и каждый день полностью. Значок календаря — это кнопка с названием «Choose a date», которая сообщает, что поле открывает диалог (`aria-haspopup`) и открыт ли он (`aria-expanded`), так что календарь не станет неожиданностью для того, кто его не видит. Это не остановка Tab: поле остаётся одной остановкой, а Alt+↓ — вход для клавиатуры. Ввод в поле работает как прежде: календарь — дополнение.\n- **На сенсорном экране** (телефон, планшет) поле сохраняет системное средство выбора, которое там лучше."
+      },
+      "zh": {
+        "title": "它自己的日历",
+        "text": "点击字段会打开 NURVUS 的月份网格，而不是浏览器的日历。浏览器的日历不接受主题：在深色主题中，无论主题是什么颜色，Chrome 都会绘制它自己的灰色方框和浅蓝色的日期。NURVUS 的日历在 Chrome、Safari 和 Firefox 中都一样，并采用主题的颜色。已经传入 `calendar` 的应用得到的也是同样的效果。\n\n- **在哪里打开。** 在字段下方，相距 4，左边缘对齐，采用 [Dropdown](#/Components/Dropdown) 的弹出层外观：表面、边缘、阴影。下方没有空间时，则在字段上方打开。它固定于窗口并位于顶层，因此滚动的窗格或之后绘制的图层绝不会把它裁掉，页面移动时它会跟随字段。它始终留在窗口内（见下文）。\n- **提供什么。** 当月的六周，因此高度保持不变，从读者所在地区一周的第一天开始（美国是星期日，欧洲大部分地区是星期一）。它打开时定位在已选的日期，或者今天。今天用强调色显示，已选的日期用强调色填充；早于 `min` 或晚于 `max` 的日期不能选，月份按钮也到此为止。\n- **按键。** 它是 WAI-ARIA Authoring Practices 中的日期选择器对话框。在字段上按 Alt+↓ 打开它。方向键移动一天或一周，Page Up 和 Page Down 移动一个月（加 Shift 为一年），Home 和 End 跳到一周的开头和结尾，Enter 或点击选定日期，Escape 关闭它。随后焦点回到字段，Tab 则在它的按钮和日期之间循环。屏幕阅读器会读出一个以标签命名的对话框、月份，以及完整的每一天。日历图标是一个名为“Choose a date”的按钮，它会说明该字段会打开一个对话框（`aria-haspopup`）以及是否已打开（`aria-expanded`），因此对看不见它的人来说，日历不会来得突然。它不是 Tab 停靠点：字段仍然只有一个停靠点，Alt+↓ 是键盘进入的方式。在字段中输入照常可用：日历是额外提供的。\n- **在触摸屏上**（手机、平板）字段保留系统的选择器，在那里它更好用。"
+      },
+      "pt": {
+        "title": "Seu Próprio Calendário",
+        "text": "Um clique no campo abre a grade de mês do NURVUS, não o calendário do navegador. O do navegador não aceita tema: em um tema escuro, o Chrome desenha sua própria caixa cinza com dias em azul-claro, sejam quais forem as cores do tema. O do NURVUS é o mesmo no Chrome, no Safari e no Firefox, nas cores do tema. Um app que já passa `calendar` recebe o mesmo.\n\n- **Onde ele abre.** Abaixo do campo, a 4 dele e com as bordas esquerdas alinhadas, com o visual de popup do [Dropdown](#/Components/Dropdown): a superfície, sua borda, a sombra. Acima do campo quando não há espaço abaixo. Ele é fixo à janela e fica na camada superior, então um painel com rolagem ou uma camada desenhada depois nunca o corta, e ele acompanha o campo quando a página se move. Ele fica dentro da janela (abaixo).\n- **O que ele oferece.** Seis semanas do mês, de modo que mantém a altura, a partir do primeiro dia da semana do leitor (domingo nos EUA, segunda-feira na maior parte da Europa). Ele abre no dia escolhido, ou em hoje. Hoje aparece na cor de destaque e o dia escolhido é preenchido com ela; dias antes de `min` ou depois de `max` não podem ser escolhidos, e os botões de mês param ali.\n- **As teclas.** É o diálogo de seletor de data das WAI-ARIA Authoring Practices. Alt+↓ no campo o abre. As setas movem um dia ou uma semana, Page Up e Page Down um mês (com Shift, um ano), Home e End vão para o início e o fim da semana, Enter ou um clique escolhe o dia, e Escape o fecha. O foco então volta para o campo, e Tab circula pelos botões dele e pelo dia. Um leitor de tela ouve um diálogo nomeado pelo rótulo, o mês e cada dia por extenso. O ícone de calendário é um botão chamado \"Choose a date\" que diz que o campo abre um diálogo (`aria-haspopup`) e se ele está aberto (`aria-expanded`), de modo que o calendário não é surpresa para quem não pode vê-lo. Ele não é uma parada de Tab: o campo continua sendo uma única parada, e Alt+↓ é a entrada pelo teclado. Digitar no campo funciona como antes: o calendário é um extra.\n- **Em uma tela sensível ao toque** (um celular, um tablet) o campo mantém o seletor do sistema, que é o melhor ali."
+      }
+    },
+    "Collisions": {
+      "en": "The calendar stays inside the window, by the rules every floating part keeps ([How Floating Parts Are Placed](#/Patterns/Grow%20from%20the%20button#floating-parts)), and they need no prop:\n\n- **Shift.** A field at the end of a row, or in a narrow window, has less room to its right than the month is wide (278). The calendar then moves left until the whole month shows, 8 from the window's side, and never starts less than 8 from the left: a month cut off at the side hides the days someone came to pick, and a window cannot be scrolled sideways to reach them. With room it keeps its left edge on the field's.\n- **Flip.** Where under the field has no room for the month, 8 from the foot of the window, and above has more, it opens above the field, 4 from it.\n- **Room.** In a window too short for a month on either side, it is cut to the room on the side it took, never under 120, and scrolls, so every day can still be reached.\n\nIt is placed as it opens, and again while it is open in any frame the field has moved: the window changes size, the page or a pane the field is in scrolls. It is fixed to the window, above the page, so a scrolling pane does not clip it. Press the button to put four fields at the sides of the window, two under the header and two at the foot, then open each.",
+      "ja": {
+        "title": "衝突",
+        "text": "カレンダーはウィンドウの内側に収まります。これはすべてのフローティング部品が守るルール（[フローティング部品の配置のしかた](#/Patterns/Grow%20from%20the%20button#floating-parts)）によるもので、prop は必要ありません。\n\n- **ずらす。** 行の端にあるフィールドや、狭いウィンドウの中のフィールドでは、右側の余地が月の幅（278）より小さくなります。そのときカレンダーは、月全体が見えるまで左に移動し、ウィンドウの端から 8 の位置で止まります。左端から 8 未満の位置で始まることはありません。端で切れた月は、選びに来た日を隠してしまい、ウィンドウは横にスクロールしてそこに届くこともできないからです。余地があれば、左端をフィールドの左端に合わせたままです。\n- **反転。** フィールドの下に、ウィンドウの下端から 8 を残して月が収まる余地がなく、上のほうが広いときは、フィールドの上に、フィールドから 4 離して開きます。\n- **余地。** どちら側にも月が収まらないほど低いウィンドウでは、選んだ側の余地に合わせて切り詰められ（120 未満にはなりません）、スクロールするので、すべての日に届きます。\n\nカレンダーは開くときに配置され、開いている間もフィールドが動いたフレームで配置し直されます。ウィンドウのサイズが変わったとき、ページまたはフィールドが入っているペインがスクロールしたときです。ウィンドウに固定され、ページの上にあるので、スクロールするペインに切り取られることはありません。ボタンを押すと、4 つのフィールドがウィンドウの端に配置されます。2 つはヘッダーの下、2 つは下端です。それぞれを開いてみてください。"
+      },
+      "tr": {
+        "title": "Çakışmalar",
+        "text": "Takvim, her yüzen parçanın uyduğu kurallarla ([Yüzen Parçalar Nasıl Yerleştirilir](#/Patterns/Grow%20from%20the%20button#floating-parts)) pencerenin içinde kalır; bunlar için bir prop gerekmez:\n\n- **Kaydırma.** Bir satırın sonundaki ya da dar bir penceredeki alanın sağında, ayın genişliğinden (278) daha az yer vardır. O zaman takvim, ayın tamamı görünene kadar sola kayar, pencerenin kenarından 8 içeride durur ve asla soldan 8'den daha yakında başlamaz: kenarda kesilen bir ay, birinin seçmeye geldiği günleri gizler ve onlara ulaşmak için bir pencere yana kaydırılamaz. Yer varsa sol kenarını alanın sol kenarında tutar.\n- **Çevirme.** Alanın altında, pencerenin alt kenarından 8 içeride, aya yer olmadığında ve üstte daha çok yer olduğunda, alanın üstünde, ondan 4 uzakta açılır.\n- **Yer.** İki yanda da bir ay için fazla kısa olan bir pencerede, aldığı taraftaki yere göre kesilir, hiçbir zaman 120'nin altına inmez ve kaydırılır; böylece her güne yine ulaşılabilir.\n\nAçılırken yerleştirilir; açıkken de alanın yer değiştirdiği her karede yeniden yerleştirilir: pencerenin boyutu değişir, sayfa ya da alanın içinde olduğu bir bölme kaydırılır. Pencereye sabitlenmiştir, sayfanın üstündedir; bu yüzden kayan bir bölme onu kesmez. Dört alanı pencerenin kenarlarına, ikisini başlığın altına, ikisini de alt kenara yerleştirmek için düğmeye basın, sonra her birini açın."
+      },
+      "ru": {
+        "title": "Столкновения",
+        "text": "Календарь остаётся внутри окна по правилам, которые соблюдает каждый плавающий элемент ([Как размещаются плавающие элементы](#/Patterns/Grow%20from%20the%20button#floating-parts)), и prop для этого не нужен:\n\n- **Сдвиг.** У поля в конце ряда или в узком окне справа меньше места, чем ширина месяца (278). Тогда календарь сдвигается влево, пока не будет виден весь месяц, в 8 от края окна, и никогда не начинается ближе 8 от левого края: месяц, обрезанный сбоку, скрывает дни, за которыми человек пришёл, а окно нельзя прокрутить вбок, чтобы до них добраться. Если места хватает, его левый край совпадает с левым краем поля.\n- **Переворот.** Там, где под полем для месяца нет места (с отступом 8 от нижнего края окна), а сверху места больше, он открывается над полем, в 4 от него.\n- **Место.** В окне, слишком низком для месяца с любой стороны, он обрезается до места на той стороне, которую занял, но не меньше 120, и прокручивается, так что до каждого дня по-прежнему можно добраться.\n\nОн размещается при открытии и снова, пока открыт, в каждом кадре, где поле сдвинулось: меняется размер окна, прокручивается страница или панель, в которой находится поле. Он закреплён относительно окна, над страницей, поэтому прокручиваемая панель его не обрезает. Нажмите кнопку, чтобы расставить четыре поля по краям окна — два под шапкой и два у нижнего края, — затем откройте каждое."
+      },
+      "zh": {
+        "title": "碰撞",
+        "text": "日历始终留在窗口内，遵循所有浮动部件都遵守的规则（[浮动部件如何定位](#/Patterns/Grow%20from%20the%20button#floating-parts)），不需要任何 prop：\n\n- **平移。** 位于一行末尾的字段，或处在窄窗口中的字段，右侧的空间小于月份的宽度（278）。这时日历会向左移动，直到整个月份都显示出来，距窗口边缘 8，并且起始位置距左侧绝不小于 8：在侧边被裁掉的月份会遮住人们要来选的日期，而窗口无法横向滚动去找到它们。空间足够时，它的左边缘与字段的左边缘保持对齐。\n- **翻转。** 当字段下方（距窗口底部 8）放不下月份，而上方空间更大时，它会在字段上方打开，与字段相距 4。\n- **空间。** 在上下两侧都放不下一个月份的矮窗口中，它会被裁切到所在一侧的可用空间，但不会小于 120，并可滚动，因此每一天仍然都能到达。\n\n它在打开时定位；打开期间，只要字段在某一帧移动了，就会重新定位：窗口大小改变、页面或字段所在的窗格滚动时都是如此。它固定于窗口，位于页面之上，因此滚动的窗格不会裁切它。按下按钮，可将四个字段放到窗口边缘，两个在页眉下方，两个在底部，然后逐个打开。"
+      },
+      "pt": {
+        "title": "Colisões",
+        "text": "O calendário fica dentro da janela, pelas regras que toda peça flutuante segue ([Como as Peças Flutuantes São Posicionadas](#/Patterns/Grow%20from%20the%20button#floating-parts)), e elas não precisam de nenhuma prop:\n\n- **Deslocar.** Um campo no fim de uma fileira, ou em uma janela estreita, tem menos espaço à direita do que a largura do mês (278). O calendário então se move para a esquerda até o mês inteiro aparecer, a 8 do lado da janela, e nunca começa a menos de 8 da esquerda: um mês cortado na lateral esconde os dias que alguém veio escolher, e uma janela não pode ser rolada para os lados para alcançá-los. Havendo espaço, ele mantém a borda esquerda alinhada à do campo.\n- **Inverter.** Onde não há espaço para o mês abaixo do campo, a 8 da base da janela, e há mais espaço acima, ele abre acima do campo, a 4 dele.\n- **Espaço.** Em uma janela baixa demais para um mês em qualquer dos lados, ele é cortado para o espaço do lado que ocupou, nunca abaixo de 120, e rola, de modo que todos os dias continuam alcançáveis.\n\nEle é posicionado ao abrir, e de novo enquanto está aberto, em qualquer quadro em que o campo tenha se movido: a janela muda de tamanho, a página ou um painel em que o campo está rola. Ele é fixo à janela, acima da página, então um painel com rolagem não o corta. Pressione o botão para colocar quatro campos nos lados da janela, dois abaixo do cabeçalho e dois na base, e depois abra cada um."
+      }
+    },
+    "The Browser's Calendar": {
+      "en": "`calendar={ false }` keeps the browser's own calendar on a desk (Chrome's, Safari's, Firefox's), for an app that wants the system's look there too. It takes only light or dark from the theme (its `color-scheme`), never its colours. The field is the same: typing works, and on a touch screen it is the system's picker either way.",
+      "ja": {
+        "title": "ブラウザーのカレンダー",
+        "text": "`calendar={ false }` にすると、デスクトップでブラウザー標準のカレンダー（Chrome、Safari、Firefox のもの）のままになります。そこでもシステムの見た目にしたいアプリのためのものです。テーマからはライトかダークか（その `color-scheme`）だけを受け取り、色は受け取りません。フィールドは同じです。入力はそのまま使え、タッチスクリーンではどちらの場合もシステムのピッカーです。"
+      },
+      "tr": {
+        "title": "Tarayıcının Takvimi",
+        "text": "`calendar={ false }`, masaüstünde tarayıcının kendi takvimini (Chrome'unkini, Safari'ninkini, Firefox'unkini) korur; orada da sistemin görünümünü isteyen bir uygulama içindir. Temadan yalnızca açık ya da koyu bilgisini alır (onun `color-scheme` değeri), asla renklerini değil. Alan aynıdır: yazmak çalışır ve dokunmatik ekranda her iki durumda da sistemin seçicisidir."
+      },
+      "ru": {
+        "title": "Календарь браузера",
+        "text": "`calendar={ false }` оставляет на компьютере собственный календарь браузера (Chrome, Safari, Firefox) — для приложения, которому и там нужен системный вид. Он берёт из темы только светлый или тёмный режим (её `color-scheme`), но не её цвета. Поле то же самое: ввод работает, а на сенсорном экране в любом случае используется системное средство выбора."
+      },
+      "zh": {
+        "title": "浏览器的日历",
+        "text": "`calendar={ false }` 在桌面端保留浏览器自带的日历（Chrome、Safari、Firefox 各自的日历），供希望在那里也使用系统外观的应用使用。它只从主题取得浅色或深色（即主题的 `color-scheme`），绝不取主题的颜色。字段是一样的：输入照常可用，在触摸屏上无论哪种情况都是系统的选择器。"
+      },
+      "pt": {
+        "title": "O Calendário do Navegador",
+        "text": "`calendar={ false }` mantém o calendário do próprio navegador no computador (o do Chrome, o do Safari, o do Firefox), para um app que quer o visual do sistema ali também. Ele recebe do tema apenas claro ou escuro (o `color-scheme` dele), nunca as cores. O campo é o mesmo: digitar funciona, e em uma tela sensível ao toque é o seletor do sistema de qualquer forma."
+      }
+    }
+  }
+}

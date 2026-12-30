@@ -1,0 +1,119 @@
+{
+  "description": {
+    "en": "A card that floats over the page while something downloads: what it is, a Progress bar and how far in words. It rises a little and fades in when it starts; done, it fills and says so for 1.5 seconds, then fades away. Drawn over the content, not in it, so nothing on the page moves. Place it (absolute or fixed, above the bar it belongs to); it takes no pointer, so the page under it still answers. It is TransferCard coming down: the same card as UploadCard, with a download's words.",
+    "ja": {
+      "lede": "何かをダウンロードしている間、ページの上に浮かぶカードです。何のダウンロードか、Progress のバー、そしてどこまで進んだかを言葉で示します。",
+      "rest": "始まるときは少し上がりながらフェードインします。完了するとバーがいっぱいになり、完了したことを 1.5 秒間伝えてから、フェードアウトします。コンテンツの中ではなく上に描かれるので、ページ上のものは何も動きません。配置は自分で行います（absolute または fixed で、それが属するバーの上に）。ポインターを受け取らないので、下のページはそのまま反応します。これは下りの TransferCard です。UploadCard と同じカードに、ダウンロードの言葉を入れたものです。"
+    },
+    "tr": {
+      "lede": "Bir şey indirilirken sayfanın üzerinde süzülen bir kart: ne olduğu, bir Progress çubuğu ve ne kadar ilerlediği, sözcüklerle.",
+      "rest": "Başladığında biraz yükselir ve belirir; bittiğinde dolar ve bunu 1,5 saniye boyunca söyler, sonra solarak kaybolur. İçeriğin içine değil üzerine çizilir, bu yüzden sayfada hiçbir şey yerinden oynamaz. Onu siz yerleştirin (absolute ya da fixed, ait olduğu çubuğun üstüne); işaretçi olaylarını almaz, bu yüzden altındaki sayfa yanıt vermeyi sürdürür. Bu, aşağı inen TransferCard'dır: UploadCard ile aynı kart, bir indirmenin sözcükleriyle."
+    },
+    "ru": {
+      "lede": "Карточка, которая парит над страницей, пока что-то скачивается: что это, полоса Progress и сколько уже пройдено, словами.",
+      "rest": "В начале она немного поднимается и плавно появляется; по завершении полоса заполняется, карточка сообщает об этом 1,5 секунды, затем плавно исчезает. Рисуется поверх содержимого, а не внутри него, поэтому на странице ничего не сдвигается. Разместите её сами (absolute или fixed, над панелью, к которой она относится); она не принимает события указателя, поэтому страница под ней по-прежнему откликается. Это TransferCard для скачивания: та же карточка, что и UploadCard, со словами о скачивании."
+    },
+    "zh": {
+      "lede": "下载进行时浮在页面上方的卡片：下载的是什么、一条 Progress 进度条，以及用文字说明的进度。",
+      "rest": "开始时它略微上升并淡入；完成后进度条填满，并显示完成信息 1.5 秒，然后淡出。它绘制在内容之上而不是内容之中，因此页面上的任何东西都不会移动。位置由你来定（absolute 或 fixed，放在它所属的栏的上方）；它不接收指针事件，所以下方的页面仍会响应。它是用于下载的 TransferCard：与 UploadCard 是同一张卡片，只是用了下载的文字。"
+    },
+    "pt": {
+      "lede": "Um cartão que flutua sobre a página enquanto algo é baixado: o que é, uma barra Progress e o quanto já avançou, em palavras.",
+      "rest": "Ele sobe um pouco e aparece gradualmente quando começa; ao terminar, a barra se enche e ele avisa isso por 1,5 segundo, depois desaparece gradualmente. É desenhado sobre o conteúdo, não dentro dele, então nada na página se move. Posicione-o (absolute ou fixed, acima da barra a que pertence); ele não recebe eventos de ponteiro, então a página abaixo continua respondendo. É o TransferCard para o que desce: o mesmo cartão do UploadCard, com as palavras de um download."
+    }
+  },
+  "sections": {
+    "Over the Page": {
+      "en": "What is coming down, on a card that floats over the page: what it is of, a small Progress bar and how far in words. It goes **over** the content, not into it, so nothing on the page moves when a download starts or ends. Place it yourself, absolute or fixed, just above the bar it belongs to; it takes no pointer, so the page under it still answers a click or a finger. UploadCard's twin.\n\nGive it `received` and, when the server says it (Content-Length), `total`, both in bytes: the words say \"240.3 MB of 734.0 MB · 33%\". Without a `total` they count what has come.",
+      "ja": {
+        "title": "ページの上に",
+        "text": "ダウンロードしているものを、ページの上に浮かぶカードで示します。何のダウンロードか、小さな Progress のバー、そしてどこまで進んだかを言葉で伝えます。コンテンツの中ではなく**上**に重なるので、ダウンロードが始まっても終わっても、ページ上のものは何も動きません。配置は自分で行い、absolute または fixed で、それが属するバーのすぐ上に置きます。ポインターを受け取らないので、下のページはクリックにも指にもそのまま反応します。UploadCard の双子です。\n\n`received` と、サーバーが伝えてくる場合（Content-Length）は `total` を、どちらもバイト単位で渡します。言葉は「240.3 MB of 734.0 MB · 33%」のようになります。`total` がないときは、届いた分だけを数えます。"
+      },
+      "tr": {
+        "title": "Sayfanın Üzerinde",
+        "text": "İnmekte olan şey, sayfanın üzerinde süzülen bir kartta: neye ait olduğu, küçük bir Progress çubuğu ve ne kadar ilerlediği, sözcüklerle. İçeriğin içine değil **üzerine** gelir, bu yüzden bir indirme başladığında ya da bittiğinde sayfada hiçbir şey yerinden oynamaz. Onu kendiniz yerleştirin: absolute ya da fixed, ait olduğu çubuğun hemen üstüne. İşaretçi olaylarını almaz, bu yüzden altındaki sayfa bir tıklamaya ya da parmağa yanıt vermeyi sürdürür. UploadCard'ın ikizidir.\n\nOna `received` değerini ve sunucu bildirdiğinde (Content-Length) `total` değerini verin; ikisi de bayt cinsindendir: sözcükler \"240.3 MB of 734.0 MB · 33%\" der. `total` olmadığında gelen miktarı sayar."
+      },
+      "ru": {
+        "title": "Поверх страницы",
+        "text": "То, что скачивается, на карточке, парящей над страницей: к чему это относится, небольшая полоса Progress и сколько уже пройдено, словами. Она располагается **поверх** содержимого, а не внутри него, поэтому на странице ничего не сдвигается, когда скачивание начинается или заканчивается. Разместите её сами, absolute или fixed, сразу над панелью, к которой она относится; она не принимает события указателя, поэтому страница под ней по-прежнему откликается на щелчок или касание. Близнец UploadCard.\n\nПередайте ей `received` и, если сервер его сообщает (Content-Length), `total`, оба в байтах: слова говорят «240.3 MB of 734.0 MB · 33%». Без `total` они считают то, что уже пришло."
+      },
+      "zh": {
+        "title": "在页面之上",
+        "text": "正在下载的内容，显示在一张浮在页面上方的卡片上：下载的是什么、一条小的 Progress 进度条，以及用文字说明的进度。它位于内容**之上**，而不是内容之中，因此下载开始或结束时，页面上的任何东西都不会移动。位置由你自己来定，absolute 或 fixed，紧贴在它所属的栏的上方；它不接收指针事件，所以下方的页面仍会响应点击或手指。它是 UploadCard 的孪生组件。\n\n给它传入 `received`，并在服务器给出大小（Content-Length）时传入 `total`，两者都以字节为单位：文字会显示“240.3 MB of 734.0 MB · 33%”。没有 `total` 时，文字只统计已收到的量。"
+      },
+      "pt": {
+        "title": "Sobre a Página",
+        "text": "O que está sendo baixado, em um cartão que flutua sobre a página: do que se trata, uma pequena barra Progress e o quanto já avançou, em palavras. Ele fica **sobre** o conteúdo, não dentro dele, então nada na página se move quando um download começa ou termina. Posicione-o você mesmo, absolute ou fixed, logo acima da barra a que pertence; ele não recebe eventos de ponteiro, então a página abaixo continua respondendo a um clique ou a um dedo. É o gêmeo do UploadCard.\n\nPasse `received` e, quando o servidor informar (Content-Length), `total`, ambos em bytes: as palavras dizem \"240.3 MB of 734.0 MB · 33%\". Sem um `total`, elas contam o que já chegou."
+      }
+    },
+    "Every State": {
+      "en": "Each one still, side by side: starting, a third of the way, most of the way with one more waiting, done, done with a catch, and failed. `stay` keeps the done one up here; on a page it fades 1.5 seconds after it finishes.\n\n`status=\"failed\"`: it stopped. The mark turns to the error sign in the danger color, the bar stays where it got to, in the same red, and the words say it couldn't, and why: give the why as `note` (\"The connection dropped\"), or the words say where it stopped. `status=\"warning\"`: it finished with a catch. Say what came as `what` (\"20 of 22 photos\") and the catch as `note` (\"2 couldn't be found\"): the warning sign, and a full bar in the warning color. Neither fades by itself: there is something to read. As it is, nothing on the card can be pressed, so put Try Again, or what comes next, on the page beside it, and take the card away with `visible={ false }` once that is dealt with; or give a failed card `onRetry` (a Try now button on the card) and `onDismiss` (an X at its end). It is never the color alone: the sign and the words change too.",
+      "ja": {
+        "title": "すべての状態",
+        "text": "それぞれを止めた状態で、横に並べています。開始中、3 分の 1 まで、ほとんど完了してもう 1 件が待機中、完了、注意点付きの完了、そして失敗です。ここでは `stay` が完了したカードを表示したままにしています。実際のページでは、完了の 1.5 秒後にフェードアウトします。\n\n`status=\"failed\"`: 止まった状態です。マークは danger の色のエラー記号に変わり、バーは進んだところで止まって同じ赤になり、言葉はできなかったことと、その理由を伝えます。理由は `note` で渡します（「The connection dropped」）。渡さない場合、言葉はどこで止まったかを伝えます。`status=\"warning\"`: 注意点付きで完了した状態です。届いたものを `what`（「20 of 22 photos」）、注意点を `note`（「2 couldn't be found」）で伝えます。警告記号と、warning の色でいっぱいになったバーになります。どちらも自動ではフェードアウトしません。読むべきことがあるからです。そのままではカード上に押せるものがないので、Try Again や次に行うことは横のページ側に置き、対処が済んだら `visible={ false }` でカードを消します。あるいは、失敗したカードに `onRetry`（カード上の Try now ボタン）と `onDismiss`（末尾の X）を渡します。色だけで伝えることは決してありません。記号と言葉も変わります。"
+      },
+      "tr": {
+        "title": "Her Durum",
+        "text": "Her biri durağan hâlde, yan yana: başlıyor, üçte biri tamam, çoğu tamam ve bir tane daha bekliyor, bitti, bir pürüzle bitti ve başarısız oldu. Burada `stay` biteni ekranda tutar; bir sayfada bittikten 1,5 saniye sonra solarak kaybolur.\n\n`status=\"failed\"`: durdu. İşaret danger renginde hata işaretine döner, çubuk vardığı yerde aynı kırmızıyla kalır, sözcükler de yapılamadığını ve nedenini söyler: nedeni `note` olarak verin (\"The connection dropped\"), yoksa sözcükler nerede durduğunu söyler. `status=\"warning\"`: bir pürüzle bitti. Geleni `what` olarak (\"20 of 22 photos\"), pürüzü de `note` olarak (\"2 couldn't be found\") söyleyin: uyarı işareti ve warning renginde dolu bir çubuk. İkisi de kendiliğinden kaybolmaz: okunacak bir şey vardır. Bu hâliyle kartta basılabilecek hiçbir şey yoktur; bu yüzden Try Again'i ya da sıradaki adımı kartın yanında, sayfaya koyun ve iş halledilince kartı `visible={ false }` ile kaldırın; ya da başarısız bir karta `onRetry` (kartta bir Try now düğmesi) ve `onDismiss` (sonunda bir X) verin. Hiçbir zaman yalnızca renk değişmez: işaret ve sözcükler de değişir."
+      },
+      "ru": {
+        "title": "Все состояния",
+        "text": "Каждое в неподвижном виде, рядом друг с другом: начало, треть пути, большая часть пути и ещё одно скачивание в очереди, готово, готово с оговоркой и сбой. Здесь `stay` оставляет завершённую карточку на экране; на странице она исчезает через 1,5 секунды после завершения.\n\n`status=\"failed\"`: скачивание остановилось. Значок сменяется знаком ошибки в цвете danger, полоса остаётся там, куда дошла, того же красного цвета, а слова говорят, что не получилось и почему: причину передайте в `note` («The connection dropped»), иначе слова скажут, где оно остановилось. `status=\"warning\"`: скачивание завершилось с оговоркой. То, что пришло, передайте в `what` («20 of 22 photos»), а оговорку — в `note` («2 couldn't be found»): знак предупреждения и полная полоса в цвете warning. Ни та, ни другая карточка не исчезает сама: на ней есть что прочитать. В таком виде на карточке нечего нажимать, поэтому поместите Try Again или следующий шаг на страницу рядом с ней и уберите карточку через `visible={ false }`, когда с этим разобрались; либо передайте карточке со сбоем `onRetry` (кнопка Try now на карточке) и `onDismiss` (X в её конце). Меняется никогда не один только цвет: меняются также знак и слова."
+      },
+      "zh": {
+        "title": "所有状态",
+        "text": "每种状态都静止展示，并排摆放：开始中、完成三分之一、接近完成且还有一项在等待、已完成、有问题的完成，以及失败。这里用 `stay` 让已完成的卡片保持显示；在页面上，它会在完成 1.5 秒后淡出。\n\n`status=\"failed\"`：下载停止了。标记变成 danger 颜色的错误符号，进度条停在已到达的位置，同样是红色，文字说明未能完成以及原因：用 `note` 给出原因（“The connection dropped”），否则文字会说明停在了哪里。`status=\"warning\"`：下载完成，但有问题。用 `what` 说明收到了什么（“20 of 22 photos”），用 `note` 说明问题（“2 couldn't be found”）：显示警告符号，以及一条 warning 颜色的满进度条。两者都不会自行淡出：因为有内容需要阅读。在这种状态下，卡片上没有可以按的东西，所以请把 Try Again 或下一步操作放在旁边的页面上，处理完毕后用 `visible={ false }` 移除卡片；或者给失败的卡片传入 `onRetry`（卡片上的 Try now 按钮）和 `onDismiss`（末尾的 X）。它从不只靠颜色来表达：符号和文字也会变化。"
+      },
+      "pt": {
+        "title": "Todos os Estados",
+        "text": "Cada um parado, lado a lado: começando, um terço do caminho, a maior parte do caminho com mais um na espera, concluído, concluído com uma ressalva e com falha. Aqui, `stay` mantém o concluído visível; em uma página, ele desaparece 1,5 segundo depois de terminar.\n\n`status=\"failed\"`: ele parou. A marca vira o sinal de erro na cor danger, a barra fica onde chegou, no mesmo vermelho, e as palavras dizem que não foi possível e por quê: passe o motivo como `note` (\"The connection dropped\"), ou as palavras dizem onde ele parou. `status=\"warning\"`: ele terminou com uma ressalva. Diga o que chegou em `what` (\"20 of 22 photos\") e a ressalva em `note` (\"2 couldn't be found\"): o sinal de aviso e uma barra cheia na cor warning. Nenhum dos dois desaparece sozinho: há algo para ler. Do jeito que está, nada no cartão pode ser pressionado, então coloque Try Again, ou o próximo passo, na página ao lado dele, e remova o cartão com `visible={ false }` quando isso estiver resolvido; ou passe a um cartão com falha `onRetry` (um botão Try now no cartão) e `onDismiss` (um X no final). Nunca é só a cor: o sinal e as palavras também mudam."
+      }
+    },
+    "Starting, and No Size": {
+      "en": "Before the first part arrives it says it is starting. A server that doesn't say the size gets the count alone, and the bar waits at the start. `more` says how many wait behind it.",
+      "ja": {
+        "title": "開始中と、サイズがないとき",
+        "text": "最初の部分が届くまでは、開始中であることを伝えます。サイズを伝えないサーバーの場合は数だけを表示し、バーは始点で待ちます。`more` は、その後ろで待っている件数を伝えます。"
+      },
+      "tr": {
+        "title": "Başlarken ve Boyut Yokken",
+        "text": "İlk parça gelmeden önce başladığını söyler. Boyutu bildirmeyen bir sunucuda yalnızca sayı gösterilir ve çubuk başlangıçta bekler. `more`, arkasında kaç tanesinin beklediğini söyler."
+      },
+      "ru": {
+        "title": "Начало и неизвестный размер",
+        "text": "Пока не пришла первая часть, карточка сообщает, что скачивание начинается. Если сервер не сообщает размер, показывается только счётчик, а полоса ждёт в начале. `more` говорит, сколько ещё ждёт за ним."
+      },
+      "zh": {
+        "title": "开始中，以及没有大小时",
+        "text": "在第一部分数据到达之前，它会显示正在开始。服务器不给出大小时，只显示已收到的数量，进度条停在起点等待。`more` 说明后面还有多少项在等待。"
+      },
+      "pt": {
+        "title": "Começando, e Sem Tamanho",
+        "text": "Antes de a primeira parte chegar, ele diz que está começando. Com um servidor que não informa o tamanho, aparece só a contagem, e a barra espera no início. `more` diz quantos esperam atrás dele."
+      }
+    },
+    "How It Comes and Goes": {
+      "en": "It rises 16 and fades in when it is put on the page. Set `done` when it has all come down: the bar fills, the words say \"Downloaded 22 photos · 734.0 MB\", and it **stays 1.5 seconds**, long enough to see it finish, then fades away and calls `onGone`: take it off the page there. `visible={ false }` takes it away at once, fading: one that was stopped, or a failed one once the page has dealt with it (Every State, above). Both ways take the toast's 250 ms and curve. With less motion asked for, it fades without moving.\n\nIts mark says which, on one plain tile throughout: the arrow in the accent while it comes down, then a check in the success green, the full bar's own green. The bar glides to each new share ([Progress](#/Components/Progress)).",
+      "ja": {
+        "title": "現れ方と消え方",
+        "text": "ページに置かれると、16 上がりながらフェードインします。すべてダウンロードできたら `done` を設定します。バーがいっぱいになり、言葉は「Downloaded 22 photos · 734.0 MB」となり、完了が見て取れるだけの長さとして **1.5 秒間そのまま残って**から、フェードアウトして `onGone` を呼びます。そこでページから取り除いてください。`visible={ false }` は、フェードしながらすぐに消します。中止されたものや、ページ側で対処が済んだ失敗したものに使います（上の「すべての状態」）。どちらの場合も、トーストと同じ 250 ms とカーブを使います。動きを減らす設定が求められている場合は、動かずにフェードします。\n\nマークは、終始 1 つの無地のタイルの上で、どの状態かを伝えます。ダウンロード中はアクセントの色の矢印、その後は success の緑のチェックで、いっぱいになったバーと同じ緑です。バーは新しい割合へなめらかに進みます（[Progress](#/Components/Progress)）。"
+      },
+      "tr": {
+        "title": "Nasıl Gelir ve Gider",
+        "text": "Sayfaya konduğunda 16 yükselir ve belirir. Hepsi indiğinde `done` değerini verin: çubuk dolar, sözcükler \"Downloaded 22 photos · 734.0 MB\" der ve bittiğini görmeye yetecek kadar, **1,5 saniye kalır**; sonra solarak kaybolur ve `onGone` çağrılır: onu sayfadan orada kaldırın. `visible={ false }` onu hemen, solarak kaldırır: durdurulan bir indirme ya da sayfanın gereğini yaptığı başarısız bir indirme için (yukarıdaki Her Durum). İki yol da toast'ın 250 ms'sini ve eğrisini kullanır. Daha az hareket istendiğinde, yerinden oynamadan solar.\n\nİşareti, baştan sona tek bir düz karo üzerinde hangisi olduğunu söyler: inerken vurgu renginde ok, sonra success yeşilinde bir onay işareti; bu, dolu çubuğun kendi yeşilidir. Çubuk her yeni orana kayarak geçer ([Progress](#/Components/Progress))."
+      },
+      "ru": {
+        "title": "Как она появляется и исчезает",
+        "text": "Когда её помещают на страницу, она поднимается на 16 и плавно появляется. Задайте `done`, когда всё скачалось: полоса заполняется, слова говорят «Downloaded 22 photos · 734.0 MB», и карточка **остаётся на 1,5 секунды** — достаточно, чтобы увидеть завершение, — затем плавно исчезает и вызывает `onGone`: в нём уберите её со страницы. `visible={ false }` убирает её сразу, с затуханием: остановленное скачивание или сбой, с которым страница уже разобралась (см. «Все состояния» выше). В обоих случаях используются 250 ms и кривая тоста. Если запрошено уменьшение движения, она затухает, не двигаясь.\n\nЕё значок показывает состояние, всё время на одной простой плитке: стрелка акцентного цвета, пока идёт скачивание, затем галочка зелёного цвета success — того же зелёного, что у заполненной полосы. Полоса плавно переходит к каждой новой доле ([Progress](#/Components/Progress))."
+      },
+      "zh": {
+        "title": "如何出现与消失",
+        "text": "放到页面上时，它上升 16 并淡入。全部下载完成后设置 `done`：进度条填满，文字显示“Downloaded 22 photos · 734.0 MB”，并**停留 1.5 秒**，足以让人看到它完成，然后淡出并调用 `onGone`：在那里把它从页面上移除。`visible={ false }` 会让它立即淡出并消失：用于被中止的下载，或页面已处理完毕的失败下载（见上文“所有状态”）。两种方式都采用 toast 的 250 ms 时长和曲线。在要求减少动效时，它只淡入淡出，不移动。\n\n它的标记始终在同一块素色底块上表明状态：下载过程中是强调色的箭头，之后是 success 绿色的对勾，与满进度条的绿色相同。进度条会平滑地滑向每个新的比例（[Progress](#/Components/Progress)）。"
+      },
+      "pt": {
+        "title": "Como Ele Chega e Vai Embora",
+        "text": "Ele sobe 16 e aparece gradualmente quando é colocado na página. Defina `done` quando tudo tiver sido baixado: a barra se enche, as palavras dizem \"Downloaded 22 photos · 734.0 MB\" e ele **fica 1,5 segundo**, o suficiente para que se veja o fim, depois desaparece gradualmente e chama `onGone`: remova-o da página ali. `visible={ false }` o remove na hora, com o mesmo desaparecimento gradual: um que foi interrompido, ou um com falha depois que a página cuidou dele (Todos os Estados, acima). Os dois caminhos usam os 250 ms e a curva do toast. Quando se pede menos movimento, ele desaparece sem se mover.\n\nA marca diz qual é o estado, sempre sobre um mesmo bloco liso: a seta na cor de destaque enquanto o download acontece, depois um check no verde de success, o mesmo verde da barra cheia. A barra desliza até cada nova proporção ([Progress](#/Components/Progress))."
+      }
+    }
+  }
+}

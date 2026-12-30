@@ -1,0 +1,50 @@
+{
+  "description": {
+    "en": "A keyboard key, or a shortcut of several (⌘ B), drawn as key caps. The HTML way: a <kbd> for the shortcut holding a <kbd> per key, so screen readers and search engines know it is keyboard input. Sized in em, so it matches the text around it.",
+    "ja": {
+      "lede": "キーボードのキー、または複数のキーからなるショートカット（⌘ B）を、キーキャップとして描きます。",
+      "rest": "HTML の作法に従い、ショートカット全体の <kbd> の中にキーごとの <kbd> を入れるので、スクリーンリーダーや検索エンジンはそれがキーボード入力だとわかります。サイズは em で決まるので、まわりの文字に合います。"
+    },
+    "tr": {
+      "lede": "Bir klavye tuşu ya da birkaç tuştan oluşan bir kısayol (⌘ B), tuş kapağı olarak çizilir.",
+      "rest": "HTML'in yoluyla: kısayol için bir <kbd>, içinde her tuş için birer <kbd>; böylece ekran okuyucular ve arama motorları bunun klavye girdisi olduğunu bilir. Boyutu em iledir, bu yüzden çevresindeki yazıya uyar."
+    },
+    "ru": {
+      "lede": "Клавиша клавиатуры или сочетание из нескольких (⌘ B), нарисованные в виде клавиш.",
+      "rest": "По правилам HTML: <kbd> для сочетания, внутри которого по <kbd> на каждую клавишу, чтобы программы чтения с экрана и поисковые системы понимали, что это ввод с клавиатуры. Размер задан в em, поэтому он соответствует окружающему тексту."
+    },
+    "zh": {
+      "lede": "一个键盘按键，或由几个按键组成的快捷键（⌘ B），画成键帽的样子。",
+      "rest": "采用 HTML 的做法：快捷键用一个 <kbd>，里面每个按键各一个 <kbd>，这样屏幕阅读器和搜索引擎都知道这是键盘输入。尺寸以 em 为单位，因此与周围的文字相称。"
+    },
+    "pt": {
+      "lede": "Uma tecla do teclado, ou um atalho de várias (⌘ B), desenhada como teclas.",
+      "rest": "Do jeito do HTML: um <kbd> para o atalho contendo um <kbd> por tecla, para que leitores de tela e mecanismos de busca saibam que é entrada de teclado. Dimensionado em em, então combina com o texto ao redor."
+    }
+  },
+  "sections": {
+    "Shortcuts": {
+      "en": "Key caps for keyboard shortcuts: in tooltips, menus and guides, so people can see the keys to press. `keys` draws a shortcut; one key can be the child.",
+      "ja": {
+        "title": "ショートカット",
+        "text": "キーボードショートカットのためのキーキャップです。ツールチップ、メニュー、ガイドの中で、押すキーが見てわかるようにします。`keys` はショートカットを描きます。キーが 1 つなら子要素として渡せます。"
+      },
+      "tr": {
+        "title": "Kısayollar",
+        "text": "Klavye kısayolları için tuş kapakları: ipuçlarında, menülerde ve kılavuzlarda, insanların basılacak tuşları görebilmesi için. `keys` bir kısayol çizer; tek bir tuş alt öğe olarak verilebilir."
+      },
+      "ru": {
+        "title": "Сочетания клавиш",
+        "text": "Клавиши для сочетаний клавиш: в подсказках, меню и руководствах, чтобы люди видели, какие клавиши нажимать. `keys` рисует сочетание; одну клавишу можно передать дочерним элементом."
+      },
+      "zh": {
+        "title": "快捷键",
+        "text": "用于键盘快捷键的键帽：用在提示、菜单和指南中，让人们看到该按哪些键。`keys` 绘制一个快捷键；单个按键可以作为子元素传入。"
+      },
+      "pt": {
+        "title": "Atalhos",
+        "text": "Teclas para atalhos de teclado: em dicas, menus e guias, para que as pessoas vejam quais teclas pressionar. `keys` desenha um atalho; uma única tecla pode ser o filho."
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "description": {
+    "en": "A picture's stand-in when it can't be shown: diagonal stripes, a picture with a slash through it, and words in the text color, readable on any card or tint. It fills the box the picture would have filled (give that box its size), and screen readers read it as an image named by `label`. A video whose first frame can't be drawn takes the same stripes with `icon=\"play\"` and its own words (\"Video\"), so it reads as the same kind of stand-in.",
+    "ja": {
+      "lede": "画像を表示できないときの代役です。斜めのストライプ、斜線の入った画像のアイコン、そしてテキストの色の言葉で、どのカードや色合いの上でも読み取れます。",
+      "rest": "画像が埋めるはずだったボックスを埋め（そのボックスにサイズを与えてください）、スクリーンリーダーは `label` で名前が付いた画像として読み上げます。最初のフレームを描けない動画は、`icon=\"play\"` と独自の言葉（「Video」）で同じストライプになるので、同じ種類の代役として読み取れます。"
+    },
+    "tr": {
+      "lede": "Gösterilemediğinde bir resmin yerini tutan şey: çapraz şeritler, üzeri çizili bir resim simgesi ve metin renginde sözcükler; her kartın ya da renk tonunun üzerinde okunur.",
+      "rest": "Resmin dolduracağı kutuyu doldurur (o kutuya boyutunu verin) ve ekran okuyucular onu `label` ile adlandırılmış bir görsel olarak okur. İlk karesi çizilemeyen bir video, `icon=\"play\"` ve kendi sözcükleriyle (\"Video\") aynı şeritleri alır, böylece aynı türden bir yer tutucu olarak okunur."
+    },
+    "ru": {
+      "lede": "Замена изображения, когда его нельзя показать: диагональные полосы, иконка перечёркнутой картинки и слова в цвете текста, читаемые на любой карточке и любом оттенке.",
+      "rest": "Она заполняет блок, который заполнило бы изображение (задайте этому блоку размер), а программы чтения с экрана читают её как изображение, названное через `label`. Видео, первый кадр которого нельзя нарисовать, получает те же полосы с `icon=\"play\"` и своими словами («Video»), поэтому воспринимается как замена того же рода."
+    },
+    "zh": {
+      "lede": "图片无法显示时的替身：斜条纹、一个带斜线的图片图标，以及文本颜色的文字，在任何卡片或底色上都清晰可读。",
+      "rest": "它会填满图片本应填满的容器（请给该容器设定尺寸），屏幕阅读器会把它读作一张以 `label` 命名的图片。首帧无法绘制的视频，用 `icon=\"play\"` 和它自己的文字（“Video”）套用同样的条纹，因此读起来是同一类替身。"
+    },
+    "pt": {
+      "lede": "O substituto de uma imagem quando ela não pode ser mostrada: listras diagonais, o ícone de uma imagem riscada e palavras na cor do texto, legíveis sobre qualquer cartão ou matiz.",
+      "rest": "Ele preenche a caixa que a imagem teria preenchido (dê a essa caixa o tamanho dela), e os leitores de tela o leem como uma imagem nomeada por `label`. Um vídeo cujo primeiro quadro não pode ser desenhado recebe as mesmas listras com `icon=\"play\"` e suas próprias palavras (\"Video\"), então é lido como o mesmo tipo de substituto."
+    }
+  },
+  "sections": {
+    "In Place of a Picture": {
+      "en": "When a picture can't be shown (gone from the server, offline, a file the browser can't read), put this where it would have been: diagonal stripes, a picture with a slash through it, and what happened in words. It fills the box the picture would have filled, so the page doesn't jump: give that box the picture's size, and its rounded corners are kept. Screen readers read it as an image named by its words.",
+      "ja": {
+        "title": "画像の代わりに",
+        "text": "画像を表示できないとき（サーバーからなくなった、オフライン、ブラウザーが読めないファイル）は、画像があったはずの場所にこれを置きます。斜めのストライプ、斜線の入った画像のアイコン、そして何が起きたかを伝える言葉です。画像が埋めるはずだったボックスを埋めるので、ページが跳ねません。そのボックスに画像のサイズを与えてください。角丸も保たれます。スクリーンリーダーは、その言葉で名前が付いた画像として読み上げます。"
+      },
+      "tr": {
+        "title": "Bir Resmin Yerine",
+        "text": "Bir resim gösterilemediğinde (sunucudan silinmiş, çevrimdışı, tarayıcının okuyamadığı bir dosya), bunu resmin olacağı yere koyun: çapraz şeritler, üzeri çizili bir resim simgesi ve ne olduğunu söyleyen sözcükler. Resmin dolduracağı kutuyu doldurur, bu yüzden sayfa zıplamaz: o kutuya resmin boyutunu verin; yuvarlak köşeleri de korunur. Ekran okuyucular onu, sözcükleriyle adlandırılmış bir görsel olarak okur."
+      },
+      "ru": {
+        "title": "Вместо изображения",
+        "text": "Когда изображение нельзя показать (его больше нет на сервере, нет сети, браузер не может прочитать файл), поставьте это туда, где оно было бы: диагональные полосы, иконка перечёркнутой картинки и слова о том, что произошло. Она заполняет блок, который заполнило бы изображение, поэтому страница не прыгает: задайте этому блоку размер изображения, и его скруглённые углы сохранятся. Программы чтения с экрана читают её как изображение, названное её словами."
+      },
+      "zh": {
+        "title": "代替图片",
+        "text": "图片无法显示时（已从服务器上删除、处于离线状态、浏览器无法读取该文件），把它放在图片本应出现的位置：斜条纹、一个带斜线的图片图标，以及用文字说明发生了什么。它会填满图片本应填满的容器，因此页面不会跳动：请给该容器设定图片的尺寸，容器的圆角也会保留。屏幕阅读器会把它读作一张以其文字命名的图片。"
+      },
+      "pt": {
+        "title": "No Lugar de uma Imagem",
+        "text": "Quando uma imagem não pode ser mostrada (sumiu do servidor, sem conexão, um arquivo que o navegador não consegue ler), coloque isto onde ela estaria: listras diagonais, o ícone de uma imagem riscada e o que aconteceu, em palavras. Ele preenche a caixa que a imagem teria preenchido, então a página não salta: dê a essa caixa o tamanho da imagem, e os cantos arredondados dela são mantidos. Os leitores de tela o leem como uma imagem nomeada por suas palavras."
+      }
+    },
+    "On Any Card or Tint": {
+      "en": "The stripes are the text color, faint, and the words and icon are the text color itself, so it reads the same on the page, on a card and on a tinted one, in every theme. (From WordMe.sh: its lightest grey was about 3.5:1 on a pink note, and even the normal grey only 4.23:1 over the stripes.)",
+      "ja": {
+        "title": "どのカードや色合いの上でも",
+        "text": "ストライプはテキストの色を淡くしたもの、言葉とアイコンはテキストの色そのものなので、ページの上でも、カードの上でも、色の付いたカードの上でも、すべてのテーマで同じように読み取れます。（WordMe.sh から: いちばん薄いグレーはピンクのノートの上で約 3.5:1、通常のグレーでもストライプの上では 4.23:1 しかありませんでした。）"
+      },
+      "tr": {
+        "title": "Her Kartın ya da Tonun Üzerinde",
+        "text": "Şeritler metin renginin soluk hâlidir, sözcükler ve simge ise metin renginin kendisidir; bu yüzden sayfada, bir kartta ve renkli bir kartta, her temada aynı okunur. (WordMe.sh'ten: en açık grisi pembe bir notun üzerinde yaklaşık 3,5:1'di, normal grisi bile şeritlerin üzerinde yalnızca 4,23:1.)"
+      },
+      "ru": {
+        "title": "На любой карточке и любом оттенке",
+        "text": "Полосы — это бледный цвет текста, а слова и иконка — сам цвет текста, поэтому она одинаково читается на странице, на карточке и на тонированной карточке, в любой теме. (Из WordMe.sh: его самый светлый серый давал около 3,5:1 на розовой заметке, и даже обычный серый — всего 4,23:1 поверх полос.)"
+      },
+      "zh": {
+        "title": "在任何卡片或底色上",
+        "text": "条纹是淡淡的文本颜色，文字和图标就是文本颜色本身，因此无论在页面上、卡片上还是带底色的卡片上，在任何主题下读起来都一样。（来自 WordMe.sh：它最浅的灰色在粉色便签上约为 3.5:1，即使是普通的灰色，在条纹上也只有 4.23:1。）"
+      },
+      "pt": {
+        "title": "Sobre Qualquer Cartão ou Matiz",
+        "text": "As listras são a cor do texto, bem suave, e as palavras e o ícone são a própria cor do texto, então ele é lido do mesmo jeito na página, em um cartão e em um cartão com matiz, em todos os temas. (Do WordMe.sh: seu cinza mais claro ficava em cerca de 3,5:1 sobre uma nota rosa, e mesmo o cinza normal em apenas 4,23:1 sobre as listras.)"
+      }
+    },
+    "Sizes, and the Icon Alone": {
+      "en": "Small (an icon 16, words 12) for a card's corner, medium (20 and 14, the default), large (32 and 16) for a picture shown big. In a thumbnail too small for words, `iconOnly` keeps the icon; screen readers still read the words. Say more in `label` where you know more.",
+      "ja": {
+        "title": "サイズと、アイコンのみ",
+        "text": "small（アイコン 16、言葉 12）はカードの隅に、medium（20 と 14、既定）、large（32 と 16）は大きく表示する画像に使います。言葉を入れるには小さすぎるサムネイルでは、`iconOnly` でアイコンだけを残します。スクリーンリーダーは引き続き言葉を読み上げます。詳しいことがわかっている場合は、`label` でより詳しく伝えてください。"
+      },
+      "tr": {
+        "title": "Boyutlar ve Tek Başına Simge",
+        "text": "Small (simge 16, sözcükler 12) bir kartın köşesi için, medium (20 ve 14, varsayılan), large (32 ve 16) büyük gösterilen bir resim için. Sözcüklere yer olmayacak kadar küçük bir küçük resimde `iconOnly` simgeyi bırakır; ekran okuyucular sözcükleri yine okur. Daha fazlasını bildiğiniz yerde `label` ile daha fazlasını söyleyin."
+      },
+      "ru": {
+        "title": "Размеры и одна иконка",
+        "text": "Small (иконка 16, слова 12) — для угла карточки, medium (20 и 14, по умолчанию), large (32 и 16) — для изображения, показанного крупно. В миниатюре, слишком маленькой для слов, `iconOnly` оставляет только иконку; программы чтения с экрана по-прежнему читают слова. Скажите больше в `label` там, где вы знаете больше."
+      },
+      "zh": {
+        "title": "尺寸，以及仅图标",
+        "text": "small（图标 16，文字 12）用于卡片的一角，medium（20 和 14，默认），large（32 和 16）用于大幅显示的图片。在小到放不下文字的缩略图中，`iconOnly` 只保留图标；屏幕阅读器仍会读出文字。如果你知道更多信息，请在 `label` 中说明。"
+      },
+      "pt": {
+        "title": "Tamanhos, e Só o Ícone",
+        "text": "Small (ícone de 16, palavras de 12) para o canto de um cartão, medium (20 e 14, o padrão), large (32 e 16) para uma imagem mostrada em tamanho grande. Em uma miniatura pequena demais para palavras, `iconOnly` mantém o ícone; os leitores de tela continuam lendo as palavras. Diga mais em `label` quando souber mais."
+      }
+    },
+    "A Video Without Its Frame": {
+      "en": "A video shows its first frame with a play mark. Where that frame can't be drawn (the file is missing, or the browser can't open its format), it takes the same stripes with `icon=\"play\"` and its own words, so a wall of photos and videos reads as one kind of stand-in, and a video is never mistaken for a photo.",
+      "ja": {
+        "title": "フレームのない動画",
+        "text": "動画は、最初のフレームに再生マークを重ねて表示します。そのフレームを描けないとき（ファイルがない、またはブラウザーがその形式を開けない）は、`icon=\"play\"` と独自の言葉で同じストライプになります。そのため、写真と動画が並ぶ壁は 1 種類の代役として読み取れ、動画が写真と間違えられることもありません。"
+      },
+      "tr": {
+        "title": "Karesi Olmayan Bir Video",
+        "text": "Bir video, ilk karesini bir oynatma işaretiyle gösterir. O kare çizilemediğinde (dosya yoktur ya da tarayıcı biçimini açamaz), `icon=\"play\"` ve kendi sözcükleriyle aynı şeritleri alır; böylece fotoğraf ve videolardan oluşan bir duvar tek türden bir yer tutucu olarak okunur ve bir video hiçbir zaman fotoğraf sanılmaz."
+      },
+      "ru": {
+        "title": "Видео без кадра",
+        "text": "Видео показывает свой первый кадр со значком воспроизведения. Там, где этот кадр нельзя нарисовать (файл отсутствует или браузер не может открыть его формат), оно получает те же полосы с `icon=\"play\"` и своими словами, поэтому стена из фотографий и видео воспринимается как замена одного рода, а видео никогда не принимают за фотографию."
+      },
+      "zh": {
+        "title": "没有首帧的视频",
+        "text": "视频会显示它的首帧，并带有播放标记。当这一帧无法绘制时（文件缺失，或浏览器打不开它的格式），它会用 `icon=\"play\"` 和自己的文字套用同样的条纹，因此一面由照片和视频组成的墙读起来是同一类替身，视频也绝不会被误认为照片。"
+      },
+      "pt": {
+        "title": "Um Vídeo Sem Seu Quadro",
+        "text": "Um vídeo mostra seu primeiro quadro com uma marca de reprodução. Onde esse quadro não pode ser desenhado (o arquivo está faltando, ou o navegador não consegue abrir o formato), ele recebe as mesmas listras com `icon=\"play\"` e suas próprias palavras, de modo que um mural de fotos e vídeos é lido como um só tipo de substituto, e um vídeo nunca é confundido com uma foto."
+      }
+    },
+    "When a Picture Fails to Load": {
+      "en": "Swap the picture for its stand-in when the browser says it can't load it (`onError`). This one points at an address that never answers.",
+      "ja": {
+        "title": "画像の読み込みに失敗したとき",
+        "text": "ブラウザーが読み込めないと知らせてきたとき（`onError`）に、画像を代役に差し替えます。この例は、決して応答しないアドレスを指しています。"
+      },
+      "tr": {
+        "title": "Bir Resim Yüklenemediğinde",
+        "text": "Tarayıcı resmi yükleyemediğini bildirdiğinde (`onError`) resmi yer tutucusuyla değiştirin. Buradaki, hiç yanıt vermeyen bir adresi gösterir."
+      },
+      "ru": {
+        "title": "Когда изображение не загружается",
+        "text": "Замените изображение на его замену, когда браузер сообщает, что не может его загрузить (`onError`). Здесь оно указывает на адрес, который никогда не отвечает."
+      },
+      "zh": {
+        "title": "图片加载失败时",
+        "text": "当浏览器表示无法加载图片时（`onError`），把图片换成它的替身。这个示例指向一个永远不会响应的地址。"
+      },
+      "pt": {
+        "title": "Quando uma Imagem Não Carrega",
+        "text": "Troque a imagem pelo substituto quando o navegador disser que não consegue carregá-la (`onError`). Esta aponta para um endereço que nunca responde."
+      }
+    }
+  }
+}
