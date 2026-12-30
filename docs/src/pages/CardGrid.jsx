@@ -266,7 +266,7 @@ export default function CardGrid() {
         <li><strong>Fixed columns</strong> (the narrowest and the widest the same) never change a card&apos;s size, and leave room at both sides at almost every width.</li>
       </ul>
       <Example owner="Guide" code={ CAP } mode="static" lang="js" />
-      <p className="gd-p">Columns and card width for each rule at common window widths, with { PAD } of page padding each side ({ PHONE_PAD } on a phone, under { PHONE_RULE.below }). Only the 540 row is in the band where a cap shows.</p>
+      <p className="gd-p">Columns and card width for each rule at common window widths, with { PAD } of page padding each side{ PAD === PHONE_PAD ? ', at every width' : <> ({ PHONE_PAD } on a phone, under { PHONE_RULE.below })</> }. Only the 540 row is in the band where a cap shows.</p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers" data-cg-table>
           <thead><tr><th>Window</th>{ defaults.map((rule) => <th key={ rule.id }>{ rule.name }</th>) }</tr></thead>

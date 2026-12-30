@@ -65,7 +65,7 @@ document.getElementById('app').append(Layout({
 }));
 ```
 
-The numbers are in `src/components/Checkbox/metrics.json`: a 16 box with a 12 tick, 2 down the words' 20 line so it is centred on it; large, a 20 box with a 14 tick. Don't mix the two in one list.
+The numbers are in Checkbox's `metrics.json`: a 16 box with a 12 tick, 2 down the words' 20 line so it is centred on it; large, a 20 box with a 14 tick. Don't mix the two in one list.
 
 ### See-Through
 `seeThrough` draws no fill in the box while it is off, so what it sits on shows through: a Panel's grey here (the boxes in the first example hold the page's colour), a coloured note in WordMe.sh. Its edge takes a tenth of the text colour, as the ground meets it directly (border-strong alone is under 3:1 on a Panel in Nether); the tick and the fill once ticked stay as they are. On a ground of your own, check the edge clears 3:1 against it. Left out, the box takes the page's colour, so it reads as a box on any ground.
