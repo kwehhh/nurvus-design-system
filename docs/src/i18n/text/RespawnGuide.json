@@ -877,5 +877,19 @@
     "ru": "Также экспортируются: <1>spawn(props)</1>, который создаёт элемент из тех же props, что и <2>Spawn</2> в Respawn, и API тем со страницы <3>Применение темы</3> (<4>setTheme</4>, <5>initTheme</5>, <6>currentTheme</6>, <7>themes</7>…).",
     "zh": "另外还导出：<1>spawn(props)</1>，它用与 Respawn 的 <2>Spawn</2> 相同的 props 构建元素；以及<3>应用主题</3>中的主题 API（<4>setTheme</4>、<5>initTheme</5>、<6>currentTheme</6>、<7>themes</7>…）。",
     "pt": "Também são exportados: <1>spawn(props)</1>, que constrói um elemento a partir das mesmas props do <2>Spawn</2> do Respawn, e a API de temas de <3>Aplicar um Tema</3> (<4>setTheme</4>, <5>initTheme</5>, <6>currentTheme</6>, <7>themes</7>…)."
+  },
+  "A row of small cards that slides sideways when they do not fit: a list, one Tab stop, the arrow keys move from card to card.": {
+    "ja": "収まりきらないときに横へスライドする、小さなカードの列です。リストで、Tab の停止位置は 1 つ、矢印キーでカードからカードへ移動します。",
+    "tr": "Sığmadıklarında yana doğru kayan, küçük kartlardan oluşan bir satır: bir liste, tek bir Tab durağı; ok tuşları karttan karta geçer.",
+    "ru": "Ряд небольших карточек, который сдвигается вбок, когда они не помещаются: список, одна остановка Tab, клавиши со стрелками переходят от карточки к карточке.",
+    "zh": "一排小卡片，放不下时横向滑动：一个列表，一个 Tab 停靠点，方向键在卡片之间移动。",
+    "pt": "Uma fileira de cartões pequenos que desliza para os lados quando eles não cabem: uma lista, uma única parada de Tab, as teclas de seta vão de cartão em cartão."
+  },
+  "It keeps the Tab stop itself: the arrow keys move it along the cards in place, without a rebuild, and the two arrows show and hide in place. update() rebuilds it where it was slid to, on the same Tab stop; after onRemove the focus goes to the card in the removed one's place.": {
+    "ja": "Tab の停止位置は自身で保ちます。矢印キーは再構築なしに、その場でカードに沿って停止位置を動かし、2 つの矢印もその場で表示と非表示が切り替わります。update() は、スライドしていた位置のまま、同じ Tab 停止位置で再構築します。onRemove の後、フォーカスは削除されたカードの位置に来たカードに移ります。",
+    "tr": "Tab durağını kendisi tutar: ok tuşları onu yeniden oluşturma olmadan, yerinde, kartlar boyunca taşır; iki ok da yerinde görünüp gizlenir. update() onu kaydırıldığı yerde, aynı Tab durağında yeniden oluşturur; onRemove sonrasında odak, kaldırılan kartın yerine gelen karta geçer.",
+    "ru": "Остановку Tab он ведёт сам: клавиши со стрелками перемещают её по карточкам на месте, без пересборки, и две стрелки показываются и скрываются на месте. update() пересобирает его там, куда он был сдвинут, на той же остановке Tab; после onRemove фокус переходит на карточку, занявшую место удалённой.",
+    "zh": "它自己保持 Tab 停靠点：方向键让停靠点沿卡片原地移动，无需重建，两个箭头也在原地显示和隐藏。update() 会在它滑到的位置重建它，Tab 停靠点不变；onRemove 之后，焦点移到顶替被移除卡片位置的那张卡片上。",
+    "pt": "Ela mesma mantém a parada de Tab: as teclas de seta a movem pelos cartões no lugar, sem reconstrução, e as duas setas aparecem e somem no lugar. update() a reconstrói onde ela tinha sido deslizada, na mesma parada de Tab; depois de onRemove, o foco vai para o cartão no lugar do removido."
   }
 }

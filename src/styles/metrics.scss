@@ -149,3 +149,18 @@ $checkbox-sizes: (
   "medium": (box: 1rem, tick: 0.75rem),
   "large": (box: 1.25rem, tick: 0.875rem),
 );
+
+// CardStrip: src/components/CardStrip/metrics.json
+$card-strip-card-width: 10rem;
+$card-strip-gap: 0.5rem;
+$card-strip-padding: 0.5rem;
+$card-strip-padding-wide: 0.75rem;
+$card-strip-wide-from: 40rem;
+$card-strip-line: 1.25rem;
+$card-strip-border-width: 1px;
+$card-strip-min-height: 2.75rem;
+$card-strip-radius: 0.5rem;
+$card-strip-tag-gap: 0.25rem;
+$card-strip-ring-room: 0.25rem;
+$card-strip-arrow: 2rem;
+$card-strip-arrow-inset: 0.25rem;

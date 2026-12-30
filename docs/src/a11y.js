@@ -245,6 +245,20 @@ export const COMPONENT_A11Y = {
     },
     note: 'Name the group: role="radiogroup" with aria-label on the row, or a <fieldset> and its <legend>.',
   },
+  CardStrip: {
+    meets: {
+      '1.3.1': 'A list named by its label, each card a button in a list item: a screen reader says how many there are and where it is.',
+      '1.4.1': 'The current card has a line in the text colour as well as aria-current; a faded card says why with a tag.',
+      '1.4.3': 'The title is the theme\'s text and the line under it the muted text, on the surface; a faded card\'s words are the muted text on a fill half way to the page.',
+      '1.4.10': 'It is as wide as the room it is given and slides inside itself: twenty cards do not make a page 320 wide scroll sideways.',
+      '2.1.1': 'One Tab stop; the arrow keys, Home and End move from card to card, Enter or Space opens, Delete or Backspace asks the app to remove. The arrows for a mouse are not Tab stops: the arrow keys do their work.',
+      '2.4.3': 'After a card is removed with a key, the focus goes to the card in its place, or to what follows the cards when none is left.',
+      '2.4.7': 'Keyboard focus shows NURVUS\'s ring, 2 outside the card; the list keeps 4 round its cards, so the ring is never cut by what scrolls, and a focused card slides into view whole.',
+      '2.5.8': 'Each card is 160 wide and never under 44 tall; the arrows are 32.',
+      '4.1.2': 'Each card is a button named by its words, or by its own label; the open one has aria-current, one that can\'t be opened aria-disabled, and Delete is said with aria-keyshortcuts.',
+    },
+    note: 'The arrow keys are an extra for the keyboard: a screen reader that takes them for itself still reaches, reads and opens every card. Give a way to remove that needs no keyboard too. The arrows slide the row at once with prefers-reduced-motion.',
+  },
   ColorSwatch: {
     meets: {
       '1.4.1': 'The chosen colour has a tick and a ring, not only its colour.',

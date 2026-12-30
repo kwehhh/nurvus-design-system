@@ -31,6 +31,8 @@
  *   ../src/radarChart.ts                       ->  src/shared/radarChart.ts (RadarChart: its axes, rings, labels' places, sizes)
  *   ../src/select.ts                           ->  src/shared/select.ts    (Select: the options' order under their groups, the one it opens on)
  *   ../src/colorSwatch.ts                      ->  src/shared/colorSwatch.ts (ColorSwatch: the arrow keys' moves, the tick's ink, its sizes)
+ *   ../src/components/CardStrip/metrics.json   ->  src/shared/cardStripMetrics.json (CardStrip's card, gap, padding, lines and ring room)
+ *   ../src/cardStrip.ts                        ->  src/shared/cardStrip.ts (CardStrip: its sizes, the keys' moves, the room at its sides)
  *   ../src/components/Calendar/month.ts        ->  src/shared/month.ts     (DateField: a day as YYYY-MM-DD, its month's weeks,
  *                                                 the first day of the week, the names; DateField's calendar.ts's date math)
  *   ../src/components/TimeField/time.ts        ->  src/shared/time.ts     (TimeField: a time as HH:MM, the list of times every
@@ -190,6 +192,8 @@ const outputs = [
   { file: 'radarChart.ts', text: () => header('src/radarChart.ts') + read('src/radarChart.ts') },
   { file: 'select.ts', text: () => header('src/select.ts') + read('src/select.ts') },
   { file: 'colorSwatch.ts', text: () => header('src/colorSwatch.ts') + read('src/colorSwatch.ts') },
+  { file: 'cardStripMetrics.json', text: () => read('src/components/CardStrip/metrics.json') },
+  { file: 'cardStrip.ts', text: () => pointed('src/cardStrip.ts', { './components/CardStrip/metrics.json': './cardStripMetrics.json' }) },
   { file: 'month.ts', text: () => header('src/components/Calendar/month.ts') + read('src/components/Calendar/month.ts') },
   { file: 'time.ts', text: () => header('src/components/TimeField/time.ts') + read('src/components/TimeField/time.ts') },
   { file: 'iconSize.ts', text: () => header('src/iconSize.ts') + read('src/iconSize.ts') },

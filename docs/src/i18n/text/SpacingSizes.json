@@ -147,12 +147,12 @@
     "zh": "<1>14</1> 个不在刻度上，各有原因：1 个保留，13 个由其他尺寸得出，0 个尚未写明",
     "pt": "<1>14</1> fora da escala, cada um com seu motivo: 1 mantido, 13 decorrem de outros tamanhos, 0 ainda sem registro"
   },
-  "<1>3</1> of 67 component pages drawn measured (Anchor, Menu, Sheet)": {
-    "ja": "67 のコンポーネントページのうち <1>3</1> ページが実測付きで描かれています（Anchor、Menu、Sheet）",
-    "tr": "67 bileşen sayfasından <1>3</1> tanesi ölçüleriyle çizildi (Anchor, Menu, Sheet)",
-    "ru": "<1>3</1> из 67 страниц компонентов нарисованы с размерами (Anchor, Menu, Sheet)",
-    "zh": "67 个组件页面中有 <1>3</1> 个带实测图（Anchor、Menu、Sheet）",
-    "pt": "<1>3</1> de 67 páginas de componentes desenhadas com medidas (Anchor, Menu, Sheet)"
+  "<1>3</1> of 68 component pages drawn measured (Anchor, Menu, Sheet)": {
+    "ja": "68 のコンポーネントページのうち <1>3</1> ページが実測付きで描かれています（Anchor、Menu、Sheet）",
+    "tr": "68 bileşen sayfasından <1>3</1> tanesi ölçüleriyle çizildi (Anchor, Menu, Sheet)",
+    "ru": "<1>3</1> из 68 страниц компонентов нарисованы с размерами (Anchor, Menu, Sheet)",
+    "zh": "68 个组件页面中有 <1>3</1> 个带实测图（Anchor、Menu、Sheet）",
+    "pt": "<1>3</1> de 68 páginas de componentes desenhadas com medidas (Anchor, Menu, Sheet)"
   },
   "Drawn and measured with": {
     "ja": "描画と計測に使用",

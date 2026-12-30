@@ -1,0 +1,16 @@
+{
+  "about": "CardStrip's sizes, in px: the one copy. tools/build-tokens.js writes the numbers into src/styles/metrics.scss for CardStrip.scss; src/cardStrip.ts reads them for the React and the Respawn strip; @nurvus/native copies the file by machine (native/build.mjs). cardWidth: every card is 160 wide, whatever it says, so the strip never changes its rhythm: on a phone 390 wide with 16 at its sides two cards show whole and the third shows 22 of itself, which is what says there are more (a phone has no arrows); at 320, one whole and 120 of the next. gap: 8 between two cards, a phone's step between cards and a desk's between small parts side by side. padding: inside a card on a phone, 8 (a card keeps 8 there); paddingWide: from wideFrom up (640, src/phone.ts: where a phone ends), 12, a Panel's small padding. line: the title's line and the line under it, 20 each (the caption role), so a small Tag (18) fits the second line without moving it. borderWidth: the card's hairline. So a card is 58 tall on a phone (1 + 8 + 20 + 20 + 8 + 1) and 66 from 640 up; a card with a title alone is as tall as its neighbours, and never under minHeight, 44, the least a finger needs. radius: 8, a small card's corners (a Panel's are 12; a small part's corners step down with its size). tagGap: 4 from a tag to the words after it. ringRoom: 4 kept round the cards inside what scrolls, so the focus ring (2 wide, 2 out) is never cut: the strip reaches 4 past its box on every side for it, or as far as bleed when that is more. arrow: the previous and next buttons, a small round Button (32). arrowInset: 4 from the strip's own edge to an arrow.",
+  "cardWidth": 160,
+  "gap": 8,
+  "padding": 8,
+  "paddingWide": 12,
+  "wideFrom": 640,
+  "line": 20,
+  "borderWidth": 1,
+  "minHeight": 44,
+  "radius": 8,
+  "tagGap": 4,
+  "ringRoom": 4,
+  "arrow": 32,
+  "arrowInset": 4
+}

@@ -46,6 +46,8 @@ export { default as ThemeToggle } from './ThemeToggle';
 export type { ThemeToggleProps } from './ThemeToggle';
 export { default as ColorSwatch } from './ColorSwatch';
 export type { ColorSwatchOption, ColorSwatchProps } from './ColorSwatch';
+export { default as CardStrip } from './CardStrip';
+export type { CardStripItem, CardStripProps } from './CardStrip';
 export { default as OptionCard } from './OptionCard';
 export type { OptionCardEmphasis, OptionCardProps } from './OptionCard';
 export { default as TextField } from './TextField';

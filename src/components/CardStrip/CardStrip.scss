@@ -1,0 +1,180 @@
+@import "../../styles/variables.scss";
+@import "../../styles/tokens.scss";
+@import "../../styles/breakpoints.scss";
+@import "../../styles/metrics.scss";
+
+// A row of small cards that slides sideways. Sizes from metrics.json (the one copy): each card 160 wide, 8 apart; 8
+// inside on a phone and 12 from 640 up; two lines of 20; corners 8.
+//
+// What scrolls is the list. A box that scrolls cuts what passes its edge on every side, the focus ring too (2 wide, 2
+// out), so the list keeps 4 round the cards inside itself and reaches 4 past the strip's own box for it: the cards
+// stand where they would without it. `bleed` (--card-strip-bleed) makes that reach as far as the padding of the window
+// the strip is in, so the cards slide under the padding to the window's edge while the first one rests on the
+// content's line (scroll-padding: a card always comes to rest there, and a focused one is never under the edge).
+// No scrollbar is drawn: one that came and went with the cards would move what is under the strip. A finger or a
+// trackpad slides it, the arrow keys move along it, and a mouse has the two arrows.
+.#{$cls-prefix}.card-strip {
+  --card-strip-bleed: 0px;
+  --card-strip-pad: max(var(--card-strip-bleed), #{$card-strip-ring-room});
+  --card-strip-card-pad: #{$card-strip-padding};
+  @media (min-width: map-get($nurvus-breakpoints, sm)) { --card-strip-card-pad: #{$card-strip-padding-wide}; }
+  position: relative;
+  // Its own box is the cards' alone: the list's reach past it (below) does not fold into the strip's own margins.
+  display: flow-root;
+  // In a row or a grid it takes the room it is given, never the width of its cards.
+  min-width: 0;
+  max-width: 100%;
+
+  .card-strip-track {
+    display: flex;
+    gap: $card-strip-gap;
+    margin: (-$card-strip-ring-room) calc(-1 * var(--card-strip-pad));
+    padding: $card-strip-ring-room var(--card-strip-pad);
+    list-style: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--card-strip-pad);
+    // Sliding past an end is not the browser's Back.
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  .card-strip-item {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    scroll-snap-align: start;
+  }
+
+  // A card: a Panel's look at a small card's size (the surface, a hairline, the app's own fill in its place), and a
+  // Panel's press: the text washed in at 6% under the pointer and 12% while pressed; NURVUS's ring from the keyboard.
+  // Nothing moves or changes size.
+  .card-strip-card {
+    // The app's typeface: a <button> doesn't take it by itself (as Button.scss).
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    width: $card-strip-card-width;
+    min-height: $card-strip-min-height;
+    margin: 0;
+    padding: var(--card-strip-card-pad);
+    border: $card-strip-border-width solid edge(var(--nv-border));
+    border-radius: corner($card-strip-radius);
+    box-shadow: raised();
+    background: var(--card-strip-fill, var(--nv-surface));
+    color: var(--nv-text);
+    text-align: start;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    &:hover { background-color: color-mix(in srgb, var(--nv-text) 6%, var(--card-strip-fill, var(--nv-surface))); }
+    &:active { background-color: color-mix(in srgb, var(--nv-text) 12%, var(--card-strip-fill, var(--nv-surface))); }
+
+    &:focus { outline: none; }
+    &:focus-visible {
+      outline: 2px solid var(--nv-accent);
+      outline-offset: 2px;
+    }
+
+    // Where you are: a line in the text colour, as the photo that is showing has in an ImageViewer's strip. Not a
+    // choice (that would be the accent), and not the keyboard's ring, which stands clear of it.
+    &[aria-current="true"] {
+      border-color: var(--nv-text);
+      box-shadow: 0 0 0 1px var(--nv-text);
+    }
+
+    // Faded: on its way out. The words muted and the fill half way to the page; it still opens.
+    &[data-faded="true"] {
+      background-color: color-mix(in srgb, var(--card-strip-fill, var(--nv-surface)) 50%, var(--nv-bg));
+
+      .card-strip-title { color: var(--nv-text-muted); }
+      &:hover { background-color: color-mix(in srgb, var(--nv-text) 6%, color-mix(in srgb, var(--card-strip-fill, var(--nv-surface)) 50%, var(--nv-bg))); }
+      &:active { background-color: color-mix(in srgb, var(--nv-text) 12%, color-mix(in srgb, var(--card-strip-fill, var(--nv-surface)) 50%, var(--nv-bg))); }
+    }
+
+    // Can't be opened now: at half strength, as every disabled part, and no wash.
+    &[aria-disabled="true"] {
+      opacity: 0.5;
+      cursor: not-allowed;
+
+      &:hover,
+      &:active { background-color: var(--card-strip-fill, var(--nv-surface)); }
+    }
+  }
+
+  .card-strip-title,
+  .card-strip-text {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    font-size: var(--nv-type-caption-size);
+    line-height: $card-strip-line;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .card-strip-title { font-weight: 600; }
+
+  .card-strip-line {
+    display: flex;
+    align-items: center;
+    gap: $card-strip-tag-gap;
+    min-width: 0;
+    height: $card-strip-line;
+
+    .tag { flex: none; }
+  }
+
+  .card-strip-text {
+    flex: 1 1 auto;
+    color: var(--nv-text-muted);
+  }
+
+  // The app's own controls after the last card: in the row, at its middle, 8 apart.
+  .card-strip-after {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: $card-strip-gap;
+    margin: 0;
+    padding: 0;
+    scroll-snap-align: start;
+  }
+
+  // The arrows: for a mouse only (a finger slides the cards, the keyboard has its keys), and only at an end that has
+  // more. Each a small round Button over the cards, 4 from the strip's own edge, at the row's middle. One that is not
+  // showing is not drawn, so it takes no room. No transform here: a Tooltip is fixed to the window, and a transformed
+  // box would become what it is fixed to.
+  .card-strip-arrow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    display: none;
+    align-items: center;
+    pointer-events: none;
+
+    > * { pointer-events: auto; }
+    &[data-side="previous"] { inset-inline-start: $card-strip-arrow-inset; }
+    &[data-side="next"] { inset-inline-end: $card-strip-arrow-inset; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-strip-arrow:not([hidden]) { display: flex; }
+  }
+
+  // Where the page reads right to left the row runs the other way, and so do the arrows' drawings.
+  &:dir(rtl) .card-strip-arrow svg { transform: scaleX(-1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card-strip-card { transition: none; }
+  }
+}

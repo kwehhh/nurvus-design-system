@@ -175,12 +175,12 @@
     "zh": "目前已有的部件",
     "pt": "As Partes de Hoje"
   },
-  "48 of the web's parts are in the package today, and more follow the same way, one at a time. Each links to its page, where the React Native tab shows it running.": {
-    "ja": "現在、Web のパーツのうち 48 個がパッケージに入っており、残りも同じやり方で 1 つずつ続きます。それぞれが自身のページにリンクしており、そこでは React Native タブで動いている様子を見られます。",
-    "tr": "Web'deki parçaların 48'i bugün pakette; geri kalanı da aynı yolla, birer birer geliyor. Her biri kendi sayfasına bağlanır; orada React Native sekmesi onu çalışırken gösterir.",
-    "ru": "Сегодня в пакете 48 веб-компонентов, остальные добавляются тем же путём, по одному. Каждый ведёт на свою страницу, где вкладка React Native показывает его в работе.",
-    "zh": "目前包里已有 Web 部件中的 48 个，其余的也会按同样的方式逐个加入。每个都链接到它的页面，那里的 React Native 标签页会展示它的运行效果。",
-    "pt": "48 das partes da web já estão no pacote hoje, e outras seguem do mesmo jeito, uma de cada vez. Cada uma leva à própria página, onde a aba React Native a mostra funcionando."
+  "49 of the web's parts are in the package today, and more follow the same way, one at a time. Each links to its page, where the React Native tab shows it running.": {
+    "ja": "現在、Web のパーツのうち 49 個がパッケージに入っており、残りも同じやり方で 1 つずつ続きます。それぞれが自身のページにリンクしており、そこでは React Native タブで動いている様子を見られます。",
+    "tr": "Web'deki parçaların 49'u bugün pakette; geri kalanı da aynı yolla, birer birer geliyor. Her biri kendi sayfasına bağlanır; orada React Native sekmesi onu çalışırken gösterir.",
+    "ru": "Сегодня в пакете 49 веб-компонентов, остальные добавляются тем же путём, по одному. Каждый ведёт на свою страницу, где вкладка React Native показывает его в работе.",
+    "zh": "目前包里已有 Web 部件中的 49 个，其余的也会按同样的方式逐个加入。每个都链接到它的页面，那里的 React Native 标签页会展示它的运行效果。",
+    "pt": "49 das partes da web já estão no pacote hoje, e outras seguem do mesmo jeito, uma de cada vez. Cada uma leva à própria página, onde a aba React Native a mostra funcionando."
   },
   "Themes": {
     "ja": "テーマ",

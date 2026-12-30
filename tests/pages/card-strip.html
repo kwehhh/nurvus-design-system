@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardStrip: many cards in a narrow window</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+<style>
+  body { margin: 0; }
+  /* The strip's home: a page with 16 at its sides, as a phone's (or a window's own padding, for ?bleed=16). */
+  .home { padding: 16px; }
+  .tall { height: 1200px; }
+</style>
+</head>
+<body>
+<div class="home" id="home"></div>
+<p id="said"></p>
+<div class="tall"></div>
+<script src="/dist/respawn.js"></script>
+<script>
+  // ?count= cards (20), ?bleed= px (0), ?dir=rtl, ?after=1 (a button after the cards).
+  const r = nurvusRespawn;
+  const q = new URLSearchParams(location.search);
+  const count = Number(q.get('count') || 20);
+  const bleed = Number(q.get('bleed') || 0);
+  if (q.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
+  let items = Array.from({ length: count }, (_, i) => ({ id: `c${i + 1}`, title: `Card ${i + 1}`, text: 'A line of words that is longer than the card', tag: i % 5 === 4 ? 'Draft' : undefined }));
+  const said = document.getElementById('said');
+  window.opened = [];
+  window.removed = [];
+  let strip = r.CardStrip({
+    label: 'Cards',
+    bleed,
+    items,
+    onOpen: (id) => { window.opened.push(id); },
+    onRemove: (id) => { window.removed.push(id); items = items.filter((item) => item.id !== id); strip = strip.update({ items }); },
+    after: q.get('after') ? r.Button({ size: 'small', type: 'secondary', id: 'add', children: 'Add' }) : null,
+  });
+  document.getElementById('home').appendChild(strip);
+  // What a test reads: the page's and the window's widths, what scrolls, the cards, the focus, the arrows.
+  window.read = () => {
+    const root = document.querySelector('.card-strip');
+    const track = root.querySelector('.card-strip-track');
+    const cards = [...root.querySelectorAll('.card-strip-card')];
+    const box = track.getBoundingClientRect();
+    const first = cards[0] && cards[0].getBoundingClientRect();
+    const focus = cards.indexOf(document.activeElement);
+    const f = focus >= 0 ? cards[focus].getBoundingClientRect() : null;
+    return {
+      page: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+      window: window.innerWidth,
+      cards: cards.length,
+      card: first ? [Math.round(first.width), Math.round(first.height)] : null,
+      firstLeft: first ? Math.round(first.left) : null,
+      firstRight: first ? Math.round(first.right) : null,
+      between: cards[1] ? Math.round(Math.abs(cards[1].getBoundingClientRect().left - first.left) - first.width) : null,
+      slid: Math.round(Math.abs(track.scrollLeft)),
+      most: track.scrollWidth - track.clientWidth,
+      trackLeft: Math.round(box.left), trackRight: Math.round(box.right),
+      focus,
+      focusId: document.activeElement && document.activeElement.id,
+      // The focused card with its ring (2 wide, 2 out) inside what scrolls.
+      ringWhole: f ? f.left - 4 >= box.left - 0.5 && f.right + 4 <= box.right + 0.5 && f.top - 4 >= box.top - 0.5 && f.bottom + 4 <= box.bottom + 0.5 : null,
+      stops: cards.filter((c) => c.tabIndex === 0).length,
+      arrows: [...root.querySelectorAll('.card-strip-arrow')].map((a) => (a.hidden || getComputedStyle(a).display === 'none' ? '-' : a.dataset.side)).join(' '),
+    };
+  };
+</script>
+</body>
+</html>

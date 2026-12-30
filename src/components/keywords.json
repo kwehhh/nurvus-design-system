@@ -9,6 +9,7 @@
     "ButtonGroup": ["toolbar", "button bar", "joined buttons", "split button", "filter buttons"],
     "Calendar": ["month view", "date grid", "date picker", "day picker", "agenda"],
     "Callout": ["alert", "banner", "notice", "message", "info box", "admonition", "inline notification"],
+    "CardStrip": ["carousel", "horizontal scroll", "scroller", "card row", "card rail", "shelf", "linked items", "related"],
     "Checkbox": ["tick box", "check", "multi select", "tri-state"],
     "ColorSwatch": ["color picker", "colour picker", "palette", "color dots", "color chooser"],
     "ColumnChart": ["bar chart", "vertical bars", "histogram", "graph", "columns"],

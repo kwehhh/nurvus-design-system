@@ -1,0 +1,304 @@
+{
+  "description": {
+    "en": "A row of small cards that slides sideways when they do not fit: each card 160 wide with a title, an optional line\nand tag, 8 apart. A list to screen readers, and one Tab stop: the arrow keys move from card to card, Home and End go\nto the ends, Enter opens, and Delete asks the app to remove. A finger slides it; with a mouse, a round arrow shows at\nan end that has more. Nothing it holds makes the page wider. `bleed` lets the cards run under the padding of the\nwindow they are in.",
+    "enLede": "A row of small cards that slides sideways when they do not fit.",
+    "ja": {
+      "lede": "収まりきらないときに横へスライドする、小さなカードの列です。",
+      "rest": "スクリーンリーダーにはリストとして伝わります。Tab の停止位置は 1 つで、矢印キーでカードからカードへ移動し、Home と End で両端へ移動し、Enter で開き、Delete でアプリに削除を求めます。指ではスライドできます。マウスでは、続きがある側の端に丸い矢印が表示されます。中に何を入れても、ページの幅は広がりません。`bleed` を指定すると、カードは置かれたウィンドウのパディングの下まで流れます。"
+    },
+    "tr": {
+      "lede": "Sığmadıklarında yana doğru kayan, küçük kartlardan oluşan bir satır.",
+      "rest": "Ekran okuyucular için bir liste ve tek bir Tab durağı: ok tuşları karttan karta geçer, Home ve End uçlara gider, Enter açar, Delete ise uygulamadan kaldırmasını ister. Parmak onu kaydırır; fareyle, devamı olan uçta yuvarlak bir ok görünür. İçindeki hiçbir şey sayfayı genişletmez. `bleed`, kartların içinde bulundukları pencerenin iç boşluğunun altından geçmesini sağlar."
+    },
+    "ru": {
+      "lede": "Ряд небольших карточек, который сдвигается вбок, когда они не помещаются.",
+      "rest": "Для программ чтения с экрана это список и одна остановка Tab: клавиши со стрелками переходят от карточки к карточке, Home и End ведут к краям, Enter открывает, а Delete просит приложение убрать карточку. Палец сдвигает ряд; при работе мышью у края, за которым есть ещё карточки, появляется круглая стрелка. Ничто из содержимого не делает страницу шире. `bleed` позволяет карточкам заходить под отступ окна, в котором они находятся."
+    },
+    "zh": {
+      "lede": "一排小卡片，放不下时横向滑动。",
+      "rest": "对屏幕阅读器来说是一个列表，并且只有一个 Tab 停靠点：方向键在卡片之间移动，Home 和 End 跳到两端，Enter 打开，Delete 请应用移除。手指可以滑动它；使用鼠标时，还有更多卡片的一端会显示一个圆形箭头。它里面的任何内容都不会把页面撑宽。`bleed` 让卡片延伸到所在窗口的内边距之下。"
+    },
+    "pt": {
+      "lede": "Uma fileira de cartões pequenos que desliza para os lados quando eles não cabem.",
+      "rest": "Uma lista para leitores de tela e uma única parada de Tab: as teclas de seta vão de cartão em cartão, Home e End vão para as pontas, Enter abre e Delete pede ao app que remova. Um dedo a desliza; com o mouse, uma seta redonda aparece na ponta que tem mais. Nada do que ela contém deixa a página mais larga. `bleed` deixa os cartões passarem por baixo do padding da janela em que estão."
+    }
+  },
+  "sections": {
+    "A Strip of Cards": {
+      "en": "Each card has a title, and may have a line under it, a tag before that line, and the app's own colour. `after` holds the app's own controls, which follow the last card.",
+      "ja": {
+        "title": "カードのストリップ",
+        "text": "各カードにはタイトルがあり、その下の 1 行、その行の前のタグ、アプリ独自の色を付けることもできます。`after` にはアプリ独自のコントロールを入れ、最後のカードの後に並びます。"
+      },
+      "tr": {
+        "title": "Bir Kart Şeridi",
+        "text": "Her kartın bir başlığı vardır; altında bir satır, o satırın önünde bir etiket ve uygulamanın kendi rengi de olabilir. `after`, son karttan sonra gelen, uygulamanın kendi denetimlerini taşır."
+      },
+      "ru": {
+        "title": "Лента карточек",
+        "text": "У каждой карточки есть заголовок, а ещё могут быть строка под ним, метка перед этой строкой и собственный цвет приложения. В `after` лежат собственные элементы управления приложения: они идут после последней карточки."
+      },
+      "zh": {
+        "title": "一排卡片",
+        "text": "每张卡片有一个标题，还可以有标题下方的一行文字、这行文字之前的一个标签，以及应用自己的颜色。`after` 放应用自己的控件，它们排在最后一张卡片之后。"
+      },
+      "pt": {
+        "title": "Uma Faixa de Cartões",
+        "text": "Cada cartão tem um título e pode ter uma linha abaixo dele, uma tag antes dessa linha e a cor do próprio app. `after` guarda os controles do próprio app, que vêm depois do último cartão."
+      }
+    },
+    "More Than Fit": {
+      "en": "Cards that do not fit are not squeezed and do not wrap: the row slides. A finger or a trackpad slides it, and a card always comes to rest with its edge on the line the row starts from. With a mouse, a round arrow shows at an end that has more, and slides the row by the cards that fit. No scrollbar is drawn, because one that came and went with the cards would move what is under the strip.\n\nThe strip is as wide as the room it is given, never as wide as its cards, so twenty cards do not make the page wider than the window.",
+      "ja": {
+        "title": "収まりきらないとき",
+        "text": "収まりきらないカードは、押し縮められることも折り返されることもありません。列がスライドします。指やトラックパッドでスライドでき、カードは必ず、その端が列の始まる線に合う位置で止まります。マウスでは、続きがある側の端に丸い矢印が表示され、収まるカードの枚数分だけ列をスライドします。スクロールバーは描きません。カードの数に応じて現れたり消えたりすると、ストリップの下にあるものが動いてしまうからです。\n\nストリップの幅は与えられた場所の幅で、カードの幅の合計にはなりません。そのため、カードが 20 枚あっても、ページがウィンドウより広くなることはありません。"
+      },
+      "tr": {
+        "title": "Sığandan Fazlası",
+        "text": "Sığmayan kartlar sıkıştırılmaz ve alt satıra geçmez: satır kayar. Bir parmak ya da izleme dörtgeni onu kaydırır ve bir kart her zaman kenarı satırın başladığı çizgiye gelecek biçimde durur. Fareyle, devamı olan uçta yuvarlak bir ok görünür ve satırı sığan kart sayısı kadar kaydırır. Kaydırma çubuğu çizilmez, çünkü kartlarla birlikte gelip giden bir çubuk şeridin altındakileri yerinden oynatırdı.\n\nŞerit, kartları kadar değil, kendisine verilen yer kadar geniştir; bu yüzden yirmi kart sayfayı pencereden geniş yapmaz."
+      },
+      "ru": {
+        "title": "Больше, чем помещается",
+        "text": "Карточки, которые не помещаются, не сжимаются и не переносятся: ряд сдвигается. Его сдвигают пальцем или трекпадом, и карточка всегда останавливается так, что её край стоит на линии, с которой начинается ряд. При работе мышью у края, за которым есть ещё карточки, появляется круглая стрелка: она сдвигает ряд на столько карточек, сколько помещается. Полоса прокрутки не рисуется: если бы она появлялась и исчезала вместе с карточками, сдвигалось бы то, что находится под лентой.\n\nШирина ленты равна отведённому ей месту и никогда не равна ширине её карточек, поэтому двадцать карточек не делают страницу шире окна."
+      },
+      "zh": {
+        "title": "放不下时",
+        "text": "放不下的卡片不会被压窄，也不会换行：整排滑动。用手指或触控板滑动，卡片停下时，边缘总是落在这一排的起始线上。使用鼠标时，还有更多卡片的一端会显示一个圆形箭头，按一下就滑过当前放得下的那几张卡片。不绘制滚动条，因为随卡片出现又消失的滚动条会让这一排下方的内容移位。\n\n这一排的宽度取决于给它的空间，而不是它的卡片，所以二十张卡片也不会让页面比窗口更宽。"
+      },
+      "pt": {
+        "title": "Mais do que Cabe",
+        "text": "Os cartões que não cabem não são espremidos nem quebram de linha: a fileira desliza. Um dedo ou um trackpad a desliza, e um cartão sempre para com a borda na linha onde a fileira começa. Com o mouse, uma seta redonda aparece na ponta que tem mais e desliza a fileira pelo número de cartões que cabem. Nenhuma barra de rolagem é desenhada, porque uma que aparecesse e sumisse com os cartões moveria o que está abaixo da faixa.\n\nA faixa tem a largura do espaço que recebe, nunca a dos seus cartões, de modo que vinte cartões não deixam a página mais larga que a janela."
+      }
+    },
+    "Tags and Faded Cards": {
+      "en": "`tag` puts a small [Tag](#/Components/Tag) before the second line; `tagTone` gives it a status colour. `faded` draws a card that is on its way out: its title in the muted colour and its fill half way to the page. It still opens. A faded card says why with a tag, never by being faded alone.",
+      "ja": {
+        "title": "タグと薄く表示したカード",
+        "text": "`tag` は 2 行目の前に小さな [Tag](#/Components/Tag) を置き、`tagTone` はそれにステータスの色を付けます。`faded` は、なくなる途中のカードを描きます。タイトルは控えめな色になり、塗りはページの色との中間になります。それでも開くことはできます。薄く表示したカードは、その理由をタグで伝えます。薄くするだけで伝えることは決してしません。"
+      },
+      "tr": {
+        "title": "Etiketler ve Solmuş Kartlar",
+        "text": "`tag`, ikinci satırın önüne küçük bir [Tag](#/Components/Tag) koyar; `tagTone` ona bir durum rengi verir. `faded`, gitmek üzere olan bir kartı çizer: başlığı soluk renkte, dolgusu sayfa rengine yarı yarıya yaklaşmış. Yine de açılır. Solmuş bir kart nedenini bir etiketle söyler, asla yalnızca solmuş olmasıyla değil."
+      },
+      "ru": {
+        "title": "Метки и приглушённые карточки",
+        "text": "`tag` ставит небольшой [Tag](#/Components/Tag) перед второй строкой; `tagTone` задаёт ему цвет статуса. `faded` рисует карточку, которая скоро исчезнет: заголовок приглушённого цвета, а заливка наполовину приближена к цвету страницы. Открыть её по-прежнему можно. Причину приглушённая карточка называет меткой, а не одной лишь приглушённостью."
+      },
+      "zh": {
+        "title": "标签与淡化的卡片",
+        "text": "`tag` 在第二行之前放一个小号 [Tag](#/Components/Tag)；`tagTone` 给它一种状态颜色。`faded` 绘制一张即将移除的卡片：标题用弱化的颜色，填充介于卡片与页面之间。它仍然可以打开。淡化的卡片要用标签说明原因，绝不能只靠淡化来表示。"
+      },
+      "pt": {
+        "title": "Tags e Cartões Esmaecidos",
+        "text": "`tag` põe uma [Tag](#/Components/Tag) pequena antes da segunda linha; `tagTone` dá a ela uma cor de status. `faded` desenha um cartão que está de saída: o título na cor esmaecida e o preenchimento a meio caminho da cor da página. Ele ainda abre. Um cartão esmaecido diz o motivo com uma tag, nunca só por estar esmaecido."
+      }
+    },
+    "The App's Colours, Where You Are, and Disabled": {
+      "en": "`fill` gives a card the app's colour in place of the theme's surface, as a Panel's `fill` does: pick one the theme's text reads on in every theme the app offers. The ones here are see-through, so they tint the surface of any theme. `current` marks the one that is open now with a line in the text colour (`aria-current`); it is where you are, not a choice, so it is not the accent. `disabled` draws a card at half strength: it can't be opened or removed, but the arrow keys still reach it, so a screen reader can say what it is.",
+      "ja": {
+        "title": "アプリの色、現在地、無効",
+        "text": "`fill` は、Panel の `fill` と同じく、テーマのサーフェスの代わりにアプリの色をカードに付けます。アプリが用意するすべてのテーマで、テーマの文字が読める色を選んでください。ここにある色は半透明なので、どのテーマのサーフェスにも色味を付けます。`current` は、いま開いているものを文字色の線で示します（`aria-current`）。これは現在地であって選択ではないので、アクセントカラーは使いません。`disabled` はカードを半分の濃さで描きます。開くことも削除することもできませんが、矢印キーでは移動できるので、スクリーンリーダーはそれが何であるかを読み上げられます。"
+      },
+      "tr": {
+        "title": "Uygulamanın Renkleri, Bulunduğunuz Yer ve Devre Dışı",
+        "text": "`fill`, bir Panel'in `fill` özelliği gibi, karta temanın yüzeyi yerine uygulamanın rengini verir: uygulamanın sunduğu her temada, temanın yazısının üzerinde okunduğu bir renk seçin. Buradakiler yarı saydamdır, bu yüzden her temanın yüzeyini renklendirirler. `current`, şu anda açık olanı yazı renginde bir çizgiyle işaretler (`aria-current`); bu bir seçim değil, bulunduğunuz yerdir, bu yüzden vurgu rengi değildir. `disabled` bir kartı yarı güçte çizer: açılamaz ve kaldırılamaz, ama ok tuşları ona yine ulaşır, böylece bir ekran okuyucu ne olduğunu söyleyebilir."
+      },
+      "ru": {
+        "title": "Цвета приложения, текущее место и отключённые карточки",
+        "text": "`fill` придаёт карточке цвет приложения вместо поверхности темы, как `fill` у Panel: выбирайте такой, на котором текст темы читается во всех темах, которые предлагает приложение. Цвета в этом примере полупрозрачные, поэтому они тонируют поверхность любой темы. `current` отмечает карточку, открытую сейчас, линией цвета текста (`aria-current`); это место, где вы находитесь, а не выбор, поэтому акцентный цвет здесь не используется. `disabled` рисует карточку вполсилы: её нельзя открыть или убрать, но клавиши со стрелками до неё доходят, так что программа чтения с экрана может сказать, что это."
+      },
+      "zh": {
+        "title": "应用的颜色、当前位置与禁用",
+        "text": "`fill` 给卡片换上应用的颜色，取代主题的表面色，与 Panel 的 `fill` 相同：请选一种在应用提供的每个主题下，主题文字都清晰可读的颜色。这里的颜色是半透明的，因此会给任何主题的表面染色。`current` 用一条文字颜色的线标记当前打开的那一张（`aria-current`）；它表示你在哪里，而不是一个选择，所以不用强调色。`disabled` 以一半的强度绘制卡片：它不能打开，也不能移除，但方向键仍能到达，屏幕阅读器因此可以读出它是什么。"
+      },
+      "pt": {
+        "title": "As Cores do App, Onde Você Está e Desativado",
+        "text": "`fill` dá a um cartão a cor do app no lugar da superfície do tema, como faz o `fill` de um Panel: escolha uma em que o texto do tema seja legível em todos os temas que o app oferece. As daqui são translúcidas, então tingem a superfície de qualquer tema. `current` marca o que está aberto agora com uma linha na cor do texto (`aria-current`); é onde você está, não uma escolha, por isso não usa a cor de destaque. `disabled` desenha um cartão com metade da intensidade: ele não pode ser aberto nem removido, mas as teclas de seta ainda chegam a ele, para que um leitor de tela possa dizer o que ele é."
+      }
+    },
+    "A Long Title": {
+      "en": "A title is one line. One too long for the card is cut short by the card itself, and the whole title is the card's tooltip. Never cut a title in the data, and never end one with dots of your own: the card does it, and a screen reader then still reads the whole title.",
+      "ja": {
+        "title": "長いタイトル",
+        "text": "タイトルは 1 行です。カードに収まらない長さのタイトルはカード自身が切り詰め、タイトル全体はカードのツールチップになります。データの側でタイトルを切り詰めたり、自分で省略の点を付けて終わらせたりしないでください。それはカードが行い、スクリーンリーダーはそのときもタイトル全体を読み上げます。"
+      },
+      "tr": {
+        "title": "Uzun Bir Başlık",
+        "text": "Başlık tek satırdır. Karta sığmayacak kadar uzun olanı kartın kendisi kısaltır ve başlığın tamamı kartın ipucu olur. Başlığı asla veride kesmeyin ve sonuna kendi noktalarınızı koymayın: bunu kart yapar ve ekran okuyucu yine başlığın tamamını okur."
+      },
+      "ru": {
+        "title": "Длинный заголовок",
+        "text": "Заголовок занимает одну строку. Слишком длинный для карточки заголовок обрезает сама карточка, а полный заголовок служит ей всплывающей подсказкой. Никогда не обрезайте заголовок в данных и не ставьте в его конце многоточие сами: это делает карточка, и тогда программа чтения с экрана по-прежнему читает заголовок целиком."
+      },
+      "zh": {
+        "title": "很长的标题",
+        "text": "标题只占一行。卡片放不下的标题由卡片自己截短，完整标题就是卡片的工具提示。绝不要在数据里截断标题，也不要自己在末尾加省略号：这由卡片来做，屏幕阅读器仍会读出完整标题。"
+      },
+      "pt": {
+        "title": "Um Título Longo",
+        "text": "Um título ocupa uma linha. Se for longo demais para o cartão, o próprio cartão o corta, e o título inteiro é o tooltip do cartão. Nunca corte um título nos dados e nunca termine um com pontos por conta própria: o cartão faz isso, e assim um leitor de tela ainda lê o título inteiro."
+      }
+    },
+    "To the Window's Edge": {
+      "en": "In a window that has padding (a [Modal](#/Components/Modal) or a [Sheet](#/Components/Sheet) keeps 16, and so does a phone's page), `bleed` is that padding: the strip reaches that far past its own box at each side. The first card still rests on the content's line, under the title above it, while the cards slide under the padding to the window's edge. Without it the cards would be cut 16 short of the edge, at a line nothing else in the window draws.",
+      "ja": {
+        "title": "ウィンドウの端まで",
+        "text": "パディングのあるウィンドウでは（[Modal](#/Components/Modal) や [Sheet](#/Components/Sheet) は 16 を保ち、スマートフォンのページも同じです）、`bleed` にそのパディングの値を指定します。ストリップは左右それぞれ、自分のボックスからその分だけ外へ広がります。最初のカードは、上のタイトルの下、内容の線にそろったままで、カードはパディングの下をウィンドウの端までスライドします。これがないと、カードは端の 16 手前、ウィンドウの中のほかの何も描いていない線で切れてしまいます。"
+      },
+      "tr": {
+        "title": "Pencerenin Kenarına Kadar",
+        "text": "İç boşluğu olan bir pencerede (bir [Modal](#/Components/Modal) ya da [Sheet](#/Components/Sheet) 16 bırakır, telefondaki sayfa da öyle) `bleed` o iç boşluktur: şerit, her iki yanda kendi kutusunun o kadar dışına uzanır. İlk kart yine içeriğin çizgisinde, üstündeki başlığın altında durur; kartlar ise iç boşluğun altından pencerenin kenarına kadar kayar. Bu olmadan kartlar kenardan 16 önce, penceredeki başka hiçbir şeyin çizmediği bir çizgide kesilirdi."
+      },
+      "ru": {
+        "title": "До края окна",
+        "text": "В окне с отступом ([Modal](#/Components/Modal) или [Sheet](#/Components/Sheet) держат 16, как и страница на телефоне) `bleed` равен этому отступу: настолько лента выходит за собственные границы с каждой стороны. Первая карточка по-прежнему стоит на линии содержимого, под заголовком над ней, а карточки уходят под отступ до края окна. Без этого карточки обрезались бы в 16 от края, по линии, которую в окне больше ничто не проводит."
+      },
+      "zh": {
+        "title": "延伸到窗口边缘",
+        "text": "在带内边距的窗口里（[Modal](#/Components/Modal) 或 [Sheet](#/Components/Sheet) 保留 16，手机的页面也是），`bleed` 就是这个内边距：这一排在两侧各超出自己的盒子这么远。第一张卡片仍然停在内容的对齐线上，位于上方标题的正下方，而卡片会从内边距之下滑到窗口边缘。不设置它，卡片就会在距边缘 16 处被截断，而窗口里没有别的内容画在这条线上。"
+      },
+      "pt": {
+        "title": "Até a Borda da Janela",
+        "text": "Em uma janela com padding (um [Modal](#/Components/Modal) ou uma [Sheet](#/Components/Sheet) mantém 16, e a página de um celular também), `bleed` é esse padding: a faixa avança essa distância além da própria caixa de cada lado. O primeiro cartão continua na linha do conteúdo, sob o título acima dele, enquanto os cartões deslizam por baixo do padding até a borda da janela. Sem ele, os cartões seriam cortados 16 antes da borda, em uma linha que nada mais na janela desenha."
+      }
+    },
+    "Right to Left": {
+      "en": "Where the page reads right to left the row starts at the right, the arrows change sides, and ← goes on while → goes back: the keys follow the eye.",
+      "ja": {
+        "title": "右から左",
+        "text": "ページを右から左へ読む場合、列は右から始まり、矢印は左右が入れ替わり、← で進み、→ で戻ります。キーは視線の動きに従います。"
+      },
+      "tr": {
+        "title": "Sağdan Sola",
+        "text": "Sayfanın sağdan sola okunduğu yerde satır sağdan başlar, oklar yer değiştirir ve ← ileri, → geri gider: tuşlar gözü izler."
+      },
+      "ru": {
+        "title": "Справа налево",
+        "text": "Там, где страница читается справа налево, ряд начинается справа, стрелки меняются сторонами, ← ведёт вперёд, а → назад: клавиши следуют за взглядом."
+      },
+      "zh": {
+        "title": "从右到左",
+        "text": "在从右到左阅读的页面上，这一排从右侧开始，箭头互换位置，← 前进而 → 后退：按键跟随视线。"
+      },
+      "pt": {
+        "title": "Da Direita para a Esquerda",
+        "text": "Onde a página é lida da direita para a esquerda, a fileira começa à direita, as setas trocam de lado, e ← avança enquanto → volta: as teclas seguem o olhar."
+      }
+    },
+    "Removing a Card with the Keyboard": {
+      "en": "With `onRemove`, Delete or Backspace on a card asks the app to take it away. Take it out of `items`: the focus moves to the card that takes its place, or to the new last one, so the keyboard never loses its place. It asks nothing, so offer Undo (a [toast](#/Components/ToastHost)). It is a shortcut: a finger has no Delete key, so the app also needs a way to remove that everyone can reach, where the card opens.",
+      "ja": {
+        "title": "キーボードでカードを削除する",
+        "text": "`onRemove` を指定すると、カードの上で Delete または Backspace を押したときに、アプリにそのカードの削除を求めます。`items` から取り除いてください。フォーカスは、その位置に来たカードか、新しい最後のカードに移るので、キーボードが現在位置を見失うことはありません。確認は何も求めないので、元に戻す手段を用意してください（[トースト](#/Components/ToastHost)）。これはショートカットです。指には Delete キーがないので、だれでも使える削除の方法が、カードを開いた先にも必要です。"
+      },
+      "tr": {
+        "title": "Klavyeyle Kart Kaldırma",
+        "text": "`onRemove` verildiğinde, bir kartta Delete ya da Backspace uygulamadan onu kaldırmasını ister. Kartı `items` içinden çıkarın: odak, onun yerini alan karta ya da yeni son karta geçer, böylece klavye yerini hiç kaybetmez. Onay sormaz, bu yüzden geri alma sunun (bir [toast](#/Components/ToastHost)). Bu bir kısayoldur: parmağın Delete tuşu yoktur, bu yüzden uygulamanın, kartın açıldığı yerde, herkesin ulaşabileceği bir kaldırma yolu da sunması gerekir."
+      },
+      "ru": {
+        "title": "Удаление карточки с клавиатуры",
+        "text": "Если задан `onRemove`, Delete или Backspace на карточке просит приложение убрать её. Уберите её из `items`: фокус перейдёт на карточку, занявшую её место, или на новую последнюю, так что клавиатура никогда не теряет своё место. Подтверждение не запрашивается, поэтому предложите отмену ([уведомление](#/Components/ToastHost)). Это сокращение: у пальца нет клавиши Delete, поэтому приложению нужен ещё и доступный каждому способ удаления, там, где карточка открывается."
+      },
+      "zh": {
+        "title": "用键盘移除卡片",
+        "text": "设置了 `onRemove` 时，在卡片上按 Delete 或 Backspace 会请应用把它拿掉。把它从 `items` 中去掉：焦点会移到顶替它位置的卡片上，或者移到新的最后一张上，所以键盘不会丢失位置。它不作任何确认，所以请提供撤销（一个[轻提示](#/Components/ToastHost)）。这只是快捷方式：手指没有 Delete 键，所以应用还需要在卡片打开的地方提供一种人人都能用到的移除方式。"
+      },
+      "pt": {
+        "title": "Remover um Cartão pelo Teclado",
+        "text": "Com `onRemove`, Delete ou Backspace em um cartão pede ao app que o retire. Tire-o de `items`: o foco passa para o cartão que ocupa o lugar dele, ou para o novo último, de modo que o teclado nunca perde o lugar. Nada é perguntado, então ofereça Undo (um [toast](#/Components/ToastHost)). É um atalho: um dedo não tem tecla Delete, então o app também precisa de um jeito de remover que todos alcancem, onde o cartão abre."
+      }
+    },
+    "Its Sizes": {
+      "en": "The numbers are in `metrics.json` (`@nurvus/ui/metrics/card-strip.json`), the one copy the stylesheet, Respawn and React Native read.\n\n- **Card 160 wide**, every one, whatever it says. On a phone 390 wide with 16 at its sides, two cards show whole and the third shows 22 of itself: a cut card is what says there are more, where there are no arrows. At 320, one whole and 120 of the next.\n- **8 between** cards: a phone's step between cards, and a desk's between small parts side by side.\n- **8 inside** a card on a phone, **12** from 640 wide up (a Panel's small padding). A hairline of 1 round it; corners **8**, a small card's (a Panel's are 12).\n- **Two lines of 20**: the title in the caption size at 600, and under it the tag and the words in the muted colour. So a card is **58** tall on a phone and **66** from 640 up. A card with a title alone is as tall as its neighbours, and never under **44**, the least a finger needs.\n- **4 from a tag** to the words after it. The tag is the small Tag, 18 tall, so the second line does not move when one card has a tag and the next does not.\n- **4 kept round the cards** inside what scrolls, for the focus ring (2 wide, 2 out): a box that scrolls cuts what passes its edge, the ring too. The strip reaches that 4 past its own box on every side, so the cards stand where they would without it. Give it a home with at least 4 of padding (every NURVUS frame has more), or the 4 shows past the window's edge.\n- **Arrows**: a small round outline Button, 32, 4 from the strip's own edge, at the row's middle. One that is not showing is not drawn, and takes no room.",
+      "ja": {
+        "title": "サイズ",
+        "text": "数値は `metrics.json`（`@nurvus/ui/metrics/card-strip.json`）にあります。スタイルシート、Respawn、React Native が読む唯一のコピーです。\n\n- **カードの幅は 160**：内容にかかわらず、すべて同じです。左右に 16 を取った幅 390 のスマートフォンでは、カード 2 枚が全体で見え、3 枚目は 22 だけ見えます。矢印のない場所では、切れたカードが、続きがあることを伝えます。320 では、1 枚が全体で、次の 1 枚が 120 見えます。\n- カードの**間は 8**：スマートフォンではカード同士の間隔、デスクトップでは横に並ぶ小さな部品同士の間隔です。\n- カードの**内側は 8**（スマートフォン）、幅 640 以上では **12**（Panel の小さいパディング）。周囲に 1 の極細の線があり、角丸は **8** で、小さなカードの値です（Panel は 12）。\n- **20 の行が 2 行**：タイトルはキャプションサイズの 600、その下にタグと控えめな色の文字が並びます。そのため、カードの高さはスマートフォンで **58**、640 以上で **66** です。タイトルだけのカードも隣のカードと同じ高さで、指に必要な最小の **44** を下回ることはありません。\n- **タグから 4**：タグと、その後の文字との間隔です。タグは小さい Tag で高さ 18 なので、タグのあるカードとないカードが並んでも、2 行目は動きません。\n- スクロールする領域の内側で、**カードの周囲に 4 を確保**：フォーカスリング（幅 2、外側へ 2）のためです。スクロールするボックスは、端を越えるものをリングも含めて切り取ります。ストリップは四方で自分のボックスからその 4 だけ外へ広がるので、カードはそれがない場合と同じ位置に置かれます。4 以上のパディングがある場所に置いてください（NURVUS のフレームはどれもそれ以上あります）。そうしないと、その 4 がウィンドウの端からはみ出します。\n- **矢印**：小さく丸いアウトラインの Button で、32、ストリップ自身の端から 4、列の高さの中央に置きます。表示されていない矢印は描かれず、場所も取りません。"
+      },
+      "tr": {
+        "title": "Ölçüleri",
+        "text": "Sayılar `metrics.json` içindedir (`@nurvus/ui/metrics/card-strip.json`); stil sayfasının, Respawn'ın ve React Native'in okuduğu tek kopya budur.\n\n- **Kart 160 genişliğinde**; ne yazarsa yazsın, her biri. Yanlarında 16 olan 390 genişliğindeki bir telefonda iki kart tam görünür, üçüncünün 22'si görünür: okların olmadığı yerde devamı olduğunu söyleyen şey kesik bir karttır. 320'de biri tam, sonrakinin 120'si.\n- Kartlar **arasında 8**: telefonda kartlar arasındaki adım, masaüstünde yan yana duran küçük parçalar arasındaki adım.\n- Telefonda kartın **içinde 8**, 640 genişlikten itibaren **12** (bir Panel'in küçük iç boşluğu). Çevresinde 1'lik ince bir kenarlık; köşeler **8**, küçük bir kartınki (bir Panel'inkiler 12).\n- **20'lik iki satır**: 600 kalınlıkta, alt yazı boyutunda başlık; altında da etiket ve soluk renkteki sözcükler. Böylece bir kart telefonda **58**, 640'tan itibaren **66** yüksekliğindedir. Yalnızca başlığı olan bir kart komşuları kadar yüksektir ve asla bir parmağın gerek duyduğu en az ölçü olan **44**'ün altına inmez.\n- **Etiketten sonra 4**, ardındaki sözcüklere kadar. Etiket, 18 yüksekliğindeki küçük Tag'dir; bu yüzden bir kartta etiket olup sonrakinde olmadığında ikinci satır yerinden oynamaz.\n- Kaydırılan alanın içinde, odak halkası için (2 genişliğinde, 2 dışarıda) **kartların çevresinde 4 bırakılır**: kaydırılan bir kutu kenarını aşanı keser, halkayı da. Şerit her yanda kendi kutusunun o 4 kadar dışına uzanır, böylece kartlar bu olmasaydı duracakları yerde durur. Ona en az 4 iç boşluğu olan bir yer verin (her NURVUS çerçevesinde daha fazlası vardır), yoksa o 4 pencerenin kenarını aşar.\n- **Oklar**: küçük, yuvarlak, çerçeveli bir Button; 32, şeridin kendi kenarından 4 içeride, satırın ortasında. Görünmeyen ok çizilmez ve yer kaplamaz."
+      },
+      "ru": {
+        "title": "Размеры",
+        "text": "Числа хранятся в `metrics.json` (`@nurvus/ui/metrics/card-strip.json`): это единственная копия, которую читают таблица стилей, Respawn и React Native.\n\n- **Карточка шириной 160**, каждая, что бы в ней ни было написано. На телефоне шириной 390 с 16 по бокам две карточки видны целиком, а третья показывает 22 своей ширины: обрезанная карточка и говорит о том, что есть ещё, там, где нет стрелок. При 320 видна одна целая и 120 следующей.\n- **8 между** карточками: шаг между карточками на телефоне и между небольшими соседними частями на настольном экране.\n- **8 внутри** карточки на телефоне, **12** при ширине от 640 (малый отступ Panel). Вокруг волосяная линия 1; скругление **8**, как у небольшой карточки (у Panel оно 12).\n- **Две строки по 20**: заголовок размером подписи с насыщенностью 600, а под ним метка и слова приглушённого цвета. Поэтому высота карточки **58** на телефоне и **66** при ширине от 640. Карточка с одним заголовком такой же высоты, как её соседи, и никогда не ниже **44**, минимума, который нужен пальцу.\n- **4 от метки** до слов после неё. Метка здесь небольшой Tag высотой 18, поэтому вторая строка не сдвигается, когда у одной карточки метка есть, а у соседней нет.\n- **4 вокруг карточек** внутри прокручиваемой области, для кольца фокуса (ширина 2, в 2 снаружи): прокручиваемый блок обрезает всё, что выходит за его край, и кольцо тоже. Лента выходит на эти 4 за собственные границы с каждой стороны, поэтому карточки стоят там же, где стояли бы без этого. Дайте ей место с отступом не меньше 4 (у любой рамки NURVUS он больше), иначе эти 4 выйдут за край окна.\n- **Стрелки**: небольшая круглая контурная Button, 32, в 4 от собственного края ленты, посередине ряда. Стрелка, которая не показана, не рисуется и не занимает места."
+      },
+      "zh": {
+        "title": "它的尺寸",
+        "text": "这些数字在 `metrics.json`（`@nurvus/ui/metrics/card-strip.json`）中，样式表、Respawn 和 React Native 读取的是同一份。\n\n- **卡片宽 160**，每张都是，不论内容是什么。在宽 390、两侧各留 16 的手机上，两张卡片完整显示，第三张露出 22：在没有箭头的地方，一张被截断的卡片就说明后面还有。宽 320 时，一张完整，下一张露出 120。\n- 卡片之间**相隔 8**：这是手机上卡片之间的间距，也是桌面端并排小部件之间的间距。\n- 在手机上卡片**内边距为 8**，宽度在 640 及以上时为 **12**（Panel 的小号内边距）。四周是 1 的细线；圆角为 **8**，是小卡片的圆角（Panel 的是 12）。\n- **两行，每行 20**：标题用说明文字字号，字重 600，下方是标签和弱化颜色的文字。所以卡片在手机上高 **58**，宽度在 640 及以上时高 **66**。只有标题的卡片与相邻卡片一样高，并且绝不低于 **44**，这是手指所需的最小尺寸。\n- **标签与其后的文字相距 4**。标签是小号 Tag，高 18，所以一张卡片有标签而下一张没有时，第二行不会移位。\n- 在滚动区域内，**卡片四周保留 4**，留给焦点环（宽 2，向外 2）：可滚动的盒子会裁掉越过其边缘的内容，焦点环也不例外。这一排在每一侧都超出自己的盒子 4，所以卡片的位置与没有这 4 时相同。请把它放在至少有 4 内边距的容器里（每个 NURVUS 框架都不止这么多），否则这 4 会露到窗口边缘之外。\n- **箭头**：一个小号圆形描边 Button，尺寸 32，距这一排自身的边缘 4，位于这一排的垂直中间。不显示的箭头不会绘制，也不占空间。"
+      },
+      "pt": {
+        "title": "Seus Tamanhos",
+        "text": "Os números estão em `metrics.json` (`@nurvus/ui/metrics/card-strip.json`), a cópia única que a folha de estilos, o Respawn e o React Native leem.\n\n- **Cartão com 160 de largura**, todos eles, não importa o que digam. Em um celular de 390 de largura com 16 nas laterais, dois cartões aparecem inteiros e o terceiro mostra 22 de si: um cartão cortado é o que avisa que há mais, onde não há setas. Em 320, um inteiro e 120 do seguinte.\n- **8 entre** os cartões: o passo entre cartões em um celular, e entre partes pequenas lado a lado em um desktop.\n- **8 por dentro** de um cartão em um celular, **12** a partir de 640 de largura (o padding pequeno de um Panel). Uma borda finíssima de 1 em volta; cantos de **8**, os de um cartão pequeno (os de um Panel são 12).\n- **Duas linhas de 20**: o título no tamanho de legenda com peso 600 e, abaixo dele, a tag e as palavras na cor esmaecida. Assim, um cartão tem **58** de altura em um celular e **66** a partir de 640. Um cartão só com título tem a mesma altura dos vizinhos, e nunca menos de **44**, o mínimo de que um dedo precisa.\n- **4 de uma tag** até as palavras depois dela. A tag é a Tag pequena, com 18 de altura, então a segunda linha não se move quando um cartão tem tag e o seguinte não.\n- **4 mantidos em volta dos cartões** dentro do que rola, para o anel de foco (2 de largura, 2 para fora): uma caixa que rola corta o que passa da sua borda, o anel também. A faixa avança esses 4 além da própria caixa em todos os lados, de modo que os cartões ficam onde ficariam sem isso. Dê a ela um lugar com pelo menos 4 de padding (toda moldura do NURVUS tem mais), ou os 4 aparecem além da borda da janela.\n- **Setas**: um Button redondo pequeno, de contorno, com 32, a 4 da borda da própria faixa, no meio da fileira. Uma que não está aparecendo não é desenhada e não ocupa espaço."
+      }
+    },
+    "Keys and Screen Readers": {
+      "en": "A list (`role=\"list\"`) named by `label`, each card a button in a list item: a screen reader says how many there are and where it is (\"list, 4 items\"), and moves from card to card with its own keys. `label` on an item is what it calls that card, in place of the card's words (\"Packing list, linked note 2 of 3\").\n\nIt is one Tab stop: the card last focused, else the current one, else the first. → goes to the next card and ← to the one before (the other way round right to left), Home and End go to the first and the last; the keys stop at the ends, because going round would fling the row from one end to the other. Enter or Space opens. Delete or Backspace calls `onRemove` (said to screen readers with `aria-keyshortcuts`). A card that gets the focus slides into view whole, its ring too. What `after` holds comes next in the Tab order, each control its own stop.\n\nIt is a list of buttons with a moving Tab stop, not a toolbar, a listbox or a grid. A toolbar would lose the count and the place a list gives; a listbox says its items are choices, and these are places to go; a grid would have a screen reader read a table of one row. A list keeps the arrow keys an extra for the keyboard: a screen reader that takes the arrow keys for itself still reaches, reads and opens every card.\n\nThe two arrows are for a mouse. They are not Tab stops, because the arrow keys already do their work, and they are not drawn on a touch screen, where a finger slides the row.\n\nWith less motion asked for, the arrows move the row at once, and nothing fades.\n\nOn a phone (`@nurvus/native`, the same props but the arrows' names): the row slides under a finger and comes to rest on a card; a screen reader moves from card to card, a double tap opens, and `onRemove` is offered as an action of the card (\"Remove\", `removeLabel`).",
+      "ja": {
+        "title": "キーとスクリーンリーダー",
+        "text": "リスト（`role=\"list\"`）で、`label` が名前になり、各カードはリスト項目の中のボタンです。スクリーンリーダーは、項目がいくつあり、いまどこにいるかを読み上げ（「list, 4 items」）、自身のキーでカードからカードへ移動します。項目の `label` は、カードの文字の代わりに、そのカードの呼び名になります（「Packing list, linked note 2 of 3」）。\n\nTab の停止位置は 1 つです。最後にフォーカスされたカード、なければ現在のカード、それもなければ最初のカードです。→ で次のカードへ、← で前のカードへ移動し（右から左の場合は逆です）、Home と End で最初と最後に移動します。キーは両端で止まります。回り込むと、列が端から端へ一気に飛んでしまうからです。Enter または Space で開きます。Delete または Backspace は `onRemove` を呼びます（スクリーンリーダーには `aria-keyshortcuts` で伝えます）。フォーカスを受けたカードは、リングも含めて全体が見える位置までスライドします。`after` に入れたものは Tab の順序でその次に来て、コントロールごとに停止位置を持ちます。\n\nこれは Tab の停止位置が移動するボタンのリストであり、ツールバーでも、リストボックスでも、グリッドでもありません。ツールバーでは、リストが伝える個数と位置が失われます。リストボックスは項目が選択肢だと伝えますが、これらは移動先です。グリッドでは、スクリーンリーダーが 1 行だけの表を読み上げることになります。リストなら、矢印キーはキーボードのための追加機能にとどまります。矢印キーを自身で使うスクリーンリーダーでも、すべてのカードに移動し、読み上げ、開くことができます。\n\n2 つの矢印はマウスのためのものです。Tab の停止位置にはなりません。矢印キーがすでに同じ働きをするからです。また、タッチスクリーンでは描かれません。そこでは指で列をスライドします。\n\n動きを減らす設定では、矢印は列をすぐに動かし、フェードは一切ありません。\n\nスマートフォンでは（`@nurvus/native`。prop は矢印の名前を除いて同じです）、列は指でスライドし、カードの位置で止まります。スクリーンリーダーはカードからカードへ移動し、ダブルタップで開きます。`onRemove` はカードのアクションとして提供されます（「Remove」、`removeLabel`）。"
+      },
+      "tr": {
+        "title": "Tuşlar ve Ekran Okuyucular",
+        "text": "`label` ile adlandırılan bir liste (`role=\"list\"`); her kart bir liste öğesinin içindeki bir düğmedir: ekran okuyucu kaç tane olduğunu ve nerede bulunduğunu söyler (\"list, 4 items\") ve kendi tuşlarıyla karttan karta geçer. Bir öğedeki `label`, kartın sözcükleri yerine ekran okuyucunun o karta verdiği addır (\"Packing list, linked note 2 of 3\").\n\nTek bir Tab durağıdır: en son odaklanılan kart, yoksa geçerli olan, o da yoksa ilki. → sonraki karta, ← öncekine gider (sağdan sola düzende tersi); Home ve End ilk ve son karta gider. Tuşlar uçlarda durur, çünkü başa dönmek satırı bir uçtan ötekine fırlatırdı. Enter ya da Space açar. Delete ya da Backspace `onRemove` çağırır (ekran okuyuculara `aria-keyshortcuts` ile bildirilir). Odağı alan kart, halkasıyla birlikte bütünüyle görünecek biçimde kayar. `after` içindekiler Tab sırasında bundan sonra gelir; her denetim kendi durağıdır.\n\nBu, bir araç çubuğu, liste kutusu ya da ızgara değil, Tab durağı yer değiştiren bir düğme listesidir. Araç çubuğu, listenin verdiği sayıyı ve konumu kaybettirirdi; liste kutusu öğelerinin birer seçenek olduğunu söyler, oysa bunlar gidilecek yerlerdir; ızgara ise ekran okuyucuya tek satırlık bir tablo okuturdu. Liste, ok tuşlarını klavye için bir ek olarak tutar: ok tuşlarını kendisi için kullanan bir ekran okuyucu yine de her karta ulaşır, onu okur ve açar.\n\nİki ok fare içindir. Tab durağı değildirler, çünkü ok tuşları onların işini zaten yapar; parmağın satırı kaydırdığı dokunmatik ekranda da çizilmezler.\n\nDaha az hareket istendiğinde oklar satırı anında taşır ve hiçbir şey solarak geçiş yapmaz.\n\nTelefonda (`@nurvus/native`; okların adları dışında aynı özellikler): satır parmağın altında kayar ve bir kartın üzerinde durur; ekran okuyucu karttan karta geçer, çift dokunma açar ve `onRemove` kartın bir eylemi olarak sunulur (\"Remove\", `removeLabel`)."
+      },
+      "ru": {
+        "title": "Клавиши и программы чтения с экрана",
+        "text": "Список (`role=\"list\"`), названный через `label`; каждая карточка это кнопка в элементе списка: программа чтения с экрана сообщает, сколько их и где она находится («list, 4 items»), и переходит от карточки к карточке своими клавишами. `label` у элемента задаёт то, как она называет эту карточку, вместо слов карточки («Packing list, linked note 2 of 3»).\n\nЭто одна остановка Tab: карточка, на которой фокус был последним, иначе текущая, иначе первая. → ведёт к следующей карточке, а ← к предыдущей (при письме справа налево наоборот), Home и End ведут к первой и последней; на краях клавиши останавливаются, потому что переход по кругу перебросил бы ряд с одного конца на другой. Enter или Space открывает. Delete или Backspace вызывает `onRemove` (программам чтения с экрана об этом сообщает `aria-keyshortcuts`). Карточка, получившая фокус, выезжает в поле зрения целиком, вместе с кольцом. То, что лежит в `after`, идёт следующим в порядке Tab, и у каждого элемента управления своя остановка.\n\nЭто список кнопок с перемещаемой остановкой Tab, а не панель инструментов, не список выбора и не сетка. Панель инструментов потеряла бы счёт и место, которые даёт список; список выбора говорит, что его элементы это варианты, а здесь это места, куда можно перейти; с сеткой программа чтения с экрана читала бы таблицу из одной строки. В списке клавиши со стрелками остаются дополнением для клавиатуры: программа чтения с экрана, которая забирает клавиши со стрелками себе, всё равно доходит до каждой карточки, читает и открывает её.\n\nДве стрелки предназначены для мыши. Они не остановки Tab, потому что их работу уже делают клавиши со стрелками, и они не рисуются на сенсорном экране, где ряд сдвигают пальцем.\n\nЕсли запрошено меньше движения, стрелки сдвигают ряд сразу, и ничто не проявляется плавно.\n\nНа телефоне (`@nurvus/native`, те же prop, кроме названий стрелок): ряд сдвигается под пальцем и останавливается на карточке; программа чтения с экрана переходит от карточки к карточке, двойное касание открывает, а `onRemove` предлагается как действие карточки («Remove», `removeLabel`)."
+      },
+      "zh": {
+        "title": "按键与屏幕阅读器",
+        "text": "一个列表（`role=\"list\"`），由 `label` 命名，每张卡片是列表项里的一个按钮：屏幕阅读器会读出有多少项、当前在哪一项（“list, 4 items”），并用它自己的按键在卡片之间移动。条目上的 `label` 是屏幕阅读器对这张卡片的称呼，用来代替卡片上的文字（“Packing list, linked note 2 of 3”）。\n\n它只有一个 Tab 停靠点：上次获得焦点的卡片，否则是当前的那一张，否则是第一张。→ 到下一张卡片，← 到上一张（从右到左时相反），Home 和 End 跳到第一张和最后一张；按键在两端停住，因为绕回去会把这一排从一端甩到另一端。Enter 或 Space 打开。Delete 或 Backspace 调用 `onRemove`（通过 `aria-keyshortcuts` 告知屏幕阅读器）。获得焦点的卡片会完整滑入视野，焦点环也包括在内。`after` 里的内容在 Tab 顺序中紧随其后，每个控件各占一个停靠点。\n\n它是一个 Tab 停靠点会移动的按钮列表，而不是工具栏、列表框或网格。工具栏会丢掉列表提供的数量和位置；列表框表示其中的条目是选项，而这些是要前往的地方；网格会让屏幕阅读器读出一张只有一行的表格。用列表，方向键就只是给键盘的额外便利：自己占用方向键的屏幕阅读器仍然可以到达、读出并打开每一张卡片。\n\n两个箭头是给鼠标用的。它们不是 Tab 停靠点，因为方向键已经完成了它们的工作；在触摸屏上也不绘制，那里用手指滑动这一排。\n\n在要求减少动态效果时，箭头会让这一排立即移到位，没有任何淡入淡出。\n\n在手机上（`@nurvus/native`，除箭头的名称以外 prop 相同）：这一排随手指滑动，并停在某张卡片上；屏幕阅读器在卡片之间逐个移动，双击打开，`onRemove` 作为卡片的一个操作提供（“Remove”，`removeLabel`）。"
+      },
+      "pt": {
+        "title": "Teclas e Leitores de Tela",
+        "text": "Uma lista (`role=\"list\"`) nomeada por `label`, cada cartão um botão em um item de lista: um leitor de tela diz quantos são e onde está (\"list, 4 items\"), e vai de cartão em cartão com as próprias teclas. `label` em um item é como ele chama aquele cartão, no lugar das palavras do cartão (\"Packing list, linked note 2 of 3\").\n\nÉ uma única parada de Tab: o último cartão que teve o foco, senão o atual, senão o primeiro. → vai para o próximo cartão e ← para o anterior (o contrário quando se lê da direita para a esquerda), Home e End vão para o primeiro e o último; as teclas param nas pontas, porque dar a volta jogaria a fileira de uma ponta à outra. Enter ou Space abre. Delete ou Backspace chama `onRemove` (dito aos leitores de tela com `aria-keyshortcuts`). Um cartão que recebe o foco desliza até aparecer inteiro, com o anel também. O que `after` guarda vem em seguida na ordem de Tab, cada controle com a própria parada.\n\nÉ uma lista de botões com uma parada de Tab que se move, não uma barra de ferramentas, uma listbox ou uma grade. Uma barra de ferramentas perderia a contagem e a posição que uma lista dá; uma listbox diz que seus itens são escolhas, e estes são lugares para ir; uma grade faria um leitor de tela ler uma tabela de uma linha só. Uma lista mantém as teclas de seta como um extra para o teclado: um leitor de tela que fica com as teclas de seta para si ainda alcança, lê e abre cada cartão.\n\nAs duas setas são para o mouse. Não são paradas de Tab, porque as teclas de seta já fazem o trabalho delas, e não são desenhadas em uma tela sensível ao toque, onde um dedo desliza a fileira.\n\nQuando se pede menos movimento, as setas movem a fileira de uma vez, e nada esmaece.\n\nEm um celular (`@nurvus/native`, as mesmas props, exceto os nomes das setas): a fileira desliza sob um dedo e para em um cartão; um leitor de tela vai de cartão em cartão, um toque duplo abre, e `onRemove` é oferecido como uma ação do cartão (\"Remove\", `removeLabel`)."
+      }
+    },
+    "When to Use It, and When Not": {
+      "en": "- **Use it for a few things that belong to what is open**, up to a few dozen. For hundreds, give a page with a search: nobody slides through two hundred cards.\n- **Keep the cards alike.** A title, a line, a tag. A card that needs its own buttons, a picture or three lines is a [Panel](#/Components/Panel) in a Grid.\n- **Say what is hidden.** The row shows that it goes on by cutting a card at the edge, so do not size its home to fit a whole number of cards.\n- **Do not put the only way to do something in `after`** if the strip may be empty and not drawn: with no cards, draw the control where the strip would be.\n- **Do not hide a faded card's reason.** Faded with no tag reads as broken.\n- **Do not end a title or a tag with dots.** The card cuts a long title itself.\n- **Do not stack two strips** one over the other for two kinds of thing: name each with a heading, or the two rows read as one grid that scrolls in halves.",
+      "ja": {
+        "title": "使うとき、使わないとき",
+        "text": "- **開いているものに属する、少数のものに使います**。数十個までです。数百個あるなら、検索付きのページを用意してください。200 枚のカードをスライドして見る人はいません。\n- **カードをそろえます**。タイトル、1 行、タグです。独自のボタン、画像、3 行が必要なカードは、Grid の中の [Panel](#/Components/Panel) にします。\n- **隠れているものがあると伝えます**。列は、端でカードを切ることで続きがあることを示します。そのため、置く場所の幅をカードがちょうど整数枚収まるようにしないでください。\n- ストリップが空で描かれない場合があるなら、**何かを行う唯一の手段を `after` に置かないでください**。カードがないときは、ストリップがあるはずの場所にそのコントロールを描きます。\n- **薄く表示したカードの理由を隠さないでください**。タグのない薄いカードは、壊れているように見えます。\n- **タイトルやタグを点で終わらせないでください**。長いタイトルはカード自身が切り詰めます。\n- 2 種類のもののために、**2 つのストリップを上下に重ねないでください**。それぞれに見出しで名前を付けます。そうしないと、2 つの列が、半分ずつスクロールする 1 つのグリッドに見えます。"
+      },
+      "tr": {
+        "title": "Ne Zaman Kullanılır, Ne Zaman Kullanılmaz",
+        "text": "- **Açık olan şeye ait birkaç öğe için kullanın**; en çok birkaç düzine. Yüzlercesi için aramalı bir sayfa verin: kimse iki yüz kartı kaydırarak geçmez.\n- **Kartları birbirine benzer tutun.** Bir başlık, bir satır, bir etiket. Kendi düğmelerine, bir resme ya da üç satıra gerek duyan kart, bir Grid içindeki bir [Panel](#/Components/Panel) olmalıdır.\n- **Neyin gizli olduğunu belli edin.** Satır, kenarda bir kartı keserek devam ettiğini gösterir; bu yüzden bulunduğu yeri tam sayıda kart sığacak biçimde boyutlandırmayın.\n- Şerit boş kalıp çizilmeyebiliyorsa **bir şeyi yapmanın tek yolunu `after` içine koymayın**: kart yokken denetimi şeridin olacağı yere çizin.\n- **Solmuş bir kartın nedenini gizlemeyin.** Etiketsiz solmuş kart bozuk gibi görünür.\n- **Bir başlığı ya da etiketi noktalarla bitirmeyin.** Uzun başlığı kart kendisi keser.\n- **İki ayrı tür için iki şeridi üst üste koymayın**: her birini bir başlıkla adlandırın, yoksa iki satır, yarım yarım kayan tek bir ızgara gibi okunur."
+      },
+      "ru": {
+        "title": "Когда использовать, а когда нет",
+        "text": "- **Используйте её для немногих вещей, которые относятся к тому, что открыто**, до нескольких десятков. Для сотен сделайте страницу с поиском: никто не станет листать двести карточек.\n- **Делайте карточки одинаковыми.** Заголовок, строка, метка. Карточка, которой нужны свои кнопки, картинка или три строки, это [Panel](#/Components/Panel) в Grid.\n- **Показывайте, что есть скрытое.** Ряд показывает, что он продолжается, обрезая карточку у края, поэтому не подгоняйте его место под целое число карточек.\n- **Не помещайте единственный способ что-то сделать в `after`**, если лента может оказаться пустой и не рисоваться: когда карточек нет, рисуйте элемент управления там, где была бы лента.\n- **Не скрывайте причину приглушённой карточки.** Приглушённая карточка без метки выглядит сломанной.\n- **Не заканчивайте заголовок или метку многоточием.** Длинный заголовок карточка обрезает сама.\n- **Не ставьте две ленты** одну над другой для двух видов вещей: дайте каждой заголовок, иначе два ряда читаются как одна сетка, которая прокручивается по половинам."
+      },
+      "zh": {
+        "title": "何时使用，何时不用",
+        "text": "- **用于属于当前打开内容的少量条目**，最多几十个。有几百个时，请提供带搜索的页面：没有人会滑过两百张卡片。\n- **让卡片保持一致**。一个标题、一行文字、一个标签。需要自己的按钮、图片或三行文字的卡片，应该是 Grid 里的 [Panel](#/Components/Panel)。\n- **表明还有内容被隐藏**。这一排靠在边缘截断一张卡片来表示后面还有，所以不要把它的容器宽度定成刚好放下整数张卡片。\n- 如果这一排可能为空而不绘制，**不要把完成某件事的唯一途径放在 `after` 里**：没有卡片时，请在这一排本来所在的位置绘制该控件。\n- **不要隐藏卡片淡化的原因**。只淡化而没有标签，看起来像是出了问题。\n- **不要在标题或标签末尾加省略号**。长标题由卡片自己截短。\n- **不要把两排上下叠放**来表示两类内容：给每一排加一个标题，否则这两排看起来会像一个分成两半滚动的网格。"
+      },
+      "pt": {
+        "title": "Quando Usar e Quando Não",
+        "text": "- **Use-a para poucas coisas que pertencem ao que está aberto**, até algumas dezenas. Para centenas, ofereça uma página com busca: ninguém desliza por duzentos cartões.\n- **Mantenha os cartões parecidos.** Um título, uma linha, uma tag. Um cartão que precisa de botões próprios, uma imagem ou três linhas é um [Panel](#/Components/Panel) em um Grid.\n- **Diga o que está escondido.** A fileira mostra que continua cortando um cartão na borda, então não dimensione o lugar dela para caber um número inteiro de cartões.\n- **Não ponha o único jeito de fazer algo em `after`** se a faixa puder estar vazia e não ser desenhada: sem cartões, desenhe o controle onde a faixa estaria.\n- **Não esconda o motivo de um cartão esmaecido.** Esmaecido sem tag parece quebrado.\n- **Não termine um título ou uma tag com pontos.** O próprio cartão corta um título longo.\n- **Não empilhe duas faixas** uma sobre a outra para dois tipos de coisa: dê um título a cada uma, ou as duas fileiras são lidas como uma grade que rola em metades."
+      }
+    },
+    "Without Script": {
+      "en": "The classes draw the same strip from plain HTML and the stylesheet alone: `<div class=\"card-strip nurvus\">` holding `<ul role=\"list\" class=\"card-strip-track\">`, each `<li class=\"card-strip-item\">` holding a `<button class=\"card-strip-card\">` with a `card-strip-title` and a `card-strip-line`. It slides, comes to rest on a card, keeps the ring whole and never widens the page with no script at all; set `--card-strip-bleed` on the root for the bleed. Script adds the single Tab stop and the arrow keys (without it every card is a Tab stop, which still works), Delete, and the two arrows: `CardStrip()` from `@nurvus/ui/respawn` is that script.",
+      "ja": {
+        "title": "スクリプトなし",
+        "text": "クラスを使えば、素の HTML とスタイルシートだけで同じストリップを描けます。`<div class=\"card-strip nurvus\">` の中に `<ul role=\"list\" class=\"card-strip-track\">` を置き、各 `<li class=\"card-strip-item\">` の中に、`card-strip-title` と `card-strip-line` を持つ `<button class=\"card-strip-card\">` を置きます。スクリプトがまったくなくても、スライドし、カードの位置で止まり、リングを欠けさせず、ページの幅を広げることもありません。bleed には、ルートに `--card-strip-bleed` を設定します。スクリプトが加えるのは、1 つだけの Tab 停止位置と矢印キー（スクリプトがなければすべてのカードが Tab の停止位置になりますが、それでも動作します）、Delete、そして 2 つの矢印です。`@nurvus/ui/respawn` の `CardStrip()` がそのスクリプトです。"
+      },
+      "tr": {
+        "title": "Betik Olmadan",
+        "text": "Sınıflar aynı şeridi yalnızca düz HTML ve stil sayfasıyla çizer: `<div class=\"card-strip nurvus\">` içinde `<ul role=\"list\" class=\"card-strip-track\">`, her `<li class=\"card-strip-item\">` içinde de bir `card-strip-title` ve bir `card-strip-line` taşıyan bir `<button class=\"card-strip-card\">`. Hiç betik olmadan kayar, bir kartın üzerinde durur, halkayı bütün tutar ve sayfayı asla genişletmez; taşma için kökte `--card-strip-bleed` ayarlayın. Betik, tek Tab durağını ve ok tuşlarını (betik olmadan her kart bir Tab durağıdır, bu da çalışır), Delete tuşunu ve iki oku ekler: `@nurvus/ui/respawn` içindeki `CardStrip()` o betiktir."
+      },
+      "ru": {
+        "title": "Без скрипта",
+        "text": "Классы рисуют ту же ленту из простого HTML и одной таблицы стилей: `<div class=\"card-strip nurvus\">` содержит `<ul role=\"list\" class=\"card-strip-track\">`, в каждом `<li class=\"card-strip-item\">` лежит `<button class=\"card-strip-card\">` с `card-strip-title` и `card-strip-line`. Она сдвигается, останавливается на карточке, сохраняет кольцо целым и никогда не расширяет страницу вообще без скрипта; для выхода за границы задайте `--card-strip-bleed` на корневом элементе. Скрипт добавляет единственную остановку Tab и клавиши со стрелками (без него каждая карточка это остановка Tab, что тоже работает), Delete и две стрелки: `CardStrip()` из `@nurvus/ui/respawn` и есть этот скрипт."
+      },
+      "zh": {
+        "title": "不用脚本",
+        "text": "只用纯 HTML 和样式表，这些类就能绘制出同样的一排：`<div class=\"card-strip nurvus\">` 包含 `<ul role=\"list\" class=\"card-strip-track\">`，每个 `<li class=\"card-strip-item\">` 包含一个 `<button class=\"card-strip-card\">`，其中有 `card-strip-title` 和 `card-strip-line`。完全不用脚本，它也能滑动、停在卡片上、保持焦点环完整，并且绝不会把页面撑宽；在根元素上设置 `--card-strip-bleed` 即可让它延伸到内边距之下。脚本增加了单一 Tab 停靠点和方向键（没有脚本时每张卡片都是一个 Tab 停靠点，仍然可用）、Delete 以及两个箭头：`@nurvus/ui/respawn` 中的 `CardStrip()` 就是这段脚本。"
+      },
+      "pt": {
+        "title": "Sem Script",
+        "text": "As classes desenham a mesma faixa só com HTML puro e a folha de estilos: `<div class=\"card-strip nurvus\">` contendo `<ul role=\"list\" class=\"card-strip-track\">`, cada `<li class=\"card-strip-item\">` contendo um `<button class=\"card-strip-card\">` com um `card-strip-title` e um `card-strip-line`. Ela desliza, para em um cartão, mantém o anel inteiro e nunca alarga a página, sem script algum; defina `--card-strip-bleed` na raiz para a sangria. O script acrescenta a parada única de Tab e as teclas de seta (sem ele, cada cartão é uma parada de Tab, o que ainda funciona), Delete e as duas setas: `CardStrip()` de `@nurvus/ui/respawn` é esse script."
+      }
+    }
+  }
+}

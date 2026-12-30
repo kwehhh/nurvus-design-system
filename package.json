@@ -33,6 +33,7 @@
     "./metrics/image-viewer.json": "./src/components/ImageViewer/metrics.json",
     "./metrics/switch.json": "./src/components/Switch/metrics.json",
     "./metrics/checkbox.json": "./src/components/Checkbox/metrics.json",
+    "./metrics/card-strip.json": "./src/components/CardStrip/metrics.json",
     "./motion.json": "./src/styles/motion.json",
     "./themes/*": "./dist/themes/*",
     "./package.json": "./package.json",

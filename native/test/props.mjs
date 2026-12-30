@@ -129,6 +129,17 @@ const PARTS = {
     },
     nativeOnly: { style: 'React Native styles, where the web has className' },
   },
+  CardStrip: {
+    webOnly: {
+      previousLabel: "the name of the arrow that slides back, for a mouse: a phone's row slides under a finger and has no arrows",
+      nextLabel: 'the name of the arrow that slides on, for a mouse: a phone has no arrows',
+    },
+    nativeOnly: {
+      removeLabel: "the name of the action a screen reader offers on a card (accessibilityActions): the web's way to onRemove is the Delete key, which needs no name",
+      style: 'React Native styles, where the web has className',
+    },
+    typeDiffers: { onOpen: "its second argument, the event: a press (GestureResponderEvent) on a phone, the button's click on the web; the first, the id, is the same" },
+  },
   OptionCard: {
     webOnly: { name: "the radio group, by name: a phone has no forms or radio groups; the app holds which card is chosen (checked)" },
     nativeOnly: { style: 'React Native styles, where the web has className' },

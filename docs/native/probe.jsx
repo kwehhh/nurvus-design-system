@@ -40,6 +40,14 @@ const SLIDER_CASES = [
   ['Slider marks of its own, wide words at the ends', (L) => <L.Slider label="Volume" defaultValue={ 70 } step={ 10 } marks={ [{ value: 0, label: 'Off' }, { value: 50 }, { value: 100, label: 'Full' }] } marked={ 70 } showValue format={ pct } style={ { width: 280 } } />],
   ['Slider marks, disabled', (L) => <L.Slider label="Stars" min={ 1 } max={ 5 } defaultValue={ 3 } marks disabled style={ { width: 280 } } />],
 ].map(([name, draw]) => [name, draw, { deep: true }]);
+/** CardStrip's cards: a line, an app's fill, a tag, a faded one. */
+const STRIP_CARDS = [
+  { id: 'packing', title: 'Packing list', text: 'Passport, charger, the good shoes' },
+  { id: 'flight', title: 'Flight details', text: 'Leaves 9:40, gate B22', fill: '#FFEFBA' },
+  { id: 'hotel', title: 'Hotel', tag: 'Draft', text: 'Two nights near the station', fill: '#D8F7E8' },
+  { id: 'budget', title: 'Budget', tag: 'In Trash', text: 'Gone in 12 days', faded: true },
+];
+
 /** WordMe.sh's six note colours (ColorSwatch). */
 const NOTE_COLOURS = [
   { value: 'paper', name: 'Paper', color: '#FFFFFF' },
@@ -294,6 +302,11 @@ const CASES = [
   ['ColorSwatch, a note\'s colours', (L) => <L.ColorSwatch label="Note colour" defaultValue="sun" options={ NOTE_COLOURS } />, { deep: true }],
   ['ColorSwatch, dark colours with a white tick', (L) => <L.ColorSwatch label="Label colour" defaultValue="ink" options={ [{ value: 'violet', name: 'Violet', color: '#5B3FD9' }, { value: 'ink', name: 'Ink', color: '#1F2329' }] } />, { deep: true }],
   ['ColorSwatch, its own ink', (L) => <L.ColorSwatch label="Note colour" defaultValue="mint" options={ [{ value: 'mint', name: 'Mint', color: '#D8F7E8', ink: '#0F766E' }] } />, { deep: true }],
+  // CardStrip: looked inside (each card, its edge and fill, its two lines, the tag), in a column wider and narrower than its cards.
+  ['CardStrip, its cards', (L) => column(L, 720, <L.CardStrip label="Linked notes" items={ STRIP_CARDS } />, 16), { deep: true }],
+  // Bled 16 into its column's padding: the first card still on the content's line. (Not more cards than fit: the web then draws an arrow, which a phone does not have.)
+  ['CardStrip, bled 16', (L) => column(L, 720, <L.CardStrip label="Linked notes" bleed={ 16 } items={ STRIP_CARDS } />, 16), { deep: true }],
+  ['CardStrip, a title alone, the current one, disabled', (L) => column(L, 520, <L.CardStrip label="Linked notes" items={ [{ id: 'a', title: 'Keys' }, { id: 'b', title: 'Moving day', text: 'Open now', current: true }, { id: 'c', title: 'Things to ask the landlord before signing', text: 'Can\'t be opened', disabled: true }] } />, 16), { deep: true }],
   ['OptionCard', (L) => <L.OptionCard title="I need work documented" description="Photos and notes for every job." />],
   ['OptionCard chosen', (L) => <L.OptionCard title="I need work documented" description="Photos and notes for every job." checked onChange={ () => {} } />],
   ['OptionCard chosen, outline', (L) => <L.OptionCard emphasis="outline" title="Weekly" checked onChange={ () => {} } />],
