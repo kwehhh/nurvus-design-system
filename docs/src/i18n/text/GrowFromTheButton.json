@@ -1,0 +1,381 @@
+{
+  "@page": "Patterns/Grow from the button",
+  "A menu, a popover or a small panel that a button opens grows out of that button: from 65% of its size to whole, with a fade, from the corner nearest the button. It leaves the same way, backwards. So it is plain which button it belongs to, coming and going.": {
+    "ja": "ボタンが開くメニュー、ポップオーバー、小さなパネルは、そのボタンから広がって現れます。ボタンに最も近い角から、サイズの 65% から全体へ、フェードを伴って大きくなります。消えるときは同じ動きを逆にたどります。そのため、現れるときも消えるときも、どのボタンのものかがはっきりわかります。",
+    "tr": "Bir düğmenin açtığı menü, popover ya da küçük panel o düğmenin içinden büyür: düğmeye en yakın köşeden, boyutunun %65 kadarından tam boyutuna, bir solmayla. Aynı biçimde, tersine ayrılır. Böylece gelirken de giderken de hangi düğmeye ait olduğu açıktır.",
+    "ru": "Меню, поповер или небольшая панель, которую открывает кнопка, вырастает из этой кнопки: с 65% своего размера до полного, с плавным появлением, из угла, ближайшего к кнопке. Уходит так же, в обратном порядке. Поэтому и при появлении, и при уходе понятно, какой кнопке она принадлежит.",
+    "zh": "由按钮打开的菜单、弹出框或小面板从该按钮展开：从最靠近按钮的角，由自身大小的 65% 放大到完整大小，并伴随淡入。离开时以同样的方式反向进行。因此无论出现还是离开，它属于哪个按钮都一目了然。",
+    "pt": "Um menu, um popover ou um painel pequeno que um botão abre cresce a partir desse botão: de 65% do seu tamanho até o tamanho inteiro, com um esmaecimento, a partir do canto mais próximo do botão. Sai do mesmo jeito, ao contrário. Assim fica claro a qual botão ele pertence, ao chegar e ao sair."
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "A Dropdown does it by itself. A panel of the app's own takes two classes.": {
+    "ja": "Dropdown は自動でこの動きをします。アプリ独自のパネルには、クラスを 2 つ付けます。",
+    "tr": "Bir Dropdown bunu kendiliğinden yapar. Uygulamanın kendi paneli ise iki sınıf alır.",
+    "ru": "Dropdown делает это сам. Собственной панели приложения нужны два класса.",
+    "zh": "Dropdown 自己就会这样做。应用自己的面板需要加两个类。",
+    "pt": "Um Dropdown faz isso sozinho. Um painel do próprio app leva duas classes."
+  },
+  "The Rules": {
+    "ja": "ルール",
+    "tr": "Kurallar",
+    "ru": "Правила",
+    "zh": "规则",
+    "pt": "As Regras"
+  },
+  "<1>From the button.</1> The popup grows from the point on its edge nearest the button: its top left corner when it hangs under the button's left edge, top right when it lines up with the right, a bottom corner when it stands over the button.": {
+    "ja": "<1>ボタンから。</1>ポップアップは、その縁のうちボタンに最も近い点から広がります。ボタンの左端の下にぶら下がるときは左上の角、右端にそろうときは右上の角、ボタンの上に立つときは下の角です。",
+    "tr": "<1>Düğmeden.</1> Açılır öğe, kenarında düğmeye en yakın noktadan büyür: düğmenin sol kenarının altında asılı durduğunda sol üst köşesinden, sağ kenarla hizalandığında sağ üstten, düğmenin üzerinde durduğunda bir alt köşeden.",
+    "ru": "<1>Из кнопки.</1> Всплывающий элемент растёт из точки на своём краю, ближайшей к кнопке: из левого верхнего угла, когда он висит под левым краем кнопки, из правого верхнего, когда выровнен по правому, из нижнего угла, когда он стоит над кнопкой.",
+    "zh": "<1>从按钮出发。</1>弹出层从其边缘上最靠近按钮的点展开：挂在按钮左边缘下方时是左上角，与右边缘对齐时是右上角，立在按钮上方时是某个下角。",
+    "pt": "<1>A partir do botão.</1> O popup cresce a partir do ponto da sua borda mais próximo do botão: o canto superior esquerdo quando fica pendurado sob a borda esquerda do botão, o superior direito quando se alinha com a direita, um canto inferior quando fica acima do botão."
+  },
+  "<1>65%, not smaller.</1> Far enough to see where it came from; near enough that its words never look like they zoom.": {
+    "ja": "<1>65% で、それより小さくはしません。</1>どこから来たかが見えるだけの差があり、文字がズームして見えないだけの近さです。",
+    "tr": "<1>%65, daha küçük değil.</1> Nereden geldiğini görmeye yetecek kadar uzak; sözcükleri hiç yakınlaşıyormuş gibi görünmeyecek kadar yakın.",
+    "ru": "<1>65%, не меньше.</1> Достаточно далеко, чтобы увидеть, откуда он появился; достаточно близко, чтобы его слова никогда не выглядели так, будто их приближают.",
+    "zh": "<1>65%，不能更小。</1>远到足以看出它从哪里来；近到其中的文字看起来绝不会像在缩放。",
+    "pt": "<1>65%, não menor.</1> Longe o bastante para se ver de onde veio; perto o bastante para as palavras nunca parecerem dar zoom."
+  },
+  "<1>It leaves as it came.</1> A popup that opens with motion and vanishes without it reads as a fault. Keep it on the page for the 0.15s it takes.": {
+    "ja": "<1>来たときと同じように去ります。</1>動きを伴って開き、動きなしで消えるポップアップは、不具合に見えます。消えるのにかかる 0.15s の間、ページ上に残しておいてください。",
+    "tr": "<1>Geldiği gibi ayrılır.</1> Hareketle açılıp hareketsiz kaybolan bir açılır öğe hata gibi okunur. Ayrılması için gereken 0,15s boyunca sayfada tutun.",
+    "ru": "<1>Уходит так же, как пришёл.</1> Всплывающий элемент, который открывается с движением, а пропадает без него, воспринимается как ошибка. Оставляйте его на странице на те 0,15s, которые на это нужны.",
+    "zh": "<1>怎么来就怎么走。</1>带着动效打开、却毫无动效地消失的弹出层，看起来像故障。让它在页面上保留离开所需的 0.15s。",
+    "pt": "<1>Ele sai como entrou.</1> Um popup que abre com movimento e desaparece sem ele parece um defeito. Mantenha-o na página pelos 0,15s que isso leva."
+  },
+  "<1>Growing does not move it.</1> Only its drawn size changes, so it is laid out, and can be measured, as if it were whole. Where it is laid out is the next section.": {
+    "ja": "<1>大きくなっても位置は動きません。</1>変わるのは描かれるサイズだけなので、全体サイズであるかのようにレイアウトされ、計測もできます。どこにレイアウトされるかは次のセクションで説明します。",
+    "tr": "<1>Büyümek onu yerinden oynatmaz.</1> Yalnızca çizilen boyutu değişir; bu yüzden tam boyutundaymış gibi yerleştirilir ve ölçülebilir. Nereye yerleştirildiği bir sonraki bölümdedir.",
+    "ru": "<1>Рост его не сдвигает.</1> Меняется только его нарисованный размер, поэтому он размещается и может быть измерен так, как если бы был полного размера. Где он размещается — в следующем разделе.",
+    "zh": "<1>放大不会让它移位。</1>变化的只是它绘制出来的大小，所以它按完整大小布局，也可以按完整大小测量。它布局在哪里见下一节。",
+    "pt": "<1>Crescer não o tira do lugar.</1> Só o seu tamanho desenhado muda, então ele é posicionado, e pode ser medido, como se estivesse inteiro. Onde ele é posicionado é o assunto da próxima seção."
+  },
+  "<1>Not a <2>Tooltip</2>.</1> A tooltip is a label, not a panel: it keeps its own 4px slide in 0.15s, and never grows.": {
+    "ja": "<1><2>Tooltip</2> ではありません。</1>ツールチップはパネルではなくラベルです。0.15s で 4px スライドする独自の動きを保ち、大きくなることはありません。",
+    "tr": "<1>Bir <2>Tooltip</2> değil.</1> İpucu balonu bir panel değil, bir etikettir: 0,15s içindeki kendi 4px'lik kaymasını korur ve asla büyümez.",
+    "ru": "<1>Не <2>Tooltip</2>.</1> Подсказка — это подпись, а не панель: она сохраняет собственный сдвиг на 4px за 0,15s и никогда не растёт.",
+    "zh": "<1>不是 <2>Tooltip</2>。</1>工具提示是标签，不是面板：它保留自己在 0.15s 内滑动 4px 的动作，从不放大。",
+    "pt": "<1>Não é um <2>Tooltip</2>.</1> Um tooltip é um rótulo, não um painel: ele mantém o seu próprio deslize de 4px em 0,15s, e nunca cresce."
+  },
+  "<1>Not a <2>Modal</2> or a <3>Sheet</3>.</1> Those belong to the page, not to a button, and have their own motion.": {
+    "ja": "<1><2>Modal</2> でも <3>Sheet</3> でもありません。</1>これらはボタンではなくページに属し、独自のモーションを持っています。",
+    "tr": "<1>Bir <2>Modal</2> ya da <3>Sheet</3> değil.</1> Bunlar bir düğmeye değil, sayfaya aittir ve kendi hareketleri vardır.",
+    "ru": "<1>Не <2>Modal</2> и не <3>Sheet</3>.</1> Они принадлежат странице, а не кнопке, и у них своя анимация.",
+    "zh": "<1>不是 <2>Modal</2>，也不是 <3>Sheet</3>。</1>它们属于页面，而不属于某个按钮，并且有自己的动效。",
+    "pt": "<1>Não é um <2>Modal</2> nem um <3>Sheet</3>.</1> Esses pertencem à página, não a um botão, e têm o seu próprio movimento."
+  },
+  "How Floating Parts Are Placed": {
+    "ja": "フローティング部品の配置のしかた",
+    "tr": "Yüzen Parçalar Nasıl Yerleştirilir",
+    "ru": "Как размещаются плавающие элементы",
+    "zh": "浮动部件如何定位",
+    "pt": "Como as Peças Flutuantes São Posicionadas"
+  },
+  "Everything that opens beside a control is placed by the same three rules, from one file, so no part has a rule of its own to forget: a tooltip, a menu, a list, a calendar. A part gives only its own numbers. None of the rules needs a prop.": {
+    "ja": "コントロールの横に開くものはすべて、1 つのファイルにある同じ 3 つのルールで配置されます。ツールチップ、メニュー、リスト、カレンダーのどれも、忘れてしまいそうな独自のルールを持ちません。部品が渡すのは自分の数値だけです。どのルールにも prop は必要ありません。",
+    "tr": "Bir denetimin yanında açılan her şey, tek bir dosyadan gelen aynı üç kuralla yerleştirilir; böylece hiçbir parçanın unutulacak kendi kuralı olmaz: bir ipucu balonu, bir menü, bir liste, bir takvim. Bir parça yalnızca kendi sayılarını verir. Kuralların hiçbiri için bir prop gerekmez.",
+    "ru": "Всё, что открывается рядом с элементом управления, размещается по одним и тем же трём правилам из одного файла, так что ни у одного элемента нет собственного правила, о котором можно забыть: подсказка, меню, список, календарь. Элемент задаёт только свои числа. Ни одному из правил не нужен prop.",
+    "zh": "所有在控件旁边打开的东西，都按来自同一个文件的三条相同规则定位，所以没有哪个部件有一条自己的、容易被忘掉的规则：工具提示、菜单、列表、日历都是如此。部件只提供它自己的数值。这些规则都不需要任何 prop。",
+    "pt": "Tudo o que abre ao lado de um controle é posicionado pelas mesmas três regras, de um único arquivo, de modo que nenhuma peça tem uma regra própria para ser esquecida: um tooltip, um menu, uma lista, um calendário. Uma peça fornece apenas os seus próprios números. Nenhuma das regras precisa de uma prop."
+  },
+  "<1>Shift.</1> Where it would pass the left or right side of the window, it moves along until it ends 8 inside. Its edge still follows the control where there is room.": {
+    "ja": "<1>ずらす。</1>ウィンドウの左辺または右辺を越えそうなときは、端から 8 内側で終わるまで横に移動します。余地があるところでは、その端は引き続きコントロールに合わせます。",
+    "tr": "<1>Kaydırma.</1> Pencerenin sol ya da sağ kenarını aşacağı yerde, 8 içeride bitene kadar yana kayar. Yer olan yerde kenarı yine denetimi izler.",
+    "ru": "<1>Сдвиг.</1> Там, где он вышел бы за левую или правую сторону окна, он сдвигается, пока не закончится в 8 от края. Там, где есть место, его край по-прежнему следует за элементом управления.",
+    "zh": "<1>平移。</1>当它会越过窗口的左侧或右侧时，它会沿该方向移动，直到其边缘位于窗口内 8 处。在有空间的地方，它的边缘仍然跟随控件。",
+    "pt": "<1>Deslocar.</1> Onde ultrapassaria o lado esquerdo ou direito da janela, ela se move até terminar 8 para dentro. A sua borda continua seguindo o controle onde há espaço."
+  },
+  "<1>Flip.</1> Where the side it opens on has no room for it, 8 from that edge of the window, and the other side has more, it takes the other side of the control, at the same gap.": {
+    "ja": "<1>反転。</1>開く側に、ウィンドウのその端から 8 を残して収まる余地がなく、反対側のほうが広いときは、同じ間隔でコントロールの反対側に開きます。",
+    "tr": "<1>Çevirme.</1> Açıldığı tarafta, pencerenin o kenarından 8 içeride, ona yer olmadığında ve diğer tarafta daha çok yer olduğunda, aynı aralıkla denetimin diğer tarafına geçer.",
+    "ru": "<1>Переворот.</1> Там, где на стороне, с которой он открывается, для него нет места (с отступом 8 от этого края окна), а на другой стороне места больше, он занимает другую сторону элемента управления, с тем же зазором.",
+    "zh": "<1>翻转。</1>当它打开的那一侧（距窗口该边 8）放不下它，而另一侧空间更大时，它会改到控件的另一侧，间距不变。",
+    "pt": "<1>Inverter.</1> Onde o lado em que ela abre não tem espaço para ela, a 8 dessa borda da janela, e o outro lado tem mais, ela passa para o outro lado do controle, com o mesmo vão."
+  },
+  "<1>Room.</1> Where it is taller than the side it took, it is cut to that side's room and scrolls, so its last row can still be reached. It is never cut under 120, about three rows. A tooltip is never cut.": {
+    "ja": "<1>余地。</1>選んだ側の余地よりも高いときは、その側の余地に合わせて切り詰められ、スクロールするので、最後の行にも届きます。120（およそ 3 行分）未満に切り詰められることはありません。ツールチップは切り詰められません。",
+    "tr": "<1>Yer.</1> Aldığı taraftan daha uzun olduğunda o tarafın yerine göre kesilir ve kaydırılır; böylece son satırına yine ulaşılabilir. Hiçbir zaman 120'nin, yani yaklaşık üç satırın altına kesilmez. Bir ipucu balonu asla kesilmez.",
+    "ru": "<1>Место.</1> Там, где он выше той стороны, которую занял, он обрезается до места на этой стороне и прокручивается, так что до последней строки всё равно можно добраться. Он никогда не обрезается меньше 120, это около трёх строк. Подсказка не обрезается никогда.",
+    "zh": "<1>空间。</1>当它比所在一侧的空间更高时，会被裁切到该侧的可用空间并可滚动，所以仍然能够到达最后一行。它不会被裁切到小于 120，约三行。工具提示从不被裁切。",
+    "pt": "<1>Espaço.</1> Onde ela é mais alta que o lado que ocupou, é cortada para o espaço desse lado e rola, de modo que a sua última linha ainda pode ser alcançada. Nunca é cortada abaixo de 120, cerca de três linhas. Um tooltip nunca é cortado."
+  },
+  "<1>Before it shows, and while it is open.</1> It is placed each time it opens, before it is seen, so it never opens in the wrong place. Open, it is placed again in any frame its control has moved: the window changes size, the page or a box the control is in scrolls, the layout shifts above it. Its own scrolling places nothing, and a cut list keeps where it was scrolled to.": {
+    "ja": "<1>表示される前に、そして開いている間も。</1>開くたびに、見える前に配置されるので、間違った場所に開くことはありません。開いている間は、コントロールが動いたフレームで配置し直されます。ウィンドウのサイズが変わったとき、ページやコントロールが入っているボックスがスクロールしたとき、その上のレイアウトがずれたときです。自身のスクロールでは配置は行われず、切り詰められたリストはスクロール位置を保ちます。",
+    "tr": "<1>Görünmeden önce ve açıkken.</1> Her açılışta, görülmeden önce yerleştirilir; bu yüzden asla yanlış yerde açılmaz. Açıkken, denetiminin yer değiştirdiği her karede yeniden yerleştirilir: pencerenin boyutu değişir, sayfa ya da denetimin içinde olduğu bir kutu kaydırılır, üstündeki düzen kayar. Kendi kaydırılması hiçbir şeyi yerleştirmez ve kesilmiş bir liste kaydırıldığı yeri korur.",
+    "ru": "<1>До показа и пока открыт.</1> Он размещается при каждом открытии, до того как его увидят, поэтому никогда не открывается не там. Пока он открыт, он размещается снова в каждом кадре, где его элемент управления сдвинулся: меняется размер окна, прокручивается страница или блок, в котором находится элемент управления, смещается макет над ним. Его собственная прокрутка ничего не размещает, а обрезанный список сохраняет место, до которого его прокрутили.",
+    "zh": "<1>在显示之前，以及打开期间。</1>每次打开时，它都会在被看到之前定位，所以绝不会在错误的位置打开。打开期间，只要它的控件在某一帧移动了，就会重新定位：窗口大小改变、页面或控件所在的容器滚动、它上方的布局发生移位。它自身的滚动不会触发定位，被裁切的列表会保持滚动到的位置。",
+    "pt": "<1>Antes de aparecer, e enquanto está aberta.</1> Ela é posicionada cada vez que abre, antes de ser vista, então nunca abre no lugar errado. Aberta, é posicionada de novo em qualquer quadro em que o seu controle tenha se movido: a janela muda de tamanho, a página ou uma caixa em que o controle está rola, o layout acima dele se desloca. A sua própria rolagem não posiciona nada, e uma lista cortada mantém o ponto até onde foi rolada."
+  },
+  "<1>The window is what it is kept inside.</1> A box that clips what passes it (<2>overflow: hidden</2>) still clips a tooltip, a menu and a list, which sit beside their control in the page: give such a box the room. A calendar and a list of times are fixed to the window, above the page, and are not clipped.": {
+    "ja": "<1>収める範囲はウィンドウです。</1>はみ出したものを切り取るボックス（<2>overflow: hidden</2>）は、ページ内でコントロールの横に置かれるツールチップ、メニュー、リストをやはり切り取ります。そのようなボックスには余地を持たせてください。カレンダーと時刻のリストはページの上、ウィンドウに固定されるので、切り取られません。",
+    "tr": "<1>İçinde tutulduğu şey penceredir.</1> Dışına taşanı kırpan bir kutu (<2>overflow: hidden</2>), sayfada denetimlerinin yanında duran bir ipucu balonunu, bir menüyü ve bir listeyi yine kırpar: böyle bir kutuya yer verin. Bir takvim ve bir saat listesi sayfanın üstünde, pencereye sabitlenir ve kırpılmaz.",
+    "ru": "<1>Он удерживается именно внутри окна.</1> Блок, который обрезает то, что за него выходит (<2>overflow: hidden</2>), всё равно обрезает подсказку, меню и список, которые находятся на странице рядом со своим элементом управления: дайте такому блоку место. Календарь и список времени закреплены относительно окна, над страницей, и не обрезаются.",
+    "zh": "<1>它被限制在窗口之内。</1>会裁切越界内容的容器（<2>overflow: hidden</2>）仍然会裁切工具提示、菜单和列表，因为它们在页面中位于各自控件的旁边：请给这样的容器留出空间。日历和时间列表固定在窗口上，位于页面之上，不会被裁切。",
+    "pt": "<1>É dentro da janela que ela é mantida.</1> Uma caixa que corta o que passa dela (<2>overflow: hidden</2>) ainda corta um tooltip, um menu e uma lista, que ficam ao lado do seu controle na página: dê espaço a uma caixa assim. Um calendário e uma lista de horários ficam fixos na janela, acima da página, e não são cortados."
+  },
+  "Part": {
+    "ja": "部分",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部分",
+    "pt": "Parte"
+  },
+  "Gap": {
+    "ja": "間隔",
+    "tr": "Aralık",
+    "ru": "Зазор",
+    "zh": "间距",
+    "pt": "Vão"
+  },
+  "Opens": {
+    "ja": "開く",
+    "tr": "Açılır",
+    "ru": "Открывается",
+    "zh": "打开",
+    "pt": "Abre"
+  },
+  "Lines up with": {
+    "ja": "そろえる位置",
+    "tr": "Hizalandığı yer",
+    "ru": "Выравнивается по",
+    "zh": "对齐到",
+    "pt": "Alinha com"
+  },
+  "Cut to the room": {
+    "ja": "余地に合わせて切り詰め",
+    "tr": "Yere göre kesilir",
+    "ru": "Обрезается по месту",
+    "zh": "按空间裁切",
+    "pt": "Cortada para o espaço"
+  },
+  "Notes": {
+    "ja": "備考",
+    "tr": "Notlar",
+    "ru": "Примечания",
+    "zh": "备注",
+    "pt": "Notas"
+  },
+  "under": {
+    "ja": "下",
+    "tr": "altında",
+    "ru": "снизу",
+    "zh": "下方",
+    "pt": "abaixo"
+  },
+  "its middle": {
+    "ja": "中央",
+    "tr": "ortası",
+    "ru": "середине",
+    "zh": "其中间",
+    "pt": "o meio"
+  },
+  "no": {
+    "ja": "いいえ",
+    "tr": "hayır",
+    "ru": "нет",
+    "zh": "否",
+    "pt": "não"
+  },
+  "The side and the edge are its placement and align props. A label has nothing to scroll to.": {
+    "ja": "側と端は、placement と align の prop で決まります。ラベルにはスクロールするものがありません。",
+    "tr": "Taraf ve kenar, placement ve align prop'larıdır. Bir etiketin kaydırılacak bir şeyi yoktur.",
+    "ru": "Сторона и край — это его prop placement и align. В подписи нечего прокручивать.",
+    "zh": "侧和边由它的 placement 与 align 这两个 prop 决定。标签没有可滚动的内容。",
+    "pt": "O lado e a borda são as suas props placement e align. Um rótulo não tem nada para rolar."
+  },
+  "its start edge": {
+    "ja": "開始側の端",
+    "tr": "başlangıç kenarı",
+    "ru": "начальному краю",
+    "zh": "其起始边",
+    "pt": "a borda inicial"
+  },
+  "yes": {
+    "ja": "はい",
+    "tr": "evet",
+    "ru": "да",
+    "zh": "是",
+    "pt": "sim"
+  },
+  "Its align prop picks the edge of the button.": {
+    "ja": "align prop がボタンのどの端にそろえるかを決めます。",
+    "tr": "align prop'u düğmenin kenarını seçer.",
+    "ru": "Его prop align выбирает край кнопки.",
+    "zh": "它的 align prop 决定对齐按钮的哪条边。",
+    "pt": "A sua prop align escolhe a borda do botão."
+  },
+  "A list wider than the window wraps its long options.": {
+    "ja": "ウィンドウより幅の広いリストは、長い選択肢を折り返します。",
+    "tr": "Pencereden geniş bir liste uzun seçeneklerini alt satıra geçirir.",
+    "ru": "Список шире окна переносит свои длинные варианты на новую строку.",
+    "zh": "比窗口更宽的列表会让长选项换行。",
+    "pt": "Uma lista mais larga que a janela quebra as suas opções longas."
+  },
+  "The calendar. Fixed to the window, so a scrolling pane does not clip it.": {
+    "ja": "カレンダーです。ウィンドウに固定されるので、スクロールするペインに切り取られません。",
+    "tr": "Takvim. Pencereye sabitlenir; bu yüzden kaydırılan bir bölme onu kırpmaz.",
+    "ru": "Календарь. Закреплён относительно окна, поэтому прокручиваемая область его не обрезает.",
+    "zh": "日历。固定在窗口上，所以滚动的窗格不会裁切它。",
+    "pt": "O calendário. Fixo na janela, então um painel com rolagem não o corta."
+  },
+  "The list of times, from 640 wide; under that it is in a Sheet. At least as wide as its field.": {
+    "ja": "時刻のリストです。幅 640 以上で使われ、それ未満では Sheet の中に入ります。少なくとも欄と同じ幅になります。",
+    "tr": "Saat listesi, 640 genişlikten itibaren; bunun altında bir Sheet içindedir. En az alanı kadar geniştir.",
+    "ru": "Список времени, от ширины 640; при меньшей ширине он находится в Sheet. Не уже своего поля.",
+    "zh": "时间列表，宽度从 640 起；小于它时放在 Sheet 中。至少与它的字段一样宽。",
+    "pt": "A lista de horários, a partir de 640 de largura; abaixo disso ela fica em um Sheet. Pelo menos tão larga quanto o seu campo."
+  },
+  "In <1>@nurvus/native</1> a Select's list, a Tooltip and a Heatmap's bubble keep the same rules with the same numbers, counted inside the screen's safe area. A DateField and a TimeField open in a Sheet there, so there is nothing to place. Each part's page has a Collisions example to try them.": {
+    "ja": "<1>@nurvus/native</1> では、Select のリスト、Tooltip、Heatmap の吹き出しが、画面のセーフエリアの内側で数えた同じ数値で、同じルールを守ります。DateField と TimeField はそこでは Sheet の中に開くので、配置するものはありません。各部品のページに、これらを試せる Collisions の例があります。",
+    "tr": "<1>@nurvus/native</1> içinde bir Select'in listesi, bir Tooltip ve bir Heatmap'in balonu, ekranın güvenli alanının içinde sayılan aynı sayılarla aynı kurallara uyar. Bir DateField ve bir TimeField orada bir Sheet içinde açılır; bu yüzden yerleştirilecek bir şey yoktur. Her parçanın sayfasında bunları denemek için bir Collisions örneği vardır.",
+    "ru": "В <1>@nurvus/native</1> список Select, Tooltip и подсказка Heatmap соблюдают те же правила с теми же числами, отсчитанными внутри безопасной области экрана. DateField и TimeField открываются там в Sheet, так что размещать нечего. На странице каждого элемента есть пример Collisions, чтобы их попробовать.",
+    "zh": "在 <1>@nurvus/native</1> 中，Select 的列表、Tooltip 和 Heatmap 的气泡遵守同样的规则和同样的数值，在屏幕的安全区域内计算。DateField 和 TimeField 在那里是在 Sheet 中打开的，所以没有需要定位的东西。每个部件的页面上都有一个 Collisions 示例可以试用。",
+    "pt": "Em <1>@nurvus/native</1>, a lista de um Select, um Tooltip e o balão de um Heatmap seguem as mesmas regras com os mesmos números, contados dentro da área segura da tela. Um DateField e um TimeField abrem em um Sheet ali, então não há nada a posicionar. A página de cada peça tem um exemplo Collisions para experimentá-las."
+  },
+  "Measurements": {
+    "ja": "寸法",
+    "tr": "Ölçüler",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Medidas"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por quê"
+  },
+  "0.18s, cubic-bezier(0.2, 0.8, 0.2, 1)": {
+    "ja": "0.18s, cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "tr": "0,18s, cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "ru": "0,18s, cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "zh": "0.18s, cubic-bezier(0.2, 0.8, 0.2, 1)",
+    "pt": "0,18s, cubic-bezier(0.2, 0.8, 0.2, 1)"
+  },
+  "Quick to start, soft to land. 0.15s reads as a snap over this distance.": {
+    "ja": "出だしは速く、着地はやわらかく。この距離では、0.15s だとパチンと切り替わったように見えます。",
+    "tr": "Hızlı başlar, yumuşak iner. 0,15s bu mesafede ani bir sıçrama gibi okunur.",
+    "ru": "Быстрый старт, мягкое приземление. На таком расстоянии 0,15s воспринимается как щелчок.",
+    "zh": "起步快，落定柔。在这个距离上，0.15s 看起来像是一下子跳过去。",
+    "pt": "Rápido para começar, suave para pousar. 0,15s parece um estalo nessa distância."
+  },
+  "Closes": {
+    "ja": "閉じる",
+    "tr": "Kapanır",
+    "ru": "Закрывается",
+    "zh": "关闭",
+    "pt": "Fecha"
+  },
+  "0.15s, ease-in": {
+    "ja": "0.15s, ease-in",
+    "tr": "0,15s, ease-in",
+    "ru": "0,15s, ease-in",
+    "zh": "0.15s, ease-in",
+    "pt": "0,15s, ease-in"
+  },
+  "Leaving is faster than arriving: nobody watches it go.": {
+    "ja": "去るほうが来るより速くします。消えるところを見ている人はいません。",
+    "tr": "Ayrılmak gelmekten hızlıdır: kimse gidişini izlemez.",
+    "ru": "Уход быстрее появления: никто не смотрит, как он исчезает.",
+    "zh": "离开比到来更快：没有人会看着它走。",
+    "pt": "Sair é mais rápido que chegar: ninguém fica olhando ele ir embora."
+  },
+  "From": {
+    "ja": "開始",
+    "tr": "Başlangıç",
+    "ru": "Откуда",
+    "zh": "起点",
+    "pt": "De"
+  },
+  "65% of its size, see-through": {
+    "ja": "サイズの 65%、透明",
+    "tr": "boyutunun %65 kadarı, saydam",
+    "ru": "65% своего размера, прозрачный",
+    "zh": "自身大小的 65%，透明",
+    "pt": "65% do seu tamanho, transparente"
+  },
+  "The same place it leaves to.": {
+    "ja": "去るときに向かうのと同じ場所です。",
+    "tr": "Ayrılırken gittiği yerle aynı.",
+    "ru": "То же место, куда он уходит.",
+    "zh": "也就是它离开时去往的地方。",
+    "pt": "O mesmo lugar para onde ele sai."
+  },
+  "Origin": {
+    "ja": "起点",
+    "tr": "Çıkış noktası",
+    "ru": "Исходная точка",
+    "zh": "原点",
+    "pt": "Origem"
+  },
+  "the corner nearest the button": {
+    "ja": "ボタンに最も近い角",
+    "tr": "düğmeye en yakın köşe",
+    "ru": "угол, ближайший к кнопке",
+    "zh": "最靠近按钮的角",
+    "pt": "o canto mais próximo do botão"
+  },
+  "top left by default; --nurvus-pop-origin for a panel of your own.": {
+    "ja": "既定は top left です。自作のパネルでは --nurvus-pop-origin を使います。",
+    "tr": "varsayılan olarak top left; kendi paneliniz için --nurvus-pop-origin.",
+    "ru": "по умолчанию top left; для собственной панели — --nurvus-pop-origin.",
+    "zh": "默认为 top left；你自己的面板使用 --nurvus-pop-origin。",
+    "pt": "top left por padrão; --nurvus-pop-origin para um painel seu."
+  },
+  "Motion": {
+    "ja": "モーション",
+    "tr": "Hareket",
+    "ru": "Анимация",
+    "zh": "动效",
+    "pt": "Movimento"
+  },
+  "<1>Reduced motion:</1> a Dropdown opens and closes at once; a panel with the classes fades without growing.": {
+    "ja": "<1>モーションを減らす設定：</1>Dropdown は一瞬で開閉します。クラスを付けたパネルは、大きくならずにフェードします。",
+    "tr": "<1>Azaltılmış hareket:</1> bir Dropdown bir anda açılır ve kapanır; sınıfları taşıyan bir panel büyümeden solar.",
+    "ru": "<1>Уменьшенное движение:</1> Dropdown открывается и закрывается сразу; панель с этими классами проявляется и исчезает без роста.",
+    "zh": "<1>减少动态效果：</1>Dropdown 立即打开和关闭；带有这些类的面板只淡入淡出，不放大。",
+    "pt": "<1>Movimento reduzido:</1> um Dropdown abre e fecha de uma vez; um painel com as classes esmaece sem crescer."
+  },
+  "How to Build It": {
+    "ja": "作り方",
+    "tr": "Nasıl Yapılır",
+    "ru": "Как это сделать",
+    "zh": "如何实现",
+    "pt": "Como Construir"
+  },
+  "<1>Dropdown</1> has it built in. For a popover or panel of your own: the class <2>nurvus-pop-in</2> when it is shown and <3>nurvus-pop-out</3> on its way out, with<4> --nurvus-pop-origin</4> set to the point nearest the button (<5>top right</5>,<6> 24px 100%</6>). Both are in <7>@nurvus/ui</7>'s CSS and read their numbers from the same file as the Dropdown.": {
+    "ja": "<1>Dropdown</1> には組み込まれています。自作のポップオーバーやパネルには、表示するときにクラス <2>nurvus-pop-in</2> を、消えていくときに <3>nurvus-pop-out</3> を付け、<4> --nurvus-pop-origin</4> をボタンに最も近い点（<5>top right</5>、<6> 24px 100%</6>）に設定します。どちらも <7>@nurvus/ui</7> の CSS に含まれ、Dropdown と同じファイルから数値を読みます。",
+    "tr": "<1>Dropdown</1>'da bu yerleşiktir. Kendi popover'ınız ya da paneliniz için: gösterildiğinde <2>nurvus-pop-in</2>, ayrılırken <3>nurvus-pop-out</3> sınıfı;<4> --nurvus-pop-origin</4> de düğmeye en yakın noktaya ayarlanır (<5>top right</5>,<6> 24px 100%</6>). İkisi de <7>@nurvus/ui</7>'ın CSS'indedir ve sayılarını Dropdown ile aynı dosyadan okur.",
+    "ru": "В <1>Dropdown</1> это встроено. Для собственного поповера или панели: класс <2>nurvus-pop-in</2>, когда он показан, и <3>nurvus-pop-out</3>, когда он уходит, а<4> --nurvus-pop-origin</4> задаётся как точка, ближайшая к кнопке (<5>top right</5>,<6> 24px 100%</6>). Оба находятся в CSS <7>@nurvus/ui</7> и читают свои числа из того же файла, что и Dropdown.",
+    "zh": "<1>Dropdown</1> 已内置这一效果。对于你自己的弹出框或面板：显示时使用类 <2>nurvus-pop-in</2>，离开时使用 <3>nurvus-pop-out</3>，并把<4> --nurvus-pop-origin</4> 设为最靠近按钮的点（<5>top right</5>、<6> 24px 100%</6>）。两者都在 <7>@nurvus/ui</7> 的 CSS 中，并与 Dropdown 从同一个文件读取数值。",
+    "pt": "O <1>Dropdown</1> já traz isso embutido. Para um popover ou painel seu: a classe <2>nurvus-pop-in</2> quando ele é mostrado e <3>nurvus-pop-out</3> quando está saindo, com<4> --nurvus-pop-origin</4> definido como o ponto mais próximo do botão (<5>top right</5>,<6> 24px 100%</6>). As duas estão no CSS de <7>@nurvus/ui</7> e leem os seus números do mesmo arquivo que o Dropdown."
+  },
+  "above": {
+    "ja": "上",
+    "tr": "üstünde",
+    "ru": "сверху",
+    "zh": "上方",
+    "pt": "acima"
+  },
+  "its end edge": {
+    "ja": "終了側の端",
+    "tr": "bitiş kenarı",
+    "ru": "конечному краю",
+    "zh": "其结束边",
+    "pt": "a borda final"
+  }
+}

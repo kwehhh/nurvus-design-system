@@ -395,7 +395,7 @@ export default function Example({ owner, index, code: original, respawn: respawn
           { hasCode && (
             <>
               <Tooltip content={ showCode ? t('Hide Code') : t('Show Code') } placement="top">
-                <Button className="dx-example-show" data-on={ showCode || undefined } type="ghost" size="small" icon="code" aria-label={ showCode ? t('Hide Code') : t('Show Code') } aria-expanded={ showCode } onClick={ () => setShowCode((s) => !s) } />
+                <Button className="dx-example-show" data-on={ showCode || undefined } type="ghost" size="small" icon="terminal" aria-label={ showCode ? t('Hide Code') : t('Show Code') } aria-expanded={ showCode } onClick={ () => setShowCode((s) => !s) } />
               </Tooltip>
               <Tooltip content={ besideOpen ? t('Close Code Beside') : t('Code Beside') } placement="top">
                 { /* NURVUS's own animated sidebar icon (NavToggle): its pane fills while the panel is open. */ }

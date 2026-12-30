@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button, Callout, Link, Text, TextField } from '@nurvus/ui';
 import { href } from '../router';
+import { tx } from '../i18n/T';
 import './SignIn.scss';
 
 // Foundations › Typography › In Practice: all the type sizes as they are used, on a sign-in card with every text
@@ -80,7 +81,7 @@ export default function TypographyInPractice() {
 
   const stop = (event) => event.preventDefault();
   return (
-    <figure className="ty-ip" data-wide={ wide } aria-label="A sign-in card with each of its texts labelled by size">
+    <figure className="ty-ip" data-wide={ wide } aria-label={ tx('A sign-in card with each of its texts labelled by size') }>
       <div className="ty-ip-stage" ref={ box }>
         <section className="sign-in-card ty-ip-card">
           <div className="sign-in-head">
@@ -110,7 +111,7 @@ export default function TypographyInPractice() {
             <span className="ty-ip-mark" aria-hidden={ wide ? undefined : 'true' } style={ { top: it.at } } data-n={ it.n }>
               { wide ? (
                 <>
-                  <span className="ty-ip-what">{ it.name } <span>{ it.how }</span></span>
+                  <span className="ty-ip-what">{ it.name } <span>{ tx(it.how) }</span></span>
                   <span className="ty-ip-px" data-role={ it.role || undefined }>{ `${it.size} on ${it.line} · ${it.weight} · ${it.says}` }</span>
                 </>
               ) : it.n }
@@ -122,7 +123,7 @@ export default function TypographyInPractice() {
         <ol className="ty-ip-list">
           { items.map((it) => (
             <li key={ it.n }>
-              <span className="ty-ip-what">{ it.name } <span>{ it.how }</span></span>
+              <span className="ty-ip-what">{ it.name } <span>{ tx(it.how) }</span></span>
               <span className="ty-ip-px" data-role={ it.role || undefined }>{ `${it.size} on ${it.line} · ${it.weight} · ${it.says}` }</span>
             </li>
           )) }

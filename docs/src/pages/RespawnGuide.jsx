@@ -4,6 +4,7 @@ import * as NurvusReact from '@nurvus/ui';
 import * as NurvusRespawn from '@nurvus/ui/respawn';
 import Example from '../examples/Example';
 import { href } from '../router';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './RespawnGuide.scss';
 
@@ -1228,7 +1229,7 @@ export function Demo({ name, about, code, heading = true }) {
   return (
     <section className="rg-demo" data-demo={ name }>
       { heading && <h3 className="rg-h3"><a href={ href('Respawn', name) }>{ name }</a></h3> }
-      <p>{ about }</p>
+      <p>{ tx(about) }</p>
       <div className="rg-frame">
         <div className="rg-preview" ref={ host } />
         { error && <pre className="dx-example-error" role="alert">{ error }</pre> }
@@ -1241,7 +1242,7 @@ export function Demo({ name, about, code, heading = true }) {
 function Step({ n, title, children }) {
   return (
     <section className="gd-step">
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">{ n }</span>{ title }</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">{ n }</span><T>{ title }</T></h2>
       { children }
     </section>
   );
@@ -1251,113 +1252,113 @@ function Step({ n, title, children }) {
 export default function RespawnGuide() {
   const { Table: ApiTable } = NurvusReact;
   const columns = [
-    { dataKey: 'name', title: 'Call', render: (value) => <code>{ value }(props)</code> },
-    { dataKey: 'returns', title: 'Returns', render: (value) => <code>{ value }</code> },
-    { dataKey: 'notes', title: 'Notes' },
+    { dataKey: 'name', title: tx('Call'), render: (value) => <code>{ value }(props)</code> },
+    { dataKey: 'returns', title: tx('Returns'), render: (value) => <code>{ value }</code> },
+    { dataKey: 'notes', title: tx('Notes') },
   ];
-  const api = DEMOS.map(({ name }) => ({ key: name, name, returns: RETURNS[name], notes: NOTES[name] || 'Rebuilt by update(changes).' }));
+  const api = DEMOS.map(({ name }) => ({ key: name, name, returns: RETURNS[name], notes: tx(NOTES[name] || 'Rebuilt by update(changes).') }));
   return (
     <div className="dx-page gd rg">
-      <h1 className="dx-page-title">Respawn</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title"><T>Respawn</T></h1>
+      <p className="dx-lede"><T>
         The NURVUS components and themes as plain DOM elements, for Respawn or any page without React. Every React
         component has a Respawn version with the same props and the same markup; each one also has its own page in the
         Respawn section of the menu.
-      </p>
+      </T></p>
 
       <Step n={ 1 } title="What It Is">
-        <p>
+        <p><T>
           Each component is a function. Give it the same props as the React component, and it returns a real element:
           {' '}<code>Button</code> returns a <code>&lt;button&gt;</code>, <code>Table</code> a <code>&lt;table&gt;</code>.
           You put the element on the page yourself. React is not needed.
-        </p>
-        <p>
+        </T></p>
+        <p><T>
           Respawn is a small DOM library. <code>Spawn</code> builds an element, <code>Mount</code> adds it to the page,
           and <code>Respawn</code> swaps one element for another. The components work with all three.
-        </p>
+        </T></p>
       </Step>
 
       <Step n={ 2 } title="Install">
-        <p>
+        <p><T>
           <strong>With a bundler</strong> (recommended): install from npm and import parts by name. Vite or webpack 5
           keeps only the parts you import, and the import brings their styles and the default theme, Apollo White.
           Nothing to set up, and a new NURVUS is a new version number.
-        </p>
+        </T></p>
         <Example owner="Guide" code={ INSTALL } mode="static" />
-        <p>
+        <p><T>
           <strong>No bundler?</strong> <code>nurvus-vendor</code> copies only your parts into your site:{' '}
           <code>dist/browser/</code> has each one as an ES module a browser loads as it is, with no import map (every
           import inside is a relative path). It copies the ones you name, with one <code>nurvus.css</code> for them,
           and prints the tags for the page. A visitor&apos;s saved theme comes back with <code>--theme-api</code>.
-        </p>
+        </T></p>
         <Example owner="Guide" code={ PIECES } mode="static" />
-        <p>Or add <code>dist/respawn.js</code>, one script with every part. It puts the same functions on <code>window.nurvusRespawn</code>.</p>
+        <p><T>Or add <code>dist/respawn.js</code>, one script with every part. It puts the same functions on <code>window.nurvusRespawn</code>.</T></p>
         <Example owner="Guide" code={ SCRIPT } mode="static" />
-        <p>
+        <p><T>
           Load the pieces or <code>respawn.js</code>, not both: two copies give two fields the same id. The sizes, and
           both ways to load only your parts drawn side by side (who picks the parts, and when):{' '}
           <a href={ href('Guides', 'Bundle size') }>Bundle Size</a>, under Respawn.
-        </p>
-        <p>
+        </T></p>
+        <p><T>
           The styles are also CSS files, for a page that links its CSS itself (for example, HTML made on a server with
           the same classes).
-        </p>
+        </T></p>
         <Example owner="Guide" code={ CSS_FILES } mode="static" />
         <Example owner="Guide" code={ CSS_LINKS } mode="static" />
       </Step>
 
       <Step n={ 3 } title="With Respawn">
-        <p>
+        <p><T>
           A component's element goes anywhere an element goes in Respawn: in the children of <code>Spawn</code>, and
           in <code>Mount</code> and <code>Respawn</code>.
-        </p>
+        </T></p>
         <Example owner="Guide" code={ WITH_RESPAWN } mode="static" />
-        <p>
+        <p><T>
           Props work as in <code>Spawn</code>: <code>events: {'{ click }'}</code> or <code>onClick</code> for
           listeners, a <code>style</code> object, and children as text, elements or nested props.
-        </p>
+        </T></p>
       </Step>
 
       <Step n={ 4 } title="Change an Element">
-        <p>
+        <p><T>
           Respawn changes a page by building a new element and swapping it in. Each component's element can do this
           itself: <code>update(changes)</code> builds it again with your changes (the other props stay), swaps it in and
           returns the new element. Keep what it returns.
-        </p>
+        </T></p>
         <Example owner="Guide" code={ UPDATE } mode="static" />
         <ul className="gd-list">
-          <li><strong>Menu</strong> changes in place: a chevron (or ← →) opens or closes its section, then calls <code>onToggle(id, open)</code>; with <code>kind: 'tree'</code>, a click (or Enter) marks that row active, then calls <code>onClick(event, path)</code>.</li>
-          <li><strong>Select</strong> changes in place: opening, moving and picking; a pick calls <code>onChange(value, option)</code>.</li>
-          <li><strong>FullPageModal</strong> changes in place: <code>update({'{ visible: true }'})</code> animates it in, <code>false</code> animates it out and hides it.</li>
-          <li><strong>HistoryList</strong> shows what you give it, like the React one. A click calls <code>onJump(step)</code>; you move the current step with <code>update({'{ index: step }'})</code>.</li>
+          <li><T><strong>Menu</strong> changes in place: a chevron (or ← →) opens or closes its section, then calls <code>onToggle(id, open)</code>; with <code>kind: 'tree'</code>, a click (or Enter) marks that row active, then calls <code>onClick(event, path)</code>.</T></li>
+          <li><T><strong>Select</strong> changes in place: opening, moving and picking; a pick calls <code>onChange(value, option)</code>.</T></li>
+          <li><T><strong>FullPageModal</strong> changes in place: <code>update({'{ visible: true }'})</code> animates it in, <code>false</code> animates it out and hides it.</T></li>
+          <li><T><strong>HistoryList</strong> shows what you give it, like the React one. A click calls <code>onJump(step)</code>; you move the current step with <code>update({'{ index: step }'})</code>.</T></li>
         </ul>
       </Step>
 
-      <h2 className="gd-h2">The Components</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>The Components</T></h2>
+      <p className="gd-p"><T>
         Every example runs on this page. In each one, <code>app</code> is the element it renders into, such as
         {' '}<code>document.getElementById('app')</code>. The props are the same as in React: each name links to the
         component's page.
-      </p>
+      </T></p>
       { DEMOS.map((demo) => <Demo key={ demo.name } { ...demo } />) }
 
-      <h2 className="gd-h2">Same Markup as React</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Same Markup as React</T></h2>
+      <p className="gd-p"><T>
         Each function makes the same tags, classes, data attributes and text as its React component. So the same CSS
         styles both, every theme applies the same way, and both can be on one page.
-      </p>
+      </T></p>
       <ul className="gd-list">
-        <li><strong>FullPageModal</strong> returns its element for you to mount. React puts it into <code>&lt;body&gt;</code> itself.</li>
-        <li><strong>HistoryList</strong> with no steps returns an empty, hidden list, so there is an element to update. React renders nothing.</li>
-        <li><strong>Menu</strong> with <code>kind: 'tree'</code> marks a clicked row active by itself, and <strong>Select</strong> keeps the value it was given or picked. In React, the app sets <code>activePath</code> and <code>value</code>.</li>
+        <li><T><strong>FullPageModal</strong> returns its element for you to mount. React puts it into <code>&lt;body&gt;</code> itself.</T></li>
+        <li><T><strong>HistoryList</strong> with no steps returns an empty, hidden list, so there is an element to update. React renders nothing.</T></li>
+        <li><T><strong>Menu</strong> with <code>kind: 'tree'</code> marks a clicked row active by itself, and <strong>Select</strong> keeps the value it was given or picked. In React, the app sets <code>activePath</code> and <code>value</code>.</T></li>
       </ul>
 
-      <h2 className="gd-h2">The API</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>The API</T></h2>
+      <p className="gd-p"><T>
         Also exported: <code>spawn(props)</code>, which builds an element from the same props as Respawn&apos;s <code>Spawn</code>,
         and the theme API from <a href={ href('Themes', 'Applying a theme') }>Applying a theme</a> (<code>setTheme</code>,
         {' '}<code>initTheme</code>, <code>currentTheme</code>, <code>themes</code>…).
-      </p>
+      </T></p>
       <div className="rg-scroll">
         <ApiTable className="gd-api rg-api" columns={ columns } data={ api } />
       </div>

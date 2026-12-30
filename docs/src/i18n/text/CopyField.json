@@ -1,0 +1,220 @@
+{
+  "@page": "Patterns/Copy field",
+  "A value people take away, a link to send, a code, an address, sits in a read-only field with the copy button inside its right end. One look for every copy in every app, so nobody has to find the button twice.": {
+    "ja": "持ち出すための値、たとえば送るリンク、コード、アドレスは、読み取り専用の欄に置き、その右端の内側にコピーボタンを付けます。どのアプリのどのコピーも同じ見た目なので、ボタンを二度探す人はいません。",
+    "tr": "İnsanların alıp götürdüğü bir değer, gönderilecek bir bağlantı, bir kod, bir adres, salt okunur bir alanda durur; kopyalama düğmesi alanın sağ ucunun içindedir. Her uygulamadaki her kopyalama için tek bir görünüm, böylece kimse düğmeyi ikinci kez aramak zorunda kalmaz.",
+    "ru": "Значение, которое люди забирают с собой — ссылка для отправки, код, адрес, — находится в поле только для чтения с кнопкой копирования внутри его правого края. Один вид для каждого копирования в каждом приложении, чтобы никому не пришлось искать кнопку дважды.",
+    "zh": "人们要带走的值——要发送的链接、代码、地址——放在一个只读字段里，复制按钮位于字段右端内侧。每个应用中的每处复制都是同一个样子，所以没有人需要找第二次按钮。",
+    "pt": "Um valor que as pessoas levam embora, um link para enviar, um código, um endereço, fica em um campo somente leitura com o botão de copiar dentro da sua ponta direita. Uma só aparência para toda cópia em todo app, para ninguém ter de procurar o botão duas vezes."
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "The Rules": {
+    "ja": "ルール",
+    "tr": "Kurallar",
+    "ru": "Правила",
+    "zh": "规则",
+    "pt": "As Regras"
+  },
+  "<1>The button is inside the field.</1> The value and the way to take it are one thing. A button beside the field is a second control, and on a phone it wraps under it.": {
+    "ja": "<1>ボタンは欄の内側にあります。</1>値と、それを持ち出す手段は 1 つのものです。欄の横にあるボタンは 2 つ目のコントロールになり、スマートフォンでは欄の下に折り返されます。",
+    "tr": "<1>Düğme alanın içindedir.</1> Değer ile onu almanın yolu tek bir şeydir. Alanın yanındaki bir düğme ikinci bir denetimdir ve telefonda alanın altına kayar.",
+    "ru": "<1>Кнопка находится внутри поля.</1> Значение и способ его забрать — одно целое. Кнопка рядом с полем — это второй элемент управления, и на телефоне она переносится под него.",
+    "zh": "<1>按钮在字段内部。</1>值和取走它的方式是一体的。字段旁边的按钮是第二个控件，在手机上还会换行到字段下方。",
+    "pt": "<1>O botão fica dentro do campo.</1> O valor e o jeito de levá-lo são uma coisa só. Um botão ao lado do campo é um segundo controle, e em um celular ele quebra para baixo do campo."
+  },
+  "<1>One press copies all of it</1>, however much of it shows. A long link is cut at the button, never under it.": {
+    "ja": "<1>1 回押すだけで全体をコピーします</1>。表示されているのがどれだけであっても同じです。長いリンクはボタンの手前で切られ、ボタンの下に入り込むことはありません。",
+    "tr": "<1>Tek bir basış tamamını kopyalar</1>, ne kadarı görünüyor olursa olsun. Uzun bir bağlantı düğmede kesilir, asla düğmenin altında kalmaz.",
+    "ru": "<1>Одно нажатие копирует всё целиком</1>, сколько бы ни было видно. Длинная ссылка обрезается у кнопки и никогда не уходит под неё.",
+    "zh": "<1>按一次就复制全部内容</1>，无论显示出来多少。长链接在按钮处截断，绝不会延伸到按钮下面。",
+    "pt": "<1>Um toque copia tudo</1>, não importa quanto esteja à vista. Um link longo é cortado no botão, nunca embaixo dele."
+  },
+  "<1>It says it worked, where the press was.</1> The icon turns to a check and the name to Copied for 1.5s. A toast as well is for the app to choose (<2>onCopy</2>), not instead.": {
+    "ja": "<1>成功したことを、押した場所で伝えます。</1>アイコンはチェックに、名前は Copied に、1.5s の間変わります。加えてトーストを出すかどうかはアプリが決めること（<2>onCopy</2>）で、代わりにはなりません。",
+    "tr": "<1>İşe yaradığını, basılan yerde söyler.</1> Simge 1,5s boyunca onay işaretine, ad da Copied'e döner. Ayrıca bir toast göstermek uygulamanın seçimidir (<2>onCopy</2>), bunun yerine geçmez.",
+    "ru": "<1>Сообщает, что всё получилось, там, где было нажатие.</1> Значок превращается в галочку, а название — в Copied на 1,5s. Показывать ли ещё и тост, решает приложение (<2>onCopy</2>), но не вместо этого.",
+    "zh": "<1>在按下的位置告诉你它成功了。</1>图标变为对勾，名称变为 Copied，持续 1.5s。是否再加一个 toast 由应用决定（<2>onCopy</2>），但不能代替它。",
+    "pt": "<1>Ele diz que deu certo, onde o toque aconteceu.</1> O ícone vira um visto e o nome vira Copied por 1,5s. Um toast além disso é escolha do app (<2>onCopy</2>), não um substituto."
+  },
+  "<1>The button's name says what it copies</1> when a page has more than one: Copy the Link, Copy the Code. The name is its tooltip.": {
+    "ja": "<1>ボタンの名前は何をコピーするかを伝えます</1>。ページに 2 つ以上あるときは、Copy the Link、Copy the Code のようにします。この名前がボタンのツールチップになります。",
+    "tr": "<1>Düğmenin adı neyi kopyaladığını söyler</1>, sayfada birden fazla olduğunda: Copy the Link, Copy the Code. Ad, düğmenin ipucu balonudur.",
+    "ru": "<1>Название кнопки говорит, что она копирует</1>, когда на странице их больше одной: Copy the Link, Copy the Code. Это название и есть её подсказка.",
+    "zh": "<1>按钮的名称说明它复制什么</1>，当页面上不止一个时：Copy the Link、Copy the Code。这个名称就是它的工具提示。",
+    "pt": "<1>O nome do botão diz o que ele copia</1> quando a página tem mais de um: Copy the Link, Copy the Code. O nome é o seu tooltip."
+  },
+  "<1>The hint says who can use it</1>, in a whole sentence: “Anyone with the link can view this note.” Not in a tooltip, where a phone never shows it.": {
+    "ja": "<1>ヒントは誰が使えるかを伝えます</1>。完全な文で書きます：“Anyone with the link can view this note.” ツールチップには入れません。スマートフォンでは表示されないからです。",
+    "tr": "<1>İpucu, onu kimin kullanabileceğini söyler</1>, tam bir cümleyle: “Anyone with the link can view this note.” Bir ipucu balonunda değil; telefon onu hiç göstermez.",
+    "ru": "<1>Пояснение говорит, кто может этим пользоваться</1>, целым предложением: “Anyone with the link can view this note.” Не в подсказке: на телефоне она никогда не показывается.",
+    "zh": "<1>提示文字说明谁可以使用它</1>，用完整的句子：“Anyone with the link can view this note.” 不要放在工具提示里，手机上永远不会显示它。",
+    "pt": "<1>A dica diz quem pode usá-lo</1>, em uma frase inteira: “Anyone with the link can view this note.” Não em um tooltip, que um celular nunca mostra."
+  },
+  "<1>Read-only, not disabled.</1> The text keeps its color, can be selected by hand, and is in the Tab order.": {
+    "ja": "<1>読み取り専用であり、無効ではありません。</1>文字は色を保ち、手で選択でき、Tab の順序にも含まれます。",
+    "tr": "<1>Salt okunur, devre dışı değil.</1> Metin rengini korur, elle seçilebilir ve Tab sırasındadır.",
+    "ru": "<1>Только для чтения, а не отключено.</1> Текст сохраняет свой цвет, его можно выделить вручную, и он входит в порядок перехода по Tab.",
+    "zh": "<1>只读，而不是禁用。</1>文字保持原有颜色，可以手动选中，并且在 Tab 顺序中。",
+    "pt": "<1>Somente leitura, não desativado.</1> O texto mantém a sua cor, pode ser selecionado à mão e está na ordem do Tab."
+  },
+  "When Not To": {
+    "ja": "使わない場面",
+    "tr": "Ne Zaman Kullanılmaz",
+    "ru": "Когда не использовать",
+    "zh": "何时不用",
+    "pt": "Quando Não Usar"
+  },
+  "<1>A value people change.</1> That is a <2>TextField</2>.": {
+    "ja": "<1>人が変更する値。</1>それは <2>TextField</2> です。",
+    "tr": "<1>İnsanların değiştirdiği bir değer.</1> O bir <2>TextField</2>'dır.",
+    "ru": "<1>Значение, которое люди меняют.</1> Это <2>TextField</2>.",
+    "zh": "<1>人们会修改的值。</1>那是 <2>TextField</2>。",
+    "pt": "<1>Um valor que as pessoas alteram.</1> Isso é um <2>TextField</2>."
+  },
+  "<1>Words in a sentence</1> (an order number in a line of text). A small ghost Button with the copy icon after them.": {
+    "ja": "<1>文の中の言葉</1>（1 行のテキストの中にある注文番号など）。その後ろに、コピーアイコンの付いた小さな ghost の Button を置きます。",
+    "tr": "<1>Bir cümlenin içindeki sözcükler</1> (bir metin satırındaki sipariş numarası). Arkalarına, kopyalama simgeli küçük bir ghost Button.",
+    "ru": "<1>Слова в предложении</1> (номер заказа в строке текста). После них — маленький ghost Button со значком копирования.",
+    "zh": "<1>句子中的文字</1>（一行文本里的订单号）。在它们后面放一个带复制图标的小号 ghost Button。",
+    "pt": "<1>Palavras em uma frase</1> (um número de pedido em uma linha de texto). Um Button ghost pequeno com o ícone de copiar depois delas."
+  },
+  "<1>A secret shown once.</1> Say so beside it, and do not put it in a link.": {
+    "ja": "<1>一度だけ表示する秘密の値。</1>そのことを横に書き、リンクには入れないでください。",
+    "tr": "<1>Bir kez gösterilen bir sır.</1> Bunu yanında söyleyin ve onu bir bağlantıya koymayın.",
+    "ru": "<1>Секрет, который показывается один раз.</1> Скажите об этом рядом и не помещайте его в ссылку.",
+    "zh": "<1>只显示一次的机密。</1>在旁边说明这一点，并且不要把它放进链接里。",
+    "pt": "<1>Um segredo mostrado uma única vez.</1> Diga isso ao lado dele, e não o coloque em um link."
+  },
+  "Measurements": {
+    "ja": "寸法",
+    "tr": "Ölçüler",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Medidas"
+  },
+  "Part": {
+    "ja": "部分",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部分",
+    "pt": "Parte"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por quê"
+  },
+  "Field": {
+    "ja": "欄",
+    "tr": "Alan",
+    "ru": "Поле",
+    "zh": "字段",
+    "pt": "Campo"
+  },
+  "32, 40 or 48 tall": {
+    "ja": "高さ 32、40 または 48",
+    "tr": "32, 40 ya da 48 yükseklik",
+    "ru": "Высота 32, 40 или 48",
+    "zh": "高 32、40 或 48",
+    "pt": "32, 40 ou 48 de altura"
+  },
+  "A TextField’s sizes: match the button beside it.": {
+    "ja": "TextField のサイズです。横にあるボタンに合わせます。",
+    "tr": "Bir TextField'ın boyutları: yanındaki düğmeye uydurun.",
+    "ru": "Размеры TextField: подберите под кнопку рядом.",
+    "zh": "TextField 的尺寸：与旁边的按钮保持一致。",
+    "pt": "Os tamanhos de um TextField: combine com o botão ao lado."
+  },
+  "Button": {
+    "ja": "ボタン",
+    "tr": "Düğme",
+    "ru": "Кнопка",
+    "zh": "按钮",
+    "pt": "Botão"
+  },
+  "inside the right end": {
+    "ja": "右端の内側",
+    "tr": "sağ ucun içinde",
+    "ru": "внутри правого края",
+    "zh": "右端内侧",
+    "pt": "dentro da ponta direita"
+  },
+  "A TextField’s action: an icon of 16 in a target of 24 or more.": {
+    "ja": "TextField の action です。24 以上のターゲットの中に 16 のアイコンを置きます。",
+    "tr": "Bir TextField'ın action'ı: 24 ya da daha büyük bir hedefin içinde 16'lık bir simge.",
+    "ru": "Это action у TextField: значок 16 в области нажатия 24 или больше.",
+    "zh": "TextField 的 action：16 的图标，放在 24 或更大的点击区域内。",
+    "pt": "A action de um TextField: um ícone de 16 em um alvo de 24 ou mais."
+  },
+  "Copied": {
+    "ja": "Copied",
+    "tr": "Copied",
+    "ru": "Copied",
+    "zh": "Copied",
+    "pt": "Copied"
+  },
+  "1.5s": {
+    "ja": "1.5s",
+    "tr": "1,5s",
+    "ru": "1,5s",
+    "zh": "1.5s",
+    "pt": "1,5s"
+  },
+  "Seen on a glance back from where the link is pasted; gone before a second copy.": {
+    "ja": "リンクを貼り付けた先からちらりと目を戻したときに見え、2 回目のコピーの前には消えています。",
+    "tr": "Bağlantının yapıştırıldığı yerden geriye bir bakışta görülür; ikinci bir kopyalamadan önce gitmiş olur.",
+    "ru": "Заметно, если бросить взгляд назад оттуда, куда вставлена ссылка; исчезает до второго копирования.",
+    "zh": "从粘贴链接的地方回头一瞥就能看到；在第二次复制之前已经消失。",
+    "pt": "Visto em uma olhada de volta de onde o link foi colado; some antes de uma segunda cópia."
+  },
+  "Motion": {
+    "ja": "モーション",
+    "tr": "Hareket",
+    "ru": "Анимация",
+    "zh": "动效",
+    "pt": "Movimento"
+  },
+  "none": {
+    "ja": "なし",
+    "tr": "yok",
+    "ru": "нет",
+    "zh": "无",
+    "pt": "nenhum"
+  },
+  "The icon and the name change; nothing slides or fades.": {
+    "ja": "アイコンと名前が変わります。何もスライドせず、フェードもしません。",
+    "tr": "Simge ve ad değişir; hiçbir şey kaymaz ya da solmaz.",
+    "ru": "Меняются значок и название; ничего не сдвигается и не растворяется.",
+    "zh": "图标和名称会变化；没有任何滑动或淡化。",
+    "pt": "O ícone e o nome mudam; nada desliza nem esmaece."
+  },
+  "How to Build It": {
+    "ja": "作り方",
+    "tr": "Nasıl Yapılır",
+    "ru": "Как это сделать",
+    "zh": "如何实现",
+    "pt": "Como Construir"
+  },
+  "<1>CopyField</1>, in React and Respawn. It is a TextField with<2> readOnly</2> and an <3>action</3>, and <4>copyText</4> puts the text on the clipboard (on plain http too).": {
+    "ja": "React と Respawn の <1>CopyField</1> です。<2> readOnly</2> と <3>action</3> を持つ TextField で、<4>copyText</4> がテキストをクリップボードに入れます（暗号化のない http でも動きます）。",
+    "tr": "React ve Respawn'da <1>CopyField</1>. Bu,<2> readOnly</2> ve bir <3>action</3> taşıyan bir TextField'dır; <4>copyText</4> metni panoya koyar (düz http üzerinde de).",
+    "ru": "<1>CopyField</1>, в React и Respawn. Это TextField с<2> readOnly</2> и <3>action</3>, а <4>copyText</4> помещает текст в буфер обмена (и по обычному http тоже).",
+    "zh": "React 和 Respawn 中的 <1>CopyField</1>。它是一个带有<2> readOnly</2> 和 <3>action</3> 的 TextField，<4>copyText</4> 把文本放入剪贴板（在普通 http 下也可以）。",
+    "pt": "<1>CopyField</1>, em React e Respawn. É um TextField com<2> readOnly</2> e uma <3>action</3>, e <4>copyText</4> coloca o texto na área de transferência (em http simples também)."
+  }
+}

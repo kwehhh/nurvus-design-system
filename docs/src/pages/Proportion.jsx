@@ -1,6 +1,8 @@
 import React from 'react';
 import { Callout } from '@nurvus/ui';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 // The real tokens, so every number below is computed, never typed: the spacing steps, the type roles, Button's heights.
 import vars from '../../../tools/vars.json';
 import typeTokens from '../../../src/styles/type.json';
@@ -95,26 +97,26 @@ export default function Proportion() {
   const golden = Array.from({ length: 8 }, (_, i) => 4 * PHI ** i).map((x) => ({ x, g: near4(x) }));
   return (
     <div className="dx-page gd pr">
-      <h1 className="dx-page-title">Proportion</h1>
-      <p className="pr-kicker">The Grid. A digital frontier.</p>
-      <p className="pr-kicker-line">
+      <h1 className="dx-page-title">{ t('Proportion') }</h1>
+      <p className="pr-kicker"><T>The Grid. A digital frontier.</T></p>
+      <p className="pr-kicker-line"><T>
         Picture every button, row and card as traffic on one highway, all in the same lanes. The lanes are 8px wide.
         This page is the map.
-      </p>
-      <p className="dx-lede">
+      </T></p>
+      <p className="dx-lede"><T>
         How big things are next to each other. The <a href={ href('Foundations', 'Spacing') }>8px grid</a> sets every
         size; the golden ratio is a check on one kind of size, the height of a row that holds a line of text. Every
         number here is read from NURVUS&apos;s own tokens, and every drawing is to scale: 1px here is 1px of the design,
         at the default 16px text size.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span>The Golden Ratio</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span><T>The Golden Ratio</T></h2>
+      <p className="gd-p"><T>
         Split a line into two parts so that <strong>the whole is to the long part as the long part is to the short
         part</strong>. There is only one way to do it, and the ratio comes out at <strong>1.618…</strong>, called φ
         (phi). It is (1 + √5) ÷ 2, about { fix(PHI, 6) }. A box drawn on it tends to look balanced: neither squat nor
         stretched.
-      </p>
+      </T></p>
       <div className="pr-figs">
         <figure className="pr-fig pr-split-fig">
           <div className="pr-split">
@@ -122,23 +124,23 @@ export default function Proportion() {
             <div className="pr-split-b" style={ { width: `${100 / (PHI + 1)}%` } }>b = 1</div>
           </div>
           <div className="pr-whole" aria-hidden="true" />
-          <figcaption>a + b = 2.618, and 2.618 ÷ 1.618 = 1.618 ÷ 1 = 1.618.</figcaption>
+          <figcaption><T>a + b = 2.618, and 2.618 ÷ 1.618 = 1.618 ÷ 1 = 1.618.</T></figcaption>
         </figure>
         <figure className="pr-fig">
           <div className="pr-rect" style={ { width: `${100 * PHI}px` } }>
             <div className="pr-rect-square">100</div>
             <div className="pr-rect-rest">{ fix(100 * (PHI - 1)) }</div>
           </div>
-          <figcaption>A golden rectangle, 161.8 × 100. Take a square off it, and what is left (61.8 × 100) is golden again.</figcaption>
+          <figcaption><T>A golden rectangle, 161.8 × 100. Take a square off it, and what is left (61.8 × 100) is golden again.</T></figcaption>
         </figure>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>Fibonacci</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span><T>Fibonacci</T></h2>
+      <p className="gd-p"><T>
         Start with 1, 1 and keep adding the last two: 1, 1, 2, 3, 5, <strong>8, 13, 21, 34, 55</strong>. Divide each by
         the one before and the answer settles on 1.618. Two are NURVUS sizes already: 8 is the default gap, and 13 the
         compact text (code, Anchor&apos;s rows). 21 rounds to the 20 line, and 55 to the 56 control.
-      </p>
+      </T></p>
       <figure className="pr-fig">
         <div className="pr-fib">
           { FIB.map((n) => (
@@ -155,92 +157,92 @@ export default function Proportion() {
             )) }
           </tbody>
         </table>
-        <figcaption>Each square drawn at its size in px.</figcaption>
+        <figcaption><T>Each square drawn at its size in px.</T></figcaption>
       </figure>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>How a Height Is Worked Out</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span><T>How a Height Is Worked Out</T></h2>
+      <p className="gd-p"><T>
         <strong>From the line height</strong> of the text the row holds: not the font size, not the width.{ ' ' }
         <strong>Multiply it by 1.618, then take the nearest half step of the grid (a multiple of 4).</strong> The shaded band is the line;
         the box around it is the row.
-      </p>
+      </T></p>
       <figure className="pr-fig">
         <div className="pr-worked">
           { WORKED.map(({ from, label, lands }) => (
             <div key={ from } className="pr-worked-item">
               <div className="pr-worked-row" style={ { height: near4(from * PHI) } }>
-                <span className="pr-worked-line" style={ { height: from } }>{ label }</span>
+                <span className="pr-worked-line" style={ { height: from } }>{ tx(label) }</span>
               </div>
-              <p><strong>{ from } × 1.618 = { fix(from * PHI) } → { near4(from * PHI) }</strong><span>{ lands }</span></p>
+              <p><strong>{ from } × 1.618 = { fix(from * PHI) } → { near4(from * PHI) }</strong><span>{ tx(lands) }</span></p>
             </div>
           )) }
         </div>
-        <figcaption>Drawn to scale. Small and medium are NURVUS&apos;s Button heights (32 and 40), which is why these rows sit well beside a page&apos;s buttons.</figcaption>
+        <figcaption><T>Drawn to scale. Small and medium are NURVUS&apos;s Button heights (32 and 40), which is why these rows sit well beside a page&apos;s buttons.</T></figcaption>
       </figure>
-      <p className="gd-note">
+      <p className="gd-note"><T>
         <strong>32 is the 20 line × 1.618, so it fits the golden ratio</strong>. An{ ' ' }
         <a href={ href('Components', 'Anchor') }>Anchor</a> row is drawn 28 (its 20 line and 4 above and below), close
         together for a mouse; 32 is its golden height. Where a finger uses it, draw 40 and reach 44, as a medium Button
         does: 40 is the golden height of the 24 line, and twice the 20. Every part&apos;s height as drawn, and the padding
         it leaves: <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>What Each Height Gives a Finger</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span><T>What Each Height Gives a Finger</T></h2>
+      <p className="gd-p"><T>
         A finger needs <strong>{ FINGER }</strong> (Button&apos;s <code>fingerTarget</code>). A row&apos;s target can
         reach past what is drawn into the space around it, but not into the next row: with rows 4 apart, it gets 2 more
         above and 2 below. The bar beside each row is what a finger can hit: green reaches { FINGER }, red does not.
-      </p>
+      </T></p>
       <div className="pr-fingers">
         { FINGERS.map(({ h, gap, title, note }) => {
           const reach = h + gap;
           return (
             <figure key={ h } className="pr-finger">
-              <figcaption><strong>{ title }</strong></figcaption>
+              <figcaption><strong>{ tx(title) }</strong></figcaption>
               <div className="pr-finger-rows" style={ { gap } }>
                 { [1, 2, 3].map((r) => (
                   <div key={ r } className="pr-finger-row" style={ { height: h } }>
-                    <span>Row { r } · { h }</span>
+                    <span>{ tx('Row') } { r } · { h }</span>
                     <i className={ reach >= FINGER ? 'pr-reach pr-reach-ok' : 'pr-reach pr-reach-short' } style={ { height: reach, top: -gap / 2 - 1 } } aria-hidden="true" />
                   </div>
                 )) }
               </div>
-              <p>Reaches <strong>{ reach }</strong>. { note }</p>
+              <p><T>Reaches <strong>{ reach }</strong>.</T> { tx(note) }</p>
             </figure>
           );
         }) }
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>Can We Keep the 4px Grid?</h2>
-      <Callout tone="success" title="Yes: keep the 8px grid, and use φ as a check">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span><T>Can We Keep the 4px Grid?</T></h2>
+      <Callout tone="success" title={ tx('Yes: keep the 8px grid, and use φ as a check') }><T>
         Every size stays on the 8px grid and its 4px half steps. φ is a test for one kind of size, a row or a control
         against the line it holds (line × 1.618, then the nearest 4), not a new grid: spacing and type keep their own
         ratios, below.
-      </Callout>
-      <p className="gd-p">
+      </T></Callout>
+      <p className="gd-p"><T>
         Can φ have a place in NURVUS&apos;s spacing and sizing on the 4px system, or does the system need to change?
         Three things answer it, each read from the tokens.
-      </p>
+      </T></p>
 
-      <h3 className="gd-h3">The Golden Heights on the Grid</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>The Golden Heights on the Grid</T></h3>
+      <p className="gd-p"><T>
         Rounding to a step of 4 moves a height by 2 at most. Every golden height here stays within 5% of φ after it is
         rounded, closer than the eye can tell, so the grid costs the golden ratio nothing where it is used.
-      </p>
+      </T></p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>From</th><th>× 1.618</th><th>Nearest 4</th><th>Off by</th><th>Height ÷ line</th><th>Where it lands</th></tr></thead>
+          <thead><tr><th>{ tx('From') }</th><th>× 1.618</th><th>{ tx('Nearest 4') }</th><th>{ tx('Off by') }</th><th>{ tx('Height ÷ line') }</th><th>{ tx('Where it lands') }</th></tr></thead>
           <tbody>
             { ROUNDED.map(({ from, what, lands }) => {
               const exact = from * PHI; const g = near4(exact);
               return (
                 <tr key={ from }>
-                  <td><strong>{ what }</strong></td>
+                  <td><strong>{ tx(what) }</strong></td>
                   <td className="gd-value">{ fix(exact, 2) }</td>
                   <td className="gd-value">{ g }</td>
                   <td className="gd-value">{ signed(g - exact, 2) } ({ signed(((g - exact) / exact) * 100) }%)</td>
                   <td className="gd-value">{ fix(g / from, 3) }</td>
-                  <td className="gd-use">{ lands }</td>
+                  <td className="gd-use">{ tx(lands) }</td>
                 </tr>
               );
             }) }
@@ -248,37 +250,37 @@ export default function Proportion() {
         </table>
       </div>
 
-      <h3 className="gd-h3">The Spacing Scale&apos;s Own Ratio</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>The Spacing Scale&apos;s Own Ratio</T></h3>
+      <p className="gd-p"><T>
         From 8 up, the steps go <strong>× 1.5, then × 1.333</strong>, by turns: a perfect fifth and then a perfect
         fourth, which together make an octave, so <strong>every second step doubles</strong> (8, 16, 32, 64; 12, 24,
         48). Each in-between step is the middle of its two neighbours. Over the { from8.length - 1 } steps from{ ' ' }
         { from8[0] } to { from8[from8.length - 1] } the scale grows { from8[from8.length - 1] / from8[0] } times, so a step
         averages <strong>{ fix(avg, 3) }</strong>: √2, the ratio of A4 paper. Below 8 it halves: 4, then 2.
-      </p>
+      </T></p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers pr-steps">
-          <thead><tr><th>Step</th><th>Drawn</th><th>× the step before</th></tr></thead>
+          <thead><tr><th>{ tx('Step') }</th><th>{ tx('Drawn') }</th><th>{ tx('× the step before') }</th></tr></thead>
           <tbody>
             { ratios.map(({ n, r }) => (
               <tr key={ n }>
                 <td className="gd-value"><code>--space--{ n }</code></td>
                 <td><span className="gd-bar" style={ { width: n } } /></td>
-                <td className="gd-value">{ r ? `× ${fix(r, 3)}${named(r) ? ` (${named(r)})` : ''}` : '' }</td>
+                <td className="gd-value">{ r ? `× ${fix(r, 3)}${named(r) ? ` (${tx(named(r))})` : ''}` : '' }</td>
               </tr>
             )) }
           </tbody>
         </table>
       </div>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         A golden spacing scale, 4 × 1.618 again and again, would put the in-between steps somewhere else. On the grid
         it keeps 4, 8, 12 and 16, then goes 28, 44, 72, 116: it loses 24, 32, 48 and 64, the steps the tiers, the page frame
         and landing pages use, and &ldquo;each step out doubles&rdquo; with them. Its small steps are no longer golden
         once rounded (6.5 becomes 8).
-      </p>
+      </T></p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>4 × φ<sup>n</sup></th><th>Exactly</th><th>On the grid</th><th>Off by</th><th>NURVUS&apos;s step</th></tr></thead>
+          <thead><tr><th>4 × φ<sup>n</sup></th><th>{ tx('Exactly') }</th><th>{ tx('On the grid') }</th><th>{ tx('Off by') }</th><th><T>NURVUS&apos;s step</T></th></tr></thead>
           <tbody>
             { golden.map(({ x, g }, i) => (
               <tr key={ i }>
@@ -293,19 +295,19 @@ export default function Proportion() {
         </table>
       </div>
 
-      <h3 className="gd-h3">The Type Scale&apos;s Own Ratios</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>The Type Scale&apos;s Own Ratios</T></h3>
+      <p className="gd-p"><T>
         The sizes don&apos;t follow one ratio. The small ones step by about 1.1 (a minor or a major second), and body,
         title and display by about 1.37, between a perfect fourth (1.333) and √2. The lines go 20, 24, 28: steps of 4,
         the grid itself. Apart from display, a line is its size × 1.27 to 1.54; × φ would be looser than any of them, and 16 × 1.618 = 25.9
         would put body text off the grid.
-      </p>
+      </T></p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>Role</th><th>Size</th><th>Line</th><th>Line ÷ size</th><th>Size ÷ the one below</th></tr></thead>
+          <thead><tr><th>{ tx('Role') }</th><th>{ tx('Size') }</th><th>{ tx('Line') }</th><th>{ tx('Line ÷ size') }</th><th>{ tx('Size ÷ the one below') }</th></tr></thead>
           <tbody>
             { ROLES.map((r, i) => {
-              const size = r.sizes.join(' to ');
+              const size = r.sizes.join(` ${tx('to')} `);
               const below = i ? ROLES[i - 1].sizes[ROLES[i - 1].sizes.length - 1] : null;
               return (
                 <tr key={ r.role }>
@@ -313,7 +315,7 @@ export default function Proportion() {
                   <td className="gd-value">{ size }</td>
                   <td className="gd-value">{ r.line ?? `× ${r.ratio}` }</td>
                   <td className="gd-value">{ r.line ? fix(r.line / r.sizes[0], 2) : r.ratio }</td>
-                  <td className="gd-value">{ below ? r.sizes.map((s) => fix(s / below, 3)).join(' to ') : '' }</td>
+                  <td className="gd-value">{ below ? r.sizes.map((s) => fix(s / below, 3)).join(` ${tx('to')} `) : '' }</td>
                 </tr>
               );
             }) }
@@ -321,37 +323,37 @@ export default function Proportion() {
         </table>
       </div>
 
-      <h3 className="gd-h3">Where the Golden Ratio Fits, and Where It Does Not</h3>
+      <h3 className="gd-h3"><T>Where the Golden Ratio Fits, and Where It Does Not</T></h3>
       <ul className="gd-list">
-        <li><strong>It fits a row or a control for one line of text.</strong> Its height is the line × 1.618 at the nearest 4: 20 for 13 text, 32 for the 20 line, 40 for the 24, 44 for the 28. Use it as a check when a new row or control is drawn.</li>
-        <li><strong>It fits the compact text.</strong> 13 on a 20 line is 1.54, the nearest the grid gets to 13 × φ = 21.</li>
-        <li><strong>It does not fit spacing.</strong> Spacing doubles between tiers and takes the middle in between: √2 a step on average. A golden scale would lose the 24, 32, 48 and 64 the page is built on.</li>
-        <li><strong>It does not fit line heights or font sizes.</strong> Reading text wants its line 1.4 to 1.55 times its size, and the sizes step by smaller ratios, so there is room for a 14 caption and a 22 title.</li>
-        <li><strong>It does not fit the control heights as a series.</strong> 24, 32, 40, 48, 56 go up by 8, the rhythm: one control is not 1.618 times the next.</li>
+        <li><T><strong>It fits a row or a control for one line of text.</strong> Its height is the line × 1.618 at the nearest 4: 20 for 13 text, 32 for the 20 line, 40 for the 24, 44 for the 28. Use it as a check when a new row or control is drawn.</T></li>
+        <li><T><strong>It fits the compact text.</strong> 13 on a 20 line is 1.54, the nearest the grid gets to 13 × φ = 21.</T></li>
+        <li><T><strong>It does not fit spacing.</strong> Spacing doubles between tiers and takes the middle in between: √2 a step on average. A golden scale would lose the 24, 32, 48 and 64 the page is built on.</T></li>
+        <li><T><strong>It does not fit line heights or font sizes.</strong> Reading text wants its line 1.4 to 1.55 times its size, and the sizes step by smaller ratios, so there is room for a 14 caption and a 22 title.</T></li>
+        <li><T><strong>It does not fit the control heights as a series.</strong> 24, 32, 40, 48, 56 go up by 8, the rhythm: one control is not 1.618 times the next.</T></li>
       </ul>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">6</span>Other Ratios Worth Knowing</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">6</span><T>Other Ratios Worth Knowing</T></h2>
+      <p className="gd-p"><T>
         <strong>Modular type scales</strong> take one ratio and multiply by it again and again: from 16, a major third
         (1.25) gives 20, 25, 31. The names are musical intervals. NURVUS uses none of them as its scale, but some of its
         steps land on one:
-      </p>
+      </T></p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>Interval</th><th>Ratio</th><th>16 × it</th><th>In NURVUS</th></tr></thead>
+          <thead><tr><th>{ tx('Interval') }</th><th>{ tx('Ratio') }</th><th>{ tx('16 × it') }</th><th>{ tx('In NURVUS') }</th></tr></thead>
           <tbody>
             { INTERVALS.map(([name, r, nurvus]) => (
-              <tr key={ name }><td><strong>{ name }</strong></td><td className="gd-value">{ fix(r, 3) }</td><td className="gd-value">{ fix(16 * r) }</td><td className="gd-use">{ nurvus }</td></tr>
+              <tr key={ name }><td><strong>{ tx(name) }</strong></td><td className="gd-value">{ fix(r, 3) }</td><td className="gd-value">{ fix(16 * r) }</td><td className="gd-use">{ tx(nurvus) }</td></tr>
             )) }
           </tbody>
         </table>
       </div>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>Ratio</th><th>Value</th><th>What it is</th><th>In NURVUS</th></tr></thead>
+          <thead><tr><th>{ tx('Ratio') }</th><th>{ tx('Value') }</th><th>{ tx('What it is') }</th><th>{ tx('In NURVUS') }</th></tr></thead>
           <tbody>
             { OTHERS.map(([name, value, what, nurvus]) => (
-              <tr key={ name }><td><strong>{ name }</strong></td><td className="gd-value">{ value }</td><td className="gd-use">{ what }</td><td className="gd-use">{ nurvus }</td></tr>
+              <tr key={ name }><td><strong>{ tx(name) }</strong></td><td className="gd-value">{ value }</td><td className="gd-use">{ tx(what) }</td><td className="gd-use"><T>{ nurvus }</T></td></tr>
             )) }
           </tbody>
         </table>

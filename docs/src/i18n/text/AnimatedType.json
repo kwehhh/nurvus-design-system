@@ -1,0 +1,164 @@
+{
+  "@page": "Foundations/Animated type",
+  "Weight": {
+    "ja": "ウェイト",
+    "tr": "Kalınlık",
+    "ru": "Насыщенность",
+    "zh": "字重",
+    "pt": "Peso"
+  },
+  "Type can move. Five ways that work in every browser, in plain CSS and the theme's own colors, so they follow the theme like everything else. Each one stops for people who ask their system for less motion.": {
+    "ja": "文字は動かせます。どのブラウザでも動く 5 つの方法を紹介します。どれも素の CSS とテーマ自身の色で書かれているので、ほかのすべてと同じようにテーマに従います。システムでモーションを減らす設定にしている人には、どれも止まります。",
+    "tr": "Yazı hareket edebilir. Her tarayıcıda çalışan beş yol: hepsi yalın CSS ve temanın kendi renkleriyle, yani diğer her şey gibi temayı izler. Sisteminden daha az hareket isteyen kişiler için her biri durur.",
+    "ru": "Текст может двигаться. Пять способов, которые работают в любом браузере: на чистом CSS и в собственных цветах темы, так что они следуют за темой, как и всё остальное. Каждый останавливается для тех, кто просит у системы меньше движения.",
+    "zh": "文字可以动起来。这里有五种在所有浏览器中都能用的方法，全部使用纯 CSS 和主题自身的颜色，因此会像其他一切一样跟随主题。对于在系统中要求减少动效的人，每一种都会停止。",
+    "pt": "O texto pode se mover. Cinco maneiras que funcionam em todos os navegadores, em CSS puro e com as cores do próprio tema, de modo que acompanham o tema como todo o resto. Cada uma para para quem pede menos movimento ao sistema."
+  },
+  "Anything here that moves for more than five seconds can be paused (WCAG 2.2.2).": {
+    "ja": "ここで 5 秒より長く動くものは、すべて一時停止できます（WCAG 2.2.2）。",
+    "tr": "Burada beş saniyeden uzun hareket eden her şey duraklatılabilir (WCAG 2.2.2).",
+    "ru": "Всё, что движется здесь дольше пяти секунд, можно приостановить (WCAG 2.2.2).",
+    "zh": "这里凡是持续运动超过五秒的内容都可以暂停（WCAG 2.2.2）。",
+    "pt": "Tudo aqui que se move por mais de cinco segundos pode ser pausado (WCAG 2.2.2)."
+  },
+  "1. Weight That Glides": {
+    "ja": "1. なめらかに変わるウェイト",
+    "tr": "1. Süzülen Kalınlık",
+    "ru": "1. Плавная насыщенность",
+    "zh": "1. 平滑变化的字重",
+    "pt": "1. Peso que Desliza"
+  },
+  "This site loads Inter as a variable font: one 48 KB file with every weight from 100 to 900 (the four fixed weights it replaced were 96 KB). With a variable font, weight is a number that can animate smoothly, not a jump between files.": {
+    "ja": "このサイトは Inter をバリアブルフォントとして読み込みます。100 から 900 までのすべてのウェイトが入った 48 KB のファイル 1 つです（置き換え前の固定ウェイト 4 つは 96 KB でした）。バリアブルフォントでは、ウェイトはファイルの切り替えではなく、なめらかにアニメーションできる数値です。",
+    "tr": "Bu site Inter'i değişken yazı tipi olarak yükler: 100'den 900'e her kalınlığı içeren 48 KB'lik tek bir dosya (yerini aldığı dört sabit kalınlık 96 KB'ti). Değişken yazı tipinde kalınlık, dosyalar arasında bir sıçrama değil, akıcı biçimde canlandırılabilen bir sayıdır.",
+    "ru": "Этот сайт загружает Inter как вариативный шрифт: один файл в 48 КБ со всеми значениями насыщенности от 100 до 900 (четыре фиксированных начертания, которые он заменил, занимали 96 КБ). В вариативном шрифте насыщенность — это число, которое можно плавно анимировать, а не скачок между файлами.",
+    "zh": "本站以可变字体的方式加载 Inter：一个 48 KB 的文件包含从 100 到 900 的所有字重（它所取代的四个固定字重共 96 KB）。使用可变字体时，字重是一个可以平滑动画的数值，而不是在文件之间跳转。",
+    "pt": "Este site carrega a Inter como fonte variável: um único arquivo de 48 KB com todos os pesos de 100 a 900 (os quatro pesos fixos que ele substituiu somavam 96 KB). Com uma fonte variável, o peso é um número que pode ser animado suavemente, e não um salto entre arquivos."
+  },
+  "Breathe, Hover and a Slider": {
+    "ja": "呼吸、ホバー、スライダー",
+    "tr": "Nefes, Üzerine Gelme ve Bir Kaydırıcı",
+    "ru": "Дыхание, наведение и ползунок",
+    "zh": "呼吸、悬停与滑块",
+    "pt": "Respirar, Passar o Ponteiro e um Controle Deslizante"
+  },
+  "The word breathes between light and extra bold. Hover the links: their weight glides. The slider sets any weight in between.": {
+    "ja": "単語が細いウェイトと極太のウェイトの間で呼吸します。リンクにホバーすると、ウェイトがなめらかに変わります。スライダーではその間の任意のウェイトを設定できます。",
+    "tr": "Sözcük ince ile ekstra kalın arasında nefes alır. Bağlantıların üzerine gelin: kalınlıkları süzülerek değişir. Kaydırıcı aradaki herhangi bir kalınlığı ayarlar.",
+    "ru": "Слово «дышит» между светлым и сверхжирным начертанием. Наведите указатель на ссылки: их насыщенность меняется плавно. Ползунок задаёт любую насыщенность в этом диапазоне.",
+    "zh": "这个词在细体和特粗体之间呼吸。将指针悬停在链接上：它们的字重会平滑变化。滑块可以设置两者之间的任意字重。",
+    "pt": "A palavra respira entre leve e extranegrito. Passe o ponteiro sobre os links: o peso deles desliza. O controle deslizante define qualquer peso intermediário."
+  },
+  "2. Letter by Letter": {
+    "ja": "2. 一文字ずつ",
+    "tr": "2. Harf Harf",
+    "ru": "2. Буква за буквой",
+    "zh": "2. 逐字母",
+    "pt": "2. Letra por Letra"
+  },
+  "Reveal and Wave": {
+    "ja": "出現と波",
+    "tr": "Belirme ve Dalga",
+    "ru": "Появление и волна",
+    "zh": "显现与波浪",
+    "pt": "Revelar e Onda"
+  },
+  "Replay": {
+    "ja": "もう一度再生",
+    "tr": "Yeniden Oynat",
+    "ru": "Повторить",
+    "zh": "重播",
+    "pt": "Repetir"
+  },
+  "Each letter is its own span with its place in a CSS variable, and the delay grows with it. The spans are hidden from screen readers, and the whole text is there once for them (visually hidden), so it is read as words, not spelled out.": {
+    "ja": "各文字はそれぞれ独立した span で、その位置を CSS 変数に持ち、遅延は位置とともに大きくなります。span はスクリーンリーダーから隠され、テキスト全体がスクリーンリーダー向けに一度だけ（視覚的には隠して）置かれているので、一文字ずつではなく単語として読み上げられます。",
+    "tr": "Her harf kendi span'ıdır, yeri bir CSS değişkeninde durur ve gecikme onunla birlikte büyür. Span'lar ekran okuyuculardan gizlenir, metnin tamamı ise onlar için bir kez (görsel olarak gizli) yer alır; böylece harf harf değil, sözcük olarak okunur.",
+    "ru": "Каждая буква — отдельный span, её место записано в переменной CSS, и задержка растёт вместе с ним. Эти span скрыты от программ чтения с экрана, а весь текст присутствует для них один раз (визуально скрытый), поэтому он читается словами, а не по буквам.",
+    "zh": "每个字母都是独立的 span，其位置存放在一个 CSS 变量中，延迟随位置递增。这些 span 对屏幕阅读器隐藏，完整的文本则为它们单独保留一份（视觉上隐藏），因此会按单词朗读，而不是逐个字母拼读。",
+    "pt": "Cada letra é um span próprio, com sua posição em uma variável CSS, e o atraso cresce com ela. Os spans ficam ocultos dos leitores de tela, e o texto inteiro está lá uma vez para eles (visualmente oculto), de modo que é lido como palavras, não soletrado."
+  },
+  "3. Shine and Rainbow": {
+    "ja": "3. 輝きと虹",
+    "tr": "3. Parıltı ve Gökkuşağı",
+    "ru": "3. Блеск и радуга",
+    "zh": "3. 光泽与彩虹",
+    "pt": "3. Brilho e Arco-Íris"
+  },
+  "A Band of Light, and the Rainbow": {
+    "ja": "光の帯と虹",
+    "tr": "Bir Işık Şeridi ve Gökkuşağı",
+    "ru": "Полоса света и радуга",
+    "zh": "一道光带与彩虹",
+    "pt": "Uma Faixa de Luz e o Arco-Íris"
+  },
+  "A gradient clipped to the letters, moving behind them. The rainbow is the one on the home page: the theme's status colors, so it changes with the theme.": {
+    "ja": "文字の形に切り抜かれたグラデーションが、文字の背後で動きます。虹はホームページにあるものと同じで、テーマのステータスカラーでできているため、テーマとともに変わります。",
+    "tr": "Harflere kırpılmış, arkalarında hareket eden bir gradyan. Gökkuşağı ana sayfadakinin aynısıdır: temanın durum renkleri, bu yüzden temayla birlikte değişir.",
+    "ru": "Градиент, обрезанный по буквам, движется позади них. Радуга — та же, что на главной странице: цвета состояний темы, поэтому она меняется вместе с темой.",
+    "zh": "裁剪到字母形状的渐变在字母背后移动。彩虹就是首页上的那一条：由主题的状态色组成，因此会随主题变化。",
+    "pt": "Um gradiente recortado nas letras, movendo-se por trás delas. O arco-íris é o mesmo da página inicial: as cores de status do tema, por isso muda com o tema."
+  },
+  "4. Neon": {
+    "ja": "4. ネオン",
+    "tr": "4. Neon",
+    "ru": "4. Неон",
+    "zh": "4. 霓虹",
+    "pt": "4. Neon"
+  },
+  "A Glow That Breathes": {
+    "ja": "呼吸する光",
+    "tr": "Nefes Alan Bir Işıltı",
+    "ru": "Свечение, которое дышит",
+    "zh": "会呼吸的辉光",
+    "pt": "Um Brilho que Respira"
+  },
+  "Layered text shadows in the accent, breathing slowly. Keep glows slow: flashing more than three times a second can trigger seizures (WCAG 2.3.1).": {
+    "ja": "アクセントカラーのテキストシャドウを重ね、ゆっくり呼吸させています。光はゆっくりにしてください。1 秒間に 3 回を超える点滅は発作を引き起こすおそれがあります（WCAG 2.3.1）。",
+    "tr": "Vurgu renginde, üst üste bindirilmiş ve yavaşça nefes alan metin gölgeleri. Işıltıları yavaş tutun: saniyede üçten fazla yanıp sönme nöbetleri tetikleyebilir (WCAG 2.3.1).",
+    "ru": "Наложенные друг на друга тени текста в акцентном цвете медленно «дышат». Делайте свечение медленным: мигание чаще трёх раз в секунду может вызвать приступ (WCAG 2.3.1).",
+    "zh": "多层强调色的文字阴影缓慢呼吸。辉光要保持缓慢：每秒闪烁超过三次可能诱发癫痫发作（WCAG 2.3.1）。",
+    "pt": "Sombras de texto em camadas na cor de destaque, respirando devagar. Mantenha os brilhos lentos: piscar mais de três vezes por segundo pode provocar convulsões (WCAG 2.3.1)."
+  },
+  "5. Spacing, Size and Opacity": {
+    "ja": "5. 字間、サイズ、不透明度",
+    "tr": "5. Aralık, Boyut ve Opaklık",
+    "ru": "5. Интервалы, размер и непрозрачность",
+    "zh": "5. 间距、大小与不透明度",
+    "pt": "5. Espaçamento, Tamanho e Opacidade"
+  },
+  "Tracking and Fade": {
+    "ja": "トラッキングとフェード",
+    "tr": "Harf Aralığı ve Solma",
+    "ru": "Трекинг и затухание",
+    "zh": "字距与淡入淡出",
+    "pt": "Tracking e Esmaecimento"
+  },
+  "Hover the first line: its letters spread apart. The second fades in and out. Both work in any font, variable or not.": {
+    "ja": "1 行目にホバーすると、文字の間隔が広がります。2 行目はフェードイン・フェードアウトします。どちらも、バリアブルかどうかにかかわらず、どのフォントでも動きます。",
+    "tr": "İlk satırın üzerine gelin: harfleri birbirinden açılır. İkincisi belirip solar. İkisi de değişken olsun olmasın her yazı tipinde çalışır.",
+    "ru": "Наведите указатель на первую строку: её буквы раздвигаются. Вторая плавно появляется и исчезает. Оба эффекта работают с любым шрифтом, вариативным или нет.",
+    "zh": "将指针悬停在第一行上：字母会彼此散开。第二行会淡入淡出。两者在任何字体中都有效，无论是否为可变字体。",
+    "pt": "Passe o ponteiro sobre a primeira linha: as letras se afastam. A segunda aparece e desaparece gradualmente. Ambas funcionam em qualquer fonte, variável ou não."
+  },
+  "Less Motion": {
+    "ja": "モーションを減らす",
+    "tr": "Daha Az Hareket",
+    "ru": "Меньше движения",
+    "zh": "减少动效",
+    "pt": "Menos Movimento"
+  },
+  "Every animation on this page stops when the reader's system asks for less motion (WCAG 2.3.3), and the Pause motion button stops them all for everyone else. Add the same rule to your own:": {
+    "ja": "このページのすべてのアニメーションは、読み手のシステムがモーションを減らすよう求めているときに止まります（WCAG 2.3.3）。それ以外の人には「モーションを一時停止」ボタンがすべてを止めます。ご自身のアニメーションにも同じルールを追加してください。",
+    "tr": "Bu sayfadaki her animasyon, okurun sistemi daha az hareket istediğinde durur (WCAG 2.3.3); Hareketi Duraklat düğmesi de diğer herkes için hepsini durdurur. Aynı kuralı kendi animasyonlarınıza da ekleyin:",
+    "ru": "Каждая анимация на этой странице останавливается, когда система читателя просит меньше движения (WCAG 2.3.3), а кнопка «Приостановить анимацию» останавливает их все для остальных. Добавьте такое же правило к своим анимациям:",
+    "zh": "当读者的系统要求减少动效时，本页的每个动画都会停止（WCAG 2.3.3）；对其他人，“暂停动效”按钮可以把它们全部停下。请为你自己的动画添加同样的规则：",
+    "pt": "Todas as animações desta página param quando o sistema do leitor pede menos movimento (WCAG 2.3.3), e o botão Pausar Movimento para todas elas para as demais pessoas. Adicione a mesma regra às suas:"
+  },
+  "Want keyframes of your own, made visually? The <1>CSS Animation Factory</1> builds them with a timeline and exports the CSS. Type sizes and roles are on <2>Typography</2>.": {
+    "ja": "自分のキーフレームを視覚的に作りたいですか？<1>CSS Animation Factory</1> はタイムラインでキーフレームを作り、CSS を書き出します。文字のサイズとロールは<2>タイポグラフィ</2>にあります。",
+    "tr": "Kendi keyframe'lerinizi görsel olarak mı oluşturmak istiyorsunuz? <1>CSS Animation Factory</1> bunları bir zaman çizelgesiyle kurar ve CSS'i dışa aktarır. Yazı boyutları ve rolleri <2>Tipografi</2> sayfasındadır.",
+    "ru": "Хотите собственные ключевые кадры, созданные визуально? <1>CSS Animation Factory</1> собирает их на временной шкале и экспортирует CSS. Размеры и роли текста — на странице <2>Типографика</2>.",
+    "zh": "想以可视化方式制作自己的关键帧吗？<1>CSS Animation Factory</1> 用时间轴来构建关键帧并导出 CSS。文字的字号和角色见<2>字体排印</2>。",
+    "pt": "Quer keyframes próprios, feitos visualmente? O <1>CSS Animation Factory</1> os constrói com uma linha do tempo e exporta o CSS. Os tamanhos e papéis do texto estão em <2>Tipografia</2>."
+  }
+}

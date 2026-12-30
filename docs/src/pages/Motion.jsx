@@ -7,6 +7,8 @@ import motion from '../../../src/styles/motion.json';
 import { href } from '../router';
 import { componentHref, useFramework } from '../framework';
 import { useMotionPaused } from '../components/MotionToggle';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './Motion.scss';
 
@@ -107,7 +109,7 @@ function Demo({ part, phase }) {
     if (!el || !el.animate) return;
     el.getAnimations().forEach((a) => a.cancel());
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setNote(paused ? 'Motion is paused (the foot of the page), so nothing plays.' : `This device asks for less motion, so nothing plays. ${part.reduced}`);
+      setNote(paused ? tx('Motion is paused (the foot of the page), so nothing plays.') : `${tx('This device asks for less motion, so nothing plays.')} ${tx(part.reduced)}`);
       return;
     }
     setNote('');
@@ -126,7 +128,7 @@ function Demo({ part, phase }) {
         <span className="mo-square" ref={ square } />
       </div>
       <div className="mo-demo-foot">
-        <Button type="secondary" size="small" icon="play" onClick={ play } aria-label={ `Replay ${part.name}, ${words(phase.key).toLowerCase()}` }>Replay</Button>
+        <Button type="secondary" size="small" icon="play" onClick={ play } aria-label={ tx(`Replay ${part.name}, ${words(phase.key).toLowerCase()}`) }>{ tx('Replay') }</Button>
         <span className="mo-demo-note" role="status">{ note }</span>
       </div>
     </div>
@@ -149,48 +151,48 @@ export default function Motion() {
   const known = new Set(components.map((c) => c.name));
   return (
     <div className="dx-page gd mo">
-      <h1 className="dx-page-title">Motion</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Motion') }</h1>
+      <p className="dx-lede"><T>
         How parts move when they come and go. Motion says where a thing came from and that it has gone, so it is short
         and it never moves the page under it. Every time and curve is kept in one file, which the web&apos;s styles, the
         components and React Native all read, and which this page is drawn from: { PARTS.length } parts,{ ' ' }
         { ALL.length } moves.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span>The Rules</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span><T>The Rules</T></h2>
       <ul className="gd-list">
-        <li><strong>Short.</strong> A thing that answers a pointer takes 0.15s; a thing that crosses the screen 0.25s to 0.3s. Only what repeats by itself, or shows once as a flourish, is longer.</li>
-        <li><strong>Out is quicker than in, or the same.</strong> What is leaving is done with, so it does not keep the reader.</li>
-        <li><strong>Fast to start, slow to settle.</strong> Most parts share one curve, so the page moves as one thing.</li>
-        <li><strong>Only the part moves.</strong> It is drawn over the page, or keeps its box, so nothing beside it shifts.</li>
-        <li><strong>Less motion is honored.</strong> When the device asks for less motion, a part fades in place or shows at once. Each part says which, below.</li>
+        <li><T><strong>Short.</strong> A thing that answers a pointer takes 0.15s; a thing that crosses the screen 0.25s to 0.3s. Only what repeats by itself, or shows once as a flourish, is longer.</T></li>
+        <li><T><strong>Out is quicker than in, or the same.</strong> What is leaving is done with, so it does not keep the reader.</T></li>
+        <li><T><strong>Fast to start, slow to settle.</strong> Most parts share one curve, so the page moves as one thing.</T></li>
+        <li><T><strong>Only the part moves.</strong> It is drawn over the page, or keeps its box, so nothing beside it shifts.</T></li>
+        <li><T><strong>Less motion is honored.</strong> When the device asks for less motion, a part fades in place or shows at once. Each part says which, below.</T></li>
       </ul>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>Every Motion</h2>
-      <p className="gd-p">Each part, in the file&apos;s order. Replay plays the move on a square, with the part&apos;s own time and curve.</p>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span><T>Every Motion</T></h2>
+      <p className="gd-p"><T>Each part, in the file&apos;s order. Replay plays the move on a square, with the part&apos;s own time and curve.</T></p>
       { PARTS.map((part) => (
         <section className="mo-part" key={ part.key } data-part={ part.key }>
-          <h3 className="gd-h3" id={ `motion-${part.key}` }>{ part.name }</h3>
+          <h3 className="gd-h3" id={ `motion-${part.key}` }>{ tx(part.name) }</h3>
           { part.used.length ? (
             <p className="mo-used">
-              <span className="mo-used-title">Used in</span>
+              <span className="mo-used-title">{ tx('Used in') }</span>
               { part.used.map((name) => (known.has(name)
                 ? <a key={ name } href={ componentHref(name, framework) }><Tag>{ name }</Tag></a>
                 : <Tag key={ name }>{ name }</Tag>)) }
             </p>
           ) : null }
-          { part.moves ? <p className="mo-moves">{ part.moves }</p> : null }
-          { part.reduced ? <p className="mo-reduced"><strong>Less motion:</strong> { part.reduced }</p> : null }
+          { part.moves ? <p className="mo-moves">{ tx(part.moves) }</p> : null }
+          { part.reduced ? <p className="mo-reduced"><strong>{ tx('Less motion:') }</strong> { tx(part.reduced) }</p> : null }
           <div className="mo-phases">
             { part.phases.map((phase) => (
               <div className="mo-phase" key={ phase.key }>
                 <div className="mo-phase-head">
                   <Curve easing={ phase.easing } />
                   <dl className="mo-facts">
-                    <div><dt>Move</dt><dd>{ words(phase.key) }</dd></div>
-                    <div><dt>Time</dt><dd className="mo-ms">{ seconds(phase.ms) }</dd></div>
-                    <div><dt>Curve</dt><dd><code>{ cssEasing(phase.easing) }</code></dd></div>
-                    <div><dt>What</dt><dd>{ change(phase) }</dd></div>
+                    <div><dt>{ tx('Move') }</dt><dd>{ tx(words(phase.key)) }</dd></div>
+                    <div><dt>{ tx('Time') }</dt><dd className="mo-ms">{ seconds(phase.ms) }</dd></div>
+                    <div><dt>{ tx('Curve') }</dt><dd><code>{ cssEasing(phase.easing) }</code></dd></div>
+                    <div><dt>{ tx('What') }</dt><dd>{ tx(change(phase)) }</dd></div>
                   </dl>
                 </div>
                 <Demo part={ part } phase={ phase } />
@@ -199,43 +201,43 @@ export default function Motion() {
           </div>
           { part.others.length ? (
             <p className="mo-others">
-              Its other numbers:{ ' ' }
+              { tx('Its other numbers:') }{ ' ' }
               { part.others.map(([name, value], i) => <React.Fragment key={ name }>{ i ? ', ' : '' }<code>{ name }</code> { String(value) }</React.Fragment>) }.
             </p>
           ) : null }
         </section>
       )) }
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>Times and Curves</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span><T>Times and Curves</T></h2>
+      <p className="gd-p"><T>
         The times and curves the parts share, counted from the file. A new part takes one of these before it adds
         another: the fewer there are, the more the page moves as one thing.
-      </p>
-      <h3 className="gd-h3">Times</h3>
+      </T></p>
+      <h3 className="gd-h3"><T>Times</T></h3>
       <div className="dx-table-scroll">
         <table className="gd-api mo-table" data-table="times">
-          <thead><tr><th>Time</th><th>Moves</th><th>Where</th></tr></thead>
+          <thead><tr><th>{ tx('Time') }</th><th>{ tx('Moves') }</th><th>{ tx('Where') }</th></tr></thead>
           <tbody>
             { TIMES.map(([ms, list]) => (
-              <tr key={ ms }><td className="mo-ms">{ seconds(ms) }</td><td>{ list.length }</td><td className="gd-use">{ list.map((ph) => ph.where).join(' · ') }</td></tr>
+              <tr key={ ms }><td className="mo-ms">{ seconds(ms) }</td><td>{ list.length }</td><td className="gd-use">{ list.map((ph) => tx(ph.where)).join(' · ') }</td></tr>
             )) }
           </tbody>
         </table>
       </div>
-      <h3 className="gd-h3">Curves</h3>
+      <h3 className="gd-h3"><T>Curves</T></h3>
       <div className="dx-table-scroll">
         <table className="gd-api mo-table" data-table="curves">
-          <thead><tr><th>Curve</th><th>Drawn</th><th>Moves</th><th>Where</th></tr></thead>
+          <thead><tr><th>{ tx('Curve') }</th><th>{ tx('Drawn') }</th><th>{ tx('Moves') }</th><th>{ tx('Where') }</th></tr></thead>
           <tbody>
             { CURVES.map(([css, list]) => (
-              <tr key={ css }><td><code>{ css }</code></td><td><Curve easing={ list[0].easing } /></td><td>{ list.length }</td><td className="gd-use">{ list.map((ph) => ph.where).join(' · ') }</td></tr>
+              <tr key={ css }><td><code>{ css }</code></td><td><Curve easing={ list[0].easing } /></td><td>{ list.length }</td><td className="gd-use">{ list.map((ph) => tx(ph.where)).join(' · ') }</td></tr>
             )) }
           </tbody>
         </table>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>Where the Numbers Live</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span><T>Where the Numbers Live</T></h2>
+      <p className="gd-p"><T>
         <code>src/styles/motion.json</code> is the one copy. The build writes it into SCSS variables
         (<code>$motion-modal-in-duration</code>), which the components&apos; styles use; a component that needs a time in
         code (when to hide a Modal that has left) reads the same file; and <code>@nurvus/native</code> copies it and runs
@@ -243,7 +245,7 @@ export default function Motion() {
         To use a time in an app, take the component: it brings its motion with it. See{ ' ' }
         <a href={ href('Patterns', 'Loading') }>Loading</a> for how a page comes in, and{ ' ' }
         <a href={ href('Foundations', 'Animated type') }>Animated Type</a> for words that move.
-      </p>
+      </T></p>
     </div>
   );
 }

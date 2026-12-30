@@ -1,0 +1,1333 @@
+{
+  "@page": "Foundations/Motion",
+  "Modal": {
+    "ja": "Modal",
+    "tr": "Modal",
+    "ru": "Modal",
+    "zh": "Modal",
+    "pt": "Modal"
+  },
+  "Used in": {
+    "ja": "使用箇所",
+    "tr": "Kullanıldığı yerler",
+    "ru": "Где используется",
+    "zh": "用于",
+    "pt": "Usado em"
+  },
+  "The card grows from 60% of its size, from 40% of its own height lower, and fades in. It leaves lightly: it sinks 12%, shrinks to 90% and fades. The dimmed page fades with it.": {
+    "ja": "カードはサイズの 60% から、自身の高さの 40% 下から大きくなりながらフェードインします。退場は軽く、12% 沈み、90% に縮みながらフェードアウトします。暗くなったページも一緒にフェードします。",
+    "tr": "Kart, boyutunun %60 kadarından ve kendi yüksekliğinin %40 kadarı aşağıdan büyüyerek belirir. Hafifçe ayrılır: %12 alçalır, %90 boyutuna küçülür ve solar. Karartılmış sayfa da onunla birlikte solar.",
+    "ru": "Карточка вырастает с 60% своего размера, начиная на 40% своей высоты ниже, и плавно появляется. Уходит она легко: опускается на 12%, сжимается до 90% и исчезает. Затемнённая страница проявляется и гаснет вместе с ней.",
+    "zh": "卡片从自身大小的 60%、低于原位自身高度 40% 处放大并淡入。离开时很轻：下沉 12%，缩小到 90% 并淡出。变暗的页面随它一起淡入淡出。",
+    "pt": "O cartão cresce a partir de 60% do seu tamanho, de 40% da sua própria altura mais abaixo, e aparece gradualmente. Sai com leveza: desce 12%, encolhe para 90% e some. A página escurecida esmaece junto com ele."
+  },
+  "Less motion:": {
+    "ja": "モーションを減らす設定：",
+    "tr": "Azaltılmış hareket:",
+    "ru": "Уменьшенное движение:",
+    "zh": "减少动态效果：",
+    "pt": "Movimento reduzido:"
+  },
+  "A fade alone: 0.15s in, 0.1s out.": {
+    "ja": "フェードのみ：登場 0.15s、退場 0.1s。",
+    "tr": "Yalnızca solma: girişte 0,15s, çıkışta 0,1s.",
+    "ru": "Только проявление и растворение: 0,15s на появление, 0,1s на уход.",
+    "zh": "只有淡入淡出：进入 0.15s，离开 0.1s。",
+    "pt": "Só um esmaecimento: 0,15s para entrar, 0,1s para sair."
+  },
+  "Move": {
+    "ja": "動き",
+    "tr": "Hareket",
+    "ru": "Движение",
+    "zh": "动作",
+    "pt": "Movimento"
+  },
+  "In": {
+    "ja": "登場",
+    "tr": "Giriş",
+    "ru": "Появление",
+    "zh": "进入",
+    "pt": "Entrada"
+  },
+  "Time": {
+    "ja": "時間",
+    "tr": "Süre",
+    "ru": "Время",
+    "zh": "时间",
+    "pt": "Tempo"
+  },
+  "Curve": {
+    "ja": "カーブ",
+    "tr": "Eğri",
+    "ru": "Кривая",
+    "zh": "曲线",
+    "pt": "Curva"
+  },
+  "What": {
+    "ja": "内容",
+    "tr": "Ne olur",
+    "ru": "Что происходит",
+    "zh": "变化",
+    "pt": "O quê"
+  },
+  "From see-through, 40% of its height lower, 60% of its size": {
+    "ja": "透明、自身の高さの 40% 下、サイズの 60% から",
+    "tr": "Başlangıç: saydam, yüksekliğinin %40 kadarı aşağıda, boyutunun %60 kadarı",
+    "ru": "Начало: прозрачный, на 40% своей высоты ниже, 60% своего размера",
+    "zh": "起点：透明，向下偏移自身高度的 40%，自身大小的 60%",
+    "pt": "De: transparente, 40% da sua altura mais abaixo, 60% do seu tamanho"
+  },
+  "Out": {
+    "ja": "退場",
+    "tr": "Çıkış",
+    "ru": "Уход",
+    "zh": "离开",
+    "pt": "Saída"
+  },
+  "To see-through, 12% of its height lower, 90% of its size": {
+    "ja": "透明、自身の高さの 12% 下、サイズの 90% へ",
+    "tr": "Bitiş: saydam, yüksekliğinin %12 kadarı aşağıda, boyutunun %90 kadarı",
+    "ru": "Конец: прозрачный, на 12% своей высоты ниже, 90% своего размера",
+    "zh": "终点：透明，向下偏移自身高度的 12%，自身大小的 90%",
+    "pt": "Para: transparente, 12% da sua altura mais abaixo, 90% do seu tamanho"
+  },
+  "Its other numbers:": {
+    "ja": "その他の数値：",
+    "tr": "Diğer sayıları:",
+    "ru": "Другие числа:",
+    "zh": "其他数值：",
+    "pt": "Seus outros números:"
+  },
+  "Badge": {
+    "ja": "Badge",
+    "tr": "Badge",
+    "ru": "Badge",
+    "zh": "Badge",
+    "pt": "Badge"
+  },
+  "A count pinned to an icon fades in and grows from half its size when it first shows, and leaves the same way when it goes back to 0. A new number does not move it.": {
+    "ja": "アイコンに付いたカウントは、最初に表示されるときにフェードインしながらサイズの半分から大きくなり、0 に戻るときは同じ動きで消えます。数字が変わっても動きません。",
+    "tr": "Bir simgeye iliştirilmiş sayı ilk göründüğünde belirir ve boyutunun yarısından büyür; 0'a döndüğünde aynı biçimde ayrılır. Yeni bir sayı onu hareket ettirmez.",
+    "ru": "Счётчик, прикреплённый к значку, при первом показе плавно появляется и вырастает с половины своего размера, а когда возвращается к 0, уходит так же. Новое число его не двигает.",
+    "zh": "固定在图标上的计数在首次显示时淡入，并从自身大小的一半放大；回到 0 时以同样的方式离开。数字变化不会让它移动。",
+    "pt": "Uma contagem presa a um ícone aparece gradualmente e cresce a partir da metade do seu tamanho quando é mostrada pela primeira vez, e sai do mesmo jeito quando volta a 0. Um número novo não a move."
+  },
+  "It fades in place, in and out.": {
+    "ja": "その場でフェードイン、フェードアウトします。",
+    "tr": "Yerinde belirir ve solar.",
+    "ru": "Появляется и исчезает на месте, без движения.",
+    "zh": "在原位淡入和淡出。",
+    "pt": "Aparece e some no lugar, sem se mover."
+  },
+  "From see-through, 50% of its size": {
+    "ja": "透明、サイズの 50% から",
+    "tr": "Başlangıç: saydam, boyutunun %50 kadarı",
+    "ru": "Начало: прозрачный, 50% своего размера",
+    "zh": "起点：透明，自身大小的 50%",
+    "pt": "De: transparente, 50% do seu tamanho"
+  },
+  "To see-through, 50% of its size": {
+    "ja": "透明、サイズの 50% へ",
+    "tr": "Bitiş: saydam, boyutunun %50 kadarı",
+    "ru": "Конец: прозрачный, 50% своего размера",
+    "zh": "终点：透明，自身大小的 50%",
+    "pt": "Para: transparente, 50% do seu tamanho"
+  },
+  "Progress": {
+    "ja": "Progress",
+    "tr": "Progress",
+    "ru": "Progress",
+    "zh": "Progress",
+    "pt": "Progress"
+  },
+  "The bar glides to each new share, quick to start, so it keeps up with its words. With slideIn it starts at 0 and slides to its value the first time it is on screen, once.": {
+    "ja": "バーは新しい割合へ、出だし速く滑らかに移動するので、文言に遅れません。slideIn を付けると、初めて画面に入ったときに一度だけ、0 から値までスライドします。",
+    "tr": "Çubuk her yeni orana, hızlı başlayarak süzülür; böylece yazısına ayak uydurur. slideIn ile 0'dan başlar ve ekrana ilk girdiğinde, bir kez, değerine kayar.",
+    "ru": "Полоса плавно скользит к каждой новой доле, быстро стартуя, чтобы не отставать от своей подписи. С slideIn она начинает с 0 и один раз, когда впервые оказывается на экране, доезжает до своего значения.",
+    "zh": "进度条滑向每个新的占比，起步很快，因此能跟上它的文字。使用 slideIn 时，它从 0 开始，在第一次出现在屏幕上时滑到自己的值，只此一次。",
+    "pt": "A barra desliza até cada nova parcela, rápida na partida, para acompanhar o texto. Com slideIn, ela começa em 0 e desliza até o seu valor na primeira vez em que aparece na tela, uma única vez."
+  },
+  "Neither: the bar is at its value.": {
+    "ja": "どちらもなし：バーは最初から値の位置にあります。",
+    "tr": "İkisi de olmaz: çubuk doğrudan değerindedir.",
+    "ru": "Ни того, ни другого: полоса сразу стоит на своём значении.",
+    "zh": "两者都没有：进度条直接处于它的值。",
+    "pt": "Nenhum dos dois: a barra já está no seu valor."
+  },
+  "Glide": {
+    "ja": "滑らかな移動",
+    "tr": "Süzülme",
+    "ru": "Скольжение",
+    "zh": "滑移",
+    "pt": "Deslize suave"
+  },
+  "In this time, on this curve": {
+    "ja": "この時間、このカーブで",
+    "tr": "Bu sürede, bu eğriyle",
+    "ru": "За это время, по этой кривой",
+    "zh": "按此时间和此曲线",
+    "pt": "Neste tempo, nesta curva"
+  },
+  "Slide in": {
+    "ja": "スライドイン",
+    "tr": "Kayarak giriş",
+    "ru": "Въезд",
+    "zh": "滑入",
+    "pt": "Deslize para dentro"
+  },
+  "Sheet": {
+    "ja": "Sheet",
+    "tr": "Sheet",
+    "ru": "Sheet",
+    "zh": "Sheet",
+    "pt": "Sheet"
+  },
+  "A bottom Sheet rises from the foot of the screen and drops away; the dimmed page fades with it. After a drag that did not close it, it settles back on the same curve.": {
+    "ja": "下部の Sheet は画面の下端からせり上がり、下へ落ちて消えます。暗くなったページも一緒にフェードします。閉じるに至らなかったドラッグのあとは、同じカーブで元の位置に戻ります。",
+    "tr": "Alttaki Sheet ekranın altından yükselir ve aşağı inerek kaybolur; karartılmış sayfa onunla birlikte solar. Onu kapatmayan bir sürüklemeden sonra aynı eğriyle yerine oturur.",
+    "ru": "Нижний Sheet поднимается от нижнего края экрана и уходит вниз; затемнённая страница проявляется и гаснет вместе с ним. После перетаскивания, которое его не закрыло, он возвращается на место по той же кривой.",
+    "zh": "底部的 Sheet 从屏幕底部升起，再向下落走；变暗的页面随它一起淡入淡出。拖动后若没有关闭，它会按同一条曲线回到原位。",
+    "pt": "Um Sheet inferior sobe a partir da base da tela e desce para sair; a página escurecida esmaece junto com ele. Depois de um arrasto que não o fechou, ele volta ao lugar na mesma curva."
+  },
+  "It is there, or gone, at once.": {
+    "ja": "一瞬で現れ、一瞬で消えます。",
+    "tr": "Bir anda oradadır ya da gitmiştir.",
+    "ru": "Он сразу на месте или сразу исчезает.",
+    "zh": "立即出现，或立即消失。",
+    "pt": "Está lá, ou some, de uma vez."
+  },
+  "From 100% of its height lower": {
+    "ja": "自身の高さの 100% 下 から",
+    "tr": "Başlangıç: yüksekliğinin %100 kadarı aşağıda",
+    "ru": "Начало: на 100% своей высоты ниже",
+    "zh": "起点：向下偏移自身高度的 100%",
+    "pt": "De: 100% da sua altura mais abaixo"
+  },
+  "Close button": {
+    "ja": "閉じるボタン",
+    "tr": "Kapatma düğmesi",
+    "ru": "Кнопка закрытия",
+    "zh": "关闭按钮",
+    "pt": "Botão de fechar"
+  },
+  "The X of a close button grows to 1.25 of its size under the pointer or the keyboard, and goes back the same way. Only the icon moves: the button keeps its box.": {
+    "ja": "閉じるボタンの X は、ポインターまたはキーボードのフォーカスが乗るとサイズの 1.25 倍に大きくなり、同じ動きで戻ります。動くのはアイコンだけで、ボタンのボックスは変わりません。",
+    "tr": "Kapatma düğmesinin X'i, işaretçi ya da klavye üzerindeyken boyutunun 1,25 katına büyür ve aynı biçimde geri döner. Yalnızca simge hareket eder: düğme kutusunu korur.",
+    "ru": "Крестик кнопки закрытия увеличивается до 1,25 своего размера под указателем или при фокусе с клавиатуры и так же возвращается обратно. Двигается только значок: кнопка сохраняет свой блок.",
+    "zh": "关闭按钮的 X 在指针悬停或键盘聚焦时放大到自身大小的 1.25 倍，并以同样的方式恢复。只有图标在动：按钮的盒子保持不变。",
+    "pt": "O X de um botão de fechar cresce até 1,25 do seu tamanho sob o ponteiro ou o teclado, e volta do mesmo jeito. Só o ícone se move: o botão mantém a sua caixa."
+  },
+  "Nothing moves.": {
+    "ja": "何も動きません。",
+    "tr": "Hiçbir şey hareket etmez.",
+    "ru": "Ничего не движется.",
+    "zh": "没有任何东西移动。",
+    "pt": "Nada se move."
+  },
+  "Grow": {
+    "ja": "拡大",
+    "tr": "Büyüme",
+    "ru": "Увеличение",
+    "zh": "放大",
+    "pt": "Crescimento"
+  },
+  "Grows to 125% of its size": {
+    "ja": "サイズの 125% まで拡大",
+    "tr": "Boyutunun %125 kadarına büyür",
+    "ru": "Увеличивается до 125% своего размера",
+    "zh": "放大到自身大小的 125%",
+    "pt": "Cresce até 125% do seu tamanho"
+  },
+  "ThemeToggle": {
+    "ja": "ThemeToggle",
+    "tr": "ThemeToggle",
+    "ru": "ThemeToggle",
+    "zh": "ThemeToggle",
+    "pt": "ThemeToggle"
+  },
+  "The sun and moon swap by turning: the one that leaves turns a quarter circle, shrinks to half its size and fades out; the other turns in, growing, and fades in. The fade is shorter than the turn, so the two are never both solid.": {
+    "ja": "太陽と月は回転しながら入れ替わります。去るほうは 4 分の 1 回転し、サイズの半分に縮んでフェードアウトします。もう一方は回転しながら入ってきて、大きくなりつつフェードインします。フェードは回転より短いので、両方が同時にはっきり見えることはありません。",
+    "tr": "Güneş ile ay dönerek yer değiştirir: ayrılan çeyrek tur döner, boyutunun yarısına küçülür ve solar; diğeri dönerek ve büyüyerek gelir ve belirir. Solma dönmeden kısadır, bu yüzden ikisi aynı anda hiç tam görünür olmaz.",
+    "ru": "Солнце и луна меняются местами, поворачиваясь: уходящий значок поворачивается на четверть круга, сжимается до половины размера и исчезает; другой вращаясь входит, растёт и проявляется. Растворение короче поворота, поэтому оба никогда не видны полностью одновременно.",
+    "zh": "太阳和月亮通过旋转互换：离开的一方转四分之一圈，缩小到自身大小的一半并淡出；另一方转入、放大并淡入。淡化比旋转短，所以两者不会同时完全显现。",
+    "pt": "O sol e a lua trocam de lugar girando: o que sai gira um quarto de volta, encolhe para a metade do tamanho e some; o outro entra girando, crescendo, e aparece. O esmaecimento é mais curto que o giro, então os dois nunca ficam sólidos ao mesmo tempo."
+  },
+  "They swap at once.": {
+    "ja": "一瞬で入れ替わります。",
+    "tr": "Bir anda yer değiştirirler.",
+    "ru": "Они меняются сразу.",
+    "zh": "两者立即互换。",
+    "pt": "Trocam de uma vez."
+  },
+  "Turn": {
+    "ja": "回転",
+    "tr": "Dönme",
+    "ru": "Поворот",
+    "zh": "旋转",
+    "pt": "Giro"
+  },
+  "Turns 90°, to 50% of its size": {
+    "ja": "90° 回転し、サイズの 50% に",
+    "tr": "90° döner, boyutunun %50 kadarına iner",
+    "ru": "Поворачивается на 90°, до 50% своего размера",
+    "zh": "旋转 90°，变为自身大小的 50%",
+    "pt": "Gira 90°, até 50% do seu tamanho"
+  },
+  "Fade": {
+    "ja": "フェード",
+    "tr": "Solma",
+    "ru": "Растворение",
+    "zh": "淡化",
+    "pt": "Esmaecimento"
+  },
+  "From see-through": {
+    "ja": "透明 から",
+    "tr": "Başlangıç: saydam",
+    "ru": "Начало: прозрачный",
+    "zh": "起点：透明",
+    "pt": "De: transparente"
+  },
+  "Tooltip": {
+    "ja": "Tooltip",
+    "tr": "Tooltip",
+    "ru": "Tooltip",
+    "zh": "Tooltip",
+    "pt": "Tooltip"
+  },
+  "The bubble fades in and settles 4px into its place, and leaves the same way. Short, so it never lags the pointer.": {
+    "ja": "吹き出しはフェードインしながら 4px 動いて所定の位置に収まり、同じ動きで消えます。短いので、ポインターに遅れることはありません。",
+    "tr": "Balon belirir ve 4px kayarak yerine oturur; aynı biçimde ayrılır. Kısadır, böylece işaretçinin gerisinde kalmaz.",
+    "ru": "Подсказка плавно появляется и встаёт на место, сдвигаясь на 4px, и уходит так же. Движение короткое, поэтому оно никогда не отстаёт от указателя.",
+    "zh": "气泡淡入并移动 4px 落到位，离开时方式相同。时间很短，所以不会落后于指针。",
+    "pt": "O balão aparece gradualmente e se assenta 4px até o seu lugar, e sai do mesmo jeito. É curto, para nunca ficar atrás do ponteiro."
+  },
+  "It shows and hides at once.": {
+    "ja": "一瞬で表示され、一瞬で隠れます。",
+    "tr": "Bir anda görünür ve gizlenir.",
+    "ru": "Показывается и скрывается сразу.",
+    "zh": "立即显示，立即隐藏。",
+    "pt": "Aparece e some de uma vez."
+  },
+  "Show": {
+    "ja": "表示",
+    "tr": "Gösterme",
+    "ru": "Показ",
+    "zh": "显示",
+    "pt": "Exibição"
+  },
+  "From see-through, 4px higher": {
+    "ja": "透明、4px 上 から",
+    "tr": "Başlangıç: saydam, 4px yukarıda",
+    "ru": "Начало: прозрачный, на 4px выше",
+    "zh": "起点：透明，向上偏移 4px",
+    "pt": "De: transparente, 4px mais acima"
+  },
+  "Hide": {
+    "ja": "非表示",
+    "tr": "Gizleme",
+    "ru": "Скрытие",
+    "zh": "隐藏",
+    "pt": "Ocultação"
+  },
+  "To see-through, 4px higher": {
+    "ja": "透明、4px 上 へ",
+    "tr": "Bitiş: saydam, 4px yukarıda",
+    "ru": "Конец: прозрачный, на 4px выше",
+    "zh": "终点：透明，向上偏移 4px",
+    "pt": "Para: transparente, 4px mais acima"
+  },
+  "Grow from the button": {
+    "ja": "ボタンから広がる",
+    "tr": "Düğmeden büyüme",
+    "ru": "Рост из кнопки",
+    "zh": "从按钮展开",
+    "pt": "Crescer a partir do botão"
+  },
+  "The popup grows from 65% of its size to whole as it fades in, from the corner nearest its button. It leaves the same way, backwards.": {
+    "ja": "ポップアップは、ボタンに最も近い角から、サイズの 65% から全体へと大きくなりながらフェードインします。消えるときは同じ動きを逆にたどります。",
+    "tr": "Açılır öğe, düğmesine en yakın köşeden, boyutunun %65 kadarından tam boyutuna büyürken belirir. Aynı biçimde, tersine ayrılır.",
+    "ru": "Всплывающий элемент вырастает с 65% своего размера до полного и плавно появляется из угла, ближайшего к его кнопке. Уходит так же, в обратном порядке.",
+    "zh": "弹出层从最靠近按钮的角，由自身大小的 65% 放大到完整大小，同时淡入。离开时以同样的方式反向进行。",
+    "pt": "O popup cresce de 65% do seu tamanho até o tamanho inteiro enquanto aparece, a partir do canto mais próximo do seu botão. Sai do mesmo jeito, ao contrário."
+  },
+  "A Dropdown opens and closes at once; a panel with the nurvus-pop classes fades without growing.": {
+    "ja": "Dropdown は一瞬で開閉します。nurvus-pop クラスを付けたパネルは、大きくならずにフェードします。",
+    "tr": "Bir Dropdown bir anda açılır ve kapanır; nurvus-pop sınıflarını taşıyan bir panel büyümeden solar.",
+    "ru": "Dropdown открывается и закрывается сразу; панель с классами nurvus-pop проявляется и исчезает без роста.",
+    "zh": "Dropdown 立即打开和关闭；带有 nurvus-pop 类的面板只淡入淡出，不放大。",
+    "pt": "Um Dropdown abre e fecha de uma vez; um painel com as classes nurvus-pop esmaece sem crescer."
+  },
+  "From see-through, 65% of its size": {
+    "ja": "透明、サイズの 65% から",
+    "tr": "Başlangıç: saydam, boyutunun %65 kadarı",
+    "ru": "Начало: прозрачный, 65% своего размера",
+    "zh": "起点：透明，自身大小的 65%",
+    "pt": "De: transparente, 65% do seu tamanho"
+  },
+  "To see-through, 65% of its size": {
+    "ja": "透明、サイズの 65% へ",
+    "tr": "Bitiş: saydam, boyutunun %65 kadarı",
+    "ru": "Конец: прозрачный, 65% своего размера",
+    "zh": "终点：透明，自身大小的 65%",
+    "pt": "Para: transparente, 65% do seu tamanho"
+  },
+  "Wings": {
+    "ja": "ウィング",
+    "tr": "Kanatlar",
+    "ru": "Крылья",
+    "zh": "双翼",
+    "pt": "Asas"
+  },
+  "The chevron's two bars each turn a quarter, the opposite way from each other, from ⌄ to ⌃, and the arrow rises 2. Closing, they turn back.": {
+    "ja": "シェブロンの 2 本の線がそれぞれ逆向きに 4 分の 1 回転して ⌄ から ⌃ になり、矢印は 2 上がります。閉じるときは元に戻ります。",
+    "tr": "Ok işaretinin iki çubuğu, birbirine ters yönde çeyrek tur dönerek ⌄ biçiminden ⌃ biçimine geçer ve ok 2 yükselir. Kapanırken geri dönerler.",
+    "ru": "Две черты шеврона поворачиваются на четверть оборота каждая, в противоположные стороны, из ⌄ в ⌃, а стрелка поднимается на 2. При закрытии они поворачиваются обратно.",
+    "zh": "箭头的两条线各自朝相反方向转四分之一圈，从 ⌄ 变为 ⌃，箭头上移 2。关闭时再转回去。",
+    "pt": "As duas barras da seta giram um quarto de volta cada, em sentidos opostos, de ⌄ para ⌃, e a seta sobe 2. Ao fechar, elas giram de volta."
+  },
+  "The chevron jumps from ⌄ to ⌃ and back.": {
+    "ja": "シェブロンは ⌄ から ⌃ へ、またその逆へ、一瞬で切り替わります。",
+    "tr": "Ok işareti ⌄ ile ⌃ arasında bir anda değişir.",
+    "ru": "Шеврон сразу переключается из ⌄ в ⌃ и обратно.",
+    "zh": "箭头在 ⌄ 与 ⌃ 之间直接切换。",
+    "pt": "A seta salta de ⌄ para ⌃ e de volta."
+  },
+  "Fold": {
+    "ja": "折りたたみ",
+    "tr": "Katlanma",
+    "ru": "Складывание",
+    "zh": "折叠",
+    "pt": "Dobra"
+  },
+  "Toast": {
+    "ja": "トースト",
+    "tr": "Toast",
+    "ru": "Тост",
+    "zh": "Toast",
+    "pt": "Toast"
+  },
+  "A toast rises from below the foot of the screen and fades in; it leaves the way it came. Placed at the top, it comes down from above instead. The cards behind it move to their places on the same curve.": {
+    "ja": "トーストは画面の下端の下からせり上がりながらフェードインし、来たときと同じ動きで消えます。上部に置いた場合は、代わりに上から降りてきます。その後ろのカードは、同じカーブでそれぞれの位置へ移動します。",
+    "tr": "Bir toast ekranın altından yükselir ve belirir; geldiği gibi ayrılır. Üste yerleştirildiğinde bunun yerine yukarıdan iner. Arkasındaki kartlar aynı eğriyle yerlerine geçer.",
+    "ru": "Тост поднимается из-под нижнего края экрана и плавно появляется; уходит так же, как пришёл. Если он размещён сверху, он вместо этого опускается сверху. Карточки за ним переходят на свои места по той же кривой.",
+    "zh": "toast 从屏幕底部下方升起并淡入，离开时原路返回。放在顶部时，则改为从上方落下。它后面的卡片按同一条曲线移动到各自的位置。",
+    "pt": "Um toast sobe de baixo da base da tela e aparece gradualmente; sai do jeito que veio. Colocado no topo, ele desce de cima. Os cartões atrás dele vão para os seus lugares na mesma curva."
+  },
+  "It fades in place, without rising.": {
+    "ja": "上がらずに、その場でフェードします。",
+    "tr": "Yükselmeden, yerinde belirir.",
+    "ru": "Появляется на месте, без подъёма.",
+    "zh": "在原位淡入，不上升。",
+    "pt": "Aparece no lugar, sem subir."
+  },
+  "Rise": {
+    "ja": "上昇",
+    "tr": "Yükselme",
+    "ru": "Подъём",
+    "zh": "上升",
+    "pt": "Subida"
+  },
+  "From see-through, 100% of its height lower, 24px lower": {
+    "ja": "透明、自身の高さの 100% 下、24px 下 から",
+    "tr": "Başlangıç: saydam, yüksekliğinin %100 kadarı aşağıda, 24px aşağıda",
+    "ru": "Начало: прозрачный, на 100% своей высоты ниже, на 24px ниже",
+    "zh": "起点：透明，向下偏移自身高度的 100%，向下偏移 24px",
+    "pt": "De: transparente, 100% da sua altura mais abaixo, 24px mais abaixo"
+  },
+  "Leave": {
+    "ja": "退出",
+    "tr": "Ayrılma",
+    "ru": "Исчезновение",
+    "zh": "退出",
+    "pt": "Partida"
+  },
+  "To see-through, 100% of its height lower, 24px lower": {
+    "ja": "透明、自身の高さの 100% 下、24px 下 へ",
+    "tr": "Bitiş: saydam, yüksekliğinin %100 kadarı aşağıda, 24px aşağıda",
+    "ru": "Конец: прозрачный, на 100% своей высоты ниже, на 24px ниже",
+    "zh": "终点：透明，向下偏移自身高度的 100%，向下偏移 24px",
+    "pt": "Para: transparente, 100% da sua altura mais abaixo, 24px mais abaixo"
+  },
+  "Floating card": {
+    "ja": "フローティングカード",
+    "tr": "Yüzen kart",
+    "ru": "Плавающая карточка",
+    "zh": "浮动卡片",
+    "pt": "Cartão flutuante"
+  },
+  "The card rises 16px and fades in. Done, it stays 1.5 seconds, long enough to see it finish, then fades out, dropping back 8px.": {
+    "ja": "カードは 16px 上がりながらフェードインします。完了すると、終わったことが見てわかるよう 1.5 秒とどまり、8px 下がりながらフェードアウトします。",
+    "tr": "Kart 16px yükselir ve belirir. İş bitince, bittiğini görmeye yetecek kadar, 1,5 saniye kalır; sonra 8px geri inerek solar.",
+    "ru": "Карточка поднимается на 16px и плавно появляется. Когда дело сделано, она остаётся на 1,5 секунды, чтобы завершение успели увидеть, а затем исчезает, опускаясь на 8px.",
+    "zh": "卡片上升 16px 并淡入。完成后它停留 1.5 秒，足以让人看到它已完成，然后下落 8px 并淡出。",
+    "pt": "O cartão sobe 16px e aparece gradualmente. Concluído, fica 1,5 segundo, o bastante para se ver que terminou, e então some, descendo 8px."
+  },
+  "It fades in and out without moving.": {
+    "ja": "動かずにフェードイン、フェードアウトします。",
+    "tr": "Hareket etmeden belirir ve solar.",
+    "ru": "Появляется и исчезает без движения.",
+    "zh": "淡入和淡出，不移动。",
+    "pt": "Aparece e some sem se mover."
+  },
+  "From see-through, 16px lower": {
+    "ja": "透明、16px 下 から",
+    "tr": "Başlangıç: saydam, 16px aşağıda",
+    "ru": "Начало: прозрачный, на 16px ниже",
+    "zh": "起点：透明，向下偏移 16px",
+    "pt": "De: transparente, 16px mais abaixo"
+  },
+  "To see-through, 8px lower": {
+    "ja": "透明、8px 下 へ",
+    "tr": "Bitiş: saydam, 8px aşağıda",
+    "ru": "Конец: прозрачный, на 8px ниже",
+    "zh": "终点：透明，向下偏移 8px",
+    "pt": "Para: transparente, 8px mais abaixo"
+  },
+  "Transfer bar": {
+    "ja": "転送バー",
+    "tr": "Aktarım çubuğu",
+    "ru": "Полоса передачи",
+    "zh": "传输进度条",
+    "pt": "Barra de transferência"
+  },
+  "With barMotion, the filled part of a card's bar shows it is alive while it goes: a light sweeps along it (the default), or it pulses. While it waits, a piece slides along the track.": {
+    "ja": "barMotion を付けると、カードのバーの塗られた部分が、進行中であることを動きで示します。光がバーに沿って流れる（既定）か、脈打ちます。待機中は、小さな一片がトラックに沿ってスライドします。",
+    "tr": "barMotion ile bir kartın çubuğunun dolu kısmı, ilerlerken canlı olduğunu gösterir: üzerinden bir ışık geçer (varsayılan) ya da nabız gibi atar. Beklerken, bir parça yol boyunca kayar.",
+    "ru": "С barMotion заполненная часть полосы карточки показывает, что процесс идёт: по ней пробегает свет (по умолчанию) или она пульсирует. Пока идёт ожидание, вдоль дорожки скользит отрезок.",
+    "zh": "使用 barMotion 时，卡片进度条的已填充部分会在进行中显示它是活动的：一道光沿着它扫过（默认），或者它会脉动。等待时，一小段会沿轨道滑动。",
+    "pt": "Com barMotion, a parte preenchida da barra de um cartão mostra que está viva enquanto avança: uma luz passa por ela (o padrão), ou ela pulsa. Enquanto espera, um pedaço desliza ao longo do trilho."
+  },
+  "Nothing moves: the bar is plain, and a waiting bar shows its piece at rest with the words.": {
+    "ja": "何も動きません。バーは無地で、待機中のバーは小さな一片を止めたまま文言と一緒に表示します。",
+    "tr": "Hiçbir şey hareket etmez: çubuk düzdür ve bekleyen bir çubuk parçasını yazıyla birlikte durgun gösterir.",
+    "ru": "Ничего не движется: полоса ровная, а ожидающая полоса показывает свой отрезок неподвижным, рядом с подписью.",
+    "zh": "没有任何东西移动：进度条是静态的，等待中的进度条显示静止的一小段和文字。",
+    "pt": "Nada se move: a barra fica lisa, e uma barra em espera mostra o seu pedaço parado, com o texto."
+  },
+  "Sweep": {
+    "ja": "スイープ",
+    "tr": "Süpürme",
+    "ru": "Пробег света",
+    "zh": "扫光",
+    "pt": "Varredura"
+  },
+  "Repeats": {
+    "ja": "繰り返し",
+    "tr": "Yinelenir",
+    "ru": "Повторяется",
+    "zh": "重复",
+    "pt": "Repete"
+  },
+  "Pulse": {
+    "ja": "パルス",
+    "tr": "Nabız",
+    "ru": "Пульсация",
+    "zh": "脉动",
+    "pt": "Pulso"
+  },
+  "Waiting": {
+    "ja": "待機",
+    "tr": "Bekleme",
+    "ru": "Ожидание",
+    "zh": "等待",
+    "pt": "Espera"
+  },
+  "Sidebar": {
+    "ja": "Sidebar",
+    "tr": "Sidebar",
+    "ru": "Sidebar",
+    "zh": "Sidebar",
+    "pt": "Sidebar"
+  },
+  "On a desktop the column closes to nothing while its contents, kept whole, slide a little and fade. On a phone the drawer slides over the page and the dimmed page fades. The menu button changes shape in the same time.": {
+    "ja": "デスクトップでは、中身をそのままの形で少しスライドさせてフェードしながら、列が幅ゼロまで閉じます。スマートフォンでは、ドロワーがページの上にスライドし、暗くなったページがフェードします。メニューボタンは同じ時間で形を変えます。",
+    "tr": "Masaüstünde sütun tümüyle kapanırken, bütün olarak tutulan içeriği biraz kayar ve solar. Telefonda çekmece sayfanın üzerine kayar ve karartılmış sayfa solar. Menü düğmesi aynı sürede biçim değiştirir.",
+    "ru": "На компьютере колонка закрывается до нуля, а её содержимое, оставаясь целым, немного сдвигается и исчезает. На телефоне панель выезжает поверх страницы, а затемнённая страница проявляется. Кнопка меню меняет форму за то же время.",
+    "zh": "在桌面上，侧栏收拢到没有宽度，其内容保持完整，略微滑动并淡出。在手机上，抽屉滑到页面之上，变暗的页面淡入。菜单按钮在同样的时间内改变形状。",
+    "pt": "Em um computador, a coluna se fecha até sumir enquanto o seu conteúdo, mantido inteiro, desliza um pouco e some. Em um celular, a gaveta desliza sobre a página e a página escurecida esmaece. O botão de menu muda de forma no mesmo tempo."
+  },
+  "It is open, or shut, at once.": {
+    "ja": "一瞬で開き、一瞬で閉じます。",
+    "tr": "Bir anda açıktır ya da kapalıdır.",
+    "ru": "Она сразу открыта или сразу закрыта.",
+    "zh": "立即打开，或立即关上。",
+    "pt": "Abre, ou fecha, de uma vez."
+  },
+  "Slide": {
+    "ja": "スライド",
+    "tr": "Kayma",
+    "ru": "Сдвиг",
+    "zh": "滑动",
+    "pt": "Deslize"
+  },
+  "Skeleton": {
+    "ja": "Skeleton",
+    "tr": "Skeleton",
+    "ru": "Skeleton",
+    "zh": "Skeleton",
+    "pt": "Skeleton"
+  },
+  "A band of light crosses the block, or the block breathes to 70% of itself and back. Slow and faint, so a waiting page stays calm. Both repeat.": {
+    "ja": "光の帯がブロックを横切るか、ブロックが 70% まで薄くなって戻る呼吸をします。ゆっくりと淡いので、待っているページは落ち着いたままです。どちらも繰り返します。",
+    "tr": "Bloğun üzerinden bir ışık bandı geçer ya da blok kendisinin %70 kadarına inip geri dönerek nefes alır. Yavaş ve soluktur, böylece bekleyen sayfa sakin kalır. İkisi de yinelenir.",
+    "ru": "По блоку проходит полоса света, или блок «дышит»: тускнеет до 70% и возвращается. Медленно и едва заметно, чтобы ожидающая страница оставалась спокойной. Оба движения повторяются.",
+    "zh": "一道光带扫过色块，或者色块“呼吸”到自身的 70% 再恢复。缓慢而轻淡，让等待中的页面保持平静。两者都会重复。",
+    "pt": "Uma faixa de luz atravessa o bloco, ou o bloco respira até 70% de si mesmo e volta. Lento e discreto, para que uma página em espera continue calma. Os dois se repetem."
+  },
+  "Neither runs: the block is still.": {
+    "ja": "どちらも動きません。ブロックは静止しています。",
+    "tr": "İkisi de çalışmaz: blok durgundur.",
+    "ru": "Ни одно не работает: блок неподвижен.",
+    "zh": "两者都不运行：色块静止不动。",
+    "pt": "Nenhum dos dois roda: o bloco fica parado."
+  },
+  "Sheen": {
+    "ja": "光沢",
+    "tr": "Parıltı",
+    "ru": "Блик",
+    "zh": "光泽",
+    "pt": "Brilho"
+  },
+  "Breathe": {
+    "ja": "呼吸",
+    "tr": "Nefes",
+    "ru": "Дыхание",
+    "zh": "呼吸",
+    "pt": "Respiração"
+  },
+  "Image viewer": {
+    "ja": "画像ビューアー",
+    "tr": "Görsel görüntüleyici",
+    "ru": "Просмотр изображений",
+    "zh": "图片查看器",
+    "pt": "Visualizador de imagens"
+  },
+  "The viewer fades in while the picture grows from the place it was pressed to its place in the viewer. Closing, the picture goes back to where it came from while the viewer fades.": {
+    "ja": "ビューアーがフェードインする間に、画像は押された場所からビューアー内の位置へと大きくなります。閉じるときは、ビューアーがフェードする間に画像が元の場所へ戻ります。",
+    "tr": "Görüntüleyici belirirken resim, basıldığı yerden görüntüleyicideki yerine doğru büyür. Kapanırken, görüntüleyici solarken resim geldiği yere geri döner.",
+    "ru": "Средство просмотра плавно появляется, а изображение растёт от места, где на него нажали, до своего места в просмотре. При закрытии изображение возвращается туда, откуда пришло, пока просмотр исчезает.",
+    "zh": "查看器淡入，同时图片从被按下的位置放大到它在查看器中的位置。关闭时，查看器淡出，图片回到它原来的地方。",
+    "pt": "O visualizador aparece gradualmente enquanto a imagem cresce do lugar em que foi pressionada até o seu lugar no visualizador. Ao fechar, a imagem volta para de onde veio enquanto o visualizador some."
+  },
+  "Open": {
+    "ja": "開く",
+    "tr": "Açılma",
+    "ru": "Открытие",
+    "zh": "打开",
+    "pt": "Abertura"
+  },
+  "Close": {
+    "ja": "閉じる",
+    "tr": "Kapanma",
+    "ru": "Закрытие",
+    "zh": "关闭",
+    "pt": "Fechamento"
+  },
+  "To see-through": {
+    "ja": "透明 へ",
+    "tr": "Bitiş: saydam",
+    "ru": "Конец: прозрачный",
+    "zh": "终点：透明",
+    "pt": "Para: transparente"
+  },
+  "Rolling number": {
+    "ja": "回転する数字",
+    "tr": "Yuvarlanan sayı",
+    "ru": "Число с прокруткой",
+    "zh": "滚动数字",
+    "pt": "Número rolante"
+  },
+  "Only the digits that changed roll: a higher value comes down from the top as the old digit leaves down, a lower one the other way. A place that comes or goes (9 to 10) opens or closes over the same time.": {
+    "ja": "変わった桁だけが回転します。値が大きくなると、古い数字が下へ去るのに合わせて新しい数字が上から降りてきます。小さくなるときはその逆です。現れたり消えたりする桁（9 から 10）は、同じ時間をかけて開閉します。",
+    "tr": "Yalnızca değişen basamaklar yuvarlanır: daha yüksek bir değer, eski rakam aşağı doğru ayrılırken yukarıdan iner; daha düşük bir değer ise tersi yönde gelir. Gelen ya da giden bir basamak (9'dan 10'a) aynı sürede açılır ya da kapanır.",
+    "ru": "Прокручиваются только изменившиеся цифры: большее значение спускается сверху, пока старая цифра уходит вниз, меньшее идёт в обратную сторону. Разряд, который появляется или исчезает (с 9 до 10), раскрывается или закрывается за то же время.",
+    "zh": "只有发生变化的数位滚动：数值变大时，新数字从上方落下，旧数字向下离开；变小时则相反。新增或消失的数位（9 到 10）在同样的时间内展开或收起。",
+    "pt": "Só os dígitos que mudaram rolam: um valor maior desce do topo enquanto o dígito antigo sai por baixo, um menor faz o caminho contrário. Uma casa que surge ou some (de 9 para 10) abre ou fecha no mesmo tempo."
+  },
+  "The new value is simply there.": {
+    "ja": "新しい値がそのまま表示されます。",
+    "tr": "Yeni değer doğrudan oradadır.",
+    "ru": "Новое значение просто оказывается на месте.",
+    "zh": "新的值直接出现。",
+    "pt": "O novo valor simplesmente está lá."
+  },
+  "Roll": {
+    "ja": "ロール",
+    "tr": "Yuvarlanma",
+    "ru": "Прокрутка",
+    "zh": "滚动",
+    "pt": "Rolagem"
+  },
+  "From see-through, 100% of its height higher": {
+    "ja": "透明、自身の高さの 100% 上 から",
+    "tr": "Başlangıç: saydam, yüksekliğinin %100 kadarı yukarıda",
+    "ru": "Начало: прозрачный, на 100% своей высоты выше",
+    "zh": "起点：透明，向上偏移自身高度的 100%",
+    "pt": "De: transparente, 100% da sua altura mais acima"
+  },
+  "Expand from origin": {
+    "ja": "元の位置から展開",
+    "tr": "Kaynağından genişleme",
+    "ru": "Раскрытие из источника",
+    "zh": "从原位展开",
+    "pt": "Expandir da origem"
+  },
+  "A frame grows from the pressed thing's place to the panel's, turning from its look into the panel's; the thing's copy fades out as the panel's contents fade in; one picture or title keeps its place. Closing runs it backwards.": {
+    "ja": "枠が、押されたものの位置からパネルの位置へと大きくなり、その見た目からパネルの見た目へと変わります。押されたものの文言はフェードアウトし、パネルの中身がフェードインします。画像またはタイトルのどちらか 1 つは位置を保ちます。閉じるときは逆にたどります。",
+    "tr": "Bir çerçeve, basılan öğenin yerinden panelin yerine büyür ve onun görünümünden panelin görünümüne dönüşür; panelin içeriği belirirken öğenin metni solar; tek bir resim ya da başlık yerini korur. Kapanış bunu tersine çalıştırır.",
+    "ru": "Рамка растёт от места нажатого объекта до места панели, превращаясь из его вида в вид панели; текст объекта исчезает, пока проявляется содержимое панели; одно изображение или заголовок остаётся на месте. Закрытие проигрывает это в обратном порядке.",
+    "zh": "一个框从被按下之物的位置放大到面板的位置，并从它的外观变为面板的外观；它的文字淡出，同时面板的内容淡入；一张图片或标题保持在原位。关闭时反向进行。",
+    "pt": "Uma moldura cresce do lugar da coisa pressionada até o do painel, passando da aparência dela para a do painel; o texto da coisa some enquanto o conteúdo do painel aparece; uma imagem ou um título mantém o seu lugar. Fechar roda tudo ao contrário."
+  },
+  "Nothing grows: the panel fades in and out as a Modal does.": {
+    "ja": "何も大きくなりません。パネルは Modal と同じようにフェードイン、フェードアウトします。",
+    "tr": "Hiçbir şey büyümez: panel, bir Modal gibi belirir ve solar.",
+    "ru": "Ничего не растёт: панель появляется и исчезает, как Modal.",
+    "zh": "没有任何东西放大：面板像 Modal 一样淡入和淡出。",
+    "pt": "Nada cresce: o painel aparece e some como um Modal."
+  },
+  "Float up": {
+    "ja": "浮き上がり",
+    "tr": "Yukarı süzülme",
+    "ru": "Всплытие",
+    "zh": "上浮",
+    "pt": "Subir flutuando"
+  },
+  "Content rises 28px into place as it fades in, once, when it comes into view. Things that arrive together follow one another 0.08s apart, up to the third.": {
+    "ja": "コンテンツは、表示領域に入ったときに一度だけ、フェードインしながら 28px 上がって所定の位置に収まります。同時に現れるものは 0.08s ずつ間をあけて続き、3 番目までずれます。",
+    "tr": "İçerik, görünüme girdiğinde, bir kez, belirirken 28px yükselerek yerine oturur. Birlikte gelenler, üçüncüye kadar, 0,08s arayla birbirini izler.",
+    "ru": "Содержимое поднимается на 28px на своё место и плавно появляется, один раз, когда попадает в поле зрения. То, что появляется вместе, следует друг за другом с интервалом 0,08s, вплоть до третьего.",
+    "zh": "内容在进入视野时上升 28px 落到位并淡入，只此一次。同时到达的内容相隔 0.08s 依次出现，最多到第三个。",
+    "pt": "O conteúdo sobe 28px até o seu lugar enquanto aparece, uma única vez, quando entra na área visível. O que chega junto segue um ao outro com 0,08s de intervalo, até o terceiro."
+  },
+  "Everything is simply there.": {
+    "ja": "すべてが最初からそこにあります。",
+    "tr": "Her şey doğrudan oradadır.",
+    "ru": "Всё просто находится на месте.",
+    "zh": "一切都直接在那里。",
+    "pt": "Tudo simplesmente está lá."
+  },
+  "From see-through, 28px lower": {
+    "ja": "透明、28px 下 から",
+    "tr": "Başlangıç: saydam, 28px aşağıda",
+    "ru": "Начало: прозрачный, на 28px ниже",
+    "zh": "起点：透明，向下偏移 28px",
+    "pt": "De: transparente, 28px mais abaixo"
+  },
+  "Copied": {
+    "ja": "Copied",
+    "tr": "Copied",
+    "ru": "Copied",
+    "zh": "Copied",
+    "pt": "Copied"
+  },
+  "The copy button's icon turns to a check, and its name to Copied, for 1.5 seconds. Nothing slides or fades.": {
+    "ja": "コピーボタンのアイコンがチェックに、名前が Copied に、1.5 秒間変わります。何もスライドせず、フェードもしません。",
+    "tr": "Kopyalama düğmesinin simgesi 1,5 saniyeliğine onay işaretine, adı da Copied'e döner. Hiçbir şey kaymaz ya da solmaz.",
+    "ru": "Значок кнопки копирования на 1,5 секунды превращается в галочку, а её название — в Copied. Ничего не сдвигается и не растворяется.",
+    "zh": "复制按钮的图标变为对勾，名称变为 Copied，持续 1.5 秒。没有任何滑动或淡化。",
+    "pt": "O ícone do botão de copiar vira um visto, e o seu nome vira Copied, por 1,5 segundo. Nada desliza nem esmaece."
+  },
+  "The same: nothing moves.": {
+    "ja": "同じです。何も動きません。",
+    "tr": "Aynı: hiçbir şey hareket etmez.",
+    "ru": "То же самое: ничего не движется.",
+    "zh": "相同：没有任何东西移动。",
+    "pt": "O mesmo: nada se move."
+  },
+  "Moves": {
+    "ja": "動きの数",
+    "tr": "Hareket sayısı",
+    "ru": "Движений",
+    "zh": "动作数",
+    "pt": "Movimentos"
+  },
+  "Where": {
+    "ja": "場所",
+    "tr": "Nerede",
+    "ru": "Где",
+    "zh": "位置",
+    "pt": "Onde"
+  },
+  "Badge, in": {
+    "ja": "Badge、登場",
+    "tr": "Badge, giriş",
+    "ru": "Badge, появление",
+    "zh": "Badge，进入",
+    "pt": "Badge, entrada"
+  },
+  "Badge, out": {
+    "ja": "Badge、退場",
+    "tr": "Badge, çıkış",
+    "ru": "Badge, уход",
+    "zh": "Badge，离开",
+    "pt": "Badge, saída"
+  },
+  "Tooltip, show": {
+    "ja": "Tooltip、表示",
+    "tr": "Tooltip, gösterme",
+    "ru": "Tooltip, показ",
+    "zh": "Tooltip，显示",
+    "pt": "Tooltip, exibição"
+  },
+  "Tooltip, hide": {
+    "ja": "Tooltip、非表示",
+    "tr": "Tooltip, gizleme",
+    "ru": "Tooltip, скрытие",
+    "zh": "Tooltip，隐藏",
+    "pt": "Tooltip, ocultação"
+  },
+  "Grow from the button, hide": {
+    "ja": "ボタンから広がる、非表示",
+    "tr": "Düğmeden büyüme, gizleme",
+    "ru": "Рост из кнопки, скрытие",
+    "zh": "从按钮展开，隐藏",
+    "pt": "Crescer a partir do botão, ocultação"
+  },
+  "Grow from the button, show": {
+    "ja": "ボタンから広がる、表示",
+    "tr": "Düğmeden büyüme, gösterme",
+    "ru": "Рост из кнопки, показ",
+    "zh": "从按钮展开，显示",
+    "pt": "Crescer a partir do botão, exibição"
+  },
+  "Modal, out": {
+    "ja": "Modal、退場",
+    "tr": "Modal, çıkış",
+    "ru": "Modal, уход",
+    "zh": "Modal，离开",
+    "pt": "Modal, saída"
+  },
+  "Image viewer, close": {
+    "ja": "画像ビューアー、閉じる",
+    "tr": "Görsel görüntüleyici, kapanma",
+    "ru": "Просмотр изображений, закрытие",
+    "zh": "图片查看器，关闭",
+    "pt": "Visualizador de imagens, fechamento"
+  },
+  "Expand from origin, close": {
+    "ja": "元の位置から展開、閉じる",
+    "tr": "Kaynağından genişleme, kapanma",
+    "ru": "Раскрытие из источника, закрытие",
+    "zh": "从原位展开，关闭",
+    "pt": "Expandir da origem, fechamento"
+  },
+  "Close button, grow": {
+    "ja": "閉じるボタン、拡大",
+    "tr": "Kapatma düğmesi, büyüme",
+    "ru": "Кнопка закрытия, увеличение",
+    "zh": "关闭按钮，放大",
+    "pt": "Botão de fechar, crescimento"
+  },
+  "Toast, rise": {
+    "ja": "トースト、上昇",
+    "tr": "Toast, yükselme",
+    "ru": "Тост, подъём",
+    "zh": "Toast，上升",
+    "pt": "Toast, subida"
+  },
+  "Toast, leave": {
+    "ja": "トースト、退出",
+    "tr": "Toast, ayrılma",
+    "ru": "Тост, исчезновение",
+    "zh": "Toast，退出",
+    "pt": "Toast, partida"
+  },
+  "Floating card, in": {
+    "ja": "フローティングカード、登場",
+    "tr": "Yüzen kart, giriş",
+    "ru": "Плавающая карточка, появление",
+    "zh": "浮动卡片，进入",
+    "pt": "Cartão flutuante, entrada"
+  },
+  "Floating card, out": {
+    "ja": "フローティングカード、退場",
+    "tr": "Yüzen kart, çıkış",
+    "ru": "Плавающая карточка, уход",
+    "zh": "浮动卡片，离开",
+    "pt": "Cartão flutuante, saída"
+  },
+  "Sidebar, slide": {
+    "ja": "Sidebar、スライド",
+    "tr": "Sidebar, kayma",
+    "ru": "Sidebar, сдвиг",
+    "zh": "Sidebar，滑动",
+    "pt": "Sidebar, deslize"
+  },
+  "Expand from origin, open": {
+    "ja": "元の位置から展開、開く",
+    "tr": "Kaynağından genişleme, açılma",
+    "ru": "Раскрытие из источника, открытие",
+    "zh": "从原位展开，打开",
+    "pt": "Expandir da origem, abertura"
+  },
+  "Modal, in": {
+    "ja": "Modal、登場",
+    "tr": "Modal, giriş",
+    "ru": "Modal, появление",
+    "zh": "Modal，进入",
+    "pt": "Modal, entrada"
+  },
+  "Progress, glide": {
+    "ja": "Progress、滑らかな移動",
+    "tr": "Progress, süzülme",
+    "ru": "Progress, скольжение",
+    "zh": "Progress，滑移",
+    "pt": "Progress, deslize suave"
+  },
+  "Sheet, move": {
+    "ja": "Sheet、動き",
+    "tr": "Sheet, hareket",
+    "ru": "Sheet, движение",
+    "zh": "Sheet，动作",
+    "pt": "Sheet, movimento"
+  },
+  "ThemeToggle, fade": {
+    "ja": "ThemeToggle、フェード",
+    "tr": "ThemeToggle, solma",
+    "ru": "ThemeToggle, растворение",
+    "zh": "ThemeToggle，淡化",
+    "pt": "ThemeToggle, esmaecimento"
+  },
+  "Wings, fold": {
+    "ja": "ウィング、折りたたみ",
+    "tr": "Kanatlar, katlanma",
+    "ru": "Крылья, складывание",
+    "zh": "双翼，折叠",
+    "pt": "Asas, dobra"
+  },
+  "Image viewer, open": {
+    "ja": "画像ビューアー、開く",
+    "tr": "Görsel görüntüleyici, açılma",
+    "ru": "Просмотр изображений, открытие",
+    "zh": "图片查看器，打开",
+    "pt": "Visualizador de imagens, abertura"
+  },
+  "Rolling number, roll": {
+    "ja": "回転する数字、ロール",
+    "tr": "Yuvarlanan sayı, yuvarlanma",
+    "ru": "Число с прокруткой, прокрутка",
+    "zh": "滚动数字，滚动",
+    "pt": "Número rolante, rolagem"
+  },
+  "ThemeToggle, turn": {
+    "ja": "ThemeToggle、回転",
+    "tr": "ThemeToggle, dönme",
+    "ru": "ThemeToggle, поворот",
+    "zh": "ThemeToggle，旋转",
+    "pt": "ThemeToggle, giro"
+  },
+  "Float up, rise": {
+    "ja": "浮き上がり、上昇",
+    "tr": "Yukarı süzülme, yükselme",
+    "ru": "Всплытие, подъём",
+    "zh": "上浮，上升",
+    "pt": "Subir flutuando, subida"
+  },
+  "Progress, slide in": {
+    "ja": "Progress、スライドイン",
+    "tr": "Progress, kayarak giriş",
+    "ru": "Progress, въезд",
+    "zh": "Progress，滑入",
+    "pt": "Progress, deslize para dentro"
+  },
+  "Transfer bar, waiting": {
+    "ja": "転送バー、待機",
+    "tr": "Aktarım çubuğu, bekleme",
+    "ru": "Полоса передачи, ожидание",
+    "zh": "传输进度条，等待",
+    "pt": "Barra de transferência, espera"
+  },
+  "Copied, copied": {
+    "ja": "Copied、Copied",
+    "tr": "Copied, copied",
+    "ru": "Copied, copied",
+    "zh": "Copied，Copied",
+    "pt": "Copied, copied"
+  },
+  "Transfer bar, pulse": {
+    "ja": "転送バー、パルス",
+    "tr": "Aktarım çubuğu, nabız",
+    "ru": "Полоса передачи, пульсация",
+    "zh": "传输进度条，脉动",
+    "pt": "Barra de transferência, pulso"
+  },
+  "Transfer bar, sweep": {
+    "ja": "転送バー、スイープ",
+    "tr": "Aktarım çubuğu, süpürme",
+    "ru": "Полоса передачи, пробег света",
+    "zh": "传输进度条，扫光",
+    "pt": "Barra de transferência, varredura"
+  },
+  "Skeleton, breathe": {
+    "ja": "Skeleton、呼吸",
+    "tr": "Skeleton, nefes",
+    "ru": "Skeleton, дыхание",
+    "zh": "Skeleton，呼吸",
+    "pt": "Skeleton, respiração"
+  },
+  "Skeleton, sheen": {
+    "ja": "Skeleton、光沢",
+    "tr": "Skeleton, parıltı",
+    "ru": "Skeleton, блик",
+    "zh": "Skeleton，光泽",
+    "pt": "Skeleton, brilho"
+  },
+  "Drawn": {
+    "ja": "図",
+    "tr": "Çizimi",
+    "ru": "График",
+    "zh": "图示",
+    "pt": "Desenho"
+  },
+  "How parts move when they come and go. Motion says where a thing came from and that it has gone, so it is short and it never moves the page under it. Every time and curve is kept in one file, which the web's styles, the components and React Native all read, and which this page is drawn from: 19 parts, 32 moves.": {
+    "ja": "部品が現れたり消えたりするときの動き方です。モーションは、あるものがどこから来たか、そして去ったことを伝えます。だから短く、その下のページを動かすことはありません。すべての時間とカーブは 1 つのファイルにまとめられ、ウェブのスタイル、コンポーネント、React Native のすべてがそれを読みます。このページもそのファイルから描かれています：19 の部品、32 の動き。",
+    "tr": "Parçaların gelirken ve giderken nasıl hareket ettiği. Hareket, bir şeyin nereden geldiğini ve gittiğini söyler; bu yüzden kısadır ve altındaki sayfayı asla oynatmaz. Her süre ve eğri tek bir dosyada tutulur; web'in stilleri, bileşenler ve React Native hepsi onu okur, bu sayfa da ondan çizilir: 19 parça, 32 hareket.",
+    "ru": "Как элементы движутся, когда появляются и уходят. Движение говорит, откуда пришёл объект и что он ушёл, поэтому оно короткое и никогда не сдвигает страницу под ним. Все времена и кривые хранятся в одном файле, который читают стили для веба, компоненты и React Native и по которому построена эта страница: 19 элементов, 32 движения.",
+    "zh": "部件出现和离开时如何移动。动效说明一样东西从哪里来、并且已经离开，所以它很短，也从不移动它下面的页面。每个时间和曲线都保存在一个文件中，网页的样式、组件和 React Native 都读取它，本页也由它绘制：19 个部件，32 个动作。",
+    "pt": "Como as peças se movem quando chegam e quando saem. O movimento diz de onde uma coisa veio e que ela se foi, por isso é curto e nunca move a página que está embaixo. Todo tempo e toda curva ficam em um único arquivo, que os estilos da web, os componentes e o React Native leem, e a partir do qual esta página é desenhada: 19 peças, 32 movimentos."
+  },
+  "The Rules": {
+    "ja": "ルール",
+    "tr": "Kurallar",
+    "ru": "Правила",
+    "zh": "规则",
+    "pt": "As Regras"
+  },
+  "<1>Short.</1> A thing that answers a pointer takes 0.15s; a thing that crosses the screen 0.25s to 0.3s. Only what repeats by itself, or shows once as a flourish, is longer.": {
+    "ja": "<1>短く。</1>ポインターに応えるものは 0.15s、画面を横切るものは 0.25s から 0.3s です。それより長いのは、ひとりでに繰り返すものか、演出として一度だけ見せるものに限ります。",
+    "tr": "<1>Kısa.</1> İşaretçiye yanıt veren bir şey 0,15s sürer; ekranı geçen bir şey 0,25s ile 0,3s arası. Yalnızca kendiliğinden yinelenen ya da bir süs olarak bir kez gösterilen daha uzundur.",
+    "ru": "<1>Коротко.</1> То, что отвечает на указатель, занимает 0,15s; то, что пересекает экран, — от 0,25s до 0,3s. Дольше длится только то, что повторяется само или показывается один раз как украшение.",
+    "zh": "<1>短。</1>响应指针的东西用 0.15s；横穿屏幕的东西用 0.25s 到 0.3s。只有自行重复的，或作为点缀只出现一次的，才会更长。",
+    "pt": "<1>Curto.</1> Uma coisa que responde a um ponteiro leva 0,15s; uma que atravessa a tela, de 0,25s a 0,3s. Só o que se repete sozinho, ou aparece uma vez como um floreio, dura mais."
+  },
+  "<1>Out is quicker than in, or the same.</1> What is leaving is done with, so it does not keep the reader.": {
+    "ja": "<1>退場は登場より速いか、同じ。</1>去っていくものはもう用が済んでいるので、読む人を待たせません。",
+    "tr": "<1>Çıkış girişten hızlıdır ya da aynıdır.</1> Ayrılanın işi bitmiştir, bu yüzden okuyanı bekletmez.",
+    "ru": "<1>Уход быстрее появления или такой же.</1> С тем, что уходит, уже закончили, поэтому оно не задерживает читателя.",
+    "zh": "<1>离开比进入快，或一样快。</1>正在离开的东西已经用完，所以不会耽搁读者。",
+    "pt": "<1>Sair é mais rápido que entrar, ou igual.</1> O que está saindo já cumpriu o seu papel, então não segura o leitor."
+  },
+  "<1>Fast to start, slow to settle.</1> Most parts share one curve, so the page moves as one thing.": {
+    "ja": "<1>出だしは速く、収まりはゆっくり。</1>ほとんどの部品が 1 つのカーブを共有するので、ページ全体が 1 つのものとして動きます。",
+    "tr": "<1>Hızlı başlar, yavaş oturur.</1> Parçaların çoğu tek bir eğriyi paylaşır, böylece sayfa tek bir şey gibi hareket eder.",
+    "ru": "<1>Быстрый старт, медленное завершение.</1> У большинства элементов одна общая кривая, поэтому страница движется как единое целое.",
+    "zh": "<1>起步快，落定慢。</1>大多数部件共用一条曲线，所以整个页面像一个整体在动。",
+    "pt": "<1>Rápido para começar, lento para assentar.</1> A maioria das peças compartilha uma curva, então a página se move como uma coisa só."
+  },
+  "<1>Only the part moves.</1> It is drawn over the page, or keeps its box, so nothing beside it shifts.": {
+    "ja": "<1>動くのはその部品だけ。</1>ページの上に重ねて描かれるか、自分のボックスを保つので、隣のものがずれることはありません。",
+    "tr": "<1>Yalnızca parça hareket eder.</1> Sayfanın üzerine çizilir ya da kutusunu korur, böylece yanındaki hiçbir şey kaymaz.",
+    "ru": "<1>Движется только сам элемент.</1> Он рисуется поверх страницы или сохраняет свой блок, поэтому рядом ничего не сдвигается.",
+    "zh": "<1>只有部件本身在动。</1>它绘制在页面之上，或保持自己的盒子，所以旁边的东西不会移位。",
+    "pt": "<1>Só a peça se move.</1> Ela é desenhada sobre a página, ou mantém a sua caixa, então nada ao lado se desloca."
+  },
+  "<1>Less motion is honored.</1> When the device asks for less motion, a part fades in place or shows at once. Each part says which, below.": {
+    "ja": "<1>モーションを減らす設定を尊重します。</1>デバイスがモーションを減らすよう求めているとき、部品はその場でフェードするか、一瞬で表示されます。どちらになるかは、下の各部品に書かれています。",
+    "tr": "<1>Daha az hareket isteğine uyulur.</1> Cihaz daha az hareket istediğinde bir parça yerinde belirir ya da bir anda görünür. Hangisi olduğunu aşağıda her parça söyler.",
+    "ru": "<1>Просьба уменьшить движение соблюдается.</1> Когда устройство просит уменьшить движение, элемент проявляется на месте или показывается сразу. Что именно, сказано ниже у каждого элемента.",
+    "zh": "<1>尊重减少动态效果的设置。</1>当设备要求减少动态效果时，部件会在原位淡入或立即显示。下面每个部件都说明了是哪一种。",
+    "pt": "<1>O pedido de menos movimento é respeitado.</1> Quando o dispositivo pede menos movimento, uma peça aparece no lugar ou é mostrada de uma vez. Cada peça diz qual, abaixo."
+  },
+  "Every Motion": {
+    "ja": "すべてのモーション",
+    "tr": "Her Hareket",
+    "ru": "Все анимации",
+    "zh": "所有动效",
+    "pt": "Todos os Movimentos"
+  },
+  "Each part, in the file's order. Replay plays the move on a square, with the part's own time and curve.": {
+    "ja": "各部品を、ファイルの順に示します。「もう一度再生」を押すと、その部品自身の時間とカーブで、四角形の上で動きを再生します。",
+    "tr": "Her parça, dosyadaki sırayla. Yeniden Oynat, hareketi bir karenin üzerinde, parçanın kendi süresi ve eğrisiyle oynatır.",
+    "ru": "Каждый элемент в том порядке, в каком он идёт в файле. «Повторить» проигрывает движение на квадрате, с временем и кривой самого элемента.",
+    "zh": "每个部件，按文件中的顺序排列。“重播”会用该部件自己的时间和曲线，在一个方块上播放这个动作。",
+    "pt": "Cada peça, na ordem do arquivo. Repetir reproduz o movimento em um quadrado, com o tempo e a curva da própria peça."
+  },
+  "Replay Modal, in": {
+    "ja": "Modal、登場 をもう一度再生",
+    "tr": "Modal, giriş: yeniden oynat",
+    "ru": "Повторить: Modal, появление",
+    "zh": "重播：Modal，进入",
+    "pt": "Repetir: Modal, entrada"
+  },
+  "Replay": {
+    "ja": "もう一度再生",
+    "tr": "Yeniden Oynat",
+    "ru": "Повторить",
+    "zh": "重播",
+    "pt": "Repetir"
+  },
+  "Replay Modal, out": {
+    "ja": "Modal、退場 をもう一度再生",
+    "tr": "Modal, çıkış: yeniden oynat",
+    "ru": "Повторить: Modal, уход",
+    "zh": "重播：Modal，离开",
+    "pt": "Repetir: Modal, saída"
+  },
+  "Replay Badge, in": {
+    "ja": "Badge、登場 をもう一度再生",
+    "tr": "Badge, giriş: yeniden oynat",
+    "ru": "Повторить: Badge, появление",
+    "zh": "重播：Badge，进入",
+    "pt": "Repetir: Badge, entrada"
+  },
+  "Replay Badge, out": {
+    "ja": "Badge、退場 をもう一度再生",
+    "tr": "Badge, çıkış: yeniden oynat",
+    "ru": "Повторить: Badge, уход",
+    "zh": "重播：Badge，离开",
+    "pt": "Repetir: Badge, saída"
+  },
+  "Replay Progress, glide": {
+    "ja": "Progress、滑らかな移動 をもう一度再生",
+    "tr": "Progress, süzülme: yeniden oynat",
+    "ru": "Повторить: Progress, скольжение",
+    "zh": "重播：Progress，滑移",
+    "pt": "Repetir: Progress, deslize suave"
+  },
+  "Replay Progress, slide in": {
+    "ja": "Progress、スライドイン をもう一度再生",
+    "tr": "Progress, kayarak giriş: yeniden oynat",
+    "ru": "Повторить: Progress, въезд",
+    "zh": "重播：Progress，滑入",
+    "pt": "Repetir: Progress, deslize para dentro"
+  },
+  "Replay Sheet, move": {
+    "ja": "Sheet、動き をもう一度再生",
+    "tr": "Sheet, hareket: yeniden oynat",
+    "ru": "Повторить: Sheet, движение",
+    "zh": "重播：Sheet，动作",
+    "pt": "Repetir: Sheet, movimento"
+  },
+  "Replay Close button, grow": {
+    "ja": "閉じるボタン、拡大 をもう一度再生",
+    "tr": "Kapatma düğmesi, büyüme: yeniden oynat",
+    "ru": "Повторить: Кнопка закрытия, увеличение",
+    "zh": "重播：关闭按钮，放大",
+    "pt": "Repetir: Botão de fechar, crescimento"
+  },
+  "Replay ThemeToggle, turn": {
+    "ja": "ThemeToggle、回転 をもう一度再生",
+    "tr": "ThemeToggle, dönme: yeniden oynat",
+    "ru": "Повторить: ThemeToggle, поворот",
+    "zh": "重播：ThemeToggle，旋转",
+    "pt": "Repetir: ThemeToggle, giro"
+  },
+  "Replay ThemeToggle, fade": {
+    "ja": "ThemeToggle、フェード をもう一度再生",
+    "tr": "ThemeToggle, solma: yeniden oynat",
+    "ru": "Повторить: ThemeToggle, растворение",
+    "zh": "重播：ThemeToggle，淡化",
+    "pt": "Repetir: ThemeToggle, esmaecimento"
+  },
+  "Replay Tooltip, show": {
+    "ja": "Tooltip、表示 をもう一度再生",
+    "tr": "Tooltip, gösterme: yeniden oynat",
+    "ru": "Повторить: Tooltip, показ",
+    "zh": "重播：Tooltip，显示",
+    "pt": "Repetir: Tooltip, exibição"
+  },
+  "Replay Tooltip, hide": {
+    "ja": "Tooltip、非表示 をもう一度再生",
+    "tr": "Tooltip, gizleme: yeniden oynat",
+    "ru": "Повторить: Tooltip, скрытие",
+    "zh": "重播：Tooltip，隐藏",
+    "pt": "Repetir: Tooltip, ocultação"
+  },
+  "Replay Grow from the button, show": {
+    "ja": "ボタンから広がる、表示 をもう一度再生",
+    "tr": "Düğmeden büyüme, gösterme: yeniden oynat",
+    "ru": "Повторить: Рост из кнопки, показ",
+    "zh": "重播：从按钮展开，显示",
+    "pt": "Repetir: Crescer a partir do botão, exibição"
+  },
+  "Replay Grow from the button, hide": {
+    "ja": "ボタンから広がる、非表示 をもう一度再生",
+    "tr": "Düğmeden büyüme, gizleme: yeniden oynat",
+    "ru": "Повторить: Рост из кнопки, скрытие",
+    "zh": "重播：从按钮展开，隐藏",
+    "pt": "Repetir: Crescer a partir do botão, ocultação"
+  },
+  "Replay Wings, fold": {
+    "ja": "ウィング、折りたたみ をもう一度再生",
+    "tr": "Kanatlar, katlanma: yeniden oynat",
+    "ru": "Повторить: Крылья, складывание",
+    "zh": "重播：双翼，折叠",
+    "pt": "Repetir: Asas, dobra"
+  },
+  "Replay Toast, rise": {
+    "ja": "トースト、上昇 をもう一度再生",
+    "tr": "Toast, yükselme: yeniden oynat",
+    "ru": "Повторить: Тост, подъём",
+    "zh": "重播：Toast，上升",
+    "pt": "Repetir: Toast, subida"
+  },
+  "Replay Toast, leave": {
+    "ja": "トースト、退出 をもう一度再生",
+    "tr": "Toast, ayrılma: yeniden oynat",
+    "ru": "Повторить: Тост, исчезновение",
+    "zh": "重播：Toast，退出",
+    "pt": "Repetir: Toast, partida"
+  },
+  "Replay Floating card, in": {
+    "ja": "フローティングカード、登場 をもう一度再生",
+    "tr": "Yüzen kart, giriş: yeniden oynat",
+    "ru": "Повторить: Плавающая карточка, появление",
+    "zh": "重播：浮动卡片，进入",
+    "pt": "Repetir: Cartão flutuante, entrada"
+  },
+  "Replay Floating card, out": {
+    "ja": "フローティングカード、退場 をもう一度再生",
+    "tr": "Yüzen kart, çıkış: yeniden oynat",
+    "ru": "Повторить: Плавающая карточка, уход",
+    "zh": "重播：浮动卡片，离开",
+    "pt": "Repetir: Cartão flutuante, saída"
+  },
+  "Replay Transfer bar, sweep": {
+    "ja": "転送バー、スイープ をもう一度再生",
+    "tr": "Aktarım çubuğu, süpürme: yeniden oynat",
+    "ru": "Повторить: Полоса передачи, пробег света",
+    "zh": "重播：传输进度条，扫光",
+    "pt": "Repetir: Barra de transferência, varredura"
+  },
+  "Replay Transfer bar, pulse": {
+    "ja": "転送バー、パルス をもう一度再生",
+    "tr": "Aktarım çubuğu, nabız: yeniden oynat",
+    "ru": "Повторить: Полоса передачи, пульсация",
+    "zh": "重播：传输进度条，脉动",
+    "pt": "Repetir: Barra de transferência, pulso"
+  },
+  "Replay Transfer bar, waiting": {
+    "ja": "転送バー、待機 をもう一度再生",
+    "tr": "Aktarım çubuğu, bekleme: yeniden oynat",
+    "ru": "Повторить: Полоса передачи, ожидание",
+    "zh": "重播：传输进度条，等待",
+    "pt": "Repetir: Barra de transferência, espera"
+  },
+  "Replay Sidebar, slide": {
+    "ja": "Sidebar、スライド をもう一度再生",
+    "tr": "Sidebar, kayma: yeniden oynat",
+    "ru": "Повторить: Sidebar, сдвиг",
+    "zh": "重播：Sidebar，滑动",
+    "pt": "Repetir: Sidebar, deslize"
+  },
+  "Replay Skeleton, sheen": {
+    "ja": "Skeleton、光沢 をもう一度再生",
+    "tr": "Skeleton, parıltı: yeniden oynat",
+    "ru": "Повторить: Skeleton, блик",
+    "zh": "重播：Skeleton，光泽",
+    "pt": "Repetir: Skeleton, brilho"
+  },
+  "Replay Skeleton, breathe": {
+    "ja": "Skeleton、呼吸 をもう一度再生",
+    "tr": "Skeleton, nefes: yeniden oynat",
+    "ru": "Повторить: Skeleton, дыхание",
+    "zh": "重播：Skeleton，呼吸",
+    "pt": "Repetir: Skeleton, respiração"
+  },
+  "Replay Image viewer, open": {
+    "ja": "画像ビューアー、開く をもう一度再生",
+    "tr": "Görsel görüntüleyici, açılma: yeniden oynat",
+    "ru": "Повторить: Просмотр изображений, открытие",
+    "zh": "重播：图片查看器，打开",
+    "pt": "Repetir: Visualizador de imagens, abertura"
+  },
+  "Replay Image viewer, close": {
+    "ja": "画像ビューアー、閉じる をもう一度再生",
+    "tr": "Görsel görüntüleyici, kapanma: yeniden oynat",
+    "ru": "Повторить: Просмотр изображений, закрытие",
+    "zh": "重播：图片查看器，关闭",
+    "pt": "Repetir: Visualizador de imagens, fechamento"
+  },
+  "Replay Rolling number, roll": {
+    "ja": "回転する数字、ロール をもう一度再生",
+    "tr": "Yuvarlanan sayı, yuvarlanma: yeniden oynat",
+    "ru": "Повторить: Число с прокруткой, прокрутка",
+    "zh": "重播：滚动数字，滚动",
+    "pt": "Repetir: Número rolante, rolagem"
+  },
+  "Replay Expand from origin, open": {
+    "ja": "元の位置から展開、開く をもう一度再生",
+    "tr": "Kaynağından genişleme, açılma: yeniden oynat",
+    "ru": "Повторить: Раскрытие из источника, открытие",
+    "zh": "重播：从原位展开，打开",
+    "pt": "Repetir: Expandir da origem, abertura"
+  },
+  "Replay Expand from origin, close": {
+    "ja": "元の位置から展開、閉じる をもう一度再生",
+    "tr": "Kaynağından genişleme, kapanma: yeniden oynat",
+    "ru": "Повторить: Раскрытие из источника, закрытие",
+    "zh": "重播：从原位展开，关闭",
+    "pt": "Repetir: Expandir da origem, fechamento"
+  },
+  "Replay Float up, rise": {
+    "ja": "浮き上がり、上昇 をもう一度再生",
+    "tr": "Yukarı süzülme, yükselme: yeniden oynat",
+    "ru": "Повторить: Всплытие, подъём",
+    "zh": "重播：上浮，上升",
+    "pt": "Repetir: Subir flutuando, subida"
+  },
+  "Replay Copied, copied": {
+    "ja": "Copied、Copied をもう一度再生",
+    "tr": "Copied, copied: yeniden oynat",
+    "ru": "Повторить: Copied, copied",
+    "zh": "重播：Copied，Copied",
+    "pt": "Repetir: Copied, copied"
+  },
+  "Times and Curves": {
+    "ja": "時間とカーブ",
+    "tr": "Süreler ve Eğriler",
+    "ru": "Времена и кривые",
+    "zh": "时间与曲线",
+    "pt": "Tempos e Curvas"
+  },
+  "The times and curves the parts share, counted from the file. A new part takes one of these before it adds another: the fewer there are, the more the page moves as one thing.": {
+    "ja": "部品が共有する時間とカーブを、ファイルから数えたものです。新しい部品は、別のものを増やす前に、まずこの中から選びます。数が少ないほど、ページは 1 つのものとして動きます。",
+    "tr": "Parçaların paylaştığı, dosyadan sayılan süreler ve eğriler. Yeni bir parça, bir yenisini eklemeden önce bunlardan birini alır: ne kadar az olurlarsa sayfa o kadar tek bir şey gibi hareket eder.",
+    "ru": "Времена и кривые, общие для элементов, подсчитанные по файлу. Новый элемент берёт одно из этих значений, прежде чем добавлять ещё одно: чем их меньше, тем больше страница движется как единое целое.",
+    "zh": "各部件共用的时间和曲线，从文件中统计得出。新部件在增加新的数值之前，先从这些当中选一个：数值越少，页面越像一个整体在动。",
+    "pt": "Os tempos e as curvas que as peças compartilham, contados a partir do arquivo. Uma peça nova usa um destes antes de acrescentar outro: quanto menos houver, mais a página se move como uma coisa só."
+  },
+  "Times": {
+    "ja": "時間",
+    "tr": "Süreler",
+    "ru": "Времена",
+    "zh": "时间",
+    "pt": "Tempos"
+  },
+  "Curves": {
+    "ja": "カーブ",
+    "tr": "Eğriler",
+    "ru": "Кривые",
+    "zh": "曲线",
+    "pt": "Curvas"
+  },
+  "Where the Numbers Live": {
+    "ja": "数値の置き場所",
+    "tr": "Sayılar Nerede Durur",
+    "ru": "Где хранятся числа",
+    "zh": "数值存放在哪里",
+    "pt": "Onde Ficam os Números"
+  },
+  "<1>src/styles/motion.json</1> is the one copy. The build writes it into SCSS variables (<2>$motion-modal-in-duration</2>), which the components' styles use; a component that needs a time in code (when to hide a Modal that has left) reads the same file; and <3>@nurvus/native</3> copies it and runs the same numbers on a phone. Change a number there and the web, the phone and this page change together. To use a time in an app, take the component: it brings its motion with it. See <4>Loading</4> for how a page comes in, and <5>Animated Type</5> for words that move.": {
+    "ja": "<1>src/styles/motion.json</1> が唯一の原本です。ビルドはこれを SCSS 変数（<2>$motion-modal-in-duration</2>）に書き出し、コンポーネントのスタイルがそれを使います。コードの中で時間が必要なコンポーネント（去った Modal をいつ隠すか）は同じファイルを読みます。そして <3>@nurvus/native</3> はこれをコピーして、同じ数値をスマートフォンで動かします。ここで数値を変えれば、ウェブ、スマートフォン、このページが一緒に変わります。アプリで時間を使いたいときは、コンポーネントを使ってください。モーションはコンポーネントに付いてきます。ページの現れ方は <4>読み込み</4>、動く文字は <5>アニメーション文字</5> を参照してください。",
+    "tr": "<1>src/styles/motion.json</1> tek kopyadır. Derleme onu SCSS değişkenlerine (<2>$motion-modal-in-duration</2>) yazar ve bileşenlerin stilleri bunları kullanır; kodda bir süreye gerek duyan bir bileşen (ayrılmış bir Modal'ı ne zaman gizleyeceği) aynı dosyayı okur; <3>@nurvus/native</3> da onu kopyalar ve aynı sayıları telefonda çalıştırır. Oradaki bir sayıyı değiştirin; web, telefon ve bu sayfa birlikte değişir. Bir uygulamada bir süreyi kullanmak için bileşeni alın: hareketini yanında getirir. Bir sayfanın nasıl geldiği için <4>Yükleme</4>, hareket eden sözcükler için <5>Hareketli Yazı</5> sayfasına bakın.",
+    "ru": "<1>src/styles/motion.json</1> — единственная копия. Сборка записывает её в переменные SCSS (<2>$motion-modal-in-duration</2>), которые используют стили компонентов; компонент, которому время нужно в коде (когда скрыть ушедший Modal), читает тот же файл; а <3>@nurvus/native</3> копирует его и запускает те же числа на телефоне. Измените число там, и веб, телефон и эта страница изменятся вместе. Чтобы использовать время в приложении, возьмите компонент: он приносит свою анимацию с собой. О том, как появляется страница, см. <4>Загрузка</4>, а о движущихся словах — <5>Анимированный текст</5>.",
+    "zh": "<1>src/styles/motion.json</1> 是唯一的一份。构建会把它写入 SCSS 变量（<2>$motion-modal-in-duration</2>），供组件的样式使用；需要在代码中用到时间的组件（何时隐藏已离开的 Modal）读取同一个文件；<3>@nurvus/native</3> 则复制它，并在手机上运行同样的数值。在那里改一个数值，网页、手机和本页会一起改变。要在应用中使用某个时间，请直接使用组件：它自带动效。页面如何进入请参阅<4>加载</4>，会动的文字请参阅<5>动态文字</5>。",
+    "pt": "<1>src/styles/motion.json</1> é a única cópia. O build o grava em variáveis SCSS (<2>$motion-modal-in-duration</2>), que os estilos dos componentes usam; um componente que precisa de um tempo no código (quando esconder um Modal que saiu) lê o mesmo arquivo; e <3>@nurvus/native</3> o copia e roda os mesmos números em um celular. Mude um número lá e a web, o celular e esta página mudam juntos. Para usar um tempo em um app, use o componente: ele traz o seu movimento consigo. Veja <4>Carregamento</4> para saber como uma página entra, e <5>Texto Animado</5> para palavras que se movem."
+  },
+  "Motion is paused (the foot of the page), so nothing plays.": {
+    "ja": "モーションは一時停止中（ページの下部）のため、何も再生されません。",
+    "tr": "Hareket duraklatıldı (sayfanın altında), bu yüzden hiçbir şey oynatılmaz.",
+    "ru": "Анимация приостановлена (внизу страницы), поэтому ничего не воспроизводится.",
+    "zh": "动效已暂停（见页面底部），因此不会播放。",
+    "pt": "O movimento está pausado (no pé da página), então nada é reproduzido."
+  },
+  "This device asks for less motion, so nothing plays.": {
+    "ja": "このデバイスはモーションを減らすよう求めているため、何も再生されません。",
+    "tr": "Bu cihaz daha az hareket istiyor, bu yüzden hiçbir şey oynatılmaz.",
+    "ru": "Устройство просит уменьшить движение, поэтому ничего не воспроизводится.",
+    "zh": "此设备要求减少动态效果，因此不会播放。",
+    "pt": "Este dispositivo pede menos movimento, então nada é reproduzido."
+  }
+}

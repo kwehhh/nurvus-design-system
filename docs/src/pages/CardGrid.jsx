@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Button, Checkbox, Slider, Tag, TextField } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 // The rule itself, as apps get it: every number and drawing on this page is worked out by these, never typed.
 import { CARD_GRID, GOLDEN_RATIO, cardGridColumns, cardGridGoldenMax, cardGridPlaces, cardGridRange } from '../../../src/cardGrid';
 import { PHONE as PHONE_RULE, isPhone } from '../../../src/phone';
@@ -106,19 +108,19 @@ function Tester() {
   return (
     <div className="cg-tester" data-cg-tester>
       <div className="cg-controls">
-        <Slider label="Window width" min={ 280 } max={ 3840 } step={ 1 } value={ win } onChange={ (value) => setWin(value) } showValue format={ (value) => `${value}px` } />
-        <div className="cg-presets" role="group" aria-label="Window widths">
+        <Slider label={ tx('Window width') } min={ 280 } max={ 3840 } step={ 1 } value={ win } onChange={ (value) => setWin(value) } showValue format={ (value) => `${value}px` } />
+        <div className="cg-presets" role="group" aria-label={ tx('Window widths') }>
           { PRESETS.map((size) => (
             <Button key={ size } type={ size === win ? 'primary' : 'secondary' } size="small" aria-pressed={ size === win } onClick={ () => setWin(size) }>{ String(size) }</Button>
           )) }
         </div>
         <div className="cg-fields">
-          <TextField label="Narrowest card" size="small" type="number" inputMode="numeric" min="40" value={ minText } onChange={ (event) => setMinText(event.target.value) } />
-          <TextField label="Gap" size="small" type="number" inputMode="numeric" min="0" value={ gapText } onChange={ (event) => setGapText(event.target.value) } />
-          <TextField label="Widest card (rule B)" size="small" type="number" inputMode="numeric" min="40" value={ maxText } onChange={ (event) => setMaxText(event.target.value) } />
-          <TextField label="Page padding, each side" size="small" type="number" inputMode="numeric" min="0" placeholder={ String(padAt(win)) } hint={ PAD === PHONE_PAD ? `${PAD} at every width, when empty.` : `${PAD}, and ${PHONE_PAD} under ${PHONE_RULE.below} wide, when empty.` } value={ padText } onChange={ (event) => setPadText(event.target.value) } />
+          <TextField label={ tx('Narrowest card') } size="small" type="number" inputMode="numeric" min="40" value={ minText } onChange={ (event) => setMinText(event.target.value) } />
+          <TextField label={ tx('Gap') } size="small" type="number" inputMode="numeric" min="0" value={ gapText } onChange={ (event) => setGapText(event.target.value) } />
+          <TextField label={ tx('Widest card (rule B)') } size="small" type="number" inputMode="numeric" min="40" value={ maxText } onChange={ (event) => setMaxText(event.target.value) } />
+          <TextField label={ tx('Page padding, each side') } size="small" type="number" inputMode="numeric" min="0" placeholder={ String(padAt(win)) } hint={ tx(PAD === PHONE_PAD ? `${PAD} at every width, when empty.` : `${PAD}, and ${PHONE_PAD} under ${PHONE_RULE.below} wide, when empty.`) } value={ padText } onChange={ (event) => setPadText(event.target.value) } />
         </div>
-        <Checkbox label={ `Two small columns where two of ${min} don't fit` } hint={ `Each ${SMALL} or more, ${SMALL_GAP} apart: a phone.` } checked={ compact } onChange={ (checked) => setCompact(checked) } />
+        <Checkbox label={ `Two small columns where two of ${min} don't fit` } hint={ tx(`Each ${SMALL} or more, ${SMALL_GAP} apart: a phone.`) } checked={ compact } onChange={ (checked) => setCompact(checked) } />
       </div>
       <div className="cg-rules">
         { rules.map((rule) => {
@@ -129,9 +131,9 @@ function Tester() {
           return (
             <section key={ rule.id } className="cg-rule" data-cg-rule={ rule.id } data-cg-columns={ grid.columns } data-cg-card={ grid.cardWidth } aria-label={ rule.name }>
               <div className="cg-rule-head">
-                <h3 className="cg-rule-name">{ rule.name }</h3>
-                <Tag>{ `card ${rule.range}` }</Tag>
-                { rule.id === 'A' ? null : <Tag tone={ same ? undefined : 'info' }>{ same ? 'same as A here' : 'differs from A here' }</Tag> }
+                <h3 className="cg-rule-name"><T>{ rule.name }</T></h3>
+                <Tag>{ tx(`card ${rule.range}`) }</Tag>
+                { rule.id === 'A' ? null : <Tag tone={ same ? undefined : 'info' }>{ tx(same ? 'same as A here' : 'differs from A here') }</Tag> }
               </div>
               <div className="cg-window-box">
                 <Window win={ win } pad={ pad } grid={ grid } label={ `${rule.name} in a window ${win} wide: ${columnsWord(grid.columns)}, each card ${grid.cardWidth} wide.` } />
@@ -141,7 +143,7 @@ function Tester() {
                 { grid.compact ? ` · small cards, ${grid.gap} apart` : '' } · about { letters(grid.cardWidth) } letters a line
                 { capped ? ` · ${side} empty on each side, beside the page's ${pad}` : ' · nothing left over' }
               </p>
-              <p className="cg-note">{ rule.note }</p>
+              <p className="cg-note">{ tx(rule.note) }</p>
             </section>
           );
         }) }
@@ -185,52 +187,52 @@ export default function CardGrid() {
   const phoneTwo = cardGridColumns({ width: 320 - 2 * PHONE_PAD, compactMin: SMALL, compactGap: SMALL_GAP });
   return (
     <div className="dx-page gd cg">
-      <h1 className="dx-page-title">Card Grid</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Card Grid') }</h1>
+      <p className="dx-lede"><T>
         A grid of cards (notes, photos, products) worked out from its width alone: how many columns, how wide each card
         is, and where each card goes when the cards are of different heights. One rule for a phone, a narrow window and
         a wide screen, with no list of screen sizes. It is a set of functions with no drawing in them, so the web,{' '}
         <a href={ href('Respawn') }>Respawn</a> and <a href={ href('Guides', 'React Native') }>React Native</a> lay
         cards out by the same numbers. All sizes are px.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span>The Rule</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">1</span><T>The Rule</T></h2>
       <ul className="gd-list">
         <li><strong>A card is never narrower than { MIN }.</strong> That holds about { letters(MIN) } letters of 14px text a line inside { CARD_PAD } of padding each side: short lines and lists read well there, and a checkbox row still fits.</li>
-        <li><strong>Cards are { GAP } apart</strong>, across and down.</li>
-        <li><strong>There are as many columns as fit.</strong> Another column is added only when every card can still be { MIN } or more.</li>
-        <li><strong>The cards share the row equally</strong>, in whole px, so the row ends on the grid&apos;s edge and nothing is left over. The few px that don&apos;t divide go one each to the first columns.</li>
+        <li><T><strong>Cards are { GAP } apart</strong>, across and down.</T></li>
+        <li><T><strong>There are as many columns as fit.</strong> Another column is added only when every card can still be { MIN } or more.</T></li>
+        <li><T><strong>The cards share the row equally</strong>, in whole px, so the row ends on the grid&apos;s edge and nothing is left over. The few px that don&apos;t divide go one each to the first columns.</T></li>
       </ul>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         So there is no widest card to choose: a card grows until one more column fits, then every card is { MIN } again.{' '}
         <code>cardGridColumns</code> gives the columns, the card&apos;s width, and each column&apos;s width and left edge.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ USE } mode="static" lang="js" />
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span>Where the Widest Card Comes From</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">2</span><T>Where the Widest Card Comes From</T></h2>
+      <p className="gd-p"><T>
         Two windows, one px apart, drawn to the same scale with { PAD } of page padding each side. In the first, two
         cards of { MIN } don&apos;t fit, so the one card fills the row: { ONE } − { 2 * PAD } = <strong>{ one.cardWidth }</strong>.
         In the second they fit: { PAD } + { MIN } + { GAP } + { MIN } + { PAD } = { TWO }.
-      </p>
+      </T></p>
       <div className="cg-pair">
         <figure className="cg-fig">
-          <Window win={ ONE } pad={ PAD } grid={ one } height={ 150 } label={ `A window ${ONE} wide holds one card ${one.cardWidth} wide.` } />
-          <figcaption>Window { ONE }: one card, { one.cardWidth } wide, the widest a card ever gets.</figcaption>
+          <Window win={ ONE } pad={ PAD } grid={ one } height={ 150 } label={ tx(`A window ${ONE} wide holds one card ${one.cardWidth} wide.`) } />
+          <figcaption><T>Window { ONE }: one card, { one.cardWidth } wide, the widest a card ever gets.</T></figcaption>
         </figure>
         <figure className="cg-fig">
-          <Window win={ TWO } pad={ PAD } grid={ two } height={ 150 } label={ `A window ${TWO} wide holds two cards, each ${two.cardWidth} wide, ${GAP} apart.` } />
-          <figcaption>Window { TWO }: two cards, { two.cardWidth } each, { GAP } apart.</figcaption>
+          <Window win={ TWO } pad={ PAD } grid={ two } height={ 150 } label={ tx(`A window ${TWO} wide holds two cards, each ${two.cardWidth} wide, ${GAP} apart.`) } />
+          <figcaption><T>Window { TWO }: two cards, { two.cardWidth } each, { GAP } apart.</T></figcaption>
         </figure>
       </div>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         So { one.cardWidth } is a leftover of the { MIN } floor (2 × { MIN } + { GAP } − 1), not a number anyone chose.
         The same sum gives the widest card for any number of columns (<code>cardGridRange</code>). With two or more
         columns a card is never wider than <strong>{ ranges[1].to }</strong>.
-      </p>
+      </T></p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers" data-cg-ranges>
-          <thead><tr><th>Columns</th><th>Narrowest</th><th>Widest</th><th>Widest ÷ narrowest</th><th>Letters a line</th></tr></thead>
+          <thead><tr><th>{ tx('Columns') }</th><th>{ tx('Narrowest') }</th><th>{ tx('Widest') }</th><th>{ tx('Widest ÷ narrowest') }</th><th>{ tx('Letters a line') }</th></tr></thead>
           <tbody>
             { ranges.map(({ columns, from, to }) => (
               <tr key={ columns }>
@@ -238,38 +240,40 @@ export default function CardGrid() {
                 <td className="gd-value">{ from }</td>
                 <td className="gd-value">{ to }</td>
                 <td className="gd-value">{ (to / from).toFixed(2) }</td>
-                <td className="gd-value">{ letters(from) } to { letters(to) }</td>
+                <td className="gd-value">{ letters(from) } { tx('to') } { letters(to) }</td>
               </tr>
             )) }
           </tbody>
         </table>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span>Try It</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">3</span><T>Try It</T></h2>
+      <p className="gd-p"><T>
         Drag the width, or pick one. Each box is the whole window drawn to scale: the page&apos;s padding at the two
         sides, and the cards where the rule puts them, each in the shortest column. Four rules for a card&apos;s widest
         are compared: A is the rule above; B, C and D hold a card to a top width and leave the rest of the row empty.
-      </p>
+      </T></p>
       <Tester />
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span>A Cap, and the Golden Ratio</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span><T>A Cap, and the Golden Ratio</T></h2>
+      <p className="gd-p"><T>
         <code>max</code> holds a card to a top width; the room left over goes to the grid&apos;s two sides. A cap by
         the <a href={ href('Foundations', 'Proportion') }>golden ratio</a> is the narrowest card × { GOLDEN_RATIO.toFixed(3) }:
         { ' ' }{ MIN } gives <strong>{ golden }</strong> (<code>cardGridGoldenMax</code>).
-      </p>
+      </T></p>
       <ul className="gd-list">
-        <li><strong>A cap only ever shows in one column.</strong> With two or more columns cards are { MIN } to { ranges[1].to } already: 1 to { (ranges[1].to / MIN).toFixed(2) }, inside the golden ratio with no cap.</li>
-        <li><strong>The golden cap changes grids { golden + 1 } to { one.cardWidth } wide</strong>: a large phone on its side, a narrow window. There the one card stops at { golden } and sits in the middle. Everywhere else it draws the same as no cap.</li>
+        <li><T><strong>A cap only ever shows in one column.</strong> With two or more columns cards are { MIN } to { ranges[1].to } already: 1 to { (ranges[1].to / MIN).toFixed(2) }, inside the golden ratio with no cap.</T></li>
+        <li><T><strong>The golden cap changes grids { golden + 1 } to { one.cardWidth } wide</strong>: a large phone on its side, a narrow window. There the one card stops at { golden } and sits in the middle. Everywhere else it draws the same as no cap.</T></li>
         <li><strong>Without a cap the widest line is about { letters(one.cardWidth) } letters</strong>, the long end of comfortable. With the golden cap it is about { letters(golden) }.</li>
-        <li><strong>Fixed columns</strong> (the narrowest and the widest the same) never change a card&apos;s size, and leave room at both sides at almost every width.</li>
+        <li><T><strong>Fixed columns</strong> (the narrowest and the widest the same) never change a card&apos;s size, and leave room at both sides at almost every width.</T></li>
       </ul>
       <Example owner="Guide" code={ CAP } mode="static" lang="js" />
-      <p className="gd-p">Columns and card width for each rule at common window widths, with { PAD } of page padding each side{ PAD === PHONE_PAD ? ', at every width' : <> ({ PHONE_PAD } on a phone, under { PHONE_RULE.below })</> }. Only the 540 row is in the band where a cap shows.</p>
+      { PAD === PHONE_PAD
+        ? <p className="gd-p"><T>Columns and card width for each rule at common window widths, with { PAD } of page padding each side, at every width. Only the 540 row is in the band where a cap shows.</T></p>
+        : <p className="gd-p"><T>Columns and card width for each rule at common window widths, with { PAD } of page padding each side ({ PHONE_PAD } on a phone, under { PHONE_RULE.below }). Only the 540 row is in the band where a cap shows.</T></p> }
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers" data-cg-table>
-          <thead><tr><th>Window</th>{ defaults.map((rule) => <th key={ rule.id }>{ rule.name }</th>) }</tr></thead>
+          <thead><tr><th>{ tx('Window') }</th>{ defaults.map((rule) => <th key={ rule.id }>{ tx(rule.name) }</th>) }</tr></thead>
           <tbody>
             { TABLE.map((size) => (
               <tr key={ size }>
@@ -284,15 +288,15 @@ export default function CardGrid() {
         </table>
       </div>
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span>On a Phone: Two Small Columns</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">5</span><T>On a Phone: Two Small Columns</T></h2>
+      <p className="gd-p"><T>
         On a phone two cards of { MIN } don&apos;t fit, so the rule gives one column, and a grid looks the same as a
         list. Give <code>compactMin</code> and the grid has two small columns there instead, as long as each card is
         { ' ' }{ SMALL } or more, { SMALL_GAP } apart. A 320 window with { PHONE_PAD } each side has { 320 - 2 * PHONE_PAD } for
         the grid: two cards of { phoneTwo.cardWidth }. Narrower than 2 × { SMALL } + { SMALL_GAP } = { 2 * SMALL + SMALL_GAP },
         one column again. The result says <code>compact</code>, so the cards can take smaller paddings and shorter text.
-      </p>
-      <p className="gd-p">
+      </T></p>
+      <p className="gd-p"><T>
         <strong>On a phone the gap is { SMALL_GAP }.</strong> The two small columns are { SMALL_GAP } apart, across
         and down, and so is one column in a grid under { PHONE_RULE.below } wide: the step a card keeps inside on a phone
         (<a href={ href('Foundations', 'Spacing') }>Spacing › On a Phone</a>). A phone is narrow: the page keeps{ ' ' }
@@ -301,40 +305,40 @@ export default function CardGrid() {
         not { cardGridColumns({ width: 390 - 2 * PAD, compactMin: SMALL, compactGap: GAP }).cardWidth }. The gap is the same step as the
         room inside each card, so the cards read as one grid inside the page&apos;s frame. From two full columns up the gap is { GAP }, and one column in a grid { PHONE_RULE.below } wide or more (a list on a desk) keeps { GAP } too. <code>compactGap</code> is read when
         given; when it is not, it is { SMALL_GAP }, or the grid&apos;s <code>gap</code> if that is smaller.
-      </p>
+      </T></p>
       <div className="cg-pair cg-pair-phone">
         <figure className="cg-fig">
-          <Window win={ 320 } pad={ PHONE_PAD } grid={ phoneOne } height={ 300 } label={ `A window 320 wide with one column: a card ${phoneOne.cardWidth} wide.` } />
-          <figcaption>Without: one card, { phoneOne.cardWidth } wide.</figcaption>
+          <Window win={ 320 } pad={ PHONE_PAD } grid={ phoneOne } height={ 300 } label={ tx(`A window 320 wide with one column: a card ${phoneOne.cardWidth} wide.`) } />
+          <figcaption><T>Without: one card, { phoneOne.cardWidth } wide.</T></figcaption>
         </figure>
         <figure className="cg-fig">
-          <Window win={ 320 } pad={ PHONE_PAD } grid={ phoneTwo } height={ 300 } label={ `A window 320 wide with two small columns: cards ${phoneTwo.cardWidth} wide, ${SMALL_GAP} apart.` } />
-          <figcaption>With <code>compactMin</code>: two cards, { phoneTwo.cardWidth } each, { SMALL_GAP } apart.</figcaption>
+          <Window win={ 320 } pad={ PHONE_PAD } grid={ phoneTwo } height={ 300 } label={ tx(`A window 320 wide with two small columns: cards ${phoneTwo.cardWidth} wide, ${SMALL_GAP} apart.`) } />
+          <figcaption><T>With <code>compactMin</code>: two cards, { phoneTwo.cardWidth } each, { SMALL_GAP } apart.</T></figcaption>
         </figure>
       </div>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         With two small columns there is no single column from { 2 * SMALL + SMALL_GAP } up: the small cards grow to
         { ' ' }{ smallWidest.widths[0] }, then two full columns take over. A card is then never wider than { ranges[1].to } at any width, and a cap
         has nothing left to hold.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ PHONE } mode="static" lang="js" />
 
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">6</span>Cards of Different Heights</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">6</span><T>Cards of Different Heights</T></h2>
+      <p className="gd-p"><T>
         <code>cardGridPlaces</code> takes the cards&apos; heights, in order, and gives each its place: every card goes
         into the shortest column, the first of them when several are as short.
-      </p>
+      </T></p>
       <ul className="gd-list">
-        <li><strong>They read across.</strong> The first cards sit left to right along the top, as their order says; columns of CSS read down each column instead.</li>
-        <li><strong>A card added at the end moves no other.</strong> Loading more as the page scrolls never reshuffles what is on screen.</li>
-        <li><strong>Whole px.</strong> A height with a fraction is rounded up, so the card under it is never less than the gap away.</li>
-        <li><strong>Measure, then place.</strong> Give every card its column&apos;s width first, read every height, then write every place: one layout pass, however many cards.</li>
+        <li><T><strong>They read across.</strong> The first cards sit left to right along the top, as their order says; columns of CSS read down each column instead.</T></li>
+        <li><T><strong>A card added at the end moves no other.</strong> Loading more as the page scrolls never reshuffles what is on screen.</T></li>
+        <li><T><strong>Whole px.</strong> A height with a fraction is rounded up, so the card under it is never less than the gap away.</T></li>
+        <li><T><strong>Measure, then place.</strong> Give every card its column&apos;s width first, read every height, then write every place: one layout pass, however many cards.</T></li>
       </ul>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         Cards of one height need none of this: <a href={ href('Components', 'Grid') }>Grid</a> with{' '}
         <code>minItemWidth</code> counts the columns the same way in CSS. Use these functions when the cards differ in
         height, or when the layout is needed as numbers: React Native, a list that draws only the cards on screen.
-      </p>
+      </T></p>
     </div>
   );
 }

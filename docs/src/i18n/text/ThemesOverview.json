@@ -1,0 +1,283 @@
+{
+  "@page": "Themes",
+  "Dark edition": {
+    "ja": "ダークエディション",
+    "tr": "Koyu sürüm",
+    "ru": "Тёмная версия",
+    "zh": "深色版",
+    "pt": "Edição escura"
+  },
+  "Light edition": {
+    "ja": "ライトエディション",
+    "tr": "Açık sürüm",
+    "ru": "Светлая версия",
+    "zh": "浅色版",
+    "pt": "Edição clara"
+  },
+  "The Theme Collection": {
+    "ja": "テーマコレクション",
+    "tr": "Tema Koleksiyonu",
+    "ru": "Коллекция тем",
+    "zh": "主题合集",
+    "pt": "A Coleção de Temas"
+  },
+  "All Themes": {
+    "ja": "すべてのテーマ",
+    "tr": "Tüm Temalar",
+    "ru": "Все темы",
+    "zh": "全部主题",
+    "pt": "Todos os Temas"
+  },
+  "Each theme is a complete palette of its own: the same 41 role tokens, every one with a value. Pick a card to see the theme in use, or switch the whole site with <1>Theme for this site</1> above (the switch at the top right goes between Apollo White and Tokyo Neon). To use them in your app, see <2>Applying a theme</2>.": {
+    "ja": "各テーマは、それぞれ完結したパレットです。同じ 41 個の役割トークンがあり、そのすべてに値があります。カードを選ぶとそのテーマの使用例が見られます。上の<1>このサイトのテーマ</1>でサイト全体を切り替えることもできます（右上のスイッチは Apollo White と Tokyo Neon を行き来します）。アプリで使うには、<2>テーマの適用</2>をご覧ください。",
+    "tr": "Her tema kendi başına eksiksiz bir palettir: aynı 41 rol token'ı, her birinin bir değeri var. Temayı kullanımda görmek için bir kart seçin ya da yukarıdaki <1>Bu sitenin teması</1> ile bütün siteyi değiştirin (sağ üstteki anahtar Apollo White ile Tokyo Neon arasında geçiş yapar). Bunları uygulamanızda kullanmak için <2>Tema Uygulama</2> sayfasına bakın.",
+    "ru": "Каждая тема — отдельная полная палитра: одни и те же 41 ролевой токен, и у каждого есть значение. Выберите карточку, чтобы увидеть тему в работе, или переключите весь сайт с помощью <1>Тема этого сайта</1> выше (переключатель справа вверху меняет Apollo White и Tokyo Neon). Как использовать их в своём приложении, см. <2>Применение темы</2>.",
+    "zh": "每个主题都是一套完整的调色板：同样的 41 个角色令牌，每一个都有值。选一张卡片可以查看该主题的实际效果，也可以用上方的<1>本站主题</1>切换整个站点（右上角的开关在 Apollo White 和 Tokyo Neon 之间切换）。要在你的应用中使用它们，请参阅<2>应用主题</2>。",
+    "pt": "Cada tema é uma paleta completa: os mesmos 41 tokens de função, cada um com um valor. Escolha um cartão para ver o tema em uso, ou troque o site inteiro com <1>Tema deste site</1> acima (o interruptor no canto superior direito alterna entre Apollo White e Tokyo Neon). Para usá-los no seu app, veja <2>Aplicar um Tema</2>."
+  },
+  "More Than Color": {
+    "ja": "色だけではありません",
+    "tr": "Renkten Fazlası",
+    "ru": "Не только цвет",
+    "zh": "不只是颜色",
+    "pt": "Mais do que Cor"
+  },
+  "A theme can also set a little of its look: its fonts, its corners, raised and pressed edges, and title bars on panels and dialogs. Every part is optional, and a theme that leaves one out looks as NURVUS always has. Each part is design data in the theme's file, so the web's CSS and the React Native parts draw the same thing.": {
+    "ja": "テーマは、見た目も少しだけ設定できます：フォント、角、浮き出た縁と沈んだ縁、そしてパネルとダイアログのタイトルバーです。どの部分も任意で、指定しない部分は、これまでどおりの NURVUS の見た目になります。各部分はテーマのファイルにあるデザインデータなので、ウェブの CSS と React Native の部品は同じものを描きます。",
+    "tr": "Bir tema görünümünün bir kısmını da ayarlayabilir: yazı tiplerini, köşelerini, kabarık ve basılı kenarları, panel ve iletişim kutularındaki başlık çubuklarını. Her parça isteğe bağlıdır; bir parçayı dışarıda bırakan tema, NURVUS'un her zamanki görünümünü taşır. Her parça temanın dosyasındaki tasarım verisidir, böylece web'in CSS'i ile React Native parçaları aynı şeyi çizer.",
+    "ru": "Тема может задать и немного своего облика: шрифты, углы, выпуклые и вдавленные края и заголовки окон у панелей и диалогов. Каждая часть необязательна, и тема, которая какую-то часть не задаёт, выглядит так, как NURVUS выглядел всегда. Каждая часть — это данные дизайна в файле темы, поэтому CSS для веба и части React Native рисуют одно и то же.",
+    "zh": "主题还可以设置一点自己的外观：字体、圆角、凸起和按下的边缘，以及面板和对话框上的标题栏。每一部分都是可选的，省略某一部分的主题，看起来就和 NURVUS 一贯的样子一样。每一部分都是主题文件中的设计数据，所以网页的 CSS 和 React Native 的部件画出来的是同样的东西。",
+    "pt": "Um tema também pode definir um pouco do seu visual: as fontes, os cantos, bordas em relevo e pressionadas, e barras de título em painéis e diálogos. Cada parte é opcional, e um tema que deixa uma de fora fica com a aparência que o NURVUS sempre teve. Cada parte é um dado de design no arquivo do tema, então o CSS da web e as partes em React Native desenham a mesma coisa."
+  },
+  "Light theme": {
+    "ja": "ライトテーマ",
+    "tr": "Açık tema",
+    "ru": "Светлая тема",
+    "zh": "浅色主题",
+    "pt": "Tema claro"
+  },
+  "Dark theme": {
+    "ja": "ダークテーマ",
+    "tr": "Koyu tema",
+    "ru": "Тёмная тема",
+    "zh": "深色主题",
+    "pt": "Tema escuro"
+  },
+  "demo": {
+    "ja": "デモ",
+    "tr": "demo",
+    "ru": "демо",
+    "zh": "演示",
+    "pt": "demo"
+  },
+  "Bright. Refined. Minimal.": {
+    "ja": "明るい。洗練。ミニマル。",
+    "tr": "Aydınlık. Zarif. Yalın.",
+    "ru": "Светлая. Утончённая. Минималистичная.",
+    "zh": "明亮。精致。极简。",
+    "pt": "Luminoso. Refinado. Minimalista."
+  },
+  "Mystic. Charged. Forbidden.": {
+    "ja": "神秘。帯電。禁断。",
+    "tr": "Gizemli. Yüklü. Yasak.",
+    "ru": "Мистическая. Заряженная. Запретная.",
+    "zh": "神秘。蓄势。禁忌。",
+    "pt": "Místico. Carregado. Proibido."
+  },
+  "Raised. Pressed. Square.": {
+    "ja": "浮き出る。沈む。四角い。",
+    "tr": "Kabarık. Basılı. Köşeli.",
+    "ru": "Выпуклая. Нажатая. Квадратная.",
+    "zh": "凸起。按下。方正。",
+    "pt": "Em relevo. Pressionado. Quadrado."
+  },
+  "Vivid. Joyful. Addictive.": {
+    "ja": "鮮やか。楽しい。やみつき。",
+    "tr": "Canlı. Neşeli. Bağımlılık yapan.",
+    "ru": "Яркая. Радостная. Затягивающая.",
+    "zh": "鲜艳。欢快。令人上瘾。",
+    "pt": "Vívido. Alegre. Viciante."
+  },
+  "Deep. Silent. Absolute.": {
+    "ja": "深い。静か。絶対。",
+    "tr": "Derin. Sessiz. Mutlak.",
+    "ru": "Глубокая. Безмолвная. Абсолютная.",
+    "zh": "深邃。寂静。绝对。",
+    "pt": "Profundo. Silencioso. Absoluto."
+  },
+  "Deep. Wired. Electric.": {
+    "ja": "深い。つながる。電撃的。",
+    "tr": "Derin. Bağlı. Elektrikli.",
+    "ru": "Глубокая. Подключённая. Электрическая.",
+    "zh": "深邃。通电。电光。",
+    "pt": "Profundo. Conectado. Elétrico."
+  },
+  "Crisp. Inked. Unfussy.": {
+    "ja": "くっきり。インク。飾らない。",
+    "tr": "Net. Mürekkepli. Sade.",
+    "ru": "Чёткая. Чернильная. Без лишнего.",
+    "zh": "清晰。墨色。不花哨。",
+    "pt": "Nítido. A tinta. Sem enfeites."
+  },
+  "Alien. Molten. Untamed.": {
+    "ja": "異質。灼熱。野性。",
+    "tr": "Yabancı. Erimiş. Evcilleşmemiş.",
+    "ru": "Чужая. Расплавленная. Неукротимая.",
+    "zh": "异域。熔融。不羁。",
+    "pt": "Alienígena. Incandescente. Indomado."
+  },
+  "Warm. Quiet. Written.": {
+    "ja": "暖かい。静か。手書きのよう。",
+    "tr": "Sıcak. Sakin. Yazılı.",
+    "ru": "Тёплая. Тихая. Написанная.",
+    "zh": "温暖。安静。书写感。",
+    "pt": "Quente. Calmo. Escrito."
+  },
+  "Electric. Immersive. Futuristic.": {
+    "ja": "電撃的。没入。未来的。",
+    "tr": "Elektrikli. Sürükleyici. Fütüristik.",
+    "ru": "Электрическая. Захватывающая. Футуристичная.",
+    "zh": "电光。沉浸。未来感。",
+    "pt": "Elétrico. Imersivo. Futurista."
+  },
+  "Pure white and quiet greys, with color only where it means something.": {
+    "ja": "純白と静かなグレー。色は意味のあるところにだけ使います。",
+    "tr": "Saf beyaz ve sakin griler; renk yalnızca bir anlam taşıdığı yerde.",
+    "ru": "Чистый белый и спокойные серые; цвет — только там, где он что-то значит.",
+    "zh": "纯白与安静的灰色，只在有意义的地方使用颜色。",
+    "pt": "Branco puro e cinzas discretos, com cor só onde ela significa algo."
+  },
+  "Deep violet shadows charged with orchid and magenta.": {
+    "ja": "オーキッドとマゼンタを帯びた、深い紫の影。",
+    "tr": "Orkide ve macenta ile yüklü derin mor gölgeler.",
+    "ru": "Глубокие фиолетовые тени, заряженные орхидеей и маджентой.",
+    "zh": "深紫色的阴影，充盈着兰花紫与品红。",
+    "pt": "Sombras violeta profundas carregadas de orquídea e magenta."
+  },
+  "A white page, grey windows with navy title bars, and buttons that press in.": {
+    "ja": "白いページ、ネイビーのタイトルバーが付いたグレーのウィンドウ、そして押すと沈むボタン。",
+    "tr": "Beyaz bir sayfa, lacivert başlık çubuklu gri pencereler ve içeri basılan düğmeler.",
+    "ru": "Белая страница, серые окна с тёмно-синими заголовками и кнопки, которые вдавливаются.",
+    "zh": "白色页面、带藏青色标题栏的灰色窗口，以及会按下去的按钮。",
+    "pt": "Uma página branca, janelas cinza com barras de título azul-marinho e botões que afundam ao pressionar."
+  },
+  "Warm cream paper with saturated pink, purple and blue.": {
+    "ja": "暖かいクリーム色の紙に、彩度の高いピンク、紫、青。",
+    "tr": "Sıcak krem rengi kâğıt üzerinde doygun pembe, mor ve mavi.",
+    "ru": "Тёплая кремовая бумага с насыщенными розовым, фиолетовым и синим.",
+    "zh": "温暖的奶油色纸面，配饱和的粉色、紫色和蓝色。",
+    "pt": "Papel creme quente com rosa, roxo e azul saturados."
+  },
+  "Near-black and true greys, with one NURVUS violet accent.": {
+    "ja": "黒に近い色と純粋なグレーに、NURVUS のバイオレットのアクセントを 1 つ。",
+    "tr": "Siyaha yakın zemin ve gerçek griler, tek bir NURVUS moru vurguyla.",
+    "ru": "Почти чёрный и чистые серые с одним фиолетовым акцентом NURVUS.",
+    "zh": "近黑与纯正的灰色，配一个 NURVUS 紫罗兰强调色。",
+    "pt": "Quase preto e cinzas puros, com um único destaque violeta NURVUS."
+  },
+  "Nether's near-black greys and violet, with the code lit in neon.": {
+    "ja": "Nether の黒に近いグレーとバイオレットに、ネオンで光るコード。",
+    "tr": "Nether'ın siyaha yakın grileri ve moru; kod ise neonla aydınlanır.",
+    "ru": "Почти чёрные серые и фиолетовый из Nether, а код подсвечен неоном.",
+    "zh": "Nether 的近黑灰色与紫罗兰色，代码则以霓虹点亮。",
+    "pt": "Os cinzas quase pretos e o violeta do Nether, com o código aceso em neon."
+  },
+  "A cool near-white page, white cards, black ink and a yellow highlighter.": {
+    "ja": "白に近い涼しげなページ、白いカード、黒いインク、そして黄色の蛍光ペン。",
+    "tr": "Beyaza yakın serin bir sayfa, beyaz kartlar, siyah mürekkep ve sarı bir fosforlu kalem.",
+    "ru": "Прохладная почти белая страница, белые карточки, чёрные чернила и жёлтый маркер.",
+    "zh": "冷调的近白页面、白色卡片、黑色墨迹和黄色荧光笔。",
+    "pt": "Uma página fria quase branca, cartões brancos, tinta preta e um marca-texto amarelo."
+  },
+  "Plum dusk with molten amber, ember red and an acid green.": {
+    "ja": "プラム色の夕闇に、溶けた琥珀色、熾火の赤、そしてアシッドグリーン。",
+    "tr": "Erik rengi alacakaranlık; erimiş kehribar, kor kırmızısı ve asit yeşiliyle.",
+    "ru": "Сливовые сумерки с расплавленным янтарём, красным цветом углей и кислотно-зелёным.",
+    "zh": "梅紫色的暮色，配熔融的琥珀色、余烬红和酸性绿。",
+    "pt": "Crepúsculo cor de ameixa com âmbar incandescente, vermelho-brasa e um verde ácido."
+  },
+  "A warm off-white page with white cards on it, soft ink greys and one blue.": {
+    "ja": "暖かいオフホワイトのページに白いカード、柔らかなインクのグレー、そして青を 1 つ。",
+    "tr": "Üzerinde beyaz kartlar bulunan sıcak, kırık beyaz bir sayfa, yumuşak mürekkep grileri ve tek bir mavi.",
+    "ru": "Тёплая, чуть кремовая страница с белыми карточками, мягкие чернильно-серые и один синий.",
+    "zh": "温暖的米白页面上放着白色卡片，配柔和的墨灰色和一种蓝色。",
+    "pt": "Uma página off-white quente com cartões brancos sobre ela, cinzas suaves de tinta e um único azul."
+  },
+  "Midnight navy with neon code colors.": {
+    "ja": "ミッドナイトネイビーに、ネオンのコードカラー。",
+    "tr": "Gece laciverti, neon kod renkleriyle.",
+    "ru": "Полночный тёмно-синий с неоновыми цветами кода.",
+    "zh": "午夜藏青，配霓虹般的代码颜色。",
+    "pt": "Azul-marinho da meia-noite com cores de código em neon."
+  },
+  "Fonts.": {
+    "ja": "フォント。",
+    "tr": "Yazı tipleri.",
+    "ru": "Шрифты.",
+    "zh": "字体。",
+    "pt": "Fontes."
+  },
+  "Corners.": {
+    "ja": "角。",
+    "tr": "Köşeler.",
+    "ru": "Углы.",
+    "zh": "圆角。",
+    "pt": "Cantos."
+  },
+  "Bevel.": {
+    "ja": "ベベル。",
+    "tr": "Kabartma.",
+    "ru": "Фаска.",
+    "zh": "斜面。",
+    "pt": "Bisel."
+  },
+  "Title Bars.": {
+    "ja": "タイトルバー。",
+    "tr": "Başlık Çubukları.",
+    "ru": "Заголовки окон.",
+    "zh": "标题栏。",
+    "pt": "Barras de Título."
+  },
+  "Set by Desktop 95.": {
+    "ja": "Desktop 95 が設定しています。",
+    "tr": "Desktop 95 tarafından ayarlanır.",
+    "ru": "Задаёт Desktop 95.",
+    "zh": "由 Desktop 95 设置。",
+    "pt": "Definido por Desktop 95."
+  },
+  "No theme sets it yet.": {
+    "ja": "まだどのテーマも設定していません。",
+    "tr": "Henüz hiçbir tema bunu ayarlamıyor.",
+    "ru": "Пока ни одна тема этого не задаёт.",
+    "zh": "目前还没有主题设置它。",
+    "pt": "Nenhum tema o define ainda."
+  },
+  "The theme's own typefaces, as CSS font stacks. sans: every word (it replaces --nv-font-sans). ui: what you press (buttons, a SegmentedControl's options, title bars: --nv-font-ui); with none, they take the words around them. The first family must be an open font NURVUS ships (@nurvus/ui/fonts.css), so a phone app can bundle it too.": {
+    "ja": "テーマ独自の書体を、CSS のフォントスタックとして指定します。sans：すべての言葉（--nv-font-sans を置き換えます）。ui：押すもの（ボタン、SegmentedControl の選択肢、タイトルバー：--nv-font-ui）。指定がなければ、まわりの言葉の書体になります。最初のファミリーは NURVUS が同梱するオープンなフォント（@nurvus/ui/fonts.css）でなければなりません。スマートフォンのアプリにも同梱できるようにするためです。",
+    "tr": "Temanın kendi yazı tipleri, CSS yazı tipi yığınları olarak. sans: her sözcük (--nv-font-sans'ın yerini alır). ui: bastığınız şeyler (düğmeler, bir SegmentedControl'ün seçenekleri, başlık çubukları: --nv-font-ui); verilmemişse çevrelerindeki sözcüklerin yazı tipini alırlar. İlk aile, NURVUS'un birlikte sunduğu açık bir yazı tipi olmalıdır (@nurvus/ui/fonts.css), böylece bir telefon uygulaması da onu paketine ekleyebilir.",
+    "ru": "Собственные гарнитуры темы в виде стеков шрифтов CSS. sans: все слова (заменяет --nv-font-sans). ui: то, что нажимают (кнопки, варианты SegmentedControl, заголовки окон: --nv-font-ui); если не задан, они берут шрифт окружающих слов. Первое семейство должно быть открытым шрифтом, который поставляет NURVUS (@nurvus/ui/fonts.css), чтобы его могло включить и приложение для телефона.",
+    "zh": "主题自己的字体，以 CSS 字体栈的形式给出。sans：所有文字（它替换 --nv-font-sans）。ui：可以按的东西（按钮、SegmentedControl 的选项、标题栏：--nv-font-ui）；未设置时，它们采用周围文字的字体。第一个字体族必须是 NURVUS 随包提供的开源字体（@nurvus/ui/fonts.css），这样手机应用也能把它打包进去。",
+    "pt": "As fontes próprias do tema, como pilhas de fontes CSS. sans: todas as palavras (substitui --nv-font-sans). ui: o que você pressiona (botões, as opções de um SegmentedControl, barras de título: --nv-font-ui); sem ela, eles usam a fonte das palavras ao redor. A primeira família precisa ser uma fonte aberta que o NURVUS distribui (@nurvus/ui/fonts.css), para que um app de celular também possa incluí-la."
+  },
+  "Every corner times this number: 1 as drawn, 0 square (--nv-corners). Round things stay round: a circle (an avatar, a radio's dot, a slider's thumb) or a pill (a badge, a count).": {
+    "ja": "すべての角にこの数を掛けます：1 は描かれたとおり、0 は四角です（--nv-corners）。丸いものは丸いままです：円（アバター、ラジオの点、スライダーのつまみ）やピル型（バッジ、カウント）。",
+    "tr": "Her köşe bu sayıyla çarpılır: 1 çizildiği gibi, 0 köşeli (--nv-corners). Yuvarlak şeyler yuvarlak kalır: bir daire (bir avatar, bir radyo düğmesinin noktası, bir kaydırıcının tutamağı) ya da bir hap (bir rozet, bir sayı).",
+    "ru": "Каждый угол умножается на это число: 1 — как нарисовано, 0 — прямые углы (--nv-corners). Круглое остаётся круглым: круг (аватар, точка радиокнопки, бегунок ползунка) или «пилюля» (бейдж, счётчик).",
+    "zh": "每个圆角都乘以这个数：1 为原样，0 为直角（--nv-corners）。圆的东西保持圆形：圆（头像、单选按钮的圆点、滑块的滑柄）或胶囊形（徽章、计数）。",
+    "pt": "Cada canto vezes este número: 1 como desenhado, 0 quadrado (--nv-corners). O que é redondo continua redondo: um círculo (um avatar, o ponto de um botão de opção, o marcador de um controle deslizante) ou uma pílula (um emblema, uma contagem)."
+  },
+  "Raised and pressed edges, as on the old desktops: light along the top and left, dark along the bottom and right; pressed, the other way round. Primary, secondary and outline buttons and a SegmentedControl's options take the face, raised, and sink when pressed (a primary has a dark ring, the default button); a danger button keeps its red, raised. Panels and dialogs are raised frames; fields, checkboxes and a SegmentedControl's track are sunk inside their own edge (which stays, 3:1 on the page as always). Drawn inside the edge (inset shadows), so nothing moves or changes size. With none, edges are the flat hairlines.": {
+    "ja": "昔のデスクトップのような、浮き出た縁と沈んだ縁です。上と左は明るく、下と右は暗く、押されたときはその逆になります。primary、secondary、outline のボタンと SegmentedControl の選択肢は、浮き出た面（face）になり、押すと沈みます（primary には暗いリングが付きます。既定のボタンです）。danger のボタンは赤のまま浮き出ます。パネルとダイアログは浮き出た枠になり、フィールド、チェックボックス、SegmentedControl のトラックは、それぞれの縁の内側に沈みます（縁はそのまま残り、これまでどおりページに対して 3:1 です）。縁の内側に描くので（内側の影）、何も動かず、大きさも変わりません。指定がなければ、縁は平らな細線です。",
+    "tr": "Eski masaüstlerindeki gibi kabarık ve basılı kenarlar: üstte ve solda açık, altta ve sağda koyu; basılıyken tam tersi. Primary, secondary ve outline düğmeler ile bir SegmentedControl'ün seçenekleri kabarık yüzü (face) alır ve basıldığında içeri çöker (primary'nin koyu bir halkası vardır; varsayılan düğmedir); danger düğmesi kırmızısını korur, kabarık olarak. Paneller ve iletişim kutuları kabarık çerçevelerdir; alanlar, onay kutuları ve bir SegmentedControl'ün izi kendi kenarlarının içine gömülür (kenar yerinde kalır, her zamanki gibi sayfada 3:1). Kenarın içine çizilir (iç gölgeler), bu yüzden hiçbir şey yer değiştirmez ya da boyut değiştirmez. Verilmemişse kenarlar düz ince çizgilerdir.",
+    "ru": "Выпуклые и вдавленные края, как на старых рабочих столах: светлые сверху и слева, тёмные снизу и справа; при нажатии — наоборот. Кнопки primary, secondary и outline и варианты SegmentedControl получают выпуклую лицевую поверхность (face) и вдавливаются при нажатии (у primary тёмное кольцо — это кнопка по умолчанию); кнопка danger сохраняет свой красный и остаётся выпуклой. Панели и диалоги — выпуклые рамки; поля, флажки и дорожка SegmentedControl утоплены внутрь собственной границы (она остаётся, как всегда 3:1 на странице). Рисуется внутри границы (внутренние тени), поэтому ничего не сдвигается и не меняет размер. Если не задано, края — плоские тонкие линии.",
+    "zh": "凸起和按下的边缘，就像旧式桌面系统那样：上边和左边亮，下边和右边暗；按下时则相反。primary、secondary 和 outline 按钮以及 SegmentedControl 的选项采用凸起的表面（face），按下时下沉（primary 带一圈深色环，即默认按钮）；danger 按钮保持它的红色，同样凸起。面板和对话框是凸起的框；输入框、复选框和 SegmentedControl 的轨道则凹陷在各自的边线之内（边线保留，在页面上仍然是 3:1）。它画在边线内侧（内阴影），所以没有东西会移动或改变大小。未设置时，边缘就是平的细线。",
+    "pt": "Bordas em relevo e pressionadas, como nos desktops antigos: claro em cima e à esquerda, escuro embaixo e à direita; pressionado, o contrário. Os botões primary, secondary e outline e as opções de um SegmentedControl recebem a face, em relevo, e afundam quando pressionados (um primary tem um anel escuro, o botão padrão); um botão danger mantém o seu vermelho, em relevo. Painéis e diálogos são molduras em relevo; campos, caixas de seleção e o trilho de um SegmentedControl ficam afundados dentro da própria borda (que permanece, 3:1 na página como sempre). É desenhado dentro da borda (sombras internas), então nada se move nem muda de tamanho. Sem ele, as bordas são os fios finos e planos."
+  },
+  "Panels and dialogs as windows: the title row (a Panel's title, or its header with its actions; a Modal's head with its Close) becomes a bar across the top, edge to edge inside the frame, its words in the ui font at caption size. A gradient from one colour to the other, left to right.": {
+    "ja": "パネルとダイアログをウィンドウとして描きます。タイトルの行（Panel のタイトル、またはアクション付きのヘッダー。Modal では Close の付いた上部）が、枠の内側で端から端まで渡る上部のバーになり、その言葉は ui フォントのキャプションサイズになります。左から右へ、一方の色からもう一方の色へのグラデーションです。",
+    "tr": "Pencere olarak paneller ve iletişim kutuları: başlık satırı (bir Panel'in başlığı ya da eylemleriyle birlikte üst bilgisi; bir Modal'ın Close'lu üst kısmı), çerçevenin içinde bir kenardan öbürüne uzanan üstteki bir çubuğa dönüşür; sözcükleri ui yazı tipinde ve caption boyutundadır. Soldan sağa, bir renkten diğerine geçen bir gradyan.",
+    "ru": "Панели и диалоги как окна: строка заголовка (заголовок Panel или его шапка с действиями; верх Modal с кнопкой Close) становится полосой вверху, от края до края внутри рамки, её слова набраны шрифтом ui в размере caption. Градиент от одного цвета к другому, слева направо.",
+    "zh": "把面板和对话框画成窗口：标题行（Panel 的标题，或带操作的页眉；Modal 带 Close 的头部）变成顶部的一条栏，在框内从一边到另一边，文字使用 ui 字体、caption 字号。从左到右，由一种颜色渐变到另一种颜色。",
+    "pt": "Painéis e diálogos como janelas: a linha do título (o título de um Panel, ou o seu cabeçalho com as ações; o topo de um Modal com o seu Close) vira uma barra no alto, de ponta a ponta dentro da moldura, com as palavras na fonte ui em tamanho caption. Um gradiente de uma cor à outra, da esquerda para a direita."
+  }
+}

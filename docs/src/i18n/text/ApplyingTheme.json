@@ -1,0 +1,206 @@
+{
+  "@page": "Themes/Applying a theme",
+  "What it does": {
+    "ja": "すること",
+    "tr": "Ne yapar",
+    "ru": "Что делает",
+    "zh": "作用",
+    "pt": "O que faz"
+  },
+  "Applies a theme to <html> (or root) and saves it as the visitor's choice (persist: false to skip). 'system' follows the device: light and dark name the pair, Apollo White and Tokyo Neon by default. Returns the theme applied.": {
+    "ja": "テーマを <html>（または root）に適用し、訪問者の選択として保存します（保存しない場合は persist: false）。'system' はデバイスに従います。light と dark でその組を指定し、既定は Apollo White と Tokyo Neon です。適用したテーマを返します。",
+    "tr": "Bir temayı <html> ögesine (ya da root'a) uygular ve ziyaretçinin seçimi olarak kaydeder (kaydetmemek için persist: false). 'system' cihazı izler: light ve dark çifti belirler, varsayılan olarak Apollo White ve Tokyo Neon. Uygulanan temayı döndürür.",
+    "ru": "Применяет тему к <html> (или к root) и сохраняет её как выбор посетителя (persist: false, чтобы не сохранять). 'system' следует за устройством: light и dark задают пару, по умолчанию Apollo White и Tokyo Neon. Возвращает применённую тему.",
+    "zh": "将主题应用到 <html>（或 root），并保存为访问者的选择（用 persist: false 可跳过保存）。'system' 跟随设备：light 和 dark 指定这一对主题，默认是 Apollo White 和 Tokyo Neon。返回所应用的主题。",
+    "pt": "Aplica um tema ao <html> (ou a root) e o salva como a escolha do visitante (persist: false para não salvar). 'system' segue o dispositivo: light e dark indicam o par, Apollo White e Tokyo Neon por padrão. Retorna o tema aplicado."
+  },
+  "Applies the saved theme, or fallback when nothing is saved. initTheme('system') follows the device until the visitor picks. Only needed for a default other than Apollo White.": {
+    "ja": "保存されたテーマを適用し、何も保存されていなければ fallback を適用します。initTheme('system') は、訪問者が選ぶまでデバイスに従います。既定を Apollo White 以外にする場合にだけ必要です。",
+    "tr": "Kaydedilmiş temayı, hiçbir şey kaydedilmemişse fallback'i uygular. initTheme('system'), ziyaretçi bir seçim yapana kadar cihazı izler. Yalnızca Apollo White dışında bir varsayılan için gerekir.",
+    "ru": "Применяет сохранённую тему, а если ничего не сохранено — fallback. initTheme('system') следует за устройством, пока посетитель не выберет тему сам. Нужна, только если тема по умолчанию — не Apollo White.",
+    "zh": "应用已保存的主题；没有保存时应用 fallback。initTheme('system') 会跟随设备，直到访问者自己选择。只有默认主题不是 Apollo White 时才需要。",
+    "pt": "Aplica o tema salvo, ou fallback quando nada foi salvo. initTheme('system') segue o dispositivo até o visitante escolher. Só é necessária para um padrão diferente de Apollo White."
+  },
+  "true while <html> (or root) follows the device, setTheme('system') being the last choice. Tick \"System\" in a menu with it.": {
+    "ja": "<html>（または root）がデバイスに従っている間、つまり最後の選択が setTheme('system') である間は true です。メニューの \"System\" にチェックを付けるのに使います。",
+    "tr": "<html> (ya da root) cihazı izlediği sürece, yani son seçim setTheme('system') iken true. Bir menüde \"System\" ögesini bununla işaretleyin.",
+    "ru": "true, пока <html> (или root) следует за устройством, то есть последним выбором был setTheme('system'). С её помощью отмечайте в меню пункт \"System\".",
+    "zh": "当 <html>（或 root）跟随设备时为 true，也就是最后一次选择是 setTheme('system')。可用它在菜单中勾选 \"System\"。",
+    "pt": "true enquanto o <html> (ou root) segue o dispositivo, sendo setTheme('system') a última escolha. Marque \"System\" em um menu com ela."
+  },
+  "{ light: 'apollo-white', dark: 'tokyo-neon' }, the pair 'system' picks from when given no other.": {
+    "ja": "{ light: 'apollo-white', dark: 'tokyo-neon' }。ほかの組が指定されていないときに 'system' が選ぶ組です。",
+    "tr": "{ light: 'apollo-white', dark: 'tokyo-neon' }; başka bir çift verilmediğinde 'system' seçimini bu çiftten yapar.",
+    "ru": "{ light: 'apollo-white', dark: 'tokyo-neon' } — пара, из которой выбирает 'system', если не задана другая.",
+    "zh": "{ light: 'apollo-white', dark: 'tokyo-neon' }，未指定其他组合时 'system' 从这一对中选择。",
+    "pt": "{ light: 'apollo-white', dark: 'tokyo-neon' }, o par do qual 'system' escolhe quando não recebe outro."
+  },
+  "The theme applied right now (Apollo White when none is set).": {
+    "ja": "現在適用されているテーマです（何も設定されていなければ Apollo White）。",
+    "tr": "Şu anda uygulanmış olan tema (hiçbiri ayarlanmamışsa Apollo White).",
+    "ru": "Тема, применённая прямо сейчас (Apollo White, если ни одна не задана).",
+    "zh": "当前应用的主题（未设置时为 Apollo White）。",
+    "pt": "O tema aplicado neste momento (Apollo White quando nenhum foi definido)."
+  },
+  "One theme object: id, name, mode, keywords, colors…": {
+    "ja": "1 つのテーマオブジェクトです：id、name、mode、keywords、colors…",
+    "tr": "Tek bir tema nesnesi: id, name, mode, keywords, colors…",
+    "ru": "Один объект темы: id, name, mode, keywords, colors…",
+    "zh": "一个主题对象：id、name、mode、keywords、colors…",
+    "pt": "Um objeto de tema: id, name, mode, keywords, colors…"
+  },
+  "Every theme, in menu order. Build a picker from it.": {
+    "ja": "すべてのテーマが、メニューの順に入っています。ここからテーマの選択メニューを作れます。",
+    "tr": "Bütün temalar, menü sırasıyla. Tema seçiciyi bundan oluşturun.",
+    "ru": "Все темы в порядке меню. Из него можно собрать переключатель тем.",
+    "zh": "全部主题，按菜单顺序排列。可用它来构建主题选择器。",
+    "pt": "Todos os temas, na ordem do menu. Monte um seletor a partir dele."
+  },
+  "\"nurvus.theme\", the localStorage key the choice is saved under.": {
+    "ja": "\"nurvus.theme\"。選択を保存する localStorage のキーです。",
+    "tr": "\"nurvus.theme\"; seçimin kaydedildiği localStorage anahtarı.",
+    "ru": "\"nurvus.theme\" — ключ localStorage, под которым сохраняется выбор.",
+    "zh": "\"nurvus.theme\"，保存所选主题的 localStorage 键。",
+    "pt": "\"nurvus.theme\", a chave do localStorage em que a escolha é salva."
+  },
+  "\"nurvus:themechange\", fired after every setTheme, and when a device followed with 'system' switches; detail is the theme.": {
+    "ja": "\"nurvus:themechange\"。setTheme のたびに、また 'system' で従っているデバイスが切り替わったときに発生します。detail はテーマです。",
+    "tr": "\"nurvus:themechange\"; her setTheme'den sonra ve 'system' ile izlenen cihaz değiştiğinde tetiklenir; detail temadır.",
+    "ru": "\"nurvus:themechange\" — срабатывает после каждого setTheme, а также когда переключается устройство, за которым следует 'system'; в detail — тема.",
+    "zh": "\"nurvus:themechange\"，每次 setTheme 之后触发，用 'system' 跟随的设备切换时也会触发；detail 是主题。",
+    "pt": "\"nurvus:themechange\", disparado depois de cada setTheme e quando um dispositivo seguido com 'system' muda; detail é o tema."
+  },
+  "Themes need no setup. Import any component and the page is Apollo White. Other themes load only if you ask for them, one small file each. Everything below is optional: more themes, a different default, a theme picker, a dark part of a light page.": {
+    "ja": "テーマに設定は要りません。どれかコンポーネントをインポートすれば、ページは Apollo White になります。ほかのテーマは、求めたときにだけ読み込まれ、それぞれが小さなファイル 1 つです。以下はすべて任意です：テーマを増やす、既定を変える、テーマの選択メニューを置く、明るいページの一部を暗くする。",
+    "tr": "Temalar kurulum gerektirmez. Herhangi bir bileşeni içe aktarın, sayfa Apollo White olur. Diğer temalar yalnızca siz isterseniz yüklenir; her biri küçük bir dosyadır. Aşağıdakilerin hepsi isteğe bağlıdır: daha fazla tema, farklı bir varsayılan, bir tema seçici, açık bir sayfanın koyu bir bölümü.",
+    "ru": "Темы не требуют настройки. Импортируйте любой компонент — и страница будет в Apollo White. Остальные темы загружаются, только если вы их запросите; каждая — один небольшой файл. Всё, что ниже, необязательно: больше тем, другая тема по умолчанию, переключатель тем, тёмная часть светлой страницы.",
+    "zh": "主题无需任何设置。导入任意组件，页面就是 Apollo White。其他主题只有在你需要时才加载，每个都是一个小文件。下面的内容都是可选的：更多主题、不同的默认主题、主题选择器、浅色页面中的深色部分。",
+    "pt": "Os temas não precisam de configuração. Importe qualquer componente e a página fica em Apollo White. Os outros temas só carregam se você pedir, um arquivo pequeno para cada. Tudo abaixo é opcional: mais temas, um padrão diferente, um seletor de temas, uma parte escura em uma página clara."
+  },
+  "Zero Setup": {
+    "ja": "設定なし",
+    "tr": "Sıfır Kurulum",
+    "ru": "Без настройки",
+    "zh": "零设置",
+    "pt": "Sem Configuração"
+  },
+  "The package's core CSS carries one theme, Apollo White. With no <1>data-theme</1> anywhere, that's what the page gets.": {
+    "ja": "パッケージのコア CSS には、テーマが 1 つ、Apollo White が入っています。<1>data-theme</1> がどこにもなければ、ページはこのテーマになります。",
+    "tr": "Paketin çekirdek CSS'i tek bir tema taşır: Apollo White. Hiçbir yerde <1>data-theme</1> yoksa sayfa bu temayı alır.",
+    "ru": "Основной CSS пакета содержит одну тему — Apollo White. Если <1>data-theme</1> нигде не задан, страница получает именно её.",
+    "zh": "包的核心 CSS 自带一个主题：Apollo White。任何地方都没有 <1>data-theme</1> 时，页面用的就是它。",
+    "pt": "O CSS principal do pacote traz um tema, Apollo White. Sem nenhum <1>data-theme</1> em lugar algum, é esse que a página recebe."
+  },
+  "Load the Themes You Offer": {
+    "ja": "提供するテーマを読み込む",
+    "tr": "Sunduğunuz Temaları Yükleyin",
+    "ru": "Загрузите темы, которые предлагаете",
+    "zh": "加载你提供的主题",
+    "pt": "Carregue os Temas que Você Oferece"
+  },
+  "Every other theme is its own file, about 1 KB. Import the ones your app offers, or <1>all.css</1> for a full theme menu. A theme you don't import never reaches your users. If you switch to a theme whose file isn't loaded, <2>setTheme</2> says so in the console and names the file.": {
+    "ja": "ほかのテーマは、それぞれ約 1 KB の独立したファイルです。アプリで提供するものをインポートするか、すべてのテーマのメニューを出すなら <1>all.css</1> をインポートします。インポートしないテーマがユーザーに届くことはありません。ファイルが読み込まれていないテーマに切り替えると、<2>setTheme</2> がコンソールでそれを知らせ、ファイル名を示します。",
+    "tr": "Diğer her tema, yaklaşık 1 KB'lık kendi dosyasıdır. Uygulamanızın sunduklarını ya da tam bir tema menüsü için <1>all.css</1> dosyasını içe aktarın. İçe aktarmadığınız bir tema kullanıcılarınıza hiç ulaşmaz. Dosyası yüklenmemiş bir temaya geçerseniz <2>setTheme</2> bunu konsolda söyler ve dosyanın adını verir.",
+    "ru": "Каждая из остальных тем — отдельный файл размером около 1 KB. Импортируйте те, что предлагает ваше приложение, или <1>all.css</1> для полного меню тем. Тема, которую вы не импортировали, до ваших пользователей не доходит. Если переключиться на тему, файл которой не загружен, <2>setTheme</2> сообщит об этом в консоли и назовёт файл.",
+    "zh": "其他每个主题都是独立的文件，约 1 KB。导入你的应用提供的那些，或者导入 <1>all.css</1> 以提供完整的主题菜单。你没有导入的主题不会到达用户。如果切换到文件尚未加载的主题，<2>setTheme</2> 会在控制台中说明，并指出文件名。",
+    "pt": "Cada um dos outros temas é um arquivo próprio, com cerca de 1 KB. Importe os que o seu app oferece, ou <1>all.css</1> para um menu completo de temas. Um tema que você não importa nunca chega aos seus usuários. Se você mudar para um tema cujo arquivo não foi carregado, <2>setTheme</2> avisa no console e diz o nome do arquivo."
+  },
+  "A Different Default": {
+    "ja": "既定を変える",
+    "tr": "Farklı Bir Varsayılan",
+    "ru": "Другая тема по умолчанию",
+    "zh": "不同的默认主题",
+    "pt": "Um Padrão Diferente"
+  },
+  "Load that theme's file and put its name on <1><html></1>. No theme code needed.": {
+    "ja": "そのテーマのファイルを読み込み、その名前を <1><html></1> に付けます。テーマ用のコードは要りません。",
+    "tr": "O temanın dosyasını yükleyin ve adını <1><html></1> ögesine koyun. Tema kodu gerekmez.",
+    "ru": "Загрузите файл этой темы и укажите её имя в <1><html></1>. Код для тем не нужен.",
+    "zh": "加载该主题的文件，并把它的名字写在 <1><html></1> 上。不需要任何主题代码。",
+    "pt": "Carregue o arquivo desse tema e ponha o nome dele no <1><html></1>. Nenhum código de tema é necessário."
+  },
+  "Let People Switch": {
+    "ja": "切り替えられるようにする",
+    "tr": "İnsanların Değiştirmesine İzin Verin",
+    "ru": "Дайте людям переключать",
+    "zh": "让用户切换",
+    "pt": "Deixe as Pessoas Trocarem"
+  },
+  "<1>setTheme(id)</1> applies a theme and saves it. On the next visit the package brings the saved theme back by itself when it loads: no code for that either. A picker can only offer the themes you loaded (this site loads all of them). This one is live; it switches this site (which itself keeps nothing between visits: a reload brings Apollo White back).": {
+    "ja": "<1>setTheme(id)</1> はテーマを適用して保存します。次の訪問では、パッケージが読み込まれるときに保存されたテーマを自分で戻すので、そのためのコードも要りません。選択メニューで出せるのは、読み込んだテーマだけです（このサイトはすべて読み込んでいます）。下の例は実際に動き、このサイトを切り替えます（このサイト自体は訪問をまたいで何も保持しないので、再読み込みすると Apollo White に戻ります）。",
+    "tr": "<1>setTheme(id)</1> bir temayı uygular ve kaydeder. Sonraki ziyarette paket, yüklenirken kaydedilmiş temayı kendiliğinden geri getirir: bunun için de kod gerekmez. Bir seçici yalnızca yüklediğiniz temaları sunabilir (bu site hepsini yükler). Buradaki canlıdır; bu siteyi değiştirir (site ziyaretler arasında hiçbir şey saklamaz: yeniden yükleme Apollo White’ı geri getirir).",
+    "ru": "<1>setTheme(id)</1> применяет тему и сохраняет её. При следующем посещении пакет сам возвращает сохранённую тему, когда загружается: код для этого тоже не нужен. Переключатель может предлагать только те темы, которые вы загрузили (этот сайт загружает все). Этот пример живой: он переключает тему этого сайта (сам сайт ничего не хранит между посещениями: после перезагрузки вернётся Apollo White).",
+    "zh": "<1>setTheme(id)</1> 应用主题并保存它。下次访问时，包在加载时会自行恢复已保存的主题：这也不需要写代码。选择器只能提供你已加载的主题（本站加载了全部主题）。下面这个是可以实际操作的，它会切换本站的主题（本站自身不在两次访问之间保留任何内容：重新加载后会回到 Apollo White）。",
+    "pt": "<1>setTheme(id)</1> aplica um tema e o salva. Na visita seguinte, o pacote traz o tema salvo de volta sozinho ao carregar: também não é preciso código para isso. Um seletor só pode oferecer os temas que você carregou (este site carrega todos). Este aqui funciona de verdade; ele troca o tema deste site (que não guarda nada entre visitas: recarregar traz o Apollo White de volta)."
+  },
+  "Follow the Device": {
+    "ja": "デバイスに従う",
+    "tr": "Cihazı İzleyin",
+    "ru": "Следовать за устройством",
+    "zh": "跟随设备",
+    "pt": "Siga o Dispositivo"
+  },
+  "<1>'system'</1> picks Apollo White when the device is in Light Mode and Tokyo Neon in Dark Mode, and switches when the device does, like a phone going dark at sunset. Picking any other theme stops it. It's saved as <2>system</2>, so the next visit follows the device too.": {
+    "ja": "<1>'system'</1> は、デバイスがライトモードなら Apollo White を、ダークモードなら Tokyo Neon を選び、日没で暗くなるスマートフォンのように、デバイスが切り替わるとそれに合わせて切り替わります。ほかのテーマを選ぶと、従うのをやめます。<2>system</2> として保存されるので、次の訪問でもデバイスに従います。",
+    "tr": "<1>'system'</1>, cihaz Açık Mod'dayken Apollo White'ı, Koyu Mod'dayken Tokyo Neon'u seçer ve gün batımında kararan bir telefon gibi, cihaz değiştiğinde o da değişir. Başka bir tema seçmek bunu durdurur. <2>system</2> olarak kaydedilir, böylece sonraki ziyaret de cihazı izler.",
+    "ru": "<1>'system'</1> выбирает Apollo White, когда устройство в светлом режиме, и Tokyo Neon — в тёмном, и переключается вместе с устройством, как телефон, который темнеет на закате. Выбор любой другой темы это прекращает. Сохраняется как <2>system</2>, так что при следующем посещении тема тоже следует за устройством.",
+    "zh": "<1>'system'</1> 在设备处于浅色模式时选择 Apollo White，处于深色模式时选择 Tokyo Neon，并随设备一起切换，就像手机在日落时变暗。选择任何其他主题都会停止跟随。它保存为 <2>system</2>，所以下次访问时也会跟随设备。",
+    "pt": "<1>'system'</1> escolhe Apollo White quando o dispositivo está no Modo Claro e Tokyo Neon no Modo Escuro, e troca quando o dispositivo troca, como um celular que escurece ao pôr do sol. Escolher qualquer outro tema interrompe isso. Fica salvo como <2>system</2>, então a próxima visita também segue o dispositivo."
+  },
+  "No Flash on Reload": {
+    "ja": "再読み込みでちらつかせない",
+    "tr": "Yeniden Yüklemede Parlama Olmasın",
+    "ru": "Без мигания при перезагрузке",
+    "zh": "重新加载时不闪烁",
+    "pt": "Sem Piscar ao Recarregar"
+  },
+  "The package restores the saved theme when your JavaScript loads, a moment after the first paint. To have it on from the very first frame, add this to <1><head></1>. With <2>system</2> saved it picks by the device (put your own pair's names in, if you gave one).": {
+    "ja": "パッケージは、JavaScript が読み込まれたとき、つまり最初の描画の少し後に、保存されたテーマを戻します。最初のフレームからテーマを適用しておくには、これを <1><head></1> に追加します。<2>system</2> が保存されている場合は、デバイスに合わせて選びます（独自の組を指定した場合は、その名前を入れてください）。",
+    "tr": "Paket, kaydedilmiş temayı JavaScript'iniz yüklendiğinde, yani ilk çizimden bir an sonra geri getirir. Temanın ilk kareden itibaren açık olması için bunu <1><head></1> içine ekleyin. <2>system</2> kaydedilmişse cihaza göre seçer (kendi çiftinizi verdiyseniz onun adlarını yazın).",
+    "ru": "Пакет восстанавливает сохранённую тему, когда загружается ваш JavaScript, то есть через мгновение после первой отрисовки. Чтобы тема была включена с самого первого кадра, добавьте это в <1><head></1>. Если сохранено <2>system</2>, выбор идёт по устройству (впишите имена своей пары, если вы её задавали).",
+    "zh": "包会在你的 JavaScript 加载时恢复已保存的主题，也就是首次绘制之后的片刻。要让主题从第一帧起就生效，请把这段代码加到 <1><head></1> 中。如果保存的是 <2>system</2>，它会按设备选择（如果你指定了自己的一对主题，请填入它们的名字）。",
+    "pt": "O pacote restaura o tema salvo quando o seu JavaScript carrega, um instante depois da primeira pintura. Para tê-lo ativo desde o primeiro quadro, adicione isto ao <1><head></1>. Com <2>system</2> salvo, ele escolhe pelo dispositivo (coloque os nomes do seu próprio par, se você tiver indicado um)."
+  },
+  "Theme One Part of a Page": {
+    "ja": "ページの一部にテーマを付ける",
+    "tr": "Sayfanın Bir Bölümüne Tema Verin",
+    "ru": "Тема для части страницы",
+    "zh": "为页面的一部分设置主题",
+    "pt": "Aplique um Tema a uma Parte da Página"
+  },
+  "Themes nest: any element can carry its own, like a dark sidebar in a light app.": {
+    "ja": "テーマは入れ子にできます。明るいアプリの中の暗いサイドバーのように、どの要素も自分のテーマを持てます。",
+    "tr": "Temalar iç içe kullanılabilir: açık bir uygulamadaki koyu bir kenar çubuğu gibi, her öge kendi temasını taşıyabilir.",
+    "ru": "Темы можно вкладывать: у любого элемента может быть своя, например тёмная боковая панель в светлом приложении.",
+    "zh": "主题可以嵌套：任何元素都可以带有自己的主题，例如浅色应用中的深色侧边栏。",
+    "pt": "Os temas se aninham: qualquer elemento pode ter o seu, como uma barra lateral escura em um app claro."
+  },
+  "Use the Colors in Your Own CSS": {
+    "ja": "自分の CSS で色を使う",
+    "tr": "Renkleri Kendi CSS'inizde Kullanın",
+    "ru": "Используйте цвета в своём CSS",
+    "zh": "在自己的 CSS 中使用这些颜色",
+    "pt": "Use as Cores no Seu Próprio CSS"
+  },
+  "Style your own UI with the role tokens, never raw hex. They mean the same thing in every theme, so your screens follow the theme too. <1>Each theme's page</1> lists all of them.": {
+    "ja": "自分の UI のスタイルには、16 進数の値を直接使わず、役割トークンを使います。役割トークンはどのテーマでも同じ意味なので、あなたの画面もテーマに従います。<1>各テーマのページ</1>にすべて載っています。",
+    "tr": "Kendi arayüzünüzü ham hex değerleriyle değil, rol token'larıyla biçimlendirin. Her temada aynı anlama gelirler, böylece ekranlarınız da temayı izler. <1>Her temanın sayfası</1> hepsini listeler.",
+    "ru": "Оформляйте свой интерфейс ролевыми токенами, а не «сырыми» hex-значениями. Они значат одно и то же в каждой теме, поэтому ваши экраны тоже следуют за темой. Все они перечислены на <1>странице каждой темы</1>.",
+    "zh": "用角色令牌来为你自己的界面设置样式，不要直接写十六进制值。它们在每个主题中含义相同，所以你的界面也会跟随主题。<1>每个主题的页面</1>都列出了全部令牌。",
+    "pt": "Estilize a sua própria interface com os tokens de função, nunca com hex direto. Eles significam a mesma coisa em todos os temas, então as suas telas também acompanham o tema. <1>A página de cada tema</1> lista todos eles."
+  },
+  "React to a Change": {
+    "ja": "変更に反応する",
+    "tr": "Bir Değişikliğe Tepki Verin",
+    "ru": "Реагировать на смену темы",
+    "zh": "响应主题变化",
+    "pt": "Reaja a uma Mudança"
+  },
+  "The Theme API": {
+    "ja": "テーマ API",
+    "tr": "Tema API'si",
+    "ru": "API тем",
+    "zh": "主题 API",
+    "pt": "A API de Temas"
+  }
+}

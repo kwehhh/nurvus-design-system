@@ -1,6 +1,8 @@
 import React from 'react';
 import { href } from '../router';
 import { FRAMEWORKS, useFramework } from '../framework';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import { CORNERS, GROUPS, KIND, OFF_SCALE, PARTS, ROUND, Source, h, judge, measureAll, near, onScale, px } from './SpacingSizes';
 import './Guides.scss';
 import './SpacingSizes.scss';
@@ -151,7 +153,7 @@ function PairFigure({ pair, m }) {
   const words = `${pair.name}, drawn ${px(S)} times its size: the outer corner ${px(R)}, the gap ${px(m.gap)}${m.above !== m.gap ? ` (${px(m.above)} above)` : ''}, the inner corner ${px(r)}.`;
   return (
     <figure className="cn-pair" data-cn-pair={ pair.id } data-cn-state={ state } data-cn-outer={ m.outer } data-cn-gap={ m.gap } data-cn-above={ m.above } data-cn-inner={ m.inner }>
-      <svg className="cn-svg" viewBox={ `0 0 ${W} ${W}` } width={ W } height={ W } role="img" aria-label={ words }>
+      <svg className="cn-svg" viewBox={ `0 0 ${W} ${W}` } width={ W } height={ W } role="img" aria-label={ tx(words) }>
         <g className="cn-outer">{ rect(0, 0, R) }</g>
         { (state === 'keeps' || state === 'square') && <g className="cn-rule">{ rect(m.gap, m.above, Math.max(0, rule)) }</g> }
         <g className="cn-inner">{ rect(m.gap, m.above, r) }</g>
@@ -167,17 +169,17 @@ function PairFigure({ pair, m }) {
         <text className="cn-label cn-label-inner" x={ X(ci[0] * S + 6) } y={ Y(ci[1] * S + 14) } textAnchor={ end ? 'end' : 'start' }>{ px(r) }</text>
       </svg>
       <figcaption>
-        <div className="cn-pair-name"><strong>{ pair.name }</strong></div>
+        <div className="cn-pair-name"><strong>{ tx(pair.name) }</strong></div>
         <div className="cn-sum">
           <span className="cn-key cn-key-outer">{ px(R) }</span>{ ' − ' }<span className="cn-key cn-key-gap">{ px(m.gap) }</span>{ ' = ' }{ signed(rule) }
-          { state === 'nests' && <>; its corner is <span className="cn-key cn-key-inner">{ px(r) }</span>{ m.innerRound ? ' (round)' : '' }</> }
-          { state === 'keeps' && <>; it keeps <span className="cn-key cn-key-inner">{ px(r) }</span></> }
-          { state === 'square' && <>; it is square</> }
+          { state === 'nests' && <T>; its corner is <span className="cn-key cn-key-inner">{ px(r) }</span>{ m.innerRound ? ' (round)' : '' }</T> }
+          { state === 'keeps' && <T>; it keeps <span className="cn-key cn-key-inner">{ px(r) }</span></T> }
+          { state === 'square' && <T>; it is square</T> }
           { state === 'off' && <>, but its corner is <span className="cn-key cn-key-inner">{ px(r) }</span></> }
         </div>
-        { m.above !== m.gap && <div className="cn-aside">{ px(m.gap) } at the { end ? 'end' : 'side' }, { px(m.above) } above</div> }
-        <div className="cn-note">{ pair.note }</div>
-        { typeof window !== 'undefined' && <div className="cn-scale">Drawn { S }&times; its size.</div> }
+        { m.above !== m.gap && <div className="cn-aside"><T>{ px(m.gap) } at the { end ? 'end' : 'side' }, { px(m.above) } above</T></div> }
+        <div className="cn-note"><T>{ pair.note }</T></div>
+        { typeof window !== 'undefined' && <div className="cn-scale"><T>Drawn { S }&times; its size.</T></div> }
       </figcaption>
     </figure>
   );
@@ -191,8 +193,8 @@ const sizesOf = (m) => [...new Set(m.corners)];
 function CornerNum({ part, value, mark }) {
   const text = px(value);
   const data = { 'data-cn': `${part}:${value}`, 'data-cn-state': mark.state };
-  if (mark.state === 'off') return <span className="ss-off" { ...data }>{ text }<span className="dx-sr-only"> (off the scale)</span></span>;
-  if (mark.state === 'unlisted') return <span className="ss-off ss-unlisted" { ...data }>{ text }<span className="ss-unlisted-note"> not listed</span></span>;
+  if (mark.state === 'off') return <span className="ss-off" { ...data }>{ text }<span className="dx-sr-only"> { tx('(off the scale)') }</span></span>;
+  if (mark.state === 'unlisted') return <span className="ss-off ss-unlisted" { ...data }>{ text }<span className="ss-unlisted-note"> { tx('not listed') }</span></span>;
   return <span { ...data }>{ text }</span>;
 }
 
@@ -207,9 +209,9 @@ function CornersTable({ group, measured, marks }) {
   const rows = group.parts.filter((p) => { const m = measured[p.id]; return m && !m.missing && m.corners.some((c) => c !== 0); });
   return (
     <div className="dx-prose ss-table cn-table">
-      <div className="dx-table-scroll" data-label={ group.title }>
+      <div className="dx-table-scroll" data-label={ tx(group.title) }>
         <table>
-          <thead><tr><th scope="col">Part</th><th scope="col">Height</th><th scope="col">Corners</th></tr></thead>
+          <thead><tr><th scope="col">{ tx('Part') }</th><th scope="col">{ tx('Height') }</th><th scope="col">{ tx('Corners') }</th></tr></thead>
           <tbody>
             { rows.map((p) => {
               const m = measured[p.id];
@@ -219,13 +221,13 @@ function CornersTable({ group, measured, marks }) {
               const [tl, , , bl] = m.corners;
               return (
                 <tr key={ p.id } data-cn-part={ p.id }>
-                  <th scope="row">{ p.name }</th>
+                  <th scope="row">{ tx(p.name) }</th>
                   <td>{ p.height ? px(m.height) : '—' }</td>
                   <td className="cn-corners">
                     { sizes.length === 1
                       ? <CornerNum part={ p.id } value={ tl } mark={ cells[0].mark } />
-                      : <><CornerNum part={ p.id } value={ tl } mark={ markOf(p, tl, sizes, marks) } /> at the top, <CornerNum part={ p.id } value={ bl } mark={ markOf(p, bl, sizes, marks) } /> at the foot</> }
-                    { entries.length > 0 && <span className="cn-why">Off the scale: { entries.map((o) => KIND[o.kind].toLowerCase()).join('; ') }</span> }
+                      : <T><CornerNum part={ p.id } value={ tl } mark={ markOf(p, tl, sizes, marks) } /> at the top, <CornerNum part={ p.id } value={ bl } mark={ markOf(p, bl, sizes, marks) } /> at the foot</T> }
+                    { entries.length > 0 && <span className="cn-why">{ tx(`Off the scale: ${entries.map((o) => KIND[o.kind].toLowerCase()).join('; ')}`) }</span> }
                   </td>
                 </tr>
               );
@@ -244,7 +246,7 @@ function SizeRows({ ids, measured, marks }) {
     if (!m || m.missing) return null;
     const p = ALL.find((x) => x.id === id);
     const c = m.corners[0];
-    return <tr key={ id } data-cn-size={ id }><th scope="row">{ name }</th><td>{ px(m.height) }</td><td><CornerNum part={ id } value={ c } mark={ markOf(p, c, sizesOf(m), marks) } /></td></tr>;
+    return <tr key={ id } data-cn-size={ id }><th scope="row">{ tx(name) }</th><td>{ px(m.height) }</td><td><CornerNum part={ id } value={ c } mark={ markOf(p, c, sizesOf(m), marks) } /></td></tr>;
   });
 }
 
@@ -286,72 +288,72 @@ export default function Corners() {
 
   return (
     <div className="dx-page gd cn" data-cn-ready={ ready ? 'true' : undefined } data-cn-by={ framework }>
-      <h1 className="dx-page-title">Corners</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Corners') }</h1>
+      <p className="dx-lede"><T>
         How round a corner is: one scale, corners that <strong>grow with a part&apos;s size</strong>, and corners
         that{ ' ' }<strong>nest</strong>, the inner one the outer one less the gap between them. Every number here is read from
         the components as this site draws them, so it can&apos;t drift from the CSS.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">The Scale</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>The Scale</T></h2>
+      <p className="gd-p"><T>
         A corner is square, { CORNERS.slice(1).join(', ') }, or round: half the part&apos;s height or more, so its ends
         are half circles (Badge, Avatar, a round Button or TextField). The tokens, and what each is for, are in
         the Corners section of { spacing }. Every part&apos;s corners next to its height, padding and gap: { sizes }.
-      </p>
+      </T></p>
       { ready && Object.keys(offCorners).length > 0 && (
         <ul className="gd-list cn-off-list">
           { Object.entries(offCorners).sort((a, b) => parseFloat(a[0]) - parseFloat(b[0])).map(([value, entries]) => (
             <li key={ value } data-cn-off={ value }>
               <span className="ss-off">{ value }</span>{ ' ' }
-              { Object.keys(KIND).filter((k) => [...entries].some((o) => o.kind === k)).map((k) => `${KIND[k]}: ${[...entries].filter((o) => o.kind === k).map((o) => o.where.replace(/, corners$/, '')).join('; ')}.`).join(' ') }
+              { Object.keys(KIND).filter((k) => [...entries].some((o) => o.kind === k)).map((k) => `${tx(KIND[k])}: ${[...entries].filter((o) => o.kind === k).map((o) => tx(o.where.replace(/, corners$/, ''))).join('; ')}.`).join(' ') }
             </li>
           )) }
         </ul>
       ) }
-      <p className="gd-note">Each reason is in { sizes }, Off the Scale, and Why. Most are the nesting rule below.</p>
+      <p className="gd-note"><T>Each reason is in { sizes }, Off the Scale, and Why. Most are the nesting rule below.</T></p>
 
-      <h2 className="gd-h2">Corners Grow with Size</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Corners Grow with Size</T></h2>
+      <p className="gd-p"><T>
         A small, short part steps its corners 2 at a time as it grows; a wide one keeps one calm corner at every
         height.
-      </p>
+      </T></p>
       { server ? (
         <p className="gd-note">Measured in a browser, from the components as drawn: the numbers are on this page at design.nurvus.ai.</p>
       ) : (
         <div className="cn-grow">
           <div className="dx-prose ss-table">
-            <div className="dx-table-scroll" data-label="Short and small">
+            <div className="dx-table-scroll" data-label={ tx('Short and small') }>
               <table>
-                <caption>Short and small: 2 a step</caption>
-                <thead><tr><th scope="col">Part</th><th scope="col">Height</th><th scope="col">Corners</th></tr></thead>
+                <caption><T>Short and small: 2 a step</T></caption>
+                <thead><tr><th scope="col">{ tx('Part') }</th><th scope="col">{ tx('Height') }</th><th scope="col">{ tx('Corners') }</th></tr></thead>
                 <tbody><SizeRows ids={ SHORT } measured={ measured } marks={ marks } /></tbody>
               </table>
             </div>
           </div>
           <div className="dx-prose ss-table">
-            <div className="dx-table-scroll" data-label="Wide">
+            <div className="dx-table-scroll" data-label={ tx('Wide') }>
               <table>
-                <caption>Wide: one corner at every height</caption>
-                <thead><tr><th scope="col">Part</th><th scope="col">Height</th><th scope="col">Corners</th></tr></thead>
+                <caption><T>Wide: one corner at every height</T></caption>
+                <thead><tr><th scope="col">{ tx('Part') }</th><th scope="col">{ tx('Height') }</th><th scope="col">{ tx('Corners') }</th></tr></thead>
                 <tbody><SizeRows ids={ WIDE } measured={ measured } marks={ marks } /></tbody>
               </table>
             </div>
           </div>
         </div>
       ) }
-      <p className="gd-note">
+      <p className="gd-note"><T>
         A Button&apos;s corners are about a third of its height, and stop growing at a medium Button&apos;s. A medium
         Menu (<code>size=&quot;medium&quot;</code>, a medium Button&apos;s height) takes a medium Button&apos;s corners too.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Nested Corners</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Nested Corners</T></h2>
+      <p className="gd-p"><T>
         When one rounded part sits in the corner of another, its corner is the outer one less the gap between
         them:{ ' ' }<strong>inner = outer − gap</strong>. The two curves then share one center and run side by side, the gap the
         same all the way round. Give both the same corner and the gap swells at the bend. Both articles in Further
         Reading teach it.
-      </p>
+      </T></p>
       { astray.length > 0 && (
         <p className="ss-warn" role="status">Nested the wrong way: { astray.map((p) => `${p.name} (its corner ${px(pairs[p.id].inner)}, the rule ${signed(verdict(pairs[p.id], p.keeps).rule)})`).join('; ') }.</p>
       ) }
@@ -362,40 +364,40 @@ export default function Corners() {
         { nesting.map((p) => <PairFigure key={ p.id } pair={ p } m={ pairOf(p) } />) }
       </div>
 
-      <h2 className="gd-h2">When the Gap Is as Big as the Corner</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>When the Gap Is as Big as the Corner</T></h2>
+      <p className="gd-p"><T>
         Then the rule gives 0 or less, and a square corner looks wrong among round ones. The outer curve has ended
         before the inner part starts, so there is nothing to run beside: the inner part keeps its own corners, never
         0. The master.dev article covers this case.
-      </p>
+      </T></p>
       <div className="cn-pairs">
         { keeping.map((p) => <PairFigure key={ p.id } pair={ p } m={ pairOf(p) } />) }
       </div>
 
-      <h2 className="gd-h2">Every Part&apos;s Corners</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Every Part&apos;s Corners</T></h2>
+      <p className="gd-p"><T>
         Each part with round corners, measured; one off the scale is <span className="ss-off">marked</span>. The
         square ones are listed under the tables.
-      </p>
+      </T></p>
       { TABLES.map((g) => (
         <React.Fragment key={ g.id }>
-          <h3 className="gd-h3">{ g.title }</h3>
+          <h3 className="gd-h3"><T>{ g.title }</T></h3>
           { server
             ? <p className="gd-note">Measured in a browser, from the components as drawn: the numbers are on this page at design.nurvus.ai.</p>
             : <CornersTable group={ g } measured={ measured } marks={ marks } /> }
         </React.Fragment>
       )) }
-      { square.length > 0 && <p className="gd-note cn-square">Square: { square.join('; ') }.</p> }
+      { square.length > 0 && <p className="gd-note cn-square">{ tx('Square:') } { square.map((n) => tx(n)).join('; ') }.</p> }
 
-      <h2 className="gd-h2">Further Reading</h2>
+      <h2 className="gd-h2"><T>Further Reading</T></h2>
       <ul className="gd-list cn-reading">
-        <li>
+        <li><T>
           <a href="https://webdesign.tutsplus.com/quick-tip-rounded-corners-done-right--webdesign-7127t">Quick Tip: Rounded Corners Done Right</a>,
           Ian Yates, Envato Tuts+, 24 May 2012. Two corners side by side: the outer one is the larger, so its curve flows
           round the inner one, and &ldquo;the difference in the border radius of your two objects should be equal to the
           gap between them.&rdquo; Its example: an outer 4em round an inner 1em, 3em apart.
-        </li>
-        <li>
+        </T></li>
+        <li><T>
           <a href="https://blog.master.dev/the-classic-border-radius-advice-plus-an-unusual-trick/">The Classic Border Radius Advice, Plus an Unusual Trick</a>,
           Chris Coyier, master.dev, 13 May 2024. The same rule, and where it stops: &ldquo;If your outer is 10px and the
           padding is any more than 10px (highly common), that means the inner is 0 and zero just doesn&rsquo;t feel right
@@ -404,23 +406,23 @@ export default function Corners() {
           <code>overflow-clip-margin: content-box</code>), so they need no corners of their own. It is not used here:
           the article says it isn&apos;t ready in every browser, and a clip would cut off a focus ring or a popup
           inside.
-        </li>
+        </T></li>
       </ul>
 
-      <h2 className="gd-h2">How It Measures</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>How It Measures</T></h2>
+      <p className="gd-p"><T>
         The parts are drawn on this page, unseen, by their components with { server ? 'React or Respawn, as the reader picks' : by }, and
         read once they have laid themselves out, the same way and with the same code as { sizes }; a popup is read
         open. A corner is its radius in px at the browser&apos;s default text size; round is half the part&apos;s short
         side or more. The gap is the space you see between the two parts, measured across from inside the outer
         part&apos;s 1px edge: its padding, as both articles count it (from outside the edge, each gap is 1 more).
         Where the space above differs, a picture says so. The pictures are drawn from those numbers, to scale.
-      </p>
-      <p className="gd-note">
+      </T></p>
+      <p className="gd-note"><T>
         Each pair also keeps the numbers it had when this page was written: they are what a page without a browser
         shows (the <a href={ href('Guides', 'AI agents') }>MCP</a> guide), and if a pair measures anything else, this
         page says so above the pictures.
-      </p>
+      </T></p>
       { !server && <Source framework={ framework } onMeasure={ onMeasure } parts={ ALL } measure={ measure } /> }
     </div>
   );

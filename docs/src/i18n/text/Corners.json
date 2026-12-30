@@ -1,0 +1,1151 @@
+{
+  "@page": "Foundations/Corners",
+  "Short and small": {
+    "ja": "低くて小さいもの",
+    "tr": "Kısa ve küçük",
+    "ru": "Низкие и маленькие",
+    "zh": "矮而小",
+    "pt": "Baixas e pequenas"
+  },
+  "Part": {
+    "ja": "部品",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部件",
+    "pt": "Parte"
+  },
+  "Height": {
+    "ja": "高さ",
+    "tr": "Yükseklik",
+    "ru": "Высота",
+    "zh": "高度",
+    "pt": "Altura"
+  },
+  "Corners": {
+    "ja": "角丸",
+    "tr": "Köşeler",
+    "ru": "Скругления",
+    "zh": "圆角",
+    "pt": "Cantos"
+  },
+  "Wide": {
+    "ja": "幅の広いもの",
+    "tr": "Geniş",
+    "ru": "Широкие",
+    "zh": "宽",
+    "pt": "Largas"
+  },
+  "How round a corner is: one scale, corners that <1>grow with a part's size</1>, and corners that <2>nest</2>, the inner one the outer one less the gap between them. Every number here is read from the components as this site draws them, so it can't drift from the CSS.": {
+    "ja": "角をどれだけ丸くするか。スケールは 1 つで、角は<1>部品のサイズとともに大きくなり</1>、<2>入れ子</2>になります。内側の角は、外側の角から間のすき間を引いた値です。ここにある数値はすべて、このサイトが描くコンポーネントそのものから読み取っているので、CSS からずれることはありません。",
+    "tr": "Bir köşenin ne kadar yuvarlak olduğu: tek bir ölçek, <1>parçanın boyutuyla büyüyen</1> köşeler ve <2>iç içe geçen</2> köşeler; içteki, dıştakinden aralarındaki aralık çıkarılarak bulunur. Buradaki her sayı bu sitenin çizdiği bileşenlerden okunur, bu yüzden CSS'ten sapamaz.",
+    "ru": "Насколько скруглён угол: одна шкала, скругления, которые <1>растут вместе с размером части</1>, и скругления, которые <2>вкладываются</2> друг в друга: внутреннее равно внешнему минус промежуток между ними. Каждое число здесь считано с компонентов в том виде, в каком их рисует этот сайт, поэтому оно не может разойтись с CSS.",
+    "zh": "一个角有多圆：一套刻度，<1>随部件尺寸增大</1>的圆角，以及<2>嵌套</2>的圆角，内圆角等于外圆角减去两者之间的间隙。这里的每个数值都从本站实际绘制的组件中读取，所以不会与 CSS 脱节。",
+    "pt": "Quão redondo é um canto: uma escala, cantos que <1>crescem com o tamanho de uma parte</1> e cantos que se <2>aninham</2>, o interno sendo o externo menos o vão entre eles. Todo número aqui é lido dos componentes como este site os desenha, então não pode se afastar do CSS."
+  },
+  "The Scale": {
+    "ja": "スケール",
+    "tr": "Ölçek",
+    "ru": "Шкала",
+    "zh": "刻度",
+    "pt": "A Escala"
+  },
+  "A corner is square, 2, 4, 8, 12, or round: half the part's height or more, so its ends are half circles (Badge, Avatar, a round Button or TextField). The tokens, and what each is for, are in the Corners section of <1>Spacing</1>. Every part's corners next to its height, padding and gap: <2>Spacing and Sizes</2>.": {
+    "ja": "角は、四角、2, 4, 8, 12、または丸のいずれかです。丸は部品の高さの半分以上で、両端が半円になります（Badge、Avatar、round の Button や TextField）。トークンとそれぞれの用途は、<1>スペーシング</1>の「角丸」セクションにあります。各部品の角の丸みを高さ、パディング、すき間と並べたもの: <2>スペーシングとサイズ</2>。",
+    "tr": "Bir köşe kare, 2, 4, 8, 12 ya da yuvarlaktır: parçanın yüksekliğinin yarısı ya da daha fazlası, böylece uçları yarım dairedir (Badge, Avatar, round bir Button ya da TextField). Token'lar ve her birinin ne için olduğu, <1>Boşluklar</1> sayfasının Köşeler bölümündedir. Her parçanın köşeleri; yüksekliği, iç boşluğu ve aralığıyla yan yana: <2>Boşluklar ve Boyutlar</2>.",
+    "ru": "Угол бывает прямым, 2, 4, 8, 12 или круглым: половина высоты части или больше, так что её концы — полукруги (Badge, Avatar, Button или TextField round). Токены и назначение каждого — в разделе «Скругления» страницы <1>Отступы</1>. Скругления каждой части рядом с её высотой, внутренними отступами и промежутком: <2>Отступы и размеры</2>.",
+    "zh": "一个角可以是直角、2, 4, 8, 12，或全圆：全圆是部件高度的一半或更多，所以两端是半圆（Badge、Avatar、round 的 Button 或 TextField）。各令牌及其用途见<1>间距</1>的“圆角”部分。每个部件的圆角与它的高度、内边距和间隙并列：<2>间距与尺寸</2>。",
+    "pt": "Um canto é reto, 2, 4, 8, 12, ou redondo: metade da altura da parte ou mais, de modo que suas pontas são semicírculos (Badge, Avatar, um Button ou TextField round). Os tokens, e para que serve cada um, estão na seção Cantos de <1>Espaçamento</1>. Os cantos de cada parte ao lado da altura, do padding e do vão: <2>Espaçamento e Tamanhos</2>."
+  },
+  "Each reason is in <1>Spacing and Sizes</1>, Off the Scale, and Why. Most are the nesting rule below.": {
+    "ja": "それぞれの理由は<1>スペーシングとサイズ</1>の「スケール外の値とその理由」にあります。ほとんどは下の入れ子のルールによるものです。",
+    "tr": "Her neden <1>Boşluklar ve Boyutlar</1> sayfasında, Ölçek Dışındakiler ve Nedenleri'ndedir. Çoğu aşağıdaki iç içe köşe kuralıdır.",
+    "ru": "Каждая причина — в <1>Отступах и размерах</1>, «Вне шкалы и почему». Большинство — это правило вложенности ниже.",
+    "zh": "每条原因都在<1>间距与尺寸</1>的“不在刻度上的数值及原因”中。大多数来自下面的嵌套规则。",
+    "pt": "Cada motivo está em <1>Espaçamento e Tamanhos</1>, Fora da Escala, e Por Quê. A maioria é a regra de aninhamento abaixo."
+  },
+  "Corners Grow with Size": {
+    "ja": "角はサイズとともに大きくなる",
+    "tr": "Köşeler Boyutla Büyür",
+    "ru": "Скругления растут с размером",
+    "zh": "圆角随尺寸增大",
+    "pt": "Os Cantos Crescem com o Tamanho"
+  },
+  "A small, short part steps its corners 2 at a time as it grows; a wide one keeps one calm corner at every height.": {
+    "ja": "小さくて低い部品は、大きくなるにつれて角を 2 ずつ変えます。幅の広い部品は、どの高さでも落ち着いた 1 つの角を保ちます。",
+    "tr": "Küçük, kısa bir parça büyüdükçe köşelerini 2'şer adım artırır; geniş bir parça her yükseklikte tek, sakin bir köşeyi korur.",
+    "ru": "Маленькая низкая часть по мере роста меняет скругления по 2; широкая сохраняет одно спокойное скругление при любой высоте.",
+    "zh": "又小又矮的部件随着变大，圆角每次增加 2；宽的部件在任何高度都保持同一个沉稳的圆角。",
+    "pt": "Uma parte pequena e baixa muda seus cantos de 2 em 2 conforme cresce; uma larga mantém um único canto calmo em qualquer altura."
+  },
+  "Short and small: 2 a step": {
+    "ja": "低くて小さいもの: 1 段につき 2",
+    "tr": "Kısa ve küçük: adım başına 2",
+    "ru": "Низкие и маленькие: по 2 за шаг",
+    "zh": "矮而小：每一级加 2",
+    "pt": "Baixas e pequenas: 2 por passo"
+  },
+  "Wide: one corner at every height": {
+    "ja": "幅の広いもの: どの高さでも同じ角",
+    "tr": "Geniş: her yükseklikte tek köşe",
+    "ru": "Широкие: одно скругление при любой высоте",
+    "zh": "宽：任何高度都是同一个圆角",
+    "pt": "Largas: um só canto em qualquer altura"
+  },
+  "A Button's corners are about a third of its height, and stop growing at a medium Button's. A medium Menu (<1>size=\"medium\"</1>, a medium Button's height) takes a medium Button's corners too.": {
+    "ja": "Button の角の丸みは高さのおよそ 3 分の 1 で、medium の Button の値で止まります。medium の Menu（<1>size=\"medium\"</1>、medium の Button と同じ高さ）も、medium の Button の角を使います。",
+    "tr": "Bir Button'ın köşeleri yüksekliğinin yaklaşık üçte biridir ve medium bir Button'ınkinde büyümeyi bırakır. Medium bir Menu (<1>size=\"medium\"</1>, medium bir Button'ın yüksekliği) de medium bir Button'ın köşelerini alır.",
+    "ru": "Скругления Button — около трети его высоты и перестают расти на значении Button medium. Menu medium (<1>size=\"medium\"</1>, высота Button medium) тоже берёт скругления Button medium.",
+    "zh": "Button 的圆角约为高度的三分之一，到 medium 的 Button 的值就不再增大。medium 的 Menu（<1>size=\"medium\"</1>，与 medium 的 Button 等高）也采用 medium 的 Button 的圆角。",
+    "pt": "Os cantos de um Button têm cerca de um terço da altura, e param de crescer nos de um Button medium. Um Menu medium (<1>size=\"medium\"</1>, a altura de um Button medium) também usa os cantos de um Button medium."
+  },
+  "Nested Corners": {
+    "ja": "入れ子の角",
+    "tr": "İç İçe Köşeler",
+    "ru": "Вложенные скругления",
+    "zh": "嵌套圆角",
+    "pt": "Cantos Aninhados"
+  },
+  "When one rounded part sits in the corner of another, its corner is the outer one less the gap between them: <1>inner = outer − gap</1>. The two curves then share one center and run side by side, the gap the same all the way round. Give both the same corner and the gap swells at the bend. Both articles in Further Reading teach it.": {
+    "ja": "角の丸い部品が別の部品の角に収まるとき、その角は外側の角から間のすき間を引いた値になります: <1>内側 = 外側 − すき間</1>。すると 2 つの曲線は中心を共有して並んで走り、すき間はぐるりと同じ幅になります。両方に同じ角を与えると、曲がるところですき間がふくらみます。「参考資料」の 2 つの記事がどちらもこれを教えています。",
+    "tr": "Yuvarlatılmış bir parça başka birinin köşesine oturduğunda, köşesi dıştakinden aralarındaki aralık çıkarılarak bulunur: <1>iç = dış − aralık</1>. O zaman iki eğri tek bir merkezi paylaşır ve yan yana ilerler; aralık baştan sona aynı kalır. İkisine de aynı köşeyi verirseniz aralık dönemeçte şişer. Ek Okuma'daki iki makale de bunu öğretir.",
+    "ru": "Когда одна скруглённая часть стоит в углу другой, её скругление — это внешнее минус промежуток между ними: <1>внутреннее = внешнее − промежуток</1>. Тогда у двух кривых общий центр и они идут рядом, а промежуток одинаков по всей длине. Задайте обеим одно и то же скругление — и на повороте промежуток раздуется. Этому учат обе статьи из раздела «Что почитать».",
+    "zh": "当一个圆角部件位于另一个部件的角落时，它的圆角等于外圆角减去两者之间的间隙：<1>内 = 外 − 间隙</1>。这样两条曲线共用一个圆心并行，间隙处处相同。如果给两者相同的圆角，间隙会在拐弯处变宽。“延伸阅读”中的两篇文章都讲了这一点。",
+    "pt": "Quando uma parte arredondada fica no canto de outra, seu canto é o externo menos o vão entre elas: <1>interno = externo − vão</1>. As duas curvas então compartilham um centro e correm lado a lado, com o vão igual em toda a volta. Dê o mesmo canto às duas e o vão incha na curva. Os dois artigos em Leitura Adicional ensinam isso."
+  },
+  "Dropdown, its popup and a row, drawn 8 times its size: the outer corner 10, the gap 4, the inner corner 6.": {
+    "ja": "Dropdown、ポップアップと行、実寸の 8 倍で描画: 外側の角 10、すき間 4、内側の角 6。",
+    "tr": "Dropdown, açılır penceresi ve bir satır, boyutunun 8 katı çizildi: dış köşe 10, aralık 4, iç köşe 6.",
+    "ru": "Dropdown, всплывающее окно и строка, нарисовано в 8 раз крупнее: внешнее скругление 10, промежуток 4, внутреннее скругление 6.",
+    "zh": "Dropdown，弹出层和一行，按 8 倍大小绘制：外圆角 10，间隙 4，内圆角 6。",
+    "pt": "Dropdown, seu popup e uma linha, desenhado 8 vezes maior: o canto externo 10, o vão 4, o canto interno 6."
+  },
+  "Dropdown, its popup and a row": {
+    "ja": "Dropdown、ポップアップと行",
+    "tr": "Dropdown, açılır penceresi ve bir satır",
+    "ru": "Dropdown, всплывающее окно и строка",
+    "zh": "Dropdown，弹出层和一行",
+    "pt": "Dropdown, seu popup e uma linha"
+  },
+  "; its corner is <1>6</1>": {
+    "ja": "、角の丸みは <1>6</1>",
+    "tr": "; köşesi <1>6</1>",
+    "ru": "; его скругление — <1>6</1>",
+    "zh": "；它的圆角是 <1>6</1>",
+    "pt": "; seu canto é <1>6</1>"
+  },
+  "<1>A sidebar's rows keep the same 6, so a row looks the same in both.</1>": {
+    "ja": "<1>サイドバーの行も同じ 6 を保つので、行はどちらでも同じに見えます。</1>",
+    "tr": "<1>Kenar çubuğunun satırları da aynı 6'yı korur, böylece bir satır ikisinde de aynı görünür.</1>",
+    "ru": "<1>Строки боковой панели сохраняют те же 6, так что строка выглядит одинаково и там, и там.</1>",
+    "zh": "<1>侧边栏的行也保持同样的 6，所以一行在两处看起来一样。</1>",
+    "pt": "<1>As linhas de uma barra lateral mantêm os mesmos 6, então uma linha tem a mesma aparência nos dois.</1>"
+  },
+  "Drawn 8× its size.": {
+    "ja": "実寸の 8 倍で描画。",
+    "tr": "Boyutunun 8 katı çizildi.",
+    "ru": "Нарисовано в масштабе 8×.",
+    "zh": "按 8 倍大小绘制。",
+    "pt": "Desenhado em 8× o tamanho."
+  },
+  "Select, its list and an option, drawn 8 times its size: the outer corner 10, the gap 4, the inner corner 6.": {
+    "ja": "Select、リストと選択肢、実寸の 8 倍で描画: 外側の角 10、すき間 4、内側の角 6。",
+    "tr": "Select, listesi ve bir seçenek, boyutunun 8 katı çizildi: dış köşe 10, aralık 4, iç köşe 6.",
+    "ru": "Select, список и вариант, нарисовано в 8 раз крупнее: внешнее скругление 10, промежуток 4, внутреннее скругление 6.",
+    "zh": "Select，列表和一个选项，按 8 倍大小绘制：外圆角 10，间隙 4，内圆角 6。",
+    "pt": "Select, sua lista e uma opção, desenhado 8 vezes maior: o canto externo 10, o vão 4, o canto interno 6."
+  },
+  "Select, its list and an option": {
+    "ja": "Select、リストと選択肢",
+    "tr": "Select, listesi ve bir seçenek",
+    "ru": "Select, список и вариант",
+    "zh": "Select，列表和一个选项",
+    "pt": "Select, sua lista e uma opção"
+  },
+  "<1>Its options nest in its list as a Dropdown's rows do in its popup.</1>": {
+    "ja": "<1>選択肢は、Dropdown の行がポップアップに入れ子になるのと同じように、リストに入れ子になります。</1>",
+    "tr": "<1>Seçenekleri listesinin içine, bir Dropdown'ın satırları açılır penceresinin içine yerleştiği gibi yerleşir.</1>",
+    "ru": "<1>Его варианты вложены в список так же, как строки Dropdown — во всплывающее окно.</1>",
+    "zh": "<1>它的选项嵌套在列表里，就像 Dropdown 的行嵌套在弹出层里一样。</1>",
+    "pt": "<1>Suas opções se aninham na lista como as linhas de um Dropdown no popup.</1>"
+  },
+  "TextField and its button, drawn 8 times its size: the outer corner 8, the gap 4, the inner corner 4.": {
+    "ja": "TextField とそのボタン、実寸の 8 倍で描画: 外側の角 8、すき間 4、内側の角 4。",
+    "tr": "TextField ve düğmesi, boyutunun 8 katı çizildi: dış köşe 8, aralık 4, iç köşe 4.",
+    "ru": "TextField и его кнопка, нарисовано в 8 раз крупнее: внешнее скругление 8, промежуток 4, внутреннее скругление 4.",
+    "zh": "TextField 和它的按钮，按 8 倍大小绘制：外圆角 8，间隙 4，内圆角 4。",
+    "pt": "TextField e seu botão, desenhado 8 vezes maior: o canto externo 8, o vão 4, o canto interno 4."
+  },
+  "TextField and its button": {
+    "ja": "TextField とそのボタン",
+    "tr": "TextField ve düğmesi",
+    "ru": "TextField и его кнопка",
+    "zh": "TextField 和它的按钮",
+    "pt": "TextField e seu botão"
+  },
+  "; its corner is <1>4</1>": {
+    "ja": "、角の丸みは <1>4</1>",
+    "tr": "; köşesi <1>4</1>",
+    "ru": "; его скругление — <1>4</1>",
+    "zh": "；它的圆角是 <1>4</1>",
+    "pt": "; seu canto é <1>4</1>"
+  },
+  "<1>The clear (×) button, or any action in the field's end.</1>": {
+    "ja": "<1>クリア（×）ボタン、またはフィールドの末尾にある任意のアクションです。</1>",
+    "tr": "<1>Temizle (×) düğmesi ya da alanın ucundaki herhangi bir eylem.</1>",
+    "ru": "<1>Кнопка очистки (×) или любое действие в конце поля.</1>",
+    "zh": "<1>清除（×）按钮，或输入框末端的任何操作。</1>",
+    "pt": "<1>O botão de limpar (×), ou qualquer ação na ponta do campo.</1>"
+  },
+  "TextField, small, and its button, drawn 8 times its size: the outer corner 8, the gap 4, the inner corner 4.": {
+    "ja": "TextField、small、およびそのボタン、実寸の 8 倍で描画: 外側の角 8、すき間 4、内側の角 4。",
+    "tr": "TextField, small, ve düğmesi, boyutunun 8 katı çizildi: dış köşe 8, aralık 4, iç köşe 4.",
+    "ru": "TextField, small, и его кнопка, нарисовано в 8 раз крупнее: внешнее скругление 8, промежуток 4, внутреннее скругление 4.",
+    "zh": "TextField，small，及其按钮，按 8 倍大小绘制：外圆角 8，间隙 4，内圆角 4。",
+    "pt": "TextField, small, e seu botão, desenhado 8 vezes maior: o canto externo 8, o vão 4, o canto interno 4."
+  },
+  "TextField, small, and its button": {
+    "ja": "TextField、small、およびそのボタン",
+    "tr": "TextField, small, ve düğmesi",
+    "ru": "TextField, small, и его кнопка",
+    "zh": "TextField，small，及其按钮",
+    "pt": "TextField, small, e seu botão"
+  },
+  "<1>A smaller button in a shorter field, the same gap: the same corner.</1>": {
+    "ja": "<1>低いフィールドに小さいボタン、すき間は同じ。だから角も同じです。</1>",
+    "tr": "<1>Daha kısa bir alanda daha küçük bir düğme, aynı aralık: aynı köşe.</1>",
+    "ru": "<1>Кнопка поменьше в поле пониже, тот же промежуток: то же скругление.</1>",
+    "zh": "<1>更矮的输入框里放更小的按钮，间隙相同：圆角也相同。</1>",
+    "pt": "<1>Um botão menor em um campo mais baixo, o mesmo vão: o mesmo canto.</1>"
+  },
+  "TextField, round, and its button, drawn 5 times its size: the outer corner 20, the gap 4, the inner corner 16.": {
+    "ja": "TextField、round、およびそのボタン、実寸の 5 倍で描画: 外側の角 20、すき間 4、内側の角 16。",
+    "tr": "TextField, round, ve düğmesi, boyutunun 5 katı çizildi: dış köşe 20, aralık 4, iç köşe 16.",
+    "ru": "TextField, round, и его кнопка, нарисовано в 5 раз крупнее: внешнее скругление 20, промежуток 4, внутреннее скругление 16.",
+    "zh": "TextField，round，及其按钮，按 5 倍大小绘制：外圆角 20，间隙 4，内圆角 16。",
+    "pt": "TextField, round, e seu botão, desenhado 5 vezes maior: o canto externo 20, o vão 4, o canto interno 16."
+  },
+  "TextField, round, and its button": {
+    "ja": "TextField、round、およびそのボタン",
+    "tr": "TextField, round, ve düğmesi",
+    "ru": "TextField, round, и его кнопка",
+    "zh": "TextField，round，及其按钮",
+    "pt": "TextField, round, e seu botão"
+  },
+  "; its corner is <1>16</1>": {
+    "ja": "、角の丸みは <1>16</1>",
+    "tr": "; köşesi <1>16</1>",
+    "ru": "; его скругление — <1>16</1>",
+    "zh": "；它的圆角是 <1>16</1>",
+    "pt": "; seu canto é <1>16</1>"
+  },
+  "<1>Round in round: half the field's height, less the gap, is half the button's.</1>": {
+    "ja": "<1>丸の中の丸: フィールドの高さの半分からすき間を引くと、ボタンの高さの半分になります。</1>",
+    "tr": "<1>Yuvarlak içinde yuvarlak: alanın yüksekliğinin yarısı, eksi aralık, düğmenin yüksekliğinin yarısıdır.</1>",
+    "ru": "<1>Круглое в круглом: половина высоты поля минус промежуток — это половина высоты кнопки.</1>",
+    "zh": "<1>全圆套全圆：输入框高度的一半减去间隙，正好是按钮高度的一半。</1>",
+    "pt": "<1>Redondo dentro de redondo: metade da altura do campo, menos o vão, é metade da altura do botão.</1>"
+  },
+  "Drawn 5× its size.": {
+    "ja": "実寸の 5 倍で描画。",
+    "tr": "Boyutunun 5 katı çizildi.",
+    "ru": "Нарисовано в масштабе 5×.",
+    "zh": "按 5 倍大小绘制。",
+    "pt": "Desenhado em 5× o tamanho."
+  },
+  "When the Gap Is as Big as the Corner": {
+    "ja": "すき間が角と同じ大きさのとき",
+    "tr": "Aralık Köşe Kadar Büyük Olduğunda",
+    "ru": "Когда промежуток не меньше скругления",
+    "zh": "当间隙与圆角一样大时",
+    "pt": "Quando o Vão É Tão Grande Quanto o Canto"
+  },
+  "Then the rule gives 0 or less, and a square corner looks wrong among round ones. The outer curve has ended before the inner part starts, so there is nothing to run beside: the inner part keeps its own corners, never 0. The master.dev article covers this case.": {
+    "ja": "このときルールの答えは 0 以下になり、丸い角の中で四角い角はおかしく見えます。内側の部品が始まる前に外側の曲線は終わっているので、並んで走る相手がありません。内側の部品は自身の角を保ち、0 にはしません。master.dev の記事がこの場合を扱っています。",
+    "tr": "O zaman kural 0 ya da daha azını verir ve kare bir köşe yuvarlakların arasında yanlış görünür. Dış eğri, içteki parça başlamadan önce bitmiştir, bu yüzden yanında ilerleyecek bir şey yoktur: içteki parça kendi köşelerini korur, hiçbir zaman 0 olmaz. master.dev makalesi bu durumu ele alır.",
+    "ru": "Тогда правило даёт 0 или меньше, а прямой угол среди скруглённых выглядит неправильно. Внешняя кривая закончилась раньше, чем началась внутренняя часть, так что идти рядом не с чем: внутренняя часть сохраняет собственные скругления, но не 0. Этот случай разобран в статье master.dev.",
+    "zh": "这时规则给出 0 或更小的值，而直角放在圆角之间看起来不对。外侧的曲线在内侧部件开始之前就已结束，所以没有可以并行的对象：内侧部件保持自己的圆角，绝不为 0。master.dev 的文章讲的就是这种情况。",
+    "pt": "Então a regra dá 0 ou menos, e um canto reto fica estranho entre cantos redondos. A curva externa terminou antes de a parte interna começar, então não há nada ao lado do qual correr: a parte interna mantém seus próprios cantos, nunca 0. O artigo da master.dev trata desse caso."
+  },
+  "TextField, large, and its button, drawn 7 times its size: the outer corner 8, the gap 8, the inner corner 4.": {
+    "ja": "TextField、large、およびそのボタン、実寸の 7 倍で描画: 外側の角 8、すき間 8、内側の角 4。",
+    "tr": "TextField, large, ve düğmesi, boyutunun 7 katı çizildi: dış köşe 8, aralık 8, iç köşe 4.",
+    "ru": "TextField, large, и его кнопка, нарисовано в 7 раз крупнее: внешнее скругление 8, промежуток 8, внутреннее скругление 4.",
+    "zh": "TextField，large，及其按钮，按 7 倍大小绘制：外圆角 8，间隙 8，内圆角 4。",
+    "pt": "TextField, large, e seu botão, desenhado 7 vezes maior: o canto externo 8, o vão 8, o canto interno 4."
+  },
+  "TextField, large, and its button": {
+    "ja": "TextField、large、およびそのボタン",
+    "tr": "TextField, large, ve düğmesi",
+    "ru": "TextField, large, и его кнопка",
+    "zh": "TextField，large，及其按钮",
+    "pt": "TextField, large, e seu botão"
+  },
+  "; it keeps <1>4</1>": {
+    "ja": "、<1>4</1> を保ちます",
+    "tr": "; <1>4</1> olarak kalır",
+    "ru": "; остаётся <1>4</1>",
+    "zh": "；它保持 <1>4</1>",
+    "pt": "; mantém <1>4</1>"
+  },
+  "<1>The rule gives 0; it keeps the 4 it has at the other sizes, as a square button looked wrong.</1>": {
+    "ja": "<1>ルールの答えは 0 です。四角いボタンはおかしく見えたので、ほかのサイズと同じ 4 を保ちます。</1>",
+    "tr": "<1>Kural 0 verir; kare bir düğme yanlış göründüğü için diğer boyutlardaki 4'ü korur.</1>",
+    "ru": "<1>Правило даёт 0; она сохраняет 4, как при других размерах, потому что кнопка с прямыми углами выглядела неправильно.</1>",
+    "zh": "<1>规则给出 0；因为直角按钮看起来不对，它保持其他尺寸下的 4。</1>",
+    "pt": "<1>A regra dá 0; ele mantém os 4 que tem nos outros tamanhos, pois um botão reto ficava estranho.</1>"
+  },
+  "Drawn 7× its size.": {
+    "ja": "実寸の 7 倍で描画。",
+    "tr": "Boyutunun 7 katı çizildi.",
+    "ru": "Нарисовано в масштабе 7×.",
+    "zh": "按 7 倍大小绘制。",
+    "pt": "Desenhado em 7× o tamanho."
+  },
+  "UploadCard and its picture, drawn 5 times its size: the outer corner 12, the gap 12, the inner corner 8.": {
+    "ja": "UploadCard とその画像、実寸の 5 倍で描画: 外側の角 12、すき間 12、内側の角 8。",
+    "tr": "UploadCard ve resmi, boyutunun 5 katı çizildi: dış köşe 12, aralık 12, iç köşe 8.",
+    "ru": "UploadCard и его картинка, нарисовано в 5 раз крупнее: внешнее скругление 12, промежуток 12, внутреннее скругление 8.",
+    "zh": "UploadCard 和它的图片，按 5 倍大小绘制：外圆角 12，间隙 12，内圆角 8。",
+    "pt": "UploadCard e sua imagem, desenhado 5 vezes maior: o canto externo 12, o vão 12, o canto interno 8."
+  },
+  "UploadCard and its picture": {
+    "ja": "UploadCard とその画像",
+    "tr": "UploadCard ve resmi",
+    "ru": "UploadCard и его картинка",
+    "zh": "UploadCard 和它的图片",
+    "pt": "UploadCard e sua imagem"
+  },
+  "; it keeps <1>8</1>": {
+    "ja": "、<1>8</1> を保ちます",
+    "tr": "; <1>8</1> olarak kalır",
+    "ru": "; остаётся <1>8</1>",
+    "zh": "；它保持 <1>8</1>",
+    "pt": "; mantém <1>8</1>"
+  },
+  "<1>The rule gives 0; the picture keeps its own 8.</1>": {
+    "ja": "<1>ルールの答えは 0 です。画像は自身の 8 を保ちます。</1>",
+    "tr": "<1>Kural 0 verir; resim kendi 8'ini korur.</1>",
+    "ru": "<1>Правило даёт 0; картинка сохраняет свои 8.</1>",
+    "zh": "<1>规则给出 0；图片保持自己的 8。</1>",
+    "pt": "<1>A regra dá 0; a imagem mantém seus próprios 8.</1>"
+  },
+  "Panel and a card in it, drawn 4 times its size: the outer corner 12, the gap 16, the inner corner 12.": {
+    "ja": "Panel とその中のカード、実寸の 4 倍で描画: 外側の角 12、すき間 16、内側の角 12。",
+    "tr": "Panel ve içindeki bir kart, boyutunun 4 katı çizildi: dış köşe 12, aralık 16, iç köşe 12.",
+    "ru": "Panel и карточка внутри, нарисовано в 4 раз крупнее: внешнее скругление 12, промежуток 16, внутреннее скругление 12.",
+    "zh": "Panel 和其中的卡片，按 4 倍大小绘制：外圆角 12，间隙 16，内圆角 12。",
+    "pt": "Panel e um cartão dentro, desenhado 4 vezes maior: o canto externo 12, o vão 16, o canto interno 12."
+  },
+  "Panel and a card in it": {
+    "ja": "Panel とその中のカード",
+    "tr": "Panel ve içindeki bir kart",
+    "ru": "Panel и карточка внутри",
+    "zh": "Panel 和其中的卡片",
+    "pt": "Panel e um cartão dentro"
+  },
+  "; it keeps <1>12</1>": {
+    "ja": "、<1>12</1> を保ちます",
+    "tr": "; <1>12</1> olarak kalır",
+    "ru": "; остаётся <1>12</1>",
+    "zh": "；它保持 <1>12</1>",
+    "pt": "; mantém <1>12</1>"
+  },
+  "<1>From 640 wide up the gap is more than the corner, so the card keeps its own 12: the Panel's curve has ended before the card starts. On a phone a Panel is 8 in and the rule gives 4; the card keeps its 12 there too, as a card has one corner wherever it sits.</1>": {
+    "ja": "<1>幅 640 以上ではすき間が角より大きいので、カードは自身の 12 を保ちます。カードが始まる前に Panel の曲線は終わっています。スマートフォンでは Panel の内側は 8 で、ルールの答えは 4 になりますが、カードはそこでも 12 を保ちます。カードの角は、どこに置かれても 1 つだからです。</1>",
+    "tr": "<1>640 genişlikten itibaren aralık köşeden büyüktür, bu yüzden kart kendi 12'sini korur: Panel'in eğrisi kart başlamadan önce bitmiştir. Telefonda bir Panel 8 içeridedir ve kural 4 verir; kart orada da 12'sini korur, çünkü bir kartın nerede durursa dursun tek bir köşesi vardır.</1>",
+    "ru": "<1>От ширины 640 промежуток больше скругления, поэтому карточка сохраняет свои 12: кривая Panel закончилась раньше, чем началась карточка. На телефоне отступ внутри Panel — 8, и правило даёт 4; карточка и там сохраняет свои 12, потому что у карточки одно скругление, где бы она ни стояла.</1>",
+    "zh": "<1>宽度从 640 起，间隙大于圆角，所以卡片保持自己的 12：Panel 的曲线在卡片开始之前就已结束。在手机上，Panel 向内 8，规则给出 4；卡片在那里也保持 12，因为卡片无论放在哪里都只有一个圆角。</1>",
+    "pt": "<1>A partir de 640 de largura o vão é maior que o canto, então o cartão mantém seus próprios 12: a curva do Panel terminou antes de o cartão começar. Em um celular, um Panel tem 8 para dentro e a regra dá 4; o cartão mantém seus 12 ali também, pois um cartão tem um só canto onde quer que esteja.</1>"
+  },
+  "Drawn 4× its size.": {
+    "ja": "実寸の 4 倍で描画。",
+    "tr": "Boyutunun 4 katı çizildi.",
+    "ru": "Нарисовано в масштабе 4×.",
+    "zh": "按 4 倍大小绘制。",
+    "pt": "Desenhado em 4× o tamanho."
+  },
+  "Every Part's Corners": {
+    "ja": "すべての部品の角",
+    "tr": "Her Parçanın Köşeleri",
+    "ru": "Скругления каждой части",
+    "zh": "每个部件的圆角",
+    "pt": "Os Cantos de Cada Parte"
+  },
+  "Each part with round corners, measured; one off the scale is <1>marked</1>. The square ones are listed under the tables.": {
+    "ja": "角の丸い部品それぞれの実測値です。スケールから外れたものには<1>印</1>が付きます。四角いものは表の下に挙げています。",
+    "tr": "Yuvarlak köşeli her parça, ölçülmüş olarak; ölçek dışında olan <1>işaretlenir</1>. Kare olanlar tabloların altında listelenir.",
+    "ru": "Каждая часть со скруглёнными углами, измеренная; та, что вне шкалы, <1>отмечена</1>. Части с прямыми углами перечислены под таблицами.",
+    "zh": "每个带圆角的部件，均为实测值；不在刻度上的会<1>标出</1>。直角的部件列在表格下方。",
+    "pt": "Cada parte com cantos redondos, medida; uma fora da escala é <1>marcada</1>. As retas estão listadas abaixo das tabelas."
+  },
+  "Controls": {
+    "ja": "コントロール",
+    "tr": "Kontroller",
+    "ru": "Элементы управления",
+    "zh": "控件",
+    "pt": "Controles"
+  },
+  "Panels, Rows and Cards": {
+    "ja": "パネル、行、カード",
+    "tr": "Paneller, Satırlar ve Kartlar",
+    "ru": "Панели, строки и карточки",
+    "zh": "面板、行和卡片",
+    "pt": "Painéis, Linhas e Cartões"
+  },
+  "Lists, Popups and Bars": {
+    "ja": "リスト、ポップアップ、バー",
+    "tr": "Listeler, Açılır Pencereler ve Çubuklar",
+    "ru": "Списки, всплывающие окна и полосы",
+    "zh": "列表、弹出层和条",
+    "pt": "Listas, Popups e Barras"
+  },
+  "Further Reading": {
+    "ja": "参考資料",
+    "tr": "Ek Okuma",
+    "ru": "Что почитать",
+    "zh": "延伸阅读",
+    "pt": "Leitura Adicional"
+  },
+  "<1>Quick Tip: Rounded Corners Done Right</1>, Ian Yates, Envato Tuts+, 24 May 2012. Two corners side by side: the outer one is the larger, so its curve flows round the inner one, and “the difference in the border radius of your two objects should be equal to the gap between them.” Its example: an outer 4em round an inner 1em, 3em apart.": {
+    "ja": "<1>Quick Tip: Rounded Corners Done Right</1>、Ian Yates、Envato Tuts+、2012 年 5 月 24 日。並んだ 2 つの角について。外側のほうが大きいので、その曲線は内側の角を回り込むように流れます。そして「2 つのオブジェクトの border radius の差は、その間のすき間と等しくするべきです」。記事の例は、外側 4em が内側 1em を囲み、間隔は 3em です。",
+    "tr": "<1>Quick Tip: Rounded Corners Done Right</1>, Ian Yates, Envato Tuts+, 24 Mayıs 2012. Yan yana iki köşe: dıştaki daha büyüktür, bu yüzden eğrisi içtekinin çevresinden akar ve “iki nesnenizin border radius değerleri arasındaki fark, aralarındaki aralığa eşit olmalıdır.” Örneği: 1em'lik bir iç köşenin çevresinde, 3em arayla, 4em'lik bir dış köşe.",
+    "ru": "<1>Quick Tip: Rounded Corners Done Right</1>, Ian Yates, Envato Tuts+, 24 мая 2012 г. Два скругления рядом: внешнее больше, поэтому его кривая огибает внутреннее, и «разница в border radius двух ваших объектов должна быть равна промежутку между ними». Пример из статьи: внешнее 4em вокруг внутреннего 1em, на расстоянии 3em.",
+    "zh": "<1>Quick Tip: Rounded Corners Done Right</1>，Ian Yates，Envato Tuts+，2012 年 5 月 24 日。两个并排的圆角：外侧的更大，所以它的曲线绕着内侧的流动，并且“两个对象的 border radius 之差应当等于它们之间的间隙”。文中的例子：外侧 4em 围着内侧 1em，相距 3em。",
+    "pt": "<1>Quick Tip: Rounded Corners Done Right</1>, Ian Yates, Envato Tuts+, 24 de maio de 2012. Dois cantos lado a lado: o externo é o maior, então sua curva contorna o interno, e “a diferença no border radius dos seus dois objetos deve ser igual ao vão entre eles.” O exemplo dele: um externo de 4em ao redor de um interno de 1em, a 3em de distância."
+  },
+  "<1>The Classic Border Radius Advice, Plus an Unusual Trick</1>, Chris Coyier, master.dev, 13 May 2024. The same rule, and where it stops: “If your outer is 10px and the padding is any more than 10px (highly common), that means the inner is 0 and zero just doesn’t feel right either.” His advice is to tweak the inner one until it looks right. The trick it shows, Adam Argyle's, clips the children inside the padding (<2>overflow: clip</2> with <3>overflow-clip-margin: content-box</3>), so they need no corners of their own. It is not used here: the article says it isn't ready in every browser, and a clip would cut off a focus ring or a popup inside.": {
+    "ja": "<1>The Classic Border Radius Advice, Plus an Unusual Trick</1>、Chris Coyier、master.dev、2024 年 5 月 13 日。同じルールと、それが通用しなくなるところについて。「外側が 10px で、パディングが 10px を少しでも超えると（とてもよくあることです）、内側は 0 になりますが、ゼロもやはりしっくりきません」。彼の助言は、内側の角をよく見えるまで調整することです。記事が紹介する Adam Argyle のトリックは、子要素をパディングの内側で切り抜くもので（<2>overflow: clip</2> と <3>overflow-clip-margin: content-box</3>）、子要素に自身の角が要らなくなります。ここでは使っていません。記事によればすべてのブラウザーで使えるわけではなく、切り抜くと内側のフォーカスリングやポップアップが切れてしまうからです。",
+    "tr": "<1>The Classic Border Radius Advice, Plus an Unusual Trick</1>, Chris Coyier, master.dev, 13 Mayıs 2024. Aynı kural ve nerede durduğu: “Dışınız 10px ise ve iç boşluk 10px'ten biraz bile fazlaysa (çok yaygındır), bu içtekinin 0 olduğu anlamına gelir ve sıfır da pek doğru hissettirmez.” Önerisi, içtekini doğru görünene kadar ayarlamaktır. Gösterdiği numara, Adam Argyle'ınki, alt öğeleri iç boşluğun içinde kırpar (<2>overflow: clip</2> ile <3>overflow-clip-margin: content-box</3>), böylece kendi köşelerine gerek kalmaz. Burada kullanılmaz: makale bunun her tarayıcıda hazır olmadığını söyler ve bir kırpma, içerideki bir odak halkasını ya da açılır pencereyi keserdi.",
+    "ru": "<1>The Classic Border Radius Advice, Plus an Unusual Trick</1>, Chris Coyier, master.dev, 13 мая 2024 г. То же правило и где оно перестаёт работать: «Если внешний радиус 10px, а padding хоть немного больше 10px (так бывает очень часто), значит, внутренний равен 0, а ноль тоже выглядит как-то не так». Его совет — подбирать внутреннее скругление, пока оно не станет смотреться правильно. Приём из статьи, придуманный Адамом Аргайлом, обрезает дочерние элементы внутри padding (<2>overflow: clip</2> вместе с <3>overflow-clip-margin: content-box</3>), так что им не нужны собственные скругления. Здесь он не используется: в статье сказано, что он готов не во всех браузерах, а обрезка срезала бы кольцо фокуса или всплывающее окно внутри.",
+    "zh": "<1>The Classic Border Radius Advice, Plus an Unusual Trick</1>，Chris Coyier，master.dev，2024 年 5 月 13 日。同样的规则，以及它在哪里失效：“如果外侧是 10px，而内边距哪怕只比 10px 多一点（这非常常见），内侧就是 0，而零看起来同样不对劲。”他的建议是微调内侧的圆角，直到看起来合适。文中展示的 Adam Argyle 的技巧，是把子元素裁剪在内边距之内（<2>overflow: clip</2> 配合 <3>overflow-clip-margin: content-box</3>），这样它们就不需要自己的圆角。这里没有使用它：文章说它还不能在所有浏览器中使用，而且裁剪会切掉里面的焦点环或弹出层。",
+    "pt": "<1>The Classic Border Radius Advice, Plus an Unusual Trick</1>, Chris Coyier, master.dev, 13 de maio de 2024. A mesma regra, e onde ela para: “Se o seu externo é 10px e o padding é qualquer coisa acima de 10px (muito comum), isso significa que o interno é 0, e zero também não parece certo.” O conselho dele é ajustar o interno até ficar bom. O truque que o artigo mostra, de Adam Argyle, recorta os filhos dentro do padding (<2>overflow: clip</2> com <3>overflow-clip-margin: content-box</3>), então eles não precisam de cantos próprios. Não é usado aqui: o artigo diz que ele não está pronto em todos os navegadores, e um recorte cortaria um anel de foco ou um popup dentro."
+  },
+  "How It Measures": {
+    "ja": "計測のしかた",
+    "tr": "Nasıl Ölçülür",
+    "ru": "Как это измеряется",
+    "zh": "如何测量",
+    "pt": "Como Mede"
+  },
+  "The parts are drawn on this page, unseen, by their components with React, and read once they have laid themselves out, the same way and with the same code as <1>Spacing and Sizes</1>; a popup is read open. A corner is its radius in px at the browser's default text size; round is half the part's short side or more. The gap is the space you see between the two parts, measured across from inside the outer part's 1px edge: its padding, as both articles count it (from outside the edge, each gap is 1 more). Where the space above differs, a picture says so. The pictures are drawn from those numbers, to scale.": {
+    "ja": "部品は、このページ上でそれぞれのコンポーネントによって、見えない状態で React を使って描かれ、レイアウトが済んだ後に読み取られます。方法もコードも<1>スペーシングとサイズ</1>と同じです。ポップアップは開いた状態で読み取ります。角は、ブラウザーの既定の文字サイズでの px の半径です。丸は、部品の短い辺の半分以上です。すき間は 2 つの部品の間に見えるスペースで、外側の部品の 1px の縁の内側から横方向に測ります。つまりパディングで、どちらの記事もこのように数えています（縁の外側から測ると、どのすき間も 1 大きくなります）。上のスペースが異なる場合は、図にその旨が書かれます。図はこれらの数値から、縮尺どおりに描いています。",
+    "tr": "Parçalar bu sayfada, görünmeden, kendi bileşenleri tarafından React ile çizilir ve yerleşimlerini tamamladıktan sonra okunur; <1>Boşluklar ve Boyutlar</1> ile aynı yolla ve aynı kodla; açılır pencere açıkken okunur. Bir köşe, tarayıcının varsayılan metin boyutunda px cinsinden yarıçapıdır; yuvarlak, parçanın kısa kenarının yarısı ya da daha fazlasıdır. Aralık, iki parça arasında gördüğünüz boşluktur ve dıştaki parçanın 1px'lik kenarının içinden karşıya ölçülür: yani iç boşluğu, iki makalenin de saydığı gibi (kenarın dışından ölçülünce her aralık 1 fazladır). Üstteki boşluğun farklı olduğu yerde resim bunu söyler. Resimler bu sayılardan, ölçekli olarak çizilir.",
+    "ru": "Части нарисованы на этой странице, невидимо, своими компонентами с помощью React и считаны после того, как они разместились, тем же способом и тем же кодом, что и в <1>Отступах и размерах</1>; всплывающее окно считывается открытым. Скругление — это его радиус в px при размере текста браузера по умолчанию; круглое — половина короткой стороны части или больше. Промежуток — это видимое расстояние между двумя частями, измеренное поперёк от внутренней стороны обводки 1px внешней части: её padding, как его считают обе статьи (от внешней стороны обводки каждый промежуток на 1 больше). Если расстояние сверху отличается, об этом сказано на рисунке. Рисунки построены по этим числам, в масштабе.",
+    "zh": "这些部件由各自的组件在本页上以不可见的方式用 React 绘制，等它们完成布局后再读取，方法和代码都与<1>间距与尺寸</1>相同；弹出层在打开状态下读取。圆角是它在浏览器默认文字大小下以 px 计的半径；全圆是部件短边的一半或更多。间隙是你在两个部件之间看到的空间，从外侧部件 1px 边线的内侧横向量起：也就是它的内边距，两篇文章都是这样算的（若从边线外侧量，每个间隙都多 1）。上方的空间不同时，图上会注明。这些图按这些数值依比例绘制。",
+    "pt": "As partes são desenhadas nesta página, sem serem vistas, pelos seus componentes com React, e lidas depois de se posicionarem, do mesmo jeito e com o mesmo código de <1>Espaçamento e Tamanhos</1>; um popup é lido aberto. Um canto é o seu raio em px no tamanho de texto padrão do navegador; redondo é metade do lado menor da parte ou mais. O vão é o espaço que você vê entre as duas partes, medido de lado a lado a partir de dentro da borda de 1px da parte externa: o padding dela, como os dois artigos contam (de fora da borda, cada vão é 1 a mais). Onde o espaço acima é diferente, uma figura diz isso. As figuras são desenhadas a partir desses números, em escala."
+  },
+  "Each pair also keeps the numbers it had when this page was written: they are what a page without a browser shows (the <1>MCP</1> guide), and if a pair measures anything else, this page says so above the pictures.": {
+    "ja": "各ペアは、このページが書かれたときの数値も保持しています。ブラウザーのないページ（<1>MCP</1> のガイド）が示すのはその数値で、ペアの実測値がそれと違う場合は、このページが図の上でそれを知らせます。",
+    "tr": "Her çift, bu sayfa yazıldığındaki sayılarını da saklar: tarayıcısı olmayan bir sayfanın gösterdiği bunlardır (<1>MCP</1> kılavuzu) ve bir çift başka bir şey ölçerse bu sayfa resimlerin üstünde bunu söyler.",
+    "ru": "Каждая пара также хранит числа, которые были у неё, когда писалась эта страница: их показывает страница без браузера (руководство <1>MCP</1>), и если пара измеряется иначе, эта страница сообщает об этом над рисунками.",
+    "zh": "每一对还保留着本页写成时的数值：没有浏览器的页面（<1>MCP</1> 指南）显示的就是这些数值；如果某一对测得的结果不同，本页会在图的上方说明。",
+    "pt": "Cada par também guarda os números que tinha quando esta página foi escrita: são o que uma página sem navegador mostra (o guia <1>MCP</1>), e se um par medir qualquer outra coisa, esta página diz isso acima das figuras."
+  },
+  "Kept": {
+    "ja": "維持",
+    "tr": "Korunan",
+    "ru": "Оставлено",
+    "zh": "保留",
+    "pt": "Mantido"
+  },
+  "Tooltip": {
+    "ja": "Tooltip",
+    "tr": "Tooltip",
+    "ru": "Tooltip",
+    "zh": "Tooltip",
+    "pt": "Tooltip"
+  },
+  "Follows from other sizes": {
+    "ja": "ほかのサイズから決まる",
+    "tr": "Diğer boyutlardan gelir",
+    "ru": "Следует из других размеров",
+    "zh": "由其他尺寸得出",
+    "pt": "Decorre de outros tamanhos"
+  },
+  "Tag and a code Tag": {
+    "ja": "Tag と code の Tag",
+    "tr": "Tag ve code Tag",
+    "ru": "Tag и Tag code",
+    "zh": "Tag 和 code 的 Tag",
+    "pt": "Tag e Tag code"
+  },
+  "Menu item": {
+    "ja": "Menu の項目",
+    "tr": "Menu öğesi",
+    "ru": "Пункт Menu",
+    "zh": "Menu 的项",
+    "pt": "Item do Menu"
+  },
+  "Menu section title, Dropdown item and Select option": {
+    "ja": "Menu のセクションタイトル、Dropdown の項目、Select の選択肢",
+    "tr": "Menu bölüm başlığı, Dropdown öğesi ve Select seçeneği",
+    "ru": "Заголовок раздела Menu, пункт Dropdown и вариант Select",
+    "zh": "Menu 的分区标题，Dropdown 的项和 Select 的选项",
+    "pt": "Título de seção do Menu, item do Dropdown e opção do Select"
+  },
+  "Button small": {
+    "ja": "small の Button",
+    "tr": "Button small",
+    "ru": "Button small",
+    "zh": "small 的 Button",
+    "pt": "Button small"
+  },
+  "NavToggle": {
+    "ja": "NavToggle",
+    "tr": "NavToggle",
+    "ru": "NavToggle",
+    "zh": "NavToggle",
+    "pt": "NavToggle"
+  },
+  "Select list and Dropdown popup": {
+    "ja": "Select のリストと Dropdown のポップアップ",
+    "tr": "Select listesi ve Dropdown açılır penceresi",
+    "ru": "Список Select и всплывающее окно Dropdown",
+    "zh": "Select 的列表和 Dropdown 的弹出层",
+    "pt": "Lista do Select e popup do Dropdown"
+  },
+  "Square:": {
+    "ja": "四角:",
+    "tr": "Kare:",
+    "ru": "Прямые углы:",
+    "zh": "直角：",
+    "pt": "Retos:"
+  },
+  "LinkButton": {
+    "ja": "LinkButton",
+    "tr": "LinkButton",
+    "ru": "LinkButton",
+    "zh": "LinkButton",
+    "pt": "LinkButton"
+  },
+  "Slider, small": {
+    "ja": "Slider、small",
+    "tr": "Slider, small",
+    "ru": "Slider, small",
+    "zh": "Slider，small",
+    "pt": "Slider, small"
+  },
+  "Slider, medium": {
+    "ja": "Slider、medium",
+    "tr": "Slider, medium",
+    "ru": "Slider, medium",
+    "zh": "Slider，medium",
+    "pt": "Slider, medium"
+  },
+  "Slider, its label and value": {
+    "ja": "Slider、ラベルと値",
+    "tr": "Slider, etiketi ve değeri",
+    "ru": "Slider, подпись и значение",
+    "zh": "Slider，标签和值",
+    "pt": "Slider, seu rótulo e valor"
+  },
+  "Table, a cell": {
+    "ja": "Table、セル",
+    "tr": "Table, bir hücre",
+    "ru": "Table, ячейка",
+    "zh": "Table，一个单元格",
+    "pt": "Table, uma célula"
+  },
+  "Panel, its caption": {
+    "ja": "Panel、キャプション",
+    "tr": "Panel, alt yazısı",
+    "ru": "Panel, подпись",
+    "zh": "Panel，说明文字",
+    "pt": "Panel, sua legenda"
+  },
+  "SummaryRow": {
+    "ja": "SummaryRow",
+    "tr": "SummaryRow",
+    "ru": "SummaryRow",
+    "zh": "SummaryRow",
+    "pt": "SummaryRow"
+  },
+  "EmptyState": {
+    "ja": "EmptyState",
+    "tr": "EmptyState",
+    "ru": "EmptyState",
+    "zh": "EmptyState",
+    "pt": "EmptyState"
+  },
+  "Calendar, a cell": {
+    "ja": "Calendar、セル",
+    "tr": "Calendar, bir hücre",
+    "ru": "Calendar, ячейка",
+    "zh": "Calendar，一个单元格",
+    "pt": "Calendar, uma célula"
+  },
+  "Button, mini": {
+    "ja": "Button、mini",
+    "tr": "Button, mini",
+    "ru": "Button, mini",
+    "zh": "Button，mini",
+    "pt": "Button, mini"
+  },
+  "Button, small": {
+    "ja": "Button、small",
+    "tr": "Button, small",
+    "ru": "Button, small",
+    "zh": "Button，small",
+    "pt": "Button, small"
+  },
+  "Button, medium": {
+    "ja": "Button、medium",
+    "tr": "Button, medium",
+    "ru": "Button, medium",
+    "zh": "Button，medium",
+    "pt": "Button, medium"
+  },
+  "Button, large": {
+    "ja": "Button、large",
+    "tr": "Button, large",
+    "ru": "Button, large",
+    "zh": "Button，large",
+    "pt": "Button, large"
+  },
+  "Button, extra large": {
+    "ja": "Button、extra large",
+    "tr": "Button, extra large",
+    "ru": "Button, extra large",
+    "zh": "Button，extra large",
+    "pt": "Button, extra large"
+  },
+  "(off the scale)": {
+    "ja": "（スケール外）",
+    "tr": "(ölçek dışı)",
+    "ru": "(вне шкалы)",
+    "zh": "（不在刻度上）",
+    "pt": "(fora da escala)"
+  },
+  "TextField, small": {
+    "ja": "TextField、small",
+    "tr": "TextField, small",
+    "ru": "TextField, small",
+    "zh": "TextField，small",
+    "pt": "TextField, small"
+  },
+  "TextField, medium": {
+    "ja": "TextField、medium",
+    "tr": "TextField, medium",
+    "ru": "TextField, medium",
+    "zh": "TextField，medium",
+    "pt": "TextField, medium"
+  },
+  "TextField, large": {
+    "ja": "TextField、large",
+    "tr": "TextField, large",
+    "ru": "TextField, large",
+    "zh": "TextField，large",
+    "pt": "TextField, large"
+  },
+  "Select": {
+    "ja": "Select",
+    "tr": "Select",
+    "ru": "Select",
+    "zh": "Select",
+    "pt": "Select"
+  },
+  "Menu, a row": {
+    "ja": "Menu、行",
+    "tr": "Menu, bir satır",
+    "ru": "Menu, строка",
+    "zh": "Menu，一行",
+    "pt": "Menu, uma linha"
+  },
+  "Dropdown, a row": {
+    "ja": "Dropdown、行",
+    "tr": "Dropdown, bir satır",
+    "ru": "Dropdown, строка",
+    "zh": "Dropdown，一行",
+    "pt": "Dropdown, uma linha"
+  },
+  "TextField and its button, drawn 8 times its size: the outer corner 8, the gap 4 (3 above), the inner corner 4.": {
+    "ja": "TextField とそのボタン、実寸の 8 倍で描画: 外側の角 8、すき間 4（上は 3）、内側の角 4。",
+    "tr": "TextField ve düğmesi, boyutunun 8 katı çizildi: dış köşe 8, aralık 4 (üstte 3), iç köşe 4.",
+    "ru": "TextField и его кнопка, нарисовано в 8 раз крупнее: внешнее скругление 8, промежуток 4 (сверху 3), внутреннее скругление 4.",
+    "zh": "TextField 和它的按钮，按 8 倍大小绘制：外圆角 8，间隙 4（上方 3），内圆角 4。",
+    "pt": "TextField e seu botão, desenhado 8 vezes maior: o canto externo 8, o vão 4 (3 acima), o canto interno 4."
+  },
+  "4 at the end, 3 above": {
+    "ja": "末尾側 4、上 3",
+    "tr": "uçta 4, üstte 3",
+    "ru": "4 у конца, 3 сверху",
+    "zh": "末端 4，上方 3",
+    "pt": "4 no fim, 3 acima"
+  },
+  "TextField, small, and its button, drawn 8 times its size: the outer corner 8, the gap 4 (3 above), the inner corner 4.": {
+    "ja": "TextField、small、およびそのボタン、実寸の 8 倍で描画: 外側の角 8、すき間 4（上は 3）、内側の角 4。",
+    "tr": "TextField, small, ve düğmesi, boyutunun 8 katı çizildi: dış köşe 8, aralık 4 (üstte 3), iç köşe 4.",
+    "ru": "TextField, small, и его кнопка, нарисовано в 8 раз крупнее: внешнее скругление 8, промежуток 4 (сверху 3), внутреннее скругление 4.",
+    "zh": "TextField，small，及其按钮，按 8 倍大小绘制：外圆角 8，间隙 4（上方 3），内圆角 4。",
+    "pt": "TextField, small, e seu botão, desenhado 8 vezes maior: o canto externo 8, o vão 4 (3 acima), o canto interno 4."
+  },
+  "TextField, round, and its button, drawn 5 times its size: the outer corner 20, the gap 4 (3 above), the inner corner 16.": {
+    "ja": "TextField、round、およびそのボタン、実寸の 5 倍で描画: 外側の角 20、すき間 4（上は 3）、内側の角 16。",
+    "tr": "TextField, round, ve düğmesi, boyutunun 5 katı çizildi: dış köşe 20, aralık 4 (üstte 3), iç köşe 16.",
+    "ru": "TextField, round, и его кнопка, нарисовано в 5 раз крупнее: внешнее скругление 20, промежуток 4 (сверху 3), внутреннее скругление 16.",
+    "zh": "TextField，round，及其按钮，按 5 倍大小绘制：外圆角 20，间隙 4（上方 3），内圆角 16。",
+    "pt": "TextField, round, e seu botão, desenhado 5 vezes maior: o canto externo 20, o vão 4 (3 acima), o canto interno 16."
+  },
+  "; its corner is <1>16</1> (round)": {
+    "ja": "、角の丸みは <1>16</1>（丸）",
+    "tr": "; köşesi <1>16</1> (yuvarlak)",
+    "ru": "; его скругление — <1>16</1> (круглое)",
+    "zh": "；它的圆角是 <1>16</1>（全圆）",
+    "pt": "; seu canto é <1>16</1> (redondo)"
+  },
+  "TextField, large, and its button, drawn 7 times its size: the outer corner 8, the gap 8 (7 above), the inner corner 4.": {
+    "ja": "TextField、large、およびそのボタン、実寸の 7 倍で描画: 外側の角 8、すき間 8（上は 7）、内側の角 4。",
+    "tr": "TextField, large, ve düğmesi, boyutunun 7 katı çizildi: dış köşe 8, aralık 8 (üstte 7), iç köşe 4.",
+    "ru": "TextField, large, и его кнопка, нарисовано в 7 раз крупнее: внешнее скругление 8, промежуток 8 (сверху 7), внутреннее скругление 4.",
+    "zh": "TextField，large，及其按钮，按 7 倍大小绘制：外圆角 8，间隙 8（上方 7），内圆角 4。",
+    "pt": "TextField, large, e seu botão, desenhado 7 vezes maior: o canto externo 8, o vão 8 (7 acima), o canto interno 4."
+  },
+  "8 at the end, 7 above": {
+    "ja": "末尾側 8、上 7",
+    "tr": "uçta 8, üstte 7",
+    "ru": "8 у конца, 7 сверху",
+    "zh": "末端 8，上方 7",
+    "pt": "8 no fim, 7 acima"
+  },
+  "UploadCard and its picture, drawn 4 times its size: the outer corner 12, the gap 12 (16 above), the inner corner 8.": {
+    "ja": "UploadCard とその画像、実寸の 4 倍で描画: 外側の角 12、すき間 12（上は 16）、内側の角 8。",
+    "tr": "UploadCard ve resmi, boyutunun 4 katı çizildi: dış köşe 12, aralık 12 (üstte 16), iç köşe 8.",
+    "ru": "UploadCard и его картинка, нарисовано в 4 раз крупнее: внешнее скругление 12, промежуток 12 (сверху 16), внутреннее скругление 8.",
+    "zh": "UploadCard 和它的图片，按 4 倍大小绘制：外圆角 12，间隙 12（上方 16），内圆角 8。",
+    "pt": "UploadCard e sua imagem, desenhado 4 vezes maior: o canto externo 12, o vão 12 (16 acima), o canto interno 8."
+  },
+  "12 at the side, 16 above": {
+    "ja": "横 12、上 16",
+    "tr": "yanda 12, üstte 16",
+    "ru": "12 сбоку, 16 сверху",
+    "zh": "侧边 12，上方 16",
+    "pt": "12 na lateral, 16 acima"
+  },
+  "Off the scale: follows from other sizes": {
+    "ja": "スケール外: ほかのサイズから決まる",
+    "tr": "Ölçek dışı: diğer boyutlardan gelir",
+    "ru": "Вне шкалы: следует из других размеров",
+    "zh": "不在刻度上：由其他尺寸得出",
+    "pt": "Fora da escala: decorre de outros tamanhos"
+  },
+  "Button, extra large, round": {
+    "ja": "Button、extra large、round",
+    "tr": "Button, extra large, round",
+    "ru": "Button, extra large, round",
+    "zh": "Button，extra large，round",
+    "pt": "Button, extra large, round"
+  },
+  "Button, large, round": {
+    "ja": "Button、large、round",
+    "tr": "Button, large, round",
+    "ru": "Button, large, round",
+    "zh": "Button，large，round",
+    "pt": "Button, large, round"
+  },
+  "Button, medium, round": {
+    "ja": "Button、medium、round",
+    "tr": "Button, medium, round",
+    "ru": "Button, medium, round",
+    "zh": "Button，medium，round",
+    "pt": "Button, medium, round"
+  },
+  "Button, small, round": {
+    "ja": "Button、small、round",
+    "tr": "Button, small, round",
+    "ru": "Button, small, round",
+    "zh": "Button，small，round",
+    "pt": "Button, small, round"
+  },
+  "Button, mini, round": {
+    "ja": "Button、mini、round",
+    "tr": "Button, mini, round",
+    "ru": "Button, mini, round",
+    "zh": "Button，mini，round",
+    "pt": "Button, mini, round"
+  },
+  "TextField, round": {
+    "ja": "TextField、round",
+    "tr": "TextField, round",
+    "ru": "TextField, round",
+    "zh": "TextField，round",
+    "pt": "TextField, round"
+  },
+  "TextField, its button": {
+    "ja": "TextField、ボタン",
+    "tr": "TextField, düğmesi",
+    "ru": "TextField, его кнопка",
+    "zh": "TextField，按钮",
+    "pt": "TextField, seu botão"
+  },
+  "TextField, small, its button": {
+    "ja": "TextField、small、ボタン",
+    "tr": "TextField, small, düğmesi",
+    "ru": "TextField, small, его кнопка",
+    "zh": "TextField，small，按钮",
+    "pt": "TextField, small, seu botão"
+  },
+  "TextField, large, its button": {
+    "ja": "TextField、large、ボタン",
+    "tr": "TextField, large, düğmesi",
+    "ru": "TextField, large, его кнопка",
+    "zh": "TextField，large，按钮",
+    "pt": "TextField, large, seu botão"
+  },
+  "TextField, round, its button": {
+    "ja": "TextField、round、ボタン",
+    "tr": "TextField, round, düğmesi",
+    "ru": "TextField, round, его кнопка",
+    "zh": "TextField，round，按钮",
+    "pt": "TextField, round, seu botão"
+  },
+  "DateField": {
+    "ja": "DateField",
+    "tr": "DateField",
+    "ru": "DateField",
+    "zh": "DateField",
+    "pt": "DateField"
+  },
+  "SegmentedControl, its track": {
+    "ja": "SegmentedControl、トラック",
+    "tr": "SegmentedControl, rayı",
+    "ru": "SegmentedControl, дорожка",
+    "zh": "SegmentedControl，轨道",
+    "pt": "SegmentedControl, sua trilha"
+  },
+  "SegmentedControl, a choice": {
+    "ja": "SegmentedControl、選択肢",
+    "tr": "SegmentedControl, bir seçenek",
+    "ru": "SegmentedControl, вариант",
+    "zh": "SegmentedControl，一个选项",
+    "pt": "SegmentedControl, uma opção"
+  },
+  "Slider, small, its track": {
+    "ja": "Slider、small、トラック",
+    "tr": "Slider, small, rayı",
+    "ru": "Slider, small, дорожка",
+    "zh": "Slider，small，轨道",
+    "pt": "Slider, small, sua trilha"
+  },
+  "Slider, small, its thumb": {
+    "ja": "Slider、small、つまみ",
+    "tr": "Slider, small, tutamağı",
+    "ru": "Slider, small, ползунок",
+    "zh": "Slider，small，滑块",
+    "pt": "Slider, small, seu botão deslizante"
+  },
+  "Slider, medium, its track": {
+    "ja": "Slider、medium、トラック",
+    "tr": "Slider, medium, rayı",
+    "ru": "Slider, medium, дорожка",
+    "zh": "Slider，medium，轨道",
+    "pt": "Slider, medium, sua trilha"
+  },
+  "Slider, medium, its thumb": {
+    "ja": "Slider、medium、つまみ",
+    "tr": "Slider, medium, tutamağı",
+    "ru": "Slider, medium, ползунок",
+    "zh": "Slider，medium，滑块",
+    "pt": "Slider, medium, seu botão deslizante"
+  },
+  "Checkbox, the box": {
+    "ja": "Checkbox、ボックス",
+    "tr": "Checkbox, kutu",
+    "ru": "Checkbox, квадрат",
+    "zh": "Checkbox，方框",
+    "pt": "Checkbox, a caixa"
+  },
+  "Tag": {
+    "ja": "Tag",
+    "tr": "Tag",
+    "ru": "Tag",
+    "zh": "Tag",
+    "pt": "Tag"
+  },
+  "Tag, code": {
+    "ja": "Tag、code",
+    "tr": "Tag, code",
+    "ru": "Tag, code",
+    "zh": "Tag，code",
+    "pt": "Tag, code"
+  },
+  "Tag, large": {
+    "ja": "Tag、large",
+    "tr": "Tag, large",
+    "ru": "Tag, large",
+    "zh": "Tag，large",
+    "pt": "Tag, large"
+  },
+  "Tag, code, large": {
+    "ja": "Tag、code、large",
+    "tr": "Tag, code, large",
+    "ru": "Tag, code, large",
+    "zh": "Tag，code，large",
+    "pt": "Tag, code, large"
+  },
+  "Badge": {
+    "ja": "Badge",
+    "tr": "Badge",
+    "ru": "Badge",
+    "zh": "Badge",
+    "pt": "Badge"
+  },
+  "Avatar, small": {
+    "ja": "Avatar、small",
+    "tr": "Avatar, small",
+    "ru": "Avatar, small",
+    "zh": "Avatar，small",
+    "pt": "Avatar, small"
+  },
+  "Avatar, medium": {
+    "ja": "Avatar、medium",
+    "tr": "Avatar, medium",
+    "ru": "Avatar, medium",
+    "zh": "Avatar，medium",
+    "pt": "Avatar, medium"
+  },
+  "Avatar, large": {
+    "ja": "Avatar、large",
+    "tr": "Avatar, large",
+    "ru": "Avatar, large",
+    "zh": "Avatar，large",
+    "pt": "Avatar, large"
+  },
+  "Menu, an item": {
+    "ja": "Menu、項目",
+    "tr": "Menu, bir öğe",
+    "ru": "Menu, пункт",
+    "zh": "Menu，一项",
+    "pt": "Menu, um item"
+  },
+  "Menu, an item, medium": {
+    "ja": "Menu、項目、medium",
+    "tr": "Menu, bir öğe, medium",
+    "ru": "Menu, пункт, medium",
+    "zh": "Menu，一项，medium",
+    "pt": "Menu, um item, medium"
+  },
+  "Anchor, a row": {
+    "ja": "Anchor、行",
+    "tr": "Anchor, bir satır",
+    "ru": "Anchor, строка",
+    "zh": "Anchor，一行",
+    "pt": "Anchor, uma linha"
+  },
+  "Panel": {
+    "ja": "Panel",
+    "tr": "Panel",
+    "ru": "Panel",
+    "zh": "Panel",
+    "pt": "Panel"
+  },
+  "Panel, a card in it": {
+    "ja": "Panel、中のカード",
+    "tr": "Panel, içindeki bir kart",
+    "ru": "Panel, карточка внутри",
+    "zh": "Panel，其中的卡片",
+    "pt": "Panel, um cartão dentro"
+  },
+  "Table": {
+    "ja": "Table",
+    "tr": "Table",
+    "ru": "Table",
+    "zh": "Table",
+    "pt": "Table"
+  },
+  "SummaryRow, a link": {
+    "ja": "SummaryRow、リンク",
+    "tr": "SummaryRow, bağlantı",
+    "ru": "SummaryRow, ссылка",
+    "zh": "SummaryRow，链接",
+    "pt": "SummaryRow, um link"
+  },
+  "OptionCard": {
+    "ja": "OptionCard",
+    "tr": "OptionCard",
+    "ru": "OptionCard",
+    "zh": "OptionCard",
+    "pt": "OptionCard"
+  },
+  "Callout": {
+    "ja": "Callout",
+    "tr": "Callout",
+    "ru": "Callout",
+    "zh": "Callout",
+    "pt": "Callout"
+  },
+  "Island": {
+    "ja": "Island",
+    "tr": "Island",
+    "ru": "Island",
+    "zh": "Island",
+    "pt": "Island"
+  },
+  "UploadCard": {
+    "ja": "UploadCard",
+    "tr": "UploadCard",
+    "ru": "UploadCard",
+    "zh": "UploadCard",
+    "pt": "UploadCard"
+  },
+  "UploadCard, its picture": {
+    "ja": "UploadCard、画像",
+    "tr": "UploadCard, resmi",
+    "ru": "UploadCard, картинка",
+    "zh": "UploadCard，图片",
+    "pt": "UploadCard, sua imagem"
+  },
+  "EmptyState, its icon": {
+    "ja": "EmptyState、アイコン",
+    "tr": "EmptyState, simgesi",
+    "ru": "EmptyState, значок",
+    "zh": "EmptyState，图标",
+    "pt": "EmptyState, seu ícone"
+  },
+  "Sheet, a list of actions (phone)": {
+    "ja": "Sheet、アクションのリスト（スマートフォン）",
+    "tr": "Sheet, eylem listesi (telefon)",
+    "ru": "Sheet, список действий (телефон)",
+    "zh": "Sheet，操作列表（手机）",
+    "pt": "Sheet, uma lista de ações (celular)"
+  },
+  "Sheet, its handle": {
+    "ja": "Sheet、ハンドル",
+    "tr": "Sheet, tutamağı",
+    "ru": "Sheet, ручка",
+    "zh": "Sheet，手柄",
+    "pt": "Sheet, sua alça"
+  },
+  "<1/> at the top, <2/> at the foot": {
+    "ja": "上は <1/>、下は <2/>",
+    "tr": "üstte <1/>, altta <2/>",
+    "ru": "<1/> сверху, <2/> снизу",
+    "zh": "顶部 <1/>，底部 <2/>",
+    "pt": "<1/> no topo, <2/> na base"
+  },
+  "Menu, a section title": {
+    "ja": "Menu、セクションタイトル",
+    "tr": "Menu, bir bölüm başlığı",
+    "ru": "Menu, заголовок раздела",
+    "zh": "Menu，分区标题",
+    "pt": "Menu, um título de seção"
+  },
+  "Menu, a section title, medium": {
+    "ja": "Menu、セクションタイトル、medium",
+    "tr": "Menu, bir bölüm başlığı, medium",
+    "ru": "Menu, заголовок раздела, medium",
+    "zh": "Menu，分区标题，medium",
+    "pt": "Menu, um título de seção, medium"
+  },
+  "Select, its list": {
+    "ja": "Select、リスト",
+    "tr": "Select, listesi",
+    "ru": "Select, список",
+    "zh": "Select，列表",
+    "pt": "Select, sua lista"
+  },
+  "Select, an option": {
+    "ja": "Select、選択肢",
+    "tr": "Select, bir seçenek",
+    "ru": "Select, вариант",
+    "zh": "Select，一个选项",
+    "pt": "Select, uma opção"
+  },
+  "Dropdown, its popup": {
+    "ja": "Dropdown、ポップアップ",
+    "tr": "Dropdown, açılır penceresi",
+    "ru": "Dropdown, всплывающее окно",
+    "zh": "Dropdown，弹出层",
+    "pt": "Dropdown, seu popup"
+  },
+  "Dropdown, an item": {
+    "ja": "Dropdown、項目",
+    "tr": "Dropdown, bir öğe",
+    "ru": "Dropdown, пункт",
+    "zh": "Dropdown，一项",
+    "pt": "Dropdown, um item"
+  },
+  "Off the scale: kept": {
+    "ja": "スケール外: 維持",
+    "tr": "Ölçek dışı: korunan",
+    "ru": "Вне шкалы: оставлено",
+    "zh": "不在刻度上：保留",
+    "pt": "Fora da escala: mantido"
+  },
+  "ToastHost, a toast": {
+    "ja": "ToastHost、トースト",
+    "tr": "ToastHost, bir toast",
+    "ru": "ToastHost, тост",
+    "zh": "ToastHost，一条 toast",
+    "pt": "ToastHost, um toast"
+  },
+  "HistoryList, a row": {
+    "ja": "HistoryList、行",
+    "tr": "HistoryList, bir satır",
+    "ru": "HistoryList, строка",
+    "zh": "HistoryList，一行",
+    "pt": "HistoryList, uma linha"
+  },
+  "Calendar, a day": {
+    "ja": "Calendar、日",
+    "tr": "Calendar, bir gün",
+    "ru": "Calendar, день",
+    "zh": "Calendar，一天",
+    "pt": "Calendar, um dia"
+  },
+  "Progress, small, its bar": {
+    "ja": "Progress、small、バー",
+    "tr": "Progress, small, çubuğu",
+    "ru": "Progress, small, полоса",
+    "zh": "Progress，small，进度条",
+    "pt": "Progress, small, sua barra"
+  },
+  "Progress, medium, its bar": {
+    "ja": "Progress、medium、バー",
+    "tr": "Progress, medium, çubuğu",
+    "ru": "Progress, medium, полоса",
+    "zh": "Progress，medium，进度条",
+    "pt": "Progress, medium, sua barra"
+  },
+  "Progress, large, its bar": {
+    "ja": "Progress、large、バー",
+    "tr": "Progress, large, çubuğu",
+    "ru": "Progress, large, полоса",
+    "zh": "Progress，large，进度条",
+    "pt": "Progress, large, sua barra"
+  },
+  "The parts are drawn on this page, unseen, by their components with Respawn, and read once they have laid themselves out, the same way and with the same code as <1>Spacing and Sizes</1>; a popup is read open. A corner is its radius in px at the browser's default text size; round is half the part's short side or more. The gap is the space you see between the two parts, measured across from inside the outer part's 1px edge: its padding, as both articles count it (from outside the edge, each gap is 1 more). Where the space above differs, a picture says so. The pictures are drawn from those numbers, to scale.": {
+    "ja": "部品は、このページ上でそれぞれのコンポーネントによって、見えない状態で Respawn を使って描かれ、レイアウトが済んだ後に読み取られます。方法もコードも<1>スペーシングとサイズ</1>と同じです。ポップアップは開いた状態で読み取ります。角は、ブラウザーの既定の文字サイズでの px の半径です。丸は、部品の短い辺の半分以上です。すき間は 2 つの部品の間に見えるスペースで、外側の部品の 1px の縁の内側から横方向に測ります。つまりパディングで、どちらの記事もこのように数えています（縁の外側から測ると、どのすき間も 1 大きくなります）。上のスペースが異なる場合は、図にその旨が書かれます。図はこれらの数値から、縮尺どおりに描いています。",
+    "tr": "Parçalar bu sayfada, görünmeden, kendi bileşenleri tarafından Respawn ile çizilir ve yerleşimlerini tamamladıktan sonra okunur; <1>Boşluklar ve Boyutlar</1> ile aynı yolla ve aynı kodla; açılır pencere açıkken okunur. Bir köşe, tarayıcının varsayılan metin boyutunda px cinsinden yarıçapıdır; yuvarlak, parçanın kısa kenarının yarısı ya da daha fazlasıdır. Aralık, iki parça arasında gördüğünüz boşluktur ve dıştaki parçanın 1px'lik kenarının içinden karşıya ölçülür: yani iç boşluğu, iki makalenin de saydığı gibi (kenarın dışından ölçülünce her aralık 1 fazladır). Üstteki boşluğun farklı olduğu yerde resim bunu söyler. Resimler bu sayılardan, ölçekli olarak çizilir.",
+    "ru": "Части нарисованы на этой странице, невидимо, своими компонентами с помощью Respawn и считаны после того, как они разместились, тем же способом и тем же кодом, что и в <1>Отступах и размерах</1>; всплывающее окно считывается открытым. Скругление — это его радиус в px при размере текста браузера по умолчанию; круглое — половина короткой стороны части или больше. Промежуток — это видимое расстояние между двумя частями, измеренное поперёк от внутренней стороны обводки 1px внешней части: её padding, как его считают обе статьи (от внешней стороны обводки каждый промежуток на 1 больше). Если расстояние сверху отличается, об этом сказано на рисунке. Рисунки построены по этим числам, в масштабе.",
+    "zh": "这些部件由各自的组件在本页上以不可见的方式用 Respawn 绘制，等它们完成布局后再读取，方法和代码都与<1>间距与尺寸</1>相同；弹出层在打开状态下读取。圆角是它在浏览器默认文字大小下以 px 计的半径；全圆是部件短边的一半或更多。间隙是你在两个部件之间看到的空间，从外侧部件 1px 边线的内侧横向量起：也就是它的内边距，两篇文章都是这样算的（若从边线外侧量，每个间隙都多 1）。上方的空间不同时，图上会注明。这些图按这些数值依比例绘制。",
+    "pt": "As partes são desenhadas nesta página, sem serem vistas, pelos seus componentes com Respawn, e lidas depois de se posicionarem, do mesmo jeito e com o mesmo código de <1>Espaçamento e Tamanhos</1>; um popup é lido aberto. Um canto é o seu raio em px no tamanho de texto padrão do navegador; redondo é metade do lado menor da parte ou mais. O vão é o espaço que você vê entre as duas partes, medido de lado a lado a partir de dentro da borda de 1px da parte externa: o padding dela, como os dois artigos contam (de fora da borda, cada vão é 1 a mais). Onde o espaço acima é diferente, uma figura diz isso. As figuras são desenhadas a partir desses números, em escala."
+  },
+  "; it is square": {
+    "ja": "、四角です",
+    "tr": "; karedir",
+    "ru": "; угол прямой",
+    "zh": "；为直角",
+    "pt": "; fica reto"
+  },
+  "Off the scale: not written down yet": {
+    "ja": "スケール外: まだ書かれていない",
+    "tr": "Ölçek dışı: henüz yazılmadı",
+    "ru": "Вне шкалы: пока не записано",
+    "zh": "不在刻度上：尚未写明",
+    "pt": "Fora da escala: ainda sem registro"
+  },
+  "not listed": {
+    "ja": "未掲載",
+    "tr": "listede yok",
+    "ru": "нет в списке",
+    "zh": "未列出",
+    "pt": "não listado"
+  },
+  "Not written down yet": {
+    "ja": "まだ書かれていない",
+    "tr": "Henüz yazılmadı",
+    "ru": "Пока не записано",
+    "zh": "尚未写明",
+    "pt": "Ainda sem registro"
+  }
+}

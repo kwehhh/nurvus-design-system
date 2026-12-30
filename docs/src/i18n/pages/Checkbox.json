@@ -1,25 +1,25 @@
 {
   "description": {
-    "en": "A real checkbox, drawn: the whole row (box and words) is one `<label>`, so a click anywhere on it ticks the box, and on a touch screen the row is 44 tall. Space ticks it from the keyboard. Any other prop goes on the `<input>`.",
+    "en": "A real checkbox, drawn: the whole row (box and words) is one `<label>`, so a\nclick anywhere on it ticks the box, and on a touch screen the row is 44\ntall. The box is 16, or 20 with `size=\"large\"`. Space ticks it from the keyboard. Any other prop goes on the `<input>`.",
     "ja": {
       "lede": "描画された、本物のチェックボックスです。行全体（ボックスと文字）が 1 つの `<label>` なので、行のどこをクリックしてもチェックが入り、タッチスクリーンでは行の高さが 44 になります。",
-      "rest": "キーボードでは Space でチェックを入れます。それ以外の prop は `<input>` に渡されます。"
+      "rest": "ボックスは 16 で、`size=\"large\"` では 20 です。キーボードでは Space でチェックを入れます。それ以外の prop は `<input>` に渡されます。"
     },
     "tr": {
       "lede": "Çizilmiş, gerçek bir onay kutusu: satırın tamamı (kutu ve sözcükler) tek bir `<label>` öğesidir, bu yüzden üzerinde herhangi bir yere tıklamak kutuyu işaretler; dokunmatik ekranda satır 44 yüksekliğindedir.",
-      "rest": "Klavyeden Space ile işaretlenir. Diğer tüm prop'lar `<input>` öğesine gider."
+      "rest": "Kutu 16'dır, `size=\"large\"` ile 20. Klavyeden Space ile işaretlenir. Diğer tüm prop'lar `<input>` öğesine gider."
     },
     "ru": {
       "lede": "Настоящий флажок, нарисованный заново: вся строка (квадрат и слова) — это один `<label>`, поэтому щелчок в любом её месте ставит флажок, а на сенсорном экране высота строки — 44.",
-      "rest": "С клавиатуры его ставит Space. Любой другой prop передаётся в `<input>`."
+      "rest": "Квадрат — 16, а с `size=\"large\"` — 20. С клавиатуры его ставит Space. Любой другой prop передаётся в `<input>`."
     },
     "zh": {
       "lede": "一个真正的复选框，只是自行绘制：整行（方框和文字）是一个 `<label>`，因此点击行内任意位置都会勾选方框，在触摸屏上该行高 44。",
-      "rest": "用键盘时按 Space 勾选。其他任何 prop 都会传给 `<input>`。"
+      "rest": "方框为 16，使用 `size=\"large\"` 时为 20。用键盘时按 Space 勾选。其他任何 prop 都会传给 `<input>`。"
     },
     "pt": {
       "lede": "Uma caixa de seleção de verdade, desenhada: a linha inteira (caixa e palavras) é um único `<label>`, então um clique em qualquer ponto dela marca a caixa, e em uma tela sensível ao toque a linha tem 44 de altura.",
-      "rest": "Space marca a caixa pelo teclado. Qualquer outra prop vai para o `<input>`."
+      "rest": "A caixa tem 16, ou 20 com `size=\"large\"`. Space marca a caixa pelo teclado. Qualquer outra prop vai para o `<input>`."
     }
   },
   "sections": {
@@ -67,6 +67,29 @@
       "pt": {
         "title": "Transparente",
         "text": "`seeThrough` não desenha preenchimento na caixa enquanto ela está desmarcada, então o que está por baixo aparece através dela: aqui o cinza de um Panel (as caixas do primeiro exemplo mantêm a cor da página), no WordMe.sh uma nota colorida. A borda recebe um décimo da cor do texto, já que o fundo encosta diretamente nela (border-strong sozinho fica abaixo de 3:1 em um Panel no Nether); a marca e o preenchimento depois de marcada ficam como estão. Em um fundo seu, verifique se a borda passa de 3:1 em relação a ele. Sem a prop, a caixa usa a cor da página, então é lida como uma caixa em qualquer fundo."
+      }
+    },
+    "Sizes": {
+      "en": "The box is 16 unless asked. Beside 14 words a 16 box is about as tall as a capital letter and its line's room, so the box reads as part of the line; a 20 box is as tall as the whole line and reads louder than the words it belongs to, which shows most down a list of many rows. `size=\"large\"` is the 20 box, for a checkbox that stands alone (one consent line over a button) or must be easier to see and hit. Only the drawing changes: the words stay 14 on a 20 line, 8 from the box, and the row is the target at the same height, 44 on a touch screen, in both.",
+      "ja": {
+        "title": "サイズ",
+        "text": "指定がなければ、ボックスは 16 です。14 の文字の横では、16 のボックスは大文字とその行の余白とほぼ同じ高さなので、ボックスは行の一部として読めます。20 のボックスは行全体と同じ高さで、それが属する文字よりも強く見え、行数の多いリストでは特に目立ちます。`size=\"large\"` は 20 のボックスで、単独で置くチェックボックス（ボタンの上の同意の 1 行）や、より見やすく押しやすくしたい場合のものです。変わるのは描画だけです。文字は 20 の行に 14 のまま、ボックスから 8 で、行は同じ高さ（タッチスクリーンでは 44）のターゲットです。どちらでも同じです。"
+      },
+      "tr": {
+        "title": "Boyutlar",
+        "text": "İstenmedikçe kutu 16'dır. 14'lük sözcüklerin yanında 16'lık bir kutu, yaklaşık olarak bir büyük harf ve satırının payı kadar yüksektir, bu yüzden kutu satırın bir parçası gibi okunur; 20'lik bir kutu ise satırın tamamı kadar yüksektir ve ait olduğu sözcüklerden daha yüksek sesle okunur; bu en çok, çok satırlı bir listede görülür. `size=\"large\"` 20'lik kutudur: tek başına duran (bir düğmenin üstündeki tek bir onay satırı) ya da daha kolay görülmesi ve basılması gereken bir onay kutusu için. Yalnızca çizim değişir: sözcükler 20'lik satırda 14 kalır, kutudan 8 uzakta durur ve satır, her ikisinde de aynı yükseklikte (dokunmatik ekranda 44) hedeftir."
+      },
+      "ru": {
+        "title": "Размеры",
+        "text": "Квадрат — 16, если не указано иное. Рядом со словами размером 14 квадрат 16 примерно такой же высоты, как заглавная буква и запас её строки, поэтому он читается как часть строки; квадрат 20 высотой со всю строку и читается громче слов, к которым относится, что заметнее всего в списке из многих строк. `size=\"large\"` — это квадрат 20, для флажка, который стоит отдельно (одна строка согласия над кнопкой) или должен быть заметнее и удобнее для нажатия. Меняется только рисунок: слова остаются 14 на строке 20, в 8 от квадрата, а целью остаётся строка той же высоты, 44 на сенсорном экране, в обоих случаях."
+      },
+      "zh": {
+        "title": "尺寸",
+        "text": "除非另行指定，方框为 16。在 14 的文字旁，16 的方框大约与一个大写字母加上行内余量一样高，因此方框读起来是这一行的一部分；20 的方框与整行一样高，比它所属的文字更抢眼，在行数很多的列表中最为明显。`size=\"large\"` 是 20 的方框，用于单独出现的复选框（按钮上方的一行同意声明），或需要更容易看到和点中的情况。只有绘制发生变化：文字仍是 14、行高 20，距方框 8，点击目标仍是同样高度的整行，在触摸屏上为 44，两种尺寸都一样。"
+      },
+      "pt": {
+        "title": "Tamanhos",
+        "text": "A caixa tem 16, a menos que se peça outra coisa. Ao lado de palavras de 14, uma caixa de 16 tem mais ou menos a altura de uma letra maiúscula e da folga da sua linha, então a caixa é lida como parte da linha; uma caixa de 20 tem a altura da linha inteira e fala mais alto do que as palavras a que pertence, o que aparece mais em uma lista de muitas linhas. `size=\"large\"` é a caixa de 20, para uma caixa de seleção que fica sozinha (uma linha de consentimento sobre um botão) ou que precisa ser mais fácil de ver e de acertar. Só o desenho muda: as palavras continuam em 14 em linha de 20, a 8 da caixa, e a linha é o alvo na mesma altura, 44 em uma tela sensível ao toque, nos dois."
       }
     }
   }

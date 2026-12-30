@@ -1,6 +1,8 @@
 import React from 'react';
 import { Table, Tag } from '@nurvus/ui';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 
 const ROWS = [
@@ -13,14 +15,14 @@ const ROWS = [
 ];
 
 const LEVEL = {
-  full: <Tag tone="success">Full</Tag>,
-  styles: <Tag tone="info">Themes and styles</Tag>,
-  colors: <Tag tone="info">Colors</Tag>,
-  native: <Tag tone="info">Its own package</Tag>,
-  pieces: <Tag tone="success">Only what you import</Tag>,
-  script: <Tag tone="warning">Script only</Tag>,
-  untested: <Tag tone="warning">Not tested</Tag>,
-  whole: <Tag tone="info">Everything</Tag>,
+  full: <Tag tone="success"><T>Full</T></Tag>,
+  styles: <Tag tone="info"><T>Themes and styles</T></Tag>,
+  colors: <Tag tone="info"><T>Colors</T></Tag>,
+  native: <Tag tone="info"><T>Its own package</T></Tag>,
+  pieces: <Tag tone="success"><T>Only what you import</T></Tag>,
+  script: <Tag tone="warning"><T>Script only</T></Tag>,
+  untested: <Tag tone="warning"><T>Not tested</T></Tag>,
+  whole: <Tag tone="info"><T>Everything</T></Tag>,
 };
 
 // The Bundle Size page has the why and the numbers; here, what each bundler gets.
@@ -32,61 +34,61 @@ const BUNDLERS = [
 ];
 
 const columns = (first) => [
-  { dataKey: 'what', title: first },
-  { dataKey: 'level', title: 'Support', render: (v) => LEVEL[v] },
+  { dataKey: 'what', title: tx(first), render: (v) => tx(v) },
+  { dataKey: 'level', title: tx('Support'), render: (v) => LEVEL[v] },
 ];
 
 /** Get started › Compatibility: what NURVUS UI works with, stated up front (was "Supported Libraries"). */
 export default function Compatibility() {
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Compatibility</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Compatibility') }</h1>
+      <p className="dx-lede"><T>
         What NURVUS UI works with, before you install it: frameworks, browsers, bundlers and server rendering. The
         components come in two versions with the same props, <a href={ href('Guides', 'React') }>React</a> and
         {' '}<a href={ href('Respawn') }>Respawn</a> (plain DOM, no React). The themes work everywhere.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Frameworks</h2>
+      <h2 className="gd-h2"><T>Frameworks</T></h2>
       <div className="dx-table-scroll" data-label="Frameworks">
         <Table
           className="gd-api"
           columns={ [
             ...columns('Framework'),
-            { dataKey: 'how', title: 'How', render: (v) => <code>{ v }</code> },
-            { dataKey: 'note', title: 'Notes' },
+            { dataKey: 'how', title: tx('How'), render: (v) => <code>{ v }</code> },
+            { dataKey: 'note', title: tx('Notes'), render: (v) => tx(v) },
           ] }
           data={ ROWS }
         />
       </div>
 
-      <h2 className="gd-h2">Browsers</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Browsers</T></h2>
+      <p className="gd-p"><T>
         Current Chrome and Edge (111 and newer), Safari (16.2 and newer) and Firefox (113 and newer). The CSS uses
         {' '}<code>color-mix()</code> and <code>:where()</code>, which older browsers don&apos;t have.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Bundlers</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Bundlers</T></h2>
+      <p className="gd-p"><T>
         What a production build of your app downloads of NURVUS. Why, and how much it saves:{' '}
         <a href={ href('Guides', 'Bundle size') }>Bundle Size</a>.
-      </p>
+      </T></p>
       <div className="dx-table-scroll" data-label="Bundlers">
-        <Table className="gd-api" columns={ [...columns('Bundler'), { dataKey: 'note', title: 'Notes' }] } data={ BUNDLERS } />
+        <Table className="gd-api" columns={ [...columns('Bundler'), { dataKey: 'note', title: tx('Notes'), render: (v) => tx(v) }] } data={ BUNDLERS } />
       </div>
 
-      <h2 className="gd-h2">Server Rendering</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Server Rendering</T></h2>
+      <p className="gd-p"><T>
         Next.js, Remix and other server rendering aren&apos;t tested yet. On the server the package skips its
         browser-only theme restore, and Node, Vitest and Jest get the one file (<code>dist/index.js</code>), which
         needs no bundler.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">What You Install</h2>
+      <h2 className="gd-h2"><T>What You Install</T></h2>
       <ul className="gd-list">
-        <li><strong>React apps:</strong> React and React DOM are peer dependencies (you bring your own, 16.8 to 19). The package&apos;s other dependencies are <code>classnames</code> and the two fonts below.</li>
-        <li><strong>Everyone else:</strong> nothing else. The Respawn build and the CSS import nothing (the fonts come only with <code>fonts.css</code>).</li>
-        <li><strong>Fonts:</strong> <code>{ "import '@nurvus/ui/fonts.css';" }</code> loads Inter (one variable file, every weight) and JetBrains Mono from <code>@fontsource-variable/inter</code> and <code>@fontsource/jetbrains-mono</code>, which it installs. Without that import the system font is used.</li>
+        <li><T><strong>React apps:</strong> React and React DOM are peer dependencies (you bring your own, 16.8 to 19). The package&apos;s other dependencies are <code>classnames</code> and the two fonts below.</T></li>
+        <li><T><strong>Everyone else:</strong> nothing else. The Respawn build and the CSS import nothing (the fonts come only with <code>fonts.css</code>).</T></li>
+        <li><T><strong>Fonts:</strong> <code>{ "import '@nurvus/ui/fonts.css';" }</code> loads Inter (one variable file, every weight) and JetBrains Mono from <code>@fontsource-variable/inter</code> and <code>@fontsource/jetbrains-mono</code>, which it installs. Without that import the system font is used.</T></li>
       </ul>
     </div>
   );

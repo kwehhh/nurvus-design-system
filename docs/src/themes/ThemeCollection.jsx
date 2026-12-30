@@ -1,5 +1,6 @@
 import React from 'react';
 import { themes, getTheme } from '@nurvus/ui';
+import T, { tx } from '../i18n/T';
 import './ThemeCollection.scss';
 
 /** The page link styleguidist gives a theme's sub-section. */
@@ -17,15 +18,15 @@ export function ThemeCollection() {
   return (
     <div className="tc-stage">
       <div className="tc-inner">
-        <h3 className="tc-heading">The Theme Collection</h3>
+        <h3 className="tc-heading"><T>The Theme Collection</T></h3>
         <div className="tc-card">
           { pair.map((t) => {
             const c = (role) => t.colors[role];
             return (
               <section key={ t.id } className="tc-half" style={ { background: c('bg') } }>
-                <p className="tc-edition" style={ { color: c(t.showcase.label) } }>{ edition(t).toUpperCase() }</p>
+                <p className="tc-edition" style={ { color: c(t.showcase.label) } }>{ tx(edition(t)).toUpperCase() }</p>
                 <h4 className="tc-name" style={ { color: c(t.showcase.title) } }>{ t.name }</h4>
-                <p className="tc-tagline" style={ { color: c(t.showcase.tagline) } }>{ t.keywords }</p>
+                <p className="tc-tagline" style={ { color: c(t.showcase.tagline) } }>{ tx(t.keywords) }</p>
                 <div className="tc-swatches">
                   { t.showcase.swatches.map((role) => (
                     <span key={ role } className="tc-swatch" style={ { background: c(role) } } role="img" aria-label={ `${role} ${c(role)}` } title={ `${role} ${c(role)}` } />
@@ -49,10 +50,10 @@ export function ThemeGrid() {
     <div className="tg-grid">
       { themes.map((t) => (
         <a key={ t.id } className="tg-card" data-theme={ t.id } href={ themeHref(t) }>
-          <span className="tg-edition">{ t.mode === 'dark' ? 'Dark theme' : 'Light theme' } · { t.status }</span>
+          <span className="tg-edition">{ tx(t.mode === 'dark' ? 'Dark theme' : 'Light theme') } · { tx(t.status) }</span>
           <span className="tg-name" style={ { color: `var(--nv-${t.showcase.title})` } }>{ t.name }</span>
-          <span className="tg-keywords">{ t.keywords }</span>
-          <span className="tg-summary">{ t.summary }</span>
+          <span className="tg-keywords">{ tx(t.keywords) }</span>
+          <span className="tg-summary">{ tx(t.summary) }</span>
           <span className="tg-swatches">
             { t.showcase.swatches.map((role) => <span key={ role } style={ { background: `var(--nv-${role})` } } />) }
           </span>

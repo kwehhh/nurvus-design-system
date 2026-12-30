@@ -4,6 +4,8 @@ import Example from '../examples/Example';
 import SpacingSandbox from '../components/SpacingSandbox';
 import { Fretboard, FormGaps, Gestalt, Keyboard, MostPlayed, StepsSeen, TitleGaps } from './SpacingMusic';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import { PHONE } from '../../../src/phone';
 import { CARD_GRID } from '../../../src/cardGrid';
 import modalMetrics from '../../../src/components/Modal/metrics.json';
@@ -109,13 +111,13 @@ function TierDemo() {
         </div>
         </div>
       </div>
-      <figcaption>
+      <figcaption><T>
         Every hatched band is a space at its true size. The frame is the same on all four sides: 32 on a desk, 16 on a
         phone (as the second rule says, and as this example does at a phone&apos;s width). Inside it, the search box
         and the Who filter are 8 apart and the filters 8 under them (same group: they all narrow one list); the table
         is 16 under those on a desk (same section: it is what they narrow) and 8 on a phone. The table sits inside the frame like everything
         else, not out to the window&apos;s edge.
-      </figcaption>
+      </T></figcaption>
     </figure>
   );
 }
@@ -130,9 +132,9 @@ function TierDemo() {
 function RuleSide({ ok, title, note, children }) {
   return (
     <div className="gd-rule-side" data-rule-side={ ok ? 'right' : 'wrong' }>
-      <p className="gd-rule-head"><Tag tone={ ok ? 'success' : 'danger' }>{ ok ? 'Right' : 'Wrong' }</Tag>{ ' ' }<span>{ title }</span></p>
+      <p className="gd-rule-head"><Tag tone={ ok ? 'success' : 'danger' }>{ tx(ok ? 'Right' : 'Wrong') }</Tag>{ ' ' }<span>{ tx(title) }</span></p>
       <div className="gd-rule-stage" aria-hidden="true">{ children }</div>
-      <p className="gd-rule-note">{ note }</p>
+      <p className="gd-rule-note"><T>{ note }</T></p>
     </div>
   );
 }
@@ -246,56 +248,56 @@ const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyV
 export default function Spacing() {
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Spacing</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Spacing') }</h1>
+      <p className="dx-lede"><T>
         One scale for every gap, margin and padding: an <strong>8px grid</strong> with <strong>4px half steps</strong>,
         plus one 2px quarter step for hairline nudges. Like a scale in music: 8 is the full step most gaps take (8, 16, 24, 32, 48), and 4 is the half step between them (4, 12) for tight spots. Spacing is the same in every theme. The tokens are in <strong>rem</strong>, so spacing grows with
         the reader's text size: at the browser's default (1rem = 16px) the steps are the pixels below, 0.25rem apart.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Why 4 and 8</h2>
+      <h2 className="gd-h2"><T>Why 4 and 8</T></h2>
       <ul className="gd-list">
-        <li><strong>Fewer decisions.</strong> Ten steps instead of any number: no more "is this 14 or 15?".</li>
-        <li><strong>It divides cleanly.</strong> 8 halves to 4 and 2, always whole pixels. A 10px scale halves to 5 and 2.5.</li>
-        <li><strong>Sharp on every screen.</strong> At 1.5× a 4px step is 6px; a 5px step would be a blurry 7.5px.</li>
-        <li><strong>What teams already know.</strong> Material (8dp), GitHub Primer, IBM Carbon, Shopify Polaris and Tailwind all use the same family: 8 with halves of 4.</li>
+        <li><T><strong>Fewer decisions.</strong> Ten steps instead of any number: no more "is this 14 or 15?".</T></li>
+        <li><T><strong>It divides cleanly.</strong> 8 halves to 4 and 2, always whole pixels. A 10px scale halves to 5 and 2.5.</T></li>
+        <li><T><strong>Sharp on every screen.</strong> At 1.5× a 4px step is 6px; a 5px step would be a blurry 7.5px.</T></li>
+        <li><T><strong>What teams already know.</strong> Material (8dp), GitHub Primer, IBM Carbon, Shopify Polaris and Tailwind all use the same family: 8 with halves of 4.</T></li>
       </ul>
 
-      <h2 className="gd-h2">Full Steps, Half Steps, Quarter Steps</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Full Steps, Half Steps, Quarter Steps</T></h2>
+      <p className="gd-p"><T>
         On a guitar, one fret is a half step and two frets are a full step. Spacing works the same way: 8 is the full
         step, 4 is the half step, and 2 is the quarter step.
-      </p>
+      </T></p>
       <Fretboard />
 
-      <h3 className="gd-h3">Octaves and Fifths</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>Octaves and Fifths</T></h3>
+      <p className="gd-p"><T>
         The steps are not evenly spaced, and that is on purpose: the bigger the space, the bigger the jump to the next
         one, as notes do. Two ratios make the whole scale.
-      </p>
+      </T></p>
       <Keyboard />
 
-      <h3 className="gd-h3">The Five Most Played</h3>
+      <h3 className="gd-h3"><T>The Five Most Played</T></h3>
       <MostPlayed />
 
-      <h2 className="gd-h2">The Scale</h2>
+      <h2 className="gd-h2"><T>The Scale</T></h2>
       <div className="dx-table-scroll gd-scale-box">
         <table className="gd-scale">
           <thead>
-            <tr><th>Token</th><th>Value</th><th>At 16px</th><th aria-label="Size" /><th>Use it for</th></tr>
+            <tr><th>{ tx('Token') }</th><th>{ tx('Value') }</th><th>{ tx('At 16px') }</th><th aria-label={ tx('Size') } /><th>{ tx('Use it for') }</th></tr>
           </thead>
           <tbody>
             { SPACE.map(({ n, kind, use, see }) => {
               const value = cssVar(`--space--${n}`) || `${n / 16}rem`;
               return (
                 <tr key={ n }>
-                  <td><code>--space--{ n }</code>{ n === 8 ? <Tag tone="accent" className="sm-root">Default</Tag> : null }</td>
+                  <td><code>--space--{ n }</code>{ n === 8 ? <Tag tone="accent" className="sm-root">{ tx('Default') }</Tag> : null }</td>
                   <td className="gd-value">{ value }</td>
                   <td className="gd-value">{ `${n}px` }</td>
                   <td><span className="gd-bar" style={ { width: `var(--space--${n})` } } /></td>
                   <td className="gd-use">
-                    { kind ? <><strong>{ kind }.</strong>{ ' ' }</> : null }{ use }
-                    { see ? <span className="gd-seeit">See it in { see.map((part, i) => <React.Fragment key={ part }>{ i > 0 ? ', ' : '' }<a href={ href('Components', part) }>{ part }</a></React.Fragment>) }</span> : null }
+                    { kind ? <><strong>{ tx(`${kind}.`) }</strong>{ ' ' }</> : null }{ tx(use) }
+                    { see ? <span className="gd-seeit">{ tx('See it in') } { see.map((part, i) => <React.Fragment key={ part }>{ i > 0 ? ', ' : '' }<a href={ href('Components', part) }>{ part }</a></React.Fragment>) }</span> : null }
                   </td>
                 </tr>
               );
@@ -304,50 +306,50 @@ export default function Spacing() {
         </table>
       </div>
 
-      <p className="gd-note">
+      <p className="gd-note"><T>
         8 is the default: when nothing says otherwise, two related things are 8 apart, and every other step is 8
         halved, doubled, or half way between two doublings.
-      </p>
+      </T></p>
 
-      <h3 className="gd-h3">Each Step, in a Real Part</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>Each Step, in a Real Part</T></h3>
+      <p className="gd-p"><T>
         One NURVUS part for each step, with that space hatched on it. The number under each is measured on the part
         as this page draws it, in this theme and at your text size. Each links to the part&apos;s own page.
-      </p>
+      </T></p>
       <StepsSeen />
-      <p className="gd-note">
+      <p className="gd-note"><T>
         48 and 64 are page steps, not part steps: this site puts 48 above its footer and leaves 64 under the last
         thing on every page. Every part&apos;s spaces, measured:{' '}
         <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Spacing by Relationship</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Spacing by Relationship</T></h2>
+      <p className="gd-p"><T>
         Space says how related things are: things close together read as one group, things further apart as separate
         (the Gestalt law of proximity). So the space between two things is not picked by eye. Ask how related they are,
         and the answer is one of four steps:
-      </p>
+      </T></p>
       <Gestalt />
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>Space</th><th>How related</th><th>What it says</th><th>For example</th></tr></thead>
+          <thead><tr><th>{ tx('Space') }</th><th>{ tx('How related') }</th><th>{ tx('What it says') }</th><th>{ tx('For example') }</th></tr></thead>
           <tbody>
             { TIERS.map((t) => (
               <tr key={ t.n }>
                 <td className="gd-value"><span className="gd-bar-slot"><span className="gd-bar" style={ { width: `var(--space--${t.n})` } } /></span><span className="gd-bar-num">{ t.n }</span></td>
-                <td><strong>{ t.name }</strong></td>
-                <td className="gd-use">{ t.says }</td>
-                <td className="gd-use">{ t.eg }</td>
+                <td><strong>{ tx(t.name) }</strong></td>
+                <td className="gd-use">{ tx(t.says) }</td>
+                <td className="gd-use">{ tx(t.eg) }</td>
               </tr>
             )) }
           </tbody>
         </table>
       </div>
-      <h3 className="gd-h3">The Steps, Drawn</h3>
-      <p className="gd-p">Two of the commonest, right and wrong side by side. Each hatched band is a space at its true size.</p>
+      <h3 className="gd-h3"><T>The Steps, Drawn</T></h3>
+      <p className="gd-p"><T>Two of the commonest, right and wrong side by side. Each hatched band is a space at its true size.</T></p>
       { TIERS_DRAWN.map((r) => (
         <section key={ r.id } className="gd-rule" data-rule={ r.id }>
-          <p className="gd-p">{ r.rule }</p>
+          <p className="gd-p"><T>{ r.rule }</T></p>
           <figure className="gd-rule-demo">
             <div className="gd-rule-sides">
               <RuleSide ok title={ r.right.title } note={ r.right.note }>{ r.right.draw }</RuleSide>
@@ -357,14 +359,14 @@ export default function Spacing() {
         </section>
       )) }
 
-      <h3 className="gd-h3">Three Rules</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>Three Rules</T></h3>
+      <p className="gd-p"><T>
         Each is drawn under it, right and wrong side by side. As in the Worked Example below, a hatched band is a
         space at its true size, and its number is in px.
-      </p>
+      </T></p>
       { RULES.map((r) => (
         <section key={ r.id } className="gd-rule" data-rule={ r.id }>
-          <p className="gd-p">{ r.rule }</p>
+          <p className="gd-p"><T>{ r.rule }</T></p>
           <figure className="gd-rule-demo">
             <div className="gd-rule-sides">
               <RuleSide ok title={ r.right.title } note={ r.right.note }>{ r.right.draw }</RuleSide>
@@ -373,130 +375,130 @@ export default function Spacing() {
           </figure>
         </section>
       )) }
-      <p className="gd-note">
+      <p className="gd-note"><T>
         12 and 24 are the in-between steps, for when a tier has to give: 12 between the rows of a list and inside a
         control, 24 between sections on a phone. 48 and 64 are for landing pages. Inside a component, the component
         sets its own spacing (a Button puts its icon 8 from its label): the tiers are for what you put on a page.
-      </p>
+      </T></p>
 
-      <h3 className="gd-h3">On a Phone: 16 at the Edges, 8 in Cards</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>On a Phone: 16 at the Edges, 8 in Cards</T></h3>
+      <p className="gd-p"><T>
         On a phone (a window under { PHONE.below } wide, the <code>sm</code> breakpoint) the screen&apos;s edges and
         windows keep <strong>{ PHONE.edge }</strong>: the page&apos;s frame, a top bar&apos;s sides, a window&apos;s
         distance from the screen and the room inside it. Cards take <strong>{ PHONE.space }</strong> where a desk
         keeps { PHONE.deskSpace }: the room inside a card, the gap of a grid of cards, the gap between blocks stacked
         down the page, and between the rows of a list.
-      </p>
+      </T></p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers gd-on-a-phone">
           { /* The numbers first: on a phone the table scrolls sideways, and they are what it is for. */ }
-          <thead><tr><th>On a desk</th><th>On a phone</th><th>Where</th></tr></thead>
+          <thead><tr><th>{ tx('On a desk') }</th><th>{ tx('On a phone') }</th><th>{ tx('Where') }</th></tr></thead>
           <tbody>
             { ON_A_PHONE.map(([where, desk, phone]) => (
-              <tr key={ where }><td className="gd-value">{ desk }</td><td className="gd-value"><strong>{ phone }</strong></td><td>{ where }</td></tr>
+              <tr key={ where }><td className="gd-value">{ desk }</td><td className="gd-value"><strong>{ phone }</strong></td><td>{ tx(where) }</td></tr>
             )) }
           </tbody>
         </table>
       </div>
       <ul className="gd-list">
-        <li><strong>Why 16 at the edges.</strong> A phone&apos;s screen has rounded corners and often a case round it. Content { PHONE.space } from the glass reads as cut off, and a window { PHONE.space } from the screen no longer reads as lying over the page. { PHONE.edge } is the least that keeps both clear.</li>
-        <li><strong>Why 8 in cards.</strong> A phone is about 390 wide, and inside the page the levels still nest: a card, a row in the card. { PHONE.deskSpace } at each side of each level takes the width from the words; { PHONE.space } inside a card and between two cards gives it back. A grid&apos;s two small cards are { Math.floor((390 - 2 * PHONE.frame.phone - CARD_GRID.compactGap) / 2) } wide, not { Math.floor((390 - 2 * PHONE.deskSpace - PHONE.deskSpace) / 2) }.</li>
-        <li><strong>A window is not a card.</strong> A Modal, a Sheet and a panel in one keep a desk&apos;s numbers on a phone: { PHONE.edge } inside, and their sections and fields as far apart as on a desk. A card on the page takes { PHONE.space }, and so do the rows and fields inside it.</li>
-        <li><strong>What stays.</strong> What a finger presses is still 44, so nothing is harder to hit. A control keeps its own height and the padding inside it (a button, a field), a row of controls keeps its gaps (8 between buttons, 12 in a window&apos;s footer), text keeps its sizes, and a page&apos;s sections stay 24 apart.</li>
-        <li><strong>The parts do it themselves.</strong> <a href={ href('Components', 'Panel') }>Panel</a> and StatTile take the phone&apos;s { PHONE.space } under { PHONE.below }, on the web and in React Native; <a href={ href('Components', 'Modal') }>Modal</a> and <a href={ href('Components', 'Sheet') }>Sheet</a> keep { PHONE.edge }; and <a href={ href('Foundations', 'Card grid') }>a grid of cards</a> does for a phone&apos;s two small columns and for one column under { PHONE.below } wide. For your own page, the numbers are data: <code>PHONE</code>, <code>isPhone(width)</code>, <code>phoneSpace(16, width)</code> (a card&apos;s step) and <code>pageFrame(width)</code> (the page&apos;s frame) from <code>@nurvus/ui</code>, <code>@nurvus/ui/respawn</code> and <code>@nurvus/native</code>.</li>
+        <li><T><strong>Why 16 at the edges.</strong> A phone&apos;s screen has rounded corners and often a case round it. Content { PHONE.space } from the glass reads as cut off, and a window { PHONE.space } from the screen no longer reads as lying over the page. { PHONE.edge } is the least that keeps both clear.</T></li>
+        <li><T><strong>Why 8 in cards.</strong> A phone is about 390 wide, and inside the page the levels still nest: a card, a row in the card. { PHONE.deskSpace } at each side of each level takes the width from the words; { PHONE.space } inside a card and between two cards gives it back. A grid&apos;s two small cards are { Math.floor((390 - 2 * PHONE.frame.phone - CARD_GRID.compactGap) / 2) } wide, not { Math.floor((390 - 2 * PHONE.deskSpace - PHONE.deskSpace) / 2) }.</T></li>
+        <li><T><strong>A window is not a card.</strong> A Modal, a Sheet and a panel in one keep a desk&apos;s numbers on a phone: { PHONE.edge } inside, and their sections and fields as far apart as on a desk. A card on the page takes { PHONE.space }, and so do the rows and fields inside it.</T></li>
+        <li><T><strong>What stays.</strong> What a finger presses is still 44, so nothing is harder to hit. A control keeps its own height and the padding inside it (a button, a field), a row of controls keeps its gaps (8 between buttons, 12 in a window&apos;s footer), text keeps its sizes, and a page&apos;s sections stay 24 apart.</T></li>
+        <li><T><strong>The parts do it themselves.</strong> <a href={ href('Components', 'Panel') }>Panel</a> and StatTile take the phone&apos;s { PHONE.space } under { PHONE.below }, on the web and in React Native; <a href={ href('Components', 'Modal') }>Modal</a> and <a href={ href('Components', 'Sheet') }>Sheet</a> keep { PHONE.edge }; and <a href={ href('Foundations', 'Card grid') }>a grid of cards</a> does for a phone&apos;s two small columns and for one column under { PHONE.below } wide. For your own page, the numbers are data: <code>PHONE</code>, <code>isPhone(width)</code>, <code>phoneSpace(16, width)</code> (a card&apos;s step) and <code>pageFrame(width)</code> (the page&apos;s frame) from <code>@nurvus/ui</code>, <code>@nurvus/ui/respawn</code> and <code>@nurvus/native</code>.</T></li>
       </ul>
 
-      <h3 className="gd-h3">Big Type</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>Big Type</T></h3>
+      <p className="gd-p"><T>
         The tiers are sized for reading text. Next to a display headline (28px and up) a 4 reads as touching, so a
         headline and the line under it, still one item, are <strong>12</strong> apart. That is the only change: every
         other gap in a hero keeps its tier.
-      </p>
+      </T></p>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers">
-          <thead><tr><th>Between</th><th>Space</th><th>Why</th></tr></thead>
+          <thead><tr><th>{ tx('Between') }</th><th>{ tx('Space') }</th><th>{ tx('Why') }</th></tr></thead>
           <tbody>
             { HERO.map(([between, space, why]) => (
-              <tr key={ between }><td><strong>{ between }</strong></td><td className="gd-value">{ space }</td><td className="gd-use">{ why }</td></tr>
+              <tr key={ between }><td><strong>{ tx(between) }</strong></td><td className="gd-value">{ space }</td><td className="gd-use">{ tx(why) }</td></tr>
             )) }
           </tbody>
         </table>
       </div>
 
-      <h3 className="gd-h3">Worked Example</h3>
+      <h3 className="gd-h3"><T>Worked Example</T></h3>
       <TierDemo />
 
-      <h3 className="gd-h3">What the Rules Turned Up</h3>
+      <h3 className="gd-h3"><T>What the Rules Turned Up</T></h3>
       <div className="dx-table-scroll gd-tiers-box">
         <table className="gd-tiers gd-findings">
-          <thead><tr><th>Where</th><th>Found</th><th>Now</th></tr></thead>
+          <thead><tr><th>{ tx('Where') }</th><th>{ tx('Found') }</th><th>{ tx('Now') }</th></tr></thead>
           <tbody>
             { FINDINGS.map(([where, found, now]) => (
-              <tr key={ where }><td><strong>{ where }</strong></td><td className="gd-use">{ found }</td><td className="gd-use">{ now }</td></tr>
+              <tr key={ where }><td><strong>{ tx(where) }</strong></td><td className="gd-use">{ tx(found) }</td><td className="gd-use">{ tx(now) }</td></tr>
             )) }
           </tbody>
         </table>
       </div>
-      <p className="gd-note">
+      <p className="gd-note"><T>
         Every component part&apos;s height, padding, gap and corners, measured from the components as this site draws
         them, with each number off the scale and why: <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>.
-      </p>
+      </T></p>
 
       { /* How to pick spacing: try it on a test copy, and the sandbox is a sample to try versions in. */ }
-      <h2 className="gd-h2">How to Decide Spacing</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>How to Decide Spacing</T></h2>
+      <p className="gd-p"><T>
         The steps and the rules say which spaces to try. Which one is right is decided on the page itself, by looking:
-      </p>
+      </T></p>
       <ol className="gd-list">
-        <li><strong>Try it on the real page.</strong> On a test copy, put a card of sliders over the page, one for each gap, each snapping to the steps, so every pick is on the scale. The <a href={ href('Foundations', 'Spacing') } onClick={ toSandbox }>Spacing Sandbox</a> below is one, on a sample page.</li>
-        <li><strong>Mark where you start.</strong> Each slider shows the value today (or NURVUS&apos;s default) and goes back to it in one press, so you see what a change moves.</li>
-        <li><strong>Look on a phone and on a desk.</strong> Picks that read well at 1440 can crowd a 320 or a 393 phone. Check both before you choose.</li>
-        <li><strong>Check the first screen.</strong> A line where the first screen ends shows what a reader sees before they scroll, and how far down the next section starts.</li>
-        <li><strong>Show the px.</strong> Label every gap with its size, measured on the page, so what you see is the number you write down.</li>
-        <li><strong>Write it down.</strong> Copy the picks (they are in the address, not in the browser&apos;s storage), set them in the code as <code>--space--N</code>, and say why. A pick off the scale goes in <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>, under Off the Scale, and Why, with its reason.</li>
+        <li><T><strong>Try it on the real page.</strong> On a test copy, put a card of sliders over the page, one for each gap, each snapping to the steps, so every pick is on the scale. The <a href={ href('Foundations', 'Spacing') } onClick={ toSandbox }>Spacing Sandbox</a> below is one, on a sample page.</T></li>
+        <li><T><strong>Mark where you start.</strong> Each slider shows the value today (or NURVUS&apos;s default) and goes back to it in one press, so you see what a change moves.</T></li>
+        <li><T><strong>Look on a phone and on a desk.</strong> Picks that read well at 1440 can crowd a 320 or a 393 phone. Check both before you choose.</T></li>
+        <li><T><strong>Check the first screen.</strong> A line where the first screen ends shows what a reader sees before they scroll, and how far down the next section starts.</T></li>
+        <li><T><strong>Show the px.</strong> Label every gap with its size, measured on the page, so what you see is the number you write down.</T></li>
+        <li><T><strong>Write it down.</strong> Copy the picks (they are in the address, not in the browser&apos;s storage), set them in the code as <code>--space--N</code>, and say why. A pick off the scale goes in <a href={ href('Foundations', 'Spacing and sizes') }>Spacing and Sizes</a>, under Off the Scale, and Why, with its reason.</T></li>
       </ol>
 
-      <h2 className="gd-h2" id="spacing-sandbox">Spacing Sandbox</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2" id="spacing-sandbox"><T>Spacing Sandbox</T></h2>
+      <p className="gd-p"><T>
         A sample page made of NURVUS parts, and a card to space it. Each slider moves one gap through the steps (the
         arrow keys move one step), and Dense, Default and Airy set them all at once. Width draws the page at a
         phone&apos;s width or a desk&apos;s, as this page is not the one you are building. Your picks stay in the
         page&apos;s address, so a reload or a shared link keeps them.
-      </p>
+      </T></p>
       <SpacingSandbox />
 
-      <h2 className="gd-h2">Corners</h2>
+      <h2 className="gd-h2"><T>Corners</T></h2>
       <div className="gd-radii">
         { RADIUS.map(({ id, use }) => (
           <figure key={ id } className="gd-radius">
             <span className="gd-shape" style={ { borderRadius: `var(--radius--${id})` } } />
-            <figcaption><code>--radius--{ id }</code><span>{ cssVar(`--radius--${id}`) }</span><span>{ use }</span></figcaption>
+            <figcaption><code>--radius--{ id }</code><span>{ cssVar(`--radius--${id}`) }</span><span>{ tx(use) }</span></figcaption>
           </figure>
         )) }
       </div>
-      <p className="gd-note">
+      <p className="gd-note"><T>
         How corners grow with a part&apos;s size, and how one nests in another (the inner corner is the outer one less
         the gap between them): <a href={ href('Foundations', 'Corners') }>Corners</a>.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Type Is the Exception</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Type Is the Exception</T></h2>
+      <p className="gd-p"><T>
         Font sizes follow a type scale, so some are off the grid (13px, for one), and that is right. Line heights are
         what land on the grid, so blocks of text still stack on it.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Heights and the Golden Ratio</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Heights and the Golden Ratio</T></h2>
+      <p className="gd-p"><T>
         A row for one line of text is that line × 1.618 at the nearest step (32 for the 20 line, 40 for the 24): how, why,
         and the grid&apos;s own ratios are on <a href={ href('Foundations', 'Proportion') }>Proportion</a>.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Using It</h2>
+      <h2 className="gd-h2"><T>Using It</T></h2>
       <Example owner="Guide" code={ CODE } mode="static" lang="text" />
-      <p className="gd-note">
+      <p className="gd-note"><T>
         <code>Layout</code>'s <code>itemSpacing</code> takes these steps too. Its old values (10, 13, 20, 30, 40) still work:
         each snaps to the nearest step (ties go down: 20 → 16, 40 → 32) with a console warning that names the step to use.
-      </p>
+      </T></p>
     </div>
   );
 }

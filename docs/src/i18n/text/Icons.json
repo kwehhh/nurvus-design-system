@@ -1,0 +1,682 @@
+{
+  "@page": "Foundations/Icons",
+  "What": {
+    "ja": "項目",
+    "tr": "Ne",
+    "ru": "Что",
+    "zh": "项目",
+    "pt": "O quê"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "Note": {
+    "ja": "備考",
+    "tr": "Not",
+    "ru": "Примечание",
+    "zh": "说明",
+    "pt": "Nota"
+  },
+  "Grid": {
+    "ja": "グリッド",
+    "tr": "Izgara",
+    "ru": "Сетка",
+    "zh": "网格",
+    "pt": "Grade"
+  },
+  "24 by 24 units": {
+    "ja": "24 × 24 ユニット",
+    "tr": "24'e 24 birim",
+    "ru": "24 на 24 единицы",
+    "zh": "24 × 24 单位",
+    "pt": "24 por 24 unidades"
+  },
+  "The viewBox of every icon.": {
+    "ja": "すべてのアイコンの viewBox。",
+    "tr": "Her simgenin viewBox'ı.",
+    "ru": "viewBox каждого значка.",
+    "zh": "每个图标的 viewBox。",
+    "pt": "O viewBox de cada ícone."
+  },
+  "Live area": {
+    "ja": "描画領域",
+    "tr": "Çizim alanı",
+    "ru": "Рабочая область",
+    "zh": "绘制区域",
+    "pt": "Área útil"
+  },
+  "20 by 20": {
+    "ja": "20 × 20",
+    "tr": "20'ye 20",
+    "ru": "20 на 20",
+    "zh": "20 × 20",
+    "pt": "20 por 20"
+  },
+  "2 units of room on every side; nothing is drawn in it.": {
+    "ja": "四辺に 2 ユニットの余白。そこには何も描きません。",
+    "tr": "Her kenarda 2 birim boşluk; içine hiçbir şey çizilmez.",
+    "ru": "По 2 единицы свободного места с каждой стороны; в нём ничего не рисуется.",
+    "zh": "每边留 2 个单位的空间；其中不绘制任何东西。",
+    "pt": "2 unidades de folga em cada lado; nada é desenhado nela."
+  },
+  "Line": {
+    "ja": "線",
+    "tr": "Çizgi",
+    "ru": "Линия",
+    "zh": "线条",
+    "pt": "Traço"
+  },
+  "2 units, round ends and corners": {
+    "ja": "2 ユニット、端と角は丸い",
+    "tr": "2 birim, yuvarlak uçlar ve köşeler",
+    "ru": "2 единицы, скруглённые концы и углы",
+    "zh": "2 个单位，圆头、圆角",
+    "pt": "2 unidades, pontas e cantos arredondados"
+  },
+  "The tab- set: 1.5 (Ionicons' own).": {
+    "ja": "tab- セット：1.5（Ionicons 本来の値）。",
+    "tr": "tab- seti: 1,5 (Ionicons'ın kendi değeri).",
+    "ru": "Набор tab-: 1,5 (как у самих Ionicons).",
+    "zh": "tab- 系列：1.5（Ionicons 自己的值）。",
+    "pt": "O conjunto tab-: 1,5 (o do próprio Ionicons)."
+  },
+  "Corners": {
+    "ja": "角",
+    "tr": "Köşeler",
+    "ru": "Углы",
+    "zh": "圆角",
+    "pt": "Cantos"
+  },
+  "radius 2": {
+    "ja": "半径 2",
+    "tr": "yarıçap 2",
+    "ru": "радиус 2",
+    "zh": "半径 2",
+    "pt": "raio 2"
+  },
+  "Circles inside an icon: radius 9.": {
+    "ja": "アイコン内の円：半径 9。",
+    "tr": "Simgenin içindeki daireler: yarıçap 9.",
+    "ru": "Окружности внутри значка: радиус 9.",
+    "zh": "图标内的圆：半径 9。",
+    "pt": "Círculos dentro de um ícone: raio 9."
+  },
+  "Keylines": {
+    "ja": "キーライン",
+    "tr": "Anahtar çizgiler",
+    "ru": "Кейлайны",
+    "zh": "关键线",
+    "pt": "Linhas-guia"
+  },
+  "circle r 10, square 18 (corners 2)": {
+    "ja": "円 r 10、正方形 18（角 2）",
+    "tr": "daire r 10, kare 18 (köşeler 2)",
+    "ru": "круг r 10, квадрат 18 (углы 2)",
+    "zh": "圆 r 10，方形 18（圆角 2）",
+    "pt": "círculo r 10, quadrado 18 (cantos 2)"
+  },
+  "So a round shape and a square one look the same size.": {
+    "ja": "丸い形と四角い形が同じ大きさに見えるようにするためです。",
+    "tr": "Böylece yuvarlak bir şekil ile kare bir şekil aynı boyutta görünür.",
+    "ru": "Чтобы круглая и квадратная формы выглядели одного размера.",
+    "zh": "这样圆形和方形看起来一样大。",
+    "pt": "Para que uma forma redonda e uma quadrada pareçam do mesmo tamanho."
+  },
+  "Sizes": {
+    "ja": "サイズ",
+    "tr": "Boyutlar",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Tamanhos"
+  },
+  "Beside words: a capital's height. Fixed: 16, 20, 24 px": {
+    "ja": "言葉の横：大文字の高さ。固定：16、20、24 px",
+    "tr": "Sözcüklerin yanında: bir büyük harfin yüksekliği. Sabit: 16, 20, 24 px",
+    "ru": "Рядом со словами: высота прописной буквы. Фиксированные: 16, 20, 24 px",
+    "zh": "文字旁：大写字母的高度。固定：16、20、24 px",
+    "pt": "Ao lado de palavras: a altura de uma maiúscula. Fixos: 16, 20, 24 px"
+  },
+  "The table below says where each goes.": {
+    "ja": "それぞれの使いどころは下の表にあります。",
+    "tr": "Her birinin nereye gittiğini aşağıdaki tablo söyler.",
+    "ru": "Где применяется каждый, сказано в таблице ниже.",
+    "zh": "下表说明各自用在哪里。",
+    "pt": "A tabela abaixo diz onde cada um vai."
+  },
+  "Color": {
+    "ja": "色",
+    "tr": "Renk",
+    "ru": "Цвет",
+    "zh": "颜色",
+    "pt": "Cor"
+  },
+  "currentColor": {
+    "ja": "currentColor",
+    "tr": "currentColor",
+    "ru": "currentColor",
+    "zh": "currentColor",
+    "pt": "currentColor"
+  },
+  "The text's color, so it follows every theme.": {
+    "ja": "テキストの色なので、どのテーマにも追従します。",
+    "tr": "Metnin rengi; böylece her temayı izler.",
+    "ru": "Цвет текста, поэтому он следует за любой темой.",
+    "zh": "文字的颜色，所以会跟随每个主题。",
+    "pt": "A cor do texto, então acompanha todos os temas."
+  },
+  "Beside a label": {
+    "ja": "ラベルの横",
+    "tr": "Bir etiketin yanında",
+    "ru": "Рядом с надписью",
+    "zh": "标签旁",
+    "pt": "Ao lado de um rótulo"
+  },
+  "8 apart in a Button, 4 in running text": {
+    "ja": "Button では 8、本文では 4 離す",
+    "tr": "Button'da 8, akan metinde 4 aralıkla",
+    "ru": "На расстоянии 8 в Button, 4 в основном тексте",
+    "zh": "在 Button 中相距 8，在正文中相距 4",
+    "pt": "8 de distância em um Button, 4 em texto corrido"
+  },
+  "A Button's icon prop sets both the size and the gap.": {
+    "ja": "Button の icon プロパティがサイズと間隔の両方を決めます。",
+    "tr": "Button'ın icon prop'u hem boyutu hem aralığı ayarlar.",
+    "ru": "Проп icon у Button задаёт и размер, и промежуток.",
+    "zh": "Button 的 icon 属性同时设定尺寸和间距。",
+    "pt": "A prop icon do Button define o tamanho e o espaço."
+  },
+  "To the finger": {
+    "ja": "指に対して",
+    "tr": "Parmak için",
+    "ru": "Для пальца",
+    "zh": "对手指而言",
+    "pt": "Para o dedo"
+  },
+  "44 by 44": {
+    "ja": "44 × 44",
+    "tr": "44'e 44",
+    "ru": "44 на 44",
+    "zh": "44 × 44",
+    "pt": "44 por 44"
+  },
+  "An icon button is at least 32 drawn (20 icon), and reaches 44 on a touch screen.": {
+    "ja": "アイコンボタンは描画上は最小 32（アイコンは 20）で、タッチスクリーンでは 44 まで届きます。",
+    "tr": "Bir simge düğmesi en az 32 çizilir (simge 20) ve dokunmatik ekranda 44'e ulaşır.",
+    "ru": "Кнопка со значком рисуется размером не меньше 32 (значок 20), а на сенсорном экране достигает 44.",
+    "zh": "图标按钮绘制出来至少为 32（图标 20），在触摸屏上达到 44。",
+    "pt": "Um botão de ícone tem pelo menos 32 desenhados (ícone de 20) e chega a 44 em uma tela de toque."
+  },
+  "Size": {
+    "ja": "サイズ",
+    "tr": "Boyut",
+    "ru": "Размер",
+    "zh": "尺寸",
+    "pt": "Tamanho"
+  },
+  "Where": {
+    "ja": "場所",
+    "tr": "Nerede",
+    "ru": "Где",
+    "zh": "位置",
+    "pt": "Onde"
+  },
+  "Example": {
+    "ja": "例",
+    "tr": "Örnek",
+    "ru": "Пример",
+    "zh": "示例",
+    "pt": "Exemplo"
+  },
+  "Cap height": {
+    "ja": "キャップハイト",
+    "tr": "Büyük harf yüksekliği",
+    "ru": "Высота прописных",
+    "zh": "大写字母高度",
+    "pt": "Altura das maiúsculas"
+  },
+  "Find an icon": {
+    "ja": "アイコンを探す",
+    "tr": "Simge bul",
+    "ru": "Найти значок",
+    "zh": "查找图标",
+    "pt": "Encontrar um ícone"
+  },
+  "Icon size": {
+    "ja": "アイコンのサイズ",
+    "tr": "Simge boyutu",
+    "ru": "Размер значка",
+    "zh": "图标尺寸",
+    "pt": "Tamanho do ícone"
+  },
+  "copy": {
+    "ja": "コピー",
+    "tr": "kopyala",
+    "ru": "скопировать",
+    "zh": "复制",
+    "pt": "copiar"
+  },
+  "115 icons on one grid, in the text's color. All but six are drawn for NURVUS, at one line weight. The six are the tab bar's, from Ionicons (MIT), at their own lighter line.": {
+    "ja": "1 つのグリッドに 115 個のアイコン、色はテキストの色です。6 個を除いてすべて NURVUS のために、同じ線の太さで描かれています。その 6 個はタブバー用で、Ionicons（MIT）のもの。独自のやや細い線です。",
+    "tr": "Tek bir ızgarada, metnin renginde 115 simge. Altısı dışında hepsi NURVUS için, tek bir çizgi kalınlığında çizildi. O altısı sekme çubuğunundur; Ionicons'tan (MIT) gelir ve kendi daha ince çizgileriyle çizilir.",
+    "ru": "115 значков на одной сетке, в цвете текста. Все, кроме шести, нарисованы для NURVUS, с одной толщиной линии. Эти шесть — значки панели вкладок из Ionicons (MIT), со своей, более тонкой линией.",
+    "zh": "115 个图标，同一个网格，使用文字的颜色。除六个之外都是为 NURVUS 绘制的，线条粗细一致。那六个是标签栏的图标，来自 Ionicons（MIT），使用它们自己更细的线条。",
+    "pt": "115 ícones em uma só grade, na cor do texto. Todos, menos seis, foram desenhados para o NURVUS, com um único peso de traço. Os seis são os da barra de abas, do Ionicons (MIT), com seu próprio traço mais leve."
+  },
+  "Dimensions": {
+    "ja": "寸法",
+    "tr": "Ebatlar",
+    "ru": "Параметры",
+    "zh": "规格",
+    "pt": "Dimensões"
+  },
+  "Sized by Its Words": {
+    "ja": "言葉に合わせたサイズ",
+    "tr": "Sözcüklerine Göre Boyut",
+    "ru": "Размер по словам рядом",
+    "zh": "尺寸跟随文字",
+    "pt": "Dimensionado pelas Palavras"
+  },
+  "An icon with no <1>size</1> fits the words beside it: its drawing runs from the baseline to the top of a capital letter, so it is never taller than its words. A capital is 0.7275 of the text size in the sans typeface, and the drawing is 20 of the grid's 24, so the icon's box is 0.873em: 12.2 pixels beside 14px text (10.2 drawn), 14 beside 16px (11.6 drawn). A box as tall as the text size made the icon stand over the capitals and look bigger than its words. When someone makes their text bigger, the icons grow with it. It takes the text's color too (<2>currentColor</2>), so it follows every theme. The gap to the words is a word space in running text, and 4 in a row that sets its own gap.": {
+    "ja": "<1>size</1> を指定しないアイコンは、横の言葉に合わせます。描画はベースラインから大文字の上端までなので、言葉より背が高くなることはありません。サンセリフ書体では大文字はテキストサイズの 0.7275 で、描画はグリッド 24 のうち 20 なので、アイコンのボックスは 0.873em です。14px のテキストの横では 12.2 ピクセル（描画は 10.2）、16px の横では 14（描画は 11.6）。ボックスをテキストサイズと同じ高さにすると、アイコンが大文字より上に出て、言葉より大きく見えていました。誰かが文字を大きくすると、アイコンも一緒に大きくなります。色もテキストの色（<2>currentColor</2>）を使うので、どのテーマにも追従します。言葉との間隔は、本文では単語間スペース 1 つ、独自の間隔を持つ行では 4 です。",
+    "tr": "<1>size</1> verilmemiş bir simge yanındaki sözcüklere uyar: çizimi taban çizgisinden bir büyük harfin tepesine kadar uzanır, bu yüzden asla sözcüklerinden uzun olmaz. Sans yazı tipinde bir büyük harf metin boyutunun 0,7275'idir ve çizim ızgaranın 24'ünün 20'sidir; dolayısıyla simgenin kutusu 0,873em'dir: 14px metnin yanında 12,2 piksel (çizilen 10,2), 16px'in yanında 14 (çizilen 11,6). Metin boyutu kadar yüksek bir kutu, simgenin büyük harflerin üstüne taşmasına ve sözcüklerinden büyük görünmesine yol açıyordu. Biri metnini büyüttüğünde simgeler de onunla büyür. Metnin rengini de alır (<2>currentColor</2>), böylece her temayı izler. Sözcüklerle arasındaki boşluk akan metinde bir sözcük boşluğu, kendi aralığını belirleyen bir satırda 4'tür.",
+    "ru": "Значок без <1>size</1> подстраивается под слова рядом: его рисунок идёт от базовой линии до верха прописной буквы, поэтому он никогда не выше своих слов. Прописная буква составляет 0,7275 размера текста в гарнитуре без засечек, а рисунок занимает 20 из 24 единиц сетки, поэтому рамка значка равна 0,873em: 12,2 пикселя рядом с текстом 14px (рисунок 10,2), 14 рядом с 16px (рисунок 11,6). При рамке высотой с размер текста значок выступал над прописными и выглядел крупнее своих слов. Когда человек увеличивает текст, значки растут вместе с ним. Значок берёт и цвет текста (<2>currentColor</2>), поэтому следует за любой темой. Промежуток до слов — пробел между словами в основном тексте и 4 в строке, которая задаёт собственный промежуток.",
+    "zh": "没有 <1>size</1> 的图标会适应旁边的文字：它的图形从基线画到大写字母的顶部，所以永远不会比文字高。在无衬线字体中，大写字母高度是字号的 0.7275，图形占网格 24 中的 20，所以图标的框是 0.873em：在 14px 文字旁为 12.2 像素（图形 10.2），在 16px 旁为 14（图形 11.6）。与字号一样高的框曾让图标高出大写字母，看起来比文字大。当有人把文字调大时，图标也随之变大。它还采用文字的颜色（<2>currentColor</2>），所以会跟随每个主题。与文字的间距，在正文中是一个词间空格，在自行设定间距的行中是 4。",
+    "pt": "Um ícone sem <1>size</1> se ajusta às palavras ao lado: seu desenho vai da linha de base ao topo de uma letra maiúscula, então nunca é mais alto que suas palavras. Uma maiúscula tem 0,7275 do tamanho do texto na fonte sem serifa, e o desenho ocupa 20 dos 24 da grade, então a caixa do ícone tem 0,873em: 12,2 pixels ao lado de texto de 14px (10,2 desenhados), 14 ao lado de 16px (11,6 desenhados). Uma caixa da altura do tamanho do texto fazia o ícone passar das maiúsculas e parecer maior que suas palavras. Quando alguém aumenta o texto, os ícones crescem junto. Ele também usa a cor do texto (<2>currentColor</2>), então acompanha todos os temas. O espaço até as palavras é um espaço entre palavras em texto corrido, e 4 em uma linha que define seu próprio espaço."
+  },
+  "An icon on its own (in a button with no words) takes a fixed size from the table below. Give it a<1>label</1> then, so screen readers can say what it does. <2>size=\"1em\"</2> still draws a box as tall as the text size, for a mark that is not beside words.": {
+    "ja": "単独のアイコン（言葉のないボタンの中）は、下の表の固定サイズを使います。その場合は <1>label</1> を付けて、スクリーンリーダーが何をするものか読み上げられるようにします。<2>size=\"1em\"</2> を指定すると、これまでどおりテキストサイズと同じ高さのボックスで描かれます。言葉の横にないマーク用です。",
+    "tr": "Tek başına bir simge (sözcüksüz bir düğmede) aşağıdaki tablodan sabit bir boyut alır. O zaman ona bir <1>label</1> verin ki ekran okuyucular ne yaptığını söyleyebilsin. <2>size=\"1em\"</2> yine metin boyutu kadar yüksek bir kutu çizer; sözcüklerin yanında olmayan bir işaret içindir.",
+    "ru": "Значок сам по себе (в кнопке без слов) берёт фиксированный размер из таблицы ниже. Тогда задайте ему <1>label</1>, чтобы программы чтения с экрана могли сказать, что он делает. <2>size=\"1em\"</2> по-прежнему рисует рамку высотой с размер текста — для знака, который стоит не рядом со словами.",
+    "zh": "单独的图标（在没有文字的按钮里）采用下表中的固定尺寸。这时请给它一个 <1>label</1>，让屏幕阅读器能说出它的作用。<2>size=\"1em\"</2> 仍会绘制与字号等高的框，用于不在文字旁的标记。",
+    "pt": "Um ícone sozinho (em um botão sem palavras) usa um tamanho fixo da tabela abaixo. Nesse caso, dê a ele um <1>label</1>, para que os leitores de tela possam dizer o que ele faz. <2>size=\"1em\"</2> ainda desenha uma caixa da altura do tamanho do texto, para uma marca que não está ao lado de palavras."
+  },
+  "One size beside words and three fixed ones, so icons side by side always match:": {
+    "ja": "言葉の横用のサイズが 1 つと、固定サイズが 3 つ。並んだアイコンが必ず揃うようにするためです：",
+    "tr": "Sözcüklerin yanında tek bir boyut ve üç sabit boyut; böylece yan yana duran simgeler her zaman uyuşur:",
+    "ru": "Один размер рядом со словами и три фиксированных, чтобы значки рядом всегда совпадали:",
+    "zh": "文字旁一种尺寸，另有三种固定尺寸，这样并排的图标总能一致：",
+    "pt": "Um tamanho ao lado de palavras e três fixos, para que ícones lado a lado sempre combinem:"
+  },
+  "Beside words (no <1>size</1>): drawn as tall as a capital, standing on the baseline; it follows the text, and grows when people enlarge it.": {
+    "ja": "言葉の横（<1>size</1> なし）：大文字と同じ高さで、ベースラインの上に立つように描かれます。テキストに追従し、文字を拡大すると一緒に大きくなります。",
+    "tr": "Sözcüklerin yanında (<1>size</1> yok): bir büyük harf kadar yüksek, taban çizgisinin üzerinde durarak çizilir; metni izler ve insanlar metni büyüttüğünde büyür.",
+    "ru": "Рядом со словами (без <1>size</1>): рисуется высотой с прописную букву и стоит на базовой линии; следует за текстом и растёт, когда его увеличивают.",
+    "zh": "文字旁（不设 <1>size</1>）：画得与大写字母一样高，立在基线上；它跟随文字，在人们放大文字时一起变大。",
+    "pt": "Ao lado de palavras (sem <1>size</1>): desenhado na altura de uma maiúscula, apoiado na linha de base; acompanha o texto e cresce quando as pessoas o ampliam."
+  },
+  "Dense spots: table rows, tags, small buttons.": {
+    "ja": "密な場所：表の行、タグ、小さなボタン。",
+    "tr": "Sık yerler: tablo satırları, etiketler, küçük düğmeler.",
+    "ru": "Плотные места: строки таблиц, теги, маленькие кнопки.",
+    "zh": "密集的位置：表格行、标签、小按钮。",
+    "pt": "Lugares densos: linhas de tabela, tags, botões pequenos."
+  },
+  "Icon buttons and the header: a 20px icon in a 32 by 32 button. The sidebar button, the theme button and GitHub are all 20.": {
+    "ja": "アイコンボタンとヘッダー：32 × 32 のボタンに 20px のアイコン。サイドバーのボタン、テーマのボタン、GitHub はすべて 20 です。",
+    "tr": "Simge düğmeleri ve üst bilgi: 32'ye 32'lik bir düğmede 20px'lik simge. Kenar çubuğu düğmesi, tema düğmesi ve GitHub'ın hepsi 20'dir.",
+    "ru": "Кнопки со значком и шапка: значок 20px в кнопке 32 на 32. Кнопка боковой панели, кнопка темы и GitHub — все по 20.",
+    "zh": "图标按钮和页头：32 × 32 的按钮里放 20px 的图标。侧边栏按钮、主题按钮和 GitHub 都是 20。",
+    "pt": "Botões de ícone e o cabeçalho: um ícone de 20px em um botão de 32 por 32. O botão da barra lateral, o botão de tema e o GitHub têm todos 20."
+  },
+  "Standing alone, larger: a tab bar or a sidebar (the <1>tab-</1> set), empty states, feature lists.": {
+    "ja": "単独で、より大きく：タブバーやサイドバー（<1>tab-</1> セット）、空の状態、機能の一覧。",
+    "tr": "Tek başına, daha büyük: bir sekme çubuğu ya da kenar çubuğu (<1>tab-</1> seti), boş durumlar, özellik listeleri.",
+    "ru": "Сам по себе, крупнее: панель вкладок или боковая панель (набор <1>tab-</1>), пустые состояния, списки возможностей.",
+    "zh": "单独出现、更大：标签栏或侧边栏（<1>tab-</1> 系列）、空状态、功能列表。",
+    "pt": "Sozinho, maior: uma barra de abas ou uma barra lateral (o conjunto <1>tab-</1>), estados vazios, listas de recursos."
+  },
+  "Other people's marks (the GitHub logo) are drawn inside the same 20-unit live area as ours (the 24-unit grid less its 2-unit margin), so a 20px GitHub mark looks as big as a 20px icon beside it, not bigger.": {
+    "ja": "他者のマーク（GitHub のロゴ）は、私たちのアイコンと同じ 20 ユニットの描画領域（24 ユニットのグリッドから 2 ユニットの余白を引いたもの）の中に描かれます。そのため、20px の GitHub マークは横の 20px のアイコンと同じ大きさに見え、それより大きくは見えません。",
+    "tr": "Başkalarının işaretleri (GitHub logosu), bizimkilerle aynı 20 birimlik çizim alanının içine çizilir (24 birimlik ızgaradan 2 birimlik kenar payı çıkarılınca); böylece 20px'lik bir GitHub işareti yanındaki 20px'lik simge kadar büyük görünür, daha büyük değil.",
+    "ru": "Чужие знаки (логотип GitHub) рисуются в той же рабочей области в 20 единиц, что и наши (сетка в 24 единицы за вычетом поля в 2 единицы), поэтому знак GitHub 20px выглядит таким же по величине, как значок 20px рядом, а не крупнее.",
+    "zh": "他人的标记（GitHub 徽标）绘制在与我们的图标相同的 20 单位绘制区域内（24 单位的网格减去 2 单位的边距），所以 20px 的 GitHub 标记看起来与旁边 20px 的图标一样大，而不是更大。",
+    "pt": "As marcas de outros (o logo do GitHub) são desenhadas dentro da mesma área útil de 20 unidades que as nossas (a grade de 24 unidades menos sua margem de 2 unidades), então uma marca do GitHub de 20px parece tão grande quanto um ícone de 20px ao lado, não maior."
+  },
+  "In a Button": {
+    "ja": "Button の中で",
+    "tr": "Bir Button'da",
+    "ru": "В Button",
+    "zh": "在 Button 中",
+    "pt": "Em um Button"
+  },
+  "Use the Button's <1>icon</1> prop: it sizes the icon to the button and puts it 8 before the label. Beside a label the icon is as tall as the label's capitals, with a 1.5px line; alone it is 20px (16px on mini) with the set's own line (A Button's Icon, Measured, below). An action that adds leads with <2>add</2>.": {
+    "ja": "Button の <1>icon</1> プロパティを使います。アイコンをボタンに合わせたサイズにし、ラベルの 8 手前に置きます。ラベルの横では、アイコンはラベルの大文字と同じ高さで、線は 1.5px。単独では 20px（mini では 16px）で、線はセット本来のものです（下の「Button のアイコンを測る」）。追加するアクションは <2>add</2> を先頭に置きます。",
+    "tr": "Button'ın <1>icon</1> prop'unu kullanın: simgeyi düğmeye göre boyutlandırır ve etiketin 8 önüne koyar. Bir etiketin yanında simge, etiketin büyük harfleri kadar yüksektir ve çizgisi 1,5px'tir; tek başına 20px'tir (mini'de 16px) ve setin kendi çizgisini kullanır (aşağıda, Bir Button'ın Simgesi, Ölçülmüş). Ekleme yapan bir eylem <2>add</2> ile başlar.",
+    "ru": "Используйте проп <1>icon</1> у Button: он подгоняет размер значка под кнопку и ставит его за 8 перед надписью. Рядом с надписью значок имеет высоту её прописных букв и линию 1,5px; один он равен 20px (16px в mini) с собственной линией набора (см. ниже «Значок в Button: измерения»). Действие, которое что-то добавляет, начинается с <2>add</2>.",
+    "zh": "使用 Button 的 <1>icon</1> 属性：它按按钮调整图标尺寸，并把图标放在标签前 8 处。在标签旁，图标与标签的大写字母等高，线条为 1.5px；单独时为 20px（mini 为 16px），使用图标集自己的线条（见下文“Button 的图标：实测”）。表示添加的操作以 <2>add</2> 开头。",
+    "pt": "Use a prop <1>icon</1> do Button: ela dimensiona o ícone para o botão e o coloca 8 antes do rótulo. Ao lado de um rótulo, o ícone tem a altura das maiúsculas do rótulo, com traço de 1,5px; sozinho, tem 20px (16px no mini) com o traço do próprio conjunto (O Ícone de um Button, Medido, abaixo). Uma ação que adiciona começa com <2>add</2>."
+  },
+  "With a Count": {
+    "ja": "件数付き",
+    "tr": "Bir Sayıyla",
+    "ru": "Со счётчиком",
+    "zh": "带计数",
+    "pt": "Com uma Contagem"
+  },
+  "A <1>Badge</1> pinned to an icon says how many are waiting: centered on its top-right corner, ringed in the page's color, hidden at 0. Give it a <2>label</2>, so a screen reader hears \"2 unread messages\", not \"2\".": {
+    "ja": "アイコンに留めた <1>Badge</1> は、待っているものの数を示します。右上の角を中心に置かれ、ページの色で縁取られ、0 のときは隠れます。<2>label</2> を付けて、スクリーンリーダーが「2」ではなく「2 unread messages」と読み上げるようにします。",
+    "tr": "Bir simgeye iliştirilmiş <1>Badge</1>, kaç tanesinin beklediğini söyler: sağ üst köşesine ortalanır, sayfanın rengiyle çevrelenir, 0'da gizlenir. Ona bir <2>label</2> verin ki ekran okuyucu \"2\" değil, \"2 unread messages\" duysun.",
+    "ru": "<1>Badge</1>, прикреплённый к значку, говорит, сколько элементов ждут: по центру его правого верхнего угла, с обводкой цветом страницы, скрыт при 0. Задайте ему <2>label</2>, чтобы программа чтения с экрана произносила «2 unread messages», а не «2».",
+    "zh": "固定在图标上的 <1>Badge</1> 表示有多少项在等待：以图标的右上角为中心，带页面颜色的描边，为 0 时隐藏。请给它一个 <2>label</2>，让屏幕阅读器读出“2 unread messages”，而不是“2”。",
+    "pt": "Um <1>Badge</1> preso a um ícone diz quantos estão esperando: centralizado no canto superior direito, contornado na cor da página, oculto em 0. Dê a ele um <2>label</2>, para que um leitor de tela ouça \"2 unread messages\", não \"2\"."
+  },
+  "The Grid": {
+    "ja": "グリッド",
+    "tr": "Izgara",
+    "ru": "Сетка",
+    "zh": "网格",
+    "pt": "A Grade"
+  },
+  "The layers icon on the 24-unit grid": {
+    "ja": "24 ユニットのグリッド上の layers アイコン",
+    "tr": "24 birimlik ızgarada layers simgesi",
+    "ru": "Значок layers на сетке в 24 единицы",
+    "zh": "24 单位网格上的 layers 图标",
+    "pt": "O ícone layers na grade de 24 unidades"
+  },
+  "<1>24 by 24 units</1>, with 2 units of room on every side: the live area is 20 by 20 (pink).": {
+    "ja": "<1>24 × 24 ユニット</1>で、四辺に 2 ユニットの余白があります。描画領域は 20 × 20（ピンク）です。",
+    "tr": "<1>24'e 24 birim</1>, her kenarda 2 birim boşlukla: çizim alanı 20'ye 20'dir (pembe).",
+    "ru": "<1>24 на 24 единицы</1>, по 2 единицы свободного места с каждой стороны: рабочая область — 20 на 20 (розовая).",
+    "zh": "<1>24 × 24 单位</1>，每边留 2 个单位的空间：绘制区域为 20 × 20（粉色）。",
+    "pt": "<1>24 por 24 unidades</1>, com 2 unidades de folga em cada lado: a área útil é de 20 por 20 (rosa)."
+  },
+  "<1>Lines 2 units wide</1>, round ends and corners. Beside 16px text a line is 1.2 pixels, at a fixed 16 it is 1.3.": {
+    "ja": "<1>線の幅は 2 ユニット</1>で、端と角は丸くします。16px のテキストの横では線は 1.2 ピクセル、固定の 16 では 1.3 です。",
+    "tr": "<1>2 birim genişliğinde çizgiler</1>, yuvarlak uçlar ve köşeler. 16px metnin yanında bir çizgi 1,2 pikseldir, sabit 16'da 1,3'tür.",
+    "ru": "<1>Линии шириной 2 единицы</1>, скруглённые концы и углы. Рядом с текстом 16px линия равна 1,2 пикселя, при фиксированном размере 16 — 1,3.",
+    "zh": "<1>线条宽 2 个单位</1>，圆头、圆角。在 16px 文字旁，线条为 1.2 像素；固定 16 时为 1.3。",
+    "pt": "<1>Traços com 2 unidades de largura</1>, pontas e cantos arredondados. Ao lado de texto de 16px, um traço tem 1,2 pixel; no tamanho fixo de 16, tem 1,3."
+  },
+  "<1>Keylines</1> keep different shapes the same visual size: a circle of radius 10, a square of 18 with corners of 2.": {
+    "ja": "<1>キーライン</1>は、異なる形を見た目で同じ大きさに保ちます：半径 10 の円、角 2 の 18 の正方形。",
+    "tr": "<1>Anahtar çizgiler</1> farklı şekilleri aynı görsel boyutta tutar: yarıçapı 10 olan bir daire, köşeleri 2 olan 18'lik bir kare.",
+    "ru": "<1>Кейлайны</1> сохраняют одинаковый видимый размер разных форм: круг радиусом 10, квадрат 18 с углами 2.",
+    "zh": "<1>关键线</1>让不同的形状保持相同的视觉大小：半径 10 的圆、圆角 2 的 18 方形。",
+    "pt": "<1>Linhas-guia</1> mantêm formas diferentes com o mesmo tamanho visual: um círculo de raio 10, um quadrado de 18 com cantos de 2."
+  },
+  "<1>Corners</1> of radius 2; circles inside icons have radius 9.": {
+    "ja": "<1>角</1>の半径は 2。アイコン内の円の半径は 9 です。",
+    "tr": "<1>Köşeler</1> 2 yarıçaplıdır; simgelerin içindeki dairelerin yarıçapı 9'dur.",
+    "ru": "<1>Углы</1> радиусом 2; окружности внутри значков имеют радиус 9.",
+    "zh": "<1>圆角</1>半径为 2；图标内的圆半径为 9。",
+    "pt": "<1>Cantos</1> de raio 2; círculos dentro dos ícones têm raio 9."
+  },
+  "Shapes are lines, not fills, so every icon has the same weight beside text.": {
+    "ja": "形は塗りではなく線で描くので、どのアイコンもテキストの横で同じ重さになります。",
+    "tr": "Şekiller dolgu değil çizgidir; böylece her simge metnin yanında aynı ağırlıkta görünür.",
+    "ru": "Формы — это линии, а не заливки, поэтому каждый значок весит рядом с текстом одинаково.",
+    "zh": "形状是线条而非填充，所以每个图标在文字旁的分量相同。",
+    "pt": "As formas são traços, não preenchimentos, então todo ícone tem o mesmo peso ao lado do texto."
+  },
+  "Every Icon": {
+    "ja": "すべてのアイコン",
+    "tr": "Tüm Simgeler",
+    "ru": "Все значки",
+    "zh": "全部图标",
+    "pt": "Todos os Ícones"
+  },
+  "Click an icon to copy its code.": {
+    "ja": "アイコンをクリックすると、そのコードをコピーします。",
+    "tr": "Kodunu kopyalamak için bir simgeye tıklayın.",
+    "ru": "Нажмите на значок, чтобы скопировать его код.",
+    "zh": "点击图标即可复制其代码。",
+    "pt": "Clique em um ícone para copiar o código dele."
+  },
+  "Navigation": {
+    "ja": "ナビゲーション",
+    "tr": "Gezinme",
+    "ru": "Навигация",
+    "zh": "导航",
+    "pt": "Navegação"
+  },
+  "Actions": {
+    "ja": "アクション",
+    "tr": "Eylemler",
+    "ru": "Действия",
+    "zh": "操作",
+    "pt": "Ações"
+  },
+  "Status": {
+    "ja": "ステータス",
+    "tr": "Durum",
+    "ru": "Статус",
+    "zh": "状态",
+    "pt": "Status"
+  },
+  "People and Time": {
+    "ja": "人と時間",
+    "tr": "Kişiler ve Zaman",
+    "ru": "Люди и время",
+    "zh": "人物与时间",
+    "pt": "Pessoas e Tempo"
+  },
+  "Talk and Capture": {
+    "ja": "会話と撮影",
+    "tr": "Konuşma ve Kayıt",
+    "ru": "Общение и съёмка",
+    "zh": "交流与拍摄",
+    "pt": "Conversa e Captura"
+  },
+  "Work and Places": {
+    "ja": "仕事と場所",
+    "tr": "İş ve Yerler",
+    "ru": "Работа и места",
+    "zh": "工作与场所",
+    "pt": "Trabalho e Lugares"
+  },
+  "Things": {
+    "ja": "もの",
+    "tr": "Nesneler",
+    "ru": "Объекты",
+    "zh": "物件",
+    "pt": "Coisas"
+  },
+  "Theme and Code": {
+    "ja": "テーマとコード",
+    "tr": "Tema ve Kod",
+    "ru": "Тема и код",
+    "zh": "主题与代码",
+    "pt": "Tema e Código"
+  },
+  "Tab Bar (Ionicons)": {
+    "ja": "タブバー（Ionicons）",
+    "tr": "Sekme Çubuğu (Ionicons)",
+    "ru": "Панель вкладок (Ionicons)",
+    "zh": "标签栏（Ionicons）",
+    "pt": "Barra de Abas (Ionicons)"
+  },
+  "The Tab Bar's Icons": {
+    "ja": "タブバーのアイコン",
+    "tr": "Sekme Çubuğunun Simgeleri",
+    "ru": "Значки панели вкладок",
+    "zh": "标签栏的图标",
+    "pt": "Os Ícones da Barra de Abas"
+  },
+  "The six <1>tab-</1> icons are Ionicons' outline icons (version 7.2.2, MIT License, © Ionic), moved onto this grid by scaling alone, so they draw exactly as Ionicons does. Their line is 1.5 units, Ionicons' own, not 2: at the bottom of a phone, five icons in a row read cleaner a little lighter. Use them in a tab bar; inside a page, use the drawn ones (<2>calendar</2>, <3>settings</3>, <4>chats</4>…). The licence is at the end of <5>src/icons.ts</5>.": {
+    "ja": "6 個の <1>tab-</1> アイコンは Ionicons のアウトラインアイコン（バージョン 7.2.2、MIT License、© Ionic）で、拡大縮小だけでこのグリッドに移したため、Ionicons とまったく同じに描かれます。線は 2 ではなく Ionicons 本来の 1.5 ユニットです。スマートフォンの下端に 5 個のアイコンが並ぶときは、少し細いほうがすっきり読めます。タブバーではこれらを使い、ページの中では描き下ろしのもの（<2>calendar</2>、<3>settings</3>、<4>chats</4>…）を使います。ライセンスは <5>src/icons.ts</5> の末尾にあります。",
+    "tr": "Altı <1>tab-</1> simgesi, Ionicons'ın dış çizgili simgeleridir (sürüm 7.2.2, MIT License, © Ionic); bu ızgaraya yalnızca ölçeklenerek taşındılar, bu yüzden tam Ionicons'taki gibi çizilirler. Çizgileri 2 değil, Ionicons'ın kendi değeri olan 1,5 birimdir: bir telefonun altında, yan yana beş simge biraz daha ince olduğunda daha temiz okunur. Onları bir sekme çubuğunda kullanın; sayfanın içinde çizilmiş olanları kullanın (<2>calendar</2>, <3>settings</3>, <4>chats</4>…). Lisans <5>src/icons.ts</5> dosyasının sonundadır.",
+    "ru": "Шесть значков <1>tab-</1> — это контурные значки Ionicons (версия 7.2.2, MIT License, © Ionic), перенесённые на эту сетку одним лишь масштабированием, поэтому они рисуются точно так же, как в Ionicons. Их линия — 1,5 единицы, как у самих Ionicons, а не 2: внизу телефона пять значков в ряд читаются чище, когда они чуть легче. Используйте их в панели вкладок; внутри страницы используйте нарисованные (<2>calendar</2>, <3>settings</3>, <4>chats</4>…). Лицензия находится в конце <5>src/icons.ts</5>.",
+    "zh": "六个 <1>tab-</1> 图标是 Ionicons 的线框图标（版本 7.2.2，MIT License，© Ionic），仅通过缩放移到这个网格上，所以画出来与 Ionicons 完全一样。它们的线条是 1.5 个单位，即 Ionicons 自己的值，而不是 2：在手机底部，一排五个图标稍细一些会更清爽。在标签栏中使用它们；在页面内使用自绘的图标（<2>calendar</2>、<3>settings</3>、<4>chats</4>…）。许可证在 <5>src/icons.ts</5> 的末尾。",
+    "pt": "Os seis ícones <1>tab-</1> são os ícones de contorno do Ionicons (versão 7.2.2, MIT License, © Ionic), trazidos para esta grade apenas por escala, então são desenhados exatamente como no Ionicons. O traço deles é de 1,5 unidade, o do próprio Ionicons, não 2: na parte de baixo de um celular, cinco ícones em fila ficam mais limpos um pouco mais leves. Use-os em uma barra de abas; dentro de uma página, use os desenhados (<2>calendar</2>, <3>settings</3>, <4>chats</4>…). A licença está no fim de <5>src/icons.ts</5>."
+  },
+  "Using Them": {
+    "ja": "使い方",
+    "tr": "Kullanımı",
+    "ru": "Как использовать",
+    "zh": "如何使用",
+    "pt": "Como Usar"
+  },
+  "The props: <1>Icon</1>. The names are typed (<2>IconName</2>), so an editor lists them and catches a typo.": {
+    "ja": "プロパティ：<1>Icon</1>。名前には型（<2>IconName</2>）があるので、エディターが一覧を出し、打ち間違いを見つけます。",
+    "tr": "Prop'lar: <1>Icon</1>. Adlar tiplidir (<2>IconName</2>), böylece bir editör onları listeler ve yazım hatasını yakalar.",
+    "ru": "Пропы: <1>Icon</1>. Имена типизированы (<2>IconName</2>), поэтому редактор показывает их список и ловит опечатку.",
+    "zh": "属性：<1>Icon</1>。名称带有类型（<2>IconName</2>），所以编辑器会列出它们并发现拼写错误。",
+    "pt": "As props: <1>Icon</1>. Os nomes são tipados (<2>IconName</2>), então um editor os lista e pega um erro de digitação."
+  },
+  "Measurements": {
+    "ja": "寸法",
+    "tr": "Ölçüler",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Medidas"
+  },
+  "Show px": {
+    "ja": "px を表示",
+    "tr": "px Göster",
+    "ru": "Показать px",
+    "zh": "显示 px",
+    "pt": "Mostrar px"
+  },
+  "Line weight": {
+    "ja": "線の太さ",
+    "tr": "Çizgi kalınlığı",
+    "ru": "Толщина линии",
+    "zh": "线条粗细",
+    "pt": "Peso do traço"
+  },
+  "Set's own": {
+    "ja": "セット本来",
+    "tr": "Setin kendisi",
+    "ru": "Как в наборе",
+    "zh": "图标集自带",
+    "pt": "Do conjunto"
+  },
+  "Before: a 1em box": {
+    "ja": "以前：1em のボックス",
+    "tr": "Önce: 1em'lik kutu",
+    "ru": "Раньше: рамка 1em",
+    "zh": "之前：1em 的框",
+    "pt": "Antes: uma caixa de 1em"
+  },
+  "The box is as tall as the text size, so the drawing (20 of 24) stands taller than a capital letter.": {
+    "ja": "ボックスがテキストサイズと同じ高さなので、描画（24 のうち 20）は大文字より背が高くなります。",
+    "tr": "Kutu metin boyutu kadar yüksektir, bu yüzden çizim (24'ün 20'si) bir büyük harften daha uzun durur.",
+    "ru": "Рамка высотой с размер текста, поэтому рисунок (20 из 24) оказывается выше прописной буквы.",
+    "zh": "框与字号等高，所以图形（24 中的 20）比大写字母高。",
+    "pt": "A caixa tem a altura do tamanho do texto, então o desenho (20 de 24) fica mais alto que uma letra maiúscula."
+  },
+  "Drawn to the cap height": {
+    "ja": "キャップハイトに合わせて描画",
+    "tr": "Büyük harf yüksekliğine göre çizilir",
+    "ru": "Рисунок по высоте прописных",
+    "zh": "按大写字母高度绘制",
+    "pt": "Desenhado na altura das maiúsculas"
+  },
+  "Chosen": {
+    "ja": "採用",
+    "tr": "Seçildi",
+    "ru": "Выбрано",
+    "zh": "已选用",
+    "pt": "Escolhido"
+  },
+  "The drawing runs from the baseline to the top of a capital. The box shrinks with it, so the icon sits closer to its words.": {
+    "ja": "描画はベースラインから大文字の上端までです。ボックスもそれに合わせて小さくなるので、アイコンは言葉により近くなります。",
+    "tr": "Çizim taban çizgisinden bir büyük harfin tepesine kadar uzanır. Kutu da onunla küçülür, böylece simge sözcüklerine daha yakın durur.",
+    "ru": "Рисунок идёт от базовой линии до верха прописной буквы. Рамка уменьшается вместе с ним, поэтому значок стоит ближе к своим словам.",
+    "zh": "图形从基线画到大写字母的顶部。框随之缩小，所以图标离文字更近。",
+    "pt": "O desenho vai da linha de base ao topo de uma maiúscula. A caixa encolhe junto, então o ícone fica mais perto de suas palavras."
+  },
+  "Drawn to the cap height, in a 1em box": {
+    "ja": "キャップハイトに合わせて描画、ボックスは 1em",
+    "tr": "Büyük harf yüksekliğine göre çizilir, 1em'lik kutuda",
+    "ru": "Рисунок по высоте прописных, в рамке 1em",
+    "zh": "按大写字母高度绘制，放在 1em 的框里",
+    "pt": "Desenhado na altura das maiúsculas, em uma caixa de 1em"
+  },
+  "The same drawing, centered in a box 1em wide: the icon takes the room it takes today, so rows and gaps keep their measure.": {
+    "ja": "同じ描画を、幅 1em のボックスの中央に置きます。アイコンは今と同じ場所を取るので、行や間隔の寸法は変わりません。",
+    "tr": "Aynı çizim, 1em genişliğinde bir kutuda ortalanır: simge bugün kapladığı yeri kaplar, böylece satırlar ve aralıklar ölçülerini korur.",
+    "ru": "Тот же рисунок по центру рамки шириной 1em: значок занимает столько же места, сколько сегодня, поэтому строки и промежутки сохраняют свои размеры.",
+    "zh": "同样的图形，居中放在 1em 宽的框里：图标占用的空间与现在相同，所以行和间距保持原有尺寸。",
+    "pt": "O mesmo desenho, centralizado em uma caixa de 1em de largura: o ícone ocupa o espaço que ocupa hoje, então linhas e espaços mantêm suas medidas."
+  },
+  "A Button's Icon, Measured": {
+    "ja": "Button のアイコンを測る",
+    "tr": "Bir Button'ın Simgesi, Ölçülmüş",
+    "ru": "Значок в Button: измерения",
+    "zh": "Button 的图标：实测",
+    "pt": "O Ícone de um Button, Medido"
+  },
+  "<1>With words, the icon is drawn as tall as the label's capital letters, with a 1.5px line, at every size.</1> It is the rule for any icon beside words (below), so an icon is never taller than its label: a 12.22px box beside 14px words, 13.97px beside 16px, 10.48px beside 12px. The line is the width of the label's own strokes (Inter 500 at 14px measures 1.50px), so the icon and its words weigh the same. A 2px line read thick; the set's own line at that size, 1.02px, read thin beside weight 500.": {
+    "ja": "<1>言葉と一緒のとき、アイコンはどのサイズでもラベルの大文字と同じ高さで、1.5px の線で描かれます。</1>これは言葉の横にあるすべてのアイコンのルール（下記）なので、アイコンがラベルより背が高くなることはありません。14px の言葉の横では 12.22px のボックス、16px の横では 13.97px、12px の横では 10.48px です。線はラベル自身の画線の幅（Inter 500 の 14px で 1.50px）なので、アイコンと言葉は同じ重さになります。2px の線は太く見え、そのサイズでのセット本来の線 1.02px は、ウェイト 500 の横では細く見えました。",
+    "tr": "<1>Sözcüklerle birlikte simge, her boyutta etiketin büyük harfleri kadar yüksek ve 1,5px'lik çizgiyle çizilir.</1> Bu, sözcüklerin yanındaki her simge için kuraldır (aşağıda); bu yüzden bir simge asla etiketinden uzun olmaz: 14px sözcüklerin yanında 12,22px'lik kutu, 16px'in yanında 13,97px, 12px'in yanında 10,48px. Çizgi, etiketin kendi harf çizgilerinin genişliğindedir (14px'te Inter 500, 1,50px ölçülür), böylece simge ve sözcükleri aynı ağırlıkta olur. 2px'lik çizgi kalın görünüyordu; setin o boyuttaki kendi çizgisi olan 1,02px ise 500 kalınlığın yanında ince görünüyordu.",
+    "ru": "<1>Со словами значок рисуется высотой с прописные буквы надписи, линией 1,5px, при любом размере.</1> Это правило для любого значка рядом со словами (ниже), поэтому значок никогда не выше своей надписи: рамка 12,22px рядом со словами 14px, 13,97px рядом с 16px, 10,48px рядом с 12px. Линия равна ширине штрихов самой надписи (Inter 500 при 14px даёт 1,50px), поэтому значок и его слова весят одинаково. Линия 2px выглядела толстой; собственная линия набора при таком размере, 1,02px, выглядела тонкой рядом с насыщенностью 500.",
+    "zh": "<1>与文字一起时，图标在任何尺寸下都画得与标签的大写字母一样高，线条为 1.5px。</1>这是文字旁任何图标的规则（见下文），所以图标永远不会比标签高：14px 文字旁是 12.22px 的框，16px 旁是 13.97px，12px 旁是 10.48px。线条的宽度就是标签自身笔画的宽度（Inter 500 在 14px 时测得 1.50px），所以图标与文字分量相同。2px 的线条显得粗；图标集在该尺寸下自带的线条为 1.02px，在字重 500 旁显得细。",
+    "pt": "<1>Com palavras, o ícone é desenhado na altura das maiúsculas do rótulo, com traço de 1,5px, em todos os tamanhos.</1> É a regra para qualquer ícone ao lado de palavras (abaixo), então um ícone nunca é mais alto que seu rótulo: uma caixa de 12,22px ao lado de palavras de 14px, 13,97px ao lado de 16px, 10,48px ao lado de 12px. O traço tem a largura dos traços do próprio rótulo (Inter 500 em 14px mede 1,50px), então o ícone e suas palavras pesam o mesmo. Um traço de 2px parecia grosso; o traço do próprio conjunto nesse tamanho, 1,02px, parecia fino ao lado do peso 500."
+  },
+  "<1>Alone, the icon is 20px (16px on mini) and keeps the set's own line</1>: 1.67px at 20, 1.33px at 16. With no words there is no capital to fit, and the icon is the button's whole meaning, so it fills its square the way a bar's icons do. The square stays its size's (24 to 56), so a row keeps its measure. Both come from Button's design data (<2>metrics.json</2>: <3>icon</3>, <4>iconStroke</4>, <5>iconAlone</5>), which @nurvus/native reads too.": {
+    "ja": "<1>単独のとき、アイコンは 20px（mini では 16px）で、セット本来の線を保ちます</1>：20 では 1.67px、16 では 1.33px。言葉がなければ合わせる大文字もなく、アイコンがボタンの意味のすべてなので、バーのアイコンと同じように正方形いっぱいに描かれます。正方形はそのサイズのまま（24 から 56）なので、行の寸法は変わりません。どちらも Button のデザインデータ（<2>metrics.json</2>：<3>icon</3>、<4>iconStroke</4>、<5>iconAlone</5>）から来ており、@nurvus/native も同じものを読みます。",
+    "tr": "<1>Tek başına simge 20px'tir (mini'de 16px) ve setin kendi çizgisini korur</1>: 20'de 1,67px, 16'da 1,33px. Sözcük olmadığında uyulacak bir büyük harf yoktur ve simge düğmenin bütün anlamıdır; bu yüzden bir çubuğun simgeleri gibi karesini doldurur. Kare kendi boyutunda kalır (24'ten 56'ya), böylece bir satır ölçüsünü korur. İkisi de Button'ın tasarım verisinden gelir (<2>metrics.json</2>: <3>icon</3>, <4>iconStroke</4>, <5>iconAlone</5>); @nurvus/native de aynı veriyi okur.",
+    "ru": "<1>Один значок равен 20px (16px в mini) и сохраняет собственную линию набора</1>: 1,67px при 20, 1,33px при 16. Без слов нет прописной буквы, под которую подстраиваться, а значок — это весь смысл кнопки, поэтому он заполняет свой квадрат так же, как значки в панели. Квадрат остаётся таким, каким его задаёт размер (от 24 до 56), так что ряд сохраняет свои размеры. Оба значения берутся из дизайн-данных Button (<2>metrics.json</2>: <3>icon</3>, <4>iconStroke</4>, <5>iconAlone</5>), которые читает и @nurvus/native.",
+    "zh": "<1>单独时，图标为 20px（mini 为 16px），并保留图标集自己的线条</1>：20 时为 1.67px，16 时为 1.33px。没有文字就没有可对齐的大写字母，图标就是按钮的全部含义，所以它像工具栏的图标那样填满自己的方形。方形仍是该尺寸对应的大小（24 到 56），所以一行保持原有尺寸。两者都来自 Button 的设计数据（<2>metrics.json</2>：<3>icon</3>、<4>iconStroke</4>、<5>iconAlone</5>），@nurvus/native 也读取这些数据。",
+    "pt": "<1>Sozinho, o ícone tem 20px (16px no mini) e mantém o traço do próprio conjunto</1>: 1,67px em 20, 1,33px em 16. Sem palavras não há maiúscula a que se ajustar, e o ícone é todo o significado do botão, então ele preenche seu quadrado como fazem os ícones de uma barra. O quadrado continua sendo o de seu tamanho (24 a 56), então uma linha mantém sua medida. Ambos vêm dos dados de design do Button (<2>metrics.json</2>: <3>icon</3>, <4>iconStroke</4>, <5>iconAlone</5>), que o @nurvus/native também lê."
+  },
+  "With Words": {
+    "ja": "言葉と一緒",
+    "tr": "Sözcüklerle",
+    "ru": "Со словами",
+    "zh": "带文字",
+    "pt": "Com Palavras"
+  },
+  "Alone": {
+    "ja": "単独",
+    "tr": "Tek Başına",
+    "ru": "Отдельно",
+    "zh": "单独",
+    "pt": "Sozinho"
+  },
+  "Beside a Heavier Icon": {
+    "ja": "より太いアイコンとの比較",
+    "tr": "Daha Kalın Bir Simgenin Yanında",
+    "ru": "Рядом с более тяжёлым значком",
+    "zh": "与更粗的图标对比",
+    "pt": "Ao Lado de um Ícone Mais Pesado"
+  },
+  "The same buttons at medium. In each pair of rows the first is the rule; the second draws the icon 16px with a 2px line, which is heavier than the label and, in a bar of icon buttons, reads thick.": {
+    "ja": "medium サイズの同じボタンです。行の各ペアで、1 行目がルールです。2 行目はアイコンを 16px、線 2px で描いたもので、ラベルより重く、アイコンボタンが並ぶバーでは太く見えます。",
+    "tr": "Aynı düğmeler, medium boyutta. Her satır çiftinde ilki kuraldır; ikincisi simgeyi 16px ve 2px'lik çizgiyle çizer; bu, etiketten daha ağırdır ve simge düğmelerinden oluşan bir çubukta kalın görünür.",
+    "ru": "Те же кнопки в размере medium. В каждой паре рядов первый — правило; во втором значок нарисован размером 16px с линией 2px: он тяжелее надписи и в панели кнопок со значками выглядит толстым.",
+    "zh": "同样的按钮，medium 尺寸。每两行中第一行是规则；第二行把图标画成 16px、线条 2px，比标签更重，在一排图标按钮中显得粗。",
+    "pt": "Os mesmos botões em medium. Em cada par de linhas, a primeira é a regra; a segunda desenha o ícone com 16px e traço de 2px, que é mais pesado que o rótulo e, em uma barra de botões de ícone, parece grosso."
+  },
+  "The rule": {
+    "ja": "ルール",
+    "tr": "Kural",
+    "ru": "Правило",
+    "zh": "规则",
+    "pt": "A regra"
+  },
+  "Size Beside Words: Compared": {
+    "ja": "言葉の横でのサイズ：比較",
+    "tr": "Sözcüklerin Yanında Boyut: Karşılaştırma",
+    "ru": "Размер рядом со словами: сравнение",
+    "zh": "文字旁的尺寸：对比",
+    "pt": "Tamanho ao Lado de Palavras: Comparado"
+  },
+  "Most text is 14px on a desk, and 14 or 16 on a phone. An icon in a 1em box stood taller than the capitals beside it, so it looked bigger than its words. Fit 2 is the rule now (Sizes, above): what an Icon does when it is given no size. The other two are kept here to compare. The guide lines mark the baseline and the top of a capital, measured from the font.": {
+    "ja": "テキストの多くは、デスクトップでは 14px、スマートフォンでは 14 か 16 です。1em のボックスのアイコンは横の大文字より背が高く、言葉より大きく見えていました。現在は 2 番がルールです（上の「サイズ」）。Icon にサイズを指定しないときの動作です。ほかの 2 つは比較のためにここに残しています。ガイド線は、フォントから測ったベースラインと大文字の上端を示します。",
+    "tr": "Metnin çoğu masaüstünde 14px, telefonda 14 ya da 16'dır. 1em'lik kutudaki bir simge yanındaki büyük harflerden uzun duruyor, bu yüzden sözcüklerinden büyük görünüyordu. Artık kural 2 numaralı uyumdur (yukarıda, Boyutlar): bir Icon'a boyut verilmediğinde yaptığı şey. Diğer ikisi karşılaştırma için burada tutuluyor. Kılavuz çizgiler, yazı tipinden ölçülen taban çizgisini ve bir büyük harfin tepesini gösterir.",
+    "ru": "Большая часть текста — 14px на компьютере и 14 или 16 на телефоне. Значок в рамке 1em был выше прописных букв рядом, поэтому выглядел крупнее своих слов. Теперь правилом стал вариант 2 (см. выше «Размеры»): так ведёт себя Icon, когда ему не задан размер. Два других оставлены здесь для сравнения. Направляющие отмечают базовую линию и верх прописной буквы, измеренные по шрифту.",
+    "zh": "大多数文字在桌面上是 14px，在手机上是 14 或 16。放在 1em 框里的图标比旁边的大写字母高，所以看起来比文字大。现在的规则是方案 2（见上文“尺寸”）：即 Icon 未设尺寸时的表现。另外两个留在这里用于对比。参考线标出基线和大写字母的顶部，均从字体实测得出。",
+    "pt": "A maior parte do texto tem 14px em um computador e 14 ou 16 em um celular. Um ícone em uma caixa de 1em ficava mais alto que as maiúsculas ao lado, então parecia maior que suas palavras. O ajuste 2 é a regra agora (Tamanhos, acima): o que um Icon faz quando não recebe tamanho. Os outros dois ficam aqui para comparação. As linhas de referência marcam a linha de base e o topo de uma maiúscula, medidos a partir da fonte."
+  },
+  "The rule covers an Icon with no size: beside 14px text its drawing goes from 11.7px to 10.2px, beside 16px from 13.3px to 11.6px. An icon with a size of its own (16, 20, 24) keeps it; a Button's icon follows the rule above. @nurvus/native reads the same ratio from the design data.": {
+    "ja": "このルールはサイズ指定のない Icon に適用されます。14px のテキストの横では描画が 11.7px から 10.2px に、16px の横では 13.3px から 11.6px になります。独自のサイズ（16、20、24）を持つアイコンはそのままです。Button のアイコンは上のルールに従います。@nurvus/native も同じ比率をデザインデータから読みます。",
+    "tr": "Kural, boyutu olmayan bir Icon'u kapsar: 14px metnin yanında çizimi 11,7px'ten 10,2px'e, 16px'in yanında 13,3px'ten 11,6px'e iner. Kendi boyutu olan bir simge (16, 20, 24) onu korur; bir Button'ın simgesi yukarıdaki kurala uyar. @nurvus/native aynı oranı tasarım verisinden okur.",
+    "ru": "Правило касается Icon без размера: рядом с текстом 14px его рисунок уменьшается с 11,7px до 10,2px, рядом с 16px — с 13,3px до 11,6px. Значок с собственным размером (16, 20, 24) сохраняет его; значок в Button следует правилу выше. @nurvus/native читает то же соотношение из дизайн-данных.",
+    "zh": "这条规则适用于未设尺寸的 Icon：在 14px 文字旁，它的图形从 11.7px 变为 10.2px，在 16px 旁从 13.3px 变为 11.6px。自带尺寸（16、20、24）的图标保持不变；Button 的图标遵循上面的规则。@nurvus/native 从设计数据中读取相同的比例。",
+    "pt": "A regra vale para um Icon sem tamanho: ao lado de texto de 14px, seu desenho vai de 11,7px para 10,2px; ao lado de 16px, de 13,3px para 11,6px. Um ícone com tamanho próprio (16, 20, 24) o mantém; o ícone de um Button segue a regra acima. O @nurvus/native lê a mesma proporção dos dados de design."
+  },
+  "Copied": {
+    "ja": "コピーしました",
+    "tr": "Kopyalandı",
+    "ru": "Скопировано",
+    "zh": "已复制",
+    "pt": "Copiado"
+  }
+}

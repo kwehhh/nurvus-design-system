@@ -20,6 +20,8 @@ const RESOLVED = `\0${VIRTUAL}`;
 const IMPORT_RE = /^\s*import\s+[\s\S]*?from\s+['"]([^'"]+)['"];?/gm;
 // A .md's own opening line for its page: `<!-- lede: … -->` on a line of its own.
 const LEDE_RE = /^<!-- lede: (.+?) -->[ \t]*\n?/m;
+// A .md's own tagline, a light line over its opening one: `<!-- tagline: … -->` on a line of its own.
+const TAGLINE_RE = /^<!-- tagline: (.+?) -->[ \t]*\n?/m;
 
 export default function nurvusDocs({ root }) {
   const componentsDir = path.join(root, 'src/components');
@@ -58,7 +60,8 @@ export default function nurvusDocs({ root }) {
       // in the reader's words. Without one it is the docblock's first sentence, which is written for someone at the code.
       const mdSource = fs.existsSync(mdFile) ? fs.readFileSync(mdFile, 'utf8') : '';
       const lede = (mdSource.match(LEDE_RE) || [])[1] || '';
-      const markdown = mdSource.replace(LEDE_RE, '');
+      const tagline = (mdSource.match(TAGLINE_RE) || [])[1] || '';
+      const markdown = mdSource.replace(LEDE_RE, '').replace(TAGLINE_RE, '');
       const specs = new Set([...markdown.matchAll(IMPORT_RE)].map((m) => m[1]));
       specs.forEach((spec) => {
         const target = spec.startsWith('.') ? path.resolve(dir, spec) : spec;
@@ -74,6 +77,7 @@ export default function nurvusDocs({ root }) {
         // JSDoc tags (@returns …) are for code readers, not the docs page.
         description: (doc.description || '').replace(/^@\w+.*$/gm, '').trim(),
         lede,
+        tagline,
         keywords: keywords[name] || [],
         props: doc.props || {},
         parseError: doc.parseError || null,

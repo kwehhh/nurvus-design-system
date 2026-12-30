@@ -1,0 +1,90 @@
+{
+  "@page": [
+    "Components",
+    "Visualizations"
+  ],
+  "Show components for": {
+    "ja": "コンポーネントの表示対象",
+    "tr": "Bileşenleri şunun için göster",
+    "ru": "Показать компоненты для",
+    "zh": "显示以下框架的组件",
+    "pt": "Mostrar componentes para"
+  },
+  "Find a component": {
+    "ja": "コンポーネントを探す",
+    "tr": "Bileşen bul",
+    "ru": "Найти компонент",
+    "zh": "查找组件",
+    "pt": "Encontrar um componente"
+  },
+  "Name, or another: toast, popup, chip": {
+    "ja": "名前、または別の呼び名: toast、popup、chip",
+    "tr": "Ad ya da başka bir ad: toast, popup, chip",
+    "ru": "Название или другое имя: toast, popup, chip",
+    "zh": "名称或别名：toast、popup、chip",
+    "pt": "Nome, ou outro: toast, popup, chip"
+  },
+  "Every @nurvus/ui component, written once and shipped two ways: for React 16.8 to 19, and as plain DOM for <1>Respawn</1> and pages without React. Same props, same markup, same themes. The charts are under <2>Visualizations</2>.": {
+    "ja": "@nurvus/ui のすべてのコンポーネントです。一度書かれ、2 通りで提供されます。React 16.8 から 19 向けと、<1>Respawn</1> や React のないページ向けの素の DOM です。同じ props、同じマークアップ、同じテーマ。チャートは<2>ビジュアライゼーション</2>にあります。",
+    "tr": "Her @nurvus/ui bileşeni; bir kez yazılır ve iki biçimde sunulur: React 16.8 - 19 için ve <1>Respawn</1> ile React'siz sayfalar için düz DOM olarak. Aynı prop'lar, aynı işaretleme, aynı temalar. Grafikler <2>Görselleştirmeler</2> altındadır.",
+    "ru": "Все компоненты @nurvus/ui: написаны один раз и поставляются в двух видах — для React с 16.8 по 19 и как обычный DOM для <1>Respawn</1> и страниц без React. Те же props, та же разметка, те же темы. Графики находятся в разделе <2>Визуализации</2>.",
+    "zh": "所有 @nurvus/ui 组件，一次编写，两种方式提供：面向 React 16.8 到 19，以及面向 <1>Respawn</1> 和不使用 React 的页面的原生 DOM。同样的 props，同样的标记，同样的主题。图表在<2>可视化</2>中。",
+    "pt": "Todos os componentes do @nurvus/ui, escritos uma vez e entregues de duas formas: para React 16.8 a 19, e como DOM puro para <1>Respawn</1> e páginas sem React. As mesmas props, a mesma marcação, os mesmos temas. Os gráficos ficam em <2>Visualizações</2>."
+  },
+  "Overlays": {
+    "ja": "オーバーレイ",
+    "tr": "Katmanlar",
+    "ru": "Оверлеи",
+    "zh": "浮层",
+    "pt": "Sobreposições"
+  },
+  "What opens over the page and goes again: a Modal in the middle, a Sheet from the foot or the side, a FullPageModal over all of it, an ImageViewer for photos, a Dropdown's menu, a Tooltip, a ToastHost's notes. Components all the same, at the same addresses; grouped so they are easy to find.": {
+    "ja": "ページの上に開いて、また消えるものです。中央の Modal、下端や横から出る Sheet、全体を覆う FullPageModal、写真のための ImageViewer、Dropdown のメニュー、Tooltip、ToastHost の通知。ほかと同じコンポーネントで、アドレスも同じです。見つけやすいようにまとめています。",
+    "tr": "Sayfanın üzerinde açılıp yeniden kaybolanlar: ortada bir Modal, alttan ya da yandan gelen bir Sheet, her şeyin üzerinde bir FullPageModal, fotoğraflar için bir ImageViewer, bir Dropdown'ın menüsü, bir Tooltip, bir ToastHost'un notları. Hepsi yine bileşendir ve aynı adreslerdedir; kolay bulunsunlar diye gruplanmıştır.",
+    "ru": "То, что открывается поверх страницы и снова уходит: Modal посередине, Sheet снизу или сбоку, FullPageModal поверх всего, ImageViewer для фотографий, меню Dropdown, Tooltip, сообщения ToastHost. Это такие же компоненты по тем же адресам; они сгруппированы, чтобы их было легко найти.",
+    "zh": "在页面上方打开、随后又消失的部分：中间的 Modal、从底部或侧边出现的 Sheet、覆盖全部的 FullPageModal、用于照片的 ImageViewer、Dropdown 的菜单、Tooltip、ToastHost 的通知。它们同样是组件，地址也不变；归为一组是为了便于查找。",
+    "pt": "O que abre por cima da página e some de novo: um Modal no meio, um Sheet vindo de baixo ou do lado, um FullPageModal sobre tudo, um ImageViewer para fotos, o menu de um Dropdown, um Tooltip, as notas de um ToastHost. Componentes como os outros, nos mesmos endereços; agrupados para serem fáceis de achar."
+  },
+  "Show charts for": {
+    "ja": "チャートの表示対象",
+    "tr": "Grafikleri şunun için göster",
+    "ru": "Показать графики для",
+    "zh": "显示以下框架的图表",
+    "pt": "Mostrar gráficos para"
+  },
+  "Find a chart": {
+    "ja": "チャートを探す",
+    "tr": "Grafik bul",
+    "ru": "Найти график",
+    "zh": "查找图表",
+    "pt": "Encontrar um gráfico"
+  },
+  "Name, or another: pie, graph, trend": {
+    "ja": "名前、または別の呼び名: pie、graph、trend",
+    "tr": "Ad ya da başka bir ad: pie, graph, trend",
+    "ru": "Название или другое имя: pie, graph, trend",
+    "zh": "名称或别名：pie、graph、trend",
+    "pt": "Nome, ou outro: pie, graph, trend"
+  },
+  "Charts for numbers, from the same @nurvus/ui package and in the same two ways (React, and plain DOM for <1>Respawn</1>). Each is one series in the theme's accent, so no legend; every number is in words for a screen reader, and in a table or written beside its mark, so nothing is only in the picture.": {
+    "ja": "数値のためのチャートです。同じ @nurvus/ui パッケージから、同じ 2 通り（React と、<1>Respawn</1> 向けの素の DOM）で提供されます。どれもテーマのアクセントカラーで描く 1 系列なので、凡例はありません。すべての数値はスクリーンリーダー向けに言葉になっており、表の中かマークの横にも書かれているので、絵の中にしかない情報はありません。",
+    "tr": "Sayılar için grafikler; aynı @nurvus/ui paketinden ve aynı iki biçimde (React ve <1>Respawn</1> için düz DOM). Her biri temanın vurgu renginde tek bir seridir, bu yüzden gösterge yoktur; her sayı ekran okuyucu için sözcüklerle verilir, ayrıca bir tabloda ya da işaretinin yanında yazar; böylece hiçbir şey yalnızca resimde kalmaz.",
+    "ru": "Графики для чисел из того же пакета @nurvus/ui и в тех же двух видах (React и обычный DOM для <1>Respawn</1>). В каждом одна серия в акцентном цвете темы, поэтому легенды нет; каждое число передано словами для программы чтения с экрана, а также стоит в таблице или подписано рядом со своей меткой, так что ничто не остаётся только на картинке.",
+    "zh": "用于数字的图表，来自同一个 @nurvus/ui 包，同样有两种方式（React，以及面向 <1>Respawn</1> 的原生 DOM）。每个图表都是使用主题强调色的单一系列，所以没有图例；每个数字都会以文字提供给屏幕阅读器，并且列在表格中或写在其标记旁边，所以没有任何信息只存在于图中。",
+    "pt": "Gráficos para números, do mesmo pacote @nurvus/ui e das mesmas duas formas (React, e DOM puro para <1>Respawn</1>). Cada um é uma série na cor de destaque do tema, por isso sem legenda; cada número está em palavras para um leitor de tela, e em uma tabela ou escrito ao lado da sua marca, então nada fica só na imagem."
+  },
+  "also called:": {
+    "ja": "別名:",
+    "tr": "diğer adı:",
+    "ru": "также называют:",
+    "zh": "也叫：",
+    "pt": "também chamado de:"
+  },
+  "Visualizations": {
+    "ja": "ビジュアライゼーション",
+    "tr": "Görselleştirmeler",
+    "ru": "Визуализации",
+    "zh": "可视化",
+    "pt": "Visualizações"
+  }
+}

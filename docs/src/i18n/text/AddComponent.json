@@ -1,0 +1,423 @@
+{
+  "@page": "Contributing/Add a component",
+  "The Files": {
+    "ja": "ファイル",
+    "tr": "Dosyalar",
+    "ru": "Файлы",
+    "zh": "文件",
+    "pt": "Os Arquivos"
+  },
+  "What Each Part Becomes": {
+    "ja": "それぞれが何になるか",
+    "tr": "Her Parça Neye Dönüşür",
+    "ru": "Во что превращается каждая часть",
+    "zh": "每个部分会变成什么",
+    "pt": "O Que Cada Parte Vira"
+  },
+  "the docblock above the function": {
+    "ja": "関数の上の docblock",
+    "tr": "işlevin üstündeki docblock",
+    "ru": "docblock над функцией",
+    "zh": "函数上方的 docblock",
+    "pt": "o docblock acima da função"
+  },
+  "the description under the page title": {
+    "ja": "ページタイトルの下の説明",
+    "tr": "sayfa başlığının altındaki açıklama",
+    "ru": "описание под заголовком страницы",
+    "zh": "页面标题下方的说明",
+    "pt": "a descrição abaixo do título da página"
+  },
+  "TagProps, with a comment on each prop": {
+    "ja": "各 prop にコメントを付けた TagProps",
+    "tr": "her prop'ta bir yorumla TagProps",
+    "ru": "TagProps с комментарием к каждому prop",
+    "zh": "TagProps，每个 prop 都带注释",
+    "pt": "TagProps, com um comentário em cada prop"
+  },
+  "the Props table: type, default, required, description": {
+    "ja": "Props の表: 型、既定値、必須、説明",
+    "tr": "Props tablosu: tip, varsayılan, zorunlu, açıklama",
+    "ru": "таблица Props: тип, значение по умолчанию, обязательность, описание",
+    "zh": "Props 表格：类型、默认值、是否必填、说明",
+    "pt": "a tabela de Props: tipo, padrão, obrigatório, descrição"
+  },
+  "defaults in the parameter list": {
+    "ja": "引数リストの既定値",
+    "tr": "parametre listesindeki varsayılanlar",
+    "ru": "значения по умолчанию в списке параметров",
+    "zh": "参数列表中的默认值",
+    "pt": "os padrões na lista de parâmetros"
+  },
+  "the Default column": {
+    "ja": "Default の列",
+    "tr": "Default sütunu",
+    "ru": "столбец Default",
+    "zh": "Default 列",
+    "pt": "a coluna Default"
+  },
+  "each ```jsx block": {
+    "ja": "各 ```jsx ブロック",
+    "tr": "her ```jsx bloğu",
+    "ru": "каждый блок ```jsx",
+    "zh": "每个 ```jsx 代码块",
+    "pt": "cada bloco ```jsx"
+  },
+  "a live example you can edit": {
+    "ja": "編集できるライブサンプル",
+    "tr": "düzenleyebileceğiniz canlı bir örnek",
+    "ru": "живой пример, который можно редактировать",
+    "zh": "一个可以编辑的实时示例",
+    "pt": "um exemplo ao vivo que você pode editar"
+  },
+  "styles that use theme roles only": {
+    "ja": "テーマのロールだけを使うスタイル",
+    "tr": "yalnızca tema rollerini kullanan stiller",
+    "ru": "стили, которые используют только роли темы",
+    "zh": "只使用主题角色的样式",
+    "pt": "estilos que usam só papéis do tema"
+  },
+  "a component that fits every theme": {
+    "ja": "どのテーマにも合うコンポーネント",
+    "tr": "her temaya uyan bir bileşen",
+    "ru": "компонент, который подходит любой теме",
+    "zh": "适配每个主题的组件",
+    "pt": "um componente que serve em todo tema"
+  },
+  "export { default as Tag } … and its type": {
+    "ja": "export { default as Tag } … とその型",
+    "tr": "export { default as Tag } … ve tipi",
+    "ru": "export { default as Tag } … и его тип",
+    "zh": "export { default as Tag } … 及其类型",
+    "pt": "export { default as Tag } … e o seu tipo"
+  },
+  "the npm package, and in scope in every example": {
+    "ja": "npm パッケージ、そしてすべてのサンプルのスコープ",
+    "tr": "npm paketi ve her örnekte kapsamda",
+    "ru": "npm-пакет и область видимости каждого примера",
+    "zh": "npm 包，并在每个示例的作用域内",
+    "pt": "o pacote npm, e no escopo de todo exemplo"
+  },
+  "one import line for Tag.scss": {
+    "ja": "Tag.scss の import 1 行",
+    "tr": "Tag.scss için tek bir import satırı",
+    "ru": "одна строка import для Tag.scss",
+    "zh": "为 Tag.scss 添加一行 import",
+    "pt": "uma linha de import para Tag.scss"
+  },
+  "its styles in dist/nurvus.css": {
+    "ja": "dist/nurvus.css に入るスタイル",
+    "tr": "dist/nurvus.css içindeki stilleri",
+    "ru": "его стили в dist/nurvus.css",
+    "zh": "它在 dist/nurvus.css 中的样式",
+    "pt": "os estilos dele em dist/nurvus.css"
+  },
+  "the same markup, as plain DOM": {
+    "ja": "同じマークアップを素の DOM で",
+    "tr": "aynı işaretleme, düz DOM olarak",
+    "ru": "та же разметка в виде обычного DOM",
+    "zh": "同样的标记，用原生 DOM 写成",
+    "pt": "a mesma marcação, como DOM puro"
+  },
+  "the Respawn page and @nurvus/ui/respawn": {
+    "ja": "Respawn のページと @nurvus/ui/respawn",
+    "tr": "Respawn sayfası ve @nurvus/ui/respawn",
+    "ru": "страница Respawn и @nurvus/ui/respawn",
+    "zh": "Respawn 页面和 @nurvus/ui/respawn",
+    "pt": "a página do Respawn e @nurvus/ui/respawn"
+  },
+  "what it meets, criterion by criterion": {
+    "ja": "満たしている基準を 1 つずつ",
+    "tr": "neleri karşıladığı, ölçüt ölçüt",
+    "ru": "чему он соответствует, критерий за критерием",
+    "zh": "它满足什么，逐条列出",
+    "pt": "o que ele cumpre, critério por critério"
+  },
+  "the Accessibility tags on its page": {
+    "ja": "そのページのアクセシビリティのタグ",
+    "tr": "sayfasındaki Erişilebilirlik etiketleri",
+    "ru": "теги доступности на его странице",
+    "zh": "其页面上的无障碍标签",
+    "pt": "as tags de Acessibilidade na página dele"
+  },
+  "Make the folder": {
+    "ja": "フォルダーを作る",
+    "tr": "Klasörü oluşturun",
+    "ru": "Создайте папку",
+    "zh": "创建文件夹",
+    "pt": "Crie a pasta"
+  },
+  "Write the component": {
+    "ja": "コンポーネントを書く",
+    "tr": "Bileşeni yazın",
+    "ru": "Напишите компонент",
+    "zh": "编写组件",
+    "pt": "Escreva o componente"
+  },
+  "Style it with theme roles": {
+    "ja": "テーマのロールでスタイルを付ける",
+    "tr": "Tema rolleriyle biçimlendirin",
+    "ru": "Оформите его ролями темы",
+    "zh": "用主题角色为它编写样式",
+    "pt": "Estilize com papéis do tema"
+  },
+  "Write the examples": {
+    "ja": "サンプルを書く",
+    "tr": "Örnekleri yazın",
+    "ru": "Напишите примеры",
+    "zh": "编写示例",
+    "pt": "Escreva os exemplos"
+  },
+  "Export it": {
+    "ja": "エクスポートする",
+    "tr": "Dışa aktarın",
+    "ru": "Экспортируйте его",
+    "zh": "导出它",
+    "pt": "Exporte"
+  },
+  "Make the Respawn version": {
+    "ja": "Respawn 版を作る",
+    "tr": "Respawn sürümünü yapın",
+    "ru": "Сделайте версию для Respawn",
+    "zh": "制作 Respawn 版本",
+    "pt": "Faça a versão Respawn"
+  },
+  "Say what it meets": {
+    "ja": "何を満たすかを書く",
+    "tr": "Neleri karşıladığını söyleyin",
+    "ru": "Укажите, чему он соответствует",
+    "zh": "说明它满足什么",
+    "pt": "Diga o que ele cumpre"
+  },
+  "See it, then ship it": {
+    "ja": "確認してから出荷する",
+    "tr": "Görün, sonra yayımlayın",
+    "ru": "Посмотрите, затем выпускайте",
+    "zh": "先看效果，再发布",
+    "pt": "Veja, depois publique"
+  },
+  "index.ts and css.ts lines": {
+    "ja": "index.ts と css.ts の行",
+    "tr": "index.ts ve css.ts satırları",
+    "ru": "строки index.ts и css.ts",
+    "zh": "index.ts 和 css.ts 中的行",
+    "pt": "linhas de index.ts e css.ts"
+  },
+  "A component is one folder with three files, plus a few lines elsewhere. This site finds the folder on its own: the API table comes from the code, and the examples come from a Markdown file. <1>Tag</1> was added exactly this way, so it is the example below.": {
+    "ja": "コンポーネントは、3 つのファイルが入った 1 つのフォルダーと、ほかの場所の数行です。このサイトはフォルダーを自動で見つけます。API の表はコードから、サンプルは Markdown ファイルから作られます。<1>Tag</1> はまさにこの方法で追加されたので、以下ではこれを例にします。",
+    "tr": "Bir bileşen, üç dosyalı tek bir klasör ve başka yerlerdeki birkaç satırdan ibarettir. Bu site klasörü kendiliğinden bulur: API tablosu koddan, örnekler bir Markdown dosyasından gelir. <1>Tag</1> tam olarak bu yolla eklendi; bu yüzden aşağıdaki örnek odur.",
+    "ru": "Компонент — это одна папка с тремя файлами и несколько строк в других местах. Этот сайт находит папку сам: таблица API берётся из кода, а примеры — из файла Markdown. <1>Tag</1> был добавлен именно так, поэтому ниже он служит примером.",
+    "zh": "一个组件就是一个包含三个文件的文件夹，再加上别处的几行代码。本站会自行找到这个文件夹：API 表格来自代码，示例来自一个 Markdown 文件。<1>Tag</1> 正是这样添加的，所以下面以它为例。",
+    "pt": "Um componente é uma pasta com três arquivos, mais algumas linhas em outros lugares. Este site encontra a pasta sozinho: a tabela de API vem do código, e os exemplos vêm de um arquivo Markdown. <1>Tag</1> foi adicionado exatamente assim, então é o exemplo abaixo."
+  },
+  "Files for a new component": {
+    "ja": "新しいコンポーネントのファイル",
+    "tr": "Yeni bir bileşenin dosyaları",
+    "ru": "Файлы нового компонента",
+    "zh": "新组件的文件",
+    "pt": "Arquivos de um componente novo"
+  },
+  "one folder per component": {
+    "ja": "コンポーネントごとに 1 フォルダー",
+    "tr": "bileşen başına bir klasör",
+    "ru": "одна папка на компонент",
+    "zh": "每个组件一个文件夹",
+    "pt": "uma pasta por componente"
+  },
+  "the component + TagProps": {
+    "ja": "コンポーネント + TagProps",
+    "tr": "bileşen + TagProps",
+    "ru": "компонент + TagProps",
+    "zh": "组件 + TagProps",
+    "pt": "o componente + TagProps"
+  },
+  "styles, theme roles only": {
+    "ja": "スタイル、テーマのロールのみ",
+    "tr": "stiller, yalnızca tema rolleri",
+    "ru": "стили, только роли темы",
+    "zh": "样式，只用主题角色",
+    "pt": "estilos, só papéis do tema"
+  },
+  "examples, live on this site": {
+    "ja": "サンプル、このサイトでライブ表示",
+    "tr": "örnekler, bu sitede canlı",
+    "ru": "примеры, живые на этом сайте",
+    "zh": "示例，在本站实时运行",
+    "pt": "exemplos, ao vivo neste site"
+  },
+  "the same markup, plain DOM": {
+    "ja": "同じマークアップ、素の DOM",
+    "tr": "aynı işaretleme, düz DOM",
+    "ru": "та же разметка, обычный DOM",
+    "zh": "同样的标记，原生 DOM",
+    "pt": "a mesma marcação, DOM puro"
+  },
+  "add one export line": {
+    "ja": "export を 1 行追加",
+    "tr": "bir export satırı ekleyin",
+    "ru": "добавьте одну строку export",
+    "zh": "添加一行 export",
+    "pt": "adicione uma linha de export"
+  },
+  "the theme colors": {
+    "ja": "テーマの色",
+    "tr": "tema renkleri",
+    "ru": "цвета тем",
+    "zh": "主题颜色",
+    "pt": "as cores dos temas"
+  },
+  "add its stylesheet": {
+    "ja": "スタイルシートを追加",
+    "tr": "stil dosyasını ekleyin",
+    "ru": "добавьте его таблицу стилей",
+    "zh": "添加它的样式表",
+    "pt": "adicione a folha de estilos"
+  },
+  "add its export + type": {
+    "ja": "export と型を追加",
+    "tr": "export'unu + tipini ekleyin",
+    "ru": "добавьте его export + тип",
+    "zh": "添加它的 export + 类型",
+    "pt": "adicione o export + o tipo"
+  },
+  "what it meets": {
+    "ja": "満たしている基準",
+    "tr": "neleri karşıladığı",
+    "ru": "чему он соответствует",
+    "zh": "它满足什么",
+    "pt": "o que ele cumpre"
+  },
+  "its Respawn demo": {
+    "ja": "Respawn のデモ",
+    "tr": "Respawn demosu",
+    "ru": "его демо для Respawn",
+    "zh": "它的 Respawn 演示",
+    "pt": "a demo Respawn dele"
+  },
+  "Steps": {
+    "ja": "手順",
+    "tr": "Adımlar",
+    "ru": "Шаги",
+    "zh": "步骤",
+    "pt": "Passos"
+  },
+  "<1>One folder per component under <2>src/components/</2>, with three files named after it. The names must match the folder: that is how this site finds it.</1>": {
+    "ja": "<1><2>src/components/</2> の下に、コンポーネントごとに 1 つのフォルダーを作り、その名前を付けた 3 つのファイルを入れます。名前はフォルダーと一致していなければなりません。このサイトはそれを手がかりに見つけるからです。</1>",
+    "tr": "<1><2>src/components/</2> altında bileşen başına bir klasör ve onun adını taşıyan üç dosya. Adlar klasörle eşleşmelidir: bu site onu böyle bulur.</1>",
+    "ru": "<1>Одна папка на компонент в <2>src/components/</2> и в ней три файла, названные по его имени. Имена должны совпадать с именем папки: так этот сайт его находит.</1>",
+    "zh": "<1>在 <2>src/components/</2> 下为每个组件建一个文件夹，里面有三个以它命名的文件。名称必须与文件夹一致：本站就是靠这个找到它的。</1>",
+    "pt": "<1>Uma pasta por componente em <2>src/components/</2>, com três arquivos que levam o nome dele. Os nomes precisam bater com o da pasta: é assim que este site o encontra.</1>"
+  },
+  "<1>A TypeScript function component (<2>Tag.tsx</2>) with a docblock above it, its defaults in the parameter list, and an exported <3>TagProps</3> interface with a comment on every prop. Extend the root element's HTML attributes and pass the rest of the props through to it.</1>": {
+    "ja": "<1>TypeScript の関数コンポーネント（<2>Tag.tsx</2>）です。上に docblock を置き、既定値は引数リストに書き、各 prop にコメントを付けた <3>TagProps</3> インターフェースをエクスポートします。ルート要素の HTML 属性を拡張し、残りの props はルート要素にそのまま渡します。</1>",
+    "tr": "<1>Üstünde bir docblock bulunan, varsayılanları parametre listesinde duran ve her prop'unda yorum olan, dışa aktarılmış bir <3>TagProps</3> arayüzüne sahip bir TypeScript işlev bileşeni (<2>Tag.tsx</2>). Kök öğenin HTML özniteliklerini genişletin ve kalan prop'ları ona aktarın.</1>",
+    "ru": "<1>Функциональный компонент на TypeScript (<2>Tag.tsx</2>) с docblock над ним, значениями по умолчанию в списке параметров и экспортируемым интерфейсом <3>TagProps</3> с комментарием к каждому prop. Расширьте HTML-атрибуты корневого элемента и передайте ему остальные props.</1>",
+    "zh": "<1>一个 TypeScript 函数组件（<2>Tag.tsx</2>），上方有 docblock，默认值写在参数列表中，并导出一个每个 prop 都带注释的 <3>TagProps</3> 接口。扩展根元素的 HTML 属性，并把其余的 props 传给根元素。</1>",
+    "pt": "<1>Um componente de função em TypeScript (<2>Tag.tsx</2>) com um docblock acima dele, os padrões na lista de parâmetros e uma interface <3>TagProps</3> exportada com um comentário em cada prop. Estenda os atributos HTML do elemento raiz e repasse o restante das props para ele.</1>"
+  },
+  "<1>Use <2>var(--nv-surface)</2>, <3>var(--nv-text-muted)</3>, <4>var(--nv-accent)</4> and the other roles, never a hex value. Then every theme fits it without any extra work.</1>": {
+    "ja": "<1><2>var(--nv-surface)</2>、<3>var(--nv-text-muted)</3>、<4>var(--nv-accent)</4> などのロールを使い、16 進数の値は決して使いません。そうすれば、追加の作業なしでどのテーマにも合います。</1>",
+    "tr": "<1><2>var(--nv-surface)</2>, <3>var(--nv-text-muted)</3>, <4>var(--nv-accent)</4> ve diğer rolleri kullanın, asla bir hex değeri değil. Böylece her tema ek bir iş gerektirmeden ona uyar.</1>",
+    "ru": "<1>Используйте <2>var(--nv-surface)</2>, <3>var(--nv-text-muted)</3>, <4>var(--nv-accent)</4> и другие роли, и никогда hex-значения. Тогда любая тема подойдёт ему без дополнительной работы.</1>",
+    "zh": "<1>使用 <2>var(--nv-surface)</2>、<3>var(--nv-text-muted)</3>、<4>var(--nv-accent)</4> 及其他角色，绝不使用十六进制值。这样每个主题都能适配它，无需任何额外工作。</1>",
+    "pt": "<1>Use <2>var(--nv-surface)</2>, <3>var(--nv-text-muted)</3>, <4>var(--nv-accent)</4> e os outros papéis, nunca um valor hexadecimal. Assim todo tema serve nele sem trabalho extra.</1>"
+  },
+  "<1>In <2>Tag.md</2>: text in Markdown, examples in <3>```jsx</3> blocks. The last JSX in a block renders. Add <4>noeditor</4> after <5>jsx</5> to hide the code, or <6>static</6> to show code only. <7>The first example is the overview.</7> It leads the page, above the words, so it shows what the part can do at a glance: its types and tones, with an icon and without, its sizes in a row, its states (disabled, working, an error). One size, one state or one edge case is a section of its own below it (Sizes, Disabled), never the first: a reader who sees only sizes first takes the part for less than it is.</1>": {
+    "ja": "<1><2>Tag.md</2> に書きます。文章は Markdown で、サンプルは <3>```jsx</3> ブロックで書きます。ブロックの最後の JSX が描画されます。<5>jsx</5> の後に <4>noeditor</4> を付けるとコードが隠れ、<6>static</6> を付けるとコードだけが表示されます。<7>最初のサンプルは概要です。</7>ページの先頭、文章より上に置かれるので、その部品に何ができるかをひと目で示します。タイプとトーン、アイコンのあり・なし、横に並べたサイズ、状態（無効、処理中、エラー）です。1 つのサイズ、1 つの状態、1 つのエッジケースは、その下の独立したセクション（Sizes、Disabled）にし、決して最初には置きません。最初にサイズだけを見た読み手は、その部品を実際より小さなものだと受け取ってしまいます。</1>",
+    "tr": "<1><2>Tag.md</2> içinde: metin Markdown ile, örnekler <3>```jsx</3> bloklarında. Bir bloktaki son JSX çizilir. Kodu gizlemek için <5>jsx</5> sözcüğünden sonra <4>noeditor</4>, yalnızca kodu göstermek için <6>static</6> ekleyin. <7>İlk örnek genel bakıştır.</7> Sayfanın başında, sözcüklerin üstünde yer alır; bu yüzden parçanın neler yapabildiğini bir bakışta gösterir: tipleri ve tonları, simgeli ve simgesiz hâli, bir sırada boyutları, durumları (devre dışı, çalışıyor, hata). Tek bir boyut, tek bir durum ya da tek bir uç durum, onun altında kendi başına bir bölümdür (Sizes, Disabled), asla ilk örnek değildir: önce yalnızca boyutları gören okur, parçayı olduğundan azı sanar.</1>",
+    "ru": "<1>В <2>Tag.md</2>: текст в Markdown, примеры в блоках <3>```jsx</3>. Отрисовывается последний JSX в блоке. Добавьте <4>noeditor</4> после <5>jsx</5>, чтобы скрыть код, или <6>static</6>, чтобы показать только код. <7>Первый пример — это обзор.</7> Он открывает страницу, стоит над текстом и поэтому с первого взгляда показывает, что умеет компонент: его типы и тона, со значком и без, размеры в ряд, состояния (отключён, в работе, ошибка). Один размер, одно состояние или один крайний случай — это отдельный раздел ниже (Sizes, Disabled), но никогда не первый пример: читатель, который сначала видит только размеры, сочтёт компонент меньшим, чем он есть.</1>",
+    "zh": "<1>在 <2>Tag.md</2> 中：文字用 Markdown，示例放在 <3>```jsx</3> 代码块里。代码块中最后一段 JSX 会被渲染。在 <5>jsx</5> 后加上 <4>noeditor</4> 可隐藏代码，加上 <6>static</6> 则只显示代码。<7>第一个示例是概览。</7>它位于页面开头、文字之上，所以要让人一眼看出这个部件能做什么：它的类型和色调、带图标和不带图标、排成一行的尺寸、它的状态（禁用、处理中、出错）。单个尺寸、单个状态或单个边缘情况，应作为它下面的独立章节（Sizes、Disabled），绝不放在第一个：读者如果先只看到尺寸，就会低估这个部件。</1>",
+    "pt": "<1>Em <2>Tag.md</2>: texto em Markdown, exemplos em blocos <3>```jsx</3>. O último JSX de um bloco é renderizado. Adicione <4>noeditor</4> depois de <5>jsx</5> para esconder o código, ou <6>static</6> para mostrar só o código. <7>O primeiro exemplo é a visão geral.</7> Ele abre a página, acima das palavras, então mostra de relance o que a peça sabe fazer: seus tipos e tons, com ícone e sem, seus tamanhos em uma linha, seus estados (desabilitado, trabalhando, um erro). Um tamanho, um estado ou um caso extremo é uma seção própria abaixo dele (Sizes, Disabled), nunca o primeiro: quem vê só tamanhos primeiro toma a peça por menos do que ela é.</1>"
+  },
+  "<1>Add the component and its props type to <2>src/index.ts</2>, and its stylesheet to <3>src/css.ts</3>. That puts it in the npm package, in <4>dist/nurvus.css</4>, and in scope in every example on this site.</1>": {
+    "ja": "<1>コンポーネントとその props の型を <2>src/index.ts</2> に、スタイルシートを <3>src/css.ts</3> に追加します。これで npm パッケージと <4>dist/nurvus.css</4> に入り、このサイトのすべてのサンプルのスコープにも入ります。</1>",
+    "tr": "<1>Bileşeni ve props tipini <2>src/index.ts</2> dosyasına, stil dosyasını <3>src/css.ts</3> dosyasına ekleyin. Böylece npm paketine, <4>dist/nurvus.css</4> dosyasına ve bu sitedeki her örneğin kapsamına girer.</1>",
+    "ru": "<1>Добавьте компонент и тип его props в <2>src/index.ts</2>, а его таблицу стилей — в <3>src/css.ts</3>. Так он попадёт в npm-пакет, в <4>dist/nurvus.css</4> и в область видимости каждого примера на этом сайте.</1>",
+    "zh": "<1>把组件及其 props 类型添加到 <2>src/index.ts</2>，把它的样式表添加到 <3>src/css.ts</3>。这样它就进入了 npm 包和 <4>dist/nurvus.css</4>，并处于本站每个示例的作用域内。</1>",
+    "pt": "<1>Adicione o componente e o tipo das props dele a <2>src/index.ts</2>, e a folha de estilos a <3>src/css.ts</3>. Isso o coloca no pacote npm, em <4>dist/nurvus.css</4> e no escopo de todo exemplo deste site.</1>"
+  },
+  "<1>The same markup as plain DOM in <2>src/respawn/Tag.ts</2>, built with <3>spawn()</3> and made updatable, exported from <4>src/respawn/index.ts</4>. Give it a demo and its root element in <5>docs/src/pages/RespawnGuide.jsx</5>.</1>": {
+    "ja": "<1>同じマークアップを素の DOM として <2>src/respawn/Tag.ts</2> に書きます。<3>spawn()</3> で組み立て、更新できるようにし、<4>src/respawn/index.ts</4> からエクスポートします。<5>docs/src/pages/RespawnGuide.jsx</5> にデモとルート要素を追加します。</1>",
+    "tr": "<1>Aynı işaretleme, düz DOM olarak <2>src/respawn/Tag.ts</2> içinde; <3>spawn()</3> ile kurulur, güncellenebilir yapılır ve <4>src/respawn/index.ts</4> dosyasından dışa aktarılır. <5>docs/src/pages/RespawnGuide.jsx</5> içinde ona bir demo ve kök öğesini verin.</1>",
+    "ru": "<1>Та же разметка в виде обычного DOM в <2>src/respawn/Tag.ts</2>: собрана с помощью <3>spawn()</3>, сделана обновляемой и экспортирована из <4>src/respawn/index.ts</4>. Добавьте для неё демо и корневой элемент в <5>docs/src/pages/RespawnGuide.jsx</5>.</1>",
+    "zh": "<1>在 <2>src/respawn/Tag.ts</2> 中用原生 DOM 写出同样的标记，用 <3>spawn()</3> 构建并使其可更新，再从 <4>src/respawn/index.ts</4> 导出。在 <5>docs/src/pages/RespawnGuide.jsx</5> 中为它添加演示及其根元素。</1>",
+    "pt": "<1>A mesma marcação como DOM puro em <2>src/respawn/Tag.ts</2>, montada com <3>spawn()</3> e feita atualizável, exportada de <4>src/respawn/index.ts</4>. Dê a ela uma demo e o seu elemento raiz em <5>docs/src/pages/RespawnGuide.jsx</5>.</1>"
+  },
+  "<1>An entry in <2>docs/src/a11y.js</2>: each WCAG criterion it meets and how, in a sentence. Its page shows them as tags.</1>": {
+    "ja": "<1><2>docs/src/a11y.js</2> に項目を追加します。満たしている WCAG の達成基準それぞれと、その満たし方を 1 文で書きます。そのページではそれらがタグとして表示されます。</1>",
+    "tr": "<1><2>docs/src/a11y.js</2> içinde bir kayıt: karşıladığı her WCAG ölçütü ve nasıl karşıladığı, bir cümleyle. Sayfası bunları etiket olarak gösterir.</1>",
+    "ru": "<1>Запись в <2>docs/src/a11y.js</2>: каждый критерий WCAG, которому он соответствует, и как именно — одним предложением. Его страница показывает их в виде тегов.</1>",
+    "zh": "<1>在 <2>docs/src/a11y.js</2> 中添加一条：它满足的每条 WCAG 准则以及如何满足，各用一句话。它的页面会把这些显示为标签。</1>",
+    "pt": "<1>Uma entrada em <2>docs/src/a11y.js</2>: cada critério WCAG que ele cumpre e como, em uma frase. A página dele os mostra como tags.</1>"
+  },
+  "<1><2>npm run docs</2> opens this site at <3>localhost:6061</3>; the new page is in the sidebar and reloads as you save. A push to <4>main</4> redeploys this site, and publishes the next alpha to npm when the package changed.</1>": {
+    "ja": "<1><2>npm run docs</2> を実行すると、このサイトが <3>localhost:6061</3> で開きます。新しいページはサイドバーにあり、保存するたびに再読み込みされます。<4>main</4> へのプッシュでこのサイトが再デプロイされ、パッケージが変わっていれば次の alpha が npm に公開されます。</1>",
+    "tr": "<1><2>npm run docs</2> bu siteyi <3>localhost:6061</3> adresinde açar; yeni sayfa kenar çubuğundadır ve siz kaydettikçe yeniden yüklenir. <4>main</4> dalına yapılan bir push bu siteyi yeniden yayına alır ve paket değiştiyse sıradaki alpha sürümünü npm'de yayımlar.</1>",
+    "ru": "<1><2>npm run docs</2> открывает этот сайт на <3>localhost:6061</3>; новая страница появляется в боковой панели и перезагружается при каждом сохранении. Push в <4>main</4> заново развёртывает этот сайт и публикует следующую alpha-версию в npm, если пакет изменился.</1>",
+    "zh": "<1><2>npm run docs</2>会在 <3>localhost:6061</3> 打开本站；新页面在侧边栏中，并会在你保存时重新加载。推送到 <4>main</4> 会重新部署本站，并在包有变化时把下一个 alpha 版本发布到 npm。</1>",
+    "pt": "<1><2>npm run docs</2> abre este site em <3>localhost:6061</3>; a página nova está na barra lateral e recarrega conforme você salva. Um push para a <4>main</4> reimplanta este site e publica o próximo alpha no npm quando o pacote mudou.</1>"
+  },
+  "The Real Files: Tag": {
+    "ja": "実際のファイル: Tag",
+    "tr": "Gerçek Dosyalar: Tag",
+    "ru": "Настоящие файлы: Tag",
+    "zh": "真实的文件：Tag",
+    "pt": "Os Arquivos Reais: Tag"
+  },
+  "Read straight from the repository when this site is built.": {
+    "ja": "このサイトのビルド時に、リポジトリからそのまま読み込んでいます。",
+    "tr": "Bu site derlenirken doğrudan depodan okunur.",
+    "ru": "Читаются прямо из репозитория при сборке этого сайта.",
+    "zh": "在构建本站时直接从仓库读取。",
+    "pt": "Lidos direto do repositório quando este site é construído."
+  },
+  "<1>src/index.ts</1> and <2>src/css.ts</2> (the lines)": {
+    "ja": "<1>src/index.ts</1> と <2>src/css.ts</2>（該当の行）",
+    "tr": "<1>src/index.ts</1> ve <2>src/css.ts</2> (ilgili satırlar)",
+    "ru": "<1>src/index.ts</1> и <2>src/css.ts</2> (нужные строки)",
+    "zh": "<1>src/index.ts</1> 和 <2>src/css.ts</2>（相关的行）",
+    "pt": "<1>src/index.ts</1> e <2>src/css.ts</2> (as linhas)"
+  },
+  "Before You Push": {
+    "ja": "プッシュする前に",
+    "tr": "Push Etmeden Önce",
+    "ru": "Перед тем как сделать push",
+    "zh": "推送之前",
+    "pt": "Antes de Dar Push"
+  },
+  "Every prop has a type in its props interface and a one-line comment, and <1>npm run typecheck</1> passes.": {
+    "ja": "すべての prop に、props インターフェースでの型と 1 行のコメントがあり、<1>npm run typecheck</1> が通ること。",
+    "tr": "Her prop'un props arayüzünde bir tipi ve tek satırlık bir yorumu vardır ve <1>npm run typecheck</1> geçer.",
+    "ru": "У каждого prop есть тип в интерфейсе props и комментарий в одну строку, и <1>npm run typecheck</1> проходит.",
+    "zh": "每个 prop 在其 props 接口中都有类型和一行注释，并且 <1>npm run typecheck</1> 通过。",
+    "pt": "Toda prop tem um tipo na interface de props e um comentário de uma linha, e <1>npm run typecheck</1> passa."
+  },
+  "The React and Respawn versions draw the same markup, and both are exported.": {
+    "ja": "React 版と Respawn 版が同じマークアップを描き、どちらもエクスポートされていること。",
+    "tr": "React ve Respawn sürümleri aynı işaretlemeyi çizer ve ikisi de dışa aktarılmıştır.",
+    "ru": "Версии для React и Respawn отрисовывают одну и ту же разметку, и обе экспортированы.",
+    "zh": "React 版本和 Respawn 版本渲染出同样的标记，并且两者都已导出。",
+    "pt": "As versões React e Respawn desenham a mesma marcação, e as duas são exportadas."
+  },
+  "No hex colors in the <1>.scss</1>: theme roles only. Check it in a light and a dark theme.": {
+    "ja": "<1>.scss</1> に 16 進数の色がなく、テーマのロールだけであること。ライトテーマとダークテーマの両方で確認します。",
+    "tr": "<1>.scss</1> içinde hex renk yok: yalnızca tema rolleri. Açık ve koyu birer temada denetleyin.",
+    "ru": "В <1>.scss</1> нет hex-цветов: только роли темы. Проверьте его в светлой и в тёмной теме.",
+    "zh": "<1>.scss</1> 中没有十六进制颜色：只用主题角色。在一个浅色主题和一个深色主题中检查它。",
+    "pt": "Nenhuma cor hexadecimal no <1>.scss</1>: só papéis do tema. Confira em um tema claro e em um escuro."
+  },
+  "The first example is the overview: every type, icons, sizes and states in one compact example. Then one example per variant, so each shows up on the page.": {
+    "ja": "最初のサンプルが概要であること。すべてのタイプ、アイコン、サイズ、状態を 1 つのコンパクトなサンプルにまとめます。その後はバリアントごとに 1 つのサンプルにして、それぞれがページに現れるようにします。",
+    "tr": "İlk örnek genel bakıştır: her tip, simgeler, boyutlar ve durumlar tek bir derli toplu örnekte. Ardından her varyant için bir örnek; böylece her biri sayfada görünür.",
+    "ru": "Первый пример — это обзор: все типы, значки, размеры и состояния в одном компактном примере. Затем по одному примеру на вариант, чтобы каждый появился на странице.",
+    "zh": "第一个示例是概览：所有类型、图标、尺寸和状态都放在一个紧凑的示例里。然后每个变体一个示例，让每个变体都出现在页面上。",
+    "pt": "O primeiro exemplo é a visão geral: todos os tipos, ícones, tamanhos e estados em um exemplo compacto. Depois, um exemplo por variante, para que cada uma apareça na página."
+  },
+  "<1>npm run build</1> passes. It also re-checks every theme's contrast.": {
+    "ja": "<1>npm run build</1> が通ること。すべてのテーマのコントラストもあらためて確認されます。",
+    "tr": "<1>npm run build</1> geçer. Ayrıca her temanın kontrastını yeniden denetler.",
+    "ru": "<1>npm run build</1> проходит. Он также заново проверяет контраст каждой темы.",
+    "zh": "<1>npm run build</1> 通过。它还会重新检查每个主题的对比度。",
+    "pt": "<1>npm run build</1> passa. Ele também confere de novo o contraste de cada tema."
+  }
+}

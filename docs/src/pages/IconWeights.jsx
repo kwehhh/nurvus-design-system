@@ -1,5 +1,7 @@
 import React from 'react';
 import { Button, Icon, Tag } from '@nurvus/ui';
+import T, { tx } from '../i18n/T';
+import { nameEnglish } from '../i18n/pages';
 
 // A Button's icon, measured on the page: the rule on the real Button (with words at every size, and alone), beside
 // what a 16px icon with a 2px line draws, which is this page's own CSS on the same Button. Under it, the size of an
@@ -58,7 +60,7 @@ function InAButton({ showPx }) {
   return (
     <div className="iw-options">
       <section className="iw-option" data-iw-rule="words">
-        <h3 className="iw-option-name">With Words</h3>
+        <h3 className="iw-option-name"><T>With Words</T></h3>
         { SIZES.map((size) => (
           <div key={ size } className="iw-row" data-iw-size={ size }>
             <span className="iw-label">{ size }</span>
@@ -68,7 +70,7 @@ function InAButton({ showPx }) {
         )) }
       </section>
       <section className="iw-option" data-iw-rule="alone">
-        <h3 className="iw-option-name">Alone</h3>
+        <h3 className="iw-option-name"><T>Alone</T></h3>
         { SIZES.map((size) => (
           <div key={ size } className="iw-row" data-iw-size={ size }>
             <span className="iw-label">{ size }</span>
@@ -78,10 +80,10 @@ function InAButton({ showPx }) {
         )) }
       </section>
       <section className="iw-option" data-iw-rule="compare">
-        <h3 className="iw-option-name">Beside a Heavier Icon</h3>
-        <p className="iw-changes">The same buttons at medium. In each pair of rows the first is the rule; the second draws the icon 16px with a 2px line, which is heavier than the label and, in a bar of icon buttons, reads thick.</p>
+        <h3 className="iw-option-name"><T>Beside a Heavier Icon</T></h3>
+        <p className="iw-changes"><T>The same buttons at medium. In each pair of rows the first is the rule; the second draws the icon 16px with a 2px line, which is heavier than the label and, in a bar of icon buttons, reads thick.</T></p>
         <div className="iw-row" data-iw-compare="words-rule">
-          <span className="iw-label">The rule</span>
+          <span className="iw-label"><T>The rule</T></span>
           { WORDS.map(([icon, words, type]) => <span key={ icon } className="iw-real"><Button type={ type } icon={ icon }>{ words }</Button></span>) }
           <Drawn shown={ showPx } deps="rule" />
         </div>
@@ -91,7 +93,7 @@ function InAButton({ showPx }) {
           <Drawn shown={ showPx } deps="heavy" />
         </div>
         <div className="iw-row" data-iw-compare="alone-rule">
-          <span className="iw-label">The rule</span>
+          <span className="iw-label"><T>The rule</T></span>
           { ALONE.map(([icon, label]) => <span key={ icon } className="iw-real"><Button type="secondary" icon={ icon } aria-label={ label } /></span>) }
           <Drawn shown={ showPx } deps="rule" />
         </div>
@@ -174,57 +176,57 @@ export default function IconWeights() {
   const [showPx, setShowPx] = React.useState(true);
   const [line, setLine] = React.useState('own');
   const px = (
-    <div className="dx-switch iw-show" role="group" aria-label="Measurements">
-      <button type="button" aria-pressed={ showPx } onClick={ () => setShowPx((v) => !v) }>Show px</button>
+    <div className="dx-switch iw-show" role="group" aria-label={ tx('Measurements') }>
+      <button type="button" aria-pressed={ showPx } onClick={ () => setShowPx((v) => !v) }>{ tx('Show px') }</button>
     </div>
   );
   return (
     <>
-      <h2 className="gd-h2" id="line-weight-in-a-button">A Button&apos;s Icon, Measured</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2" id="line-weight-in-a-button"><T>A Button&apos;s Icon, Measured</T></h2>
+      <p className="gd-p"><T>
         <strong>With words, the icon is drawn as tall as the label&apos;s capital letters, with a 1.5px line, at every
         size.</strong> It is the rule for any icon beside words (below), so an icon is never taller than its label: a
         12.22px box beside 14px words, 13.97px beside 16px, 10.48px beside 12px. The line is the width of the
         label&apos;s own strokes (Inter 500 at 14px measures 1.50px), so the icon and its words weigh the same. A 2px
         line read thick; the set&apos;s own line at that size, 1.02px, read thin beside weight 500.
-      </p>
-      <p className="gd-p">
+      </T></p>
+      <p className="gd-p"><T>
         <strong>Alone, the icon is 20px (16px on mini) and keeps the set&apos;s own line</strong>: 1.67px at 20,
         1.33px at 16. With no words there is no capital to fit, and the icon is the button&apos;s whole meaning, so it
         fills its square the way a bar&apos;s icons do. The square stays its size&apos;s (24 to 56), so a row keeps
         its measure. Both come from Button&apos;s design data (<code>metrics.json</code>: <code>icon</code>,{ ' ' }
         <code>iconStroke</code>, <code>iconAlone</code>), which @nurvus/native reads too.
-      </p>
+      </T></p>
       <div className="iw-tools">{ px }</div>
       <InAButton showPx={ showPx } />
 
-      <h2 className="gd-h2" id="size-beside-words">Size Beside Words: Compared</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2" id="size-beside-words"><T>Size Beside Words: Compared</T></h2>
+      <p className="gd-p"><T>
         Most text is 14px on a desk, and 14 or 16 on a phone. An icon in a 1em box stood taller than the capitals
         beside it, so it looked bigger than its words. Fit 2 is the rule now (Sizes, above): what an Icon does when it
         is given no size. The other two are kept here to compare. The guide lines mark the baseline and the top of a
         capital, measured from the font.
-      </p>
+      </T></p>
       <div className="iw-tools">
-        <div className="dx-switch" role="group" aria-label="Line weight">
-          { LINES.map(([id, name]) => <button key={ id } type="button" aria-pressed={ line === id } onClick={ () => setLine(id) }>{ name }</button>) }
+        <div className="dx-switch" role="group" aria-label={ tx('Line weight') }>
+          { LINES.map(([id, name]) => <button key={ id } type="button" aria-pressed={ line === id } onClick={ () => setLine(id) }>{ id === 'own' ? tx(name) : name }</button>) }
         </div>
         { px }
       </div>
       <div className="iw-options">
-        { FITS.map((f) => (
+        { FITS.map((f) => (nameEnglish(`${f.id} ${tx(f.name)}`, `${f.id} ${f.name}`), // the heading keeps its English address
           <section key={ f.id } className="iw-option" data-iw-fit-option={ f.id } data-lean={ f.chosen || undefined }>
-            <h3 className="iw-option-name"><span className="iw-letter">{ f.id }</span> { f.name } { f.chosen && <Tag tone="success">Chosen</Tag> }</h3>
-            <p className="iw-changes">{ f.about }</p>
+            <h3 className="iw-option-name"><span className="iw-letter">{ f.id }</span> { tx(f.name) } { f.chosen && <Tag tone="success">{ tx('Chosen') }</Tag> }</h3>
+            <p className="iw-changes">{ tx(f.about) }</p>
             { TEXTS.map((t) => <Fit key={ t } fit={ f } px={ t } line={ line } showPx={ showPx } />) }
           </section>
         )) }
       </div>
-      <p className="gd-note">
+      <p className="gd-note"><T>
         The rule covers an Icon with no size: beside 14px text its drawing goes from 11.7px to 10.2px, beside 16px from
         13.3px to 11.6px. An icon with a size of its own (16, 20, 24) keeps it; a Button&apos;s icon follows the rule above.
         @nurvus/native reads the same ratio from the design data.
-      </p>
+      </T></p>
     </>
   );
 }

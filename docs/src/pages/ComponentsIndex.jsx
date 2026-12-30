@@ -6,6 +6,8 @@ import { FRAMEWORKS, useFramework, setFramework, componentHref } from '../framew
 import { isOverlay } from '../nav';
 import { splitLede } from '../examples/markdown';
 import { foundBy } from '../lib/keywords';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 
 // A card's line: the first sentence of the .md's own opening line (as plain words), else the docblock's first line.
@@ -53,7 +55,7 @@ export default function ComponentsIndex({ section = 'Components' }) {
         <a key={ c.name } href={ componentHref(c.name, framework) }>
           <Panel title={ c.name }>
             <Text as="p" variant="caption" tone="muted">{ cardLine(c) }</Text>
-            { c.called ? <Text as="p" variant="caption" tone="muted" className="dx-card-called">also called: { c.called }</Text> : null }
+            { c.called ? <Text as="p" variant="caption" tone="muted" className="dx-card-called">{ tx('also called:') } { c.called }</Text> : null }
           </Panel>
         </a>
       )) }
@@ -61,22 +63,22 @@ export default function ComponentsIndex({ section = 'Components' }) {
   );
   return (
     <div className="dx-page">
-      <h1 className="dx-page-title">{ charts ? 'Visualizations' : 'Components' }</h1>
+      <h1 className="dx-page-title">{ t(charts ? 'Visualizations' : 'Components') }</h1>
       { charts ? (
-        <p className="dx-lede">
+        <p className="dx-lede"><T>
           Charts for numbers, from the same @nurvus/ui package and in the same two ways (React, and plain DOM
           for <a href={ href('Respawn') }>Respawn</a>). Each is one series in the theme&apos;s accent, so no legend; every
           number is in words for a screen reader, and in a table or written beside its mark, so nothing is only in the
           picture.
-        </p>
+        </T></p>
       ) : (
-        <p className="dx-lede">
+        <p className="dx-lede"><T>
           Every @nurvus/ui component, written once and shipped two ways: for React 16.8 to 19, and as plain DOM
           for <a href={ href('Respawn') }>Respawn</a> and pages without React. Same props, same markup, same themes.
           The charts are under <a href={ href('Visualizations') }>Visualizations</a>.
-        </p>
+        </T></p>
       ) }
-      <div className="dx-switch dx-framework-switch" role="group" aria-label={ `Show ${charts ? 'charts' : 'components'} for` }>
+      <div className="dx-switch dx-framework-switch" role="group" aria-label={ tx(`Show ${charts ? 'charts' : 'components'} for`) }>
         { FRAMEWORKS.map((f) => (
           <button key={ f.id } type="button" aria-pressed={ framework === f.id } onClick={ () => setFramework(f.id) }>{ f.name }</button>
         )) }
@@ -84,10 +86,10 @@ export default function ComponentsIndex({ section = 'Components' }) {
       <TextField
         className="dx-card-filter"
         type="search"
-        label={ `Find a ${noun}` }
+        label={ tx(`Find a ${noun}`) }
         hideLabel
         icon="search"
-        placeholder={ charts ? 'Name, or another: pie, graph, trend' : 'Name, or another: toast, popup, chip' }
+        placeholder={ tx(charts ? 'Name, or another: pie, graph, trend' : 'Name, or another: toast, popup, chip') }
         value={ query }
         onChange={ (e) => type(e.target.value) }
       />
@@ -97,18 +99,18 @@ export default function ComponentsIndex({ section = 'Components' }) {
       { list.length ? cards(list) : null }
       { overlays.length ? (
         <>
-          <h2 className="gd-h2" id="overlays">Overlays</h2>
-          <p className="gd-p">
+          <h2 className="gd-h2" id="overlays"><T>Overlays</T></h2>
+          <p className="gd-p"><T>
             What opens over the page and goes again: a Modal in the middle, a Sheet from the foot or the side, a
             FullPageModal over all of it, an ImageViewer for photos, a Dropdown&apos;s menu, a Tooltip, a ToastHost&apos;s
             notes. Components all the same, at the same addresses; grouped so they are easy to find.
-          </p>
+          </T></p>
           { cards(overlays) }
         </>
       ) : null }
       { chartsFound.length ? (
         <>
-          <h2 className="gd-h2" id="visualizations">Visualizations</h2>
+          <h2 className="gd-h2" id="visualizations"><T>Visualizations</T></h2>
           <p className="gd-p">
             The charts called “{ query.trim() }”, from their own section, <a href={ href('Visualizations') }>Visualizations</a>.
           </p>

@@ -130,6 +130,27 @@ $sheet-ease: $motion-sheet-move-easing;
     border-radius: $--radius--full;
     background: var(--nv-border-strong);
     cursor: grab;
+    position: relative;
+    transition: background-color 0.15s ease;
+
+    // A bar 4 tall is hard to point at: the place that answers the pointer (and where a swipe starts) reaches 12 above
+    // and below it and 16 to each side.
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * #{$--space--12}) calc(-1 * #{$--space--16});
+    }
+
+    // Under a pointer it darkens a step, so it reads as something to take hold of; held, it is the text colour and the
+    // grip closes at once (not only once the sheet has moved).
+    @media (hover: hover) {
+      &:hover { background: var(--nv-text-muted); }
+    }
+
+    &:active {
+      background: var(--nv-text);
+      cursor: grabbing;
+    }
   }
 
   [data-side="bottom"] > & .sheet-handle,
@@ -155,7 +176,7 @@ $sheet-ease: $motion-sheet-move-easing;
     -webkit-user-select: none;
     user-select: none;
 
-    .sheet-handle { cursor: grabbing; }
+    .sheet-handle { background: var(--nv-text); cursor: grabbing; }
   }
 
   // The title role ("section headings and panel titles", 22/28 semibold), as Panel's title takes it: the h2's own
@@ -229,4 +250,5 @@ $sheet-ease: $motion-sheet-move-easing;
   .#{$cls-prefix}.sheet-portal,
   .#{$cls-prefix}.sheet-scrim,
   .#{$cls-prefix}.sheet { transition: none; }
+  .#{$cls-prefix}.sheet .sheet-handle { transition: none; }
 }

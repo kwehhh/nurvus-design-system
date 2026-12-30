@@ -1,0 +1,899 @@
+{
+  "@page": "Foundations/Proportion",
+  "13 text": {
+    "ja": "13 のテキスト",
+    "tr": "13 metin",
+    "ru": "Текст 13",
+    "zh": "13 文字",
+    "pt": "texto 13"
+  },
+  "its line": {
+    "ja": "その行",
+    "tr": "kendi satırı",
+    "ru": "его строка",
+    "zh": "它的行高",
+    "pt": "sua linha"
+  },
+  "20 line": {
+    "ja": "20 の行",
+    "tr": "20 satır",
+    "ru": "Строка 20",
+    "zh": "20 行高",
+    "pt": "linha 20"
+  },
+  "a row for that line, a small control": {
+    "ja": "その行のためのロー、small のコントロール",
+    "tr": "o satır için bir sıra, small bir denetim",
+    "ru": "ряд для этой строки, элемент управления small",
+    "zh": "容纳该行高的一行，一个 small 控件",
+    "pt": "uma fileira para essa linha, um controle small"
+  },
+  "24 line": {
+    "ja": "24 の行",
+    "tr": "24 satır",
+    "ru": "Строка 24",
+    "zh": "24 行高",
+    "pt": "linha 24"
+  },
+  "a row for body text, a medium control": {
+    "ja": "本文のためのロー、medium のコントロール",
+    "tr": "gövde metni için bir sıra, medium bir denetim",
+    "ru": "ряд для основного текста, элемент управления medium",
+    "zh": "容纳正文的一行，一个 medium 控件",
+    "pt": "uma fileira para texto de corpo, um controle medium"
+  },
+  "34": {
+    "ja": "34",
+    "tr": "34",
+    "ru": "34",
+    "zh": "34",
+    "pt": "34"
+  },
+  "an extra-large control, from the Fibonacci 34": {
+    "ja": "フィボナッチ数の 34 から得られる、extra-large のコントロール",
+    "tr": "Fibonacci'nin 34'ünden gelen extra-large bir denetim",
+    "ru": "элемент управления extra-large, из числа Фибоначчи 34",
+    "zh": "一个 extra-large 控件，来自斐波那契数 34",
+    "pt": "um controle extra-large, a partir do 34 de Fibonacci"
+  },
+  "28 · Mouse Only": {
+    "ja": "28 · マウス専用",
+    "tr": "28 · Yalnızca Fare",
+    "ru": "28 · Только для мыши",
+    "zh": "28 · 仅限鼠标",
+    "pt": "28 · Só para Mouse"
+  },
+  "Row": {
+    "ja": "ロー",
+    "tr": "Sıra",
+    "ru": "Ряд",
+    "zh": "行",
+    "pt": "Fileira"
+  },
+  "As Anchor draws its rows: the 20 line and 4 above and below, the rows touching. Close together for a mouse; a finger gets 28.": {
+    "ja": "Anchor がローを描くとおりです。20 の行とその上下に 4、ロー同士は接しています。マウスには間隔が詰まっていてよく、指には 28 しかありません。",
+    "tr": "Anchor'ın sıralarını çizdiği gibi: 20 satır ile üstünde ve altında 4, sıralar birbirine değer. Fare için sık; parmağa 28 kalır.",
+    "ru": "Так Anchor рисует свои ряды: строка 20 и по 4 сверху и снизу, ряды соприкасаются. Плотно — для мыши; пальцу достаётся 28.",
+    "zh": "Anchor 就是这样绘制它的行的：20 行高加上下各 4，行与行相接。对鼠标来说排得紧凑；手指只能得到 28。",
+    "pt": "Como o Anchor desenha suas fileiras: a linha 20 e 4 acima e abaixo, as fileiras se tocando. Juntas para um mouse; um dedo fica com 28."
+  },
+  "32 · Golden for the 20 Line": {
+    "ja": "32 · 20 の行の黄金比",
+    "tr": "32 · 20 Satır için Altın",
+    "ru": "32 · Золотая для строки 20",
+    "zh": "32 · 20 行高的黄金高度",
+    "pt": "32 · Áurea para a Linha 20"
+  },
+  "20 × 1.618 = 32.4 → 32, a small control. With 4 between rows, a finger can be given 2 more each way: 36, under 44. Fine for a mouse, not for a finger.": {
+    "ja": "20 × 1.618 = 32.4 → 32、small のコントロールです。ローの間が 4 なら、指には上下それぞれ 2 ずつ足せて 36。44 には届きません。マウスには十分ですが、指には足りません。",
+    "tr": "20 × 1.618 = 32.4 → 32, small bir denetim. Sıralar arasında 4 varken parmağa her yönde 2 daha verilebilir: 36, 44'ün altında. Fare için iyi, parmak için değil.",
+    "ru": "20 × 1.618 = 32.4 → 32, элемент управления small. При 4 между рядами пальцу можно дать ещё по 2 в каждую сторону: 36, меньше 44. Для мыши годится, для пальца — нет.",
+    "zh": "20 × 1.618 = 32.4 → 32，一个 small 控件。行间距为 4 时，手指可在上下各多得 2：共 36，不到 44。对鼠标合适，对手指不行。",
+    "pt": "20 × 1.618 = 32.4 → 32, um controle small. Com 4 entre as fileiras, um dedo pode ganhar mais 2 de cada lado: 36, abaixo de 44. Bom para um mouse, não para um dedo."
+  },
+  "40 · Golden for the 24 Line": {
+    "ja": "40 · 24 の行の黄金比",
+    "tr": "40 · 24 Satır için Altın",
+    "ru": "40 · Золотая для строки 24",
+    "zh": "40 · 24 行高的黄金高度",
+    "pt": "40 · Áurea para a Linha 24"
+  },
+  "24 × 1.618 = 38.8 → 40, a medium control, and twice the 20 line. Drawn 40, a finger gets 2 more above and below: 44, without crossing into the next row.": {
+    "ja": "24 × 1.618 = 38.8 → 40、medium のコントロールで、20 の行の 2 倍です。40 で描けば、指は上下に 2 ずつ多く得て 44 になり、隣のローには入り込みません。",
+    "tr": "24 × 1.618 = 38.8 → 40, medium bir denetim ve 20 satırın iki katı. 40 çizildiğinde parmak üstte ve altta 2'şer daha alır: 44, bir sonraki sıraya taşmadan.",
+    "ru": "24 × 1.618 = 38.8 → 40, элемент управления medium и вдвое больше строки 20. При нарисованных 40 палец получает ещё по 2 сверху и снизу: 44, не заходя в соседний ряд.",
+    "zh": "24 × 1.618 = 38.8 → 40，一个 medium 控件，也是 20 行高的两倍。绘制为 40 时，手指在上下各多得 2：共 44，且不会越入下一行。",
+    "pt": "24 × 1.618 = 38.8 → 40, um controle medium, e o dobro da linha 20. Desenhado com 40, um dedo ganha mais 2 acima e abaixo: 44, sem invadir a fileira seguinte."
+  },
+  "44 · The Touch Floor": {
+    "ja": "44 · タッチの下限",
+    "tr": "44 · Dokunma Tabanı",
+    "ru": "44 · Минимум для касания",
+    "zh": "44 · 触控下限",
+    "pt": "44 · O Piso do Toque"
+  },
+  "What a finger needs (WCAG 2.5.5, Apple's 44 pt), drawn. Not golden for a 20 line (44 ÷ 20 = 2.2); it is for a 28 one (28 × 1.618 = 45.3 → 44).": {
+    "ja": "指に必要な大きさ（WCAG 2.5.5、Apple の 44 pt）を、そのまま描いたものです。20 の行に対しては黄金比ではなく（44 ÷ 20 = 2.2）、28 の行に対して黄金比です（28 × 1.618 = 45.3 → 44）。",
+    "tr": "Bir parmağın gereksindiği (WCAG 2.5.5, Apple'ın 44 pt'si), çizilmiş hâliyle. 20 satır için altın değil (44 ÷ 20 = 2.2); 28 satır için altın (28 × 1.618 = 45.3 → 44).",
+    "ru": "То, что нужно пальцу (WCAG 2.5.5, 44 pt у Apple), нарисовано как есть. Не золотая для строки 20 (44 ÷ 20 = 2.2); золотая для строки 28 (28 × 1.618 = 45.3 → 44).",
+    "zh": "手指所需的大小（WCAG 2.5.5，Apple 的 44 pt），直接画出来。对 20 行高不是黄金高度（44 ÷ 20 = 2.2）；对 28 行高才是（28 × 1.618 = 45.3 → 44）。",
+    "pt": "O que um dedo precisa (WCAG 2.5.5, os 44 pt da Apple), desenhado. Não é áurea para uma linha 20 (44 ÷ 20 = 2.2); é para uma de 28 (28 × 1.618 = 45.3 → 44)."
+  },
+  "Yes: keep the 8px grid, and use φ as a check": {
+    "ja": "はい：8px グリッドを保ち、φ は確認に使います",
+    "tr": "Evet: 8px ızgarayı koruyun, φ'yi bir denetim olarak kullanın",
+    "ru": "Да: оставляем сетку 8px, а φ используем для проверки",
+    "zh": "可以：保留 8px 网格，把 φ 用作检验",
+    "pt": "Sim: mantenha a grade de 8px e use φ como verificação"
+  },
+  "From": {
+    "ja": "元の値",
+    "tr": "Başlangıç",
+    "ru": "Исходное",
+    "zh": "起点",
+    "pt": "De"
+  },
+  "Nearest 4": {
+    "ja": "最も近い 4 の倍数",
+    "tr": "En yakın 4",
+    "ru": "Ближайшее кратное 4",
+    "zh": "最接近的 4 的倍数",
+    "pt": "4 mais próximo"
+  },
+  "Off by": {
+    "ja": "ずれ",
+    "tr": "Sapma",
+    "ru": "Отклонение",
+    "zh": "偏差",
+    "pt": "Diferença"
+  },
+  "Height ÷ line": {
+    "ja": "高さ ÷ 行",
+    "tr": "Yükseklik ÷ satır",
+    "ru": "Высота ÷ строка",
+    "zh": "高度 ÷ 行高",
+    "pt": "Altura ÷ linha"
+  },
+  "Where it lands": {
+    "ja": "当てはまる場所",
+    "tr": "Nereye denk gelir",
+    "ru": "Чему соответствует",
+    "zh": "对应到哪里",
+    "pt": "Onde cai"
+  },
+  "13, the compact text": {
+    "ja": "13、コンパクトなテキスト",
+    "tr": "13, sıkı metin",
+    "ru": "13, компактный текст",
+    "zh": "13，紧凑文字",
+    "pt": "13, o texto compacto"
+  },
+  "Its line: 13 on a 20 line (code, Anchor's rows).": {
+    "ja": "その行：20 の行に 13（コード、Anchor のロー）。",
+    "tr": "Kendi satırı: 20 satırda 13 (kod, Anchor'ın sıraları).",
+    "ru": "Его строка: 13 на строке 20 (код, ряды Anchor).",
+    "zh": "它的行高：13 的文字配 20 行高（代码、Anchor 的行）。",
+    "pt": "Sua linha: 13 em uma linha 20 (código, as fileiras do Anchor)."
+  },
+  "The 20 line": {
+    "ja": "20 の行",
+    "tr": "20 satır",
+    "ru": "Строка 20",
+    "zh": "20 行高",
+    "pt": "A linha 20"
+  },
+  "A row for one line of 14/20 or 13/20 text: Anchor's golden height, a small control.": {
+    "ja": "14/20 または 13/20 のテキスト 1 行のためのロー：Anchor の黄金比の高さで、small のコントロールです。",
+    "tr": "14/20 ya da 13/20 metnin tek satırı için bir sıra: Anchor'ın altın yüksekliği, small bir denetim.",
+    "ru": "Ряд для одной строки текста 14/20 или 13/20: золотая высота Anchor, элемент управления small.",
+    "zh": "容纳一行 14/20 或 13/20 文字的行：Anchor 的黄金高度，一个 small 控件。",
+    "pt": "Uma fileira para uma linha de texto 14/20 ou 13/20: a altura áurea do Anchor, um controle small."
+  },
+  "The 24 line": {
+    "ja": "24 の行",
+    "tr": "24 satır",
+    "ru": "Строка 24",
+    "zh": "24 行高",
+    "pt": "A linha 24"
+  },
+  "A row for one line of body text (16/24): a medium control.": {
+    "ja": "本文（16/24）1 行のためのロー：medium のコントロールです。",
+    "tr": "Gövde metninin (16/24) tek satırı için bir sıra: medium bir denetim.",
+    "ru": "Ряд для одной строки основного текста (16/24): элемент управления medium.",
+    "zh": "容纳一行正文（16/24）的行：一个 medium 控件。",
+    "pt": "Uma fileira para uma linha de texto de corpo (16/24): um controle medium."
+  },
+  "The 28 line": {
+    "ja": "28 の行",
+    "tr": "28 satır",
+    "ru": "Строка 28",
+    "zh": "28 行高",
+    "pt": "A linha 28"
+  },
+  "A row for one line of a title (22/28): 44, the touch floor.": {
+    "ja": "タイトル（22/28）1 行のためのロー：44、タッチの下限です。",
+    "tr": "Bir başlığın (22/28) tek satırı için bir sıra: 44, dokunma tabanı.",
+    "ru": "Ряд для одной строки заголовка (22/28): 44, минимум для касания.",
+    "zh": "容纳一行标题（22/28）的行：44，即触控下限。",
+    "pt": "Uma fileira para uma linha de título (22/28): 44, o piso do toque."
+  },
+  "34, the next Fibonacci": {
+    "ja": "34、次のフィボナッチ数",
+    "tr": "34, sıradaki Fibonacci sayısı",
+    "ru": "34, следующее число Фибоначчи",
+    "zh": "34，下一个斐波那契数",
+    "pt": "34, o próximo Fibonacci"
+  },
+  "Not a NURVUS line: 34 × φ is 55, the Fibonacci run itself, and an extra-large control is 56.": {
+    "ja": "NURVUS の行ではありません。34 × φ は 55 で、フィボナッチ数列そのものです。extra-large のコントロールは 56 です。",
+    "tr": "Bir NURVUS satırı değil: 34 × φ 55 eder, yani Fibonacci dizisinin kendisi; extra-large bir denetim ise 56'dır.",
+    "ru": "Не строка NURVUS: 34 × φ — это 55, сам ряд Фибоначчи, а элемент управления extra-large равен 56.",
+    "zh": "不是 NURVUS 的行高：34 × φ 等于 55，正是斐波那契数列本身，而 extra-large 控件是 56。",
+    "pt": "Não é uma linha do NURVUS: 34 × φ é 55, a própria sequência de Fibonacci, e um controle extra-large tem 56."
+  },
+  "Step": {
+    "ja": "ステップ",
+    "tr": "Adım",
+    "ru": "Шаг",
+    "zh": "级",
+    "pt": "Passo"
+  },
+  "Drawn": {
+    "ja": "描画",
+    "tr": "Çizim",
+    "ru": "Рисунок",
+    "zh": "图示",
+    "pt": "Desenho"
+  },
+  "× the step before": {
+    "ja": "× 前のステップ",
+    "tr": "× önceki adım",
+    "ru": "× предыдущий шаг",
+    "zh": "× 前一级",
+    "pt": "× o passo anterior"
+  },
+  "doubles": {
+    "ja": "2 倍",
+    "tr": "iki katı",
+    "ru": "удвоение",
+    "zh": "翻倍",
+    "pt": "dobra"
+  },
+  "a fifth": {
+    "ja": "5 度",
+    "tr": "bir beşli",
+    "ru": "квинта",
+    "zh": "五度",
+    "pt": "uma quinta"
+  },
+  "a fourth": {
+    "ja": "4 度",
+    "tr": "bir dörtlü",
+    "ru": "кварта",
+    "zh": "四度",
+    "pt": "uma quarta"
+  },
+  "Exactly": {
+    "ja": "正確な値",
+    "tr": "Tam değer",
+    "ru": "Точно",
+    "zh": "精确值",
+    "pt": "Exato"
+  },
+  "On the grid": {
+    "ja": "グリッド上",
+    "tr": "Izgarada",
+    "ru": "На сетке",
+    "zh": "落在网格上",
+    "pt": "Na grade"
+  },
+  "Role": {
+    "ja": "ロール",
+    "tr": "Rol",
+    "ru": "Роль",
+    "zh": "角色",
+    "pt": "Papel"
+  },
+  "Size": {
+    "ja": "サイズ",
+    "tr": "Boyut",
+    "ru": "Размер",
+    "zh": "字号",
+    "pt": "Tamanho"
+  },
+  "Line": {
+    "ja": "行",
+    "tr": "Satır",
+    "ru": "Строка",
+    "zh": "行高",
+    "pt": "Linha"
+  },
+  "Line ÷ size": {
+    "ja": "行 ÷ サイズ",
+    "tr": "Satır ÷ boyut",
+    "ru": "Строка ÷ размер",
+    "zh": "行高 ÷ 字号",
+    "pt": "Linha ÷ tamanho"
+  },
+  "Size ÷ the one below": {
+    "ja": "サイズ ÷ ひとつ下",
+    "tr": "Boyut ÷ bir alttaki",
+    "ru": "Размер ÷ предыдущий",
+    "zh": "字号 ÷ 下一级",
+    "pt": "Tamanho ÷ o de baixo"
+  },
+  "to": {
+    "ja": "～",
+    "tr": "–",
+    "ru": "–",
+    "zh": "至",
+    "pt": "a"
+  },
+  "Interval": {
+    "ja": "音程",
+    "tr": "Aralık",
+    "ru": "Интервал",
+    "zh": "音程",
+    "pt": "Intervalo"
+  },
+  "Ratio": {
+    "ja": "比率",
+    "tr": "Oran",
+    "ru": "Соотношение",
+    "zh": "比例",
+    "pt": "Razão"
+  },
+  "16 × it": {
+    "ja": "16 × 比率",
+    "tr": "16 × oran",
+    "ru": "16 × на него",
+    "zh": "16 × 该比例",
+    "pt": "16 × ela"
+  },
+  "In NURVUS": {
+    "ja": "NURVUS では",
+    "tr": "NURVUS'ta",
+    "ru": "В NURVUS",
+    "zh": "在 NURVUS 中",
+    "pt": "No NURVUS"
+  },
+  "Minor second": {
+    "ja": "短 2 度",
+    "tr": "Küçük ikili",
+    "ru": "Малая секунда",
+    "zh": "小二度",
+    "pt": "Segunda menor"
+  },
+  "Mono to caption, 13 → 14 (1.08).": {
+    "ja": "mono から caption、13 → 14（1.08）。",
+    "tr": "mono'dan caption'a, 13 → 14 (1.08).",
+    "ru": "От mono к caption, 13 → 14 (1.08).",
+    "zh": "mono 到 caption，13 → 14（1.08）。",
+    "pt": "De mono a caption, 13 → 14 (1.08)."
+  },
+  "Major second": {
+    "ja": "長 2 度",
+    "tr": "Büyük ikili",
+    "ru": "Большая секунда",
+    "zh": "大二度",
+    "pt": "Segunda maior"
+  },
+  "Caption to body, 14 → 16 (1.14). Title's levels, 12 to 24, step about 1.15.": {
+    "ja": "caption から body、14 → 16（1.14）。Title のレベルは 12 から 24 まで、約 1.15 ずつ上がります。",
+    "tr": "caption'dan body'ye, 14 → 16 (1.14). Title'ın düzeyleri 12'den 24'e yaklaşık 1.15'lik adımlarla çıkar.",
+    "ru": "От caption к body, 14 → 16 (1.14). Уровни Title, от 12 до 24, идут с шагом около 1.15.",
+    "zh": "caption 到 body，14 → 16（1.14）。Title 的各级从 12 到 24，每级约 1.15。",
+    "pt": "De caption a body, 14 → 16 (1.14). Os níveis do Title, de 12 a 24, sobem cerca de 1.15 por passo."
+  },
+  "Minor third": {
+    "ja": "短 3 度",
+    "tr": "Küçük üçlü",
+    "ru": "Малая терция",
+    "zh": "小三度",
+    "pt": "Terça menor"
+  },
+  "Not used.": {
+    "ja": "使われていません。",
+    "tr": "Kullanılmıyor.",
+    "ru": "Не используется.",
+    "zh": "未使用。",
+    "pt": "Não usada."
+  },
+  "Major third": {
+    "ja": "長 3 度",
+    "tr": "Büyük üçlü",
+    "ru": "Большая терция",
+    "zh": "大三度",
+    "pt": "Terça maior"
+  },
+  "Button heights 32 → 40 (1.25); the steps above it close in (1.2, 1.17): they go up by 8, not by a ratio.": {
+    "ja": "Button の高さ 32 → 40（1.25）。その上のステップは詰まっていきます（1.2、1.17）。比率ではなく 8 ずつ上がるためです。",
+    "tr": "Button yükseklikleri 32 → 40 (1.25); üstündeki adımlar daralır (1.2, 1.17): bir oranla değil, 8'er 8'er artarlar.",
+    "ru": "Высоты Button 32 → 40 (1.25); шаги выше сближаются (1.2, 1.17): они растут на 8, а не в заданное число раз.",
+    "zh": "Button 的高度 32 → 40（1.25）；再往上的级差逐渐收窄（1.2、1.17）：它们每次加 8，而不是按比例增长。",
+    "pt": "Alturas do Button 32 → 40 (1.25); os passos acima se estreitam (1.2, 1.17): sobem de 8 em 8, não por uma razão."
+  },
+  "Perfect fourth": {
+    "ja": "完全 4 度",
+    "tr": "Tam dörtlü",
+    "ru": "Чистая кварта",
+    "zh": "纯四度",
+    "pt": "Quarta justa"
+  },
+  "Spacing 12 → 16, 24 → 32, 48 → 64.": {
+    "ja": "スペーシング 12 → 16、24 → 32、48 → 64。",
+    "tr": "Boşluk 12 → 16, 24 → 32, 48 → 64.",
+    "ru": "Отступы 12 → 16, 24 → 32, 48 → 64.",
+    "zh": "间距 12 → 16、24 → 32、48 → 64。",
+    "pt": "Espaçamento 12 → 16, 24 → 32, 48 → 64."
+  },
+  "√2 (augmented fourth)": {
+    "ja": "√2（増 4 度）",
+    "tr": "√2 (artık dörtlü)",
+    "ru": "√2 (увеличенная кварта)",
+    "zh": "√2（增四度）",
+    "pt": "√2 (quarta aumentada)"
+  },
+  "Body to title, 16 → 22 (1.375), and title to the smallest display (1.364): close. Spacing's average step is √2 exactly.": {
+    "ja": "body から title、16 → 22（1.375）、および title から最小の display（1.364）：近い値です。スペーシングの平均ステップはちょうど √2 です。",
+    "tr": "body'den title'a, 16 → 22 (1.375) ve title'dan en küçük display'e (1.364): yakın. Boşlukların ortalama adımı tam olarak √2'dir.",
+    "ru": "От body к title, 16 → 22 (1.375), и от title к наименьшему display (1.364): близко. Средний шаг отступов — ровно √2.",
+    "zh": "body 到 title，16 → 22（1.375），以及 title 到最小的 display（1.364）：很接近。间距的平均级差恰好是 √2。",
+    "pt": "De body a title, 16 → 22 (1.375), e de title ao menor display (1.364): perto. O passo médio do espaçamento é exatamente √2."
+  },
+  "Perfect fifth": {
+    "ja": "完全 5 度",
+    "tr": "Tam beşli",
+    "ru": "Чистая квинта",
+    "zh": "纯五度",
+    "pt": "Quinta justa"
+  },
+  "Spacing 8 → 12, 16 → 24, 32 → 48; body's line, 24 ÷ 16.": {
+    "ja": "スペーシング 8 → 12、16 → 24、32 → 48。body の行、24 ÷ 16。",
+    "tr": "Boşluk 8 → 12, 16 → 24, 32 → 48; body'nin satırı, 24 ÷ 16.",
+    "ru": "Отступы 8 → 12, 16 → 24, 32 → 48; строка body, 24 ÷ 16.",
+    "zh": "间距 8 → 12、16 → 24、32 → 48；body 的行高，24 ÷ 16。",
+    "pt": "Espaçamento 8 → 12, 16 → 24, 32 → 48; a linha do body, 24 ÷ 16."
+  },
+  "Golden ratio": {
+    "ja": "黄金比",
+    "tr": "Altın oran",
+    "ru": "Золотое сечение",
+    "zh": "黄金比例",
+    "pt": "Proporção áurea"
+  },
+  "A row's height against the line it holds (above).": {
+    "ja": "ローの高さと、それが収める行との比（上記）。",
+    "tr": "Bir sıranın yüksekliğinin, içindeki satıra oranı (yukarıda).",
+    "ru": "Высота ряда относительно строки, которую он вмещает (выше).",
+    "zh": "一行的高度与它所容纳的行高之比（见上）。",
+    "pt": "A altura de uma fileira em relação à linha que ela contém (acima)."
+  },
+  "Octave": {
+    "ja": "オクターブ",
+    "tr": "Oktav",
+    "ru": "Октава",
+    "zh": "八度",
+    "pt": "Oitava"
+  },
+  "Spacing's tiers: 4, 8, 16, 32. A fifth and then a fourth make an octave: 8 → 12 → 16.": {
+    "ja": "スペーシングの段階：4、8、16、32。5 度のあとに 4 度でオクターブになります：8 → 12 → 16。",
+    "tr": "Boşlukların kademeleri: 4, 8, 16, 32. Bir beşli ve ardından bir dörtlü bir oktav eder: 8 → 12 → 16.",
+    "ru": "Уровни отступов: 4, 8, 16, 32. Квинта, а затем кварта дают октаву: 8 → 12 → 16.",
+    "zh": "间距的层级：4、8、16、32。一个五度加一个四度构成一个八度：8 → 12 → 16。",
+    "pt": "Os níveis do espaçamento: 4, 8, 16, 32. Uma quinta e depois uma quarta fazem uma oitava: 8 → 12 → 16."
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "What it is": {
+    "ja": "内容",
+    "tr": "Nedir",
+    "ru": "Что это",
+    "zh": "它是什么",
+    "pt": "O que é"
+  },
+  "√2 paper (ISO 216)": {
+    "ja": "√2 の用紙（ISO 216）",
+    "tr": "√2 kâğıt (ISO 216)",
+    "ru": "Бумага √2 (ISO 216)",
+    "zh": "√2 纸张（ISO 216）",
+    "pt": "Papel √2 (ISO 216)"
+  },
+  "A4 is 210 × 297 mm. Fold it in half and the half (A5) has the same shape: √2 is the only ratio that does that.": {
+    "ja": "A4 は 210 × 297 mm です。半分に折ると、その半分（A5）は同じ形になります。それができる比率は √2 だけです。",
+    "tr": "A4 210 × 297 mm'dir. İkiye katlayın, yarısı (A5) aynı biçimdedir: bunu yapan tek oran √2'dir.",
+    "ru": "A4 — это 210 × 297 мм. Сложите его пополам, и половина (A5) будет той же формы: √2 — единственное соотношение, при котором так получается.",
+    "zh": "A4 是 210 × 297 mm。对折之后，一半（A5）的形状相同：只有 √2 这个比例能做到。",
+    "pt": "O A4 tem 210 × 297 mm. Dobre-o ao meio e a metade (A5) tem o mesmo formato: √2 é a única razão que faz isso."
+  },
+  "Doubling": {
+    "ja": "倍増",
+    "tr": "İkiye katlama",
+    "ru": "Удвоение",
+    "zh": "翻倍",
+    "pt": "Dobro"
+  },
+  "Each size twice the one before: 4, 8, 16, 32.": {
+    "ja": "各サイズが前のサイズの 2 倍：4、8、16、32。",
+    "tr": "Her boyut bir öncekinin iki katı: 4, 8, 16, 32.",
+    "ru": "Каждый размер вдвое больше предыдущего: 4, 8, 16, 32.",
+    "zh": "每个尺寸是前一个的两倍：4、8、16、32。",
+    "pt": "Cada tamanho o dobro do anterior: 4, 8, 16, 32."
+  },
+  "The 8pt grid": {
+    "ja": "8pt グリッド",
+    "tr": "8pt ızgara",
+    "ru": "Сетка 8pt",
+    "zh": "8pt 网格",
+    "pt": "A grade de 8pt"
+  },
+  "Every size a multiple of 8 (Material's 8dp).": {
+    "ja": "すべてのサイズが 8 の倍数（Material の 8dp）。",
+    "tr": "Her boyut 8'in katı (Material'ın 8dp'si).",
+    "ru": "Каждый размер кратен 8 (8dp в Material).",
+    "zh": "每个尺寸都是 8 的倍数（Material 的 8dp）。",
+    "pt": "Cada tamanho um múltiplo de 8 (o 8dp do Material)."
+  },
+  "The 4px baseline": {
+    "ja": "4px ベースライン",
+    "tr": "4px taban çizgisi",
+    "ru": "Базовая линия 4px",
+    "zh": "4px 基线",
+    "pt": "A linha de base de 4px"
+  },
+  "Every line height a multiple of 4, so a block of text is a whole number of steps tall and what follows starts on the grid.": {
+    "ja": "すべての行の高さが 4 の倍数なので、テキストのブロックの高さはステップの整数倍になり、続くものがグリッド上から始まります。",
+    "tr": "Her satır yüksekliği 4'ün katıdır; böylece bir metin bloğu tam sayıda adım yüksekliğinde olur ve ardından gelen şey ızgarada başlar.",
+    "ru": "Каждая высота строки кратна 4, поэтому блок текста по высоте равен целому числу шагов, а то, что следует за ним, начинается на сетке.",
+    "zh": "每个行高都是 4 的倍数，因此一段文字的高度是整数个级，其后的内容也从网格上开始。",
+    "pt": "Cada altura de linha é um múltiplo de 4, de modo que um bloco de texto tem um número inteiro de passos de altura e o que vem depois começa na grade."
+  },
+  "The rule of thirds": {
+    "ja": "三分割法",
+    "tr": "Üçler kuralı",
+    "ru": "Правило третей",
+    "zh": "三分法",
+    "pt": "A regra dos terços"
+  },
+  "A frame cut 3 × 3; the subject on a line, or where two cross.": {
+    "ja": "フレームを 3 × 3 に分け、被写体を線の上、または 2 本の線が交わるところに置きます。",
+    "tr": "3 × 3'e bölünmüş bir kadraj; konu bir çizginin üzerinde ya da iki çizginin kesiştiği yerde.",
+    "ru": "Кадр, разделённый 3 × 3; объект — на линии или там, где две линии пересекаются.",
+    "zh": "把画面分成 3 × 3；主体放在一条线上，或两条线的交点处。",
+    "pt": "Um quadro cortado em 3 × 3; o assunto sobre uma linha, ou onde duas se cruzam."
+  },
+  "Photo shapes": {
+    "ja": "写真の形",
+    "tr": "Fotoğraf biçimleri",
+    "ru": "Форматы фотографий",
+    "zh": "照片的形状",
+    "pt": "Formatos de foto"
+  },
+  "4:3 (1.333) is most phone cameras; 3:2 (1.5) is 35mm film and most larger cameras; 16:9 (1.778) is video and screens.": {
+    "ja": "4:3（1.333）はほとんどのスマートフォンのカメラ、3:2（1.5）は 35mm フィルムとより大きなカメラの多く、16:9（1.778）は動画と画面です。",
+    "tr": "4:3 (1.333) çoğu telefon kamerasıdır; 3:2 (1.5) 35mm film ve daha büyük kameraların çoğudur; 16:9 (1.778) video ve ekranlardır.",
+    "ru": "4:3 (1.333) — большинство камер телефонов; 3:2 (1.5) — 35-мм плёнка и большинство более крупных камер; 16:9 (1.778) — видео и экраны.",
+    "zh": "4:3（1.333）是大多数手机相机；3:2（1.5）是 35mm 胶片和大多数更大的相机；16:9（1.778）是视频和屏幕。",
+    "pt": "4:3 (1.333) é a maioria das câmeras de celular; 3:2 (1.5) é o filme 35mm e a maioria das câmeras maiores; 16:9 (1.778) é vídeo e telas."
+  },
+  "The Grid. A digital frontier.": {
+    "ja": "グリッド。デジタルのフロンティア。",
+    "tr": "Izgara. Dijital bir sınır.",
+    "ru": "Сетка. Цифровой рубеж.",
+    "zh": "网格。数字的疆界。",
+    "pt": "A Grade. Uma fronteira digital."
+  },
+  "Picture every button, row and card as traffic on one highway, all in the same lanes. The lanes are 8px wide. This page is the map.": {
+    "ja": "すべてのボタン、ロー、カードを、同じ車線を走る一本のハイウェイ上の車だと想像してください。車線の幅は 8px です。このページはその地図です。",
+    "tr": "Her düğmeyi, sırayı ve kartı tek bir otoyoldaki trafik olarak düşünün; hepsi aynı şeritlerde. Şeritler 8px genişliğindedir. Bu sayfa haritadır.",
+    "ru": "Представьте каждую кнопку, ряд и карточку как машины на одном шоссе, все — в одних и тех же полосах. Ширина полосы — 8px. Эта страница — карта.",
+    "zh": "把每个按钮、每一行和每张卡片想象成同一条高速公路上的车流，全都行驶在相同的车道里。车道宽 8px。本页就是地图。",
+    "pt": "Imagine cada botão, fileira e cartão como tráfego em uma só rodovia, todos nas mesmas faixas. As faixas têm 8px de largura. Esta página é o mapa."
+  },
+  "How big things are next to each other. The <1>8px grid</1> sets every size; the golden ratio is a check on one kind of size, the height of a row that holds a line of text. Every number here is read from NURVUS's own tokens, and every drawing is to scale: 1px here is 1px of the design, at the default 16px text size.": {
+    "ja": "ものが互いに並んだときの大きさについてです。<1>8px グリッド</1>がすべてのサイズを決めます。黄金比は、1 種類のサイズ、つまりテキスト 1 行を収めるローの高さに対する確認です。ここにある数値はすべて NURVUS 自身のトークンから読み取られ、図はすべて原寸です。ここでの 1px は、既定の 16px のテキストサイズにおけるデザインの 1px です。",
+    "tr": "Şeylerin yan yana ne kadar büyük olduğu. <1>8px ızgara</1> her boyutu belirler; altın oran tek bir boyut türü için bir denetimdir: bir satır metin tutan sıranın yüksekliği. Buradaki her sayı NURVUS'un kendi token'larından okunur ve her çizim ölçeklidir: buradaki 1px, varsayılan 16px metin boyutunda tasarımın 1px'idir.",
+    "ru": "О том, насколько велики вещи рядом друг с другом. <1>Сетка 8px</1> задаёт каждый размер; золотое сечение — проверка для одного вида размера: высоты ряда, вмещающего строку текста. Каждое число здесь прочитано из собственных токенов NURVUS, и каждый рисунок выполнен в масштабе: 1px здесь — это 1px дизайна при размере текста по умолчанию 16px.",
+    "zh": "关于事物彼此并排时的大小。<1>8px 网格</1>决定每一个尺寸；黄金比例只用来检验一类尺寸：容纳一行文字的行的高度。这里的每个数字都读取自 NURVUS 自己的令牌，每幅图都按比例绘制：在默认的 16px 文字大小下，这里的 1px 就是设计中的 1px。",
+    "pt": "O quão grandes as coisas são umas ao lado das outras. A <1>grade de 8px</1> define todos os tamanhos; a proporção áurea é uma verificação para um tipo de tamanho, a altura de uma fileira que contém uma linha de texto. Cada número aqui é lido dos próprios tokens do NURVUS, e cada desenho está em escala: 1px aqui é 1px do design, no tamanho de texto padrão de 16px."
+  },
+  "The Golden Ratio": {
+    "ja": "黄金比",
+    "tr": "Altın Oran",
+    "ru": "Золотое сечение",
+    "zh": "黄金比例",
+    "pt": "A Proporção Áurea"
+  },
+  "Split a line into two parts so that <1>the whole is to the long part as the long part is to the short part</1>. There is only one way to do it, and the ratio comes out at <2>1.618…</2>, called φ (phi). It is (1 + √5) ÷ 2, about 1.618034. A box drawn on it tends to look balanced: neither squat nor stretched.": {
+    "ja": "1 本の線を 2 つに分け、<1>全体と長い部分の比が、長い部分と短い部分の比に等しくなる</1>ようにします。その分け方はひとつしかなく、比率は <2>1.618…</2> になります。これを φ（ファイ）と呼びます。(1 + √5) ÷ 2、およそ 1.618034 です。この比で描いた箱は、ずんぐりでも間延びでもなく、釣り合って見えやすくなります。",
+    "tr": "Bir çizgiyi iki parçaya öyle bölün ki <1>bütünün uzun parçaya oranı, uzun parçanın kısa parçaya oranına eşit olsun</1>. Bunu yapmanın tek bir yolu vardır ve oran <2>1.618…</2> çıkar; adı φ'dir (fi). (1 + √5) ÷ 2, yaklaşık 1.618034'tür. Bu oranla çizilen bir kutu çoğunlukla dengeli görünür: ne basık ne uzamış.",
+    "ru": "Разделите отрезок на две части так, чтобы <1>целое относилось к длинной части так же, как длинная часть — к короткой</1>. Сделать это можно только одним способом, и соотношение получается <2>1.618…</2>, его называют φ (фи). Это (1 + √5) ÷ 2, примерно 1.618034. Прямоугольник, построенный на нём, обычно выглядит уравновешенным: ни приземистым, ни вытянутым.",
+    "zh": "把一条线分成两段，使<1>整体与长段之比等于长段与短段之比</1>。这样的分法只有一种，得到的比例是 <2>1.618…</2>，称为 φ（phi）。它等于 (1 + √5) ÷ 2，约为 1.618034。按它画出的方框往往看起来很均衡：既不扁也不长。",
+    "pt": "Divida uma linha em duas partes de modo que <1>o todo esteja para a parte longa assim como a parte longa está para a parte curta</1>. Só há uma maneira de fazer isso, e a razão resulta em <2>1.618…</2>, chamada φ (fi). É (1 + √5) ÷ 2, cerca de 1.618034. Uma caixa desenhada com ela tende a parecer equilibrada: nem achatada nem esticada."
+  },
+  "a + b = 2.618, and 2.618 ÷ 1.618 = 1.618 ÷ 1 = 1.618.": {
+    "ja": "a + b = 2.618、そして 2.618 ÷ 1.618 = 1.618 ÷ 1 = 1.618。",
+    "tr": "a + b = 2.618 ve 2.618 ÷ 1.618 = 1.618 ÷ 1 = 1.618.",
+    "ru": "a + b = 2.618, и 2.618 ÷ 1.618 = 1.618 ÷ 1 = 1.618.",
+    "zh": "a + b = 2.618，且 2.618 ÷ 1.618 = 1.618 ÷ 1 = 1.618。",
+    "pt": "a + b = 2.618, e 2.618 ÷ 1.618 = 1.618 ÷ 1 = 1.618."
+  },
+  "A golden rectangle, 161.8 × 100. Take a square off it, and what is left (61.8 × 100) is golden again.": {
+    "ja": "黄金長方形、161.8 × 100。そこから正方形を取り除くと、残り（61.8 × 100）もまた黄金長方形です。",
+    "tr": "Bir altın dikdörtgen, 161.8 × 100. Ondan bir kare çıkarın, kalan (61.8 × 100) yine altındır.",
+    "ru": "Золотой прямоугольник, 161.8 × 100. Отрежьте от него квадрат, и то, что останется (61.8 × 100), снова будет золотым.",
+    "zh": "一个黄金矩形，161.8 × 100。从中去掉一个正方形，剩下的部分（61.8 × 100）仍是黄金矩形。",
+    "pt": "Um retângulo áureo, 161.8 × 100. Tire dele um quadrado, e o que sobra (61.8 × 100) é áureo de novo."
+  },
+  "Fibonacci": {
+    "ja": "フィボナッチ",
+    "tr": "Fibonacci",
+    "ru": "Фибоначчи",
+    "zh": "斐波那契",
+    "pt": "Fibonacci"
+  },
+  "Start with 1, 1 and keep adding the last two: 1, 1, 2, 3, 5, <1>8, 13, 21, 34, 55</1>. Divide each by the one before and the answer settles on 1.618. Two are NURVUS sizes already: 8 is the default gap, and 13 the compact text (code, Anchor's rows). 21 rounds to the 20 line, and 55 to the 56 control.": {
+    "ja": "1、1 から始めて、直前の 2 つを足し続けます：1、1、2、3、5、<1>8、13、21、34、55</1>。それぞれをひとつ前の数で割ると、答えは 1.618 に落ち着きます。このうち 2 つはすでに NURVUS のサイズです。8 は既定の間隔、13 はコンパクトなテキスト（コード、Anchor のロー）です。21 は 20 の行に、55 は 56 のコントロールに丸められます。",
+    "tr": "1, 1 ile başlayın ve son ikisini toplamayı sürdürün: 1, 1, 2, 3, 5, <1>8, 13, 21, 34, 55</1>. Her birini bir öncekine bölün, sonuç 1.618'e oturur. İkisi zaten NURVUS boyutudur: 8 varsayılan boşluktur, 13 de sıkı metin (kod, Anchor'ın sıraları). 21, 20 satıra; 55 de 56'lık denetime yuvarlanır.",
+    "ru": "Начните с 1, 1 и продолжайте складывать два последних числа: 1, 1, 2, 3, 5, <1>8, 13, 21, 34, 55</1>. Разделите каждое на предыдущее, и результат сойдётся к 1.618. Два из них уже являются размерами NURVUS: 8 — промежуток по умолчанию, а 13 — компактный текст (код, ряды Anchor). 21 округляется до строки 20, а 55 — до элемента управления 56.",
+    "zh": "从 1、1 开始，不断把最后两个数相加：1、1、2、3、5、<1>8、13、21、34、55</1>。用每个数除以前一个数，结果会稳定在 1.618。其中两个已经是 NURVUS 的尺寸：8 是默认间隙，13 是紧凑文字（代码、Anchor 的行）。21 取整为 20 行高，55 取整为 56 的控件。",
+    "pt": "Comece com 1, 1 e continue somando os dois últimos: 1, 1, 2, 3, 5, <1>8, 13, 21, 34, 55</1>. Divida cada um pelo anterior e a resposta se estabiliza em 1.618. Dois já são tamanhos do NURVUS: 8 é o intervalo padrão, e 13 o texto compacto (código, as fileiras do Anchor). 21 arredonda para a linha 20, e 55 para o controle de 56."
+  },
+  "Each square drawn at its size in px.": {
+    "ja": "各正方形は、その px サイズのまま描かれています。",
+    "tr": "Her kare kendi px boyutunda çizilmiştir.",
+    "ru": "Каждый квадрат нарисован в своём размере в px.",
+    "zh": "每个正方形都按其 px 尺寸绘制。",
+    "pt": "Cada quadrado desenhado em seu tamanho em px."
+  },
+  "How a Height Is Worked Out": {
+    "ja": "高さの求め方",
+    "tr": "Bir Yükseklik Nasıl Hesaplanır",
+    "ru": "Как вычисляется высота",
+    "zh": "高度是怎样算出来的",
+    "pt": "Como uma Altura É Calculada"
+  },
+  "<1>From the line height</1> of the text the row holds: not the font size, not the width. <2>Multiply it by 1.618, then take the nearest half step of the grid (a multiple of 4).</2> The shaded band is the line; the box around it is the row.": {
+    "ja": "ローが収めるテキストの<1>行の高さから</1>求めます。フォントサイズでも幅でもありません。<2>それに 1.618 を掛け、グリッドの最も近い半ステップ（4 の倍数）を取ります。</2>塗られた帯が行で、それを囲む箱がローです。",
+    "tr": "Sıranın tuttuğu metnin <1>satır yüksekliğinden</1>: yazı boyutundan değil, genişlikten değil. <2>Onu 1.618 ile çarpın, sonra ızgaranın en yakın yarım adımını (4'ün bir katını) alın.</2> Gölgeli şerit satırdır; çevresindeki kutu sıradır.",
+    "ru": "<1>От высоты строки</1> текста, который вмещает ряд: не от размера шрифта и не от ширины. <2>Умножьте её на 1.618, затем возьмите ближайший полушаг сетки (кратное 4).</2> Затенённая полоса — это строка; рамка вокруг неё — ряд.",
+    "zh": "<1>从行高出发</1>，即该行所容纳文字的行高：不是字号，也不是宽度。<2>把它乘以 1.618，然后取网格上最接近的半级（4 的倍数）。</2>带阴影的色带是行高；围着它的方框是行。",
+    "pt": "<1>A partir da altura de linha</1> do texto que a fileira contém: não do tamanho da fonte, não da largura. <2>Multiplique-a por 1.618 e depois pegue o meio passo mais próximo da grade (um múltiplo de 4).</2> A faixa sombreada é a linha; a caixa em volta dela é a fileira."
+  },
+  "Drawn to scale. Small and medium are NURVUS's Button heights (32 and 40), which is why these rows sit well beside a page's buttons.": {
+    "ja": "原寸で描かれています。small と medium は NURVUS の Button の高さ（32 と 40）で、だからこそこれらのローはページのボタンの横にうまく収まります。",
+    "tr": "Ölçekli çizilmiştir. small ve medium, NURVUS'un Button yükseklikleridir (32 ve 40); bu sıraların bir sayfanın düğmelerinin yanında iyi durmasının nedeni budur.",
+    "ru": "Нарисовано в масштабе. small и medium — высоты Button в NURVUS (32 и 40), поэтому эти ряды хорошо смотрятся рядом с кнопками страницы.",
+    "zh": "按比例绘制。small 和 medium 是 NURVUS 的 Button 高度（32 和 40），这就是这些行与页面上的按钮并排时很协调的原因。",
+    "pt": "Desenhado em escala. small e medium são as alturas do Button do NURVUS (32 e 40), e é por isso que essas fileiras ficam bem ao lado dos botões de uma página."
+  },
+  "<1>32 is the 20 line × 1.618, so it fits the golden ratio</1>. An <2>Anchor</2> row is drawn 28 (its 20 line and 4 above and below), close together for a mouse; 32 is its golden height. Where a finger uses it, draw 40 and reach 44, as a medium Button does: 40 is the golden height of the 24 line, and twice the 20. Every part's height as drawn, and the padding it leaves: <3>Spacing and Sizes</3>.": {
+    "ja": "<1>32 は 20 の行 × 1.618 なので、黄金比に合います</1>。<2>Anchor</2> のローは 28（20 の行とその上下に 4）で描かれ、マウス向けに詰まっています。32 がその黄金比の高さです。指で使う場所では、medium の Button と同じように 40 で描いて 44 に届かせます。40 は 24 の行の黄金比の高さであり、20 の 2 倍でもあります。各パーツの描かれた高さと、それが残すパディングは<3>スペーシングとサイズ</3>にあります。",
+    "tr": "<1>32, 20 satır × 1.618'dir, yani altın orana uyar</1>. Bir <2>Anchor</2> sırası 28 çizilir (20 satırı ile üstünde ve altında 4), fare için sık; 32 onun altın yüksekliğidir. Parmağın kullandığı yerde, medium bir Button gibi 40 çizin ve 44'e ulaşın: 40, 24 satırın altın yüksekliğidir ve 20'nin iki katıdır. Her parçanın çizilen yüksekliği ve bıraktığı iç boşluk: <3>Boşluklar ve Boyutlar</3>.",
+    "ru": "<1>32 — это строка 20 × 1.618, так что оно соответствует золотому сечению</1>. Ряд <2>Anchor</2> рисуется высотой 28 (его строка 20 и по 4 сверху и снизу), плотно — для мыши; 32 — его золотая высота. Там, где им пользуется палец, рисуйте 40 и доводите до 44, как это делает Button размера medium: 40 — золотая высота строки 24 и вдвое больше 20. Высота каждой части в том виде, как она нарисована, и поля, которые она оставляет: <3>Отступы и размеры</3>.",
+    "zh": "<1>32 是 20 行高 × 1.618，所以它符合黄金比例</1>。<2>Anchor</2> 的行绘制为 28（它的 20 行高加上下各 4），对鼠标来说排得紧凑；32 是它的黄金高度。在用手指操作的地方，请像 medium 的 Button 那样绘制为 40 并让触控范围达到 44：40 是 24 行高的黄金高度，也是 20 的两倍。每个部件实际绘制的高度及其留下的内边距，见<3>间距与尺寸</3>。",
+    "pt": "<1>32 é a linha 20 × 1.618, portanto se encaixa na proporção áurea</1>. Uma fileira do <2>Anchor</2> é desenhada com 28 (sua linha 20 e 4 acima e abaixo), juntas para um mouse; 32 é sua altura áurea. Onde um dedo a usa, desenhe 40 e alcance 44, como faz um Button medium: 40 é a altura áurea da linha 24, e o dobro da 20. A altura de cada parte como é desenhada, e o preenchimento que ela deixa: <3>Espaçamento e Tamanhos</3>."
+  },
+  "What Each Height Gives a Finger": {
+    "ja": "それぞれの高さが指に与えるもの",
+    "tr": "Her Yükseklik Parmağa Ne Verir",
+    "ru": "Что каждая высота даёт пальцу",
+    "zh": "每种高度给手指留出多少",
+    "pt": "O Que Cada Altura Dá a um Dedo"
+  },
+  "A finger needs <1>44</1> (Button's <2>fingerTarget</2>). A row's target can reach past what is drawn into the space around it, but not into the next row: with rows 4 apart, it gets 2 more above and 2 below. The bar beside each row is what a finger can hit: green reaches 44, red does not.": {
+    "ja": "指には <1>44</1> が必要です（Button の <2>fingerTarget</2>）。ローのターゲットは、描かれた範囲を超えて周囲のスペースまで広げられますが、隣のローには入れません。ローの間隔が 4 なら、上に 2、下に 2 多く得られます。各ローの横のバーは、指が当てられる範囲です。緑は 44 に届き、赤は届きません。",
+    "tr": "Bir parmağın <1>44</1>'e ihtiyacı vardır (Button'ın <2>fingerTarget</2> değeri). Bir sıranın hedefi çizilenin ötesine, çevresindeki boşluğa uzanabilir ama bir sonraki sıraya giremez: sıralar 4 aralıklıyken üstte 2, altta 2 daha alır. Her sıranın yanındaki çubuk, bir parmağın basabileceği alandır: yeşil 44'e ulaşır, kırmızı ulaşmaz.",
+    "ru": "Пальцу нужно <1>44</1> (<2>fingerTarget</2> у Button). Область нажатия ряда может выходить за нарисованное в пространство вокруг, но не в соседний ряд: при рядах через 4 она получает ещё 2 сверху и 2 снизу. Полоска рядом с каждым рядом показывает, куда может попасть палец: зелёная достигает 44, красная — нет.",
+    "zh": "手指需要 <1>44</1>（Button 的 <2>fingerTarget</2>）。一行的触控目标可以超出所绘范围、伸入周围的空隙，但不能伸入下一行：行间距为 4 时，它在上方多得 2，下方多得 2。每行旁边的色条表示手指能点到的范围：绿色达到 44，红色没有达到。",
+    "pt": "Um dedo precisa de <1>44</1> (o <2>fingerTarget</2> do Button). O alvo de uma fileira pode ir além do que é desenhado, entrando no espaço ao redor, mas não na fileira seguinte: com fileiras a 4 de distância, ele ganha mais 2 acima e 2 abaixo. A barra ao lado de cada fileira é o que um dedo consegue acertar: a verde alcança 44, a vermelha não."
+  },
+  "Reaches <1>28</1>.": {
+    "ja": "<1>28</1> に届きます。",
+    "tr": "<1>28</1>'e ulaşır.",
+    "ru": "Достигает <1>28</1>.",
+    "zh": "可触及 <1>28</1>。",
+    "pt": "Alcança <1>28</1>."
+  },
+  "Reaches <1>36</1>.": {
+    "ja": "<1>36</1> に届きます。",
+    "tr": "<1>36</1>'ya ulaşır.",
+    "ru": "Достигает <1>36</1>.",
+    "zh": "可触及 <1>36</1>。",
+    "pt": "Alcança <1>36</1>."
+  },
+  "Reaches <1>44</1>.": {
+    "ja": "<1>44</1> に届きます。",
+    "tr": "<1>44</1>'e ulaşır.",
+    "ru": "Достигает <1>44</1>.",
+    "zh": "可触及 <1>44</1>。",
+    "pt": "Alcança <1>44</1>."
+  },
+  "Reaches <1>48</1>.": {
+    "ja": "<1>48</1> に届きます。",
+    "tr": "<1>48</1>'e ulaşır.",
+    "ru": "Достигает <1>48</1>.",
+    "zh": "可触及 <1>48</1>。",
+    "pt": "Alcança <1>48</1>."
+  },
+  "Can We Keep the 4px Grid?": {
+    "ja": "4px グリッドは保てるか",
+    "tr": "4px Izgarayı Koruyabilir miyiz?",
+    "ru": "Можно ли оставить сетку 4px?",
+    "zh": "我们能保留 4px 网格吗？",
+    "pt": "Podemos Manter a Grade de 4px?"
+  },
+  "Every size stays on the 8px grid and its 4px half steps. φ is a test for one kind of size, a row or a control against the line it holds (line × 1.618, then the nearest 4), not a new grid: spacing and type keep their own ratios, below.": {
+    "ja": "すべてのサイズは 8px グリッドとその 4px の半ステップの上にとどまります。φ は 1 種類のサイズ、つまりローやコントロールとそれが収める行との関係（行 × 1.618、そして最も近い 4 の倍数）を確かめるためのもので、新しいグリッドではありません。スペーシングと文字は、以下のとおり、それぞれ独自の比率を保ちます。",
+    "tr": "Her boyut 8px ızgarada ve onun 4px'lik yarım adımlarında kalır. φ tek bir boyut türü için bir sınamadır: bir sıranın ya da denetimin, tuttuğu satıra göre yüksekliği (satır × 1.618, sonra en yakın 4); yeni bir ızgara değildir. Boşluklar ve yazı, aşağıda görüldüğü gibi kendi oranlarını korur.",
+    "ru": "Каждый размер остаётся на сетке 8px и её полушагах в 4px. φ — это проверка для одного вида размера, ряда или элемента управления относительно строки, которую он вмещает (строка × 1.618, затем ближайшее кратное 4), а не новая сетка: отступы и шрифт сохраняют собственные соотношения, о них ниже.",
+    "zh": "每个尺寸都留在 8px 网格及其 4px 的半级上。φ 只用来检验一类尺寸，即一行或一个控件相对于它所容纳行高的高度（行高 × 1.618，再取最接近的 4 的倍数），而不是一套新网格：间距和文字各自保留自己的比例，见下文。",
+    "pt": "Todos os tamanhos ficam na grade de 8px e em seus meios passos de 4px. φ é um teste para um tipo de tamanho, uma fileira ou um controle em relação à linha que contém (linha × 1.618, depois o 4 mais próximo), não uma nova grade: o espaçamento e a tipografia mantêm suas próprias razões, abaixo."
+  },
+  "Can φ have a place in NURVUS's spacing and sizing on the 4px system, or does the system need to change? Three things answer it, each read from the tokens.": {
+    "ja": "φ は、4px システムの上で NURVUS のスペーシングとサイズに居場所を持てるのでしょうか。それともシステムを変える必要があるのでしょうか。3 つのことがそれに答えます。どれもトークンから読み取ったものです。",
+    "tr": "φ, 4px sisteminde NURVUS'un boşluk ve boyutlarında yer bulabilir mi, yoksa sistemin değişmesi mi gerekir? Buna üç şey yanıt verir; her biri token'lardan okunur.",
+    "ru": "Может ли φ найти место в отступах и размерах NURVUS на системе 4px, или систему нужно менять? На это отвечают три вещи, каждая прочитана из токенов.",
+    "zh": "在 4px 体系下，φ 能否在 NURVUS 的间距和尺寸中占有一席之地，还是这套体系需要改变？有三件事可以回答，每一件都读取自令牌。",
+    "pt": "φ pode ter um lugar no espaçamento e nos tamanhos do NURVUS dentro do sistema de 4px, ou o sistema precisa mudar? Três coisas respondem, cada uma lida dos tokens."
+  },
+  "The Golden Heights on the Grid": {
+    "ja": "グリッド上の黄金比の高さ",
+    "tr": "Izgaradaki Altın Yükseklikler",
+    "ru": "Золотые высоты на сетке",
+    "zh": "网格上的黄金高度",
+    "pt": "As Alturas Áureas na Grade"
+  },
+  "Rounding to a step of 4 moves a height by 2 at most. Every golden height here stays within 5% of φ after it is rounded, closer than the eye can tell, so the grid costs the golden ratio nothing where it is used.": {
+    "ja": "4 のステップに丸めても、高さは最大で 2 しか動きません。ここにある黄金比の高さはどれも、丸めたあとも φ から 5% 以内に収まり、目では区別できないほど近いので、グリッドは黄金比が使われる場所で何も損ないません。",
+    "tr": "4'lük bir adıma yuvarlamak bir yüksekliği en fazla 2 oynatır. Buradaki her altın yükseklik, yuvarlandıktan sonra φ'nin %5'i içinde kalır; gözün ayırt edebileceğinden daha yakın. Yani ızgara, altın orana kullanıldığı yerde hiçbir şey kaybettirmez.",
+    "ru": "Округление до шага 4 сдвигает высоту самое большее на 2. Каждая золотая высота здесь после округления остаётся в пределах 5% от φ — ближе, чем различает глаз, так что там, где золотое сечение используется, сетка ничего у него не отнимает.",
+    "zh": "取整到 4 的级最多让高度移动 2。这里的每个黄金高度在取整后都保持在 φ 的 5% 以内，比肉眼能分辨的还要接近，所以在用到黄金比例的地方，网格不会让它损失什么。",
+    "pt": "Arredondar para um passo de 4 move uma altura em 2 no máximo. Toda altura áurea aqui fica a menos de 5% de φ depois de arredondada, mais perto do que o olho percebe, então a grade não custa nada à proporção áurea onde ela é usada."
+  },
+  "The Spacing Scale's Own Ratio": {
+    "ja": "スペーシングスケール自身の比率",
+    "tr": "Boşluk Ölçeğinin Kendi Oranı",
+    "ru": "Собственное соотношение шкалы отступов",
+    "zh": "间距阶梯自身的比例",
+    "pt": "A Razão Própria da Escala de Espaçamento"
+  },
+  "From 8 up, the steps go <1>× 1.5, then × 1.333</1>, by turns: a perfect fifth and then a perfect fourth, which together make an octave, so <2>every second step doubles</2> (8, 16, 32, 64; 12, 24, 48). Each in-between step is the middle of its two neighbours. Over the 6 steps from 8 to 64 the scale grows 8 times, so a step averages <3>1.414</3>: √2, the ratio of A4 paper. Below 8 it halves: 4, then 2.": {
+    "ja": "8 から上では、ステップは<1>× 1.5、次に × 1.333</1> と交互に進みます。完全 5 度のあとに完全 4 度で、合わせるとオクターブになるので、<2>2 ステップごとに 2 倍になります</2>（8、16、32、64。12、24、48）。間のステップはそれぞれ、両隣の中間です。8 から 64 までの 6 ステップでスケールは 8 倍になるので、1 ステップは平均 <3>1.414</3>、つまり A4 用紙の比率である √2 です。8 より下では半分になります：4、そして 2。",
+    "tr": "8'den yukarı adımlar sırayla <1>× 1.5, sonra × 1.333</1> gider: bir tam beşli ve ardından bir tam dörtlü; ikisi birlikte bir oktav eder, yani <2>her ikinci adım iki katına çıkar</2> (8, 16, 32, 64; 12, 24, 48). Aradaki her adım iki komşusunun ortasıdır. 8'den 64'e 6 adımda ölçek 8 kat büyür, yani bir adım ortalama <3>1.414</3> eder: √2, A4 kâğıdının oranı. 8'in altında yarıya iner: 4, sonra 2.",
+    "ru": "От 8 и выше шаги идут <1>× 1.5, затем × 1.333</1>, по очереди: чистая квинта, а затем чистая кварта, которые вместе дают октаву, поэтому <2>каждый второй шаг удваивает значение</2> (8, 16, 32, 64; 12, 24, 48). Каждый промежуточный шаг — середина между двумя соседями. За 6 шагов от 8 до 64 шкала вырастает в 8 раз, так что шаг в среднем равен <3>1.414</3>: √2, соотношение листа A4. Ниже 8 она делится пополам: 4, затем 2.",
+    "zh": "从 8 往上，各级交替按<1>× 1.5、再 × 1.333</1> 递进：一个纯五度接一个纯四度，合起来是一个八度，所以<2>每隔一级翻一倍</2>（8、16、32、64；12、24、48）。每个中间级都是两个相邻级的中点。从 8 到 64 的 6 级中，阶梯增长了 8 倍，因此每级平均为 <3>1.414</3>：即 √2，A4 纸的比例。8 以下则减半：4，然后 2。",
+    "pt": "De 8 para cima, os passos vão <1>× 1.5, depois × 1.333</1>, alternadamente: uma quinta justa e depois uma quarta justa, que juntas fazem uma oitava, de modo que <2>a cada dois passos o valor dobra</2> (8, 16, 32, 64; 12, 24, 48). Cada passo intermediário é o meio entre seus dois vizinhos. Nos 6 passos de 8 a 64 a escala cresce 8 vezes, então um passo tem em média <3>1.414</3>: √2, a razão do papel A4. Abaixo de 8 ela cai pela metade: 4, depois 2."
+  },
+  "A golden spacing scale, 4 × 1.618 again and again, would put the in-between steps somewhere else. On the grid it keeps 4, 8, 12 and 16, then goes 28, 44, 72, 116: it loses 24, 32, 48 and 64, the steps the tiers, the page frame and landing pages use, and “each step out doubles” with them. Its small steps are no longer golden once rounded (6.5 becomes 8).": {
+    "ja": "4 × 1.618 を繰り返す黄金比のスペーシングスケールでは、間のステップが別の場所に来てしまいます。グリッド上では 4、8、12、16 を保ったあと、28、44、72、116 と進みます。段階、ページの枠、ランディングページが使う 24、32、48、64 のステップを失い、それとともに「外へ出るたびに 2 倍」も失われます。小さいステップは、丸めるともう黄金比ではありません（6.5 は 8 になります）。",
+    "tr": "4 × 1.618'i tekrar tekrar uygulayan altın bir boşluk ölçeği, aradaki adımları başka bir yere koyardı. Izgarada 4, 8, 12 ve 16'yı korur, sonra 28, 44, 72, 116 gider: kademelerin, sayfa çerçevesinin ve açılış sayfalarının kullandığı 24, 32, 48 ve 64 adımlarını, onlarla birlikte “dışa doğru her adım ikiye katlanır” kuralını da yitirir. Küçük adımları yuvarlandığında artık altın değildir (6.5, 8 olur).",
+    "ru": "Золотая шкала отступов, 4 × 1.618 снова и снова, поставила бы промежуточные шаги в другие места. На сетке она сохраняет 4, 8, 12 и 16, а дальше идёт 28, 44, 72, 116: теряются 24, 32, 48 и 64 — шаги, которыми пользуются уровни, рамка страницы и лендинги, а вместе с ними и правило «каждый шаг наружу удваивается». Её малые шаги после округления уже не золотые (6.5 превращается в 8).",
+    "zh": "一套黄金间距阶梯，即反复地 4 × 1.618，会把中间级放到别的位置。在网格上它保留 4、8、12 和 16，之后是 28、44、72、116：它失去了 24、32、48 和 64，也就是各层级、页面框架和落地页所用的那些级，“每向外一步就翻倍”也随之失去。它的小级在取整后也不再是黄金比例（6.5 变成 8）。",
+    "pt": "Uma escala de espaçamento áurea, 4 × 1.618 repetidas vezes, colocaria os passos intermediários em outro lugar. Na grade ela mantém 4, 8, 12 e 16, depois vai para 28, 44, 72, 116: perde 24, 32, 48 e 64, os passos que os níveis, a moldura da página e as landing pages usam, e com eles o “cada passo para fora dobra”. Seus passos pequenos deixam de ser áureos depois de arredondados (6.5 vira 8)."
+  },
+  "NURVUS's step": {
+    "ja": "NURVUS のステップ",
+    "tr": "NURVUS'un adımı",
+    "ru": "Шаг NURVUS",
+    "zh": "NURVUS 的级",
+    "pt": "Passo do NURVUS"
+  },
+  "The Type Scale's Own Ratios": {
+    "ja": "タイプスケール自身の比率",
+    "tr": "Yazı Ölçeğinin Kendi Oranları",
+    "ru": "Собственные соотношения шрифтовой шкалы",
+    "zh": "字号阶梯自身的比例",
+    "pt": "As Razões Próprias da Escala Tipográfica"
+  },
+  "The sizes don't follow one ratio. The small ones step by about 1.1 (a minor or a major second), and body, title and display by about 1.37, between a perfect fourth (1.333) and √2. The lines go 20, 24, 28: steps of 4, the grid itself. Apart from display, a line is its size × 1.27 to 1.54; × φ would be looser than any of them, and 16 × 1.618 = 25.9 would put body text off the grid.": {
+    "ja": "サイズはひとつの比率に従っていません。小さいものは約 1.1（短 2 度または長 2 度）ずつ、body、title、display は約 1.37 ずつ進み、これは完全 4 度（1.333）と √2 の間です。行は 20、24、28 と、グリッドそのものである 4 ずつ進みます。display を除けば、行はサイズの × 1.27 から 1.54 です。× φ ではそのどれよりも緩くなり、16 × 1.618 = 25.9 では本文がグリッドから外れてしまいます。",
+    "tr": "Boyutlar tek bir oranı izlemez. Küçük olanlar yaklaşık 1.1'lik adımlarla (bir küçük ya da büyük ikili), body, title ve display ise yaklaşık 1.37'lik adımlarla ilerler; bu, tam dörtlü (1.333) ile √2 arasındadır. Satırlar 20, 24, 28 gider: 4'lük adımlar, yani ızgaranın kendisi. display dışında bir satır, boyutunun × 1.27 ile 1.54 katıdır; × φ bunların hepsinden gevşek olurdu ve 16 × 1.618 = 25.9 gövde metnini ızgaranın dışına çıkarırdı.",
+    "ru": "Размеры не подчиняются одному соотношению. Малые идут с шагом около 1.1 (малая или большая секунда), а body, title и display — около 1.37, между чистой квартой (1.333) и √2. Строки идут 20, 24, 28: шаги по 4, сама сетка. Кроме display, строка равна размеру × 1.27–1.54; × φ было бы свободнее любой из них, а 16 × 1.618 = 25.9 сняло бы основной текст с сетки.",
+    "zh": "各字号并不遵循同一个比例。小字号每级约 1.1（小二度或大二度），body、title 和 display 每级约 1.37，介于纯四度（1.333）与 √2 之间。行高为 20、24、28：每级 4，正是网格本身。除 display 外，行高是字号的 × 1.27 到 1.54；× φ 会比其中任何一个都松，而 16 × 1.618 = 25.9 会让正文脱离网格。",
+    "pt": "Os tamanhos não seguem uma só razão. Os pequenos sobem cerca de 1.1 por passo (uma segunda menor ou maior), e body, title e display cerca de 1.37, entre uma quarta justa (1.333) e √2. As linhas vão 20, 24, 28: passos de 4, a própria grade. Fora o display, uma linha é o seu tamanho × 1.27 a 1.54; × φ seria mais folgado que qualquer um deles, e 16 × 1.618 = 25.9 tiraria o texto de corpo da grade."
+  },
+  "Where the Golden Ratio Fits, and Where It Does Not": {
+    "ja": "黄金比が合うところ、合わないところ",
+    "tr": "Altın Oran Nereye Uyar, Nereye Uymaz",
+    "ru": "Где золотое сечение подходит, а где нет",
+    "zh": "黄金比例适用与不适用之处",
+    "pt": "Onde a Proporção Áurea se Encaixa, e Onde Não"
+  },
+  "<1>It fits a row or a control for one line of text.</1> Its height is the line × 1.618 at the nearest 4: 20 for 13 text, 32 for the 20 line, 40 for the 24, 44 for the 28. Use it as a check when a new row or control is drawn.": {
+    "ja": "<1>テキスト 1 行のためのローやコントロールには合います。</1>その高さは、行 × 1.618 を最も近い 4 の倍数にしたものです。13 のテキストには 20、20 の行には 32、24 には 40、28 には 44。新しいローやコントロールを描くときの確認に使ってください。",
+    "tr": "<1>Tek satır metin için bir sıraya ya da denetime uyar.</1> Yüksekliği, satır × 1.618'in en yakın 4'e yuvarlanmışıdır: 13 metin için 20, 20 satır için 32, 24 için 40, 28 için 44. Yeni bir sıra ya da denetim çizilirken denetim olarak kullanın.",
+    "ru": "<1>Оно подходит ряду или элементу управления для одной строки текста.</1> Его высота — строка × 1.618 с округлением до ближайшего кратного 4: 20 для текста 13, 32 для строки 20, 40 для 24, 44 для 28. Используйте его как проверку, когда рисуете новый ряд или элемент управления.",
+    "zh": "<1>它适用于容纳一行文字的行或控件。</1>其高度是行高 × 1.618 再取最接近的 4 的倍数：13 文字对应 20，20 行高对应 32，24 对应 40，28 对应 44。绘制新的行或控件时，用它来检验。",
+    "pt": "<1>Ela se encaixa em uma fileira ou um controle para uma linha de texto.</1> Sua altura é a linha × 1.618 no 4 mais próximo: 20 para o texto 13, 32 para a linha 20, 40 para a 24, 44 para a 28. Use-a como verificação quando uma nova fileira ou controle for desenhado."
+  },
+  "<1>It fits the compact text.</1> 13 on a 20 line is 1.54, the nearest the grid gets to 13 × φ = 21.": {
+    "ja": "<1>コンパクトなテキストには合います。</1>20 の行に 13 は 1.54 で、グリッドが 13 × φ = 21 に最も近づける値です。",
+    "tr": "<1>Sıkı metne uyar.</1> 20 satırda 13, 1.54 eder; ızgaranın 13 × φ = 21'e en çok yaklaşabildiği değer.",
+    "ru": "<1>Оно подходит компактному тексту.</1> 13 на строке 20 — это 1.54, ближе всего, насколько сетка может подойти к 13 × φ = 21.",
+    "zh": "<1>它适用于紧凑文字。</1>13 的文字配 20 行高是 1.54，是网格所能达到的最接近 13 × φ = 21 的值。",
+    "pt": "<1>Ela se encaixa no texto compacto.</1> 13 em uma linha 20 dá 1.54, o mais perto que a grade chega de 13 × φ = 21."
+  },
+  "<1>It does not fit spacing.</1> Spacing doubles between tiers and takes the middle in between: √2 a step on average. A golden scale would lose the 24, 32, 48 and 64 the page is built on.": {
+    "ja": "<1>スペーシングには合いません。</1>スペーシングは段階の間で 2 倍になり、その間は中間を取ります。平均で 1 ステップ √2 です。黄金比のスケールでは、ページの土台である 24、32、48、64 が失われます。",
+    "tr": "<1>Boşluklara uymaz.</1> Boşluklar kademeler arasında iki katına çıkar, aralarında da ortayı alır: ortalama adım başına √2. Altın bir ölçek, sayfanın üzerine kurulduğu 24, 32, 48 ve 64'ü yitirirdi.",
+    "ru": "<1>Оно не подходит отступам.</1> Отступы удваиваются между уровнями, а между ними берут середину: в среднем √2 на шаг. Золотая шкала потеряла бы 24, 32, 48 и 64, на которых построена страница.",
+    "zh": "<1>它不适用于间距。</1>间距在层级之间翻倍，中间取中点：平均每级 √2。黄金阶梯会失去页面赖以构建的 24、32、48 和 64。",
+    "pt": "<1>Ela não se encaixa no espaçamento.</1> O espaçamento dobra entre os níveis e fica no meio entre eles: √2 por passo em média. Uma escala áurea perderia os 24, 32, 48 e 64 sobre os quais a página é construída."
+  },
+  "<1>It does not fit line heights or font sizes.</1> Reading text wants its line 1.4 to 1.55 times its size, and the sizes step by smaller ratios, so there is room for a 14 caption and a 22 title.": {
+    "ja": "<1>行の高さやフォントサイズには合いません。</1>読むためのテキストでは行がサイズの 1.4 から 1.55 倍であることが望ましく、サイズはより小さい比率で進むので、14 の caption や 22 の title の余地があります。",
+    "tr": "<1>Satır yüksekliklerine ya da yazı boyutlarına uymaz.</1> Okuma metni, satırının boyutunun 1.4 ile 1.55 katı olmasını ister; boyutlar ise daha küçük oranlarla ilerler, böylece 14'lük bir caption ve 22'lik bir title için yer kalır.",
+    "ru": "<1>Оно не подходит высотам строк и размерам шрифта.</1> Тексту для чтения нужна строка в 1.4–1.55 раза больше его размера, а размеры идут с меньшими соотношениями, поэтому находится место для caption 14 и title 22.",
+    "zh": "<1>它不适用于行高或字号。</1>阅读文字需要行高为字号的 1.4 到 1.55 倍，而字号按更小的比例递进，这样才容得下 14 的 caption 和 22 的 title。",
+    "pt": "<1>Ela não se encaixa em alturas de linha nem em tamanhos de fonte.</1> O texto de leitura pede uma linha de 1.4 a 1.55 vezes o seu tamanho, e os tamanhos sobem por razões menores, de modo que há espaço para um caption de 14 e um title de 22."
+  },
+  "<1>It does not fit the control heights as a series.</1> 24, 32, 40, 48, 56 go up by 8, the rhythm: one control is not 1.618 times the next.": {
+    "ja": "<1>一連のコントロールの高さには合いません。</1>24、32、40、48、56 はリズムである 8 ずつ上がります。あるコントロールが次のコントロールの 1.618 倍になっているわけではありません。",
+    "tr": "<1>Bir dizi olarak denetim yüksekliklerine uymaz.</1> 24, 32, 40, 48, 56 ritim olan 8'er 8'er artar: bir denetim bir sonrakinin 1.618 katı değildir.",
+    "ru": "<1>Оно не подходит высотам элементов управления как ряду.</1> 24, 32, 40, 48, 56 растут на 8 — это ритм: один элемент управления не в 1.618 раза больше соседнего.",
+    "zh": "<1>它不适用于作为一个序列的控件高度。</1>24、32、40、48、56 每次加 8，也就是节奏：一个控件并不是下一个的 1.618 倍。",
+    "pt": "<1>Ela não se encaixa nas alturas dos controles como série.</1> 24, 32, 40, 48, 56 sobem de 8 em 8, o ritmo: um controle não é 1.618 vezes o seguinte."
+  },
+  "Other Ratios Worth Knowing": {
+    "ja": "知っておきたいほかの比率",
+    "tr": "Bilmeye Değer Diğer Oranlar",
+    "ru": "Другие соотношения, которые стоит знать",
+    "zh": "其他值得了解的比例",
+    "pt": "Outras Razões que Vale Conhecer"
+  },
+  "<1>Modular type scales</1> take one ratio and multiply by it again and again: from 16, a major third (1.25) gives 20, 25, 31. The names are musical intervals. NURVUS uses none of them as its scale, but some of its steps land on one:": {
+    "ja": "<1>モジュラータイプスケール</1>は、ひとつの比率を選んで繰り返し掛けていきます。16 から始めて長 3 度（1.25）なら 20、25、31 になります。名前は音楽の音程です。NURVUS はそのどれもスケールとしては使っていませんが、いくつかのステップはそのひとつに一致します。",
+    "tr": "<1>Modüler yazı ölçekleri</1> tek bir oran alır ve onunla tekrar tekrar çarpar: 16'dan başlayarak bir büyük üçlü (1.25) 20, 25, 31 verir. Adlar müzik aralıklarıdır. NURVUS bunların hiçbirini ölçeği olarak kullanmaz, ama bazı adımları birine denk gelir:",
+    "ru": "<1>Модульные шрифтовые шкалы</1> берут одно соотношение и умножают на него снова и снова: от 16 большая терция (1.25) даёт 20, 25, 31. Названия — музыкальные интервалы. NURVUS не использует ни одно из них в качестве своей шкалы, но некоторые его шаги попадают на один из них:",
+    "zh": "<1>模块化字号阶梯</1>选定一个比例并反复相乘：从 16 开始，大三度（1.25）得到 20、25、31。这些名称都是音乐中的音程。NURVUS 没有用其中任何一个作为自己的阶梯，但它的一些级恰好落在某个音程上：",
+    "pt": "As <1>escalas tipográficas modulares</1> pegam uma razão e multiplicam por ela repetidas vezes: a partir de 16, uma terça maior (1.25) dá 20, 25, 31. Os nomes são intervalos musicais. O NURVUS não usa nenhuma delas como sua escala, mas alguns de seus passos caem em uma:"
+  },
+  "Not as a shape. The spacing scale grows by √2 a step on average (above).": {
+    "ja": "形としては使われていません。スペーシングスケールは平均で 1 ステップ √2 ずつ大きくなります（上記）。",
+    "tr": "Bir biçim olarak değil. Boşluk ölçeği ortalama adım başına √2 büyür (yukarıda).",
+    "ru": "Не как форма. Шкала отступов в среднем растёт в √2 раза за шаг (выше).",
+    "zh": "不作为形状使用。间距阶梯平均每级增长 √2（见上）。",
+    "pt": "Não como formato. A escala de espaçamento cresce √2 por passo em média (acima)."
+  },
+  "<1>Yes: <2>Spacing</2>'s first rule, “each step out doubles”, between the tiers.</1>": {
+    "ja": "<1>はい：<2>スペーシング</2>の最初のルール「外へ出るたびに 2 倍」が、段階の間に当てはまります。</1>",
+    "tr": "<1>Evet: <2>Boşluklar</2> sayfasının ilk kuralı, “dışa doğru her adım ikiye katlanır”, kademeler arasında.</1>",
+    "ru": "<1>Да: первое правило страницы <2>Отступы</2>, «каждый шаг наружу удваивается», между уровнями.</1>",
+    "zh": "<1>是：<2>间距</2>的第一条规则“每向外一步就翻倍”，用于各层级之间。</1>",
+    "pt": "<1>Sim: a primeira regra de <2>Espaçamento</2>, “cada passo para fora dobra”, entre os níveis.</1>"
+  },
+  "Yes, as the rhythm: controls 24 to 56 in 8s, the tiers 8, 16, 32. 4 for the fine steps (4, 12), and 2 for hairlines.": {
+    "ja": "はい、リズムとして：コントロールは 24 から 56 まで 8 刻み、段階は 8、16、32。細かいステップ（4、12）には 4、ヘアラインには 2 を使います。",
+    "tr": "Evet, ritim olarak: denetimler 24'ten 56'ya 8'er 8'er, kademeler 8, 16, 32. İnce adımlar (4, 12) için 4, kıl inceliğinde çizgiler için 2.",
+    "ru": "Да, как ритм: элементы управления от 24 до 56 с шагом 8, уровни 8, 16, 32. 4 — для мелких шагов (4, 12), а 2 — для волосяных линий.",
+    "zh": "是，作为节奏：控件从 24 到 56 以 8 递进，层级为 8、16、32。4 用于细小的级（4、12），2 用于细线。",
+    "pt": "Sim, como o ritmo: controles de 24 a 56 de 8 em 8, os níveis 8, 16, 32. 4 para os passos finos (4, 12), e 2 para fios finíssimos."
+  },
+  "<1>Yes: lines of 20, 24 and 28 (<2>Typography</2>, Lines on the Grid). Display is the one exception: its line is its size × 1.08.</1>": {
+    "ja": "<1>はい：20、24、28 の行（<2>タイポグラフィ</2>、Lines on the Grid）。display だけが例外で、その行はサイズ × 1.08 です。</1>",
+    "tr": "<1>Evet: 20, 24 ve 28'lik satırlar (<2>Tipografi</2>, Lines on the Grid). Tek istisna display'dir: satırı, boyutu × 1.08'dir.</1>",
+    "ru": "<1>Да: строки 20, 24 и 28 (<2>Типографика</2>, Lines on the Grid). Единственное исключение — display: его строка равна размеру × 1.08.</1>",
+    "zh": "<1>是：20、24 和 28 的行高（<2>字体排印</2>，Lines on the Grid）。display 是唯一的例外：它的行高是字号 × 1.08。</1>",
+    "pt": "<1>Sim: linhas de 20, 24 e 28 (<2>Tipografia</2>, Lines on the Grid). O display é a única exceção: sua linha é o seu tamanho × 1.08.</1>"
+  },
+  "Not in NURVUS's layouts. It is for taking the photo: a camera's grid lines.": {
+    "ja": "NURVUS のレイアウトでは使われていません。これは写真を撮るためのもの、つまりカメラのグリッド線です。",
+    "tr": "NURVUS'un yerleşimlerinde değil. Fotoğrafı çekmek içindir: bir kameranın ızgara çizgileri.",
+    "ru": "Не в макетах NURVUS. Оно нужно при съёмке: линии сетки в камере.",
+    "zh": "不用于 NURVUS 的布局。它是拍照时用的：相机的网格线。",
+    "pt": "Não nos layouts do NURVUS. É para tirar a foto: as linhas de grade de uma câmera."
+  },
+  "ImageViewer shows a photo at its own shape, its strip and All Photos at 4:3 (64 × 48 thumbnails). UploadCard's picture is square (44 × 44), cropped to fit.": {
+    "ja": "ImageViewer は写真をその写真自身の形で表示し、ストリップと All Photos は 4:3（64 × 48 のサムネイル）です。UploadCard の画像は正方形（44 × 44）で、収まるように切り抜かれます。",
+    "tr": "ImageViewer bir fotoğrafı kendi biçiminde, şeridini ve All Photos'u ise 4:3 (64 × 48 küçük resimler) gösterir. UploadCard'ın resmi karedir (44 × 44), sığacak biçimde kırpılır.",
+    "ru": "ImageViewer показывает фотографию в её собственном формате, а ленту и All Photos — в 4:3 (миниатюры 64 × 48). Изображение в UploadCard квадратное (44 × 44), обрезанное по размеру.",
+    "zh": "ImageViewer 按照片自身的形状显示照片，其缩略图条和 All Photos 则为 4:3（64 × 48 的缩略图）。UploadCard 的图片是正方形（44 × 44），裁剪以适应。",
+    "pt": "O ImageViewer mostra uma foto em seu próprio formato, e sua tira e o All Photos em 4:3 (miniaturas de 64 × 48). A imagem do UploadCard é quadrada (44 × 44), recortada para caber."
+  }
+}

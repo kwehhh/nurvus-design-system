@@ -1,0 +1,339 @@
+{
+  "@page": "Patterns/Expand from origin",
+  "A panel grows out of the thing that was pressed, a card into its open note, and shrinks back into it when it closes. It is plain where the panel came from and where it went, which a panel that slides up from the edge of the screen never says.": {
+    "ja": "パネルは、押されたものから大きくなって現れ（カードが開いたノートになるように）、閉じるときはそこへ縮んで戻ります。パネルがどこから来てどこへ行ったのかがはっきりわかります。画面の端からせり上がるパネルでは、それは伝わりません。",
+    "tr": "Bir panel, basılan şeyin içinden büyür (bir kart açılmış notuna dönüşür) ve kapanırken yine onun içine küçülür. Panelin nereden geldiği ve nereye gittiği açıktır; ekranın kenarından yukarı kayan bir panel bunu asla söylemez.",
+    "ru": "Панель вырастает из того, на что нажали — карточка превращается в открытую заметку, — и сжимается обратно в него при закрытии. Понятно, откуда пришла панель и куда ушла, чего панель, выезжающая от края экрана, никогда не сообщает.",
+    "zh": "面板从被按下的东西中放大出来——卡片变成打开的笔记——关闭时再缩回其中。面板从哪里来、到哪里去一目了然，而从屏幕边缘滑上来的面板从不说明这一点。",
+    "pt": "Um painel cresce a partir da coisa que foi pressionada, um cartão que vira a sua nota aberta, e encolhe de volta para ela ao fechar. Fica claro de onde o painel veio e para onde foi, o que um painel que sobe deslizando da borda da tela nunca diz."
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "Press a card. Esc, Done or a click outside closes it, back into the card.": {
+    "ja": "カードを押してください。Esc、Done、または外側のクリックで閉じ、カードへ戻ります。",
+    "tr": "Bir karta basın. Esc, Done ya da dışarıya bir tıklama onu kapatır ve karta geri döndürür.",
+    "ru": "Нажмите на карточку. Esc, Done или щелчок снаружи закрывают её, возвращая в карточку.",
+    "zh": "按一张卡片。按 Esc、Done 或点击外部即可关闭，它会回到卡片中。",
+    "pt": "Pressione um cartão. Esc, Done ou um clique fora o fecha, de volta para o cartão."
+  },
+  "What Moves": {
+    "ja": "何が動くか",
+    "tr": "Neler Hareket Eder",
+    "ru": "Что движется",
+    "zh": "哪些在动",
+    "pt": "O Que Se Move"
+  },
+  "<1>A frame grows</1> from the card's place to the panel's, and turns from the card's color, edge, corners and shadow into the panel's on the way.": {
+    "ja": "<1>枠が大きくなります</1>。カードの位置からパネルの位置へ広がり、その途中でカードの色、縁、角、影からパネルのものへと変わります。",
+    "tr": "<1>Bir çerçeve büyür</1>: kartın yerinden panelin yerine uzanır ve yol boyunca kartın renginden, kenarından, köşelerinden ve gölgesinden panelinkilere dönüşür.",
+    "ru": "<1>Рамка растёт</1> от места карточки до места панели и по пути превращается из цвета, границы, углов и тени карточки в те же свойства панели.",
+    "zh": "<1>一个框在放大</1>，从卡片的位置到面板的位置，途中从卡片的颜色、边线、圆角和阴影变为面板的。",
+    "pt": "<1>Uma moldura cresce</1> do lugar do cartão até o do painel, e no caminho passa da cor, da borda, dos cantos e da sombra do cartão para os do painel."
+  },
+  "<1>The card's words fade out and the panel's fade in</1>, inside the frame. The two fades share one window of time, so the frame is never empty and nothing appears or goes in one frame.": {
+    "ja": "<1>カードの文言がフェードアウトし、パネルの文言がフェードインします</1>。どちらも枠の中で起こります。2 つのフェードは同じ時間帯を共有するので、枠が空になることはなく、1 フレームで現れたり消えたりするものもありません。",
+    "tr": "<1>Kartın sözcükleri solar, panelinkiler belirir</1>, çerçevenin içinde. İki solma aynı zaman aralığını paylaşır; bu yüzden çerçeve hiç boş kalmaz ve hiçbir şey tek karede belirip kaybolmaz.",
+    "ru": "<1>Слова карточки исчезают, а слова панели проявляются</1> внутри рамки. Оба перехода делят одно окно времени, поэтому рамка никогда не бывает пустой и ничто не появляется и не исчезает за один кадр.",
+    "zh": "<1>卡片的文字淡出，面板的文字淡入</1>，都在框内进行。两次淡化共用同一个时间窗口，所以框从不为空，也没有任何东西在一帧内出现或消失。",
+    "pt": "<1>As palavras do cartão somem e as do painel aparecem</1>, dentro da moldura. Os dois esmaecimentos compartilham uma mesma janela de tempo, então a moldura nunca fica vazia e nada aparece ou some em um único quadro."
+  },
+  "<1>One thing keeps its place</1>, the anchor. A picture both show is kept corner on corner at the same width, the card's whole under the panel's until that one is whole, so it reads as one picture that grows. Else the title: the panel's starts at the card's text size, on the card's title.": {
+    "ja": "<1>1 つのものが位置を保ちます</1>。それがアンカーです。両方に表示される画像は、同じ幅で角を合わせたまま保たれ、パネルの画像が完全になるまでカードの画像がその下にそのまま残るので、大きくなっていく 1 枚の画像に見えます。画像がなければタイトルです。パネルのタイトルは、カードの文字サイズで、カードのタイトルの位置から始まります。",
+    "tr": "<1>Tek bir şey yerini korur</1>: çapa. İkisinin de gösterdiği bir resim aynı genişlikte, köşesi köşesine tutulur; panelinki tamamlanana kadar kartınki onun altında bütün olarak durur, böylece büyüyen tek bir resim gibi okunur. Yoksa başlık: panelin başlığı, kartın yazı boyutunda, kartın başlığının üzerinde başlar.",
+    "ru": "<1>Что-то одно остаётся на месте</1> — якорь. Изображение, которое показывают оба, удерживается угол к углу при той же ширине: изображение карточки остаётся целым под изображением панели, пока то не проявится полностью, поэтому оно читается как одно растущее изображение. Иначе это заголовок: заголовок панели начинается с размера текста карточки, на месте заголовка карточки.",
+    "zh": "<1>有一样东西保持在原位</1>，即锚点。两者都显示的图片以相同宽度角对角地保持住，卡片的图片完整地留在面板图片的下方，直到面板的图片完全显现，所以看起来是同一张图片在放大。没有图片时则是标题：面板的标题从卡片的文字大小开始，位于卡片标题之上。",
+    "pt": "<1>Uma coisa mantém o seu lugar</1>, a âncora. Uma imagem que os dois mostram é mantida canto com canto na mesma largura, a do cartão inteira sob a do painel até que esta fique inteira, e assim ela é lida como uma única imagem que cresce. Senão, o título: o do painel começa no tamanho de texto do cartão, sobre o título do cartão."
+  },
+  "<1>The card is not drawn while the panel is open</1>: it has become the panel. It is back in the frame the panel goes.": {
+    "ja": "<1>パネルが開いている間、カードは描かれません</1>。カードがパネルになったからです。パネルが去るそのフレームで、カードは戻ります。",
+    "tr": "<1>Panel açıkken kart çizilmez</1>: panele dönüşmüştür. Panelin gittiği karede geri gelir.",
+    "ru": "<1>Пока панель открыта, карточка не рисуется</1>: она стала панелью. Она возвращается в том же кадре, в котором уходит панель.",
+    "zh": "<1>面板打开期间不绘制卡片</1>：它已经变成了面板。在面板离开的那一帧，卡片就回来了。",
+    "pt": "<1>O cartão não é desenhado enquanto o painel está aberto</1>: ele virou o painel. Ele volta no mesmo quadro em que o painel sai."
+  },
+  "<1>The dimmed page fades evenly</1> over the same time. On the frame's own curve it would go dark in two frames.": {
+    "ja": "<1>暗くなったページは均等にフェードします</1>。時間は同じです。枠と同じカーブにすると、2 フレームで暗くなってしまいます。",
+    "tr": "<1>Karartılmış sayfa eşit hızda solar</1>, aynı süre boyunca. Çerçevenin kendi eğrisinde olsaydı iki karede kararırdı.",
+    "ru": "<1>Затемнённая страница проявляется равномерно</1> за то же время. По кривой самой рамки она потемнела бы за два кадра.",
+    "zh": "<1>变暗的页面匀速淡化</1>，用时相同。如果用框自己的曲线，它会在两帧内变暗。",
+    "pt": "<1>A página escurecida esmaece de modo uniforme</1> no mesmo tempo. Na curva da própria moldura ela escureceria em dois quadros."
+  },
+  "<1>Closing runs it backwards</1>, in the Modal's own leaving time.": {
+    "ja": "<1>閉じるときは逆にたどります</1>。時間は Modal 自身の退場時間です。",
+    "tr": "<1>Kapanış bunu tersine çalıştırır</1>, Modal'ın kendi ayrılma süresinde.",
+    "ru": "<1>Закрытие проигрывает это в обратном порядке</1>, за время ухода самого Modal.",
+    "zh": "<1>关闭时反向进行</1>，用的是 Modal 自己的离开时间。",
+    "pt": "<1>Fechar roda tudo ao contrário</1>, no tempo de saída do próprio Modal."
+  },
+  "When to Use It": {
+    "ja": "使う場面",
+    "tr": "Ne Zaman Kullanılır",
+    "ru": "Когда использовать",
+    "zh": "何时使用",
+    "pt": "Quando Usar"
+  },
+  "<1>One thing opens into more of itself:</1> a card into its note, a row into its details, a picture into its viewer (<2>ImageViewer</2>'s <3>openFrom</3> is this for pictures).": {
+    "ja": "<1>1 つのものが、それ自身のより詳しい姿へ開く：</1>カードがノートへ、行が詳細へ、画像がビューアーへ（<2>ImageViewer</2> の <3>openFrom</3> は、画像のためのこの動きです）。",
+    "tr": "<1>Tek bir şey kendisinin daha fazlasına açılır:</1> bir kart notuna, bir satır ayrıntılarına, bir resim görüntüleyicisine (<2>ImageViewer</2>'ın <3>openFrom</3> prop'u resimler için budur).",
+    "ru": "<1>Что-то одно раскрывается в более полную версию себя:</1> карточка — в заметку, строка — в подробности, изображение — в просмотр (<3>openFrom</3> у <2>ImageViewer</2> — это то же самое для изображений).",
+    "zh": "<1>一样东西展开成更完整的自己：</1>卡片展开成笔记，行展开成详情，图片展开成查看器（<2>ImageViewer</2> 的 <3>openFrom</3> 就是用于图片的这种效果）。",
+    "pt": "<1>Uma coisa se abre em mais de si mesma:</1> um cartão na sua nota, uma linha nos seus detalhes, uma imagem no seu visualizador (o <3>openFrom</3> do <2>ImageViewer</2> é isso para imagens)."
+  },
+  "<1>The thing is on screen</1> when it is pressed and when the panel closes. When it is not (scrolled away, removed), the panel comes and goes its usual way: that is built in.": {
+    "ja": "<1>そのものが画面上にある</1>。押されたときも、パネルが閉じるときもです。画面上にないとき（スクロールで外れた、削除された）は、パネルはいつもの動きで現れ、消えます。これは組み込まれています。",
+    "tr": "<1>Öğe ekrandadır</1>: hem basıldığında hem de panel kapandığında. Ekranda olmadığında (kaydırılıp gitmiş, kaldırılmış) panel her zamanki biçimde gelir ve gider: bu yerleşiktir.",
+    "ru": "<1>Объект находится на экране</1>, когда на него нажимают и когда панель закрывается. Когда его нет (прокручен за край, удалён), панель появляется и уходит обычным образом: это встроено.",
+    "zh": "<1>这样东西在屏幕上</1>，无论是被按下时还是面板关闭时。当它不在屏幕上（已滚出视野、已被移除）时，面板按平常的方式出现和离开：这是内置的。",
+    "pt": "<1>A coisa está na tela</1> quando é pressionada e quando o painel fecha. Quando não está (saiu com a rolagem, foi removida), o painel entra e sai do jeito de sempre: isso já vem embutido."
+  },
+  "When Not To": {
+    "ja": "使わない場面",
+    "tr": "Ne Zaman Kullanılmaz",
+    "ru": "Когда не использовать",
+    "zh": "何时不用",
+    "pt": "Quando Não Usar"
+  },
+  "<1>A panel that belongs to no one thing</1>: a new item, settings, a confirm. Those open as a <2>Modal</2> does, from below.": {
+    "ja": "<1>特定の 1 つのものに属さないパネル</1>：新しい項目、設定、確認。これらは <2>Modal</2> と同じように、下から開きます。",
+    "tr": "<1>Tek bir şeye ait olmayan bir panel</1>: yeni bir öğe, ayarlar, bir onay. Bunlar bir <2>Modal</2> gibi, aşağıdan açılır.",
+    "ru": "<1>Панель, которая не принадлежит чему-то одному</1>: новый элемент, настройки, подтверждение. Они открываются так, как открывается <2>Modal</2>, снизу.",
+    "zh": "<1>不属于任何一样东西的面板</1>：新建项目、设置、确认。这些像 <2>Modal</2> 一样从下方打开。",
+    "pt": "<1>Um painel que não pertence a nenhuma coisa em particular</1>: um item novo, configurações, uma confirmação. Esses abrem como um <2>Modal</2>, vindo de baixo."
+  },
+  "<1>A phone's full-height panel.</1> A <2>Sheet</2> rises from the bottom edge, where the thumb is, and is dragged back down.": {
+    "ja": "<1>スマートフォンの全高パネル。</1><2>Sheet</2> は親指のある下端からせり上がり、下へドラッグして戻します。",
+    "tr": "<1>Telefonda tam yükseklikte bir panel.</1> Bir <2>Sheet</2>, başparmağın olduğu alt kenardan yükselir ve aşağı sürüklenerek geri gönderilir.",
+    "ru": "<1>Панель на всю высоту телефона.</1> <2>Sheet</2> поднимается от нижнего края, где находится большой палец, и утягивается обратно вниз.",
+    "zh": "<1>手机上的全高面板。</1><2>Sheet</2> 从拇指所在的底边升起，再向下拖回去。",
+    "pt": "<1>Um painel de altura total em um celular.</1> Um <2>Sheet</2> sobe da borda inferior, onde está o polegar, e é arrastado de volta para baixo."
+  },
+  "<1>A menu or popover.</1> Those grow from their button: <2>Grow from the Button</2>.": {
+    "ja": "<1>メニューやポップオーバー。</1>これらはボタンから広がります：<2>ボタンから広がる</2>。",
+    "tr": "<1>Bir menü ya da popover.</1> Bunlar düğmelerinden büyür: <2>Düğmeden Büyüme</2>.",
+    "ru": "<1>Меню или поповер.</1> Они вырастают из своей кнопки: <2>Рост из кнопки</2>.",
+    "zh": "<1>菜单或弹出框。</1>它们从各自的按钮展开：<2>从按钮展开</2>。",
+    "pt": "<1>Um menu ou popover.</1> Esses crescem a partir do seu botão: <2>Crescer a partir do Botão</2>."
+  },
+  "Measurements": {
+    "ja": "寸法",
+    "tr": "Ölçüler",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Medidas"
+  },
+  "Part": {
+    "ja": "部分",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部分",
+    "pt": "Parte"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por quê"
+  },
+  "Grows": {
+    "ja": "広がる",
+    "tr": "Büyür",
+    "ru": "Растёт",
+    "zh": "放大",
+    "pt": "Cresce"
+  },
+  "0.28s": {
+    "ja": "0.28s",
+    "tr": "0,28s",
+    "ru": "0,28s",
+    "zh": "0.28s",
+    "pt": "0,28s"
+  },
+  "A little under a Modal’s 0.3s: it has less far to come.": {
+    "ja": "Modal の 0.3s より少し短い時間です。移動する距離が短いためです。",
+    "tr": "Bir Modal'ın 0,3s'sinin biraz altında: gelecek yolu daha kısadır.",
+    "ru": "Чуть меньше, чем 0,3s у Modal: ей нужно пройти меньший путь.",
+    "zh": "略短于 Modal 的 0.3s：它要走的距离更短。",
+    "pt": "Um pouco abaixo dos 0,3s de um Modal: ele tem menos caminho a percorrer."
+  },
+  "Shrinks": {
+    "ja": "縮む",
+    "tr": "Küçülür",
+    "ru": "Сжимается",
+    "zh": "缩小",
+    "pt": "Encolhe"
+  },
+  "0.2s": {
+    "ja": "0.2s",
+    "tr": "0,2s",
+    "ru": "0,2s",
+    "zh": "0.2s",
+    "pt": "0,2s"
+  },
+  "A Modal’s leaving time, so the panel and its layers go in one frame.": {
+    "ja": "Modal の退場時間です。パネルとそのレイヤーが同じフレームで消えます。",
+    "tr": "Bir Modal'ın ayrılma süresi; böylece panel ve katmanları aynı karede gider.",
+    "ru": "Время ухода Modal, поэтому панель и её слои исчезают в одном кадре.",
+    "zh": "Modal 的离开时间，这样面板和它的各层在同一帧消失。",
+    "pt": "O tempo de saída de um Modal, para que o painel e as suas camadas saiam no mesmo quadro."
+  },
+  "Curve": {
+    "ja": "カーブ",
+    "tr": "Eğri",
+    "ru": "Кривая",
+    "zh": "曲线",
+    "pt": "Curva"
+  },
+  "cubic-bezier(0.2, 0, 0, 1)": {
+    "ja": "cubic-bezier(0.2, 0, 0, 1)",
+    "tr": "cubic-bezier(0.2, 0, 0, 1)",
+    "ru": "cubic-bezier(0.2, 0, 0, 1)",
+    "zh": "cubic-bezier(0.2, 0, 0, 1)",
+    "pt": "cubic-bezier(0.2, 0, 0, 1)"
+  },
+  "Starts at once and lands softly, both ways.": {
+    "ja": "すぐに動き出し、やわらかく着地します。開くときも閉じるときも同じです。",
+    "tr": "Hemen başlar ve yumuşakça iner, iki yönde de.",
+    "ru": "Начинается сразу и мягко приземляется, в обе стороны.",
+    "zh": "立即开始，轻柔落定，两个方向都是如此。",
+    "pt": "Começa de imediato e pousa com suavidade, nos dois sentidos."
+  },
+  "Contents change places, opening": {
+    "ja": "中身の入れ替わり（開くとき）",
+    "tr": "İçerikler yer değiştirir, açılırken",
+    "ru": "Содержимое меняется местами, при открытии",
+    "zh": "内容交替，打开时",
+    "pt": "O conteúdo troca de lugar, ao abrir"
+  },
+  "0% to 40% of the time": {
+    "ja": "時間の 0% から 40%",
+    "tr": "sürenin %0 ile %40 arası",
+    "ru": "от 0% до 40% времени",
+    "zh": "时间的 0% 到 40%",
+    "pt": "de 0% a 40% do tempo"
+  },
+  "Early: the panel is there to read as it lands.": {
+    "ja": "早めです。パネルが着地するときには、もう読める状態になっています。",
+    "tr": "Erken: panel yerine inerken okunmaya hazırdır.",
+    "ru": "Рано: панель уже можно читать, когда она встаёт на место.",
+    "zh": "较早：面板落定时就已经可以阅读。",
+    "pt": "Cedo: o painel já está lá para ser lido quando pousa."
+  },
+  "Contents change places, closing": {
+    "ja": "中身の入れ替わり（閉じるとき）",
+    "tr": "İçerikler yer değiştirir, kapanırken",
+    "ru": "Содержимое меняется местами, при закрытии",
+    "zh": "内容交替，关闭时",
+    "pt": "O conteúdo troca de lugar, ao fechar"
+  },
+  "15% to 65%": {
+    "ja": "15% から 65%",
+    "tr": "%15 ile %65 arası",
+    "ru": "от 15% до 65%",
+    "zh": "15% 到 65%",
+    "pt": "de 15% a 65%"
+  },
+  "In the middle: the card’s words are back before it lands.": {
+    "ja": "中ほどです。着地する前に、カードの文言が戻っています。",
+    "tr": "Ortada: kartın sözcükleri, yerine inmeden önce geri gelmiştir.",
+    "ru": "В середине: слова карточки возвращаются раньше, чем она встаёт на место.",
+    "zh": "居中：卡片的文字在落定之前就已回来。",
+    "pt": "No meio: as palavras do cartão voltam antes de ele pousar."
+  },
+  "A shared picture, opening": {
+    "ja": "共有される画像（開くとき）",
+    "tr": "Ortak bir resim, açılırken",
+    "ru": "Общее изображение, при открытии",
+    "zh": "共用的图片，打开时",
+    "pt": "Uma imagem compartilhada, ao abrir"
+  },
+  "the card’s goes from 40% to 60%": {
+    "ja": "カードの画像は 40% から 60% の間に消えます",
+    "tr": "kartınki %40 ile %60 arasında gider",
+    "ru": "изображение карточки исчезает с 40% до 60%",
+    "zh": "卡片的图片在 40% 到 60% 之间消失",
+    "pt": "a do cartão some de 40% a 60%"
+  },
+  "Only once the panel’s is whole, so the picture never dims.": {
+    "ja": "パネルの画像が完全になってからなので、画像が薄くなることはありません。",
+    "tr": "Ancak panelinki tamamlandıktan sonra; böylece resim hiç soluklaşmaz.",
+    "ru": "Только когда изображение панели проявилось полностью, поэтому изображение никогда не тускнеет.",
+    "zh": "只在面板的图片完全显现之后，所以图片从不变暗。",
+    "pt": "Só depois que a do painel está inteira, para a imagem nunca perder a força."
+  },
+  "Title": {
+    "ja": "タイトル",
+    "tr": "Başlık",
+    "ru": "Заголовок",
+    "zh": "标题",
+    "pt": "Título"
+  },
+  "never under half its size": {
+    "ja": "サイズの半分より小さくしない",
+    "tr": "asla boyutunun yarısının altında değil",
+    "ru": "никогда не меньше половины своего размера",
+    "zh": "从不小于自身大小的一半",
+    "pt": "nunca abaixo da metade do seu tamanho"
+  },
+  "Smaller words are not read anyway, and the jump in size would show.": {
+    "ja": "それより小さい文字はどのみち読まれず、サイズの飛びも目についてしまいます。",
+    "tr": "Daha küçük sözcükler zaten okunmaz, boyuttaki sıçrama da belli olur.",
+    "ru": "Слова мельче всё равно не читаются, а скачок размера был бы заметен.",
+    "zh": "更小的文字反正也没人读，而大小的跳变会显露出来。",
+    "pt": "Palavras menores não são lidas de qualquer jeito, e o salto de tamanho apareceria."
+  },
+  "Keyboard, Screen Readers and Motion": {
+    "ja": "キーボード、スクリーンリーダー、モーション",
+    "tr": "Klavye, Ekran Okuyucular ve Hareket",
+    "ru": "Клавиатура, программы чтения с экрана и анимация",
+    "zh": "键盘、屏幕阅读器与动效",
+    "pt": "Teclado, Leitores de Tela e Movimento"
+  },
+  "<1>Nothing changes for a keyboard or a screen reader.</1> It is the Modal it always was: focus goes in, Tab stays inside, Esc closes, focus goes back to the card. The layers that move are hidden from screen readers.": {
+    "ja": "<1>キーボードやスクリーンリーダーにとっては何も変わりません。</1>これまでどおりの Modal です。フォーカスは中に入り、Tab は内側にとどまり、Esc で閉じ、フォーカスはカードに戻ります。動くレイヤーはスクリーンリーダーから隠されています。",
+    "tr": "<1>Klavye ya da ekran okuyucu için hiçbir şey değişmez.</1> O, her zamanki Modal'dır: odak içeri girer, Tab içeride kalır, Esc kapatır, odak karta geri döner. Hareket eden katmanlar ekran okuyuculardan gizlenir.",
+    "ru": "<1>Для клавиатуры и программы чтения с экрана ничего не меняется.</1> Это тот же Modal, что и всегда: фокус переходит внутрь, Tab остаётся внутри, Esc закрывает, фокус возвращается на карточку. Движущиеся слои скрыты от программ чтения с экрана.",
+    "zh": "<1>对键盘和屏幕阅读器来说没有任何变化。</1>它仍是原来的 Modal：焦点进入其中，Tab 留在内部，Esc 关闭，焦点回到卡片。移动的各层对屏幕阅读器隐藏。",
+    "pt": "<1>Nada muda para um teclado ou um leitor de tela.</1> É o Modal de sempre: o foco entra, o Tab fica dentro, Esc fecha, o foco volta para o cartão. As camadas que se movem ficam ocultas dos leitores de tela."
+  },
+  "<1>Reduced motion:</1> nothing grows. The panel fades in and out as a Modal does with less motion.": {
+    "ja": "<1>モーションを減らす設定：</1>何も大きくなりません。パネルは、モーションを減らした Modal と同じようにフェードイン、フェードアウトします。",
+    "tr": "<1>Azaltılmış hareket:</1> hiçbir şey büyümez. Panel, daha az hareketle bir Modal gibi belirir ve solar.",
+    "ru": "<1>Уменьшенное движение:</1> ничего не растёт. Панель появляется и исчезает так же, как Modal при уменьшенном движении.",
+    "zh": "<1>减少动态效果：</1>没有任何东西放大。面板像减少动态效果时的 Modal 一样淡入和淡出。",
+    "pt": "<1>Movimento reduzido:</1> nada cresce. O painel aparece e some como um Modal com menos movimento."
+  },
+  "<1>No flashing:</1> every layer fades; nothing appears or goes in one frame.": {
+    "ja": "<1>点滅なし：</1>すべてのレイヤーがフェードします。1 フレームで現れたり消えたりするものはありません。",
+    "tr": "<1>Yanıp sönme yok:</1> her katman solar; hiçbir şey tek karede belirip kaybolmaz.",
+    "ru": "<1>Без мигания:</1> каждый слой проявляется и растворяется плавно; ничто не появляется и не исчезает за один кадр.",
+    "zh": "<1>没有闪烁：</1>每一层都是淡化；没有任何东西在一帧内出现或消失。",
+    "pt": "<1>Sem piscar:</1> toda camada esmaece; nada aparece ou some em um único quadro."
+  },
+  "How to Build It": {
+    "ja": "作り方",
+    "tr": "Nasıl Yapılır",
+    "ru": "Как это сделать",
+    "zh": "如何实现",
+    "pt": "Como Construir"
+  },
+  "<1>Modal</1>'s <2>openFrom</2> (the element, or a function that finds it) and <3>openFromAnchors</3> (pairs of selectors: one in the card, one in the modal), in React and Respawn. For a panel of your own, <4>expandFrom(box, origin, { opening, anchors })</4> runs the same move on any box that is already laid out where it will rest; call the <5>clear</5> it returns in the frame the panel is hidden. The frames are plain numbers (<6>expandSteps</6>), for React Native.": {
+    "ja": "React と Respawn の <1>Modal</1> の <2>openFrom</2>（要素、またはそれを見つける関数）と <3>openFromAnchors</3>（セレクターの組：1 つはカード内、もう 1 つはモーダル内）です。自作のパネルには <4>expandFrom(box, origin, { opening, anchors })</4> を使うと、収まる位置にすでにレイアウトされている任意のボックスで同じ動きを実行できます。返される <5>clear</5> は、パネルを隠すフレームで呼び出してください。各フレームは単なる数値（<6>expandSteps</6>）なので、React Native でも使えます。",
+    "tr": "React ve Respawn'da <1>Modal</1>'ın <2>openFrom</2> (öğe ya da onu bulan bir işlev) ve <3>openFromAnchors</3> (seçici çiftleri: biri kartta, biri modalda) prop'ları. Kendi paneliniz için <4>expandFrom(box, origin, { opening, anchors })</4>, duracağı yere zaten yerleştirilmiş herhangi bir kutuda aynı hareketi çalıştırır; döndürdüğü <5>clear</5> işlevini panelin gizlendiği karede çağırın. Kareler, React Native için, düz sayılardır (<6>expandSteps</6>).",
+    "ru": "<2>openFrom</2> у <1>Modal</1> (элемент или функция, которая его находит) и <3>openFromAnchors</3> (пары селекторов: один в карточке, другой в модальном окне), в React и Respawn. Для собственной панели <4>expandFrom(box, origin, { opening, anchors })</4> выполняет то же движение на любом блоке, который уже размещён там, где он будет находиться; вызовите <5>clear</5>, который она возвращает, в том кадре, где панель скрывается. Кадры — это простые числа (<6>expandSteps</6>), для React Native.",
+    "zh": "React 和 Respawn 中 <1>Modal</1> 的 <2>openFrom</2>（元素，或用来找到它的函数）和 <3>openFromAnchors</3>（成对的选择器：一个在卡片中，一个在模态框中）。对于你自己的面板，<4>expandFrom(box, origin, { opening, anchors })</4> 可以在任何已经布局到最终位置的盒子上运行同样的动作；在面板被隐藏的那一帧调用它返回的 <5>clear</5>。各帧都是纯数值（<6>expandSteps</6>），可用于 React Native。",
+    "pt": "O <2>openFrom</2> do <1>Modal</1> (o elemento, ou uma função que o encontra) e <3>openFromAnchors</3> (pares de seletores: um no cartão, um no modal), em React e Respawn. Para um painel seu, <4>expandFrom(box, origin, { opening, anchors })</4> roda o mesmo movimento em qualquer caixa que já esteja posicionada onde vai ficar; chame o <5>clear</5> que ela retorna no quadro em que o painel é escondido. Os quadros são números simples (<6>expandSteps</6>), para React Native."
+  }
+}

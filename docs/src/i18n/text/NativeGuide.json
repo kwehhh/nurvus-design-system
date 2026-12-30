@@ -1,0 +1,276 @@
+{
+  "@page": "Guides/React Native",
+  "On the web": {
+    "ja": "Web では",
+    "tr": "Web'de",
+    "ru": "В вебе",
+    "zh": "在 Web 上",
+    "pt": "Na web"
+  },
+  "In React Native": {
+    "ja": "React Native では",
+    "tr": "React Native'de",
+    "ru": "В React Native",
+    "zh": "在 React Native 中",
+    "pt": "No React Native"
+  },
+  "onClick": {
+    "ja": "onClick",
+    "tr": "onClick",
+    "ru": "onClick",
+    "zh": "onClick",
+    "pt": "onClick"
+  },
+  "onPress": {
+    "ja": "onPress",
+    "tr": "onPress",
+    "ru": "onPress",
+    "zh": "onPress",
+    "pt": "onPress"
+  },
+  "<Text as=\"h2\">": {
+    "ja": "<Text as=\"h2\">",
+    "tr": "<Text as=\"h2\">",
+    "ru": "<Text as=\"h2\">",
+    "zh": "<Text as=\"h2\">",
+    "pt": "<Text as=\"h2\">"
+  },
+  "<Text role=\"heading\">: a phone has no elements, and its screen reader no heading levels": {
+    "ja": "<Text role=\"heading\">：スマートフォンには要素がなく、そのスクリーンリーダーには見出しレベルがありません",
+    "tr": "<Text role=\"heading\">: telefonda öğe yoktur, ekran okuyucusunda da başlık düzeyleri yoktur",
+    "ru": "<Text role=\"heading\">: на телефоне нет элементов, а у его программы чтения с экрана нет уровней заголовков",
+    "zh": "<Text role=\"heading\">：手机上没有元素，它的屏幕阅读器也没有标题级别",
+    "pt": "<Text role=\"heading\">: um telefone não tem elementos, e o leitor de tela dele não tem níveis de título"
+  },
+  "href, target, rel, htmlType on a Button": {
+    "ja": "Button の href、target、rel、htmlType",
+    "tr": "Button üzerinde href, target, rel, htmlType",
+    "ru": "href, target, rel, htmlType у Button",
+    "zh": "Button 上的 href、target、rel、htmlType",
+    "pt": "href, target, rel, htmlType em um Button"
+  },
+  "None: open a link in onPress (Linking.openURL)": {
+    "ja": "なし：リンクは onPress の中で開きます（Linking.openURL）",
+    "tr": "Yok: bağlantıyı onPress içinde açın (Linking.openURL)",
+    "ru": "Нет: открывайте ссылку в onPress (Linking.openURL)",
+    "zh": "无：在 onPress 里打开链接（Linking.openURL）",
+    "pt": "Nenhum: abra o link no onPress (Linking.openURL)"
+  },
+  "className": {
+    "ja": "className",
+    "tr": "className",
+    "ru": "className",
+    "zh": "className",
+    "pt": "className"
+  },
+  "None: style takes React Native styles": {
+    "ja": "なし：style が React Native のスタイルを受け取ります",
+    "tr": "Yok: style, React Native stillerini alır",
+    "ru": "Нет: style принимает стили React Native",
+    "zh": "无：style 接受 React Native 样式",
+    "pt": "Nenhum: style recebe estilos do React Native"
+  },
+  "Words straight in a Layout": {
+    "ja": "Layout に直接書いた文字",
+    "tr": "Doğrudan Layout içine yazılan sözcükler",
+    "ru": "Слова прямо в Layout",
+    "zh": "直接写在 Layout 里的文字",
+    "pt": "Palavras direto em um Layout"
+  },
+  "Words in a Text: React Native draws words only inside one": {
+    "ja": "文字は Text の中に：React Native は Text の中でしか文字を描画しません",
+    "tr": "Sözcükler bir Text içinde: React Native sözcükleri yalnızca Text içinde çizer",
+    "ru": "Слова внутри Text: React Native рисует слова только внутри него",
+    "zh": "文字放在 Text 里：React Native 只在 Text 里绘制文字",
+    "pt": "Palavras em um Text: o React Native só desenha palavras dentro de um"
+  },
+  "white-space: nowrap with an ellipsis": {
+    "ja": "white-space: nowrap と省略記号",
+    "tr": "Üç noktayla birlikte white-space: nowrap",
+    "ru": "white-space: nowrap с многоточием",
+    "zh": "white-space: nowrap 加省略号",
+    "pt": "white-space: nowrap com reticências"
+  },
+  "numberOfLines={ 1 } on the Text": {
+    "ja": "Text に numberOfLines={ 1 }",
+    "tr": "Text üzerinde numberOfLines={ 1 }",
+    "ru": "numberOfLines={ 1 } у Text",
+    "zh": "在 Text 上用 numberOfLines={ 1 }",
+    "pt": "numberOfLines={ 1 } no Text"
+  },
+  "A Menu's links follow their href": {
+    "ja": "Menu のリンクは href へ移動する",
+    "tr": "Bir Menu'nün bağlantıları href'lerine gider",
+    "ru": "Ссылки в Menu ведут по своему href",
+    "zh": "Menu 的链接会跳到各自的 href",
+    "pt": "Os links de um Menu seguem o href deles"
+  },
+  "The same hrefs: a press calls onNavigate(href, event), and the app goes there (Expo Router: router.push(href))": {
+    "ja": "同じ href：押すと onNavigate(href, event) が呼ばれ、アプリがそこへ移動します（Expo Router：router.push(href)）",
+    "tr": "Aynı href'ler: basış onNavigate(href, event) çağırır ve uygulama oraya gider (Expo Router: router.push(href))",
+    "ru": "Те же href: нажатие вызывает onNavigate(href, event), и приложение переходит туда (Expo Router: router.push(href))",
+    "zh": "同样的 href：按下时调用 onNavigate(href, event)，由应用跳转过去（Expo Router：router.push(href)）",
+    "pt": "Os mesmos hrefs: um toque chama onNavigate(href, event), e o app vai até lá (Expo Router: router.push(href))"
+  },
+  "Arrow keys in a Menu or on a Slider": {
+    "ja": "Menu や Slider での矢印キー",
+    "tr": "Bir Menu'de ya da Slider'da ok tuşları",
+    "ru": "Клавиши со стрелками в Menu или на Slider",
+    "zh": "Menu 或 Slider 上的方向键",
+    "pt": "Teclas de seta em um Menu ou em um Slider"
+  },
+  "None on a phone: a screen reader moves row by row, and swipes a Slider a step": {
+    "ja": "スマートフォンにはなし：スクリーンリーダーは行ごとに移動し、Slider はスワイプで 1 ステップ動かします",
+    "tr": "Telefonda yok: ekran okuyucu satır satır ilerler, Slider'ı da kaydırarak bir adım oynatır",
+    "ru": "На телефоне нет: программа чтения с экрана переходит по строкам, а Slider сдвигает на шаг смахиванием",
+    "zh": "手机上没有：屏幕阅读器逐行移动，轻扫可让 Slider 移动一步",
+    "pt": "Nenhuma em um telefone: o leitor de tela anda linha a linha, e um deslize move o Slider um passo"
+  },
+  "React Native": {
+    "ja": "React Native",
+    "tr": "React Native",
+    "ru": "React Native",
+    "zh": "React Native",
+    "pt": "React Native"
+  },
+  "<1>@nurvus/native</1> is NURVUS for iPhone and Android (and the web, through react-native-web): the same parts as <2>React</2>, with the same names, props, defaults, themes and sizes, drawn with React Native's own views instead of HTML and CSS. Every component page shows each example in React Native too: pick <3>React Native</3> above its code.": {
+    "ja": "<1>@nurvus/native</1> は iPhone と Android のための NURVUS です（react-native-web を通じて Web にも対応します）。<2>React</2> と同じパーツが、同じ名前、props、デフォルト値、テーマ、サイズのまま、HTML と CSS の代わりに React Native 自身のビューで描画されます。各コンポーネントのページでは、すべての例を React Native でも表示できます。コードの上にある <3>React Native</3> を選んでください。",
+    "tr": "<1>@nurvus/native</1>, iPhone ve Android için NURVUS'tur (react-native-web aracılığıyla web için de): <2>React</2> ile aynı parçalar, aynı adlar, prop'lar, varsayılanlar, temalar ve boyutlarla; HTML ve CSS yerine React Native'in kendi görünümleriyle çizilir. Her bileşen sayfası her örneği React Native'de de gösterir: kodunun üstündeki <3>React Native</3> seçeneğini seçin.",
+    "ru": "<1>@nurvus/native</1> — это NURVUS для iPhone и Android (и для веба через react-native-web): те же компоненты, что и в <2>React</2>, с теми же именами, пропсами, значениями по умолчанию, темами и размерами, нарисованные собственными представлениями React Native вместо HTML и CSS. На странице каждого компонента каждый пример показан и в React Native: выберите <3>React Native</3> над его кодом.",
+    "zh": "<1>@nurvus/native</1> 是面向 iPhone 和 Android 的 NURVUS（通过 react-native-web 也支持 Web）：与 <2>React</2> 相同的部件，名称、props、默认值、主题和尺寸都一样，只是用 React Native 自己的视图而不是 HTML 和 CSS 来绘制。每个组件页面的每个示例也都有 React Native 版本：在代码上方选择 <3>React Native</3>。",
+    "pt": "<1>@nurvus/native</1> é o NURVUS para iPhone e Android (e para a web, pelo react-native-web): as mesmas partes do <2>React</2>, com os mesmos nomes, props, padrões, temas e tamanhos, desenhadas com as views do próprio React Native em vez de HTML e CSS. Cada página de componente mostra cada exemplo também em React Native: escolha <3>React Native</3> acima do código."
+  },
+  "Install": {
+    "ja": "インストール",
+    "tr": "Kurulum",
+    "ru": "Установка",
+    "zh": "安装",
+    "pt": "Instalar"
+  },
+  "react-native-svg (15) draws the icons and RadarChart. react-native-safe-area-context (4 or newer) keeps a Sheet and a Modal clear of the home bar: an Expo app has it, and Expo Router its SafeAreaProvider.": {
+    "ja": "react-native-svg（15）はアイコンと RadarChart を描画します。react-native-safe-area-context（4 以降）は Sheet と Modal がホームバーに重ならないようにします。Expo アプリには含まれており、Expo Router にはその SafeAreaProvider があります。",
+    "tr": "react-native-svg (15) simgeleri ve RadarChart'ı çizer. react-native-safe-area-context (4 ya da daha yenisi) Sheet ve Modal'ı ana ekran çubuğundan uzak tutar: bir Expo uygulamasında zaten vardır, Expo Router'da da onun SafeAreaProvider'ı bulunur.",
+    "ru": "react-native-svg (15) рисует иконки и RadarChart. react-native-safe-area-context (4 или новее) не даёт Sheet и Modal заходить на полосу «Домой»: в приложении Expo он уже есть, а в Expo Router есть его SafeAreaProvider.",
+    "zh": "react-native-svg（15）负责绘制图标和 RadarChart。react-native-safe-area-context（4 或更新版本）让 Sheet 和 Modal 避开主屏幕指示条：Expo 应用自带它，Expo Router 自带它的 SafeAreaProvider。",
+    "pt": "O react-native-svg (15) desenha os ícones e o RadarChart. O react-native-safe-area-context (4 ou mais recente) mantém um Sheet e um Modal longe da barra de início: um app Expo já o tem, e o Expo Router tem o SafeAreaProvider dele."
+  },
+  "Render a Component": {
+    "ja": "コンポーネントを表示する",
+    "tr": "Bir Bileşeni Görüntüleme",
+    "ru": "Вывод компонента",
+    "zh": "渲染一个组件",
+    "pt": "Renderizar um Componente"
+  },
+  "Wrap the app in <1>NurvusProvider</1> once: it carries the theme and the fonts to every part. Then import what you need.": {
+    "ja": "アプリを一度だけ <1>NurvusProvider</1> で包みます。これがテーマとフォントをすべてのパーツに届けます。あとは必要なものをインポートします。",
+    "tr": "Uygulamayı bir kez <1>NurvusProvider</1> ile sarın: temayı ve yazı tiplerini her parçaya o taşır. Sonra ihtiyacınız olanı içe aktarın.",
+    "ru": "Один раз оберните приложение в <1>NurvusProvider</1>: он передаёт тему и шрифты каждому компоненту. Затем импортируйте то, что нужно.",
+    "zh": "用 <1>NurvusProvider</1> 把应用包一次：它把主题和字体传给每个部件。然后导入你需要的内容。",
+    "pt": "Envolva o app em <1>NurvusProvider</1> uma vez: ele leva o tema e as fontes a cada parte. Depois importe o que precisar."
+  },
+  "The Parts Today": {
+    "ja": "現在あるパーツ",
+    "tr": "Bugünkü Parçalar",
+    "ru": "Что есть сегодня",
+    "zh": "目前已有的部件",
+    "pt": "As Partes de Hoje"
+  },
+  "48 of the web's parts are in the package today, and more follow the same way, one at a time. Each links to its page, where the React Native tab shows it running.": {
+    "ja": "現在、Web のパーツのうち 48 個がパッケージに入っており、残りも同じやり方で 1 つずつ続きます。それぞれが自身のページにリンクしており、そこでは React Native タブで動いている様子を見られます。",
+    "tr": "Web'deki parçaların 48'i bugün pakette; geri kalanı da aynı yolla, birer birer geliyor. Her biri kendi sayfasına bağlanır; orada React Native sekmesi onu çalışırken gösterir.",
+    "ru": "Сегодня в пакете 48 веб-компонентов, остальные добавляются тем же путём, по одному. Каждый ведёт на свою страницу, где вкладка React Native показывает его в работе.",
+    "zh": "目前包里已有 Web 部件中的 48 个，其余的也会按同样的方式逐个加入。每个都链接到它的页面，那里的 React Native 标签页会展示它的运行效果。",
+    "pt": "48 das partes da web já estão no pacote hoje, e outras seguem do mesmo jeito, uma de cada vez. Cada uma leva à própria página, onde a aba React Native a mostra funcionando."
+  },
+  "Themes": {
+    "ja": "テーマ",
+    "tr": "Temalar",
+    "ru": "Темы",
+    "zh": "主题",
+    "pt": "Temas"
+  },
+  "<1>NurvusProvider theme</1> takes any NURVUS theme by its id, the same ones as the web (<2>Themes</2>). A phone does not switch by itself: read its light or dark setting and pass the theme you want for each.": {
+    "ja": "<1>NurvusProvider theme</1> は、任意の NURVUS テーマを id で受け取ります。Web と同じテーマです（<2>テーマ</2>）。スマートフォンは自動では切り替わりません。ライトかダークかの設定を読み取り、それぞれに使いたいテーマを渡してください。",
+    "tr": "<1>NurvusProvider theme</1>, herhangi bir NURVUS temasını id'siyle alır; web'dekilerle aynıdır (<2>Temalar</2>). Telefon kendiliğinden geçiş yapmaz: açık ya da koyu ayarını okuyun ve her biri için istediğiniz temayı verin.",
+    "ru": "<1>NurvusProvider theme</1> принимает любую тему NURVUS по её id, те же, что и в вебе (<2>Темы</2>). Телефон не переключается сам: прочитайте его светлую или тёмную настройку и передайте нужную тему для каждой.",
+    "zh": "<1>NurvusProvider theme</1> 通过 id 接受任意 NURVUS 主题，与 Web 上的相同（<2>主题</2>）。手机不会自己切换：读取它的浅色或深色设置，再为每种情况传入你想要的主题。",
+    "pt": "<1>NurvusProvider theme</1> aceita qualquer tema do NURVUS pelo id, os mesmos da web (<2>Temas</2>). Um telefone não troca sozinho: leia a configuração de claro ou escuro dele e passe o tema que você quer para cada uma."
+  },
+  "Type": {
+    "ja": "書体",
+    "tr": "Yazı",
+    "ru": "Шрифт",
+    "zh": "字体",
+    "pt": "Tipografia"
+  },
+  "NURVUS draws in Inter (and JetBrains Mono for <1>mono</1>). A phone has only its system fonts until the app loads others, so without them the parts draw in the system's (SF Pro, Roboto). Load Inter, then tell NurvusProvider its name.": {
+    "ja": "NURVUS は Inter で描画します（<1>mono</1> には JetBrains Mono）。スマートフォンには、アプリがほかのフォントを読み込むまでシステムフォントしかないので、読み込まなければパーツはシステムのフォント（SF Pro、Roboto）で描画されます。Inter を読み込み、その名前を NurvusProvider に伝えてください。",
+    "tr": "NURVUS, Inter ile çizer (<1>mono</1> için JetBrains Mono). Uygulama başkalarını yükleyene kadar telefonda yalnızca sistem yazı tipleri vardır; bu yüzden onlar olmadan parçalar sistemin yazı tipiyle (SF Pro, Roboto) çizilir. Inter'i yükleyin, sonra adını NurvusProvider'a bildirin.",
+    "ru": "NURVUS рисует шрифтом Inter (и JetBrains Mono для <1>mono</1>). На телефоне есть только системные шрифты, пока приложение не загрузит другие, поэтому без них компоненты рисуются системным шрифтом (SF Pro, Roboto). Загрузите Inter, затем сообщите NurvusProvider его имя.",
+    "zh": "NURVUS 用 Inter 绘制文字（<1>mono</1> 用 JetBrains Mono）。在应用加载其他字体之前，手机只有系统字体，所以不加载的话，部件会用系统字体（SF Pro、Roboto）绘制。加载 Inter，然后把它的名称告诉 NurvusProvider。",
+    "pt": "O NURVUS desenha em Inter (e JetBrains Mono para <1>mono</1>). Um telefone só tem as fontes do sistema até o app carregar outras, então sem elas as partes são desenhadas na fonte do sistema (SF Pro, Roboto). Carregue a Inter e depois diga o nome dela ao NurvusProvider."
+  },
+  "What Differs on a Phone": {
+    "ja": "スマートフォンで異なる点",
+    "tr": "Telefonda Farklı Olanlar",
+    "ru": "Что отличается на телефоне",
+    "zh": "手机上的不同之处",
+    "pt": "O Que Muda em um Telefone"
+  },
+  "The props are the web's, except where a phone has no such thing.": {
+    "ja": "props は Web と同じです。ただし、スマートフォンに該当するものがない場合は除きます。",
+    "tr": "Prop'lar web'dekilerle aynıdır; telefonda karşılığı olmayanlar dışında.",
+    "ru": "Пропсы те же, что и в вебе, кроме случаев, когда на телефоне такого просто нет.",
+    "zh": "props 与 Web 上的相同，除非手机上没有对应的东西。",
+    "pt": "As props são as da web, exceto onde um telefone não tem tal coisa."
+  },
+  "Spacing and Sizes": {
+    "ja": "スペーシングとサイズ",
+    "tr": "Boşluklar ve Boyutlar",
+    "ru": "Отступы и размеры",
+    "zh": "间距与尺寸",
+    "pt": "Espaçamento e Tamanhos"
+  },
+  "The same <1>8px grid</1>, in a phone's points: <2>Layout itemSpacing</2> takes 0, 2, 4, 8, 12, 16, 24, 32, 48 or 64, and every part's height, padding and corners are the web's numbers. They are copied from the design system's own files by machine, and each release measures every native part against the web one in every theme: size, corners, colours and type.": {
+    "ja": "同じ <1>8px グリッド</1>を、スマートフォンのポイントで使います。<2>Layout itemSpacing</2> は 0、2、4、8、12、16、24、32、48、64 のいずれかを受け取り、各パーツの高さ、パディング、角丸は Web と同じ数値です。これらはデザインシステム自身のファイルから機械的にコピーされ、リリースのたびに、すべてのネイティブのパーツをすべてのテーマで Web のものと比べて測定します。サイズ、角丸、色、書体です。",
+    "tr": "Aynı <1>8px ızgara</1>, telefonun point birimiyle: <2>Layout itemSpacing</2> 0, 2, 4, 8, 12, 16, 24, 32, 48 ya da 64 alır ve her parçanın yüksekliği, iç boşluğu ve köşeleri web'deki sayılardır. Bunlar tasarım sisteminin kendi dosyalarından makineyle kopyalanır ve her sürüm, her native parçayı her temada web'dekiyle karşılaştırarak ölçer: boyut, köşeler, renkler ve yazı.",
+    "ru": "Та же <1>сетка 8px</1>, в пунктах телефона: <2>Layout itemSpacing</2> принимает 0, 2, 4, 8, 12, 16, 24, 32, 48 или 64, а высота, внутренние отступы и углы каждого компонента — те же числа, что и в вебе. Они автоматически копируются из собственных файлов дизайн-системы, и каждый релиз сверяет каждый нативный компонент с веб-версией в каждой теме: размер, углы, цвета и шрифт.",
+    "zh": "同样的 <1>8px 网格</1>，以手机的点为单位：<2>Layout itemSpacing</2> 接受 0、2、4、8、12、16、24、32、48 或 64，每个部件的高度、内边距和圆角都是 Web 上的数值。它们由机器从设计系统自己的文件中复制而来，每次发布都会在每个主题下把每个原生部件与 Web 部件逐一比对：尺寸、圆角、颜色和字体。",
+    "pt": "A mesma <1>grade de 8px</1>, nos pontos de um telefone: <2>Layout itemSpacing</2> aceita 0, 2, 4, 8, 12, 16, 24, 32, 48 ou 64, e a altura, o padding e os cantos de cada parte são os números da web. Eles são copiados por máquina dos arquivos do próprio design system, e cada versão mede cada parte nativa contra a da web em todos os temas: tamanho, cantos, cores e tipografia."
+  },
+  "On a phone (a window under 640 wide) the screen's edges and windows keep 16, and cards take 8 where a wider window keeps 16 (<1>Spacing › On a Phone</1>): <2>Panel</2> is 8 in from the window's width, <3>Modal</3> and <4>Sheet</4> keep 16, and <5>PHONE</5>, <6>isPhone(width)</6>, <7>phoneSpace(16, width)</7> (a card's step) and <8>pageFrame(width)</8> (the page's frame) give your own screens the same numbers.": {
+    "ja": "スマートフォン（幅 640 未満のウィンドウ）では、画面の端とウィンドウは 16 を保ち、カードは、より広いウィンドウで 16 のところを 8 にします（<1>スペーシング › スマートフォンでは</1>）。<2>Panel</2> はウィンドウの幅から 8 内側に入り、<3>Modal</3> と <4>Sheet</4> は 16 を保ちます。<5>PHONE</5>、<6>isPhone(width)</6>、<7>phoneSpace(16, width)</7>（カードの間隔）、<8>pageFrame(width)</8>（ページの枠）を使えば、あなた自身の画面にも同じ数値を使えます。",
+    "tr": "Telefonda (genişliği 640'ın altındaki bir pencere) ekranın kenarları ve pencereler 16'yı korur, kartlar ise daha geniş bir pencerenin 16 tuttuğu yerde 8 alır (<1>Boşluklar › Telefonda</1>): <2>Panel</2> pencere genişliğinden 8 içeridedir, <3>Modal</3> ve <4>Sheet</4> 16'yı korur; <5>PHONE</5>, <6>isPhone(width)</6>, <7>phoneSpace(16, width)</7> (bir kartın adımı) ve <8>pageFrame(width)</8> (sayfanın çerçevesi) de kendi ekranlarınıza aynı sayıları verir.",
+    "ru": "На телефоне (окно уже 640) края экрана и окна сохраняют 16, а карточки берут 8 там, где более широкое окно сохраняет 16 (<1>Отступы › На телефоне</1>): <2>Panel</2> отступает на 8 от ширины окна, <3>Modal</3> и <4>Sheet</4> сохраняют 16, а <5>PHONE</5>, <6>isPhone(width)</6>, <7>phoneSpace(16, width)</7> (шаг карточки) и <8>pageFrame(width)</8> (рамка страницы) дают те же числа вашим собственным экранам.",
+    "zh": "在手机上（宽度小于 640 的窗口），屏幕边缘和窗口保持 16，卡片在更宽的窗口保持 16 的地方改用 8（<1>间距 › 在手机上</1>）：<2>Panel</2> 距窗口宽度向内 8，<3>Modal</3> 和 <4>Sheet</4> 保持 16，而 <5>PHONE</5>、<6>isPhone(width)</6>、<7>phoneSpace(16, width)</7>（卡片的间距）和 <8>pageFrame(width)</8>（页面的边框）让你自己的界面用上同样的数值。",
+    "pt": "Em um telefone (uma janela com menos de 640 de largura) as bordas da tela e as janelas mantêm 16, e os cartões usam 8 onde uma janela mais larga mantém 16 (<1>Espaçamento › No Telefone</1>): o <2>Panel</2> fica 8 para dentro da largura da janela, <3>Modal</3> e <4>Sheet</4> mantêm 16, e <5>PHONE</5>, <6>isPhone(width)</6>, <7>phoneSpace(16, width)</7> (o passo de um cartão) e <8>pageFrame(width)</8> (a moldura da página) dão os mesmos números às suas próprias telas."
+  },
+  "Versions": {
+    "ja": "バージョン",
+    "tr": "Sürümler",
+    "ru": "Версии",
+    "zh": "版本",
+    "pt": "Versões"
+  },
+  "<1>React 18 or newer</1>, <2>React Native 0.76 or newer</2> (Expo SDK 52 or newer).": {
+    "ja": "<1>React 18 以降</1>、<2>React Native 0.76 以降</2>（Expo SDK 52 以降）。",
+    "tr": "<1>React 18 ya da daha yenisi</1>, <2>React Native 0.76 ya da daha yenisi</2> (Expo SDK 52 ya da daha yenisi).",
+    "ru": "<1>React 18 или новее</1>, <2>React Native 0.76 или новее</2> (Expo SDK 52 или новее).",
+    "zh": "<1>React 18 或更新版本</1>，<2>React Native 0.76 或更新版本</2>（Expo SDK 52 或更新版本）。",
+    "pt": "<1>React 18 ou mais recente</1>, <2>React Native 0.76 ou mais recente</2> (Expo SDK 52 ou mais recente)."
+  },
+  "iPhone, Android, and the web through react-native-web.": {
+    "ja": "iPhone、Android、そして react-native-web を通じた Web。",
+    "tr": "iPhone, Android ve react-native-web aracılığıyla web.",
+    "ru": "iPhone, Android и веб через react-native-web.",
+    "zh": "iPhone、Android，以及通过 react-native-web 支持的 Web。",
+    "pt": "iPhone, Android e a web pelo react-native-web."
+  },
+  "Published on its own: <1>@nurvus/native</1>, beside <2>@nurvus/ui</2> for the web.": {
+    "ja": "単独で公開されています：<1>@nurvus/native</1>。Web 用の <2>@nurvus/ui</2> と並ぶパッケージです。",
+    "tr": "Ayrı olarak yayımlanır: <1>@nurvus/native</1>, web için olan <2>@nurvus/ui</2> ile yan yana.",
+    "ru": "Публикуется отдельно: <1>@nurvus/native</1>, рядом с <2>@nurvus/ui</2> для веба.",
+    "zh": "单独发布：<1>@nurvus/native</1>，与面向 Web 的 <2>@nurvus/ui</2> 并列。",
+    "pt": "Publicado à parte: <1>@nurvus/native</1>, ao lado do <2>@nurvus/ui</2> para a web."
+  }
+}

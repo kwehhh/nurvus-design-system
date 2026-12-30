@@ -5,6 +5,8 @@ import MotionToggle from '../components/MotionToggle';
 import { BACKDROPS, DEFAULT_BACKDROP, NO_BACKDROP, STRENGTH, BackdropPreview, setBackdrop, useBackdrop } from '../components/Backdrop';
 import { useBrandFx, Burst } from '../components/brandFx';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './AnimatedType.scss'; // .at-controls, .at-replay
 import './Brand.scss';
@@ -70,16 +72,16 @@ function Anatomy() {
       <div className="br-anatomy-grid">
         <div className="br-anatomy-mark">
           <Logo id="br-anatomy" />
-          <span className="br-anatomy-core">Open potential</span>
+          <span className="br-anatomy-core"><T>Open potential</T></span>
         </div>
         <ul className="br-anatomy-tags">
-          <li data-at="tl"><strong>Interconnection</strong><span>One ring: every piece touches the next.</span></li>
-          <li data-at="tr"><strong>Creative energy</strong><span>Violet and pink flare where the current turns.</span></li>
-          <li data-at="bl"><strong>Continuous flow</strong><span>Currents that never stop moving.</span></li>
-          <li data-at="br"><strong>Evolution</strong><span>Pieces of every size, still growing.</span></li>
+          <li data-at="tl"><strong><T>Interconnection</T></strong><span><T>One ring: every piece touches the next.</T></span></li>
+          <li data-at="tr"><strong><T>Creative energy</T></strong><span><T>Violet and pink flare where the current turns.</T></span></li>
+          <li data-at="bl"><strong><T>Continuous flow</T></strong><span><T>Currents that never stop moving.</T></span></li>
+          <li data-at="br"><strong><T>Evolution</T></strong><span><T>Pieces of every size, still growing.</T></span></li>
         </ul>
       </div>
-      <figcaption className="dx-sr-only">The NURVUS mark, read from the outside in; at its open center, open potential.</figcaption>
+      <figcaption className="dx-sr-only"><T>The NURVUS mark, read from the outside in; at its open center, open potential.</T></figcaption>
     </figure>
   );
 }
@@ -114,9 +116,9 @@ function MotionCard({ motion }) {
       <figcaption>
         <span className="br-motion-head">
           <strong>{ motion.name }</strong>
-          { motion.id === 'assemble' && <button type="button" className="at-replay" onClick={ () => setRun((n) => n + 1) }>Replay</button> }
+          { motion.id === 'assemble' && <button type="button" className="at-replay" onClick={ () => setRun((n) => n + 1) }><T>Replay</T></button> }
         </span>
-        <span>{ motion.about }</span>
+        <span>{ tx(motion.about) }</span>
       </figcaption>
     </figure>
   );
@@ -159,10 +161,10 @@ function FxCard({ kind }) {
       </div>
       <figcaption>
         <span className="br-motion-head">
-          <strong>{ FX[kind].name }</strong>
-          <button type="button" className="at-replay" onClick={ press } aria-pressed={ kind === 'hover' ? spun : undefined }>{ FX[kind].button }</button>
+          <strong>{ tx(FX[kind].name) }</strong>
+          <button type="button" className="at-replay" onClick={ press } aria-pressed={ kind === 'hover' ? spun : undefined }>{ tx(FX[kind].button) }</button>
         </span>
-        <span>{ FX[kind].about }</span>
+        <span>{ tx(FX[kind].about) }</span>
       </figcaption>
     </figure>
   );
@@ -196,18 +198,18 @@ function BackdropStudio() {
       </BackdropPreview>
       <div className="br-bar">
         <div className="br-bar-row">
-          <span className="br-bar-label" id="br-bar-label">Background</span>
+          <span className="br-bar-label" id="br-bar-label">{ tx('Background') }</span>
           <div className="br-bar-options" role="group" aria-labelledby="br-bar-label">
             { options.map((o) => (
               <Button key={ o.id } size="small" type={ o.id === pick ? 'primary' : 'secondary' } aria-pressed={ o.id === pick } onClick={ () => setPick(o.id) }>
-                { titleCase(o.name) }
+                { o.id === NO_BACKDROP.id ? tx(titleCase(o.name)) : titleCase(o.name) }
               </Button>
             )) }
           </div>
         </div>
         <div className="br-bar-row">
           <span className="br-bar-strength">
-            <label className="br-bar-label" htmlFor="br-bar-strength">Strength</label>
+            <label className="br-bar-label" htmlFor="br-bar-strength"><T>Strength</T></label>
             <input
               id="br-bar-strength"
               type="range"
@@ -219,13 +221,13 @@ function BackdropStudio() {
               aria-valuetext={ percent(strength) }
               onChange={ (e) => setStrength(Number(e.target.value)) }
             />
-            <output htmlFor="br-bar-strength">{ none ? 'None' : percent(strength) }</output>
+            <output htmlFor="br-bar-strength">{ none ? tx('None') : percent(strength) }</output>
           </span>
           { onFront
-            ? <span className="br-backdrop-on">On the front page</span>
-            : <Button size="small" type="secondary" onClick={ show }>Show on the Front Page</Button> }
+            ? <span className="br-backdrop-on"><T>On the front page</T></span>
+            : <Button size="small" type="secondary" onClick={ show }><T>Show on the Front Page</T></Button> }
         </div>
-        <p className="br-bar-about">{ picked.about }</p>
+        <p className="br-bar-about">{ tx(picked.about) }</p>
       </div>
     </div>
   );
@@ -243,12 +245,12 @@ function BackdropCard({ backdrop, front }) {
       </BackdropPreview>
       <figcaption>
         <span className="br-motion-head">
-          <strong>{ backdrop.name }{ isDefault && <span className="br-backdrop-default"> (default)</span> }</strong>
+          <strong>{ backdrop.name }{ isDefault && <span className="br-backdrop-default"> <T>(default)</T></span> }</strong>
           { front.id === backdrop.id
-            ? <span className="br-backdrop-on">On the front page</span>
-            : <Button size="small" type="secondary" onClick={ show }>Show on the Front Page</Button> }
+            ? <span className="br-backdrop-on"><T>On the front page</T></span>
+            : <Button size="small" type="secondary" onClick={ show }><T>Show on the Front Page</T></Button> }
         </span>
-        <span>{ backdrop.about }</span>
+        <span>{ tx(backdrop.about) }</span>
       </figcaption>
     </figure>
   );
@@ -259,7 +261,7 @@ function Backgrounds() {
   return (
     <>
       <BackdropStudio />
-      <h3 className="gd-h3">All Seven</h3>
+      <h3 className="gd-h3"><T>All Seven</T></h3>
       <div className="br-backdrops">
         { BACKDROPS.map((b) => <BackdropCard key={ b.id } backdrop={ b } front={ front } />) }
       </div>
@@ -271,128 +273,128 @@ function Backgrounds() {
 export default function Brand() {
   return (
     <div className="dx-page gd br">
-      <h1 className="dx-page-title">Brand</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Brand') }</h1>
+      <p className="dx-lede"><T>
         What NURVUS means, how it looks and how it moves: the story behind the name, the mark and its colors, then
         the files and how to use them.
-      </p>
+      </T></p>
 
-      <section className="br-statement" aria-label="NURVUS in one paragraph">
-        <p className="br-tagline">Creativity meets structure.</p>
-        <p>
+      <section className="br-statement" aria-label={ tx('NURVUS in one paragraph') }>
+        <p className="br-tagline"><T>Creativity meets structure.</T></p>
+        <p><T>
           NURVUS is where engineering, design and imagination meet, and keep evolving. Its mark is a ring of
           independent parts working as one: free, organic shapes for creativity, an exact order underneath for
           structure. It is a place to build, to experiment, and to find out what is possible when technology and
           imagination work together.
-        </p>
+        </T></p>
       </section>
 
-      <h2 className="gd-h2">The Name</h2>
-      <p className="gd-p br-say">Say it like <em>nervous</em>.</p>
-      <p className="gd-p br-prose">
+      <h2 className="gd-h2"><T>The Name</T></h2>
+      <p className="gd-p br-say"><T>Say it like <em>nervous</em>.</T></p>
+      <p className="gd-p br-prose"><T>
         A nervous system is a network. It carries signals between many separate parts so they act as one body: a
         touch in one place, a response everywhere it matters. That is the idea behind NURVUS, and it is what a design
         system does for a product. Change one color or one component, and every screen that uses it answers together.
-      </p>
-      <p className="gd-p br-prose">
+      </T></p>
+      <p className="gd-p br-prose"><T>
         NURVUS isn&apos;t a dictionary word. Its meaning comes from its sound, from the work built under it, and from
         how that work is put together: independent pieces that connect into something larger.
-      </p>
-      <p className="gd-p br-prose">
+      </T></p>
+      <p className="gd-p br-prose"><T>
         It is also where the site&apos;s line comes from, <strong>Every pixel has a pulse.</strong> Nothing on the
         screen stands alone: each part is wired to the system behind it, and answers when it changes.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">The Mark</h2>
-      <p className="gd-p br-prose">
+      <h2 className="gd-h2"><T>The Mark</T></h2>
+      <p className="gd-p br-prose"><T>
         A ring of currents around an open center. Its curves are free, but they follow two exact rings: creativity
         on the surface, structure underneath. Read it from the outside in.
-      </p>
+      </T></p>
       <Anatomy />
-      <h3 className="gd-h3">What Each Part Stands For</h3>
-      <Table className="br-reading" columns={ [{ dataKey: 'part', title: 'In the mark' }, { dataKey: 'means', title: 'It stands for' }] } data={ READING.map((r) => ({ ...r, key: r.part })) } />
-      <p className="gd-p br-prose">
+      <h3 className="gd-h3"><T>What Each Part Stands For</T></h3>
+      <Table className="br-reading" columns={ [{ dataKey: 'part', title: tx('In the mark') }, { dataKey: 'means', title: tx('It stands for') }] } data={ READING.map((r) => ({ part: tx(r.part), means: tx(r.means), key: r.part })) } />
+      <p className="gd-p br-prose"><T>
         Each segment can also be read as a project: NURVUS UI is one, and more grow around it. The whole is greater
         than the sum of its parts.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">The Colors</h2>
-      <p className="gd-p br-prose">
+      <h2 className="gd-h2"><T>The Colors</T></h2>
+      <p className="gd-p br-prose"><T>
         Picked from the mark&apos;s own gradients. The palette is expressive on purpose, not the usual corporate
         blue: it holds both the engineer and the designer. The cool colors carry the structure, the warm ones the
         creativity, and they meet in one current.
-      </p>
+      </T></p>
       <div className="br-spectrum" aria-hidden="true">
         <span className="br-spectrum-bar" />
-        <span className="br-spectrum-ends"><span>Structure</span><span>Creativity</span></span>
+        <span className="br-spectrum-ends"><span><T>Structure</T></span><span><T>Creativity</T></span></span>
       </div>
       <ul className="br-colors">
         { COLORS.map((c) => (
           <li key={ c.hex }>
             <span className="br-chip" style={ { background: c.hex } } aria-hidden="true" />
             <span className="br-color-text">
-              <span className="br-color-head"><strong>{ c.name }</strong> <code>{ c.hex }</code></span>
-              <span>{ c.means }</span>
+              <span className="br-color-head"><strong>{ tx(c.name) }</strong> <code>{ c.hex }</code></span>
+              <span>{ tx(c.means) }</span>
             </span>
           </li>
         )) }
       </ul>
-      <p className="gd-p br-prose">
+      <p className="gd-p br-prose"><T>
         The logo keeps these colors in every theme. The interface takes its colors from the theme you choose
         (see <a href={ href('Themes') }>Themes</a>), and the rainbow in “NURVUS UI” on this site is that theme&apos;s
         own accent, info, success, warning and danger, so it is checked for contrast in each one.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">What It Stands For</h2>
-      <p className="br-pair">Human by design. Intelligent by architecture.</p>
+      <h2 className="gd-h2"><T>What It Stands For</T></h2>
+      <p className="br-pair"><T>Human by design. Intelligent by architecture.</T></p>
       <ul className="br-pillars">
         { PILLARS.map((p) => (
           <li key={ p.name } style={ { '--br-c': p.color } }>
             <span className="br-pillar-icon" aria-hidden="true"><Icon name={ p.icon } size={ 20 } /></span>
-            <strong>{ p.name }</strong>
-            <span className="br-pillar-means">{ p.means }</span>
-            <span className="br-pillar-here"><span className="br-pillar-in">In NURVUS UI:</span> { p.here }</span>
+            <strong>{ tx(p.name) }</strong>
+            <span className="br-pillar-means">{ tx(p.means) }</span>
+            <span className="br-pillar-here"><span className="br-pillar-in"><T>In NURVUS UI:</T></span> <T>{ p.here }</T></span>
           </li>
         )) }
       </ul>
-      <p className="br-closing">
+      <p className="br-closing"><T>
         NURVUS doesn&apos;t ask you to choose between being a serious engineer and a creative, playful technologist.
         It gives both sides one identity.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">The Logo</h2>
+      <h2 className="gd-h2"><T>The Logo</T></h2>
       <div className="br-pair">
         <div className="br-panel br-panel-dark"><Logo id="br-logo-dark" wordmark title="NURVUS" className="br-logo" /></div>
         <div className="br-panel br-panel-light"><Logo id="br-logo-light" wordmark title="NURVUS" className="br-logo" /></div>
       </div>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         On a light background the wordmark is dark navy; the mark is the same on both. On this site the wordmark is
         drawn in the page's text color, so it follows every theme.
-      </p>
-      <h3 className="gd-h3">Files</h3>
+      </T></p>
+      <h3 className="gd-h3"><T>Files</T></h3>
       <ul className="br-files">
         { FILES.map((f) => (
           <li key={ f.file }>
             <a href={ f.file } download>{ f.file }</a>
-            <span>{ f.what }</span>
+            <span>{ tx(f.what) }</span>
           </li>
         )) }
       </ul>
 
-      <h2 className="gd-h2">The Logo at Every Size</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>The Logo at Every Size</T></h2>
+      <p className="gd-p"><T>
         The full drawing has 18 pieces and fine gradients: beautiful from about 48 pixels, busy below. Under that, use
         the <strong>alt mark</strong>: one blue-to-violet gradient over the whole ring, the three smallest pieces left
         out, every piece a touch bolder. The header&apos;s mark is the alt one at <strong>28 pixels</strong>.
-      </p>
-      <div className="br-sizes" role="table" aria-label="The logo at every size">
+      </T></p>
+      <div className="br-sizes" role="table" aria-label={ tx('The logo at every size') }>
         <div className="br-sizes-row br-sizes-head" role="row">
-          <span role="columnheader">Mark</span>
+          <span role="columnheader">{ tx('Mark') }</span>
           { SIZES.map((s) => <span key={ s } role="columnheader">{ s }px</span>) }
         </div>
         { [['full', 'Full drawing', '#ffffff'], ['full', 'Full drawing', '#0b1326'], ['mono', 'Alt mark', '#ffffff'], ['mono', 'Alt mark', '#0b1326']].map(([tone, name, bg], r) => (
           <div key={ r } className="br-sizes-row" role="row" style={ { background: bg, color: bg === '#ffffff' ? '#0b1326' : '#f4f5f8' } }>
-            <span role="rowheader">{ name }<small>{ bg === '#ffffff' ? 'on white' : 'on dark' }</small></span>
+            <span role="rowheader">{ tx(name) }<small>{ tx(bg === '#ffffff' ? 'on white' : 'on dark') }</small></span>
             { SIZES.map((s) => (
               <span key={ s } role="cell" data-use={ (tone === 'mono') === (s <= 32) ? 'yes' : 'no' }>
                 <span className="br-size-box" style={ { width: s, height: s } }><Logo id={ `br-size-${r}-${s}` } tone={ tone } className="br-size-mark" /></span>
@@ -401,39 +403,39 @@ export default function Brand() {
           </div>
         )) }
       </div>
-      <p className="gd-note">“Use” marks the one for each size: the alt mark up to 32 pixels, the full drawing from 48.</p>
+      <p className="gd-note"><T>“Use” marks the one for each size: the alt mark up to 32 pixels, the full drawing from 48.</T></p>
 
-      <h2 className="gd-h2">The Wordmark</h2>
+      <h2 className="gd-h2"><T>The Wordmark</T></h2>
       <div className="br-panel br-panel-dark br-wordmark-panel">
         <img src="nurvus-wordmark.svg" alt="NURVUS" className="br-wordmark-img" />
       </div>
-      <Table className="br-specs" columns={ [{ dataKey: 'property', title: 'Property' }, { dataKey: 'spec', title: 'Specification' }] } data={ SPECS.map((s) => ({ ...s, key: s.property })) } />
-      <p className="gd-p">The site's own name, in those letters and the theme's rainbow:</p>
+      <Table className="br-specs" columns={ [{ dataKey: 'property', title: tx('Property') }, { dataKey: 'spec', title: tx('Specification') }] } data={ SPECS.map((s) => ({ property: tx(s.property), spec: tx(s.spec), key: s.property })) } />
+      <p className="gd-p"><T>The site's own name, in those letters and the theme's rainbow:</T></p>
       <div className="br-ui"><Wordmark /></div>
 
-      <h2 className="gd-h2">Motion</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Motion</T></h2>
+      <p className="gd-p"><T>
         Six ways the mark can move, each in plain CSS. The home page uses Current; the header Assembles when the site
         opens, then turns; the Loader is Pulse. All of them stop when the system asks for less motion, and under Pause
         motion (except the Loader's light: see Loader).
-      </p>
+      </T></p>
       <div className="at-controls"><MotionToggle /></div>
       <div className="br-motions">
         { LOGO_MOTIONS.map((m) => <MotionCard key={ m.id } motion={ m } />) }
       </div>
 
-      <h2 className="gd-h2">Hover and Click</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Hover and Click</T></h2>
+      <p className="gd-p"><T>
         The logo in the header and the title on the home page answer the pointer. Point at these, click them, or use
         the buttons. Nothing moves when the system asks for less motion or under Pause Motion.
-      </p>
+      </T></p>
       <div className="br-fxs">
         <FxCard kind="hover" />
         <FxCard kind="click" />
       </div>
 
-      <h2 className="gd-h2">Backgrounds</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Backgrounds</T></h2>
+      <p className="gd-p"><T>
         The home page sits on Pulse field: the 8px grid over the brand's six colors, where pixels light up near the
         mark, drift through the logo's colors and fade out. Six still backgrounds were drawn with it, each from the
         logo's colors or the grid. Every one is drawn around the mark, keeps clear of the name, and fades out under the
@@ -443,16 +445,16 @@ export default function Brand() {
         white it competes with the words: on a phone the colors are left out and pixels light up only in a ring round
         the mark; on a wider screen the colors are at half, with no grain and half the pixels. No pixel lands on the
         header or the words.
-      </p>
+      </T></p>
       <div className="at-controls"><MotionToggle /></div>
       <Backgrounds />
 
-      <h2 className="gd-h2">Using It</h2>
+      <h2 className="gd-h2"><T>Using It</T></h2>
       <ul className="gd-list">
-        <li><strong>Room around it:</strong> keep clear space at least the height of the wordmark's N on every side.</li>
-        <li><strong>Smallest sizes:</strong> the mark 16 pixels across (favicons); the wordmark 10 pixels tall.</li>
-        <li><strong>Keep it whole:</strong> don't stretch it, rotate the wordmark, recolor single segments, or put light lettering on a light background.</li>
-        <li><strong>Motion:</strong> one moving logo per screen, and never faster than these: a logo that races pulls the eye from the work.</li>
+        <li><T><strong>Room around it:</strong> keep clear space at least the height of the wordmark's N on every side.</T></li>
+        <li><T><strong>Smallest sizes:</strong> the mark 16 pixels across (favicons); the wordmark 10 pixels tall.</T></li>
+        <li><T><strong>Keep it whole:</strong> don't stretch it, rotate the wordmark, recolor single segments, or put light lettering on a light background.</T></li>
+        <li><T><strong>Motion:</strong> one moving logo per screen, and never faster than these: a logo that races pulls the eye from the work.</T></li>
       </ul>
     </div>
   );

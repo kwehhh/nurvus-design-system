@@ -1,0 +1,881 @@
+{
+  "@page": [
+    "Respawn",
+    "Guides/Respawn"
+  ],
+  "Call": {
+    "ja": "呼び出し",
+    "tr": "Çağrı",
+    "ru": "Вызов",
+    "zh": "调用",
+    "pt": "Chamada"
+  },
+  "Returns": {
+    "ja": "戻り値",
+    "tr": "Döndürdüğü",
+    "ru": "Возвращает",
+    "zh": "返回值",
+    "pt": "Retorna"
+  },
+  "Notes": {
+    "ja": "メモ",
+    "tr": "Notlar",
+    "ru": "Примечания",
+    "zh": "说明",
+    "pt": "Notas"
+  },
+  "Rebuilt by update(changes).": {
+    "ja": "update(changes) で作り直されます。",
+    "tr": "update(changes) ile yeniden kurulur.",
+    "ru": "Пересобирается через update(changes).",
+    "zh": "由 update(changes) 重建。",
+    "pt": "Reconstruído por update(changes)."
+  },
+  "Watches the element it returns for dragged files; update({ disabled, label… }) rebuilds it.": {
+    "ja": "返した要素を、ドラッグされたファイルがないか見張ります。update({ disabled, label… }) で作り直されます。",
+    "tr": "Döndürdüğü öğeyi, sürüklenen dosyalar için izler; update({ disabled, label… }) onu yeniden kurar.",
+    "ru": "Следит за возвращённым элементом: не перетаскивают ли на него файлы; update({ disabled, label… }) пересобирает его.",
+    "zh": "监视它返回的元素上是否有拖入的文件；update({ disabled, label… }) 会重建它。",
+    "pt": "Observa o elemento que retorna, à espera de arquivos arrastados; update({ disabled, label… }) o reconstrói."
+  },
+  "A press copies the value and its button becomes a check named Copied for 1.5 seconds; update({ value }) changes what it holds, in place.": {
+    "ja": "押すと値がコピーされ、ボタンは 1.5 秒間 Copied という名前のチェックマークになります。update({ value }) は、保持している値をその場で変えます。",
+    "tr": "Bir basış değeri kopyalar ve düğmesi 1,5 saniyeliğine Copied adlı bir onay işaretine dönüşür; update({ value }) tuttuğu değeri yerinde değiştirir.",
+    "ru": "Нажатие копирует значение, а кнопка на 1,5 секунды становится галочкой с именем Copied; update({ value }) меняет то, что в нём хранится, на месте.",
+    "zh": "按一下即复制该值，按钮会变成名为 Copied 的对勾，持续 1.5 秒；update({ value }) 原地更改它保存的内容。",
+    "pt": "Um toque copia o valor, e o botão vira um visto chamado Copied por 1,5 segundo; update({ value }) muda o que ele guarda, no lugar."
+  },
+  "update({ value }) builds it again, and the digits that changed roll from the value it showed before (a higher one from the top, a lower one from below). Keep the element it returns.": {
+    "ja": "update({ value }) で作り直され、変わった桁が、それまで表示していた値から回転します（大きくなるときは上から、小さくなるときは下から）。返された要素を持っておいてください。",
+    "tr": "update({ value }) onu yeniden kurar ve değişen basamaklar, daha önce gösterdiği değerden yuvarlanarak gelir (daha büyüğü üstten, daha küçüğü alttan). Döndürdüğü öğeyi saklayın.",
+    "ru": "update({ value }) собирает его заново, и изменившиеся цифры прокручиваются от значения, которое было показано раньше (большее приходит сверху, меньшее снизу). Сохраняйте элемент, который он возвращает.",
+    "zh": "update({ value }) 会重新构建它，发生变化的数字从之前显示的值滚动过来（变大时从上方滚入，变小时从下方滚入）。请保留它返回的元素。",
+    "pt": "update({ value }) o constrói de novo, e os dígitos que mudaram rolam a partir do valor que ele mostrava antes (um maior vem de cima, um menor vem de baixo). Guarde o elemento que ele retorna."
+  },
+  "update({ loaded, total, done, status… }) changes it in place, card and status the same elements. done: true holds it 1.5 seconds, then it fades and calls onGone: take it off the page there (card.remove()). status: \"failed\" stays; with onDismiss it has a Dismiss button, and with onRetry a Try now button before it (retryLabel names it).": {
+    "ja": "update({ loaded, total, done, status… }) はその場で変更し、カードもステータスも同じ要素のままです。done: true にすると 1.5 秒間そのまま保ち、その後フェードして onGone を呼びます。そこでページから取り除いてください（card.remove()）。status: \"failed\" は残ります。onDismiss があると Dismiss ボタンが付き、onRetry があるとその前に Try now ボタンが付きます（retryLabel がその名前になります）。",
+    "tr": "update({ loaded, total, done, status… }) onu yerinde değiştirir; kart ve durum aynı öğeler olarak kalır. done: true onu 1,5 saniye tutar, sonra solar ve onGone'u çağırır: onu sayfadan orada kaldırın (card.remove()). status: \"failed\" yerinde kalır; onDismiss ile bir Dismiss düğmesi, onRetry ile ondan önce bir Try now düğmesi olur (adını retryLabel verir).",
+    "ru": "update({ loaded, total, done, status… }) меняет её на месте: карточка и статус остаются теми же элементами. done: true удерживает её 1,5 секунды, затем она гаснет и вызывает onGone: там и уберите её со страницы (card.remove()). status: \"failed\" остаётся; с onDismiss у неё есть кнопка Dismiss, а с onRetry перед ней появляется кнопка Try now (её название задаёт retryLabel).",
+    "zh": "update({ loaded, total, done, status… }) 原地更改它，卡片和状态仍是原来的元素。done: true 会让它停留 1.5 秒，然后淡出并调用 onGone：请在那里把它从页面上移除（card.remove()）。status: \"failed\" 会一直留着；有 onDismiss 时带一个 Dismiss 按钮，有 onRetry 时在它前面再加一个 Try now 按钮（名称由 retryLabel 指定）。",
+    "pt": "update({ loaded, total, done, status… }) o altera no lugar; cartão e status continuam os mesmos elementos. done: true o mantém por 1,5 segundo, depois ele some aos poucos e chama onGone: tire-o da página ali (card.remove()). status: \"failed\" permanece; com onDismiss ele tem um botão Dismiss, e com onRetry um botão Try now antes dele (retryLabel dá o nome)."
+  },
+  "update({ percent, name, more… }) changes it in place, so its status stays the same node: the percent alone says nothing new; the next name or count is said once. update({ done: true }) fills it, holds 1.5 seconds and takes it away, then onGone.": {
+    "ja": "update({ percent, name, more… }) はその場で変更するので、ステータスは同じノードのままです。パーセントだけでは新しく読み上げることはなく、次の名前や件数は一度だけ読み上げられます。update({ done: true }) はバーを満たし、1.5 秒保ってから取り除き、その後 onGone を呼びます。",
+    "tr": "update({ percent, name, more… }) onu yerinde değiştirir, böylece durumu aynı düğüm olarak kalır: yüzde tek başına yeni bir şey söylemez; sıradaki ad veya sayı bir kez söylenir. update({ done: true }) onu doldurur, 1,5 saniye tutar ve kaldırır, ardından onGone gelir.",
+    "ru": "update({ percent, name, more… }) меняет её на месте, поэтому её статус остаётся тем же узлом: один только процент ничего нового не сообщает; следующее имя или количество произносится один раз. update({ done: true }) заполняет её, удерживает 1,5 секунды и убирает, затем вызывает onGone.",
+    "zh": "update({ percent, name, more… }) 原地更改它，所以它的状态仍是同一个节点：单是百分比不会播报新内容；下一个名称或数量只播报一次。update({ done: true }) 会把它填满，停留 1.5 秒后移除，然后调用 onGone。",
+    "pt": "update({ percent, name, more… }) o altera no lugar, então o status continua o mesmo nó: a porcentagem sozinha não diz nada de novo; o próximo nome ou a próxima contagem é dito uma vez. update({ done: true }) o preenche, mantém por 1,5 segundo e o retira, depois chama onGone."
+  },
+  "update({ received, total, done… }) changes it in place, card and status the same elements. done: true holds it 1.5 seconds, then it fades and calls onGone: take it off the page there.": {
+    "ja": "update({ received, total, done… }) はその場で変更し、カードもステータスも同じ要素のままです。done: true にすると 1.5 秒間そのまま保ち、その後フェードして onGone を呼びます。そこでページから取り除いてください。",
+    "tr": "update({ received, total, done… }) onu yerinde değiştirir; kart ve durum aynı öğeler olarak kalır. done: true onu 1,5 saniye tutar, sonra solar ve onGone'u çağırır: onu sayfadan orada kaldırın.",
+    "ru": "update({ received, total, done… }) меняет её на месте: карточка и статус остаются теми же элементами. done: true удерживает её 1,5 секунды, затем она гаснет и вызывает onGone: там и уберите её со страницы.",
+    "zh": "update({ received, total, done… }) 原地更改它，卡片和状态仍是原来的元素。done: true 会让它停留 1.5 秒，然后淡出并调用 onGone：请在那里把它从页面上移除。",
+    "pt": "update({ received, total, done… }) o altera no lugar; cartão e status continuam os mesmos elementos. done: true o mantém por 1,5 segundo, depois ele some aos poucos e chama onGone: tire-o da página ali."
+  },
+  "It keeps the focused day in month and the chosen one in value: a move or a choice rebuilds it in place, and the focus follows onto the day (or back to the month button). Choosing calls onChange(day); turning the month calls onMonthChange(YYYY-MM). Once on the page it draws the month wherever seven days of 44 fit (309 wide) and the week where they do not, and rebuilds in place when its width crosses that.": {
+    "ja": "フォーカスのある日を month に、選ばれた日を value に保持します。移動や選択のたびにその場で作り直され、フォーカスはその日へ（または月のボタンへ）付いていきます。選択すると onChange(day) を、月をめくると onMonthChange(YYYY-MM) を呼びます。ページに置かれると、44 の日が 7 つ収まる幅（309）があれば月を、なければ週を描き、幅がその境を越えるとその場で作り直されます。",
+    "tr": "Odaktaki günü month içinde, seçilen günü value içinde tutar: bir hareket veya bir seçim onu yerinde yeniden kurar ve odak o güne (ya da ay düğmesine) geçer. Seçmek onChange(day) çağırır; ayı çevirmek onMonthChange(YYYY-MM) çağırır. Sayfaya girdikten sonra, 44'lük yedi günün sığdığı her yerde (309 genişlik) ayı, sığmadığı yerde haftayı çizer ve genişliği bu sınırı geçtiğinde yerinde yeniden kurulur.",
+    "ru": "Хранит день в фокусе в month, а выбранный в value: перемещение или выбор пересобирает его на месте, и фокус переходит на этот день (или обратно на кнопку месяца). Выбор вызывает onChange(day); смена месяца вызывает onMonthChange(YYYY-MM). Оказавшись на странице, он рисует месяц там, где помещаются семь дней по 44 (ширина 309), и неделю там, где не помещаются, и пересобирается на месте, когда его ширина пересекает эту границу.",
+    "zh": "它把获得焦点的那一天保存在 month 中，把选中的那一天保存在 value 中：移动或选择会原地重建它，焦点随之落到那一天（或回到月份按钮）。选择时调用 onChange(day)；翻月时调用 onMonthChange(YYYY-MM)。放到页面上后，只要放得下七个 44 的日格（宽 309）就绘制整月，放不下就绘制一周，宽度越过这条界线时原地重建。",
+    "pt": "Guarda o dia em foco em month e o escolhido em value: um movimento ou uma escolha o reconstrói no lugar, e o foco acompanha até o dia (ou volta ao botão do mês). Escolher chama onChange(day); virar o mês chama onMonthChange(YYYY-MM). Uma vez na página, ele desenha o mês onde couberem sete dias de 44 (309 de largura) e a semana onde não couberem, e se reconstrói no lugar quando a largura cruza esse limite."
+  },
+  "It keeps the focused day itself and the chosen one in value: a key or a choice rebuilds it in place, and the focus follows onto the day (after a press, its tooltip too). Choosing calls onChange(day). The tooltip under the pointer opens and closes in place.": {
+    "ja": "フォーカスのある日は自身で、選ばれた日は value に保持します。キー操作や選択のたびにその場で作り直され、フォーカスはその日へ付いていきます（押したあとはツールチップも）。選択すると onChange(day) を呼びます。ポインターの下のツールチップは、その場で開閉します。",
+    "tr": "Odaktaki günü kendisi, seçilen günü value içinde tutar: bir tuş veya bir seçim onu yerinde yeniden kurar ve odak o güne geçer (bir basıştan sonra ipucu balonu da). Seçmek onChange(day) çağırır. İmlecin altındaki ipucu balonu yerinde açılıp kapanır.",
+    "ru": "День в фокусе хранит сам, а выбранный держит в value: клавиша или выбор пересобирает его на месте, и фокус переходит на этот день (после нажатия и его подсказка тоже). Выбор вызывает onChange(day). Подсказка под указателем открывается и закрывается на месте.",
+    "zh": "获得焦点的那一天由它自己保存，选中的那一天保存在 value 中：按键或选择会原地重建它，焦点随之落到那一天（按下之后，工具提示也跟着出现）。选择时调用 onChange(day)。指针下方的工具提示原地打开和关闭。",
+    "pt": "Guarda ele mesmo o dia em foco, e o escolhido em value: uma tecla ou uma escolha o reconstrói no lugar, e o foco acompanha até o dia (depois de um toque, o tooltip dele também). Escolher chama onChange(day). O tooltip sob o ponteiro abre e fecha no lugar."
+  },
+  "It keeps the tab stop itself: the keys move it along the columns without a rebuild, and update() keeps it on the same column (the last, if there are fewer now). The tooltip opens and closes in place.": {
+    "ja": "タブストップは自身で保持します。キー操作では作り直さずに列から列へ移り、update() のあとも同じ列に残ります（列が減っていれば最後の列）。ツールチップはその場で開閉します。",
+    "tr": "Sekme durağını kendisi tutar: tuşlar onu yeniden kurmadan sütunlar boyunca taşır ve update() onu aynı sütunda bırakır (artık daha az sütun varsa sonuncusunda). İpucu balonu yerinde açılıp kapanır.",
+    "ru": "Позицию табуляции хранит сам: клавиши двигают её по столбцам без пересборки, а update() оставляет её на том же столбце (на последнем, если их стало меньше). Подсказка открывается и закрывается на месте.",
+    "zh": "Tab 停靠点由它自己保存：按键让它沿着各列移动而无需重建，update() 之后它仍停在同一列（如果列变少了，则停在最后一列）。工具提示原地打开和关闭。",
+    "pt": "Guarda ele mesmo a parada de tabulação: as teclas a movem pelas colunas sem reconstruir, e update() a mantém na mesma coluna (na última, se agora houver menos). O tooltip abre e fecha no lugar."
+  },
+  "It keeps \"Show all\" itself: pressed, it unfolds the rest in place, without a rebuild (the button's words and aria-expanded too), and update() keeps it unfolded.": {
+    "ja": "\"Show all\" の状態は自身で保持します。押すと、作り直さずに残りをその場で展開し（ボタンの文言と aria-expanded も変わります）、update() のあとも展開されたままです。",
+    "tr": "\"Show all\" durumunu kendisi tutar: basıldığında kalanları yeniden kurmadan yerinde açar (düğmenin sözcükleri ve aria-expanded da değişir) ve update() onu açık bırakır.",
+    "ru": "Состояние \"Show all\" хранит сам: по нажатию он разворачивает остальное на месте, без пересборки (слова кнопки и aria-expanded тоже меняются), а update() оставляет его развёрнутым.",
+    "zh": "\"Show all\" 的状态由它自己保存：按下后原地展开其余部分，无需重建（按钮的文字和 aria-expanded 也随之改变），update() 之后仍保持展开。",
+    "pt": "Guarda ele mesmo o \"Show all\": pressionado, ele desdobra o restante no lugar, sem reconstruir (as palavras do botão e o aria-expanded também mudam), e update() o mantém desdobrado."
+  },
+  "ColumnChart's: it keeps the tab stop itself, the keys move it along the points without a rebuild, and update() keeps it on the same point (the last, if there are fewer now). The tooltip opens and closes in place.": {
+    "ja": "ColumnChart と同じです。タブストップは自身で保持し、キー操作では作り直さずに点から点へ移り、update() のあとも同じ点に残ります（点が減っていれば最後の点）。ツールチップはその場で開閉します。",
+    "tr": "ColumnChart'ınki gibi: sekme durağını kendisi tutar, tuşlar onu yeniden kurmadan noktalar boyunca taşır ve update() onu aynı noktada bırakır (artık daha az nokta varsa sonuncusunda). İpucu balonu yerinde açılıp kapanır.",
+    "ru": "Как у ColumnChart: позицию табуляции хранит сам, клавиши двигают её по точкам без пересборки, а update() оставляет её на той же точке (на последней, если их стало меньше). Подсказка открывается и закрывается на месте.",
+    "zh": "与 ColumnChart 相同：Tab 停靠点由它自己保存，按键让它沿着各点移动而无需重建，update() 之后它仍停在同一个点（如果点变少了，则停在最后一个）。工具提示原地打开和关闭。",
+    "pt": "Como o do ColumnChart: guarda ele mesmo a parada de tabulação, as teclas a movem pelos pontos sem reconstruir, e update() a mantém no mesmo ponto (no último, se agora houver menos). O tooltip abre e fecha no lugar."
+  },
+  "The keys move the tab stop along the lit places in place, without a rebuild, and the tooltip opens and closes in place. update() rebuilds it, and the tab stop goes back to the largest.": {
+    "ja": "キー操作では、作り直さずにその場で、色の付いた場所から場所へタブストップが移り、ツールチップもその場で開閉します。update() は作り直すので、タブストップは最大の値の場所に戻ります。",
+    "tr": "Tuşlar sekme durağını, yeniden kurmadan, yerinde, boyalı yerler boyunca taşır; ipucu balonu da yerinde açılıp kapanır. update() onu yeniden kurar ve sekme durağı en büyüğüne döner.",
+    "ru": "Клавиши двигают позицию табуляции по закрашенным местам на месте, без пересборки, и подсказка тоже открывается и закрывается на месте. update() пересобирает её, и позиция табуляции возвращается к самому большому значению.",
+    "zh": "按键让 Tab 停靠点在着色的地区之间原地移动，无需重建，工具提示也原地打开和关闭。update() 会重建它，Tab 停靠点回到数值最大的那个地区。",
+    "pt": "As teclas movem a parada de tabulação pelos lugares coloridos no lugar, sem reconstruir, e o tooltip abre e fecha no lugar. update() o reconstrói, e a parada de tabulação volta ao maior."
+  },
+  "The keys move the tab stop along the arcs in place, without a rebuild; pointing and focusing write the middle in place. update() rebuilds it, and the tab stop goes back to the first arc.": {
+    "ja": "キー操作では、作り直さずにその場で、弧から弧へタブストップが移ります。ポインターを当てたりフォーカスしたりすると、中央がその場で書き換わります。update() は作り直すので、タブストップは最初の弧に戻ります。",
+    "tr": "Tuşlar sekme durağını, yeniden kurmadan, yerinde, yaylar boyunca taşır; üzerine gelmek ve odaklamak ortadaki yazıyı yerinde değiştirir. update() onu yeniden kurar ve sekme durağı ilk yaya döner.",
+    "ru": "Клавиши двигают позицию табуляции по дугам на месте, без пересборки; наведение и фокус переписывают середину на месте. update() пересобирает её, и позиция табуляции возвращается к первой дуге.",
+    "zh": "按键让 Tab 停靠点在各段弧之间原地移动，无需重建；指向和聚焦会原地改写中间的文字。update() 会重建它，Tab 停靠点回到第一段弧。",
+    "pt": "As teclas movem a parada de tabulação pelos arcos no lugar, sem reconstruir; apontar e focar escrevem o meio no lugar. update() o reconstrói, e a parada de tabulação volta ao primeiro arco."
+  },
+  "Nothing on it moves or takes the focus but the table's summary: update() rebuilds it, and the table folds again.": {
+    "ja": "表の summary のほかは、何も動かず、フォーカスも受け取りません。update() は作り直すので、表はまた折りたたまれます。",
+    "tr": "Tablonun özet satırı dışında üzerindeki hiçbir şey hareket etmez veya odak almaz: update() onu yeniden kurar ve tablo yeniden kapanır.",
+    "ru": "На ней ничто не двигается и не получает фокус, кроме заголовка таблицы (summary): update() пересобирает её, и таблица снова сворачивается.",
+    "zh": "除了表格的 summary，它上面没有任何东西会移动或获得焦点：update() 会重建它，表格重新折叠起来。",
+    "pt": "Nada nele se move nem recebe o foco, a não ser o summary da tabela: update() o reconstrói, e a tabela se recolhe de novo."
+  },
+  "Mount it on document.body. update({ visible }) animates it in or out and keeps the same element.": {
+    "ja": "document.body にマウントしてください。update({ visible }) はアニメーションで出し入れし、要素は同じままです。",
+    "tr": "Onu document.body üzerine yerleştirin. update({ visible }) onu animasyonla getirir veya götürür ve aynı öğeyi korur.",
+    "ru": "Смонтируйте его на document.body. update({ visible }) анимированно показывает или убирает его и сохраняет тот же элемент.",
+    "zh": "请把它挂载到 document.body 上。update({ visible }) 以动画让它进入或离开，元素保持不变。",
+    "pt": "Monte-o em document.body. update({ visible }) o anima para dentro ou para fora e mantém o mesmo elemento."
+  },
+  "A click calls onJump(step). Move the current step with update({ index }).": {
+    "ja": "クリックすると onJump(step) を呼びます。現在のステップは update({ index }) で動かします。",
+    "tr": "Bir tıklama onJump(step) çağırır. Geçerli adımı update({ index }) ile taşıyın.",
+    "ru": "Щелчок вызывает onJump(step). Текущий шаг перемещайте через update({ index }).",
+    "zh": "点击时调用 onJump(step)。用 update({ index }) 移动当前步骤。",
+    "pt": "Um clique chama onJump(step). Mova a etapa atual com update({ index })."
+  },
+  "update({ name }) draws another icon in its place.": {
+    "ja": "update({ name }) は、その位置に別のアイコンを描きます。",
+    "tr": "update({ name }) onun yerine başka bir simge çizer.",
+    "ru": "update({ name }) рисует на его месте другой значок.",
+    "zh": "update({ name }) 会在它的位置画出另一个图标。",
+    "pt": "update({ name }) desenha outro ícone no lugar dele."
+  },
+  "Follows the scrolling in place (the element stays the same); update({ current }) sets the section from code.": {
+    "ja": "スクロールにその場で追従します（要素は同じまま）。update({ current }) は、コードからセクションを設定します。",
+    "tr": "Kaydırmayı yerinde izler (öğe aynı kalır); update({ current }) bölümü koddan ayarlar.",
+    "ru": "Следует за прокруткой на месте (элемент остаётся тем же); update({ current }) задаёт раздел из кода.",
+    "zh": "原地跟随滚动（元素保持不变）；update({ current }) 从代码中设置所在的章节。",
+    "pt": "Acompanha a rolagem no lugar (o elemento continua o mesmo); update({ current }) define a seção pelo código."
+  },
+  "Opening, closing and choosing change it in place; choosing calls the action's onSelect.": {
+    "ja": "開く、閉じる、選ぶ、のいずれもその場で変更します。選ぶと、そのアクションの onSelect を呼びます。",
+    "tr": "Açmak, kapatmak ve seçmek onu yerinde değiştirir; seçmek eylemin onSelect'ini çağırır.",
+    "ru": "Открытие, закрытие и выбор меняют его на месте; выбор вызывает onSelect этого действия.",
+    "zh": "打开、关闭和选择都原地更改它；选择时调用该操作的 onSelect。",
+    "pt": "Abrir, fechar e escolher o alteram no lugar; escolher chama o onSelect da ação."
+  },
+  "update({ dark }) changes it in place (the sun and moon turn and swap); other changes rebuild it, on the same side. A click calls onChange(dark) with the side to go to: set your theme there, then update({ dark }).": {
+    "ja": "update({ dark }) はその場で変更します（太陽と月が回って入れ替わります）。ほかの変更は、同じ側のまま作り直します。クリックすると、移る先の側を渡して onChange(dark) を呼びます。そこでテーマを設定してから update({ dark }) を呼んでください。",
+    "tr": "update({ dark }) onu yerinde değiştirir (güneş ve ay dönüp yer değiştirir); diğer değişiklikler onu aynı tarafta yeniden kurar. Bir tıklama, geçilecek tarafla onChange(dark) çağırır: temanızı orada ayarlayın, ardından update({ dark }) çağırın.",
+    "ru": "update({ dark }) меняет его на месте (солнце и луна поворачиваются и меняются местами); другие изменения пересобирают его, на той же стороне. Щелчок вызывает onChange(dark) со стороной, на которую нужно перейти: задайте там свою тему, затем вызовите update({ dark }).",
+    "zh": "update({ dark }) 原地更改它（太阳和月亮旋转并交换）；其他更改会在同一侧重建它。点击时以要切换到的那一侧调用 onChange(dark)：在那里设置你的主题，然后调用 update({ dark })。",
+    "pt": "update({ dark }) o altera no lugar (o sol e a lua giram e trocam); outras mudanças o reconstroem, do mesmo lado. Um clique chama onChange(dark) com o lado para onde ir: defina seu tema ali e depois chame update({ dark })."
+  },
+  "update({ open }) changes it in place (the bars animate); other changes rebuild it.": {
+    "ja": "update({ open }) はその場で変更します（バーがアニメーションします）。ほかの変更は作り直します。",
+    "tr": "update({ open }) onu yerinde değiştirir (çizgiler canlanır); diğer değişiklikler onu yeniden kurar.",
+    "ru": "update({ open }) меняет его на месте (полоски анимируются); другие изменения пересобирают его.",
+    "zh": "update({ open }) 原地更改它（横线会有动画）；其他更改会重建它。",
+    "pt": "update({ open }) o altera no lugar (as barras se animam); outras mudanças o reconstroem."
+  },
+  "Opens and closes in place on hover, focus and Esc; the element you pass in gets aria-describedby.": {
+    "ja": "ホバー、フォーカス、Esc で、その場で開閉します。渡した要素には aria-describedby が付きます。",
+    "tr": "Üzerine gelince, odakta ve Esc ile yerinde açılıp kapanır; verdiğiniz öğe aria-describedby alır.",
+    "ru": "Открывается и закрывается на месте при наведении, фокусе и по Esc; переданный элемент получает aria-describedby.",
+    "zh": "在悬停、聚焦和按 Esc 时原地打开和关闭；你传入的元素会得到 aria-describedby。",
+    "pt": "Abre e fecha no lugar ao passar o ponteiro, no foco e com Esc; o elemento que você passa recebe aria-describedby."
+  },
+  "A toggle opens or closes its section in place, then calls onToggle(id, open). update({ current }) marks another page. kind: \"tree\": a click (or Enter) marks the row active (same element), then calls onClick(event, path).": {
+    "ja": "トグルはそのセクションをその場で開閉し、その後 onToggle(id, open) を呼びます。update({ current }) は別のページに印を付けます。kind: \"tree\" では、クリック（または Enter）でその行をアクティブにし（同じ要素のまま）、その後 onClick(event, path) を呼びます。",
+    "tr": "Bir açma kapama düğmesi bölümünü yerinde açar veya kapatır, sonra onToggle(id, open) çağırır. update({ current }) başka bir sayfayı işaretler. kind: \"tree\": bir tıklama (veya Enter) satırı etkin olarak işaretler (aynı öğe), sonra onClick(event, path) çağırır.",
+    "ru": "Переключатель открывает или закрывает свой раздел на месте, затем вызывает onToggle(id, open). update({ current }) отмечает другую страницу. kind: \"tree\": щелчок (или Enter) отмечает строку активной (тот же элемент), затем вызывает onClick(event, path).",
+    "zh": "开关会原地打开或关闭它的分区，然后调用 onToggle(id, open)。update({ current }) 标记另一个页面。kind: \"tree\"：点击（或 Enter）把该行标为活动行（同一个元素），然后调用 onClick(event, path)。",
+    "pt": "Um alternador abre ou fecha a seção dele no lugar e depois chama onToggle(id, open). update({ current }) marca outra página. kind: \"tree\": um clique (ou Enter) marca a linha como ativa (mesmo elemento) e depois chama onClick(event, path)."
+  },
+  "Opening, moving and picking change it in place; picking calls onChange(value, option). update({ value }) sets it from code.": {
+    "ja": "開く、移動する、選ぶ、のいずれもその場で変更します。選ぶと onChange(value, option) を呼びます。update({ value }) は、コードから値を設定します。",
+    "tr": "Açmak, gezinmek ve seçmek onu yerinde değiştirir; seçmek onChange(value, option) çağırır. update({ value }) değeri koddan ayarlar.",
+    "ru": "Открытие, перемещение и выбор меняют его на месте; выбор вызывает onChange(value, option). update({ value }) задаёт значение из кода.",
+    "zh": "打开、移动和选取都原地更改它；选取时调用 onChange(value, option)。update({ value }) 从代码中设置它的值。",
+    "pt": "Abrir, mover e escolher o alteram no lugar; escolher chama onChange(value, option). update({ value }) define o valor pelo código."
+  },
+  "A sortable column's header is a button: a press rebuilds the table in place with the next sort (its column, turned round, then the order given), keeps it in sort, calls onSortChange(sort), and the focus stays on that header.": {
+    "ja": "並べ替えできる列の見出しはボタンです。押すと、次の並び順（その列、逆順、そして渡された順）で表をその場で作り直し、それを sort に保持し、onSortChange(sort) を呼びます。フォーカスはその見出しに残ります。",
+    "tr": "Sıralanabilir bir sütunun başlığı bir düğmedir: bir basış tabloyu sonraki sıralamayla (o sütuna göre, ters çevrilmiş, sonra verilen sıra) yerinde yeniden kurar, bunu sort içinde tutar, onSortChange(sort) çağırır ve odak o başlıkta kalır.",
+    "ru": "Заголовок сортируемой колонки — кнопка: нажатие пересобирает таблицу на месте со следующей сортировкой (по этой колонке, в обратном порядке, затем исходный порядок), хранит её в sort, вызывает onSortChange(sort), а фокус остаётся на этом заголовке.",
+    "zh": "可排序列的表头是一个按钮：按一下会以下一种排序（按该列、反向、然后是给定的顺序）原地重建表格，把它保存在 sort 中，调用 onSortChange(sort)，焦点留在该表头上。",
+    "pt": "O cabeçalho de uma coluna ordenável é um botão: um toque reconstrói a tabela no lugar com a próxima ordenação (pela coluna, invertida, depois a ordem dada), guarda isso em sort, chama onSortChange(sort), e o foco fica nesse cabeçalho."
+  },
+  "Respawn": {
+    "ja": "Respawn",
+    "tr": "Respawn",
+    "ru": "Respawn",
+    "zh": "Respawn",
+    "pt": "Respawn"
+  },
+  "The NURVUS components and themes as plain DOM elements, for Respawn or any page without React. Every React component has a Respawn version with the same props and the same markup; each one also has its own page in the Respawn section of the menu.": {
+    "ja": "NURVUS のコンポーネントとテーマを素の DOM 要素として使えます。Respawn 向け、または React のないあらゆるページ向けです。React のコンポーネントにはどれも、同じ props と同じマークアップを持つ Respawn 版があり、それぞれメニューの Respawn セクションに専用のページもあります。",
+    "tr": "NURVUS bileşenleri ve temaları, düz DOM öğeleri olarak; Respawn için ya da React olmayan herhangi bir sayfa için. Her React bileşeninin aynı prop'lara ve aynı işaretlemeye sahip bir Respawn sürümü vardır; her birinin menünün Respawn bölümünde kendi sayfası da bulunur.",
+    "ru": "Компоненты и темы NURVUS в виде обычных элементов DOM, для Respawn или любой страницы без React. У каждого компонента React есть версия для Respawn с теми же props и той же разметкой; у каждой есть и своя страница в разделе Respawn в меню.",
+    "zh": "NURVUS 的组件和主题，以原生 DOM 元素的形式提供，适用于 Respawn 或任何不用 React 的页面。每个 React 组件都有一个 props 相同、标记相同的 Respawn 版本；每个版本在菜单的 Respawn 部分也有自己的页面。",
+    "pt": "Os componentes e temas do NURVUS como elementos DOM puros, para Respawn ou qualquer página sem React. Todo componente React tem uma versão Respawn com as mesmas props e a mesma marcação; cada uma também tem sua própria página na seção Respawn do menu."
+  },
+  "What It Is": {
+    "ja": "これは何か",
+    "tr": "Nedir",
+    "ru": "Что это",
+    "zh": "它是什么",
+    "pt": "O Que É"
+  },
+  "Each component is a function. Give it the same props as the React component, and it returns a real element: <1>Button</1> returns a <2><button></2>, <3>Table</3> a <4><table></4>. You put the element on the page yourself. React is not needed.": {
+    "ja": "各コンポーネントは関数です。React のコンポーネントと同じ props を渡すと、本物の要素を返します。<1>Button</1> は <2><button></2> を、<3>Table</3> は <4><table></4> を返します。その要素は自分でページに置きます。React は必要ありません。",
+    "tr": "Her bileşen bir fonksiyondur. Ona React bileşeniyle aynı prop'ları verin, gerçek bir öğe döndürür: <1>Button</1> bir <2><button></2>, <3>Table</3> bir <4><table></4> döndürür. Öğeyi sayfaya kendiniz koyarsınız. React gerekmez.",
+    "ru": "Каждый компонент — это функция. Передайте ей те же props, что и компоненту React, и она вернёт настоящий элемент: <1>Button</1> возвращает <2><button></2>, <3>Table</3> — <4><table></4>. Элемент на страницу вы помещаете сами. React не нужен.",
+    "zh": "每个组件都是一个函数。给它与 React 组件相同的 props，它就返回一个真实的元素：<1>Button</1> 返回 <2><button></2>，<3>Table</3> 返回 <4><table></4>。元素由你自己放到页面上。不需要 React。",
+    "pt": "Cada componente é uma função. Dê a ela as mesmas props do componente React, e ela retorna um elemento de verdade: <1>Button</1> retorna um <2><button></2>, <3>Table</3> um <4><table></4>. Você mesmo coloca o elemento na página. O React não é necessário."
+  },
+  "Respawn is a small DOM library. <1>Spawn</1> builds an element, <2>Mount</2> adds it to the page, and <3>Respawn</3> swaps one element for another. The components work with all three.": {
+    "ja": "Respawn は小さな DOM ライブラリです。<1>Spawn</1> は要素を作り、<2>Mount</2> はそれをページに追加し、<3>Respawn</3> は要素を別の要素と入れ替えます。コンポーネントはこの 3 つすべてで使えます。",
+    "tr": "Respawn küçük bir DOM kütüphanesidir. <1>Spawn</1> bir öğe kurar, <2>Mount</2> onu sayfaya ekler, <3>Respawn</3> ise bir öğeyi başkasıyla değiştirir. Bileşenler üçüyle de çalışır.",
+    "ru": "Respawn — небольшая библиотека для DOM. <1>Spawn</1> создаёт элемент, <2>Mount</2> добавляет его на страницу, а <3>Respawn</3> заменяет один элемент другим. Компоненты работают со всеми тремя.",
+    "zh": "Respawn 是一个小型 DOM 库。<1>Spawn</1> 构建元素，<2>Mount</2> 把它添加到页面上，<3>Respawn</3> 用一个元素替换另一个。这些组件与三者都能配合使用。",
+    "pt": "Respawn é uma pequena biblioteca de DOM. <1>Spawn</1> constrói um elemento, <2>Mount</2> o adiciona à página, e <3>Respawn</3> troca um elemento por outro. Os componentes funcionam com os três."
+  },
+  "Install": {
+    "ja": "インストール",
+    "tr": "Kurulum",
+    "ru": "Установка",
+    "zh": "安装",
+    "pt": "Instalar"
+  },
+  "<1>With a bundler</1> (recommended): install from npm and import parts by name. Vite or webpack 5 keeps only the parts you import, and the import brings their styles and the default theme, Apollo White. Nothing to set up, and a new NURVUS is a new version number.": {
+    "ja": "<1>バンドラーを使う場合</1>（推奨）：npm からインストールし、パーツを名前でインポートします。Vite や webpack 5 はインポートしたパーツだけを残し、インポートすればそのスタイルと既定のテーマ Apollo White も付いてきます。設定は不要で、新しい NURVUS は新しいバージョン番号です。",
+    "tr": "<1>Bir paketleyiciyle</1> (önerilir): npm'den kurun ve parçaları adlarıyla içe aktarın. Vite veya webpack 5 yalnızca içe aktardığınız parçaları tutar; içe aktarma, stillerini ve varsayılan tema Apollo White'ı da getirir. Ayarlanacak bir şey yoktur ve yeni bir NURVUS, yeni bir sürüm numarasıdır.",
+    "ru": "<1>Со сборщиком</1> (рекомендуется): установите из npm и импортируйте части по имени. Vite или webpack 5 оставляет только те части, которые вы импортируете, а импорт приносит их стили и тему по умолчанию, Apollo White. Настраивать нечего, а новый NURVUS — это новый номер версии.",
+    "zh": "<1>使用打包工具</1>（推荐）：从 npm 安装，并按名称导入各个部件。Vite 或 webpack 5 只保留你导入的部件，导入时会带上它们的样式和默认主题 Apollo White。无需任何设置，新的 NURVUS 就是一个新的版本号。",
+    "pt": "<1>Com um bundler</1> (recomendado): instale pelo npm e importe as partes pelo nome. Vite ou webpack 5 mantém só as partes que você importa, e a importação traz os estilos delas e o tema padrão, Apollo White. Nada para configurar, e um novo NURVUS é um novo número de versão."
+  },
+  "<1>No bundler?</1> <2>nurvus-vendor</2> copies only your parts into your site: <3>dist/browser/</3> has each one as an ES module a browser loads as it is, with no import map (every import inside is a relative path). It copies the ones you name, with one <4>nurvus.css</4> for them, and prints the tags for the page. A visitor's saved theme comes back with <5>--theme-api</5>.": {
+    "ja": "<1>バンドラーがない場合。</1><2>nurvus-vendor</2> は、使うパーツだけをサイトにコピーします。<3>dist/browser/</3> には各パーツが、ブラウザーがそのまま読み込める ES モジュールとして入っており、import map は要りません（中のインポートはすべて相対パスです）。名前を挙げたものを、それら用の <4>nurvus.css</4> 1 つと一緒にコピーし、ページに入れるタグを表示します。訪問者が保存したテーマは <5>--theme-api</5> で戻ってきます。",
+    "tr": "<1>Paketleyici yok mu?</1> <2>nurvus-vendor</2> yalnızca sizin parçalarınızı sitenize kopyalar: <3>dist/browser/</3> her birini, tarayıcının olduğu gibi yüklediği bir ES modülü olarak barındırır; import map gerekmez (içindeki her içe aktarma göreli bir yoldur). Adını verdiklerinizi, onlar için tek bir <4>nurvus.css</4> ile kopyalar ve sayfaya konacak etiketleri yazdırır. Bir ziyaretçinin kayıtlı teması <5>--theme-api</5> ile geri gelir.",
+    "ru": "<1>Нет сборщика?</1> <2>nurvus-vendor</2> копирует на ваш сайт только ваши части: в <3>dist/browser/</3> каждая из них лежит как ES-модуль, который браузер загружает как есть, без import map (каждый импорт внутри — относительный путь). Он копирует те, что вы назвали, вместе с одним <4>nurvus.css</4> для них, и выводит теги для страницы. Сохранённая тема посетителя возвращается с <5>--theme-api</5>.",
+    "zh": "<1>没有打包工具？</1><2>nurvus-vendor</2> 只把你用到的部件复制到你的站点：<3>dist/browser/</3> 中每个部件都是浏览器可以直接加载的 ES 模块，不需要 import map（内部的每个导入都是相对路径）。它复制你指定的那些部件，连同供它们使用的一个 <4>nurvus.css</4>，并打印出要放进页面的标签。访客保存的主题可通过 <5>--theme-api</5> 恢复。",
+    "pt": "<1>Sem bundler?</1> <2>nurvus-vendor</2> copia só as suas partes para o seu site: <3>dist/browser/</3> tem cada uma como um módulo ES que o navegador carrega como está, sem import map (toda importação lá dentro é um caminho relativo). Ele copia as que você nomeia, com um <4>nurvus.css</4> para elas, e imprime as tags para a página. O tema salvo de um visitante volta com <5>--theme-api</5>."
+  },
+  "Or add <1>dist/respawn.js</1>, one script with every part. It puts the same functions on <2>window.nurvusRespawn</2>.": {
+    "ja": "または、すべてのパーツが入った 1 つのスクリプト <1>dist/respawn.js</1> を追加します。同じ関数が <2>window.nurvusRespawn</2> に入ります。",
+    "tr": "Ya da her parçayı içeren tek bir betik olan <1>dist/respawn.js</1> dosyasını ekleyin. Aynı fonksiyonları <2>window.nurvusRespawn</2> üzerine koyar.",
+    "ru": "Или добавьте <1>dist/respawn.js</1> — один скрипт со всеми частями. Он помещает те же функции в <2>window.nurvusRespawn</2>.",
+    "zh": "或者添加 <1>dist/respawn.js</1>，这是包含所有部件的单个脚本。它把同样的函数放到 <2>window.nurvusRespawn</2> 上。",
+    "pt": "Ou adicione <1>dist/respawn.js</1>, um único script com todas as partes. Ele coloca as mesmas funções em <2>window.nurvusRespawn</2>."
+  },
+  "Load the pieces or <1>respawn.js</1>, not both: two copies give two fields the same id. The sizes, and both ways to load only your parts drawn side by side (who picks the parts, and when): <2>Bundle Size</2>, under Respawn.": {
+    "ja": "読み込むのはパーツごとのファイルか <1>respawn.js</1> のどちらか一方にしてください。コピーが 2 つあると、2 つのフィールドに同じ id が付きます。サイズと、使うパーツだけを読み込む 2 つの方法を並べた図（誰がいつパーツを選ぶか）は、<2>バンドルサイズ</2>の Respawn の項にあります。",
+    "tr": "Parçaları ya da <1>respawn.js</1> dosyasını yükleyin, ikisini birden değil: iki kopya, iki alana aynı id'yi verir. Boyutlar ve yalnızca sizin parçalarınızı yüklemenin yan yana çizilmiş iki yolu (parçaları kim, ne zaman seçer): <2>Paket Boyutu</2>, Respawn başlığı altında.",
+    "ru": "Загружайте либо отдельные части, либо <1>respawn.js</1>, но не то и другое: две копии дадут двум полям один и тот же id. Размеры и оба способа загрузить только ваши части, нарисованные рядом (кто выбирает части и когда): <2>Размер бандла</2>, в разделе Respawn.",
+    "zh": "加载分开的部件或 <1>respawn.js</1>，不要两者都加载：两份副本会让两个字段拥有相同的 id。各种体积，以及并排画出的只加载所需部件的两种方式（由谁、在何时挑选部件），见<2>包体积</2>的 Respawn 部分。",
+    "pt": "Carregue as peças ou o <1>respawn.js</1>, não os dois: duas cópias dão o mesmo id a dois campos. Os tamanhos, e as duas formas de carregar só as suas partes desenhadas lado a lado (quem escolhe as partes, e quando): <2>Tamanho do Pacote</2>, em Respawn."
+  },
+  "The styles are also CSS files, for a page that links its CSS itself (for example, HTML made on a server with the same classes).": {
+    "ja": "スタイルは CSS ファイルとしても用意されています。CSS を自分でリンクするページ（たとえば、同じクラスを使ってサーバーで作った HTML）向けです。",
+    "tr": "Stiller ayrıca CSS dosyaları olarak da vardır; CSS'ini kendisi bağlayan bir sayfa için (örneğin, aynı sınıflarla sunucuda üretilen HTML).",
+    "ru": "Стили доступны и как файлы CSS — для страницы, которая сама подключает свой CSS (например, HTML, созданный на сервере с теми же классами).",
+    "zh": "样式也以 CSS 文件的形式提供，供自行链接 CSS 的页面使用（例如，在服务器上用相同的类生成的 HTML）。",
+    "pt": "Os estilos também são arquivos CSS, para uma página que liga o próprio CSS (por exemplo, HTML feito em um servidor com as mesmas classes)."
+  },
+  "With Respawn": {
+    "ja": "Respawn と一緒に",
+    "tr": "Respawn ile",
+    "ru": "Вместе с Respawn",
+    "zh": "配合 Respawn 使用",
+    "pt": "Com Respawn"
+  },
+  "A component's element goes anywhere an element goes in Respawn: in the children of <1>Spawn</1>, and in <2>Mount</2> and <3>Respawn</3>.": {
+    "ja": "コンポーネントの要素は、Respawn で要素を置けるところならどこにでも置けます。<1>Spawn</1> の children にも、<2>Mount</2> や <3>Respawn</3> にも渡せます。",
+    "tr": "Bir bileşenin öğesi, Respawn'da bir öğenin gidebildiği her yere gider: <1>Spawn</1>'ın children'ına, <2>Mount</2> ve <3>Respawn</3> içine.",
+    "ru": "Элемент компонента можно поместить везде, где в Respawn может быть элемент: в children у <1>Spawn</1>, а также в <2>Mount</2> и <3>Respawn</3>.",
+    "zh": "组件的元素可以放在 Respawn 中任何能放元素的地方：<1>Spawn</1> 的 children 里，以及 <2>Mount</2> 和 <3>Respawn</3> 里。",
+    "pt": "O elemento de um componente vai em qualquer lugar onde um elemento vai no Respawn: nos children de <1>Spawn</1>, e em <2>Mount</2> e <3>Respawn</3>."
+  },
+  "Props work as in <1>Spawn</1>: <2>events: { click }</2> or <3>onClick</3> for listeners, a <4>style</4> object, and children as text, elements or nested props.": {
+    "ja": "props は <1>Spawn</1> と同じように働きます。リスナーには <2>events: { click }</2> または <3>onClick</3>、<4>style</4> オブジェクト、そして children にはテキスト、要素、入れ子の props を渡せます。",
+    "tr": "Prop'lar <1>Spawn</1>'daki gibi çalışır: dinleyiciler için <2>events: { click }</2> veya <3>onClick</3>, bir <4>style</4> nesnesi ve metin, öğe ya da iç içe prop'lar olarak children.",
+    "ru": "Props работают так же, как в <1>Spawn</1>: <2>events: { click }</2> или <3>onClick</3> для обработчиков, объект <4>style</4> и children в виде текста, элементов или вложенных props.",
+    "zh": "props 的用法与 <1>Spawn</1> 中相同：监听器用 <2>events: { click }</2> 或 <3>onClick</3>，一个 <4>style</4> 对象，children 可以是文本、元素或嵌套的 props。",
+    "pt": "As props funcionam como em <1>Spawn</1>: <2>events: { click }</2> ou <3>onClick</3> para os listeners, um objeto <4>style</4>, e children como texto, elementos ou props aninhadas."
+  },
+  "Change an Element": {
+    "ja": "要素を変更する",
+    "tr": "Bir Öğeyi Değiştirme",
+    "ru": "Изменение элемента",
+    "zh": "更改元素",
+    "pt": "Alterar um Elemento"
+  },
+  "Respawn changes a page by building a new element and swapping it in. Each component's element can do this itself: <1>update(changes)</1> builds it again with your changes (the other props stay), swaps it in and returns the new element. Keep what it returns.": {
+    "ja": "Respawn は、新しい要素を作って入れ替えることでページを変更します。各コンポーネントの要素は、これを自分で行えます。<1>update(changes)</1> は、変更を加えて作り直し（ほかの props はそのまま）、入れ替えて、新しい要素を返します。返されたものを持っておいてください。",
+    "tr": "Respawn bir sayfayı, yeni bir öğe kurup yerine koyarak değiştirir. Her bileşenin öğesi bunu kendisi yapabilir: <1>update(changes)</1> onu değişikliklerinizle yeniden kurar (diğer prop'lar kalır), yerine koyar ve yeni öğeyi döndürür. Döndürdüğünü saklayın.",
+    "ru": "Respawn меняет страницу, создавая новый элемент и подставляя его на место старого. Элемент каждого компонента умеет делать это сам: <1>update(changes)</1> собирает его заново с вашими изменениями (остальные props сохраняются), подставляет на место и возвращает новый элемент. Сохраняйте то, что он возвращает.",
+    "zh": "Respawn 更改页面的方式是构建一个新元素并把它换进去。每个组件的元素都能自己做到这一点：<1>update(changes)</1> 会带着你的更改重新构建它（其他 props 保持不变），把它换进去，并返回新元素。请保留它返回的东西。",
+    "pt": "O Respawn altera uma página construindo um novo elemento e trocando-o pelo antigo. O elemento de cada componente pode fazer isso sozinho: <1>update(changes)</1> o constrói de novo com as suas mudanças (as outras props ficam), faz a troca e retorna o novo elemento. Guarde o que ele retorna."
+  },
+  "<1>Menu</1> changes in place: a chevron (or ← →) opens or closes its section, then calls <2>onToggle(id, open)</2>; with <3>kind: 'tree'</3>, a click (or Enter) marks that row active, then calls <4>onClick(event, path)</4>.": {
+    "ja": "<1>Menu</1> はその場で変わります。シェブロン（または ← →）でセクションを開閉し、その後 <2>onToggle(id, open)</2> を呼びます。<3>kind: 'tree'</3> では、クリック（または Enter）でその行をアクティブにし、その後 <4>onClick(event, path)</4> を呼びます。",
+    "tr": "<1>Menu</1> yerinde değişir: bir ok işareti (veya ← →) bölümünü açar ya da kapatır, sonra <2>onToggle(id, open)</2> çağırır; <3>kind: 'tree'</3> ile bir tıklama (veya Enter) o satırı etkin olarak işaretler, sonra <4>onClick(event, path)</4> çağırır.",
+    "ru": "<1>Menu</1> меняется на месте: шеврон (или ← →) открывает или закрывает свой раздел, затем вызывает <2>onToggle(id, open)</2>; с <3>kind: 'tree'</3> щелчок (или Enter) отмечает эту строку активной, затем вызывает <4>onClick(event, path)</4>.",
+    "zh": "<1>Menu</1> 原地变化：箭头（或 ← →）打开或关闭它的分区，然后调用 <2>onToggle(id, open)</2>；使用 <3>kind: 'tree'</3> 时，点击（或 Enter）把该行标为活动行，然后调用 <4>onClick(event, path)</4>。",
+    "pt": "<1>Menu</1> muda no lugar: uma seta (ou ← →) abre ou fecha a seção dela e depois chama <2>onToggle(id, open)</2>; com <3>kind: 'tree'</3>, um clique (ou Enter) marca essa linha como ativa e depois chama <4>onClick(event, path)</4>."
+  },
+  "<1>Select</1> changes in place: opening, moving and picking; a pick calls <2>onChange(value, option)</2>.": {
+    "ja": "<1>Select</1> はその場で変わります。開く、移動する、選ぶ、のいずれもです。選ぶと <2>onChange(value, option)</2> を呼びます。",
+    "tr": "<1>Select</1> yerinde değişir: açarken, gezinirken ve seçerken; bir seçim <2>onChange(value, option)</2> çağırır.",
+    "ru": "<1>Select</1> меняется на месте: при открытии, перемещении и выборе; выбор вызывает <2>onChange(value, option)</2>.",
+    "zh": "<1>Select</1> 原地变化：打开、移动和选取时都是如此；选取时调用 <2>onChange(value, option)</2>。",
+    "pt": "<1>Select</1> muda no lugar: ao abrir, mover e escolher; uma escolha chama <2>onChange(value, option)</2>."
+  },
+  "<1>FullPageModal</1> changes in place: <2>update({ visible: true })</2> animates it in, <3>false</3> animates it out and hides it.": {
+    "ja": "<1>FullPageModal</1> はその場で変わります。<2>update({ visible: true })</2> はアニメーションで表示し、<3>false</3> はアニメーションで消して隠します。",
+    "tr": "<1>FullPageModal</1> yerinde değişir: <2>update({ visible: true })</2> onu animasyonla getirir, <3>false</3> animasyonla götürür ve gizler.",
+    "ru": "<1>FullPageModal</1> меняется на месте: <2>update({ visible: true })</2> анимированно показывает его, <3>false</3> анимированно убирает и скрывает.",
+    "zh": "<1>FullPageModal</1> 原地变化：<2>update({ visible: true })</2> 以动画让它进入，<3>false</3> 以动画让它离开并隐藏。",
+    "pt": "<1>FullPageModal</1> muda no lugar: <2>update({ visible: true })</2> o anima para dentro, <3>false</3> o anima para fora e o esconde."
+  },
+  "<1>HistoryList</1> shows what you give it, like the React one. A click calls <2>onJump(step)</2>; you move the current step with <3>update({ index: step })</3>.": {
+    "ja": "<1>HistoryList</1> は React 版と同じく、渡されたものを表示します。クリックすると <2>onJump(step)</2> を呼び、現在のステップは <3>update({ index: step })</3> で動かします。",
+    "tr": "<1>HistoryList</1>, React'taki gibi, ona verdiğinizi gösterir. Bir tıklama <2>onJump(step)</2> çağırır; geçerli adımı <3>update({ index: step })</3> ile siz taşırsınız.",
+    "ru": "<1>HistoryList</1> показывает то, что вы ему дали, как и версия для React. Щелчок вызывает <2>onJump(step)</2>; текущий шаг вы перемещаете через <3>update({ index: step })</3>.",
+    "zh": "<1>HistoryList</1> 显示你给它的内容，与 React 版本一样。点击时调用 <2>onJump(step)</2>；你用 <3>update({ index: step })</3> 移动当前步骤。",
+    "pt": "<1>HistoryList</1> mostra o que você dá a ele, como o do React. Um clique chama <2>onJump(step)</2>; você move a etapa atual com <3>update({ index: step })</3>."
+  },
+  "The Components": {
+    "ja": "コンポーネント",
+    "tr": "Bileşenler",
+    "ru": "Компоненты",
+    "zh": "组件",
+    "pt": "Os Componentes"
+  },
+  "Every example runs on this page. In each one, <1>app</1> is the element it renders into, such as <2>document.getElementById('app')</2>. The props are the same as in React: each name links to the component's page.": {
+    "ja": "どの例もこのページ上で動きます。それぞれの例で、<1>app</1> は描画先の要素で、たとえば <2>document.getElementById('app')</2> です。props は React と同じです。それぞれの名前は、そのコンポーネントのページにリンクしています。",
+    "tr": "Her örnek bu sayfada çalışır. Her birinde <1>app</1>, içine çizildiği öğedir; örneğin <2>document.getElementById('app')</2>. Prop'lar React'takiyle aynıdır: her ad, bileşenin sayfasına bağlanır.",
+    "ru": "Каждый пример работает прямо на этой странице. В каждом из них <1>app</1> — это элемент, в который он отрисовывается, например <2>document.getElementById('app')</2>. Props те же, что и в React: каждое название ведёт на страницу компонента.",
+    "zh": "每个示例都在本页上运行。在每个示例中，<1>app</1> 是它渲染到的元素，例如 <2>document.getElementById('app')</2>。props 与 React 中的相同：每个名称都链接到该组件的页面。",
+    "pt": "Todo exemplo roda nesta página. Em cada um, <1>app</1> é o elemento em que ele é renderizado, como <2>document.getElementById('app')</2>. As props são as mesmas do React: cada nome leva à página do componente."
+  },
+  "A count after a label, and pinned to an icon. update({ count }) moves the number.": {
+    "ja": "ラベルのあとに付く件数、またはアイコンに留めた件数。update({ count }) で数字が動きます。",
+    "tr": "Bir etiketin ardından gelen ve bir simgeye iliştirilen sayı. update({ count }) sayıyı değiştirir.",
+    "ru": "Счётчик после подписи или закреплённый на значке. update({ count }) меняет число.",
+    "zh": "跟在标签后面的计数，或钉在图标上的计数。update({ count }) 让数字变动。",
+    "pt": "Uma contagem depois de um rótulo, e presa a um ícone. update({ count }) muda o número."
+  },
+  "A labelled field with a hint, an error and an action inside it. Read what was typed from its <input>.": {
+    "ja": "ラベル付きのフィールド。ヒント、エラー、内側のアクションを持てます。入力された内容は、その <input> から読み取ります。",
+    "tr": "İpucu, hata ve içinde bir eylem bulunan etiketli bir alan. Yazılanı <input> öğesinden okuyun.",
+    "ru": "Поле с подписью, подсказкой, ошибкой и действием внутри. Введённое читайте из его <input>.",
+    "zh": "带标签的字段，可带提示、错误和内部的操作。输入的内容从它的 <input> 读取。",
+    "pt": "Um campo com rótulo, uma dica, um erro e uma ação dentro dele. Leia o que foi digitado no <input> dele."
+  },
+  "A real checkbox, drawn. onChange gets the new value.": {
+    "ja": "本物のチェックボックスを描いたもの。onChange に新しい値が渡されます。",
+    "tr": "Gerçek bir onay kutusu, çizilmiş hâliyle. onChange yeni değeri alır.",
+    "ru": "Настоящий флажок, только нарисованный. onChange получает новое значение.",
+    "zh": "一个真实的复选框，只是画出来的。onChange 会得到新值。",
+    "pt": "Uma caixa de seleção de verdade, desenhada. onChange recebe o novo valor."
+  },
+  "On or off, at once: a real checkbox that says it is a switch. onChange gets the new value.": {
+    "ja": "オンかオフかを、すぐに切り替えます。スイッチであることを伝える本物のチェックボックスです。onChange に新しい値が渡されます。",
+    "tr": "Açık ya da kapalı, anında: anahtar olduğunu söyleyen gerçek bir onay kutusu. onChange yeni değeri alır.",
+    "ru": "Включено или выключено, сразу: настоящий флажок, который сообщает, что он переключатель. onChange получает новое значение.",
+    "zh": "开或关，立即生效：一个声明自己是开关的真实复选框。onChange 会得到新值。",
+    "pt": "Ligado ou desligado, na hora: uma caixa de seleção de verdade que diz ser um interruptor. onChange recebe o novo valor."
+  },
+  "A message in the flow of the page: the tone washes it, its icon leads, the words stay the text color. onDismiss adds a close button.": {
+    "ja": "ページの流れの中に置くメッセージ。トーンが淡く色を付け、アイコンが先頭に立ち、文字は本文の色のままです。onDismiss で閉じるボタンが付きます。",
+    "tr": "Sayfanın akışı içinde bir ileti: ton onu hafifçe boyar, simgesi başta durur, sözcükler metin renginde kalır. onDismiss bir kapatma düğmesi ekler.",
+    "ru": "Сообщение в потоке страницы: тон слегка окрашивает его, значок стоит впереди, слова остаются цвета текста. onDismiss добавляет кнопку закрытия.",
+    "zh": "页面文档流中的一条消息：色调为它染上淡色，图标领头，文字保持正文颜色。onDismiss 会添加一个关闭按钮。",
+    "pt": "Uma mensagem no fluxo da página: o tom a tinge de leve, o ícone vem na frente, as palavras continuam na cor do texto. onDismiss adiciona um botão de fechar."
+  },
+  "A photo in a circle, or the initials.": {
+    "ja": "円の中の写真、またはイニシャル。",
+    "tr": "Bir daire içinde fotoğraf ya da baş harfler.",
+    "ru": "Фотография в круге или инициалы.",
+    "zh": "圆形中的照片，或姓名首字母。",
+    "pt": "Uma foto em um círculo, ou as iniciais."
+  },
+  "A theme, drawn small in its own colors. Several themes make a fan; label names it when no name is beside it.": {
+    "ja": "テーマを、そのテーマ自身の色で小さく描いたもの。複数のテーマは扇形になります。そばに名前がないときは、label が名前を伝えます。",
+    "tr": "Kendi renkleriyle küçük çizilmiş bir tema. Birkaç tema bir yelpaze oluşturur; yanında ad yoksa adını label verir.",
+    "ru": "Тема, нарисованная в миниатюре её собственными цветами. Несколько тем складываются веером; label называет её, когда рядом нет названия.",
+    "zh": "用主题自身的颜色画出的小图。多个主题会排成扇形；旁边没有名称时，由 label 为它命名。",
+    "pt": "Um tema, desenhado pequeno nas próprias cores. Vários temas formam um leque; label dá o nome quando não há nome ao lado."
+  },
+  "One colour from a few, as round dots: a radio group, the chosen one marked by a tick and a ring. The arrow keys move the choice.": {
+    "ja": "いくつかの中から 1 色を、丸い点で選びます。ラジオグループで、選ばれた色にはチェックマークとリングが付きます。矢印キーで選択が移ります。",
+    "tr": "Birkaç renkten biri, yuvarlak noktalar olarak: bir radyo grubu; seçilen, bir onay işareti ve bir halkayla belirtilir. Ok tuşları seçimi taşır.",
+    "ru": "Один цвет из нескольких в виде круглых точек: группа радиокнопок, выбранный отмечен галочкой и кольцом. Клавиши со стрелками перемещают выбор.",
+    "zh": "从几种颜色中选一种，以圆点呈现：一个单选组，选中的那个用对勾和圆环标出。方向键移动选择。",
+    "pt": "Uma cor entre algumas, como pontos redondos: um grupo de opções, a escolhida marcada por um visto e um anel. As setas do teclado movem a escolha."
+  },
+  "A picture's stand-in when it can't be shown: stripes, a picture with a slash, and what happened in words.": {
+    "ja": "画像を表示できないときの代わり。縞模様、斜線の入った画像のアイコン、そして何が起きたかを伝える言葉です。",
+    "tr": "Bir resim gösterilemediğinde onun yerine geçen şey: çizgiler, üstü çizili bir resim ve ne olduğunu anlatan sözcükler.",
+    "ru": "Замена изображения, когда его нельзя показать: полосы, перечёркнутая картинка и слова о том, что случилось.",
+    "zh": "图片无法显示时的替身：条纹、带斜线的图片图标，以及用文字说明发生了什么。",
+    "pt": "O substituto de uma imagem quando ela não pode ser mostrada: listras, uma imagem com um traço e, em palavras, o que aconteceu."
+  },
+  "What an empty list shows: the fact, why, and the way out.": {
+    "ja": "空のリストが見せるもの。事実、理由、そして抜け出す方法です。",
+    "tr": "Boş bir listenin gösterdiği şey: durum, nedeni ve çıkış yolu.",
+    "ru": "То, что показывает пустой список: факт, причина и выход.",
+    "zh": "空列表显示的内容：事实、原因和出路。",
+    "pt": "O que uma lista vazia mostra: o fato, o porquê e a saída."
+  },
+  "The column beside a page that slides away whole. update({ open }) changes it in place, so it slides; its NavToggle and the logo stay in the header above it.": {
+    "ja": "ページの横にあり、まるごとスライドして消える列。update({ open }) はその場で変更するので、スライドします。NavToggle とロゴは、その上のヘッダーに残ります。",
+    "tr": "Bir sayfanın yanında duran ve bütün hâlinde kayıp giden sütun. update({ open }) onu yerinde değiştirir, bu yüzden kayar; NavToggle'ı ve logo, üstündeki başlıkta kalır.",
+    "ru": "Колонка рядом со страницей, которая уезжает целиком. update({ open }) меняет её на месте, поэтому она скользит; её NavToggle и логотип остаются в шапке над ней.",
+    "zh": "页面旁边可以整体滑走的一栏。update({ open }) 原地更改它，所以它会滑动；它的 NavToggle 和徽标留在上方的页眉里。",
+    "pt": "A coluna ao lado de uma página, que desliza inteira para fora. update({ open }) a altera no lugar, então ela desliza; o NavToggle dela e o logotipo ficam no cabeçalho acima."
+  },
+  "The page's decision, floating over the foot of what scrolls: the main action and who it waits on, a second action at the right end.": {
+    "ja": "ページで下す決定を、スクロールする内容の下端に浮かべます。主なアクションと、誰の対応を待っているか。右端には 2 つ目のアクションを置きます。",
+    "tr": "Sayfanın kararı, kayan içeriğin alt kenarı üzerinde yüzer: ana eylem ve kimi beklediği, sağ uçta ikinci bir eylem.",
+    "ru": "Решение страницы, парящее над нижним краем прокручиваемого содержимого: главное действие и тот, кого оно ждёт, второе действие у правого края.",
+    "zh": "页面的决定，浮在滚动内容的底部之上：主要操作以及它在等谁，第二个操作在右端。",
+    "pt": "A decisão da página, flutuando sobre a base do que rola: a ação principal e quem ela espera, uma segunda ação na ponta direita."
+  },
+  "One line of a dashboard: a link with href, a button with onClick, a plain row without.": {
+    "ja": "ダッシュボードの 1 行。href があればリンク、onClick があればボタン、どちらもなければただの行です。",
+    "tr": "Bir gösterge panelinin tek satırı: href ile bağlantı, onClick ile düğme, ikisi de yoksa düz bir satır.",
+    "ru": "Одна строка панели показателей: ссылка с href, кнопка с onClick, простая строка без них.",
+    "zh": "仪表板中的一行：有 href 时是链接，有 onClick 时是按钮，都没有时是普通的行。",
+    "pt": "Uma linha de um painel: um link com href, um botão com onClick, uma linha simples sem nenhum dos dois."
+  },
+  "Dated entries on a line, newest first: when (\"2 days ago\") over what, a link when there is more to read.": {
+    "ja": "日付の付いた項目を 1 本の線の上に、新しい順に並べます。いつ（\"2 days ago\"）を上に、何をその下に。続きがあるときはリンクが付きます。",
+    "tr": "Bir çizgi üzerinde tarihli kayıtlar, en yenisi başta: üstte ne zaman (\"2 days ago\"), altında ne; okunacak daha fazlası varsa bir bağlantı.",
+    "ru": "Датированные записи на линии, сначала новые: когда (\"2 days ago\") над тем, что произошло, и ссылка, когда есть что почитать ещё.",
+    "zh": "一条线上按日期排列的条目，最新的在前：时间（\"2 days ago\"）在上，内容在下，还有更多可读时带一个链接。",
+    "pt": "Entradas datadas em uma linha, as mais novas primeiro: quando (\"2 days ago\") acima de o quê, e um link quando há mais para ler."
+  },
+  "Drag a file from your computer onto the row: the outline says what a drop does, and the row says what came.": {
+    "ja": "コンピューターからファイルをこの行にドラッグします。輪郭線がドロップすると何が起きるかを伝え、行が何が届いたかを伝えます。",
+    "tr": "Bilgisayarınızdan bir dosyayı satırın üzerine sürükleyin: çerçeve, bırakmanın ne yapacağını söyler; satır da neyin geldiğini söyler.",
+    "ru": "Перетащите файл с компьютера на строку: контур сообщает, что сделает перетаскивание, а строка — что пришло.",
+    "zh": "从电脑把文件拖到这一行上：轮廓线说明放下后会发生什么，这一行说明收到了什么。",
+    "pt": "Arraste um arquivo do seu computador para a linha: o contorno diz o que soltar faz, e a linha diz o que chegou."
+  },
+  "Something to copy, in a read-only field with the copy button inside it.": {
+    "ja": "コピーするものを、読み取り専用のフィールドに入れ、その中にコピーボタンを置きます。",
+    "tr": "Kopyalanacak bir şey; kopyalama düğmesi içinde olan salt okunur bir alanda.",
+    "ru": "То, что нужно скопировать, в поле только для чтения с кнопкой копирования внутри.",
+    "zh": "要复制的内容，放在只读字段中，复制按钮就在字段里面。",
+    "pt": "Algo para copiar, em um campo somente leitura com o botão de copiar dentro dele."
+  },
+  "A count that shows it has changed: update({ value }) rolls the digits that changed.": {
+    "ja": "変わったことが見てわかる件数。update({ value }) で、変わった桁が回転します。",
+    "tr": "Değiştiğini gösteren bir sayı: update({ value }) değişen basamakları yuvarlar.",
+    "ru": "Счётчик, который показывает, что он изменился: update({ value }) прокручивает изменившиеся цифры.",
+    "zh": "一个能让人看出已发生变化的计数：update({ value }) 让变化了的数字滚动。",
+    "pt": "Uma contagem que mostra que mudou: update({ value }) faz rolar os dígitos que mudaram."
+  },
+  "One card for what goes up and what comes down. Each click sends more with update(); done, it says so for 1.5 seconds and fades away.": {
+    "ja": "アップロードとダウンロードの両方に使う 1 枚のカード。クリックするたびに update() でさらに送ります。完了すると 1.5 秒間そう表示し、フェードして消えます。",
+    "tr": "Yukarı giden ve aşağı gelen için tek bir kart. Her tıklama update() ile daha fazlasını gönderir; bittiğinde bunu 1,5 saniye boyunca söyler ve solarak kaybolur.",
+    "ru": "Одна карточка и для того, что отправляется, и для того, что загружается. Каждый щелчок отправляет ещё через update(); по завершении она сообщает об этом 1,5 секунды и гаснет.",
+    "zh": "一张卡片，同时用于上传和下载。每次点击都用 update() 再发送一些；完成后，它会显示完成 1.5 秒，然后淡出。",
+    "pt": "Um cartão para o que sobe e o que desce. Cada clique envia mais com update(); concluído, ele diz isso por 1,5 segundo e some aos poucos."
+  },
+  "What is uploading, floating over the page. Each click moves it on with update().": {
+    "ja": "アップロード中のものを、ページの上に浮かべて示します。クリックするたびに update() で先へ進みます。",
+    "tr": "Yüklenmekte olan şey, sayfanın üzerinde yüzer. Her tıklama onu update() ile ilerletir.",
+    "ru": "То, что сейчас отправляется, парит над страницей. Каждый щелчок продвигает её через update().",
+    "zh": "正在上传的内容，浮在页面之上。每次点击都用 update() 让它前进。",
+    "pt": "O que está sendo enviado, flutuando sobre a página. Cada clique o faz avançar com update()."
+  },
+  "What is coming down, floating over the page. Each click brings more with update(); done, it says so for 1.5 seconds and fades away.": {
+    "ja": "ダウンロード中のものを、ページの上に浮かべて示します。クリックするたびに update() でさらに受け取ります。完了すると 1.5 秒間そう表示し、フェードして消えます。",
+    "tr": "İnmekte olan şey, sayfanın üzerinde yüzer. Her tıklama update() ile daha fazlasını getirir; bittiğinde bunu 1,5 saniye boyunca söyler ve solarak kaybolur.",
+    "ru": "То, что сейчас загружается, парит над страницей. Каждый щелчок приносит ещё через update(); по завершении она сообщает об этом 1,5 секунды и гаснет.",
+    "zh": "正在下载的内容，浮在页面之上。每次点击都用 update() 再接收一些；完成后，它会显示完成 1.5 秒，然后淡出。",
+    "pt": "O que está sendo baixado, flutuando sobre a página. Cada clique traz mais com update(); concluído, ele diz isso por 1,5 segundo e some aos poucos."
+  },
+  "A radio button drawn as a card. The same name makes a group; the chosen look follows the radio by itself.": {
+    "ja": "カードとして描いたラジオボタン。同じ name でグループになり、選択中の見た目はラジオボタンの状態に自動で従います。",
+    "tr": "Kart olarak çizilmiş bir radyo düğmesi. Aynı name bir grup oluşturur; seçili görünüm radyo düğmesini kendiliğinden izler.",
+    "ru": "Радиокнопка, нарисованная как карточка. Одинаковый name образует группу; вид выбранной сам следует за радиокнопкой.",
+    "zh": "画成卡片的单选按钮。相同的 name 构成一组；选中的外观会自动跟随单选按钮的状态。",
+    "pt": "Um botão de opção desenhado como um cartão. O mesmo name forma um grupo; a aparência de escolhido segue o botão de opção por conta própria."
+  },
+  "A day in the browser's own calendar. onChange gets YYYY-MM-DD.": {
+    "ja": "ブラウザー自身のカレンダーで選ぶ日付。onChange に YYYY-MM-DD が渡されます。",
+    "tr": "Tarayıcının kendi takviminde bir gün. onChange YYYY-MM-DD alır.",
+    "ru": "День в собственном календаре браузера. onChange получает YYYY-MM-DD.",
+    "zh": "在浏览器自带的日历中选一天。onChange 会得到 YYYY-MM-DD。",
+    "pt": "Um dia no calendário do próprio navegador. onChange recebe YYYY-MM-DD."
+  },
+  "A time of day in the browser's own time field. onChange gets HH:MM, on a 24-hour clock.": {
+    "ja": "ブラウザー自身の時刻フィールドで選ぶ時刻。onChange に 24 時間制の HH:MM が渡されます。",
+    "tr": "Tarayıcının kendi saat alanında günün bir saati. onChange, 24 saatlik düzende HH:MM alır.",
+    "ru": "Время суток в собственном поле времени браузера. onChange получает HH:MM в 24-часовом формате.",
+    "zh": "在浏览器自带的时间字段中选一个时刻。onChange 会得到 24 小时制的 HH:MM。",
+    "pt": "Uma hora do dia no campo de hora do próprio navegador. onChange recebe HH:MM, no relógio de 24 horas."
+  },
+  "A rule between sections, 32 above and below (16 inside one).": {
+    "ja": "セクションの間の罫線。上下に 32（セクションの中では 16）。",
+    "tr": "Bölümler arasında bir çizgi; üstünde ve altında 32 (bir bölümün içinde 16).",
+    "ru": "Линия между разделами, 32 сверху и снизу (16 внутри раздела).",
+    "zh": "章节之间的分隔线，上下各 32（章节内部为 16）。",
+    "pt": "Uma linha entre seções, 32 acima e abaixo (16 dentro de uma)."
+  },
+  "Blocks the size of what loads, moving: combined (the default), sheen or pulse; hidden from screen readers.": {
+    "ja": "読み込まれるものと同じ大きさのブロックが動きます。combined（既定）、sheen、pulse のいずれかです。スクリーンリーダーからは隠されます。",
+    "tr": "Yüklenenin boyutunda, hareket eden bloklar: combined (varsayılan), sheen veya pulse; ekran okuyuculardan gizlidir.",
+    "ru": "Блоки размером с то, что загружается, в движении: combined (по умолчанию), sheen или pulse; скрыты от программ чтения с экрана.",
+    "zh": "与正在加载的内容大小相同、会动的色块：combined（默认）、sheen 或 pulse；对屏幕阅读器隐藏。",
+    "pt": "Blocos do tamanho do que carrega, em movimento: combined (o padrão), sheen ou pulse; ocultos dos leitores de tela."
+  },
+  "Append the host once; then toast.success() or toast.error() from anywhere.": {
+    "ja": "ホストを一度だけ追加します。あとはどこからでも toast.success() や toast.error() を呼べます。",
+    "tr": "Host'u bir kez ekleyin; sonra her yerden toast.success() veya toast.error() çağırın.",
+    "ru": "Добавьте хост один раз; после этого вызывайте toast.success() или toast.error() откуда угодно.",
+    "zh": "把宿主添加一次；之后在任何地方都可以调用 toast.success() 或 toast.error()。",
+    "pt": "Adicione o host uma vez; depois, toast.success() ou toast.error() de qualquer lugar."
+  },
+  "A month with a count under each day that has any, and a key under it. A move rebuilds it in place and the focus follows; choosing calls onChange(day).": {
+    "ja": "1 か月分のカレンダー。件数のある日にはその下に件数が、カレンダーの下には凡例が付きます。移動するとその場で作り直され、フォーカスが付いていきます。選択すると onChange(day) を呼びます。",
+    "tr": "Bir ay; sayısı olan her günün altında bir sayı, ayın altında da bir gösterge. Bir hareket onu yerinde yeniden kurar ve odak onu izler; seçmek onChange(day) çağırır.",
+    "ru": "Месяц со счётчиком под каждым днём, где он есть, и легендой под ним. Перемещение пересобирает его на месте, и фокус следует за ним; выбор вызывает onChange(day).",
+    "zh": "一个月的日历，有数量的日期下方显示计数，日历下方有图例。移动会原地重建它，焦点随之移动；选择时调用 onChange(day)。",
+    "pt": "Um mês com uma contagem sob cada dia que tem alguma, e uma legenda embaixo. Um movimento o reconstrói no lugar e o foco acompanha; escolher chama onChange(day)."
+  },
+  "Months of days shaded by how many fall on each, a key and a total under each month's name. A key or a press rebuilds it in place and the focus follows; choosing calls onChange(day).": {
+    "ja": "数か月分の日を、その日に当たる件数で塗り分けます。各月の名前の下に凡例と合計が付きます。キー操作や押下のたびにその場で作り直され、フォーカスが付いていきます。選択すると onChange(day) を呼びます。",
+    "tr": "Her birine kaç tane düştüğüne göre boyanmış günlerden oluşan aylar; her ayın adının altında bir gösterge ve bir toplam. Bir tuş veya bir basış onu yerinde yeniden kurar ve odak onu izler; seçmek onChange(day) çağırır.",
+    "ru": "Месяцы из дней, закрашенных по тому, сколько приходится на каждый, с легендой и итогом под названием каждого месяца. Клавиша или нажатие пересобирает её на месте, и фокус следует за ним; выбор вызывает onChange(day).",
+    "zh": "几个月的日期，按落在每一天的数量着色，每个月份名称下方有图例和合计。按键或按压会原地重建它，焦点随之移动；选择时调用 onChange(day)。",
+    "pt": "Meses de dias sombreados conforme quantos caem em cada um, com uma legenda e um total sob o nome de cada mês. Uma tecla ou um toque o reconstrói no lugar e o foco acompanha; escolher chama onChange(day)."
+  },
+  "A column for each key, as tall as its value, a table of every number under it. update({ data }) redraws it in place; the keys move its one tab stop along the columns, and update() keeps it there.": {
+    "ja": "キーごとに 1 本の柱を、その値の高さで描き、下にすべての数値の表を置きます。update({ data }) はその場で描き直します。キー操作で、1 つだけのタブストップが柱から柱へ移り、update() のあともそこに残ります。",
+    "tr": "Her anahtar için, değeri kadar uzun bir sütun; altında her sayının tablosu. update({ data }) onu yerinde yeniden çizer; tuşlar tek sekme durağını sütunlar boyunca taşır ve update() onu orada tutar.",
+    "ru": "Столбец для каждого ключа высотой с его значение, под ним таблица со всеми числами. update({ data }) перерисовывает её на месте; клавиши двигают её единственную позицию табуляции по столбцам, а update() оставляет её там же.",
+    "zh": "每个键对应一根柱子，高度与其值相当，下方是包含所有数字的表格。update({ data }) 原地重绘它；按键让它唯一的 Tab 停靠点沿着各柱移动，update() 之后它仍留在那里。",
+    "pt": "Uma coluna para cada chave, da altura do valor dela, com uma tabela de todos os números embaixo. update({ data }) o redesenha no lugar; as teclas movem sua única parada de tabulação pelas colunas, e update() a mantém ali."
+  },
+  "Bars in a list, each as long as its value, its number at the tip, the largest first. limit shows the first few and a \"Show all\" button, which unfolds the rest in place; update({ data }) redraws it and keeps it unfolded.": {
+    "ja": "リストに並んだバー。それぞれ値に応じた長さで、先端に数値があり、大きい順に並びます。limit は最初のいくつかと \"Show all\" ボタンを表示し、ボタンは残りをその場で展開します。update({ data }) は描き直し、展開されたままにします。",
+    "tr": "Bir listede çubuklar; her biri değeri kadar uzun, sayısı ucunda, en büyüğü başta. limit ilk birkaçını ve bir \"Show all\" düğmesini gösterir; düğme kalanları yerinde açar. update({ data }) onu yeniden çizer ve açık bırakır.",
+    "ru": "Полосы в списке, каждая длиной со своё значение, число на конце, сначала самая большая. limit показывает первые несколько и кнопку \"Show all\", которая разворачивает остальные на месте; update({ data }) перерисовывает его и оставляет развёрнутым.",
+    "zh": "列表中的条形，每条的长度与其值相当，数字在末端，最大的排在最前。limit 显示前几条和一个 \"Show all\" 按钮，按钮会原地展开其余部分；update({ data }) 重绘它并保持展开。",
+    "pt": "Barras em uma lista, cada uma do comprimento do seu valor, com o número na ponta, a maior primeiro. limit mostra as primeiras e um botão \"Show all\", que desdobra o restante no lugar; update({ data }) o redesenha e o mantém desdobrado."
+  },
+  "One number and what it is, in a tile; with previous, ▲ or ▼ and the change against the period before. update({ value, previous }) redraws it in place.": {
+    "ja": "1 つの数値と、それが何であるかをタイルに収めます。previous を渡すと、▲ または ▼ と、前の期間との差が付きます。update({ value, previous }) はその場で描き直します。",
+    "tr": "Bir karo içinde tek bir sayı ve ne olduğu; previous ile ▲ veya ▼ ve önceki döneme göre değişim. update({ value, previous }) onu yerinde yeniden çizer.",
+    "ru": "Одно число и то, что оно означает, в плитке; с previous — ▲ или ▼ и изменение относительно предыдущего периода. update({ value, previous }) перерисовывает её на месте.",
+    "zh": "一块磁贴里的一个数字及其含义；有 previous 时，显示 ▲ 或 ▼ 以及相对上一时期的变化。update({ value, previous }) 原地重绘它。",
+    "pt": "Um número e o que ele é, em um bloco; com previous, ▲ ou ▼ e a variação em relação ao período anterior. update({ value, previous }) o redesenha no lugar."
+  },
+  "A line through one value for each key, with ColumnChart's scale, words, keys, tooltip and table. update({ data }) redraws it in place and keeps the tab stop on the same point.": {
+    "ja": "キーごとに 1 つの値を結ぶ線。目盛り、文言、キー操作、ツールチップ、表は ColumnChart と同じです。update({ data }) はその場で描き直し、タブストップを同じ点に保ちます。",
+    "tr": "Her anahtar için bir değerden geçen bir çizgi; ölçeği, sözcükleri, tuşları, ipucu balonu ve tablosu ColumnChart'ınkilerdir. update({ data }) onu yerinde yeniden çizer ve sekme durağını aynı noktada tutar.",
+    "ru": "Линия через одно значение для каждого ключа, со шкалой, словами, клавишами, подсказкой и таблицей, как у ColumnChart. update({ data }) перерисовывает её на месте и оставляет позицию табуляции на той же точке.",
+    "zh": "一条穿过每个键对应的一个值的线，刻度、文字、按键、工具提示和表格都与 ColumnChart 相同。update({ data }) 原地重绘它，并让 Tab 停靠点留在同一个点上。",
+    "pt": "Uma linha que passa por um valor para cada chave, com a escala, as palavras, as teclas, o tooltip e a tabela do ColumnChart. update({ data }) o redesenha no lugar e mantém a parada de tabulação no mesmo ponto."
+  },
+  "The world's countries, each shaded by its number, with a key, a tooltip and a table. update({ data }) redraws it in place.": {
+    "ja": "世界の国々を、それぞれの数値で塗り分けます。凡例、ツールチップ、表が付きます。update({ data }) はその場で描き直します。",
+    "tr": "Dünyanın ülkeleri; her biri kendi sayısına göre boyanmış, bir gösterge, bir ipucu balonu ve bir tabloyla. update({ data }) onu yerinde yeniden çizer.",
+    "ru": "Страны мира, каждая закрашена по своему числу, с легендой, подсказкой и таблицей. update({ data }) перерисовывает её на месте.",
+    "zh": "世界各国，各自按其数值着色，带图例、工具提示和表格。update({ data }) 原地重绘它。",
+    "pt": "Os países do mundo, cada um sombreado pelo seu número, com uma legenda, um tooltip e uma tabela. update({ data }) o redesenha no lugar."
+  },
+  "A whole and its parts, in rings, with the middle naming what is pointed at or focused, a legend and a table. update({ data }) redraws it in place.": {
+    "ja": "全体とその部分を、輪で表します。中央には、ポインターを当てたりフォーカスしたりしたものの名前が出ます。凡例と表が付きます。update({ data }) はその場で描き直します。",
+    "tr": "Bir bütün ve parçaları, halkalar hâlinde; ortası, üzerine gelinen veya odaklanan şeyin adını verir; bir gösterge ve bir tabloyla. update({ data }) onu yerinde yeniden çizer.",
+    "ru": "Целое и его части в виде колец; середина называет то, на что наведён указатель или фокус, с легендой и таблицей. update({ data }) перерисовывает её на месте.",
+    "zh": "整体及其各部分，以环形呈现，中间显示所指向或聚焦的那一项的名称，带图例和表格。update({ data }) 原地重绘它。",
+    "pt": "Um todo e suas partes, em anéis, com o meio dando nome ao que está sob o ponteiro ou em foco, uma legenda e uma tabela. update({ data }) o redesenha no lugar."
+  },
+  "Several scores of one thing on axes round the middle, joined into a shape, the highest standing out, with a table. update({ data }) redraws it in place.": {
+    "ja": "1 つのものについての複数のスコアを、中心を囲む軸の上に取り、つないで形にします。最も高いものが目立ち、表が付きます。update({ data }) はその場で描き直します。",
+    "tr": "Tek bir şeyin birkaç puanı, ortanın çevresindeki eksenlerde, bir şekil oluşturacak biçimde birleştirilmiş; en yükseği öne çıkar, bir tabloyla. update({ data }) onu yerinde yeniden çizer.",
+    "ru": "Несколько оценок одного предмета на осях вокруг центра, соединённые в фигуру; самая высокая выделяется, с таблицей. update({ data }) перерисовывает её на месте.",
+    "zh": "同一事物的若干项得分，标在围绕中心的各条轴上，连成一个形状，最高的一项突出显示，带表格。update({ data }) 原地重绘它。",
+    "pt": "Várias notas de uma mesma coisa em eixos ao redor do meio, unidas em uma forma, a mais alta em destaque, com uma tabela. update({ data }) o redesenha no lugar."
+  },
+  "The top of a page: eyebrow, title (its h1), description, actions and anything under it. update({ description }) redraws it in place.": {
+    "ja": "ページの最上部。eyebrow、title（そのページの h1）、description、actions、そしてその下に置くものです。update({ description }) はその場で描き直します。",
+    "tr": "Bir sayfanın tepesi: eyebrow, title (sayfanın h1'i), description, actions ve altına konan her şey. update({ description }) onu yerinde yeniden çizer.",
+    "ru": "Верх страницы: eyebrow, title (её h1), description, actions и всё, что под ним. update({ description }) перерисовывает его на месте.",
+    "zh": "页面的顶部：eyebrow、title（页面的 h1）、description、actions，以及放在它下面的任何内容。update({ description }) 原地重绘它。",
+    "pt": "O topo de uma página: eyebrow, title (o h1 dela), description, actions e o que vier embaixo. update({ description }) o redesenha no lugar."
+  },
+  "One choice from a few, the chosen one raised and aria-pressed. A press rebuilds it in place with the new value and keeps the focus on it; onChange gets the value.": {
+    "ja": "いくつかの中から 1 つを選びます。選ばれたものは浮き上がり、aria-pressed になります。押すと、新しい値でその場で作り直され、フォーカスはそこに残ります。onChange に値が渡されます。",
+    "tr": "Birkaç seçenekten biri; seçilen yükseltilmiş ve aria-pressed. Bir basış onu yeni değerle yerinde yeniden kurar ve odağı üzerinde tutar; onChange değeri alır.",
+    "ru": "Один вариант из нескольких; выбранный приподнят и имеет aria-pressed. Нажатие пересобирает его на месте с новым значением и удерживает на нём фокус; onChange получает значение.",
+    "zh": "从几项中选一项，选中的那项凸起并带有 aria-pressed。按一下会以新值原地重建它，焦点仍留在它上面；onChange 会得到该值。",
+    "pt": "Uma escolha entre algumas, a escolhida elevada e com aria-pressed. Um toque o reconstrói no lugar com o novo valor e mantém o foco nele; onChange recebe o valor."
+  },
+  "The languages a page is in, each in its own words, the page's own marked (aria-current=\"page\"). Real links: on a site each goes to the page in that language. update({ current }) marks another.": {
+    "ja": "ページが用意されている言語を、それぞれその言語の表記で並べ、今のページの言語に印を付けます（aria-current=\"page\"）。本物のリンクなので、サイトでは、それぞれその言語のページへ移ります。update({ current }) は別の言語に印を付けます。",
+    "tr": "Bir sayfanın bulunduğu diller; her biri kendi sözcükleriyle, sayfanın kendi dili işaretli (aria-current=\"page\"). Gerçek bağlantılar: bir sitede her biri o dildeki sayfaya gider. update({ current }) bir başkasını işaretler.",
+    "ru": "Языки, на которых есть страница, каждый своими словами; язык самой страницы отмечен (aria-current=\"page\"). Настоящие ссылки: на сайте каждая ведёт на страницу на этом языке. update({ current }) отмечает другой.",
+    "zh": "页面提供的各种语言，各用自己的文字书写，页面当前的语言带有标记（aria-current=\"page\"）。它们是真实的链接：在站点上，每个链接都通向该语言的页面。update({ current }) 标记另一种语言。",
+    "pt": "Os idiomas em que uma página existe, cada um nas próprias palavras, o da própria página marcado (aria-current=\"page\"). Links de verdade: em um site, cada um leva à página naquele idioma. update({ current }) marca outro."
+  },
+  "One value from a range, a real <input type=\"range\"> drawn. A move changes it in place (never rebuilt mid-drag) and keeps the value; onChange gets it.": {
+    "ja": "範囲の中から 1 つの値を選びます。本物の <input type=\"range\"> を描いたものです。動かすとその場で変わり（ドラッグの途中で作り直すことはありません）、値を保ちます。onChange にその値が渡されます。",
+    "tr": "Bir aralıktan tek bir değer; çizilmiş gerçek bir <input type=\"range\">. Bir hareket onu yerinde değiştirir (sürükleme sırasında asla yeniden kurulmaz) ve değeri korur; onChange bu değeri alır.",
+    "ru": "Одно значение из диапазона, настоящий <input type=\"range\">, только нарисованный. Перемещение меняет его на месте (он никогда не пересобирается посреди перетаскивания) и сохраняет значение; onChange получает его.",
+    "zh": "从一个范围中选一个值，是画出来的真实 <input type=\"range\">。移动会原地更改它（拖动中途绝不重建）并保留该值；onChange 会得到这个值。",
+    "pt": "Um valor de um intervalo, um <input type=\"range\"> de verdade, desenhado. Um movimento o altera no lugar (nunca é reconstruído no meio do arrasto) e mantém o valor; onChange o recebe."
+  },
+  "Rises from the foot of the screen. update({ visible }) slides it in place; focus goes in, and back to the button when it closes.": {
+    "ja": "画面の下端からせり上がります。update({ visible }) はその場でスライドさせます。フォーカスは中に入り、閉じるとボタンに戻ります。",
+    "tr": "Ekranın alt kenarından yükselir. update({ visible }) onu yerinde kaydırır; odak içine girer ve kapandığında düğmeye geri döner.",
+    "ru": "Поднимается от нижнего края экрана. update({ visible }) сдвигает его на месте; фокус переходит внутрь и возвращается на кнопку, когда он закрывается.",
+    "zh": "从屏幕底部升起。update({ visible }) 让它原地滑动；焦点进入其中，关闭时回到按钮上。",
+    "pt": "Sobe da base da tela. update({ visible }) o desliza no lugar; o foco entra, e volta ao botão quando ele fecha."
+  },
+  "In the middle of the screen over the dimmed page. update({ visible }) grows it in from 60% and sends it away, in place; focus goes in, and back to the button when it closes. footer pins its buttons at its foot.": {
+    "ja": "暗くなったページの上、画面の中央に出ます。update({ visible }) は、60% から大きくしながら表示し、また消します。どちらもその場で行います。フォーカスは中に入り、閉じるとボタンに戻ります。footer は、ボタンをその下端に固定します。",
+    "tr": "Karartılmış sayfanın üzerinde, ekranın ortasında. update({ visible }) onu %60'tan büyüterek getirir ve geri gönderir, yerinde; odak içine girer ve kapandığında düğmeye geri döner. footer, düğmelerini alt kenarına sabitler.",
+    "ru": "В середине экрана поверх затемнённой страницы. update({ visible }) показывает его, увеличивая от 60%, и убирает, на месте; фокус переходит внутрь и возвращается на кнопку, когда оно закрывается. footer закрепляет его кнопки у нижнего края.",
+    "zh": "位于屏幕中央，盖在变暗的页面之上。update({ visible }) 让它从 60% 放大着进入，也让它离开，都在原地进行；焦点进入其中，关闭时回到按钮上。footer 把它的按钮固定在底部。",
+    "pt": "No meio da tela, sobre a página escurecida. update({ visible }) o faz crescer a partir de 60% e o manda embora, no lugar; o foco entra, e volta ao botão quando ele fecha. footer fixa os botões na base dele."
+  },
+  "A <button>. onClick, disabled and any other attribute go on it.": {
+    "ja": "<button> です。onClick、disabled、そのほかの属性はすべてこの要素に付きます。",
+    "tr": "Bir <button>. onClick, disabled ve diğer tüm öznitelikler onun üzerine gider.",
+    "ru": "Это <button>. onClick, disabled и любой другой атрибут попадают на него.",
+    "zh": "一个 <button>。onClick、disabled 和其他任何属性都会加到它上面。",
+    "pt": "Um <button>. onClick, disabled e qualquer outro atributo vão nele."
+  },
+  "Joins Buttons into one row.": {
+    "ja": "複数の Button を 1 列につなげます。",
+    "tr": "Button'ları tek bir sırada birleştirir.",
+    "ru": "Объединяет несколько Button в один ряд.",
+    "zh": "把多个 Button 连成一行。",
+    "pt": "Une Buttons em uma única fileira."
+  },
+  "A modal dialog over the whole screen. Mount it on document.body; update({ visible }) opens and closes it. Focus moves in and back; Esc calls onClose.": {
+    "ja": "画面全体を覆うモーダルダイアログ。document.body にマウントしてください。update({ visible }) で開閉します。フォーカスは中に入り、閉じると元に戻ります。Esc は onClose を呼びます。",
+    "tr": "Tüm ekranı kaplayan bir modal iletişim kutusu. Onu document.body üzerine yerleştirin; update({ visible }) onu açar ve kapatır. Odak içine girer ve geri döner; Esc onClose çağırır.",
+    "ru": "Модальное окно поверх всего экрана. Смонтируйте его на document.body; update({ visible }) открывает и закрывает его. Фокус переходит внутрь и возвращается обратно; Esc вызывает onClose.",
+    "zh": "覆盖整个屏幕的模态对话框。请把它挂载到 document.body 上；update({ visible }) 打开和关闭它。焦点进入其中，之后返回原处；Esc 调用 onClose。",
+    "pt": "Um diálogo modal sobre a tela inteira. Monte-o em document.body; update({ visible }) o abre e o fecha. O foco entra e depois volta; Esc chama onClose."
+  },
+  "Undo history, newest first. The app owns the history: a click calls onJump, and the app moves the current step.": {
+    "ja": "元に戻す操作の履歴を、新しい順に並べます。履歴はアプリが持ちます。クリックすると onJump を呼び、アプリが現在のステップを動かします。",
+    "tr": "Geri alma geçmişi, en yenisi başta. Geçmişin sahibi uygulamadır: bir tıklama onJump çağırır ve geçerli adımı uygulama taşır.",
+    "ru": "История отмены, сначала новые шаги. Историей владеет приложение: щелчок вызывает onJump, а приложение перемещает текущий шаг.",
+    "zh": "撤销历史，最新的在前。历史由应用掌管：点击时调用 onJump，由应用移动当前步骤。",
+    "pt": "Histórico de desfazer, o mais novo primeiro. O histórico é do aplicativo: um clique chama onJump, e o aplicativo move a etapa atual."
+  },
+  "An <svg> icon from the NURVUS set: as tall as its words' capitals, in the text color. update({ name }) swaps it.": {
+    "ja": "NURVUS のセットにある <svg> アイコン。そばの文字の大文字と同じ高さで、文字の色になります。update({ name }) で入れ替わります。",
+    "tr": "NURVUS setinden bir <svg> simgesi: yanındaki sözcüklerin büyük harfleri kadar yüksek, metin renginde. update({ name }) onu değiştirir.",
+    "ru": "Значок <svg> из набора NURVUS: высотой с заглавные буквы своих слов, цвета текста. update({ name }) заменяет его.",
+    "zh": "NURVUS 图标集中的 <svg> 图标：与旁边文字的大写字母等高，使用文字颜色。update({ name }) 会替换它。",
+    "pt": "Um ícone <svg> do conjunto NURVUS: da altura das maiúsculas das palavras ao lado, na cor do texto. update({ name }) o troca."
+  },
+  "Puts its children in a column or a row, with space from the 8px grid between them.": {
+    "ja": "children を縦または横に並べ、その間に 8px グリッドの間隔を空けます。",
+    "tr": "Children'ını bir sütuna veya bir satıra dizer; aralarında 8px ızgarasından bir boşluk bırakır.",
+    "ru": "Размещает свои children в колонку или в ряд с промежутком из сетки 8px между ними.",
+    "zh": "把它的 children 排成一列或一行，它们之间留出取自 8px 网格的间距。",
+    "pt": "Coloca os children em uma coluna ou em uma linha, com espaço da grade de 8px entre eles."
+  },
+  "An <a>. href, target and any other attribute go on it.": {
+    "ja": "<a> です。href、target、そのほかの属性はすべてこの要素に付きます。",
+    "tr": "Bir <a>. href, target ve diğer tüm öznitelikler onun üzerine gider.",
+    "ru": "Это <a>. href, target и любой другой атрибут попадают на него.",
+    "zh": "一个 <a>。href、target 和其他任何属性都会加到它上面。",
+    "pt": "Um <a>. href, target e qualquer outro atributo vão nele."
+  },
+  "A <button> that looks like a link: the accent's words, no box. icon, loading and htmlType as on a Button; any other attribute goes on it.": {
+    "ja": "リンクのように見える <button>。文字はアクセントカラーで、枠はありません。icon、loading、htmlType は Button と同じで、そのほかの属性はすべてこの要素に付きます。",
+    "tr": "Bağlantı gibi görünen bir <button>: sözcükleri vurgu renginde, kutusu yok. icon, loading ve htmlType bir Button'daki gibidir; diğer tüm öznitelikler onun üzerine gider.",
+    "ru": "Это <button>, который выглядит как ссылка: слова акцентного цвета, без рамки. icon, loading и htmlType — как у Button; любой другой атрибут попадает на него.",
+    "zh": "一个看起来像链接的 <button>：文字用强调色，没有外框。icon、loading 和 htmlType 与 Button 上的相同；其他任何属性都会加到它上面。",
+    "pt": "Um <button> que parece um link: palavras na cor de destaque, sem caixa. icon, loading e htmlType como em um Button; qualquer outro atributo vai nele."
+  },
+  "The NURVUS mark with a light running round it. A status: screen readers say its label once. Remove it when the thing has loaded.": {
+    "ja": "NURVUS のマークのまわりを光が回ります。ステータスなので、スクリーンリーダーは label を一度だけ読み上げます。読み込みが終わったら取り除いてください。",
+    "tr": "Çevresinde bir ışık dolaşan NURVUS işareti. Bir durum bildirimidir: ekran okuyucular label'ını bir kez söyler. Yüklenen şey geldiğinde onu kaldırın.",
+    "ru": "Знак NURVUS с бегущим вокруг него огоньком. Это статус: программы чтения с экрана произносят его label один раз. Уберите его, когда всё загрузится.",
+    "zh": "NURVUS 标志，有一束光绕着它转。它是一个状态：屏幕阅读器会把它的 label 读一次。内容加载完成后请把它移除。",
+    "pt": "A marca NURVUS com uma luz correndo em volta. Um status: os leitores de tela dizem o label dele uma vez. Remova-o quando a coisa tiver carregado."
+  },
+  "Equal columns: a count that changes at the breakpoints, or as many as fit (minItemWidth).": {
+    "ja": "等しい幅の列。ブレークポイントで変わる列数、または収まるだけの列数（minItemWidth）を指定します。",
+    "tr": "Eşit sütunlar: kesme noktalarında değişen bir sayı ya da sığdığı kadar (minItemWidth).",
+    "ru": "Равные колонки: число, которое меняется на контрольных точках, или столько, сколько помещается (minItemWidth).",
+    "zh": "等宽的列：列数可在断点处变化，或者放得下多少就放多少（minItemWidth）。",
+    "pt": "Colunas iguais: uma quantidade que muda nos breakpoints, ou quantas couberem (minItemWidth)."
+  },
+  "A column or a row with even space between the children; the direction can change at a breakpoint.": {
+    "ja": "children の間を等間隔に空けた縦または横の並び。向きはブレークポイントで変えられます。",
+    "tr": "Children arasında eşit boşluk bulunan bir sütun veya bir satır; yön bir kesme noktasında değişebilir.",
+    "ru": "Колонка или ряд с равными промежутками между children; направление может меняться на контрольной точке.",
+    "zh": "一列或一行，children 之间间距均匀；方向可以在断点处改变。",
+    "pt": "Uma coluna ou uma linha com espaço igual entre os children; a direção pode mudar em um breakpoint."
+  },
+  "\"On this page\": the rail bends with the levels and its highlight follows the section in view. Here it is set from code with current.": {
+    "ja": "\"On this page\"（このページの目次）です。レールは階層に合わせて折れ曲がり、ハイライトは表示中のセクションに付いていきます。ここでは current を使ってコードから設定しています。",
+    "tr": "\"On this page\" (bu sayfadakiler): ray düzeylere göre bükülür ve vurgusu görünen bölümü izler. Burada current ile koddan ayarlanır.",
+    "ru": "\"On this page\" (на этой странице): направляющая изгибается по уровням, а подсветка следует за разделом в поле зрения. Здесь она задаётся из кода через current.",
+    "zh": "\"On this page\"（本页目录）：导轨随层级弯折，高亮跟随当前可见的章节。这里用 current 从代码中设置。",
+    "pt": "\"On this page\" (nesta página): o trilho se dobra com os níveis e o destaque acompanha a seção à vista. Aqui ele é definido pelo código com current."
+  },
+  "A button that opens a menu of actions. Opening and closing change it in place; choosing runs the action and puts focus back on the button.": {
+    "ja": "アクションのメニューを開くボタン。開閉はその場で変更します。選ぶとそのアクションが実行され、フォーカスはボタンに戻ります。",
+    "tr": "Bir eylem menüsü açan düğme. Açmak ve kapatmak onu yerinde değiştirir; seçmek eylemi çalıştırır ve odağı düğmeye geri koyar.",
+    "ru": "Кнопка, открывающая меню действий. Открытие и закрытие меняют его на месте; выбор выполняет действие и возвращает фокус на кнопку.",
+    "zh": "一个打开操作菜单的按钮。打开和关闭都原地更改它；选择后执行该操作，并把焦点放回按钮上。",
+    "pt": "Um botão que abre um menu de ações. Abrir e fechar o alteram no lugar; escolher executa a ação e devolve o foco ao botão."
+  },
+  "Photos, full screen: click or Z to zoom, drag to move, ← → for the next one, Esc to close, ? for the keys. update({ index }) shows another photo, at Fit.": {
+    "ja": "写真を全画面で表示します。クリックまたは Z でズーム、ドラッグで移動、← → で次の写真、Esc で閉じる、? でキーの一覧。update({ index }) は別の写真を Fit で表示します。",
+    "tr": "Fotoğraflar, tam ekran: yakınlaştırmak için tıklayın veya Z, taşımak için sürükleyin, sonraki için ← →, kapatmak için Esc, tuşlar için ?. update({ index }) başka bir fotoğrafı Fit'te gösterir.",
+    "ru": "Фотографии во весь экран: щелчок или Z — увеличить, перетаскивание — сдвинуть, ← → — следующая, Esc — закрыть, ? — список клавиш. update({ index }) показывает другую фотографию в режиме Fit.",
+    "zh": "全屏显示照片：点击或按 Z 缩放，拖动以移动，← → 切换到下一张，Esc 关闭，? 查看按键。update({ index }) 以 Fit 显示另一张照片。",
+    "pt": "Fotos em tela cheia: clique ou Z para ampliar, arraste para mover, ← → para a próxima, Esc para fechar, ? para as teclas. update({ index }) mostra outra foto, em Fit."
+  },
+  "Key caps for a shortcut: a <kbd> holding a <kbd> per key.": {
+    "ja": "ショートカットのキーキャップ。<kbd> の中に、キーごとの <kbd> が入ります。",
+    "tr": "Bir kısayol için tuş başlıkları: her tuş için bir <kbd> içeren bir <kbd>.",
+    "ru": "Клавиши для сочетания: <kbd>, внутри которого по одному <kbd> на каждую клавишу.",
+    "zh": "快捷键的键帽：一个 <kbd>，里面每个键各有一个 <kbd>。",
+    "pt": "Teclas desenhadas para um atalho: um <kbd> contendo um <kbd> por tecla."
+  },
+  "The light / dark switch: a ghost icon button, the sun by day and the moon by night. update({ dark }) changes it in place, so the two turn and swap. It does not set the theme: setTheme does.": {
+    "ja": "ライト / ダークの切り替え。ゴーストのアイコンボタンで、昼は太陽、夜は月です。update({ dark }) はその場で変更するので、2 つが回って入れ替わります。テーマを設定するのはこれではなく、setTheme です。",
+    "tr": "Açık / koyu anahtarı: hayalet bir simge düğmesi; gündüz güneş, gece ay. update({ dark }) onu yerinde değiştirir, böylece ikisi dönüp yer değiştirir. Temayı o ayarlamaz: setTheme ayarlar.",
+    "ru": "Переключатель светлой / тёмной стороны: призрачная кнопка со значком, днём солнце, ночью луна. update({ dark }) меняет его на месте, так что они поворачиваются и меняются местами. Тему задаёт не он, а setTheme.",
+    "zh": "明 / 暗开关：一个幽灵图标按钮，白天是太阳，夜晚是月亮。update({ dark }) 原地更改它，所以两者会旋转并交换。它不设置主题：设置主题的是 setTheme。",
+    "pt": "O interruptor claro / escuro: um botão de ícone fantasma, o sol de dia e a lua de noite. update({ dark }) o altera no lugar, então os dois giram e trocam. Ele não define o tema: quem define é setTheme."
+  },
+  "The show/hide navigation button: the hamburger or the sidebar icon. update({ open }) changes it in place, so the bars move.": {
+    "ja": "ナビゲーションを表示 / 非表示にするボタン。ハンバーガーまたはサイドバーのアイコンです。update({ open }) はその場で変更するので、バーが動きます。",
+    "tr": "Gezinmeyi gösterme/gizleme düğmesi: hamburger ya da kenar çubuğu simgesi. update({ open }) onu yerinde değiştirir, böylece çizgiler hareket eder.",
+    "ru": "Кнопка показа и скрытия навигации: гамбургер или значок боковой панели. update({ open }) меняет её на месте, поэтому полоски двигаются.",
+    "zh": "显示/隐藏导航的按钮：汉堡图标或侧边栏图标。update({ open }) 原地更改它，所以横线会移动。",
+    "pt": "O botão de mostrar/ocultar a navegação: o hambúrguer ou o ícone da barra lateral. update({ open }) o altera no lugar, então as barras se movem."
+  },
+  "A short label for a control, with its shortcut as key caps. It wraps the element and describes it (aria-describedby).": {
+    "ja": "コントロールの短いラベル。ショートカットをキーキャップで添えられます。要素を包み、その説明になります（aria-describedby）。",
+    "tr": "Bir denetim için kısa bir etiket; kısayolu tuş başlıkları olarak. Öğeyi sarar ve onu açıklar (aria-describedby).",
+    "ru": "Короткая подпись для элемента управления с его сочетанием клавиш в виде клавиш. Она оборачивает элемент и описывает его (aria-describedby).",
+    "zh": "控件的简短标签，快捷键以键帽形式显示。它包裹该元素并描述它（aria-describedby）。",
+    "pt": "Um rótulo curto para um controle, com o atalho dele em teclas desenhadas. Ele envolve o elemento e o descreve (aria-describedby)."
+  },
+  "Links make navigation (shown here: sections that open and close, the current page marked); onSelect items make a menu of actions; kind: \"tree\" makes rows to pick from, like layers. The arrow keys move between items.": {
+    "ja": "リンクはナビゲーションになります（ここに示したもの。開閉するセクションがあり、現在のページに印が付きます）。onSelect を持つ項目はアクションのメニューになり、kind: \"tree\" はレイヤーのように、選ぶための行になります。矢印キーで項目の間を移動します。",
+    "tr": "Bağlantılar gezinmeyi oluşturur (burada gösterilen: açılıp kapanan bölümler, geçerli sayfa işaretli); onSelect öğeleri bir eylem menüsü oluşturur; kind: \"tree\" ise katmanlar gibi, aralarından seçilecek satırlar oluşturur. Ok tuşları öğeler arasında gezdirir.",
+    "ru": "Ссылки образуют навигацию (показано здесь: разделы, которые открываются и закрываются, текущая страница отмечена); пункты с onSelect образуют меню действий; kind: \"tree\" даёт строки для выбора, как слои. Клавиши со стрелками перемещают между пунктами.",
+    "zh": "链接构成导航（这里展示的就是：可开合的分区，当前页面带有标记）；带 onSelect 的项构成操作菜单；kind: \"tree\" 构成可供选取的行，就像图层那样。方向键在各项之间移动。",
+    "pt": "Links formam a navegação (mostrada aqui: seções que abrem e fecham, a página atual marcada); itens com onSelect formam um menu de ações; kind: \"tree\" forma linhas para escolher, como camadas. As setas do teclado movem entre os itens."
+  },
+  "A card with an optional title and caption.": {
+    "ja": "タイトルとキャプションを任意で付けられるカード。",
+    "tr": "İsteğe bağlı başlığı ve alt yazısı olan bir kart.",
+    "ru": "Карточка с необязательными заголовком и подписью.",
+    "zh": "一张卡片，可选带标题和说明文字。",
+    "pt": "Um cartão com título e legenda opcionais."
+  },
+  "A progress bar. Each click builds a new bar with update().": {
+    "ja": "進捗バー。クリックするたびに、update() で新しいバーを作ります。",
+    "tr": "Bir ilerleme çubuğu. Her tıklama update() ile yeni bir çubuk kurar.",
+    "ru": "Индикатор выполнения. Каждый щелчок создаёт новую полосу через update().",
+    "zh": "进度条。每次点击都用 update() 构建一个新的进度条。",
+    "pt": "Uma barra de progresso. Cada clique constrói uma nova barra com update()."
+  },
+  "Pick one value from a list. Opening, moving and picking change the element in place; picking calls onChange.": {
+    "ja": "リストから 1 つの値を選びます。開く、移動する、選ぶ、のいずれも要素をその場で変更し、選ぶと onChange を呼びます。",
+    "tr": "Bir listeden tek bir değer seçin. Açmak, gezinmek ve seçmek öğeyi yerinde değiştirir; seçmek onChange çağırır.",
+    "ru": "Выбор одного значения из списка. Открытие, перемещение и выбор меняют элемент на месте; выбор вызывает onChange.",
+    "zh": "从列表中选取一个值。打开、移动和选取都原地更改该元素；选取时调用 onChange。",
+    "pt": "Escolha um valor de uma lista. Abrir, mover e escolher alteram o elemento no lugar; escolher chama onChange."
+  },
+  "A data table. A column's render can return text, an element or a component; a sortable column's header sorts it.": {
+    "ja": "データの表。列の render は、テキスト、要素、コンポーネントのいずれも返せます。並べ替えできる列は、見出しで並べ替えます。",
+    "tr": "Bir veri tablosu. Bir sütunun render'ı metin, bir öğe ya da bir bileşen döndürebilir; sıralanabilir bir sütunun başlığı onu sıralar.",
+    "ru": "Таблица данных. render колонки может вернуть текст, элемент или компонент; заголовок сортируемой колонки сортирует её.",
+    "zh": "数据表格。列的 render 可以返回文本、元素或组件；可排序列的表头用来对它排序。",
+    "pt": "Uma tabela de dados. O render de uma coluna pode retornar texto, um elemento ou um componente; o cabeçalho de uma coluna ordenável a ordena."
+  },
+  "A small label in one of six tones. spawn() builds the row they sit in.": {
+    "ja": "6 つのトーンのいずれかで示す小さなラベル。spawn() が、それらを並べる行を作ります。",
+    "tr": "Altı tondan birinde küçük bir etiket. spawn(), içinde durdukları satırı kurar.",
+    "ru": "Небольшая метка в одном из шести тонов. spawn() создаёт ряд, в котором они стоят.",
+    "zh": "一个小标签，使用六种色调之一。spawn() 构建它们所在的那一行。",
+    "pt": "Um rótulo pequeno em um de seis tons. spawn() constrói a fileira em que eles ficam."
+  },
+  "Text in one of the type roles: display, title, body, caption or mono.": {
+    "ja": "タイポグラフィの役割のいずれかで示すテキスト。display、title、body、caption、mono があります。",
+    "tr": "Yazı rollerinden birinde metin: display, title, body, caption veya mono.",
+    "ru": "Текст в одной из типографических ролей: display, title, body, caption или mono.",
+    "zh": "使用某一种文字角色的文本：display、title、body、caption 或 mono。",
+    "pt": "Texto em um dos papéis tipográficos: display, title, body, caption ou mono."
+  },
+  "A heading, <h1> to <h6>.": {
+    "ja": "見出し。<h1> から <h6> まで。",
+    "tr": "Bir başlık, <h1> ile <h6> arası.",
+    "ru": "Заголовок, от <h1> до <h6>.",
+    "zh": "标题，从 <h1> 到 <h6>。",
+    "pt": "Um título, de <h1> a <h6>."
+  },
+  "Same Markup as React": {
+    "ja": "React と同じマークアップ",
+    "tr": "React ile Aynı İşaretleme",
+    "ru": "Та же разметка, что и в React",
+    "zh": "与 React 相同的标记",
+    "pt": "A Mesma Marcação do React"
+  },
+  "Each function makes the same tags, classes, data attributes and text as its React component. So the same CSS styles both, every theme applies the same way, and both can be on one page.": {
+    "ja": "各関数は、対応する React コンポーネントと同じタグ、クラス、data 属性、テキストを作ります。そのため、同じ CSS が両方にスタイルを当て、どのテーマも同じように適用され、両方を 1 つのページに置くこともできます。",
+    "tr": "Her fonksiyon, React bileşeniyle aynı etiketleri, sınıfları, data özniteliklerini ve metni üretir. Böylece aynı CSS ikisini de biçimlendirir, her tema aynı şekilde uygulanır ve ikisi aynı sayfada bulunabilir.",
+    "ru": "Каждая функция создаёт те же теги, классы, data-атрибуты и текст, что и её компонент React. Поэтому один и тот же CSS оформляет оба варианта, каждая тема применяется одинаково, и оба могут быть на одной странице.",
+    "zh": "每个函数生成的标签、类、data 属性和文本都与对应的 React 组件相同。因此同一份 CSS 可以为两者设置样式，每个主题的应用方式相同，两者也可以出现在同一个页面上。",
+    "pt": "Cada função produz as mesmas tags, classes, atributos data e texto que o componente React correspondente. Assim, o mesmo CSS estiliza os dois, todo tema se aplica do mesmo jeito, e os dois podem estar em uma mesma página."
+  },
+  "<1>FullPageModal</1> returns its element for you to mount. React puts it into <2><body></2> itself.": {
+    "ja": "<1>FullPageModal</1> は、マウントしてもらうための要素を返します。React 版は自分で <2><body></2> に入れます。",
+    "tr": "<1>FullPageModal</1>, sizin yerleştirmeniz için öğesini döndürür. React onu <2><body></2> içine kendisi koyar.",
+    "ru": "<1>FullPageModal</1> возвращает свой элемент, чтобы вы его смонтировали. React сам помещает его в <2><body></2>.",
+    "zh": "<1>FullPageModal</1> 返回它的元素，由你来挂载。React 版本会自己把它放进 <2><body></2>。",
+    "pt": "<1>FullPageModal</1> retorna o elemento para você montar. O React o coloca em <2><body></2> por conta própria."
+  },
+  "<1>HistoryList</1> with no steps returns an empty, hidden list, so there is an element to update. React renders nothing.": {
+    "ja": "<1>HistoryList</1> は、ステップがないとき、空の隠れたリストを返すので、更新する要素があります。React 版は何も描画しません。",
+    "tr": "<1>HistoryList</1>, hiç adım yokken boş ve gizli bir liste döndürür; böylece güncellenecek bir öğe olur. React hiçbir şey çizmez.",
+    "ru": "<1>HistoryList</1> без шагов возвращает пустой скрытый список, чтобы было что обновлять. React ничего не отрисовывает.",
+    "zh": "<1>HistoryList</1> 在没有步骤时返回一个空的、隐藏的列表，这样就有一个可以更新的元素。React 版本则什么都不渲染。",
+    "pt": "<1>HistoryList</1> sem etapas retorna uma lista vazia e oculta, para que haja um elemento a atualizar. O React não renderiza nada."
+  },
+  "<1>Menu</1> with <2>kind: 'tree'</2> marks a clicked row active by itself, and <3>Select</3> keeps the value it was given or picked. In React, the app sets <4>activePath</4> and <5>value</5>.": {
+    "ja": "<1>Menu</1> は <2>kind: 'tree'</2> のとき、クリックされた行を自分でアクティブにし、<3>Select</3> は渡された値または選ばれた値を保持します。React では、アプリが <4>activePath</4> と <5>value</5> を設定します。",
+    "tr": "<1>Menu</1>, <2>kind: 'tree'</2> ile tıklanan satırı kendiliğinden etkin olarak işaretler; <3>Select</3> ise verilen ya da seçilen değeri tutar. React'ta <4>activePath</4> ve <5>value</5> değerlerini uygulama ayarlar.",
+    "ru": "<1>Menu</1> с <2>kind: 'tree'</2> сам отмечает строку, по которой щёлкнули, активной, а <3>Select</3> хранит значение, которое ему дали или которое выбрали. В React <4>activePath</4> и <5>value</5> задаёт приложение.",
+    "zh": "<1>Menu</1> 在使用 <2>kind: 'tree'</2> 时会自己把被点击的行标为活动行，<3>Select</3> 会保留给它的值或选取的值。在 React 中，由应用设置 <4>activePath</4> 和 <5>value</5>。",
+    "pt": "<1>Menu</1> com <2>kind: 'tree'</2> marca sozinho como ativa a linha clicada, e <3>Select</3> guarda o valor que recebeu ou que foi escolhido. No React, o aplicativo define <4>activePath</4> e <5>value</5>."
+  },
+  "The API": {
+    "ja": "API",
+    "tr": "API",
+    "ru": "API",
+    "zh": "API",
+    "pt": "A API"
+  },
+  "Also exported: <1>spawn(props)</1>, which builds an element from the same props as Respawn's <2>Spawn</2>, and the theme API from <3>Applying a theme</3> (<4>setTheme</4>, <5>initTheme</5>, <6>currentTheme</6>, <7>themes</7>…).": {
+    "ja": "ほかにエクスポートされているもの：Respawn の <2>Spawn</2> と同じ props から要素を作る <1>spawn(props)</1>、そして<3>テーマの適用</3>にあるテーマ API（<4>setTheme</4>、<5>initTheme</5>、<6>currentTheme</6>、<7>themes</7>…）です。",
+    "tr": "Ayrıca dışa aktarılanlar: Respawn'ın <2>Spawn</2>'ıyla aynı prop'lardan bir öğe kuran <1>spawn(props)</1> ve <3>Tema Uygulama</3> sayfasındaki tema API'si (<4>setTheme</4>, <5>initTheme</5>, <6>currentTheme</6>, <7>themes</7>…).",
+    "ru": "Также экспортируются: <1>spawn(props)</1>, который создаёт элемент из тех же props, что и <2>Spawn</2> в Respawn, и API тем со страницы <3>Применение темы</3> (<4>setTheme</4>, <5>initTheme</5>, <6>currentTheme</6>, <7>themes</7>…).",
+    "zh": "另外还导出：<1>spawn(props)</1>，它用与 Respawn 的 <2>Spawn</2> 相同的 props 构建元素；以及<3>应用主题</3>中的主题 API（<4>setTheme</4>、<5>initTheme</5>、<6>currentTheme</6>、<7>themes</7>…）。",
+    "pt": "Também são exportados: <1>spawn(props)</1>, que constrói um elemento a partir das mesmas props do <2>Spawn</2> do Respawn, e a API de temas de <3>Aplicar um Tema</3> (<4>setTheme</4>, <5>initTheme</5>, <6>currentTheme</6>, <7>themes</7>…)."
+  }
+}

@@ -2,6 +2,7 @@ import React from 'react';
 import { getTheme, setTheme, themeRoles, Button, Menu, Progress, Table, Title } from '@nurvus/ui';
 import { checkTheme, raisedOf, shadeOf } from '../../../tools/contrast.mjs';
 import { CodeBlock } from './ThemeCollection';
+import T, { tx } from '../i18n/T';
 import './ThemePage.scss';
 
 // One shared snippet, so themes compare like for like. [kind, text] pairs;
@@ -33,7 +34,7 @@ const SURFACES = [
 
 function AppMock({ theme }) {
   return (
-    <figure className="tp-mock" aria-label={ `${theme.name} editor preview` }>
+    <figure className="tp-mock" aria-label={ tx(`${theme.name} editor preview`) }>
       <div className="tp-mock-title">
         <span className="tp-dots"><i /><i /><i /></span>
         <span>Button.jsx · { theme.name }</span>
@@ -81,7 +82,7 @@ function SurfaceLegend({ theme }) {
           <span className="tp-chip" style={ { background: `var(--nv-${role})` } } />
           <code>--nv-{ role }</code>
           <span className="tp-hex">{ theme.colors[role] }</span>
-          <span>{ where }</span>
+          <span>{ tx(where) }</span>
         </li>
       )) }
     </ul>
@@ -93,8 +94,8 @@ function ComponentPreview() {
   return (
     <div className="tp-components">
       <div className="tp-col">
-        <Title level={ 3 }>Components in this theme</Title>
-        <Title level={ 5 } type="secondary">Real @nurvus/ui components, reading only --nv-* tokens</Title>
+        <Title level={ 3 }><T>Components in this theme</T></Title>
+        <Title level={ 5 } type="secondary"><T>Real @nurvus/ui components, reading only --nv-* tokens</T></Title>
         <div className="tp-row">
           <Button type="primary" size="small">Primary</Button>
           <Button type="secondary" size="small">Secondary</Button>
@@ -110,7 +111,7 @@ function ComponentPreview() {
       <div className="tp-col">
         <Menu
           kind="tree"
-          label="Sample tree"
+          label={ tx('Sample tree') }
           activePath={ active }
           items={ [{ label: 'Layers' }, { label: 'Timeline' }, { label: 'Presets' }, { label: 'Export' }] }
           onClick={ (e, path) => setActive(path) }
@@ -118,10 +119,10 @@ function ComponentPreview() {
       </div>
       <div className="tp-col tp-wide">
         <Table
-          columns={ [{ title: 'Token', dataKey: 'token' }, { title: 'Used for', dataKey: 'use' }] }
+          columns={ [{ title: tx('Token'), dataKey: 'token' }, { title: tx('Used for'), dataKey: 'use' }] }
           data={ [
-            { id: 1, token: '--nv-surface', use: 'This header row' },
-            { id: 2, token: '--nv-bg', use: 'These rows' },
+            { id: 1, token: '--nv-surface', use: tx('This header row') },
+            { id: 2, token: '--nv-bg', use: tx('These rows') },
           ] }
         />
       </div>
@@ -142,18 +143,18 @@ function TokenTable({ theme }) {
     <div className="dx-table-scroll" data-label="Tokens">
       <table className="tp-tokens">
         <thead>
-          <tr><th>Token</th><th>Value</th><th>What it is for</th><th>Contrast (WCAG)</th></tr>
+          <tr><th>{ tx('Token') }</th><th>{ tx('Value') }</th><th>{ tx('What it is for') }</th><th>{ tx('Contrast (WCAG)') }</th></tr>
         </thead>
         { groups.map((g) => (
           <tbody key={ g.name }>
-            <tr className="tp-group"><th colSpan={ 4 }>{ g.name }</th></tr>
+            <tr className="tp-group"><th colSpan={ 4 }>{ tx(g.name) }</th></tr>
             { g.roles.map((role) => {
               const rows = checks.filter((c) => c.token === role);
               return (
                 <tr key={ role }>
                   <td><code>--nv-{ role }</code></td>
                   <td><span className="tp-chip" style={ { background: theme.colors[role] } } /> <span className="tp-hex">{ theme.colors[role] }</span></td>
-                  <td>{ themeRoles[role].use }</td>
+                  <td>{ tx(themeRoles[role].use) }</td>
                   <td className="tp-contrast">
                     { rows.length ? rows.map((c) => (
                       <div key={ c.against } data-pass={ c.pass }>
@@ -179,29 +180,29 @@ export function ThemePage({ id }) {
     <div className="tp" data-theme={ theme.id }>
       <header className="tp-hero">
         <p className="tp-edition">
-          { theme.mode === 'dark' ? 'Dark theme' : 'Light theme' }
-          <span className="tp-badge">{ theme.status }</span>
-          <span className="tp-badge" data-pass={ !fails }>{ fails ? `${fails} contrast issue${fails > 1 ? 's' : ''}` : 'WCAG AA ✓' }</span>
+          { tx(theme.mode === 'dark' ? 'Dark theme' : 'Light theme') }
+          <span className="tp-badge">{ tx(theme.status) }</span>
+          <span className="tp-badge" data-pass={ !fails }>{ fails ? tx(`${fails} contrast issue${fails > 1 ? 's' : ''}`) : 'WCAG AA ✓' }</span>
         </p>
         <h2 className="tp-name" style={ { color: `var(--nv-${theme.showcase.title})` } }>{ theme.name }</h2>
-        <p className="tp-keywords">{ theme.keywords }</p>
-        <p className="tp-summary">{ theme.summary }</p>
+        <p className="tp-keywords">{ tx(theme.keywords) }</p>
+        <p className="tp-summary">{ tx(theme.summary) }</p>
         <div className="tp-swatches">
           { theme.showcase.swatches.map((role) => <span key={ role } style={ { background: `var(--nv-${role})` } } title={ `${role} ${theme.colors[role]}` } />) }
         </div>
-        <button type="button" className="tp-use" onClick={ () => setTheme(theme.id, { persist: false }) }>Use { theme.name } for the whole site</button>
+        <button type="button" className="tp-use" onClick={ () => setTheme(theme.id, { persist: false }) }><T>Use { theme.name } for the whole site</T></button>
       </header>
 
       <section className="tp-section">
-        <h3>The Idea</h3>
-        <p className="tp-description">{ theme.description }</p>
-        <p><strong>Best for:</strong> { theme.bestFor }</p>
+        <h3><T>The Idea</T></h3>
+        <p className="tp-description">{ tx(theme.description) }</p>
+        <p><strong>{ tx('Best for:') }</strong> { tx(theme.bestFor) }</p>
       </section>
 
       <section className="tp-section">
-        <h3>In Use</h3>
+        <h3><T>In Use</T></h3>
         <AppMock theme={ theme } />
-        <h4>How the Surfaces Stack</h4>
+        <h4><T>How the Surfaces Stack</T></h4>
         <SurfaceLegend theme={ theme } />
       </section>
 
@@ -210,19 +211,19 @@ export function ThemePage({ id }) {
       </section>
 
       <section className="tp-section">
-        <h3>Every token ({ Object.keys(themeRoles).length })</h3>
+        <h3><T>Every token ({ Object.keys(themeRoles).length })</T></h3>
         <TokenTable theme={ theme } />
         { /* A token every theme gets, worked out from the roles above, not picked (the outline Button's fill). */ }
-        <p className="tp-derived">
+        <p className="tp-derived"><T>
           Worked out, not picked: <code>--nv-raised</code> <span className="tp-chip" style={ { background: raisedOf(theme.colors) } } /> <span className="tp-hex">{ raisedOf(theme.colors) }</span>,
           the lighter of <code>--nv-bg</code> and <code>--nv-surface</code>: the color a thing lifted off the page takes (an outline Button).
           And <code>--nv-shade</code> <span className="tp-chip" style={ { background: shadeOf(theme.colors) } } /> <span className="tp-hex">{ shadeOf(theme.colors) }</span>,
           the darker of the two: where a card that fades ends (a Panel with <code>variant=&quot;gradient&quot;</code>).
-        </p>
+        </T></p>
       </section>
 
       <section className="tp-section">
-        <h3>Use It</h3>
+        <h3><T>Use It</T></h3>
         <CodeBlock>{ theme.id === 'apollo-white'
           ? `// Apollo White is the default: it's in the core CSS, nothing to load.
 import { setTheme } from '@nurvus/ui';

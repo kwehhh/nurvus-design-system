@@ -8,11 +8,18 @@ import {
 } from '../lib/themeGen';
 import { formatRatio } from '../lib/contrastLevels';
 import { downloadText, useCopy } from '../lib/fileActions';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
+import { nameEnglish } from '../i18n/pages';
 import './ThemeStudio.scss';
 
 const START = { name: 'Your brand', mode: 'light', brand: '#0D9488' };
 const NEXT_ORDER = Math.max(...themes.map((t) => t.order)) + 1;
 const MUST_BE_HEX = rolesInChecks(themeRoles);
+
+// A value that changes as the reader types (a role, the theme's file name), as an element with no words of its own: the
+// passage round it stays one passage, translated whatever the value is.
+const Value = ({ v }) => <code>{ v }</code>;
 
 // The roles in their roles.json groups: Surfaces, Text, Accent, Status, Code.
 const GROUPS = [];
@@ -52,7 +59,7 @@ function ColorField({ value, onChange, label, allowAlpha = false }) {
   // A fragment: the parent places the picker and the text field.
   return (
     <>
-      <input type="color" className="ts-swatch" value={ solidHex(value).toLowerCase() } onChange={ pick } aria-label={ `${label}: pick a color` } />
+      <input type="color" className="ts-swatch" value={ solidHex(value).toLowerCase() } onChange={ pick } aria-label={ `${label}: ${tx('pick a color')}` } />
       <input
         type="text"
         className="ts-hex"
@@ -60,7 +67,7 @@ function ColorField({ value, onChange, label, allowAlpha = false }) {
         size={ Math.max(8, draft.length) }
         spellCheck={ false }
         autoComplete="off"
-        aria-label={ `${label}: value` }
+        aria-label={ `${label}: ${tx('value')}` }
         aria-invalid={ !valid }
         onFocus={ () => { editing.current = true; } }
         onBlur={ () => { editing.current = false; setDraft(value); } }
@@ -156,8 +163,8 @@ function Preview({ theme }) {
 
 function headline(rows) {
   const fails = rows.filter((r) => !r.pass).length;
-  if (!fails) return `All ${rows.length} checks pass`;
-  return `${fails} ${fails === 1 ? 'check fails' : 'checks fail'}`;
+  if (!fails) return tx(`All ${rows.length} checks pass`);
+  return `${fails} ${tx(fails === 1 ? 'check fails' : 'checks fail')}`;
 }
 
 /** The sales demo: a brand color in, a complete contrast-checked theme out. */
@@ -208,69 +215,69 @@ export default function ThemeStudio() {
   const editedCount = Object.keys(edited).length;
 
   const checkColumns = [
-    { title: 'Color', dataKey: 'token', render: (token, k, row) => <span><code>{ token }</code> on <code>{ row.against }</code></span> },
+    { title: tx('Color'), dataKey: 'token', render: (token, k, row) => <span><T><Value v={ token } /> on <Value v={ row.against } /></T></span> },
     {
-      title: 'Sample',
-      'data-label': 'Sample',
+      title: tx('Sample'),
+      'data-label': tx('Sample'),
       dataKey: 'sample',
       render: (v, k, row) => <span className="ts-sample" style={ { color: solidHex(theme.colors[row.token]), background: solidHex(theme.colors[row.against]) } }>Aa</span>,
     },
-    { title: 'Ratio', 'data-label': 'Ratio', dataKey: 'ratio', render: (ratio, k, row) => <span className="ts-num">{ formatRatio(ratio, row.min) }:1</span> },
-    { title: 'Needs', 'data-label': 'Needs', dataKey: 'min', render: (min) => <span className="ts-num">{ min }:1</span> },
-    { title: 'Result', 'data-label': 'Result', dataKey: 'pass', render: (pass) => <Tag tone={ pass ? 'success' : 'danger' }>{ pass ? 'Pass' : 'Fail' }</Tag> },
+    { title: tx('Ratio'), 'data-label': tx('Ratio'), dataKey: 'ratio', render: (ratio, k, row) => <span className="ts-num">{ formatRatio(ratio, row.min) }:1</span> },
+    { title: tx('Needs'), 'data-label': tx('Needs'), dataKey: 'min', render: (min) => <span className="ts-num">{ min }:1</span> },
+    { title: tx('Result'), 'data-label': tx('Result'), dataKey: 'pass', render: (pass) => <Tag tone={ pass ? 'success' : 'danger' }>{ tx(pass ? 'Pass' : 'Fail') }</Tag> },
   ];
 
   return (
     <div className="dx-page ts">
-      <h1 className="dx-page-title">Theme Studio</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Theme Studio') }</h1>
+      <p className="dx-lede"><T>
         Type your brand color and get a complete NURVUS theme: all { Object.keys(themeRoles).length } colors, with every
         text and control color checked for contrast. Change any color, then copy the theme file.
-      </p>
+      </T></p>
 
-      <section className="ts-inputs" aria-label="Your brand">
+      <section className="ts-inputs" aria-label={ tx('Your brand') }>
         <label className="ts-field">
-          <span>Theme name</span>
+          <span><T>Theme name</T></span>
           <input type="text" className="ts-input" value={ name } onChange={ (e) => setName(e.target.value) } />
         </label>
         <fieldset className="ts-field ts-mode">
-          <legend>Mode</legend>
+          <legend><T>Mode</T></legend>
           <div className="ts-seg">
             { ['light', 'dark'].map((m) => (
               <label key={ m } data-checked={ mode === m }>
                 <input type="radio" name="ts-mode" value={ m } checked={ mode === m } onChange={ () => changeMode(m) } />
-                { m === 'light' ? 'Light' : 'Dark' }
+                { tx(m === 'light' ? 'Light' : 'Dark') }
               </label>
             )) }
           </div>
         </fieldset>
         <div className="ts-field ts-brand">
-          <span>Brand color</span>
+          <span><T>Brand color</T></span>
           <span className="ts-color">
-            <ColorField value={ brand } onChange={ changeBrand } label="Brand color" />
+            <ColorField value={ brand } onChange={ changeBrand } label={ tx('Brand color') } />
           </span>
         </div>
         <label className="ts-field">
-          <span>Or start from a theme</span>
+          <span><T>Or start from a theme</T></span>
           <select className="ts-input" value={ source } onChange={ (e) => loadTheme(e.target.value) }>
-            <option value="">Choose a theme</option>
+            <option value="">{ tx('Choose a theme') }</option>
             { themes.map((t) => <option key={ t.id } value={ t.id }>{ t.name } ({ t.mode })</option>) }
           </select>
         </label>
       </section>
-      <p className="ts-note">
+      <p className="ts-note"><T>
         Changing the brand color or the mode makes all { Object.keys(themeRoles).length } colors again, and replaces any you changed by hand.
-      </p>
+      </T></p>
 
       <div className="ts-grid">
-        <section className="ts-roles" aria-label="Colors">
+        <section className="ts-roles" aria-label={ tx('Colors') }>
           <h2 className="ts-h2">
-            Colors
-            { editedCount > 0 && <Tag tone="accent">{ editedCount } changed by hand</Tag> }
+            <T>Colors</T>
+            { editedCount > 0 && <Tag tone="accent">{ editedCount } { tx('changed by hand') }</Tag> }
           </h2>
-          { GROUPS.map((g) => (
+          { GROUPS.map((g) => (nameEnglish(tx(g.name), g.name), // the heading keeps its English address
             <div key={ g.name } className="ts-group">
-              <h3>{ g.name }</h3>
+              <h3>{ tx(g.name) }</h3>
               <ul>
                 { g.roles.map((role) => (
                   <li key={ role } className="ts-role" data-role={ role } data-fail={ failing.has(role) } data-long={ String(colors[role]).length > 7 }>
@@ -282,9 +289,9 @@ export default function ThemeStudio() {
                     />
                     <span className="ts-role-head">
                       <code>{ role }</code>
-                      { failing.has(role) && <Tag tone="danger">Fails</Tag> }
+                      { failing.has(role) && <Tag tone="danger">{ tx('Fails') }</Tag> }
                     </span>
-                    <span className="ts-role-use">{ themeRoles[role].use }</span>
+                    <span className="ts-role-use">{ tx(themeRoles[role].use) }</span>
                   </li>
                 )) }
               </ul>
@@ -292,10 +299,10 @@ export default function ThemeStudio() {
           )) }
         </section>
 
-        <section className="ts-side" aria-label="Preview">
+        <section className="ts-side" aria-label={ tx('Preview') }>
           <div className="ts-sticky">
             <h2 className="ts-h2">
-              Preview
+              <T>Preview</T>
               <Tag tone={ allPass ? 'success' : 'danger' } className="ts-headline-tag">{ headline(rows) }</Tag>
             </h2>
             <Preview theme={ theme } />
@@ -304,16 +311,16 @@ export default function ThemeStudio() {
       </div>
 
       <section className="ts-section">
-        <h2 className="ts-h2">Contrast</h2>
+        <h2 className="ts-h2"><T>Contrast</T></h2>
         <p className="ts-headline" data-pass={ allPass }>{ headline(rows) }</p>
-        <p className="ts-p">
+        <p className="ts-p"><T>
           Each pair below is a check from the theme rules: text needs 4.5:1, control edges and button fills 3:1.
           The numbers come from the same code the package build uses.
-        </p>
+        </T></p>
         { !allPass && (
           <p className="ts-fix">
-            <Button type="primary" size="small" onClick={ fix }>Fix Failing Colors</Button>
-            <span>Makes each failing color lighter or darker until it passes. Its hue stays the same.</span>
+            <Button type="primary" size="small" onClick={ fix }>{ tx('Fix Failing Colors') }</Button>
+            <span><T>Makes each failing color lighter or darker until it passes. Its hue stays the same.</T></span>
           </p>
         ) }
         <div className="ts-scroll">
@@ -322,27 +329,27 @@ export default function ThemeStudio() {
       </section>
 
       <section className="ts-section">
-        <h2 className="ts-h2">Export</h2>
-        <p className="ts-p">
-          The theme file, in the same shape as the ones the package ships. File name <code>{ theme.id }.json</code>.
+        <h2 className="ts-h2"><T>Export</T></h2>
+        <p className="ts-p"><T>
+          The theme file, in the same shape as the ones the package ships. File name <Value v={ `${theme.id}.json` } />.
           Edit the keywords, summary, description and best-for lines before you add it.
-        </p>
+        </T></p>
         <div className="ts-actions">
-          <Button type="primary" size="small" className="ts-copy-json" onClick={ () => copyJson(json) }>{ jsonLabel }</Button>
-          <Button type="secondary" size="small" className="ts-download-json" onClick={ () => downloadText(`${theme.id}.json`, json, 'application/json') }>Download JSON</Button>
+          <Button type="primary" size="small" className="ts-copy-json" onClick={ () => copyJson(json) }>{ tx(jsonLabel) }</Button>
+          <Button type="secondary" size="small" className="ts-download-json" onClick={ () => downloadText(`${theme.id}.json`, json, 'application/json') }>{ tx('Download JSON') }</Button>
         </div>
         <Example owner="Guide" code={ json } mode="static" lang="text" />
-        <p className="ts-p">The same colors as CSS, for an app that doesn't use the package's build.</p>
+        <p className="ts-p"><T>The same colors as CSS, for an app that doesn't use the package's build.</T></p>
         <div className="ts-actions">
-          <Button type="primary" size="small" className="ts-copy-css" onClick={ () => copyCss(css) }>{ cssLabel }</Button>
-          <Button type="secondary" size="small" className="ts-download-css" onClick={ () => downloadText(`${theme.id}.css`, css, 'text/css') }>Download CSS</Button>
+          <Button type="primary" size="small" className="ts-copy-css" onClick={ () => copyCss(css) }>{ tx(cssLabel) }</Button>
+          <Button type="secondary" size="small" className="ts-download-css" onClick={ () => downloadText(`${theme.id}.css`, css, 'text/css') }>{ tx('Download CSS') }</Button>
         </div>
         <Example owner="Guide" code={ css } mode="static" lang="text" />
         <Panel className="ts-add" padding="small">
-          <Text as="p" variant="caption">
-            <strong>Add it to the package:</strong> put <code>{ theme.id }.json</code> in <code>src/themes/</code>, list it
+          <Text as="p" variant="caption"><T>
+            <strong>Add it to the package:</strong> put <Value v={ `${theme.id}.json` } /> in <code>src/themes/</code>, list it
             in <code>src/themes/index.ts</code>, then run <code>npm run build:tokens</code>.
-          </Text>
+          </T></Text>
         </Panel>
       </section>
     </div>

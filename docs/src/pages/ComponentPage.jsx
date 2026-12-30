@@ -82,6 +82,8 @@ export default function ComponentPage({ component }) {
       <PageBar name={ component.name } />
       <PageLanguage.Provider value>
       <h1 className="dx-page-title">{ component.name }</h1>
+      { /* A part's own light line (its .md's tagline), in English in every language: a play on its name does not translate. */ }
+      { component.tagline && <p className="dx-tagline" lang="en">{ component.tagline }</p> }
       { lede && <div className="dx-prose dx-lede" dangerouslySetInnerHTML={ { __html: blockMarkdown(lede) } } /> }
       <AlsoCalled name={ component.name } keywords={ component.keywords } />
 

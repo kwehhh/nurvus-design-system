@@ -7,6 +7,9 @@ import tagScss from '../../../src/components/Tag/Tag.scss?raw';
 import tagMd from '../../../src/components/Tag/Tag.md?raw';
 import CodeEditor from '../examples/CodeEditor';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
+import { nameEnglish } from '../i18n/pages';
 import './AddComponent.scss';
 
 // Each file in a component folder, and the part of its page it becomes.
@@ -81,12 +84,12 @@ const NOTE_COLUMN = 30;
 
 function FileTree() {
   return (
-    <pre className="ac-tree" aria-label="Files for a new component">
+    <pre className="ac-tree" aria-label={ tx('Files for a new component') }>
       { TREE.map(([branch, name, kind, note], i) => (
         // Keyed by row: two files are both index.ts (React warned of a duplicate key).
         <React.Fragment key={ `${i}-${name}` }>
           { branch }<span className={ kind }>{ name }</span>
-          { note && <>{ ' '.repeat(Math.max(2, NOTE_COLUMN - branch.length - name.length)) }<span className="ac-note">{ note }</span></> }
+          { note && <>{ ' '.repeat(Math.max(2, NOTE_COLUMN - branch.length - name.length)) }<span className="ac-note">{ tx(note) }</span></> }
           { i < TREE.length - 1 && '\n' }
         </React.Fragment>
       )) }
@@ -96,63 +99,65 @@ function FileTree() {
 
 /** How to add a component: the files, what each becomes, and a real one (Tag). */
 export default function AddComponent() {
+  // A heading with code in it keeps its English address in every language (as T does for a heading of plain words).
+  nameEnglish(tx('<1>src/index.ts</1> and <2>src/css.ts</2> (the lines)').replace(/<\/?\d+>/g, ''), 'src/index.ts and src/css.ts (the lines)');
   return (
     <div className="dx-page ac">
-      <h1 className="dx-page-title">Add a Component</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Add a Component') }</h1>
+      <p className="dx-lede"><T>
         A component is one folder with three files, plus a few lines elsewhere. This site finds the folder on its own: the
         API table comes from the code, and the examples come from a Markdown file. <a href={ href('Components', 'Tag') }>Tag</a> was added exactly this way,
         so it is the example below.
-      </p>
+      </T></p>
 
       <div className="ac-visual">
-        <Panel title="The Files" padding="small">
+        <Panel title={ tx('The Files') } padding="small">
           <FileTree />
         </Panel>
-        <Panel title="What Each Part Becomes" padding="small">
+        <Panel title={ tx('What Each Part Becomes') } padding="small">
           <ul className="ac-map">
             { MAP.map((m) => (
               <li key={ m.from }>
                 <Tag tone={ m.file.endsWith('.md') ? 'success' : m.file.endsWith('.scss') ? 'warning' : m.file.includes('index') ? 'info' : 'accent' }>{ m.file }</Tag>
-                <span className="ac-from">{ m.from }</span>
+                <span className="ac-from">{ tx(m.from) }</span>
                 <span className="ac-arrow" aria-hidden="true">→</span>
-                <span className="ac-to">{ m.to }</span>
+                <span className="ac-to">{ tx(m.to) }</span>
               </li>
             )) }
           </ul>
         </Panel>
       </div>
 
-      <h2 className="ac-h2">Steps</h2>
+      <h2 className="ac-h2"><T>Steps</T></h2>
       <ol className="ac-steps">
         { STEPS.map((s) => (
           <li key={ s.title }>
-            <h3>{ s.title }</h3>
-            <p>{ s.body }</p>
+            <h3><T>{ s.title }</T></h3>
+            <p><T>{ s.body }</T></p>
           </li>
         )) }
       </ol>
 
-      <h2 className="ac-h2">The Real Files: Tag</h2>
-      <p className="dx-lede">Read straight from the repository when this site is built.</p>
+      <h2 className="ac-h2"><T>The Real Files: Tag</T></h2>
+      <p className="dx-lede"><T>Read straight from the repository when this site is built.</T></p>
       <h3 className="ac-file"><code>src/components/Tag/Tag.tsx</code></h3>
       <div className="dx-example"><CodeEditor value={ tagTsx } readOnly label="Tag.tsx" /></div>
       <h3 className="ac-file"><code>src/components/Tag/Tag.scss</code></h3>
       <div className="dx-example"><CodeEditor value={ tagScss } readOnly lang="text" label="Tag.scss" /></div>
       <h3 className="ac-file"><code>src/components/Tag/Tag.md</code></h3>
       <div className="dx-example"><CodeEditor value={ tagMd } readOnly lang="text" label="Tag.md" /></div>
-      <h3 className="ac-file"><code>src/index.ts</code> and <code>src/css.ts</code> (the lines)</h3>
-      <div className="dx-example"><CodeEditor value={ "// src/index.ts\nexport { default as Tag } from './components/Tag/Tag';\nexport type { TagProps, TagTone } from './components/Tag/Tag';\n\n// src/css.ts\nimport './components/Tag/Tag.scss';" } readOnly label="index.ts and css.ts lines" /></div>
+      <h3 className="ac-file"><T><code>src/index.ts</code> and <code>src/css.ts</code> (the lines)</T></h3>
+      <div className="dx-example"><CodeEditor value={ "// src/index.ts\nexport { default as Tag } from './components/Tag/Tag';\nexport type { TagProps, TagTone } from './components/Tag/Tag';\n\n// src/css.ts\nimport './components/Tag/Tag.scss';" } readOnly label={ tx('index.ts and css.ts lines') } /></div>
       <h3 className="ac-file"><code>src/respawn/Tag.ts</code></h3>
       <div className="dx-example"><CodeEditor value={ tagRespawn } readOnly label="respawn/Tag.ts" /></div>
 
-      <h2 className="ac-h2">Before You Push</h2>
+      <h2 className="ac-h2"><T>Before You Push</T></h2>
       <ul className="ac-checklist">
-        <li>Every prop has a type in its props interface and a one-line comment, and <code>npm run typecheck</code> passes.</li>
-        <li>The React and Respawn versions draw the same markup, and both are exported.</li>
-        <li>No hex colors in the <code>.scss</code>: theme roles only. Check it in a light and a dark theme.</li>
-        <li>The first example is the overview: every type, icons, sizes and states in one compact example. Then one example per variant, so each shows up on the page.</li>
-        <li><code>npm run build</code> passes. It also re-checks every theme's contrast.</li>
+        <li><T>Every prop has a type in its props interface and a one-line comment, and <code>npm run typecheck</code> passes.</T></li>
+        <li><T>The React and Respawn versions draw the same markup, and both are exported.</T></li>
+        <li><T>No hex colors in the <code>.scss</code>: theme roles only. Check it in a light and a dark theme.</T></li>
+        <li><T>The first example is the overview: every type, icons, sizes and states in one compact example. Then one example per variant, so each shows up on the page.</T></li>
+        <li><T><code>npm run build</code> passes. It also re-checks every theme's contrast.</T></li>
       </ul>
     </div>
   );

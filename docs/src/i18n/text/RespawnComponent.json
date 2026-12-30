@@ -1,0 +1,45 @@
+{
+  "@page": "Respawn/*",
+  "Returns a <1/>.": {
+    "ja": "<1/> を返します。",
+    "tr": "<1/> döndürür.",
+    "ru": "Возвращает <1/>.",
+    "zh": "返回 <1/>。",
+    "pt": "Retorna <1/>."
+  },
+  "Returns a DOM element.": {
+    "ja": "DOM 要素を返します。",
+    "tr": "Bir DOM öğesi döndürür.",
+    "ru": "Возвращает элемент DOM.",
+    "zh": "返回一个 DOM 元素。",
+    "pt": "Retorna um elemento DOM."
+  },
+  "update(changes) rebuilds it with the changes and swaps it in place.": {
+    "ja": "update(changes) は、変更を加えて作り直し、その場で入れ替えます。",
+    "tr": "update(changes) onu değişikliklerle yeniden kurar ve yerinde değiştirir.",
+    "ru": "update(changes) пересобирает его с изменениями и заменяет на месте.",
+    "zh": "update(changes) 会带着这些更改重建它，并原地替换。",
+    "pt": "update(changes) o reconstrói com as mudanças e faz a troca no lugar."
+  },
+  "The props are the same as in React: the <1>React page</1> has the full table, and every example there is in Respawn too: choose Respawn in the bar at the top of that page, and every example's code and preview switch.": {
+    "ja": "props は React と同じです。完全な表は <1>React のページ</1>にあり、そこにある例はどれも Respawn でも見られます。そのページ上部のバーで Respawn を選ぶと、すべての例のコードとプレビューが切り替わります。",
+    "tr": "Prop'lar React'takiyle aynıdır: tam tablo <1>React sayfasında</1> yer alır ve oradaki her örnek Respawn'da da vardır: o sayfanın üstündeki çubukta Respawn'ı seçin, her örneğin kodu ve önizlemesi değişir.",
+    "ru": "Props те же, что и в React: полная таблица есть на <1>странице React</1>, и каждый пример оттуда есть и для Respawn: выберите Respawn на панели вверху той страницы, и код и предпросмотр каждого примера переключатся.",
+    "zh": "props 与 React 中的相同：<1>React 页面</1>上有完整的表格，那里的每个示例也都有 Respawn 版本：在该页面顶部的栏中选择 Respawn，每个示例的代码和预览都会随之切换。",
+    "pt": "As props são as mesmas do React: a <1>página do React</1> tem a tabela completa, e todo exemplo de lá também existe em Respawn: escolha Respawn na barra no topo daquela página, e o código e a prévia de cada exemplo mudam."
+  },
+  "No live demo yet.": {
+    "ja": "ライブデモはまだありません。",
+    "tr": "Henüz canlı demo yok.",
+    "ru": "Живого демо пока нет.",
+    "zh": "暂无实时演示。",
+    "pt": "Ainda não há demonstração ao vivo."
+  },
+  "How Respawn versions work, and how to install them: <1>Respawn</1>.": {
+    "ja": "Respawn 版の仕組みとインストール方法：<1>Respawn</1>。",
+    "tr": "Respawn sürümlerinin nasıl çalıştığı ve nasıl kurulduğu: <1>Respawn</1>.",
+    "ru": "Как устроены версии для Respawn и как их установить: <1>Respawn</1>.",
+    "zh": "Respawn 版本如何工作，以及如何安装：<1>Respawn</1>。",
+    "pt": "Como as versões Respawn funcionam, e como instalá-las: <1>Respawn</1>."
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "@page": "Guides/React",
+  "React": {
+    "ja": "React",
+    "tr": "React",
+    "ru": "React",
+    "zh": "React",
+    "pt": "React"
+  },
+  "Every NURVUS UI component is a React component: React 16.8 to 19, typed, styled and themed as soon as you import it. Want them without React? The same components, with the same props and markup, are in <1>Respawn</1>.": {
+    "ja": "NURVUS UI のコンポーネントはすべて React コンポーネントです。React 16.8 から 19 に対応し、型が付き、インポートした時点でスタイルとテーマが適用されます。React なしで使いたい場合は、同じ props とマークアップを持つ同じコンポーネントが <1>Respawn</1> にあります。",
+    "tr": "Her NURVUS UI bileşeni bir React bileşenidir: React 16.8 - 19, tip tanımlı; içe aktardığınız anda stili ve teması hazırdır. React olmadan mı kullanmak istiyorsunuz? Aynı bileşenler, aynı prop'lar ve aynı işaretlemeyle <1>Respawn</1> içinde.",
+    "ru": "Каждый компонент NURVUS UI — это компонент React: React с 16.8 по 19, с типами, со стилями и темой сразу после импорта. Нужны они без React? Те же компоненты с теми же пропсами и разметкой есть в <1>Respawn</1>.",
+    "zh": "NURVUS UI 的每个组件都是 React 组件：支持 React 16.8 到 19，带类型，一导入就有样式和主题。想不用 React？同样的组件，同样的 props 和标记，都在 <1>Respawn</1> 里。",
+    "pt": "Todo componente do NURVUS UI é um componente React: React 16.8 a 19, tipado, estilizado e com tema assim que você o importa. Quer usá-los sem React? Os mesmos componentes, com as mesmas props e a mesma marcação, estão no <1>Respawn</1>."
+  },
+  "Install": {
+    "ja": "インストール",
+    "tr": "Kurulum",
+    "ru": "Установка",
+    "zh": "安装",
+    "pt": "Instalar"
+  },
+  "Render a Component": {
+    "ja": "コンポーネントを表示する",
+    "tr": "Bir Bileşeni Görüntüleme",
+    "ru": "Вывод компонента",
+    "zh": "渲染一个组件",
+    "pt": "Renderizar um Componente"
+  },
+  "Import what you need from <1>@nurvus/ui</1>. The styles come with the components: the first import adds the core CSS and the default theme (Apollo White) to the page, once. There is nothing else to set up. A production build keeps only the components you import: <2>Bundle Size</2>.": {
+    "ja": "必要なものを <1>@nurvus/ui</1> からインポートします。スタイルはコンポーネントに付いてきます。最初のインポートで、コア CSS とデフォルトのテーマ（Apollo White）が一度だけページに追加されます。ほかに設定するものはありません。本番ビルドには、インポートしたコンポーネントだけが残ります：<2>バンドルサイズ</2>。",
+    "tr": "İhtiyacınız olanı <1>@nurvus/ui</1> içinden içe aktarın. Stiller bileşenlerle birlikte gelir: ilk içe aktarma, çekirdek CSS'i ve varsayılan temayı (Apollo White) sayfaya bir kez ekler. Kurulacak başka bir şey yoktur. Üretim derlemesi yalnızca içe aktardığınız bileşenleri tutar: <2>Paket Boyutu</2>.",
+    "ru": "Импортируйте то, что нужно, из <1>@nurvus/ui</1>. Стили приходят вместе с компонентами: первый импорт один раз добавляет на страницу основной CSS и тему по умолчанию (Apollo White). Больше ничего настраивать не нужно. В продакшен-сборке остаются только импортированные компоненты: <2>Размер бандла</2>.",
+    "zh": "从 <1>@nurvus/ui</1> 导入你需要的内容。样式随组件一起来：第一次导入会把核心 CSS 和默认主题（Apollo White）加到页面上，只加一次。无需其他设置。生产构建只保留你导入的组件：<2>包体积</2>。",
+    "pt": "Importe o que precisar de <1>@nurvus/ui</1>. Os estilos vêm com os componentes: a primeira importação adiciona à página o CSS principal e o tema padrão (Apollo White), uma única vez. Não há mais nada a configurar. Um build de produção mantém apenas os componentes que você importa: <2>Tamanho do Pacote</2>."
+  },
+  "Your State, Their Looks": {
+    "ja": "状態はあなたのもの、見た目はコンポーネントのもの",
+    "tr": "Durum Sizin, Görünüm Onların",
+    "ru": "Состояние ваше, внешний вид — их",
+    "zh": "状态归你，外观归它们",
+    "pt": "O Estado é Seu, a Aparência é Deles"
+  },
+  "The components keep no app data of their own: you pass the value (<1>value</1>, <2>current</2>, <3>percent</3>) and they call you back when someone changes it (<4>onChange</4>, <5>onNavigate</5>, <6>onClick</6>). Keep it in <7>useState</7>, a store or the address bar.": {
+    "ja": "コンポーネントはアプリのデータを自分では持ちません。値（<1>value</1>、<2>current</2>、<3>percent</3>）を渡すと、誰かが変更したときに呼び返します（<4>onChange</4>、<5>onNavigate</5>、<6>onClick</6>）。値は <7>useState</7>、ストア、またはアドレスバーに保持してください。",
+    "tr": "Bileşenler kendi başlarına uygulama verisi tutmaz: değeri siz verirsiniz (<1>value</1>, <2>current</2>, <3>percent</3>), biri onu değiştirdiğinde de sizi geri çağırırlar (<4>onChange</4>, <5>onNavigate</5>, <6>onClick</6>). Değeri <7>useState</7> içinde, bir store'da ya da adres çubuğunda tutun.",
+    "ru": "Компоненты не хранят данных приложения: вы передаёте значение (<1>value</1>, <2>current</2>, <3>percent</3>), а они вызывают вас, когда кто-то его меняет (<4>onChange</4>, <5>onNavigate</5>, <6>onClick</6>). Храните его в <7>useState</7>, в хранилище или в адресной строке.",
+    "zh": "组件自己不保存应用数据：你传入值（<1>value</1>、<2>current</2>、<3>percent</3>），有人改动时它们回调你（<4>onChange</4>、<5>onNavigate</5>、<6>onClick</6>）。把值放在 <7>useState</7>、状态库或地址栏里。",
+    "pt": "Os componentes não guardam dados do app: você passa o valor (<1>value</1>, <2>current</2>, <3>percent</3>) e eles chamam você de volta quando alguém o altera (<4>onChange</4>, <5>onNavigate</5>, <6>onClick</6>). Guarde-o em <7>useState</7>, em uma store ou na barra de endereço."
+  },
+  "Themes": {
+    "ja": "テーマ",
+    "tr": "Temalar",
+    "ru": "Темы",
+    "zh": "主题",
+    "pt": "Temas"
+  },
+  "Apollo White needs nothing. For another theme, import its file and call <1>setTheme</1>. Every color in every component is a theme token, so the whole app changes at once. <2>Applying a theme</2> covers the default, a theme menu, no flash on reload and nesting.": {
+    "ja": "Apollo White には何も必要ありません。ほかのテーマを使うには、そのファイルをインポートして <1>setTheme</1> を呼びます。すべてのコンポーネントのすべての色はテーマトークンなので、アプリ全体が一度に変わります。<2>テーマの適用</2>では、デフォルト、テーマメニュー、再読み込み時にちらつかせない方法、入れ子について説明しています。",
+    "tr": "Apollo White için hiçbir şey gerekmez. Başka bir tema için dosyasını içe aktarın ve <1>setTheme</1> çağırın. Her bileşendeki her renk bir tema token'ıdır, bu yüzden uygulamanın tamamı bir anda değişir. <2>Tema Uygulama</2> sayfası varsayılanı, tema menüsünü, yeniden yüklemede titremeyi önlemeyi ve iç içe kullanımı anlatır.",
+    "ru": "Для Apollo White ничего не нужно. Для другой темы импортируйте её файл и вызовите <1>setTheme</1>. Каждый цвет в каждом компоненте — это токен темы, поэтому всё приложение меняется сразу. В разделе <2>Применение темы</2> описаны тема по умолчанию, меню тем, перезагрузка без мигания и вложенность.",
+    "zh": "Apollo White 什么都不需要。要用其他主题，导入它的文件并调用 <1>setTheme</1>。每个组件里的每种颜色都是主题令牌，所以整个应用会一起变化。<2>应用主题</2>讲解了默认主题、主题菜单、重新加载时不闪烁以及嵌套。",
+    "pt": "O Apollo White não precisa de nada. Para outro tema, importe o arquivo dele e chame <1>setTheme</1>. Toda cor de todo componente é um token de tema, então o app inteiro muda de uma vez. <2>Aplicar um Tema</2> cobre o padrão, um menu de temas, recarregar sem piscar e o aninhamento."
+  },
+  "TypeScript": {
+    "ja": "TypeScript",
+    "tr": "TypeScript",
+    "ru": "TypeScript",
+    "zh": "TypeScript",
+    "pt": "TypeScript"
+  },
+  "Types ship with the package: each component's props (<1>ButtonProps</1>, <2>SelectProps</2>…) and the names it takes, like <3>IconName</3>, so an editor lists them and catches typos.": {
+    "ja": "型はパッケージに同梱されています。各コンポーネントの props（<1>ButtonProps</1>、<2>SelectProps</2>…）と、<3>IconName</3> のようにコンポーネントが受け取る名前の型があるので、エディターが候補を表示し、タイプミスを見つけます。",
+    "tr": "Tipler paketle birlikte gelir: her bileşenin prop'ları (<1>ButtonProps</1>, <2>SelectProps</2>…) ve <3>IconName</3> gibi aldığı adlar; böylece editör bunları listeler ve yazım hatalarını yakalar.",
+    "ru": "Типы поставляются вместе с пакетом: пропсы каждого компонента (<1>ButtonProps</1>, <2>SelectProps</2>…) и имена, которые он принимает, например <3>IconName</3>, так что редактор подсказывает их и ловит опечатки.",
+    "zh": "类型随包一起发布：每个组件的 props（<1>ButtonProps</1>、<2>SelectProps</2>…）以及它接受的名称，例如 <3>IconName</3>，所以编辑器会列出它们并发现拼写错误。",
+    "pt": "Os tipos vêm com o pacote: as props de cada componente (<1>ButtonProps</1>, <2>SelectProps</2>…) e os nomes que ele aceita, como <3>IconName</3>, para que o editor os liste e pegue erros de digitação."
+  },
+  "What Every Component Takes": {
+    "ja": "すべてのコンポーネントが受け取るもの",
+    "tr": "Her Bileşenin Aldıkları",
+    "ru": "Что принимает каждый компонент",
+    "zh": "每个组件都接受的内容",
+    "pt": "O Que Todo Componente Aceita"
+  },
+  "<1><2>className</2></1>, put before the component's own classes, so your styles can build on them: <3>class=\"save-button button nurvus\"</3>.": {
+    "ja": "<1><2>className</2></1> は、コンポーネント自身のクラスの前に置かれるので、あなたのスタイルをその上に重ねられます：<3>class=\"save-button button nurvus\"</3>。",
+    "tr": "<1><2>className</2></1>, bileşenin kendi sınıflarından önce konur; böylece stilleriniz onların üzerine kurulabilir: <3>class=\"save-button button nurvus\"</3>.",
+    "ru": "<1><2>className</2></1> ставится перед собственными классами компонента, чтобы ваши стили могли на них опираться: <3>class=\"save-button button nurvus\"</3>.",
+    "zh": "<1><2>className</2></1> 放在组件自身的类之前，这样你的样式可以在它们的基础上扩展：<3>class=\"save-button button nurvus\"</3>。",
+    "pt": "<1><2>className</2></1>, colocada antes das classes do próprio componente, para que seus estilos possam partir delas: <3>class=\"save-button button nurvus\"</3>."
+  },
+  "<1>Any other attribute</1> (<2>id</2>, <3>style</3>, <4>aria-*</4>, <5>data-*</5>, event handlers) goes on the component's outer element.": {
+    "ja": "<1>そのほかの属性</1>（<2>id</2>、<3>style</3>、<4>aria-*</4>、<5>data-*</5>、イベントハンドラー）は、コンポーネントの外側の要素に付きます。",
+    "tr": "<1>Diğer tüm öznitelikler</1> (<2>id</2>, <3>style</3>, <4>aria-*</4>, <5>data-*</5>, olay işleyicileri) bileşenin dış öğesine gider.",
+    "ru": "<1>Любой другой атрибут</1> (<2>id</2>, <3>style</3>, <4>aria-*</4>, <5>data-*</5>, обработчики событий) попадает на внешний элемент компонента.",
+    "zh": "<1>其他任何属性</1>（<2>id</2>、<3>style</3>、<4>aria-*</4>、<5>data-*</5>、事件处理函数）都会加到组件的外层元素上。",
+    "pt": "<1>Qualquer outro atributo</1> (<2>id</2>, <3>style</3>, <4>aria-*</4>, <5>data-*</5>, manipuladores de eventos) vai para o elemento externo do componente."
+  },
+  "<1>A ref</1>: Button passes yours to its <2><button></2>.": {
+    "ja": "<1>ref</1>：Button は渡された ref を自身の <2><button></2> に渡します。",
+    "tr": "<1>Bir ref</1>: Button sizinkini kendi <2><button></2> öğesine iletir.",
+    "ru": "<1>Ref</1>: Button передаёт ваш ref своему <2><button></2>.",
+    "zh": "<1>ref</1>：Button 会把你的 ref 传给它的 <2><button></2>。",
+    "pt": "<1>Uma ref</1>: o Button passa a sua para o <2><button></2> dele."
+  },
+  "Versions": {
+    "ja": "バージョン",
+    "tr": "Sürümler",
+    "ru": "Версии",
+    "zh": "版本",
+    "pt": "Versões"
+  },
+  "<1>React 16.8, 17, 18 and 19</1>, tested on 16.14, 18.3 and 19.3.": {
+    "ja": "<1>React 16.8、17、18、19</1>。16.14、18.3、19.3 でテストしています。",
+    "tr": "<1>React 16.8, 17, 18 ve 19</1>; 16.14, 18.3 ve 19.3 üzerinde test edildi.",
+    "ru": "<1>React 16.8, 17, 18 и 19</1>, протестировано на 16.14, 18.3 и 19.3.",
+    "zh": "<1>React 16.8、17、18 和 19</1>，在 16.14、18.3 和 19.3 上测试过。",
+    "pt": "<1>React 16.8, 17, 18 e 19</1>, testado em 16.14, 18.3 e 19.3."
+  },
+  "Hooks inside, no class components to extend, nothing that needs a provider around your app.": {
+    "ja": "内部はフックで、継承するクラスコンポーネントはなく、アプリを包むプロバイダーが必要なものもありません。",
+    "tr": "İçeride hook'lar var; genişletilecek sınıf bileşeni yok, uygulamanızın çevresinde bir provider gerektiren hiçbir şey yok.",
+    "ru": "Внутри хуки, нет классовых компонентов, которые нужно расширять, и ничего, что требует провайдера вокруг приложения.",
+    "zh": "内部使用 Hooks，没有需要继承的类组件，也没有任何东西需要在应用外面包一层 provider。",
+    "pt": "Hooks por dentro, nenhum componente de classe para estender, nada que precise de um provider em volta do seu app."
+  },
+  "Server rendering (Next.js, Remix) isn't tested yet: see <1>Compatibility</1>.": {
+    "ja": "サーバーレンダリング（Next.js、Remix）はまだテストしていません。<1>互換性</1>をご覧ください。",
+    "tr": "Sunucu tarafında işleme (Next.js, Remix) henüz test edilmedi: bkz. <1>Uyumluluk</1>.",
+    "ru": "Серверный рендеринг (Next.js, Remix) пока не протестирован: см. <1>Совместимость</1>.",
+    "zh": "服务端渲染（Next.js、Remix）尚未测试：见<1>兼容性</1>。",
+    "pt": "A renderização no servidor (Next.js, Remix) ainda não foi testada: veja <1>Compatibilidade</1>."
+  },
+  "Next": {
+    "ja": "次へ",
+    "tr": "Sonraki Adımlar",
+    "ru": "Что дальше",
+    "zh": "下一步",
+    "pt": "Próximos Passos"
+  },
+  "<1>Components</1>: every component, live examples you can edit, and its props.": {
+    "ja": "<1>コンポーネント</1>：すべてのコンポーネント、編集できるライブの例、そしてその props。",
+    "tr": "<1>Bileşenler</1>: her bileşen, düzenleyebileceğiniz canlı örnekler ve prop'ları.",
+    "ru": "<1>Компоненты</1>: каждый компонент, живые примеры, которые можно редактировать, и его пропсы.",
+    "zh": "<1>组件</1>：每个组件、可以编辑的实时示例，以及它的 props。",
+    "pt": "<1>Componentes</1>: cada componente, exemplos ao vivo que você pode editar e as props dele."
+  },
+  "<1>Icons</1>, <2>Spacing</2> and <3>Typography</3>: the parts they are made of.": {
+    "ja": "<1>アイコン</1>、<2>スペーシング</2>、<3>タイポグラフィ</3>：コンポーネントを形作っている要素です。",
+    "tr": "<1>Simgeler</1>, <2>Boşluklar</2> ve <3>Tipografi</3>: bileşenlerin yapıldığı parçalar.",
+    "ru": "<1>Иконки</1>, <2>Отступы</2> и <3>Типографика</3>: то, из чего они сделаны.",
+    "zh": "<1>图标</1>、<2>间距</2>和<3>字体排印</3>：组成它们的各个部分。",
+    "pt": "<1>Ícones</1>, <2>Espaçamento</2> e <3>Tipografia</3>: as partes de que eles são feitos."
+  }
+}

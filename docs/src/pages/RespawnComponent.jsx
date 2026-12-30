@@ -6,12 +6,16 @@ import AlsoCalled from '../components/AlsoCalled';
 import { DEMOS, Demo, RETURNS, NOTES } from './RespawnGuide';
 import { href } from '../router';
 import { splitLede, inlineMarkdown } from '../examples/markdown';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 
 /**
  * One component's Respawn version: the component first, as on its React page: its name, one line, its live
  * demo; then what it returns and how it updates.
  */
+// What it returns, as one part of its sentence: the sentence is then the same passage for every component.
+const Returned = ({ name }) => <code>{ RETURNS[name] }</code>;
+
 export default function RespawnComponent({ component }) {
   const { name, description } = component;
   const demo = DEMOS.find((d) => d.name === name);
@@ -28,12 +32,12 @@ export default function RespawnComponent({ component }) {
       { rest && <p className="gd-p">{ rest }</p> }
       <Example owner="Guide" code={ `import { ${name} } from '@nurvus/ui/respawn';\n\nconst el = ${name}({ /* the same props as in React */ });\ndocument.getElementById('app').append(el);` } mode="static" />
       <p className="gd-p">
-        Returns a { RETURNS[name] ? <code>{ RETURNS[name] }</code> : 'DOM element' }. { NOTES[name] || 'update(changes) rebuilds it with the changes and swaps it in place.' }
-        {' '}The props are the same as in React: the <a href={ href('Components', name) }>React page</a> has the full table,
-        and every example there is in Respawn too: choose Respawn in the bar at the top of that page, and every example&apos;s code and preview switch.
+        { RETURNS[name] ? <T>Returns a <Returned name={ name } />.</T> : <T>Returns a DOM element.</T> } { tx(NOTES[name] || 'update(changes) rebuilds it with the changes and swaps it in place.') }
+        {' '}<T>The props are the same as in React: the <a href={ href('Components', name) }>React page</a> has the full table,
+        and every example there is in Respawn too: choose Respawn in the bar at the top of that page, and every example&apos;s code and preview switch.</T>
       </p>
-      { !demo && <p className="gd-note">No live demo yet.</p> }
-      <p className="gd-note">How Respawn versions work, and how to install them: <a href={ href('Respawn') }>Respawn</a>.</p>
+      { !demo && <p className="gd-note"><T>No live demo yet.</T></p> }
+      <p className="gd-note"><T>How Respawn versions work, and how to install them: <a href={ href('Respawn') }>Respawn</a>.</T></p>
     </div>
   );
 }

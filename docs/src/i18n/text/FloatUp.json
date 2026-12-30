@@ -1,0 +1,262 @@
+{
+  "@page": "Patterns/Float up",
+  "Content comes into view by rising 28px into place as it fades in, once. For a page's sections as they are scrolled to, and for a view's content when a tab changes: it says “this is new” without making anyone wait for it.": {
+    "ja": "コンテンツは、フェードインしながら 28px 上がって所定の位置に収まることで、一度だけ現れます。スクロールして到達したページのセクションや、タブが切り替わったときのビューの中身に使います。誰も待たせることなく、「これは新しい」と伝えます。",
+    "tr": "İçerik, belirirken 28px yükselip yerine oturarak, bir kez, görünüme girer. Bir sayfanın kaydırılarak ulaşılan bölümleri ve bir sekme değiştiğinde görünümün içeriği içindir: kimseyi bekletmeden “bu yeni” der.",
+    "ru": "Содержимое появляется в поле зрения, поднимаясь на 28px на своё место и плавно проявляясь, один раз. Для разделов страницы, когда до них прокручивают, и для содержимого вида при смене вкладки: оно говорит «это новое», никого не заставляя ждать.",
+    "zh": "内容通过上升 28px 落到位并淡入的方式进入视野，只此一次。用于滚动到的页面分区，以及切换标签时视图的内容：它在说“这是新的”，却不让任何人等待。",
+    "pt": "O conteúdo entra em cena subindo 28px até o seu lugar enquanto aparece, uma única vez. Para as seções de uma página quando a rolagem chega a elas, e para o conteúdo de uma visão quando uma aba muda: ele diz “isto é novo” sem fazer ninguém esperar."
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "Change the view. The cards that arrive together follow one another 0.08s apart.": {
+    "ja": "ビューを切り替えてください。同時に現れるカードは、0.08s ずつ間をあけて続きます。",
+    "tr": "Görünümü değiştirin. Birlikte gelen kartlar 0,08s arayla birbirini izler.",
+    "ru": "Смените вид. Карточки, которые появляются вместе, следуют друг за другом с интервалом 0,08s.",
+    "zh": "切换视图。同时到达的卡片相隔 0.08s 依次出现。",
+    "pt": "Mude a visão. Os cartões que chegam juntos seguem um ao outro com 0,08s de intervalo."
+  },
+  "The Rules": {
+    "ja": "ルール",
+    "tr": "Kurallar",
+    "ru": "Правила",
+    "zh": "规则",
+    "pt": "As Regras"
+  },
+  "<1>Once.</1> A part floats up the first time it comes into view, and never again while it is on the page. Scrolling back up finds everything where it was.": {
+    "ja": "<1>一度だけ。</1>部品が浮き上がるのは最初に表示領域に入ったときで、ページ上にある間は二度と浮き上がりません。上へスクロールして戻ると、すべてが元の場所にあります。",
+    "tr": "<1>Bir kez.</1> Bir parça, görünüme ilk girdiğinde yukarı süzülür ve sayfada olduğu sürece bir daha asla. Yukarı geri kaydırıldığında her şey olduğu yerdedir.",
+    "ru": "<1>Один раз.</1> Элемент всплывает, когда впервые попадает в поле зрения, и больше никогда, пока он на странице. При прокрутке обратно вверх всё оказывается там, где было.",
+    "zh": "<1>只一次。</1>部件在第一次进入视野时上浮，只要它还在页面上就不会再来一次。向上滚动回去，一切都在原处。",
+    "pt": "<1>Uma vez.</1> Uma peça sobe flutuando na primeira vez em que entra na área visível, e nunca mais enquanto estiver na página. Ao rolar de volta para cima, tudo está onde estava."
+  },
+  "<1>Only what is new.</1> A tab's content, a section scrolled to. Never the bar, the menu or anything that was already there.": {
+    "ja": "<1>新しいものだけ。</1>タブの中身、スクロールして到達したセクションです。バーやメニューなど、すでにそこにあったものには決して使いません。",
+    "tr": "<1>Yalnızca yeni olan.</1> Bir sekmenin içeriği, kaydırılarak ulaşılan bir bölüm. Asla çubuk, menü ya da zaten orada olan bir şey değil.",
+    "ru": "<1>Только новое.</1> Содержимое вкладки, раздел, до которого прокрутили. Никогда не панель, не меню и не что-либо, что уже было на месте.",
+    "zh": "<1>只用于新出现的内容。</1>标签的内容、滚动到的分区。绝不用于栏、菜单或任何原本就在那里的东西。",
+    "pt": "<1>Só o que é novo.</1> O conteúdo de uma aba, uma seção à qual a rolagem chegou. Nunca a barra, o menu ou qualquer coisa que já estava lá."
+  },
+  "<1>A short queue.</1> Parts that arrive together are 0.08s apart, and the fourth and later go with the third: the last is 0.24s behind the first, however many there are.": {
+    "ja": "<1>短い列。</1>同時に現れる部品は 0.08s ずつ間をあけ、4 番目以降は 3 番目と一緒に動きます。いくつあっても、最後のものは最初のものから 0.24s 遅れるだけです。",
+    "tr": "<1>Kısa bir kuyruk.</1> Birlikte gelen parçalar 0,08s arayla gelir; dördüncü ve sonrakiler üçüncüyle birlikte gider: kaç tane olursa olsun, sonuncu ilkinin 0,24s gerisindedir.",
+    "ru": "<1>Короткая очередь.</1> Элементы, которые появляются вместе, идут с интервалом 0,08s, а четвёртый и последующие идут вместе с третьим: последний отстаёт от первого на 0,24s, сколько бы их ни было.",
+    "zh": "<1>队列要短。</1>同时到达的部件相隔 0.08s，第四个及之后的与第三个一起出现：无论有多少个，最后一个只比第一个晚 0.24s。",
+    "pt": "<1>Uma fila curta.</1> As peças que chegam juntas ficam a 0,08s uma da outra, e a quarta e as seguintes vão com a terceira: a última fica 0,24s atrás da primeira, não importa quantas sejam."
+  },
+  "<1>Nothing can be pressed late.</1> A part is in its place for the pointer and the keyboard from the start; only what is drawn moves.": {
+    "ja": "<1>押せるようになるのが遅れるものはありません。</1>部品は、ポインターとキーボードにとっては最初から所定の位置にあります。動くのは描かれている見た目だけです。",
+    "tr": "<1>Hiçbir şeye geç basılmaz.</1> Bir parça, işaretçi ve klavye için baştan beri yerindedir; yalnızca çizilen şey hareket eder.",
+    "ru": "<1>Ничто не становится нажимаемым с опозданием.</1> Для указателя и клавиатуры элемент находится на своём месте с самого начала; движется только то, что нарисовано.",
+    "zh": "<1>没有任何东西会晚一步才能按。</1>对指针和键盘来说，部件从一开始就在它的位置上；移动的只是绘制出来的样子。",
+    "pt": "<1>Nada fica para ser pressionado com atraso.</1> Uma peça está no seu lugar para o ponteiro e o teclado desde o início; só o que é desenhado se move."
+  },
+  "<1>Not for what people wait on.</1> A list that is loading shows a <2>skeleton</2>; what replaces it fades in, in place.": {
+    "ja": "<1>待たせているものには使いません。</1>読み込み中のリストは<2>スケルトン</2>を表示し、それに置き換わるものはその場でフェードインします。",
+    "tr": "<1>İnsanların beklediği şeyler için değil.</1> Yüklenmekte olan bir liste bir <2>iskelet</2> gösterir; onun yerini alan şey, yerinde belirir.",
+    "ru": "<1>Не для того, чего люди ждут.</1> Список, который загружается, показывает <2>скелетон</2>; то, что его заменяет, проявляется на месте.",
+    "zh": "<1>不用于人们正在等待的内容。</1>正在加载的列表显示<2>骨架屏</2>；替换它的内容在原位淡入。",
+    "pt": "<1>Não é para o que as pessoas estão esperando.</1> Uma lista que está carregando mostra um <2>esqueleto</2>; o que o substitui aparece no lugar."
+  },
+  "Measurements": {
+    "ja": "寸法",
+    "tr": "Ölçüler",
+    "ru": "Размеры",
+    "zh": "尺寸",
+    "pt": "Medidas"
+  },
+  "Part": {
+    "ja": "部分",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部分",
+    "pt": "Parte"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por quê"
+  },
+  "Rise": {
+    "ja": "上昇",
+    "tr": "Yükselme",
+    "ru": "Подъём",
+    "zh": "上升",
+    "pt": "Subida"
+  },
+  "28px": {
+    "ja": "28px",
+    "tr": "28px",
+    "ru": "28px",
+    "zh": "28px",
+    "pt": "28px"
+  },
+  "Far enough to see, near enough that nothing crosses its neighbor.": {
+    "ja": "見えるだけの距離があり、隣のものを横切らないだけの近さです。",
+    "tr": "Görülecek kadar uzak, hiçbir şey komşusunun üzerinden geçmeyecek kadar yakın.",
+    "ru": "Достаточно далеко, чтобы заметить, и достаточно близко, чтобы ничто не пересекало соседа.",
+    "zh": "远到足以看见，近到不会越过相邻的内容。",
+    "pt": "Longe o bastante para se ver, perto o bastante para nada cruzar o vizinho."
+  },
+  "Time": {
+    "ja": "時間",
+    "tr": "Süre",
+    "ru": "Время",
+    "zh": "时间",
+    "pt": "Tempo"
+  },
+  "0.7s": {
+    "ja": "0.7s",
+    "tr": "0,7s",
+    "ru": "0,7s",
+    "zh": "0.7s",
+    "pt": "0,7s"
+  },
+  "Most of the way is covered in the first 0.25s; the rest is the settle.": {
+    "ja": "道のりの大半は最初の 0.25s で進み、残りは収まる時間です。",
+    "tr": "Yolun çoğu ilk 0,25s içinde alınır; kalanı yerine oturmadır.",
+    "ru": "Большая часть пути проходится за первые 0,25s; остальное — завершение.",
+    "zh": "大部分路程在前 0.25s 内走完；其余是落定。",
+    "pt": "A maior parte do caminho é percorrida nos primeiros 0,25s; o resto é o assentar."
+  },
+  "Rise curve": {
+    "ja": "上昇のカーブ",
+    "tr": "Yükselme eğrisi",
+    "ru": "Кривая подъёма",
+    "zh": "上升曲线",
+    "pt": "Curva da subida"
+  },
+  "cubic-bezier(0.22, 1, 0.36, 1)": {
+    "ja": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "tr": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "ru": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "zh": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "pt": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  "Fast at first, a long settle: it floats, it does not slide.": {
+    "ja": "最初は速く、長くかけて収まります。滑るのではなく、浮かびます。",
+    "tr": "Başta hızlı, uzun bir oturma: süzülür, kaymaz.",
+    "ru": "Сначала быстро, затем долгое завершение: оно всплывает, а не скользит.",
+    "zh": "起初很快，落定很长：它是浮上来的，不是滑进来的。",
+    "pt": "Rápida no começo, um longo assentar: ela flutua, não desliza."
+  },
+  "Fade curve": {
+    "ja": "フェードのカーブ",
+    "tr": "Solma eğrisi",
+    "ru": "Кривая проявления",
+    "zh": "淡入曲线",
+    "pt": "Curva do esmaecimento"
+  },
+  "ease": {
+    "ja": "ease",
+    "tr": "ease",
+    "ru": "ease",
+    "zh": "ease",
+    "pt": "ease"
+  },
+  "Even, so the words can be read before the rise has ended.": {
+    "ja": "均等なので、上昇が終わる前に文字を読めます。",
+    "tr": "Eşit hızda; böylece sözcükler yükselme bitmeden okunabilir.",
+    "ru": "Равномерная, чтобы слова можно было прочитать до конца подъёма.",
+    "zh": "匀速，这样在上升结束之前就能读到文字。",
+    "pt": "Uniforme, para que as palavras possam ser lidas antes de a subida terminar."
+  },
+  "Apart": {
+    "ja": "間隔",
+    "tr": "Ara",
+    "ru": "Интервал",
+    "zh": "间隔",
+    "pt": "Intervalo"
+  },
+  "0.08s, up to 3 steps": {
+    "ja": "0.08s、最大 3 段階",
+    "tr": "0,08s, en çok 3 adım",
+    "ru": "0,08s, до 3 шагов",
+    "zh": "0.08s，最多 3 步",
+    "pt": "0,08s, até 3 passos"
+  },
+  "A queue people see, never one they wait in.": {
+    "ja": "目に見える列であって、待たされる列ではありません。",
+    "tr": "İnsanların gördüğü bir kuyruk, asla içinde bekledikleri değil.",
+    "ru": "Очередь, которую люди видят, но в которой никогда не ждут.",
+    "zh": "人们看得见的队列，而不是要在里面等的队列。",
+    "pt": "Uma fila que as pessoas veem, nunca uma em que esperam."
+  },
+  "In view": {
+    "ja": "表示領域内",
+    "tr": "Görünümde",
+    "ru": "В поле зрения",
+    "zh": "进入视野",
+    "pt": "À vista"
+  },
+  "18% of it, 8% clear of the bottom edge": {
+    "ja": "全体の 18% が、下端から 8% 離れて見えたとき",
+    "tr": "%18 kadarı, alt kenardan %8 içeride",
+    "ru": "18% элемента, с отступом 8% от нижнего края",
+    "zh": "它的 18%，且离底边 8%",
+    "pt": "18% dela, a 8% da borda inferior"
+  },
+  "It starts when it can be seen, not at the very edge of the window.": {
+    "ja": "ウィンドウのぎりぎりの端ではなく、目に見えるようになったときに始まります。",
+    "tr": "Pencerenin tam kenarında değil, görülebildiğinde başlar.",
+    "ru": "Начинается, когда его можно увидеть, а не у самого края окна.",
+    "zh": "它在能被看到时开始，而不是在窗口的最边缘。",
+    "pt": "Começa quando pode ser vista, não bem na borda da janela."
+  },
+  "Screen Readers and Motion": {
+    "ja": "スクリーンリーダーとモーション",
+    "tr": "Ekran Okuyucular ve Hareket",
+    "ru": "Программы чтения с экрана и анимация",
+    "zh": "屏幕阅读器与动效",
+    "pt": "Leitores de Tela e Movimento"
+  },
+  "<1>Reduced motion:</1> nothing is hidden and nothing moves. Everything is simply there.": {
+    "ja": "<1>モーションを減らす設定：</1>何も隠されず、何も動きません。すべてが最初からそこにあります。",
+    "tr": "<1>Azaltılmış hareket:</1> hiçbir şey gizlenmez ve hiçbir şey hareket etmez. Her şey doğrudan oradadır.",
+    "ru": "<1>Уменьшенное движение:</1> ничего не скрывается и ничего не движется. Всё просто находится на месте.",
+    "zh": "<1>减少动态效果：</1>没有任何东西被隐藏，也没有任何东西移动。一切都直接在那里。",
+    "pt": "<1>Movimento reduzido:</1> nada fica escondido e nada se move. Tudo simplesmente está lá."
+  },
+  "<1>Screen readers</1> read the content from the start: it is on the page, only see-through for a moment.": {
+    "ja": "<1>スクリーンリーダー</1>は最初からコンテンツを読み上げます。コンテンツはページ上にあり、一瞬だけ透明になっているにすぎません。",
+    "tr": "<1>Ekran okuyucular</1> içeriği baştan okur: içerik sayfadadır, yalnızca bir an için saydamdır.",
+    "ru": "<1>Программы чтения с экрана</1> читают содержимое с самого начала: оно на странице, просто на мгновение прозрачно.",
+    "zh": "<1>屏幕阅读器</1>从一开始就读取内容：它就在页面上，只是暂时透明。",
+    "pt": "<1>Leitores de tela</1> leem o conteúdo desde o início: ele está na página, apenas transparente por um instante."
+  },
+  "<1>Without scripts</1> nothing is ever hidden: the script adds the class that hides, so it can always show.": {
+    "ja": "<1>スクリプトがなければ</1>、何も隠されることはありません。隠すためのクラスを付けるのはスクリプトなので、いつでも表示できます。",
+    "tr": "<1>Betikler olmadan</1> hiçbir şey asla gizlenmez: gizleyen sınıfı betik ekler, bu yüzden içerik her zaman görünebilir.",
+    "ru": "<1>Без скриптов</1> ничего никогда не скрывается: класс, который скрывает, добавляет скрипт, поэтому содержимое всегда может показаться.",
+    "zh": "<1>没有脚本时</1>不会有任何东西被隐藏：负责隐藏的类是脚本加上的，所以内容总能显示。",
+    "pt": "<1>Sem scripts</1> nada jamais fica escondido: é o script que adiciona a classe que esconde, então o conteúdo sempre pode aparecer."
+  },
+  "How to Build It": {
+    "ja": "作り方",
+    "tr": "Nasıl Yapılır",
+    "ru": "Как это сделать",
+    "zh": "如何实现",
+    "pt": "Como Construir"
+  },
+  "React: <1>useFloatUp({ children: true, key: tab })</1> gives a ref for the list; each direct child floats up, and again when <2>key</2> changes. Respawn, or any page: <3>floatUp(elements)</3>, which returns a function that stops it. Both add the class <4>nurvus-float-up</4> and take it off again once the part has landed.": {
+    "ja": "React：<1>useFloatUp({ children: true, key: tab })</1> がリスト用の ref を返します。直接の子がそれぞれ浮き上がり、<2>key</2> が変わるともう一度浮き上がります。Respawn や任意のページ：<3>floatUp(elements)</3> を使います。これは停止するための関数を返します。どちらもクラス <4>nurvus-float-up</4> を付け、部品が着地したら外します。",
+    "tr": "React: <1>useFloatUp({ children: true, key: tab })</1> liste için bir ref verir; her doğrudan alt öğe yukarı süzülür, <2>key</2> değiştiğinde de yeniden. Respawn ya da herhangi bir sayfa: <3>floatUp(elements)</3>; bu, onu durduran bir işlev döndürür. İkisi de <4>nurvus-float-up</4> sınıfını ekler ve parça yerine indiğinde yeniden kaldırır.",
+    "ru": "React: <1>useFloatUp({ children: true, key: tab })</1> даёт ref для списка; каждый прямой дочерний элемент всплывает, и снова, когда меняется <2>key</2>. Respawn или любая страница: <3>floatUp(elements)</3>, которая возвращает функцию, останавливающую его. Оба добавляют класс <4>nurvus-float-up</4> и снимают его, как только элемент встал на место.",
+    "zh": "React：<1>useFloatUp({ children: true, key: tab })</1> 给出列表用的 ref；每个直接子元素都会上浮，<2>key</2> 改变时再来一次。Respawn 或任何页面：<3>floatUp(elements)</3>，它返回一个用来停止的函数。两者都会加上类 <4>nurvus-float-up</4>，并在部件落定后再去掉。",
+    "pt": "React: <1>useFloatUp({ children: true, key: tab })</1> devolve um ref para a lista; cada filho direto sobe flutuando, e de novo quando <2>key</2> muda. Respawn, ou qualquer página: <3>floatUp(elements)</3>, que retorna uma função que o interrompe. Os dois adicionam a classe <4>nurvus-float-up</4> e a removem assim que a peça pousa."
+  }
+}

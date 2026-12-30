@@ -1,0 +1,1039 @@
+{
+  "@page": "Foundations/Brand",
+  "NURVUS in one paragraph": {
+    "ja": "NURVUS を一段落で",
+    "tr": "Tek paragrafta NURVUS",
+    "ru": "NURVUS в одном абзаце",
+    "zh": "一段话介绍 NURVUS",
+    "pt": "NURVUS em um parágrafo"
+  },
+  "In the mark": {
+    "ja": "マークの中で",
+    "tr": "Amblemde",
+    "ru": "В знаке",
+    "zh": "图形标中",
+    "pt": "No símbolo"
+  },
+  "It stands for": {
+    "ja": "表すもの",
+    "tr": "Anlamı",
+    "ru": "Что означает",
+    "zh": "所代表的含义",
+    "pt": "O que representa"
+  },
+  "A circle": {
+    "ja": "円",
+    "tr": "Bir daire",
+    "ru": "Круг",
+    "zh": "一个圆",
+    "pt": "Um círculo"
+  },
+  "An interconnected ecosystem: nothing in it stands alone.": {
+    "ja": "互いにつながったエコシステム。その中に単独で存在するものはありません。",
+    "tr": "Birbirine bağlı bir ekosistem: içindeki hiçbir şey tek başına durmaz.",
+    "ru": "Взаимосвязанная экосистема: ничто в ней не существует само по себе.",
+    "zh": "一个相互连接的生态系统：其中没有任何东西是孤立的。",
+    "pt": "Um ecossistema interligado: nada nele existe sozinho."
+  },
+  "Separate segments": {
+    "ja": "分かれたセグメント",
+    "tr": "Ayrı parçalar",
+    "ru": "Отдельные сегменты",
+    "zh": "分开的片段",
+    "pt": "Segmentos separados"
+  },
+  "Independent, reusable components. Each works on its own; together they make the whole.": {
+    "ja": "独立した、再利用できるコンポーネント。それぞれが単独で機能し、合わさって全体を作ります。",
+    "tr": "Bağımsız, yeniden kullanılabilir bileşenler. Her biri kendi başına çalışır; birlikte bütünü oluştururlar.",
+    "ru": "Независимые, переиспользуемые компоненты. Каждый работает сам по себе; вместе они образуют целое.",
+    "zh": "独立、可复用的组件。每个都能独自工作；合在一起构成整体。",
+    "pt": "Componentes independentes e reutilizáveis. Cada um funciona por conta própria; juntos formam o todo."
+  },
+  "A whirlpool": {
+    "ja": "渦",
+    "tr": "Bir girdap",
+    "ru": "Водоворот",
+    "zh": "一个漩涡",
+    "pt": "Um redemoinho"
+  },
+  "Energy, motion and continuous evolution.": {
+    "ja": "エネルギー、動き、そして絶え間ない進化。",
+    "tr": "Enerji, hareket ve sürekli evrim.",
+    "ru": "Энергия, движение и непрерывная эволюция.",
+    "zh": "能量、运动与持续的演进。",
+    "pt": "Energia, movimento e evolução contínua."
+  },
+  "Organic curves": {
+    "ja": "有機的な曲線",
+    "tr": "Organik eğriler",
+    "ru": "Органичные кривые",
+    "zh": "有机的曲线",
+    "pt": "Curvas orgânicas"
+  },
+  "Creativity, adaptability and imagination.": {
+    "ja": "創造性、適応力、想像力。",
+    "tr": "Yaratıcılık, uyum yeteneği ve hayal gücü.",
+    "ru": "Творчество, гибкость и воображение.",
+    "zh": "创造力、适应力与想象力。",
+    "pt": "Criatividade, adaptabilidade e imaginação."
+  },
+  "Two exact rings": {
+    "ja": "2 つの正確なリング",
+    "tr": "İki kesin halka",
+    "ru": "Два точных кольца",
+    "zh": "两个精确的圆环",
+    "pt": "Dois anéis exatos"
+  },
+  "Architecture, engineering and structure: the free curves follow two concentric rings.": {
+    "ja": "アーキテクチャ、エンジニアリング、構造。自由な曲線は 2 つの同心のリングに沿っています。",
+    "tr": "Mimari, mühendislik ve yapı: serbest eğriler eşmerkezli iki halkayı izler.",
+    "ru": "Архитектура, инженерия и структура: свободные кривые следуют двум концентрическим кольцам.",
+    "zh": "架构、工程与结构：自由的曲线沿着两个同心圆环展开。",
+    "pt": "Arquitetura, engenharia e estrutura: as curvas livres seguem dois anéis concêntricos."
+  },
+  "An open center": {
+    "ja": "開いた中心",
+    "tr": "Açık bir merkez",
+    "ru": "Открытый центр",
+    "zh": "开放的中心",
+    "pt": "Um centro aberto"
+  },
+  "Possibility: room to explore, to add and to grow.": {
+    "ja": "可能性。探求し、加え、成長するための余地です。",
+    "tr": "Olasılık: keşfetmek, eklemek ve büyümek için yer.",
+    "ru": "Возможность: простор, чтобы исследовать, добавлять и расти.",
+    "zh": "可能性：留有探索、添加和成长的空间。",
+    "pt": "Possibilidade: espaço para explorar, acrescentar e crescer."
+  },
+  "Asymmetry": {
+    "ja": "非対称",
+    "tr": "Asimetri",
+    "ru": "Асимметрия",
+    "zh": "不对称",
+    "pt": "Assimetria"
+  },
+  "Personality inside an organized system.": {
+    "ja": "整理されたシステムの中にある個性。",
+    "tr": "Düzenli bir sistemin içinde kişilik.",
+    "ru": "Индивидуальность внутри упорядоченной системы.",
+    "zh": "有序系统中的个性。",
+    "pt": "Personalidade dentro de um sistema organizado."
+  },
+  "The wordmark": {
+    "ja": "ワードマーク",
+    "tr": "Yazı logosu",
+    "ru": "Словесный знак",
+    "zh": "字标",
+    "pt": "O logotipo"
+  },
+  "Precision and confidence: wide, calm capitals that stay still while the mark moves.": {
+    "ja": "精密さと自信。幅広で落ち着いた大文字は、マークが動いている間も静止しています。",
+    "tr": "Kesinlik ve güven: amblem hareket ederken yerinde duran geniş, sakin büyük harfler.",
+    "ru": "Точность и уверенность: широкие, спокойные прописные буквы, которые остаются неподвижными, пока знак движется.",
+    "zh": "精确与自信：宽阔而沉稳的大写字母，在图形标运动时保持静止。",
+    "pt": "Precisão e confiança: maiúsculas largas e calmas que ficam paradas enquanto o símbolo se move."
+  },
+  "Indigo": {
+    "ja": "インディゴ",
+    "tr": "Çivit mavisi",
+    "ru": "Индиго",
+    "zh": "靛蓝",
+    "pt": "Índigo"
+  },
+  "Engineering, intelligence and technical depth. Most of the ring settles into it.": {
+    "ja": "エンジニアリング、知性、技術的な深さ。リングの大部分はこの色に落ち着きます。",
+    "tr": "Mühendislik, zekâ ve teknik derinlik. Halkanın büyük kısmı bu renge oturur.",
+    "ru": "Инженерия, интеллект и техническая глубина. Большая часть кольца приходит к этому цвету.",
+    "zh": "工程、智慧与技术深度。圆环的大部分最终落在这个颜色上。",
+    "pt": "Engenharia, inteligência e profundidade técnica. A maior parte do anel se assenta nela."
+  },
+  "Electric blue": {
+    "ja": "エレクトリックブルー",
+    "tr": "Elektrik mavisi",
+    "ru": "Электрик",
+    "zh": "电光蓝",
+    "pt": "Azul elétrico"
+  },
+  "Technology, precision and reliability.": {
+    "ja": "テクノロジー、精密さ、信頼性。",
+    "tr": "Teknoloji, kesinlik ve güvenilirlik.",
+    "ru": "Технология, точность и надёжность.",
+    "zh": "技术、精确与可靠。",
+    "pt": "Tecnologia, precisão e confiabilidade."
+  },
+  "Turquoise": {
+    "ja": "ターコイズ",
+    "tr": "Turkuaz",
+    "ru": "Бирюзовый",
+    "zh": "青绿色",
+    "pt": "Turquesa"
+  },
+  "Adaptability, connection and life: the fresh edge of the currents.": {
+    "ja": "適応力、つながり、生命。流れの鮮やかな縁です。",
+    "tr": "Uyum yeteneği, bağlantı ve yaşam: akıntıların taze kenarı.",
+    "ru": "Гибкость, связь и жизнь: свежий край потоков.",
+    "zh": "适应力、连接与生命：水流清新的边缘。",
+    "pt": "Adaptabilidade, conexão e vida: a borda fresca das correntes."
+  },
+  "Violet": {
+    "ja": "バイオレット",
+    "tr": "Mor",
+    "ru": "Фиолетовый",
+    "zh": "紫罗兰",
+    "pt": "Violeta"
+  },
+  "Imagination, curiosity and experimentation.": {
+    "ja": "想像力、好奇心、実験。",
+    "tr": "Hayal gücü, merak ve deney.",
+    "ru": "Воображение, любопытство и эксперимент.",
+    "zh": "想象力、好奇心与实验。",
+    "pt": "Imaginação, curiosidade e experimentação."
+  },
+  "Pink": {
+    "ja": "ピンク",
+    "tr": "Pembe",
+    "ru": "Розовый",
+    "zh": "粉色",
+    "pt": "Rosa"
+  },
+  "Personality, expression and creative energy.": {
+    "ja": "個性、表現、創造的なエネルギー。",
+    "tr": "Kişilik, ifade ve yaratıcı enerji.",
+    "ru": "Индивидуальность, выразительность и творческая энергия.",
+    "zh": "个性、表达与创造的能量。",
+    "pt": "Personalidade, expressão e energia criativa."
+  },
+  "Deep navy": {
+    "ja": "ディープネイビー",
+    "tr": "Koyu lacivert",
+    "ru": "Тёмно-синий",
+    "zh": "深海军蓝",
+    "pt": "Azul-marinho profundo"
+  },
+  "Focus, depth and the unknown: the space the mark turns in, and the wordmark on light backgrounds.": {
+    "ja": "集中、深さ、そして未知。マークが回る空間であり、明るい背景でのワードマークの色です。",
+    "tr": "Odak, derinlik ve bilinmeyen: amblemin içinde döndüğü boşluk ve açık zeminlerdeki yazı logosu.",
+    "ru": "Сосредоточенность, глубина и неизвестное: пространство, в котором вращается знак, и словесный знак на светлом фоне.",
+    "zh": "专注、深度与未知：图形标在其中旋转的空间，以及浅色背景上的字标。",
+    "pt": "Foco, profundidade e o desconhecido: o espaço em que o símbolo gira, e o logotipo sobre fundos claros."
+  },
+  "Human by design": {
+    "ja": "設計から人間のために",
+    "tr": "Tasarımıyla insani",
+    "ru": "Человечность в основе дизайна",
+    "zh": "以人为本的设计",
+    "pt": "Humano por design"
+  },
+  "Interfaces are for people first: easy to read, easy to reach, calm to use.": {
+    "ja": "インターフェースはまず人のためのものです。読みやすく、手が届きやすく、落ち着いて使えること。",
+    "tr": "Arayüzler önce insanlar içindir: okuması kolay, ulaşması kolay, kullanması sakin.",
+    "ru": "Интерфейсы — прежде всего для людей: легко читать, легко дотянуться, спокойно пользоваться.",
+    "zh": "界面首先是为人服务的：易读、易触及、用起来从容。",
+    "pt": "As interfaces são, antes de tudo, para as pessoas: fáceis de ler, fáceis de alcançar, tranquilas de usar."
+  },
+  "Intelligent by architecture": {
+    "ja": "アーキテクチャから知的に",
+    "tr": "Mimarisiyle akıllı",
+    "ru": "Интеллект в основе архитектуры",
+    "zh": "以架构成就智能",
+    "pt": "Inteligente por arquitetura"
+  },
+  "Complexity made manageable: a predictable structure that people and AI agents can build on.": {
+    "ja": "複雑さを扱いやすく。人も AI エージェントもその上に構築できる、予測可能な構造です。",
+    "tr": "Yönetilebilir hâle gelmiş karmaşıklık: insanların ve yapay zekâ ajanlarının üzerine inşa edebileceği öngörülebilir bir yapı.",
+    "ru": "Сложность, с которой можно справиться: предсказуемая структура, на которой могут строить и люди, и ИИ-агенты.",
+    "zh": "让复杂变得可控：一个可预测的结构，人和 AI 智能体都能在其上构建。",
+    "pt": "Complexidade tornada administrável: uma estrutura previsível sobre a qual pessoas e agentes de IA podem construir."
+  },
+  "Expressive by nature": {
+    "ja": "本質から表現豊かに",
+    "tr": "Doğası gereği ifadeli",
+    "ru": "Выразительность по своей природе",
+    "zh": "天生富有表现力",
+    "pt": "Expressivo por natureza"
+  },
+  "Technology should inspire, not merely function.": {
+    "ja": "テクノロジーは、ただ機能するだけでなく、ひらめきを与えるべきです。",
+    "tr": "Teknoloji yalnızca çalışmamalı, ilham da vermelidir.",
+    "ru": "Технология должна вдохновлять, а не просто работать.",
+    "zh": "技术应当启发人心，而不只是能用。",
+    "pt": "A tecnologia deve inspirar, não apenas funcionar."
+  },
+  "Built to evolve": {
+    "ja": "進化するために作られた",
+    "tr": "Evrilmek için yapıldı",
+    "ru": "Создано, чтобы развиваться",
+    "zh": "为演进而生",
+    "pt": "Feito para evoluir"
+  },
+  "Systems are never truly finished.": {
+    "ja": "システムが本当に完成することはありません。",
+    "tr": "Sistemler asla gerçekten bitmez.",
+    "ru": "Системы никогда не бывают по-настоящему закончены.",
+    "zh": "系统永远不会真正完成。",
+    "pt": "Os sistemas nunca estão realmente terminados."
+  },
+  "The logo: the mark with the wordmark in light lettering (#F4F5F8), for dark backgrounds.": {
+    "ja": "ロゴ：マークと、明るい文字色（#F4F5F8）のワードマーク。暗い背景用です。",
+    "tr": "Logo: amblem ve açık renk harflerle (#F4F5F8) yazı logosu; koyu zeminler için.",
+    "ru": "Логотип: знак со словесным знаком светлыми буквами (#F4F5F8), для тёмного фона.",
+    "zh": "标志：图形标加浅色字（#F4F5F8）的字标，用于深色背景。",
+    "pt": "O logo: o símbolo com o logotipo em letras claras (#F4F5F8), para fundos escuros."
+  },
+  "The same, with the wordmark in dark navy (#0B1326), for light backgrounds.": {
+    "ja": "同じもので、ワードマークがダークネイビー（#0B1326）。明るい背景用です。",
+    "tr": "Aynısı, yazı logosu koyu lacivert (#0B1326); açık zeminler için.",
+    "ru": "То же самое, со словесным знаком тёмно-синего цвета (#0B1326), для светлого фона.",
+    "zh": "同上，字标为深海军蓝（#0B1326），用于浅色背景。",
+    "pt": "O mesmo, com o logotipo em azul-marinho escuro (#0B1326), para fundos claros."
+  },
+  "The mark alone, cropped square: app icons, favicons, avatars.": {
+    "ja": "マークのみ、正方形に切り抜いたもの：アプリアイコン、ファビコン、アバター用。",
+    "tr": "Yalnızca amblem, kare kırpılmış: uygulama simgeleri, favicon'lar, avatarlar.",
+    "ru": "Только знак, обрезанный до квадрата: значки приложений, фавиконы, аватары.",
+    "zh": "仅图形标，裁成正方形：用于应用图标、网站图标和头像。",
+    "pt": "Só o símbolo, recortado em quadrado: ícones de app, favicons, avatares."
+  },
+  "The alt mark for small sizes: one gradient, no specks, a touch bolder (the header's).": {
+    "ja": "小さいサイズ用の代替マーク：グラデーションは 1 つ、細かい点はなく、少し太め（ヘッダーのもの）。",
+    "tr": "Küçük boyutlar için alternatif amblem: tek gradyan, benek yok, biraz daha kalın (üst bilgideki).",
+    "ru": "Альтернативный знак для малых размеров: один градиент, без крапинок, чуть жирнее (тот, что в шапке).",
+    "zh": "用于小尺寸的备用图形标：单一渐变，没有细点，略粗一些（页眉用的就是它）。",
+    "pt": "O símbolo alternativo para tamanhos pequenos: um só gradiente, sem pontinhos, um pouco mais encorpado (o do cabeçalho)."
+  },
+  "The wordmark alone, light lettering.": {
+    "ja": "ワードマークのみ、明るい文字色。",
+    "tr": "Yalnızca yazı logosu, açık renk harfler.",
+    "ru": "Только словесный знак, светлые буквы.",
+    "zh": "仅字标，浅色字。",
+    "pt": "Só o logotipo, letras claras."
+  },
+  "The wordmark alone, dark navy lettering.": {
+    "ja": "ワードマークのみ、ダークネイビーの文字色。",
+    "tr": "Yalnızca yazı logosu, koyu lacivert harfler.",
+    "ru": "Только словесный знак, тёмно-синие буквы.",
+    "zh": "仅字标，深海军蓝字。",
+    "pt": "Só o logotipo, letras em azul-marinho escuro."
+  },
+  "The logo at every size": {
+    "ja": "各サイズのロゴ",
+    "tr": "Her boyutta logo",
+    "ru": "Логотип в каждом размере",
+    "zh": "各种尺寸下的标志",
+    "pt": "O logo em cada tamanho"
+  },
+  "Full drawing": {
+    "ja": "フル描画",
+    "tr": "Tam çizim",
+    "ru": "Полный рисунок",
+    "zh": "完整图形",
+    "pt": "Desenho completo"
+  },
+  "on white": {
+    "ja": "白の上",
+    "tr": "beyaz üzerinde",
+    "ru": "на белом",
+    "zh": "白底",
+    "pt": "sobre branco"
+  },
+  "on dark": {
+    "ja": "暗色の上",
+    "tr": "koyu üzerinde",
+    "ru": "на тёмном",
+    "zh": "深色底",
+    "pt": "sobre escuro"
+  },
+  "Alt mark": {
+    "ja": "代替マーク",
+    "tr": "Alternatif amblem",
+    "ru": "Альтернативный знак",
+    "zh": "备用图形标",
+    "pt": "Símbolo alternativo"
+  },
+  "Property": {
+    "ja": "項目",
+    "tr": "Özellik",
+    "ru": "Свойство",
+    "zh": "属性",
+    "pt": "Propriedade"
+  },
+  "Specification": {
+    "ja": "仕様",
+    "tr": "Tanım",
+    "ru": "Спецификация",
+    "zh": "规格",
+    "pt": "Especificação"
+  },
+  "Letterforms": {
+    "ja": "字形",
+    "tr": "Harf biçimleri",
+    "ru": "Формы букв",
+    "zh": "字形",
+    "pt": "Formas das letras"
+  },
+  "Drawn as vector paths: an extended (wide) geometric sans-serif. No font is needed to show it.": {
+    "ja": "ベクターパスとして描かれた、エクステンデッド（幅広）のジオメトリックなサンセリフです。表示にフォントは必要ありません。",
+    "tr": "Vektör yolları olarak çizilmiştir: genişletilmiş (geniş) geometrik bir sans-serif. Göstermek için yazı tipi gerekmez.",
+    "ru": "Нарисованы векторными контурами: расширенный (широкий) геометрический гротеск. Для отображения шрифт не нужен.",
+    "zh": "以矢量路径绘制：一种加宽的几何无衬线体。显示它不需要任何字体。",
+    "pt": "Desenhadas como traçados vetoriais: uma sans-serif geométrica estendida (larga). Nenhuma fonte é necessária para exibi-la."
+  },
+  "Weight": {
+    "ja": "ウェイト",
+    "tr": "Kalınlık",
+    "ru": "Насыщенность",
+    "zh": "字重",
+    "pt": "Peso"
+  },
+  "Medium to semibold (about 500 to 600): strokes are 15 units on 80-unit capitals.": {
+    "ja": "ミディアムからセミボールド（約 500 から 600）：高さ 80 ユニットの大文字に対し、線の太さは 15 ユニットです。",
+    "tr": "Orta ile yarı kalın arası (yaklaşık 500 ile 600): 80 birimlik büyük harflerde çizgiler 15 birimdir.",
+    "ru": "От среднего до полужирного (примерно 500–600): штрихи толщиной 15 единиц при прописных высотой 80 единиц.",
+    "zh": "中等到半粗（约 500 到 600）：大写字母高 80 个单位，笔画粗 15 个单位。",
+    "pt": "De médio a seminegrito (cerca de 500 a 600): os traços têm 15 unidades em maiúsculas de 80 unidades."
+  },
+  "Letter spacing": {
+    "ja": "字間",
+    "tr": "Harf aralığı",
+    "ru": "Межбуквенный интервал",
+    "zh": "字间距",
+    "pt": "Espaçamento entre letras"
+  },
+  "Wide: about 0.2em between letters.": {
+    "ja": "広め：文字の間は約 0.2em。",
+    "tr": "Geniş: harfler arasında yaklaşık 0,2em.",
+    "ru": "Широкий: около 0,2em между буквами.",
+    "zh": "宽：字母之间约 0.2em。",
+    "pt": "Largo: cerca de 0,2em entre as letras."
+  },
+  "Case": {
+    "ja": "大文字・小文字",
+    "tr": "Harf büyüklüğü",
+    "ru": "Регистр",
+    "zh": "大小写",
+    "pt": "Caixa"
+  },
+  "Capitals only.": {
+    "ja": "大文字のみ。",
+    "tr": "Yalnızca büyük harf.",
+    "ru": "Только прописные.",
+    "zh": "仅大写字母。",
+    "pt": "Somente maiúsculas."
+  },
+  "Proportions": {
+    "ja": "比率",
+    "tr": "Oranlar",
+    "ru": "Пропорции",
+    "zh": "比例",
+    "pt": "Proporções"
+  },
+  "617 by 83 units: 7.43 to 1.": {
+    "ja": "617 × 83 ユニット：7.43 対 1。",
+    "tr": "617'ye 83 birim: 7,43'e 1.",
+    "ru": "617 на 83 единицы: 7,43 к 1.",
+    "zh": "617 × 83 个单位：7.43 比 1。",
+    "pt": "617 por 83 unidades: 7,43 para 1."
+  },
+  "Colors": {
+    "ja": "色",
+    "tr": "Renkler",
+    "ru": "Цвета",
+    "zh": "颜色",
+    "pt": "Cores"
+  },
+  "#F4F5F8 on dark backgrounds; #0B1326 (dark navy) on light ones. The mark keeps its own gradients on both.": {
+    "ja": "暗い背景では #F4F5F8、明るい背景では #0B1326（ダークネイビー）。マークはどちらでも自身のグラデーションを保ちます。",
+    "tr": "Koyu zeminlerde #F4F5F8; açık zeminlerde #0B1326 (koyu lacivert). Amblem ikisinde de kendi gradyanlarını korur.",
+    "ru": "#F4F5F8 на тёмном фоне; #0B1326 (тёмно-синий) на светлом. Знак сохраняет собственные градиенты на обоих.",
+    "zh": "深色背景上为 #F4F5F8；浅色背景上为 #0B1326（深海军蓝）。图形标在两者上都保留自己的渐变。",
+    "pt": "#F4F5F8 em fundos escuros; #0B1326 (azul-marinho escuro) em fundos claros. O símbolo mantém seus próprios gradientes em ambos."
+  },
+  "\"NURVUS UI\"": {
+    "ja": "\"NURVUS UI\"",
+    "tr": "\"NURVUS UI\"",
+    "ru": "\"NURVUS UI\"",
+    "zh": "\"NURVUS UI\"",
+    "pt": "\"NURVUS UI\""
+  },
+  "The same six letters, a word space, the wordmark's U again and an I drawn to match. On this site it is filled with the theme's rainbow.": {
+    "ja": "同じ 6 文字に、単語間のスペース、ワードマークの U をもう一度、そしてそれに合わせて描いた I。このサイトでは、テーマの虹で塗られています。",
+    "tr": "Aynı altı harf, bir sözcük boşluğu, yazı logosunun U'su bir kez daha ve ona uyacak biçimde çizilmiş bir I. Bu sitede temanın gökkuşağıyla doldurulur.",
+    "ru": "Те же шесть букв, пробел, ещё раз U из словесного знака и I, нарисованная им под стать. На этом сайте надпись залита радугой темы.",
+    "zh": "同样的六个字母、一个词间空格、再用一次字标中的 U，以及一个与之相配绘制的 I。在本站，它以主题的彩虹填充。",
+    "pt": "As mesmas seis letras, um espaço entre palavras, o U do logotipo outra vez e um I desenhado para combinar. Neste site, é preenchido com o arco-íris do tema."
+  },
+  "What NURVUS means, how it looks and how it moves: the story behind the name, the mark and its colors, then the files and how to use them.": {
+    "ja": "NURVUS が何を意味し、どう見え、どう動くか。名前の背景にある物語、マークとその色、そしてファイルとその使い方です。",
+    "tr": "NURVUS ne anlama gelir, nasıl görünür ve nasıl hareket eder: adın ardındaki hikâye, amblem ve renkleri, ardından dosyalar ve nasıl kullanılacakları.",
+    "ru": "Что означает NURVUS, как он выглядит и как движется: история имени, знак и его цвета, затем файлы и как ими пользоваться.",
+    "zh": "NURVUS 的含义、外观和运动方式：名称背后的故事、图形标及其颜色，然后是文件及其用法。",
+    "pt": "O que NURVUS significa, como se parece e como se move: a história por trás do nome, o símbolo e suas cores, depois os arquivos e como usá-los."
+  },
+  "Creativity meets structure.": {
+    "ja": "創造性と構造が出会う。",
+    "tr": "Yaratıcılık yapıyla buluşur.",
+    "ru": "Творчество встречается со структурой.",
+    "zh": "创造力与结构相遇。",
+    "pt": "A criatividade encontra a estrutura."
+  },
+  "NURVUS is where engineering, design and imagination meet, and keep evolving. Its mark is a ring of independent parts working as one: free, organic shapes for creativity, an exact order underneath for structure. It is a place to build, to experiment, and to find out what is possible when technology and imagination work together.": {
+    "ja": "NURVUS は、エンジニアリング、デザイン、想像力が出会い、進化し続ける場所です。そのマークは、独立したパーツがひとつになって働くリングです。自由で有機的な形は創造性を、その下にある正確な秩序は構造を表します。作り、試し、テクノロジーと想像力が力を合わせたときに何ができるかを見つけるための場所です。",
+    "tr": "NURVUS; mühendisliğin, tasarımın ve hayal gücünün buluştuğu ve evrilmeyi sürdürdüğü yerdir. Amblemi, tek bir bütün olarak çalışan bağımsız parçalardan oluşan bir halkadır: yaratıcılık için serbest, organik biçimler; yapı için altta kesin bir düzen. İnşa etmek, denemek ve teknoloji ile hayal gücü birlikte çalıştığında nelerin mümkün olduğunu keşfetmek için bir yerdir.",
+    "ru": "NURVUS — это место, где встречаются инженерия, дизайн и воображение и где они продолжают развиваться. Его знак — кольцо из независимых частей, работающих как одно целое: свободные, органичные формы — для творчества, точный порядок под ними — для структуры. Это место, чтобы строить, экспериментировать и узнавать, что возможно, когда технология и воображение работают вместе.",
+    "zh": "NURVUS 是工程、设计与想象力相遇并不断演进的地方。它的图形标是一个由独立部件协同组成的圆环：自由、有机的形状代表创造力，其下精确的秩序代表结构。这里是用来构建、实验，并探索技术与想象力携手时能实现什么的地方。",
+    "pt": "NURVUS é onde engenharia, design e imaginação se encontram e continuam evoluindo. Seu símbolo é um anel de partes independentes que trabalham como uma só: formas livres e orgânicas para a criatividade, uma ordem exata por baixo para a estrutura. É um lugar para construir, experimentar e descobrir o que é possível quando tecnologia e imaginação trabalham juntas."
+  },
+  "The Name": {
+    "ja": "名前",
+    "tr": "Ad",
+    "ru": "Имя",
+    "zh": "名称",
+    "pt": "O Nome"
+  },
+  "Say it like <1>nervous</1>.": {
+    "ja": "<1>nervous</1> と同じように発音します。",
+    "tr": "<1>nervous</1> gibi söyleyin.",
+    "ru": "Произносится как <1>nervous</1>.",
+    "zh": "读音同 <1>nervous</1>。",
+    "pt": "Diga como <1>nervous</1>."
+  },
+  "A nervous system is a network. It carries signals between many separate parts so they act as one body: a touch in one place, a response everywhere it matters. That is the idea behind NURVUS, and it is what a design system does for a product. Change one color or one component, and every screen that uses it answers together.": {
+    "ja": "神経系（nervous system）はネットワークです。多くの別々の部分の間で信号を運び、それらがひとつの体として動けるようにします。一か所に触れると、必要なすべての場所が反応します。これが NURVUS の背景にある考えであり、デザインシステムがプロダクトに対して行うことでもあります。色やコンポーネントをひとつ変えれば、それを使うすべての画面が一斉に応えます。",
+    "tr": "Sinir sistemi (nervous system) bir ağdır. Birçok ayrı parça arasında sinyal taşır, böylece hepsi tek bir beden gibi davranır: bir yerde bir dokunuş, önemli olan her yerde bir yanıt. NURVUS'un ardındaki fikir budur; bir tasarım sisteminin bir ürün için yaptığı şey de budur. Tek bir rengi ya da tek bir bileşeni değiştirin, onu kullanan her ekran birlikte yanıt verir.",
+    "ru": "Нервная система (nervous system) — это сеть. Она передаёт сигналы между множеством отдельных частей, чтобы они действовали как одно тело: прикосновение в одном месте — отклик везде, где это важно. Такова идея NURVUS, и именно это дизайн-система делает для продукта. Измените один цвет или один компонент — и все экраны, которые его используют, ответят разом.",
+    "zh": "神经系统（nervous system）是一张网络。它在许多独立的部分之间传递信号，让它们像一个身体那样行动：一处被触碰，所有相关之处都会回应。这就是 NURVUS 背后的理念，也是设计系统为产品所做的事。改变一种颜色或一个组件，所有用到它的界面都会一起响应。",
+    "pt": "Um sistema nervoso (nervous system) é uma rede. Ele leva sinais entre muitas partes separadas para que ajam como um só corpo: um toque em um lugar, uma resposta em todos os lugares que importam. Essa é a ideia por trás do NURVUS, e é o que um design system faz por um produto. Mude uma cor ou um componente, e todas as telas que o usam respondem juntas."
+  },
+  "NURVUS isn't a dictionary word. Its meaning comes from its sound, from the work built under it, and from how that work is put together: independent pieces that connect into something larger.": {
+    "ja": "NURVUS は辞書に載っている言葉ではありません。その意味は、音の響きから、その名のもとで作られた仕事から、そしてその仕事の組み立てられ方、つまり独立したピースがつながってより大きなものになることから生まれます。",
+    "tr": "NURVUS sözlükte bulunan bir sözcük değildir. Anlamı sesinden, onun adı altında yapılan işten ve o işin nasıl bir araya getirildiğinden gelir: daha büyük bir şeye bağlanan bağımsız parçalar.",
+    "ru": "NURVUS — не словарное слово. Его смысл идёт от звучания, от работы, созданной под этим именем, и от того, как эта работа устроена: независимые части, которые соединяются в нечто большее.",
+    "zh": "NURVUS 不是词典里的词。它的含义来自它的读音，来自以它为名所做的工作，也来自这些工作的组合方式：独立的部件连接成更大的整体。",
+    "pt": "NURVUS não é uma palavra de dicionário. Seu significado vem do seu som, do trabalho construído sob esse nome e de como esse trabalho é montado: peças independentes que se conectam em algo maior."
+  },
+  "It is also where the site's line comes from, <1>Every pixel has a pulse.</1> Nothing on the screen stands alone: each part is wired to the system behind it, and answers when it changes.": {
+    "ja": "サイトのタグライン<1>「すべてのピクセルに鼓動がある。」</1>もここから来ています。画面上のものは何ひとつ単独では存在しません。各パーツは背後のシステムにつながっていて、システムが変われば応えます。",
+    "tr": "Sitenin sloganı da buradan gelir: <1>Her pikselin bir nabzı var.</1> Ekrandaki hiçbir şey tek başına durmaz: her parça arkasındaki sisteme bağlıdır ve sistem değiştiğinde yanıt verir.",
+    "ru": "Отсюда же и слоган сайта: <1>У каждого пикселя есть пульс.</1> Ничто на экране не существует само по себе: каждая часть связана с системой за ней и откликается, когда та меняется.",
+    "zh": "本站的标语也由此而来：<1>每个像素都有脉搏。</1>屏幕上没有任何东西是孤立的：每个部分都与背后的系统相连，并在系统变化时作出回应。",
+    "pt": "É também de onde vem o lema do site, <1>Cada pixel tem um pulso.</1> Nada na tela existe sozinho: cada parte está ligada ao sistema por trás dela e responde quando ele muda."
+  },
+  "The Mark": {
+    "ja": "マーク",
+    "tr": "Amblem",
+    "ru": "Знак",
+    "zh": "图形标",
+    "pt": "O Símbolo"
+  },
+  "A ring of currents around an open center. Its curves are free, but they follow two exact rings: creativity on the surface, structure underneath. Read it from the outside in.": {
+    "ja": "開いた中心を囲む、流れのリングです。曲線は自由ですが、2 つの正確なリングに沿っています。表面には創造性、その下には構造。外側から内側へ読んでください。",
+    "tr": "Açık bir merkezin çevresinde akıntılardan bir halka. Eğrileri serbesttir ama iki kesin halkayı izler: yüzeyde yaratıcılık, altta yapı. Dıştan içe doğru okuyun.",
+    "ru": "Кольцо потоков вокруг открытого центра. Его кривые свободны, но следуют двум точным кольцам: творчество на поверхности, структура под ней. Читайте его снаружи внутрь.",
+    "zh": "环绕开放中心的一圈水流。它的曲线是自由的，却沿着两个精确的圆环：表面是创造力，其下是结构。请由外向内解读。",
+    "pt": "Um anel de correntes em torno de um centro aberto. Suas curvas são livres, mas seguem dois anéis exatos: criatividade na superfície, estrutura por baixo. Leia de fora para dentro."
+  },
+  "Open potential": {
+    "ja": "開かれた可能性",
+    "tr": "Açık potansiyel",
+    "ru": "Открытый потенциал",
+    "zh": "开放的潜力",
+    "pt": "Potencial aberto"
+  },
+  "Interconnection": {
+    "ja": "つながり",
+    "tr": "Bağlantılılık",
+    "ru": "Взаимосвязь",
+    "zh": "相互连接",
+    "pt": "Interconexão"
+  },
+  "One ring: every piece touches the next.": {
+    "ja": "ひとつのリング：どのピースも隣のピースに触れています。",
+    "tr": "Tek halka: her parça bir sonrakine dokunur.",
+    "ru": "Одно кольцо: каждая часть касается следующей.",
+    "zh": "一个圆环：每一块都与下一块相接。",
+    "pt": "Um anel: cada peça toca a seguinte."
+  },
+  "Creative energy": {
+    "ja": "創造的なエネルギー",
+    "tr": "Yaratıcı enerji",
+    "ru": "Творческая энергия",
+    "zh": "创造的能量",
+    "pt": "Energia criativa"
+  },
+  "Violet and pink flare where the current turns.": {
+    "ja": "流れが向きを変えるところで、バイオレットとピンクが輝きます。",
+    "tr": "Akıntının döndüğü yerde mor ve pembe parlar.",
+    "ru": "Фиолетовый и розовый вспыхивают там, где поток поворачивает.",
+    "zh": "紫罗兰与粉色在水流转弯处闪耀。",
+    "pt": "Violeta e rosa se acendem onde a corrente faz a curva."
+  },
+  "Continuous flow": {
+    "ja": "絶え間ない流れ",
+    "tr": "Sürekli akış",
+    "ru": "Непрерывное течение",
+    "zh": "持续的流动",
+    "pt": "Fluxo contínuo"
+  },
+  "Currents that never stop moving.": {
+    "ja": "決して止まらない流れ。",
+    "tr": "Hiç durmayan akıntılar.",
+    "ru": "Потоки, которые никогда не останавливаются.",
+    "zh": "永不停歇的水流。",
+    "pt": "Correntes que nunca param de se mover."
+  },
+  "Evolution": {
+    "ja": "進化",
+    "tr": "Evrim",
+    "ru": "Эволюция",
+    "zh": "演进",
+    "pt": "Evolução"
+  },
+  "Pieces of every size, still growing.": {
+    "ja": "あらゆる大きさのピースが、今も成長しています。",
+    "tr": "Her boyutta parçalar, hâlâ büyüyor.",
+    "ru": "Части всех размеров, которые продолжают расти.",
+    "zh": "大小不一的部件，仍在成长。",
+    "pt": "Peças de todos os tamanhos, ainda crescendo."
+  },
+  "The NURVUS mark, read from the outside in; at its open center, open potential.": {
+    "ja": "NURVUS のマークを外側から内側へ読んだもの。開いた中心には、開かれた可能性があります。",
+    "tr": "Dıştan içe okunan NURVUS amblemi; açık merkezinde açık potansiyel.",
+    "ru": "Знак NURVUS, прочитанный снаружи внутрь; в его открытом центре — открытый потенциал.",
+    "zh": "由外向内解读的 NURVUS 图形标；在它开放的中心，是开放的潜力。",
+    "pt": "O símbolo NURVUS, lido de fora para dentro; em seu centro aberto, potencial aberto."
+  },
+  "What Each Part Stands For": {
+    "ja": "各パーツが表すもの",
+    "tr": "Her Parça Neyi Temsil Eder",
+    "ru": "Что означает каждая часть",
+    "zh": "每个部分代表什么",
+    "pt": "O Que Cada Parte Representa"
+  },
+  "Each segment can also be read as a project: NURVUS UI is one, and more grow around it. The whole is greater than the sum of its parts.": {
+    "ja": "各セグメントは、ひとつのプロジェクトとしても読めます。NURVUS UI はそのひとつで、その周りにさらに多くが育っています。全体は部分の総和に勝ります。",
+    "tr": "Her parça bir proje olarak da okunabilir: NURVUS UI bunlardan biridir ve çevresinde yenileri büyür. Bütün, parçalarının toplamından büyüktür.",
+    "ru": "Каждый сегмент можно прочитать и как проект: NURVUS UI — один из них, и вокруг него растут другие. Целое больше суммы своих частей.",
+    "zh": "每个片段也可以解读为一个项目：NURVUS UI 是其中之一，更多的项目围绕它生长。整体大于部分之和。",
+    "pt": "Cada segmento também pode ser lido como um projeto: o NURVUS UI é um deles, e outros crescem ao seu redor. O todo é maior que a soma das partes."
+  },
+  "The Colors": {
+    "ja": "色",
+    "tr": "Renkler",
+    "ru": "Цвета",
+    "zh": "颜色",
+    "pt": "As Cores"
+  },
+  "Picked from the mark's own gradients. The palette is expressive on purpose, not the usual corporate blue: it holds both the engineer and the designer. The cool colors carry the structure, the warm ones the creativity, and they meet in one current.": {
+    "ja": "マーク自身のグラデーションから選ばれています。パレットは意図的に表現豊かで、よくある企業的なブルーではありません。エンジニアとデザイナーの両方を受け止めます。寒色は構造を、暖色は創造性を担い、ひとつの流れの中で出会います。",
+    "tr": "Amblemin kendi gradyanlarından seçilmiştir. Palet bilerek ifadelidir, alışılmış kurumsal mavi değildir: hem mühendisi hem tasarımcıyı kapsar. Soğuk renkler yapıyı, sıcak renkler yaratıcılığı taşır ve tek bir akıntıda buluşurlar.",
+    "ru": "Взяты из собственных градиентов знака. Палитра намеренно выразительна, это не привычный корпоративный синий: в ней есть место и инженеру, и дизайнеру. Холодные цвета несут структуру, тёплые — творчество, и они встречаются в одном потоке.",
+    "zh": "取自图形标自身的渐变。这套配色有意做得富有表现力，而不是常见的企业蓝：它同时容纳工程师与设计师。冷色承载结构，暖色承载创造力，两者在同一道水流中相遇。",
+    "pt": "Escolhidas dos próprios gradientes do símbolo. A paleta é expressiva de propósito, não o azul corporativo de sempre: ela comporta tanto o engenheiro quanto o designer. As cores frias carregam a estrutura, as quentes a criatividade, e elas se encontram em uma só corrente."
+  },
+  "Structure": {
+    "ja": "構造",
+    "tr": "Yapı",
+    "ru": "Структура",
+    "zh": "结构",
+    "pt": "Estrutura"
+  },
+  "Creativity": {
+    "ja": "創造性",
+    "tr": "Yaratıcılık",
+    "ru": "Творчество",
+    "zh": "创造力",
+    "pt": "Criatividade"
+  },
+  "The logo keeps these colors in every theme. The interface takes its colors from the theme you choose (see <1>Themes</1>), and the rainbow in “NURVUS UI” on this site is that theme's own accent, info, success, warning and danger, so it is checked for contrast in each one.": {
+    "ja": "ロゴはどのテーマでもこれらの色を保ちます。インターフェースは選んだテーマから色を取ります（<1>テーマ</1>を参照）。このサイトの「NURVUS UI」の虹は、そのテーマ自身の accent、info、success、warning、danger なので、テーマごとにコントラストが確認されています。",
+    "tr": "Logo bu renkleri her temada korur. Arayüz renklerini seçtiğiniz temadan alır (bkz. <1>Temalar</1>); bu sitedeki “NURVUS UI” gökkuşağı da o temanın kendi accent, info, success, warning ve danger renkleridir, dolayısıyla her birinde kontrastı denetlenir.",
+    "ru": "Логотип сохраняет эти цвета в любой теме. Интерфейс берёт цвета из выбранной вами темы (см. <1>Темы</1>), а радуга в «NURVUS UI» на этом сайте — это собственные accent, info, success, warning и danger этой темы, поэтому её контраст проверяется в каждой из них.",
+    "zh": "标志在每个主题中都保留这些颜色。界面的颜色取自你选择的主题（参见<1>主题</1>），而本站“NURVUS UI”中的彩虹就是该主题自身的 accent、info、success、warning 和 danger，因此在每个主题中都检查过对比度。",
+    "pt": "O logo mantém essas cores em todos os temas. A interface pega suas cores do tema que você escolhe (veja <1>Temas</1>), e o arco-íris em “NURVUS UI” neste site é o accent, info, success, warning e danger do próprio tema, de modo que o contraste é verificado em cada um."
+  },
+  "What It Stands For": {
+    "ja": "NURVUS が大切にするもの",
+    "tr": "Neyi Savunur",
+    "ru": "Что за этим стоит",
+    "zh": "它所代表的理念",
+    "pt": "O Que Representa"
+  },
+  "Human by design. Intelligent by architecture.": {
+    "ja": "設計から人間のために。アーキテクチャから知的に。",
+    "tr": "Tasarımıyla insani. Mimarisiyle akıllı.",
+    "ru": "Человечность в основе дизайна. Интеллект в основе архитектуры.",
+    "zh": "以人为本的设计。以架构成就智能。",
+    "pt": "Humano por design. Inteligente por arquitetura."
+  },
+  "In NURVUS UI:": {
+    "ja": "NURVUS UI では：",
+    "tr": "NURVUS UI'da:",
+    "ru": "В NURVUS UI:",
+    "zh": "在 NURVUS UI 中：",
+    "pt": "No NURVUS UI:"
+  },
+  "Accessibility tested on every component (the keyboard, and the names and roles screen readers read out), every theme checked for contrast, and motion that stops when people ask for less.": {
+    "ja": "すべてのコンポーネントでアクセシビリティをテスト（キーボード、そしてスクリーンリーダーが読み上げる名前とロール）、すべてのテーマでコントラストを確認、そして人が減らすよう求めたときに止まるモーション。",
+    "tr": "Her bileşende sınanan erişilebilirlik (klavye ile ekran okuyucuların okuduğu adlar ve roller), kontrastı denetlenen her tema ve insanlar daha azını istediğinde duran hareket.",
+    "ru": "Доступность, проверенная в каждом компоненте (клавиатура, а также имена и роли, которые озвучивают программы чтения с экрана), каждая тема, проверенная на контраст, и движение, которое останавливается, когда люди просят меньше.",
+    "zh": "每个组件都经过无障碍测试（键盘，以及屏幕阅读器朗读的名称和角色），每个主题都检查过对比度，动效会在人们要求减少时停止。",
+    "pt": "Acessibilidade testada em cada componente (o teclado, e os nomes e papéis que os leitores de tela anunciam), cada tema verificado quanto ao contraste, e movimento que para quando as pessoas pedem menos."
+  },
+  "<1>Every color is a theme token, so one change reaches every component; typed props, the same markup in React and Respawn, and <2>@nurvus/mcp</2> gives AI agents the same docs you read.</1>": {
+    "ja": "<1>すべての色はテーマトークンなので、ひとつの変更がすべてのコンポーネントに届きます。型付きの props、React と Respawn で同じマークアップ、そして <2>@nurvus/mcp</2> が、あなたが読むのと同じドキュメントを AI エージェントに渡します。</1>",
+    "tr": "<1>Her renk bir tema token'ıdır, bu yüzden tek bir değişiklik her bileşene ulaşır; tipli prop'lar, React ve Respawn'da aynı işaretleme ve <2>@nurvus/mcp</2> yapay zekâ ajanlarına sizin okuduğunuz belgelerin aynısını verir.</1>",
+    "ru": "<1>Каждый цвет — токен темы, поэтому одно изменение доходит до всех компонентов; типизированные пропсы, одинаковая разметка в React и Respawn, а <2>@nurvus/mcp</2> даёт ИИ-агентам ту же документацию, которую читаете вы.</1>",
+    "zh": "<1>每种颜色都是主题令牌，因此一处改动就能传到每个组件；带类型的 props，React 与 Respawn 中相同的标记，而 <2>@nurvus/mcp</2> 为 AI 智能体提供与你所读相同的文档。</1>",
+    "pt": "<1>Cada cor é um token de tema, então uma mudança alcança todos os componentes; props tipadas, a mesma marcação em React e Respawn, e o <2>@nurvus/mcp</2> dá aos agentes de IA a mesma documentação que você lê.</1>"
+  },
+  "<1>Ten themes, an animated mark and motion with a purpose; <2>Theme Studio</2> to make a theme of your own and check its contrast as you go.</1>": {
+    "ja": "<1>10 のテーマ、アニメーションするマーク、目的のあるモーション。<2>テーマスタジオ</2>では、自分のテーマを作りながらコントラストを確認できます。</1>",
+    "tr": "<1>On tema, hareketli bir amblem ve amacı olan hareket; kendi temanızı yapıp ilerledikçe kontrastını denetlemek için <2>Tema Stüdyosu</2>.</1>",
+    "ru": "<1>Десять тем, анимированный знак и движение со смыслом; <2>Студия тем</2> — чтобы создать собственную тему и по ходу проверять её контраст.</1>",
+    "zh": "<1>十个主题、会动的图形标和有目的的动效；用<2>主题工作室</2>制作你自己的主题，并随时检查它的对比度。</1>",
+    "pt": "<1>Dez temas, um símbolo animado e movimento com propósito; o <2>Estúdio de Temas</2> para criar um tema seu e verificar o contraste à medida que avança.</1>"
+  },
+  "Small releases, each one tested before it ships.": {
+    "ja": "小さなリリースを重ね、それぞれを出荷前にテストします。",
+    "tr": "Küçük sürümler; her biri yayımlanmadan önce sınanır.",
+    "ru": "Небольшие релизы, каждый из которых тестируется перед выпуском.",
+    "zh": "小步发布，每一版在发布前都经过测试。",
+    "pt": "Lançamentos pequenos, cada um testado antes de sair."
+  },
+  "NURVUS doesn't ask you to choose between being a serious engineer and a creative, playful technologist. It gives both sides one identity.": {
+    "ja": "NURVUS は、真剣なエンジニアであることと、創造的で遊び心のあるテクノロジストであることのどちらかを選ぶよう求めません。その両面にひとつのアイデンティティを与えます。",
+    "tr": "NURVUS sizden ciddi bir mühendis olmakla yaratıcı, oyuncu bir teknoloji insanı olmak arasında seçim yapmanızı istemez. İki tarafa da tek bir kimlik verir.",
+    "ru": "NURVUS не просит вас выбирать между серьёзным инженером и творческим, увлечённым технологом. Он даёт обеим сторонам одну идентичность.",
+    "zh": "NURVUS 不要求你在严肃的工程师与富有创意、爱玩的技术人之间做选择。它让这两面拥有同一个身份。",
+    "pt": "O NURVUS não pede que você escolha entre ser um engenheiro sério e um tecnólogo criativo e brincalhão. Ele dá aos dois lados uma só identidade."
+  },
+  "The Logo": {
+    "ja": "ロゴ",
+    "tr": "Logo",
+    "ru": "Логотип",
+    "zh": "标志",
+    "pt": "O Logo"
+  },
+  "On a light background the wordmark is dark navy; the mark is the same on both. On this site the wordmark is drawn in the page's text color, so it follows every theme.": {
+    "ja": "明るい背景ではワードマークはダークネイビーになり、マークはどちらでも同じです。このサイトではワードマークがページのテキストカラーで描かれるので、どのテーマにも従います。",
+    "tr": "Açık zeminde yazı logosu koyu laciverttir; amblem ikisinde de aynıdır. Bu sitede yazı logosu sayfanın metin renginde çizilir, böylece her temayı izler.",
+    "ru": "На светлом фоне словесный знак тёмно-синий; знак одинаков на обоих. На этом сайте словесный знак рисуется цветом текста страницы, поэтому он следует за каждой темой.",
+    "zh": "在浅色背景上字标为深海军蓝；图形标在两种背景上相同。在本站，字标以页面的文字颜色绘制，因此会跟随每个主题。",
+    "pt": "Em fundo claro, o logotipo é azul-marinho escuro; o símbolo é o mesmo nos dois. Neste site, o logotipo é desenhado na cor de texto da página, então acompanha todos os temas."
+  },
+  "Files": {
+    "ja": "ファイル",
+    "tr": "Dosyalar",
+    "ru": "Файлы",
+    "zh": "文件",
+    "pt": "Arquivos"
+  },
+  "The Logo at Every Size": {
+    "ja": "各サイズのロゴ",
+    "tr": "Her Boyutta Logo",
+    "ru": "Логотип в каждом размере",
+    "zh": "各种尺寸下的标志",
+    "pt": "O Logo em Cada Tamanho"
+  },
+  "The full drawing has 18 pieces and fine gradients: beautiful from about 48 pixels, busy below. Under that, use the <1>alt mark</1>: one blue-to-violet gradient over the whole ring, the three smallest pieces left out, every piece a touch bolder. The header's mark is the alt one at <2>28 pixels</2>.": {
+    "ja": "フル描画には 18 のピースと繊細なグラデーションがあり、約 48 ピクセルからは美しく、それより小さいと煩雑に見えます。それより下では<1>代替マーク</1>を使います。リング全体に青からバイオレットへのグラデーションが 1 つ、最も小さい 3 つのピースを省き、各ピースを少し太くしたものです。ヘッダーのマークは <2>28 ピクセル</2>の代替マークです。",
+    "tr": "Tam çizimde 18 parça ve ince gradyanlar vardır: yaklaşık 48 pikselden itibaren güzel, altında kalabalık görünür. Bunun altında <1>alternatif amblemi</1> kullanın: tüm halkanın üzerinde maviden mora tek bir gradyan, en küçük üç parça çıkarılmış, her parça biraz daha kalın. Üst bilgideki amblem, <2>28 piksel</2> boyutundaki alternatif olandır.",
+    "ru": "В полном рисунке 18 частей и тонкие градиенты: он красив примерно от 48 пикселей, а ниже выглядит перегруженным. При меньших размерах используйте <1>альтернативный знак</1>: один градиент от синего к фиолетовому на всё кольцо, три самые маленькие части убраны, каждая часть чуть жирнее. Знак в шапке — альтернативный, размером <2>28 пикселей</2>.",
+    "zh": "完整图形有 18 个部件和细腻的渐变：从约 48 像素起很美，再小就显得杂乱。低于这个尺寸时请使用<1>备用图形标</1>：整个圆环只用一道由蓝到紫的渐变，去掉最小的三个部件，每个部件略粗一些。页眉中的图形标就是 <2>28 像素</2>的备用版。",
+    "pt": "O desenho completo tem 18 peças e gradientes finos: bonito a partir de uns 48 pixels, carregado abaixo disso. Abaixo desse tamanho, use o <1>símbolo alternativo</1>: um só gradiente do azul ao violeta sobre todo o anel, as três menores peças retiradas, cada peça um pouco mais encorpada. O símbolo do cabeçalho é o alternativo, com <2>28 pixels</2>."
+  },
+  "Mark": {
+    "ja": "マーク",
+    "tr": "Amblem",
+    "ru": "Знак",
+    "zh": "图形标",
+    "pt": "Símbolo"
+  },
+  "“Use” marks the one for each size: the alt mark up to 32 pixels, the full drawing from 48.": {
+    "ja": "「Use」は各サイズで使うほうを示します。32 ピクセルまでは代替マーク、48 からはフル描画です。",
+    "tr": "“Use” her boyut için kullanılacak olanı işaret eder: 32 piksele kadar alternatif amblem, 48'den itibaren tam çizim.",
+    "ru": "«Use» отмечает вариант для каждого размера: альтернативный знак до 32 пикселей, полный рисунок от 48.",
+    "zh": "“Use”标出每个尺寸应使用的那一个：32 像素及以下用备用图形标，48 像素起用完整图形。",
+    "pt": "“Use” marca o indicado para cada tamanho: o símbolo alternativo até 32 pixels, o desenho completo a partir de 48."
+  },
+  "The Wordmark": {
+    "ja": "ワードマーク",
+    "tr": "Yazı Logosu",
+    "ru": "Словесный знак",
+    "zh": "字标",
+    "pt": "O Logotipo"
+  },
+  "The site's own name, in those letters and the theme's rainbow:": {
+    "ja": "このサイト自身の名前を、その文字とテーマの虹で：",
+    "tr": "Sitenin kendi adı, o harflerle ve temanın gökkuşağıyla:",
+    "ru": "Собственное имя сайта — этими буквами и в радуге темы:",
+    "zh": "本站自己的名称，用这些字母和主题的彩虹呈现：",
+    "pt": "O nome do próprio site, nessas letras e no arco-íris do tema:"
+  },
+  "Motion": {
+    "ja": "モーション",
+    "tr": "Hareket",
+    "ru": "Движение",
+    "zh": "动效",
+    "pt": "Movimento"
+  },
+  "Six ways the mark can move, each in plain CSS. The home page uses Current; the header Assembles when the site opens, then turns; the Loader is Pulse. All of them stop when the system asks for less motion, and under Pause motion (except the Loader's light: see Loader).": {
+    "ja": "マークの 6 つの動き方で、どれも素の CSS です。ホームページは Current を使い、ヘッダーはサイトが開くときに Assemble で組み上がってから回り、Loader は Pulse です。システムがモーションを減らすよう求めているとき、および「モーションを一時停止」の間は、すべて止まります（Loader の光を除く。Loader を参照）。",
+    "tr": "Amblemin hareket edebileceği altı yol, her biri yalın CSS ile. Ana sayfa Current'ı kullanır; üst bilgi site açılırken Assemble ile kurulur, sonra döner; Loader ise Pulse'tır. Sistem daha az hareket istediğinde ve Hareketi Duraklat açıkken hepsi durur (Loader'ın ışığı dışında: bkz. Loader).",
+    "ru": "Шесть способов движения знака, каждый на чистом CSS. Главная страница использует Current; в шапке знак собирается (Assemble) при открытии сайта, а затем вращается; Loader — это Pulse. Все они останавливаются, когда система просит меньше движения, и в режиме «Приостановить анимацию» (кроме света у Loader: см. Loader).",
+    "zh": "图形标的六种运动方式，全部使用纯 CSS。首页使用 Current；页眉在网站打开时以 Assemble 组装，然后转动；Loader 用的是 Pulse。当系统要求减少动效时，以及在“暂停动效”下，它们都会停止（Loader 的光除外：参见 Loader）。",
+    "pt": "Seis maneiras de o símbolo se mover, cada uma em CSS puro. A página inicial usa Current; o cabeçalho se monta com Assemble quando o site abre e depois gira; o Loader é Pulse. Todas param quando o sistema pede menos movimento e sob Pausar Movimento (exceto a luz do Loader: veja Loader)."
+  },
+  "The two rings turn slowly in opposite directions. The home page uses it.": {
+    "ja": "2 つのリングが反対方向にゆっくり回ります。ホームページで使われています。",
+    "tr": "İki halka ters yönlerde yavaşça döner. Ana sayfa bunu kullanır.",
+    "ru": "Два кольца медленно вращаются в противоположные стороны. Используется на главной странице.",
+    "zh": "两个圆环朝相反方向缓慢转动。首页用的就是它。",
+    "pt": "Os dois anéis giram devagar em sentidos opostos. A página inicial o usa."
+  },
+  "Both rings turn the same way, the inner one twice as fast, and it sinks and rises like water draining.": {
+    "ja": "両方のリングが同じ向きに回り、内側は 2 倍の速さで、水が排水されるように沈んでは浮かびます。",
+    "tr": "İki halka da aynı yöne döner, içteki iki kat hızlıdır; boşalan su gibi batar ve yükselir.",
+    "ru": "Оба кольца вращаются в одну сторону, внутреннее — вдвое быстрее, и знак опускается и поднимается, как уходящая в сток вода.",
+    "zh": "两个圆环同向转动，内环快一倍，并像水流走时那样下沉又升起。",
+    "pt": "Os dois anéis giram no mesmo sentido, o interno duas vezes mais rápido, e ele afunda e sobe como água escoando."
+  },
+  "A wave travels around the ring; each piece drifts outward and back in turn, so the ring breathes.": {
+    "ja": "波がリングを一周します。各ピースが順番に外側へ漂っては戻るので、リングが呼吸しているように見えます。",
+    "tr": "Halkanın çevresinde bir dalga dolaşır; her parça sırayla dışarı doğru kayıp geri döner, böylece halka nefes alır.",
+    "ru": "По кольцу бежит волна; каждая часть по очереди смещается наружу и возвращается, так что кольцо «дышит».",
+    "zh": "一道波沿圆环传播；每个部件依次向外漂移再回来，于是圆环像在呼吸。",
+    "pt": "Uma onda percorre o anel; cada peça desliza para fora e volta, uma de cada vez, de modo que o anel respira."
+  },
+  "A light runs around the ring, lighting each piece in turn. The Loader uses it.": {
+    "ja": "光がリングを一周し、各ピースを順番に照らします。Loader で使われています。",
+    "tr": "Halkanın çevresinde bir ışık dolaşır ve her parçayı sırayla aydınlatır. Loader bunu kullanır.",
+    "ru": "По кольцу бежит свет, по очереди подсвечивая каждую часть. Используется в Loader.",
+    "zh": "一束光沿圆环移动，依次点亮每个部件。Loader 用的就是它。",
+    "pt": "Uma luz percorre o anel, acendendo cada peça por vez. O Loader o usa."
+  },
+  "The colors drift through the whole rainbow while the rings turn.": {
+    "ja": "リングが回る間、色が虹全体を移ろいます。",
+    "tr": "Halkalar dönerken renkler tüm gökkuşağı boyunca kayar.",
+    "ru": "Цвета проходят через всю радугу, пока кольца вращаются.",
+    "zh": "圆环转动时，颜色在整个彩虹中流转。",
+    "pt": "As cores passeiam por todo o arco-íris enquanto os anéis giram."
+  },
+  "The pieces fly in from outside and settle into the ring, once. Good for a first visit: the header does it when the site opens.": {
+    "ja": "ピースが外側から飛んできてリングに収まります。一度だけです。初回の訪問に向いていて、ヘッダーはサイトが開くときにこれを行います。",
+    "tr": "Parçalar dışarıdan uçarak gelir ve halkaya yerleşir; bir kez. İlk ziyaret için uygundur: üst bilgi site açılırken bunu yapar.",
+    "ru": "Части влетают снаружи и встают в кольцо — один раз. Подходит для первого посещения: шапка делает это при открытии сайта.",
+    "zh": "部件从外面飞入并落定成环，只播放一次。适合首次访问：页眉在网站打开时就这样做。",
+    "pt": "As peças chegam voando de fora e se assentam no anel, uma vez. Bom para uma primeira visita: o cabeçalho faz isso quando o site abre."
+  },
+  "Replay": {
+    "ja": "もう一度再生",
+    "tr": "Yeniden Oynat",
+    "ru": "Повторить",
+    "zh": "重播",
+    "pt": "Repetir"
+  },
+  "Hover and Click": {
+    "ja": "ホバーとクリック",
+    "tr": "Üzerine Gelme ve Tıklama",
+    "ru": "Наведение и щелчок",
+    "zh": "悬停与点击",
+    "pt": "Passar o Ponteiro e Clicar"
+  },
+  "The logo in the header and the title on the home page answer the pointer. Point at these, click them, or use the buttons. Nothing moves when the system asks for less motion or under Pause Motion.": {
+    "ja": "ヘッダーのロゴとホームページのタイトルは、ポインターに反応します。ここにポインターを合わせるか、クリックするか、ボタンを使ってください。システムがモーションを減らすよう求めているとき、または「モーションを一時停止」の間は、何も動きません。",
+    "tr": "Üst bilgideki logo ve ana sayfadaki başlık işaretçiye yanıt verir. Bunların üzerine gelin, tıklayın ya da düğmeleri kullanın. Sistem daha az hareket istediğinde ya da Hareketi Duraklat açıkken hiçbir şey kıpırdamaz.",
+    "ru": "Логотип в шапке и заголовок на главной странице реагируют на указатель. Наведите на них указатель, щёлкните по ним или воспользуйтесь кнопками. Ничего не движется, когда система просит меньше движения или в режиме «Приостановить анимацию».",
+    "zh": "页眉中的标志和首页上的标题会回应指针。把指针移到这些上面、点击它们，或使用按钮。当系统要求减少动效或处于“暂停动效”时，一切都不会动。",
+    "pt": "O logo no cabeçalho e o título na página inicial respondem ao ponteiro. Aponte para estes, clique neles ou use os botões. Nada se move quando o sistema pede menos movimento ou sob Pausar Movimento."
+  },
+  "Hover: spin up": {
+    "ja": "ホバー：回転を上げる",
+    "tr": "Üzerine gelme: hızlanma",
+    "ru": "Наведение: раскрутка",
+    "zh": "悬停：加速旋转",
+    "pt": "Ponteiro: acelerar"
+  },
+  "Spin up": {
+    "ja": "回転を上げる",
+    "tr": "Hızlandır",
+    "ru": "Раскрутить",
+    "zh": "加速旋转",
+    "pt": "Acelerar"
+  },
+  "The rings spin up to six times their speed, easing in, and the colors flow faster; when the pointer leaves they ease back down. Keyboard focus on the header logo does the same.": {
+    "ja": "リングがなめらかに加速して 6 倍の速さになり、色の流れも速くなります。ポインターが離れると、なめらかに元へ戻ります。ヘッダーのロゴにキーボードフォーカスが当たったときも同じです。",
+    "tr": "Halkalar yumuşak bir girişle hızlarının altı katına çıkar, renkler de daha hızlı akar; işaretçi ayrılınca yumuşakça yavaşlarlar. Üst bilgideki logoya klavye odağı geldiğinde de aynısı olur.",
+    "ru": "Кольца плавно раскручиваются до шестикратной скорости, и цвета текут быстрее; когда указатель уходит, они плавно замедляются. Фокус клавиатуры на логотипе в шапке делает то же самое.",
+    "zh": "圆环缓入加速到原来的六倍速度，颜色也流动得更快；指针离开后，它们再缓缓慢下来。键盘焦点落在页眉标志上时效果相同。",
+    "pt": "Os anéis aceleram suavemente até seis vezes a sua velocidade, e as cores fluem mais rápido; quando o ponteiro sai, desaceleram suavemente. O foco do teclado no logo do cabeçalho faz o mesmo."
+  },
+  "Click: flare": {
+    "ja": "クリック：フレア",
+    "tr": "Tıklama: parlama",
+    "ru": "Щелчок: вспышка",
+    "zh": "点击：闪耀",
+    "pt": "Clique: clarão"
+  },
+  "Flare": {
+    "ja": "フレア",
+    "tr": "Parlat",
+    "ru": "Вспышка",
+    "zh": "闪耀",
+    "pt": "Clarão"
+  },
+  "A flare, like a shield recharging: the mark dips and springs back, two rings of light spread from it, a light sweeps across the letters and the rings whip round once.": {
+    "ja": "シールドが再充電されるようなフレアです。マークが沈んで弾むように戻り、2 つの光の輪がそこから広がり、光が文字の上を横切り、リングが勢いよく一回転します。",
+    "tr": "Yeniden dolan bir kalkan gibi bir parlama: amblem çöküp geri yaylanır, ondan iki ışık halkası yayılır, harflerin üzerinden bir ışık geçer ve halkalar bir tur hızla döner.",
+    "ru": "Вспышка, как перезарядка щита: знак проседает и пружинит обратно, от него расходятся два кольца света, свет пробегает по буквам, а кольца делают один резкий оборот.",
+    "zh": "一次闪耀，像护盾在充能：图形标下沉又弹回，两圈光从它向外扩散，一道光扫过字母，圆环猛地转一圈。",
+    "pt": "Um clarão, como um escudo recarregando: o símbolo afunda e volta num salto, dois anéis de luz se espalham a partir dele, uma luz varre as letras e os anéis dão uma volta rápida."
+  },
+  "Backgrounds": {
+    "ja": "背景",
+    "tr": "Arka Planlar",
+    "ru": "Фоны",
+    "zh": "背景",
+    "pt": "Fundos"
+  },
+  "The home page sits on Pulse field: the 8px grid over the brand's six colors, where pixels light up near the mark, drift through the logo's colors and fade out. Six still backgrounds were drawn with it, each from the logo's colors or the grid. Every one is drawn around the mark, keeps clear of the name, and fades out under the words, so text on it keeps its contrast. Pick one in the bar to see it here, at any strength, or None for the hero's own glow; Show on the Front Page puts it there until you reload. Pulse field stands still under Pause motion and when the system asks for less motion. In a light theme the front page draws it calmer, because on white it competes with the words: on a phone the colors are left out and pixels light up only in a ring round the mark; on a wider screen the colors are at half, with no grain and half the pixels. No pixel lands on the header or the words.": {
+    "ja": "ホームページは Pulse field の上にあります。ブランドの 6 色の上に 8px グリッドを重ねたもので、マークの近くでピクセルが灯り、ロゴの色を移ろいながら消えていきます。これと合わせて、動かない背景が 6 つ描かれました。どれもロゴの色かグリッドから作られています。どの背景もマークを囲むように描かれ、名前を避け、文章の下ではフェードアウトするので、その上のテキストはコントラストを保ちます。バーでひとつ選ぶと、好きな強さでここに表示されます。「なし」を選ぶとヒーロー自身の光だけになります。「フロントページに表示」を押すと、再読み込みするまでフロントページに適用されます。Pulse field は「モーションを一時停止」の間、およびシステムがモーションを減らすよう求めているときは静止します。ライトテーマでは、フロントページはこれを控えめに描きます。白の上では文章と競合するためです。スマートフォンでは色を省き、ピクセルはマークの周りのリング状にだけ灯ります。より広い画面では色は半分で、粒状感はなく、ピクセルも半分です。ヘッダーや文章の上にピクセルが載ることはありません。",
+    "tr": "Ana sayfa Pulse field üzerinde durur: markanın altı rengi üzerinde 8px ızgara; pikseller amblemin yakınında yanar, logonun renkleri arasında kayar ve söner. Onunla birlikte altı durağan arka plan çizildi; her biri logonun renklerinden ya da ızgaradan gelir. Her biri amblemin çevresine çizilir, addan uzak durur ve sözcüklerin altında solar; böylece üzerindeki metin kontrastını korur. Burada görmek için çubuktan birini, istediğiniz güçte seçin ya da hero'nun kendi ışıltısı için Yok'u seçin; Ana Sayfada Göster, siz sayfayı yeniden yükleyene kadar onu oraya koyar. Pulse field, Hareketi Duraklat açıkken ve sistem daha az hareket istediğinde hareketsiz durur. Açık temada ana sayfa onu daha sakin çizer, çünkü beyaz üzerinde sözcüklerle yarışır: telefonda renkler çıkarılır ve pikseller yalnızca amblemin çevresindeki bir halkada yanar; daha geniş ekranda renkler yarı yarıyadır, gren yoktur ve piksellerin yarısı vardır. Üst bilgiye ya da sözcüklere hiçbir piksel düşmez.",
+    "ru": "Главная страница лежит на Pulse field: сетка 8px поверх шести цветов бренда, где пиксели загораются рядом со знаком, проходят через цвета логотипа и гаснут. Вместе с ним нарисовано шесть неподвижных фонов, каждый — из цветов логотипа или из сетки. Каждый рисуется вокруг знака, не заходит на имя и затухает под текстом, поэтому текст на нём сохраняет контраст. Выберите один на панели, чтобы увидеть его здесь с любой силой, или «Нет» — чтобы осталось только собственное свечение hero; «Показать на главной» ставит его туда до перезагрузки. Pulse field замирает в режиме «Приостановить анимацию» и когда система просит меньше движения. В светлой теме главная страница рисует его спокойнее, потому что на белом он спорит с текстом: на телефоне цвета убраны, а пиксели загораются только в кольце вокруг знака; на более широком экране цвета — вполовину, без зерна и с половиной пикселей. Ни один пиксель не попадает на шапку или на текст.",
+    "zh": "首页铺在 Pulse field 之上：8px 网格覆盖在品牌的六种颜色上，像素在图形标附近亮起，在标志的颜色间流转，然后淡出。与它一起还绘制了六个静止的背景，每个都取自标志的颜色或网格。每一个都围绕图形标绘制，避开名称，并在文字下方淡出，因此其上的文字保持对比度。在控制条中选一个即可在这里以任意强度查看，或选“无”只保留 hero 自身的辉光；“在首页显示”会把它放到首页，直到你重新加载。在“暂停动效”下以及系统要求减少动效时，Pulse field 保持静止。在浅色主题中，首页会把它画得更平静，因为在白底上它会与文字争夺注意力：在手机上去掉颜色，像素只在图形标周围的一圈亮起；在更宽的屏幕上颜色减半，没有颗粒，像素也减半。没有任何像素会落在页眉或文字上。",
+    "pt": "A página inicial fica sobre o Pulse field: a grade de 8px sobre as seis cores da marca, em que os pixels se acendem perto do símbolo, passeiam pelas cores do logo e se apagam. Seis fundos estáticos foram desenhados com ele, cada um a partir das cores do logo ou da grade. Todos são desenhados em torno do símbolo, ficam longe do nome e se desfazem sob as palavras, de modo que o texto sobre eles mantém o contraste. Escolha um na barra para vê-lo aqui, em qualquer intensidade, ou Nenhum para ficar só com o brilho do próprio hero; Mostrar na Página Inicial o coloca lá até você recarregar. O Pulse field fica parado sob Pausar Movimento e quando o sistema pede menos movimento. Em um tema claro, a página inicial o desenha mais calmo, porque no branco ele compete com as palavras: no celular as cores são deixadas de fora e os pixels se acendem só em um anel em volta do símbolo; em uma tela mais larga as cores ficam pela metade, sem granulação e com metade dos pixels. Nenhum pixel cai sobre o cabeçalho ou as palavras."
+  },
+  "None": {
+    "ja": "なし",
+    "tr": "Yok",
+    "ru": "Нет",
+    "zh": "无",
+    "pt": "Nenhum"
+  },
+  "The 8px grid over the six brand colors. Pixels light up near the mark, drift through the logo’s colors and fade out: every pixel has a pulse. Still under Pause Motion.": {
+    "ja": "6 つのブランドカラーの上に重ねた 8px グリッド。ピクセルがマークの近くで灯り、ロゴの色を移ろいながら消えていきます。すべてのピクセルに鼓動があります。「モーションを一時停止」の間は静止します。",
+    "tr": "Altı marka renginin üzerinde 8px ızgara. Pikseller amblemin yakınında yanar, logonun renkleri arasında kayar ve söner: her pikselin bir nabzı var. Hareketi Duraklat açıkken durağandır.",
+    "ru": "Сетка 8px поверх шести цветов бренда. Пиксели загораются рядом со знаком, проходят через цвета логотипа и гаснут: у каждого пикселя есть пульс. Неподвижен в режиме «Приостановить анимацию».",
+    "zh": "8px 网格覆盖在六种品牌色上。像素在图形标附近亮起，在标志的颜色间流转，然后淡出：每个像素都有脉搏。在“暂停动效”下静止。",
+    "pt": "A grade de 8px sobre as seis cores da marca. Os pixels se acendem perto do símbolo, passeiam pelas cores do logo e se apagam: cada pixel tem um pulso. Parado sob Pausar Movimento."
+  },
+  "Background": {
+    "ja": "背景",
+    "tr": "Arka Plan",
+    "ru": "Фон",
+    "zh": "背景",
+    "pt": "Fundo"
+  },
+  "Strength": {
+    "ja": "強さ",
+    "tr": "Güç",
+    "ru": "Сила",
+    "zh": "强度",
+    "pt": "Intensidade"
+  },
+  "On the front page": {
+    "ja": "フロントページに表示中",
+    "tr": "Ana sayfada",
+    "ru": "На главной",
+    "zh": "已在首页显示",
+    "pt": "Na página inicial"
+  },
+  "All Seven": {
+    "ja": "7 つすべて",
+    "tr": "Yedisi Birden",
+    "ru": "Все семь",
+    "zh": "全部七个",
+    "pt": "Todos os Sete"
+  },
+  "(default)": {
+    "ja": "（既定）",
+    "tr": "(varsayılan)",
+    "ru": "(по умолчанию)",
+    "zh": "（默认）",
+    "pt": "(padrão)"
+  },
+  "Nodes and links in the brand colors, like nerves: the name. Clusters toward the edges, clear around the mark.": {
+    "ja": "ブランドカラーのノードとリンクで、神経のようです。つまり名前そのものです。端に向かって密集し、マークの周りは空いています。",
+    "tr": "Marka renklerinde düğümler ve bağlar, sinirler gibi: adın kendisi. Kenarlara doğru kümelenir, amblemin çevresi açıktır.",
+    "ru": "Узлы и связи в цветах бренда, как нервы: само имя. Сгущаются к краям, вокруг знака свободно.",
+    "zh": "品牌色的节点与连线，像神经一样：正是名称的由来。向边缘聚集，图形标周围留空。",
+    "pt": "Nós e ligações nas cores da marca, como nervos: o nome. Agrupa-se em direção às bordas, livre em volta do símbolo."
+  },
+  "Show on the Front Page": {
+    "ja": "フロントページに表示",
+    "tr": "Ana Sayfada Göster",
+    "ru": "Показать на главной",
+    "zh": "在首页显示",
+    "pt": "Mostrar na Página Inicial"
+  },
+  "The 8px grid, lit near the mark in the logo’s own colors, in an eight-way burst that thins out to plain dots.": {
+    "ja": "8px グリッドがマークの近くでロゴ自身の色に灯り、8 方向に広がって、やがてただの点へと薄れていきます。",
+    "tr": "Amblemin yakınında logonun kendi renkleriyle yanan 8px ızgara; sekiz yöne patlayıp sade noktalara doğru seyrelir.",
+    "ru": "Сетка 8px, подсвеченная рядом со знаком собственными цветами логотипа, расходится в восемь сторон и редеет до простых точек.",
+    "zh": "8px 网格在图形标附近以标志自身的颜色亮起，向八个方向迸发，逐渐稀疏成普通的点。",
+    "pt": "A grade de 8px, acesa perto do símbolo nas cores do próprio logo, em uma explosão em oito direções que vai rareando até virar pontos simples."
+  },
+  "The mark on its construction drawing: the 8px grid, keyline circles, the golden ratio and real measurements, in the theme’s accent.": {
+    "ja": "構造図の上のマーク：8px グリッド、キーラインの円、黄金比、実際の寸法を、テーマのアクセントカラーで描いています。",
+    "tr": "Amblem kendi yapım çiziminin üzerinde: 8px ızgara, kılavuz daireler, altın oran ve gerçek ölçüler, temanın vurgu renginde.",
+    "ru": "Знак на своём конструкционном чертеже: сетка 8px, окружности ключевых линий, золотое сечение и реальные размеры — в акцентном цвете темы.",
+    "zh": "图形标及其结构图：8px 网格、基准圆、黄金比例和真实尺寸，以主题的强调色绘制。",
+    "pt": "O símbolo sobre seu desenho de construção: a grade de 8px, círculos de keyline, a proporção áurea e medidas reais, na cor de destaque do tema."
+  },
+  "The six brand colors, each where it sits in the logo, with a fine grain. No lines at all.": {
+    "ja": "6 つのブランドカラーを、それぞれロゴの中での位置に置き、細かい粒状感を加えたもの。線は一切ありません。",
+    "tr": "Altı marka rengi, her biri logodaki yerinde, ince bir grenle. Hiç çizgi yok.",
+    "ru": "Шесть цветов бренда, каждый на своём месте в логотипе, с мелким зерном. Никаких линий.",
+    "zh": "六种品牌色，各自位于它在标志中的位置，带有细腻的颗粒。完全没有线条。",
+    "pt": "As seis cores da marca, cada uma onde fica no logo, com uma granulação fina. Nenhuma linha."
+  },
+  "Rings spreading out from the mark in the logo’s colors, a little wider apart each time, every fourth one brighter.": {
+    "ja": "ロゴの色のリングがマークから広がります。間隔は毎回少しずつ広くなり、4 本ごとに 1 本が明るくなります。",
+    "tr": "Amblemden logonun renklerinde yayılan halkalar; her seferinde biraz daha aralıklı, her dördüncüsü daha parlak.",
+    "ru": "Кольца расходятся от знака в цветах логотипа, каждый раз чуть дальше друг от друга, каждое четвёртое ярче.",
+    "zh": "圆环以标志的颜色从图形标向外扩散，间距一次比一次宽一点，每第四圈更亮。",
+    "pt": "Anéis que se espalham a partir do símbolo nas cores do logo, um pouco mais afastados a cada vez, e a cada quatro um mais brilhante."
+  },
+  "The mark’s two currents, turning opposite ways, carried across the page as spiral lines.": {
+    "ja": "マークの 2 つの流れが反対向きに回りながら、らせん状の線としてページ全体に広がります。",
+    "tr": "Amblemin ters yönlere dönen iki akıntısı, sayfa boyunca sarmal çizgiler olarak taşınır.",
+    "ru": "Два потока знака, вращающиеся в противоположные стороны, разнесены по странице спиральными линиями.",
+    "zh": "图形标的两道水流朝相反方向转动，以螺旋线的形式铺展到整个页面。",
+    "pt": "As duas correntes do símbolo, girando em sentidos opostos, levadas pela página como linhas em espiral."
+  },
+  "Using It": {
+    "ja": "使い方",
+    "tr": "Kullanımı",
+    "ru": "Как использовать",
+    "zh": "使用方法",
+    "pt": "Como Usar"
+  },
+  "<1>Room around it:</1> keep clear space at least the height of the wordmark's N on every side.": {
+    "ja": "<1>周囲の余白：</1>すべての側に、少なくともワードマークの N の高さ分の余白を空けてください。",
+    "tr": "<1>Çevresindeki boşluk:</1> her yanda en az yazı logosundaki N'nin yüksekliği kadar boş alan bırakın.",
+    "ru": "<1>Свободное поле:</1> оставляйте с каждой стороны свободное пространство не меньше высоты буквы N словесного знака.",
+    "zh": "<1>周围的留白：</1>每一侧至少留出字标中 N 的高度那么多的空白。",
+    "pt": "<1>Espaço ao redor:</1> mantenha uma área livre de pelo menos a altura do N do logotipo em todos os lados."
+  },
+  "<1>Smallest sizes:</1> the mark 16 pixels across (favicons); the wordmark 10 pixels tall.": {
+    "ja": "<1>最小サイズ：</1>マークは幅 16 ピクセル（ファビコン）、ワードマークは高さ 10 ピクセル。",
+    "tr": "<1>En küçük boyutlar:</1> amblem 16 piksel genişliğinde (favicon'lar); yazı logosu 10 piksel yüksekliğinde.",
+    "ru": "<1>Наименьшие размеры:</1> знак — 16 пикселей в ширину (фавиконы); словесный знак — 10 пикселей в высоту.",
+    "zh": "<1>最小尺寸：</1>图形标宽 16 像素（网站图标）；字标高 10 像素。",
+    "pt": "<1>Tamanhos mínimos:</1> o símbolo com 16 pixels de largura (favicons); o logotipo com 10 pixels de altura."
+  },
+  "<1>Keep it whole:</1> don't stretch it, rotate the wordmark, recolor single segments, or put light lettering on a light background.": {
+    "ja": "<1>そのままの形で：</1>引き伸ばしたり、ワードマークを回転させたり、個々のセグメントの色を変えたり、明るい背景に明るい文字を置いたりしないでください。",
+    "tr": "<1>Bütün kalsın:</1> onu germeyin, yazı logosunu döndürmeyin, tek tek parçaların rengini değiştirmeyin ve açık zemine açık renk harf koymayın.",
+    "ru": "<1>Сохраняйте целостность:</1> не растягивайте его, не поворачивайте словесный знак, не перекрашивайте отдельные сегменты и не ставьте светлые буквы на светлый фон.",
+    "zh": "<1>保持完整：</1>不要拉伸它、旋转字标、给单个片段重新上色，也不要在浅色背景上放浅色字。",
+    "pt": "<1>Mantenha-o inteiro:</1> não o estique, não gire o logotipo, não recolora segmentos isolados nem coloque letras claras sobre fundo claro."
+  },
+  "<1>Motion:</1> one moving logo per screen, and never faster than these: a logo that races pulls the eye from the work.": {
+    "ja": "<1>モーション：</1>動くロゴは 1 画面にひとつだけ、そしてここにある速さを超えないこと。速すぎるロゴは、作業から目を奪います。",
+    "tr": "<1>Hareket:</1> ekran başına tek bir hareketli logo ve asla bunlardan hızlı değil: hızla dönen bir logo gözü işten çeker.",
+    "ru": "<1>Движение:</1> один движущийся логотип на экран и никогда не быстрее этих: логотип, который несётся, отвлекает взгляд от работы.",
+    "zh": "<1>动效：</1>每屏只放一个会动的标志，而且绝不要比这些更快：飞转的标志会把目光从工作上拉走。",
+    "pt": "<1>Movimento:</1> um logo em movimento por tela, e nunca mais rápido que estes: um logo que dispara tira o olhar do trabalho."
+  }
+}

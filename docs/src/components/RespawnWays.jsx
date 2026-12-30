@@ -1,6 +1,7 @@
 import React from 'react';
 import { Tag } from '@nurvus/ui';
 import { RESPAWN, RESPAWN_WEBPACK_KB } from '../pages/bundleSizeData';
+import T, { tx } from '../i18n/T';
 import './RespawnWays.scss';
 
 // Bundle Size › Respawn › Who Picks the Parts, and When: the ways a page loads only the Respawn parts it uses, drawn
@@ -102,7 +103,7 @@ function Arrow({ tone, lane, text }) {
   return (
     <div className="rpw-arrow" data-tone={ tone } data-lane={ lane ? '' : undefined }>
       { !lane && <span className="rpw-shaft" aria-hidden="true"><Head /></span> }
-      <span className="rpw-arrow-words">{ text }</span>
+      <span className="rpw-arrow-words"><T>{ text }</T></span>
     </div>
   );
 }
@@ -115,16 +116,16 @@ function Way({ way }) {
     <div className="rpw-way" data-way={ way.key } data-lane={ way.lane ? '' : undefined }>
       <div className="rpw-way-head">
         <p>
-          <span className="rpw-way-name"><strong>{ way.name }</strong>{ way.recommended && <>{ ' ' }<Tag tone="accent">Recommended</Tag></> }</span>{ ' ' }
-          <span>{ way.who }</span>
+          <span className="rpw-way-name"><strong>{ tx(way.name) }</strong>{ way.recommended && <>{ ' ' }<Tag tone="accent"><T>Recommended</T></Tag></> }</span>{ ' ' }
+          <span><T>{ way.who }</T></span>
         </p>
       </div>
-      <ol className="rpw-steps" aria-label={ `${way.name}: from NURVUS to the visitor's browser` }>
+      <ol className="rpw-steps" aria-label={ tx(`${way.name}: from NURVUS to the visitor's browser`) }>
         { way.steps.map((step, i) => (
           <li key={ step.title } className="rpw-step">
             <span className="rpw-box" data-mark={ step.mark }>
-              <strong>{ step.title }</strong>{ ' ' }
-              <span>{ step.text }</span>
+              <strong>{ tx(step.title) }</strong>{ ' ' }
+              <span><T>{ step.text }</T></span>
             </span>{ ' ' }
             { step.arrow && <Arrow { ...step.arrow } /> }
             { way.lane && LANE[i] && LANE[i].map((part) => (
@@ -136,8 +137,8 @@ function Way({ way }) {
       <dl className="rpw-facts">
         { way.facts.map(([term, text]) => (
           <div key={ term }>
-            <dt>{ term }</dt>{ ' ' }
-            <dd>{ text }</dd>
+            <dt>{ tx(term) }</dt>{ ' ' }
+            <dd><T>{ text }</T></dd>
           </div>
         )) }
       </dl>
@@ -149,32 +150,32 @@ function Way({ way }) {
 export default function RespawnWays() {
   return (
     <figure className="rpw" data-rpw="">
-      <p className="rpw-title" id="rpw-bars-title">What a page with the same four parts downloads, gzipped</p>
+      <p className="rpw-title" id="rpw-bars-title"><T>What a page with the same four parts downloads, gzipped</T></p>
       <ul className="rpw-bars" aria-labelledby="rpw-bars-title">
         { BARS.map((bar) => (
           <li key={ bar.key } className="rpw-bar" data-tone={ bar.tone }>
-            <span className="rpw-bar-name"><strong>{ bar.way }</strong>: { bar.name }</span>{ ' ' }
+            <span className="rpw-bar-name"><strong>{ tx(bar.way) }</strong>: <T>{ bar.name }</T></span>{ ' ' }
             <span className="rpw-bar-track" aria-hidden="true"><span className="rpw-bar-fill" style={ { width: `${(bar.size / MOST) * 100}%` } } /></span>{ ' ' }
             <span className="rpw-bar-num">{ kb(bar.size) }</span>{ ' ' }
-            <span className="rpw-bar-meta">{ bar.meta }</span>
+            <span className="rpw-bar-meta">{ tx(bar.meta) }</span>
           </li>
         )) }
       </ul>
-      <ul className="rpw-key" aria-label="The arrows">
+      <ul className="rpw-key" aria-label={ tx('The arrows') }>
         { KEY.map(([tone, text]) => (
-          <li key={ tone } data-tone={ tone }><i aria-hidden="true" />{ text }</li>
+          <li key={ tone } data-tone={ tone }><i aria-hidden="true" />{ tx(text) }</li>
         )) }
       </ul>
       <div className="rpw-ways">
         { WAYS.map((way) => <Way key={ way.key } way={ way } />) }
       </div>
-      <figcaption className="rpw-caption">
+      <figcaption className="rpw-caption"><T>
         The same four parts both ways ({ PIECES.parts.replace(/, (?=[^,]+$)/, ' and ') }), gzipped, each file on its own
         as a server sends it, with no theme file. Read each column top to bottom. The heavy arrow is where the parts get
         picked: at every deploy, by the bundler&apos;s tree shaking, or once, before a push, by{ ' ' }
         <code>nurvus-vendor</code>. The bundler&apos;s build also brings the saved-theme restore; the pieces add it
         with <code>--theme-api</code>.
-      </figcaption>
+      </T></figcaption>
     </figure>
   );
 }

@@ -1,0 +1,619 @@
+{
+  "@page": "Themes/Theme Studio",
+  "Color": {
+    "ja": "色",
+    "tr": "Renk",
+    "ru": "Цвет",
+    "zh": "颜色",
+    "pt": "Cor"
+  },
+  "Sample": {
+    "ja": "サンプル",
+    "tr": "Örnek",
+    "ru": "Образец",
+    "zh": "示例",
+    "pt": "Amostra"
+  },
+  "Ratio": {
+    "ja": "比率",
+    "tr": "Oran",
+    "ru": "Соотношение",
+    "zh": "对比度",
+    "pt": "Razão"
+  },
+  "Needs": {
+    "ja": "必要な値",
+    "tr": "Gereken",
+    "ru": "Нужно",
+    "zh": "需要",
+    "pt": "Precisa de"
+  },
+  "Result": {
+    "ja": "結果",
+    "tr": "Sonuç",
+    "ru": "Результат",
+    "zh": "结果",
+    "pt": "Resultado"
+  },
+  "Your brand": {
+    "ja": "あなたのブランド",
+    "tr": "Markanız",
+    "ru": "Ваш бренд",
+    "zh": "你的品牌",
+    "pt": "Sua marca"
+  },
+  "Light": {
+    "ja": "ライト",
+    "tr": "Açık",
+    "ru": "Светлый",
+    "zh": "浅色",
+    "pt": "Claro"
+  },
+  "Dark": {
+    "ja": "ダーク",
+    "tr": "Koyu",
+    "ru": "Тёмный",
+    "zh": "深色",
+    "pt": "Escuro"
+  },
+  "Brand color": {
+    "ja": "ブランドカラー",
+    "tr": "Marka rengi",
+    "ru": "Цвет бренда",
+    "zh": "品牌色",
+    "pt": "Cor da marca"
+  },
+  "Choose a theme": {
+    "ja": "テーマを選ぶ",
+    "tr": "Bir tema seçin",
+    "ru": "Выберите тему",
+    "zh": "选择一个主题",
+    "pt": "Escolha um tema"
+  },
+  "Colors": {
+    "ja": "色",
+    "tr": "Renkler",
+    "ru": "Цвета",
+    "zh": "颜色",
+    "pt": "Cores"
+  },
+  "Surfaces": {
+    "ja": "サーフェス",
+    "tr": "Yüzeyler",
+    "ru": "Поверхности",
+    "zh": "表面",
+    "pt": "Superfícies"
+  },
+  "Main background: the page, the editor, panels that hold code.": {
+    "ja": "メインの背景：ページ、エディター、コードを収めるパネル。",
+    "tr": "Ana arka plan: sayfa, düzenleyici, kod barındıran paneller.",
+    "ru": "Основной фон: страница, редактор, панели с кодом.",
+    "zh": "主背景：页面、编辑器、放代码的面板。",
+    "pt": "Fundo principal: a página, o editor, painéis que contêm código."
+  },
+  "Second background: sidebars, headers, secondary panes.": {
+    "ja": "2 番目の背景：サイドバー、ヘッダー、補助的なペイン。",
+    "tr": "İkinci arka plan: kenar çubukları, üst bilgiler, ikincil bölmeler.",
+    "ru": "Второй фон: боковые панели, шапки, второстепенные области.",
+    "zh": "第二背景：侧边栏、页头、次要窗格。",
+    "pt": "Segundo fundo: barras laterais, cabeçalhos, painéis secundários."
+  },
+  "Deepest background: activity bar, wells, the canvas behind panels.": {
+    "ja": "最も深い背景：アクティビティバー、くぼみ、パネルの背後のキャンバス。",
+    "tr": "En derin arka plan: etkinlik çubuğu, oyuklar, panellerin arkasındaki tuval.",
+    "ru": "Самый глубокий фон: панель активности, углубления, холст позади панелей.",
+    "zh": "最深的背景：活动栏、凹槽、面板背后的画布。",
+    "pt": "Fundo mais profundo: barra de atividades, cavidades, a tela atrás dos painéis."
+  },
+  "Element fill: tab bars, status bars, cards, table headers.": {
+    "ja": "要素の塗り：タブバー、ステータスバー、カード、表のヘッダー。",
+    "tr": "Öğe dolgusu: sekme çubukları, durum çubukları, kartlar, tablo başlıkları.",
+    "ru": "Заливка элементов: панели вкладок, строки состояния, карточки, заголовки таблиц.",
+    "zh": "元素填充：标签栏、状态栏、卡片、表头。",
+    "pt": "Preenchimento de elementos: barras de abas, barras de status, cartões, cabeçalhos de tabela."
+  },
+  "Element fill on hover or press.": {
+    "ja": "ホバー時または押下時の要素の塗り。",
+    "tr": "Üzerine gelindiğinde ya da basıldığında öğe dolgusu.",
+    "ru": "Заливка элемента при наведении или нажатии.",
+    "zh": "悬停或按下时的元素填充。",
+    "pt": "Preenchimento do elemento ao passar o ponteiro ou pressionar."
+  },
+  "A row's fill under the pointer: Menu's rows, in a side menu or a Dropdown. Shows on the panel the rows sit on: the text at 6% (Paper, Newsprint), the theme's own tint (Dopamine's peach) or the accent at 8% (Outworld); the other themes keep surface-hover.": {
+    "ja": "ポインターの下にある行の塗り：サイドメニューや Dropdown の中の Menu の行。行が載っているパネルの上で見える色で、テキストの色の 6%（Paper、Newsprint）、テーマ独自の色合い（Dopamine のピーチ）、またはアクセントカラーの 8%（Outworld）です。その他のテーマは surface-hover のままです。",
+    "tr": "İşaretçinin altındaki satırın dolgusu: bir yan menüde ya da bir Dropdown'da Menu'nün satırları. Satırların durduğu panelin üzerinde görünür: %6 oranında metin rengi (Paper, Newsprint), temanın kendi tonu (Dopamine'in şeftali rengi) ya da %8 oranında vurgu rengi (Outworld); diğer temalar surface-hover'ı korur.",
+    "ru": "Заливка строки под указателем: строки Menu в боковом меню или в Dropdown. Видна на панели, где лежат строки: цвет текста на 6% (Paper, Newsprint), собственный оттенок темы (персиковый в Dopamine) или акцентный цвет на 8% (Outworld); остальные темы сохраняют surface-hover.",
+    "zh": "指针下那一行的填充：侧边菜单或 Dropdown 中 Menu 的行。显示在这些行所在的面板上：6% 的文本色（Paper、Newsprint）、主题自己的色调（Dopamine 的桃色）或 8% 的强调色（Outworld）；其他主题沿用 surface-hover。",
+    "pt": "O preenchimento de uma linha sob o ponteiro: as linhas do Menu, em um menu lateral ou em um Dropdown. Aparece sobre o painel em que as linhas ficam: a cor do texto a 6% (Paper, Newsprint), o tom próprio do tema (o pêssego do Dopamine) ou a cor de destaque a 8% (Outworld); os outros temas mantêm surface-hover."
+  },
+  "A row's fill while it is pressed: a step past row-hover, so a press shows (the text at 12%, a deeper peach, the accent at 14%). Where a theme has no step of its own yet, row-hover.": {
+    "ja": "押されている間の行の塗り：row-hover より一段階濃く、押したことが分かります（テキストの色の 12%、より深いピーチ、アクセントカラーの 14%）。テーマにまだ独自の段階がない場合は row-hover です。",
+    "tr": "Basılıyken satırın dolgusu: row-hover'ın bir adım ötesi, böylece basış görünür (%12 oranında metin rengi, daha koyu bir şeftali, %14 oranında vurgu rengi). Bir temanın henüz kendi adımı yoksa row-hover.",
+    "ru": "Заливка строки, пока она нажата: на шаг дальше row-hover, чтобы нажатие было видно (цвет текста на 12%, более глубокий персиковый, акцентный цвет на 14%). Если у темы ещё нет своего шага, используется row-hover.",
+    "zh": "行被按下时的填充：比 row-hover 再深一级，让按下看得出来（12% 的文本色、更深的桃色、14% 的强调色）。主题还没有自己的这一级时，用 row-hover。",
+    "pt": "O preenchimento de uma linha enquanto está pressionada: um passo além de row-hover, para que o toque apareça (a cor do texto a 12%, um pêssego mais profundo, a cor de destaque a 14%). Onde um tema ainda não tem um passo próprio, row-hover."
+  },
+  "Hairlines that separate areas. Decorative, so no contrast minimum.": {
+    "ja": "領域を区切るヘアライン。装飾なので、コントラストの最小値はありません。",
+    "tr": "Alanları ayıran ince çizgiler. Süs amaçlıdır, bu yüzden kontrast alt sınırı yoktur.",
+    "ru": "Волосяные линии, разделяющие области. Декоративные, поэтому минимума контраста нет.",
+    "zh": "分隔区域的细线。属于装饰，所以没有最低对比度要求。",
+    "pt": "Linhas finas que separam áreas. São decorativas, então não há mínimo de contraste."
+  },
+  "Edges that define a control, like an input box.": {
+    "ja": "入力欄のように、コントロールの形を示す縁。",
+    "tr": "Giriş kutusu gibi bir kontrolü tanımlayan kenarlar.",
+    "ru": "Края, очерчивающие элемент управления, например поле ввода.",
+    "zh": "界定控件的边缘，例如输入框。",
+    "pt": "Bordas que definem um controle, como uma caixa de entrada."
+  },
+  "Text": {
+    "ja": "テキスト",
+    "tr": "Metin",
+    "ru": "Текст",
+    "zh": "文本",
+    "pt": "Texto"
+  },
+  "Body copy and headings.": {
+    "ja": "本文と見出し。",
+    "tr": "Gövde metni ve başlıklar.",
+    "ru": "Основной текст и заголовки.",
+    "zh": "正文和标题。",
+    "pt": "Texto corrido e títulos."
+  },
+  "Secondary text: labels, captions, meta.": {
+    "ja": "補助的なテキスト：ラベル、キャプション、メタ情報。",
+    "tr": "İkincil metin: etiketler, alt yazılar, üst veriler.",
+    "ru": "Второстепенный текст: подписи полей, подписи, метаданные.",
+    "zh": "次要文本：标签、说明文字、元信息。",
+    "pt": "Texto secundário: rótulos, legendas, metadados."
+  },
+  "Disabled controls, large text, decoration, and Anchor's heading (\"On this page\"). Not for other text people need to read: WCAG asks 4.5:1 for normal-size text, and this role only has to reach 3:1. Anchor's heading is read, so every theme keeps text-subtle 4.5:1 on bg for it.": {
+    "ja": "無効なコントロール、大きな文字、装飾、そして Anchor の見出し（\"On this page\"）。人が読む必要のあるその他のテキストには使いません。WCAG は通常サイズの文字に 4.5:1 を求めますが、このロールが満たすべきなのは 3:1 だけです。Anchor の見出しは読まれるものなので、どのテーマもそのために text-subtle を bg 上で 4.5:1 に保ちます。",
+    "tr": "Devre dışı kontroller, büyük metin, süsleme ve Anchor başlığı (\"On this page\"). İnsanların okuması gereken başka metinler için değildir: WCAG normal boyuttaki metin için 4.5:1 ister, bu rolün ise yalnızca 3:1'e ulaşması gerekir. Anchor başlığı okunur; bu yüzden her tema onun için text-subtle'ı bg üzerinde 4.5:1'de tutar.",
+    "ru": "Отключённые элементы управления, крупный текст, декор и заголовок Anchor (\"On this page\"). Не для другого текста, который людям нужно читать: WCAG требует 4.5:1 для текста обычного размера, а эта роль обязана достигать только 3:1. Заголовок Anchor читают, поэтому каждая тема держит для него text-subtle на уровне 4.5:1 на bg.",
+    "zh": "禁用的控件、大号文本、装饰，以及 Anchor 的标题（\"On this page\"）。不用于人们需要阅读的其他文本：WCAG 对正常字号的文本要求 4.5:1，而这个角色只需达到 3:1。Anchor 的标题是要读的，所以每个主题都为它让 text-subtle 在 bg 上保持 4.5:1。",
+    "pt": "Controles desativados, texto grande, decoração e o título do Anchor (\"On this page\"). Não é para outro texto que as pessoas precisem ler: a WCAG pede 4.5:1 para texto de tamanho normal, e este papel só precisa chegar a 3:1. O título do Anchor é lido, então todo tema mantém text-subtle em 4.5:1 sobre bg para ele."
+  },
+  "Accent": {
+    "ja": "アクセント",
+    "tr": "Vurgu",
+    "ru": "Акцент",
+    "zh": "强调色",
+    "pt": "Destaque"
+  },
+  "Links, focus rings, active marks and icons.": {
+    "ja": "リンク、フォーカスリング、アクティブを示すマークとアイコン。",
+    "tr": "Bağlantılar, odak halkaları, etkin işaretler ve simgeler.",
+    "ru": "Ссылки, кольца фокуса, метки активного состояния и значки.",
+    "zh": "链接、焦点环、激活标记和图标。",
+    "pt": "Links, anéis de foco, marcas de ativo e ícones."
+  },
+  "Solid fill of primary buttons and active pills.": {
+    "ja": "プライマリボタンとアクティブなピルのベタ塗り。",
+    "tr": "Birincil düğmelerin ve etkin hapların düz dolgusu.",
+    "ru": "Сплошная заливка основных кнопок и активных «пилюль».",
+    "zh": "主按钮和激活状态胶囊的实色填充。",
+    "pt": "Preenchimento sólido de botões primários e pílulas ativas."
+  },
+  "Text and icons on accent-fill.": {
+    "ja": "accent-fill 上のテキストとアイコン。",
+    "tr": "accent-fill üzerindeki metin ve simgeler.",
+    "ru": "Текст и значки на accent-fill.",
+    "zh": "accent-fill 上的文本和图标。",
+    "pt": "Texto e ícones sobre accent-fill."
+  },
+  "Tinted wash behind selected or active rows.": {
+    "ja": "選択中またはアクティブな行の背後の、色づいた薄い塗り。",
+    "tr": "Seçili ya da etkin satırların arkasındaki renkli hafif dolgu.",
+    "ru": "Тонированная подложка под выбранными или активными строками.",
+    "zh": "选中或激活的行背后的淡色底。",
+    "pt": "Fundo levemente tingido atrás de linhas selecionadas ou ativas."
+  },
+  "Background of selected text and code.": {
+    "ja": "選択されたテキストとコードの背景。",
+    "tr": "Seçili metnin ve kodun arka planı.",
+    "ru": "Фон выделенного текста и кода.",
+    "zh": "选中的文本和代码的背景。",
+    "pt": "Fundo de texto e código selecionados."
+  },
+  "Text cursor in editors and inputs.": {
+    "ja": "エディターと入力欄のテキストカーソル。",
+    "tr": "Düzenleyicilerde ve giriş alanlarında metin imleci.",
+    "ru": "Текстовый курсор в редакторах и полях ввода.",
+    "zh": "编辑器和输入框中的文本光标。",
+    "pt": "Cursor de texto em editores e campos."
+  },
+  "Status": {
+    "ja": "ステータス",
+    "tr": "Durum",
+    "ru": "Статус",
+    "zh": "状态",
+    "pt": "Status"
+  },
+  "Success text, icons and progress.": {
+    "ja": "成功を示すテキスト、アイコン、進捗。",
+    "tr": "Başarı metni, simgeleri ve ilerleme.",
+    "ru": "Текст, значки и прогресс успешного состояния.",
+    "zh": "成功状态的文本、图标和进度。",
+    "pt": "Texto, ícones e progresso de sucesso."
+  },
+  "Warnings, and attention marks such as keyframes.": {
+    "ja": "警告と、キーフレームのような注意を引くマーク。",
+    "tr": "Uyarılar ve anahtar kareler gibi dikkat işaretleri.",
+    "ru": "Предупреждения и метки внимания, например ключевые кадры.",
+    "zh": "警告，以及关键帧这类提醒标记。",
+    "pt": "Avisos e marcas de atenção, como quadros-chave."
+  },
+  "Errors and destructive actions.": {
+    "ja": "エラーと破壊的な操作。",
+    "tr": "Hatalar ve yıkıcı eylemler.",
+    "ru": "Ошибки и необратимые действия.",
+    "zh": "错误和破坏性操作。",
+    "pt": "Erros e ações destrutivas."
+  },
+  "Solid fill of danger buttons: Remove, Delete.": {
+    "ja": "danger ボタンのベタ塗り：Remove、Delete。",
+    "tr": "danger düğmelerinin düz dolgusu: Remove, Delete.",
+    "ru": "Сплошная заливка кнопок danger: Remove, Delete.",
+    "zh": "danger 按钮的实色填充：Remove、Delete。",
+    "pt": "Preenchimento sólido de botões danger: Remove, Delete."
+  },
+  "Text and icons on danger-fill.": {
+    "ja": "danger-fill 上のテキストとアイコン。",
+    "tr": "danger-fill üzerindeki metin ve simgeler.",
+    "ru": "Текст и значки на danger-fill.",
+    "zh": "danger-fill 上的文本和图标。",
+    "pt": "Texto e ícones sobre danger-fill."
+  },
+  "Neutral notices and hints.": {
+    "ja": "中立的な通知とヒント。",
+    "tr": "Nötr bildirimler ve ipuçları.",
+    "ru": "Нейтральные уведомления и подсказки.",
+    "zh": "中性的通知和提示。",
+    "pt": "Avisos neutros e dicas."
+  },
+  "Code": {
+    "ja": "コード",
+    "tr": "Kod",
+    "ru": "Код",
+    "zh": "代码",
+    "pt": "Código"
+  },
+  "Comments.": {
+    "ja": "コメント。",
+    "tr": "Yorumlar.",
+    "ru": "Комментарии.",
+    "zh": "注释。",
+    "pt": "Comentários."
+  },
+  "Keywords: const, return, import, if.": {
+    "ja": "キーワード：const、return、import、if。",
+    "tr": "Anahtar sözcükler: const, return, import, if.",
+    "ru": "Ключевые слова: const, return, import, if.",
+    "zh": "关键字：const、return、import、if。",
+    "pt": "Palavras-chave: const, return, import, if."
+  },
+  "Function and component names, CSS selectors.": {
+    "ja": "関数名とコンポーネント名、CSS セレクター。",
+    "tr": "İşlev ve bileşen adları, CSS seçicileri.",
+    "ru": "Имена функций и компонентов, селекторы CSS.",
+    "zh": "函数名和组件名、CSS 选择器。",
+    "pt": "Nomes de funções e componentes, seletores CSS."
+  },
+  "HTML and JSX tags.": {
+    "ja": "HTML と JSX のタグ。",
+    "tr": "HTML ve JSX etiketleri.",
+    "ru": "Теги HTML и JSX.",
+    "zh": "HTML 和 JSX 标签。",
+    "pt": "Tags HTML e JSX."
+  },
+  "Attributes and CSS properties.": {
+    "ja": "属性と CSS プロパティ。",
+    "tr": "Öznitelikler ve CSS özellikleri.",
+    "ru": "Атрибуты и свойства CSS.",
+    "zh": "属性和 CSS 属性。",
+    "pt": "Atributos e propriedades CSS."
+  },
+  "Strings.": {
+    "ja": "文字列。",
+    "tr": "Dizgiler.",
+    "ru": "Строки.",
+    "zh": "字符串。",
+    "pt": "Strings."
+  },
+  "Numbers, units and constants.": {
+    "ja": "数値、単位、定数。",
+    "tr": "Sayılar, birimler ve sabitler.",
+    "ru": "Числа, единицы и константы.",
+    "zh": "数字、单位和常量。",
+    "pt": "Números, unidades e constantes."
+  },
+  "Charts": {
+    "ja": "チャート",
+    "tr": "Grafikler",
+    "ru": "Диаграммы",
+    "zh": "图表",
+    "pt": "Gráficos"
+  },
+  "The one colour of a chart with one series: BarList's bars, ColumnChart's columns, LineChart's line. Most themes: the accent with 12% of the page in it; Tokyo Neon a deeper violet.": {
+    "ja": "系列が 1 つのチャートで使うただ 1 つの色：BarList の棒、ColumnChart の柱、LineChart の線。ほとんどのテーマでは、アクセントカラーにページの色を 12% 混ぜたもの、Tokyo Neon ではより深いバイオレットです。",
+    "tr": "Tek serili bir grafiğin tek rengi: BarList'in çubukları, ColumnChart'ın sütunları, LineChart'ın çizgisi. Çoğu temada: içine %12 sayfa rengi katılmış vurgu rengi; Tokyo Neon'da daha koyu bir mor.",
+    "ru": "Единственный цвет диаграммы с одним рядом: полосы BarList, столбцы ColumnChart, линия LineChart. В большинстве тем: акцентный цвет с 12% цвета страницы; в Tokyo Neon более глубокий фиолетовый.",
+    "zh": "只有一个系列的图表所用的唯一颜色：BarList 的条、ColumnChart 的柱、LineChart 的线。多数主题：混入 12% 页面色的强调色；Tokyo Neon 是更深的紫色。",
+    "pt": "A única cor de um gráfico com uma só série: as barras do BarList, as colunas do ColumnChart, a linha do LineChart. Na maioria dos temas: a cor de destaque com 12% da página nela; no Tokyo Neon, um violeta mais profundo."
+  },
+  "First series of a chart with more than one (a line, a bar, a dot). Never words: labels and values wear the text colours.": {
+    "ja": "系列が複数あるチャートの 1 番目の系列（線、棒、点）。文字には使いません。ラベルと値はテキストの色で表示します。",
+    "tr": "Birden çok serisi olan bir grafiğin ilk serisi (bir çizgi, bir çubuk, bir nokta). Asla sözcükler için değil: etiketler ve değerler metin renklerini taşır.",
+    "ru": "Первый ряд диаграммы с несколькими рядами (линия, полоса, точка). Никогда не для слов: подписи и значения окрашены в цвета текста.",
+    "zh": "多系列图表的第一个系列（一条线、一根条、一个点）。绝不用于文字：标签和数值使用文本颜色。",
+    "pt": "Primeira série de um gráfico com mais de uma (uma linha, uma barra, um ponto). Nunca palavras: rótulos e valores usam as cores de texto."
+  },
+  "Second series of a chart. Never words.": {
+    "ja": "チャートの 2 番目の系列。文字には使いません。",
+    "tr": "Bir grafiğin ikinci serisi. Asla sözcükler için değil.",
+    "ru": "Второй ряд диаграммы. Никогда не для слов.",
+    "zh": "图表的第二个系列。绝不用于文字。",
+    "pt": "Segunda série de um gráfico. Nunca palavras."
+  },
+  "Third series of a chart. Never words.": {
+    "ja": "チャートの 3 番目の系列。文字には使いません。",
+    "tr": "Bir grafiğin üçüncü serisi. Asla sözcükler için değil.",
+    "ru": "Третий ряд диаграммы. Никогда не для слов.",
+    "zh": "图表的第三个系列。绝不用于文字。",
+    "pt": "Terceira série de um gráfico. Nunca palavras."
+  },
+  "Fourth series of a chart. A fifth folds into Other or a chart of its own. Never words.": {
+    "ja": "チャートの 4 番目の系列。5 番目は Other にまとめるか、別のチャートにします。文字には使いません。",
+    "tr": "Bir grafiğin dördüncü serisi. Beşincisi Other'a katılır ya da kendi grafiğine taşınır. Asla sözcükler için değil.",
+    "ru": "Четвёртый ряд диаграммы. Пятый уходит в Other или в отдельную диаграмму. Никогда не для слов.",
+    "zh": "图表的第四个系列。第五个并入 Other，或另做一张图表。绝不用于文字。",
+    "pt": "Quarta série de um gráfico. Uma quinta entra em Other ou vai para um gráfico próprio. Nunca palavras."
+  },
+  "The fill of an area shape, such as RadarChart's: the chart draws it at 28%, under its chart-1 line. Tokyo Neon a blue of its own, every other theme its chart-1. A wash that carries nothing the line does not, so it has no contrast check. Never words.": {
+    "ja": "RadarChart のような面の図形の塗り：チャートはこれを 28% で、chart-1 の線の下に描きます。Tokyo Neon は独自のブルー、その他のテーマはそれぞれの chart-1 です。線が伝えていないことは何も伝えない薄い塗りなので、コントラストのチェックはありません。文字には使いません。",
+    "tr": "RadarChart'ınki gibi bir alan şeklinin dolgusu: grafik onu %28 oranında, chart-1 çizgisinin altına çizer. Tokyo Neon'da kendine özgü bir mavi, diğer her temada o temanın chart-1'i. Çizginin taşımadığı hiçbir şeyi taşımayan hafif bir dolgudur, bu yüzden kontrast denetimi yoktur. Asla sözcükler için değil.",
+    "ru": "Заливка фигуры-области, как у RadarChart: диаграмма рисует её на 28% под своей линией chart-1. В Tokyo Neon свой синий, в остальных темах их chart-1. Подложка не несёт ничего, чего не несёт линия, поэтому проверки контраста для неё нет. Никогда не для слов.",
+    "zh": "面积形状的填充，例如 RadarChart 的：图表以 28% 绘制它，位于 chart-1 的线之下。Tokyo Neon 用自己的一种蓝色，其他主题都用各自的 chart-1。这层淡色底不承载线条之外的任何信息，所以没有对比度检查。绝不用于文字。",
+    "pt": "O preenchimento de uma forma de área, como a do RadarChart: o gráfico a desenha a 28%, sob a sua linha chart-1. No Tokyo Neon, um azul próprio; em todos os outros temas, o chart-1 de cada um. Um fundo leve que não carrega nada que a linha não carregue, então não tem verificação de contraste. Nunca palavras."
+  },
+  "Where a two-colour Progress bar (fill=\"gradient\") starts, at its left. Most themes: the accent; Tokyo Neon a teal. Never words.": {
+    "ja": "2 色の Progress バー（fill=\"gradient\"）が始まる左端の色。ほとんどのテーマではアクセントカラー、Tokyo Neon ではティールです。文字には使いません。",
+    "tr": "İki renkli bir Progress çubuğunun (fill=\"gradient\") solda başladığı renk. Çoğu temada: vurgu rengi; Tokyo Neon'da bir camgöbeği. Asla sözcükler için değil.",
+    "ru": "Цвет, с которого слева начинается двухцветная полоса Progress (fill=\"gradient\"). В большинстве тем: акцентный цвет; в Tokyo Neon бирюзовый. Никогда не для слов.",
+    "zh": "双色 Progress 进度条（fill=\"gradient\"）在左端起始处的颜色。多数主题：强调色；Tokyo Neon 是一种青绿色。绝不用于文字。",
+    "pt": "Onde começa, à esquerda, uma barra de Progress de duas cores (fill=\"gradient\"). Na maioria dos temas: a cor de destaque; no Tokyo Neon, um verde-azulado. Nunca palavras."
+  },
+  "Where a two-colour Progress bar ends, at its tip. Most themes: the accent's fill. Never words.": {
+    "ja": "2 色の Progress バーが終わる先端の色。ほとんどのテーマではアクセントの塗りの色です。文字には使いません。",
+    "tr": "İki renkli bir Progress çubuğunun ucunda bittiği renk. Çoğu temada: vurgu dolgusu. Asla sözcükler için değil.",
+    "ru": "Цвет, которым на кончике заканчивается двухцветная полоса Progress. В большинстве тем: акцентная заливка. Никогда не для слов.",
+    "zh": "双色 Progress 进度条在末端结束处的颜色。多数主题：强调色的填充色。绝不用于文字。",
+    "pt": "Onde termina, na ponta, uma barra de Progress de duas cores. Na maioria dos temas: o preenchimento de destaque. Nunca palavras."
+  },
+  "Where a highlighted Progress bar (highlight: the one that stands out in a list) starts. Most themes: the accent's fill; Tokyo Neon a lighter violet. Never words.": {
+    "ja": "強調表示された Progress バー（highlight：リストの中で目立たせる 1 本）が始まる色。ほとんどのテーマではアクセントの塗りの色、Tokyo Neon ではより明るいバイオレットです。文字には使いません。",
+    "tr": "Vurgulanmış bir Progress çubuğunun (highlight: bir listede öne çıkan çubuk) başladığı renk. Çoğu temada: vurgu dolgusu; Tokyo Neon'da daha açık bir mor. Asla sözcükler için değil.",
+    "ru": "Цвет, с которого начинается выделенная полоса Progress (highlight: та, что выделяется в списке). В большинстве тем: акцентная заливка; в Tokyo Neon более светлый фиолетовый. Никогда не для слов.",
+    "zh": "高亮的 Progress 进度条（highlight：列表中突出的那一条）起始处的颜色。多数主题：强调色的填充色；Tokyo Neon 是更浅的紫色。绝不用于文字。",
+    "pt": "Onde começa uma barra de Progress destacada (highlight: a que se sobressai em uma lista). Na maioria dos temas: o preenchimento de destaque; no Tokyo Neon, um violeta mais claro. Nunca palavras."
+  },
+  "Where a highlighted Progress bar ends. Most themes: the colour of syntax-tag; Tokyo Neon a hot pink. Never words.": {
+    "ja": "強調表示された Progress バーが終わる色。ほとんどのテーマでは syntax-tag の色、Tokyo Neon ではホットピンクです。文字には使いません。",
+    "tr": "Vurgulanmış bir Progress çubuğunun bittiği renk. Çoğu temada: syntax-tag'in rengi; Tokyo Neon'da canlı bir pembe. Asla sözcükler için değil.",
+    "ru": "Цвет, которым заканчивается выделенная полоса Progress. В большинстве тем: цвет syntax-tag; в Tokyo Neon ярко-розовый. Никогда не для слов.",
+    "zh": "高亮的 Progress 进度条结束处的颜色。多数主题：syntax-tag 的颜色；Tokyo Neon 是亮粉色。绝不用于文字。",
+    "pt": "Onde termina uma barra de Progress destacada. Na maioria dos temas: a cor de syntax-tag; no Tokyo Neon, um rosa vivo. Nunca palavras."
+  },
+  "Preview": {
+    "ja": "プレビュー",
+    "tr": "Önizleme",
+    "ru": "Предпросмотр",
+    "zh": "预览",
+    "pt": "Prévia"
+  },
+  "All 44 checks pass": {
+    "ja": "44 件すべて合格",
+    "tr": "44 denetimin hepsi geçiyor",
+    "ru": "Все 44 проверки пройдены",
+    "zh": "44 项检查全部通过",
+    "pt": "Todas as 44 verificações passam"
+  },
+  "Copy JSON": {
+    "ja": "JSON をコピー",
+    "tr": "JSON'u Kopyala",
+    "ru": "Копировать JSON",
+    "zh": "复制 JSON",
+    "pt": "Copiar JSON"
+  },
+  "Download JSON": {
+    "ja": "JSON をダウンロード",
+    "tr": "JSON İndir",
+    "ru": "Скачать JSON",
+    "zh": "下载 JSON",
+    "pt": "Baixar JSON"
+  },
+  "Copy CSS": {
+    "ja": "CSS をコピー",
+    "tr": "CSS'i Kopyala",
+    "ru": "Копировать CSS",
+    "zh": "复制 CSS",
+    "pt": "Copiar CSS"
+  },
+  "Download CSS": {
+    "ja": "CSS をダウンロード",
+    "tr": "CSS İndir",
+    "ru": "Скачать CSS",
+    "zh": "下载 CSS",
+    "pt": "Baixar CSS"
+  },
+  "Type your brand color and get a complete NURVUS theme: all 41 colors, with every text and control color checked for contrast. Change any color, then copy the theme file.": {
+    "ja": "ブランドカラーを入力すると、完全な NURVUS テーマができます。41 色すべてがそろい、テキストとコントロールの色はどれもコントラストをチェック済みです。好きな色を変えてから、テーマファイルをコピーしてください。",
+    "tr": "Marka renginizi yazın, eksiksiz bir NURVUS teması alın: 41 rengin tümü, her metin ve kontrol rengi kontrast açısından denetlenmiş olarak. Dilediğiniz rengi değiştirin, sonra tema dosyasını kopyalayın.",
+    "ru": "Введите цвет своего бренда и получите готовую тему NURVUS: все 41 цвет, причём каждый цвет текста и элементов управления проверен на контраст. Измените любой цвет, затем скопируйте файл темы.",
+    "zh": "输入你的品牌色，得到一个完整的 NURVUS 主题：全部 41 种颜色，每种文本和控件颜色都检查过对比度。随意修改任何颜色，然后复制主题文件。",
+    "pt": "Digite a cor da sua marca e receba um tema NURVUS completo: todas as 41 cores, com cada cor de texto e de controle verificada quanto ao contraste. Mude qualquer cor e depois copie o arquivo do tema."
+  },
+  "Theme name": {
+    "ja": "テーマ名",
+    "tr": "Tema adı",
+    "ru": "Название темы",
+    "zh": "主题名称",
+    "pt": "Nome do tema"
+  },
+  "Mode": {
+    "ja": "モード",
+    "tr": "Mod",
+    "ru": "Режим",
+    "zh": "模式",
+    "pt": "Modo"
+  },
+  "pick a color": {
+    "ja": "色を選ぶ",
+    "tr": "renk seç",
+    "ru": "выбрать цвет",
+    "zh": "选择颜色",
+    "pt": "escolher uma cor"
+  },
+  "value": {
+    "ja": "値",
+    "tr": "değer",
+    "ru": "значение",
+    "zh": "值",
+    "pt": "valor"
+  },
+  "Or start from a theme": {
+    "ja": "またはテーマから始める",
+    "tr": "Ya da bir temadan başlayın",
+    "ru": "Или начните с готовой темы",
+    "zh": "或者从一个主题开始",
+    "pt": "Ou comece a partir de um tema"
+  },
+  "Changing the brand color or the mode makes all 41 colors again, and replaces any you changed by hand.": {
+    "ja": "ブランドカラーまたはモードを変えると、41 色すべてを作り直し、手動で変えた色も置き換えます。",
+    "tr": "Marka rengini ya da modu değiştirmek 41 rengin tümünü yeniden üretir ve elle değiştirdiklerinizin yerini alır.",
+    "ru": "При смене цвета бренда или режима все 41 цвет создаются заново, а изменённые вручную заменяются.",
+    "zh": "更改品牌色或模式会重新生成全部 41 种颜色，并替换掉你手动改过的颜色。",
+    "pt": "Mudar a cor da marca ou o modo gera as 41 cores de novo e substitui as que você alterou à mão."
+  },
+  "Contrast": {
+    "ja": "コントラスト",
+    "tr": "Kontrast",
+    "ru": "Контраст",
+    "zh": "对比度",
+    "pt": "Contraste"
+  },
+  "Each pair below is a check from the theme rules: text needs 4.5:1, control edges and button fills 3:1. The numbers come from the same code the package build uses.": {
+    "ja": "下のそれぞれの組み合わせは、テーマのルールにあるチェックです。テキストには 4.5:1、コントロールの縁とボタンの塗りには 3:1 が必要です。数値は、パッケージのビルドが使うのと同じコードで計算しています。",
+    "tr": "Aşağıdaki her çift, tema kurallarından bir denetimdir: metin 4.5:1, kontrol kenarları ve düğme dolguları 3:1 ister. Sayılar, paket derlemesinin kullandığı kodun aynısından gelir.",
+    "ru": "Каждая пара ниже — это проверка из правил тем: тексту нужно 4.5:1, краям элементов управления и заливкам кнопок 3:1. Числа считает тот же код, что используется при сборке пакета.",
+    "zh": "下面每一对都是主题规则中的一项检查：文本需要 4.5:1，控件边缘和按钮填充需要 3:1。这些数字由包的构建所用的同一段代码算出。",
+    "pt": "Cada par abaixo é uma verificação das regras de tema: texto precisa de 4.5:1, bordas de controles e preenchimentos de botões, de 3:1. Os números vêm do mesmo código que o build do pacote usa."
+  },
+  "Pass": {
+    "ja": "合格",
+    "tr": "Geçti",
+    "ru": "Пройдено",
+    "zh": "通过",
+    "pt": "Aprovado"
+  },
+  "<1/> on <2/>": {
+    "ja": "<2/> 上の <1/>",
+    "tr": "<2/> üzerinde <1/>",
+    "ru": "<1/> на <2/>",
+    "zh": "<1/> 在 <2/> 上",
+    "pt": "<1/> sobre <2/>"
+  },
+  "Export": {
+    "ja": "エクスポート",
+    "tr": "Dışa Aktar",
+    "ru": "Экспорт",
+    "zh": "导出",
+    "pt": "Exportar"
+  },
+  "The theme file, in the same shape as the ones the package ships. File name <1/>. Edit the keywords, summary, description and best-for lines before you add it.": {
+    "ja": "テーマファイルです。パッケージに含まれるものと同じ形式です。ファイル名は <1/> です。追加する前に、keywords、summary、description、best-for の行を編集してください。",
+    "tr": "Tema dosyası, paketin birlikte gönderdikleriyle aynı biçimde. Dosya adı <1/>. Eklemeden önce keywords, summary, description ve best-for satırlarını düzenleyin.",
+    "ru": "Файл темы в том же виде, что и файлы, поставляемые с пакетом. Имя файла: <1/>. Перед добавлением отредактируйте строки keywords, summary, description и best-for.",
+    "zh": "主题文件，形式与包里附带的那些相同。文件名为 <1/>。添加之前，请修改 keywords、summary、description 和 best-for 这几行。",
+    "pt": "O arquivo do tema, no mesmo formato dos que o pacote distribui. Nome do arquivo: <1/>. Edite as linhas keywords, summary, description e best-for antes de adicioná-lo."
+  },
+  "The same colors as CSS, for an app that doesn't use the package's build.": {
+    "ja": "同じ色を CSS にしたものです。パッケージのビルドを使わないアプリ向けです。",
+    "tr": "Aynı renkler CSS olarak; paketin derlemesini kullanmayan bir uygulama için.",
+    "ru": "Те же цвета в виде CSS, для приложения, которое не использует сборку пакета.",
+    "zh": "同样的颜色，写成 CSS，供不使用这个包的构建的应用使用。",
+    "pt": "As mesmas cores em CSS, para um app que não usa o build do pacote."
+  },
+  "<1>Add it to the package:</1> put <2/> in <3>src/themes/</3>, list it in <4>src/themes/index.ts</4>, then run <5>npm run build:tokens</5>.": {
+    "ja": "<1>パッケージに追加するには：</1><2/> を <3>src/themes/</3> に置き、<4>src/themes/index.ts</4> に登録してから、<5>npm run build:tokens</5> を実行します。",
+    "tr": "<1>Pakete eklemek için:</1> <2/> dosyasını <3>src/themes/</3> içine koyun, <4>src/themes/index.ts</4> içinde listeleyin, sonra <5>npm run build:tokens</5> komutunu çalıştırın.",
+    "ru": "<1>Добавьте её в пакет:</1> положите <2/> в <3>src/themes/</3>, укажите его в <4>src/themes/index.ts</4>, затем запустите <5>npm run build:tokens</5>.",
+    "zh": "<1>把它加入包中：</1>把 <2/> 放进 <3>src/themes/</3>，在 <4>src/themes/index.ts</4> 中列出它，然后运行 <5>npm run build:tokens</5>。",
+    "pt": "<1>Adicione-o ao pacote:</1> coloque <2/> em <3>src/themes/</3>, liste-o em <4>src/themes/index.ts</4> e depois execute <5>npm run build:tokens</5>."
+  },
+  "check fails": {
+    "ja": "件が不合格",
+    "tr": "denetim kalıyor",
+    "ru": "не пройдено",
+    "zh": "项检查未通过",
+    "pt": "verificação falha"
+  },
+  "checks fail": {
+    "ja": "件が不合格",
+    "tr": "denetim kalıyor",
+    "ru": "не пройдено",
+    "zh": "项检查未通过",
+    "pt": "verificações falham"
+  },
+  "changed by hand": {
+    "ja": "件を手動で変更",
+    "tr": "elle değiştirildi",
+    "ru": "изменено вручную",
+    "zh": "项手动更改",
+    "pt": "com alteração manual"
+  },
+  "Fails": {
+    "ja": "不合格",
+    "tr": "Kalıyor",
+    "ru": "Не проходит",
+    "zh": "未通过",
+    "pt": "Falha"
+  },
+  "Copied": {
+    "ja": "コピーしました",
+    "tr": "Kopyalandı",
+    "ru": "Скопировано",
+    "zh": "已复制",
+    "pt": "Copiado"
+  },
+  "Copy failed": {
+    "ja": "コピーできませんでした",
+    "tr": "Kopyalanamadı",
+    "ru": "Не удалось скопировать",
+    "zh": "复制失败",
+    "pt": "Falha ao copiar"
+  },
+  "Fix Failing Colors": {
+    "ja": "不合格の色を直す",
+    "tr": "Kalan Renkleri Düzelt",
+    "ru": "Исправить цвета",
+    "zh": "修复未通过的颜色",
+    "pt": "Corrigir Cores Que Falham"
+  },
+  "Makes each failing color lighter or darker until it passes. Its hue stays the same.": {
+    "ja": "不合格の色を、合格するまで明るく、または暗くします。色相は変わりません。",
+    "tr": "Kalan her rengi, geçene kadar açar ya da koyulaştırır. Renk tonu aynı kalır.",
+    "ru": "Делает каждый не прошедший проверку цвет светлее или темнее, пока он её не пройдёт. Оттенок остаётся прежним.",
+    "zh": "把每种未通过的颜色调亮或调暗，直到通过为止。色相保持不变。",
+    "pt": "Deixa cada cor que falha mais clara ou mais escura até passar. O matiz continua o mesmo."
+  },
+  "Fail": {
+    "ja": "不合格",
+    "tr": "Kaldı",
+    "ru": "Не пройдено",
+    "zh": "未通过",
+    "pt": "Reprovado"
+  }
+}

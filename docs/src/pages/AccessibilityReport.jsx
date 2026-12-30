@@ -3,6 +3,8 @@ import { Panel, Table, Tag, Button, themes, themeRoles } from '@nurvus/ui';
 import { checkTheme } from '../../../tools/contrast.mjs';
 import { formatRatio, kindOf, criterionOf, levelOf } from '../lib/contrastLevels';
 import { downloadText } from '../lib/fileActions';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './AccessibilityReport.scss';
 
 // When these numbers were worked out: when this module loaded in the browser.
@@ -68,12 +70,12 @@ const COLUMNS = [
     render: (min, k, r) => (
       <span className="ar-required">
         <span className="ar-num">{ min }:1</span>
-        <span className="ar-sc">{ r.criterion }{ r.kind === 'text' && min < 4.5 ? ' (large text)' : '' }</span>
+        <span className="ar-sc">{ r.criterion }{ r.kind === 'text' && min < 4.5 ? ` ${tx('(large text)')}` : '' }</span>
       </span>
     ),
   },
-  { title: 'Highest level met', 'data-label': 'Highest level met', dataKey: 'level', render: (level) => <Tag tone={ LEVEL_TONE[level] }>{ level }</Tag> },
-  { title: 'Result', 'data-label': 'Result', dataKey: 'pass', render: (pass) => <Tag tone={ pass ? 'success' : 'danger' }>{ pass ? 'Pass' : 'Fail' }</Tag> },
+  { title: 'Highest level met', 'data-label': 'Highest level met', dataKey: 'level', render: (level) => <Tag tone={ LEVEL_TONE[level] }>{ tx(level) }</Tag> },
+  { title: 'Result', 'data-label': 'Result', dataKey: 'pass', render: (pass) => <Tag tone={ pass ? 'success' : 'danger' }>{ tx(pass ? 'Pass' : 'Fail') }</Tag> },
 ];
 
 /** For procurement and accessibility teams: the contrast of every color pair in every theme. */
@@ -96,93 +98,93 @@ export default function AccessibilityReport() {
 
   return (
     <div className="dx-page ar" ref={ root }>
-      <h1 className="dx-page-title">Accessibility Report</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Accessibility Report') }</h1>
+      <p className="dx-lede"><T>
         The color contrast of every text and control color pair in every NURVUS theme, measured with the WCAG 2.x
         formula. { REPORT.length } themes, { PAIRS } pairs each, { TOTAL } checks in all.
-      </p>
+      </T></p>
 
       <div className="ar-scope">
-        <Panel title="What This Covers" padding="small">
+        <Panel title={ tx('What This Covers') } padding="small">
           <ul className="ar-list">
-            <li>Text against its background: <strong>SC 1.4.3 Contrast (Minimum)</strong>, 4.5:1, level AA.</li>
-            <li>Controls and marks (input edges, button fills, the text cursor) against the page: <strong>SC 1.4.11 Non-text Contrast</strong>, 3:1, level AA.</li>
-            <li>Text that reaches 7:1 is marked AAA (SC 1.4.6 Contrast (Enhanced)).</li>
-            <li>The pairs are the ones the theme rules list (<code>src/themes/roles.json</code>), checked in every theme.</li>
+            <li><T>Text against its background: <strong>SC 1.4.3 Contrast (Minimum)</strong>, 4.5:1, level AA.</T></li>
+            <li><T>Controls and marks (input edges, button fills, the text cursor) against the page: <strong>SC 1.4.11 Non-text Contrast</strong>, 3:1, level AA.</T></li>
+            <li><T>Text that reaches 7:1 is marked AAA (SC 1.4.6 Contrast (Enhanced)).</T></li>
+            <li><T>The pairs are the ones the theme rules list (<code>src/themes/roles.json</code>), checked in every theme.</T></li>
           </ul>
         </Panel>
-        <Panel title="What This Does Not Cover" padding="small">
+        <Panel title={ tx('What This Does Not Cover') } padding="small">
           <ul className="ar-list">
-            <li>Keyboard use, screen readers, focus order and motion.</li>
-            <li>Text on the other backgrounds (bg-alt, bg-deep, surface-hover, selection, accent-soft). The rules check text on bg and surface.</li>
-            <li>Colors your app adds itself, images, and text over images.</li>
-            <li>This is not a full VPAT or conformance report. It covers color contrast only.</li>
+            <li><T>Keyboard use, screen readers, focus order and motion.</T></li>
+            <li><T>Text on the other backgrounds (bg-alt, bg-deep, surface-hover, selection, accent-soft). The rules check text on bg and surface.</T></li>
+            <li><T>Colors your app adds itself, images, and text over images.</T></li>
+            <li><T>This is not a full VPAT or conformance report. It covers color contrast only.</T></li>
           </ul>
         </Panel>
       </div>
 
       <div className="ar-controls">
         <label className="ar-filter">
-          <span>Theme</span>
+          <span><T>Theme</T></span>
           <select value={ filter } onChange={ (e) => setFilter(e.target.value) }>
-            <option value="all">All themes</option>
+            <option value="all">{ tx('All themes') }</option>
             { themes.map((t) => <option key={ t.id } value={ t.id }>{ t.name }</option>) }
           </select>
         </label>
         <Button type="secondary" size="small" className="ar-csv" onClick={ () => downloadText(`nurvus-contrast-report-${day}.csv`, toCsv(), 'text/csv') }>
-          Download CSV
+          { tx('Download CSV') }
         </Button>
         <Button type="secondary" size="small" className="ar-print" onClick={ () => window.print() }>
-          Print / Save as PDF
+          { tx('Print / Save as PDF') }
         </Button>
       </div>
 
-      <p className="ar-total" data-pass={ PASSED === TOTAL }>
+      <p className="ar-total" data-pass={ PASSED === TOTAL }><T>
         { PASSED === TOTAL ? `All ${TOTAL} checks pass` : `${PASSED} of ${TOTAL} checks pass, ${TOTAL - PASSED} fail` } in { REPORT.length } themes.
-      </p>
+      </T></p>
 
       { shown.map(({ theme, rows, passed, lowest }) => (
         <section key={ theme.id } className="ar-theme" data-theme-id={ theme.id }>
           <h2 className="ar-h2">
             { theme.name }
             <Tag>{ theme.mode }</Tag>
-            <Tag tone={ passed === rows.length ? 'success' : 'danger' }>{ passed } / { rows.length } pass</Tag>
+            <Tag tone={ passed === rows.length ? 'success' : 'danger' }><T>{ passed } / { rows.length } pass</T></Tag>
           </h2>
-          <p className="ar-summary">
+          <p className="ar-summary"><T>
             { passed } of { rows.length } checks pass. Lowest ratio: <strong>{ formatRatio(lowest.ratio, lowest.min) }:1</strong>,{ ' ' }
             <code>{ lowest.token }</code> on <code>{ lowest.against }</code> (needs { lowest.min }:1).
-          </p>
+          </T></p>
           <div className="ar-scroll">
-            <Table className="ar-table" columns={ COLUMNS } data={ rows } />
+            <Table className="ar-table" columns={ COLUMNS.map((c) => ({ ...c, title: tx(c.title), 'data-label': tx(c['data-label']) })) } data={ rows } />
           </div>
         </section>
       )) }
 
       <section className="ar-method">
-        <h2 className="ar-h2">How These Numbers Are Made</h2>
+        <h2 className="ar-h2"><T>How These Numbers Are Made</T></h2>
         <ul className="ar-list">
-          <li>
+          <li><T>
             The colors come from the theme files the package ships (<code>src/themes/*.json</code>). The ratios come from
             the same code the build runs (<code>checkTheme</code> in <code>tools/contrast.mjs</code>). The report can't drift
             from the package: change a theme and this page changes with it.
-          </li>
-          <li>
+          </T></li>
+          <li><T>
             The build checks every theme each time it runs (<code>npm run build:tokens</code>). A failing theme marked stable
             stops the build; a failing demo theme prints a warning.
-          </li>
-          <li>
+          </T></li>
+          <li><T>
             Contrast ratio = (L1 + 0.05) / (L2 + 0.05), where L1 is the relative luminance of the lighter color and L2 of
             the darker one, as WCAG 2.x defines it. The colors are the exact #RRGGBB values in the files.
-          </li>
-          <li>
+          </T></li>
+          <li><T>
             Ratios are shown to 2 decimals. A ratio just under its minimum is rounded down, so it never reads as a pass.
-          </li>
-          <li>
+          </T></li>
+          <li><T>
             <code>text-subtle</code> is held to 3:1. WCAG accepts 3:1 for large text (at least 24px, or 18.66px bold) and
             sets no minimum for disabled controls. Placeholders and hints in normal-size text need 4.5:1, which
             text-subtle does not promise. One use of it is held to 4.5:1 on <code>bg</code>: Anchor's heading ("On this
             page"), which people read; the build checks it in every theme.
-          </li>
+          </T></li>
         </ul>
         <p className="ar-date">
           { BUILT_AT && <>Built { when(BUILT_AT) }. </> }

@@ -1,0 +1,605 @@
+{
+  "@page": "Foundations/Typography",
+  "The one big headline on a page.": {
+    "ja": "ページにひとつだけの大きな見出し。",
+    "tr": "Sayfadaki tek büyük başlık.",
+    "ru": "Единственный крупный заголовок на странице.",
+    "zh": "页面上唯一的大标题。",
+    "pt": "O único título grande de uma página."
+  },
+  "Section headings and panel titles.": {
+    "ja": "セクションの見出しとパネルのタイトル。",
+    "tr": "Bölüm başlıkları ve panel başlıkları.",
+    "ru": "Заголовки разделов и панелей.",
+    "zh": "章节标题和面板标题。",
+    "pt": "Títulos de seções e de painéis."
+  },
+  "Running text: paragraphs, descriptions.": {
+    "ja": "本文：段落や説明文。",
+    "tr": "Akan metin: paragraflar, açıklamalar.",
+    "ru": "Основной текст: абзацы, описания.",
+    "zh": "正文：段落、说明。",
+    "pt": "Texto corrido: parágrafos, descrições."
+  },
+  "Labels, captions, table cells, notes.": {
+    "ja": "ラベル、キャプション、表のセル、注記。",
+    "tr": "Etiketler, alt yazılar, tablo hücreleri, notlar.",
+    "ru": "Метки, подписи, ячейки таблиц, примечания.",
+    "zh": "标签、说明文字、表格单元格、注释。",
+    "pt": "Rótulos, legendas, células de tabela, notas."
+  },
+  "Values: hex codes, tokens, numbers, code.": {
+    "ja": "値：16 進コード、トークン、数値、コード。",
+    "tr": "Değerler: hex kodları, token'lar, sayılar, kod.",
+    "ru": "Значения: hex-коды, токены, числа, код.",
+    "zh": "值：十六进制代码、令牌、数字、代码。",
+    "pt": "Valores: códigos hex, tokens, números, código."
+  },
+  "Size": {
+    "ja": "サイズ",
+    "tr": "Boyut",
+    "ru": "Размер",
+    "zh": "尺寸",
+    "pt": "Tamanho"
+  },
+  "What may use it": {
+    "ja": "使えるもの",
+    "tr": "Neler kullanabilir",
+    "ru": "Что может его использовать",
+    "zh": "可用于",
+    "pt": "O que pode usá-lo"
+  },
+  "Where it is today": {
+    "ja": "現在使われている場所",
+    "tr": "Bugün nerede",
+    "ru": "Где используется сейчас",
+    "zh": "目前用在哪里",
+    "pt": "Onde está hoje"
+  },
+  "13 on 20": {
+    "ja": "20 の行に 13",
+    "tr": "20'lik satırda 13",
+    "ru": "13 на строке 20",
+    "zh": "13 字号、20 行高",
+    "pt": "13 em linha de 20"
+  },
+  "Values and code (the mono role); short words that float (a tooltip) or index a page (a page-link row).": {
+    "ja": "値とコード（mono ロール）。浮かんで表示される短い言葉（ツールチップ）や、ページの目次になる短い言葉（ページ内リンクの行）。",
+    "tr": "Değerler ve kod (mono rolü); yüzen kısa sözcükler (ipucu balonu) ya da bir sayfanın dizinini oluşturan kısa sözcükler (sayfa içi bağlantı satırı).",
+    "ru": "Значения и код (роль mono); короткие слова, которые всплывают (подсказка) или служат оглавлением страницы (строка ссылки по странице).",
+    "zh": "值和代码（mono 角色）；浮动显示的短词（工具提示）或为页面做索引的短词（页内链接行）。",
+    "pt": "Valores e código (o papel mono); palavras curtas que flutuam (um tooltip) ou indexam uma página (uma linha de link da página)."
+  },
+  "Text mono, Tooltip, Anchor, a small Avatar’s initials, a Menu section’s title with an icon": {
+    "ja": "Text mono、Tooltip、Anchor、小さい Avatar のイニシャル、アイコン付きの Menu セクションのタイトル",
+    "tr": "Text mono, Tooltip, Anchor, küçük bir Avatar'ın baş harfleri, simgeli bir Menu bölümünün başlığı",
+    "ru": "Text mono, Tooltip, Anchor, инициалы в маленьком Avatar, заголовок раздела Menu со значком",
+    "zh": "Text mono、Tooltip、Anchor、小号 Avatar 的首字母、带图标的 Menu 分区标题",
+    "pt": "Text mono, Tooltip, Anchor, as iniciais de um Avatar pequeno, o título de uma seção de Menu com ícone"
+  },
+  "12 on 18": {
+    "ja": "18 の行に 12",
+    "tr": "18'lik satırda 12",
+    "ru": "12 на строке 18",
+    "zh": "12 字号、18 行高",
+    "pt": "12 em linha de 18"
+  },
+  "A count or a status in its own pill.": {
+    "ja": "専用のピルに入った件数やステータス。",
+    "tr": "Kendi hapı içindeki bir sayı ya da durum.",
+    "ru": "Число или статус в собственной «пилюле».",
+    "zh": "独立胶囊中的计数或状态。",
+    "pt": "Uma contagem ou um status em sua própria pílula."
+  },
+  "12 on 16": {
+    "ja": "16 の行に 12",
+    "tr": "16'lık satırda 12",
+    "ru": "12 на строке 16",
+    "zh": "12 字号、16 行高",
+    "pt": "12 em linha de 16"
+  },
+  "Help text and an error under a field: the hint role.": {
+    "ja": "フィールドの下のヘルプテキストとエラー：hint ロール。",
+    "tr": "Bir alanın altındaki yardım metni ve hata: hint rolü.",
+    "ru": "Текст справки и ошибка под полем: роль hint.",
+    "zh": "字段下方的帮助文字和错误：hint 角色。",
+    "pt": "Texto de ajuda e erro sob um campo: o papel hint."
+  },
+  "A group’s name in capitals: the eyebrow role. A calendar’s day heads and a small grid’s legend; an option’s second line; the smallest (mini) Button’s words; a Slider’s marks.": {
+    "ja": "大文字で書くグループ名：eyebrow ロール。カレンダーの曜日見出しと小さなグリッドの凡例、オプションの 2 行目、最小（mini）の Button の文字、Slider の目盛り。",
+    "tr": "Büyük harflerle bir grubun adı: eyebrow rolü. Bir takvimin gün başlıkları ve küçük bir ızgaranın göstergesi; bir seçeneğin ikinci satırı; en küçük (mini) Button'ın sözcükleri; bir Slider'ın işaretleri.",
+    "ru": "Название группы прописными: роль eyebrow. Заголовки дней в календаре и легенда небольшой сетки; вторая строка варианта; текст самой маленькой (mini) Button; отметки Slider.",
+    "zh": "大写的分组名称：eyebrow 角色。日历的星期表头和小网格的图例；选项的第二行；最小（mini）Button 的文字；Slider 的刻度。",
+    "pt": "O nome de um grupo em maiúsculas: o papel eyebrow. Os cabeçalhos dos dias de um calendário e a legenda de uma grade pequena; a segunda linha de uma opção; as palavras do menor Button (mini); as marcas de um Slider."
+  },
+  "PageHeader eyebrow, a secondary Title, Menu and Select group names, Calendar, DateField, Heatmap, Select, Button mini, Slider, ImageFallback small": {
+    "ja": "PageHeader の eyebrow、secondary の Title、Menu と Select のグループ名、Calendar、DateField、Heatmap、Select、Button mini、Slider、ImageFallback small",
+    "tr": "PageHeader eyebrow, secondary bir Title, Menu ve Select grup adları, Calendar, DateField, Heatmap, Select, Button mini, Slider, ImageFallback small",
+    "ru": "PageHeader eyebrow, secondary Title, названия групп в Menu и Select, Calendar, DateField, Heatmap, Select, Button mini, Slider, ImageFallback small",
+    "zh": "PageHeader eyebrow、secondary 的 Title、Menu 和 Select 的分组名称、Calendar、DateField、Heatmap、Select、Button mini、Slider、ImageFallback small",
+    "pt": "PageHeader eyebrow, um Title secondary, nomes de grupo de Menu e Select, Calendar, DateField, Heatmap, Select, Button mini, Slider, ImageFallback small"
+  },
+  "Nothing new. A row’s number and time in a dense list.": {
+    "ja": "新しいものには使いません。密なリストの行番号と時刻。",
+    "tr": "Yeni hiçbir şey. Sık bir listede bir satırın numarası ve saati.",
+    "ru": "Ничего нового. Номер и время строки в плотном списке.",
+    "zh": "不用于任何新内容。密集列表中某一行的编号和时间。",
+    "pt": "Nada novo. O número e a hora de uma linha em uma lista densa."
+  },
+  "Help and an error under the field or control they are about, 4 under it. Muted for help; an error in the danger colour.": {
+    "ja": "対象のフィールドやコントロールの 4 下に置くヘルプとエラー。ヘルプは控えめな色、エラーは danger の色です。",
+    "tr": "Yardım ve hata, ilgili oldukları alanın ya da denetimin altında, 4 aşağısında. Yardım için soluk; hata ise danger renginde.",
+    "ru": "Справка и ошибка под полем или элементом управления, к которым они относятся, на 4 ниже. Справка приглушённая; ошибка цветом danger.",
+    "zh": "帮助和错误，位于所说明的字段或控件下方 4 处。帮助用弱化色；错误用 danger 颜色。",
+    "pt": "Ajuda e erro sob o campo ou controle a que se referem, 4 abaixo dele. Suave para a ajuda; um erro na cor danger."
+  },
+  "capitals": {
+    "ja": "大文字",
+    "tr": "büyük harf",
+    "ru": "прописные",
+    "zh": "大写",
+    "pt": "maiúsculas"
+  },
+  "A group’s name over the things it names: a menu’s section, a list’s group, the line over a page’s headline. In capitals, semibold, muted.": {
+    "ja": "名付ける対象の上に置くグループ名：メニューのセクション、リストのグループ、ページの見出しの上の 1 行。大文字、セミボールド、控えめな色です。",
+    "tr": "Adlandırdığı şeylerin üstündeki grup adı: bir menünün bölümü, bir listenin grubu, bir sayfanın başlığının üstündeki satır. Büyük harflerle, yarı kalın, soluk.",
+    "ru": "Название группы над тем, что оно называет: раздел меню, группа списка, строка над заголовком страницы. Прописными, полужирным, приглушённым цветом.",
+    "zh": "位于所命名内容上方的分组名称：菜单的分区、列表的分组、页面大标题上方的一行。大写、半粗、弱化色。",
+    "pt": "O nome de um grupo sobre as coisas que ele nomeia: a seção de um menu, o grupo de uma lista, a linha sobre o título de uma página. Em maiúsculas, seminegrito, suave."
+  },
+  "The two small roles in code": {
+    "ja": "コードで書いた 2 つの小さなロール",
+    "tr": "Kodda iki küçük rol",
+    "ru": "Две малые роли в коде",
+    "zh": "两个小角色的代码",
+    "pt": "Os dois papéis pequenos em código"
+  },
+  "For": {
+    "ja": "用途",
+    "tr": "Ne için",
+    "ru": "Для чего",
+    "zh": "用途",
+    "pt": "Para"
+  },
+  "Use": {
+    "ja": "使うもの",
+    "tr": "Kullanın",
+    "ru": "Что использовать",
+    "zh": "使用",
+    "pt": "Use"
+  },
+  "A heading in the page outline (h1 to h6)": {
+    "ja": "ページのアウトラインに入る見出し（h1 から h6）",
+    "tr": "Sayfa ana hattındaki bir başlık (h1'den h6'ya)",
+    "ru": "Заголовок в структуре страницы (от h1 до h6)",
+    "zh": "页面大纲中的标题（h1 到 h6）",
+    "pt": "Um título na estrutura da página (h1 a h6)"
+  },
+  "A paragraph": {
+    "ja": "段落",
+    "tr": "Bir paragraf",
+    "ru": "Абзац",
+    "zh": "段落",
+    "pt": "Um parágrafo"
+  },
+  "A label, note or table cell": {
+    "ja": "ラベル、注記、表のセル",
+    "tr": "Bir etiket, not ya da tablo hücresi",
+    "ru": "Метка, примечание или ячейка таблицы",
+    "zh": "标签、注释或表格单元格",
+    "pt": "Um rótulo, nota ou célula de tabela"
+  },
+  "A value: color, id, token": {
+    "ja": "値：色、id、トークン",
+    "tr": "Bir değer: renk, id, token",
+    "ru": "Значение: цвет, id, токен",
+    "zh": "值：颜色、id、令牌",
+    "pt": "Um valor: cor, id, token"
+  },
+  "The one big headline": {
+    "ja": "ひとつだけの大きな見出し",
+    "tr": "Tek büyük başlık",
+    "ru": "Единственный крупный заголовок",
+    "zh": "唯一的大标题",
+    "pt": "O único título grande"
+  },
+  "Words inside a line": {
+    "ja": "行の中の言葉",
+    "tr": "Bir satırın içindeki sözcükler",
+    "ru": "Слова внутри строки",
+    "zh": "行内的文字",
+    "pt": "Palavras dentro de uma linha"
+  },
+  "Help or an error under a field of your own": {
+    "ja": "自作のフィールドの下のヘルプやエラー",
+    "tr": "Kendi alanınızın altındaki yardım ya da hata",
+    "ru": "Справка или ошибка под вашим собственным полем",
+    "zh": "自己的字段下方的帮助或错误",
+    "pt": "Ajuda ou erro sob um campo seu"
+  },
+  "A group’s name over its things": {
+    "ja": "グループの中身の上に置くグループ名",
+    "tr": "Öğelerinin üstündeki grup adı",
+    "ru": "Название группы над её элементами",
+    "zh": "位于分组内容上方的分组名称",
+    "pt": "O nome de um grupo sobre seus itens"
+  },
+  "Two typefaces, five type roles, one scale, and two small roles for the words a part sets against something bigger. Sizes come from tokens (<1>--nv-type-*</1>), so every page that uses them matches.": {
+    "ja": "2 つの書体、5 つの文字ロール、1 つのスケール、そしてパーツがより大きなものに添える言葉のための 2 つの小さなロール。サイズはトークン（<1>--nv-type-*</1>）から来るので、それを使うページはすべて揃います。",
+    "tr": "İki yazı tipi, beş yazı rolü, tek bir ölçek ve bir parçanın daha büyük bir şeyin yanına koyduğu sözcükler için iki küçük rol. Boyutlar token'lardan gelir (<1>--nv-type-*</1>), böylece onları kullanan her sayfa birbiriyle uyuşur.",
+    "ru": "Две гарнитуры, пять ролей текста, одна шкала и две малые роли для слов, которые компонент ставит рядом с чем-то более крупным. Размеры берутся из токенов (<1>--nv-type-*</1>), поэтому все страницы, которые их используют, совпадают.",
+    "zh": "两种字体、五个文字角色、一套尺度，以及两个小角色，用于部件贴着更大内容放置的文字。尺寸来自令牌（<1>--nv-type-*</1>），所以用到它们的每个页面都保持一致。",
+    "pt": "Duas fontes, cinco papéis de texto, uma escala e dois papéis pequenos para as palavras que uma peça coloca junto de algo maior. Os tamanhos vêm de tokens (<1>--nv-type-*</1>), então todas as páginas que os usam ficam iguais."
+  },
+  "The Typefaces": {
+    "ja": "書体",
+    "tr": "Yazı Tipleri",
+    "ru": "Гарнитуры",
+    "zh": "字体",
+    "pt": "As Fontes"
+  },
+  "For everything you read. Made for screens by Rasmus Andersson (first released 2017), open source (SIL Open Font License). Tall lowercase letters stay clear at small sizes, and its numbers can line up in columns. This site loads the variable version: one file with every weight from 100 to 900 (see <1>Animated type</1>).": {
+    "ja": "読むものすべてに使います。Rasmus Andersson が画面用に作った書体で（初公開は 2017 年）、オープンソース（SIL Open Font License）です。背の高い小文字は小さいサイズでもはっきり読め、数字は列に揃えられます。このサイトはバリアブル版を読み込みます。100 から 900 までのすべてのウェイトが 1 つのファイルに入っています（<1>アニメーション文字</1>を参照）。",
+    "tr": "Okuduğunuz her şey için. Rasmus Andersson tarafından ekranlar için yapıldı (ilk sürüm 2017), açık kaynak (SIL Open Font License). Uzun küçük harfleri küçük boyutlarda net kalır, rakamları sütunlarda hizalanabilir. Bu site değişken sürümü yükler: 100'den 900'e her kalınlığı içeren tek dosya (bkz. <1>Hareketli Yazı</1>).",
+    "ru": "Для всего, что вы читаете. Создана для экранов Расмусом Андерссоном (Rasmus Andersson; первый выпуск в 2017 году), с открытым исходным кодом (SIL Open Font License). Высокие строчные буквы остаются чёткими в мелких размерах, а цифры могут выстраиваться в столбцы. Этот сайт загружает вариативную версию: один файл со всеми значениями насыщенности от 100 до 900 (см. <1>Анимированный текст</1>).",
+    "zh": "用于你阅读的一切。由 Rasmus Andersson 为屏幕设计（2017 年首次发布），开源（SIL Open Font License）。较高的小写字母在小字号下依然清晰，数字可以按列对齐。本站加载可变版本：一个文件包含 100 到 900 的所有字重（参见<1>动态文字</1>）。",
+    "pt": "Para tudo o que você lê. Feita para telas por Rasmus Andersson (lançada em 2017), de código aberto (SIL Open Font License). As minúsculas altas continuam nítidas em tamanhos pequenos, e seus números podem se alinhar em colunas. Este site carrega a versão variável: um arquivo com todos os pesos de 100 a 900 (veja <1>Texto Animado</1>)."
+  },
+  "For code and values: hex colors, tokens, ids. Every character is the same width, so code lines up. Open source (SIL Open Font License), from JetBrains (2020). Ligatures are off, so <1><!--</1> and <2>-></2> look exactly as typed.": {
+    "ja": "コードと値に使います：16 進カラー、トークン、id。すべての文字が同じ幅なので、コードが揃います。JetBrains 製（2020 年）のオープンソース（SIL Open Font License）です。合字はオフなので、<1><!--</1> と <2>-></2> は入力したとおりに表示されます。",
+    "tr": "Kod ve değerler için: hex renkler, token'lar, id'ler. Her karakter aynı genişliktedir, bu yüzden kod hizalanır. Açık kaynak (SIL Open Font License), JetBrains'ten (2020). Bitişik harfler kapalıdır, bu yüzden <1><!--</1> ve <2>-></2> tam yazıldığı gibi görünür.",
+    "ru": "Для кода и значений: hex-цвета, токены, id. Все символы одной ширины, поэтому код выравнивается. С открытым исходным кодом (SIL Open Font License), от JetBrains (2020). Лигатуры отключены, поэтому <1><!--</1> и <2>-></2> выглядят точно так, как набраны.",
+    "zh": "用于代码和值：十六进制颜色、令牌、id。每个字符宽度相同，所以代码能对齐。开源（SIL Open Font License），出自 JetBrains（2020 年）。连字已关闭，所以 <1><!--</1> 和 <2>-></2> 看起来与输入的完全一样。",
+    "pt": "Para código e valores: cores hex, tokens, ids. Todos os caracteres têm a mesma largura, então o código se alinha. De código aberto (SIL Open Font License), da JetBrains (2020). As ligaduras estão desativadas, então <1><!--</1> e <2>-></2> aparecem exatamente como digitados."
+  },
+  "One import loads both: <1>import '@nurvus/ui/fonts.css';</1> brings Inter (the variable version, every weight in one file) and JetBrains Mono 400 and 500, the families <2>--nv-font-sans</2> and <3>--nv-font-mono</3> name. Your app serves them, bundled like any CSS import; nothing loads from Google, and a browser downloads only the alphabets a page uses. Without it the system's own font is used instead.": {
+    "ja": "1 つの import で両方を読み込みます。<1>import '@nurvus/ui/fonts.css';</1> は Inter（バリアブル版、すべてのウェイトが 1 ファイル）と JetBrains Mono の 400 と 500 を取り込みます。<2>--nv-font-sans</2> と <3>--nv-font-mono</3> が指すファミリーです。フォントはあなたのアプリが配信し、ほかの CSS の import と同じようにバンドルされます。Google からは何も読み込まれず、ブラウザーはページが使う文字セットだけをダウンロードします。この import がなければ、代わりにシステムのフォントが使われます。",
+    "tr": "Tek bir import ikisini de yükler: <1>import '@nurvus/ui/fonts.css';</1>, Inter'i (değişken sürüm, her kalınlık tek dosyada) ve JetBrains Mono 400 ile 500'ü getirir; bunlar <2>--nv-font-sans</2> ve <3>--nv-font-mono</3> değişkenlerinin adlandırdığı ailelerdir. Onları uygulamanız sunar, herhangi bir CSS import'u gibi paketlenirler; Google'dan hiçbir şey yüklenmez ve tarayıcı yalnızca sayfanın kullandığı alfabeleri indirir. Bu import olmadan bunun yerine sistemin kendi yazı tipi kullanılır.",
+    "ru": "Один импорт загружает обе: <1>import '@nurvus/ui/fonts.css';</1> подключает Inter (вариативная версия, все значения насыщенности в одном файле) и JetBrains Mono 400 и 500 — семейства, на которые указывают <2>--nv-font-sans</2> и <3>--nv-font-mono</3>. Их раздаёт ваше приложение, они попадают в сборку, как любой импорт CSS; с Google ничего не загружается, а браузер скачивает только те алфавиты, которые использует страница. Без этого импорта используется системный шрифт.",
+    "zh": "一次 import 加载两者：<1>import '@nurvus/ui/fonts.css';</1> 引入 Inter（可变版本，所有字重在一个文件里）以及 JetBrains Mono 400 和 500，也就是 <2>--nv-font-sans</2> 和 <3>--nv-font-mono</3> 所指的字体族。字体由你的应用提供，像任何 CSS import 一样打包；不会从 Google 加载任何东西，浏览器只下载页面用到的字母表。没有它，则改用系统自带的字体。",
+    "pt": "Um único import carrega as duas: <1>import '@nurvus/ui/fonts.css';</1> traz a Inter (a versão variável, todos os pesos em um arquivo) e a JetBrains Mono 400 e 500, as famílias que <2>--nv-font-sans</2> e <3>--nv-font-mono</3> nomeiam. Seu app as serve, empacotadas como qualquer import de CSS; nada é carregado do Google, e o navegador baixa apenas os alfabetos que a página usa. Sem ele, a fonte do próprio sistema é usada no lugar."
+  },
+  "The Five Type Roles": {
+    "ja": "5 つの文字ロール",
+    "tr": "Beş Yazı Rolü",
+    "ru": "Пять ролей текста",
+    "zh": "五个文字角色",
+    "pt": "Os Cinco Papéis de Texto"
+  },
+  "Use them with <1>Text</1>: <2><Text variant=\"caption\"></2>.": {
+    "ja": "<1>Text</1> で使います：<2><Text variant=\"caption\"></2>。",
+    "tr": "Bunları <1>Text</1> ile kullanın: <2><Text variant=\"caption\"></2>.",
+    "ru": "Используйте их с <1>Text</1>: <2><Text variant=\"caption\"></2>.",
+    "zh": "通过 <1>Text</1> 使用：<2><Text variant=\"caption\"></2>。",
+    "pt": "Use-os com <1>Text</1>: <2><Text variant=\"caption\"></2>."
+  },
+  "In Practice": {
+    "ja": "実際の使われ方",
+    "tr": "Uygulamada",
+    "ru": "На практике",
+    "zh": "实际应用",
+    "pt": "Na Prática"
+  },
+  "A sign-in card from NURVUS's parts (<1>Patterns › Sign In</1>), every text in it labelled: what draws it, its size on its line, its weight, and the role when the size and the line are a role's. The labels are read from the card as your browser draws it, so they follow a theme or your text size. Words inside a component (a field's label, a button's words) take the component's own size, on the same scale: most are a role's size at another weight.": {
+    "ja": "NURVUS のパーツで作ったサインインカード（<1>パターン › サインイン</1>）です。中のテキストすべてにラベルが付いています：何が描いているか、行に対するサイズ、ウェイト、そしてサイズと行がロールのものと同じならそのロール。ラベルはブラウザーが描いたカードから読み取るので、テーマや文字サイズの設定に追従します。コンポーネントの中の言葉（フィールドのラベル、ボタンの文字）は、同じスケール上のコンポーネント独自のサイズになります。ほとんどはロールのサイズで、ウェイトだけが違います。",
+    "tr": "NURVUS'un parçalarından bir oturum açma kartı (<1>Kalıplar › Oturum Açma</1>); içindeki her metin etiketlenmiştir: onu neyin çizdiği, satırı üzerindeki boyutu, kalınlığı ve boyut ile satır bir role aitse o rol. Etiketler, tarayıcınız kartı çizerken karttan okunur; bu yüzden bir temayı ya da metin boyutunuzu izlerler. Bir bileşenin içindeki sözcükler (bir alanın etiketi, bir düğmenin sözcükleri) aynı ölçekte bileşenin kendi boyutunu alır: çoğu, bir rolün boyutunun başka bir kalınlıktaki hâlidir.",
+    "ru": "Карточка входа из компонентов NURVUS (<1>Паттерны › Вход</1>), где подписан каждый текст: что его рисует, его размер на его строке, его насыщенность и роль, если размер и строка совпадают с ролью. Подписи считываются с карточки в том виде, в каком её рисует ваш браузер, поэтому они следуют за темой и вашим размером текста. Слова внутри компонента (метка поля, текст кнопки) берут собственный размер компонента с той же шкалы: чаще всего это размер одной из ролей с другой насыщенностью.",
+    "zh": "一张用 NURVUS 部件做成的登录卡片（<1>模式 › 登录</1>），其中每段文字都有标注：由什么绘制、字号与行高、字重，以及当字号和行高与某个角色相同时对应的角色。标注是从浏览器实际绘制的卡片上读取的，所以会跟随主题或你的文字大小。组件内部的文字（字段的标签、按钮的文字）采用组件自己的尺寸，仍在同一套尺度上：大多数是某个角色的字号配另一种字重。",
+    "pt": "Um cartão de login feito com as peças do NURVUS (<1>Padrões › Entrar</1>), com cada texto rotulado: o que o desenha, seu tamanho em sua linha, seu peso e o papel, quando o tamanho e a linha são os de um papel. Os rótulos são lidos do cartão como seu navegador o desenha, então acompanham um tema ou o seu tamanho de texto. As palavras dentro de um componente (o rótulo de um campo, as palavras de um botão) usam o tamanho do próprio componente, na mesma escala: a maioria é o tamanho de um papel em outro peso."
+  },
+  "A sign-in card with each of its texts labelled by size": {
+    "ja": "各テキストにサイズのラベルが付いたサインインカード",
+    "tr": "Her metni boyutuyla etiketlenmiş bir oturum açma kartı",
+    "ru": "Карточка входа, где каждый текст подписан своим размером",
+    "zh": "每段文字都标注了尺寸的登录卡片",
+    "pt": "Um cartão de login com cada texto rotulado pelo tamanho"
+  },
+  "What is 13px?": {
+    "ja": "13px とは？",
+    "tr": "13px nedir?",
+    "ru": "Что такое 13px?",
+    "zh": "13px 是什么？",
+    "pt": "O que é 13px?"
+  },
+  "The code and value size. JetBrains Mono's letters are wider than Inter's, so code set one pixel smaller looks the same size as 14px caption text next to it. 13 isn't a multiple of 4, and font sizes don't need to be: what sits on the grid is the 20px line under it.": {
+    "ja": "コードと値のサイズです。JetBrains Mono の文字は Inter より幅が広いので、1 ピクセル小さく組んだコードは、隣の 14px の caption テキストと同じ大きさに見えます。13 は 4 の倍数ではありませんが、フォントサイズはそうである必要がありません。グリッドに乗るのは、その下にある 20px の行です。",
+    "tr": "Kod ve değer boyutu. JetBrains Mono'nun harfleri Inter'inkilerden geniştir, bu yüzden bir piksel küçük dizilen kod, yanındaki 14px caption metniyle aynı boyutta görünür. 13, 4'ün katı değildir; yazı boyutlarının da olması gerekmez: ızgaraya oturan, altındaki 20px'lik satırdır.",
+    "ru": "Размер кода и значений. Буквы JetBrains Mono шире, чем у Inter, поэтому код, набранный на один пиксель мельче, выглядит того же размера, что и текст caption 14px рядом с ним. 13 не кратно 4, и размерам шрифта это не нужно: на сетке лежит строка 20px под ним.",
+    "zh": "代码和值的字号。JetBrains Mono 的字母比 Inter 的宽，所以小一个像素的代码与旁边 14px 的 caption 文字看起来一样大。13 不是 4 的倍数，字号也不必是：落在网格上的是它下面 20px 的行。",
+    "pt": "O tamanho de código e valores. As letras da JetBrains Mono são mais largas que as da Inter, então o código um pixel menor parece do mesmo tamanho que o texto caption de 14px ao lado. 13 não é múltiplo de 4, e tamanhos de fonte não precisam ser: o que fica na grade é a linha de 20px sob ele."
+  },
+  "Inter 14px (caption)": {
+    "ja": "Inter 14px (caption)",
+    "tr": "Inter 14px (caption)",
+    "ru": "Inter 14px (caption)",
+    "zh": "Inter 14px (caption)",
+    "pt": "Inter 14px (caption)"
+  },
+  "JetBrains Mono 13px (mono)": {
+    "ja": "JetBrains Mono 13px (mono)",
+    "tr": "JetBrains Mono 13px (mono)",
+    "ru": "JetBrains Mono 13px (mono)",
+    "zh": "JetBrains Mono 13px (mono)",
+    "pt": "JetBrains Mono 13px (mono)"
+  },
+  "JetBrains Mono 14px, for comparison": {
+    "ja": "JetBrains Mono 14px（比較用）",
+    "tr": "JetBrains Mono 14px, karşılaştırma için",
+    "ru": "JetBrains Mono 14px, для сравнения",
+    "zh": "JetBrains Mono 14px，用于对比",
+    "pt": "JetBrains Mono 14px, para comparação"
+  },
+  "Text Under 14": {
+    "ja": "14 未満のテキスト",
+    "tr": "14'ün Altındaki Metin",
+    "ru": "Текст мельче 14",
+    "zh": "小于 14 的文字",
+    "pt": "Texto Abaixo de 14"
+  },
+  "Running text is never under 14: a sentence, an address, a table cell or a label is <1>caption</1> (14 on 20) or <2>body</2>. A size under 14 belongs to a part, for words that sit against something bigger that says what they are about: a hint under its field, a count after its label. Words on their own at 12 are hard to read at arm's length, so a page never sets its own text there. To make text quieter, use the muted colour at 14, not a smaller size.": {
+    "ja": "本文が 14 未満になることはありません。文、住所、表のセル、ラベルは <1>caption</1>（20 の行に 14）か <2>body</2> です。14 未満のサイズはパーツのもので、何についての言葉かを示すより大きなものに添えられる言葉に使います：フィールドの下のヒント、ラベルの後ろの件数など。12 の言葉だけが単独であると腕の長さの距離では読みにくいので、ページが自分のテキストをそのサイズにすることはありません。テキストを控えめにしたいときは、サイズを小さくするのではなく、14 のまま控えめな色を使います。",
+    "tr": "Akan metin asla 14'ün altında olmaz: bir cümle, bir adres, bir tablo hücresi ya da bir etiket <1>caption</1> (20'lik satırda 14) ya da <2>body</2> olur. 14'ün altındaki bir boyut bir parçaya aittir; ne hakkında olduklarını söyleyen daha büyük bir şeyin yanında duran sözcükler içindir: alanının altındaki bir ipucu, etiketinden sonraki bir sayı. 12'de tek başına duran sözcükleri kol mesafesinden okumak zordur, bu yüzden bir sayfa kendi metnini asla o boyuta ayarlamaz. Metni daha sessiz yapmak için daha küçük bir boyut değil, 14'te soluk rengi kullanın.",
+    "ru": "Основной текст никогда не бывает мельче 14: предложение, адрес, ячейка таблицы или метка — это <1>caption</1> (14 на строке 20) или <2>body</2>. Размер меньше 14 принадлежит компоненту и нужен для слов, стоящих рядом с чем-то более крупным, что объясняет, о чём они: пояснение под своим полем, счётчик после своей метки. Отдельно стоящие слова размером 12 трудно читать на расстоянии вытянутой руки, поэтому страница никогда не задаёт такой размер собственному тексту. Чтобы сделать текст тише, используйте приглушённый цвет при 14, а не меньший размер.",
+    "zh": "正文从不小于 14：一句话、一个地址、一个表格单元格或一个标签用 <1>caption</1>（14 字号、20 行高）或 <2>body</2>。小于 14 的字号属于部件，用于贴着更大内容的文字，由那个更大的内容说明它们是关于什么的：字段下方的提示、标签后面的计数。单独出现的 12 号文字在一臂距离外很难阅读，所以页面从不把自己的文字设为这个大小。想让文字更低调，请在 14 号上使用弱化色，而不是更小的字号。",
+    "pt": "O texto corrido nunca fica abaixo de 14: uma frase, um endereço, uma célula de tabela ou um rótulo é <1>caption</1> (14 em linha de 20) ou <2>body</2>. Um tamanho abaixo de 14 pertence a uma peça, para palavras que ficam junto de algo maior que diz do que elas tratam: uma dica sob seu campo, uma contagem depois de seu rótulo. Palavras sozinhas em 12 são difíceis de ler à distância de um braço, então uma página nunca define seu próprio texto nesse tamanho. Para deixar o texto mais discreto, use a cor suave em 14, não um tamanho menor."
+  },
+  "13 on 20 · a tooltip, a page-link row (Anchor), a mono value": {
+    "ja": "20 の行に 13 · ツールチップ、ページ内リンクの行（Anchor）、mono の値",
+    "tr": "20'lik satırda 13 · bir ipucu balonu, bir sayfa içi bağlantı satırı (Anchor), bir mono değer",
+    "ru": "13 на строке 20 · подсказка, строка ссылки по странице (Anchor), значение mono",
+    "zh": "13 字号、20 行高 · 工具提示、页内链接行（Anchor）、mono 值",
+    "pt": "13 em linha de 20 · um tooltip, uma linha de link da página (Anchor), um valor mono"
+  },
+  "12 on 18 · a Badge's count, a Tag": {
+    "ja": "18 の行に 12 · Badge の件数、Tag",
+    "tr": "18'lik satırda 12 · bir Badge'in sayısı, bir Tag",
+    "ru": "12 на строке 18 · счётчик Badge, Tag",
+    "zh": "12 字号、18 行高 · Badge 的计数、Tag",
+    "pt": "12 em linha de 18 · a contagem de um Badge, um Tag"
+  },
+  "12 on 16 · help and error text under a field (hint)": {
+    "ja": "16 の行に 12 · フィールドの下のヘルプとエラーのテキスト（hint）",
+    "tr": "16'lık satırda 12 · bir alanın altındaki yardım ve hata metni (hint)",
+    "ru": "12 на строке 16 · текст справки и ошибки под полем (hint)",
+    "zh": "12 字号、16 行高 · 字段下方的帮助和错误文字（hint）",
+    "pt": "12 em linha de 16 · texto de ajuda e de erro sob um campo (hint)"
+  },
+  "12 on 16 · a group's name, in capitals (eyebrow)": {
+    "ja": "16 の行に 12 · 大文字のグループ名（eyebrow）",
+    "tr": "16'lık satırda 12 · büyük harflerle bir grubun adı (eyebrow)",
+    "ru": "12 на строке 16 · название группы прописными (eyebrow)",
+    "zh": "12 字号、16 行高 · 大写的分组名称（eyebrow）",
+    "pt": "12 em linha de 16 · o nome de um grupo, em maiúsculas (eyebrow)"
+  },
+  "12 on 16 · a calendar's day heads, a legend, the smallest Button": {
+    "ja": "16 の行に 12 · カレンダーの曜日見出し、凡例、最小の Button",
+    "tr": "16'lık satırda 12 · bir takvimin gün başlıkları, bir gösterge, en küçük Button",
+    "ru": "12 на строке 16 · заголовки дней в календаре, легенда, самая маленькая Button",
+    "zh": "12 字号、16 行高 · 日历的星期表头、图例、最小的 Button",
+    "pt": "12 em linha de 16 · os cabeçalhos dos dias de um calendário, uma legenda, o menor Button"
+  },
+  "11 · a history row's number and time": {
+    "ja": "11 · 履歴の行の番号と時刻",
+    "tr": "11 · bir geçmiş satırının numarası ve saati",
+    "ru": "11 · номер и время строки истории",
+    "zh": "11 · 历史记录行的编号和时间",
+    "pt": "11 · o número e a hora de uma linha do histórico"
+  },
+  "In an app: reach for the part, and its small text comes with it. Where an app draws a field or a group of its own, it uses one of the two small roles below, never a size written by hand. Nothing an app writes itself is under 12, and 11 stays HistoryList's alone.": {
+    "ja": "アプリでは、パーツを使えば小さなテキストも一緒に付いてきます。アプリが独自のフィールドやグループを描く場合は、下の 2 つの小さなロールのどちらかを使い、サイズを手書きすることはありません。アプリが自分で書くものが 12 未満になることはなく、11 は HistoryList だけのものです。",
+    "tr": "Bir uygulamada: parçayı kullanın, küçük metni onunla birlikte gelir. Bir uygulama kendi alanını ya da grubunu çizdiğinde, aşağıdaki iki küçük rolden birini kullanır, asla elle yazılmış bir boyut kullanmaz. Bir uygulamanın kendi yazdığı hiçbir şey 12'nin altında olmaz; 11 de yalnızca HistoryList'e aittir.",
+    "ru": "В приложении: берите компонент, и его мелкий текст придёт вместе с ним. Там, где приложение рисует собственное поле или группу, оно использует одну из двух малых ролей ниже, а не размер, записанный вручную. Ничто из того, что приложение пишет само, не бывает мельче 12, а 11 остаётся только за HistoryList.",
+    "zh": "在应用中：直接用部件，小字会随它一起来。应用自己绘制字段或分组时，使用下面两个小角色之一，绝不手写字号。应用自己写的任何文字都不小于 12，11 只属于 HistoryList。",
+    "pt": "Em um app: use a peça, e o texto pequeno dela vem junto. Onde um app desenha um campo ou um grupo próprio, ele usa um dos dois papéis pequenos abaixo, nunca um tamanho escrito à mão. Nada que um app escreve por conta própria fica abaixo de 12, e 11 continua sendo só do HistoryList."
+  },
+  "Two Small Roles: Hint and Eyebrow": {
+    "ja": "2 つの小さなロール：Hint と Eyebrow",
+    "tr": "İki Küçük Rol: Hint ve Eyebrow",
+    "ru": "Две малые роли: Hint и Eyebrow",
+    "zh": "两个小角色：Hint 和 Eyebrow",
+    "pt": "Dois Papéis Pequenos: Hint e Eyebrow"
+  },
+  "Two of those small sizes have a name, so an app that draws its own field or its own group writes the role and not the numbers: <1><Text variant=\"hint\"></1> and <2><Text variant=\"eyebrow\"></2>. They are the sizes NURVUS's own parts use (TextField's help and error, Checkbox's hint; Menu's and Select's group names, PageHeader's eyebrow), from the same tokens, so an app's own match them. Neither is for running text: a sentence that stands on its own is <3>caption</3> or <4>body</4>.": {
+    "ja": "これらの小さなサイズのうち 2 つには名前があるので、独自のフィールドやグループを描くアプリは、数値ではなくロールを書きます：<1><Text variant=\"hint\"></1> と <2><Text variant=\"eyebrow\"></2>。これらは NURVUS 自身のパーツが使うサイズ（TextField のヘルプとエラー、Checkbox のヒント、Menu と Select のグループ名、PageHeader の eyebrow）で、同じトークンから来るので、アプリ独自のものもそれらと揃います。どちらも本文用ではありません。単独で成り立つ文は <3>caption</3> か <4>body</4> です。",
+    "tr": "Bu küçük boyutlardan ikisinin bir adı vardır; böylece kendi alanını ya da kendi grubunu çizen bir uygulama sayıları değil rolü yazar: <1><Text variant=\"hint\"></1> ve <2><Text variant=\"eyebrow\"></2>. Bunlar NURVUS'un kendi parçalarının kullandığı boyutlardır (TextField'ın yardımı ve hatası, Checkbox'ın ipucu; Menu ve Select'in grup adları, PageHeader'ın eyebrow'u), aynı token'lardan gelir, bu yüzden bir uygulamanın kendi öğeleri onlarla uyuşur. İkisi de akan metin için değildir: tek başına duran bir cümle <3>caption</3> ya da <4>body</4> olur.",
+    "ru": "У двух из этих малых размеров есть имя, поэтому приложение, которое рисует собственное поле или собственную группу, пишет роль, а не числа: <1><Text variant=\"hint\"></1> и <2><Text variant=\"eyebrow\"></2>. Это размеры, которые используют собственные компоненты NURVUS (справка и ошибка TextField, пояснение Checkbox; названия групп Menu и Select, eyebrow у PageHeader), из тех же токенов, так что собственные элементы приложения с ними совпадают. Ни одна из них не предназначена для основного текста: самостоятельное предложение — это <3>caption</3> или <4>body</4>.",
+    "zh": "这些小字号中有两个有名字，所以自己绘制字段或分组的应用写的是角色而不是数字：<1><Text variant=\"hint\"></1> 和 <2><Text variant=\"eyebrow\"></2>。它们就是 NURVUS 自身部件使用的字号（TextField 的帮助和错误、Checkbox 的提示；Menu 和 Select 的分组名称、PageHeader 的 eyebrow），来自相同的令牌，所以应用自己的文字与之一致。两者都不用于正文：独立成句的文字用 <3>caption</3> 或 <4>body</4>。",
+    "pt": "Dois desses tamanhos pequenos têm nome, então um app que desenha seu próprio campo ou seu próprio grupo escreve o papel e não os números: <1><Text variant=\"hint\"></1> e <2><Text variant=\"eyebrow\"></2>. São os tamanhos que as próprias peças do NURVUS usam (a ajuda e o erro do TextField, a dica do Checkbox; os nomes de grupo de Menu e Select, o eyebrow do PageHeader), dos mesmos tokens, então os de um app combinam com eles. Nenhum é para texto corrido: uma frase que se sustenta sozinha é <3>caption</3> ou <4>body</4>."
+  },
+  "<1>hint</1> goes under the thing it explains, 4 from it, and is tied to it for screen readers (<2>aria-describedby</2>; in React Native <3>accessibilityHint</3>). It is 12 on a 16 line, in the muted colour: smaller than the label and the value of its field, so the three read in that order, and its line is on the 4 grid, so a field with help is a whole number of steps tall (20, 4, 40, 4, 16).": {
+    "ja": "<1>hint</1> は説明する対象の下、4 離して置き、スクリーンリーダー向けに対象と結び付けます（<2>aria-describedby</2>、React Native では <3>accessibilityHint</3>）。16 の行に 12、控えめな色です。フィールドのラベルや値より小さいので、3 つはその順に読まれます。行は 4 のグリッドに乗るので、ヘルプ付きのフィールドの高さはステップの整数倍になります（20、4、40、4、16）。",
+    "tr": "<1>hint</1>, açıkladığı şeyin altına, ondan 4 uzağa gider ve ekran okuyucular için ona bağlanır (<2>aria-describedby</2>; React Native'de <3>accessibilityHint</3>). 16'lık satırda 12'dir, soluk renktedir: alanının etiketinden ve değerinden küçüktür, böylece üçü bu sırayla okunur; satırı da 4'lük ızgaradadır, böylece yardımlı bir alanın yüksekliği tam sayıda adım olur (20, 4, 40, 4, 16).",
+    "ru": "<1>hint</1> ставится под тем, что поясняет, на расстоянии 4, и связывается с ним для программ чтения с экрана (<2>aria-describedby</2>; в React Native — <3>accessibilityHint</3>). Это 12 на строке 16, приглушённым цветом: мельче метки и значения своего поля, поэтому все три читаются в этом порядке, а его строка лежит на сетке с шагом 4, так что поле со справкой имеет высоту в целое число шагов (20, 4, 40, 4, 16).",
+    "zh": "<1>hint</1> 放在它所说明的内容下方，相距 4，并为屏幕阅读器与之关联（<2>aria-describedby</2>；在 React Native 中为 <3>accessibilityHint</3>）。它是 12 字号、16 行高，使用弱化色：比字段的标签和值都小，所以三者按这个顺序被读到；它的行落在 4 的网格上，所以带帮助的字段高度是整数个步长（20、4、40、4、16）。",
+    "pt": "<1>hint</1> fica sob aquilo que explica, a 4 de distância, e é ligado a ele para leitores de tela (<2>aria-describedby</2>; no React Native, <3>accessibilityHint</3>). É 12 em linha de 16, na cor suave: menor que o rótulo e o valor de seu campo, então os três são lidos nessa ordem, e sua linha fica na grade de 4, então um campo com ajuda tem um número inteiro de passos de altura (20, 4, 40, 4, 16)."
+  },
+  "<1>eyebrow</1> goes over the things it names, one line, a word or two. Capitals are slower to read, so never a sentence. Over a page's one headline PageHeader sets its letters wider apart and in the accent; everywhere else it is muted.": {
+    "ja": "<1>eyebrow</1> は名付ける対象の上に、1 行、1 語か 2 語で置きます。大文字は読むのに時間がかかるので、文には決して使いません。ページにひとつの見出しの上では、PageHeader が字間を広げてアクセントの色にします。それ以外の場所では控えめな色です。",
+    "tr": "<1>eyebrow</1>, adlandırdığı şeylerin üstüne gider; tek satır, bir iki sözcük. Büyük harfler daha yavaş okunur, bu yüzden asla bir cümle olmaz. Bir sayfanın tek başlığının üstünde PageHeader harflerini daha aralıklı ve vurgu renginde dizer; başka her yerde soluktur.",
+    "ru": "<1>eyebrow</1> ставится над тем, что называет: одна строка, одно-два слова. Прописные читаются медленнее, поэтому никогда не предложение. Над единственным заголовком страницы PageHeader набирает его буквы вразрядку и акцентным цветом; во всех остальных местах он приглушённый.",
+    "zh": "<1>eyebrow</1> 放在它所命名的内容上方，一行，一两个词。大写字母读起来更慢，所以绝不用于句子。在页面唯一的大标题上方，PageHeader 会把它的字距拉宽并使用强调色；在其他地方它都是弱化色。",
+    "pt": "<1>eyebrow</1> fica sobre as coisas que nomeia, em uma linha, uma ou duas palavras. Maiúsculas são mais lentas de ler, então nunca uma frase. Sobre o único título de uma página, o PageHeader afasta mais suas letras e usa a cor de destaque; em todos os outros lugares é suave."
+  },
+  "Not for a table's cells, a label beside a field, or a note under a paragraph: those are <1>caption</1>, in the muted colour when they should be quieter.": {
+    "ja": "表のセル、フィールドの横のラベル、段落の下の注記には使いません。それらは <1>caption</1> で、控えめにしたいときは控えめな色にします。",
+    "tr": "Bir tablonun hücreleri, bir alanın yanındaki etiket ya da bir paragrafın altındaki not için değildir: bunlar <1>caption</1> olur, daha sessiz olmaları gerektiğinde soluk renkte.",
+    "ru": "Не для ячеек таблицы, метки рядом с полем или примечания под абзацем: это <1>caption</1>, приглушённым цветом, когда они должны быть тише.",
+    "zh": "不用于表格单元格、字段旁的标签或段落下方的注释：这些用 <1>caption</1>，需要更低调时用弱化色。",
+    "pt": "Não é para as células de uma tabela, um rótulo ao lado de um campo ou uma nota sob um parágrafo: esses são <1>caption</1>, na cor suave quando devem ser mais discretos."
+  },
+  "Lines on the Grid": {
+    "ja": "グリッドに乗る行",
+    "tr": "Izgaradaki Satırlar",
+    "ru": "Строки на сетке",
+    "zh": "落在网格上的行",
+    "pt": "Linhas na Grade"
+  },
+  "Every line height of the five roles is a multiple of 4: title 28, body 24, caption and mono 20. So a block of text is always a whole number of grid steps tall, and spacing below it stays on the grid. The faint lines are every 4px. (The two small roles' 16 is on it too.)": {
+    "ja": "5 つのロールの行の高さはすべて 4 の倍数です：title 28、body 24、caption と mono は 20。そのため、テキストのブロックの高さは常にグリッドのステップの整数倍になり、その下の余白もグリッドに乗ったままです。薄い線は 4px ごとに引かれています。（2 つの小さなロールの 16 もグリッドに乗ります。）",
+    "tr": "Beş rolün her satır yüksekliği 4'ün katıdır: title 28, body 24, caption ve mono 20. Böylece bir metin bloğunun yüksekliği her zaman tam sayıda ızgara adımıdır ve altındaki boşluk ızgarada kalır. Silik çizgiler her 4px'te bir çizilir. (İki küçük rolün 16'sı da ızgaradadır.)",
+    "ru": "Высота строки каждой из пяти ролей кратна 4: title 28, body 24, caption и mono 20. Поэтому блок текста всегда имеет высоту в целое число шагов сетки, и отступ под ним остаётся на сетке. Бледные линии идут через каждые 4px. (16 у двух малых ролей тоже лежит на ней.)",
+    "zh": "五个角色的行高都是 4 的倍数：title 28、body 24、caption 和 mono 20。因此一段文字的高度总是整数个网格步长，它下方的间距也保持在网格上。浅色的线每 4px 一条。（两个小角色的 16 也在网格上。）",
+    "pt": "Toda altura de linha dos cinco papéis é múltiplo de 4: title 28, body 24, caption e mono 20. Assim, um bloco de texto sempre tem um número inteiro de passos da grade de altura, e o espaçamento abaixo dele continua na grade. As linhas claras ficam a cada 4px. (O 16 dos dois papéis pequenos também está nela.)"
+  },
+  "A paragraph in the body role: 16px type on a 24px line. Six grid steps per line, however many lines it runs to, so whatever comes after it starts on the grid too.": {
+    "ja": "body ロールの段落です：24px の行に 16px の文字。何行になっても 1 行あたりグリッド 6 ステップなので、その後に続くものもグリッドの上から始まります。",
+    "tr": "body rolünde bir paragraf: 24px'lik satırda 16px yazı. Kaç satır sürerse sürsün satır başına altı ızgara adımı; böylece ardından gelen her şey de ızgarada başlar.",
+    "ru": "Абзац в роли body: шрифт 16px на строке 24px. Шесть шагов сетки на строку, сколько бы строк он ни занял, так что всё, что идёт после него, тоже начинается на сетке.",
+    "zh": "body 角色的段落：16px 的字，24px 的行。无论有多少行，每行都是六个网格步长，所以它后面的内容也从网格上开始。",
+    "pt": "Um parágrafo no papel body: texto de 16px em linha de 24px. Seis passos da grade por linha, por mais linhas que tenha, então o que vier depois dele também começa na grade."
+  },
+  "Text, Title or a paragraph?": {
+    "ja": "Text、Title、それとも段落？",
+    "tr": "Text, Title ya da bir paragraf?",
+    "ru": "Text, Title или абзац?",
+    "zh": "Text、Title 还是段落？",
+    "pt": "Text, Title ou um parágrafo?"
+  },
+  "A Card's Title, and Words People Wrote": {
+    "ja": "カードのタイトルと、人が書いた言葉",
+    "tr": "Bir Kartın Başlığı ve İnsanların Yazdığı Sözcükler",
+    "ru": "Заголовок карточки и слова, написанные людьми",
+    "zh": "卡片的标题，以及人们写下的文字",
+    "pt": "O Título de um Cartão e as Palavras que as Pessoas Escreveram"
+  },
+  "<1>A card's title</1> (a note, a run, a photo's name on its card): the body role at semibold, 16px on a 24px line, <2><Text variant=\"body\" weight=\"semibold\"></2>. The title role (22px) is for panels and sections; on a card it shouts over the words under it.": {
+    "ja": "<1>カードのタイトル</1>（ノート、ラン、カード上の写真の名前）：body ロールのセミボールド、24px の行に 16px、<2><Text variant=\"body\" weight=\"semibold\"></2>。title ロール（22px）はパネルとセクション用で、カードの上ではその下の言葉に対して強すぎます。",
+    "tr": "<1>Bir kartın başlığı</1> (bir not, bir run, kartındaki bir fotoğrafın adı): yarı kalın body rolü, 24px'lik satırda 16px, <2><Text variant=\"body\" weight=\"semibold\"></2>. title rolü (22px) paneller ve bölümler içindir; bir kartta altındaki sözcükleri bastırır.",
+    "ru": "<1>Заголовок карточки</1> (заметка, выезд, название фотографии на её карточке): роль body полужирным, 16px на строке 24px, <2><Text variant=\"body\" weight=\"semibold\"></2>. Роль title (22px) — для панелей и разделов; на карточке она перекрикивает слова под ней.",
+    "zh": "<1>卡片的标题</1>（笔记、任务、卡片上照片的名称）：半粗的 body 角色，16px 字号、24px 行高，<2><Text variant=\"body\" weight=\"semibold\"></2>。title 角色（22px）用于面板和章节；放在卡片上会压过它下面的文字。",
+    "pt": "<1>O título de um cartão</1> (uma nota, um run, o nome de uma foto em seu cartão): o papel body em seminegrito, 16px em linha de 24px, <2><Text variant=\"body\" weight=\"semibold\"></2>. O papel title (22px) é para painéis e seções; em um cartão ele grita por cima das palavras abaixo."
+  },
+  "<1>Words people wrote</1> (a note, a comment): the body role, 16px, never caption, at any size of card. They are what the card is for; a label beside them can be caption.": {
+    "ja": "<1>人が書いた言葉</1>（ノート、コメント）：どのサイズのカードでも body ロールの 16px で、caption にはしません。カードはその言葉のためにあります。横のラベルは caption にできます。",
+    "tr": "<1>İnsanların yazdığı sözcükler</1> (bir not, bir yorum): kartın boyutu ne olursa olsun body rolü, 16px, asla caption değil. Kart onlar için vardır; yanlarındaki bir etiket caption olabilir.",
+    "ru": "<1>Слова, написанные людьми</1> (заметка, комментарий): роль body, 16px, никогда не caption, при любом размере карточки. Ради них карточка и существует; метка рядом с ними может быть caption.",
+    "zh": "<1>人们写下的文字</1>（笔记、评论）：无论卡片多大，都用 body 角色，16px，绝不用 caption。卡片就是为它们而存在的；旁边的标签可以用 caption。",
+    "pt": "<1>Palavras que as pessoas escreveram</1> (uma nota, um comentário): o papel body, 16px, nunca caption, em qualquer tamanho de cartão. É para elas que o cartão existe; um rótulo ao lado delas pode ser caption."
+  },
+  "<1>A list's items in a card</1> (a checklist): <2>Checkbox</2>'s own size, 14px on a 20px line beside its 16px box, while the note's text beside them stays 16.": {
+    "ja": "<1>カード内のリストの項目</1>（チェックリスト）：<2>Checkbox</2> 独自のサイズで、16px のボックスの横に 20px の行で 14px。その横のノートのテキストは 16 のままです。",
+    "tr": "<1>Bir karttaki liste öğeleri</1> (bir kontrol listesi): <2>Checkbox</2>'ın kendi boyutu, 16px'lik kutusunun yanında 20px'lik satırda 14px; yanlarındaki not metni ise 16 kalır.",
+    "ru": "<1>Пункты списка в карточке</1> (чек-лист): собственный размер <2>Checkbox</2>, 14px на строке 20px рядом с его квадратом 16px, а текст заметки рядом с ними остаётся 16.",
+    "zh": "<1>卡片中的列表项</1>（清单）：采用 <2>Checkbox</2> 自己的尺寸，在 16px 的方框旁为 14px 字号、20px 行高，而旁边笔记的文字保持 16。",
+    "pt": "<1>Os itens de uma lista em um cartão</1> (uma checklist): o tamanho do próprio <2>Checkbox</2>, 14px em linha de 20px ao lado de sua caixa de 16px, enquanto o texto da nota ao lado continua em 16."
+  },
+  "Fields on a Touch Screen": {
+    "ja": "タッチスクリーンのフィールド",
+    "tr": "Dokunmatik Ekranda Alanlar",
+    "ru": "Поля на сенсорном экране",
+    "zh": "触摸屏上的字段",
+    "pt": "Campos em uma Tela de Toque"
+  },
+  "Everything you type in is 16px on a touch screen, whatever its size: under 16px, iPhone zooms the page in when a field takes focus. <1>TextField</1> and <2>DateField</2> do it themselves; a field of your own needs <3>@media (pointer: coarse) { font-size: 1rem }</3>. A <4>Select</4> is a button, not a field you type in, so it keeps its size.": {
+    "ja": "タッチスクリーンでは、入力するものはサイズにかかわらずすべて 16px です。16px 未満だと、フィールドにフォーカスが入ったときに iPhone がページを拡大します。<1>TextField</1> と <2>DateField</2> は自分でそうします。独自のフィールドには <3>@media (pointer: coarse) { font-size: 1rem }</3> が必要です。<4>Select</4> はボタンで、入力するフィールドではないので、サイズはそのままです。",
+    "tr": "Dokunmatik ekranda içine yazdığınız her şey, boyutu ne olursa olsun 16px'tir: 16px'in altında iPhone, bir alan odağı aldığında sayfayı yakınlaştırır. <1>TextField</1> ve <2>DateField</2> bunu kendileri yapar; kendi alanınız için <3>@media (pointer: coarse) { font-size: 1rem }</3> gerekir. <4>Select</4> bir düğmedir, içine yazdığınız bir alan değildir, bu yüzden boyutunu korur.",
+    "ru": "Всё, во что вы вводите текст, на сенсорном экране имеет размер 16px, каким бы ни был размер поля: при размере меньше 16px iPhone увеличивает страницу, когда поле получает фокус. <1>TextField</1> и <2>DateField</2> делают это сами; вашему собственному полю нужно <3>@media (pointer: coarse) { font-size: 1rem }</3>. <4>Select</4> — это кнопка, а не поле для ввода, поэтому сохраняет свой размер.",
+    "zh": "在触摸屏上，凡是可输入的内容都是 16px，无论其尺寸如何：小于 16px 时，字段获得焦点后 iPhone 会放大页面。<1>TextField</1> 和 <2>DateField</2> 会自行处理；你自己的字段需要 <3>@media (pointer: coarse) { font-size: 1rem }</3>。<4>Select</4> 是按钮，不是输入字段，所以保持原有大小。",
+    "pt": "Tudo em que você digita tem 16px em uma tela de toque, seja qual for o tamanho: abaixo de 16px, o iPhone amplia a página quando um campo recebe o foco. <1>TextField</1> e <2>DateField</2> fazem isso sozinhos; um campo seu precisa de <3>@media (pointer: coarse) { font-size: 1rem }</3>. Um <4>Select</4> é um botão, não um campo em que se digita, então mantém seu tamanho."
+  },
+  "Bold, Italic, Underline": {
+    "ja": "太字、斜体、下線",
+    "tr": "Kalın, İtalik, Altı Çizili",
+    "ru": "Полужирный, курсив, подчёркивание",
+    "zh": "粗体、斜体、下划线",
+    "pt": "Negrito, Itálico, Sublinhado"
+  },
+  "<1>Bold:</1> <2><strong></2> for words that matter (screen readers know). For a label's look, <3>weight=\"semibold\"</3>.": {
+    "ja": "<1>太字：</1><2><strong></2> は重要な言葉に使います（スクリーンリーダーにも伝わります）。ラベルの見た目のためなら <3>weight=\"semibold\"</3>。",
+    "tr": "<1>Kalın:</1> önemli sözcükler için <2><strong></2> (ekran okuyucular bilir). Bir etiketin görünümü için <3>weight=\"semibold\"</3>.",
+    "ru": "<1>Полужирный:</1> <2><strong></2> для важных слов (программы чтения с экрана это знают). Для внешнего вида метки — <3>weight=\"semibold\"</3>.",
+    "zh": "<1>粗体：</1><2><strong></2> 用于重要的词（屏幕阅读器能识别）。只为标签的外观，用 <3>weight=\"semibold\"</3>。",
+    "pt": "<1>Negrito:</1> <2><strong></2> para palavras que importam (os leitores de tela sabem). Para a aparência de um rótulo, <3>weight=\"semibold\"</3>."
+  },
+  "<1>Italic:</1> <2><em></2> for stress, sparingly. Not for whole paragraphs: long italic is hard to read.": {
+    "ja": "<1>斜体：</1><2><em></2> は強調に、控えめに使います。段落全体には使いません。長い斜体は読みにくいためです。",
+    "tr": "<1>İtalik:</1> vurgu için <2><em></2>, ölçülü biçimde. Tüm paragraflar için değil: uzun italik zor okunur.",
+    "ru": "<1>Курсив:</1> <2><em></2> для смыслового ударения, изредка. Не для целых абзацев: длинный курсив трудно читать.",
+    "zh": "<1>斜体：</1><2><em></2> 用于强调，少量使用。不用于整段：长篇斜体难以阅读。",
+    "pt": "<1>Itálico:</1> <2><em></2> para ênfase, com moderação. Não para parágrafos inteiros: itálico longo é difícil de ler."
+  },
+  "<1>Underline:</1> only links. People read an underline as \"I can click this\", so don't underline anything else.": {
+    "ja": "<1>下線：</1>リンクだけです。下線は「これはクリックできる」と読み取られるので、ほかのものには下線を引かないでください。",
+    "tr": "<1>Altı çizili:</1> yalnızca bağlantılar. İnsanlar alt çizgiyi \"buna tıklayabilirim\" diye okur, bu yüzden başka hiçbir şeyin altını çizmeyin.",
+    "ru": "<1>Подчёркивание:</1> только ссылки. Люди читают подчёркивание как «на это можно нажать», поэтому не подчёркивайте ничего другого.",
+    "zh": "<1>下划线：</1>仅用于链接。人们把下划线理解为“这个可以点击”，所以不要给其他任何东西加下划线。",
+    "pt": "<1>Sublinhado:</1> só links. As pessoas leem um sublinhado como \"posso clicar aqui\", então não sublinhe mais nada."
+  },
+  "<1>Strikethrough:</1> <2><s></2> for something replaced, like an old price.": {
+    "ja": "<1>取り消し線：</1><2><s></2> は、古い価格のように置き換えられたものに使います。",
+    "tr": "<1>Üstü çizili:</1> eski bir fiyat gibi, yerine başkası gelen bir şey için <2><s></2>.",
+    "ru": "<1>Зачёркивание:</1> <2><s></2> для того, что заменено, например старой цены.",
+    "zh": "<1>删除线：</1><2><s></2> 用于被替换的内容，例如旧价格。",
+    "pt": "<1>Tachado:</1> <2><s></2> para algo substituído, como um preço antigo."
+  },
+  "<1>Code:</1> <2><code></2> inside a line; <3><Text variant=\"mono\"></3> for a value on its own.": {
+    "ja": "<1>コード：</1>行の中では <2><code></2>、単独の値には <3><Text variant=\"mono\"></3>。",
+    "tr": "<1>Kod:</1> satır içinde <2><code></2>; tek başına bir değer için <3><Text variant=\"mono\"></3>.",
+    "ru": "<1>Код:</1> <2><code></2> внутри строки; <3><Text variant=\"mono\"></3> для отдельно стоящего значения.",
+    "zh": "<1>代码：</1>行内用 <2><code></2>；单独的值用 <3><Text variant=\"mono\"></3>。",
+    "pt": "<1>Código:</1> <2><code></2> dentro de uma linha; <3><Text variant=\"mono\"></3> para um valor sozinho."
+  },
+  "<1>Links:</1> the <2>Link</2> component.": {
+    "ja": "<1>リンク：</1><2>Link</2> コンポーネント。",
+    "tr": "<1>Bağlantılar:</1> <2>Link</2> bileşeni.",
+    "ru": "<1>Ссылки:</1> компонент <2>Link</2>.",
+    "zh": "<1>链接：</1><2>Link</2> 组件。",
+    "pt": "<1>Links:</1> o componente <2>Link</2>."
+  },
+  "variant=\"title\"": {
+    "ja": "variant=\"title\"",
+    "tr": "variant=\"title\"",
+    "ru": "variant=\"title\"",
+    "zh": "variant=\"title\"",
+    "pt": "variant=\"title\""
+  },
+  "variant=\"body\", muted": {
+    "ja": "variant=\"body\"、控えめな色",
+    "tr": "variant=\"body\", soluk",
+    "ru": "variant=\"body\", приглушённый",
+    "zh": "variant=\"body\"，弱化色",
+    "pt": "variant=\"body\", suave"
+  },
+  "its message": {
+    "ja": "そのメッセージ",
+    "tr": "mesajı",
+    "ru": "его сообщение",
+    "zh": "它的消息",
+    "pt": "sua mensagem"
+  },
+  "its label": {
+    "ja": "そのラベル",
+    "tr": "etiketi",
+    "ru": "его метка",
+    "zh": "它的标签",
+    "pt": "seu rótulo"
+  },
+  "size=\"large\", what you type": {
+    "ja": "size=\"large\"、入力する文字",
+    "tr": "size=\"large\", yazdığınız metin",
+    "ru": "size=\"large\", то, что вы вводите",
+    "zh": "size=\"large\"，输入的内容",
+    "pt": "size=\"large\", o que você digita"
+  },
+  "Forgot your password?": {
+    "ja": "Forgot your password?",
+    "tr": "Forgot your password?",
+    "ru": "Forgot your password?",
+    "zh": "Forgot your password?",
+    "pt": "Forgot your password?"
+  },
+  "size=\"large\"": {
+    "ja": "size=\"large\"",
+    "tr": "size=\"large\"",
+    "ru": "size=\"large\"",
+    "zh": "size=\"large\"",
+    "pt": "size=\"large\""
+  },
+  "variant=\"caption\", muted; its Link 600": {
+    "ja": "variant=\"caption\"、控えめな色。その Link は 600",
+    "tr": "variant=\"caption\", soluk; Link'i 600",
+    "ru": "variant=\"caption\", приглушённый; его Link — 600",
+    "zh": "variant=\"caption\"，弱化色；其中的 Link 为 600",
+    "pt": "variant=\"caption\", suave; seu Link em 600"
+  }
+}

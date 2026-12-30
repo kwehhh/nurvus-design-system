@@ -1,0 +1,717 @@
+{
+  "@page": "Themes/Color contrast",
+  "Test a color before you use it. Text, graphics, controls and inputs are held to different rules; this page draws your color on the real components and measures each one against its own. It starts from the accent of the theme you have chosen. Nothing is saved.": {
+    "ja": "色を使う前にテストします。テキスト、グラフィック、コントロール、入力欄には、それぞれ異なるルールがあります。このページは、あなたの色を実際のコンポーネントに描き、それぞれのルールに照らして測ります。選んでいるテーマのアクセントから始まります。何も保存されません。",
+    "tr": "Bir rengi kullanmadan önce test edin. Metin, grafikler, denetimler ve giriş alanları farklı kurallara tabidir; bu sayfa renginizi gerçek bileşenlerin üzerine çizer ve her birini kendi kuralına göre ölçer. Seçtiğiniz temanın vurgu renginden başlar. Hiçbir şey kaydedilmez.",
+    "ru": "Проверьте цвет, прежде чем использовать его. К тексту, графике, элементам управления и полям ввода применяются разные правила; эта страница рисует ваш цвет на настоящих компонентах и измеряет каждый по его собственному правилу. Начинает она с акцентного цвета выбранной вами темы. Ничего не сохраняется.",
+    "zh": "在使用一种颜色之前先测试它。文字、图形、控件和输入框各有不同的规则；本页把你的颜色画在真实的组件上，并按各自的规则逐一测量。它从你所选主题的强调色开始。不会保存任何内容。",
+    "pt": "Teste uma cor antes de usá-la. Texto, elementos gráficos, controles e campos seguem regras diferentes; esta página desenha a sua cor nos componentes reais e mede cada um pela regra dele. Ela parte da cor de destaque do tema que você escolheu. Nada é salvo."
+  },
+  "Test a color": {
+    "ja": "色をテストする",
+    "tr": "Bir rengi test edin",
+    "ru": "Проверить цвет",
+    "zh": "测试一种颜色",
+    "pt": "Testar uma cor"
+  },
+  "Color": {
+    "ja": "色",
+    "tr": "Renk",
+    "ru": "Цвет",
+    "zh": "颜色",
+    "pt": "Cor"
+  },
+  "On": {
+    "ja": "背景",
+    "tr": "Zemin",
+    "ru": "На чём",
+    "zh": "放在",
+    "pt": "Sobre"
+  },
+  "Page": {
+    "ja": "ページ",
+    "tr": "Sayfa",
+    "ru": "Страница",
+    "zh": "页面",
+    "pt": "Página"
+  },
+  "Card": {
+    "ja": "カード",
+    "tr": "Kart",
+    "ru": "Карточка",
+    "zh": "卡片",
+    "pt": "Cartão"
+  },
+  "Your Own": {
+    "ja": "自分の色",
+    "tr": "Kendi Renginiz",
+    "ru": "Свой цвет",
+    "zh": "自定义",
+    "pt": "A Sua"
+  },
+  "Background": {
+    "ja": "背景色",
+    "tr": "Arka plan",
+    "ru": "Фон",
+    "zh": "背景",
+    "pt": "Fundo"
+  },
+  "Copy Values": {
+    "ja": "値をコピー",
+    "tr": "Değerleri Kopyala",
+    "ru": "Копировать значения",
+    "zh": "复制数值",
+    "pt": "Copiar Valores"
+  },
+  "Copy Banner Values": {
+    "ja": "バナーの値をコピー",
+    "tr": "Bant Değerlerini Kopyala",
+    "ru": "Копировать значения баннеров",
+    "zh": "复制横幅数值",
+    "pt": "Copiar Valores dos Banners"
+  },
+  "Copied": {
+    "ja": "コピーしました",
+    "tr": "Kopyalandı",
+    "ru": "Скопировано",
+    "zh": "已复制",
+    "pt": "Copiado"
+  },
+  "Copy failed": {
+    "ja": "コピーできませんでした",
+    "tr": "Kopyalanamadı",
+    "ru": "Не удалось скопировать",
+    "zh": "复制失败",
+    "pt": "Falha ao copiar"
+  },
+  "Reset": {
+    "ja": "リセット",
+    "tr": "Sıfırla",
+    "ru": "Сбросить",
+    "zh": "重置",
+    "pt": "Redefinir"
+  },
+  "Reset All": {
+    "ja": "すべてリセット",
+    "tr": "Tümünü Sıfırla",
+    "ru": "Сбросить все",
+    "zh": "全部重置",
+    "pt": "Redefinir Tudo"
+  },
+  "the page": {
+    "ja": "ページ",
+    "tr": "sayfa",
+    "ru": "странице",
+    "zh": "页面",
+    "pt": "a página"
+  },
+  "a card": {
+    "ja": "カード",
+    "tr": "kart",
+    "ru": "карточке",
+    "zh": "卡片",
+    "pt": "um cartão"
+  },
+  "your own color": {
+    "ja": "自分の色",
+    "tr": "kendi renginiz",
+    "ru": "вашем цвете",
+    "zh": "你自己的颜色",
+    "pt": "a sua própria cor"
+  },
+  "{color} on {ground} ({hex}). Passes {passes} of {all} uses.": {
+    "ja": "{color}、背景は{ground}（{hex}）。{all} 個の用途のうち {passes} 個に合格です。",
+    "tr": "{color}, zemin: {ground} ({hex}). {all} kullanımın {passes} tanesini geçiyor.",
+    "ru": "{color} на {ground} ({hex}). Проходит {passes} из {all} применений.",
+    "zh": "{color}，背景为{ground}（{hex}）。{all} 种用途中通过 {passes} 种。",
+    "pt": "{color} sobre {ground} ({hex}). Passa em {passes} de {all} usos."
+  },
+  "What this color can be used for here": {
+    "ja": "ここでこの色を使える用途",
+    "tr": "Bu rengin burada kullanılabileceği yerler",
+    "ru": "Для чего здесь можно использовать этот цвет",
+    "zh": "这种颜色在这里可以用于什么",
+    "pt": "Para que esta cor pode ser usada aqui"
+  },
+  ": passes": {
+    "ja": "：合格",
+    "tr": ": geçiyor",
+    "ru": ": проходит",
+    "zh": "：通过",
+    "pt": ": passa"
+  },
+  ": fails": {
+    "ja": "：不合格",
+    "tr": ": geçmiyor",
+    "ru": ": не проходит",
+    "zh": "：未通过",
+    "pt": ": não passa"
+  },
+  "Body Text": {
+    "ja": "本文",
+    "tr": "Gövde Metni",
+    "ru": "Основной текст",
+    "zh": "正文",
+    "pt": "Texto Corrido"
+  },
+  "Large Text": {
+    "ja": "大きなテキスト",
+    "tr": "Büyük Metin",
+    "ru": "Крупный текст",
+    "zh": "大号文字",
+    "pt": "Texto Grande"
+  },
+  "Icon": {
+    "ja": "アイコン",
+    "tr": "Simge",
+    "ru": "Значок",
+    "zh": "图标",
+    "pt": "Ícone"
+  },
+  "Link": {
+    "ja": "リンク",
+    "tr": "Bağlantı",
+    "ru": "Ссылка",
+    "zh": "链接",
+    "pt": "Link"
+  },
+  "white": {
+    "ja": "白",
+    "tr": "beyaz",
+    "ru": "белый",
+    "zh": "白色",
+    "pt": "branco"
+  },
+  "black": {
+    "ja": "黒",
+    "tr": "siyah",
+    "ru": "чёрный",
+    "zh": "黑色",
+    "pt": "preto"
+  },
+  "Button Fill, {color} words": {
+    "ja": "ボタンの塗り、言葉は{color}",
+    "tr": "Düğme Dolgusu, sözcükler {color}",
+    "ru": "Заливка кнопки, цвет слов: {color}",
+    "zh": "按钮填充，文字为{color}",
+    "pt": "Preenchimento de Botão, palavras em {color}"
+  },
+  "Outline Button": {
+    "ja": "outline のボタン",
+    "tr": "Outline Düğme",
+    "ru": "Кнопка outline",
+    "zh": "outline 按钮",
+    "pt": "Botão Outline"
+  },
+  "Focus Ring": {
+    "ja": "フォーカスリング",
+    "tr": "Odak Halkası",
+    "ru": "Кольцо фокуса",
+    "zh": "焦点环",
+    "pt": "Anel de Foco"
+  },
+  "Field Edge": {
+    "ja": "フィールドの縁",
+    "tr": "Alan Kenarı",
+    "ru": "Граница поля",
+    "zh": "输入框边线",
+    "pt": "Borda do Campo"
+  },
+  "Field Text": {
+    "ja": "フィールドのテキスト",
+    "tr": "Alan Metni",
+    "ru": "Текст поля",
+    "zh": "输入框文字",
+    "pt": "Texto do Campo"
+  },
+  "Checked Box": {
+    "ja": "チェック済みのボックス",
+    "tr": "İşaretli Kutu",
+    "ru": "Отмеченный флажок",
+    "zh": "已勾选的方框",
+    "pt": "Caixa Marcada"
+  },
+  "This color as CSS variables": {
+    "ja": "この色の CSS 変数",
+    "tr": "CSS değişkenleri olarak bu renk",
+    "ru": "Этот цвет в виде переменных CSS",
+    "zh": "这种颜色的 CSS 变量",
+    "pt": "Esta cor como variáveis CSS"
+  },
+  "Words on the ground": {
+    "ja": "背景の上の言葉",
+    "tr": "Zemin üzerindeki sözcükler",
+    "ru": "Слова на фоне",
+    "zh": "背景上的文字",
+    "pt": "Palavras sobre o fundo"
+  },
+  "Icon on the ground": {
+    "ja": "背景の上のアイコン",
+    "tr": "Zemin üzerindeki simge",
+    "ru": "Значок на фоне",
+    "zh": "背景上的图标",
+    "pt": "Ícone sobre o fundo"
+  },
+  "Fill on the ground": {
+    "ja": "背景の上の塗り",
+    "tr": "Zemin üzerindeki dolgu",
+    "ru": "Заливка на фоне",
+    "zh": "背景上的填充",
+    "pt": "Preenchimento sobre o fundo"
+  },
+  "Its number ({color}) on the fill": {
+    "ja": "塗りの上の数字（{color}）",
+    "tr": "Dolgu üzerindeki sayısı ({color})",
+    "ru": "Его число ({color}) на заливке",
+    "zh": "填充上的数字（{color}）",
+    "pt": "O número dele ({color}) sobre o preenchimento"
+  },
+  "Line on the ground": {
+    "ja": "背景の上の線",
+    "tr": "Zemin üzerindeki çizgi",
+    "ru": "Линия на фоне",
+    "zh": "背景上的线",
+    "pt": "Linha sobre o fundo"
+  },
+  "No least value: it decorates": {
+    "ja": "最小値なし：装飾です",
+    "tr": "En düşük değer yok: süslemedir",
+    "ru": "Минимума нет: это декор",
+    "zh": "没有最低值：它只是装饰",
+    "pt": "Sem valor mínimo: é decoração"
+  },
+  "Fill on the ground, at full strength": {
+    "ja": "背景の上の塗り（本来の濃さ）",
+    "tr": "Zemin üzerindeki dolgu, tam gücünde",
+    "ru": "Заливка на фоне в полную силу",
+    "zh": "背景上的填充（完整强度）",
+    "pt": "Preenchimento sobre o fundo, com força total"
+  },
+  "No least value: it cannot be used": {
+    "ja": "最小値なし：操作できません",
+    "tr": "En düşük değer yok: kullanılamaz",
+    "ru": "Минимума нет: им нельзя пользоваться",
+    "zh": "没有最低值：它不可操作",
+    "pt": "Sem valor mínimo: não pode ser usado"
+  },
+  "Link on the ground": {
+    "ja": "背景の上のリンク",
+    "tr": "Zemin üzerindeki bağlantı",
+    "ru": "Ссылка на фоне",
+    "zh": "背景上的链接",
+    "pt": "Link sobre o fundo"
+  },
+  "Link against the words around it": {
+    "ja": "まわりの言葉に対するリンク",
+    "tr": "Çevresindeki sözcüklere karşı bağlantı",
+    "ru": "Ссылка относительно слов вокруг неё",
+    "zh": "链接与周围文字的对比",
+    "pt": "Link em relação às palavras ao redor"
+  },
+  "Words ({color}) on the fill": {
+    "ja": "塗りの上の言葉（{color}）",
+    "tr": "Dolgu üzerindeki sözcükler ({color})",
+    "ru": "Слова ({color}) на заливке",
+    "zh": "填充上的文字（{color}）",
+    "pt": "Palavras ({color}) sobre o preenchimento"
+  },
+  "Words on the hovered fill, {hex}": {
+    "ja": "ホバー時の塗りの上の言葉、{hex}",
+    "tr": "Üzerine gelinen dolgudaki sözcükler, {hex}",
+    "ru": "Слова на заливке при наведении, {hex}",
+    "zh": "悬停填充上的文字，{hex}",
+    "pt": "Palavras sobre o preenchimento sob o ponteiro, {hex}"
+  },
+  "Words on the pressed fill, {hex}": {
+    "ja": "押下時の塗りの上の言葉、{hex}",
+    "tr": "Basılı dolgudaki sözcükler, {hex}",
+    "ru": "Слова на заливке при нажатии, {hex}",
+    "zh": "按下填充上的文字，{hex}",
+    "pt": "Palavras sobre o preenchimento pressionado, {hex}"
+  },
+  "Outline on the ground": {
+    "ja": "背景の上の輪郭",
+    "tr": "Zemin üzerindeki dış çizgi",
+    "ru": "Контур на фоне",
+    "zh": "背景上的轮廓",
+    "pt": "Contorno sobre o fundo"
+  },
+  "Ring on the ground": {
+    "ja": "背景の上のリング",
+    "tr": "Zemin üzerindeki halka",
+    "ru": "Кольцо на фоне",
+    "zh": "背景上的环",
+    "pt": "Anel sobre o fundo"
+  },
+  "Edge on the ground": {
+    "ja": "背景の上の縁",
+    "tr": "Zemin üzerindeki kenar",
+    "ru": "Граница на фоне",
+    "zh": "背景上的边线",
+    "pt": "Borda sobre o fundo"
+  },
+  "Typed text on the field": {
+    "ja": "フィールドの上の入力されたテキスト",
+    "tr": "Alandaki yazılmış metin",
+    "ru": "Введённый текст в поле",
+    "zh": "输入框上的已输入文字",
+    "pt": "Texto digitado sobre o campo"
+  },
+  "Placeholder on the field": {
+    "ja": "フィールドの上のプレースホルダー",
+    "tr": "Alandaki yer tutucu",
+    "ru": "Заполнитель в поле",
+    "zh": "输入框上的占位文字",
+    "pt": "Placeholder sobre o campo"
+  },
+  "Empty box’s edge on the ground": {
+    "ja": "背景の上の、空のボックスの縁",
+    "tr": "Zemin üzerinde boş kutunun kenarı",
+    "ru": "Граница пустого флажка на фоне",
+    "zh": "背景上空方框的边线",
+    "pt": "Borda da caixa vazia sobre o fundo"
+  },
+  "Checked fill on the ground": {
+    "ja": "背景の上の、チェック時の塗り",
+    "tr": "Zemin üzerinde işaretli dolgu",
+    "ru": "Заливка отмеченного флажка на фоне",
+    "zh": "背景上勾选后的填充",
+    "pt": "Preenchimento marcado sobre o fundo"
+  },
+  "Tick ({color}) on the fill": {
+    "ja": "塗りの上のチェックマーク（{color}）",
+    "tr": "Dolgu üzerindeki onay işareti ({color})",
+    "ru": "Галочка ({color}) на заливке",
+    "zh": "填充上的对勾（{color}）",
+    "pt": "Marca ({color}) sobre o preenchimento"
+  },
+  "Thumb and filled part on the ground": {
+    "ja": "背景の上の、つまみと塗られた部分",
+    "tr": "Zemin üzerinde tutamak ve dolu kısım",
+    "ru": "Бегунок и заполненная часть на фоне",
+    "zh": "背景上的滑柄和已填充部分",
+    "pt": "Marcador e parte preenchida sobre o fundo"
+  },
+  "Empty track on the ground, {hex}": {
+    "ja": "背景の上の空のトラック、{hex}",
+    "tr": "Zemin üzerinde boş iz, {hex}",
+    "ru": "Пустая дорожка на фоне, {hex}",
+    "zh": "背景上的空轨道，{hex}",
+    "pt": "Trilho vazio sobre o fundo, {hex}"
+  },
+  "{label}: pick a color": {
+    "ja": "{label}：色を選ぶ",
+    "tr": "{label}: bir renk seçin",
+    "ru": "{label}: выберите цвет",
+    "zh": "{label}：选择颜色",
+    "pt": "{label}: escolha uma cor"
+  },
+  "Use a hex color, like #FFF0C2.": {
+    "ja": "#FFF0C2 のような 16 進数の色を入力してください。",
+    "tr": "#FFF0C2 gibi bir hex renk kullanın.",
+    "ru": "Укажите цвет в hex, например #FFF0C2.",
+    "zh": "请使用十六进制颜色，例如 #FFF0C2。",
+    "pt": "Use uma cor em hex, como #FFF0C2."
+  },
+  "Text": {
+    "ja": "テキスト",
+    "tr": "Metin",
+    "ru": "Текст",
+    "zh": "文字",
+    "pt": "Texto"
+  },
+  "Words that are read need 4.5:1 against what they sit on. Large text (24px, or 18.66px bold) needs 3:1: thicker strokes are easier to make out. The fainter tick is the stricter AAA level, shown but not required.": {
+    "ja": "読まれる言葉は、その下にあるものに対して 4.5:1 が必要です。大きなテキスト（24px、または太字の 18.66px）は 3:1 が必要です。線が太いほうが見分けやすいためです。薄いほうの目盛りはより厳しい AAA レベルで、表示はしますが必須ではありません。",
+    "tr": "Okunan sözcükler, üzerinde durdukları şeye karşı 4.5:1 ister. Büyük metin (24px ya da kalın 18.66px) 3:1 ister: kalın çizgileri seçmek daha kolaydır. Daha soluk işaret, daha sıkı olan AAA düzeyidir; gösterilir ama zorunlu değildir.",
+    "ru": "Словам, которые читают, нужно 4.5:1 относительно того, на чём они стоят. Крупному тексту (24px или 18.66px полужирным) нужно 3:1: более толстые штрихи легче различить. Более бледная отметка — более строгий уровень AAA, он показан, но не обязателен.",
+    "zh": "供阅读的文字与它所在的背景之间需要 4.5:1。大号文字（24px，或 18.66px 粗体）需要 3:1：笔画更粗，更容易辨认。较淡的刻度是更严格的 AAA 级别，仅作显示，并非必须。",
+    "pt": "Palavras que são lidas precisam de 4.5:1 em relação àquilo sobre o que estão. Texto grande (24px, ou 18.66px em negrito) precisa de 3:1: traços mais grossos são mais fáceis de distinguir. A marca mais apagada é o nível AAA, mais rigoroso, mostrado mas não exigido."
+  },
+  "needs {min}:1, passes": {
+    "ja": "{min}:1 が必要、合格",
+    "tr": "{min}:1 gerekir, geçiyor",
+    "ru": "нужно {min}:1, проходит",
+    "zh": "需要 {min}:1，通过",
+    "pt": "precisa de {min}:1, passa"
+  },
+  "needs {min}:1, fails": {
+    "ja": "{min}:1 が必要、不合格",
+    "tr": "{min}:1 gerekir, geçmiyor",
+    "ru": "нужно {min}:1, не проходит",
+    "zh": "需要 {min}:1，未通过",
+    "pt": "precisa de {min}:1, não passa"
+  },
+  "AAA {aaa}:1 met": {
+    "ja": "AAA {aaa}:1 を満たしています",
+    "tr": "AAA {aaa}:1 karşılanıyor",
+    "ru": "AAA {aaa}:1 выполнен",
+    "zh": "AAA {aaa}:1 已达到",
+    "pt": "AAA {aaa}:1 atingido"
+  },
+  "AAA {aaa}:1 not met": {
+    "ja": "AAA {aaa}:1 を満たしていません",
+    "tr": "AAA {aaa}:1 karşılanmıyor",
+    "ru": "AAA {aaa}:1 не выполнен",
+    "zh": "AAA {aaa}:1 未达到",
+    "pt": "AAA {aaa}:1 não atingido"
+  },
+  "Pass": {
+    "ja": "合格",
+    "tr": "Geçti",
+    "ru": "Проходит",
+    "zh": "通过",
+    "pt": "Passa"
+  },
+  "Fail": {
+    "ja": "不合格",
+    "tr": "Kaldı",
+    "ru": "Не проходит",
+    "zh": "未通过",
+    "pt": "Não passa"
+  },
+  "Graphics": {
+    "ja": "グラフィック",
+    "tr": "Grafikler",
+    "ru": "Графика",
+    "zh": "图形",
+    "pt": "Elementos Gráficos"
+  },
+  "A shape that carries meaning (an icon, a status mark) needs 3:1 against what it sits on. A shape that only decorates, and a control that is switched off, have no least value: nothing is lost when they are not seen.": {
+    "ja": "意味を伝える形（アイコン、ステータスの印）は、その下にあるものに対して 3:1 が必要です。装飾だけの形と、オフになっているコントロールには、最小値がありません。見えなくても何も失われないためです。",
+    "tr": "Anlam taşıyan bir şekil (bir simge, bir durum işareti), üzerinde durduğu şeye karşı 3:1 ister. Yalnızca süsleyen bir şeklin ve kapalı bir denetimin en düşük değeri yoktur: görülmediklerinde hiçbir şey kaybolmaz.",
+    "ru": "Фигуре, которая несёт смысл (значок, отметка статуса), нужно 3:1 относительно того, на чём она стоит. У фигуры, которая только украшает, и у выключенного элемента управления минимума нет: ничего не теряется, если их не видно.",
+    "zh": "承载含义的形状（图标、状态标记）与它所在的背景之间需要 3:1。只起装饰作用的形状，以及已关闭的控件，没有最低值：看不见它们也不会丢失任何信息。",
+    "pt": "Uma forma que carrega significado (um ícone, uma marca de status) precisa de 3:1 em relação àquilo sobre o que está. Uma forma que só decora e um controle desligado não têm valor mínimo: nada se perde quando não são vistos."
+  },
+  "Icon That Carries Meaning": {
+    "ja": "意味を伝えるアイコン",
+    "tr": "Anlam Taşıyan Simge",
+    "ru": "Значок, несущий смысл",
+    "zh": "承载含义的图标",
+    "pt": "Ícone que Carrega Significado"
+  },
+  "Badge": {
+    "ja": "Badge",
+    "tr": "Badge",
+    "ru": "Badge",
+    "zh": "Badge",
+    "pt": "Badge"
+  },
+  "Divider": {
+    "ja": "Divider",
+    "tr": "Divider",
+    "ru": "Divider",
+    "zh": "Divider",
+    "pt": "Divider"
+  },
+  "A Control That Is Off": {
+    "ja": "オフになっているコントロール",
+    "tr": "Kapalı Bir Denetim",
+    "ru": "Выключенный элемент управления",
+    "zh": "已关闭的控件",
+    "pt": "Um Controle Desligado"
+  },
+  "Interactive Controls": {
+    "ja": "操作できるコントロール",
+    "tr": "Etkileşimli Denetimler",
+    "ru": "Интерактивные элементы управления",
+    "zh": "交互控件",
+    "pt": "Controles Interativos"
+  },
+  "The words of a control need 4.5:1, and the shape that says it is a control (a fill, an edge, a focus ring) needs 3:1 against what is around it. The hovered and pressed fills are the steps NURVUS works out from the color, each held to the same 4.5:1 for its words.": {
+    "ja": "コントロールの言葉には 4.5:1 が必要で、それがコントロールだと伝える形（塗り、縁、フォーカスリング）は、まわりにあるものに対して 3:1 が必要です。ホバー時と押下時の塗りは、NURVUS がその色から計算する段階で、それぞれの言葉には同じ 4.5:1 が求められます。",
+    "tr": "Bir denetimin sözcükleri 4.5:1 ister; onun bir denetim olduğunu söyleyen şekil de (bir dolgu, bir kenar, bir odak halkası) çevresindekine karşı 3:1 ister. Üzerine gelinen ve basılı dolgular, NURVUS'un renkten hesapladığı adımlardır; her biri sözcükleri için aynı 4.5:1'e tabidir.",
+    "ru": "Словам элемента управления нужно 4.5:1, а форме, которая говорит, что это элемент управления (заливка, граница, кольцо фокуса), — 3:1 относительно того, что вокруг. Заливки при наведении и нажатии — это шаги, которые NURVUS вычисляет из цвета; к словам на каждой применяется то же 4.5:1.",
+    "zh": "控件的文字需要 4.5:1，而表明它是控件的形状（填充、边线、焦点环）与周围之间需要 3:1。悬停和按下时的填充是 NURVUS 根据该颜色算出的各级，每一级上的文字同样要达到 4.5:1。",
+    "pt": "As palavras de um controle precisam de 4.5:1, e a forma que diz que ele é um controle (um preenchimento, uma borda, um anel de foco) precisa de 3:1 em relação ao que está ao redor. Os preenchimentos sob o ponteiro e pressionado são os passos que o NURVUS calcula a partir da cor, cada um sujeito aos mesmos 4.5:1 para as suas palavras."
+  },
+  "Link in a Sentence": {
+    "ja": "文の中のリンク",
+    "tr": "Cümle İçindeki Bağlantı",
+    "ru": "Ссылка в предложении",
+    "zh": "句子中的链接",
+    "pt": "Link em uma Frase"
+  },
+  "The second row applies to a link with no underline, which would be told from its sentence by color alone. A NURVUS Link is underlined, so it does not depend on it.": {
+    "ja": "2 行目は、下線のないリンクに当てはまります。そのようなリンクは、色だけで文と見分けることになります。NURVUS の Link には下線があるので、色には頼りません。",
+    "tr": "İkinci satır, alt çizgisi olmayan ve cümlesinden yalnızca renkle ayırt edilecek bir bağlantı için geçerlidir. NURVUS'un Link'i altı çizilidir, bu yüzden buna bağlı değildir.",
+    "ru": "Вторая строка относится к ссылке без подчёркивания, которую можно было бы отличить от предложения только по цвету. Link в NURVUS подчёркнут, поэтому от этого не зависит.",
+    "zh": "第二行适用于没有下划线的链接，这种链接只能靠颜色与所在句子区分开。NURVUS 的 Link 带下划线，所以不依赖这一点。",
+    "pt": "A segunda linha vale para um link sem sublinhado, que só se distinguiria da frase pela cor. Um Link do NURVUS é sublinhado, então não depende disso."
+  },
+  "Filled Button": {
+    "ja": "塗りのボタン",
+    "tr": "Dolgulu Düğme",
+    "ru": "Кнопка с заливкой",
+    "zh": "填充按钮",
+    "pt": "Botão Preenchido"
+  },
+  "Outline and Ghost Buttons": {
+    "ja": "outline と ghost のボタン",
+    "tr": "Outline ve Ghost Düğmeler",
+    "ru": "Кнопки outline и ghost",
+    "zh": "outline 和 ghost 按钮",
+    "pt": "Botões Outline e Ghost"
+  },
+  "Inputs": {
+    "ja": "入力欄",
+    "tr": "Giriş Alanları",
+    "ru": "Поля ввода",
+    "zh": "输入控件",
+    "pt": "Campos"
+  },
+  "The edge that shows where a field or a box is needs 3:1, and so does the mark inside a checked box against its fill. What is typed, and the placeholder a person reads before typing, are text: 4.5:1.": {
+    "ja": "フィールドやボックスの場所を示す縁には 3:1 が必要で、チェック済みのボックスの中の印も、その塗りに対して同じです。入力された内容と、入力の前に読むプレースホルダーはテキストなので、4.5:1 です。",
+    "tr": "Bir alanın ya da kutunun nerede olduğunu gösteren kenar 3:1 ister; işaretli bir kutunun içindeki işaret de dolgusuna karşı aynısını ister. Yazılan şey ve kişinin yazmadan önce okuduğu yer tutucu metindir: 4.5:1.",
+    "ru": "Границе, которая показывает, где находится поле или флажок, нужно 3:1, и столько же — отметке внутри отмеченного флажка относительно его заливки. Введённое и заполнитель, который человек читает до ввода, — это текст: 4.5:1.",
+    "zh": "显示输入框或方框位置的边线需要 3:1，已勾选方框内的标记与其填充之间也是如此。输入的内容，以及人们在输入前阅读的占位文字，都是文字：4.5:1。",
+    "pt": "A borda que mostra onde está um campo ou uma caixa precisa de 3:1, e também a marca dentro de uma caixa marcada em relação ao seu preenchimento. O que é digitado, e o placeholder que a pessoa lê antes de digitar, são texto: 4.5:1."
+  },
+  "Typed Text and Placeholder": {
+    "ja": "入力されたテキストとプレースホルダー",
+    "tr": "Yazılmış Metin ve Yer Tutucu",
+    "ru": "Введённый текст и заполнитель",
+    "zh": "已输入文字和占位文字",
+    "pt": "Texto Digitado e Placeholder"
+  },
+  "Checkbox": {
+    "ja": "Checkbox",
+    "tr": "Checkbox",
+    "ru": "Checkbox",
+    "zh": "Checkbox",
+    "pt": "Checkbox"
+  },
+  "Slider": {
+    "ja": "Slider",
+    "tr": "Slider",
+    "ru": "Slider",
+    "zh": "Slider",
+    "pt": "Slider"
+  },
+  "The empty track is drawn as the color with a tenth of the text color in it, so it holds up on a card as well as on the page.": {
+    "ja": "空のトラックは、その色にテキストの色を 10 分の 1 混ぜて描くので、ページの上と同じようにカードの上でも見分けられます。",
+    "tr": "Boş iz, içinde onda bir oranında metin rengi bulunan renkle çizilir; böylece sayfada olduğu kadar kartta da kendini gösterir.",
+    "ru": "Пустая дорожка рисуется этим цветом с десятой долей цвета текста, поэтому она различима и на карточке, и на странице.",
+    "zh": "空轨道用混入十分之一文字颜色的该颜色来画，所以它在卡片上和在页面上一样看得清。",
+    "pt": "O trilho vazio é desenhado com a cor mais um décimo da cor do texto, então ele se sustenta tanto em um cartão quanto na página."
+  },
+  "Showing {theme} as it ships.": {
+    "ja": "{theme} を出荷時のまま表示しています。",
+    "tr": "{theme}, geldiği hâliyle gösteriliyor.",
+    "ru": "Показана тема {theme} в исходном виде.",
+    "zh": "正在显示 {theme} 的原始配色。",
+    "pt": "Mostrando {theme} como ele é distribuído."
+  },
+  "Changed by hand. Nothing is saved: a reload or a new theme starts again.": {
+    "ja": "手で変更されています。何も保存されません。再読み込みするか、別のテーマにすると、最初からやり直しになります。",
+    "tr": "Elle değiştirildi. Hiçbir şey kaydedilmez: yeniden yükleme ya da yeni bir tema her şeyi baştan başlatır.",
+    "ru": "Изменено вручную. Ничего не сохраняется: перезагрузка или новая тема начинают всё заново.",
+    "zh": "已手动更改。不会保存任何内容：重新加载或换一个主题都会重新开始。",
+    "pt": "Alterado à mão. Nada é salvo: recarregar ou escolher um novo tema começa de novo."
+  },
+  "The banner colors as CSS variables": {
+    "ja": "バナーの色の CSS 変数",
+    "tr": "CSS değişkenleri olarak bant renkleri",
+    "ru": "Цвета баннеров в виде переменных CSS",
+    "zh": "横幅颜色的 CSS 变量",
+    "pt": "As cores dos banners como variáveis CSS"
+  },
+  "Banners": {
+    "ja": "バナー",
+    "tr": "Bantlar",
+    "ru": "Баннеры",
+    "zh": "横幅",
+    "pt": "Banners"
+  },
+  "The four Callout tones in the theme you have chosen, with what each is held to. Change a fill, an outline or an icon color and the banner and its numbers follow as you type.": {
+    "ja": "選んでいるテーマでの Callout の 4 つのトーンと、それぞれに求められる基準です。塗り、輪郭、アイコンの色を変えると、入力に合わせてバナーとその数値が変わります。",
+    "tr": "Seçtiğiniz temadaki dört Callout tonu ve her birinin tabi olduğu ölçütler. Bir dolgu, dış çizgi ya da simge rengini değiştirin; siz yazdıkça bant ve sayıları sizi izler.",
+    "ru": "Четыре тона Callout в выбранной вами теме и то, что требуется от каждого. Измените цвет заливки, контура или значка — и баннер с его числами меняются по мере ввода.",
+    "zh": "你所选主题中 Callout 的四种色调，以及每一种要达到的标准。更改填充、轮廓或图标的颜色，横幅及其数值会随着你的输入而变化。",
+    "pt": "Os quatro tons do Callout no tema que você escolheu, com o que se exige de cada um. Mude a cor de um preenchimento, de um contorno ou de um ícone, e o banner e os seus números acompanham enquanto você digita."
+  },
+  "<1>Color in the fill:</1> how much color the background holds (its chroma in OKLCH). A short bar is nearly grey; a long bar is clearly tinted. There is no least value: it is here to compare the four.": {
+    "ja": "<1>塗りの中の色：</1>背景にどれだけ色が含まれているか（OKLCH での彩度）です。短いバーはほぼグレーで、長いバーははっきりと色が付いています。最小値はありません。4 つを比べるためのものです。",
+    "tr": "<1>Dolgudaki renk:</1> arka planın ne kadar renk taşıdığı (OKLCH'deki kroması). Kısa bir çubuk neredeyse gridir; uzun bir çubuk belirgin biçimde renklidir. En düşük değer yoktur: dördünü karşılaştırmak için buradadır.",
+    "ru": "<1>Цвет в заливке:</1> сколько цвета содержит фон (его хрома в OKLCH). Короткая полоса — почти серый; длинная — явно окрашенный. Минимума нет: значение здесь для сравнения четырёх тонов.",
+    "zh": "<1>填充中的颜色：</1>背景含有多少颜色（它在 OKLCH 中的色度）。短条接近灰色；长条有明显的色调。没有最低值：放在这里是为了比较这四种。",
+    "pt": "<1>Cor no preenchimento:</1> quanta cor o fundo contém (o croma dele em OKLCH). Uma barra curta é quase cinza; uma barra longa é claramente colorida. Não há valor mínimo: está aqui para comparar os quatro."
+  },
+  "<1>Outline:</1> how well the edge shows on a card and on the page. The tick is 3:1, the least a shape needs to be seen (WCAG 1.4.11).": {
+    "ja": "<1>輪郭：</1>カードの上とページの上で、縁がどれだけよく見えるかです。目盛りは 3:1 で、形が見えるために最低限必要な値です（WCAG 1.4.11）。",
+    "tr": "<1>Dış çizgi:</1> kenarın bir kartta ve sayfada ne kadar iyi göründüğü. İşaret 3:1'dir; bir şeklin görülmesi için gereken en düşük değer (WCAG 1.4.11).",
+    "ru": "<1>Контур:</1> насколько хорошо граница видна на карточке и на странице. Отметка — 3:1, минимум, при котором фигуру видно (WCAG 1.4.11).",
+    "zh": "<1>轮廓：</1>边线在卡片上和页面上显示得有多清楚。刻度是 3:1，即形状要被看见所需的最低值（WCAG 1.4.11）。",
+    "pt": "<1>Contorno:</1> quão bem a borda aparece em um cartão e na página. A marca é 3:1, o mínimo de que uma forma precisa para ser vista (WCAG 1.4.11)."
+  },
+  "<1>Words and icon on the fill:</1> the words need 4.5:1 (WCAG 1.4.3), the icon 3:1.": {
+    "ja": "<1>塗りの上の言葉とアイコン：</1>言葉には 4.5:1（WCAG 1.4.3）、アイコンには 3:1 が必要です。",
+    "tr": "<1>Dolgu üzerindeki sözcükler ve simge:</1> sözcükler 4.5:1 ister (WCAG 1.4.3), simge 3:1.",
+    "ru": "<1>Слова и значок на заливке:</1> словам нужно 4.5:1 (WCAG 1.4.3), значку — 3:1.",
+    "zh": "<1>填充上的文字和图标：</1>文字需要 4.5:1（WCAG 1.4.3），图标需要 3:1。",
+    "pt": "<1>Palavras e ícone sobre o preenchimento:</1> as palavras precisam de 4.5:1 (WCAG 1.4.3), o ícone de 3:1."
+  },
+  "Color in the fill": {
+    "ja": "塗りの中の色",
+    "tr": "Dolgudaki renk",
+    "ru": "Цвет в заливке",
+    "zh": "填充中的颜色",
+    "pt": "Cor no preenchimento"
+  },
+  "Outline on a card": {
+    "ja": "カードの上の輪郭",
+    "tr": "Kart üzerindeki dış çizgi",
+    "ru": "Контур на карточке",
+    "zh": "卡片上的轮廓",
+    "pt": "Contorno em um cartão"
+  },
+  "Outline on the page": {
+    "ja": "ページの上の輪郭",
+    "tr": "Sayfa üzerindeki dış çizgi",
+    "ru": "Контур на странице",
+    "zh": "页面上的轮廓",
+    "pt": "Contorno na página"
+  },
+  "Words on the fill": {
+    "ja": "塗りの上の言葉",
+    "tr": "Dolgu üzerindeki sözcükler",
+    "ru": "Слова на заливке",
+    "zh": "填充上的文字",
+    "pt": "Palavras sobre o preenchimento"
+  },
+  "Icon on the fill": {
+    "ja": "塗りの上のアイコン",
+    "tr": "Dolgu üzerindeki simge",
+    "ru": "Значок на заливке",
+    "zh": "填充上的图标",
+    "pt": "Ícone sobre o preenchimento"
+  },
+  "Fill": {
+    "ja": "塗り",
+    "tr": "Dolgu",
+    "ru": "Заливка",
+    "zh": "填充",
+    "pt": "Preenchimento"
+  },
+  "Outline": {
+    "ja": "輪郭",
+    "tr": "Dış çizgi",
+    "ru": "Контур",
+    "zh": "轮廓",
+    "pt": "Contorno"
+  },
+  "The Banner Values": {
+    "ja": "バナーの値",
+    "tr": "Bant Değerleri",
+    "ru": "Значения баннеров",
+    "zh": "横幅数值",
+    "pt": "Os Valores dos Banners"
+  },
+  "Copy Banner Values gives these lines. The fill and the outline belong to the banner alone. The icon color is the theme's own tone, which tags, toasts and buttons use too: change it in the theme, not for one banner.": {
+    "ja": "「バナーの値をコピー」で、これらの行が得られます。塗りと輪郭はバナーだけのものです。アイコンの色はテーマ自身のトーンで、タグ、トースト、ボタンも使います。1 つのバナーのためではなく、テーマの側で変えてください。",
+    "tr": "“Bant Değerlerini Kopyala” bu satırları verir. Dolgu ve dış çizgi yalnızca banda aittir. Simge rengi temanın kendi tonudur; etiketler, toast'lar ve düğmeler de onu kullanır: tek bir bant için değil, temada değiştirin.",
+    "ru": "«Копировать значения баннеров» даёт эти строки. Заливка и контур принадлежат только баннеру. Цвет значка — собственный тон темы, им пользуются также теги, тосты и кнопки: меняйте его в теме, а не для одного баннера.",
+    "zh": "“复制横幅数值”给出的就是这些行。填充和轮廓只属于横幅。图标颜色是主题自己的色调，标签、toast 和按钮也在用：请在主题里改，而不是为某一个横幅改。",
+    "pt": "“Copiar Valores dos Banners” gera estas linhas. O preenchimento e o contorno pertencem só ao banner. A cor do ícone é o tom do próprio tema, que etiquetas, toasts e botões também usam: mude-a no tema, não para um único banner."
+  }
+}

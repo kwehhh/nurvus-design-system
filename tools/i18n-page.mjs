@@ -15,7 +15,7 @@ const flat = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 
 const sections = {};
 const mdLede = (/^<!-- lede: (.+?) -->[ \t]*$/m.exec(fs.readFileSync(path.join(dir, `${name}.md`), 'utf8')) || [])[1] || '';
-fs.readFileSync(path.join(dir, `${name}.md`), 'utf8').replace(/^<!-- lede: .+? -->[ \t]*\n?/m, '').split(/(^```[\s\S]*?^```[ \t]*$)/m).forEach((piece, i) => {
+fs.readFileSync(path.join(dir, `${name}.md`), 'utf8').replace(/^<!-- lede: .+? -->[ \t]*\n?/m, '').replace(/^<!-- tagline: .+? -->[ \t]*\n?/m, '').split(/(^```[\s\S]*?^```[ \t]*$)/m).forEach((piece, i) => {
   if (i % 2) return;
   piece.split(/^(?=### )/m).forEach((block) => { const m = /^### (.+)\n?([\s\S]*)$/.exec(block); if (m) sections[m[1].trim()] = m[2].trim(); });
 });

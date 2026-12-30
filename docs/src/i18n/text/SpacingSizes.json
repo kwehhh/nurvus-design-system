@@ -1,0 +1,1249 @@
+{
+  "@page": "Foundations/Spacing and sizes",
+  "Off the Scale, and Why": {
+    "ja": "スケール外の値とその理由",
+    "tr": "Ölçek Dışındakiler ve Nedenleri",
+    "ru": "Вне шкалы и почему",
+    "zh": "不在刻度上的数值及原因",
+    "pt": "Fora da Escala, e Por Quê"
+  },
+  "Where": {
+    "ja": "場所",
+    "tr": "Nerede",
+    "ru": "Где",
+    "zh": "位置",
+    "pt": "Onde"
+  },
+  "Measured": {
+    "ja": "実測",
+    "tr": "Ölçülen",
+    "ru": "Измерено",
+    "zh": "实测",
+    "pt": "Medido"
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por quê"
+  },
+  "Tag, above and below, and so its height": {
+    "ja": "Tag、上下、およびそれによる高さ",
+    "tr": "Tag, üstte ve altta, dolayısıyla yüksekliği",
+    "ru": "Tag, сверху и снизу, а значит и его высота",
+    "zh": "Tag，上下，以及由此得出的高度",
+    "pt": "Tag, acima e abaixo, e por isso sua altura"
+  },
+  "Select option, above and below": {
+    "ja": "Select の選択肢、上下",
+    "tr": "Select seçeneği, üstte ve altta",
+    "ru": "Вариант Select, сверху и снизу",
+    "zh": "Select 的选项，上下",
+    "pt": "Opção do Select, acima e abaixo"
+  },
+  "Menu section title, at the start": {
+    "ja": "Menu のセクションタイトル、先頭側",
+    "tr": "Menu bölüm başlığı, başta",
+    "ru": "Заголовок раздела Menu, в начале",
+    "zh": "Menu 的分区标题，起始侧",
+    "pt": "Título de seção do Menu, no início"
+  },
+  "Button small, corners": {
+    "ja": "small の Button、角の丸み",
+    "tr": "Button small, köşeler",
+    "ru": "Button small, скругления",
+    "zh": "small 的 Button，圆角",
+    "pt": "Button small, cantos"
+  },
+  "NavToggle, corners": {
+    "ja": "NavToggle、角の丸み",
+    "tr": "NavToggle, köşeler",
+    "ru": "NavToggle, скругления",
+    "zh": "NavToggle，圆角",
+    "pt": "NavToggle, cantos"
+  },
+  "Select list and Dropdown popup, corners": {
+    "ja": "Select のリストと Dropdown のポップアップ、角の丸み",
+    "tr": "Select listesi ve Dropdown açılır penceresi, köşeler",
+    "ru": "Список Select и всплывающее окно Dropdown, скругления",
+    "zh": "Select 的列表和 Dropdown 的弹出层，圆角",
+    "pt": "Lista do Select e popup do Dropdown, cantos"
+  },
+  "Menu item, corners": {
+    "ja": "Menu の項目、角の丸み",
+    "tr": "Menu öğesi, köşeler",
+    "ru": "Пункт Menu, скругления",
+    "zh": "Menu 的项，圆角",
+    "pt": "Item do Menu, cantos"
+  },
+  "Menu section title, Dropdown item and Select option, corners": {
+    "ja": "Menu のセクションタイトル、Dropdown の項目、Select の選択肢、角の丸み",
+    "tr": "Menu bölüm başlığı, Dropdown öğesi ve Select seçeneği, köşeler",
+    "ru": "Заголовок раздела Menu, пункт Dropdown и вариант Select, скругления",
+    "zh": "Menu 的分区标题，Dropdown 的项和 Select 的选项，圆角",
+    "pt": "Título de seção do Menu, item do Dropdown e opção do Select, cantos"
+  },
+  "Tooltip, corners": {
+    "ja": "Tooltip、角の丸み",
+    "tr": "Tooltip, köşeler",
+    "ru": "Tooltip, скругления",
+    "zh": "Tooltip，圆角",
+    "pt": "Tooltip, cantos"
+  },
+  "Slider medium, its track": {
+    "ja": "medium の Slider、トラック",
+    "tr": "Slider medium, rayı",
+    "ru": "Slider medium, дорожка",
+    "zh": "medium 的 Slider，轨道",
+    "pt": "Slider medium, sua trilha"
+  },
+  "Progress medium, its bar": {
+    "ja": "medium の Progress、バー",
+    "tr": "Progress medium, çubuğu",
+    "ru": "Progress medium, полоса",
+    "zh": "medium 的 Progress，进度条",
+    "pt": "Progress medium, sua barra"
+  },
+  "Button extra large and medium, and TextField medium, round, at the sides": {
+    "ja": "extra large と medium の Button、および medium の TextField、round、左右",
+    "tr": "Button extra large ve medium, ve TextField medium, round, yanlarda",
+    "ru": "Button extra large и medium, а также TextField medium, round, по бокам",
+    "zh": "extra large 和 medium 的 Button，以及 medium 的 TextField，round，两侧",
+    "pt": "Button extra large e medium, e TextField medium, round, nas laterais"
+  },
+  "Tag and a code Tag, corners": {
+    "ja": "Tag と code の Tag、角の丸み",
+    "tr": "Tag ve code Tag, köşeler",
+    "ru": "Tag и Tag code, скругления",
+    "zh": "Tag 和 code 的 Tag，圆角",
+    "pt": "Tag e Tag code, cantos"
+  },
+  "Tag, code, large, above and below": {
+    "ja": "Tag、code、large、上下",
+    "tr": "Tag, code, large, üstte ve altta",
+    "ru": "Tag, code, large, сверху и снизу",
+    "zh": "Tag，code，large，上下",
+    "pt": "Tag, code, large, acima e abaixo"
+  },
+  "Every component part's height, padding, gap and corners on one page, <1>read from the components as this site draws them</1> (as Anchor's and Sheet's Measured sections are), so the list can't drift from the CSS. A number off the scale is <2>marked</2>, with its reason.": {
+    "ja": "すべてのコンポーネントの部品の高さ、パディング、すき間、角の丸みを 1 ページにまとめています。<1>このサイトが描くコンポーネントそのものから読み取った</1>値なので（Anchor と Sheet の「実測」セクションと同じです）、この一覧が CSS からずれることはありません。スケールから外れた数値には<2>印</2>が付き、その理由も示されます。",
+    "tr": "Her bileşen parçasının yüksekliği, iç boşluğu, aralığı ve köşeleri tek sayfada; <1>bu sitenin çizdiği bileşenlerden okunur</1> (Anchor ve Sheet'in Ölçüler bölümleri gibi), bu yüzden liste CSS'ten sapamaz. Ölçek dışındaki bir sayı, nedeniyle birlikte <2>işaretlenir</2>.",
+    "ru": "Высота, внутренние отступы, промежуток и скругления каждой части компонентов на одной странице, <1>считанные с компонентов в том виде, в каком их рисует этот сайт</1> (как в разделах «Размеры» у Anchor и Sheet), поэтому список не может разойтись с CSS. Число вне шкалы <2>отмечено</2>, и указана его причина.",
+    "zh": "每个组件部件的高度、内边距、间隙和圆角都在这一页上，<1>从本站实际绘制的组件中读取</1>（与 Anchor 和 Sheet 的“实测尺寸”部分相同），所以这份列表不会与 CSS 脱节。不在刻度上的数值会<2>标出</2>，并附上原因。",
+    "pt": "A altura, o padding, o vão e os cantos de cada parte dos componentes em uma só página, <1>lidos dos componentes como este site os desenha</1> (como as seções Medidas de Anchor e Sheet), então a lista não pode se afastar do CSS. Um número fora da escala é <2>marcado</2>, com o seu motivo."
+  },
+  "<1>67</1> parts of 28 components": {
+    "ja": "<1>67</1> 個の部品（28 コンポーネント）",
+    "tr": "28 bileşenin <1>67</1> parçası",
+    "ru": "<1>67</1> частей из 28 компонентов",
+    "zh": "<1>67</1> 个部件，来自 28 个组件",
+    "pt": "<1>67</1> partes de 28 componentes"
+  },
+  "<1>14</1> off the scale, each with its reason: 1 kept, 13 follow from other sizes, 0 not written down yet": {
+    "ja": "<1>14</1> 個がスケール外で、それぞれ理由があります: 維持 1、ほかのサイズから決まるもの 13、まだ書かれていないもの 0",
+    "tr": "<1>14</1> tanesi ölçek dışında, her biri nedeniyle: 1 korunan, 13 diğer boyutlardan gelen, 0 henüz yazılmamış",
+    "ru": "<1>14</1> вне шкалы, у каждого своя причина: 1 оставлено, 13 следуют из других размеров, 0 пока не записано",
+    "zh": "<1>14</1> 个不在刻度上，各有原因：1 个保留，13 个由其他尺寸得出，0 个尚未写明",
+    "pt": "<1>14</1> fora da escala, cada um com seu motivo: 1 mantido, 13 decorrem de outros tamanhos, 0 ainda sem registro"
+  },
+  "<1>3</1> of 67 component pages drawn measured (Anchor, Menu, Sheet)": {
+    "ja": "67 のコンポーネントページのうち <1>3</1> ページが実測付きで描かれています（Anchor、Menu、Sheet）",
+    "tr": "67 bileşen sayfasından <1>3</1> tanesi ölçüleriyle çizildi (Anchor, Menu, Sheet)",
+    "ru": "<1>3</1> из 67 страниц компонентов нарисованы с размерами (Anchor, Menu, Sheet)",
+    "zh": "67 个组件页面中有 <1>3</1> 个带实测图（Anchor、Menu、Sheet）",
+    "pt": "<1>3</1> de 67 páginas de componentes desenhadas com medidas (Anchor, Menu, Sheet)"
+  },
+  "Drawn and measured with": {
+    "ja": "描画と計測に使用",
+    "tr": "Şununla çizildi ve ölçüldü",
+    "ru": "Нарисовано и измерено с помощью",
+    "zh": "绘制和测量使用",
+    "pt": "Desenhado e medido com"
+  },
+  "The same markup, so the same numbers.": {
+    "ja": "マークアップが同じなので、数値も同じです。",
+    "tr": "Aynı işaretleme, dolayısıyla aynı sayılar.",
+    "ru": "Та же разметка, значит, те же числа.",
+    "zh": "标记相同，所以数值也相同。",
+    "pt": "A mesma marcação, logo os mesmos números."
+  },
+  "One Row Up Close": {
+    "ja": "1 行を拡大して",
+    "tr": "Bir Satıra Yakından Bakış",
+    "ru": "Одна строка вблизи",
+    "zh": "近看一行",
+    "pt": "Uma Linha de Perto"
+  },
+  "One of <1>Menu</1>'s rows, drawn as it renders and every number read from the page, as on its own page: <2>red</2> the space between two parts, <3>purple</3> a part's size, <4>green</4> the insets at the sides, <5>blue</5> its corners. Every number is on the scale: 40 tall, 12 round, 10 before the icon, 8 to the words, 12 after them, 4 between rows. The tables below hold every part this way, as numbers.": {
+    "ja": "<1>Menu</1> の行の 1 つです。実際の描画どおりに描き、数値はすべてページから読み取っています。Menu 自身のページと同じです。<2>赤</2>は 2 つの部品の間のスペース、<3>紫</3>は部品のサイズ、<4>緑</4>は左右のインセット、<5>青</5>は角の丸みです。どの数値もスケール上にあります。高さ 40、角の丸み 12、アイコンの前に 10、文字まで 8、文字の後ろに 12、行の間に 4 です。下の表は、すべての部品を同じように数値で示します。",
+    "tr": "<1>Menu</1>'nün satırlarından biri; işlendiği gibi çizilmiş ve her sayı sayfadan okunmuştur, kendi sayfasındaki gibi: <2>kırmızı</2> iki parça arasındaki boşluk, <3>mor</3> bir parçanın boyutu, <4>yeşil</4> yanlardaki iç paylar, <5>mavi</5> köşeleri. Her sayı ölçektedir: 40 yükseklik, 12 köşe, simgeden önce 10, sözcüklere kadar 8, onlardan sonra 12, satırlar arasında 4. Aşağıdaki tablolar her parçayı bu şekilde, sayılarla tutar.",
+    "ru": "Одна из строк <1>Menu</1>, нарисованная так, как она отображается, и каждое число считано со страницы, как на её собственной странице: <2>красный</2> — расстояние между двумя частями, <3>фиолетовый</3> — размер части, <4>зелёный</4> — отступы по бокам, <5>синий</5> — её скругления. Каждое число на шкале: высота 40, скругление 12, 10 перед значком, 8 до слов, 12 после них, 4 между строками. Таблицы ниже описывают так каждую часть, числами.",
+    "zh": "<1>Menu</1> 的一行，按实际渲染绘制，每个数值都从页面读取，与它自己的页面相同：<2>红色</2>是两个部件之间的间距，<3>紫色</3>是部件的尺寸，<4>绿色</4>是两侧的内缩，<5>蓝色</5>是它的圆角。每个数值都在刻度上：高 40，圆角 12，图标前 10，到文字 8，文字后 12，行间 4。下面的表格以同样的方式用数值列出每个部件。",
+    "pt": "Uma das linhas do <1>Menu</1>, desenhada como é renderizada e com cada número lido da página, como na página dele: <2>vermelho</2> o espaço entre duas partes, <3>roxo</3> o tamanho de uma parte, <4>verde</4> os recuos nas laterais, <5>azul</5> os cantos. Todo número está na escala: 40 de altura, 12 de canto, 10 antes do ícone, 8 até as palavras, 12 depois delas, 4 entre linhas. As tabelas abaixo trazem cada parte desse jeito, em números."
+  },
+  "Controls": {
+    "ja": "コントロール",
+    "tr": "Kontroller",
+    "ru": "Элементы управления",
+    "zh": "控件",
+    "pt": "Controles"
+  },
+  "<1>Heights on the grid's half steps (multiples of 4); a control's is one of Button's, 24, 32, 40, 48, 56.</1> Spacing: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64. Corners: square, 2, 4, 8, 12, round.": {
+    "ja": "<1>高さはグリッドの半ステップ（4 の倍数）に乗ります。コントロールの高さは Button の高さのいずれか、24, 32, 40, 48, 56 です。</1>スペーシング: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64。角の丸み: 四角、2, 4, 8, 12、丸。",
+    "tr": "<1>Yükseklikler ızgaranın yarım adımlarındadır (4'ün katları); bir kontrolünki Button'ınkilerden biridir: 24, 32, 40, 48, 56.</1> Boşluklar: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64. Köşeler: kare, 2, 4, 8, 12, yuvarlak.",
+    "ru": "<1>Высоты лежат на половинных шагах сетки (кратны 4); высота элемента управления — одна из высот Button: 24, 32, 40, 48, 56.</1> Отступы: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64. Скругления: прямой угол, 2, 4, 8, 12, круглое.",
+    "zh": "<1>高度落在网格的半步上（4 的倍数）；控件的高度是 Button 的高度之一：24, 32, 40, 48, 56。</1>间距：0, 2, 4, 8, 12, 16, 24, 32, 48, 64。圆角：直角，2, 4, 8, 12，全圆。",
+    "pt": "<1>Alturas nos meios passos da grade (múltiplos de 4); a de um controle é uma das do Button: 24, 32, 40, 48, 56.</1> Espaçamento: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64. Cantos: reto, 2, 4, 8, 12, redondo."
+  },
+  "Part": {
+    "ja": "部品",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部件",
+    "pt": "Parte"
+  },
+  "Height": {
+    "ja": "高さ",
+    "tr": "Yükseklik",
+    "ru": "Высота",
+    "zh": "高度",
+    "pt": "Altura"
+  },
+  "Padding": {
+    "ja": "パディング",
+    "tr": "İç boşluk",
+    "ru": "Внутренние отступы",
+    "zh": "内边距",
+    "pt": "Padding"
+  },
+  "Gap": {
+    "ja": "すき間",
+    "tr": "Aralık",
+    "ru": "Промежуток",
+    "zh": "间隙",
+    "pt": "Vão"
+  },
+  "Corners": {
+    "ja": "角丸",
+    "tr": "Köşeler",
+    "ru": "Скругления",
+    "zh": "圆角",
+    "pt": "Cantos"
+  },
+  "Set by": {
+    "ja": "決めているもの",
+    "tr": "Belirleyen",
+    "ru": "Чем задано",
+    "zh": "由什么决定",
+    "pt": "Definido por"
+  },
+  "Button, extra large": {
+    "ja": "Button、extra large",
+    "tr": "Button, extra large",
+    "ru": "Button, extra large",
+    "zh": "Button，extra large",
+    "pt": "Button, extra large"
+  },
+  "Button, large": {
+    "ja": "Button、large",
+    "tr": "Button, large",
+    "ru": "Button, large",
+    "zh": "Button，large",
+    "pt": "Button, large"
+  },
+  "Button, medium": {
+    "ja": "Button、medium",
+    "tr": "Button, medium",
+    "ru": "Button, medium",
+    "zh": "Button，medium",
+    "pt": "Button, medium"
+  },
+  "Button, small": {
+    "ja": "Button、small",
+    "tr": "Button, small",
+    "ru": "Button, small",
+    "zh": "Button，small",
+    "pt": "Button, small"
+  },
+  "Button, mini": {
+    "ja": "Button、mini",
+    "tr": "Button, mini",
+    "ru": "Button, mini",
+    "zh": "Button，mini",
+    "pt": "Button, mini"
+  },
+  "Button, extra large, round": {
+    "ja": "Button、extra large、round",
+    "tr": "Button, extra large, round",
+    "ru": "Button, extra large, round",
+    "zh": "Button，extra large，round",
+    "pt": "Button, extra large, round"
+  },
+  "Button, large, round": {
+    "ja": "Button、large、round",
+    "tr": "Button, large, round",
+    "ru": "Button, large, round",
+    "zh": "Button，large，round",
+    "pt": "Button, large, round"
+  },
+  "Button, medium, round": {
+    "ja": "Button、medium、round",
+    "tr": "Button, medium, round",
+    "ru": "Button, medium, round",
+    "zh": "Button，medium，round",
+    "pt": "Button, medium, round"
+  },
+  "Button, small, round": {
+    "ja": "Button、small、round",
+    "tr": "Button, small, round",
+    "ru": "Button, small, round",
+    "zh": "Button，small，round",
+    "pt": "Button, small, round"
+  },
+  "Button, mini, round": {
+    "ja": "Button、mini、round",
+    "tr": "Button, mini, round",
+    "ru": "Button, mini, round",
+    "zh": "Button，mini，round",
+    "pt": "Button, mini, round"
+  },
+  "LinkButton": {
+    "ja": "LinkButton",
+    "tr": "LinkButton",
+    "ru": "LinkButton",
+    "zh": "LinkButton",
+    "pt": "LinkButton"
+  },
+  "TextField, small": {
+    "ja": "TextField、small",
+    "tr": "TextField, small",
+    "ru": "TextField, small",
+    "zh": "TextField，small",
+    "pt": "TextField, small"
+  },
+  "TextField, medium": {
+    "ja": "TextField、medium",
+    "tr": "TextField, medium",
+    "ru": "TextField, medium",
+    "zh": "TextField，medium",
+    "pt": "TextField, medium"
+  },
+  "TextField, large": {
+    "ja": "TextField、large",
+    "tr": "TextField, large",
+    "ru": "TextField, large",
+    "zh": "TextField，large",
+    "pt": "TextField, large"
+  },
+  "TextField, round": {
+    "ja": "TextField、round",
+    "tr": "TextField, round",
+    "ru": "TextField, round",
+    "zh": "TextField，round",
+    "pt": "TextField, round"
+  },
+  "TextField, its button": {
+    "ja": "TextField、ボタン",
+    "tr": "TextField, düğmesi",
+    "ru": "TextField, его кнопка",
+    "zh": "TextField，按钮",
+    "pt": "TextField, seu botão"
+  },
+  "Select": {
+    "ja": "Select",
+    "tr": "Select",
+    "ru": "Select",
+    "zh": "Select",
+    "pt": "Select"
+  },
+  "DateField": {
+    "ja": "DateField",
+    "tr": "DateField",
+    "ru": "DateField",
+    "zh": "DateField",
+    "pt": "DateField"
+  },
+  "NavToggle": {
+    "ja": "NavToggle",
+    "tr": "NavToggle",
+    "ru": "NavToggle",
+    "zh": "NavToggle",
+    "pt": "NavToggle"
+  },
+  "Slider, small": {
+    "ja": "Slider、small",
+    "tr": "Slider, small",
+    "ru": "Slider, small",
+    "zh": "Slider，small",
+    "pt": "Slider, small"
+  },
+  "Slider, small, its track": {
+    "ja": "Slider、small、トラック",
+    "tr": "Slider, small, rayı",
+    "ru": "Slider, small, дорожка",
+    "zh": "Slider，small，轨道",
+    "pt": "Slider, small, sua trilha"
+  },
+  "Slider, small, its thumb": {
+    "ja": "Slider、small、つまみ",
+    "tr": "Slider, small, tutamağı",
+    "ru": "Slider, small, ползунок",
+    "zh": "Slider，small，滑块",
+    "pt": "Slider, small, seu botão deslizante"
+  },
+  "Slider, medium": {
+    "ja": "Slider、medium",
+    "tr": "Slider, medium",
+    "ru": "Slider, medium",
+    "zh": "Slider，medium",
+    "pt": "Slider, medium"
+  },
+  "Slider, medium, its track": {
+    "ja": "Slider、medium、トラック",
+    "tr": "Slider, medium, rayı",
+    "ru": "Slider, medium, дорожка",
+    "zh": "Slider，medium，轨道",
+    "pt": "Slider, medium, sua trilha"
+  },
+  "Slider, medium, its thumb": {
+    "ja": "Slider、medium、つまみ",
+    "tr": "Slider, medium, tutamağı",
+    "ru": "Slider, medium, ползунок",
+    "zh": "Slider，medium，滑块",
+    "pt": "Slider, medium, seu botão deslizante"
+  },
+  "Slider, its label and value": {
+    "ja": "Slider、ラベルと値",
+    "tr": "Slider, etiketi ve değeri",
+    "ru": "Slider, подпись и значение",
+    "zh": "Slider，标签和值",
+    "pt": "Slider, seu rótulo e valor"
+  },
+  "Checkbox, the box": {
+    "ja": "Checkbox、ボックス",
+    "tr": "Checkbox, kutu",
+    "ru": "Checkbox, квадрат",
+    "zh": "Checkbox，方框",
+    "pt": "Checkbox, a caixa"
+  },
+  "Tag": {
+    "ja": "Tag",
+    "tr": "Tag",
+    "ru": "Tag",
+    "zh": "Tag",
+    "pt": "Tag"
+  },
+  "Tag, code": {
+    "ja": "Tag、code",
+    "tr": "Tag, code",
+    "ru": "Tag, code",
+    "zh": "Tag，code",
+    "pt": "Tag, code"
+  },
+  "Tag, large": {
+    "ja": "Tag、large",
+    "tr": "Tag, large",
+    "ru": "Tag, large",
+    "zh": "Tag，large",
+    "pt": "Tag, large"
+  },
+  "Tag, code, large": {
+    "ja": "Tag、code、large",
+    "tr": "Tag, code, large",
+    "ru": "Tag, code, large",
+    "zh": "Tag，code，large",
+    "pt": "Tag, code, large"
+  },
+  "Badge": {
+    "ja": "Badge",
+    "tr": "Badge",
+    "ru": "Badge",
+    "zh": "Badge",
+    "pt": "Badge"
+  },
+  "Avatar, small": {
+    "ja": "Avatar、small",
+    "tr": "Avatar, small",
+    "ru": "Avatar, small",
+    "zh": "Avatar，small",
+    "pt": "Avatar, small"
+  },
+  "Avatar, medium": {
+    "ja": "Avatar、medium",
+    "tr": "Avatar, medium",
+    "ru": "Avatar, medium",
+    "zh": "Avatar，medium",
+    "pt": "Avatar, medium"
+  },
+  "Avatar, large": {
+    "ja": "Avatar、large",
+    "tr": "Avatar, large",
+    "ru": "Avatar, large",
+    "zh": "Avatar，large",
+    "pt": "Avatar, large"
+  },
+  "Menu, an item": {
+    "ja": "Menu、項目",
+    "tr": "Menu, bir öğe",
+    "ru": "Menu, пункт",
+    "zh": "Menu，一项",
+    "pt": "Menu, um item"
+  },
+  "Menu, an item, medium": {
+    "ja": "Menu、項目、medium",
+    "tr": "Menu, bir öğe, medium",
+    "ru": "Menu, пункт, medium",
+    "zh": "Menu，一项，medium",
+    "pt": "Menu, um item, medium"
+  },
+  "Anchor, a row": {
+    "ja": "Anchor、行",
+    "tr": "Anchor, bir satır",
+    "ru": "Anchor, строка",
+    "zh": "Anchor，一行",
+    "pt": "Anchor, uma linha"
+  },
+  "Table, a cell": {
+    "ja": "Table、セル",
+    "tr": "Table, bir hücre",
+    "ru": "Table, ячейка",
+    "zh": "Table，一个单元格",
+    "pt": "Table, uma célula"
+  },
+  "<1><2>metrics.json</2>, Button's sizes</1>": {
+    "ja": "<1><2>metrics.json</2>、Button のサイズ</1>",
+    "tr": "<1><2>metrics.json</2>, Button'ın boyutları</1>",
+    "ru": "<1><2>metrics.json</2>, размеры Button</1>",
+    "zh": "<1><2>metrics.json</2>，Button 的尺寸</1>",
+    "pt": "<1><2>metrics.json</2>, os tamanhos do Button</1>"
+  },
+  "<1><2>metrics.json</2>, Button's sizes; the default</1>": {
+    "ja": "<1><2>metrics.json</2>、Button のサイズ（既定）</1>",
+    "tr": "<1><2>metrics.json</2>, Button'ın boyutları; varsayılan</1>",
+    "ru": "<1><2>metrics.json</2>, размеры Button; по умолчанию</1>",
+    "zh": "<1><2>metrics.json</2>，Button 的尺寸；默认值</1>",
+    "pt": "<1><2>metrics.json</2>, os tamanhos do Button; o padrão</1>"
+  },
+  "<1>A mini Button's height at least, no padding: its words line up with the text around it</1>": {
+    "ja": "<1>少なくとも mini の Button の高さ、パディングなし: 文字が周りのテキストとそろう</1>",
+    "tr": "<1>En az bir mini Button yüksekliği, iç boşluk yok: sözcükleri çevresindeki metinle hizalanır</1>",
+    "ru": "<1>Не ниже Button mini, без внутренних отступов: его слова выровнены с текстом вокруг</1>",
+    "zh": "<1>至少为 mini 的 Button 的高度，没有内边距：文字与周围的文本对齐</1>",
+    "pt": "<1>Pelo menos a altura de um Button mini, sem padding: as palavras se alinham com o texto ao redor</1>"
+  },
+  "<1>Button's heights, so a field and its button line up; the default</1>": {
+    "ja": "<1>Button の高さ。フィールドとそのボタンがそろう（既定）</1>",
+    "tr": "<1>Button'ın yükseklikleri, böylece bir alan ile düğmesi hizalanır; varsayılan</1>",
+    "ru": "<1>Высоты Button, чтобы поле и его кнопка стояли вровень; по умолчанию</1>",
+    "zh": "<1>Button 的高度，这样输入框和它的按钮对齐；默认值</1>",
+    "pt": "<1>As alturas do Button, para que um campo e seu botão se alinhem; o padrão</1>"
+  },
+  "<1>TextField's box, medium</1>": {
+    "ja": "<1>TextField のボックス、medium</1>",
+    "tr": "<1>TextField'ın kutusu, medium</1>",
+    "ru": "<1>Рамка TextField, medium</1>",
+    "zh": "<1>TextField 的方框，medium</1>",
+    "pt": "<1>A caixa do TextField, medium</1>"
+  },
+  "<1>A small Button's height, so it lines up with the button beside it; the default</1>": {
+    "ja": "<1>small の Button の高さ。隣のボタンとそろう（既定）</1>",
+    "tr": "<1>Bir small Button yüksekliği, böylece yanındaki düğmeyle hizalanır; varsayılan</1>",
+    "ru": "<1>Высота Button small, чтобы стоять вровень с кнопкой рядом; по умолчанию</1>",
+    "zh": "<1>small 的 Button 的高度，这样与旁边的按钮对齐；默认值</1>",
+    "pt": "<1>A altura de um Button small, para se alinhar com o botão ao lado; o padrão</1>"
+  },
+  "<1>A small Progress bar's height; half a thumb in from each end</1>": {
+    "ja": "<1>small の Progress のバーの高さ。両端からつまみ半分だけ内側</1>",
+    "tr": "<1>Bir small Progress çubuğunun yüksekliği; her uçtan yarım tutamak içeride</1>",
+    "ru": "<1>Высота полосы Progress small; с каждого конца отступ в полползунка</1>",
+    "zh": "<1>small 的 Progress 进度条的高度；两端各内缩半个滑块</1>",
+    "pt": "<1>A altura de uma barra de Progress small; meio botão deslizante para dentro em cada ponta</1>"
+  },
+  "<1>Round; at either end its edge lines up with the label</1>": {
+    "ja": "<1>丸。どちらの端でも、縁がラベルとそろう</1>",
+    "tr": "<1>Yuvarlak; her iki uçta kenarı etiketle hizalanır</1>",
+    "ru": "<1>Круглый; на любом конце его край выровнен с подписью</1>",
+    "zh": "<1>全圆；在任一端，它的边缘都与标签对齐</1>",
+    "pt": "<1>Redondo; em cada ponta sua borda se alinha com o rótulo</1>"
+  },
+  "<1>A medium Button's height, so it lines up with the button beside it</1>": {
+    "ja": "<1>medium の Button の高さ。隣のボタンとそろう</1>",
+    "tr": "<1>Bir medium Button yüksekliği, böylece yanındaki düğmeyle hizalanır</1>",
+    "ru": "<1>Высота Button medium, чтобы стоять вровень с кнопкой рядом</1>",
+    "zh": "<1>medium 的 Button 的高度，这样与旁边的按钮对齐</1>",
+    "pt": "<1>A altura de um Button medium, para se alinhar com o botão ao lado</1>"
+  },
+  "<1>A medium Progress bar's height; half a thumb in from each end</1>": {
+    "ja": "<1>medium の Progress のバーの高さ。両端からつまみ半分だけ内側</1>",
+    "tr": "<1>Bir medium Progress çubuğunun yüksekliği; her uçtan yarım tutamak içeride</1>",
+    "ru": "<1>Высота полосы Progress medium; с каждого конца отступ в полползунка</1>",
+    "zh": "<1>medium 的 Progress 进度条的高度；两端各内缩半个滑块</1>",
+    "pt": "<1>A altura de uma barra de Progress medium; meio botão deslizante para dentro em cada ponta</1>"
+  },
+  "Panels, Rows and Cards": {
+    "ja": "パネル、行、カード",
+    "tr": "Paneller, Satırlar ve Kartlar",
+    "ru": "Панели, строки и карточки",
+    "zh": "面板、行和卡片",
+    "pt": "Painéis, Linhas e Cartões"
+  },
+  "<1>Heights on the grid's half steps (multiples of 4); one in <2>grey</2> is its content's, not held to it; a dash, a box as tall as what is put in it.</1> Spacing: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64. Corners: square, 2, 4, 8, 12, round.": {
+    "ja": "<1>高さはグリッドの半ステップ（4 の倍数）に乗ります。<2>グレー</2>の値は中身の高さで、スケールには縛られません。ダッシュは、中に入れたものと同じ高さになるボックスです。</1>スペーシング: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64。角の丸み: 四角、2, 4, 8, 12、丸。",
+    "tr": "<1>Yükseklikler ızgaranın yarım adımlarındadır (4'ün katları); <2>gri</2> olan, içeriğinin yüksekliğidir ve buna bağlı tutulmaz; kısa çizgi, içine konan şey kadar yüksek bir kutudur.</1> Boşluklar: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64. Köşeler: kare, 2, 4, 8, 12, yuvarlak.",
+    "ru": "<1>Высоты лежат на половинных шагах сетки (кратны 4); <2>серое</2> число — высота содержимого, к шагам не привязана; прочерк — блок такой высоты, как то, что в него положили.</1> Отступы: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64. Скругления: прямой угол, 2, 4, 8, 12, круглое.",
+    "zh": "<1>高度落在网格的半步上（4 的倍数）；<2>灰色</2>的是内容的高度，不受此约束；短横线表示高度随所放内容而定的框。</1>间距：0, 2, 4, 8, 12, 16, 24, 32, 48, 64。圆角：直角，2, 4, 8, 12，全圆。",
+    "pt": "<1>Alturas nos meios passos da grade (múltiplos de 4); uma em <2>cinza</2> é a do conteúdo, não presa a eles; um traço, uma caixa da altura do que for colocado nela.</1> Espaçamento: 0, 2, 4, 8, 12, 16, 24, 32, 48, 64. Cantos: reto, 2, 4, 8, 12, redondo."
+  },
+  "Panel": {
+    "ja": "Panel",
+    "tr": "Panel",
+    "ru": "Panel",
+    "zh": "Panel",
+    "pt": "Panel"
+  },
+  "Panel, its caption": {
+    "ja": "Panel、キャプション",
+    "tr": "Panel, alt yazısı",
+    "ru": "Panel, подпись",
+    "zh": "Panel，说明文字",
+    "pt": "Panel, sua legenda"
+  },
+  "Table": {
+    "ja": "Table",
+    "tr": "Table",
+    "ru": "Table",
+    "zh": "Table",
+    "pt": "Table"
+  },
+  "SummaryRow": {
+    "ja": "SummaryRow",
+    "tr": "SummaryRow",
+    "ru": "SummaryRow",
+    "zh": "SummaryRow",
+    "pt": "SummaryRow"
+  },
+  "SummaryRow, a link": {
+    "ja": "SummaryRow、リンク",
+    "tr": "SummaryRow, bağlantı",
+    "ru": "SummaryRow, ссылка",
+    "zh": "SummaryRow，链接",
+    "pt": "SummaryRow, um link"
+  },
+  "OptionCard": {
+    "ja": "OptionCard",
+    "tr": "OptionCard",
+    "ru": "OptionCard",
+    "zh": "OptionCard",
+    "pt": "OptionCard"
+  },
+  "Callout": {
+    "ja": "Callout",
+    "tr": "Callout",
+    "ru": "Callout",
+    "zh": "Callout",
+    "pt": "Callout"
+  },
+  "Island": {
+    "ja": "Island",
+    "tr": "Island",
+    "ru": "Island",
+    "zh": "Island",
+    "pt": "Island"
+  },
+  "UploadCard": {
+    "ja": "UploadCard",
+    "tr": "UploadCard",
+    "ru": "UploadCard",
+    "zh": "UploadCard",
+    "pt": "UploadCard"
+  },
+  "UploadCard, its picture": {
+    "ja": "UploadCard、画像",
+    "tr": "UploadCard, resmi",
+    "ru": "UploadCard, картинка",
+    "zh": "UploadCard，图片",
+    "pt": "UploadCard, sua imagem"
+  },
+  "EmptyState": {
+    "ja": "EmptyState",
+    "tr": "EmptyState",
+    "ru": "EmptyState",
+    "zh": "EmptyState",
+    "pt": "EmptyState"
+  },
+  "EmptyState, its icon": {
+    "ja": "EmptyState、アイコン",
+    "tr": "EmptyState, simgesi",
+    "ru": "EmptyState, значок",
+    "zh": "EmptyState，图标",
+    "pt": "EmptyState, seu ícone"
+  },
+  "Sheet, a list of actions (phone)": {
+    "ja": "Sheet、アクションのリスト（スマートフォン）",
+    "tr": "Sheet, eylem listesi (telefon)",
+    "ru": "Sheet, список действий (телефон)",
+    "zh": "Sheet，操作列表（手机）",
+    "pt": "Sheet, uma lista de ações (celular)"
+  },
+  "Sheet, its handle": {
+    "ja": "Sheet、ハンドル",
+    "tr": "Sheet, tutamağı",
+    "ru": "Sheet, ручка",
+    "zh": "Sheet，手柄",
+    "pt": "Sheet, sua alça"
+  },
+  "<1>Its body's padding, the Panel's corners</1>": {
+    "ja": "<1>本体のパディング、Panel の角の丸み</1>",
+    "tr": "<1>Gövdesinin iç boşluğu, Panel'in köşeleri</1>",
+    "ru": "<1>Внутренние отступы его тела, скругления Panel</1>",
+    "zh": "<1>主体的内边距，Panel 的圆角</1>",
+    "pt": "<1>O padding do corpo, os cantos do Panel</1>"
+  },
+  "<1>Its frame</1>": {
+    "ja": "<1>枠</1>",
+    "tr": "<1>Çerçevesi</1>",
+    "ru": "<1>Его рамка</1>",
+    "zh": "<1>它的外框</1>",
+    "pt": "<1>Sua moldura</1>"
+  },
+  "<1>Plus the phone's inset under its home bar; see <2>its Measured section</2></1>": {
+    "ja": "<1>これにスマートフォンのホームバー下のインセットが加わる。<2>その「実測」セクション</2>を参照</1>",
+    "tr": "<1>Artı telefonun ana çubuğunun altındaki iç pay; bkz. <2>Ölçüler bölümü</2></1>",
+    "ru": "<1>Плюс отступ телефона под полосой «Домой»; см. <2>его раздел «Размеры»</2></1>",
+    "zh": "<1>再加上手机主屏幕指示条下方的内缩；参见<2>它的“实测尺寸”部分</2></1>",
+    "pt": "<1>Mais o recuo do celular sob a barra de início; veja <2>a seção Medidas dele</2></1>"
+  },
+  "Lists, Popups and Bars": {
+    "ja": "リスト、ポップアップ、バー",
+    "tr": "Listeler, Açılır Pencereler ve Çubuklar",
+    "ru": "Списки, всплывающие окна и полосы",
+    "zh": "列表、弹出层和条",
+    "pt": "Listas, Popups e Barras"
+  },
+  "Menu, a section title": {
+    "ja": "Menu、セクションタイトル",
+    "tr": "Menu, bir bölüm başlığı",
+    "ru": "Menu, заголовок раздела",
+    "zh": "Menu，分区标题",
+    "pt": "Menu, um título de seção"
+  },
+  "Menu, a section title, medium": {
+    "ja": "Menu、セクションタイトル、medium",
+    "tr": "Menu, bir bölüm başlığı, medium",
+    "ru": "Menu, заголовок раздела, medium",
+    "zh": "Menu，分区标题，medium",
+    "pt": "Menu, um título de seção, medium"
+  },
+  "Select, its list": {
+    "ja": "Select、リスト",
+    "tr": "Select, listesi",
+    "ru": "Select, список",
+    "zh": "Select，列表",
+    "pt": "Select, sua lista"
+  },
+  "Select, an option": {
+    "ja": "Select、選択肢",
+    "tr": "Select, bir seçenek",
+    "ru": "Select, вариант",
+    "zh": "Select，一个选项",
+    "pt": "Select, uma opção"
+  },
+  "Dropdown, its popup": {
+    "ja": "Dropdown、ポップアップ",
+    "tr": "Dropdown, açılır penceresi",
+    "ru": "Dropdown, всплывающее окно",
+    "zh": "Dropdown，弹出层",
+    "pt": "Dropdown, seu popup"
+  },
+  "Dropdown, an item": {
+    "ja": "Dropdown、項目",
+    "tr": "Dropdown, bir öğe",
+    "ru": "Dropdown, пункт",
+    "zh": "Dropdown，一项",
+    "pt": "Dropdown, um item"
+  },
+  "Tooltip": {
+    "ja": "Tooltip",
+    "tr": "Tooltip",
+    "ru": "Tooltip",
+    "zh": "Tooltip",
+    "pt": "Tooltip"
+  },
+  "ToastHost, a toast": {
+    "ja": "ToastHost、トースト",
+    "tr": "ToastHost, bir toast",
+    "ru": "ToastHost, тост",
+    "zh": "ToastHost，一条 toast",
+    "pt": "ToastHost, um toast"
+  },
+  "HistoryList, a row": {
+    "ja": "HistoryList、行",
+    "tr": "HistoryList, bir satır",
+    "ru": "HistoryList, строка",
+    "zh": "HistoryList，一行",
+    "pt": "HistoryList, uma linha"
+  },
+  "Calendar, a day": {
+    "ja": "Calendar、日",
+    "tr": "Calendar, bir gün",
+    "ru": "Calendar, день",
+    "zh": "Calendar，一天",
+    "pt": "Calendar, um dia"
+  },
+  "Calendar, a cell": {
+    "ja": "Calendar、セル",
+    "tr": "Calendar, bir hücre",
+    "ru": "Calendar, ячейка",
+    "zh": "Calendar，一个单元格",
+    "pt": "Calendar, uma célula"
+  },
+  "Progress, small, its bar": {
+    "ja": "Progress、small、バー",
+    "tr": "Progress, small, çubuğu",
+    "ru": "Progress, small, полоса",
+    "zh": "Progress，small，进度条",
+    "pt": "Progress, small, sua barra"
+  },
+  "Progress, medium, its bar": {
+    "ja": "Progress、medium、バー",
+    "tr": "Progress, medium, çubuğu",
+    "ru": "Progress, medium, полоса",
+    "zh": "Progress，medium，进度条",
+    "pt": "Progress, medium, sua barra"
+  },
+  "Progress, large, its bar": {
+    "ja": "Progress、large、バー",
+    "tr": "Progress, large, çubuğu",
+    "ru": "Progress, large, полоса",
+    "zh": "Progress，large，进度条",
+    "pt": "Progress, large, sua barra"
+  },
+  "<1>Its chevron before its words, which start where a linked title's do</1>": {
+    "ja": "<1>シェブロンは文字の前。文字はリンク付きタイトルと同じ位置から始まる</1>",
+    "tr": "<1>Oku sözcüklerinden öncedir; sözcükler bağlantılı bir başlığınkilerin başladığı yerde başlar</1>",
+    "ru": "<1>Шеврон перед словами, которые начинаются там же, где у заголовка-ссылки</1>",
+    "zh": "<1>箭头在文字之前，文字的起点与带链接的标题相同</1>",
+    "pt": "<1>O chevron antes das palavras, que começam onde começam as de um título com link</1>"
+  },
+  "On a Touch Screen": {
+    "ja": "タッチ画面で",
+    "tr": "Dokunmatik Ekranda",
+    "ru": "На сенсорном экране",
+    "zh": "在触摸屏上",
+    "pt": "Em uma Tela de Toque"
+  },
+  "What you tap reaches a finger. A medium or small Button, TextField's button and a Slider's row reach 44 past themselves, invisibly, so they draw at their size. Menu's rows can't (the 4 between them is dead, on purpose), so they grow: a small row is 40 tall on a touch screen, a 24 line with 8 above and below, its words and corners as they are (so on a phone this page reads Menu's and Dropdown's rows at 40). The words in a field are 16px, or iPhone zooms in (<1>Typography</1>). The rule: at least 40 to a finger.": {
+    "ja": "タップするものは指に届く大きさです。medium や small の Button、TextField のボタン、Slider の行は、目に見えない形で自身の外側まで 44 に届くので、描画はそのサイズのままです。Menu の行はそうできないので（行の間の 4 は意図的に反応しない領域です）、大きくなります。small の行はタッチ画面では高さ 40 で、24 の行に上下 8 ずつ、文字と角の丸みはそのままです（そのためスマートフォンでは、このページは Menu と Dropdown の行を 40 と読み取ります）。フィールド内の文字は 16px です。そうでないと iPhone が拡大表示します（<1>タイポグラフィ</1>）。ルール: 指には少なくとも 40。",
+    "tr": "Dokunduğunuz şey bir parmağa yetişir. Medium ya da small bir Button, TextField'ın düğmesi ve bir Slider'ın satırı, görünmeden kendi dışına 44'e kadar uzanır, bu yüzden kendi boyutlarında çizilirler. Menu'nün satırları bunu yapamaz (aralarındaki 4 bilerek ölüdür), bu yüzden büyürler: small bir satır dokunmatik ekranda 40 yüksekliğindedir; 24'lük bir satır, üstte ve altta 8, sözcükleri ve köşeleri olduğu gibi (bu yüzden telefonda bu sayfa Menu ve Dropdown satırlarını 40 olarak okur). Bir alandaki sözcükler 16px'tir, yoksa iPhone yakınlaştırır (<1>Tipografi</1>). Kural: bir parmak için en az 40.",
+    "ru": "То, на что нажимают, рассчитано на палец. Button medium или small, кнопка TextField и строка Slider незаметно выходят за свои границы до 44, поэтому рисуются в своём размере. Строки Menu так не могут (4 между ними намеренно не реагируют на нажатие), поэтому они растут: строка small на сенсорном экране имеет высоту 40 — строка текста 24 и по 8 сверху и снизу, слова и скругления остаются прежними (поэтому на телефоне эта страница показывает для строк Menu и Dropdown 40). Слова в поле — 16px, иначе iPhone увеличивает масштаб (<1>Типографика</1>). Правило: не меньше 40 для пальца.",
+    "zh": "点按的东西要让手指够得着。medium 或 small 的 Button、TextField 的按钮和 Slider 的行会以不可见的方式向外延伸到 44，所以它们按自身尺寸绘制。Menu 的行做不到（行间的 4 是有意留出的无响应区），所以它们会变大：small 的行在触摸屏上高 40，即 24 的行高加上下各 8，文字和圆角保持不变（因此在手机上，本页读到的 Menu 和 Dropdown 的行是 40）。输入框里的文字是 16px，否则 iPhone 会放大页面（<1>字体排印</1>）。规则：留给手指的至少 40。",
+    "pt": "O que você toca alcança um dedo. Um Button medium ou small, o botão do TextField e a linha de um Slider alcançam 44 além de si mesmos, de forma invisível, então são desenhados no seu tamanho. As linhas do Menu não podem (os 4 entre elas são mortos, de propósito), então crescem: uma linha small tem 40 de altura em uma tela de toque, uma linha de 24 com 8 acima e abaixo, com as palavras e os cantos como são (por isso, em um celular esta página lê as linhas do Menu e do Dropdown com 40). As palavras em um campo têm 16px, ou o iPhone dá zoom (<1>Tipografia</1>). A regra: pelo menos 40 para um dedo."
+  },
+  "Sizes That Fill a Row": {
+    "ja": "行を埋めるサイズ",
+    "tr": "Bir Satırı Dolduran Boyutlar",
+    "ru": "Размеры, заполняющие ряд",
+    "zh": "填满一行的尺寸",
+    "pt": "Tamanhos que Preenchem uma Linha"
+  },
+  "A tile in a wall of photos has no size of its own: as many fit as can at 72 or more, and they share what is left, so no row ends in a gap (<1>Grid</1>, A Wall of Photos): in a desk's 736, 9 at 74.7; on an iPhone's 332, 4 at 77. The row decides the size; 72 is only its floor, 9 of 8: the size FieldRun's run page had, so no photo gets smaller than it was, and well over the 44 a finger needs. The gap and the corners stay on the scale, 8.": {
+    "ja": "写真の壁のタイルには、自身のサイズがありません。72 以上で入るだけ並び、残りを分け合うので、行がすき間で終わることはありません（<1>Grid</1>、写真の壁）。デスクトップの 736 では 74.7 が 9 個、iPhone の 332 では 77 が 4 個です。サイズを決めるのは行です。72 は下限にすぎず、8 の 9 倍です。FieldRun のランのページにあったサイズなので、写真が以前より小さくなることはなく、指に必要な 44 も十分に上回ります。すき間と角の丸みはスケール上の 8 のままです。",
+    "tr": "Bir fotoğraf duvarındaki karonun kendi boyutu yoktur: 72 ya da daha büyük olarak sığabildiği kadarı sığar ve kalanı paylaşırlar, böylece hiçbir satır boşlukla bitmez (<1>Grid</1>, Bir Fotoğraf Duvarı): masaüstünün 736'sında 74,7'den 9 tane; bir iPhone'un 332'sinde 77'den 4 tane. Boyuta satır karar verir; 72 yalnızca tabanıdır, 8'in 9 katı: FieldRun'ın run sayfasındaki boyut, böylece hiçbir fotoğraf eskisinden küçük olmaz ve bir parmağın gerek duyduğu 44'ün epey üstündedir. Aralık ve köşeler ölçekte kalır, 8.",
+    "ru": "У плитки в стене фотографий нет собственного размера: помещается столько, сколько влезает при 72 и больше, и они делят остаток, так что ни один ряд не заканчивается пустотой (<1>Grid</1>, Стена фотографий): в 736 на компьютере — 9 по 74,7; в 332 на iPhone — 4 по 77. Размер определяет ряд; 72 — только нижняя граница, 9 раз по 8: такой размер был на странице выезда в FieldRun, так что ни одно фото не стало меньше, чем было, и это намного больше 44, нужных пальцу. Промежуток и скругления остаются на шкале, 8.",
+    "zh": "照片墙里的一块图片没有自己的尺寸：在 72 或更大的前提下能放多少就放多少，剩余的空间由它们平分，所以没有哪一行以空隙结尾（<1>Grid</1>，照片墙）：在桌面的 736 里是 9 个 74.7；在 iPhone 的 332 里是 4 个 77。尺寸由行决定；72 只是下限，即 9 个 8：这是 FieldRun 任务页面原有的尺寸，所以没有照片会比原来小，也远超手指所需的 44。间隙和圆角保持在刻度上，为 8。",
+    "pt": "Um bloco em uma parede de fotos não tem tamanho próprio: cabem quantos couberem com 72 ou mais, e eles dividem o que sobra, então nenhuma linha termina em um vão (<1>Grid</1>, Uma Parede de Fotos): nos 736 de um desktop, 9 de 74,7; nos 332 de um iPhone, 4 de 77. A linha decide o tamanho; 72 é só o piso, 9 vezes 8: o tamanho que a página de run do FieldRun tinha, então nenhuma foto fica menor do que era, e bem acima dos 44 de que um dedo precisa. O vão e os cantos ficam na escala, 8."
+  },
+  "Every number above that is not on its scale, and why. <1>Kept</1>: <2>Spacing</2> keeps it, and says why. <3>Follows from other sizes</3>: it is what the sizes around it add up to. <4>Not written down yet</4>: off the scale with no reason on record; it stays as it is until one is written down or it moves to the scale.": {
+    "ja": "上の数値のうちスケールに乗っていないものすべてと、その理由です。<1>維持</1>: <2>スペーシング</2>がそれを維持し、理由を述べています。<3>ほかのサイズから決まる</3>: 周りのサイズを足し合わせた結果です。<4>まだ書かれていない</4>: スケール外で、理由が記録されていません。理由が書かれるか、スケールに移るまでは、そのままです。",
+    "tr": "Yukarıda ölçeğinde olmayan her sayı ve nedeni. <1>Korunan</1>: <2>Boşluklar</2> onu korur ve nedenini söyler. <3>Diğer boyutlardan gelir</3>: çevresindeki boyutların toplamıdır. <4>Henüz yazılmadı</4>: ölçek dışında ve kayıtlı bir nedeni yok; bir neden yazılana ya da ölçeğe taşınana kadar olduğu gibi kalır.",
+    "ru": "Все числа выше, которые не на своей шкале, и почему. <1>Оставлено</1>: <2>Отступы</2> сохраняют его и объясняют почему. <3>Следует из других размеров</3>: это то, что дают в сумме размеры вокруг. <4>Пока не записано</4>: вне шкалы, и причина нигде не записана; остаётся как есть, пока причину не запишут или число не перейдёт на шкалу.",
+    "zh": "上面所有不在刻度上的数值及其原因。<1>保留</1>：<2>间距</2>保留了它，并说明了原因。<3>由其他尺寸得出</3>：它是周围各尺寸相加的结果。<4>尚未写明</4>：不在刻度上，也没有记录原因；在写明原因或移到刻度上之前，它保持原样。",
+    "pt": "Todo número acima que não está na sua escala, e por quê. <1>Mantido</1>: <2>Espaçamento</2> o mantém, e diz por quê. <3>Decorre de outros tamanhos</3>: é a soma dos tamanhos ao redor. <4>Ainda sem registro</4>: fora da escala e sem motivo registrado; fica como está até que um seja escrito ou ele passe para a escala."
+  },
+  "<1>Follows from other sizes.</1> <2>A 1 edge, 1 of padding, its 18 line, then 1 and 1: 22, Tag's height.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>縁 1、パディング 1、18 の行、さらに 1 と 1 で 22。これが Tag の高さです。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>1'lik bir kenar, 1 iç boşluk, 18'lik satırı, sonra 1 ve 1: 22, Tag'in yüksekliği.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Обводка 1, внутренний отступ 1, строка 18, затем 1 и 1: 22, высота Tag.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>边线 1，内边距 1，行高 18，再加 1 和 1：22，即 Tag 的高度。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>Uma borda de 1, 1 de padding, sua linha de 18, depois 1 e 1: 22, a altura do Tag.</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>Its 20 line in a 32 row, a small Button's height: the padding is what the height leaves, as <3>Spacing</3> keeps it inside a control.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>32 の行の中に 20 の行。32 は small の Button の高さです。パディングは高さから残った分で、<3>スペーシング</3>がコントロールの内側について定めているとおりです。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>32'lik bir satırda 20'lik satırı; small bir Button'ın yüksekliği: iç boşluk, yüksekliğin bıraktığı kadardır; <3>Boşluklar</3> bir kontrolün içinde bunu böyle tutar.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Его строка текста 20 в ряду 32, высота Button small: внутренний отступ — то, что остаётся от высоты, как это принято в <3>Отступах</3> внутри элемента управления.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>32 的行里放它 20 的行高，32 是 small 的 Button 的高度：内边距是高度剩下的部分，<3>间距</3>对控件内部就是这样规定的。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>Sua linha de 20 em uma linha de 32, a altura de um Button small: o padding é o que a altura deixa, como <3>Espaçamento</3> o mantém dentro de um controle.</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>Its chevron goes before its words, and they start at 30, where a linked title's do (Menu.scss).</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>シェブロンは文字の前に置かれ、文字は 30 から始まります。リンク付きタイトルの文字と同じ位置です（Menu.scss）。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>Oku sözcüklerinden önce gelir ve sözcükler 30'da başlar; bağlantılı bir başlığınkilerin başladığı yerde (Menu.scss).</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Шеврон стоит перед словами, а они начинаются на 30, там же, где у заголовка-ссылки (Menu.scss).</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>箭头放在文字之前，文字从 30 开始，与带链接的标题相同（Menu.scss）。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>O chevron vem antes das palavras, e elas começam em 30, onde começam as de um título com link (Menu.scss).</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>A button's corners grow with its height, 2 a step: 8 at 24, 10 at 32, 12 from 40 up (about a third of the height, at most 12).</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>ボタンの角の丸みは高さとともに 1 段につき 2 ずつ大きくなります。24 で 8、32 で 10、40 以上で 12 です（高さのおよそ 3 分の 1、最大 12）。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>Bir düğmenin köşeleri yüksekliğiyle birlikte, adım başına 2 büyür: 24'te 8, 32'de 10, 40 ve üstünde 12 (yüksekliğin yaklaşık üçte biri, en çok 12).</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Скругления кнопки растут вместе с высотой, по 2 за шаг: 8 при 24, 10 при 32, 12 от 40 и выше (около трети высоты, не больше 12).</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>按钮的圆角随高度增大，每一级加 2：高 24 时为 8，高 32 时为 10，高 40 及以上为 12（约为高度的三分之一，最大 12）。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>Os cantos de um botão crescem com a altura, 2 por passo: 8 em 24, 10 em 32, 12 de 40 para cima (cerca de um terço da altura, no máximo 12).</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>32 tall, a small Button's height, so a small Button's corners.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>高さ 32 で、small の Button と同じ高さなので、角の丸みも small の Button と同じです。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>32 yüksekliğinde, small bir Button'ın yüksekliği; dolayısıyla small bir Button'ın köşeleri.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Высота 32, как у Button small, поэтому и скругления как у Button small.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>高 32，是 small 的 Button 的高度，所以用 small 的 Button 的圆角。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>32 de altura, a altura de um Button small, logo os cantos de um Button small.</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>Corners nest: its rows' 6 and the 4 it holds them in, so the two curves run side by side.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>角は入れ子になります。行の 6 と、行を収める 4 を足した値なので、2 つの曲線が並んで走ります。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>Köşeler iç içe geçer: satırlarının 6'sı ve onları içinde tuttuğu 4; böylece iki eğri yan yana ilerler.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Скругления вложены: 6 у его строк плюс 4, на которые они отступают внутрь, так что две кривые идут рядом.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>圆角嵌套：行的 6 加上容纳它们的 4，这样两条曲线并行。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>Os cantos se aninham: os 6 das suas linhas e os 4 em que ele as contém, então as duas curvas correm lado a lado.</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>Corners nest: a Dropdown's rows are Menu items, 4 in from its 10, so 6 keeps the two curves side by side; a sidebar's rows keep it, so a row looks the same in both.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>角は入れ子になります。Dropdown の行は Menu の項目で、10 の角から 4 内側にあるので、6 にすると 2 つの曲線が並びます。サイドバーの行も同じ値を保つので、行はどちらでも同じに見えます。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>Köşeler iç içe geçer: bir Dropdown'ın satırları Menu öğeleridir, 10'luk köşesinden 4 içeridedir, bu yüzden 6 iki eğriyi yan yana tutar; kenar çubuğunun satırları da bunu korur, böylece bir satır ikisinde de aynı görünür.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Скругления вложены: строки Dropdown — это пункты Menu, они отстоят на 4 внутрь от его 10, поэтому 6 сохраняет две кривые рядом; строки боковой панели оставляют то же значение, так что строка выглядит одинаково и там, и там.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>圆角嵌套：Dropdown 的行就是 Menu 的项，从它 10 的圆角向内 4，所以 6 能让两条曲线并行；侧边栏的行也保持这个值，所以一行在两处看起来一样。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>Os cantos se aninham: as linhas de um Dropdown são itens do Menu, 4 para dentro dos seus 10, então 6 mantém as duas curvas lado a lado; as linhas de uma barra lateral o mantêm, então uma linha tem a mesma aparência nos dois.</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>Rows of a menu, so a Menu item's 6: a Select's options nest in its list as a Dropdown's rows do in its popup.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>メニューの行なので、Menu の項目と同じ 6 です。Select の選択肢は、Dropdown の行がポップアップに入れ子になるのと同じように、リストに入れ子になります。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>Bir menünün satırları, dolayısıyla bir Menu öğesinin 6'sı: bir Select'in seçenekleri listesinin içine, bir Dropdown'ın satırları açılır penceresinin içine yerleştiği gibi yerleşir.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Это строки меню, поэтому 6, как у пункта Menu: варианты Select вложены в его список так же, как строки Dropdown — в его всплывающее окно.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>它们是菜单的行，所以用 Menu 项的 6：Select 的选项嵌套在它的列表里，就像 Dropdown 的行嵌套在它的弹出层里一样。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>Linhas de um menu, logo os 6 de um item do Menu: as opções de um Select se aninham na sua lista como as linhas de um Dropdown no seu popup.</2>"
+  },
+  "<1>Kept.</1> <2>A menu row's 6: a tooltip is a small floating part, one line of words about as tall as a menu row, so it takes a row's corner. It nests in nothing, so the nesting rule gives it no number of its own; by its height alone, as a button is counted, it would be 8, and a tooltip is a label, not a button.</2>": {
+    "ja": "<1>維持。</1><2>メニューの行と同じ 6 です。ツールチップは小さなフローティング部品で、文字 1 行ぶん、メニューの行とほぼ同じ高さなので、行の角を使います。何にも入れ子にならないので、入れ子のルールからは固有の数値が出ません。ボタンのように高さだけで数えれば 8 になりますが、ツールチップはラベルであって、ボタンではありません。</2>",
+    "tr": "<1>Korunan.</1> <2>Bir menü satırının 6'sı: ipucu balonu küçük, yüzen bir parçadır; bir menü satırı kadar yüksek tek satırlık sözcüklerdir, bu yüzden bir satırın köşesini alır. Hiçbir şeyin içine yerleşmez, bu yüzden iç içe köşe kuralı ona kendine ait bir sayı vermez; bir düğme gibi yalnızca yüksekliğine göre sayılsaydı 8 olurdu, ama ipucu balonu bir etikettir, düğme değil.</2>",
+    "ru": "<1>Оставлено.</1> <2>6, как у строки меню: подсказка — небольшая плавающая часть, одна строка слов примерно высотой со строку меню, поэтому она берёт скругление строки. Она ни во что не вложена, так что правило вложенности не даёт ей собственного числа; только по высоте, как считают для кнопки, было бы 8, но подсказка — это подпись, а не кнопка.</2>",
+    "zh": "<1>保留。</1><2>用菜单行的 6：工具提示是一个小的浮动部件，只有一行文字，高度与菜单行相近，所以采用行的圆角。它不嵌套在任何东西里，所以嵌套规则不会给它自己的数值；如果像按钮那样只按高度算，会是 8，但工具提示是标签，不是按钮。</2>",
+    "pt": "<1>Mantido.</1> <2>Os 6 de uma linha de menu: um tooltip é uma pequena parte flutuante, uma linha de palavras mais ou menos da altura de uma linha de menu, então usa o canto de uma linha. Não se aninha em nada, então a regra de aninhamento não lhe dá um número próprio; só pela altura, como se conta um botão, seria 8, e um tooltip é um rótulo, não um botão.</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>A medium Progress bar's, 6, as a small Slider's is a small bar's, 4: a track is a bar, and a bar grows 2 a step with its size.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>medium の Progress のバーと同じ 6 です。small の Slider が small のバーと同じ 4 であるのと同様です。トラックはバーであり、バーはサイズとともに 1 段につき 2 ずつ大きくなります。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>Medium bir Progress çubuğununki, 6; small bir Slider'ınki de small bir çubuğunki olduğu gibi, 4: ray bir çubuktur ve bir çubuk boyutuyla birlikte adım başına 2 büyür.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Как у полосы Progress medium, 6, так же как у Slider small — как у полосы small, 4: дорожка — это полоса, а полоса растёт на 2 за шаг вместе с размером.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>与 medium 的 Progress 进度条相同，为 6，正如 small 的 Slider 与 small 的进度条相同，为 4：轨道就是一条进度条，而进度条随尺寸每一级加 2。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>A de uma barra de Progress medium, 6, assim como a de um Slider small é a de uma barra small, 4: uma trilha é uma barra, e uma barra cresce 2 por passo com o tamanho.</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>A bar grows 2 a step with its size: 4, 6, 8.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>バーはサイズとともに 1 段につき 2 ずつ大きくなります: 4, 6, 8。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>Bir çubuk boyutuyla birlikte adım başına 2 büyür: 4, 6, 8.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Полоса растёт на 2 за шаг вместе с размером: 4, 6, 8.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>进度条随尺寸每一级加 2：4, 6, 8。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>Uma barra cresce 2 por passo com o tamanho: 4, 6, 8.</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>A round Button's sides are half its height, as its corners are: 28 at 56 tall, 20 at 40 (24, 16 and 12 land on the scale). A pill's curve takes room from its sides, so they match its corner: off the 4 and 8 steps, they follow the corner. A round TextField's are too, 20 at 40 (small's and large's land on the scale): a field beside a button reads as one row, so their insides match.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>round の Button の左右は、角の丸みと同じく高さの半分です。高さ 56 で 28、40 で 20 です（24、16、12 はスケールに乗ります）。ピル型の曲線は左右から場所を取るので、左右は角に合わせます。4 と 8 のステップから外れても、角に従います。round の TextField の左右も同じで、40 で 20 です（small と large の値はスケールに乗ります）。ボタンの隣のフィールドは 1 つの行として読まれるので、内側をそろえます。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>Round bir Button'ın yanları, köşeleri gibi, yüksekliğinin yarısıdır: 56 yükseklikte 28, 40'ta 20 (24, 16 ve 12 ölçeğe denk gelir). Bir hapın eğrisi yanlarından yer alır, bu yüzden yanlar köşesine uyar: 4 ve 8 adımlarının dışında, köşeyi izlerler. Round bir TextField'ınkiler de öyledir, 40'ta 20 (small ve large'ınkiler ölçeğe denk gelir): bir düğmenin yanındaki alan tek satır olarak okunur, bu yüzden içleri eşleşir.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Боковые отступы Button round — половина его высоты, как и скругления: 28 при высоте 56, 20 при 40 (24, 16 и 12 попадают на шкалу). Кривая «пилюли» отнимает место по бокам, поэтому отступы равны скруглению: сходя с шагов 4 и 8, они следуют за скруглением. У TextField round так же: 20 при 40 (у small и large значения попадают на шкалу): поле рядом с кнопкой читается как один ряд, поэтому их внутренние отступы совпадают.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>round 的 Button 的两侧是高度的一半，与它的圆角相同：高 56 时为 28，高 40 时为 20（24、16 和 12 正好落在刻度上）。胶囊形的曲线会占用两侧的空间，所以两侧与圆角一致：离开 4 和 8 的步长，跟随圆角。round 的 TextField 也是如此，高 40 时为 20（small 和 large 的值落在刻度上）：按钮旁边的输入框会被读作同一行，所以它们的内部要一致。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>As laterais de um Button round têm metade da altura, como os cantos: 28 com 56 de altura, 20 com 40 (24, 16 e 12 caem na escala). A curva de uma pílula tira espaço das laterais, então elas acompanham o canto: fora dos passos de 4 e 8, seguem o canto. As de um TextField round também, 20 com 40 (as de small e large caem na escala): um campo ao lado de um botão é lido como uma só linha, então seus interiores combinam.</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>A small part's corners step 2 at a time with its size, so a Tag sits under a mini Button's 8: 6, not a pill, in both looks, and a large Tag's are 8.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>小さな部品の角はサイズに合わせて 2 ずつ変わるので、Tag は mini の Button の 8 より 1 段下になります。どちらの見た目でも 6 で、ピル型ではありません。large の Tag は 8 です。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>Küçük bir parçanın köşeleri boyutuyla birlikte 2'şer adım atar, bu yüzden bir Tag mini bir Button'ın 8'inin altında durur: her iki görünümde de 6, hap değil; large bir Tag'inkiler ise 8'dir.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Скругления небольшой части меняются по 2 вместе с размером, поэтому Tag стоит на шаг ниже 8 у Button mini: 6, не «пилюля», в обоих видах, а у Tag large — 8.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>小部件的圆角随尺寸每次变化 2，所以 Tag 比 mini 的 Button 的 8 低一级：两种外观都是 6，不是胶囊形；large 的 Tag 是 8。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>Os cantos de uma parte pequena mudam de 2 em 2 com o tamanho, então um Tag fica abaixo dos 8 de um Button mini: 6, não uma pílula, nos dois visuais, e os de um Tag large são 8.</2>"
+  },
+  "<1>Follows from other sizes.</1> <2>A large Tag is 28 tall in both looks; the code look has no edge, so its 16 line leaves 6 above and below: 28.</2>": {
+    "ja": "<1>ほかのサイズから決まる。</1><2>large の Tag はどちらの見た目でも高さ 28 です。code の見た目には縁がないので、16 の行の上下に 6 ずつ残り、28 になります。</2>",
+    "tr": "<1>Diğer boyutlardan gelir.</1> <2>Large bir Tag her iki görünümde de 28 yüksekliğindedir; code görünümünün kenarı yoktur, bu yüzden 16'lık satırı üstte ve altta 6 bırakır: 28.</2>",
+    "ru": "<1>Следует из других размеров.</1> <2>Tag large имеет высоту 28 в обоих видах; у вида code нет обводки, поэтому его строка 16 оставляет по 6 сверху и снизу: 28.</2>",
+    "zh": "<1>由其他尺寸得出。</1><2>large 的 Tag 在两种外观下都高 28；code 外观没有边线，所以它 16 的行高上下各留 6：28。</2>",
+    "pt": "<1>Decorre de outros tamanhos.</1> <2>Um Tag large tem 28 de altura nos dois visuais; o visual code não tem borda, então sua linha de 16 deixa 6 acima e abaixo: 28.</2>"
+  },
+  "<1>A size of its own: <2>ImageViewer</2>'s minimap.</1> Not measured above: it is drawn only over a zoomed photo. The whole photo is fitted in at most 128 by 192 (small, the default) or 192 by 288 (medium), past the spacing scale's 64 because it is the size of what it shows, not a space, as a track's length is its own. Small holds a 4:3 photo at 128 by 96, twice the strip's 64 by 48 thumbnails; tall before wide, because the pictures it is for are whole pages (Image Diff's are 4 and 26 times taller than wide), and a page is 192 tall in it. Medium is half as big again. It is never taller than the stage leaves it between its corner and the next-photo arrow, 8 clear of it, and never narrower or shorter than 24, the least a pointer target should be (WCAG 2.5.8), so a page 26 times taller than wide still has something to press. Its frame is on the scale: 16 in from the stage's edges, as the arrows are, 4 round the picture, corners 8 and the picture's 4 (nested: 8 less the 4 between), the box round the part in view a 2 line with corners of 2. In ImageViewer's <3>metrics.json</3>, which a React Native ImageViewer would copy: <4>@nurvus/native</4> has none yet. It is for big pictures: a quick way to scroll to the part wanted, and a reference point for where you are.": {
+    "ja": "<1>独自のサイズ: <2>ImageViewer</2> のミニマップ。</1>上では計測していません。拡大した写真の上にだけ描かれるからです。写真全体が、最大 128 × 192（small、既定）または 192 × 288（medium）に収まります。スペーシングスケールの 64 を超えるのは、これがスペースではなく、表示するもののサイズだからです。トラックの長さがそれ自身のものであるのと同じです。small は 4:3 の写真を 128 × 96 で収め、これはストリップの 64 × 48 のサムネイルの 2 倍です。幅より高さを優先するのは、対象の画像がページ全体だからで（Image Diff の画像は幅の 4 倍や 26 倍の高さがあります）、ページはその中で高さ 192 になります。medium はその 1.5 倍です。ステージが角と次の写真の矢印との間に残す高さを超えることはなく、矢印から 8 離れます。また、幅も高さも 24 を下回りません。これはポインターのターゲットの最小値で（WCAG 2.5.8）、幅の 26 倍の高さがあるページでも押せる部分が残ります。枠はスケールに乗っています。ステージの端から矢印と同じく 16 内側、画像の周りに 4、角の丸みは 8 と画像の 4（入れ子: 8 から間の 4 を引いた値）、表示中の部分を囲むボックスは 2 の線で角の丸みは 2 です。値は ImageViewer の <3>metrics.json</3> にあり、React Native の ImageViewer ができればこれを写します。<4>@nurvus/native</4> にはまだありません。大きな画像のためのもので、見たい部分へすばやくスクロールする手段であり、今どこにいるかの目印です。",
+    "tr": "<1>Kendine ait bir boyut: <2>ImageViewer</2>'ın mini haritası.</1> Yukarıda ölçülmedi: yalnızca yakınlaştırılmış bir fotoğrafın üzerinde çizilir. Fotoğrafın tamamı en çok 128'e 192'ye (small, varsayılan) ya da 192'ye 288'e (medium) sığdırılır; boşluk ölçeğinin 64'ünü aşar, çünkü bir boşluk değil, gösterdiği şeyin boyutudur; bir rayın uzunluğunun kendine ait olması gibi. Small, 4:3 bir fotoğrafı 128'e 96 olarak tutar; şeridin 64'e 48'lik küçük resimlerinin iki katı. Genişlikten önce yükseklik gelir, çünkü hedeflediği resimler tam sayfalardır (Image Diff'inkiler genişliğinin 4 ve 26 katı yüksekliktedir) ve bir sayfa içinde 192 yüksekliğindedir. Medium bunun bir buçuk katıdır. Hiçbir zaman sahnenin, köşesi ile sonraki fotoğraf oku arasında ona bıraktığından daha yüksek olmaz, oktan 8 uzakta durur; ve hiçbir zaman 24'ten dar ya da kısa olmaz; bu, bir işaretçi hedefinin olması gereken en küçük boyuttur (WCAG 2.5.8), böylece genişliğinin 26 katı yüksekliğindeki bir sayfada bile basılacak bir şey kalır. Çerçevesi ölçektedir: oklar gibi sahnenin kenarlarından 16 içeride, resmin çevresinde 4, köşeler 8 ve resminki 4 (iç içe: 8 eksi aradaki 4), görünen kısmın çevresindeki kutu köşeleri 2 olan 2'lik bir çizgi. ImageViewer'ın <3>metrics.json</3> dosyasındadır; bir React Native ImageViewer bunu kopyalardı: <4>@nurvus/native</4> içinde henüz yok. Büyük resimler içindir: istenen kısma kaydırmanın hızlı bir yolu ve nerede olduğunuz için bir referans noktası.",
+    "ru": "<1>Собственный размер: мини-карта <2>ImageViewer</2>.</1> Выше не измерена: она рисуется только поверх увеличенного фото. Всё фото вписывается не более чем в 128 на 192 (small, по умолчанию) или 192 на 288 (medium) — больше 64 из шкалы отступов, потому что это размер того, что она показывает, а не отступ, так же как длина дорожки — её собственная. Small вмещает фото 4:3 в 128 на 96, вдвое больше миниатюр 64 на 48 в ленте; высота важнее ширины, потому что картинки, для которых она нужна, — целые страницы (в Image Diff они в 4 и 26 раз выше своей ширины), и страница в ней имеет высоту 192. Medium в полтора раза больше. Она никогда не выше, чем сцена оставляет ей между её углом и стрелкой следующего фото, в 8 от стрелки, и никогда не уже и не ниже 24 — наименьшего размера цели для указателя (WCAG 2.5.8), так что и на странице в 26 раз выше ширины есть на что нажать. Её рамка лежит на шкале: 16 от краёв сцены, как у стрелок, 4 вокруг картинки, скругления 8 и 4 у картинки (вложенные: 8 минус 4 между ними), рамка вокруг видимой части — линия 2 со скруглениями 2. Значения — в <3>metrics.json</3> у ImageViewer, откуда их взял бы ImageViewer для React Native: в <4>@nurvus/native</4> его пока нет. Она для больших картинок: быстрый способ прокрутить к нужной части и ориентир, показывающий, где вы находитесь.",
+    "zh": "<1>自成一格的尺寸：<2>ImageViewer</2> 的小地图。</1>上面没有测量它：它只画在放大后的照片上。整张照片最多放进 128 × 192（small，默认值）或 192 × 288（medium），超过了间距刻度的 64，因为这是它所显示内容的尺寸，而不是间距，就像轨道的长度属于轨道自己一样。small 以 128 × 96 容纳一张 4:3 的照片，是胶片条 64 × 48 缩略图的两倍；先保证高度再考虑宽度，因为它面向的图片是整页（Image Diff 的图片高度是宽度的 4 倍和 26 倍），一页在其中高 192。medium 再大一半。它的高度绝不会超过舞台在它的角与下一张照片箭头之间留给它的空间，并与箭头保持 8 的距离；宽和高也绝不小于 24，这是指针目标应有的最小尺寸（WCAG 2.5.8），所以即使是高度为宽度 26 倍的页面，也仍有可按之处。它的外框在刻度上：与箭头一样距舞台边缘 16，图片四周 4，圆角 8，图片的圆角 4（嵌套：8 减去中间的 4），围住可见部分的方框是 2 的线，圆角为 2。数值在 ImageViewer 的 <3>metrics.json</3> 中，React Native 的 ImageViewer 会照搬它：<4>@nurvus/native</4> 目前还没有。它是为大图准备的：既能快速滚动到想看的部分，也是标明当前位置的参照点。",
+    "pt": "<1>Um tamanho próprio: o minimapa do <2>ImageViewer</2>.</1> Não medido acima: ele só é desenhado sobre uma foto ampliada. A foto inteira cabe em no máximo 128 por 192 (small, o padrão) ou 192 por 288 (medium), além dos 64 da escala de espaçamento porque é o tamanho do que ele mostra, não um espaço, assim como o comprimento de uma trilha é dela. Small comporta uma foto 4:3 em 128 por 96, o dobro das miniaturas de 64 por 48 da tira; altura antes de largura, porque as imagens a que se destina são páginas inteiras (as do Image Diff são 4 e 26 vezes mais altas que largas), e uma página tem 192 de altura nele. Medium é uma vez e meia maior. Nunca é mais alto do que o palco lhe deixa entre o seu canto e a seta da próxima foto, a 8 dela, e nunca mais estreito ou mais baixo que 24, o mínimo que um alvo de ponteiro deve ter (WCAG 2.5.8), então uma página 26 vezes mais alta que larga ainda tem algo para pressionar. Sua moldura está na escala: 16 para dentro das bordas do palco, como as setas, 4 ao redor da imagem, cantos 8 e os 4 da imagem (aninhados: 8 menos os 4 entre eles), a caixa ao redor da parte visível uma linha de 2 com cantos de 2. No <3>metrics.json</3> do ImageViewer, que um ImageViewer em React Native copiaria: <4>@nurvus/native</4> ainda não tem um. É para imagens grandes: um jeito rápido de rolar até a parte desejada, e um ponto de referência de onde você está."
+  },
+  "<1>A size of its own: how far a flush <2>Close</2> hangs out.</1> Not measured above: it is a place, not a space. A Sheet's and a Modal's Close is pulled out 14.17 at its end, so its drawn × ends on the content's edge, where the line under the head and the rows end: the eye lines up the drawing, not its box. 14.17 follows from sizes on the scale: a 40 button less its 20 icon, halved (10), plus the × drawing's own margin in that icon, 5 of the set's 24 grid (4.17). In Button's <3>metrics.json</3> (<4>iconInk</4>), which <5>@nurvus/native</5> copies. In a window's 16 of padding the button's square then stands 1.83 from the window's edge, so its focus ring is drawn inside it.": {
+    "ja": "<1>独自のサイズ: 端にそろえた <2>Close</2> がどれだけはみ出すか。</1>上では計測していません。これはスペースではなく、位置だからです。Sheet と Modal の Close は末尾側に 14.17 引き出され、描かれた × がコンテンツの端、つまりヘッド下の線や行が終わる位置で終わります。目がそろえるのはボックスではなく、描かれた形だからです。14.17 はスケール上のサイズから決まります。40 のボタンから 20 のアイコンを引いて半分にした値（10）に、そのアイコンの中で × の絵が持つ余白、つまりアイコンセットの 24 グリッドのうちの 5（4.17）を足したものです。値は Button の <3>metrics.json</3>（<4>iconInk</4>）にあり、<5>@nurvus/native</5> もこれを写します。ウィンドウの 16 のパディングの中で、ボタンの四角はウィンドウの端から 1.83 の位置に立つので、フォーカスリングはその内側に描かれます。",
+    "tr": "<1>Kendine ait bir boyut: kenara hizalı bir <2>Close</2> ne kadar dışarı taşar.</1> Yukarıda ölçülmedi: bir boşluk değil, bir yerdir. Bir Sheet'in ve bir Modal'ın Close düğmesi ucunda 14,17 dışarı çekilir, böylece çizilen × içeriğin kenarında, başlığın altındaki çizginin ve satırların bittiği yerde biter: göz kutuyu değil, çizimi hizalar. 14,17 ölçekteki boyutlardan gelir: 40'lık bir düğme eksi 20'lik simgesi, yarısı (10), artı × çiziminin o simgedeki kendi payı, setin 24'lük ızgarasının 5'i (4,17). Button'ın <3>metrics.json</3> dosyasındadır (<4>iconInk</4>); <5>@nurvus/native</5> bunu kopyalar. Bir pencerenin 16'lık iç boşluğunda düğmenin karesi pencerenin kenarından 1,83 uzakta durur, bu yüzden odak halkası onun içinde çizilir.",
+    "ru": "<1>Собственный размер: насколько выступает <2>Close</2>, прижатая к краю.</1> Выше не измерено: это место, а не отступ. Close у Sheet и Modal вытянута на 14,17 в конце, так что её нарисованный × заканчивается на краю содержимого, там же, где линия под шапкой и строки: глаз выравнивает рисунок, а не его рамку. 14,17 следует из размеров на шкале: кнопка 40 минус её значок 20, пополам (10), плюс собственное поле рисунка × в этом значке, 5 из 24 единиц сетки набора (4,17). Значение — в <3>metrics.json</3> у Button (<4>iconInk</4>), откуда его берёт <5>@nurvus/native</5>. При внутреннем отступе окна 16 квадрат кнопки стоит в 1,83 от края окна, поэтому её кольцо фокуса рисуется внутри окна.",
+    "zh": "<1>自成一格的尺寸：贴边的 <2>Close</2> 向外伸出多少。</1>上面没有测量它：它是一个位置，而不是间距。Sheet 和 Modal 的 Close 在末端向外拉出 14.17，这样它画出的 × 正好止于内容的边缘，也就是标题栏下方的线和各行结束的地方：眼睛对齐的是图形，而不是它的方框。14.17 由刻度上的尺寸得出：40 的按钮减去 20 的图标，再取一半（10），加上 × 图形在该图标内自带的边距，即图标集 24 网格中的 5（4.17）。数值在 Button 的 <3>metrics.json</3>（<4>iconInk</4>）中，<5>@nurvus/native</5> 会照搬它。在窗口 16 的内边距里，按钮的方块距窗口边缘 1.83，所以它的焦点环画在窗口之内。",
+    "pt": "<1>Um tamanho próprio: quanto um <2>Close</2> alinhado à borda fica para fora.</1> Não medido acima: é um lugar, não um espaço. O Close de um Sheet e de um Modal é puxado 14,17 para fora na sua ponta, de modo que o × desenhado termina na borda do conteúdo, onde terminam a linha sob o cabeçalho e as linhas: o olho alinha o desenho, não a caixa. 14,17 decorre de tamanhos da escala: um botão de 40 menos seu ícone de 20, pela metade (10), mais a margem do próprio desenho do × nesse ícone, 5 da grade de 24 do conjunto (4,17). No <3>metrics.json</3> do Button (<4>iconInk</4>), que <5>@nurvus/native</5> copia. Nos 16 de padding de uma janela, o quadrado do botão fica então a 1,83 da borda da janela, de modo que seu anel de foco é desenhado dentro dela."
+  },
+  "How It Measures": {
+    "ja": "計測のしかた",
+    "tr": "Nasıl Ölçülür",
+    "ru": "Как это измеряется",
+    "zh": "如何测量",
+    "pt": "Como Mede"
+  },
+  "Each part above is drawn on this page by its component, unseen, with React (the switch at the top), then read with getBoundingClientRect and getComputedStyle once it has laid itself out and the fonts are in; a popup is read open. Nothing is typed, so a change to a component's CSS changes its row. The numbers are px at the browser's default text size: the tokens are rem, so at another size each is divided back to it. A number off its scale that Off the Scale, and Why does not list is marked <1>not listed</1>, and the docs gate fails on it; so does an entry there that no longer matches what is measured.": {
+    "ja": "上の各部品は、このページ上でそのコンポーネントによって、見えない状態で React を使って描かれ（上部の切り替え）、レイアウトが済んでフォントが読み込まれた後に getBoundingClientRect と getComputedStyle で読み取られます。ポップアップは開いた状態で読み取ります。手で入力した値はないので、コンポーネントの CSS を変えると、その行も変わります。数値はブラウザーの既定の文字サイズでの px です。トークンは rem なので、別の文字サイズではそれぞれ割り戻されます。スケールから外れていて「スケール外の値とその理由」に載っていない数値には<1>未掲載</1>の印が付き、ドキュメントのゲートが失敗します。計測値と合わなくなった項目がそこにある場合も同じです。",
+    "tr": "Yukarıdaki her parça bu sayfada kendi bileşeni tarafından, görünmeden, React ile çizilir (üstteki anahtar), sonra yerleşimini tamamlayıp yazı tipleri yüklendikten sonra getBoundingClientRect ve getComputedStyle ile okunur; açılır pencere açıkken okunur. Hiçbir şey elle yazılmaz, bu yüzden bir bileşenin CSS'indeki değişiklik satırını değiştirir. Sayılar, tarayıcının varsayılan metin boyutundaki px değerleridir: token'lar rem'dir, bu yüzden başka bir boyutta her biri ona geri bölünür. Ölçeğinin dışında olup Ölçek Dışındakiler ve Nedenleri'nde listelenmeyen bir sayı <1>listede yok</1> olarak işaretlenir ve dokümantasyon kapısı bunda başarısız olur; orada, ölçülenle artık eşleşmeyen bir kayıt için de aynısı geçerlidir.",
+    "ru": "Каждая часть выше нарисована на этой странице своим компонентом, невидимо, с помощью React (переключатель вверху), а затем считана через getBoundingClientRect и getComputedStyle, когда она разместилась и шрифты загрузились; всплывающее окно считывается открытым. Ничего не вводится вручную, поэтому изменение CSS компонента меняет его строку. Числа — это px при размере текста браузера по умолчанию: токены заданы в rem, поэтому при другом размере каждое делится обратно. Число вне шкалы, которого нет в «Вне шкалы и почему», помечается как <1>нет в списке</1>, и проверка документации на нём не проходит; то же относится к записи там, которая больше не совпадает с измеренным.",
+    "zh": "上面的每个部件都由它的组件在本页上以不可见的方式用 React 绘制（顶部的切换开关），等它完成布局、字体加载完毕后，再用 getBoundingClientRect 和 getComputedStyle 读取；弹出层在打开状态下读取。没有任何数值是手动输入的，所以修改组件的 CSS 就会改变它那一行。数值是浏览器默认文字大小下的 px：令牌是 rem，所以在其他文字大小下，每个数值都会按比例除回来。不在刻度上、“不在刻度上的数值及原因”又没有列出的数值会被标为<1>未列出</1>，文档检查会因此失败；那里的条目若与测量结果不再相符，也是如此。",
+    "pt": "Cada parte acima é desenhada nesta página pelo seu componente, sem ser vista, com React (a chave no topo), e depois lida com getBoundingClientRect e getComputedStyle, uma vez que se posicionou e as fontes carregaram; um popup é lido aberto. Nada é digitado, então uma mudança no CSS de um componente muda a linha dele. Os números são px no tamanho de texto padrão do navegador: os tokens são rem, então em outro tamanho cada um é dividido de volta. Um número fora da escala que Fora da Escala, e Por Quê não lista é marcado como <1>não listado</1>, e a verificação da documentação falha nele; o mesmo vale para uma entrada ali que não corresponde mais ao que é medido."
+  },
+  "Not listed: Icon and Kbd are sized in em, with the text around them (<1>type is the exception</1>); Layout, Grid and Stack take their gaps from props on the scale. How a height is worked out from its line: <2>Proportion</2>. How corners nest, and when they don't: <3>Corners</3>.": {
+    "ja": "載っていないもの: Icon と Kbd は周りのテキストに合わせて em でサイズが決まります（<1>文字は例外です</1>）。Layout、Grid、Stack はスケール上の値を取る prop からすき間を受け取ります。行から高さを求める方法: <2>プロポーション</2>。角が入れ子になるしくみと、ならない場合: <3>角丸</3>。",
+    "tr": "Listede olmayanlar: Icon ve Kbd, çevrelerindeki metinle birlikte em cinsinden boyutlanır (<1>yazı istisnadır</1>); Layout, Grid ve Stack aralıklarını ölçekteki prop'lardan alır. Bir yüksekliğin satırından nasıl hesaplandığı: <2>Oran</2>. Köşelerin nasıl iç içe geçtiği ve ne zaman geçmediği: <3>Köşeler</3>.",
+    "ru": "Нет в списке: Icon и Kbd задаются в em, вместе с текстом вокруг (<1>текст — исключение</1>); Layout, Grid и Stack берут свои промежутки из пропсов со шкалы. Как высота получается из строки текста: <2>Пропорции</2>. Как скругления вкладываются и когда нет: <3>Скругления</3>.",
+    "zh": "未列出的：Icon 和 Kbd 以 em 为单位，随周围的文字确定大小（<1>文字是例外</1>）；Layout、Grid 和 Stack 的间隙来自取刻度值的 prop。如何由行高算出高度：<2>比例</2>。圆角如何嵌套，以及何时不嵌套：<3>圆角</3>。",
+    "pt": "Não listados: Icon e Kbd são dimensionados em em, com o texto ao redor (<1>a tipografia é a exceção</1>); Layout, Grid e Stack recebem seus vãos de props na escala. Como uma altura é calculada a partir da linha: <2>Proporção</2>. Como os cantos se aninham, e quando não: <3>Cantos</3>."
+  },
+  "(off the scale: follows from other sizes)": {
+    "ja": "（スケール外: ほかのサイズから決まる）",
+    "tr": "(ölçek dışı: diğer boyutlardan gelir)",
+    "ru": "(вне шкалы: следует из других размеров)",
+    "zh": "（不在刻度上：由其他尺寸得出）",
+    "pt": "(fora da escala: decorre de outros tamanhos)"
+  },
+  "<1><2>shape=\"round\"</2>: its sides 28, half its height, as its corners are</1>": {
+    "ja": "<1><2>shape=\"round\"</2>: 左右は 28 で、高さの半分。角の丸みと同じ</1>",
+    "tr": "<1><2>shape=\"round\"</2>: yanları 28, yüksekliğinin yarısı, köşeleri gibi</1>",
+    "ru": "<1><2>shape=\"round\"</2>: по бокам 28, половина высоты, как и скругления</1>",
+    "zh": "<1><2>shape=\"round\"</2>：两侧为 28，是高度的一半，与圆角相同</1>",
+    "pt": "<1><2>shape=\"round\"</2>: laterais de 28, metade da altura, como os cantos</1>"
+  },
+  "<1><2>shape=\"round\"</2>: its sides 24, half its height, as its corners are</1>": {
+    "ja": "<1><2>shape=\"round\"</2>: 左右は 24 で、高さの半分。角の丸みと同じ</1>",
+    "tr": "<1><2>shape=\"round\"</2>: yanları 24, yüksekliğinin yarısı, köşeleri gibi</1>",
+    "ru": "<1><2>shape=\"round\"</2>: по бокам 24, половина высоты, как и скругления</1>",
+    "zh": "<1><2>shape=\"round\"</2>：两侧为 24，是高度的一半，与圆角相同</1>",
+    "pt": "<1><2>shape=\"round\"</2>: laterais de 24, metade da altura, como os cantos</1>"
+  },
+  "<1><2>shape=\"round\"</2>: its sides 20, half its height, as its corners are</1>": {
+    "ja": "<1><2>shape=\"round\"</2>: 左右は 20 で、高さの半分。角の丸みと同じ</1>",
+    "tr": "<1><2>shape=\"round\"</2>: yanları 20, yüksekliğinin yarısı, köşeleri gibi</1>",
+    "ru": "<1><2>shape=\"round\"</2>: по бокам 20, половина высоты, как и скругления</1>",
+    "zh": "<1><2>shape=\"round\"</2>：两侧为 20，是高度的一半，与圆角相同</1>",
+    "pt": "<1><2>shape=\"round\"</2>: laterais de 20, metade da altura, como os cantos</1>"
+  },
+  "<1><2>shape=\"round\"</2>: its sides 16, half its height, as its corners are</1>": {
+    "ja": "<1><2>shape=\"round\"</2>: 左右は 16 で、高さの半分。角の丸みと同じ</1>",
+    "tr": "<1><2>shape=\"round\"</2>: yanları 16, yüksekliğinin yarısı, köşeleri gibi</1>",
+    "ru": "<1><2>shape=\"round\"</2>: по бокам 16, половина высоты, как и скругления</1>",
+    "zh": "<1><2>shape=\"round\"</2>：两侧为 16，是高度的一半，与圆角相同</1>",
+    "pt": "<1><2>shape=\"round\"</2>: laterais de 16, metade da altura, como os cantos</1>"
+  },
+  "<1><2>shape=\"round\"</2>: its sides 12, half its height, as its corners are</1>": {
+    "ja": "<1><2>shape=\"round\"</2>: 左右は 12 で、高さの半分。角の丸みと同じ</1>",
+    "tr": "<1><2>shape=\"round\"</2>: yanları 12, yüksekliğinin yarısı, köşeleri gibi</1>",
+    "ru": "<1><2>shape=\"round\"</2>: по бокам 12, половина высоты, как и скругления</1>",
+    "zh": "<1><2>shape=\"round\"</2>：两侧为 12，是高度的一半，与圆角相同</1>",
+    "pt": "<1><2>shape=\"round\"</2>: laterais de 12, metade da altura, como os cantos</1>"
+  },
+  "<1><2>shape=\"round\"</2>: corners of half its height, and its sides 20, half its height too, as a round Button's</1>": {
+    "ja": "<1><2>shape=\"round\"</2>: 角の丸みは高さの半分。左右も 20 で高さの半分、round の Button と同じ</1>",
+    "tr": "<1><2>shape=\"round\"</2>: köşeleri yüksekliğinin yarısı, yanları da 20, yine yüksekliğinin yarısı; round bir Button'ınki gibi</1>",
+    "ru": "<1><2>shape=\"round\"</2>: скругления в половину высоты, и по бокам 20, тоже половина высоты, как у Button round</1>",
+    "zh": "<1><2>shape=\"round\"</2>：圆角为高度的一半，两侧为 20，也是高度的一半，与 round 的 Button 相同</1>",
+    "pt": "<1><2>shape=\"round\"</2>: cantos de metade da altura, e laterais de 20, também metade da altura, como as de um Button round</1>"
+  },
+  "<1>8 short of a medium field's height, in its end</1>": {
+    "ja": "<1>medium のフィールドの高さより 8 小さく、末尾側に入る</1>",
+    "tr": "<1>Medium bir alanın yüksekliğinden 8 kısa, ucunda</1>",
+    "ru": "<1>На 8 ниже поля medium, в его конце</1>",
+    "zh": "<1>比 medium 输入框的高度小 8，位于其末端</1>",
+    "pt": "<1>8 a menos que a altura de um campo medium, na ponta dele</1>"
+  },
+  "<1>A 20 line straight above the row: the row's own room is the space</1>": {
+    "ja": "<1>行のすぐ上に 20 の行。行自体の余白がスペースになる</1>",
+    "tr": "<1>Satırın hemen üstünde 20'lik bir satır: boşluk, satırın kendi payıdır</1>",
+    "ru": "<1>Строка текста 20 прямо над рядом: отступом служит собственное поле ряда</1>",
+    "zh": "<1>紧贴在行上方的一行 20 的文字：行自身的余量就是间距</1>",
+    "pt": "<1>Uma linha de 20 logo acima da linha: o espaço é a folga da própria linha</1>"
+  },
+  "<1>As tall as its 20 line</1>": {
+    "ja": "<1>20 の行と同じ高さ</1>",
+    "tr": "<1>20'lik satırı kadar yüksek</1>",
+    "ru": "<1>Высотой со свою строку 20</1>",
+    "zh": "<1>与它 20 的行高一样高</1>",
+    "pt": "<1>Da altura da sua linha de 20</1>"
+  },
+  "<1>A 1 edge, 1 of padding, its 18 line</1>": {
+    "ja": "<1>縁 1、パディング 1、18 の行</1>",
+    "tr": "<1>1'lik bir kenar, 1 iç boşluk, 18'lik satırı</1>",
+    "ru": "<1>Обводка 1, внутренний отступ 1, строка 18</1>",
+    "zh": "<1>边线 1，内边距 1，行高 18</1>",
+    "pt": "<1>Uma borda de 1, 1 de padding, sua linha de 18</1>"
+  },
+  "<1><2>variant=\"code\"</2>: no edge, 4 of padding, its 16 line</1>": {
+    "ja": "<1><2>variant=\"code\"</2>: 縁なし、パディング 4、16 の行</1>",
+    "tr": "<1><2>variant=\"code\"</2>: kenar yok, 4 iç boşluk, 16'lık satırı</1>",
+    "ru": "<1><2>variant=\"code\"</2>: без обводки, внутренний отступ 4, строка 16</1>",
+    "zh": "<1><2>variant=\"code\"</2>：无边线，内边距 4，行高 16</1>",
+    "pt": "<1><2>variant=\"code\"</2>: sem borda, 4 de padding, sua linha de 16</1>"
+  },
+  "<1><2>size=\"large\"</2>: a 1 edge, 4 of padding, its 18 line</1>": {
+    "ja": "<1><2>size=\"large\"</2>: 縁 1、パディング 4、18 の行</1>",
+    "tr": "<1><2>size=\"large\"</2>: 1'lik bir kenar, 4 iç boşluk, 18'lik satırı</1>",
+    "ru": "<1><2>size=\"large\"</2>: обводка 1, внутренний отступ 4, строка 18</1>",
+    "zh": "<1><2>size=\"large\"</2>：边线 1，内边距 4，行高 18</1>",
+    "pt": "<1><2>size=\"large\"</2>: uma borda de 1, 4 de padding, sua linha de 18</1>"
+  },
+  "<1><2>size=\"large\"</2>: no edge, 6 of padding, its 16 line</1>": {
+    "ja": "<1><2>size=\"large\"</2>: 縁なし、パディング 6、16 の行</1>",
+    "tr": "<1><2>size=\"large\"</2>: kenar yok, 6 iç boşluk, 16'lık satırı</1>",
+    "ru": "<1><2>size=\"large\"</2>: без обводки, внутренний отступ 6, строка 16</1>",
+    "zh": "<1><2>size=\"large\"</2>：无边线，内边距 6，行高 16</1>",
+    "pt": "<1><2>size=\"large\"</2>: sem borda, 6 de padding, sua linha de 16</1>"
+  },
+  "<1>4 between items, dead (a click there opens nothing)</1>": {
+    "ja": "<1>項目の間は 4 で、反応しない領域（そこをクリックしても何も開かない）</1>",
+    "tr": "<1>Öğeler arasında 4, ölü (orada bir tıklama hiçbir şey açmaz)</1>",
+    "ru": "<1>4 между пунктами, «мёртвые» (щелчок там ничего не открывает)</1>",
+    "zh": "<1>项之间为 4，是无响应区（点击那里不会打开任何东西）</1>",
+    "pt": "<1>4 entre itens, mortos (um clique ali não abre nada)</1>"
+  },
+  "<1><2>size=\"medium\"</2>: a medium Button's height and corners, body words</1>": {
+    "ja": "<1><2>size=\"medium\"</2>: medium の Button の高さと角の丸み、本文サイズの文字</1>",
+    "tr": "<1><2>size=\"medium\"</2>: medium bir Button'ın yüksekliği ve köşeleri, gövde boyutunda sözcükler</1>",
+    "ru": "<1><2>size=\"medium\"</2>: высота и скругления Button medium, слова размера основного текста</1>",
+    "zh": "<1><2>size=\"medium\"</2>：medium 的 Button 的高度和圆角，正文字号的文字</1>",
+    "pt": "<1><2>size=\"medium\"</2>: a altura e os cantos de um Button medium, palavras em tamanho de corpo</1>"
+  },
+  "<1>2 between rows; see <2>its Measured section</2></1>": {
+    "ja": "<1>行の間は 2。<2>その「実測」セクション</2>を参照</1>",
+    "tr": "<1>Satırlar arasında 2; bkz. <2>Ölçüler bölümü</2></1>",
+    "ru": "<1>2 между строками; см. <2>его раздел «Размеры»</2></1>",
+    "zh": "<1>行间为 2；参见<2>它的“实测尺寸”部分</2></1>",
+    "pt": "<1>2 entre linhas; veja <2>a seção Medidas dele</2></1>"
+  },
+  "<1>Its 20 line centred in a 40 row, the 1 rule under it counted inside</1>": {
+    "ja": "<1>40 の行の中央に 20 の行。下の 1 の罫線は内側に数える</1>",
+    "tr": "<1>40'lık bir satırda ortalanmış 20'lik satırı; altındaki 1'lik çizgi içeride sayılır</1>",
+    "ru": "<1>Его строка текста 20 по центру ряда 40, линия 1 под ним считается внутри</1>",
+    "zh": "<1>20 的行高在 40 的行里居中，下方 1 的分隔线算在其内</1>",
+    "pt": "<1>Sua linha de 20 centralizada em uma linha de 40, com o fio de 1 abaixo contado por dentro</1>"
+  },
+  "<1>Its 24 line and 12 above and below</1>": {
+    "ja": "<1>24 の行と、上下に 12</1>",
+    "tr": "<1>24'lük satırı ve üstte ve altta 12</1>",
+    "ru": "<1>Его строка 24 и по 12 сверху и снизу</1>",
+    "zh": "<1>24 的行高，上下各 12</1>",
+    "pt": "<1>Sua linha de 24 e 12 acima e abaixo</1>"
+  },
+  "<1>8 in at the sides, so its wash has room</1>": {
+    "ja": "<1>左右に 8 内側。塗りに余裕を持たせるため</1>",
+    "tr": "<1>Yanlarda 8 içeride, böylece dolgusuna yer kalır</1>",
+    "ru": "<1>8 внутрь по бокам, чтобы заливке было место</1>",
+    "zh": "<1>两侧内缩 8，给它的底色留出空间</1>",
+    "pt": "<1>8 para dentro nas laterais, para que seu preenchimento tenha espaço</1>"
+  },
+  "<1/> at the top, <2/> at the foot": {
+    "ja": "上は <1/>、下は <2/>",
+    "tr": "üstte <1/>, altta <2/>",
+    "ru": "<1/> сверху, <2/> снизу",
+    "zh": "顶部 <1/>，底部 <2/>",
+    "pt": "<1/> no topo, <2/> na base"
+  },
+  "<1>48 wide, 16 to the title</1>": {
+    "ja": "<1>幅 48、タイトルまで 16</1>",
+    "tr": "<1>48 genişliğinde, başlığa 16</1>",
+    "ru": "<1>Ширина 48, до заголовка 16</1>",
+    "zh": "<1>宽 48，到标题 16</1>",
+    "pt": "<1>48 de largura, 16 até o título</1>"
+  },
+  "<1>32 at the right: room for the check</1>": {
+    "ja": "<1>右に 32: チェックマークのための場所</1>",
+    "tr": "<1>Sağda 32: onay işareti için yer</1>",
+    "ru": "<1>32 справа: место для галочки</1>",
+    "zh": "<1>右侧 32：留给对勾的位置</1>",
+    "pt": "<1>32 à direita: espaço para a marca de seleção</1>"
+  },
+  "<1>A Menu item, 8 in at the start</1>": {
+    "ja": "<1>Menu の項目。先頭側に 8 内側</1>",
+    "tr": "<1>Bir Menu öğesi, başta 8 içeride</1>",
+    "ru": "<1>Пункт Menu, 8 внутрь в начале</1>",
+    "zh": "<1>一个 Menu 项，起始侧内缩 8</1>",
+    "pt": "<1>Um item do Menu, 8 para dentro no início</1>"
+  },
+  "(off the scale: kept)": {
+    "ja": "（スケール外: 維持）",
+    "tr": "(ölçek dışı: korunan)",
+    "ru": "(вне шкалы: оставлено)",
+    "zh": "（不在刻度上：保留）",
+    "pt": "(fora da escala: mantido)"
+  },
+  "Each part above is drawn on this page by its component, unseen, with Respawn (the switch at the top), then read with getBoundingClientRect and getComputedStyle once it has laid itself out and the fonts are in; a popup is read open. Nothing is typed, so a change to a component's CSS changes its row. The numbers are px at the browser's default text size: the tokens are rem, so at another size each is divided back to it. A number off its scale that Off the Scale, and Why does not list is marked <1>not listed</1>, and the docs gate fails on it; so does an entry there that no longer matches what is measured.": {
+    "ja": "上の各部品は、このページ上でそのコンポーネントによって、見えない状態で Respawn を使って描かれ（上部の切り替え）、レイアウトが済んでフォントが読み込まれた後に getBoundingClientRect と getComputedStyle で読み取られます。ポップアップは開いた状態で読み取ります。手で入力した値はないので、コンポーネントの CSS を変えると、その行も変わります。数値はブラウザーの既定の文字サイズでの px です。トークンは rem なので、別の文字サイズではそれぞれ割り戻されます。スケールから外れていて「スケール外の値とその理由」に載っていない数値には<1>未掲載</1>の印が付き、ドキュメントのゲートが失敗します。計測値と合わなくなった項目がそこにある場合も同じです。",
+    "tr": "Yukarıdaki her parça bu sayfada kendi bileşeni tarafından, görünmeden, Respawn ile çizilir (üstteki anahtar), sonra yerleşimini tamamlayıp yazı tipleri yüklendikten sonra getBoundingClientRect ve getComputedStyle ile okunur; açılır pencere açıkken okunur. Hiçbir şey elle yazılmaz, bu yüzden bir bileşenin CSS'indeki değişiklik satırını değiştirir. Sayılar, tarayıcının varsayılan metin boyutundaki px değerleridir: token'lar rem'dir, bu yüzden başka bir boyutta her biri ona geri bölünür. Ölçeğinin dışında olup Ölçek Dışındakiler ve Nedenleri'nde listelenmeyen bir sayı <1>listede yok</1> olarak işaretlenir ve dokümantasyon kapısı bunda başarısız olur; orada, ölçülenle artık eşleşmeyen bir kayıt için de aynısı geçerlidir.",
+    "ru": "Каждая часть выше нарисована на этой странице своим компонентом, невидимо, с помощью Respawn (переключатель вверху), а затем считана через getBoundingClientRect и getComputedStyle, когда она разместилась и шрифты загрузились; всплывающее окно считывается открытым. Ничего не вводится вручную, поэтому изменение CSS компонента меняет его строку. Числа — это px при размере текста браузера по умолчанию: токены заданы в rem, поэтому при другом размере каждое делится обратно. Число вне шкалы, которого нет в «Вне шкалы и почему», помечается как <1>нет в списке</1>, и проверка документации на нём не проходит; то же относится к записи там, которая больше не совпадает с измеренным.",
+    "zh": "上面的每个部件都由它的组件在本页上以不可见的方式用 Respawn 绘制（顶部的切换开关），等它完成布局、字体加载完毕后，再用 getBoundingClientRect 和 getComputedStyle 读取；弹出层在打开状态下读取。没有任何数值是手动输入的，所以修改组件的 CSS 就会改变它那一行。数值是浏览器默认文字大小下的 px：令牌是 rem，所以在其他文字大小下，每个数值都会按比例除回来。不在刻度上、“不在刻度上的数值及原因”又没有列出的数值会被标为<1>未列出</1>，文档检查会因此失败；那里的条目若与测量结果不再相符，也是如此。",
+    "pt": "Cada parte acima é desenhada nesta página pelo seu componente, sem ser vista, com Respawn (a chave no topo), e depois lida com getBoundingClientRect e getComputedStyle, uma vez que se posicionou e as fontes carregaram; um popup é lido aberto. Nada é digitado, então uma mudança no CSS de um componente muda a linha dele. Os números são px no tamanho de texto padrão do navegador: os tokens são rem, então em outro tamanho cada um é dividido de volta. Um número fora da escala que Fora da Escala, e Por Quê não lista é marcado como <1>não listado</1>, e a verificação da documentação falha nele; o mesmo vale para uma entrada ali que não corresponde mais ao que é medido."
+  },
+  "Not measured: the part was not drawn": {
+    "ja": "未計測: この部品は描かれませんでした",
+    "tr": "Ölçülmedi: parça çizilmedi",
+    "ru": "Не измерено: часть не была нарисована",
+    "zh": "未测量：该部件没有绘制",
+    "pt": "Não medido: a parte não foi desenhada"
+  },
+  "no longer measured": {
+    "ja": "もう計測されていません",
+    "tr": "artık ölçülmüyor",
+    "ru": "больше не измеряется",
+    "zh": "不再测得",
+    "pt": "não é mais medido"
+  },
+  "(off the scale: not written down yet)": {
+    "ja": "（スケール外: まだ書かれていない）",
+    "tr": "(ölçek dışı: henüz yazılmadı)",
+    "ru": "(вне шкалы: пока не записано)",
+    "zh": "（不在刻度上：尚未写明）",
+    "pt": "(fora da escala: ainda sem registro)"
+  },
+  "not listed": {
+    "ja": "未掲載",
+    "tr": "listede yok",
+    "ru": "нет в списке",
+    "zh": "未列出",
+    "pt": "não listado"
+  },
+  "Kept": {
+    "ja": "維持",
+    "tr": "Korunan",
+    "ru": "Оставлено",
+    "zh": "保留",
+    "pt": "Mantido"
+  },
+  "Follows from other sizes": {
+    "ja": "ほかのサイズから決まる",
+    "tr": "Diğer boyutlardan gelir",
+    "ru": "Следует из других размеров",
+    "zh": "由其他尺寸得出",
+    "pt": "Decorre de outros tamanhos"
+  },
+  "Not written down yet": {
+    "ja": "まだ書かれていない",
+    "tr": "Henüz yazılmadı",
+    "ru": "Пока не записано",
+    "zh": "尚未写明",
+    "pt": "Ainda sem registro"
+  },
+  "<1>Centred on its words' 20 line, 2 down</1>": {
+    "ja": "<1>文字の 20 の行の中央、2 下</1>",
+    "tr": "<1>Metninin 20'lik satırına ortalı, 2 aşağıda</1>",
+    "ru": "<1>По центру строки 20 своих слов, на 2 ниже</1>",
+    "zh": "<1>在其文字 20 的行高内居中，下移 2</1>",
+    "pt": "<1>Centralizada na linha de 20 das suas palavras, 2 abaixo</1>"
+  },
+  "<1><2>size=\"large\"</2>: as tall as its 20 line</1>": {
+    "ja": "<1><2>size=\"large\"</2>: 20 の行と同じ高さ</1>",
+    "tr": "<1><2>size=\"large\"</2>: 20'lik satırı kadar yüksek</1>",
+    "ru": "<1><2>size=\"large\"</2>: высотой со свою строку 20</1>",
+    "zh": "<1><2>size=\"large\"</2>：与它 20 的行高一样高</1>",
+    "pt": "<1><2>size=\"large\"</2>: da altura da sua linha de 20</1>"
+  },
+  "Checkbox, the box, large": {
+    "ja": "Checkbox、ボックス（large）",
+    "tr": "Checkbox, kutu, büyük",
+    "ru": "Checkbox, квадрат, большой",
+    "zh": "Checkbox，方框，大号",
+    "pt": "Checkbox, a caixa, grande"
+  }
+}

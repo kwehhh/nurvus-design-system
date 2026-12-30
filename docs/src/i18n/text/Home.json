@@ -1,0 +1,423 @@
+{
+  "@page": "",
+  "Tokens": {
+    "ja": "トークン",
+    "tr": "Token'lar",
+    "ru": "Токены",
+    "zh": "令牌",
+    "pt": "Tokens"
+  },
+  "Each theme is one JSON file with the same 41 roles: background, text, accent, status and code colors.": {
+    "ja": "各テーマは 1 つの JSON ファイルで、同じ 41 個のロールを持ちます。背景、テキスト、アクセント、ステータス、コードの色です。",
+    "tr": "Her tema, aynı 41 rolü taşıyan tek bir JSON dosyasıdır: arka plan, metin, vurgu, durum ve kod renkleri.",
+    "ru": "Каждая тема — это один JSON-файл с одними и теми же 41 ролью: цвета фона, текста, акцента, статусов и кода.",
+    "zh": "每个主题都是一个 JSON 文件，包含相同的 41 个角色：背景、文字、强调色、状态和代码的颜色。",
+    "pt": "Cada tema é um arquivo JSON com os mesmos 41 papéis: cores de fundo, texto, destaque, status e código."
+  },
+  "Build": {
+    "ja": "ビルド",
+    "tr": "Derleme",
+    "ru": "Сборка",
+    "zh": "构建",
+    "pt": "Build"
+  },
+  "The build turns every theme into CSS variables and checks each text color against its background for WCAG contrast.": {
+    "ja": "ビルドはすべてのテーマを CSS 変数に変換し、各テキストの色を背景と照らして WCAG のコントラストを確認します。",
+    "tr": "Derleme her temayı CSS değişkenlerine dönüştürür ve her metin rengini arka planına karşı WCAG kontrastı açısından denetler.",
+    "ru": "Сборка превращает каждую тему в CSS-переменные и проверяет каждый цвет текста на его фоне на контраст по WCAG.",
+    "zh": "构建会把每个主题转换成 CSS 变量，并对照背景检查每种文字颜色的 WCAG 对比度。",
+    "pt": "O build transforma cada tema em variáveis CSS e confere o contraste WCAG de cada cor de texto com o fundo."
+  },
+  "Components": {
+    "ja": "コンポーネント",
+    "tr": "Bileşenler",
+    "ru": "Компоненты",
+    "zh": "组件",
+    "pt": "Componentes"
+  },
+  "Components only ever read roles, never hex values, so every theme fits every component.": {
+    "ja": "コンポーネントが読むのはロールだけで、16 進数の値は決して読みません。そのため、どのテーマもどのコンポーネントにも合います。",
+    "tr": "Bileşenler yalnızca rolleri okur, hex değerlerini asla; bu yüzden her tema her bileşene uyar.",
+    "ru": "Компоненты читают только роли и никогда hex-значения, поэтому любая тема подходит любому компоненту.",
+    "zh": "组件只读取角色，从不读取十六进制值，所以每个主题都适配每个组件。",
+    "pt": "Os componentes só leem papéis, nunca valores hexadecimais, então todo tema serve em todo componente."
+  },
+  "Your app": {
+    "ja": "あなたのアプリ",
+    "tr": "Uygulamanız",
+    "ru": "Ваше приложение",
+    "zh": "你的应用",
+    "pt": "Seu app"
+  },
+  "One call switches the whole product and remembers the choice. Themes can nest, too.": {
+    "ja": "1 回の呼び出しで製品全体が切り替わり、その選択が記憶されます。テーマは入れ子にもできます。",
+    "tr": "Tek bir çağrı tüm ürünü değiştirir ve seçimi hatırlar. Temalar iç içe de kullanılabilir.",
+    "ru": "Один вызов переключает весь продукт и запоминает выбор. Темы можно и вкладывать друг в друга.",
+    "zh": "一次调用就能切换整个产品，并记住这个选择。主题也可以嵌套。",
+    "pt": "Uma chamada troca o produto inteiro e lembra a escolha. Os temas também podem ser aninhados."
+  },
+  "Accessible color, checked at build": {
+    "ja": "アクセシブルな色を、ビルド時に確認",
+    "tr": "Erişilebilir renk, derlemede denetlenir",
+    "ru": "Доступные цвета, проверенные при сборке",
+    "zh": "无障碍的颜色，构建时检查",
+    "pt": "Cor acessível, conferida no build"
+  },
+  "A theme marked stable cannot ship with a text color that fails WCAG contrast. The build stops.": {
+    "ja": "stable とされたテーマは、WCAG のコントラストを満たさないテキストの色を含んだまま出荷できません。ビルドが止まります。",
+    "tr": "Stable olarak işaretlenmiş bir tema, WCAG kontrastını geçemeyen bir metin rengiyle yayımlanamaz. Derleme durur.",
+    "ru": "Тема с пометкой stable не может выйти с цветом текста, который не проходит контраст по WCAG. Сборка останавливается.",
+    "zh": "标记为 stable 的主题不能带着未通过 WCAG 对比度的文字颜色发布。构建会停止。",
+    "pt": "Um tema marcado como stable não pode ser publicado com uma cor de texto que falhe no contraste WCAG. O build para."
+  },
+  "Your brand in one file": {
+    "ja": "あなたのブランドを 1 つのファイルで",
+    "tr": "Markanız tek bir dosyada",
+    "ru": "Ваш бренд в одном файле",
+    "zh": "你的品牌，一个文件",
+    "pt": "Sua marca em um arquivo"
+  },
+  "A new theme is one JSON file of roles. Every component, page and code sample follows it.": {
+    "ja": "新しいテーマは、ロールを並べた 1 つの JSON ファイルです。すべてのコンポーネント、ページ、コードサンプルがそれに従います。",
+    "tr": "Yeni bir tema, rollerden oluşan tek bir JSON dosyasıdır. Her bileşen, sayfa ve kod örneği ona uyar.",
+    "ru": "Новая тема — это один JSON-файл с ролями. Ему следуют все компоненты, страницы и примеры кода.",
+    "zh": "新主题就是一个由角色组成的 JSON 文件。每个组件、页面和代码示例都会跟随它。",
+    "pt": "Um tema novo é um arquivo JSON de papéis. Todo componente, página e exemplo de código o segue."
+  },
+  "Light and dark, both first class": {
+    "ja": "ライトもダークも、どちらも主役",
+    "tr": "Açık ve koyu, ikisi de birinci sınıf",
+    "ru": "Светлые и тёмные темы на равных",
+    "zh": "浅色与深色，同等重要",
+    "pt": "Claro e escuro, ambos de primeira classe"
+  },
+  "5 light and 5 dark themes ship today. Set one per page, or nest a dark panel inside a light page.": {
+    "ja": "現在、ライトテーマ 5 つとダークテーマ 5 つが含まれています。ページごとに 1 つ設定するか、ライトのページの中にダークのパネルを入れ子にできます。",
+    "tr": "Bugün 5 açık ve 5 koyu tema geliyor. Sayfa başına birini ayarlayın ya da açık bir sayfanın içine koyu bir panel yerleştirin.",
+    "ru": "Сейчас в комплекте 5 светлых и 5 тёмных тем. Задайте одну на страницу или вложите тёмную панель в светлую страницу.",
+    "zh": "目前提供 5 个浅色主题和 5 个深色主题。可以每个页面设置一个，也可以在浅色页面中嵌套一个深色面板。",
+    "pt": "Hoje vêm 5 temas claros e 5 escuros. Defina um por página ou aninhe um painel escuro dentro de uma página clara."
+  },
+  "Documented as it is built": {
+    "ja": "作られたとおりに文書化",
+    "tr": "Yapıldığı gibi belgelenir",
+    "ru": "Документация рождается вместе с кодом",
+    "zh": "边构建边成文档",
+    "pt": "Documentado conforme é construído"
+  },
+  "Each component has editable live examples and an API table taken straight from its code.": {
+    "ja": "各コンポーネントには、編集できるライブサンプルと、コードからそのまま取り出した API の表があります。",
+    "tr": "Her bileşenin düzenlenebilir canlı örnekleri ve doğrudan kodundan alınmış bir API tablosu vardır.",
+    "ru": "У каждого компонента есть редактируемые живые примеры и таблица API, взятая прямо из его кода.",
+    "zh": "每个组件都有可编辑的实时示例，以及直接取自其代码的 API 表格。",
+    "pt": "Cada componente tem exemplos ao vivo editáveis e uma tabela de API tirada direto do código."
+  },
+  "React 16 to 19": {
+    "ja": "React 16 から 19",
+    "tr": "React 16 - 19",
+    "ru": "React с 16 по 19",
+    "zh": "React 16 到 19",
+    "pt": "React 16 a 19"
+  },
+  "Function components and hooks, for React 16.8 through 19 (tested on 16.14, 18.3 and 19.3). React and ReactDOM are peer dependencies, so you bring your own.": {
+    "ja": "関数コンポーネントとフックで、React 16.8 から 19 に対応します（16.14、18.3、19.3 でテスト済み）。React と ReactDOM は peer dependency なので、ご自身のものを使います。",
+    "tr": "İşlev bileşenleri ve hook'lar; React 16.8'den 19'a kadar (16.14, 18.3 ve 19.3 üzerinde test edildi). React ve ReactDOM peer dependency'dir; yani kendinizinkini getirirsiniz.",
+    "ru": "Функциональные компоненты и хуки для React с 16.8 по 19 (проверено на 16.14, 18.3 и 19.3). React и ReactDOM — peer-зависимости, так что вы используете свои.",
+    "zh": "函数组件和 Hooks，支持 React 16.8 到 19（已在 16.14、18.3 和 19.3 上测试）。React 和 ReactDOM 是 peer dependency，所以由你自己提供。",
+    "pt": "Componentes de função e hooks, para React 16.8 a 19 (testado em 16.14, 18.3 e 19.3). React e ReactDOM são peer dependencies, então você traz os seus."
+  },
+  "CSS custom properties": {
+    "ja": "CSS カスタムプロパティ",
+    "tr": "CSS özel özellikleri",
+    "ru": "Пользовательские свойства CSS",
+    "zh": "CSS 自定义属性",
+    "pt": "Propriedades personalizadas de CSS"
+  },
+  "Each theme is a set of CSS variables on [data-theme]. Your own CSS can use the same --nv-* roles, so your screens follow the theme too.": {
+    "ja": "各テーマは [data-theme] に付く CSS 変数のセットです。ご自身の CSS でも同じ --nv-* のロールを使えるので、あなたの画面もテーマに従います。",
+    "tr": "Her tema, [data-theme] üzerindeki bir CSS değişkenleri kümesidir. Kendi CSS'iniz de aynı --nv-* rollerini kullanabilir; böylece ekranlarınız da temaya uyar.",
+    "ru": "Каждая тема — это набор CSS-переменных на [data-theme]. Ваш собственный CSS может использовать те же роли --nv-*, и ваши экраны тоже будут следовать теме.",
+    "zh": "每个主题都是 [data-theme] 上的一组 CSS 变量。你自己的 CSS 也可以使用相同的 --nv-* 角色，这样你的界面也会跟随主题。",
+    "pt": "Cada tema é um conjunto de variáveis CSS em [data-theme]. O seu CSS pode usar os mesmos papéis --nv-*, então suas telas também seguem o tema."
+  },
+  "Sass": {
+    "ja": "Sass",
+    "tr": "Sass",
+    "ru": "Sass",
+    "zh": "Sass",
+    "pt": "Sass"
+  },
+  "Component styles are written in Sass and compiled into the package. Nothing extra to set up.": {
+    "ja": "コンポーネントのスタイルは Sass で書かれ、パッケージにコンパイルされています。追加の設定は何もいりません。",
+    "tr": "Bileşen stilleri Sass ile yazılır ve pakete derlenir. Ayrıca kurulacak bir şey yoktur.",
+    "ru": "Стили компонентов написаны на Sass и скомпилированы в пакет. Ничего дополнительно настраивать не нужно.",
+    "zh": "组件样式用 Sass 编写，并已编译进包中。无需额外配置。",
+    "pt": "Os estilos dos componentes são escritos em Sass e compilados no pacote. Nada mais para configurar."
+  },
+  "TypeScript": {
+    "ja": "TypeScript",
+    "tr": "TypeScript",
+    "ru": "TypeScript",
+    "zh": "TypeScript",
+    "pt": "TypeScript"
+  },
+  "Written in TypeScript, and the types ship with the package: editors autocomplete every prop and catch a wrong value. The API tables on this site come from the same types.": {
+    "ja": "TypeScript で書かれており、型はパッケージに同梱されています。エディターはすべての prop を補完し、間違った値を見つけます。このサイトの API の表も同じ型から作られています。",
+    "tr": "TypeScript ile yazılmıştır ve tipler paketle birlikte gelir: düzenleyiciler her prop'u otomatik tamamlar ve yanlış bir değeri yakalar. Bu sitedeki API tabloları da aynı tiplerden gelir.",
+    "ru": "Написано на TypeScript, и типы поставляются вместе с пакетом: редакторы автоматически дополняют каждый prop и ловят неверное значение. Таблицы API на этом сайте строятся из тех же типов.",
+    "zh": "用 TypeScript 编写，类型随包一起发布：编辑器会自动补全每个 prop，并发现错误的值。本站的 API 表格也来自同样的类型。",
+    "pt": "Escrito em TypeScript, e os tipos vêm com o pacote: os editores completam cada prop e pegam um valor errado. As tabelas de API deste site vêm dos mesmos tipos."
+  },
+  "npm with provenance": {
+    "ja": "provenance 付きの npm",
+    "tr": "Provenance ile npm",
+    "ru": "npm с provenance",
+    "zh": "带 provenance 的 npm",
+    "pt": "npm com provenance"
+  },
+  "Each change on main is published from GitHub Actions through npm Trusted Publishing, with provenance: no tokens, no hand-made builds.": {
+    "ja": "main への変更はそれぞれ、GitHub Actions から npm Trusted Publishing を通じて provenance 付きで公開されます。トークンも、手作業のビルドもありません。",
+    "tr": "main üzerindeki her değişiklik, GitHub Actions'tan npm Trusted Publishing aracılığıyla provenance ile yayımlanır: token yok, elle yapılmış derleme yok.",
+    "ru": "Каждое изменение в main публикуется из GitHub Actions через npm Trusted Publishing, с provenance: без токенов и без сборок вручную.",
+    "zh": "main 上的每次变更都从 GitHub Actions 通过 npm Trusted Publishing 发布，并带有 provenance：没有令牌，没有手工构建。",
+    "pt": "Cada mudança na main é publicada a partir do GitHub Actions pelo npm Trusted Publishing, com provenance: sem tokens, sem builds feitos à mão."
+  },
+  "≈ 16 KB gzipped": {
+    "ja": "gzip で ≈ 16 KB",
+    "tr": "≈ 16 KB (gzip ile)",
+    "ru": "≈ 16 КБ в gzip",
+    "zh": "gzip 后 ≈ 16 KB",
+    "pt": "≈ 16 KB com gzip"
+  },
+  "Every component with its styles and the default theme, React not included. Each extra theme is a separate file of about half a KB, loaded only if you import it.": {
+    "ja": "すべてのコンポーネントとそのスタイル、既定のテーマを含み、React は含みません。追加のテーマはそれぞれ約 0.5 KB の別ファイルで、import したときだけ読み込まれます。",
+    "tr": "Her bileşen, stilleri ve varsayılan temayla birlikte; React dahil değildir. Her ek tema yaklaşık yarım KB'lık ayrı bir dosyadır ve yalnızca içe aktarırsanız yüklenir.",
+    "ru": "Все компоненты со стилями и темой по умолчанию, без React. Каждая дополнительная тема — отдельный файл примерно в полкилобайта, который загружается, только если вы его импортируете.",
+    "zh": "包含所有组件及其样式和默认主题，不含 React。每个额外的主题都是约 0.5 KB 的单独文件，只有在你导入时才会加载。",
+    "pt": "Todos os componentes com seus estilos e o tema padrão, sem contar o React. Cada tema extra é um arquivo separado de cerca de meio KB, carregado só se você o importar."
+  },
+  "Get Started": {
+    "ja": "はじめる",
+    "tr": "Başlayın",
+    "ru": "Начать",
+    "zh": "开始使用",
+    "pt": "Começar"
+  },
+  "Browse Components": {
+    "ja": "コンポーネントを見る",
+    "tr": "Bileşenlere Göz Atın",
+    "ru": "Смотреть компоненты",
+    "zh": "浏览组件",
+    "pt": "Ver Componentes"
+  },
+  "React": {
+    "ja": "React",
+    "tr": "React",
+    "ru": "React",
+    "zh": "React",
+    "pt": "React"
+  },
+  "Accessible": {
+    "ja": "アクセシブル",
+    "tr": "Erişilebilir",
+    "ru": "Доступность",
+    "zh": "无障碍",
+    "pt": "Acessível"
+  },
+  "MCP": {
+    "ja": "MCP",
+    "tr": "MCP",
+    "ru": "MCP",
+    "zh": "MCP",
+    "pt": "MCP"
+  },
+  "Every pixel has a pulse.": {
+    "ja": "すべてのピクセルに鼓動がある。",
+    "tr": "Her pikselin bir nabzı var.",
+    "ru": "У каждого пикселя есть пульс.",
+    "zh": "每个像素都有脉搏。",
+    "pt": "Cada pixel tem um pulso."
+  },
+  "A modern React design system for building beautiful, accessible interfaces that feel alive.": {
+    "ja": "美しくアクセシブルで、生きているように感じられるインターフェースを作るための、モダンな React デザインシステムです。",
+    "tr": "Canlı hissettiren, güzel ve erişilebilir arayüzler kurmak için modern bir React tasarım sistemi.",
+    "ru": "Современная дизайн-система на React для красивых и доступных интерфейсов, которые кажутся живыми.",
+    "zh": "一套现代的 React 设计系统，用来构建美观、无障碍且充满生命力的界面。",
+    "pt": "Um design system moderno em React para criar interfaces bonitas e acessíveis que parecem vivas."
+  },
+  "Design without limits.": {
+    "ja": "限界のないデザインを。",
+    "tr": "Sınırsız tasarım.",
+    "ru": "Дизайн без границ.",
+    "zh": "设计不设限。",
+    "pt": "Design sem limites."
+  },
+  "Beautiful components. Flexible foundations. Endless possibilities.": {
+    "ja": "美しいコンポーネント。柔軟な基礎。無限の可能性。",
+    "tr": "Güzel bileşenler. Esnek temeller. Sonsuz olasılıklar.",
+    "ru": "Красивые компоненты. Гибкие основы. Безграничные возможности.",
+    "zh": "精美的组件。灵活的基础。无限的可能。",
+    "pt": "Componentes bonitos. Fundamentos flexíveis. Possibilidades sem fim."
+  },
+  "Bring your interfaces to life.": {
+    "ja": "インターフェースに命を吹き込む。",
+    "tr": "Arayüzlerinize hayat verin.",
+    "ru": "Оживите свои интерфейсы.",
+    "zh": "让你的界面活起来。",
+    "pt": "Dê vida às suas interfaces."
+  },
+  "Expressive components, thoughtful motion, and interactive experiences.": {
+    "ja": "表情豊かなコンポーネント、考え抜かれたモーション、インタラクティブな体験。",
+    "tr": "Etkileyici bileşenler, özenli hareket ve etkileşimli deneyimler.",
+    "ru": "Выразительные компоненты, продуманная анимация и интерактивный опыт.",
+    "zh": "富有表现力的组件、用心的动效和可交互的体验。",
+    "pt": "Componentes expressivos, movimento bem pensado e experiências interativas."
+  },
+  "Package manager": {
+    "ja": "パッケージマネージャー",
+    "tr": "Paket yöneticisi",
+    "ru": "Менеджер пакетов",
+    "zh": "包管理器",
+    "pt": "Gerenciador de pacotes"
+  },
+  "Hello, world": {
+    "ja": "Hello, world",
+    "tr": "Hello, world",
+    "ru": "Hello, world",
+    "zh": "Hello, world",
+    "pt": "Hello, world"
+  },
+  "Framework": {
+    "ja": "フレームワーク",
+    "tr": "Framework",
+    "ru": "Фреймворк",
+    "zh": "框架",
+    "pt": "Framework"
+  },
+  "Result": {
+    "ja": "結果",
+    "tr": "Sonuç",
+    "ru": "Результат",
+    "zh": "结果",
+    "pt": "Resultado"
+  },
+  "Same Components. <1>Every Theme.</1>": {
+    "ja": "同じコンポーネント。<1>あらゆるテーマ。</1>",
+    "tr": "Aynı Bileşenler. <1>Her Tema.</1>",
+    "ru": "Одни и те же компоненты. <1>Любая тема.</1>",
+    "zh": "同样的组件。<1>每一个主题。</1>",
+    "pt": "Os Mesmos Componentes. <1>Todos os Temas.</1>"
+  },
+  "Each tile below is the same handful of components. Only the theme is different. Pick one to switch the whole site.": {
+    "ja": "下の各タイルは、同じひとそろいのコンポーネントです。違うのはテーマだけです。1 つ選ぶと、サイト全体が切り替わります。",
+    "tr": "Aşağıdaki her karo aynı birkaç bileşenden oluşur. Yalnızca tema farklıdır. Tüm siteyi değiştirmek için birini seçin.",
+    "ru": "Каждая плитка ниже — один и тот же набор компонентов. Отличается только тема. Выберите одну, чтобы переключить весь сайт.",
+    "zh": "下面每个卡片都是同样的几个组件，只有主题不同。选一个，就能切换整个网站。",
+    "pt": "Cada bloco abaixo é o mesmo punhado de componentes. Só o tema muda. Escolha um para trocar o site inteiro."
+  },
+  "Light": {
+    "ja": "ライト",
+    "tr": "Açık",
+    "ru": "Светлая",
+    "zh": "浅色",
+    "pt": "Claro"
+  },
+  "Use This Theme": {
+    "ja": "このテーマを使う",
+    "tr": "Bu Temayı Kullan",
+    "ru": "Использовать эту тему",
+    "zh": "使用此主题",
+    "pt": "Usar Este Tema"
+  },
+  "Details": {
+    "ja": "詳細",
+    "tr": "Ayrıntılar",
+    "ru": "Подробнее",
+    "zh": "详情",
+    "pt": "Detalhes"
+  },
+  "Dark": {
+    "ja": "ダーク",
+    "tr": "Koyu",
+    "ru": "Тёмная",
+    "zh": "深色",
+    "pt": "Escuro"
+  },
+  "How Theming Works": {
+    "ja": "テーマの仕組み",
+    "tr": "Temalar Nasıl Çalışır",
+    "ru": "Как устроены темы",
+    "zh": "主题是如何工作的",
+    "pt": "Como os Temas Funcionam"
+  },
+  "Why Teams Choose It": {
+    "ja": "チームに選ばれる理由",
+    "tr": "Ekipler Neden Seçiyor",
+    "ru": "Почему команды выбирают её",
+    "zh": "团队为什么选择它",
+    "pt": "Por Que as Equipes Escolhem"
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "Every example on this site is live code. Every @nurvus/ui component is in scope, so there is nothing to import.": {
+    "ja": "このサイトのサンプルはすべてライブコードです。@nurvus/ui のコンポーネントはすべてスコープに入っているので、import するものはありません。",
+    "tr": "Bu sitedeki her örnek canlı koddur. Her @nurvus/ui bileşeni kapsamdadır; yani içe aktarılacak bir şey yoktur.",
+    "ru": "Каждый пример на этом сайте — живой код. Все компоненты @nurvus/ui уже в области видимости, так что импортировать ничего не нужно.",
+    "zh": "本站的每个示例都是实时代码。所有 @nurvus/ui 组件都已在作用域内，所以无需导入任何东西。",
+    "pt": "Todo exemplo deste site é código ao vivo. Todos os componentes do @nurvus/ui estão no escopo, então não há nada para importar."
+  },
+  "Built with, Built For": {
+    "ja": "使われている技術と対応環境",
+    "tr": "Neyle Yapıldı, Kimin İçin",
+    "ru": "На чём построено и для чего",
+    "zh": "构建所用，面向所需",
+    "pt": "Feito com, Feito para"
+  },
+  "Quick Start": {
+    "ja": "クイックスタート",
+    "tr": "Hızlı Başlangıç",
+    "ru": "Быстрый старт",
+    "zh": "快速上手",
+    "pt": "Início Rápido"
+  },
+  "1. Install": {
+    "ja": "1. インストール",
+    "tr": "1. Kurulum",
+    "ru": "1. Установка",
+    "zh": "1. 安装",
+    "pt": "1. Instalar"
+  },
+  "2. Hello, World": {
+    "ja": "2. Hello, World",
+    "tr": "2. Hello, World",
+    "ru": "2. Hello, World",
+    "zh": "2. Hello, World",
+    "pt": "2. Hello, World"
+  },
+  "That's all: no theme setup. The page is Apollo White, and a visitor's saved theme comes back by itself. To pick another default or add a theme menu, see <1>Applying a theme</1>.": {
+    "ja": "これだけです。テーマの設定はいりません。ページは Apollo White になり、訪問者が保存したテーマは自動的に戻ります。別の既定を選んだり、テーマのメニューを追加したりするには、<1>テーマを適用する</1>をご覧ください。",
+    "tr": "Hepsi bu: tema kurulumu yok. Sayfa Apollo White olur ve ziyaretçinin kayıtlı teması kendiliğinden geri gelir. Başka bir varsayılan seçmek ya da bir tema menüsü eklemek için <1>Tema uygulama</1> sayfasına bakın.",
+    "ru": "Вот и всё: тему настраивать не нужно. Страница будет в Apollo White, а сохранённая тема посетителя вернётся сама. Чтобы выбрать другую тему по умолчанию или добавить меню тем, см. <1>Применение темы</1>.",
+    "zh": "就这些：无需设置主题。页面使用 Apollo White，访问者保存的主题会自动恢复。要选择其他默认主题或添加主题菜单，请参阅<1>应用主题</1>。",
+    "pt": "É só isso: sem configurar tema. A página fica em Apollo White, e o tema salvo de um visitante volta sozinho. Para escolher outro padrão ou adicionar um menu de temas, veja <1>Aplicar um tema</1>."
+  },
+  "Building the library itself? <1>Add a component</1> is in Contributing.": {
+    "ja": "ライブラリそのものを開発しますか？<1>コンポーネントを追加する</1>は「コントリビュート」にあります。",
+    "tr": "Kütüphanenin kendisini mi geliştiriyorsunuz? <1>Bileşen ekleme</1>, Katkıda Bulunma bölümündedir.",
+    "ru": "Разрабатываете саму библиотеку? <1>Добавление компонента</1> — в разделе «Участие в разработке».",
+    "zh": "要开发这个库本身吗？<1>添加组件</1>在“参与贡献”中。",
+    "pt": "Vai trabalhar na própria biblioteca? <1>Adicionar um componente</1> está em Contribuir."
+  },
+  "Copied": {
+    "ja": "コピーしました",
+    "tr": "Kopyalandı",
+    "ru": "Скопировано",
+    "zh": "已复制",
+    "pt": "Copiado"
+  }
+}

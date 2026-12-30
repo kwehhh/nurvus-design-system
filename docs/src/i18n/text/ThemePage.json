@@ -1,0 +1,1001 @@
+{
+  "@page": [
+    "Themes/Apollo White",
+    "Themes/Dopamine",
+    "Themes/Paper",
+    "Themes/Newsprint",
+    "Themes/Desktop 95",
+    "Themes/Tokyo Neon",
+    "Themes/Nether",
+    "Themes/Nether Neon",
+    "Themes/Outworld",
+    "Themes/Arcane"
+  ],
+  "Best for:": {
+    "ja": "向いている用途：",
+    "tr": "En uygun olduğu yerler:",
+    "ru": "Лучше всего подходит для:",
+    "zh": "最适合：",
+    "pt": "Ideal para:"
+  },
+  "The Idea": {
+    "ja": "コンセプト",
+    "tr": "Fikir",
+    "ru": "Идея",
+    "zh": "理念",
+    "pt": "A Ideia"
+  },
+  "In Use": {
+    "ja": "使用例",
+    "tr": "Kullanımda",
+    "ru": "В работе",
+    "zh": "实际使用",
+    "pt": "Em Uso"
+  },
+  "How the Surfaces Stack": {
+    "ja": "面の重なり方",
+    "tr": "Yüzeyler Nasıl Üst Üste Gelir",
+    "ru": "Как накладываются поверхности",
+    "zh": "各表面如何层叠",
+    "pt": "Como as Superfícies se Empilham"
+  },
+  "Activity bar (far left icon strip)": {
+    "ja": "アクティビティバー（左端のアイコンの列）",
+    "tr": "Etkinlik çubuğu (en soldaki simge şeridi)",
+    "ru": "Панель действий (полоса значков у левого края)",
+    "zh": "活动栏（最左侧的图标条）",
+    "pt": "Barra de atividades (a faixa de ícones na extrema esquerda)"
+  },
+  "Title bar and sidebar": {
+    "ja": "タイトルバーとサイドバー",
+    "tr": "Başlık çubuğu ve kenar çubuğu",
+    "ru": "Заголовок окна и боковая панель",
+    "zh": "标题栏和侧边栏",
+    "pt": "Barra de título e barra lateral"
+  },
+  "Tab bar and status bar": {
+    "ja": "タブバーとステータスバー",
+    "tr": "Sekme çubuğu ve durum çubuğu",
+    "ru": "Панель вкладок и строка состояния",
+    "zh": "标签栏和状态栏",
+    "pt": "Barra de abas e barra de status"
+  },
+  "Editor, where the content lives": {
+    "ja": "エディター。内容が置かれる場所です",
+    "tr": "Düzenleyici; içeriğin bulunduğu yer",
+    "ru": "Редактор, где находится содержимое",
+    "zh": "编辑器，内容所在之处",
+    "pt": "Editor, onde fica o conteúdo"
+  },
+  "Selected file in the sidebar": {
+    "ja": "サイドバーで選択されたファイル",
+    "tr": "Kenar çubuğunda seçili dosya",
+    "ru": "Выбранный файл в боковой панели",
+    "zh": "侧边栏中选中的文件",
+    "pt": "Arquivo selecionado na barra lateral"
+  },
+  "The 1px lines between areas": {
+    "ja": "領域の間の 1px の線",
+    "tr": "Alanlar arasındaki 1px çizgiler",
+    "ru": "Линии в 1px между областями",
+    "zh": "各区域之间的 1px 线条",
+    "pt": "As linhas de 1px entre as áreas"
+  },
+  "Sample tree": {
+    "ja": "サンプルのツリー",
+    "tr": "Örnek ağaç",
+    "ru": "Пример дерева",
+    "zh": "示例树",
+    "pt": "Árvore de exemplo"
+  },
+  "Token": {
+    "ja": "トークン",
+    "tr": "Token",
+    "ru": "Токен",
+    "zh": "令牌",
+    "pt": "Token"
+  },
+  "Used for": {
+    "ja": "用途",
+    "tr": "Kullanıldığı yer",
+    "ru": "Для чего",
+    "zh": "用于",
+    "pt": "Usado em"
+  },
+  "This header row": {
+    "ja": "この見出し行",
+    "tr": "Bu başlık satırı",
+    "ru": "Эта строка заголовка",
+    "zh": "这一表头行",
+    "pt": "Esta linha de cabeçalho"
+  },
+  "These rows": {
+    "ja": "これらの行",
+    "tr": "Bu satırlar",
+    "ru": "Эти строки",
+    "zh": "这些行",
+    "pt": "Estas linhas"
+  },
+  "Components in this theme": {
+    "ja": "このテーマでのコンポーネント",
+    "tr": "Bu temadaki bileşenler",
+    "ru": "Компоненты в этой теме",
+    "zh": "此主题下的组件",
+    "pt": "Componentes neste tema"
+  },
+  "Real @nurvus/ui components, reading only --nv-* tokens": {
+    "ja": "実際の @nurvus/ui コンポーネント。--nv-* トークンだけを読みます",
+    "tr": "Gerçek @nurvus/ui bileşenleri; yalnızca --nv-* token'larını okur",
+    "ru": "Настоящие компоненты @nurvus/ui, которые читают только токены --nv-*",
+    "zh": "真实的 @nurvus/ui 组件，只读取 --nv-* 令牌",
+    "pt": "Componentes reais do @nurvus/ui, lendo apenas os tokens --nv-*"
+  },
+  "Every token (41)": {
+    "ja": "すべてのトークン (41)",
+    "tr": "Bütün token'lar (41)",
+    "ru": "Все токены (41)",
+    "zh": "全部令牌 (41)",
+    "pt": "Todos os tokens (41)"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "What it is for": {
+    "ja": "用途",
+    "tr": "Ne için",
+    "ru": "Для чего он",
+    "zh": "用途",
+    "pt": "Para que serve"
+  },
+  "Contrast (WCAG)": {
+    "ja": "コントラスト (WCAG)",
+    "tr": "Kontrast (WCAG)",
+    "ru": "Контраст (WCAG)",
+    "zh": "对比度 (WCAG)",
+    "pt": "Contraste (WCAG)"
+  },
+  "Surfaces": {
+    "ja": "面",
+    "tr": "Yüzeyler",
+    "ru": "Поверхности",
+    "zh": "表面",
+    "pt": "Superfícies"
+  },
+  "Text": {
+    "ja": "テキスト",
+    "tr": "Metin",
+    "ru": "Текст",
+    "zh": "文字",
+    "pt": "Texto"
+  },
+  "Accent": {
+    "ja": "アクセント",
+    "tr": "Vurgu",
+    "ru": "Акцент",
+    "zh": "强调色",
+    "pt": "Destaque"
+  },
+  "Status": {
+    "ja": "ステータス",
+    "tr": "Durum",
+    "ru": "Статус",
+    "zh": "状态",
+    "pt": "Status"
+  },
+  "Code": {
+    "ja": "コード",
+    "tr": "Kod",
+    "ru": "Код",
+    "zh": "代码",
+    "pt": "Código"
+  },
+  "Charts": {
+    "ja": "チャート",
+    "tr": "Grafikler",
+    "ru": "Диаграммы",
+    "zh": "图表",
+    "pt": "Gráficos"
+  },
+  "Use It": {
+    "ja": "使う",
+    "tr": "Kullanın",
+    "ru": "Как использовать",
+    "zh": "使用它",
+    "pt": "Use"
+  },
+  "Light theme": {
+    "ja": "ライトテーマ",
+    "tr": "Açık tema",
+    "ru": "Светлая тема",
+    "zh": "浅色主题",
+    "pt": "Tema claro"
+  },
+  "Dark theme": {
+    "ja": "ダークテーマ",
+    "tr": "Koyu tema",
+    "ru": "Тёмная тема",
+    "zh": "深色主题",
+    "pt": "Tema escuro"
+  },
+  "demo": {
+    "ja": "デモ",
+    "tr": "demo",
+    "ru": "демо",
+    "zh": "演示",
+    "pt": "demo"
+  },
+  "Bright. Refined. Minimal.": {
+    "ja": "明るい。洗練。ミニマル。",
+    "tr": "Aydınlık. Zarif. Yalın.",
+    "ru": "Светлая. Утончённая. Минималистичная.",
+    "zh": "明亮。精致。极简。",
+    "pt": "Luminoso. Refinado. Minimalista."
+  },
+  "Mystic. Charged. Forbidden.": {
+    "ja": "神秘。帯電。禁断。",
+    "tr": "Gizemli. Yüklü. Yasak.",
+    "ru": "Мистическая. Заряженная. Запретная.",
+    "zh": "神秘。蓄势。禁忌。",
+    "pt": "Místico. Carregado. Proibido."
+  },
+  "Raised. Pressed. Square.": {
+    "ja": "浮き出る。沈む。四角い。",
+    "tr": "Kabarık. Basılı. Köşeli.",
+    "ru": "Выпуклая. Нажатая. Квадратная.",
+    "zh": "凸起。按下。方正。",
+    "pt": "Em relevo. Pressionado. Quadrado."
+  },
+  "Vivid. Joyful. Addictive.": {
+    "ja": "鮮やか。楽しい。やみつき。",
+    "tr": "Canlı. Neşeli. Bağımlılık yapan.",
+    "ru": "Яркая. Радостная. Затягивающая.",
+    "zh": "鲜艳。欢快。令人上瘾。",
+    "pt": "Vívido. Alegre. Viciante."
+  },
+  "Deep. Silent. Absolute.": {
+    "ja": "深い。静か。絶対。",
+    "tr": "Derin. Sessiz. Mutlak.",
+    "ru": "Глубокая. Безмолвная. Абсолютная.",
+    "zh": "深邃。寂静。绝对。",
+    "pt": "Profundo. Silencioso. Absoluto."
+  },
+  "Deep. Wired. Electric.": {
+    "ja": "深い。つながる。電撃的。",
+    "tr": "Derin. Bağlı. Elektrikli.",
+    "ru": "Глубокая. Подключённая. Электрическая.",
+    "zh": "深邃。通电。电光。",
+    "pt": "Profundo. Conectado. Elétrico."
+  },
+  "Crisp. Inked. Unfussy.": {
+    "ja": "くっきり。インク。飾らない。",
+    "tr": "Net. Mürekkepli. Sade.",
+    "ru": "Чёткая. Чернильная. Без лишнего.",
+    "zh": "清晰。墨色。不花哨。",
+    "pt": "Nítido. A tinta. Sem enfeites."
+  },
+  "Alien. Molten. Untamed.": {
+    "ja": "異質。灼熱。野性。",
+    "tr": "Yabancı. Erimiş. Evcilleşmemiş.",
+    "ru": "Чужая. Расплавленная. Неукротимая.",
+    "zh": "异域。熔融。不羁。",
+    "pt": "Alienígena. Incandescente. Indomado."
+  },
+  "Warm. Quiet. Written.": {
+    "ja": "暖かい。静か。手書きのよう。",
+    "tr": "Sıcak. Sakin. Yazılı.",
+    "ru": "Тёплая. Тихая. Написанная.",
+    "zh": "温暖。安静。书写感。",
+    "pt": "Quente. Calmo. Escrito."
+  },
+  "Electric. Immersive. Futuristic.": {
+    "ja": "電撃的。没入。未来的。",
+    "tr": "Elektrikli. Sürükleyici. Fütüristik.",
+    "ru": "Электрическая. Захватывающая. Футуристичная.",
+    "zh": "电光。沉浸。未来感。",
+    "pt": "Elétrico. Imersivo. Futurista."
+  },
+  "Pure white and quiet greys, with color only where it means something.": {
+    "ja": "純白と静かなグレー。色は意味のあるところにだけ使います。",
+    "tr": "Saf beyaz ve sakin griler; renk yalnızca bir anlam taşıdığı yerde.",
+    "ru": "Чистый белый и спокойные серые; цвет — только там, где он что-то значит.",
+    "zh": "纯白与安静的灰色，只在有意义的地方使用颜色。",
+    "pt": "Branco puro e cinzas discretos, com cor só onde ela significa algo."
+  },
+  "Deep violet shadows charged with orchid and magenta.": {
+    "ja": "オーキッドとマゼンタを帯びた、深い紫の影。",
+    "tr": "Orkide ve macenta ile yüklü derin mor gölgeler.",
+    "ru": "Глубокие фиолетовые тени, заряженные орхидеей и маджентой.",
+    "zh": "深紫色的阴影，充盈着兰花紫与品红。",
+    "pt": "Sombras violeta profundas carregadas de orquídea e magenta."
+  },
+  "A white page, grey windows with navy title bars, and buttons that press in.": {
+    "ja": "白いページ、ネイビーのタイトルバーが付いたグレーのウィンドウ、そして押すと沈むボタン。",
+    "tr": "Beyaz bir sayfa, lacivert başlık çubuklu gri pencereler ve içeri basılan düğmeler.",
+    "ru": "Белая страница, серые окна с тёмно-синими заголовками и кнопки, которые вдавливаются.",
+    "zh": "白色页面、带藏青色标题栏的灰色窗口，以及会按下去的按钮。",
+    "pt": "Uma página branca, janelas cinza com barras de título azul-marinho e botões que afundam ao pressionar."
+  },
+  "Warm cream paper with saturated pink, purple and blue.": {
+    "ja": "暖かいクリーム色の紙に、彩度の高いピンク、紫、青。",
+    "tr": "Sıcak krem rengi kâğıt üzerinde doygun pembe, mor ve mavi.",
+    "ru": "Тёплая кремовая бумага с насыщенными розовым, фиолетовым и синим.",
+    "zh": "温暖的奶油色纸面，配饱和的粉色、紫色和蓝色。",
+    "pt": "Papel creme quente com rosa, roxo e azul saturados."
+  },
+  "Near-black and true greys, with one NURVUS violet accent.": {
+    "ja": "黒に近い色と純粋なグレーに、NURVUS のバイオレットのアクセントを 1 つ。",
+    "tr": "Siyaha yakın zemin ve gerçek griler, tek bir NURVUS moru vurguyla.",
+    "ru": "Почти чёрный и чистые серые с одним фиолетовым акцентом NURVUS.",
+    "zh": "近黑与纯正的灰色，配一个 NURVUS 紫罗兰强调色。",
+    "pt": "Quase preto e cinzas puros, com um único destaque violeta NURVUS."
+  },
+  "Nether's near-black greys and violet, with the code lit in neon.": {
+    "ja": "Nether の黒に近いグレーとバイオレットに、ネオンで光るコード。",
+    "tr": "Nether'ın siyaha yakın grileri ve moru; kod ise neonla aydınlanır.",
+    "ru": "Почти чёрные серые и фиолетовый из Nether, а код подсвечен неоном.",
+    "zh": "Nether 的近黑灰色与紫罗兰色，代码则以霓虹点亮。",
+    "pt": "Os cinzas quase pretos e o violeta do Nether, com o código aceso em neon."
+  },
+  "A cool near-white page, white cards, black ink and a yellow highlighter.": {
+    "ja": "白に近い涼しげなページ、白いカード、黒いインク、そして黄色の蛍光ペン。",
+    "tr": "Beyaza yakın serin bir sayfa, beyaz kartlar, siyah mürekkep ve sarı bir fosforlu kalem.",
+    "ru": "Прохладная почти белая страница, белые карточки, чёрные чернила и жёлтый маркер.",
+    "zh": "冷调的近白页面、白色卡片、黑色墨迹和黄色荧光笔。",
+    "pt": "Uma página fria quase branca, cartões brancos, tinta preta e um marca-texto amarelo."
+  },
+  "Plum dusk with molten amber, ember red and an acid green.": {
+    "ja": "プラム色の夕闇に、溶けた琥珀色、熾火の赤、そしてアシッドグリーン。",
+    "tr": "Erik rengi alacakaranlık; erimiş kehribar, kor kırmızısı ve asit yeşiliyle.",
+    "ru": "Сливовые сумерки с расплавленным янтарём, красным цветом углей и кислотно-зелёным.",
+    "zh": "梅紫色的暮色，配熔融的琥珀色、余烬红和酸性绿。",
+    "pt": "Crepúsculo cor de ameixa com âmbar incandescente, vermelho-brasa e um verde ácido."
+  },
+  "A warm off-white page with white cards on it, soft ink greys and one blue.": {
+    "ja": "暖かいオフホワイトのページに白いカード、柔らかなインクのグレー、そして青を 1 つ。",
+    "tr": "Üzerinde beyaz kartlar bulunan sıcak, kırık beyaz bir sayfa, yumuşak mürekkep grileri ve tek bir mavi.",
+    "ru": "Тёплая, чуть кремовая страница с белыми карточками, мягкие чернильно-серые и один синий.",
+    "zh": "温暖的米白页面上放着白色卡片，配柔和的墨灰色和一种蓝色。",
+    "pt": "Uma página off-white quente com cartões brancos sobre ela, cinzas suaves de tinta e um único azul."
+  },
+  "Midnight navy with neon code colors.": {
+    "ja": "ミッドナイトネイビーに、ネオンのコードカラー。",
+    "tr": "Gece laciverti, neon kod renkleriyle.",
+    "ru": "Полночный тёмно-синий с неоновыми цветами кода.",
+    "zh": "午夜藏青，配霓虹般的代码颜色。",
+    "pt": "Azul-marinho da meia-noite com cores de código em neon."
+  },
+  "Marble in morning light. The chrome steps back into pure white and quiet greys, so color only appears where it means something: blue for what runs, violet for what decides, raspberry for what renders.": {
+    "ja": "朝の光の中の大理石。インターフェースの枠は純白と静かなグレーに退き、色は意味のあるところにだけ現れます：実行するものに青、判断するものにバイオレット、描画するものにラズベリー。",
+    "tr": "Sabah ışığında mermer. Arayüzün çerçevesi saf beyaza ve sakin grilere çekilir, böylece renk yalnızca bir anlam taşıdığı yerde görünür: çalışan şeyler için mavi, karar verenler için mor, çizenler için ahududu.",
+    "ru": "Мрамор в утреннем свете. Обрамление интерфейса отступает в чистый белый и спокойные серые, так что цвет появляется только там, где он что-то значит: синий — для того, что выполняется, фиолетовый — для того, что решает, малиновый — для того, что отрисовывает.",
+    "zh": "晨光中的大理石。界面的框架退到纯白与安静的灰色之中，颜色只出现在有意义的地方：蓝色代表执行的部分，紫罗兰色代表做判断的部分，树莓色代表渲染的部分。",
+    "pt": "Mármore à luz da manhã. A moldura da interface recua para o branco puro e cinzas discretos, e a cor só aparece onde significa algo: azul para o que executa, violeta para o que decide, framboesa para o que renderiza."
+  },
+  "Documentation, forms, long reading, daylight work and anything that gets printed.": {
+    "ja": "ドキュメント、フォーム、長い読み物、日中の作業、そして印刷されるものすべて。",
+    "tr": "Belgeler, formlar, uzun okumalar, gün ışığında çalışma ve yazdırılan her şey.",
+    "ru": "Документация, формы, долгое чтение, работа при дневном свете и всё, что идёт в печать.",
+    "zh": "文档、表单、长时间阅读、白天的工作，以及一切需要打印的内容。",
+    "pt": "Documentação, formulários, leituras longas, trabalho à luz do dia e tudo o que vai ser impresso."
+  },
+  "Knowledge meant for few. Deep violet shadows charged with orchid and magenta, like a spell caught mid-cast. Calm surfaces, then a crackle of color exactly where the power is.": {
+    "ja": "限られた者だけの知識。オーキッドとマゼンタを帯びた深い紫の影は、唱えている途中で止まった呪文のようです。静かな面、そして力のあるところにだけ、はじけるような色。",
+    "tr": "Azınlığa ayrılmış bilgi. Orkide ve macenta ile yüklü derin mor gölgeler, tam yapılırken yakalanmış bir büyü gibi. Sakin yüzeyler, sonra gücün olduğu yerde bir renk çıtırtısı.",
+    "ru": "Знание для немногих. Глубокие фиолетовые тени, заряженные орхидеей и маджентой, как заклинание, застигнутое на полуслове. Спокойные поверхности — и вспышка цвета ровно там, где сила.",
+    "zh": "只为少数人准备的知识。深紫色的阴影充盈着兰花紫与品红，像一道施放到一半的咒语。平静的表面，然后恰好在力量所在之处迸出色彩。",
+    "pt": "Conhecimento para poucos. Sombras violeta profundas carregadas de orquídea e magenta, como um feitiço flagrado no meio do lançamento. Superfícies calmas e, então, um estalo de cor exatamente onde está o poder."
+  },
+  "Music and art apps, creative tools and night modes with personality.": {
+    "ja": "音楽やアートのアプリ、クリエイティブツール、個性のあるナイトモード。",
+    "tr": "Müzik ve sanat uygulamaları, yaratıcı araçlar ve kişiliği olan gece modları.",
+    "ru": "Приложения для музыки и искусства, творческие инструменты и ночные режимы с характером.",
+    "zh": "音乐和艺术类应用、创意工具，以及有个性的夜间模式。",
+    "pt": "Apps de música e arte, ferramentas criativas e modos noturnos com personalidade."
+  },
+  "The desktop computers of the mid-nineties. Grey windows with navy title bars, square corners, buttons raised off the page that sink when you press them, fields sunk into it, and pixel letters (Pixelify Sans). The page itself stays white, so a screen of it still reads as a page.": {
+    "ja": "90 年代半ばのデスクトップコンピューター。ネイビーのタイトルバーが付いたグレーのウィンドウ、四角い角、ページから浮き出ていて押すと沈むボタン、ページに沈んだフィールド、そしてピクセルの文字（Pixelify Sans）。ページ自体は白いままなので、画面いっぱいに使ってもページとして読めます。",
+    "tr": "Doksanların ortasının masaüstü bilgisayarları. Lacivert başlık çubuklu gri pencereler, köşeli köşeler, sayfadan kabaran ve bastığınızda çöken düğmeler, sayfaya gömülü alanlar ve piksel harfler (Pixelify Sans). Sayfanın kendisi beyaz kalır, böylece onunla dolu bir ekran yine de bir sayfa gibi okunur.",
+    "ru": "Настольные компьютеры середины девяностых. Серые окна с тёмно-синими заголовками, прямые углы, кнопки, выступающие над страницей и вдавливающиеся при нажатии, утопленные в неё поля и пиксельные буквы (Pixelify Sans). Сама страница остаётся белой, так что целый экран в этой теме всё равно читается как страница.",
+    "zh": "九十年代中期的台式电脑。带藏青色标题栏的灰色窗口、直角、从页面上凸起并在按下时下沉的按钮、凹陷进页面的输入框，以及像素字母（Pixelify Sans）。页面本身保持白色，所以整屏都用它时，读起来仍然是一个页面。",
+    "pt": "Os computadores de mesa de meados dos anos noventa. Janelas cinza com barras de título azul-marinho, cantos quadrados, botões em relevo que afundam quando você os pressiona, campos afundados na página e letras em pixels (Pixelify Sans). A página em si continua branca, então uma tela inteira dele ainda se lê como uma página."
+  },
+  "Playful tools, retro looks, and apps that want to feel like the desktops of the time.": {
+    "ja": "遊び心のあるツール、レトロな見た目、そして当時のデスクトップのような感触にしたいアプリ。",
+    "tr": "Eğlenceli araçlar, retro görünümler ve o dönemin masaüstleri gibi hissettirmek isteyen uygulamalar.",
+    "ru": "Игривые инструменты, ретро-облик и приложения, которые хотят ощущаться как рабочие столы того времени.",
+    "zh": "有趣的工具、复古的外观，以及想要有当年桌面感觉的应用。",
+    "pt": "Ferramentas divertidas, visuais retrô e apps que querem ter o jeito dos desktops da época."
+  },
+  "Named after the brain's reward chemical. Warm cream paper, then color that wants to be clicked: hot pink for action, electric purple for logic, a confident blue for anything that moves. Every interaction should feel like a small win.": {
+    "ja": "脳の報酬物質にちなんだ名前です。暖かいクリーム色の紙に、クリックされたがっている色：アクションにホットピンク、ロジックにエレクトリックパープル、動くものには自信のある青。すべての操作が小さな勝利のように感じられるはずです。",
+    "tr": "Adını beynin ödül kimyasalından alır. Sıcak krem rengi kâğıt, ardından tıklanmak isteyen renk: eylem için canlı pembe, mantık için elektrik moru, hareket eden her şey için kendinden emin bir mavi. Her etkileşim küçük bir kazanım gibi hissettirmeli.",
+    "ru": "Названа в честь вещества, которым мозг вознаграждает себя. Тёплая кремовая бумага, а на ней цвет, который просит, чтобы на него нажали: ярко-розовый — для действий, электрический фиолетовый — для логики, уверенный синий — для всего, что движется. Каждое взаимодействие должно ощущаться как маленькая победа.",
+    "zh": "以大脑的奖赏物质命名。温暖的奶油色纸面，然后是让人想点击的颜色：亮粉色代表操作，电光紫代表逻辑，自信的蓝色代表一切会动的东西。每一次交互都应该像一次小小的胜利。",
+    "pt": "O nome vem da substância de recompensa do cérebro. Papel creme quente e, então, cor que pede para ser clicada: rosa-choque para a ação, roxo elétrico para a lógica, um azul confiante para tudo o que se move. Cada interação deve parecer uma pequena vitória."
+  },
+  "Playful products, onboarding, celebrations, social and anything where delight is the point.": {
+    "ja": "遊び心のあるプロダクト、オンボーディング、お祝い、ソーシャル、そして楽しさこそが目的であるものすべて。",
+    "tr": "Eğlenceli ürünler, karşılama akışları, kutlamalar, sosyal uygulamalar ve asıl amacın keyif olduğu her şey.",
+    "ru": "Игривые продукты, онбординг, праздники, социальные сервисы и всё, где главное — радость.",
+    "zh": "有趣的产品、新手引导、庆祝场景、社交，以及一切以愉悦为目的的地方。",
+    "pt": "Produtos divertidos, onboarding, comemorações, redes sociais e tudo em que o encanto é o objetivo."
+  },
+  "The world below. Near-black ground and true greys with no tint at all, and a single NURVUS violet that only shows up where you act. Nothing glows unless it has to.": {
+    "ja": "地下の世界。黒に近い地と、色味のまったくない純粋なグレー、そして操作するところにだけ現れる NURVUS のバイオレットが 1 つ。必要がない限り、何も光りません。",
+    "tr": "Aşağıdaki dünya. Siyaha yakın bir zemin ve hiç renk tonu taşımayan gerçek griler; yalnızca eylemde bulunduğunuz yerde beliren tek bir NURVUS moru. Gerekmedikçe hiçbir şey parlamaz.",
+    "ru": "Нижний мир. Почти чёрный фон и чистые серые без какого-либо оттенка, и один фиолетовый NURVUS, который появляется только там, где вы действуете. Ничто не светится без необходимости.",
+    "zh": "地下的世界。近黑的底色和完全不带色偏的纯正灰色，还有唯一一种 NURVUS 紫罗兰色，只出现在你操作的地方。没有必要，就没有东西发光。",
+    "pt": "O mundo de baixo. Fundo quase preto e cinzas puros sem matiz algum, e um único violeta NURVUS que só aparece onde você age. Nada brilha a não ser que precise."
+  },
+  "Focus modes, long sessions, media and canvases where the content should be the only light in the room.": {
+    "ja": "集中モード、長時間のセッション、メディア、そして内容だけが部屋の明かりであるべきキャンバス。",
+    "tr": "Odak modları, uzun oturumlar, medya ve içeriğin odadaki tek ışık olması gereken tuvaller.",
+    "ru": "Режимы концентрации, долгие сеансы, медиа и холсты, где содержимое должно быть единственным светом в комнате.",
+    "zh": "专注模式、长时间使用、媒体，以及内容应当是房间里唯一光源的画布。",
+    "pt": "Modos de foco, sessões longas, mídia e telas de trabalho em que o conteúdo deve ser a única luz da sala."
+  },
+  "Nether with the lights on. The same near-black ground, the same true greys and the same single violet for actions, but the code glows: cyan for what runs, pink for what renders, violet for what decides, lime for what it says.": {
+    "ja": "明かりをつけた Nether。同じ黒に近い地、同じ純粋なグレー、アクションには同じ 1 つのバイオレット。ただしコードは光ります：実行するものにシアン、描画するものにピンク、判断するものにバイオレット、語るものにライム。",
+    "tr": "Işıkları açık Nether. Aynı siyaha yakın zemin, aynı gerçek griler ve eylemler için aynı tek mor; ama kod parlar: çalışan şeyler için camgöbeği, çizenler için pembe, karar verenler için mor, söyledikleri için limon yeşili.",
+    "ru": "Nether с включённым светом. Тот же почти чёрный фон, те же чистые серые и тот же единственный фиолетовый для действий, но код светится: циан — для того, что выполняется, розовый — для того, что отрисовывает, фиолетовый — для того, что решает, лаймовый — для того, что он говорит.",
+    "zh": "开了灯的 Nether。同样的近黑底色、同样纯正的灰色、同样用于操作的唯一紫罗兰色，但代码在发光：青色代表执行的部分，粉色代表渲染的部分，紫罗兰色代表做判断的部分，青柠色代表它所说的内容。",
+    "pt": "Nether com as luzes acesas. O mesmo fundo quase preto, os mesmos cinzas puros e o mesmo violeta único para as ações, mas o código brilha: ciano para o que executa, rosa para o que renderiza, violeta para o que decide, lima para o que ele diz."
+  },
+  "Code-heavy tools that want Nether's calm chrome without giving up syntax color.": {
+    "ja": "コードの多いツールで、シンタックスの色をあきらめずに Nether の落ち着いた枠を使いたい場合。",
+    "tr": "Sözdizimi renginden vazgeçmeden Nether'ın sakin arayüz çerçevesini isteyen, kod ağırlıklı araçlar.",
+    "ru": "Инструменты с большим количеством кода, которым нужно спокойное обрамление Nether, но без отказа от цветов синтаксиса.",
+    "zh": "代码密集的工具：想要 Nether 沉静的界面框架，又不想放弃语法颜色。",
+    "pt": "Ferramentas com muito código que querem a moldura calma do Nether sem abrir mão das cores de sintaxe."
+  },
+  "Made first for WordMe.sh, a notes app. Plain newsprint: a cool near-white page, white cards, black ink for the words and for everything you can press, and a yellow highlighter for selected text. No colour gets between you and the words.": {
+    "ja": "最初はノートアプリの WordMe.sh のために作られました。飾り気のない新聞紙です：白に近い涼しげなページ、白いカード、言葉にも押せるものすべてにも黒いインク、そして選択したテキストには黄色の蛍光ペン。あなたと言葉の間に色が入り込むことはありません。",
+    "tr": "İlk olarak bir not uygulaması olan WordMe.sh için yapıldı. Sade gazete kâğıdı: beyaza yakın serin bir sayfa, beyaz kartlar, sözcükler ve basabildiğiniz her şey için siyah mürekkep, seçili metin için sarı bir fosforlu kalem. Sizinle sözcükler arasına hiçbir renk girmez.",
+    "ru": "Сначала сделана для WordMe.sh, приложения для заметок. Простая газетная бумага: прохладная почти белая страница, белые карточки, чёрные чернила для слов и для всего, что можно нажать, и жёлтый маркер для выделенного текста. Ни один цвет не встаёт между вами и словами.",
+    "zh": "最初是为笔记应用 WordMe.sh 而做的。朴素的新闻纸：冷调的近白页面、白色卡片，文字和一切可以按的东西都用黑色墨迹，选中的文字用黄色荧光笔。没有任何颜色挡在你和文字之间。",
+    "pt": "Feito primeiro para o WordMe.sh, um app de notas. Papel-jornal simples: uma página fria quase branca, cartões brancos, tinta preta para as palavras e para tudo o que você pode pressionar, e um marca-texto amarelo para o texto selecionado. Nenhuma cor fica entre você e as palavras."
+  },
+  "Reading and writing with nothing in the way, and text-heavy tools.": {
+    "ja": "邪魔するもののない読み書き、そしてテキストの多いツール。",
+    "tr": "Araya hiçbir şey girmeden okuma ve yazma, bir de metin ağırlıklı araçlar.",
+    "ru": "Чтение и письмо, которым ничто не мешает, и инструменты с большим количеством текста.",
+    "zh": "毫无干扰的阅读和写作，以及文字密集的工具。",
+    "pt": "Ler e escrever sem nada no caminho, e ferramentas com muito texto."
+  },
+  "A realm under a strange sky. Deep plum dusk lit by molten amber and ember red, with an acid green that doesn't belong to this world. Warm where every other dark theme is cold.": {
+    "ja": "見知らぬ空の下の領域。深いプラム色の夕闇を、溶けた琥珀色と熾火の赤が照らし、この世界のものではないアシッドグリーンが加わります。ほかのダークテーマがどれも冷たいところで、これは暖かいテーマです。",
+    "tr": "Tuhaf bir göğün altındaki bir diyar. Erimiş kehribar ve kor kırmızısıyla aydınlanan derin erik rengi alacakaranlık, bu dünyaya ait olmayan bir asit yeşiliyle. Diğer bütün koyu temaların soğuk olduğu yerde sıcak.",
+    "ru": "Мир под чужим небом. Глубокие сливовые сумерки, освещённые расплавленным янтарём и красным цветом углей, с кислотно-зелёным, который не принадлежит этому миру. Тёплая там, где все остальные тёмные темы холодные.",
+    "zh": "奇异天空下的国度。深梅紫色的暮色被熔融的琥珀色和余烬红照亮，还有一种不属于这个世界的酸性绿。其他深色主题都是冷的，它却是暖的。",
+    "pt": "Um reino sob um céu estranho. Crepúsculo profundo cor de ameixa, iluminado por âmbar incandescente e vermelho-brasa, com um verde ácido que não pertence a este mundo. Quente onde todos os outros temas escuros são frios."
+  },
+  "Games, creative tools and launch pages that should feel like stepping somewhere else.": {
+    "ja": "ゲーム、クリエイティブツール、そして別の場所に足を踏み入れたように感じさせたいローンチページ。",
+    "tr": "Oyunlar, yaratıcı araçlar ve başka bir yere adım atmış gibi hissettirmesi gereken lansman sayfaları.",
+    "ru": "Игры, творческие инструменты и страницы запуска, которые должны ощущаться как шаг в другое место.",
+    "zh": "游戏、创意工具，以及应当让人感觉踏入了另一个地方的发布页面。",
+    "pt": "Jogos, ferramentas criativas e páginas de lançamento que devem dar a sensação de entrar em outro lugar."
+  },
+  "Made first for WordMe.sh, a notes app. A warm off-white page, white cards that sit on it like notes, soft ink greys, and one honest blue for whatever you can press. Calm enough to write in all day.": {
+    "ja": "最初はノートアプリの WordMe.sh のために作られました。暖かいオフホワイトのページ、その上にメモのように置かれた白いカード、柔らかなインクのグレー、そして押せるものすべてに使う素直な青が 1 つ。一日中書いていられるほど落ち着いています。",
+    "tr": "İlk olarak bir not uygulaması olan WordMe.sh için yapıldı. Sıcak, kırık beyaz bir sayfa, üzerinde notlar gibi duran beyaz kartlar, yumuşak mürekkep grileri ve basabildiğiniz her şey için tek bir dürüst mavi. Bütün gün içinde yazı yazacak kadar sakin.",
+    "ru": "Сначала сделана для WordMe.sh, приложения для заметок. Тёплая, чуть кремовая страница, белые карточки, лежащие на ней как записки, мягкие чернильно-серые и один честный синий для всего, что можно нажать. Достаточно спокойная, чтобы писать в ней весь день.",
+    "zh": "最初是为笔记应用 WordMe.sh 而做的。温暖的米白页面，白色卡片像便笺一样放在上面，柔和的墨灰色，以及一种用于一切可以按的东西的朴实蓝色。足够平静，可以在里面写上一整天。",
+    "pt": "Feito primeiro para o WordMe.sh, um app de notas. Uma página off-white quente, cartões brancos que ficam sobre ela como bilhetes, cinzas suaves de tinta e um azul honesto para tudo o que você pode pressionar. Calmo o bastante para escrever nele o dia inteiro."
+  },
+  "Notes, lists and long writing in daylight.": {
+    "ja": "メモ、リスト、そして日中の長い書きもの。",
+    "tr": "Notlar, listeler ve gün ışığında uzun yazılar.",
+    "ru": "Заметки, списки и долгое письмо при дневном свете.",
+    "zh": "笔记、清单，以及白天的长篇写作。",
+    "pt": "Notas, listas e textos longos à luz do dia."
+  },
+  "Shibuya, 2 a.m.: rain on the glass, the signs still humming. The surfaces sink into deep midnight so the neon can do the talking: cyan for what runs, pink for what renders, violet for what decides.": {
+    "ja": "午前 2 時の渋谷。ガラスに雨、看板はまだ低くうなっています。面は深い真夜中に沈み、ネオンに語らせます：実行するものにシアン、描画するものにピンク、判断するものにバイオレット。",
+    "tr": "Shibuya, gece 2: camda yağmur, tabelalar hâlâ uğulduyor. Yüzeyler derin bir gece yarısına gömülür, böylece söz neona kalır: çalışan şeyler için camgöbeği, çizenler için pembe, karar verenler için mor.",
+    "ru": "Сибуя, 2 часа ночи: дождь на стекле, вывески всё ещё гудят. Поверхности тонут в глубокой полночи, чтобы говорил неон: циан — для того, что выполняется, розовый — для того, что отрисовывает, фиолетовый — для того, что решает.",
+    "zh": "凌晨 2 点的涩谷：雨打在玻璃上，招牌仍在嗡嗡作响。各个表面沉入深深的午夜，好让霓虹来说话：青色代表执行的部分，粉色代表渲染的部分，紫罗兰色代表做判断的部分。",
+    "pt": "Shibuya, 2 da manhã: chuva no vidro, os letreiros ainda zumbindo. As superfícies afundam em uma meia-noite profunda para que o neon fale por si: ciano para o que executa, rosa para o que renderiza, violeta para o que decide."
+  },
+  "Code editors, creative tools, dashboards and night work.": {
+    "ja": "コードエディター、クリエイティブツール、ダッシュボード、夜の作業。",
+    "tr": "Kod düzenleyicileri, yaratıcı araçlar, panolar ve gece çalışması.",
+    "ru": "Редакторы кода, творческие инструменты, дашборды и ночная работа.",
+    "zh": "代码编辑器、创意工具、仪表盘和夜间工作。",
+    "pt": "Editores de código, ferramentas criativas, dashboards e trabalho noturno."
+  },
+  "Main background: the page, the editor, panels that hold code.": {
+    "ja": "メインの背景：ページ、エディター、コードを入れるパネル。",
+    "tr": "Ana arka plan: sayfa, düzenleyici, kod barındıran paneller.",
+    "ru": "Основной фон: страница, редактор, панели с кодом.",
+    "zh": "主背景：页面、编辑器、放代码的面板。",
+    "pt": "Fundo principal: a página, o editor, painéis que contêm código."
+  },
+  "Second background: sidebars, headers, secondary panes.": {
+    "ja": "第 2 の背景：サイドバー、ヘッダー、補助のペイン。",
+    "tr": "İkinci arka plan: kenar çubukları, üst bilgiler, ikincil bölmeler.",
+    "ru": "Второй фон: боковые панели, шапки, второстепенные области.",
+    "zh": "第二背景：侧边栏、页头、次要窗格。",
+    "pt": "Segundo fundo: barras laterais, cabeçalhos, painéis secundários."
+  },
+  "Deepest background: activity bar, wells, the canvas behind panels.": {
+    "ja": "最も深い背景：アクティビティバー、くぼみ、パネルの後ろのキャンバス。",
+    "tr": "En derin arka plan: etkinlik çubuğu, oyuklar, panellerin arkasındaki tuval.",
+    "ru": "Самый глубокий фон: панель действий, углубления, холст позади панелей.",
+    "zh": "最深的背景：活动栏、凹槽、面板后面的画布。",
+    "pt": "Fundo mais profundo: barra de atividades, cavidades, a tela por trás dos painéis."
+  },
+  "Element fill: tab bars, status bars, cards, table headers.": {
+    "ja": "要素の塗り：タブバー、ステータスバー、カード、表の見出し。",
+    "tr": "Öge dolgusu: sekme çubukları, durum çubukları, kartlar, tablo başlıkları.",
+    "ru": "Заливка элементов: панели вкладок, строки состояния, карточки, заголовки таблиц.",
+    "zh": "元素填充：标签栏、状态栏、卡片、表头。",
+    "pt": "Preenchimento de elementos: barras de abas, barras de status, cartões, cabeçalhos de tabela."
+  },
+  "Element fill on hover or press.": {
+    "ja": "ホバー時または押下時の要素の塗り。",
+    "tr": "Üzerine gelindiğinde ya da basıldığında öge dolgusu.",
+    "ru": "Заливка элемента при наведении или нажатии.",
+    "zh": "悬停或按下时的元素填充。",
+    "pt": "Preenchimento do elemento sob o ponteiro ou ao pressionar."
+  },
+  "A row's fill under the pointer: Menu's rows, in a side menu or a Dropdown. Shows on the panel the rows sit on: the text at 6% (Paper, Newsprint), the theme's own tint (Dopamine's peach) or the accent at 8% (Outworld); the other themes keep surface-hover.": {
+    "ja": "ポインターの下にある行の塗り：サイドメニューや Dropdown の中の Menu の行。行が載っているパネルの上で見える色です：テキストの 6%（Paper、Newsprint）、テーマ独自の色合い（Dopamine のピーチ）、またはアクセントの 8%（Outworld）。ほかのテーマは surface-hover のままです。",
+    "tr": "İmlecin altındaki bir satırın dolgusu: bir yan menüde ya da bir Dropdown'da Menu'nün satırları. Satırların durduğu panelin üzerinde görünür: %6 metin rengi (Paper, Newsprint), temanın kendi tonu (Dopamine'in şeftalisi) ya da %8 vurgu rengi (Outworld); diğer temalar surface-hover'ı korur.",
+    "ru": "Заливка строки под указателем: строки Menu в боковом меню или в Dropdown. Видна на панели, на которой лежат строки: цвет текста на 6% (Paper, Newsprint), собственный оттенок темы (персиковый у Dopamine) или акцентный цвет на 8% (Outworld); остальные темы оставляют surface-hover.",
+    "zh": "指针下一行的填充：侧边菜单或 Dropdown 中 Menu 的行。它显示在这些行所在的面板上：6% 的文字颜色（Paper、Newsprint）、主题自己的色调（Dopamine 的桃色）或 8% 的强调色（Outworld）；其他主题沿用 surface-hover。",
+    "pt": "O preenchimento de uma linha sob o ponteiro: as linhas do Menu, em um menu lateral ou em um Dropdown. Aparece sobre o painel em que as linhas ficam: o texto a 6% (Paper, Newsprint), o matiz próprio do tema (o pêssego do Dopamine) ou a cor de destaque a 8% (Outworld); os outros temas mantêm surface-hover."
+  },
+  "A row's fill while it is pressed: a step past row-hover, so a press shows (the text at 12%, a deeper peach, the accent at 14%). Where a theme has no step of its own yet, row-hover.": {
+    "ja": "押されている間の行の塗り：row-hover より一段進んだ色なので、押したことが見えます（テキストの 12%、より濃いピーチ、アクセントの 14%）。テーマに独自の段階がまだないところでは row-hover です。",
+    "tr": "Basılıyken bir satırın dolgusu: row-hover'dan bir adım ötesi, böylece basış görünür (%12 metin rengi, daha koyu bir şeftali, %14 vurgu rengi). Temanın henüz kendi adımı yoksa row-hover.",
+    "ru": "Заливка строки, пока она нажата: на шаг дальше row-hover, чтобы нажатие было видно (цвет текста на 12%, более глубокий персиковый, акцентный цвет на 14%). Там, где у темы ещё нет своего шага, — row-hover.",
+    "zh": "一行被按下时的填充：比 row-hover 更进一步，这样按下才看得出来（12% 的文字颜色、更深的桃色、14% 的强调色）。主题还没有自己的这一级时，用 row-hover。",
+    "pt": "O preenchimento de uma linha enquanto está pressionada: um passo além de row-hover, para que o toque apareça (o texto a 12%, um pêssego mais intenso, a cor de destaque a 14%). Onde um tema ainda não tem um passo próprio, row-hover."
+  },
+  "Hairlines that separate areas. Decorative, so no contrast minimum.": {
+    "ja": "領域を分ける細線。装飾なので、コントラストの最小値はありません。",
+    "tr": "Alanları ayıran ince çizgiler. Dekoratiftir, bu yüzden en düşük kontrast değeri yoktur.",
+    "ru": "Тонкие линии, разделяющие области. Декоративные, поэтому минимума контраста нет.",
+    "zh": "分隔各区域的细线。属于装饰，所以没有最低对比度。",
+    "pt": "Fios finos que separam áreas. Decorativos, por isso sem contraste mínimo."
+  },
+  "Edges that define a control, like an input box.": {
+    "ja": "入力ボックスのように、コントロールの形を決める縁。",
+    "tr": "Bir giriş kutusu gibi, bir denetimi tanımlayan kenarlar.",
+    "ru": "Границы, которые очерчивают элемент управления, например поле ввода.",
+    "zh": "界定控件的边线，例如输入框。",
+    "pt": "Bordas que definem um controle, como uma caixa de entrada."
+  },
+  "Body copy and headings.": {
+    "ja": "本文と見出し。",
+    "tr": "Gövde metni ve başlıklar.",
+    "ru": "Основной текст и заголовки.",
+    "zh": "正文和标题。",
+    "pt": "Texto corrido e títulos."
+  },
+  "Secondary text: labels, captions, meta.": {
+    "ja": "補助のテキスト：ラベル、キャプション、メタ情報。",
+    "tr": "İkincil metin: etiketler, alt yazılar, meta bilgiler.",
+    "ru": "Второстепенный текст: подписи полей, подписи к изображениям, служебные сведения.",
+    "zh": "次要文字：标签、说明文字、元信息。",
+    "pt": "Texto secundário: rótulos, legendas, metadados."
+  },
+  "Disabled controls, large text, decoration, and Anchor's heading (\"On this page\"). Not for other text people need to read: WCAG asks 4.5:1 for normal-size text, and this role only has to reach 3:1. Anchor's heading is read, so every theme keeps text-subtle 4.5:1 on bg for it.": {
+    "ja": "無効なコントロール、大きなテキスト、装飾、そして Anchor の見出し（\"On this page\"）。読む必要のあるそのほかのテキストには使いません。WCAG は通常サイズのテキストに 4.5:1 を求めますが、この役割は 3:1 に届けばよいためです。Anchor の見出しは読まれるので、どのテーマもそのために text-subtle を bg に対して 4.5:1 に保っています。",
+    "tr": "Devre dışı denetimler, büyük metin, süsleme ve Anchor'ın başlığı (\"On this page\"). İnsanların okuması gereken diğer metinler için değildir: WCAG normal boyuttaki metin için 4.5:1 ister, bu rolün ise yalnızca 3:1'e ulaşması gerekir. Anchor'ın başlığı okunur, bu yüzden her tema onun için text-subtle'ı bg üzerinde 4.5:1 tutar.",
+    "ru": "Отключённые элементы управления, крупный текст, декор и заголовок Anchor (\"On this page\"). Не для другого текста, который людям нужно читать: WCAG требует 4.5:1 для текста обычного размера, а этой роли достаточно 3:1. Заголовок Anchor читают, поэтому ради него каждая тема держит text-subtle на уровне 4.5:1 на bg.",
+    "zh": "禁用的控件、大号文字、装饰，以及 Anchor 的标题（\"On this page\"）。不用于人们需要阅读的其他文字：WCAG 要求正常字号的文字达到 4.5:1，而这个角色只需达到 3:1。Anchor 的标题是要读的，所以每个主题都为它让 text-subtle 在 bg 上保持 4.5:1。",
+    "pt": "Controles desativados, texto grande, decoração e o título do Anchor (\"On this page\"). Não é para outros textos que as pessoas precisam ler: a WCAG pede 4.5:1 para texto de tamanho normal, e esta função só precisa chegar a 3:1. O título do Anchor é lido, então todo tema mantém text-subtle em 4.5:1 sobre bg por causa dele."
+  },
+  "Links, focus rings, active marks and icons.": {
+    "ja": "リンク、フォーカスリング、アクティブの印、アイコン。",
+    "tr": "Bağlantılar, odak halkaları, etkin işaretleri ve simgeler.",
+    "ru": "Ссылки, кольца фокуса, отметки активного состояния и значки.",
+    "zh": "链接、焦点环、激活标记和图标。",
+    "pt": "Links, anéis de foco, marcas de ativo e ícones."
+  },
+  "Solid fill of primary buttons and active pills.": {
+    "ja": "primary のボタンとアクティブなピルのベタ塗り。",
+    "tr": "Primary düğmelerin ve etkin hapların düz dolgusu.",
+    "ru": "Сплошная заливка кнопок primary и активных «пилюль».",
+    "zh": "primary 按钮和激活胶囊的实色填充。",
+    "pt": "Preenchimento sólido dos botões primary e das pílulas ativas."
+  },
+  "Text and icons on accent-fill.": {
+    "ja": "accent-fill の上のテキストとアイコン。",
+    "tr": "accent-fill üzerindeki metin ve simgeler.",
+    "ru": "Текст и значки на accent-fill.",
+    "zh": "accent-fill 上的文字和图标。",
+    "pt": "Texto e ícones sobre accent-fill."
+  },
+  "Tinted wash behind selected or active rows.": {
+    "ja": "選択された行やアクティブな行の後ろの、色の付いた淡い塗り。",
+    "tr": "Seçili ya da etkin satırların arkasındaki renkli hafif ton.",
+    "ru": "Лёгкий цветной тон позади выбранных или активных строк.",
+    "zh": "选中行或激活行背后的带色淡染。",
+    "pt": "Tom suave colorido atrás das linhas selecionadas ou ativas."
+  },
+  "Background of selected text and code.": {
+    "ja": "選択されたテキストとコードの背景。",
+    "tr": "Seçili metnin ve kodun arka planı.",
+    "ru": "Фон выделенного текста и кода.",
+    "zh": "选中文字和代码的背景。",
+    "pt": "Fundo do texto e do código selecionados."
+  },
+  "Text cursor in editors and inputs.": {
+    "ja": "エディターと入力欄のテキストカーソル。",
+    "tr": "Düzenleyicilerdeki ve giriş alanlarındaki metin imleci.",
+    "ru": "Текстовый курсор в редакторах и полях ввода.",
+    "zh": "编辑器和输入框中的文本光标。",
+    "pt": "Cursor de texto em editores e campos de entrada."
+  },
+  "Success text, icons and progress.": {
+    "ja": "成功を示すテキスト、アイコン、進捗。",
+    "tr": "Başarı metni, simgeleri ve ilerleme.",
+    "ru": "Текст, значки и прогресс успеха.",
+    "zh": "表示成功的文字、图标和进度。",
+    "pt": "Texto, ícones e progresso de sucesso."
+  },
+  "Warnings, and attention marks such as keyframes.": {
+    "ja": "警告、そしてキーフレームのような注意を引く印。",
+    "tr": "Uyarılar ve anahtar kareler gibi dikkat işaretleri.",
+    "ru": "Предупреждения и отметки, привлекающие внимание, например ключевые кадры.",
+    "zh": "警告，以及关键帧之类引起注意的标记。",
+    "pt": "Avisos e marcas de atenção, como keyframes."
+  },
+  "Errors and destructive actions.": {
+    "ja": "エラーと、元に戻せない破壊的なアクション。",
+    "tr": "Hatalar ve yıkıcı eylemler.",
+    "ru": "Ошибки и разрушительные действия.",
+    "zh": "错误和破坏性操作。",
+    "pt": "Erros e ações destrutivas."
+  },
+  "Solid fill of danger buttons: Remove, Delete.": {
+    "ja": "danger のボタンのベタ塗り：Remove、Delete。",
+    "tr": "Danger düğmelerin düz dolgusu: Remove, Delete.",
+    "ru": "Сплошная заливка кнопок danger: Remove, Delete.",
+    "zh": "danger 按钮的实色填充：Remove、Delete。",
+    "pt": "Preenchimento sólido dos botões danger: Remove, Delete."
+  },
+  "Text and icons on danger-fill.": {
+    "ja": "danger-fill の上のテキストとアイコン。",
+    "tr": "danger-fill üzerindeki metin ve simgeler.",
+    "ru": "Текст и значки на danger-fill.",
+    "zh": "danger-fill 上的文字和图标。",
+    "pt": "Texto e ícones sobre danger-fill."
+  },
+  "Neutral notices and hints.": {
+    "ja": "中立的な通知とヒント。",
+    "tr": "Nötr bildirimler ve ipuçları.",
+    "ru": "Нейтральные уведомления и подсказки.",
+    "zh": "中性的通知和提示。",
+    "pt": "Avisos neutros e dicas."
+  },
+  "Comments.": {
+    "ja": "コメント。",
+    "tr": "Yorumlar.",
+    "ru": "Комментарии.",
+    "zh": "注释。",
+    "pt": "Comentários."
+  },
+  "Keywords: const, return, import, if.": {
+    "ja": "キーワード：const、return、import、if。",
+    "tr": "Anahtar sözcükler: const, return, import, if.",
+    "ru": "Ключевые слова: const, return, import, if.",
+    "zh": "关键字：const、return、import、if。",
+    "pt": "Palavras-chave: const, return, import, if."
+  },
+  "Function and component names, CSS selectors.": {
+    "ja": "関数名とコンポーネント名、CSS セレクター。",
+    "tr": "İşlev ve bileşen adları, CSS seçicileri.",
+    "ru": "Имена функций и компонентов, селекторы CSS.",
+    "zh": "函数名和组件名、CSS 选择器。",
+    "pt": "Nomes de funções e componentes, seletores CSS."
+  },
+  "HTML and JSX tags.": {
+    "ja": "HTML と JSX のタグ。",
+    "tr": "HTML ve JSX etiketleri.",
+    "ru": "Теги HTML и JSX.",
+    "zh": "HTML 和 JSX 标签。",
+    "pt": "Tags HTML e JSX."
+  },
+  "Attributes and CSS properties.": {
+    "ja": "属性と CSS プロパティ。",
+    "tr": "Öznitelikler ve CSS özellikleri.",
+    "ru": "Атрибуты и свойства CSS.",
+    "zh": "属性和 CSS 属性。",
+    "pt": "Atributos e propriedades CSS."
+  },
+  "Strings.": {
+    "ja": "文字列。",
+    "tr": "Dizgiler.",
+    "ru": "Строки.",
+    "zh": "字符串。",
+    "pt": "Strings."
+  },
+  "Numbers, units and constants.": {
+    "ja": "数値、単位、定数。",
+    "tr": "Sayılar, birimler ve sabitler.",
+    "ru": "Числа, единицы и константы.",
+    "zh": "数字、单位和常量。",
+    "pt": "Números, unidades e constantes."
+  },
+  "The one colour of a chart with one series: BarList's bars, ColumnChart's columns, LineChart's line. Most themes: the accent with 12% of the page in it; Tokyo Neon a deeper violet.": {
+    "ja": "系列が 1 つのチャートで使う 1 色：BarList のバー、ColumnChart の柱、LineChart の線。ほとんどのテーマでは、アクセントにページの色を 12% 混ぜた色です。Tokyo Neon ではより深いバイオレットです。",
+    "tr": "Tek serili bir grafiğin tek rengi: BarList'in çubukları, ColumnChart'ın sütunları, LineChart'ın çizgisi. Çoğu temada: içinde %12 sayfa rengi bulunan vurgu rengi; Tokyo Neon'da daha koyu bir mor.",
+    "ru": "Единственный цвет диаграммы с одним рядом: полосы BarList, столбцы ColumnChart, линия LineChart. В большинстве тем — акцентный цвет с 12% цвета страницы; в Tokyo Neon — более глубокий фиолетовый.",
+    "zh": "只有一个系列的图表所用的那一种颜色：BarList 的条、ColumnChart 的柱、LineChart 的线。多数主题：混入 12% 页面颜色的强调色；Tokyo Neon 是更深的紫罗兰色。",
+    "pt": "A única cor de um gráfico com uma série: as barras do BarList, as colunas do ColumnChart, a linha do LineChart. Na maioria dos temas: a cor de destaque com 12% da página nela; no Tokyo Neon, um violeta mais profundo."
+  },
+  "First series of a chart with more than one (a line, a bar, a dot). Never words: labels and values wear the text colours.": {
+    "ja": "系列が複数あるチャートの第 1 系列（線、バー、点）。言葉には使いません。ラベルと値はテキストの色になります。",
+    "tr": "Birden fazla serisi olan bir grafiğin ilk serisi (bir çizgi, bir çubuk, bir nokta). Asla sözcükler için değil: etiketler ve değerler metin renklerini taşır.",
+    "ru": "Первый ряд диаграммы, в которой их несколько (линия, полоса, точка). Никогда не для слов: подписи и значения берут цвета текста.",
+    "zh": "多系列图表的第一个系列（一条线、一个条、一个点）。绝不用于文字：标签和数值使用文字颜色。",
+    "pt": "Primeira série de um gráfico com mais de uma (uma linha, uma barra, um ponto). Nunca palavras: rótulos e valores usam as cores de texto."
+  },
+  "Second series of a chart. Never words.": {
+    "ja": "チャートの第 2 系列。言葉には使いません。",
+    "tr": "Bir grafiğin ikinci serisi. Asla sözcükler için değil.",
+    "ru": "Второй ряд диаграммы. Никогда не для слов.",
+    "zh": "图表的第二个系列。绝不用于文字。",
+    "pt": "Segunda série de um gráfico. Nunca palavras."
+  },
+  "Third series of a chart. Never words.": {
+    "ja": "チャートの第 3 系列。言葉には使いません。",
+    "tr": "Bir grafiğin üçüncü serisi. Asla sözcükler için değil.",
+    "ru": "Третий ряд диаграммы. Никогда не для слов.",
+    "zh": "图表的第三个系列。绝不用于文字。",
+    "pt": "Terceira série de um gráfico. Nunca palavras."
+  },
+  "Fourth series of a chart. A fifth folds into Other or a chart of its own. Never words.": {
+    "ja": "チャートの第 4 系列。5 つ目は Other にまとめるか、別のチャートにします。言葉には使いません。",
+    "tr": "Bir grafiğin dördüncü serisi. Beşincisi Other'a katılır ya da kendi grafiğine gider. Asla sözcükler için değil.",
+    "ru": "Четвёртый ряд диаграммы. Пятый уходит в Other или в отдельную диаграмму. Никогда не для слов.",
+    "zh": "图表的第四个系列。第五个并入 Other，或另起一张图表。绝不用于文字。",
+    "pt": "Quarta série de um gráfico. Uma quinta vai para Other ou para um gráfico próprio. Nunca palavras."
+  },
+  "The fill of an area shape, such as RadarChart's: the chart draws it at 28%, under its chart-1 line. Tokyo Neon a blue of its own, every other theme its chart-1. A wash that carries nothing the line does not, so it has no contrast check. Never words.": {
+    "ja": "RadarChart のような面の形の塗り：チャートはこれを 28% で、chart-1 の線の下に描きます。Tokyo Neon は独自の青、ほかのテーマはそれぞれの chart-1 です。線が伝えていないことは何も伝えない淡い塗りなので、コントラストのチェックはありません。言葉には使いません。",
+    "tr": "RadarChart'ınki gibi bir alan şeklinin dolgusu: grafik onu %28 ile, chart-1 çizgisinin altına çizer. Tokyo Neon'da kendine ait bir mavi, diğer her temada o temanın chart-1'i. Çizginin taşımadığı hiçbir şeyi taşımayan hafif bir tondur, bu yüzden kontrast denetimi yoktur. Asla sözcükler için değil.",
+    "ru": "Заливка фигуры-области, например в RadarChart: диаграмма рисует её на 28% под линией chart-1. В Tokyo Neon — собственный синий, в остальных темах — их chart-1. Лёгкий тон, который не несёт ничего сверх линии, поэтому проверки контраста для него нет. Никогда не для слов.",
+    "zh": "面积形状的填充，例如 RadarChart 的：图表以 28% 把它画在 chart-1 的线下面。Tokyo Neon 用自己的一种蓝色，其他主题用各自的 chart-1。它是一层淡染，不承载线条之外的任何信息，所以没有对比度检查。绝不用于文字。",
+    "pt": "O preenchimento de uma forma de área, como a do RadarChart: o gráfico a desenha a 28%, sob a sua linha chart-1. No Tokyo Neon, um azul próprio; em todos os outros temas, o chart-1 de cada um. Um tom suave que não carrega nada que a linha não carregue, por isso não tem verificação de contraste. Nunca palavras."
+  },
+  "Where a two-colour Progress bar (fill=\"gradient\") starts, at its left. Most themes: the accent; Tokyo Neon a teal. Never words.": {
+    "ja": "2 色の Progress バー（fill=\"gradient\"）の始まり、つまり左端の色。ほとんどのテーマではアクセント、Tokyo Neon ではティールです。言葉には使いません。",
+    "tr": "İki renkli bir Progress çubuğunun (fill=\"gradient\") başladığı yer, solunda. Çoğu temada: vurgu rengi; Tokyo Neon'da bir camgöbeği yeşili. Asla sözcükler için değil.",
+    "ru": "Начало двухцветной полосы Progress (fill=\"gradient\"), у её левого края. В большинстве тем — акцентный цвет; в Tokyo Neon — сине-зелёный. Никогда не для слов.",
+    "zh": "双色 Progress 条（fill=\"gradient\"）开始处的颜色，在它的左端。多数主题：强调色；Tokyo Neon 是一种蓝绿色。绝不用于文字。",
+    "pt": "Onde começa uma barra Progress de duas cores (fill=\"gradient\"), à esquerda. Na maioria dos temas: a cor de destaque; no Tokyo Neon, um verde-azulado. Nunca palavras."
+  },
+  "Where a two-colour Progress bar ends, at its tip. Most themes: the accent's fill. Never words.": {
+    "ja": "2 色の Progress バーの終わり、つまり先端の色。ほとんどのテーマではアクセントの塗りです。言葉には使いません。",
+    "tr": "İki renkli bir Progress çubuğunun bittiği yer, ucunda. Çoğu temada: vurgu renginin dolgusu. Asla sözcükler için değil.",
+    "ru": "Конец двухцветной полосы Progress, у её кончика. В большинстве тем — заливка акцентного цвета. Никогда не для слов.",
+    "zh": "双色 Progress 条结束处的颜色，在它的末端。多数主题：强调色的填充。绝不用于文字。",
+    "pt": "Onde termina uma barra Progress de duas cores, na ponta. Na maioria dos temas: o preenchimento da cor de destaque. Nunca palavras."
+  },
+  "Where a highlighted Progress bar (highlight: the one that stands out in a list) starts. Most themes: the accent's fill; Tokyo Neon a lighter violet. Never words.": {
+    "ja": "強調された Progress バー（highlight：リストの中で目立たせるもの）の始まりの色。ほとんどのテーマではアクセントの塗り、Tokyo Neon ではより明るいバイオレットです。言葉には使いません。",
+    "tr": "Vurgulanmış bir Progress çubuğunun (highlight: bir listede öne çıkan çubuk) başladığı yer. Çoğu temada: vurgu renginin dolgusu; Tokyo Neon'da daha açık bir mor. Asla sözcükler için değil.",
+    "ru": "Начало выделенной полосы Progress (highlight: та, что выделяется в списке). В большинстве тем — заливка акцентного цвета; в Tokyo Neon — более светлый фиолетовый. Никогда не для слов.",
+    "zh": "高亮的 Progress 条（highlight：列表中突出的那一条）开始处的颜色。多数主题：强调色的填充；Tokyo Neon 是更浅的紫罗兰色。绝不用于文字。",
+    "pt": "Onde começa uma barra Progress em destaque (highlight: a que se sobressai em uma lista). Na maioria dos temas: o preenchimento da cor de destaque; no Tokyo Neon, um violeta mais claro. Nunca palavras."
+  },
+  "Where a highlighted Progress bar ends. Most themes: the colour of syntax-tag; Tokyo Neon a hot pink. Never words.": {
+    "ja": "強調された Progress バーの終わりの色。ほとんどのテーマでは syntax-tag の色、Tokyo Neon ではホットピンクです。言葉には使いません。",
+    "tr": "Vurgulanmış bir Progress çubuğunun bittiği yer. Çoğu temada: syntax-tag'in rengi; Tokyo Neon'da canlı bir pembe. Asla sözcükler için değil.",
+    "ru": "Конец выделенной полосы Progress. В большинстве тем — цвет syntax-tag; в Tokyo Neon — ярко-розовый. Никогда не для слов.",
+    "zh": "高亮的 Progress 条结束处的颜色。多数主题：syntax-tag 的颜色；Tokyo Neon 是亮粉色。绝不用于文字。",
+    "pt": "Onde termina uma barra Progress em destaque. Na maioria dos temas: a cor de syntax-tag; no Tokyo Neon, um rosa-choque. Nunca palavras."
+  },
+  "Use Apollo White for the whole site": {
+    "ja": "サイト全体で Apollo White を使う",
+    "tr": "Tüm sitede Apollo White kullan",
+    "ru": "Использовать Apollo White на всём сайте",
+    "zh": "全站使用 Apollo White",
+    "pt": "Usar Apollo White no site inteiro"
+  },
+  "Apollo White editor preview": {
+    "ja": "Apollo White のエディタープレビュー",
+    "tr": "Apollo White düzenleyici önizlemesi",
+    "ru": "Предпросмотр редактора в теме Apollo White",
+    "zh": "Apollo White 编辑器预览",
+    "pt": "Prévia do editor em Apollo White"
+  },
+  "Use Dopamine for the whole site": {
+    "ja": "サイト全体で Dopamine を使う",
+    "tr": "Tüm sitede Dopamine kullan",
+    "ru": "Использовать Dopamine на всём сайте",
+    "zh": "全站使用 Dopamine",
+    "pt": "Usar Dopamine no site inteiro"
+  },
+  "Dopamine editor preview": {
+    "ja": "Dopamine のエディタープレビュー",
+    "tr": "Dopamine düzenleyici önizlemesi",
+    "ru": "Предпросмотр редактора в теме Dopamine",
+    "zh": "Dopamine 编辑器预览",
+    "pt": "Prévia do editor em Dopamine"
+  },
+  "Use Paper for the whole site": {
+    "ja": "サイト全体で Paper を使う",
+    "tr": "Tüm sitede Paper kullan",
+    "ru": "Использовать Paper на всём сайте",
+    "zh": "全站使用 Paper",
+    "pt": "Usar Paper no site inteiro"
+  },
+  "Paper editor preview": {
+    "ja": "Paper のエディタープレビュー",
+    "tr": "Paper düzenleyici önizlemesi",
+    "ru": "Предпросмотр редактора в теме Paper",
+    "zh": "Paper 编辑器预览",
+    "pt": "Prévia do editor em Paper"
+  },
+  "Use Newsprint for the whole site": {
+    "ja": "サイト全体で Newsprint を使う",
+    "tr": "Tüm sitede Newsprint kullan",
+    "ru": "Использовать Newsprint на всём сайте",
+    "zh": "全站使用 Newsprint",
+    "pt": "Usar Newsprint no site inteiro"
+  },
+  "Newsprint editor preview": {
+    "ja": "Newsprint のエディタープレビュー",
+    "tr": "Newsprint düzenleyici önizlemesi",
+    "ru": "Предпросмотр редактора в теме Newsprint",
+    "zh": "Newsprint 编辑器预览",
+    "pt": "Prévia do editor em Newsprint"
+  },
+  "Use Desktop 95 for the whole site": {
+    "ja": "サイト全体で Desktop 95 を使う",
+    "tr": "Tüm sitede Desktop 95 kullan",
+    "ru": "Использовать Desktop 95 на всём сайте",
+    "zh": "全站使用 Desktop 95",
+    "pt": "Usar Desktop 95 no site inteiro"
+  },
+  "Desktop 95 editor preview": {
+    "ja": "Desktop 95 のエディタープレビュー",
+    "tr": "Desktop 95 düzenleyici önizlemesi",
+    "ru": "Предпросмотр редактора в теме Desktop 95",
+    "zh": "Desktop 95 编辑器预览",
+    "pt": "Prévia do editor em Desktop 95"
+  },
+  "Use Tokyo Neon for the whole site": {
+    "ja": "サイト全体で Tokyo Neon を使う",
+    "tr": "Tüm sitede Tokyo Neon kullan",
+    "ru": "Использовать Tokyo Neon на всём сайте",
+    "zh": "全站使用 Tokyo Neon",
+    "pt": "Usar Tokyo Neon no site inteiro"
+  },
+  "Tokyo Neon editor preview": {
+    "ja": "Tokyo Neon のエディタープレビュー",
+    "tr": "Tokyo Neon düzenleyici önizlemesi",
+    "ru": "Предпросмотр редактора в теме Tokyo Neon",
+    "zh": "Tokyo Neon 编辑器预览",
+    "pt": "Prévia do editor em Tokyo Neon"
+  },
+  "Use Nether for the whole site": {
+    "ja": "サイト全体で Nether を使う",
+    "tr": "Tüm sitede Nether kullan",
+    "ru": "Использовать Nether на всём сайте",
+    "zh": "全站使用 Nether",
+    "pt": "Usar Nether no site inteiro"
+  },
+  "Nether editor preview": {
+    "ja": "Nether のエディタープレビュー",
+    "tr": "Nether düzenleyici önizlemesi",
+    "ru": "Предпросмотр редактора в теме Nether",
+    "zh": "Nether 编辑器预览",
+    "pt": "Prévia do editor em Nether"
+  },
+  "Use Nether Neon for the whole site": {
+    "ja": "サイト全体で Nether Neon を使う",
+    "tr": "Tüm sitede Nether Neon kullan",
+    "ru": "Использовать Nether Neon на всём сайте",
+    "zh": "全站使用 Nether Neon",
+    "pt": "Usar Nether Neon no site inteiro"
+  },
+  "Nether Neon editor preview": {
+    "ja": "Nether Neon のエディタープレビュー",
+    "tr": "Nether Neon düzenleyici önizlemesi",
+    "ru": "Предпросмотр редактора в теме Nether Neon",
+    "zh": "Nether Neon 编辑器预览",
+    "pt": "Prévia do editor em Nether Neon"
+  },
+  "Use Outworld for the whole site": {
+    "ja": "サイト全体で Outworld を使う",
+    "tr": "Tüm sitede Outworld kullan",
+    "ru": "Использовать Outworld на всём сайте",
+    "zh": "全站使用 Outworld",
+    "pt": "Usar Outworld no site inteiro"
+  },
+  "Outworld editor preview": {
+    "ja": "Outworld のエディタープレビュー",
+    "tr": "Outworld düzenleyici önizlemesi",
+    "ru": "Предпросмотр редактора в теме Outworld",
+    "zh": "Outworld 编辑器预览",
+    "pt": "Prévia do editor em Outworld"
+  },
+  "Use Arcane for the whole site": {
+    "ja": "サイト全体で Arcane を使う",
+    "tr": "Tüm sitede Arcane kullan",
+    "ru": "Использовать Arcane на всём сайте",
+    "zh": "全站使用 Arcane",
+    "pt": "Usar Arcane no site inteiro"
+  },
+  "Arcane editor preview": {
+    "ja": "Arcane のエディタープレビュー",
+    "tr": "Arcane düzenleyici önizlemesi",
+    "ru": "Предпросмотр редактора в теме Arcane",
+    "zh": "Arcane 编辑器预览",
+    "pt": "Prévia do editor em Arcane"
+  },
+  "Worked out, not picked: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, the lighter of <4>--nv-bg</4> and <5>--nv-surface</5>: the color a thing lifted off the page takes (an outline Button). And <6>--nv-shade</6> <7/> <8>#F0F2F5</8>, the darker of the two: where a card that fades ends (a Panel with <9>variant=\"gradient\"</9>).": {
+    "ja": "選んだ色ではなく、計算で求めた色です：<1>--nv-raised</1> <2/> <3>#FFFFFF</3> は、<4>--nv-bg</4> と <5>--nv-surface</5> のうち明るいほうで、ページから浮かせたもの（outline の Button）の色になります。そして <6>--nv-shade</6> <7/> <8>#F0F2F5</8> は、その 2 つのうち暗いほうで、フェードするカード（<9>variant=\"gradient\"</9> の Panel）の終わりの色です。",
+    "tr": "Seçilmedi, hesaplandı: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, <4>--nv-bg</4> ile <5>--nv-surface</5> renklerinden açık olanı: sayfadan yükseltilmiş bir şeyin aldığı renk (outline bir Button). Ve <6>--nv-shade</6> <7/> <8>#F0F2F5</8>, ikisinden koyu olanı: solarak biten bir kartın vardığı renk (<9>variant=\"gradient\"</9> olan bir Panel).",
+    "ru": "Вычислено, а не выбрано: <1>--nv-raised</1> <2/> <3>#FFFFFF</3> — более светлый из <4>--nv-bg</4> и <5>--nv-surface</5>: цвет того, что приподнято над страницей (Button с outline). И <6>--nv-shade</6> <7/> <8>#F0F2F5</8> — более тёмный из двух: цвет, которым заканчивается карточка с переходом (Panel с <9>variant=\"gradient\"</9>).",
+    "zh": "由计算得出，而非挑选：<1>--nv-raised</1> <2/> <3>#FFFFFF</3>，取 <4>--nv-bg</4> 和 <5>--nv-surface</5> 中较浅的一个：从页面上抬起的东西所用的颜色（outline 的 Button）。还有 <6>--nv-shade</6> <7/> <8>#F0F2F5</8>，取两者中较深的一个：渐隐卡片的终点颜色（带 <9>variant=\"gradient\"</9> 的 Panel）。",
+    "pt": "Calculado, não escolhido: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, a mais clara entre <4>--nv-bg</4> e <5>--nv-surface</5>: a cor que algo elevado da página assume (um Button outline). E <6>--nv-shade</6> <7/> <8>#F0F2F5</8>, a mais escura das duas: onde termina um cartão que esmaece (um Panel com <9>variant=\"gradient\"</9>)."
+  },
+  "Worked out, not picked: <1>--nv-raised</1> <2/> <3>#1C1230</3>, the lighter of <4>--nv-bg</4> and <5>--nv-surface</5>: the color a thing lifted off the page takes (an outline Button). And <6>--nv-shade</6> <7/> <8>#120B1F</8>, the darker of the two: where a card that fades ends (a Panel with <9>variant=\"gradient\"</9>).": {
+    "ja": "選んだ色ではなく、計算で求めた色です：<1>--nv-raised</1> <2/> <3>#1C1230</3> は、<4>--nv-bg</4> と <5>--nv-surface</5> のうち明るいほうで、ページから浮かせたもの（outline の Button）の色になります。そして <6>--nv-shade</6> <7/> <8>#120B1F</8> は、その 2 つのうち暗いほうで、フェードするカード（<9>variant=\"gradient\"</9> の Panel）の終わりの色です。",
+    "tr": "Seçilmedi, hesaplandı: <1>--nv-raised</1> <2/> <3>#1C1230</3>, <4>--nv-bg</4> ile <5>--nv-surface</5> renklerinden açık olanı: sayfadan yükseltilmiş bir şeyin aldığı renk (outline bir Button). Ve <6>--nv-shade</6> <7/> <8>#120B1F</8>, ikisinden koyu olanı: solarak biten bir kartın vardığı renk (<9>variant=\"gradient\"</9> olan bir Panel).",
+    "ru": "Вычислено, а не выбрано: <1>--nv-raised</1> <2/> <3>#1C1230</3> — более светлый из <4>--nv-bg</4> и <5>--nv-surface</5>: цвет того, что приподнято над страницей (Button с outline). И <6>--nv-shade</6> <7/> <8>#120B1F</8> — более тёмный из двух: цвет, которым заканчивается карточка с переходом (Panel с <9>variant=\"gradient\"</9>).",
+    "zh": "由计算得出，而非挑选：<1>--nv-raised</1> <2/> <3>#1C1230</3>，取 <4>--nv-bg</4> 和 <5>--nv-surface</5> 中较浅的一个：从页面上抬起的东西所用的颜色（outline 的 Button）。还有 <6>--nv-shade</6> <7/> <8>#120B1F</8>，取两者中较深的一个：渐隐卡片的终点颜色（带 <9>variant=\"gradient\"</9> 的 Panel）。",
+    "pt": "Calculado, não escolhido: <1>--nv-raised</1> <2/> <3>#1C1230</3>, a mais clara entre <4>--nv-bg</4> e <5>--nv-surface</5>: a cor que algo elevado da página assume (um Button outline). E <6>--nv-shade</6> <7/> <8>#120B1F</8>, a mais escura das duas: onde termina um cartão que esmaece (um Panel com <9>variant=\"gradient\"</9>)."
+  },
+  "Worked out, not picked: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, the lighter of <4>--nv-bg</4> and <5>--nv-surface</5>: the color a thing lifted off the page takes (an outline Button). And <6>--nv-shade</6> <7/> <8>#C0C0C0</8>, the darker of the two: where a card that fades ends (a Panel with <9>variant=\"gradient\"</9>).": {
+    "ja": "選んだ色ではなく、計算で求めた色です：<1>--nv-raised</1> <2/> <3>#FFFFFF</3> は、<4>--nv-bg</4> と <5>--nv-surface</5> のうち明るいほうで、ページから浮かせたもの（outline の Button）の色になります。そして <6>--nv-shade</6> <7/> <8>#C0C0C0</8> は、その 2 つのうち暗いほうで、フェードするカード（<9>variant=\"gradient\"</9> の Panel）の終わりの色です。",
+    "tr": "Seçilmedi, hesaplandı: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, <4>--nv-bg</4> ile <5>--nv-surface</5> renklerinden açık olanı: sayfadan yükseltilmiş bir şeyin aldığı renk (outline bir Button). Ve <6>--nv-shade</6> <7/> <8>#C0C0C0</8>, ikisinden koyu olanı: solarak biten bir kartın vardığı renk (<9>variant=\"gradient\"</9> olan bir Panel).",
+    "ru": "Вычислено, а не выбрано: <1>--nv-raised</1> <2/> <3>#FFFFFF</3> — более светлый из <4>--nv-bg</4> и <5>--nv-surface</5>: цвет того, что приподнято над страницей (Button с outline). И <6>--nv-shade</6> <7/> <8>#C0C0C0</8> — более тёмный из двух: цвет, которым заканчивается карточка с переходом (Panel с <9>variant=\"gradient\"</9>).",
+    "zh": "由计算得出，而非挑选：<1>--nv-raised</1> <2/> <3>#FFFFFF</3>，取 <4>--nv-bg</4> 和 <5>--nv-surface</5> 中较浅的一个：从页面上抬起的东西所用的颜色（outline 的 Button）。还有 <6>--nv-shade</6> <7/> <8>#C0C0C0</8>，取两者中较深的一个：渐隐卡片的终点颜色（带 <9>variant=\"gradient\"</9> 的 Panel）。",
+    "pt": "Calculado, não escolhido: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, a mais clara entre <4>--nv-bg</4> e <5>--nv-surface</5>: a cor que algo elevado da página assume (um Button outline). E <6>--nv-shade</6> <7/> <8>#C0C0C0</8>, a mais escura das duas: onde termina um cartão que esmaece (um Panel com <9>variant=\"gradient\"</9>)."
+  },
+  "Worked out, not picked: <1>--nv-raised</1> <2/> <3>#FFFCF7</3>, the lighter of <4>--nv-bg</4> and <5>--nv-surface</5>: the color a thing lifted off the page takes (an outline Button). And <6>--nv-shade</6> <7/> <8>#FFEFE4</8>, the darker of the two: where a card that fades ends (a Panel with <9>variant=\"gradient\"</9>).": {
+    "ja": "選んだ色ではなく、計算で求めた色です：<1>--nv-raised</1> <2/> <3>#FFFCF7</3> は、<4>--nv-bg</4> と <5>--nv-surface</5> のうち明るいほうで、ページから浮かせたもの（outline の Button）の色になります。そして <6>--nv-shade</6> <7/> <8>#FFEFE4</8> は、その 2 つのうち暗いほうで、フェードするカード（<9>variant=\"gradient\"</9> の Panel）の終わりの色です。",
+    "tr": "Seçilmedi, hesaplandı: <1>--nv-raised</1> <2/> <3>#FFFCF7</3>, <4>--nv-bg</4> ile <5>--nv-surface</5> renklerinden açık olanı: sayfadan yükseltilmiş bir şeyin aldığı renk (outline bir Button). Ve <6>--nv-shade</6> <7/> <8>#FFEFE4</8>, ikisinden koyu olanı: solarak biten bir kartın vardığı renk (<9>variant=\"gradient\"</9> olan bir Panel).",
+    "ru": "Вычислено, а не выбрано: <1>--nv-raised</1> <2/> <3>#FFFCF7</3> — более светлый из <4>--nv-bg</4> и <5>--nv-surface</5>: цвет того, что приподнято над страницей (Button с outline). И <6>--nv-shade</6> <7/> <8>#FFEFE4</8> — более тёмный из двух: цвет, которым заканчивается карточка с переходом (Panel с <9>variant=\"gradient\"</9>).",
+    "zh": "由计算得出，而非挑选：<1>--nv-raised</1> <2/> <3>#FFFCF7</3>，取 <4>--nv-bg</4> 和 <5>--nv-surface</5> 中较浅的一个：从页面上抬起的东西所用的颜色（outline 的 Button）。还有 <6>--nv-shade</6> <7/> <8>#FFEFE4</8>，取两者中较深的一个：渐隐卡片的终点颜色（带 <9>variant=\"gradient\"</9> 的 Panel）。",
+    "pt": "Calculado, não escolhido: <1>--nv-raised</1> <2/> <3>#FFFCF7</3>, a mais clara entre <4>--nv-bg</4> e <5>--nv-surface</5>: a cor que algo elevado da página assume (um Button outline). E <6>--nv-shade</6> <7/> <8>#FFEFE4</8>, a mais escura das duas: onde termina um cartão que esmaece (um Panel com <9>variant=\"gradient\"</9>)."
+  },
+  "Worked out, not picked: <1>--nv-raised</1> <2/> <3>#17181F</3>, the lighter of <4>--nv-bg</4> and <5>--nv-surface</5>: the color a thing lifted off the page takes (an outline Button). And <6>--nv-shade</6> <7/> <8>#0B0C10</8>, the darker of the two: where a card that fades ends (a Panel with <9>variant=\"gradient\"</9>).": {
+    "ja": "選んだ色ではなく、計算で求めた色です：<1>--nv-raised</1> <2/> <3>#17181F</3> は、<4>--nv-bg</4> と <5>--nv-surface</5> のうち明るいほうで、ページから浮かせたもの（outline の Button）の色になります。そして <6>--nv-shade</6> <7/> <8>#0B0C10</8> は、その 2 つのうち暗いほうで、フェードするカード（<9>variant=\"gradient\"</9> の Panel）の終わりの色です。",
+    "tr": "Seçilmedi, hesaplandı: <1>--nv-raised</1> <2/> <3>#17181F</3>, <4>--nv-bg</4> ile <5>--nv-surface</5> renklerinden açık olanı: sayfadan yükseltilmiş bir şeyin aldığı renk (outline bir Button). Ve <6>--nv-shade</6> <7/> <8>#0B0C10</8>, ikisinden koyu olanı: solarak biten bir kartın vardığı renk (<9>variant=\"gradient\"</9> olan bir Panel).",
+    "ru": "Вычислено, а не выбрано: <1>--nv-raised</1> <2/> <3>#17181F</3> — более светлый из <4>--nv-bg</4> и <5>--nv-surface</5>: цвет того, что приподнято над страницей (Button с outline). И <6>--nv-shade</6> <7/> <8>#0B0C10</8> — более тёмный из двух: цвет, которым заканчивается карточка с переходом (Panel с <9>variant=\"gradient\"</9>).",
+    "zh": "由计算得出，而非挑选：<1>--nv-raised</1> <2/> <3>#17181F</3>，取 <4>--nv-bg</4> 和 <5>--nv-surface</5> 中较浅的一个：从页面上抬起的东西所用的颜色（outline 的 Button）。还有 <6>--nv-shade</6> <7/> <8>#0B0C10</8>，取两者中较深的一个：渐隐卡片的终点颜色（带 <9>variant=\"gradient\"</9> 的 Panel）。",
+    "pt": "Calculado, não escolhido: <1>--nv-raised</1> <2/> <3>#17181F</3>, a mais clara entre <4>--nv-bg</4> e <5>--nv-surface</5>: a cor que algo elevado da página assume (um Button outline). E <6>--nv-shade</6> <7/> <8>#0B0C10</8>, a mais escura das duas: onde termina um cartão que esmaece (um Panel com <9>variant=\"gradient\"</9>)."
+  },
+  "Worked out, not picked: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, the lighter of <4>--nv-bg</4> and <5>--nv-surface</5>: the color a thing lifted off the page takes (an outline Button). And <6>--nv-shade</6> <7/> <8>#F3F2EE</8>, the darker of the two: where a card that fades ends (a Panel with <9>variant=\"gradient\"</9>).": {
+    "ja": "選んだ色ではなく、計算で求めた色です：<1>--nv-raised</1> <2/> <3>#FFFFFF</3> は、<4>--nv-bg</4> と <5>--nv-surface</5> のうち明るいほうで、ページから浮かせたもの（outline の Button）の色になります。そして <6>--nv-shade</6> <7/> <8>#F3F2EE</8> は、その 2 つのうち暗いほうで、フェードするカード（<9>variant=\"gradient\"</9> の Panel）の終わりの色です。",
+    "tr": "Seçilmedi, hesaplandı: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, <4>--nv-bg</4> ile <5>--nv-surface</5> renklerinden açık olanı: sayfadan yükseltilmiş bir şeyin aldığı renk (outline bir Button). Ve <6>--nv-shade</6> <7/> <8>#F3F2EE</8>, ikisinden koyu olanı: solarak biten bir kartın vardığı renk (<9>variant=\"gradient\"</9> olan bir Panel).",
+    "ru": "Вычислено, а не выбрано: <1>--nv-raised</1> <2/> <3>#FFFFFF</3> — более светлый из <4>--nv-bg</4> и <5>--nv-surface</5>: цвет того, что приподнято над страницей (Button с outline). И <6>--nv-shade</6> <7/> <8>#F3F2EE</8> — более тёмный из двух: цвет, которым заканчивается карточка с переходом (Panel с <9>variant=\"gradient\"</9>).",
+    "zh": "由计算得出，而非挑选：<1>--nv-raised</1> <2/> <3>#FFFFFF</3>，取 <4>--nv-bg</4> 和 <5>--nv-surface</5> 中较浅的一个：从页面上抬起的东西所用的颜色（outline 的 Button）。还有 <6>--nv-shade</6> <7/> <8>#F3F2EE</8>，取两者中较深的一个：渐隐卡片的终点颜色（带 <9>variant=\"gradient\"</9> 的 Panel）。",
+    "pt": "Calculado, não escolhido: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, a mais clara entre <4>--nv-bg</4> e <5>--nv-surface</5>: a cor que algo elevado da página assume (um Button outline). E <6>--nv-shade</6> <7/> <8>#F3F2EE</8>, a mais escura das duas: onde termina um cartão que esmaece (um Panel com <9>variant=\"gradient\"</9>)."
+  },
+  "Worked out, not picked: <1>--nv-raised</1> <2/> <3>#24172A</3>, the lighter of <4>--nv-bg</4> and <5>--nv-surface</5>: the color a thing lifted off the page takes (an outline Button). And <6>--nv-shade</6> <7/> <8>#1A1020</8>, the darker of the two: where a card that fades ends (a Panel with <9>variant=\"gradient\"</9>).": {
+    "ja": "選んだ色ではなく、計算で求めた色です：<1>--nv-raised</1> <2/> <3>#24172A</3> は、<4>--nv-bg</4> と <5>--nv-surface</5> のうち明るいほうで、ページから浮かせたもの（outline の Button）の色になります。そして <6>--nv-shade</6> <7/> <8>#1A1020</8> は、その 2 つのうち暗いほうで、フェードするカード（<9>variant=\"gradient\"</9> の Panel）の終わりの色です。",
+    "tr": "Seçilmedi, hesaplandı: <1>--nv-raised</1> <2/> <3>#24172A</3>, <4>--nv-bg</4> ile <5>--nv-surface</5> renklerinden açık olanı: sayfadan yükseltilmiş bir şeyin aldığı renk (outline bir Button). Ve <6>--nv-shade</6> <7/> <8>#1A1020</8>, ikisinden koyu olanı: solarak biten bir kartın vardığı renk (<9>variant=\"gradient\"</9> olan bir Panel).",
+    "ru": "Вычислено, а не выбрано: <1>--nv-raised</1> <2/> <3>#24172A</3> — более светлый из <4>--nv-bg</4> и <5>--nv-surface</5>: цвет того, что приподнято над страницей (Button с outline). И <6>--nv-shade</6> <7/> <8>#1A1020</8> — более тёмный из двух: цвет, которым заканчивается карточка с переходом (Panel с <9>variant=\"gradient\"</9>).",
+    "zh": "由计算得出，而非挑选：<1>--nv-raised</1> <2/> <3>#24172A</3>，取 <4>--nv-bg</4> 和 <5>--nv-surface</5> 中较浅的一个：从页面上抬起的东西所用的颜色（outline 的 Button）。还有 <6>--nv-shade</6> <7/> <8>#1A1020</8>，取两者中较深的一个：渐隐卡片的终点颜色（带 <9>variant=\"gradient\"</9> 的 Panel）。",
+    "pt": "Calculado, não escolhido: <1>--nv-raised</1> <2/> <3>#24172A</3>, a mais clara entre <4>--nv-bg</4> e <5>--nv-surface</5>: a cor que algo elevado da página assume (um Button outline). E <6>--nv-shade</6> <7/> <8>#1A1020</8>, a mais escura das duas: onde termina um cartão que esmaece (um Panel com <9>variant=\"gradient\"</9>)."
+  },
+  "Worked out, not picked: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, the lighter of <4>--nv-bg</4> and <5>--nv-surface</5>: the color a thing lifted off the page takes (an outline Button). And <6>--nv-shade</6> <7/> <8>#F7F4EF</8>, the darker of the two: where a card that fades ends (a Panel with <9>variant=\"gradient\"</9>).": {
+    "ja": "選んだ色ではなく、計算で求めた色です：<1>--nv-raised</1> <2/> <3>#FFFFFF</3> は、<4>--nv-bg</4> と <5>--nv-surface</5> のうち明るいほうで、ページから浮かせたもの（outline の Button）の色になります。そして <6>--nv-shade</6> <7/> <8>#F7F4EF</8> は、その 2 つのうち暗いほうで、フェードするカード（<9>variant=\"gradient\"</9> の Panel）の終わりの色です。",
+    "tr": "Seçilmedi, hesaplandı: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, <4>--nv-bg</4> ile <5>--nv-surface</5> renklerinden açık olanı: sayfadan yükseltilmiş bir şeyin aldığı renk (outline bir Button). Ve <6>--nv-shade</6> <7/> <8>#F7F4EF</8>, ikisinden koyu olanı: solarak biten bir kartın vardığı renk (<9>variant=\"gradient\"</9> olan bir Panel).",
+    "ru": "Вычислено, а не выбрано: <1>--nv-raised</1> <2/> <3>#FFFFFF</3> — более светлый из <4>--nv-bg</4> и <5>--nv-surface</5>: цвет того, что приподнято над страницей (Button с outline). И <6>--nv-shade</6> <7/> <8>#F7F4EF</8> — более тёмный из двух: цвет, которым заканчивается карточка с переходом (Panel с <9>variant=\"gradient\"</9>).",
+    "zh": "由计算得出，而非挑选：<1>--nv-raised</1> <2/> <3>#FFFFFF</3>，取 <4>--nv-bg</4> 和 <5>--nv-surface</5> 中较浅的一个：从页面上抬起的东西所用的颜色（outline 的 Button）。还有 <6>--nv-shade</6> <7/> <8>#F7F4EF</8>，取两者中较深的一个：渐隐卡片的终点颜色（带 <9>variant=\"gradient\"</9> 的 Panel）。",
+    "pt": "Calculado, não escolhido: <1>--nv-raised</1> <2/> <3>#FFFFFF</3>, a mais clara entre <4>--nv-bg</4> e <5>--nv-surface</5>: a cor que algo elevado da página assume (um Button outline). E <6>--nv-shade</6> <7/> <8>#F7F4EF</8>, a mais escura das duas: onde termina um cartão que esmaece (um Panel com <9>variant=\"gradient\"</9>)."
+  },
+  "Worked out, not picked: <1>--nv-raised</1> <2/> <3>#191B2E</3>, the lighter of <4>--nv-bg</4> and <5>--nv-surface</5>: the color a thing lifted off the page takes (an outline Button). And <6>--nv-shade</6> <7/> <8>#141625</8>, the darker of the two: where a card that fades ends (a Panel with <9>variant=\"gradient\"</9>).": {
+    "ja": "選んだ色ではなく、計算で求めた色です：<1>--nv-raised</1> <2/> <3>#191B2E</3> は、<4>--nv-bg</4> と <5>--nv-surface</5> のうち明るいほうで、ページから浮かせたもの（outline の Button）の色になります。そして <6>--nv-shade</6> <7/> <8>#141625</8> は、その 2 つのうち暗いほうで、フェードするカード（<9>variant=\"gradient\"</9> の Panel）の終わりの色です。",
+    "tr": "Seçilmedi, hesaplandı: <1>--nv-raised</1> <2/> <3>#191B2E</3>, <4>--nv-bg</4> ile <5>--nv-surface</5> renklerinden açık olanı: sayfadan yükseltilmiş bir şeyin aldığı renk (outline bir Button). Ve <6>--nv-shade</6> <7/> <8>#141625</8>, ikisinden koyu olanı: solarak biten bir kartın vardığı renk (<9>variant=\"gradient\"</9> olan bir Panel).",
+    "ru": "Вычислено, а не выбрано: <1>--nv-raised</1> <2/> <3>#191B2E</3> — более светлый из <4>--nv-bg</4> и <5>--nv-surface</5>: цвет того, что приподнято над страницей (Button с outline). И <6>--nv-shade</6> <7/> <8>#141625</8> — более тёмный из двух: цвет, которым заканчивается карточка с переходом (Panel с <9>variant=\"gradient\"</9>).",
+    "zh": "由计算得出，而非挑选：<1>--nv-raised</1> <2/> <3>#191B2E</3>，取 <4>--nv-bg</4> 和 <5>--nv-surface</5> 中较浅的一个：从页面上抬起的东西所用的颜色（outline 的 Button）。还有 <6>--nv-shade</6> <7/> <8>#141625</8>，取两者中较深的一个：渐隐卡片的终点颜色（带 <9>variant=\"gradient\"</9> 的 Panel）。",
+    "pt": "Calculado, não escolhido: <1>--nv-raised</1> <2/> <3>#191B2E</3>, a mais clara entre <4>--nv-bg</4> e <5>--nv-surface</5>: a cor que algo elevado da página assume (um Button outline). E <6>--nv-shade</6> <7/> <8>#141625</8>, a mais escura das duas: onde termina um cartão que esmaece (um Panel com <9>variant=\"gradient\"</9>)."
+  }
+}

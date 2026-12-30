@@ -17,7 +17,7 @@ const same = (a, b) => String(a || '').replace(/\s+/g, ' ').trim() === String(b 
 /** A component's .md as { title: the words under it } (code left out), as the docs split it. */
 function sectionsOf(markdown) {
   const out = {};
-  markdown.replace(/^<!-- lede: .+? -->[ \t]*\n?/m, '').split(/(^```[\s\S]*?^```[ \t]*$)/m).forEach((piece, i) => {
+  markdown.replace(/^<!-- lede: .+? -->[ \t]*\n?/m, '').replace(/^<!-- tagline: .+? -->[ \t]*\n?/m, '').split(/(^```[\s\S]*?^```[ \t]*$)/m).forEach((piece, i) => {
     if (i % 2) return;
     piece.split(/^(?=### )/m).forEach((block) => { const m = /^### (.+)\n?([\s\S]*)$/.exec(block); if (m) out[m[1].trim()] = m[2]; });
   });

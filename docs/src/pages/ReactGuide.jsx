@@ -1,6 +1,7 @@
 import React from 'react';
 import Example from '../examples/Example';
 import { href } from '../router';
+import T from '../i18n/T';
 import './Guides.scss';
 
 const INSTALL = `npm install @nurvus/ui
@@ -76,77 +77,77 @@ const PROPS = `<Button
 export default function ReactGuide() {
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">React</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title"><T>React</T></h1>
+      <p className="dx-lede"><T>
         Every NURVUS UI component is a React component: React 16.8 to 19, typed, styled and themed as soon as you
         import it. Want them without React? The same components, with the same props and markup, are in{' '}
         <a href={ href('Respawn') }>Respawn</a>.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Install</h2>
+      <h2 className="gd-h2"><T>Install</T></h2>
       <Example owner="Guide" code={ INSTALL } mode="static" lang="text" />
 
-      <h2 className="gd-h2">Render a Component</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Render a Component</T></h2>
+      <p className="gd-p"><T>
         Import what you need from <code>@nurvus/ui</code>. The styles come with the components: the first import adds
         the core CSS and the default theme (Apollo White) to the page, once. There is nothing else to set up. A
         production build keeps only the components you import:{' '}
         <a href={ href('Guides', 'Bundle size') }>Bundle Size</a>.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ FIRST } codeOpen />
 
-      <h2 className="gd-h2">Your State, Their Looks</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Your State, Their Looks</T></h2>
+      <p className="gd-p"><T>
         The components keep no app data of their own: you pass the value (<code>value</code>, <code>current</code>,{' '}
         <code>percent</code>) and they call you back when someone changes it (<code>onChange</code>,{' '}
         <code>onNavigate</code>, <code>onClick</code>). Keep it in <code>useState</code>, a store or the address bar.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ STATE } codeOpen />
 
-      <h2 className="gd-h2">Themes</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Themes</T></h2>
+      <p className="gd-p"><T>
         Apollo White needs nothing. For another theme, import its file and call <code>setTheme</code>. Every color in
         every component is a theme token, so the whole app changes at once.{' '}
         <a href={ href('Themes', 'Applying a theme') }>Applying a theme</a> covers the default, a theme menu, no flash
         on reload and nesting.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ THEMES } mode="static" />
 
-      <h2 className="gd-h2">TypeScript</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>TypeScript</T></h2>
+      <p className="gd-p"><T>
         Types ship with the package: each component&apos;s props (<code>ButtonProps</code>, <code>SelectProps</code>…)
         and the names it takes, like <code>IconName</code>, so an editor lists them and catches typos.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ TYPES } mode="static" />
 
-      <h2 className="gd-h2">What Every Component Takes</h2>
+      <h2 className="gd-h2"><T>What Every Component Takes</T></h2>
       <ul className="gd-list">
-        <li>
+        <li><T>
           <strong><code>className</code></strong>, put before the component&apos;s own classes, so your styles can
           build on them: <code>class=&quot;save-button button nurvus&quot;</code>.
-        </li>
-        <li>
+        </T></li>
+        <li><T>
           <strong>Any other attribute</strong> (<code>id</code>, <code>style</code>, <code>aria-*</code>,{' '}
           <code>data-*</code>, event handlers) goes on the component&apos;s outer element.
-        </li>
-        <li><strong>A ref</strong>: Button passes yours to its <code>&lt;button&gt;</code>.</li>
+        </T></li>
+        <li><T><strong>A ref</strong>: Button passes yours to its <code>&lt;button&gt;</code>.</T></li>
       </ul>
       <Example owner="Guide" code={ PROPS } mode="static" />
 
-      <h2 className="gd-h2">Versions</h2>
+      <h2 className="gd-h2"><T>Versions</T></h2>
       <ul className="gd-list">
-        <li><strong>React 16.8, 17, 18 and 19</strong>, tested on 16.14, 18.3 and 19.3.</li>
-        <li>Hooks inside, no class components to extend, nothing that needs a provider around your app.</li>
-        <li>
+        <li><T><strong>React 16.8, 17, 18 and 19</strong>, tested on 16.14, 18.3 and 19.3.</T></li>
+        <li><T>Hooks inside, no class components to extend, nothing that needs a provider around your app.</T></li>
+        <li><T>
           Server rendering (Next.js, Remix) isn&apos;t tested yet: see{' '}
           <a href={ href('Guides', 'Compatibility') }>Compatibility</a>.
-        </li>
+        </T></li>
       </ul>
 
-      <h2 className="gd-h2">Next</h2>
+      <h2 className="gd-h2"><T>Next</T></h2>
       <ul className="gd-list">
-        <li><a href={ href('Components') }>Components</a>: every component, live examples you can edit, and its props.</li>
-        <li><a href={ href('Foundations', 'Icons') }>Icons</a>, <a href={ href('Foundations', 'Spacing') }>Spacing</a> and <a href={ href('Foundations', 'Typography') }>Typography</a>: the parts they are made of.</li>
+        <li><T><a href={ href('Components') }>Components</a>: every component, live examples you can edit, and its props.</T></li>
+        <li><T><a href={ href('Foundations', 'Icons') }>Icons</a>, <a href={ href('Foundations', 'Spacing') }>Spacing</a> and <a href={ href('Foundations', 'Typography') }>Typography</a>: the parts they are made of.</T></li>
       </ul>
     </div>
   );

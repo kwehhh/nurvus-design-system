@@ -5,6 +5,8 @@ import { components } from 'virtual:nurvus-docs';
 import { href } from '../router';
 import { FRAMEWORKS, setFramework, useFramework } from '../framework';
 import MEASURED from '../components/MeasuredPages';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './SpacingSizes.scss';
 
@@ -267,6 +269,9 @@ export function measureAll(root, parts = PARTS) {
     const top = box && box.firstElementChild;
     if (!top) { out[p.id] = { missing: true }; return; }
     if (p.open && top.getAttribute('data-open') !== 'true') top.setAttribute('data-open', 'true');
+    // A Tooltip's bubble is fixed to the window and placed by the placer when it opens under a pointer, which a drawing
+    // made unseen never has: read where its own styles put it instead (the same distance, the placer's rule for it).
+    if (p.open && top.getAttribute('data-fixed') === 'true') top.removeAttribute('data-fixed');
     const at = (sel) => (!sel || sel === ':root' ? top : top.matches(sel) ? top : top.querySelector(sel));
     const el = at(p.pick);
     if (!el) { out[p.id] = { missing: true }; return; }
@@ -358,9 +363,9 @@ function Num({ part, what, marks }) {
   const data = { 'data-ss': `${part}:${what}`, 'data-ss-value': String(mark.value), 'data-ss-scale': mark.scale, 'data-ss-state': mark.state };
   if (mark.state === 'off') {
     const entry = OFF_SCALE.find((o) => o.id === mark.entry);
-    return <span className="ss-off" { ...data } data-ss-entry={ entry.id }>{ text }<span className="dx-sr-only"> (off the scale: { KIND[entry.kind].toLowerCase() })</span></span>;
+    return <span className="ss-off" { ...data } data-ss-entry={ entry.id }>{ text }<span className="dx-sr-only"> { tx(`(off the scale: ${KIND[entry.kind].toLowerCase()})`) }</span></span>;
   }
-  if (mark.state === 'unlisted') return <span className="ss-off ss-unlisted" { ...data }>{ text }<span className="ss-unlisted-note"> not listed</span></span>;
+  if (mark.state === 'unlisted') return <span className="ss-off ss-unlisted" { ...data }>{ text }<span className="ss-unlisted-note"> { tx('not listed') }</span></span>;
   return <span className={ mark.state === 'content' ? 'ss-content' : undefined } { ...data }>{ text }</span>;
 }
 
@@ -377,27 +382,28 @@ function Corners({ id, m, marks }) {
   const [tl, tr, br, bl] = m.corners;
   if (cornerSizes(m).length === 1) return <Num part={ id } what="corners" marks={ marks } />;
   const one = (value) => <Num part={ id } what={ `corners@${value}` } marks={ marks } />;
-  if (tl === tr && bl === br) return <>{ one(tl) } at the top, { one(bl) } at the foot</>;
+  if (tl === tr && bl === br) return <T>{ one(tl) } at the top, { one(bl) } at the foot</T>;
   return <>{ m.corners.map((c, i) => <React.Fragment key={ i }>{ i ? ' · ' : '' }{ one(c) }</React.Fragment>) }</>;
 }
 
 function PartsTable({ group, measured, marks }) {
   return (
     <div className="dx-prose ss-table">
-      <div className="dx-table-scroll" data-label={ group.title }>
+      <div className="dx-table-scroll" data-label={ tx(group.title) }>
         <table>
           <thead>
-            <tr><th scope="col">Part</th><th scope="col">Height</th><th scope="col">Padding</th><th scope="col">Gap</th><th scope="col">Corners</th><th scope="col">Set by</th></tr>
+            <tr><th scope="col">{ tx('Part') }</th><th scope="col">{ tx('Height') }</th><th scope="col">{ tx('Padding') }</th><th scope="col">{ tx('Gap') }</th><th scope="col">{ tx('Corners') }</th><th scope="col">{ tx('Set by') }</th></tr>
           </thead>
           <tbody>
             { group.parts.map((p) => {
               const m = measured[p.id];
               const missing = m && m.missing;
+              const from = typeof p.from === 'function' ? (m && !missing ? p.from(quoter(measured)) : null) : p.from;
               return (
                 <tr key={ p.id } data-ss-part={ p.id } data-ss-missing={ missing ? 'true' : undefined }>
-                  <th scope="row">{ p.name }</th>
+                  <th scope="row">{ tx(p.name) }</th>
                   { !m || missing ? (
-                    <td colSpan={ 4 } className={ missing ? 'ss-missing' : undefined }>{ missing ? 'Not measured: the part was not drawn' : '' }</td>
+                    <td colSpan={ 4 } className={ missing ? 'ss-missing' : undefined }>{ missing ? tx('Not measured: the part was not drawn') : '' }</td>
                   ) : (
                     <>
                       <td>{ p.height ? <Num part={ p.id } what="height" marks={ marks } /> : '—' }</td>
@@ -406,7 +412,7 @@ function PartsTable({ group, measured, marks }) {
                       <td className={ cornerSizes(m).length > 1 ? 'ss-corners-words' : undefined }><Corners id={ p.id } m={ m } marks={ marks } /></td>
                     </>
                   ) }
-                  <td className="ss-from">{ typeof p.from === 'function' ? (m && !missing ? p.from(quoter(measured)) : null) : p.from }</td>
+                  <td className="ss-from">{ from ? <T>{ from }</T> : from }</td>
                 </tr>
               );
             }) }
@@ -478,26 +484,26 @@ export default function SpacingSizes() {
 
   return (
     <div className="dx-page gd ss" data-ss-ready={ ready ? 'true' : undefined } data-ss-by={ framework }>
-      <h1 className="dx-page-title">Spacing and Sizes</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Spacing and Sizes') }</h1>
+      <p className="dx-lede"><T>
         Every component part&apos;s height, padding, gap and corners on one page, <strong>read from the components as
         this site draws them</strong> (as Anchor&apos;s and Sheet&apos;s Measured sections are), so the list can&apos;t
         drift from the CSS. A number off the scale is <span className="ss-off">marked</span>, with its reason.
-      </p>
+      </T></p>
       <ul className="ss-strip">
-        <li><b>{ PARTS.length }</b> parts of { owners } components</li>
-        <li><b>{ OFF_SCALE.length }</b> off the scale, each with its reason: { kinds('kept') } kept, { kinds('follows') } follow from other sizes, { kinds('open') } not written down yet</li>
-        <li><b>{ drawnMeasured.length }</b> of { components.length } component pages drawn measured ({ drawnMeasured.join(', ') })</li>
+        <li><T><b>{ PARTS.length }</b> parts of { owners } components</T></li>
+        <li><T><b>{ OFF_SCALE.length }</b> off the scale, each with its reason: { kinds('kept') } kept, { kinds('follows') } follow from other sizes, { kinds('open') } not written down yet</T></li>
+        <li><T><b>{ drawnMeasured.length }</b> of { components.length } component pages drawn measured ({ drawnMeasured.join(', ') })</T></li>
       </ul>
       { !server && (
         <div className="ss-drawn">
-          <span id="ss-drawn-by">Drawn and measured with</span>
+          <span id="ss-drawn-by"><T>Drawn and measured with</T></span>
           <UI.ButtonGroup role="group" aria-labelledby="ss-drawn-by">
             { FRAMEWORKS.map((f) => (
               <UI.Button key={ f.id } size="small" type={ framework === f.id ? 'primary' : 'secondary' } aria-pressed={ framework === f.id } onClick={ () => setFramework(f.id) }>{ f.name }</UI.Button>
             )) }
           </UI.ButtonGroup>
-          <span>The same markup, so the same numbers.</span>
+          <span><T>The same markup, so the same numbers.</T></span>
         </div>
       ) }
       { unlisted > 0 && (
@@ -507,8 +513,8 @@ export default function SpacingSizes() {
         <p className="ss-warn" role="status">Off the Scale, and Why lists what is no longer measured: { staleIds.map((id) => `${id} (${stale[id].join(', ')})`).join('; ') }.</p>
       ) }
 
-      <h2 className="gd-h2">One Row Up Close</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>One Row Up Close</T></h2>
+      <p className="gd-p"><T>
         One of <a href={ href('Components', 'Menu') }>Menu</a>&apos;s rows, drawn as it renders and every number read from
         the page, as on its own page: <span className="dx-measured-key">red</span> the space between two parts,{ ' ' }
         <span className="dx-measured-key" data-tone="size">purple</span> a part&apos;s size,{ ' ' }
@@ -516,54 +522,54 @@ export default function SpacingSizes() {
         <span className="dx-measured-key" data-tone="mark">blue</span> its corners. Every number is on the scale: 40 tall,
         12 round, 10 before the icon, 8 to the words, 12 after them, 4 between rows. The tables below hold every part this
         way, as numbers.
-      </p>
+      </T></p>
       { server ? <p className="gd-note">Measured in a browser: the drawing is on this page at design.nurvus.ai.</p> : MenuUpClose && <MenuUpClose /> }
 
       { GROUPS.map((g, i) => (
         <section key={ g.id } className="ss-group" data-ss-group={ g.id }>
-          <h2 className="gd-h2">{ g.title }</h2>
-          <p className="ss-scale">
+          <h2 className="gd-h2"><T>{ g.title }</T></h2>
+          <p className="ss-scale"><T>
             { i === 0
               ? <>Heights on the grid&apos;s half steps (multiples of 4); a control&apos;s is one of Button&apos;s, { CONTROL_HEIGHTS.join(', ') }.</>
               : <>Heights on the grid&apos;s half steps (multiples of 4); one in <span className="ss-content">grey</span> is its content&apos;s, not held to it; a dash, a box as tall as what is put in it.</> }
             { ' ' }Spacing: { SPACE.join(', ') }. Corners: square, { CORNERS.slice(1).join(', ') }, round.
-          </p>
+          </T></p>
           { server
             ? <p className="gd-note">Measured in a browser, from the components as drawn: the numbers are on this page at design.nurvus.ai.</p>
             : <PartsTable group={ g } measured={ measured } marks={ marks } /> }
         </section>
       )) }
 
-      <h2 className="gd-h2">On a Touch Screen</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>On a Touch Screen</T></h2>
+      <p className="gd-p"><T>
         What you tap reaches a finger. A medium or small Button, TextField&apos;s button and a Slider&apos;s row reach 44
         past themselves, invisibly, so they draw at their size. Menu&apos;s rows can&apos;t (the 4 between them is dead, on purpose), so they
         grow: a small row is 40 tall on a touch screen, a 24 line with 8 above and below, its words and corners as they
         are (so on a phone this page reads Menu&apos;s and Dropdown&apos;s rows at 40). The words in a field are 16px, or
         iPhone zooms in (<a href={ href('Foundations', 'Typography') }>Typography</a>). The rule: at
         least 40 to a finger.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Sizes That Fill a Row</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Sizes That Fill a Row</T></h2>
+      <p className="gd-p"><T>
         A tile in a wall of photos has no size of its own: as many fit as can at 72 or more, and they share what is left,
         so no row ends in a gap (<a href={ href('Components', 'Grid') }>Grid</a>, A Wall of Photos): in a desk&apos;s 736, 9
         at 74.7; on an iPhone&apos;s 332, 4 at 77. The row decides the size; 72 is only its floor, 9 of 8: the size
         FieldRun&apos;s run page had, so no photo gets smaller than it was, and well over the 44 a finger
         needs. The gap and the corners stay on the scale, 8.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Off the Scale, and Why</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Off the Scale, and Why</T></h2>
+      <p className="gd-p"><T>
         Every number above that is not on its scale, and why. <strong>Kept</strong>: {spacingLink} keeps it, and says
         why. <strong>Follows from other sizes</strong>: it is what the sizes around it add up to. <strong>Not written down
         yet</strong>: off the scale with no reason on record; it stays as it is until one is written down or it moves to
         the scale.
-      </p>
+      </T></p>
       <div className="dx-prose ss-table">
-        <div className="dx-table-scroll" data-label="Off the Scale, and Why">
+        <div className="dx-table-scroll" data-label={ tx('Off the Scale, and Why') }>
           <table>
-            <thead><tr><th scope="col">Where</th><th scope="col">Measured</th><th scope="col">Why</th></tr></thead>
+            <thead><tr><th scope="col">{ tx('Where') }</th><th scope="col">{ tx('Measured') }</th><th scope="col">{ tx('Why') }</th></tr></thead>
             <tbody>
               { OFF_SCALE.map((o) => {
                 // Each number it covers, as measured now (as listed before it is measured, or on the server).
@@ -575,9 +581,9 @@ export default function SpacingSizes() {
                 })).values()];
                 return (
                   <tr key={ o.id } data-ss-off={ o.id } data-ss-kind={ o.kind } data-ss-stale={ staleIds.includes(o.id) ? 'true' : undefined }>
-                    <th scope="row">{ o.where }</th>
-                    <td>{ shown.map((s, n) => <React.Fragment key={ s }>{ n ? ', ' : '' }<span className="ss-off ss-listed">{ s }</span></React.Fragment>) }{ staleIds.includes(o.id) && <span className="ss-unlisted-note"> no longer measured</span> }</td>
-                    <td><strong className="ss-kind">{ KIND[o.kind] }.</strong> { o.why(quoter(measured, LISTED)) }</td>
+                    <th scope="row">{ tx(o.where) }</th>
+                    <td>{ shown.map((s, n) => <React.Fragment key={ s }>{ n ? ', ' : '' }<span className="ss-off ss-listed">{ s }</span></React.Fragment>) }{ staleIds.includes(o.id) && <span className="ss-unlisted-note"> { tx('no longer measured') }</span> }</td>
+                    <td><T><strong className="ss-kind">{ KIND[o.kind] }.</strong> { o.why(quoter(measured, LISTED)) }</T></td>
                   </tr>
                 );
               }) }
@@ -586,7 +592,7 @@ export default function SpacingSizes() {
         </div>
       </div>
 
-      <p className="gd-p" data-ss-own="image-viewer-minimap">
+      <p className="gd-p" data-ss-own="image-viewer-minimap"><T>
         <strong>A size of its own: <a href={ href('Components', 'ImageViewer') }>ImageViewer</a>&apos;s minimap.</strong> Not
         measured above: it is drawn only over a zoomed photo. The whole photo is fitted in at most 128 by 192 (small, the
         default) or 192 by 288 (medium), past the spacing scale&apos;s 64 because it is the size of what it shows, not a space,
@@ -599,9 +605,9 @@ export default function SpacingSizes() {
         less the 4 between), the box round the part in view a 2 line with corners of 2. In ImageViewer&apos;s{ ' ' }
         <code>metrics.json</code>, which a React Native ImageViewer would copy: <code>@nurvus/native</code> has none yet. It is for big
         pictures: a quick way to scroll to the part wanted, and a reference point for where you are.
-      </p>
+      </T></p>
 
-      <p className="gd-p" data-ss-own="button-flush-icon">
+      <p className="gd-p" data-ss-own="button-flush-icon"><T>
         <strong>A size of its own: how far a flush <a href={ href('Components', 'Button') }>Close</a> hangs out.</strong> Not
         measured above: it is a place, not a space. A Sheet&apos;s and a Modal&apos;s Close is pulled out 14.17 at its end, so
         its drawn × ends on the content&apos;s edge, where the line under the head and the rows end: the eye lines up the
@@ -609,23 +615,23 @@ export default function SpacingSizes() {
         × drawing&apos;s own margin in that icon, 5 of the set&apos;s 24 grid (4.17). In Button&apos;s{ ' ' }
         <code>metrics.json</code> (<code>iconInk</code>), which <code>@nurvus/native</code> copies. In a window&apos;s 16 of
         padding the button&apos;s square then stands 1.83 from the window&apos;s edge, so its focus ring is drawn inside it.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">How It Measures</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>How It Measures</T></h2>
+      <p className="gd-p"><T>
         Each part above is drawn on this page by its component, unseen, with { server ? 'React or Respawn, as the reader picks' : by } (the switch at the top), then read with
         getBoundingClientRect and getComputedStyle once it has laid itself out and the fonts are in; a popup is read open.
         Nothing is typed, so a change to a component&apos;s CSS changes its row. The numbers are px at the browser&apos;s
         default text size: the tokens are rem, so at another size each is divided back to it. A number off its scale that
         Off the Scale, and Why does not list is marked <span className="ss-off ss-unlisted">not listed</span>, and the docs
         gate fails on it; so does an entry there that no longer matches what is measured.
-      </p>
-      <p className="gd-note">
+      </T></p>
+      <p className="gd-note"><T>
         Not listed: Icon and Kbd are sized in em, with the text around them (<a href={ href('Foundations', 'Typography') }>type
         is the exception</a>); Layout, Grid and Stack take their gaps from props on the scale. How a height is worked out
         from its line: <a href={ href('Foundations', 'Proportion') }>Proportion</a>. How corners nest, and when they
         don&apos;t: <a href={ href('Foundations', 'Corners') }>Corners</a>.
-      </p>
+      </T></p>
       { !server && <Source framework={ framework } onMeasure={ onMeasure } /> }
     </div>
   );

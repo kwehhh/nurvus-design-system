@@ -1,0 +1,311 @@
+{
+  "@page": "Guides/Compatibility",
+  "Framework": {
+    "ja": "フレームワーク",
+    "tr": "Çatı",
+    "ru": "Фреймворк",
+    "zh": "框架",
+    "pt": "Framework"
+  },
+  "Support": {
+    "ja": "対応",
+    "tr": "Destek",
+    "ru": "Поддержка",
+    "zh": "支持",
+    "pt": "Suporte"
+  },
+  "How": {
+    "ja": "使い方",
+    "tr": "Nasıl",
+    "ru": "Как",
+    "zh": "用法",
+    "pt": "Como"
+  },
+  "Notes": {
+    "ja": "備考",
+    "tr": "Notlar",
+    "ru": "Примечания",
+    "zh": "备注",
+    "pt": "Notas"
+  },
+  "Bundler": {
+    "ja": "バンドラー",
+    "tr": "Paketleyici",
+    "ru": "Сборщик",
+    "zh": "打包工具",
+    "pt": "Bundler"
+  },
+  "What NURVUS UI works with, before you install it: frameworks, browsers, bundlers and server rendering. The components come in two versions with the same props, <1>React</1> and <2>Respawn</2> (plain DOM, no React). The themes work everywhere.": {
+    "ja": "NURVUS UI が何と一緒に使えるかを、インストールする前に示します。フレームワーク、ブラウザー、バンドラー、サーバーレンダリングです。コンポーネントには同じ props を持つ 2 つの版、<1>React</1> と <2>Respawn</2>（素の DOM、React なし）があります。テーマはどこでも使えます。",
+    "tr": "NURVUS UI'ın nelerle çalıştığı, kurmadan önce: çatılar, tarayıcılar, paketleyiciler ve sunucu tarafında işleme. Bileşenler aynı prop'larla iki sürüm halinde gelir: <1>React</1> ve <2>Respawn</2> (yalın DOM, React yok). Temalar her yerde çalışır.",
+    "ru": "С чем работает NURVUS UI — до установки: фреймворки, браузеры, сборщики и серверный рендеринг. Компоненты есть в двух версиях с одинаковыми пропсами: <1>React</1> и <2>Respawn</2> (чистый DOM, без React). Темы работают везде.",
+    "zh": "安装之前先看 NURVUS UI 能与什么配合使用：框架、浏览器、打包工具和服务端渲染。组件有两个版本，props 相同：<1>React</1> 和 <2>Respawn</2>（纯 DOM，无需 React）。主题在任何地方都能用。",
+    "pt": "Com o que o NURVUS UI funciona, antes de você instalar: frameworks, navegadores, bundlers e renderização no servidor. Os componentes vêm em duas versões com as mesmas props, <1>React</1> e <2>Respawn</2> (DOM puro, sem React). Os temas funcionam em qualquer lugar."
+  },
+  "Frameworks": {
+    "ja": "フレームワーク",
+    "tr": "Çatılar",
+    "ru": "Фреймворки",
+    "zh": "框架",
+    "pt": "Frameworks"
+  },
+  "React 16.8, 17, 18, 19": {
+    "ja": "React 16.8, 17, 18, 19",
+    "tr": "React 16.8, 17, 18, 19",
+    "ru": "React 16.8, 17, 18, 19",
+    "zh": "React 16.8, 17, 18, 19",
+    "pt": "React 16.8, 17, 18, 19"
+  },
+  "Every component, with TypeScript types. Tested on React 16.14, 18.3 and 19.3.": {
+    "ja": "すべてのコンポーネントを、TypeScript の型付きで。React 16.14、18.3、19.3 でテストしています。",
+    "tr": "Her bileşen, TypeScript tipleriyle. React 16.14, 18.3 ve 19.3 üzerinde test edildi.",
+    "ru": "Все компоненты, с типами TypeScript. Протестировано на React 16.14, 18.3 и 19.3.",
+    "zh": "所有组件，带 TypeScript 类型。在 React 16.14、18.3 和 19.3 上测试过。",
+    "pt": "Todos os componentes, com tipos TypeScript. Testado em React 16.14, 18.3 e 19.3."
+  },
+  "Respawn": {
+    "ja": "Respawn",
+    "tr": "Respawn",
+    "ru": "Respawn",
+    "zh": "Respawn",
+    "pt": "Respawn"
+  },
+  "Every component as plain DOM, same props and markup as React. No React needed.": {
+    "ja": "すべてのコンポーネントを素の DOM として。props とマークアップは React と同じです。React は不要です。",
+    "tr": "Her bileşen yalın DOM olarak; prop'lar ve işaretleme React'tekiyle aynı. React gerekmez.",
+    "ru": "Все компоненты как чистый DOM, с теми же пропсами и разметкой, что и в React. React не нужен.",
+    "zh": "所有组件都以纯 DOM 提供，props 和标记与 React 相同。不需要 React。",
+    "pt": "Todos os componentes como DOM puro, com as mesmas props e marcação do React. Não precisa de React."
+  },
+  "No framework (plain HTML and JavaScript)": {
+    "ja": "フレームワークなし（素の HTML と JavaScript）",
+    "tr": "Çatı yok (yalın HTML ve JavaScript)",
+    "ru": "Без фреймворка (чистые HTML и JavaScript)",
+    "zh": "不用框架（纯 HTML 和 JavaScript）",
+    "pt": "Sem framework (HTML e JavaScript puros)"
+  },
+  "The Respawn build works on any page: window.nurvusRespawn has every component.": {
+    "ja": "Respawn ビルドはどのページでも動きます。window.nurvusRespawn にすべてのコンポーネントがあります。",
+    "tr": "Respawn derlemesi her sayfada çalışır: window.nurvusRespawn içinde her bileşen vardır.",
+    "ru": "Сборка Respawn работает на любой странице: в window.nurvusRespawn есть все компоненты.",
+    "zh": "Respawn 构建可在任何页面上使用：window.nurvusRespawn 里有所有组件。",
+    "pt": "O build do Respawn funciona em qualquer página: window.nurvusRespawn tem todos os componentes."
+  },
+  "TypeScript": {
+    "ja": "TypeScript",
+    "tr": "TypeScript",
+    "ru": "TypeScript",
+    "zh": "TypeScript",
+    "pt": "TypeScript"
+  },
+  "Types ship with the package, for both React and Respawn.": {
+    "ja": "型はパッケージに同梱されており、React と Respawn の両方に対応しています。",
+    "tr": "Tipler paketle birlikte gelir; hem React hem Respawn için.",
+    "ru": "Типы поставляются вместе с пакетом — и для React, и для Respawn.",
+    "zh": "类型随包一起发布，React 和 Respawn 都有。",
+    "pt": "Os tipos vêm com o pacote, tanto para React quanto para Respawn."
+  },
+  "Vue, Svelte, Angular, Solid and others": {
+    "ja": "Vue、Svelte、Angular、Solid など",
+    "tr": "Vue, Svelte, Angular, Solid ve diğerleri",
+    "ru": "Vue, Svelte, Angular, Solid и другие",
+    "zh": "Vue、Svelte、Angular、Solid 等",
+    "pt": "Vue, Svelte, Angular, Solid e outros"
+  },
+  "The themes, the CSS and the theme API (@nurvus/ui/theme). No components wrapped for these frameworks yet; the Respawn elements can be mounted by hand.": {
+    "ja": "テーマ、CSS、テーマ API（@nurvus/ui/theme）。これらのフレームワーク向けにラップしたコンポーネントはまだありません。Respawn の要素は手動でマウントできます。",
+    "tr": "Temalar, CSS ve tema API'si (@nurvus/ui/theme). Bu çatılar için sarmalanmış bileşen henüz yok; Respawn öğeleri elle bağlanabilir.",
+    "ru": "Темы, CSS и API тем (@nurvus/ui/theme). Обёрток компонентов для этих фреймворков пока нет; элементы Respawn можно монтировать вручную.",
+    "zh": "主题、CSS 和主题 API（@nurvus/ui/theme）。目前还没有为这些框架封装的组件；Respawn 元素可以手动挂载。",
+    "pt": "Os temas, o CSS e a API de temas (@nurvus/ui/theme). Ainda não há componentes encapsulados para esses frameworks; os elementos do Respawn podem ser montados à mão."
+  },
+  "React Native (iPhone, Android)": {
+    "ja": "React Native（iPhone、Android）",
+    "tr": "React Native (iPhone, Android)",
+    "ru": "React Native (iPhone, Android)",
+    "zh": "React Native（iPhone、Android）",
+    "pt": "React Native (iPhone, Android)"
+  },
+  "The same parts, props, themes and sizes, drawn with React Native views; not every part yet (Get Started › React Native). Design tools take the theme colors as data: @nurvus/ui/themes/<id>.json.": {
+    "ja": "同じパーツ、props、テーマ、サイズを React Native のビューで描画します。まだすべてのパーツがあるわけではありません（はじめに › React Native）。デザインツールはテーマの色をデータとして受け取れます：@nurvus/ui/themes/<id>.json。",
+    "tr": "Aynı parçalar, prop'lar, temalar ve boyutlar, React Native görünümleriyle çizilir; henüz her parça yok (Başlangıç › React Native). Tasarım araçları tema renklerini veri olarak alır: @nurvus/ui/themes/<id>.json.",
+    "ru": "Те же компоненты, пропсы, темы и размеры, нарисованные представлениями React Native; пока не все компоненты (Начало работы › React Native). Инструменты дизайна получают цвета тем как данные: @nurvus/ui/themes/<id>.json.",
+    "zh": "同样的部件、props、主题和尺寸，用 React Native 视图绘制；目前还不是所有部件都有（快速开始 › React Native）。设计工具可以把主题颜色作为数据使用：@nurvus/ui/themes/<id>.json。",
+    "pt": "As mesmas partes, props, temas e tamanhos, desenhados com views do React Native; ainda não todas as partes (Primeiros Passos › React Native). Ferramentas de design recebem as cores dos temas como dados: @nurvus/ui/themes/<id>.json."
+  },
+  "Full": {
+    "ja": "完全対応",
+    "tr": "Tam",
+    "ru": "Полная",
+    "zh": "完整",
+    "pt": "Completo"
+  },
+  "Themes and styles": {
+    "ja": "テーマとスタイル",
+    "tr": "Temalar ve stiller",
+    "ru": "Темы и стили",
+    "zh": "主题和样式",
+    "pt": "Temas e estilos"
+  },
+  "Its own package": {
+    "ja": "専用パッケージ",
+    "tr": "Kendi paketi",
+    "ru": "Отдельный пакет",
+    "zh": "独立的包",
+    "pt": "Pacote próprio"
+  },
+  "Browsers": {
+    "ja": "ブラウザー",
+    "tr": "Tarayıcılar",
+    "ru": "Браузеры",
+    "zh": "浏览器",
+    "pt": "Navegadores"
+  },
+  "Current Chrome and Edge (111 and newer), Safari (16.2 and newer) and Firefox (113 and newer). The CSS uses <1>color-mix()</1> and <2>:where()</2>, which older browsers don't have.": {
+    "ja": "現行の Chrome と Edge（111 以降）、Safari（16.2 以降）、Firefox（113 以降）。CSS は <1>color-mix()</1> と <2>:where()</2> を使っており、古いブラウザーにはこれらがありません。",
+    "tr": "Güncel Chrome ve Edge (111 ve sonrası), Safari (16.2 ve sonrası) ve Firefox (113 ve sonrası). CSS, eski tarayıcılarda bulunmayan <1>color-mix()</1> ve <2>:where()</2> kullanır.",
+    "ru": "Актуальные Chrome и Edge (111 и новее), Safari (16.2 и новее) и Firefox (113 и новее). В CSS используются <1>color-mix()</1> и <2>:where()</2>, которых нет в старых браузерах.",
+    "zh": "当前的 Chrome 和 Edge（111 及更新版本）、Safari（16.2 及更新版本）和 Firefox（113 及更新版本）。CSS 用到了 <1>color-mix()</1> 和 <2>:where()</2>，旧浏览器没有这些。",
+    "pt": "Chrome e Edge atuais (111 e mais recentes), Safari (16.2 e mais recentes) e Firefox (113 e mais recentes). O CSS usa <1>color-mix()</1> e <2>:where()</2>, que navegadores mais antigos não têm."
+  },
+  "Bundlers": {
+    "ja": "バンドラー",
+    "tr": "Paketleyiciler",
+    "ru": "Сборщики",
+    "zh": "打包工具",
+    "pt": "Bundlers"
+  },
+  "What a production build of your app downloads of NURVUS. Why, and how much it saves: <1>Bundle Size</1>.": {
+    "ja": "アプリの本番ビルドが NURVUS のうち何をダウンロードするか。その理由と、どれだけ節約できるかは<1>バンドルサイズ</1>をご覧ください。",
+    "tr": "Uygulamanızın üretim derlemesinin NURVUS'tan neleri indirdiği. Nedeni ve ne kadar kazandırdığı: <1>Paket Boyutu</1>.",
+    "ru": "Что из NURVUS загружает продакшен-сборка вашего приложения. Почему и сколько это экономит: <1>Размер бандла</1>.",
+    "zh": "你的应用的生产构建会下载 NURVUS 的哪些部分。原因以及能省多少：<1>包体积</1>。",
+    "pt": "O que um build de produção do seu app baixa do NURVUS. Por quê, e quanto isso economiza: <1>Tamanho do Pacote</1>."
+  },
+  "Vite, webpack 5": {
+    "ja": "Vite, webpack 5",
+    "tr": "Vite, webpack 5",
+    "ru": "Vite, webpack 5",
+    "zh": "Vite、webpack 5",
+    "pt": "Vite, webpack 5"
+  },
+  "Your app downloads only the parts it imports, with nothing to turn on. Tested on every change to NURVUS.": {
+    "ja": "アプリは、インポートしたパーツだけをダウンロードします。有効にする設定はありません。NURVUS への変更のたびにテストしています。",
+    "tr": "Uygulamanız yalnızca içe aktardığı parçaları indirir; açılacak bir ayar yoktur. NURVUS'taki her değişiklikte test edilir.",
+    "ru": "Ваше приложение загружает только те компоненты, которые импортирует, и включать ничего не нужно. Тестируется при каждом изменении NURVUS.",
+    "zh": "你的应用只下载它导入的部件，不需要开启任何设置。NURVUS 的每次改动都会测试。",
+    "pt": "Seu app baixa apenas as partes que importa, sem nada para ativar. Testado a cada mudança no NURVUS."
+  },
+  "esbuild": {
+    "ja": "esbuild",
+    "tr": "esbuild",
+    "ru": "esbuild",
+    "zh": "esbuild",
+    "pt": "esbuild"
+  },
+  "The script holds only what you import; the styles of every part come along.": {
+    "ja": "スクリプトにはインポートしたものだけが入りますが、すべてのパーツのスタイルが一緒に付いてきます。",
+    "tr": "Betik yalnızca içe aktardıklarınızı içerir; her parçanın stilleri ise birlikte gelir.",
+    "ru": "В скрипте только то, что вы импортируете; стили всех компонентов идут вместе с ним.",
+    "zh": "脚本只包含你导入的内容；所有部件的样式会一并带上。",
+    "pt": "O script contém só o que você importa; os estilos de todas as partes vêm junto."
+  },
+  "Rollup, Parcel 2 and others": {
+    "ja": "Rollup、Parcel 2 など",
+    "tr": "Rollup, Parcel 2 ve diğerleri",
+    "ru": "Rollup, Parcel 2 и другие",
+    "zh": "Rollup、Parcel 2 等",
+    "pt": "Rollup, Parcel 2 e outros"
+  },
+  "Not tested yet.": {
+    "ja": "まだテストしていません。",
+    "tr": "Henüz test edilmedi.",
+    "ru": "Пока не протестировано.",
+    "zh": "尚未测试。",
+    "pt": "Ainda não testado."
+  },
+  "require('@nurvus/ui'), webpack 4, a <script> tag": {
+    "ja": "require('@nurvus/ui')、webpack 4、<script> タグ",
+    "tr": "require('@nurvus/ui'), webpack 4, bir <script> etiketi",
+    "ru": "require('@nurvus/ui'), webpack 4, тег <script>",
+    "zh": "require('@nurvus/ui')、webpack 4、<script> 标签",
+    "pt": "require('@nurvus/ui'), webpack 4, uma tag <script>"
+  },
+  "The one file, with every part.": {
+    "ja": "すべてのパーツが入った 1 つのファイルです。",
+    "tr": "Her parçayı içeren tek dosya.",
+    "ru": "Один файл со всеми компонентами.",
+    "zh": "包含所有部件的那一个文件。",
+    "pt": "O arquivo único, com todas as partes."
+  },
+  "Only what you import": {
+    "ja": "インポートしたものだけ",
+    "tr": "Yalnızca içe aktardıklarınız",
+    "ru": "Только то, что импортируете",
+    "zh": "只含你导入的内容",
+    "pt": "Só o que você importa"
+  },
+  "Script only": {
+    "ja": "スクリプトのみ",
+    "tr": "Yalnızca betik",
+    "ru": "Только скрипт",
+    "zh": "仅脚本",
+    "pt": "Só o script"
+  },
+  "Not tested": {
+    "ja": "未テスト",
+    "tr": "Test edilmedi",
+    "ru": "Не протестировано",
+    "zh": "未测试",
+    "pt": "Não testado"
+  },
+  "Everything": {
+    "ja": "すべて",
+    "tr": "Her şey",
+    "ru": "Всё",
+    "zh": "全部",
+    "pt": "Tudo"
+  },
+  "Server Rendering": {
+    "ja": "サーバーレンダリング",
+    "tr": "Sunucu Tarafında İşleme",
+    "ru": "Серверный рендеринг",
+    "zh": "服务端渲染",
+    "pt": "Renderização no Servidor"
+  },
+  "Next.js, Remix and other server rendering aren't tested yet. On the server the package skips its browser-only theme restore, and Node, Vitest and Jest get the one file (<1>dist/index.js</1>), which needs no bundler.": {
+    "ja": "Next.js、Remix、そのほかのサーバーレンダリングはまだテストしていません。サーバー上では、パッケージはブラウザー専用のテーマ復元を行わず、Node、Vitest、Jest には 1 つのファイル（<1>dist/index.js</1>）が渡されます。これにはバンドラーが要りません。",
+    "tr": "Next.js, Remix ve diğer sunucu tarafında işleme yöntemleri henüz test edilmedi. Sunucuda paket, yalnızca tarayıcıya özgü tema geri yüklemesini atlar; Node, Vitest ve Jest ise paketleyici gerektirmeyen tek dosyayı (<1>dist/index.js</1>) alır.",
+    "ru": "Next.js, Remix и другой серверный рендеринг пока не протестированы. На сервере пакет пропускает восстановление темы, которое работает только в браузере, а Node, Vitest и Jest получают один файл (<1>dist/index.js</1>), которому не нужен сборщик.",
+    "zh": "Next.js、Remix 和其他服务端渲染尚未测试。在服务端，包会跳过仅限浏览器的主题恢复，Node、Vitest 和 Jest 拿到的是那一个文件（<1>dist/index.js</1>），它不需要打包工具。",
+    "pt": "Next.js, Remix e outras formas de renderização no servidor ainda não foram testadas. No servidor o pacote pula a restauração de tema que só existe no navegador, e Node, Vitest e Jest recebem o arquivo único (<1>dist/index.js</1>), que não precisa de bundler."
+  },
+  "What You Install": {
+    "ja": "インストールされるもの",
+    "tr": "Neler Kurulur",
+    "ru": "Что вы устанавливаете",
+    "zh": "你会安装什么",
+    "pt": "O Que Você Instala"
+  },
+  "<1>React apps:</1> React and React DOM are peer dependencies (you bring your own, 16.8 to 19). The package's other dependencies are <2>classnames</2> and the two fonts below.": {
+    "ja": "<1>React アプリ：</1>React と React DOM は peer dependency です（16.8 から 19 のものを自分で用意します）。パッケージのそのほかの依存関係は、<2>classnames</2> と下記の 2 つのフォントです。",
+    "tr": "<1>React uygulamaları:</1> React ve React DOM eş bağımlılıklardır (kendinizinkini getirirsiniz, 16.8 - 19). Paketin diğer bağımlılıkları <2>classnames</2> ve aşağıdaki iki yazı tipidir.",
+    "ru": "<1>Приложения на React:</1> React и React DOM — peer-зависимости (вы подключаете свои, с 16.8 по 19). Остальные зависимости пакета — <2>classnames</2> и два шрифта ниже.",
+    "zh": "<1>React 应用：</1>React 和 React DOM 是对等依赖（自备，16.8 到 19）。包的其他依赖是 <2>classnames</2> 和下面的两种字体。",
+    "pt": "<1>Apps React:</1> React e React DOM são peer dependencies (você traz os seus, 16.8 a 19). As outras dependências do pacote são <2>classnames</2> e as duas fontes abaixo."
+  },
+  "<1>Everyone else:</1> nothing else. The Respawn build and the CSS import nothing (the fonts come only with <2>fonts.css</2>).": {
+    "ja": "<1>それ以外の場合：</1>ほかには何もありません。Respawn ビルドと CSS は何もインポートしません（フォントは <2>fonts.css</2> を使うときだけ付いてきます）。",
+    "tr": "<1>Diğer herkes:</1> başka hiçbir şey. Respawn derlemesi ve CSS hiçbir şey içe aktarmaz (yazı tipleri yalnızca <2>fonts.css</2> ile gelir).",
+    "ru": "<1>Все остальные:</1> больше ничего. Сборка Respawn и CSS ничего не импортируют (шрифты приходят только с <2>fonts.css</2>).",
+    "zh": "<1>其他所有人：</1>不需要别的。Respawn 构建和 CSS 不导入任何东西（字体只随 <2>fonts.css</2> 一起来）。",
+    "pt": "<1>Todos os demais:</1> nada mais. O build do Respawn e o CSS não importam nada (as fontes só vêm com <2>fonts.css</2>)."
+  },
+  "<1>Fonts:</1> <2>import '@nurvus/ui/fonts.css';</2> loads Inter (one variable file, every weight) and JetBrains Mono from <3>@fontsource-variable/inter</3> and <4>@fontsource/jetbrains-mono</4>, which it installs. Without that import the system font is used.": {
+    "ja": "<1>フォント：</1><2>import '@nurvus/ui/fonts.css';</2> は、Inter（1 つの可変フォントファイルですべてのウェイト）と JetBrains Mono を <3>@fontsource-variable/inter</3> と <4>@fontsource/jetbrains-mono</4> から読み込みます。この 2 つはパッケージがインストールします。このインポートがなければ、システムフォントが使われます。",
+    "tr": "<1>Yazı tipleri:</1> <2>import '@nurvus/ui/fonts.css';</2>, Inter'i (tek değişken dosya, her ağırlık) ve JetBrains Mono'yu, paketin kurduğu <3>@fontsource-variable/inter</3> ve <4>@fontsource/jetbrains-mono</4> içinden yükler. Bu içe aktarma olmadan sistem yazı tipi kullanılır.",
+    "ru": "<1>Шрифты:</1> <2>import '@nurvus/ui/fonts.css';</2> загружает Inter (один вариативный файл, все начертания) и JetBrains Mono из <3>@fontsource-variable/inter</3> и <4>@fontsource/jetbrains-mono</4>, которые пакет устанавливает сам. Без этого импорта используется системный шрифт.",
+    "zh": "<1>字体：</1><2>import '@nurvus/ui/fonts.css';</2> 会从 <3>@fontsource-variable/inter</3> 和 <4>@fontsource/jetbrains-mono</4> 加载 Inter（一个可变字体文件，包含所有字重）和 JetBrains Mono，这两个包会由它一并安装。没有这句导入，就使用系统字体。",
+    "pt": "<1>Fontes:</1> <2>import '@nurvus/ui/fonts.css';</2> carrega a Inter (um arquivo variável, todos os pesos) e a JetBrains Mono de <3>@fontsource-variable/inter</3> e <4>@fontsource/jetbrains-mono</4>, que o pacote instala. Sem essa importação, a fonte do sistema é usada."
+  }
+}

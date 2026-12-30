@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button, Callout, Checkbox, EmptyState, Panel, SegmentedControl, Tag, Text, TextField, Timeline } from '@nurvus/ui';
 import { href } from '../router';
+import T, { tx } from '../i18n/T';
 // How often each step is used in the components' own styles: written by tools/spacing-use.mjs, never typed.
 import spacingUse from './spacingUse.json';
 import './SpacingMusic.scss';
@@ -25,7 +26,7 @@ export function Fretboard() {
       <div className="sm-neck-strings" aria-hidden="true">
         { STEP_KINDS.map((k) => (
           <div key={ k.id } className="sm-string" data-step-kind={ k.id }>
-            <span className="sm-string-name">{ k.name }<span className="sm-string-px">{ k.px }px</span></span>
+            <span className="sm-string-name">{ tx(k.name) }<span className="sm-string-px">{ k.px }px</span></span>
             <span className="sm-frets">
               { Array.from({ length: k.n }, (_, i) => <span key={ i } className="sm-fret" style={ { width: `calc(var(--space--${k.px}) * 4)` } } />) }
             </span>
@@ -40,9 +41,9 @@ export function Fretboard() {
       </div>
       <figcaption>
         <ul className="sm-kinds">
-          { STEP_KINDS.map((k) => <li key={ k.id }><strong>{ k.name }, { k.px }px.</strong> { k.says }</li>) }
+          { STEP_KINDS.map((k) => <li key={ k.id }><T><strong>{ k.name }, { k.px }px.</strong> { k.says }</T></li>) }
         </ul>
-        <span className="sm-small">One neck, 64px long, drawn at four times its size. Two quarter steps make a half step; two half steps make a full step.</span>
+        <span className="sm-small"><T>One neck, 64px long, drawn at four times its size. Two quarter steps make a half step; two half steps make a full step.</T></span>
       </figcaption>
     </figure>
   );
@@ -61,7 +62,7 @@ export function Keyboard() {
           <span key={ n } className="sm-key" data-root={ n === 8 ? '' : undefined }>
             <span className="sm-key-bar" style={ { width: `var(--space--${n})` } } />
             <span className="sm-key-num">{ n }</span>
-            <span className="sm-key-note">{ n === 8 ? 'root' : n === 4 ? 'half' : `× ${n / 8}` }</span>
+            <span className="sm-key-note">{ n === 8 ? tx('root') : n === 4 ? tx('half') : `× ${n / 8}` }</span>
             { FIFTHS[i] ? (
               <span className="sm-key-black">
                 <span className="sm-key-num">{ FIFTHS[i] }</span>
@@ -72,9 +73,9 @@ export function Keyboard() {
       </div>
       <figcaption>
         <ul className="sm-kinds">
-          <li><strong>An octave doubles.</strong> In music, a note an octave up has twice the frequency. Here the white keys double: 4, 8, 16, 32, 64. They are the steps of Spacing by Relationship, where each step out is twice the one before, so a group always reads apart from what is inside it.</li>
-          <li><strong>A fifth is one and a half.</strong> A fifth is a ratio of 3 to 2. The black keys are the white key before them × 1.5: 12, 24, 48. They are the in-between steps, for when doubling is too big a jump.</li>
-          <li><strong>The scale stops at 64.</strong> One more octave is 128, and by then you are sizing a column or a picture, not a gap: that is a width, and widths are not on this scale.</li>
+          <li><T><strong>An octave doubles.</strong> In music, a note an octave up has twice the frequency. Here the white keys double: 4, 8, 16, 32, 64. They are the steps of Spacing by Relationship, where each step out is twice the one before, so a group always reads apart from what is inside it.</T></li>
+          <li><T><strong>A fifth is one and a half.</strong> A fifth is a ratio of 3 to 2. The black keys are the white key before them × 1.5: 12, 24, 48. They are the in-between steps, for when doubling is too big a jump.</T></li>
+          <li><T><strong>The scale stops at 64.</strong> One more octave is 128, and by then you are sizing a column or a picture, not a gap: that is a width, and widths are not on this scale.</T></li>
         </ul>
       </figcaption>
     </figure>
@@ -100,12 +101,12 @@ export function MostPlayed() {
           </li>
         )) }
       </ol>
-      <figcaption>
+      <figcaption><T>
         A pentatonic scale is five notes that sound right together almost anywhere. Spacing has five too:{' '}
         <strong>{ [...five].sort((a, b) => a - b).join(', ') }</strong> are { share }% of every spacing step written in
         NURVUS&apos;s own component styles ({ total } in all, counted from the source on each build). If you are not sure,
         the answer is nearly always one of the five.
-      </figcaption>
+      </T></figcaption>
     </figure>
   );
 }
@@ -161,7 +162,7 @@ function Seen({ step, part, what, from, until, axis, children }) {
       </div>
       <figcaption>
         <span className="sm-seen-step"><span className="gd-bar" style={ { width: `var(--space--${step})` } } aria-hidden="true" /><strong>{ step }</strong></span>
-        <span>{ what } <span className="sm-small">Measured here: { band ? `${band.px}px` : '…' }.</span></span>
+        <span>{ tx(what) } <span className="sm-small">{ tx('Measured here:') } { band ? `${band.px}px` : '…' }.</span></span>
         <a href={ href('Components', part) }>{ part }</a>
       </figcaption>
     </figure>
@@ -219,8 +220,8 @@ export function Gestalt() {
           <span className="sm-cluster">{ dots(6) }</span>
         </div>
         <figcaption>
-          <strong>Proximity</strong>
-          <span>Twelve dots, read as two groups: only the space says so. Things 8 apart are a group; 16 between groups keeps them apart.</span>
+          <strong><T>Proximity</T></strong>
+          <span><T>Twelve dots, read as two groups: only the space says so. Things 8 apart are a group; 16 between groups keeps them apart.</T></span>
         </figcaption>
       </figure>
       <figure className="sm-law" data-law="similarity">
@@ -230,8 +231,8 @@ export function Gestalt() {
           </span>
         </div>
         <figcaption>
-          <strong>Similarity</strong>
-          <span>The same space all round, yet it reads as rows: things that look alike group. So parts with the same job get the same size and the same space, every time.</span>
+          <strong><T>Similarity</T></strong>
+          <span><T>The same space all round, yet it reads as rows: things that look alike group. So parts with the same job get the same size and the same space, every time.</T></span>
         </figcaption>
       </figure>
       <figure className="sm-law" data-law="closure">
@@ -239,8 +240,8 @@ export function Gestalt() {
           <span className="sm-closure"><span /><span /><span /><span /></span>
         </div>
         <figcaption>
-          <strong>Closure</strong>
-          <span>Four corners, read as one box: the eye closes the gaps. Equal padding on all four sides does the same, so a group can read as a card with no border at all.</span>
+          <strong><T>Closure</T></strong>
+          <span><T>Four corners, read as one box: the eye closes the gaps. Equal padding on all four sides does the same, so a group can read as a card with no border at all.</T></span>
         </figcaption>
       </figure>
     </div>

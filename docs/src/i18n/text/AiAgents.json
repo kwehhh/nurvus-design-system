@@ -1,0 +1,290 @@
+{
+  "@page": "Guides/AI agents",
+  "Tools": {
+    "ja": "ツール",
+    "tr": "Araçlar",
+    "ru": "Инструменты",
+    "zh": "工具",
+    "pt": "Ferramentas"
+  },
+  "Tool": {
+    "ja": "ツール",
+    "tr": "Araç",
+    "ru": "Инструмент",
+    "zh": "工具",
+    "pt": "Ferramenta"
+  },
+  "What it gives": {
+    "ja": "得られるもの",
+    "tr": "Ne verir",
+    "ru": "Что он даёт",
+    "zh": "提供的内容",
+    "pt": "O que ela dá"
+  },
+  "The repo's folders": {
+    "ja": "リポジトリのフォルダー",
+    "tr": "Deponun klasörleri",
+    "ru": "Папки репозитория",
+    "zh": "仓库的文件夹",
+    "pt": "As pastas do repositório"
+  },
+  "This repo": {
+    "ja": "このリポジトリ",
+    "tr": "Bu depo",
+    "ru": "Этот репозиторий",
+    "zh": "本仓库",
+    "pt": "Este repositório"
+  },
+  "The components with their .md, the themes, and this site's guides.": {
+    "ja": "コンポーネントとその .md、テーマ、そしてこのサイトのガイドです。",
+    "tr": "Bileşenler ve .md dosyaları, temalar ve bu sitenin kılavuzları.",
+    "ru": "Компоненты с их .md, темы и руководства этого сайта.",
+    "zh": "组件及其 .md、主题，以及本站的指南。",
+    "pt": "Os componentes com seus .md, os temas e os guias deste site."
+  },
+  "mcp/build.mjs": {
+    "ja": "mcp/build.mjs",
+    "tr": "mcp/build.mjs",
+    "ru": "mcp/build.mjs",
+    "zh": "mcp/build.mjs",
+    "pt": "mcp/build.mjs"
+  },
+  "Reads them the way this site does, and renders the guides to text.": {
+    "ja": "このサイトと同じ方法でそれらを読み取り、ガイドをテキストに変換します。",
+    "tr": "Onları bu sitenin okuduğu gibi okur ve kılavuzları metne dönüştürür.",
+    "ru": "Читает их так же, как этот сайт, и превращает руководства в текст.",
+    "zh": "按本站的方式读取它们，并把指南渲染成文本。",
+    "pt": "Lê tudo do jeito que este site lê e converte os guias em texto."
+  },
+  "data.json": {
+    "ja": "data.json",
+    "tr": "data.json",
+    "ru": "data.json",
+    "zh": "data.json",
+    "pt": "data.json"
+  },
+  "About 250 KB, inside the package. No network needed.": {
+    "ja": "約 250 KB で、パッケージの中にあります。ネットワークは不要です。",
+    "tr": "Yaklaşık 250 KB, paketin içinde. Ağ gerekmez.",
+    "ru": "Около 250 KB, внутри пакета. Сеть не нужна.",
+    "zh": "约 250 KB，位于包内。无需联网。",
+    "pt": "Cerca de 250 KB, dentro do pacote. Não precisa de rede."
+  },
+  "npm: @nurvus/mcp": {
+    "ja": "npm: @nurvus/mcp",
+    "tr": "npm: @nurvus/mcp",
+    "ru": "npm: @nurvus/mcp",
+    "zh": "npm: @nurvus/mcp",
+    "pt": "npm: @nurvus/mcp"
+  },
+  "One release carries the docs as they were when it was built.": {
+    "ja": "1 つのリリースには、ビルドされた時点のドキュメントが入ります。",
+    "tr": "Bir sürüm, belgeleri derlendiği andaki haliyle taşır.",
+    "ru": "Один выпуск несёт документацию в том виде, в каком она была при его сборке.",
+    "zh": "一个版本携带的是它构建时的文档。",
+    "pt": "Uma versão leva a documentação como ela estava quando foi gerada."
+  },
+  "Your machine": {
+    "ja": "あなたのマシン",
+    "tr": "Sizin makineniz",
+    "ru": "Ваш компьютер",
+    "zh": "你的机器",
+    "pt": "Sua máquina"
+  },
+  "Your editor starts it with npx -y @nurvus/mcp, on stdio.": {
+    "ja": "エディターが npx -y @nurvus/mcp で、stdio 上で起動します。",
+    "tr": "Düzenleyiciniz onu npx -y @nurvus/mcp ile, stdio üzerinde başlatır.",
+    "ru": "Ваш редактор запускает его командой npx -y @nurvus/mcp, через stdio.",
+    "zh": "你的编辑器用 npx -y @nurvus/mcp 通过 stdio 启动它。",
+    "pt": "Seu editor o inicia com npx -y @nurvus/mcp, via stdio."
+  },
+  "Your agent": {
+    "ja": "あなたのエージェント",
+    "tr": "Sizin ajanınız",
+    "ru": "Ваш агент",
+    "zh": "你的智能体",
+    "pt": "Seu agente"
+  },
+  "Asks get_component(\"Button\"), get_guide(\"writing\")… and builds with them.": {
+    "ja": "get_component(\"Button\")、get_guide(\"writing\")… と問い合わせ、その答えを使って作ります。",
+    "tr": "get_component(\"Button\"), get_guide(\"writing\")… diye sorar ve bunlarla geliştirir.",
+    "ru": "Запрашивает get_component(\"Button\"), get_guide(\"writing\")… и строит на их основе.",
+    "zh": "调用 get_component(\"Button\")、get_guide(\"writing\")…，并据此构建。",
+    "pt": "Pede get_component(\"Button\"), get_guide(\"writing\")… e constrói com eles."
+  },
+  "<1>@nurvus/mcp</1> gives a coding agent the design system: every component with its props, rules and examples, the themes and their tokens, the icons and these guides, in this site's own words. It is an <2>MCP</2> server, so Claude Code, Cursor, VS Code, Claude Desktop and any other MCP client can use it.": {
+    "ja": "<1>@nurvus/mcp</1> は、コーディングエージェントにデザインシステムを渡します。すべてのコンポーネントとその props、ルール、例、テーマとそのトークン、アイコン、そしてこれらのガイドを、このサイト自身の言葉で提供します。<2>MCP</2> サーバーなので、Claude Code、Cursor、VS Code、Claude Desktop、そのほかの MCP クライアントから使えます。",
+    "tr": "<1>@nurvus/mcp</1>, bir kodlama ajanına tasarım sistemini verir: prop'ları, kuralları ve örnekleriyle her bileşeni, temaları ve token'larını, simgeleri ve bu kılavuzları, bu sitenin kendi sözleriyle. Bir <2>MCP</2> sunucusudur; bu yüzden Claude Code, Cursor, VS Code, Claude Desktop ve diğer tüm MCP istemcileri onu kullanabilir.",
+    "ru": "<1>@nurvus/mcp</1> даёт агенту для программирования дизайн-систему: каждый компонент с его пропсами, правилами и примерами, темы и их токены, значки и эти руководства — словами самого сайта. Это сервер <2>MCP</2>, поэтому им могут пользоваться Claude Code, Cursor, VS Code, Claude Desktop и любой другой MCP-клиент.",
+    "zh": "<1>@nurvus/mcp</1> 把设计系统交给编程智能体：每个组件及其 props、规则和示例，主题及其令牌，图标，以及这些指南，全部用本站自己的话来说。它是一个 <2>MCP</2> 服务器，所以 Claude Code、Cursor、VS Code、Claude Desktop 以及其他任何 MCP 客户端都能使用它。",
+    "pt": "<1>@nurvus/mcp</1> entrega o design system a um agente de programação: cada componente com suas props, regras e exemplos, os temas e seus tokens, os ícones e estes guias, nas palavras deste próprio site. É um servidor <2>MCP</2>, então Claude Code, Cursor, VS Code, Claude Desktop e qualquer outro cliente MCP podem usá-lo."
+  },
+  "Add It": {
+    "ja": "追加する",
+    "tr": "Ekleyin",
+    "ru": "Как добавить",
+    "zh": "添加它",
+    "pt": "Adicione"
+  },
+  "<1>Claude Code</1>, in a terminal:": {
+    "ja": "<1>Claude Code</1>：ターミナルで実行します。",
+    "tr": "<1>Claude Code</1>, bir terminalde:",
+    "ru": "<1>Claude Code</1>, в терминале:",
+    "zh": "<1>Claude Code</1>，在终端中：",
+    "pt": "<1>Claude Code</1>, em um terminal:"
+  },
+  "<1>Cursor</1> (<2>.cursor/mcp.json</2>), <3>Claude Desktop</3> (<4>claude_desktop_config.json</4>), or a project's <5>.mcp.json</5>:": {
+    "ja": "<1>Cursor</1> (<2>.cursor/mcp.json</2>)、<3>Claude Desktop</3> (<4>claude_desktop_config.json</4>)、またはプロジェクトの <5>.mcp.json</5>：",
+    "tr": "<1>Cursor</1> (<2>.cursor/mcp.json</2>), <3>Claude Desktop</3> (<4>claude_desktop_config.json</4>) ya da bir projenin <5>.mcp.json</5> dosyası:",
+    "ru": "<1>Cursor</1> (<2>.cursor/mcp.json</2>), <3>Claude Desktop</3> (<4>claude_desktop_config.json</4>) или <5>.mcp.json</5> проекта:",
+    "zh": "<1>Cursor</1> (<2>.cursor/mcp.json</2>)、<3>Claude Desktop</3> (<4>claude_desktop_config.json</4>)，或项目的 <5>.mcp.json</5>：",
+    "pt": "<1>Cursor</1> (<2>.cursor/mcp.json</2>), <3>Claude Desktop</3> (<4>claude_desktop_config.json</4>) ou o <5>.mcp.json</5> de um projeto:"
+  },
+  "<1>VS Code</1> (<2>.vscode/mcp.json</2>):": {
+    "ja": "<1>VS Code</1> (<2>.vscode/mcp.json</2>)：",
+    "tr": "<1>VS Code</1> (<2>.vscode/mcp.json</2>):",
+    "ru": "<1>VS Code</1> (<2>.vscode/mcp.json</2>):",
+    "zh": "<1>VS Code</1> (<2>.vscode/mcp.json</2>)：",
+    "pt": "<1>VS Code</1> (<2>.vscode/mcp.json</2>):"
+  },
+  "It needs Node 18 or newer and nothing else: no dependencies, no account, no key. It runs on your machine, reads only the file it ships with, and sends nothing anywhere.": {
+    "ja": "必要なのは Node 18 以降だけです。依存パッケージも、アカウントも、キーもいりません。あなたのマシン上で動き、同梱のファイルだけを読み、どこにも何も送信しません。",
+    "tr": "Node 18 ya da daha yenisi gerekir, başka hiçbir şey: bağımlılık yok, hesap yok, anahtar yok. Sizin makinenizde çalışır, yalnızca birlikte geldiği dosyayı okur ve hiçbir yere hiçbir şey göndermez.",
+    "ru": "Ему нужен Node 18 или новее и больше ничего: ни зависимостей, ни учётной записи, ни ключа. Он работает на вашем компьютере, читает только файл, с которым поставляется, и никуда ничего не отправляет.",
+    "zh": "它只需要 Node 18 或更高版本，别无其他：没有依赖，不用账号，不用密钥。它在你的机器上运行，只读取随它一起发布的文件，不向任何地方发送任何内容。",
+    "pt": "Precisa de Node 18 ou mais recente e de mais nada: sem dependências, sem conta, sem chave. Roda na sua máquina, lê só o arquivo que vem com ele e não envia nada a lugar nenhum."
+  },
+  "What the Agent Can Ask": {
+    "ja": "エージェントが問い合わせられること",
+    "tr": "Ajan Neler Sorabilir",
+    "ru": "Что может запросить агент",
+    "zh": "智能体可以问什么",
+    "pt": "O Que o Agente Pode Pedir"
+  },
+  "Every component, what it is for and the other names it goes by (toast, popup, chip).": {
+    "ja": "すべてのコンポーネントと、その用途、別の呼び名（toast、popup、chip）。",
+    "tr": "Her bileşen, ne işe yaradığı ve bilindiği diğer adlar (toast, popup, chip).",
+    "ru": "Все компоненты: для чего каждый и под какими ещё названиями он известен (toast, popup, chip).",
+    "zh": "每个组件、它的用途，以及它的其他叫法（toast、popup、chip）。",
+    "pt": "Todos os componentes, para que serve cada um e os outros nomes pelos quais é conhecido (toast, popup, chip)."
+  },
+  "One component: what it is, its props (type, default, required), its rules, its examples (each in React, then in Respawn, then in React Native for a component @nurvus/native has), the import line. The same as its page here.": {
+    "ja": "1 つのコンポーネント：それが何か、props（型、既定値、必須かどうか）、ルール、例（それぞれ React、次に Respawn、@nurvus/native にあるコンポーネントは React Native の順）、インポート行。このサイトのそのページと同じ内容です。",
+    "tr": "Tek bir bileşen: ne olduğu, prop'ları (tip, varsayılan, zorunlu), kuralları, örnekleri (her biri önce React, sonra Respawn, @nurvus/native içinde bulunan bir bileşen için sonra React Native ile), içe aktarma satırı. Buradaki sayfasının aynısı.",
+    "ru": "Один компонент: что это такое, его пропсы (тип, значение по умолчанию, обязательность), правила, примеры (каждый на React, затем на Respawn, затем на React Native, если компонент есть в @nurvus/native) и строка импорта. То же, что на его странице здесь.",
+    "zh": "一个组件：它是什么、它的 props（类型、默认值、是否必填）、它的规则、它的示例（每个示例先是 React，再是 Respawn，@nurvus/native 中有的组件再加 React Native）、导入语句。与它在本站的页面内容相同。",
+    "pt": "Um componente: o que é, suas props (tipo, padrão, obrigatória), suas regras, seus exemplos (cada um em React, depois em Respawn, depois em React Native para um componente que o @nurvus/native tem), a linha de import. O mesmo que a página dele aqui."
+  },
+  "The nine themes, light or dark, what each is for, how to load and switch them.": {
+    "ja": "9 つのテーマ、ライトかダークか、それぞれの用途、読み込み方と切り替え方。",
+    "tr": "Dokuz tema, açık mı koyu mu, her birinin ne için olduğu, nasıl yüklenip değiştirildikleri.",
+    "ru": "Девять тем: светлая или тёмная, для чего каждая, как их загружать и переключать.",
+    "zh": "九个主题、浅色还是深色、各自的用途，以及如何加载和切换。",
+    "pt": "Os nove temas, claro ou escuro, para que serve cada um, como carregá-los e alterná-los."
+  },
+  "One theme: the value of every role token in it.": {
+    "ja": "1 つのテーマ：そのテーマでの各ロールトークンの値。",
+    "tr": "Tek bir tema: içindeki her rol token'ının değeri.",
+    "ru": "Одна тема: значение каждого ролевого токена в ней.",
+    "zh": "一个主题：其中每个角色令牌的值。",
+    "pt": "Um tema: o valor de cada token de função nele."
+  },
+  "The 41 role tokens (--nv-bg, --nv-text, --nv-accent…), what each is for and the contrast it is checked at; the spacing steps and breakpoints.": {
+    "ja": "41 個のロールトークン（--nv-bg、--nv-text、--nv-accent…）、それぞれの用途と確認されるコントラスト、スペーシングのステップとブレークポイント。",
+    "tr": "41 rol token'ı (--nv-bg, --nv-text, --nv-accent…), her birinin ne için olduğu ve denetlendiği kontrast; boşluk adımları ve kırılma noktaları.",
+    "ru": "41 ролевой токен (--nv-bg, --nv-text, --nv-accent…): для чего каждый и по какому контрасту он проверяется; шаги отступов и контрольные точки.",
+    "zh": "41 个角色令牌（--nv-bg、--nv-text、--nv-accent…）、各自的用途及其检查所依据的对比度；间距的各级和断点。",
+    "pt": "Os 41 tokens de função (--nv-bg, --nv-text, --nv-accent…), para que serve cada um e o contraste em que é verificado; os passos de espaçamento e os breakpoints."
+  },
+  "The icon names for <Icon name> and a Button's icon, optionally filtered.": {
+    "ja": "<Icon name> と Button の icon に使うアイコン名。絞り込みもできます。",
+    "tr": "<Icon name> ve bir Button'ın icon'u için simge adları, isteğe bağlı olarak süzülmüş.",
+    "ru": "Имена значков для <Icon name> и для icon у Button, при желании с фильтром.",
+    "zh": "用于 <Icon name> 和 Button 的 icon 的图标名称，可选择筛选。",
+    "pt": "Os nomes dos ícones para <Icon name> e para o icon de um Button, com filtro opcional."
+  },
+  "A guide from this site as text: getting started, supported libraries, React, Respawn, applying a theme, spacing, typography, brand, writing, actions, adding a component.": {
+    "ja": "このサイトのガイドをテキストで：はじめに、対応ライブラリ、React、Respawn、テーマの適用、スペーシング、タイポグラフィ、ブランド、文章、アクション、コンポーネントの追加。",
+    "tr": "Bu siteden metin olarak bir kılavuz: başlarken, desteklenen kütüphaneler, React, Respawn, tema uygulama, boşluklar, tipografi, marka, yazım, eylemler, bileşen ekleme.",
+    "ru": "Руководство с этого сайта в виде текста: начало работы, поддерживаемые библиотеки, React, Respawn, применение темы, отступы, типографика, бренд, тексты, действия, добавление компонента.",
+    "zh": "本站某篇指南的文本：快速开始、支持的库、React、Respawn、应用主题、间距、排版、品牌、文案、操作、添加组件。",
+    "pt": "Um guia deste site em texto: primeiros passos, bibliotecas compatíveis, React, Respawn, aplicar um tema, espaçamento, tipografia, marca, redação, ações, adicionar um componente."
+  },
+  "Words across every component, guide and theme, and which tool reads each match.": {
+    "ja": "すべてのコンポーネント、ガイド、テーマを横断して語句を検索し、各一致をどのツールで読めるかを返します。",
+    "tr": "Her bileşen, kılavuz ve temada sözcükleri arar ve her eşleşmeyi hangi aracın okuduğunu söyler.",
+    "ru": "Слова по всем компонентам, руководствам и темам — и каким инструментом читать каждое совпадение.",
+    "zh": "在所有组件、指南和主题中搜索词语，并指出每条匹配结果该用哪个工具读取。",
+    "pt": "Palavras em todos os componentes, guias e temas, e qual ferramenta lê cada resultado."
+  },
+  "When it connects, the server also tells the agent how to work with NURVUS: read a component before using it, follow <1>Writing</1> and <2>Actions</2> for labels and where buttons go, and style with the <3>role tokens</3> and the <4>spacing scale</4>, never raw colors.": {
+    "ja": "接続時に、サーバーは NURVUS での作業のしかたもエージェントに伝えます。コンポーネントは使う前に読むこと、ラベルやボタンの配置は<1>文章</1>と<2>アクション</2>に従うこと、そしてスタイルには生の色を決して使わず、<3>ロールトークン</3>と<4>スペーシングスケール</4>を使うことです。",
+    "tr": "Bağlandığında sunucu, ajana NURVUS ile nasıl çalışılacağını da söyler: bir bileşeni kullanmadan önce okumak, etiketler ve düğmelerin yeri için <1>Yazım</1> ve <2>Eylemler</2> sayfalarını izlemek, stil verirken de asla ham renkleri değil, <3>rol token'larını</3> ve <4>boşluk ölçeğini</4> kullanmak.",
+    "ru": "При подключении сервер также сообщает агенту, как работать с NURVUS: читать компонент перед использованием, следовать разделам <1>Тексты</1> и <2>Действия</2> в подписях и расположении кнопок, а для стилей использовать <3>ролевые токены</3> и <4>шкалу отступов</4>, но никогда не «сырые» цвета.",
+    "zh": "连接时，服务器还会告诉智能体如何使用 NURVUS：使用组件前先读它，标签文字和按钮位置遵循<1>文案</1>和<2>操作</2>，样式使用<3>角色令牌</3>和<4>间距阶梯</4>，绝不直接写颜色值。",
+    "pt": "Ao conectar, o servidor também diz ao agente como trabalhar com o NURVUS: ler um componente antes de usá-lo, seguir <1>Redação</1> e <2>Ações</2> para os rótulos e a posição dos botões, e estilizar com os <3>tokens de função</3> e a <4>escala de espaçamento</4>, nunca com cores cruas."
+  },
+  "Where It Lives": {
+    "ja": "置かれている場所",
+    "tr": "Nerede Durur",
+    "ru": "Где он находится",
+    "zh": "它在哪里",
+    "pt": "Onde Ele Fica"
+  },
+  "In this repo, beside the components and this site, so it is built from the same files they are. Its own folder, <1>mcp/</1>, is its own npm package: <2>@nurvus/ui</2> carries no MCP code.": {
+    "ja": "このリポジトリの中、コンポーネントとこのサイトの隣にあるので、それらと同じファイルからビルドされます。専用のフォルダー <1>mcp/</1> は独立した npm パッケージで、<2>@nurvus/ui</2> には MCP のコードは含まれません。",
+    "tr": "Bu depoda, bileşenlerin ve bu sitenin yanında; bu yüzden onlarla aynı dosyalardan derlenir. Kendi klasörü <1>mcp/</1>, kendi npm paketidir: <2>@nurvus/ui</2> hiç MCP kodu taşımaz.",
+    "ru": "В этом репозитории, рядом с компонентами и этим сайтом, поэтому он собирается из тех же файлов, что и они. Его папка <1>mcp/</1> — отдельный npm-пакет: в <2>@nurvus/ui</2> нет кода MCP.",
+    "zh": "就在本仓库中，与组件和本站放在一起，所以它和它们由同一批文件构建。它自己的文件夹 <1>mcp/</1> 是一个独立的 npm 包：<2>@nurvus/ui</2> 不含任何 MCP 代码。",
+    "pt": "Neste repositório, ao lado dos componentes e deste site, então é gerado a partir dos mesmos arquivos que eles. Sua própria pasta, <1>mcp/</1>, é um pacote npm próprio: o <2>@nurvus/ui</2> não leva nenhum código MCP."
+  },
+  "From This Repo to Your Agent": {
+    "ja": "このリポジトリからあなたのエージェントまで",
+    "tr": "Bu Depodan Ajanınıza",
+    "ru": "От этого репозитория до вашего агента",
+    "zh": "从本仓库到你的智能体",
+    "pt": "Deste Repositório ao Seu Agente"
+  },
+  "How It Stays Current": {
+    "ja": "最新に保たれるしくみ",
+    "tr": "Nasıl Güncel Kalır",
+    "ru": "Как он остаётся актуальным",
+    "zh": "它如何保持最新",
+    "pt": "Como Ele Se Mantém Atualizado"
+  },
+  "<1>Built from the source:</1> the props come from the components themselves and the rules from their <2>.md</2> files, read the way this site reads them; the guides are this site's pages rendered to text. Nothing is written twice.": {
+    "ja": "<1>ソースからビルド：</1>props はコンポーネントそのものから、ルールはそれぞれの <2>.md</2> ファイルから、このサイトと同じ方法で読み取ります。ガイドは、このサイトのページをテキストに変換したものです。同じことを二度書くことはありません。",
+    "tr": "<1>Kaynaktan derlenir:</1> prop'lar bileşenlerin kendisinden, kurallar da <2>.md</2> dosyalarından gelir ve bu sitenin okuduğu gibi okunur; kılavuzlar bu sitenin metne dönüştürülmüş sayfalarıdır. Hiçbir şey iki kez yazılmaz.",
+    "ru": "<1>Собирается из исходников:</1> пропсы берутся из самих компонентов, а правила — из их файлов <2>.md</2>, прочитанных так же, как их читает этот сайт; руководства — это страницы сайта, превращённые в текст. Ничего не пишется дважды.",
+    "zh": "<1>从源码构建：</1>props 来自组件本身，规则来自它们的 <2>.md</2> 文件，读取方式与本站相同；指南则是本站页面渲染成的文本。没有任何内容需要写两遍。",
+    "pt": "<1>Gerado a partir do código-fonte:</1> as props vêm dos próprios componentes e as regras, dos arquivos <2>.md</2> deles, lidos do jeito que este site os lê; os guias são as páginas deste site convertidas em texto. Nada é escrito duas vezes."
+  },
+  "<1>One release, one moment:</1> a release carries the docs as they were when it was built. <2>npx -y @nurvus/mcp</2> fetches the newest.": {
+    "ja": "<1>1 つのリリースは、ある一時点：</1>リリースには、ビルドされた時点のドキュメントが入ります。<2>npx -y @nurvus/mcp</2> は最新のものを取得します。",
+    "tr": "<1>Bir sürüm, bir an:</1> bir sürüm, belgeleri derlendiği andaki haliyle taşır. <2>npx -y @nurvus/mcp</2> en yenisini getirir.",
+    "ru": "<1>Один выпуск — один момент:</1> выпуск несёт документацию в том виде, в каком она была при его сборке. <2>npx -y @nurvus/mcp</2> получает самый новый.",
+    "zh": "<1>一个版本，一个时刻：</1>一个版本携带的是它构建时的文档。<2>npx -y @nurvus/mcp</2> 会获取最新版本。",
+    "pt": "<1>Uma versão, um momento:</1> uma versão leva a documentação como ela estava quando foi gerada. <2>npx -y @nurvus/mcp</2> busca a mais recente."
+  },
+  "<1>Tested before it ships:</1> with the site's own checks, a test client connects to it: the handshake, every tool, and its answers against the files they came from.": {
+    "ja": "<1>出荷前にテスト：</1>サイト自身のチェックと一緒に、テスト用クライアントが接続して確認します。ハンドシェイク、すべてのツール、そして答えが元のファイルと合っているかどうかです。",
+    "tr": "<1>Yayımlanmadan önce test edilir:</1> sitenin kendi denetimleriyle birlikte bir test istemcisi ona bağlanır: el sıkışma, her araç ve yanıtlarının geldikleri dosyalarla karşılaştırılması.",
+    "ru": "<1>Проверяется перед выпуском:</1> вместе с собственными проверками сайта к нему подключается тестовый клиент: рукопожатие, каждый инструмент и сверка его ответов с файлами, из которых они получены.",
+    "zh": "<1>发布前经过测试：</1>与本站自己的检查一起，会有一个测试客户端连接它：握手、每个工具，以及把它的回答与来源文件逐一核对。",
+    "pt": "<1>Testado antes de sair:</1> junto com as verificações do próprio site, um cliente de teste se conecta a ele: o handshake, cada ferramenta e as respostas comparadas com os arquivos de onde vieram."
+  },
+  "Run It from a Checkout": {
+    "ja": "チェックアウトから実行する",
+    "tr": "Bir Checkout'tan Çalıştırın",
+    "ru": "Запуск из локальной копии репозитория",
+    "zh": "从检出的仓库运行",
+    "pt": "Rode a Partir de um Checkout"
+  },
+  "To try a change before it is released:": {
+    "ja": "リリース前の変更を試すには：",
+    "tr": "Bir değişikliği yayımlanmadan önce denemek için:",
+    "ru": "Чтобы попробовать изменение до его выпуска:",
+    "zh": "要在发布前试用某项改动：",
+    "pt": "Para testar uma mudança antes de ela ser lançada:"
+  }
+}

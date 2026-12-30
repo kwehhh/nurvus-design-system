@@ -3,6 +3,8 @@ import { BarList, SunburstChart, Table, Tag } from '@nurvus/ui';
 import Example from '../examples/Example';
 import RespawnWays from '../components/RespawnWays';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import { BY_PARTS, DOWNLOADS, RESPAWN, THEME_API_KB } from './bundleSizeData';
 import './Guides.scss';
 
@@ -22,13 +24,16 @@ const SETUPS = [
 ];
 
 const GETS = {
-  pieces: <Tag tone="success">Only what you import</Tag>,
-  script: <Tag tone="warning">Script only</Tag>,
-  untested: <Tag tone="warning">Not tested</Tag>,
-  whole: <Tag tone="info">Everything</Tag>,
+  pieces: <Tag tone="success"><T>Only what you import</T></Tag>,
+  script: <Tag tone="warning"><T>Script only</T></Tag>,
+  untested: <Tag tone="warning"><T>Not tested</T></Tag>,
+  whole: <Tag tone="info"><T>Everything</T></Tag>,
 };
 
 const kb = (n) => `${(n / 1024).toFixed(1)} KB`;
+
+// The data's words in the language in use: a phrase is translated, a name alone (Button, OptionCard, 14) stays as it is.
+const said = (v) => (/ [a-z]/.test(v) ? tx(v) : v);
 
 const USE = `// Import from the package, as always: a production build keeps only these three.
 import { OptionCard, ThemeSwatch, ImageFallback } from '@nurvus/ui';`;
@@ -76,173 +81,173 @@ export default {
 export default function BundleSize() {
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Bundle Size</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Bundle Size') }</h1>
+      <p className="dx-lede"><T>
         NURVUS is à la carte: your app downloads only the parts it imports. With Vite or webpack 5 there is nothing to
         turn on: import from <code>@nurvus/ui</code> as usual and build for production.
-      </p>
+      </T></p>
 
       <SunburstChart
-        label="What a 3-part app downloads"
-        data={ DOWNLOADS }
+        label={ tx('What a 3-part app downloads') }
+        data={ DOWNLOADS.map((branch) => ({ ...branch, name: tx(branch.name), children: branch.children.map((part) => ({ ...part, name: said(part.name) })) })) }
         sort="none"
         size={ 320 }
-        centerLabel="Downloaded"
+        centerLabel={ tx('Downloaded') }
         format={ kb }
-        valueLabel={ (n) => `${(n / 1024).toFixed(1)} kilobytes` }
+        valueLabel={ (n) => `${(n / 1024).toFixed(1)} ${tx('kilobytes')}` }
         locale="en-US"
       />
-      <p className="gd-p">
+      <p className="gd-p"><T>
         An app that imports OptionCard, ThemeSwatch and ImageFallback downloads 13.5 KB of NURVUS&apos;s 62.8 KB. The
         three parts are 2.1 KB of it; the rest is what always comes along (below). Point
         at an arc, or Tab to the chart, for its name and size. It is the sunburst Vite&apos;s bundle analyzer draws, from
         two production builds of 0.1.0-alpha.86, gzipped. Check It, below, draws your own app&apos;s.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">By What You Import</h2>
+      <h2 className="gd-h2"><T>By What You Import</T></h2>
       <BarList
-        label="What NURVUS adds to an app"
-        data={ BY_PARTS }
+        label={ tx('What NURVUS adds to an app') }
+        data={ BY_PARTS.map((row) => ({ ...row, label: said(row.label), ...(row.tag ? { tag: said(row.tag) } : null) })) }
         sort="none"
         format={ (n) => `${n.toFixed(1)} KB` }
-        valueLabel={ (n) => `${n.toFixed(1)} kilobytes` }
+        valueLabel={ (n) => `${n.toFixed(1)} ${tx('kilobytes')}` }
         locale="en-US"
       />
-      <p className="gd-p">
+      <p className="gd-p"><T>
         Which parts counts more than how many. Every app gets what always comes along, about 8 KB, and 3.5 KB more when
         a part it imports draws an icon. Past that, each part adds its own: from 0.1 KB (Link) to 3.5 KB (Menu).
         webpack 5 gets the same, its styles inside the script. WordMe.sh moved to this: its sign-in page
         went from 229.9 KB to 170.4 KB (NURVUS&apos;s share from 75.1 KB to 15.4 KB), and every page looks exactly the same.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Why</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Why</T></h2>
+      <p className="gd-p"><T>
         NURVUS used to ship as one file with every component and all their styles inside. A bundler can&apos;t see
         into that file, so every app downloaded all of it, even for one button. Now the package also ships each part
         as its own file, with its own styles beside it. Your bundler follows your imports and leaves the rest out (this
         is called tree shaking). Splitting your app into lazily loaded pages doesn&apos;t do this: it changes when a
         file downloads, not what is in it.
-      </p>
-      <p className="gd-p">
+      </T></p>
+      <p className="gd-p"><T>
         The parts look exactly the same either way: the test suite builds a three-part app both ways and compares every
         pixel, in all nine themes.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">How to Turn It On</h2>
-      <p className="gd-p">It is on when Vite or webpack 5 builds your app. What each setup gets:</p>
-      <div className="dx-table-scroll" data-label="What each setup gets">
+      <h2 className="gd-h2"><T>How to Turn It On</T></h2>
+      <p className="gd-p"><T>It is on when Vite or webpack 5 builds your app. What each setup gets:</T></p>
+      <div className="dx-table-scroll" data-label={ tx('What each setup gets') }>
         <Table
           className="gd-api"
           columns={ [
-            { dataKey: 'setup', title: 'Your setup' },
-            { dataKey: 'gets', title: 'Gets', render: (v) => GETS[v] },
-            { dataKey: 'note', title: 'Notes' },
+            { dataKey: 'setup', title: tx('Your setup'), render: (v) => said(v) },
+            { dataKey: 'gets', title: tx('Gets'), render: (v) => GETS[v] },
+            { dataKey: 'note', title: tx('Notes'), render: (v) => tx(v) },
           ] }
           data={ SETUPS }
         />
       </div>
       <Example owner="Guide" code={ USE } mode="static" />
       <ul className="gd-list">
-        <li><strong>Build for production.</strong> A dev server loads more; the production build is what visitors download.</li>
-        <li><strong>Use <code>import</code>, not <code>require</code>.</strong></li>
-        <li>
+        <li><T><strong>Build for production.</strong> A dev server loads more; the production build is what visitors download.</T></li>
+        <li><T><strong>Use <code>import</code>, not <code>require</code>.</strong></T></li>
+        <li><T>
           <strong>Import parts by name</strong>, from <code>@nurvus/ui</code>, not from a file inside the package.{' '}
           <code>import * as nurvus</code> works too, as long as the code says which part (<code>nurvus.Button</code>).
-        </li>
-        <li><strong>Leave your bundler&apos;s <code>sideEffects</code> setting on</strong> (it is, unless you turned it off).</li>
+        </T></li>
+        <li><T><strong>Leave your bundler&apos;s <code>sideEffects</code> setting on</strong> (it is, unless you turned it off).</T></li>
       </ul>
       <Example owner="Guide" code={ NOT } mode="static" />
 
-      <h2 className="gd-h2">What Always Comes Along</h2>
+      <h2 className="gd-h2"><T>What Always Comes Along</T></h2>
       <ul className="gd-list">
-        <li>
+        <li><T>
           <strong>The core</strong> (2.8 KB): the spacing and type tokens and the default theme, Apollo White, that every
           part is drawn with, and a little shared code. Other themes stay their own small files:{' '}
           <a href={ href('Themes', 'Applying a theme') }>Applying a theme</a>.
-        </li>
-        <li>
+        </T></li>
+        <li><T>
           <strong>The saved-theme restore</strong> (5.0 KB): a visitor&apos;s theme comes back by itself on load. Most
           of it is the nine themes&apos; colours, which it checks a saved choice against.
-        </li>
-        <li>
+        </T></li>
+        <li><T>
           <strong>Icon&apos;s icons</strong> (3.5 KB), when a part you import draws one (OptionCard does): Icon brings
           every icon, for now.
-        </li>
+        </T></li>
       </ul>
 
-      <h2 className="gd-h2">Check It</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Check It</T></h2>
+      <p className="gd-p"><T>
         Build for production and read the sizes your bundler prints. Only the parts you import should be in it: search
         the built files for a part you don&apos;t use (its class name, such as <code>image-viewer</code>) and it
         isn&apos;t there.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ CHECK } mode="static" lang="text" />
-      <p className="gd-p">
+      <p className="gd-p"><T>
         To see your own app as rings like the chart above, add the analyzer to Vite; the next production build opens
         it. It gzips each file on its own, so its total reads a little higher than what visitors download. With
         webpack, <code>webpack-bundle-analyzer</code> draws the same as boxes.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ ANALYZER } mode="static" />
 
-      <h2 className="gd-h2">Respawn</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Respawn</T></h2>
+      <p className="gd-p"><T>
         <a href={ href('Respawn') }>Respawn</a> (<code>@nurvus/ui/respawn</code>) comes in pieces too. With Vite or
         webpack 5 nothing changes: import parts by name and the build keeps only those. A page with no bundler has two
         ways: <code>dist/respawn.js</code>, one file with every part, or <code>dist/browser/</code>, the same parts as
         ES modules a browser loads as they are, each its own file, every import inside a relative path (no import
         map).
-      </p>
-      <div className="dx-table-scroll" data-label="What a Respawn page downloads">
+      </T></p>
+      <div className="dx-table-scroll" data-label={ tx('What a Respawn page downloads') }>
         <Table
           className="gd-api"
           columns={ [
-            { dataKey: 'how', title: 'How' },
-            { dataKey: 'parts', title: 'Parts' },
-            { dataKey: 'size', title: 'Gzipped', render: (v, k, row) => `${v.toFixed(1)} KB${row.note ? `, ${row.note}` : ''}` },
-            { dataKey: 'files', title: 'Files' },
+            { dataKey: 'how', title: tx('How'), render: (v) => tx(v) },
+            { dataKey: 'parts', title: tx('Parts'), render: (v) => said(v) },
+            { dataKey: 'size', title: tx('Gzipped'), render: (v, k, row) => `${v.toFixed(1)} KB${row.note ? `, ${tx(row.note)}` : ''}` },
+            { dataKey: 'files', title: tx('Files'), render: (v) => said(v) },
           ] }
           data={ RESPAWN }
         />
       </div>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         Each file is gzipped on its own, as a server sends it, with no theme file (Tokyo Neon&apos;s is 0.6 KB more).
         With most of the parts, <code>respawn.js</code> is the smaller download. The test suite draws four parts from
         the pieces, from Vite and webpack 5, and from <code>respawn.js</code>, and compares every pixel, in all nine
         themes.
-      </p>
-      <p className="gd-p">
+      </T></p>
+      <p className="gd-p"><T>
         <code>nurvus-vendor</code> copies the parts a page uses into a folder of your site: their scripts, one{' '}
         <code>nurvus.css</code> with the core and their styles, the themes you name, and a <code>VERSION</code>{' '}
         file. Run it again for a new version or other parts: it replaces its own files.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ VENDOR } mode="static" lang="text" />
-      <p className="gd-p">
+      <p className="gd-p"><T>
         It prints the tags for the page. A <code>modulepreload</code> for each script lets the browser fetch them
         all at once, instead of finding one import at a time.
-      </p>
+      </T></p>
       <Example owner="Guide" code={ VENDOR_PAGE } mode="static" />
       <ul className="gd-list">
-        <li>
+        <li><T>
           <strong>One copy.</strong> Load the pieces or <code>respawn.js</code>, not both, and every piece from one
           address. A second copy counts field ids on its own, and two fields get the same id. For a new version, use
           a new folder name (<code>js/nurvus-0.1</code>), not <code>?v=</code> on some of the files.
-        </li>
-        <li>
+        </T></li>
+        <li><T>
           <strong>The saved theme.</strong> <code>respawn.js</code> and the bundler builds put a visitor&apos;s saved
           theme back on load. The pieces do with <code>--theme-api</code>, which adds <code>setTheme</code> and the
           rest from <code>nurvus.js</code> ({ THEME_API_KB } KB: the nine themes&apos; colours come with it). A page
           with one theme sets <code>data-theme</code> in its HTML and needs none of it.
-        </li>
-        <li>
+        </T></li>
+        <li><T>
           <strong>The order of the styles.</strong> <code>nurvus.css</code> keeps the order of the whole{' '}
           <code>nurvus.css</code>. Linking the files yourself, take them in the order of{' '}
           <code>cascade</code> in <code>dist/browser/manifest.json</code>, which lists each part&apos;s scripts and
           styles.
-        </li>
+        </T></li>
       </ul>
 
-      <h3 className="gd-h3">Who Picks the Parts, and When</h3>
-      <p className="gd-p">
+      <h3 className="gd-h3"><T>Who Picks the Parts, and When</T></h3>
+      <p className="gd-p"><T>
         Tree shaking is a bundler&apos;s work: Vite or webpack 5 follows your imports, leaves out the parts you
         don&apos;t use and writes the bundle, at every build. NURVUS ships one file per part for it, the React parts
         and the Respawn parts alike, so an app with a bundler already gets only what it imports. It is the recommended
@@ -250,7 +255,7 @@ export default function BundleSize() {
         page with no build step has no bundler, so NURVUS&apos;s own build splits the parts for it:{ ' ' }
         <code>dist/browser/</code>, which a browser loads as it is, and <code>nurvus-vendor</code> copies yours into
         your site.
-      </p>
+      </T></p>
       <RespawnWays />
     </div>
   );

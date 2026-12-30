@@ -2,6 +2,8 @@ import React from 'react';
 import { Table } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 import './AiAgents.scss';
 
@@ -61,73 +63,73 @@ const FLOW = [
 export default function AiAgents() {
   return (
     <div className="dx-page gd ai">
-      <h1 className="dx-page-title">AI Agents (MCP)</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('AI Agents (MCP)') }</h1>
+      <p className="dx-lede"><T>
         <code>@nurvus/mcp</code> gives a coding agent the design system: every component with its props, rules and
         examples, the themes and their tokens, the icons and these guides, in this site&apos;s own words. It is an
         {' '}<a href="https://modelcontextprotocol.io">MCP</a> server, so Claude Code, Cursor, VS Code, Claude Desktop
         and any other MCP client can use it.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Add It</h2>
-      <p className="gd-p"><strong>Claude Code</strong>, in a terminal:</p>
+      <h2 className="gd-h2"><T>Add It</T></h2>
+      <p className="gd-p"><T><strong>Claude Code</strong>, in a terminal:</T></p>
       <Example owner="Guide" code={ CLAUDE_CODE } mode="static" lang="text" />
-      <p className="gd-p">
+      <p className="gd-p"><T>
         <strong>Cursor</strong> (<code>.cursor/mcp.json</code>), <strong>Claude Desktop</strong>
         {' '}(<code>claude_desktop_config.json</code>), or a project&apos;s <code>.mcp.json</code>:
-      </p>
+      </T></p>
       <Example owner="Guide" code={ MCP_JSON } mode="static" lang="text" />
-      <p className="gd-p"><strong>VS Code</strong> (<code>.vscode/mcp.json</code>):</p>
+      <p className="gd-p"><T><strong>VS Code</strong> (<code>.vscode/mcp.json</code>):</T></p>
       <Example owner="Guide" code={ VS_CODE } mode="static" lang="text" />
-      <p className="gd-p">
+      <p className="gd-p"><T>
         It needs Node 18 or newer and nothing else: no dependencies, no account, no key. It runs on your machine,
         reads only the file it ships with, and sends nothing anywhere.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">What the Agent Can Ask</h2>
-      <div className="dx-table-scroll" data-label="Tools">
+      <h2 className="gd-h2"><T>What the Agent Can Ask</T></h2>
+      <div className="dx-table-scroll" data-label={ tx('Tools') }>
         <Table
           className="gd-api"
           columns={ [
-            { dataKey: 'tool', title: 'Tool', render: (v) => <code>{ v }</code> },
-            { dataKey: 'gives', title: 'What it gives' },
+            { dataKey: 'tool', title: tx('Tool'), render: (v) => <code>{ v }</code> },
+            { dataKey: 'gives', title: tx('What it gives'), render: (v) => tx(v) },
           ] }
           data={ TOOLS }
         />
       </div>
-      <p className="gd-p">
+      <p className="gd-p"><T>
         When it connects, the server also tells the agent how to work with NURVUS: read a component before using it,
         follow <a href={ href('Patterns', 'Writing') }>Writing</a> and <a href={ href('Patterns', 'Actions') }>Actions</a>
         {' '}for labels and where buttons go, and style with the <a href={ href('Themes', 'Applying a theme') }>role
         tokens</a> and the <a href={ href('Foundations', 'Spacing') }>spacing scale</a>, never raw colors.
-      </p>
+      </T></p>
 
-      <h2 className="gd-h2">Where It Lives</h2>
-      <p className="gd-p">
+      <h2 className="gd-h2"><T>Where It Lives</T></h2>
+      <p className="gd-p"><T>
         In this repo, beside the components and this site, so it is built from the same files they are. Its own
         folder, <code>mcp/</code>, is its own npm package: <code>@nurvus/ui</code> carries no MCP code.
-      </p>
+      </T></p>
       { /* A diagram, not code: no line numbers, no wrapping (it scrolls sideways on a phone). */ }
-      <pre className="ai-tree" tabIndex={ 0 } role="region" aria-label="The repo's folders"><code>{ TREE }</code></pre>
-      <h3 className="gd-h3">From This Repo to Your Agent</h3>
+      <pre className="ai-tree" tabIndex={ 0 } role="region" aria-label={ tx("The repo's folders") }><code>{ TREE }</code></pre>
+      <h3 className="gd-h3"><T>From This Repo to Your Agent</T></h3>
       <ol className="ai-flow" role="list">
         { FLOW.map(([title, text]) => (
           <li key={ title }>
-            <strong>{ title }</strong>
-            <span>{ text }</span>
+            <strong>{ tx(title) }</strong>
+            <span>{ tx(text) }</span>
           </li>
         )) }
       </ol>
 
-      <h2 className="gd-h2">How It Stays Current</h2>
+      <h2 className="gd-h2"><T>How It Stays Current</T></h2>
       <ul className="gd-list">
-        <li><strong>Built from the source:</strong> the props come from the components themselves and the rules from their <code>.md</code> files, read the way this site reads them; the guides are this site&apos;s pages rendered to text. Nothing is written twice.</li>
-        <li><strong>One release, one moment:</strong> a release carries the docs as they were when it was built. <code>npx -y @nurvus/mcp</code> fetches the newest.</li>
-        <li><strong>Tested before it ships:</strong> with the site's own checks, a test client connects to it: the handshake, every tool, and its answers against the files they came from.</li>
+        <li><T><strong>Built from the source:</strong> the props come from the components themselves and the rules from their <code>.md</code> files, read the way this site reads them; the guides are this site&apos;s pages rendered to text. Nothing is written twice.</T></li>
+        <li><T><strong>One release, one moment:</strong> a release carries the docs as they were when it was built. <code>npx -y @nurvus/mcp</code> fetches the newest.</T></li>
+        <li><T><strong>Tested before it ships:</strong> with the site's own checks, a test client connects to it: the handshake, every tool, and its answers against the files they came from.</T></li>
       </ul>
 
-      <h2 className="gd-h2">Run It from a Checkout</h2>
-      <p className="gd-p">To try a change before it is released:</p>
+      <h2 className="gd-h2"><T>Run It from a Checkout</T></h2>
+      <p className="gd-p"><T>To try a change before it is released:</T></p>
       <Example owner="Guide" code={ LOCAL } mode="static" lang="text" />
     </div>
   );

@@ -5,6 +5,7 @@ import Logo, { Wordmark } from '../components/Logo';
 import { useBrandFx, Burst } from '../components/brandFx';
 import { FRAMEWORKS, useFramework, setFramework } from '../framework';
 import { href } from '../router';
+import { tx } from '../i18n/T';
 import './HomeHero.scss';
 
 // The top of the front page: "Crown" (the other layouts, Stack, Lockup and
@@ -96,7 +97,7 @@ function Install() {
   };
   return (
     <div className="hh-install">
-      <div className="hh-pm" role="group" aria-label="Package manager">
+      <div className="hh-pm" role="group" aria-label={ tx('Package manager') }>
         { MANAGERS.map((m) => (
           <button key={ m.id } type="button" aria-pressed={ m.id === manager } onClick={ () => setManager(m.id) }>{ m.id }</button>
         )) }
@@ -106,7 +107,7 @@ function Install() {
         <button type="button" className="hh-copy" onClick={ copy } aria-label={ `Copy “${command}”` }>
           <Icon name={ copied ? 'check' : 'copy' } />
         </button>
-        <span className="dx-sr-only" role="status">{ copied ? 'Copied' : '' }</span>
+        <span className="dx-sr-only" role="status">{ copied ? tx('Copied') : '' }</span>
       </div>
     </div>
   );
@@ -121,8 +122,8 @@ function Hello() {
   return (
     <figure className="hh-hello">
       <figcaption className="hh-hello-bar">
-        <span>Hello, world</span>
-        <span className="hh-switch" role="group" aria-label="Framework">
+        <span>{ tx('Hello, world') }</span>
+        <span className="hh-switch" role="group" aria-label={ tx('Framework') }>
           { FRAMEWORKS.map((f) => (
             <button key={ f.id } type="button" aria-pressed={ framework === f.id } onClick={ () => setFramework(f.id) }>{ f.name }</button>
           )) }
@@ -130,7 +131,7 @@ function Hello() {
       </figcaption>
       <Example key={ framework } owner="Home" code={ HELLO[framework] } mode="static" />
       <div className="hh-hello-result">
-        <span className="hh-hello-label">Result</span>
+        <span className="hh-hello-label">{ tx('Result') }</span>
         <Button type="primary">Hello, World!</Button>
         <span className="hh-hello-file">{ framework === 'respawn' ? 'main.js' : 'main.jsx' }</span>
       </div>
@@ -165,14 +166,14 @@ function Pitch({ variant }) {
       { heroVariants.map((v) => (
         <div key={ v.id } className="hh-variant" data-variant={ v.id } data-shown={ v.id === variant.id } aria-hidden={ v.id === variant.id ? undefined : 'true' }>
           <p className="hh-headline">
-            <span className="dx-sr-only">{ v.headline }</span>
+            <span className="dx-sr-only">{ tx(v.headline) }</span>
             <span aria-hidden="true">
-              { v.headline.split(' ').map((word, i, all) => (
+              { tx(v.headline).split(' ').map((word, i, all) => (
                 <React.Fragment key={ i }><span className="hh-w"><span style={ { '--w': i } }>{ word }</span></span>{ i < all.length - 1 ? ' ' : '' }</React.Fragment>
               )) }
             </span>
           </p>
-          <p className="hh-description">{ v.description }</p>
+          <p className="hh-description">{ tx(v.description) }</p>
         </div>
       )) }
     </div>
@@ -206,13 +207,13 @@ export default function HomeHero() {
               NURVUS writes a button's (Patterns › Writing, its first rule; Button, The rules: "Labels are Title
               Case"). */ }
           <div className="hh-actions">
-            <Button type="primary" size="large" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>Get Started</Button>
-            <Button type="secondary" size="large" href={ href('Components') }>Browse Components</Button>
+            <Button type="primary" size="large" href={ framework === 'respawn' ? href('Respawn') : href('Guides', 'React') }>{ tx('Get Started') }</Button>
+            <Button type="secondary" size="large" href={ href('Components') }>{ tx('Browse Components') }</Button>
           </div>
           <div className="hh-works">
             { /* A few simple check categories, Respawn among them: React, Respawn, TypeScript, Accessible, and MCP or
                 Agents in place of "AI-ready". */ }
-            { ['React', 'TypeScript', 'Accessible', 'MCP'].map((w) => <span key={ w }><Icon name="check" />{ w }</span>) }
+            { ['React', 'TypeScript', 'Accessible', 'MCP'].map((w) => <span key={ w }><Icon name="check" />{ tx(w) }</span>) }
           </div>
         </div>
         <Hello />

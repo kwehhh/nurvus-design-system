@@ -1,5 +1,6 @@
 import React from 'react';
 import { Button, Panel, SegmentedControl, Slider, Tag, Text } from '@nurvus/ui';
+import T, { tx } from '../i18n/T';
 import './SpacingSandbox.scss';
 
 // The Spacing Sandbox. Sliders that snap to the spacing steps let a reader try by hand how each section, and each
@@ -318,7 +319,7 @@ export default function SpacingSandbox() {
                 )) : null }
                 { state.first && f && firstH < f.height ? (
                   <div className="sb-first" style={ { top: firstH * scale } }>
-                    <span>First screen ends: { firstH }</span>
+                    <span>{ tx('First screen ends:') } { firstH }</span>
                   </div>
                 ) : null }
               </div>
@@ -337,54 +338,54 @@ export default function SpacingSandbox() {
               </p>
             </>
           ) : (
-            <p>A sample page of NURVUS parts: a hero, two sections, a row of cards, a card with two buttons, a footer.</p>
+            <p><T>A sample page of NURVUS parts: a hero, two sections, a row of cards, a card with two buttons, a footer.</T></p>
           ) }
         </div>
       </div>
 
       <div className="sb-controls">
         <Panel
-          title="Spacing"
+          title={ tx('Spacing') }
           titleLevel={ 3 }
           padding="medium"
           actions={ (
             <Button size="mini" type="ghost" aria-expanded={ !state.fold } onClick={ () => change((was) => ({ fold: !was.fold })) }>
-              { state.fold ? 'Open' : 'Fold' }
+              { tx(state.fold ? 'Open' : 'Fold') }
             </Button>
           ) }
         >
           <div className="sb-controls-body" hidden={ state.fold }>
             <div className="sb-group">
-              <p className="sb-h">Start from</p>
+              <p className="sb-h"><T>Start from</T></p>
               <SegmentedControl
                 size="small"
-                label="Start from"
-                options={ PRESETS.map((p) => ({ value: p.id, label: p.name })) }
+                label={ tx('Start from') }
+                options={ PRESETS.map((p) => ({ value: p.id, label: tx(p.name) })) }
                 value={ preset ? preset.id : 'custom' }
                 onChange={ (id) => change(() => ({ v: { ...PRESETS.find((p) => p.id === id).v } })) }
               />
-              <p className="sb-says">{ preset ? <><strong>{ preset.name }:</strong> { preset.says }</> : <><strong>Your own mix.</strong> Copy My Picks gives it as text.</> }</p>
+              <p className="sb-says">{ preset ? <T><strong>{ preset.name }:</strong> { preset.says }</T> : <T><strong>Your own mix.</strong> Copy My Picks gives it as text.</T> }</p>
             </div>
             <div className="sb-group">
-              <p className="sb-h">Width</p>
+              <p className="sb-h"><T>Width</T></p>
               <SegmentedControl
                 size="small"
-                label="Width"
-                options={ Object.entries(WIDTHS).map(([id, w]) => ({ value: id, label: w.name })) }
+                label={ tx('Width') }
+                options={ Object.entries(WIDTHS).map(([id, w]) => ({ value: id, label: w.phone ? w.name : tx(w.name) })) }
                 value={ state.width }
                 onChange={ (id) => change(() => ({ width: id })) }
               />
-              <p className="sb-says">The first screen at { W.phone ? W.w : 'a desk' }: { W.screen }.</p>
+              <p className="sb-says"><T>The first screen at { W.phone ? W.w : 'a desk' }: { W.screen }.</T></p>
             </div>
             <div className="sb-tools">
-              <Button size="small" type={ state.px ? 'primary' : 'secondary' } aria-pressed={ state.px } onClick={ () => change((was) => ({ px: !was.px })) }>Show px</Button>{ ' ' }
-              <Button size="small" type={ state.first ? 'primary' : 'secondary' } aria-pressed={ state.first } onClick={ () => change((was) => ({ first: !was.first })) }>First Screen</Button>{ ' ' }
-              <Button size="small" type="secondary" onClick={ copy }>Copy My Picks</Button>
+              <Button size="small" type={ state.px ? 'primary' : 'secondary' } aria-pressed={ state.px } onClick={ () => change((was) => ({ px: !was.px })) }>{ tx('Show px') }</Button>{ ' ' }
+              <Button size="small" type={ state.first ? 'primary' : 'secondary' } aria-pressed={ state.first } onClick={ () => change((was) => ({ first: !was.first })) }>{ tx('First Screen') }</Button>{ ' ' }
+              <Button size="small" type="secondary" onClick={ copy }>{ tx('Copy My Picks') }</Button>
             </div>
             { copied ? (
               <div className="sb-copied">
-                <p role="status">{ copied.ok ? 'Copied. The address holds your picks too.' : 'This page can\'t copy on its own here: the text below is selected, ready to copy. The address holds your picks too.' }</p>
-                <pre ref={ picked } tabIndex={ 0 } aria-label="Your picks">{ copied.text }</pre>
+                <p role="status">{ tx(copied.ok ? 'Copied. The address holds your picks too.' : 'This page can\'t copy on its own here: the text below is selected, ready to copy. The address holds your picks too.') }</p>
+                <pre ref={ picked } tabIndex={ 0 } aria-label={ tx('Your picks') }>{ copied.text }</pre>
               </div>
             ) : null }
             { KNOBS.map((n) => {
@@ -394,16 +395,16 @@ export default function SpacingSandbox() {
               return (
                 <div className="sb-knob" key={ n.k } data-k={ n.k }>
                   <div className="sb-knob-head">
-                    <span className="sb-name">{ n.label }</span>{ ' ' }
+                    <span className="sb-name">{ tx(n.label) }</span>{ ' ' }
                     <span className="sb-value"><strong>{ v }</strong> px</span>{ ' ' }
-                    { atDefault ? <Tag>Default</Tag> : (
-                      <Button size="mini" type="outline" aria-label={ `${n.label}: back to the default, ${d}` } onClick={ () => pick(n.k, null) }>Default { d }</Button>
+                    { atDefault ? <Tag>{ tx('Default') }</Tag> : (
+                      <Button size="mini" type="outline" aria-label={ `${tx(n.label)}: ${tx('back to the default')}, ${d}` } onClick={ () => pick(n.k, null) }>{ tx('Default') } { d }</Button>
                     ) }
                   </div>
                   { /* The marks only in a browser: the AI agents' copy of this page (the MCP) has the steps once, in the line below. */ }
                   <Slider
                     className="sb-slider"
-                    label={ n.label }
+                    label={ tx(n.label) }
                     hideLabel
                     steps={ STEPS }
                     value={ v }
@@ -412,11 +413,11 @@ export default function SpacingSandbox() {
                     format={ (s) => `${s} px` }
                     onChange={ (s) => pick(n.k, s) }
                   />
-                  <p className="sb-hint">{ n.hint }{ n.phoneOnly && !phone ? ' Pick 320 or 393 to see it.' : '' }</p>
+                  <p className="sb-hint">{ tx(n.hint) }{ n.phoneOnly && !phone ? ` ${tx('Pick 320 or 393 to see it.')}` : '' }</p>
                 </div>
               );
             }) }
-            <p className="sb-foot">Steps: { STEPS.join(', ') }. 64 is for hero and page-level space; nothing goes above it.</p>
+            <p className="sb-foot"><T>Steps: { STEPS.join(', ') }. 64 is for hero and page-level space; nothing goes above it.</T></p>
           </div>
         </Panel>
       </div>

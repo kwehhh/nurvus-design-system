@@ -3,6 +3,8 @@ import { Button, Icon, Layout, Panel, Text, Title, themes, setTheme, themeRoles 
 import Example from '../examples/Example';
 import { href } from '../router';
 import HomeHero from './HomeHero';
+import T, { tx } from '../i18n/T';
+import { nameEnglish } from '../i18n/pages';
 import { HomeBackdrop } from '../components/Backdrop';
 import './Home.scss';
 
@@ -18,12 +20,12 @@ function ThemeTile({ theme }) {
       <Layout itemSpacing={ 8 }>
         <Layout display="flex" alignItems="center" justifyContent="space-between">
           <Title level={ 4 }>{ theme.name }</Title>
-          <span className="hm-theme-mode"><Icon name={ dark ? 'moon' : 'sun' } />{ dark ? 'Dark' : 'Light' }</span>
+          <span className="hm-theme-mode"><Icon name={ dark ? 'moon' : 'sun' } />{ tx(dark ? 'Dark' : 'Light') }</span>
         </Layout>
         <Text as="p" variant="caption" tone="muted">{ theme.keywords }</Text>
         <Layout display="flex" alignItems="center" itemSpacing={ 8 }>
-          <Button type="primary" size="mini" onClick={ () => setTheme(theme.id, { persist: false }) }>Use This Theme</Button>
-          <a className="hm-theme-link" href={ href('Themes', theme.name) }>Details</a>
+          <Button type="primary" size="mini" onClick={ () => setTheme(theme.id, { persist: false }) }>{ tx('Use This Theme') }</Button>
+          <a className="hm-theme-link" href={ href('Themes', theme.name) }>{ tx('Details') }</a>
         </Layout>
       </Layout>
     </div>
@@ -98,6 +100,8 @@ createRoot(document.getElementById('root')).render(<App />);
 export default function Home() {
   const light = themes.filter((t) => t.mode === 'light').length;
   const dark = themes.length - light;
+  // The two-tone headline keeps its English address in every language (as T does for a heading of plain words).
+  nameEnglish(tx('Same Components. <1>Every Theme.</1>').replace(/<\/?\d+>/g, ''), 'Same Components. Every Theme.');
   return (
     <div className="dx-page hm">
       { /* The Crown top (the mark, huge, then two columns: the headline and install on the left, Hello world on the
@@ -110,23 +114,23 @@ export default function Home() {
           headings, "Every Theme." in the accent; How Theming Works one size down (the title role, 22) under the tiles;
           each step's title beside its number. */ }
       <section className="hm-section">
-        <h2 className="hm-h2">Same Components. <span className="hm-h2-accent">Every Theme.</span></h2>
-        <p className="dx-lede">
+        <h2 className="hm-h2"><T>Same Components. <span className="hm-h2-accent">Every Theme.</span></T></h2>
+        <p className="dx-lede"><T>
           Each tile below is the same handful of components. Only the theme is different. Pick one to switch the whole site.
-        </p>
+        </T></p>
         <div className="hm-themes">
           { themes.map((t) => <ThemeTile key={ t.id } theme={ t } />) }
         </div>
 
-        <h3 className="hm-subhead">How Theming Works</h3>
+        <h3 className="hm-subhead"><T>How Theming Works</T></h3>
         <ol className="hm-flow">
           { STEPS.map((s) => (
             <li key={ s.n } className="hm-step">
               <div className="hm-step-head">
                 <span className="hm-step-n" aria-hidden="true">{ s.n }</span>
-                <h4>{ s.name }</h4>
+                <h4>{ tx(s.name) }</h4>
               </div>
-              <p>{ s.text }</p>
+              <p>{ tx(s.text) }</p>
               <code>{ s.code }</code>
             </li>
           )) }
@@ -134,52 +138,52 @@ export default function Home() {
       </section>
 
       <section className="hm-section">
-        <h2 className="hm-h2">Why Teams Choose It</h2>
+        <h2 className="hm-h2"><T>Why Teams Choose It</T></h2>
         <div className="hm-grid hm-grid-2">
           { why(light, dark).map((w) => (
-            <Panel key={ w.name } title={ w.name }>
-              <Text as="p" tone="muted">{ w.text }</Text>
+            <Panel key={ w.name } title={ tx(w.name) }>
+              <Text as="p" tone="muted">{ tx(w.text) }</Text>
             </Panel>
           )) }
         </div>
       </section>
 
       <section className="hm-section">
-        <h2 className="hm-h2">Try It</h2>
-        <p className="dx-lede">
+        <h2 className="hm-h2"><T>Try It</T></h2>
+        <p className="dx-lede"><T>
           Every example on this site is live code. Every @nurvus/ui component is in scope, so there is nothing to import.
-        </p>
+        </T></p>
         <Example owner="Home" code={ TRY } codeOpen />
       </section>
 
       <section className="hm-section">
-        <h2 className="hm-h2">Built with, Built For</h2>
+        <h2 className="hm-h2"><T>Built with, Built For</T></h2>
         <div className="hm-grid hm-grid-3">
           { STACK.map((s) => (
             <div key={ s.name } className="hm-stack">
-              <h3>{ s.name }</h3>
-              <p>{ s.text }</p>
+              <h3><T>{ s.name }</T></h3>
+              <p>{ tx(s.text) }</p>
             </div>
           )) }
         </div>
       </section>
 
       <section className="hm-section">
-        <h2 className="hm-h2">Quick Start</h2>
-        <h3 className="hm-h3">1. Install</h3>
+        <h2 className="hm-h2"><T>Quick Start</T></h2>
+        <h3 className="hm-h3"><T>1. Install</T></h3>
         <Example owner="Home" code={ INSTALL_STEP } mode="static" lang="text" />
-        <h3 className="hm-h3">2. Hello, World</h3>
+        <h3 className="hm-h3"><T>2. Hello, World</T></h3>
         <Example owner="Home" code={ HELLO_WORLD } mode="static" />
-        <p className="dx-lede">
+        <p className="dx-lede"><T>
           That's all: no theme setup. The page is Apollo White, and a visitor's saved theme comes back by itself.
           To pick another default or add a theme menu, see <a href={ href('Themes', 'Applying a theme') }>Applying a theme</a>.
-        </p>
-        <p className="hm-contrib">
+        </T></p>
+        <p className="hm-contrib"><T>
           Building the library itself? <a href={ href('Contributing', 'Add a component') }>Add a component</a> is in
           Contributing.
-        </p>
+        </T></p>
       </section>
-      <p className="hm-signoff">The Highway of the Electronic Butterfly.</p>
+      <p className="hm-signoff"><T>The Highway of the Electronic Butterfly.</T></p>
     </div>
   );
 }

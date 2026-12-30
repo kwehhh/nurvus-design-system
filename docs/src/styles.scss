@@ -395,6 +395,8 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   letter-spacing: var(--nv-type-display-tracking);
 }
 
+// A part's own light line, between its name and what it is for: the eyebrow role, in the accent.
+.dx-tagline { margin: -4px 0 8px; color: var(--nv-accent-text, var(--nv-accent)); font-size: var(--nv-type-caption-size, 14px); line-height: 20px; font-weight: 600; }
 .dx-lede { margin: 0 0 24px; color: var(--nv-text-muted); max-width: 72ch; }
 
 .dx-card-grid {

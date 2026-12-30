@@ -1,0 +1,1669 @@
+{
+  "@page": "Foundations/Spacing",
+  "Token": {
+    "ja": "トークン",
+    "tr": "Token",
+    "ru": "Токен",
+    "zh": "令牌",
+    "pt": "Token"
+  },
+  "Value": {
+    "ja": "値",
+    "tr": "Değer",
+    "ru": "Значение",
+    "zh": "值",
+    "pt": "Valor"
+  },
+  "At 16px": {
+    "ja": "16px のとき",
+    "tr": "16px'te",
+    "ru": "При 16px",
+    "zh": "16px 时",
+    "pt": "Em 16px"
+  },
+  "Size": {
+    "ja": "サイズ",
+    "tr": "Boyut",
+    "ru": "Размер",
+    "zh": "尺寸",
+    "pt": "Tamanho"
+  },
+  "Use it for": {
+    "ja": "用途",
+    "tr": "Ne için",
+    "ru": "Для чего",
+    "zh": "用途",
+    "pt": "Use para"
+  },
+  "No space: items that touch.": {
+    "ja": "スペースなし：接する項目どうし。",
+    "tr": "Boşluk yok: birbirine değen öğeler.",
+    "ru": "Без отступа: элементы, которые соприкасаются.",
+    "zh": "无间距：相互紧贴的项目。",
+    "pt": "Sem espaço: itens que se tocam."
+  },
+  "Quarter step.": {
+    "ja": "クォーターステップ。",
+    "tr": "Çeyrek adım.",
+    "ru": "Четверть шага.",
+    "zh": "四分之一步。",
+    "pt": "Quarto de passo."
+  },
+  "The one quarter step: hairlines, accent bars, nudging an icon into line.": {
+    "ja": "唯一のクォーターステップ：ヘアライン、アクセントバー、アイコンの位置の微調整。",
+    "tr": "Tek çeyrek adım: ince çizgiler, vurgu çubukları, bir ikonu hizaya getirmek.",
+    "ru": "Единственная четверть шага: волосяные линии, акцентные полоски, подгонка значка по линии.",
+    "zh": "唯一的四分之一步：细线、强调条、把图标微调对齐。",
+    "pt": "O único quarto de passo: linhas finas, barras de destaque, ajustar um ícone ao alinhamento."
+  },
+  "See it in": {
+    "ja": "使用例：",
+    "tr": "Şurada görün:",
+    "ru": "Смотрите в:",
+    "zh": "参见",
+    "pt": "Veja em"
+  },
+  "Half step.": {
+    "ja": "ハーフステップ。",
+    "tr": "Yarım adım.",
+    "ru": "Полшага.",
+    "zh": "半步。",
+    "pt": "Meio passo."
+  },
+  "Tight: an icon and its words in a line of text, a title and its subtitle, a label and its field, a tag's inner padding.": {
+    "ja": "詰める場合：文中のアイコンとその言葉、タイトルとサブタイトル、ラベルとそのフィールド、タグの内側のパディング。",
+    "tr": "Sıkı: bir metin satırındaki ikon ile sözcükleri, bir başlık ile alt başlığı, bir etiket ile alanı, bir etiketin (tag) iç boşluğu.",
+    "ru": "Плотно: значок и его слова в строке текста, заголовок и подзаголовок, подпись и её поле, внутренний отступ тега.",
+    "zh": "紧凑：一行文字中的图标与文字、标题与副标题、标签与其字段、标记的内边距。",
+    "pt": "Apertado: um ícone e suas palavras em uma linha de texto, um título e seu subtítulo, um rótulo e seu campo, o padding interno de uma tag."
+  },
+  "Default": {
+    "ja": "既定",
+    "tr": "Varsayılan",
+    "ru": "По умолчанию",
+    "zh": "默认",
+    "pt": "Padrão"
+  },
+  "Full step.": {
+    "ja": "フルステップ。",
+    "tr": "Tam adım.",
+    "ru": "Полный шаг.",
+    "zh": "全步。",
+    "pt": "Passo inteiro."
+  },
+  "The default gap between related items: buttons in a row, a search box and the filter beside it. Inside a control: a button's icon to its label.": {
+    "ja": "関連する項目どうしの既定の間隔：横に並ぶボタン、検索ボックスとその隣のフィルター。コントロールの内側では：ボタンのアイコンからラベルまで。",
+    "tr": "İlişkili öğeler arasındaki varsayılan aralık: bir sıradaki düğmeler, bir arama kutusu ile yanındaki filtre. Bir kontrolün içinde: bir düğmenin ikonundan etiketine.",
+    "ru": "Промежуток по умолчанию между связанными элементами: кнопки в ряд, поле поиска и фильтр рядом с ним. Внутри элемента управления: от значка кнопки до её подписи.",
+    "zh": "相关项目之间的默认间隙：一排按钮、搜索框和旁边的筛选器。在控件内部：按钮的图标到其标签。",
+    "pt": "O intervalo padrão entre itens relacionados: botões em uma linha, uma caixa de busca e o filtro ao lado. Dentro de um controle: do ícone de um botão ao seu rótulo."
+  },
+  "A fifth over 8.": {
+    "ja": "8 の 5 度上。",
+    "tr": "8'in bir beşli üstü.",
+    "ru": "Квинта над 8.",
+    "zh": "8 之上的五度。",
+    "pt": "Uma quinta acima de 8."
+  },
+  "Control padding, the gap between rows of a list.": {
+    "ja": "コントロールのパディング、リストの行間の間隔。",
+    "tr": "Kontrolün iç boşluğu, bir listenin satırları arasındaki aralık.",
+    "ru": "Внутренний отступ элемента управления, промежуток между строками списка.",
+    "zh": "控件的内边距、列表各行之间的间隙。",
+    "pt": "Padding de controle, o intervalo entre as linhas de uma lista."
+  },
+  "An octave over 8.": {
+    "ja": "8 の 1 オクターブ上。",
+    "tr": "8'in bir oktav üstü.",
+    "ru": "Октава над 8.",
+    "zh": "8 之上的八度。",
+    "pt": "Uma oitava acima de 8."
+  },
+  "Card padding, the gap between groups.": {
+    "ja": "カードのパディング、グループ間の間隔。",
+    "tr": "Kartın iç boşluğu, gruplar arasındaki aralık.",
+    "ru": "Внутренний отступ карточки, промежуток между группами.",
+    "zh": "卡片的内边距、组与组之间的间隙。",
+    "pt": "Padding de cartão, o intervalo entre grupos."
+  },
+  "A fifth over 16.": {
+    "ja": "16 の 5 度上。",
+    "tr": "16'nın bir beşli üstü.",
+    "ru": "Квинта над 16.",
+    "zh": "16 之上的五度。",
+    "pt": "Uma quinta acima de 16."
+  },
+  "Between blocks inside a page section.": {
+    "ja": "ページのセクション内のブロック間。",
+    "tr": "Bir sayfa bölümünün içindeki bloklar arasında.",
+    "ru": "Между блоками внутри раздела страницы.",
+    "zh": "页面区块内各块之间。",
+    "pt": "Entre blocos dentro de uma seção da página."
+  },
+  "An octave over 16.": {
+    "ja": "16 の 1 オクターブ上。",
+    "tr": "16'nın bir oktav üstü.",
+    "ru": "Октава над 16.",
+    "zh": "16 之上的八度。",
+    "pt": "Uma oitava acima de 16."
+  },
+  "Between page sections.": {
+    "ja": "ページのセクション間。",
+    "tr": "Sayfa bölümleri arasında.",
+    "ru": "Между разделами страницы.",
+    "zh": "页面区块之间。",
+    "pt": "Entre seções da página."
+  },
+  "A fifth over 32.": {
+    "ja": "32 の 5 度上。",
+    "tr": "32'nin bir beşli üstü.",
+    "ru": "Квинта над 32.",
+    "zh": "32 之上的五度。",
+    "pt": "Uma quinta acima de 32."
+  },
+  "Large section breaks.": {
+    "ja": "大きなセクションの区切り。",
+    "tr": "Büyük bölüm araları.",
+    "ru": "Крупные разрывы между разделами.",
+    "zh": "大的区块分隔。",
+    "pt": "Grandes quebras de seção."
+  },
+  "An octave over 32.": {
+    "ja": "32 の 1 オクターブ上。",
+    "tr": "32'nin bir oktav üstü.",
+    "ru": "Октава над 32.",
+    "zh": "32 之上的八度。",
+    "pt": "Uma oitava acima de 32."
+  },
+  "Hero and page-level whitespace.": {
+    "ja": "ヒーローやページ全体の余白。",
+    "tr": "Hero ve sayfa düzeyindeki beyaz alan.",
+    "ru": "Воздух вокруг hero-блока и на уровне страницы.",
+    "zh": "主视觉区和页面级的留白。",
+    "pt": "Espaço em branco de hero e no nível da página."
+  },
+  "Space": {
+    "ja": "スペース",
+    "tr": "Boşluk",
+    "ru": "Отступ",
+    "zh": "间距",
+    "pt": "Espaço"
+  },
+  "How related": {
+    "ja": "関係の近さ",
+    "tr": "Ne kadar ilişkili",
+    "ru": "Насколько связаны",
+    "zh": "关系远近",
+    "pt": "Quão relacionados"
+  },
+  "What it says": {
+    "ja": "伝えること",
+    "tr": "Ne söyler",
+    "ru": "Что это говорит",
+    "zh": "表达的意思",
+    "pt": "O que diz"
+  },
+  "For example": {
+    "ja": "例",
+    "tr": "Örneğin",
+    "ru": "Например",
+    "zh": "例如",
+    "pt": "Por exemplo"
+  },
+  "Same item": {
+    "ja": "同じ項目",
+    "tr": "Aynı öğe",
+    "ru": "Один элемент",
+    "zh": "同一项目",
+    "pt": "Mesmo item"
+  },
+  "These are one thing.": {
+    "ja": "これらはひとつのものです。",
+    "tr": "Bunlar tek bir şeydir.",
+    "ru": "Это одно целое.",
+    "zh": "它们是一个整体。",
+    "pt": "Estes são uma coisa só."
+  },
+  "A title and its subtitle line. An icon and its words in a sentence. A label, its field and its hint.": {
+    "ja": "タイトルとそのサブタイトル行。文中のアイコンとその言葉。ラベル、そのフィールド、そのヒント。",
+    "tr": "Bir başlık ile alt başlık satırı. Bir cümledeki ikon ile sözcükleri. Bir etiket, alanı ve ipucu.",
+    "ru": "Заголовок и строка подзаголовка. Значок и его слова в предложении. Подпись, её поле и подсказка к нему.",
+    "zh": "标题与其副标题行。句子中的图标与文字。标签、其字段及其提示。",
+    "pt": "Um título e sua linha de subtítulo. Um ícone e suas palavras em uma frase. Um rótulo, seu campo e sua dica."
+  },
+  "Same group": {
+    "ja": "同じグループ",
+    "tr": "Aynı grup",
+    "ru": "Одна группа",
+    "zh": "同一组",
+    "pt": "Mesmo grupo"
+  },
+  "These work together.": {
+    "ja": "これらは一緒に働きます。",
+    "tr": "Bunlar birlikte çalışır.",
+    "ru": "Они работают вместе.",
+    "zh": "它们协同工作。",
+    "pt": "Estes trabalham juntos."
+  },
+  "Buttons side by side. A checkbox and its words. A search box, the filter beside it, and the filters under it.": {
+    "ja": "横に並ぶボタン。チェックボックスとその言葉。検索ボックス、その隣のフィルター、その下のフィルター。",
+    "tr": "Yan yana düğmeler. Bir onay kutusu ile sözcükleri. Bir arama kutusu, yanındaki filtre ve altındaki filtreler.",
+    "ru": "Кнопки рядом. Флажок и его слова. Поле поиска, фильтр рядом с ним и фильтры под ним.",
+    "zh": "并排的按钮。复选框与其文字。搜索框、旁边的筛选器，以及下方的筛选器。",
+    "pt": "Botões lado a lado. Uma caixa de seleção e suas palavras. Uma caixa de busca, o filtro ao lado e os filtros abaixo dela."
+  },
+  "Same section": {
+    "ja": "同じセクション",
+    "tr": "Aynı bölüm",
+    "ru": "Один раздел",
+    "zh": "同一区块",
+    "pt": "Mesma seção"
+  },
+  "Different groups, one job.": {
+    "ja": "別々のグループ、ひとつの仕事。",
+    "tr": "Farklı gruplar, tek iş.",
+    "ru": "Разные группы, одна задача.",
+    "zh": "不同的组，同一件事。",
+    "pt": "Grupos diferentes, uma só tarefa."
+  },
+  "The search and filters, then the table they narrow. A form's fields, then its buttons. The padding inside a card.": {
+    "ja": "検索とフィルター、そしてそれらが絞り込むテーブル。フォームのフィールド、そしてそのボタン。カードの内側のパディング。",
+    "tr": "Arama ve filtreler, sonra onların daralttığı tablo. Bir formun alanları, sonra düğmeleri. Bir kartın iç boşluğu.",
+    "ru": "Поиск и фильтры, затем таблица, которую они сужают. Поля формы, затем её кнопки. Внутренний отступ карточки.",
+    "zh": "搜索和筛选器，然后是它们筛选的表格。表单的字段，然后是它的按钮。卡片内部的内边距。",
+    "pt": "A busca e os filtros, depois a tabela que eles filtram. Os campos de um formulário, depois seus botões. O padding dentro de um cartão."
+  },
+  "Different sections": {
+    "ja": "別々のセクション",
+    "tr": "Farklı bölümler",
+    "ru": "Разные разделы",
+    "zh": "不同区块",
+    "pt": "Seções diferentes"
+  },
+  "Separate things.": {
+    "ja": "別々のものです。",
+    "tr": "Ayrı şeyler.",
+    "ru": "Отдельные вещи.",
+    "zh": "各自独立的东西。",
+    "pt": "Coisas separadas."
+  },
+  "One section of a page to the next. The page's own frame on a desk.": {
+    "ja": "ページのあるセクションから次のセクションまで。デスクトップでのページ自体のフレーム。",
+    "tr": "Sayfanın bir bölümünden sonrakine. Masaüstünde sayfanın kendi çerçevesi.",
+    "ru": "От одного раздела страницы до следующего. Собственная рамка страницы на десктопе.",
+    "zh": "页面的一个区块到下一个区块。桌面端页面自身的外框。",
+    "pt": "De uma seção da página à seguinte. A própria moldura da página em um desktop."
+  },
+  "On a desk": {
+    "ja": "デスクトップ",
+    "tr": "Masaüstünde",
+    "ru": "На десктопе",
+    "zh": "桌面端",
+    "pt": "Em um desktop"
+  },
+  "On a phone": {
+    "ja": "スマートフォン",
+    "tr": "Telefonda",
+    "ru": "На телефоне",
+    "zh": "手机上",
+    "pt": "Em um celular"
+  },
+  "Where": {
+    "ja": "場所",
+    "tr": "Nerede",
+    "ru": "Где",
+    "zh": "位置",
+    "pt": "Onde"
+  },
+  "The page's frame, on all four sides": {
+    "ja": "ページのフレーム、四辺すべて",
+    "tr": "Sayfanın çerçevesi, dört kenarda da",
+    "ru": "Рамка страницы, со всех четырёх сторон",
+    "zh": "页面的外框，四边都是",
+    "pt": "A moldura da página, nos quatro lados"
+  },
+  "A Modal, from the screen's edge": {
+    "ja": "Modal、画面の端から",
+    "tr": "Bir Modal, ekranın kenarından",
+    "ru": "Modal, от края экрана",
+    "zh": "Modal，距屏幕边缘",
+    "pt": "Um Modal, a partir da borda da tela"
+  },
+  "Inside a Modal": {
+    "ja": "Modal の内側",
+    "tr": "Bir Modal'ın içinde",
+    "ru": "Внутри Modal",
+    "zh": "Modal 内部",
+    "pt": "Dentro de um Modal"
+  },
+  "Inside a Sheet, at its sides and under what it holds": {
+    "ja": "Sheet の内側、その両側と中身の下",
+    "tr": "Bir Sheet'in içinde, yanlarında ve içindekilerin altında",
+    "ru": "Внутри Sheet, по бокам и под его содержимым",
+    "zh": "Sheet 内部，两侧以及内容下方",
+    "pt": "Dentro de um Sheet, nas laterais e abaixo do que ele contém"
+  },
+  "Between the sections or rows inside a window (a panel's sections, a form's fields)": {
+    "ja": "ウィンドウ内のセクションや行の間（パネルのセクション、フォームのフィールド）",
+    "tr": "Bir pencerenin içindeki bölümler veya satırlar arasında (bir panelin bölümleri, bir formun alanları)",
+    "ru": "Между разделами или строками внутри окна (разделы панели, поля формы)",
+    "zh": "窗口内各区块或各行之间（面板的区块、表单的字段）",
+    "pt": "Entre as seções ou linhas dentro de uma janela (as seções de um painel, os campos de um formulário)"
+  },
+  "Inside a card (a Panel, a StatTile)": {
+    "ja": "カードの内側（Panel、StatTile）",
+    "tr": "Bir kartın içinde (bir Panel, bir StatTile)",
+    "ru": "Внутри карточки (Panel, StatTile)",
+    "zh": "卡片内部（Panel、StatTile）",
+    "pt": "Dentro de um cartão (um Panel, um StatTile)"
+  },
+  "Between the cards of a grid, across and down": {
+    "ja": "グリッドのカード間、縦横とも",
+    "tr": "Bir ızgaranın kartları arasında, yatayda ve dikeyde",
+    "ru": "Между карточками сетки, по горизонтали и по вертикали",
+    "zh": "网格的卡片之间，横向和纵向",
+    "pt": "Entre os cartões de uma grade, na horizontal e na vertical"
+  },
+  "Between blocks stacked down the page (the filters, then the list they narrow)": {
+    "ja": "ページに縦に積まれたブロック間（フィルター、そしてそれが絞り込むリスト）",
+    "tr": "Sayfada alt alta dizilen bloklar arasında (filtreler, sonra onların daralttığı liste)",
+    "ru": "Между блоками, идущими друг под другом по странице (фильтры, затем список, который они сужают)",
+    "zh": "页面上纵向堆叠的块之间（筛选器，然后是它们筛选的列表）",
+    "pt": "Entre blocos empilhados ao longo da página (os filtros, depois a lista que eles filtram)"
+  },
+  "Between the rows of a list, and the rows or fields inside a card": {
+    "ja": "リストの行間、およびカード内の行やフィールドの間",
+    "tr": "Bir listenin satırları arasında ve bir kartın içindeki satırlar veya alanlar arasında",
+    "ru": "Между строками списка, а также между строками или полями внутри карточки",
+    "zh": "列表各行之间，以及卡片内各行或各字段之间",
+    "pt": "Entre as linhas de uma lista, e entre as linhas ou os campos dentro de um cartão"
+  },
+  "Between": {
+    "ja": "どこの間",
+    "tr": "Arasında",
+    "ru": "Между чем",
+    "zh": "两者之间",
+    "pt": "Entre"
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por quê"
+  },
+  "The header and the hero (desk / phone)": {
+    "ja": "ヘッダーとヒーロー（デスクトップ / スマートフォン）",
+    "tr": "Üst bilgi ile hero (masaüstü / telefon)",
+    "ru": "Шапка и hero-блок (десктоп / телефон)",
+    "zh": "页头与主视觉区（桌面端 / 手机）",
+    "pt": "O cabeçalho e o hero (desktop / celular)"
+  },
+  "64 is hero whitespace; on a phone, sections are 24 apart.": {
+    "ja": "64 はヒーローの余白です。スマートフォンではセクション間は 24 です。",
+    "tr": "64, hero'nun beyaz alanıdır; telefonda bölümler 24 aralıklıdır.",
+    "ru": "64 — это воздух hero-блока; на телефоне разделы отстоят друг от друга на 24.",
+    "zh": "64 是主视觉区的留白；在手机上，区块之间相距 24。",
+    "pt": "64 é o espaço em branco do hero; em um celular, as seções ficam a 24 uma da outra."
+  },
+  "A display headline and the line under it": {
+    "ja": "ディスプレイ見出しとその下の行",
+    "tr": "Bir display başlığı ile altındaki satır",
+    "ru": "Крупный заголовок и строка под ним",
+    "zh": "展示级标题与其下方的一行",
+    "pt": "Um título de destaque e a linha abaixo dele"
+  },
+  "Same item, at display size: 4 reads as touching under 28px-and-up type.": {
+    "ja": "同じ項目、ディスプレイサイズの場合：28px 以上の文字の下では 4 はくっついて見えます。",
+    "tr": "Aynı öğe, display boyutunda: 28px ve üstü yazının altında 4 değiyormuş gibi görünür.",
+    "ru": "Один элемент, в крупном размере: под шрифтом 28px и больше отступ 4 выглядит как касание.",
+    "zh": "同一项目，在展示级字号下：在 28px 及以上的文字下方，4 看起来像贴在一起。",
+    "pt": "Mesmo item, em tamanho de destaque: abaixo de um texto de 28px ou mais, 4 parece encostado."
+  },
+  "That line and the buttons": {
+    "ja": "その行とボタン",
+    "tr": "O satır ile düğmeler",
+    "ru": "Эта строка и кнопки",
+    "zh": "那一行与按钮",
+    "pt": "Essa linha e os botões"
+  },
+  "Blocks inside a section.": {
+    "ja": "セクション内のブロック。",
+    "tr": "Bir bölümün içindeki bloklar.",
+    "ru": "Блоки внутри раздела.",
+    "zh": "区块内的块。",
+    "pt": "Blocos dentro de uma seção."
+  },
+  "The buttons and their note": {
+    "ja": "ボタンとその注記",
+    "tr": "Düğmeler ile notları",
+    "ru": "Кнопки и примечание к ним",
+    "zh": "按钮与其说明",
+    "pt": "Os botões e sua nota"
+  },
+  "Same group: the note is about the buttons.": {
+    "ja": "同じグループ：注記はボタンについてのものです。",
+    "tr": "Aynı grup: not, düğmelerle ilgilidir.",
+    "ru": "Одна группа: примечание относится к кнопкам.",
+    "zh": "同一组：说明是关于这些按钮的。",
+    "pt": "Mesmo grupo: a nota é sobre os botões."
+  },
+  "The hero and the next section": {
+    "ja": "ヒーローと次のセクション",
+    "tr": "Hero ile sonraki bölüm",
+    "ru": "Hero-блок и следующий раздел",
+    "zh": "主视觉区与下一个区块",
+    "pt": "O hero e a seção seguinte"
+  },
+  "A large section break.": {
+    "ja": "大きなセクションの区切り。",
+    "tr": "Büyük bir bölüm arası.",
+    "ru": "Крупный разрыв между разделами.",
+    "zh": "一个大的区块分隔。",
+    "pt": "Uma grande quebra de seção."
+  },
+  "Found": {
+    "ja": "見つかったこと",
+    "tr": "Bulunan",
+    "ru": "Найдено",
+    "zh": "发现",
+    "pt": "Encontrado"
+  },
+  "Now": {
+    "ja": "現在",
+    "tr": "Şimdi",
+    "ru": "Стало",
+    "zh": "现在",
+    "pt": "Agora"
+  },
+  "This site's own page frame": {
+    "ja": "このサイト自体のページフレーム",
+    "tr": "Bu sitenin kendi sayfa çerçevesi",
+    "ru": "Собственная рамка страницы этого сайта",
+    "zh": "本站自身的页面外框",
+    "pt": "A própria moldura de página deste site"
+  },
+  "was 28 from the top and 32 from the sides on a desk, and 20 and 16 on a phone: off the scale, and different on each axis.": {
+    "ja": "デスクトップでは上から 28、横から 32、スマートフォンでは 20 と 16 でした：スケール外で、軸ごとに違っていました。",
+    "tr": "masaüstünde üstten 28, yanlardan 32; telefonda 20 ve 16 idi: ölçek dışı ve her eksende farklı.",
+    "ru": "была 28 сверху и 32 по бокам на десктопе, а на телефоне 20 и 16: вне шкалы и по-разному на каждой оси.",
+    "zh": "在桌面端距顶部 28、距两侧 32，在手机上是 20 和 16：不在刻度上，而且每个方向都不一样。",
+    "pt": "ficava a 28 do topo e 32 das laterais em um desktop, e a 20 e 16 em um celular: fora da escala e diferente em cada eixo."
+  },
+  "Now 32 all round on a desk and 16 on a phone.": {
+    "ja": "現在はデスクトップで四辺とも 32、スマートフォンで 16 です。",
+    "tr": "Artık masaüstünde her yanda 32, telefonda 16.",
+    "ru": "Теперь 32 со всех сторон на десктопе и 16 на телефоне.",
+    "zh": "现在桌面端四周都是 32，手机上是 16。",
+    "pt": "Agora 32 em toda a volta em um desktop e 16 em um celular."
+  },
+  "Inside a control": {
+    "ja": "コントロールの内側",
+    "tr": "Bir kontrolün içinde",
+    "ru": "Внутри элемента управления",
+    "zh": "控件内部",
+    "pt": "Dentro de um controle"
+  },
+  "a table cell padded 10 above and below, so a row was 41: off the scale and off the grid.": {
+    "ja": "テーブルのセルの上下のパディングが 10 で、行が 41 になっていました：スケール外で、グリッドからも外れていました。",
+    "tr": "bir tablo hücresinin üstte ve altta iç boşluğu 10'du, bu yüzden bir satır 41'di: ölçek dışı ve ızgara dışı.",
+    "ru": "ячейка таблицы имела отступ 10 сверху и снизу, так что строка была 41: вне шкалы и вне сетки.",
+    "zh": "表格单元格上下内边距为 10，所以一行是 41：不在刻度上，也不在网格上。",
+    "pt": "uma célula de tabela tinha padding de 10 acima e abaixo, então uma linha tinha 41: fora da escala e fora da grade."
+  },
+  "A control's height is what sits on the grid (24, 32, 40, 48, 56); its padding above and below is what that height leaves. A table cell now pads 8, and a one-line row is held at exactly 40 with its line counted inside. A Button's side padding is on the scale: 16 at 40 tall and up, 12 at 32, 8 at 24 (it was 14 and 10).": {
+    "ja": "グリッドに乗るのはコントロールの高さ（24、32、40、48、56）です。上下のパディングは、その高さから残る分です。テーブルのセルのパディングは現在 8 で、1 行の行はその行の高さを含めてちょうど 40 に保たれます。Button の左右のパディングはスケールに乗っています：高さ 40 以上で 16、32 で 12、24 で 8（以前は 14 と 10 でした）。",
+    "tr": "Izgaraya oturan şey bir kontrolün yüksekliğidir (24, 32, 40, 48, 56); üstteki ve alttaki iç boşluğu o yükseklikten kalandır. Bir tablo hücresinin iç boşluğu artık 8'dir ve tek satırlık bir satır, satır yüksekliği içinde sayılarak tam 40'ta tutulur. Bir Button'ın yan iç boşluğu ölçektedir: 40 ve üstü yükseklikte 16, 32'de 12, 24'te 8 (önceden 14 ve 10'du).",
+    "ru": "На сетку ложится высота элемента управления (24, 32, 40, 48, 56); его отступ сверху и снизу — то, что эта высота оставляет. Ячейка таблицы теперь имеет отступ 8, а строка в одну линию удерживается ровно на 40 с учётом её линии внутри. Боковой отступ Button — на шкале: 16 при высоте 40 и больше, 12 при 32, 8 при 24 (было 14 и 10).",
+    "zh": "落在网格上的是控件的高度（24、32、40、48、56）；上下的内边距是这个高度剩下的部分。表格单元格现在的内边距是 8，单行的行连同其行高在内固定为恰好 40。Button 的左右内边距在刻度上：高 40 及以上为 16，高 32 为 12，高 24 为 8（之前是 14 和 10）。",
+    "pt": "O que fica na grade é a altura de um controle (24, 32, 40, 48, 56); o padding acima e abaixo é o que essa altura deixa. Uma célula de tabela agora tem padding de 8, e uma linha de uma só linha de texto é mantida em exatamente 40, com sua linha contada dentro. O padding lateral de um Button está na escala: 16 com 40 de altura ou mais, 12 com 32, 8 com 24 (era 14 e 10)."
+  },
+  "A display headline": {
+    "ja": "ディスプレイ見出し",
+    "tr": "Bir display başlığı",
+    "ru": "Крупный заголовок",
+    "zh": "展示级标题",
+    "pt": "Um título de destaque"
+  },
+  "had no tier. \"A title and its subtitle: 4\" reads as touching under a 42px headline, so pages picked their own: FieldRun's home page put its line 16 under the headline and its button 28 under that (16 + 12, off the scale).": {
+    "ja": "には段階がありませんでした。「タイトルとそのサブタイトル：4」は 42px の見出しの下ではくっついて見えるため、各ページが独自に決めていました：FieldRun のホームページは見出しの 16 下に行を、その 28 下にボタンを置いていました（16 + 12、スケール外）。",
+    "tr": "için bir kademe yoktu. \"Bir başlık ile alt başlığı: 4\", 42px'lik bir başlığın altında değiyormuş gibi görünür, bu yüzden sayfalar kendi değerini seçti: FieldRun'ın ana sayfası satırını başlığın 16 altına, düğmesini de onun 28 altına koymuştu (16 + 12, ölçek dışı).",
+    "ru": "не имел уровня. «Заголовок и его подзаголовок: 4» под заголовком в 42px выглядит как касание, поэтому страницы выбирали своё: главная страница FieldRun ставила строку на 16 ниже заголовка, а кнопку — на 28 ниже неё (16 + 12, вне шкалы).",
+    "zh": "没有对应的层级。“标题与其副标题：4”在 42px 的标题下看起来像贴在一起，于是各页面自行选择：FieldRun 的首页把那一行放在标题下方 16 处，把按钮放在其下方 28 处（16 + 12，不在刻度上）。",
+    "pt": "não tinha nível. \"Um título e seu subtítulo: 4\" parece encostado abaixo de um título de 42px, então as páginas escolhiam o seu: a página inicial do FieldRun punha sua linha 16 abaixo do título e seu botão 28 abaixo dela (16 + 12, fora da escala)."
+  },
+  "At display size (28px and up) a headline and its line are 12 apart; the rest of a hero keeps its tiers (Big type, above).": {
+    "ja": "ディスプレイサイズ（28px 以上）では、見出しとその行の間は 12 です。ヒーローの残りは各段階のままです（上の「大きな文字」）。",
+    "tr": "Display boyutunda (28px ve üstü) bir başlık ile satırı arasında 12 vardır; hero'nun geri kalanı kademelerini korur (yukarıda, Büyük Yazı).",
+    "ru": "В крупном размере (28px и больше) заголовок и его строка отстоят на 12; остальное в hero-блоке сохраняет свои уровни (см. «Крупный шрифт» выше).",
+    "zh": "在展示级字号（28px 及以上）下，标题与其那一行相距 12；主视觉区的其余部分保持各自的层级（见上文“大字号”）。",
+    "pt": "Em tamanho de destaque (28px ou mais), um título e sua linha ficam a 12 um do outro; o resto de um hero mantém seus níveis (Texto Grande, acima)."
+  },
+  "\"4: an icon and its label\"": {
+    "ja": "「4：アイコンとそのラベル」",
+    "tr": "\"4: bir ikon ile etiketi\"",
+    "ru": "«4: значок и его подпись»",
+    "zh": "“4：图标与其标签”",
+    "pt": "\"4: um ícone e seu rótulo\""
+  },
+  "said this scale, while a Button puts its icon 8 from the label.": {
+    "ja": "とこのスケールには書かれていましたが、Button はアイコンをラベルから 8 離して置きます。",
+    "tr": "diyordu bu ölçek; oysa bir Button ikonunu etiketten 8 uzağa koyar.",
+    "ru": "говорила эта шкала, тогда как Button ставит свой значок на 8 от подписи.",
+    "zh": "这套刻度是这么写的，而 Button 把图标放在距标签 8 的位置。",
+    "pt": "dizia esta escala, enquanto um Button põe seu ícone a 8 do rótulo."
+  },
+  "Both are right: 4 in a line of text, 8 inside a control. The scale above now says so.": {
+    "ja": "どちらも正しいです：文中では 4、コントロールの内側では 8 です。上のスケールは現在そう書いています。",
+    "tr": "İkisi de doğru: bir metin satırında 4, bir kontrolün içinde 8. Yukarıdaki ölçek artık bunu söylüyor.",
+    "ru": "Верно и то и другое: 4 в строке текста, 8 внутри элемента управления. Шкала выше теперь так и говорит.",
+    "zh": "两者都对：一行文字中是 4，控件内部是 8。上面的刻度现在就是这么写的。",
+    "pt": "Os dois estão certos: 4 em uma linha de texto, 8 dentro de um controle. A escala acima agora diz isso."
+  },
+  "FieldRun's runs page": {
+    "ja": "FieldRun のラン一覧ページ",
+    "tr": "FieldRun'ın run'lar sayfası",
+    "ru": "Страница выездов FieldRun",
+    "zh": "FieldRun 的任务页面",
+    "pt": "A página de runs do FieldRun"
+  },
+  "had a 32 frame at the sides but 12 under the header (16 and 12 on a phone), the filters 12 under the search, and its table ran to the window's edges while the search box above it stopped at the frame.": {
+    "ja": "は横に 32 のフレームがありましたが、ヘッダーの下は 12（スマートフォンでは 16 と 12）で、フィルターは検索の 12 下にあり、テーブルはウィンドウの端まで伸びているのに、その上の検索ボックスはフレームで止まっていました。",
+    "tr": "yanlarda 32'lik bir çerçeveye, ama üst bilginin altında 12'ye sahipti (telefonda 16 ve 12); filtreler aramanın 12 altındaydı ve tablosu pencerenin kenarlarına kadar uzanırken üstündeki arama kutusu çerçevede duruyordu.",
+    "ru": "имела рамку 32 по бокам, но 12 под шапкой (16 и 12 на телефоне), фильтры на 12 ниже поиска, а её таблица доходила до краёв окна, тогда как поле поиска над ней останавливалось у рамки.",
+    "zh": "两侧的外框是 32，但页头下方只有 12（手机上是 16 和 12），筛选器在搜索下方 12 处，表格一直延伸到窗口边缘，而它上方的搜索框却停在外框处。",
+    "pt": "tinha uma moldura de 32 nas laterais, mas 12 abaixo do cabeçalho (16 e 12 em um celular), os filtros 12 abaixo da busca, e sua tabela ia até as bordas da janela enquanto a caixa de busca acima dela parava na moldura."
+  },
+  "The frame is the same on every side, 32 on a desk and 16 on a phone; the search and the filters are 8 apart; the table (or the list) is 16 below them (8 on a phone), and the table sits inside the frame like everything else.": {
+    "ja": "フレームはどの辺も同じで、デスクトップでは 32、スマートフォンでは 16 です。検索とフィルターの間は 8 です。テーブル（またはリスト）はその 16 下（スマートフォンでは 8）にあり、テーブルはほかのすべてと同じくフレームの内側に収まります。",
+    "tr": "Çerçeve her kenarda aynıdır, masaüstünde 32 ve telefonda 16; arama ile filtreler arasında 8 vardır; tablo (veya liste) onların 16 altındadır (telefonda 8) ve tablo da her şey gibi çerçevenin içinde durur.",
+    "ru": "Рамка одинакова со всех сторон: 32 на десктопе и 16 на телефоне; поиск и фильтры отстоят на 8; таблица (или список) — на 16 ниже них (8 на телефоне), и таблица находится внутри рамки, как и всё остальное.",
+    "zh": "外框每一边都相同，桌面端 32，手机上 16；搜索与筛选器相距 8；表格（或列表）在它们下方 16 处（手机上是 8），并且表格和其他内容一样位于外框之内。",
+    "pt": "A moldura é a mesma em todos os lados, 32 em um desktop e 16 em um celular; a busca e os filtros ficam a 8 um do outro; a tabela (ou a lista) fica 16 abaixo deles (8 em um celular), e a tabela fica dentro da moldura como todo o resto."
+  },
+  "Bars, small marks": {
+    "ja": "バー、小さなマーク",
+    "tr": "Çubuklar, küçük işaretler",
+    "ru": "Полоски, мелкие метки",
+    "zh": "条、小标记",
+    "pt": "Barras, marcas pequenas"
+  },
+  "A button inside a field": {
+    "ja": "フィールド内のボタン",
+    "tr": "Bir alanın içindeki düğme",
+    "ru": "Кнопка внутри поля",
+    "zh": "字段内的按钮",
+    "pt": "Um botão dentro de um campo"
+  },
+  "Fields at every size, a mini Button": {
+    "ja": "すべてのサイズのフィールド、mini の Button",
+    "tr": "Her boyuttaki alanlar, mini bir Button",
+    "ru": "Поля любого размера, Button размера mini",
+    "zh": "各种尺寸的字段、mini 的 Button",
+    "pt": "Campos de todos os tamanhos, um Button mini"
+  },
+  "Buttons from medium up, medium Menu rows, cards, panels": {
+    "ja": "medium 以上のボタン、medium の Menu の行、カード、パネル",
+    "tr": "Medium ve üstü düğmeler, medium Menu satırları, kartlar, paneller",
+    "ru": "Кнопки от medium и больше, строки Menu размера medium, карточки, панели",
+    "zh": "medium 及以上的按钮、medium 的 Menu 行、卡片、面板",
+    "pt": "Botões de medium para cima, linhas de Menu medium, cartões, painéis"
+  },
+  "Pills: badges, avatars": {
+    "ja": "ピル：バッジ、アバター",
+    "tr": "Haplar: rozetler, avatarlar",
+    "ru": "Пилюли: бейджи, аватары",
+    "zh": "胶囊形：徽标、头像",
+    "pt": "Pílulas: badges, avatares"
+  },
+  "One scale for every gap, margin and padding: an <1>8px grid</1> with <2>4px half steps</2>, plus one 2px quarter step for hairline nudges. Like a scale in music: 8 is the full step most gaps take (8, 16, 24, 32, 48), and 4 is the half step between them (4, 12) for tight spots. Spacing is the same in every theme. The tokens are in <3>rem</3>, so spacing grows with the reader's text size: at the browser's default (1rem = 16px) the steps are the pixels below, 0.25rem apart.": {
+    "ja": "すべての間隔、マージン、パディングのためのひとつのスケールです：<1>8px のグリッド</1>に <2>4px のハーフステップ</2>、さらにヘアラインの微調整用に 2px のクォーターステップがひとつあります。音楽の音階のように、8 はほとんどの間隔が取るフルステップ（8、16、24、32、48）で、4 はその間のハーフステップ（4、12）で、詰めたい場所に使います。スペーシングはどのテーマでも同じです。トークンは <3>rem</3> なので、スペーシングは読む人の文字サイズに合わせて大きくなります：ブラウザーの既定（1rem = 16px）では、ステップは下記のピクセル値で、0.25rem 刻みです。",
+    "tr": "Her aralık, kenar boşluğu ve iç boşluk için tek bir ölçek: <2>4px'lik yarım adımları</2> olan <1>8px'lik bir ızgara</1>, bir de ince çizgi düzeltmeleri için 2px'lik tek bir çeyrek adım. Müzikteki bir gam gibi: 8, çoğu aralığın aldığı tam adımdır (8, 16, 24, 32, 48), 4 ise aralarındaki yarım adımdır (4, 12), dar yerler için. Boşluklar her temada aynıdır. Token'lar <3>rem</3> cinsindendir, bu yüzden boşluklar okurun yazı boyutuyla büyür: tarayıcının varsayılanında (1rem = 16px) adımlar aşağıdaki piksellerdir, 0,25rem arayla.",
+    "ru": "Одна шкала для каждого промежутка, внешнего и внутреннего отступа: <1>сетка 8px</1> с <2>половинными шагами по 4px</2> и ещё одна четверть шага в 2px для волосяных подгонок. Как гамма в музыке: 8 — полный шаг, который берёт большинство промежутков (8, 16, 24, 32, 48), а 4 — полшага между ними (4, 12) для тесных мест. Отступы одинаковы во всех темах. Токены заданы в <3>rem</3>, поэтому отступы растут вместе с размером текста у читателя: при настройке браузера по умолчанию (1rem = 16px) шаги равны пикселям ниже, с интервалом 0,25rem.",
+    "zh": "所有间隙、外边距和内边距共用一套刻度：<1>8px 网格</1>加上 <2>4px 的半步</2>，另有一个 2px 的四分之一步用于细线级的微调。就像音乐中的音阶：8 是大多数间隙采用的全步（8、16、24、32、48），4 是它们之间的半步（4、12），用于紧凑的地方。间距在每个主题中都相同。令牌以 <3>rem</3> 为单位，所以间距会随读者的文字大小增长：在浏览器默认值（1rem = 16px）下，各步长就是下面的像素值，相隔 0.25rem。",
+    "pt": "Uma escala para todo intervalo, margem e padding: uma <1>grade de 8px</1> com <2>meios passos de 4px</2>, mais um quarto de passo de 2px para ajustes finíssimos. Como uma escala na música: 8 é o passo inteiro que a maioria dos intervalos usa (8, 16, 24, 32, 48), e 4 é o meio passo entre eles (4, 12) para lugares apertados. O espaçamento é o mesmo em todos os temas. Os tokens estão em <3>rem</3>, então o espaçamento cresce com o tamanho do texto do leitor: no padrão do navegador (1rem = 16px) os passos são os pixels abaixo, a 0,25rem um do outro."
+  },
+  "Why 4 and 8": {
+    "ja": "なぜ 4 と 8 なのか",
+    "tr": "Neden 4 ve 8",
+    "ru": "Почему 4 и 8",
+    "zh": "为什么是 4 和 8",
+    "pt": "Por Que 4 e 8"
+  },
+  "<1>Fewer decisions.</1> Ten steps instead of any number: no more \"is this 14 or 15?\".": {
+    "ja": "<1>決めることが減ります。</1>任意の数ではなく 10 個のステップです：「これは 14 か 15 か」と迷うことはもうありません。",
+    "tr": "<1>Daha az karar.</1> Herhangi bir sayı yerine on adım: artık \"bu 14 mü, 15 mi?\" yok.",
+    "ru": "<1>Меньше решений.</1> Десять шагов вместо любого числа: больше никаких «тут 14 или 15?».",
+    "zh": "<1>决定更少。</1>十个步长，而不是任意数字：不再有“这是 14 还是 15？”。",
+    "pt": "<1>Menos decisões.</1> Dez passos em vez de qualquer número: chega de \"isto é 14 ou 15?\"."
+  },
+  "<1>It divides cleanly.</1> 8 halves to 4 and 2, always whole pixels. A 10px scale halves to 5 and 2.5.": {
+    "ja": "<1>きれいに割り切れます。</1>8 は半分にすると 4 と 2 で、常に整数のピクセルです。10px のスケールは半分にすると 5 と 2.5 になります。",
+    "tr": "<1>Temiz bölünür.</1> 8'in yarısı 4 ve 2'dir, her zaman tam piksel. 10px'lik bir ölçeğin yarısı 5 ve 2,5 olur.",
+    "ru": "<1>Делится без остатка.</1> 8 делится пополам на 4 и 2, всегда целые пиксели. Шкала в 10px делится на 5 и 2,5.",
+    "zh": "<1>能整除。</1>8 对半是 4 和 2，始终是整数像素。10px 的刻度对半是 5 和 2.5。",
+    "pt": "<1>Divide sem sobra.</1> 8 se divide em 4 e 2, sempre pixels inteiros. Uma escala de 10px se divide em 5 e 2,5."
+  },
+  "<1>Sharp on every screen.</1> At 1.5× a 4px step is 6px; a 5px step would be a blurry 7.5px.": {
+    "ja": "<1>どの画面でもくっきり。</1>1.5× では 4px のステップは 6px です。5px のステップならぼやけた 7.5px になります。",
+    "tr": "<1>Her ekranda keskin.</1> 1,5× ölçekte 4px'lik bir adım 6px'tir; 5px'lik bir adım bulanık bir 7,5px olurdu.",
+    "ru": "<1>Чётко на любом экране.</1> При 1,5× шаг в 4px равен 6px; шаг в 5px стал бы размытыми 7,5px.",
+    "zh": "<1>在每块屏幕上都清晰。</1>在 1.5× 下，4px 的步长是 6px；5px 的步长会变成模糊的 7.5px。",
+    "pt": "<1>Nítido em qualquer tela.</1> Em 1,5×, um passo de 4px vira 6px; um passo de 5px seria um 7,5px borrado."
+  },
+  "<1>What teams already know.</1> Material (8dp), GitHub Primer, IBM Carbon, Shopify Polaris and Tailwind all use the same family: 8 with halves of 4.": {
+    "ja": "<1>チームがすでに知っているもの。</1>Material（8dp）、GitHub Primer、IBM Carbon、Shopify Polaris、Tailwind はどれも同じ系統を使っています：8 とその半分の 4 です。",
+    "tr": "<1>Ekiplerin zaten bildiği şey.</1> Material (8dp), GitHub Primer, IBM Carbon, Shopify Polaris ve Tailwind aynı aileyi kullanır: 8 ve yarısı olan 4.",
+    "ru": "<1>То, что команды уже знают.</1> Material (8dp), GitHub Primer, IBM Carbon, Shopify Polaris и Tailwind используют одно и то же семейство: 8 с половинками по 4.",
+    "zh": "<1>团队早已熟悉。</1>Material（8dp）、GitHub Primer、IBM Carbon、Shopify Polaris 和 Tailwind 用的都是同一族：8 及其一半 4。",
+    "pt": "<1>O que as equipes já conhecem.</1> Material (8dp), GitHub Primer, IBM Carbon, Shopify Polaris e Tailwind usam a mesma família: 8 com metades de 4."
+  },
+  "Full Steps, Half Steps, Quarter Steps": {
+    "ja": "フルステップ、ハーフステップ、クォーターステップ",
+    "tr": "Tam Adımlar, Yarım Adımlar, Çeyrek Adımlar",
+    "ru": "Полные шаги, полшага, четверти шага",
+    "zh": "全步、半步、四分之一步",
+    "pt": "Passos Inteiros, Meios Passos, Quartos de Passo"
+  },
+  "On a guitar, one fret is a half step and two frets are a full step. Spacing works the same way: 8 is the full step, 4 is the half step, and 2 is the quarter step.": {
+    "ja": "ギターでは、1 フレットがハーフステップ、2 フレットがフルステップです。スペーシングも同じ仕組みです：8 がフルステップ、4 がハーフステップ、2 がクォーターステップです。",
+    "tr": "Bir gitarda bir perde yarım adım, iki perde tam adımdır. Boşluklar da aynı şekilde çalışır: 8 tam adım, 4 yarım adım, 2 çeyrek adımdır.",
+    "ru": "На гитаре один лад — это полшага, а два лада — полный шаг. С отступами так же: 8 — полный шаг, 4 — полшага, 2 — четверть шага.",
+    "zh": "在吉他上，一品是半步，两品是全步。间距也是一样：8 是全步，4 是半步，2 是四分之一步。",
+    "pt": "Em um violão, uma casa é meio passo e duas casas são um passo inteiro. O espaçamento funciona do mesmo jeito: 8 é o passo inteiro, 4 é o meio passo e 2 é o quarto de passo."
+  },
+  "Full step": {
+    "ja": "フルステップ",
+    "tr": "Tam adım",
+    "ru": "Полный шаг",
+    "zh": "全步",
+    "pt": "Passo inteiro"
+  },
+  "Half step": {
+    "ja": "ハーフステップ",
+    "tr": "Yarım adım",
+    "ru": "Полшага",
+    "zh": "半步",
+    "pt": "Meio passo"
+  },
+  "Quarter step": {
+    "ja": "クォーターステップ",
+    "tr": "Çeyrek adım",
+    "ru": "Четверть шага",
+    "zh": "四分之一步",
+    "pt": "Quarto de passo"
+  },
+  "<1>Full step, 8px.</1> The default. Most gaps are a whole number of these: 8, 16, 24, 32, 48, 64.": {
+    "ja": "<1>フルステップ、8px。</1>既定です。ほとんどの間隔はこの整数倍です：8、16、24、32、48、64。",
+    "tr": "<1>Tam adım, 8px.</1> Varsayılan. Çoğu aralık bunun tam katıdır: 8, 16, 24, 32, 48, 64.",
+    "ru": "<1>Полный шаг, 8px.</1> По умолчанию. Большинство промежутков — целое число таких шагов: 8, 16, 24, 32, 48, 64.",
+    "zh": "<1>全步，8px。</1>默认值。大多数间隙都是它的整数倍：8、16、24、32、48、64。",
+    "pt": "<1>Passo inteiro, 8px.</1> O padrão. A maioria dos intervalos é um número inteiro deles: 8, 16, 24, 32, 48, 64."
+  },
+  "<1>Half step, 4px.</1> For tight spots: 4 inside one item, and 12, the step between 8 and 16.": {
+    "ja": "<1>ハーフステップ、4px。</1>詰めたい場所用です：ひとつの項目の内側の 4 と、8 と 16 の間のステップである 12。",
+    "tr": "<1>Yarım adım, 4px.</1> Dar yerler için: tek bir öğenin içinde 4 ve 8 ile 16 arasındaki adım olan 12.",
+    "ru": "<1>Полшага, 4px.</1> Для тесных мест: 4 внутри одного элемента и 12 — шаг между 8 и 16.",
+    "zh": "<1>半步，4px。</1>用于紧凑的地方：同一项目内部的 4，以及 8 和 16 之间的步长 12。",
+    "pt": "<1>Meio passo, 4px.</1> Para lugares apertados: 4 dentro de um item, e 12, o passo entre 8 e 16."
+  },
+  "<1>Quarter step, 2px.</1> One token only, for hairlines, accent bars and nudging an icon into line. Almost never a gap: a SegmentedControl keeps its choices 2 apart, and that is about all.": {
+    "ja": "<1>クォーターステップ、2px。</1>トークンはひとつだけで、ヘアライン、アクセントバー、アイコンの位置の微調整に使います。間隔に使うことはほとんどありません：SegmentedControl が選択肢どうしを 2 離している、それくらいです。",
+    "tr": "<1>Çeyrek adım, 2px.</1> Yalnızca tek bir token; ince çizgiler, vurgu çubukları ve bir ikonu hizaya getirmek için. Neredeyse hiç aralık olmaz: bir SegmentedControl seçeneklerini 2 arayla tutar, hepsi bu kadar.",
+    "ru": "<1>Четверть шага, 2px.</1> Всего один токен: для волосяных линий, акцентных полосок и подгонки значка по линии. Почти никогда не промежуток: SegmentedControl держит свои варианты на расстоянии 2, и это почти всё.",
+    "zh": "<1>四分之一步，2px。</1>只有一个令牌，用于细线、强调条和把图标微调对齐。几乎从不用作间隙：SegmentedControl 让各选项相距 2，差不多仅此而已。",
+    "pt": "<1>Quarto de passo, 2px.</1> Um único token, para linhas finas, barras de destaque e ajustar um ícone ao alinhamento. Quase nunca um intervalo: um SegmentedControl mantém suas opções a 2 uma da outra, e é praticamente só isso."
+  },
+  "One neck, 64px long, drawn at four times its size. Two quarter steps make a half step; two half steps make a full step.": {
+    "ja": "長さ 64px の 1 本のネックを 4 倍の大きさで描いています。クォーターステップ 2 つでハーフステップ、ハーフステップ 2 つでフルステップになります。",
+    "tr": "64px uzunluğunda tek bir sap, dört katı büyüklükte çizildi. İki çeyrek adım bir yarım adım eder; iki yarım adım bir tam adım eder.",
+    "ru": "Один гриф длиной 64px, нарисованный вчетверо крупнее. Две четверти шага дают полшага; два раза по полшага дают полный шаг.",
+    "zh": "一条琴颈，长 64px，按四倍大小绘制。两个四分之一步组成一个半步；两个半步组成一个全步。",
+    "pt": "Um braço, com 64px de comprimento, desenhado em quatro vezes o tamanho. Dois quartos de passo fazem um meio passo; dois meios passos fazem um passo inteiro."
+  },
+  "Octaves and Fifths": {
+    "ja": "オクターブと 5 度",
+    "tr": "Oktavlar ve Beşliler",
+    "ru": "Октавы и квинты",
+    "zh": "八度与五度",
+    "pt": "Oitavas e Quintas"
+  },
+  "The steps are not evenly spaced, and that is on purpose: the bigger the space, the bigger the jump to the next one, as notes do. Two ratios make the whole scale.": {
+    "ja": "ステップは等間隔ではなく、それは意図したものです：スペースが大きいほど、次へのジャンプも大きくなります。音と同じです。2 つの比がスケール全体を作ります。",
+    "tr": "Adımlar eşit aralıklı değildir ve bu bilerek yapılmıştır: boşluk büyüdükçe bir sonrakine sıçrama da büyür, notalarda olduğu gibi. İki oran bütün ölçeği oluşturur.",
+    "ru": "Шаги расположены неравномерно, и это намеренно: чем больше отступ, тем больше скачок к следующему, как у нот. Вся шкала строится на двух соотношениях.",
+    "zh": "步长并不均匀分布，这是有意为之：间距越大，到下一个的跳跃也越大，就像音符一样。两个比例构成了整套刻度。",
+    "pt": "Os passos não são igualmente espaçados, e isso é de propósito: quanto maior o espaço, maior o salto até o próximo, como fazem as notas. Duas proporções fazem a escala inteira."
+  },
+  "half": {
+    "ja": "半分",
+    "tr": "yarım",
+    "ru": "половина",
+    "zh": "半",
+    "pt": "metade"
+  },
+  "root": {
+    "ja": "基音",
+    "tr": "kök",
+    "ru": "основа",
+    "zh": "根音",
+    "pt": "tônica"
+  },
+  "<1>An octave doubles.</1> In music, a note an octave up has twice the frequency. Here the white keys double: 4, 8, 16, 32, 64. They are the steps of Spacing by Relationship, where each step out is twice the one before, so a group always reads apart from what is inside it.": {
+    "ja": "<1>オクターブは 2 倍になります。</1>音楽では、1 オクターブ上の音は周波数が 2 倍です。ここでは白鍵が 2 倍になっていきます：4、8、16、32、64。これらは「関係によるスペーシング」のステップで、外へ出るたびにひとつ前の 2 倍になるため、グループは常にその中身から離れて見えます。",
+    "tr": "<1>Bir oktav ikiye katlar.</1> Müzikte bir oktav yukarıdaki notanın frekansı iki katıdır. Burada beyaz tuşlar ikiye katlanır: 4, 8, 16, 32, 64. Bunlar İlişkiye Göre Boşluk'un adımlarıdır; orada dışa doğru her adım bir öncekinin iki katıdır, böylece bir grup her zaman içindekilerden ayrı okunur.",
+    "ru": "<1>Октава удваивает.</1> В музыке нота на октаву выше имеет вдвое большую частоту. Здесь удваиваются белые клавиши: 4, 8, 16, 32, 64. Это шаги из раздела «Отступы по связи», где каждый шаг наружу вдвое больше предыдущего, так что группа всегда читается отдельно от того, что внутри неё.",
+    "zh": "<1>八度是翻倍。</1>在音乐中，高一个八度的音频率是原来的两倍。这里白键依次翻倍：4、8、16、32、64。它们是“按关系定间距”中的步长，每向外一步都是前一步的两倍，所以一个组总是与它内部的东西区分开来。",
+    "pt": "<1>Uma oitava dobra.</1> Na música, uma nota uma oitava acima tem o dobro da frequência. Aqui as teclas brancas dobram: 4, 8, 16, 32, 64. São os passos de Espaçamento por Relação, em que cada passo para fora é o dobro do anterior, de modo que um grupo sempre se lê separado do que está dentro dele."
+  },
+  "<1>A fifth is one and a half.</1> A fifth is a ratio of 3 to 2. The black keys are the white key before them × 1.5: 12, 24, 48. They are the in-between steps, for when doubling is too big a jump.": {
+    "ja": "<1>5 度は 1.5 倍です。</1>5 度は 3 対 2 の比です。黒鍵はその前の白鍵 × 1.5 です：12、24、48。2 倍ではジャンプが大きすぎるときのための、中間のステップです。",
+    "tr": "<1>Bir beşli bir buçuk kattır.</1> Beşli, 3'e 2'lik bir orandır. Siyah tuşlar kendilerinden önceki beyaz tuşun × 1,5'idir: 12, 24, 48. Bunlar ara adımlardır, ikiye katlamak fazla büyük bir sıçrama olduğunda kullanılır.",
+    "ru": "<1>Квинта — это полтора.</1> Квинта — соотношение 3 к 2. Чёрные клавиши — это белая клавиша перед ними × 1,5: 12, 24, 48. Это промежуточные шаги, на случай когда удвоение — слишком большой скачок.",
+    "zh": "<1>五度是一倍半。</1>五度是 3 比 2 的比例。黑键是它前面的白键 × 1.5：12、24、48。它们是中间步长，用于翻倍跳得太大的时候。",
+    "pt": "<1>Uma quinta é uma vez e meia.</1> Uma quinta é uma proporção de 3 para 2. As teclas pretas são a tecla branca anterior × 1,5: 12, 24, 48. São os passos intermediários, para quando dobrar é um salto grande demais."
+  },
+  "<1>The scale stops at 64.</1> One more octave is 128, and by then you are sizing a column or a picture, not a gap: that is a width, and widths are not on this scale.": {
+    "ja": "<1>スケールは 64 で終わります。</1>もう 1 オクターブ上は 128 で、その頃には間隔ではなくカラムや画像の大きさを決めています：それは幅であり、幅はこのスケールにはありません。",
+    "tr": "<1>Ölçek 64'te biter.</1> Bir oktav daha 128 eder ve o noktada artık bir aralığı değil, bir sütunu ya da bir resmi boyutlandırıyorsunuzdur: bu bir genişliktir ve genişlikler bu ölçekte yer almaz.",
+    "ru": "<1>Шкала заканчивается на 64.</1> Ещё одна октава — это 128, и к этому моменту вы задаёте размер колонки или картинки, а не промежутка: это ширина, а ширины в эту шкалу не входят.",
+    "zh": "<1>刻度止于 64。</1>再高一个八度是 128，到那时你是在给一列或一张图片定尺寸，而不是间隙：那是宽度，而宽度不在这套刻度上。",
+    "pt": "<1>A escala para em 64.</1> Mais uma oitava dá 128, e a essa altura você está dimensionando uma coluna ou uma imagem, não um intervalo: isso é uma largura, e larguras não estão nesta escala."
+  },
+  "The Five Most Played": {
+    "ja": "最もよく使われる 5 つ",
+    "tr": "En Çok Çalınan Beş",
+    "ru": "Пять самых ходовых",
+    "zh": "最常用的五个",
+    "pt": "Os Cinco Mais Tocados"
+  },
+  "A pentatonic scale is five notes that sound right together almost anywhere. Spacing has five too: <1>4, 8, 12, 16, 24</1> are 95% of every spacing step written in NURVUS's own component styles (319 in all, counted from the source on each build). If you are not sure, the answer is nearly always one of the five.": {
+    "ja": "ペンタトニックスケールは、ほとんどどこでも一緒に鳴らして合う 5 つの音です。スペーシングにも 5 つあります：<1>4, 8, 12, 16, 24</1> は、NURVUS 自身のコンポーネントのスタイルに書かれたすべてのスペーシングステップの 95% を占めます（合計 319、ビルドのたびにソースから数えています）。迷ったら、答えはほぼ必ずこの 5 つのどれかです。",
+    "tr": "Pentatonik gam, hemen her yerde birlikte kulağa doğru gelen beş notadır. Boşlukların da beşi var: <1>4, 8, 12, 16, 24</1>, NURVUS'un kendi bileşen stillerinde yazılan tüm boşluk adımlarının %95'idir (toplam 319, her derlemede kaynaktan sayılır). Emin değilseniz yanıt neredeyse her zaman bu beşten biridir.",
+    "ru": "Пентатоника — это пять нот, которые хорошо звучат вместе почти где угодно. У отступов тоже есть пять: <1>4, 8, 12, 16, 24</1> — это 95% всех шагов отступов, записанных в собственных стилях компонентов NURVUS (всего 319, подсчитывается по исходникам при каждой сборке). Если вы не уверены, ответ почти всегда один из этих пяти.",
+    "zh": "五声音阶是五个几乎在任何地方合在一起都好听的音。间距也有五个：<1>4, 8, 12, 16, 24</1> 占 NURVUS 自身组件样式中所写全部间距步长的 95%（共 319 处，每次构建时从源码统计）。拿不准时，答案几乎总是这五个之一。",
+    "pt": "Uma escala pentatônica são cinco notas que soam bem juntas em quase qualquer lugar. O espaçamento também tem cinco: <1>4, 8, 12, 16, 24</1> são 95% de todos os passos de espaçamento escritos nos estilos dos próprios componentes do NURVUS (319 ao todo, contados a partir do código a cada build). Na dúvida, a resposta é quase sempre um dos cinco."
+  },
+  "The Scale": {
+    "ja": "スケール",
+    "tr": "Ölçek",
+    "ru": "Шкала",
+    "zh": "刻度",
+    "pt": "A Escala"
+  },
+  "8 is the default: when nothing says otherwise, two related things are 8 apart, and every other step is 8 halved, doubled, or half way between two doublings.": {
+    "ja": "8 が既定です：特に指定がなければ、関連する 2 つのものの間は 8 で、ほかのステップはすべて 8 を半分にしたもの、2 倍にしたもの、または 2 つの倍数の中間です。",
+    "tr": "8 varsayılandır: aksi söylenmedikçe ilişkili iki şey arasında 8 vardır ve diğer her adım 8'in yarısı, iki katı ya da iki katlamanın ortasıdır.",
+    "ru": "8 — значение по умолчанию: если ничто не говорит иного, две связанные вещи отстоят на 8, а любой другой шаг — это 8, поделённое пополам, удвоенное или лежащее посередине между двумя удвоениями.",
+    "zh": "8 是默认值：没有其他说明时，两个相关的东西相距 8，其他每个步长都是 8 的一半、两倍，或两次翻倍之间的中点。",
+    "pt": "8 é o padrão: quando nada diz o contrário, duas coisas relacionadas ficam a 8 uma da outra, e todo outro passo é 8 dividido ao meio, dobrado, ou a meio caminho entre duas dobras."
+  },
+  "Each Step, in a Real Part": {
+    "ja": "各ステップ、実際のパーツで",
+    "tr": "Her Adım, Gerçek Bir Parçada",
+    "ru": "Каждый шаг в настоящей детали",
+    "zh": "每个步长，在真实部件中",
+    "pt": "Cada Passo, em uma Parte Real"
+  },
+  "One NURVUS part for each step, with that space hatched on it. The number under each is measured on the part as this page draws it, in this theme and at your text size. Each links to the part's own page.": {
+    "ja": "各ステップにつき NURVUS のパーツをひとつ、そのスペースに斜線を入れて示します。それぞれの下の数値は、このページが描いたパーツ上で、このテーマとあなたの文字サイズで測ったものです。それぞれ、そのパーツのページにリンクしています。",
+    "tr": "Her adım için bir NURVUS parçası, o boşluk üzerinde taranmış olarak. Her birinin altındaki sayı, bu sayfanın çizdiği haliyle parçanın üzerinde, bu temada ve sizin yazı boyutunuzda ölçülür. Her biri parçanın kendi sayfasına bağlanır.",
+    "ru": "По одной детали NURVUS на каждый шаг, с заштрихованным на ней этим отступом. Число под каждой измерено на детали так, как её рисует эта страница, в этой теме и при вашем размере текста. Каждая ведёт на страницу своей детали.",
+    "zh": "每个步长对应一个 NURVUS 部件，并在上面用斜线标出该间距。每个下方的数字是在本页所绘制的部件上、在当前主题和你的文字大小下测得的。每个都链接到该部件自己的页面。",
+    "pt": "Uma parte do NURVUS para cada passo, com esse espaço hachurado sobre ela. O número abaixo de cada uma é medido na parte como esta página a desenha, neste tema e no seu tamanho de texto. Cada uma leva à página da própria parte."
+  },
+  "Between the choices in the track.": {
+    "ja": "トラック内の選択肢の間。",
+    "tr": "İzdeki seçenekler arasında.",
+    "ru": "Между вариантами в дорожке.",
+    "zh": "轨道中各选项之间。",
+    "pt": "Entre as opções na trilha."
+  },
+  "Measured here:": {
+    "ja": "ここでの実測値：",
+    "tr": "Burada ölçülen:",
+    "ru": "Измерено здесь:",
+    "zh": "此处实测：",
+    "pt": "Medido aqui:"
+  },
+  "A label and the hint under it: one item.": {
+    "ja": "ラベルとその下のヒント：ひとつの項目。",
+    "tr": "Bir etiket ile altındaki ipucu: tek öğe.",
+    "ru": "Подпись и подсказка под ней: один элемент.",
+    "zh": "标签与其下方的提示：同一项目。",
+    "pt": "Um rótulo e a dica abaixo dele: um item."
+  },
+  "A label and its field: one item.": {
+    "ja": "ラベルとそのフィールド：ひとつの項目。",
+    "tr": "Bir etiket ile alanı: tek öğe.",
+    "ru": "Подпись и её поле: один элемент.",
+    "zh": "标签与其字段：同一项目。",
+    "pt": "Um rótulo e seu campo: um item."
+  },
+  "A button's icon to its label.": {
+    "ja": "ボタンのアイコンからラベルまで。",
+    "tr": "Bir düğmenin ikonundan etiketine.",
+    "ru": "От значка кнопки до её подписи.",
+    "zh": "按钮的图标到其标签。",
+    "pt": "Do ícone de um botão ao seu rótulo."
+  },
+  "The box to its words.": {
+    "ja": "ボックスからその言葉まで。",
+    "tr": "Kutudan sözcüklerine.",
+    "ru": "От флажка до его слов.",
+    "zh": "方框到其文字。",
+    "pt": "Da caixa às suas palavras."
+  },
+  "The icon to the words beside it.": {
+    "ja": "アイコンからその隣の言葉まで。",
+    "tr": "İkondan yanındaki sözcüklere.",
+    "ru": "От значка до слов рядом с ним.",
+    "zh": "图标到旁边的文字。",
+    "pt": "Do ícone às palavras ao lado."
+  },
+  "A card's padding, the same on all four sides.": {
+    "ja": "カードのパディング、四辺すべて同じ。",
+    "tr": "Bir kartın iç boşluğu, dört kenarda da aynı.",
+    "ru": "Внутренний отступ карточки, одинаковый со всех четырёх сторон.",
+    "zh": "卡片的内边距，四边相同。",
+    "pt": "O padding de um cartão, o mesmo nos quatro lados."
+  },
+  "From the rail's edge to each entry.": {
+    "ja": "レールの端から各項目まで。",
+    "tr": "Rayın kenarından her girdiye.",
+    "ru": "От края рельсы до каждой записи.",
+    "zh": "从轨道边缘到每个条目。",
+    "pt": "Da borda do trilho a cada entrada."
+  },
+  "The room round an empty page's words.": {
+    "ja": "空のページの言葉のまわりの余地。",
+    "tr": "Boş bir sayfanın sözcüklerinin çevresindeki yer.",
+    "ru": "Место вокруг слов пустой страницы.",
+    "zh": "空页面文字四周的空间。",
+    "pt": "O espaço em volta das palavras de uma página vazia."
+  },
+  "48 and 64 are page steps, not part steps: this site puts 48 above its footer and leaves 64 under the last thing on every page. Every part's spaces, measured: <1>Spacing and Sizes</1>.": {
+    "ja": "48 と 64 はパーツのステップではなく、ページのステップです：このサイトはフッターの上に 48 を置き、すべてのページで最後のものの下に 64 を残しています。すべてのパーツのスペースの実測値：<1>スペーシングとサイズ</1>。",
+    "tr": "48 ve 64 parça adımları değil, sayfa adımlarıdır: bu site alt bilgisinin üstüne 48 koyar ve her sayfada son şeyin altında 64 bırakır. Her parçanın boşlukları, ölçülmüş olarak: <1>Boşluklar ve Boyutlar</1>.",
+    "ru": "48 и 64 — шаги страницы, а не деталей: этот сайт ставит 48 над подвалом и оставляет 64 под последним элементом на каждой странице. Отступы каждой детали, измеренные: <1>Отступы и размеры</1>.",
+    "zh": "48 和 64 是页面的步长，而不是部件的步长：本站在页脚上方放 48，并在每个页面最后一项下方留 64。每个部件的间距实测：<1>间距与尺寸</1>。",
+    "pt": "48 e 64 são passos de página, não de parte: este site põe 48 acima do rodapé e deixa 64 abaixo da última coisa em cada página. Os espaços de cada parte, medidos: <1>Espaçamento e Tamanhos</1>."
+  },
+  "Spacing by Relationship": {
+    "ja": "関係によるスペーシング",
+    "tr": "İlişkiye Göre Boşluk",
+    "ru": "Отступы по связи",
+    "zh": "按关系定间距",
+    "pt": "Espaçamento por Relação"
+  },
+  "Space says how related things are: things close together read as one group, things further apart as separate (the Gestalt law of proximity). So the space between two things is not picked by eye. Ask how related they are, and the answer is one of four steps:": {
+    "ja": "スペースは、ものどうしの関係の近さを伝えます：近くにあるものはひとつのグループとして、離れているものは別々のものとして読まれます（ゲシュタルトの近接の法則）。ですから、2 つのものの間のスペースは目分量では選びません。どれだけ関係が近いかを問えば、答えは 4 つのステップのどれかです：",
+    "tr": "Boşluk, şeylerin ne kadar ilişkili olduğunu söyler: birbirine yakın şeyler tek bir grup, daha uzak olanlar ayrı olarak okunur (Gestalt yakınlık yasası). Bu yüzden iki şey arasındaki boşluk gözle seçilmez. Ne kadar ilişkili olduklarını sorun; yanıt dört adımdan biridir:",
+    "ru": "Отступ говорит о том, насколько вещи связаны: близкие читаются как одна группа, далёкие — как отдельные (гештальт-закон близости). Поэтому отступ между двумя вещами не подбирают на глаз. Спросите, насколько они связаны, и ответом будет один из четырёх шагов:",
+    "zh": "间距说明事物之间的关系有多近：靠得近的读作一组，离得远的读作各自独立（格式塔的接近律）。所以两个东西之间的间距不是凭眼睛挑的。问一问它们的关系有多近，答案就是四个步长之一：",
+    "pt": "O espaço diz quão relacionadas as coisas são: coisas próximas se leem como um grupo, coisas mais distantes como separadas (a lei da proximidade da Gestalt). Por isso o espaço entre duas coisas não se escolhe a olho. Pergunte quão relacionadas elas são, e a resposta é um de quatro passos:"
+  },
+  "Proximity": {
+    "ja": "近接",
+    "tr": "Yakınlık",
+    "ru": "Близость",
+    "zh": "接近",
+    "pt": "Proximidade"
+  },
+  "Twelve dots, read as two groups: only the space says so. Things 8 apart are a group; 16 between groups keeps them apart.": {
+    "ja": "12 個の点が 2 つのグループとして読まれます：そう伝えているのはスペースだけです。8 離れたものはひとつのグループで、グループ間の 16 がそれらを分けます。",
+    "tr": "On iki nokta, iki grup olarak okunur: bunu yalnızca boşluk söyler. 8 arayla duran şeyler bir gruptur; gruplar arasındaki 16 onları ayrı tutar.",
+    "ru": "Двенадцать точек читаются как две группы: об этом говорит только отступ. Вещи на расстоянии 8 — группа; 16 между группами держит их порознь.",
+    "zh": "十二个点，读作两组：只有间距在说明这一点。相距 8 的东西是一组；组与组之间的 16 把它们分开。",
+    "pt": "Doze pontos, lidos como dois grupos: só o espaço diz isso. Coisas a 8 uma da outra são um grupo; 16 entre grupos os mantém separados."
+  },
+  "Similarity": {
+    "ja": "類同",
+    "tr": "Benzerlik",
+    "ru": "Сходство",
+    "zh": "相似",
+    "pt": "Semelhança"
+  },
+  "The same space all round, yet it reads as rows: things that look alike group. So parts with the same job get the same size and the same space, every time.": {
+    "ja": "まわりのスペースはすべて同じなのに、行として読まれます：似て見えるものはグループになります。ですから、同じ役割のパーツには、毎回同じサイズと同じスペースを与えます。",
+    "tr": "Her yanda aynı boşluk var, yine de satırlar olarak okunur: birbirine benzeyen şeyler gruplanır. Bu yüzden aynı işi gören parçalar her seferinde aynı boyutu ve aynı boşluğu alır.",
+    "ru": "Отступ со всех сторон одинаков, и всё же это читается как ряды: похожие вещи группируются. Поэтому детали с одной и той же задачей каждый раз получают одинаковый размер и одинаковый отступ.",
+    "zh": "四周间距相同，却读作一行一行：看起来相像的东西会成组。所以作用相同的部件，每次都用相同的尺寸和相同的间距。",
+    "pt": "O mesmo espaço em toda a volta, e mesmo assim se lê como fileiras: coisas parecidas se agrupam. Por isso partes com a mesma função recebem o mesmo tamanho e o mesmo espaço, sempre."
+  },
+  "Closure": {
+    "ja": "閉合",
+    "tr": "Tamamlama",
+    "ru": "Замкнутость",
+    "zh": "闭合",
+    "pt": "Fechamento"
+  },
+  "Four corners, read as one box: the eye closes the gaps. Equal padding on all four sides does the same, so a group can read as a card with no border at all.": {
+    "ja": "4 つの角がひとつの箱として読まれます：目がすき間を閉じるからです。四辺に等しいパディングを取ると同じことが起こり、グループは枠線がまったくなくてもカードとして読まれます。",
+    "tr": "Dört köşe, tek bir kutu olarak okunur: göz boşlukları kapatır. Dört kenarda eşit iç boşluk da aynısını yapar; böylece bir grup hiç kenarlığı olmadan bir kart olarak okunabilir.",
+    "ru": "Четыре угла читаются как одна рамка: глаз замыкает разрывы. Равный внутренний отступ со всех четырёх сторон делает то же самое, так что группа может читаться как карточка вообще без границы.",
+    "zh": "四个角，读作一个方框：眼睛会把缺口补上。四边相等的内边距也是如此，所以一个组即使完全没有边框也能读作一张卡片。",
+    "pt": "Quatro cantos, lidos como uma caixa: o olho fecha as lacunas. Padding igual nos quatro lados faz o mesmo, então um grupo pode ser lido como um cartão sem borda nenhuma."
+  },
+  "The Steps, Drawn": {
+    "ja": "ステップを図で",
+    "tr": "Adımlar, Çizimle",
+    "ru": "Шаги в рисунках",
+    "zh": "步长图示",
+    "pt": "Os Passos, Desenhados"
+  },
+  "Two of the commonest, right and wrong side by side. Each hatched band is a space at its true size.": {
+    "ja": "最もよくある 2 つを、正しい例と誤った例を並べて示します。斜線の帯はそれぞれ実寸のスペースです。",
+    "tr": "En yaygın ikisi, doğrusu ve yanlışı yan yana. Her taralı bant, gerçek boyutunda bir boşluktur.",
+    "ru": "Два самых частых случая, правильно и неправильно бок о бок. Каждая заштрихованная полоса — отступ в натуральную величину.",
+    "zh": "最常见的两种，正确与错误并排。每条斜线带都是一个按真实尺寸绘制的间距。",
+    "pt": "Dois dos mais comuns, o certo e o errado lado a lado. Cada faixa hachurada é um espaço em tamanho real."
+  },
+  "<1><2>4 inside one item.</2> A title and the line under it are one thing, so they are 4 apart, and what follows is 8 or more away.</1>": {
+    "ja": "<1><2>ひとつの項目の内側は 4。</2>タイトルとその下の行はひとつのものなので 4 離し、その後に続くものは 8 以上離します。</1>",
+    "tr": "<1><2>Tek bir öğenin içinde 4.</2> Bir başlık ile altındaki satır tek bir şeydir, bu yüzden aralarında 4 vardır; ardından gelen ise 8 ya da daha uzaktadır.</1>",
+    "ru": "<1><2>4 внутри одного элемента.</2> Заголовок и строка под ним — одно целое, поэтому между ними 4, а то, что идёт следом, — на 8 или дальше.</1>",
+    "zh": "<1><2>同一项目内部是 4。</2>标题和它下方的一行是一个整体，所以相距 4，后面的内容则相距 8 或更多。</1>",
+    "pt": "<1><2>4 dentro de um item.</2> Um título e a linha abaixo dele são uma coisa só, então ficam a 4 um do outro, e o que vem depois fica a 8 ou mais.</1>"
+  },
+  "Right": {
+    "ja": "正しい",
+    "tr": "Doğru",
+    "ru": "Правильно",
+    "zh": "正确",
+    "pt": "Certo"
+  },
+  "4 under the title, 8 before the tag": {
+    "ja": "タイトルの下に 4、タグの前に 8",
+    "tr": "Başlığın altında 4, etiketten önce 8",
+    "ru": "4 под заголовком, 8 перед тегом",
+    "zh": "标题下方 4，标记之前 8",
+    "pt": "4 abaixo do título, 8 antes da tag"
+  },
+  "The title and its line read as one thing.": {
+    "ja": "タイトルとその行がひとつのものとして読まれます。",
+    "tr": "Başlık ile satırı tek bir şey olarak okunur.",
+    "ru": "Заголовок и его строка читаются как одно целое.",
+    "zh": "标题和它的那一行读作一个整体。",
+    "pt": "O título e sua linha se leem como uma coisa só."
+  },
+  "Wrong": {
+    "ja": "誤り",
+    "tr": "Yanlış",
+    "ru": "Неправильно",
+    "zh": "错误",
+    "pt": "Errado"
+  },
+  "12 under the title, 4 before the tag": {
+    "ja": "タイトルの下に 12、タグの前に 4",
+    "tr": "Başlığın altında 12, etiketten önce 4",
+    "ru": "12 под заголовком, 4 перед тегом",
+    "zh": "标题下方 12，标记之前 4",
+    "pt": "12 abaixo do título, 4 antes da tag"
+  },
+  "The line has left its title and joined the tag.": {
+    "ja": "行がタイトルから離れ、タグの仲間になっています。",
+    "tr": "Satır başlığından ayrılmış, etikete katılmış.",
+    "ru": "Строка ушла от своего заголовка и примкнула к тегу.",
+    "zh": "那一行离开了标题，归到了标记那边。",
+    "pt": "A linha deixou seu título e se juntou à tag."
+  },
+  "<1><2>A label belongs to its field.</2> A label is 4 from its own field (a TextField does this for you) and 12 from the field above it, so nobody has to work out which field a label names.</1>": {
+    "ja": "<1><2>ラベルはそのフィールドのものです。</2>ラベルは自分のフィールドから 4（TextField が代わりにやってくれます）、上のフィールドから 12 離すので、ラベルがどのフィールドの名前なのかを考える必要がありません。</1>",
+    "tr": "<1><2>Bir etiket kendi alanına aittir.</2> Bir etiket kendi alanından 4 (TextField bunu sizin için yapar), üstündeki alandan 12 uzaktadır; böylece kimse bir etiketin hangi alanı adlandırdığını çözmek zorunda kalmaz.</1>",
+    "ru": "<1><2>Подпись принадлежит своему полю.</2> Подпись стоит на 4 от своего поля (TextField делает это за вас) и на 12 от поля над ней, так что никому не приходится разбираться, какое поле она называет.</1>",
+    "zh": "<1><2>标签属于它的字段。</2>标签距自己的字段 4（TextField 会替你做到），距上方的字段 12，这样谁也不用琢磨标签指的是哪个字段。</1>",
+    "pt": "<1><2>Um rótulo pertence ao seu campo.</2> Um rótulo fica a 4 do próprio campo (um TextField faz isso por você) e a 12 do campo acima dele, para que ninguém precise descobrir qual campo um rótulo nomeia.</1>"
+  },
+  "4 under each label, 12 between the fields": {
+    "ja": "各ラベルの下に 4、フィールド間に 12",
+    "tr": "Her etiketin altında 4, alanlar arasında 12",
+    "ru": "4 под каждой подписью, 12 между полями",
+    "zh": "每个标签下方 4，字段之间 12",
+    "pt": "4 abaixo de cada rótulo, 12 entre os campos"
+  },
+  "Each label sits with its own field.": {
+    "ja": "各ラベルが自分のフィールドに寄り添っています。",
+    "tr": "Her etiket kendi alanıyla birlikte durur.",
+    "ru": "Каждая подпись стоит со своим полем.",
+    "zh": "每个标签都和自己的字段在一起。",
+    "pt": "Cada rótulo fica com o próprio campo."
+  },
+  "8 under each label, 8 between the fields": {
+    "ja": "各ラベルの下に 8、フィールド間に 8",
+    "tr": "Her etiketin altında 8, alanlar arasında 8",
+    "ru": "8 под каждой подписью, 8 между полями",
+    "zh": "每个标签下方 8，字段之间 8",
+    "pt": "8 abaixo de cada rótulo, 8 entre os campos"
+  },
+  "Address is as near to the field above it as to its own.": {
+    "ja": "Address は、自分のフィールドと同じくらい上のフィールドにも近くなっています。",
+    "tr": "Address, kendi alanına olduğu kadar üstündeki alana da yakın.",
+    "ru": "Address так же близко к полю над ним, как и к своему.",
+    "zh": "Address 离上方字段和离自己的字段一样近。",
+    "pt": "Address está tão perto do campo acima quanto do seu."
+  },
+  "Three Rules": {
+    "ja": "3 つのルール",
+    "tr": "Üç Kural",
+    "ru": "Три правила",
+    "zh": "三条规则",
+    "pt": "Três Regras"
+  },
+  "Each is drawn under it, right and wrong side by side. As in the Worked Example below, a hatched band is a space at its true size, and its number is in px.": {
+    "ja": "それぞれ、その下に正しい例と誤った例を並べて描いています。下の「実例」と同じく、斜線の帯は実寸のスペースで、数値は px です。",
+    "tr": "Her biri altında çizilmiştir, doğrusu ve yanlışı yan yana. Aşağıdaki Uygulamalı Örnek'te olduğu gibi, taralı bant gerçek boyutunda bir boşluktur ve sayısı px cinsindendir.",
+    "ru": "Каждое нарисовано под ним, правильно и неправильно бок о бок. Как и в «Разобранном примере» ниже, заштрихованная полоса — отступ в натуральную величину, а число при ней — в px.",
+    "zh": "每条规则都画在它下面，正确与错误并排。和下文的“实例演示”一样，斜线带是按真实尺寸绘制的间距，数字的单位是 px。",
+    "pt": "Cada uma está desenhada abaixo dela, o certo e o errado lado a lado. Como no Exemplo Prático abaixo, uma faixa hachurada é um espaço em tamanho real, e seu número está em px."
+  },
+  "<1><2>Each step out doubles.</2> 4, 8, 16, 32: the space inside a group is always smaller than the space around it, by enough to see. Less than double, and two groups read as one.</1>": {
+    "ja": "<1><2>外へ出るたびに 2 倍になります。</2>4、8、16、32：グループの内側のスペースは、常にそのまわりのスペースより、見てわかるだけ小さくなります。2 倍に満たないと、2 つのグループがひとつに読まれます。</1>",
+    "tr": "<1><2>Dışa doğru her adım ikiye katlanır.</2> 4, 8, 16, 32: bir grubun içindeki boşluk, çevresindeki boşluktan her zaman görülecek kadar küçüktür. İki katından azsa iki grup tek grup olarak okunur.</1>",
+    "ru": "<1><2>Каждый шаг наружу удваивается.</2> 4, 8, 16, 32: отступ внутри группы всегда меньше отступа вокруг неё — настолько, чтобы это было видно. Меньше чем вдвое — и две группы читаются как одна.</1>",
+    "zh": "<1><2>每向外一步就翻倍。</2>4、8、16、32：组内的间距总是比组外的间距小，而且小得看得出来。不到两倍，两个组就会读成一个。</1>",
+    "pt": "<1><2>Cada passo para fora dobra.</2> 4, 8, 16, 32: o espaço dentro de um grupo é sempre menor que o espaço em volta dele, o bastante para se ver. Menos que o dobro, e dois grupos se leem como um.</1>"
+  },
+  "8 inside each group, 16 between": {
+    "ja": "各グループの内側に 8、グループ間に 16",
+    "tr": "Her grubun içinde 8, aralarında 16",
+    "ru": "8 внутри каждой группы, 16 между ними",
+    "zh": "每组内部 8，组间 16",
+    "pt": "8 dentro de cada grupo, 16 entre eles"
+  },
+  "Two groups of three.": {
+    "ja": "3 つずつの 2 グループ。",
+    "tr": "Üçerli iki grup.",
+    "ru": "Две группы по три.",
+    "zh": "两组，每组三个。",
+    "pt": "Dois grupos de três."
+  },
+  "8 inside each group, 12 between": {
+    "ja": "各グループの内側に 8、グループ間に 12",
+    "tr": "Her grubun içinde 8, aralarında 12",
+    "ru": "8 внутри каждой группы, 12 между ними",
+    "zh": "每组内部 8，组间 12",
+    "pt": "8 dentro de cada grupo, 12 entre eles"
+  },
+  "Six in a row: the groups run together.": {
+    "ja": "6 つが 1 列に：グループがつながって見えます。",
+    "tr": "Bir sırada altı tane: gruplar birbirine karışıyor.",
+    "ru": "Шесть в ряд: группы сливаются.",
+    "zh": "六个排成一排：两组连在了一起。",
+    "pt": "Seis em fila: os grupos se misturam."
+  },
+  "<1><2>A frame is the same on all four sides.</2> A container's padding is the step of what it holds: a card holding groups pads 16; a page holding sections has a 32 frame on a desk, as far from the header as from the side. On a phone the frame is 16 all round, a card pads 8, and sections are 24 apart (On a Phone, below).</1>": {
+    "ja": "<1><2>フレームは四辺すべて同じです。</2>コンテナーのパディングは、それが収めるもののステップです：グループを収めるカードのパディングは 16、セクションを収めるページはデスクトップで 32 のフレームを持ち、ヘッダーからも横からも同じだけ離れます。スマートフォンではフレームは四辺とも 16、カードのパディングは 8、セクション間は 24 です（下の「スマートフォンでは」）。</1>",
+    "tr": "<1><2>Bir çerçeve dört kenarda da aynıdır.</2> Bir kapsayıcının iç boşluğu, içinde tuttuğu şeyin adımıdır: grupları tutan bir kartın iç boşluğu 16'dır; bölümleri tutan bir sayfanın masaüstünde 32'lik bir çerçevesi vardır, üst bilgiden de yandan da aynı uzaklıkta. Telefonda çerçeve her yanda 16'dır, bir kartın iç boşluğu 8'dir ve bölümler arasında 24 vardır (aşağıda, Telefonda).</1>",
+    "ru": "<1><2>Рамка одинакова со всех четырёх сторон.</2> Внутренний отступ контейнера — это шаг того, что он содержит: карточка с группами имеет отступ 16; страница с разделами имеет рамку 32 на десктопе, на одном расстоянии и от шапки, и от края. На телефоне рамка — 16 со всех сторон, отступ карточки — 8, а разделы отстоят на 24 (см. «На телефоне» ниже).</1>",
+    "zh": "<1><2>外框四边都相同。</2>容器的内边距就是它所容纳内容的步长：容纳组的卡片内边距为 16；容纳区块的页面在桌面端有 32 的外框，距页头和距两侧一样远。在手机上，外框四周都是 16，卡片内边距为 8，区块之间相距 24（见下文“在手机上”）。</1>",
+    "pt": "<1><2>Uma moldura é a mesma nos quatro lados.</2> O padding de um contêiner é o passo do que ele contém: um cartão que contém grupos tem padding de 16; uma página que contém seções tem uma moldura de 32 em um desktop, tão longe do cabeçalho quanto da lateral. Em um celular a moldura é de 16 em toda a volta, um cartão tem padding de 8, e as seções ficam a 24 uma da outra (Em um Celular, abaixo).</1>"
+  },
+  "16 on all four sides": {
+    "ja": "四辺すべて 16",
+    "tr": "Dört kenarda da 16",
+    "ru": "16 со всех четырёх сторон",
+    "zh": "四边都是 16",
+    "pt": "16 nos quatro lados"
+  },
+  "The card holds its content evenly.": {
+    "ja": "カードが中身を均等に収めています。",
+    "tr": "Kart içeriğini eşit biçimde tutar.",
+    "ru": "Карточка держит содержимое равномерно.",
+    "zh": "卡片均匀地容纳其内容。",
+    "pt": "O cartão contém seu conteúdo por igual."
+  },
+  "8 above and below, 16 at the sides": {
+    "ja": "上下に 8、左右に 16",
+    "tr": "Üstte ve altta 8, yanlarda 16",
+    "ru": "8 сверху и снизу, 16 по бокам",
+    "zh": "上下 8，左右 16",
+    "pt": "8 acima e abaixo, 16 nas laterais"
+  },
+  "<1>Squeezed at the top and the foot: the usual slip, <2>padding: 8px 16px</2>.</1>": {
+    "ja": "<1>上下が詰まっています：よくあるミスの <2>padding: 8px 16px</2> です。</1>",
+    "tr": "<1>Üstte ve altta sıkışmış: alışılmış hata, <2>padding: 8px 16px</2>.</1>",
+    "ru": "<1>Сжато сверху и снизу: обычная оплошность, <2>padding: 8px 16px</2>.</1>",
+    "zh": "<1>上下被挤压：常见的疏忽，<2>padding: 8px 16px</2>。</1>",
+    "pt": "<1>Apertado em cima e embaixo: o deslize de sempre, <2>padding: 8px 16px</2>.</1>"
+  },
+  "<1><2>Everything inside a frame starts at its edge.</2> A heading, a search box, a table: all line up on the frame's inside edge. Nothing runs out to the window while the thing above it stops at the frame.</1>": {
+    "ja": "<1><2>フレームの内側のものはすべて、その端から始まります。</2>見出し、検索ボックス、テーブル：すべてフレームの内側の端にそろいます。上のものがフレームで止まっているのに、何かがウィンドウまではみ出すことはありません。</1>",
+    "tr": "<1><2>Bir çerçevenin içindeki her şey onun kenarından başlar.</2> Bir başlık, bir arama kutusu, bir tablo: hepsi çerçevenin iç kenarında hizalanır. Üstündeki şey çerçevede dururken hiçbir şey pencereye kadar taşmaz.</1>",
+    "ru": "<1><2>Всё внутри рамки начинается от её края.</2> Заголовок, поле поиска, таблица: всё выравнивается по внутреннему краю рамки. Ничто не выходит к окну, пока то, что над ним, останавливается у рамки.</1>",
+    "zh": "<1><2>外框内的一切都从它的边缘开始。</2>标题、搜索框、表格：全都对齐到外框的内边缘。不会出现上面的东西停在外框处、而某样东西却伸到窗口边的情况。</1>",
+    "pt": "<1><2>Tudo dentro de uma moldura começa na borda dela.</2> Um título, uma caixa de busca, uma tabela: todos se alinham na borda interna da moldura. Nada vai até a janela enquanto o que está acima para na moldura.</1>"
+  },
+  "All start at the frame's inside edge": {
+    "ja": "すべてフレームの内側の端から始まる",
+    "tr": "Hepsi çerçevenin iç kenarından başlar",
+    "ru": "Всё начинается от внутреннего края рамки",
+    "zh": "全都从外框的内边缘开始",
+    "pt": "Todos começam na borda interna da moldura"
+  },
+  "The heading, the search box and the table line up on the dashed line.": {
+    "ja": "見出し、検索ボックス、テーブルが破線にそろっています。",
+    "tr": "Başlık, arama kutusu ve tablo kesikli çizgide hizalanır.",
+    "ru": "Заголовок, поле поиска и таблица выровнены по пунктирной линии.",
+    "zh": "标题、搜索框和表格对齐在虚线上。",
+    "pt": "O título, a caixa de busca e a tabela se alinham na linha tracejada."
+  },
+  "The table runs out to the window": {
+    "ja": "テーブルがウィンドウまではみ出している",
+    "tr": "Tablo pencereye kadar taşıyor",
+    "ru": "Таблица выходит к окну",
+    "zh": "表格伸到了窗口边",
+    "pt": "A tabela vai até a janela"
+  },
+  "The search box stops at the frame; the table under it does not.": {
+    "ja": "検索ボックスはフレームで止まっていますが、その下のテーブルは止まっていません。",
+    "tr": "Arama kutusu çerçevede durur; altındaki tablo durmaz.",
+    "ru": "Поле поиска останавливается у рамки; таблица под ним — нет.",
+    "zh": "搜索框停在外框处；它下面的表格却没有。",
+    "pt": "A caixa de busca para na moldura; a tabela abaixo dela não."
+  },
+  "12 and 24 are the in-between steps, for when a tier has to give: 12 between the rows of a list and inside a control, 24 between sections on a phone. 48 and 64 are for landing pages. Inside a component, the component sets its own spacing (a Button puts its icon 8 from its label): the tiers are for what you put on a page.": {
+    "ja": "12 と 24 は中間のステップで、段階を譲らなければならないときに使います：リストの行間とコントロールの内側に 12、スマートフォンでのセクション間に 24 です。48 と 64 はランディングページ用です。コンポーネントの内側では、コンポーネントが自分のスペーシングを決めます（Button はアイコンをラベルから 8 離して置きます）：段階は、あなたがページに置くもののためのものです。",
+    "tr": "12 ve 24 ara adımlardır, bir kademenin esnemesi gerektiğinde kullanılır: bir listenin satırları arasında ve bir kontrolün içinde 12, telefonda bölümler arasında 24. 48 ve 64 açılış sayfaları içindir. Bir bileşenin içinde boşlukları bileşen kendisi belirler (bir Button ikonunu etiketinden 8 uzağa koyar): kademeler, sizin bir sayfaya koyduklarınız içindir.",
+    "ru": "12 и 24 — промежуточные шаги, на случай когда уровню приходится уступить: 12 между строками списка и внутри элемента управления, 24 между разделами на телефоне. 48 и 64 — для лендингов. Внутри компонента отступы задаёт сам компонент (Button ставит значок на 8 от подписи): уровни — для того, что вы кладёте на страницу.",
+    "zh": "12 和 24 是中间步长，用于某个层级不得不让步的时候：列表各行之间和控件内部用 12，手机上区块之间用 24。48 和 64 用于落地页。在组件内部，组件自己设定间距（Button 把图标放在距标签 8 的位置）：层级是给你放到页面上的东西用的。",
+    "pt": "12 e 24 são os passos intermediários, para quando um nível precisa ceder: 12 entre as linhas de uma lista e dentro de um controle, 24 entre seções em um celular. 48 e 64 são para landing pages. Dentro de um componente, o componente define o próprio espaçamento (um Button põe seu ícone a 8 do rótulo): os níveis são para o que você põe em uma página."
+  },
+  "On a Phone: 16 at the Edges, 8 in Cards": {
+    "ja": "スマートフォンでは：端は 16、カードは 8",
+    "tr": "Telefonda: Kenarlarda 16, Kartlarda 8",
+    "ru": "На телефоне: 16 по краям, 8 в карточках",
+    "zh": "在手机上：边缘 16，卡片 8",
+    "pt": "Em um Celular: 16 nas Bordas, 8 nos Cartões"
+  },
+  "On a phone (a window under 640 wide, the <1>sm</1> breakpoint) the screen's edges and windows keep <2>16</2>: the page's frame, a top bar's sides, a window's distance from the screen and the room inside it. Cards take <3>8</3> where a desk keeps 16: the room inside a card, the gap of a grid of cards, the gap between blocks stacked down the page, and between the rows of a list.": {
+    "ja": "スマートフォン（幅 640 未満のウィンドウ、<1>sm</1> ブレークポイント）では、画面の端とウィンドウは <2>16</2> を保ちます：ページのフレーム、トップバーの両側、ウィンドウの画面からの距離とその内側の余地です。カードは、デスクトップが 16 を保つところで <3>8</3> を取ります：カードの内側の余地、カードのグリッドの間隔、ページに縦に積まれたブロック間の間隔、リストの行間です。",
+    "tr": "Telefonda (640'tan dar bir pencere, <1>sm</1> kesme noktası) ekranın kenarları ve pencereler <2>16</2>'yı korur: sayfanın çerçevesi, üst çubuğun yanları, bir pencerenin ekrana uzaklığı ve içindeki yer. Kartlar, masaüstünün 16 tuttuğu yerde <3>8</3> alır: bir kartın içindeki yer, bir kart ızgarasının aralığı, sayfada alt alta dizilen bloklar arasındaki aralık ve bir listenin satırları arası.",
+    "ru": "На телефоне (окно уже 640, контрольная точка <1>sm</1>) края экрана и окна сохраняют <2>16</2>: рамка страницы, бока верхней панели, расстояние окна от экрана и место внутри него. Карточки берут <3>8</3> там, где десктоп держит 16: место внутри карточки, промежуток в сетке карточек, промежуток между блоками, идущими друг под другом по странице, и между строками списка.",
+    "zh": "在手机上（宽度小于 640 的窗口，即 <1>sm</1> 断点），屏幕边缘和窗口保持 <2>16</2>：页面的外框、顶栏的两侧、窗口距屏幕的距离及其内部的空间。在桌面端保持 16 的地方，卡片取 <3>8</3>：卡片内部的空间、卡片网格的间隙、页面上纵向堆叠的块之间的间隙，以及列表各行之间。",
+    "pt": "Em um celular (uma janela com menos de 640 de largura, o breakpoint <1>sm</1>) as bordas da tela e as janelas mantêm <2>16</2>: a moldura da página, as laterais de uma barra superior, a distância de uma janela até a tela e o espaço dentro dela. Os cartões usam <3>8</3> onde um desktop mantém 16: o espaço dentro de um cartão, o intervalo de uma grade de cartões, o intervalo entre blocos empilhados ao longo da página, e entre as linhas de uma lista."
+  },
+  "<1>Why 16 at the edges.</1> A phone's screen has rounded corners and often a case round it. Content 8 from the glass reads as cut off, and a window 8 from the screen no longer reads as lying over the page. 16 is the least that keeps both clear.": {
+    "ja": "<1>なぜ端は 16 なのか。</1>スマートフォンの画面は角が丸く、まわりにケースが付いていることもよくあります。ガラスから 8 のコンテンツは切れて見え、画面から 8 のウィンドウはページの上に載っているようには見えなくなります。16 は、その両方をはっきり保つ最小の値です。",
+    "tr": "<1>Kenarlarda neden 16.</1> Bir telefonun ekranının köşeleri yuvarlaktır ve çevresinde çoğu zaman bir kılıf bulunur. Camdan 8 uzaktaki içerik kesilmiş gibi okunur ve ekrandan 8 uzaktaki bir pencere artık sayfanın üstünde duruyormuş gibi okunmaz. 16, ikisini de açık tutan en küçük değerdir.",
+    "ru": "<1>Почему 16 по краям.</1> У экрана телефона скруглённые углы, а вокруг него часто чехол. Содержимое в 8 от стекла читается как обрезанное, а окно в 8 от экрана уже не читается как лежащее поверх страницы. 16 — наименьшее, при котором ясно и то и другое.",
+    "zh": "<1>为什么边缘是 16。</1>手机屏幕有圆角，周围往往还套着保护壳。距玻璃 8 的内容看起来像被切掉了，距屏幕 8 的窗口也不再像是盖在页面之上。16 是能让两者都清楚的最小值。",
+    "pt": "<1>Por que 16 nas bordas.</1> A tela de um celular tem cantos arredondados e muitas vezes uma capa em volta. Conteúdo a 8 do vidro parece cortado, e uma janela a 8 da tela deixa de parecer que está sobre a página. 16 é o mínimo que mantém os dois claros."
+  },
+  "<1>Why 8 in cards.</1> A phone is about 390 wide, and inside the page the levels still nest: a card, a row in the card. 16 at each side of each level takes the width from the words; 8 inside a card and between two cards gives it back. A grid's two small cards are 175 wide, not 171.": {
+    "ja": "<1>なぜカードは 8 なのか。</1>スマートフォンの幅は約 390 で、ページの内側でも階層は入れ子になります：カード、カードの中の行。各階層の両側に 16 を取ると言葉のための幅が奪われますが、カードの内側とカードどうしの間を 8 にすると、それが戻ります。グリッドの小さなカード 2 枚の幅は 171 ではなく 175 です。",
+    "tr": "<1>Kartlarda neden 8.</1> Bir telefon yaklaşık 390 genişliğindedir ve sayfanın içinde düzeyler yine iç içe geçer: bir kart, kartın içinde bir satır. Her düzeyin her iki yanında 16, sözcüklerden genişlik alır; bir kartın içinde ve iki kart arasında 8 bunu geri verir. Bir ızgaranın iki küçük kartı 171 değil, 175 genişliğindedir.",
+    "ru": "<1>Почему 8 в карточках.</1> Телефон шириной около 390, и внутри страницы уровни всё равно вкладываются: карточка, строка в карточке. 16 с каждой стороны каждого уровня отнимают ширину у слов; 8 внутри карточки и между двумя карточками возвращают её. Две маленькие карточки сетки имеют ширину 175, а не 171.",
+    "zh": "<1>为什么卡片是 8。</1>手机宽约 390，在页面内部层级依然嵌套：卡片、卡片中的一行。每一层两侧各 16 会占掉文字的宽度；卡片内部和两张卡片之间用 8，就把宽度还了回来。网格中两张小卡片的宽度是 175，而不是 171。",
+    "pt": "<1>Por que 8 nos cartões.</1> Um celular tem cerca de 390 de largura, e dentro da página os níveis ainda se aninham: um cartão, uma linha no cartão. 16 de cada lado de cada nível tira largura das palavras; 8 dentro de um cartão e entre dois cartões a devolve. Os dois cartões pequenos de uma grade têm 175 de largura, não 171."
+  },
+  "<1>A window is not a card.</1> A Modal, a Sheet and a panel in one keep a desk's numbers on a phone: 16 inside, and their sections and fields as far apart as on a desk. A card on the page takes 8, and so do the rows and fields inside it.": {
+    "ja": "<1>ウィンドウはカードではありません。</1>Modal、Sheet、その中のパネルは、スマートフォンでもデスクトップの数値を保ちます：内側は 16、セクションやフィールドの間もデスクトップと同じです。ページ上のカードは 8 を取り、その中の行やフィールドも同じです。",
+    "tr": "<1>Bir pencere kart değildir.</1> Bir Modal, bir Sheet ve içindeki bir panel, telefonda masaüstünün sayılarını korur: içeride 16, bölümleri ve alanları da masaüstündeki kadar aralıklı. Sayfadaki bir kart 8 alır, içindeki satırlar ve alanlar da öyle.",
+    "ru": "<1>Окно — не карточка.</1> Modal, Sheet и панель внутри них сохраняют на телефоне числа десктопа: 16 внутри, а их разделы и поля отстоят так же, как на десктопе. Карточка на странице берёт 8, как и строки и поля внутри неё.",
+    "zh": "<1>窗口不是卡片。</1>Modal、Sheet 以及其中的面板在手机上保持桌面端的数值：内部 16，其区块和字段之间的距离也与桌面端相同。页面上的卡片取 8，卡片内的行和字段也是如此。",
+    "pt": "<1>Uma janela não é um cartão.</1> Um Modal, um Sheet e um painel dentro de um deles mantêm os números do desktop em um celular: 16 por dentro, e suas seções e campos tão afastados quanto em um desktop. Um cartão na página usa 8, assim como as linhas e os campos dentro dele."
+  },
+  "<1>What stays.</1> What a finger presses is still 44, so nothing is harder to hit. A control keeps its own height and the padding inside it (a button, a field), a row of controls keeps its gaps (8 between buttons, 12 in a window's footer), text keeps its sizes, and a page's sections stay 24 apart.": {
+    "ja": "<1>変わらないもの。</1>指で押すものは今も 44 なので、押しにくくなるものはありません。コントロールは自分の高さと内側のパディングを保ち（ボタン、フィールド）、コントロールの並びはその間隔を保ち（ボタン間は 8、ウィンドウのフッターでは 12）、テキストはそのサイズを保ち、ページのセクション間は 24 のままです。",
+    "tr": "<1>Değişmeyenler.</1> Parmağın bastığı şey hâlâ 44'tür, yani hiçbir şeye basmak zorlaşmaz. Bir kontrol kendi yüksekliğini ve içindeki iç boşluğu korur (bir düğme, bir alan), bir kontrol sırası aralıklarını korur (düğmeler arasında 8, bir pencerenin alt bilgisinde 12), metin boyutlarını korur ve bir sayfanın bölümleri 24 arayla kalır.",
+    "ru": "<1>Что остаётся.</1> То, на что нажимает палец, по-прежнему 44, так что попасть ни во что не стало труднее. Элемент управления сохраняет свою высоту и отступ внутри (кнопка, поле), ряд элементов управления сохраняет свои промежутки (8 между кнопками, 12 в подвале окна), текст сохраняет свои размеры, а разделы страницы остаются на расстоянии 24.",
+    "zh": "<1>保持不变的。</1>手指按的东西仍然是 44，所以没有什么变得更难按中。控件保持自己的高度和内部的内边距（按钮、字段），一排控件保持其间隙（按钮之间 8，窗口页脚中 12），文字保持其字号，页面的区块之间仍相距 24。",
+    "pt": "<1>O que permanece.</1> O que um dedo pressiona ainda tem 44, então nada fica mais difícil de acertar. Um controle mantém a própria altura e o padding dentro dele (um botão, um campo), uma fileira de controles mantém seus intervalos (8 entre botões, 12 no rodapé de uma janela), o texto mantém seus tamanhos, e as seções de uma página continuam a 24 uma da outra."
+  },
+  "<1>The parts do it themselves.</1> <2>Panel</2> and StatTile take the phone's 8 under 640, on the web and in React Native; <3>Modal</3> and <4>Sheet</4> keep 16; and <5>a grid of cards</5> does for a phone's two small columns and for one column under 640 wide. For your own page, the numbers are data: <6>PHONE</6>, <7>isPhone(width)</7>, <8>phoneSpace(16, width)</8> (a card's step) and <9>pageFrame(width)</9> (the page's frame) from <10>@nurvus/ui</10>, <11>@nurvus/ui/respawn</11> and <12>@nurvus/native</12>.": {
+    "ja": "<1>パーツが自分でやります。</1><2>Panel</2> と StatTile は、Web でも React Native でも、640 未満でスマートフォンの 8 を取ります。<3>Modal</3> と <4>Sheet</4> は 16 を保ちます。そして<5>カードのグリッド</5>は、スマートフォンの小さな 2 列と、幅 640 未満での 1 列について同じことをします。あなた自身のページでは、数値はデータとして使えます：<10>@nurvus/ui</10>、<11>@nurvus/ui/respawn</11>、<12>@nurvus/native</12> の <6>PHONE</6>、<7>isPhone(width)</7>、<8>phoneSpace(16, width)</8>（カードのステップ）、<9>pageFrame(width)</9>（ページのフレーム）です。",
+    "tr": "<1>Parçalar bunu kendileri yapar.</1> <2>Panel</2> ve StatTile, web'de ve React Native'de, 640'ın altında telefonun 8'ini alır; <3>Modal</3> ve <4>Sheet</4> 16'yı korur; <5>bir kart ızgarası</5> da telefonun iki küçük sütunu için ve 640'tan dar tek sütun için aynısını yapar. Kendi sayfanız için sayılar veridir: <10>@nurvus/ui</10>, <11>@nurvus/ui/respawn</11> ve <12>@nurvus/native</12> içinden <6>PHONE</6>, <7>isPhone(width)</7>, <8>phoneSpace(16, width)</8> (bir kartın adımı) ve <9>pageFrame(width)</9> (sayfanın çerçevesi).",
+    "ru": "<1>Детали делают это сами.</1> <2>Panel</2> и StatTile берут телефонные 8 при ширине меньше 640, в вебе и в React Native; <3>Modal</3> и <4>Sheet</4> сохраняют 16; а <5>сетка карточек</5> делает это для двух маленьких колонок на телефоне и для одной колонки уже 640. Для вашей собственной страницы эти числа — данные: <6>PHONE</6>, <7>isPhone(width)</7>, <8>phoneSpace(16, width)</8> (шаг карточки) и <9>pageFrame(width)</9> (рамка страницы) из <10>@nurvus/ui</10>, <11>@nurvus/ui/respawn</11> и <12>@nurvus/native</12>.",
+    "zh": "<1>部件自己会处理。</1><2>Panel</2> 和 StatTile 在 640 以下取手机的 8，在 Web 和 React Native 中都是如此；<3>Modal</3> 和 <4>Sheet</4> 保持 16；<5>卡片网格</5>对手机上的两列小卡片以及宽度小于 640 的单列也是这样做的。对你自己的页面来说，这些数值就是数据：来自 <10>@nurvus/ui</10>、<11>@nurvus/ui/respawn</11> 和 <12>@nurvus/native</12> 的 <6>PHONE</6>、<7>isPhone(width)</7>、<8>phoneSpace(16, width)</8>（卡片的步长）和 <9>pageFrame(width)</9>（页面的外框）。",
+    "pt": "<1>As partes fazem isso sozinhas.</1> <2>Panel</2> e StatTile usam o 8 do celular abaixo de 640, na web e no React Native; <3>Modal</3> e <4>Sheet</4> mantêm 16; e <5>uma grade de cartões</5> faz o mesmo para as duas colunas pequenas de um celular e para uma coluna com menos de 640 de largura. Para a sua própria página, os números são dados: <6>PHONE</6>, <7>isPhone(width)</7>, <8>phoneSpace(16, width)</8> (o passo de um cartão) e <9>pageFrame(width)</9> (a moldura da página) de <10>@nurvus/ui</10>, <11>@nurvus/ui/respawn</11> e <12>@nurvus/native</12>."
+  },
+  "Big Type": {
+    "ja": "大きな文字",
+    "tr": "Büyük Yazı",
+    "ru": "Крупный шрифт",
+    "zh": "大字号",
+    "pt": "Texto Grande"
+  },
+  "The tiers are sized for reading text. Next to a display headline (28px and up) a 4 reads as touching, so a headline and the line under it, still one item, are <1>12</1> apart. That is the only change: every other gap in a hero keeps its tier.": {
+    "ja": "段階は本文の文字に合わせた大きさです。ディスプレイ見出し（28px 以上）の隣では 4 はくっついて見えるため、見出しとその下の行は、ひとつの項目のまま <1>12</1> 離します。変わるのはそこだけです：ヒーローのほかの間隔はすべてその段階のままです。",
+    "tr": "Kademeler okuma metnine göre boyutlandırılmıştır. Bir display başlığının (28px ve üstü) yanında 4 değiyormuş gibi görünür; bu yüzden bir başlık ile altındaki satır, hâlâ tek öğe olarak, <1>12</1> aralıklıdır. Tek değişiklik budur: bir hero'daki diğer her aralık kademesini korur.",
+    "ru": "Уровни рассчитаны на текст для чтения. Рядом с крупным заголовком (28px и больше) отступ 4 выглядит как касание, поэтому заголовок и строка под ним, оставаясь одним элементом, отстоят на <1>12</1>. Это единственное изменение: все остальные промежутки в hero-блоке сохраняют свой уровень.",
+    "zh": "层级是按阅读文字的大小定的。在展示级标题（28px 及以上）旁边，4 看起来像贴在一起，所以标题和它下方的一行虽然仍是同一项目，却相距 <1>12</1>。这是唯一的变化：主视觉区中的其他间隙都保持各自的层级。",
+    "pt": "Os níveis são dimensionados para texto de leitura. Ao lado de um título de destaque (28px ou mais) um 4 parece encostado, então um título e a linha abaixo dele, ainda um só item, ficam a <1>12</1> um do outro. Essa é a única mudança: todos os outros intervalos de um hero mantêm seu nível."
+  },
+  "Worked Example": {
+    "ja": "実例",
+    "tr": "Uygulamalı Örnek",
+    "ru": "Разобранный пример",
+    "zh": "实例演示",
+    "pt": "Exemplo Prático"
+  },
+  "Every hatched band is a space at its true size. The frame is the same on all four sides: 32 on a desk, 16 on a phone (as the second rule says, and as this example does at a phone's width). Inside it, the search box and the Who filter are 8 apart and the filters 8 under them (same group: they all narrow one list); the table is 16 under those on a desk (same section: it is what they narrow) and 8 on a phone. The table sits inside the frame like everything else, not out to the window's edge.": {
+    "ja": "斜線の帯はどれも実寸のスペースです。フレームは四辺すべて同じです：デスクトップでは 32、スマートフォンでは 16（2 つ目のルールのとおりで、この例もスマートフォンの幅ではそうなります）。その内側では、検索ボックスと Who フィルターの間が 8、フィルターはその 8 下にあります（同じグループ：どれもひとつのリストを絞り込みます）。テーブルはデスクトップではその 16 下（同じセクション：それらが絞り込む対象です）、スマートフォンでは 8 下です。テーブルはウィンドウの端まで伸びず、ほかのすべてと同じくフレームの内側に収まります。",
+    "tr": "Her taralı bant, gerçek boyutunda bir boşluktur. Çerçeve dört kenarda da aynıdır: masaüstünde 32, telefonda 16 (ikinci kuralın söylediği ve bu örneğin telefon genişliğinde yaptığı gibi). İçinde, arama kutusu ile Who filtresi arasında 8 vardır, filtreler de onların 8 altındadır (aynı grup: hepsi tek bir listeyi daraltır); tablo masaüstünde bunların 16 altında (aynı bölüm: onların daralttığı şeydir), telefonda 8 altındadır. Tablo, pencerenin kenarına kadar değil, her şey gibi çerçevenin içinde durur.",
+    "ru": "Каждая заштрихованная полоса — отступ в натуральную величину. Рамка одинакова со всех четырёх сторон: 32 на десктопе, 16 на телефоне (как говорит второе правило и как делает этот пример при ширине телефона). Внутри неё поле поиска и фильтр Who отстоят на 8, а фильтры — на 8 под ними (одна группа: все они сужают один список); таблица — на 16 ниже них на десктопе (один раздел: это то, что они сужают) и на 8 на телефоне. Таблица находится внутри рамки, как и всё остальное, а не выходит к краю окна.",
+    "zh": "每条斜线带都是一个按真实尺寸绘制的间距。外框四边都相同：桌面端 32，手机上 16（正如第二条规则所说，本例在手机宽度下也是这样）。在外框内，搜索框和 Who 筛选器相距 8，筛选器在它们下方 8 处（同一组：它们都在筛选同一个列表）；表格在桌面端位于它们下方 16 处（同一区块：它就是被筛选的对象），在手机上是 8。表格和其他内容一样位于外框之内，而不是伸到窗口边缘。",
+    "pt": "Cada faixa hachurada é um espaço em tamanho real. A moldura é a mesma nos quatro lados: 32 em um desktop, 16 em um celular (como diz a segunda regra, e como este exemplo faz na largura de um celular). Dentro dela, a caixa de busca e o filtro Who ficam a 8 um do outro e os filtros 8 abaixo deles (mesmo grupo: todos filtram uma só lista); a tabela fica 16 abaixo deles em um desktop (mesma seção: é o que eles filtram) e 8 em um celular. A tabela fica dentro da moldura como todo o resto, não vai até a borda da janela."
+  },
+  "What the Rules Turned Up": {
+    "ja": "ルールで見つかったこと",
+    "tr": "Kuralların Ortaya Çıkardıkları",
+    "ru": "Что выявили правила",
+    "zh": "这些规则查出了什么",
+    "pt": "O Que as Regras Revelaram"
+  },
+  "Every component part's height, padding, gap and corners, measured from the components as this site draws them, with each number off the scale and why: <1>Spacing and Sizes</1>.": {
+    "ja": "すべてのコンポーネントのパーツの高さ、パディング、間隔、角丸を、このサイトが描いたコンポーネントから測り、スケール外の数値とその理由を添えています：<1>スペーシングとサイズ</1>。",
+    "tr": "Her bileşen parçasının yüksekliği, iç boşluğu, aralığı ve köşeleri, bu sitenin çizdiği haliyle bileşenlerden ölçülmüş olarak, ölçek dışındaki her sayı ve nedeniyle birlikte: <1>Boşluklar ve Boyutlar</1>.",
+    "ru": "Высота, внутренний отступ, промежуток и скругления каждой детали компонентов, измеренные на компонентах так, как их рисует этот сайт, с каждым числом вне шкалы и его причиной: <1>Отступы и размеры</1>.",
+    "zh": "每个组件部件的高度、内边距、间隙和圆角，都是从本站所绘制的组件上测得的，并列出每个不在刻度上的数值及其原因：<1>间距与尺寸</1>。",
+    "pt": "A altura, o padding, o intervalo e os cantos de cada parte dos componentes, medidos nos componentes como este site os desenha, com cada número fora da escala e o porquê: <1>Espaçamento e Tamanhos</1>."
+  },
+  "How to Decide Spacing": {
+    "ja": "スペーシングの決め方",
+    "tr": "Boşluğa Nasıl Karar Verilir",
+    "ru": "Как выбирать отступы",
+    "zh": "如何决定间距",
+    "pt": "Como Decidir o Espaçamento"
+  },
+  "The steps and the rules say which spaces to try. Which one is right is decided on the page itself, by looking:": {
+    "ja": "ステップとルールは、どのスペースを試すかを教えてくれます。どれが正しいかは、ページそのものを見て決めます：",
+    "tr": "Adımlar ve kurallar hangi boşlukların deneneceğini söyler. Hangisinin doğru olduğuna sayfanın kendisinde, bakarak karar verilir:",
+    "ru": "Шаги и правила говорят, какие отступы пробовать. Какой из них верный, решается на самой странице, глазами:",
+    "zh": "步长和规则告诉你该试哪些间距。哪一个才对，要在页面本身上靠眼睛来定：",
+    "pt": "Os passos e as regras dizem quais espaços testar. Qual é o certo se decide na própria página, olhando:"
+  },
+  "<1>Try it on the real page.</1> On a test copy, put a card of sliders over the page, one for each gap, each snapping to the steps, so every pick is on the scale. The <2>Spacing Sandbox</2> below is one, on a sample page.": {
+    "ja": "<1>実際のページで試します。</1>テスト用のコピーで、ページの上にスライダーのカードを置きます。間隔ごとにひとつ、それぞれステップにスナップするので、どの選択もスケールに乗ります。下の<2>スペーシングサンドボックス</2>は、サンプルページでのその一例です。",
+    "tr": "<1>Gerçek sayfada deneyin.</1> Bir test kopyasında sayfanın üzerine bir kaydırıcı kartı koyun; her aralık için bir tane, her biri adımlara oturacak şekilde, böylece her seçim ölçekte olur. Aşağıdaki <2>Boşluk Deneme Alanı</2>, örnek bir sayfa üzerinde bunlardan biridir.",
+    "ru": "<1>Пробуйте на настоящей странице.</1> На тестовой копии положите поверх страницы карточку с ползунками, по одному на каждый промежуток, каждый с привязкой к шагам, чтобы любой выбор был на шкале. <2>Песочница отступов</2> ниже — одна из таких, на странице-образце.",
+    "zh": "<1>在真实页面上试。</1>在测试副本上，往页面上放一张滑块卡片，每个间隙一个滑块，每个都吸附到步长上，这样每次选择都在刻度上。下面的<2>间距沙盒</2>就是这样一张卡片，用在一个示例页面上。",
+    "pt": "<1>Teste na página real.</1> Em uma cópia de teste, ponha um cartão de sliders sobre a página, um para cada intervalo, cada um se encaixando nos passos, para que toda escolha esteja na escala. O <2>Sandbox de Espaçamento</2> abaixo é um deles, em uma página de exemplo."
+  },
+  "<1>Mark where you start.</1> Each slider shows the value today (or NURVUS's default) and goes back to it in one press, so you see what a change moves.": {
+    "ja": "<1>出発点に印を付けます。</1>各スライダーは現在の値（または NURVUS の既定値）を示し、1 回押すだけでそこに戻るので、変更で何が動くかがわかります。",
+    "tr": "<1>Nereden başladığınızı işaretleyin.</1> Her kaydırıcı bugünkü değeri (veya NURVUS'un varsayılanını) gösterir ve tek basışta ona döner; böylece bir değişikliğin neyi oynattığını görürsünüz.",
+    "ru": "<1>Отметьте, с чего начинаете.</1> Каждый ползунок показывает сегодняшнее значение (или значение NURVUS по умолчанию) и возвращается к нему одним нажатием, так что вы видите, что сдвигает изменение.",
+    "zh": "<1>标出起点。</1>每个滑块都显示当前的值（或 NURVUS 的默认值），按一下就能回到该值，这样你能看到一次改动移动了什么。",
+    "pt": "<1>Marque de onde você parte.</1> Cada slider mostra o valor de hoje (ou o padrão do NURVUS) e volta a ele com um toque, para você ver o que uma mudança desloca."
+  },
+  "<1>Look on a phone and on a desk.</1> Picks that read well at 1440 can crowd a 320 or a 393 phone. Check both before you choose.": {
+    "ja": "<1>スマートフォンとデスクトップで見ます。</1>1440 では読みやすい選択も、320 や 393 のスマートフォンでは窮屈になることがあります。選ぶ前に両方を確認してください。",
+    "tr": "<1>Telefonda ve masaüstünde bakın.</1> 1440'ta iyi okunan seçimler 320 ya da 393'lük bir telefonu sıkıştırabilir. Seçmeden önce ikisini de kontrol edin.",
+    "ru": "<1>Смотрите на телефоне и на десктопе.</1> Выбор, который хорошо читается на 1440, может оказаться тесным на телефоне в 320 или 393. Проверьте оба, прежде чем выбирать.",
+    "zh": "<1>在手机和桌面端都看一看。</1>在 1440 下读起来舒服的选择，放到 320 或 393 的手机上可能会显得拥挤。选定之前两者都要检查。",
+    "pt": "<1>Olhe em um celular e em um desktop.</1> Escolhas que se leem bem em 1440 podem apertar um celular de 320 ou 393. Confira os dois antes de escolher."
+  },
+  "<1>Check the first screen.</1> A line where the first screen ends shows what a reader sees before they scroll, and how far down the next section starts.": {
+    "ja": "<1>最初の画面を確認します。</1>最初の画面が終わる位置の線が、読む人がスクロールする前に何を見るか、次のセクションがどれだけ下から始まるかを示します。",
+    "tr": "<1>İlk ekranı kontrol edin.</1> İlk ekranın bittiği yerdeki bir çizgi, okurun kaydırmadan önce ne gördüğünü ve sonraki bölümün ne kadar aşağıda başladığını gösterir.",
+    "ru": "<1>Проверьте первый экран.</1> Линия там, где кончается первый экран, показывает, что читатель видит до прокрутки и насколько ниже начинается следующий раздел.",
+    "zh": "<1>检查首屏。</1>在首屏结束处画一条线，可以看出读者在滚动之前看到什么，以及下一个区块从多靠下的位置开始。",
+    "pt": "<1>Confira a primeira tela.</1> Uma linha onde a primeira tela termina mostra o que um leitor vê antes de rolar, e quão abaixo começa a seção seguinte."
+  },
+  "<1>Show the px.</1> Label every gap with its size, measured on the page, so what you see is the number you write down.": {
+    "ja": "<1>px を表示します。</1>すべての間隔に、ページ上で測ったサイズのラベルを付けます。そうすれば、見ているものがそのまま書き留める数値になります。",
+    "tr": "<1>px'i gösterin.</1> Her aralığı sayfada ölçülen boyutuyla etiketleyin; böylece gördüğünüz, yazdığınız sayı olur.",
+    "ru": "<1>Показывайте px.</1> Подпишите каждый промежуток его размером, измеренным на странице, чтобы то, что вы видите, было числом, которое вы записываете.",
+    "zh": "<1>显示 px。</1>给每个间隙标上在页面上测得的尺寸，这样你看到的就是你要记下的数字。",
+    "pt": "<1>Mostre os px.</1> Rotule cada intervalo com seu tamanho, medido na página, para que o que você vê seja o número que você anota."
+  },
+  "<1>Write it down.</1> Copy the picks (they are in the address, not in the browser's storage), set them in the code as <2>--space--N</2>, and say why. A pick off the scale goes in <3>Spacing and Sizes</3>, under Off the Scale, and Why, with its reason.": {
+    "ja": "<1>書き留めます。</1>選んだ値をコピーし（ブラウザーのストレージではなくアドレスに入っています）、コードに <2>--space--N</2> として設定し、理由を書きます。スケール外の選択は、理由を添えて<3>スペーシングとサイズ</3>の「スケール外とその理由」に入れます。",
+    "tr": "<1>Yazıya dökün.</1> Seçimleri kopyalayın (tarayıcının depolamasında değil, adrestedirler), kodda <2>--space--N</2> olarak ayarlayın ve nedenini söyleyin. Ölçek dışı bir seçim, nedeniyle birlikte <3>Boşluklar ve Boyutlar</3> sayfasında, Ölçek Dışı ve Nedeni başlığının altına girer.",
+    "ru": "<1>Запишите.</1> Скопируйте выбранные значения (они в адресе, а не в хранилище браузера), задайте их в коде как <2>--space--N</2> и объясните почему. Значение вне шкалы попадает в <3>Отступы и размеры</3>, в раздел «Вне шкалы и почему», со своей причиной.",
+    "zh": "<1>记下来。</1>复制选定的值（它们在地址里，而不在浏览器的存储里），在代码中把它们设为 <2>--space--N</2>，并说明原因。不在刻度上的选择要连同原因写进<3>间距与尺寸</3>的“不在刻度上及其原因”之下。",
+    "pt": "<1>Anote.</1> Copie as escolhas (elas estão no endereço, não no armazenamento do navegador), defina-as no código como <2>--space--N</2> e diga por quê. Uma escolha fora da escala vai para <3>Espaçamento e Tamanhos</3>, em Fora da Escala, e Por Quê, com seu motivo."
+  },
+  "Spacing Sandbox": {
+    "ja": "スペーシングサンドボックス",
+    "tr": "Boşluk Deneme Alanı",
+    "ru": "Песочница отступов",
+    "zh": "间距沙盒",
+    "pt": "Sandbox de Espaçamento"
+  },
+  "A sample page made of NURVUS parts, and a card to space it. Each slider moves one gap through the steps (the arrow keys move one step), and Dense, Default and Airy set them all at once. Width draws the page at a phone's width or a desk's, as this page is not the one you are building. Your picks stay in the page's address, so a reload or a shared link keeps them.": {
+    "ja": "NURVUS のパーツで作ったサンプルページと、そのスペーシングを調整するカードです。各スライダーはひとつの間隔をステップに沿って動かし（矢印キーで 1 ステップずつ動きます）、Dense、Default、Airy はすべてを一度に設定します。このページはあなたが作っているページではないので、Width でページをスマートフォンの幅またはデスクトップの幅で描きます。選んだ値はページのアドレスに残るので、再読み込みしても共有リンクでも保たれます。",
+    "tr": "NURVUS parçalarından yapılmış örnek bir sayfa ve onun boşluklarını ayarlayan bir kart. Her kaydırıcı bir aralığı adımlar boyunca oynatır (ok tuşları bir adım oynatır); Dense, Default ve Airy ise hepsini birden ayarlar. Bu sayfa sizin yaptığınız sayfa olmadığından, Width sayfayı bir telefonun ya da bir masaüstünün genişliğinde çizer. Seçimleriniz sayfanın adresinde kalır; böylece yeniden yükleme ya da paylaşılan bir bağlantı onları korur.",
+    "ru": "Страница-образец из деталей NURVUS и карточка для настройки её отступов. Каждый ползунок двигает один промежуток по шагам (клавиши со стрелками сдвигают на один шаг), а Dense, Default и Airy задают их все сразу. Width рисует страницу в ширину телефона или десктопа, поскольку эта страница — не та, которую вы строите. Ваш выбор остаётся в адресе страницы, так что перезагрузка или общая ссылка его сохраняют.",
+    "zh": "一个由 NURVUS 部件组成的示例页面，以及一张用来调整其间距的卡片。每个滑块让一个间隙沿步长移动（方向键每次移动一步），Dense、Default 和 Airy 则一次性设置全部。由于本页并不是你正在构建的页面，Width 会按手机或桌面端的宽度绘制该页面。你的选择保存在页面地址中，所以重新加载或分享链接都会保留它们。",
+    "pt": "Uma página de exemplo feita de partes do NURVUS, e um cartão para espaçá-la. Cada slider move um intervalo pelos passos (as setas do teclado movem um passo), e Dense, Default e Airy definem todos de uma vez. Width desenha a página na largura de um celular ou de um desktop, já que esta página não é a que você está construindo. Suas escolhas ficam no endereço da página, então um recarregamento ou um link compartilhado as mantém."
+  },
+  "Corners": {
+    "ja": "角丸",
+    "tr": "Köşeler",
+    "ru": "Скругления",
+    "zh": "圆角",
+    "pt": "Cantos"
+  },
+  "How corners grow with a part's size, and how one nests in another (the inner corner is the outer one less the gap between them): <1>Corners</1>.": {
+    "ja": "パーツのサイズに応じて角丸がどう大きくなるか、ひとつの角丸が別の角丸の内側にどう収まるか（内側の角丸は、外側の角丸から両者の間隔を引いたものです）：<1>角丸</1>。",
+    "tr": "Köşelerin bir parçanın boyutuyla nasıl büyüdüğü ve birinin diğerinin içine nasıl yerleştiği (iç köşe, dış köşeden aralarındaki aralığın çıkarılmış halidir): <1>Köşeler</1>.",
+    "ru": "Как скругления растут вместе с размером детали и как одно вкладывается в другое (внутреннее скругление — это внешнее минус промежуток между ними): <1>Скругления</1>.",
+    "zh": "圆角如何随部件尺寸增大，以及一个圆角如何嵌套在另一个之内（内圆角等于外圆角减去两者之间的间隙）：<1>圆角</1>。",
+    "pt": "Como os cantos crescem com o tamanho de uma parte, e como um se aninha em outro (o canto interno é o externo menos o intervalo entre eles): <1>Cantos</1>."
+  },
+  "Type Is the Exception": {
+    "ja": "文字は例外",
+    "tr": "Yazı Bir İstisnadır",
+    "ru": "Шрифт — исключение",
+    "zh": "文字是例外",
+    "pt": "A Tipografia É a Exceção"
+  },
+  "Font sizes follow a type scale, so some are off the grid (13px, for one), and that is right. Line heights are what land on the grid, so blocks of text still stack on it.": {
+    "ja": "フォントサイズはタイプスケールに従うため、グリッドから外れるものもあり（たとえば 13px）、それで正しいのです。グリッドに乗るのは行の高さなので、テキストのブロックはやはりグリッド上に積み重なります。",
+    "tr": "Yazı boyutları bir yazı ölçeğini izler, bu yüzden bazıları ızgaranın dışındadır (örneğin 13px) ve bu doğrudur. Izgaraya oturan satır yükseklikleridir; böylece metin blokları yine onun üzerinde dizilir.",
+    "ru": "Размеры шрифта следуют типографской шкале, поэтому некоторые не попадают в сетку (например, 13px), и это правильно. На сетку ложатся высоты строк, так что блоки текста всё равно складываются по ней.",
+    "zh": "字号遵循字体比例，所以有些不在网格上（比如 13px），这没有问题。落在网格上的是行高，所以文字块仍然沿网格堆叠。",
+    "pt": "Os tamanhos de fonte seguem uma escala tipográfica, então alguns ficam fora da grade (13px, por exemplo), e isso está certo. As alturas de linha é que caem na grade, então os blocos de texto ainda se empilham nela."
+  },
+  "Heights and the Golden Ratio": {
+    "ja": "高さと黄金比",
+    "tr": "Yükseklikler ve Altın Oran",
+    "ru": "Высоты и золотое сечение",
+    "zh": "高度与黄金比例",
+    "pt": "Alturas e a Proporção Áurea"
+  },
+  "A row for one line of text is that line × 1.618 at the nearest step (32 for the 20 line, 40 for the 24): how, why, and the grid's own ratios are on <1>Proportion</1>.": {
+    "ja": "1 行のテキストのための行の高さは、その行 × 1.618 を最も近いステップに合わせたものです（20 の行には 32、24 の行には 40）：方法、理由、グリッド自体の比は<1>プロポーション</1>にあります。",
+    "tr": "Tek satırlık metin için bir satır, o satırın × 1,618'inin en yakın adımdaki halidir (20'lik satır için 32, 24'lük için 40): nasıl, neden ve ızgaranın kendi oranları <1>Oran</1> sayfasındadır.",
+    "ru": "Ряд для одной строки текста — это высота строки × 1,618 на ближайшем шаге (32 для строки 20, 40 для строки 24): как, почему и собственные соотношения сетки — на странице <1>Пропорции</1>.",
+    "zh": "容纳一行文字的行高，是该行 × 1.618 后取最近的步长（20 的行对应 32，24 的行对应 40）：做法、原因以及网格自身的比例都在<1>比例</1>页面上。",
+    "pt": "Uma linha para uma linha de texto é essa linha × 1,618 no passo mais próximo (32 para a linha de 20, 40 para a de 24): como, por quê, e as proporções da própria grade estão em <1>Proporção</1>."
+  },
+  "Using It": {
+    "ja": "使い方",
+    "tr": "Kullanımı",
+    "ru": "Как использовать",
+    "zh": "如何使用",
+    "pt": "Como Usar"
+  },
+  "<1>Layout</1>'s <2>itemSpacing</2> takes these steps too. Its old values (10, 13, 20, 30, 40) still work: each snaps to the nearest step (ties go down: 20 → 16, 40 → 32) with a console warning that names the step to use.": {
+    "ja": "<1>Layout</1> の <2>itemSpacing</2> もこれらのステップを受け取ります。古い値（10、13、20、30、40）も引き続き使えます：それぞれ最も近いステップにスナップし（同点の場合は小さいほうへ：20 → 16、40 → 32）、使うべきステップを示すコンソール警告が出ます。",
+    "tr": "<1>Layout</1>'un <2>itemSpacing</2>'i de bu adımları alır. Eski değerleri (10, 13, 20, 30, 40) hâlâ çalışır: her biri en yakın adıma oturur (eşitlikte aşağı iner: 20 → 16, 40 → 32) ve kullanılacak adımı söyleyen bir konsol uyarısı verir.",
+    "ru": "<2>itemSpacing</2> у <1>Layout</1> тоже принимает эти шаги. Его старые значения (10, 13, 20, 30, 40) по-прежнему работают: каждое привязывается к ближайшему шагу (при равенстве — вниз: 20 → 16, 40 → 32) с предупреждением в консоли, которое называет нужный шаг.",
+    "zh": "<1>Layout</1> 的 <2>itemSpacing</2> 也接受这些步长。它的旧值（10、13、20、30、40）仍然可用：每个都吸附到最近的步长（相等时取小：20 → 16、40 → 32），并在控制台给出警告，指明应使用的步长。",
+    "pt": "O <2>itemSpacing</2> de <1>Layout</1> também aceita esses passos. Seus valores antigos (10, 13, 20, 30, 40) ainda funcionam: cada um se encaixa no passo mais próximo (empates vão para baixo: 20 → 16, 40 → 32) com um aviso no console que indica o passo a usar."
+  },
+  "Spacing": {
+    "ja": "スペーシング",
+    "tr": "Boşluklar",
+    "ru": "Отступы",
+    "zh": "间距",
+    "pt": "Espaçamento"
+  },
+  "Fold": {
+    "ja": "たたむ",
+    "tr": "Katla",
+    "ru": "Свернуть",
+    "zh": "收起",
+    "pt": "Recolher"
+  },
+  "Open": {
+    "ja": "ひらく",
+    "tr": "Aç",
+    "ru": "Развернуть",
+    "zh": "展开",
+    "pt": "Abrir"
+  },
+  "Start from": {
+    "ja": "ここから始める",
+    "tr": "Başlangıç",
+    "ru": "Начать с",
+    "zh": "起点",
+    "pt": "Começar de"
+  },
+  "Dense": {
+    "ja": "高密度",
+    "tr": "Sıkı",
+    "ru": "Плотно",
+    "zh": "紧凑",
+    "pt": "Denso"
+  },
+  "Airy": {
+    "ja": "ゆったり",
+    "tr": "Ferah",
+    "ru": "Просторно",
+    "zh": "宽松",
+    "pt": "Arejado"
+  },
+  "Width": {
+    "ja": "幅",
+    "tr": "Genişlik",
+    "ru": "Ширина",
+    "zh": "宽度",
+    "pt": "Largura"
+  },
+  "Desk": {
+    "ja": "デスクトップ",
+    "tr": "Masaüstü",
+    "ru": "Десктоп",
+    "zh": "桌面端",
+    "pt": "Desktop"
+  },
+  "Show px": {
+    "ja": "px を表示",
+    "tr": "px'i Göster",
+    "ru": "Показать px",
+    "zh": "显示 px",
+    "pt": "Mostrar px"
+  },
+  "First Screen": {
+    "ja": "最初の画面",
+    "tr": "İlk Ekran",
+    "ru": "Первый экран",
+    "zh": "首屏",
+    "pt": "Primeira Tela"
+  },
+  "Copy My Picks": {
+    "ja": "選んだ値をコピー",
+    "tr": "Seçimlerimi Kopyala",
+    "ru": "Скопировать мой выбор",
+    "zh": "复制我的选择",
+    "pt": "Copiar Minhas Escolhas"
+  },
+  "Your picks": {
+    "ja": "あなたが選んだ値",
+    "tr": "Seçimleriniz",
+    "ru": "Ваш выбор",
+    "zh": "你的选择",
+    "pt": "Suas escolhas"
+  },
+  "First screen ends:": {
+    "ja": "最初の画面の終わり：",
+    "tr": "İlk ekranın sonu:",
+    "ru": "Конец первого экрана:",
+    "zh": "首屏结束于：",
+    "pt": "Fim da primeira tela:"
+  },
+  "back to the default": {
+    "ja": "既定値に戻す",
+    "tr": "varsayılana dön",
+    "ru": "вернуть значение по умолчанию",
+    "zh": "恢复默认值",
+    "pt": "voltar ao padrão"
+  },
+  "Pick 320 or 393 to see it.": {
+    "ja": "320 か 393 を選ぶと確認できます。",
+    "tr": "Görmek için 320 ya da 393'ü seçin.",
+    "ru": "Выберите 320 или 393, чтобы это увидеть.",
+    "zh": "选择 320 或 393 即可看到。",
+    "pt": "Escolha 320 ou 393 para ver."
+  },
+  "Copied. The address holds your picks too.": {
+    "ja": "コピーしました。選んだ値はアドレスにも入っています。",
+    "tr": "Kopyalandı. Adres de seçimlerinizi taşıyor.",
+    "ru": "Скопировано. Ваш выбор сохранён и в адресе.",
+    "zh": "已复制。地址里也带着你的选择。",
+    "pt": "Copiado. O endereço também guarda as suas escolhas."
+  },
+  "This page can't copy on its own here: the text below is selected, ready to copy. The address holds your picks too.": {
+    "ja": "ここではこのページからコピーできません。下のテキストを選択してあるので、そのままコピーできます。選んだ値はアドレスにも入っています。",
+    "tr": "Bu sayfa burada kendi başına kopyalayamıyor: aşağıdaki metin seçili, kopyalanmaya hazır. Adres de seçimlerinizi taşıyor.",
+    "ru": "Здесь страница не может скопировать сама: текст ниже выделен и готов к копированию. Ваш выбор сохранён и в адресе.",
+    "zh": "这个页面在这里无法自行复制：下面的文字已选中，可以直接复制。地址里也带着你的选择。",
+    "pt": "Aqui esta página não consegue copiar sozinha: o texto abaixo está selecionado, pronto para copiar. O endereço também guarda as suas escolhas."
+  },
+  "Hero top": {
+    "ja": "ヒーローの上",
+    "tr": "Hero'nun üstü",
+    "ru": "Верх hero-блока",
+    "zh": "主视觉区上方",
+    "pt": "Topo do hero"
+  },
+  "Above the headline. NURVUS: 64 on a desk, the hero's whitespace; 24 on a phone.": {
+    "ja": "見出しの上。NURVUS：デスクトップでは 64（ヒーローの余白）、スマートフォンでは 24。",
+    "tr": "Ana başlığın üstü. NURVUS: masaüstünde 64, hero'nun beyaz alanı; telefonda 24.",
+    "ru": "Над заголовком. NURVUS: 64 на десктопе, воздух hero-блока; 24 на телефоне.",
+    "zh": "大标题上方。NURVUS：桌面端 64，即主视觉区的留白；手机上 24。",
+    "pt": "Acima do título. NURVUS: 64 em um desktop, o espaço em branco do hero; 24 em um celular."
+  },
+  "Between sections": {
+    "ja": "セクションの間",
+    "tr": "Bölümler arası",
+    "ru": "Между разделами",
+    "zh": "区块之间",
+    "pt": "Entre seções"
+  },
+  "Between the hero, each section and the footer. NURVUS: 32 on a desk, 24 on a phone.": {
+    "ja": "ヒーロー、各セクション、フッターの間。NURVUS：デスクトップでは 32、スマートフォンでは 24。",
+    "tr": "Hero, her bölüm ve alt bilgi arasında. NURVUS: masaüstünde 32, telefonda 24.",
+    "ru": "Между hero-блоком, каждым разделом и подвалом. NURVUS: 32 на десктопе, 24 на телефоне.",
+    "zh": "主视觉区、各个区块和页脚之间。NURVUS：桌面端 32，手机上 24。",
+    "pt": "Entre o hero, cada seção e o rodapé. NURVUS: 32 em um desktop, 24 em um celular."
+  },
+  "Inside a section": {
+    "ja": "セクションの中",
+    "tr": "Bölümün içi",
+    "ru": "Внутри раздела",
+    "zh": "区块内部",
+    "pt": "Dentro de uma seção"
+  },
+  "From a section's heading to what it holds. NURVUS: 16, same section; 8 on a phone.": {
+    "ja": "セクションの見出しからその中身まで。NURVUS：16（同じセクション）、スマートフォンでは 8。",
+    "tr": "Bir bölümün başlığından içindekilere. NURVUS: 16, aynı bölüm; telefonda 8.",
+    "ru": "От заголовка раздела до его содержимого. NURVUS: 16, один раздел; 8 на телефоне.",
+    "zh": "从区块的标题到它包含的内容。NURVUS：16，同一区块；手机上 8。",
+    "pt": "Do título de uma seção até o que ela contém. NURVUS: 16, mesma seção; 8 em um celular."
+  },
+  "Between cards": {
+    "ja": "カードの間",
+    "tr": "Kartlar arası",
+    "ru": "Между карточками",
+    "zh": "卡片之间",
+    "pt": "Entre cartões"
+  },
+  "Between the cards in a row, and between rows. NURVUS: 16, the gap between groups; 8 on a phone.": {
+    "ja": "1 行に並ぶカードの間と、行と行の間。NURVUS：16（グループ間の間隔）、スマートフォンでは 8。",
+    "tr": "Bir sıradaki kartlar arasında ve sıralar arasında. NURVUS: 16, gruplar arasındaki aralık; telefonda 8.",
+    "ru": "Между карточками в ряду и между рядами. NURVUS: 16, промежуток между группами; 8 на телефоне.",
+    "zh": "同一行的卡片之间，以及行与行之间。NURVUS：16，即组与组之间的间隙；手机上 8。",
+    "pt": "Entre os cartões de uma fileira e entre fileiras. NURVUS: 16, o intervalo entre grupos; 8 em um celular."
+  },
+  "Card padding": {
+    "ja": "カードのパディング",
+    "tr": "Kartın iç boşluğu",
+    "ru": "Внутренний отступ карточки",
+    "zh": "卡片内边距",
+    "pt": "Padding de cartão"
+  },
+  "Inside every card, all four sides. NURVUS: 16; 8 on a phone.": {
+    "ja": "すべてのカードの内側、四辺すべて。NURVUS：16、スマートフォンでは 8。",
+    "tr": "Her kartın içinde, dört kenarda da. NURVUS: 16; telefonda 8.",
+    "ru": "Внутри каждой карточки, со всех четырёх сторон. NURVUS: 16; 8 на телефоне.",
+    "zh": "每张卡片内部，四边都是。NURVUS：16；手机上 8。",
+    "pt": "Dentro de cada cartão, nos quatro lados. NURVUS: 16; 8 em um celular."
+  },
+  "Between buttons": {
+    "ja": "ボタンの間",
+    "tr": "Düğmeler arası",
+    "ru": "Между кнопками",
+    "zh": "按钮之间",
+    "pt": "Entre botões"
+  },
+  "Between two buttons side by side. NURVUS: 8, same group.": {
+    "ja": "横に並ぶ 2 つのボタンの間。NURVUS：8（同じグループ）。",
+    "tr": "Yan yana iki düğme arasında. NURVUS: 8, aynı grup.",
+    "ru": "Между двумя кнопками, стоящими рядом. NURVUS: 8, одна группа.",
+    "zh": "并排的两个按钮之间。NURVUS：8，同一组。",
+    "pt": "Entre dois botões lado a lado. NURVUS: 8, mesmo grupo."
+  },
+  "Page sides on a phone": {
+    "ja": "スマートフォンでのページの左右",
+    "tr": "Telefonda sayfa kenarları",
+    "ru": "Боковые поля страницы на телефоне",
+    "zh": "手机上的页面两侧",
+    "pt": "Laterais da página em um celular"
+  },
+  "From the screen's edge to everything on it, at 320 and 393. NURVUS: 16. On a desk the frame is 32.": {
+    "ja": "320 と 393 の幅で、画面の端から画面上のすべてのものまで。NURVUS：16。デスクトップではフレームは 32 です。",
+    "tr": "320 ve 393'te, ekranın kenarından üzerindeki her şeye. NURVUS: 16. Masaüstünde çerçeve 32'dir.",
+    "ru": "От края экрана до всего, что на нём, при 320 и 393. NURVUS: 16. На десктопе рамка равна 32.",
+    "zh": "在 320 和 393 宽度下，从屏幕边缘到屏幕上的一切。NURVUS：16。桌面端的外框是 32。",
+    "pt": "Da borda da tela até tudo o que está nela, em 320 e 393. NURVUS: 16. Em um desktop a moldura é 32."
+  },
+  "A sample page of NURVUS parts: a hero, two sections, a row of cards, a card with two buttons, a footer.": {
+    "ja": "NURVUS のパーツで作ったサンプルページ：ヒーロー、2 つのセクション、1 行のカード、ボタンが 2 つあるカード、フッター。",
+    "tr": "NURVUS parçalarından bir örnek sayfa: bir hero, iki bölüm, bir sıra kart, iki düğmeli bir kart, bir alt bilgi.",
+    "ru": "Пример страницы из частей NURVUS: hero-блок, два раздела, ряд карточек, карточка с двумя кнопками, подвал.",
+    "zh": "一个由 NURVUS 部件组成的示例页面：一个主视觉区、两个区块、一行卡片、一张带两个按钮的卡片、一个页脚。",
+    "pt": "Uma página de exemplo com partes do NURVUS: um hero, duas seções, uma fileira de cartões, um cartão com dois botões, um rodapé."
+  },
+  "<1>Dense:</1> hero top 32, sections 24 apart, 12 inside a section, between cards and in a card, buttons 8 apart, page sides 12.": {
+    "ja": "<1>高密度：</1>ヒーローの上 32、セクションの間 24、セクションの中・カードの間・カードの内側は 12、ボタンの間 8、ページの左右 12。",
+    "tr": "<1>Sıkı:</1> hero'nun üstü 32, bölümler 24 aralıklı, bölümün içinde, kartlar arasında ve kartın içinde 12, düğmeler 8 aralıklı, sayfa kenarları 12.",
+    "ru": "<1>Плотно:</1> верх hero-блока 32, между разделами 24, внутри раздела, между карточками и внутри карточки 12, между кнопками 8, боковые поля страницы 12.",
+    "zh": "<1>紧凑：</1>主视觉区上方 32，区块之间 24，区块内部、卡片之间和卡片内部 12，按钮之间 8，页面两侧 12。",
+    "pt": "<1>Denso:</1> topo do hero 32, seções a 24 uma da outra, 12 dentro de uma seção, entre cartões e dentro de um cartão, botões a 8 um do outro, laterais da página 12."
+  },
+  "<1>Default:</1> NURVUS's own step for each gap: hero top 64 (24 on a phone), sections 32 apart (24 on a phone), 16 inside a section, between cards and in a card (8 for each on a phone), buttons 8 apart, page sides 16 on a phone.": {
+    "ja": "<1>既定：</1>それぞれの間隔に NURVUS 自身のステップを使います。ヒーローの上 64（スマートフォンでは 24）、セクションの間 32（スマートフォンでは 24）、セクションの中・カードの間・カードの内側は 16（スマートフォンではそれぞれ 8）、ボタンの間 8、スマートフォンでのページの左右 16。",
+    "tr": "<1>Varsayılan:</1> her aralık için NURVUS'un kendi adımı: hero'nun üstü 64 (telefonda 24), bölümler 32 aralıklı (telefonda 24), bölümün içinde, kartlar arasında ve kartın içinde 16 (telefonda her biri 8), düğmeler 8 aralıklı, telefonda sayfa kenarları 16.",
+    "ru": "<1>По умолчанию:</1> собственный шаг NURVUS для каждого промежутка: верх hero-блока 64 (24 на телефоне), между разделами 32 (24 на телефоне), внутри раздела, между карточками и внутри карточки 16 (по 8 на телефоне), между кнопками 8, боковые поля страницы на телефоне 16.",
+    "zh": "<1>默认：</1>每个间隙都用 NURVUS 自己的步长：主视觉区上方 64（手机上 24），区块之间 32（手机上 24），区块内部、卡片之间和卡片内部 16（手机上各为 8），按钮之间 8，手机上的页面两侧 16。",
+    "pt": "<1>Padrão:</1> o passo do próprio NURVUS para cada intervalo: topo do hero 64 (24 em um celular), seções a 32 uma da outra (24 em um celular), 16 dentro de uma seção, entre cartões e dentro de um cartão (8 para cada um em um celular), botões a 8 um do outro, laterais da página 16 em um celular."
+  },
+  "<1>Airy:</1> hero top 64, sections 48 apart, 24 inside a section, between cards and in a card, buttons 12 apart, page sides 24.": {
+    "ja": "<1>ゆったり：</1>ヒーローの上 64、セクションの間 48、セクションの中・カードの間・カードの内側は 24、ボタンの間 12、ページの左右 24。",
+    "tr": "<1>Ferah:</1> hero'nun üstü 64, bölümler 48 aralıklı, bölümün içinde, kartlar arasında ve kartın içinde 24, düğmeler 12 aralıklı, sayfa kenarları 24.",
+    "ru": "<1>Просторно:</1> верх hero-блока 64, между разделами 48, внутри раздела, между карточками и внутри карточки 24, между кнопками 12, боковые поля страницы 24.",
+    "zh": "<1>宽松：</1>主视觉区上方 64，区块之间 48，区块内部、卡片之间和卡片内部 24，按钮之间 12，页面两侧 24。",
+    "pt": "<1>Arejado:</1> topo do hero 64, seções a 48 uma da outra, 24 dentro de uma seção, entre cartões e dentro de um cartão, botões a 12 um do outro, laterais da página 24."
+  },
+  "<1>Your own mix.</1> Copy My Picks gives it as text.": {
+    "ja": "<1>あなた独自の組み合わせ。</1>「選んだ値をコピー」でテキストとして取り出せます。",
+    "tr": "<1>Kendi karışımınız.</1> Seçimlerimi Kopyala onu metin olarak verir.",
+    "ru": "<1>Ваше собственное сочетание.</1> «Скопировать мой выбор» выдаёт его текстом.",
+    "zh": "<1>你自己的组合。</1>“复制我的选择”会把它以文本形式给出。",
+    "pt": "<1>Sua própria combinação.</1> Copiar Minhas Escolhas a entrega como texto."
+  },
+  "The first screen at 320: the smallest iPhone, 568 tall.": {
+    "ja": "幅 320 での最初の画面：最も小さい iPhone、高さ 568。",
+    "tr": "320'de ilk ekran: en küçük iPhone, 568 yüksekliğinde.",
+    "ru": "Первый экран при 320: самый маленький iPhone, высота 568.",
+    "zh": "320 宽度下的首屏：最小的 iPhone，高 568。",
+    "pt": "A primeira tela em 320: o menor iPhone, 568 de altura."
+  },
+  "The first screen at 393: an iPhone in Safari, 659 tall with its bars.": {
+    "ja": "幅 393 での最初の画面：Safari で開いた iPhone、バーを含めた状態で高さ 659。",
+    "tr": "393'te ilk ekran: Safari'de bir iPhone, çubuklarıyla 659 yüksekliğinde.",
+    "ru": "Первый экран при 393: iPhone в Safari, высота 659 с его панелями.",
+    "zh": "393 宽度下的首屏：Safari 中的 iPhone，带着工具栏时高 659。",
+    "pt": "A primeira tela em 393: um iPhone no Safari, 659 de altura com as barras."
+  },
+  "The first screen at a desk: a 1440 by 900 window.": {
+    "ja": "デスクトップでの最初の画面：1440 × 900 のウィンドウ。",
+    "tr": "Masaüstünde ilk ekran: 1440'a 900'lük bir pencere.",
+    "ru": "Первый экран на десктопе: окно 1440 на 900.",
+    "zh": "桌面端的首屏：一个 1440 × 900 的窗口。",
+    "pt": "A primeira tela em um desktop: uma janela de 1440 por 900."
+  },
+  "Steps: 0, 4, 8, 12, 16, 24, 32, 48, 64. 64 is for hero and page-level space; nothing goes above it.": {
+    "ja": "ステップ：0、4、8、12、16、24、32、48、64。64 はヒーローとページ全体の余白のためのもので、これを超える値はありません。",
+    "tr": "Adımlar: 0, 4, 8, 12, 16, 24, 32, 48, 64. 64, hero ve sayfa düzeyindeki boşluk içindir; hiçbir şey bunun üstüne çıkmaz.",
+    "ru": "Шаги: 0, 4, 8, 12, 16, 24, 32, 48, 64. 64 предназначено для hero-блока и отступов на уровне страницы; больше этого ничего не бывает.",
+    "zh": "步长：0、4、8、12、16、24、32、48、64。64 用于主视觉区和页面级的空间；没有比它更大的。",
+    "pt": "Passos: 0, 4, 8, 12, 16, 24, 32, 48, 64. 64 é para o hero e o espaço no nível da página; nada passa disso."
+  }
+}

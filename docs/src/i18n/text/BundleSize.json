@@ -1,0 +1,885 @@
+{
+  "@page": "Guides/Bundle size",
+  "What a 3-part app downloads": {
+    "ja": "3 つのパーツを使うアプリがダウンロードするもの",
+    "tr": "3 parçalı bir uygulamanın indirdikleri",
+    "ru": "Что загружает приложение с 3 частями",
+    "zh": "使用 3 个部件的应用下载的内容",
+    "pt": "O que um app com 3 peças baixa"
+  },
+  "The 3 parts you import": {
+    "ja": "インポートする 3 つのパーツ",
+    "tr": "İçe aktardığınız 3 parça",
+    "ru": "3 части, которые вы импортируете",
+    "zh": "你导入的 3 个部件",
+    "pt": "As 3 peças que você importa"
+  },
+  "Icon and its icons": {
+    "ja": "Icon とそのアイコン",
+    "tr": "Icon ve simgeleri",
+    "ru": "Icon и его значки",
+    "zh": "Icon 及其图标",
+    "pt": "Icon e seus ícones"
+  },
+  "Every icon": {
+    "ja": "すべてのアイコン",
+    "tr": "Tüm simgeler",
+    "ru": "Все значки",
+    "zh": "全部图标",
+    "pt": "Todos os ícones"
+  },
+  "Saved-theme restore": {
+    "ja": "保存したテーマの復元",
+    "tr": "Kayıtlı temayı geri yükleme",
+    "ru": "Восстановление сохранённой темы",
+    "zh": "已保存主题的恢复",
+    "pt": "Restauração do tema salvo"
+  },
+  "The 9 themes' colours": {
+    "ja": "9 つのテーマの色",
+    "tr": "9 temanın renkleri",
+    "ru": "Цвета 9 тем",
+    "zh": "9 个主题的颜色",
+    "pt": "As cores dos 9 temas"
+  },
+  "The restore": {
+    "ja": "復元処理",
+    "tr": "Geri yükleme",
+    "ru": "Восстановление",
+    "zh": "恢复逻辑",
+    "pt": "A restauração"
+  },
+  "Core": {
+    "ja": "コア",
+    "tr": "Çekirdek",
+    "ru": "Ядро",
+    "zh": "核心",
+    "pt": "Núcleo"
+  },
+  "Core styles": {
+    "ja": "コアのスタイル",
+    "tr": "Çekirdek stilleri",
+    "ru": "Стили ядра",
+    "zh": "核心样式",
+    "pt": "Estilos do núcleo"
+  },
+  "Shared code": {
+    "ja": "共有コード",
+    "tr": "Ortak kod",
+    "ru": "Общий код",
+    "zh": "共享代码",
+    "pt": "Código compartilhado"
+  },
+  "The 50 parts left out": {
+    "ja": "含まれない 50 個のパーツ",
+    "tr": "Dışarıda bırakılan 50 parça",
+    "ru": "50 частей, оставшихся за бортом",
+    "zh": "未包含的 50 个部件",
+    "pt": "As 50 peças deixadas de fora"
+  },
+  "Downloaded": {
+    "ja": "ダウンロード",
+    "tr": "İndirilen",
+    "ru": "Загружено",
+    "zh": "已下载",
+    "pt": "Baixado"
+  },
+  "What NURVUS adds to an app": {
+    "ja": "NURVUS がアプリに加えるサイズ",
+    "tr": "NURVUS'un bir uygulamaya ekledikleri",
+    "ru": "Что NURVUS добавляет к приложению",
+    "zh": "NURVUS 给应用增加的体积",
+    "pt": "O que o NURVUS acrescenta a um app"
+  },
+  "Button and TextField": {
+    "ja": "Button と TextField",
+    "tr": "Button ve TextField",
+    "ru": "Button и TextField",
+    "zh": "Button 和 TextField",
+    "pt": "Button e TextField"
+  },
+  "OptionCard, ThemeSwatch and ImageFallback": {
+    "ja": "OptionCard、ThemeSwatch、ImageFallback",
+    "tr": "OptionCard, ThemeSwatch ve ImageFallback",
+    "ru": "OptionCard, ThemeSwatch и ImageFallback",
+    "zh": "OptionCard、ThemeSwatch 和 ImageFallback",
+    "pt": "OptionCard, ThemeSwatch e ImageFallback"
+  },
+  "the sunburst": {
+    "ja": "サンバースト図",
+    "tr": "sunburst grafiği",
+    "ru": "диаграмма «солнечные лучи»",
+    "zh": "旭日图",
+    "pt": "o gráfico sunburst"
+  },
+  "Those five together": {
+    "ja": "その 5 つを合わせて",
+    "tr": "Bu beşi birlikte",
+    "ru": "Эти пять вместе",
+    "zh": "这五个一起",
+    "pt": "Essas cinco juntas"
+  },
+  "10 parts": {
+    "ja": "10 個のパーツ",
+    "tr": "10 parça",
+    "ru": "10 частей",
+    "zh": "10 个部件",
+    "pt": "10 peças"
+  },
+  "20 parts": {
+    "ja": "20 個のパーツ",
+    "tr": "20 parça",
+    "ru": "20 частей",
+    "zh": "20 个部件",
+    "pt": "20 peças"
+  },
+  "Every part (54)": {
+    "ja": "すべてのパーツ (54)",
+    "tr": "Tüm parçalar (54)",
+    "ru": "Все части (54)",
+    "zh": "全部部件 (54)",
+    "pt": "Todas as peças (54)"
+  },
+  "Before: the one file": {
+    "ja": "以前：単一ファイル",
+    "tr": "Önce: tek dosya",
+    "ru": "Раньше: единый файл",
+    "zh": "以前：单个文件",
+    "pt": "Antes: o arquivo único"
+  },
+  "What each setup gets": {
+    "ja": "各構成で得られるもの",
+    "tr": "Her kurulumun elde ettiği",
+    "ru": "Что получает каждая конфигурация",
+    "zh": "每种配置得到的内容",
+    "pt": "O que cada configuração recebe"
+  },
+  "Your setup": {
+    "ja": "お使いの構成",
+    "tr": "Kurulumunuz",
+    "ru": "Ваша конфигурация",
+    "zh": "你的配置",
+    "pt": "Sua configuração"
+  },
+  "Gets": {
+    "ja": "得られるもの",
+    "tr": "Elde ettiği",
+    "ru": "Получает",
+    "zh": "得到",
+    "pt": "Recebe"
+  },
+  "Notes": {
+    "ja": "備考",
+    "tr": "Notlar",
+    "ru": "Примечания",
+    "zh": "说明",
+    "pt": "Observações"
+  },
+  "What a Respawn page downloads": {
+    "ja": "Respawn のページがダウンロードするもの",
+    "tr": "Bir Respawn sayfasının indirdikleri",
+    "ru": "Что загружает страница на Respawn",
+    "zh": "Respawn 页面下载的内容",
+    "pt": "O que uma página Respawn baixa"
+  },
+  "How": {
+    "ja": "方法",
+    "tr": "Nasıl",
+    "ru": "Способ",
+    "zh": "方式",
+    "pt": "Como"
+  },
+  "Parts": {
+    "ja": "パーツ",
+    "tr": "Parçalar",
+    "ru": "Части",
+    "zh": "部件",
+    "pt": "Peças"
+  },
+  "Gzipped": {
+    "ja": "gzip 後",
+    "tr": "Gzip ile",
+    "ru": "В gzip",
+    "zh": "gzip 后",
+    "pt": "Com gzip"
+  },
+  "Files": {
+    "ja": "ファイル数",
+    "tr": "Dosyalar",
+    "ru": "Файлы",
+    "zh": "文件数",
+    "pt": "Arquivos"
+  },
+  "NURVUS is à la carte: your app downloads only the parts it imports. With Vite or webpack 5 there is nothing to turn on: import from <1>@nurvus/ui</1> as usual and build for production.": {
+    "ja": "NURVUS はアラカルト方式です。アプリがダウンロードするのは、インポートしたパーツだけです。Vite や webpack 5 では、有効にする設定はありません。いつもどおり <1>@nurvus/ui</1> からインポートし、本番用にビルドするだけです。",
+    "tr": "NURVUS alakarttır: uygulamanız yalnızca içe aktardığı parçaları indirir. Vite ya da webpack 5 ile açılacak bir şey yoktur: her zamanki gibi <1>@nurvus/ui</1> paketinden içe aktarın ve üretim için derleyin.",
+    "ru": "NURVUS устроен по принципу à la carte: ваше приложение загружает только те части, которые импортирует. С Vite или webpack 5 ничего включать не нужно: импортируйте из <1>@nurvus/ui</1> как обычно и собирайте для продакшена.",
+    "zh": "NURVUS 是按需取用的：你的应用只下载它导入的部件。使用 Vite 或 webpack 5 时无需开启任何设置：照常从 <1>@nurvus/ui</1> 导入，然后进行生产构建即可。",
+    "pt": "O NURVUS é à la carte: seu app baixa só as peças que importa. Com Vite ou webpack 5 não há nada a ativar: importe de <1>@nurvus/ui</1> como de costume e faça o build de produção."
+  },
+  "kilobytes": {
+    "ja": "キロバイト",
+    "tr": "kilobayt",
+    "ru": "килобайт",
+    "zh": "千字节",
+    "pt": "kilobytes"
+  },
+  "An app that imports OptionCard, ThemeSwatch and ImageFallback downloads 13.5 KB of NURVUS's 62.8 KB. The three parts are 2.1 KB of it; the rest is what always comes along (below). Point at an arc, or Tab to the chart, for its name and size. It is the sunburst Vite's bundle analyzer draws, from two production builds of 0.1.0-alpha.86, gzipped. Check It, below, draws your own app's.": {
+    "ja": "OptionCard、ThemeSwatch、ImageFallback をインポートするアプリは、NURVUS の 62.8 KB のうち 13.5 KB をダウンロードします。そのうち 3 つのパーツは 2.1 KB で、残りは常に一緒に付いてくるものです（下記）。円弧にポインターを合わせるか、Tab でチャートに移動すると、名前とサイズが表示されます。これは Vite のバンドルアナライザーが描くサンバースト図で、0.1.0-alpha.86 の 2 つの本番ビルドを gzip した値から作っています。下の「確認する」では、あなた自身のアプリの図を描けます。",
+    "tr": "OptionCard, ThemeSwatch ve ImageFallback içe aktaran bir uygulama, NURVUS'un 62,8 KB'ının 13,5 KB'ını indirir. Üç parça bunun 2,1 KB'ıdır; geri kalanı her zaman birlikte gelenlerdir (aşağıda). Adı ve boyutu için bir yayın üzerine gelin ya da Tab ile grafiğe geçin. Bu, Vite'ın paket analiz aracının çizdiği sunburst grafiğidir; 0.1.0-alpha.86 sürümünün gzip'lenmiş iki üretim derlemesinden alınmıştır. Aşağıdaki Denetleyin bölümü, kendi uygulamanızınkini çizer.",
+    "ru": "Приложение, которое импортирует OptionCard, ThemeSwatch и ImageFallback, загружает 13,5 KB из 62,8 KB NURVUS. На три части приходится 2,1 KB; остальное — то, что приходит всегда (ниже). Наведите указатель на дугу или перейдите к диаграмме клавишей Tab, чтобы увидеть название и размер. Это диаграмма «солнечные лучи», которую рисует анализатор бандла Vite, по двум продакшен-сборкам 0.1.0-alpha.86 в gzip. Раздел «Проверьте» ниже рисует такую же для вашего приложения.",
+    "zh": "一个导入 OptionCard、ThemeSwatch 和 ImageFallback 的应用，只下载 NURVUS 62.8 KB 中的 13.5 KB。其中这三个部件占 2.1 KB；其余是总会一起带上的内容（见下文）。将指针移到某段圆弧上，或按 Tab 进入图表，即可查看它的名称和大小。这是 Vite 的打包分析器绘制的旭日图，数据来自 0.1.0-alpha.86 的两次生产构建，经 gzip 压缩。下面的“检查一下”可以画出你自己应用的图。",
+    "pt": "Um app que importa OptionCard, ThemeSwatch e ImageFallback baixa 13,5 KB dos 62,8 KB do NURVUS. As três peças são 2,1 KB disso; o resto é o que sempre vem junto (abaixo). Aponte para um arco, ou vá até o gráfico com Tab, para ver o nome e o tamanho. É o sunburst que o analisador de bundle do Vite desenha, a partir de dois builds de produção da 0.1.0-alpha.86, com gzip. Confira, abaixo, desenha o do seu próprio app."
+  },
+  "By What You Import": {
+    "ja": "インポートするもの別",
+    "tr": "İçe Aktardıklarınıza Göre",
+    "ru": "По тому, что вы импортируете",
+    "zh": "按导入的内容",
+    "pt": "Pelo Que Você Importa"
+  },
+  "Which parts counts more than how many. Every app gets what always comes along, about 8 KB, and 3.5 KB more when a part it imports draws an icon. Past that, each part adds its own: from 0.1 KB (Link) to 3.5 KB (Menu). webpack 5 gets the same, its styles inside the script. WordMe.sh moved to this: its sign-in page went from 229.9 KB to 170.4 KB (NURVUS's share from 75.1 KB to 15.4 KB), and every page looks exactly the same.": {
+    "ja": "数よりも、どのパーツかが効きます。どのアプリにも、常に付いてくるものが約 8 KB 入り、インポートしたパーツがアイコンを描く場合はさらに 3.5 KB 増えます。それ以降は、各パーツが自分の分だけ増やします。0.1 KB (Link) から 3.5 KB (Menu) までです。webpack 5 でも同じ結果になり、スタイルはスクリプトの中に入ります。WordMe.sh はこの方式に移行しました。サインインページは 229.9 KB から 170.4 KB に（NURVUS の分は 75.1 KB から 15.4 KB に）減り、どのページも見た目はまったく変わっていません。",
+    "tr": "Kaç parça olduğundan çok, hangi parçalar olduğu önemlidir. Her uygulama, her zaman birlikte gelenleri alır: yaklaşık 8 KB; içe aktardığı bir parça simge çiziyorsa 3,5 KB daha. Bundan sonra her parça kendi payını ekler: 0,1 KB'tan (Link) 3,5 KB'a (Menu) kadar. webpack 5 de aynısını elde eder; stilleri betiğin içindedir. WordMe.sh buna geçti: oturum açma sayfası 229,9 KB'tan 170,4 KB'a indi (NURVUS'un payı 75,1 KB'tan 15,4 KB'a) ve her sayfa tıpatıp aynı görünüyor.",
+    "ru": "Важнее не сколько частей, а какие. Каждое приложение получает то, что приходит всегда, — около 8 KB, и ещё 3,5 KB, если импортированная часть рисует значок. Дальше каждая часть добавляет своё: от 0,1 KB (Link) до 3,5 KB (Menu). webpack 5 получает то же самое, только стили у него внутри скрипта. WordMe.sh перешёл на эту схему: его страница входа уменьшилась с 229,9 KB до 170,4 KB (доля NURVUS — с 75,1 KB до 15,4 KB), а все страницы выглядят точно так же.",
+    "zh": "导入哪些部件，比导入多少个更重要。每个应用都会带上总会一起来的内容，约 8 KB；如果导入的部件要绘制图标，再多 3.5 KB。在此之上，每个部件只增加它自己的体积：从 0.1 KB (Link) 到 3.5 KB (Menu)。webpack 5 得到的结果相同，只是样式在脚本里面。WordMe.sh 已经改用这种方式：它的登录页面从 229.9 KB 降到 170.4 KB（NURVUS 所占部分从 75.1 KB 降到 15.4 KB），而每个页面看起来完全一样。",
+    "pt": "Quais peças conta mais do que quantas. Todo app recebe o que sempre vem junto, cerca de 8 KB, e mais 3,5 KB quando uma peça que ele importa desenha um ícone. Daí em diante, cada peça acrescenta o seu: de 0,1 KB (Link) a 3,5 KB (Menu). O webpack 5 recebe o mesmo, com os estilos dentro do script. O WordMe.sh passou a usar isto: a página de login foi de 229,9 KB para 170,4 KB (a parte do NURVUS, de 75,1 KB para 15,4 KB), e todas as páginas continuam exatamente iguais."
+  },
+  "Why": {
+    "ja": "理由",
+    "tr": "Neden",
+    "ru": "Почему",
+    "zh": "原因",
+    "pt": "Por Quê"
+  },
+  "NURVUS used to ship as one file with every component and all their styles inside. A bundler can't see into that file, so every app downloaded all of it, even for one button. Now the package also ships each part as its own file, with its own styles beside it. Your bundler follows your imports and leaves the rest out (this is called tree shaking). Splitting your app into lazily loaded pages doesn't do this: it changes when a file downloads, not what is in it.": {
+    "ja": "NURVUS は以前、すべてのコンポーネントとそのスタイルを 1 つのファイルに入れて提供していました。バンドラーにはそのファイルの中身が見えないため、ボタン 1 つのためでも、どのアプリもすべてをダウンロードしていました。現在のパッケージは、各パーツをそれぞれのファイルとして、スタイルを横に添えた形でも提供します。バンドラーはあなたのインポートをたどり、残りを取り除きます（これをツリーシェイキングと呼びます）。アプリを遅延読み込みのページに分割しても、これはできません。変わるのはファイルがダウンロードされるタイミングで、ファイルの中身ではないからです。",
+    "tr": "NURVUS eskiden, her bileşeni ve tüm stillerini içeren tek bir dosya olarak geliyordu. Bir paketleyici o dosyanın içini göremez, bu yüzden her uygulama tek bir düğme için bile hepsini indiriyordu. Artık paket, her parçayı kendi dosyası olarak, kendi stilleri de yanında olacak şekilde de sunuyor. Paketleyiciniz içe aktarmalarınızı izler ve gerisini dışarıda bırakır (buna tree shaking denir). Uygulamanızı tembel yüklenen sayfalara bölmek bunu yapmaz: bir dosyanın ne zaman indirildiğini değiştirir, içinde ne olduğunu değil.",
+    "ru": "Раньше NURVUS поставлялся одним файлом со всеми компонентами и всеми их стилями внутри. Сборщик не может заглянуть в такой файл, поэтому каждое приложение загружало его целиком, даже ради одной кнопки. Теперь пакет поставляет ещё и каждую часть отдельным файлом, со своими стилями рядом. Ваш сборщик идёт по вашим импортам и отбрасывает остальное (это называется tree shaking). Разбиение приложения на лениво загружаемые страницы этого не делает: оно меняет то, когда файл загружается, а не то, что в нём находится.",
+    "zh": "NURVUS 以前是作为一个文件发布的，里面包含所有组件及其全部样式。打包工具看不到这个文件的内部，所以每个应用都要下载全部内容，哪怕只用一个按钮。现在，这个包还把每个部件作为单独的文件发布，并把它自己的样式放在旁边。打包工具会顺着你的导入去找，把其余的留在外面（这叫做 tree shaking）。把应用拆成懒加载的页面做不到这一点：它改变的是文件何时下载，而不是文件里有什么。",
+    "pt": "O NURVUS era distribuído como um único arquivo, com todos os componentes e todos os estilos dentro. Um bundler não consegue enxergar dentro desse arquivo, então todo app baixava tudo, mesmo para um só botão. Agora o pacote também traz cada peça em seu próprio arquivo, com os próprios estilos ao lado. Seu bundler segue seus imports e deixa o resto de fora (isso se chama tree shaking). Dividir seu app em páginas carregadas sob demanda não faz isso: muda quando um arquivo é baixado, não o que há nele."
+  },
+  "The parts look exactly the same either way: the test suite builds a three-part app both ways and compares every pixel, in all nine themes.": {
+    "ja": "どちらの方法でもパーツの見た目はまったく同じです。テストスイートは 3 つのパーツを使うアプリを両方の方法でビルドし、9 つのテーマすべてで全ピクセルを比較します。",
+    "tr": "Parçalar iki yolda da tıpatıp aynı görünür: test paketi üç parçalı bir uygulamayı iki yolla da derler ve dokuz temanın hepsinde her pikseli karşılaştırır.",
+    "ru": "В обоих случаях части выглядят совершенно одинаково: набор тестов собирает приложение с тремя частями обоими способами и сравнивает каждый пиксель во всех девяти темах.",
+    "zh": "两种方式下，部件看起来完全一样：测试套件用两种方式各构建一个包含三个部件的应用，并在全部九个主题中逐像素比较。",
+    "pt": "As peças ficam exatamente iguais dos dois jeitos: a suíte de testes compila um app de três peças das duas formas e compara cada pixel, nos nove temas."
+  },
+  "How to Turn It On": {
+    "ja": "有効にする方法",
+    "tr": "Nasıl Açılır",
+    "ru": "Как это включить",
+    "zh": "如何开启",
+    "pt": "Como Ativar"
+  },
+  "It is on when Vite or webpack 5 builds your app. What each setup gets:": {
+    "ja": "Vite または webpack 5 でアプリをビルドすれば有効になります。各構成で得られるもの：",
+    "tr": "Uygulamanızı Vite ya da webpack 5 derlediğinde açıktır. Her kurulumun elde ettiği:",
+    "ru": "Это работает, когда ваше приложение собирает Vite или webpack 5. Что получает каждая конфигурация:",
+    "zh": "只要由 Vite 或 webpack 5 构建你的应用，它就是开启的。每种配置得到的内容：",
+    "pt": "Está ativo quando o Vite ou o webpack 5 compila seu app. O que cada configuração recebe:"
+  },
+  "Vite, webpack 5": {
+    "ja": "Vite、webpack 5",
+    "tr": "Vite, webpack 5",
+    "ru": "Vite, webpack 5",
+    "zh": "Vite、webpack 5",
+    "pt": "Vite, webpack 5"
+  },
+  "Nothing to turn on: they read the package's \"exports\" and pick the pieces, from @nurvus/ui and from @nurvus/ui/respawn. Tested on every change to NURVUS.": {
+    "ja": "有効にする設定はありません。パッケージの \"exports\" を読み取り、@nurvus/ui と @nurvus/ui/respawn から必要なファイルだけを選びます。NURVUS への変更のたびにテストしています。",
+    "tr": "Açılacak bir şey yok: paketin \"exports\" alanını okur ve @nurvus/ui ile @nurvus/ui/respawn içinden ayrı modülleri seçerler. NURVUS'taki her değişiklikte test edilir.",
+    "ru": "Ничего включать не нужно: они читают \"exports\" пакета и выбирают отдельные модули — из @nurvus/ui и из @nurvus/ui/respawn. Проверяется при каждом изменении NURVUS.",
+    "zh": "无需开启任何设置：它们读取包的 \"exports\"，从 @nurvus/ui 和 @nurvus/ui/respawn 中挑出独立模块。NURVUS 每次改动都会测试。",
+    "pt": "Nada a ativar: eles leem o \"exports\" do pacote e escolhem os módulos separados, de @nurvus/ui e de @nurvus/ui/respawn. Testado a cada mudança no NURVUS."
+  },
+  "The script holds only what you import, but esbuild keeps the styles of every part, even those it leaves out: 29.5 KB instead of 86.9 KB for three parts.": {
+    "ja": "スクリプトにはインポートしたものだけが入りますが、esbuild は取り除いたパーツも含め、すべてのパーツのスタイルを残します。3 つのパーツで 86.9 KB ではなく 29.5 KB です。",
+    "tr": "Betik yalnızca içe aktardıklarınızı içerir, ama esbuild dışarıda bıraktıkları dahil her parçanın stillerini tutar: üç parça için 86,9 KB yerine 29,5 KB.",
+    "ru": "В скрипте только то, что вы импортируете, но esbuild сохраняет стили всех частей, даже тех, которые отбрасывает: 29,5 KB вместо 86,9 KB для трёх частей.",
+    "zh": "脚本里只有你导入的内容，但 esbuild 会保留每个部件的样式，包括被它排除的部件：三个部件是 29.5 KB，而不是 86.9 KB。",
+    "pt": "O script traz só o que você importa, mas o esbuild mantém os estilos de todas as peças, até das que deixa de fora: 29,5 KB em vez de 86,9 KB para três peças."
+  },
+  "Rollup, Parcel 2 and others": {
+    "ja": "Rollup、Parcel 2 など",
+    "tr": "Rollup, Parcel 2 ve diğerleri",
+    "ru": "Rollup, Parcel 2 и другие",
+    "zh": "Rollup、Parcel 2 等",
+    "pt": "Rollup, Parcel 2 e outros"
+  },
+  "Not tested yet. A bundler that reads \"exports\" and drops the styles of parts it leaves out gets only what you import.": {
+    "ja": "まだテストしていません。\"exports\" を読み取り、取り除いたパーツのスタイルも落とすバンドラーなら、インポートしたものだけになります。",
+    "tr": "Henüz test edilmedi. \"exports\" alanını okuyan ve dışarıda bıraktığı parçaların stillerini atan bir paketleyici yalnızca içe aktardıklarınızı alır.",
+    "ru": "Пока не проверено. Сборщик, который читает \"exports\" и отбрасывает стили исключённых частей, получает только то, что вы импортируете.",
+    "zh": "尚未测试。能读取 \"exports\" 并去掉被排除部件样式的打包工具，只会得到你导入的内容。",
+    "pt": "Ainda não testado. Um bundler que lê \"exports\" e descarta os estilos das peças que deixa de fora recebe só o que você importa."
+  },
+  "Node, Vitest, Jest, server rendering": {
+    "ja": "Node、Vitest、Jest、サーバーレンダリング",
+    "tr": "Node, Vitest, Jest, sunucu tarafında işleme",
+    "ru": "Node, Vitest, Jest, серверный рендеринг",
+    "zh": "Node、Vitest、Jest、服务端渲染",
+    "pt": "Node, Vitest, Jest, renderização no servidor"
+  },
+  "The one file, as before: the pieces import their CSS, which only a bundler can load.": {
+    "ja": "これまでどおり単一ファイルです。個別モジュールは CSS をインポートしますが、それを読み込めるのはバンドラーだけだからです。",
+    "tr": "Önceki gibi tek dosya: ayrı modüller CSS'lerini içe aktarır, bunu da yalnızca bir paketleyici yükleyebilir.",
+    "ru": "Единый файл, как и раньше: отдельные модули импортируют свой CSS, а загрузить его может только сборщик.",
+    "zh": "和以前一样，是单个文件：独立模块会导入自己的 CSS，而只有打包工具才能加载它。",
+    "pt": "O arquivo único, como antes: os módulos separados importam o próprio CSS, que só um bundler consegue carregar."
+  },
+  "require('@nurvus/ui'), webpack 4": {
+    "ja": "require('@nurvus/ui')、webpack 4",
+    "tr": "require('@nurvus/ui'), webpack 4",
+    "ru": "require('@nurvus/ui'), webpack 4",
+    "zh": "require('@nurvus/ui')、webpack 4",
+    "pt": "require('@nurvus/ui'), webpack 4"
+  },
+  "The one file, as before.": {
+    "ja": "これまでどおり単一ファイルです。",
+    "tr": "Önceki gibi tek dosya.",
+    "ru": "Единый файл, как и раньше.",
+    "zh": "和以前一样，是单个文件。",
+    "pt": "O arquivo único, como antes."
+  },
+  "Respawn in a browser, no bundler": {
+    "ja": "ブラウザーで Respawn、バンドラーなし",
+    "tr": "Tarayıcıda Respawn, paketleyici yok",
+    "ru": "Respawn в браузере, без сборщика",
+    "zh": "在浏览器中使用 Respawn，不用打包工具",
+    "pt": "Respawn no navegador, sem bundler"
+  },
+  "dist/browser: each part its own ES module, as a browser loads it. nurvus-vendor copies the parts a page uses into your site (Respawn, below).": {
+    "ja": "dist/browser：各パーツが、ブラウザーがそのまま読み込める独立した ES モジュールです。nurvus-vendor が、ページで使うパーツをあなたのサイトにコピーします（下の Respawn）。",
+    "tr": "dist/browser: her parça, tarayıcının yüklediği biçimde kendi ES modülüdür. nurvus-vendor, bir sayfanın kullandığı parçaları sitenize kopyalar (aşağıda, Respawn).",
+    "ru": "dist/browser: каждая часть — отдельный ES-модуль в том виде, в каком его загружает браузер. nurvus-vendor копирует на ваш сайт части, которые использует страница (Respawn, ниже).",
+    "zh": "dist/browser：每个部件都是独立的 ES 模块，浏览器可以直接加载。nurvus-vendor 会把页面用到的部件复制到你的站点中（见下文的 Respawn）。",
+    "pt": "dist/browser: cada peça é seu próprio módulo ES, do jeito que um navegador carrega. O nurvus-vendor copia para o seu site as peças que uma página usa (Respawn, abaixo)."
+  },
+  "A <script> tag, no bundler": {
+    "ja": "<script> タグ、バンドラーなし",
+    "tr": "Bir <script> etiketi, paketleyici yok",
+    "ru": "Тег <script>, без сборщика",
+    "zh": "<script> 标签，不用打包工具",
+    "pt": "Uma tag <script>, sem bundler"
+  },
+  "dist/index.js (React) or dist/respawn.js (Respawn), as before.": {
+    "ja": "これまでどおり、dist/index.js (React) または dist/respawn.js (Respawn) です。",
+    "tr": "Önceki gibi dist/index.js (React) ya da dist/respawn.js (Respawn).",
+    "ru": "dist/index.js (React) или dist/respawn.js (Respawn), как и раньше.",
+    "zh": "和以前一样，dist/index.js (React) 或 dist/respawn.js (Respawn)。",
+    "pt": "dist/index.js (React) ou dist/respawn.js (Respawn), como antes."
+  },
+  "Only what you import": {
+    "ja": "インポートしたものだけ",
+    "tr": "Yalnızca içe aktardıklarınız",
+    "ru": "Только то, что вы импортируете",
+    "zh": "只有你导入的内容",
+    "pt": "Só o que você importa"
+  },
+  "Script only": {
+    "ja": "スクリプトのみ",
+    "tr": "Yalnızca betik",
+    "ru": "Только скрипт",
+    "zh": "仅脚本",
+    "pt": "Só o script"
+  },
+  "Not tested": {
+    "ja": "未テスト",
+    "tr": "Test edilmedi",
+    "ru": "Не проверено",
+    "zh": "未测试",
+    "pt": "Não testado"
+  },
+  "Everything": {
+    "ja": "すべて",
+    "tr": "Her şey",
+    "ru": "Всё",
+    "zh": "全部",
+    "pt": "Tudo"
+  },
+  "<1>Build for production.</1> A dev server loads more; the production build is what visitors download.": {
+    "ja": "<1>本番用にビルドする。</1>開発サーバーはより多くを読み込みます。訪問者がダウンロードするのは本番ビルドです。",
+    "tr": "<1>Üretim için derleyin.</1> Geliştirme sunucusu daha fazlasını yükler; ziyaretçilerin indirdiği üretim derlemesidir.",
+    "ru": "<1>Собирайте для продакшена.</1> Сервер разработки загружает больше; посетители скачивают именно продакшен-сборку.",
+    "zh": "<1>进行生产构建。</1>开发服务器加载的内容更多；访问者下载的是生产构建。",
+    "pt": "<1>Faça o build de produção.</1> Um servidor de desenvolvimento carrega mais; o build de produção é o que os visitantes baixam."
+  },
+  "<1>Use <2>import</2>, not <3>require</3>.</1>": {
+    "ja": "<1><3>require</3> ではなく <2>import</2> を使う。</1>",
+    "tr": "<1><3>require</3> değil, <2>import</2> kullanın.</1>",
+    "ru": "<1>Используйте <2>import</2>, а не <3>require</3>.</1>",
+    "zh": "<1>使用 <2>import</2>，不要用 <3>require</3>。</1>",
+    "pt": "<1>Use <2>import</2>, não <3>require</3>.</1>"
+  },
+  "<1>Import parts by name</1>, from <2>@nurvus/ui</2>, not from a file inside the package. <3>import * as nurvus</3> works too, as long as the code says which part (<4>nurvus.Button</4>).": {
+    "ja": "<1>パーツは名前でインポートする。</1>パッケージ内のファイルからではなく、<2>@nurvus/ui</2> からインポートします。コードがどのパーツかを明示していれば (<4>nurvus.Button</4>)、<3>import * as nurvus</3> も使えます。",
+    "tr": "<1>Parçaları adlarıyla içe aktarın</1>; paketin içindeki bir dosyadan değil, <2>@nurvus/ui</2> paketinden. Kod hangi parça olduğunu söylediği sürece (<4>nurvus.Button</4>) <3>import * as nurvus</3> da çalışır.",
+    "ru": "<1>Импортируйте части по имени</1> из <2>@nurvus/ui</2>, а не из файла внутри пакета. <3>import * as nurvus</3> тоже подходит, если в коде указано, какая это часть (<4>nurvus.Button</4>).",
+    "zh": "<1>按名称导入部件</1>，从 <2>@nurvus/ui</2> 导入，而不是从包内的某个文件导入。只要代码写明是哪个部件 (<4>nurvus.Button</4>)，<3>import * as nurvus</3> 也可以。",
+    "pt": "<1>Importe as peças pelo nome</1>, de <2>@nurvus/ui</2>, não de um arquivo dentro do pacote. <3>import * as nurvus</3> também funciona, desde que o código diga qual peça (<4>nurvus.Button</4>)."
+  },
+  "<1>Leave your bundler's <2>sideEffects</2> setting on</1> (it is, unless you turned it off).": {
+    "ja": "<1>バンドラーの <2>sideEffects</2> 設定は有効のままにする</1>（自分で無効にしていなければ、有効です）。",
+    "tr": "<1>Paketleyicinizin <2>sideEffects</2> ayarını açık bırakın</1> (siz kapatmadıysanız açıktır).",
+    "ru": "<1>Оставьте настройку <2>sideEffects</2> вашего сборщика включённой</1> (она включена, если вы её не отключали).",
+    "zh": "<1>保持打包工具的 <2>sideEffects</2> 设置为开启</1>（除非你关掉过，否则它就是开启的）。",
+    "pt": "<1>Deixe a opção <2>sideEffects</2> do seu bundler ativada</1> (ela está, a menos que você a tenha desativado)."
+  },
+  "What Always Comes Along": {
+    "ja": "常に付いてくるもの",
+    "tr": "Her Zaman Birlikte Gelenler",
+    "ru": "Что приходит всегда",
+    "zh": "总会一起带上的内容",
+    "pt": "O Que Sempre Vem Junto"
+  },
+  "<1>The core</1> (2.8 KB): the spacing and type tokens and the default theme, Apollo White, that every part is drawn with, and a little shared code. Other themes stay their own small files: <2>Applying a theme</2>.": {
+    "ja": "<1>コア</1> (2.8 KB)：すべてのパーツの描画に使われるスペーシングとタイポグラフィのトークン、既定のテーマ Apollo White、それに少しの共有コードです。ほかのテーマは、それぞれ小さな別ファイルのままです：<2>テーマを適用する</2>。",
+    "tr": "<1>Çekirdek</1> (2,8 KB): her parçanın çizildiği boşluk ve yazı token'ları ile varsayılan tema Apollo White, bir de biraz ortak kod. Diğer temalar kendi küçük dosyaları olarak kalır: <2>Tema uygulama</2>.",
+    "ru": "<1>Ядро</1> (2,8 KB): токены отступов и шрифта и тема по умолчанию, Apollo White, с которыми рисуется каждая часть, плюс немного общего кода. Остальные темы остаются отдельными небольшими файлами: <2>Применение темы</2>.",
+    "zh": "<1>核心</1> (2.8 KB)：绘制每个部件都要用到的间距与字体令牌、默认主题 Apollo White，以及少量共享代码。其他主题仍然是各自独立的小文件：<2>应用主题</2>。",
+    "pt": "<1>O núcleo</1> (2,8 KB): os tokens de espaçamento e de tipografia e o tema padrão, Apollo White, com que toda peça é desenhada, e um pouco de código compartilhado. Os outros temas continuam sendo arquivos pequenos e separados: <2>Aplicar um tema</2>."
+  },
+  "<1>The saved-theme restore</1> (5.0 KB): a visitor's theme comes back by itself on load. Most of it is the nine themes' colours, which it checks a saved choice against.": {
+    "ja": "<1>保存したテーマの復元</1> (5.0 KB)：訪問者のテーマが、読み込み時に自動的に戻ります。その大部分は 9 つのテーマの色で、保存された選択をそれと照らし合わせます。",
+    "tr": "<1>Kayıtlı temayı geri yükleme</1> (5,0 KB): ziyaretçinin teması yüklemede kendiliğinden geri gelir. Çoğu, kayıtlı bir seçimi karşılaştırdığı dokuz temanın renkleridir.",
+    "ru": "<1>Восстановление сохранённой темы</1> (5,0 KB): тема посетителя сама возвращается при загрузке. Большая его часть — цвета девяти тем, с которыми оно сверяет сохранённый выбор.",
+    "zh": "<1>已保存主题的恢复</1> (5.0 KB)：访问者的主题会在加载时自动恢复。其中大部分是九个主题的颜色，用来核对已保存的选择。",
+    "pt": "<1>A restauração do tema salvo</1> (5,0 KB): o tema de um visitante volta sozinho ao carregar. A maior parte são as cores dos nove temas, com as quais ela confere a escolha salva."
+  },
+  "<1>Icon's icons</1> (3.5 KB), when a part you import draws one (OptionCard does): Icon brings every icon, for now.": {
+    "ja": "<1>Icon のアイコン</1> (3.5 KB)：インポートしたパーツがアイコンを描く場合に入ります（OptionCard がそうです）。今のところ、Icon はすべてのアイコンを持ち込みます。",
+    "tr": "<1>Icon'un simgeleri</1> (3,5 KB): içe aktardığınız bir parça simge çizdiğinde (OptionCard çizer) gelir. Icon şimdilik tüm simgeleri getirir.",
+    "ru": "<1>Значки Icon</1> (3,5 KB) — когда импортированная часть рисует значок (OptionCard рисует): пока что Icon приносит все значки.",
+    "zh": "<1>Icon 的图标</1> (3.5 KB)：当你导入的部件要绘制图标时会带上（OptionCard 就是）。目前 Icon 会带上全部图标。",
+    "pt": "<1>Os ícones do Icon</1> (3,5 KB), quando uma peça que você importa desenha um (o OptionCard desenha): por enquanto, o Icon traz todos os ícones."
+  },
+  "Check It": {
+    "ja": "確認する",
+    "tr": "Denetleyin",
+    "ru": "Проверьте",
+    "zh": "检查一下",
+    "pt": "Confira"
+  },
+  "Build for production and read the sizes your bundler prints. Only the parts you import should be in it: search the built files for a part you don't use (its class name, such as <1>image-viewer</1>) and it isn't there.": {
+    "ja": "本番用にビルドし、バンドラーが出力するサイズを読みます。そこにはインポートしたパーツだけが入っているはずです。使っていないパーツ（<1>image-viewer</1> のようなクラス名）をビルド後のファイルから検索しても、見つかりません。",
+    "tr": "Üretim için derleyin ve paketleyicinizin yazdırdığı boyutları okuyun. İçinde yalnızca içe aktardığınız parçalar olmalıdır: derlenen dosyalarda kullanmadığınız bir parçayı arayın (<1>image-viewer</1> gibi sınıf adıyla); orada yoktur.",
+    "ru": "Соберите для продакшена и посмотрите на размеры, которые выводит сборщик. В сборке должны быть только импортированные части: поищите в собранных файлах часть, которую не используете (по имени её класса, например <1>image-viewer</1>), — её там нет.",
+    "zh": "进行生产构建，查看打包工具打印出的体积。里面应该只有你导入的部件：在构建出的文件里搜索一个你没用到的部件（它的类名，例如 <1>image-viewer</1>），是找不到的。",
+    "pt": "Faça o build de produção e leia os tamanhos que seu bundler imprime. Só as peças que você importa devem estar nele: procure nos arquivos gerados uma peça que você não usa (o nome da classe, como <1>image-viewer</1>) e ela não está lá."
+  },
+  "To see your own app as rings like the chart above, add the analyzer to Vite; the next production build opens it. It gzips each file on its own, so its total reads a little higher than what visitors download. With webpack, <1>webpack-bundle-analyzer</1> draws the same as boxes.": {
+    "ja": "上のチャートのように、自分のアプリをリングとして見るには、Vite にアナライザーを追加します。次の本番ビルドでそれが開きます。アナライザーは各ファイルを個別に gzip するため、合計は訪問者が実際にダウンロードする量より少し大きく出ます。webpack では、<1>webpack-bundle-analyzer</1> が同じものをボックスとして描きます。",
+    "tr": "Kendi uygulamanızı yukarıdaki grafik gibi halkalar olarak görmek için Vite'a analiz aracını ekleyin; sonraki üretim derlemesi onu açar. Her dosyayı ayrı ayrı gzip'ler, bu yüzden toplamı ziyaretçilerin indirdiğinden biraz yüksek çıkar. webpack ile <1>webpack-bundle-analyzer</1> aynısını kutular olarak çizer.",
+    "ru": "Чтобы увидеть своё приложение в виде колец, как на диаграмме выше, добавьте анализатор в Vite; следующая продакшен-сборка откроет его. Он сжимает gzip каждый файл по отдельности, поэтому его итог чуть больше того, что скачивают посетители. Для webpack то же самое в виде прямоугольников рисует <1>webpack-bundle-analyzer</1>.",
+    "zh": "要把你自己的应用也看成上图那样的圆环，请给 Vite 加上分析器；下一次生产构建时它会自动打开。它对每个文件单独做 gzip，所以它的总数会比访问者实际下载的略高。使用 webpack 时，<1>webpack-bundle-analyzer</1> 会把同样的内容画成方块。",
+    "pt": "Para ver seu próprio app em anéis, como o gráfico acima, adicione o analisador ao Vite; o próximo build de produção o abre. Ele aplica gzip a cada arquivo separadamente, então o total fica um pouco acima do que os visitantes baixam. Com o webpack, o <1>webpack-bundle-analyzer</1> desenha o mesmo em caixas."
+  },
+  "Respawn": {
+    "ja": "Respawn",
+    "tr": "Respawn",
+    "ru": "Respawn",
+    "zh": "Respawn",
+    "pt": "Respawn"
+  },
+  "<1>Respawn</1> (<2>@nurvus/ui/respawn</2>) comes in pieces too. With Vite or webpack 5 nothing changes: import parts by name and the build keeps only those. A page with no bundler has two ways: <3>dist/respawn.js</3>, one file with every part, or <4>dist/browser/</4>, the same parts as ES modules a browser loads as they are, each its own file, every import inside a relative path (no import map).": {
+    "ja": "<1>Respawn</1> (<2>@nurvus/ui/respawn</2>) も分割して提供されます。Vite や webpack 5 では何も変わりません。パーツを名前でインポートすれば、ビルドにはそれだけが残ります。バンドラーのないページには 2 つの方法があります。すべてのパーツが入った 1 つのファイル <3>dist/respawn.js</3> か、<4>dist/browser/</4> です。後者は同じパーツを、ブラウザーがそのまま読み込める ES モジュールにしたもので、パーツごとに別ファイルになっており、内部の import はすべて相対パスです（import map は不要です）。",
+    "tr": "<1>Respawn</1> (<2>@nurvus/ui/respawn</2>) da parça parça gelir. Vite ya da webpack 5 ile hiçbir şey değişmez: parçaları adlarıyla içe aktarın, derleme yalnızca onları tutar. Paketleyicisi olmayan bir sayfanın iki yolu vardır: her parçayı içeren tek dosya <3>dist/respawn.js</3> ya da <4>dist/browser/</4>; aynı parçalar, tarayıcının olduğu gibi yüklediği ES modülleri olarak, her biri kendi dosyasında, içindeki her import göreli bir yol (import map yok).",
+    "ru": "<1>Respawn</1> (<2>@nurvus/ui/respawn</2>) тоже поставляется по частям. С Vite или webpack 5 ничего не меняется: импортируйте части по имени, и в сборке останутся только они. У страницы без сборщика два пути: <3>dist/respawn.js</3>, один файл со всеми частями, или <4>dist/browser/</4> — те же части в виде ES-модулей, которые браузер загружает как есть: каждая в своём файле, все импорты внутри — относительные пути (без import map).",
+    "zh": "<1>Respawn</1> (<2>@nurvus/ui/respawn</2>) 同样是拆分发布的。使用 Vite 或 webpack 5 时没有任何变化：按名称导入部件，构建只保留这些部件。不用打包工具的页面有两种方式：<3>dist/respawn.js</3>，一个包含全部部件的文件；或 <4>dist/browser/</4>，同样的部件以浏览器可直接加载的 ES 模块形式提供，每个部件一个文件，内部的每个 import 都是相对路径（不需要 import map）。",
+    "pt": "O <1>Respawn</1> (<2>@nurvus/ui/respawn</2>) também vem em módulos separados. Com Vite ou webpack 5 nada muda: importe as peças pelo nome e o build mantém só essas. Uma página sem bundler tem dois caminhos: <3>dist/respawn.js</3>, um arquivo com todas as peças, ou <4>dist/browser/</4>, as mesmas peças como módulos ES que um navegador carrega como estão, cada uma em seu arquivo, com todo import interno em caminho relativo (sem import map)."
+  },
+  "respawn.js, the one file": {
+    "ja": "respawn.js（単一ファイル）",
+    "tr": "respawn.js, tek dosya",
+    "ru": "respawn.js, единый файл",
+    "zh": "respawn.js，单个文件",
+    "pt": "respawn.js, o arquivo único"
+  },
+  "Every part": {
+    "ja": "すべてのパーツ",
+    "tr": "Tüm parçalar",
+    "ru": "Все части",
+    "zh": "全部部件",
+    "pt": "Todas as peças"
+  },
+  "Vite or webpack 5": {
+    "ja": "Vite または webpack 5",
+    "tr": "Vite ya da webpack 5",
+    "ru": "Vite или webpack 5",
+    "zh": "Vite 或 webpack 5",
+    "pt": "Vite ou webpack 5"
+  },
+  "with the saved-theme restore": {
+    "ja": "保存したテーマの復元を含む",
+    "tr": "kayıtlı temayı geri yükleme dahil",
+    "ru": "с восстановлением сохранённой темы",
+    "zh": "含已保存主题的恢复",
+    "pt": "com a restauração do tema salvo"
+  },
+  "1 or 2": {
+    "ja": "1 または 2",
+    "tr": "1 ya da 2",
+    "ru": "1 или 2",
+    "zh": "1 或 2",
+    "pt": "1 ou 2"
+  },
+  "Pieces, no bundler": {
+    "ja": "個別モジュール、バンドラーなし",
+    "tr": "Ayrı modüller, paketleyici yok",
+    "ru": "Отдельные модули, без сборщика",
+    "zh": "独立模块，不用打包工具",
+    "pt": "Módulos separados, sem bundler"
+  },
+  "johnyagiz.dev's seven: those, Panel, Link and Icon": {
+    "ja": "johnyagiz.dev の 7 つ：上記に加えて Panel、Link、Icon",
+    "tr": "johnyagiz.dev'in yedisi: bunlar, Panel, Link ve Icon",
+    "ru": "Семь частей johnyagiz.dev: те же, Panel, Link и Icon",
+    "zh": "johnyagiz.dev 的七个：上面那些，加上 Panel、Link 和 Icon",
+    "pt": "As sete do johnyagiz.dev: essas, Panel, Link e Icon"
+  },
+  "Each file is gzipped on its own, as a server sends it, with no theme file (Tokyo Neon's is 0.6 KB more). With most of the parts, <1>respawn.js</1> is the smaller download. The test suite draws four parts from the pieces, from Vite and webpack 5, and from <2>respawn.js</2>, and compares every pixel, in all nine themes.": {
+    "ja": "各ファイルは、サーバーが送るときと同じように個別に gzip した値で、テーマファイルは含みません（Tokyo Neon のテーマファイルは 0.6 KB 増です）。ほとんどのパーツを使う場合は、<1>respawn.js</1> のほうがダウンロードは小さくなります。テストスイートは 4 つのパーツを、個別モジュールから、Vite と webpack 5 から、そして <2>respawn.js</2> から描画し、9 つのテーマすべてで全ピクセルを比較します。",
+    "tr": "Her dosya, sunucunun gönderdiği gibi ayrı ayrı gzip'lenmiştir; tema dosyası yoktur (Tokyo Neon'unki 0,6 KB daha ekler). Parçaların çoğu kullanılıyorsa <1>respawn.js</1> daha küçük indirmedir. Test paketi dört parçayı ayrı modüllerden, Vite ve webpack 5'ten ve <2>respawn.js</2> dosyasından çizer ve dokuz temanın hepsinde her pikseli karşılaştırır.",
+    "ru": "Каждый файл сжат gzip по отдельности, как его отдаёт сервер, без файла темы (файл Tokyo Neon — ещё 0,6 KB). Если нужна большая часть частей, <1>respawn.js</1> загружается меньше. Набор тестов рисует четыре части из отдельных модулей, из сборок Vite и webpack 5 и из <2>respawn.js</2> и сравнивает каждый пиксель во всех девяти темах.",
+    "zh": "每个文件都是单独 gzip 的，和服务器发送时一样，不含主题文件（Tokyo Neon 的主题文件再多 0.6 KB）。用到大部分部件时，<1>respawn.js</1> 的下载量反而更小。测试套件分别用独立模块、Vite 和 webpack 5 以及 <2>respawn.js</2> 绘制四个部件，并在全部九个主题中逐像素比较。",
+    "pt": "Cada arquivo recebe gzip separadamente, como um servidor o envia, sem arquivo de tema (o do Tokyo Neon são mais 0,6 KB). Com a maioria das peças, <1>respawn.js</1> é o download menor. A suíte de testes desenha quatro peças a partir dos módulos separados, do Vite e do webpack 5, e de <2>respawn.js</2>, e compara cada pixel, nos nove temas."
+  },
+  "<1>nurvus-vendor</1> copies the parts a page uses into a folder of your site: their scripts, one <2>nurvus.css</2> with the core and their styles, the themes you name, and a <3>VERSION</3> file. Run it again for a new version or other parts: it replaces its own files.": {
+    "ja": "<1>nurvus-vendor</1> は、ページで使うパーツをあなたのサイトのフォルダーにコピーします。パーツのスクリプト、コアとパーツのスタイルをまとめた 1 つの <2>nurvus.css</2>、指定したテーマ、そして <3>VERSION</3> ファイルです。新しいバージョンや別のパーツにするときは、もう一度実行してください。自分が書き出したファイルを置き換えます。",
+    "tr": "<1>nurvus-vendor</1>, bir sayfanın kullandığı parçaları sitenizdeki bir klasöre kopyalar: betiklerini, çekirdeği ve stillerini içeren tek bir <2>nurvus.css</2> dosyasını, adını verdiğiniz temaları ve bir <3>VERSION</3> dosyasını. Yeni bir sürüm ya da başka parçalar için yeniden çalıştırın: kendi dosyalarının yerine yenilerini koyar.",
+    "ru": "<1>nurvus-vendor</1> копирует части, которые использует страница, в папку вашего сайта: их скрипты, один <2>nurvus.css</2> с ядром и их стилями, названные вами темы и файл <3>VERSION</3>. Запустите его снова для новой версии или других частей: он заменяет собственные файлы.",
+    "zh": "<1>nurvus-vendor</1> 会把页面用到的部件复制到你站点的一个文件夹中：它们的脚本、一个包含核心和它们样式的 <2>nurvus.css</2>、你指定的主题，以及一个 <3>VERSION</3> 文件。要换新版本或其他部件时再运行一次：它会替换自己生成的文件。",
+    "pt": "O <1>nurvus-vendor</1> copia as peças que uma página usa para uma pasta do seu site: os scripts delas, um <2>nurvus.css</2> com o núcleo e os estilos delas, os temas que você indicar e um arquivo <3>VERSION</3>. Execute de novo para uma versão nova ou outras peças: ele substitui os próprios arquivos."
+  },
+  "It prints the tags for the page. A <1>modulepreload</1> for each script lets the browser fetch them all at once, instead of finding one import at a time.": {
+    "ja": "ページ用のタグも出力します。スクリプトごとの <1>modulepreload</1> があると、ブラウザーは import を 1 つずつ見つけていく代わりに、すべてを一度に取得できます。",
+    "tr": "Sayfa için etiketleri yazdırır. Her betik için bir <1>modulepreload</1>, tarayıcının import'ları tek tek bulmak yerine hepsini aynı anda getirmesini sağlar.",
+    "ru": "Он выводит теги для страницы. <1>modulepreload</1> для каждого скрипта позволяет браузеру получить их все сразу, а не находить импорты по одному.",
+    "zh": "它会打印出页面要用的标签。为每个脚本加一个 <1>modulepreload</1>，浏览器就能一次性获取全部脚本，而不是一次发现一个 import。",
+    "pt": "Ele imprime as tags para a página. Um <1>modulepreload</1> para cada script permite que o navegador busque todos de uma vez, em vez de descobrir um import por vez."
+  },
+  "<1>One copy.</1> Load the pieces or <2>respawn.js</2>, not both, and every piece from one address. A second copy counts field ids on its own, and two fields get the same id. For a new version, use a new folder name (<3>js/nurvus-0.1</3>), not <4>?v=</4> on some of the files.": {
+    "ja": "<1>コピーは 1 つだけ。</1>個別モジュールか <2>respawn.js</2> のどちらか一方だけを読み込み、すべてのモジュールを同じアドレスから読み込みます。2 つ目のコピーはフィールドの id を独自に数えるため、2 つのフィールドが同じ id になってしまいます。新しいバージョンにするときは、一部のファイルに <4>?v=</4> を付けるのではなく、新しいフォルダー名 (<3>js/nurvus-0.1</3>) を使います。",
+    "tr": "<1>Tek kopya.</1> Ayrı modülleri ya da <2>respawn.js</2> dosyasını yükleyin, ikisini birden değil; her modülü de tek bir adresten. İkinci bir kopya alan id'lerini kendi başına sayar ve iki alan aynı id'yi alır. Yeni bir sürüm için, dosyaların bazılarında <4>?v=</4> değil, yeni bir klasör adı (<3>js/nurvus-0.1</3>) kullanın.",
+    "ru": "<1>Одна копия.</1> Загружайте либо отдельные модули, либо <2>respawn.js</2>, но не то и другое, и все модули — с одного адреса. Вторая копия считает id полей сама по себе, и два поля получают одинаковый id. Для новой версии используйте новое имя папки (<3>js/nurvus-0.1</3>), а не <4>?v=</4> у части файлов.",
+    "zh": "<1>只用一份。</1>加载独立模块或 <2>respawn.js</2>，不要两者都加载，并且每个模块都来自同一个地址。第二份副本会自己单独给字段 id 计数，于是两个字段会得到相同的 id。要换新版本时，请使用新的文件夹名 (<3>js/nurvus-0.1</3>)，而不是给部分文件加 <4>?v=</4>。",
+    "pt": "<1>Uma cópia só.</1> Carregue os módulos separados ou <2>respawn.js</2>, não os dois, e todos os módulos de um mesmo endereço. Uma segunda cópia conta os ids dos campos por conta própria, e dois campos ficam com o mesmo id. Para uma versão nova, use um novo nome de pasta (<3>js/nurvus-0.1</3>), não <4>?v=</4> em alguns dos arquivos."
+  },
+  "<1>The saved theme.</1> <2>respawn.js</2> and the bundler builds put a visitor's saved theme back on load. The pieces do with <3>--theme-api</3>, which adds <4>setTheme</4> and the rest from <5>nurvus.js</5> (10.3 KB: the nine themes' colours come with it). A page with one theme sets <6>data-theme</6> in its HTML and needs none of it.": {
+    "ja": "<1>保存したテーマ。</1><2>respawn.js</2> とバンドラーのビルドは、訪問者が保存したテーマを読み込み時に戻します。個別モジュールでは <3>--theme-api</3> を付けると同じことができ、<5>nurvus.js</5> に <4>setTheme</4> などが加わります（10.3 KB：9 つのテーマの色も一緒に入ります）。テーマが 1 つだけのページは、HTML に <6>data-theme</6> を設定すれば、これは一切不要です。",
+    "tr": "<1>Kayıtlı tema.</1> <2>respawn.js</2> ve paketleyici derlemeleri, ziyaretçinin kayıtlı temasını yüklemede geri getirir. Ayrı modüller bunu <3>--theme-api</3> ile yapar; bu, <5>nurvus.js</5> dosyasına <4>setTheme</4> ve diğerlerini ekler (10,3 KB: dokuz temanın renkleri de onunla gelir). Tek temalı bir sayfa HTML'inde <6>data-theme</6> ayarlar ve bunların hiçbirine ihtiyaç duymaz.",
+    "ru": "<1>Сохранённая тема.</1> <2>respawn.js</2> и сборки сборщика возвращают сохранённую тему посетителя при загрузке. Отдельные модули делают это с <3>--theme-api</3>, который добавляет <4>setTheme</4> и остальное в <5>nurvus.js</5> (10,3 KB: вместе с ним приходят цвета девяти тем). Странице с одной темой достаточно задать <6>data-theme</6> в HTML, и ничего из этого ей не нужно.",
+    "zh": "<1>已保存的主题。</1><2>respawn.js</2> 和打包工具的构建会在加载时恢复访问者保存的主题。独立模块要加上 <3>--theme-api</3> 才会这样做，它会在 <5>nurvus.js</5> 中加入 <4>setTheme</4> 等内容（10.3 KB：九个主题的颜色也随之而来）。只有一个主题的页面在 HTML 中设置 <6>data-theme</6> 即可，完全不需要这些。",
+    "pt": "<1>O tema salvo.</1> <2>respawn.js</2> e os builds com bundler devolvem o tema salvo de um visitante ao carregar. Os módulos separados fazem isso com <3>--theme-api</3>, que acrescenta <4>setTheme</4> e o restante a <5>nurvus.js</5> (10,3 KB: as cores dos nove temas vêm junto). Uma página com um só tema define <6>data-theme</6> no HTML e não precisa de nada disso."
+  },
+  "<1>The order of the styles.</1> <2>nurvus.css</2> keeps the order of the whole <3>nurvus.css</3>. Linking the files yourself, take them in the order of <4>cascade</4> in <5>dist/browser/manifest.json</5>, which lists each part's scripts and styles.": {
+    "ja": "<1>スタイルの順序。</1><2>nurvus.css</2> は、完全版の <3>nurvus.css</3> と同じ順序を保ちます。ファイルを自分でリンクする場合は、<5>dist/browser/manifest.json</5> の <4>cascade</4> の順に並べてください。このファイルには各パーツのスクリプトとスタイルが載っています。",
+    "tr": "<1>Stillerin sırası.</1> <2>nurvus.css</2>, tam <3>nurvus.css</3> dosyasının sırasını korur. Dosyaları kendiniz bağlıyorsanız, onları <5>dist/browser/manifest.json</5> içindeki <4>cascade</4> sırasıyla alın; bu dosya her parçanın betiklerini ve stillerini listeler.",
+    "ru": "<1>Порядок стилей.</1> <2>nurvus.css</2> сохраняет порядок полного <3>nurvus.css</3>. Если подключаете файлы сами, берите их в порядке <4>cascade</4> из <5>dist/browser/manifest.json</5>, где перечислены скрипты и стили каждой части.",
+    "zh": "<1>样式的顺序。</1><2>nurvus.css</2> 保持完整版 <3>nurvus.css</3> 的顺序。如果自己链接这些文件，请按 <5>dist/browser/manifest.json</5> 中 <4>cascade</4> 的顺序引入，该文件列出了每个部件的脚本和样式。",
+    "pt": "<1>A ordem dos estilos.</1> <2>nurvus.css</2> mantém a ordem do <3>nurvus.css</3> completo. Se você mesmo vincular os arquivos, siga a ordem de <4>cascade</4> em <5>dist/browser/manifest.json</5>, que lista os scripts e os estilos de cada peça."
+  },
+  "Who Picks the Parts, and When": {
+    "ja": "誰が、いつパーツを選ぶのか",
+    "tr": "Parçaları Kim, Ne Zaman Seçer",
+    "ru": "Кто выбирает части и когда",
+    "zh": "谁来挑选部件，何时挑选",
+    "pt": "Quem Escolhe as Peças, e Quando"
+  },
+  "Tree shaking is a bundler's work: Vite or webpack 5 follows your imports, leaves out the parts you don't use and writes the bundle, at every build. NURVUS ships one file per part for it, the React parts and the Respawn parts alike, so an app with a bundler already gets only what it imports. It is the recommended way: most apps have a bundler already, there is nothing to set up, and a new NURVUS is a new version number. A page with no build step has no bundler, so NURVUS's own build splits the parts for it: <1>dist/browser/</1>, which a browser loads as it is, and <2>nurvus-vendor</2> copies yours into your site.": {
+    "ja": "ツリーシェイキングはバンドラーの仕事です。Vite や webpack 5 は、ビルドのたびにあなたのインポートをたどり、使わないパーツを取り除いてバンドルを書き出します。NURVUS はそのために、React のパーツも Respawn のパーツも、パーツごとに 1 ファイルで提供しているので、バンドラーのあるアプリはすでにインポートしたものだけを受け取っています。これが推奨の方法です。ほとんどのアプリにはすでにバンドラーがあり、設定するものは何もなく、新しい NURVUS への更新はバージョン番号を変えるだけです。ビルド工程のないページにはバンドラーがないため、NURVUS 自身のビルドがそのためにパーツを分割します。それが <1>dist/browser/</1> で、ブラウザーがそのまま読み込めます。そして <2>nurvus-vendor</2> が、あなたの使うパーツをサイトにコピーします。",
+    "tr": "Tree shaking bir paketleyicinin işidir: Vite ya da webpack 5 her derlemede içe aktarmalarınızı izler, kullanmadığınız parçaları dışarıda bırakır ve çıktıyı yazar. NURVUS bunun için, React parçaları da Respawn parçaları da olmak üzere, parça başına bir dosya sunar; böylece paketleyicisi olan bir uygulama zaten yalnızca içe aktardıklarını alır. Önerilen yol budur: çoğu uygulamanın zaten bir paketleyicisi vardır, kurulacak bir şey yoktur ve yeni bir NURVUS yeni bir sürüm numarasıdır. Derleme adımı olmayan bir sayfanın paketleyicisi yoktur, bu yüzden NURVUS'un kendi derlemesi parçaları onun için böler: tarayıcının olduğu gibi yüklediği <1>dist/browser/</1>; <2>nurvus-vendor</2> da sizinkileri sitenize kopyalar.",
+    "ru": "Tree shaking — работа сборщика: Vite или webpack 5 при каждой сборке идёт по вашим импортам, отбрасывает части, которые вы не используете, и записывает бандл. Для этого NURVUS поставляет по одному файлу на часть, и для React, и для Respawn, так что приложение со сборщиком уже получает только то, что импортирует. Это рекомендуемый путь: у большинства приложений сборщик уже есть, настраивать нечего, а новый NURVUS — это новый номер версии. У страницы без этапа сборки сборщика нет, поэтому части для неё разделяет собственная сборка NURVUS: <1>dist/browser/</1>, который браузер загружает как есть, а <2>nurvus-vendor</2> копирует ваши части на ваш сайт.",
+    "zh": "Tree shaking 是打包工具的工作：Vite 或 webpack 5 在每次构建时顺着你的导入去找，排除你没用到的部件，然后写出打包结果。NURVUS 为此给每个部件提供一个文件，React 部件和 Respawn 部件都是如此，所以使用打包工具的应用本来就只得到它导入的内容。这是推荐的方式：大多数应用已经有打包工具，无需任何设置，升级 NURVUS 只是换一个版本号。没有构建步骤的页面没有打包工具，所以由 NURVUS 自己的构建为它拆分部件：<1>dist/browser/</1> 可以由浏览器直接加载，<2>nurvus-vendor</2> 则把你用到的部件复制到你的站点中。",
+    "pt": "Tree shaking é trabalho de um bundler: o Vite ou o webpack 5 segue seus imports, deixa de fora as peças que você não usa e grava o bundle, a cada build. O NURVUS traz um arquivo por peça para isso, tanto nas peças React quanto nas Respawn, então um app com bundler já recebe só o que importa. É o caminho recomendado: a maioria dos apps já tem um bundler, não há nada a configurar, e um NURVUS novo é um novo número de versão. Uma página sem etapa de build não tem bundler, então o próprio build do NURVUS divide as peças para ela: <1>dist/browser/</1>, que um navegador carrega como está, e o <2>nurvus-vendor</2> copia as suas para o seu site."
+  },
+  "With a bundler": {
+    "ja": "バンドラーあり",
+    "tr": "Paketleyiciyle",
+    "ru": "Со сборщиком",
+    "zh": "使用打包工具",
+    "pt": "Com bundler"
+  },
+  "1 or 2 files (webpack 5: 25.5 KB)": {
+    "ja": "1 または 2 ファイル (webpack 5: 25.5 KB)",
+    "tr": "1 ya da 2 dosya (webpack 5: 25,5 KB)",
+    "ru": "1 или 2 файла (webpack 5: 25,5 KB)",
+    "zh": "1 或 2 个文件 (webpack 5: 25.5 KB)",
+    "pt": "1 ou 2 arquivos (webpack 5: 25,5 KB)"
+  },
+  "No bundler": {
+    "ja": "バンドラーなし",
+    "tr": "Paketleyici yok",
+    "ru": "Без сборщика",
+    "zh": "不用打包工具",
+    "pt": "Sem bundler"
+  },
+  "22 files": {
+    "ja": "22 ファイル",
+    "tr": "22 dosya",
+    "ru": "22 файла",
+    "zh": "22 个文件",
+    "pt": "22 arquivos"
+  },
+  "For scale": {
+    "ja": "比較用",
+    "tr": "Karşılaştırma için",
+    "ru": "Для сравнения",
+    "zh": "作为对比",
+    "pt": "Para comparar"
+  },
+  "1 file": {
+    "ja": "1 ファイル",
+    "tr": "1 dosya",
+    "ru": "1 файл",
+    "zh": "1 个文件",
+    "pt": "1 arquivo"
+  },
+  "The arrows": {
+    "ja": "矢印",
+    "tr": "Oklar",
+    "ru": "Стрелки",
+    "zh": "箭头",
+    "pt": "As setas"
+  },
+  "Picks the parts at every deploy": {
+    "ja": "デプロイのたびにパーツを選ぶ",
+    "tr": "Parçaları her yayına almada seçer",
+    "ru": "Выбирает части при каждом развёртывании",
+    "zh": "每次部署时挑选部件",
+    "pt": "Escolhe as peças a cada deploy"
+  },
+  "Picks the parts once, before a push": {
+    "ja": "プッシュの前に一度だけパーツを選ぶ",
+    "tr": "Parçaları bir kez, push'tan önce seçer",
+    "ru": "Выбирает части один раз, перед push",
+    "zh": "只在推送前挑选一次部件",
+    "pt": "Escolhe as peças uma vez, antes de um push"
+  },
+  "The same both ways": {
+    "ja": "どちらの方法でも同じ",
+    "tr": "İki yolda da aynı",
+    "ru": "Одинаково в обоих случаях",
+    "zh": "两种方式相同",
+    "pt": "Igual nos dois caminhos"
+  },
+  "What a page with the same four parts downloads, gzipped": {
+    "ja": "同じ 4 つのパーツを使うページがダウンロードするもの（gzip 後）",
+    "tr": "Aynı dört parçalı bir sayfanın indirdikleri, gzip ile",
+    "ru": "Что загружает страница с теми же четырьмя частями, в gzip",
+    "zh": "使用相同四个部件的页面下载的内容（gzip 后）",
+    "pt": "O que uma página com as mesmas quatro peças baixa, com gzip"
+  },
+  "the pieces": {
+    "ja": "個別モジュール",
+    "tr": "ayrı modüller",
+    "ru": "отдельные модули",
+    "zh": "独立模块",
+    "pt": "os módulos separados"
+  },
+  "<1><2>respawn.js</2>, every part</1>": {
+    "ja": "<1><2>respawn.js</2>（すべてのパーツ）</1>",
+    "tr": "<1><2>respawn.js</2>, tüm parçalar</1>",
+    "ru": "<1><2>respawn.js</2>, все части</1>",
+    "zh": "<1><2>respawn.js</2>，全部部件</1>",
+    "pt": "<1><2>respawn.js</2>, todas as peças</1>"
+  },
+  "With a bundler: from NURVUS to the visitor's browser": {
+    "ja": "バンドラーあり：NURVUS から訪問者のブラウザーまで",
+    "tr": "Paketleyiciyle: NURVUS'tan ziyaretçinin tarayıcısına",
+    "ru": "Со сборщиком: от NURVUS до браузера посетителя",
+    "zh": "使用打包工具：从 NURVUS 到访问者的浏览器",
+    "pt": "Com bundler: do NURVUS ao navegador do visitante"
+  },
+  "NURVUS": {
+    "ja": "NURVUS",
+    "tr": "NURVUS",
+    "ru": "NURVUS",
+    "zh": "NURVUS",
+    "pt": "NURVUS"
+  },
+  "Your site's repo": {
+    "ja": "あなたのサイトのリポジトリ",
+    "tr": "Sitenizin deposu",
+    "ru": "Репозиторий вашего сайта",
+    "zh": "你站点的仓库",
+    "pt": "O repositório do seu site"
+  },
+  "Deploy": {
+    "ja": "デプロイ",
+    "tr": "Yayına alma",
+    "ru": "Развёртывание",
+    "zh": "部署",
+    "pt": "Deploy"
+  },
+  "The visitor's browser": {
+    "ja": "訪問者のブラウザー",
+    "tr": "Ziyaretçinin tarayıcısı",
+    "ru": "Браузер посетителя",
+    "zh": "访问者的浏览器",
+    "pt": "O navegador do visitante"
+  },
+  "When NURVUS updates": {
+    "ja": "NURVUS が更新されたとき",
+    "tr": "NURVUS güncellendiğinde",
+    "ru": "Когда NURVUS обновляется",
+    "zh": "NURVUS 更新时",
+    "pt": "Quando o NURVUS é atualizado"
+  },
+  "What it needs": {
+    "ja": "必要なもの",
+    "tr": "Neye ihtiyacı var",
+    "ru": "Что для этого нужно",
+    "zh": "需要什么",
+    "pt": "Do que precisa"
+  },
+  "Recommended": {
+    "ja": "推奨",
+    "tr": "Önerilen",
+    "ru": "Рекомендуется",
+    "zh": "推荐",
+    "pt": "Recomendado"
+  },
+  "<1>Vite or webpack 5 tree-shakes <2>@nurvus/ui/respawn</2>: nothing to set up, and an update is a version change.</1>": {
+    "ja": "<1>Vite または webpack 5 が <2>@nurvus/ui/respawn</2> をツリーシェイキングします。設定するものは何もなく、更新はバージョンを変えるだけです。</1>",
+    "tr": "<1>Vite ya da webpack 5, <2>@nurvus/ui/respawn</2> üzerinde tree shaking yapar: kurulacak bir şey yoktur, güncelleme de bir sürüm değişikliğidir.</1>",
+    "ru": "<1>Vite или webpack 5 применяет tree shaking к <2>@nurvus/ui/respawn</2>: настраивать нечего, а обновление — это смена версии.</1>",
+    "zh": "<1>Vite 或 webpack 5 对 <2>@nurvus/ui/respawn</2> 做 tree shaking：无需任何设置，更新只是换一个版本。</1>",
+    "pt": "<1>O Vite ou o webpack 5 faz tree shaking de <2>@nurvus/ui/respawn</2>: nada a configurar, e uma atualização é uma troca de versão.</1>"
+  },
+  "<1>The npm package, <2>@nurvus/ui</2>.</1>": {
+    "ja": "<1>npm パッケージ <2>@nurvus/ui</2> です。</1>",
+    "tr": "<1>npm paketi, <2>@nurvus/ui</2>.</1>",
+    "ru": "<1>npm-пакет <2>@nurvus/ui</2>.</1>",
+    "zh": "<1>npm 包 <2>@nurvus/ui</2>。</1>",
+    "pt": "<1>O pacote npm, <2>@nurvus/ui</2>.</1>"
+  },
+  "Straight to the deploy: installed and tree-shaken every time": {
+    "ja": "デプロイへ直行：毎回インストールされ、ツリーシェイキングされる",
+    "tr": "Doğrudan yayına almaya: her seferinde kurulur ve tree shaking uygulanır",
+    "ru": "Прямо в развёртывание: каждый раз устанавливается и проходит tree shaking",
+    "zh": "直达部署：每次都安装并做 tree shaking",
+    "pt": "Direto para o deploy: instalado e com tree shaking toda vez"
+  },
+  "<1><2>package.json</2> and your code, which imports from <3>@nurvus/ui/respawn</3>. No NURVUS files.</1>": {
+    "ja": "<1><2>package.json</2> と、<3>@nurvus/ui/respawn</3> からインポートするあなたのコードです。NURVUS のファイルはありません。</1>",
+    "tr": "<1><2>package.json</2> ve <3>@nurvus/ui/respawn</3> içinden içe aktaran kodunuz. NURVUS dosyası yok.</1>",
+    "ru": "<1><2>package.json</2> и ваш код, который импортирует из <3>@nurvus/ui/respawn</3>. Файлов NURVUS нет.</1>",
+    "zh": "<1><2>package.json</2> 和你的代码，代码从 <3>@nurvus/ui/respawn</3> 导入。没有 NURVUS 的文件。</1>",
+    "pt": "<1><2>package.json</2> e seu código, que importa de <3>@nurvus/ui/respawn</3>. Nenhum arquivo do NURVUS.</1>"
+  },
+  "A push starts the deploy": {
+    "ja": "プッシュでデプロイが始まる",
+    "tr": "Bir push yayına almayı başlatır",
+    "ru": "Push запускает развёртывание",
+    "zh": "推送触发部署",
+    "pt": "Um push inicia o deploy"
+  },
+  "<1><2>npm install</2>, then Vite or webpack 5 keeps only the parts you import (<3>dist/esm/respawn/</3>).</1>": {
+    "ja": "<1><2>npm install</2> のあと、Vite または webpack 5 がインポートしたパーツだけを残します (<3>dist/esm/respawn/</3>)。</1>",
+    "tr": "<1><2>npm install</2>, ardından Vite ya da webpack 5 yalnızca içe aktardığınız parçaları tutar (<3>dist/esm/respawn/</3>).</1>",
+    "ru": "<1><2>npm install</2>, затем Vite или webpack 5 оставляет только те части, которые вы импортируете (<3>dist/esm/respawn/</3>).</1>",
+    "zh": "<1><2>npm install</2>，然后 Vite 或 webpack 5 只保留你导入的部件 (<3>dist/esm/respawn/</3>)。</1>",
+    "pt": "<1><2>npm install</2>, depois o Vite ou o webpack 5 mantém só as peças que você importa (<3>dist/esm/respawn/</3>).</1>"
+  },
+  "A visitor opens a page": {
+    "ja": "訪問者がページを開く",
+    "tr": "Bir ziyaretçi bir sayfa açar",
+    "ru": "Посетитель открывает страницу",
+    "zh": "访问者打开页面",
+    "pt": "Um visitante abre uma página"
+  },
+  "<1>1 or 2 files: 25.1 KB with Vite, 25.5 KB with webpack 5, with the saved-theme restore.</1>": {
+    "ja": "<1>1 または 2 ファイル：Vite で 25.1 KB、webpack 5 で 25.5 KB（保存したテーマの復元を含む）。</1>",
+    "tr": "<1>1 ya da 2 dosya: Vite ile 25,1 KB, webpack 5 ile 25,5 KB, kayıtlı temayı geri yükleme dahil.</1>",
+    "ru": "<1>1 или 2 файла: 25,1 KB с Vite, 25,5 KB с webpack 5, с восстановлением сохранённой темы.</1>",
+    "zh": "<1>1 或 2 个文件：Vite 为 25.1 KB，webpack 5 为 25.5 KB，含已保存主题的恢复。</1>",
+    "pt": "<1>1 ou 2 arquivos: 25,1 KB com Vite, 25,5 KB com webpack 5, com a restauração do tema salvo.</1>"
+  },
+  "<1>Change its version in <2>package.json</2>; the next deploy builds with it.</1>": {
+    "ja": "<1><2>package.json</2> でバージョンを変更します。次のデプロイがそのバージョンでビルドします。</1>",
+    "tr": "<1><2>package.json</2> içindeki sürümünü değiştirin; sonraki yayına alma onunla derler.</1>",
+    "ru": "<1>Измените его версию в <2>package.json</2>; следующее развёртывание соберёт уже с ней.</1>",
+    "zh": "<1>在 <2>package.json</2> 中修改它的版本；下一次部署就会用它来构建。</1>",
+    "pt": "<1>Mude a versão dele em <2>package.json</2>; o próximo deploy compila com ela.</1>"
+  },
+  "Node and npm where you deploy, and a build at every deploy.": {
+    "ja": "デプロイ先に Node と npm があり、デプロイのたびにビルドすること。",
+    "tr": "Yayına aldığınız yerde Node ve npm, ve her yayına almada bir derleme.",
+    "ru": "Node и npm там, где вы развёртываете, и сборка при каждом развёртывании.",
+    "zh": "部署的地方要有 Node 和 npm，并且每次部署都要构建。",
+    "pt": "Node e npm onde você faz o deploy, e um build a cada deploy."
+  },
+  "No bundler: from NURVUS to the visitor's browser": {
+    "ja": "バンドラーなし：NURVUS から訪問者のブラウザーまで",
+    "tr": "Paketleyici yok: NURVUS'tan ziyaretçinin tarayıcısına",
+    "ru": "Без сборщика: от NURVUS до браузера посетителя",
+    "zh": "不用打包工具：从 NURVUS 到访问者的浏览器",
+    "pt": "Sem bundler: do NURVUS ao navegador do visitante"
+  },
+  "<1><2>nurvus-vendor</2> copies only your parts into your site.</1>": {
+    "ja": "<1><2>nurvus-vendor</2> が、あなたの使うパーツだけをサイトにコピーします。</1>",
+    "tr": "<1><2>nurvus-vendor</2> yalnızca sizin parçalarınızı sitenize kopyalar.</1>",
+    "ru": "<1><2>nurvus-vendor</2> копирует на ваш сайт только ваши части.</1>",
+    "zh": "<1><2>nurvus-vendor</2> 只把你用到的部件复制到你的站点中。</1>",
+    "pt": "<1>O <2>nurvus-vendor</2> copia só as suas peças para o seu site.</1>"
+  },
+  "<1><2>dist/browser/</2>: every part its own ES module, as a browser loads it.</1>": {
+    "ja": "<1><2>dist/browser/</2>：各パーツが、ブラウザーがそのまま読み込める独立した ES モジュールです。</1>",
+    "tr": "<1><2>dist/browser/</2>: her parça, tarayıcının yüklediği biçimde kendi ES modülüdür.</1>",
+    "ru": "<1><2>dist/browser/</2>: каждая часть — отдельный ES-модуль в том виде, в каком его загружает браузер.</1>",
+    "zh": "<1><2>dist/browser/</2>：每个部件都是独立的 ES 模块，浏览器可以直接加载。</1>",
+    "pt": "<1><2>dist/browser/</2>: cada peça é seu próprio módulo ES, do jeito que um navegador carrega.</1>"
+  },
+  "<1><2>nurvus-vendor</2> copies only your parts</1>": {
+    "ja": "<1><2>nurvus-vendor</2> があなたの使うパーツだけをコピーする</1>",
+    "tr": "<1><2>nurvus-vendor</2> yalnızca sizin parçalarınızı kopyalar</1>",
+    "ru": "<1><2>nurvus-vendor</2> копирует только ваши части</1>",
+    "zh": "<1><2>nurvus-vendor</2> 只复制你用到的部件</1>",
+    "pt": "<1>O <2>nurvus-vendor</2> copia só as suas peças</1>"
+  },
+  "<1><2>js/nurvus/</2>: your parts' scripts, one <3>nurvus.css</3> and <4>VERSION</4>.</1>": {
+    "ja": "<1><2>js/nurvus/</2>：あなたの使うパーツのスクリプト、1 つの <3>nurvus.css</3>、そして <4>VERSION</4> です。</1>",
+    "tr": "<1><2>js/nurvus/</2>: parçalarınızın betikleri, tek bir <3>nurvus.css</3> ve <4>VERSION</4>.</1>",
+    "ru": "<1><2>js/nurvus/</2>: скрипты ваших частей, один <3>nurvus.css</3> и <4>VERSION</4>.</1>",
+    "zh": "<1><2>js/nurvus/</2>：你用到的部件的脚本、一个 <3>nurvus.css</3> 和 <4>VERSION</4>。</1>",
+    "pt": "<1><2>js/nurvus/</2>: os scripts das suas peças, um <3>nurvus.css</3> e <4>VERSION</4>.</1>"
+  },
+  "Copies the files as they are: no build step.": {
+    "ja": "ファイルをそのままコピーします。ビルド工程はありません。",
+    "tr": "Dosyaları olduğu gibi kopyalar: derleme adımı yok.",
+    "ru": "Копирует файлы как есть: этапа сборки нет.",
+    "zh": "原样复制文件：没有构建步骤。",
+    "pt": "Copia os arquivos como estão: sem etapa de build."
+  },
+  "<1>Fetches the small files together (a <2>modulepreload</2> each): 23.7 KB in 22 files.</1>": {
+    "ja": "<1>小さなファイルをまとめて取得します（それぞれに <2>modulepreload</2>）：22 ファイルで 23.7 KB。</1>",
+    "tr": "<1>Küçük dosyaları birlikte getirir (her biri için bir <2>modulepreload</2>): 22 dosyada 23,7 KB.</1>",
+    "ru": "<1>Получает небольшие файлы вместе (у каждого свой <2>modulepreload</2>): 23,7 KB в 22 файлах.</1>",
+    "zh": "<1>一并获取这些小文件（每个一个 <2>modulepreload</2>）：22 个文件共 23.7 KB。</1>",
+    "pt": "<1>Busca os arquivos pequenos juntos (um <2>modulepreload</2> para cada): 23,7 KB em 22 arquivos.</1>"
+  },
+  "<1>Run <2>nurvus-vendor</2> again and commit what changed.</1>": {
+    "ja": "<1><2>nurvus-vendor</2> をもう一度実行し、変わったものをコミットします。</1>",
+    "tr": "<1><2>nurvus-vendor</2> komutunu yeniden çalıştırın ve değişenleri commit edin.</1>",
+    "ru": "<1>Запустите <2>nurvus-vendor</2> ещё раз и закоммитьте то, что изменилось.</1>",
+    "zh": "<1>再运行一次 <2>nurvus-vendor</2>，然后提交有变化的内容。</1>",
+    "pt": "<1>Execute o <2>nurvus-vendor</2> de novo e faça commit do que mudou.</1>"
+  },
+  "Nothing at the deploy: the files go up as they are.": {
+    "ja": "デプロイ時には何も必要ありません。ファイルはそのままアップロードされます。",
+    "tr": "Yayına almada hiçbir şey: dosyalar olduğu gibi yüklenir.",
+    "ru": "При развёртывании — ничего: файлы загружаются как есть.",
+    "zh": "部署时什么都不需要：文件原样上传。",
+    "pt": "Nada no deploy: os arquivos sobem como estão."
+  },
+  "The same four parts both ways (Button, Tag, Progress and RadarChart), gzipped, each file on its own as a server sends it, with no theme file. Read each column top to bottom. The heavy arrow is where the parts get picked: at every deploy, by the bundler's tree shaking, or once, before a push, by <1>nurvus-vendor</1>. The bundler's build also brings the saved-theme restore; the pieces add it with <2>--theme-api</2>.": {
+    "ja": "どちらの方法も同じ 4 つのパーツ（Button、Tag、Progress、RadarChart）で、gzip 後の値です。各ファイルはサーバーが送るときと同じように個別に圧縮し、テーマファイルは含みません。各列は上から下へ読みます。太い矢印が、パーツが選ばれるところです。デプロイのたびにバンドラーのツリーシェイキングで選ばれるか、プッシュの前に一度だけ <1>nurvus-vendor</1> で選ばれます。バンドラーのビルドには保存したテーマの復元も入ります。個別モジュールでは <2>--theme-api</2> で追加します。",
+    "tr": "İki yolda da aynı dört parça (Button, Tag, Progress ve RadarChart); gzip ile, her dosya sunucunun gönderdiği gibi ayrı ayrı, tema dosyası olmadan. Her sütunu yukarıdan aşağıya okuyun. Kalın ok, parçaların seçildiği yerdir: her yayına almada paketleyicinin tree shaking'iyle ya da bir kez, push'tan önce, <1>nurvus-vendor</1> ile. Paketleyicinin derlemesi kayıtlı temayı geri yüklemeyi de getirir; ayrı modüller bunu <2>--theme-api</2> ile ekler.",
+    "ru": "Одни и те же четыре части в обоих случаях (Button, Tag, Progress и RadarChart), в gzip, каждый файл по отдельности, как его отдаёт сервер, без файла темы. Читайте каждую колонку сверху вниз. Жирная стрелка показывает, где выбираются части: при каждом развёртывании — tree shaking сборщика, или один раз, перед push, — <1>nurvus-vendor</1>. Сборка сборщика приносит ещё и восстановление сохранённой темы; отдельные модули добавляют его с <2>--theme-api</2>.",
+    "zh": "两种方式用的是相同的四个部件（Button、Tag、Progress 和 RadarChart），均为 gzip 后的大小，每个文件单独压缩，和服务器发送时一样，不含主题文件。每一列从上往下读。粗箭头是挑选部件的地方：每次部署时由打包工具的 tree shaking 挑选，或者只在推送前由 <1>nurvus-vendor</1> 挑选一次。打包工具的构建还会带上已保存主题的恢复；独立模块则用 <2>--theme-api</2> 加上它。",
+    "pt": "As mesmas quatro peças nos dois caminhos (Button, Tag, Progress e RadarChart), com gzip, cada arquivo separadamente, como um servidor o envia, sem arquivo de tema. Leia cada coluna de cima para baixo. A seta grossa é onde as peças são escolhidas: a cada deploy, pelo tree shaking do bundler, ou uma vez, antes de um push, pelo <1>nurvus-vendor</1>. O build do bundler também traz a restauração do tema salvo; os módulos separados a acrescentam com <2>--theme-api</2>."
+  }
+}

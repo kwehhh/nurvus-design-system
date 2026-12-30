@@ -1,0 +1,311 @@
+{
+  "@page": "Themes/Accessibility report",
+  "What This Covers": {
+    "ja": "このレポートの対象",
+    "tr": "Bu Rapor Neyi Kapsar",
+    "ru": "Что охватывает отчёт",
+    "zh": "涵盖的内容",
+    "pt": "O Que Isto Cobre"
+  },
+  "What This Does Not Cover": {
+    "ja": "このレポートの対象外",
+    "tr": "Bu Rapor Neyi Kapsamaz",
+    "ru": "Что отчёт не охватывает",
+    "zh": "不涵盖的内容",
+    "pt": "O Que Isto Não Cobre"
+  },
+  "All themes": {
+    "ja": "すべてのテーマ",
+    "tr": "Tüm temalar",
+    "ru": "Все темы",
+    "zh": "所有主题",
+    "pt": "Todos os temas"
+  },
+  "Download CSV": {
+    "ja": "CSV をダウンロード",
+    "tr": "CSV İndir",
+    "ru": "Скачать CSV",
+    "zh": "下载 CSV",
+    "pt": "Baixar CSV"
+  },
+  "Print / Save as PDF": {
+    "ja": "印刷 / PDF として保存",
+    "tr": "Yazdır / PDF Olarak Kaydet",
+    "ru": "Печать / Сохранить как PDF",
+    "zh": "打印 / 另存为 PDF",
+    "pt": "Imprimir / Salvar como PDF"
+  },
+  "Foreground": {
+    "ja": "前景",
+    "tr": "Ön plan",
+    "ru": "Передний план",
+    "zh": "前景",
+    "pt": "Primeiro plano"
+  },
+  "Background": {
+    "ja": "背景",
+    "tr": "Arka plan",
+    "ru": "Фон",
+    "zh": "背景",
+    "pt": "Fundo"
+  },
+  "Ratio": {
+    "ja": "比率",
+    "tr": "Oran",
+    "ru": "Соотношение",
+    "zh": "对比度",
+    "pt": "Razão"
+  },
+  "Required": {
+    "ja": "必要な値",
+    "tr": "Gereken",
+    "ru": "Требуется",
+    "zh": "要求",
+    "pt": "Exigido"
+  },
+  "Highest level met": {
+    "ja": "満たした最高レベル",
+    "tr": "Karşılanan en yüksek düzey",
+    "ru": "Высший достигнутый уровень",
+    "zh": "达到的最高级别",
+    "pt": "Nível mais alto atingido"
+  },
+  "Result": {
+    "ja": "結果",
+    "tr": "Sonuç",
+    "ru": "Результат",
+    "zh": "结果",
+    "pt": "Resultado"
+  },
+  "The color contrast of every text and control color pair in every NURVUS theme, measured with the WCAG 2.x formula. 10 themes, 44 pairs each, 440 checks in all.": {
+    "ja": "NURVUS のすべてのテーマについて、テキストとコントロールの色の組み合わせすべてのコントラストを、WCAG 2.x の計算式で測定したものです。10 個のテーマ、それぞれ 44 組、合計 440 件のチェックです。",
+    "tr": "Her NURVUS temasındaki her metin ve kontrol rengi çiftinin renk kontrastı, WCAG 2.x formülüyle ölçüldü. 10 tema, her birinde 44 çift, toplam 440 denetim.",
+    "ru": "Цветовой контраст каждой пары цветов текста и элементов управления в каждой теме NURVUS, измеренный по формуле WCAG 2.x. 10 тем, по 44 пары в каждой, всего 440 проверок.",
+    "zh": "每个 NURVUS 主题中每一对文本和控件颜色的对比度，按 WCAG 2.x 公式测得。10 个主题，每个 44 对，共 440 项检查。",
+    "pt": "O contraste de cor de cada par de cores de texto e de controle em cada tema do NURVUS, medido com a fórmula da WCAG 2.x. 10 temas, 44 pares em cada um, 440 verificações ao todo."
+  },
+  "Text against its background: <1>SC 1.4.3 Contrast (Minimum)</1>, 4.5:1, level AA.": {
+    "ja": "背景に対するテキスト：<1>SC 1.4.3 Contrast (Minimum)</1>、4.5:1、レベル AA。",
+    "tr": "Arka planına karşı metin: <1>SC 1.4.3 Contrast (Minimum)</1>, 4.5:1, AA düzeyi.",
+    "ru": "Текст на своём фоне: <1>SC 1.4.3 Contrast (Minimum)</1>, 4.5:1, уровень AA.",
+    "zh": "文本与其背景：<1>SC 1.4.3 Contrast (Minimum)</1>，4.5:1，AA 级。",
+    "pt": "Texto contra o seu fundo: <1>SC 1.4.3 Contrast (Minimum)</1>, 4.5:1, nível AA."
+  },
+  "Controls and marks (input edges, button fills, the text cursor) against the page: <1>SC 1.4.11 Non-text Contrast</1>, 3:1, level AA.": {
+    "ja": "ページに対するコントロールとマーク（入力欄の縁、ボタンの塗り、テキストカーソル）：<1>SC 1.4.11 Non-text Contrast</1>、3:1、レベル AA。",
+    "tr": "Sayfaya karşı kontroller ve işaretler (giriş kenarları, düğme dolguları, metin imleci): <1>SC 1.4.11 Non-text Contrast</1>, 3:1, AA düzeyi.",
+    "ru": "Элементы управления и метки (края полей ввода, заливки кнопок, текстовый курсор) на фоне страницы: <1>SC 1.4.11 Non-text Contrast</1>, 3:1, уровень AA.",
+    "zh": "控件和标记（输入框边缘、按钮填充、文本光标）与页面：<1>SC 1.4.11 Non-text Contrast</1>，3:1，AA 级。",
+    "pt": "Controles e marcas (bordas de campos, preenchimentos de botões, o cursor de texto) contra a página: <1>SC 1.4.11 Non-text Contrast</1>, 3:1, nível AA."
+  },
+  "Text that reaches 7:1 is marked AAA (SC 1.4.6 Contrast (Enhanced)).": {
+    "ja": "7:1 に達するテキストには AAA と表示します（SC 1.4.6 Contrast (Enhanced)）。",
+    "tr": "7:1'e ulaşan metin AAA olarak işaretlenir (SC 1.4.6 Contrast (Enhanced)).",
+    "ru": "Текст, достигающий 7:1, отмечен как AAA (SC 1.4.6 Contrast (Enhanced)).",
+    "zh": "达到 7:1 的文本标为 AAA（SC 1.4.6 Contrast (Enhanced)）。",
+    "pt": "O texto que chega a 7:1 é marcado como AAA (SC 1.4.6 Contrast (Enhanced))."
+  },
+  "The pairs are the ones the theme rules list (<1>src/themes/roles.json</1>), checked in every theme.": {
+    "ja": "組み合わせはテーマのルール（<1>src/themes/roles.json</1>）に挙げられているもので、すべてのテーマでチェックします。",
+    "tr": "Çiftler, tema kurallarının listelediği çiftlerdir (<1>src/themes/roles.json</1>); her temada denetlenir.",
+    "ru": "Пары взяты из правил тем (<1>src/themes/roles.json</1>) и проверяются в каждой теме.",
+    "zh": "这些颜色对就是主题规则（<1>src/themes/roles.json</1>）列出的那些，在每个主题中都会检查。",
+    "pt": "Os pares são os que as regras de tema listam (<1>src/themes/roles.json</1>), verificados em todos os temas."
+  },
+  "Keyboard use, screen readers, focus order and motion.": {
+    "ja": "キーボード操作、スクリーンリーダー、フォーカス順序、モーション。",
+    "tr": "Klavye kullanımı, ekran okuyucular, odak sırası ve hareket.",
+    "ru": "Работа с клавиатуры, программы чтения с экрана, порядок фокуса и анимация.",
+    "zh": "键盘操作、屏幕阅读器、焦点顺序和动效。",
+    "pt": "Uso do teclado, leitores de tela, ordem de foco e movimento."
+  },
+  "Text on the other backgrounds (bg-alt, bg-deep, surface-hover, selection, accent-soft). The rules check text on bg and surface.": {
+    "ja": "その他の背景（bg-alt、bg-deep、surface-hover、selection、accent-soft）上のテキスト。ルールがチェックするのは bg と surface 上のテキストです。",
+    "tr": "Diğer arka planlardaki metin (bg-alt, bg-deep, surface-hover, selection, accent-soft). Kurallar bg ve surface üzerindeki metni denetler.",
+    "ru": "Текст на других фонах (bg-alt, bg-deep, surface-hover, selection, accent-soft). Правила проверяют текст на bg и surface.",
+    "zh": "其他背景（bg-alt、bg-deep、surface-hover、selection、accent-soft）上的文本。规则检查的是 bg 和 surface 上的文本。",
+    "pt": "Texto sobre os outros fundos (bg-alt, bg-deep, surface-hover, selection, accent-soft). As regras verificam o texto sobre bg e surface."
+  },
+  "Colors your app adds itself, images, and text over images.": {
+    "ja": "アプリが独自に追加する色、画像、画像の上のテキスト。",
+    "tr": "Uygulamanızın kendi eklediği renkler, görseller ve görsellerin üzerindeki metin.",
+    "ru": "Цвета, которые добавляет само ваше приложение, изображения и текст поверх изображений.",
+    "zh": "你的应用自己添加的颜色、图片，以及图片上的文字。",
+    "pt": "Cores que o seu app acrescenta por conta própria, imagens e texto sobre imagens."
+  },
+  "This is not a full VPAT or conformance report. It covers color contrast only.": {
+    "ja": "これは完全な VPAT や適合性レポートではありません。対象は色のコントラストだけです。",
+    "tr": "Bu tam bir VPAT ya da uygunluk raporu değildir. Yalnızca renk kontrastını kapsar.",
+    "ru": "Это не полный VPAT и не отчёт о соответствии. Он охватывает только цветовой контраст.",
+    "zh": "这不是完整的 VPAT 或符合性报告。它只涵盖颜色对比度。",
+    "pt": "Isto não é um VPAT completo nem um relatório de conformidade. Cobre apenas o contraste de cor."
+  },
+  "Theme": {
+    "ja": "テーマ",
+    "tr": "Tema",
+    "ru": "Тема",
+    "zh": "主题",
+    "pt": "Tema"
+  },
+  "All 440 checks pass in 10 themes.": {
+    "ja": "10 個のテーマで 440 件のチェックすべてに合格。",
+    "tr": "10 temada 440 denetimin hepsi geçiyor.",
+    "ru": "Все 440 проверок пройдены в 10 темах.",
+    "zh": "10 个主题中的 440 项检查全部通过。",
+    "pt": "Todas as 440 verificações passam em 10 temas."
+  },
+  "44 / 44 pass": {
+    "ja": "44 / 44 合格",
+    "tr": "44 / 44 geçti",
+    "ru": "44 / 44 пройдено",
+    "zh": "44 / 44 通过",
+    "pt": "44 / 44 aprovadas"
+  },
+  "44 of 44 checks pass. Lowest ratio: <1>3.05:1</1>, <2>border-strong</2> on <3>surface</3> (needs 3:1).": {
+    "ja": "44 件中 44 件のチェックに合格。最低比率：<1>3.05:1</1>、<3>surface</3> 上の <2>border-strong</2>（3:1 が必要）。",
+    "tr": "44 denetimden 44 tanesi geçiyor. En düşük oran: <1>3.05:1</1>, <3>surface</3> üzerinde <2>border-strong</2> (3:1 gerekir).",
+    "ru": "Пройдено проверок: 44 из 44. Наименьшее соотношение: <1>3.05:1</1>, <2>border-strong</2> на <3>surface</3> (нужно 3:1).",
+    "zh": "44 项检查中 44 项通过。最低对比度：<1>3.05:1</1>，<2>border-strong</2> 在 <3>surface</3> 上（需要 3:1）。",
+    "pt": "44 de 44 verificações passam. Menor razão: <1>3.05:1</1>, <2>border-strong</2> sobre <3>surface</3> (precisa de 3:1)."
+  },
+  "AA": {
+    "ja": "AA",
+    "tr": "AA",
+    "ru": "AA",
+    "zh": "AA",
+    "pt": "AA"
+  },
+  "Pass": {
+    "ja": "合格",
+    "tr": "Geçti",
+    "ru": "Пройдено",
+    "zh": "通过",
+    "pt": "Aprovado"
+  },
+  "AAA": {
+    "ja": "AAA",
+    "tr": "AAA",
+    "ru": "AAA",
+    "zh": "AAA",
+    "pt": "AAA"
+  },
+  "(large text)": {
+    "ja": "（大きな文字）",
+    "tr": "(büyük metin)",
+    "ru": "(крупный текст)",
+    "zh": "（大号文本）",
+    "pt": "(texto grande)"
+  },
+  "44 of 44 checks pass. Lowest ratio: <1>3.17:1</1>, <2>border-strong</2> on <3>surface</3> (needs 3:1).": {
+    "ja": "44 件中 44 件のチェックに合格。最低比率：<1>3.17:1</1>、<3>surface</3> 上の <2>border-strong</2>（3:1 が必要）。",
+    "tr": "44 denetimden 44 tanesi geçiyor. En düşük oran: <1>3.17:1</1>, <3>surface</3> üzerinde <2>border-strong</2> (3:1 gerekir).",
+    "ru": "Пройдено проверок: 44 из 44. Наименьшее соотношение: <1>3.17:1</1>, <2>border-strong</2> на <3>surface</3> (нужно 3:1).",
+    "zh": "44 项检查中 44 项通过。最低对比度：<1>3.17:1</1>，<2>border-strong</2> 在 <3>surface</3> 上（需要 3:1）。",
+    "pt": "44 de 44 verificações passam. Menor razão: <1>3.17:1</1>, <2>border-strong</2> sobre <3>surface</3> (precisa de 3:1)."
+  },
+  "44 of 44 checks pass. Lowest ratio: <1>3.29:1</1>, <2>chart-4</2> on <3>bg</3> (needs 3:1).": {
+    "ja": "44 件中 44 件のチェックに合格。最低比率：<1>3.29:1</1>、<3>bg</3> 上の <2>chart-4</2>（3:1 が必要）。",
+    "tr": "44 denetimden 44 tanesi geçiyor. En düşük oran: <1>3.29:1</1>, <3>bg</3> üzerinde <2>chart-4</2> (3:1 gerekir).",
+    "ru": "Пройдено проверок: 44 из 44. Наименьшее соотношение: <1>3.29:1</1>, <2>chart-4</2> на <3>bg</3> (нужно 3:1).",
+    "zh": "44 项检查中 44 项通过。最低对比度：<1>3.29:1</1>，<2>chart-4</2> 在 <3>bg</3> 上（需要 3:1）。",
+    "pt": "44 de 44 verificações passam. Menor razão: <1>3.29:1</1>, <2>chart-4</2> sobre <3>bg</3> (precisa de 3:1)."
+  },
+  "44 of 44 checks pass. Lowest ratio: <1>3.42:1</1>, <2>border-strong</2> on <3>bg</3> (needs 3:1).": {
+    "ja": "44 件中 44 件のチェックに合格。最低比率：<1>3.42:1</1>、<3>bg</3> 上の <2>border-strong</2>（3:1 が必要）。",
+    "tr": "44 denetimden 44 tanesi geçiyor. En düşük oran: <1>3.42:1</1>, <3>bg</3> üzerinde <2>border-strong</2> (3:1 gerekir).",
+    "ru": "Пройдено проверок: 44 из 44. Наименьшее соотношение: <1>3.42:1</1>, <2>border-strong</2> на <3>bg</3> (нужно 3:1).",
+    "zh": "44 项检查中 44 项通过。最低对比度：<1>3.42:1</1>，<2>border-strong</2> 在 <3>bg</3> 上（需要 3:1）。",
+    "pt": "44 de 44 verificações passam. Menor razão: <1>3.42:1</1>, <2>border-strong</2> sobre <3>bg</3> (precisa de 3:1)."
+  },
+  "44 of 44 checks pass. Lowest ratio: <1>3.53:1</1>, <2>chart-2</2> on <3>surface</3> (needs 3:1).": {
+    "ja": "44 件中 44 件のチェックに合格。最低比率：<1>3.53:1</1>、<3>surface</3> 上の <2>chart-2</2>（3:1 が必要）。",
+    "tr": "44 denetimden 44 tanesi geçiyor. En düşük oran: <1>3.53:1</1>, <3>surface</3> üzerinde <2>chart-2</2> (3:1 gerekir).",
+    "ru": "Пройдено проверок: 44 из 44. Наименьшее соотношение: <1>3.53:1</1>, <2>chart-2</2> на <3>surface</3> (нужно 3:1).",
+    "zh": "44 项检查中 44 项通过。最低对比度：<1>3.53:1</1>，<2>chart-2</2> 在 <3>surface</3> 上（需要 3:1）。",
+    "pt": "44 de 44 verificações passam. Menor razão: <1>3.53:1</1>, <2>chart-2</2> sobre <3>surface</3> (precisa de 3:1)."
+  },
+  "44 of 44 checks pass. Lowest ratio: <1>3.06:1</1>, <2>accent-fill</2> on <3>surface</3> (needs 3:1).": {
+    "ja": "44 件中 44 件のチェックに合格。最低比率：<1>3.06:1</1>、<3>surface</3> 上の <2>accent-fill</2>（3:1 が必要）。",
+    "tr": "44 denetimden 44 tanesi geçiyor. En düşük oran: <1>3.06:1</1>, <3>surface</3> üzerinde <2>accent-fill</2> (3:1 gerekir).",
+    "ru": "Пройдено проверок: 44 из 44. Наименьшее соотношение: <1>3.06:1</1>, <2>accent-fill</2> на <3>surface</3> (нужно 3:1).",
+    "zh": "44 项检查中 44 项通过。最低对比度：<1>3.06:1</1>，<2>accent-fill</2> 在 <3>surface</3> 上（需要 3:1）。",
+    "pt": "44 de 44 verificações passam. Menor razão: <1>3.06:1</1>, <2>accent-fill</2> sobre <3>surface</3> (precisa de 3:1)."
+  },
+  "44 of 44 checks pass. Lowest ratio: <1>3.10:1</1>, <2>border-strong</2> on <3>surface</3> (needs 3:1).": {
+    "ja": "44 件中 44 件のチェックに合格。最低比率：<1>3.10:1</1>、<3>surface</3> 上の <2>border-strong</2>（3:1 が必要）。",
+    "tr": "44 denetimden 44 tanesi geçiyor. En düşük oran: <1>3.10:1</1>, <3>surface</3> üzerinde <2>border-strong</2> (3:1 gerekir).",
+    "ru": "Пройдено проверок: 44 из 44. Наименьшее соотношение: <1>3.10:1</1>, <2>border-strong</2> на <3>surface</3> (нужно 3:1).",
+    "zh": "44 项检查中 44 项通过。最低对比度：<1>3.10:1</1>，<2>border-strong</2> 在 <3>surface</3> 上（需要 3:1）。",
+    "pt": "44 de 44 verificações passam. Menor razão: <1>3.10:1</1>, <2>border-strong</2> sobre <3>surface</3> (precisa de 3:1)."
+  },
+  "44 of 44 checks pass. Lowest ratio: <1>3.25:1</1>, <2>border-strong</2> on <3>surface</3> (needs 3:1).": {
+    "ja": "44 件中 44 件のチェックに合格。最低比率：<1>3.25:1</1>、<3>surface</3> 上の <2>border-strong</2>（3:1 が必要）。",
+    "tr": "44 denetimden 44 tanesi geçiyor. En düşük oran: <1>3.25:1</1>, <3>surface</3> üzerinde <2>border-strong</2> (3:1 gerekir).",
+    "ru": "Пройдено проверок: 44 из 44. Наименьшее соотношение: <1>3.25:1</1>, <2>border-strong</2> на <3>surface</3> (нужно 3:1).",
+    "zh": "44 项检查中 44 项通过。最低对比度：<1>3.25:1</1>，<2>border-strong</2> 在 <3>surface</3> 上（需要 3:1）。",
+    "pt": "44 de 44 verificações passam. Menor razão: <1>3.25:1</1>, <2>border-strong</2> sobre <3>surface</3> (precisa de 3:1)."
+  },
+  "44 of 44 checks pass. Lowest ratio: <1>3.38:1</1>, <2>border-strong</2> on <3>surface</3> (needs 3:1).": {
+    "ja": "44 件中 44 件のチェックに合格。最低比率：<1>3.38:1</1>、<3>surface</3> 上の <2>border-strong</2>（3:1 が必要）。",
+    "tr": "44 denetimden 44 tanesi geçiyor. En düşük oran: <1>3.38:1</1>, <3>surface</3> üzerinde <2>border-strong</2> (3:1 gerekir).",
+    "ru": "Пройдено проверок: 44 из 44. Наименьшее соотношение: <1>3.38:1</1>, <2>border-strong</2> на <3>surface</3> (нужно 3:1).",
+    "zh": "44 项检查中 44 项通过。最低对比度：<1>3.38:1</1>，<2>border-strong</2> 在 <3>surface</3> 上（需要 3:1）。",
+    "pt": "44 de 44 verificações passam. Menor razão: <1>3.38:1</1>, <2>border-strong</2> sobre <3>surface</3> (precisa de 3:1)."
+  },
+  "How These Numbers Are Made": {
+    "ja": "これらの数値の出し方",
+    "tr": "Bu Sayılar Nasıl Elde Edilir",
+    "ru": "Как получены эти числа",
+    "zh": "这些数字是怎么来的",
+    "pt": "Como Estes Números São Feitos"
+  },
+  "The colors come from the theme files the package ships (<1>src/themes/*.json</1>). The ratios come from the same code the build runs (<2>checkTheme</2> in <3>tools/contrast.mjs</3>). The report can't drift from the package: change a theme and this page changes with it.": {
+    "ja": "色は、パッケージに含まれるテーマファイル（<1>src/themes/*.json</1>）から取っています。比率は、ビルドが実行するのと同じコード（<3>tools/contrast.mjs</3> の <2>checkTheme</2>）で計算しています。レポートがパッケージとずれることはありません。テーマを変えれば、このページも一緒に変わります。",
+    "tr": "Renkler, paketin birlikte gönderdiği tema dosyalarından gelir (<1>src/themes/*.json</1>). Oranlar, derlemenin çalıştırdığı kodun aynısından gelir (<3>tools/contrast.mjs</3> içindeki <2>checkTheme</2>). Rapor paketten sapamaz: bir temayı değiştirin, bu sayfa da onunla birlikte değişir.",
+    "ru": "Цвета берутся из файлов тем, которые поставляются с пакетом (<1>src/themes/*.json</1>). Соотношения считает тот же код, что выполняется при сборке (<2>checkTheme</2> в <3>tools/contrast.mjs</3>). Отчёт не может разойтись с пакетом: измените тему, и эта страница изменится вместе с ней.",
+    "zh": "颜色来自包里附带的主题文件（<1>src/themes/*.json</1>）。对比度由构建时运行的同一段代码算出（<3>tools/contrast.mjs</3> 中的 <2>checkTheme</2>）。报告不会与包脱节：改动一个主题，这个页面也随之改变。",
+    "pt": "As cores vêm dos arquivos de tema que o pacote distribui (<1>src/themes/*.json</1>). As razões vêm do mesmo código que o build executa (<2>checkTheme</2> em <3>tools/contrast.mjs</3>). O relatório não tem como se afastar do pacote: mude um tema e esta página muda junto."
+  },
+  "The build checks every theme each time it runs (<1>npm run build:tokens</1>). A failing theme marked stable stops the build; a failing demo theme prints a warning.": {
+    "ja": "ビルドは実行のたびにすべてのテーマをチェックします（<1>npm run build:tokens</1>）。stable と指定されたテーマが不合格ならビルドは止まり、デモ用のテーマが不合格なら警告を出します。",
+    "tr": "Derleme, her çalıştığında tüm temaları denetler (<1>npm run build:tokens</1>). Kararlı olarak işaretlenmiş bir tema kalırsa derleme durur; kalan bir demo teması uyarı yazdırır.",
+    "ru": "Сборка проверяет каждую тему при каждом запуске (<1>npm run build:tokens</1>). Если проверку не проходит тема, помеченная как стабильная, сборка останавливается; если демонстрационная, выводится предупреждение.",
+    "zh": "构建每次运行都会检查所有主题（<1>npm run build:tokens</1>）。标为稳定的主题未通过会中止构建；演示主题未通过则打印一条警告。",
+    "pt": "O build verifica todos os temas cada vez que roda (<1>npm run build:tokens</1>). Um tema marcado como estável que falha interrompe o build; um tema de demonstração que falha gera um aviso."
+  },
+  "Contrast ratio = (L1 + 0.05) / (L2 + 0.05), where L1 is the relative luminance of the lighter color and L2 of the darker one, as WCAG 2.x defines it. The colors are the exact #RRGGBB values in the files.": {
+    "ja": "コントラスト比 = (L1 + 0.05) / (L2 + 0.05)。L1 は明るいほうの色の相対輝度、L2 は暗いほうの色の相対輝度で、WCAG 2.x の定義どおりです。色はファイルにある #RRGGBB の値そのものです。",
+    "tr": "Kontrast oranı = (L1 + 0.05) / (L2 + 0.05); burada L1 açık rengin, L2 koyu rengin bağıl parlaklığıdır, WCAG 2.x'in tanımladığı gibi. Renkler, dosyalardaki #RRGGBB değerlerinin tam kendisidir.",
+    "ru": "Коэффициент контраста = (L1 + 0.05) / (L2 + 0.05), где L1 — относительная яркость более светлого цвета, а L2 — более тёмного, как это определяет WCAG 2.x. Цвета — это точные значения #RRGGBB из файлов.",
+    "zh": "对比度 = (L1 + 0.05) / (L2 + 0.05)，其中 L1 是较浅颜色的相对亮度，L2 是较深颜色的相对亮度，按 WCAG 2.x 的定义。颜色就是文件中确切的 #RRGGBB 值。",
+    "pt": "Razão de contraste = (L1 + 0.05) / (L2 + 0.05), em que L1 é a luminância relativa da cor mais clara e L2 a da mais escura, como a WCAG 2.x define. As cores são os valores #RRGGBB exatos dos arquivos."
+  },
+  "Ratios are shown to 2 decimals. A ratio just under its minimum is rounded down, so it never reads as a pass.": {
+    "ja": "比率は小数点以下 2 桁で表示します。最小値をわずかに下回る比率は切り捨てるので、合格のように見えることはありません。",
+    "tr": "Oranlar 2 ondalık basamakla gösterilir. Alt sınırının hemen altındaki bir oran aşağı yuvarlanır; böylece hiçbir zaman geçmiş gibi okunmaz.",
+    "ru": "Соотношения показаны с двумя знаками после запятой. Соотношение чуть ниже своего минимума округляется вниз, поэтому никогда не выглядит как пройденное.",
+    "zh": "对比度显示到小数点后 2 位。略低于最低要求的对比度会向下取整，所以绝不会看起来像通过。",
+    "pt": "As razões são mostradas com 2 casas decimais. Uma razão logo abaixo do mínimo é arredondada para baixo, então nunca parece aprovada."
+  },
+  "<1>text-subtle</1> is held to 3:1. WCAG accepts 3:1 for large text (at least 24px, or 18.66px bold) and sets no minimum for disabled controls. Placeholders and hints in normal-size text need 4.5:1, which text-subtle does not promise. One use of it is held to 4.5:1 on <2>bg</2>: Anchor's heading (\"On this page\"), which people read; the build checks it in every theme.": {
+    "ja": "<1>text-subtle</1> には 3:1 を求めます。WCAG は大きな文字（24px 以上、または太字で 18.66px 以上）に 3:1 を認めており、無効なコントロールには最小値を定めていません。通常サイズの文字のプレースホルダーやヒントには 4.5:1 が必要ですが、text-subtle はそれを保証しません。ただし 1 つの用途だけは <2>bg</2> 上で 4.5:1 を求めます。人が読む Anchor の見出し（\"On this page\"）です。ビルドがすべてのテーマでこれをチェックします。",
+    "tr": "<1>text-subtle</1> için 3:1 aranır. WCAG, büyük metin için (en az 24px ya da kalın 18.66px) 3:1'i kabul eder ve devre dışı kontroller için alt sınır koymaz. Normal boyuttaki metinde yer tutucular ve ipuçları 4.5:1 ister; text-subtle bunu vaat etmez. Tek bir kullanımı için <2>bg</2> üzerinde 4.5:1 aranır: insanların okuduğu Anchor başlığı (\"On this page\"); derleme bunu her temada denetler.",
+    "ru": "Для <1>text-subtle</1> требуется 3:1. WCAG допускает 3:1 для крупного текста (не меньше 24px или 18.66px полужирным) и не задаёт минимума для отключённых элементов управления. Плейсхолдерам и подсказкам в тексте обычного размера нужно 4.5:1, чего text-subtle не обещает. Одно его применение должно давать 4.5:1 на <2>bg</2>: заголовок Anchor (\"On this page\"), который люди читают; сборка проверяет это в каждой теме.",
+    "zh": "<1>text-subtle</1>按 3:1 要求。WCAG 对大号文本（至少 24px，或粗体 18.66px）接受 3:1，对禁用的控件不设最低值。正常字号的占位符和提示需要 4.5:1，text-subtle 并不保证这一点。它有一处用法在 <2>bg</2> 上按 4.5:1 要求：Anchor 的标题（\"On this page\"），因为人们会读它；构建会在每个主题中检查。",
+    "pt": "<1>text-subtle</1> precisa atingir 3:1. A WCAG aceita 3:1 para texto grande (pelo menos 24px, ou 18.66px em negrito) e não define mínimo para controles desativados. Placeholders e dicas em texto de tamanho normal precisam de 4.5:1, o que text-subtle não promete. Um uso dele precisa atingir 4.5:1 sobre <2>bg</2>: o título do Anchor (\"On this page\"), que as pessoas leem; o build verifica isso em todos os temas."
+  },
+  "AA large": {
+    "ja": "AA（大きな文字）",
+    "tr": "AA büyük metin",
+    "ru": "AA для крупного текста",
+    "zh": "AA（大号文本）",
+    "pt": "AA texto grande"
+  },
+  "Fail": {
+    "ja": "不合格",
+    "tr": "Kaldı",
+    "ru": "Не пройдено",
+    "zh": "未通过",
+    "pt": "Reprovado"
+  }
+}

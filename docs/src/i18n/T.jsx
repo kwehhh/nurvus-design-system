@@ -22,10 +22,12 @@ const files = import.meta.glob('./text/*.json', { eager: true });
 // page being shown first, so a short heading two pages share ("The Words in It") can mean a different thing on each. A
 // passage its own page's file does not have (a part shown on several pages) is looked up in all of them.
 const BY_PAGE = {}; const ALL = {};
-Object.values(files).forEach((mod) => { const { '@page': page, ...rows } = mod.default || mod; if (page) BY_PAGE[page.toLowerCase()] = rows; Object.keys(rows).forEach((k) => { if (!(k in ALL)) ALL[k] = rows[k]; }); });
+Object.values(files).forEach((mod) => { const { '@page': page, ...rows } = mod.default || mod; [].concat(page === undefined ? [] : page).forEach((p) => { BY_PAGE[p.toLowerCase()] = rows; }); /* '' is the home page; a list, a file two pages share */ Object.keys(rows).forEach((k) => { if (!(k in ALL)) ALL[k] = rows[k]; }); });
 const rowOf = (key) => {
   const page = typeof window === 'undefined' ? '' : parseHash(window.location.hash).slice(0, 2).join('/').toLowerCase();
-  return (BY_PAGE[page] && BY_PAGE[page][key]) || ALL[key];
+  // "Respawn/*": one file for every page under a section (a page per component), where no page has its own.
+  const own = BY_PAGE[page] || BY_PAGE[`${page.split('/')[0]}/*`];
+  return (own && own[key]) || ALL[key];
 };
 
 const squash = (s) => s.replace(/\s+/g, ' ');

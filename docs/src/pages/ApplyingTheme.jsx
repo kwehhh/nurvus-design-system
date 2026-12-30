@@ -2,6 +2,8 @@ import React from 'react';
 import { Table, Tag } from '@nurvus/ui';
 import Example from '../examples/Example';
 import { href } from '../router';
+import { t } from '../i18n';
+import T, { tx } from '../i18n/T';
 import './Guides.scss';
 
 const ZERO = `import { createRoot } from 'react-dom/client';
@@ -92,7 +94,7 @@ const API = [
 function Step({ n, title, children }) {
   return (
     <section className="gd-step">
-      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">{ n }</span>{ title }</h2>
+      <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">{ n }</span><T>{ title }</T></h2>
       { children }
     </section>
   );
@@ -102,74 +104,74 @@ function Step({ n, title, children }) {
 export default function ApplyingTheme() {
   const columns = [
     { dataKey: 'name', title: 'API', render: (value) => <code>{ value }</code> },
-    { dataKey: 'does', title: 'What it does' },
+    { dataKey: 'does', title: tx('What it does') },
   ];
   return (
     <div className="dx-page gd">
-      <h1 className="dx-page-title">Applying a Theme</h1>
-      <p className="dx-lede">
+      <h1 className="dx-page-title">{ t('Applying a Theme') }</h1>
+      <p className="dx-lede"><T>
         Themes need no setup. Import any component and the page is Apollo White. Other themes load only if you
         ask for them, one small file each. Everything below is optional: more themes, a different default, a theme
         picker, a dark part of a light page.
-      </p>
+      </T></p>
 
       <Step n={ 1 } title="Zero Setup">
-        <p>The package's core CSS carries one theme, Apollo White. With no <code>data-theme</code> anywhere, that's what the page gets.</p>
+        <p><T>The package's core CSS carries one theme, Apollo White. With no <code>data-theme</code> anywhere, that's what the page gets.</T></p>
         <Example owner="Guide" code={ ZERO } mode="static" />
       </Step>
 
       <Step n={ 2 } title="Load the Themes You Offer">
-        <p>
+        <p><T>
           Every other theme is its own file, about 1 KB. Import the ones your app offers, or <code>all.css</code> for a
           full theme menu. A theme you don't import never reaches your users. If you switch to a theme whose file isn't
           loaded, <code>setTheme</code> says so in the console and names the file.
-        </p>
+        </T></p>
         <Example owner="Guide" code={ LOAD } mode="static" />
       </Step>
 
       <Step n={ 3 } title="A Different Default">
-        <p>Load that theme's file and put its name on <code>&lt;html&gt;</code>. No theme code needed.</p>
+        <p><T>Load that theme's file and put its name on <code>&lt;html&gt;</code>. No theme code needed.</T></p>
         <Example owner="Guide" code={ DEFAULT_HTML } mode="static" />
       </Step>
 
       <Step n={ 4 } title="Let People Switch">
-        <p>
+        <p><T>
           <code>setTheme(id)</code> applies a theme and saves it. On the next visit the package brings the saved
           theme back by itself when it loads: no code for that either. A picker can only offer the themes you loaded
           (this site loads all of them). This one is live; it switches this site (which itself keeps nothing
           between visits: a reload brings Apollo White back).
-        </p>
+        </T></p>
         <Example owner="Guide" code={ PICKER } codeOpen />
       </Step>
 
       <Step n={ 5 } title="Follow the Device">
-        <p>
+        <p><T>
           <code>'system'</code> picks Apollo White when the device is in Light Mode and Tokyo Neon in Dark Mode, and
           switches when the device does, like a phone going dark at sunset. Picking any other theme stops it. It's
           saved as <code>system</code>, so the next visit follows the device too.
-        </p>
+        </T></p>
         <Example owner="Guide" code={ SYSTEM } mode="static" />
       </Step>
 
       <Step n={ 6 } title="No Flash on Reload">
-        <p>
+        <p><T>
           The package restores the saved theme when your JavaScript loads, a moment after the first paint. To have it
           on from the very first frame, add this to <code>&lt;head&gt;</code>. With <code>system</code> saved it picks by
           the device (put your own pair's names in, if you gave one).
-        </p>
+        </T></p>
         <Example owner="Guide" code={ NO_FLASH } mode="static" />
       </Step>
 
       <Step n={ 7 } title="Theme One Part of a Page">
-        <p>Themes nest: any element can carry its own, like a dark sidebar in a light app.</p>
+        <p><T>Themes nest: any element can carry its own, like a dark sidebar in a light app.</T></p>
         <Example owner="Guide" code={ NESTED } mode="static" />
       </Step>
 
       <Step n={ 8 } title="Use the Colors in Your Own CSS">
-        <p>
+        <p><T>
           Style your own UI with the role tokens, never raw hex. They mean the same thing in every theme, so your
           screens follow the theme too. <a href={ href('Themes', 'Apollo White') }>Each theme's page</a> lists all of them.
-        </p>
+        </T></p>
         <Example owner="Guide" code={ OWN_CSS } mode="static" lang="text" />
       </Step>
 
@@ -177,8 +179,8 @@ export default function ApplyingTheme() {
         <Example owner="Guide" code={ LISTEN } mode="static" />
       </Step>
 
-      <h2 className="gd-h2">The Theme API <Tag tone="accent">@nurvus/ui</Tag></h2>
-      <Table className="gd-api" columns={ columns } data={ API } />
+      <h2 className="gd-h2"><T>The Theme API</T> <Tag tone="accent">@nurvus/ui</Tag></h2>
+      <Table className="gd-api" columns={ columns } data={ API.map((row) => ({ ...row, does: tx(row.does) })) } />
     </div>
   );
 }

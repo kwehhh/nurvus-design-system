@@ -1,0 +1,472 @@
+{
+  "@page": "Foundations/Card grid",
+  "A window 567 wide holds one card 535 wide.": {
+    "ja": "幅 567 のウィンドウには、幅 535 のカードが 1 枚入ります。",
+    "tr": "567 genişliğindeki bir pencere, 535 genişliğinde tek bir kart tutar.",
+    "ru": "Окно шириной 567 вмещает одну карточку шириной 535.",
+    "zh": "宽 567 的窗口容纳一张宽 535 的卡片。",
+    "pt": "Uma janela de 567 de largura comporta um cartão de 535 de largura."
+  },
+  "A window 568 wide holds two cards, each 260 wide, 16 apart.": {
+    "ja": "幅 568 のウィンドウには、幅 260 のカードが 2 枚、16 離れて入ります。",
+    "tr": "568 genişliğindeki bir pencere, her biri 260 genişliğinde ve 16 arayla iki kart tutar.",
+    "ru": "Окно шириной 568 вмещает две карточки, каждая шириной 260, на расстоянии 16.",
+    "zh": "宽 568 的窗口容纳两张卡片，每张宽 260，相距 16。",
+    "pt": "Uma janela de 568 de largura comporta dois cartões, cada um com 260 de largura, a 16 um do outro."
+  },
+  "Columns": {
+    "ja": "列数",
+    "tr": "Sütun",
+    "ru": "Колонки",
+    "zh": "列数",
+    "pt": "Colunas"
+  },
+  "Narrowest": {
+    "ja": "最小幅",
+    "tr": "En dar",
+    "ru": "Самая узкая",
+    "zh": "最窄",
+    "pt": "Mais estreito"
+  },
+  "Widest": {
+    "ja": "最大幅",
+    "tr": "En geniş",
+    "ru": "Самая широкая",
+    "zh": "最宽",
+    "pt": "Mais largo"
+  },
+  "Widest ÷ narrowest": {
+    "ja": "最大幅 ÷ 最小幅",
+    "tr": "En geniş ÷ en dar",
+    "ru": "Самая широкая ÷ самая узкая",
+    "zh": "最宽 ÷ 最窄",
+    "pt": "Mais largo ÷ mais estreito"
+  },
+  "Letters a line": {
+    "ja": "1 行の文字数",
+    "tr": "Satır başına harf",
+    "ru": "Букв в строке",
+    "zh": "每行字母数",
+    "pt": "Letras por linha"
+  },
+  "to": {
+    "ja": "〜",
+    "tr": "–",
+    "ru": "–",
+    "zh": "至",
+    "pt": "a"
+  },
+  "Window": {
+    "ja": "ウィンドウ",
+    "tr": "Pencere",
+    "ru": "Окно",
+    "zh": "窗口",
+    "pt": "Janela"
+  },
+  "A · Fill the Row": {
+    "ja": "A · 行を埋める",
+    "tr": "A · Satırı Doldur",
+    "ru": "A · Заполнить ряд",
+    "zh": "A · 填满整行",
+    "pt": "A · Preencher a Linha"
+  },
+  "B · Cap 400": {
+    "ja": "B · 上限 400",
+    "tr": "B · Sınır 400",
+    "ru": "B · Предел 400",
+    "zh": "B · 上限 400",
+    "pt": "B · Limite 400"
+  },
+  "C · Golden Cap 421": {
+    "ja": "C · 黄金比の上限 421",
+    "tr": "C · Altın Sınır 421",
+    "ru": "C · Золотой предел 421",
+    "zh": "C · 黄金上限 421",
+    "pt": "C · Limite Áureo 421"
+  },
+  "D · Fixed 260": {
+    "ja": "D · 固定 260",
+    "tr": "D · Sabit 260",
+    "ru": "D · Фиксированно 260",
+    "zh": "D · 固定 260",
+    "pt": "D · Fixo 260"
+  },
+  "A window 320 wide with one column: a card 288 wide.": {
+    "ja": "幅 320 のウィンドウに 1 列：幅 288 のカード。",
+    "tr": "Tek sütunlu, 320 genişliğinde bir pencere: 288 genişliğinde bir kart.",
+    "ru": "Окно шириной 320 с одной колонкой: карточка шириной 288.",
+    "zh": "宽 320 的窗口，一列：一张宽 288 的卡片。",
+    "pt": "Uma janela de 320 de largura com uma coluna: um cartão de 288 de largura."
+  },
+  "A window 320 wide with two small columns: cards 140 wide, 8 apart.": {
+    "ja": "幅 320 のウィンドウに小さな 2 列：幅 140 のカードが 8 離れて並びます。",
+    "tr": "İki küçük sütunlu, 320 genişliğinde bir pencere: 140 genişliğinde, 8 arayla kartlar.",
+    "ru": "Окно шириной 320 с двумя маленькими колонками: карточки шириной 140 на расстоянии 8.",
+    "zh": "宽 320 的窗口，两列小卡片：卡片宽 140，相距 8。",
+    "pt": "Uma janela de 320 de largura com duas colunas pequenas: cartões de 140 de largura, a 8 um do outro."
+  },
+  "A grid of cards (notes, photos, products) worked out from its width alone: how many columns, how wide each card is, and where each card goes when the cards are of different heights. One rule for a phone, a narrow window and a wide screen, with no list of screen sizes. It is a set of functions with no drawing in them, so the web, <1>Respawn</1> and <2>React Native</2> lay cards out by the same numbers. All sizes are px.": {
+    "ja": "カード（ノート、写真、商品）のグリッドを、その幅だけから求めます：列の数、各カードの幅、そしてカードの高さがまちまちなときに各カードがどこに入るか。スマートフォン、狭いウィンドウ、広い画面にひとつのルールで対応し、画面サイズの一覧は要りません。描画を含まない関数の集まりなので、Web、<1>Respawn</1>、<2>React Native</2> が同じ数値でカードを配置します。サイズはすべて px です。",
+    "tr": "Yalnızca genişliğinden hesaplanan bir kart ızgarası (notlar, fotoğraflar, ürünler): kaç sütun olduğu, her kartın ne kadar geniş olduğu ve kartlar farklı yükseklikte olduğunda her kartın nereye gittiği. Bir telefon, dar bir pencere ve geniş bir ekran için tek kural; ekran boyutları listesi yok. İçinde çizim olmayan bir işlevler kümesidir; böylece web, <1>Respawn</1> ve <2>React Native</2> kartları aynı sayılarla yerleştirir. Tüm boyutlar px'tir.",
+    "ru": "Сетка карточек (заметки, фотографии, товары), рассчитанная только по её ширине: сколько колонок, какой ширины каждая карточка и куда идёт каждая карточка, когда карточки разной высоты. Одно правило для телефона, узкого окна и широкого экрана, без списка размеров экранов. Это набор функций без отрисовки, поэтому веб, <1>Respawn</1> и <2>React Native</2> раскладывают карточки по одним и тем же числам. Все размеры в px.",
+    "zh": "一个卡片网格（笔记、照片、商品），仅凭其宽度算出：有多少列、每张卡片多宽，以及卡片高度不一时每张卡片放在哪里。手机、窄窗口和宽屏幕共用一条规则，不需要屏幕尺寸列表。它是一组不含绘制的函数，所以 Web、<1>Respawn</1> 和 <2>React Native</2> 按相同的数值排布卡片。所有尺寸均为 px。",
+    "pt": "Uma grade de cartões (notas, fotos, produtos) calculada só a partir da sua largura: quantas colunas, a largura de cada cartão, e onde cada cartão fica quando os cartões têm alturas diferentes. Uma regra para um celular, uma janela estreita e uma tela larga, sem lista de tamanhos de tela. É um conjunto de funções sem desenho dentro, então a web, o <1>Respawn</1> e o <2>React Native</2> dispõem os cartões pelos mesmos números. Todos os tamanhos são em px."
+  },
+  "The Rule": {
+    "ja": "ルール",
+    "tr": "Kural",
+    "ru": "Правило",
+    "zh": "规则",
+    "pt": "A Regra"
+  },
+  "<1>Cards are 16 apart</1>, across and down.": {
+    "ja": "<1>カードどうしは 16 離れます</1>。縦横とも同じです。",
+    "tr": "<1>Kartlar 16 arayla durur</1>, yatayda ve dikeyde.",
+    "ru": "<1>Карточки отстоят на 16</1>, по горизонтали и по вертикали.",
+    "zh": "<1>卡片之间相距 16</1>，横向和纵向都是。",
+    "pt": "<1>Os cartões ficam a 16 um do outro</1>, na horizontal e na vertical."
+  },
+  "<1>There are as many columns as fit.</1> Another column is added only when every card can still be 260 or more.": {
+    "ja": "<1>入るだけの列があります。</1>列が増えるのは、すべてのカードが 260 以上のままでいられるときだけです。",
+    "tr": "<1>Sığdığı kadar sütun vardır.</1> Yeni bir sütun yalnızca her kart hâlâ 260 ya da daha fazla olabiliyorsa eklenir.",
+    "ru": "<1>Колонок столько, сколько помещается.</1> Ещё одна колонка добавляется, только когда каждая карточка всё ещё может быть 260 или больше.",
+    "zh": "<1>能放下多少列就有多少列。</1>只有当每张卡片仍能达到 260 或更宽时，才会再加一列。",
+    "pt": "<1>Há tantas colunas quantas couberem.</1> Outra coluna só é adicionada quando cada cartão ainda pode ter 260 ou mais."
+  },
+  "<1>The cards share the row equally</1>, in whole px, so the row ends on the grid's edge and nothing is left over. The few px that don't divide go one each to the first columns.": {
+    "ja": "<1>カードは行を均等に分け合います</1>。整数の px 単位なので、行はグリッドの端で終わり、余りは出ません。割り切れない数 px は、最初の列から順に 1 つずつ配られます。",
+    "tr": "<1>Kartlar satırı eşit paylaşır</1>, tam px olarak; böylece satır ızgaranın kenarında biter ve hiçbir şey artmaz. Bölünmeyen birkaç px, ilk sütunlara birer birer verilir.",
+    "ru": "<1>Карточки делят ряд поровну</1>, в целых px, так что ряд кончается на краю сетки и ничего не остаётся. Несколько px, которые не делятся, отдаются по одному первым колонкам.",
+    "zh": "<1>卡片平分整行</1>，以整数 px 计，所以一行正好结束在网格边缘，没有剩余。除不尽的那几个 px 会逐一分给前面的列。",
+    "pt": "<1>Os cartões dividem a linha por igual</1>, em px inteiros, então a linha termina na borda da grade e nada sobra. Os poucos px que não dividem vão um para cada uma das primeiras colunas."
+  },
+  "So there is no widest card to choose: a card grows until one more column fits, then every card is 260 again. <1>cardGridColumns</1> gives the columns, the card's width, and each column's width and left edge.": {
+    "ja": "ですから、選ぶべきカードの最大幅はありません：カードはもう 1 列入るまで広がり、そこですべてのカードがまた 260 になります。<1>cardGridColumns</1> は、列数、カードの幅、各列の幅と左端を返します。",
+    "tr": "Yani seçilecek bir en geniş kart yoktur: bir kart, bir sütun daha sığana kadar büyür, sonra her kart yeniden 260 olur. <1>cardGridColumns</1> sütunları, kartın genişliğini ve her sütunun genişliği ile sol kenarını verir.",
+    "ru": "Так что выбирать самую широкую карточку не нужно: карточка растёт, пока не поместится ещё одна колонка, и тогда каждая карточка снова 260. <1>cardGridColumns</1> возвращает число колонок, ширину карточки, а также ширину и левый край каждой колонки.",
+    "zh": "所以不需要选定最宽的卡片：卡片一直变宽，直到能再放下一列，然后每张卡片又回到 260。<1>cardGridColumns</1> 给出列数、卡片的宽度，以及每列的宽度和左边缘。",
+    "pt": "Então não há cartão mais largo para escolher: um cartão cresce até caber mais uma coluna, e aí todo cartão volta a ter 260. <1>cardGridColumns</1> dá as colunas, a largura do cartão, e a largura e a borda esquerda de cada coluna."
+  },
+  "Where the Widest Card Comes From": {
+    "ja": "最大幅のカードはどこから来るのか",
+    "tr": "En Geniş Kart Nereden Gelir",
+    "ru": "Откуда берётся самая широкая карточка",
+    "zh": "最宽的卡片从何而来",
+    "pt": "De Onde Vem o Cartão Mais Largo"
+  },
+  "Two windows, one px apart, drawn to the same scale with 16 of page padding each side. In the first, two cards of 260 don't fit, so the one card fills the row: 567 − 32 = <1>535</1>. In the second they fit: 16 + 260 + 16 + 260 + 16 = 568.": {
+    "ja": "1 px 違いの 2 つのウィンドウを、両側に 16 のページのパディングを付けて同じ縮尺で描いています。1 つ目では 260 のカード 2 枚が入らないので、1 枚のカードが行を埋めます：567 − 32 = <1>535</1>。2 つ目では入ります：16 + 260 + 16 + 260 + 16 = 568。",
+    "tr": "Bir px farkla iki pencere, her yanda 16 sayfa iç boşluğuyla aynı ölçekte çizildi. İlkinde 260'lık iki kart sığmaz, bu yüzden tek kart satırı doldurur: 567 − 32 = <1>535</1>. İkincisinde sığarlar: 16 + 260 + 16 + 260 + 16 = 568.",
+    "ru": "Два окна с разницей в один px, нарисованные в одном масштабе, с отступом страницы 16 с каждой стороны. В первом две карточки по 260 не помещаются, поэтому одна карточка заполняет ряд: 567 − 32 = <1>535</1>. Во втором они помещаются: 16 + 260 + 16 + 260 + 16 = 568.",
+    "zh": "两个窗口，相差一个 px，按相同比例绘制，两侧各有 16 的页面内边距。在第一个中，两张 260 的卡片放不下，所以一张卡片填满整行：567 − 32 = <1>535</1>。在第二个中放得下：16 + 260 + 16 + 260 + 16 = 568。",
+    "pt": "Duas janelas, a um px de diferença, desenhadas na mesma escala com 16 de padding de página de cada lado. Na primeira, dois cartões de 260 não cabem, então o único cartão preenche a linha: 567 − 32 = <1>535</1>. Na segunda eles cabem: 16 + 260 + 16 + 260 + 16 = 568."
+  },
+  "Window 567: one card, 535 wide, the widest a card ever gets.": {
+    "ja": "ウィンドウ 567：カード 1 枚、幅 535、カードが取りうる最大の幅です。",
+    "tr": "Pencere 567: tek kart, 535 genişliğinde, bir kartın alabileceği en büyük genişlik.",
+    "ru": "Окно 567: одна карточка шириной 535 — самая большая ширина, какой карточка вообще достигает.",
+    "zh": "窗口 567：一张卡片，宽 535，是卡片所能达到的最宽。",
+    "pt": "Janela 567: um cartão, com 535 de largura, o mais largo que um cartão chega a ficar."
+  },
+  "Window 568: two cards, 260 each, 16 apart.": {
+    "ja": "ウィンドウ 568：カード 2 枚、それぞれ 260、16 離れています。",
+    "tr": "Pencere 568: iki kart, her biri 260, 16 arayla.",
+    "ru": "Окно 568: две карточки по 260 на расстоянии 16.",
+    "zh": "窗口 568：两张卡片，每张 260，相距 16。",
+    "pt": "Janela 568: dois cartões, 260 cada, a 16 um do outro."
+  },
+  "So 535 is a leftover of the 260 floor (2 × 260 + 16 − 1), not a number anyone chose. The same sum gives the widest card for any number of columns (<1>cardGridRange</1>). With two or more columns a card is never wider than <2>398</2>.": {
+    "ja": "つまり 535 は、誰かが選んだ数値ではなく、260 という下限から残ったもの（2 × 260 + 16 − 1）です。同じ計算で、どの列数でも最大幅のカードが求まります（<1>cardGridRange</1>）。2 列以上では、カードが <2>398</2> より広くなることはありません。",
+    "tr": "Yani 535, kimsenin seçtiği bir sayı değil, 260 tabanından artan şeydir (2 × 260 + 16 − 1). Aynı toplam, her sütun sayısı için en geniş kartı verir (<1>cardGridRange</1>). İki ya da daha fazla sütunda bir kart asla <2>398</2>'den geniş olmaz.",
+    "ru": "Так что 535 — это остаток от нижней границы 260 (2 × 260 + 16 − 1), а не число, которое кто-то выбрал. Та же сумма даёт самую широкую карточку для любого числа колонок (<1>cardGridRange</1>). При двух и более колонках карточка никогда не шире <2>398</2>.",
+    "zh": "所以 535 是 260 这个下限留下的余数（2 × 260 + 16 − 1），而不是谁选定的数字。同样的算式可以得出任意列数下最宽的卡片（<1>cardGridRange</1>）。有两列或更多列时，卡片的宽度绝不会超过 <2>398</2>。",
+    "pt": "Então 535 é uma sobra do piso de 260 (2 × 260 + 16 − 1), não um número que alguém escolheu. A mesma conta dá o cartão mais largo para qualquer número de colunas (<1>cardGridRange</1>). Com duas ou mais colunas, um cartão nunca é mais largo que <2>398</2>."
+  },
+  "Try It": {
+    "ja": "試してみる",
+    "tr": "Deneyin",
+    "ru": "Попробуйте",
+    "zh": "试一试",
+    "pt": "Experimente"
+  },
+  "Drag the width, or pick one. Each box is the whole window drawn to scale: the page's padding at the two sides, and the cards where the rule puts them, each in the shortest column. Four rules for a card's widest are compared: A is the rule above; B, C and D hold a card to a top width and leave the rest of the row empty.": {
+    "ja": "幅をドラッグするか、ひとつ選んでください。各ボックスは、縮尺どおりに描いたウィンドウ全体です：両側にページのパディング、そしてルールが置く位置にカードがあり、それぞれ最も短い列に入ります。カードの最大幅についての 4 つのルールを比べます：A は上のルールです。B、C、D はカードを上限の幅に抑え、行の残りを空けたままにします。",
+    "tr": "Genişliği sürükleyin ya da birini seçin. Her kutu, ölçekli çizilmiş pencerenin tamamıdır: iki yanda sayfanın iç boşluğu ve kuralın koyduğu yerde kartlar, her biri en kısa sütunda. Bir kartın en geniş hali için dört kural karşılaştırılır: A yukarıdaki kuraldır; B, C ve D bir kartı bir üst genişlikte tutar ve satırın geri kalanını boş bırakır.",
+    "ru": "Перетащите ширину или выберите одну. Каждый прямоугольник — это всё окно в масштабе: отступ страницы по двум сторонам и карточки там, куда их ставит правило, каждая в самой короткой колонке. Сравниваются четыре правила для наибольшей ширины карточки: A — правило выше; B, C и D удерживают карточку на предельной ширине и оставляют остаток ряда пустым.",
+    "zh": "拖动宽度，或者选一个。每个方框都是按比例绘制的整个窗口：两侧是页面的内边距，卡片则在规则安排的位置，每张都放进最短的一列。这里比较关于卡片最宽宽度的四条规则：A 是上面的规则；B、C 和 D 把卡片限制在一个最大宽度，并让该行的其余部分空着。",
+    "pt": "Arraste a largura, ou escolha uma. Cada caixa é a janela inteira desenhada em escala: o padding da página nos dois lados, e os cartões onde a regra os põe, cada um na coluna mais curta. Quatro regras para a largura máxima de um cartão são comparadas: A é a regra acima; B, C e D seguram um cartão em uma largura máxima e deixam o resto da linha vazio."
+  },
+  "Window width": {
+    "ja": "ウィンドウの幅",
+    "tr": "Pencere genişliği",
+    "ru": "Ширина окна",
+    "zh": "窗口宽度",
+    "pt": "Largura da janela"
+  },
+  "Window widths": {
+    "ja": "ウィンドウの幅の一覧",
+    "tr": "Pencere genişlikleri",
+    "ru": "Ширины окна",
+    "zh": "窗口宽度选项",
+    "pt": "Larguras de janela"
+  },
+  "Narrowest card": {
+    "ja": "最も狭いカード",
+    "tr": "En dar kart",
+    "ru": "Самая узкая карточка",
+    "zh": "最窄的卡片",
+    "pt": "Cartão mais estreito"
+  },
+  "Gap": {
+    "ja": "間隔",
+    "tr": "Aralık",
+    "ru": "Промежуток",
+    "zh": "间隙",
+    "pt": "Intervalo"
+  },
+  "Widest card (rule B)": {
+    "ja": "最も広いカード（ルール B）",
+    "tr": "En geniş kart (kural B)",
+    "ru": "Самая широкая карточка (правило B)",
+    "zh": "最宽的卡片（规则 B）",
+    "pt": "Cartão mais largo (regra B)"
+  },
+  "Page padding, each side": {
+    "ja": "ページのパディング、片側あたり",
+    "tr": "Sayfa iç boşluğu, her yanda",
+    "ru": "Отступ страницы, с каждой стороны",
+    "zh": "页面内边距，每侧",
+    "pt": "Padding da página, de cada lado"
+  },
+  "16, and 16 under 640 wide, when empty.": {
+    "ja": "空欄のときは 16、幅 640 未満では 16 です。",
+    "tr": "Boşken 16, 640'tan dar olduğunda 16.",
+    "ru": "16, а при ширине меньше 640 — 16, если пусто.",
+    "zh": "留空时为 16，宽度小于 640 时为 16。",
+    "pt": "16, e 16 com menos de 640 de largura, quando vazio."
+  },
+  "Each 136 or more, 8 apart: a phone.": {
+    "ja": "それぞれ 136 以上、8 離れます：スマートフォンの場合です。",
+    "tr": "Her biri 136 ya da daha fazla, 8 arayla: bir telefon.",
+    "ru": "Каждая 136 или больше, на расстоянии 8: телефон.",
+    "zh": "每张 136 或更宽，相距 8：也就是手机。",
+    "pt": "Cada um com 136 ou mais, a 8 um do outro: um celular."
+  },
+  "card 260 to 535": {
+    "ja": "カード 260〜535",
+    "tr": "kart 260 – 535",
+    "ru": "карточка 260–535",
+    "zh": "卡片 260 至 535",
+    "pt": "cartão 260 a 535"
+  },
+  "Cards share the row equally. Nothing is left over, at any width.": {
+    "ja": "カードは行を均等に分け合います。どの幅でも余りは出ません。",
+    "tr": "Kartlar satırı eşit paylaşır. Hiçbir genişlikte bir şey artmaz.",
+    "ru": "Карточки делят ряд поровну. Ничего не остаётся, при любой ширине.",
+    "zh": "卡片平分整行。在任何宽度下都没有剩余。",
+    "pt": "Os cartões dividem a linha por igual. Nada sobra, em nenhuma largura."
+  },
+  "card 260 to 400": {
+    "ja": "カード 260〜400",
+    "tr": "kart 260 – 400",
+    "ru": "карточка 260–400",
+    "zh": "卡片 260 至 400",
+    "pt": "cartão 260 a 400"
+  },
+  "same as A here": {
+    "ja": "ここでは A と同じ",
+    "tr": "burada A ile aynı",
+    "ru": "здесь как A",
+    "zh": "此处与 A 相同",
+    "pt": "igual a A aqui"
+  },
+  "The same columns as A. A card stops at 400 and the grid sits in the middle.": {
+    "ja": "列数は A と同じです。カードは 400 で止まり、グリッドは中央に置かれます。",
+    "tr": "A ile aynı sütunlar. Bir kart 400'de durur ve ızgara ortada yer alır.",
+    "ru": "Те же колонки, что и в A. Карточка останавливается на 400, а сетка встаёт посередине.",
+    "zh": "列数与 A 相同。卡片到 400 为止，网格居中。",
+    "pt": "As mesmas colunas de A. Um cartão para em 400 e a grade fica no meio."
+  },
+  "card 260 to 421": {
+    "ja": "カード 260〜421",
+    "tr": "kart 260 – 421",
+    "ru": "карточка 260–421",
+    "zh": "卡片 260 至 421",
+    "pt": "cartão 260 a 421"
+  },
+  "The same as B, with the cap at 260 × 1.618.": {
+    "ja": "B と同じで、上限は 260 × 1.618 です。",
+    "tr": "B ile aynı, sınır 260 × 1,618'de.",
+    "ru": "То же, что B, с пределом 260 × 1,618.",
+    "zh": "与 B 相同，上限为 260 × 1.618。",
+    "pt": "O mesmo que B, com o limite em 260 × 1,618."
+  },
+  "card always 260": {
+    "ja": "カード 常に 260",
+    "tr": "kart her zaman 260",
+    "ru": "карточка всегда 260",
+    "zh": "卡片始终 260",
+    "pt": "cartão sempre 260"
+  },
+  "differs from A here": {
+    "ja": "ここでは A と異なる",
+    "tr": "burada A'dan farklı",
+    "ru": "здесь отличается от A",
+    "zh": "此处与 A 不同",
+    "pt": "diferente de A aqui"
+  },
+  "Cards never change size. The room left over goes to the two sides.": {
+    "ja": "カードのサイズは決して変わりません。余った分は両側に回ります。",
+    "tr": "Kartların boyutu hiç değişmez. Artan yer iki yana gider.",
+    "ru": "Карточки никогда не меняют размер. Оставшееся место уходит на две стороны.",
+    "zh": "卡片的尺寸从不改变。剩余的空间分到两侧。",
+    "pt": "Os cartões nunca mudam de tamanho. O espaço que sobra vai para os dois lados."
+  },
+  "A Cap, and the Golden Ratio": {
+    "ja": "上限と黄金比",
+    "tr": "Bir Sınır ve Altın Oran",
+    "ru": "Предел и золотое сечение",
+    "zh": "上限与黄金比例",
+    "pt": "Um Limite, e a Proporção Áurea"
+  },
+  "<1>max</1> holds a card to a top width; the room left over goes to the grid's two sides. A cap by the <2>golden ratio</2> is the narrowest card × 1.618: 260 gives <3>421</3> (<4>cardGridGoldenMax</4>).": {
+    "ja": "<1>max</1> はカードを上限の幅に抑えます。余った分はグリッドの両側に回ります。<2>黄金比</2>による上限は、最も狭いカード × 1.618 です：260 なら <3>421</3> になります（<4>cardGridGoldenMax</4>）。",
+    "tr": "<1>max</1> bir kartı bir üst genişlikte tutar; artan yer ızgaranın iki yanına gider. <2>Altın orana</2> göre bir sınır, en dar kartın × 1,618'idir: 260, <3>421</3> verir (<4>cardGridGoldenMax</4>).",
+    "ru": "<1>max</1> удерживает карточку на предельной ширине; оставшееся место уходит на две стороны сетки. Предел по <2>золотому сечению</2> — это самая узкая карточка × 1,618: 260 даёт <3>421</3> (<4>cardGridGoldenMax</4>).",
+    "zh": "<1>max</1> 把卡片限制在一个最大宽度；剩余的空间分到网格两侧。按<2>黄金比例</2>设的上限是最窄卡片 × 1.618：260 得出 <3>421</3>（<4>cardGridGoldenMax</4>）。",
+    "pt": "<1>max</1> segura um cartão em uma largura máxima; o espaço que sobra vai para os dois lados da grade. Um limite pela <2>proporção áurea</2> é o cartão mais estreito × 1,618: 260 dá <3>421</3> (<4>cardGridGoldenMax</4>)."
+  },
+  "<1>A cap only ever shows in one column.</1> With two or more columns cards are 260 to 398 already: 1 to 1.53, inside the golden ratio with no cap.": {
+    "ja": "<1>上限が現れるのは 1 列のときだけです。</1>2 列以上では、カードはすでに 260 から 398 です：1 対 1.53 で、上限がなくても黄金比の内側にあります。",
+    "tr": "<1>Bir sınır yalnızca tek sütunda görünür.</1> İki ya da daha fazla sütunda kartlar zaten 260 ile 398 arasındadır: 1'e 1,53, sınır olmadan altın oranın içinde.",
+    "ru": "<1>Предел проявляется только в одной колонке.</1> При двух и более колонках карточки и так от 260 до 398: 1 к 1,53, в пределах золотого сечения без всякого предела.",
+    "zh": "<1>上限只会在单列时体现出来。</1>有两列或更多列时，卡片本来就在 260 到 398 之间：1 比 1.53，不设上限也在黄金比例之内。",
+    "pt": "<1>Um limite só aparece em uma coluna.</1> Com duas ou mais colunas os cartões já vão de 260 a 398: 1 para 1,53, dentro da proporção áurea sem limite nenhum."
+  },
+  "<1>The golden cap changes grids 422 to 535 wide</1>: a large phone on its side, a narrow window. There the one card stops at 421 and sits in the middle. Everywhere else it draws the same as no cap.": {
+    "ja": "<1>黄金比の上限が変えるのは、幅 422 から 535 のグリッドです</1>：横向きにした大きなスマートフォンや、狭いウィンドウです。そこでは 1 枚のカードが 421 で止まり、中央に置かれます。それ以外では、上限がない場合と同じ描画になります。",
+    "tr": "<1>Altın sınır, 422 ile 535 genişliğindeki ızgaraları değiştirir</1>: yan çevrilmiş büyük bir telefon, dar bir pencere. Orada tek kart 421'de durur ve ortada yer alır. Başka her yerde sınırsız olanla aynı çizilir.",
+    "ru": "<1>Золотой предел меняет сетки шириной от 422 до 535</1>: большой телефон на боку, узкое окно. Там единственная карточка останавливается на 421 и встаёт посередине. Во всех остальных случаях рисуется так же, как без предела.",
+    "zh": "<1>黄金上限改变的是宽 422 到 535 的网格</1>：横放的大屏手机、窄窗口。在那里，唯一的那张卡片到 421 为止并居中。在其他地方，它画出来与没有上限时一样。",
+    "pt": "<1>O limite áureo muda grades de 422 a 535 de largura</1>: um celular grande deitado, uma janela estreita. Ali o único cartão para em 421 e fica no meio. Em todo o resto ele desenha o mesmo que sem limite."
+  },
+  "<1>Fixed columns</1> (the narrowest and the widest the same) never change a card's size, and leave room at both sides at almost every width.": {
+    "ja": "<1>固定の列</1>（最小幅と最大幅が同じ）はカードのサイズを決して変えず、ほとんどどの幅でも両側に余りを残します。",
+    "tr": "<1>Sabit sütunlar</1> (en dar ile en geniş aynı) bir kartın boyutunu hiç değiştirmez ve hemen her genişlikte iki yanda yer bırakır.",
+    "ru": "<1>Фиксированные колонки</1> (самая узкая и самая широкая совпадают) никогда не меняют размер карточки и почти при любой ширине оставляют место с обеих сторон.",
+    "zh": "<1>固定列</1>（最窄与最宽相同）从不改变卡片的尺寸，并且几乎在任何宽度下都会在两侧留出空间。",
+    "pt": "<1>Colunas fixas</1> (o mais estreito e o mais largo iguais) nunca mudam o tamanho de um cartão, e deixam espaço dos dois lados em quase toda largura."
+  },
+  "Columns and card width for each rule at common window widths, with 16 of page padding each side (16 on a phone, under 640). Only the 540 row is in the band where a cap shows.": {
+    "ja": "よくあるウィンドウ幅での、各ルールの列数とカードの幅です。ページのパディングは両側に 16（スマートフォン、つまり 640 未満では 16）です。上限が現れる範囲に入るのは 540 の行だけです。",
+    "tr": "Yaygın pencere genişliklerinde her kural için sütunlar ve kart genişliği, her yanda 16 sayfa iç boşluğuyla (telefonda, 640'ın altında 16). Yalnızca 540 satırı, bir sınırın göründüğü aralıktadır.",
+    "ru": "Колонки и ширина карточки для каждого правила при распространённых ширинах окна, с отступом страницы 16 с каждой стороны (16 на телефоне, при ширине меньше 640). Только строка 540 попадает в диапазон, где проявляется предел.",
+    "zh": "各规则在常见窗口宽度下的列数和卡片宽度，页面内边距每侧 16（手机上，即 640 以下，为 16）。只有 540 那一行处在上限会体现出来的区间内。",
+    "pt": "Colunas e largura do cartão para cada regra em larguras de janela comuns, com 16 de padding de página de cada lado (16 em um celular, abaixo de 640). Só a linha de 540 está na faixa em que um limite aparece."
+  },
+  "On a Phone: Two Small Columns": {
+    "ja": "スマートフォンでは：小さな 2 列",
+    "tr": "Telefonda: İki Küçük Sütun",
+    "ru": "На телефоне: две маленькие колонки",
+    "zh": "在手机上：两列小卡片",
+    "pt": "Em um Celular: Duas Colunas Pequenas"
+  },
+  "On a phone two cards of 260 don't fit, so the rule gives one column, and a grid looks the same as a list. Give <1>compactMin</1> and the grid has two small columns there instead, as long as each card is 136 or more, 8 apart. A 320 window with 16 each side has 288 for the grid: two cards of 140. Narrower than 2 × 136 + 8 = 280, one column again. The result says <2>compact</2>, so the cards can take smaller paddings and shorter text.": {
+    "ja": "スマートフォンでは 260 のカード 2 枚が入らないので、ルールは 1 列を返し、グリッドはリストと同じに見えます。<1>compactMin</1> を渡すと、各カードが 136 以上で 8 離れていられるかぎり、そこでグリッドは小さな 2 列になります。幅 320 のウィンドウで両側に 16 を取ると、グリッドには 288 が残ります：140 のカード 2 枚です。2 × 136 + 8 = 280 より狭いと、また 1 列になります。結果は <2>compact</2> を返すので、カードはパディングを小さく、テキストを短くできます。",
+    "tr": "Telefonda 260'lık iki kart sığmaz, bu yüzden kural tek sütun verir ve bir ızgara bir listeyle aynı görünür. <1>compactMin</1> verin; ızgara orada bunun yerine iki küçük sütuna sahip olur, yeter ki her kart 136 ya da daha fazla ve 8 arayla olsun. Her yanda 16 olan 320'lik bir pencerede ızgara için 288 kalır: 140'lık iki kart. 2 × 136 + 8 = 280'den darsa yine tek sütun. Sonuç <2>compact</2> der; böylece kartlar daha küçük iç boşluklar ve daha kısa metin alabilir.",
+    "ru": "На телефоне две карточки по 260 не помещаются, поэтому правило даёт одну колонку, и сетка выглядит так же, как список. Задайте <1>compactMin</1>, и вместо этого у сетки там будут две маленькие колонки, пока каждая карточка 136 или больше, на расстоянии 8. В окне 320 с отступом 16 с каждой стороны на сетку остаётся 288: две карточки по 140. Уже чем 2 × 136 + 8 = 280 — снова одна колонка. В результате стоит <2>compact</2>, так что карточки могут взять отступы поменьше и текст покороче.",
+    "zh": "在手机上放不下两张 260 的卡片，所以规则给出一列，网格看起来就和列表一样。传入 <1>compactMin</1>，网格在那里就改为两列小卡片，只要每张卡片为 136 或更宽、相距 8。宽 320 的窗口两侧各留 16，网格还有 288：两张 140 的卡片。比 2 × 136 + 8 = 280 更窄时，又回到一列。结果中会标明 <2>compact</2>，这样卡片可以采用更小的内边距和更短的文字。",
+    "pt": "Em um celular dois cartões de 260 não cabem, então a regra dá uma coluna, e uma grade fica igual a uma lista. Passe <1>compactMin</1> e a grade passa a ter duas colunas pequenas ali, desde que cada cartão tenha 136 ou mais, a 8 um do outro. Uma janela de 320 com 16 de cada lado tem 288 para a grade: dois cartões de 140. Mais estreito que 2 × 136 + 8 = 280, uma coluna de novo. O resultado diz <2>compact</2>, então os cartões podem usar paddings menores e textos mais curtos."
+  },
+  "<1>On a phone the gap is 8.</1> The two small columns are 8 apart, across and down, and so is one column in a grid under 640 wide: the step a card keeps inside on a phone (<2>Spacing › On a Phone</2>). A phone is narrow: the page keeps 16 at each side, clear of the screen's edge, and 8 between the cards gives them the rest: two of 175, not 171. The gap is the same step as the room inside each card, so the cards read as one grid inside the page's frame. From two full columns up the gap is 16, and one column in a grid 640 wide or more (a list on a desk) keeps 16 too. <3>compactGap</3> is read when given; when it is not, it is 8, or the grid's <4>gap</4> if that is smaller.": {
+    "ja": "<1>スマートフォンでは間隔は 8 です。</1>小さな 2 列は縦横とも 8 離れ、幅 640 未満のグリッドの 1 列も同じです：スマートフォンでカードが内側に保つステップです（<2>スペーシング › スマートフォンでは</2>）。スマートフォンは狭いので、ページは画面の端から離すために両側に 16 を保ち、カード間の 8 が残りをカードに回します：171 ではなく 175 のカード 2 枚です。間隔は各カードの内側の余地と同じステップなので、カードはページのフレームの内側でひとつのグリッドとして読まれます。フル幅の 2 列以上では間隔は 16 で、幅 640 以上のグリッドの 1 列（デスクトップでのリスト）も 16 を保ちます。<3>compactGap</3> は、渡されればその値が使われます。渡されなければ 8、またはグリッドの <4>gap</4> のほうが小さければその値です。",
+    "tr": "<1>Telefonda aralık 8'dir.</1> İki küçük sütun yatayda ve dikeyde 8 arayla durur; 640'tan dar bir ızgaradaki tek sütun da öyle: bir kartın telefonda içeride koruduğu adım (<2>Boşluklar › Telefonda</2>). Telefon dardır: sayfa, ekranın kenarından uzak durmak için her yanda 16'yı korur ve kartlar arasındaki 8 geri kalanı onlara verir: 171 değil, 175'lik iki kart. Aralık, her kartın içindeki yerle aynı adımdır; böylece kartlar sayfanın çerçevesi içinde tek bir ızgara olarak okunur. İki tam sütundan itibaren aralık 16'dır ve 640 ya da daha geniş bir ızgaradaki tek sütun (masaüstünde bir liste) da 16'yı korur. <3>compactGap</3> verildiğinde okunur; verilmediğinde 8'dir ya da ızgaranın <4>gap</4> değeri daha küçükse odur.",
+    "ru": "<1>На телефоне промежуток равен 8.</1> Две маленькие колонки отстоят на 8, по горизонтали и по вертикали, как и одна колонка в сетке уже 640: это шаг, который карточка сохраняет внутри на телефоне (<2>Отступы › На телефоне</2>). Телефон узкий: страница сохраняет 16 с каждой стороны, в стороне от края экрана, а 8 между карточками отдают им остальное: две по 175, а не по 171. Промежуток — тот же шаг, что и место внутри каждой карточки, поэтому карточки читаются как одна сетка внутри рамки страницы. Начиная с двух полных колонок промежуток равен 16, и одна колонка в сетке шириной 640 и больше (список на десктопе) тоже сохраняет 16. <3>compactGap</3> учитывается, когда задан; когда нет, он равен 8 или значению <4>gap</4> сетки, если оно меньше.",
+    "zh": "<1>在手机上间隙是 8。</1>两列小卡片横向和纵向都相距 8，宽度小于 640 的网格中的单列也是如此：这是卡片在手机上内部保持的步长（<2>间距 › 在手机上</2>）。手机很窄：页面两侧各保持 16，与屏幕边缘隔开，卡片之间的 8 则把其余的宽度留给卡片：两张 175，而不是 171。间隙与每张卡片内部的空间是同一个步长，所以这些卡片在页面外框内读作一个网格。从两列完整的列起，间隙为 16，宽 640 及以上的网格中的单列（桌面端的列表）也保持 16。<3>compactGap</3> 传入时按其值；未传入时为 8，或者当网格的 <4>gap</4> 更小时取后者。",
+    "pt": "<1>Em um celular o intervalo é 8.</1> As duas colunas pequenas ficam a 8 uma da outra, na horizontal e na vertical, e também uma coluna em uma grade com menos de 640 de largura: o passo que um cartão mantém por dentro em um celular (<2>Espaçamento › Em um Celular</2>). Um celular é estreito: a página mantém 16 de cada lado, longe da borda da tela, e 8 entre os cartões dá a eles o resto: dois de 175, não de 171. O intervalo é o mesmo passo do espaço dentro de cada cartão, então os cartões se leem como uma só grade dentro da moldura da página. A partir de duas colunas inteiras o intervalo é 16, e uma coluna em uma grade de 640 de largura ou mais (uma lista em um desktop) mantém 16 também. <3>compactGap</3> é lido quando informado; quando não, é 8, ou o <4>gap</4> da grade se este for menor."
+  },
+  "Without: one card, 288 wide.": {
+    "ja": "なし：カード 1 枚、幅 288。",
+    "tr": "Onsuz: tek kart, 288 genişliğinde.",
+    "ru": "Без него: одна карточка шириной 288.",
+    "zh": "不使用：一张卡片，宽 288。",
+    "pt": "Sem: um cartão, com 288 de largura."
+  },
+  "With <1>compactMin</1>: two cards, 140 each, 8 apart.": {
+    "ja": "<1>compactMin</1> あり：カード 2 枚、それぞれ 140、8 離れています。",
+    "tr": "<1>compactMin</1> ile: iki kart, her biri 140, 8 arayla.",
+    "ru": "С <1>compactMin</1>: две карточки по 140 на расстоянии 8.",
+    "zh": "使用 <1>compactMin</1>：两张卡片，每张 140，相距 8。",
+    "pt": "Com <1>compactMin</1>: dois cartões, 140 cada, a 8 um do outro."
+  },
+  "With two small columns there is no single column from 280 up: the small cards grow to 264, then two full columns take over. A card is then never wider than 398 at any width, and a cap has nothing left to hold.": {
+    "ja": "小さな 2 列があると、280 以上では 1 列になることがありません：小さなカードは 264 まで広がり、そこでフル幅の 2 列に切り替わります。するとカードはどの幅でも 398 より広くならず、上限が抑えるものは残りません。",
+    "tr": "İki küçük sütunla 280'den itibaren tek sütun yoktur: küçük kartlar 264'e kadar büyür, sonra iki tam sütun devralır. O zaman bir kart hiçbir genişlikte 398'den geniş olmaz ve bir sınırın tutacağı bir şey kalmaz.",
+    "ru": "С двумя маленькими колонками начиная с 280 одной колонки не бывает: маленькие карточки растут до 264, затем их сменяют две полные колонки. Тогда карточка ни при какой ширине не шире 398, и пределу нечего удерживать.",
+    "zh": "有了两列小卡片，从 280 起就不再有单列：小卡片一直变宽到 264，然后由两列完整的列接替。这样卡片在任何宽度下都不会超过 398，上限也就无可限制了。",
+    "pt": "Com duas colunas pequenas não há coluna única de 280 para cima: os cartões pequenos crescem até 264, e então duas colunas inteiras assumem. Um cartão então nunca é mais largo que 398 em nenhuma largura, e um limite não tem mais nada para segurar."
+  },
+  "Cards of Different Heights": {
+    "ja": "高さの違うカード",
+    "tr": "Farklı Yükseklikteki Kartlar",
+    "ru": "Карточки разной высоты",
+    "zh": "高度不一的卡片",
+    "pt": "Cartões de Alturas Diferentes"
+  },
+  "<1>cardGridPlaces</1> takes the cards' heights, in order, and gives each its place: every card goes into the shortest column, the first of them when several are as short.": {
+    "ja": "<1>cardGridPlaces</1> はカードの高さを順番に受け取り、それぞれの位置を返します：どのカードも最も短い列に入り、同じ短さの列が複数あるときはその最初の列に入ります。",
+    "tr": "<1>cardGridPlaces</1> kartların yüksekliklerini sırayla alır ve her birine yerini verir: her kart en kısa sütuna gider; birkaçı aynı kısalıktaysa ilkine.",
+    "ru": "<1>cardGridPlaces</1> принимает высоты карточек по порядку и даёт каждой её место: каждая карточка идёт в самую короткую колонку, в первую из них, если несколько одинаково коротки.",
+    "zh": "<1>cardGridPlaces</1> 按顺序接收各卡片的高度，并给出每张卡片的位置：每张卡片都放进最短的一列，若有几列同样短则放进其中第一列。",
+    "pt": "<1>cardGridPlaces</1> recebe as alturas dos cartões, em ordem, e dá a cada um o seu lugar: cada cartão vai para a coluna mais curta, a primeira delas quando várias são igualmente curtas."
+  },
+  "<1>They read across.</1> The first cards sit left to right along the top, as their order says; columns of CSS read down each column instead.": {
+    "ja": "<1>横方向に読めます。</1>最初のカードは、順番どおり上端に沿って左から右へ並びます。CSS のカラムは、代わりに各列を上から下へ読みます。",
+    "tr": "<1>Yatay okunurlar.</1> İlk kartlar, sıralarının söylediği gibi, üst boyunca soldan sağa dizilir; CSS sütunları ise her sütunu yukarıdan aşağıya okur.",
+    "ru": "<1>Они читаются поперёк.</1> Первые карточки стоят слева направо вдоль верха, как велит их порядок; колонки CSS, наоборот, читаются сверху вниз по каждой колонке.",
+    "zh": "<1>它们横向阅读。</1>最前面的卡片按顺序沿顶部从左到右排列；而 CSS 的多列则是沿每一列自上而下阅读。",
+    "pt": "<1>Eles se leem na horizontal.</1> Os primeiros cartões ficam da esquerda para a direita ao longo do topo, como diz a ordem deles; as colunas do CSS, em vez disso, se leem de cima a baixo em cada coluna."
+  },
+  "<1>A card added at the end moves no other.</1> Loading more as the page scrolls never reshuffles what is on screen.": {
+    "ja": "<1>末尾に追加したカードは、ほかのカードを動かしません。</1>ページのスクロールに合わせて追加で読み込んでも、画面上のものが並べ替わることはありません。",
+    "tr": "<1>Sona eklenen bir kart başka hiçbirini oynatmaz.</1> Sayfa kaydıkça daha fazlasını yüklemek, ekrandakileri asla yeniden dizmez.",
+    "ru": "<1>Карточка, добавленная в конец, не сдвигает ни одну другую.</1> Подгрузка новых по мере прокрутки страницы никогда не перетасовывает то, что на экране.",
+    "zh": "<1>在末尾添加的卡片不会移动其他任何卡片。</1>随页面滚动加载更多内容，绝不会打乱屏幕上已有的东西。",
+    "pt": "<1>Um cartão adicionado no fim não move nenhum outro.</1> Carregar mais conforme a página rola nunca reembaralha o que está na tela."
+  },
+  "<1>Whole px.</1> A height with a fraction is rounded up, so the card under it is never less than the gap away.": {
+    "ja": "<1>整数の px。</1>端数のある高さは切り上げるので、その下のカードが間隔より近くなることはありません。",
+    "tr": "<1>Tam px.</1> Kesirli bir yükseklik yukarı yuvarlanır; böylece altındaki kart asla aralıktan daha yakın olmaz.",
+    "ru": "<1>Целые px.</1> Высота с дробной частью округляется вверх, так что карточка под ней никогда не оказывается ближе, чем на промежуток.",
+    "zh": "<1>整数 px。</1>带小数的高度会向上取整，所以它下面的卡片与它的距离绝不会小于间隙。",
+    "pt": "<1>Px inteiros.</1> Uma altura com fração é arredondada para cima, então o cartão abaixo dela nunca fica a menos que o intervalo."
+  },
+  "<1>Measure, then place.</1> Give every card its column's width first, read every height, then write every place: one layout pass, however many cards.": {
+    "ja": "<1>測ってから、配置します。</1>まずすべてのカードにその列の幅を与え、すべての高さを読み取り、それからすべての位置を書き込みます：カードが何枚あっても、レイアウトのパスは 1 回です。",
+    "tr": "<1>Önce ölçün, sonra yerleştirin.</1> Önce her karta sütununun genişliğini verin, her yüksekliği okuyun, sonra her yeri yazın: kaç kart olursa olsun tek bir yerleşim geçişi.",
+    "ru": "<1>Сначала измерить, потом разместить.</1> Сначала задайте каждой карточке ширину её колонки, прочитайте все высоты, затем запишите все места: один проход раскладки, сколько бы ни было карточек.",
+    "zh": "<1>先测量，再放置。</1>先给每张卡片设上其所在列的宽度，读取每个高度，然后写入每个位置：无论有多少张卡片，都只需一次布局。",
+    "pt": "<1>Meça, depois posicione.</1> Dê primeiro a cada cartão a largura da sua coluna, leia todas as alturas, depois escreva todos os lugares: uma só passada de layout, não importa quantos cartões."
+  },
+  "Cards of one height need none of this: <1>Grid</1> with <2>minItemWidth</2> counts the columns the same way in CSS. Use these functions when the cards differ in height, or when the layout is needed as numbers: React Native, a list that draws only the cards on screen.": {
+    "ja": "高さがそろったカードには、これはどれも必要ありません：<1>Grid</1> に <2>minItemWidth</2> を渡せば、CSS で同じように列を数えます。これらの関数は、カードの高さが違うとき、またはレイアウトが数値として必要なときに使います：React Native や、画面上のカードだけを描画するリストなどです。",
+    "tr": "Tek yükseklikteki kartların bunların hiçbirine ihtiyacı yoktur: <2>minItemWidth</2> ile <1>Grid</1>, sütunları CSS'te aynı şekilde sayar. Bu işlevleri, kartların yüksekliği farklı olduğunda ya da yerleşim sayı olarak gerektiğinde kullanın: React Native, yalnızca ekrandaki kartları çizen bir liste.",
+    "ru": "Карточкам одной высоты ничего из этого не нужно: <1>Grid</1> с <2>minItemWidth</2> считает колонки так же, средствами CSS. Используйте эти функции, когда карточки различаются по высоте или когда раскладка нужна в виде чисел: React Native, список, который рисует только карточки на экране.",
+    "zh": "高度一致的卡片完全不需要这些：<1>Grid</1> 配合 <2>minItemWidth</2> 会在 CSS 中以同样的方式计算列数。当卡片高度不同，或需要以数值形式得到布局时，再使用这些函数：比如 React Native，或者只绘制屏幕上卡片的列表。",
+    "pt": "Cartões de uma só altura não precisam de nada disso: <1>Grid</1> com <2>minItemWidth</2> conta as colunas do mesmo jeito em CSS. Use estas funções quando os cartões diferem em altura, ou quando o layout é necessário em números: React Native, uma lista que desenha só os cartões na tela."
+  },
+  "16 at every width, when empty.": {
+    "ja": "空欄のときは、どの幅でも 16 です。",
+    "tr": "Boşken her genişlikte 16.",
+    "ru": "16 при любой ширине, если пусто.",
+    "zh": "留空时，任何宽度下都为 16。",
+    "pt": "16 em qualquer largura, quando vazio."
+  },
+  "Columns and card width for each rule at common window widths, with 16 of page padding each side, at every width. Only the 540 row is in the band where a cap shows.": {
+    "ja": "よくあるウィンドウ幅での、各ルールの列数とカードの幅です。ページのパディングは、どの幅でも両側に 16 です。上限が現れる範囲に入るのは 540 の行だけです。",
+    "tr": "Yaygın pencere genişliklerinde her kural için sütunlar ve kart genişliği, her genişlikte her yanda 16 sayfa iç boşluğuyla. Yalnızca 540 satırı, bir sınırın göründüğü aralıktadır.",
+    "ru": "Колонки и ширина карточки для каждого правила при распространённых ширинах окна, с отступом страницы 16 с каждой стороны при любой ширине. Только строка 540 попадает в диапазон, где проявляется предел.",
+    "zh": "各规则在常见窗口宽度下的列数和卡片宽度，任何宽度下页面内边距每侧都为 16。只有 540 那一行处在上限会体现出来的区间内。",
+    "pt": "Colunas e largura do cartão para cada regra em larguras de janela comuns, com 16 de padding de página de cada lado, em qualquer largura. Só a linha de 540 está na faixa em que um limite aparece."
+  }
+}
