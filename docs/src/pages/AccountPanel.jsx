@@ -178,7 +178,7 @@ const ORDER = [
 ];
 
 const MEASURES = [
-  ['The panel', 'A Modal, medium: 460 wide at most; 24 in, 16 on a phone', 'One column that reads top to bottom. On a phone the Modal takes the screen\u2019s width, 16 from each edge: a window keeps 16 there (Spacing › On a Phone).'],
+  ['The panel', 'A Modal, medium: 460 wide at most; 16 in at every width', 'One column that reads top to bottom. On a phone the Modal takes the screen\u2019s width, 16 from each edge: a window keeps 16 there (Spacing › On a Phone).'],
   ['Between sections', 'A 1px border, 16 above and below', 'Each section is one subject. The same on a phone: a window keeps a desk’s numbers there. The border is the page’s own, so it never fights the content.'],
   ['A section’s heading', '16, 600, an icon 16 and 8 from it', 'Its name and its icon. A value about it (38 MB of 100 MB used) goes at the right of the same line, 14 muted. The ways out have none: their button says it.'],
   ['The theme cards', 'One across, 8 apart', 'OptionCard, outline, with a ThemeSwatch (Choose a Theme). A 460 panel is too narrow for two: the words would break.'],

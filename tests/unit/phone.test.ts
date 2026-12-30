@@ -28,7 +28,8 @@ test('the parts hold the same numbers: a grid of cards, a Modal, a Sheet', () =>
   assert.equal(CARD_GRID.gap, PHONE.deskSpace);
   // a window keeps 16 on a phone: from the screen and inside
   assert.deepEqual([modal.padding, modal.edge, modal.headBelow, modal.footerAbove], [PHONE.edge, PHONE.edge, PHONE.edge, PHONE.edge]);
-  assert.deepEqual([modal.paddingWide, modal.edgeWide, modal.headBelowWide, modal.bodyBelowFooterWide], [24, 16, 16, 16]);
+  // and a desk keeps the same 16: a window is 16 in on every side at every width, so every Wide twin equals its name alone
+  assert.deepEqual([modal.paddingWide, modal.edgeWide, modal.headBelowWide, modal.bodyBelowFooterWide], [16, 16, 16, 16]);
   // A window's actions row is framed as the window is: from its hairline to the buttons is the window's own padding,
   // on a phone and on a desk, so the buttons have the same room above them as under them and beside them.
   assert.equal(modal.footerAbove, modal.padding);

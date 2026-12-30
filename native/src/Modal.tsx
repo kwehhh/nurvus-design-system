@@ -40,7 +40,7 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
 // Modal.scss, from the same numbers (shared/modalMetrics.json and shared/motion.json, copied from NURVUS by
 // build.mjs): over everything, the page behind dimmed (black at 30%) and closing it on a press; the modal in the
 // middle, 16 clear of every edge plus a phone's insets, as wide as that leaves up to its size's width (400, 460,
-// 640), 16 in on a phone (24 from 640 wide up), a 1px edge, 12 corners, the raised colour (the lighter of the page and the card: white in a light theme), NURVUS's xl shadow; its title in the
+// 640), 16 in on every side at every width, a 1px edge, 12 corners, the raised colour (the lighter of the page and the card: white in a light theme), NURVUS's xl shadow; its title in the
 // title role with Close beside it, 16 above what it holds, which scrolls when tall. It opens by growing from 60% of
 // its size, starting 40% of its own height lower and see-through, in 0.3s on the web's curve, and leaves sinking 12%
 // to 90% as it fades, in 0.2s ease-in; the dim fades with it. When the phone asks for less motion, a fade alone:

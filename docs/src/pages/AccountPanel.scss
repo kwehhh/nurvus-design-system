@@ -16,13 +16,11 @@
 .ap-panel {
   box-sizing: border-box;
   max-width: 28.75rem; // 460
-  padding: var(--space--16); // a Modal's on a phone (a window keeps 16: Spacing › On a Phone), 24 from 640 wide up
+  padding: var(--space--16); // a Modal's, at every width (a window is 16 in on a phone and on a desk)
   border: 1px solid var(--nv-border);
   border-radius: var(--radius--12);
   background: var(--nv-surface, var(--nv-bg));
   box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.12);
-
-  @media (min-width: 40rem) { padding: var(--space--24); }
 }
 
 .ap-header {

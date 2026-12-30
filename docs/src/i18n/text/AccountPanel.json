@@ -154,12 +154,12 @@
     "zh": "面板",
     "pt": "O painel"
   },
-  "A Modal, medium: 460 wide at most; 24 in, 16 on a phone": {
-    "ja": "Modal、medium：幅は最大 460。内側の余白 24、スマートフォンでは 16",
-    "tr": "Bir Modal, medium: en çok 460 genişlik; iç boşluk 24, telefonda 16",
-    "ru": "Modal, medium: ширина не больше 460; внутренний отступ 24, на телефоне 16",
-    "zh": "Modal，medium：最宽 460；内边距 24，手机上 16",
-    "pt": "Um Modal, medium: 460 de largura no máximo; 24 por dentro, 16 no telefone"
+  "A Modal, medium: 460 wide at most; 16 in at every width": {
+    "ja": "Modal、medium：幅は最大 460。内側の余白はどの幅でも 16",
+    "tr": "Bir Modal, medium: en çok 460 genişlik; iç boşluk her genişlikte 16",
+    "ru": "Modal, medium: ширина не больше 460; внутренний отступ 16 при любой ширине",
+    "zh": "Modal，medium：最宽 460；内边距在任何宽度下都是 16",
+    "pt": "Um Modal, medium: 460 de largura no máximo; 16 por dentro em qualquer largura"
   },
   "One column that reads top to bottom. On a phone the Modal takes the screen’s width, 16 from each edge: a window keeps 16 there (Spacing › On a Phone).": {
     "ja": "上から下へ読む 1 列です。スマートフォンでは Modal が画面の幅いっぱいになり、両端から 16 空けます。ウィンドウはそこでも 16 を保ちます（スペーシング › スマートフォンでは）。",

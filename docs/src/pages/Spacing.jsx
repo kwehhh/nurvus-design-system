@@ -195,7 +195,7 @@ const RULES = [
   },
   {
     id: 'frame',
-    rule: <><strong>A frame is the same on all four sides.</strong> A container&apos;s padding is the step of what it holds: a card holding groups pads 16; a page holding sections has a 32 frame on a desk, as far from the header as from the side. On a phone the frame is 16 all round, a card pads 8, and sections are 24 apart (On a Phone, below). A window&apos;s row of buttons is a frame too: the same room above the buttons as under them and beside them (a Modal: 24 on a desk, 16 on a phone).</>,
+    rule: <><strong>A frame is the same on all four sides.</strong> A container&apos;s padding is the step of what it holds: a card holding groups pads 16; a page holding sections has a 32 frame on a desk, as far from the header as from the side. On a phone the frame is 16 all round, a card pads 8, and sections are 24 apart (On a Phone, below). A window&apos;s row of buttons is a frame too: the same room above the buttons as under them and beside them (a Modal: 16, on a desk and on a phone).</>,
     right: { title: '16 on all four sides', note: 'The card holds its content evenly.', draw: <Frame top={ 16 } side={ 16 } /> },
     wrong: { title: '8 above and below, 16 at the sides', note: <>Squeezed at the top and the foot: the usual slip, <code>padding: 8px 16px</code>.</>, draw: <Frame top={ 8 } side={ 16 } /> },
   },
