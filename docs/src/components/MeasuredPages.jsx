@@ -59,7 +59,7 @@ function measureSheet(stage, box) {
   const right = S.right - parseFloat(cs.borderRightWidth);
   const foot = S.bottom - parseFloat(cs.borderBottomWidth);
   const handle = box(sheet.querySelector('.sheet-handle'));
-  // The head: the title and the Close beside it; its height is the Close's.
+  // The head: the title and the Close beside it; its height is the title's line (the Close reaches over and under it).
   const title = box(sheet.querySelector('.sheet-head'));
   const [words, note] = [...sheet.querySelectorAll('.sheet-body p')].map(box);
   const cancel = box(sheet.querySelector('.sheet-body .nurvus.button'));
@@ -81,7 +81,7 @@ function measureSheet(stage, box) {
     { part: 'Above the handle', value: d(top, handle.top), from: <T>The sheet&apos;s padding at the top ({ code('.sheet') }), inside its 1px top line.</T> },
     { part: 'The handle', value: `${px(handle.height)} × ${px(handle.width)}`, from: <T>{ code('.sheet-handle') }: in border-strong, fully round. It says &ldquo;a sheet&rdquo;; it is drawn, not dragged.</T> },
     { part: 'Handle to the head', value: d(handle.bottom, title.top), from: <T>{ code('.sheet-handle') }&apos;s margin under it.</T> },
-    { part: 'The head', value: px(title.height), from: <T>The Close&apos;s height, a Button medium ({ code('.sheet-head') }); the title&apos;s line (22 on 28, semibold) is centred beside it.</T> },
+    { part: 'The head', value: px(title.height), from: <T>The title&apos;s line, 18 on 24, semibold ({ code('.sheet-head') }); the Close beside it keeps its 40 square, which reaches 8 over the row and 8 under it.</T> },
     { part: 'Head to what follows', value: d(title.bottom, words.top), from: <T>{ code('.sheet-head') }&apos;s margin under it.</T> },
     { part: 'The words', value: tx('{n} ({count} lines)').replace('{n}', px(words.height)).replace('{count}', Math.round(words.height / 20)), from: <T>Text caption (14 on 20) in text-muted; at this width, <N v={ Math.round(words.height / 20) } /> lines.</T> },
     { part: 'Between the parts', value: [d(words.bottom, note.top), d(note.bottom, cancel.top)].join(', '), from: <T>Spacing&apos;s 16, the next tier out: the words, the note and Cancel are parts of one task, not one group (a Layout column, itemSpacing 16).</T> },

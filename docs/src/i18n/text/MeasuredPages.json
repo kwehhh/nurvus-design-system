@@ -347,12 +347,12 @@
     "zh": "<1>.sheet-handle</1> 下方的外边距。",
     "pt": "A margem abaixo de <1>.sheet-handle</1>."
   },
-  "The Close's height, a Button medium (<1>.sheet-head</1>); the title's line (22 on 28, semibold) is centred beside it.": {
-    "ja": "Close の高さで、medium の Button です（<1>.sheet-head</1>）。タイトルの行（28 の行に 22 の文字、semibold）は、その横で中央にそろえます。",
-    "tr": "Close'un yüksekliği, medium bir Button (<1>.sheet-head</1>); başlığın satırı (28 üzerinde 22, semibold) onun yanında ortalanır.",
-    "ru": "Высота Close, Button размера medium (<1>.sheet-head</1>); строка заголовка (22 на 28, semibold) выровнена по центру рядом с ней.",
-    "zh": "Close 的高度，一个 medium 的 Button（<1>.sheet-head</1>）；标题的那一行（22 字号配 28 行高，semibold）在它旁边居中。",
-    "pt": "A altura do Close, um Button medium (<1>.sheet-head</1>); a linha do título (22 em 28, semibold) fica centralizada ao lado dele."
+  "The title's line, 18 on 24, semibold (<1>.sheet-head</1>); the Close beside it keeps its 40 square, which reaches 8 over the row and 8 under it.": {
+    "ja": "タイトルの行で、24 の行に 18 の文字、semibold です（<1>.sheet-head</1>）。横の Close は 40 の正方形のままで、行の上に 8、下に 8 はみ出します。",
+    "tr": "Başlığın satırı, 24 üzerinde 18, semibold (<1>.sheet-head</1>); yanındaki Close 40'lık karesini korur, kare satırın 8 üstüne ve 8 altına taşar.",
+    "ru": "Строка заголовка, 18 на 24, semibold (<1>.sheet-head</1>); Close рядом сохраняет свой квадрат 40, который выступает на 8 над строкой и на 8 под ней.",
+    "zh": "标题的那一行，18 字号配 24 行高，semibold（<1>.sheet-head</1>）；旁边的 Close 保持它的 40 方块，方块向行的上方伸出 8、向下方伸出 8。",
+    "pt": "A linha do título, 18 em 24, semibold (<1>.sheet-head</1>); o Close ao lado mantém seu quadrado de 40, que avança 8 acima da linha e 8 abaixo dela."
   },
   "<1>.sheet-head</1>'s margin under it.": {
     "ja": "<1>.sheet-head</1> の下のマージンです。",

@@ -106,13 +106,28 @@
     [data-size="#{$size}"] > & { max-width: map-get($s, max-width); }
   }
 
+  // The head is as tall as its title's line (24), not as its Close (40): the Close's square reaches 8 over the row and
+  // 8 under it, as it already reaches past the row's end, so the room over the title is the window's own 16 and nothing
+  // more, and the title is as far from the top as from the side. A title of two lines makes the row taller; the Close
+  // stays beside the first line.
   .modal-head {
     display: flex;
     flex: none;
     align-items: center;
     gap: $--space--8;
+    min-height: $modal-head-height;
     margin: 0 0 var(--nurvus-modal-head-below);
     @include title-bar(var(--nurvus-modal-pad));
+
+    // The Close: at the row's top (beside a long title's first line), its square reaching over and under the row. It
+    // stays over what scrolls under the head, so all of its square takes a press. In a title bar it adds its whole
+    // height: the bar is as tall as its Close, and holds it.
+    > .nurvus.button {
+      position: relative;
+      z-index: 1;
+      align-self: flex-start;
+      margin-block: calc((var(--nv-title-bar-on, 0) - 1) * #{$modal-close-overhang});
+    }
 
     .modal-title {
       flex: 1;
@@ -132,9 +147,10 @@
     .nurvus.button[data-type="ghost"] { color: var(--nv-on-title-bar, var(--nurvus-button-ink)); }
   }
 
-  // The title role ("section headings and panel titles"), as a Sheet's and a Panel's titles take it.
+  // A window's title is Title level 3 (18) on a 24 line, in the title role's weight and tracking, as a Sheet's: it
+  // pairs with the Close beside it (an × drawn 10), where the title role's 22 stood apart from it.
   .modal-title {
-    @include title-bar-words(var(--nv-type-title-size), var(--nv-type-title-line));
+    @include title-bar-words($modal-title-size, $modal-title-line);
     font-weight: var(--nv-type-title-weight);
     letter-spacing: var(--nv-title-bar-tracking, var(--nv-type-title-tracking));
   }

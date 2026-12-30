@@ -107,12 +107,25 @@ $sheet-ease: $motion-sheet-move-easing;
 
   // Its Close is flush at the end (Button › Flush; metrics.json close): the drawn × ends where the sheet's content
   // does, the line under the head and the right end of its rows.
+  // The head is as tall as its title's line (24), not as its Close (40): the Close's square reaches 8 over the row and
+  // 8 under it, as it already reaches past the row's end, so no room is added over or under the title. A title of two
+  // lines makes the row taller; the Close stays beside the first line.
   .sheet-head {
     display: flex;
     flex: none;
     align-items: center;
     gap: $sheet-head-gap;
+    min-height: $sheet-head-height;
     margin: 0 0 $sheet-head-below;
+
+    // The Close: at the row's top, its square reaching over and under the row, and over what scrolls under the head,
+    // so all of its square takes a press.
+    > .nurvus.button {
+      position: relative;
+      z-index: 1;
+      align-self: flex-start;
+      margin-block: calc(-1 * #{$sheet-close-overhang});
+    }
     // Were the sheet less in than the Close's hang, its square would stay inside the sheet (Button.scss), 1 short of
     // its edge, as a sheet from the side has no edge of its own at the screen's.
     --nurvus-button-flush-max: calc(var(--nurvus-sheet-pad-x) - 1px);
@@ -179,12 +192,12 @@ $sheet-ease: $motion-sheet-move-easing;
     .sheet-handle { background: var(--nv-text); cursor: grabbing; }
   }
 
-  // The title role ("section headings and panel titles", 22/28 semibold), as Panel's title takes it: the h2's own
-  // 20 bold would set a sheet's title apart from every other panel's (as beside FieldRun's notifications panel).
+  // A window's title is Title level 3 (18) on a 24 line, in the title role's weight and tracking, as a Modal's: it
+  // pairs with the Close beside it (an × drawn 10), where the title role's 22 stood apart from it.
   .sheet-title {
     margin: 0 0 $--space--16;
-    font-size: var(--nv-type-title-size);
-    line-height: var(--nv-type-title-line);
+    font-size: $sheet-title-size;
+    line-height: $sheet-title-line;
     font-weight: var(--nv-type-title-weight);
     letter-spacing: var(--nv-type-title-tracking);
   }

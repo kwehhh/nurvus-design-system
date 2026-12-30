@@ -469,6 +469,13 @@
     "zh": "<1>卡片的标题</1>（笔记、任务、卡片上照片的名称）：半粗的 body 角色，16px 字号、24px 行高，<2><Text variant=\"body\" weight=\"semibold\"></2>。title 角色（22px）用于面板和章节；放在卡片上会压过它下面的文字。",
     "pt": "<1>O título de um cartão</1> (uma nota, um run, o nome de uma foto em seu cartão): o papel body em seminegrito, 16px em linha de 24px, <2><Text variant=\"body\" weight=\"semibold\"></2>. O papel title (22px) é para painéis e seções; em um cartão ele grita por cima das palavras abaixo."
   },
+  "<1>A window's title</1> (a Modal's, a Sheet's): Title level 3, 18px on a 24px line, semibold. It stands beside the window's Close, whose × is drawn 10px wide, and the title role's 22px beside that read as two things. The window's head is as tall as that line; the Close's square reaches over and under it.": {
+    "ja": "<1>ウィンドウのタイトル</1>（Modal、Sheet）：Title のレベル 3、24px の行に 18px、セミボールド。ウィンドウの Close の横に並び、その × は幅 10px で描かれます。title ロールの 22px をその横に置くと、別々のものに見えました。ウィンドウのヘッダーの高さはその行と同じで、Close の正方形はその上下にはみ出します。",
+    "tr": "<1>Bir pencerenin başlığı</1> (bir Modal'ın, bir Sheet'in): Title düzey 3, 24px'lik satırda 18px, yarı kalın. × işareti 10px genişliğinde çizilen pencerenin Close'unun yanında durur; title rolünün 22px'i onun yanında iki ayrı şey gibi okunuyordu. Pencerenin baş kısmı o satır kadar yüksektir; Close'un karesi onun üstüne ve altına taşar.",
+    "ru": "<1>Заголовок окна</1> (у Modal, у Sheet): Title уровня 3, 18px на строке 24px, полужирный. Он стоит рядом с Close окна, чей × нарисован шириной 10px, и 22px роли title рядом с ним читались как две разные вещи. Шапка окна высотой в эту строку; квадрат Close выступает над ней и под ней.",
+    "zh": "<1>窗口的标题</1>（Modal 的、Sheet 的）：Title 的第 3 级，18px 字号、24px 行高，半粗。它与窗口的 Close 并排，而 Close 的 × 画出来宽 10px，title 角色的 22px 放在旁边读起来像两样东西。窗口的标题栏与这一行一样高；Close 的方块向它的上方和下方伸出。",
+    "pt": "<1>O título de uma janela</1> (de um Modal, de um Sheet): Title nível 3, 18px em linha de 24px, seminegrito. Ele fica ao lado do Close da janela, cujo × é desenhado com 10px de largura, e os 22px do papel title ao lado dele eram lidos como duas coisas. O cabeçalho da janela tem a altura dessa linha; o quadrado do Close avança acima e abaixo dela."
+  },
   "<1>Words people wrote</1> (a note, a comment): the body role, 16px, never caption, at any size of card. They are what the card is for; a label beside them can be caption.": {
     "ja": "<1>人が書いた言葉</1>（ノート、コメント）：どのサイズのカードでも body ロールの 16px で、caption にはしません。カードはその言葉のためにあります。横のラベルは caption にできます。",
     "tr": "<1>İnsanların yazdığı sözcükler</1> (bir not, bir yorum): kartın boyutu ne olursa olsun body rolü, 16px, asla caption değil. Kart onlar için vardır; yanlarındaki bir etiket caption olabilir.",

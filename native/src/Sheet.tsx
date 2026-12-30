@@ -58,8 +58,8 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
 // Sheet.scss: over everything, the page behind dimmed (black at 30%) and closing it on a press. At the foot: as wide as
 // the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides and 16 under the content, inside what scrolls
 // with it, plus the phone's inset under its home bar (48 outside what scrolls cuts rows off); a 1px edge but at the foot, 12 corners at the top, the
-// page colour, NURVUS's xl shadow; the handle 48 x 4, round, border-strong, 16 above the title; the title in the title
-// role, 16 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
+// page colour, NURVUS's xl shadow; the handle 48 x 4, round, border-strong, 16 above the title; the title (Title level 3: 18 on a 24 line, semibold;
+// the head as tall as that line, the Close's 40 square reaching 8 over and under it), 8 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
 // (plus the insets), the edge but at the right, 12 corners at the left, Close beside the title, 16 under. It rises (or
 // slides in) and the dim fades over 0.3s on the web's curve (motion.json, sheet.move); none when the phone asks for less
 // motion. Swiped down (motion.json, sheet.drag; behaviour.ts sheetDrag on the web): from the handle and title, or from what
@@ -205,8 +205,16 @@ export default function Sheet({ visible = false, onClose,
 
   const right = side === 'right';
   const named = typeof title === 'string' ? title : label;
+  // The head, as Sheet.scss: its title is Title level 3 on a 24 line (titleSize, titleLine) in the title role's weight and
+  // tracking, and the row takes no more room than that line: the Close keeps its 40 square, which reaches closeOverhang
+  // (8) over the line and 8 under it. Drawn as a row as tall as the Close, pulled up and let down by that 8, with the
+  // title 8 in from its top and foot: so the Close is inside its row, where every phone takes its press, and the row is
+  // over what scrolls under it. A title of two lines makes it taller; the Close stays beside the first.
+  const over = M.closeOverhang;
+  const role = typeStyle('title', width, fonts);
+  const titleType = { ...role, fontSize: M.titleSize, lineHeight: M.titleLine, letterSpacing: ((role.letterSpacing ?? 0) / (role.fontSize ?? M.titleSize)) * M.titleSize };
   const heading = title ? (
-    <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [typeStyle('title', width, fonts), { color: colors.text }, { flex: 1 }] }>{ title }</RNText>
+    <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [titleType, { color: colors.text }, { flex: 1, marginVertical: over }] }>{ title }</RNText>
   ) : null;
   const move = right
     ? { translateX: shown.interpolate({ inputRange: [0, 1], outputRange: [width, 0] }) }
@@ -244,7 +252,7 @@ export default function Sheet({ visible = false, onClose,
           { /* A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title
              draws no head at all, as on the web: what it holds starts 16 under the handle. A side sheet keeps its Close either way: it has no handle to swipe. */ }
           { heading || right ? (
-            <View testID="nurvus-sheet-head" style={ { flexDirection: 'row', alignItems: 'center', gap: M.headGap, marginBottom: M.headBelow } }>
+            <View testID="nurvus-sheet-head" style={ { flexDirection: 'row', alignItems: 'flex-start', gap: M.headGap, minHeight: M.headHeight + 2 * over, marginTop: -over, marginBottom: M.headBelow - over, zIndex: 1 } }>
               { heading ?? <View style={ { flex: 1 } } /> }
               { /* On a phone the sheet is 8 in, less than the Close's hang: its square stays inside the sheet, 1 short of its edge. */ }
               <FlushMax.Provider value={ (right ? M.sidePadding : M.paddingX) - 1 }>

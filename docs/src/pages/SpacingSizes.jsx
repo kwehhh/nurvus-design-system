@@ -619,6 +619,17 @@ export default function SpacingSizes() {
         padding the button&apos;s square then stands 1.83 from the window&apos;s edge, so its focus ring is drawn inside it.
       </T></p>
 
+      <p className="gd-p" data-ss-own="window-title"><T>
+        <strong>A size of its own: a window&apos;s title, 18 on a 24 line.</strong> Not measured above: it is type, and type
+        keeps its own sizes. A <a href={ href('Components', 'Modal') }>Modal</a>&apos;s and
+        a <a href={ href('Components', 'Sheet') }>Sheet</a>&apos;s title is Title level 3, semibold: the type roles have no
+        step between body&apos;s 16 and title&apos;s 22, and 22 beside the window&apos;s Close, whose × is drawn 10 wide, read
+        as two things. The head is as tall as that 24 line, not as the Close&apos;s 40 square: the square reaches 8 over the
+        row and 8 under it (40 less 24, halved; 8 is on the scale), so the room over the title is the window&apos;s own 16
+        and nothing more. In each window&apos;s <code>metrics.json</code> (<code>titleSize</code>, <code>titleLine</code>,{ ' ' }
+        <code>headHeight</code>, <code>closeOverhang</code>), which <code>@nurvus/native</code> copies.
+      </T></p>
+
       <h2 className="gd-h2"><T>How It Measures</T></h2>
       <p className="gd-p"><T>
         Each part above is drawn on this page by its component, unseen, with { server ? 'React or Respawn, as the reader picks' : by } (the switch at the top), then read with

@@ -41,7 +41,8 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
 // build.mjs): over everything, the page behind dimmed (black at 30%) and closing it on a press; the modal in the
 // middle, 16 clear of every edge plus a phone's insets, as wide as that leaves up to its size's width (400, 460,
 // 640), 16 in on every side at every width, a 1px edge, 12 corners, the raised colour (the lighter of the page and the card: white in a light theme), NURVUS's xl shadow; its title in the
-// title role with Close beside it, 16 above what it holds, which scrolls when tall. It opens by growing from 60% of
+// title (Title level 3: 18 on a 24 line, semibold) with Close beside it, 16 above what it holds, which scrolls when tall; the head is as tall as
+// the title's line, the Close's 40 square reaching 8 over and under it (metrics: titleSize, titleLine, headHeight, closeOverhang). It opens by growing from 60% of
 // its size, starting 40% of its own height lower and see-through, in 0.3s on the web's curve, and leaves sinking 12%
 // to 90% as it fades, in 0.2s ease-in; the dim fades with it. When the phone asks for less motion, a fade alone:
 // 0.15s in, 0.1s out.
@@ -112,6 +113,15 @@ export default function Modal({ visible = false, onClose, title, label, size = '
   // the title in the ui font at caption size and the Close in the bar's words.
   const bar = themeLook.titleBar;
   const reach = bar ? pad - (themeLook.bevel ? BEVEL_FRAME : 0) : 0;
+  // The head, as Modal.scss: its title is Title level 3 on a 24 line (titleSize, titleLine) in the title role's weight and
+  // tracking, and the row takes no more room than that line: the Close keeps its 40 square, which reaches closeOverhang
+  // (8) over the line and 8 under it. Drawn as a row as tall as the Close, pulled up and let down by that 8, with the
+  // title 8 in from its top and foot: so the Close is inside its row, where every phone takes its press, and the row is
+  // over what scrolls under it. A title of two lines makes it taller; the Close stays beside the first. In a title bar
+  // the bar is as tall as its Close, and nothing reaches out.
+  const over = bar ? 0 : metrics.closeOverhang;
+  const role = typeStyle('title', width, fonts);
+  const titleType = { ...role, fontSize: metrics.titleSize, lineHeight: metrics.titleLine, letterSpacing: ((role.letterSpacing ?? 0) / (role.fontSize ?? metrics.titleSize)) * metrics.titleSize };
 
   return (
     // React Native's Modal is the dialog (on the web, react-native-web draws it as role="dialog", aria-modal, and closes it on Esc):
@@ -139,9 +149,9 @@ export default function Modal({ visible = false, onClose, title, label, size = '
           { ...restProps }
         >
           { title ? (
-            <View style={ [{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: headBelow }, bar ? { marginTop: -reach, marginHorizontal: -reach, paddingVertical: 2, paddingHorizontal: 4 } : null] }>
+            <View testID="nurvus-modal-head" style={ [{ flexDirection: 'row', alignItems: bar ? 'center' : 'flex-start', gap: 8, minHeight: metrics.headHeight + 2 * over, marginTop: -over, marginBottom: headBelow - over, zIndex: over ? 1 : undefined }, bar ? { marginTop: -reach, marginHorizontal: -reach, paddingVertical: 2, paddingHorizontal: 4 } : null] }>
               { bar ? <TitleBarFill bar={ bar } /> : null }
-              <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [typeStyle('title', width, fonts), { color: colors.text, flex: 1 }, bar ? [typeStyle('caption', width, fonts), face('ui', '600', fonts), { color: bar.text }] : null] }>{ title }</RNText>
+              <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [titleType, { color: colors.text, flex: 1, marginVertical: over }, bar ? [typeStyle('caption', width, fonts), face('ui', '600', fonts), { color: bar.text }] : null] }>{ title }</RNText>
               <TitleBarInk.Provider value={ bar?.text }>
                 { /* On a phone the modal is 8 in, less than the Close's hang: its square stays inside the modal. */ }
                 <FlushMax.Provider value={ pad }>
