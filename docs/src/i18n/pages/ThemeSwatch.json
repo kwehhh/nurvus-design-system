@@ -1,0 +1,119 @@
+{
+  "description": {
+    "en": "A theme, drawn small: a page in that theme's own background, a card on it\nand a dot of its accent, so a theme can be told apart before it is picked.\nEach page carries `data-theme`, so it shows that theme's colors whatever\nthe page around it uses. Decorative unless `label`: the theme's name is\nusually written beside it.",
+    "ja": {
+      "lede": "小さく描いたテーマです。そのテーマ自身の背景のページ、その上のカード、アクセントの点を描くので、選ぶ前にテーマを見分けられます。",
+      "rest": "各ページは `data-theme` を持つので、まわりのページがどのテーマを使っていても、そのテーマの色で表示されます。`label` がない限り装飾扱いです。テーマの名前は、通常その横に書かれます。"
+    },
+    "tr": {
+      "lede": "Küçük çizilmiş bir tema: o temanın kendi arka planında bir sayfa, üzerinde bir kart ve vurgu renginden bir nokta; böylece bir tema seçilmeden önce ayırt edilebilir.",
+      "rest": "Her sayfa `data-theme` taşır, bu yüzden çevresindeki sayfa ne kullanırsa kullansın o temanın renklerini gösterir. `label` yoksa dekoratiftir: temanın adı genellikle yanına yazılır."
+    },
+    "ru": {
+      "lede": "Тема в миниатюре: страница на собственном фоне этой темы, карточка на ней и точка её акцентного цвета, чтобы тему можно было отличить ещё до выбора.",
+      "rest": "У каждой страницы есть `data-theme`, поэтому она показывает цвета этой темы, что бы ни использовала страница вокруг. Без `label` элемент декоративный: название темы обычно пишут рядом."
+    },
+    "zh": {
+      "lede": "缩小绘制的主题：一个使用该主题自身背景的页面、页面上的一张卡片，以及一个强调色圆点，这样在选定之前就能分辨出各个主题。",
+      "rest": "每个页面都带有 `data-theme`，因此无论周围的页面使用什么，它都显示该主题的颜色。没有 `label` 时它是装饰性的：主题的名称通常写在它旁边。"
+    },
+    "pt": {
+      "lede": "Um tema, desenhado em miniatura: uma página no fundo do próprio tema, um cartão sobre ela e um ponto da cor de destaque dele, para que um tema possa ser reconhecido antes de ser escolhido.",
+      "rest": "Cada página leva `data-theme`, então mostra as cores daquele tema, seja qual for o tema da página ao redor. Decorativo, a menos que haja `label`: o nome do tema costuma ser escrito ao lado."
+    }
+  },
+  "sections": {
+    "Beside Its Name": {
+      "en": "A theme, drawn small: its page, a card on it and a dot of its accent, in that theme's own colors whatever the page around it uses. Put the theme's name beside it: the swatch is then hidden from screen readers, so the name isn't read twice. Each theme's CSS must be loaded (`import '@nurvus/ui/themes/paper.css'`, or `all.css` for every one); a theme that isn't loaded draws in the page's own colors.",
+      "ja": {
+        "title": "名前の横に",
+        "text": "小さく描いたテーマです。そのページ、その上のカード、アクセントの点を、まわりのページが何を使っていても、そのテーマ自身の色で描きます。テーマの名前を横に置いてください。そうすると見本はスクリーンリーダーから隠されるので、名前が 2 回読まれることはありません。各テーマの CSS を読み込んでおく必要があります（`import '@nurvus/ui/themes/paper.css'`、またはすべてを読み込む `all.css`）。読み込まれていないテーマは、ページ自身の色で描かれます。"
+      },
+      "tr": {
+        "title": "Adının Yanında",
+        "text": "Küçük çizilmiş bir tema: sayfası, üzerinde bir kart ve vurgu renginden bir nokta; çevresindeki sayfa ne kullanırsa kullansın o temanın kendi renklerinde. Temanın adını yanına koyun: renk örneği o zaman ekran okuyuculardan gizlenir, böylece ad iki kez okunmaz. Her temanın CSS'i yüklenmiş olmalıdır (`import '@nurvus/ui/themes/paper.css'` ya da hepsi için `all.css`); yüklenmemiş bir tema sayfanın kendi renklerinde çizilir."
+      },
+      "ru": {
+        "title": "Рядом с названием",
+        "text": "Тема в миниатюре: её страница, карточка на ней и точка её акцентного цвета — в собственных цветах этой темы, что бы ни использовала страница вокруг. Поставьте название темы рядом: тогда образец скрыт от программ чтения с экрана и название не читается дважды. CSS каждой темы должен быть загружен (`import '@nurvus/ui/themes/paper.css'` или `all.css` для всех сразу); незагруженная тема рисуется в цветах самой страницы."
+      },
+      "zh": {
+        "title": "放在名称旁边",
+        "text": "缩小绘制的主题：它的页面、页面上的一张卡片，以及一个强调色圆点，无论周围的页面使用什么，都采用该主题自身的颜色。把主题的名称放在它旁边：这样色样会对屏幕阅读器隐藏，名称就不会被读两遍。每个主题的 CSS 都必须已加载（`import '@nurvus/ui/themes/paper.css'`，或用 `all.css` 加载全部）；未加载的主题会用页面自身的颜色绘制。"
+      },
+      "pt": {
+        "title": "Ao Lado do Nome",
+        "text": "Um tema, desenhado em miniatura: sua página, um cartão sobre ela e um ponto da cor de destaque dele, nas cores do próprio tema, seja qual for o tema da página ao redor. Coloque o nome do tema ao lado: a amostra então fica oculta para os leitores de tela, e o nome não é lido duas vezes. O CSS de cada tema precisa estar carregado (`import '@nurvus/ui/themes/paper.css'`, ou `all.css` para todos); um tema que não foi carregado é desenhado nas cores da própria página."
+      }
+    },
+    "Several: Surprise Me": {
+      "en": "Several themes draw a little fan of them, for a choice that isn't one theme: \"Surprise me\" (a different one each visit) or \"follows the device\" (a light and a dark one).",
+      "ja": {
+        "title": "複数：Surprise Me",
+        "text": "複数のテーマを渡すと、それらを小さな扇形に重ねて描きます。1 つのテーマではない選択肢のためのものです。「Surprise me」（訪問のたびに違うテーマ）や「follows the device」（ライトとダークを 1 つずつ）などです。"
+      },
+      "tr": {
+        "title": "Birkaç Tane: Surprise Me",
+        "text": "Birkaç tema verildiğinde bunlar küçük bir yelpaze olarak çizilir; tek bir tema olmayan bir seçenek içindir: \"Surprise me\" (her ziyarette farklı bir tema) ya da \"follows the device\" (bir açık, bir koyu tema)."
+      },
+      "ru": {
+        "title": "Несколько: Surprise Me",
+        "text": "Несколько тем рисуются небольшим веером — для варианта, который не является одной темой: «Surprise me» (каждый раз другая тема) или «follows the device» (одна светлая и одна тёмная)."
+      },
+      "zh": {
+        "title": "多个主题：Surprise Me",
+        "text": "传入多个主题时，会把它们绘制成一个小扇形，用于不是单个主题的选项：“Surprise me”（每次访问换一个）或“follows the device”（一个浅色、一个深色）。"
+      },
+      "pt": {
+        "title": "Vários: Surprise Me",
+        "text": "Vários temas desenham um pequeno leque deles, para uma escolha que não é um tema só: \"Surprise me\" (um diferente a cada visita) ou \"follows the device\" (um claro e um escuro)."
+      }
+    },
+    "Three Sizes, Named When Alone": {
+      "en": "32 × 24, 40 × 32 (the default) or 64 × 48. With no name beside it, give it a `label`: screen readers then read it as an image (\"Outworld\").",
+      "ja": {
+        "title": "3 つのサイズと、単独のときの名前",
+        "text": "32 × 24、40 × 32（既定）、または 64 × 48 です。横に名前がないときは `label` を渡してください。スクリーンリーダーはそれを画像として読み上げます（「Outworld」）。"
+      },
+      "tr": {
+        "title": "Üç Boyut, Tek Başınayken Adlandırılır",
+        "text": "32 × 24, 40 × 32 (varsayılan) ya da 64 × 48. Yanında bir ad yoksa ona bir `label` verin: ekran okuyucular o zaman onu bir görsel olarak okur (\"Outworld\")."
+      },
+      "ru": {
+        "title": "Три размера и имя, когда он один",
+        "text": "32 × 24, 40 × 32 (по умолчанию) или 64 × 48. Если рядом нет названия, задайте `label`: тогда программы чтения с экрана читают его как изображение («Outworld»)."
+      },
+      "zh": {
+        "title": "三种尺寸，单独使用时要命名",
+        "text": "32 × 24、40 × 32（默认）或 64 × 48。旁边没有名称时，请给它一个 `label`：屏幕阅读器会把它读作图像（“Outworld”）。"
+      },
+      "pt": {
+        "title": "Três Tamanhos, com Nome Quando Sozinho",
+        "text": "32 × 24, 40 × 32 (o padrão) ou 64 × 48. Sem um nome ao lado, dê a ele um `label`: os leitores de tela então o leem como uma imagem (\"Outworld\")."
+      }
+    },
+    "In a Card": {
+      "en": "In an [OptionCard](#/Components/OptionCard)'s `media`, to choose a theme: Patterns › [Choose a Theme](#/Patterns/Choose%20a%20theme).",
+      "ja": {
+        "title": "カードの中で",
+        "text": "テーマを選ぶために、[OptionCard](#/Components/OptionCard) の `media` に入れます。パターン › [テーマを選ぶ](#/Patterns/Choose%20a%20theme)をご覧ください。"
+      },
+      "tr": {
+        "title": "Bir Kartta",
+        "text": "Tema seçmek için bir [OptionCard](#/Components/OptionCard)'ın `media` alanında: Kalıplar › [Tema Seçimi](#/Patterns/Choose%20a%20theme)."
+      },
+      "ru": {
+        "title": "В карточке",
+        "text": "В `media` компонента [OptionCard](#/Components/OptionCard), для выбора темы: Паттерны › [Выбор темы](#/Patterns/Choose%20a%20theme)."
+      },
+      "zh": {
+        "title": "在卡片中",
+        "text": "放在 [OptionCard](#/Components/OptionCard) 的 `media` 中，用于选择主题：模式 › [选择主题](#/Patterns/Choose%20a%20theme)。"
+      },
+      "pt": {
+        "title": "Em um Cartão",
+        "text": "Na `media` de um [OptionCard](#/Components/OptionCard), para escolher um tema: Padrões › [Escolher um Tema](#/Patterns/Choose%20a%20theme)."
+      }
+    }
+  }
+}

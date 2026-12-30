@@ -1,0 +1,119 @@
+{
+  "description": {
+    "en": "A short label for a control, shown while the pointer rests on it or it has\nkeyboard focus; optionally with its keyboard shortcut as key caps. It meets\nWCAG 1.4.13: Esc hides it without moving focus, the pointer can move onto\nit, and it stays until the pointer or focus leaves. Screen readers get it as\nthe control's description. It stays inside the window: it shifts along a\nside it would pass, and flips to the other side of the control where the one\nasked for has no room. Only the window bounds it: a box that clips its\ncontents (a card with rounded corners, a scrolling pane) does not cut it.",
+    "ja": {
+      "lede": "コントロールのための短いラベルで、ポインターがその上で止まっている間、またはキーボードフォーカスがある間に表示されます。必要に応じて、キーボードショートカットをキーキャップとして添えられます。",
+      "rest": "WCAG 1.4.13 を満たします。Esc はフォーカスを動かさずに隠し、ポインターをツールチップの上に移動でき、ポインターまたはフォーカスが離れるまで表示されたままです。スクリーンリーダーには、コントロールの説明として伝わります。ウィンドウの内側に収まります。はみ出しそうな辺に沿ってずれ、指定された側に余地がないときはコントロールの反対側に反転します。ツールチップを制限するのはウィンドウだけです。中身を切り取るボックス（角の丸いカード、スクロールするペイン）に切られることはありません。"
+    },
+    "tr": {
+      "lede": "Bir denetim için kısa bir etiket; işaretçi üzerinde durduğu ya da klavye odağı onda olduğu sürece görünür; isteğe bağlı olarak klavye kısayolu tuş kapakları olarak eklenir.",
+      "rest": "WCAG 1.4.13'ü karşılar: Esc odağı taşımadan onu gizler, işaretçi üzerine gidebilir ve işaretçi ya da odak ayrılana kadar kalır. Ekran okuyucular onu denetimin açıklaması olarak alır. Pencerenin içinde kalır: aşacağı kenar boyunca kayar ve istenen tarafta yer olmadığında denetimin öteki tarafına çevrilir. Onu yalnızca pencere sınırlar: içeriğini kırpan bir kutu (köşeleri yuvarlak bir kart, kayan bir bölme) onu kesmez."
+    },
+    "ru": {
+      "lede": "Короткая подпись для элемента управления, которая показывается, пока на нём стоит указатель или пока у него фокус клавиатуры; при желании — с его сочетанием клавиш в виде клавиш.",
+      "rest": "Соответствует WCAG 1.4.13: Esc скрывает её, не перемещая фокус, указатель можно перевести на неё, и она остаётся, пока указатель или фокус не уйдёт. Программы чтения с экрана получают её как описание элемента управления. Она остаётся внутри окна: сдвигается вдоль стороны, за которую вышла бы, и переворачивается на другую сторону элемента управления, если на запрошенной нет места. Её ограничивает только окно: блок, который обрезает своё содержимое (карточка со скруглёнными углами, прокручиваемая панель), её не обрезает."
+    },
+    "zh": {
+      "lede": "控件的简短标签，在指针停留在控件上或控件获得键盘焦点时显示；还可以用键帽的形式附上它的键盘快捷键。",
+      "rest": "它符合 WCAG 1.4.13：Esc 可在不移动焦点的情况下隐藏它，指针可以移到它上面，并且它会一直显示到指针或焦点离开。屏幕阅读器把它作为控件的描述读出。它始终留在窗口内：它会沿着将要越过的那一侧平移，所要求的一侧没有空间时则翻转到控件的另一侧。只有窗口限定它的范围：会裁切内容的容器（圆角卡片、滚动的窗格）不会把它裁掉。"
+    },
+    "pt": {
+      "lede": "Um rótulo curto para um controle, exibido enquanto o ponteiro repousa sobre ele ou ele tem o foco do teclado; opcionalmente, com seu atalho de teclado como teclas.",
+      "rest": "Atende à WCAG 1.4.13: Esc o oculta sem mover o foco, o ponteiro pode passar para cima dele, e ele permanece até o ponteiro ou o foco sair. Os leitores de tela o recebem como a descrição do controle. Ele fica dentro da janela: se desloca ao longo de um lado que ultrapassaria e inverte para o outro lado do controle quando o lado pedido não tem espaço. Só a janela o limita: uma caixa que corta seu conteúdo (um cartão com cantos arredondados, um painel com rolagem) não o corta."
+    }
+  },
+  "sections": {
+    "With a Shortcut": {
+      "en": "A short label for a control, most useful on icon-only buttons; with `shortcut`, its keyboard shortcut as key caps. Point at a button and rest, or Tab to it: the tooltip shows. Press Esc to hide it; move the pointer onto it and it stays.",
+      "ja": {
+        "title": "ショートカット付き",
+        "text": "コントロールのための短いラベルで、アイコンだけのボタンで最も役立ちます。`shortcut` を指定すると、キーボードショートカットがキーキャップとして付きます。ボタンにポインターを合わせて止めるか、Tab で移動すると、ツールチップが表示されます。Esc を押すと隠れ、ポインターをツールチップの上に移すと表示されたままになります。"
+      },
+      "tr": {
+        "title": "Kısayolla",
+        "text": "Bir denetim için kısa bir etiket; en çok yalnızca simgeden oluşan düğmelerde işe yarar; `shortcut` ile klavye kısayolu tuş kapakları olarak eklenir. İşaretçiyi bir düğmenin üzerine getirip bekleyin ya da Tab ile üzerine gelin: ipucu balonu görünür. Gizlemek için Esc'e basın; işaretçiyi üzerine götürürseniz kalır."
+      },
+      "ru": {
+        "title": "С сочетанием клавиш",
+        "text": "Короткая подпись для элемента управления, полезнее всего на кнопках только со значком; с `shortcut` — его сочетание клавиш в виде клавиш. Наведите указатель на кнопку и задержите его или перейдите к ней клавишей Tab: появится подсказка. Нажмите Esc, чтобы скрыть её; переведите на неё указатель, и она останется."
+      },
+      "zh": {
+        "title": "带快捷键",
+        "text": "控件的简短标签，在只有图标的按钮上最有用；加上 `shortcut`，会以键帽的形式显示它的键盘快捷键。将指针移到按钮上并停留，或用 Tab 移到它上面：工具提示就会显示。按 Esc 可隐藏它；把指针移到它上面，它会保持显示。"
+      },
+      "pt": {
+        "title": "Com um Atalho",
+        "text": "Um rótulo curto para um controle, mais útil em botões só com ícone; com `shortcut`, seu atalho de teclado aparece como teclas. Aponte para um botão e pare, ou chegue até ele com Tab: o tooltip aparece. Pressione Esc para ocultá-lo; mova o ponteiro para cima dele e ele permanece."
+      }
+    },
+    "On Two Lines": {
+      "en": "When a control does two things, the tooltip says each on its own line: the first is what a press does, the second the other way in, such as a hold or a key. Break the lines with `<br />`; each line stays on one row, as the tooltip never wraps. Two lines at most, a few words each: a third thing belongs on the page, not in the tooltip. The same rule as Patterns › Press and Hold.",
+      "ja": {
+        "title": "2 行で",
+        "text": "コントロールが 2 つのことをするとき、ツールチップはそれぞれを別の行で伝えます。1 行目は押したときに起きること、2 行目は長押しやキーなど、もう 1 つの使い方です。行は `<br />` で区切ります。ツールチップは折り返さないので、各行は 1 行のままです。多くても 2 行、それぞれ数語までです。3 つ目のことはツールチップではなく、ページに置くべきものです。パターン › 長押し と同じルールです。"
+      },
+      "tr": {
+        "title": "İki Satırda",
+        "text": "Bir denetim iki şey yaptığında ipucu balonu her birini kendi satırında söyler: ilki basmanın ne yaptığı, ikincisi de basılı tutma ya da bir tuş gibi öteki yoldur. Satırları `<br />` ile ayırın; ipucu balonu hiçbir zaman alt satıra geçmediği için her satır tek sırada kalır. En çok iki satır, her biri birkaç sözcük: üçüncü bir şeyin yeri ipucu balonu değil, sayfadır. Kalıplar › Basılı Tutma ile aynı kural."
+      },
+      "ru": {
+        "title": "В две строки",
+        "text": "Когда элемент управления делает две вещи, подсказка говорит о каждой на своей строке: первая — что делает нажатие, вторая — другой способ, например удержание или клавиша. Разделяйте строки с помощью `<br />`; каждая строка остаётся в один ряд, так как подсказка никогда не переносится. Не больше двух строк, по несколько слов в каждой: третьему место на странице, а не в подсказке. То же правило, что в «Паттерны › Нажатие и удержание»."
+      },
+      "zh": {
+        "title": "分两行",
+        "text": "当一个控件做两件事时，工具提示会各用一行来说明：第一行是按下会做什么，第二行是另一种方式，例如长按或某个按键。用 `<br />` 换行；每一行都保持在一行内，因为工具提示从不自动换行。最多两行，每行几个词：第三件事应该放在页面上，而不是工具提示里。与“模式 › 长按”是同一条规则。"
+      },
+      "pt": {
+        "title": "Em Duas Linhas",
+        "text": "Quando um controle faz duas coisas, o tooltip diz cada uma em sua própria linha: a primeira é o que pressionar faz, a segunda é o outro caminho, como segurar ou uma tecla. Quebre as linhas com `<br />`; cada linha fica em uma só, pois o tooltip nunca quebra o texto. Duas linhas no máximo, com poucas palavras cada: uma terceira coisa pertence à página, não ao tooltip. A mesma regra de Padrões › Pressionar e Segurar."
+      }
+    },
+    "Collisions": {
+      "en": "A tooltip stays inside the window, by the rules every floating part keeps ([How Floating Parts Are Placed](#/Patterns/Grow%20from%20the%20button#floating-parts)). Two of them apply to it, and they need no prop:\n\n- **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside. A tooltip wider than the window starts 8 from the left, so its first words are the ones on screen.\n- **Flip.** Where the side asked for (`placement`) has no room for it, 8 from the top or the foot of the window, and the other side has more, it takes the other side.\n\nIt is placed each time it opens, before it shows, so a control that has moved, or a window that has changed size, is taken as it is; and again while it is open in any frame its control has moved, so a tooltip shown by the keyboard takes the other side once the page has scrolled its control to the foot of the window. It is never cut: a label has nothing to scroll to. The 8 is the padding, the same step as the gap between the control and its tooltip. Press the button to put four controls at the sides of the window, two under the header and two at the foot, then point at each.",
+      "ja": {
+        "title": "衝突",
+        "text": "ツールチップはウィンドウの内側に収まります。これはすべてのフローティング部品が守るルール（[フローティング部品の配置のしかた](#/Patterns/Grow%20from%20the%20button#floating-parts)）によるものです。そのうち 2 つがツールチップに当てはまり、prop は必要ありません。\n\n- **ずらす。** ウィンドウの左辺または右辺を越えそうなときは、端から 8 内側で終わるまで横に移動します。ウィンドウより幅の広いツールチップは左から 8 の位置で始まるので、画面に出るのは最初の言葉です。\n- **反転。** 指定された側（`placement`）に、ウィンドウの上端または下端から 8 を残して収まる余地がなく、反対側のほうが広いときは、反対側に出ます。\n\nツールチップは開くたびに、表示される前に配置されるので、動いたコントロールやサイズの変わったウィンドウも、そのときの状態で扱われます。開いている間もコントロールが動いたフレームで配置し直されるので、キーボードで表示されたツールチップは、ページのスクロールでコントロールがウィンドウの下端まで来ると反対側に移ります。切り詰められることはありません。ラベルにはスクロールして見るものがないからです。8 はパディングで、コントロールとツールチップの間のすき間と同じステップです。ボタンを押すと、4 つのコントロールがウィンドウの端に配置されます。2 つはヘッダーの下、2 つは下端です。それぞれにポインターを合わせてみてください。"
+      },
+      "tr": {
+        "title": "Çakışmalar",
+        "text": "Bir ipucu balonu, her yüzen parçanın uyduğu kurallarla ([Yüzen Parçalar Nasıl Yerleştirilir](#/Patterns/Grow%20from%20the%20button#floating-parts)) pencerenin içinde kalır. Bunlardan ikisi onun için geçerlidir ve bunlar için bir prop gerekmez:\n\n- **Kaydırma.** Pencerenin sol ya da sağ kenarını aşacağı yerde, 8 içeride bitene kadar yana kayar. Pencereden geniş bir ipucu balonu soldan 8 içeride başlar; böylece ekranda görünenler ilk sözcükleridir.\n- **Çevirme.** İstenen tarafta (`placement`), pencerenin üst ya da alt kenarından 8 içeride, ona yer olmadığında ve öteki tarafta daha çok yer olduğunda, öteki tarafa geçer.\n\nHer açılışta, görünmeden önce yerleştirilir; böylece yer değiştirmiş bir denetim ya da boyutu değişmiş bir pencere o anki haliyle alınır. Açıkken de denetiminin yer değiştirdiği her karede yeniden yerleştirilir; böylece klavyeyle gösterilen bir ipucu balonu, sayfa denetimini pencerenin alt kenarına kaydırınca öteki tarafa geçer. Hiçbir zaman kesilmez: bir etiketin kaydırılacak bir şeyi yoktur. 8, iç boşluktur; denetim ile ipucu balonu arasındaki boşlukla aynı adımdır. Dört denetimi pencerenin kenarlarına, ikisini başlığın altına, ikisini de alt kenara yerleştirmek için düğmeye basın, sonra işaretçiyi her birinin üzerine getirin."
+      },
+      "ru": {
+        "title": "Столкновения",
+        "text": "Подсказка остаётся внутри окна по правилам, которые соблюдает каждый плавающий элемент ([Как размещаются плавающие элементы](#/Patterns/Grow%20from%20the%20button#floating-parts)). К ней относятся два из них, и prop для этого не нужен:\n\n- **Сдвиг.** Там, где она вышла бы за левую или правую сторону окна, она сдвигается, пока не закончится в 8 от края. Подсказка шире окна начинается в 8 от левого края, так что на экране оказываются её первые слова.\n- **Переворот.** Там, где на запрошенной стороне (`placement`) для неё нет места (с отступом 8 от верхнего или нижнего края окна), а на другой стороне места больше, она занимает другую сторону.\n\nОна размещается при каждом открытии, до показа, поэтому сдвинувшийся элемент управления или окно, изменившее размер, учитываются как есть; и снова, пока открыта, в каждом кадре, где её элемент управления сдвинулся, так что подсказка, показанная с клавиатуры, переходит на другую сторону, когда прокрутка страницы подводит её элемент управления к нижнему краю окна. Она никогда не обрезается: в подписи нечего прокручивать. 8 — это внутренний отступ, тот же шаг, что и зазор между элементом управления и его подсказкой. Нажмите кнопку, чтобы расставить четыре элемента управления по краям окна — два под шапкой и два у нижнего края, — затем наведите указатель на каждый."
+      },
+      "zh": {
+        "title": "碰撞",
+        "text": "工具提示始终留在窗口内，遵循所有浮动部件都遵守的规则（[浮动部件如何定位](#/Patterns/Grow%20from%20the%20button#floating-parts)）。其中两条适用于它，不需要任何 prop：\n\n- **平移。** 当它会越过窗口的左侧或右侧时，它会沿该方向移动，直到其边缘位于窗口内 8 处。比窗口更宽的工具提示从距左侧 8 处开始，因此屏幕上显示的是它开头的文字。\n- **翻转。** 当所要求的一侧（`placement`）放不下它（距窗口顶部或底部 8），而另一侧空间更大时，它会改到另一侧。\n\n每次打开时，它都会在显示之前定位，因此已经移动的控件或已改变大小的窗口，都按当时的状态处理；打开期间，只要控件在某一帧移动了，就会重新定位，因此由键盘显示的工具提示，会在页面把控件滚动到窗口底部时改到另一侧。它绝不会被裁切：标签没有可滚动查看的内容。8 是内边距，与控件和工具提示之间的间隙是同一级。按下按钮，可将四个控件放到窗口边缘，两个在页眉下方，两个在底部，然后将指针移到每一个上。"
+      },
+      "pt": {
+        "title": "Colisões",
+        "text": "Um tooltip fica dentro da janela, pelas regras que toda peça flutuante segue ([Como as Peças Flutuantes São Posicionadas](#/Patterns/Grow%20from%20the%20button#floating-parts)). Duas delas se aplicam a ele, e não precisam de nenhuma prop:\n\n- **Deslocar.** Onde ultrapassaria o lado esquerdo ou direito da janela, ele se move até terminar 8 para dentro. Um tooltip mais largo que a janela começa a 8 da esquerda, de modo que suas primeiras palavras são as que ficam na tela.\n- **Inverter.** Onde o lado pedido (`placement`) não tem espaço para ele, a 8 do topo ou da base da janela, e o outro lado tem mais, ele fica no outro lado.\n\nEle é posicionado cada vez que abre, antes de aparecer, de modo que um controle que se moveu, ou uma janela que mudou de tamanho, é considerado como está; e de novo enquanto está aberto, em qualquer quadro em que seu controle tenha se movido; assim, um tooltip mostrado pelo teclado passa para o outro lado quando a página rola seu controle até a base da janela. Ele nunca é cortado: um rótulo não tem nada para rolar. O 8 é o espaçamento interno, o mesmo passo do vão entre o controle e seu tooltip. Pressione o botão para colocar quatro controles nos lados da janela, dois abaixo do cabeçalho e dois na base, e depois aponte para cada um."
+      }
+    },
+    "Disabled": {
+      "en": "With `disabled`, the tooltip never shows, and one that is showing goes at once. For a control whose menu or panel is open under it: the tooltip would cover what the control just opened. Press the button to turn its tooltip off, and again to turn it back on.\n\nSet `disabled`; do not take the Tooltip away from round the control. Taking it away makes the control a new element, so it loses the keyboard's focus and whatever state it held. Disabled, the control is the same element with nothing of the tooltip's on it: it is not described by it (`aria-describedby` is left off), since a description nobody can see is not said either.",
+      "ja": {
+        "title": "無効",
+        "text": "`disabled` を指定すると、ツールチップは表示されなくなり、表示中のものはすぐに消えます。メニューやパネルがすぐ下に開いているコントロールのためのものです。ツールチップが、コントロールが開いたばかりのものを覆ってしまうからです。ボタンを押すとツールチップがオフになり、もう一度押すとオンに戻ります。\n\n`disabled` を設定してください。コントロールを囲む Tooltip を取り除いてはいけません。取り除くとコントロールが新しい要素になり、キーボードフォーカスも、保持していた状態も失われます。無効にした場合、コントロールは同じ要素のままで、ツールチップに由来するものは何も付きません。ツールチップによる説明も付きません（`aria-describedby` は付けられません）。誰にも見えない説明は、読み上げられることもないからです。"
+      },
+      "tr": {
+        "title": "Devre Dışı",
+        "text": "`disabled` ile ipucu balonu hiç görünmez, görünmekte olan da hemen kaybolur. Menüsü ya da paneli altında açık olan bir denetim içindir: ipucu balonu, denetimin az önce açtığı şeyi örterdi. İpucu balonunu kapatmak için düğmeye basın, yeniden açmak için bir daha basın.\n\n`disabled` verin; Tooltip'i denetimin çevresinden kaldırmayın. Kaldırmak denetimi yeni bir öğe yapar; böylece klavye odağını ve tuttuğu durumu yitirir. Devre dışıyken denetim aynı öğedir ve üzerinde ipucu balonuna ait hiçbir şey yoktur: onun tarafından açıklanmaz (`aria-describedby` eklenmez), çünkü kimsenin göremediği bir açıklama söylenmez de."
+      },
+      "ru": {
+        "title": "Отключено",
+        "text": "С `disabled` подсказка никогда не появляется, а та, что показана, сразу исчезает. Это для элемента управления, под которым открыто его меню или панель: подсказка закрыла бы то, что он только что открыл. Нажмите кнопку, чтобы выключить её подсказку, и ещё раз, чтобы включить снова.\n\nЗадайте `disabled`; не убирайте Tooltip, в который обёрнут элемент управления. Если его убрать, элемент управления станет новым элементом и потеряет фокус клавиатуры и всё состояние, которое хранил. С отключённой подсказкой это тот же элемент, и на нём нет ничего от подсказки: она его не описывает (`aria-describedby` не ставится), ведь описание, которое никто не видит, и не произносится."
+      },
+      "zh": {
+        "title": "禁用",
+        "text": "加上 `disabled` 后，工具提示不再显示，正在显示的也会立即消失。适用于菜单或面板正在其下方打开的控件：工具提示会盖住控件刚刚打开的内容。按下按钮可关闭它的工具提示，再按一次可重新开启。\n\n请设置 `disabled`；不要把包在控件外面的 Tooltip 拿掉。拿掉它会让控件变成一个新元素，从而失去键盘焦点以及它保存的所有状态。禁用时，控件仍是同一个元素，上面没有任何属于工具提示的东西：它不再由工具提示描述（不设置 `aria-describedby`），因为没人看得见的描述也不会被读出来。"
+      },
+      "pt": {
+        "title": "Desativado",
+        "text": "Com `disabled`, o tooltip nunca aparece, e um que esteja aparecendo some na hora. Para um controle cujo menu ou painel está aberto abaixo dele: o tooltip cobriria o que o controle acabou de abrir. Pressione o botão para desligar o tooltip dele, e de novo para religá-lo.\n\nDefina `disabled`; não remova o Tooltip que envolve o controle. Removê-lo faz do controle um novo elemento, que perde o foco do teclado e qualquer estado que guardava. Desativado, o controle é o mesmo elemento, sem nada do tooltip nele: não é descrito por ele (`aria-describedby` fica de fora), já que uma descrição que ninguém vê também não é dita."
+      }
+    }
+  }
+}

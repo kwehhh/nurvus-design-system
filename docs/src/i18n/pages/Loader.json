@@ -1,0 +1,73 @@
+{
+  "description": {
+    "en": "Shows that something is loading: the NURVUS mark with a light running round it (the logo's Pulse). Screen readers hear the label once, politely (role=\"status\"). The light keeps running with reduced motion: it only changes brightness, nothing moves, and a loader that stopped would look stuck (WCAG 2.2.2 counts a loading animation as essential).",
+    "ja": {
+      "lede": "何かが読み込み中であることを示します。NURVUS のマークの周りを光が走ります（ロゴの Pulse）。",
+      "rest": "スクリーンリーダーにはラベルが一度だけ、控えめに読み上げられます（role=\"status\"）。動きを減らす設定でも光は走り続けます。変わるのは明るさだけで、何も動きません。止まったローダーは固まったように見えてしまいます（WCAG 2.2.2 は読み込みアニメーションを必須のものとして扱います）。"
+    },
+    "tr": {
+      "lede": "Bir şeyin yüklendiğini gösterir: çevresinde bir ışığın dolaştığı NURVUS işareti (logonun Pulse'ı).",
+      "rest": "Ekran okuyucular etiketi bir kez, kibarca duyar (role=\"status\"). Azaltılmış hareket ayarında ışık dolaşmayı sürdürür: yalnızca parlaklığı değişir, hiçbir şey hareket etmez; duran bir yükleyici de takılmış gibi görünürdü (WCAG 2.2.2 bir yükleme animasyonunu gerekli sayar)."
+    },
+    "ru": {
+      "lede": "Показывает, что что-то загружается: знак NURVUS, вокруг которого бежит свет (Pulse логотипа).",
+      "rest": "Программы чтения с экрана произносят подпись один раз, не перебивая (role=\"status\"). При уменьшенном движении свет продолжает бежать: меняется только яркость, ничего не движется, а остановившийся индикатор выглядел бы зависшим (WCAG 2.2.2 считает анимацию загрузки существенной)."
+    },
+    "zh": {
+      "lede": "表示有内容正在加载：NURVUS 的标志，有一道光绕着它运行（即 logo 的 Pulse）。",
+      "rest": "屏幕阅读器会礼貌地读出一次标签（role=\"status\"）。在减少动态效果时，这道光仍会继续运行：它只改变亮度，没有任何东西移动，而停下来的加载指示器看起来会像卡住了（WCAG 2.2.2 将加载动画视为必要的动画）。"
+    },
+    "pt": {
+      "lede": "Mostra que algo está carregando: a marca do NURVUS com uma luz correndo ao redor dela (o Pulse do logotipo).",
+      "rest": "Os leitores de tela ouvem o rótulo uma vez, educadamente (role=\"status\"). A luz continua correndo com movimento reduzido: só o brilho muda, nada se move, e um loader parado pareceria travado (a WCAG 2.2.2 considera essencial uma animação de carregamento)."
+    }
+  },
+  "sections": {
+    "Size": {
+      "en": "The light is the logo's Pulse (see [Brand](#/Foundations/Brand)). It is 2em by default, so it sizes with the text around it.",
+      "ja": {
+        "title": "サイズ",
+        "text": "光はロゴの Pulse です（[ブランド](#/Foundations/Brand)を参照）。既定では 2em なので、周りの文字に合わせた大きさになります。"
+      },
+      "tr": {
+        "title": "Boyut",
+        "text": "Işık, logonun Pulse'ıdır (bkz. [Marka](#/Foundations/Brand)). Varsayılan olarak 2em'dir, yani çevresindeki yazıyla birlikte boyutlanır."
+      },
+      "ru": {
+        "title": "Размер",
+        "text": "Свет — это Pulse логотипа (см. [Бренд](#/Foundations/Brand)). По умолчанию он равен 2em, поэтому его размер следует за окружающим текстом."
+      },
+      "zh": {
+        "title": "尺寸",
+        "text": "这道光就是 logo 的 Pulse（参见[品牌](#/Foundations/Brand)）。它默认为 2em，因此会随周围文字的大小而变化。"
+      },
+      "pt": {
+        "title": "Tamanho",
+        "text": "A luz é o Pulse do logotipo (veja [Marca](#/Foundations/Brand)). Tem 2em por padrão, então acompanha o tamanho do texto ao redor."
+      }
+    },
+    "With a Label": {
+      "en": "With `showLabel` the label shows beside it. Name what is loading where it helps: \"Loading photos\" says more than \"Loading\".",
+      "ja": {
+        "title": "ラベル付き",
+        "text": "`showLabel` を指定すると、ラベルが横に表示されます。役に立つ場面では、何を読み込んでいるのかを示してください。「Loading photos」は「Loading」より多くを伝えます。"
+      },
+      "tr": {
+        "title": "Etiketle",
+        "text": "`showLabel` ile etiket yanında görünür. Yararlı olduğu yerde neyin yüklendiğini söyleyin: \"Loading photos\", \"Loading\"den daha çok şey anlatır."
+      },
+      "ru": {
+        "title": "С подписью",
+        "text": "С `showLabel` подпись показывается рядом. Называйте то, что загружается, там, где это помогает: «Loading photos» говорит больше, чем «Loading»."
+      },
+      "zh": {
+        "title": "带标签",
+        "text": "使用 `showLabel` 时，标签会显示在它旁边。在有帮助的地方，请说明正在加载什么：“Loading photos”比“Loading”传达得更多。"
+      },
+      "pt": {
+        "title": "Com um Rótulo",
+        "text": "Com `showLabel`, o rótulo aparece ao lado. Diga o que está carregando onde isso ajudar: \"Loading photos\" diz mais do que \"Loading\"."
+      }
+    }
+  }
+}

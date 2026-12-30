@@ -1,0 +1,119 @@
+{
+  "description": {
+    "en": "One choice of a few, when each reads as a sentence: a real radio button, drawn as a card. The whole card is its `<label>`, so a click anywhere chooses it; cards with the same name are one group, so Tab enters the group once and the arrow keys move the choice. Chosen is never color alone: the radio's own state, the ticked disc, and the fill (or the edge). A compact card has no disc: chosen, it turns solid accent-fill (3:1 or more against an unchosen card, as roles.json checks accent-fill on bg), with a ring inside its edge. Any other prop goes on the `<input>`.",
+    "ja": {
+      "lede": "少数の中から 1 つを選ぶ選択肢で、それぞれが文として読める場合に使います。本物のラジオボタンを、カードとして描いたものです。",
+      "rest": "カード全体がその `<label>` なので、どこをクリックしても選べます。同じ name を持つカードは 1 つのグループになり、Tab でグループに一度だけ入り、矢印キーで選択を移します。選択状態は色だけでは示しません。ラジオ自身の状態、チェックの入った円、そして塗り（または枠線）で示します。compact のカードには円がありません。選ばれると accent-fill のベタ塗りになり（選ばれていないカードに対して 3:1 以上。roles.json が bg 上の accent-fill を確認しています）、枠線の内側にリングが付きます。そのほかの prop は `<input>` に渡されます。"
+    },
+    "tr": {
+      "lede": "Her biri bir cümle gibi okunduğunda, birkaç seçenekten biri: kart olarak çizilmiş gerçek bir radyo düğmesi.",
+      "rest": "Kartın tamamı onun `<label>` öğesidir, yani herhangi bir yerine tıklamak onu seçer; aynı name değerine sahip kartlar tek bir gruptur, yani Tab gruba bir kez girer ve ok tuşları seçimi taşır. Seçili olmak asla yalnızca renkle gösterilmez: radyonun kendi durumu, işaretli disk ve dolgu (ya da kenar). Compact bir kartın diski yoktur: seçildiğinde düz accent-fill olur (seçilmemiş bir karta karşı 3:1 ya da daha fazla; roles.json accent-fill'i bg üzerinde böyle denetler) ve kenarının içinde bir halka taşır. Diğer bütün prop'lar `<input>` öğesine gider."
+    },
+    "ru": {
+      "lede": "Один вариант из нескольких, когда каждый читается как предложение: настоящая радиокнопка, нарисованная как карточка.",
+      "rest": "Вся карточка — это её `<label>`, поэтому щелчок в любом месте выбирает её; карточки с одним и тем же name образуют одну группу, так что Tab входит в группу один раз, а клавиши со стрелками перемещают выбор. Выбор никогда не показан одним лишь цветом: это собственное состояние радиокнопки, отмеченный кружок и заливка (или край). У карточки compact кружка нет: выбранная, она становится сплошной accent-fill (3:1 или больше относительно невыбранной карточки — так roles.json проверяет accent-fill на bg), с кольцом внутри края. Любой другой prop передаётся на `<input>`."
+    },
+    "zh": {
+      "lede": "少数几项中的一个选择，适用于每一项读起来都像一句话的情况：一个真正的单选按钮，绘制成卡片。",
+      "rest": "整张卡片就是它的 `<label>`，因此点击任何位置都会选中它；name 相同的卡片是一个组，因此 Tab 只进入该组一次，方向键移动选择。选中状态绝不只靠颜色表示：还有单选按钮自身的状态、打勾的圆点，以及填充（或边缘）。compact 卡片没有圆点：选中时，它变为实心的 accent-fill（与未选中的卡片相比达到 3:1 或更高，roles.json 正是这样检查 bg 上的 accent-fill 的），边缘内侧有一圈环。其他任何 prop 都会传给 `<input>`。"
+    },
+    "pt": {
+      "lede": "Uma escolha entre poucas, quando cada uma se lê como uma frase: um botão de rádio de verdade, desenhado como um cartão.",
+      "rest": "O cartão inteiro é o seu `<label>`, então um clique em qualquer lugar o escolhe; cartões com o mesmo name formam um grupo, então Tab entra no grupo uma vez e as teclas de seta movem a escolha. O estado escolhido nunca é só cor: o estado do próprio rádio, o disco marcado e o preenchimento (ou a borda). Um cartão compact não tem disco: escolhido, ele fica em accent-fill sólido (3:1 ou mais em relação a um cartão não escolhido, como o roles.json verifica accent-fill sobre bg), com um anel dentro da borda. Qualquer outra prop vai para o `<input>`."
+    }
+  },
+  "sections": {
+    "One Choice of a Few": {
+      "en": "One choice of a few, when each reads as a sentence. A real radio button, drawn as a card: the whole card is the target, cards with the same `name` are one group (Tab enters it once, the arrow keys move the choice), and chosen is never color alone: the radio's own state, the ticked disc, and the fill. A compact card has no disc: chosen, it turns solid, 3:1 or more against an unchosen card, with a ring inside its edge. For short words (\"Day\", \"Week\") use a [ButtonGroup](#/Components/ButtonGroup); for a long list, a [Select](#/Components/Select).",
+      "ja": {
+        "title": "少数の中から 1 つを選ぶ",
+        "text": "少数の中から 1 つを選ぶ選択肢で、それぞれが文として読める場合に使います。本物のラジオボタンを、カードとして描いたものです。カード全体がターゲットで、同じ `name` を持つカードは 1 つのグループになり（Tab で一度だけ入り、矢印キーで選択を移します）、選択状態は色だけでは示しません。ラジオ自身の状態、チェックの入った円、そして塗りで示します。compact のカードには円がありません。選ばれるとベタ塗りになり、選ばれていないカードに対して 3:1 以上で、枠線の内側にリングが付きます。短い言葉（「Day」「Week」）には [ButtonGroup](#/Components/ButtonGroup) を、長いリストには [Select](#/Components/Select) を使ってください。"
+      },
+      "tr": {
+        "title": "Birkaç Seçenekten Biri",
+        "text": "Her biri bir cümle gibi okunduğunda, birkaç seçenekten biri. Kart olarak çizilmiş gerçek bir radyo düğmesi: kartın tamamı hedeftir, aynı `name` değerine sahip kartlar tek bir gruptur (Tab gruba bir kez girer, ok tuşları seçimi taşır) ve seçili olmak asla yalnızca renkle gösterilmez: radyonun kendi durumu, işaretli disk ve dolgu. Compact bir kartın diski yoktur: seçildiğinde düz renge döner, seçilmemiş bir karta karşı 3:1 ya da daha fazla, kenarının içinde bir halkayla. Kısa sözcükler için (\"Day\", \"Week\") bir [ButtonGroup](#/Components/ButtonGroup), uzun bir liste için bir [Select](#/Components/Select) kullanın."
+      },
+      "ru": {
+        "title": "Один вариант из нескольких",
+        "text": "Один вариант из нескольких, когда каждый читается как предложение. Настоящая радиокнопка, нарисованная как карточка: вся карточка — область нажатия, карточки с одним и тем же `name` образуют одну группу (Tab входит в неё один раз, клавиши со стрелками перемещают выбор), а выбор никогда не показан одним лишь цветом: это собственное состояние радиокнопки, отмеченный кружок и заливка. У карточки compact кружка нет: выбранная, она становится сплошной, 3:1 или больше относительно невыбранной карточки, с кольцом внутри края. Для коротких слов («Day», «Week») используйте [ButtonGroup](#/Components/ButtonGroup); для длинного списка — [Select](#/Components/Select)."
+      },
+      "zh": {
+        "title": "少数几项中选一项",
+        "text": "少数几项中的一个选择，适用于每一项读起来都像一句话的情况。一个真正的单选按钮，绘制成卡片：整张卡片都是目标区域，`name` 相同的卡片是一个组（Tab 只进入一次，方向键移动选择），选中状态绝不只靠颜色表示：还有单选按钮自身的状态、打勾的圆点，以及填充。compact 卡片没有圆点：选中时，它变为实心，与未选中的卡片相比达到 3:1 或更高，边缘内侧有一圈环。简短的词（“Day”“Week”）请使用 [ButtonGroup](#/Components/ButtonGroup)；较长的列表请使用 [Select](#/Components/Select)。"
+      },
+      "pt": {
+        "title": "Uma Escolha entre Poucas",
+        "text": "Uma escolha entre poucas, quando cada uma se lê como uma frase. Um botão de rádio de verdade, desenhado como um cartão: o cartão inteiro é o alvo, cartões com o mesmo `name` formam um grupo (Tab entra nele uma vez, as teclas de seta movem a escolha), e o estado escolhido nunca é só cor: o estado do próprio rádio, o disco marcado e o preenchimento. Um cartão compact não tem disco: escolhido, ele fica sólido, 3:1 ou mais em relação a um cartão não escolhido, com um anel dentro da borda. Para palavras curtas (\"Day\", \"Week\"), use um [ButtonGroup](#/Components/ButtonGroup); para uma lista longa, um [Select](#/Components/Select)."
+      }
+    },
+    "Compact": {
+      "en": "Two or three across, for a title of about three words: centred, the icon on the title's line, no disc. Chosen, it is drawn edge, gap, fill.",
+      "ja": {
+        "title": "コンパクト",
+        "text": "横に 2 つか 3 つ並べる、3 語ほどのタイトル向けです。中央ぞろえで、アイコンはタイトルと同じ行にあり、円はありません。選ばれると、枠線、すき間、塗りの順に描かれます。"
+      },
+      "tr": {
+        "title": "Kompakt",
+        "text": "Yan yana iki ya da üç tane, yaklaşık üç sözcüklük bir başlık için: ortalanmış, simge başlığın satırında, disk yok. Seçildiğinde kenar, boşluk, dolgu olarak çizilir."
+      },
+      "ru": {
+        "title": "Компактная",
+        "text": "Две или три в ряд, для заголовка примерно из трёх слов: по центру, значок на строке заголовка, без кружка. Выбранная, она рисуется так: край, зазор, заливка."
+      },
+      "zh": {
+        "title": "紧凑",
+        "text": "一行放两到三个，适合大约三个词的标题：居中，图标与标题同行，没有圆点。选中时，它依次绘制为边缘、间隙、填充。"
+      },
+      "pt": {
+        "title": "Compacto",
+        "text": "Dois ou três lado a lado, para um título de cerca de três palavras: centralizado, o ícone na linha do título, sem disco. Escolhido, ele é desenhado como borda, espaço, preenchimento."
+      }
+    },
+    "A Choice Inside a Choice": {
+      "en": "`emphasis=\"outline\"` for the question inside a chosen answer: two filled cards, one in the other, give a refinement the weight of the decision around it. Shown but not choosable: `disabled`.",
+      "ja": {
+        "title": "選択肢の中の選択肢",
+        "text": "`emphasis=\"outline\"` は、選ばれた答えの中にある質問のためのものです。塗りのカードを 2 つ重ねると、補足的な選択に、それを囲む決定と同じ重みを与えてしまいます。表示はするが選べないようにするには `disabled` を使います。"
+      },
+      "tr": {
+        "title": "Bir Seçimin İçindeki Seçim",
+        "text": "`emphasis=\"outline\"`, seçilmiş bir yanıtın içindeki soru içindir: iç içe iki dolu kart, bir ayrıntıya çevresindeki kararın ağırlığını verir. Gösterilen ama seçilemeyen: `disabled`."
+      },
+      "ru": {
+        "title": "Выбор внутри выбора",
+        "text": "`emphasis=\"outline\"` — для вопроса внутри выбранного ответа: две залитые карточки, одна в другой, придают уточнению вес решения, которое его окружает. Показана, но недоступна для выбора: `disabled`."
+      },
+      "zh": {
+        "title": "选择中的选择",
+        "text": "`emphasis=\"outline\"` 用于已选答案内部的问题：两张填充的卡片一张套一张，会让一个细化选项拥有与它外层的决定同样的分量。只显示但不可选择：用 `disabled`。"
+      },
+      "pt": {
+        "title": "Uma Escolha Dentro de uma Escolha",
+        "text": "`emphasis=\"outline\"` para a pergunta dentro de uma resposta escolhida: dois cartões preenchidos, um dentro do outro, dão a um refinamento o peso da decisão em volta dele. Mostrado, mas não selecionável: `disabled`."
+      }
+    },
+    "With a Picture": {
+      "en": "`media` puts a small picture before the words (above them when compact): a [ThemeSwatch](#/Components/ThemeSwatch) for a theme, an [Avatar](#/Components/Avatar) for a person. The title still says what it is, so the picture is hidden from screen readers. For a theme, `emphasis=\"outline\"` keeps the card's own ground around the swatch, so its colors read true; the whole pattern is Patterns › [Choose a Theme](#/Patterns/Choose%20a%20theme).",
+      "ja": {
+        "title": "画像付き",
+        "text": "`media` は文字の前に小さな画像を置きます（compact のときは文字の上）。テーマには [ThemeSwatch](#/Components/ThemeSwatch)、人には [Avatar](#/Components/Avatar) を使います。それが何であるかはタイトルが伝えるので、画像はスクリーンリーダーから隠されます。テーマの場合、`emphasis=\"outline\"` にすると見本の周りにカード自身の地の色が残るので、見本の色が正しく見えます。パターン全体は、パターン › [テーマを選ぶ](#/Patterns/Choose%20a%20theme)にあります。"
+      },
+      "tr": {
+        "title": "Resimle",
+        "text": "`media` yazıdan önce küçük bir resim koyar (compact olduğunda yazının üstüne): bir tema için bir [ThemeSwatch](#/Components/ThemeSwatch), bir kişi için bir [Avatar](#/Components/Avatar). Ne olduğunu yine başlık söyler, bu yüzden resim ekran okuyuculardan gizlenir. Bir tema için `emphasis=\"outline\"` renk örneğinin çevresinde kartın kendi zeminini korur, böylece renkleri doğru okunur; kalıbın tamamı Kalıplar › [Tema Seçimi](#/Patterns/Choose%20a%20theme) sayfasındadır."
+      },
+      "ru": {
+        "title": "С картинкой",
+        "text": "`media` ставит небольшую картинку перед текстом (над ним, если карточка compact): [ThemeSwatch](#/Components/ThemeSwatch) для темы, [Avatar](#/Components/Avatar) для человека. Что это такое, по-прежнему говорит заголовок, поэтому картинка скрыта от программ чтения с экрана. Для темы `emphasis=\"outline\"` сохраняет вокруг образца собственный фон карточки, поэтому его цвета читаются верно; весь паттерн — Паттерны › [Выбор темы](#/Patterns/Choose%20a%20theme)."
+      },
+      "zh": {
+        "title": "带图片",
+        "text": "`media` 在文字前放一张小图片（compact 时放在文字上方）：主题用 [ThemeSwatch](#/Components/ThemeSwatch)，人用 [Avatar](#/Components/Avatar)。标题仍然会说明它是什么，因此图片对屏幕阅读器隐藏。对于主题，`emphasis=\"outline\"` 会在色样周围保留卡片自身的底色，使色样的颜色如实呈现；完整的模式见 模式 › [选择主题](#/Patterns/Choose%20a%20theme)。"
+      },
+      "pt": {
+        "title": "Com uma Imagem",
+        "text": "`media` coloca uma imagem pequena antes do texto (acima dele quando compact): um [ThemeSwatch](#/Components/ThemeSwatch) para um tema, um [Avatar](#/Components/Avatar) para uma pessoa. O título continua dizendo o que é, então a imagem fica oculta dos leitores de tela. Para um tema, `emphasis=\"outline\"` mantém o fundo do próprio cartão ao redor da amostra, de modo que as cores dela são lidas corretamente; o padrão completo está em Padrões › [Escolher um Tema](#/Patterns/Choose%20a%20theme)."
+      }
+    }
+  }
+}

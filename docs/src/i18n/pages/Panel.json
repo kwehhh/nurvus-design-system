@@ -1,0 +1,234 @@
+{
+  "description": {
+    "en": "A card: the theme's surface (white with variant=\"outline\", fading from top to foot with variant=\"gradient\"), a hairline border and 12px corners, with an optional title and a caption footer. Use it to group related content. A subtitle under the title and actions beside it make a header row; titleLevel sets its heading. `fill` gives it the app's colour and `onPress` makes the whole card a thing to press, its own controls still working inside it.",
+    "ja": {
+      "lede": "カードです。テーマのサーフェス（variant=\"outline\" では白、variant=\"gradient\" では上から下へのグラデーション）に、極細の枠線と 12px の角丸を持ち、任意でタイトルとキャプションのフッターが付きます。",
+      "rest": "関連する内容をまとめるのに使います。タイトルの下のサブタイトルと横のアクションで、ヘッダー行になります。titleLevel でその見出しレベルを決めます。`fill` はカードをアプリの色にし、`onPress` はカード全体を押せるものにします。その中のコントロールはそのまま動作します。"
+    },
+    "tr": {
+      "lede": "Bir kart: temanın yüzeyi (variant=\"outline\" ile beyaz, variant=\"gradient\" ile üstten alta doğru geçişli), ince bir kenarlık ve 12px köşeler; isteğe bağlı bir başlık ve alt bilgi olarak bir alt yazıyla.",
+      "rest": "İlgili içeriği gruplamak için kullanın. Başlığın altındaki bir alt başlık ve yanındaki eylemler bir başlık satırı oluşturur; titleLevel başlığın düzeyini belirler. `fill` ona uygulamanın rengini verir, `onPress` de bütün kartı basılacak bir şey yapar; içindeki kendi denetimleri çalışmaya devam eder."
+    },
+    "ru": {
+      "lede": "Карточка: поверхность темы (белая при variant=\"outline\", с переходом сверху вниз при variant=\"gradient\"), волосяная рамка и скругление 12px, с необязательными заголовком и подписью в подвале.",
+      "rest": "Используйте её, чтобы группировать связанное содержимое. Подзаголовок под заголовком и действия рядом с ним образуют строку шапки; titleLevel задаёт уровень её заголовка. `fill` придаёт ей цвет приложения, а `onPress` делает всю карточку нажимаемой, при этом её собственные элементы управления внутри продолжают работать."
+    },
+    "zh": {
+      "lede": "一张卡片：主题的表面色（variant=\"outline\" 时为白色，variant=\"gradient\" 时从顶部向底部渐变）、一条细线边框和 12px 圆角，可选标题和说明文字页脚。",
+      "rest": "用它来归组相关内容。标题下方的副标题和旁边的操作构成一个标题行；titleLevel 设置它的标题级别。`fill` 赋予它应用的颜色，`onPress` 让整张卡片成为可按下的对象，而卡片内自己的控件仍然照常工作。"
+    },
+    "pt": {
+      "lede": "Um cartão: a superfície do tema (branca com variant=\"outline\", esmaecendo do topo à base com variant=\"gradient\"), uma borda finíssima e cantos de 12px, com um título opcional e um rodapé de legenda.",
+      "rest": "Use-o para agrupar conteúdo relacionado. Um subtítulo abaixo do título e ações ao lado dele formam uma linha de cabeçalho; titleLevel define o nível do título. `fill` dá a ele a cor do app e `onPress` torna o cartão inteiro algo que se pressiona, com seus próprios controles ainda funcionando dentro dele."
+    }
+  },
+  "sections": {
+    "Title and Caption": {
+      "en": "Give it a `title`, a `caption` footer, or both.",
+      "ja": {
+        "title": "タイトルとキャプション",
+        "text": "`title`、フッターの `caption`、またはその両方を指定します。"
+      },
+      "tr": {
+        "title": "Başlık ve Alt Yazı",
+        "text": "Ona bir `title`, alt bilgi olarak bir `caption` ya da ikisini birden verin."
+      },
+      "ru": {
+        "title": "Заголовок и подпись",
+        "text": "Задайте `title`, подпись в подвале `caption` или и то и другое."
+      },
+      "zh": {
+        "title": "标题与说明",
+        "text": "给它一个 `title`、一个 `caption` 页脚，或两者都给。"
+      },
+      "pt": {
+        "title": "Título e Legenda",
+        "text": "Dê a ele um `title`, um rodapé `caption` ou ambos."
+      }
+    },
+    "A Subtitle and Actions": {
+      "en": "For cards that say their period under the title and hold a toggle beside it. `subtitle` is a line under the title in muted caption type; `actions` sit at the right of the title and wrap under it when there is no room. `titleLevel` sets the title's heading (`h2` to `h6`; `h3` if you leave it out) so a page's headings go in order: here the cards are the page's sections, so `h2`.",
+      "ja": {
+        "title": "サブタイトルとアクション",
+        "text": "タイトルの下に期間を示し、その横にトグルを持つカードのためのものです。`subtitle` はタイトルの下の 1 行で、控えめな色のキャプション書体です。`actions` はタイトルの右に置かれ、余地がないときはタイトルの下に折り返されます。`titleLevel` はタイトルの見出しレベルを決めます（`h2` から `h6`。指定しない場合は `h3`）。これでページの見出しが順番に並びます。ここではカードがページのセクションなので、`h2` です。"
+      },
+      "tr": {
+        "title": "Alt Başlık ve Eylemler",
+        "text": "Başlığın altında dönemini söyleyen ve yanında bir geçiş düğmesi taşıyan kartlar içindir. `subtitle`, başlığın altında soluk alt yazı biçiminde bir satırdır; `actions` başlığın sağında durur ve yer kalmadığında altına geçer. `titleLevel` başlığın düzeyini belirler (`h2` ile `h6` arası; verilmezse `h3`), böylece sayfanın başlıkları sırayla gider: burada kartlar sayfanın bölümleridir, bu yüzden `h2`."
+      },
+      "ru": {
+        "title": "Подзаголовок и действия",
+        "text": "Для карточек, которые под заголовком указывают свой период, а рядом с ним держат переключатель. `subtitle` — строка под заголовком приглушённым шрифтом подписи; `actions` располагаются справа от заголовка и переносятся под него, когда места нет. `titleLevel` задаёт уровень заголовка (от `h2` до `h6`; `h3`, если не указывать), чтобы заголовки страницы шли по порядку: здесь карточки — разделы страницы, поэтому `h2`."
+      },
+      "zh": {
+        "title": "副标题与操作",
+        "text": "用于在标题下方注明时段、并在标题旁放一个切换控件的卡片。`subtitle` 是标题下方的一行，使用弱化的说明文字样式；`actions` 位于标题右侧，空间不够时换到标题下方。`titleLevel` 设置标题的级别（`h2` 到 `h6`；省略时为 `h3`），让页面的标题按顺序排列：这里的卡片是页面的各个分区，所以用 `h2`。"
+      },
+      "pt": {
+        "title": "Um Subtítulo e Ações",
+        "text": "Para cartões que informam seu período abaixo do título e trazem um alternador ao lado dele. `subtitle` é uma linha abaixo do título em tipo de legenda esmaecido; `actions` ficam à direita do título e quebram para baixo dele quando não há espaço. `titleLevel` define o nível do título (`h2` a `h6`; `h3` se você o omitir) para que os títulos de uma página sigam em ordem: aqui os cartões são as seções da página, portanto `h2`."
+      }
+    },
+    "No Padding": {
+      "en": "With `padding=\"none\"`, content runs to the edges, for an image or a table.\n\n**On a phone a card is 8 in.** `padding` is 16 (`medium`, the default) or 12 (`small`) from 640 wide up; under 640 both are 8, and a caption's sides too. A card sits in a page that keeps 8 at its sides on a phone, and 16 inside every card as well would take 48 of a 390 screen from the words; 8 and 8 take 32. What the card holds keeps its own sizes, and what a finger presses is still 44 ([Spacing → On a Phone](#/Foundations/Spacing)). `@nurvus/native`'s Panel does the same from the window's width.",
+      "ja": {
+        "title": "パディングなし",
+        "text": "`padding=\"none\"` では、内容が端まで広がります。画像や表のためのものです。\n\n**スマートフォンでは、カードの内側の余白は 8 です**。`padding` は幅 640 以上で 16（`medium`、既定）または 12（`small`）です。640 未満ではどちらも 8 で、キャプションの左右も同じです。カードは、スマートフォンで左右に 8 を保つページの中に置かれます。そのうえすべてのカードの内側に 16 を取ると、390 の画面のうち 48 を文字から奪うことになります。8 と 8 なら 32 です。カードの中身は自分のサイズを保ち、指で押すものは 44 のままです（[スペーシング → スマートフォンで](#/Foundations/Spacing)）。`@nurvus/native` の Panel も、ウィンドウの幅をもとに同じことをします。"
+      },
+      "tr": {
+        "title": "İç Boşluksuz",
+        "text": "`padding=\"none\"` ile içerik kenarlara kadar uzanır; bir resim ya da tablo içindir.\n\n**Telefonda bir kartın iç boşluğu 8'dir.** `padding`, 640 genişlikten itibaren 16 (`medium`, varsayılan) ya da 12'dir (`small`); 640'ın altında ikisi de 8 olur, alt yazının yanları da. Kart, telefonda yanlarında 8 bırakan bir sayfanın içinde durur; her kartın içinde ayrıca 16 olsaydı 390'lık bir ekranın 48'i yazıdan alınırdı; 8 ve 8 ise 32 alır. Kartın içindekiler kendi boyutlarını korur, parmağın bastığı şey de yine 44'tür ([Boşluklar → Telefonda](#/Foundations/Spacing)). `@nurvus/native`'in Panel'i aynısını pencerenin genişliğine göre yapar."
+      },
+      "ru": {
+        "title": "Без отступов",
+        "text": "При `padding=\"none\"` содержимое доходит до краёв — для изображения или таблицы.\n\n**На телефоне отступ в карточке — 8.** `padding` равен 16 (`medium`, по умолчанию) или 12 (`small`) при ширине от 640; меньше 640 оба равны 8, как и боковые отступы подписи. Карточка стоит на странице, которая на телефоне держит по 8 по бокам, и ещё по 16 внутри каждой карточки отняли бы у текста 48 из 390 экрана; 8 и 8 отнимают 32. То, что лежит в карточке, сохраняет свои размеры, а то, на что нажимает палец, по-прежнему 44 ([Отступы → На телефоне](#/Foundations/Spacing)). Panel из `@nurvus/native` делает то же самое, исходя из ширины окна."
+      },
+      "zh": {
+        "title": "无内边距",
+        "text": "使用 `padding=\"none\"` 时，内容延伸到边缘，适合图片或表格。\n\n**在手机上，卡片的内边距是 8**。宽度在 640 及以上时，`padding` 为 16（`medium`，默认）或 12（`small`）；小于 640 时两者都是 8，说明文字的两侧也是如此。卡片所在的页面在手机上两侧保留 8，如果每张卡片内部再留 16，就会从 390 的屏幕上占去文字 48 的宽度；8 加 8 只占 32。卡片里的内容保持自己的尺寸，手指按的对象仍然是 44（[间距 → 在手机上](#/Foundations/Spacing)）。`@nurvus/native` 的 Panel 根据窗口宽度做同样的事。"
+      },
+      "pt": {
+        "title": "Sem Espaçamento Interno",
+        "text": "Com `padding=\"none\"`, o conteúdo vai até as bordas, para uma imagem ou uma tabela.\n\n**Em um celular, o espaçamento interno de um cartão é 8.** `padding` é 16 (`medium`, o padrão) ou 12 (`small`) a partir de 640 de largura; abaixo de 640 ambos são 8, e as laterais de uma legenda também. Um cartão fica em uma página que mantém 8 nas laterais em um celular, e mais 16 dentro de cada cartão tirariam do texto 48 de uma tela de 390; 8 e 8 tiram 32. O que o cartão contém mantém seus próprios tamanhos, e o que um dedo pressiona continua tendo 44 ([Espaçamento → Em um Celular](#/Foundations/Spacing)). O Panel do `@nurvus/native` faz o mesmo a partir da largura da janela."
+      }
+    },
+    "Outline": {
+      "en": "`variant=\"outline\"` makes the panel white with a hairline in a light theme, and the raised card in a dark one (`--nv-raised`), as Button's `outline`. Use it on a tinted page (`--nv-bg-alt`), where the grey panel would melt into the page, and for panels that hold grey parts (a `secondary` button, a SegmentedControl), which would otherwise sit grey on grey. Keep one fill on a screen: every panel outline, or none. A bevelled theme keeps its window face.",
+      "ja": {
+        "title": "アウトライン",
+        "text": "`variant=\"outline\"` にすると、パネルはライトテーマでは白地に極細の線、ダークテーマでは浮き上がったカード（`--nv-raised`）になります。Button の `outline` と同じです。色の付いたページ（`--nv-bg-alt`）ではグレーのパネルがページに溶け込んでしまうので、そこで使います。また、グレーの部品（`secondary` のボタン、SegmentedControl）を持つパネルにも使います。そうしないとグレーの上にグレーが重なります。1 つの画面では塗りを 1 種類にそろえてください。すべてのパネルを outline にするか、どれも outline にしないかです。ベベルのあるテーマでは、ウィンドウの面がそのまま保たれます。"
+      },
+      "tr": {
+        "title": "Çerçeveli",
+        "text": "`variant=\"outline\"`, açık temada paneli ince çizgili beyaz, koyu temada ise yükseltilmiş kart (`--nv-raised`) yapar; Button'ın `outline` görünümü gibi. Gri panelin sayfaya karışacağı renkli bir sayfada (`--nv-bg-alt`) ve gri parçalar (`secondary` bir düğme, bir SegmentedControl) taşıyan panellerde kullanın; yoksa bunlar gri üstünde gri dururdu. Bir ekranda tek bir dolgu kullanın: ya her panel outline ya da hiçbiri. Eğimli kenarlı bir tema pencere yüzünü korur."
+      },
+      "ru": {
+        "title": "С контуром",
+        "text": "`variant=\"outline\"` делает панель белой с волосяной линией в светлой теме и приподнятой карточкой в тёмной (`--nv-raised`), как `outline` у Button. Используйте его на тонированной странице (`--nv-bg-alt`), где серая панель слилась бы со страницей, и для панелей с серыми элементами (кнопка `secondary`, SegmentedControl), которые иначе оказались бы серыми на сером. Держите на экране одну заливку: либо все панели outline, либо ни одной. Тема с фасками сохраняет свою оконную поверхность."
+      },
+      "zh": {
+        "title": "描边",
+        "text": "`variant=\"outline\"` 让面板在浅色主题下为白底加细线，在深色主题下为抬升的卡片（`--nv-raised`），与 Button 的 `outline` 相同。在带底色的页面（`--nv-bg-alt`）上使用它，因为灰色面板在那里会融进页面；也用于内含灰色部件（`secondary` 按钮、SegmentedControl）的面板，否则它们会灰上叠灰。一个屏幕上只用一种填充：要么所有面板都用 outline，要么都不用。带斜面的主题保留自己的窗口表面。"
+      },
+      "pt": {
+        "title": "Contorno",
+        "text": "`variant=\"outline\"` deixa o painel branco com um fio em um tema claro, e como o cartão elevado em um tema escuro (`--nv-raised`), como o `outline` do Button. Use-o em uma página tingida (`--nv-bg-alt`), onde o painel cinza se fundiria com a página, e em painéis que contêm peças cinza (um botão `secondary`, um SegmentedControl), que de outro modo ficariam cinza sobre cinza. Mantenha um único preenchimento em uma tela: todos os painéis outline, ou nenhum. Um tema com bisel mantém sua face de janela."
+      }
+    },
+    "Gradient": {
+      "en": "`variant=\"gradient\"` fades the card from its top to its foot: from `--nv-raised` to `--nv-shade`, the lighter and the darker of the page and the card. So white down to the grey card in a light theme, and the card down to the page in a dark one. Use it for a page of figures and charts (a stats page), where a row of flat cards reads as one grey band. The words read at every point: text is checked on both ends. Keep one fill on a screen: every panel gradient, or none. A `fill` wins over it, and a bevelled theme keeps its window face.",
+      "ja": {
+        "title": "グラデーション",
+        "text": "`variant=\"gradient\"` は、カードを上から下へのグラデーションにします。`--nv-raised` から `--nv-shade` へ、つまりページとカードのうち明るい方から暗い方へです。ライトテーマでは白からグレーのカードへ、ダークテーマではカードからページへとなります。数値やチャートのページ（統計ページ）で使います。そこでは平らなカードの並びが 1 本のグレーの帯に見えてしまいます。文字はどの位置でも読めます。テキストは両端で確認されています。1 つの画面では塗りを 1 種類にそろえてください。すべてのパネルを gradient にするか、どれも gradient にしないかです。`fill` はこれより優先され、ベベルのあるテーマではウィンドウの面がそのまま保たれます。"
+      },
+      "tr": {
+        "title": "Geçişli",
+        "text": "`variant=\"gradient\"` kartı üstünden altına doğru geçişli yapar: `--nv-raised` renginden `--nv-shade` rengine, yani sayfa ile karttan açık olandan koyu olana. Böylece açık temada beyazdan gri karta, koyu temada karttan sayfaya iner. Düz kartlardan oluşan bir sıranın tek bir gri bant gibi okunduğu, rakam ve grafiklerle dolu bir sayfada (bir istatistik sayfası) kullanın. Yazı her noktada okunur: metin iki uçta da denetlenir. Bir ekranda tek bir dolgu kullanın: ya her panel gradient ya da hiçbiri. Bir `fill` ona üstün gelir; eğimli kenarlı bir tema da pencere yüzünü korur."
+      },
+      "ru": {
+        "title": "Градиент",
+        "text": "`variant=\"gradient\"` плавно меняет цвет карточки сверху вниз: от `--nv-raised` к `--nv-shade`, от более светлого к более тёмному из цветов страницы и карточки. То есть от белого к серой карточке в светлой теме и от карточки к странице в тёмной. Используйте его для страницы с цифрами и графиками (страница статистики), где ряд плоских карточек читается как одна серая полоса. Текст читается в любой точке: он проверен на обоих концах. Держите на экране одну заливку: либо все панели gradient, либо ни одной. `fill` имеет над ним приоритет, а тема с фасками сохраняет свою оконную поверхность."
+      },
+      "zh": {
+        "title": "渐变",
+        "text": "`variant=\"gradient\"` 让卡片从顶部向底部渐变：从 `--nv-raised` 到 `--nv-shade`，也就是页面与卡片两者中较浅的颜色到较深的颜色。因此在浅色主题下是从白色渐变到灰色卡片，在深色主题下是从卡片渐变到页面。用于满是数字和图表的页面（统计页），在那里一排平面卡片看起来会像一条灰色带。文字在每一处都清晰可读：文本在两端都经过检查。一个屏幕上只用一种填充：要么所有面板都用 gradient，要么都不用。`fill` 优先于它，带斜面的主题保留自己的窗口表面。"
+      },
+      "pt": {
+        "title": "Gradiente",
+        "text": "`variant=\"gradient\"` esmaece o cartão do topo à base: de `--nv-raised` a `--nv-shade`, a mais clara e a mais escura entre as cores da página e do cartão. Ou seja, do branco até o cartão cinza em um tema claro, e do cartão até a página em um tema escuro. Use-o em uma página de números e gráficos (uma página de estatísticas), onde uma fileira de cartões lisos parece uma única faixa cinza. O texto é legível em todos os pontos: ele é verificado nas duas extremidades. Mantenha um único preenchimento em uma tela: todos os painéis gradient, ou nenhum. Um `fill` prevalece sobre ele, e um tema com bisel mantém sua face de janela."
+      }
+    },
+    "A Status Card": {
+      "en": "Where something stands, and what to do about it, on one card. Top to bottom:\n\n1. **The top line**: a [Tag](#/Components/Tag) with the state in a word (Waiting, Approved, Commented), then the headline in `semibold`, saying it with the person in it (\"Waiting for Dana Lee\"). At the right, at most one quiet action for the whole card: a `ghost` (accent for an add, + Add Another Approver). On a narrow screen the line becomes a column, the action under the headline.\n2. **The body**: what happened and what happens next, in a muted sentence or two, or a row for each person or thing it holds.\n3. **The buttons**, last: the one `primary` for the next thing to do, then a `secondary` beside it.\n\nAn action on one row sits on that row, at its right (Remove Approver, a red `ghost`), never in the top line. One `primary` on the card; when every row has the same next step, none of them is primary.",
+      "ja": {
+        "title": "ステータスカード",
+        "text": "何がどの状態にあり、それに対して何をするかを 1 枚のカードにまとめます。上から下へ、次のとおりです。\n\n1. **最上行**：状態を一語で示す [Tag](#/Components/Tag)（Waiting、Approved、Commented）、続いて `semibold` の見出しで、人を入れて伝えます（「Waiting for Dana Lee」）。右側には、カード全体に対する控えめなアクションを多くても 1 つ置きます。`ghost` です（追加にはアクセント、+ Add Another Approver）。幅の狭い画面では、この行は縦並びになり、アクションは見出しの下に来ます。\n2. **本文**：何が起きたか、次に何が起きるかを、控えめな色の 1〜2 文で、またはカードが持つ人や物ごとの行で示します。\n3. **ボタン**は最後です。次にすることのための `primary` を 1 つ、その横に `secondary` を置きます。\n\n1 つの行に対するアクションはその行の右端に置き（Remove Approver、赤い `ghost`）、最上行には決して置きません。カードの `primary` は 1 つです。すべての行に同じ次の手順があるときは、どれも primary にしません。"
+      },
+      "tr": {
+        "title": "Durum Kartı",
+        "text": "Bir şeyin ne durumda olduğu ve bu konuda ne yapılacağı, tek bir kartta. Yukarıdan aşağıya:\n\n1. **Üst satır**: durumu tek sözcükle söyleyen bir [Tag](#/Components/Tag) (Waiting, Approved, Commented), ardından `semibold` ana cümle; içinde kişi geçecek şekilde söylenir (\"Waiting for Dana Lee\"). Sağda, kartın tümü için en çok bir sakin eylem: bir `ghost` (ekleme için vurgu renginde, + Add Another Approver). Dar bir ekranda satır bir sütuna dönüşür, eylem ana cümlenin altına geçer.\n2. **Gövde**: ne olduğu ve sırada ne olduğu, soluk bir iki cümleyle ya da içerdiği her kişi veya şey için bir satırla.\n3. **Düğmeler**, en sonda: sıradaki iş için tek `primary`, yanında bir `secondary`.\n\nTek bir satıra ait eylem o satırda, sağında durur (Remove Approver, kırmızı bir `ghost`), asla üst satırda değil. Kartta tek `primary` olur; her satırın sıradaki adımı aynıysa hiçbiri primary olmaz."
+      },
+      "ru": {
+        "title": "Карточка статуса",
+        "text": "В каком состоянии что-то находится и что с этим делать — на одной карточке. Сверху вниз:\n\n1. **Верхняя строка**: [Tag](#/Components/Tag) с состоянием в одном слове (Waiting, Approved, Commented), затем заголовок начертанием `semibold`, в котором назван человек («Waiting for Dana Lee»). Справа — не более одного неброского действия для всей карточки: `ghost` (акцентный для добавления, + Add Another Approver). На узком экране строка становится колонкой, действие — под заголовком.\n2. **Основная часть**: что произошло и что будет дальше — одним-двумя приглушёнными предложениями или строкой на каждого человека или предмет, который в ней есть.\n3. **Кнопки** — в конце: одна `primary` для следующего шага, рядом с ней `secondary`.\n\nДействие для одной строки находится в этой строке, справа (Remove Approver, красный `ghost`), и никогда — в верхней строке. На карточке одна `primary`; когда у каждой строки один и тот же следующий шаг, ни одна из кнопок не primary."
+      },
+      "zh": {
+        "title": "状态卡片",
+        "text": "某件事处于什么状态、该怎么处理，都放在一张卡片上。从上到下：\n\n1. **顶部一行**：一个用一个词说明状态的 [Tag](#/Components/Tag)（Waiting、Approved、Commented），然后是 `semibold` 的标题句，把人写进去（“Waiting for Dana Lee”）。右侧最多放一个针对整张卡片的低调操作：一个 `ghost`（添加类操作用强调色，+ Add Another Approver）。在窄屏上，这一行变成一列，操作排在标题句下方。\n2. **正文**：发生了什么、接下来会怎样，用一两句弱化的文字说明，或者为其中的每个人或每件事各列一行。\n3. **按钮**放在最后：一个用于下一步的 `primary`，旁边再放一个 `secondary`。\n\n针对某一行的操作放在那一行的右侧（Remove Approver，红色的 `ghost`），绝不放在顶部一行。卡片上只有一个 `primary`；当每一行的下一步都相同时，它们都不用 primary。"
+      },
+      "pt": {
+        "title": "Um Cartão de Status",
+        "text": "Em que pé algo está, e o que fazer a respeito, em um só cartão. De cima para baixo:\n\n1. **A linha do topo**: um [Tag](#/Components/Tag) com o estado em uma palavra (Waiting, Approved, Commented), depois a frase principal em `semibold`, dita com a pessoa nela (\"Waiting for Dana Lee\"). À direita, no máximo uma ação discreta para o cartão inteiro: um `ghost` (de destaque para uma adição, + Add Another Approver). Em uma tela estreita, a linha vira uma coluna, com a ação abaixo da frase principal.\n2. **O corpo**: o que aconteceu e o que acontece em seguida, em uma ou duas frases esmaecidas, ou em uma linha para cada pessoa ou coisa que ele contém.\n3. **Os botões**, por último: o único `primary` para a próxima coisa a fazer, depois um `secondary` ao lado.\n\nUma ação sobre uma linha fica nessa linha, à direita (Remove Approver, um `ghost` vermelho), nunca na linha do topo. Um único `primary` no cartão; quando todas as linhas têm o mesmo próximo passo, nenhuma delas é primary."
+      }
+    },
+    "A Card to Press": {
+      "en": "A note on WordMe.sh's board: the card is the note's colour (`fill`), and a press anywhere on it opens the note (`onPress`), while its own controls, the checklist's boxes and the pin, keep working on their own. The colours here are see-through, so they tint the page in every theme. `fill` takes any colour the app passes; `onPress` has hover, press and focus ring, as NURVUS's other pressable parts. The phone has the same props.",
+      "ja": {
+        "title": "押せるカード",
+        "text": "WordMe.sh のボード上のノートです。カードはノートの色（`fill`）で、カードのどこを押してもノートが開きます（`onPress`）。その一方で、カード自身のコントロール、つまりチェックリストのボックスとピンは、それぞれ独立して動作し続けます。ここでの色は半透明なので、どのテーマでもページに色を重ねます。`fill` はアプリが渡す任意の色を受け取ります。`onPress` には、NURVUS のほかの押せる部品と同じく、ホバー、押下、フォーカスリングがあります。スマートフォンでも同じ props です。"
+      },
+      "tr": {
+        "title": "Basılan Bir Kart",
+        "text": "WordMe.sh panosundaki bir not: kart notun rengindedir (`fill`) ve üzerinde herhangi bir yere basmak notu açar (`onPress`); kendi denetimleri, yani kontrol listesinin kutuları ve iğne ise kendi başlarına çalışmayı sürdürür. Buradaki renkler yarı saydamdır, bu yüzden her temada sayfayı renklendirirler. `fill`, uygulamanın verdiği her rengi alır; `onPress`, NURVUS'un basılabilen diğer parçaları gibi üzerine gelme, basma ve odak halkası durumlarına sahiptir. Telefonda da aynı prop'lar vardır."
+      },
+      "ru": {
+        "title": "Нажимаемая карточка",
+        "text": "Заметка на доске WordMe.sh: карточка окрашена в цвет заметки (`fill`), и нажатие в любом её месте открывает заметку (`onPress`), а её собственные элементы управления — флажки списка дел и булавка — продолжают работать сами по себе. Цвета здесь полупрозрачные, поэтому они тонируют страницу в любой теме. `fill` принимает любой цвет, который передаёт приложение; у `onPress` есть наведение, нажатие и кольцо фокуса, как у других нажимаемых элементов NURVUS. На телефоне те же пропсы."
+      },
+      "zh": {
+        "title": "可按下的卡片",
+        "text": "WordMe.sh 看板上的一条笔记：卡片是笔记的颜色（`fill`），按卡片上任意位置都会打开笔记（`onPress`），而它自己的控件，也就是清单的勾选框和图钉，仍各自独立工作。这里的颜色是半透明的，因此在任何主题下都会给页面染色。`fill` 接受应用传入的任何颜色；`onPress` 具有悬停、按下和焦点环，与 NURVUS 其他可按下的部件一样。手机端有相同的属性。"
+      },
+      "pt": {
+        "title": "Um Cartão para Pressionar",
+        "text": "Uma nota no quadro do WordMe.sh: o cartão tem a cor da nota (`fill`), e pressionar em qualquer ponto dele abre a nota (`onPress`), enquanto seus próprios controles, as caixas da lista de tarefas e o alfinete, continuam funcionando por conta própria. As cores aqui são translúcidas, então tingem a página em qualquer tema. `fill` aceita qualquer cor que o app passar; `onPress` tem hover, pressionado e anel de foco, como as outras peças pressionáveis do NURVUS. O celular tem as mesmas props."
+      }
+    },
+    "Its Colour": {
+      "en": "`fill` takes any colour the app has and puts it where the theme's surface was. The words keep the theme's text colour and the hairline stays, so a white note still has its edge on a white page. So the colour must let the theme's text read on it (4.5:1) in every theme the app offers:\n\n- **One colour for every theme**: a see-through one (`rgba(255, 191, 0, 0.2)`, above) tints whatever is under it, pale on a light page, dark on a dark one.\n- **A colour per theme**: a solid pastel (`#FFEFBA`, WordMe.sh's Sun) reads only in a light theme; pass a darker one in a dark theme. On the web a CSS variable the app sets per theme does it (`var(--note-sun)`); on a phone, pass the value for the theme the app is in.",
+      "ja": {
+        "title": "カードの色",
+        "text": "`fill` はアプリが持つ任意の色を受け取り、テーマのサーフェスがあった場所に置きます。文字はテーマのテキストカラーのままで、極細の線も残るので、白いページの上の白いノートにも縁があります。そのため、その色は、アプリが提供するすべてのテーマで、テーマのテキストが読める（4.5:1）ものでなければなりません。\n\n- **すべてのテーマに 1 色**：半透明の色（`rgba(255, 191, 0, 0.2)`、上の例）は下にあるものに色を重ね、明るいページでは淡く、暗いページでは暗くなります。\n- **テーマごとに 1 色**：不透明なパステル（`#FFEFBA`、WordMe.sh の Sun）はライトテーマでしか読めません。ダークテーマではもっと暗い色を渡してください。Web では、アプリがテーマごとに設定する CSS 変数でできます（`var(--note-sun)`）。スマートフォンでは、アプリが今いるテーマの値を渡します。"
+      },
+      "tr": {
+        "title": "Rengi",
+        "text": "`fill`, uygulamanın elindeki herhangi bir rengi alır ve temanın yüzeyinin olduğu yere koyar. Yazı temanın metin rengini korur, ince çizgi de kalır; böylece beyaz bir notun beyaz bir sayfada yine kenarı olur. Bu yüzden renk, uygulamanın sunduğu her temada temanın metninin üzerinde okunmasına izin vermelidir (4,5:1):\n\n- **Her tema için tek renk**: yarı saydam bir renk (`rgba(255, 191, 0, 0.2)`, yukarıda) altındaki her şeyi renklendirir; açık sayfada soluk, koyu sayfada koyu olur.\n- **Tema başına bir renk**: düz bir pastel (`#FFEFBA`, WordMe.sh'in Sun rengi) yalnızca açık temada okunur; koyu temada daha koyu bir renk verin. Web'de bunu, uygulamanın tema başına ayarladığı bir CSS değişkeni yapar (`var(--note-sun)`); telefonda, uygulamanın o an bulunduğu temanın değerini verin."
+      },
+      "ru": {
+        "title": "Её цвет",
+        "text": "`fill` принимает любой цвет приложения и помещает его туда, где была поверхность темы. Текст сохраняет цвет текста темы, и волосяная линия остаётся, так что у белой заметки на белой странице по-прежнему есть край. Поэтому цвет должен позволять читать на нём текст темы (4,5:1) в каждой теме, которую предлагает приложение:\n\n- **Один цвет для всех тем**: полупрозрачный (`rgba(255, 191, 0, 0.2)`, выше) тонирует то, что под ним, — бледный на светлой странице, тёмный на тёмной.\n- **Свой цвет для каждой темы**: сплошной пастельный (`#FFEFBA`, Sun из WordMe.sh) читается только в светлой теме; в тёмной передавайте более тёмный. В вебе это делает CSS-переменная, которую приложение задаёт для каждой темы (`var(--note-sun)`); на телефоне передавайте значение для той темы, в которой находится приложение."
+      },
+      "zh": {
+        "title": "它的颜色",
+        "text": "`fill` 接受应用拥有的任何颜色，并把它放在原本是主题表面色的位置。文字保持主题的文本颜色，细线也保留，所以白色笔记在白色页面上仍有边缘。因此，在应用提供的每个主题中，这个颜色都必须让主题的文本在其上清晰可读（4.5:1）：\n\n- **所有主题共用一种颜色**：半透明的颜色（`rgba(255, 191, 0, 0.2)`，见上）会给下面的内容染色，在浅色页面上显得淡，在深色页面上显得深。\n- **每个主题一种颜色**：不透明的浅色（`#FFEFBA`，WordMe.sh 的 Sun）只在浅色主题下可读；在深色主题下请传入更深的颜色。在网页上，由应用按主题设置的 CSS 变量即可做到（`var(--note-sun)`）；在手机上，传入应用当前所处主题对应的值。"
+      },
+      "pt": {
+        "title": "Sua Cor",
+        "text": "`fill` aceita qualquer cor que o app tenha e a coloca onde estava a superfície do tema. O texto mantém a cor de texto do tema e o fio permanece, de modo que uma nota branca ainda tem sua borda em uma página branca. Por isso a cor precisa deixar o texto do tema legível sobre ela (4,5:1) em todos os temas que o app oferece:\n\n- **Uma cor para todos os temas**: uma cor translúcida (`rgba(255, 191, 0, 0.2)`, acima) tinge o que estiver embaixo, clara em uma página clara, escura em uma escura.\n- **Uma cor por tema**: um pastel sólido (`#FFEFBA`, o Sun do WordMe.sh) só é legível em um tema claro; passe uma cor mais escura em um tema escuro. Na web, uma variável CSS que o app define por tema resolve (`var(--note-sun)`); em um celular, passe o valor para o tema em que o app está."
+      }
+    },
+    "Pressing It: a Button Under the Content": {
+      "en": "A card that opens can't be a `<button>`: a button inside a button is not valid HTML (React warns of it, and a press on the inner one presses the card too), and a screen reader would read the whole card, boxes and all, as one long button. So `onPress` puts a real `<button>` first in the card, covering it, under its content (the stretched-link pattern):\n\n- **The pointer**: a press on the card's words or its empty space reaches the button; the card's own controls (buttons, links, fields, a checkbox's label) sit over it and keep their own press. The words can't be selected with the pointer, as on any button.\n- **The keyboard**: the card is one Tab stop, then its controls in order. Enter or Space on it calls `onPress`.\n- **Screen readers**: \"Groceries, button\", named by the title (or `pressLabel`, \"Open Groceries\"; with neither, by what the card says), then the heading and the card's contents as usual.\n- **Its look**: while the pointer is on the card it washes in the text, 6%, and 12% while the card itself is pressed (the outline Button's steps); the keyboard's focus ring is NURVUS's, 2 outside the card's edge. Nothing lifts, grows or moves: no shadow on hover, so the cards around it never shift and the page holds still.\n- **On a phone** (`@nurvus/native`, the same props): the card takes a press anywhere its own controls don't, and a screen reader finds a button the size of the card first, named by the title; the controls inside stay their own stops.",
+      "ja": {
+        "title": "押す仕組み：内容の下のボタン",
+        "text": "開くカードは `<button>` にはできません。ボタンの中のボタンは正しい HTML ではなく（React が警告し、内側のボタンを押すとカードも押されます）、スクリーンリーダーはカード全体を、ボックスも何もかも含めて、1 つの長いボタンとして読み上げてしまいます。そこで `onPress` は、本物の `<button>` をカードの先頭に置き、カードを覆うように、内容の下に敷きます（stretched-link パターン）。\n\n- **ポインター**：カードの文字や空いた場所を押すと、そのボタンに届きます。カード自身のコントロール（ボタン、リンク、フィールド、チェックボックスのラベル）はその上にあり、自分の押下を保ちます。どのボタンでもそうであるように、文字はポインターで選択できません。\n- **キーボード**：カードは 1 つのタブストップで、その後にコントロールが順に続きます。カード上で Enter または Space を押すと `onPress` が呼ばれます。\n- **スクリーンリーダー**：「Groceries, button」のように、タイトルで名前が付きます（または `pressLabel` で「Open Groceries」。どちらもなければ、カードに書かれた内容で）。その後は通常どおり、見出しとカードの内容が続きます。\n- **見た目**：ポインターがカードの上にある間は、テキストの色が 6% で薄く重なり、カード自体が押されている間は 12% になります（outline の Button と同じ段階です）。キーボードのフォーカスリングは NURVUS のもので、カードの縁の外側 2 に付きます。浮き上がったり、大きくなったり、動いたりするものはありません。ホバーで影は付かないので、周りのカードがずれることはなく、ページは静止したままです。\n- **スマートフォンでは**（`@nurvus/native`、同じ props）：カードは、自身のコントロールがない場所ならどこでも押下を受け取ります。スクリーンリーダーはまず、タイトルで名前の付いたカード大のボタンを見つけます。中のコントロールはそれぞれ独立した停止位置のままです。"
+      },
+      "tr": {
+        "title": "Basmak: İçeriğin Altında Bir Düğme",
+        "text": "Açılan bir kart `<button>` olamaz: düğme içinde düğme geçerli HTML değildir (React bu konuda uyarır, içtekine basmak karta da basar) ve bir ekran okuyucu bütün kartı, kutularıyla birlikte, tek bir uzun düğme olarak okurdu. Bu yüzden `onPress`, karta ilk öğe olarak gerçek bir `<button>` koyar; bu düğme kartı kaplar ve içeriğinin altında durur (stretched-link kalıbı):\n\n- **İşaretçi**: kartın yazısına ya da boş yerine basmak düğmeye ulaşır; kartın kendi denetimleri (düğmeler, bağlantılar, alanlar, bir onay kutusunun etiketi) onun üstünde durur ve kendi basışlarını korur. Yazı, her düğmede olduğu gibi, işaretçiyle seçilemez.\n- **Klavye**: kart tek bir Tab durağıdır, ardından denetimleri sırayla gelir. Üzerinde Enter ya da Space, `onPress` işlevini çağırır.\n- **Ekran okuyucular**: \"Groceries, button\"; adını başlıktan alır (ya da `pressLabel` değerinden, \"Open Groceries\"; ikisi de yoksa kartın söylediklerinden), ardından her zamanki gibi başlık ve kartın içeriği gelir.\n- **Görünümü**: işaretçi kartın üzerindeyken kart %6 oranında metin rengiyle, kartın kendisi basılıyken %12 ile kaplanır (outline Button'ın adımları); klavyenin odak halkası NURVUS'unkidir, kartın kenarının 2 dışında. Hiçbir şey yükselmez, büyümez ya da kıpırdamaz: üzerine gelince gölge yoktur, bu yüzden çevresindeki kartlar asla kaymaz ve sayfa yerinde durur.\n- **Telefonda** (`@nurvus/native`, aynı prop'lar): kart, kendi denetimlerinin olmadığı her yerde basışı alır; bir ekran okuyucu da önce başlıkla adlandırılmış, kart büyüklüğünde bir düğme bulur; içindeki denetimler kendi durakları olarak kalır."
+      },
+      "ru": {
+        "title": "Нажатие: кнопка под содержимым",
+        "text": "Карточка, которая открывается, не может быть `<button>`: кнопка внутри кнопки — невалидный HTML (React об этом предупреждает, а нажатие на внутреннюю нажимает и карточку), и программа чтения с экрана прочитала бы всю карточку, с флажками и всем остальным, как одну длинную кнопку. Поэтому `onPress` ставит настоящую `<button>` первой в карточке: она покрывает карточку и лежит под её содержимым (паттерн stretched-link):\n\n- **Указатель**: нажатие на текст карточки или на её пустое место попадает в кнопку; собственные элементы управления карточки (кнопки, ссылки, поля, подпись флажка) лежат поверх неё и сохраняют своё нажатие. Текст нельзя выделить указателем, как и на любой кнопке.\n- **Клавиатура**: карточка — одна остановка Tab, затем её элементы управления по порядку. Enter или Space на ней вызывает `onPress`.\n- **Программы чтения с экрана**: «Groceries, button» — имя берётся из заголовка (или из `pressLabel`, «Open Groceries»; если нет ни того ни другого — из того, что написано на карточке), затем, как обычно, заголовок и содержимое карточки.\n- **Внешний вид**: пока указатель над карточкой, она покрывается цветом текста на 6%, а пока сама карточка нажата — на 12% (шаги кнопки Button outline); кольцо фокуса с клавиатуры — от NURVUS, в 2 снаружи края карточки. Ничто не приподнимается, не растёт и не двигается: тени при наведении нет, поэтому соседние карточки никогда не смещаются и страница остаётся неподвижной.\n- **На телефоне** (`@nurvus/native`, те же пропсы): карточка принимает нажатие везде, где нет её собственных элементов управления, а программа чтения с экрана сначала находит кнопку размером с карточку, названную по заголовку; элементы управления внутри остаются отдельными остановками."
+      },
+      "zh": {
+        "title": "按下它：内容下方的按钮",
+        "text": "会打开的卡片不能是 `<button>`：按钮里套按钮不是合法的 HTML（React 会发出警告，而且按内层按钮也会按到卡片），屏幕阅读器还会把整张卡片连同勾选框等一切读成一个很长的按钮。因此 `onPress` 在卡片的最前面放一个真正的 `<button>`，让它覆盖卡片并位于内容下方（stretched-link 模式）：\n\n- **指针**：按卡片上的文字或空白处，会落到这个按钮上；卡片自己的控件（按钮、链接、输入框、复选框的标签）位于它上方，保留各自的按下行为。和任何按钮一样，文字无法用指针选中。\n- **键盘**：卡片是一个 Tab 停靠点，之后依次是它的控件。在它上面按 Enter 或 Space 会调用 `onPress`。\n- **屏幕阅读器**：“Groceries, button”，以标题命名（或以 `pressLabel` 命名，“Open Groceries”；两者都没有时，以卡片上的内容命名），随后照常是标题和卡片的内容。\n- **外观**：指针位于卡片上时，卡片叠加 6% 的文本颜色，卡片本身被按下时为 12%（即 outline Button 的档位）；键盘焦点环是 NURVUS 的，位于卡片边缘外 2 处。没有任何东西抬起、变大或移动：悬停时没有阴影，所以周围的卡片绝不会移位，页面保持不动。\n- **在手机上**（`@nurvus/native`，相同的属性）：卡片在自己的控件之外的任何位置都接受按下，屏幕阅读器会先找到一个与卡片同样大小、以标题命名的按钮；内部的控件仍是各自独立的停靠点。"
+      },
+      "pt": {
+        "title": "Ao Pressionar: um Botão Sob o Conteúdo",
+        "text": "Um cartão que abre não pode ser um `<button>`: um botão dentro de um botão não é HTML válido (o React avisa, e pressionar o de dentro pressiona o cartão também), e um leitor de tela leria o cartão inteiro, com caixas e tudo, como um único botão longo. Por isso `onPress` coloca um `<button>` de verdade em primeiro lugar no cartão, cobrindo-o, sob o conteúdo (o padrão stretched-link):\n\n- **O ponteiro**: pressionar o texto do cartão ou seu espaço vazio chega ao botão; os controles do próprio cartão (botões, links, campos, o rótulo de uma caixa de seleção) ficam sobre ele e mantêm seu próprio toque. O texto não pode ser selecionado com o ponteiro, como em qualquer botão.\n- **O teclado**: o cartão é uma única parada de Tab, depois seus controles em ordem. Enter ou Space nele chama `onPress`.\n- **Leitores de tela**: \"Groceries, button\", nomeado pelo título (ou por `pressLabel`, \"Open Groceries\"; sem nenhum dos dois, pelo que o cartão diz), depois o título e o conteúdo do cartão, como de costume.\n- **Sua aparência**: enquanto o ponteiro está sobre o cartão, ele recebe um véu da cor do texto a 6%, e a 12% enquanto o próprio cartão está pressionado (os degraus do Button outline); o anel de foco do teclado é o do NURVUS, 2 para fora da borda do cartão. Nada se eleva, cresce ou se move: não há sombra no hover, então os cartões ao redor nunca se deslocam e a página fica parada.\n- **Em um celular** (`@nurvus/native`, as mesmas props): o cartão recebe o toque em qualquer lugar onde seus próprios controles não estejam, e um leitor de tela encontra primeiro um botão do tamanho do cartão, nomeado pelo título; os controles internos continuam sendo paradas próprias."
+      }
+    }
+  }
+}

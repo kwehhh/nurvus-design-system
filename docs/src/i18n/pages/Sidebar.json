@@ -1,0 +1,73 @@
+{
+  "description": {
+    "en": "The column beside a page that holds its navigation, and slides away whole. On a desktop it closes to nothing and the page glides into the room while its contents, kept at full width, slide a little left and fade (nothing re-wraps); on a phone it is a drawer over the page with a backdrop. Shut, it is inert: out of the tab order and away from screen readers. Its button (a NavToggle) and the product's logo live in the header above it, so both show whether it is open or shut.",
+    "ja": {
+      "lede": "ページの横にあってナビゲーションを収める列で、丸ごとスライドして消えます。",
+      "rest": "デスクトップでは幅がゼロになるまで閉じ、ページがその場所に滑り込みます。その間、中身は元の幅を保ったまま少し左にスライドしてフェードします（折り返しは変わりません）。スマートフォンでは、バックドロップ付きでページの上に重なるドロワーになります。閉じているときは inert で、タブ順序から外れ、スクリーンリーダーからも隠れます。そのボタン（NavToggle）とプロダクトのロゴは上のヘッダーにあるので、開いていても閉じていてもどちらも見えます。"
+    },
+    "tr": {
+      "lede": "Bir sayfanın yanında duran, gezinmesini tutan ve bütün olarak kayıp giden sütun.",
+      "rest": "Masaüstünde hiç yer kaplamayacak biçimde kapanır ve sayfa boşalan yere süzülür; bu sırada tam genişlikte tutulan içeriği biraz sola kayar ve solar (hiçbir şey yeniden satıra bölünmez). Telefonda, sayfanın üzerinde arka plan örtüsüyle açılan bir çekmecedir. Kapalıyken inert'tir: sekme sırasının dışındadır ve ekran okuyuculardan uzaktadır. Düğmesi (bir NavToggle) ve ürünün logosu üstündeki başlıkta durur, böylece açıkken de kapalıyken de ikisi görünür."
+    },
+    "ru": {
+      "lede": "Колонка рядом со страницей, в которой находится её навигация и которая уезжает целиком.",
+      "rest": "На компьютере она закрывается до нуля, а страница плавно занимает освободившееся место, пока её содержимое, сохраняя полную ширину, немного сдвигается влево и затухает (ничего не переносится заново); на телефоне это выдвижная панель поверх страницы с подложкой. В закрытом виде она inert: вне порядка обхода по Tab и скрыта от программ чтения с экрана. Её кнопка (NavToggle) и логотип продукта находятся в шапке над ней, поэтому оба видны и когда она открыта, и когда закрыта."
+    },
+    "zh": {
+      "lede": "页面旁边用来放置导航的一列，可以整体滑走。",
+      "rest": "在桌面端它会收拢到完全消失，页面平滑地移入腾出的空间，而它的内容保持完整宽度，稍微向左滑动并淡出（不会重新换行）；在手机上它是盖在页面之上、带遮罩的抽屉。关闭时它是 inert 的：不在 Tab 顺序中，屏幕阅读器也读不到。它的按钮（一个 NavToggle）和产品的 logo 位于它上方的页眉中，因此无论它打开还是关闭，两者都会显示。"
+    },
+    "pt": {
+      "lede": "A coluna ao lado de uma página que guarda a navegação dela e desliza para fora por inteiro.",
+      "rest": "Em um desktop ela se fecha até sumir e a página desliza para o espaço liberado, enquanto o conteúdo dela, mantido na largura total, desliza um pouco para a esquerda e desaparece (nada quebra de linha de novo); em um celular ela é uma gaveta sobre a página, com um fundo escurecido. Fechada, ela fica inert: fora da ordem de tabulação e longe dos leitores de tela. O botão dela (um NavToggle) e o logo do produto ficam no cabeçalho acima dela, então os dois aparecem com ela aberta ou fechada."
+    }
+  },
+  "sections": {
+    "An App with a Sidebar": {
+      "en": "",
+      "ja": {
+        "title": "Sidebar のあるアプリ",
+        "text": ""
+      },
+      "tr": {
+        "title": "Sidebar'lı Bir Uygulama",
+        "text": ""
+      },
+      "ru": {
+        "title": "Приложение с Sidebar",
+        "text": ""
+      },
+      "zh": {
+        "title": "带 Sidebar 的应用",
+        "text": ""
+      },
+      "pt": {
+        "title": "Um App com Sidebar",
+        "text": ""
+      }
+    },
+    "On a Phone": {
+      "en": "The same Sidebar, with `mode=\"auto\"` (the default), becomes a drawer below 761px: narrow this window to see this site's own. Give it `top` (the header's height) so it opens under the header, and let the header's button switch to the hamburger at the same width.",
+      "ja": {
+        "title": "スマートフォンで",
+        "text": "同じ Sidebar が、`mode=\"auto\"`（既定）では 761px 未満でドロワーになります。このウィンドウを狭くすると、このサイト自身のものが見られます。`top`（ヘッダーの高さ）を指定するとヘッダーの下に開きます。ヘッダーのボタンも同じ幅でハンバーガーに切り替えてください。"
+      },
+      "tr": {
+        "title": "Telefonda",
+        "text": "Aynı Sidebar, `mode=\"auto\"` (varsayılan) ile 761px'in altında bir çekmeceye dönüşür: bu sitenin kendi çekmecesini görmek için bu pencereyi daraltın. Başlığın altında açılması için ona `top` (başlığın yüksekliği) verin ve başlıktaki düğmenin de aynı genişlikte hamburgere dönmesini sağlayın."
+      },
+      "ru": {
+        "title": "На телефоне",
+        "text": "Та же Sidebar с `mode=\"auto\"` (по умолчанию) при ширине меньше 761px становится выдвижной панелью: сузьте это окно, чтобы увидеть панель самого этого сайта. Задайте ей `top` (высоту шапки), чтобы она открывалась под шапкой, и пусть кнопка в шапке при той же ширине переключается на гамбургер."
+      },
+      "zh": {
+        "title": "在手机上",
+        "text": "同一个 Sidebar，在 `mode=\"auto\"`（默认）下，宽度低于 761px 时会变成抽屉：把这个窗口调窄，就能看到本站自己的抽屉。给它设置 `top`（页眉的高度），让它在页眉下方打开，并让页眉中的按钮在同一宽度切换为汉堡图标。"
+      },
+      "pt": {
+        "title": "Em um Celular",
+        "text": "A mesma Sidebar, com `mode=\"auto\"` (o padrão), vira uma gaveta abaixo de 761px: estreite esta janela para ver a deste próprio site. Dê a ela `top` (a altura do cabeçalho) para que abra sob o cabeçalho, e faça o botão do cabeçalho mudar para o hambúrguer na mesma largura."
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "description": {
+    "en": "A count that shows it has changed: only the digits that changed roll, as on an odometer (a higher value comes from\nthe top and the old digit leaves down; a lower one the other way), in 300 ms. Digits are tabular, so a change of\nvalue never moves what is beside it; when the count gains or loses a digit (9 to 10) that place opens or closes over\nthe same time, so the neighbors slide and do not jump. It is one line tall and cut top and bottom.\n\nThe value itself is always there as plain text: that is what screen readers read (no live region: a count that\nchanges is not announced; the thing that changed it says so), what is selected and what is copied, once and in one\npiece. The rolling digits are drawn over it, hidden from screen readers and from selection, and the text under them\nis not painted while they are there. First shown, a value is simply there. With less motion asked for, so is every\nnew one.",
+    "ja": {
+      "lede": "変わったことが見てわかるカウントです。変わった桁だけが、オドメーターのように 300 ms で回転します（大きい値は上から入り、古い数字は下へ出ていきます。小さい値はその逆です）。",
+      "rest": "数字は等幅なので、値が変わっても横にあるものは決して動きません。カウントの桁が増減するとき（9 から 10）は、その桁の場所が同じ時間をかけて開閉するので、隣のものはジャンプせずに滑ります。高さは 1 行分で、上下は切り取られます。\n\n値そのものは常にプレーンテキストとしてそこにあります。スクリーンリーダーが読むのはそれで（ライブリージョンはありません。変化するカウントは読み上げられず、変化を起こしたものがそれを伝えます）、選択されるのもコピーされるのもそれで、一度だけ、ひとまとまりです。回転する数字はその上に描かれ、スクリーンリーダーからも選択からも隠されます。数字が出ている間、下のテキストは描画されません。最初に表示されるとき、値は単にそこにあります。動きを減らす設定のときは、新しい値もすべて同じです。"
+    },
+    "tr": {
+      "lede": "Değiştiğini gösteren bir sayaç: yalnızca değişen basamaklar, bir kilometre sayacındaki gibi döner (daha yüksek bir değer üstten gelir, eski rakam aşağı çıkar; daha düşük bir değerde tersi), 300 ms içinde.",
+      "rest": "Rakamlar eş genişliklidir, bu yüzden değerin değişmesi yanındakini asla kıpırdatmaz; sayı bir basamak kazandığında ya da yitirdiğinde (9'dan 10'a) o yer aynı sürede açılır ya da kapanır, böylece komşuları sıçramaz, kayar. Tek satır yüksekliğindedir, üstten ve alttan kırpılır.\n\nDeğerin kendisi her zaman düz metin olarak oradadır: ekran okuyucuların okuduğu odur (canlı bölge yoktur: değişen bir sayı duyurulmaz; onu değiştiren şey bunu söyler), seçilen ve kopyalanan da odur; bir kez ve tek parça hâlinde. Dönen rakamlar onun üzerine çizilir, ekran okuyuculardan ve seçimden gizlidir; onlar oradayken altlarındaki metin boyanmaz. İlk gösterildiğinde bir değer doğrudan oradadır. Daha az hareket istendiğinde her yeni değer de öyledir."
+    },
+    "ru": {
+      "lede": "Счётчик, который показывает, что он изменился: прокручиваются только изменившиеся цифры, как на одометре (большее значение приходит сверху, а старая цифра уходит вниз; меньшее — наоборот), за 300 мс.",
+      "rest": "Цифры табличные, поэтому смена значения никогда не сдвигает то, что рядом; когда у счётчика появляется или исчезает разряд (с 9 на 10), это место открывается или закрывается за то же время, так что соседи скользят, а не прыгают. Он высотой в одну строку и обрезан сверху и снизу.\n\nСамо значение всегда присутствует как обычный текст: именно его читают программы чтения с экрана (живой области нет: изменившийся счётчик не объявляется; об этом сообщает то, что его изменило), именно оно выделяется и копируется — один раз и целиком. Прокручивающиеся цифры рисуются поверх него, они скрыты от программ чтения с экрана и от выделения, а текст под ними не отрисовывается, пока они там. При первом показе значение просто стоит на месте. Если запрошено меньше движения, так же ведёт себя и каждое новое."
+    },
+    "zh": {
+      "lede": "一个能显示自己发生了变化的计数：只有变化的数位会滚动，就像里程表一样（较大的值从上方进入，旧数字向下离开；较小的值则相反），用时 300 ms。",
+      "rest": "数字是等宽的，所以数值变化绝不会移动旁边的内容；当计数增加或减少一位时（9 到 10），那个位置会在相同的时间内打开或合上，因此相邻的内容是滑动而不是跳动。它高一行，上下被裁切。\n\n数值本身始终以纯文本存在：屏幕阅读器读的就是它（没有实时区域：变化的计数不会被播报；由改变它的那个对象来说明），被选中和被复制的也是它，只有一次，且是完整的一段。滚动的数字画在它上面，对屏幕阅读器和选择操作隐藏，它们存在期间，下面的文本不会被绘制。首次显示时，数值直接就在那里。在要求减少动效时，每个新值也是如此。"
+    },
+    "pt": {
+      "lede": "Uma contagem que mostra que mudou: só os dígitos que mudaram rolam, como em um hodômetro (um valor maior vem de cima e o dígito antigo sai para baixo; um menor, no sentido contrário), em 300 ms.",
+      "rest": "Os dígitos são tabulares, então uma mudança de valor nunca move o que está ao lado; quando a contagem ganha ou perde um dígito (de 9 para 10), essa casa abre ou fecha no mesmo tempo, de modo que os vizinhos deslizam e não saltam. Ela tem uma linha de altura e é cortada em cima e embaixo.\n\nO valor em si está sempre lá como texto simples: é ele que os leitores de tela leem (sem região ativa: uma contagem que muda não é anunciada; aquilo que a mudou é que o diz), é ele que é selecionado e copiado, uma vez e em uma só peça. Os dígitos que rolam são desenhados sobre ele, ocultos dos leitores de tela e da seleção, e o texto sob eles não é pintado enquanto estão ali. Ao ser mostrado pela primeira vez, um valor simplesmente está lá. Quando se pede menos movimento, cada novo valor também."
+    }
+  },
+  "sections": {
+    "One More, One Fewer": {
+      "en": "Press One More and One Fewer. From 9 to 10 the count gains a digit: that place opens over the same 0.3s, so the word beside it slides and does not jump. Digits are tabular (one width each), so a change of value alone never moves what is beside it. First shown, a value is simply there.",
+      "ja": {
+        "title": "1 つ増やす、1 つ減らす",
+        "text": "One More と One Fewer を押してみてください。9 から 10 になるとカウントの桁が増えます。その桁の場所が同じ 0.3s をかけて開くので、横の言葉はジャンプせずに滑ります。数字は等幅（それぞれ同じ幅）なので、値が変わるだけなら横にあるものは決して動きません。最初に表示されるとき、値は単にそこにあります。"
+      },
+      "tr": {
+        "title": "Bir Fazla, Bir Eksik",
+        "text": "One More ve One Fewer düğmelerine basın. 9'dan 10'a geçerken sayı bir basamak kazanır: o yer aynı 0,3s içinde açılır, böylece yanındaki sözcük sıçramaz, kayar. Rakamlar eş genişliklidir (her biri aynı genişlikte), bu yüzden yalnızca değerin değişmesi yanındakini asla kıpırdatmaz. İlk gösterildiğinde bir değer doğrudan oradadır."
+      },
+      "ru": {
+        "title": "На один больше, на один меньше",
+        "text": "Нажимайте One More и One Fewer. При переходе с 9 на 10 у счётчика появляется разряд: это место открывается за те же 0,3 с, так что слово рядом скользит, а не прыгает. Цифры табличные (все одной ширины), поэтому одна лишь смена значения никогда не сдвигает то, что рядом. При первом показе значение просто стоит на месте."
+      },
+      "zh": {
+        "title": "加一，减一",
+        "text": "按 One More 和 One Fewer。从 9 到 10，计数多出一位：那个位置在同样的 0.3s 内打开，所以旁边的文字是滑动而不是跳动。数字是等宽的（每个宽度相同），所以仅仅是数值变化绝不会移动旁边的内容。首次显示时，数值直接就在那里。"
+      },
+      "pt": {
+        "title": "Um a Mais, Um a Menos",
+        "text": "Pressione One More e One Fewer. De 9 para 10 a contagem ganha um dígito: essa casa se abre nos mesmos 0,3s, então a palavra ao lado desliza e não salta. Os dígitos são tabulares (todos com a mesma largura), então uma mudança de valor, por si só, nunca move o que está ao lado. Ao ser mostrado pela primeira vez, um valor simplesmente está lá."
+      }
+    },
+    "Big Jumps, and Thousands Marks": {
+      "en": "A jump moves every digit that differs, each in its own place, in the same 0.3s: it does not count up through the values between. `format` writes the number your way (thousands marks); places line up from the right, so a mark keeps its seat.",
+      "ja": {
+        "title": "大きな変化と桁区切り",
+        "text": "大きく変わるときは、異なる桁がすべて、それぞれの場所で、同じ 0.3s で動きます。途中の値を順に数え上げることはしません。`format` は数値を好きな書き方にします（桁区切り）。桁は右からそろうので、区切り記号は自分の位置を保ちます。"
+      },
+      "tr": {
+        "title": "Büyük Sıçramalar ve Binlik Ayırıcılar",
+        "text": "Bir sıçrama, farklı olan her basamağı kendi yerinde, aynı 0,3s içinde hareket ettirir: aradaki değerleri tek tek saymaz. `format` sayıyı sizin istediğiniz biçimde yazar (binlik ayırıcılar); basamaklar sağdan hizalanır, bu yüzden bir ayırıcı yerini korur."
+      },
+      "ru": {
+        "title": "Большие скачки и разделители тысяч",
+        "text": "При скачке двигается каждая отличающаяся цифра, каждая на своём месте, за те же 0,3 с: счётчик не перебирает промежуточные значения. `format` записывает число по-вашему (разделители тысяч); разряды выравниваются справа, поэтому разделитель остаётся на своём месте."
+      },
+      "zh": {
+        "title": "大幅跳变与千位分隔符",
+        "text": "跳变会让每个不同的数位各在其位、在同样的 0.3s 内移动：它不会逐一数过中间的值。`format` 按你的方式书写数字（千位分隔符）；数位从右侧对齐，所以分隔符保持原位。"
+      },
+      "pt": {
+        "title": "Saltos Grandes e Separadores de Milhar",
+        "text": "Um salto move cada dígito que difere, cada um em sua casa, nos mesmos 0,3s: ele não conta passando pelos valores intermediários. `format` escreve o número do seu jeito (separadores de milhar); as casas se alinham pela direita, então um separador mantém seu lugar."
+      }
+    },
+    "In a Badge": {
+      "en": "[Badge](#/Components/Badge) takes `animate`, and its number rolls the same way, \"+2\" and \"99+\" included.",
+      "ja": {
+        "title": "Badge の中で",
+        "text": "[Badge](#/Components/Badge) は `animate` を受け取り、その数字も同じように回転します。「+2」や「99+」も含みます。"
+      },
+      "tr": {
+        "title": "Bir Badge İçinde",
+        "text": "[Badge](#/Components/Badge) `animate` alır ve sayısı aynı biçimde döner; \"+2\" ve \"99+\" dahil."
+      },
+      "ru": {
+        "title": "В Badge",
+        "text": "[Badge](#/Components/Badge) принимает `animate`, и его число прокручивается так же, включая «+2» и «99+»."
+      },
+      "zh": {
+        "title": "在 Badge 中",
+        "text": "[Badge](#/Components/Badge) 接受 `animate`，其中的数字以同样的方式滚动，包括“+2”和“99+”。"
+      },
+      "pt": {
+        "title": "Em um Badge",
+        "text": "O [Badge](#/Components/Badge) aceita `animate`, e seu número rola do mesmo jeito, incluindo \"+2\" e \"99+\"."
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "description": {
+    "en": "Dated entries along a line. Two forms, for two uses, very similar. A feed, newest first: a changelog, release notes, what\nhappened on a project; each entry is when (muted, \"2 days ago\") over what,\nwhich links when it has an href, and a link to the whole list can close it.\nA thread, oldest first: a conversation and what happened around it, read\nforwards (FieldRun's run page); each day named once, then who and the time\non one line and what they said under it, the reader's own in the accent.\nAn ordered list; the line and the dots are drawn, nothing to read. Put it in\na Panel for a card with a title.",
+    "ja": {
+      "lede": "線に沿って並ぶ、日付の付いた項目です。",
+      "rest": "2 つの用途のための 2 つの形があり、よく似ています。フィードは新しい順です。変更履歴、リリースノート、プロジェクトで起きたことなどに使います。各項目は、いつ（控えめな色で「2 days ago」）の下に何があったかを置き、href があればそれがリンクになり、最後にリスト全体へのリンクを置くこともできます。スレッドは古い順です。会話とその周りで起きたことを、先へ読み進める形で示します（FieldRun のランのページ）。各日は 1 度だけ名前が出て、続いて誰がいつを 1 行に、その下に発言を置き、読む人自身の発言はアクセントカラーになります。順序付きリストです。線と点は描かれるだけで、読み上げるものはありません。タイトル付きのカードにするには、Panel の中に入れてください。"
+    },
+    "tr": {
+      "lede": "Bir çizgi boyunca tarihli girdiler.",
+      "rest": "İki kullanım için, birbirine çok benzeyen iki biçim. Akış, en yenisi önce: bir değişiklik günlüğü, sürüm notları, bir projede olanlar; her girdide ne zaman olduğu (soluk, \"2 days ago\") üstte, ne olduğu alttadır; bir href'i varsa bu bir bağlantı olur ve tüm listeye giden bir bağlantı akışı kapatabilir. İleti dizisi, en eskisi önce: bir konuşma ve çevresinde olanlar, ileriye doğru okunur (FieldRun'ın run sayfası); her gün bir kez adlandırılır, sonra kim ve saat tek satırda, ne dedikleri onun altında, okuyanın kendi sözleri vurgu renginde. Sıralı bir listedir; çizgi ve noktalar yalnızca çizilir, okunacak bir şey değildir. Başlıklı bir kart için bir Panel'in içine koyun."
+    },
+    "ru": {
+      "lede": "Датированные записи вдоль линии.",
+      "rest": "Две формы для двух задач, очень похожие. Лента, сначала новые: история изменений, заметки о выпуске, события проекта; каждая запись — это «когда» (приглушённым цветом, «2 days ago») над «что», которое становится ссылкой, если у него есть href, а завершать ленту может ссылка на весь список. Ветка, сначала старые: разговор и то, что происходило вокруг него, читается вперёд (страница выезда в FieldRun); каждый день назван один раз, затем в одной строке — кто и время, а под ней — что было сказано; слова самого читателя отмечены акцентным цветом. Это упорядоченный список; линия и точки только нарисованы, читать в них нечего. Поместите его в Panel, чтобы получить карточку с заголовком."
+    },
+    "zh": {
+      "lede": "沿一条线排列的带日期条目。",
+      "rest": "两种形式，对应两种用途，彼此非常相似。信息流，最新的在前：更新日志、发布说明、项目中发生的事；每个条目是时间（弱化显示，“2 days ago”）在上、内容在下，有 href 时内容是链接，末尾还可以放一个指向完整列表的链接。对话串，最早的在前：一段对话以及围绕它发生的事，按顺序往后读（FieldRun 的任务页面）；每一天只标注一次，然后一行写谁和时间，下面是他们说的话，读者自己的话用强调色标出。它是一个有序列表；线和圆点只是画出来的，没有可读的内容。要做成带标题的卡片，请把它放进 Panel。"
+    },
+    "pt": {
+      "lede": "Entradas datadas ao longo de uma linha.",
+      "rest": "Duas formas, para dois usos, muito parecidas. Um feed, do mais novo para o mais antigo: um registro de alterações, notas de versão, o que aconteceu em um projeto; cada entrada é o quando (suave, \"2 days ago\") sobre o quê, que vira link quando tem um href, e um link para a lista inteira pode fechá-la. Uma thread, da mais antiga para a mais nova: uma conversa e o que aconteceu em torno dela, lida para a frente (a página de run do FieldRun); cada dia é nomeado uma vez, depois quem e a hora em uma linha e o que foi dito abaixo, com as falas do próprio leitor na cor de destaque. Uma lista ordenada; a linha e os pontos são desenhados, nada para ler. Coloque-a em um Panel para ter um cartão com título."
+    }
+  },
+  "sections": {
+    "A Changelog in a Card": {
+      "en": "",
+      "ja": {
+        "title": "カードの中の変更履歴",
+        "text": ""
+      },
+      "tr": {
+        "title": "Bir Kartta Değişiklik Günlüğü",
+        "text": ""
+      },
+      "ru": {
+        "title": "История изменений в карточке",
+        "text": ""
+      },
+      "zh": {
+        "title": "卡片中的更新日志",
+        "text": ""
+      },
+      "pt": {
+        "title": "Um Registro de Alterações em um Cartão",
+        "text": ""
+      }
+    },
+    "Activity, Without Links": {
+      "en": "An entry without `href` is plain text. The last date is words, shown as they are.",
+      "ja": {
+        "title": "リンクなしのアクティビティ",
+        "text": "`href` のない項目はプレーンテキストです。最後の日付は言葉で書かれており、そのまま表示されます。"
+      },
+      "tr": {
+        "title": "Bağlantısız Etkinlik",
+        "text": "`href` içermeyen bir girdi düz metindir. Son tarih sözcüklerle yazılmıştır ve olduğu gibi gösterilir."
+      },
+      "ru": {
+        "title": "Активность без ссылок",
+        "text": "Запись без `href` — обычный текст. Последняя дата задана словами и показывается как есть."
+      },
+      "zh": {
+        "title": "不带链接的动态",
+        "text": "没有 `href` 的条目是纯文本。最后一个日期是文字，按原样显示。"
+      },
+      "pt": {
+        "title": "Atividade, Sem Links",
+        "text": "Uma entrada sem `href` é texto simples. A última data são palavras, mostradas como estão."
+      }
+    },
+    "A Conversation, Oldest First": {
+      "en": "`variant=\"thread\"`: each day named once, who and when on one line, what they said under it. Your own words have the accent dot; something that happened (`event`) has a smaller one. Yesterday's last entry keeps its line beside its words and stops at them. Today's only entry is an event, one line on a desk with nothing under its dot, so no line there; on a phone the time goes above and its line runs beside the second line.",
+      "ja": {
+        "title": "古い順の会話",
+        "text": "`variant=\"thread\"` では、各日は 1 度だけ名前が出て、誰がいつを 1 行に、その下に発言を置きます。自分の発言にはアクセントカラーの点が付き、起きた出来事（`event`）にはより小さな点が付きます。昨日の最後の項目は、言葉の横に線を保ち、線は言葉のところで止まります。今日の唯一の項目は出来事で、デスクトップでは 1 行だけで点の下に何もないため、そこに線はありません。スマートフォンでは時刻が上に移り、線は 2 行目の横を通ります。"
+      },
+      "tr": {
+        "title": "En Eskisi Önce Bir Konuşma",
+        "text": "`variant=\"thread\"`: her gün bir kez adlandırılır, kim ve ne zaman tek satırda, ne dedikleri onun altında. Kendi sözlerinizde vurgu renginde nokta vardır; olan bir şeyin (`event`) noktası daha küçüktür. Dünün son girdisi çizgisini sözlerinin yanında tutar ve çizgi orada biter. Bugünün tek girdisi bir olaydır; masaüstünde tek satırdır ve noktasının altında bir şey yoktur, bu yüzden orada çizgi olmaz; telefonda saat üste geçer ve çizgisi ikinci satırın yanından iner."
+      },
+      "ru": {
+        "title": "Разговор, сначала старые",
+        "text": "`variant=\"thread\"`: каждый день назван один раз, в одной строке — кто и когда, под ней — что было сказано. У ваших собственных слов точка акцентного цвета; у события (`event`) точка меньше. Последняя вчерашняя запись сохраняет линию рядом со своими словами, и линия на них заканчивается. Единственная сегодняшняя запись — событие: на настольном экране это одна строка, под точкой ничего нет, поэтому линии там нет; на телефоне время переходит наверх, и линия идёт рядом со второй строкой."
+      },
+      "zh": {
+        "title": "对话，最早的在前",
+        "text": "`variant=\"thread\"`：每一天只标注一次，一行写谁和时间，下面是他们说的话。你自己的话带强调色圆点；发生的事件（`event`）的圆点更小。昨天的最后一个条目在文字旁保留它的线，线到文字处为止。今天唯一的条目是一个事件，在桌面上只有一行，圆点下方没有内容，所以那里没有线；在手机上时间移到上方，线沿着第二行延伸。"
+      },
+      "pt": {
+        "title": "Uma Conversa, da Mais Antiga para a Mais Nova",
+        "text": "`variant=\"thread\"`: cada dia nomeado uma vez, quem e quando em uma linha, o que foi dito abaixo. Suas próprias falas têm o ponto na cor de destaque; algo que aconteceu (`event`) tem um ponto menor. A última entrada de ontem mantém sua linha ao lado do texto e para nele. A única entrada de hoje é um evento, uma linha só em um computador, sem nada abaixo do ponto, então não há linha ali; em um celular a hora vai para cima e a linha corre ao lado da segunda linha."
+      }
+    }
+  }
+}

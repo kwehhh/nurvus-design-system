@@ -1,0 +1,188 @@
+{
+  "description": {
+    "en": "A time of day: TextField's box with the browser's own `<input type=\"time\">` in it, so it takes typing in the\nreader's own clock (9:00 AM, or 09:00) and screen readers know it. The clock at its start opens NURVUS's own list of\ntimes, in the theme's colours: under the field from 640 wide, in a Sheet under that; Alt+↓ opens it from the\nkeyboard. Beside a DateField it makes a day and a time, each changed without the other. Any other prop goes on\nthe `<input>`.",
+    "ja": {
+      "lede": "1 日の中の時刻です。TextField のボックスの中にブラウザー標準の `<input type=\"time\">` が入っているので、読む人自身の時計の形式（9:00 AM または 09:00）で入力でき、スクリーンリーダーにも認識されます。",
+      "rest": "先頭の時計は、テーマの色で描かれた NURVUS 独自の時刻リストを開きます。幅 640 以上ではフィールドの下に、それ未満では Sheet の中に開き、キーボードからは Alt+↓ で開きます。DateField の横に置くと日付と時刻になり、それぞれをもう一方と関係なく変更できます。それ以外の prop は `<input>` に渡されます。"
+    },
+    "tr": {
+      "lede": "Günün bir saati: içinde tarayıcının kendi `<input type=\"time\">` öğesi bulunan TextField kutusu; bu yüzden okuyanın kendi saat biçimiyle (9:00 AM ya da 09:00) yazmayı kabul eder ve ekran okuyucular onu tanır.",
+      "rest": "Başındaki saat simgesi, NURVUS'un tema renklerindeki kendi saat listesini açar: 640 ve üzeri genişlikte alanın altında, bunun altında bir Sheet içinde; klavyeden Alt+↓ açar. Bir DateField'ın yanında bir gün ve bir saat oluşturur; her biri ötekinden bağımsız değişir. Diğer tüm prop'lar `<input>` öğesine gider."
+    },
+    "ru": {
+      "lede": "Время суток: рамка TextField, а в ней — собственный `<input type=\"time\">` браузера, поэтому он принимает ввод в привычном для читателя формате часов (9:00 AM или 09:00), и программы чтения с экрана его знают.",
+      "rest": "Часы в начале поля открывают собственный список времени NURVUS в цветах темы: под полем при ширине от 640, в Sheet — при меньшей; с клавиатуры его открывает Alt+↓. Рядом с DateField получается день и время, и каждое меняется без другого. Любой другой prop передаётся в `<input>`."
+    },
+    "zh": {
+      "lede": "一天中的某个时间：TextField 的方框里放着浏览器自带的 `<input type=\"time\">`，因此可以按读者自己的时钟格式输入（9:00 AM 或 09:00），屏幕阅读器也认识它。",
+      "rest": "开头的时钟会打开 NURVUS 自己的时间列表，采用主题的颜色：宽度从 640 起在字段下方，小于 640 时在 Sheet 中；用键盘按 Alt+↓ 可打开它。放在 DateField 旁边，就组成了一个日期和一个时间，各自可以单独更改。其他任何 prop 都会传给 `<input>`。"
+    },
+    "pt": {
+      "lede": "Uma hora do dia: a caixa do TextField com o `<input type=\"time\">` do próprio navegador dentro, de modo que aceita digitação no relógio do próprio leitor (9:00 AM ou 09:00) e os leitores de tela o reconhecem.",
+      "rest": "O relógio no início abre a lista de horários do próprio NURVUS, nas cores do tema: abaixo do campo a partir de 640 de largura, em um Sheet abaixo disso; Alt+↓ a abre pelo teclado. Ao lado de um DateField, forma um dia e uma hora, cada um alterado sem o outro. Qualquer outra prop vai para o `<input>`."
+    }
+  },
+  "sections": {
+    "A Time of Day, Not a Moment": {
+      "en": "The value is a time of day, `HH:MM` on a 24-hour clock (`09:00`, `21:30`), whatever clock the reader sees: no date and no time zone, so nine in the morning is nine in the morning wherever it is read. An app puts it with a day itself.",
+      "ja": {
+        "title": "瞬間ではなく、1 日の中の時刻",
+        "text": "値は 1 日の中の時刻で、読む人が目にする時計の形式が何であれ、24 時間制の `HH:MM`（`09:00`、`21:30`）です。日付もタイムゾーンもないので、朝の 9 時は、どこで読んでも朝の 9 時です。日付と組み合わせるのはアプリ自身です。"
+      },
+      "tr": {
+        "title": "Bir An Değil, Günün Bir Saati",
+        "text": "Değer günün bir saatidir; okuyan hangi saat biçimini görürse görsün 24 saatlik düzende `HH:MM` (`09:00`, `21:30`): tarih yok, saat dilimi yok, bu yüzden sabah dokuz, nerede okunursa okunsun sabah dokuzdur. Bir uygulama onu bir günle kendisi birleştirir."
+      },
+      "ru": {
+        "title": "Время суток, а не момент",
+        "text": "Значение — это время суток, `HH:MM` в 24-часовом формате (`09:00`, `21:30`), какие бы часы ни видел читатель: без даты и без часового пояса, поэтому девять утра — это девять утра, где бы его ни читали. С днём приложение соединяет его само."
+      },
+      "zh": {
+        "title": "是一天中的时间，不是一个时刻",
+        "text": "值是一天中的某个时间，采用 24 小时制的 `HH:MM`（`09:00`、`21:30`），无论读者看到的是哪种时钟：没有日期，没有时区，因此无论在哪里读取，早上九点就是早上九点。应用自己把它和某一天组合起来。"
+      },
+      "pt": {
+        "title": "Uma Hora do Dia, Não um Momento",
+        "text": "O valor é uma hora do dia, `HH:MM` em um relógio de 24 horas (`09:00`, `21:30`), seja qual for o relógio que o leitor vê: sem data e sem fuso horário, então nove da manhã são nove da manhã onde quer que seja lido. O próprio app o junta a um dia."
+      }
+    },
+    "The Day and the Time, Side by Side": {
+      "en": "A reminder is a day and a time: a DateField and a TimeField in one row, 16 apart, each half of it. WordMe.sh's reminder uses this pair: two fields side by side, the day and the time. Why two and not one field for both: on a phone the day and the time are separate pickers anyway (iPhone and Android), and two fields let \"Tomorrow 9am\" change one without the other. FieldRun's visit times take the same pair.",
+      "ja": {
+        "title": "日付と時刻を横に並べる",
+        "text": "リマインダーは日付と時刻です。DateField と TimeField を 1 行に 16 離して並べ、それぞれが行の半分を占めます。WordMe.sh のリマインダーはこの組み合わせを使っています。日付と時刻の 2 つのフィールドが横に並びます。両方を 1 つのフィールドにせず 2 つにする理由は、スマートフォンではどのみち日付と時刻が別々のピッカーであること（iPhone と Android）、そして 2 つのフィールドなら「Tomorrow 9am」の一方だけをもう一方と関係なく変えられることです。FieldRun の訪問時刻も同じ組み合わせを使います。"
+      },
+      "tr": {
+        "title": "Gün ve Saat Yan Yana",
+        "text": "Bir hatırlatıcı, bir gün ve bir saattir: tek satırda, 16 arayla bir DateField ve bir TimeField; her biri satırın yarısı. WordMe.sh'in hatırlatıcısı bu çifti kullanır: yan yana iki alan, gün ve saat. Neden ikisi için tek alan değil de iki alan: telefonda gün ve saat zaten ayrı seçicilerdir (iPhone ve Android) ve iki alan, \"Tomorrow 9am\" içinde birini ötekine dokunmadan değiştirmeye olanak verir. FieldRun'ın ziyaret saatleri de aynı çifti kullanır."
+      },
+      "ru": {
+        "title": "День и время рядом",
+        "text": "Напоминание — это день и время: DateField и TimeField в одном ряду, в 16 друг от друга, каждый занимает половину. Напоминание в WordMe.sh использует эту пару: два поля рядом, день и время. Почему два поля, а не одно на оба значения: на телефоне день и время всё равно выбираются по отдельности (iPhone и Android), а два поля позволяют в «Tomorrow 9am» менять одно без другого. Время визитов в FieldRun использует ту же пару."
+      },
+      "zh": {
+        "title": "日期和时间并排",
+        "text": "提醒由一个日期和一个时间组成：一个 DateField 和一个 TimeField 排在同一行，相距 16，各占一半。WordMe.sh 的提醒就使用这一对：两个字段并排，日期和时间。为什么是两个字段而不是合成一个：在手机上日期和时间本来就是分开的选择器（iPhone 和 Android），而且两个字段可以让“Tomorrow 9am”只改其中一个而不动另一个。FieldRun 的上门时间也使用同样的一对。"
+      },
+      "pt": {
+        "title": "O Dia e a Hora, Lado a Lado",
+        "text": "Um lembrete é um dia e uma hora: um DateField e um TimeField em uma fileira, a 16 um do outro, cada um com metade dela. O lembrete do WordMe.sh usa esse par: dois campos lado a lado, o dia e a hora. Por que dois campos e não um só para ambos: em um celular o dia e a hora já são seletores separados (iPhone e Android), e dois campos permitem que \"Tomorrow 9am\" mude um sem o outro. Os horários de visita do FieldRun usam o mesmo par."
+      }
+    },
+    "Sizes, and an Error": {
+      "en": "Sizes and the error are TextField's: 32, 40 and 48 tall, the error in words under the field with its icon.",
+      "ja": {
+        "title": "サイズと、エラー",
+        "text": "サイズとエラーは TextField と同じです。高さは 32、40、48 で、エラーはフィールドの下にアイコン付きの言葉で表示されます。"
+      },
+      "tr": {
+        "title": "Boyutlar ve Bir Hata",
+        "text": "Boyutlar ve hata TextField'ınkilerdir: 32, 40 ve 48 yüksekliğinde; hata, alanın altında simgesiyle birlikte sözcüklerle."
+      },
+      "ru": {
+        "title": "Размеры и ошибка",
+        "text": "Размеры и ошибка — как у TextField: высота 32, 40 и 48, ошибка — словами под полем, со своим значком."
+      },
+      "zh": {
+        "title": "尺寸与错误",
+        "text": "尺寸和错误与 TextField 相同：高 32、40 和 48，错误以文字显示在字段下方，并带有图标。"
+      },
+      "pt": {
+        "title": "Tamanhos e um Erro",
+        "text": "Os tamanhos e o erro são os do TextField: 32, 40 e 48 de altura, o erro em palavras abaixo do campo, com seu ícone."
+      }
+    },
+    "Opening Hours, Every Half Hour": {
+      "en": "`min` and `max` are the first and last times it offers; `step` the minutes between them, counted from `min`. It is 15 if you leave it out (9:00, 9:15, 9:30), as a calendar's own time list offers: fine enough for a reminder or a visit, short enough to pick from. A typed time between two steps is still taken and shown (09:07): the steps are what the picker offers, not a rule. `step` is minutes, not the `<input>`'s seconds: NURVUS writes `step * 60` on it.",
+      "ja": {
+        "title": "営業時間、30 分ごと",
+        "text": "`min` と `max` は、選べる最初と最後の時刻です。`step` はその間隔の分数で、`min` から数えます。省略すると 15 になり（9:00、9:15、9:30）、カレンダーの時刻リストと同じです。リマインダーや訪問には十分に細かく、選ぶには十分に短いリストになります。2 つのステップの間の時刻を入力しても、そのまま受け付けられて表示されます（09:07）。ステップはピッカーが提示するものであって、ルールではありません。`step` は分であり、`<input>` の秒ではありません。NURVUS はそこに `step * 60` を書き込みます。"
+      },
+      "tr": {
+        "title": "Çalışma Saatleri, Her Yarım Saatte",
+        "text": "`min` ve `max`, sunduğu ilk ve son saatlerdir; `step`, aralarındaki dakikadır ve `min` değerinden başlayarak sayılır. Vermezseniz 15 olur (9:00, 9:15, 9:30); bir takvimin kendi saat listesi de böyle sunar: bir hatırlatıcı ya da ziyaret için yeterince ince, içinden seçmek için yeterince kısa. İki adım arasında yazılan bir saat yine kabul edilir ve gösterilir (09:07): adımlar seçicinin sunduklarıdır, bir kural değil. `step` dakikadır, `<input>` öğesinin saniyesi değil: NURVUS ona `step * 60` yazar."
+      },
+      "ru": {
+        "title": "Часы работы, каждые полчаса",
+        "text": "`min` и `max` — первое и последнее время, которое он предлагает; `step` — минуты между ними, считая от `min`. Если его не задавать, он равен 15 (9:00, 9:15, 9:30), как в списке времени обычного календаря: достаточно мелко для напоминания или визита и достаточно коротко, чтобы выбирать. Введённое время между двумя шагами всё равно принимается и показывается (09:07): шаги — это то, что предлагает список, а не правило. `step` — это минуты, а не секунды, как у `<input>`: NURVUS записывает в него `step * 60`."
+      },
+      "zh": {
+        "title": "营业时间，每半小时一档",
+        "text": "`min` 和 `max` 是它提供的最早和最晚时间；`step` 是它们之间间隔的分钟数，从 `min` 算起。不指定时为 15（9:00、9:15、9:30），与日历自带的时间列表一样：对提醒或上门来说足够细，挑选起来又足够短。输入的时间落在两档之间时，仍会被接受并显示（09:07）：这些档位是选择器提供的选项，而不是规则。`step` 以分钟计，不是 `<input>` 的秒：NURVUS 会在它上面写入 `step * 60`。"
+      },
+      "pt": {
+        "title": "Horário de Funcionamento, de Meia em Meia Hora",
+        "text": "`min` e `max` são o primeiro e o último horário que ele oferece; `step`, os minutos entre eles, contados a partir de `min`. É 15 se você o deixar de fora (9:00, 9:15, 9:30), como oferece a lista de horários de um calendário: fino o bastante para um lembrete ou uma visita, curto o bastante para escolher. Um horário digitado entre dois passos ainda é aceito e mostrado (09:07): os passos são o que o seletor oferece, não uma regra. `step` é em minutos, não nos segundos do `<input>`: o NURVUS escreve `step * 60` nele."
+      }
+    },
+    "Its Own List of Times": {
+      "en": "The clock is a button: it opens NURVUS's list of times, not the browser's. The browser's popup takes no theme: in a dark theme Chrome drew its own grey box with light-blue cells, whatever the theme's colours. Safari and Firefox on a desk had no list at all. NURVUS's list is the same in all three, in the theme's colours, and the same list the phone app opens in a Sheet. The browser's own small button is hidden, so the clock is the one way in.\n\n- **Where it opens.** From 640 wide (`isAtLeast('sm')`) it drops under the field, at least as wide as it, in a [Select](#/Components/Select)'s popup look: the surface, its edge, the shadow. Under 640 it rises in a [Sheet](#/Components/Sheet) named by the field's label, 12 inside, as the phone app's does. On a touch screen a press anywhere on the field opens it, as on the phone; with a mouse, a click on the time types.\n- **What it offers.** Every `step` minutes from `min` to `max`, seven rows at a time (36 tall, 44 to a finger), with the chosen time filled with the accent and in the middle, or the time nearest now when none is chosen. A typed time between two steps (09:07) is in the list too, so it can be seen and kept.\n- **How it writes a time.** In the reader's own clock, as the phone app writes it: \"9:00 AM\" in the US, \"9:00\" in most of Europe. The field itself is drawn by the browser, which puts a zero in front (\"09:00 AM\") and gives a page no way to change it. Chrome and Safari draw the field in the computer's own clock, so on a Mac set to 24-hour time an American page's field says 14:30 where its language says 2:30 PM: the list measures the field's clock as it opens, and writes 14:30 too.\n- **The keys.** Alt+↓ on the field opens it from the keyboard (the browser's own key for its picker). ↑ ↓ move, Page Up and Page Down by seven, Home and End go to the ends, typing a time's first figures finds it, Enter takes one, Escape closes it; the focus goes back to the field. Tab leaves it and closes it. A screen reader hears a list of times named by the field, each time, and which is chosen. Typing in the field stays the first way: the list is extra.",
+      "ja": {
+        "title": "独自の時刻リスト",
+        "text": "時計はボタンです。ブラウザーのリストではなく、NURVUS の時刻リストを開きます。ブラウザーのポップアップはテーマを受け付けません。ダークテーマでは、テーマの色が何であれ、Chrome は独自のグレーのボックスに水色のセルを描いていました。デスクトップの Safari と Firefox には、リストがまったくありませんでした。NURVUS のリストは 3 つすべてで同じで、テーマの色になり、スマートフォンのアプリが Sheet の中に開くのと同じリストです。ブラウザー標準の小さなボタンは隠されているので、時計が唯一の入り口です。\n\n- **開く場所**。幅 640 以上（`isAtLeast('sm')`）ではフィールドの下に降り、少なくともフィールドと同じ幅で、[Select](#/Components/Select) のポップアップの見た目（サーフェス、その縁、影）になります。640 未満では、スマートフォンのアプリと同じように、フィールドのラベルを名前とする [Sheet](#/Components/Sheet) の中に、内側 12 でせり上がります。タッチスクリーンでは、スマートフォンと同じく、フィールドのどこを押しても開きます。マウスでは、時刻をクリックすると入力になります。\n- **表示する内容**。`min` から `max` まで `step` 分ごとの時刻を、一度に 7 行（高さ 36、指で押す場合は 44）表示します。選ばれた時刻はアクセントカラーで塗られて中央に置かれ、何も選ばれていないときは今に最も近い時刻が中央に来ます。2 つのステップの間の入力された時刻（09:07）もリストに入るので、見ることも、そのまま保つこともできます。\n- **時刻の書き方**。スマートフォンのアプリと同じく、読む人自身の時計の形式で書きます。米国では「9:00 AM」、ヨーロッパの大半では「9:00」です。フィールド自体はブラウザーが描き、先頭にゼロを付けます（「09:00 AM」）。ページ側からそれを変える方法はありません。Chrome と Safari はコンピューター自身の時計の形式でフィールドを描くので、24 時間表示に設定した Mac では、米国向けのページのフィールドは、その言語なら 2:30 PM となるところで 14:30 と表示します。リストは開くときにフィールドの時計の形式を調べ、同じく 14:30 と書きます。\n- **キー**。フィールドで Alt+↓ を押すと、キーボードから開きます（ブラウザー自身がピッカーに使うキーです）。↑ ↓ で移動、Page Up と Page Down で 7 つずつ移動、Home と End で両端に移動、時刻の最初の数字を入力するとその時刻が見つかり、Enter で選び、Escape で閉じます。フォーカスはフィールドに戻ります。Tab はリストを離れて閉じます。スクリーンリーダーには、フィールドを名前とする時刻のリスト、各時刻、そしてどれが選ばれているかが伝わります。フィールドへの入力が第一の方法であることは変わりません。リストは追加の手段です。"
+      },
+      "tr": {
+        "title": "Kendi Saat Listesi",
+        "text": "Saat simgesi bir düğmedir: tarayıcınınkini değil, NURVUS'un saat listesini açar. Tarayıcının açılır penceresi tema almaz: koyu bir temada Chrome, temanın renkleri ne olursa olsun, açık mavi hücreleri olan kendi gri kutusunu çiziyordu. Masaüstünde Safari ve Firefox'ta ise hiç liste yoktu. NURVUS'un listesi üçünde de aynıdır, temanın renklerindedir ve telefon uygulamasının bir Sheet içinde açtığı listeyle aynıdır. Tarayıcının kendi küçük düğmesi gizlidir, yani tek giriş yolu saat simgesidir.\n\n- **Nerede açılır.** 640 ve üzeri genişlikte (`isAtLeast('sm')`) alanın altına iner, en az onun kadar geniştir ve bir [Select](#/Components/Select) bileşeninin açılır pencere görünümündedir: yüzey, kenarı, gölge. 640'ın altında, telefon uygulamasındaki gibi, alanın etiketiyle adlandırılan bir [Sheet](#/Components/Sheet) içinde, 12 içeride yükselir. Dokunmatik ekranda, telefondaki gibi, alanın herhangi bir yerine basmak onu açar; fareyle saate tıklamak yazmaya geçer.\n- **Ne sunar.** `min` ile `max` arasında her `step` dakikada bir saat, bir seferde yedi satır (36 yüksekliğinde, parmak için 44); seçilen saat vurgu rengiyle doldurulur ve ortada durur, hiçbiri seçilmemişse şimdiye en yakın saat ortadadır. İki adım arasında yazılan bir saat de (09:07) listededir; böylece görülebilir ve korunabilir.\n- **Bir saati nasıl yazar.** Telefon uygulamasının yazdığı gibi, okuyanın kendi saat biçiminde: ABD'de \"9:00 AM\", Avrupa'nın çoğunda \"9:00\". Alanın kendisini tarayıcı çizer; başa bir sıfır koyar (\"09:00 AM\") ve sayfaya bunu değiştirmenin bir yolunu vermez. Chrome ve Safari alanı bilgisayarın kendi saat biçiminde çizer; bu yüzden 24 saatlik düzene ayarlı bir Mac'te Amerikan bir sayfanın alanı, dilinin 2:30 PM dediği yerde 14:30 der: liste açılırken alanın saat biçimini ölçer ve o da 14:30 yazar.\n- **Tuşlar.** Alanda Alt+↓ onu klavyeden açar (tarayıcının kendi seçicisi için kullandığı tuş). ↑ ↓ hareket ettirir, Page Up ve Page Down yedişer yedişer, Home ve End uçlara gider, bir saatin ilk rakamlarını yazmak onu bulur, Enter birini alır, Escape kapatır; odak alana geri döner. Tab ondan çıkar ve onu kapatır. Bir ekran okuyucu, alanla adlandırılan bir saat listesini, her saati ve hangisinin seçili olduğunu duyar. Alana yazmak ilk yol olarak kalır: liste ektir."
+      },
+      "ru": {
+        "title": "Собственный список времени",
+        "text": "Часы — это кнопка: она открывает список времени NURVUS, а не браузера. Всплывающее окно браузера не принимает тему: в тёмной теме Chrome рисовал собственный серый блок со светло-голубыми ячейками, какими бы ни были цвета темы. В Safari и Firefox на компьютере списка не было вовсе. Список NURVUS одинаков во всех трёх, выполнен в цветах темы, и это тот же список, который приложение на телефоне открывает в Sheet. Собственная маленькая кнопка браузера скрыта, так что часы — единственный вход.\n\n- **Где он открывается.** При ширине от 640 (`isAtLeast('sm')`) он опускается под поле, по ширине не меньше него, в виде всплывающего окна [Select](#/Components/Select): поверхность, её край, тень. При ширине меньше 640 он поднимается в [Sheet](#/Components/Sheet), названном по метке поля, с отступом 12 внутри, как в приложении на телефоне. На сенсорном экране его открывает нажатие в любом месте поля, как на телефоне; при работе с мышью щелчок по времени начинает ввод.\n- **Что он предлагает.** Каждые `step` минут от `min` до `max`, по семь строк за раз (высотой 36, под палец — 44); выбранное время залито акцентным цветом и стоит посередине, а если ничего не выбрано — посередине время, ближайшее к текущему. Введённое время между двумя шагами (09:07) тоже есть в списке, так что его можно увидеть и оставить.\n- **Как он записывает время.** В привычном для читателя формате часов, как его записывает приложение на телефоне: «9:00 AM» в США, «9:00» в большей части Европы. Само поле рисует браузер, который ставит впереди ноль («09:00 AM») и не даёт странице способа это изменить. Chrome и Safari рисуют поле в формате часов самого компьютера, поэтому на Mac с 24-часовым форматом поле американской страницы показывает 14:30 там, где её язык говорит 2:30 PM: при открытии список измеряет формат часов поля и тоже пишет 14:30.\n- **Клавиши.** Alt+↓ на поле открывает его с клавиатуры (собственная клавиша браузера для его средства выбора). ↑ ↓ перемещают, Page Up и Page Down — на семь, Home и End переходят к концам, ввод первых цифр времени находит его, Enter выбирает, Escape закрывает; фокус возвращается в поле. Tab уходит из списка и закрывает его. Программа чтения с экрана произносит список времени, названный по полю, каждое время и то, какое выбрано. Ввод в поле остаётся основным способом: список — дополнение."
+      },
+      "zh": {
+        "title": "它自己的时间列表",
+        "text": "时钟是一个按钮：它打开的是 NURVUS 的时间列表，而不是浏览器的。浏览器的弹出层不接受主题：在深色主题中，无论主题是什么颜色，Chrome 画出的都是它自己的灰色方框和浅蓝色的单元格。桌面端的 Safari 和 Firefox 则根本没有列表。NURVUS 的列表在这三个浏览器中都一样，采用主题的颜色，并且与手机应用在 Sheet 中打开的是同一个列表。浏览器自带的小按钮被隐藏了，因此时钟是唯一的入口。\n\n- **在哪里打开**。宽度从 640 起（`isAtLeast('sm')`），它在字段下方落下，至少与字段同宽，采用 [Select](#/Components/Select) 的弹出层外观：表面、边缘、阴影。小于 640 时，它在以字段标签命名的 [Sheet](#/Components/Sheet) 中升起，内边距 12，与手机应用中的一样。在触摸屏上，按字段的任意位置都会打开它，和在手机上一样；使用鼠标时，点击时间则是输入。\n- **提供什么**。从 `min` 到 `max` 每隔 `step` 分钟一个时间，一次显示七行（高 36，供手指点按时为 44），已选的时间用强调色填充并位于中间；没有选择时，中间是离现在最近的时间。输入的落在两档之间的时间（09:07）也会出现在列表中，因此可以看到并保留它。\n- **如何书写时间**。按读者自己的时钟格式，与手机应用的写法一样：在美国是“9:00 AM”，在欧洲大部分地区是“9:00”。字段本身由浏览器绘制，它会在前面加一个零（“09:00 AM”），而且页面无法更改。Chrome 和 Safari 按电脑自己的时钟格式绘制字段，因此在设置为 24 小时制的 Mac 上，美式页面的字段会显示 14:30，而按它的语言应是 2:30 PM：列表在打开时会检测字段的时钟格式，也写成 14:30。\n- **按键**。在字段上按 Alt+↓ 可用键盘打开它（这是浏览器为自己的选择器设的按键）。↑ ↓ 移动，Page Up 和 Page Down 每次移动七行，Home 和 End 跳到两端，输入某个时间开头的数字可找到它，Enter 选定，Escape 关闭；焦点回到字段。Tab 会离开并关闭它。屏幕阅读器会读出一个以字段命名的时间列表、每个时间，以及哪一个被选中。在字段中输入仍是首要方式：列表是额外提供的。"
+      },
+      "pt": {
+        "title": "Sua Própria Lista de Horários",
+        "text": "O relógio é um botão: ele abre a lista de horários do NURVUS, não a do navegador. O popup do navegador não aceita tema: em um tema escuro, o Chrome desenhava sua própria caixa cinza com células em azul-claro, fossem quais fossem as cores do tema. O Safari e o Firefox no computador não tinham lista nenhuma. A lista do NURVUS é a mesma nos três, nas cores do tema, e a mesma lista que o app de celular abre em um Sheet. O pequeno botão do próprio navegador fica oculto, então o relógio é a única entrada.\n\n- **Onde ela abre.** A partir de 640 de largura (`isAtLeast('sm')`), ela desce abaixo do campo, com pelo menos a largura dele, com o visual de popup de um [Select](#/Components/Select): a superfície, sua borda, a sombra. Abaixo de 640, ela sobe em um [Sheet](#/Components/Sheet) nomeado pelo rótulo do campo, com 12 por dentro, como a do app de celular. Em uma tela sensível ao toque, um toque em qualquer ponto do campo a abre, como no celular; com um mouse, um clique na hora digita.\n- **O que ela oferece.** A cada `step` minutos de `min` a `max`, sete linhas por vez (36 de altura, 44 para um dedo), com o horário escolhido preenchido com a cor de destaque e no meio, ou o horário mais próximo de agora quando nenhum foi escolhido. Um horário digitado entre dois passos (09:07) também está na lista, de modo que pode ser visto e mantido.\n- **Como ela escreve um horário.** No relógio do próprio leitor, como o app de celular escreve: \"9:00 AM\" nos EUA, \"9:00\" na maior parte da Europa. O campo em si é desenhado pelo navegador, que põe um zero na frente (\"09:00 AM\") e não dá à página nenhum meio de mudar isso. O Chrome e o Safari desenham o campo no relógio do próprio computador; assim, em um Mac ajustado para 24 horas, o campo de uma página americana diz 14:30 onde o idioma dela diz 2:30 PM: a lista mede o relógio do campo ao abrir e também escreve 14:30.\n- **As teclas.** Alt+↓ no campo a abre pelo teclado (a tecla do próprio navegador para o seletor dele). ↑ ↓ movem, Page Up e Page Down de sete em sete, Home e End vão para as pontas, digitar os primeiros algarismos de um horário o encontra, Enter escolhe um, Escape a fecha; o foco volta para o campo. Tab sai dela e a fecha. Um leitor de tela ouve uma lista de horários nomeada pelo campo, cada horário e qual está escolhido. Digitar no campo continua sendo o primeiro caminho: a lista é um extra."
+      }
+    },
+    "Collisions": {
+      "en": "From 640 wide the list of times stays inside the window, by the rules every floating part keeps ([How Floating Parts Are Placed](#/Patterns/Grow%20from%20the%20button#floating-parts)), and they need no prop:\n\n- **Shift.** Where it would pass the left or right side of the window, it moves along until it ends 8 inside.\n- **Flip.** Where under the field has no room for its seven rows, 8 from the foot of the window, and above has more, it opens above the field, 4 from it.\n- **Room.** In a window too short for seven rows on either side, it is cut to the room on the side it took, never under 120, and scrolls as it always does.\n\nIt is placed as it opens, and again while it is open in any frame the field has moved: the window changes size, the page or a pane the field is in scrolls. It is fixed to the window, above the page, so a scrolling pane does not clip it. Under 640 wide it is in a Sheet, which has its own place, so there is nothing to keep inside. Press the button to put four fields at the sides of the window, two under the header and two at the foot, then open each from its clock.",
+      "ja": {
+        "title": "衝突",
+        "text": "幅 640 以上では、時刻リストはウィンドウの内側に収まります。これはすべてのフローティング部品が守るルール（[フローティング部品の配置のしかた](#/Patterns/Grow%20from%20the%20button#floating-parts)）によるもので、prop は必要ありません。\n\n- **ずらす。** ウィンドウの左辺または右辺を越えそうなときは、端から 8 内側で終わるまで横に移動します。\n- **反転。** フィールドの下に、ウィンドウの下端から 8 を残して 7 行が収まる余地がなく、上のほうが広いときは、フィールドの上に、フィールドから 4 離して開きます。\n- **余地。** どちら側にも 7 行が収まらないほど低いウィンドウでは、選んだ側の余地に合わせて切り詰められ（120 未満にはなりません）、いつもと同じようにスクロールします。\n\nリストは開くときに配置され、開いている間もフィールドが動いたフレームで配置し直されます。ウィンドウのサイズが変わったとき、ページまたはフィールドが入っているペインがスクロールしたときです。ウィンドウに固定され、ページの上にあるので、スクロールするペインに切り取られることはありません。幅 640 未満では Sheet の中にあり、Sheet には独自の位置があるので、内側に収めるものはありません。ボタンを押すと、4 つのフィールドがウィンドウの端に配置されます。2 つはヘッダーの下、2 つは下端です。それぞれを時計から開いてみてください。"
+      },
+      "tr": {
+        "title": "Çakışmalar",
+        "text": "640 ve üzeri genişlikte saat listesi, her yüzen parçanın uyduğu kurallarla ([Yüzen Parçalar Nasıl Yerleştirilir](#/Patterns/Grow%20from%20the%20button#floating-parts)) pencerenin içinde kalır; bunlar için bir prop gerekmez:\n\n- **Kaydırma.** Pencerenin sol ya da sağ kenarını aşacağı yerde, 8 içeride bitene kadar yana kayar.\n- **Çevirme.** Alanın altında, pencerenin alt kenarından 8 içeride, yedi satırına yer olmadığında ve üstte daha çok yer olduğunda, alanın üstünde, ondan 4 uzakta açılır.\n- **Yer.** İki yanda da yedi satır için fazla kısa olan bir pencerede, aldığı taraftaki yere göre kesilir, hiçbir zaman 120'nin altına inmez ve her zamanki gibi kaydırılır.\n\nAçılırken yerleştirilir; açıkken de alanın yer değiştirdiği her karede yeniden yerleştirilir: pencerenin boyutu değişir, sayfa ya da alanın içinde olduğu bir bölme kaydırılır. Pencereye sabitlenmiştir, sayfanın üstündedir; bu yüzden kayan bir bölme onu kesmez. 640'ın altındaki genişlikte bir Sheet içindedir; Sheet'in kendi yeri vardır, bu yüzden içeride tutulacak bir şey yoktur. Dört alanı pencerenin kenarlarına, ikisini başlığın altına, ikisini de alt kenara yerleştirmek için düğmeye basın, sonra her birini saat simgesinden açın."
+      },
+      "ru": {
+        "title": "Столкновения",
+        "text": "При ширине от 640 список времени остаётся внутри окна по правилам, которые соблюдает каждый плавающий элемент ([Как размещаются плавающие элементы](#/Patterns/Grow%20from%20the%20button#floating-parts)), и prop для этого не нужен:\n\n- **Сдвиг.** Там, где он вышел бы за левую или правую сторону окна, он сдвигается, пока не закончится в 8 от края.\n- **Переворот.** Там, где под полем для его семи строк нет места (с отступом 8 от нижнего края окна), а сверху места больше, он открывается над полем, в 4 от него.\n- **Место.** В окне, слишком низком для семи строк с любой стороны, он обрезается до места на той стороне, которую занял, но не меньше 120, и прокручивается, как всегда.\n\nОн размещается при открытии и снова, пока открыт, в каждом кадре, где поле сдвинулось: меняется размер окна, прокручивается страница или панель, в которой находится поле. Он закреплён относительно окна, над страницей, поэтому прокручиваемая панель его не обрезает. При ширине меньше 640 он находится в Sheet, у которого своё место, так что удерживать внутри нечего. Нажмите кнопку, чтобы расставить четыре поля по краям окна — два под шапкой и два у нижнего края, — затем откройте каждое с помощью его часов."
+      },
+      "zh": {
+        "title": "碰撞",
+        "text": "宽度从 640 起，时间列表始终留在窗口内，遵循所有浮动部件都遵守的规则（[浮动部件如何定位](#/Patterns/Grow%20from%20the%20button#floating-parts)），不需要任何 prop：\n\n- **平移。** 当它会越过窗口的左侧或右侧时，它会沿该方向移动，直到其边缘位于窗口内 8 处。\n- **翻转。** 当字段下方（距窗口底部 8）放不下它的七行，而上方空间更大时，它会在字段上方打开，与字段相距 4。\n- **空间。** 在上下两侧都放不下七行的矮窗口中，它会被裁切到所在一侧的可用空间，但不会小于 120，并像平常一样滚动。\n\n它在打开时定位；打开期间，只要字段在某一帧移动了，就会重新定位：窗口大小改变、页面或字段所在的窗格滚动时都是如此。它固定于窗口，位于页面之上，因此滚动的窗格不会裁切它。宽度小于 640 时它在 Sheet 中，Sheet 有自己的位置，因此没有需要留在窗口内的东西。按下按钮，可将四个字段放到窗口边缘，两个在页眉下方，两个在底部，然后从各自的时钟打开。"
+      },
+      "pt": {
+        "title": "Colisões",
+        "text": "A partir de 640 de largura, a lista de horários fica dentro da janela, pelas regras que toda peça flutuante segue ([Como as Peças Flutuantes São Posicionadas](#/Patterns/Grow%20from%20the%20button#floating-parts)), e elas não precisam de nenhuma prop:\n\n- **Deslocar.** Onde ultrapassaria o lado esquerdo ou direito da janela, ela se move até terminar 8 para dentro.\n- **Inverter.** Onde não há espaço para suas sete linhas abaixo do campo, a 8 da base da janela, e há mais espaço acima, ela abre acima do campo, a 4 dele.\n- **Espaço.** Em uma janela baixa demais para sete linhas em qualquer dos lados, ela é cortada para o espaço do lado que ocupou, nunca abaixo de 120, e rola como sempre.\n\nEla é posicionada ao abrir, e de novo enquanto está aberta, em qualquer quadro em que o campo tenha se movido: a janela muda de tamanho, a página ou um painel em que o campo está rola. Ela é fixa à janela, acima da página, então um painel com rolagem não a corta. Abaixo de 640 de largura ela fica em um Sheet, que tem seu próprio lugar, então não há nada para manter dentro. Pressione o botão para colocar quatro campos nos lados da janela, dois abaixo do cabeçalho e dois na base, e depois abra cada um pelo relógio."
+      }
+    },
+    "On a Phone": {
+      "en": "In `@nurvus/native` the field is the same box, with the time in the phone's own clock, written as its list writes it (\"9:00 AM\", no zero in front, so the box never says \"09:00 AM\" over the list's \"9:00 AM\"). A press opens NURVUS's list of times in a [Sheet](#/Components/Sheet) named by the label: every `step` minutes from `min` to `max`, each row 44 tall to a finger, the chosen time filled with the accent and in the middle of the seven rows that show (or the time nearest now, when none is chosen). A press on a time takes it and closes the sheet. It is NURVUS's own list, not the system's wheel: the same rule as DateField's month grid on a phone, no extra package with native code for an app to install and build, and the same look on every phone. An app that wants the system's wheel can add `@react-native-community/datetimepicker` itself and keep the same `HH:MM` value.",
+      "ja": {
+        "title": "スマートフォンでは",
+        "text": "`@nurvus/native` では、フィールドは同じボックスで、時刻はスマートフォン自身の時計の形式になり、リストと同じ書き方で書かれます（「9:00 AM」。先頭にゼロは付かないので、リストが「9:00 AM」なのにボックスが「09:00 AM」と表示することはありません）。押すと、ラベルを名前とする [Sheet](#/Components/Sheet) の中に NURVUS の時刻リストが開きます。`step` 分ごとの時刻が `min` から `max` まで並び、各行は指に合わせて高さ 44 で、選ばれた時刻はアクセントカラーで塗られ、表示される 7 行の中央に置かれます（何も選ばれていないときは、今に最も近い時刻）。時刻を押すとその時刻が選ばれ、シートが閉じます。これはシステムのホイールではなく、NURVUS 独自のリストです。スマートフォンでの DateField の月のグリッドと同じルールで、アプリがインストールしてビルドしなければならないネイティブコード付きの追加パッケージは不要で、どのスマートフォンでも同じ見た目になります。システムのホイールを使いたいアプリは、自分で `@react-native-community/datetimepicker` を追加して、同じ `HH:MM` の値をそのまま使えます。"
+      },
+      "tr": {
+        "title": "Telefonda",
+        "text": "`@nurvus/native` içinde alan aynı kutudur; saat telefonun kendi saat biçimindedir ve listesinin yazdığı gibi yazılır (\"9:00 AM\", başta sıfır yok; böylece liste \"9:00 AM\" derken kutu asla \"09:00 AM\" demez). Basmak, etiketle adlandırılan bir [Sheet](#/Components/Sheet) içinde NURVUS'un saat listesini açar: her `step` dakikada bir saat, `min` ile `max` arasında; her satır parmak için 44 yüksekliğinde, seçilen saat vurgu rengiyle doldurulmuş ve görünen yedi satırın ortasında (ya da hiçbiri seçilmemişse şimdiye en yakın saat). Bir saate basmak onu alır ve Sheet'i kapatır. Bu, sistemin çarkı değil, NURVUS'un kendi listesidir: telefonda DateField'ın ay ızgarasıyla aynı kural; bir uygulamanın kurup derlemesi gereken, yerel kod içeren ek bir paket yok ve her telefonda aynı görünüm. Sistemin çarkını isteyen bir uygulama `@react-native-community/datetimepicker` paketini kendisi ekleyebilir ve aynı `HH:MM` değerini korur."
+      },
+      "ru": {
+        "title": "На телефоне",
+        "text": "В `@nurvus/native` поле — та же рамка, а время показано в формате часов самого телефона и записано так, как его записывает список («9:00 AM», без нуля впереди, так что в рамке никогда не стоит «09:00 AM» над «9:00 AM» в списке). Нажатие открывает список времени NURVUS в [Sheet](#/Components/Sheet), названном по метке: каждые `step` минут от `min` до `max`, каждая строка высотой 44 под палец, выбранное время залито акцентным цветом и стоит посередине семи видимых строк (или время, ближайшее к текущему, если ничего не выбрано). Нажатие на время выбирает его и закрывает Sheet. Это собственный список NURVUS, а не системное колесо: то же правило, что и для сетки месяца DateField на телефоне, — никакого дополнительного пакета с нативным кодом, который приложению пришлось бы устанавливать и собирать, и одинаковый вид на любом телефоне. Приложение, которому нужно системное колесо, может само добавить `@react-native-community/datetimepicker` и сохранить то же значение `HH:MM`."
+      },
+      "zh": {
+        "title": "在手机上",
+        "text": "在 `@nurvus/native` 中，字段是同样的方框，时间采用手机自己的时钟格式，写法与列表一致（“9:00 AM”，前面不加零，因此不会出现列表写“9:00 AM”而方框写“09:00 AM”的情况）。按一下会在以标签命名的 [Sheet](#/Components/Sheet) 中打开 NURVUS 的时间列表：每隔 `step` 分钟一个时间，从 `min` 到 `max`，每行高 44 以便手指点按，已选的时间用强调色填充，并位于所显示的七行的中间（没有选择时，则是离现在最近的时间）。按某个时间会选定它并关闭 Sheet。这是 NURVUS 自己的列表，不是系统的滚轮：与手机上 DateField 的月份网格是同一条规则，应用无需安装和构建带原生代码的额外包，并且在每部手机上外观都相同。想用系统滚轮的应用可以自行添加 `@react-native-community/datetimepicker`，并保留同样的 `HH:MM` 值。"
+      },
+      "pt": {
+        "title": "Em um Celular",
+        "text": "No `@nurvus/native`, o campo é a mesma caixa, com a hora no relógio do próprio celular, escrita como a lista a escreve (\"9:00 AM\", sem zero na frente, de modo que a caixa nunca diz \"09:00 AM\" sobre o \"9:00 AM\" da lista). Um toque abre a lista de horários do NURVUS em um [Sheet](#/Components/Sheet) nomeado pelo rótulo: a cada `step` minutos de `min` a `max`, cada linha com 44 de altura para um dedo, o horário escolhido preenchido com a cor de destaque e no meio das sete linhas que aparecem (ou o horário mais próximo de agora, quando nenhum foi escolhido). Um toque em um horário o escolhe e fecha o sheet. É a lista do próprio NURVUS, não a roda do sistema: a mesma regra da grade de mês do DateField em um celular, sem pacote extra com código nativo para um app instalar e compilar, e o mesmo visual em todos os celulares. Um app que queira a roda do sistema pode adicionar `@react-native-community/datetimepicker` por conta própria e manter o mesmo valor `HH:MM`."
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "description": {
+    "en": "A heading, `<h1>` to `<h6>`, in the theme's text color. For the larger\ntype roles (display, title, caption) use `Text` with a `variant`.",
+    "ja": {
+      "lede": "見出しです。`<h1>` から `<h6>` まで、テーマのテキストカラーで表示されます。",
+      "rest": "より大きな文字の役割（display、title、caption）には、`Text` に `variant` を指定して使ってください。"
+    },
+    "tr": {
+      "lede": "Bir başlık: `<h1>` ile `<h6>` arası, temanın metin renginde.",
+      "rest": "Daha büyük yazı rolleri (display, title, caption) için `Text` bileşenini bir `variant` ile kullanın."
+    },
+    "ru": {
+      "lede": "Заголовок, от `<h1>` до `<h6>`, в цвете текста темы.",
+      "rest": "Для более крупных типографских ролей (display, title, caption) используйте `Text` с `variant`."
+    },
+    "zh": {
+      "lede": "标题，从 `<h1>` 到 `<h6>`，采用主题的文本颜色。",
+      "rest": "更大的文字角色（display、title、caption）请使用带 `variant` 的 `Text`。"
+    },
+    "pt": {
+      "lede": "Um título, de `<h1>` a `<h6>`, na cor de texto do tema.",
+      "rest": "Para os papéis tipográficos maiores (display, title, caption), use `Text` com uma `variant`."
+    }
+  },
+  "sections": {
+    "Levels": {
+      "en": "",
+      "ja": {
+        "title": "レベル",
+        "text": ""
+      },
+      "tr": {
+        "title": "Düzeyler",
+        "text": ""
+      },
+      "ru": {
+        "title": "Уровни",
+        "text": ""
+      },
+      "zh": {
+        "title": "级别",
+        "text": ""
+      },
+      "pt": {
+        "title": "Níveis",
+        "text": ""
+      }
+    }
+  }
+}

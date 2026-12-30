@@ -1,0 +1,165 @@
+{
+  "description": {
+    "en": "The world's countries, each shaded by its number: where visitors came from, where orders go. One hue in five steps,\nfurther from the ground the more a place has (darker in a light theme, brighter in a dark one); a place with nothing\nstays grey, and a country too small to see gets a dot. A key under the map names the steps. Every lit place says its\nnumber in words (a screen reader, and a tooltip under the pointer or the focus), and a table under the map holds\nevery number, so colour and the tooltip only add. The places are a list named by `label` with one tab stop: ← →\nmove along them from the largest down, Home and End go to the ends.",
+    "ja": {
+      "lede": "世界の国々を、それぞれの数値に応じた濃淡で示します。訪問者がどこから来たか、注文がどこへ行くか、といった内容に使います。",
+      "rest": "1 つの色相を 5 段階で使い、数が多い場所ほど背景から離れた色になります（ライトテーマでは暗く、ダークテーマでは明るく）。何もない場所はグレーのままで、小さすぎて見えない国には点が付きます。地図の下の凡例が各段階を示します。色の付いた場所はどれも数値を言葉で伝え（スクリーンリーダーと、ポインターまたはフォーカスの下のツールチップ）、地図の下の表にすべての数値が入っているので、色とツールチップは補足にすぎません。場所は `label` で名前が付いたリストで、タブストップは 1 つです。← → で大きい順に移動し、Home と End で両端に移動します。"
+    },
+    "tr": {
+      "lede": "Dünyanın ülkeleri; her biri kendi sayısına göre tonlanır: ziyaretçilerin nereden geldiği, siparişlerin nereye gittiği.",
+      "rest": "Beş basamaklı tek bir renk özü; bir yerin sayısı ne kadar çoksa rengi zeminden o kadar uzaklaşır (açık temada daha koyu, koyu temada daha parlak); hiçbir şeyi olmayan yer gri kalır, görülemeyecek kadar küçük bir ülke de bir nokta alır. Haritanın altındaki açıklama basamakları adlandırır. Renklenen her yer sayısını sözcüklerle söyler (ekran okuyucu ve imlecin ya da odağın altında bir ipucu balonu), haritanın altındaki tablo da her sayıyı içerir; yani renk ve ipucu balonu yalnızca ek bilgidir. Yerler, `label` ile adlandırılmış, tek sekme duraklı bir listedir: ← → en büyükten küçüğe doğru aralarında ilerletir, Home ve End uçlara götürür."
+    },
+    "ru": {
+      "lede": "Страны мира, каждая закрашена по своему числу: откуда пришли посетители, куда уходят заказы.",
+      "rest": "Один цветовой тон в пять ступеней: чем больше у места, тем дальше цвет от фона (темнее в светлой теме, ярче в тёмной); место без данных остаётся серым, а страна, слишком маленькая, чтобы её разглядеть, получает точку. Легенда под картой называет ступени. Каждое закрашенное место сообщает своё число словами (программа чтения с экрана и подсказка под указателем или фокусом), а таблица под картой содержит все числа, так что цвет и подсказка лишь дополняют. Места — это список с именем из `label` и одной точкой табуляции: ← → перемещают по ним от большего к меньшему, Home и End переходят в начало и в конец."
+    },
+    "zh": {
+      "lede": "世界各国，每个国家按其数值着色：访客来自哪里、订单发往哪里。",
+      "rest": "一个色相分五级，某地数值越多，颜色离底色越远（浅色主题中更深，深色主题中更亮）；没有数值的地方保持灰色，小到看不见的国家用一个圆点表示。地图下方的图例说明各级。每个有颜色的地方都用文字说出它的数值（屏幕阅读器，以及指针或焦点下方的工具提示），地图下方的表格列出所有数值，因此颜色和工具提示只是补充。这些地方是一个由 `label` 命名的列表，只有一个 Tab 停靠点：← → 按从大到小的顺序在它们之间移动，Home 和 End 跳到两端。"
+    },
+    "pt": {
+      "lede": "Os países do mundo, cada um sombreado conforme o seu número: de onde vieram os visitantes, para onde vão os pedidos.",
+      "rest": "Um só matiz em cinco degraus, mais distante do fundo quanto mais um lugar tem (mais escuro em um tema claro, mais brilhante em um escuro); um lugar sem nada fica cinza, e um país pequeno demais para ser visto ganha um ponto. Uma legenda sob o mapa nomeia os degraus. Cada lugar aceso diz seu número em palavras (um leitor de tela e um tooltip sob o ponteiro ou o foco), e uma tabela sob o mapa traz todos os números, então a cor e o tooltip apenas complementam. Os lugares são uma lista nomeada por `label`, com uma única parada de tabulação: ← → percorrem os lugares do maior para o menor, Home e End vão para as pontas."
+    }
+  },
+  "sections": {
+    "Visits by Country": {
+      "en": "Made-up numbers. `valueLabel` puts the number in words for the tooltip and a screen reader, and `rangeLabel` does the same for the key. Singapore and Hong Kong are too small to see at this size, so they get a dot.",
+      "ja": {
+        "title": "国別の訪問数",
+        "text": "架空の数値です。`valueLabel` はツールチップとスクリーンリーダー向けに数値を言葉にし、`rangeLabel` は凡例に対して同じことをします。シンガポールと香港はこのサイズでは小さすぎて見えないので、点が付きます。"
+      },
+      "tr": {
+        "title": "Ülkeye Göre Ziyaretler",
+        "text": "Uydurma sayılar. `valueLabel`, ipucu balonu ve ekran okuyucu için sayıyı sözcüklere döker; `rangeLabel` aynısını açıklama için yapar. Singapur ve Hong Kong bu boyutta görülemeyecek kadar küçüktür, bu yüzden birer nokta alırlar."
+      },
+      "ru": {
+        "title": "Посещения по странам",
+        "text": "Выдуманные числа. `valueLabel` записывает число словами для подсказки и программы чтения с экрана, а `rangeLabel` делает то же для легенды. Сингапур и Гонконг при таком размере слишком малы, чтобы их разглядеть, поэтому получают точку."
+      },
+      "zh": {
+        "title": "各国访问量",
+        "text": "虚构的数字。`valueLabel` 把数值写成文字，供工具提示和屏幕阅读器使用，`rangeLabel` 对图例做同样的事。新加坡和香港在这个尺寸下小到看不见，所以用圆点表示。"
+      },
+      "pt": {
+        "title": "Visitas por País",
+        "text": "Números inventados. `valueLabel` põe o número em palavras para o tooltip e para um leitor de tela, e `rangeLabel` faz o mesmo para a legenda. Singapura e Hong Kong são pequenos demais para serem vistos neste tamanho, então ganham um ponto."
+      }
+    },
+    "In a Panel": {
+      "en": "A map reads best in a card with a title and a line on what is counted. Here the card fades (`variant=\"gradient\"`), as on a page of figures.",
+      "ja": {
+        "title": "Panel の中で",
+        "text": "地図は、タイトルと、何を数えているかを示す 1 行のあるカードの中で最も読みやすくなります。ここでは、数値のページと同じように、カードにグラデーションをかけています（`variant=\"gradient\"`）。"
+      },
+      "tr": {
+        "title": "Bir Panel İçinde",
+        "text": "Bir harita en iyi, başlığı ve neyin sayıldığını söyleyen bir satırı olan bir kartta okunur. Burada kart, rakamlarla dolu bir sayfadaki gibi renk geçişlidir (`variant=\"gradient\"`)."
+      },
+      "ru": {
+        "title": "В Panel",
+        "text": "Карта лучше всего читается в карточке с заголовком и строкой о том, что подсчитано. Здесь карточка с градиентом (`variant=\"gradient\"`), как на странице с показателями."
+      },
+      "zh": {
+        "title": "在 Panel 中",
+        "text": "地图放在带有标题和一行统计说明的卡片里最容易阅读。这里的卡片带渐变（`variant=\"gradient\"`），就像在数据页面上一样。"
+      },
+      "pt": {
+        "title": "Em um Panel",
+        "text": "Um mapa é mais bem lido em um cartão com um título e uma linha sobre o que é contado. Aqui o cartão tem um gradiente (`variant=\"gradient\"`), como em uma página de números."
+      }
+    },
+    "Bigger Numbers and Your Own Steps": {
+      "en": "The five steps start at 1, 2, 4, 8 and 16 for numbers up to 31, and grow with the largest value after that (1, 100, 200, 400 and 800 for a thousand), so the darkest step is always reached. `steps` sets where each one starts yourself.",
+      "ja": {
+        "title": "大きな数値と独自の段階",
+        "text": "5 つの段階は、31 までの数値では 1、2、4、8、16 から始まり、それ以降は最大値に合わせて大きくなります（1000 の場合は 1、100、200、400、800）。そのため、最も濃い段階に必ず届きます。`steps` を使うと、各段階の開始値を自分で設定できます。"
+      },
+      "tr": {
+        "title": "Daha Büyük Sayılar ve Kendi Basamaklarınız",
+        "text": "Beş basamak, 31'e kadar olan sayılarda 1, 2, 4, 8 ve 16'dan başlar; bundan sonra en büyük değerle birlikte büyür (bin için 1, 100, 200, 400 ve 800), böylece en koyu basamağa her zaman ulaşılır. `steps` ile her birinin nereden başlayacağını kendiniz belirlersiniz."
+      },
+      "ru": {
+        "title": "Большие числа и собственные ступени",
+        "text": "Пять ступеней начинаются с 1, 2, 4, 8 и 16 для чисел до 31, а дальше растут вместе с наибольшим значением (1, 100, 200, 400 и 800 для тысячи), так что самая тёмная ступень всегда достигается. `steps` позволяет самим задать, где начинается каждая."
+      },
+      "zh": {
+        "title": "更大的数值与自定义分级",
+        "text": "对于 31 以内的数值，五级分别从 1、2、4、8 和 16 开始，超过之后随最大值增长（最大值为一千时是 1、100、200、400 和 800），因此总能达到最深的一级。`steps` 让你自己设定每一级的起点。"
+      },
+      "pt": {
+        "title": "Números Maiores e Seus Próprios Degraus",
+        "text": "Os cinco degraus começam em 1, 2, 4, 8 e 16 para números até 31 e, depois disso, crescem com o maior valor (1, 100, 200, 400 e 800 para mil), de modo que o degrau mais escuro é sempre alcançado. `steps` permite que você mesmo defina onde cada um começa."
+      }
+    },
+    "Nothing Yet": {
+      "en": "With no numbers the map is still drawn, all grey, and says so under it.",
+      "ja": {
+        "title": "まだ何もないとき",
+        "text": "数値がなくても地図は描かれ、すべてグレーになり、その下にその旨を表示します。"
+      },
+      "tr": {
+        "title": "Henüz Bir Şey Yok",
+        "text": "Sayı olmadığında harita yine çizilir, tümüyle gri olur ve altında bunu söyler."
+      },
+      "ru": {
+        "title": "Пока ничего нет",
+        "text": "Без чисел карта всё равно рисуется, целиком серая, и сообщает об этом под собой."
+      },
+      "zh": {
+        "title": "尚无数据",
+        "text": "没有数值时地图仍会绘制，全部为灰色，并在下方说明这一点。"
+      },
+      "pt": {
+        "title": "Nada Ainda",
+        "text": "Sem números, o mapa ainda é desenhado, todo cinza, e diz isso abaixo dele."
+      }
+    },
+    "In Another Language": {
+      "en": "The places' names come from the browser's own list of regions, in `locale`. `nameLabel` changes one your way.",
+      "ja": {
+        "title": "別の言語で",
+        "text": "場所の名前は、`locale` の言語で、ブラウザー自身の地域リストから取得します。`nameLabel` を使うと、そのうちの 1 つを独自の名前に変更できます。"
+      },
+      "tr": {
+        "title": "Başka Bir Dilde",
+        "text": "Yerlerin adları, tarayıcının kendi bölge listesinden, `locale` dilinde gelir. `nameLabel` birini istediğiniz gibi değiştirir."
+      },
+      "ru": {
+        "title": "На другом языке",
+        "text": "Названия мест берутся из собственного списка регионов браузера на языке `locale`. `nameLabel` меняет одно из них по-вашему."
+      },
+      "zh": {
+        "title": "使用其他语言",
+        "text": "地名来自浏览器自带的地区列表，使用 `locale` 指定的语言。`nameLabel` 可以按你的方式更改其中某个名称。"
+      },
+      "pt": {
+        "title": "Em Outro Idioma",
+        "text": "Os nomes dos lugares vêm da lista de regiões do próprio navegador, em `locale`. `nameLabel` muda um deles do seu jeito."
+      }
+    },
+    "Rules": {
+      "en": "- **One hue, five steps.** More is further from the ground: darker in a light theme, brighter in a dark one. A place with nothing stays grey.\n- **Never colour alone.** The key names the steps, every lit place says its number (tooltip, screen reader), and the table holds them all. Keep the table, or give the numbers beside the map (a BarList).\n- **A dot for a country too small to see.** The key says what a dot is when there is one.\n- **Counts, not rates.** Big countries draw the eye: say what is counted in the title, and use a BarList when the ranking matters more than the place.\n- **The shapes.** Natural Earth's countries (public domain), in the Equal Earth projection, without Antarctica. A place the map has no shape or dot for is named under it (\"Not on the map\") and stays in the table.",
+      "ja": {
+        "title": "ルール",
+        "text": "- **1 つの色相、5 つの段階**。多いほど背景から離れます。ライトテーマでは暗く、ダークテーマでは明るくなります。何もない場所はグレーのままです。\n- **色だけに頼らない**。凡例が各段階を示し、色の付いた場所はどれも数値を伝え（ツールチップ、スクリーンリーダー）、表にすべてが入っています。表を残すか、地図の横に数値を示してください（BarList）。\n- **小さすぎて見えない国には点**。点がある場合は、凡例が点の意味を説明します。\n- **割合ではなく件数**。大きな国は目を引きます。何を数えているかをタイトルで伝え、場所よりも順位が重要なときは BarList を使ってください。\n- **形**。Natural Earth の国（パブリックドメイン）を Equal Earth 図法で、南極大陸を除いて描いています。地図に形も点もない場所は、地図の下に名前が示され（「Not on the map」）、表には残ります。"
+      },
+      "tr": {
+        "title": "Kurallar",
+        "text": "- **Tek renk özü, beş basamak.** Çok olan zeminden daha uzaktır: açık temada daha koyu, koyu temada daha parlak. Hiçbir şeyi olmayan yer gri kalır.\n- **Asla yalnızca renk değil.** Açıklama basamakları adlandırır, renklenen her yer sayısını söyler (ipucu balonu, ekran okuyucu) ve tablo hepsini içerir. Tabloyu koruyun ya da sayıları haritanın yanında verin (bir BarList).\n- **Görülemeyecek kadar küçük ülkeye bir nokta.** Nokta varsa açıklama onun ne olduğunu söyler.\n- **Oran değil, adet.** Büyük ülkeler göz çeker: neyin sayıldığını başlıkta söyleyin ve sıralama yerden daha önemliyse bir BarList kullanın.\n- **Şekiller.** Natural Earth'ün ülkeleri (kamu malı), Equal Earth projeksiyonunda, Antarktika olmadan. Haritada şekli ya da noktası olmayan bir yer haritanın altında adıyla anılır (\"Not on the map\") ve tabloda kalır."
+      },
+      "ru": {
+        "title": "Правила",
+        "text": "- **Один цветовой тон, пять ступеней.** Чем больше, тем дальше от фона: темнее в светлой теме, ярче в тёмной. Место без данных остаётся серым.\n- **Никогда один только цвет.** Легенда называет ступени, каждое закрашенное место сообщает своё число (подсказка, программа чтения с экрана), а таблица содержит их все. Оставьте таблицу или дайте числа рядом с картой (BarList).\n- **Точка для страны, слишком маленькой, чтобы её разглядеть.** Легенда объясняет, что такое точка, если она есть.\n- **Количества, а не доли.** Большие страны притягивают взгляд: скажите в заголовке, что подсчитано, и используйте BarList, когда порядок важнее места.\n- **Контуры.** Страны из Natural Earth (общественное достояние) в проекции Equal Earth, без Антарктиды. Место, для которого на карте нет ни контура, ни точки, названо под ней («Not on the map») и остаётся в таблице."
+      },
+      "zh": {
+        "title": "规则",
+        "text": "- **一个色相，五级**。越多离底色越远：浅色主题中更深，深色主题中更亮。没有数值的地方保持灰色。\n- **绝不只靠颜色**。图例说明各级，每个有颜色的地方都说出它的数值（工具提示、屏幕阅读器），表格则列出全部数值。保留表格，或在地图旁边给出数值（用 BarList）。\n- **小到看不见的国家用圆点**。有圆点时，图例会说明圆点的含义。\n- **是数量，不是比率**。大国更吸引视线：在标题中说明统计的是什么，当排名比地点更重要时请使用 BarList。\n- **形状**。采用 Natural Earth 的国家数据（公有领域）和 Equal Earth 投影，不含南极洲。地图上既没有形状也没有圆点的地方，会在地图下方列出名称（“Not on the map”），并保留在表格中。"
+      },
+      "pt": {
+        "title": "Regras",
+        "text": "- **Um matiz, cinco degraus.** Mais é mais distante do fundo: mais escuro em um tema claro, mais brilhante em um escuro. Um lugar sem nada fica cinza.\n- **Nunca só a cor.** A legenda nomeia os degraus, cada lugar aceso diz seu número (tooltip, leitor de tela) e a tabela traz todos. Mantenha a tabela, ou dê os números ao lado do mapa (um BarList).\n- **Um ponto para um país pequeno demais para ser visto.** A legenda diz o que é um ponto quando há um.\n- **Contagens, não taxas.** Países grandes atraem o olhar: diga o que é contado no título e use um BarList quando a classificação importar mais do que o lugar.\n- **As formas.** Os países do Natural Earth (domínio público), na projeção Equal Earth, sem a Antártida. Um lugar para o qual o mapa não tem forma nem ponto é citado abaixo dele (\"Not on the map\") e continua na tabela."
+      }
+    }
+  }
+}

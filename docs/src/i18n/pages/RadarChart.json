@@ -1,0 +1,165 @@
+{
+  "description": {
+    "en": "Several scores of one thing, each on its own axis out from the middle, joined into a shape: skills, a product's\nstrengths, how a plan meets each goal. Evenly spaced rings (a quarter of `max` apart\nunless `rings` says); the shape in the theme's chart-1 over chart-area; the highest point's dot bigger, in the warning\ncolour, its label bold with a star. The labels are the caption size at any width, read away from the middle. A screen\nreader hears each axis and its value in a list named by `label`, the highest one said so, and a table under the chart\nholds every number.",
+    "ja": {
+      "lede": "1 つの対象についての複数のスコアを、それぞれ中心から外へ伸びる軸に取り、つないで 1 つの形にします。スキル、製品の強み、計画が各目標をどれだけ満たすか、などです。",
+      "rest": "リングは等間隔です（`rings` で指定しない限り、`max` の 4 分の 1 ごと）。形はテーマの chart-1 で chart-area の上に描きます。最も高い点のドットは大きく、警告色で、そのラベルは太字で星が付きます。ラベルはどの幅でもキャプションのサイズで、中心から外へ向かって読まれます。スクリーンリーダーには、`label` を名前とするリストの中で各軸とその値が読み上げられ、最も高いものはそうと伝えられます。チャートの下の表にすべての数値があります。"
+    },
+    "tr": {
+      "lede": "Tek bir şeyin birkaç puanı; her biri ortadan dışarı uzanan kendi ekseninde, birleştirilip bir şekil oluşturur: beceriler, bir ürünün güçlü yanları, bir planın her hedefi ne kadar karşıladığı.",
+      "rest": "Eşit aralıklı halkalar (`rings` başka söylemedikçe `max` değerinin çeyreği arayla); şekil, chart-area üzerinde temanın chart-1 renginde; en yüksek noktanın noktası daha büyük, uyarı renginde, etiketi kalın ve yıldızlı. Etiketler her genişlikte alt yazı boyutundadır ve ortadan dışarı doğru okunur. Ekran okuyucu her ekseni ve değerini `label` ile adlandırılan bir listede okur, en yükseğin en yüksek olduğunu söyler; grafiğin altındaki bir tablo da her sayıyı içerir."
+    },
+    "ru": {
+      "lede": "Несколько оценок одного объекта, каждая на своей оси от центра, соединённые в фигуру: навыки, сильные стороны продукта, то, насколько план отвечает каждой цели.",
+      "rest": "Равномерно расположенные кольца (через четверть `max`, если `rings` не задаёт иное); фигура — цветом chart-1 темы поверх chart-area; точка наибольшего значения крупнее, цвета предупреждения, её подпись полужирная со звёздочкой. Подписи имеют размер подписи при любой ширине и читаются от центра наружу. Программа чтения с экрана произносит каждую ось и её значение в списке, названном через `label`, и отмечает наибольшее, а таблица под диаграммой содержит все числа."
+    },
+    "zh": {
+      "lede": "同一事物的几项得分，各自落在一条从中心向外的轴上，连成一个形状：技能、产品的优势、一份计划对各项目标的达成情况。",
+      "rest": "等距的环（除非 `rings` 另有指定，否则间隔为 `max` 的四分之一）；形状用主题的 chart-1 画在 chart-area 之上；最高点的圆点更大，使用警告色，其标签加粗并带一颗星。标签在任何宽度下都是说明文字的字号，从中心向外排。屏幕阅读器会在一个以 `label` 命名的列表中读出每条轴及其数值，并说明哪个最高，图表下方的表格则包含每个数字。"
+    },
+    "pt": {
+      "lede": "Várias pontuações de uma mesma coisa, cada uma em seu próprio eixo a partir do centro, unidas em uma forma: habilidades, os pontos fortes de um produto, como um plano atende a cada objetivo.",
+      "rest": "Anéis igualmente espaçados (a um quarto de `max` um do outro, a menos que `rings` diga outra coisa); a forma no chart-1 do tema sobre chart-area; o ponto mais alto com um círculo maior, na cor de aviso, e seu rótulo em negrito com uma estrela. Os rótulos têm o tamanho de legenda em qualquer largura e são lidos do centro para fora. Um leitor de tela diz cada eixo e seu valor em uma lista nomeada por `label`, indicando qual é o mais alto, e uma tabela sob o gráfico contém todos os números."
+    }
+  },
+  "sections": {
+    "Skills": {
+      "en": "A person's skills: eight axes out of 100, four rings at a quarter each. Creativity is the highest, so it stands out.",
+      "ja": {
+        "title": "スキル",
+        "text": "ある人のスキルです。100 点満点の 8 つの軸に、4 分の 1 ごとの 4 本のリングがあります。Creativity が最も高いので、際立ちます。"
+      },
+      "tr": {
+        "title": "Beceriler",
+        "text": "Bir kişinin becerileri: 100 üzerinden sekiz eksen, her biri çeyrek arayla dört halka. En yükseği Creativity'dir, bu yüzden öne çıkar."
+      },
+      "ru": {
+        "title": "Навыки",
+        "text": "Навыки человека: восемь осей по шкале до 100, четыре кольца через четверть. Creativity — наибольшее значение, поэтому оно выделено."
+      },
+      "zh": {
+        "title": "技能",
+        "text": "一个人的技能：八条轴，满分 100，四个环，各隔四分之一。Creativity 最高，所以它被突出显示。"
+      },
+      "pt": {
+        "title": "Habilidades",
+        "text": "As habilidades de uma pessoa: oito eixos, de um total de 100, e quatro anéis a um quarto cada. Creativity é a mais alta, por isso se destaca."
+      }
+    },
+    "Fewer Axes": {
+      "en": "Five axes make a pentagon. Made up: a coffee's tasting notes, each out of 5, so `max={ 5 }` and five rings, one for each step; `format` writes the number in the table.",
+      "ja": {
+        "title": "軸が少ない場合",
+        "text": "5 つの軸は五角形になります。架空の例です。コーヒーのテイスティングノートで、それぞれ 5 点満点なので、`max={ 5 }` と、1 段階ごとに 1 本で 5 本のリングにしています。`format` は表の中の数値の書き方を決めます。"
+      },
+      "tr": {
+        "title": "Daha Az Eksen",
+        "text": "Beş eksen bir beşgen oluşturur. Uydurma veri: bir kahvenin tadım notları, her biri 5 üzerinden; bu yüzden `max={ 5 }` ve her adım için bir tane olmak üzere beş halka; `format` tablodaki sayıyı yazar."
+      },
+      "ru": {
+        "title": "Меньше осей",
+        "text": "Пять осей образуют пятиугольник. Вымышленные данные: дегустационные ноты кофе, каждая по шкале до 5, поэтому `max={ 5 }` и пять колец, по одному на каждый шаг; `format` записывает число в таблице."
+      },
+      "zh": {
+        "title": "较少的轴",
+        "text": "五条轴构成一个五边形。虚构数据：一款咖啡的风味记录，每项满分 5，所以用 `max={ 5 }` 和五个环，每一级一个；`format` 决定表格中数字的写法。"
+      },
+      "pt": {
+        "title": "Menos Eixos",
+        "text": "Cinco eixos formam um pentágono. Dados fictícios: as notas de degustação de um café, cada uma de um total de 5, portanto `max={ 5 }` e cinco anéis, um para cada degrau; `format` escreve o número na tabela."
+      }
+    },
+    "No Highlight": {
+      "en": "`highlight=\"none\"` when no point should stand out: here a team's answers, where the highest is not the news. Made up: the share who agreed with each, in percent.",
+      "ja": {
+        "title": "ハイライトなし",
+        "text": "どの点も際立たせたくないときは `highlight=\"none\"` にします。ここではチームの回答で、最も高いものが注目点ではありません。架空の例です。それぞれに同意した人の割合（パーセント）です。"
+      },
+      "tr": {
+        "title": "Vurgusuz",
+        "text": "Hiçbir noktanın öne çıkmaması gerektiğinde `highlight=\"none\"`: burada bir ekibin yanıtları var, en yükseği asıl haber değil. Uydurma veri: her birine katılanların payı, yüzde olarak."
+      },
+      "ru": {
+        "title": "Без выделения",
+        "text": "`highlight=\"none\"`, когда ни одна точка не должна выделяться: здесь ответы команды, где наибольшее значение — не главное. Вымышленные данные: доля согласившихся с каждым утверждением, в процентах."
+      },
+      "zh": {
+        "title": "不突出显示",
+        "text": "不希望任何点突出时，用 `highlight=\"none\"`：这里是一个团队的回答，最高的那项并不是重点。虚构数据：同意每一项的人所占的比例，以百分比表示。"
+      },
+      "pt": {
+        "title": "Sem Destaque",
+        "text": "`highlight=\"none\"` quando nenhum ponto deve se destacar: aqui, as respostas de uma equipe, em que a mais alta não é a notícia. Dados fictícios: a parcela que concordou com cada uma, em porcentagem."
+      }
+    },
+    "Nothing to Show": {
+      "en": "No axes: `emptyLabel` says so in the chart's place.",
+      "ja": {
+        "title": "表示するものがないとき",
+        "text": "軸がない場合です。`emptyLabel` がチャートの場所でそれを伝えます。"
+      },
+      "tr": {
+        "title": "Gösterilecek Bir Şey Yok",
+        "text": "Eksen yok: `emptyLabel` bunu grafiğin yerinde söyler."
+      },
+      "ru": {
+        "title": "Нечего показывать",
+        "text": "Осей нет: `emptyLabel` сообщает об этом на месте диаграммы."
+      },
+      "zh": {
+        "title": "无内容可显示",
+        "text": "没有轴：`emptyLabel` 会在图表的位置说明这一点。"
+      },
+      "pt": {
+        "title": "Nada para Mostrar",
+        "text": "Sem eixos: `emptyLabel` diz isso no lugar do gráfico."
+      }
+    },
+    "In Another Language": {
+      "en": "A coffee's taste in Japanese, as a Japanese café's card draws it, out of 5. Every word is a prop: `label` and the axes' own labels; `valueLabel`, each value in words for a screen reader; `table`, the words that open the table; `keyName` and `valueName`, its column headings; `highestLabel`, what a screen reader hears after the highest point's value, punctuation and all (\", the highest\" if you leave it out); `emptyLabel`; and `locale`, the language of the numbers. `lang` tells a screen reader to read it all in Japanese. Japanese, Chinese and Korean have no spaces for a label to wrap at, so a long label breaks mid-word on a narrow phone: keep each to about six characters (アクセシビリティ, eight, breaks at 360 wide).",
+      "ja": {
+        "title": "別の言語で",
+        "text": "日本語で表したコーヒーの味です。日本のカフェのカードが描くように、5 点満点です。すべての言葉が prop です。`label` と各軸のラベル、`valueLabel`（スクリーンリーダー向けに各値を言葉にしたもの）、`table`（表を開く言葉）、`keyName` と `valueName`（表の列見出し）、`highestLabel`（最も高い点の値の後にスクリーンリーダーが読み上げる言葉。句読点も含みます。指定しない場合は「, the highest」）、`emptyLabel`、そして `locale`（数値の言語）です。`lang` は、スクリーンリーダーにすべてを日本語で読むよう伝えます。日本語、中国語、韓国語にはラベルが折り返せる空白がないため、長いラベルは幅の狭いスマートフォンで語の途中で改行されます。それぞれ 6 文字程度に収めてください（アクセシビリティは 8 文字で、幅 360 で改行されます）。"
+      },
+      "tr": {
+        "title": "Başka Bir Dilde",
+        "text": "Bir kahvenin tadı Japonca, bir Japon kafesinin kartının çizdiği gibi, 5 üzerinden. Her sözcük bir prop'tur: `label` ve eksenlerin kendi etiketleri; `valueLabel`, ekran okuyucu için her değerin sözcüklerle hâli; `table`, tabloyu açan sözcükler; `keyName` ve `valueName`, tablonun sütun başlıkları; `highestLabel`, en yüksek noktanın değerinden sonra ekran okuyucunun okuduğu şey, noktalama işaretleriyle birlikte (verilmezse \", the highest\"); `emptyLabel`; ve `locale`, sayıların dili. `lang`, ekran okuyucuya hepsini Japonca okumasını söyler. Japonca, Çince ve Korecede bir etiketin alt satıra geçebileceği boşluklar yoktur, bu yüzden uzun bir etiket dar bir telefonda sözcüğün ortasından bölünür: her birini yaklaşık altı karakterde tutun (アクセシビリティ sekiz karakterdir, 360 genişlikte bölünür)."
+      },
+      "ru": {
+        "title": "На другом языке",
+        "text": "Вкус кофе на японском, как его рисует карточка японского кафе, по шкале до 5. Каждое слово — это проп: `label` и собственные подписи осей; `valueLabel` — каждое значение словами для программы чтения с экрана; `table` — слова, которые открывают таблицу; `keyName` и `valueName` — заголовки её столбцов; `highestLabel` — то, что программа чтения с экрана произносит после значения наибольшей точки, вместе с пунктуацией («, the highest», если не указывать); `emptyLabel`; и `locale` — язык чисел. `lang` сообщает программе чтения с экрана, что всё это нужно читать по-японски. В японском, китайском и корейском нет пробелов, по которым подпись могла бы переноситься, поэтому длинная подпись на узком телефоне разрывается посреди слова: держите каждую в пределах примерно шести знаков (アクセシビリティ, восемь знаков, разрывается при ширине 360)."
+      },
+      "zh": {
+        "title": "在另一种语言中",
+        "text": "用日语呈现的一款咖啡的味道，就像日本咖啡馆的卡片所画的那样，满分 5。每个词都是一个属性：`label` 和各条轴自己的标签；`valueLabel`，为屏幕阅读器用文字表述的每个数值；`table`，打开表格的文字；`keyName` 和 `valueName`，表格的列标题；`highestLabel`，屏幕阅读器在最高点的数值之后读出的内容，包括标点（省略时为“, the highest”）；`emptyLabel`；以及 `locale`，数字所用的语言。`lang` 告诉屏幕阅读器全部用日语朗读。日语、中文和韩语没有可供标签换行的空格，所以长标签在窄屏手机上会在词中间断开：每个标签请控制在六个字符左右（アクセシビリティ有八个字符，在 360 宽时会断开）。"
+      },
+      "pt": {
+        "title": "Em Outro Idioma",
+        "text": "O sabor de um café em japonês, como o cartão de um café japonês o desenha, de um total de 5. Cada palavra é uma prop: `label` e os rótulos dos próprios eixos; `valueLabel`, cada valor em palavras para um leitor de tela; `table`, as palavras que abrem a tabela; `keyName` e `valueName`, os títulos de suas colunas; `highestLabel`, o que um leitor de tela diz depois do valor do ponto mais alto, com pontuação e tudo (\", the highest\" se você o omitir); `emptyLabel`; e `locale`, o idioma dos números. `lang` diz ao leitor de tela para ler tudo em japonês. Japonês, chinês e coreano não têm espaços onde um rótulo possa quebrar, então um rótulo longo quebra no meio da palavra em um celular estreito: mantenha cada um com cerca de seis caracteres (アクセシビリティ, oito, quebra a 360 de largura)."
+      }
+    },
+    "Rules": {
+      "en": "- **One thing, one shape.** A RadarChart is one series, so no legend: the shape's line is the theme's `chart-1` (3:1 or more against the page and a Panel in every theme), its fill `chart-area` at 28%, a wash that carries nothing the line does not (Tokyo Neon a blue of its own; every other theme its `chart-1`). Two things to compare are two charts side by side.\n- **Three axes or more, in an order that means something.** The first axis is straight up, the rest clockwise, evenly round. Fewer than three make no shape: use a BarList.\n- **Rings are guides.** Evenly apart (`rings`, 4 if you leave it out), with the axes, in the text colour at 12% and 16%: they help the eye judge a point, and the numbers themselves are in the list and the table. A value past `max` is drawn on the outer ring, a value under 0 in the middle; their numbers stay their own.\n- **The highest, never by colour alone.** With `highlight=\"max\"` (the default) the highest point's dot is bigger (12 across, the others 7), in the warning colour with a glow, and its label bold with a star; a screen reader hears \", the highest\" after its value, and its row in the table has the star too. Two points that share the highest both stand out.\n- **Readable labels at any width.** The labels are the caption size wherever the chart is, muted text, never a chart colour. Each runs away from the middle from where its axis would reach 118%, and wraps within the room it has. The chart fills its column up to `size` (480 if you leave it out), and the rings are as big as the labels beside them let them be, worked out from the labels' own widths: every label on one line while the rings can take half the width, then wrapped at its spaces, and the rings never under a fifth of it (only under that does a word too long for its room break). No two labels come closer than 4: on a small chart the slanted ones move up or down, clear of the one level with the middle, and the top and bottom ones out past them. On a phone the shape is smaller, never the words.\n- **Every number in words.** The drawing is hidden from a screen reader; a list named by `label` says each axis and its value (\"React: 90 out of 100\", `valueLabel`), and the table under the chart (\"Show as a table\") holds every number, headed by `keyName` and `valueName`. Leave the table out (`table={ false }`) only where the numbers are on the page already.\n- **Still.** Nothing moves: the shape is drawn as it is, so there is nothing to turn off for reduced motion.",
+      "ja": {
+        "title": "ルール",
+        "text": "- **1 つの対象に、1 つの形**。RadarChart は 1 系列なので、凡例はありません。形の線はテーマの `chart-1`（どのテーマでも、ページと Panel に対して 3:1 以上）、塗りは 28% の `chart-area` で、線が伝えていないことは何も担わない薄い色面です（Tokyo Neon は独自の青、ほかのテーマはすべて自身の `chart-1`）。2 つのものを比べるときは、2 つのチャートを横に並べます。\n- **軸は 3 本以上、意味のある順序で**。最初の軸は真上で、残りは時計回りに等間隔で並びます。3 本未満では形になりません。BarList を使ってください。\n- **リングは目安です**。等間隔で（`rings`、指定しない場合は 4）、軸とともに、テキストの色の 12% と 16% で描かれます。点の位置を目で測る助けになり、数値そのものはリストと表にあります。`max` を超える値はいちばん外のリング上に、0 未満の値は中心に描かれます。数値はそのままです。\n- **最も高い点を、色だけで示さない**。`highlight=\"max\"`（既定）では、最も高い点のドットが大きくなり（直径 12、ほかは 7）、警告色で光彩が付き、ラベルは太字で星が付きます。スクリーンリーダーにはその値の後に「, the highest」と読み上げられ、表のその行にも星が付きます。最高値が同じ 2 つの点は、どちらも際立ちます。\n- **どの幅でも読めるラベル**。ラベルはチャートがどこにあってもキャプションのサイズで、控えめな色の文字です。チャートの色は決して使いません。それぞれ、軸が 118% に達する位置から中心と反対の方向へ伸び、与えられた余地の中で折り返します。チャートは `size`（指定しない場合は 480）まで列いっぱいに広がり、リングは横のラベルが許す限り大きくなります。これはラベル自身の幅から計算されます。リングが幅の半分を取れる間はすべてのラベルが 1 行で、その後は空白で折り返され、リングは幅の 5 分の 1 を下回りません（それを下回る場合にのみ、余地に収まらない長い単語が途中で改行されます）。2 つのラベルが 4 より近づくことはありません。小さなチャートでは、斜めの位置のラベルが上か下へ動いて、中心と同じ高さのラベルを避け、上端と下端のラベルはそれらの外側へ出ます。スマートフォンでは形が小さくなり、文字は決して小さくなりません。\n- **すべての数値を言葉で**。図はスクリーンリーダーから隠されます。`label` を名前とするリストが各軸とその値を伝え（「React: 90 out of 100」、`valueLabel`）、チャートの下の表（「Show as a table」）がすべての数値を持ち、`keyName` と `valueName` が見出しになります。表を省く（`table={ false }`）のは、数値がすでにページにある場合だけにしてください。\n- **静止しています**。何も動きません。形はそのままの姿で描かれるので、動きを減らす設定のためにオフにするものはありません。"
+      },
+      "tr": {
+        "title": "Kurallar",
+        "text": "- **Tek şey, tek şekil.** RadarChart tek bir seridir, bu yüzden lejant yoktur: şeklin çizgisi temanın `chart-1` rengidir (her temada sayfaya ve bir Panel'e karşı 3:1 ya da daha fazla), dolgusu %28 `chart-area`; çizginin taşımadığı hiçbir şeyi taşımayan hafif bir dolgu (Tokyo Neon'da kendine özgü bir mavi; diğer her temada kendi `chart-1` rengi). Karşılaştırılacak iki şey, yan yana iki grafiktir.\n- **Üç ya da daha fazla eksen, bir anlam taşıyan sırayla.** İlk eksen dimdik yukarıdadır, kalanlar saat yönünde, çevreye eşit aralıklarla dizilir. Üçten azı şekil oluşturmaz: bir BarList kullanın.\n- **Halkalar kılavuzdur.** Eşit aralıklıdır (`rings`, verilmezse 4) ve eksenlerle birlikte metin renginin %12'si ve %16'sı ile çizilir: gözün bir noktayı değerlendirmesine yardım ederler, sayıların kendisi ise listede ve tablodadır. `max` değerini aşan bir değer dış halkaya, 0'ın altındaki bir değer ortaya çizilir; sayıları olduğu gibi kalır.\n- **En yüksek, asla yalnızca renkle değil.** `highlight=\"max\"` ile (varsayılan) en yüksek noktanın noktası daha büyüktür (çapı 12, diğerleri 7), uyarı renginde ve parıltılıdır, etiketi de kalın ve yıldızlıdır; ekran okuyucu değerinden sonra \", the highest\" der, tablodaki satırında da yıldız vardır. En yükseği paylaşan iki noktanın ikisi de öne çıkar.\n- **Her genişlikte okunur etiketler.** Etiketler grafik nerede olursa olsun alt yazı boyutundadır, soluk metin rengindedir, asla bir grafik rengi değildir. Her biri, ekseninin %118'e ulaşacağı yerden ortadan dışarı doğru uzanır ve elindeki yerin içinde alt satıra geçer. Grafik, sütununu `size` değerine kadar doldurur (verilmezse 480) ve halkalar yanlarındaki etiketlerin izin verdiği kadar büyüktür; bu, etiketlerin kendi genişliklerinden hesaplanır: halkalar genişliğin yarısını alabildiği sürece her etiket tek satırdadır, sonra boşluklarından alt satıra geçer ve halkalar asla genişliğin beşte birinin altına inmez (yalnızca bunun altında, yerine sığmayan uzun bir sözcük bölünür). Hiçbir iki etiket birbirine 4'ten fazla yaklaşmaz: küçük bir grafikte eğik duranlar yukarı ya da aşağı kayarak ortayla aynı hizadakinden uzaklaşır, üstteki ve alttaki de onların dışına çıkar. Telefonda küçülen şekildir, asla sözcükler değil.\n- **Her sayı sözcüklerle.** Çizim ekran okuyucudan gizlidir; `label` ile adlandırılan bir liste her ekseni ve değerini söyler (\"React: 90 out of 100\", `valueLabel`), grafiğin altındaki tablo da (\"Show as a table\") her sayıyı içerir; başlıkları `keyName` ve `valueName` ile verilir. Tabloyu yalnızca sayılar zaten sayfada olduğunda çıkarın (`table={ false }`).\n- **Durağan.** Hiçbir şey hareket etmez: şekil olduğu gibi çizilir, bu yüzden azaltılmış hareket için kapatılacak bir şey yoktur."
+      },
+      "ru": {
+        "title": "Правила",
+        "text": "- **Один объект — одна фигура.** RadarChart — это один ряд данных, поэтому легенды нет: линия фигуры — `chart-1` темы (3:1 или больше относительно страницы и Panel в любой теме), заливка — `chart-area` на 28%, лёгкий фон, который не несёт ничего сверх линии (в Tokyo Neon — собственный синий; в каждой другой теме — её `chart-1`). Два объекта для сравнения — это две диаграммы рядом.\n- **Три оси или больше, в осмысленном порядке.** Первая ось направлена строго вверх, остальные идут по часовой стрелке, равномерно по кругу. Меньше трёх фигуры не образуют: используйте BarList.\n- **Кольца — ориентиры.** Они расположены равномерно (`rings`, 4, если не указывать) и вместе с осями нарисованы цветом текста на 12% и 16%: они помогают глазу оценить точку, а сами числа находятся в списке и в таблице. Значение больше `max` рисуется на внешнем кольце, значение меньше 0 — в центре; их числа остаются собственными.\n- **Наибольшее — никогда не одним цветом.** При `highlight=\"max\"` (по умолчанию) точка наибольшего значения крупнее (12 в поперечнике, остальные 7), цвета предупреждения, со свечением, а её подпись полужирная со звёздочкой; программа чтения с экрана произносит «, the highest» после её значения, и в её строке таблицы тоже стоит звёздочка. Если наибольшее значение делят две точки, выделяются обе.\n- **Читаемые подписи при любой ширине.** Подписи имеют размер подписи, где бы ни стояла диаграмма, приглушённого цвета текста и никогда — цвета диаграммы. Каждая идёт от центра наружу от места, где её ось достигла бы 118%, и переносится в пределах отведённого ей места. Диаграмма заполняет свою колонку до `size` (480, если не указывать), а кольца настолько велики, насколько позволяют подписи рядом с ними; это рассчитывается по ширине самих подписей: каждая подпись в одну строку, пока кольца могут занимать половину ширины, затем перенос по пробелам, и кольца никогда не становятся меньше пятой части ширины (только ниже этого слово, слишком длинное для своего места, разрывается). Никакие две подписи не подходят друг к другу ближе чем на 4: на маленькой диаграмме наклонные сдвигаются вверх или вниз, в сторону от той, что на уровне центра, а верхняя и нижняя — наружу за них. На телефоне меньше становится фигура, но не слова.\n- **Каждое число словами.** Рисунок скрыт от программы чтения с экрана; список, названный через `label`, произносит каждую ось и её значение («React: 90 out of 100», `valueLabel`), а таблица под диаграммой («Show as a table») содержит все числа, с заголовками `keyName` и `valueName`. Убирайте таблицу (`table={ false }`) только там, где числа уже есть на странице.\n- **Неподвижно.** Ничто не движется: фигура рисуется такой, какая она есть, поэтому для уменьшенного движения отключать нечего."
+      },
+      "zh": {
+        "title": "规则",
+        "text": "- **一个事物，一个形状**。RadarChart 是单一系列，所以没有图例：形状的线条是主题的 `chart-1`（在每个主题中相对页面和 Panel 的对比度都不低于 3:1），填充是 28% 的 `chart-area`，一层不承载线条之外任何信息的淡色（Tokyo Neon 用它自己的一种蓝色；其他每个主题都用自己的 `chart-1`）。要比较两个事物，就并排放两个图表。\n- **三条轴或更多，按有意义的顺序排列**。第一条轴指向正上方，其余按顺时针方向均匀排布。少于三条构不成形状：请使用 BarList。\n- **环是参考线**。它们等距排列（`rings`，省略时为 4），与轴一起用 12% 和 16% 的文本颜色绘制：它们帮助眼睛判断一个点的位置，数字本身则在列表和表格里。超过 `max` 的值画在最外层的环上，小于 0 的值画在中心；它们的数字保持原样。\n- **最高值绝不只靠颜色表达**。使用 `highlight=\"max\"`（默认）时，最高点的圆点更大（直径 12，其他为 7），使用警告色并带光晕，其标签加粗并带一颗星；屏幕阅读器会在它的数值之后读出“, the highest”，表格中它所在的行也带有这颗星。并列最高的两个点都会突出显示。\n- **在任何宽度下都清晰可读的标签**。无论图表放在哪里，标签都是说明文字的字号，使用弱化的文本颜色，绝不使用图表颜色。每个标签从其轴延伸到 118% 的位置开始，朝远离中心的方向排，并在所拥有的空间内换行。图表填满所在的列，最大到 `size`（省略时为 480），环的大小以旁边的标签所允许的为限，根据标签自身的宽度计算：只要环还能占到一半宽度，每个标签都排成一行，之后在空格处换行，而环绝不小于宽度的五分之一（只有低于这个限度时，放不下的长词才会被断开）。任何两个标签之间的距离都不小于 4：在小图表上，斜向的标签会上移或下移，避开与中心同高的那个，顶部和底部的标签则移到它们之外。在手机上变小的是形状，绝不是文字。\n- **每个数字都有文字表述**。图形对屏幕阅读器隐藏；一个以 `label` 命名的列表会读出每条轴及其数值（“React: 90 out of 100”，`valueLabel`），图表下方的表格（“Show as a table”）包含每个数字，以 `keyName` 和 `valueName` 作为表头。只有在数字已经出现在页面上时，才省略表格（`table={ false }`）。\n- **静止**。没有任何东西在动：形状按原样绘制，所以没有需要为减少动效而关闭的东西。"
+      },
+      "pt": {
+        "title": "Regras",
+        "text": "- **Uma coisa, uma forma.** Um RadarChart é uma única série, portanto sem legenda: a linha da forma é o `chart-1` do tema (3:1 ou mais contra a página e contra um Panel em todos os temas), seu preenchimento é `chart-area` a 28%, um véu que não carrega nada que a linha não carregue (no Tokyo Neon, um azul próprio; em todos os outros temas, o seu `chart-1`). Duas coisas para comparar são dois gráficos lado a lado.\n- **Três eixos ou mais, em uma ordem que signifique algo.** O primeiro eixo aponta direto para cima, os demais seguem em sentido horário, igualmente distribuídos. Menos de três não formam uma forma: use um BarList.\n- **Os anéis são guias.** Igualmente espaçados (`rings`, 4 se você o omitir), junto com os eixos, na cor do texto a 12% e 16%: ajudam o olho a avaliar um ponto, e os números em si estão na lista e na tabela. Um valor acima de `max` é desenhado no anel externo, um valor abaixo de 0, no centro; seus números continuam os mesmos.\n- **O mais alto, nunca só pela cor.** Com `highlight=\"max\"` (o padrão), o círculo do ponto mais alto é maior (12 de diâmetro, os outros 7), na cor de aviso com um brilho, e seu rótulo fica em negrito com uma estrela; um leitor de tela diz \", the highest\" depois do valor, e sua linha na tabela também tem a estrela. Dois pontos que dividem o valor mais alto se destacam ambos.\n- **Rótulos legíveis em qualquer largura.** Os rótulos têm o tamanho de legenda onde quer que o gráfico esteja, em texto esmaecido, nunca em uma cor do gráfico. Cada um segue para longe do centro a partir de onde seu eixo chegaria a 118%, e quebra dentro do espaço que tem. O gráfico preenche sua coluna até `size` (480 se você o omitir), e os anéis são tão grandes quanto os rótulos ao lado permitem, calculados a partir das larguras dos próprios rótulos: cada rótulo em uma linha enquanto os anéis puderem ocupar metade da largura, depois quebrado nos espaços, e os anéis nunca abaixo de um quinto dela (só abaixo disso uma palavra longa demais para seu espaço é quebrada). Dois rótulos nunca ficam a menos de 4 um do outro: em um gráfico pequeno, os inclinados sobem ou descem, afastando-se daquele que está na altura do centro, e os do topo e da base vão para além deles. Em um celular, a forma fica menor, nunca as palavras.\n- **Cada número em palavras.** O desenho fica oculto para um leitor de tela; uma lista nomeada por `label` diz cada eixo e seu valor (\"React: 90 out of 100\", `valueLabel`), e a tabela sob o gráfico (\"Show as a table\") contém todos os números, com os títulos `keyName` e `valueName`. Deixe a tabela de fora (`table={ false }`) apenas onde os números já estiverem na página.\n- **Parado.** Nada se move: a forma é desenhada como ela é, então não há nada a desligar para movimento reduzido."
+      }
+    }
+  }
+}

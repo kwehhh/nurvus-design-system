@@ -1,0 +1,142 @@
+{
+  "description": {
+    "en": "One choice from a few, side by side in a track: the chosen one raised, with a ring and the text colour, and\n`aria-pressed` on it (Day / Week / Month). The choices are\nbuttons in a group named by `label`, each its own tab stop; Space or Enter chooses. It changes what is shown, at\nonce: for a choice that is saved or sent, use radio buttons in a form. `variant=\"pills\"` sets each choice apart as its\nown pill, the chosen one filled with the accent (the same page's period chips).",
+    "ja": {
+      "lede": "いくつかの選択肢から 1 つを選びます。選択肢はトラックの中に横に並び、選ばれたものは浮き上がって、リングとテキストの色が付き、`aria-pressed` が設定されます（Day / Week / Month）。",
+      "rest": "選択肢は `label` を名前とするグループ内のボタンで、それぞれが独立したタブストップです。Space または Enter で選びます。表示されるものをその場で切り替えます。保存または送信される選択には、フォーム内のラジオボタンを使ってください。`variant=\"pills\"` は、各選択肢を独立したピルとして分け、選ばれたものをアクセントで塗りつぶします（同じページの期間チップ）。"
+    },
+    "tr": {
+      "lede": "Birkaç seçenekten biri, bir ray içinde yan yana: seçili olan yükseltilmiş, halkalı ve metin renginde, üzerinde de `aria-pressed` var (Day / Week / Month).",
+      "rest": "Seçenekler `label` ile adlandırılan bir grup içindeki düğmelerdir, her biri kendi sekme durağıdır; Space ya da Enter seçer. Gösterileni hemen değiştirir: kaydedilen ya da gönderilen bir seçim için bir formda radyo düğmeleri kullanın. `variant=\"pills\"` her seçeneği kendi hapı olarak ayırır, seçili olan vurgu rengiyle doldurulur (aynı sayfanın dönem çipleri)."
+    },
+    "ru": {
+      "lede": "Один вариант из нескольких, рядом друг с другом на дорожке: выбранный приподнят, с кольцом и цветом текста, и на нём стоит `aria-pressed` (Day / Week / Month).",
+      "rest": "Варианты — это кнопки в группе, названной через `label`, каждая — отдельная остановка табуляции; Space или Enter выбирает. Он сразу меняет то, что показано: для выбора, который сохраняется или отправляется, используйте радиокнопки в форме. `variant=\"pills\"` отделяет каждый вариант как собственную «пилюлю», а выбранный заливает акцентным цветом (чипы периода на той же странице)."
+    },
+    "zh": {
+      "lede": "从少数几个选项中选一个，它们并排放在一条轨道里：选中的那个抬起，带有环和文本颜色，并设有 `aria-pressed`（Day / Week / Month）。",
+      "rest": "这些选项是一个以 `label` 命名的组里的按钮，每个都是独立的制表位；按 Space 或 Enter 选择。它会立即改变显示的内容：对于需要保存或提交的选择，请在表单中使用单选按钮。`variant=\"pills\"` 把每个选项分开成各自的胶囊，选中的那个用强调色填充（同一页面上的时段标签）。"
+    },
+    "pt": {
+      "lede": "Uma escolha entre poucas, lado a lado em um trilho: a escolhida fica elevada, com um anel e a cor do texto, e com `aria-pressed` nela (Day / Week / Month).",
+      "rest": "As escolhas são botões em um grupo nomeado por `label`, cada um com sua própria parada de tabulação; Space ou Enter escolhe. Ele muda o que é mostrado, na hora: para uma escolha que é salva ou enviada, use botões de opção em um formulário. `variant=\"pills\"` separa cada escolha como sua própria pílula, com a escolhida preenchida com o destaque (os chips de período da mesma página)."
+    }
+  },
+  "sections": {
+    "Day, Week or Month": {
+      "en": "The people chart's grouping, kept by the page: `value` and `onChange`. Each choice is a button and its own tab stop; Space or Enter chooses.",
+      "ja": {
+        "title": "Day、Week、または Month",
+        "text": "人数のチャートのグループ分けで、ページが保持します。`value` と `onChange` を使います。各選択肢はボタンで、独立したタブストップです。Space または Enter で選びます。"
+      },
+      "tr": {
+        "title": "Day, Week ya da Month",
+        "text": "Kişi grafiğinin gruplaması, sayfa tarafından tutulur: `value` ve `onChange`. Her seçenek bir düğmedir ve kendi sekme durağıdır; Space ya da Enter seçer."
+      },
+      "ru": {
+        "title": "Day, Week или Month",
+        "text": "Группировка диаграммы людей, которую хранит страница: `value` и `onChange`. Каждый вариант — кнопка и отдельная остановка табуляции; Space или Enter выбирает."
+      },
+      "zh": {
+        "title": "Day、Week 或 Month",
+        "text": "人员图表的分组方式，由页面保存：`value` 和 `onChange`。每个选项都是一个按钮，也是独立的制表位；按 Space 或 Enter 选择。"
+      },
+      "pt": {
+        "title": "Day, Week ou Month",
+        "text": "O agrupamento do gráfico de pessoas, mantido pela página: `value` e `onChange`. Cada escolha é um botão e sua própria parada de tabulação; Space ou Enter escolhe."
+      }
+    },
+    "Small, in a Panel's Header": {
+      "en": "`size=\"small\"` (each choice 24px tall) for a [Panel](#/Components/Panel)'s `actions`. Leave `value` out and it keeps its own, starting at `defaultValue` (or the first choice); a choice can be `disabled`.",
+      "ja": {
+        "title": "small、Panel のヘッダーの中で",
+        "text": "`size=\"small\"`（各選択肢の高さ 24px）は、[Panel](#/Components/Panel) の `actions` のためのものです。`value` を省くと、自分で値を保持し、`defaultValue`（または最初の選択肢）から始まります。選択肢は `disabled` にできます。"
+      },
+      "tr": {
+        "title": "Küçük, Bir Panel'in Başlığında",
+        "text": "`size=\"small\"` (her seçenek 24px yüksekliğinde) bir [Panel](#/Components/Panel) bileşeninin `actions` alanı içindir. `value` verilmezse kendi değerini tutar ve `defaultValue` ile (ya da ilk seçenekle) başlar; bir seçenek `disabled` olabilir."
+      },
+      "ru": {
+        "title": "Маленький, в шапке Panel",
+        "text": "`size=\"small\"` (каждый вариант высотой 24px) — для `actions` у [Panel](#/Components/Panel). Если не указывать `value`, он хранит своё значение сам, начиная с `defaultValue` (или с первого варианта); вариант может быть `disabled`."
+      },
+      "zh": {
+        "title": "小号，放在 Panel 的标题行中",
+        "text": "`size=\"small\"`（每个选项高 24px）用于 [Panel](#/Components/Panel) 的 `actions`。省略 `value` 时，它自己保存值，从 `defaultValue`（或第一个选项）开始；选项可以设为 `disabled`。"
+      },
+      "pt": {
+        "title": "Pequeno, no Cabeçalho de um Panel",
+        "text": "`size=\"small\"` (cada escolha com 24px de altura) para as `actions` de um [Panel](#/Components/Panel). Deixe `value` de fora e ele mantém o seu próprio, começando em `defaultValue` (ou na primeira escolha); uma escolha pode ser `disabled`."
+      }
+    },
+    "Pills": {
+      "en": "`variant=\"pills\"` for a row of periods or filters at the top of a page (\"Last 7 days\", \"Last 30 days\"…): no track, each choice its own pill, and the chosen one filled with the accent and edged in it. Keep the track for a few words inside a card.",
+      "ja": {
+        "title": "ピル",
+        "text": "`variant=\"pills\"` は、ページ上部の期間やフィルターの並び（「Last 7 days」「Last 30 days」…）のためのものです。トラックはなく、各選択肢が独立したピルで、選ばれたものはアクセントで塗りつぶされ、アクセントの縁が付きます。カードの中の数語には、トラックのままにしてください。"
+      },
+      "tr": {
+        "title": "Haplar",
+        "text": "`variant=\"pills\"`, sayfanın üstündeki bir dönem ya da filtre sırası içindir (\"Last 7 days\", \"Last 30 days\"…): ray yoktur, her seçenek kendi hapıdır, seçili olan da vurgu rengiyle doldurulur ve onunla çevrelenir. Bir kartın içindeki birkaç sözcük için rayı koruyun."
+      },
+      "ru": {
+        "title": "Пилюли",
+        "text": "`variant=\"pills\"` — для ряда периодов или фильтров вверху страницы («Last 7 days», «Last 30 days»…): без дорожки, каждый вариант — собственная «пилюля», а выбранный залит акцентным цветом и обведён им. Для нескольких слов внутри карточки оставляйте дорожку."
+      },
+      "zh": {
+        "title": "胶囊",
+        "text": "`variant=\"pills\"` 用于页面顶部的一排时段或筛选条件（“Last 7 days”“Last 30 days”…）：没有轨道，每个选项都是独立的胶囊，选中的那个用强调色填充并以强调色描边。卡片内的几个词仍请使用轨道。"
+      },
+      "pt": {
+        "title": "Pílulas",
+        "text": "`variant=\"pills\"` para uma fileira de períodos ou filtros no topo de uma página (\"Last 7 days\", \"Last 30 days\"…): sem trilho, cada escolha é sua própria pílula, e a escolhida é preenchida com o destaque e contornada por ele. Mantenha o trilho para poucas palavras dentro de um cartão."
+      }
+    },
+    "In the Dark Theme": {
+      "en": "",
+      "ja": {
+        "title": "ダークテーマで",
+        "text": ""
+      },
+      "tr": {
+        "title": "Koyu Temada",
+        "text": ""
+      },
+      "ru": {
+        "title": "В тёмной теме",
+        "text": ""
+      },
+      "zh": {
+        "title": "在深色主题中",
+        "text": ""
+      },
+      "pt": {
+        "title": "No Tema Escuro",
+        "text": ""
+      }
+    },
+    "Rules": {
+      "en": "- **Two to five short choices.** More, or long words, belong in a [Select](#/Components/Select).\n- **Told by more than colour.** The chosen choice has the card colour, the text colour and a ring in border-strong (3:1 on the page in every theme). As pills, the chosen one is filled with accent-fill, its words in on-accent, and edged in accent (3:1 on the page in every theme). In forced colours it is the system's Highlight.\n- **It shows, it does not save.** A press changes what is on the page at once. A setting that is saved goes in a form with radio buttons.",
+      "ja": {
+        "title": "ルール",
+        "text": "- **2 〜 5 個の短い選択肢**。それより多い場合や長い言葉の場合は、[Select](#/Components/Select) が適しています。\n- **色以外でも伝える**。選ばれた選択肢には、カードの色、テキストの色、border-strong のリングが付きます（どのテーマでもページ上で 3:1）。ピルの場合、選ばれたものは accent-fill で塗りつぶされ、文字は on-accent、縁は accent です（どのテーマでもページ上で 3:1）。強制カラーでは、システムの Highlight になります。\n- **表示するもので、保存するものではありません**。押すと、ページ上のものがその場で変わります。保存される設定は、ラジオボタンのあるフォームに入れます。"
+      },
+      "tr": {
+        "title": "Kurallar",
+        "text": "- **İki ile beş arası kısa seçenek.** Daha fazlası ya da uzun sözcükler bir [Select](#/Components/Select) işidir.\n- **Renkten fazlasıyla anlatılır.** Seçili seçenek kart rengini, metin rengini ve border-strong renginde bir halkayı taşır (her temada sayfa üzerinde 3:1). Hap olarak, seçili olan accent-fill ile doldurulur, yazısı on-accent rengindedir ve accent ile çevrelenir (her temada sayfa üzerinde 3:1). Zorunlu renklerde sistemin Highlight rengidir.\n- **Gösterir, kaydetmez.** Bir basış sayfadakini hemen değiştirir. Kaydedilen bir ayar, radyo düğmeleri olan bir forma girer."
+      },
+      "ru": {
+        "title": "Правила",
+        "text": "- **От двух до пяти коротких вариантов.** Если их больше или слова длинные, им место в [Select](#/Components/Select).\n- **Различим не только по цвету.** У выбранного варианта цвет карточки, цвет текста и кольцо цвета border-strong (3:1 на странице в любой теме). В виде «пилюль» выбранный залит accent-fill, его текст — on-accent, а обводка — accent (3:1 на странице в любой теме). В режиме принудительных цветов это системный Highlight.\n- **Он показывает, а не сохраняет.** Нажатие сразу меняет то, что на странице. Настройка, которая сохраняется, идёт в форму с радиокнопками."
+      },
+      "zh": {
+        "title": "规则",
+        "text": "- **两到五个简短的选项**。更多选项或较长的文字应放在 [Select](#/Components/Select) 中。\n- **不只靠颜色来区分**。选中的选项具有卡片颜色、文本颜色和一个 border-strong 的环（在每个主题中相对页面均为 3:1）。作为胶囊时，选中的那个用 accent-fill 填充，文字为 on-accent，并以 accent 描边（在每个主题中相对页面均为 3:1）。在强制颜色模式下，它使用系统的 Highlight。\n- **它用于显示，而不是保存**。按一下就会立即改变页面上的内容。需要保存的设置应放在带单选按钮的表单中。"
+      },
+      "pt": {
+        "title": "Regras",
+        "text": "- **De duas a cinco escolhas curtas.** Mais do que isso, ou palavras longas, pertencem a um [Select](#/Components/Select).\n- **Indicado por mais do que a cor.** A escolha selecionada tem a cor do cartão, a cor do texto e um anel em border-strong (3:1 sobre a página em todos os temas). Como pílulas, a escolhida é preenchida com accent-fill, com o texto em on-accent, e contornada em accent (3:1 sobre a página em todos os temas). Em cores forçadas, é o Highlight do sistema.\n- **Ele mostra, não salva.** Um toque muda na hora o que está na página. Uma configuração que é salva vai em um formulário com botões de opção."
+      }
+    }
+  }
+}

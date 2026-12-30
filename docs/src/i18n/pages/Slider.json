@@ -1,0 +1,257 @@
+{
+  "description": {
+    "en": "One value from a range, by dragging a thumb along a track: a divider across two pictures, an amount to fade. A real `<input type=\"range\">`, drawn: the input is unseen on top of the track and as big as its row, so the keyboard (← → ↑ ↓ a step, Page Up and Page Down ten, Home and End the ends), a screen reader and a press anywhere on the row all reach it. The track is the accent up to the thumb. With `steps` it takes only those values, evenly along the track (the input moves through their places; screen readers hear the values); `marks` write values under the track, and `marked` picks one out in the accent. The label is tied to it; any other prop (name, aria-*) goes on the `<input>`, and className and style on the wrapper.",
+    "ja": {
+      "lede": "範囲の中から 1 つの値を、トラックに沿ってつまみをドラッグして選びます。2 枚の画像をまたぐ仕切りや、フェードの量などです。",
+      "rest": "実際の `<input type=\"range\">` を描画したものです。input は見えない状態でトラックの上に重なり、行と同じ大きさなので、キーボード（← → ↑ ↓ で 1 ステップ、Page Up と Page Down で 10 ステップ、Home と End で両端）、スクリーンリーダー、行のどこを押した場合でも、すべて input に届きます。トラックはつまみの位置までアクセントカラーです。`steps` を指定するとその値だけを取り、値はトラック上に均等に並びます（input はその位置を移動し、スクリーンリーダーには値が読まれます）。`marks` はトラックの下に値を書き、`marked` はそのうちの 1 つをアクセントカラーで目立たせます。ラベルは input に結び付けられます。そのほかの prop（name、aria-*）は `<input>` に、className と style はラッパーに渡されます。"
+    },
+    "tr": {
+      "lede": "Bir aralıktan tek bir değer; bir tutamağı bir ray boyunca sürükleyerek seçilir: iki resmin arasındaki bir ayırıcı, bir soldurma miktarı.",
+      "rest": "Gerçek bir `<input type=\"range\">`, çizilmiş hâliyle: input rayın üzerinde görünmez durur ve satırı kadar büyüktür; böylece klavye (← → ↑ ↓ bir adım, Page Up ve Page Down on adım, Home ve End uçlar), ekran okuyucu ve satırın herhangi bir yerine basmak ona ulaşır. Ray, tutamağa kadar vurgu rengindedir. `steps` ile yalnızca o değerleri alır; değerler ray boyunca eşit aralıklarla durur (input onların yerleri arasında hareket eder; ekran okuyucular değerleri duyar). `marks` rayın altına değerler yazar, `marked` ise birini vurgu rengiyle öne çıkarır. Etiket ona bağlıdır; başka her prop (name, aria-*) `<input>` öğesine, className ve style ise sarmalayıcıya gider."
+    },
+    "ru": {
+      "lede": "Одно значение из диапазона, которое выбирают, перетаскивая ползунок по дорожке: разделитель поверх двух изображений, степень затухания.",
+      "rest": "Настоящий `<input type=\"range\">`, только нарисованный: input невидимо лежит поверх дорожки и равен по размеру своей строке, поэтому до него доходят и клавиатура (← → ↑ ↓ — шаг, Page Up и Page Down — десять, Home и End — концы), и программа чтения с экрана, и нажатие в любом месте строки. Дорожка окрашена акцентным цветом до ползунка. Со `steps` он принимает только эти значения, равномерно расставленные вдоль дорожки (input перемещается по их местам; программы чтения с экрана слышат значения); `marks` пишет значения под дорожкой, а `marked` выделяет одно из них акцентным цветом. Подпись связана с ним; любой другой prop (name, aria-*) попадает на `<input>`, а className и style — на обёртку."
+    },
+    "zh": {
+      "lede": "通过沿轨道拖动滑块，从一个范围中选取一个值：横跨两张图片的分隔线、淡化的程度。",
+      "rest": "它是一个真实的 `<input type=\"range\">`，只是经过绘制：input 不可见地盖在轨道上，与所在的行一样大，因此键盘（← → ↑ ↓ 移动一步，Page Up 和 Page Down 移动十步，Home 和 End 到两端）、屏幕阅读器以及在行上任意位置的按压都能作用到它。轨道在滑块之前的部分为强调色。使用 `steps` 时它只取这些值，并沿轨道均匀排列（input 在它们的位置之间移动；屏幕阅读器听到的是值）；`marks` 在轨道下方写出数值，`marked` 用强调色标出其中一个。标签与它相关联；其他任何 prop（name、aria-*）都会传给 `<input>`，className 和 style 则传给外层容器。"
+    },
+    "pt": {
+      "lede": "Um valor de um intervalo, escolhido ao arrastar um cursor ao longo de uma trilha: um divisor sobre duas imagens, uma quantidade de esmaecimento.",
+      "rest": "Um `<input type=\"range\">` de verdade, desenhado: o input fica invisível por cima da trilha e tem o tamanho da linha em que está, de modo que o teclado (← → ↑ ↓ um passo, Page Up e Page Down dez, Home e End as pontas), um leitor de tela e um toque em qualquer ponto da linha chegam até ele. A trilha tem a cor de destaque até o cursor. Com `steps` ele assume apenas esses valores, distribuídos por igual ao longo da trilha (o input percorre as posições deles; os leitores de tela ouvem os valores); `marks` escreve valores sob a trilha, e `marked` destaca um deles na cor de destaque. O rótulo fica vinculado a ele; qualquer outra prop (name, aria-*) vai para o `<input>`, e className e style, para o wrapper."
+    }
+  },
+  "sections": {
+    "A Value, Marks, Sizes and Disabled": {
+      "en": "What a Slider can be, at a glance: its value in words above the track; words under the track, with one value marked; the taller size; its label beside it; and one that can't be moved. Each has a section below.",
+      "ja": {
+        "title": "値、目盛り、サイズ、無効",
+        "text": "Slider にできることを一目で示します。トラックの上に言葉で示した値、トラックの下の言葉と目立たせた 1 つの値、背の高いサイズ、横に置いたラベル、そして動かせないものです。それぞれについて、下にセクションがあります。"
+      },
+      "tr": {
+        "title": "Değer, İşaretler, Boyutlar ve Devre Dışı",
+        "text": "Bir Slider'ın neler olabileceği, bir bakışta: rayın üstünde sözcüklerle yazılmış değeri; rayın altında sözcükler ve işaretlenmiş bir değer; daha yüksek boyut; yanında duran etiketi; ve hareket ettirilemeyen bir Slider. Her birinin aşağıda bir bölümü var."
+      },
+      "ru": {
+        "title": "Значение, метки, размеры и отключённое состояние",
+        "text": "Каким может быть Slider, одним взглядом: значение словами над дорожкой; слова под дорожкой с одним отмеченным значением; более высокий размер; подпись рядом с ним; и тот, который нельзя двигать. Для каждого ниже есть раздел."
+      },
+      "zh": {
+        "title": "数值、刻度、尺寸与禁用",
+        "text": "一眼看清 Slider 可以是什么样：轨道上方以文字显示的值；轨道下方的文字，其中一个值被标出；更高的尺寸；位于旁边的标签；以及不能移动的一个。每一项在下面都有对应的小节。"
+      },
+      "pt": {
+        "title": "Um Valor, Marcas, Tamanhos e Desabilitado",
+        "text": "O que um Slider pode ser, de relance: o valor em palavras acima da trilha; palavras sob a trilha, com um valor marcado; o tamanho mais alto; o rótulo ao lado; e um que não pode ser movido. Cada um tem uma seção abaixo."
+      }
+    },
+    "Pick a Value": {
+      "en": "`showValue` puts the value at the right, above the track, and `format` writes it in words (\"40%\"): what is shown is what a screen reader says. Leave `value` out and it keeps its own, starting at `defaultValue`. From the keyboard: ← and → (or ↓ and ↑) move a step, Page Up and Page Down ten, Home and End go to the ends.",
+      "ja": {
+        "title": "値を選ぶ",
+        "text": "`showValue` は値をトラックの上の右側に置き、`format` はそれを言葉で書きます（「40%」）。表示されるものが、スクリーンリーダーの読み上げるものです。`value` を省くと自身で値を保持し、`defaultValue` から始まります。キーボードでは、← と →（または ↓ と ↑）で 1 ステップ、Page Up と Page Down で 10 ステップ動き、Home と End で両端に移動します。"
+      },
+      "tr": {
+        "title": "Bir Değer Seçin",
+        "text": "`showValue` değeri sağa, rayın üstüne koyar; `format` da onu sözcüklerle yazar (\"40%\"): gösterilen, ekran okuyucunun söylediğidir. `value` verilmezse değerini kendisi tutar ve `defaultValue` ile başlar. Klavyeden: ← ve → (ya da ↓ ve ↑) bir adım, Page Up ve Page Down on adım hareket ettirir, Home ve End uçlara gider."
+      },
+      "ru": {
+        "title": "Выбор значения",
+        "text": "`showValue` ставит значение справа над дорожкой, а `format` записывает его словами («40%»): то, что показано, и произносит программа чтения с экрана. Без `value` он хранит значение сам, начиная с `defaultValue`. С клавиатуры: ← и → (или ↓ и ↑) сдвигают на шаг, Page Up и Page Down — на десять, Home и End переходят к концам."
+      },
+      "zh": {
+        "title": "选取一个值",
+        "text": "`showValue` 把值放在轨道上方的右侧，`format` 则把它写成文字（“40%”）：显示什么，屏幕阅读器就读什么。不传 `value` 时它自己保存值，从 `defaultValue` 开始。使用键盘时：← 和 →（或 ↓ 和 ↑）移动一步，Page Up 和 Page Down 移动十步，Home 和 End 跳到两端。"
+      },
+      "pt": {
+        "title": "Escolha um Valor",
+        "text": "`showValue` coloca o valor à direita, acima da trilha, e `format` o escreve em palavras (\"40%\"): o que é mostrado é o que um leitor de tela diz. Sem `value`, ele guarda o próprio valor, começando em `defaultValue`. Pelo teclado: ← e → (ou ↓ e ↑) movem um passo, Page Up e Page Down, dez, e Home e End vão para as pontas."
+      }
+    },
+    "Small and Medium": {
+      "en": "The row the thumb moves along is a Button's height: 32 at `size=\"small\"` (the default) and 40 at `medium`, so a Slider lines up with the button beside it. The track is a Progress bar's of the same size, 4 and 6; the thumb 16 and 20. On a touch screen the row reaches 44 to the finger, past what is drawn.",
+      "ja": {
+        "title": "Small と Medium",
+        "text": "つまみが動く行は Button の高さです。`size=\"small\"`（既定）では 32、`medium` では 40 なので、Slider は横にあるボタンとそろいます。トラックは同じサイズの Progress バーと同じ 4 と 6、つまみは 16 と 20 です。タッチスクリーンでは、行は描かれている範囲を越えて、指に対して 44 まで広がります。"
+      },
+      "tr": {
+        "title": "Small ve Medium",
+        "text": "Tutamağın üzerinde hareket ettiği satır bir Button yüksekliğindedir: `size=\"small\"` (varsayılan) ile 32, `medium` ile 40; böylece bir Slider yanındaki düğmeyle hizalanır. Ray, aynı boyuttaki bir Progress çubuğununki gibidir: 4 ve 6; tutamak 16 ve 20. Dokunmatik ekranda satır, çizilenin ötesine geçerek parmak için 44'e ulaşır."
+      },
+      "ru": {
+        "title": "Small и Medium",
+        "text": "Строка, вдоль которой движется ползунок, имеет высоту Button: 32 при `size=\"small\"` (по умолчанию) и 40 при `medium`, поэтому Slider выравнивается с кнопкой рядом. Дорожка — как у полосы Progress того же размера, 4 и 6; ползунок — 16 и 20. На сенсорном экране строка доходит до 44 под палец, выходя за нарисованное."
+      },
+      "zh": {
+        "title": "Small 与 Medium",
+        "text": "滑块移动所在的行与 Button 等高：`size=\"small\"`（默认）时为 32，`medium` 时为 40，因此 Slider 能与旁边的按钮对齐。轨道与同尺寸的 Progress 条相同，为 4 和 6；滑块为 16 和 20。在触摸屏上，这一行会超出所绘制的范围，达到 44 的手指触控区。"
+      },
+      "pt": {
+        "title": "Small e Medium",
+        "text": "A linha ao longo da qual o cursor se move tem a altura de um Button: 32 com `size=\"small\"` (o padrão) e 40 com `medium`, de modo que um Slider se alinha com o botão ao lado. A trilha é a de uma barra Progress do mesmo tamanho, 4 e 6; o cursor, 16 e 20. Em uma tela de toque a linha chega a 44 para o dedo, além do que é desenhado."
+      }
+    },
+    "Disabled": {
+      "en": "`disabled`: drawn at half strength, and Tab goes past it. Say near it why it can't be moved.",
+      "ja": {
+        "title": "無効",
+        "text": "`disabled`：半分の濃さで描かれ、Tab では飛ばされます。なぜ動かせないのかを近くに書いてください。"
+      },
+      "tr": {
+        "title": "Devre Dışı",
+        "text": "`disabled`: yarı güçte çizilir ve Tab onu atlar. Neden hareket ettirilemediğini yakınında söyleyin."
+      },
+      "ru": {
+        "title": "Отключённый",
+        "text": "`disabled`: рисуется вполсилы, и Tab его пропускает. Напишите рядом, почему его нельзя двигать."
+      },
+      "zh": {
+        "title": "禁用",
+        "text": "`disabled`：以一半的浓度绘制，Tab 会跳过它。请在它附近说明为什么不能移动。"
+      },
+      "pt": {
+        "title": "Desabilitado",
+        "text": "`disabled`: desenhado com metade da força, e Tab passa por ele sem parar. Diga perto dele por que não pode ser movido."
+      }
+    },
+    "Across Two Pictures": {
+      "en": "A divider between a before and an after: the after picture is clipped from the divider to its end (`clip-path: inset(0 0 0 50%)`), and a line marks where. The page holds the value (`value` and `onChange`) and moves both as the thumb moves. `hideLabel` would keep \"Divider\" for screen readers only, where the words round it already say what it sets. To look closely at both, zoomed together, put them in an [ImageViewer](#/Components/ImageViewer) (Two Images, One Zoom).",
+      "ja": {
+        "title": "2 枚の画像をまたいで",
+        "text": "変更前と変更後の間の仕切りです。変更後の画像は仕切りから端までが切り抜かれ（`clip-path: inset(0 0 0 50%)`）、線がその位置を示します。ページが値を保持し（`value` と `onChange`）、つまみの動きに合わせて両方を動かします。周りの言葉が何を設定するかをすでに伝えている場合は、`hideLabel` で「Divider」をスクリーンリーダー専用にできます。両方を一緒に拡大してよく見るには、[ImageViewer](#/Components/ImageViewer) に入れてください（「2 つの画像、1 つのズーム」）。"
+      },
+      "tr": {
+        "title": "İki Resmin Arasında",
+        "text": "Bir önce ile bir sonra arasında bir ayırıcı: sonraki resim ayırıcıdan sonuna kadar kırpılır (`clip-path: inset(0 0 0 50%)`) ve bir çizgi yerini gösterir. Değeri sayfa tutar (`value` ve `onChange`) ve tutamak hareket ettikçe ikisini birlikte hareket ettirir. Çevresindeki sözcükler neyi ayarladığını zaten söylüyorsa, `hideLabel` \"Divider\" adını yalnızca ekran okuyucular için tutar. İkisine birlikte yakınlaştırarak yakından bakmak için onları bir [ImageViewer](#/Components/ImageViewer) içine koyun (İki Görsel, Tek Yakınlaştırma)."
+      },
+      "ru": {
+        "title": "Поверх двух изображений",
+        "text": "Разделитель между «до» и «после»: изображение «после» обрезается от разделителя до своего конца (`clip-path: inset(0 0 0 50%)`), а линия отмечает, где именно. Значение хранит страница (`value` и `onChange`) и двигает оба по мере движения ползунка. `hideLabel` оставил бы «Divider» только для программ чтения с экрана — там, где слова вокруг уже говорят, что он задаёт. Чтобы рассмотреть оба вблизи, увеличенными вместе, поместите их в [ImageViewer](#/Components/ImageViewer) («Два изображения, один масштаб»)."
+      },
+      "zh": {
+        "title": "横跨两张图片",
+        "text": "修改前与修改后之间的分隔线：修改后的图片从分隔线裁切到末端（`clip-path: inset(0 0 0 50%)`），并由一条线标出位置。值由页面保存（`value` 和 `onChange`），并随着滑块移动而让两者一起变化。当周围的文字已经说明了它设置的是什么时，`hideLabel` 会让“Divider”只提供给屏幕阅读器。要把两张图一起放大仔细查看，请把它们放进 [ImageViewer](#/Components/ImageViewer)（“两张图片，一个缩放”）。"
+      },
+      "pt": {
+        "title": "Sobre Duas Imagens",
+        "text": "Um divisor entre um antes e um depois: a imagem do depois é recortada do divisor até o fim (`clip-path: inset(0 0 0 50%)`), e uma linha marca onde. A página guarda o valor (`value` e `onChange`) e move os dois conforme o cursor se move. `hideLabel` manteria \"Divider\" apenas para leitores de tela, onde as palavras em volta já dizem o que ele ajusta. Para olhar as duas de perto, ampliadas juntas, coloque-as em um [ImageViewer](#/Components/ImageViewer) (Duas Imagens, Um Zoom)."
+      }
+    },
+    "Label Above or Beside": {
+      "en": "`labelPlacement=\"beside\"` puts the label on the track's line, the value after it: one row, for a toolbar with no height to spare (Image Diff's beside the photo). Above is the default, and the one to reach for. The track takes what the label and the value leave.",
+      "ja": {
+        "title": "ラベルを上または横に",
+        "text": "`labelPlacement=\"beside\"` はラベルをトラックと同じ行に置き、値はその後ろに続きます。1 行に収まるので、高さに余裕のないツールバーに向いています（Image Diff では写真の横にあります）。上が既定で、まず選ぶべき配置です。トラックは、ラベルと値が残した幅を取ります。"
+      },
+      "tr": {
+        "title": "Etiket Üstte ya da Yanda",
+        "text": "`labelPlacement=\"beside\"` etiketi rayın satırına, değeri de onun arkasına koyar: tek satır; yüksekliği kısıtlı bir araç çubuğu içindir (Image Diff'te fotoğrafın yanındaki gibi). Üstte olması varsayılandır ve ilk seçilecek olandır. Ray, etiketin ve değerin bıraktığı yeri alır."
+      },
+      "ru": {
+        "title": "Подпись сверху или рядом",
+        "text": "`labelPlacement=\"beside\"` ставит подпись на линию дорожки, а значение — после неё: одна строка, для панели инструментов, где нет лишней высоты (как в Image Diff рядом с фотографией). Сверху — вариант по умолчанию, и именно его стоит выбирать первым. Дорожка занимает то, что оставляют подпись и значение."
+      },
+      "zh": {
+        "title": "标签在上方或旁边",
+        "text": "`labelPlacement=\"beside\"` 把标签放在轨道所在的那一行，值跟在其后：只占一行，适合高度没有富余的工具栏（Image Diff 中照片旁边的那个就是如此）。放在上方是默认方式，也是应当优先选用的方式。轨道占用标签和值留下的宽度。"
+      },
+      "pt": {
+        "title": "Rótulo Acima ou ao Lado",
+        "text": "`labelPlacement=\"beside\"` coloca o rótulo na linha da trilha, com o valor depois dele: uma só linha, para uma barra de ferramentas sem altura de sobra (a do Image Diff, ao lado da foto). Acima é o padrão, e a opção a preferir. A trilha fica com o que o rótulo e o valor deixam."
+      }
+    },
+    "Uneven Steps": {
+      "en": "`steps` gives the values it can take when they are not evenly apart, as spacing's 0 4 8 12 16 24 32 48 64 in the [Spacing Sandbox](#/Foundations/Spacing). They sit evenly along the track, whatever their values; → moves to the next, Page Up and Page Down ten along (here, to the end), and a drag stops only on them. A value between two is taken to the nearer. With it, `min`, `max` and `step` are not used. Screen readers hear the value itself (\"16 px\"), not its place on the track.",
+      "ja": {
+        "title": "不均等なステップ",
+        "text": "`steps` は、値の間隔が均等でないときに、取りうる値を指定します。[スペーシングのサンドボックス](#/Foundations/Spacing)にあるスペーシングの 0 4 8 12 16 24 32 48 64 がその例です。値がいくつであっても、トラック上には均等に並びます。→ は次の値に進み、Page Up と Page Down は 10 個分進み（ここでは端まで）、ドラッグはそれらの値の上でだけ止まります。2 つの値の間の値は、近いほうに寄せられます。これを使うとき、`min`、`max`、`step` は使われません。スクリーンリーダーには、トラック上の位置ではなく、値そのもの（「16 px」）が読まれます。"
+      },
+      "tr": {
+        "title": "Eşit Olmayan Adımlar",
+        "text": "`steps`, değerler eşit aralıklı olmadığında alabileceği değerleri verir; [Boşluk Deneme Alanı](#/Foundations/Spacing)'ndaki boşluk değerleri 0 4 8 12 16 24 32 48 64 gibi. Değerleri ne olursa olsun ray boyunca eşit aralıklarla dururlar; → bir sonrakine geçer, Page Up ve Page Down on tane ilerler (burada sona kadar), sürükleme de yalnızca onların üzerinde durur. İki değerin arasındaki bir değer yakın olana çekilir. Bununla birlikte `min`, `max` ve `step` kullanılmaz. Ekran okuyucular raydaki yerini değil, değerin kendisini duyar (\"16 px\")."
+      },
+      "ru": {
+        "title": "Неравномерные шаги",
+        "text": "`steps` задаёт значения, которые он может принимать, когда они расположены неравномерно, как значения отступов 0 4 8 12 16 24 32 48 64 в [песочнице отступов](#/Foundations/Spacing). Вдоль дорожки они стоят равномерно, какими бы ни были сами значения; → переходит к следующему, Page Up и Page Down — на десять вперёд (здесь — до конца), а перетаскивание останавливается только на них. Значение между двумя приводится к ближайшему. С ним `min`, `max` и `step` не используются. Программы чтения с экрана слышат само значение («16 px»), а не его место на дорожке."
+      },
+      "zh": {
+        "title": "不等距的步进",
+        "text": "`steps` 给出它在各值间隔不均匀时可以取的值，例如[间距沙盒](#/Foundations/Spacing)中间距的 0 4 8 12 16 24 32 48 64。无论数值是多少，它们都沿轨道均匀排列；→ 移到下一个，Page Up 和 Page Down 前进十个（这里即到末端），拖动也只会停在这些值上。介于两个值之间的值会取较近的那个。使用它时，`min`、`max` 和 `step` 不起作用。屏幕阅读器听到的是值本身（“16 px”），而不是它在轨道上的位置。"
+      },
+      "pt": {
+        "title": "Passos Desiguais",
+        "text": "`steps` informa os valores que ele pode assumir quando não estão a distâncias iguais, como os 0 4 8 12 16 24 32 48 64 do espaçamento no [Sandbox de Espaçamento](#/Foundations/Spacing). Eles ficam distribuídos por igual ao longo da trilha, quaisquer que sejam os valores; → vai para o próximo, Page Up e Page Down avançam dez (aqui, até o fim), e um arraste só para neles. Um valor entre dois é levado ao mais próximo. Com ele, `min`, `max` e `step` não são usados. Os leitores de tela ouvem o próprio valor (\"16 px\"), não a posição dele na trilha."
+      }
+    },
+    "Marks and a Marked Value": {
+      "en": "`marks` writes values under the track: `true` puts one at every value it can take (each of `steps`, or every step: for a short range), or give a list of `{ value, label }` for words of your own. `marked` picks out one value, in the accent and bold: the default, or what it is today, so a change is easy to see and to undo. On that value, screen readers hear its name after it, `markedLabel` (\"the default\" if you leave it out): here \"70%, where it was\". A marked value that no mark has gets its number under the track.",
+      "ja": {
+        "title": "目盛りと目立たせた値",
+        "text": "`marks` はトラックの下に値を書きます。`true` にすると取りうるすべての値に 1 つずつ置かれます（`steps` のそれぞれ、またはすべてのステップ。短い範囲向けです）。独自の言葉にするには `{ value, label }` のリストを渡してください。`marked` は 1 つの値をアクセントカラーと太字で目立たせます。既定の値や今日の時点の値を示すことで、変更が見やすく、元に戻しやすくなります。その値では、スクリーンリーダーには値の後に名前 `markedLabel` が読まれます（省くと「the default」）。ここでは「70%, where it was」です。どの目盛りにもない目立たせた値は、その数値がトラックの下に表示されます。"
+      },
+      "tr": {
+        "title": "İşaretler ve İşaretlenmiş Bir Değer",
+        "text": "`marks` rayın altına değerler yazar: `true`, alabileceği her değere bir işaret koyar (`steps` değerlerinin her birine ya da her adıma: kısa bir aralık için); kendi sözcükleriniz için ise `{ value, label }` öğelerinden oluşan bir liste verin. `marked` tek bir değeri vurgu rengiyle ve kalın olarak öne çıkarır: varsayılanı ya da bugünkü değeri; böylece bir değişikliği görmek ve geri almak kolay olur. O değerde ekran okuyucular, değerin ardından adını, yani `markedLabel` değerini duyar (verilmezse \"the default\"): burada \"70%, where it was\". Hiçbir işaretin taşımadığı işaretlenmiş bir değerin sayısı rayın altına yazılır."
+      },
+      "ru": {
+        "title": "Метки и отмеченное значение",
+        "text": "`marks` пишет значения под дорожкой: `true` ставит метку у каждого значения, которое он может принять (у каждого из `steps` или у каждого шага: для короткого диапазона), либо передайте список `{ value, label }` для собственных слов. `marked` выделяет одно значение акцентным цветом и полужирным: значение по умолчанию или то, каким оно является сегодня, чтобы изменение было легко увидеть и отменить. На этом значении программы чтения с экрана слышат после него его имя, `markedLabel` («the default», если его не задать): здесь — «70%, where it was». Отмеченное значение, которого нет ни в одной метке, получает своё число под дорожкой."
+      },
+      "zh": {
+        "title": "刻度与标出的值",
+        "text": "`marks` 在轨道下方写出数值：`true` 会在它可以取的每个值处放一个（`steps` 中的每一个，或每一步：适合较短的范围），也可以传入 `{ value, label }` 的列表来使用你自己的文字。`marked` 用强调色和粗体标出一个值：默认值，或它今天的值，这样改动就容易看出，也容易撤销。在这个值上，屏幕阅读器会在值之后听到它的名称 `markedLabel`（不传时为“the default”）：这里是“70%, where it was”。没有任何刻度对应的标出值，会在轨道下方显示它的数字。"
+      },
+      "pt": {
+        "title": "Marcas e um Valor Marcado",
+        "text": "`marks` escreve valores sob a trilha: `true` coloca uma em cada valor que ele pode assumir (cada um de `steps`, ou cada passo: para um intervalo curto), ou passe uma lista de `{ value, label }` para usar suas próprias palavras. `marked` destaca um valor, na cor de destaque e em negrito: o padrão, ou o que ele é hoje, para que uma mudança seja fácil de ver e de desfazer. Nesse valor, os leitores de tela ouvem o nome dele depois, `markedLabel` (\"the default\" se você não informar): aqui, \"70%, where it was\". Um valor marcado que nenhuma marca tem recebe seu número sob a trilha."
+      }
+    },
+    "Page Up and Page Down": {
+      "en": "Page Up and Page Down move ten steps, further than an arrow, as the WAI-ARIA slider asks of them. A browser's own range input moves a tenth of the range instead: four years here, and only one step on nine steps. So the Slider moves them itself: from 2026, Page Down goes to 2016, Page Up to the end, 2030 (ten steps, kept inside the ends). Home and End go to the ends.",
+      "ja": {
+        "title": "Page Up と Page Down",
+        "text": "Page Up と Page Down は 10 ステップ動きます。矢印キーより大きく、WAI-ARIA の slider が求めるとおりです。ブラウザ自身の range input は、代わりに範囲の 10 分の 1 だけ動きます。ここでは 4 年分で、9 ステップしかない場合は 1 ステップだけです。そこで Slider は自分でこれらのキーを処理します。2026 からは、Page Down で 2016 に、Page Up で端の 2030 に移動します（10 ステップ、両端の内側に収まります）。Home と End は両端に移動します。"
+      },
+      "tr": {
+        "title": "Page Up ve Page Down",
+        "text": "Page Up ve Page Down on adım hareket ettirir; bir ok tuşundan daha uzağa, WAI-ARIA slider'ının onlardan istediği gibi. Tarayıcının kendi range input'u bunun yerine aralığın onda biri kadar hareket eder: burada dört yıl, dokuz adımlı bir aralıkta ise yalnızca bir adım. Bu yüzden Slider onları kendisi hareket ettirir: 2026'dan Page Down 2016'ya, Page Up sona, 2030'a gider (on adım, uçların içinde tutulur). Home ve End uçlara gider."
+      },
+      "ru": {
+        "title": "Page Up и Page Down",
+        "text": "Page Up и Page Down сдвигают на десять шагов, дальше, чем стрелка, как того требует от них slider в WAI-ARIA. Собственный range input браузера вместо этого сдвигает на десятую часть диапазона: здесь это четыре года, а при девяти шагах — всего один шаг. Поэтому Slider обрабатывает их сам: от 2026 Page Down переходит к 2016, а Page Up — к концу, 2030 (десять шагов, в пределах концов). Home и End переходят к концам."
+      },
+      "zh": {
+        "title": "Page Up 与 Page Down",
+        "text": "Page Up 和 Page Down 移动十步，比方向键更远，这正是 WAI-ARIA 的 slider 对它们的要求。浏览器自带的 range input 则是移动范围的十分之一：在这里是四年，而在只有九步时仅为一步。因此 Slider 自己处理这两个键：从 2026 起，Page Down 移到 2016，Page Up 移到末端 2030（十步，并保持在两端之内）。Home 和 End 跳到两端。"
+      },
+      "pt": {
+        "title": "Page Up e Page Down",
+        "text": "Page Up e Page Down movem dez passos, mais longe que uma seta, como o slider do WAI-ARIA pede. O range input do próprio navegador move, em vez disso, um décimo do intervalo: quatro anos aqui, e apenas um passo quando há nove passos. Por isso o Slider trata dessas teclas por conta própria: a partir de 2026, Page Down vai para 2016 e Page Up, para o fim, 2030 (dez passos, mantidos dentro das pontas). Home e End vão para as pontas."
+      }
+    },
+    "Rules": {
+      "en": "- **A label, always.** Visible above it (or beside it, `labelPlacement=\"beside\"`), or with `hideLabel` for screen readers only where the words round it say what it sets. With `format`, the words shown are the words read.\n- **For a value you can see change.** A slider is for something shown at once (a divider, a fade, a zoom). For an exact number someone types, use a [TextField](#/Components/TextField).\n- **Steps only where the values are uneven.** Even values are `min`, `max` and `step`. `steps` is for a scale of its own (spacing, sizes): at most a dozen or so, each wide enough apart on the track to hit. Mark them (`marks`), so what each place means can be read.\n- **Seen in every theme.** The thumb and the filled track are accent-fill, 3:1 or more on the page and a card; the rest of the track is border-strong with a tenth of the text in it, 3:1 or more on both too. Marks are text-muted, the marked value accent, both 4.5:1 or more on the page and a card. On keyboard focus the thumb has the 2px accent ring every control has.\n- **Sizes come from one place,** its `metrics.json` (in the package, `metrics/slider.json`): change a size there, never in the CSS, so an app that is not on the web can copy it. The marks are 12 on a 16 line, right under the row.\n- **In React Native,** the same props and the same drawing (`@nurvus/native`). A press puts the thumb there and a drag moves it, stopping on the steps; a screen reader's swipe up or down moves a step (VoiceOver, TalkBack). A phone has no keys; on the web, through react-native-web, it takes the keys above.",
+      "ja": {
+        "title": "ルール",
+        "text": "- **ラベルは必ず付けます**。上に見える形で（または `labelPlacement=\"beside\"` で横に）置くか、周りの言葉が何を設定するかを伝えている場合は `hideLabel` でスクリーンリーダー専用にします。`format` を使うと、表示される言葉がそのまま読み上げられる言葉になります。\n- **変化が目に見える値のために**。スライダーは、すぐに結果が見えるもの（仕切り、フェード、ズーム）のためのものです。入力する正確な数値には [TextField](#/Components/TextField) を使ってください。\n- **ステップは値が不均等なときだけ**。均等な値には `min`、`max`、`step` を使います。`steps` は独自のスケール（スペーシング、サイズ）のためのもので、多くても 12 個ほど、それぞれがトラック上で狙えるだけ離れているようにします。それぞれの位置が何を意味するかを読めるように、目盛りを付けてください（`marks`）。\n- **どのテーマでも見えます**。つまみとトラックの塗られた部分は accent-fill で、ページの上でもカードの上でも 3:1 以上です。トラックの残りは border-strong にテキストカラーを 10 分の 1 混ぜたもので、こちらも両方の上で 3:1 以上です。目盛りは text-muted、目立たせた値は accent で、どちらもページの上でもカードの上でも 4.5:1 以上です。キーボードフォーカス時には、つまみにすべてのコントロールと同じ 2px のアクセントカラーのリングが付きます。\n- **サイズは 1 か所から来ます**。その `metrics.json`（パッケージでは `metrics/slider.json`）です。サイズはそこで変更し、CSS では決して変更しないでください。Web 以外のアプリがコピーできるようにするためです。目盛りは 16 の行に 12 で、行のすぐ下にあります。\n- **React Native では**、同じ prop と同じ描画です（`@nurvus/native`）。押すとつまみがそこに移動し、ドラッグするとつまみが動いてステップの上で止まります。スクリーンリーダーの上下のスワイプで 1 ステップ動きます（VoiceOver、TalkBack）。スマートフォンにはキーがありません。Web では、react-native-web を通じて上記のキーが使えます。"
+      },
+      "tr": {
+        "title": "Kurallar",
+        "text": "- **Her zaman bir etiket.** Üstünde görünür olarak (ya da `labelPlacement=\"beside\"` ile yanında) ya da çevresindeki sözcükler neyi ayarladığını söylüyorsa `hideLabel` ile yalnızca ekran okuyucular için. `format` ile gösterilen sözcükler okunan sözcüklerdir.\n- **Değişimini görebildiğiniz bir değer için.** Slider, hemen gösterilen bir şey içindir (bir ayırıcı, bir soldurma, bir yakınlaştırma). Birinin yazdığı kesin bir sayı için bir [TextField](#/Components/TextField) kullanın.\n- **Adımlar yalnızca değerler eşit olmadığında.** Eşit değerler `min`, `max` ve `step` ile verilir. `steps` kendine özgü bir ölçek içindir (boşluklar, boyutlar): en çok bir düzine kadar, her biri rayda isabet ettirilecek kadar ayrık. Onları işaretleyin (`marks`), böylece her yerin ne anlama geldiği okunabilir.\n- **Her temada görünür.** Tutamak ve rayın dolu kısmı accent-fill'dir, sayfada ve kartta 3:1 ya da daha fazla; rayın geri kalanı, içine metin renginin onda biri katılmış border-strong'dur, o da ikisinde 3:1 ya da daha fazla. İşaretler text-muted, işaretlenmiş değer accent'tir; ikisi de sayfada ve kartta 4,5:1 ya da daha fazla. Klavye odağında tutamak, her denetimin sahip olduğu 2px'lik vurgu halkasını alır.\n- **Boyutlar tek bir yerden gelir,** `metrics.json` dosyasından (pakette `metrics/slider.json`): bir boyutu orada değiştirin, asla CSS'te değil; böylece web'de olmayan bir uygulama onu kopyalayabilir. İşaretler 16'lık satırda 12'dir, satırın hemen altında.\n- **React Native'de,** aynı prop'lar ve aynı çizim (`@nurvus/native`). Bir basış tutamağı oraya koyar, bir sürükleme de onu adımlarda durarak hareket ettirir; ekran okuyucunun yukarı ya da aşağı kaydırması bir adım hareket ettirir (VoiceOver, TalkBack). Telefonda tuş yoktur; web'de, react-native-web üzerinden, yukarıdaki tuşları alır."
+      },
+      "ru": {
+        "title": "Правила",
+        "text": "- **Подпись — всегда.** Видимая над ним (или рядом, `labelPlacement=\"beside\"`) либо с `hideLabel` только для программ чтения с экрана — там, где слова вокруг говорят, что он задаёт. С `format` показанные слова — это и есть прочитанные слова.\n- **Для значения, изменение которого видно.** Слайдер нужен для того, что показывается сразу (разделитель, затухание, масштаб). Для точного числа, которое вводят с клавиатуры, используйте [TextField](#/Components/TextField).\n- **Шаги — только там, где значения неравномерны.** Равномерные значения — это `min`, `max` и `step`. `steps` — для собственной шкалы (отступы, размеры): не больше примерно дюжины, каждое достаточно далеко от соседних на дорожке, чтобы в него попасть. Подпишите их (`marks`), чтобы можно было прочитать, что означает каждое место.\n- **Виден в любой теме.** Ползунок и заполненная часть дорожки — accent-fill, 3:1 или выше на странице и на карточке; остальная дорожка — border-strong с десятой долей цвета текста, тоже 3:1 или выше на обеих. Метки — text-muted, отмеченное значение — accent, оба 4,5:1 или выше на странице и на карточке. При фокусе с клавиатуры у ползунка появляется акцентное кольцо 2px, как у любого элемента управления.\n- **Размеры берутся из одного места,** из его `metrics.json` (в пакете — `metrics/slider.json`): меняйте размер там и никогда — в CSS, чтобы приложение не для веба могло его скопировать. Метки — 12 при высоте строки 16, сразу под строкой.\n- **В React Native** — те же prop и тот же рисунок (`@nurvus/native`). Нажатие ставит ползунок в это место, а перетаскивание двигает его, останавливаясь на шагах; смахивание вверх или вниз в программе чтения с экрана сдвигает на шаг (VoiceOver, TalkBack). У телефона нет клавиш; в вебе, через react-native-web, он принимает клавиши, описанные выше."
+      },
+      "zh": {
+        "title": "规则",
+        "text": "- **始终要有标签**。可见地放在它上方（或用 `labelPlacement=\"beside\"` 放在旁边），或者在周围的文字已说明它设置什么时，用 `hideLabel` 让标签只提供给屏幕阅读器。使用 `format` 时，显示的文字就是读出的文字。\n- **用于能看到变化的值**。滑块用于会立即显示出来的东西（分隔线、淡化、缩放）。需要有人输入精确数字时，请使用 [TextField](#/Components/TextField)。\n- **只有数值不均匀时才用步进**。均匀的值用 `min`、`max` 和 `step`。`steps` 用于自成一套的刻度（间距、尺寸）：最多十来个，每个在轨道上都相隔足够远，便于点中。请为它们加上刻度（`marks`），这样每个位置的含义都能读出来。\n- **在每个主题中都看得见**。滑块和轨道的已填充部分为 accent-fill，在页面和卡片上的对比度均不低于 3:1；轨道的其余部分为 border-strong 加入十分之一的文本颜色，在两者上同样不低于 3:1。刻度为 text-muted，标出的值为 accent，在页面和卡片上均不低于 4.5:1。键盘聚焦时，滑块带有每个控件都有的 2px 强调色环。\n- **尺寸来自同一处**，即它的 `metrics.json`（在包中为 `metrics/slider.json`）：请在那里修改尺寸，切勿在 CSS 中修改，这样非 Web 的应用也能复制它。刻度为 12 字号配 16 行高，紧贴在行的下方。\n- **在 React Native 中**，使用相同的 prop 和相同的绘制（`@nurvus/native`）。按下会把滑块放到该处，拖动则移动它并停在各步进上；屏幕阅读器的向上或向下轻扫会移动一步（VoiceOver、TalkBack）。手机没有按键；在 Web 上，通过 react-native-web，它支持上述按键。"
+      },
+      "pt": {
+        "title": "Regras",
+        "text": "- **Um rótulo, sempre.** Visível acima dele (ou ao lado, `labelPlacement=\"beside\"`), ou com `hideLabel` apenas para leitores de tela, onde as palavras em volta dizem o que ele ajusta. Com `format`, as palavras mostradas são as palavras lidas.\n- **Para um valor cuja mudança se vê.** Um slider é para algo mostrado na hora (um divisor, um esmaecimento, um zoom). Para um número exato que alguém digita, use um [TextField](#/Components/TextField).\n- **Passos só onde os valores são desiguais.** Valores uniformes são `min`, `max` e `step`. `steps` é para uma escala própria (espaçamento, tamanhos): no máximo uma dúzia ou pouco mais, cada um distante o bastante na trilha para ser acertado. Marque-os (`marks`), para que se possa ler o que cada posição significa.\n- **Visível em todos os temas.** O cursor e a parte preenchida da trilha são accent-fill, com 3:1 ou mais sobre a página e sobre um cartão; o resto da trilha é border-strong com um décimo da cor do texto, também com 3:1 ou mais sobre os dois. As marcas são text-muted e o valor marcado, accent, ambos com 4,5:1 ou mais sobre a página e sobre um cartão. No foco pelo teclado, o cursor tem o anel de destaque de 2px que todo controle tem.\n- **Os tamanhos vêm de um só lugar,** o `metrics.json` dele (no pacote, `metrics/slider.json`): mude um tamanho ali, nunca no CSS, para que um app que não está na web possa copiá-lo. As marcas têm 12 em linha de 16, logo abaixo da linha.\n- **No React Native,** as mesmas props e o mesmo desenho (`@nurvus/native`). Um toque coloca o cursor ali e um arraste o move, parando nos passos; o deslize para cima ou para baixo de um leitor de tela move um passo (VoiceOver, TalkBack). Um celular não tem teclas; na web, por meio de react-native-web, ele aceita as teclas acima."
+      }
+    }
+  }
+}

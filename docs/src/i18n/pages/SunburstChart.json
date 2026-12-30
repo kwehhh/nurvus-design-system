@@ -1,0 +1,119 @@
+{
+  "description": {
+    "en": "A whole and its parts, in rings: the whole in the middle, its parts round it, their parts in the next ring out (the\nbundle analyzers' sunburst). The inner ring's branches take the theme's chart colours, and each branch's outer rings\na lighter tint of it; a muted branch (what is left out, \"Other\") is plain light grey. Pointing at an arc, or focusing it, writes its\nname, value and share in the middle and dims the rest. The arcs are a list named by `label` with one tab stop: ← →\nmove along them, Home and End go to the ends. A legend names the inner ring with its numbers, and a table under the\nchart holds every number.",
+    "ja": {
+      "lede": "全体とその部分を、リングで示します。全体が中央に、その部分がそのまわりに、さらにその部分が 1 つ外側のリングに並びます（バンドルアナライザーのサンバースト）。",
+      "rest": "内側のリングの枝はテーマのチャートカラーになり、各枝の外側のリングはその色の淡い色合いになります。muted の枝（省かれたもの、「Other」）は無地の明るいグレーです。弧をポインターで指すか、フォーカスすると、その名前、値、割合が中央に表示され、残りは薄くなります。弧は `label` で名前の付いたリストで、タブストップは 1 つです。← → で弧に沿って移動し、Home と End で両端に移動します。凡例が内側のリングの名前と数値を示し、チャートの下の表にすべての数値が入っています。"
+    },
+    "tr": {
+      "lede": "Bir bütün ve parçaları, halkalar hâlinde: bütün ortada, parçaları çevresinde, onların parçaları da bir dıştaki halkada (paket çözümleyicilerinin sunburst grafiği).",
+      "rest": "İç halkanın dalları temanın grafik renklerini, her dalın dış halkaları da o rengin daha açık bir tonunu alır; muted bir dal (dışarıda bırakılan, \"Other\") düz açık gridir. Bir yayın üzerine gelmek ya da ona odaklanmak adını, değerini ve payını ortaya yazar ve geri kalanını soluklaştırır. Yaylar, `label` ile adlandırılan ve tek bir sekme durağı olan bir listedir: ← → yaylar boyunca hareket ettirir, Home ve End uçlara gider. Bir gösterge iç halkayı sayılarıyla adlandırır, grafiğin altındaki bir tablo da her sayıyı içerir."
+    },
+    "ru": {
+      "lede": "Целое и его части в виде колец: целое в середине, его части вокруг, их части — в следующем кольце наружу (диаграмма «солнечные лучи», как в анализаторах бандлов).",
+      "rest": "Ветви внутреннего кольца берут цвета графиков из темы, а внешние кольца каждой ветви — её более светлый оттенок; ветвь muted (то, что не вошло, «Other») — просто светло-серая. Наведение на дугу или фокус на ней выводит в середине её название, значение и долю и приглушает остальное. Дуги — это список с именем из `label` и одной остановкой табуляции: ← → перемещают по ним, Home и End переходят к краям. Легенда называет части внутреннего кольца с их числами, а таблица под диаграммой содержит все числа."
+    },
+    "zh": {
+      "lede": "用环来表示整体及其各部分：整体在中间，它的各部分环绕在外，各部分的组成再排在更外一环（即打包分析工具中的旭日图）。",
+      "rest": "内环的分支采用主题的图表颜色，每个分支的外环是该颜色的较浅色调；muted 的分支（未包含的部分，“Other”）是素净的浅灰色。指向某个弧段或让它获得焦点时，中间会显示它的名称、数值和占比，其余部分变暗。这些弧段是一个由 `label` 命名的列表，只有一个 Tab 停靠点：← → 在弧段间移动，Home 和 End 跳到两端。图例列出内环各项的名称和数值，图表下方的表格包含所有数值。"
+    },
+    "pt": {
+      "lede": "Um todo e suas partes, em anéis: o todo no meio, suas partes em volta e as partes delas no anel seguinte para fora (o sunburst dos analisadores de bundle).",
+      "rest": "Os ramos do anel interno usam as cores de gráfico do tema, e os anéis externos de cada ramo, um matiz mais claro dela; um ramo muted (o que fica de fora, \"Other\") é cinza-claro liso. Apontar para um arco, ou focá-lo, escreve seu nome, valor e participação no meio e esmaece o resto. Os arcos são uma lista nomeada por `label` com uma única parada de tabulação: ← → movem ao longo deles, Home e End vão para as pontas. Uma legenda nomeia o anel interno com seus números, e uma tabela abaixo do gráfico traz todos os números."
+    }
+  },
+  "sections": {
+    "What a 3-Part App Downloads": {
+      "en": "The Bundle Size page's own chart, measured: an app that imports OptionCard, ThemeSwatch and ImageFallback, built by Vite. `muted` draws a branch in plain light grey, here what the app leaves out; past the inner ring each branch is a lighter tint of its colour; the middle says what is filled and its share of the whole (\"21% of 62.8 KB\"). `sort=\"none\"` keeps the order given, `format` writes the bytes as KB, and `centerLabel` names the number in the middle.",
+      "ja": {
+        "title": "3 つの部品を使うアプリがダウンロードするもの",
+        "text": "バンドルサイズのページ自身のチャートで、実測値です。OptionCard、ThemeSwatch、ImageFallback をインポートし、Vite でビルドしたアプリです。`muted` は枝を無地の明るいグレーで描きます。ここでは、アプリが省いたものです。内側のリングより外では、各枝はその色の淡い色合いになります。中央には、塗られている分と全体に対する割合が表示されます（「21% of 62.8 KB」）。`sort=\"none\"` は渡した順序を保ち、`format` はバイト数を KB で表示し、`centerLabel` は中央の数値に名前を付けます。"
+      },
+      "tr": {
+        "title": "3 Parçalı Bir Uygulamanın İndirdikleri",
+        "text": "Paket Boyutu sayfasının kendi grafiği, ölçülmüş: OptionCard, ThemeSwatch ve ImageFallback'i içe aktaran, Vite ile derlenmiş bir uygulama. `muted` bir dalı düz açık gri çizer; burada uygulamanın dışarıda bıraktığı şeydir. İç halkadan sonra her dal kendi renginin daha açık bir tonudur; orta, neyin dolu olduğunu ve bütündeki payını söyler (\"21% of 62.8 KB\"). `sort=\"none\"` verilen sırayı korur, `format` baytları KB olarak yazar, `centerLabel` da ortadaki sayıyı adlandırır."
+      },
+      "ru": {
+        "title": "Что загружает приложение из 3 частей",
+        "text": "Собственная диаграмма страницы «Размер бандла», по измерениям: приложение, которое импортирует OptionCard, ThemeSwatch и ImageFallback, собранное с помощью Vite. `muted` рисует ветвь просто светло-серой — здесь это то, что приложение не включает; за внутренним кольцом каждая ветвь — более светлый оттенок своего цвета; в середине написано, что заполнено, и его доля от целого («21% of 62.8 KB»). `sort=\"none\"` сохраняет заданный порядок, `format` записывает байты в KB, а `centerLabel` называет число в середине."
+      },
+      "zh": {
+        "title": "一个使用 3 个部件的应用会下载什么",
+        "text": "包体积页面自己的图表，数据为实测：一个导入了 OptionCard、ThemeSwatch 和 ImageFallback 并由 Vite 构建的应用。`muted` 把分支绘制成素净的浅灰色，这里表示应用没有包含的部分；内环之外，每个分支都是其颜色的较浅色调；中间显示已填充的部分及其占整体的比例（“21% of 62.8 KB”）。`sort=\"none\"` 保持给定的顺序，`format` 把字节数写成 KB，`centerLabel` 为中间的数字命名。"
+      },
+      "pt": {
+        "title": "O Que um App de 3 Peças Baixa",
+        "text": "O gráfico da própria página Tamanho do Pacote, medido: um app que importa OptionCard, ThemeSwatch e ImageFallback, gerado pelo Vite. `muted` desenha um ramo em cinza-claro liso, aqui o que o app deixa de fora; depois do anel interno, cada ramo é um matiz mais claro de sua cor; o meio diz o que está preenchido e sua participação no todo (\"21% of 62.8 KB\"). `sort=\"none\"` mantém a ordem dada, `format` escreve os bytes em KB e `centerLabel` nomeia o número do meio."
+      }
+    },
+    "A Week, by the Hour": {
+      "en": "Made up: three branches and their parts, each ring's largest first (`sort`'s default). With nothing muted the middle says the whole.",
+      "ja": {
+        "title": "1 週間を時間単位で",
+        "text": "架空のデータです。3 つの枝とその部分で、各リングは大きいものから順に並びます（`sort` の既定）。muted のものがないときは、中央に全体が表示されます。"
+      },
+      "tr": {
+        "title": "Saat Saat Bir Hafta",
+        "text": "Uydurma: üç dal ve parçaları, her halkada en büyüğü en başta (`sort` için varsayılan). Hiçbir şey muted değilse orta, bütünü söyler."
+      },
+      "ru": {
+        "title": "Неделя по часам",
+        "text": "Выдуманные данные: три ветви и их части, в каждом кольце сначала самая большая (значение `sort` по умолчанию). Когда ничего не помечено как muted, в середине показано целое."
+      },
+      "zh": {
+        "title": "按小时看一周",
+        "text": "虚构的数据：三个分支及其各部分，每一环都从最大的开始排列（`sort` 的默认值）。没有 muted 的分支时，中间显示整体。"
+      },
+      "pt": {
+        "title": "Uma Semana, Hora a Hora",
+        "text": "Inventado: três ramos e suas partes, o maior de cada anel primeiro (o padrão de `sort`). Sem nada muted, o meio diz o todo."
+      }
+    },
+    "One Ring": {
+      "en": "No `children`: one ring round the middle, a donut. Here a share of something: what is filled, of the whole.",
+      "ja": {
+        "title": "リング 1 つ",
+        "text": "`children` がない場合は、中央のまわりのリング 1 つ、つまりドーナツになります。ここでは何かの割合、つまり全体のうち塗られている分を示しています。"
+      },
+      "tr": {
+        "title": "Tek Halka",
+        "text": "`children` yok: ortanın çevresinde tek bir halka, yani bir halka grafik. Burada bir şeyin payı: bütünün dolu olan kısmı."
+      },
+      "ru": {
+        "title": "Одно кольцо",
+        "text": "Без `children`: одно кольцо вокруг середины, кольцевая диаграмма. Здесь — доля чего-либо: заполненная часть целого."
+      },
+      "zh": {
+        "title": "单环",
+        "text": "没有 `children`：中间外只有一个环，也就是环形图。这里表示某样东西的占比：整体中已填充的部分。"
+      },
+      "pt": {
+        "title": "Um Anel",
+        "text": "Sem `children`: um anel em volta do meio, uma rosca. Aqui, uma participação em algo: o que está preenchido, do todo."
+      }
+    },
+    "Nothing to Show": {
+      "en": "No arcs: `emptyLabel` says so in the chart's place.",
+      "ja": {
+        "title": "表示するものがないとき",
+        "text": "弧がない場合は、チャートの代わりに `emptyLabel` がそのことを伝えます。"
+      },
+      "tr": {
+        "title": "Gösterilecek Bir Şey Yok",
+        "text": "Yay yok: grafiğin yerinde bunu `emptyLabel` söyler."
+      },
+      "ru": {
+        "title": "Нечего показывать",
+        "text": "Дуг нет: вместо диаграммы об этом сообщает `emptyLabel`."
+      },
+      "zh": {
+        "title": "没有可显示的内容",
+        "text": "没有弧段：由 `emptyLabel` 在图表的位置说明这一点。"
+      },
+      "pt": {
+        "title": "Nada para Mostrar",
+        "text": "Sem arcos: `emptyLabel` diz isso no lugar do gráfico."
+      }
+    }
+  }
+}

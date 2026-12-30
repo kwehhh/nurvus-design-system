@@ -1,0 +1,73 @@
+{
+  "description": {
+    "en": "The button that shows and hides navigation. Two looks: the hamburger, whose bars move into another shape while the navigation is open (eight morphs), and the sidebar icon, a window whose side pane fills while the sidebar shows and empties as its divider slides away. The shapes move, they aren't swapped; instantly for reduced motion. It says what it does (\"Hide navigation\") and whether it is open (aria-expanded).",
+    "ja": {
+      "lede": "ナビゲーションを表示したり隠したりするボタンです。",
+      "rest": "見た目は 2 つあります。1 つはハンバーガーで、ナビゲーションが開いている間は 3 本の線が別の形に変わります（モーフは 8 種類）。もう 1 つはサイドバーアイコンで、ウィンドウの形をしており、サイドバーが表示されている間はサイドペインが塗られ、仕切り線がスライドして消えるとともに空になります。形は差し替えられるのではなく、動いて変わります。動きを減らす設定では瞬時に切り替わります。何をするボタンなのか（「Hide navigation」）と、開いているかどうか（aria-expanded）を伝えます。"
+    },
+    "tr": {
+      "lede": "Gezinmeyi gösteren ve gizleyen düğme.",
+      "rest": "İki görünümü var: gezinme açıkken çubukları başka bir biçime giren hamburger (sekiz dönüşüm) ve kenar çubuğu simgesi; bu, kenar çubuğu görünürken yan bölmesi dolan, ayırıcısı kayıp giderken de boşalan bir penceredir. Biçimler yer değiştirmez, hareket eder; azaltılmış hareket ayarında anında değişir. Ne yaptığını (\"Hide navigation\") ve açık olup olmadığını (aria-expanded) söyler."
+    },
+    "ru": {
+      "lede": "Кнопка, которая показывает и скрывает навигацию.",
+      "rest": "Два вида: гамбургер, полоски которого переходят в другую фигуру, пока навигация открыта (восемь превращений), и значок боковой панели — окно, боковая область которого заполняется, пока панель видна, и пустеет, когда её разделитель уезжает. Фигуры движутся, а не подменяются; при уменьшенном движении — мгновенно. Кнопка сообщает, что она делает («Hide navigation») и открыта ли навигация (aria-expanded)."
+    },
+    "zh": {
+      "lede": "用来显示和隐藏导航的按钮。",
+      "rest": "有两种外观：一种是汉堡图标，导航打开时它的横线会变成另一种形状（共八种变形）；另一种是侧边栏图标，它是一个窗口，侧边栏显示时其侧边窗格被填充，分隔线滑走时窗格变空。形状是移动变化的，不是直接替换的；在减少动态效果时则瞬间切换。它会说明自己的作用（“Hide navigation”）以及是否处于打开状态（aria-expanded）。"
+    },
+    "pt": {
+      "lede": "O botão que mostra e oculta a navegação.",
+      "rest": "Dois visuais: o hambúrguer, cujas barras se movem para outra forma enquanto a navegação está aberta (oito transformações), e o ícone de barra lateral, uma janela cujo painel lateral se preenche enquanto a barra lateral aparece e se esvazia quando o divisor desliza para fora. As formas se movem, não são trocadas; instantaneamente com movimento reduzido. Ele diz o que faz (\"Hide navigation\") e se está aberto (aria-expanded)."
+    }
+  },
+  "sections": {
+    "Hamburger or Sidebar Icon": {
+      "en": "Which look? The **hamburger** for navigation that covers the page (a phone's drawer, a menu), the **sidebar icon** for a sidebar that sits beside the page and folds away (as VS Code, shadcn/ui and Keyframery do). The docs header uses the hamburger with Slide and asymmetric lines; the sidebar icon is kept here for a docked sidebar. Click each one.",
+      "ja": {
+        "title": "ハンバーガーかサイドバーアイコンか",
+        "text": "どちらの見た目にするか。ページを覆うナビゲーション（スマートフォンのドロワー、メニュー）には**ハンバーガー**を、ページの横に並び、折りたためるサイドバー（VS Code、shadcn/ui、Keyframery のようなもの）には**サイドバーアイコン**を使います。このドキュメントのヘッダーは、Slide と非対称の線のハンバーガーを使っています。サイドバーアイコンは、ドッキングされたサイドバーのためにここに残してあります。それぞれクリックしてみてください。"
+      },
+      "tr": {
+        "title": "Hamburger mi, Kenar Çubuğu Simgesi mi",
+        "text": "Hangi görünüm? Sayfayı örten gezinme için (bir telefonun çekmecesi, bir menü) **hamburger**; sayfanın yanında duran ve katlanıp kaybolan bir kenar çubuğu için (VS Code, shadcn/ui ve Keyframery'de olduğu gibi) **kenar çubuğu simgesi**. Belgelerin başlığı hamburgeri Slide ve asimetrik çizgilerle kullanır; kenar çubuğu simgesi burada, sabitlenmiş bir kenar çubuğu için tutulur. Her birine tıklayın."
+      },
+      "ru": {
+        "title": "Гамбургер или значок боковой панели",
+        "text": "Какой вид выбрать? **Гамбургер** — для навигации, которая закрывает страницу (выдвижная панель на телефоне, меню), **значок боковой панели** — для боковой панели, которая стоит рядом со страницей и сворачивается (как в VS Code, shadcn/ui и Keyframery). В шапке документации используется гамбургер с Slide и асимметричными линиями; значок боковой панели оставлен здесь для закреплённой боковой панели. Нажмите на каждый."
+      },
+      "zh": {
+        "title": "汉堡图标还是侧边栏图标",
+        "text": "用哪种外观？覆盖页面的导航（手机上的抽屉、菜单）用**汉堡图标**，位于页面旁边并可收起的侧边栏（如 VS Code、shadcn/ui 和 Keyframery 的做法）用**侧边栏图标**。本文档的页眉使用带 Slide 和不对称线条的汉堡图标；侧边栏图标保留在这里，供停靠式侧边栏使用。请分别点击试试。"
+      },
+      "pt": {
+        "title": "Hambúrguer ou Ícone de Barra Lateral",
+        "text": "Qual visual? O **hambúrguer** para a navegação que cobre a página (a gaveta de um celular, um menu), o **ícone de barra lateral** para uma barra lateral que fica ao lado da página e se recolhe (como fazem o VS Code, o shadcn/ui e o Keyframery). O cabeçalho da documentação usa o hambúrguer com Slide e linhas assimétricas; o ícone de barra lateral é mantido aqui para uma barra lateral fixa. Clique em cada um."
+      }
+    },
+    "Lines": {
+      "en": "Even (three of one length) or asymmetric (long, short, middle), which line up when pointed at and while open. And the sidebar icon: its pane fills while the sidebar shows; closed, it shrinks away and the divider slides left.",
+      "ja": {
+        "title": "線",
+        "text": "均等（同じ長さの 3 本）か、非対称（長い、短い、中くらい）かを選べます。非対称の線は、ポインターを合わせたときと開いている間は長さがそろいます。サイドバーアイコンでは、サイドバーが表示されている間はペインが塗られ、閉じるとペインは縮んで消え、仕切り線が左にスライドします。"
+      },
+      "tr": {
+        "title": "Çizgiler",
+        "text": "Eşit (aynı uzunlukta üç çizgi) ya da asimetrik (uzun, kısa, orta); asimetrik olanlar üzerine gelindiğinde ve açıkken hizalanır. Bir de kenar çubuğu simgesi: kenar çubuğu görünürken bölmesi dolar; kapalıyken bölme küçülüp kaybolur ve ayırıcı sola kayar."
+      },
+      "ru": {
+        "title": "Линии",
+        "text": "Ровные (три одной длины) или асимметричные (длинная, короткая, средняя) — такие выравниваются при наведении и пока навигация открыта. И значок боковой панели: его область заполняется, пока панель видна; в закрытом состоянии она сжимается и исчезает, а разделитель уезжает влево."
+      },
+      "zh": {
+        "title": "线条",
+        "text": "等长（三条一样长）或不对称（长、短、中），不对称的线条在指针指向时和打开期间会对齐。还有侧边栏图标：侧边栏显示时它的窗格被填充；关闭时，窗格收缩消失，分隔线向左滑动。"
+      },
+      "pt": {
+        "title": "Linhas",
+        "text": "Iguais (três do mesmo comprimento) ou assimétricas (longa, curta, média), que se alinham quando o ponteiro está sobre elas e enquanto a navegação está aberta. E o ícone de barra lateral: o painel se preenche enquanto a barra lateral aparece; fechado, ele encolhe até sumir e o divisor desliza para a esquerda."
+      }
+    }
+  }
+}

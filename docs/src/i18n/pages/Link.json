@@ -1,0 +1,142 @@
+{
+  "description": {
+    "en": "A link in the theme's accent color, at the size of the words around it. `tone=\"danger\"` draws it in the theme's red; `disabled` greys it and takes its address away; `icon` leads it and `external` ends it with a mark and opens a new tab. Any other prop (href, target…) goes on the `<a>`.",
+    "ja": {
+      "lede": "テーマのアクセントカラーで描かれるリンクで、大きさは周りの文字に合わせます。",
+      "rest": "`tone=\"danger\"` はテーマの赤で描きます。`disabled` はグレーにして、アドレスを取り除きます。`icon` は先頭にアイコンを置き、`external` は末尾に印を付けて新しいタブで開きます。そのほかの prop（href、target…）は `<a>` に渡されます。"
+    },
+    "tr": {
+      "lede": "Temanın vurgu renginde, çevresindeki yazının boyutunda bir bağlantı.",
+      "rest": "`tone=\"danger\"` onu temanın kırmızısıyla çizer; `disabled` onu grileştirir ve adresini kaldırır; `icon` başına bir simge koyar, `external` ise sonuna bir işaret ekler ve yeni bir sekme açar. Diğer bütün prop'lar (href, target…) `<a>` öğesine gider."
+    },
+    "ru": {
+      "lede": "Ссылка акцентного цвета темы, размером с окружающий её текст.",
+      "rest": "`tone=\"danger\"` рисует её красным цветом темы; `disabled` делает её серой и убирает адрес; `icon` ставит значок в начале, а `external` добавляет в конце отметку и открывает новую вкладку. Любой другой prop (href, target…) передаётся на `<a>`."
+    },
+    "zh": {
+      "lede": "采用主题强调色的链接，大小与周围的文字一致。",
+      "rest": "`tone=\"danger\"` 用主题的红色绘制它；`disabled` 让它变灰并去掉它的地址；`icon` 在开头放一个图标，`external` 在末尾加一个标记并在新标签页中打开。其他任何 prop（href、target…）都会传给 `<a>`。"
+    },
+    "pt": {
+      "lede": "Um link na cor de destaque do tema, do tamanho do texto ao redor.",
+      "rest": "`tone=\"danger\"` o desenha no vermelho do tema; `disabled` o deixa cinza e remove o endereço; `icon` põe um ícone no início e `external` põe uma marca no fim e abre uma nova aba. Qualquer outra prop (href, target…) vai para o `<a>`."
+    }
+  },
+  "sections": {
+    "Every Tone and State": {
+      "en": "What a Link can be, at a glance: each tone, disabled, with an icon, to another site, and at the two sizes it most often takes.",
+      "ja": {
+        "title": "すべてのトーンと状態",
+        "text": "Link がどんな姿になれるかをひと目で示します。各トーン、無効、アイコン付き、別のサイトへのリンク、そして最もよく使われる 2 つのサイズです。"
+      },
+      "tr": {
+        "title": "Her Ton ve Durum",
+        "text": "Bir Link'in neler olabileceği, bir bakışta: her ton, devre dışı, simgeli, başka bir siteye giden ve en sık aldığı iki boyutta."
+      },
+      "ru": {
+        "title": "Все тона и состояния",
+        "text": "Какой может быть Link, с одного взгляда: каждый тон, отключённая, со значком, ведущая на другой сайт и в двух размерах, которые она принимает чаще всего."
+      },
+      "zh": {
+        "title": "所有色调和状态",
+        "text": "Link 可以是什么样子，一目了然：每种色调、禁用、带图标、通往其他网站，以及它最常用的两种尺寸。"
+      },
+      "pt": {
+        "title": "Todos os Tons e Estados",
+        "text": "O que um Link pode ser, de relance: cada tom, desativado, com um ícone, para outro site e nos dois tamanhos que ele mais costuma ter."
+      }
+    },
+    "A Link": {
+      "en": "",
+      "ja": {
+        "title": "リンク",
+        "text": ""
+      },
+      "tr": {
+        "title": "Bir Bağlantı",
+        "text": ""
+      },
+      "ru": {
+        "title": "Ссылка",
+        "text": ""
+      },
+      "zh": {
+        "title": "链接",
+        "text": ""
+      },
+      "pt": {
+        "title": "Um Link",
+        "text": ""
+      }
+    },
+    "A Danger Link": {
+      "en": "For a link to something destructive, or one inside an error message.",
+      "ja": {
+        "title": "danger のリンク",
+        "text": "破壊的な操作につながるリンクや、エラーメッセージの中のリンクに使います。"
+      },
+      "tr": {
+        "title": "Bir Danger Bağlantısı",
+        "text": "Yıkıcı bir şeye giden ya da bir hata iletisinin içindeki bağlantı için."
+      },
+      "ru": {
+        "title": "Ссылка danger",
+        "text": "Для ссылки на что-то разрушительное или для ссылки внутри сообщения об ошибке."
+      },
+      "zh": {
+        "title": "danger 链接",
+        "text": "用于通往破坏性操作的链接，或错误消息中的链接。"
+      },
+      "pt": {
+        "title": "Um Link Danger",
+        "text": "Para um link que leva a algo destrutivo, ou um que está dentro de uma mensagem de erro."
+      }
+    },
+    "A Disabled Link": {
+      "en": "It keeps its place and its words, and does nothing.",
+      "ja": {
+        "title": "無効なリンク",
+        "text": "場所と文字はそのままで、何も行いません。"
+      },
+      "tr": {
+        "title": "Devre Dışı Bir Bağlantı",
+        "text": "Yerini ve yazısını korur, hiçbir şey yapmaz."
+      },
+      "ru": {
+        "title": "Отключённая ссылка",
+        "text": "Она сохраняет своё место и свой текст и ничего не делает."
+      },
+      "zh": {
+        "title": "禁用的链接",
+        "text": "它保留原来的位置和文字，但不执行任何操作。"
+      },
+      "pt": {
+        "title": "Um Link Desativado",
+        "text": "Ele mantém o lugar e o texto, e não faz nada."
+      }
+    },
+    "Opening Another Site": {
+      "en": "`external` opens a new tab and marks the link. Say so in the text.",
+      "ja": {
+        "title": "別のサイトを開く",
+        "text": "`external` は新しいタブで開き、リンクに印を付けます。そのことを文章でも伝えてください。"
+      },
+      "tr": {
+        "title": "Başka Bir Siteyi Açma",
+        "text": "`external` yeni bir sekme açar ve bağlantıyı işaretler. Bunu metinde de söyleyin."
+      },
+      "ru": {
+        "title": "Открытие другого сайта",
+        "text": "`external` открывает новую вкладку и помечает ссылку. Скажите об этом и в тексте."
+      },
+      "zh": {
+        "title": "打开其他网站",
+        "text": "`external` 会在新标签页中打开，并给链接加上标记。请在文字中也说明这一点。"
+      },
+      "pt": {
+        "title": "Abrindo Outro Site",
+        "text": "`external` abre uma nova aba e marca o link. Diga isso no texto."
+      }
+    }
+  }
+}

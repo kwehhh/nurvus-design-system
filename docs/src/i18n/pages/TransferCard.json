@@ -1,0 +1,234 @@
+{
+  "description": {
+    "en": "A card that floats over the page while something goes up or comes down: a mark (or a picture), what it is, a\nProgress bar and how far in words. It rises a little and fades in when it starts; done, it fills and says so for\n1.5 seconds, then fades away; failed, it says why and stays, with a Dismiss button when you give it `onDismiss`\nand a Try now button before it when you give it `onRetry`.\nDrawn over the content, not in it, so nothing on the page moves. Place it (absolute or fixed, above the bar it\nbelongs to); it takes no pointer but those buttons, so the page under it still answers.\n\nUploadCard and DownloadCard are this card with their own defaults and words.",
+    "ja": {
+      "lede": "何かをアップロードまたはダウンロードしている間、ページの上に浮かぶカードです。マーク（または画像）、それが何か、Progress のバー、そしてどこまで進んだかを言葉で示します。",
+      "rest": "始まるときは少し上がりながらフェードインします。完了するとバーがいっぱいになり、完了したことを 1.5 秒間伝えてから、フェードアウトします。失敗すると理由を伝えてそのまま残り、`onDismiss` を渡すと Dismiss ボタンが、`onRetry` を渡すとその手前に Try now ボタンが付きます。コンテンツの中ではなく上に描かれるので、ページ上のものは何も動きません。配置は自分で行います（absolute または fixed で、それが属するバーの上に）。これらのボタン以外はポインターを受け取らないので、下のページはそのまま反応します。\n\nUploadCard と DownloadCard は、このカードにそれぞれの既定値と言葉を持たせたものです。"
+    },
+    "zh": {
+      "lede": "有内容上传或下载时浮在页面上方的卡片：一个标记（或一张图片）、它是什么、一条 Progress 进度条，以及用文字说明的进度。",
+      "rest": "开始时它略微上升并淡入；完成后进度条填满，并显示完成信息 1.5 秒，然后淡出；失败时它会说明原因并保持显示，传入 `onDismiss` 时带有 Dismiss 按钮，传入 `onRetry` 时在它前面带有 Try now 按钮。它绘制在内容之上而不是内容之中，因此页面上的任何东西都不会移动。位置由你来定（absolute 或 fixed，放在它所属的栏的上方）；除了这些按钮，它不接收指针事件，所以下方的页面仍会响应。\n\nUploadCard 和 DownloadCard 就是这张卡片，各有自己的默认值和文字。"
+    },
+    "tr": {
+      "lede": "Bir şey karşıya yüklenirken ya da indirilirken sayfanın üzerinde süzülen bir kart: bir işaret (ya da bir resim), ne olduğu, bir Progress çubuğu ve ne kadar ilerlediği, sözcüklerle.",
+      "rest": "Başladığında biraz yükselir ve belirir; bittiğinde dolar ve bunu 1,5 saniye boyunca söyler, sonra solarak kaybolur; başarısız olduğunda nedenini söyler ve kalır: `onDismiss` verdiğinizde bir Dismiss düğmesiyle, `onRetry` verdiğinizde ondan önce bir Try now düğmesiyle. İçeriğin içine değil üzerine çizilir, bu yüzden sayfada hiçbir şey yerinden oynamaz. Onu siz yerleştirin (absolute ya da fixed, ait olduğu çubuğun üstüne); bu düğmeler dışında işaretçi olaylarını almaz, bu yüzden altındaki sayfa yanıt vermeyi sürdürür.\n\nUploadCard ve DownloadCard, kendi varsayılanları ve sözcükleriyle bu karttır."
+    },
+    "ru": {
+      "lede": "Карточка, которая парит над страницей, пока что-то отправляется или скачивается: значок (или картинка), что это, полоса Progress и сколько уже пройдено, словами.",
+      "rest": "В начале она немного поднимается и плавно появляется; по завершении полоса заполняется, карточка сообщает об этом 1,5 секунды, затем плавно исчезает; при сбое она говорит, почему, и остаётся — с кнопкой Dismiss, если передать `onDismiss`, и с кнопкой Try now перед ней, если передать `onRetry`. Рисуется поверх содержимого, а не внутри него, поэтому на странице ничего не сдвигается. Разместите её сами (absolute или fixed, над панелью, к которой она относится); кроме этих кнопок, она не принимает события указателя, поэтому страница под ней по-прежнему откликается.\n\nUploadCard и DownloadCard — это та же карточка со своими значениями по умолчанию и словами."
+    },
+    "pt": {
+      "lede": "Um cartão que flutua sobre a página enquanto algo é enviado ou baixado: uma marca (ou uma imagem), o que é, uma barra Progress e o quanto já avançou, em palavras.",
+      "rest": "Ele sobe um pouco e aparece gradualmente quando começa; ao terminar, a barra se enche e ele avisa isso por 1,5 segundo, depois desaparece gradualmente; com falha, ele diz o motivo e permanece, com um botão Dismiss quando você passa `onDismiss` e um botão Try now antes dele quando você passa `onRetry`. É desenhado sobre o conteúdo, não dentro dele, então nada na página se move. Posicione-o (absolute ou fixed, acima da barra a que pertence); ele não recebe eventos de ponteiro, exceto nesses botões, então a página abaixo continua respondendo.\n\nUploadCard e DownloadCard são este cartão com seus próprios padrões e palavras."
+    }
+  },
+  "sections": {
+    "Up and Down": {
+      "en": "`kind` picks the arrow and the words: `\"upload\"` or `\"download\"`. Count it in bytes (`loaded`, `total`) and the line reads \"1.2 MB of 4.0 MB · 30%\"; with no bytes to count, give a `percent`. `name` is its title, any words: a file's name, or what it is of.",
+      "ja": {
+        "title": "上りと下り",
+        "text": "`kind` で矢印と言葉が決まります。`\"upload\"` または `\"download\"` です。バイト数（`loaded`、`total`）で数えると、行は「1.2 MB of 4.0 MB · 30%」のようになります。数えるバイトがないときは `percent` を渡します。`name` はタイトルで、どんな言葉でもかまいません。ファイルの名前でも、何のものかを示す言葉でも。"
+      },
+      "zh": {
+        "title": "上传与下载",
+        "text": "`kind` 决定箭头和文字：`\"upload\"` 或 `\"download\"`。按字节计数（`loaded`、`total`）时，这一行显示“1.2 MB of 4.0 MB · 30%”；没有字节可数时，传入 `percent`。`name` 是它的标题，可以是任何文字：文件的名称，或者说明它是什么内容。"
+      },
+      "tr": {
+        "title": "Yukarı ve Aşağı",
+        "text": "`kind` oku ve sözcükleri seçer: `\"upload\"` ya da `\"download\"`. Bayt olarak sayın (`loaded`, `total`), satır \"1.2 MB of 4.0 MB · 30%\" der; sayılacak bayt yoksa bir `percent` verin. `name` onun başlığıdır, herhangi bir söz olabilir: bir dosyanın adı ya da neye ait olduğu."
+      },
+      "ru": {
+        "title": "Отправка и скачивание",
+        "text": "`kind` выбирает стрелку и слова: `\"upload\"` или `\"download\"`. Считайте в байтах (`loaded`, `total`), и строка покажет «1.2 MB of 4.0 MB · 30%»; если байты считать нельзя, передайте `percent`. `name` — заголовок, любые слова: имя файла или то, к чему это относится."
+      },
+      "pt": {
+        "title": "Subindo e Descendo",
+        "text": "`kind` escolhe a seta e as palavras: `\"upload\"` ou `\"download\"`. Conte em bytes (`loaded`, `total`) e a linha diz \"1.2 MB of 4.0 MB · 30%\"; sem bytes para contar, passe um `percent`. `name` é o título, quaisquer palavras: o nome de um arquivo, ou do que se trata."
+      }
+    },
+    "How It Ends": {
+      "en": "Four ends, each said in words and shown by the mark, never by color alone.\n\n- **Done** (`done`): the bar fills, the mark turns to a check in the success green, and the card **stays 1.5 seconds**, long enough to see it finish, then fades away and calls `onGone`. `stay` keeps it until `visible` is false.\n- **A warning** (`status=\"warning\"`): it finished with a catch. It stays, with the `note`.\n- **Failed** (`status=\"failed\"`): the bar stops where it got to, in the danger color, and the line says it couldn't and why (`note`). It stays: there is something to read.\n- **Dismiss**: give a failed card `onDismiss` and it gets an X at its end. Set `visible` false there.\n- **Try now**: give a failed card `onRetry` and it gets a small text button before the X (see Try Now, at the end of this page).",
+      "ja": {
+        "title": "終わり方",
+        "text": "終わり方は 4 つあり、どれも言葉で伝え、マークで示します。色だけで伝えることは決してありません。\n\n- **完了**（`done`）: バーがいっぱいになり、マークは success の緑のチェックに変わり、カードは完了が見て取れるだけの長さとして **1.5 秒間そのまま残って**から、フェードアウトして `onGone` を呼びます。`stay` を指定すると、`visible` が false になるまで残ります。\n- **警告**（`status=\"warning\"`）: 注意点付きで完了した状態です。`note` とともにそのまま残ります。\n- **失敗**（`status=\"failed\"`）: バーは進んだところで止まって danger の色になり、行はできなかったことと、その理由（`note`）を伝えます。そのまま残ります。読むべきことがあるからです。\n- **Dismiss**: 失敗したカードに `onDismiss` を渡すと、末尾に X が付きます。そこで `visible` を false にしてください。\n- **Try now**: 失敗したカードに `onRetry` を渡すと、X の手前に小さなテキストボタンが付きます（このページの最後の「Try Now」を参照）。"
+      },
+      "zh": {
+        "title": "如何结束",
+        "text": "四种结束方式，每一种都用文字说明并由标记显示，从不只靠颜色。\n\n- **完成**（`done`）：进度条填满，标记变成 success 绿色的对勾，卡片**停留 1.5 秒**，足以让人看到它完成，然后淡出并调用 `onGone`。`stay` 会让它一直保留到 `visible` 为 false。\n- **警告**（`status=\"warning\"`）：完成了，但有问题。它会保持显示，并带有 `note`。\n- **失败**（`status=\"failed\"`）：进度条停在已到达的位置，变为 danger 颜色，这一行说明未能完成以及原因（`note`）。它会保持显示：因为有内容需要阅读。\n- **Dismiss**：给失败的卡片传入 `onDismiss`，它的末尾就会出现一个 X。在那里把 `visible` 设为 false。\n- **Try now**：给失败的卡片传入 `onRetry`，X 前面就会出现一个小的文字按钮（见本页末尾的“Try Now”）。"
+      },
+      "tr": {
+        "title": "Nasıl Biter",
+        "text": "Dört son; her biri sözcüklerle söylenir ve işaretle gösterilir, hiçbir zaman yalnızca renkle değil.\n\n- **Bitti** (`done`): çubuk dolar, işaret success yeşilinde bir onay işaretine döner ve kart, bittiğini görmeye yetecek kadar, **1,5 saniye kalır**; sonra solarak kaybolur ve `onGone` çağrılır. `stay` onu `visible` false olana kadar tutar.\n- **Bir uyarı** (`status=\"warning\"`): bir pürüzle bitti. `note` ile birlikte kalır.\n- **Başarısız** (`status=\"failed\"`): çubuk vardığı yerde danger renginde durur, satır da yapılamadığını ve nedenini (`note`) söyler. Kalır: okunacak bir şey vardır.\n- **Dismiss**: başarısız bir karta `onDismiss` verin, sonunda bir X belirir. `visible` değerini orada false yapın.\n- **Try now**: başarısız bir karta `onRetry` verin, X'ten önce küçük bir metin düğmesi belirir (bu sayfanın sonundaki Try Now bölümüne bakın)."
+      },
+      "ru": {
+        "title": "Чем всё заканчивается",
+        "text": "Четыре исхода, каждый назван словами и показан значком, никогда одним только цветом.\n\n- **Готово** (`done`): полоса заполняется, значок сменяется галочкой зелёного цвета success, и карточка **остаётся на 1,5 секунды** — достаточно, чтобы увидеть завершение, — затем плавно исчезает и вызывает `onGone`. `stay` удерживает её, пока `visible` не станет false.\n- **Предупреждение** (`status=\"warning\"`): завершилось с оговоркой. Карточка остаётся, с `note`.\n- **Сбой** (`status=\"failed\"`): полоса останавливается там, куда дошла, в цвете danger, а строка говорит, что не получилось и почему (`note`). Карточка остаётся: на ней есть что прочитать.\n- **Dismiss**: передайте карточке со сбоем `onDismiss`, и в её конце появится X. В нём установите `visible` в false.\n- **Try now**: передайте карточке со сбоем `onRetry`, и перед X появится небольшая текстовая кнопка (см. Try Now в конце этой страницы)."
+      },
+      "pt": {
+        "title": "Como Termina",
+        "text": "Quatro finais, cada um dito em palavras e mostrado pela marca, nunca só pela cor.\n\n- **Concluído** (`done`): a barra se enche, a marca vira um check no verde de success e o cartão **fica 1,5 segundo**, o suficiente para que se veja o fim, depois desaparece gradualmente e chama `onGone`. `stay` o mantém até que `visible` seja false.\n- **Um aviso** (`status=\"warning\"`): terminou com uma ressalva. Ele permanece, com a `note`.\n- **Com falha** (`status=\"failed\"`): a barra para onde chegou, na cor danger, e a linha diz que não foi possível e por quê (`note`). Ele permanece: há algo para ler.\n- **Dismiss**: passe `onDismiss` a um cartão com falha e ele ganha um X no final. Defina `visible` como false ali.\n- **Try now**: passe `onRetry` a um cartão com falha e ele ganha um pequeno botão de texto antes do X (veja Try Now, no fim desta página)."
+      }
+    },
+    "Coming and Going": {
+      "en": "It rises 16 and fades in when it is put on the page, in 0.25s; done, it stays 1.5 seconds, then fades out dropping back 8, and calls `onGone`: take it off the page there. When the device asks for less motion it fades without moving. `animate={ false }` puts it there, and takes it away, at once. The numbers are the one copy every card reads ([Motion](#/Foundations/Motion), Floating card). Place it yourself, absolute or fixed, above the bar it belongs to: it goes over the content, so nothing on the page moves.",
+      "ja": {
+        "title": "現れ方と消え方",
+        "text": "ページに置かれると、0.25s で 16 上がりながらフェードインします。完了すると 1.5 秒間残り、その後 8 下がりながらフェードアウトして `onGone` を呼びます。そこでページから取り除いてください。デバイスが動きを減らすよう求めている場合は、動かずにフェードします。`animate={ false }` を指定すると、表示するときも消すときも即座に切り替わります。これらの数値は、すべてのカードが読む唯一の定義です（[モーション](#/Foundations/Motion)の「浮かぶカード」）。配置は自分で行い、absolute または fixed で、それが属するバーの上に置きます。コンテンツの上に重なるので、ページ上のものは何も動きません。"
+      },
+      "zh": {
+        "title": "出现与消失",
+        "text": "放到页面上时，它在 0.25s 内上升 16 并淡入；完成后停留 1.5 秒，然后一边回落 8 一边淡出，并调用 `onGone`：在那里把它从页面上移除。设备要求减少动效时，它只淡入淡出，不移动。`animate={ false }` 会让它立即出现、立即消失。这些数值是所有卡片共同读取的唯一一份定义（[动效](#/Foundations/Motion)中的“浮动卡片”）。位置由你自己来定，absolute 或 fixed，放在它所属的栏的上方：它位于内容之上，因此页面上的任何东西都不会移动。"
+      },
+      "tr": {
+        "title": "Geliş ve Gidiş",
+        "text": "Sayfaya konduğunda 0,25s içinde 16 yükselir ve belirir; bittiğinde 1,5 saniye kalır, sonra 8 geri inerek solar ve `onGone` çağrılır: onu sayfadan orada kaldırın. Cihaz daha az hareket istediğinde, yerinden oynamadan solar. `animate={ false }` onu bir anda yerine koyar ve bir anda kaldırır. Sayılar, her kartın okuduğu tek kopyadır ([Hareket](#/Foundations/Motion), Süzülen kart). Onu kendiniz yerleştirin: absolute ya da fixed, ait olduğu çubuğun üstüne. İçeriğin üzerine gelir, bu yüzden sayfada hiçbir şey yerinden oynamaz."
+      },
+      "ru": {
+        "title": "Появление и исчезновение",
+        "text": "Когда её помещают на страницу, она поднимается на 16 и плавно появляется за 0,25s; по завершении остаётся на 1,5 секунды, затем плавно исчезает, опускаясь на 8, и вызывает `onGone`: в нём уберите её со страницы. Если устройство просит уменьшить движение, она затухает, не двигаясь. `animate={ false }` показывает и убирает её мгновенно. Эти числа — единственный экземпляр, который читают все карточки ([Анимация](#/Foundations/Motion), «Парящая карточка»). Разместите её сами, absolute или fixed, над панелью, к которой она относится: она располагается поверх содержимого, поэтому на странице ничего не сдвигается."
+      },
+      "pt": {
+        "title": "Chegando e Indo Embora",
+        "text": "Ele sobe 16 e aparece gradualmente quando é colocado na página, em 0,25s; ao terminar, fica 1,5 segundo, depois desaparece gradualmente descendo 8 e chama `onGone`: remova-o da página ali. Quando o dispositivo pede menos movimento, ele desaparece sem se mover. `animate={ false }` o coloca ali, e o retira, na hora. Os números são a única cópia que todos os cartões leem ([Movimento](#/Foundations/Motion), Cartão flutuante). Posicione-o você mesmo, absolute ou fixed, acima da barra a que pertence: ele fica sobre o conteúdo, então nada na página se move."
+      }
+    },
+    "A Picture, and Words of Your Own": {
+      "en": "A `thumbnail` takes the mark's place, 44 square; `video` puts a play mark on it. `icon={ false }` leaves the words and the bar alone. `detail` is the line under the bar in your own words (\"2 of 5\" for work counted in things, not bytes), and `said` what screen readers hear.",
+      "ja": {
+        "title": "画像と独自の言葉",
+        "text": "`thumbnail` はマークの代わりに入り、44 四方です。`video` を指定すると、その上に再生マークが付きます。`icon={ false }` にすると、言葉とバーだけになります。`detail` はバーの下の行を独自の言葉にしたもので（バイトではなく個数で数える作業なら「2 of 5」）、`said` はスクリーンリーダーが読み上げる内容です。"
+      },
+      "zh": {
+        "title": "图片与自定义文字",
+        "text": "`thumbnail` 会取代标记的位置，44 见方；`video` 会在上面加一个播放标记。`icon={ false }` 只留下文字和进度条。`detail` 是进度条下方那一行的自定义文字（按件数而不是字节计数的工作可写“2 of 5”），`said` 是屏幕阅读器读出的内容。"
+      },
+      "tr": {
+        "title": "Bir Resim ve Kendi Sözcükleriniz",
+        "text": "Bir `thumbnail` işaretin yerini alır: 44'e 44; `video` üzerine bir oynatma işareti koyar. `icon={ false }` yalnızca sözcükleri ve çubuğu bırakır. `detail`, çubuğun altındaki satırın kendi sözcüklerinizle yazılmış hâlidir (bayt değil de adet olarak sayılan işler için \"2 of 5\"), `said` ise ekran okuyucuların duyduğu şeydir."
+      },
+      "ru": {
+        "title": "Картинка и собственные слова",
+        "text": "`thumbnail` занимает место значка, квадрат 44; `video` ставит на неё значок воспроизведения. `icon={ false }` оставляет только слова и полосу. `detail` — строка под полосой вашими словами («2 of 5» для работы, которую считают в штуках, а не в байтах), а `said` — то, что слышат программы чтения с экрана."
+      },
+      "pt": {
+        "title": "Uma Imagem e Suas Próprias Palavras",
+        "text": "Uma `thumbnail` toma o lugar da marca, com 44 de lado; `video` põe uma marca de reprodução sobre ela. `icon={ false }` deixa só as palavras e a barra. `detail` é a linha sob a barra com suas próprias palavras (\"2 of 5\" para trabalho contado em itens, não em bytes), e `said` é o que os leitores de tela ouvem."
+      }
+    },
+    "Work That Is Not a Transfer": {
+      "en": "Work done on the device (pictures being made smaller before they go up) is neither up nor down. Give `icon` a name and that icon is the mark while it goes; the check and the signs still follow when it ends. `barLabel` is the bar's name for screen readers in your own words, and `detail` and `said` the rest. While it goes the line under the bar is one line, cut short with an ellipsis, so the card keeps its height as the numbers change; once it says why it failed, or the catch, the line wraps so that can always be read.",
+      "ja": {
+        "title": "転送ではない作業",
+        "text": "デバイス上で行う作業（アップロード前に画像を小さくする処理）は、上りでも下りでもありません。`icon` に名前を渡すと、進行中はそのアイコンがマークになります。終わったときのチェックや記号はこれまでどおり表示されます。`barLabel` はスクリーンリーダー向けのバーの名前を独自の言葉にしたもので、残りは `detail` と `said` で伝えます。進行中、バーの下の行は 1 行で、省略記号で短く切られるので、数値が変わってもカードの高さは変わりません。失敗した理由や注意点を伝える段階になると、いつでも読めるように行は折り返されます。"
+      },
+      "zh": {
+        "title": "不属于传输的工作",
+        "text": "在设备上完成的工作（图片在上传前被缩小）既不是上传也不是下载。给 `icon` 一个名称，进行期间该图标就是标记；结束时对勾和各种符号仍会照常出现。`barLabel` 是用你自己的文字给屏幕阅读器的进度条名称，其余由 `detail` 和 `said` 给出。进行期间，进度条下方的那一行只有一行，过长时用省略号截断，因此数字变化时卡片高度保持不变；一旦它说明失败的原因或问题，这一行就会换行，确保始终可以读到。"
+      },
+      "tr": {
+        "title": "Aktarım Olmayan İşler",
+        "text": "Cihazda yapılan iş (resimlerin karşıya yüklenmeden önce küçültülmesi) ne yukarı ne de aşağı yönlüdür. `icon` için bir ad verin; iş sürerken işaret o simge olur, bittiğinde onay işareti ve diğer işaretler yine gelir. `barLabel`, çubuğun ekran okuyucular için kendi sözcüklerinizle adıdır; gerisi `detail` ve `said` ile verilir. İş sürerken çubuğun altındaki satır tek satırdır ve üç noktayla kısaltılır, böylece sayılar değişirken kartın yüksekliği aynı kalır; neden başarısız olduğunu ya da pürüzü söylediğinde ise satır alt satıra geçer, böylece her zaman okunabilir."
+      },
+      "ru": {
+        "title": "Работа, которая не является передачей",
+        "text": "Работа, выполняемая на устройстве (уменьшение картинок перед отправкой), — это не отправка и не скачивание. Передайте в `icon` имя, и этот значок будет показан, пока идёт работа; галочка и знаки по-прежнему появляются по её окончании. `barLabel` — название полосы для программ чтения с экрана вашими словами, а `detail` и `said` — всё остальное. Пока идёт работа, строка под полосой занимает одну строку и обрезается многоточием, поэтому высота карточки не меняется, когда меняются числа; когда же она сообщает причину сбоя или оговорку, строка переносится, чтобы это всегда можно было прочитать."
+      },
+      "pt": {
+        "title": "Trabalho Que Não É uma Transferência",
+        "text": "Trabalho feito no dispositivo (imagens sendo reduzidas antes de serem enviadas) não sobe nem desce. Dê um nome a `icon` e esse ícone será a marca enquanto o trabalho acontece; o check e os sinais continuam aparecendo quando ele termina. `barLabel` é o nome da barra para leitores de tela com suas próprias palavras, e `detail` e `said` o restante. Enquanto o trabalho acontece, a linha sob a barra é uma só, cortada com reticências, para que o cartão mantenha a altura conforme os números mudam; quando ela diz por que falhou, ou a ressalva, a linha quebra para que isso sempre possa ser lido."
+      }
+    },
+    "Try Now": {
+      "en": "A failed card says why, and the person is looking right at it: give it `onRetry` and it offers **Try now**, a small text button before the Dismiss X, so they can start it again without hunting the page for a button. Start it again in `onRetry` (clear `status`). `retryLabel` names it in your own words. Give `onDismiss` too: trying again is offered, never forced, and a failure that will sort itself out (a note kept on the device goes up with the next sync) can simply be put away. Tab reaches Try now first, then Dismiss; the two sit 4 apart and are never squeezed. The words keep 144 of width beside them, so on a card too narrow for both (under about 350 wide) the buttons go to a row of their own under the words, at its end: the reason it failed is never a column a few letters wide. Leave `onRetry` out when trying again can't help, or when the page has its own Try Again beside what failed.",
+      "ja": {
+        "title": "Try Now",
+        "text": "失敗したカードは理由を伝え、その人はちょうどカードを見ています。`onRetry` を渡すと、Dismiss の X の手前に小さなテキストボタンの **Try now** が付き、ページの中でボタンを探さなくても、やり直せます。`onRetry` の中でやり直しを始めてください（`status` をクリアします）。`retryLabel` で、独自の言葉の名前を付けられます。`onDismiss` も渡してください。やり直しは提案するもので、決して強制するものではありません。また、自然に解決する失敗（デバイスに保存されたメモは次の同期でアップロードされます）は、ただ片付けることができます。Tab は先に Try now、次に Dismiss に届きます。2 つは 4 離れて並び、押しつぶされることはありません。言葉はその横に 144 の幅を保つので、両方を置くには狭すぎるカード（幅がおよそ 350 未満）では、ボタンは言葉の下の専用の行の末尾に移ります。失敗した理由が、数文字分の幅しかない列になることは決してありません。やり直しても解決しない場合や、ページ側で失敗したものの横に独自の Try Again がある場合は、`onRetry` を省いてください。"
+      },
+      "zh": {
+        "title": "Try Now",
+        "text": "失败的卡片会说明原因，而用户正看着它：传入 `onRetry`，它就会提供 **Try now**，一个位于 Dismiss 的 X 前面的小文字按钮，让用户不必在页面上到处找按钮就能重新开始。在 `onRetry` 中重新开始（清除 `status`）。`retryLabel` 用你自己的文字为它命名。同时也传入 `onDismiss`：重试只是提供，从不强制，而且会自行解决的失败（保存在设备上的笔记会随下一次同步上传）可以直接收起。Tab 先到 Try now，再到 Dismiss；两者相距 4，绝不会被挤压。文字在它们旁边保留 144 的宽度，因此在容不下两者的窄卡片上（宽度约 350 以下），按钮会移到文字下方单独一行的末尾：失败的原因绝不会变成只有几个字母宽的一列。当重试无济于事，或页面在失败内容旁边已有自己的 Try Again 时，请不要传入 `onRetry`。"
+      },
+      "tr": {
+        "title": "Try Now",
+        "text": "Başarısız bir kart nedenini söyler ve kişi tam ona bakıyordur: `onRetry` verin, kart **Try now** sunar; bu, Dismiss X'inden önce gelen küçük bir metin düğmesidir, böylece kişi sayfada düğme aramadan işi yeniden başlatabilir. İşi `onRetry` içinde yeniden başlatın (`status` değerini temizleyin). `retryLabel` ona kendi sözcüklerinizle ad verir. `onDismiss` de verin: yeniden deneme sunulur, asla dayatılmaz; kendiliğinden düzelecek bir hata da (cihazda tutulan bir not sonraki eşitlemeyle karşıya yüklenir) öylece kaldırılabilir. Tab önce Try now'a, sonra Dismiss'e ulaşır; ikisi arasında 4 boşluk vardır ve hiçbir zaman sıkıştırılmazlar. Sözcükler yanlarında 144 genişlik korur; bu yüzden ikisine birden yetmeyecek kadar dar bir kartta (yaklaşık 350'den dar) düğmeler sözcüklerin altında kendi satırına, satırın sonuna geçer: başarısızlığın nedeni hiçbir zaman birkaç harf genişliğinde bir sütun olmaz. Yeniden denemenin işe yaramayacağı durumlarda ya da sayfanın, başarısız olanın yanında kendi Try Again'i varsa `onRetry` vermeyin."
+      },
+      "ru": {
+        "title": "Try Now",
+        "text": "Карточка со сбоем говорит, почему, и человек смотрит прямо на неё: передайте `onRetry`, и она предложит **Try now** — небольшую текстовую кнопку перед X кнопки Dismiss, чтобы можно было начать заново, не разыскивая кнопку на странице. Начните заново в `onRetry` (сбросьте `status`). `retryLabel` называет её вашими словами. Передайте и `onDismiss`: повторная попытка предлагается, но никогда не навязывается, а сбой, который устранится сам (заметка, сохранённая на устройстве, отправится при следующей синхронизации), можно просто убрать. Tab сначала попадает на Try now, затем на Dismiss; между ними 4, и они никогда не сжимаются. Слова сохраняют рядом с ними 144 ширины, поэтому на карточке, слишком узкой для обеих (примерно уже 350), кнопки переходят в отдельный ряд под словами, в его конец: причина сбоя никогда не превращается в столбец шириной в несколько букв. Не передавайте `onRetry`, если повторная попытка не поможет или если на странице рядом с тем, что не удалось, есть своя кнопка Try Again."
+      },
+      "pt": {
+        "title": "Try Now",
+        "text": "Um cartão com falha diz o motivo, e a pessoa está olhando bem para ele: passe `onRetry` e ele oferece **Try now**, um pequeno botão de texto antes do X de Dismiss, para que ela possa recomeçar sem procurar um botão pela página. Recomece em `onRetry` (limpe `status`). `retryLabel` dá a ele um nome com suas próprias palavras. Passe `onDismiss` também: tentar de novo é oferecido, nunca imposto, e uma falha que vai se resolver sozinha (uma nota guardada no dispositivo sobe na próxima sincronização) pode simplesmente ser dispensada. Tab chega primeiro a Try now, depois a Dismiss; os dois ficam a 4 um do outro e nunca são espremidos. As palavras mantêm 144 de largura ao lado deles, então em um cartão estreito demais para os dois (com menos de cerca de 350 de largura) os botões vão para uma linha própria sob as palavras, no final dela: o motivo da falha nunca vira uma coluna com poucas letras de largura. Deixe `onRetry` de fora quando tentar de novo não puder ajudar, ou quando a página tiver seu próprio Try Again ao lado do que falhou."
+      }
+    },
+    "Live Progress": {
+      "en": "Drive the card yourself. The slider sets how far it is; Start runs it to the end and Pause holds it; the status buttons show each state the card has. Watch the bar glide to each new share (0.3s, quick to start, so it keeps up with its words), the check when it is done, and Try now on a failed card, which starts it again here. Its bar sweeps while it goes, the default (`barMotion`, the next section).",
+      "ja": {
+        "title": "実際の進行",
+        "text": "カードを自分で動かしてみてください。スライダーでどこまで進んだかを設定します。Start は最後まで進め、Pause は止めます。ステータスのボタンは、カードが持つそれぞれの状態を表示します。バーが新しい割合へなめらかに進む様子（0.3s、出だしが速いので言葉に遅れません）、完了時のチェック、そして失敗したカードの Try now に注目してください。ここでは Try now でやり直しが始まります。進行中、バーには光が流れます。これが既定です（`barMotion`、次のセクション）。"
+      },
+      "zh": {
+        "title": "实时进度",
+        "text": "自己来驱动这张卡片。滑块设置进度；Start 让它运行到结束，Pause 让它暂停；状态按钮展示卡片的每一种状态。请留意进度条滑向每个新比例的过程（0.3s，起步快，因此能跟上文字）、完成时的对勾，以及失败卡片上的 Try now，在这里它会重新开始。进行期间进度条上有光扫过，这是默认效果（`barMotion`，见下一节）。"
+      },
+      "tr": {
+        "title": "Canlı İlerleme",
+        "text": "Kartı kendiniz yönetin. Kaydırıcı ne kadar ilerlediğini ayarlar; Start onu sona kadar çalıştırır, Pause bekletir; durum düğmeleri kartın sahip olduğu her durumu gösterir. Çubuğun her yeni orana kayışını (0,3s, hızlı başlar, böylece sözcüklerine ayak uydurur), bittiğindeki onay işaretini ve başarısız bir karttaki Try now'ı izleyin; burada Try now işi yeniden başlatır. İş sürerken çubuğun üzerinden ışık geçer; varsayılan budur (`barMotion`, sonraki bölüm)."
+      },
+      "ru": {
+        "title": "Прогресс вживую",
+        "text": "Управляйте карточкой сами. Ползунок задаёт, сколько пройдено; Start доводит до конца, а Pause останавливает; кнопки статусов показывают каждое состояние карточки. Посмотрите, как полоса плавно переходит к каждой новой доле (0,3s, с быстрым стартом, чтобы не отставать от слов), на галочку по завершении и на Try now на карточке со сбоем, которая здесь запускает всё заново. Пока идёт передача, по полосе пробегает свет — это вариант по умолчанию (`barMotion`, следующий раздел)."
+      },
+      "pt": {
+        "title": "Progresso ao Vivo",
+        "text": "Conduza o cartão você mesmo. O controle deslizante define o quanto ele avançou; Start o leva até o fim e Pause o segura; os botões de status mostram cada estado que o cartão tem. Observe a barra deslizar até cada nova proporção (0,3s, com início rápido, para acompanhar as palavras), o check quando termina e o Try now em um cartão com falha, que aqui o recomeça. Uma luz varre a barra enquanto ele avança, o padrão (`barMotion`, a próxima seção)."
+      }
+    },
+    "The Bar While It Goes": {
+      "en": "`barMotion` lets the filled part show the transfer is alive between two shares, for a share that changes rarely (a large file on a slow connection). It runs only while the card goes with something to show: a bar that is empty, done or failed is still, so the motion never competes with how it ended. When the device asks for less motion nothing moves. The times are the one copy ([Motion](#/Foundations/Motion), Transfer bar).\n\n- **Sweep** (the default): a soft light crosses the filled part, then rests, every 1.8s. The card floats over a page someone is still working in, and its share can stand still for a while on a slow connection: the light shows the transfer is alive, and its rest is long enough not to pull the eye from the page.\n- **Pulse**: the filled part fades to 55% and back every 1.6s. The quietest; use it for a small bar among other content, where a moving light would be lost.\n- **None**: a plain bar; the glide to each new share is the only motion. Use it when the share changes several times a second: the bar is already moving.\n\n**No moving stripes.** Stripes mean \"nothing to show here\": [ImageFallback](#/Components/ImageFallback) draws them where a picture can't be shown. A bar with stripes running along it would say two things at once, so stripes are not a look of progress, and `barMotion` has none.\n\n`@nurvus/native` draws Sweep and None; Pulse is the web's, and draws a plain bar on a phone.",
+      "ja": {
+        "title": "進行中のバー",
+        "text": "`barMotion` は、割合がめったに変わらない場合（遅い接続での大きなファイル）に、2 つの割合の間でも転送が生きていることを、塗られた部分で示します。動くのは、カードが進行中で、見せるものがあるときだけです。空のバー、完了したバー、失敗したバーは静止しているので、この動きが終わり方の表示と競い合うことは決してありません。デバイスが動きを減らすよう求めている場合は、何も動きません。時間は唯一の定義に従います（[モーション](#/Foundations/Motion)の「転送バー」）。\n\n- **Sweep**（既定）: やわらかな光が塗られた部分を横切り、その後休みます。1.8s ごとに繰り返します。カードは誰かがまだ作業しているページの上に浮かんでいて、遅い接続では割合がしばらく止まることがあります。光は転送が生きていることを示し、休みはページから目を引き離さないだけの長さがあります。\n- **Pulse**: 塗られた部分が 1.6s ごとに 55% まで薄くなって戻ります。最も控えめです。動く光が埋もれてしまうような、ほかのコンテンツの中の小さなバーに使ってください。\n- **None**: 無地のバーです。新しい割合へなめらかに進む動きだけがあります。割合が 1 秒に何度も変わるときに使ってください。バーはすでに動いています。\n\n**動く縞模様は使いません**。縞模様は「ここには見せるものがない」という意味です。[ImageFallback](#/Components/ImageFallback) は、画像を表示できない場所に縞模様を描きます。縞模様が流れるバーは 2 つのことを同時に言ってしまうので、縞模様は進行の見た目ではなく、`barMotion` にもありません。\n\n`@nurvus/native` は Sweep と None を描きます。Pulse は Web のもので、スマートフォンでは無地のバーになります。"
+      },
+      "zh": {
+        "title": "进行中的进度条",
+        "text": "`barMotion` 让已填充的部分在两个比例之间显示传输仍在进行，适用于比例很少变化的情况（慢速连接上的大文件）。它只在卡片进行中且有内容可显示时运行：空的、已完成的或失败的进度条是静止的，因此动效绝不会与结束方式的表达相冲突。设备要求减少动效时，什么都不动。这些时长是唯一一份定义（[动效](#/Foundations/Motion)中的“传输进度条”）。\n\n- **Sweep**（默认）：一道柔和的光扫过已填充的部分，然后停歇，每 1.8s 一次。卡片浮在用户仍在操作的页面上方，在慢速连接上它的比例可能会停一阵子：这道光表明传输仍在进行，而停歇的时间足够长，不会把视线从页面上拉走。\n- **Pulse**：已填充的部分每 1.6s 淡到 55% 再恢复。最安静；用于其他内容之间的小进度条，在那里移动的光会被淹没。\n- **None**：一条素色进度条；滑向每个新比例是唯一的动效。当比例每秒变化好几次时使用：进度条本身已经在动了。\n\n**不使用移动的条纹**。条纹表示“这里没有可显示的内容”：[ImageFallback](#/Components/ImageFallback) 在无法显示图片的地方绘制条纹。带有流动条纹的进度条会同时表达两种意思，因此条纹不是进度的样式，`barMotion` 也没有这一项。\n\n`@nurvus/native` 绘制 Sweep 和 None；Pulse 属于 Web，在手机上绘制为素色进度条。"
+      },
+      "tr": {
+        "title": "Sürerken Çubuk",
+        "text": "`barMotion`, oranın seyrek değiştiği durumlarda (yavaş bir bağlantıda büyük bir dosya) dolu kısmın iki oran arasında aktarımın canlı olduğunu göstermesini sağlar. Yalnızca kart sürerken ve gösterecek bir şey varken çalışır: boş, bitmiş ya da başarısız bir çubuk durağandır, böylece hareket hiçbir zaman nasıl bittiğiyle yarışmaz. Cihaz daha az hareket istediğinde hiçbir şey kıpırdamaz. Süreler tek kopyadır ([Hareket](#/Foundations/Motion), Aktarım çubuğu).\n\n- **Sweep** (varsayılan): yumuşak bir ışık dolu kısmın üzerinden geçer, sonra dinlenir; 1,8s'de bir. Kart, birinin hâlâ çalıştığı bir sayfanın üzerinde süzülür ve yavaş bir bağlantıda oranı bir süre yerinde sayabilir: ışık aktarımın canlı olduğunu gösterir, dinlenmesi de gözü sayfadan çekmeyecek kadar uzundur.\n- **Pulse**: dolu kısım 1,6s'de bir %55'e kadar solar ve geri döner. En sessiz olanı; hareketli bir ışığın kaybolacağı, başka içeriklerin arasındaki küçük bir çubuk için kullanın.\n- **None**: düz bir çubuk; her yeni orana kayış tek harekettir. Oran saniyede birkaç kez değiştiğinde kullanın: çubuk zaten hareket ediyordur.\n\n**Hareketli şerit yok.** Şeritler \"burada gösterecek bir şey yok\" demektir: [ImageFallback](#/Components/ImageFallback) onları bir resmin gösterilemediği yere çizer. Üzerinde şeritler akan bir çubuk aynı anda iki şey söylerdi; bu yüzden şeritler bir ilerleme görünümü değildir ve `barMotion` içinde de yoktur.\n\n`@nurvus/native` Sweep ve None'ı çizer; Pulse web'e aittir ve telefonda düz bir çubuk çizer."
+      },
+      "ru": {
+        "title": "Полоса во время передачи",
+        "text": "`barMotion` позволяет заполненной части показывать, что передача жива между двумя долями, когда доля меняется редко (большой файл при медленном соединении). Он работает, только пока карточка в процессе и есть что показать: пустая, завершённая или сбойная полоса неподвижна, поэтому движение никогда не спорит с тем, чем всё закончилось. Если устройство просит уменьшить движение, ничего не движется. Времена — единственный экземпляр ([Анимация](#/Foundations/Motion), «Полоса передачи»).\n\n- **Sweep** (по умолчанию): мягкий свет пробегает по заполненной части, затем пауза, каждые 1,8s. Карточка парит над страницей, на которой человек ещё работает, а её доля при медленном соединении может какое-то время стоять на месте: свет показывает, что передача жива, а пауза достаточно длинная, чтобы не отвлекать взгляд от страницы.\n- **Pulse**: заполненная часть бледнеет до 55% и возвращается каждые 1,6s. Самый тихий вариант; используйте его для небольшой полосы среди другого содержимого, где движущийся свет затерялся бы.\n- **None**: простая полоса; единственное движение — плавный переход к каждой новой доле. Используйте, когда доля меняется несколько раз в секунду: полоса и так движется.\n\n**Никаких движущихся полосок.** Полоски означают «здесь нечего показать»: [ImageFallback](#/Components/ImageFallback) рисует их там, где картинку показать нельзя. Полоса с бегущими по ней полосками говорила бы две вещи сразу, поэтому полоски — не вид прогресса, и у `barMotion` такого варианта нет.\n\n`@nurvus/native` рисует Sweep и None; Pulse есть только в вебе, а на телефоне рисуется простая полоса."
+      },
+      "pt": {
+        "title": "A Barra Enquanto Avança",
+        "text": "`barMotion` permite que a parte preenchida mostre que a transferência está viva entre duas proporções, para uma proporção que muda raramente (um arquivo grande em uma conexão lenta). Ele só roda enquanto o cartão avança e há algo a mostrar: uma barra vazia, concluída ou com falha fica parada, então o movimento nunca compete com a forma como ela terminou. Quando o dispositivo pede menos movimento, nada se move. Os tempos são a única cópia ([Movimento](#/Foundations/Motion), Barra de transferência).\n\n- **Sweep** (o padrão): uma luz suave atravessa a parte preenchida e depois descansa, a cada 1,8s. O cartão flutua sobre uma página em que alguém ainda está trabalhando, e sua proporção pode ficar parada por um tempo em uma conexão lenta: a luz mostra que a transferência está viva, e o descanso é longo o bastante para não tirar o olhar da página.\n- **Pulse**: a parte preenchida esmaece até 55% e volta a cada 1,6s. O mais discreto; use-o para uma barra pequena em meio a outro conteúdo, onde uma luz em movimento se perderia.\n- **None**: uma barra simples; o deslizar até cada nova proporção é o único movimento. Use-o quando a proporção muda várias vezes por segundo: a barra já está se movendo.\n\n**Sem listras em movimento.** Listras significam \"nada para mostrar aqui\": o [ImageFallback](#/Components/ImageFallback) as desenha onde uma imagem não pode ser exibida. Uma barra com listras correndo por ela diria duas coisas ao mesmo tempo, então listras não são um visual de progresso, e `barMotion` não tem nenhum assim.\n\n`@nurvus/native` desenha Sweep e None; Pulse é da web e desenha uma barra simples em um celular."
+      }
+    },
+    "Waiting": {
+      "en": "`waiting` says nothing is moving right now: a piece slides along the track, the fill dims where it got to, and the words say Waiting to upload in place of Uploading, so it is never read as progress. Screen readers hear it once when it starts to wait and once when it goes again. With less motion asked for, the piece rests at the track's start and the words carry it.\n\nShow it in two cases, and clear it at the next progress:\n\n- **Before the first part**, when the start is not in the app's hands: it is queued behind others, the device is offline, or a server is still preparing the file.\n- **Stalled**: no progress for 5 seconds (`TRANSFER_STALL_MS`; `transferStalled(lastMovedAt, Date.now())` says so). Shorter, and a slow moment on a phone network would be called a stall; longer, and a frozen bar looks broken.\n\nA transfer that has stopped for good is not waiting: that is `status=\"failed\"`, with why, and Try now.",
+      "ja": {
+        "title": "待機中",
+        "text": "`waiting` は、今は何も動いていないことを伝えます。小さな部分がトラックに沿ってすべり、塗りは進んだところで薄くなり、言葉は Uploading の代わりに Waiting to upload となるので、進行中と読み取られることは決してありません。スクリーンリーダーは、待機が始まったときに 1 回、再び進み始めたときに 1 回読み上げます。動きを減らす設定が求められている場合は、その部分はトラックの始点で止まり、言葉が状態を伝えます。\n\n次の 2 つの場合に表示し、次に進行があったらクリアします。\n\n- **最初の部分の前**、開始がアプリの手の届かないところにあるとき: ほかの転送の後ろで順番を待っている、デバイスがオフラインである、サーバーがまだファイルを準備している、といった場合です。\n- **停滞**: 5 秒間進行がない場合です（`TRANSFER_STALL_MS`。`transferStalled(lastMovedAt, Date.now())` がそれを伝えます）。これより短いと、モバイル回線の一時的な遅さが停滞と呼ばれてしまいます。これより長いと、固まったバーは壊れているように見えます。\n\n完全に止まってしまった転送は待機中ではありません。それは `status=\"failed\"` で、理由と Try now を伴います。"
+      },
+      "zh": {
+        "title": "等待中",
+        "text": "`waiting` 表示此刻没有任何进展：一小段沿着轨道滑动，填充在已到达的位置变暗，文字显示 Waiting to upload 而不是 Uploading，因此绝不会被读作进度。屏幕阅读器在开始等待时读一次，再次继续时读一次。在要求减少动效时，这一小段停在轨道起点，由文字来传达状态。\n\n在两种情况下显示它，并在下一次有进度时清除：\n\n- **第一部分之前**，此时何时开始不由应用决定：它排在其他传输后面、设备处于离线状态，或者服务器仍在准备文件。\n- **停滞**：5 秒没有进度（`TRANSFER_STALL_MS`；`transferStalled(lastMovedAt, Date.now())` 会给出判断）。再短，手机网络上片刻的缓慢就会被称为停滞；再长，冻结的进度条看起来像是坏了。\n\n彻底停止的传输不算等待：那是 `status=\"failed\"`，带有原因和 Try now。"
+      },
+      "tr": {
+        "title": "Bekleme",
+        "text": "`waiting` şu anda hiçbir şeyin ilerlemediğini söyler: bir parça ray boyunca kayar, dolgu vardığı yerde soluklaşır ve sözcükler Uploading yerine Waiting to upload der; böylece hiçbir zaman ilerleme olarak okunmaz. Ekran okuyucular bunu beklemeye başladığında bir kez, yeniden ilerlediğinde bir kez duyar. Daha az hareket istendiğinde parça rayın başında durur ve durumu sözcükler taşır.\n\nİki durumda gösterin ve sonraki ilerlemede temizleyin:\n\n- **İlk parçadan önce**, başlangıç uygulamanın elinde olmadığında: başkalarının arkasında sırada bekliyordur, cihaz çevrimdışıdır ya da bir sunucu dosyayı hâlâ hazırlıyordur.\n- **Takılma**: 5 saniye boyunca ilerleme yok (`TRANSFER_STALL_MS`; bunu `transferStalled(lastMovedAt, Date.now())` söyler). Daha kısa olsa, telefon ağındaki yavaş bir an takılma sayılırdı; daha uzun olsa, donmuş bir çubuk bozuk görünürdü.\n\nTümüyle durmuş bir aktarım beklemiyordur: o, nedeni ve Try now ile birlikte `status=\"failed\"` durumudur."
+      },
+      "ru": {
+        "title": "Ожидание",
+        "text": "`waiting` сообщает, что сейчас ничего не движется: по дорожке скользит отрезок, заливка тускнеет там, куда дошла, а слова говорят Waiting to upload вместо Uploading, так что это никогда не читается как прогресс. Программы чтения с экрана слышат это один раз, когда начинается ожидание, и один раз, когда передача продолжается. Если запрошено уменьшение движения, отрезок стоит в начале дорожки, а состояние передают слова.\n\nПоказывайте его в двух случаях и сбрасывайте при следующем прогрессе:\n\n- **До первой части**, когда начало не зависит от приложения: передача стоит в очереди за другими, устройство не в сети или сервер ещё готовит файл.\n- **Зависание**: нет прогресса 5 секунд (`TRANSFER_STALL_MS`; об этом сообщает `transferStalled(lastMovedAt, Date.now())`). Меньше — и короткая заминка в мобильной сети считалась бы зависанием; больше — и застывшая полоса выглядит сломанной.\n\nПередача, остановившаяся окончательно, — не ожидание: это `status=\"failed\"`, с причиной и Try now."
+      },
+      "pt": {
+        "title": "Aguardando",
+        "text": "`waiting` diz que nada está se movendo agora: um trecho desliza ao longo da trilha, o preenchimento esmaece onde chegou e as palavras dizem Waiting to upload no lugar de Uploading, então nunca é lido como progresso. Os leitores de tela ouvem isso uma vez quando ele começa a aguardar e uma vez quando volta a avançar. Quando se pede menos movimento, o trecho repousa no início da trilha e as palavras dão o recado.\n\nMostre-o em dois casos e limpe-o no próximo progresso:\n\n- **Antes da primeira parte**, quando o início não está nas mãos do app: ele está na fila atrás de outros, o dispositivo está offline ou um servidor ainda está preparando o arquivo.\n- **Travado**: nenhum progresso por 5 segundos (`TRANSFER_STALL_MS`; `transferStalled(lastMovedAt, Date.now())` diz isso). Mais curto, e um momento lento em uma rede de celular seria chamado de travamento; mais longo, e uma barra congelada parece quebrada.\n\nUma transferência que parou de vez não está aguardando: isso é `status=\"failed\"`, com o motivo e Try now."
+      }
+    }
+  }
+}

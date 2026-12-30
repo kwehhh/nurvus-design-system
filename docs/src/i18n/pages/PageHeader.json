@@ -1,0 +1,96 @@
+{
+  "description": {
+    "en": "The top of a page: an eyebrow line, the page's title in display type, a line on what it is, buttons at the right and anything under it. One per page, and its title the page's h1. The eyebrow and the description are paragraphs, read in order around the heading.",
+    "ja": {
+      "lede": "ページの最上部です。アイブロウの行、ディスプレイ書体のページタイトル、ページの内容を伝える 1 行、右側のボタン、そしてその下に置くものから成ります。",
+      "rest": "1 ページに 1 つで、そのタイトルがページの h1 になります。アイブロウと説明は段落で、見出しの前後で順に読まれます。"
+    },
+    "tr": {
+      "lede": "Bir sayfanın üst kısmı: bir üst başlık satırı, gösterim yazısıyla sayfanın başlığı, ne olduğunu anlatan bir satır, sağda düğmeler ve altında yer alan her şey.",
+      "rest": "Sayfa başına bir tane; başlığı da sayfanın h1'idir. Üst başlık ve açıklama birer paragraftır; başlığın çevresinde sırayla okunurlar."
+    },
+    "ru": {
+      "lede": "Верх страницы: строка надзаголовка, заголовок страницы акцидентным шрифтом, строка о том, что это за страница, кнопки справа и всё, что под ними.",
+      "rest": "Один на страницу, и его заголовок — h1 страницы. Надзаголовок и описание — абзацы, они читаются по порядку вокруг заголовка."
+    },
+    "zh": {
+      "lede": "页面的顶部：一行眉题、用展示字体排的页面标题、一行说明它是什么的文字、右侧的按钮，以及放在它下面的任何内容。",
+      "rest": "每页一个，它的标题就是页面的 h1。眉题和说明都是段落，围绕标题按顺序朗读。"
+    },
+    "pt": {
+      "lede": "O topo de uma página: uma linha de sobretítulo, o título da página em tipo display, uma linha sobre o que ela é, botões à direita e o que mais vier abaixo.",
+      "rest": "Um por página, e seu título é o h1 da página. O sobretítulo e a descrição são parágrafos, lidos em ordem em torno do título."
+    }
+  },
+  "sections": {
+    "A Report's Header": {
+      "en": "The eyebrow in small spaced capitals in the accent, the title, when it was last updated, a button at the right, and a [SegmentedControl](#/Components/SegmentedControl) for the period under it. On a phone the button wraps under the words.",
+      "ja": {
+        "title": "レポートのヘッダー",
+        "text": "アクセントの色で字間を空けた小さな大文字のアイブロウ、タイトル、最終更新の時刻、右側のボタン、そしてその下に期間を選ぶ [SegmentedControl](#/Components/SegmentedControl) があります。スマートフォンでは、ボタンは文字の下に折り返されます。"
+      },
+      "tr": {
+        "title": "Bir Raporun Başlığı",
+        "text": "Vurgu renginde, aralıklı küçük büyük harflerle üst başlık, başlık, en son ne zaman güncellendiği, sağda bir düğme ve altında dönem için bir [SegmentedControl](#/Components/SegmentedControl). Telefonda düğme yazının altına geçer."
+      },
+      "ru": {
+        "title": "Шапка отчёта",
+        "text": "Надзаголовок мелкими прописными вразрядку акцентным цветом, заголовок, время последнего обновления, кнопка справа и под ними [SegmentedControl](#/Components/SegmentedControl) для периода. На телефоне кнопка переносится под текст."
+      },
+      "zh": {
+        "title": "报告的页眉",
+        "text": "眉题用强调色的小号疏排大写字母，然后是标题、上次更新的时间、右侧的一个按钮，下方是用于选择时段的 [SegmentedControl](#/Components/SegmentedControl)。在手机上，按钮会换到文字下方。"
+      },
+      "pt": {
+        "title": "O Cabeçalho de um Relatório",
+        "text": "O sobretítulo em maiúsculas pequenas e espaçadas, na cor de destaque, o título, quando foi atualizado pela última vez, um botão à direita e, abaixo, um [SegmentedControl](#/Components/SegmentedControl) para o período. Em um celular, o botão quebra para baixo do texto."
+      }
+    },
+    "Just the Title": {
+      "en": "`title` alone, or with a `description`. Inside a page (a settings section that leads its own part) `level={ 2 }` makes it an `<h2>`, so the page keeps one `<h1>`.",
+      "ja": {
+        "title": "タイトルだけ",
+        "text": "`title` だけ、または `description` を添えて使います。ページの中（自分の部分の先頭に立つ設定セクションなど）では、`level={ 2 }` で `<h2>` になるので、ページの `<h1>` は 1 つのままです。"
+      },
+      "tr": {
+        "title": "Yalnızca Başlık",
+        "text": "Tek başına `title` ya da bir `description` ile birlikte. Bir sayfanın içinde (kendi kısmının başında duran bir ayarlar bölümü) `level={ 2 }` onu bir `<h2>` yapar, böylece sayfada tek bir `<h1>` kalır."
+      },
+      "ru": {
+        "title": "Только заголовок",
+        "text": "Один `title` или вместе с `description`. Внутри страницы (раздел настроек, который открывает свою часть) `level={ 2 }` делает его `<h2>`, так что на странице остаётся один `<h1>`."
+      },
+      "zh": {
+        "title": "只有标题",
+        "text": "只用 `title`，或再加上 `description`。在页面内部（一个引领自己那部分的设置分区），`level={ 2 }` 会让它成为 `<h2>`，这样页面仍只有一个 `<h1>`。"
+      },
+      "pt": {
+        "title": "Só o Título",
+        "text": "`title` sozinho, ou com uma `description`. Dentro de uma página (uma seção de configurações que abre a sua própria parte), `level={ 2 }` faz dele um `<h2>`, de modo que a página mantém um único `<h1>`."
+      }
+    },
+    "Rules": {
+      "en": "- **One per page, and its title the page's `<h1>`.** A header for a part of a page takes `level={ 2 }` (or 3), so the headings go in order.\n- **The eyebrow is where, not what.** A few words over the title (\"Settings\", \"Reports\"), in the accent at 0.75rem, spaced capitals; the title says what the page is. Both are read in order, the eyebrow first.\n- **Actions are few.** The page's main action, one or two buttons; they line up with the bottom of the words and wrap under them on a phone.",
+      "ja": {
+        "title": "ルール",
+        "text": "- **1 ページに 1 つ、そのタイトルがページの `<h1>`**。ページの一部のためのヘッダーには `level={ 2 }`（または 3）を指定し、見出しが順番に並ぶようにします。\n- **アイブロウは「どこ」であり、「何」ではありません**。タイトルの上に置く数語（「Settings」「Reports」）で、アクセントの色、0.75rem、字間を空けた大文字です。ページが何であるかはタイトルが伝えます。どちらも順に読まれ、アイブロウが先です。\n- **アクションは少なく**。ページの主要なアクションで、ボタンは 1 つか 2 つです。文字の下端にそろい、スマートフォンでは文字の下に折り返されます。"
+      },
+      "tr": {
+        "title": "Kurallar",
+        "text": "- **Sayfa başına bir tane; başlığı da sayfanın `<h1>` öğesidir.** Sayfanın bir kısmı için olan başlık `level={ 2 }` (ya da 3) alır, böylece başlıklar sırayla gider.\n- **Üst başlık neyi değil, nereyi söyler.** Başlığın üstünde birkaç sözcük (\"Settings\", \"Reports\"), vurgu renginde, 0.75rem, aralıklı büyük harflerle; sayfanın ne olduğunu başlık söyler. İkisi de sırayla okunur, önce üst başlık.\n- **Eylemler azdır.** Sayfanın ana eylemi, bir ya da iki düğme; yazının alt kenarıyla hizalanır ve telefonda yazının altına geçerler."
+      },
+      "ru": {
+        "title": "Правила",
+        "text": "- **Один на страницу, и его заголовок — `<h1>` страницы.** Шапка для части страницы получает `level={ 2 }` (или 3), чтобы заголовки шли по порядку.\n- **Надзаголовок говорит «где», а не «что».** Несколько слов над заголовком («Settings», «Reports»), акцентным цветом, 0.75rem, прописными вразрядку; что это за страница, говорит заголовок. Оба читаются по порядку, надзаголовок первым.\n- **Действий немного.** Главное действие страницы, одна-две кнопки; они выравниваются по нижнему краю текста и на телефоне переносятся под него."
+      },
+      "zh": {
+        "title": "规则",
+        "text": "- **每页一个，它的标题就是页面的 `<h1>`**。用于页面某一部分的页眉使用 `level={ 2 }`（或 3），这样标题才按顺序排列。\n- **眉题说明在哪里，而不是是什么**。标题上方的几个词（“Settings”“Reports”），使用强调色，0.75rem，疏排大写；页面是什么由标题来说。两者按顺序朗读，眉题在前。\n- **操作要少**。页面的主要操作，一到两个按钮；它们与文字的底边对齐，在手机上换到文字下方。"
+      },
+      "pt": {
+        "title": "Regras",
+        "text": "- **Um por página, e seu título é o `<h1>` da página.** Um cabeçalho para uma parte da página recebe `level={ 2 }` (ou 3), para que os títulos sigam em ordem.\n- **O sobretítulo diz onde, não o quê.** Algumas palavras acima do título (\"Settings\", \"Reports\"), no destaque, a 0.75rem, em maiúsculas espaçadas; o título diz o que a página é. Ambos são lidos em ordem, o sobretítulo primeiro.\n- **As ações são poucas.** A ação principal da página, um ou dois botões; eles se alinham com a base do texto e quebram para baixo dele em um celular."
+      }
+    }
+  }
+}

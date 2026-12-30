@@ -1,0 +1,165 @@
+{
+  "description": {
+    "en": "One number and what it is, in a tile: people this month, visits, the time a page is read. With `previous` it says how\nthat compares with the period before: ▲ or ▼ (green or red when `upIs` says which is good news), the change in percent\nagainst the period named in `compare`, and what it was then. Tiles side by side make a row of headline numbers; one may\nbe the `hero`.",
+    "ja": {
+      "lede": "1 つの数値とその意味を、タイルで示します。今月の人数、訪問数、ページが読まれる時間などです。",
+      "rest": "`previous` を渡すと、前の期間との比較も示します。▲ または ▼（`upIs` でどちらが良い知らせかを指定すると緑または赤）、`compare` で名前を付けた期間に対する変化のパーセント、そして当時の値です。タイルを横に並べると、主要な数値の行になります。そのうち 1 つを `hero` にできます。"
+    },
+    "tr": {
+      "lede": "Bir kutucukta tek bir sayı ve ne olduğu: bu ayki kişi sayısı, ziyaretler, bir sayfanın okunma süresi.",
+      "rest": "`previous` verildiğinde bunun önceki dönemle nasıl karşılaştırıldığını söyler: ▲ ya da ▼ (`upIs` hangisinin iyi haber olduğunu söylediğinde yeşil ya da kırmızı), `compare` ile adlandırılan döneme göre yüzde olarak değişim ve o zamanki değer. Yan yana kutucuklar bir başlık sayıları sırası oluşturur; biri `hero` olabilir."
+    },
+    "ru": {
+      "lede": "Одно число и что оно означает, в плитке: люди за этот месяц, посещения, время чтения страницы.",
+      "rest": "С `previous` плитка показывает, как это соотносится с предыдущим периодом: ▲ или ▼ (зелёная или красная, если `upIs` говорит, что считать хорошей новостью), изменение в процентах относительно периода, названного в `compare`, и значение за тот период. Плитки рядом образуют ряд главных чисел; одна из них может быть `hero`."
+    },
+    "zh": {
+      "lede": "一块磁贴里的一个数字及其含义：本月人数、访问量、页面的阅读时长。",
+      "rest": "传入 `previous` 后，它会说明与上一时段相比如何：▲ 或 ▼（当 `upIs` 指明哪个方向是好消息时显示为绿色或红色）、相对于 `compare` 所指时段的百分比变化，以及当时的数值。并排的磁贴组成一行核心数字；其中一块可以是 `hero`。"
+    },
+    "pt": {
+      "lede": "Um número e o que ele é, em um bloco: pessoas neste mês, visitas, o tempo de leitura de uma página.",
+      "rest": "Com `previous`, ele diz como isso se compara com o período anterior: ▲ ou ▼ (verde ou vermelho quando `upIs` diz qual é a boa notícia), a variação em porcentagem em relação ao período nomeado em `compare` e quanto era então. Blocos lado a lado formam uma fileira de números de destaque; um deles pode ser o `hero`."
+    }
+  },
+  "sections": {
+    "A Row of Headline Numbers": {
+      "en": "Tiles with made-up numbers, in a [Grid](#/Components/Grid): People is the `hero`, the number the page leads with, drawn large. A `value` that is text (\"2m 10s\") is written as it is.",
+      "ja": {
+        "title": "主要な数値の行",
+        "text": "架空の数値を入れたタイルを [Grid](#/Components/Grid) に並べています。People が `hero` で、ページの先頭に立つ数値として大きく描かれます。テキストの `value`（「2m 10s」）はそのまま表示されます。"
+      },
+      "tr": {
+        "title": "Bir Başlık Sayıları Sırası",
+        "text": "Uydurma sayılarla kutucuklar, bir [Grid](#/Components/Grid) içinde: People `hero`'dur, yani sayfanın öne çıkardığı sayı; büyük çizilir. Metin olan bir `value` (\"2m 10s\") olduğu gibi yazılır."
+      },
+      "ru": {
+        "title": "Ряд главных чисел",
+        "text": "Плитки с выдуманными числами в [Grid](#/Components/Grid): People — это `hero`, главное число страницы, оно нарисовано крупно. `value` в виде текста («2m 10s») выводится как есть."
+      },
+      "zh": {
+        "title": "一行核心数字",
+        "text": "放在 [Grid](#/Components/Grid) 中的磁贴，数字是虚构的：People 是 `hero`，即页面最先突出的数字，绘制得更大。`value` 为文字（“2m 10s”）时原样显示。"
+      },
+      "pt": {
+        "title": "Uma Fileira de Números de Destaque",
+        "text": "Blocos com números inventados, em um [Grid](#/Components/Grid): People é o `hero`, o número com que a página abre, desenhado grande. Um `value` que é texto (\"2m 10s\") é escrito como está."
+      }
+    },
+    "Up Is Good, Up Is Bad": {
+      "en": "`upIs` says which way is good news, and the arrow takes the theme's success or danger colour. More people is good news (`upIs=\"good\"`), more errors is bad news (`upIs=\"bad\"`), and a number that is neither (`upIs=\"neutral\"`, the default) keeps a muted arrow. The words stay in the text colour; only the arrow is coloured, so the colour never has to carry the news alone.",
+      "ja": {
+        "title": "増加が良いとき、悪いとき",
+        "text": "`upIs` はどちらの向きが良い知らせかを指定し、矢印はテーマの success または danger の色になります。人数が増えるのは良い知らせ（`upIs=\"good\"`）、エラーが増えるのは悪い知らせ（`upIs=\"bad\"`）で、どちらでもない数値（`upIs=\"neutral\"`、既定）は控えめな色の矢印のままです。文字はテキストカラーのままで、色が付くのは矢印だけなので、色だけで知らせを伝えることはありません。"
+      },
+      "tr": {
+        "title": "Artış İyi, Artış Kötü",
+        "text": "`upIs` hangi yönün iyi haber olduğunu söyler ve ok temanın success ya da danger rengini alır. Daha çok kişi iyi haberdir (`upIs=\"good\"`), daha çok hata kötü haberdir (`upIs=\"bad\"`); ikisi de olmayan bir sayı (`upIs=\"neutral\"`, varsayılan) soluk bir okla kalır. Sözcükler metin renginde kalır; yalnızca ok renklenir, böylece haberi hiçbir zaman tek başına renk taşımak zorunda kalmaz."
+      },
+      "ru": {
+        "title": "Рост — хорошо, рост — плохо",
+        "text": "`upIs` говорит, какое направление — хорошая новость, и стрелка берёт цвет success или danger из темы. Больше людей — хорошая новость (`upIs=\"good\"`), больше ошибок — плохая (`upIs=\"bad\"`), а у числа, для которого это ни то ни другое (`upIs=\"neutral\"`, по умолчанию), стрелка остаётся приглушённой. Слова остаются цвета текста; окрашена только стрелка, так что цвету никогда не приходится сообщать новость в одиночку."
+      },
+      "zh": {
+        "title": "上升是好事，上升是坏事",
+        "text": "`upIs` 指明哪个方向是好消息，箭头随之采用主题的 success 或 danger 颜色。人数增加是好消息（`upIs=\"good\"`），错误增加是坏消息（`upIs=\"bad\"`），两者都不是的数字（`upIs=\"neutral\"`，默认值）则保持弱化的箭头。文字始终使用文本颜色；只有箭头着色，因此消息从不需要只靠颜色来传达。"
+      },
+      "pt": {
+        "title": "Subir É Bom, Subir É Ruim",
+        "text": "`upIs` diz qual direção é a boa notícia, e a seta usa a cor success ou danger do tema. Mais pessoas é boa notícia (`upIs=\"good\"`), mais erros é má notícia (`upIs=\"bad\"`), e um número que não é nem uma coisa nem outra (`upIs=\"neutral\"`, o padrão) mantém uma seta esmaecida. As palavras ficam na cor do texto; só a seta é colorida, então a cor nunca precisa levar a notícia sozinha."
+      }
+    },
+    "When There Is Nothing to Compare With": {
+      "en": "`previous={ null }` says the period before is not known (the logs start later), and the line says so: `noPrevious`, or \"No period before to compare\". From none, the tile says \"Up from none\" rather than a percent it cannot have; the same number says \"The same as\".",
+      "ja": {
+        "title": "比較するものがないとき",
+        "text": "`previous={ null }` は前の期間が分からないこと（ログがそれより後に始まっている）を示し、行にもそう表示されます。`noPrevious`、または「No period before to compare」です。ゼロからの場合、タイルは出せないパーセントの代わりに「Up from none」と表示します。同じ数値の場合は「The same as」と表示します。"
+      },
+      "tr": {
+        "title": "Karşılaştırılacak Bir Şey Olmadığında",
+        "text": "`previous={ null }` önceki dönemin bilinmediğini söyler (kayıtlar daha sonra başlıyor) ve satır da bunu söyler: `noPrevious` ya da \"No period before to compare\". Sıfırdan gelindiğinde kutucuk, veremeyeceği bir yüzde yerine \"Up from none\" der; aynı sayı için \"The same as\" der."
+      },
+      "ru": {
+        "title": "Когда сравнивать не с чем",
+        "text": "`previous={ null }` говорит, что предыдущий период неизвестен (журналы начинаются позже), и строка сообщает об этом: `noPrevious` или «No period before to compare». При росте с нуля плитка пишет «Up from none» вместо процента, которого быть не может; при том же числе — «The same as»."
+      },
+      "zh": {
+        "title": "没有可比较的数据时",
+        "text": "`previous={ null }` 表示上一时段未知（日志开始得更晚），这一行也会如实说明：`noPrevious`，或“No period before to compare”。从零开始时，磁贴显示“Up from none”，而不是一个无法得出的百分比；数字相同时显示“The same as”。"
+      },
+      "pt": {
+        "title": "Quando Não Há com o Que Comparar",
+        "text": "`previous={ null }` diz que o período anterior não é conhecido (os registros começam depois), e a linha diz isso: `noPrevious`, ou \"No period before to compare\". A partir de nenhum, o bloco diz \"Up from none\" em vez de uma porcentagem que ele não pode ter; para o mesmo número, diz \"The same as\"."
+      }
+    },
+    "In the Dark Theme": {
+      "en": "The same tiles in Tokyo Neon: the tile is the theme's surface, and the arrows take its success and danger colours.",
+      "ja": {
+        "title": "ダークテーマで",
+        "text": "同じタイルを Tokyo Neon で表示しています。タイルはテーマのサーフェスで、矢印はそのテーマの success と danger の色になります。"
+      },
+      "tr": {
+        "title": "Koyu Temada",
+        "text": "Aynı kutucuklar Tokyo Neon'da: kutucuk temanın yüzeyidir, oklar da temanın success ve danger renklerini alır."
+      },
+      "ru": {
+        "title": "В тёмной теме",
+        "text": "Те же плитки в Tokyo Neon: плитка — это поверхность темы, а стрелки берут её цвета success и danger."
+      },
+      "zh": {
+        "title": "在深色主题中",
+        "text": "同样的磁贴在 Tokyo Neon 中：磁贴是主题的表面，箭头采用该主题的 success 和 danger 颜色。"
+      },
+      "pt": {
+        "title": "No Tema Escuro",
+        "text": "Os mesmos blocos no Tokyo Neon: o bloco é a superfície do tema, e as setas usam as cores success e danger dele."
+      }
+    },
+    "Gradient": {
+      "en": "`variant=\"gradient\"` fades the tile from its top to its foot, as a [Panel](#/Components/Panel)'s does: for a page whose panels fade too. One fill on a screen.",
+      "ja": {
+        "title": "グラデーション",
+        "text": "`variant=\"gradient\"` は、[Panel](#/Components/Panel) と同じように、タイルを上から下へのグラデーションにします。パネルもグラデーションにしているページのためのものです。1 つの画面では塗りを 1 種類にそろえてください。"
+      },
+      "tr": {
+        "title": "Geçişli",
+        "text": "`variant=\"gradient\"` kutucuğu, bir [Panel](#/Components/Panel) gibi, üstünden altına doğru geçişli yapar: panelleri de geçişli olan bir sayfa içindir. Bir ekranda tek bir dolgu kullanın."
+      },
+      "ru": {
+        "title": "Градиент",
+        "text": "`variant=\"gradient\"` плавно меняет цвет плитки сверху вниз, как у [Panel](#/Components/Panel): для страницы, где панели тоже с градиентом. Держите на экране одну заливку."
+      },
+      "zh": {
+        "title": "渐变",
+        "text": "`variant=\"gradient\"` 让磁贴从顶部向底部渐变，与 [Panel](#/Components/Panel) 的做法相同：用于面板也采用渐变的页面。一个屏幕上只用一种填充。"
+      },
+      "pt": {
+        "title": "Gradiente",
+        "text": "`variant=\"gradient\"` esmaece o bloco do topo à base, como faz um [Panel](#/Components/Panel): para uma página cujos painéis também esmaecem. Um único preenchimento em uma tela."
+      }
+    },
+    "Rules": {
+      "en": "- **The number is the chart.** One number, large, in the page's own sans and semibold: no bar, no gauge. Its digits are the font's own (tabular figures are for numbers in a column), and it wraps rather than leave its tile.\n- **One hero at the most.** `hero` draws the number 3rem, for the one number the page leads with. Two heroes compete, so the rest stay 1.875rem.\n- **Sentence case, no colon.** The label is a few words in the muted text (\"Typical time on the page\"); `hint` says what the number counts, when that is not obvious.\n- **Against a named period.** The change is in percent, rounded, against the period `compare` names (\"the 30 days before\", \"last month\"), with what it was then, muted. Up from none is said in words, not as a percent.\n- **The colour is the arrow's alone.** The arrow is the theme's success colour when the number went the good way and its danger colour when it went the bad way, as `upIs` says; muted when neither. The words are the text colour, because Apollo White's green is under 4.5:1 on a tile, but as a shape it needs 3:1, and it has 4.18.\n- **Never colour alone.** The arrow's shape (▲ or ▼) says the direction on the screen, and a screen reader hears \"Up\" or \"Down\" in words; the arrow itself is hidden from it.",
+      "ja": {
+        "title": "ルール",
+        "text": "- **数値そのものがチャート**。1 つの数値を大きく、ページ自身のサンセリフのセミボールドで描きます。バーもゲージもありません。数字はフォント本来のもので（等幅数字は列に並ぶ数値のためのものです）、タイルからはみ出さずに折り返します。\n- **hero は多くても 1 つ**。`hero` は、ページの先頭に立つ 1 つの数値を 3rem で描きます。hero が 2 つあると競い合うので、残りは 1.875rem のままです。\n- **センテンスケースで、コロンなし**。ラベルは控えめな色の文字で数語です（「Typical time on the page」）。`hint` は、数値が何を数えているかが明らかでないときに、それを伝えます。\n- **名前の付いた期間と比べる**。変化は、`compare` が名前を付けた期間（「the 30 days before」「last month」）に対するパーセントを丸めたもので、当時の値を控えめな色で添えます。ゼロからの増加はパーセントではなく言葉で伝えます。\n- **色は矢印だけのもの**。矢印は、`upIs` の指定に従って、数値が良い方向に動いたときはテーマの success の色、悪い方向に動いたときは danger の色になり、どちらでもないときは控えめな色になります。文字はテキストカラーです。Apollo White の緑はタイルの上で 4.5:1 に届きませんが、図形として必要なのは 3:1 で、4.18 あります。\n- **色だけに頼らない**。矢印の形（▲ または ▼）が画面上で方向を示し、スクリーンリーダーでは「Up」または「Down」と言葉で読み上げられます。矢印そのものはスクリーンリーダーから隠されています。"
+      },
+      "tr": {
+        "title": "Kurallar",
+        "text": "- **Sayının kendisi grafiktir.** Tek bir sayı, büyük, sayfanın kendi sans yazı tipinde ve yarı kalın: çubuk yok, gösterge yok. Rakamları yazı tipinin kendi rakamlarıdır (eş genişlikli rakamlar bir sütundaki sayılar içindir) ve kutucuğundan taşmak yerine alt satıra geçer.\n- **En çok bir hero.** `hero`, sayfanın öne çıkardığı tek sayı için sayıyı 3rem çizer. İki hero birbiriyle yarışır, bu yüzden geri kalanlar 1,875rem kalır.\n- **Yalnızca ilk harf büyük, iki nokta yok.** Etiket, soluk metinde birkaç sözcüktür (\"Typical time on the page\"); `hint`, açık olmadığında sayının neyi saydığını söyler.\n- **Adı verilen bir döneme göre.** Değişim, `compare` ile adlandırılan döneme (\"the 30 days before\", \"last month\") göre yuvarlanmış yüzdedir; o zamanki değer de soluk olarak yanında yer alır. Sıfırdan artış yüzdeyle değil, sözcüklerle söylenir.\n- **Renk yalnızca okundur.** Ok, `upIs` ne diyorsa ona göre, sayı iyi yöne gittiğinde temanın success rengini, kötü yöne gittiğinde danger rengini alır; ikisi de değilse soluktur. Sözcükler metin rengindedir, çünkü Apollo White'ın yeşili bir kutucukta 4,5:1'in altındadır; ama bir şekil olarak 3:1 gerekir ve 4,18'i vardır.\n- **Asla yalnızca renk.** Okun şekli (▲ ya da ▼) ekranda yönü söyler, ekran okuyucu da sözcüklerle \"Up\" ya da \"Down\" duyar; okun kendisi ondan gizlenir."
+      },
+      "ru": {
+        "title": "Правила",
+        "text": "- **Число и есть график.** Одно число, крупно, собственным шрифтом страницы без засечек, полужирным: ни полосы, ни шкалы. Цифры — собственные цифры шрифта (табличные цифры нужны для чисел в столбце), и число переносится, а не выходит за плитку.\n- **Не больше одного hero.** `hero` рисует число размером 3rem — для того единственного числа, которое на странице главное. Два hero соперничают, поэтому остальные остаются 1,875rem.\n- **Заглавная только первая буква, без двоеточия.** Подпись — несколько слов приглушённым текстом («Typical time on the page»); `hint` поясняет, что считает число, когда это не очевидно.\n- **Относительно названного периода.** Изменение даётся в процентах, округлённо, относительно периода, названного в `compare` («the 30 days before», «last month»), вместе со значением за тот период, приглушённо. Рост с нуля описывается словами, а не процентом.\n- **Цвет — только у стрелки.** Стрелка берёт цвет success из темы, когда число изменилось в хорошую сторону, и цвет danger, когда в плохую, как указано в `upIs`; приглушённая, когда ни то ни другое. Слова — цвета текста, потому что зелёный в Apollo White даёт на плитке меньше 4,5:1, но для фигуры нужно 3:1, а у него 4,18.\n- **Никогда не только цветом.** Форма стрелки (▲ или ▼) показывает направление на экране, а программа чтения с экрана произносит «Up» или «Down» словами; сама стрелка от неё скрыта."
+      },
+      "zh": {
+        "title": "规则",
+        "text": "- **数字本身就是图表**。一个数字，大号，使用页面自身的无衬线字体和半粗体：没有条形，没有仪表。数字用的是字体自带的数字（等宽数字用于成列的数字），并且会换行，而不会超出磁贴。\n- **最多一个 hero**。`hero` 以 3rem 绘制数字，用于页面最先突出的那一个数字。两个 hero 会相互竞争，因此其余的保持 1.875rem。\n- **句首大写，不加冒号**。标签是几个词，使用弱化的文字（“Typical time on the page”）；当数字统计的内容不明显时，由 `hint` 说明。\n- **与指明的时段相比**。变化以百分比表示，取整，相对于 `compare` 所指的时段（“the 30 days before”“last month”），并以弱化的文字附上当时的数值。从零开始的增长用文字说明，不用百分比。\n- **颜色只属于箭头**。按照 `upIs` 的设定，数字朝好的方向变化时，箭头为主题的 success 颜色，朝坏的方向变化时为 danger 颜色；两者都不是时为弱化色。文字使用文本颜色，因为 Apollo White 的绿色在磁贴上不足 4.5:1，但作为图形只需要 3:1，而它有 4.18。\n- **绝不只靠颜色**。箭头的形状（▲ 或 ▼）在屏幕上表明方向，屏幕阅读器则以文字读出“Up”或“Down”；箭头本身对屏幕阅读器隐藏。"
+      },
+      "pt": {
+        "title": "Regras",
+        "text": "- **O número é o gráfico.** Um número, grande, na fonte sem serifa da própria página e em seminegrito: sem barra, sem medidor. Os algarismos são os da própria fonte (algarismos tabulares são para números em uma coluna), e ele quebra de linha em vez de sair do bloco.\n- **No máximo um hero.** `hero` desenha o número com 3rem, para o único número com que a página abre. Dois heroes competem, então os demais ficam com 1,875rem.\n- **Só a primeira letra maiúscula, sem dois-pontos.** O rótulo são algumas palavras no texto esmaecido (\"Typical time on the page\"); `hint` diz o que o número conta, quando isso não é óbvio.\n- **Em relação a um período nomeado.** A variação é em porcentagem, arredondada, em relação ao período que `compare` nomeia (\"the 30 days before\", \"last month\"), com quanto era então, esmaecido. Subir a partir de nenhum é dito em palavras, não como porcentagem.\n- **A cor é só da seta.** A seta usa a cor success do tema quando o número foi na direção boa e a cor danger quando foi na direção ruim, como `upIs` diz; esmaecida quando não é nem uma nem outra. As palavras ficam na cor do texto, porque o verde do Apollo White fica abaixo de 4,5:1 em um bloco, mas como forma ele precisa de 3:1, e tem 4,18.\n- **Nunca só a cor.** A forma da seta (▲ ou ▼) diz a direção na tela, e um leitor de tela ouve \"Up\" ou \"Down\" em palavras; a seta em si fica oculta para ele."
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "description": {
+    "en": "A card that floats over the page while something uploads: its picture, its\nname, a Progress bar and the share in words. It is drawn over the content,\nnot in it, so nothing on the page moves when an upload starts or ends.\nPlace it (absolute or fixed, above the bar it belongs to); it takes no\npointer, so the page under it still answers. It is TransferCard going up:\nthe same card as DownloadCard, with an upload's words.\n\nAs it was, it is there while the page renders it. Three things are asked\nfor, each on its own: `icon` (a mark when there is no picture), `animate`\n(it rises in and fades out, as DownloadCard does) and `done` (it says so\nfor 1.5 seconds, then goes and calls onGone). A failed one (`status`) says\nwhy and stays, with a Dismiss button when you give it `onDismiss` and a\nTry now button before it when you give it `onRetry`.",
+    "ja": {
+      "lede": "何かをアップロードしている間、ページの上に浮かぶカードです。画像、名前、Progress のバー、そして割合を言葉で示します。",
+      "rest": "コンテンツの中ではなく上に描かれるので、アップロードが始まっても終わっても、ページ上のものは何も動きません。配置は自分で行います（absolute または fixed で、それが属するバーの上に）。ポインターを受け取らないので、下のページはそのまま反応します。これは上りの TransferCard です。DownloadCard と同じカードに、アップロードの言葉を入れたものです。\n\nこれまでどおり、ページがレンダリングしている間は表示されます。次の 3 つは、それぞれ個別に指定したときだけ働きます。`icon`（画像がないときのマーク）、`animate`（DownloadCard と同じように、上がりながら現れてフェードアウトします）、`done`（完了したことを 1.5 秒間伝えてから消え、onGone を呼びます）です。失敗したカード（`status`）は理由を伝えてそのまま残り、`onDismiss` を渡すと Dismiss ボタンが、`onRetry` を渡すとその手前に Try now ボタンが付きます。"
+    },
+    "tr": {
+      "lede": "Bir şey karşıya yüklenirken sayfanın üzerinde süzülen bir kart: resmi, adı, bir Progress çubuğu ve oranı, sözcüklerle.",
+      "rest": "İçeriğin içine değil üzerine çizilir, bu yüzden bir karşıya yükleme başladığında ya da bittiğinde sayfada hiçbir şey yerinden oynamaz. Onu siz yerleştirin (absolute ya da fixed, ait olduğu çubuğun üstüne); işaretçi olaylarını almaz, bu yüzden altındaki sayfa yanıt vermeyi sürdürür. Bu, yukarı giden TransferCard'dır: DownloadCard ile aynı kart, bir karşıya yüklemenin sözcükleriyle.\n\nEskiden olduğu gibi, sayfa onu çizdiği sürece oradadır. Üç şey ayrı ayrı istenir: `icon` (resim olmadığında bir işaret), `animate` (DownloadCard gibi yükselerek gelir ve solarak gider) ve `done` (bunu 1,5 saniye boyunca söyler, sonra gider ve onGone'u çağırır). Başarısız olan (`status`) nedenini söyler ve kalır: `onDismiss` verdiğinizde bir Dismiss düğmesiyle, `onRetry` verdiğinizde ondan önce bir Try now düğmesiyle."
+    },
+    "ru": {
+      "lede": "Карточка, которая парит над страницей, пока что-то отправляется: картинка, название, полоса Progress и доля, словами.",
+      "rest": "Она рисуется поверх содержимого, а не внутри него, поэтому на странице ничего не сдвигается, когда отправка начинается или заканчивается. Разместите её сами (absolute или fixed, над панелью, к которой она относится); она не принимает события указателя, поэтому страница под ней по-прежнему откликается. Это TransferCard для отправки: та же карточка, что и DownloadCard, со словами об отправке.\n\nКак и раньше, она видна, пока страница её отрисовывает. Три вещи включаются по запросу, каждая отдельно: `icon` (значок, когда нет картинки), `animate` (она появляется с подъёмом и плавно исчезает, как DownloadCard) и `done` (она сообщает о завершении 1,5 секунды, затем уходит и вызывает onGone). Карточка со сбоем (`status`) говорит, почему, и остаётся — с кнопкой Dismiss, если передать `onDismiss`, и с кнопкой Try now перед ней, если передать `onRetry`."
+    },
+    "zh": {
+      "lede": "上传进行时浮在页面上方的卡片：它的图片、名称、一条 Progress 进度条，以及用文字说明的比例。",
+      "rest": "它绘制在内容之上而不是内容之中，因此上传开始或结束时，页面上的任何东西都不会移动。位置由你来定（absolute 或 fixed，放在它所属的栏的上方）；它不接收指针事件，所以下方的页面仍会响应。它是用于上传的 TransferCard：与 DownloadCard 是同一张卡片，只是用了上传的文字。\n\n和以前一样，只要页面渲染它，它就在那里。有三项功能需要各自单独开启：`icon`（没有图片时的标记）、`animate`（像 DownloadCard 一样上升出现并淡出）和 `done`（显示完成信息 1.5 秒，然后消失并调用 onGone）。失败的卡片（`status`）会说明原因并保持显示，传入 `onDismiss` 时带有 Dismiss 按钮，传入 `onRetry` 时在它前面带有 Try now 按钮。"
+    },
+    "pt": {
+      "lede": "Um cartão que flutua sobre a página enquanto algo é enviado: sua imagem, seu nome, uma barra Progress e a proporção em palavras.",
+      "rest": "Ele é desenhado sobre o conteúdo, não dentro dele, então nada na página se move quando um upload começa ou termina. Posicione-o (absolute ou fixed, acima da barra a que pertence); ele não recebe eventos de ponteiro, então a página abaixo continua respondendo. É o TransferCard para o que sobe: o mesmo cartão do DownloadCard, com as palavras de um upload.\n\nComo sempre foi, ele está ali enquanto a página o renderiza. Três coisas são pedidas, cada uma por si: `icon` (uma marca quando não há imagem), `animate` (ele sobe ao aparecer e desaparece gradualmente, como o DownloadCard) e `done` (ele avisa isso por 1,5 segundo, depois sai e chama onGone). Um com falha (`status`) diz o motivo e permanece, com um botão Dismiss quando você passa `onDismiss` e um botão Try now antes dele quando você passa `onRetry`."
+    }
+  },
+  "sections": {
+    "Over the Page": {
+      "en": "What is uploading, on a card that floats over the page: its picture, its name, a small Progress bar and the share in words. It goes **over** the content, not into it, so nothing on the page moves when an upload starts or ends. Place it yourself, absolute or fixed, just above the bar it belongs to. It takes no pointer, so the page under it still answers a click or a finger.",
+      "ja": {
+        "title": "ページの上に",
+        "text": "アップロードしているものを、ページの上に浮かぶカードで示します。画像、名前、小さな Progress のバー、そして割合を言葉で伝えます。コンテンツの中ではなく**上**に重なるので、アップロードが始まっても終わっても、ページ上のものは何も動きません。配置は自分で行い、absolute または fixed で、それが属するバーのすぐ上に置きます。ポインターを受け取らないので、下のページはクリックにも指にもそのまま反応します。"
+      },
+      "tr": {
+        "title": "Sayfanın Üzerinde",
+        "text": "Karşıya yüklenmekte olan şey, sayfanın üzerinde süzülen bir kartta: resmi, adı, küçük bir Progress çubuğu ve oranı, sözcüklerle. İçeriğin içine değil **üzerine** gelir, bu yüzden bir karşıya yükleme başladığında ya da bittiğinde sayfada hiçbir şey yerinden oynamaz. Onu kendiniz yerleştirin: absolute ya da fixed, ait olduğu çubuğun hemen üstüne. İşaretçi olaylarını almaz, bu yüzden altındaki sayfa bir tıklamaya ya da parmağa yanıt vermeyi sürdürür."
+      },
+      "ru": {
+        "title": "Поверх страницы",
+        "text": "То, что отправляется, на карточке, парящей над страницей: картинка, название, небольшая полоса Progress и доля, словами. Она располагается **поверх** содержимого, а не внутри него, поэтому на странице ничего не сдвигается, когда отправка начинается или заканчивается. Разместите её сами, absolute или fixed, сразу над панелью, к которой она относится. Она не принимает события указателя, поэтому страница под ней по-прежнему откликается на щелчок или касание."
+      },
+      "zh": {
+        "title": "在页面之上",
+        "text": "正在上传的内容，显示在一张浮在页面上方的卡片上：它的图片、名称、一条小的 Progress 进度条，以及用文字说明的比例。它位于内容**之上**，而不是内容之中，因此上传开始或结束时，页面上的任何东西都不会移动。位置由你自己来定，absolute 或 fixed，紧贴在它所属的栏的上方。它不接收指针事件，所以下方的页面仍会响应点击或手指。"
+      },
+      "pt": {
+        "title": "Sobre a Página",
+        "text": "O que está sendo enviado, em um cartão que flutua sobre a página: sua imagem, seu nome, uma pequena barra Progress e a proporção em palavras. Ele fica **sobre** o conteúdo, não dentro dele, então nada na página se move quando um upload começa ou termina. Posicione-o você mesmo, absolute ou fixed, logo acima da barra a que pertence. Ele não recebe eventos de ponteiro, então a página abaixo continua respondendo a um clique ou a um dedo."
+      }
+    },
+    "A Video, and No Picture": {
+      "en": "`kind=\"video\"` puts a play mark on the picture. Without a `thumbnail` it is the words and the bar alone.",
+      "ja": {
+        "title": "動画と、画像がないとき",
+        "text": "`kind=\"video\"` にすると、画像の上に再生マークが付きます。`thumbnail` がないときは、言葉とバーだけになります。"
+      },
+      "tr": {
+        "title": "Bir Video ve Resim Yokken",
+        "text": "`kind=\"video\"` resmin üzerine bir oynatma işareti koyar. `thumbnail` olmadığında yalnızca sözcükler ve çubuk vardır."
+      },
+      "ru": {
+        "title": "Видео и вариант без картинки",
+        "text": "`kind=\"video\"` ставит на картинку значок воспроизведения. Без `thumbnail` остаются только слова и полоса."
+      },
+      "zh": {
+        "title": "视频，以及没有图片时",
+        "text": "`kind=\"video\"` 会在图片上加一个播放标记。没有 `thumbnail` 时，只有文字和进度条。"
+      },
+      "pt": {
+        "title": "Um Vídeo, e Sem Imagem",
+        "text": "`kind=\"video\"` põe uma marca de reprodução sobre a imagem. Sem uma `thumbnail`, ficam só as palavras e a barra."
+      }
+    },
+    "An Icon, Coming and Going": {
+      "en": "Three things it does only when asked, so a card already on a page stays as it is.\n\n- `icon`: with no `thumbnail`, a mark at its start: the upload arrow in the accent, then a check in the success green.\n- `animate`: it rises 16 and fades in when it is put on the page, and fades out when it goes, as [DownloadCard](#/Components/DownloadCard) does. With less motion asked for, it fades without moving.\n- `done`: the bar fills, the words say \"Uploaded the file\", and it **stays 1.5 seconds**, long enough to see it finish, then goes and calls `onGone`: take it off the page there. `visible={ false }` takes it away at once.",
+      "ja": {
+        "title": "アイコン、現れ方と消え方",
+        "text": "指定したときだけ働くものが 3 つあります。そのため、すでにページにあるカードはこれまでどおりです。\n\n- `icon`: `thumbnail` がないとき、先頭にマークが付きます。アクセントの色のアップロードの矢印で、その後は success の緑のチェックになります。\n- `animate`: [DownloadCard](#/Components/DownloadCard) と同じように、ページに置かれると 16 上がりながらフェードインし、消えるときはフェードアウトします。動きを減らす設定が求められている場合は、動かずにフェードします。\n- `done`: バーがいっぱいになり、言葉は「Uploaded the file」となり、完了が見て取れるだけの長さとして **1.5 秒間そのまま残って**から消え、`onGone` を呼びます。そこでページから取り除いてください。`visible={ false }` はすぐに消します。"
+      },
+      "tr": {
+        "title": "Bir Simge, Geliş ve Gidiş",
+        "text": "Yalnızca istendiğinde yaptığı üç şey vardır; böylece zaten bir sayfada duran kart olduğu gibi kalır.\n\n- `icon`: `thumbnail` yokken başında bir işaret: vurgu renginde karşıya yükleme oku, sonra success yeşilinde bir onay işareti.\n- `animate`: sayfaya konduğunda 16 yükselir ve belirir, giderken de solarak kaybolur; [DownloadCard](#/Components/DownloadCard) gibi. Daha az hareket istendiğinde, yerinden oynamadan solar.\n- `done`: çubuk dolar, sözcükler \"Uploaded the file\" der ve bittiğini görmeye yetecek kadar, **1,5 saniye kalır**; sonra gider ve `onGone` çağrılır: onu sayfadan orada kaldırın. `visible={ false }` onu hemen kaldırır."
+      },
+      "ru": {
+        "title": "Значок, появление и исчезновение",
+        "text": "Три вещи она делает только по запросу, поэтому карточка, уже стоящая на странице, остаётся прежней.\n\n- `icon`: без `thumbnail` — значок в её начале: стрелка отправки акцентного цвета, затем галочка зелёного цвета success.\n- `animate`: когда её помещают на страницу, она поднимается на 16 и плавно появляется, а уходя, плавно исчезает, как [DownloadCard](#/Components/DownloadCard). Если запрошено уменьшение движения, она затухает, не двигаясь.\n- `done`: полоса заполняется, слова говорят «Uploaded the file», и карточка **остаётся на 1,5 секунды** — достаточно, чтобы увидеть завершение, — затем уходит и вызывает `onGone`: в нём уберите её со страницы. `visible={ false }` убирает её сразу."
+      },
+      "zh": {
+        "title": "图标，出现与消失",
+        "text": "有三件事只在要求时才做，因此已经在页面上的卡片保持原样。\n\n- `icon`：没有 `thumbnail` 时，在开头显示一个标记：先是强调色的上传箭头，之后是 success 绿色的对勾。\n- `animate`：放到页面上时，它上升 16 并淡入，离开时淡出，与 [DownloadCard](#/Components/DownloadCard) 相同。在要求减少动效时，它只淡入淡出，不移动。\n- `done`：进度条填满，文字显示“Uploaded the file”，并**停留 1.5 秒**，足以让人看到它完成，然后消失并调用 `onGone`：在那里把它从页面上移除。`visible={ false }` 会让它立即消失。"
+      },
+      "pt": {
+        "title": "Um Ícone, Chegando e Indo Embora",
+        "text": "Três coisas que ele só faz quando pedido, para que um cartão que já está em uma página continue como está.\n\n- `icon`: sem `thumbnail`, uma marca no início: a seta de upload na cor de destaque, depois um check no verde de success.\n- `animate`: ele sobe 16 e aparece gradualmente quando é colocado na página, e desaparece gradualmente quando sai, como o [DownloadCard](#/Components/DownloadCard). Quando se pede menos movimento, ele desaparece sem se mover.\n- `done`: a barra se enche, as palavras dizem \"Uploaded the file\" e ele **fica 1,5 segundo**, o suficiente para que se veja o fim, depois sai e chama `onGone`: remova-o da página ali. `visible={ false }` o remove na hora."
+      }
+    }
+  }
+}

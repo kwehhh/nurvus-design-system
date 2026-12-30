@@ -1,0 +1,119 @@
+{
+  "description": {
+    "en": "An action that looks like a link: the theme's accent words and no box, in any state. Underlined under the pointer and pressed, darker toward the text as it is; a 2px accent ring on keyboard focus. A `<button>`, so it does something on this page; to go to another page, use Link. Any other prop (onClick, disabled, aria-*) goes on the `<button>`.",
+    "ja": {
+      "lede": "リンクのように見えるアクションです。どの状態でも、テーマのアクセントカラーの文字だけで、ボックスはありません。",
+      "rest": "ポインターの下と押している間は下線が付き、押している間は文字色に近づいて濃くなります。キーボードフォーカスでは 2px のアクセントカラーのリングが付きます。`<button>` なので、このページ上で何かを行います。別のページに移動するには Link を使ってください。そのほかの prop（onClick、disabled、aria-*）は `<button>` に渡されます。"
+    },
+    "tr": {
+      "lede": "Bağlantı gibi görünen bir eylem: her durumda temanın vurgu rengindeki yazı, kutu yok.",
+      "rest": "İşaretçinin altında ve basılıyken altı çizilir, basılıyken de yazı rengine doğru koyulaşır; klavye odağında 2px'lik bir vurgu halkası. Bir `<button>` olduğundan bu sayfada bir şey yapar; başka bir sayfaya gitmek için Link kullanın. Diğer bütün prop'lar (onClick, disabled, aria-*) `<button>` öğesine gider."
+    },
+    "ru": {
+      "lede": "Действие, которое выглядит как ссылка: текст акцентного цвета темы и никакой рамки, в любом состоянии.",
+      "rest": "Подчёркнуто под указателем и при нажатии, а при нажатии ещё и темнее, ближе к цвету текста; при фокусе с клавиатуры — акцентное кольцо 2px. Это `<button>`, поэтому оно что-то делает на этой странице; чтобы перейти на другую страницу, используйте Link. Любой другой prop (onClick, disabled, aria-*) передаётся на `<button>`."
+    },
+    "zh": {
+      "lede": "看起来像链接的操作：在任何状态下都只有主题强调色的文字，没有外框。",
+      "rest": "指针悬停和按下时带下划线，按下时颜色还会加深、向文字颜色靠近；键盘焦点时有一圈 2px 的强调色环。它是一个 `<button>`，所以是在当前页面上执行操作；要前往其他页面，请使用 Link。其他任何 prop（onClick、disabled、aria-*）都会传给 `<button>`。"
+    },
+    "pt": {
+      "lede": "Uma ação que parece um link: o texto na cor de destaque do tema e nenhuma caixa, em qualquer estado.",
+      "rest": "Sublinhado sob o ponteiro e quando pressionado, e mais escuro, em direção à cor do texto, enquanto pressionado; um anel de destaque de 2px no foco do teclado. É um `<button>`, então faz algo nesta página; para ir a outra página, use Link. Qualquer outra prop (onClick, disabled, aria-*) vai para o `<button>`."
+    }
+  },
+  "sections": {
+    "A Link Button": {
+      "en": "",
+      "ja": {
+        "title": "リンクボタン",
+        "text": ""
+      },
+      "tr": {
+        "title": "Bir Bağlantı Düğmesi",
+        "text": ""
+      },
+      "ru": {
+        "title": "Кнопка-ссылка",
+        "text": ""
+      },
+      "zh": {
+        "title": "链接按钮",
+        "text": ""
+      },
+      "pt": {
+        "title": "Um Botão de Link",
+        "text": ""
+      }
+    },
+    "Working and Disabled": {
+      "en": "",
+      "ja": {
+        "title": "処理中と無効",
+        "text": ""
+      },
+      "tr": {
+        "title": "Çalışırken ve Devre Dışı",
+        "text": ""
+      },
+      "ru": {
+        "title": "В работе и отключена",
+        "text": ""
+      },
+      "zh": {
+        "title": "处理中与禁用",
+        "text": ""
+      },
+      "pt": {
+        "title": "Trabalhando e Desativado",
+        "text": ""
+      }
+    },
+    "At the End of a Field's Label": {
+      "en": "The label at the left, the action at the right, the field under both: the action is about this field only.",
+      "ja": {
+        "title": "フィールドのラベルの末尾に",
+        "text": "左にラベル、右にアクション、その両方の下にフィールドがあります。このアクションは、このフィールドだけに関するものです。"
+      },
+      "tr": {
+        "title": "Bir Alanın Etiketinin Sonunda",
+        "text": "Etiket solda, eylem sağda, alan ikisinin altında: eylem yalnızca bu alanla ilgilidir."
+      },
+      "ru": {
+        "title": "В конце подписи поля",
+        "text": "Подпись слева, действие справа, поле под ними: действие относится только к этому полю."
+      },
+      "zh": {
+        "title": "在字段标签的末尾",
+        "text": "标签在左，操作在右，字段在两者下方：这个操作只与这个字段有关。"
+      },
+      "pt": {
+        "title": "No Fim do Rótulo de um Campo",
+        "text": "O rótulo à esquerda, a ação à direita, o campo abaixo dos dois: a ação diz respeito só a este campo."
+      }
+    },
+    "Working, at the End of a Field's Label": {
+      "en": "While it works, the ring stands where the words ended: on the field's right edge.",
+      "ja": {
+        "title": "フィールドのラベルの末尾で処理中",
+        "text": "処理中は、文字が終わっていた位置、つまりフィールドの右端にリングが表示されます。"
+      },
+      "tr": {
+        "title": "Bir Alanın Etiketinin Sonunda, Çalışırken",
+        "text": "Çalışırken halka, yazının bittiği yerde durur: alanın sağ kenarında."
+      },
+      "ru": {
+        "title": "В работе, в конце подписи поля",
+        "text": "Пока она в работе, кольцо стоит там, где заканчивался текст: у правого края поля."
+      },
+      "zh": {
+        "title": "在字段标签的末尾，处理中",
+        "text": "处理中时，圆环位于文字原本结束的位置：字段的右边缘。"
+      },
+      "pt": {
+        "title": "Trabalhando, no Fim do Rótulo de um Campo",
+        "text": "Enquanto trabalha, o anel fica onde o texto terminava: na borda direita do campo."
+      }
+    }
+  }
+}

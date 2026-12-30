@@ -1,0 +1,96 @@
+{
+  "description": {
+    "en": "Puts its children in a column or a row with even space between them, from the 4px grid (CSS gap, so wrapped rows keep their spacing too). The direction can change at a breakpoint: a column on phones, a row from md up.",
+    "ja": {
+      "lede": "子要素を縦の列または横の行に並べ、4px グリッドに沿った均等な間隔を空けます（CSS の gap を使うので、折り返した行でも間隔が保たれます）。",
+      "rest": "方向はブレークポイントで切り替えられます。スマートフォンでは縦、md 以上では横です。"
+    },
+    "tr": {
+      "lede": "Alt öğelerini, 4px ızgarasından alınan eşit boşluklarla bir sütuna ya da bir satıra dizer (CSS gap ile; böylece alt satıra geçen satırlar da boşluklarını korur).",
+      "rest": "Yön bir kırılma noktasında değişebilir: telefonlarda sütun, md ve üzerinde satır."
+    },
+    "ru": {
+      "lede": "Располагает дочерние элементы в колонку или в ряд с равными промежутками между ними из сетки 4px (через CSS gap, поэтому перенесённые ряды тоже сохраняют промежутки).",
+      "rest": "Направление может меняться на контрольной точке: колонка на телефонах, ряд от md и шире."
+    },
+    "zh": {
+      "lede": "把子元素排成一列或一行，彼此之间留出均匀的间距，取自 4px 网格（使用 CSS gap，因此换行后的各行也保持间距）。",
+      "rest": "方向可以在断点处改变：在手机上为一列，从 md 起为一行。"
+    },
+    "pt": {
+      "lede": "Coloca seus filhos em uma coluna ou em uma linha com espaço uniforme entre eles, tirado da grade de 4px (com CSS gap, então linhas quebradas também mantêm o espaçamento).",
+      "rest": "A direção pode mudar em um breakpoint: uma coluna em celulares, uma linha de md para cima."
+    }
+  },
+  "sections": {
+    "A Column or a Row": {
+      "en": "A column or a row with even space between the children, from the [8px grid](#/Foundations/Spacing). It spaces with CSS `gap`, so a row that wraps keeps its spacing on every line.",
+      "ja": {
+        "title": "縦または横",
+        "text": "子要素の間に均等な間隔を空けた縦の列または横の行です。間隔は [8px グリッド](#/Foundations/Spacing)から取ります。CSS の `gap` で間隔を空けるので、折り返す行でもすべての行で間隔が保たれます。"
+      },
+      "tr": {
+        "title": "Bir Sütun ya da Bir Satır",
+        "text": "Alt öğeleri arasında [8px ızgarasından](#/Foundations/Spacing) alınan eşit boşluklar olan bir sütun ya da bir satır. Boşluğu CSS `gap` ile verir, bu yüzden alt satıra geçen bir satır her satırında boşluğunu korur."
+      },
+      "ru": {
+        "title": "Колонка или ряд",
+        "text": "Колонка или ряд с равными промежутками между дочерними элементами из [сетки 8px](#/Foundations/Spacing). Промежутки задаются через CSS `gap`, поэтому ряд, который переносится, сохраняет их на каждой строке."
+      },
+      "zh": {
+        "title": "一列或一行",
+        "text": "一列或一行，子元素之间留出均匀的间距，取自 [8px 网格](#/Foundations/Spacing)。它用 CSS `gap` 设置间距，因此换行的一行在每一行上都保持间距。"
+      },
+      "pt": {
+        "title": "Uma Coluna ou uma Linha",
+        "text": "Uma coluna ou uma linha com espaço uniforme entre os filhos, tirado da [grade de 8px](#/Foundations/Spacing). Ele espaça com CSS `gap`, então uma linha que quebra mantém o espaçamento em todas as linhas."
+      }
+    },
+    "By Screen Size": {
+      "en": "The direction can change with the screen: `{ base: 'column', md: 'row' }` stacks on phones and sits in a row from the md breakpoint (48em, 768 pixels) up. Make the window narrower to see it.",
+      "ja": {
+        "title": "画面サイズに合わせて",
+        "text": "方向は画面に合わせて切り替えられます。`{ base: 'column', md: 'row' }` は、スマートフォンでは縦に積み、md のブレークポイント（48em、768 ピクセル）以上では横に並べます。ウィンドウを狭くして確かめてください。"
+      },
+      "tr": {
+        "title": "Ekran Boyutuna Göre",
+        "text": "Yön ekrana göre değişebilir: `{ base: 'column', md: 'row' }` telefonlarda üst üste dizer, md kırılma noktasından (48em, 768 piksel) itibaren bir satıra yerleştirir. Görmek için pencereyi daraltın."
+      },
+      "ru": {
+        "title": "По размеру экрана",
+        "text": "Направление может меняться вместе с экраном: `{ base: 'column', md: 'row' }` ставит элементы друг над другом на телефонах и в ряд от контрольной точки md (48em, 768 пикселей) и шире. Сузьте окно, чтобы это увидеть."
+      },
+      "zh": {
+        "title": "按屏幕尺寸",
+        "text": "方向可以随屏幕改变：`{ base: 'column', md: 'row' }` 在手机上堆叠，从 md 断点（48em，768 像素）起排成一行。把窗口调窄就能看到。"
+      },
+      "pt": {
+        "title": "Conforme o Tamanho da Tela",
+        "text": "A direção pode mudar com a tela: `{ base: 'column', md: 'row' }` empilha em celulares e fica em uma linha do breakpoint md (48em, 768 pixels) para cima. Estreite a janela para ver."
+      }
+    },
+    "Ends Apart, and Wrapping": {
+      "en": "`justify=\"between\"` pushes the ends apart; `wrap` lets a long row break onto more lines.",
+      "ja": {
+        "title": "両端に離す、折り返す",
+        "text": "`justify=\"between\"` は両端を引き離します。`wrap` は長い行を複数の行に折り返せるようにします。"
+      },
+      "tr": {
+        "title": "Uçları Ayırma ve Alt Satıra Geçme",
+        "text": "`justify=\"between\"` uçları birbirinden uzağa iter; `wrap` uzun bir satırın birden çok satıra bölünmesine izin verir."
+      },
+      "ru": {
+        "title": "Концы врозь и перенос",
+        "text": "`justify=\"between\"` разводит концы в стороны; `wrap` позволяет длинному ряду переноситься на несколько строк."
+      },
+      "zh": {
+        "title": "两端分开与换行",
+        "text": "`justify=\"between\"` 把两端推开；`wrap` 让较长的一行折成多行。"
+      },
+      "pt": {
+        "title": "Pontas Afastadas e Quebra de Linha",
+        "text": "`justify=\"between\"` afasta as pontas; `wrap` deixa uma linha longa quebrar em mais linhas."
+      }
+    }
+  }
+}

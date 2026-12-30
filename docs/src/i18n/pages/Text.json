@@ -1,0 +1,142 @@
+{
+  "description": {
+    "en": "Text in one of the type roles (display, title, body, caption, mono, and the\nsmall hint and eyebrow). The\nsizes come from the `--nv-type-*` tokens, so every NURVUS page uses the same\nscale. Without a `variant` it inherits its parent's type. A paragraph is\n`<Text as=\"p\" variant=\"body\">`.",
+    "ja": {
+      "lede": "タイプロール（display、title、body、caption、mono、そして小さな hint と eyebrow）のいずれかで表示するテキストです。",
+      "rest": "サイズは `--nv-type-*` トークンから来ているので、NURVUS のどのページも同じスケールを使います。`variant` を指定しない場合は、親のタイプを継承します。段落は `<Text as=\"p\" variant=\"body\">` です。"
+    },
+    "tr": {
+      "lede": "Yazı rollerinden birinde metin (display, title, body, caption, mono ve küçük hint ile eyebrow).",
+      "rest": "Boyutlar `--nv-type-*` token'larından gelir, bu yüzden her NURVUS sayfası aynı ölçeği kullanır. `variant` verilmezse üst öğesinin yazı biçimini devralır. Bir paragraf `<Text as=\"p\" variant=\"body\">` olur."
+    },
+    "ru": {
+      "lede": "Текст в одной из типографических ролей (display, title, body, caption, mono и маленькие hint и eyebrow).",
+      "rest": "Размеры берутся из токенов `--nv-type-*`, поэтому все страницы NURVUS используют одну шкалу. Без `variant` он наследует оформление текста у родителя. Абзац — это `<Text as=\"p\" variant=\"body\">`."
+    },
+    "zh": {
+      "lede": "采用某一种文字角色的文本（display、title、body、caption、mono，以及小号的 hint 和 eyebrow）。",
+      "rest": "尺寸来自 `--nv-type-*` 令牌，因此每个 NURVUS 页面都使用同一套字号。不指定 `variant` 时，它继承父级的文字样式。段落写作 `<Text as=\"p\" variant=\"body\">`。"
+    },
+    "pt": {
+      "lede": "Texto em um dos papéis tipográficos (display, title, body, caption, mono e os pequenos hint e eyebrow).",
+      "rest": "Os tamanhos vêm dos tokens `--nv-type-*`, então toda página NURVUS usa a mesma escala. Sem um `variant`, ele herda a tipografia do elemento pai. Um parágrafo é `<Text as=\"p\" variant=\"body\">`."
+    }
+  },
+  "sections": {
+    "The Type Roles": {
+      "en": "Every size comes from the `--nv-type-*` tokens.",
+      "ja": {
+        "title": "タイプロール",
+        "text": "すべてのサイズは `--nv-type-*` トークンから来ています。"
+      },
+      "tr": {
+        "title": "Yazı Rolleri",
+        "text": "Her boyut `--nv-type-*` token'larından gelir."
+      },
+      "ru": {
+        "title": "Типографические роли",
+        "text": "Все размеры берутся из токенов `--nv-type-*`."
+      },
+      "zh": {
+        "title": "文字角色",
+        "text": "每个尺寸都来自 `--nv-type-*` 令牌。"
+      },
+      "pt": {
+        "title": "Os Papéis Tipográficos",
+        "text": "Todos os tamanhos vêm dos tokens `--nv-type-*`."
+      }
+    },
+    "Two Small Roles: Hint and Eyebrow": {
+      "en": "For words that sit against something bigger that says what they are about. `hint` (12 on a 16 line) is help or an error under a field or a control of your own, 4 under it; `eyebrow` (12 on a 16 line, semibold, in capitals) is a group's name over the things it names. NURVUS's own fields and menus draw theirs from the same two roles, so yours match. Neither is for running text: a sentence on its own is `caption` or `body`. More on the **Typography** page, under Text Under 14.",
+      "ja": {
+        "title": "2 つの小さなロール：hint と eyebrow",
+        "text": "何についての文字かを示す、より大きなものに添える文字のためのものです。`hint`（16 の行に 12）は、フィールドや独自のコントロールの下 4 の位置に置くヘルプやエラーです。`eyebrow`（16 の行に 12、セミボールド、大文字）は、グループの名前で、それが名前を付けるものの上に置きます。NURVUS 自身のフィールドやメニューも同じ 2 つのロールで描いているので、あなたのものもそろいます。どちらも本文用ではありません。単独の文は `caption` か `body` にします。詳しくは**タイポグラフィ**ページの「14 未満のテキスト」をご覧ください。"
+      },
+      "tr": {
+        "title": "İki Küçük Rol: Hint ve Eyebrow",
+        "text": "Ne hakkında olduklarını söyleyen daha büyük bir şeyin yanında duran sözcükler içindir. `hint` (16'lık satırda 12), bir alanın ya da kendi denetiminizin 4 altında duran yardım ya da hata metnidir; `eyebrow` (16'lık satırda 12, yarı kalın, büyük harflerle), adlandırdığı şeylerin üstünde duran bir grubun adıdır. NURVUS'un kendi alanları ve menüleri de kendilerininkini aynı iki rolden çizer, böylece sizinkiler de uyar. İkisi de akan metin için değildir: tek başına bir cümle `caption` ya da `body` olur. Daha fazlası **Tipografi** sayfasında, 14'ün Altındaki Metin başlığında."
+      },
+      "ru": {
+        "title": "Две маленькие роли: hint и eyebrow",
+        "text": "Для слов, которые стоят рядом с чем-то более крупным, говорящим, о чём они. `hint` (12 при строке 16) — это справка или ошибка под полем или вашим собственным элементом управления, в 4 под ним; `eyebrow` (12 при строке 16, полужирный, заглавными буквами) — название группы над тем, что оно называет. Собственные поля и меню NURVUS рисуют свои подписи из тех же двух ролей, так что ваши будут с ними совпадать. Ни одна из них не предназначена для сплошного текста: отдельное предложение — это `caption` или `body`. Подробнее — на странице **Типографика**, в разделе «Текст меньше 14»."
+      },
+      "zh": {
+        "title": "两个小号角色：hint 与 eyebrow",
+        "text": "用于依附在更大内容旁边的文字，由那个更大的内容说明它们讲的是什么。`hint`（12 字号配 16 行高）是字段或你自己的控件下方的帮助或错误信息，位于其下方 4；`eyebrow`（12 字号配 16 行高，半粗体，大写）是一个分组的名称，位于它所命名的内容上方。NURVUS 自己的字段和菜单也用这两个角色来绘制，因此你的会与之一致。两者都不用于正文：单独成句的文字应使用 `caption` 或 `body`。更多内容见**字体排印**页面的“14 以下的文字”。"
+      },
+      "pt": {
+        "title": "Dois Papéis Pequenos: Hint e Eyebrow",
+        "text": "Para palavras que ficam junto de algo maior que diz do que elas tratam. `hint` (12 em linha de 16) é a ajuda ou um erro abaixo de um campo ou de um controle seu, 4 abaixo dele; `eyebrow` (12 em linha de 16, seminegrito, em maiúsculas) é o nome de um grupo acima das coisas que ele nomeia. Os próprios campos e menus do NURVUS desenham os seus a partir dos mesmos dois papéis, então os seus combinam. Nenhum dos dois é para texto corrido: uma frase sozinha é `caption` ou `body`. Mais na página **Tipografia**, em Texto Abaixo de 14."
+      }
+    },
+    "Plain Text": {
+      "en": "",
+      "ja": {
+        "title": "プレーンテキスト",
+        "text": ""
+      },
+      "tr": {
+        "title": "Düz Metin",
+        "text": ""
+      },
+      "ru": {
+        "title": "Обычный текст",
+        "text": ""
+      },
+      "zh": {
+        "title": "纯文本",
+        "text": ""
+      },
+      "pt": {
+        "title": "Texto Simples",
+        "text": ""
+      }
+    },
+    "Weight": {
+      "en": "`weight` overrides the role's own. For words that matter inside a sentence, use `<strong>` instead (screen readers know it). More on the **Typography** page.",
+      "ja": {
+        "title": "ウェイト",
+        "text": "`weight` はロール自身のウェイトを上書きします。文の中で重要な言葉には、代わりに `<strong>` を使ってください（スクリーンリーダーが認識します）。詳しくは**タイポグラフィ**ページをご覧ください。"
+      },
+      "tr": {
+        "title": "Kalınlık",
+        "text": "`weight`, rolün kendi kalınlığını geçersiz kılar. Bir cümlenin içinde önemli olan sözcükler için bunun yerine `<strong>` kullanın (ekran okuyucular onu tanır). Daha fazlası **Tipografi** sayfasında."
+      },
+      "ru": {
+        "title": "Насыщенность",
+        "text": "`weight` переопределяет насыщенность самой роли. Для слов, важных внутри предложения, используйте вместо этого `<strong>` (программы чтения с экрана его понимают). Подробнее — на странице **Типографика**."
+      },
+      "zh": {
+        "title": "字重",
+        "text": "`weight` 会覆盖角色自身的字重。对于句子中需要强调的词，请改用 `<strong>`（屏幕阅读器能识别它）。更多内容见**字体排印**页面。"
+      },
+      "pt": {
+        "title": "Peso",
+        "text": "`weight` substitui o peso do próprio papel. Para palavras que importam dentro de uma frase, use `<strong>` no lugar (os leitores de tela o reconhecem). Mais na página **Tipografia**."
+      }
+    },
+    "Text Overflow": {
+      "en": "",
+      "ja": {
+        "title": "テキストのはみ出し",
+        "text": ""
+      },
+      "tr": {
+        "title": "Metin Taşması",
+        "text": ""
+      },
+      "ru": {
+        "title": "Переполнение текста",
+        "text": ""
+      },
+      "zh": {
+        "title": "文本溢出",
+        "text": ""
+      },
+      "pt": {
+        "title": "Texto que Transborda",
+        "text": ""
+      }
+    }
+  }
+}

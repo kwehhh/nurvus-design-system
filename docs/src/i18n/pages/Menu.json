@@ -1,0 +1,257 @@
+{
+  "description": {
+    "en": "One component for lists of things to go to, do or pick. The items decide what it is, and screen readers hear it that way: - links: site navigation (sections that open and close, nested groups as deep as you like, the current page marked), and Tab goes link by link; - actions: a menu of commands, one Tab stop, the arrow keys move; - kind=\"tree\": a tree to pick a row from, like layers (the WAI-ARIA tree). Up and Down move between items in all three.",
+    "ja": {
+      "lede": "移動先、実行すること、選ぶものを並べたリストのための、1 つのコンポーネントです。",
+      "rest": "何になるかは項目が決め、スクリーンリーダーにもそのとおりに伝わります。\n - リンク: サイトのナビゲーション（開閉するセクション、好きなだけ深くできる入れ子のグループ、現在のページの印）で、Tab はリンクを 1 つずつ進みます。\n - アクション: コマンドのメニューで、Tab の停止位置は 1 つ、矢印キーで移動します。\n - kind=\"tree\": レイヤーのように行を選ぶためのツリーです（WAI-ARIA の tree）。\n3 つのどれでも、上下の矢印キーで項目の間を移動します。"
+    },
+    "tr": {
+      "lede": "Gidilecek, yapılacak ya da seçilecek şeylerin listeleri için tek bir bileşen.",
+      "rest": "Ne olduğunu öğeler belirler ve ekran okuyucular da onu öyle duyar:\n - bağlantılar: site gezinmesi (açılıp kapanan bölümler, istediğiniz kadar derin iç içe gruplar, işaretlenmiş geçerli sayfa) ve Tab bağlantıdan bağlantıya gider;\n - eylemler: bir komut menüsü, tek Tab durağı, ok tuşları hareket ettirir;\n - kind=\"tree\": katmanlar gibi, içinden bir satır seçilen bir ağaç (WAI-ARIA'nın tree'si).\nÜçünde de Yukarı ve Aşağı tuşları öğeler arasında hareket ettirir."
+    },
+    "ru": {
+      "lede": "Один компонент для списков того, куда можно перейти, что можно сделать или выбрать.",
+      "rest": "Чем он будет, решают пункты, и программы чтения с экрана сообщают о нём именно так:\n - ссылки: навигация по сайту (разделы, которые открываются и закрываются, вложенные группы любой глубины, отмеченная текущая страница), и Tab идёт от ссылки к ссылке;\n - действия: меню команд, одна остановка Tab, перемещение клавишами со стрелками;\n - kind=\"tree\": дерево, в котором выбирают строку, как слои (tree из WAI-ARIA).\nВо всех трёх случаях клавиши «вверх» и «вниз» перемещают между пунктами."
+    },
+    "zh": {
+      "lede": "一个组件，用于列出可前往、可执行或可选择的内容。",
+      "rest": "它是什么由各项决定，屏幕阅读器也会照此读出：\n - 链接：网站导航（可展开和收起的分区、任意深度的嵌套分组、带标记的当前页面），Tab 逐个链接移动；\n - 操作：命令菜单，只有一个 Tab 停靠点，用方向键移动；\n - kind=\"tree\"：用来选择某一行的树，类似图层（即 WAI-ARIA 的 tree）。\n在这三种情况下，上、下方向键都在各项之间移动。"
+    },
+    "pt": {
+      "lede": "Um único componente para listas de coisas a que ir, a fazer ou a escolher.",
+      "rest": "Os itens decidem o que ele é, e os leitores de tela o ouvem assim:\n - links: navegação do site (seções que abrem e fecham, grupos aninhados com a profundidade que você quiser, a página atual marcada), e Tab vai de link em link;\n - ações: um menu de comandos, uma única parada de Tab, as teclas de seta movem;\n - kind=\"tree\": uma árvore para escolher uma linha, como camadas (a tree do WAI-ARIA).\nAs setas para cima e para baixo movem entre os itens nos três casos."
+    }
+  },
+  "sections": {
+    "Navigation": {
+      "en": "Sections open and close with the chevron (or the whole heading, when it isn't a link). The chevron sits before the title, so it stays next to the words it belongs to (easier to find for people who zoom in) and every title lines up: ⌄ while a section is closed, ⌃ while it is open. An open section has a hairline guide down its items, and the current page's bar sits on it; the page also opens its section by itself.\n\n**A section's name that is a link does one thing at a time.** It opens its page, and its section with it, so the pages inside are in sight. Pressed again while that page is showing, there is nowhere left to go, so it folds the section, and unfolds it on the next press, as the chevron does. The chevron only ever folds and unfolds. That way a reader who never finds the chevron can still open and close a section from its name, and a press on a name never closes a section they have just asked for. `chevron=\"end\"` puts the chevron after the title instead, with no guide line.\n\n**The chevron is the wings**, Ant Design's submenu arrow: two short bars (6 × 1.5, in the row's colour) that swing past each other as a section opens, so the arrow flips from ⌄ to ⌃ and rises 2, in 0.3s (`cubic-bezier(0.645, 0.045, 0.355, 1)`); with reduced motion it jumps. Dropdown's chevron is the same. The wings only flip down to up, so a chevron before the title is now ⌄ and ⌃ too (it was › and ⌄, a quarter turn).\n\n**The section folds in the same 0.3s**, so its items and the chevron finish together; with reduced motion both jump. At 0.2s the list stopped while the arrow still turned. Anything else that folds open under the wings takes the same 0.3s.\n\nUnder the pointer an item takes `row-hover`, and pressed `row-pressed`, a step more: roles each theme sets so they show on the panel the rows sit on. Paper and Newsprint take the text at 6% and 12%, Dopamine its peach and a deeper one, Outworld its accent at 8% and 14%; the other themes their `surface-hover`, as before. The current page's item answers too: the text's 8% over its accent-soft, so every item shows the pointer, the current one included.",
+      "ja": {
+        "title": "ナビゲーション",
+        "text": "セクションはシェブロンで（見出しがリンクでないときは見出し全体で）開閉します。シェブロンはタイトルの前にあるので、それが属する言葉のすぐ隣にとどまり（拡大表示する人にも見つけやすくなります）、すべてのタイトルの位置がそろいます。セクションが閉じている間は ⌄、開いている間は ⌃ です。開いたセクションでは項目に沿って極細のガイド線が下り、現在のページのバーはその線の上に置かれます。また、ページは自分が属するセクションを自動的に開きます。\n\n**リンクになっているセクション名は、一度に 1 つのことだけをします**。まずそのページを開き、一緒にセクションも開くので、中のページが見えるようになります。そのページが表示されている間にもう一度押すと、もう行き先はないので、セクションを折りたたみ、次に押すと展開します。シェブロンと同じ動きです。シェブロンは常に折りたたみと展開だけを行います。こうすることで、シェブロンに気づかない読者でも名前からセクションを開閉でき、名前を押したときに、開こうとしたばかりのセクションが閉じてしまうことはありません。`chevron=\"end\"` にすると、シェブロンはタイトルの後ろに置かれ、ガイド線はなくなります。\n\n**シェブロンは翼です**。Ant Design のサブメニューの矢印と同じもので、2 本の短い棒（6 × 1.5、行の色）がセクションが開くときにすれ違うように振れ、矢印が ⌄ から ⌃ に反転して 2 上がります。時間は 0.3s です（`cubic-bezier(0.645, 0.045, 0.355, 1)`）。動きを減らす設定では瞬時に切り替わります。Dropdown のシェブロンも同じです。翼は下向きから上向きに反転するだけなので、タイトルの前のシェブロンも ⌄ と ⌃ になりました（以前は › と ⌄ で、4 分の 1 回転でした）。\n\n**セクションも同じ 0.3s で折りたたまれます**。そのため、項目とシェブロンは同時に動き終わります。動きを減らす設定では、どちらも瞬時に切り替わります。0.2s のときは、矢印がまだ回っている間にリストが止まっていました。翼の下で折りたたみ・展開するものは、ほかもすべて同じ 0.3s を使います。\n\nポインターの下では項目は `row-hover` に、押している間はもう一段濃い `row-pressed` になります。これらは、行が置かれているパネルの上で見えるように各テーマが設定するロールです。Paper と Newsprint は文字色の 6% と 12%、Dopamine はピーチとそれより濃いピーチ、Outworld はアクセントカラーの 8% と 14% を使い、ほかのテーマはこれまでどおり `surface-hover` を使います。現在のページの項目も反応します。accent-soft の上に文字色の 8% を重ねるので、現在の項目も含めて、すべての項目がポインターの位置を示します。"
+      },
+      "tr": {
+        "title": "Gezinme",
+        "text": "Bölümler köşeli okla (ya da başlık bir bağlantı değilse başlığın tamamıyla) açılıp kapanır. Ok başlıktan önce durur; böylece ait olduğu sözcüklerin yanında kalır (yakınlaştırarak bakanlar için bulması daha kolaydır) ve bütün başlıklar hizalanır: bölüm kapalıyken ⌄, açıkken ⌃. Açık bir bölümün öğeleri boyunca kıl inceliğinde bir kılavuz çizgi iner ve geçerli sayfanın çubuğu onun üzerinde durur; sayfa ayrıca kendi bölümünü kendiliğinden açar.\n\n**Bağlantı olan bir bölüm adı her seferinde tek bir şey yapar.** Sayfasını açar, onunla birlikte bölümünü de; böylece içindeki sayfalar göz önüne gelir. O sayfa gösterilirken yeniden basıldığında gidecek başka yer kalmamıştır, bu yüzden bölümü katlar, bir sonraki basışta da açar; tıpkı okun yaptığı gibi. Ok ise yalnızca katlar ve açar. Böylece oku hiç bulamayan bir okur da bir bölümü adından açıp kapatabilir, bir ada basmak da az önce istenen bir bölümü asla kapatmaz. `chevron=\"end\"` oku başlıktan sonraya koyar, kılavuz çizgi olmadan.\n\n**Köşeli ok, kanatlardır**; Ant Design'ın alt menü oku: bir bölüm açılırken birbirinin yanından savrulan iki kısa çubuk (6 × 1,5, satırın renginde); böylece ok ⌄ biçiminden ⌃ biçimine döner ve 2 yükselir, 0,3s içinde (`cubic-bezier(0.645, 0.045, 0.355, 1)`); azaltılmış hareket ayarında sıçrayarak değişir. Dropdown'ın oku da aynıdır. Kanatlar yalnızca aşağıdan yukarıya döner, bu yüzden başlıktan önceki ok da artık ⌄ ve ⌃ olur (eskiden › ve ⌄ idi, çeyrek tur).\n\n**Bölüm de aynı 0,3s içinde katlanır**; böylece öğeleri ve ok birlikte biter. Azaltılmış hareket ayarında ikisi de sıçrayarak değişir. 0,2s iken ok hâlâ dönerken liste duruyordu. Kanatların altında katlanarak açılan başka her şey de aynı 0,3s'yi alır.\n\nİşaretçinin altında bir öğe `row-hover` alır, basılıyken de bir basamak fazlası olan `row-pressed`: bunlar, satırların üzerinde durduğu panelde görünsünler diye her temanın belirlediği rollerdir. Paper ve Newsprint yazı rengini %6 ve %12 olarak alır, Dopamine şeftali rengini ve daha koyusunu, Outworld vurgu rengini %8 ve %14 olarak; diğer temalar eskisi gibi kendi `surface-hover` değerlerini. Geçerli sayfanın öğesi de yanıt verir: accent-soft'unun üzerinde yazı renginin %8'i; yani geçerli olan da içinde olmak üzere her öğe işaretçiyi gösterir."
+      },
+      "ru": {
+        "title": "Навигация",
+        "text": "Разделы открываются и закрываются шевроном (или всем заголовком, если он не ссылка). Шеврон стоит перед заголовком, поэтому остаётся рядом со словами, к которым относится (так его легче найти тем, кто увеличивает масштаб), и все заголовки выровнены: ⌄, пока раздел закрыт, ⌃, пока он открыт. У открытого раздела вдоль пунктов идёт волосяная направляющая линия, и полоска текущей страницы лежит на ней; страница также сама открывает свой раздел.\n\n**Название раздела, которое является ссылкой, делает за раз что-то одно.** Оно открывает свою страницу и вместе с ней свой раздел, так что страницы внутри него становятся видны. Если нажать на него снова, пока эта страница показана, идти больше некуда, поэтому оно сворачивает раздел, а при следующем нажатии разворачивает его, как это делает шеврон. Шеврон же всегда только сворачивает и разворачивает. Так читатель, который не заметил шеврон, всё равно может открыть и закрыть раздел по его названию, а нажатие на название никогда не закрывает раздел, который только что попросили открыть. `chevron=\"end\"` ставит шеврон после заголовка, без направляющей линии.\n\n**Шеврон — это «крылья»**, стрелка подменю из Ant Design: две короткие полоски (6 × 1,5, цвета строки), которые расходятся навстречу друг другу, когда раздел открывается, так что стрелка переворачивается из ⌄ в ⌃ и поднимается на 2 за 0,3s (`cubic-bezier(0.645, 0.045, 0.355, 1)`); при уменьшенном движении она переключается мгновенно. Шеврон у Dropdown такой же. Крылья переворачиваются только снизу вверх, поэтому шеврон перед заголовком теперь тоже ⌄ и ⌃ (раньше был › и ⌄, четверть оборота).\n\n**Раздел сворачивается за те же 0,3s**, поэтому его пункты и шеврон заканчивают движение одновременно; при уменьшенном движении и то и другое переключается мгновенно. При 0,2s список останавливался, пока стрелка ещё поворачивалась. Всё остальное, что раскрывается под крыльями, берёт те же 0,3s.\n\nПод указателем пункт получает `row-hover`, а при нажатии — `row-pressed`, на ступень сильнее: это роли, которые каждая тема задаёт так, чтобы они были видны на панели, где лежат строки. Paper и Newsprint берут цвет текста на 6% и 12%, Dopamine — свой персиковый и более глубокий, Outworld — свой акцентный на 8% и 14%; остальные темы, как и раньше, — свой `surface-hover`. Пункт текущей страницы тоже откликается: 8% цвета текста поверх его accent-soft, так что указатель виден на каждом пункте, включая текущий."
+      },
+      "zh": {
+        "title": "导航",
+        "text": "分区通过箭头展开和收起（标题不是链接时，也可以点击整个标题）。箭头位于标题之前，因此它始终紧挨着所属的文字（放大页面的人更容易找到），而且所有标题都能对齐：分区收起时为 ⌄，展开时为 ⌃。展开的分区沿着各项有一条极细的引导线，当前页面的竖条就落在这条线上；页面也会自动展开它所在的分区。\n\n**作为链接的分区名称一次只做一件事**。它会打开自己的页面，并随之展开它的分区，让里面的页面都能看到。在该页面正在显示时再按一次，已经没有别的地方可去，所以它会折叠分区，下一次按下时再展开，与箭头的行为一样。箭头则始终只负责折叠和展开。这样，从未发现箭头的读者仍然可以通过名称展开和收起分区，而按下名称也绝不会把他们刚刚要求打开的分区关上。`chevron=\"end\"` 则把箭头放在标题之后，并且没有引导线。\n\n**箭头就是“翼形”**，即 Ant Design 的子菜单箭头：两根短条（6 × 1.5，采用该行的颜色）在分区展开时彼此交错摆动，使箭头从 ⌄ 翻转为 ⌃ 并上升 2，用时 0.3s（`cubic-bezier(0.645, 0.045, 0.355, 1)`）；在减少动态效果时，它会直接切换。Dropdown 的箭头与此相同。翼形只会从向下翻转为向上，所以标题之前的箭头现在也是 ⌄ 和 ⌃（以前是 › 和 ⌄，转四分之一圈）。\n\n**分区也在同样的 0.3s 内折叠**，因此它的各项和箭头同时完成；在减少动态效果时，两者都直接切换。用 0.2s 时，箭头还在转，列表就已经停了。其他在翼形下方折叠展开的内容，也都采用同样的 0.3s。\n\n指针悬停时，项采用 `row-hover`，按下时采用更深一级的 `row-pressed`：这些是每个主题各自设定的角色，使它们在行所在的面板上能够显现。Paper 和 Newsprint 采用文字颜色的 6% 和 12%，Dopamine 采用它的桃色和更深的桃色，Outworld 采用它的强调色的 8% 和 14%；其他主题和以前一样，采用各自的 `surface-hover`。当前页面的项同样有反馈：在它的 accent-soft 之上叠加文字颜色的 8%，因此每一项都会显示指针所在，当前项也不例外。"
+      },
+      "pt": {
+        "title": "Navegação",
+        "text": "As seções abrem e fecham com o chevron (ou com o título inteiro, quando ele não é um link). O chevron fica antes do título, de modo que permanece ao lado das palavras a que pertence (mais fácil de achar para quem amplia a página) e todos os títulos ficam alinhados: ⌄ enquanto a seção está fechada, ⌃ enquanto está aberta. Uma seção aberta tem uma linha-guia finíssima ao longo dos itens, e a barra da página atual fica sobre ela; a página também abre a própria seção sozinha.\n\n**O nome de uma seção que é um link faz uma coisa de cada vez.** Ele abre a sua página, e a seção junto com ela, para que as páginas de dentro fiquem à vista. Pressionado de novo enquanto essa página está sendo mostrada, não há mais para onde ir, então ele recolhe a seção, e a expande no toque seguinte, como faz o chevron. O chevron só recolhe e expande, sempre. Assim, um leitor que nunca encontra o chevron ainda consegue abrir e fechar uma seção pelo nome, e pressionar um nome nunca fecha uma seção que a pessoa acabou de pedir. `chevron=\"end\"` coloca o chevron depois do título, sem linha-guia.\n\n**O chevron são as asas**, a seta de submenu do Ant Design: duas barras curtas (6 × 1,5, na cor da linha) que passam uma pela outra quando uma seção abre, de modo que a seta vira de ⌄ para ⌃ e sobe 2, em 0,3s (`cubic-bezier(0.645, 0.045, 0.355, 1)`); com movimento reduzido, ela muda de uma vez. O chevron do Dropdown é o mesmo. As asas só viram de baixo para cima, então um chevron antes do título agora também é ⌄ e ⌃ (era › e ⌄, um quarto de volta).\n\n**A seção se recolhe nos mesmos 0,3s**, de modo que os itens e o chevron terminam juntos; com movimento reduzido, os dois mudam de uma vez. A 0,2s, a lista parava enquanto a seta ainda girava. Qualquer outra coisa que se abra sob as asas usa os mesmos 0,3s.\n\nSob o ponteiro, um item usa `row-hover` e, pressionado, `row-pressed`, um passo a mais: papéis que cada tema define para que apareçam no painel em que as linhas estão. Paper e Newsprint usam a cor do texto a 6% e 12%, Dopamine o seu pêssego e um mais profundo, Outworld a sua cor de destaque a 8% e 14%; os outros temas, o seu `surface-hover`, como antes. O item da página atual também responde: 8% da cor do texto sobre o seu accent-soft, de modo que todos os itens mostram o ponteiro, inclusive o atual."
+      }
+    },
+    "Medium Rows": {
+      "en": "`size=\"medium\"`: rows 40 tall with 16px words and 12 corners, a medium Button's height, for a menu of a few places (an app's Notes, Reminders, Archive). The default, `small`, is 28 with 14px words, for a desk sidebar with many links. Either way the rows stay 4 apart and that 4 stays dead.\n\n**On a touch screen every row is at least 40 tall**, whatever the size: 28 is small for a finger (Apple asks 44). A small row grows to 40 (a 24 line, 8 above and below) and keeps its words and corners, so a Dropdown's rows still sit inside its popup's corners; the rows grow rather than reach past themselves, so the dead 4 between them stays. Section labels in a menu of actions keep their size: they are not tapped.\n\nThe sizes are design data, in `@nurvus/ui/metrics/menu.json`, so an app that is not on the web (React Native) draws the same rows.",
+      "ja": {
+        "title": "medium の行",
+        "text": "`size=\"medium\"` は、高さ 40、文字 16px、角の丸み 12 の行で、medium の Button と同じ高さです。行き先が少ないメニュー（アプリの Notes、Reminders、Archive）に向いています。既定の `small` は高さ 28、文字 14px で、リンクの多いデスクトップのサイドバー向けです。どちらの場合も行の間隔は 4 のままで、その 4 は反応しない領域のままです。\n\n**タッチ画面では、どの行も高さが 40 以上になります**。サイズにかかわらずです。28 は指には小さすぎます（Apple は 44 を求めています）。small の行は 40 まで広がり（24 の行に上下 8 ずつ）、文字と角の丸みはそのままなので、Dropdown の行はポップアップの角の内側に収まったままです。行は自分の外側にはみ出すのではなく自分自身が大きくなるので、行の間の反応しない 4 は残ります。アクションのメニューのセクションラベルはサイズを保ちます。タップされるものではないからです。\n\nサイズはデザインデータとして `@nurvus/ui/metrics/menu.json` にあるので、Web 以外のアプリ（React Native）でも同じ行を描けます。"
+      },
+      "tr": {
+        "title": "Medium Satırlar",
+        "text": "`size=\"medium\"`: 40 yüksekliğinde, 16px yazılı ve köşeleri 12 olan satırlar; medium bir Button'ın yüksekliği, birkaç yerden oluşan bir menü için (bir uygulamanın Notes, Reminders, Archive'ı). Varsayılan olan `small`, 14px yazıyla 28'dir; çok bağlantılı bir masaüstü kenar çubuğu içindir. İki durumda da satırlar arasında 4 kalır ve o 4 ölü kalır.\n\n**Dokunmatik ekranda her satır en az 40 yüksekliğindedir**, boyut ne olursa olsun: 28 bir parmak için küçüktür (Apple 44 ister). Small bir satır 40'a büyür (24'lük bir satır, üstte ve altta 8) ve yazısını ve köşelerini korur; böylece bir Dropdown'ın satırları yine açılır penceresinin köşelerinin içinde durur. Satırlar kendilerinin dışına uzanmak yerine büyür, böylece aralarındaki ölü 4 kalır. Bir eylemler menüsündeki bölüm etiketleri boyutunu korur: onlara dokunulmaz.\n\nBoyutlar tasarım verisidir, `@nurvus/ui/metrics/menu.json` içinde; böylece web'de olmayan bir uygulama (React Native) aynı satırları çizer."
+      },
+      "ru": {
+        "title": "Строки medium",
+        "text": "`size=\"medium\"`: строки высотой 40 с текстом 16px и скруглением 12, высота Button размера medium, для меню из нескольких мест (Notes, Reminders, Archive в приложении). Размер по умолчанию, `small`, — 28 с текстом 14px, для боковой панели на компьютере со множеством ссылок. В обоих случаях строки остаются в 4 друг от друга, и эти 4 остаются нечувствительными.\n\n**На сенсорном экране каждая строка не ниже 40**, каким бы ни был размер: 28 мало для пальца (Apple просит 44). Строка small вырастает до 40 (строка текста 24, по 8 сверху и снизу) и сохраняет свой текст и скругление, поэтому строки Dropdown по-прежнему помещаются внутри скруглений его всплывающего окна; строки именно растут, а не выходят за собственные пределы, так что нечувствительные 4 между ними остаются. Подписи разделов в меню действий сохраняют свой размер: по ним не нажимают.\n\nРазмеры — это данные дизайна в `@nurvus/ui/metrics/menu.json`, поэтому приложение, которое работает не в вебе (React Native), рисует такие же строки."
+      },
+      "zh": {
+        "title": "medium 行",
+        "text": "`size=\"medium\"`：行高 40，文字 16px，圆角 12，与 medium 的 Button 等高，适用于只有几个去处的菜单（应用的 Notes、Reminders、Archive）。默认的 `small` 高 28，文字 14px，适用于链接很多的桌面端侧边栏。无论哪种，行与行之间都保持 4 的间隔，而且这 4 始终不响应点击。\n\n**在触摸屏上，每一行至少高 40**，无论是哪种尺寸：28 对手指来说太小（Apple 要求 44）。small 行会增高到 40（24 的行高，上下各 8），并保留它的文字和圆角，因此 Dropdown 的行仍然位于其弹出层的圆角之内；行是自身增高，而不是把点击区域伸到自身之外，所以行与行之间不响应点击的 4 得以保留。操作菜单中的分区标签保持原有尺寸：它们不会被点按。\n\n这些尺寸是设计数据，位于 `@nurvus/ui/metrics/menu.json` 中，因此不在 Web 上的应用（React Native）也能绘制同样的行。"
+      },
+      "pt": {
+        "title": "Linhas Medium",
+        "text": "`size=\"medium\"`: linhas com 40 de altura, texto de 16px e cantos de 12, a altura de um Button medium, para um menu de poucos lugares (Notes, Reminders, Archive de um aplicativo). O padrão, `small`, tem 28 com texto de 14px, para uma barra lateral de computador com muitos links. Nos dois casos as linhas ficam a 4 uma da outra, e esses 4 continuam mortos.\n\n**Em uma tela sensível ao toque, toda linha tem pelo menos 40 de altura**, seja qual for o tamanho: 28 é pouco para um dedo (a Apple pede 44). Uma linha small cresce para 40 (uma linha de texto de 24, 8 acima e abaixo) e mantém o texto e os cantos, de modo que as linhas de um Dropdown continuam dentro dos cantos do popup dele; as linhas crescem em vez de se estenderem para além de si mesmas, então os 4 mortos entre elas permanecem. Os rótulos de seção em um menu de ações mantêm o tamanho: não são tocados.\n\nOs tamanhos são dados de design, em `@nurvus/ui/metrics/menu.json`, de modo que um aplicativo que não está na web (React Native) desenha as mesmas linhas."
+      }
+    },
+    "An App's Side Menu": {
+      "en": "A section with no `title` draws no heading, and its items always show: an app's places at the top (Notes, Reminders, Archive, Trash). `collapsible: false` keeps a titled section open, its title a label with no chevron (\"Labels\"). Either way there is no chevron, so no guide line: the items start where a heading's words do. Items in navigation take an `icon` too, 16 and muted, 8 from the words.",
+      "ja": {
+        "title": "アプリのサイドメニュー",
+        "text": "`title` のないセクションは見出しを描かず、項目は常に表示されます。アプリの行き先を上部に並べる場合に使います（Notes、Reminders、Archive、Trash）。`collapsible: false` は、タイトルのあるセクションを開いたままにし、タイトルはシェブロンのないラベルになります（「Labels」）。どちらの場合もシェブロンがないので、ガイド線もありません。項目は見出しの文字が始まる位置から始まります。ナビゲーションの項目にも `icon` を指定できます。大きさは 16、控えめな色で、文字から 8 離れています。"
+      },
+      "tr": {
+        "title": "Bir Uygulamanın Yan Menüsü",
+        "text": "`title` değeri olmayan bir bölüm başlık çizmez ve öğeleri her zaman görünür: bir uygulamanın en üstteki yerleri (Notes, Reminders, Archive, Trash). `collapsible: false` başlıklı bir bölümü açık tutar; başlığı oksuz bir etiket olur (\"Labels\"). İki durumda da ok yoktur, dolayısıyla kılavuz çizgi de yoktur: öğeler, bir başlığın sözcüklerinin başladığı yerden başlar. Gezinmedeki öğeler de bir `icon` alır: 16 boyutunda, soluk, sözcüklerden 8 uzakta."
+      },
+      "ru": {
+        "title": "Боковое меню приложения",
+        "text": "Раздел без `title` не рисует заголовок, и его пункты видны всегда: места приложения в самом верху (Notes, Reminders, Archive, Trash). `collapsible: false` держит раздел с заголовком открытым, а его заголовок становится подписью без шеврона («Labels»). В обоих случаях шеврона нет, а значит, нет и направляющей линии: пункты начинаются там же, где слова заголовка. Пункты навигации тоже принимают `icon`: размером 16, приглушённый, в 8 от слов."
+      },
+      "zh": {
+        "title": "应用的侧边菜单",
+        "text": "没有 `title` 的分区不绘制标题，它的各项始终显示：例如位于顶部的应用各个去处（Notes、Reminders、Archive、Trash）。`collapsible: false` 让带标题的分区保持展开，它的标题是一个没有箭头的标签（“Labels”）。这两种情况下都没有箭头，因此也没有引导线：各项从标题文字开始的位置起排。导航中的项也可以带 `icon`，大小为 16，颜色弱化，与文字相距 8。"
+      },
+      "pt": {
+        "title": "O Menu Lateral de um Aplicativo",
+        "text": "Uma seção sem `title` não desenha título, e os itens dela sempre aparecem: os lugares de um aplicativo no topo (Notes, Reminders, Archive, Trash). `collapsible: false` mantém aberta uma seção com título, e o título vira um rótulo sem chevron (\"Labels\"). Nos dois casos não há chevron, portanto não há linha-guia: os itens começam onde começam as palavras de um título. Os itens da navegação também aceitam um `icon`, de 16 e suave, a 8 das palavras."
+      }
+    },
+    "The Current Page: a Bar or an Outline": {
+      "en": "`currentStyle` says how the current page's row is marked. `'bar'`, the default: its tint and a small accent bar beside it. `'outline'`: its tint and a thin accent edge round it, no bar, for an app whose own buttons and fields are outlined (WordMe.sh's side menu). Either way the words go from grey to the text's color and screen readers hear \"current page\"; only the mark changes.",
+      "ja": {
+        "title": "現在のページ: バーかアウトラインか",
+        "text": "`currentStyle` は、現在のページの行にどう印を付けるかを決めます。既定の `'bar'` は、淡い色合いと、横に置かれた小さなアクセントカラーのバーです。`'outline'` は、淡い色合いと、周りを囲む細いアクセントカラーの縁で、バーはありません。ボタンやフィールドがアウトラインで描かれているアプリ向けです（WordMe.sh のサイドメニュー）。どちらの場合も文字はグレーから文字色に変わり、スクリーンリーダーには「current page」と聞こえます。変わるのは印だけです。"
+      },
+      "tr": {
+        "title": "Geçerli Sayfa: Çubuk ya da Dış Çizgi",
+        "text": "`currentStyle` geçerli sayfanın satırının nasıl işaretlendiğini söyler. Varsayılan olan `'bar'`: soluk tonu ve yanında küçük bir vurgu çubuğu. `'outline'`: soluk tonu ve çevresinde ince bir vurgu kenarı, çubuk yok; kendi düğmeleri ve alanları dış çizgili olan bir uygulama için (WordMe.sh'in yan menüsü). İki durumda da sözcükler griden yazı rengine geçer ve ekran okuyucular \"current page\" duyar; yalnızca işaret değişir."
+      },
+      "ru": {
+        "title": "Текущая страница: полоска или контур",
+        "text": "`currentStyle` задаёт, как отмечена строка текущей страницы. `'bar'`, по умолчанию: её оттенок и небольшая акцентная полоска рядом. `'outline'`: её оттенок и тонкий акцентный край вокруг, без полоски — для приложения, у которого собственные кнопки и поля нарисованы контуром (боковое меню WordMe.sh). В обоих случаях слова меняют цвет с серого на цвет текста, а программы чтения с экрана произносят «current page»; меняется только отметка."
+      },
+      "zh": {
+        "title": "当前页面：竖条或描边",
+        "text": "`currentStyle` 决定当前页面所在的行如何标记。默认的 `'bar'`：它的浅色底，加上旁边一根小小的强调色竖条。`'outline'`：它的浅色底，加上环绕它的一圈细细的强调色边缘，没有竖条，适用于自身按钮和字段都采用描边样式的应用（WordMe.sh 的侧边菜单）。无论哪种，文字都会从灰色变为文字颜色，屏幕阅读器会读出“current page”；改变的只是标记。"
+      },
+      "pt": {
+        "title": "A Página Atual: uma Barra ou um Contorno",
+        "text": "`currentStyle` diz como a linha da página atual é marcada. `'bar'`, o padrão: o matiz dela e uma pequena barra de destaque ao lado. `'outline'`: o matiz dela e uma borda fina de destaque ao redor, sem barra, para um aplicativo cujos próprios botões e campos são contornados (o menu lateral do WordMe.sh). Nos dois casos as palavras passam do cinza para a cor do texto e os leitores de tela ouvem \"current page\"; só a marca muda."
+      }
+    },
+    "Nested Groups": {
+      "en": "Any item can have its own `items`, as deep as you like (Tree's shape): it becomes a group that opens and closes like a section, its chevron between the guide line and the words, its title lined up with the items around it, and its own guide line under it. With an `href` its title is a link too. → opens a group and ← closes it, or goes up to the one it is in. The current page opens every group it is in; `defaultOpen` and `onToggle` use the group's `id` (or its section's id and its label: \"components-forms\").",
+      "ja": {
+        "title": "入れ子のグループ",
+        "text": "どの項目も自分の `items` を持つことができ、好きなだけ深くできます（Tree と同じ形です）。その項目はセクションと同じように開閉するグループになり、シェブロンはガイド線と文字の間に置かれ、タイトルは周りの項目とそろい、その下にはグループ自身のガイド線が引かれます。`href` があれば、タイトルはリンクにもなります。→ でグループを開き、← で閉じるか、それを含むグループに上がります。現在のページは、自分が入っているすべてのグループを開きます。`defaultOpen` と `onToggle` はグループの `id` を使います（または、セクションの id とグループのラベルをつなげたもの: 「components-forms」）。"
+      },
+      "tr": {
+        "title": "İç İçe Gruplar",
+        "text": "Her öğenin kendi `items` değeri olabilir, istediğiniz kadar derin (Tree'nin biçimi): öğe, bir bölüm gibi açılıp kapanan bir grup olur; oku kılavuz çizgi ile sözcükler arasında, başlığı çevresindeki öğelerle hizalı, altında da kendi kılavuz çizgisi vardır. Bir `href` ile başlığı aynı zamanda bir bağlantıdır. → bir grubu açar, ← ise kapatır ya da içinde olduğu gruba çıkar. Geçerli sayfa, içinde olduğu her grubu açar; `defaultOpen` ve `onToggle` grubun `id` değerini kullanır (ya da bölümünün id'si ile kendi etiketini: \"components-forms\")."
+      },
+      "ru": {
+        "title": "Вложенные группы",
+        "text": "У любого пункта могут быть свои `items`, на любую глубину (как устроен Tree): он становится группой, которая открывается и закрывается, как раздел; её шеврон стоит между направляющей линией и словами, заголовок выровнен с соседними пунктами, а под ней идёт её собственная направляющая линия. С `href` её заголовок ещё и ссылка. → открывает группу, а ← закрывает её или поднимается к той, в которую она вложена. Текущая страница открывает каждую группу, в которой находится; `defaultOpen` и `onToggle` используют `id` группы (или id её раздела и её подпись: «components-forms»)."
+      },
+      "zh": {
+        "title": "嵌套分组",
+        "text": "任何项都可以有自己的 `items`，深度不限（与 Tree 的结构相同）：它会成为一个像分区一样展开和收起的分组，箭头位于引导线和文字之间，标题与周围的项对齐，下方有它自己的引导线。带 `href` 时，它的标题同时也是一个链接。→ 展开分组，← 收起分组，或上移到它所在的分组。当前页面会展开它所在的每一个分组；`defaultOpen` 和 `onToggle` 使用分组的 `id`（或者它所在分区的 id 加上它的标签：“components-forms”）。"
+      },
+      "pt": {
+        "title": "Grupos Aninhados",
+        "text": "Qualquer item pode ter os seus próprios `items`, com a profundidade que você quiser (o formato do Tree): ele vira um grupo que abre e fecha como uma seção, com o chevron entre a linha-guia e as palavras, o título alinhado com os itens em volta e a sua própria linha-guia embaixo. Com um `href`, o título também é um link. → abre um grupo e ← o fecha, ou sobe para o grupo em que ele está. A página atual abre todos os grupos em que está; `defaultOpen` e `onToggle` usam o `id` do grupo (ou o id da seção e o rótulo dele: \"components-forms\")."
+      }
+    },
+    "Some Sections Closed": {
+      "en": "Start with some sections closed: `defaultOpen` takes a map of section ids (the title as a slug, or the section's own `id`).",
+      "ja": {
+        "title": "一部のセクションを閉じておく",
+        "text": "一部のセクションを閉じた状態で始めるには、`defaultOpen` にセクション id のマップを渡します（id はタイトルをスラッグにしたもの、またはセクション自身の `id` です）。"
+      },
+      "tr": {
+        "title": "Bazı Bölümler Kapalı",
+        "text": "Bazı bölümler kapalı olarak başlayın: `defaultOpen` bölüm id'lerinden oluşan bir eşleme alır (slug olarak başlık ya da bölümün kendi `id` değeri)."
+      },
+      "ru": {
+        "title": "Часть разделов закрыта",
+        "text": "Начните с того, что часть разделов закрыта: `defaultOpen` принимает карту идентификаторов разделов (заголовок в виде слага или собственный `id` раздела)."
+      },
+      "zh": {
+        "title": "部分分区收起",
+        "text": "一开始就让部分分区收起：`defaultOpen` 接受一个以分区 id 为键的映射（id 是标题的 slug 形式，或分区自己的 `id`）。"
+      },
+      "pt": {
+        "title": "Algumas Seções Fechadas",
+        "text": "Comece com algumas seções fechadas: `defaultOpen` recebe um mapa de ids de seção (o título como slug, ou o `id` da própria seção)."
+      }
+    },
+    "Actions": {
+      "en": "Items with `onSelect` and no `href`: a menu of commands. Tab reaches it once (the item you were last on), then ↑ ↓ move and typing a letter jumps to the next item that starts with it. A disabled item stays in the list, so people still find it, but does nothing.\n\n**A Menu has no popup of its own:** it is a list, drawn where it is put, so it has nothing to keep inside the window. Opened from a button it is a [Dropdown](#/Components/Dropdown), whose popup holds this Menu and stays inside the window by itself: it shifts along a side it would pass and opens above its button where under it has no room (Dropdown › Collisions).",
+      "ja": {
+        "title": "アクション",
+        "text": "`onSelect` があって `href` のない項目は、コマンドのメニューになります。Tab で一度だけそこに移動し（最後にいた項目に入ります）、その後は ↑ ↓ で移動し、文字を入力するとその文字で始まる次の項目にジャンプします。無効な項目はリストに残るので見つけられますが、何も行いません。\n\n**Menu は自分のポップアップを持ちません**。Menu はリストであり、置かれた場所に描かれるので、ウィンドウの内側に収めるべきものがありません。ボタンから開く場合は [Dropdown](#/Components/Dropdown) になります。そのポップアップがこの Menu を収め、自分でウィンドウの内側に収まります。はみ出しそうな辺に沿ってずれ、ボタンの下に余地がないときはボタンの上に開きます（Dropdown › 衝突）。"
+      },
+      "tr": {
+        "title": "Eylemler",
+        "text": "`onSelect` değeri olan ve `href` değeri olmayan öğeler: bir komut menüsü. Tab ona bir kez ulaşır (en son üzerinde olduğunuz öğeye), sonra ↑ ↓ hareket ettirir, bir harf yazmak da o harfle başlayan bir sonraki öğeye atlar. Devre dışı bir öğe listede kalır, böylece insanlar onu yine bulur, ama hiçbir şey yapmaz.\n\n**Bir Menu'nün kendi açılır penceresi yoktur:** o bir listedir, konulduğu yerde çizilir, dolayısıyla pencerenin içinde tutacağı bir şeyi yoktur. Bir düğmeden açıldığında bir [Dropdown](#/Components/Dropdown) olur; onun açılır penceresi bu Menu'yü taşır ve kendiliğinden pencerenin içinde kalır: aşacağı kenar boyunca kayar ve altında yer olmadığında düğmesinin üstünde açılır (Dropdown › Çakışmalar)."
+      },
+      "ru": {
+        "title": "Действия",
+        "text": "Пункты с `onSelect` и без `href`: меню команд. Tab попадает в него один раз (на пункт, где вы были в последний раз), затем ↑ ↓ перемещают, а ввод буквы переходит к следующему пункту, который с неё начинается. Отключённый пункт остаётся в списке, чтобы его по-прежнему можно было найти, но ничего не делает.\n\n**У Menu нет собственного всплывающего окна:** это список, который рисуется там, куда его поместили, поэтому ему нечего удерживать внутри окна. Открытое из кнопки, это уже [Dropdown](#/Components/Dropdown): его всплывающее окно содержит этот Menu и само остаётся внутри окна — сдвигается вдоль стороны, за которую вышло бы, и открывается над своей кнопкой, если под ней нет места (Dropdown › Столкновения)."
+      },
+      "zh": {
+        "title": "操作",
+        "text": "带 `onSelect` 而没有 `href` 的项：一个命令菜单。Tab 只到达它一次（落在你上次所在的项上），然后 ↑ ↓ 移动，输入一个字母会跳到下一个以它开头的项。被禁用的项仍留在列表中，人们依然能找到它，但它不执行任何操作。\n\n**Menu 没有自己的弹出层**：它是一个列表，放在哪里就画在哪里，因此没有什么需要留在窗口内。从按钮打开时，它就是一个 [Dropdown](#/Components/Dropdown)，由 Dropdown 的弹出层容纳这个 Menu，并自行留在窗口内：它会沿着将要越过的那一侧平移，按钮下方没有空间时则在按钮上方打开（Dropdown › 碰撞）。"
+      },
+      "pt": {
+        "title": "Ações",
+        "text": "Itens com `onSelect` e sem `href`: um menu de comandos. Tab chega a ele uma vez (no item em que você esteve por último), depois ↑ ↓ movem e digitar uma letra salta para o próximo item que começa com ela. Um item desativado continua na lista, para que as pessoas ainda o encontrem, mas não faz nada.\n\n**Um Menu não tem popup próprio:** ele é uma lista, desenhada onde é colocada, então não tem nada a manter dentro da janela. Aberto a partir de um botão, ele é um [Dropdown](#/Components/Dropdown), cujo popup contém este Menu e fica dentro da janela sozinho: ele se desloca ao longo de um lado que ultrapassaria e abre acima do botão quando não há espaço abaixo dele (Dropdown › Colisões)."
+      }
+    },
+    "Account Menu": {
+      "en": "Your account's menu, as FieldRun opens it from your photo. Each row has an `icon` at its start: 16, in the muted text colour so the words lead, 8 from them. A section's `title` labels its group (\"Appearance\"): where its rows have icons, in its own words and in line with the rows' words past them (without icons it stays in capitals, or it would read as one more row), and screen readers hear the group by that name. The choices take `checked`: each is a radio item, and the one in use has the check at its end and its words in medium. A section's `divider` draws the hairline above it. Here it is drawn open, as it is under the photo; to open it from a button, give a [Dropdown](#/Components/Dropdown) the same sections.",
+      "ja": {
+        "title": "アカウントメニュー",
+        "text": "あなたのアカウントのメニューで、FieldRun が写真から開くものと同じです。各行の先頭には `icon` があります。大きさは 16 で、文字が主役になるよう控えめな文字色で描かれ、文字から 8 離れています。セクションの `title` は、そのグループのラベルになります（「Appearance」）。行にアイコンがある場合は、書かれたとおりの表記で、アイコンの先にある行の文字と位置をそろえて表示され（アイコンがない場合は大文字のままです。そうしないと、もう 1 つの行のように読めてしまいます）、スクリーンリーダーにはグループがその名前で伝わります。選択肢には `checked` を指定します。それぞれがラジオ項目になり、使用中のものは末尾にチェックが付き、文字がミディアムの太さになります。セクションの `divider` は、その上に極細の線を引きます。ここでは、写真の下で開いたときと同じように、開いた状態で描いています。ボタンから開くには、同じセクションを [Dropdown](#/Components/Dropdown) に渡してください。"
+      },
+      "tr": {
+        "title": "Hesap Menüsü",
+        "text": "Hesabınızın menüsü, FieldRun'ın fotoğrafınızdan açtığı biçimiyle. Her satırın başında bir `icon` vardır: 16 boyutunda, sözcükler öne çıksın diye soluk yazı renginde, onlardan 8 uzakta. Bir bölümün `title` değeri grubunu etiketler (\"Appearance\"): satırlarında simge varsa, yazıldığı biçimiyle ve simgelerin ötesindeki satır sözcükleriyle aynı hizada (simgeler olmadığında büyük harflerle kalır, yoksa bir satır daha gibi okunurdu); ekran okuyucular da grubu o adla duyar. Seçenekler `checked` alır: her biri bir radyo öğesidir; kullanımda olanın sonunda onay işareti vardır ve sözcükleri medium kalınlıktadır. Bir bölümün `divider` değeri, üstüne kıl inceliğinde çizgiyi çizer. Burada, fotoğrafın altında olduğu gibi açık çizilmiştir; onu bir düğmeden açmak için aynı bölümleri bir [Dropdown](#/Components/Dropdown) bileşenine verin."
+      },
+      "ru": {
+        "title": "Меню аккаунта",
+        "text": "Меню вашего аккаунта — таким FieldRun открывает его из вашей фотографии. В начале каждой строки стоит `icon`: размером 16, приглушённого цвета текста, чтобы главными были слова, в 8 от них. `title` раздела подписывает его группу («Appearance»): там, где у строк есть значки, — в том виде, как написан, и на одной линии со словами строк за значками (без значков он остаётся прописными буквами, иначе читался бы как ещё одна строка), а программы чтения с экрана называют группу этим именем. Варианты принимают `checked`: каждый — радиопункт, а у используемого в конце стоит галочка, и его слова набраны начертанием medium. `divider` раздела рисует над ним волосяную линию. Здесь меню нарисовано открытым, как оно выглядит под фотографией; чтобы открывать его из кнопки, передайте те же разделы в [Dropdown](#/Components/Dropdown)."
+      },
+      "zh": {
+        "title": "账户菜单",
+        "text": "你的账户的菜单，与 FieldRun 从你的头像照片打开的一样。每一行的开头有一个 `icon`：大小为 16，采用弱化的文字颜色，让文字成为主角，与文字相距 8。分区的 `title` 是该组的标签（“Appearance”）：当它的行带图标时，标签按原样书写，并与图标之后的行文字对齐（没有图标时它保持全大写，否则读起来会像又一行），屏幕阅读器会用这个名称读出该组。选项带 `checked`：每一个都是单选项，正在使用的那一项末尾有一个勾，文字为 medium 字重。分区的 `divider` 会在它上方画一条极细的线。这里它是展开绘制的，就像它在头像照片下方的样子；要从按钮打开它，请把同样的分区交给 [Dropdown](#/Components/Dropdown)。"
+      },
+      "pt": {
+        "title": "Menu da Conta",
+        "text": "O menu da sua conta, como o FieldRun o abre a partir da sua foto. Cada linha tem um `icon` no início: de 16, na cor de texto suave para que as palavras conduzam, a 8 delas. O `title` de uma seção rotula o grupo dela (\"Appearance\"): onde as linhas têm ícones, com as palavras como foram escritas e alinhado com as palavras das linhas, depois dos ícones (sem ícones ele fica em maiúsculas, ou seria lido como mais uma linha), e os leitores de tela ouvem o grupo por esse nome. As opções recebem `checked`: cada uma é um item de rádio, e a que está em uso tem a marca de seleção no fim e as palavras em peso medium. O `divider` de uma seção desenha a linha finíssima acima dela. Aqui ele está desenhado aberto, como fica sob a foto; para abri-lo a partir de um botão, passe as mesmas seções a um [Dropdown](#/Components/Dropdown)."
+      }
+    },
+    "A Tree": {
+      "en": "`kind=\"tree\"` makes rows to pick from, like a layers panel: nested `items`, the `activePath` of the picked row, `onClick(event, path)`, `itemRenderer` to draw a row, and `maxIndentDepth`. One Tab stop: ↑ ↓ move, → ← go in and out, Enter or Space picks.",
+      "ja": {
+        "title": "ツリー",
+        "text": "`kind=\"tree\"` は、レイヤーパネルのように、選ぶための行を作ります。入れ子の `items`、選ばれた行の `activePath`、`onClick(event, path)`、行を描く `itemRenderer`、そして `maxIndentDepth` を使います。Tab の停止位置は 1 つです。↑ ↓ で移動し、→ ← で中に入ったり外に出たりし、Enter または Space で選びます。"
+      },
+      "tr": {
+        "title": "Bir Ağaç",
+        "text": "`kind=\"tree\"`, bir katmanlar paneli gibi, içinden seçim yapılan satırlar oluşturur: iç içe `items`, seçilen satırın `activePath` değeri, `onClick(event, path)`, bir satırı çizmek için `itemRenderer` ve `maxIndentDepth`. Tek Tab durağı: ↑ ↓ hareket ettirir, → ← içeri girer ve dışarı çıkar, Enter ya da Space seçer."
+      },
+      "ru": {
+        "title": "Дерево",
+        "text": "`kind=\"tree\"` создаёт строки для выбора, как в панели слоёв: вложенные `items`, `activePath` выбранной строки, `onClick(event, path)`, `itemRenderer` для отрисовки строки и `maxIndentDepth`. Одна остановка Tab: ↑ ↓ перемещают, → ← входят и выходят, Enter или Space выбирает."
+      },
+      "zh": {
+        "title": "树",
+        "text": "`kind=\"tree\"` 生成可供选择的行，类似图层面板：嵌套的 `items`、所选行的 `activePath`、`onClick(event, path)`、用于绘制行的 `itemRenderer`，以及 `maxIndentDepth`。只有一个 Tab 停靠点：↑ ↓ 移动，→ ← 进入和退出，Enter 或 Space 选定。"
+      },
+      "pt": {
+        "title": "Uma Árvore",
+        "text": "`kind=\"tree\"` cria linhas para escolher, como um painel de camadas: `items` aninhados, o `activePath` da linha escolhida, `onClick(event, path)`, `itemRenderer` para desenhar uma linha e `maxIndentDepth`. Uma única parada de Tab: ↑ ↓ movem, → ← entram e saem, Enter ou Space escolhe."
+      }
+    },
+    "A Count on Each Row": {
+      "en": "`meta` puts a short word or number at a row's end, muted, its figures one width: how many notes a label holds. In navigation it is drawn as in actions (WordMe.sh's labels, each with its count of notes).\n\n`showMeta=\"hover\"` shows the counts only on the row under the pointer or with keyboard focus, so a long list of labels stays quiet. The count keeps its place while hidden, so the words never move, and screen readers hear it on every row (\"Groceries 12, link\"). Where nothing can point first, a touch screen and every phone (`@nurvus/native`), the counts always show. `always`, the default, shows them on every row.",
+      "ja": {
+        "title": "各行の件数",
+        "text": "`meta` は、行の末尾に短い言葉や数を控えめな色で置き、数字は等幅になります。たとえば、ラベルに入っているノートの数です。ナビゲーションでも、アクションのときと同じように描かれます（WordMe.sh のラベルには、それぞれノートの件数が付いています）。\n\n`showMeta=\"hover\"` は、ポインターの下にある行、またはキーボードフォーカスのある行でだけ件数を表示するので、ラベルの長いリストが落ち着いて見えます。件数は隠れている間も場所を保つので文字が動くことはなく、スクリーンリーダーにはすべての行で件数が伝わります（「Groceries 12, link」）。先にポインターを合わせることができない環境、つまりタッチ画面とすべてのスマートフォン（`@nurvus/native`）では、件数は常に表示されます。既定の `always` は、すべての行に件数を表示します。"
+      },
+      "tr": {
+        "title": "Her Satırda Bir Sayı",
+        "text": "`meta` bir satırın sonuna kısa bir sözcük ya da sayı koyar; soluktur, rakamları eş genişliktedir: bir etiketin kaç not içerdiği gibi. Gezinmede de eylemlerde olduğu gibi çizilir (WordMe.sh'in etiketleri, her biri not sayısıyla).\n\n`showMeta=\"hover\"` sayıları yalnızca işaretçinin altındaki ya da klavye odağındaki satırda gösterir, böylece uzun bir etiket listesi sakin kalır. Sayı gizliyken de yerini korur, yani sözcükler hiç kımıldamaz; ekran okuyucular da onu her satırda duyar (\"Groceries 12, link\"). Önce üzerine gelinemeyen yerlerde, yani dokunmatik ekranda ve her telefonda (`@nurvus/native`), sayılar her zaman görünür. Varsayılan olan `always` onları her satırda gösterir."
+      },
+      "ru": {
+        "title": "Счётчик в каждой строке",
+        "text": "`meta` ставит в конец строки короткое слово или число, приглушённое, с цифрами одной ширины: например, сколько заметок содержит метка. В навигации оно рисуется так же, как в действиях (метки WordMe.sh, каждая со своим числом заметок).\n\n`showMeta=\"hover\"` показывает счётчики только в строке под указателем или с фокусом клавиатуры, так что длинный список меток остаётся спокойным. Скрытый счётчик сохраняет своё место, поэтому слова никогда не сдвигаются, а программы чтения с экрана произносят его в каждой строке («Groceries 12, link»). Там, где навести указатель заранее нельзя, — на сенсорном экране и на любом телефоне (`@nurvus/native`) — счётчики видны всегда. `always`, значение по умолчанию, показывает их в каждой строке."
+      },
+      "zh": {
+        "title": "每行一个计数",
+        "text": "`meta` 在行尾放一个简短的词或数字，颜色弱化，数字等宽：例如一个标签下有多少条笔记。在导航中，它的绘制方式与在操作中相同（WordMe.sh 的标签，每个都带有笔记数）。\n\n`showMeta=\"hover\"` 只在指针悬停或拥有键盘焦点的行上显示计数，这样很长的标签列表也能保持安静。计数在隐藏时仍占据原位，因此文字绝不会移动，屏幕阅读器在每一行都会读出它（“Groceries 12, link”）。在无法先用指针指向的地方，即触摸屏和所有手机（`@nurvus/native`）上，计数始终显示。默认的 `always` 会在每一行都显示计数。"
+      },
+      "pt": {
+        "title": "Uma Contagem em Cada Linha",
+        "text": "`meta` coloca uma palavra curta ou um número no fim de uma linha, suave, com algarismos de largura única: quantas notas um rótulo contém. Na navegação ele é desenhado como nas ações (os rótulos do WordMe.sh, cada um com a sua contagem de notas).\n\n`showMeta=\"hover\"` mostra as contagens só na linha sob o ponteiro ou com o foco do teclado, de modo que uma lista longa de rótulos fica discreta. A contagem mantém o lugar enquanto está oculta, então as palavras nunca se movem, e os leitores de tela a ouvem em todas as linhas (\"Groceries 12, link\"). Onde nada pode apontar primeiro, em uma tela sensível ao toque e em todo celular (`@nurvus/native`), as contagens sempre aparecem. `always`, o padrão, as mostra em todas as linhas."
+      }
+    }
+  }
+}

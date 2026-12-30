@@ -21,7 +21,8 @@ fs.readFileSync(path.join(dir, `${name}.md`), 'utf8').replace(/^<!-- lede: .+? -
 });
 const source = ['tsx', 'jsx'].map((x) => path.join(dir, `${name}.${x}`)).find((f) => fs.existsSync(f));
 const doc = new RegExp(`/\\*\\*((?:(?!\\*/)[\\s\\S])*)\\*/\\s*(?:export default function ${name}\\b|(?:export )?(?:const|function) ${name}\\b)`).exec(fs.readFileSync(source, 'utf8'));
-const description = doc ? flat(doc[1].split('\n').map((l) => l.replace(/^\s*\* ?/, '')).join('\n').replace(/^@\w+.*$/gm, '')) : '';
+// Its own lines are kept (a list, a second paragraph): a translation keeps them too, so it is laid out the same.
+const description = doc ? doc[1].split('\n').map((l) => l.replace(/^\s*\* ?/, '')).join('\n').replace(/^@\w+.*$/gm, '').trim() : '';
 
 if (!wordsFile) { console.log(JSON.stringify({ ...(mdLede ? { lede: mdLede } : {}), description, sections }, null, 2)); process.exit(0); }
 

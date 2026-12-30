@@ -1,0 +1,165 @@
+{
+  "description": {
+    "en": "Where toasts show: put one on the page, once, at the end of the app.\nThen `toast.success('Saved')` or `toast.error('Could not save. Try again.')`\nfrom anywhere, no provider or prop needed. At the foot of the screen, each\nfor 3 seconds (longer words longer). Several at once: two stack, the newest\nat the front; a third piles them behind the newest, and a pointer, focus or\na press opens the pile. At most five. None leaves while a pointer or focus\nis on them. Screen readers hear each one's words (a status), and Dismiss\ncloses one. A toast can carry one action (`{ action: { label: 'Undo',\nonPress } }`): a button after the words, and it stays at least 8 seconds.\n\nFor work with no obvious place on the page: a save, a copy, a send. Not\nfor what is wrong with something typed: that goes under the field.\n\nOn a page with a bar pinned at its foot, `placement=\"top\"` shows them under\nthe page's top bar instead (`topOffset`: that bar's bottom edge), coming\nfrom above, the stack growing downward: a message never covers the page's\nmain action.",
+    "ja": {
+      "lede": "トーストが表示される場所です。ページに 1 つ、1 度だけ、アプリの最後に置きます。",
+      "rest": "あとはどこからでも `toast.success('Saved')` や `toast.error('Could not save. Try again.')` を呼ぶだけで、プロバイダーも prop も必要ありません。画面の下端に、それぞれ 3 秒間表示されます（言葉が長いほど長く）。複数が同時に出るとき、2 つは積み重なり、最新のものが手前に来ます。3 つ目が来ると最新のものの後ろに束ねられ、ポインター、フォーカス、または押す操作で束が開きます。最大 5 つです。ポインターやフォーカスが載っている間は、どれも消えません。スクリーンリーダーにはそれぞれの言葉が伝わり（ステータスとして）、Dismiss で 1 つを閉じられます。トーストにはアクションを 1 つ持たせられます（`{ action: { label: 'Undo', onPress } }`）。言葉の後ろにボタンが付き、少なくとも 8 秒間表示されます。\n\nページ上に決まった置き場所のない作業、つまり保存、コピー、送信のためのものです。入力内容の誤りには使いません。それはフィールドの下に表示します。\n\n下端にバーが固定されたページでは、`placement=\"top\"` にすると、代わりにページのトップバーの下に表示されます（`topOffset` はそのバーの下端）。上から現れ、スタックは下へ伸びます。メッセージがページの主要なアクションを覆うことはありません。"
+    },
+    "tr": {
+      "lede": "Toast'ların göründüğü yer: sayfaya bir tane, bir kez, uygulamanın sonuna koyun.",
+      "rest": "Sonra her yerden `toast.success('Saved')` ya da `toast.error('Could not save. Try again.')`; sağlayıcı ya da prop gerekmez. Ekranın alt kenarında, her biri 3 saniye (uzun sözler daha uzun). Aynı anda birkaç tane: ikisi üst üste dizilir, en yenisi önde; üçüncüsü onları en yeninin arkasında deste yapar ve bir işaretçi, odak ya da basış desteyi açar. En çok beş tane. Üzerlerinde işaretçi ya da odak varken hiçbiri gitmez. Ekran okuyucular her birinin sözlerini duyar (bir durum olarak) ve Dismiss birini kapatır. Bir toast tek bir eylem taşıyabilir (`{ action: { label: 'Undo', onPress } }`): sözlerden sonra bir düğme; o zaman en az 8 saniye kalır.\n\nSayfada belirgin bir yeri olmayan işler içindir: bir kaydetme, bir kopyalama, bir gönderme. Yazılan bir şeydeki yanlış için değildir: o, alanın altına gider.\n\nAlt kenarına bir çubuk sabitlenmiş bir sayfada `placement=\"top\"` onları bunun yerine sayfanın üst çubuğunun altında gösterir (`topOffset`: o çubuğun alt kenarı); yukarıdan gelirler ve dizi aşağı doğru büyür: bir ileti sayfanın ana eylemini asla örtmez."
+    },
+    "ru": {
+      "lede": "Место, где показываются тосты: поместите его на страницу один раз, в конце приложения.",
+      "rest": "Затем вызывайте `toast.success('Saved')` или `toast.error('Could not save. Try again.')` откуда угодно — ни провайдер, ни prop не нужны. Тосты появляются у нижнего края экрана, каждый на 3 секунды (длинный текст — дольше). Несколько сразу: два складываются в стопку, новейший впереди; третий собирает их в колоду за новейшим, а указатель, фокус или нажатие раскрывают её. Не больше пяти. Ни один не уходит, пока на них указатель или фокус. Программы чтения с экрана произносят слова каждого (как статус), а Dismiss закрывает один. Тост может нести одно действие (`{ action: { label: 'Undo', onPress } }`): кнопку после слов, и тогда он остаётся не меньше 8 секунд.\n\nДля работы, у которой нет очевидного места на странице: сохранение, копирование, отправка. Не для ошибок во введённом: они показываются под полем.\n\nНа странице с панелью, закреплённой у нижнего края, `placement=\"top\"` показывает их под верхней панелью страницы (`topOffset` — нижний край этой панели): они приходят сверху, а стопка растёт вниз, так что сообщение никогда не закрывает главное действие страницы."
+    },
+    "zh": {
+      "lede": "toast 显示的位置：在页面上放一个，只放一次，放在应用的末尾。",
+      "rest": "之后在任何地方调用 `toast.success('Saved')` 或 `toast.error('Could not save. Try again.')` 即可，不需要 provider 或 prop。它们显示在屏幕底部，每条 3 秒（文字越长时间越长）。同时出现多条时：两条会堆叠，最新的在最前面；第三条出现时，它们会在最新一条的后面叠成一摞，指针、焦点或按压会把这一摞展开。最多五条。指针或焦点在它们上面时，任何一条都不会离开。屏幕阅读器会读出每一条的文字（作为状态），Dismiss 可关闭其中一条。一条 toast 可以带一个操作（`{ action: { label: 'Undo', onPress } }`）：文字后面的一个按钮，这时它至少停留 8 秒。\n\n用于在页面上没有明显位置的工作：保存、复制、发送。不用于提示输入内容有误：那应该放在字段下方。\n\n在底部固定有栏的页面上，`placement=\"top\"` 会改为在页面顶栏下方显示它们（`topOffset`：该栏的下边缘），从上方进入，堆叠向下增长：消息绝不会盖住页面的主要操作。"
+    },
+    "pt": {
+      "lede": "Onde os toasts aparecem: coloque um na página, uma vez, no fim do app.",
+      "rest": "Depois, `toast.success('Saved')` ou `toast.error('Could not save. Try again.')` de qualquer lugar, sem provider nem prop. Na base da tela, cada um por 3 segundos (textos mais longos, mais tempo). Vários ao mesmo tempo: dois se empilham, o mais novo na frente; um terceiro os amontoa atrás do mais novo, e um ponteiro, o foco ou um toque abre o monte. No máximo cinco. Nenhum sai enquanto um ponteiro ou o foco está sobre eles. Os leitores de tela ouvem as palavras de cada um (um status), e Dismiss fecha um. Um toast pode levar uma ação (`{ action: { label: 'Undo', onPress } }`): um botão depois das palavras, e ele fica pelo menos 8 segundos.\n\nPara trabalho sem lugar óbvio na página: um salvamento, uma cópia, um envio. Não para o que está errado em algo digitado: isso vai abaixo do campo.\n\nEm uma página com uma barra fixada na base, `placement=\"top\"` os mostra abaixo da barra superior da página (`topOffset`: a borda inferior dessa barra), vindo de cima, com a pilha crescendo para baixo: uma mensagem nunca cobre a ação principal da página."
+    }
+  },
+  "sections": {
+    "At the Foot of the Screen": {
+      "en": "At the foot of the screen (or at the top, where a bar is pinned at the foot: below), for 3 seconds, or 0.4 s a word for eight words or more (`toastMsFor`); a pointer or focus on it keeps it there. Screen readers hear the words (a status); Dismiss closes it.",
+      "ja": {
+        "title": "画面の下端に",
+        "text": "画面の下端に（下端にバーが固定されている場合は上端に。後述）3 秒間、8 語以上なら 1 語につき 0.4 s 表示されます（`toastMsFor`）。ポインターやフォーカスが載っている間は、そのまま残ります。スクリーンリーダーには言葉が伝わり（ステータスとして）、Dismiss で閉じられます。"
+      },
+      "tr": {
+        "title": "Ekranın Alt Kenarında",
+        "text": "Ekranın alt kenarında (ya da alt kenara bir çubuk sabitlenmişse üstte: aşağıda), 3 saniye; sekiz ya da daha çok sözcükte sözcük başına 0,4 sn (`toastMsFor`); üzerindeki bir işaretçi ya da odak onu orada tutar. Ekran okuyucular sözleri duyar (bir durum olarak); Dismiss onu kapatır."
+      },
+      "ru": {
+        "title": "У нижнего края экрана",
+        "text": "У нижнего края экрана (или вверху, если у нижнего края закреплена панель: см. ниже), на 3 секунды или по 0,4 с на слово, если слов восемь или больше (`toastMsFor`); указатель или фокус на нём удерживают его. Программы чтения с экрана произносят слова (как статус); Dismiss закрывает его."
+      },
+      "zh": {
+        "title": "在屏幕底部",
+        "text": "在屏幕底部（底部固定有栏时则在顶部：见下文）显示 3 秒，八个词或更多时按每个词 0.4 s 计算（`toastMsFor`）；指针或焦点在它上面时，它会留在那里。屏幕阅读器会读出文字（作为状态）；Dismiss 可关闭它。"
+      },
+      "pt": {
+        "title": "Na Base da Tela",
+        "text": "Na base da tela (ou no topo, onde uma barra está fixada na base: abaixo), por 3 segundos, ou 0,4 s por palavra a partir de oito palavras (`toastMsFor`); um ponteiro ou o foco sobre ele o mantém ali. Os leitores de tela ouvem as palavras (um status); Dismiss o fecha."
+      }
+    },
+    "Several at Once": {
+      "en": "A second toast does not replace the first: they stack, 8 apart, the newest at the front (the foot, nearest where it came from). From three, they pile behind the newest: each one behind shows 8 of its top edge and is drawn 5% smaller, with its words hidden, so three quick saves never cover the page. A pointer on the pile, Tab to one of its Dismiss buttons, or a press opens it into the whole stack, and none leaves while it is open. Let go, and each takes the time it had left, never under 1.5 seconds, so the oldest goes first. At most five show (`TOAST_CAP`): a sixth sends the oldest away. Screen readers hear each one's words as it comes. The page's one `ToastHost`, in the example above, shows these.",
+      "ja": {
+        "title": "複数を同時に",
+        "text": "2 つ目のトーストは 1 つ目を置き換えません。8 の間隔で積み重なり、最新のものが手前（下端、つまり現れた場所に最も近い側）に来ます。3 つ以上になると、最新のものの後ろに束ねられます。後ろの各トーストは上端を 8 だけ見せ、5% 小さく描かれ、言葉は隠れるので、すばやく 3 回保存してもページが覆われることはありません。束にポインターを載せるか、Tab でいずれかの Dismiss ボタンに移動するか、押すと、束が開いてスタック全体になり、開いている間はどれも消えません。離すと、それぞれが残っていた時間（1.5 秒未満にはなりません）だけ表示されるので、最も古いものから消えます。表示されるのは最大 5 つです（`TOAST_CAP`）。6 つ目が来ると最も古いものが消えます。スクリーンリーダーには、それぞれの言葉が現れたときに伝わります。これらは、上の例にある、ページでただ 1 つの `ToastHost` が表示します。"
+      },
+      "tr": {
+        "title": "Aynı Anda Birkaç Tane",
+        "text": "İkinci bir toast ilkinin yerini almaz: 8 arayla üst üste dizilirler, en yenisi önde (alt kenarda, geldiği yere en yakın). Üçten başlayarak en yeninin arkasında deste olurlar: arkadaki her biri üst kenarının 8'ini gösterir ve %5 daha küçük çizilir, sözleri gizlenir; böylece art arda üç hızlı kaydetme sayfayı asla örtmez. Destenin üzerindeki bir işaretçi, Dismiss düğmelerinden birine Tab ile gelmek ya da bir basış onu bütün diziye açar ve açıkken hiçbiri gitmez. Bırakın; her biri kalan süresini alır, bu hiçbir zaman 1,5 saniyenin altında olmaz, böylece en eskisi önce gider. En çok beş tane görünür (`TOAST_CAP`): altıncısı en eskiyi gönderir. Ekran okuyucular her birinin sözlerini geldiği anda duyar. Bunları, yukarıdaki örnekte yer alan, sayfanın tek `ToastHost` bileşeni gösterir."
+      },
+      "ru": {
+        "title": "Несколько сразу",
+        "text": "Второй тост не заменяет первый: они складываются в стопку с шагом 8, новейший впереди (у нижнего края, ближе всего к месту, откуда он появился). Начиная с трёх они собираются в колоду за новейшим: у каждого тоста позади видно 8 верхнего края, он нарисован на 5% меньше, а его слова скрыты, так что три быстрых сохранения никогда не закроют страницу. Указатель на колоде, переход клавишей Tab к одной из её кнопок Dismiss или нажатие раскрывают её в полную стопку, и, пока она раскрыта, ни один тост не уходит. Отпустите — и каждый получает оставшееся у него время, но не меньше 1,5 секунды, так что самый старый уходит первым. Показывается не больше пяти (`TOAST_CAP`): шестой вытесняет самый старый. Программы чтения с экрана произносят слова каждого по мере появления. Их показывает единственный на странице `ToastHost` из примера выше."
+      },
+      "zh": {
+        "title": "同时出现多条",
+        "text": "第二条 toast 不会替换第一条：它们会堆叠，相距 8，最新的在最前面（底部，离它出现的位置最近）。从三条起，它们会在最新一条的后面叠成一摞：后面的每一条露出顶边的 8，并缩小 5% 绘制，文字隐藏，因此快速保存三次也绝不会盖住页面。将指针移到这一摞上、用 Tab 移到其中一个 Dismiss 按钮，或按压一下，都会把它展开成完整的堆叠，展开期间任何一条都不会离开。松开后，每一条按各自剩余的时间继续显示，但不会少于 1.5 秒，因此最早的一条最先离开。最多显示五条（`TOAST_CAP`）：第六条会把最早的一条送走。每一条出现时，屏幕阅读器都会读出它的文字。这些都由上面示例中页面唯一的 `ToastHost` 显示。"
+      },
+      "pt": {
+        "title": "Vários ao Mesmo Tempo",
+        "text": "Um segundo toast não substitui o primeiro: eles se empilham, a 8 um do outro, o mais novo na frente (na base, mais perto de onde veio). A partir de três, eles se amontoam atrás do mais novo: cada um atrás mostra 8 de sua borda superior e é desenhado 5% menor, com as palavras ocultas, de modo que três salvamentos rápidos nunca cobrem a página. Um ponteiro sobre o monte, Tab até um de seus botões Dismiss ou um toque o abre na pilha inteira, e nenhum sai enquanto ele está aberto. Solte, e cada um fica o tempo que lhe restava, nunca menos de 1,5 segundo, de modo que o mais antigo sai primeiro. No máximo cinco aparecem (`TOAST_CAP`): um sexto manda o mais antigo embora. Os leitores de tela ouvem as palavras de cada um quando ele chega. O único `ToastHost` da página, no exemplo acima, mostra estes."
+      }
+    },
+    "One Action: Undo": {
+      "en": "When the work can be taken back, the toast carries the way to do it: a second argument, `{ action: { label, onPress } }`, puts one button after the words. A press runs it and sends the toast away. Such a toast stays at least 8 seconds (`TOAST_ACTION_MS`), since there is something to read, reach and press, and screen readers hear \"Undo available.\" after its words. One action only, in a word or two; never the only way to do it, because the toast leaves: keep the same action on the page (the Trash still holds the note). The page's one `ToastHost`, in the first example, shows these.",
+      "ja": {
+        "title": "1 つのアクション：Undo",
+        "text": "作業を取り消せるとき、トーストはその手段を持ちます。2 つ目の引数 `{ action: { label, onPress } }` を渡すと、言葉の後ろにボタンが 1 つ付きます。押すとアクションが実行され、トーストは消えます。このようなトーストは、読んで、たどり着いて、押すものがあるので、少なくとも 8 秒間表示され（`TOAST_ACTION_MS`）、スクリーンリーダーには言葉の後に「Undo available.」と伝わります。アクションは 1 つだけ、1 語か 2 語にします。トーストは消えるので、それを唯一の手段にしてはいけません。同じアクションをページにも残してください（ノートはまだごみ箱にあります）。これらは、最初の例にある、ページでただ 1 つの `ToastHost` が表示します。"
+      },
+      "tr": {
+        "title": "Tek Eylem: Undo",
+        "text": "İş geri alınabiliyorsa toast bunun yolunu taşır: ikinci bir argüman, `{ action: { label, onPress } }`, sözlerden sonra tek bir düğme koyar. Basmak onu çalıştırır ve toast'ı gönderir. Böyle bir toast en az 8 saniye kalır (`TOAST_ACTION_MS`), çünkü okunacak, ulaşılacak ve basılacak bir şey vardır; ekran okuyucular da sözlerinden sonra \"Undo available.\" duyar. Yalnızca tek eylem, bir iki sözcükle; hiçbir zaman bunu yapmanın tek yolu olmasın, çünkü toast gider: aynı eylemi sayfada da tutun (not hâlâ Çöp Kutusu'ndadır). Bunları, ilk örnekte yer alan, sayfanın tek `ToastHost` bileşeni gösterir."
+      },
+      "ru": {
+        "title": "Одно действие: Undo",
+        "text": "Когда сделанное можно отменить, тост несёт способ это сделать: второй аргумент, `{ action: { label, onPress } }`, ставит одну кнопку после слов. Нажатие выполняет действие и убирает тост. Такой тост остаётся не меньше 8 секунд (`TOAST_ACTION_MS`), потому что в нём есть что прочитать, до чего дотянуться и что нажать, а программы чтения с экрана после его слов произносят «Undo available.». Только одно действие, в одно-два слова; и никогда не единственный способ его выполнить, потому что тост уходит: оставьте то же действие на странице (заметка по-прежнему лежит в Корзине). Их показывает единственный на странице `ToastHost` из первого примера."
+      },
+      "zh": {
+        "title": "一个操作：Undo",
+        "text": "当刚做的事可以撤回时，toast 会带上撤回的办法：第二个参数 `{ action: { label, onPress } }` 会在文字后面放一个按钮。按下它会执行操作并让 toast 离开。这样的 toast 至少停留 8 秒（`TOAST_ACTION_MS`），因为有内容要读、要够到、要按下，屏幕阅读器会在它的文字之后读出“Undo available.”。只放一个操作，用一两个词；绝不能让它成为唯一的办法，因为 toast 会离开：请在页面上保留同样的操作（笔记仍在废纸篓里）。这些都由第一个示例中页面唯一的 `ToastHost` 显示。"
+      },
+      "pt": {
+        "title": "Uma Ação: Undo",
+        "text": "Quando o trabalho pode ser desfeito, o toast leva o meio de fazê-lo: um segundo argumento, `{ action: { label, onPress } }`, põe um botão depois das palavras. Um toque o executa e manda o toast embora. Um toast assim fica pelo menos 8 segundos (`TOAST_ACTION_MS`), já que há algo para ler, alcançar e pressionar, e os leitores de tela ouvem \"Undo available.\" depois das palavras. Uma ação apenas, em uma ou duas palavras; nunca o único jeito de fazer isso, porque o toast vai embora: mantenha a mesma ação na página (a Lixeira ainda guarda a nota). O único `ToastHost` da página, no primeiro exemplo, mostra estes."
+      }
+    },
+    "Four Tones": {
+      "en": "Success when it worked, info for a fact worth a second (a link copied, a filter on), warning when it worked with a catch, danger when it did not. The card is the same in every tone; only the icon and its disc take the color, and the words say it either way. For something that stays on the page, use a [Callout](#/Components/Callout). The page's one `ToastHost`, in the example above, shows these.",
+      "ja": {
+        "title": "4 つのトーン",
+        "text": "うまくいったときは success、一瞬目を向ける価値のある事実（リンクをコピーした、フィルターがオンになった）には info、うまくいったが注意点があるときは warning、うまくいかなかったときは danger です。カードはどのトーンでも同じです。色が付くのはアイコンとその円だけで、いずれにしても言葉が内容を伝えます。ページに残り続けるものには [Callout](#/Components/Callout) を使ってください。これらは、上の例にある、ページでただ 1 つの `ToastHost` が表示します。"
+      },
+      "tr": {
+        "title": "Dört Ton",
+        "text": "İşe yaradığında success, bir saniyeye değer bir bilgi için info (bir bağlantı kopyalandı, bir filtre açık), bir pürüzle işe yaradığında warning, yaramadığında danger. Kart her tonda aynıdır; rengi yalnızca simge ve diski alır, sözler de her durumda bunu söyler. Sayfada kalan bir şey için bir [Callout](#/Components/Callout) kullanın. Bunları, yukarıdaki örnekte yer alan, sayfanın tek `ToastHost` bileşeni gösterir."
+      },
+      "ru": {
+        "title": "Четыре тона",
+        "text": "success — когда получилось, info — для факта, который стоит секунды внимания (ссылка скопирована, фильтр включён), warning — когда получилось с оговоркой, danger — когда не получилось. Карточка одинакова в любом тоне; цвет получают только значок и его диск, а слова в любом случае говорят то же. Для того, что остаётся на странице, используйте [Callout](#/Components/Callout). Их показывает единственный на странице `ToastHost` из примера выше."
+      },
+      "zh": {
+        "title": "四种色调",
+        "text": "成功时用 success，值得看一眼的事实（链接已复制、筛选已开启）用 info，成功但有保留时用 warning，没有成功时用 danger。卡片在每种色调下都一样；只有图标及其圆底带上颜色，而无论如何文字都会把意思说出来。需要留在页面上的内容，请使用 [Callout](#/Components/Callout)。这些都由上面示例中页面唯一的 `ToastHost` 显示。"
+      },
+      "pt": {
+        "title": "Quatro Tons",
+        "text": "Success quando deu certo, info para um fato que vale um segundo (um link copiado, um filtro ligado), warning quando deu certo com uma ressalva, danger quando não deu. O cartão é o mesmo em todos os tons; só o ícone e seu disco recebem a cor, e as palavras dizem isso de qualquer forma. Para algo que fica na página, use um [Callout](#/Components/Callout). O único `ToastHost` da página, no exemplo acima, mostra estes."
+      }
+    },
+    "At the Top, Where a Bar Is Pinned at the Foot": {
+      "en": "A message must never cover the page's main action. On a page with a bar pinned at its foot (an action bar with Save, a floating [Island](#/Components/Island)), a toast at the foot lands on that bar's button, and lifting it over the bar leaves it in the middle of a phone's screen. There, `placement=\"top\"` shows toasts at the top instead: 16 under the page's top bar, 16 from the sides. `topOffset` is that bar's bottom edge, in px from the top of the window (leave it out on a page with no top bar; `--toast-top` on the host is the same number for a stylesheet). Everything else is the foot's, mirrored: a toast comes down from above and goes back there, the stack grows downward with the newest nearest the top, and a pile shows 8 of each card's foot. With less motion it fades in place, as at the foot. Pages with nothing pinned at the foot keep the default. Turn on \"Show them at the top\" in the first example to see it under this page's top bar.",
+      "ja": {
+        "title": "下端にバーが固定されているときは上端に",
+        "text": "メッセージがページの主要なアクションを覆ってはいけません。下端にバーが固定されたページ（Save のあるアクションバー、フローティングの [Island](#/Components/Island)）では、下端のトーストはそのバーのボタンの上に重なり、バーの上に持ち上げるとスマートフォンの画面の真ん中に来てしまいます。その場合は、`placement=\"top\"` にするとトーストが代わりに上端に表示されます。ページのトップバーの下 16、左右の端から 16 の位置です。`topOffset` はそのバーの下端で、ウィンドウの上端からの px です（トップバーのないページでは省略します。ホストの `--toast-top` は、スタイルシート用の同じ数値です）。それ以外はすべて下端のときと同じで、上下が逆になります。トーストは上から降りてきてそこへ戻り、スタックは最新のものを上端に最も近くして下へ伸び、束は各カードの下端を 8 ずつ見せます。動きを減らす設定のときは、下端のときと同じく、その場でフェードします。下端に何も固定されていないページは既定のままです。最初の例で「Show them at the top」をオンにすると、このページのトップバーの下に表示される様子を確認できます。"
+      },
+      "tr": {
+        "title": "Alt Kenara Bir Çubuk Sabitlendiğinde Üstte",
+        "text": "Bir ileti sayfanın ana eylemini asla örtmemelidir. Alt kenarına bir çubuk sabitlenmiş bir sayfada (Save içeren bir eylem çubuğu, yüzen bir [Island](#/Components/Island)), alt kenardaki bir toast o çubuğun düğmesinin üzerine düşer; onu çubuğun üstüne kaldırmak da telefon ekranının ortasında bırakır. Orada `placement=\"top\"` toast'ları bunun yerine üstte gösterir: sayfanın üst çubuğunun 16 altında, kenarlardan 16 içeride. `topOffset` o çubuğun alt kenarıdır, pencerenin üstünden px olarak (üst çubuğu olmayan bir sayfada vermeyin; host üzerindeki `--toast-top`, bir stil sayfası için aynı sayıdır). Geri kalan her şey alt kenardakinin ayna görüntüsüdür: bir toast yukarıdan iner ve oraya geri döner, dizi en yenisi üste en yakın olacak biçimde aşağı doğru büyür ve bir deste her kartın alt kenarının 8'ini gösterir. Daha az hareket istendiğinde, alt kenarda olduğu gibi, yerinde solarak görünür. Alt kenarına bir şey sabitlenmemiş sayfalar varsayılanı korur. Bu sayfanın üst çubuğunun altında görmek için ilk örnekte \"Show them at the top\" seçeneğini açın."
+      },
+      "ru": {
+        "title": "Вверху, когда у нижнего края закреплена панель",
+        "text": "Сообщение никогда не должно закрывать главное действие страницы. На странице с панелью, закреплённой у нижнего края (панель действий с кнопкой Save, плавающий [Island](#/Components/Island)), тост у нижнего края попадает на кнопку этой панели, а если поднять его над панелью, он окажется посреди экрана телефона. В таком случае `placement=\"top\"` показывает тосты вверху: в 16 под верхней панелью страницы и в 16 от боковых сторон. `topOffset` — это нижний край той панели в px от верха окна (не задавайте его на странице без верхней панели; `--toast-top` на хосте — то же число для таблицы стилей). Всё остальное — как у нижнего края, но зеркально: тост спускается сверху и уходит туда же, стопка растёт вниз, а новейший находится ближе всего к верху, и колода показывает по 8 от нижнего края каждой карточки. Если запрошено меньше движения, он проявляется на месте, как и у нижнего края. Страницы, где у нижнего края ничего не закреплено, сохраняют вариант по умолчанию. Включите «Show them at the top» в первом примере, чтобы увидеть это под верхней панелью этой страницы."
+      },
+      "zh": {
+        "title": "底部固定有栏时显示在顶部",
+        "text": "消息绝不能盖住页面的主要操作。在底部固定有栏的页面上（带 Save 的操作栏、浮动的 [Island](#/Components/Island)），底部的 toast 会落在该栏的按钮上，而把它抬到栏的上方，又会让它停在手机屏幕的中间。这时，`placement=\"top\"` 会改为在顶部显示 toast：在页面顶栏下方 16，距两侧 16。`topOffset` 是该栏的下边缘，以距窗口顶部的 px 计（页面没有顶栏时不必指定；host 上的 `--toast-top` 是供样式表使用的同一个数值）。其余一切都与底部相同，只是镜像过来：toast 从上方落下并回到那里，堆叠向下增长，最新的离顶部最近，一摞中每张卡片露出底边的 8。在要求减少动效时，它在原位淡入，与在底部时一样。底部没有固定内容的页面保持默认。在第一个示例中打开“Show them at the top”，即可看到它显示在本页顶栏下方。"
+      },
+      "pt": {
+        "title": "No Topo, Onde uma Barra Está Fixada na Base",
+        "text": "Uma mensagem nunca deve cobrir a ação principal da página. Em uma página com uma barra fixada na base (uma barra de ações com Save, uma [Island](#/Components/Island) flutuante), um toast na base cai sobre o botão dessa barra, e erguê-lo acima da barra o deixa no meio da tela de um celular. Ali, `placement=\"top\"` mostra os toasts no topo: 16 abaixo da barra superior da página, a 16 das laterais. `topOffset` é a borda inferior dessa barra, em px a partir do topo da janela (deixe-o de fora em uma página sem barra superior; `--toast-top` no host é o mesmo número para uma folha de estilos). Todo o resto é o da base, espelhado: um toast desce de cima e volta para lá, a pilha cresce para baixo com o mais novo mais perto do topo, e um monte mostra 8 da base de cada cartão. Com menos movimento, ele aparece gradualmente no lugar, como na base. Páginas sem nada fixado na base mantêm o padrão. Ative \"Show them at the top\" no primeiro exemplo para vê-lo abaixo da barra superior desta página."
+      }
+    },
+    "Over a Tab Bar": {
+      "en": "Not for what is wrong with something typed: that goes under the field, where it gets fixed ([TextField](#/Components/TextField)'s `error`). Over a phone's tab bar, lift it with `--toast-bottom` on the host, so it never covers the control that caused it. A tab bar is the way around the app, not the page's action, so the toast stays at the foot, above it; a pinned action bar or an Island sends it to the top (above).",
+      "ja": {
+        "title": "タブバーの上に",
+        "text": "入力内容の誤りには使いません。それはフィールドの下、直す場所に表示します（[TextField](#/Components/TextField) の `error`）。スマートフォンのタブバーの上では、ホストの `--toast-bottom` で持ち上げて、きっかけとなったコントロールを覆わないようにします。タブバーはアプリ内を移動する手段であって、ページのアクションではないので、トーストは下端、タブバーの上にとどまります。固定されたアクションバーや Island がある場合は、上端に移ります（前述）。"
+      },
+      "tr": {
+        "title": "Bir Sekme Çubuğunun Üstünde",
+        "text": "Yazılan bir şeydeki yanlış için değildir: o, alanın altına, düzeltildiği yere gider ([TextField](#/Components/TextField) içindeki `error`). Bir telefonun sekme çubuğunun üstünde, host üzerindeki `--toast-bottom` ile yukarı kaldırın; böylece ona yol açan denetimi asla örtmez. Sekme çubuğu sayfanın eylemi değil, uygulamada dolaşmanın yoludur; bu yüzden toast alt kenarda, onun üstünde kalır; sabitlenmiş bir eylem çubuğu ya da bir Island onu üste gönderir (yukarıda)."
+      },
+      "ru": {
+        "title": "Над панелью вкладок",
+        "text": "Не для ошибок во введённом: они показываются под полем, там, где их исправляют (`error` у [TextField](#/Components/TextField)). Над панелью вкладок телефона поднимите его с помощью `--toast-bottom` на хосте, чтобы он никогда не закрывал элемент управления, который его вызвал. Панель вкладок — это способ перемещаться по приложению, а не действие страницы, поэтому тост остаётся у нижнего края, над ней; закреплённая панель действий или Island отправляют его наверх (см. выше)."
+      },
+      "zh": {
+        "title": "在标签栏上方",
+        "text": "不用于提示输入内容有误：那应该放在字段下方，也就是修正它的地方（[TextField](#/Components/TextField) 的 `error`）。在手机的标签栏上方，用 host 上的 `--toast-bottom` 把它抬高，这样它绝不会盖住触发它的控件。标签栏是在应用中移动的途径，不是页面的操作，因此 toast 留在底部、标签栏的上方；固定的操作栏或 Island 则会把它送到顶部（见上文）。"
+      },
+      "pt": {
+        "title": "Sobre uma Barra de Abas",
+        "text": "Não para o que está errado em algo digitado: isso vai abaixo do campo, onde é corrigido (o `error` do [TextField](#/Components/TextField)). Sobre a barra de abas de um celular, erga-o com `--toast-bottom` no host, para que nunca cubra o controle que o causou. Uma barra de abas é o caminho pelo app, não a ação da página, então o toast fica na base, acima dela; uma barra de ações fixada ou uma Island o manda para o topo (acima)."
+      }
+    }
+  }
+}

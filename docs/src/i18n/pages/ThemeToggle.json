@@ -1,0 +1,165 @@
+{
+  "description": {
+    "en": "The light / dark switch: a ghost icon Button showing the sun by day and the\nmoon by night. When `dark` changes the two turn a quarter circle and swap,\none shrinking and fading out as the other grows in; at once when the system\nasks for less motion. It is a switch\nto screen readers (\"Dark mode, switch, on\"). It does not set the theme: the\napp does, in onChange, so it works with any pair of themes. Any other prop\n(disabled, aria-*, onKeyDown) goes on the `<button>`, and a ref reaches it.",
+    "ja": {
+      "lede": "ライト / ダークのスイッチです。昼は太陽、夜は月を表示する、ghost のアイコン Button です。",
+      "rest": "`dark` が変わると、2 つは 4 分の 1 回転して入れ替わり、一方が縮みながら消え、もう一方が大きくなりながら現れます。システムが動きを減らすよう求めているときは、瞬時に切り替わります。スクリーンリーダーにとってはスイッチです（「Dark mode, switch, on」）。テーマを設定することはしません。それは onChange の中でアプリが行うので、どんな 2 つのテーマの組み合わせでも使えます。それ以外の prop（disabled、aria-*、onKeyDown）は `<button>` に渡され、ref もそこに届きます。"
+    },
+    "tr": {
+      "lede": "Açık / koyu anahtarı: gündüz güneşi, gece ayı gösteren ghost bir simge Button'ı.",
+      "rest": "`dark` değiştiğinde ikisi çeyrek daire döner ve yer değiştirir; biri küçülüp solarken öbürü büyüyerek belirir. Sistem daha az hareket istediğinde bu anında olur. Ekran okuyucular için bir anahtardır (\"Dark mode, switch, on\"). Temayı kendisi ayarlamaz: bunu onChange içinde uygulama yapar, bu yüzden herhangi bir tema çiftiyle çalışır. Diğer tüm prop'lar (disabled, aria-*, onKeyDown) `<button>` öğesine gider, bir ref de ona ulaşır."
+    },
+    "ru": {
+      "lede": "Переключатель светлой и тёмной стороны: Button со значком в виде ghost, который днём показывает солнце, а ночью — луну.",
+      "rest": "Когда `dark` меняется, они поворачиваются на четверть круга и меняются местами: один уменьшается и исчезает, пока другой вырастает и появляется; мгновенно, если система просит меньше движения. Для программ чтения с экрана это переключатель («Dark mode, switch, on»). Тему он не задаёт: это делает приложение в onChange, поэтому он работает с любой парой тем. Любой другой prop (disabled, aria-*, onKeyDown) передаётся в `<button>`, и ref указывает на него же."
+    },
+    "zh": {
+      "lede": "浅色 / 深色开关：一个 ghost 图标 Button，白天显示太阳，夜晚显示月亮。",
+      "rest": "`dark` 变化时，两者旋转四分之一圈并互换，一个缩小淡出，另一个放大出现；系统要求减少动效时则直接切换。对屏幕阅读器来说它是一个开关（“Dark mode, switch, on”）。它并不设置主题：主题由应用在 onChange 中设置，因此它适用于任意一对主题。其他任何 prop（disabled、aria-*、onKeyDown）都会传给 `<button>`，ref 也指向它。"
+    },
+    "pt": {
+      "lede": "O interruptor de claro / escuro: um Button de ícone ghost que mostra o sol de dia e a lua à noite.",
+      "rest": "Quando `dark` muda, os dois giram um quarto de círculo e trocam de lugar, um encolhendo e sumindo enquanto o outro cresce e aparece; na hora, quando o sistema pede menos movimento. Para os leitores de tela, é um interruptor (\"Dark mode, switch, on\"). Ele não define o tema: o app faz isso, em onChange, então ele funciona com qualquer par de temas. Qualquer outra prop (disabled, aria-*, onKeyDown) vai para o `<button>`, e um ref chega até ele."
+    }
+  },
+  "sections": {
+    "The Sun by Day, the Moon by Night": {
+      "en": "The light / dark switch: a ghost icon button showing the sun while the light side is on and the moon while the dark side is. When `dark` changes, the two turn a quarter circle and swap, one shrinking and fading out as the other grows in (0.5 s); with reduced motion they swap at once. The motion is the component's own, so every app that uses it moves the same way. It does not set the theme: your app keeps `dark` and sets its own theme in `onChange`, so it works with any pair of themes. Click it.",
+      "ja": {
+        "title": "昼は太陽、夜は月",
+        "text": "ライト / ダークのスイッチです。ライト側がオンの間は太陽を、ダーク側がオンの間は月を表示する、ghost のアイコンボタンです。`dark` が変わると、2 つは 4 分の 1 回転して入れ替わり、一方が縮みながら消え、もう一方が大きくなりながら現れます（0.5 s）。動きを減らす設定では、瞬時に入れ替わります。この動きはコンポーネント自身のものなので、これを使うどのアプリでも同じように動きます。テーマを設定することはしません。アプリが `dark` を保持し、`onChange` の中で自分のテーマを設定するので、どんな 2 つのテーマの組み合わせでも使えます。クリックしてみてください。"
+      },
+      "tr": {
+        "title": "Gündüz Güneş, Gece Ay",
+        "text": "Açık / koyu anahtarı: açık taraf etkinken güneşi, koyu taraf etkinken ayı gösteren ghost bir simge düğmesi. `dark` değiştiğinde ikisi çeyrek daire döner ve yer değiştirir; biri küçülüp solarken öbürü büyüyerek belirir (0,5 s). Azaltılmış hareket ayarında anında yer değiştirirler. Hareket bileşenin kendisine aittir, bu yüzden onu kullanan her uygulama aynı biçimde hareket eder. Temayı kendisi ayarlamaz: uygulamanız `dark` değerini tutar ve kendi temasını `onChange` içinde ayarlar, bu yüzden herhangi bir tema çiftiyle çalışır. Tıklayın."
+      },
+      "ru": {
+        "title": "Днём солнце, ночью луна",
+        "text": "Переключатель светлой и тёмной стороны: кнопка со значком в виде ghost, которая показывает солнце, пока включена светлая сторона, и луну, пока включена тёмная. Когда `dark` меняется, они поворачиваются на четверть круга и меняются местами: один уменьшается и исчезает, пока другой вырастает и появляется (0,5 s); при уменьшенном движении они меняются мгновенно. Движение принадлежит самому компоненту, поэтому во всех приложениях, которые его используют, он движется одинаково. Тему он не задаёт: ваше приложение хранит `dark` и задаёт свою тему в `onChange`, поэтому он работает с любой парой тем. Нажмите на него."
+      },
+      "zh": {
+        "title": "白天是太阳，夜晚是月亮",
+        "text": "浅色 / 深色开关：一个 ghost 图标按钮，浅色一侧开启时显示太阳，深色一侧开启时显示月亮。`dark` 变化时，两者旋转四分之一圈并互换，一个缩小淡出，另一个放大出现（0.5 s）；在减少动态效果时，它们直接互换。这个动效属于组件本身，因此所有使用它的应用动起来都一样。它并不设置主题：由你的应用保存 `dark`，并在 `onChange` 中设置自己的主题，因此它适用于任意一对主题。点一下试试。"
+      },
+      "pt": {
+        "title": "O Sol de Dia, a Lua à Noite",
+        "text": "O interruptor de claro / escuro: um botão de ícone ghost que mostra o sol enquanto o lado claro está ligado e a lua enquanto o lado escuro está. Quando `dark` muda, os dois giram um quarto de círculo e trocam de lugar, um encolhendo e sumindo enquanto o outro cresce e aparece (0,5 s); com movimento reduzido, eles trocam na hora. O movimento é do próprio componente, então todo app que o usa se move do mesmo jeito. Ele não define o tema: seu app guarda `dark` e define o próprio tema em `onChange`, então ele funciona com qualquer par de temas. Clique nele."
+      }
+    },
+    "For the Whole Page": {
+      "en": "The switch only says which side to go to. To turn the whole page, NURVUS's own `setTheme` and `currentTheme` do the work in one line (each theme's CSS must be loaded: `import '@nurvus/ui/themes/tokyo-neon.css'`).",
+      "ja": {
+        "title": "ページ全体に",
+        "text": "スイッチが伝えるのは、どちら側に切り替えるかだけです。ページ全体を切り替えるには、NURVUS 自身の `setTheme` と `currentTheme` が 1 行でその仕事をします（各テーマの CSS を読み込んでおく必要があります：`import '@nurvus/ui/themes/tokyo-neon.css'`）。"
+      },
+      "tr": {
+        "title": "Tüm Sayfa İçin",
+        "text": "Anahtar yalnızca hangi tarafa geçileceğini söyler. Tüm sayfayı çevirmek için NURVUS'un kendi `setTheme` ve `currentTheme` işlevleri işi tek satırda yapar (her temanın CSS'i yüklenmiş olmalıdır: `import '@nurvus/ui/themes/tokyo-neon.css'`)."
+      },
+      "ru": {
+        "title": "Для всей страницы",
+        "text": "Переключатель только сообщает, на какую сторону перейти. Чтобы переключить всю страницу, собственные `setTheme` и `currentTheme` из NURVUS делают это в одну строку (CSS каждой темы должен быть загружен: `import '@nurvus/ui/themes/tokyo-neon.css'`)."
+      },
+      "zh": {
+        "title": "用于整个页面",
+        "text": "开关只说明要切换到哪一侧。要切换整个页面，NURVUS 自带的 `setTheme` 和 `currentTheme` 一行代码即可完成（每个主题的 CSS 都必须已加载：`import '@nurvus/ui/themes/tokyo-neon.css'`）。"
+      },
+      "pt": {
+        "title": "Para a Página Inteira",
+        "text": "O interruptor só diz para qual lado ir. Para virar a página inteira, `setTheme` e `currentTheme`, do próprio NURVUS, fazem o trabalho em uma linha (o CSS de cada tema precisa estar carregado: `import '@nurvus/ui/themes/tokyo-neon.css'`)."
+      }
+    },
+    "With a Tooltip": {
+      "en": "The button has no words, so say where a click goes in a [Tooltip](#/Components/Tooltip): the side it will switch to, not the side it is on. Its name stays the same on both sides (\"Dark mode\"); the switch's state says which is on.",
+      "ja": {
+        "title": "ツールチップ付き",
+        "text": "このボタンには文字がないので、クリックするとどうなるかを [Tooltip](#/Components/Tooltip) で伝えてください。今いる側ではなく、切り替わる先の側を書きます。名前はどちらの側でも同じままです（「Dark mode」）。どちらがオンかは、スイッチの状態が伝えます。"
+      },
+      "tr": {
+        "title": "İpucu Balonuyla",
+        "text": "Düğmede sözcük yoktur, bu yüzden bir tıklamanın nereye götürdüğünü bir [Tooltip](#/Components/Tooltip) içinde söyleyin: şu an bulunduğu tarafı değil, geçeceği tarafı. Adı iki tarafta da aynı kalır (\"Dark mode\"); hangisinin açık olduğunu anahtarın durumu söyler."
+      },
+      "ru": {
+        "title": "С подсказкой",
+        "text": "На кнопке нет слов, поэтому скажите в [Tooltip](#/Components/Tooltip), куда ведёт нажатие: сторону, на которую он переключит, а не ту, которая включена сейчас. Его имя остаётся одним и тем же на обеих сторонах («Dark mode»); какая из них включена, говорит состояние переключателя."
+      },
+      "zh": {
+        "title": "带工具提示",
+        "text": "这个按钮没有文字，因此请在 [Tooltip](#/Components/Tooltip) 中说明点击后会去哪里：写它将切换到的那一侧，而不是当前所在的一侧。它的名称在两侧保持不变（“Dark mode”）；哪一侧开启由开关的状态说明。"
+      },
+      "pt": {
+        "title": "Com um Tooltip",
+        "text": "O botão não tem palavras, então diga para onde um clique leva em um [Tooltip](#/Components/Tooltip): o lado para o qual ele vai mudar, não o lado em que está. O nome dele continua o mesmo nos dois lados (\"Dark mode\"); o estado do interruptor diz qual está ligado."
+      }
+    },
+    "Held for Every Theme": {
+      "en": "A site with more than two themes can open them all from the same button: `onHold` runs when it is held 1 s (`holdTime`), a ring fills round it from 0.3 s, and letting go after it does not also switch. A hold is a shortcut, never the only way ([Press and Hold](#/Patterns/Press%20and%20hold)): here <kbd>↓</kbd> on the switch opens the same menu, and its tooltip says so. A click still goes between the two sides.",
+      "ja": {
+        "title": "長押しですべてのテーマ",
+        "text": "テーマが 3 つ以上あるサイトでは、同じボタンからすべてのテーマを開けます。`onHold` は 1 s（`holdTime`）押し続けると実行され、0.3 s からリングがボタンのまわりを満たしていき、そのあとで離しても切り替えは起こりません。長押しはショートカットであり、唯一の方法にしてはいけません（[長押し](#/Patterns/Press%20and%20hold)）。ここでは、スイッチの上で <kbd>↓</kbd> を押すと同じメニューが開き、ツールチップにもそう書かれています。クリックは、これまでどおり 2 つの側を行き来します。"
+      },
+      "tr": {
+        "title": "Her Tema İçin Basılı Tutma",
+        "text": "İkiden fazla teması olan bir site hepsini aynı düğmeden açabilir: `onHold`, düğme 1 s (`holdTime`) basılı tutulduğunda çalışır, 0,3 s'den başlayarak çevresinde bir halka dolar ve bundan sonra bırakmak ayrıca geçiş yapmaz. Basılı tutma bir kısayoldur, asla tek yol değildir ([Basılı Tutma](#/Patterns/Press%20and%20hold)): burada anahtarın üzerindeyken <kbd>↓</kbd> aynı menüyü açar ve ipucu balonu da bunu söyler. Bir tıklama yine iki taraf arasında geçiş yapar."
+      },
+      "ru": {
+        "title": "Удержание для всех тем",
+        "text": "Сайт, у которого больше двух тем, может открывать их все с той же кнопки: `onHold` срабатывает, когда её удерживают 1 s (`holdTime`), с 0,3 s вокруг неё заполняется кольцо, а отпускание после этого уже не переключает сторону. Удержание — это быстрый путь, но никогда не единственный ([Нажатие и удержание](#/Patterns/Press%20and%20hold)): здесь <kbd>↓</kbd> на переключателе открывает то же меню, и подсказка об этом говорит. Нажатие по-прежнему переключает между двумя сторонами."
+      },
+      "zh": {
+        "title": "长按打开所有主题",
+        "text": "主题多于两个的网站可以从同一个按钮打开所有主题：按住 1 s（`holdTime`）时运行 `onHold`，从 0.3 s 起有一个圆环沿按钮周围逐渐填满，在此之后松开不会再触发切换。长按是捷径，绝不能是唯一的方式（[长按](#/Patterns/Press%20and%20hold)）：这里在开关上按 <kbd>↓</kbd> 会打开同一个菜单，它的工具提示也说明了这一点。点击仍然在两侧之间切换。"
+      },
+      "pt": {
+        "title": "Segurar para Todos os Temas",
+        "text": "Um site com mais de dois temas pode abrir todos pelo mesmo botão: `onHold` roda quando ele é segurado por 1 s (`holdTime`), um anel se preenche em volta dele a partir de 0,3 s, e soltar depois disso não faz também a troca. Segurar é um atalho, nunca o único caminho ([Pressionar e Segurar](#/Patterns/Press%20and%20hold)): aqui <kbd>↓</kbd> no interruptor abre o mesmo menu, e o tooltip dele diz isso. Um clique continua alternando entre os dois lados."
+      }
+    },
+    "In a Header": {
+      "en": "Beside other icon buttons it is one of them: the same square, the same wash under the pointer, the same 20px icon (16px on mini) with the set's own line, as the icon [Button](#/Components/Button)s beside it. It goes at the end of the bar, with the account's and the app's own settings.",
+      "ja": {
+        "title": "ヘッダーの中で",
+        "text": "ほかのアイコンボタンの横では、その 1 つになります。横に並ぶアイコンの [Button](#/Components/Button) と同じ正方形、ポインターの下の同じウォッシュ、アイコンセット自身の線で描いた同じ 20px のアイコン（mini では 16px）です。バーの端に、アカウントの設定やアプリ自身の設定と一緒に置きます。"
+      },
+      "tr": {
+        "title": "Üst Çubukta",
+        "text": "Öbür simge düğmelerinin yanında onlardan biridir: yanındaki simge [Button](#/Components/Button)'larıyla aynı kare, imlecin altında aynı hafif dolgu, setin kendi çizgisiyle aynı 20px simge (mini'de 16px). Çubuğun sonuna, hesabın ve uygulamanın kendi ayarlarının yanına konur."
+      },
+      "ru": {
+        "title": "В шапке",
+        "text": "Рядом с другими кнопками со значками он — одна из них: тот же квадрат, та же подложка под указателем, тот же значок 20px (16px у mini) с линией самого набора, что и у стоящих рядом [Button](#/Components/Button) со значками. Его место — в конце панели, рядом с настройками аккаунта и самого приложения."
+      },
+      "zh": {
+        "title": "在页眉中",
+        "text": "放在其他图标按钮旁边时，它就是其中之一：与旁边的图标 [Button](#/Components/Button) 相同的正方形、指针下方相同的淡色底，以及相同的 20px 图标（mini 为 16px），线条来自图标集本身。它放在栏的末端，与账户和应用自身的设置在一起。"
+      },
+      "pt": {
+        "title": "Em um Cabeçalho",
+        "text": "Ao lado de outros botões de ícone, ele é um deles: o mesmo quadrado, o mesmo realce sob o ponteiro, o mesmo ícone de 20px (16px no mini) com o traço do próprio conjunto, como os [Button](#/Components/Button) de ícone ao lado. Ele fica no fim da barra, com as configurações da conta e do próprio app."
+      }
+    },
+    "Sizes": {
+      "en": "A [Button](#/Components/Button)'s sizes, as a square: 24, 32 (the default), 40, 48 and 56, with the icon each size draws (20; 16 on mini). Mini is for a mouse; on a touch screen use 32 or more, which reach 44 to the finger.",
+      "ja": {
+        "title": "サイズ",
+        "text": "[Button](#/Components/Button) のサイズを正方形にしたものです。24、32（既定）、40、48、56 で、アイコンは各サイズが描くものです（20、mini では 16）。mini はマウス用です。タッチスクリーンでは 32 以上を使ってください。指に対して 44 の領域になります。"
+      },
+      "tr": {
+        "title": "Boyutlar",
+        "text": "Bir [Button](#/Components/Button)'ın boyutları, kare olarak: 24, 32 (varsayılan), 40, 48 ve 56; her boyutun çizdiği simgeyle (20; mini'de 16). Mini fare içindir; dokunmatik ekranda, parmak için 44'e ulaşan 32 ya da daha büyüğünü kullanın."
+      },
+      "ru": {
+        "title": "Размеры",
+        "text": "Размеры [Button](#/Components/Button), но в виде квадрата: 24, 32 (по умолчанию), 40, 48 и 56, со значком, который рисует каждый размер (20; 16 у mini). Mini — для мыши; на сенсорном экране используйте 32 или больше — они дают пальцу область 44."
+      },
+      "zh": {
+        "title": "尺寸",
+        "text": "[Button](#/Components/Button) 的尺寸，做成正方形：24、32（默认）、40、48 和 56，图标为各尺寸所绘制的大小（20；mini 为 16）。mini 用于鼠标；在触摸屏上请使用 32 或更大的尺寸，它们对手指的触控区域可达 44。"
+      },
+      "pt": {
+        "title": "Tamanhos",
+        "text": "Os tamanhos de um [Button](#/Components/Button), em forma de quadrado: 24, 32 (o padrão), 40, 48 e 56, com o ícone que cada tamanho desenha (20; 16 no mini). O mini é para mouse; em uma tela sensível ao toque, use 32 ou mais, que chegam a 44 para o dedo."
+      }
+    }
+  }
+}

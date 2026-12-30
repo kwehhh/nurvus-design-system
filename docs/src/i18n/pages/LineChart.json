@@ -1,0 +1,234 @@
+{
+  "description": {
+    "en": "A line through one value for each key, smoothed, with a faint area under it: how something rises and falls over the hours of a day or the days of a month. One series in the accent, so no legend; the same scale, words, keys, tooltip and table as ColumnChart. Every point says its number in words (a screen reader, and a tooltip under the pointer or the focus), and a table under the chart holds every number. The points are a list named by `label` with one tab stop: ← → move along them, Home and End go to the ends. With `series`, two to four lines on the one scale, no area, each in a chart colour and named twice (a legend over the chart and a name at its end); each point says every series' value.",
+    "ja": {
+      "lede": "キーごとの値を 1 つずつ通る、なめらかにした線で、その下に淡い面があります。1 日の時間ごと、1 か月の日ごとに、何かがどう上下するかを示します。",
+      "rest": "系列はアクセントカラーの 1 つだけなので、凡例はありません。目盛り、言葉、キー、ツールチップ、表は ColumnChart と同じです。どの点も数値を言葉で伝え（スクリーンリーダー、およびポインターやフォーカスの下のツールチップ）、チャートの下の表にすべての数値があります。点は `label` を名前とするリストで、Tab の停止位置は 1 つです。← → で点を移動し、Home と End で両端に移動します。`series` を指定すると、1 つの目盛りの上に 2～4 本の線を描きます。面はなく、それぞれがチャートカラーで、名前は 2 か所に示されます（チャートの上の凡例と、線の終端の名前）。各点はすべての系列の値を伝えます。"
+    },
+    "tr": {
+      "lede": "Her anahtar için bir değerden geçen, yumuşatılmış bir çizgi; altında soluk bir alan: bir şeyin günün saatleri ya da ayın günleri boyunca nasıl yükselip alçaldığı.",
+      "rest": "Vurgu renginde tek bir seri, bu yüzden gösterge yok; ölçek, sözcükler, anahtarlar, ipucu balonu ve tablo ColumnChart'takiyle aynı. Her nokta sayısını sözcüklerle söyler (bir ekran okuyucu ve işaretçinin ya da odağın altında bir ipucu balonu), grafiğin altındaki bir tablo da her sayıyı içerir. Noktalar, `label` ile adlandırılan ve tek Tab durağı olan bir listedir: ← → noktalar boyunca ilerler, Home ve End uçlara gider. `series` ile tek ölçekte iki ila dört çizgi olur; alan yoktur, her biri bir grafik rengindedir ve iki kez adlandırılır (grafiğin üstünde bir gösterge ve çizginin ucunda bir ad); her nokta her serinin değerini söyler."
+    },
+    "ru": {
+      "lede": "Сглаженная линия через одно значение на каждый ключ, с бледной областью под ней: как что-то растёт и падает по часам суток или по дням месяца.",
+      "rest": "Один ряд акцентного цвета, поэтому без легенды; шкала, слова, ключи, подсказка и таблица те же, что у ColumnChart. Каждая точка сообщает своё число словами (программе чтения с экрана и во всплывающей подсказке под указателем или фокусом), а таблица под диаграммой содержит все числа. Точки — это список, названный через `label`, с одной остановкой Tab: ← → перемещают по ним, Home и End переходят к краям. С `series` — от двух до четырёх линий на одной шкале, без области, каждая своего цвета диаграммы и названа дважды (в легенде над диаграммой и именем у своего конца); каждая точка сообщает значение каждого ряда."
+    },
+    "zh": {
+      "lede": "一条经过平滑处理的线，穿过每个键对应的一个值，线下有一片淡淡的面积：展示某件事在一天的各个小时或一个月的各天里如何起落。",
+      "rest": "只有一个强调色的系列，所以没有图例；刻度、文字、键、工具提示和表格都与 ColumnChart 相同。每个点都用文字说出它的数值（面向屏幕阅读器，以及指针或焦点下的工具提示），图表下方的表格包含所有数值。这些点是一个由 `label` 命名的列表，只有一个 Tab 停靠点：← → 在点之间移动，Home 和 End 跳到两端。使用 `series` 时，同一刻度上有两到四条线，没有面积，每条线使用一种图表颜色，并标注两次名称（图表上方的图例，以及线末端的名称）；每个点会说出所有系列的值。"
+    },
+    "pt": {
+      "lede": "Uma linha que passa por um valor para cada chave, suavizada, com uma área tênue sob ela: como algo sobe e desce ao longo das horas de um dia ou dos dias de um mês.",
+      "rest": "Uma única série na cor de destaque, portanto sem legenda; a mesma escala, as mesmas palavras, chaves, tooltip e tabela do ColumnChart. Cada ponto diz o seu número em palavras (a um leitor de tela, e em um tooltip sob o ponteiro ou o foco), e uma tabela sob o gráfico contém todos os números. Os pontos são uma lista nomeada por `label` com uma única parada de Tab: ← → percorrem os pontos, Home e End vão para as pontas. Com `series`, de duas a quatro linhas em uma só escala, sem área, cada uma em uma cor de gráfico e nomeada duas vezes (uma legenda acima do gráfico e um nome no fim da linha); cada ponto diz o valor de todas as séries."
+    }
+  },
+  "sections": {
+    "Visits per Day": {
+      "en": "Thirty days, made up: the points are drawn (31 or fewer), the area under the line is a faint wash of its colour. `valueLabel` puts the number in words for the tooltip and a screen reader (\"3 visits\"). Point at the chart for a tooltip and a hairline down to the axis, or Tab to it and use ← → (Home and End for the ends); \"Show as a table\" opens every number.",
+      "ja": {
+        "title": "1 日あたりの訪問数",
+        "text": "架空の 30 日分です。点が描かれ（31 個以下の場合）、線の下の面はその色の淡い塗りです。`valueLabel` はツールチップとスクリーンリーダーのために数値を言葉にします（「3 visits」）。チャートにポインターを合わせると、ツールチップと軸まで下りる極細の線が表示されます。または Tab でチャートに移動して ← → を使います（Home と End で両端へ）。「Show as a table」ですべての数値が開きます。"
+      },
+      "tr": {
+        "title": "Günlük Ziyaret Sayısı",
+        "text": "Otuz gün, uydurma: noktalar çizilir (31 ya da daha az olduklarında), çizginin altındaki alan renginin soluk bir tonudur. `valueLabel` sayıyı ipucu balonu ve ekran okuyucu için sözcüklere döker (\"3 visits\"). İpucu balonu ve eksene inen kıl inceliğinde bir çizgi için grafiğin üzerine gelin ya da Tab ile grafiğe gidip ← → kullanın (uçlar için Home ve End); \"Show as a table\" bütün sayıları açar."
+      },
+      "ru": {
+        "title": "Посещений в день",
+        "text": "Тридцать дней, выдуманных: точки нарисованы (их 31 или меньше), область под линией — бледная заливка её цвета. `valueLabel` записывает число словами для подсказки и программы чтения с экрана («3 visits»). Наведите указатель на диаграмму, чтобы увидеть подсказку и волосяную линию до оси, или перейдите к диаграмме клавишей Tab и пользуйтесь ← → (Home и End — к краям); «Show as a table» открывает все числа."
+      },
+      "zh": {
+        "title": "每天的访问量",
+        "text": "三十天，数据为虚构：点会画出来（不超过 31 个时），线下的面积是其颜色的淡淡底色。`valueLabel` 把数值写成文字，供工具提示和屏幕阅读器使用（“3 visits”）。把指针指向图表，可看到工具提示和一条垂到坐标轴的极细线，或用 Tab 移到图表上再使用 ← →（Home 和 End 跳到两端）；“Show as a table”会展开所有数值。"
+      },
+      "pt": {
+        "title": "Visitas por Dia",
+        "text": "Trinta dias, inventados: os pontos são desenhados (31 ou menos), a área sob a linha é um matiz suave da cor dela. `valueLabel` põe o número em palavras para o tooltip e para um leitor de tela (\"3 visits\"). Aponte para o gráfico para ver um tooltip e uma linha finíssima até o eixo, ou chegue a ele com Tab e use ← → (Home e End para as pontas); \"Show as a table\" abre todos os números."
+      }
+    },
+    "By Hour": {
+      "en": "Requests by the hour they came in, as a line. `keyLabel` writes a key for each place it goes: `axis` under the chart, `short` in the tooltip and the table, `full` for a screen reader.",
+      "ja": {
+        "title": "時間ごと",
+        "text": "届いた時間ごとのリクエスト数を、線で示します。`keyLabel` は、キーを表示する場所ごとに書き分けます。`axis` はチャートの下、`short` はツールチップと表、`full` はスクリーンリーダー向けです。"
+      },
+      "tr": {
+        "title": "Saate Göre",
+        "text": "Geldikleri saate göre istekler, bir çizgi olarak. `keyLabel` bir anahtarı gittiği her yer için yazar: `axis` grafiğin altında, `short` ipucu balonunda ve tabloda, `full` ekran okuyucu için."
+      },
+      "ru": {
+        "title": "По часам",
+        "text": "Запросы по часам, в которые они пришли, в виде линии. `keyLabel` записывает ключ для каждого места, где он появляется: `axis` — под диаграммой, `short` — в подсказке и таблице, `full` — для программы чтения с экрана."
+      },
+      "zh": {
+        "title": "按小时",
+        "text": "按到达的小时统计的请求数，用一条线表示。`keyLabel` 为键出现的每个位置分别书写：`axis` 用在图表下方，`short` 用在工具提示和表格中，`full` 供屏幕阅读器使用。"
+      },
+      "pt": {
+        "title": "Por Hora",
+        "text": "Requisições pela hora em que chegaram, como uma linha. `keyLabel` escreve uma chave para cada lugar em que ela aparece: `axis` sob o gráfico, `short` no tooltip e na tabela, `full` para um leitor de tela."
+      }
+    },
+    "Ninety Days": {
+      "en": "Three months in the same width: with more than 31 points they are not drawn, only the line, and the point under the pointer or the focus shows. On a phone a press shows the tooltip over the point under the finger, and sliding left or right moves it along; the table has every day.",
+      "ja": {
+        "title": "90 日間",
+        "text": "同じ幅に 3 か月分です。点が 31 個を超えると点は描かれず、線だけになり、ポインターやフォーカスの下の点だけが表示されます。スマートフォンでは、押すと指の下の点の上にツールチップが表示され、左右にスライドするとツールチップが移動します。表にはすべての日があります。"
+      },
+      "tr": {
+        "title": "Doksan Gün",
+        "text": "Aynı genişlikte üç ay: 31'den çok nokta olduğunda noktalar çizilmez, yalnızca çizgi çizilir ve işaretçinin ya da odağın altındaki nokta görünür. Telefonda basmak, parmağın altındaki noktanın üzerinde ipucu balonunu gösterir, sola ya da sağa kaydırmak onu ilerletir; tabloda her gün vardır."
+      },
+      "ru": {
+        "title": "Девяносто дней",
+        "text": "Три месяца в той же ширине: когда точек больше 31, они не рисуются, только линия, и видна точка под указателем или фокусом. На телефоне нажатие показывает подсказку над точкой под пальцем, а движение влево или вправо перемещает её; в таблице есть каждый день."
+      },
+      "zh": {
+        "title": "九十天",
+        "text": "同样的宽度里放三个月：超过 31 个点时不再画点，只画线，并显示指针或焦点下的那个点。在手机上，按下时工具提示会显示在手指下那个点的上方，向左或向右滑动会让它随之移动；表格里有每一天。"
+      },
+      "pt": {
+        "title": "Noventa Dias",
+        "text": "Três meses na mesma largura: com mais de 31 pontos eles não são desenhados, só a linha, e aparece o ponto sob o ponteiro ou o foco. Em um celular, um toque mostra o tooltip acima do ponto sob o dedo, e deslizar para a esquerda ou para a direita o move; a tabela tem todos os dias."
+      }
+    },
+    "People, Bots and Others": {
+      "en": "More than one line on the one scale (for example people, bots and others each day). `series` names two to four fields of each point; each line takes the theme's chart colours (`--nv-chart-1` to `--nv-chart-4`, chosen for every theme so lines stay apart with full colour vision and the two common colour blindnesses), is named in a legend over the chart and again at its end, and each point says every value. The table has a column for each.",
+      "ja": {
+        "title": "人、ボット、その他",
+        "text": "1 つの目盛りの上に複数の線を描きます（たとえば 1 日ごとの人、ボット、その他）。`series` には各点のフィールドを 2～4 個指定します。それぞれの線はテーマのチャートカラーになり（`--nv-chart-1` から `--nv-chart-4`。通常の色覚でも、よくある 2 種類の色覚特性でも線が見分けられるよう、テーマごとに選ばれています）、チャートの上の凡例と線の終端の両方に名前が示され、各点はすべての値を伝えます。表にはそれぞれの列があります。"
+      },
+      "tr": {
+        "title": "İnsanlar, Botlar ve Diğerleri",
+        "text": "Tek ölçekte birden çok çizgi (örneğin her gün için insanlar, botlar ve diğerleri). `series` her noktanın iki ila dört alanını adlandırır; her çizgi temanın grafik renklerini alır (`--nv-chart-1` ile `--nv-chart-4` arası; çizgiler tam renk görüşünde de en yaygın iki renk körlüğünde de birbirinden ayrı kalsın diye her tema için seçilmiştir), grafiğin üstündeki bir göstergede ve bir kez de ucunda adlandırılır, her nokta da her değeri söyler. Tabloda her biri için bir sütun vardır."
+      },
+      "ru": {
+        "title": "Люди, боты и остальные",
+        "text": "Несколько линий на одной шкале (например, люди, боты и остальные за каждый день). `series` называет от двух до четырёх полей каждой точки; каждая линия берёт цвета диаграмм из темы (от `--nv-chart-1` до `--nv-chart-4`, подобранные для каждой темы так, чтобы линии различались и при полном цветовом зрении, и при двух распространённых видах дальтонизма), названа в легенде над диаграммой и ещё раз у своего конца, а каждая точка сообщает все значения. В таблице для каждой есть свой столбец."
+      },
+      "zh": {
+        "title": "人、机器人和其他",
+        "text": "同一刻度上有不止一条线（例如每天的人、机器人和其他）。`series` 指定每个点的两到四个字段；每条线采用主题的图表颜色（`--nv-chart-1` 到 `--nv-chart-4`，针对每个主题挑选，使线条在正常色觉和两种常见色觉障碍下都能区分开），在图表上方的图例中标注名称，并在线的末端再标注一次，每个点会说出所有的值。表格中每条线各占一列。"
+      },
+      "pt": {
+        "title": "Pessoas, Bots e Outros",
+        "text": "Mais de uma linha em uma só escala (por exemplo, pessoas, bots e outros a cada dia). `series` nomeia de dois a quatro campos de cada ponto; cada linha usa as cores de gráfico do tema (`--nv-chart-1` a `--nv-chart-4`, escolhidas para cada tema de modo que as linhas se distingam com visão de cores completa e com os dois tipos comuns de daltonismo), é nomeada em uma legenda acima do gráfico e de novo no seu fim, e cada ponto diz todos os valores. A tabela tem uma coluna para cada uma."
+      }
+    },
+    "Just the Line": {
+      "en": "`area={ false }` leaves the wash out, and `dots={ false }` the points, but for the one under the pointer or the focus (`dots` draws them all, even past 31). `table={ false }` leaves the table out: then give the numbers on the page some other way.",
+      "ja": {
+        "title": "線だけ",
+        "text": "`area={ false }` は淡い塗りを省き、`dots={ false }` は点を省きます。ただし、ポインターやフォーカスの下の点は表示されます（`dots` を指定すると、31 個を超えてもすべての点を描きます）。`table={ false }` は表を省きます。その場合は、ページ上で別の方法で数値を示してください。"
+      },
+      "tr": {
+        "title": "Yalnızca Çizgi",
+        "text": "`area={ false }` soluk dolguyu, `dots={ false }` ise noktaları çıkarır; işaretçinin ya da odağın altındaki nokta dışında (`dots` hepsini çizer, 31'i geçse bile). `table={ false }` tabloyu çıkarır: o zaman sayıları sayfada başka bir yolla verin."
+      },
+      "ru": {
+        "title": "Только линия",
+        "text": "`area={ false }` убирает заливку, а `dots={ false }` — точки, кроме той, что под указателем или фокусом (`dots` рисует их все, даже если их больше 31). `table={ false }` убирает таблицу: тогда приведите числа на странице другим способом."
+      },
+      "zh": {
+        "title": "只有线",
+        "text": "`area={ false }` 去掉底色，`dots={ false }` 去掉点，但指针或焦点下的那个点除外（`dots` 会画出所有点，即使超过 31 个）。`table={ false }` 去掉表格：这时请在页面上用其他方式给出这些数值。"
+      },
+      "pt": {
+        "title": "Só a Linha",
+        "text": "`area={ false }` deixa o matiz de fora, e `dots={ false }` os pontos, exceto o que está sob o ponteiro ou o foco (`dots` desenha todos, mesmo além de 31). `table={ false }` deixa a tabela de fora: nesse caso, apresente os números na página de outra forma."
+      }
+    },
+    "Nothing in This Range": {
+      "en": "No points: `emptyLabel` says so in the chart's place.",
+      "ja": {
+        "title": "この範囲にデータがないとき",
+        "text": "点はありません。`emptyLabel` が、チャートの代わりにそのことを伝えます。"
+      },
+      "tr": {
+        "title": "Bu Aralıkta Bir Şey Yok",
+        "text": "Nokta yok: `emptyLabel` bunu grafiğin yerinde söyler."
+      },
+      "ru": {
+        "title": "В этом диапазоне ничего нет",
+        "text": "Точек нет: `emptyLabel` сообщает об этом на месте диаграммы."
+      },
+      "zh": {
+        "title": "此范围内没有数据",
+        "text": "没有点：`emptyLabel` 会在图表的位置说明这一点。"
+      },
+      "pt": {
+        "title": "Nada Neste Intervalo",
+        "text": "Sem pontos: `emptyLabel` diz isso no lugar do gráfico."
+      }
+    },
+    "In the Dark Theme": {
+      "en": "The same line in Tokyo Neon, in a [Panel](#/Components/Panel): the line, the wash and the points take the theme's accent.",
+      "ja": {
+        "title": "ダークテーマで",
+        "text": "同じ線を Tokyo Neon で、[Panel](#/Components/Panel) の中に表示しています。線、淡い塗り、点はテーマのアクセントカラーになります。"
+      },
+      "tr": {
+        "title": "Koyu Temada",
+        "text": "Aynı çizgi Tokyo Neon'da, bir [Panel](#/Components/Panel) içinde: çizgi, soluk dolgu ve noktalar temanın vurgu rengini alır."
+      },
+      "ru": {
+        "title": "В тёмной теме",
+        "text": "Та же линия в Tokyo Neon, внутри [Panel](#/Components/Panel): линия, заливка и точки берут акцентный цвет темы."
+      },
+      "zh": {
+        "title": "在深色主题中",
+        "text": "同一条线放在 Tokyo Neon 中，位于一个 [Panel](#/Components/Panel) 里：线、底色和点都采用主题的强调色。"
+      },
+      "pt": {
+        "title": "No Tema Escuro",
+        "text": "A mesma linha no Tokyo Neon, em um [Panel](#/Components/Panel): a linha, o matiz e os pontos usam a cor de destaque do tema."
+      }
+    },
+    "The Tooltip Beside the Pointer": {
+      "en": "`tooltip=\"pointer\"` puts the tooltip beside the mouse and moves it with it, the number on a line of its own. Use it on a page of several charts read with a mouse, where the eye is already at the pointer. The keyboard and a finger keep the tooltip over the point. `tooltipVariant=\"surface\"` makes the tooltip a raised card of the theme's own surface, where the default bubble would shout over the data. ColumnChart takes both props.",
+      "ja": {
+        "title": "ポインターの横のツールチップ",
+        "text": "`tooltip=\"pointer\"` はツールチップをマウスの横に置き、マウスと一緒に動かします。数値は独立した 1 行になります。マウスで読むチャートがいくつも並ぶページで使ってください。そこでは目はすでにポインターの位置にあります。キーボードと指の場合、ツールチップは点の上のままです。`tooltipVariant=\"surface\"` は、ツールチップをテーマ自身のサーフェスによる浮き上がったカードにします。既定の吹き出しではデータより目立ちすぎる場合に使います。ColumnChart もこの 2 つの prop を受け取ります。"
+      },
+      "tr": {
+        "title": "İşaretçinin Yanındaki İpucu Balonu",
+        "text": "`tooltip=\"pointer\"` ipucu balonunu farenin yanına koyar ve onunla birlikte hareket ettirir; sayı kendi satırında durur. Bunu, fareyle okunan birkaç grafiğin bulunduğu bir sayfada kullanın; orada göz zaten işaretçidedir. Klavyede ve parmakla ipucu balonu noktanın üzerinde kalır. `tooltipVariant=\"surface\"` ipucu balonunu temanın kendi yüzeyinden yükseltilmiş bir karta dönüştürür; varsayılan balonun verinin üzerinde bağıracağı yerler içindir. ColumnChart iki prop'u da alır."
+      },
+      "ru": {
+        "title": "Подсказка рядом с указателем",
+        "text": "`tooltip=\"pointer\"` ставит подсказку рядом с мышью и двигает её вместе с ней, число — на отдельной строке. Используйте это на странице с несколькими диаграммами, которые читают мышью: там взгляд уже у указателя. При работе с клавиатуры и пальцем подсказка остаётся над точкой. `tooltipVariant=\"surface\"` делает подсказку приподнятой карточкой на собственной поверхности темы — там, где обычный пузырь перекрикивал бы данные. ColumnChart принимает оба prop."
+      },
+      "zh": {
+        "title": "指针旁的工具提示",
+        "text": "`tooltip=\"pointer\"` 把工具提示放在鼠标旁边并随鼠标移动，数值单独占一行。适合用在有多个图表、用鼠标阅读的页面上，那里视线本来就在指针处。使用键盘和手指时，工具提示仍然显示在点的上方。`tooltipVariant=\"surface\"` 让工具提示成为一张采用主题自身表面色的浮起卡片，用于默认气泡会盖过数据的场合。ColumnChart 也接受这两个 prop。"
+      },
+      "pt": {
+        "title": "O Tooltip ao Lado do Ponteiro",
+        "text": "`tooltip=\"pointer\"` coloca o tooltip ao lado do mouse e o move junto com ele, com o número em uma linha própria. Use-o em uma página com vários gráficos lidos com o mouse, onde o olhar já está no ponteiro. Com o teclado e com o dedo, o tooltip continua acima do ponto. `tooltipVariant=\"surface\"` faz do tooltip um cartão elevado na superfície do próprio tema, para onde o balão padrão gritaria sobre os dados. O ColumnChart aceita as duas props."
+      }
+    },
+    "Rules": {
+      "en": "- **One line in the accent; two to four in the chart colours.** One measure is one line in ColumnChart's colour (the theme's `chart-single`), no legend. Measures of the same kind and size (people, bots and others, all visits a day) can share the chart with `series`: each line in a chart colour, named in a legend and at its end (the names moved apart so they never touch), in forced colours dashed or dotted, so a line is never told by colour alone; no area under them. A fifth folds into Other or goes on a chart of its own. Two measures of a different size (requests and visitors) are still two charts, one under the other, never one chart with two scales.\n- **A 2 line, smoothed without overshoot.** The line is 2 wide at any size and curves through every point without going past either point of a stretch: it never bumps over the top or dips under zero where the data does not. The area under it is the same colour at 14%, a wash that carries nothing the line does not.\n- **Points when there are few.** Up to 31 points each gets an 8 dot; more, only the line, so 90 days do not turn into beads. The point under the pointer or the focus always shows, 10 across with a ring of the surface, and a hairline down the plot.\n- **ColumnChart's scale and words.** Hairlines at whole numbers, a few labels under the chart (each one up to seven; more, the first, the middle and the last), the number in words for every point (a screen reader, the tooltip), and every number in a table, so the tooltip only adds and never gates.\n- **One tab stop.** The points are a list named by `label`: Tab reaches it once, ← → move along it, Home and End go to the ends; each point's target is the whole height of the plot and its share of the width.",
+      "ja": {
+        "title": "ルール",
+        "text": "- **1 本ならアクセントカラー、2～4 本ならチャートカラー**。指標が 1 つなら、ColumnChart と同じ色（テーマの `chart-single`）の線 1 本で、凡例はありません。同じ種類で同じ大きさの指標（人、ボット、その他。いずれも 1 日の訪問数）は、`series` で 1 つのチャートを共有できます。それぞれの線はチャートカラーで、凡例と線の終端に名前が示され（名前同士が触れないよう離して置かれます）、強制カラーモードでは破線または点線になるので、線が色だけで区別されることはありません。線の下に面はありません。5 本目は Other にまとめるか、別のチャートにします。大きさの異なる 2 つの指標（リクエスト数と訪問者数）は、やはり上下に並べた 2 つのチャートにします。目盛りが 2 つあるチャートには決してしません。\n- **太さ 2 の線、行き過ぎのないなめらかさ**。線はどのサイズでも太さ 2 で、すべての点を通る曲線になり、区間の両端の点を越えることはありません。データがそうなっていないところで、上に盛り上がったり 0 より下に沈んだりすることはありません。線の下の面は同じ色の 14% で、線にないものは何も伝えない淡い塗りです。\n- **点は数が少ないときだけ**。31 個までは、それぞれの点に 8 のドットが付きます。それより多いときは線だけなので、90 日分が数珠つなぎになることはありません。ポインターやフォーカスの下の点は常に表示され、直径 10 でサーフェスの色の輪が付き、プロットを下る極細の線が引かれます。\n- **目盛りと言葉は ColumnChart と同じ**。整数の位置に極細の線、チャートの下に少しのラベル（7 個まではそれぞれ、それより多いときは最初、中央、最後）、すべての点について言葉にした数値（スクリーンリーダー、ツールチップ）、そして表にすべての数値があります。そのため、ツールチップは補足にすぎず、それがないと得られない情報はありません。\n- **Tab の停止位置は 1 つ**。点は `label` を名前とするリストです。Tab で一度だけそこに移動し、← → で点を移動し、Home と End で両端に移動します。各点のターゲットは、プロットの高さ全体と、幅のうちその点の取り分です。"
+      },
+      "tr": {
+        "title": "Kurallar",
+        "text": "- **Tek çizgi vurgu renginde; iki ila dört çizgi grafik renklerinde.** Tek ölçü, ColumnChart'ın rengindeki (temanın `chart-single` değeri) tek çizgidir, gösterge yoktur. Aynı türden ve aynı büyüklükteki ölçüler (insanlar, botlar ve diğerleri; hepsi günlük ziyaret) `series` ile grafiği paylaşabilir: her çizgi bir grafik rengindedir, bir göstergede ve ucunda adlandırılır (adlar hiç değmesinler diye birbirinden ayrılır), zorlanmış renkler modunda kesikli ya da noktalıdır, yani bir çizgi asla yalnızca renkle ayırt edilmez; altlarında alan yoktur. Beşincisi Other içine katılır ya da kendi grafiğine gider. Farklı büyüklükteki iki ölçü (istekler ve ziyaretçiler) yine alt alta iki grafiktir, asla iki ölçekli tek bir grafik değil.\n- **2'lik bir çizgi, taşmadan yumuşatılmış.** Çizgi her boyutta 2 genişliğindedir ve bir aralığın iki noktasından hiçbirini aşmadan her noktadan kıvrılarak geçer: verinin yapmadığı yerde asla tepenin üstüne çıkmaz ya da sıfırın altına inmez. Altındaki alan aynı rengin %14'üdür; çizginin taşımadığı hiçbir şeyi taşımayan soluk bir dolgu.\n- **Az olduklarında noktalar.** 31 noktaya kadar her biri 8'lik bir nokta alır; daha fazlaysa yalnızca çizgi, böylece 90 gün boncuk dizisine dönmez. İşaretçinin ya da odağın altındaki nokta her zaman görünür: 10 genişliğinde, yüzey renginde bir halkayla ve çizim alanından aşağı inen kıl inceliğinde bir çizgiyle.\n- **ColumnChart'ın ölçeği ve sözcükleri.** Tam sayılarda kıl inceliğinde çizgiler, grafiğin altında birkaç etiket (yediye kadar her biri; daha fazlaysa ilk, orta ve son), her nokta için sözcüklerle sayı (bir ekran okuyucu, ipucu balonu) ve bir tabloda her sayı; yani ipucu balonu yalnızca ek bilgidir, hiçbir şeyi kendine saklamaz.\n- **Tek Tab durağı.** Noktalar, `label` ile adlandırılan bir listedir: Tab ona bir kez ulaşır, ← → liste boyunca ilerler, Home ve End uçlara gider; her noktanın hedefi çizim alanının bütün yüksekliği ve genişlikten kendi payıdır."
+      },
+      "ru": {
+        "title": "Правила",
+        "text": "- **Одна линия — акцентного цвета; от двух до четырёх — цветов диаграммы.** Одна величина — это одна линия цвета ColumnChart (`chart-single` темы), без легенды. Величины одного рода и масштаба (люди, боты и остальные — всё это посещения за день) могут делить диаграмму через `series`: каждая линия своего цвета диаграммы, названа в легенде и у своего конца (имена раздвинуты, чтобы никогда не соприкасаться), в режиме принудительных цветов — штриховая или пунктирная, так что линию никогда не отличают только по цвету; области под ними нет. Пятая сворачивается в Other или уходит на отдельную диаграмму. Две величины разного масштаба (запросы и посетители) — это по-прежнему две диаграммы, одна под другой, но никогда не одна диаграмма с двумя шкалами.\n- **Линия толщиной 2, сглаженная без выбросов.** Линия имеет толщину 2 при любом размере и изгибается через каждую точку, не выходя за пределы ни одной из двух точек отрезка: она никогда не вздымается выше вершины и не опускается ниже нуля там, где этого не делают данные. Область под ней — тот же цвет на 14%, заливка, которая не несёт ничего, чего нет в линии.\n- **Точки, когда их мало.** До 31 точки каждая получает кружок размером 8; если больше — только линия, чтобы 90 дней не превращались в бусы. Точка под указателем или фокусом видна всегда: диаметром 10, с кольцом цвета поверхности и волосяной линией вниз по области построения.\n- **Шкала и слова ColumnChart.** Волосяные линии на целых числах, несколько подписей под диаграммой (каждая, если их до семи; если больше — первая, средняя и последняя), число словами для каждой точки (программа чтения с экрана, подсказка) и все числа в таблице, так что подсказка только дополняет и ничего не скрывает за собой.\n- **Одна остановка Tab.** Точки — это список, названный через `label`: Tab попадает в него один раз, ← → перемещают по нему, Home и End переходят к краям; область нажатия каждой точки — вся высота области построения и её доля ширины."
+      },
+      "zh": {
+        "title": "规则",
+        "text": "- **一条线用强调色；两到四条用图表颜色**。一个度量就是一条线，颜色与 ColumnChart 相同（主题的 `chart-single`），没有图例。种类和量级相同的度量（人、机器人和其他，都是每天的访问量）可以通过 `series` 共用一个图表：每条线使用一种图表颜色，在图例中和线的末端标注名称（名称会彼此错开，绝不相碰），在强制颜色模式下为虚线或点线，因此绝不会只靠颜色来区分线条；线下没有面积。第五条并入 Other，或单独放到一个图表中。量级不同的两个度量（请求数和访客数）仍然是上下排列的两个图表，绝不是带两个刻度的一个图表。\n- **线宽为 2，平滑但不过冲**。线在任何尺寸下都宽 2，以曲线穿过每个点，且不会超出一段线两端的任何一点：在数据没有这样变化的地方，它绝不会鼓过顶点，也不会沉到零以下。线下的面积是同一颜色的 14%，这层底色不承载线所没有的任何信息。\n- **点少时才画点**。不超过 31 个点时，每个点有一个 8 的圆点；更多时只画线，这样 90 天不会变成一串珠子。指针或焦点下的点始终显示，直径 10，带一圈表面色的环，并有一条贯穿绘图区向下的极细线。\n- **沿用 ColumnChart 的刻度和文字**。整数处有极细的线，图表下方有少量标签（不超过七个时每个都标；更多时只标第一个、中间一个和最后一个），每个点都有用文字表达的数值（屏幕阅读器、工具提示），所有数值都在表格里，因此工具提示只是补充，绝不是获取数值的唯一途径。\n- **一个 Tab 停靠点**。这些点是一个由 `label` 命名的列表：Tab 只到达它一次，← → 沿着它移动，Home 和 End 跳到两端；每个点的目标区域是绘图区的整个高度和它所占的那份宽度。"
+      },
+      "pt": {
+        "title": "Regras",
+        "text": "- **Uma linha na cor de destaque; de duas a quatro nas cores de gráfico.** Uma medida é uma linha na cor do ColumnChart (o `chart-single` do tema), sem legenda. Medidas do mesmo tipo e da mesma grandeza (pessoas, bots e outros, todos visitas por dia) podem dividir o gráfico com `series`: cada linha em uma cor de gráfico, nomeada em uma legenda e no seu fim (os nomes afastados para nunca se tocarem), tracejada ou pontilhada no modo de cores forçadas, de modo que uma linha nunca é identificada só pela cor; sem área sob elas. Uma quinta é agrupada em Other ou vai para um gráfico próprio. Duas medidas de grandezas diferentes (requisições e visitantes) continuam sendo dois gráficos, um sob o outro, nunca um gráfico com duas escalas.\n- **Uma linha de 2, suavizada sem ultrapassar.** A linha tem 2 de espessura em qualquer tamanho e faz a curva por todos os pontos sem passar de nenhum dos dois pontos de um trecho: ela nunca sobe além do topo nem desce abaixo de zero onde os dados não o fazem. A área sob ela é a mesma cor a 14%, um matiz que não carrega nada que a linha não carregue.\n- **Pontos quando são poucos.** Com até 31 pontos, cada um recebe uma bolinha de 8; com mais, só a linha, para que 90 dias não virem um colar de contas. O ponto sob o ponteiro ou o foco sempre aparece, com 10 de diâmetro, um anel da cor da superfície e uma linha finíssima descendo pela área do gráfico.\n- **A escala e as palavras do ColumnChart.** Linhas finíssimas nos números inteiros, alguns rótulos sob o gráfico (cada um até sete; com mais, o primeiro, o do meio e o último), o número em palavras para cada ponto (um leitor de tela, o tooltip) e todos os números em uma tabela, então o tooltip só acrescenta e nunca é a única forma de chegar a um número.\n- **Uma única parada de Tab.** Os pontos são uma lista nomeada por `label`: Tab chega a ela uma vez, ← → percorrem a lista, Home e End vão para as pontas; o alvo de cada ponto é toda a altura da área do gráfico e a sua parte da largura."
+      }
+    }
+  }
+}

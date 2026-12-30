@@ -1,0 +1,211 @@
+{
+  "description": {
+    "en": "A progress bar: how far along something is. Screen readers hear it as a\nprogress bar with its label and value (\"Uploading, progress bar, 40%\").\nIts status is never color alone: with a label or showValue it shows as an\nicon and a word too, and screen readers hear the word.",
+    "ja": {
+      "lede": "プログレスバーです。何かがどこまで進んだかを示します。",
+      "rest": "スクリーンリーダーには、ラベルと値を伴うプログレスバーとして読み上げられます（「Uploading, progress bar, 40%」）。ステータスを色だけで伝えることはありません。ラベルまたは showValue があれば、アイコンと言葉でも表示され、スクリーンリーダーにはその言葉が読み上げられます。"
+    },
+    "tr": {
+      "lede": "Bir ilerleme çubuğu: bir şeyin ne kadar ilerlediği.",
+      "rest": "Ekran okuyucular onu etiketi ve değeriyle bir ilerleme çubuğu olarak okur (\"Uploading, progress bar, 40%\"). Durumu asla yalnızca renkle anlatılmaz: bir etiket ya da showValue varsa bir simge ve bir sözcük olarak da görünür, ekran okuyucular da o sözcüğü okur."
+    },
+    "ru": {
+      "lede": "Индикатор выполнения: насколько что-то продвинулось.",
+      "rest": "Программы чтения с экрана объявляют его как индикатор выполнения с меткой и значением («Uploading, progress bar, 40%»). Его статус никогда не передаётся только цветом: при наличии метки или showValue он показан ещё и значком и словом, и программы чтения с экрана произносят это слово."
+    },
+    "zh": {
+      "lede": "进度条：表示某件事进行到了哪里。",
+      "rest": "屏幕阅读器会把它读作带有标签和数值的进度条（“Uploading, progress bar, 40%”）。它的状态从不只靠颜色表达：有标签或 showValue 时，状态还会显示为一个图标和一个词，屏幕阅读器也会读出这个词。"
+    },
+    "pt": {
+      "lede": "Uma barra de progresso: o quanto algo já avançou.",
+      "rest": "Leitores de tela a anunciam como uma barra de progresso com seu rótulo e valor (\"Uploading, progress bar, 40%\"). Seu status nunca é só cor: com um rótulo ou showValue, ele aparece também como um ícone e uma palavra, e os leitores de tela dizem a palavra."
+    }
+  },
+  "sections": {
+    "How Far Along": {
+      "en": "Shows how far along something is. Give it a `label` (what is in progress) and, where the number helps, `showValue`. Screen readers hear \"Uploading, progress bar, 40%\" and hear it change. The bar glides to each new share in 0.3 seconds, quick to start so it keeps up with its words, rather than jumping; with less motion asked for, it steps.",
+      "ja": {
+        "title": "どこまで進んだか",
+        "text": "何かがどこまで進んだかを示します。`label`（何が進行中か）を指定し、数字が役立つ場合は `showValue` も指定します。スクリーンリーダーには「Uploading, progress bar, 40%」と読み上げられ、変化も伝わります。バーは新しい割合へ、ジャンプするのではなく 0.3 秒で滑らかに伸びます。出だしが速いので、言葉に遅れません。動きを減らす設定のときは、段階的に切り替わります。"
+      },
+      "tr": {
+        "title": "Ne Kadar İlerledi",
+        "text": "Bir şeyin ne kadar ilerlediğini gösterir. Ona bir `label` (neyin sürdüğü) ve sayının işe yaradığı yerde `showValue` verin. Ekran okuyucular \"Uploading, progress bar, 40%\" der ve değiştiğini de bildirir. Çubuk her yeni orana sıçramak yerine 0,3 saniyede kayarak gelir; sözcüklerine ayak uydursun diye hızlı başlar. Daha az hareket istendiğinde adım adım değişir."
+      },
+      "ru": {
+        "title": "Насколько продвинулось",
+        "text": "Показывает, насколько что-то продвинулось. Задайте `label` (что именно выполняется) и, если число полезно, `showValue`. Программы чтения с экрана произносят «Uploading, progress bar, 40%» и сообщают об изменениях. Полоса плавно доходит до каждой новой доли за 0,3 секунды, а не прыгает; она быстро стартует, чтобы не отставать от своих слов. Если запрошено меньше движения, она меняется шагами."
+      },
+      "zh": {
+        "title": "进行到哪里",
+        "text": "显示某件事进行到了哪里。给它一个 `label`（正在进行的是什么），在数字有帮助的地方再加上 `showValue`。屏幕阅读器会读出“Uploading, progress bar, 40%”，并读出它的变化。进度条会在 0.3 秒内平滑地滑到每个新的比例，而不是跳过去；它起步很快，以便跟上文字。在要求减少动效时，它会直接切换。"
+      },
+      "pt": {
+        "title": "O Quanto Avançou",
+        "text": "Mostra o quanto algo já avançou. Dê a ela um `label` (o que está em andamento) e, onde o número ajudar, `showValue`. Leitores de tela dizem \"Uploading, progress bar, 40%\" e anunciam a mudança. A barra desliza até cada nova proporção em 0,3 segundo, com início rápido para acompanhar o texto, em vez de saltar; quando se pede menos movimento, ela muda em degraus."
+      }
+    },
+    "Status": {
+      "en": "The status colors the bar, and with `showValue` it is also an icon and a word (Done, Needs attention, Failed), so it never rests on color alone. Screen readers hear the word: \"100%, Done\".",
+      "ja": {
+        "title": "ステータス",
+        "text": "ステータスはバーに色を付け、`showValue` があればアイコンと言葉（Done、Needs attention、Failed）でも示されるので、色だけに頼ることはありません。スクリーンリーダーにはその言葉が読み上げられます（「100%, Done」）。"
+      },
+      "tr": {
+        "title": "Durum",
+        "text": "Durum çubuğu renklendirir; `showValue` ile ayrıca bir simge ve bir sözcük olur (Done, Needs attention, Failed), böylece asla yalnızca renge dayanmaz. Ekran okuyucular sözcüğü okur: \"100%, Done\"."
+      },
+      "ru": {
+        "title": "Статус",
+        "text": "Статус окрашивает полосу, а с `showValue` он ещё и значок и слово (Done, Needs attention, Failed), так что он никогда не держится на одном цвете. Программы чтения с экрана произносят слово: «100%, Done»."
+      },
+      "zh": {
+        "title": "状态",
+        "text": "状态会给进度条上色，加上 `showValue` 时它还是一个图标和一个词（Done、Needs attention、Failed），因此绝不只依赖颜色。屏幕阅读器会读出这个词：“100%, Done”。"
+      },
+      "pt": {
+        "title": "Status",
+        "text": "O status colore a barra e, com `showValue`, é também um ícone e uma palavra (Done, Needs attention, Failed), de modo que nunca depende só da cor. Leitores de tela dizem a palavra: \"100%, Done\"."
+      }
+    },
+    "In Another Language": {
+      "en": "`locale` writes the percent the language's way, here with the sign first (%40, %100); `statusLabel` is the status's word (\"Tamamlandı\", done), beside its icon and heard after the value (\"%100, Tamamlandı\"); and `label` names the bar, because without one a screen reader hears \"Progress\". `lang` on each tells a screen reader to read it in Turkish. For any other way of writing the number, `format`: (n) => `${n} percent`.",
+      "ja": {
+        "title": "別の言語で",
+        "text": "`locale` はパーセントをその言語の書き方で書きます。ここでは記号が先です（%40、%100）。`statusLabel` はステータスの言葉（「Tamamlandı」、完了の意味）で、アイコンの横に表示され、値の後に読み上げられます（「%100, Tamamlandı」）。`label` はバーに名前を付けます。これがないと、スクリーンリーダーには「Progress」と読み上げられるからです。それぞれの `lang` は、スクリーンリーダーにトルコ語で読むよう伝えます。数字をほかの書き方にしたい場合は `format` を使います：(n) => `${n} percent`。"
+      },
+      "tr": {
+        "title": "Başka Bir Dilde",
+        "text": "`locale` yüzdeyi dilin kendi biçiminde yazar, burada işaret öndedir (%40, %100); `statusLabel` durumun sözcüğüdür (\"Tamamlandı\"), simgesinin yanında durur ve değerden sonra okunur (\"%100, Tamamlandı\"); `label` de çubuğa ad verir, çünkü o olmadan ekran okuyucu \"Progress\" der. Her birindeki `lang`, ekran okuyucuya onu Türkçe okumasını söyler. Sayıyı başka bir biçimde yazmak için `format`: (n) => `${n} percent`."
+      },
+      "ru": {
+        "title": "На другом языке",
+        "text": "`locale` пишет процент так, как принято в языке, здесь со знаком впереди (%40, %100); `statusLabel` — слово статуса («Tamamlandı», «готово»), оно стоит рядом со значком и произносится после значения («%100, Tamamlandı»); а `label` даёт полосе имя, потому что без него программа чтения с экрана произносит «Progress». `lang` на каждой сообщает программе чтения с экрана, что читать нужно по-турецки. Для любой другой записи числа — `format`: (n) => `${n} percent`."
+      },
+      "zh": {
+        "title": "在另一种语言中",
+        "text": "`locale` 按该语言的方式书写百分比，这里符号在前（%40、%100）；`statusLabel` 是状态的用词（“Tamamlandı”，意为完成），显示在图标旁边，并在数值之后读出（“%100, Tamamlandı”）；`label` 为进度条命名，因为没有它时屏幕阅读器会读成“Progress”。每个进度条上的 `lang` 告诉屏幕阅读器用土耳其语朗读。数字需要其他写法时，用 `format`：(n) => `${n} percent`。"
+      },
+      "pt": {
+        "title": "Em Outro Idioma",
+        "text": "`locale` escreve a porcentagem do jeito do idioma, aqui com o sinal na frente (%40, %100); `statusLabel` é a palavra do status (\"Tamamlandı\", concluído), ao lado do ícone e dita depois do valor (\"%100, Tamamlandı\"); e `label` dá nome à barra, porque sem ele um leitor de tela diz \"Progress\". `lang` em cada uma diz ao leitor de tela para lê-la em turco. Para qualquer outra forma de escrever o número, `format`: (n) => `${n} percent`."
+      }
+    },
+    "Sizes": {
+      "en": "Small, medium (the default) and large, each with its label over it.",
+      "ja": {
+        "title": "サイズ",
+        "text": "small、medium（既定）、large があり、それぞれラベルがバーの上に付きます。"
+      },
+      "tr": {
+        "title": "Boyutlar",
+        "text": "small, medium (varsayılan) ve large; her birinin etiketi üstündedir."
+      },
+      "ru": {
+        "title": "Размеры",
+        "text": "small, medium (по умолчанию) и large, у каждого метка над полосой."
+      },
+      "zh": {
+        "title": "尺寸",
+        "text": "small、medium（默认）和 large，各自的标签都在上方。"
+      },
+      "pt": {
+        "title": "Tamanhos",
+        "text": "small, medium (o padrão) e large, cada um com seu rótulo acima."
+      }
+    },
+    "Its Label for Screen Readers Only": {
+      "en": "Give every bar a `label`: it is what a screen reader calls it (\"Downloading Blade Sign, Garland Ave, progress bar, 35%\"). Where the words beside the bar already say what it is, as on a DownloadCard, `hideLabel` keeps the label for screen readers only, so it is not written twice.",
+      "ja": {
+        "title": "スクリーンリーダー専用のラベル",
+        "text": "すべてのバーに `label` を付けてください。スクリーンリーダーがバーを呼ぶ名前になります（「Downloading Blade Sign, Garland Ave, progress bar, 35%」）。DownloadCard のように、バーの横の言葉がすでに内容を伝えている場合は、`hideLabel` でラベルをスクリーンリーダー専用にでき、同じことが二度書かれません。"
+      },
+      "tr": {
+        "title": "Etiketi Yalnızca Ekran Okuyucular İçin",
+        "text": "Her çubuğa bir `label` verin: ekran okuyucu onu bu adla anar (\"Downloading Blade Sign, Garland Ave, progress bar, 35%\"). Çubuğun yanındaki sözcükler ne olduğunu zaten söylüyorsa, bir DownloadCard'da olduğu gibi, `hideLabel` etiketi yalnızca ekran okuyucular için tutar; böylece iki kez yazılmaz."
+      },
+      "ru": {
+        "title": "Метка только для программ чтения с экрана",
+        "text": "Задавайте каждой полосе `label`: так её называет программа чтения с экрана («Downloading Blade Sign, Garland Ave, progress bar, 35%»). Там, где слова рядом с полосой уже говорят, что это, как в DownloadCard, `hideLabel` оставляет метку только для программ чтения с экрана, чтобы она не была написана дважды."
+      },
+      "zh": {
+        "title": "仅供屏幕阅读器使用的标签",
+        "text": "给每个进度条一个 `label`：屏幕阅读器就用它来称呼进度条（“Downloading Blade Sign, Garland Ave, progress bar, 35%”）。如果进度条旁边的文字已经说明了它是什么，比如在 DownloadCard 上，`hideLabel` 会让标签仅供屏幕阅读器使用，这样就不会写两遍。"
+      },
+      "pt": {
+        "title": "Rótulo Só para Leitores de Tela",
+        "text": "Dê a cada barra um `label`: é como um leitor de tela a chama (\"Downloading Blade Sign, Garland Ave, progress bar, 35%\"). Onde o texto ao lado da barra já diz o que ela é, como em um DownloadCard, `hideLabel` mantém o rótulo apenas para leitores de tela, para que não seja escrito duas vezes."
+      }
+    },
+    "Two Colours": {
+      "en": "For a few bars side by side, each saying how much (skills, scores), `fill=\"gradient\"` fades the bar along its length, from the theme's `progress-from` to its `progress-to`, and the number beside it takes the accent. Tokyo Neon runs from teal to violet; the other themes fade from their accent to their accent's fill, except where those are the same colour or nearly (Apollo White, Paper, Dopamine and Outworld): there the bar fades from the accent into the theme's code-keyword purple. Only an active bar: success, warning and critical keep their one colour, because the colour is what they mean.",
+      "ja": {
+        "title": "2 色",
+        "text": "スキルやスコアのように、それぞれが量を示すバーを数本並べる場合、`fill=\"gradient\"` でバーを長さ方向のグラデーションにできます。テーマの `progress-from` から `progress-to` へ変化し、横の数字はアクセントの色になります。Tokyo Neon ではティールからバイオレットへ変化します。ほかのテーマではアクセントからアクセントの塗りへ変化しますが、その 2 色が同じかほぼ同じテーマ（Apollo White、Paper、Dopamine、Outworld）は例外で、バーはアクセントからテーマのコードキーワードの紫へ変化します。対象は進行中のバーだけです。success、warning、critical は 1 色のままです。その色自体が意味だからです。"
+      },
+      "tr": {
+        "title": "İki Renk",
+        "text": "Yan yana duran ve her biri bir miktar söyleyen birkaç çubuk için (beceriler, puanlar) `fill=\"gradient\"` çubuğu boyunca geçişli yapar: temanın `progress-from` renginden `progress-to` rengine; yanındaki sayı da vurgu rengini alır. Tokyo Neon turkuazdan menekşe rengine gider; diğer temalar vurgu renginden vurgu dolgusuna geçer; bu ikisinin aynı ya da neredeyse aynı renk olduğu temalar dışında (Apollo White, Paper, Dopamine ve Outworld): orada çubuk vurgu renginden temanın kod anahtar sözcüğü moruna geçer. Yalnızca etkin bir çubuk için: success, warning ve critical tek renklerini korur, çünkü anlamları o renktir."
+      },
+      "ru": {
+        "title": "Два цвета",
+        "text": "Для нескольких полос рядом, каждая из которых показывает «сколько» (навыки, оценки), `fill=\"gradient\"` плавно меняет цвет полосы по её длине, от `progress-from` темы к её `progress-to`, а число рядом получает акцентный цвет. В Tokyo Neon — от бирюзового к фиолетовому; в остальных темах — от акцентного цвета к акцентной заливке, кроме тех, где они совпадают или почти совпадают (Apollo White, Paper, Dopamine и Outworld): там полоса переходит от акцентного цвета к фиолетовому цвету ключевых слов кода темы. Только для активной полосы: success, warning и critical сохраняют свой единственный цвет, потому что цвет и есть их смысл."
+      },
+      "zh": {
+        "title": "两种颜色",
+        "text": "用于并排的几个进度条，每个都表示多少（技能、分数）：`fill=\"gradient\"` 让进度条沿长度方向渐变，从主题的 `progress-from` 到 `progress-to`，旁边的数字采用强调色。Tokyo Neon 从青色渐变到紫罗兰色；其他主题从强调色渐变到强调色填充，但这两者相同或几乎相同的主题除外（Apollo White、Paper、Dopamine 和 Outworld）：在那里进度条从强调色渐变到主题的代码关键字紫色。仅适用于进行中的进度条：success、warning 和 critical 保持各自的单一颜色，因为颜色就是它们的含义。"
+      },
+      "pt": {
+        "title": "Duas Cores",
+        "text": "Para algumas barras lado a lado, cada uma dizendo quanto (habilidades, pontuações), `fill=\"gradient\"` esmaece a barra ao longo do comprimento, do `progress-from` do tema ao seu `progress-to`, e o número ao lado recebe o destaque. O Tokyo Neon vai do verde-azulado ao violeta; os outros temas vão do destaque ao preenchimento do destaque, exceto onde os dois são a mesma cor ou quase (Apollo White, Paper, Dopamine e Outworld): ali a barra vai do destaque ao roxo das palavras-chave de código do tema. Só uma barra ativa: success, warning e critical mantêm sua cor única, porque a cor é o que elas significam."
+      }
+    },
+    "The Top One": {
+      "en": "`highlight` picks one bar out from the others, the one to look at first: it takes two colours of its own, `progress-highlight-from` to `progress-highlight-to`, and its number the warning colour. One to a list, or none stands out. The glow johnyagiz.dev puts around it stays that site's own: a NURVUS bar has no shadow.",
+      "ja": {
+        "title": "トップの 1 本",
+        "text": "`highlight` は、ほかのバーの中から最初に見てほしい 1 本を際立たせます。そのバーは独自の 2 色、`progress-highlight-from` から `progress-highlight-to` を使い、数字は警告色になります。リストに 1 本だけにしてください。そうしないと、どれも目立ちません。johnyagiz.dev がその周りに付けている光彩は、あのサイト独自のものです。NURVUS のバーに影はありません。"
+      },
+      "tr": {
+        "title": "En Öndeki",
+        "text": "`highlight` bir çubuğu diğerlerinden ayırır, ilk bakılacak olanı: kendine ait iki renk alır, `progress-highlight-from` renginden `progress-highlight-to` rengine; sayısı da uyarı rengini alır. Bir listede bir tane olsun, yoksa hiçbiri öne çıkmaz. johnyagiz.dev'in çevresine koyduğu parıltı o sitenin kendisine aittir: bir NURVUS çubuğunun gölgesi yoktur."
+      },
+      "ru": {
+        "title": "Главная полоса",
+        "text": "`highlight` выделяет одну полосу среди остальных — ту, на которую нужно посмотреть первой: она получает два собственных цвета, от `progress-highlight-from` к `progress-highlight-to`, а её число — цвет предупреждения. Одна на список, иначе не выделяется ни одна. Свечение, которое johnyagiz.dev добавляет вокруг неё, остаётся особенностью того сайта: у полосы NURVUS нет тени."
+      },
+      "zh": {
+        "title": "最突出的一个",
+        "text": "`highlight` 从其他进度条中挑出一个，也就是最先要看的那个：它使用自己的两种颜色，从 `progress-highlight-from` 到 `progress-highlight-to`，数字采用警告色。一个列表里只用一个，否则就没有哪个突出了。johnyagiz.dev 在它周围加的光晕是那个网站自己的：NURVUS 的进度条没有阴影。"
+      },
+      "pt": {
+        "title": "A Principal",
+        "text": "`highlight` separa uma barra das outras, aquela para olhar primeiro: ela recebe duas cores próprias, de `progress-highlight-from` a `progress-highlight-to`, e seu número, a cor de aviso. Uma por lista, ou nenhuma se destaca. O brilho que johnyagiz.dev põe em volta dela continua sendo daquele site: uma barra do NURVUS não tem sombra."
+      }
+    },
+    "Sliding In": {
+      "en": "With `slideIn` the bar starts at 0 and slides to its value the first time it is on screen, once, in 1.1 seconds, fast at first and settling slowly; after that a new value glides in 0.3 seconds, as on any bar. It is for bars read as the page comes to them, like these, not for work going on: there a bar that moves by itself says something is happening. Screen readers hear the real value from the start, and with less motion asked for the bar is simply at its value. It waits until 18% of it is in the window, not counting the window's lowest 8%, on the web and in React Native.",
+      "ja": {
+        "title": "スライドイン",
+        "text": "`slideIn` を付けると、バーは 0 から始まり、初めて画面に現れたときに一度だけ、1.1 秒で値まで滑って伸びます。最初は速く、ゆっくり落ち着きます。その後の新しい値は、ほかのバーと同じく 0.3 秒で滑らかに変わります。これは、ここにあるバーのように、ページがそこまで来たときに読まれるバーのためのもので、進行中の作業のためのものではありません。作業中のバーがひとりでに動くと、何かが起きているという意味になってしまいます。スクリーンリーダーには最初から実際の値が読み上げられ、動きを減らす設定のときは、バーは単にその値の位置にあります。バーの 18% がウィンドウに入るまで待ちます（ウィンドウの下端 8% は数えません）。Web でも React Native でも同じです。"
+      },
+      "tr": {
+        "title": "Kayarak Gelme",
+        "text": "`slideIn` ile çubuk 0'dan başlar ve ekranda ilk göründüğünde, bir kez, 1,1 saniyede değerine kayar; önce hızlı, sonra yavaşça yerine oturarak. Ondan sonra yeni bir değer, her çubukta olduğu gibi 0,3 saniyede kayarak gelir. Buradakiler gibi, sayfa onlara ulaştığında okunan çubuklar içindir; süren bir iş için değil: orada kendi kendine hareket eden bir çubuk bir şeylerin olduğunu söyler. Ekran okuyucular baştan itibaren gerçek değeri okur; daha az hareket istendiğinde de çubuk doğrudan değerindedir. Çubuğun %18'i pencereye girene kadar bekler (pencerenin en alttaki %8'i sayılmaz); web'de de React Native'de de."
+      },
+      "ru": {
+        "title": "Плавное появление",
+        "text": "Со `slideIn` полоса начинает с 0 и доезжает до своего значения, когда впервые оказывается на экране, один раз, за 1,1 секунды: сначала быстро, затем медленно замирая; после этого новое значение приходит плавно за 0,3 секунды, как у любой полосы. Это для полос, которые читают, когда страница до них доходит, как эти, а не для идущей работы: там полоса, которая движется сама, говорит о том, что что-то происходит. Программы чтения с экрана с самого начала получают настоящее значение, а если запрошено меньше движения, полоса просто стоит на своём значении. Она ждёт, пока 18% её не окажется в окне, не считая нижних 8% окна, — и в вебе, и в React Native."
+      },
+      "zh": {
+        "title": "滑入",
+        "text": "使用 `slideIn` 时，进度条从 0 开始，在第一次出现在屏幕上时滑到它的数值，只滑一次，用时 1.1 秒，先快后慢地停稳；此后新的数值在 0.3 秒内滑到位，与任何进度条一样。它适合像这里这样、页面来到它们面前时才被阅读的进度条，不适合正在进行的工作：在那里，自己会动的进度条意味着有事情正在发生。屏幕阅读器从一开始就读到真实数值；在要求减少动效时，进度条直接处于它的数值。它会等到自身的 18% 进入窗口后才开始（窗口最下方的 8% 不计入），在网页和 React Native 中都是如此。"
+      },
+      "pt": {
+        "title": "Entrada Deslizando",
+        "text": "Com `slideIn`, a barra começa em 0 e desliza até seu valor na primeira vez em que aparece na tela, uma única vez, em 1,1 segundo, rápida no início e assentando devagar; depois disso, um novo valor desliza em 0,3 segundo, como em qualquer barra. É para barras lidas quando a página chega até elas, como estas, não para trabalho em andamento: ali, uma barra que se move sozinha diz que algo está acontecendo. Leitores de tela recebem o valor real desde o início e, quando se pede menos movimento, a barra simplesmente está no seu valor. Ela espera até que 18% dela esteja na janela, sem contar os 8% inferiores da janela, na web e no React Native."
+      }
+    }
+  }
+}

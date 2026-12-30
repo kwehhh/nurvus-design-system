@@ -1,0 +1,73 @@
+{
+  "description": {
+    "en": "One line of a dashboard: what it is, how many or how much, and a way in.\nWith href it is a link and with onClick a button, so a screen reader says\nthe label and the value as its name (\"Waiting on you 3, link\"); without\neither it is a plain row. Rows in a stack get a hairline between them.",
+    "ja": {
+      "lede": "ダッシュボードの 1 行です。それが何か、いくつあるか（どれだけあるか）、そしてそこへの入り口を示します。",
+      "rest": "href を渡すとリンクに、onClick を渡すとボタンになり、スクリーンリーダーはラベルと値をその名前として読み上げます（「Waiting on you 3, link」）。どちらもなければ、ただの行です。行を積み重ねると、行の間に細い罫線が入ります。"
+    },
+    "tr": {
+      "lede": "Bir panonun tek satırı: ne olduğu, kaç tane ya da ne kadar olduğu ve içeri giden bir yol.",
+      "rest": "href ile bir bağlantı, onClick ile bir düğme olur; böylece ekran okuyucu etiketi ve değeri onun adı olarak söyler (\"Waiting on you 3, link\"); ikisi de yoksa düz bir satırdır. Üst üste dizilen satırların arasına ince bir çizgi girer."
+    },
+    "ru": {
+      "lede": "Одна строка панели показателей: что это, сколько этого и как туда перейти.",
+      "rest": "С href это ссылка, а с onClick — кнопка, поэтому программа чтения с экрана произносит подпись и значение как её имя («Waiting on you 3, link»); без того и другого это обычная строка. Между строками в стопке проходит тонкая линия."
+    },
+    "zh": {
+      "lede": "仪表盘中的一行：它是什么、有多少，以及进入的入口。",
+      "rest": "有 href 时它是链接，有 onClick 时它是按钮，因此屏幕阅读器会把标签和值作为它的名称读出（“Waiting on you 3, link”）；两者都没有时，它就是普通的一行。多行堆叠时，行与行之间有一条细线。"
+    },
+    "pt": {
+      "lede": "Uma linha de um painel: o que é, quantos ou quanto, e um caminho para entrar.",
+      "rest": "Com href é um link e com onClick um botão, então um leitor de tela diz o rótulo e o valor como seu nome (\"Waiting on you 3, link\"); sem nenhum dos dois, é uma linha simples. Linhas empilhadas ganham um fio fino entre elas."
+    }
+  },
+  "sections": {
+    "Urgent": {
+      "en": "`urgent` only when the row needs someone to act: the value turns accent and bold. On every row, it would mean nothing.",
+      "ja": {
+        "title": "緊急",
+        "text": "`urgent` は、その行が誰かの対応を必要とするときだけ使います。値がアクセントカラーの太字になります。すべての行に付けると、何の意味もなくなります。"
+      },
+      "tr": {
+        "title": "Acil",
+        "text": "`urgent` yalnızca satır birinin harekete geçmesini gerektirdiğinde: değer vurgu rengine ve kalın yazıya döner. Her satırda olsaydı hiçbir anlamı kalmazdı."
+      },
+      "ru": {
+        "title": "Срочно",
+        "text": "`urgent` — только когда строка требует чьих-то действий: значение становится акцентным и полужирным. На каждой строке он ничего бы не значил."
+      },
+      "zh": {
+        "title": "紧急",
+        "text": "只有当这一行需要有人处理时才用 `urgent`：值会变为强调色并加粗。如果每一行都用，它就失去了意义。"
+      },
+      "pt": {
+        "title": "Urgente",
+        "text": "`urgent` só quando a linha precisa que alguém aja: o valor fica na cor de destaque e em negrito. Em todas as linhas, não significaria nada."
+      }
+    },
+    "A Long Value": {
+      "en": "The label keeps its words and a long value wraps at the right, so on a phone an email or an address never pushes the label out of the row. A label longer than the row less 6rem ends in \"…\".",
+      "ja": {
+        "title": "長い値",
+        "text": "ラベルは文字をそのまま保ち、長い値は右側で折り返します。そのためスマートフォンでも、メールアドレスや住所がラベルを行の外へ押し出すことはありません。行の幅から 6rem を引いた長さを超えるラベルは「…」で終わります。"
+      },
+      "tr": {
+        "title": "Uzun Bir Değer",
+        "text": "Etiket sözcüklerini korur, uzun bir değer de sağda alt satıra geçer; böylece telefonda bir e-posta ya da adres etiketi asla satırın dışına itmez. Satırın 6rem eksiğinden uzun bir etiket \"…\" ile biter."
+      },
+      "ru": {
+        "title": "Длинное значение",
+        "text": "Подпись сохраняет свои слова, а длинное значение переносится справа, поэтому на телефоне адрес почты или обычный адрес никогда не вытесняет подпись из строки. Подпись длиннее строки за вычетом 6rem заканчивается на «…»."
+      },
+      "zh": {
+        "title": "较长的值",
+        "text": "标签保留完整的文字，较长的值在右侧换行，因此在手机上，邮箱或地址绝不会把标签挤出这一行。标签长度超过行宽减去 6rem 时，以“…”结尾。"
+      },
+      "pt": {
+        "title": "Um Valor Longo",
+        "text": "O rótulo mantém suas palavras e um valor longo quebra de linha à direita, então em um celular um e-mail ou um endereço nunca empurra o rótulo para fora da linha. Um rótulo mais longo que a linha menos 6rem termina em \"…\"."
+      }
+    }
+  }
+}

@@ -15,6 +15,8 @@ import Logo from '../components/Logo';
 
 /* eslint-disable react/no-danger -- the HTML is our own .md / docblocks */
 
+const tagsAsWords = (text) => String(text || '').split(/(`[^`]*`)/).map((piece, i) => (i % 2 ? piece : piece.replace(/<(\/?[a-z][a-z0-9-]*)>/g, '&lt;$1&gt;'))).join('');
+
 /** An example's Respawn code (the docs plugin's, from tools/respawn-code.mjs), if it has one. */
 const respawnOf = (component, part) => (component.respawn && component.respawn[part.code] && component.respawn[part.code].code) || undefined;
 /**
@@ -62,7 +64,9 @@ export default function ComponentPage({ component }) {
   const caption = captionLines.join('\n').trim();
   // The .md's own opening line when it gives one (`<!-- lede: … -->`, the docs plugin); else the docblock's first sentence.
   const local = localDescription(component.name, component.description, component.lede);
-  const [first1, rest] = local || splitLede(component.description);
+  // A tag named in a docblock ("rendered into <body>", "an <hr>") is a word to read, not markup: outside code it is escaped,
+  // or the browser would take it for an element and show nothing (or, for <hr>, a line).
+  const [first1, rest] = (local || splitLede(component.description)).map(tagsAsWords);
   const lede = local ? first1 : component.lede || first1;
   const HeroExtra = HERO_EXTRAS[component.name];
   // The .md's guidance before its first example (all of it, when it has none).
