@@ -40,10 +40,10 @@ import { Button, Panel, SegmentedControl, Text } from '@nurvus/ui';
 import { Layout, Panel, Text } from '@nurvus/ui';
 
 <Layout display="flex" itemSpacing={ 16 } alignItems="flex-start">
-  <Panel title="Visitors" titleSize="small" subtitle="Last 30 days">
+  <Panel title="Visitors" titleLevel={ 2 } titleSize="small" subtitle="Last 30 days">
     <Text variant="display">128</Text>
   </Panel>
-  <Panel title="Page Views" titleSize="small" subtitle="Last 30 days">
+  <Panel title="Page Views" titleLevel={ 2 } titleSize="small" subtitle="Last 30 days">
     <Text variant="display">412</Text>
   </Panel>
 </Layout>
