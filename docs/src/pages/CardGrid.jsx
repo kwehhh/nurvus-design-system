@@ -116,7 +116,7 @@ function Tester() {
           <TextField label="Narrowest card" size="small" type="number" inputMode="numeric" min="40" value={ minText } onChange={ (event) => setMinText(event.target.value) } />
           <TextField label="Gap" size="small" type="number" inputMode="numeric" min="0" value={ gapText } onChange={ (event) => setGapText(event.target.value) } />
           <TextField label="Widest card (rule B)" size="small" type="number" inputMode="numeric" min="40" value={ maxText } onChange={ (event) => setMaxText(event.target.value) } />
-          <TextField label="Page padding, each side" size="small" type="number" inputMode="numeric" min="0" placeholder={ String(padAt(win)) } hint={ `${PAD}, and ${PHONE_PAD} under ${PHONE_RULE.below} wide, when empty.` } value={ padText } onChange={ (event) => setPadText(event.target.value) } />
+          <TextField label="Page padding, each side" size="small" type="number" inputMode="numeric" min="0" placeholder={ String(padAt(win)) } hint={ PAD === PHONE_PAD ? `${PAD} at every width, when empty.` : `${PAD}, and ${PHONE_PAD} under ${PHONE_RULE.below} wide, when empty.` } value={ padText } onChange={ (event) => setPadText(event.target.value) } />
         </div>
         <Checkbox label={ `Two small columns where two of ${min} don't fit` } hint={ `Each ${SMALL} or more, ${SMALL_GAP} apart: a phone.` } checked={ compact } onChange={ (checked) => setCompact(checked) } />
       </div>
