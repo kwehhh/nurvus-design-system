@@ -129,3 +129,13 @@ $switch-travel: 0.75rem;
 $switch-gap: 0.5rem;
 $switch-slide-ms: 150;
 $switch-finger-target: 2.75rem;
+
+// Checkbox: src/components/Checkbox/metrics.json
+$checkbox-line: 1.25rem;
+$checkbox-gap: 0.5rem;
+$checkbox-radius: 0.25rem;
+$checkbox-finger-target: 2.75rem;
+$checkbox-sizes: (
+  "medium": (box: 1rem, tick: 0.75rem),
+  "large": (box: 1.25rem, tick: 0.875rem),
+);

@@ -5,6 +5,9 @@ import { corner, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { touch } from './touch';
 import { mix } from './color';
 import { byKeys } from './byKeys';
+import checkboxMetrics from './shared/checkboxMetrics.json';
+
+export type CheckboxSize = 'medium' | 'large';
 
 export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style' | 'onPress'> {
   /** The words beside the box. Pressing them ticks it too. Words (a string or a number) are set in the label's 14/20; anything else, a row with a picture or words beside a Tag, is drawn as it is, so give it an `accessibilityLabel`. The row is as wide as its words; `style={ { alignSelf: 'stretch' } }` makes it its holder's width, and what you passed fills the room after the box. */
@@ -17,17 +20,19 @@ export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style'
   indeterminate?: boolean;
   /** No fill of its own while off, so the card it sits on shows through (a coloured note). Its edge takes a tenth of the text colour (it meets the ground directly), so it clears 3:1 on the page and a Panel in every theme; the tick and the fill once ticked stay as they are. */
   seeThrough?: boolean;
+  /** The box: 16 unless asked (`medium`), which sits with the label's 14 words on their 20 line; `large` is 20, for a checkbox that stands alone or must be easier to hit. The words, the gap and the row's height are the same in both. */
+  size?: CheckboxSize;
   /** Called with the new value, and the event. */
   onChange?: (checked: boolean, event: GestureResponderEvent) => void;
   /** React Native styles for the row, after NURVUS's. */
   style?: StyleProp<ViewStyle>;
 }
 
-// Checkbox.scss: a 20 box (1.5 edge in the strong border colour, 4 corners, the page colour inside) and its words, 8
-// apart; ticked or neither, the box fills with the accent and shows the check or the dash (14, a 3 line) in the words'
+// Checkbox.scss: a 16 box, 2 down its words' 20 line (large: a 20 box, as tall as the line) (1.5 edge in the strong border colour, 4 corners, the page colour inside) and its words, 8
+// apart; ticked or neither, the box fills with the accent and shows the check or the dash (12, a 3 line; 14 in a large box) in the words'
 // colour on it. Words 14/20, the hint 12/16 muted, 4 under. Hovered (a mouse): the edge goes muted. On a touch screen
-// the row is 44 tall: 12 above and below the box (the web's pointer: coarse; a phone always is one).
-const BOX = 20;
+// the row is 44 tall: 12 above and below the words' line (the web's pointer: coarse; a phone always is one).
+// Sizes: shared/checkboxMetrics.json (Checkbox's metrics.json, copied).
 // (No DOM types here: on the web, react-native-web's page has matchMedia on globalThis.)
 
 /**
@@ -35,7 +40,7 @@ const BOX = 20;
  * press anywhere on it ticks the box. Screen readers hear a checkbox named by
  * its label, with the hint as its description, and "mixed" when it is neither.
  */
-export default function Checkbox({ label, hint, checked, indeterminate = false, seeThrough = false, onChange, disabled, style, ...restProps }: CheckboxProps) {
+export default function Checkbox({ label, hint, checked, indeterminate = false, seeThrough = false, size = 'medium', onChange, disabled, style, ...restProps }: CheckboxProps) {
   const { colors, look: themeLook, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
@@ -43,6 +48,7 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
   const [own, setOwn] = useState(false);
   const on = checked ?? own;
   const filled = on || indeterminate;
+  const { box, tick } = checkboxMetrics.sizes[size] ?? checkboxMetrics.sizes.medium;
   const words = typeStyle('caption', width, fonts);
   // Words are set in the label's type. Anything else (a row with a picture, words beside a Tag) is drawn as it is: a
   // View inside a Text does not draw on a phone, and what has its own type keeps it.
@@ -62,7 +68,7 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
         if (checked === undefined) setOwn(!on);
         onChange?.(!on, e);
       } }
-      style={ [{ flexDirection: 'row', alignItems: 'flex-start', alignSelf: 'flex-start', gap: 8, paddingVertical: touch() ? 12 : 0, opacity: disabled ? 0.5 : 1 }, style] }
+      style={ [{ flexDirection: 'row', alignItems: 'flex-start', alignSelf: 'flex-start', gap: checkboxMetrics.gap, paddingVertical: touch() ? (checkboxMetrics.fingerTarget - checkboxMetrics.line) / 2 : 0, opacity: disabled ? 0.5 : 1 }, style] }
       { ...restProps }
     >
       { (state) => {
@@ -71,14 +77,14 @@ export default function Checkbox({ label, hint, checked, indeterminate = false, 
           <>
             <View
               style={ [
-                { width: BOX, height: BOX, borderRadius: corner(4, themeLook), borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+                { width: box, height: box, marginTop: (checkboxMetrics.line - box) / 2, borderRadius: corner(4, themeLook), borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
                 filled ? { borderColor: colors['accent-fill'], backgroundColor: colors['accent-fill'] } : { borderColor: hovered && !disabled ? colors['text-muted'] : seeThrough ? mix(colors['border-strong'], colors.text, 0.9) : colors['border-strong'], backgroundColor: seeThrough ? 'transparent' : colors.bg },
                 // A bevelled theme (look.bevel), as Checkbox.scss: the box sunk like a field, inside its edge.
                 bevelShadows ? { boxShadow: bevelShadows.field } : null,
                 byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
               ] }
             >
-              { filled ? <Icon name={ indeterminate ? 'remove' : 'check' } size={ 14 } strokeWidth={ 3 } color={ colors['on-accent'] } /> : null }
+              { filled ? <Icon name={ indeterminate ? 'remove' : 'check' } size={ tick } strokeWidth={ 3 } color={ colors['on-accent'] } /> : null }
             </View>
             <View testID="nurvus-checkbox-words" style={ [{ flexShrink: 1, gap: 4 }, plain ? null : { flexGrow: 1 }] }>
               { plain ? <RNText style={ [words, { color: colors.text }] }>{ label }</RNText> : label }

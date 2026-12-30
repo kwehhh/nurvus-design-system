@@ -35,7 +35,7 @@ export { TRANSFER_STALL_MS, transferStalled } from './shared/transfer';
 export { default as DownloadCard } from './DownloadCard';
 export type { DownloadCardProps } from './DownloadCard';
 export { default as Checkbox } from './Checkbox';
-export type { CheckboxProps } from './Checkbox';
+export type { CheckboxProps, CheckboxSize } from './Checkbox';
 export { default as Panel } from './Panel';
 export type { PanelPadding, PanelProps, PanelTitleLevel } from './Panel';
 export { default as ImageFallback } from './ImageFallback';

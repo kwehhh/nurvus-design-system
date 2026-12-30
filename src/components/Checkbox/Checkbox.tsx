@@ -5,7 +5,9 @@ import Icon from '../Icon/Icon';
 import { useFieldId } from '../../useFieldId';
 import './Checkbox.scss';
 
-export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange'> {
+export type CheckboxSize = 'medium' | 'large';
+
+export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'onChange' | 'size'> {
   /** The words beside the box. Clicking them ticks it too. May hold a link ("I agree to the terms"). */
   label: React.ReactNode;
   /** A quieter line under the label. Screen readers hear it once, as the description: the label alone is the name. Clicking it ticks the box too. */
@@ -16,6 +18,8 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   indeterminate?: boolean;
   /** No fill of its own while off, so the card it sits on shows through (a coloured note). Its edge takes a tenth of the text colour (it meets the ground directly), so it clears 3:1 on the page and a Panel in every theme; the tick and the fill once ticked stay as they are. */
   seeThrough?: boolean;
+  /** The box: 16 unless asked (`medium`), which sits with the label's 14 words on their 20 line; `large` is 20, for a checkbox that stands alone or must be easier to hit. The words, the gap and the row's height are the same in both. */
+  size?: CheckboxSize;
   /** Called with the new value, and the event. */
   onChange?: (checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
   /** Custom class name, on the `<label>` that wraps it. */
@@ -25,13 +29,14 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
 /**
  * A real checkbox, drawn: the whole row (box and words) is one `<label>`, so a
  * click anywhere on it ticks the box, and on a touch screen the row is 44
- * tall. Space ticks it from the keyboard. Any other prop goes on the `<input>`.
+ * tall. The box is 16, or 20 with `size="large"`. Space ticks it from the keyboard. Any other prop goes on the `<input>`.
  */
 export default function Checkbox({
   label,
   hint,
   indeterminate = false,
   seeThrough = false,
+  size = 'medium',
   onChange,
   className,
   id,
@@ -46,7 +51,7 @@ export default function Checkbox({
   }, [indeterminate]);
 
   return (
-    <label className={ classNames(className, 'checkbox', CONSTANT.CLASS_PREFIX) } data-disabled={ disabled || undefined } data-see-through={ seeThrough || undefined }>
+    <label className={ classNames(className, 'checkbox', CONSTANT.CLASS_PREFIX) } data-disabled={ disabled || undefined } data-see-through={ seeThrough || undefined } data-size={ size === 'large' ? 'large' : undefined }>
       <input
         ref={ input }
         type="checkbox"

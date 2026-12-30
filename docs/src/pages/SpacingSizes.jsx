@@ -110,7 +110,8 @@ export const GROUPS = [
       ...slider('small'),
       ...slider('medium'),
       { id: 'slider-head', component: 'Slider', name: 'Slider, its label and value', in: 'slider-small', pick: '.slider-head', height: 'grid', from: (v) => <>A { v('slider-head:line') } line straight above the row: the row&apos;s own room is the space</> },
-      { id: 'checkbox-box', component: 'Checkbox', name: 'Checkbox, the box', tree: h('Checkbox', { label: 'Email me a copy' }), pick: '.checkbox-box', height: 'grid', gap: false, from: (v) => <>As tall as its { v('checkbox-box:line') } line</> },
+      { id: 'checkbox-box', component: 'Checkbox', name: 'Checkbox, the box', tree: h('Checkbox', { label: 'Email me a copy' }), pick: '.checkbox-box', height: 'grid', gap: false, from: <>Centred on its words&apos; 20 line, 2 down</> },
+      { id: 'checkbox-box-large', component: 'Checkbox', name: 'Checkbox, the box, large', tree: h('Checkbox', { label: 'Email me a copy', size: 'large' }), pick: '.checkbox-box', height: 'grid', gap: false, from: (v) => <>{ code('size="large"') }: as tall as its { v('checkbox-box-large:line') } line</> },
       { id: 'tag', component: 'Tag', name: 'Tag', tree: h('Tag', {}, 'Live'), height: 'grid', gap: false, from: (v) => <>A { v('tag:edge') } edge, { v('tag:top') } of padding, its { v('tag:line') } line</> },
       { id: 'tag-code', component: 'Tag', name: 'Tag, code', tree: h('Tag', { variant: 'code' }, 'React'), height: 'grid', gap: false, from: (v) => <>{ code('variant="code"') }: no edge, { v('tag-code:top') } of padding, its { v('tag-code:line') } line</> },
       // Large: 28 tall in both looks, so a tag has more room.

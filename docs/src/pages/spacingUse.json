@@ -54,13 +54,12 @@
    ]
   },
   "8": {
-   "uses": 122,
+   "uses": 121,
    "parts": [
     "Anchor",
     "Badge",
     "BarList",
     "Calendar",
-    "Checkbox",
     "ColumnChart",
     "DateField",
     "DropZone",

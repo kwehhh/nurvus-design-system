@@ -6,6 +6,8 @@ import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import '../components/Checkbox/Checkbox.scss';
 
+export type CheckboxSize = 'medium' | 'large';
+
 export interface CheckboxProps extends ElementProps {
   /** The words beside the box. */
   label: Child;
@@ -17,13 +19,15 @@ export interface CheckboxProps extends ElementProps {
   indeterminate?: boolean;
   /** No fill of its own while off, so the card it sits on shows through (a coloured note). Its edge takes a tenth of the text colour (it meets the ground directly), so it clears 3:1 on the page and a Panel in every theme; the tick and the fill once ticked stay as they are. */
   seeThrough?: boolean;
+  /** The box: 16 unless asked (`medium`), which sits with the label's 14 words on their 20 line; `large` is 20, for a checkbox that stands alone or must be easier to hit. The words, the gap and the row's height are the same in both. */
+  size?: CheckboxSize;
   /** Called with the new value, and the event. */
   onChange?: (checked: boolean, event: Event) => void;
 }
 
 /** A real checkbox, drawn, as plain DOM: the same markup as the React Checkbox. Other props go on the <input>. */
 export default function Checkbox(props: CheckboxProps): NurvusElement<HTMLLabelElement, CheckboxProps> {
-  return updatable(({ label, hint, checked, indeterminate = false, seeThrough = false, onChange, className, id, disabled, ...rest }: CheckboxProps, keep) => {
+  return updatable(({ label, hint, checked, indeterminate = false, seeThrough = false, size = 'medium', onChange, className, id, disabled, ...rest }: CheckboxProps, keep) => {
     const fid = fieldId(id as string | undefined, 'checkbox');
     const input = spawn<HTMLInputElement>({
       // With a hint, the name is the label alone and the hint the description (as React does).
@@ -49,6 +53,7 @@ export default function Checkbox(props: CheckboxProps): NurvusElement<HTMLLabelE
       className: classNames(className, 'checkbox', CONSTANT.CLASS_PREFIX),
       'data-disabled': disabled || undefined,
       'data-see-through': seeThrough || undefined,
+      'data-size': size === 'large' ? 'large' : undefined,
       children: [
         input,
         { tag: 'span', className: classNames('checkbox-box', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', children: [Icon({ name: 'check', className: 'checkbox-check', strokeWidth: 3 }), Icon({ name: 'remove', className: 'checkbox-dash', strokeWidth: 3 })] },

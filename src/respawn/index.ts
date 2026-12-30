@@ -99,7 +99,7 @@ export type { TitleProps, TitleLevel, TitleType } from './Title';
 export { default as TextField } from './TextField';
 export type { TextFieldProps, TextFieldSize, TextFieldShape, TextFieldVariant, TextFieldAction } from './TextField';
 export { default as Checkbox } from './Checkbox';
-export type { CheckboxProps } from './Checkbox';
+export type { CheckboxProps, CheckboxSize } from './Checkbox';
 export { default as Switch } from './Switch';
 export type { SwitchProps } from './Switch';
 export { default as Callout } from './Callout';

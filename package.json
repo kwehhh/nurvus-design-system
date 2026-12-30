@@ -32,6 +32,7 @@
     "./metrics/language-switcher.json": "./src/components/LanguageSwitcher/metrics.json",
     "./metrics/image-viewer.json": "./src/components/ImageViewer/metrics.json",
     "./metrics/switch.json": "./src/components/Switch/metrics.json",
+    "./metrics/checkbox.json": "./src/components/Checkbox/metrics.json",
     "./motion.json": "./src/styles/motion.json",
     "./themes/*": "./dist/themes/*",
     "./package.json": "./package.json",

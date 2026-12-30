@@ -1,0 +1,11 @@
+{
+  "about": "Checkbox's sizes, in px: the one copy. tools/build-tokens.js writes them into src/styles/metrics.scss for Checkbox.scss; React Native copies the file by machine (native/build.mjs). line: the label's 20 line (its words are 14), which is the row's height in every size. gap: 8 from the box to the words. fingerTarget: on a touch screen the row is 44 tall, 12 above and below the line. sizes (the size prop): medium, the default, a 16 box with a 12 tick, which sits with 14 words as a capital letter does and so reads as part of the line; large, a 20 box with a 14 tick, as tall as the line, for a checkbox that stands alone or must be easier to hit. A box shorter than the line is centred on it (medium: 2 down). radius: 4 in both. The row, the words, the gap and the press target are the same in both sizes: only the drawing changes.",
+  "line": 20,
+  "gap": 8,
+  "radius": 4,
+  "fingerTarget": 44,
+  "sizes": {
+    "medium": { "box": 16, "tick": 12 },
+    "large": { "box": 20, "tick": 14 }
+  }
+}

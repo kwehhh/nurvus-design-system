@@ -144,6 +144,6 @@ document.getElementById('app').append(Layout({
 ```
 
 ### Sizes
-One size, from `src/components/Switch/metrics.json` (`@nurvus/ui/metrics/switch.json`): a track 32 wide and 20 tall, as tall as a Checkbox's box and the label's line, so the two line up in one column; a 12 thumb, 4 inside the track, that slides 12 in 0.15s. The words are 8 from the switch, the hint 4 under the label. On a touch screen the row is 44 tall. When the device asks for less motion, nothing slides: on and off change at once.
+One size, from `src/components/Switch/metrics.json` (`@nurvus/ui/metrics/switch.json`): a track 32 wide and 20 tall, as tall as the label's line (a large Checkbox's box), so a Switch and a Checkbox line up in one column; a 12 thumb, 4 inside the track, that slides 12 in 0.15s. The words are 8 from the switch, the hint 4 under the label. On a touch screen the row is 44 tall. When the device asks for less motion, nothing slides: on and off change at once.
 
 Off, the track is the strong border's colour and the thumb the page's; on, the accent's fill and the thumb in the colour made for words on it. Every theme holds both pairs to 3:1 when it is built, so a switch reads on or off without its colour: the thumb's side says it.
