@@ -78,18 +78,18 @@ function measureSheet(stage, box) {
   ];
   const d = (a, b) => px(b - a);
   const rows = [
-    { part: 'Above the handle', value: d(top, handle.top), from: <>The sheet&apos;s padding at the top ({ code('.sheet') }), inside its 1px top line.</> },
-    { part: 'The handle', value: `${px(handle.height)} × ${px(handle.width)}`, from: <>{ code('.sheet-handle') }: in border-strong, fully round. It says &ldquo;a sheet&rdquo;; it is drawn, not dragged.</> },
-    { part: 'Handle to the head', value: d(handle.bottom, title.top), from: <>{ code('.sheet-handle') }&apos;s margin under it.</> },
-    { part: 'The head', value: px(title.height), from: <>The Close&apos;s height, a Button medium ({ code('.sheet-head') }); the title&apos;s line (22 on 28, semibold) is centred beside it.</> },
-    { part: 'Head to what follows', value: d(title.bottom, words.top), from: <>{ code('.sheet-head') }&apos;s margin under it.</> },
-    { part: 'The words', value: `${px(words.height)} (${Math.round(words.height / 20)} lines)`, from: <>Text caption (14 on 20) in text-muted; at this width, {Math.round(words.height / 20)} lines.</> },
-    { part: 'Between the parts', value: [d(words.bottom, note.top), d(note.bottom, cancel.top)].join(', '), from: <>Spacing&apos;s 16, the next tier out: the words, the note and Cancel are parts of one task, not one group (a Layout column, itemSpacing 16).</> },
-    { part: 'The note', value: px(note.height), from: <>Text caption (14 on 20) in text-subtle, one line.</> },
-    { part: 'Cancel', value: `${px(cancel.height)} high, ${px(cancel.width)} wide`, from: <>Button large, a finger&apos;s size on a phone, across the sheet.</> },
-    { part: 'Under Cancel', value: d(cancel.bottom, foot), from: <>The room under what a sheet holds, the same as at its sides (metrics.json bodyBelow), plus the phone&apos;s own inset under its home bar.</> },
-    { part: 'At each side', value: `${d(left, cancel.left)} and ${d(cancel.right, right)}`, from: <>The sheet&apos;s padding at the sides, inside its 1px side lines.</> },
-    { part: 'The sheet', value: `${px(S.width)} wide`, from: <>The screen&apos;s width here (a {PHONE} phone), up to 40rem (640) on a desk.</> },
+    { part: 'Above the handle', value: d(top, handle.top), from: <T>The sheet&apos;s padding at the top ({ code('.sheet') }), inside its 1px top line.</T> },
+    { part: 'The handle', value: `${px(handle.height)} × ${px(handle.width)}`, from: <T>{ code('.sheet-handle') }: in border-strong, fully round. It says &ldquo;a sheet&rdquo;; it is drawn, not dragged.</T> },
+    { part: 'Handle to the head', value: d(handle.bottom, title.top), from: <T>{ code('.sheet-handle') }&apos;s margin under it.</T> },
+    { part: 'The head', value: px(title.height), from: <T>The Close&apos;s height, a Button medium ({ code('.sheet-head') }); the title&apos;s line (22 on 28, semibold) is centred beside it.</T> },
+    { part: 'Head to what follows', value: d(title.bottom, words.top), from: <T>{ code('.sheet-head') }&apos;s margin under it.</T> },
+    { part: 'The words', value: tx('{n} ({count} lines)').replace('{n}', px(words.height)).replace('{count}', Math.round(words.height / 20)), from: <T>Text caption (14 on 20) in text-muted; at this width, <N v={ Math.round(words.height / 20) } /> lines.</T> },
+    { part: 'Between the parts', value: [d(words.bottom, note.top), d(note.bottom, cancel.top)].join(', '), from: <T>Spacing&apos;s 16, the next tier out: the words, the note and Cancel are parts of one task, not one group (a Layout column, itemSpacing 16).</T> },
+    { part: 'The note', value: px(note.height), from: <T>Text caption (14 on 20) in text-subtle, one line.</T> },
+    { part: 'Cancel', value: tx('{h} high, {w} wide').replace('{h}', px(cancel.height)).replace('{w}', px(cancel.width)), from: <T>Button large, a finger&apos;s size on a phone, across the sheet.</T> },
+    { part: 'Under Cancel', value: d(cancel.bottom, foot), from: <T>The room under what a sheet holds, the same as at its sides (metrics.json bodyBelow), plus the phone&apos;s own inset under its home bar.</T> },
+    { part: 'At each side', value: tx('{a} and {b}').replace('{a}', d(left, cancel.left)).replace('{b}', d(cancel.right, right)), from: <T>The sheet&apos;s padding at the sides, inside its 1px side lines.</T> },
+    { part: 'The sheet', value: tx('{n} wide').replace('{n}', px(S.width)), from: <T>The screen&apos;s width here (a <N v={ PHONE } /> phone), up to 40rem (640) on a desk.</T> },
   ];
   return { marks, rows };
 }
@@ -173,17 +173,19 @@ function measureAnchor(stage, box) {
   ];
   if (level > 0) marks.push({ kind: 'inset', y: rows[level].top + rows[level].height / 2, x1: lineX(rows[level - 1]), x2: lineX(rows[level]) });
   const rowsOut = [
-    { part: 'Title to the rows', value: px(body.top - title.bottom), from: <>{ code('.anchor-title') }&apos;s margin under it.</> },
-    { part: 'A row of one line', value: px(one.height), from: <>Its 20 line and 4 above and below ({ code('.anchor-link') }: min-height 1.75rem, padding 4 and 8). For a mouse; where a finger uses it, draw 40 and reach 44.</> },
-    { part: 'A row of two lines', value: px(rows[at].height), from: <>A long title wraps to a second line, and ends in &ldquo;…&rdquo; after two; the rail is drawn from the rows as they are.</> },
-    { part: 'Between rows', value: px(rows[1].top - rows[0].bottom), from: <>{ code('li + li') }&apos;s margin: it belongs to neither row, so a click there opens nothing (as the space between Menu&apos;s rows).</> },
-    { part: 'The rail to the words', value: px(firstWords.left - rail.left), from: <>{ code('li') }&apos;s 1rem at the start, from the rail&apos;s left edge (the dots&apos; outer edge); the line itself runs { px(lineX(rows[0]) - rail.left) } in.</> },
-    ...(level > 0 ? [{ part: 'A level in', value: px(lineX(rows[level]) - lineX(rows[level - 1])), from: <>Each level indents the row and the line 0.75rem; the line bends between them in the 2 between the rows.</> }] : []),
-    { part: 'The row reaches', value: `${px(words.left - lit.left)} and ${px(lit.right - words.right)} past its words`, from: <>On either side ({ code('.anchor-link') }: margin -8, padding 8), so its washes have room and its words stay in line with the title.</> },
-    { part: 'The row being read', value: `${px(lit.width)} × ${px(lit.height)}`, from: <>Rounded 8. No fill at rest: its words in the text colour at 500 and the bar beside it. Under the pointer the text at 8%, pressed 14%, as every row and a ghost Button.</> },
-    { part: 'The bar', value: `${px(bar.width)} × ${px(bar.height)}`, from: <>A dash of { px(dash) } ({ code('ANCHOR_BAR') }) with round ends, { px(stroke) } wide, in the accent; its middle { Math.abs(barMid - rowMid) < 0.5 ? 'level with' : `${px(barMid - rowMid)} off` } the row&apos;s middle (dashed). It slides along the rail as you scroll.</> },
-    { part: 'The line', value: `${px(line)} wide`, from: <>In border-strong ({ code('.anchor-track') }).</> },
-    { part: 'The dots', value: `${px(caps[0].width)} across`, from: <>One at each end of the line, { px(capMid(caps[0]) - rows[0].top) } inside the first row and { px(rows[rows.length - 1].bottom - capMid(caps[1])) } inside the last, in border-strong always: never lit.</> },
+    { part: 'Title to the rows', value: px(body.top - title.bottom), from: <T>{ code('.anchor-title') }&apos;s margin under it.</T> },
+    { part: 'A row of one line', value: px(one.height), from: <T>Its 20 line and 4 above and below ({ code('.anchor-link') }: min-height 1.75rem, padding 4 and 8). For a mouse; where a finger uses it, draw 40 and reach 44.</T> },
+    { part: 'A row of two lines', value: px(rows[at].height), from: <T>A long title wraps to a second line, and ends in &ldquo;…&rdquo; after two; the rail is drawn from the rows as they are.</T> },
+    { part: 'Between rows', value: px(rows[1].top - rows[0].bottom), from: <T>{ code('li + li') }&apos;s margin: it belongs to neither row, so a click there opens nothing (as the space between Menu&apos;s rows).</T> },
+    { part: 'The rail to the words', value: px(firstWords.left - rail.left), from: <T>{ code('li') }&apos;s 1rem at the start, from the rail&apos;s left edge (the dots&apos; outer edge); the line itself runs <N v={ px(lineX(rows[0]) - rail.left) } /> in.</T> },
+    ...(level > 0 ? [{ part: 'A level in', value: px(lineX(rows[level]) - lineX(rows[level - 1])), from: <T>Each level indents the row and the line 0.75rem; the line bends between them in the 2 between the rows.</T> }] : []),
+    { part: 'The row reaches', value: tx('{a} and {b} past its words').replace('{a}', px(words.left - lit.left)).replace('{b}', px(lit.right - words.right)), from: <T>On either side ({ code('.anchor-link') }: margin -8, padding 8), so its washes have room and its words stay in line with the title.</T> },
+    { part: 'The row being read', value: `${px(lit.width)} × ${px(lit.height)}`, from: <T>Rounded 8. No fill at rest: its words in the text colour, at the weight of every row, and the bar beside it. Under the pointer the text at 8%, pressed 14%, as every row and a ghost Button.</T> },
+    { part: 'The bar', value: `${px(bar.width)} × ${px(bar.height)}`, from: Math.abs(barMid - rowMid) < 0.5
+      ? <T>A dash of <N v={ px(dash) } /> ({ code('ANCHOR_BAR') }) with round ends, <N v={ px(stroke) } /> wide, in the accent; its middle level with the row&apos;s middle (dashed). It slides along the rail as you scroll.</T>
+      : <T>A dash of <N v={ px(dash) } /> ({ code('ANCHOR_BAR') }) with round ends, <N v={ px(stroke) } /> wide, in the accent; its middle <N v={ px(barMid - rowMid) } /> off the row&apos;s middle (dashed). It slides along the rail as you scroll.</T> },
+    { part: 'The line', value: tx('{n} wide').replace('{n}', px(line)), from: <T>In border-strong ({ code('.anchor-track') }).</T> },
+    { part: 'The dots', value: tx('{n} across').replace('{n}', px(caps[0].width)), from: <T>One at each end of the line, <N v={ px(capMid(caps[0]) - rows[0].top) } /> inside the first row and <N v={ px(rows[rows.length - 1].bottom - capMid(caps[1])) } /> inside the last, in border-strong always: never lit.</T> },
   ];
   return { marks, rows: rowsOut };
 }

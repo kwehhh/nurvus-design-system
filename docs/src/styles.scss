@@ -178,7 +178,9 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   mark { background: none; color: var(--nv-accent); font-weight: 600; }
 }
 
-.dx-search-group { color: var(--nv-text-muted); font-size: 12px; white-space: nowrap; }
+// Where the page or section is (Components › Button › Secondary), on one line. A long one gives way before the name
+// does, and is cut at its end, where a section's trail repeats the name beside it.
+.dx-search-group { flex: 0 9999 auto; min-width: 64px; overflow: hidden; color: var(--nv-text-muted); font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
 // A component found by another of its names (keywords.json): which one, muted, after its own.
 .dx-search-called { color: var(--nv-text-muted); font-size: 12px; }
 // The Components page's own filter, over its cards, and the same line under a card it found by another name.
@@ -600,12 +602,12 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 
 // A Select or Dropdown open in an example: its list may hang below the preview
 // (overflow-x: auto would clip it, as it makes the other axis scroll too).
-.dx-example-preview:has(.nurvus[data-open="true"]) { overflow: visible; }
-.dx-example:has(.dx-example-preview .nurvus[data-open="true"]) { position: relative; z-index: 5; overflow: visible; }
+.dx-example-preview:has(.nurvus[data-open="true"], .dx-native-slot[data-open]) { overflow: visible; }
+.dx-example:has(.dx-example-preview :is(.nurvus[data-open="true"], .dx-native-slot[data-open])) { position: relative; z-index: 5; overflow: visible; }
 // While it does not clip (above), its first and last parts round their own outer corners, one less than its 12 (its
 // border is 1), so a square background never covers the frame's rounded border.
-.dx-example:has(.dx-example-preview .nurvus[data-open="true"]) > :first-child { border-top-left-radius: 11px; border-top-right-radius: 11px; }
-.dx-example:has(.dx-example-preview .nurvus[data-open="true"]) > :last-child { border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
+.dx-example:has(.dx-example-preview :is(.nurvus[data-open="true"], .dx-native-slot[data-open])) > :first-child { border-top-left-radius: 11px; border-top-right-radius: 11px; }
+.dx-example:has(.dx-example-preview :is(.nurvus[data-open="true"], .dx-native-slot[data-open])) > :last-child { border-bottom-left-radius: 11px; border-bottom-right-radius: 11px; }
 
 .dx-example-bar {
   display: flex;
@@ -661,7 +663,12 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
 // preview's own ground; and, for an example it can't draw yet, why.
 // 12 wider than the example at each side, its page 12 in (docs/native/index.html), so what a part draws just past its
 // edge shows as on the web, where the preview's padding holds it: the Menu's current-page bar, 8 out; a focus ring.
-.dx-native-frame { display: block; width: calc(100% + 24px); margin: 0 -12px; border: 0; background: transparent; }
+// The React Native frame is taller than its example (NativePreview.jsx: room for a list it opens). Its slot is the
+// example's own height and cuts the rest off, out of sight and out of reach, until something in the frame is open.
+.dx-native-slot { width: calc(100% + 24px); margin: 0 -12px; overflow: hidden; }
+// Over the example's bar and code under it, as a web list is.
+.dx-native-slot[data-open] { position: relative; z-index: 6; overflow: visible; }
+.dx-native-frame { display: block; width: 100%; border: 0; background: transparent; }
 .dx-native-not-yet { margin: 0; color: var(--nv-text-muted); font-size: var(--nv-type-caption-size); line-height: var(--nv-type-caption-line); }
 
 .dx-example-isolate {

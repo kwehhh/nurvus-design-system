@@ -1,6 +1,8 @@
 // The React Native preview: draws one example's React Native code with @nurvus/native (react-native-web, React 19).
 // The docs page around it (NativePreview.jsx) sends the code and the theme; this page sends back its height, so the
-// frame is as tall as what it draws. Edits in the docs' code editor arrive here and draw again.
+// frame takes the room of what it draws. Edits in the docs' code editor arrive here and draw again. It also says when
+// something is open over the screen (a Select's list, a tip: React Native draws each in a Modal), so the docs page shows
+// the room it keeps under the example, and closes it when the docs page asks (a press outside the frame).
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import * as ReactNative from 'react-native';
@@ -71,6 +73,8 @@ function Preview() {
     const onMessage = (event) => {
       if (event.source !== window.parent || event.origin !== window.location.origin) return;
       const { type, code, theme } = event.data || {};
+      // As Escape: react-native-web's Modal asks its owner to close on it.
+      if (type === 'nurvus-native-close') document.dispatchEvent(new KeyboardEvent('keyup', { key: 'Escape' }));
       if (type !== 'nurvus-native') return;
       setState((s) => ({ code: code ?? s.code, theme: theme ?? s.theme, run: code !== undefined && code !== s.code ? s.run + 1 : s.run }));
     };
@@ -111,3 +115,9 @@ createRoot(app).render(<Preview />);
 new ResizeObserver(() => {
   window.parent.postMessage({ type: 'nurvus-native-size', height: Math.ceil(app.getBoundingClientRect().height), drawn: app.childElementCount > 0 }, window.location.origin);
 }).observe(app);
+// Something open over the screen: react-native-web draws a Modal into <body>, beside the app.
+let open = false;
+new MutationObserver(() => {
+  const now = !!document.body.querySelector('[aria-modal="true"]');
+  if (now !== open) { open = now; window.parent.postMessage({ type: 'nurvus-native-open', open }, window.location.origin); }
+}).observe(document.body, { childList: true, subtree: true });

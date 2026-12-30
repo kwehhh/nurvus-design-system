@@ -37,7 +37,11 @@ const sections = (list) => list.flatMap((p) => {
   if (!markdown) return [];
   const english = headings(markdown);
   const local = headings(localMarkdown(p.name, markdown));
-  return english.map((title, i) => ({ name: local.length === english.length ? local[i] : title, english: title, href: `${p.href}#${slug(title)}`, group: `${p.group.split(' › ')[0]} › ${p.name}`, section: true }));
+  // The trail ends at the section itself (Components › Button › Secondary): the whole way there, read in one line.
+  return english.map((title, i) => {
+    const name = local.length === english.length ? local[i] : title;
+    return { name, english: title, href: `${p.href}#${slug(title)}`, group: `${p.group.split(' › ')[0]} › ${p.name} › ${name}`, section: true };
+  });
 });
 
 const MAX = 8;

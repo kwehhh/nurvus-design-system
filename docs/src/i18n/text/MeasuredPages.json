@@ -1,5 +1,9 @@
 {
-  "@page": "Components/Menu",
+  "@page": [
+    "Components/Menu",
+    "Components/Sheet",
+    "Components/Anchor"
+  ],
   "Drawn as it renders, every number read from the page (getBoundingClientRect), so it can't drift from the CSS: <1>red</1> the space between two parts, a dashed box around each part, <2>purple</2> a part's size, <3>green</3> the insets at the sides.": {
     "ja": "レンダリングされたままを描き、数値はすべてページから読み取っています（getBoundingClientRect）。そのため CSS とずれることがありません。<1>赤</1>は 2 つの部品の間のスペース、破線の枠は各部品、<2>紫</2>は部品のサイズ、<3>緑</3>は両側のインセットです。",
     "tr": "Ekranda göründüğü gibi çizilir; her sayı sayfadan okunur (getBoundingClientRect), bu yüzden CSS'ten sapamaz: <1>kırmızı</1> iki parça arasındaki boşluk, kesikli kutu her parçanın çevresi, <2>mor</2> bir parçanın boyutu, <3>yeşil</3> yanlardaki iç paylar.",
@@ -209,5 +213,376 @@
     "ru": "<1>currentStyle=\"outline\"</1>: акцентный цвет на 24%, внутрь, поэтому высота строки остаётся <2/>. Вариант по умолчанию, <3>'bar'</3>, вместо этого ставит рядом небольшую полоску.",
     "zh": "<1>currentStyle=\"outline\"</1>：24% 的强调色，画在内侧，所以行高仍是 <2/>。默认的 <3>'bar'</3> 则改为在旁边放一个小竖条。",
     "pt": "<1>currentStyle=\"outline\"</1>: a cor de destaque a 24%, para dentro, então a linha continua com <2/> de altura. O padrão, <3>'bar'</3>, coloca uma pequena barra ao lado dela."
+  },
+  "A list of actions on a 393 phone (FieldRun's Add Approver), measured": {
+    "ja": "393 のスマートフォンでのアクションのリスト（FieldRun の Add Approver）、実測",
+    "tr": "393'lük bir telefonda bir eylem listesi (FieldRun'ın Add Approver'ı), ölçüleriyle",
+    "ru": "Список действий на телефоне 393 (Add Approver в FieldRun), с размерами",
+    "zh": "393 手机上的操作列表（FieldRun 的 Add Approver），实测",
+    "pt": "Uma lista de ações em um celular de 393 (o Add Approver do FieldRun), com medidas"
+  },
+  "{n} ({count} lines)": {
+    "ja": "{n}（{count} 行）",
+    "tr": "{n} ({count} satır)",
+    "ru": "{n} (строк: {count})",
+    "zh": "{n}（{count} 行）",
+    "pt": "{n} ({count} linhas)"
+  },
+  "{h} high, {w} wide": {
+    "ja": "高さ {h}、幅 {w}",
+    "tr": "{h} yükseklik, {w} genişlik",
+    "ru": "высота {h}, ширина {w}",
+    "zh": "高 {h}，宽 {w}",
+    "pt": "{h} de altura, {w} de largura"
+  },
+  "{a} and {b}": {
+    "ja": "{a} と {b}",
+    "tr": "{a} ve {b}",
+    "ru": "{a} и {b}",
+    "zh": "{a} 和 {b}",
+    "pt": "{a} e {b}"
+  },
+  "{n} wide": {
+    "ja": "幅 {n}",
+    "tr": "{n} genişlik",
+    "ru": "ширина {n}",
+    "zh": "宽 {n}",
+    "pt": "{n} de largura"
+  },
+  "Above the handle": {
+    "ja": "ハンドルの上",
+    "tr": "Tutamacın üstü",
+    "ru": "Над ручкой",
+    "zh": "拖动条上方",
+    "pt": "Acima da alça"
+  },
+  "The handle": {
+    "ja": "ハンドル",
+    "tr": "Tutamaç",
+    "ru": "Ручка",
+    "zh": "拖动条",
+    "pt": "A alça"
+  },
+  "Handle to the head": {
+    "ja": "ハンドルからヘッダーまで",
+    "tr": "Tutamaçtan baş kısmına",
+    "ru": "От ручки до шапки",
+    "zh": "拖动条到头部",
+    "pt": "Da alça ao cabeçalho"
+  },
+  "The head": {
+    "ja": "ヘッダー",
+    "tr": "Baş kısmı",
+    "ru": "Шапка",
+    "zh": "头部",
+    "pt": "O cabeçalho"
+  },
+  "Head to what follows": {
+    "ja": "ヘッダーからその次まで",
+    "tr": "Baş kısmından sonrakine",
+    "ru": "От шапки до следующего",
+    "zh": "头部到后面的内容",
+    "pt": "Do cabeçalho ao que vem depois"
+  },
+  "Between the parts": {
+    "ja": "部品と部品の間",
+    "tr": "Parçalar arasında",
+    "ru": "Между частями",
+    "zh": "部件之间",
+    "pt": "Entre as partes"
+  },
+  "The note": {
+    "ja": "注記",
+    "tr": "Not",
+    "ru": "Примечание",
+    "zh": "说明",
+    "pt": "A nota"
+  },
+  "Cancel": {
+    "ja": "Cancel",
+    "tr": "Cancel",
+    "ru": "Cancel",
+    "zh": "Cancel",
+    "pt": "Cancel"
+  },
+  "Under Cancel": {
+    "ja": "Cancel の下",
+    "tr": "Cancel'ın altı",
+    "ru": "Под Cancel",
+    "zh": "Cancel 下方",
+    "pt": "Abaixo de Cancel"
+  },
+  "At each side": {
+    "ja": "左右それぞれ",
+    "tr": "Her iki yanda",
+    "ru": "С каждой стороны",
+    "zh": "两侧各",
+    "pt": "Em cada lateral"
+  },
+  "The sheet": {
+    "ja": "シート",
+    "tr": "Sheet",
+    "ru": "Шторка",
+    "zh": "Sheet",
+    "pt": "O sheet"
+  },
+  "The sheet's padding at the top (<1>.sheet</1>), inside its 1px top line.": {
+    "ja": "シートの上側のパディングです（<1>.sheet</1>）。上辺の 1px の線の内側です。",
+    "tr": "Sheet'in üstteki iç boşluğu (<1>.sheet</1>), 1px'lik üst çizgisinin içinde.",
+    "ru": "Внутренний отступ шторки сверху (<1>.sheet</1>), внутри её верхней линии в 1px.",
+    "zh": "Sheet 顶部的内边距（<1>.sheet</1>），在它 1px 的顶线以内。",
+    "pt": "O padding do sheet no topo (<1>.sheet</1>), por dentro da linha superior de 1px."
+  },
+  "<1>.sheet-handle</1>: in border-strong, fully round. It says “a sheet”; it is drawn, not dragged.": {
+    "ja": "<1>.sheet-handle</1>: border-strong で、完全な丸みです。「シートです」と伝えます。描かれているだけで、ドラッグするものではありません。",
+    "tr": "<1>.sheet-handle</1>: border-strong renginde, tam yuvarlak. “Bu bir sheet” der; çizilidir, sürüklenmez.",
+    "ru": "<1>.sheet-handle</1>: цветом border-strong, полностью скруглена. Она говорит «это шторка»; она нарисована, её не тянут.",
+    "zh": "<1>.sheet-handle</1>：用 border-strong，完全圆角。它表示“这是一个 Sheet”；它只是画出来的，不用于拖动。",
+    "pt": "<1>.sheet-handle</1>: em border-strong, totalmente arredondada. Ela diz “um sheet”; é desenhada, não arrastada."
+  },
+  "<1>.sheet-handle</1>'s margin under it.": {
+    "ja": "<1>.sheet-handle</1> の下のマージンです。",
+    "tr": "<1>.sheet-handle</1> öğesinin altındaki dış boşluğu.",
+    "ru": "Внешний отступ под <1>.sheet-handle</1>.",
+    "zh": "<1>.sheet-handle</1> 下方的外边距。",
+    "pt": "A margem abaixo de <1>.sheet-handle</1>."
+  },
+  "The Close's height, a Button medium (<1>.sheet-head</1>); the title's line (22 on 28, semibold) is centred beside it.": {
+    "ja": "Close の高さで、medium の Button です（<1>.sheet-head</1>）。タイトルの行（28 の行に 22 の文字、semibold）は、その横で中央にそろえます。",
+    "tr": "Close'un yüksekliği, medium bir Button (<1>.sheet-head</1>); başlığın satırı (28 üzerinde 22, semibold) onun yanında ortalanır.",
+    "ru": "Высота Close, Button размера medium (<1>.sheet-head</1>); строка заголовка (22 на 28, semibold) выровнена по центру рядом с ней.",
+    "zh": "Close 的高度，一个 medium 的 Button（<1>.sheet-head</1>）；标题的那一行（22 字号配 28 行高，semibold）在它旁边居中。",
+    "pt": "A altura do Close, um Button medium (<1>.sheet-head</1>); a linha do título (22 em 28, semibold) fica centralizada ao lado dele."
+  },
+  "<1>.sheet-head</1>'s margin under it.": {
+    "ja": "<1>.sheet-head</1> の下のマージンです。",
+    "tr": "<1>.sheet-head</1> öğesinin altındaki dış boşluğu.",
+    "ru": "Внешний отступ под <1>.sheet-head</1>.",
+    "zh": "<1>.sheet-head</1> 下方的外边距。",
+    "pt": "A margem abaixo de <1>.sheet-head</1>."
+  },
+  "Text caption (14 on 20) in text-muted; at this width, <1/> lines.": {
+    "ja": "Text の caption（20 の行に 14 の文字）で、text-muted です。この幅では <1/> 行になります。",
+    "tr": "Text caption (20 üzerinde 14), text-muted renginde; bu genişlikte <1/> satır.",
+    "ru": "Text caption (14 на 20) цветом text-muted; при этой ширине строк: <1/>.",
+    "zh": "Text caption（14 字号配 20 行高），用 text-muted；在这个宽度下是 <1/> 行。",
+    "pt": "Text caption (14 em 20) em text-muted; nesta largura, <1/> linhas."
+  },
+  "Spacing's 16, the next tier out: the words, the note and Cancel are parts of one task, not one group (a Layout column, itemSpacing 16).": {
+    "ja": "スペーシングの 16 で、ひとつ外側の段階です。文字、注記、Cancel はひとつのタスクの部品であって、ひとつのグループではありません（Layout の column、itemSpacing 16）。",
+    "tr": "Boşluklar'ın 16'sı, bir dıştaki kademe: sözcükler, not ve Cancel tek bir grubun değil, tek bir işin parçalarıdır (bir Layout sütunu, itemSpacing 16).",
+    "ru": "16 из Отступов, следующая ступень наружу: слова, примечание и Cancel — части одной задачи, а не одна группа (колонка Layout, itemSpacing 16).",
+    "zh": "间距的 16，往外的下一级：文字、说明和 Cancel 是同一个任务的几个部件，而不是一个组（一个 Layout 列，itemSpacing 16）。",
+    "pt": "O 16 de Espaçamento, o próximo nível para fora: as palavras, a nota e Cancel são partes de uma tarefa, não um grupo (uma coluna Layout, itemSpacing 16)."
+  },
+  "Text caption (14 on 20) in text-subtle, one line.": {
+    "ja": "Text の caption（20 の行に 14 の文字）で、text-subtle、1 行です。",
+    "tr": "Text caption (20 üzerinde 14), text-subtle renginde, tek satır.",
+    "ru": "Text caption (14 на 20) цветом text-subtle, одна строка.",
+    "zh": "Text caption（14 字号配 20 行高），用 text-subtle，一行。",
+    "pt": "Text caption (14 em 20) em text-subtle, uma linha."
+  },
+  "Button large, a finger's size on a phone, across the sheet.": {
+    "ja": "large の Button です。スマートフォンで指に合う大きさで、シートの幅いっぱいに広がります。",
+    "tr": "Button large, telefonda bir parmağa göre boyut, sheet boyunca uzanır.",
+    "ru": "Button large, размер под палец на телефоне, во всю ширину шторки.",
+    "zh": "Button large，手机上适合手指的尺寸，横跨整个 Sheet。",
+    "pt": "Button large, do tamanho de um dedo em um celular, de um lado ao outro do sheet."
+  },
+  "The room under what a sheet holds, the same as at its sides (metrics.json bodyBelow), plus the phone's own inset under its home bar.": {
+    "ja": "シートの中身の下の余白で、左右と同じです（metrics.json の bodyBelow）。これに、ホームバーの下のスマートフォン自身のインセットが加わります。",
+    "tr": "Bir sheet'in içindekilerin altındaki boşluk, yanlarındakiyle aynı (metrics.json bodyBelow); buna telefonun ana ekran çubuğunun altındaki kendi iç boşluğu eklenir.",
+    "ru": "Отступ под содержимым шторки, такой же, как по бокам (metrics.json bodyBelow), плюс собственный отступ телефона под его домашней полосой.",
+    "zh": "Sheet 内容下方的留白，与两侧相同（metrics.json bodyBelow），再加上手机自身在主屏幕指示条下方的内缩。",
+    "pt": "O espaço sob o conteúdo de um sheet, o mesmo das laterais (metrics.json bodyBelow), mais a margem do próprio celular sob a barra de início."
+  },
+  "The sheet's padding at the sides, inside its 1px side lines.": {
+    "ja": "シートの左右のパディングです。左右の 1px の線の内側です。",
+    "tr": "Sheet'in yanlardaki iç boşluğu, 1px'lik yan çizgilerinin içinde.",
+    "ru": "Внутренний отступ шторки по бокам, внутри её боковых линий в 1px.",
+    "zh": "Sheet 两侧的内边距，在它 1px 的侧线以内。",
+    "pt": "O padding do sheet nas laterais, por dentro das linhas laterais de 1px."
+  },
+  "The screen's width here (a <1/> phone), up to 40rem (640) on a desk.": {
+    "ja": "ここでは画面の幅です（<1/> のスマートフォン）。デスクトップでは最大 40rem（640）です。",
+    "tr": "Burada ekranın genişliği (<1/>'lük bir telefon); masaüstünde en çok 40rem (640).",
+    "ru": "Здесь это ширина экрана (телефон <1/>), на компьютере — не больше 40rem (640).",
+    "zh": "这里是屏幕的宽度（<1/> 的手机），在桌面端最宽 40rem（640）。",
+    "pt": "A largura da tela aqui (um celular de <1/>), até 40rem (640) em um desktop."
+  },
+  "“On this page” with its third row being read, measured": {
+    "ja": "3 行目が読まれている「On this page」、実測",
+    "tr": "Üçüncü satırı okunurken “On this page”, ölçüleriyle",
+    "ru": "«On this page», когда читают третью строку, с размерами",
+    "zh": "正在阅读第三行时的“On this page”，实测",
+    "pt": "“On this page” com a terceira linha sendo lida, com medidas"
+  },
+  "{a} and {b} past its words": {
+    "ja": "文字より {a} と {b} 外側まで",
+    "tr": "sözcüklerinden {a} ve {b} öteye",
+    "ru": "на {a} и {b} дальше своих слов",
+    "zh": "超出文字 {a} 和 {b}",
+    "pt": "{a} e {b} além das palavras"
+  },
+  "{n} across": {
+    "ja": "直径 {n}",
+    "tr": "{n} çapında",
+    "ru": "{n} в поперечнике",
+    "zh": "直径 {n}",
+    "pt": "{n} de diâmetro"
+  },
+  "Title to the rows": {
+    "ja": "タイトルから行まで",
+    "tr": "Başlıktan satırlara",
+    "ru": "От заголовка до строк",
+    "zh": "标题到各行",
+    "pt": "Do título às linhas"
+  },
+  "A row of one line": {
+    "ja": "文字が 1 行の行",
+    "tr": "Tek satırlık bir satır",
+    "ru": "Строка из одной строки текста",
+    "zh": "一行文字的行",
+    "pt": "Uma linha com uma linha de texto"
+  },
+  "A row of two lines": {
+    "ja": "文字が 2 行の行",
+    "tr": "İki satırlık bir satır",
+    "ru": "Строка из двух строк текста",
+    "zh": "两行文字的行",
+    "pt": "Uma linha com duas linhas de texto"
+  },
+  "The rail to the words": {
+    "ja": "レールから文字まで",
+    "tr": "Raydan sözcüklere",
+    "ru": "От направляющей до слов",
+    "zh": "轨道到文字",
+    "pt": "Do trilho às palavras"
+  },
+  "A level in": {
+    "ja": "1 階層内側",
+    "tr": "Bir düzey içeride",
+    "ru": "На уровень глубже",
+    "zh": "缩进一级",
+    "pt": "Um nível para dentro"
+  },
+  "The row reaches": {
+    "ja": "行が届く範囲",
+    "tr": "Satırın uzandığı yer",
+    "ru": "Строка выступает",
+    "zh": "行延伸到",
+    "pt": "A linha alcança"
+  },
+  "The row being read": {
+    "ja": "読まれている行",
+    "tr": "Okunan satır",
+    "ru": "Читаемая строка",
+    "zh": "正在阅读的行",
+    "pt": "A linha que está sendo lida"
+  },
+  "The bar": {
+    "ja": "バー",
+    "tr": "Çubuk",
+    "ru": "Полоска",
+    "zh": "色条",
+    "pt": "A barra"
+  },
+  "The line": {
+    "ja": "線",
+    "tr": "Çizgi",
+    "ru": "Линия",
+    "zh": "线",
+    "pt": "A linha do trilho"
+  },
+  "The dots": {
+    "ja": "点",
+    "tr": "Noktalar",
+    "ru": "Точки",
+    "zh": "圆点",
+    "pt": "Os pontos"
+  },
+  "<1>.anchor-title</1>'s margin under it.": {
+    "ja": "<1>.anchor-title</1> の下のマージンです。",
+    "tr": "<1>.anchor-title</1> öğesinin altındaki dış boşluğu.",
+    "ru": "Внешний отступ под <1>.anchor-title</1>.",
+    "zh": "<1>.anchor-title</1> 下方的外边距。",
+    "pt": "A margem abaixo de <1>.anchor-title</1>."
+  },
+  "Its 20 line and 4 above and below (<1>.anchor-link</1>: min-height 1.75rem, padding 4 and 8). For a mouse; where a finger uses it, draw 40 and reach 44.": {
+    "ja": "20 の行と、その上下に 4 ずつです（<1>.anchor-link</1>: min-height 1.75rem、padding 4 と 8）。マウス向けです。指で使う場所では、40 で描き、44 まで反応するようにします。",
+    "tr": "20'lik satırı ile üstünde ve altında 4 (<1>.anchor-link</1>: min-height 1.75rem, padding 4 ve 8). Fare içindir; parmakla kullanıldığı yerde 40 çizin, dokunma alanı 44 olsun.",
+    "ru": "Её строка текста 20 и по 4 сверху и снизу (<1>.anchor-link</1>: min-height 1.75rem, padding 4 и 8). Это для мыши; там, где ею пользуются пальцем, рисуйте 40, а область нажатия делайте 44.",
+    "zh": "20 的行高，上下各 4（<1>.anchor-link</1>：min-height 1.75rem，padding 4 和 8）。这是给鼠标用的；用手指操作的地方，画成 40，可点按范围做到 44。",
+    "pt": "Sua linha de 20 e 4 acima e abaixo (<1>.anchor-link</1>: min-height 1.75rem, padding 4 e 8). Para um mouse; onde um dedo a usa, desenhe 40 e faça a área de toque chegar a 44."
+  },
+  "A long title wraps to a second line, and ends in “…” after two; the rail is drawn from the rows as they are.": {
+    "ja": "長いタイトルは 2 行目に折り返され、2 行を超えると「…」で終わります。レールは、実際の行に合わせて描かれます。",
+    "tr": "Uzun bir başlık ikinci satıra geçer ve iki satırdan sonra “…” ile biter; ray, satırlar nasılsa ona göre çizilir.",
+    "ru": "Длинный заголовок переносится на вторую строку, а после двух заканчивается на «…»; направляющая рисуется по строкам, какие они есть.",
+    "zh": "较长的标题会换到第二行，超过两行则以“…”结尾；轨道按各行的实际样子绘制。",
+    "pt": "Um título longo quebra para uma segunda linha e termina em “…” depois de duas; o trilho é desenhado a partir das linhas como elas estão."
+  },
+  "<1>li + li</1>'s margin: it belongs to neither row, so a click there opens nothing (as the space between Menu's rows).": {
+    "ja": "<1>li + li</1> のマージンです。どちらの行のものでもないので、そこをクリックしても何も開きません（Menu の行と行の間のスペースと同じです）。",
+    "tr": "<1>li + li</1> öğesinin dış boşluğu: iki satırdan hiçbirine ait değildir, bu yüzden oraya tıklamak hiçbir şey açmaz (Menu'nün satırları arasındaki boşluk gibi).",
+    "ru": "Внешний отступ <1>li + li</1>: не принадлежит ни одной из строк, поэтому щелчок там ничего не открывает (как промежуток между строками Menu).",
+    "zh": "<1>li + li</1> 的外边距：它不属于任何一行，所以点在那里什么也不会打开（与 Menu 各行之间的间距一样）。",
+    "pt": "A margem de <1>li + li</1>: não pertence a nenhuma das linhas, então um clique ali não abre nada (como o espaço entre as linhas de Menu)."
+  },
+  "<1>li</1>'s 1rem at the start, from the rail's left edge (the dots' outer edge); the line itself runs <2/> in.": {
+    "ja": "<1>li</1> の先頭側の 1rem で、レールの左端（点の外側の端）から測ります。線そのものは <2/> 内側を通ります。",
+    "tr": "<1>li</1> öğesinin başındaki 1rem, rayın sol kenarından (noktaların dış kenarı) ölçülür; çizginin kendisi <2/> içeriden geçer.",
+    "ru": "1rem в начале <1>li</1>, от левого края направляющей (внешнего края точек); сама линия идёт на <2/> глубже.",
+    "zh": "<1>li</1> 起始侧的 1rem，从轨道的左边缘（圆点的外缘）算起；线本身在往里 <2/> 处。",
+    "pt": "O 1rem de <1>li</1> no início, a partir da borda esquerda do trilho (a borda externa dos pontos); a linha do trilho em si passa <2/> para dentro."
+  },
+  "Each level indents the row and the line 0.75rem; the line bends between them in the 2 between the rows.": {
+    "ja": "1 階層ごとに、行と線が 0.75rem ずつ内側に入ります。線は、行と行の間の 2 の中で折れ曲がります。",
+    "tr": "Her düzey satırı ve çizgiyi 0.75rem içeri alır; çizgi, satırlar arasındaki 2'de ikisinin arasında kıvrılır.",
+    "ru": "Каждый уровень сдвигает строку и линию на 0.75rem; линия изгибается между ними в промежутке 2 между строками.",
+    "zh": "每一级把行和线缩进 0.75rem；线在行与行之间的 2 里弯折过去。",
+    "pt": "Cada nível recua a linha e a linha do trilho em 0.75rem; a linha do trilho dobra entre os níveis nos 2 que ficam entre as linhas."
+  },
+  "On either side (<1>.anchor-link</1>: margin -8, padding 8), so its washes have room and its words stay in line with the title.": {
+    "ja": "左右それぞれです（<1>.anchor-link</1>: margin -8、padding 8）。これで色面に余裕ができ、文字はタイトルとそろったままになります。",
+    "tr": "Her iki yanda (<1>.anchor-link</1>: margin -8, padding 8); böylece dolgularına yer kalır ve sözcükleri başlıkla aynı hizada durur.",
+    "ru": "С каждой стороны (<1>.anchor-link</1>: margin -8, padding 8), чтобы её подсветке хватало места, а слова оставались на одной линии с заголовком.",
+    "zh": "两侧各如此（<1>.anchor-link</1>：margin -8，padding 8），这样它的底色有空间，文字也仍与标题对齐。",
+    "pt": "De cada lado (<1>.anchor-link</1>: margin -8, padding 8), para que os realces tenham espaço e as palavras fiquem alinhadas com o título."
+  },
+  "Rounded 8. No fill at rest: its words in the text colour, at the weight of every row, and the bar beside it. Under the pointer the text at 8%, pressed 14%, as every row and a ghost Button.": {
+    "ja": "角の丸みは 8 です。通常は塗りがなく、文字はテキストの色で、太さはどの行とも同じ、横にバーが付きます。ポインターを載せるとテキストの色の 8%、押すと 14% になります。どの行とも、ghost の Button とも同じです。",
+    "tr": "8 yuvarlatılmış. Dururken dolgusu yoktur: sözcükleri metin renginde ve her satırla aynı kalınlıkta, yanında da çubuk. İmlecin altında metin renginin %8'i, basılıyken %14'ü; her satırda ve ghost bir Button'da olduğu gibi.",
+    "ru": "Скругление 8. В покое без заливки: её слова цветом текста, той же насыщенности, что у любой строки, и полоска рядом. Под указателем — цвет текста на 8%, при нажатии — 14%, как у любой строки и у Button ghost.",
+    "zh": "圆角 8。静止时没有填充：文字用文本颜色，字重与每一行相同，旁边是色条。指针悬停时是 8% 的文本颜色，按下时 14%，与每一行以及 ghost Button 一样。",
+    "pt": "Arredondada em 8. Sem preenchimento em repouso: as palavras na cor do texto, com o peso de toda linha, e a barra ao lado. Sob o ponteiro, o texto a 8%, pressionada 14%, como toda linha e um Button ghost."
+  },
+  "A dash of <1/> (<2>ANCHOR_BAR</2>) with round ends, <3/> wide, in the accent; its middle level with the row's middle (dashed). It slides along the rail as you scroll.": {
+    "ja": "<1/> のダッシュ（<2>ANCHOR_BAR</2>）で、両端は丸く、幅は <3/>、アクセントカラーです。その中心は行の中心と同じ高さにあります（破線）。スクロールするとレールに沿って滑ります。",
+    "tr": "<1/>'lik bir çizgi parçası (<2>ANCHOR_BAR</2>), uçları yuvarlak, <3/> genişliğinde, vurgu renginde; ortası satırın ortasıyla aynı hizada (kesikli çizgi). Siz kaydırdıkça ray boyunca kayar.",
+    "ru": "Штрих длиной <1/> (<2>ANCHOR_BAR</2>) со скруглёнными концами, шириной <3/>, акцентного цвета; его середина на одном уровне с серединой строки (пунктир). Он скользит по направляющей при прокрутке.",
+    "zh": "一段 <1/> 的线段（<2>ANCHOR_BAR</2>），两端为圆头，宽 <3/>，用强调色；它的中点与行的中点齐平（虚线）。滚动时它沿轨道滑动。",
+    "pt": "Um traço de <1/> (<2>ANCHOR_BAR</2>) com pontas arredondadas, <3/> de largura, na cor de destaque; o meio dele fica nivelado com o meio da linha (tracejado). Ele desliza pelo trilho conforme você rola."
+  },
+  "A dash of <1/> (<2>ANCHOR_BAR</2>) with round ends, <3/> wide, in the accent; its middle <4/> off the row's middle (dashed). It slides along the rail as you scroll.": {
+    "ja": "<1/> のダッシュ（<2>ANCHOR_BAR</2>）で、両端は丸く、幅は <3/>、アクセントカラーです。その中心は行の中心から <4/> ずれています（破線）。スクロールするとレールに沿って滑ります。",
+    "tr": "<1/>'lik bir çizgi parçası (<2>ANCHOR_BAR</2>), uçları yuvarlak, <3/> genişliğinde, vurgu renginde; ortası satırın ortasından <4/> kaymış (kesikli çizgi). Siz kaydırdıkça ray boyunca kayar.",
+    "ru": "Штрих длиной <1/> (<2>ANCHOR_BAR</2>) со скруглёнными концами, шириной <3/>, акцентного цвета; его середина смещена на <4/> от середины строки (пунктир). Он скользит по направляющей при прокрутке.",
+    "zh": "一段 <1/> 的线段（<2>ANCHOR_BAR</2>），两端为圆头，宽 <3/>，用强调色；它的中点偏离行的中点 <4/>（虚线）。滚动时它沿轨道滑动。",
+    "pt": "Um traço de <1/> (<2>ANCHOR_BAR</2>) com pontas arredondadas, <3/> de largura, na cor de destaque; o meio dele fica <4/> fora do meio da linha (tracejado). Ele desliza pelo trilho conforme você rola."
+  },
+  "In border-strong (<1>.anchor-track</1>).": {
+    "ja": "border-strong です（<1>.anchor-track</1>）。",
+    "tr": "border-strong renginde (<1>.anchor-track</1>).",
+    "ru": "Цветом border-strong (<1>.anchor-track</1>).",
+    "zh": "用 border-strong（<1>.anchor-track</1>）。",
+    "pt": "Em border-strong (<1>.anchor-track</1>)."
+  },
+  "One at each end of the line, <1/> inside the first row and <2/> inside the last, in border-strong always: never lit.": {
+    "ja": "線の両端に 1 つずつあり、最初の行の <1/> 内側と、最後の行の <2/> 内側にあります。いつも border-strong で、光ることはありません。",
+    "tr": "Çizginin her ucunda bir tane; ilk satırın <1/> içinde, son satırın <2/> içinde, her zaman border-strong renginde: hiç yanmaz.",
+    "ru": "По одной на каждом конце линии: на <1/> внутри первой строки и на <2/> внутри последней, всегда цветом border-strong — никогда не подсвечиваются.",
+    "zh": "线的两端各一个，在第一行以内 <1/> 处和最后一行以内 <2/> 处，始终用 border-strong：从不点亮。",
+    "pt": "Um em cada ponta da linha do trilho, <1/> para dentro da primeira linha e <2/> para dentro da última, sempre em border-strong: nunca acesos."
   }
 }
