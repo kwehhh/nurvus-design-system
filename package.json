@@ -62,6 +62,7 @@
     "styleguide:build": "npm run docs:build",
     "docs": "npm run build:tokens && node tools/spacing-use.mjs && vite --config docs/vite.config.js",
     "i18n:check": "node tools/i18n-check.mjs",
+    "i18n:text-check": "node tools/i18n-text-check.mjs",
     "docs:build": "npm run build:tokens && node tools/spacing-use.mjs && vite build --config docs/vite.config.js",
     "build:types": "tsc -p tsconfig.build.json && node tools/clean-types.mjs",
     "typecheck": "tsc -p tsconfig.json",

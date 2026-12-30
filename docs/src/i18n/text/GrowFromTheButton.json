@@ -377,5 +377,12 @@
     "ru": "конечному краю",
     "zh": "其结束边",
     "pt": "a borda final"
+  },
+  "<1>Closed, it takes no room.</1> A tooltip, a menu and a list wait in the page, hidden. A hidden part at its size still counts for how far a page can be slid, so each is shrunk to nothing once it has left, and is its size again the moment it opens: a control at the window's right edge never makes the page wider than the window.": {
+    "ja": "<1>閉じているときは場所を取りません。</1>ツールチップ、メニュー、リストは、隠れたままページの中で待っています。元のサイズのまま隠れているパーツは、ページをどこまでスライドできるかに数えられてしまうので、それぞれ消えたあとに無まで縮められ、開く瞬間に元のサイズに戻ります。ウィンドウの右端にあるコントロールがページをウィンドウより広くすることはありません。",
+    "tr": "<1>Kapalıyken yer kaplamaz.</1> Bir ipucu balonu, bir menü ve bir liste sayfada gizli olarak bekler. Kendi boyutunda gizlenen bir parça, sayfanın ne kadar kaydırılabileceğine yine dahil olur; bu yüzden her biri gittikten sonra hiçliğe küçültülür ve açıldığı anda yeniden kendi boyutuna döner: pencerenin sağ kenarındaki bir kontrol sayfayı asla pencereden daha geniş yapmaz.",
+    "ru": "<1>В закрытом виде не занимает места.</1> Подсказка, меню и список ждут на странице скрытыми. Скрытая часть в своём размере всё равно учитывается в том, насколько далеко сдвигается страница, поэтому каждая после ухода сжимается до нуля и снова принимает свой размер в момент открытия: элемент управления у правого края окна никогда не делает страницу шире окна.",
+    "zh": "<1>关闭时不占空间。</1>提示、菜单和列表隐藏着在页面中等待。按原尺寸隐藏的部件仍会计入页面可以滑动的范围，因此每一个在离开后都会缩小到无，并在打开的瞬间恢复原尺寸：位于窗口右边缘的控件绝不会让页面比窗口更宽。",
+    "pt": "<1>Fechado, não ocupa espaço.</1> Um tooltip, um menu e uma lista esperam na página, escondidos. Uma peça escondida no seu tamanho ainda conta para o quanto a página pode deslizar, então cada uma é encolhida a nada depois de sair e volta ao seu tamanho no momento em que abre: um controle na borda direita da janela nunca deixa a página mais larga que a janela."
   }
 }

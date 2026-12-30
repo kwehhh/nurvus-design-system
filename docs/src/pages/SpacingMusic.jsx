@@ -104,7 +104,7 @@ export function MostPlayed() {
       <figcaption><T>
         A pentatonic scale is five notes that sound right together almost anywhere. Spacing has five too:{' '}
         <strong>{ [...five].sort((a, b) => a - b).join(', ') }</strong> are { share }% of every spacing step written in
-        NURVUS&apos;s own component styles ({ total } in all, counted from the source on each build). If you are not sure,
+        NURVUS&apos;s own component styles (<N v={ total } /> in all, counted from the source on each build). If you are not sure,
         the answer is nearly always one of the five.
       </T></figcaption>
     </figure>
@@ -127,6 +127,8 @@ const wordsBox = (el) => {
  * it (never typed), between `from` and `until`. `axis`: x or y (the gap between the two), or left / top (from the
  * outer part's inside edge to the inner one's: its padding).
  */
+// A number that changes with the source, inside a translated passage: its own element, so the passage's key stays the same when the number moves.
+const N = ({ v }) => <>{ v }</>;
 function Seen({ step, part, what, from, until, axis, children }) {
   const stage = React.useRef(null);
   const [band, setBand] = React.useState(null);

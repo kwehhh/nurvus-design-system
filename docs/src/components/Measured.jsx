@@ -1,4 +1,5 @@
 import React from 'react';
+import { tx } from '../i18n/T';
 import './Measured.scss';
 
 /* eslint-disable react/no-array-index-key -- the marks are redrawn whole at each measure */
@@ -177,16 +178,16 @@ export default function Measured({ label, width, scale = 1, minScale = 0.7, gutt
             )) }
           </div>
         </div>
-        <figcaption className="dx-measured-caption">{ label }{ fit > 1.01 ? `, drawn at ${px(fit)}×` : '' }{ fit < 0.99 ? `, drawn at ${Math.round(fit * 100)}%` : '' }</figcaption>
+        <figcaption className="dx-measured-caption">{ tx(label) }{ fit > 1.01 ? tx(', drawn at {n}×').replace('{n}', px(fit)) : '' }{ fit < 0.99 ? tx(', drawn at {n}%').replace('{n}', Math.round(fit * 100)) : '' }</figcaption>
       </figure>
       { found.rows.length > 0 && (
-        <div className="dx-prose dx-measured-numbers"><div className="dx-table-scroll" data-label="Measured">
+        <div className="dx-prose dx-measured-numbers"><div className="dx-table-scroll" data-label={ tx('Measured') }>
           <table>
-            <caption className="dx-measured-sr">{ label }: every number read from the page</caption>
-            <thead><tr><th scope="col">Part</th><th scope="col">Measured</th><th scope="col">Set by</th></tr></thead>
+            <caption className="dx-measured-sr">{ tx(label) }{ tx(': every number read from the page') }</caption>
+            <thead><tr><th scope="col">{ tx('Part') }</th><th scope="col">{ tx('Measured') }</th><th scope="col">{ tx('Set by') }</th></tr></thead>
             <tbody>
               { found.rows.map((r, i) => (
-                <tr key={ i }><th scope="row">{ r.part }</th><td className="dx-measured-value">{ r.value }</td><td>{ r.from }</td></tr>
+                <tr key={ i }><th scope="row">{ tx(r.part) }</th><td className="dx-measured-value">{ r.value }</td><td>{ r.from }</td></tr>
               )) }
             </tbody>
           </table>

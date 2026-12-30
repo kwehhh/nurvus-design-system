@@ -1,0 +1,213 @@
+{
+  "@page": "Components/Menu",
+  "Drawn as it renders, every number read from the page (getBoundingClientRect), so it can't drift from the CSS: <1>red</1> the space between two parts, a dashed box around each part, <2>purple</2> a part's size, <3>green</3> the insets at the sides.": {
+    "ja": "レンダリングされたままを描き、数値はすべてページから読み取っています（getBoundingClientRect）。そのため CSS とずれることがありません。<1>赤</1>は 2 つの部品の間のスペース、破線の枠は各部品、<2>紫</2>は部品のサイズ、<3>緑</3>は両側のインセットです。",
+    "tr": "Ekranda göründüğü gibi çizilir; her sayı sayfadan okunur (getBoundingClientRect), bu yüzden CSS'ten sapamaz: <1>kırmızı</1> iki parça arasındaki boşluk, kesikli kutu her parçanın çevresi, <2>mor</2> bir parçanın boyutu, <3>yeşil</3> yanlardaki iç paylar.",
+    "ru": "Нарисовано так, как отрисовывается; каждое число считано со страницы (getBoundingClientRect), поэтому не может разойтись с CSS: <1>красным</1> — расстояние между двумя частями, пунктирная рамка — вокруг каждой части, <2>фиолетовым</2> — размер части, <3>зелёным</3> — отступы по бокам.",
+    "zh": "按实际渲染的样子绘制，每个数字都从页面读取（getBoundingClientRect），因此不会与 CSS 脱节：<1>红色</1>是两个部件之间的间距，虚线框围住每个部件，<2>紫色</2>是部件的尺寸，<3>绿色</3>是两侧的内缩。",
+    "pt": "Desenhado como é renderizado, cada número lido da página (getBoundingClientRect), então não pode se afastar do CSS: <1>vermelho</1> o espaço entre duas partes, uma caixa tracejada em volta de cada parte, <2>roxo</2> o tamanho de uma parte, <3>verde</3> os recuos nas laterais."
+  },
+  "A medium Menu's current row and the row under it (an app's side menu), measured": {
+    "ja": "medium の Menu の現在の行とその下の行（アプリのサイドメニュー）、実測",
+    "tr": "Medium bir Menu'nün geçerli satırı ve altındaki satır (bir uygulamanın yan menüsü), ölçüleriyle",
+    "ru": "Текущая строка Menu medium и строка под ней (боковое меню приложения), с размерами",
+    "zh": "medium 的 Menu 的当前行和它下面的一行（应用的侧边菜单），实测",
+    "pt": "A linha atual de um Menu medium e a linha abaixo dela (o menu lateral de um app), com medidas"
+  },
+  ", drawn at {n}×": {
+    "ja": "、{n}× で描画",
+    "tr": ", {n}× ölçekte çizildi",
+    "ru": ", нарисовано в масштабе {n}×",
+    "zh": "，按 {n}× 绘制",
+    "pt": ", desenhado a {n}×"
+  },
+  ", drawn at {n}%": {
+    "ja": "、{n}% で描画",
+    "tr": ", %{n} ölçekte çizildi",
+    "ru": ", нарисовано в масштабе {n}%",
+    "zh": "，按 {n}% 绘制",
+    "pt": ", desenhado a {n}%"
+  },
+  "{n} tall": {
+    "ja": "高さ {n}",
+    "tr": "{n} yükseklik",
+    "ru": "высота {n}",
+    "zh": "高 {n}",
+    "pt": "{n} de altura"
+  },
+  "{n} line": {
+    "ja": "{n} の行",
+    "tr": "{n}'lik satır",
+    "ru": "строка текста {n}",
+    "zh": "行高 {n}",
+    "pt": "linha de {n}"
+  },
+  "its tint and a {n} edge": {
+    "ja": "色味と {n} の縁",
+    "tr": "renk tonu ve {n}'lik bir kenar",
+    "ru": "его оттенок и обводка {n}",
+    "zh": "它的色调和 {n} 的边线",
+    "pt": "sua tonalidade e uma borda de {n}"
+  },
+  "its tint and the bar": {
+    "ja": "色味とバー",
+    "tr": "renk tonu ve çubuk",
+    "ru": "его оттенок и полоска",
+    "zh": "它的色调和竖条",
+    "pt": "sua tonalidade e a barra"
+  },
+  "Measured": {
+    "ja": "実測",
+    "tr": "Ölçülen",
+    "ru": "Измерено",
+    "zh": "实测",
+    "pt": "Medido"
+  },
+  ": every number read from the page": {
+    "ja": ": 数値はすべてページから読み取ったもの",
+    "tr": ": her sayı sayfadan okunur",
+    "ru": ": каждое число считано со страницы",
+    "zh": "：每个数字都从页面读取",
+    "pt": ": cada número lido da página"
+  },
+  "Part": {
+    "ja": "部品",
+    "tr": "Parça",
+    "ru": "Часть",
+    "zh": "部件",
+    "pt": "Parte"
+  },
+  "Set by": {
+    "ja": "決めているもの",
+    "tr": "Belirleyen",
+    "ru": "Чем задано",
+    "zh": "由什么决定",
+    "pt": "Definido por"
+  },
+  "A row": {
+    "ja": "1 行",
+    "tr": "Bir satır",
+    "ru": "Строка",
+    "zh": "一行",
+    "pt": "Uma linha"
+  },
+  "Its corners": {
+    "ja": "角の丸み",
+    "tr": "Köşeleri",
+    "ru": "Её скругления",
+    "zh": "它的圆角",
+    "pt": "Seus cantos"
+  },
+  "Before the icon": {
+    "ja": "アイコンの前",
+    "tr": "Simgeden önce",
+    "ru": "Перед значком",
+    "zh": "图标之前",
+    "pt": "Antes do ícone"
+  },
+  "The icon": {
+    "ja": "アイコン",
+    "tr": "Simge",
+    "ru": "Значок",
+    "zh": "图标",
+    "pt": "O ícone"
+  },
+  "Icon to the words": {
+    "ja": "アイコンから文字まで",
+    "tr": "Simgeden sözcüklere",
+    "ru": "От значка до слов",
+    "zh": "图标到文字",
+    "pt": "Do ícone às palavras"
+  },
+  "The words": {
+    "ja": "文字",
+    "tr": "Sözcükler",
+    "ru": "Слова",
+    "zh": "文字",
+    "pt": "As palavras"
+  },
+  "After the words": {
+    "ja": "文字の後ろ",
+    "tr": "Sözcüklerden sonra",
+    "ru": "После слов",
+    "zh": "文字之后",
+    "pt": "Depois das palavras"
+  },
+  "Between rows": {
+    "ja": "行と行の間",
+    "tr": "Satırlar arasında",
+    "ru": "Между строками",
+    "zh": "行与行之间",
+    "pt": "Entre as linhas"
+  },
+  "The current row": {
+    "ja": "現在の行",
+    "tr": "Geçerli satır",
+    "ru": "Текущая строка",
+    "zh": "当前行",
+    "pt": "A linha atual"
+  },
+  "<1>size=\"medium\"</1>: a <2/> line and <3/> above and below. A small row is 28: 20 and 4.": {
+    "ja": "<1>size=\"medium\"</1>: <2/> の行と、その上下に <3/> ずつ。small の行は 28 で、20 と 4 です。",
+    "tr": "<1>size=\"medium\"</1>: <2/>'lik bir satır, üstünde ve altında <3/>. Small bir satır 28'dir: 20 ve 4.",
+    "ru": "<1>size=\"medium\"</1>: строка текста <2/> и по <3/> сверху и снизу. Строка small — 28: 20 и 4.",
+    "zh": "<1>size=\"medium\"</1>：行高 <2/>，上下各 <3/>。small 的行是 28：20 加 4。",
+    "pt": "<1>size=\"medium\"</1>: uma linha de <2/> e <3/> acima e abaixo. Uma linha small tem 28: 20 e 4."
+  },
+  "The medium row's radius; a small row's is 6. A wider part takes the larger corner, a shorter one the smaller (Spacing).": {
+    "ja": "medium の行の角の半径です。small の行は 6 です。幅の広い部品は大きい角を、背の低い部品は小さい角を使います（スペーシング）。",
+    "tr": "Medium satırın köşe yarıçapı; small bir satırınki 6'dır. Daha geniş bir parça büyük köşeyi, daha kısa olan küçüğünü alır (Boşluklar).",
+    "ru": "Радиус строки medium; у строки small он 6. Более широкая часть получает большее скругление, более низкая — меньшее (Отступы).",
+    "zh": "medium 行的圆角半径；small 行的是 6。较宽的部件用较大的圆角，较矮的用较小的（间距）。",
+    "pt": "O raio da linha medium; o de uma linha small é 6. Uma parte mais larga recebe o canto maior, uma mais baixa o menor (Espaçamento)."
+  },
+  "The row's padding at its start in a side menu (<1>0.625rem</1>), so the icons line up with a heading's words.": {
+    "ja": "サイドメニューでの行の先頭側のパディングです（<1>0.625rem</1>）。これでアイコンが見出しの文字とそろいます。",
+    "tr": "Yan menüde satırın başındaki iç boşluğu (<1>0.625rem</1>); böylece simgeler bir başlığın sözcükleriyle hizalanır.",
+    "ru": "Внутренний отступ строки в начале в боковом меню (<1>0.625rem</1>), чтобы значки были выровнены со словами заголовка.",
+    "zh": "侧边菜单中行起始侧的内边距（<1>0.625rem</1>），这样图标就与标题的文字对齐。",
+    "pt": "O padding da linha no início em um menu lateral (<1>0.625rem</1>), para que os ícones se alinhem com as palavras de um título."
+  },
+  "<1>.menu-item-icon</1> in text-muted (the words lead), centred on the first line: <2/> from the top and <3/> from the foot on one line. A label that wraps keeps it at the top.": {
+    "ja": "<1>.menu-item-icon</1> は text-muted で（主役は文字です）、1 行目の中央にそろえます。1 行のときは上から <2/>、下から <3/> です。ラベルが折り返しても、アイコンは上に残ります。",
+    "tr": "<1>.menu-item-icon</1>, text-muted renginde (önde sözcükler gelir), ilk satıra ortalanır: tek satırda üstten <2/>, alttan <3/>. Alt satıra geçen bir etikette simge üstte kalır.",
+    "ru": "<1>.menu-item-icon</1> цветом text-muted (главное — слова), по центру первой строки текста: <2/> от верха и <3/> от низа при одной строке. Если подпись переносится, значок остаётся вверху.",
+    "zh": "<1>.menu-item-icon</1> 用 text-muted（文字为主），对齐第一行文字的中线：单行时距顶部 <2/>，距底部 <3/>。标签换行时，图标仍留在顶部。",
+    "pt": "<1>.menu-item-icon</1> em text-muted (as palavras vêm primeiro), centralizado na primeira linha: <2/> do topo e <3/> da base em uma linha. Um rótulo que quebra a linha o mantém no topo."
+  },
+  "The row's gap, Spacing's 8.": {
+    "ja": "行の gap で、スペーシングの 8 です。",
+    "tr": "Satırın aralığı, Boşluklar'ın 8'i.",
+    "ru": "Промежуток строки, 8 из Отступов.",
+    "zh": "行的间隙，即间距的 8。",
+    "pt": "O gap da linha, o 8 de Espaçamento."
+  },
+  "16 on 24, the body role.": {
+    "ja": "24 の行に 16 の文字。body の役割です。",
+    "tr": "24 üzerinde 16, body rolü.",
+    "ru": "16 на 24, роль body.",
+    "zh": "16 字号配 24 行高，body 角色。",
+    "pt": "16 em 24, o papel body."
+  },
+  "The row's padding at its end, so a long label stops short of the edge.": {
+    "ja": "行の末尾側のパディングです。これで長いラベルは端の手前で止まります。",
+    "tr": "Satırın sonundaki iç boşluğu; böylece uzun bir etiket kenara varmadan durur.",
+    "ru": "Внутренний отступ строки в конце, чтобы длинная подпись не доходила до края.",
+    "zh": "行末尾侧的内边距，这样长标签不会顶到边缘。",
+    "pt": "O padding da linha no fim, para que um rótulo longo pare antes da borda."
+  },
+  "<1>$menu-between</1>: it belongs to neither row, so a click there opens nothing.": {
+    "ja": "<1>$menu-between</1>: どちらの行のものでもないので、そこをクリックしても何も開きません。",
+    "tr": "<1>$menu-between</1>: iki satırdan hiçbirine ait değildir, bu yüzden oraya tıklamak hiçbir şey açmaz.",
+    "ru": "<1>$menu-between</1>: не принадлежит ни одной из строк, поэтому щелчок там ничего не открывает.",
+    "zh": "<1>$menu-between</1>：它不属于任何一行，所以点在那里什么也不会打开。",
+    "pt": "<1>$menu-between</1>: não pertence a nenhuma das linhas, então um clique ali não abre nada."
+  },
+  "<1>currentStyle=\"outline\"</1>: the accent at 24%, inset, so the row stays <2/> tall. The default, <3>'bar'</3>, puts a small bar beside it instead.": {
+    "ja": "<1>currentStyle=\"outline\"</1>: 24% のアクセントカラーを内側に引くので、行の高さは <2/> のままです。既定の <3>'bar'</3> では、代わりに小さなバーが横に付きます。",
+    "tr": "<1>currentStyle=\"outline\"</1>: %24 vurgu rengi, içe doğru çizilir; böylece satır <2/> yüksekliğinde kalır. Varsayılan <3>'bar'</3> ise bunun yerine yanına küçük bir çubuk koyar.",
+    "ru": "<1>currentStyle=\"outline\"</1>: акцентный цвет на 24%, внутрь, поэтому высота строки остаётся <2/>. Вариант по умолчанию, <3>'bar'</3>, вместо этого ставит рядом небольшую полоску.",
+    "zh": "<1>currentStyle=\"outline\"</1>：24% 的强调色，画在内侧，所以行高仍是 <2/>。默认的 <3>'bar'</3> 则改为在旁边放一个小竖条。",
+    "pt": "<1>currentStyle=\"outline\"</1>: a cor de destaque a 24%, para dentro, então a linha continua com <2/> de altura. O padrão, <3>'bar'</3>, coloca uma pequena barra ao lado dela."
+  }
+}

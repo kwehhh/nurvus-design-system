@@ -8,14 +8,13 @@ import A11yTags from '../components/A11yTags';
 import AlsoCalled from '../components/AlsoCalled';
 import MEASURED from '../components/MeasuredPages';
 import FIGURES, { HERO_EXTRAS } from '../examples/figures';
-import { parseExamples, blockMarkdown, splitLede, proseChunks } from '../examples/markdown';
+import { parseExamples, blockMarkdown, splitLede, proseChunks, tagsAsWords } from '../examples/markdown';
 import { reactHref } from '../framework';
 import { localDescription, localMarkdown } from '../i18n/pages';
 import Logo from '../components/Logo';
+import T from '../i18n/T';
 
 /* eslint-disable react/no-danger -- the HTML is our own .md / docblocks */
-
-const tagsAsWords = (text) => String(text || '').split(/(`[^`]*`)/).map((piece, i) => (i % 2 ? piece : piece.replace(/<(\/?[a-z][a-z0-9-]*)>/g, '&lt;$1&gt;'))).join('');
 
 /** An example's Respawn code (the docs plugin's, from tools/respawn-code.mjs), if it has one. */
 const respawnOf = (component, part) => (component.respawn && component.respawn[part.code] && component.respawn[part.code].code) || undefined;
@@ -113,10 +112,10 @@ export default function ComponentPage({ component }) {
         <section className="dx-measured-section">
           <h2 className="dx-section-title" id="s-measured">{ t('Measured') }</h2>
           <p className="dx-lede">
-            Drawn as it renders, every number read from the page (getBoundingClientRect), so it can&apos;t drift from
+            <T>Drawn as it renders, every number read from the page (getBoundingClientRect), so it can&apos;t drift from
             the CSS: <span className="dx-measured-key">red</span> the space between two parts, a dashed box around each
             part, <span className="dx-measured-key" data-tone="size">purple</span> a part&apos;s size,{ ' ' }
-            <span className="dx-measured-key" data-tone="inset">green</span> the insets at the sides.
+            <span className="dx-measured-key" data-tone="inset">green</span> the insets at the sides.</T>
           </p>
           <Measure />
         </section>

@@ -466,6 +466,8 @@ export function Source({ framework, onMeasure, parts = PARTS, measure = measureA
 }
 
 /** Foundations: every component part's height, padding, gap and corners, measured from the components as drawn. */
+// A number that changes with the source, inside a translated passage: its own element, so the passage's key stays the same when the number moves.
+const N = ({ v }) => <>{ v }</>;
 export default function SpacingSizes() {
   const server = typeof window === 'undefined';
   const framework = useFramework();
@@ -491,7 +493,7 @@ export default function SpacingSizes() {
         drift from the CSS. A number off the scale is <span className="ss-off">marked</span>, with its reason.
       </T></p>
       <ul className="ss-strip">
-        <li><T><b>{ PARTS.length }</b> parts of { owners } components</T></li>
+        <li><T><b><N v={ PARTS.length } /></b> parts of <N v={ owners } /> components</T></li>
         <li><T><b>{ OFF_SCALE.length }</b> off the scale, each with its reason: { kinds('kept') } kept, { kinds('follows') } follow from other sizes, { kinds('open') } not written down yet</T></li>
         <li><T><b>{ drawnMeasured.length }</b> of { components.length } component pages drawn measured ({ drawnMeasured.join(', ') })</T></li>
       </ul>

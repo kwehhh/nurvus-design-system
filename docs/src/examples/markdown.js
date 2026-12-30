@@ -81,3 +81,7 @@ export function splitLede(text) {
 /** Markdown for short texts (component and prop descriptions). */
 export const inlineMarkdown = (text) => marked.parseInline(text || '');
 export const blockMarkdown = (text) => html(text || '');
+
+// A tag named in a docblock ("rendered into <body>", "an <hr>") is a word to read, not markup: outside code it is escaped,
+// or the browser would take it for an element and show nothing (or, for <hr>, a line).
+export const tagsAsWords = (text) => String(text || '').split(/(`[^`]*`)/).map((piece, i) => (i % 2 ? piece : piece.replace(/<(\/?[a-z][a-z0-9-]*)>/g, '&lt;$1&gt;'))).join('');

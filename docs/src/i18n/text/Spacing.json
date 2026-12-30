@@ -777,12 +777,12 @@
     "zh": "最常用的五个",
     "pt": "Os Cinco Mais Tocados"
   },
-  "A pentatonic scale is five notes that sound right together almost anywhere. Spacing has five too: <1>4, 8, 12, 16, 24</1> are 95% of every spacing step written in NURVUS's own component styles (319 in all, counted from the source on each build). If you are not sure, the answer is nearly always one of the five.": {
-    "ja": "ペンタトニックスケールは、ほとんどどこでも一緒に鳴らして合う 5 つの音です。スペーシングにも 5 つあります：<1>4, 8, 12, 16, 24</1> は、NURVUS 自身のコンポーネントのスタイルに書かれたすべてのスペーシングステップの 95% を占めます（合計 319、ビルドのたびにソースから数えています）。迷ったら、答えはほぼ必ずこの 5 つのどれかです。",
-    "tr": "Pentatonik gam, hemen her yerde birlikte kulağa doğru gelen beş notadır. Boşlukların da beşi var: <1>4, 8, 12, 16, 24</1>, NURVUS'un kendi bileşen stillerinde yazılan tüm boşluk adımlarının %95'idir (toplam 319, her derlemede kaynaktan sayılır). Emin değilseniz yanıt neredeyse her zaman bu beşten biridir.",
-    "ru": "Пентатоника — это пять нот, которые хорошо звучат вместе почти где угодно. У отступов тоже есть пять: <1>4, 8, 12, 16, 24</1> — это 95% всех шагов отступов, записанных в собственных стилях компонентов NURVUS (всего 319, подсчитывается по исходникам при каждой сборке). Если вы не уверены, ответ почти всегда один из этих пяти.",
-    "zh": "五声音阶是五个几乎在任何地方合在一起都好听的音。间距也有五个：<1>4, 8, 12, 16, 24</1> 占 NURVUS 自身组件样式中所写全部间距步长的 95%（共 319 处，每次构建时从源码统计）。拿不准时，答案几乎总是这五个之一。",
-    "pt": "Uma escala pentatônica são cinco notas que soam bem juntas em quase qualquer lugar. O espaçamento também tem cinco: <1>4, 8, 12, 16, 24</1> são 95% de todos os passos de espaçamento escritos nos estilos dos próprios componentes do NURVUS (319 ao todo, contados a partir do código a cada build). Na dúvida, a resposta é quase sempre um dos cinco."
+  "A pentatonic scale is five notes that sound right together almost anywhere. Spacing has five too: <1>4, 8, 12, 16, 24</1> are 95% of every spacing step written in NURVUS's own component styles (<2/> in all, counted from the source on each build). If you are not sure, the answer is nearly always one of the five.": {
+    "ja": "ペンタトニックスケールは、ほとんどどこでも一緒に鳴らして合う 5 つの音です。スペーシングにも 5 つあります：<1>4, 8, 12, 16, 24</1> は、NURVUS 自身のコンポーネントのスタイルに書かれたすべてのスペーシングステップの 95% を占めます（合計 <2/>、ビルドのたびにソースから数えています）。迷ったら、答えはほぼ必ずこの 5 つのどれかです。",
+    "tr": "Pentatonik gam, hemen her yerde birlikte kulağa doğru gelen beş notadır. Boşlukların da beşi var: <1>4, 8, 12, 16, 24</1>, NURVUS'un kendi bileşen stillerinde yazılan tüm boşluk adımlarının %95'idir (toplam <2/>, her derlemede kaynaktan sayılır). Emin değilseniz yanıt neredeyse her zaman bu beşten biridir.",
+    "ru": "Пентатоника — это пять нот, которые хорошо звучат вместе почти где угодно. У отступов тоже есть пять: <1>4, 8, 12, 16, 24</1> — это 95% всех шагов отступов, записанных в собственных стилях компонентов NURVUS (всего <2/>, подсчитывается по исходникам при каждой сборке). Если вы не уверены, ответ почти всегда один из этих пяти.",
+    "zh": "五声音阶是五个几乎在任何地方合在一起都好听的音。间距也有五个：<1>4, 8, 12, 16, 24</1> 占 NURVUS 自身组件样式中所写全部间距步长的 95%（共 <2/> 处，每次构建时从源码统计）。拿不准时，答案几乎总是这五个之一。",
+    "pt": "Uma escala pentatônica são cinco notas que soam bem juntas em quase qualquer lugar. O espaçamento também tem cinco: <1>4, 8, 12, 16, 24</1> são 95% de todos os passos de espaçamento escritos nos estilos dos próprios componentes do NURVUS (<2/> ao todo, contados a partir do código a cada build). Na dúvida, a resposta é quase sempre um dos cinco."
   },
   "The Scale": {
     "ja": "スケール",

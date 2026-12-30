@@ -1,11 +1,14 @@
 import React from 'react';
 import { Anchor, Button, Layout, Menu, Text, Title } from '@nurvus/ui';
 import Measured, { px } from './Measured';
+import T, { tx } from '../i18n/T';
 
 // The "Measured" section of a component's page (ComponentPage.jsx): the component drawn with its measures, every
 // number read from the page as it renders, so spacing and sizes are written down and patterns stay predictable.
 
 const code = (text) => <code>{ text }</code>;
+// A measured number in a translated passage: a numbered part of it (<2/>), so the passage is the same whatever is measured.
+const N = ({ v }) => v;
 
 // --- Sheet ------------------------------------------------------------------------------------------------------------
 
@@ -252,15 +255,15 @@ function measureMenu(stage, box) {
   ];
   const d = (a, b) => px(b - a);
   const rows = [
-    { part: 'A row', value: `${px(row.height)} tall`, from: <>{ code('size="medium"') }: a { px(words.height) } line and { d(row.top, words.top) } above and below. A small row is 28: 20 and 4.</> },
-    { part: 'Its corners', value: px(r), from: <>The medium row&apos;s radius; a small row&apos;s is 6. A wider part takes the larger corner, a shorter one the smaller (Spacing).</> },
-    { part: 'Before the icon', value: d(row.left, icon.left), from: <>The row&apos;s padding at its start in a side menu ({ code('0.625rem') }), so the icons line up with a heading&apos;s words.</> },
-    { part: 'The icon', value: `${px(icon.width)} × ${px(icon.height)}`, from: <>{ code('.menu-item-icon') } in text-muted (the words lead), centred on the first line: { d(row.top, icon.top) } from the top and { d(icon.bottom, row.bottom) } from the foot on one line. A label that wraps keeps it at the top.</> },
-    { part: 'Icon to the words', value: d(icon.right, words.left), from: <>The row&apos;s gap, Spacing&apos;s 8.</> },
-    { part: 'The words', value: `${px(words.height)} line`, from: <>16 on 24, the body role.</> },
-    { part: 'After the words', value: px(end), from: <>The row&apos;s padding at its end, so a long label stops short of the edge.</> },
-    { part: 'Between rows', value: d(row.bottom, next.top), from: <>{ code('$menu-between') }: it belongs to neither row, so a click there opens nothing.</> },
-    { part: 'The current row', value: edge ? `its tint and a ${edge} edge` : 'its tint and the bar', from: <>{ code('currentStyle="outline"') }: the accent at 24%, inset, so the row stays { px(row.height) } tall. The default, { code("'bar'") }, puts a small bar beside it instead.</> },
+    { part: 'A row', value: tx('{n} tall').replace('{n}', px(row.height)), from: <T>{ code('size="medium"') }: a <N v={ px(words.height) } /> line and <N v={ d(row.top, words.top) } /> above and below. A small row is 28: 20 and 4.</T> },
+    { part: 'Its corners', value: px(r), from: <T>The medium row&apos;s radius; a small row&apos;s is 6. A wider part takes the larger corner, a shorter one the smaller (Spacing).</T> },
+    { part: 'Before the icon', value: d(row.left, icon.left), from: <T>The row&apos;s padding at its start in a side menu ({ code('0.625rem') }), so the icons line up with a heading&apos;s words.</T> },
+    { part: 'The icon', value: `${px(icon.width)} × ${px(icon.height)}`, from: <T>{ code('.menu-item-icon') } in text-muted (the words lead), centred on the first line: <N v={ d(row.top, icon.top) } /> from the top and <N v={ d(icon.bottom, row.bottom) } /> from the foot on one line. A label that wraps keeps it at the top.</T> },
+    { part: 'Icon to the words', value: d(icon.right, words.left), from: <T>The row&apos;s gap, Spacing&apos;s 8.</T> },
+    { part: 'The words', value: tx('{n} line').replace('{n}', px(words.height)), from: <T>16 on 24, the body role.</T> },
+    { part: 'After the words', value: px(end), from: <T>The row&apos;s padding at its end, so a long label stops short of the edge.</T> },
+    { part: 'Between rows', value: d(row.bottom, next.top), from: <T>{ code('$menu-between') }: it belongs to neither row, so a click there opens nothing.</T> },
+    { part: 'The current row', value: edge ? tx('its tint and a {n} edge').replace('{n}', edge) : tx('its tint and the bar'), from: <T>{ code('currentStyle="outline"') }: the accent at 24%, inset, so the row stays <N v={ px(row.height) } /> tall. The default, { code("'bar'") }, puts a small bar beside it instead.</T> },
   ];
   return { marks, rows };
 }
