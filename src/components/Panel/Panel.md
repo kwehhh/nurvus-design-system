@@ -34,6 +34,21 @@ import { Button, Panel, SegmentedControl, Text } from '@nurvus/ui';
 </div>
 ```
 
+### A Smaller Title
+`titleSize="small"` sets the title at 16 on 24, the body's size at the title's weight, where the title role is 22. Use it for a card among many on a dense page (a dashboard's tiles), where a row of 22s shouts over the numbers they name. The subtitle keeps its caption type.
+```jsx
+import { Layout, Panel, Text } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 16 } alignItems="flex-start">
+  <Panel title="Visitors" titleSize="small" subtitle="Last 30 days">
+    <Text variant="display">128</Text>
+  </Panel>
+  <Panel title="Page Views" titleSize="small" subtitle="Last 30 days">
+    <Text variant="display">412</Text>
+  </Panel>
+</Layout>
+```
+
 ### No Padding
 With `padding="none"`, content runs to the edges, for an image or a table.
 

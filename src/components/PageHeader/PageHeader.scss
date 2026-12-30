@@ -46,6 +46,12 @@
     color: var(--nv-text-muted);
     font-size: var(--nv-type-body-size);
     line-height: var(--nv-type-body-line);
+
+    // descriptionSize="small": the caption role, over a dense page of small type.
+    &[data-size="small"] {
+      font-size: var(--nv-type-caption-size);
+      line-height: var(--nv-type-caption-line);
+    }
   }
 
   .page-header-actions {

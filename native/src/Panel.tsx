@@ -8,6 +8,7 @@ import { phoneSpace } from './shared/phone';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
+export type PanelTitleSize = 'medium' | 'small';
 export type PanelVariant = 'default' | 'outline' | 'gradient';
 
 export interface PanelProps extends Omit<ViewProps, 'children'> {
@@ -19,6 +20,8 @@ export interface PanelProps extends Omit<ViewProps, 'children'> {
   actions?: React.ReactNode;
   /** The title's heading level, so the page's headings go in order (an h2 page section, an h4 inside one): 3 if you leave it out. */
   titleLevel?: PanelTitleLevel;
+  /** The title's size: medium (the title role, 22; the default) or small (16 on 24, the body's size at the title's weight), for a card among many on a dense page, where a row of 22s shouts. */
+  titleSize?: PanelTitleSize;
   /** Footer line under a hairline, in caption type. */
   caption?: React.ReactNode;
   /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). On a phone small and medium are both 8px. */
@@ -67,7 +70,7 @@ const words = (node: React.ReactNode): string => {
  * `fill` gives it the app's colour and `onPress` makes the whole card a thing to
  * press, its own controls still working inside it.
  */
-export default function Panel({ title, subtitle, actions, titleLevel = 3, caption, padding = 'medium', variant = 'default', fill, onPress, pressLabel, children, style, ...restProps }: PanelProps) {
+export default function Panel({ title, subtitle, actions, titleLevel = 3, titleSize = 'medium', caption, padding = 'medium', variant = 'default', fill, onPress, pressLabel, children, style, ...restProps }: PanelProps) {
   const { colors, look, bevelShadows } = useNurvusTheme();
   // The press's look, from either of its two parts (below): under the pointer, pressed, focused from the keyboard.
   const [hovered, setHovered] = React.useState(false);
@@ -86,7 +89,7 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, captio
   const barWords = bar ? [small, face('ui', '600', fonts), { color: bar.text }] : null;
   // The level reaches the web (react-native-web passes aria-level on); React Native's own types have no levels.
   const level = { 'aria-level': titleLevel } as object;
-  const titleText = (margin: number) => <RNText accessibilityRole="header" { ...level } style={ [typeStyle('title', width, fonts), { color: colors.text, marginBottom: margin }, barWords] }>{ title }</RNText>;
+  const titleText = (margin: number) => <RNText accessibilityRole="header" { ...level } style={ [titleSize === 'small' ? [typeStyle('body', width, fonts), face('sans', '600', fonts)] : typeStyle('title', width, fonts), { color: colors.text, marginBottom: margin }, barWords] }>{ title }</RNText>;
   const heading = (margin: number) => !title ? null : bar ? (
     <View style={ [barRow, { marginBottom: margin }] }><TitleBarFill bar={ bar } />{ titleText(0) }</View>
   ) : titleText(margin);

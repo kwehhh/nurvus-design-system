@@ -46,6 +46,13 @@
     letter-spacing: var(--nv-title-bar-tracking, var(--nv-type-title-tracking));
   }
 
+  // titleSize="small": the body's size at the title's weight, for a card among many on a dense page. A theme with
+  // title bars keeps its bar's own size.
+  &[data-title-size="small"] .panel-title {
+    @include title-bar-words(var(--nv-type-body-size), var(--nv-type-body-line));
+    letter-spacing: var(--nv-title-bar-tracking, 0);
+  }
+
   // A header row: the title with a line under it, and actions at the right that wrap under it when
   // there's no room.
   .panel-header {

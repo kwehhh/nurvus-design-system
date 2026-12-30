@@ -71,7 +71,7 @@ export type { FullPageModalProps } from './components/FullPageModal/FullPageModa
 export { default as HistoryList } from './components/HistoryList/HistoryList';
 export type { HistoryListProps, HistoryStep } from './components/HistoryList/HistoryList';
 export { default as Panel } from './components/Panel/Panel';
-export type { PanelProps, PanelPadding, PanelTitleLevel } from './components/Panel/Panel';
+export type { PanelProps, PanelPadding, PanelTitleLevel, PanelTitleSize } from './components/Panel/Panel';
 export { default as Table } from './components/Table/Table';
 export type { TableProps, TableColumn, TableRow, TableSort } from './components/Table/Table';
 export { default as Tag } from './components/Tag/Tag';
@@ -156,7 +156,7 @@ export { worldMap } from './worldMapShapes';
 export { default as RadarChart } from './components/RadarChart/RadarChart';
 export type { RadarChartProps, RadarChartDatum, RadarChartHighlight } from './components/RadarChart/RadarChart';
 export { default as PageHeader } from './components/PageHeader/PageHeader';
-export type { PageHeaderProps, PageHeaderLevel } from './components/PageHeader/PageHeader';
+export type { PageHeaderProps, PageHeaderLevel, PageHeaderDescriptionSize } from './components/PageHeader/PageHeader';
 export { default as SegmentedControl } from './components/SegmentedControl/SegmentedControl';
 export type { SegmentedControlProps, SegmentedControlOption, SegmentedControlSize } from './components/SegmentedControl/SegmentedControl';
 export { default as Slider } from './components/Slider/Slider';

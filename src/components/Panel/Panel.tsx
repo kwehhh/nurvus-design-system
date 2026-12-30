@@ -6,6 +6,7 @@ import './Panel.scss';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
+export type PanelTitleSize = 'medium' | 'small';
 export type PanelVariant = 'default' | 'outline' | 'gradient';
 
 export interface PanelProps extends Omit<React.HTMLAttributes<HTMLElement>, 'title'> {
@@ -17,6 +18,8 @@ export interface PanelProps extends Omit<React.HTMLAttributes<HTMLElement>, 'tit
   actions?: React.ReactNode;
   /** The title's heading level, so the page's headings go in order (an h2 page section, an h4 inside one): 3 if you leave it out. */
   titleLevel?: PanelTitleLevel;
+  /** The title's size: medium (the title role, 22; the default) or small (16 on 24, the body's size at the title's weight), for a card among many on a dense page, where a row of 22s shouts. */
+  titleSize?: PanelTitleSize;
   /** Footer line under a hairline, in caption type. */
   caption?: React.ReactNode;
   /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). On a phone small and medium are both 8px. */
@@ -56,6 +59,7 @@ export default function Panel({
   subtitle,
   actions,
   titleLevel = 3,
+  titleSize = 'medium',
   caption,
   padding = 'medium',
   variant = 'default',
@@ -78,6 +82,7 @@ export default function Panel({
     <section
       className={ classNames(className, 'panel', CONSTANT.CLASS_PREFIX) }
       data-padding={ padding }
+      data-title-size={ titleSize === 'small' ? 'small' : undefined }
       data-variant={ variant }
       data-pressable={ onPress ? true : undefined }
       style={ fill ? { '--panel-fill': fill, ...style } as React.CSSProperties : style }

@@ -7,6 +7,7 @@ import '../components/Panel/Panel.scss';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
+export type PanelTitleSize = 'medium' | 'small';
 export type PanelVariant = 'default' | 'outline' | 'gradient';
 
 export interface PanelProps extends ElementProps {
@@ -18,6 +19,8 @@ export interface PanelProps extends ElementProps {
   actions?: Child;
   /** The title's heading level, so the page's headings go in order (an h2 page section, an h4 inside one): 3 if you leave it out. */
   titleLevel?: PanelTitleLevel;
+  /** The title's size: medium (the title role, 22; the default) or small (16 on 24, the body's size at the title's weight), for a card among many on a dense page, where a row of 22s shouts. */
+  titleSize?: PanelTitleSize;
   /** Footer line under a hairline, in caption type. */
   caption?: Child;
   /** Inner spacing: none (e.g. a full-bleed image), small (12px) or medium (16px). On a phone small and medium are both 8px. */
@@ -49,7 +52,7 @@ export interface PanelProps extends ElementProps {
 export default function Panel(props: PanelProps = {}): NurvusElement<HTMLElement, PanelProps> {
   // An id, made once and only for a card to press (as React's): the press is labelled by the title (or, with neither, the body).
   let pid = '';
-  return updatable(({ title, subtitle, actions, titleLevel = 3, caption, padding = 'medium', variant = 'default', fill, onPress, pressLabel, children, className, style, ...rest }: PanelProps) => {
+  return updatable(({ title, subtitle, actions, titleLevel = 3, titleSize = 'medium', caption, padding = 'medium', variant = 'default', fill, onPress, pressLabel, children, className, style, ...rest }: PanelProps) => {
     if (onPress && !pid) pid = newFieldId('panel');
     const titleId = onPress && title ? `${pid}-title` : undefined;
     const bodyId = onPress && !title && !pressLabel ? `${pid}-body` : undefined;
@@ -57,6 +60,7 @@ export default function Panel(props: PanelProps = {}): NurvusElement<HTMLElement
     return spawn({
     className: classNames(className, 'panel', CONSTANT.CLASS_PREFIX),
     'data-padding': padding,
+    'data-title-size': titleSize === 'small' ? 'small' : undefined,
     'data-variant': variant,
     'data-pressable': onPress ? 'true' : undefined,
     style: fill ? (typeof style === 'string' ? `--panel-fill: ${fill}; ${style}` : { '--panel-fill': fill, ...style }) : style,

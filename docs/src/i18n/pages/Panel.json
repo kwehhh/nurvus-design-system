@@ -69,6 +69,29 @@
         "text": "Para cartões que informam seu período abaixo do título e trazem um alternador ao lado dele. `subtitle` é uma linha abaixo do título em tipo de legenda esmaecido; `actions` ficam à direita do título e quebram para baixo dele quando não há espaço. `titleLevel` define o nível do título (`h2` a `h6`; `h3` se você o omitir) para que os títulos de uma página sigam em ordem: aqui os cartões são as seções da página, portanto `h2`."
       }
     },
+    "A Smaller Title": {
+      "en": "`titleSize=\"small\"` sets the title at 16 on 24, the body's size at the title's weight, where the title role is 22. Use it for a card among many on a dense page (a dashboard's tiles), where a row of 22s shouts over the numbers they name. The subtitle keeps its caption type.",
+      "ja": {
+        "title": "小さめのタイトル",
+        "text": "`titleSize=\"small\"` は、タイトルを 16（行の高さ 24）にします。本文のサイズに、タイトルの太さです。タイトルの役割は通常 22 です。密なページに並ぶ多くのカード（ダッシュボードのタイル）で使ってください。22 の見出しが並ぶと、それが示す数字より目立ってしまいます。サブタイトルはキャプション書体のままです。"
+      },
+      "tr": {
+        "title": "Daha Küçük Bir Başlık",
+        "text": "`titleSize=\"small\"` başlığı 24 satır yüksekliğinde 16 yapar: gövde metninin boyutu, başlığın kalınlığıyla. Başlık rolü normalde 22’dir. Yoğun bir sayfadaki pek çok karttan biri için kullanın (bir panonun kutucukları); orada yan yana duran 22’lik başlıklar, adlandırdıkları sayıların önüne geçer. Alt başlık, açıklama yazısı biçimini korur."
+      },
+      "ru": {
+        "title": "Заголовок поменьше",
+        "text": "`titleSize=\"small\"` задаёт заголовок 16 на 24: размер основного текста с насыщенностью заголовка, тогда как роль заголовка — 22. Используйте для карточки среди многих на плотной странице (плитки панели показателей), где ряд заголовков по 22 перекрикивает числа, которые они называют. Подзаголовок остаётся в начертании подписи."
+      },
+      "zh": {
+        "title": "较小的标题",
+        "text": "`titleSize=\"small\"` 把标题设为 16（行高 24）：正文的字号，标题的字重，而标题角色本身是 22。用于密集页面上众多卡片中的一张（仪表板的磁贴），在那里一排 22 的标题会盖过它们所标注的数字。副标题保持说明文字的样式。"
+      },
+      "pt": {
+        "title": "Um Título Menor",
+        "text": "`titleSize=\"small\"` define o título em 16 sobre 24, o tamanho do corpo com o peso do título, onde o papel de título é 22. Use em um cartão entre muitos em uma página densa (os blocos de um painel), onde uma fileira de 22 grita mais alto que os números que nomeia. O subtítulo mantém o tipo de legenda."
+      }
+    },
     "No Padding": {
       "en": "With `padding=\"none\"`, content runs to the edges, for an image or a table.\n\n**On a phone a card is 8 in.** `padding` is 16 (`medium`, the default) or 12 (`small`) from 640 wide up; under 640 both are 8, and a caption's sides too. A card sits in a page that keeps 16 at its sides on a phone, and 16 inside every card as well would take 64 of a 390 screen from the words; 16 and 8 take 48, and the card's words still start clear of the screen's edge. What the card holds keeps its own sizes, and what a finger presses is still 44 ([Spacing → On a Phone](#/Foundations/Spacing)). `@nurvus/native`'s Panel does the same from the window's width.",
       "ja": {

@@ -4,6 +4,7 @@ import { InText } from './Text';
 import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type PageHeaderLevel = 1 | 2 | 3;
+export type PageHeaderDescriptionSize = 'medium' | 'small';
 
 export interface PageHeaderProps extends Omit<ViewProps, 'children' | 'style'> {
   /** The page's name: its one big heading. */
@@ -12,6 +13,8 @@ export interface PageHeaderProps extends Omit<ViewProps, 'children' | 'style'> {
   eyebrow?: React.ReactNode;
   /** A line or two under the title: what the page is for, or when it was last updated. */
   description?: React.ReactNode;
+  /** The description's size: medium (the body role, 16; the default) or small (the caption role, 14 on 20), for a header over a dense page of small type. */
+  descriptionSize?: PageHeaderDescriptionSize;
   /** Buttons at the right of the title (the page's main action); they wrap under it on a phone. */
   actions?: React.ReactNode;
   /** The title's heading level: 1 (the page's h1) if you leave it out; 2 or 3 for a header inside a page. */
@@ -36,7 +39,7 @@ function Words({ style, children, ...rest }: { style: StyleProp<TextStyle>; chil
  * anything under it. One per page, and its title the page's heading (a phone's screen reader hears "heading"; levels
  * are the web's). The eyebrow and the description are read in order around it.
  */
-export default function PageHeader({ title, eyebrow, description, actions, level = 1, children, style, ...restProps }: PageHeaderProps) {
+export default function PageHeader({ title, eyebrow, description, descriptionSize = 'medium', actions, level = 1, children, style, ...restProps }: PageHeaderProps) {
   const { colors } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
@@ -51,7 +54,7 @@ export default function PageHeader({ title, eyebrow, description, actions, level
           ) : null }
           <Words style={ [typeStyle('display', width, fonts), { color: colors.text }] } { ...heading }>{ title }</Words>
           { description ? (
-            <Words style={ [typeStyle('body', width, fonts), { marginTop: 8, color: colors['text-muted'] }] }>{ description }</Words>
+            <Words style={ [typeStyle(descriptionSize === 'small' ? 'caption' : 'body', width, fonts), { marginTop: 8, color: colors['text-muted'] }] }>{ description }</Words>
           ) : null }
         </View>
         { actions ? <View style={ { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }>{ actions }</View> : null }

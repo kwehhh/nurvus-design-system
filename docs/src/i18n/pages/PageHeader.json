@@ -69,6 +69,29 @@
         "text": "`title` sozinho, ou com uma `description`. Dentro de uma página (uma seção de configurações que abre a sua própria parte), `level={ 2 }` faz dele um `<h2>`, de modo que a página mantém um único `<h1>`."
       }
     },
+    "A Smaller Description": {
+      "en": "`descriptionSize=\"small\"` sets the description in the caption role, 14 on 20, where it is 16. Use it over a dense page of small type (a dashboard), so the line under the title does not read larger than the page it introduces.",
+      "ja": {
+        "title": "小さめの説明",
+        "text": "`descriptionSize=\"small\"` は、説明をキャプションの役割（14、行の高さ 20）にします。通常は 16 です。小さな文字が詰まったページ（ダッシュボード）の上で使ってください。タイトルの下の 1 行が、それが紹介するページより大きく見えないようにするためです。"
+      },
+      "tr": {
+        "title": "Daha Küçük Bir Açıklama",
+        "text": "`descriptionSize=\"small\"` açıklamayı açıklama yazısı rolüne alır: 20 satır yüksekliğinde 14; normalde 16’dır. Küçük yazılı, yoğun bir sayfanın (bir pano) üzerinde kullanın; böylece başlığın altındaki satır, tanıttığı sayfadan daha büyük okunmaz."
+      },
+      "ru": {
+        "title": "Описание поменьше",
+        "text": "`descriptionSize=\"small\"` задаёт описание в роли подписи, 14 на 20, вместо 16. Используйте над плотной страницей с мелким текстом (панель показателей), чтобы строка под заголовком не читалась крупнее страницы, которую она представляет."
+      },
+      "zh": {
+        "title": "较小的说明",
+        "text": "`descriptionSize=\"small\"` 把说明设为说明文字角色，14（行高 20），而默认是 16。用于文字较小的密集页面（仪表板）之上，这样标题下的那一行不会比它所介绍的页面读起来更大。"
+      },
+      "pt": {
+        "title": "Uma Descrição Menor",
+        "text": "`descriptionSize=\"small\"` define a descrição no papel de legenda, 14 sobre 20, onde ela é 16. Use sobre uma página densa de letras pequenas (um painel), para que a linha sob o título não pareça maior do que a página que ela apresenta."
+      }
+    },
     "Rules": {
       "en": "- **One per page, and its title the page's `<h1>`.** A header for a part of a page takes `level={ 2 }` (or 3), so the headings go in order.\n- **The eyebrow is where, not what.** A few words over the title (\"Settings\", \"Reports\"), in the accent at 0.75rem, spaced capitals; the title says what the page is. Both are read in order, the eyebrow first.\n- **Actions are few.** The page's main action, one or two buttons; they line up with the bottom of the words and wrap under them on a phone.",
       "ja": {

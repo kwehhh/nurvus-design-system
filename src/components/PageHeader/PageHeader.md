@@ -65,6 +65,14 @@ import { PageHeader } from '@nurvus/ui';
 <PageHeader title="Billing" description="Your plan, your cards and every invoice." level={ 2 } />
 ```
 
+### A Smaller Description
+`descriptionSize="small"` sets the description in the caption role, 14 on 20, where it is 16. Use it over a dense page of small type (a dashboard), so the line under the title does not read larger than the page it introduces.
+```jsx
+import { PageHeader } from '@nurvus/ui';
+
+<PageHeader eyebrow="Reports" title="Visitors" description="Updated a minute ago. Counts people, not page loads." descriptionSize="small" level={ 2 } />
+```
+
 ### Rules
 - **One per page, and its title the page's `<h1>`.** A header for a part of a page takes `level={ 2 }` (or 3), so the headings go in order.
 - **The eyebrow is where, not what.** A few words over the title ("Settings", "Reports"), in the accent at 0.75rem, spaced capitals; the title says what the page is. Both are read in order, the eyebrow first.
