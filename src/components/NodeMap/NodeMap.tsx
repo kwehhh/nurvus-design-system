@@ -4,10 +4,12 @@ import CONSTANT from '../../constants';
 import Button from '../Button/Button';
 import Loader from '../Loader/Loader';
 import Panel from '../Panel/Panel';
+import Slider from '../Slider/Slider';
 import Tooltip from '../Tooltip/Tooltip';
 import { newFieldId } from '../../fieldId';
 import { placeFloat, followFloat } from '../../float';
-import { NODE_MAP, NODE_MAP_MOTION } from '../../nodeMap';
+import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere } from '../../nodeMap';
+import type { NodeMapGlide } from '../../nodeMap';
 import type { NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces } from '../../nodeMap';
 import { nodeMapStage } from '../../nodeMapStage';
 import type { NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../../nodeMapStage';
@@ -52,7 +54,39 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
   /** A map that places its own nodes opens from a ball of them, once: the ball sits for 1.5 s, then the nodes leave in turn and travel to their places, all there after 3 s. On if you leave it out; `{ hold, stagger, travel }` (ms) gives your own timing. Never with saved `places` for every node, and never with less motion asked for. */
-  unravel?: boolean | NodeMapUnravelTiming;
+  unravel?: boolean | 'always' | NodeMapUnravelTiming;
+  /** The ball plays again each time this changes: give it a number you add to when the map's tab is shown again. Nothing with less motion asked for. */
+  unravelKey?: string | number;
+  /** Show only these nodes (their ids) and the links among them; null shows every node. Leave it out and the map keeps this itself (an island's name, the Focus control, F and Escape change it). `nodeMapIsland(links, id)` and `nodeMapNeighbours(links, id)` give the ids to hand it. */
+  focus?: string[] | null;
+  /** Called when the person asks for only some nodes ("island", "node"), or for every node again (null, "all": the Show All button or Escape). */
+  onFocusChange?: (ids: string[] | null, why: 'island' | 'node' | 'all' | 'zoom') => void;
+  /** A press (or Enter) on a node while every island is shown goes into its island first: the others fade away and the view fits the island. "open": the node then opens as `openOn` says. "island": it only goes in, and the next press opens. Left out, a press opens as before, and an island is entered only by its name, the keys or your own `focus`. Inside, zooming out a notch past the island's Fit, Escape, or the bar's Show All goes back out. */
+  enter?: 'open' | 'island';
+  /** Zooming in past the small cards' level (150%) goes into the island in the middle of the view; the view stays where the zoom has it. Off if you leave it out. */
+  enterOnZoom?: boolean;
+  /** How the view glides when the map itself moves it (to a pressed node, into a body or an island, and back): "out", quick off the mark, as it was (if you leave it out); "soft", an ease in and out over 420 ms; "spring", a critically damped spring over 520 ms; "distance", the soft curve over 240 to 600 ms by how far it goes. All but "out" zoom and move on one path. */
+  glide?: NodeMapGlide;
+  /** What becomes of the other nodes while only some are shown: "hide" (the default), they fade away; "dim", they stay at a fifth of their strength, with no title, and cannot be pressed. */
+  focusOthers?: 'hide' | 'dim';
+  /** Each island (nodes with a path of links between them) of two nodes or more carries its name over it; a press on the name shows only that island. Off if you leave it out. */
+  islandLabels?: boolean;
+  /** An island's name, from its hub (the node with the most links) and how many nodes it holds: `(hub, count) => `${hub.title}, ${count} notes``. "Trip ideas + 2" if you leave it out. */
+  islandLabel?: (hub: NodeMapNode, count: number) => string;
+  /** The node under the pointer, and the one the keys are on, carries a small control beside it that shows only it and the nodes linked straight to it. Off if you leave it out; F does the same from the keyboard either way. */
+  focusControl?: boolean;
+  /** That control's word. "Focus" if you leave it out. */
+  focusControlLabel?: string;
+  /** The button that shows every node again, in the map's controls while only some are shown. "Show All" if you leave it out. */
+  showAllLabel?: string;
+  /** What a screen reader hears when what is shown changes: `(shown, all) => `${shown} of ${all} notes``. "Showing 4 of 22", and "Showing all 22", if you leave it out. */
+  focusLabel?: (shown: number, all: number) => string;
+  /** The zoom slider and the percent between − and +, as ImageViewer's. On if you leave it out; a map under 480 wide draws neither. */
+  zoomSlider?: boolean;
+  /** The slider's name for a screen reader. "Zoom" if you leave it out. */
+  zoomLabel?: string;
+  /** What the map is drawn on. "none" (the default): nothing of its own, so the page shows through and the map has no corner. "ground": the page's colour with a Panel's corners, as a box of its own. Either way set `--node-map-bg` to the colour behind the map when that is not the page's: the titles' letters are edged with it. */
+  surface?: 'none' | 'ground';
   /** A dot grows with how many links its node has, so the nodes many lead to read as the bigger ones: 4 across with no link to 24 at 16 links or more, by the links' root. On if you leave it out; `{ from, to, links, curve }` gives your own sizes (`curve` "root" or "line"); `false` makes every dot 8. A press reaches the whole of a big dot, and a small one keeps a reach of 12 (22 under a finger). */
   sizeByLinks?: boolean | NodeMapDotSizes;
   /** Your own full card for a node, drawn in the page over the map from 300% zoom: real elements, so its buttons and fields work. 240 wide, 320 tall at the most, 12 at once at the most. `active`: it is the one the keys or the pointer are on. */
@@ -93,7 +127,8 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   className?: string;
 }
 
-const KEYS = 'Arrow keys move from one to the next, Enter opens, plus and minus zoom, 0 fits, Escape steps back out.';
+const KEYS = 'Arrow keys move from one to the next, Enter opens, plus and minus zoom, 0 fits, F shows only that one and what it links to, Shift F its island, Escape steps back out.';
+const SHOWING = (shown: number, all: number) => (shown < all ? `Showing ${shown} of ${all}` : `Showing all ${all}`);
 const TOGETHER = (count: number) => `${count} items`;
 const SELECTED = (count: number) => `${count} selected`;
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -139,6 +174,22 @@ export default function NodeMap({
   selectedLabel = SELECTED,
   openOn,
   unravel = true,
+  unravelKey,
+  focus,
+  onFocusChange,
+  focusOthers,
+  islandLabels,
+  islandLabel,
+  focusControl,
+  focusControlLabel,
+  enter,
+  enterOnZoom,
+  glide,
+  showAllLabel = 'Show All',
+  focusLabel = SHOWING,
+  zoomSlider = true,
+  zoomLabel = 'Zoom',
+  surface = 'none',
   sizeByLinks = true,
   renderNode,
   places,
@@ -175,21 +226,32 @@ export default function NodeMap({
   const [open, setOpen] = React.useState<{ id: string; by: 'pointer' | 'key' } | null>(null);
   const [cards, setCards] = React.useState<{ ids: string[]; active: string | null }>({ ids: [], active: null });
   const [hint, setHint] = React.useState(false);
+  const [ownFocus, setOwnFocus] = React.useState<string[] | null>(null);
+  const [zoomAt, setZoomAt] = React.useState({ scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max });
+  // Only these are shown: the app's list, or the map's own when the app gives none. Counted among the nodes there are.
+  const shown = focus !== undefined ? focus : ownFocus;
+  const shownCount = shown && shown.length ? nodes.reduce((count, node) => count + (shown.includes(node.id) ? 1 : 0), 0) : 0;
+  const only = shownCount > 0 && shownCount < nodes.length;
+  // Where that is, for the bar: the island's or the node's name, and the island a step back from a node.
+  const where = only ? nodeMapWhere(nodes, links, shown, islandLabel) : null;
+  const toFocus = (ids: string[] | null, why: 'island' | 'all') => { if (focus === undefined) setOwnFocus(ids); onFocusChange?.(ids, why); };
   const reduced = useReducedMotion();
   const openNode = open ? nodes.find((node) => node.id === open.id) : undefined;
   const held = panel && openNode ? openNode.id : null;
   const has = nodes.length > 0;
 
   // The newest props, for the stage's calls: it is made once and told of changes, never made again.
-  const latest = React.useRef({ onOpen, onPlacesChange, panel, clusterLabel, onSelection, selectedLabel });
-  latest.current = { onOpen, onPlacesChange, panel, clusterLabel, onSelection, selectedLabel };
+  const latest = React.useRef({ onOpen, onPlacesChange, panel, clusterLabel, onSelection, selectedLabel, onFocusChange, focus, focusLabel });
+  latest.current = { onOpen, onPlacesChange, panel, clusterLabel, onSelection, selectedLabel, onFocusChange, focus, focusLabel };
   const close = React.useCallback((refocus: boolean) => {
     setOpen(null);
     if (refocus) stage.current?.refocus();
   }, []);
 
   const stageProps: NodeMapStageProps = {
-    nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, openOn, unravel, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held,
+    nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, openOn, unravel, unravelKey, focus: only ? shown : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held,
+    onFocus: (ids, why) => { if (latest.current.focus === undefined) setOwnFocus(ids); latest.current.onFocusChange?.(ids, why); },
+    onZoom: (scale, limits) => setZoomAt((was) => (Math.abs(was.scale - scale) < 0.0005 && was.min === limits.min && was.max === limits.max ? was : { scale, min: limits.min, max: limits.max })),
     onPress: (id, by, rect) => {
       if (id === null) { setOpen(null); return; }
       if (latest.current.panel) setOpen((was) => (was && was.id === id ? null : { id, by }));
@@ -214,6 +276,13 @@ export default function NodeMap({
   React.useLayoutEffect(() => { stage.current?.update(stageProps); });
   // The full cards React has just made are measured and put on their nodes before they are painted.
   React.useLayoutEffect(() => { stage.current?.cards(); });
+  // What is shown has changed: said for a screen reader. Not the first time: the map's own sentence says what it is.
+  const said = React.useRef<string | null>(null);
+  React.useEffect(() => {
+    const now = `${only ? shownCount : nodes.length}/${nodes.length}`;
+    if (said.current !== null && said.current !== now && (only || said.current.split('/')[0] !== said.current.split('/')[1])) setLive(latest.current.focusLabel(only ? shownCount : nodes.length, nodes.length));
+    said.current = now;
+  }, [only, shownCount, nodes.length]);
   // The wheel's hint goes after a moment.
   React.useEffect(() => {
     if (!hint) return undefined;
@@ -241,9 +310,13 @@ export default function NodeMap({
   }, [held]);
 
   const drifts = drift > 0 && !reduced;
+  const limits = { min: zoomAt.min, max: zoomAt.max };
+  const slide = nodeMapSliderRange(limits);
+  const percent = nodeMapPercent(zoomAt.scale);
   return (
     <div
       className={ classNames(className, 'node-map', CONSTANT.CLASS_PREFIX) }
+      data-surface={ surface === 'ground' ? 'ground' : undefined }
       style={ height === undefined ? style : { '--node-map-height': typeof height === 'number' ? `${height}px` : height, ...style } as React.CSSProperties }
       { ...restProps }
     >
@@ -264,14 +337,31 @@ export default function NodeMap({
           <p className="node-map-hint" aria-hidden="true" hidden={ !hint }>{ wheelHintLabel }</p>
           <div className="node-map-settling" hidden={ !settling }><Loader size={ 24 } label={ settlingLabel } /></div>
           <div className="node-map-controls">
-            <Button htmlType="button" type="outline" size="small" hidden={ !drifts } onClick={ () => setPaused((was) => !was) }>{ paused ? playLabel : pauseLabel }</Button>
+            <Button htmlType="button" type="ghost" size="small" hidden={ !only } onClick={ () => toFocus(null, 'all') }>{ showAllLabel }</Button>
+            { where && where.island ? <Button htmlType="button" type="ghost" size="small" className="node-map-back" onClick={ () => toFocus(where.island, 'island') }>{ where.islandName }</Button> : null }
+            { where && where.name ? <span className="node-map-where">{ where.name }</span> : null }
+            <Button htmlType="button" type="ghost" size="small" hidden={ !drifts } onClick={ () => setPaused((was) => !was) }>{ paused ? playLabel : pauseLabel }</Button>
             <Tooltip id={ `${made.current}-out` } content={ zoomOutLabel } placement="top">
-              <Button htmlType="button" type="outline" size="small" icon="zoom-out" aria-label={ zoomOutLabel } onClick={ () => stage.current?.zoom(-1) } />
+              <Button htmlType="button" type="ghost" tone="muted" size="small" icon="zoom-out" aria-label={ zoomOutLabel } onClick={ () => stage.current?.zoom(-1) } />
             </Tooltip>
+            { zoomSlider ? (
+              <Slider
+                className="node-map-zoom"
+                label={ zoomLabel }
+                hideLabel
+                min={ slide.min }
+                max={ slide.max }
+                step={ slide.step }
+                value={ nodeMapSliderAt(zoomAt.scale, limits) }
+                format={ () => percent }
+                onChange={ (value) => stage.current?.zoomTo(nodeMapSliderScale(value, limits)) }
+              />
+            ) : null }
             <Tooltip id={ `${made.current}-in` } content={ zoomInLabel } placement="top">
-              <Button htmlType="button" type="outline" size="small" icon="zoom-in" aria-label={ zoomInLabel } onClick={ () => stage.current?.zoom(1) } />
+              <Button htmlType="button" type="ghost" tone="muted" size="small" icon="zoom-in" aria-label={ zoomInLabel } onClick={ () => stage.current?.zoom(1) } />
             </Tooltip>
-            <Button htmlType="button" type="outline" size="small" onClick={ () => stage.current?.fit() }>{ fitLabel }</Button>
+            { zoomSlider ? <span className="node-map-zoom-said" aria-hidden="true">{ percent }</span> : null }
+            <Button htmlType="button" type="ghost" size="small" onClick={ () => stage.current?.fit() }>{ fitLabel }</Button>
           </div>
           { held && openNode && panel ? (
             <div

@@ -7,6 +7,7 @@ import {
   nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapLimits, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles,
   nodeMapDegrees, nodeMapRandom, nodeMapHash, nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell,
   nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapApart,
+  nodeMapBallDot, nodeMapUnravelLook, nodeMapBounds, nodeMapFitTight, nodeMapSliderRange, nodeMapSliderAt, nodeMapSliderScale, nodeMapPercent, nodeMapIsland, nodeMapNeighbours, nodeMapIslands, nodeMapEase, nodeMapBezier, nodeMapGlideMs, nodeMapGlideView, nodeMapMorph, nodeMapDepth, nodeMapWhere,
 } from '../../src/nodeMap';
 
 /** A map like an app's: `n` nodes, most linked to an earlier one (a tree of homes), and one extra link for every three. */
@@ -207,21 +208,21 @@ test('nodeMapFit: every node on the stage with the padding and its own room roun
   const y = [-200, 200, 0];
   const room = nodeMapRoom();
   const view = nodeMapFit(x, y, 3, 800, 500);
-  assert.equal(nodeMapPad(800), 24);
+  assert.equal(nodeMapPad(800), 16);
   assert.equal(nodeMapPad(390), 16);
   const left = x[0] * view.scale + view.x;
   const right = x[1] * view.scale + view.x;
   const top = y[0] * view.scale + view.y;
   const bottom = y[1] * view.scale + view.y;
-  assert.ok(left - room.left >= 24 - 1e-6 && right + room.right <= 800 - 24 + 1e-6);
-  assert.ok(top - room.top >= 24 - 1e-6 && bottom + room.bottom <= 500 - 24 + 1e-6);
+  assert.ok(left - room.left >= 16 - 1e-6 && right + room.right <= 800 - 16 + 1e-6);
+  assert.ok(top - room.top >= 16 - 1e-6 && bottom + room.bottom <= 500 - 16 + 1e-6);
   assert.ok(view.scale < 1);
   // A few nodes close together: as close as 200% (NODE_MAP.fitMax), in the middle, so they fill the map; 100% when asked.
   const small = nodeMapFit([0, 40], [0, 20], 2, 800, 500);
   assert.equal(NODE_MAP.fitMax, 2);
   assert.equal(small.scale, 2);
-  assert.ok(Math.abs((0 * small.scale + small.x + 40 * small.scale + small.x) / 2 - (24 + room.left + (800 - 48 - room.left - room.right) / 2)) < 1e-9);
-  assert.equal(nodeMapFit([0, 40], [0, 20], 2, 800, 500, 24, room, 1).scale, 1);
+  assert.ok(Math.abs((0 * small.scale + small.x + 40 * small.scale + small.x) / 2 - (16 + room.left + (800 - 32 - room.left - room.right) / 2)) < 1e-9);
+  assert.equal(nodeMapFit([0, 40], [0, 20], 2, 800, 500, 16, room, 1).scale, 1);
   // A map that only just fits closer than 100% is as close as fits, between the two.
   const mid = nodeMapFit([0, 400], [0, 100], 2, 800, 500);
   assert.ok(mid.scale > 1 && mid.scale < 2, String(mid.scale));
@@ -231,9 +232,9 @@ test('nodeMapFit: every node on the stage with the padding and its own room roun
   const auto = nodeMapFitFor([0, 300], [0, 60], 2, 800, 500, 'auto');
   const cardRoom = nodeMapRoom(true);
   assert.ok(auto.scale >= NODE_MAP.levelCards);
-  assert.ok(0 * auto.scale + auto.x - cardRoom.left >= 24 - 1e-6 && 300 * auto.scale + auto.x + cardRoom.right <= 800 - 24 + 1e-6);
+  assert.ok(0 * auto.scale + auto.x - cardRoom.left >= 16 - 1e-6 && 300 * auto.scale + auto.x + cardRoom.right <= 800 - 16 + 1e-6);
   assert.deepEqual(nodeMapFitFor(x, y, 3, 800, 500, 'auto'), view);
-  assert.deepEqual(nodeMapFitFor(x, y, 3, 800, 500, 'card'), nodeMapFit(x, y, 3, 800, 500, 24, cardRoom));
+  assert.deepEqual(nodeMapFitFor(x, y, 3, 800, 500, 'card'), nodeMapFit(x, y, 3, 800, 500, 16, cardRoom));
   assert.deepEqual(nodeMapFit([], [], 0, 800, 500), { scale: 1, x: 400, y: 250 });
   // A map too big for 10% is still shown whole, and its limits take that in.
   const huge = nodeMapFit([-50000, 50000], [0, 0], 2, 800, 500);
@@ -628,7 +629,7 @@ test('nodeMapOpenCluster: a pressed body\'s nodes are the middle, zoomed only as
   assert.deepEqual(nodeMapOpenCluster(x, y, [], view, 800, 480), view);
 });
 
-test('the ball: every node on a sphere, no two on one spot, turning once in 6 s; 96 across for a few nodes, 160 at the most', () => {
+test('the ball: every node on a sphere, no two on one spot, turning once in 6 s; a third of the shorter side across, its dots sized to fill it', () => {
   const seen = new Set<string>();
   for (let i = 0; i < 200; i += 1) {
     const p = nodeMapBall(i, 200, 0);
@@ -640,9 +641,23 @@ test('the ball: every node on a sphere, no two on one spot, turning once in 6 s;
   const b = nodeMapBall(3, 20, NODE_MAP.unravelTurn);
   assert.ok(Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.z - b.z) < 1e-9 && a.y === b.y);
   assert.notDeepEqual(a, nodeMapBall(3, 20, 1));
+  // The ball's width: a third of the stage's shorter side, or the share asked for; never under 96 nor nearer the edge than 16; 96 with no size.
   assert.equal(nodeMapBallSize(12), 96);
-  assert.equal(nodeMapBallSize(2000), 160);
-  assert.ok(nodeMapBallSize(256) > 96 && nodeMapBallSize(256) < 160);
+  assert.equal(nodeMapBallSize(2000), 96);
+  assert.equal(Math.round(nodeMapBallSize(60, 854, 560)), 187);
+  assert.equal(nodeMapBallSize(60, 854, 560, 0.25), 140);
+  assert.equal(nodeMapBallSize(60, 854, 560, 0.5), 280);
+  assert.equal(nodeMapBallSize(60, 854, 560, 1), 528);
+  assert.equal(nodeMapBallSize(60, 240, 240, 0.25), 96);
+  // Its dots: 0.4 of the way to the next, 32 at the most, so few are big and many are small.
+  assert.equal(nodeMapBallDot(3, 187), 32);
+  assert.ok(Math.abs(nodeMapBallDot(60, 187) - 17.1) < 0.1);
+  assert.ok(nodeMapBallDot(2000, 187) < 4);
+  // Its look: fresh maps only, a third, turning, with depth, unless asked.
+  assert.deepEqual(nodeMapUnravelLook(true), { when: 'fresh', size: NODE_MAP.unravelShare, turn: true, depth: true });
+  assert.deepEqual(nodeMapUnravelLook('always'), { when: 'always', size: NODE_MAP.unravelShare, turn: true, depth: true });
+  assert.deepEqual(nodeMapUnravelLook({ when: 'always', size: 0.5, turn: false, depth: false }), { when: 'always', size: 0.5, turn: false, depth: false });
+  assert.equal(nodeMapUnravelMs('always'), nodeMapUnravelMs(true));
 });
 
 test('nodeMapUnravel: on the ball through the hold (1.5 s), the first leaves first, each starts and ends at rest, all there in 3 s', () => {
@@ -724,4 +739,130 @@ test('nodeMapLayout: groups with no link between them stand apart as islands, th
   const one = nodeMapSettle(nodeMapLayout(nodes.slice(0, 3), links.slice(0, 2)));
   assert.ok(Math.hypot(one.x[0] - one.x[1], one.y[0] - one.y[1]) > 40);
   console.log(`islands: between ${between.toFixed(1)}, within ${within.toFixed(1)}`);
+});
+
+test('nodeMapFitTight: exactly 16 between the outermost drawn thing and the stage on the axis that binds, centred on the other, capped at 200%', () => {
+  assert.equal(NODE_MAP.fit, 16);
+  // Four dots 10 across at the corners of a 400 by 100 box, in an 800 by 600 stage: the width binds.
+  const x = [0, 400, 0, 400];
+  const y = [0, 0, 100, 100];
+  const dot = () => [5, 5, 5, 5] as const;
+  const wide = nodeMapFitTight(x, y, 4, 800, 600, dot, 4);
+  const box = nodeMapBounds(x, y, 4, wide.scale, dot);
+  assert.ok(Math.abs(box.left + wide.x - 16) < 0.01 && Math.abs(800 - (box.right + wide.x) - 16) < 0.01, 'left and right are 16');
+  assert.ok(Math.abs((box.top + wide.y) - (600 - (box.bottom + wide.y))) < 0.01 && box.top + wide.y > 16, 'centred on the other axis');
+  assert.ok(Math.abs(wide.scale - (800 - 32 - 10) / 400) < 0.001);
+  // The cap: 200% if not asked, and then it is in the middle with more than 16 round it.
+  const capped = nodeMapFitTight(x, y, 4, 4000, 3000, dot);
+  assert.equal(capped.scale, 2);
+  // A thing whose size depends on the zoom (a title under a dot from 50%): what is found is for what is drawn there.
+  const titled = (_: number, scale: number) => (scale >= 0.5 ? [40, 40, 5, 26] as const : [5, 5, 5, 5] as const);
+  const tall = nodeMapFitTight([0, 0], [0, 300], 2, 600, 300, titled, 4);
+  const tbox = nodeMapBounds([0, 0], [0, 300], 2, tall.scale, titled);
+  assert.ok(Math.abs(tbox.top + tall.y - 16) < 0.01 && Math.abs(300 - (tbox.bottom + tall.y) - 16) < 0.01);
+  // Its own room at each side: 66 kept at the bottom (the controls), 16 at the others.
+  const kept = nodeMapFitTight([0, 0], [0, 300], 2, 600, 300, dot, 4, { left: 16, right: 16, top: 16, bottom: 66 });
+  const kbox = nodeMapBounds([0, 0], [0, 300], 2, kept.scale, dot);
+  assert.ok(Math.abs(kbox.top + kept.y - 16) < 0.01 && Math.abs(300 - (kbox.bottom + kept.y) - 66) < 0.01);
+  // Nothing to fit, or no room: the plain view.
+  assert.equal(nodeMapFitTight([], [], 0, 800, 600, dot).scale, 1);
+  assert.equal(nodeMapFitTight(x, y, 4, 0, 0, dot).scale, 1);
+});
+
+test('the zoom slider: tenths of a doubling between the limits, its ends the limits exactly', () => {
+  const range = nodeMapSliderRange(NODE_MAP_LIMITS);
+  assert.equal(range.step, 1);
+  assert.equal(nodeMapSliderScale(range.min, NODE_MAP_LIMITS), NODE_MAP_LIMITS.min);
+  assert.equal(nodeMapSliderScale(range.max, NODE_MAP_LIMITS), NODE_MAP_LIMITS.max);
+  assert.equal(nodeMapSliderAt(1, NODE_MAP_LIMITS), 0);
+  assert.equal(nodeMapSliderAt(2, NODE_MAP_LIMITS), 10);
+  assert.equal(nodeMapSliderScale(10, NODE_MAP_LIMITS), 2);
+  assert.equal(nodeMapSliderAt(0, NODE_MAP_LIMITS), range.min);
+  for (let v = range.min; v <= range.max; v += 1) assert.equal(nodeMapSliderAt(nodeMapSliderScale(v, NODE_MAP_LIMITS), NODE_MAP_LIMITS), v);
+  assert.equal(nodeMapPercent(0.835), '84%');
+  assert.equal(nodeMapPercent(2), '200%');
+});
+
+test('nodeMapIsland, nodeMapNeighbours, nodeMapIslands: an island, a node with what it links to, and the islands of a layout', () => {
+  const links = [{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }, { from: 'd', to: 'e' }, { from: 'f', to: 'f' }, { from: 'c', to: 'a' }];
+  assert.deepEqual(nodeMapIsland(links, 'a').sort(), ['a', 'b', 'c']);
+  assert.equal(nodeMapIsland(links, 'c')[0], 'c');
+  assert.deepEqual(nodeMapIsland(links, 'e').sort(), ['d', 'e']);
+  assert.deepEqual(nodeMapIsland(links, 'f'), ['f']);
+  assert.deepEqual(nodeMapIsland(links, 'nobody'), ['nobody']);
+  assert.deepEqual(nodeMapNeighbours([{ from: 'a', to: 'b' }, { from: 'b', to: 'c' }, { from: 'd', to: 'a' }, { from: 'a', to: 'b' }, { from: 'a', to: 'a' }], 'a'), ['a', 'b', 'd']);
+  assert.deepEqual(nodeMapNeighbours(links, 'f'), ['f']);
+  // A layout's islands: those of two or more, the biggest first, each with its hub (the most links).
+  const nodes = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => ({ id }));
+  const layout = nodeMapLayout(nodes, [{ from: 'd', to: 'e' }, { from: 'a', to: 'b' }, { from: 'b', to: 'c' }, { from: 'b', to: 'g' }]);
+  const found = nodeMapIslands(layout.island, layout.degree, 7);
+  assert.equal(found.length, 2);
+  assert.deepEqual(found[0].rows, [0, 1, 2, 6]);
+  assert.equal(found[0].hub, 1);
+  assert.deepEqual(found[1].rows, [3, 4]);
+});
+
+test('the glide: each curve starts at 0, ends at 1 and never goes back; its time is fixed, or by how far it goes; zoom and place go on one path', () => {
+  for (const kind of ['out', 'soft', 'spring', 'distance'] as const) {
+    assert.equal(nodeMapEase(kind, 0), 0);
+    assert.equal(nodeMapEase(kind, 1), 1);
+    let last = 0;
+    for (let t = 0.02; t < 1; t += 0.02) { const k = nodeMapEase(kind, t); assert.ok(k >= last - 1e-9 && k <= 1 + 1e-9, `${kind} at ${t}`); last = k; }
+  }
+  // "out" is off quickly; "soft" starts gently and is half way at about the middle of its time.
+  assert.ok(nodeMapEase('out', 0.2) > 0.25);
+  assert.ok(nodeMapEase('soft', 0.1) < 0.05 && nodeMapEase('soft', 0.2) < nodeMapEase('out', 0.2));
+  assert.ok(Math.abs(nodeMapBezier(0.42, 0, 0.58, 1, 0.5) - 0.5) < 1e-6);
+  const a = { scale: 1, x: 0, y: 0 };
+  const near = { scale: 1, x: -40, y: 0 };
+  const far = { scale: 2, x: -2000, y: -900 };
+  assert.equal(nodeMapGlideMs('out', a, far, 800, 600, 280), 280);
+  assert.equal(nodeMapGlideMs(undefined, a, far, 800, 600, 280), 280);
+  assert.equal(nodeMapGlideMs('soft', a, far, 800, 600, 280), 420);
+  assert.equal(nodeMapGlideMs('spring', a, near, 800, 600, 280), 520);
+  assert.equal(nodeMapGlideMs('distance', a, a, 800, 600, 280), 240);
+  assert.equal(nodeMapGlideMs('distance', a, near, 800, 600, 280), 258);
+  assert.equal(nodeMapGlideMs('distance', a, far, 800, 600, 280), 600);
+  // One path: the ends are the views themselves, the zoom goes by ratio, and the spot that ends in the middle only
+  // ever comes nearer the middle (no zoom first and move after).
+  assert.deepEqual(nodeMapGlideView(a, far, 0, 800, 600), a);
+  assert.deepEqual(nodeMapGlideView(a, far, 1, 800, 600), far);
+  assert.ok(Math.abs(nodeMapGlideView(a, far, 0.5, 800, 600).scale - Math.SQRT2) < 1e-9);
+  const spot = { x: (400 - far.x) / far.scale, y: (300 - far.y) / far.scale };
+  let off = Infinity;
+  for (let k = 0; k <= 1.0001; k += 0.05) {
+    const v = nodeMapGlideView(a, far, Math.min(1, k), 800, 600);
+    const d = Math.hypot(spot.x * v.scale + v.x - 400, spot.y * v.scale + v.y - 300);
+    assert.ok(d <= off + 1e-6, `at ${k.toFixed(2)}: ${d.toFixed(1)} after ${off.toFixed(1)}`);
+    off = d;
+  }
+  assert.ok(off < 1e-6);
+});
+
+test('nodeMapMorph: a dot for the first half of its way from the ball, its card by the end, at rest at both', () => {
+  assert.equal(nodeMapMorph(0), 0);
+  assert.equal(nodeMapMorph(0.5), 0);
+  assert.equal(nodeMapMorph(0.75), 0.5);
+  assert.equal(nodeMapMorph(1), 1);
+  assert.ok(nodeMapMorph(0.99) > 0.998, 'no step at the end');
+  assert.ok(nodeMapMorph(0.51) < 0.002, 'no step at the start');
+});
+
+test('nodeMapDepth and nodeMapWhere: every node, one island, or a node and what it links to; a name for each and the island a step back', () => {
+  const nodes = [{ id: 'k', title: 'Kitchen plan' }, { id: 'g', title: 'Groceries' }, { id: 'r', title: 'Recipes' }, { id: 'c', title: 'Cabinets' }, { id: 't', title: 'Trip ideas' }, { id: 'l', title: 'By the lake' }, { id: 'd', title: 'Dentist' }];
+  const links = [{ from: 'k', to: 'g' }, { from: 'k', to: 'r' }, { from: 'k', to: 'c' }, { from: 'c', to: 'g' }, { from: 't', to: 'l' }];
+  assert.equal(nodeMapDepth(links, null), 'global');
+  assert.equal(nodeMapDepth(links, []), 'global');
+  assert.equal(nodeMapDepth(links, ['g', 'k', 'r', 'c']), 'island');
+  assert.equal(nodeMapDepth(links, ['r', 'k']), 'node');
+  assert.equal(nodeMapDepth(links, ['d']), 'island');
+  assert.deepEqual(nodeMapWhere(nodes, links, null), { depth: 'global', name: '', island: null, islandName: '' });
+  assert.deepEqual(nodeMapWhere(nodes, links, ['k', 'g', 'r', 'c']), { depth: 'island', name: 'Kitchen plan + 3', island: null, islandName: '' });
+  assert.equal(nodeMapWhere(nodes, links, ['t', 'l'], (hub, count) => `${hub.title}, ${count} notes`).name, 'Trip ideas, 2 notes');
+  const narrow = nodeMapWhere(nodes, links, ['r', 'k']);
+  assert.equal(narrow.depth, 'node');
+  assert.equal(narrow.name, 'Recipes');
+  assert.deepEqual(narrow.island && [...narrow.island].sort(), ['c', 'g', 'k', 'r']);
+  assert.equal(narrow.islandName, 'Kitchen plan + 3');
+  assert.equal(nodeMapWhere(nodes, links, ['d']).name, 'Dentist');
 });

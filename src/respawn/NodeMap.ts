@@ -3,12 +3,15 @@ import CONSTANT from '../constants';
 import Button from './Button';
 import Loader from './Loader';
 import Panel from './Panel';
+import Slider from './Slider';
 import Tooltip from './Tooltip';
 import { spawn, Child, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
 import { newFieldId } from '../fieldId';
 import { placeFloat, followFloat } from '../float';
-import { NODE_MAP, NODE_MAP_MOTION } from '../nodeMap';
+import { NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapPercent, nodeMapSliderAt, nodeMapSliderRange, nodeMapSliderScale, nodeMapWhere } from '../nodeMap';
+import type { NodeMapGlide } from '../nodeMap';
+import { sliderAt } from '../slider';
 import type { NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces } from '../nodeMap';
 import { nodeMapStage } from '../nodeMapStage';
 import type { NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../nodeMapStage';
@@ -53,7 +56,39 @@ export interface NodeMapProps extends ElementProps {
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
   /** A map that places its own nodes opens from a ball of them, once (it sits 1.5 s, all there after 3 s). On if you leave it out; `{ hold, stagger, travel }` (ms) gives your own timing. */
-  unravel?: boolean | NodeMapUnravelTiming;
+  unravel?: boolean | 'always' | NodeMapUnravelTiming;
+  /** The ball plays again each time this changes (the map's tab shown again). Nothing with less motion asked for. */
+  unravelKey?: string | number;
+  /** Show only these nodes (their ids) and the links among them; null shows every node. Left out, the map keeps this itself. */
+  focus?: string[] | null;
+  /** Called when the person asks for only some nodes ("island", "node"), or for every node again (null, "all"). */
+  onFocusChange?: (ids: string[] | null, why: 'island' | 'node' | 'all' | 'zoom') => void;
+  /** A press (or Enter) on a node while every island is shown goes into its island first: the others fade away and the view fits the island. "open": the node then opens as `openOn` says. "island": it only goes in, and the next press opens. Left out, a press opens as before, and an island is entered only by its name, the keys or your own `focus`. Inside, zooming out a notch past the island's Fit, Escape, or the bar's Show All goes back out. */
+  enter?: 'open' | 'island';
+  /** Zooming in past the small cards' level (150%) goes into the island in the middle of the view; the view stays where the zoom has it. Off if you leave it out. */
+  enterOnZoom?: boolean;
+  /** How the view glides when the map itself moves it (to a pressed node, into a body or an island, and back): "out", quick off the mark, as it was (if you leave it out); "soft", an ease in and out over 420 ms; "spring", a critically damped spring over 520 ms; "distance", the soft curve over 240 to 600 ms by how far it goes. All but "out" zoom and move on one path. */
+  glide?: NodeMapGlide;
+  /** The other nodes while only some are shown: "hide" (the default) or "dim" (a fifth of their strength, no title, not to be pressed). */
+  focusOthers?: 'hide' | 'dim';
+  /** Each island of two nodes or more carries its name over it; a press on it shows only that island. */
+  islandLabels?: boolean;
+  /** An island's name, from its hub and how many nodes it holds. "Trip ideas + 2" if left out. */
+  islandLabel?: (hub: NodeMapNode, count: number) => string;
+  /** The node under the pointer, and the one the keys are on, carries a small control that shows only it and what it links to. */
+  focusControl?: boolean;
+  /** That control's word. "Focus" if left out. */
+  focusControlLabel?: string;
+  /** The button that shows every node again. "Show All" if left out. */
+  showAllLabel?: string;
+  /** What a screen reader hears when what is shown changes. "Showing 4 of 22" and "Showing all 22" if left out. */
+  focusLabel?: (shown: number, all: number) => string;
+  /** The zoom slider and the percent between − and +. On if left out; a map under 480 wide draws neither. */
+  zoomSlider?: boolean;
+  /** The slider's name for a screen reader. "Zoom" if left out. */
+  zoomLabel?: string;
+  /** What the map is drawn on: "none" (the default), nothing of its own; "ground", the page's colour with a Panel's corners. */
+  surface?: 'none' | 'ground';
   /** A dot grows with how many links its node has, so the nodes many lead to read as the bigger ones: 4 across with no link to 24 at 16 links or more, by the links' root. On if you leave it out; `{ from, to, links, curve }` gives your own sizes (`curve` "root" or "line"); `false` makes every dot 8. A press reaches the whole of a big dot, and a small one keeps a reach of 12 (22 under a finger). */
   sizeByLinks?: boolean | NodeMapDotSizes;
   /** Your own full card for a node, in the page over the map from 300% zoom. `active`: it is the one the keys or the pointer are on. */
@@ -94,9 +129,10 @@ export interface NodeMapProps extends ElementProps {
 
 type Root = NurvusElement<HTMLDivElement, NodeMapProps>;
 
-const KEYS = 'Arrow keys move from one to the next, Enter opens, plus and minus zoom, 0 fits, Escape steps back out.';
+const KEYS = 'Arrow keys move from one to the next, Enter opens, plus and minus zoom, 0 fits, F shows only that one and what it links to, Shift F its island, Escape steps back out.';
 const TOGETHER = (count: number) => `${count} items`;
 const SELECTED = (count: number) => `${count} selected`;
+const SHOWING = (shown: number, all: number) => (shown < all ? `Showing ${shown} of ${all}` : `Showing all ${all}`);
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const PANEL_FLOAT = { gap: NODE_MAP.panelGap, side: 'bottom' as const, align: 'center' as const, cut: false, fixed: true };
 const reducedQuery = () => (typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null);
@@ -130,7 +166,17 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   const cardOf = new Map<string, { el: HTMLDivElement; active: boolean }>();
   let pause: ReturnType<typeof Button>;
   let fit: ReturnType<typeof Button>;
-  const said = { pause: '', fit: '' };
+  let showAll: ReturnType<typeof Button>;
+  let backTo: ReturnType<typeof Button>;
+  let whereEl: HTMLSpanElement;
+  let backIds: string[] | null = null;
+  let zoomSlider: HTMLElement | null = null;
+  let zoomSaid: HTMLSpanElement | null = null;
+  const said = { pause: '', fit: '', all: '', back: '' };
+  // Only these are shown, when the app gives no `focus` of its own; the zoom as the stage last told it; what was last said of what is shown.
+  let ownFocus: string[] | null = null;
+  let zoomAt = { scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max };
+  let shownSaid: string | null = null;
   const still = reducedQuery();
 
   const away = (event: PointerEvent) => {
@@ -169,13 +215,41 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     document.addEventListener('pointerdown', away, true);
   }
 
+  /** The nodes shown when only some are: the app's list or the map's own, counted among the nodes there are. */
+  function shownNow(): { ids: string[] | null; count: number; only: boolean } {
+    const nodes = now.nodes || [];
+    const ids = now.focus !== undefined ? now.focus : ownFocus;
+    const count = ids && ids.length ? nodes.reduce((sum, node) => sum + (ids.includes(node.id) ? 1 : 0), 0) : 0;
+    return { ids, count, only: count > 0 && count < nodes.length };
+  }
+  /** The slider, the percent and Show All, in step with the map, in place (an update() would make a new slider, and a drag on it would be lost). */
+  function syncZoom(): void {
+    const limits = { min: zoomAt.min, max: zoomAt.max };
+    const range = nodeMapSliderRange(limits);
+    const at = nodeMapSliderAt(zoomAt.scale, limits);
+    const text = nodeMapPercent(zoomAt.scale);
+    if (zoomSaid) zoomSaid.textContent = text;
+    const slide = zoomSlider ? zoomSlider.querySelector<HTMLInputElement>('.slider-input') : null;
+    if (slide && zoomSlider) {
+      if (slide.min !== String(range.min)) slide.min = String(range.min);
+      if (slide.max !== String(range.max)) slide.max = String(range.max);
+      if (Number(slide.value) !== at) slide.value = String(at);
+      if (slide.defaultValue !== String(at)) slide.defaultValue = String(at);
+      slide.setAttribute('aria-valuetext', text);
+      zoomSlider.querySelector<HTMLElement>('.slider-control')?.style.setProperty('--nurvus-slider-at', String(sliderAt(at, range.min, range.max)));
+    }
+  }
+
   function stageProps(): NodeMapStageProps {
     const {
       nodes = [], links = [], nodeStyle = 'auto', drift = NODE_MAP_MOTION.pointer.drift, pointer = NODE_MAP_MOTION.pointer.pointer,
-      clusters = true, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, openOn, unravel = true, sizeByLinks = true, places, seed, wheelNeedsKey = false,
+      clusters = true, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, openOn, unravel = true, unravelKey, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks = true, places, seed, wheelNeedsKey = false,
     } = now;
+    const shown = shownNow();
     return {
-      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, openOn, unravel, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
+      nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, openOn, unravel, unravelKey, focus: shown.only ? shown.ids : null, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
+      onFocus: (ids, why) => { if (now.focus === undefined) { ownFocus = ids; dress(); stage?.update(stageProps()); } now.onFocusChange?.(ids, why); },
+      onZoom: (scale, limits) => { zoomAt = { scale, min: limits.min, max: limits.max }; syncZoom(); },
       held: open ? open.id : null,
       onPress: (id, by, rect) => {
         if (id === null) { if (open) setOpen(null); return; }
@@ -217,13 +291,30 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   }
   /** The words and what shows of the buttons, in place. */
   function dress(): void {
-    const { label = '', drift = NODE_MAP_MOTION.pointer.drift, fitLabel = 'Fit', pauseLabel = 'Pause', playLabel = 'Play', keysLabel = KEYS } = now;
+    const { label = '', drift = NODE_MAP_MOTION.pointer.drift, fitLabel = 'Fit', pauseLabel = 'Pause', playLabel = 'Play', keysLabel = KEYS, showAllLabel = 'Show All' } = now;
     stageEl.setAttribute('aria-label', label);
     keys.textContent = keysLabel;
     // A Button's words change by update(), which puts a new button in the old one's place.
     const word = paused ? playLabel : pauseLabel;
     if (said.pause !== word) { said.pause = word; pause = pause.update({ children: word }); }
     if (said.fit !== fitLabel) { said.fit = fitLabel; fit = fit.update({ children: fitLabel }); }
+    if (said.all !== showAllLabel) { said.all = showAllLabel; showAll = showAll.update({ children: showAllLabel }); }
+    // Show All is there only while some nodes are shown; what is shown is said when it changes (not the first time).
+    const shown = shownNow();
+    const all = (now.nodes || []).length;
+    showAll.hidden = !shown.only;
+    // Where that is: the island a step back from a node (a button), and the name of what is shown.
+    const where = shown.only ? nodeMapWhere(now.nodes || [], now.links || [], shown.ids, now.islandLabel) : null;
+    backIds = where ? where.island : null;
+    const backName = where && where.island ? where.islandName : '';
+    if (said.back !== backName) { said.back = backName; backTo = backTo.update({ children: backName }); }
+    // In the bar only while they have something to say, as the React one renders them.
+    if (backName) { if (!backTo.isConnected) showAll.after(backTo); } else backTo.remove();
+    whereEl.textContent = where ? where.name : '';
+    if (where && where.name) { if (!whereEl.isConnected) (backTo.isConnected ? backTo : showAll).after(whereEl); } else whereEl.remove();
+    const state = `${shown.only ? shown.count : all}/${all}`;
+    if (shownSaid !== null && shownSaid !== state && (shown.only || shownSaid.split('/')[0] !== shownSaid.split('/')[1]) && live) live.textContent = (now.focusLabel || SHOWING)(shown.only ? shown.count : all, all);
+    shownSaid = state;
     pause.hidden = !(drift > 0) || !!(still && still.matches);
   }
   const onStill = () => { if (root) dress(); };
@@ -232,14 +323,14 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     now = next;
     const {
       nodes = [], links, label = '', nodeStyle, drift, pointer, places, onPlacesChange, onOpen, panel, empty, height, wheelNeedsKey, seed,
-      clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, onSelection, selectedLabel, openOn, clusterLabel, unravel, sizeByLinks, renderNode,
+      clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, onSelection, selectedLabel, openOn, clusterLabel, unravel, unravelKey, focus, onFocusChange, focusOthers, islandLabels, islandLabel, focusControl, focusControlLabel, enter, enterOnZoom, glide, showAllLabel = 'Show All', focusLabel, zoomSlider: withSlider = true, zoomLabel = 'Zoom', surface = 'none', sizeByLinks, renderNode,
       fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = KEYS,
       wheelHintLabel = 'Hold Alt and scroll to zoom',
       className, style, ...rest
     } = next;
     const has = nodes.length > 0;
     // What the shell is made from: when none of it has changed, the map is told of the change and stays as it is.
-    const key = JSON.stringify([has, className, style, height, zoomInLabel, zoomOutLabel, settlingLabel, wheelHintLabel, Object.keys(rest).map((name) => [name, typeof rest[name] === 'function' ? 'fn' : rest[name]])]);
+    const key = JSON.stringify([has, className, style, height, zoomInLabel, zoomOutLabel, settlingLabel, wheelHintLabel, withSlider, zoomLabel, surface, Object.keys(rest).map((name) => [name, typeof rest[name] === 'function' ? 'fn' : rest[name]])]);
     if (root && key === shell && has && stage) {
       if (open && !nodes.some((node) => node.id === open!.id)) setOpen(null);
       dress();
@@ -272,20 +363,36 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     settling = spawn<HTMLDivElement>({ className: 'node-map-settling', hidden: true, children: Loader({ size: 24, label: settlingLabel }) });
     said.pause = pauseLabel;
     said.fit = fitLabel;
-    pause = Button({ htmlType: 'button', type: 'outline', size: 'small', children: pauseLabel, onClick: () => { paused = !paused; dress(); stage?.update(stageProps()); } });
-    fit = Button({ htmlType: 'button', type: 'outline', size: 'small', children: fitLabel, onClick: () => stage?.fit() });
+    said.all = showAllLabel;
+    said.back = '';
+    shownSaid = null;
+    const toFocus = (ids: string[] | null, why: 'island' | 'all') => { if (now.focus === undefined) { ownFocus = ids; dress(); stage?.update(stageProps()); } now.onFocusChange?.(ids, why); };
+    backTo = Button({ htmlType: 'button', type: 'ghost', size: 'small', className: 'node-map-back', children: '', onClick: () => toFocus(backIds, 'island') });
+    whereEl = spawn<HTMLSpanElement>({ tag: 'span', className: 'node-map-where' });
+    showAll = Button({ htmlType: 'button', type: 'ghost', size: 'small', children: showAllLabel, onClick: () => toFocus(null, 'all') });
+    pause = Button({ htmlType: 'button', type: 'ghost', size: 'small', children: pauseLabel, onClick: () => { paused = !paused; dress(); stage?.update(stageProps()); } });
+    fit = Button({ htmlType: 'button', type: 'ghost', size: 'small', children: fitLabel, onClick: () => stage?.fit() });
+    zoomAt = { scale: 1, min: NODE_MAP_LIMITS.min, max: NODE_MAP_LIMITS.max };
+    const firstRange = nodeMapSliderRange(NODE_MAP_LIMITS);
+    zoomSlider = withSlider ? Slider({
+      className: 'node-map-zoom', label: zoomLabel, hideLabel: true, min: firstRange.min, max: firstRange.max, step: firstRange.step, value: nodeMapSliderAt(1, NODE_MAP_LIMITS),
+      format: (value: number) => nodeMapPercent(nodeMapSliderScale(value, { min: zoomAt.min, max: zoomAt.max })),
+      onChange: (value: number) => stage?.zoomTo(nodeMapSliderScale(value, { min: zoomAt.min, max: zoomAt.max })),
+    }) : null;
+    zoomSaid = withSlider ? spawn<HTMLSpanElement>({ tag: 'span', className: 'node-map-zoom-said', 'aria-hidden': 'true', children: nodeMapPercent(1) }) : null;
     const zoom = (direction: 1 | -1, name: string) => Tooltip({
       id: `${made}-${direction > 0 ? 'in' : 'out'}`,
       content: name,
       placement: 'top',
-      children: Button({ htmlType: 'button', type: 'outline', size: 'small', icon: direction > 0 ? 'zoom-in' : 'zoom-out', 'aria-label': name, onClick: () => stage?.zoom(direction) }),
+      children: Button({ htmlType: 'button', type: 'ghost', tone: 'muted', size: 'small', icon: direction > 0 ? 'zoom-in' : 'zoom-out', 'aria-label': name, onClick: () => stage?.zoom(direction) }),
     });
     root = spawn<HTMLDivElement>({
       className: classNames(className, 'node-map', CONSTANT.CLASS_PREFIX),
       style: styled,
+      'data-surface': surface === 'ground' ? 'ground' : undefined,
       ...rest,
       tag: 'div',
-      children: [stageEl, cardsEl, keys, live, hintEl, settling, { className: 'node-map-controls', children: [pause, zoom(-1, zoomOutLabel), zoom(1, zoomInLabel), fit] }],
+      children: [stageEl, cardsEl, keys, live, hintEl, settling, { className: 'node-map-controls', children: [showAll, pause, zoom(-1, zoomOutLabel), zoomSlider, zoom(1, zoomInLabel), zoomSaid, fit].filter(Boolean) }],
     });
     dress();
     still?.addEventListener?.('change', onStill);

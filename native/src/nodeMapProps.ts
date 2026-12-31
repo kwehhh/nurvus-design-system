@@ -4,7 +4,7 @@
 // be typed, and so the native part, when it comes, changes nothing in the app.
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import type { NodeMapDotSizes, NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces, NodeMapUnravelTiming } from './shared/nodeMap';
+import type { NodeMapDotSizes, NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces, NodeMapUnravelTiming, NodeMapGlide } from './shared/nodeMap';
 
 /** How a node is drawn: by the zoom ("auto": dots, dots with titles, small cards, the app's full cards), or always a dot or a small card. */
 export type NodeMapNodeStyle = 'auto' | 'dot' | 'card';
@@ -41,7 +41,39 @@ export interface NodeMapProps {
   /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
   openOn?: 'press' | 'arrive' | 'second';
   /** A map that places its own nodes opens from a ball of them, once. On if you leave it out; an object gives its timing in ms. */
-  unravel?: boolean | NodeMapUnravelTiming;
+  unravel?: boolean | 'always' | NodeMapUnravelTiming;
+  /** The ball plays again each time this changes: give it a number you add to when the map's tab is shown again. Nothing with less motion asked for. */
+  unravelKey?: string | number;
+  /** Show only these nodes (their ids) and the links among them; null shows every node. Leave it out and the map keeps this itself. `nodeMapIsland(links, id)` and `nodeMapNeighbours(links, id)` give the ids to hand it. */
+  focus?: string[] | null;
+  /** Called when the person asks for only some nodes ("island", "node"), or for every node again (null, "all"). */
+  onFocusChange?: (ids: string[] | null, why: 'island' | 'node' | 'all' | 'zoom') => void;
+  /** A press (or Enter) on a node while every island is shown goes into its island first: the others fade away and the view fits the island. "open": the node then opens as `openOn` says. "island": it only goes in, and the next press opens. Left out, a press opens as before, and an island is entered only by its name, the keys or your own `focus`. Inside, zooming out a notch past the island's Fit, Escape, or the bar's Show All goes back out. */
+  enter?: 'open' | 'island';
+  /** Zooming in past the small cards' level (150%) goes into the island in the middle of the view; the view stays where the zoom has it. Off if you leave it out. */
+  enterOnZoom?: boolean;
+  /** How the view glides when the map itself moves it (to a pressed node, into a body or an island, and back): "out", quick off the mark, as it was (if you leave it out); "soft", an ease in and out over 420 ms; "spring", a critically damped spring over 520 ms; "distance", the soft curve over 240 to 600 ms by how far it goes. All but "out" zoom and move on one path. */
+  glide?: NodeMapGlide;
+  /** What becomes of the other nodes while only some are shown: "hide" (the default), they fade away; "dim", they stay at a fifth of their strength, with no title, and cannot be pressed. */
+  focusOthers?: 'hide' | 'dim';
+  /** Each island of two nodes or more carries its name over it; a press on the name shows only that island. Off if you leave it out. */
+  islandLabels?: boolean;
+  /** An island's name, from its hub (the node with the most links) and how many nodes it holds. "Trip ideas + 2" if you leave it out. */
+  islandLabel?: (hub: NodeMapNode, count: number) => string;
+  /** The node being used carries a small control beside it that shows only it and the nodes linked straight to it. Off if you leave it out. */
+  focusControl?: boolean;
+  /** That control's word. "Focus" if you leave it out. */
+  focusControlLabel?: string;
+  /** The button that shows every node again, in the map's controls while only some are shown. "Show All" if you leave it out. */
+  showAllLabel?: string;
+  /** What a screen reader hears when what is shown changes. "Showing 4 of 22", and "Showing all 22", if you leave it out. */
+  focusLabel?: (shown: number, all: number) => string;
+  /** The zoom slider and the percent between − and +. On if you leave it out; a map under 480 wide draws neither. */
+  zoomSlider?: boolean;
+  /** The slider's name for a screen reader. "Zoom" if you leave it out. */
+  zoomLabel?: string;
+  /** What the map is drawn on. "none" (the default): nothing of its own. "ground": the page's colour with a Panel's corners. */
+  surface?: 'none' | 'ground';
   /** A dot grows with how many links its node has: 4 to 24 at 16 links, by the root. On if you leave it out; an object gives the sizes; false makes every dot 8. */
   sizeByLinks?: boolean | NodeMapDotSizes;
   /** Your own full card for a node, from 300% zoom. `active`: it is the one being used. */

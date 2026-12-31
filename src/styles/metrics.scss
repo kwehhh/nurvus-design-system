@@ -207,7 +207,7 @@ $node-map-dash: 0.25rem;
 $node-map-dash-gap: 0.25rem;
 $node-map-ring: 0.125rem;
 $node-map-ring-out: 0.125rem;
-$node-map-fit: 1.5rem;
+$node-map-fit: 1rem;
 $node-map-fit-phone: 1rem;
 $node-map-controls-inset: 0.5rem;
 $node-map-controls-gap: 0.25rem;
@@ -222,6 +222,11 @@ $node-map-full-width: 15rem;
 $node-map-full-max-height: 20rem;
 $node-map-full-radius: 0.5rem;
 $node-map-hint-inset: 0.5rem;
+$node-map-controls-pad: 0.25rem;
+$node-map-controls-radius: 0.875rem;
+$node-map-slider-width: 8rem;
+$node-map-chip-gap: 0.5rem;
+$node-map-narrow: 30rem;
 
 // Divider: src/components/Divider/metrics.json
 $divider-label-gap: 0.75rem;

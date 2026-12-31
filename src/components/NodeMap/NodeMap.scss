@@ -4,10 +4,12 @@
 
 // A map of things joined by lines, drawn on one canvas. Sizes from metrics.json (the one copy).
 //
-// The map is a box of its own: as wide as the room it is given and `height` tall (--node-map-height, 480 if the app
-// gives none), with the page's colour behind it (--node-map-bg) and a Panel's corners. The stage fills it and takes
-// the pointer and the keys; the canvas fills the stage. The buttons sit over its bottom corner, 8 in, and a pressed
-// node's Panel is fixed to the window, so the map's own edge never cuts it.
+// The map is as wide as the room it is given and `height` tall (--node-map-height, 480 if the app gives none). It
+// paints nothing behind itself and has no corner, so the page shows through (a gradient, a picture, a Panel);
+// surface="ground" makes it a box of its own, with the page's colour (--node-map-bg) and a Panel's corners.
+// --node-map-bg is also the colour the titles' letters are edged with, so an app on another ground sets it to that
+// ground. The stage fills the map and takes the pointer and the keys; the canvas fills the stage. The controls sit
+// over its bottom corner, 8 in, and a pressed node's Panel is fixed to the window, so the map's own edge never cuts it.
 .#{$cls-prefix}.node-map {
   --node-map-bg: var(--nv-bg);
   --node-map-height: #{$node-map-height};
@@ -19,9 +21,12 @@
   max-width: 100%;
   height: var(--node-map-height);
   min-height: $node-map-min-height;
-  border-radius: corner($node-map-radius);
-  background: var(--node-map-bg);
   color: var(--nv-text);
+
+  &[data-surface="ground"] {
+    border-radius: corner($node-map-radius);
+    background: var(--node-map-bg);
+  }
 
   .node-map-stage {
     position: relative;
@@ -92,18 +97,17 @@
     // A phone's map is narrower than a card and its room each side.
     max-width: calc(100% - 2 * #{$--space--16});
     max-height: $node-map-full-max-height;
-    overflow: hidden;
-    border: $node-map-border-width solid var(--nv-border-strong);
-    border-radius: corner($node-map-full-radius);
-    background: var(--nv-surface);
+    // No edge, ground or cut of its own: what renderNode gives is the app's card, with its own edge, ground and
+    // shadow, and a second edge round it would be a border the app's list does not have. The corner is only the
+    // shape of the two rings below (--node-map-card-radius, when the app's card has another corner).
+    border-radius: var(--node-map-card-radius, #{corner($node-map-full-radius)});
     color: var(--nv-text);
     pointer-events: auto;
     cursor: default;
 
     &[inert] { pointer-events: none; }
     // The active one (under the pointer, or the one the keys chose) lies over the cards beside it, so all of it can be
-    // read and used. It has no edge of its own: the card inside is the app's, and a card in the app's list has no edge
-    // under the pointer. The keyboard's ring, below, is what marks it for the keys.
+    // read and used: that it lies on top is its whole mark. The keyboard's ring, below, is what marks it for the keys.
     &[data-active="true"] { z-index: 1; }
     // One a box has selected: a ring in the accent.
     &[data-selected="true"] { box-shadow: 0 0 0 $node-map-ring var(--nv-accent); }
@@ -152,7 +156,9 @@
     white-space: nowrap;
   }
 
-  // Pause, − and +, Fit: 8 from the map's bottom corner at the end of the line, 4 apart.
+  // Show All, Pause, −, the slider, +, the percent, Fit: one bar, 8 from the map's bottom corner at the end of the
+  // line, its buttons 4 apart and 4 in from its edge. A bar with a ground of its own, because the map has none: the
+  // buttons are ghost ones (as ImageViewer's zoom), and lines and dots pass under them.
   .node-map-controls {
     position: absolute;
     inset-block-end: $node-map-controls-inset;
@@ -160,6 +166,46 @@
     display: flex;
     align-items: center;
     gap: $node-map-controls-gap;
+    box-sizing: border-box;
+    max-width: calc(100% - 2 * #{$node-map-controls-inset});
+    padding: $node-map-controls-pad;
+    border: $node-map-border-width solid var(--nv-border);
+    border-radius: corner($node-map-controls-radius);
+    background: var(--nv-surface);
+  }
+  // The zoom slider, as ImageViewer's: 128 wide. The percent beside +: as wide as "400%", so the bar keeps its width as it counts.
+  .node-map-zoom {
+    flex: none;
+    width: $node-map-slider-width;
+  }
+  .node-map-zoom-said {
+    min-width: 4ch;
+    padding-inline: $--space--4;
+    color: var(--nv-text-muted);
+    font-size: $node-map-title-size;
+    font-variant-numeric: tabular-nums;
+    line-height: $node-map-title-line;
+    text-align: end;
+  }
+  // Where the map is while only some nodes are shown: the island's or the node's name, after Show All. Cut at 160, as a title is.
+  .node-map-where {
+    max-width: $node-map-title-max;
+    padding-inline: $--space--8;
+    overflow: hidden;
+    color: var(--nv-text-muted);
+    font-size: $node-map-title-size;
+    font-weight: 600;
+    line-height: $node-map-title-line;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &[hidden] { display: none; }
+  }
+  // A map under 480 wide (a phone's): no slider and no percent, so the bar stays in its corner and off the map's middle.
+  .node-map-stage[data-narrow="true"] ~ .node-map-controls {
+    .node-map-zoom,
+    .node-map-zoom-said,
+    .node-map-where { display: none; }
   }
 
   // The plain-DOM twin hides its Pause button and its Loader with the hidden attribute, which a display of their own

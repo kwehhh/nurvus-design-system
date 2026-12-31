@@ -26,6 +26,12 @@
   // ?drag=shift or drag (dragSelect; window.selected holds what onSelection gave last), ?open=arrive or second (openOn; window.openedAt holds what onOpen was told),
   // ?sizes=wide (sizeByLinks from 4 to 24 at 16 links) or big (every dot 32), ?full=1 (renderNode: a full card with a button), ?sizes=0 (sizeByLinks false: every dot 8; left out, the part's own 4 to 24),
   // ?wheelkey=1 (wheelNeedsKey), and ?defaults=1 (none of those props given: the part's own defaults).
+  // Round six: ?islands=1 (19 notes in four islands of 9, 5, 3 and 2, in place of ?count), ?when=always, ?size= (the ball's share),
+  // ?turn=0, ?depth=0, ?names=1 (islandLabels), ?control=1 (focusControl), ?others=dim (focusOthers), ?slider=0 (zoomSlider false),
+  // ?surface=ground. window.focused holds what onFocusChange gave, window.replay() plays the ball again (unravelKey),
+  // ?enter=open or island, ?zin=1 (enterOnZoom), ?glide=soft, spring or distance.
+  // window.hide(true or false) puts the map's home away and back (a tab), and read().drawnBox is what is drawn
+  // (left, top, right, bottom, then the stage's width and height), read().controls the controls' box on the stage.
   const r = nurvusRespawn;
   const q = new URLSearchParams(location.search);
   const count = Number(q.get('count') || 60);
@@ -34,10 +40,20 @@
   let a = 7;
   const rnd = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const COLOURS = ['#FFD02D', '#008CFF', '#00BF6E', '#FF3C78', '#8A4DFF', undefined];
-  const nodes = Array.from({ length: count }, (_, i) => ({ id: `n${i}`, title: `Note ${i + 1}`, text: 'A line', color: COLOURS[i % 6], current: i === 0, faded: i % 17 === 16 }));
-  const links = [];
+  let nodes = Array.from({ length: count }, (_, i) => ({ id: `n${i}`, title: `Note ${i + 1}`, text: 'A line', color: COLOURS[i % 6], current: i === 0, faded: i % 17 === 16 }));
+  let links = [];
   for (let i = 1; i < count; i += 1) links.push({ from: `n${i}`, to: `n${Math.floor(rnd() * Math.min(i, 40)) + Math.max(0, i - 40)}`, style: i % 4 === 3 ? 'dashed' : 'solid' });
   for (let i = 0; i < count / 3; i += 1) links.push({ from: `n${Math.floor(rnd() * count)}`, to: `n${Math.floor(rnd() * count)}`, style: 'dashed' });
+  if (q.get('islands')) {
+    nodes = []; links = [];
+    const add = (size) => { const first = nodes.length; for (let i = 0; i < size; i += 1) nodes.push({ id: `n${nodes.length}`, title: `Note ${nodes.length + 1}`, text: 'A line', color: COLOURS[nodes.length % 6] }); return first; };
+    const join = (a, b) => links.push({ from: `n${a}`, to: `n${b}`, style: 'solid' });
+    const k = add(9); [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [5, 6], [5, 7], [4, 8], [3, 6]].forEach(([a, b]) => join(k + a, k + b));
+    const t = add(5); [[0, 1], [0, 2], [0, 3], [3, 4]].forEach(([a, b]) => join(t + a, t + b));
+    const b3 = add(3); join(b3, b3 + 1); join(b3, b3 + 2);
+    const two = add(2); join(two, two + 1);
+  }
+  window.focused = [];
   window.opened = [];
   window.openedAt = [];
   window.selected = [];
@@ -60,7 +76,19 @@
   };
   const timing = {};
   ['hold', 'stagger', 'travel'].forEach((name) => { if (q.get(name) !== null) timing[name] = Number(q.get(name)); });
+  if (q.get('when')) timing.when = q.get('when');
+  if (q.get('size') !== null) timing.size = Number(q.get('size'));
+  if (q.get('turn') === '0') timing.turn = false;
+  if (q.get('depth') === '0') timing.depth = false;
   if (Object.keys(timing).length) asked.unravel = timing;
+  if (q.get('names')) asked.islandLabels = true;
+  if (q.get('control')) asked.focusControl = true;
+  if (q.get('others')) asked.focusOthers = q.get('others');
+  if (q.get('slider') === '0') asked.zoomSlider = false;
+  if (q.get('surface')) asked.surface = q.get('surface');
+  if (q.get('enter')) asked.enter = q.get('enter');
+  if (q.get('zin')) asked.enterOnZoom = true;
+  if (q.get('glide')) asked.glide = q.get('glide');
   if (q.get('where')) asked.clusterOpen = q.get('where');
   if (q.get('mark')) asked.clusterMark = q.get('mark');
   if (q.get('steps')) asked.clusterSteps = q.get('steps');
@@ -70,8 +98,9 @@
   if (q.get('sizes') === 'wide') asked.sizeByLinks = { from: 4, to: 24, links: 16 };
   if (q.get('sizes') === 'big') asked.sizeByLinks = { from: 32, to: 32 };
   if (q.get('sizes') === '0') asked.sizeByLinks = false;
-  const map = r.NodeMap({
-    label: `Map of ${count} notes and ${links.length} links. The list shows the same notes.`,
+  let map = r.NodeMap({
+    onFocusChange: (ids, why) => { window.focused.push({ ids, why }); },
+    label: `Map of ${nodes.length} notes and ${links.length} links. The list shows the same notes.`,
     height: num('height', 360),
     ...asked,
     wheelNeedsKey: !!q.get('wheelkey'),
@@ -95,6 +124,9 @@
   const made = performance.now();
   document.getElementById('home').appendChild(map);
   window.map = map;
+  let played = 0;
+  window.replay = () => { played += 1; map = map.update({ unravelKey: played }); window.map = map; };
+  window.hide = (away) => { document.getElementById('home').style.display = away ? 'none' : ''; };
   // What a test reads: the page's and the window's widths, what the stage says of itself, the node the keyboard or
   // the Panel is on and where it is in the window, the live line, the Panel's box, the buttons.
   window.read = () => {
@@ -138,6 +170,17 @@
       panel: p ? { left: Math.round(p.left), top: Math.round(p.top), right: Math.round(p.right), bottom: Math.round(p.bottom), title: panel.querySelector('.panel-title') ? panel.querySelector('.panel-title').textContent : '' } : null,
       buttons: [...root.querySelectorAll('.node-map-controls button')].filter((b) => getComputedStyle(b).display !== 'none').map((b) => b.textContent.trim() || b.getAttribute('aria-label')).join(' | '),
       loader: getComputedStyle(root.querySelector('.node-map-settling')).display !== 'none',
+      drawnBox: stage.nodeMapDrawnBox ? stage.nodeMapDrawnBox(true).map((v) => Math.round(v * 10) / 10) : null,
+      names: stage.nodeMapNames ? stage.nodeMapNames() : [],
+      control: stage.nodeMapControl ? stage.nodeMapControl() : null,
+      cardLook: (() => { const c = root.querySelector('.node-map-card'); if (!c) return null; const k = getComputedStyle(c); return { border: k.borderTopWidth, ground: k.backgroundColor, overflow: k.overflow, shadow: k.boxShadow, outline: k.outlineStyle }; })(),
+      controls: (() => { const c = root.querySelector('.node-map-controls').getBoundingClientRect(); return [Math.round(c.left - box.left), Math.round(c.top - box.top), Math.round(c.right - box.left), Math.round(c.bottom - box.top)]; })(),
+      narrow: stage.dataset.narrow === 'true',
+      where: [...root.querySelectorAll('.node-map-controls .node-map-back, .node-map-controls .node-map-where')].map((e) => e.textContent).join(' > '),
+      surface: root.dataset.surface || 'none',
+      ground: getComputedStyle(root).backgroundColor,
+      corner: getComputedStyle(root).borderTopLeftRadius,
+      slider: (() => { const s = root.querySelector('.node-map-zoom .slider-input'); return s && getComputedStyle(root.querySelector('.node-map-zoom')).display !== 'none' ? { min: Number(s.min), max: Number(s.max), value: Number(s.value), text: s.getAttribute('aria-valuetext'), said: root.querySelector('.node-map-zoom-said').textContent } : null; })(),
       settledIn: window.settledIn === undefined ? null : window.settledIn,
       held: window.held,
     };

@@ -78,6 +78,12 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   ring whole; Delete hands the focus to the card in its place; an arrow only at an end with more (none under a
   finger); 200 cards walked end to end with the page's own code never held up over 50 ms. Its twin, the list showing
   what passes its edge, makes the page 3,000 px wider than the window.
+- `stress/node-map.spec.mjs`, round six: Fit and the first view leave 16 between what is drawn and the stage at 3, 19,
+  60 and 500 nodes and stay 16 clear of the bar; an island's name, F and Shift F show only some nodes and Show All,
+  Escape and zooming out bring the rest back where they were; `enter` goes into an island and then opens the note;
+  the ball plays over saved places with "always", on `unravelKey` and when shown again, never with less motion, and
+  lands as small cards with no jump; each `glide` only ever brings the node nearer the middle and takes its time; the
+  slider follows the zoom and is gone under 480; no ground, no card frame; 2,000 nodes never hold the page.
 - `stress/node-map.spec.mjs`, round five: 3 nodes open at 200% as small cards (100% with `?fit=1`); a drag moves the
   map, the page still hears the press, and the stage carries `data-owns-drag`; `?drag=shift` and `?drag=drag` draw a
   box that selects exactly the nodes in it, Escape or a press on an empty spot lets go, Space or the middle button

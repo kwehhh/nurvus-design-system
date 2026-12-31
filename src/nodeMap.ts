@@ -108,6 +108,22 @@ export const NODE_MAP = {
   fullMost: metrics.full.most,
   fullGap: metrics.full.gap,
   hintInset: metrics.hintInset,
+  controlsPad: metrics.controlsPad,
+  controlsRadius: metrics.controlsRadius,
+  sliderWidth: metrics.sliderWidth,
+  chipGap: metrics.chipGap,
+  narrow: metrics.narrow,
+  unravelShare: metrics.unravel.share,
+  unravelDot: metrics.unravel.dot,
+  unravelDotMax: metrics.unravel.dotMax,
+  unravelDepth: metrics.unravel.depth,
+  focusDim: metrics.focus.dim,
+  focusOut: metrics.focus.out,
+  glideSoftMs: metrics.glide.softMs,
+  glideSpringMs: metrics.glide.springMs,
+  glideMinMs: metrics.glide.minMs,
+  glideMaxMs: metrics.glide.maxMs,
+  focusFadeMs: metrics.focus.fadeMs,
   hintShowMs: metrics.hint.showMs,
 } as const;
 
@@ -212,6 +228,8 @@ export interface NodeMapLayout {
   linkOf: Int32Array;
   /** How many links each node has. */
   degree: Int32Array;
+  /** Which island each node is on: the row of the island's first node. Nodes with a path of links between them are one island. */
+  island: Int32Array;
   /** How many nodes had no place and are being placed. 0: nothing to settle. */
   placing: number;
   /** The passes run so far, and the most there will be. */
@@ -349,7 +367,7 @@ export function nodeMapLayout(nodes: readonly { id: string }[], links: readonly 
   const warm = placing === n ? 2 * k : k;
 
   const layout: NodeMapLayout = {
-    ids, x, y, from, to, linkOf: Int32Array.from(origin), degree, placing,
+    ids, x, y, from, to, linkOf: Int32Array.from(origin), degree, island, placing,
     pass: 0,
     passes: placing ? most : 0,
     done: !placing || most === 0,
@@ -521,7 +539,7 @@ export function nodeMapFollow(from: number, to: number, ms: number, ease: number
   return to + (from - to) * Math.exp(-ms / ease);
 }
 
-/** What Fit keeps round the nodes: 24, and 16 in a map under 640 wide. */
+/** What Fit keeps round what is drawn: 16 at every width (NODE_MAP.fit). */
 export const nodeMapPad = (width: number): number => (width < 640 ? metrics.fitPhone : metrics.fit);
 
 /** The room a node takes round its middle, in px on the screen: its dot and its title under it, or its card. */
@@ -578,6 +596,228 @@ export function nodeMapFitFor(
   return nodeMapFit(x, y, count, width, height, pad, nodeMapRoom(true), most);
 }
 
+/** What thing `index` takes round its middle when the map is at `scale`, in px on the screen: left, right, top, bottom. */
+export type NodeMapExtent = (index: number, scale: number) => readonly [number, number, number, number];
+/** What to keep clear at each edge of the stage, in px. */
+export interface NodeMapInsets { left: number; right: number; top: number; bottom: number }
+
+/** The box of everything drawn at `scale`, with the map's 0, 0 at the stage's 0, 0: each thing's middle and what it takes round it. */
+export function nodeMapBounds(x: ArrayLike<number>, y: ArrayLike<number>, count: number, scale: number, extent: NodeMapExtent): NodeMapInsets {
+  let left = Infinity; let right = -Infinity; let top = Infinity; let bottom = -Infinity;
+  for (let i = 0; i < count; i += 1) {
+    const e = extent(i, scale);
+    const px = x[i] * scale;
+    const py = y[i] * scale;
+    if (px - e[0] < left) left = px - e[0];
+    if (px + e[1] > right) right = px + e[1];
+    if (py - e[2] < top) top = py - e[2];
+    if (py + e[3] > bottom) bottom = py + e[3];
+  }
+  return { left, right, top, bottom };
+}
+
+/**
+ * The view that shows everything with exactly `edge` (NODE_MAP.fit, 16) between the outermost thing drawn and the
+ * stage's edge on the axis that binds, and in the middle on the other: as close as that allows, never closer than
+ * `most` (NODE_MAP.fitMax, 200%). `extent` says what each thing takes round its middle at a scale (a dot, its title
+ * under it, a card), since those keep their size on the screen while the map zooms. `edge` can be one number or one
+ * for each side (the side the controls are on keeps more). Nothing to show: 100% with 0, 0 in the middle.
+ */
+export function nodeMapFitTight(
+  x: ArrayLike<number>, y: ArrayLike<number>, count: number, width: number, height: number, extent: NodeMapExtent,
+  most: number = metrics.zoom.fitMax, edge: number | NodeMapInsets = metrics.fit,
+): NodeMapView {
+  if (!(count > 0) || !(width > 0) || !(height > 0)) return { scale: 1, x: width / 2 || 0, y: height / 2 || 0 };
+  const keep = typeof edge === 'number' ? { left: edge, right: edge, top: edge, bottom: edge } : edge;
+  const w = Math.max(1, width - keep.left - keep.right);
+  const h = Math.max(1, height - keep.top - keep.bottom);
+  const top = most > 0 && Number.isFinite(most) ? most : metrics.zoom.fitMax;
+  const fits = (scale: number) => { const b = nodeMapBounds(x, y, count, scale, extent); return b.right - b.left <= w + 0.001 && b.bottom - b.top <= h + 0.001; };
+  let scale = top;
+  if (!fits(top)) {
+    // Between a scale so small that only what the things take themselves is left, and the cap: 40 halvings find it to a hair.
+    let low = 0.0001;
+    let high = top;
+    for (let pass = 0; pass < 40; pass += 1) {
+      const mid = (low + high) / 2;
+      if (fits(mid)) low = mid; else high = mid;
+    }
+    scale = low;
+  }
+  const box = nodeMapBounds(x, y, count, scale, extent);
+  return {
+    scale,
+    x: keep.left + (w - (box.right - box.left)) / 2 - box.left,
+    y: keep.top + (h - (box.bottom - box.top)) / 2 - box.top,
+  };
+}
+
+/** The zoom slider's ends and step for a map with these limits: tenths of a doubling, as ImageViewer's slider. */
+export function nodeMapSliderRange(limits: ZoomLimits = NODE_MAP_LIMITS): { min: number; max: number; step: number } {
+  return { min: Math.floor(Math.log2(limits.min) * 10), max: Math.ceil(Math.log2(limits.max) * 10), step: 1 };
+}
+/** Where the slider is for a zoom. */
+export function nodeMapSliderAt(scale: number, limits: ZoomLimits = NODE_MAP_LIMITS): number {
+  const range = nodeMapSliderRange(limits);
+  if (!(scale > limits.min)) return range.min;
+  if (scale >= limits.max) return range.max;
+  return Math.min(range.max, Math.max(range.min, Math.round(Math.log2(scale) * 10)));
+}
+/** The zoom at a place on the slider; its ends are the limits exactly. */
+export function nodeMapSliderScale(value: number, limits: ZoomLimits = NODE_MAP_LIMITS): number {
+  const range = nodeMapSliderRange(limits);
+  if (value <= range.min) return limits.min;
+  if (value >= range.max) return limits.max;
+  return Math.min(limits.max, Math.max(limits.min, 2 ** (value / 10)));
+}
+/** A zoom as it is read: "84%". */
+export const nodeMapPercent = (scale: number): string => `${Math.round((scale > 0 ? scale : 0) * 100)}%`;
+
+/** How the view glides when the map itself moves it (to a pressed node, into a body, into an island and back). */
+export type NodeMapGlide = 'out' | 'soft' | 'spring' | 'distance';
+
+/** A cubic-bezier curve as CSS has it: how far along (0 to 1) at time `t` (0 to 1). */
+export function nodeMapBezier(x1: number, y1: number, x2: number, y2: number, t: number): number {
+  if (!(t > 0)) return 0;
+  if (t >= 1) return 1;
+  const at = (a: number, b: number, u: number) => 3 * (1 - u) * (1 - u) * u * a + 3 * (1 - u) * u * u * b + u * u * u;
+  let low = 0;
+  let high = 1;
+  for (let pass = 0; pass < 30; pass += 1) { const mid = (low + high) / 2; if (at(x1, x2, mid) < t) low = mid; else high = mid; }
+  return at(y1, y2, (low + high) / 2);
+}
+
+/**
+ * How far a glide is at time `t` (0 to 1). "out": CSS ease-out, quick off the mark (as it comes). "soft" and
+ * "distance": an ease in and out, cubic-bezier(0.45, 0, 0.15, 1), which starts gently and lands gently. "spring": a
+ * critically damped spring, which never overshoots and lands softest of all.
+ */
+export function nodeMapEase(kind: NodeMapGlide | undefined, t: number): number {
+  if (!(t > 0)) return 0;
+  if (t >= 1) return 1;
+  if (kind === 'soft' || kind === 'distance') { const [a, b, c, d] = metrics.glide.soft; return nodeMapBezier(a, b, c, d, t); }
+  if (kind === 'spring') { const w = metrics.glide.spring; return (1 - (1 + w * t) * Math.exp(-w * t)) / (1 - (1 + w) * Math.exp(-w)); }
+  return nodeMapBezier(0, 0, 0.58, 1, t);
+}
+
+/**
+ * How long a glide from one view to another takes, in ms. "out": `base`, what the move itself asks for. "soft": 420.
+ * "spring": 520. "distance": by how far the middle of the view goes on the screen and how much it zooms (a doubling
+ * counts as half the stage's shorter side), 240 for a short hop to 600 for the longest.
+ */
+export function nodeMapGlideMs(kind: NodeMapGlide | undefined, from: NodeMapView, to: NodeMapView, width: number, height: number, base: number): number {
+  if (kind === 'soft') return metrics.glide.softMs;
+  if (kind === 'spring') return metrics.glide.springMs;
+  if (kind !== 'distance') return base;
+  const scale = Math.max(from.scale, to.scale);
+  const far = Math.hypot(((width / 2 - to.x) / to.scale - (width / 2 - from.x) / from.scale) * scale, ((height / 2 - to.y) / to.scale - (height / 2 - from.y) / from.scale) * scale);
+  const zoom = Math.abs(Math.log2(to.scale / from.scale)) * (Math.min(width, height) / 2);
+  return Math.round(Math.min(metrics.glide.maxMs, Math.max(metrics.glide.minMs, metrics.glide.minMs + metrics.glide.perPx * (far + zoom))));
+}
+
+/**
+ * The view `k` of the way (0 to 1) from one to another, on one path: the zoom goes by ratio (each step the same
+ * times closer) and the spot in the map's middle goes with it, so it never zooms first and moves after.
+ */
+export function nodeMapGlideView(from: NodeMapView, to: NodeMapView, k: number, width: number, height: number): NodeMapView {
+  if (k <= 0) return from;
+  if (k >= 1) return to;
+  const scale = from.scale * (to.scale / from.scale) ** k;
+  // How far the zoom itself has gone, as the eye sees it; the same as k when there is no zoom.
+  const gone = Math.abs(to.scale - from.scale) < 1e-9 ? k : (scale - from.scale) / (to.scale - from.scale);
+  const fx = (width / 2 - from.x) / from.scale;
+  const fy = (height / 2 - from.y) / from.scale;
+  const tx = (width / 2 - to.x) / to.scale;
+  const ty = (height / 2 - to.y) / to.scale;
+  // The middle moves most while the map is far out, where a move is short on the screen: early when zooming in, late when zooming out.
+  const m = Math.min(1, Math.max(0, 2 * k - gone));
+  return { scale, x: width / 2 - (fx + (tx - fx) * m) * scale, y: height / 2 - (fy + (ty - fy) * m) * scale };
+}
+
+/** How far a node travelling from the ball has become what it lands as (a small card): a dot for the first half of its way, then it grows into it, at rest at both ends. */
+export function nodeMapMorph(p: number): number {
+  const t = Math.min(1, Math.max(0, (p - 0.5) / 0.5));
+  return t * t * (3 - 2 * t);
+}
+
+/** Which depth the nodes shown are: "global" (every node), "island" (one whole island), or "node" (less than an island: a node and what it links to). */
+export function nodeMapDepth(links: readonly { from: string; to: string }[], focus?: readonly string[] | null): 'global' | 'island' | 'node' {
+  if (!focus || !focus.length) return 'global';
+  const island = nodeMapIsland(links, focus[0]);
+  const shown = new Set(focus);
+  return island.length === shown.size && island.every((id) => shown.has(id)) ? 'island' : 'node';
+}
+
+/**
+ * What the nodes shown are, for a breadcrumb: the depth, a name for it (an island's from its hub, the node with the
+ * most links, and how many it holds: "Kitchen plan + 8"; a node's own title), and, a step back from a node and what
+ * it links to, its island's ids and name (null when the island is all there is to go back to, or is what is shown).
+ */
+export function nodeMapWhere(
+  nodes: readonly NodeMapNode[], links: readonly { from: string; to: string }[], focus: readonly string[] | null | undefined,
+  label?: (hub: NodeMapNode, count: number) => string,
+): { depth: 'global' | 'island' | 'node'; name: string; island: string[] | null; islandName: string } {
+  const depth = nodeMapDepth(links, focus);
+  if (depth === 'global' || !focus) return { depth: 'global', name: '', island: null, islandName: '' };
+  const by = new Map(nodes.map((node) => [node.id, node] as const));
+  const count = new Map<string, number>();
+  links.forEach((link) => { if (link.from === link.to) return; count.set(link.from, (count.get(link.from) || 0) + 1); count.set(link.to, (count.get(link.to) || 0) + 1); });
+  const named = (ids: readonly string[]) => {
+    const there = ids.filter((id) => by.has(id));
+    if (!there.length) return '';
+    const hub = there.reduce((most, id) => ((count.get(id) || 0) > (count.get(most) || 0) ? id : most), there[0]);
+    const node = by.get(hub) as NodeMapNode;
+    return there.length < 2 ? node.title : label ? label(node, there.length) : `${node.title} + ${there.length - 1}`;
+  };
+  if (depth === 'island') return { depth, name: named(focus), island: null, islandName: '' };
+  const island = nodeMapIsland(links, focus[0]).filter((id) => by.has(id));
+  const first = by.get(focus[0]);
+  const wider = island.length > focus.length && island.length < nodes.length;
+  return { depth, name: first ? first.title : '', island: wider ? island : null, islandName: wider ? named(island) : '' };
+}
+
+/** The ids of every node with a path of links to `id`, itself first: its island. A node with no link is an island of one. */
+export function nodeMapIsland(links: readonly { from: string; to: string }[], id: string): string[] {
+  const next = new Map<string, string[]>();
+  links.forEach((link) => {
+    if (link.from === link.to) return;
+    (next.get(link.from) || next.set(link.from, []).get(link.from)!).push(link.to);
+    (next.get(link.to) || next.set(link.to, []).get(link.to)!).push(link.from);
+  });
+  const seen = new Set<string>([id]);
+  const out = [id];
+  for (let at = 0; at < out.length; at += 1) (next.get(out[at]) || []).forEach((other) => { if (!seen.has(other)) { seen.add(other); out.push(other); } });
+  return out;
+}
+
+/** `id` and the ids of the nodes linked straight to it, itself first. */
+export function nodeMapNeighbours(links: readonly { from: string; to: string }[], id: string): string[] {
+  const out = [id];
+  const seen = new Set<string>(out);
+  links.forEach((link) => {
+    const other = link.from === id ? link.to : link.to === id ? link.from : null;
+    if (other !== null && !seen.has(other)) { seen.add(other); out.push(other); }
+  });
+  return out;
+}
+
+/**
+ * Every island of two nodes or more, the biggest first: its nodes' rows, and its hub (the node with the most links;
+ * of two alike, the first). For the names the map can show over its islands.
+ */
+export function nodeMapIslands(island: ArrayLike<number>, degree: ArrayLike<number>, count: number): { rows: number[]; hub: number }[] {
+  const by = new Map<number, number[]>();
+  for (let i = 0; i < count; i += 1) (by.get(island[i]) || by.set(island[i], []).get(island[i])!).push(i);
+  const out: { rows: number[]; hub: number }[] = [];
+  by.forEach((rows) => {
+    if (rows.length < 2) return;
+    let hub = rows[0];
+    rows.forEach((i) => { if (degree[i] > degree[hub]) hub = i; });
+    out.push({ rows, hub });
+  });
+  return out.sort((a, b) => b.rows.length - a.rows.length || a.rows[0] - b.rows[0]);
+}
+
 /** The zoom's limits for a map whose Fit is `fit`: 10% to 400%, widened to take Fit in. */
 export function nodeMapLimits(fit: number = 1): ZoomLimits {
   return { min: Math.min(metrics.zoom.min, fit > 0 ? fit : metrics.zoom.min), max: metrics.zoom.max };
@@ -615,10 +855,11 @@ export function nodeMapPinch(
  * (NODE_MAP.reach, 12, with a mouse; reachTouch, 22, under a finger, so a dot is a 44 target). -1 for none. `sx` and
  * `sy` are the nodes on the screen, as drawn.
  */
-export function nodeMapNearest(sx: ArrayLike<number>, sy: ArrayLike<number>, count: number, px: number, py: number, reach: number = metrics.reach): number {
+export function nodeMapNearest(sx: ArrayLike<number>, sy: ArrayLike<number>, count: number, px: number, py: number, reach: number = metrics.reach, skip?: ArrayLike<number> | null): number {
   let best = -1;
   let least = reach * reach;
   for (let i = 0; i < count; i += 1) {
+    if (skip && skip[i]) continue;
     const a = sx[i] - px;
     const b = sy[i] - py;
     const d2 = a * a + b * b;
@@ -965,9 +1206,25 @@ export function nodeMapOpenCluster(
   return { scale, x: atX - midX * scale, y: atY - midY * scale };
 }
 
-/** How wide the ball a fresh map opens from is, in px on the screen: 96 up to 144 nodes, growing with the root of their count to 160. */
-export function nodeMapBallSize(count: number): number {
-  return Math.min(metrics.unravel.ballMax, Math.max(metrics.unravel.ball, 8 * Math.sqrt(Math.max(1, count))));
+/**
+ * How wide the ball a map opens from is, in px on the screen: `share` of the stage's shorter side (a third, if you
+ * leave it out), never under 96 and never nearer the stage's edge than 16. With no stage size: 96.
+ */
+export function nodeMapBallSize(count: number, width: number = 0, height: number = 0, share: number = metrics.unravel.share): number {
+  const short = Math.min(width, height);
+  if (!(short > 0) || !(count > 0)) return metrics.unravel.ball;
+  const part = Number.isFinite(share) && share > 0 ? Math.min(1, share) : metrics.unravel.share;
+  return Math.max(Math.min(metrics.unravel.ball, short), Math.min(short - 2 * metrics.fit, short * part));
+}
+
+/**
+ * How wide a dot is drawn while it is on the ball: 0.4 of the way to its neighbour on a ball `size` across holding
+ * `count` (so a few nodes are big dots and many are small ones, and either way it reads as a ball), 32 at the most.
+ * The map never draws it under the dot's own size.
+ */
+export function nodeMapBallDot(count: number, size: number): number {
+  const apart = (size / 2) * Math.sqrt((4 * Math.PI) / Math.max(1, count));
+  return Math.min(metrics.unravel.dotMax, metrics.unravel.dot * apart);
 }
 
 /**
@@ -985,15 +1242,32 @@ export function nodeMapBall(index: number, count: number, seconds: number = 0): 
   return { x: out * Math.cos(round), y: down, z: out * Math.sin(round) };
 }
 
-/** The ball's timing, in ms: how long it sits, over how long the nodes leave it one after another, and how long each travels. */
+/**
+ * The ball: its timing in ms (how long it sits, over how long the nodes leave it one after another, how long each
+ * travels), and its look. `when`: "fresh" (if left out) plays it only for a map that places every node itself;
+ * "always" plays it each time the map is shown, saved places or not (the nodes travel to their saved places).
+ * `size`: its width as a share of the map's shorter side (a third if left out). `turn`: it turns while it sits
+ * (on if left out). `depth`: the dots at its back are smaller and paler (on if left out).
+ */
 export interface NodeMapUnravelTiming {
   hold?: number;
   stagger?: number;
   travel?: number;
+  when?: 'fresh' | 'always';
+  size?: number;
+  turn?: boolean;
+  depth?: boolean;
+}
+
+/** The ball's look in use: what is given ("always" alone is `{ when: 'always' }`), and NODE_MAP's for the rest. */
+export function nodeMapUnravelLook(given?: NodeMapUnravelTiming | boolean | 'always' | null): { when: 'fresh' | 'always'; size: number; turn: boolean; depth: boolean } {
+  const own: NodeMapUnravelTiming = given === 'always' ? { when: 'always' } : given && typeof given === 'object' ? given : {};
+  const size = typeof own.size === 'number' && Number.isFinite(own.size) && own.size > 0 ? Math.min(1, own.size) : metrics.unravel.share;
+  return { when: own.when === 'always' ? 'always' : 'fresh', size, turn: own.turn !== false, depth: own.depth !== false };
 }
 
 /** The timing in use: what is given, and NODE_MAP's for the rest (1,500, 600 and 900). */
-export function nodeMapUnravelTiming(given?: NodeMapUnravelTiming | boolean | null): Required<NodeMapUnravelTiming> {
+export function nodeMapUnravelTiming(given?: NodeMapUnravelTiming | boolean | 'always' | null): { hold: number; stagger: number; travel: number } {
   const u = metrics.unravel;
   const own = given && typeof given === 'object' ? given : {};
   const pick = (value: number | undefined, or: number) => (typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : or);
@@ -1001,7 +1275,7 @@ export function nodeMapUnravelTiming(given?: NodeMapUnravelTiming | boolean | nu
 }
 
 /** How long the ball is there before every node is in its place, in ms, from when it is first shown: 3,000 (it sits, the nodes leave in turn, the last one travels). */
-export const nodeMapUnravelMs = (timing?: NodeMapUnravelTiming | boolean | null): number => { const t = nodeMapUnravelTiming(timing); return t.hold + t.stagger + t.travel; };
+export const nodeMapUnravelMs = (timing?: NodeMapUnravelTiming | boolean | 'always' | null): number => { const t = nodeMapUnravelTiming(timing); return t.hold + t.stagger + t.travel; };
 
 /**
  * How far node `index` of `count` has come from the ball to its place, `ms` after the ball was first shown: 0 on the
@@ -1010,7 +1284,7 @@ export const nodeMapUnravelMs = (timing?: NodeMapUnravelTiming | boolean | null)
  * (900 ms). It starts and ends at rest and its speed changes without a step (the fifth-power ease, 6t⁵ − 15t⁴ + 10t³),
  * so a node neither jumps off the ball nor snaps into its place.
  */
-export function nodeMapUnravel(index: number, count: number, ms: number, timing?: NodeMapUnravelTiming | boolean | null): number {
+export function nodeMapUnravel(index: number, count: number, ms: number, timing?: NodeMapUnravelTiming | boolean | 'always' | null): number {
   const u = nodeMapUnravelTiming(timing);
   const from = u.hold + (count > 1 ? (index / (count - 1)) * u.stagger : 0);
   const t = (ms - from) / u.travel;

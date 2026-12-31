@@ -132,7 +132,7 @@ export { PHONE, isPhone, phoneSpace, pageFrame } from '../phone';
 export { PICK_LIST, pickListOrder, pickListShown } from '../pickList';
 export { pickListStops, pickListKey } from '../pickListKeys';
 export { CARD_STRIP, cardStripStep, cardStripMove, cardStripStops, cardStripControl, cardStripPinned, cardStripPage, cardStripPad } from '../cardStrip';
-export { NODE_MAP, NODE_MAP_MOTION, nodeMapLayout, nodeMapSettle, nodeMapDegrees } from '../nodeMap';
+export { NODE_MAP, NODE_MAP_MOTION, nodeMapLayout, nodeMapSettle, nodeMapDegrees, nodeMapIsland, nodeMapNeighbours, nodeMapDepth, nodeMapWhere } from '../nodeMap';
 export type { NodeMapLayout, NodeMapLayoutOptions } from '../nodeMap';
 export { floatUp, floatUpStep, FLOAT_UP } from '../floatUp';
 export type { FloatUpOptions } from '../floatUp';

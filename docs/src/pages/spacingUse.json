@@ -17,7 +17,7 @@
    ]
   },
   "4": {
-   "uses": 74,
+   "uses": 75,
    "parts": [
     "Anchor",
     "Badge",
@@ -55,7 +55,7 @@
    ]
   },
   "8": {
-   "uses": 123,
+   "uses": 124,
    "parts": [
     "Anchor",
     "Badge",

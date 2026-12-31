@@ -176,7 +176,11 @@ finger), `nodeMapLevel` (what is drawn at a zoom: dots, titles, small cards, ful
 `nodeMapOpenCluster`, `nodeMapBall` and `nodeMapUnravel` (the ball a fresh map opens from), `nodeMapDotSize`, `nodeMapApart` (which full cards have room),
 `nodeMapTitleCap`, `nodeMapTitles`, `NODE_MAP` and `NODE_MAP_MOTION`, and the props the part will take
 (`NodeMapProps`, with `nodeStyle` "auto", `clusters`, `unravel`, `sizeByLinks`, `clusterOpen`, `clusterMark`, `clusterSteps`, `fitMax`, `dragSelect`, `openOn` and `renderNode` as
-on the web).
+on the web). Round six's rules are here too: `nodeMapFitTight` and `nodeMapBounds` (Fit with 16 round what is drawn),
+`nodeMapIsland`, `nodeMapNeighbours`, `nodeMapIslands`, `nodeMapDepth` and `nodeMapWhere` (one island at a time: `focus`,
+`onFocusChange`, `focusOthers`, `islandLabels`, `focusControl`, `enter`, `enterOnZoom`), `nodeMapEase`, `nodeMapGlideMs`
+and `nodeMapGlideView` (`glide`), `nodeMapMorph`, `nodeMapBallDot` and `nodeMapUnravelLook` (the ball on every show), and
+the slider's `nodeMapSliderRange`, `nodeMapSliderAt`, `nodeMapSliderScale` and `nodeMapPercent` (`zoomSlider`, `surface`).
 
 There is no `NodeMap` component yet, on purpose. Drawing 2,000 dots that move every frame with `react-native-svg`,
 the one drawing library this package asks an app for, is too slow to ship as the same part, and the layer that is
