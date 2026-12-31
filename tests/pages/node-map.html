@@ -22,7 +22,8 @@
   // way: the whole layout in one go before the map is made, for the comparison).
   // Round two: this page keeps the map as round one's tests met it unless asked (a dot, a drift of 0.25, no
   // bodies, no ball), so each of those tests still checks what it names. ?style=auto, ?clusters=1, ?unravel=1
-  // (?hold=, ?stagger=, ?travel= give the ball's timing), ?where=middle (clusterOpen), ?apart=24 (clusterApart),
+  // (?hold=, ?stagger=, ?travel= give the ball's timing), ?where=middle (clusterOpen), ?mark=pulse or none (clusterMark), ?steps=double (clusterSteps), ?fit=1 (fitMax),
+  // ?drag=shift or drag (dragSelect; window.selected holds what onSelection gave last), ?open=arrive or second (openOn; window.openedAt holds what onOpen was told),
   // ?sizes=wide (sizeByLinks from 4 to 24 at 16 links) or big (every dot 32), ?full=1 (renderNode: a full card with a button), ?sizes=0 (sizeByLinks false: every dot 8; left out, the part's own 4 to 24),
   // ?wheelkey=1 (wheelNeedsKey), and ?defaults=1 (none of those props given: the part's own defaults).
   const r = nurvusRespawn;
@@ -38,6 +39,9 @@
   for (let i = 1; i < count; i += 1) links.push({ from: `n${i}`, to: `n${Math.floor(rnd() * Math.min(i, 40)) + Math.max(0, i - 40)}`, style: i % 4 === 3 ? 'dashed' : 'solid' });
   for (let i = 0; i < count / 3; i += 1) links.push({ from: `n${Math.floor(rnd() * count)}`, to: `n${Math.floor(rnd() * count)}`, style: 'dashed' });
   window.opened = [];
+  window.openedAt = [];
+  window.selected = [];
+  window.selections = 0;
   window.placed = 0;
   window.held = 0;
   let places;
@@ -58,7 +62,11 @@
   ['hold', 'stagger', 'travel'].forEach((name) => { if (q.get(name) !== null) timing[name] = Number(q.get(name)); });
   if (Object.keys(timing).length) asked.unravel = timing;
   if (q.get('where')) asked.clusterOpen = q.get('where');
-  if (q.get('apart') !== null) asked.clusterApart = Number(q.get('apart'));
+  if (q.get('mark')) asked.clusterMark = q.get('mark');
+  if (q.get('steps')) asked.clusterSteps = q.get('steps');
+  if (q.get('fit') !== null) asked.fitMax = Number(q.get('fit'));
+  if (q.get('drag')) asked.dragSelect = q.get('drag');
+  if (q.get('open')) asked.openOn = q.get('open');
   if (q.get('sizes') === 'wide') asked.sizeByLinks = { from: 4, to: 24, links: 16 };
   if (q.get('sizes') === 'big') asked.sizeByLinks = { from: 32, to: 32 };
   if (q.get('sizes') === '0') asked.sizeByLinks = false;
@@ -76,7 +84,8 @@
     nodes,
     links,
     places,
-    onOpen: (id) => { window.opened.push(id); },
+    onOpen: (id, at) => { window.opened.push(id); window.openedAt.push({ id, rect: at && at.rect, by: at && at.by, zoom: Number(document.querySelector('.node-map-stage').dataset.zoom), running: document.querySelector('.node-map-stage').dataset.running }); },
+    onSelection: (ids) => { window.selected = ids; window.selections += 1; },
     onPlacesChange: (all) => { window.placed = Object.keys(all).length; window.settledIn = Math.round(performance.now() - made); },
     panel: q.get('panel') ? (node, close) => r.Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 8, children: [
       r.Text({ variant: 'caption', tone: 'muted', children: node.text }),

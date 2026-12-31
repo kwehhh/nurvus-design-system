@@ -427,7 +427,8 @@ test('the wheel zooms with no steps, about the pointer; a map that needs a key s
 });
 
 test('two presses on an empty spot zoom in twice as close about it; one press does not', async ({ page, isMobile }) => {
-  const at = await quiet(page, 'defaults=1&count=12&height=480', isMobile ? undefined : 1440);
+  // fit=1: the map is at 100%, as it was before a small map went in to fill its room, so twice as close is in reach.
+  const at = await quiet(page, 'defaults=1&count=12&height=480&fit=1', isMobile ? undefined : 1440);
   const box = await page.evaluate(() => { const b = document.querySelector('.node-map-stage').getBoundingClientRect(); return [b.left, b.top]; });
   const spot = [box[0] + 12, box[1] + 12];
   const press = () => (isMobile ? page.touchscreen.tap(spot[0], spot[1]) : page.mouse.click(spot[0], spot[1]));
@@ -661,7 +662,8 @@ test('a dot sized by its links: the press reaches the whole of a big dot, its ti
   await page.setViewportSize({ width: 1440, height: 900 });
   const report = [];
   const press = async (query, away) => {
-    await page.goto(`/pages/node-map.html?defaults=1&count=12&height=600${query}`);
+    // fit=1: dots at 100%, not the small cards a map of 12 now opens as.
+    await page.goto(`/pages/node-map.html?defaults=1&count=12&height=600&fit=1${query}`);
     await page.waitForFunction(() => typeof window.read === 'function' && window.read().settled && !window.read().unravel, null, { timeout: 30_000 });
     await rest(page);
     await page.locator('.node-map-stage').focus();
@@ -748,3 +750,216 @@ for (const count of [50, 500, 2000]) {
     expect(seen.timer, 'the page\'s own code is never held up while it zooms').toBeLessThanOrEqual(BUDGET);
   });
 }
+
+// Round five (31 Dec 2026, r91): a small map fills its room, a drag is the map's, a box that selects, a pressed node
+// that comes to the middle before it opens, no edge on the card under the pointer, a body that opens a step at a time.
+const spotOf = (page, id) => page.evaluate((id) => { const s = document.querySelector('.node-map-stage'); const b = s.getBoundingClientRect(); const at = s.nodeMapSpot(id); return { x: b.left + at[0], y: b.top + at[1], sx: at[0], sy: at[1] }; }, id);
+const stageBox = (page) => page.evaluate(() => { const b = document.querySelector('.node-map-stage').getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
+
+test('a map of 3 nodes fills its room: the first view and Fit go in to 200%, small cards; fitMax 1 keeps it at 100%', async ({ page, isMobile }) => {
+  const at = await quiet(page, 'defaults=1&count=3&height=560', isMobile ? undefined : 1440);
+  expect(at.zoom).toBe(200);
+  expect(at.level, 'small cards').toBe(2);
+  const box = await stageBox(page);
+  for (const id of ['n0', 'n1', 'n2']) { const p = await spotOf(page, id); expect(p.sx).toBeGreaterThan(16); expect(p.sx).toBeLessThan(box.w - 16); expect(p.sy).toBeGreaterThan(16); expect(p.sy).toBeLessThan(box.h - 16); }
+  // Zoomed out and fitted again: the same.
+  await byKeys(page);
+  await page.keyboard.press('-');
+  await rest(page);
+  expect((await read(page)).zoom).toBeLessThan(200);
+  await page.keyboard.press('0');
+  await page.waitForFunction(() => window.read().zoom === 200 && !window.read().running);
+  // Escape at Fit is the page's: there is nothing to step out of.
+  const was = await quiet(page, 'defaults=1&count=3&height=560&fit=1', isMobile ? undefined : 1440);
+  expect(was.zoom).toBe(100);
+  // A map that fills its room anyway is as it was.
+  const big = await quiet(page, 'defaults=1&count=500&height=560', isMobile ? undefined : 1440);
+  expect(big.zoom).toBeLessThan(100);
+});
+
+test('a drag is the map\'s: it moves the map and says so to the page; with dragSelect a box selects, and the map can still be moved', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a box is drawn with a mouse; a finger always moves the map');
+  await quiet(page, 'defaults=1&count=60&height=560', 1440);
+  expect(await page.evaluate(() => document.querySelector('.node-map-stage').dataset.ownsDrag), 'the mark an app\'s own drag reads').toBe('true');
+  // The press still reaches the page (a menu that closes on a press outside it still closes): it is not swallowed.
+  await page.evaluate(() => { window.heard = 0; document.addEventListener('pointerdown', () => { window.heard += 1; }); });
+  const box = await stageBox(page);
+  const drag = async (from, to, keys = {}) => {
+    if (keys.hold) await page.keyboard.down(keys.hold);
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down({ button: keys.button || 'left' });
+    await page.mouse.move((from.x + to.x) / 2, (from.y + to.y) / 2, { steps: 4 });
+    await page.mouse.move(to.x, to.y, { steps: 4 });
+    const during = await page.evaluate(() => ({ selecting: document.querySelector('.node-map-stage').dataset.selecting, dragging: document.querySelector('.node-map-stage').dataset.dragging }));
+    await page.mouse.up({ button: keys.button || 'left' });
+    if (keys.hold) await page.keyboard.up(keys.hold);
+    await rest(page);
+    return during;
+  };
+  const corner = { x: box.x + 12, y: box.y + 12 };
+  const far = { x: box.x + box.w * 0.6, y: box.y + box.h * 0.7 };
+  let before = await spotOf(page, 'n0');
+  let during = await drag(corner, far);
+  let after = await spotOf(page, 'n0');
+  expect(during.dragging).toBe('true');
+  // (To within a px or two: the engines round the pointer differently.)
+  expect(Math.abs(after.x - before.x - (far.x - corner.x)), 'as it comes a drag moves the map').toBeLessThanOrEqual(2);
+  expect(await page.evaluate(() => window.heard)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.selections)).toBe(0);
+
+  // "shift": a plain drag moves the map; with Shift it draws a box and the map stays.
+  await quiet(page, 'defaults=1&count=60&height=560&drag=shift', 1440);
+  before = await spotOf(page, 'n0');
+  during = await drag(corner, far, { hold: 'Shift' });
+  after = await spotOf(page, 'n0');
+  expect(during.selecting).toBe('true');
+  expect(after.x).toBe(before.x);
+  const picked = await page.evaluate(() => window.selected);
+  expect(picked.length, 'the nodes in the box').toBeGreaterThan(0);
+  // Exactly those whose places are in the box.
+  const inside = await page.evaluate(([a, b]) => { const s = document.querySelector('.node-map-stage'); const r = s.getBoundingClientRect(); return Array.from({ length: 60 }, (_, i) => `n${i}`).filter((id) => { const p = s.nodeMapSpot(id); const x = p[0] + r.left; const y = p[1] + r.top; return x >= a.x && x <= b.x && y >= a.y && y <= b.y; }); }, [corner, far]);
+  expect([...picked].sort()).toEqual([...inside].sort());
+  expect((await read(page)).live, 'said to a screen reader').toBe(`${picked.length} selected`);
+  // Escape lets go of them, before it does anything else.
+  await page.locator('.node-map-stage').focus();
+  await page.keyboard.press('Escape');
+  expect(await page.evaluate(() => window.selected)).toEqual([]);
+  during = await drag(corner, far);
+  expect(during.dragging).toBe('true');
+  expect((await spotOf(page, 'n0')).x).not.toBe(before.x);
+
+  // "drag": from an empty spot it draws the box; Space held, or the middle button, moves the map.
+  await quiet(page, 'defaults=1&count=60&height=560&drag=drag', 1440);
+  before = await spotOf(page, 'n0');
+  during = await drag(corner, far);
+  expect(during.selecting).toBe('true');
+  expect((await spotOf(page, 'n0')).x).toBe(before.x);
+  expect((await page.evaluate(() => window.selected)).length).toBeGreaterThan(0);
+  // A press on an empty spot lets go.
+  await page.mouse.click(corner.x, corner.y);
+  expect(await page.evaluate(() => window.selected)).toEqual([]);
+  await drag(corner, far, { button: 'middle' });
+  after = await spotOf(page, 'n0');
+  expect(Math.abs(after.x - before.x - (far.x - corner.x)), 'the middle button moves the map').toBeLessThanOrEqual(2);
+  await page.locator('.node-map-stage').focus();
+  await drag(far, corner, { hold: 'Space' });
+  expect(Math.abs((await spotOf(page, 'n0')).x - before.x), 'Space held moves it back').toBeLessThanOrEqual(3);
+  expect(await page.evaluate(() => window.opened), 'Space opens nothing here').toEqual([]);
+});
+
+test('openOn: a pressed node opens at once with where it is drawn; "arrive" brings it to the middle, a level closer, then opens it; "second" waits for a second press', async ({ page, isMobile }) => {
+  const press = async (at) => { if (isMobile) await page.touchscreen.tap(at.x, at.y); else await page.mouse.click(at.x, at.y); };
+  // As it comes.
+  let at = await quiet(page, 'defaults=1&count=60&height=560', isMobile ? undefined : 1440);
+  test.skip(at.bodies > 0 && isMobile, 'on a phone this map opens with bodies; the node may be inside one');
+  let spot = await spotOf(page, 'n7');
+  await press(spot);
+  await frames(page, 2);
+  let told = await page.evaluate(() => window.openedAt);
+  expect(told.length).toBe(1);
+  expect(told[0].id).toBe('n7');
+  expect(told[0].by).toBe('pointer');
+  // The rect is round the node, in the window.
+  expect(Math.abs(told[0].rect.x + told[0].rect.width / 2 - spot.x)).toBeLessThanOrEqual(13);
+  expect(Math.abs(told[0].rect.y + told[0].rect.height / 2 - spot.y)).toBeLessThanOrEqual(13);
+  expect(told[0].rect.width).toBeGreaterThan(3);
+
+  // "arrive".
+  at = await quiet(page, 'defaults=1&count=60&height=560&open=arrive', isMobile ? undefined : 1440);
+  spot = await spotOf(page, 'n7');
+  await press(spot);
+  expect(await page.evaluate(() => window.opened), 'not yet: it is on its way').toEqual([]);
+  await page.waitForFunction(() => window.opened.length === 1);
+  told = await page.evaluate(() => window.openedAt);
+  const box = await stageBox(page);
+  expect(told[0].zoom, 'a level closer').toBeGreaterThan(at.zoom);
+  expect(told[0].zoom).toBeGreaterThanOrEqual(at.zoom < 50 ? 50 : 150);
+  expect(Math.abs(told[0].rect.x + told[0].rect.width / 2 - (box.x + box.w / 2)), 'opened from the middle of the map').toBeLessThanOrEqual(2);
+  expect(Math.abs(told[0].rect.y + told[0].rect.height / 2 - (box.y + box.h / 2))).toBeLessThanOrEqual(2);
+  // Enter does the same.
+  await rest(page);
+  await byKeys(page);
+  await page.keyboard.press('ArrowRight');
+  await rest(page);
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.opened.length === 2);
+  expect((await page.evaluate(() => window.openedAt))[1].by).toBe('key');
+  // Less motion asked for: at once.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await quiet(page, 'defaults=1&count=60&height=560&open=arrive', isMobile ? undefined : 1440);
+  await press(await spotOf(page, 'n7'));
+  await frames(page, 3);
+  expect(await page.evaluate(() => window.opened)).toEqual(['n7']);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+
+  // "second".
+  await quiet(page, 'defaults=1&count=60&height=560&open=second', isMobile ? undefined : 1440);
+  await press(await spotOf(page, 'n7'));
+  await rest(page);
+  await frames(page, 2);
+  expect(await page.evaluate(() => window.opened), 'the first press only brings it closer').toEqual([]);
+  await press(await spotOf(page, 'n7'));
+  await frames(page, 2);
+  expect(await page.evaluate(() => window.opened)).toEqual(['n7']);
+});
+
+test('a full card under the pointer has no edge of its own; the keyboard\'s ring marks the active card', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a finger does not hover');
+  await quiet(page, 'defaults=1&count=12&height=560&full=1', 1440);
+  await byKeys(page);
+  for (let i = 0; i < 8 && (await read(page)).level < 3; i += 1) { await page.keyboard.press('+'); await rest(page); }
+  expect((await read(page)).level).toBe(3);
+  await page.evaluate(() => document.activeElement.blur());
+  await page.waitForFunction(() => document.querySelectorAll('.node-map-card').length > 1);
+  const looks = () => page.evaluate(() => [...document.querySelectorAll('.node-map-card')].map((c) => { const s = getComputedStyle(c); const r = c.getBoundingClientRect(); return { active: c.dataset.active === 'true', border: s.borderTopColor, shadow: s.boxShadow, outline: s.outlineStyle, x: r.left + r.width / 2, y: r.top + 12 }; }));
+  let cards = await looks();
+  const idle = cards.find((c) => !c.active);
+  await page.mouse.move(idle.x, idle.y, { steps: 4 });
+  await frames(page, 3);
+  cards = await looks();
+  const over = cards.find((c) => c.active);
+  expect(over, 'the card under the pointer is the active one').toBeTruthy();
+  expect(over.border, 'its edge is every card\'s').toBe(cards.find((c) => !c.active).border);
+  expect(over.shadow).toBe('none');
+  expect(over.outline).toBe('none');
+  // By keys: the ring.
+  await page.mouse.move(2, 2);
+  await byKeys(page);
+  await page.keyboard.press('ArrowRight');
+  await rest(page);
+  cards = await looks();
+  expect(cards.find((c) => c.active).outline).toBe('solid');
+});
+
+test('2,000 nodes: a body opens a step at a time with clusterSteps "double"; a box across the map and a node that arrives never hold the page', async ({ page, isMobile }, info) => {
+  await quiet(page, 'defaults=1&count=2000&height=700&steps=double&mark=pulse&drag=drag&open=arrive', isMobile ? undefined : 1440, 900);
+  let now = await byKeys(page);
+  for (let i = 0; i < 60 && now.together < 2; i += 1) { await page.keyboard.press(i % 2 ? 'ArrowDown' : 'ArrowRight'); await rest(page); now = await read(page); }
+  expect(now.together).toBeGreaterThan(1);
+  const watch = await watchFrames(page);
+  await page.keyboard.press('Enter');
+  await page.waitForFunction((z) => window.read().zoom > z && !window.read().running, now.zoom);
+  const opened = await read(page);
+  expect(opened.zoom / now.zoom, `from ${now.zoom}% to ${opened.zoom}%`).toBeLessThan(2.05);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction((z) => window.read().zoom === z && !window.read().running, now.zoom);
+  let boxed = 'no box (a finger moves the map)';
+  if (!isMobile) {
+    const box = await stageBox(page);
+    await page.mouse.move(box.x + 4, box.y + 4);
+    await page.mouse.down();
+    for (let i = 1; i <= 24; i += 1) await page.mouse.move(box.x + 4 + (box.w - 8) * i / 24, box.y + 4 + (box.h - 60) * i / 24);
+    await page.mouse.up();
+    boxed = `a box over the map selected ${(await page.evaluate(() => window.selected)).length}`;
+    await page.mouse.click(box.x + 4, box.y + 4);
+  }
+  // A node that is by itself arrives and opens.
+  await page.evaluate(() => document.activeElement.blur());
+  await byKeys(page);
+  for (let i = 0; i < 80 && (await read(page)).together !== 1; i += 1) { await page.keyboard.press(i % 2 ? 'ArrowUp' : 'ArrowLeft'); await rest(page); }
+  const alone = (await read(page)).together === 1;
+  if (alone) { await page.keyboard.press('Enter'); await page.waitForFunction(() => window.opened.length === 1); await rest(page); }
+  const seen = await watch();
+  note(info, 'measured', `2,000: a body of ${now.together} at ${now.zoom}% opened one step to ${opened.zoom}% and back; ${boxed}; ${alone ? `a node arrived and opened at ${(await page.evaluate(() => window.openedAt))[0].zoom}%` : 'no node by itself was reached'}: longest frame ${seen.frame} ms, timer ${seen.timer} ms over ${seen.frames} frames`);
+  expect(seen.timer, 'the page\'s own code is never held up').toBeLessThanOrEqual(BUDGET);
+});

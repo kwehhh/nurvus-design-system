@@ -78,6 +78,12 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   ring whole; Delete hands the focus to the card in its place; an arrow only at an end with more (none under a
   finger); 200 cards walked end to end with the page's own code never held up over 50 ms. Its twin, the list showing
   what passes its edge, makes the page 3,000 px wider than the window.
+- `stress/node-map.spec.mjs`, round five: 3 nodes open at 200% as small cards (100% with `?fit=1`); a drag moves the
+  map, the page still hears the press, and the stage carries `data-owns-drag`; `?drag=shift` and `?drag=drag` draw a
+  box that selects exactly the nodes in it, Escape or a press on an empty spot lets go, Space or the middle button
+  moves the map; `?open=arrive` opens a node only once it is in the middle, a level closer, with its rect, and at once
+  with less motion; `?open=second` waits for a second press; a full card under the pointer has no edge of its own;
+  at 2,000 nodes a body opens a step at a time (`?steps=double`) and a box and an arrival never hold the page.
 - `stress/node-map.spec.mjs`, round four: Enter on a body of 500 nodes opens it where it was (its lead within 40 of
   where the body stood), under twice as close, the keys on its lead node, which is read out; Escape goes back to the
   view it was opened from; a press does the same; `?where=middle` brings it to the middle; with less motion it lands

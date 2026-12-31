@@ -4,7 +4,7 @@
 // be typed, and so the native part, when it comes, changes nothing in the app.
 import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
-import type { NodeMapDotSizes, NodeMapLink, NodeMapNode, NodeMapPlaces, NodeMapUnravelTiming } from './shared/nodeMap';
+import type { NodeMapDotSizes, NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces, NodeMapUnravelTiming } from './shared/nodeMap';
 
 /** How a node is drawn: by the zoom ("auto": dots, dots with titles, small cards, the app's full cards), or always a dot or a small card. */
 export type NodeMapNodeStyle = 'auto' | 'dot' | 'card';
@@ -24,10 +24,22 @@ export interface NodeMapProps {
   clusters?: boolean;
   /** What a screen reader hears for a body of several nodes. */
   clusterLabel?: (count: number) => string;
-  /** How far apart, in px, the two nearest nodes of a pressed body are once it has opened, at least. 16 if you leave it out. */
-  clusterApart?: number;
   /** Where a pressed body opens: "place" (the default), the map zooms about the body where it is, so its nodes come apart under the pointer and what is round them stays where it was; "middle", its nodes are brought to the middle of the map. */
   clusterOpen?: 'place' | 'middle';
+  /** How the nodes of a body just opened are marked, so the eye finds them: "wash" (the default), the hover wash for 1.6 s; "pulse", a ring in the accent that grows and fades over 0.6 s; "none". */
+  clusterMark?: 'wash' | 'pulse' | 'none';
+  /** A pressed body comes apart whole in one press ("whole", the default) or one step at a time, about twice the zoom a press, to the smaller bodies inside it ("double"). */
+  clusterSteps?: 'whole' | 'double';
+  /** The closest Fit and the first view go: 2 (200%) if you leave it out, so a map of a few nodes fills its room as small cards. 1 keeps it at 100% at the most. */
+  fitMax?: number;
+  /** What a drag with a mouse does beside moving the map. Left out, nothing: a drag moves the map. "shift": a drag with Shift held draws a box, and the nodes in it are selected. "drag": a drag from an empty spot draws the box, and the map is moved with Space held, the middle button, a drag that starts on a node, or two fingers. A finger always moves the map. */
+  dragSelect?: false | 'shift' | 'drag';
+  /** Called with the ids of the nodes a box has selected, each time that changes, and with none when a press on an empty spot or Escape lets go of them. */
+  onSelection?: (ids: string[]) => void;
+  /** What a screen reader hears when the selection changes: `(count) => \`${count} notes selected\``. "3 selected" if you leave it out. */
+  selectedLabel?: (count: number) => string;
+  /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
+  openOn?: 'press' | 'arrive' | 'second';
   /** A map that places its own nodes opens from a ball of them, once. On if you leave it out; an object gives its timing in ms. */
   unravel?: boolean | NodeMapUnravelTiming;
   /** A dot grows with how many links its node has: 4 to 24 at 16 links, by the root. On if you leave it out; an object gives the sizes; false makes every dot 8. */
@@ -38,8 +50,8 @@ export interface NodeMapProps {
   places?: NodeMapPlaces;
   /** Called with every node's place once new nodes have settled. */
   onPlacesChange?: (places: NodeMapPlaces) => void;
-  /** Called with a node's id when it is pressed. With `panel`, the press opens the Panel instead. */
-  onOpen?: (id: string) => void;
+  /** Called with a node's id when it is opened, and with where it is drawn then: `rect` (in the window, as getBoundingClientRect gives: its full card, its small card, or the square round its dot) and `by` ("pointer" or "key"), so a window can grow out of the node. */
+  onOpen?: (id: string, at: NodeMapOpening) => void;
   /** What a pressed node's small Panel holds, under the node's title. */
   panel?: (node: NodeMapNode, close: () => void) => ReactNode;
   /** What is drawn when there are no nodes: the app's EmptyState. */

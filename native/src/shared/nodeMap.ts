@@ -85,6 +85,10 @@ export const NODE_MAP = {
   clusterOpenMs: metrics.clusters.openMs,
   clusterFit: metrics.clusters.fit,
   clusterApart: metrics.clusters.apart,
+  clusterPulseMs: metrics.clusters.pulseMs,
+  clusterPulse: metrics.clusters.pulse,
+  fitMax: metrics.zoom.fitMax,
+  openMs: metrics.zoom.openMs,
   clusterMarkMs: metrics.clusters.markMs,
   wheelEase: metrics.zoom.wheelEase,
   zoomDouble: metrics.zoom.double,
@@ -145,6 +149,11 @@ export interface NodeMapLink {
 }
 
 /** A place on the map, in its own measure: px at 100%, the middle of a fresh map at 0, 0. */
+/** Where a node is drawn in the window when it is opened: what a DOMRect holds, so a window can grow out of it. */
+export interface NodeMapRect { x: number; y: number; width: number; height: number }
+/** What `onOpen` is told beside the id: where the node is drawn (in the window, as getBoundingClientRect gives), and whether a press or a key opened it. */
+export interface NodeMapOpening { rect: NodeMapRect; by: 'pointer' | 'key' }
+
 export interface NodeMapPlace { x: number; y: number }
 /** Places by node id: what `places` takes and `onPlacesChange` gives. */
 export type NodeMapPlaces = Record<string, NodeMapPlace>;
@@ -265,6 +274,14 @@ export function nodeMapLayout(nodes: readonly { id: string }[], links: readonly 
     degree[from[l]] += 1;
     degree[to[l]] += 1;
   }
+
+  // Which island each node is on: nodes with a path of links between them are one island.
+  const island = new Int32Array(n);
+  for (let i = 0; i < n; i += 1) island[i] = i;
+  const root = (i: number): number => { let r = i; while (island[r] !== r) r = island[r]; while (island[i] !== r) { const up = island[i]; island[i] = r; i = up; } return r; };
+  for (let l = 0; l < count; l += 1) { const a = root(from[l]); const b = root(to[l]); if (a !== b) island[a < b ? b : a] = a < b ? a : b; }
+  for (let i = 0; i < n; i += 1) island[i] = root(i);
+  const islands = metrics.layout.islands;
 
   // The sums are done in a measure where across is squeezed by `aspect` (u = x / aspect), so a plain round layout
   // comes out wider than tall: a title is wider than tall, and nodes side by side need more room than nodes stacked.
@@ -422,7 +439,8 @@ export function nodeMapLayout(nodes: readonly { id: string }[], links: readonly 
               }
               // k² / d apart, at the strength metrics.json gives (layout.repel), fading to nothing at the reach, so a
               // node leaving a square is not let go with a jolt.
-              const push = (kk / d2) * (1 - d2 / reach2) * repel;
+              // Nodes of two islands push each other harder (layout.islands), so groups with no link between them stand apart.
+              const push = (kk / d2) * (1 - d2 / reach2) * repel * (island[i] === island[j] ? 1 : islands);
               fu += a * push;
               fv += b * push;
               du[j] -= a * push;
@@ -520,11 +538,11 @@ export function nodeMapRoom(card: boolean = false): { left: number; right: numbe
 
 /**
  * The view that shows every node: as close as fits the stage with `pad` round the nodes and the room each takes
- * (`room`), never closer than 100%, in the middle. No nodes: 100% with 0, 0 in the middle.
+ * (`room`), never closer than `most` (NODE_MAP.fitMax, 200%), in the middle. No nodes: 100% with 0, 0 in the middle.
  */
 export function nodeMapFit(
   x: ArrayLike<number>, y: ArrayLike<number>, count: number, width: number, height: number,
-  pad: number = nodeMapPad(width), room: { left: number; right: number; top: number; bottom: number } = nodeMapRoom(),
+  pad: number = nodeMapPad(width), room: { left: number; right: number; top: number; bottom: number } = nodeMapRoom(), most: number = metrics.zoom.fitMax,
 ): NodeMapView {
   if (!(count > 0) || !(width > 0) || !(height > 0)) return { scale: 1, x: width / 2 || 0, y: height / 2 || 0 };
   let minX = Infinity; let minY = Infinity; let maxX = -Infinity; let maxY = -Infinity;
@@ -539,12 +557,27 @@ export function nodeMapFit(
   const spanX = maxX - minX;
   const spanY = maxY - minY;
   // Fit is always in reach: a map too big for 10% is still shown whole.
-  const scale = Math.min(1, spanX > 0 ? w / spanX : 1, spanY > 0 ? h / spanY : 1);
+  const top = most > 0 && Number.isFinite(most) ? most : metrics.zoom.fitMax;
+  const scale = Math.min(top, spanX > 0 ? w / spanX : top, spanY > 0 ? h / spanY : top);
   return {
     scale,
     x: pad + room.left + (w - spanX * scale) / 2 - minX * scale,
     y: pad + room.top + (h - spanY * scale) / 2 - minY * scale,
   };
+}
+
+/**
+ * Fit for a map drawn as `style`: "dot" and "card" keep the room of their look; "auto" takes a dot's room, and a
+ * small card's when that brings the map close enough to be drawn as small cards (NODE_MAP.levelCards), so the cards at
+ * the edge are not cut.
+ */
+export function nodeMapFitFor(
+  x: ArrayLike<number>, y: ArrayLike<number>, count: number, width: number, height: number, style: 'auto' | 'dot' | 'card' = 'auto', most: number = metrics.zoom.fitMax,
+): NodeMapView {
+  const pad = nodeMapPad(width);
+  const first = nodeMapFit(x, y, count, width, height, pad, nodeMapRoom(style === 'card'), most);
+  if (style !== 'auto' || first.scale < metrics.levels.cards) return first;
+  return nodeMapFit(x, y, count, width, height, pad, nodeMapRoom(true), most);
 }
 
 /** The zoom's limits for a map whose Fit is `fit`: 10% to 400%, widened to take Fit in. */
@@ -873,13 +906,15 @@ export const nodeMapClusterCount = (size: number): string => (size > 999 ? '999+
  * their own (the first grid, from `step`, the one in use, on which no two of them share a square, and that grid in
  * use: nodeMapClusterStep), and that the two nearest are `apart` (NODE_MAP.clusterApart, 16) from each other on the
  * screen, which stops short of the full cards; but no further than shows them all with NODE_MAP.clusterFit (48) round
- * them, so a body of many opens to its smaller bodies and a second press goes deeper. Never further out than now,
- * and never past the limits (nodes on one spot stay one body).
+ * them. So a body comes apart whole in one press, however many it holds. `steps` "double" opens it one grid at a time
+ * instead: about twice the zoom, to the smaller bodies inside it, and a press on one of those goes on. Never further
+ * out than now, and never past the limits (nodes on one spot stay one body).
  */
 export function nodeMapOpenCluster(
   x: ArrayLike<number>, y: ArrayLike<number>, rows: readonly number[], view: NodeMapView, width: number, height: number, limits: ZoomLimits = NODE_MAP_LIMITS,
-  step: number = nodeMapClusterStep(view.scale), apart: number = metrics.clusters.apart, about: 'place' | 'middle' = 'place',
+  step: number = nodeMapClusterStep(view.scale), about: 'place' | 'middle' = 'place', steps: 'whole' | 'double' = 'whole',
 ): NodeMapView {
+  const apart = metrics.clusters.apart;
   if (!rows.length) return view;
   let minX = Infinity; let minY = Infinity; let maxX = -Infinity; let maxY = -Infinity;
   rows.forEach((i) => {
@@ -891,7 +926,7 @@ export function nodeMapOpenCluster(
   // The first grid on which every one of them has a square to itself, and the zoom at which the map uses that grid.
   const last = Math.ceil(Math.log2(limits.max)) + 1;
   let split = step + 1;
-  for (; split < last; split += 1) {
+  for (; steps === 'whole' && split < last; split += 1) {
     const cell = nodeMapClusterCell(split);
     const seen = new Set<number>();
     let shared = false;
@@ -913,7 +948,8 @@ export function nodeMapOpenCluster(
     }
   }
   const short = metrics.levels.full * (1 - metrics.levels.slack) * 0.99;
-  const clear = apart > 0 && nearest > 0.001 && Number.isFinite(nearest) ? Math.min(apart / nearest, short) : 0;
+  // One grid at a time ("double"): the zoom at which the next grid is in use and no closer, whatever is still together.
+  const clear = steps === 'whole' && apart > 0 && nearest > 0.001 && Number.isFinite(nearest) ? Math.min(apart / nearest, short) : 0;
   // All of them on the stage, with room round them.
   const whole = Math.min(Math.max(1, width - 2 * metrics.clusters.fit) / Math.max(maxX - minX, 0.001), Math.max(1, height - 2 * metrics.clusters.fit) / Math.max(maxY - minY, 0.001));
   const scale = Math.min(limits.max, Math.max(limits.min, view.scale, Math.min(whole, Math.max(alone, clear))));

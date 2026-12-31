@@ -13,12 +13,12 @@
 // which, and puts them in their places). Nodes too near each other to tell apart at a zoom are one body with their
 // count (nodeMapClusters).
 import {
-  NODE_MAP, nodeMapLayout, nodeMapApart, nodeMapSwell, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapPad, nodeMapRoom, nodeMapLimits, nodeMapZoomAt,
+  NODE_MAP, nodeMapLayout, nodeMapApart, nodeMapSwell, nodeMapPush, nodeMapFollow, nodeMapFitFor, nodeMapLimits, nodeMapZoomAt,
   nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapLevel, nodeMapStepOut,
   nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapDotSize, nodeMapBall,
   nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming,
 } from './nodeMap';
-import type { NodeMapBox, NodeMapClusters, NodeMapDotSizes, NodeMapLayout, NodeMapUnravelTiming, NodeMapLink, NodeMapNode, NodeMapPlaces, NodeMapView } from './nodeMap';
+import type { NodeMapRect, NodeMapBox, NodeMapClusters, NodeMapDotSizes, NodeMapLayout, NodeMapUnravelTiming, NodeMapLink, NodeMapNode, NodeMapPlaces, NodeMapView } from './nodeMap';
 import { easeOut, pinchOf, wheelScale } from './imageViewer';
 import { THEME_CHANGE_EVENT } from './theme';
 
@@ -43,10 +43,20 @@ export interface NodeMapStageProps {
   pointer: number;
   /** Nodes too near each other to tell apart are one body with their count. On if left out. */
   clusters?: boolean;
-  /** How far apart, in px, the two nearest nodes of a pressed body are once it has opened, at least. 16 if left out. */
-  clusterApart?: number;
   /** A pressed body opens where it is ("place", if left out) or is brought to the middle of the map ("middle"). */
   clusterOpen?: 'place' | 'middle';
+  /** How the nodes of a body just opened are marked: "wash" (if left out), "pulse" (a ring that grows and fades), "none". */
+  clusterMark?: 'wash' | 'pulse' | 'none';
+  /** A pressed body comes apart whole ("whole", if left out) or one grid at a time, about twice the zoom a press ("double"). */
+  clusterSteps?: 'whole' | 'double';
+  /** The closest Fit and the first view go on a map of a few nodes. NODE_MAP.fitMax (2) if left out. */
+  fitMax?: number;
+  /** What a drag with a mouse does beside moving the map: false (if left out) nothing; "shift": with Shift held it draws a box that selects; "drag": on an empty spot it draws the box, and Space held, the middle button or a drag from a node moves the map. */
+  dragSelect?: false | 'shift' | 'drag';
+  /** A pressed node opens at once ("press", if left out); or the map first brings it to the middle, one level closer, and opens it when it is there ("arrive"); or the first press only does that and a second opens it ("second"). */
+  openOn?: 'press' | 'arrive' | 'second';
+  /** The nodes a box has selected (their ids), each time it changes; none: an empty list. */
+  onSelect?: (ids: string[]) => void;
   /** A map that places its own nodes opens from a ball. On if left out; an object gives its timing. */
   unravel?: boolean | NodeMapUnravelTiming;
   /** A dot grows with its links, 4 to 24 at 16 links, if left out or true; the sizes to use; false: every dot is 8. */
@@ -62,7 +72,7 @@ export interface NodeMapStageProps {
   /** The node whose Panel is open: the drift holds while it is, and the anchor stays on it. */
   held?: string | null;
   /** A node was pressed (its id), or a spot with no node (null): with the pointer, or with Enter on the focused node. */
-  onPress?: (id: string | null, by: 'pointer' | 'key') => void;
+  onPress?: (id: string | null, by: 'pointer' | 'key', rect?: NodeMapRect) => void;
   /** The keyboard moved to a node (for the live line), or left the map (null). `together`: how many nodes the body it is in holds (1: itself). */
   onFocusNode?: (node: NodeMapNode | null, together: number) => void;
   /** Settling has passed NODE_MAP.loaderAfter (true), or is over (false). */
@@ -189,6 +199,14 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   let marked: number[] = [];
   let markUntil = 0;
   let openedFrom: { from: NodeMapView; to: NodeMapView } | null = null;
+  let markAs: 'wash' | 'pulse' = 'wash';
+  // A box drawn to select (dragSelect), what it has selected, and the Space key held to move the map instead.
+  let band: { x0: number; y0: number; x1: number; y1: number } | null = null;
+  let picked = new Set<number>();
+  let spaceHeld = false;
+  // openOn: the node on its way to the middle that opens when it is there, and the node a first press chose.
+  let arriving: { i: number; by: 'pointer' | 'key' } | null = null;
+  let chosen = -1;
   let radMost = NODE_MAP.dot / 2;
   let opening: '' | 'ball' | 'open' = '';
   let openMs = 0;
@@ -201,10 +219,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   const still = reducedQuery();
   const reduced = () => !!still && still.matches;
 
-  const card = () => props.nodeStyle === 'card';
   const tall = () => width > 0 && height > width;
   const limits = () => nodeMapLimits(fitScale);
-  const fitView = (): NodeMapView => nodeMapFit(layout.x, layout.y, n, width, height, nodeMapPad(width), nodeMapRoom(card()));
+  const fitView = (): NodeMapView => nodeMapFitFor(layout.x, layout.y, n, width, height, props.nodeStyle, props.fitMax);
   const drifting = () => props.drift > 0 && !props.paused && !props.held && !reduced() && !document.hidden && onScreen && layout.done && fullMix < 1;
   const say = (name: string, value: string) => { if (stage.getAttribute(name) !== value) stage.setAttribute(name, value); };
   /** How many nodes the body node `i` is in holds: 1 when it is by itself. */
@@ -312,6 +329,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (made) for (let i = 0; i < n; i += 1) if (!(placesChanged && props.places && props.places[layout.ids[i]])) known[layout.ids[i]] = { x: layout.x[i], y: layout.y[i] };
       givenPlaces = props.places;
       made = sig;
+      picked = new Set();
+      arriving = null;
+      chosen = -1;
       // A map taller than it is wide (a phone held upright) stands its nodes as far apart across as down, so it uses the
       // height it has. Only a map that places every node itself: saved places keep the shape they were saved in.
       layout = nodeMapLayout(props.nodes, props.links, { places: known, seed: props.seed, aspect: tall() && !Object.keys(known).length ? NODE_MAP.aspectTall : undefined });
@@ -500,6 +520,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const active = i === focus;
       if (el.hasAttribute('inert') === active) el.toggleAttribute('inert', !active);
       if ((el.dataset.active === 'true') !== active) el.dataset.active = String(active);
+      if ((el.dataset.selected === 'true') !== picked.has(i)) { if (picked.has(i)) el.dataset.selected = 'true'; else delete el.dataset.selected; }
       if (measure) {
         const had = domSize.get(i);
         const w = el.offsetWidth; const h = el.offsetHeight;
@@ -651,14 +672,19 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const left = markUntil - now();
       if (left <= 0) { marked = []; titlesDirty = true; }
       else {
-        ctx.globalAlpha = reduced() ? 1 : Math.min(1, (2 * left) / NODE_MAP.clusterMarkMs);
+        // "pulse": a ring that grows NODE_MAP.clusterPulse and fades over NODE_MAP.clusterPulseMs (with less motion asked for, a ring that is there, then gone).
+        const gone = markAs === 'pulse' ? 1 - left / NODE_MAP.clusterPulseMs : 0;
+        ctx.globalAlpha = reduced() ? 1 : markAs === 'pulse' ? Math.max(0, 1 - gone) : Math.min(1, (2 * left) / NODE_MAP.clusterMarkMs);
         ctx.fillStyle = colors.hover;
+        ctx.strokeStyle = colors.accent;
+        ctx.lineWidth = NODE_MAP.ring;
         marked.forEach((i) => {
           if (i >= n || asFull(i) || (asCard(i) && cardMix > 0.5)) return;
           const size = together(i);
+          const r = Math.max(NODE_MAP.hover / 2, (size > 1 ? nodeMapClusterSize(size) / 2 : rad[i]) + NODE_MAP.ringOut + NODE_MAP.ring);
           ctx.beginPath();
-          ctx.arc(sx[i], sy[i], Math.max(NODE_MAP.hover / 2, (size > 1 ? nodeMapClusterSize(size) / 2 : rad[i]) + NODE_MAP.ringOut + NODE_MAP.ring), 0, TAU);
-          ctx.fill();
+          ctx.arc(sx[i], sy[i], markAs === 'pulse' ? r + (reduced() ? 0 : NODE_MAP.clusterPulse * gone) : r, 0, TAU);
+          if (markAs === 'pulse') ctx.stroke(); else ctx.fill();
         });
         ctx.globalAlpha = 1;
       }
@@ -812,7 +838,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       ctx.globalAlpha = alpha;
       ctx.beginPath();
       rounded(left + 0.5, top + 0.5, w - 1, cardTall - 1, NODE_MAP.cardRadius);
-      ctx.fillStyle = i === hover || i === pressed || (marked.length > 0 && marked.includes(i)) ? colors.hover : colors.surface;
+      ctx.fillStyle = i === hover || i === pressed || (markAs === 'wash' && marked.length > 0 && marked.includes(i)) ? colors.hover : colors.surface;
       ctx.fill();
       if (node.color) {
         ctx.fillStyle = 'transparent';
@@ -851,6 +877,45 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       ringed = true;
     }
     if (ringed) { ctx.lineWidth = NODE_MAP.ring; ctx.strokeStyle = colors.text; ctx.stroke(); }
+    // What a box has selected: each node in a tint of the accent with a hairline of it round (a full card has its own, in the page).
+    if (picked.size) {
+      ctx.fillStyle = colors.accent;
+      ctx.strokeStyle = colors.accent;
+      ctx.lineWidth = NODE_MAP.lineWidth;
+      const done = new Set<number>();
+      // One path for them all, filled and stroked once: a box over 2,000 nodes is then two calls, not 4,000.
+      ctx.beginPath();
+      picked.forEach((i) => {
+        if (i >= n || !on(i) || (dom[i] && fullMix > 0.5)) return;
+        const size = together(i);
+        const key = size > 1 && bodies ? -1 - bodies.of[i] : i;
+        if (done.has(key)) return;
+        done.add(key);
+        if (size === 1 && asCard(i) && cardMix > 0.5) {
+          const [left, top, w] = cardBox(i);
+          rounded(left - NODE_MAP.ringOut + 0.5, top - NODE_MAP.ringOut + 0.5, w + 2 * NODE_MAP.ringOut - 1, cardTall + 2 * NODE_MAP.ringOut - 1, NODE_MAP.cardRadius + NODE_MAP.ringOut);
+        } else {
+          const r = Math.max(NODE_MAP.hover / 2, (size > 1 ? nodeMapClusterSize(size) / 2 : rad[i]) + NODE_MAP.ringOut + NODE_MAP.ring);
+          ctx.moveTo(sx[i] + r, sy[i]);
+          ctx.arc(sx[i], sy[i], r, 0, TAU);
+        }
+      });
+      ctx.globalAlpha = NODE_MAP.tint;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.stroke();
+    }
+    if (band) {
+      const left = Math.min(band.x0, band.x1); const top = Math.min(band.y0, band.y1);
+      ctx.fillStyle = colors.accent;
+      ctx.strokeStyle = colors.accent;
+      ctx.lineWidth = NODE_MAP.lineWidth;
+      // Half the tint: the names under the box stay easy to read while it is drawn.
+      ctx.globalAlpha = NODE_MAP.tint / 2;
+      ctx.fillRect(left, top, Math.abs(band.x1 - band.x0), Math.abs(band.y1 - band.y0));
+      ctx.globalAlpha = 1;
+      ctx.strokeRect(Math.round(left) + 0.5, Math.round(top) + 0.5, Math.round(Math.abs(band.x1 - band.x0)), Math.round(Math.abs(band.y1 - band.y0)));
+    }
     // The keyboard's ring: 2 wide, 2 out, in the accent. A full card has its own, in the page.
     if (focusShown && focus >= 0 && focus < n && !(dom[focus] && fullMix > 0.5)) {
       const node = props.nodes[focus];
@@ -1000,6 +1065,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const marking = marked.length > 0;
     if (marking) dirty = true;
     if (dirty) draw();
+    // openOn "arrive": the node has come to the middle (the picture above has it there), so it opens now.
+    if (arriving && !tween) { const a = arriving; arriving = null; if (a.i < n) fire(a.i, a.by, true); }
     const more = marking || (!layout.done && width > 0) || between !== 0 || !!tween || !!zoomTo || moving || pushed || fading || bodyK < 1 || !!opening;
     say('data-running', String(more));
     if (more) frame = requestAnimationFrame(tick); else last = 0;
@@ -1014,6 +1081,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   }
 
   function moved(to: NodeMapView, eased = false, ms: number = NODE_MAP.easeMs): void {
+    arriving = null;
     fitted = false;
     zoomTo = null;
     if (eased && !reduced()) tween = { from: view, to, at: now(), ms };
@@ -1061,12 +1129,14 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const rows: number[] = [];
     for (let r = 0; r < n; r += 1) if (bodies.of[r] === b) rows.push(r);
     const from = tween ? tween.to : view;
-    const to = nodeMapOpenCluster(layout.x, layout.y, rows, from, width, height, limits(), step, typeof props.clusterApart === 'number' ? props.clusterApart : NODE_MAP.clusterApart, props.clusterOpen === 'middle' ? 'middle' : 'place');
+    const to = nodeMapOpenCluster(layout.x, layout.y, rows, from, width, height, limits(), step, props.clusterOpen === 'middle' ? 'middle' : 'place', props.clusterSteps === 'double' ? 'double' : 'whole');
     const lead = bodies.lead[b];
     moved(to, true, NODE_MAP.clusterOpenMs);
     openedFrom = { from, to };
-    marked = rows;
-    markUntil = now() + NODE_MAP.clusterMarkMs;
+    markAs = props.clusterMark === 'pulse' ? 'pulse' : 'wash';
+    marked = props.clusterMark === 'none' ? [] : rows;
+    // The pulse begins when the body has come apart.
+    markUntil = now() + (markAs === 'pulse' ? NODE_MAP.clusterOpenMs + NODE_MAP.clusterPulseMs : NODE_MAP.clusterMarkMs);
     focus = lead;
     focusShown = keys;
     dirty = true;
@@ -1080,10 +1150,73 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     wake();
   }
 
+  /**
+   * Where node `i` is drawn in the window now: its full card, its small card, or the square round its dot. `ahead`
+   * (a node the map has just come to) gives the small card it is turning into, while that is still fading in.
+   */
+  function rectOf(i: number, ahead = false): NodeMapRect {
+    const box = stage.getBoundingClientRect();
+    if (layer && dom[i] && fullMix > 0.5) {
+      const cards = layer.children;
+      for (let c = 0; c < cards.length; c += 1) {
+        const el = cards[c] as HTMLElement;
+        if (el.dataset.node === layout.ids[i]) { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, width: r.width, height: r.height }; }
+      }
+    }
+    if (together(i) === 1 && ((asCard(i) && cardMix > 0.5) || (ahead && level >= 2 && props.nodeStyle !== 'dot'))) { const [left, top, w, h] = cardBox(i); return { x: box.left + left, y: box.top + top, width: w, height: h }; }
+    const r = rad[i] || NODE_MAP.dot / 2;
+    return { x: box.left + sx[i] - r, y: box.top + sy[i] - r, width: 2 * r, height: 2 * r };
+  }
+  /** Node `i` is opened: the app is told, with where it is drawn. */
+  function fire(i: number, by: 'pointer' | 'key', ahead = false): void {
+    props.onPress?.(layout.ids[i], by, rectOf(i, ahead));
+  }
+  /**
+   * openOn "arrive" and "second": node `i` is brought to the middle of the map, one level closer (dots to titles,
+   * titles to small cards, small cards to the app's full cards when it has them), over NODE_MAP.openMs. With `by` it
+   * opens when it is there; at once when it is there already, or less motion is asked for.
+   */
+  function approach(i: number, by: 'pointer' | 'key' | null): void {
+    const from = tween ? tween.to : view;
+    const next = from.scale < NODE_MAP.levelTitles ? NODE_MAP.levelTitles : from.scale < NODE_MAP.levelCards ? NODE_MAP.levelCards : props.full && from.scale < NODE_MAP.levelFull ? NODE_MAP.levelFull : 0;
+    const scale = Math.min(limits().max, Math.max(from.scale, next * 1.02));
+    const to = { scale, x: width / 2 - layout.x[i] * scale, y: height / 2 - layout.y[i] * scale };
+    focus = i;
+    dirty = true;
+    titlesDirty = true;
+    const there = Math.abs(to.scale - from.scale) < 0.0005 && Math.abs(to.x - from.x) < 0.5 && Math.abs(to.y - from.y) < 0.5;
+    if (there) { if (by) fire(i, by); wake(); return; }
+    moved(to, true, NODE_MAP.openMs);
+    props.onMove?.('view');
+    if (by) arriving = { i, by };
+    wake();
+  }
+  /** A node is pressed or Enter is on it: what openOn says. */
+  function open(i: number, by: 'pointer' | 'key'): void {
+    const how = props.openOn || 'press';
+    if (how === 'press' || (how === 'second' && (chosen === i || by === 'key'))) { fire(i, by); return; }
+    chosen = i;
+    approach(i, how === 'arrive' ? by : null);
+  }
+  /** The app is told what is selected. */
+  function tellPicked(): void {
+    const ids: string[] = [];
+    picked.forEach((i) => { if (i < n) ids.push(layout.ids[i]); });
+    props.onSelect?.(ids);
+  }
+  function unpick(): boolean {
+    if (!picked.size) return false;
+    picked = new Set();
+    dirty = true;
+    tellPicked();
+    wake();
+    return true;
+  }
+
   // The pointer: one finger or a held mouse button moves the map, two fingers zoom it, a press that did not move is a
   // press on what is under it. A mouse that only hovers pushes the nodes near it; a finger never hovers.
   const fingers = new Map<number, { x: number; y: number }>();
-  let drag: { x: number; y: number; from: NodeMapView; moved: boolean; touch: boolean } | null = null;
+  let drag: { x: number; y: number; from: NodeMapView; moved: boolean; touch: boolean; box?: Set<number> } | null = null;
   let pinch: { from: NodeMapView; start: { x: number; y: number; distance: number } } | null = null;
   const spot = (event: PointerEvent | WheelEvent) => { const box = stage.getBoundingClientRect(); return { x: event.clientX - box.left, y: event.clientY - box.top }; };
   const twoFingers = () => { const [a, b] = [...fingers.values()]; return pinchOf(a, b); };
@@ -1097,15 +1230,28 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   const press = (to: number) => { if (pressed !== to) { pressed = to; dirty = true; } };
 
   const onDown = (event: PointerEvent) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    const select = props.dragSelect || false;
+    // The middle button moves the map where a plain drag draws the box.
+    // (A mouse is whatever is not a finger or a pen: some engines leave the kind empty for a made-up press.)
+    const mouse = event.pointerType !== 'touch' && event.pointerType !== 'pen';
+    const middle = mouse && event.button === 1 && select === 'drag';
+    if (mouse && event.button !== 0 && !middle) return;
     if (own(event)) return;
+    if (middle) event.preventDefault();
+    arriving = null;
     const at = spot(event);
     fingers.set(event.pointerId, at);
     try { (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId); } catch { /* a pointer that is already gone */ }
     if (fingers.size === 1) {
       drag = { x: at.x, y: at.y, from: view, moved: false, touch: event.pointerType === 'touch' };
       zoomTo = null;
-      press(hit(at.x, at.y, drag.touch ? NODE_MAP.reachTouch : NODE_MAP.reach));
+      const under = hit(at.x, at.y, drag.touch ? NODE_MAP.reachTouch : NODE_MAP.reach);
+      // A box, with a mouse only (a finger has no key to hold, and moves the map): with Shift ("shift"), or from an
+      // empty spot with Space not held ("drag"). Shift, ⌘ or Ctrl adds to what is selected ("shift": ⌘ or Ctrl).
+      if (mouse && event.button === 0 && ((select === 'shift' && event.shiftKey) || (select === 'drag' && under < 0 && !spaceHeld))) {
+        drag.box = new Set(event.metaKey || event.ctrlKey || (select === 'drag' && event.shiftKey) ? picked : []);
+      }
+      press(drag.box ? -1 : under);
     } else if (fingers.size === 2) { tween = null; zoomTo = null; pinch = { from: view, start: twoFingers() }; if (drag) drag.moved = true; press(-1); }
     pointerAt = null;
     wake();
@@ -1118,8 +1264,16 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       if (drag) {
         const dx = at.x - drag.x;
         const dy = at.y - drag.y;
-        if (!drag.moved && Math.hypot(dx, dy) > (drag.touch ? NODE_MAP.dragStartTouch : NODE_MAP.dragStart)) { drag.moved = true; press(-1); say('data-dragging', 'true'); props.onMove?.('view'); }
-        if (drag.moved) moved({ scale: drag.from.scale, x: drag.from.x + dx, y: drag.from.y + dy });
+        if (!drag.moved && Math.hypot(dx, dy) > (drag.touch ? NODE_MAP.dragStartTouch : NODE_MAP.dragStart)) { drag.moved = true; press(-1); say(drag.box ? 'data-selecting' : 'data-dragging', 'true'); props.onMove?.('view'); }
+        if (drag.moved && drag.box) {
+          band = { x0: drag.x, y0: drag.y, x1: at.x, y1: at.y };
+          const left = Math.min(drag.x, at.x); const right = Math.max(drag.x, at.x); const top = Math.min(drag.y, at.y); const bottom = Math.max(drag.y, at.y);
+          const next = new Set(drag.box);
+          for (let i = 0; i < n; i += 1) if (sx[i] >= left && sx[i] <= right && sy[i] >= top && sy[i] <= bottom) next.add(i);
+          if (next.size !== picked.size || [...next].some((i) => !picked.has(i))) { picked = next; tellPicked(); }
+          dirty = true;
+          wake();
+        } else if (drag.moved) moved({ scale: drag.from.scale, x: drag.from.x + dx, y: drag.from.y + dy });
       }
       return;
     }
@@ -1148,12 +1302,16 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     drag = null;
     press(-1);
     say('data-dragging', 'false');
+    say('data-selecting', 'false');
+    if (band) { band = null; dirty = true; }
     wake();
     if (!was || was.moved || event.type === 'pointercancel') return;
     const over = hit(at.x, at.y, was.touch ? NODE_MAP.reachTouch : NODE_MAP.reach);
     if (event.pointerType !== 'touch') pointerAt = at;
     if (over >= 0) { focus = over; dirty = true; titlesDirty = true; }
-    if (over >= 0 && together(over) > 1) { lastEmpty = null; openBody(over, false); return; }
+    if (over >= 0 && together(over) > 1) { lastEmpty = null; chosen = -1; openBody(over, false); return; }
+    // openOn "arrive" and "second": the node comes to the middle first, whatever it is drawn as.
+    if (over >= 0 && (props.openOn === 'arrive' || props.openOn === 'second')) { lastEmpty = null; open(over, 'pointer'); return; }
     // A full card's own press is the app's (its buttons); a press on its body makes it the active one and brings it to the middle.
     // The same for a node that had no room to be a full card: chosen, it is the first to get it.
     if (over >= 0 && fullMix > 0.5 && (dom[over] || (!!props.full && level === 3))) { lastEmpty = null; reveal(over); return; }
@@ -1169,7 +1327,11 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       }
       lastEmpty = { x: at.x, y: at.y, at: stamp };
     } else lastEmpty = null;
-    props.onPress?.(over >= 0 ? layout.ids[over] : null, 'pointer');
+    if (over >= 0) { fire(over, 'pointer'); return; }
+    chosen = -1;
+    // A press on an empty spot lets go of what a box selected.
+    unpick();
+    props.onPress?.(null, 'pointer');
   };
   const onLeave = (event: PointerEvent) => {
     if (fingers.has(event.pointerId)) return;
@@ -1188,6 +1350,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       return;
     }
     event.preventDefault();
+    arriving = null;
     const at = spot(event);
     if (reduced()) { moved(nodeMapZoomAt(view, to, at.x, at.y, limits())); props.onMove?.('view'); return; }
     fitted = false;
@@ -1198,6 +1361,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
   };
   const onKey = (event: KeyboardEvent) => {
     if (event.target !== stage || event.metaKey || event.ctrlKey || event.altKey) return;
+    // Where a plain drag draws the box, Space is the key held to move the map, and Enter alone opens.
+    if (props.dragSelect === 'drag' && (event.key === ' ' || event.key === 'Spacebar')) { event.preventDefault(); spaceHeld = true; say('data-space', 'true'); return; }
     const cx = (width / 2 - view.x) / view.scale;
     const cy = (height / 2 - view.y) / view.scale;
     // An arrow goes from body to body: a body of many is one stop, on its first node.
@@ -1219,7 +1384,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     if (action === 'open') {
       if (!focusShown || focus < 0) return;
       event.preventDefault();
-      if (together(focus) > 1) openBody(focus, true); else props.onPress?.(layout.ids[focus], 'key');
+      if (together(focus) > 1) openBody(focus, true); else open(focus, 'key');
     } else if (action === 'in' || action === 'out') {
       event.preventDefault();
       api.zoom(action === 'in' ? 1 : -1);
@@ -1227,6 +1392,8 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       event.preventDefault();
       api.fit();
     } else {
+      // Escape: what a box selected is let go first.
+      if (!props.held && unpick()) { event.preventDefault(); return; }
       // Escape: a Panel closes first; then, from a body just opened and not moved since, back to the view it was
       // opened from; then one level back out; at Fit it is the page's.
       const from = tween ? tween.to : view;
@@ -1270,7 +1437,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     const current = props.nodes.findIndex((node) => node.current);
     return current >= 0 ? current : (nodeMapMove('ArrowRight', -1, layout.x, layout.y, n, (width / 2 - view.x) / view.scale, (height / 2 - view.y) / view.scale) as number);
   }
+  const onKeyUp = (event: KeyboardEvent) => { if (event.key === ' ' || event.key === 'Spacebar') { spaceHeld = false; say('data-space', 'false'); } };
   const onBlur = () => {
+    if (spaceHeld) { spaceHeld = false; say('data-space', 'false'); }
     if (!focusShown) return;
     focusShown = false;
     dirty = true;
@@ -1297,6 +1466,9 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
     el.addEventListener('wheel', onWheel, { passive: false });
   });
   stage.addEventListener('keydown', onKey);
+  stage.addEventListener('keyup', onKeyUp);
+  // For the app: a drag that begins in here is the map's (see "A Drag Is the Map's" in the docs).
+  takers.forEach((el) => el.setAttribute('data-owns-drag', 'true'));
   stage.addEventListener('focus', onFocus);
   stage.addEventListener('blur', onBlur);
   layer?.addEventListener('keydown', onCardKey);
@@ -1316,9 +1488,11 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
       const styleChanged = next.nodeStyle !== props.nodeStyle;
       const heldChanged = next.held !== props.held;
       const sized = JSON.stringify(next.sizeByLinks ?? true) !== JSON.stringify(props.sizeByLinks ?? true);
+      const fitChanged = next.fitMax !== props.fitMax;
+      if (!next.dragSelect && picked.size) picked = new Set();
       props = next;
       build();
-      if (styleChanged && fitted && width) { view = fitView(); fitScale = view.scale; }
+      if ((styleChanged || fitChanged) && fitted && width) { view = fitView(); fitScale = view.scale; }
       if (styleChanged || sized) titlesDirty = true;
       // A Panel is about to be placed beside its node: the anchor is on it before this returns.
       if (heldChanged && next.held) draw();
@@ -1364,6 +1538,7 @@ export function nodeMapStage(stage: HTMLElement, canvas: HTMLCanvasElement, anch
         el.removeEventListener('wheel', onWheel);
       });
       stage.removeEventListener('keydown', onKey);
+      stage.removeEventListener('keyup', onKeyUp);
       stage.removeEventListener('focus', onFocus);
       stage.removeEventListener('blur', onBlur);
       layer?.removeEventListener('keydown', onCardKey);

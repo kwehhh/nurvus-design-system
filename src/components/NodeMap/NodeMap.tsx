@@ -8,14 +8,14 @@ import Tooltip from '../Tooltip/Tooltip';
 import { newFieldId } from '../../fieldId';
 import { placeFloat, followFloat } from '../../float';
 import { NODE_MAP, NODE_MAP_MOTION } from '../../nodeMap';
-import type { NodeMapLink, NodeMapNode, NodeMapPlaces } from '../../nodeMap';
+import type { NodeMapLink, NodeMapNode, NodeMapOpening, NodeMapPlaces } from '../../nodeMap';
 import { nodeMapStage } from '../../nodeMapStage';
 import type { NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../../nodeMapStage';
 import './NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../../nodeMap';
 export type { NodeMapNodeStyle } from '../../nodeMapStage';
-export type { NodeMapDotSizes, NodeMapUnravelTiming } from '../../nodeMap';
+export type { NodeMapDotSizes, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect } from '../../nodeMap';
 import type { NodeMapDotSizes, NodeMapUnravelTiming } from '../../nodeMap';
 
 export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
@@ -35,10 +35,22 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   clusters?: boolean;
   /** What a screen reader hears for a body of several nodes: `(count) => \`${count} notes\``. "12 items" if you leave it out. */
   clusterLabel?: (count: number) => string;
-  /** How far apart, in px, the two nearest nodes of a pressed body are once it has opened, at least: the map zooms only as far as that takes (and as it takes for them to be nodes of their own), so what is round them stays in view. 16 if you leave it out. */
-  clusterApart?: number;
   /** Where a pressed body opens: "place" (the default), the map zooms about the body where it is, so its nodes come apart under the pointer and what is round them stays where it was; "middle", its nodes are brought to the middle of the map. */
   clusterOpen?: 'place' | 'middle';
+  /** How the nodes of a body just opened are marked, so the eye finds them: "wash" (the default), the hover wash for 1.6 s; "pulse", a ring in the accent that grows and fades over 0.6 s; "none". */
+  clusterMark?: 'wash' | 'pulse' | 'none';
+  /** A pressed body comes apart whole in one press ("whole", the default) or one step at a time, about twice the zoom a press, to the smaller bodies inside it ("double"). */
+  clusterSteps?: 'whole' | 'double';
+  /** The closest Fit and the first view go: 2 (200%) if you leave it out, so a map of a few nodes fills its room as small cards. 1 keeps it at 100% at the most. */
+  fitMax?: number;
+  /** What a drag with a mouse does beside moving the map. Left out, nothing: a drag moves the map. "shift": a drag with Shift held draws a box, and the nodes in it are selected. "drag": a drag from an empty spot draws the box, and the map is moved with Space held, the middle button, a drag that starts on a node, or two fingers. A finger always moves the map. */
+  dragSelect?: false | 'shift' | 'drag';
+  /** Called with the ids of the nodes a box has selected, each time that changes, and with none when a press on an empty spot or Escape lets go of them. */
+  onSelection?: (ids: string[]) => void;
+  /** What a screen reader hears when the selection changes: `(count) => \`${count} notes selected\``. "3 selected" if you leave it out. */
+  selectedLabel?: (count: number) => string;
+  /** When a pressed node opens. "press" (the default): at once. "arrive": the map first brings it to the middle, one level closer, over 280 ms, and opens it when it is there (at once when less motion is asked for). "second": the first press only brings it there, and a second press on it, or Enter, opens it. */
+  openOn?: 'press' | 'arrive' | 'second';
   /** A map that places its own nodes opens from a ball of them, once: the ball sits for 1.5 s, then the nodes leave in turn and travel to their places, all there after 3 s. On if you leave it out; `{ hold, stagger, travel }` (ms) gives your own timing. Never with saved `places` for every node, and never with less motion asked for. */
   unravel?: boolean | NodeMapUnravelTiming;
   /** A dot grows with how many links its node has, so the nodes many lead to read as the bigger ones: 4 across with no link to 24 at 16 links or more, by the links' root. On if you leave it out; `{ from, to, links, curve }` gives your own sizes (`curve` "root" or "line"); `false` makes every dot 8. A press reaches the whole of a big dot, and a small one keeps a reach of 12 (22 under a finger). */
@@ -49,8 +61,8 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   places?: NodeMapPlaces;
   /** Called with every node's place once new nodes have settled: save it on this device and hand it back as `places`. */
   onPlacesChange?: (places: NodeMapPlaces) => void;
-  /** Called with a node's id when it is pressed, or Enter or Space is pressed on it. With `panel`, the press opens the Panel instead, and the app's own button in it does the opening. */
-  onOpen?: (id: string) => void;
+  /** Called with a node's id when it is opened, and with where it is drawn then: `rect` (in the window, as getBoundingClientRect gives: its full card, its small card, or the square round its dot) and `by` ("pointer" or "key"), so a window can grow out of the node. */
+  onOpen?: (id: string, at: NodeMapOpening) => void;
   /** What a pressed node's small Panel holds, under the node's title: a line and a button ("3 linked", Open). Left out, a press calls onOpen. */
   panel?: (node: NodeMapNode, close: () => void) => React.ReactNode;
   /** What is drawn when there are no nodes: the app's EmptyState. */
@@ -83,6 +95,7 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 
 const KEYS = 'Arrow keys move from one to the next, Enter opens, plus and minus zoom, 0 fits, Escape steps back out.';
 const TOGETHER = (count: number) => `${count} items`;
+const SELECTED = (count: number) => `${count} selected`;
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const PANEL_FLOAT = { gap: NODE_MAP.panelGap, side: 'bottom' as const, align: 'center' as const, cut: false, fixed: true };
 
@@ -117,8 +130,14 @@ export default function NodeMap({
   pointer = NODE_MAP_MOTION.pointer.pointer,
   clusters = true,
   clusterLabel = TOGETHER,
-  clusterApart,
   clusterOpen,
+  clusterMark,
+  clusterSteps,
+  fitMax,
+  dragSelect,
+  onSelection,
+  selectedLabel = SELECTED,
+  openOn,
   unravel = true,
   sizeByLinks = true,
   renderNode,
@@ -162,20 +181,21 @@ export default function NodeMap({
   const has = nodes.length > 0;
 
   // The newest props, for the stage's calls: it is made once and told of changes, never made again.
-  const latest = React.useRef({ onOpen, onPlacesChange, panel, clusterLabel });
-  latest.current = { onOpen, onPlacesChange, panel, clusterLabel };
+  const latest = React.useRef({ onOpen, onPlacesChange, panel, clusterLabel, onSelection, selectedLabel });
+  latest.current = { onOpen, onPlacesChange, panel, clusterLabel, onSelection, selectedLabel };
   const close = React.useCallback((refocus: boolean) => {
     setOpen(null);
     if (refocus) stage.current?.refocus();
   }, []);
 
   const stageProps: NodeMapStageProps = {
-    nodes, links, nodeStyle, drift, pointer, clusters, clusterApart, clusterOpen, unravel, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held,
-    onPress: (id, by) => {
+    nodes, links, nodeStyle, drift, pointer, clusters, clusterOpen, clusterMark, clusterSteps, fitMax, dragSelect, openOn, unravel, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held,
+    onPress: (id, by, rect) => {
       if (id === null) { setOpen(null); return; }
       if (latest.current.panel) setOpen((was) => (was && was.id === id ? null : { id, by }));
-      else latest.current.onOpen?.(id);
+      else latest.current.onOpen?.(id, { rect: rect || { x: 0, y: 0, width: 0, height: 0 }, by });
     },
+    onSelect: (ids) => { setLive(latest.current.selectedLabel(ids.length)); latest.current.onSelection?.(ids); },
     onFocusNode: (node, together) => { if (node) setLive(together > 1 ? latest.current.clusterLabel(together) : node.label || node.title); },
     onSettling: setSettling,
     onPlacesChange: (all) => latest.current.onPlacesChange?.(all),

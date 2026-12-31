@@ -31,6 +31,7 @@
     border-radius: inherit;
     // A finger on the map moves the map, not the page; two zoom the map, not the page.
     touch-action: none;
+    &[data-selecting="true"] { cursor: crosshair; }
     cursor: grab;
     // No blue flash under a finger, and a drag selects nothing.
     -webkit-tap-highlight-color: transparent;
@@ -100,9 +101,12 @@
     cursor: default;
 
     &[inert] { pointer-events: none; }
-    // The active one: an edge in the text colour, as the current node has, and the keyboard's ring when the keys are the map's.
-    // It lies over the cards beside it, so all of it can be read and used.
-    &[data-active="true"] { z-index: 1; border-color: var(--nv-text); box-shadow: 0 0 0 $node-map-border-width var(--nv-text); }
+    // The active one (under the pointer, or the one the keys chose) lies over the cards beside it, so all of it can be
+    // read and used. It has no edge of its own: the card inside is the app's, and a card in the app's list has no edge
+    // under the pointer. The keyboard's ring, below, is what marks it for the keys.
+    &[data-active="true"] { z-index: 1; }
+    // One a box has selected: a ring in the accent.
+    &[data-selected="true"] { box-shadow: 0 0 0 $node-map-ring var(--nv-accent); }
   }
   .node-map-stage:focus-visible ~ .node-map-cards .node-map-card[data-active="true"] {
     outline: $node-map-ring solid var(--nv-accent);

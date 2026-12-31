@@ -131,5 +131,5 @@ export {
   nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount,
   nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs, nodeMapUnravelTiming, nodeMapApart,
 } from './shared/nodeMap';
-export type { NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapView, NodeMapLayout, NodeMapLayoutOptions, NodeMapMotionName, NodeMapLevel, NodeMapClusters, NodeMapDotSizes, NodeMapUnravelTiming, NodeMapBox } from './shared/nodeMap';
+export type { NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapView, NodeMapLayout, NodeMapLayoutOptions, NodeMapMotionName, NodeMapLevel, NodeMapClusters, NodeMapDotSizes, NodeMapUnravelTiming, NodeMapBox, NodeMapOpening, NodeMapRect } from './shared/nodeMap';
 export type { NodeMapProps, NodeMapNodeStyle } from './nodeMapProps';

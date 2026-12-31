@@ -152,7 +152,7 @@ export { PICK_LIST, pickListOrder, pickListShown } from './pickList';
 export { pickListStops, pickListKey } from './pickListKeys';
 export { CARD_STRIP, cardStripStep, cardStripMove, cardStripStops, cardStripControl, cardStripPinned, cardStripPage, cardStripPad } from './cardStrip';
 export { default as NodeMap } from './components/NodeMap/NodeMap';
-export type { NodeMapProps, NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapNodeStyle, NodeMapDotSizes, NodeMapUnravelTiming, NodeMapMotionName } from './components/NodeMap/NodeMap';
+export type { NodeMapProps, NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapNodeStyle, NodeMapDotSizes, NodeMapUnravelTiming, NodeMapOpening, NodeMapRect, NodeMapMotionName } from './components/NodeMap/NodeMap';
 // NodeMap's rules, numbers only: its sizes, the three motion settings, the layout (for a place worked out before the map is shown), and how many links each node has.
 export { NODE_MAP, NODE_MAP_MOTION, nodeMapLayout, nodeMapSettle, nodeMapDegrees } from './nodeMap';
 export type { NodeMapLayout, NodeMapLayoutOptions } from './nodeMap';
