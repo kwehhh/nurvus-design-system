@@ -134,7 +134,8 @@ export function anchorAlong(rail: AnchorRail, at: number, part: number = 0, ends
   const b = rail.mids[at + 1];
   const unit = (v: number) => Math.min(1, Math.max(0, v));
   if (ends) {
-    if (b === undefined && ends[1] > 0) return round(a + (rail.length - a) * unit(ends[1]));
+    // After the last row, or from the row before a section too short to reach (anchorEnds): on to the last dot.
+    if (ends[1] > 0 && (b === undefined || ends[1] < 1)) return round(a + (rail.length - a) * unit(ends[1]));
     if (at === 0 && !part && ends[0] < 1) return round(a * unit(ends[0]));
   }
   return round(b === undefined ? a : a + (b - a) * unit(part));

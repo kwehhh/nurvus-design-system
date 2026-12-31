@@ -199,7 +199,7 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
           const was = where;
           if (follows) where = anchorWhere(items, offset, root(), kept, from);
           const ended = ends;
-          if (follows) ends = anchorEnds(items, offset, root());
+          if (follows) ends = anchorEnds(items, offset, root(), kept);
           if (next !== at || where !== was || ends[0] !== ended[0] || ends[1] !== ended[1]) mark(next);
         });
       };

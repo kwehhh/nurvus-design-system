@@ -126,7 +126,7 @@ export default function Anchor({
     if (controlled || typeof window === 'undefined') return undefined;
     const root = rootOf(scrollRoot);
     let frame = 0;
-    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const kept = pins.get(); const next = kept >= 0 ? kept : anchorActive(list.current, offset, root); setSpied(next); if (follows) setWhere(anchorWhere(list.current, offset, root, kept, from.current)); if (follows) { const e = anchorEnds(list.current, offset, root); setEnds((was) => (was[0] === e[0] && was[1] === e[1] ? was : e)); } }); };
+    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { const kept = pins.get(); const next = kept >= 0 ? kept : anchorActive(list.current, offset, root); setSpied(next); if (follows) setWhere(anchorWhere(list.current, offset, root, kept, from.current)); if (follows) { const e = anchorEnds(list.current, offset, root, kept); setEnds((was) => (was[0] === e[0] && was[1] === e[1] ? was : e)); } }); };
     const pins = anchorPin(update);
     pin.current = pins;
     update();

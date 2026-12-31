@@ -77,8 +77,13 @@ export function anchorPart(items: AnchorItem[], at: number, offset: number, scro
  * scroll area (0) to the first section's heading reaching `offset` (1). tail: from the last section's heading
  * reaching `offset` (0) to the end of the scroll area (1). A scroll area with nothing to scroll has no ends to
  * follow: [1, 0], the marker beside its row.
+ *
+ * A short last section cannot reach `offset`: the scroll area ends first. From the section being read, when the next
+ * heading cannot be reached, tail is how much of the scrolling that is left has gone by, so the marker goes on to the
+ * rail's last dot in one move and stops once, at the end (not beside the last row, and then again at the dot).
+ * `held`: the picked row kept lit, if any.
  */
-export function anchorEnds(items: AnchorItem[], offset: number, scrollRoot?: Element | null): [number, number] {
+export function anchorEnds(items: AnchorItem[], offset: number, scrollRoot?: Element | null, held: number = -1): [number, number] {
   const el = (i: number) => { const id = items[i] ? anchorTarget(items[i].href) : null; return id ? document.getElementById(id) : null; };
   const top = scrollRoot ? scrollRoot.getBoundingClientRect().top : 0;
   const at = scrollRoot ? scrollRoot.scrollTop : window.scrollY;
@@ -90,7 +95,18 @@ export function anchorEnds(items: AnchorItem[], offset: number, scrollRoot?: Ele
   const toGo = first ? first.getBoundingClientRect().top - top - offset : 0;
   const lead = toGo <= 0 ? 1 : at <= 0 ? 0 : step(at / (at + toGo));
   const past = last ? offset - (last.getBoundingClientRect().top - top) : 0;
-  const tail = left <= 2 ? 1 : past <= 0 ? 0 : step(past / (past + left));
+  let tail = left <= 2 ? 1 : past <= 0 ? 0 : step(past / (past + left));
+  // Not while a row before the last is held lit (a picked row): the marker stops at that row.
+  if (left > 2 && past <= 0 && (held < 0 || held === items.length - 1)) {
+    let k = -1;
+    for (let i = 0; i < items.length; i += 1) { const e = el(i); if (e && e.getBoundingClientRect().top - top <= offset) k = i; }
+    const here = k >= 0 ? el(k) : null; const next = k >= 0 ? el(k + 1) : null;
+    if (here && next && next.getBoundingClientRect().top - top - offset > left + 2) {
+      const gone = offset - (here.getBoundingClientRect().top - top);
+      // Never a whole 1 before the end itself: 1 is the end reached (anchorAlong tells the two apart by it).
+      tail = Math.min(0.999, Math.max(0.001, Math.round((gone / (gone + left)) * 1000) / 1000));
+    }
+  }
   return [lead, tail];
 }
 
