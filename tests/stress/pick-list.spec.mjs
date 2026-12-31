@@ -1,7 +1,7 @@
 // Picking several from a list (Patterns; Checkbox's trailing, PICK_LIST, pickListOrder, pickListShown, pickListKey):
 // a search, a row with a tick box for each thing, one action that says what it will do. The Respawn and the React
 // parts. What is ticked comes first and stays where it is as ticks change; Down and Up go from the search through the
-// rows and back; Space ticks; the action's words and colour follow (red once it removes); Enter applies from the search
+// rows and back; Space ticks; the action's words and colour follow (red when it only removes, Save Changes when it does both); Enter applies from the search
 // or a row, once; 126 notes draw 50 rows and say so; a row's Tag is in its description, not its name; the rows are 4
 // apart and the search 12 above them; on a touch screen every row is at least 44 tall.
 import { test, expect, note } from '../support/test.mjs';
@@ -37,8 +37,9 @@ for (const [name, url] of Object.entries(PAGES)) {
     await page.keyboard.press('ArrowDown');
     expect(await at(page)).toBe('Note 1');
     await page.keyboard.press('Space');
-    await expect(action).toHaveText('Link 1, Remove 1');
-    await expect(action).toHaveAttribute('data-type', 'danger');
+    // It adds and removes: a plain Save Changes, not red (Patterns › Actions, rule 3).
+    await expect(action).toHaveText('Save Changes');
+    await expect(action).not.toHaveAttribute('data-type', 'danger');
     // Back up: the linked row again, ticked again: it only adds now, and is not red.
     await page.keyboard.press('ArrowUp');
     await page.keyboard.press('ArrowUp');

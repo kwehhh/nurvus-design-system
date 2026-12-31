@@ -33,9 +33,9 @@ function PickDemo() {
   React.useEffect(start, [notes]); // eslint-disable-line react-hooks/exhaustive-deps
   const add = ticked.filter((id) => notes.some((n) => n.id === id && !n.linked)).length;
   const remove = notes.filter((n) => n.linked && !ticked.includes(n.id)).length;
-  const words = add && remove ? `Link ${add}, Remove ${remove}` : remove ? `Remove ${remove} ${remove > 1 ? 'Links' : 'Link'}` : add ? `Link ${add} ${add > 1 ? 'Notes' : 'Note'}` : 'Link a Note';
+  const words = add && remove ? 'Save Changes' : remove ? `Remove ${remove} ${remove > 1 ? 'Links' : 'Link'}` : add ? `Link ${add} ${add > 1 ? 'Notes' : 'Note'}` : 'Link a Note';
   const picked = add && remove ? `${add} to link, ${remove} to remove` : remove ? `${remove} to remove` : add ? `${add} to link` : '';
-  const apply = () => { if (!add && !remove) return; setDone(`Done: ${words}.`); start(); };
+  const apply = () => { if (!add && !remove) return; setDone(`Done: ${add && remove ? picked : words}.`); start(); };
   const matching = order.filter((n) => n.title.toLowerCase().includes(query.trim().toLowerCase()));
   const shown = pickListShown(matching);
   return (
@@ -73,9 +73,11 @@ function PickDemo() {
                     </Layout>
                   ) }
                   { shown.more ? <Callout tone="info">{ `Showing ${shown.rows.length} of ${matching.length}. Search to find the rest.` }</Callout> : null }
+                  { /* Always there, so the buttons do not move when it speaks. */ }
+                  <Text id="pt-pick-change" tone="muted" variant="caption" style={ { textAlign: 'end' } }>{ add && remove ? picked : '\u00a0' }</Text>
                   <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
                     <Button type="secondary" onClick={ () => { start(); setDone(''); } }>Cancel</Button>
-                    <Button type={ remove ? 'danger' : 'primary' } disabled={ !add && !remove } onClick={ apply }>{ words }</Button>
+                    <Button type={ remove && !add ? 'danger' : 'primary' } disabled={ !add && !remove } aria-describedby="pt-pick-change" onClick={ apply }>{ words }</Button>
                   </Layout>
                 </Layout>
                 <span className="pt-said" role="status" aria-live="polite">{ picked }</span>
@@ -84,7 +86,7 @@ function PickDemo() {
             </Layout>
           </div>
         </div>
-        <figcaption><T>Tick and untick: the button says what it will do, and turns red once it removes. Down and Up go from row to row; Enter applies</T></figcaption>
+        <figcaption><T>Tick and untick: the button says what it will do. Red when it only removes; when it adds and removes, Save Changes under a line that says both. Down and Up go from row to row; Enter applies</T></figcaption>
       </figure>
     </div>
   );
@@ -126,7 +128,7 @@ export default function PickListPage() {
         <li><T><strong>A row for each thing: a <a href={ href('Components', 'Checkbox') }>Checkbox</a>.</strong> Its <code>label</code> is the thing&apos;s name, its <code>hint</code> a second line that helps tell two alike apart, and <code>trailing</code> a small <a href={ href('Components', 'Tag') }>Tag</a> for something about the row (Linked, In Trash). The whole row ticks. No rule between rows, and no row of buttons: a row does one thing.</T></li>
         <li><T><strong>What is ticked already comes first</strong>, then the rest in the order the person knows them from elsewhere. The order is made once, when the list opens: a row never moves as it is ticked, or the next press lands on another row.</T></li>
         <li><T><strong>A ticked row that is unticked keeps its Tag.</strong> Linked still says what the row is now; the button says what will happen to it.</T></li>
-        <li><T><strong>One action, with the count</strong>, and Cancel before it (<a href={ href('Patterns', 'Actions') }>Actions</a>, rule 1). It says what the press will do: Link 2 Notes, Remove 1 Link, or Link 2, Remove 1. It is <code>primary</code> while it only adds and <code>danger</code> as soon as it removes (Actions, rule 3). With nothing changed it is disabled and says what the list is for: Link a Note.</T></li>
+        <li><T><strong>One action, with the count</strong>, and Cancel before it (<a href={ href('Patterns', 'Actions') }>Actions</a>, rule 1). It says what the press will do: Link 2 Notes when it only adds, <code>primary</code>; Remove 1 Link when it only removes, <code>danger</code>. When it adds and removes it is a <code>primary</code> Save Changes, and a line above the buttons says both, the adding first: 2 to link, 1 to remove (Actions, rule 3). With nothing changed it is disabled and says what the list is for: Link a Note.</T></li>
         <li><T><strong>At most 50 rows</strong>, then one line: Showing 50 of 126. Search to find the rest. A long list is searched, not scrolled.</T></li>
         <li><T><strong>Two empty states</strong> (<a href={ href('Components', 'EmptyState') }>EmptyState</a>): nothing to pick at all says so and what to do first, with no search over it; a search with no match says No notes match, and the search stays.</T></li>
         <li><T><strong>A limit is said before it is hit.</strong> When only some more can be ticked, a line above the rows says how many; past it the action is disabled and the line says why.</T></li>

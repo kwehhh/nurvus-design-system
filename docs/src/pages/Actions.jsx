@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Sheet, Text } from '@nurvus/ui';
+import { Button, Layout, Sheet, Text } from '@nurvus/ui';
 import { href } from '../router';
 import { t } from '../i18n';
 import T, { tx } from '../i18n/T';
@@ -253,15 +253,17 @@ export default function Actions() {
         after the question, not in place of it: an Undo that has gone by the time the slip is noticed is no help.
       </T></p>
       <p className="gd-p"><T>
-        <strong>One button that adds and removes is red as soon as it removes.</strong> In a list where ticking adds and
-        unticking takes away (<a href={ href('Patterns', 'Picking several from a list') }>Picking Several from a List</a>),
-        one button does both. It names what it will do, with the counts, the adding first: Link 2 Notes, Remove 1 Link,
-        or Link 2, Remove 1. While it only adds it is <code>primary</code>; from the first thing unticked it is
-        <code>danger</code>, with both named, because a button&apos;s colour stands for the worst thing its press does,
-        and a blue button that takes something away breaks the one promise red makes. Not Save Changes: that hides what
-        goes. Here the list is the question: the removal was chosen row by row, Cancel beside the button keeps
-        everything, and the button names what goes, so it doesn&apos;t ask a second time. Asking twice teaches people to
-        press through. With nothing changed it is disabled and says what the list is for (Link a Note).
+        <strong>A button that only removes is red; one that adds and removes is Save Changes, under a line that says both.</strong> In
+        a list where ticking adds and unticking takes away (<a href={ href('Patterns', 'Picking several from a list') }>Picking Several from a List</a>),
+        one button does both. While it only adds it is <code>primary</code> and names it with the count: Link 2 Notes.
+        When it only removes it is <code>danger</code> and names what goes: Remove 1 Link. When it does both it is a
+        plain <code>primary</code> Save Changes, and a line just above the buttons says what will change, the adding
+        first: 2 to link, 1 to remove. Red means &ldquo;this press only takes away&rdquo;; a red button that also adds
+        misleads, because half of what it does is not a removal, and it makes a safe change look like a dangerous one.
+        The line is what keeps Save Changes honest: it names what goes before the press, in words, beside the button.
+        Here the list is the question: each removal was chosen row by row, Cancel beside the button keeps everything,
+        and the line names what goes, so it doesn&apos;t ask a second time. Asking twice teaches people to press through.
+        With nothing changed it is disabled and says what the list is for (Link a Note).
       </T></p>
       <div className="pt-demos">
         <Demo caption="It only adds: primary">
@@ -272,9 +274,14 @@ export default function Actions() {
           <Button type="secondary">Cancel</Button>
           <Button type="danger">Remove 1 Link</Button>
         </Demo>
-        <Demo caption="It does both: red, both named, the adding first">
-          <Button type="secondary">Cancel</Button>
-          <Button type="danger">Link 2, Remove 1</Button>
+        <Demo caption="It does both: Save Changes, primary, under a line that says both">
+          <Layout display="flex" flexDirection="column" itemSpacing={ 8 }>
+            <Text tone="muted" variant="caption" style={ { textAlign: 'end' } }>2 to link, 1 to remove</Text>
+            <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
+              <Button type="secondary">Cancel</Button>
+              <Button>Save Changes</Button>
+            </Layout>
+          </Layout>
         </Demo>
       </div>
 

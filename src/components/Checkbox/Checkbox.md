@@ -157,13 +157,16 @@ function Example() {
   const list = React.useRef(null);
   const add = ticked.filter((id) => !NOTES.find((n) => n.id === id).linked).length;
   const remove = NOTES.filter((n) => n.linked && !ticked.includes(n.id)).length;
-  const words = add && remove ? `Link ${add}, Remove ${remove}` : remove ? `Remove ${remove} ${remove > 1 ? 'Links' : 'Link'}` : add ? `Link ${add} ${add > 1 ? 'Notes' : 'Note'}` : 'Link a Note';
-  const apply = () => { if (add || remove) setDone(`Done: ${words}.`); };
+  const words = add && remove ? 'Save Changes' : remove ? `Remove ${remove} ${remove > 1 ? 'Links' : 'Link'}` : add ? `Link ${add} ${add > 1 ? 'Notes' : 'Note'}` : 'Link a Note';
+  // When it adds and removes, a line above the buttons says both, and the button is a plain Save Changes.
+  // The line keeps its room when it has nothing to say, so the buttons do not move.
+  const both = add && remove ? `${add} to link, ${remove} to remove` : '';
+  const apply = () => { if (add || remove) setDone(`Done: ${both || words}.`); };
   const shown = pickListShown(ORDER.filter((n) => n.title.toLowerCase().includes(query.trim().toLowerCase())));
   return (
     <div ref={ list } style={ { maxWidth: 360 } } onKeyDown={ (e) => pickListKey(e, list.current, apply) }>
       <Layout display="flex" flexDirection="column" itemSpacing={ PICK_LIST.searchGap }>
-        <TextField label="Search notes" hideLabel icon="search" placeholder="Search notes" value={ query } onChange={ (e) => setQuery(e.target.value) } />
+        <TextField label="Search notes" hideLabel icon="search" placeholder="Search notes" onChange={ (e) => setQuery(e.target.value) } />
         <div>
         { shown.rows.length ? (
           <Layout display="flex" flexDirection="column" itemSpacing={ PICK_LIST.rowGap } role="group" aria-label="Notes">
@@ -180,9 +183,10 @@ function Example() {
           </Layout>
         ) : <EmptyState icon="search" title="No notes match" /> }
         </div>
+        <Text id="pick-change" tone="muted" variant="caption" style={ { textAlign: 'end' } }>{ both || '\u00a0' }</Text>
         <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
           <Button type="secondary" onClick={ () => { setTicked(NOTES.filter((n) => n.linked).map((n) => n.id)); setDone(''); } }>Cancel</Button>
-          <Button type={ remove ? 'danger' : 'primary' } disabled={ !add && !remove } onClick={ apply }>{ words }</Button>
+          <Button type={ remove && !add ? 'danger' : 'primary' } disabled={ !add && !remove } aria-describedby="pick-change" onClick={ apply }>{ words }</Button>
         </Layout>
         <Text tone="muted" role="status">{ done }</Text>
       </Layout>
@@ -212,13 +216,17 @@ const counts = () => ({
   add: ticked.filter((id) => !NOTES.find((n) => n.id === id).linked).length,
   remove: NOTES.filter((n) => n.linked && !ticked.includes(n.id)).length,
 });
-const words = ({ add, remove }) => (add && remove ? `Link ${add}, Remove ${remove}` : remove ? `Remove ${remove} ${remove > 1 ? 'Links' : 'Link'}` : add ? `Link ${add} ${add > 1 ? 'Notes' : 'Note'}` : 'Link a Note');
+const words = ({ add, remove }) => (add && remove ? 'Save Changes' : remove ? `Remove ${remove} ${remove > 1 ? 'Links' : 'Link'}` : add ? `Link ${add} ${add > 1 ? 'Notes' : 'Note'}` : 'Link a Note');
 
 const done = Text({ tone: 'muted', role: 'status', children: '' });
-const apply = () => { const c = counts(); if (c.add || c.remove) done.textContent = `Done: ${words(c)}.`; };
-let action = Button({ disabled: true, children: 'Link a Note', onClick: apply });
-// The action says what it will do, and is red as soon as it removes.
-const said = () => { const c = counts(); action = action.update({ type: c.remove ? 'danger' : 'primary', disabled: !c.add && !c.remove, children: words(c) }); };
+// When it adds and removes, a line above the buttons says both, and the button is a plain Save Changes.
+const both = ({ add, remove }) => (add && remove ? `${add} to link, ${remove} to remove` : '');
+// The line keeps its room when it has nothing to say, so the buttons do not move.
+const change = Text({ id: 'pick-change', tone: 'muted', variant: 'caption', style: { textAlign: 'end' }, children: '\u00a0' });
+const apply = () => { const c = counts(); if (c.add || c.remove) done.textContent = `Done: ${both(c) || words(c)}.`; };
+let action = Button({ disabled: true, 'aria-describedby': 'pick-change', children: 'Link a Note', onClick: apply });
+// The action says what it will do: red when it only removes, Save Changes when it does both.
+const said = () => { const c = counts(); change.textContent = both(c) || '\u00a0'; action = action.update({ type: c.remove && !c.add ? 'danger' : 'primary', disabled: !c.add && !c.remove, children: words(c) }); };
 
 const rows = document.createElement('div');
 const draw = () => {
@@ -247,6 +255,7 @@ const column = Layout({
   children: [
     TextField({ label: 'Search notes', hideLabel: true, icon: 'search', placeholder: 'Search notes', onInput: (e) => { query = e.target.value; draw(); } }),
     rows,
+    change,
     Layout({ display: 'flex', itemSpacing: 8, justifyContent: 'flex-end', children: [
       Button({ type: 'secondary', children: 'Cancel', onClick: () => { ticked = linked(); done.textContent = ''; draw(); said(); } }),
       action,

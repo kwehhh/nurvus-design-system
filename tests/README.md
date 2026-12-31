@@ -40,7 +40,7 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   `?react18` on React 18): a list to pick several from, made of a TextField, Checkboxes with `trailing` and one
   Button, with `pickListOrder`, `pickListShown` and `pickListKey`. Ticked rows first and no row moves as it is
   ticked; Down and Up go from the search through the rows and back, the keyboard staying on a row it ticked; the
-  action's words and colour follow the ticks (red once it removes) and Enter applies once; a row's Tag is in its
+  action's words and colour follow the ticks (red when it only removes, Save Changes when it does both) and Enter applies once; a row's Tag is in its
   description before the hint, not in its name, and stays on the first line of a name that wraps; rows 4 apart, the
   search 12 above, a finger's 44; 126 notes draw 50 rows and say so.
 - `stress/divider-fold.spec.mjs` (page `divider-fold.html`: the Respawn Divider, with `?react` the React one, with

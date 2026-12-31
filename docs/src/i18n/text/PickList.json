@@ -168,13 +168,6 @@
     "zh": "这些笔记中有两条已经链接，其中一条在废纸篓里。勾选一条笔记即可链接它；取消勾选已链接的笔记即可去掉它的链接。试试 126 notes，看看列表在哪里停下；试试 No Notes，看看没有可选内容时它怎么说。",
     "pt": "Duas destas notas já estão vinculadas e uma delas está na Lixeira. Marque uma nota para vinculá-la; desmarque uma vinculada para tirar o vínculo. Experimente 126 notes para ver onde a lista para, e No Notes para ver o que ela diz quando não há nada para escolher."
   },
-  "Tick and untick: the button says what it will do, and turns red once it removes. Down and Up go from row to row; Enter applies": {
-    "ja": "チェックを入れたり外したりしてみてください。ボタンは何をするかを伝え、取り除くものがあると赤になります。Down と Up で行から行へ移動し、Enter で適用します",
-    "tr": "İşaretleyin ve işareti kaldırın: düğme ne yapacağını söyler ve bir şey kaldırdığı anda kırmızıya döner. Down ve Up satırdan satıra geçer; Enter uygular",
-    "ru": "Ставьте и снимайте отметки: кнопка говорит, что она сделает, и становится красной, как только что-то убирает. Down и Up переходят от строки к строке; Enter применяет",
-    "zh": "勾选再取消勾选：按钮会说明它要做什么，一旦要移除就变成红色。Down 和 Up 在行与行之间移动；Enter 应用",
-    "pt": "Marque e desmarque: o botão diz o que vai fazer e fica vermelho assim que remove. Down e Up vão de linha em linha; Enter aplica"
-  },
   "What It Is Made Of": {
     "ja": "構成要素",
     "tr": "Nelerden Oluşur",
@@ -209,13 +202,6 @@
     "ru": "<1>Отмеченная строка, с которой сняли отметку, сохраняет свой Tag.</1> Linked по-прежнему говорит, что это за строка сейчас; кнопка говорит, что с ней произойдёт.",
     "zh": "<1>已勾选的行被取消勾选后，Tag 保持不变。</1>Linked 仍然说明这一行现在是什么；按钮说明它将会怎样。",
     "pt": "<1>Uma linha marcada que é desmarcada mantém a Tag.</1> Linked continua dizendo o que a linha é agora; o botão diz o que vai acontecer com ela."
-  },
-  "<1>One action, with the count</1>, and Cancel before it (<2>Actions</2>, rule 1). It says what the press will do: Link 2 Notes, Remove 1 Link, or Link 2, Remove 1. It is <3>primary</3> while it only adds and <4>danger</4> as soon as it removes (Actions, rule 3). With nothing changed it is disabled and says what the list is for: Link a Note.": {
-    "ja": "<1>件数を添えた 1 つのアクション</1>があり、その前に Cancel を置きます（<2>アクション</2>、ルール 1）。押すと何が起きるかを伝えます。Link 2 Notes、Remove 1 Link、または Link 2, Remove 1 です。追加するだけの間は <3>primary</3>、取り除くものが出たとたんに <4>danger</4> になります（アクション、ルール 3）。何も変わっていないときは無効になり、リストが何のためのものかを伝えます。Link a Note です。",
-    "tr": "<1>Sayısıyla birlikte tek bir eylem</1>, önünde de Cancel (<2>Eylemler</2>, kural 1). Basışın ne yapacağını söyler: Link 2 Notes, Remove 1 Link ya da Link 2, Remove 1. Yalnızca eklerken <3>primary</3>, bir şey kaldırdığı anda <4>danger</4> olur (Eylemler, kural 3). Hiçbir şey değişmemişken devre dışıdır ve listenin ne için olduğunu söyler: Link a Note.",
-    "ru": "<1>Одно действие, с количеством</1>, и Cancel перед ним (<2>Действия</2>, правило 1). Оно говорит, что сделает нажатие: Link 2 Notes, Remove 1 Link или Link 2, Remove 1. Пока оно только добавляет, это <3>primary</3>, а как только убирает, это <4>danger</4> (Действия, правило 3). Когда ничего не изменено, оно отключено и говорит, для чего этот список: Link a Note.",
-    "zh": "<1>一个操作，带上数量</1>，它前面是 Cancel（<2>操作</2>，规则 1）。它说明按下后会做什么：Link 2 Notes、Remove 1 Link，或 Link 2, Remove 1。只添加时它是 <3>primary</3>，一旦有移除就是 <4>danger</4>（操作，规则 3）。没有任何改动时它被禁用，并说明这个列表是做什么用的：Link a Note。",
-    "pt": "<1>Uma ação, com a contagem</1>, e Cancel antes dela (<2>Ações</2>, regra 1). Ela diz o que o toque vai fazer: Link 2 Notes, Remove 1 Link ou Link 2, Remove 1. É <3>primary</3> enquanto só adiciona e <4>danger</4> assim que remove (Ações, regra 3). Sem nada alterado, fica desativada e diz para que serve a lista: Link a Note."
   },
   "<1>At most 50 rows</1>, then one line: Showing 50 of 126. Search to find the rest. A long list is searched, not scrolled.": {
     "ja": "<1>最大 50 行</1>で、その先は 1 行になります。Showing 50 of 126. Search to find the rest. 長いリストはスクロールするのではなく、検索するものです。",
@@ -335,5 +321,19 @@
     "ru": "Компонента списка нет: это TextField, несколько Checkbox в столбец и две Button, с тремя небольшими помощниками для того, что добавляет список. <1>pickListOrder</1> ставит отмеченные строки первыми; <2>pickListShown</2> ограничивает список 50 строками и говорит, сколько ещё совпадает; <3>pickListKey</3>, на <4>keydown</4> списка, переходит между строками по Down и Up и применяет по Enter. Код для React и Respawn находится на странице <5>Checkbox</5>: A List to Pick Several From.",
     "zh": "没有列表组件：它就是一个 TextField、排成一列的 Checkbox 和两个 Button，另有三个小辅助函数处理列表额外需要的东西。<1>pickListOrder</1> 把已勾选的行排在最前；<2>pickListShown</2> 把行数控制在 50，并说明还有多少条匹配；<3>pickListKey</3> 用在列表的 <4>keydown</4> 上，按 Down 和 Up 在行间移动，按 Enter 应用。React 和 Respawn 的代码在 <5>Checkbox</5> 页面：A List to Pick Several From。",
     "pt": "Não existe um componente de lista: é um TextField, Checkboxes em coluna e dois Buttons, com três pequenos auxiliares para o que a lista acrescenta. <1>pickListOrder</1> põe as linhas marcadas primeiro; <2>pickListShown</2> limita a 50 e diz quantas mais correspondem; <3>pickListKey</3>, no <4>keydown</4> da lista, move entre as linhas com Down e Up e aplica com Enter. O código, em React e Respawn, está na página do <5>Checkbox</5>: A List to Pick Several From."
+  },
+  "Tick and untick: the button says what it will do. Red when it only removes; when it adds and removes, Save Changes under a line that says both. Down and Up go from row to row; Enter applies": {
+    "ja": "チェックを入れたり外したりしてみてください。ボタンは何をするかを伝えます。削除するだけのときは赤、追加も削除もするときは、両方を伝える 1 行の下の Save Changes です。Down と Up で行から行へ移動し、Enter で適用します",
+    "tr": "İşaretleyin ve işareti kaldırın: düğme ne yapacağını söyler. Yalnızca kaldırırken kırmızıdır; hem ekleyip hem kaldırırken ikisini de söyleyen bir satırın altında Save Changes olur. Down ve Up satırdan satıra geçer; Enter uygular",
+    "ru": "Ставьте и снимайте отметки: кнопка говорит, что она сделает. Красная, когда только убирает; когда добавляет и убирает, это Save Changes под строкой, которая называет и то и другое. Down и Up переходят от строки к строке; Enter применяет",
+    "zh": "勾选再取消勾选：按钮会说明它要做什么。只移除时是红色；既添加又移除时是 Save Changes，上方一行文字把两件事都说明。Down 和 Up 在行与行之间移动；Enter 应用",
+    "pt": "Marque e desmarque: o botão diz o que vai fazer. Vermelho quando só remove; quando adiciona e remove, Save Changes sob uma linha que diz as duas coisas. Down e Up vão de linha em linha; Enter aplica"
+  },
+  "<1>One action, with the count</1>, and Cancel before it (<2>Actions</2>, rule 1). It says what the press will do: Link 2 Notes when it only adds, <3>primary</3>; Remove 1 Link when it only removes, <4>danger</4>. When it adds and removes it is a <5>primary</5> Save Changes, and a line above the buttons says both, the adding first: 2 to link, 1 to remove (Actions, rule 3). With nothing changed it is disabled and says what the list is for: Link a Note.": {
+    "ja": "<1>件数を添えた 1 つのアクション</1>があり、その前に Cancel を置きます（<2>アクション</2>、ルール 1）。押すと何が起きるかを伝えます。追加するだけのときは Link 2 Notes で <3>primary</3>、削除するだけのときは Remove 1 Link で <4>danger</4> です。追加も削除もするときは <5>primary</5> の Save Changes になり、ボタンの上の 1 行が、追加を先にして両方を伝えます。2 to link, 1 to remove です（アクション、ルール 3）。何も変わっていないときは無効になり、リストが何のためのものかを伝えます。Link a Note です。",
+    "tr": "<1>Sayısıyla birlikte tek bir eylem</1>, önünde de Cancel (<2>Eylemler</2>, kural 1). Basışın ne yapacağını söyler: yalnızca eklerken Link 2 Notes, <3>primary</3>; yalnızca kaldırırken Remove 1 Link, <4>danger</4>. Hem ekleyip hem kaldırırken <5>primary</5> bir Save Changes olur ve düğmelerin üstündeki bir satır, önce eklemeyi söyleyerek ikisini de belirtir: 2 to link, 1 to remove (Eylemler, kural 3). Hiçbir şey değişmemişken devre dışıdır ve listenin ne için olduğunu söyler: Link a Note.",
+    "ru": "<1>Одно действие, с количеством</1>, и Cancel перед ним (<2>Действия</2>, правило 1). Оно говорит, что сделает нажатие: Link 2 Notes, когда только добавляет, <3>primary</3>; Remove 1 Link, когда только убирает, <4>danger</4>. Когда оно добавляет и убирает, это <5>primary</5> Save Changes, а строка над кнопками называет и то и другое, сначала добавление: 2 to link, 1 to remove (Действия, правило 3). Когда ничего не изменено, оно отключено и говорит, для чего этот список: Link a Note.",
+    "zh": "<1>一个操作，带上数量</1>，它前面是 Cancel（<2>操作</2>，规则 1）。它说明按下后会做什么：只添加时是 Link 2 Notes，<3>primary</3>；只移除时是 Remove 1 Link，<4>danger</4>。既添加又移除时，它是 <5>primary</5> 的 Save Changes，按钮上方的一行文字把两件事都说明，添加在前：2 to link, 1 to remove（操作，规则 3）。没有任何改动时它被禁用，并说明这个列表是做什么用的：Link a Note。",
+    "pt": "<1>Uma ação, com a contagem</1>, e Cancel antes dela (<2>Ações</2>, regra 1). Ela diz o que o toque vai fazer: Link 2 Notes quando só adiciona, <3>primary</3>; Remove 1 Link quando só remove, <4>danger</4>. Quando adiciona e remove, é um Save Changes <5>primary</5>, e uma linha acima dos botões diz as duas coisas, a adição primeiro: 2 to link, 1 to remove (Ações, regra 3). Sem nada alterado, fica desativada e diz para que serve a lista: Link a Note."
   }
 }

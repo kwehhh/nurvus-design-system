@@ -24,7 +24,7 @@
   const lib = window.React ? window.ui : nurvusRespawn;
   const ORDER = lib.pickListOrder(NOTES, (n) => n.linked);
   const counts = (ticked) => ({ add: ticked.filter((id) => !NOTES.find((n) => n.id === id).linked).length, remove: NOTES.filter((n) => n.linked && !ticked.includes(n.id)).length });
-  const words = ({ add, remove }) => (add && remove ? `Link ${add}, Remove ${remove}` : remove ? `Remove ${remove}` : add ? `Link ${add}` : 'Link a Note');
+  const words = ({ add, remove }) => (add && remove ? 'Save Changes' : remove ? `Remove ${remove}` : add ? `Link ${add}` : 'Link a Note');
   const match = (query) => lib.pickListShown(ORDER.filter((n) => n.title.toLowerCase().includes(query.trim().toLowerCase())));
   if (window.React) {
     const h = React.createElement;
@@ -41,7 +41,7 @@
           h(lib.Layout, { display: 'flex', flexDirection: 'column', itemSpacing: lib.PICK_LIST.rowGap, role: 'group', 'aria-label': 'Notes', id: 'rows' },
             shown.rows.map((n) => h(lib.Checkbox, { key: n.id, label: n.title, hint: n.text, trailing: n.linked ? h(lib.Tag, { size: 'small' }, 'Linked') : undefined, checked: ticked.includes(n.id), onChange: (on) => setTicked((was) => (on ? [...was, n.id] : was.filter((id) => id !== n.id))) }))),
           shown.more ? h('p', { id: 'more' }, `Showing ${shown.rows.length} of ${shown.rows.length + shown.more}`) : null,
-          h(lib.Button, { id: 'action', type: c.remove ? 'danger' : 'primary', disabled: !c.add && !c.remove, onClick: apply }, words(c))));
+          h(lib.Button, { id: 'action', type: c.remove && !c.add ? 'danger' : 'primary', disabled: !c.add && !c.remove, onClick: apply }, words(c))));
     }
     if (ReactDOM.createRoot) ReactDOM.createRoot(app).render(h(Page)); else ReactDOM.render(h(Page), app);
   } else {
@@ -49,7 +49,7 @@
     let query = ''; let ticked = NOTES.filter((n) => n.linked).map((n) => n.id);
     const apply = () => { const c = counts(ticked); if (c.add || c.remove) window.applied.push(words(c)); };
     let action = r.Button({ id: 'action', disabled: true, children: 'Link a Note', onClick: apply });
-    const said = () => { const c = counts(ticked); action = action.update({ type: c.remove ? 'danger' : 'primary', disabled: !c.add && !c.remove, children: words(c) }); };
+    const said = () => { const c = counts(ticked); action = action.update({ type: c.remove && !c.add ? 'danger' : 'primary', disabled: !c.add && !c.remove, children: words(c) }); };
     const rows = r.spawn({ id: 'rows-box' });
     const more = r.spawn({ tag: 'p', id: 'more' });
     const draw = () => {
