@@ -4,13 +4,15 @@
 // thing, then one action that says what it will do. The rows are Checkboxes; this holds what the list adds to them:
 // its numbers and the order of its rows (the keys that go from row to row are pickListKeys.ts, the web's). Nothing is
 // drawn here, so React, Respawn, React Native and an app's own markup use the same rules.
+import type { Spacing } from './spacing';
 import metrics from './checkboxMetrics.json';
 
 /**
  * The list's numbers (Checkbox's metrics.json, `list`): its rows are 4 apart (one group), the search is 12 above them
- * (things that work together), and it draws at most 50 rows, then says to search.
+ * (things that work together), and it draws at most 50 rows, then says to search. The two gaps are typed as spacing
+ * steps, so a Layout's `itemSpacing` takes them as they are.
  */
-export const PICK_LIST: { rowGap: number; searchGap: number; most: number } = metrics.list;
+export const PICK_LIST = metrics.list as { rowGap: Spacing; searchGap: Spacing; most: number };
 
 /**
  * The rows in the list's order: what is ticked already comes first, in the order given, then the rest in the order

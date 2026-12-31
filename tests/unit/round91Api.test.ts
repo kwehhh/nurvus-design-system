@@ -40,3 +40,30 @@ test('iconGrow: an own picture, ThemeToggle and NavToggle grow by the icon butto
     assert.ok(fs.readFileSync(file, 'utf8').includes("{ 'data-icon-grow': 'own' }"), file);
   }
 });
+
+// Round 91: ImageViewer's current picture is an accent ring outside a gap of the ground's colour; the numbers are
+// metrics.json's, and the ring is 3:1 against the gap in every theme (the page colour, which the strip is drawn in).
+test('ImageViewer: the current picture\'s ring is read against its gap, 3:1 or more in every theme', () => {
+  const m = JSON.parse(fs.readFileSync('src/components/ImageViewer/metrics.json', 'utf8'));
+  assert.deepEqual([m.currentRing, m.currentGap, m.thumbDim, m.focusOffset, m.stripScrollPad], [2, 2, 0.6, 4, 16]);
+  assert.equal(m.focusOffset, m.currentGap + m.currentRing);
+  const native = JSON.parse(fs.readFileSync('native/src/shared/imageViewerMetrics.json', 'utf8'));
+  assert.equal(native.currentRing, 2);
+  const css = fs.readFileSync('src/components/ImageViewer/ImageViewer.scss', 'utf8');
+  assert.ok(css.includes('&[aria-current="true"] { box-shadow: 0 0 0 $image-viewer-current-gap var(--nv-bg), 0 0 0 #{$image-viewer-current-gap + $image-viewer-current-ring} var(--nv-accent); }'));
+  assert.ok(css.includes('&:not([aria-current="true"]) img { opacity: $image-viewer-thumb-dim; }'));
+  assert.ok(css.includes('&:focus-visible { outline: 2px solid var(--nv-text); outline-offset: $image-viewer-focus-offset; }'));
+  assert.ok(css.includes('scroll-padding-inline: $image-viewer-strip-scroll-pad;'));
+  assert.ok(!css.includes('box-shadow: 0 0 0 1px var(--nv-text)'));
+  const lum = (hex: string) => { const c = [0, 2, 4].map((i) => parseInt(hex.slice(1 + i, 3 + i), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a: string, b: string) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  let checked = 0;
+  for (const file of fs.readdirSync('src/themes').filter((f) => f.endsWith('.json') && !/^(look|roles)\./.test(f))) {
+    const c = JSON.parse(fs.readFileSync('src/themes/' + file, 'utf8')).colors as Record<string, string>;
+    if (!/^#[0-9a-f]{6}$/i.test(c.accent || '') || !/^#[0-9a-f]{6}$/i.test(c.bg || '')) continue;
+    assert.ok(ratio(c.accent, c.bg) >= 3, file + ' ring');
+    assert.ok(ratio(c.text, c.bg) >= 3, file + ' focus');
+    checked += 1;
+  }
+  assert.ok(checked >= 8);
+});

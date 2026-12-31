@@ -114,7 +114,7 @@ const kebab = (name) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 // Numbers that are not lengths: a weight, an icon's line on its 24 grid, a count of lines (Button's labelLines), the
 // current name's weight (LanguageSwitcher's currentWeight), how much the stage's colour dims what is out of view (ImageViewer's
 // minimapDim), a time in ms (Switch's slideMs).
-const UNITLESS = new Set(['fontWeight', 'iconStroke', 'labelLines', 'currentWeight', 'minimapDim', 'slideMs', 'dashInk']);
+const UNITLESS = new Set(['fontWeight', 'iconStroke', 'labelLines', 'currentWeight', 'minimapDim', 'slideMs', 'dashInk', 'thumbDim']);
 // A hairline stays its px at any text size (Tag's borderWidth), as a 1px border does in the SCSS.
 const PX = new Set(['borderWidth']);
 const value = (k, v) => (UNITLESS.has(k) ? v : PX.has(k) ? `${v}px` : rem(v));

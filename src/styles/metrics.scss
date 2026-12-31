@@ -87,6 +87,11 @@ $language-switcher-finger-target: 2.75rem;
 
 // ImageViewer: src/components/ImageViewer/metrics.json
 $image-viewer-border-width: 1px;
+$image-viewer-current-ring: 0.125rem;
+$image-viewer-current-gap: 0.125rem;
+$image-viewer-thumb-dim: 0.6;
+$image-viewer-focus-offset: 0.25rem;
+$image-viewer-strip-scroll-pad: 1rem;
 $image-viewer-minimap-inset: 1rem;
 $image-viewer-minimap-padding: 0.25rem;
 $image-viewer-minimap-radius: 0.5rem;

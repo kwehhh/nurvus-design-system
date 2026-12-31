@@ -457,6 +457,8 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     gap: $--space--8;
     padding: $--space--8 $--space--16;
     overflow-x: auto;
+    // Scrolled into view, a thumbnail keeps the strip's own 16 beside it: its ring is never cut at the strip's edge.
+    scroll-padding-inline: $image-viewer-strip-scroll-pad;
     border-top: 1px solid var(--nv-border);
     background: var(--nv-bg);
   }
@@ -474,7 +476,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     position: relative;
     transition: border-color 0.15s ease;
 
-    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.15s ease; }
 
     &::after {
       content: "";
@@ -489,8 +491,15 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     &:hover { border-color: var(--nv-border-strong); }
     &:hover::after { opacity: 0.08; }
     &:active::after { opacity: 0.16; }
-    &[aria-current="true"] { border-color: var(--nv-text); box-shadow: 0 0 0 1px var(--nv-text); }
-    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+    // The current picture: a ring in the accent outside a gap of the strip's colour (metrics.json: currentRing 2,
+    // currentGap 2). It was an edge in the text colour flush on the picture, about 1.1:1 against a light picture. The
+    // ring is read against the gap, not against the picture, so it shows whatever the picture is. The others are
+    // drawn at 60% until pointed at or reached by the keyboard. Shadows: nothing moves when the current one changes.
+    &[aria-current="true"] { box-shadow: 0 0 0 $image-viewer-current-gap var(--nv-bg), 0 0 0 #{$image-viewer-current-gap + $image-viewer-current-ring} var(--nv-accent); }
+    &:not([aria-current="true"]) img { opacity: $image-viewer-thumb-dim; }
+    &:not([aria-current="true"]):is(:hover, :focus-visible) img { opacity: 1; }
+    // The keyboard's focus is not the current mark: the text colour, outside where the accent ring sits.
+    &:focus-visible { outline: 2px solid var(--nv-text); outline-offset: $image-viewer-focus-offset; }
   }
 
   // The Keys panel: a card at the top right, over the photo.
@@ -606,9 +615,10 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     &:hover :is(img, .image-fallback) { border-color: var(--nv-border-strong); }
     &:hover .image-viewer-tile-picture::after { opacity: 0.08; }
     &:active .image-viewer-tile-picture::after { opacity: 0.16; }
-    &[aria-current="true"] :is(img, .image-fallback) { border-color: var(--nv-text); box-shadow: 0 0 0 1px var(--nv-text); }
+    // The current picture among all of them: the strip's mark, an accent ring outside a gap of the ground's colour.
+    &[aria-current="true"] :is(img, .image-fallback) { box-shadow: 0 0 0 $image-viewer-current-gap var(--nv-bg), 0 0 0 #{$image-viewer-current-gap + $image-viewer-current-ring} var(--nv-accent); }
     &:focus { outline: none; }
-    &:focus-visible :is(img, .image-fallback) { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+    &:focus-visible :is(img, .image-fallback) { outline: 2px solid var(--nv-text); outline-offset: $image-viewer-focus-offset; }
   }
 
   // The picture's frame: it holds the veil (hover, pressed) and the Current mark over the picture.
@@ -646,6 +656,7 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
 
   @media (prefers-reduced-motion: reduce) {
     .image-viewer-thumb,
+    .image-viewer-thumb img,
     .image-viewer-thumb::after,
     .image-viewer-tile :is(img, .image-fallback),
     .image-viewer-tile-picture::after { transition: none; }
