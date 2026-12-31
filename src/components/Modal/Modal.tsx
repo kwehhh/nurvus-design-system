@@ -40,6 +40,14 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
    */
   footer?: React.ReactNode;
   /**
+   * With a footer, one line above its buttons, under the footer's hairline and 8 from the buttons: what the press will
+   * do when the button's words cannot say it all ("2 to link, 1 to remove"). It stays in view with the buttons while
+   * the rest scrolls. Small and muted, at the end, where the action is. Give your words an id and the action
+   * `aria-describedby` that id, so a screen reader hears the line with the button; pass a no-break space when it has
+   * nothing to say, so the modal does not change height as it comes and goes.
+   */
+  footerNote?: React.ReactNode;
+  /**
    * What it grows out of, and shrinks back into: the card or row that was pressed (the element, or a function that
    * finds it). It then opens from that thing's place in 0.28s instead of from below, and the thing is hidden while the
    * modal is open, as if it had become it. Left out, or nothing found, or with less motion asked for: its own motion.
@@ -70,11 +78,12 @@ interface ModalContentProps {
   titleId?: string;
   children?: React.ReactNode;
   footer?: React.ReactNode;
+  footerNote?: React.ReactNode;
   onClose?: () => void;
 }
 
 /** What a modal holds: its head, what scrolls and its footer. Drawn once, or once in each pane while the content is swapped (contentKey). */
-function ModalContent({ title, titleId, children, footer, onClose }: ModalContentProps) {
+function ModalContent({ title, titleId, children, footer, footerNote, onClose }: ModalContentProps) {
   const foot = useFooterStack(footer);
   return (
     <>
@@ -85,6 +94,7 @@ function ModalContent({ title, titleId, children, footer, onClose }: ModalConten
         </div>
       ) : null }
       <div className="modal-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
+      { footer && !(footerNote === undefined || footerNote === null || footerNote === false || footerNote === '') ? <div className="modal-footer-note">{ footerNote }</div> : null }
       { footer ? <div ref={ foot.ref } className="modal-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
     </>
   );
@@ -109,6 +119,7 @@ export default function Modal({
   size = 'medium',
   children,
   footer,
+  footerNote,
   openFrom,
   openFromAnchors,
   contentKey,
@@ -164,7 +175,7 @@ export default function Modal({
   React.useEffect(() => () => { flight.current?.move.clear(); showOrigin(flight.current?.origin); }, []);
 
   // contentKey: what it holds is drawn in a pane, and the pane it held before plays its way out (src/windowSwap.ts).
-  const leaving = useWindowSwap(ref, contentKey, { title, children, footer }, state === 'open', swap, swapFrom, label);
+  const leaving = useWindowSwap(ref, contentKey, { title, children, footer, footerNote }, state === 'open', swap, swapFrom, label);
 
   const titleId = `${modalId}-title`;
   const modal = (
@@ -183,17 +194,17 @@ export default function Modal({
         onKeyDown={ (e) => { dialogKeydown(e.nativeEvent, e.currentTarget, onClose); onKeyDown?.(e); } }
       >
         { contentKey === undefined ? (
-          <ModalContent title={ title } titleId={ titleId } footer={ footer } onClose={ onClose }>{ children }</ModalContent>
+          <ModalContent title={ title } titleId={ titleId } footer={ footer } footerNote={ footerNote } onClose={ onClose }>{ children }</ModalContent>
         ) : (
           <>
             { /* What it held, playing its way out: out of the keyboard's and a screen reader's reach, and its title has no id (the one coming has it). */ }
             { leaving ? (
               <div key={ `pane-${leaving.key}` } ref={ leavingPane } className="modal-pane" data-pane="out" data-footer={ leaving.content.footer ? 'true' : undefined } aria-hidden="true">
-                <ModalContent title={ leaving.content.title } footer={ leaving.content.footer }>{ leaving.content.children }</ModalContent>
+                <ModalContent title={ leaving.content.title } footer={ leaving.content.footer } footerNote={ leaving.content.footerNote }>{ leaving.content.children }</ModalContent>
               </div>
             ) : null }
             <div key={ `pane-${contentKey}` } className="modal-pane" data-pane="in" data-footer={ footer ? 'true' : undefined }>
-              <ModalContent title={ title } titleId={ titleId } footer={ footer } onClose={ onClose }>{ children }</ModalContent>
+              <ModalContent title={ title } titleId={ titleId } footer={ footer } footerNote={ footerNote } onClose={ onClose }>{ children }</ModalContent>
             </div>
             { /* Says the new content's name when the keyboard did not have to move (src/windowSwap.ts, swapFocus). */ }
             <div className="window-live" role="status" aria-live="polite" />

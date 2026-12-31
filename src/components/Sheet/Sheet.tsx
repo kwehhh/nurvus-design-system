@@ -56,6 +56,14 @@ export interface SheetProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
    */
   footer?: React.ReactNode;
   /**
+   * With a footer, one line above its buttons, under the footer's hairline and 8 from the buttons: what the press will
+   * do when the button's words cannot say it all ("2 to link, 1 to remove"). It stays in view with the buttons while
+   * the rest scrolls. Small and muted, at the end, where the action is. Give your words an id and the action
+   * `aria-describedby` that id, so a screen reader hears the line with the button; pass a no-break space when it has
+   * nothing to say, so the sheet does not change height as it comes and goes.
+   */
+  footerNote?: React.ReactNode;
+  /**
    * Says which thing it is showing (a note's id). Change it while the sheet is open, with the new title, content and
    * footer, and the sheet swaps one for the other: what it held slides out one way as the new slides in from the other,
    * the sheet goes from the old height to the new, and the dimmed page behind does not change. One window, a new thing
@@ -79,11 +87,12 @@ interface SheetContentProps {
   side: SheetSide;
   children?: React.ReactNode;
   footer?: React.ReactNode;
+  footerNote?: React.ReactNode;
   onClose?: () => void;
 }
 
 /** What a sheet holds under its handle: its head, what scrolls and its footer. Drawn once, or once in each pane while the content is swapped (contentKey). */
-function SheetContent({ title, titleId, side, children, footer, onClose }: SheetContentProps) {
+function SheetContent({ title, titleId, side, children, footer, footerNote, onClose }: SheetContentProps) {
   const foot = useFooterStack(footer);
   return (
     <>
@@ -98,6 +107,7 @@ function SheetContent({ title, titleId, side, children, footer, onClose }: Sheet
         </div>
       ) : null }
       <div className="sheet-body" onScroll={ (e) => markScrolled(e.currentTarget) }>{ children }</div>
+      { footer && !(footerNote === undefined || footerNote === null || footerNote === false || footerNote === '') ? <div className="sheet-footer-note">{ footerNote }</div> : null }
       { footer ? <div ref={ foot.ref } className="sheet-footer" data-stacked={ foot.stacked ? 'true' : undefined }>{ foot.buttons }</div> : null }
     </>
   );
@@ -127,6 +137,7 @@ export default function Sheet({
   side = 'bottom',
   children,
   footer,
+  footerNote,
   contentKey,
   swap = 'slide',
   swapFrom = 'end',
@@ -159,7 +170,7 @@ export default function Sheet({
   }, [visible]);
 
   // contentKey: what it holds is drawn in a pane, and the pane it held before plays its way out (src/windowSwap.ts).
-  const leaving = useWindowSwap(ref, contentKey, { title, children, footer }, visible, swap, swapFrom, label);
+  const leaving = useWindowSwap(ref, contentKey, { title, children, footer, footerNote }, visible, swap, swapFrom, label);
 
   const titleId = `${sheetId}-title`;
   const sheet = (
@@ -179,17 +190,17 @@ export default function Sheet({
       >
         { side === 'right' ? null : <div className="sheet-handle" aria-hidden="true" /> }
         { contentKey === undefined ? (
-          <SheetContent title={ title } titleId={ titleId } side={ side } footer={ footer } onClose={ onClose }>{ children }</SheetContent>
+          <SheetContent title={ title } titleId={ titleId } side={ side } footer={ footer } footerNote={ footerNote } onClose={ onClose }>{ children }</SheetContent>
         ) : (
           <>
             { /* What it held, playing its way out: out of the keyboard's and a screen reader's reach, and its title has no id (the one coming has it). */ }
             { leaving ? (
               <div key={ `pane-${leaving.key}` } ref={ leavingPane } className="sheet-pane" data-pane="out" aria-hidden="true">
-                <SheetContent title={ leaving.content.title } side={ side } footer={ leaving.content.footer }>{ leaving.content.children }</SheetContent>
+                <SheetContent title={ leaving.content.title } side={ side } footer={ leaving.content.footer } footerNote={ leaving.content.footerNote }>{ leaving.content.children }</SheetContent>
               </div>
             ) : null }
             <div key={ `pane-${contentKey}` } className="sheet-pane" data-pane="in">
-              <SheetContent title={ title } titleId={ titleId } side={ side } footer={ footer } onClose={ onClose }>{ children }</SheetContent>
+              <SheetContent title={ title } titleId={ titleId } side={ side } footer={ footer } footerNote={ footerNote } onClose={ onClose }>{ children }</SheetContent>
             </div>
             { /* Says the new content's name when the keyboard did not have to move (src/windowSwap.ts, swapFocus). */ }
             <div className="window-live" role="status" aria-live="polite" />

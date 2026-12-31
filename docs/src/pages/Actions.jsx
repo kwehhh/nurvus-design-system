@@ -321,6 +321,9 @@ export default function Actions() {
         and the line names what goes, so it doesn&apos;t ask a second time. Asking twice teaches people to press through.
         With nothing changed it is disabled and says what the list is for (Link a Note).
       </T></p>
+      <p className="gd-p"><T>
+        In a <a href={ href('Components', 'Modal') }>Modal</a> or a <a href={ href('Components', 'Sheet') }>Sheet</a>, give that line as <code>footerNote</code>: it sits above the footer&apos;s buttons and stays in view while the rows scroll. Describe the action by it (<code>aria-describedby</code>), so a screen reader hears the line with the button.
+      </T></p>
       <div className="pt-demos">
         <Demo caption="It only adds: primary">
           <Button type="secondary">Cancel</Button>

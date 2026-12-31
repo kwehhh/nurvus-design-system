@@ -142,6 +142,109 @@ document.getElementById('app').append(spawn({
 }));
 ```
 
+### A Line Above the Buttons
+`footerNote` is one line above the footer's buttons, under its hairline and 8 from the buttons, small and muted at the end where the action is. Use it when the button's words cannot say all the press will do: a list that both links and removes has a plain Save Changes, and the line says "2 to link, 1 to remove" ([Actions](#/Patterns/Actions), rule 3). It stays in view with the buttons while the rows scroll, which a line at the end of the rows does not. Give your words an `id` and the action `aria-describedby` that id, so a screen reader hears the line with the button. Pass a no-break space when there is nothing to say, so the sheet keeps its height as the line comes and goes. One line: more than that belongs in what scrolls.
+```jsx
+import React from 'react';
+import { Button, Checkbox, Layout, Sheet, PICK_LIST, Tag } from '@nurvus/ui';
+
+const NOTES = [
+  { id: 'lake', title: 'By the lake', linked: true },
+  { id: 'packing', title: 'Packing list', linked: true },
+  { id: 'tickets', title: 'Tickets' },
+  { id: 'budget', title: 'Budget' },
+];
+
+const LinkNotes = () => {
+  const [open, setOpen] = React.useState(false);
+  const [ticked, setTicked] = React.useState(['lake', 'tickets', 'budget']);
+  const close = () => setOpen(false);
+  const add = ticked.filter((id) => !NOTES.find((n) => n.id === id).linked).length;
+  const remove = NOTES.filter((n) => n.linked && !ticked.includes(n.id)).length;
+  const words = add && remove ? 'Save Changes' : remove ? 'Remove ' + remove + (remove > 1 ? ' Links' : ' Link') : add ? 'Link ' + add + (add > 1 ? ' Notes' : ' Note') : 'Link a Note';
+  return (
+    <>
+      <Button type="secondary" icon="link" onClick={ () => setOpen(true) }>Linked Notes</Button>
+      <Sheet
+        visible={ open }
+        onClose={ close }
+        title="Linked Notes"
+        footerNote={ <span id="sheet-link-change">{ add && remove ? add + ' to link, ' + remove + ' to remove' : '\u00a0' }</span> }
+        footer={ (
+          <>
+            <Button type="secondary" onClick={ close }>Cancel</Button>
+            <Button type={ remove && !add ? 'danger' : 'primary' } disabled={ !add && !remove } aria-describedby="sheet-link-change" onClick={ close }>{ words }</Button>
+          </>
+        ) }
+      >
+        <Layout display="flex" flexDirection="column" itemSpacing={ PICK_LIST.rowGap } role="group" aria-label="Notes">
+          { NOTES.map((n) => (
+            <Checkbox
+              key={ n.id }
+              label={ n.title }
+              trailing={ n.linked ? <Tag size="small">Linked</Tag> : undefined }
+              checked={ ticked.includes(n.id) }
+              onChange={ (on) => setTicked((was) => (on ? [...was, n.id] : was.filter((id) => id !== n.id))) }
+            />
+          )) }
+        </Layout>
+      </Sheet>
+    </>
+  );
+};
+<LinkNotes />
+```
+
+```js respawn
+import { Button, Checkbox, Layout, Sheet, PICK_LIST, Tag, spawn } from '@nurvus/ui/respawn';
+
+const NOTES = [
+  { id: 'lake', title: 'By the lake', linked: true },
+  { id: 'packing', title: 'Packing list', linked: true },
+  { id: 'tickets', title: 'Tickets' },
+  { id: 'budget', title: 'Budget' },
+];
+let ticked = ['lake', 'tickets', 'budget'];
+
+const close = () => sheet.update({ visible: false });
+const line = spawn({ tag: 'span', id: 'sheet-link-change' });
+let action = Button({ type: 'primary', 'aria-describedby': 'sheet-link-change', onClick: close, children: 'Save Changes' });
+const said = () => {
+  const add = ticked.filter((id) => !NOTES.find((n) => n.id === id).linked).length;
+  const remove = NOTES.filter((n) => n.linked && !ticked.includes(n.id)).length;
+  line.textContent = add && remove ? add + ' to link, ' + remove + ' to remove' : '\u00a0';
+  action = action.update({
+    type: remove && !add ? 'danger' : 'primary',
+    disabled: !add && !remove,
+    children: add && remove ? 'Save Changes' : remove ? 'Remove ' + remove + (remove > 1 ? ' Links' : ' Link') : add ? 'Link ' + add + (add > 1 ? ' Notes' : ' Note') : 'Link a Note',
+  });
+};
+const sheet = Sheet({
+  visible: false,
+  mountEl: document.body,
+  onClose: close,
+  title: 'Linked Notes',
+  children: Layout({
+    display: 'flex',
+    flexDirection: 'column',
+    itemSpacing: PICK_LIST.rowGap,
+    role: 'group',
+    'aria-label': 'Notes',
+    children: NOTES.map((n) => Checkbox({
+      label: n.title,
+      trailing: n.linked ? Tag({ size: 'small', children: 'Linked' }) : undefined,
+      defaultChecked: ticked.includes(n.id),
+      onChange: (on) => { ticked = on ? [...ticked, n.id] : ticked.filter((id) => id !== n.id); said(); },
+    })),
+  }),
+  footerNote: line,
+  footer: [Button({ type: 'secondary', onClick: close, children: 'Cancel' }), action],
+});
+said();
+
+document.getElementById('app').append(Button({ type: 'secondary', icon: 'link', onClick: () => sheet.update({ visible: true }), children: 'Linked Notes' }));
+```
+
 ### Beside the Page
 `side="right"`: it slides in from the window's right edge, its whole height and at most 25rem wide (the whole width on a narrow screen), for a list to look at beside the page, such as a desk's notifications. Its Close sits beside its title, as on every sheet; Esc and a click on the page behind close it too, and focus goes back to the button that opened it.
 

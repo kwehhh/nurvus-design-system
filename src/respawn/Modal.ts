@@ -34,6 +34,8 @@ export interface ModalProps extends ElementProps {
    * the React Modal's. Always in reach, the keyboard up too. Patterns › Actions.
    */
   footer?: Child;
+  /** With a footer, one line above its buttons, under the footer's hairline and 8 from the buttons: what the press will do when the button's words cannot say it all. Give your words an id and the action aria-describedby that id. */
+  footerNote?: Child;
   /** What it grows out of, and shrinks back into: the card or row that was pressed (the element, or a function that finds it). Hidden while the modal is open. As the React Modal's. */
   openFrom?: ExpandOrigin;
   /** With openFrom, what keeps its place while the rest fades: pairs of CSS selectors, one in the thing pressed and one in the modal. */
@@ -76,7 +78,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
   const scrim = spawn({ className: classNames('modal-scrim', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', onClick: () => current.onClose?.() });
 
   const build = () => {
-    const { title, label, children, footer, className, visible: _visible, size: _size, onClose: _onClose, onClosed: _onClosed, id: _id, openFrom: _openFrom, openFromAnchors: _anchors, contentKey, swap: _swap, swapFrom: _swapFrom, events, ...rest } = current;
+    const { title, label, children, footer, footerNote, className, visible: _visible, size: _size, onClose: _onClose, onClosed: _onClosed, id: _id, openFrom: _openFrom, openFromAnchors: _anchors, contentKey, swap: _swap, swapFrom: _swapFrom, events, ...rest } = current;
     const titleId = `${modalId}-title`;
     const content = [
       title
@@ -90,6 +92,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
         : null,
       // Its body says when it has scrolled, so the line where its rows are cut shows (as the React Modal).
       { className: 'modal-body', events: { scroll: (_event: Event, node: HTMLElement) => markScrolled(node) }, children },
+      footer && !(footerNote === undefined || footerNote === null || footerNote === false || footerNote === '') ? { className: 'modal-footer-note', children: footerNote } : null,
       footer ? { className: 'modal-footer', children: footer } : null,
     ];
     return spawn<HTMLDivElement>({

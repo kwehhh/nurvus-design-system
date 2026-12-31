@@ -39,6 +39,8 @@ export interface SheetProps extends ElementProps {
    * keyboard up too. Patterns › Actions.
    */
   footer?: Child;
+  /** With a footer, one line above its buttons, under the footer's hairline and 8 from the buttons: what the press will do when the button's words cannot say it all. Give your words an id and the action aria-describedby that id. */
+  footerNote?: Child;
   /**
    * Says which thing it is showing (a note's id). update({ contentKey, title, children, footer }) while it is open swaps
    * one for the other: what it held slides out one way as the new slides in from the other, the sheet goes from the old
@@ -82,7 +84,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
   const body = (children: Child) => ({ className: 'sheet-body', events: { scroll: (_event: Event, node: HTMLElement) => markScrolled(node) }, children });
 
   const build = () => {
-    const { title, label, children, footer, className, visible: _visible, variant: _variant, side, onClose: _onClose, onClosed: _onClosed, id: _id, contentKey, swap: _swap, swapFrom: _swapFrom, events, ...rest } = current;
+    const { title, label, children, footer, footerNote, className, visible: _visible, variant: _variant, side, onClose: _onClose, onClosed: _onClosed, id: _id, contentKey, swap: _swap, swapFrom: _swapFrom, events, ...rest } = current;
     const titleId = `${sheetId}-title`;
     const content = [
       !title && side !== 'right' ? null : {
@@ -93,6 +95,7 @@ export default function Sheet(props: SheetProps = {}): NurvusElement<HTMLDivElem
         ],
       },
       body(children),
+      footer && !(footerNote === undefined || footerNote === null || footerNote === false || footerNote === '') ? { className: 'sheet-footer-note', children: footerNote } : null,
       footer ? { className: 'sheet-footer', children: footer } : null,
     ];
     return spawn<HTMLDivElement>({

@@ -213,6 +213,26 @@
     }
   }
 
+  // footerNote: one line above the footer's buttons, saying what the press will do when the button's words cannot say
+  // it all. It takes the footer's hairline and its room above (so the body is as far from the line as without it);
+  // the buttons follow 8 under it (things that work together), with no second hairline. Small and muted, at the end,
+  // where the action is.
+  .modal-footer-note {
+    flex: none;
+    margin: 0 calc(-1 * var(--nurvus-modal-pad));
+    padding: var(--nurvus-modal-footer-above) var(--nurvus-modal-pad) 0;
+    border-top: 1px solid var(--nv-border);
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+    text-align: end;
+
+    + .modal-footer {
+      padding-top: $modal-footer-note-gap;
+      border-top: 0;
+    }
+  }
+
   [data-footer="true"] > & .modal-body { padding-bottom: var(--nurvus-modal-body-below-footer); }
 
   // contentKey: what it holds is in a pane, so it can be swapped for another thing while the window and the dimmed page

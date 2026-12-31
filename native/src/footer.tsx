@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { Text as RNText, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
+import { face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import metrics from './shared/metrics.json';
 import { footerStacks, stackOrder } from './shared/footer';
 
@@ -37,6 +38,10 @@ export interface FooterProps {
   gap: number;
   /** The footer's padding at each side: its room is its width less these. */
   pad: number;
+  /** One line above the buttons, 8 from them (noteGap), small and muted at the end: what the press will do. */
+  note?: React.ReactNode;
+  /** From the line to the buttons: the window's footerNoteGap. */
+  noteGap?: number;
   /** Each at its own width at the right edge (a Modal from 640 wide up), not sharing the width. */
   atEnd?: boolean;
   /** The footer's own look: its hairline, padding and margins. */
@@ -47,7 +52,10 @@ export interface FooterProps {
 }
 
 /** A Modal's or a Sheet's footer: its buttons in a row, or stacked when they don't fit side by side. */
-export default function Footer({ footer, gap, pad, atEnd = false, style, testID, onLayout }: FooterProps) {
+export default function Footer({ footer, note, noteGap = 8, gap, pad, atEnd = false, style, testID, onLayout }: FooterProps) {
+  const { colors } = useNurvusTheme();
+  const fonts = useNurvusFonts();
+  const said = note === undefined || note === null || note === false || note === '' ? null : note;
   const buttons = buttonsOf(footer);
   const [own, setOwn] = useState<Record<string, number>>({});
   const [room, setRoom] = useState<number | null>(null);
@@ -59,12 +67,30 @@ export default function Footer({ footer, gap, pad, atEnd = false, style, testID,
     setOwn((was) => (was[key] === width ? was : { ...was, [key]: width }));
   };
 
+  const row: ViewStyle = stacked ? { flexDirection: 'column', gap: metrics.stackGap } : { flexDirection: 'row', justifyContent: atEnd ? 'flex-end' : 'flex-start', gap };
+  const measure = (event: LayoutChangeEvent) => { setRoom(event.nativeEvent.layout.width - 2 * pad); onLayout?.(event); };
+  // With a line above the buttons, the footer's hairline and room are over the line, and the buttons follow it.
+  if (said !== null) {
+    return (
+      <View testID={ testID } onLayout={ measure } style={ style }>
+        <View testID={ testID + '-note' } style={ { marginBottom: noteGap } }>
+          { typeof said === 'string' || typeof said === 'number'
+            ? <RNText style={ [typeStyle('caption', 0, fonts), face('sans', '400', fonts), { color: colors['text-muted'], textAlign: 'right' }] }>{ said }</RNText>
+            : said }
+        </View>
+        <View style={ row }>{ inside() }</View>
+      </View>
+    );
+  }
   return (
-    <View
-      testID={ testID }
-      onLayout={ (event) => { setRoom(event.nativeEvent.layout.width - 2 * pad); onLayout?.(event); } }
-      style={ [style, stacked ? { flexDirection: 'column', gap: metrics.stackGap } : { flexDirection: 'row', justifyContent: atEnd ? 'flex-end' : 'flex-start', gap }] }
-    >
+    <View testID={ testID } onLayout={ measure } style={ [style, row] }>
+      { inside() }
+    </View>
+  );
+
+  function inside() {
+    return (
+    <>
       { drawn.map(({ key, node }) => (
         <View key={ key } style={ atEnd ? { flexGrow: 0, flexShrink: 0 } : stacked ? undefined : { flexGrow: 1, flexShrink: 1, flexBasis: 0, minWidth: known ? own[key] : 0 } }>
           { node }
@@ -83,6 +109,7 @@ export default function Footer({ footer, gap, pad, atEnd = false, style, testID,
           </View>
         )) }
       </View>
-    </View>
-  );
+    </>
+    );
+  }
 }

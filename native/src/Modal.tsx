@@ -35,6 +35,12 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
    */
   footer?: React.ReactNode;
   /**
+   * With a footer, one line above its buttons, under the footer's hairline and 8 from the buttons: what the press will
+   * do when the button's words cannot say it all ("2 to link, 1 to remove"). Small and muted, at the end. Give the
+   * action an accessibilityHint with the same words, so a screen reader hears them with the button. As @nurvus/ui's.
+   */
+  footerNote?: React.ReactNode;
+  /**
    * Says which thing it is showing (a note's id). Change it while the modal is open, with the new title, content and
    * footer, and the modal swaps one for the other: what it held slides out one way as the new slides in from the other,
    * the box goes from the old size to the new, and the dimmed page behind does not change. One window, a new thing in
@@ -76,7 +82,7 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * the phone asks for less motion). On a phone it takes the screen's width, 16 from each edge. Reads the phone's
  * insets from react-native-safe-area-context's SafeAreaProvider (an Expo app has one); without it, none.
  */
-export default function Modal({ visible = false, onClose, onClosed, title, label, size = 'medium', children, footer, contentKey, swap = 'slide', swapFrom = 'end', id, style, ...restProps }: ModalProps) {
+export default function Modal({ visible = false, onClose, onClosed, title, label, size = 'medium', children, footer, footerNote, contentKey, swap = 'slide', swapFrom = 'end', id, style, ...restProps }: ModalProps) {
   const { colors, look: themeLook, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width, height: screen } = useWindowDimensions();
@@ -142,7 +148,7 @@ export default function Modal({ visible = false, onClose, onClosed, title, label
 
   // contentKey: what it holds is drawn in a pane, and the pane it held before plays its way out (windowSwap.tsx). The
   // room its panes do not take: its padding and its 1 edge, on each side.
-  const swapping = useWindowSwap(contentKey, { title, children, footer }, visible, swap, swapFrom, {
+  const swapping = useWindowSwap(contentKey, { title, children, footer, footerNote }, visible, swap, swapFrom, {
     frameY: 2 * pad + 2, frameX: 2 * pad + 2,
     most: screen - 2 * edge - insets.top - insets.bottom,
     wide: Math.min(width - 2 * edge - insets.left - insets.right, metrics.sizes[size].maxWidth),
@@ -150,7 +156,7 @@ export default function Modal({ visible = false, onClose, onClosed, title, label
   }, named);
   // Its head, what scrolls and its footer: once, or once in each pane while the content is swapped. `live`: the one
   // that takes a press and carries the ids; the one leaving is only drawn.
-  const content = (c: { title?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode }, live: boolean) => (
+  const content = (c: { title?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode; footerNote?: React.ReactNode }, live: boolean) => (
     <>
       { c.title ? (
         <View testID={ live ? 'nurvus-modal-head' : undefined } style={ [{ flexDirection: 'row', alignItems: bar ? 'center' : 'flex-start', gap: 8, minHeight: metrics.headHeight + 2 * over, marginTop: -over, marginBottom: headBelow - over, zIndex: over ? 1 : undefined }, bar ? { marginTop: -reach, marginHorizontal: -reach, paddingVertical: 2, paddingHorizontal: 4 } : null] }>
@@ -171,7 +177,7 @@ export default function Modal({ visible = false, onClose, onClosed, title, label
       <ScrollView onScroll={ live ? (e) => setScrolled(e.nativeEvent.contentOffset.y > 0) : undefined } scrollEventThrottle={ 16 } style={ { flexGrow: 0, flexShrink: 1 } } contentContainerStyle={ { paddingTop: c.title ? headBelow - 1 : 0, paddingBottom: c.footer ? bodyBelowFooter : 0 } }>{ c.children }</ScrollView>
       { /* The footer: pinned under what scrolls, a hairline across the modal above it; its buttons share the width on a phone, at the right edge from 640 wide, stacked when they don't fit. */ }
       { c.footer ? (
-        <Footer testID={ live ? 'nurvus-modal-footer' : 'nurvus-modal-footer-leaving' } footer={ c.footer } gap={ metrics.footerGap } pad={ pad } atEnd={ wide } style={ { marginHorizontal: -pad, paddingHorizontal: pad, paddingTop: footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
+        <Footer testID={ live ? 'nurvus-modal-footer' : 'nurvus-modal-footer-leaving' } footer={ c.footer } note={ c.footerNote } noteGap={ metrics.footerNoteGap } gap={ metrics.footerGap } pad={ pad } atEnd={ wide } style={ { marginHorizontal: -pad, paddingHorizontal: pad, paddingTop: footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
       ) : null }
     </>
   );
@@ -202,7 +208,7 @@ export default function Modal({ visible = false, onClose, onClosed, title, label
           ] }
           { ...restProps }
         >
-          { contentKey === undefined ? content({ title, children, footer }, true) : (
+          { contentKey === undefined ? content({ title, children, footer, footerNote }, true) : (
             <>
               { /* What it held, playing its way out: over the box, at the size it had, out of a press's and a screen reader's reach. */ }
               { swapping.leaving ? (
@@ -211,7 +217,7 @@ export default function Modal({ visible = false, onClose, onClosed, title, label
                 </Animated.View>
               ) : null }
               <Animated.View key={ `pane-${contentKey}` } testID="nurvus-modal-pane" onLayout={ swapping.onPaneLayout } style={ [{ flexShrink: 1, minHeight: 0 }, swapping.arrivingStyle] }>
-                <View style={ { flexShrink: 1, minHeight: 0 } }>{ content({ title, children, footer }, true) }</View>
+                <View style={ { flexShrink: 1, minHeight: 0 } }>{ content({ title, children, footer, footerNote }, true) }</View>
               </Animated.View>
             </>
           ) }

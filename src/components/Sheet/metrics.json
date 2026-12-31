@@ -23,6 +23,7 @@
   "footerAbove": 16,
   "footerAboveWide": 16,
   "footerGap": 12,
+  "footerNoteGap": 8,
   "footerBelow": 16,
   "footerBelowWide": 16,
   "sideMaxWidth": 400,

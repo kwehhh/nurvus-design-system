@@ -17,6 +17,7 @@
   "footerAbove": 16,
   "footerAboveWide": 16,
   "footerGap": 12,
+  "footerNoteGap": 8,
   "sizes": {
     "small": { "maxWidth": 400 },
     "medium": { "maxWidth": 460 },

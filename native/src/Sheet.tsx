@@ -51,6 +51,12 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
    */
   footer?: React.ReactNode;
   /**
+   * With a footer, one line above its buttons, under the footer's hairline and 8 from the buttons: what the press will
+   * do when the button's words cannot say it all ("2 to link, 1 to remove"). Small and muted, at the end. Give the
+   * action an accessibilityHint with the same words, so a screen reader hears them with the button. As @nurvus/ui's.
+   */
+  footerNote?: React.ReactNode;
+  /**
    * Says which thing it is showing (a note's id). Change it while the sheet is open, with the new title, content and
    * footer, and the sheet swaps one for the other: what it held slides out one way as the new slides in from the other,
    * the sheet goes from the old height to the new, and the dimmed page behind does not change. One window, a new thing
@@ -143,7 +149,7 @@ const WIDE_SHEET = { ...sheetMetrics, paddingX: sheetMetrics.paddingXWide, handl
 const CLOSE = sheetMetrics.close as { type: 'ghost'; tone: 'muted'; size: 'medium'; icon: 'close'; flush: 'end'; label: string };
 
 export default function Sheet({ visible = false, onClose,
-  onClosed, title, label, variant = 'modal', side = 'bottom', children, footer, contentKey, swap = 'slide', swapFrom = 'end', id, style, ...restProps }: SheetProps) {
+  onClosed, title, label, variant = 'modal', side = 'bottom', children, footer, footerNote, contentKey, swap = 'slide', swapFrom = 'end', id, style, ...restProps }: SheetProps) {
   const { colors, look: themeLook } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width, height } = useWindowDimensions();
@@ -243,14 +249,14 @@ export default function Sheet({ visible = false, onClose,
   // (windowSwap.tsx). The room its panes do not take: its padding, its 1 edge and, from the foot, its handle.
   const paneTop = right ? M.sidePadding + insets.top : M.paddingTop + M.handleHeight + M.handleBelow;
   const paneSide = right ? M.sidePadding : M.paddingX;
-  const swapping = useWindowSwap(contentKey, { title, children, footer }, visible, swap, swapFrom, {
+  const swapping = useWindowSwap(contentKey, { title, children, footer, footerNote }, visible, swap, swapFrom, {
     frameY: paneTop + 1 + (right ? 1 : 0) + (footer ? (right ? M.sidePadding : M.footerBelow) + under : 0), frameX: 2 * paneSide + (right ? 1 : 2),
     most: right ? height : room * 0.92,
     rtl: I18nManager.isRTL,
   }, named);
   // Its head, what scrolls and its footer: once, or once in each pane while the content is swapped. `live`: the one
   // that takes a press, a swipe and the ids; the one leaving is only drawn.
-  const content = (c: { title?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode }, live: boolean) => (
+  const content = (c: { title?: React.ReactNode; children?: React.ReactNode; footer?: React.ReactNode; footerNote?: React.ReactNode }, live: boolean) => (
     <>
         { /* A Close you can see, beside its title (Patterns › Actions, rule 8). A sheet from the foot with no title
            draws no head at all, as on the web: what it holds starts 16 under the handle. A side sheet keeps its Close either way: it has no handle to swipe. */ }
@@ -272,7 +278,7 @@ export default function Sheet({ visible = false, onClose,
         <ScrollView keyboardShouldPersistTaps="handled" onLayout={ live ? (e) => { parts.current.body = e.nativeEvent.layout.y; } : undefined } onScroll={ live ? (e) => { scrollY.current = e.nativeEvent.contentOffset.y; setScrolled(e.nativeEvent.contentOffset.y > 0); } : undefined } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: c.footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: cutBelowOf(c.title) - 1, paddingBottom: c.footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + under } }>{ c.children }</ScrollView>
         { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width, or stack when they don't fit (footer.tsx). */ }
         { c.footer ? (
-          <Footer testID={ live ? 'nurvus-sheet-footer' : 'nurvus-sheet-footer-leaving' } onLayout={ live ? (e) => { parts.current.foot = e.nativeEvent.layout.y; } : undefined } footer={ c.footer } gap={ M.footerGap } pad={ M.paddingX } style={ { marginHorizontal: -M.paddingX, paddingHorizontal: M.paddingX, paddingTop: M.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
+          <Footer testID={ live ? 'nurvus-sheet-footer' : 'nurvus-sheet-footer-leaving' } onLayout={ live ? (e) => { parts.current.foot = e.nativeEvent.layout.y; } : undefined } footer={ c.footer } note={ c.footerNote } noteGap={ M.footerNoteGap } gap={ M.footerGap } pad={ M.paddingX } style={ { marginHorizontal: -M.paddingX, paddingHorizontal: M.paddingX, paddingTop: M.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />
         ) : null }
     </>
   );
@@ -305,7 +311,7 @@ export default function Sheet({ visible = false, onClose,
             // Says "this is a sheet", and where a swipe down starts (with the title).
             <View testID="nurvus-sheet-handle" importantForAccessibility="no" accessibilityElementsHidden style={ { width: M.handleWidth, height: M.handleHeight, marginBottom: M.handleBelow, alignSelf: 'center', borderRadius: 9999, backgroundColor: colors['border-strong'] } } />
           ) }
-          { contentKey === undefined ? content({ title, children, footer }, true) : (
+          { contentKey === undefined ? content({ title, children, footer, footerNote }, true) : (
             <>
               { /* What it held, playing its way out: over the sheet, at the size it had, out of a press's and a screen reader's reach. */ }
               { swapping.leaving ? (
@@ -314,7 +320,7 @@ export default function Sheet({ visible = false, onClose,
                 </Animated.View>
               ) : null }
               <Animated.View key={ `pane-${contentKey}` } testID="nurvus-sheet-pane" onLayout={ (e) => { parts.current.pane = e.nativeEvent.layout.y; swapping.onPaneLayout(e); } } style={ [{ flexShrink: 1, minHeight: 0 }, right ? { flex: 1 } : null, swapping.arrivingStyle] }>
-                <View style={ [{ flexShrink: 1, minHeight: 0 }, right ? { flex: 1 } : null] }>{ content({ title, children, footer }, true) }</View>
+                <View style={ [{ flexShrink: 1, minHeight: 0 }, right ? { flex: 1 } : null] }>{ content({ title, children, footer, footerNote }, true) }</View>
               </Animated.View>
             </>
           ) }

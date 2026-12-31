@@ -252,6 +252,26 @@ $sheet-ease: $motion-sheet-move-easing;
     }
   }
 
+  // footerNote: one line above the footer's buttons, saying what the press will do when the button's words cannot say
+  // it all. It takes the footer's hairline and its room above (so the body is as far from the line as without it);
+  // the buttons follow 8 under it (things that work together), with no second hairline. Small and muted, at the end,
+  // where the action is.
+  .sheet-footer-note {
+    flex: none;
+    margin: 0 calc(-1 * var(--nurvus-sheet-pad-x));
+    padding: var(--nurvus-sheet-footer-above) var(--nurvus-sheet-pad-x) 0;
+    border-top: 1px solid var(--nv-border);
+    color: var(--nv-text-muted);
+    font-size: var(--nv-type-caption-size);
+    line-height: var(--nv-type-caption-line);
+    text-align: end;
+
+    + .sheet-footer {
+      padding-top: $sheet-footer-note-gap;
+      border-top: 0;
+    }
+  }
+
   // With no head (a sheet from the foot with no title), what it holds starts 16 under the handle (handleBelow), and
   // the line where it is cut is as far under the handle as the sheet's top is over it (paddingTop, 8): only the rest of
   // the handle's 16 is inside what scrolls, so rows are never cut right at the handle.

@@ -140,6 +140,9 @@ export default function PickListPage() {
         <a href={ href('Components', 'Sheet') }>Sheet</a> on a phone, titled with what the list holds (Linked Notes). The
         rows scroll inside it and the two buttons are its footer, so the action and its count are always in view.
       </T></p>
+      <p className="gd-p"><T>
+        The line that says both (2 to link, 1 to remove) is the window&apos;s <code>footerNote</code>: one line above the buttons, in the footer, so it never scrolls away with the rows.
+      </T></p>
 
       <h2 className="gd-h2"><T>When Not To</T></h2>
       <ul className="gd-list">
