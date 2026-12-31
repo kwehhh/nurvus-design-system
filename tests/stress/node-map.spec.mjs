@@ -620,6 +620,18 @@ test('full cards never lie over each other: one with no room stays a small card 
     expect(overlaps(now.cards)).toBe(0);
   }
   expect(seen.size).toBeGreaterThan(2);
+  // The map's own buttons stay over the cards, the active one too: drag it under Fit, and Fit is still what is pressed.
+  const fit = await page.getByRole('button', { name: 'Fit' }).boundingBox();
+  const active = (await read(page)).cards.find((c) => c.active);
+  await page.mouse.move(box.x + 20, box.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 20 + (fit.x + fit.width / 2 - box.x - active.box[0]), box.y + 20 + (fit.y + fit.height / 2 - box.y - active.box[1]), { steps: 8 });
+  await page.mouse.up();
+  await rest(page);
+  const under = await read(page);
+  const lifted = under.cards.find((c) => c.active);
+  expect(lifted && Math.abs(lifted.box[0] - (fit.x + fit.width / 2 - box.x)) < lifted.box[2] / 2 && Math.abs(lifted.box[1] - (fit.y + fit.height / 2 - box.y)) < lifted.box[3] / 2, 'the active card is under Fit (so this check can see it)').toBe(true);
+  expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y).closest('.node-map-controls'), [fit.x + fit.width / 2, fit.y + fit.height / 2]), 'Fit is over the active card').toBe(true);
   // Only the active one, when asked.
   const one = await close('&cards=active');
   expect(one.cards.length).toBe(1);

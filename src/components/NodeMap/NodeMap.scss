@@ -78,6 +78,9 @@
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
+    // A layer of its own, so the active card's lift stays among the cards: the map's buttons, which come after the
+    // layer, are always over it and can be pressed with a card under them, and nothing lifts over the page's own bars.
+    z-index: 0;
   }
   .node-map-card {
     position: absolute;
