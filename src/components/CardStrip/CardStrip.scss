@@ -13,43 +13,143 @@
 // content's line (scroll-padding: a card always comes to rest there, and a focused one is never under the edge).
 // No scrollbar is drawn: one that came and went with the cards would move what is under the strip. A finger or a
 // trackpad slides it, the arrow keys move along it, and a mouse has the two arrows.
+//
+// The strip is a row of two: the view (the list that scrolls, and the two arrows over its ends) and, when the app
+// gives one, the control that stays (`pinned`), which never slides. That control is beside the cards, at the strip's
+// end, 8 from them, and the cards are then cut at their own end (the ring's 4 past it), not at the window's; where it
+// would leave the cards less than a whole card and 32 of the next (src/cardStrip.ts cardStripPinned, which the script
+// writes as data-pinned), it is under them, 8 below, and the cards have the whole row again.
+$card-strip-arrow-room: $card-strip-arrow + $card-strip-arrow-gap;
+
 .#{$cls-prefix}.card-strip {
   --card-strip-bleed: 0px;
   --card-strip-pad: max(var(--card-strip-bleed), #{$card-strip-ring-room});
+  // The room at the cards' end: the same, but only the ring's beside a control that stays.
+  --card-strip-pad-end: var(--card-strip-pad);
   --card-strip-card-pad: #{$card-strip-padding};
   @media (min-width: map-get($nurvus-breakpoints, sm)) { --card-strip-card-pad: #{$card-strip-padding-wide}; }
   position: relative;
-  // Its own box is the cards' alone: the list's reach past it (below) does not fold into the strip's own margins.
-  display: flow-root;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $card-strip-pinned-gap;
   // In a row or a grid it takes the room it is given, never the width of its cards.
   min-width: 0;
   max-width: 100%;
 
+  &[data-pinned="beside"] { --card-strip-pad-end: #{$card-strip-ring-room}; }
+
+  // The cards' own box: the list's reach past it (below) does not fold into its margins, and the arrows are placed
+  // by it. It takes what the control that stays leaves; with that control under the cards, the whole row.
+  .card-strip-view {
+    position: relative;
+    display: flow-root;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  &[data-pinned="under"] .card-strip-view { flex-basis: 100%; }
+
+  // The control that stays: the app's own (a button that adds a card). Never in what scrolls, so it is always in
+  // view and no card is ever under it.
+  .card-strip-pinned {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: $card-strip-gap;
+    max-width: 100%;
+  }
+
+  // What the cards are seen through: as wide as the list, less an arrow's room at an end that shows one (below). It
+  // cuts and never scrolls; the list inside it keeps its own box whatever is cut, so nothing moves when an arrow
+  // comes or goes. What is fixed to the window (a Tooltip, the cards' menu) is not cut by it.
+  .card-strip-window {
+    margin-block: -$card-strip-ring-room;
+    margin-inline: calc(var(--card-strip-cut-start, 0px) - var(--card-strip-pad)) calc(var(--card-strip-cut-end, 0px) - var(--card-strip-pad-end));
+    overflow: hidden;
+    @supports (overflow: clip) { overflow: clip; }
+  }
+
   .card-strip-track {
     display: flex;
     gap: $card-strip-gap;
-    margin: (-$card-strip-ring-room) calc(-1 * var(--card-strip-pad));
-    padding: $card-strip-ring-room var(--card-strip-pad);
+    margin-block: 0;
+    margin-inline: calc(-1 * var(--card-strip-cut-start, 0px)) calc(-1 * var(--card-strip-cut-end, 0px));
+    padding-block: $card-strip-ring-room;
+    padding-inline: var(--card-strip-pad) var(--card-strip-pad-end);
     list-style: none;
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--card-strip-pad);
+    scroll-padding-inline: var(--card-strip-pad) var(--card-strip-pad-end);
     // Sliding past an end is not the browser's Back.
     overscroll-behavior-x: contain;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
 
     &::-webkit-scrollbar { display: none; }
+
+    // The end of the row is always a place to rest (nothing to see: no width, and the gap before it taken back), so
+    // what follows the last card can be slid whole into view whatever its width.
+    &::after {
+      content: "";
+      flex: none;
+      width: 0;
+      margin-inline-start: -$card-strip-gap;
+      scroll-snap-align: end;
+    }
   }
 
   .card-strip-item {
+    position: relative;
     display: flex;
     flex: none;
     margin: 0;
     padding: 0;
     scroll-snap-align: start;
   }
+
+  // A card's own control: its one action's button (Remove), or the "more" button of its menu when it has two or
+  // more. A small round ghost Button (32) beside the card's button in the list item, never inside it (a button in a
+  // button is not HTML, and a screen reader would read one control). It stands over the card's end, 4 in, at the
+  // row's middle, and the card keeps that room clear whether the button shows or not: its words are cut 4 before the
+  // button, never under it, and nothing moves when it shows. To a finger the button is 44 (Button's own reach), 2
+  // past the card's end, inside the 8 between cards. No transform here either: its Tooltip and the menu are fixed to
+  // the window.
+  .card-strip-item[data-actions] .card-strip-card {
+    padding-inline-end: calc(#{$card-strip-action-inset + $card-strip-action-button + $card-strip-action-gap} - #{$card-strip-border-width});
+  }
+
+  .card-strip-more {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: $card-strip-action-inset;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+
+    > * { pointer-events: auto; }
+  }
+
+  // With a mouse the control shows on the card under the pointer, on the card that holds the keyboard's focus (the
+  // card's own button or the control), and while its menu is open: a row of cards stays a row of titles until one
+  // is pointed at. Under a finger nothing can point, so it always shows. It is always there for the keyboard and a
+  // screen reader: only its drawing waits.
+  @media (hover: hover) and (pointer: fine) {
+    .card-strip-more {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .card-strip-item:hover .card-strip-more,
+    .card-strip-item:focus-within .card-strip-more,
+    .card-strip-item[data-open="true"] .card-strip-more { opacity: 1; }
+  }
+
+  // The one menu the cards share, filled for the card whose button opened it: a Dropdown's own popup (its look, its
+  // keys, its way in), but fixed to the window, so nothing it is in cuts it: not the list that scrolls, not a Modal.
+  // Its home takes no room in the strip.
+  .card-strip-menu { display: contents; }
 
   // A card: a Panel's look at a small card's size (the surface, a hairline, the app's own fill in its place), and a
   // Panel's press: the text washed in at 6% under the pointer and 12% while pressed; NURVUS's ring from the keyboard.
@@ -138,7 +238,9 @@
     color: var(--nv-text-muted);
   }
 
-  // The app's own controls after the last card: in the row, at its middle, 8 apart.
+  // The app's own controls after the last card: in the row, at its middle, 8 apart. Not a place the row comes to
+  // rest on (no scroll-snap-align): a browser that is asked to rest again goes to the place that holds the focus, so
+  // pressing a control here slid the whole row to its end.
   .card-strip-after {
     display: flex;
     flex: none;
@@ -146,13 +248,13 @@
     gap: $card-strip-gap;
     margin: 0;
     padding: 0;
-    scroll-snap-align: start;
   }
 
   // The arrows: for a mouse only (a finger slides the cards, the keyboard has its keys), and only at an end that has
-  // more. Each a small round Button over the cards, 4 from the strip's own edge, at the row's middle. One that is not
-  // showing is not drawn, so it takes no room. No transform here: a Tooltip is fixed to the window, and a transformed
-  // box would become what it is fixed to.
+  // more. Each a small round Button on the strip's own edge, at the row's middle, in room of its own: while one shows,
+  // the cards are cut 4 before it (below), so no card's words or tag are ever under an arrow. One that is not showing
+  // is not drawn, and its room is the cards' again. No transform here: a Tooltip is fixed to the window, and a
+  // transformed box would become what it is fixed to.
   .card-strip-arrow {
     position: absolute;
     top: 0;
@@ -169,12 +271,27 @@
 
   @media (hover: hover) and (pointer: fine) {
     .card-strip-arrow:not([hidden]) { display: flex; }
+
+    // An arrow's room, 40 (the arrow and 8). The list keeps its box and where it is slid to, so nothing moves when
+    // an arrow comes or goes: the cards are only cut (not drawn, not pressed) in that room, less the ring's 4, so the
+    // card resting beside an arrow keeps its ring. A card comes to rest that far in, clear of the arrow; the first
+    // still rests on the content's line, where no arrow shows. Always so with a mouse, not only once the cards are
+    // found to be more than fit: a line that moved after the first drawing made one engine rest on the second card.
+    .card-strip-track {
+      scroll-padding-inline: calc(var(--card-strip-pad) + #{$card-strip-arrow-room}) calc(var(--card-strip-pad-end) + #{$card-strip-arrow-room});
+    }
+    // The first card's own place to rest is the content's line: said outright (its rest is that room nearer), since
+    // one engine, right to left, will not rest at the very start for a place that is past it.
+    .card-strip-item:first-child { scroll-margin-inline-start: -$card-strip-arrow-room; }
+    .card-strip-view[data-back="true"] { --card-strip-cut-start: calc(var(--card-strip-pad) + #{$card-strip-arrow-room - $card-strip-ring-room}); }
+    .card-strip-view[data-on="true"] { --card-strip-cut-end: calc(var(--card-strip-pad-end) + #{$card-strip-arrow-room - $card-strip-ring-room}); }
   }
 
   // Where the page reads right to left the row runs the other way, and so do the arrows' drawings.
   &:dir(rtl) .card-strip-arrow svg { transform: scaleX(-1); }
 
   @media (prefers-reduced-motion: reduce) {
-    .card-strip-card { transition: none; }
+    .card-strip-card,
+    .card-strip-more { transition: none; }
   }
 }

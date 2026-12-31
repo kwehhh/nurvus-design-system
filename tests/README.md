@@ -46,6 +46,11 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   when what they show changes, as the ImageViewer did when it warned. What they show and their size changed together 20
   times: 0 ResizeObserver loops in all four browsers, 3 runs each, so they stay as they are. Its twin,
   a watcher that makes what it watches taller each time it is told, warns 62 to 126 times.
+- `stress/card-strip.spec.mjs`, round two: no arrow ever over a card's words at 320, 700 and 1440 (and the fourth card,
+  "Groceries", read whole beside Next); a `pinned` control in view from one end to the other (under the cards at 320, an
+  icon alone beside them); one action drawn on a card (pointed at, focused, always under a finger, 44 to press, the
+  title ending before it); a card's menu by keyboard, whole in the window at 320 and 1440, closed by a press elsewhere;
+  the focus after an action moves or removes a card; a press on `after` never slides the row.
 - `stress/card-strip.spec.mjs` (page `card-strip.html`, the Respawn CardStrip): 20 cards in a window 320 and 390
   wide, with and without `bleed`, left to right and right to left: the page stays as wide as the window, the first
   card on the content's line; one Tab stop whose arrow keys reach every card, each brought into view with its focus

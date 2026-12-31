@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CARD_STRIP, cardStripAfterRemove, cardStripEdges, cardStripPad, cardStripPage, cardStripRemoves, cardStripStep, cardStripStop } from '../../src/cardStrip';
+import { CARD_STRIP, cardStripAfterAction, cardStripAfterRemove, cardStripArrowRoom, cardStripControl, cardStripEdges, cardStripMove, cardStripPad, cardStripPage, cardStripPinned, cardStripRemoves, cardStripReveal, cardStripSlide, cardStripStep, cardStripStop, cardStripStopAt, cardStripStops } from '../../src/cardStrip';
 
 test('CARD_STRIP: the card and its gap are spacing steps; two lines, the padding and the edge make 58 on a phone, 66 on a desk', () => {
   assert.equal(CARD_STRIP.cardWidth, 160);
@@ -95,4 +95,118 @@ test('cardStripPad: the bleed, and never less than the ring needs', () => {
   assert.equal(cardStripPad(16), 16);
   assert.equal(cardStripPad(-8), 4);
   assert.equal(cardStripPad(NaN), 4);
+});
+
+test('CARD_STRIP: the arrows\' room, the control that stays and a card\'s own button are spacing steps', () => {
+  assert.equal(CARD_STRIP.arrowInset, 0);
+  assert.equal(CARD_STRIP.arrowGap, 8);
+  assert.equal(cardStripArrowRoom(), 40);
+  assert.equal(CARD_STRIP.pinnedGap, 8);
+  // One whole card and 32 of the next.
+  assert.equal(CARD_STRIP.pinnedKeep, CARD_STRIP.cardWidth + CARD_STRIP.gap + 32);
+  assert.equal(CARD_STRIP.actionButton, 32);
+  assert.equal(CARD_STRIP.actionInset, 4);
+  assert.equal(CARD_STRIP.actionGap, 4);
+  // A card with actions keeps 40 at its end; its words are 110 wide on a phone and 106 from 640 up.
+  const kept = CARD_STRIP.actionInset + CARD_STRIP.actionButton + CARD_STRIP.actionGap;
+  assert.equal(kept, 40);
+  assert.equal(CARD_STRIP.cardWidth - CARD_STRIP.borderWidth - CARD_STRIP.padding - kept - 1, 110);
+  assert.equal(CARD_STRIP.cardWidth - CARD_STRIP.borderWidth - CARD_STRIP.paddingWide - kept - 1, 106);
+  // To a finger the button is 44: 6 past the 32 on every side, so 2 past the card's end, inside the 8 between cards.
+  assert.equal((44 - CARD_STRIP.actionButton) / 2 - CARD_STRIP.actionInset, 2);
+  assert.ok((44 - CARD_STRIP.actionButton) / 2 - CARD_STRIP.actionInset < CARD_STRIP.gap);
+});
+
+test('cardStripControl: no actions, no button; one is a button on the card; two or more are a menu', () => {
+  assert.equal(cardStripControl({}), 'none');
+  assert.equal(cardStripControl({ actions: null }), 'none');
+  assert.equal(cardStripControl({ actions: [] }), 'none');
+  assert.equal(cardStripControl({ actions: [{}] }), 'action');
+  assert.equal(cardStripControl({ actions: [{}, {}] }), 'menu');
+  assert.equal(cardStripControl({ actions: [{}, {}, {}] }), 'menu');
+});
+
+test('cardStripStops and cardStripMove: → goes card, its button, the next card; Home and End are cards; it stops at the ends', () => {
+  const items = [{ actions: [{}] }, {}, { actions: [{}, {}] }];
+  const stops = cardStripStops(items);
+  assert.deepEqual(stops, [{ card: 0, part: 'card' }, { card: 0, part: 'actions' }, { card: 1, part: 'card' }, { card: 2, part: 'card' }, { card: 2, part: 'actions' }]);
+  assert.equal(cardStripMove('ArrowRight', 0, stops), 1);
+  assert.equal(cardStripMove('ArrowRight', 1, stops), 2);
+  assert.equal(cardStripMove('ArrowRight', 2, stops), 3);
+  assert.equal(cardStripMove('ArrowRight', 4, stops), 4);
+  assert.equal(cardStripMove('ArrowLeft', 2, stops), 1);
+  assert.equal(cardStripMove('ArrowLeft', 0, stops), 0);
+  assert.equal(cardStripMove('Home', 4, stops), 0);
+  // End is the last card, not its button.
+  assert.equal(cardStripMove('End', 0, stops), 3);
+  assert.equal(cardStripMove('ArrowDown', 1, stops), null);
+  assert.equal(cardStripMove('Enter', 1, stops), null);
+  // Right to left, ← goes on.
+  assert.equal(cardStripMove('ArrowLeft', 0, stops, true), 1);
+  assert.equal(cardStripMove('ArrowRight', 1, stops, true), 0);
+  assert.equal(cardStripMove('ArrowRight', 0, [], false), null);
+  // With no actions it is cardStripStep.
+  const plain = cardStripStops([{}, {}, {}]);
+  for (const key of ['ArrowRight', 'ArrowLeft', 'Home', 'End', 'x']) for (const at of [0, 1, 2]) assert.equal(cardStripMove(key, at, plain), cardStripStep(key, at, 3));
+});
+
+test('cardStripStopAt: the part last focused while its card and its button are there', () => {
+  const items = [{ id: 'a' }, { id: 'b', current: true, actions: [{}] }, { id: 'c' }];
+  assert.deepEqual(cardStripStopAt(items), { card: 1, part: 'card' });
+  assert.deepEqual(cardStripStopAt(items, { id: 'b', part: 'actions' }), { card: 1, part: 'actions' });
+  assert.deepEqual(cardStripStopAt(items, { id: 'c', part: 'actions' }), { card: 2, part: 'card' });
+  assert.deepEqual(cardStripStopAt(items, { id: 'gone', part: 'actions' }), { card: 1, part: 'card' });
+  assert.equal(cardStripStopAt([]), null);
+});
+
+test('cardStripAfterAction: a card that moved keeps the focus on its button; one that went hands it to the card in its place', () => {
+  assert.deepEqual(cardStripAfterAction(1, 2, 4), { card: 2, part: 'actions' });
+  assert.deepEqual(cardStripAfterAction(1, 0, 4), { card: 0, part: 'actions' });
+  assert.deepEqual(cardStripAfterAction(1, -1, 3), { card: 1, part: 'card' });
+  assert.deepEqual(cardStripAfterAction(3, -1, 3), { card: 2, part: 'card' });
+  assert.equal(cardStripAfterAction(0, -1, 0), null);
+});
+
+test('cardStripPinned: beside the cards while they keep 200, else under them', () => {
+  // 390 wide with 16 at its sides, a button of 111: 358 - 111 - 8 = 239.
+  assert.equal(cardStripPinned(358, 111), 'beside');
+  // 320 wide: 288 - 111 - 8 = 169.
+  assert.equal(cardStripPinned(288, 111), 'under');
+  // An icon alone, 32: 288 - 32 - 8 = 248.
+  assert.equal(cardStripPinned(288, 32), 'beside');
+  assert.equal(cardStripPinned(319, 111), 'beside');
+  assert.equal(cardStripPinned(318, 111), 'under');
+  // Not measured yet.
+  assert.equal(cardStripPinned(0, 111), 'beside');
+  assert.equal(cardStripPinned(288, 0), 'beside');
+  assert.equal(cardStripPinned(NaN, NaN), 'beside');
+});
+
+test('cardStripReveal: a card whole in view stays; one that is not goes to where it rests', () => {
+  // What scrolls is 366 wide with 44 kept at each side (4 and an arrow's 40).
+  assert.equal(cardStripReveal(44, 204, 366, 44, 44), 0);
+  // Cut by the end: its start goes to the line.
+  assert.equal(cardStripReveal(212, 372, 366, 44, 44), 168);
+  // Before the start.
+  assert.equal(cardStripReveal(-124, 36, 366, 44, 44), -168);
+  // The first card on the content's line, with no arrow: asked back by the room, which the browser stops at the start.
+  assert.equal(cardStripReveal(4, 164, 366, 44, 44), -40);
+  // Under a finger there is no arrow's room.
+  assert.equal(cardStripReveal(4, 164, 366, 4, 4), 0);
+});
+
+test('cardStripSlide: an arrow lands where a card rests, clear of Previous; the start and the end are places too', () => {
+  // 1296 wide with 4 at each side: 1296 - 8 - 80 + 8 = 1216, seven cards (1176).
+  assert.equal(cardStripSlide(0, 1, 1296, 4, 5000), 7 * 168 - 40);
+  assert.equal(cardStripSlide(7 * 168 - 40, 1, 1296, 4, 5000), 14 * 168 - 40);
+  assert.equal(cardStripSlide(7 * 168 - 40, -1, 1296, 4, 5000), 0);
+  assert.equal(cardStripSlide(14 * 168 - 40, -1, 1296, 4, 5000), 7 * 168 - 40);
+  // Never past the end.
+  assert.equal(cardStripSlide(14 * 168 - 40, 1, 1296, 4, 2500), 2500);
+  // A narrow window: one card at a time.
+  assert.equal(cardStripSlide(0, 1, 296, 4, 3000), 128);
+  assert.equal(cardStripSlide(128, 1, 296, 4, 3000), 296);
+  assert.equal(cardStripSlide(128, -1, 296, 4, 3000), 0);
+  // Slid by hand to between two rests: from the nearest.
+  assert.equal(cardStripSlide(150, 1, 296, 4, 3000), 296);
 });

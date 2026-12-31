@@ -145,8 +145,8 @@ export type { ThemeSwatchProps, ThemeSwatchSize } from './components/ThemeSwatch
 export { default as ColorSwatch } from './components/ColorSwatch/ColorSwatch';
 export type { ColorSwatchProps, ColorSwatchOption } from './components/ColorSwatch/ColorSwatch';
 export { default as CardStrip } from './components/CardStrip/CardStrip';
-export type { CardStripProps, CardStripItem } from './components/CardStrip/CardStrip';
-export { CARD_STRIP, cardStripStep, cardStripPage, cardStripPad } from './cardStrip';
+export type { CardStripProps, CardStripItem, CardStripAction } from './components/CardStrip/CardStrip';
+export { CARD_STRIP, cardStripStep, cardStripMove, cardStripStops, cardStripControl, cardStripPinned, cardStripPage, cardStripPad } from './cardStrip';
 export { default as StatTile } from './components/StatTile/StatTile';
 export type { StatTileProps, StatTileUpIs, StatTileVariant } from './components/StatTile/StatTile';
 export { default as LineChart } from './components/LineChart/LineChart';

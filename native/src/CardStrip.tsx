@@ -1,10 +1,15 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, Text as RNText, View, useWindowDimensions, type GestureResponderEvent, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+import Button from './Button';
+import Menu from './Menu';
+import type { IconName } from './Icon';
+import { FLOATS, FLOAT_PADDING, floatRoom, floatShift, floatSide, floatStart } from './shared/floatFit';
 import Tag, { type TagTone } from './Tag';
 import { OUTLINE_MIX, mix, seeThrough } from './color';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { byKeys } from './byKeys';
-import { CARD_STRIP, cardStripPad } from './shared/cardStrip';
+import { CARD_STRIP, cardStripControl, cardStripPad, cardStripPinned } from './shared/cardStrip';
 
 /** One small card: its id, its title, and what else it says. */
 export interface CardStripItem {
@@ -28,6 +33,29 @@ export interface CardStripItem {
   disabled?: boolean;
   /** What a screen reader calls the card, in place of its words ("Packing list, linked note 2 of 3"). */
   label?: string;
+  /**
+   * What can be done to the card, where it is: Remove, Move Earlier, Move Later. One action is its own small button
+   * at the card's end (its `icon`, or a cross), done in one press. Two or more are a menu behind a "more" button
+   * there. The button is beside the card's own, never inside it, and the card's words are cut before it. Under a
+   * finger it always shows.
+   */
+  actions?: CardStripAction[];
+  /** What a screen reader calls this card's "more" button, in place of the strip's `menuLabel` and the title ("More for Packing list"). */
+  menuLabel?: string;
+}
+
+/** One thing that can be done to a card. The shape of a Menu's action, with words for a name. */
+export interface CardStripAction {
+  /** What it does, in a word or two ("Remove"): the menu row's words, or, with the card's title, the lone button's name. */
+  label: string;
+  /** Called when it is chosen. Change `items` as it asks. */
+  onSelect?: (event: GestureResponderEvent) => void;
+  /** Its icon: the lone button's drawing (a cross if you leave it out), or the menu row's. */
+  icon?: IconName;
+  /** Shown, but it can't be chosen now (Move Earlier on the first card). */
+  disabled?: boolean;
+  /** In a menu: a hairline above it, to set it apart (Remove under the moves). */
+  divider?: boolean;
 }
 
 export interface CardStripProps extends Omit<ViewProps, 'children'> {
@@ -50,6 +78,14 @@ export interface CardStripProps extends Omit<ViewProps, 'children'> {
   bleed?: number;
   /** The app's own controls after the last card (a button that adds one). They slide with the cards. */
   after?: React.ReactNode;
+  /**
+   * The app's own control that stays in view while the cards slide (a button that adds a card): beside the cards, at
+   * the strip's end, and never over them. Where it would leave the cards less than one whole card and 32 of the next,
+   * it goes under them instead. Keep it short: a small Button.
+   */
+  pinned?: React.ReactNode;
+  /** What a card's "more" button (two or more `actions`) is called, before the card's title ("More, Packing list"). "More" if you leave it out. */
+  menuLabel?: string;
   /** With onRemove: the name of the action a screen reader offers on a card. "Remove" if you leave it out. */
   removeLabel?: string;
   /** React Native styles for the strip, after NURVUS's. */
@@ -62,16 +98,62 @@ export interface CardStripProps extends Omit<ViewProps, 'children'> {
 // sides when that is more), and the strip reaches that far past its own box, so the cards stand where they would
 // without it. Under the pointer (the web) the text washes in at 6%, pressed 12%; the current card is edged in the text
 // colour, 1 more round it; a keyboard's focus (the web) is the accent ring, 2 out.
-const { cardWidth, gap, padding, paddingWide, wideFrom, line, borderWidth, minHeight, radius, tagGap, ringRoom } = CARD_STRIP;
+// A card with actions keeps 40 at its end (4 + the 32 button + 4) and the button stands over that room, beside the
+// card's own Pressable in the list item: the words end before it. The control that stays (`pinned`) is beside what
+// scrolls, 8 from it, or under it, 8 below, by the web's own rule (shared/cardStrip.ts cardStripPinned).
+const { cardWidth, gap, padding, paddingWide, wideFrom, line, borderWidth, minHeight, radius, tagGap, ringRoom, pinnedGap, actionButton, actionInset, actionGap } = CARD_STRIP;
 const HEX = /^#[0-9a-f]{6}$/i;
+const MENU_GAP = FLOATS.dropdown ? FLOATS.dropdown.gap : 4;
+const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
+
+/**
+ * A card's menu, over the screen: a Dropdown's popup (the surface, a hairline, 10 corners, 4 inside, its shadow)
+ * holding a Menu of the card's actions, placed by the rules every floating part keeps (shared/floatFit.ts): under
+ * its button, its end on the button's end, above it where under has no room, never past a side of the screen. Only
+ * the screen bounds it: the row that scrolls does not cut it. A press anywhere else, or Android's back, closes it.
+ */
+function CardMenu({ at, actions, label, onClose }: { at: { x: number; y: number; width: number; height: number }; actions: CardStripAction[]; label: string; onClose: () => void }) {
+  const { colors } = useNurvusTheme();
+  const screen = useWindowDimensions();
+  const insets = React.useContext(SafeAreaInsetsContext) ?? NO_INSETS;
+  const [size, setSize] = React.useState<{ width: number; height: number } | null>(null);
+  const safeHeight = screen.height - insets.top - insets.bottom;
+  const top = at.y - insets.top;
+  const bottom = top + at.height;
+  const tall = size ? size.height : 0;
+  const up = floatSide('bottom', top, bottom, tall, safeHeight, MENU_GAP) === 'top';
+  const room = floatRoom(up ? 'top' : 'bottom', top, bottom, tall, safeHeight, MENU_GAP);
+  const wide = size ? size.width : 0;
+  const start = floatStart(at.x, at.x + at.width, wide, 'end');
+  const left = start + floatShift(start, wide, screen.width);
+  return (
+    <Modal visible transparent animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose={ onClose }>
+      <Pressable accessibilityLabel="Close the menu" style={ StyleSheet.absoluteFill } onPress={ onClose } />
+      <View
+        onLayout={ (event) => { const { width, height } = event.nativeEvent.layout; setSize((was) => (was && was.width === width && was.height === height ? was : { width, height })); } }
+        style={ [
+          { position: 'absolute', left, minWidth: 192, maxWidth: screen.width - FLOAT_PADDING * 2, padding: 4, borderWidth: 1, borderColor: colors.border, borderRadius: 10, backgroundColor: colors.surface, boxShadow: '0 12px 32px rgba(0, 0, 0, 0.24)' },
+          up ? { top: Math.max(insets.top + FLOAT_PADDING, at.y - MENU_GAP - Math.min(tall, room ?? tall)) } : { top: at.y + at.height + MENU_GAP },
+          room !== null ? { maxHeight: room, overflow: 'hidden' } : null,
+          // Measured before it is seen, so it never shows in the wrong place.
+          size ? null : { opacity: 0 },
+        ] as StyleProp<ViewStyle> }
+      >
+        <Menu kind="actions" label={ label } sections={ [{ items: actions.map((action) => ({ label: action.label, icon: action.icon, disabled: action.disabled, divider: action.divider, onSelect: (event: GestureResponderEvent) => { onClose(); action.onSelect?.(event); } })) }] } />
+      </View>
+    </Modal>
+  );
+}
 
 /**
  * A row of small cards that slides sideways when they do not fit: each card 160 wide with a title, an optional line
  * and tag, 8 apart. It slides under a finger and comes to rest on a card. A list to screen readers, each card a
  * button; a double tap opens, and with onRemove a card offers Remove as an action. `bleed` lets the cards run under
- * the padding of the window they are in. A phone has no arrow keys and no pointer: the web's keys and arrows are the web's.
+ * the padding of the window they are in. A card can have its own actions (`actions`: one is a button on the card, more
+ * are a menu), and one control can stay in view while the cards slide (`pinned`). A phone has no arrow keys and no
+ * pointer: the web's keys and arrows are the web's, and a card's button always shows.
  */
-export default function CardStrip({ items = [], label, onOpen, onRemove, bleed = 0, after, removeLabel = 'Remove', style, ...restProps }: CardStripProps) {
+export default function CardStrip({ items = [], label, onOpen, onRemove, bleed = 0, after, pinned, menuLabel = 'More', removeLabel = 'Remove', style, ...restProps }: CardStripProps) {
   const { colors, look, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width } = useWindowDimensions();
@@ -79,8 +161,23 @@ export default function CardStrip({ items = [], label, onOpen, onRemove, bleed =
   const pad = cardStripPad(bleed);
   const inside = width >= wideFrom ? paddingWide : padding;
   const round = corner(radius, look);
+  // The control that stays: beside the cards while they keep their room, else under them. Both widths are measured.
+  const hasPinned = pinned !== undefined && pinned !== null && pinned !== false;
+  const [room, setRoom] = React.useState(0);
+  const [pinnedWidth, setPinnedWidth] = React.useState(0);
+  const place = hasPinned ? cardStripPinned(room, pinnedWidth) : null;
+  const padEnd = place === 'beside' ? ringRoom : pad;
+  // The one menu the cards share: whose it is, and where its button is on the screen.
+  const [menu, setMenu] = React.useState<{ id: string; at: { x: number; y: number; width: number; height: number } } | null>(null);
+  const buttons = React.useRef<Record<string, View | null>>({});
+  const shown = menu ? items.find((item) => item.id === menu.id) : undefined;
   return (
-    <View style={ [{ alignSelf: 'stretch', minWidth: 0 }, style] } { ...restProps }>
+    <View
+      onLayout={ hasPinned ? (event) => setRoom(event.nativeEvent.layout.width) : undefined }
+      style={ [{ alignSelf: 'stretch', minWidth: 0 }, hasPinned ? { flexDirection: place === 'under' ? 'column' : 'row', alignItems: place === 'under' ? 'stretch' : 'center', gap: pinnedGap } : null, style] }
+      { ...restProps }
+    >
+      <View style={ hasPinned && place !== 'under' ? { flex: 1, minWidth: 0 } : { alignSelf: 'stretch', minWidth: 0 } }>
       <ScrollView
         horizontal
         role="list"
@@ -90,8 +187,8 @@ export default function CardStrip({ items = [], label, onOpen, onRemove, bleed =
         snapToInterval={ cardWidth + gap }
         snapToAlignment="start"
         decelerationRate="fast"
-        style={ { marginHorizontal: -pad, marginVertical: -ringRoom, flexGrow: 0 } }
-        contentContainerStyle={ { paddingHorizontal: pad, paddingVertical: ringRoom, gap, alignItems: 'stretch' } }
+        style={ { marginStart: -pad, marginEnd: -padEnd, marginVertical: -ringRoom, flexGrow: 0 } }
+        contentContainerStyle={ { paddingStart: pad, paddingEnd: padEnd, paddingVertical: ringRoom, gap, alignItems: 'stretch' } }
       >
         { items.map((item) => {
           const base = item.fill ?? colors.surface;
@@ -99,6 +196,8 @@ export default function CardStrip({ items = [], label, onOpen, onRemove, bleed =
           // strength over the page instead, which is the same thing for a solid colour.
           const mixed = item.faded && HEX.test(base) && HEX.test(colors.bg) ? mix(base, colors.bg, 0.5) : null;
           const ground = !item.faded ? base : mixed ?? colors.bg;
+          const control = cardStripControl(item);
+          const one = control === 'action' && item.actions ? item.actions[0] : null;
           return (
             <View key={ item.id } role="listitem" style={ { flexDirection: 'row' } }>
               <Pressable
@@ -120,6 +219,7 @@ export default function CardStrip({ items = [], label, onOpen, onRemove, bleed =
                       minHeight,
                       justifyContent: 'center',
                       padding: inside,
+                      paddingEnd: control === 'none' ? inside : actionInset + actionButton + actionGap - borderWidth,
                       borderWidth,
                       borderColor: item.current ? colors.text : look.bevel ? 'transparent' : colors.border,
                       borderRadius: round,
@@ -150,11 +250,45 @@ export default function CardStrip({ items = [], label, onOpen, onRemove, bleed =
                   );
                 } }
               </Pressable>
+              { control !== 'none' ? (
+                <View ref={ (node) => { buttons.current[item.id] = node; } } collapsable={ false } style={ { position: 'absolute', top: 0, bottom: 0, end: actionInset, justifyContent: 'center' } as ViewStyle }>
+                  { one ? (
+                    <Button
+                      type="ghost"
+                      shape="round"
+                      size="small"
+                      icon={ one.icon ?? 'close' }
+                      accessibilityLabel={ `${one.label}, ${item.title}` }
+                      aria-label={ `${one.label}, ${item.title}` }
+                      disabled={ one.disabled }
+                      onPress={ (event) => one.onSelect?.(event) }
+                    />
+                  ) : (
+                    <Button
+                      type="ghost"
+                      shape="round"
+                      size="small"
+                      icon="more-horizontal"
+                      accessibilityLabel={ item.menuLabel ?? `${menuLabel}, ${item.title}` }
+                      aria-label={ item.menuLabel ?? `${menuLabel}, ${item.title}` }
+                      aria-expanded={ !!menu && menu.id === item.id }
+                      onPress={ () => buttons.current[item.id]?.measureInWindow((x, y, width, height) => setMenu({ id: item.id, at: { x, y: y + (height - actionButton) / 2, width, height: actionButton } })) }
+                    />
+                  ) }
+                </View>
+              ) : null }
             </View>
           );
         }) }
         { after ? <View style={ { flexDirection: 'row', alignItems: 'center', gap } }>{ after }</View> : null }
       </ScrollView>
+      </View>
+      { hasPinned ? (
+        <View onLayout={ (event) => setPinnedWidth(event.nativeEvent.layout.width) } style={ { flexDirection: 'row', alignItems: 'center', alignSelf: place === 'under' ? 'flex-start' : 'center', gap, flexShrink: 0, maxWidth: '100%' } }>{ pinned }</View>
+      ) : null }
+      { menu && shown && shown.actions && cardStripControl(shown) === 'menu' ? (
+        <CardMenu at={ menu.at } actions={ shown.actions } label={ shown.menuLabel ?? `${menuLabel}, ${shown.title}` } onClose={ () => setMenu(null) } />
+      ) : null }
     </View>
   );
 }

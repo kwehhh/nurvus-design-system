@@ -21,7 +21,7 @@ import { Button, CardStrip } from '@nurvus/ui';
 ```
 
 ### More Than Fit
-Cards that do not fit are not squeezed and do not wrap: the row slides. A finger or a trackpad slides it, and a card always comes to rest with its edge on the line the row starts from. With a mouse, a round arrow shows at an end that has more, and slides the row by the cards that fit. No scrollbar is drawn, because one that came and went with the cards would move what is under the strip.
+Cards that do not fit are not squeezed and do not wrap: the row slides. A finger or a trackpad slides it, and a card always comes to rest with its edge on the line the row starts from. With a mouse, a round arrow shows at an end that has more, and slides the row by the cards that fit. An arrow stands in room of its own at the strip's edge: the cards are cut before it, so it never covers a card's words. No scrollbar is drawn, because one that came and went with the cards would move what is under the strip.
 
 The strip is as wide as the room it is given, never as wide as its cards, so twenty cards do not make the page wider than the window.
 ```jsx
@@ -171,6 +171,162 @@ document.getElementById('app').append(Layout({
 }));
 ```
 
+### A Control That Stays
+`pinned` holds one control of the app's that stays in view while the cards slide: a button that adds a card. It is beside the cards, at the strip's end, 8 from them, and the cards are cut before it, so it never covers a card. What `after` holds slides away with the cards; what `pinned` holds does not.
+
+Where it would leave the cards less than one whole card and 32 of the next (200), it goes under the cards instead, 8 below, and the cards have the whole row again: a button with words in a window 320 wide. An icon alone fits beside the cards there too. Give an icon alone a name (`aria-label`) and a [Tooltip](#/Components/Tooltip).
+```jsx
+import { Button, CardStrip } from '@nurvus/ui';
+
+<CardStrip
+  label="Linked notes"
+  items={ Array.from({ length: 12 }, (_, i) => ({ id: `n${i + 1}`, title: ['Weekend plan', 'Packing list', 'Flight details', 'Groceries', 'Budget', 'Hotel'][i % 6], text: i % 2 ? 'Edited today' : 'Edited last week' })) }
+  pinned={ <Button type="ghost" tone="accent" size="small" icon="add">Link a Note</Button> }
+/>
+```
+
+### An Icon That Stays
+
+The control can be an icon alone. Give it a name with `aria-label` and a Tooltip. At 32 wide it stays beside the cards in a strip as narrow as 240.
+
+```jsx
+import { Button, CardStrip, Tooltip } from '@nurvus/ui';
+
+<div style={ { maxWidth: 320 } }>
+  <CardStrip
+    label="Linked notes"
+    items={ Array.from({ length: 12 }, (_, i) => ({ id: `n${i + 1}`, title: ['Weekend plan', 'Packing list', 'Flight details', 'Groceries', 'Budget', 'Hotel'][i % 6], text: i % 2 ? 'Edited today' : 'Edited last week' })) }
+    pinned={ (
+      <Tooltip id="linked-notes-tip" content="Linked Notes" placement="top">
+        <Button type="ghost" size="small" icon="sliders" aria-label="Linked Notes" />
+      </Tooltip>
+    ) }
+  />
+</div>
+```
+
+### One Action on a Card
+`actions` on a card is what can be done to it where it is. One action is drawn as its own small button at the card's end: its `icon`, or a cross. A press does it, with nothing to open. Its `label` is its tooltip and, with the card's title, its name ("Remove, Packing list").
+
+With a mouse the button shows on the card under the pointer, and on the card that has the keyboard's focus. Under a finger nothing can point, so it always shows, and takes a press 44 across. The card keeps the button's room whether it shows or not: the title ends before it, and nothing moves when it shows.
+```jsx
+import React from 'react';
+import { CardStrip } from '@nurvus/ui';
+
+const ALL = [
+  { id: 'weekend', title: 'Weekend plan', text: 'Edited today' },
+  { id: 'packing', title: 'Packing list', text: 'Passport, charger' },
+  { id: 'flight', title: 'Flight details', text: 'Leaves 9:40' },
+  { id: 'groceries', title: 'Groceries', text: 'Milk, eggs, bread' },
+];
+
+const Linked = () => {
+  const [items, setItems] = React.useState(ALL);
+  const remove = (id) => setItems((list) => list.filter((item) => item.id !== id));
+  return (
+    <CardStrip
+      label="Linked notes"
+      items={ items.map((item) => ({ ...item, actions: [{ label: 'Remove', onSelect: () => remove(item.id) }] })) }
+      onRemove={ remove }
+    />
+  );
+};
+<Linked />
+```
+
+```js respawn
+import { CardStrip } from '@nurvus/ui/respawn';
+
+let items = [
+  { id: 'weekend', title: 'Weekend plan', text: 'Edited today' },
+  { id: 'packing', title: 'Packing list', text: 'Passport, charger' },
+  { id: 'flight', title: 'Flight details', text: 'Leaves 9:40' },
+  { id: 'groceries', title: 'Groceries', text: 'Milk, eggs, bread' },
+];
+
+// The app keeps the list; update({ items }) rebuilds the strip, and the focus goes to the card in the removed one's place.
+const remove = (id) => { items = items.filter((item) => item.id !== id); strip = strip.update({ items: withActions() }); };
+const withActions = () => items.map((item) => ({ ...item, actions: [{ label: 'Remove', onSelect: () => remove(item.id) }] }));
+let strip = CardStrip({ label: 'Linked notes', items: withActions(), onRemove: remove });
+
+document.getElementById('app').append(strip);
+```
+
+### A Menu on a Card
+Two or more `actions` are a menu behind one "more" button at the card's end. Each is a [Menu](#/Components/Menu)'s action: `label`, `onSelect`, and `icon`, `disabled`, `divider`. Choosing one runs it and closes the menu. When it moves the card, the focus stays on that card's button, so it can be moved again; when it removes the card, the focus goes to the card that takes its place.
+
+The menu is fixed to the window, so only the window bounds it: the row that scrolls does not cut it, and neither does a Modal. `menuLabel` names the button ("More"); the card's title is added to it ("More, Packing list").
+```jsx
+import React from 'react';
+import { CardStrip } from '@nurvus/ui';
+
+const ALL = [
+  { id: 'weekend', title: 'Weekend plan', text: 'Edited today' },
+  { id: 'packing', title: 'Packing list', text: 'Passport, charger' },
+  { id: 'flight', title: 'Flight details', text: 'Leaves 9:40' },
+  { id: 'groceries', title: 'Groceries', text: 'Milk, eggs, bread' },
+];
+
+const Linked = () => {
+  const [items, setItems] = React.useState(ALL);
+  const remove = (id) => setItems((list) => list.filter((item) => item.id !== id));
+  const move = (id, by) => setItems((list) => {
+    const at = list.findIndex((item) => item.id === id);
+    const next = list.slice();
+    next.splice(at + by, 0, next.splice(at, 1)[0]);
+    return next;
+  });
+  return (
+    <CardStrip
+      label="Linked notes"
+      items={ items.map((item, i) => ({
+        ...item,
+        actions: [
+          { label: 'Move Earlier', icon: 'arrow-left', disabled: i === 0, onSelect: () => move(item.id, -1) },
+          { label: 'Move Later', icon: 'arrow-right', disabled: i === items.length - 1, onSelect: () => move(item.id, 1) },
+          { label: 'Remove', icon: 'close', divider: true, onSelect: () => remove(item.id) },
+        ],
+      })) }
+      onRemove={ remove }
+    />
+  );
+};
+<Linked />
+```
+
+```js respawn
+import { CardStrip } from '@nurvus/ui/respawn';
+
+let items = [
+  { id: 'weekend', title: 'Weekend plan', text: 'Edited today' },
+  { id: 'packing', title: 'Packing list', text: 'Passport, charger' },
+  { id: 'flight', title: 'Flight details', text: 'Leaves 9:40' },
+  { id: 'groceries', title: 'Groceries', text: 'Milk, eggs, bread' },
+];
+
+// The app keeps the list; update({ items }) rebuilds the strip, and the focus follows the card that moved.
+const show = () => { strip = strip.update({ items: withActions() }); };
+const remove = (id) => { items = items.filter((item) => item.id !== id); show(); };
+const move = (id, by) => {
+  const at = items.findIndex((item) => item.id === id);
+  const next = items.slice();
+  next.splice(at + by, 0, next.splice(at, 1)[0]);
+  items = next;
+  show();
+};
+const withActions = () => items.map((item, i) => ({
+  ...item,
+  actions: [
+    { label: 'Move Earlier', icon: 'arrow-left', disabled: i === 0, onSelect: () => move(item.id, -1) },
+    { label: 'Move Later', icon: 'arrow-right', disabled: i === items.length - 1, onSelect: () => move(item.id, 1) },
+    { label: 'Remove', icon: 'close', divider: true, onSelect: () => remove(item.id) },
+  ],
+}));
+let strip = CardStrip({ label: 'Linked notes', items: withActions(), onRemove: remove });
+
+document.getElementById('app').append(strip);
+```
+
 ### Its Sizes
 The numbers are in `metrics.json` (`@nurvus/ui/metrics/card-strip.json`), the one copy the stylesheet, Respawn and React Native read.
 
@@ -180,12 +336,18 @@ The numbers are in `metrics.json` (`@nurvus/ui/metrics/card-strip.json`), the on
 - **Two lines of 20**: the title in the caption size at 600, and under it the tag and the words in the muted colour. So a card is **58** tall on a phone and **66** from 640 up. A card with a title alone is as tall as its neighbours, and never under **44**, the least a finger needs.
 - **4 from a tag** to the words after it. The tag is the small Tag, 18 tall, so the second line does not move when one card has a tag and the next does not.
 - **4 kept round the cards** inside what scrolls, for the focus ring (2 wide, 2 out): a box that scrolls cuts what passes its edge, the ring too. The strip reaches that 4 past its own box on every side, so the cards stand where they would without it. Give it a home with at least 4 of padding (every NURVUS frame has more), or the 4 shows past the window's edge.
-- **Arrows**: a small round outline Button, 32, 4 from the strip's own edge, at the row's middle. One that is not showing is not drawn, and takes no room.
+- **Arrows**: a small round outline Button, 32, on the strip's own edge, at the row's middle, with **8** to the card that rests beside it: room of 40 of its own. While an arrow shows, the cards are cut 4 before it, so no card is ever under it; a card comes to rest clear of it. One that is not showing is not drawn, and its room is the cards' again. Nothing moves when an arrow comes or goes.
+- **The control that stays**: **8** from the cards, at the row's middle. The cards keep at least **200** beside it (one whole card and 32 of the next); where they would not, it is under them, **8** below.
+- **A card's own button** (its one action, or "more"): a small round ghost Button, **32**, **4** from the card's end, with **4** from the card's words to it. A card with actions keeps that 40 at its end, so its words are 106 wide from 640 up and 110 on a phone. To a finger the button is **44**, which reaches 2 past the card's end, inside the 8 between cards.
 
 ### Keys and Screen Readers
 A list (`role="list"`) named by `label`, each card a button in a list item: a screen reader says how many there are and where it is ("list, 4 items"), and moves from card to card with its own keys. `label` on an item is what it calls that card, in place of the card's words ("Packing list, linked note 2 of 3").
 
-It is one Tab stop: the card last focused, else the current one, else the first. → goes to the next card and ← to the one before (the other way round right to left), Home and End go to the first and the last; the keys stop at the ends, because going round would fling the row from one end to the other. Enter or Space opens. Delete or Backspace calls `onRemove` (said to screen readers with `aria-keyshortcuts`). A card that gets the focus slides into view whole, its ring too. What `after` holds comes next in the Tab order, each control its own stop.
+It is one Tab stop: the card last focused, else the current one, else the first. → goes to the next card and ← to the one before (the other way round right to left), Home and End go to the first and the last; the keys stop at the ends, because going round would fling the row from one end to the other. Enter or Space opens. Delete or Backspace calls `onRemove` (said to screen readers with `aria-keyshortcuts`). A card that the keyboard reaches slides into view whole, its ring too, clear of the arrows. What `after` holds comes next in the Tab order, each control its own stop, and then what `pinned` holds.
+
+A card's own button (its one action, or "more") is beside the card's button in the same list item, never inside it: a button in a button is not HTML, and a screen reader would hear one control. It is in the same single Tab stop: → from a card is that card's button, and → again is the next card, so the keys go through what is drawn in the order it is drawn, as in a toolbar. ← goes back the same way; Home is the first card and End the last card. On the one action, Enter or Space does it. On "more", Enter, Space or ↓ opens the menu on its first action and ↑ on its last; in the menu ↑ and ↓ move, Enter chooses, and Escape closes it with the focus back on the button (the menu button pattern). Delete and Backspace work on a card's button as on the card. Each button is named with its card ("Remove, Packing list"; "More, Packing list"), so a screen reader that lists the buttons can tell them apart.
+
+A press never slides the row: a control that is cut by the row's end is pressed where it is, and stays there when the focus comes back to it from a window it opened. Only the keyboard's focus slides the row.
 
 It is a list of buttons with a moving Tab stop, not a toolbar, a listbox or a grid. A toolbar would lose the count and the place a list gives; a listbox says its items are choices, and these are places to go; a grid would have a screen reader read a table of one row. A list keeps the arrow keys an extra for the keyboard: a screen reader that takes the arrow keys for itself still reaches, reads and opens every card.
 
@@ -193,11 +355,13 @@ The two arrows are for a mouse. They are not Tab stops, because the arrow keys a
 
 With less motion asked for, the arrows move the row at once, and nothing fades.
 
-On a phone (`@nurvus/native`, the same props but the arrows' names): the row slides under a finger and comes to rest on a card; a screen reader moves from card to card, a double tap opens, and `onRemove` is offered as an action of the card ("Remove", `removeLabel`).
+On a phone (`@nurvus/native`, the same props but the arrows' names): the row slides under a finger and comes to rest on a card; a screen reader moves from card to card, a double tap opens, and `onRemove` is offered as an action of the card ("Remove", `removeLabel`). A card's own button always shows there, and its menu opens over the screen, under the button.
 
 ### When to Use It, and When Not
 - **Use it for a few things that belong to what is open**, up to a few dozen. For hundreds, give a page with a search: nobody slides through two hundred cards.
-- **Keep the cards alike.** A title, a line, a tag. A card that needs its own buttons, a picture or three lines is a [Panel](#/Components/Panel) in a Grid.
+- **Keep the cards alike.** A title, a line, a tag, and at most one small button. A card that needs two buttons side by side, a picture or three lines is a [Panel](#/Components/Panel) in a Grid.
+- **One action or a menu, the same on every card.** A strip where some cards have a cross and others have "more" makes the eye check each one.
+- **Use `pinned` for the one control that must always be at hand**, and `after` for what belongs at the end of the list. Not both for the same thing.
 - **Say what is hidden.** The row shows that it goes on by cutting a card at the edge, so do not size its home to fit a whole number of cards.
 - **Do not put the only way to do something in `after`** if the strip may be empty and not drawn: with no cards, draw the control where the strip would be.
 - **Do not hide a faded card's reason.** Faded with no tag reads as broken.
@@ -205,4 +369,4 @@ On a phone (`@nurvus/native`, the same props but the arrows' names): the row sli
 - **Do not stack two strips** one over the other for two kinds of thing: name each with a heading, or the two rows read as one grid that scrolls in halves.
 
 ### Without Script
-The classes draw the same strip from plain HTML and the stylesheet alone: `<div class="card-strip nurvus">` holding `<ul role="list" class="card-strip-track">`, each `<li class="card-strip-item">` holding a `<button class="card-strip-card">` with a `card-strip-title` and a `card-strip-line`. It slides, comes to rest on a card, keeps the ring whole and never widens the page with no script at all; set `--card-strip-bleed` on the root for the bleed. Script adds the single Tab stop and the arrow keys (without it every card is a Tab stop, which still works), Delete, and the two arrows: `CardStrip()` from `@nurvus/ui/respawn` is that script.
+The classes draw the same strip from plain HTML and the stylesheet alone: `<div class="card-strip nurvus">` holding `<div class="card-strip-view">`, in it `<div class="card-strip-window">`, in it `<ul role="list" class="card-strip-track">`, each `<li class="card-strip-item">` holding a `<button class="card-strip-card">` with a `card-strip-title` and a `card-strip-line`. It slides, comes to rest on a card, keeps the ring whole and never widens the page with no script at all; set `--card-strip-bleed` on the root for the bleed. A control that stays is a `<div class="card-strip-pinned">` after the view, with `data-pinned="beside"` on the root (`"under"` puts it under the cards). Script adds the single Tab stop and the arrow keys (without it every card is a Tab stop, which still works), Delete, the two arrows, the cards' buttons and menu, and where the control that stays goes: `CardStrip()` from `@nurvus/ui/respawn` is that script.

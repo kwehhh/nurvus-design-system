@@ -163,7 +163,13 @@ $card-strip-radius: 0.5rem;
 $card-strip-tag-gap: 0.25rem;
 $card-strip-ring-room: 0.25rem;
 $card-strip-arrow: 2rem;
-$card-strip-arrow-inset: 0.25rem;
+$card-strip-arrow-inset: 0;
+$card-strip-arrow-gap: 0.5rem;
+$card-strip-pinned-gap: 0.5rem;
+$card-strip-pinned-keep: 12.5rem;
+$card-strip-action-button: 2rem;
+$card-strip-action-inset: 0.25rem;
+$card-strip-action-gap: 0.25rem;
 
 // Panel: src/components/Panel/metrics.json
 $panel-title-size: 1.125rem;

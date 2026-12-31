@@ -18,23 +18,53 @@
 <div class="tall"></div>
 <script src="/dist/respawn.js"></script>
 <script>
-  // ?count= cards (20), ?bleed= px (0), ?dir=rtl, ?after=1 (a button after the cards).
+  // ?count= cards (20), ?bleed= px (0), ?dir=rtl, ?after=1 (a button after the cards), ?pinned=1 (a button that
+  // stays, "Link a Note"; ?pinned=icon for an icon alone), ?menu=1 (each card its own menu: Move Earlier, Move
+  // Later, Remove; ?menu=one for one action, Remove, drawn as a button on the card), ?titles=notes (the titles of
+  // WordMe.sh's linked notes), ?box=1 (the strip's home cuts what passes it, as a Modal's body does).
   const r = nurvusRespawn;
   const q = new URLSearchParams(location.search);
   const count = Number(q.get('count') || 20);
   const bleed = Number(q.get('bleed') || 0);
   if (q.get('dir') === 'rtl') document.documentElement.dir = 'rtl';
-  let items = Array.from({ length: count }, (_, i) => ({ id: `c${i + 1}`, title: `Card ${i + 1}`, text: 'A line of words that is longer than the card', tag: i % 5 === 4 ? 'Draft' : undefined }));
+  const NOTES = ['Weekend plan', 'Packing list', 'Flight details', 'Groceries', 'Budget', 'Hotel', 'Things to ask', 'Keys'];
+  let items = Array.from({ length: count }, (_, i) => ({ id: `c${i + 1}`, title: q.get('titles') === 'notes' ? NOTES[i % NOTES.length] : `Card ${i + 1}`, text: 'A line of words that is longer than the card', tag: i % 5 === 4 ? 'Draft' : undefined }));
   const said = document.getElementById('said');
   window.opened = [];
   window.removed = [];
-  let strip = r.CardStrip({
+  window.acted = [];
+  window.pressed = [];
+  let strip;
+  // A card's menu: Remove takes it out, Move Earlier and Move Later swap it with its neighbour.
+  const move = (id, by) => {
+    const at = items.findIndex((item) => item.id === id);
+    const to = at + by;
+    if (to < 0 || to >= items.length) return;
+    const next = items.slice();
+    [next[at], next[to]] = [next[to], next[at]];
+    items = next;
+  };
+  const withMenus = () => (q.get('menu') === 'one' ? items.map((item) => ({
+    ...item,
+    actions: [{ label: 'Remove', onSelect: () => { window.acted.push(`remove:${item.id}`); items = items.filter((each) => each.id !== item.id); strip = strip.update({ items: withMenus() }); } }],
+  })) : q.get('menu') ? items.map((item, i) => ({
+    ...item,
+    actions: [
+      { label: 'Move Earlier', disabled: i === 0, onSelect: () => { window.acted.push(`earlier:${item.id}`); move(item.id, -1); strip = strip.update({ items: withMenus() }); } },
+      { label: 'Move Later', disabled: i === items.length - 1, onSelect: () => { window.acted.push(`later:${item.id}`); move(item.id, 1); strip = strip.update({ items: withMenus() }); } },
+      { label: 'Remove', divider: true, onSelect: () => { window.acted.push(`remove:${item.id}`); items = items.filter((each) => each.id !== item.id); strip = strip.update({ items: withMenus() }); } },
+    ],
+  })) : items);
+  if (q.get('box')) { document.getElementById('home').style.overflow = 'hidden'; document.getElementById('home').style.height = '90px'; }
+  strip = r.CardStrip({
     label: 'Cards',
     bleed,
-    items,
+    items: withMenus(),
     onOpen: (id) => { window.opened.push(id); },
-    onRemove: (id) => { window.removed.push(id); items = items.filter((item) => item.id !== id); strip = strip.update({ items }); },
-    after: q.get('after') ? r.Button({ size: 'small', type: 'secondary', id: 'add', children: 'Add' }) : null,
+    onRemove: (id) => { window.removed.push(id); items = items.filter((item) => item.id !== id); strip = strip.update({ items: withMenus() }); },
+    after: q.get('after') ? r.Button({ size: 'small', type: 'secondary', id: 'add', children: 'Add', onClick: () => { window.pressed.push('add'); } }) : null,
+    pinned: q.get('pinned') === 'icon' ? r.Button({ size: 'small', type: 'ghost', tone: 'accent', icon: 'add', id: 'pin', 'aria-label': 'Link a Note', onClick: () => { window.pressed.push('pin'); } })
+      : q.get('pinned') ? r.Button({ size: 'small', type: 'ghost', tone: 'accent', icon: 'add', id: 'pin', children: 'Link a Note', onClick: () => { window.pressed.push('pin'); } }) : null,
   });
   document.getElementById('home').appendChild(strip);
   // What a test reads: the page's and the window's widths, what scrolls, the cards, the focus, the arrows.
@@ -45,8 +75,48 @@
     const box = track.getBoundingClientRect();
     const first = cards[0] && cards[0].getBoundingClientRect();
     const focus = cards.indexOf(document.activeElement);
-    const f = focus >= 0 ? cards[focus].getBoundingClientRect() : null;
+    const mores = [...root.querySelectorAll('.card-strip-more button')];
+    const focusMore = mores.indexOf(document.activeElement);
+    const held = focus >= 0 ? cards[focus] : focusMore >= 0 ? mores[focusMore].closest('.card-strip-item').querySelector('.card-strip-card') : null;
+    const f = held ? held.getBoundingClientRect() : null;
+    // What of the list is drawn: the box the cards are seen through, which an arrow's room is cut from.
+    const pane = root.querySelector('.card-strip-window');
+    const seen = pane ? pane.getBoundingClientRect() : box;
+    const shownArrows = [...root.querySelectorAll('.card-strip-arrow')].filter((a) => !a.hidden && getComputedStyle(a).display !== 'none').map((a) => a.querySelector('button').getBoundingClientRect());
+    const pin = root.querySelector('.card-strip-pinned');
+    const pinBox = pin && pin.getBoundingClientRect();
+    const popup = root.querySelector('.dropdown-popup');
+    const menuBox = popup && root.querySelector('.card-strip-menu').dataset.open === 'true' ? popup.getBoundingClientRect() : null;
+    // Words of a card that are drawn: its title and its line, cut to what of the list is drawn.
+    const words = cards.flatMap((c) => [...c.querySelectorAll('.card-strip-title, .card-strip-line')]).map((w) => w.getBoundingClientRect()).map((w) => ({ left: Math.max(w.left, seen.left), right: Math.min(w.right, seen.right), top: w.top, bottom: w.bottom })).filter((w) => w.right > w.left);
+    const over = (a, b) => a.left < b.right - 0.5 && a.right > b.left + 0.5 && a.top < b.bottom - 0.5 && a.bottom > b.top + 0.5;
     return {
+      // An arrow, the control that stays, or a card's menu button over a card's drawn words: how many.
+      covered: words.filter((w) => shownArrows.some((a) => over(a, w)) || (pinBox && over(pinBox, w)) || mores.some((m) => over(m.getBoundingClientRect(), w))).length,
+      // The middle of each shown arrow is the arrow's own: no card is pressed through it.
+      arrowsOwn: shownArrows.every((a) => { const at = document.elementFromPoint(a.left + a.width / 2, a.top + a.height / 2); return !!at && !!at.closest('.card-strip-arrow'); }),
+      arrowBoxes: shownArrows.map((a) => [Math.round(a.left), Math.round(a.right)]),
+      seen: [Math.round(seen.left), Math.round(seen.right)],
+      pinned: root.dataset.pinned || null,
+      pin: pinBox ? [Math.round(pinBox.left), Math.round(pinBox.top), Math.round(pinBox.right), Math.round(pinBox.bottom)] : null,
+      pinInView: pinBox ? pinBox.left >= 0 && pinBox.right <= window.innerWidth + 0.5 && pinBox.width > 0 : null,
+      cardBox: first ? [Math.round(first.left), Math.round(first.top), Math.round(first.right), Math.round(first.bottom)] : null,
+      lefts: cards.slice(0, 6).map((c) => Math.round(c.getBoundingClientRect().left)),
+      mores: mores.length,
+      focusMore,
+      moreShown: mores.map((m) => getComputedStyle(m.closest('.card-strip-more')).opacity === '1').filter(Boolean).length,
+      tips: [...root.querySelectorAll('.card-strip-more .tooltip[data-open="true"] .tooltip-text')].map((t) => t.textContent),
+      moreBox: mores[0] ? (() => { const m = mores[0].getBoundingClientRect(); return [Math.round(m.left), Math.round(m.top), Math.round(m.right), Math.round(m.bottom)]; })() : null,
+      titleRight: cards[0] ? Math.round(cards[0].querySelector('.card-strip-title').getBoundingClientRect().right) : null,
+      nested: root.querySelectorAll('button button, a button, button a').length,
+      menuOpen: !!menuBox,
+      menuBox: menuBox ? [Math.round(menuBox.left), Math.round(menuBox.top), Math.round(menuBox.right), Math.round(menuBox.bottom)] : null,
+      // The open menu is whole in the window, and what is at its corners is the menu itself (nothing cuts it).
+      menuWhole: menuBox ? menuBox.left >= 0 && menuBox.top >= 0 && menuBox.right <= window.innerWidth && menuBox.bottom <= window.innerHeight && [[menuBox.left + 3, menuBox.top + 3], [menuBox.right - 3, menuBox.bottom - 3], [menuBox.left + 3, menuBox.bottom - 3], [menuBox.right - 3, menuBox.top + 3]].every(([x, y]) => { const at = document.elementFromPoint(x, y); return !!at && popup.contains(at); }) : null,
+      menuItems: popup ? [...popup.querySelectorAll('[role="menuitem"]')].map((m) => m.textContent.trim()) : [],
+      focusText: document.activeElement ? (document.activeElement.getAttribute('aria-label') || document.activeElement.textContent || '').trim() : '',
+      order: cards.map((c) => c.querySelector('.card-strip-title').textContent).join(' '),
+      allStops: [...root.querySelectorAll('.card-strip-card, .card-strip-more button')].filter((c) => c.tabIndex === 0).length,
       page: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
       window: window.innerWidth,
       cards: cards.length,

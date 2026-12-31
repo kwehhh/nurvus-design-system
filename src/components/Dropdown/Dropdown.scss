@@ -75,6 +75,23 @@ $dropdown-ease: $motion-dropdown-show-easing;
   &[data-align="end"] .dropdown-popup[data-side="top"] { transform-origin: bottom right; }
   .dropdown-popup[data-cut] { max-height: var(--float-room); overflow-y: auto; }
 
+  // Fixed to the window (data-fixed: a CardStrip's card menus, whose buttons are in a row that scrolls): the one
+  // placer (src/float.ts, fixed) writes its top and left from its button, so a box that scrolls or cuts never cuts the
+  // menu; the window is its only bound. Nothing here is measured from the button's box: it is at least 12rem wide. At
+  // rest it is shrunk into its own top left corner, where the placer measures from (as a Tooltip's bubble); open, it
+  // grows from the corner nearest its button as every Dropdown does, and keeps that corner until it has left.
+  &[data-fixed="true"] .dropdown-popup,
+  &[data-fixed="true"] .dropdown-popup[data-side="top"] {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    min-width: 12rem;
+    transform-origin: 0 0;
+    transition: opacity $motion-dropdown-hide-duration $motion-dropdown-hide-easing, transform $motion-dropdown-hide-duration $motion-dropdown-hide-easing, visibility 0s $motion-dropdown-hide-duration, translate 0s $motion-dropdown-hide-duration, scale 0s $motion-dropdown-hide-duration, transform-origin 0s $motion-dropdown-hide-duration;
+  }
+
   &[data-open="true"] .dropdown-popup {
     opacity: 1;
     visibility: visible;
@@ -83,6 +100,15 @@ $dropdown-ease: $motion-dropdown-show-easing;
     scale: var(--nv-float-open-scale, 1);
     transition: opacity $dropdown-speed $dropdown-ease, transform $dropdown-speed $dropdown-ease, visibility 0s 0s, translate 0s 0s, scale 0s 0s;
   }
+
+  &[data-fixed="true"][data-open="true"] .dropdown-popup {
+    translate: none;
+    transform-origin: top left;
+    transition: opacity $dropdown-speed $dropdown-ease, transform $dropdown-speed $dropdown-ease, visibility 0s 0s, translate 0s 0s, scale 0s 0s, transform-origin 0s 0s;
+  }
+  &[data-fixed="true"][data-open="true"][data-align="end"] .dropdown-popup { transform-origin: top right; }
+  &[data-fixed="true"][data-open="true"] .dropdown-popup[data-side="top"] { transform-origin: bottom left; }
+  &[data-fixed="true"][data-open="true"][data-align="end"] .dropdown-popup[data-side="top"] { transform-origin: bottom right; }
 
   // 4 all round: the popup's own 4 is all the room above a first row, as at
   // its sides and below it (Menu's own space above a first row would come on top). Under a heading that space, Menu's 4, stays.

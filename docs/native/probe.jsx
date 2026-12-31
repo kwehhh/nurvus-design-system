@@ -305,6 +305,9 @@ const CASES = [
   // CardStrip: looked inside (each card, its edge and fill, its two lines, the tag), in a column wider and narrower than its cards.
   ['CardStrip, its cards', (L) => column(L, 720, <L.CardStrip label="Linked notes" items={ STRIP_CARDS } />, 16), { deep: true }],
   // Bled 16 into its column's padding: the first card still on the content's line. (Not more cards than fit: the web then draws an arrow, which a phone does not have.)
+  // A control that stays, one action drawn on a card, a menu on a card (always drawn on a phone).
+  ['CardStrip, a control that stays and one action', (L) => column(L, 720, <L.CardStrip label="Linked notes" pinned={ <L.Button size="small">Link a Note</L.Button> } items={ STRIP_CARDS.slice(0, 3).map((card) => ({ ...card, actions: [{ label: 'Remove' }] })) } />, 16)],
+  ['CardStrip, a menu on each card', (L) => column(L, 720, <L.CardStrip label="Linked notes" items={ STRIP_CARDS.slice(0, 3).map((card) => ({ ...card, actions: [{ label: 'Move Earlier' }, { label: 'Move Later' }, { label: 'Remove' }] })) } />, 16)],
   ['CardStrip, bled 16', (L) => column(L, 720, <L.CardStrip label="Linked notes" bleed={ 16 } items={ STRIP_CARDS } />, 16), { deep: true }],
   ['CardStrip, a title alone, the current one, disabled', (L) => column(L, 520, <L.CardStrip label="Linked notes" items={ [{ id: 'a', title: 'Keys' }, { id: 'b', title: 'Moving day', text: 'Open now', current: true }, { id: 'c', title: 'Things to ask the landlord before signing', text: 'Can\'t be opened', disabled: true }] } />, 16), { deep: true }],
   ['OptionCard', (L) => <L.OptionCard title="I need work documented" description="Photos and notes for every job." />],
