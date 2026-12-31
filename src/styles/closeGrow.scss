@@ -36,7 +36,8 @@
 // they already have, kept beside the new one.
 @mixin own-icon-grow($what, $keep: null) {
   $list: scale $motion-icon-button-grow-duration $motion-icon-button-grow-easing;
-  @if $keep { $list: #{$list}, #{$keep}; }
+  // The picture's own transitions first, as they were, then the grow's.
+  @if $keep { $list: #{$keep}, #{$list}; }
   #{$what} { transition: $list; }
 
   @media (hover: hover) {
@@ -46,6 +47,8 @@
   &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):focus-visible #{$what} { scale: $motion-icon-button-grow-scale; }
 
   @media (prefers-reduced-motion: reduce) {
+    #{$what} { transition: none; }
+
     &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover #{$what},
     &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):focus-visible #{$what} { scale: none; }
   }
