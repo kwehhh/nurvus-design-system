@@ -1187,6 +1187,16 @@ html[data-motion="paused"] .nurvus.portal .modal { animation-play-state: running
   .dx-main-grid:not([data-anchor="none"]) + .dx-footer { max-width: calc(1100px + 40px + 13rem); }
 }
 
+// Privacy: what the site counts about a visit. A quiet link after the motion row, underlined so it reads as one.
+.dx-footer-privacy {
+  color: var(--nv-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover { color: var(--nv-text); }
+  &:focus-visible { outline: 2px solid var(--nv-focus-ring, var(--nv-accent)); outline-offset: 2px; border-radius: 2px; }
+}
+
 // Its button: the pill a little larger, on the surface, the pause or play icon before the words.
 .dx-motion-toggle.dx-footer-button {
   gap: 6px;

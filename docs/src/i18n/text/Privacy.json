@@ -1,0 +1,101 @@
+{
+  "@page": "Privacy",
+  "This site counts page views and reading time on its own server. No cookies, and nothing goes to another company.": {
+    "ja": "このサイトは、ページの閲覧数と閲覧時間を自前のサーバーで数えています。Cookie は使わず、他社には何も送りません。",
+    "tr": "Bu site, sayfa görüntülemelerini ve okuma süresini kendi sunucusunda sayar. Çerez yok ve başka bir şirkete hiçbir şey gitmez.",
+    "ru": "Этот сайт считает просмотры страниц и время чтения на собственном сервере. Без cookie, и ничего не передаётся другим компаниям.",
+    "zh": "本站在自己的服务器上统计页面浏览量和阅读时间。不使用 Cookie，也不向其他公司发送任何内容。",
+    "pt": "Este site conta as visualizações de página e o tempo de leitura em seu próprio servidor. Sem cookies, e nada vai para outra empresa."
+  },
+  "What Is Counted": {
+    "ja": "数えているもの",
+    "tr": "Neler Sayılır",
+    "ru": "Что считается",
+    "zh": "统计的内容",
+    "pt": "O Que É Contado"
+  },
+  "Which pages of the docs were opened, and for how many seconds each.": {
+    "ja": "ドキュメントのどのページが開かれ、それぞれ何秒間だったか。",
+    "tr": "Belgelerin hangi sayfalarının açıldığı ve her birinin kaç saniye açık kaldığı.",
+    "ru": "Какие страницы документации были открыты и на сколько секунд каждая.",
+    "zh": "打开了文档的哪些页面，以及每页停留了多少秒。",
+    "pt": "Quais páginas da documentação foram abertas e por quantos segundos cada uma."
+  },
+  "How far down a page was scrolled.": {
+    "ja": "ページをどこまでスクロールしたか。",
+    "tr": "Bir sayfanın ne kadar aşağı kaydırıldığı.",
+    "ru": "Как далеко страница была прокручена.",
+    "zh": "页面向下滚动了多远。",
+    "pt": "Até onde uma página foi rolada."
+  },
+  "Which links to other sites were clicked.": {
+    "ja": "ほかのサイトへのどのリンクがクリックされたか。",
+    "tr": "Başka sitelere giden hangi bağlantıların tıklandığı.",
+    "ru": "Какие ссылки на другие сайты были нажаты.",
+    "zh": "点击了哪些通往其他网站的链接。",
+    "pt": "Quais links para outros sites foram clicados."
+  },
+  "The site a visit came from, when the browser says, and whether it was a phone, a tablet or a desktop.": {
+    "ja": "ブラウザが伝える場合の訪問元のサイトと、スマートフォン・タブレット・デスクトップのどれだったか。",
+    "tr": "Tarayıcı bildirdiğinde ziyaretin geldiği site ve cihazın telefon, tablet ya da masaüstü olduğu.",
+    "ru": "Сайт, с которого пришёл посетитель, если браузер его сообщает, и тип устройства: телефон, планшет или компьютер.",
+    "zh": "浏览器告知时的来源网站，以及设备是手机、平板还是桌面电脑。",
+    "pt": "O site de onde veio a visita, quando o navegador informa, e se era um telefone, um tablet ou um computador."
+  },
+  "What Is Not": {
+    "ja": "数えていないもの",
+    "tr": "Neler Sayılmaz",
+    "ru": "Что не считается",
+    "zh": "不统计的内容",
+    "pt": "O Que Não É"
+  },
+  "No cookies, and nothing is stored in your browser for counting.": {
+    "ja": "Cookie は使わず、集計のためにブラウザへ何も保存しません。",
+    "tr": "Çerez yok ve sayım için tarayıcınızda hiçbir şey saklanmaz.",
+    "ru": "Без cookie, и для подсчёта в вашем браузере ничего не хранится.",
+    "zh": "不使用 Cookie，也不会为统计在你的浏览器中存储任何内容。",
+    "pt": "Sem cookies, e nada é guardado no seu navegador para a contagem."
+  },
+  "No names, no accounts, nothing you type, no mouse tracking.": {
+    "ja": "名前もアカウントも、入力した内容も、マウスの動きも記録しません。",
+    "tr": "İsim yok, hesap yok, yazdığınız hiçbir şey yok, fare takibi yok.",
+    "ru": "Ни имён, ни учётных записей, ничего из того, что вы вводите, никакого отслеживания мыши.",
+    "zh": "不记录姓名、账户、你输入的任何内容，也不跟踪鼠标。",
+    "pt": "Sem nomes, sem contas, nada do que você digita, sem rastreamento do mouse."
+  },
+  "Nothing is sent to an analytics or advertising company.": {
+    "ja": "解析会社や広告会社には何も送りません。",
+    "tr": "Hiçbir analiz ya da reklam şirketine hiçbir şey gönderilmez.",
+    "ru": "Ничего не отправляется аналитическим или рекламным компаниям.",
+    "zh": "不向任何分析或广告公司发送任何内容。",
+    "pt": "Nada é enviado a empresas de análise ou de publicidade."
+  },
+  "The Server's Log": {
+    "ja": "サーバーのログ",
+    "tr": "Sunucunun Günlüğü",
+    "ru": "Журнал сервера",
+    "zh": "服务器日志",
+    "pt": "O Registro do Servidor"
+  },
+  "Like most web servers, this one keeps a log of requests, with the internet address and the browser's name. Only the site's owner reads it. Addresses in logs older than six months are shortened.": {
+    "ja": "多くのウェブサーバーと同じく、このサーバーもリクエストのログを保存しており、そこにはインターネットアドレスとブラウザ名が含まれます。読むのはサイトの所有者だけです。6 か月より古いログのアドレスは短縮されます。",
+    "tr": "Çoğu web sunucusu gibi bu sunucu da isteklerin, internet adresi ve tarayıcı adıyla birlikte bir günlüğünü tutar. Onu yalnızca sitenin sahibi okur. Altı aydan eski günlüklerdeki adresler kısaltılır.",
+    "ru": "Как и большинство веб-серверов, этот ведёт журнал запросов с интернет-адресом и названием браузера. Его читает только владелец сайта. Адреса в журналах старше шести месяцев сокращаются.",
+    "zh": "和大多数网页服务器一样，本服务器会保留请求日志，其中包含网络地址和浏览器名称。只有网站所有者会查看。超过六个月的日志中的地址会被缩短。",
+    "pt": "Como a maioria dos servidores web, este mantém um registro das requisições, com o endereço de internet e o nome do navegador. Só o dono do site o lê. Os endereços em registros com mais de seis meses são encurtados."
+  },
+  "Opting Out": {
+    "ja": "オプトアウト",
+    "tr": "Devre Dışı Bırakma",
+    "ru": "Как отказаться",
+    "zh": "选择退出",
+    "pt": "Como Recusar"
+  },
+  "A browser that asks not to be tracked (Global Privacy Control or Do Not Track) sends no reading counts at all.": {
+    "ja": "追跡しないよう求めるブラウザ（Global Privacy Control または Do Not Track）からは、閲覧の集計は一切送られません。",
+    "tr": "İzlenmemeyi isteyen bir tarayıcı (Global Privacy Control ya da Do Not Track) hiçbir okuma sayımı göndermez.",
+    "ru": "Браузер, который просит не отслеживать (Global Privacy Control или Do Not Track), не отправляет никаких данных о чтении.",
+    "zh": "要求不被跟踪的浏览器（Global Privacy Control 或 Do Not Track）完全不会发送阅读统计。",
+    "pt": "Um navegador que pede para não ser rastreado (Global Privacy Control ou Do Not Track) não envia nenhuma contagem de leitura."
+  }
+}

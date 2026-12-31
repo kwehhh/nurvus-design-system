@@ -503,5 +503,12 @@
     "ru": "Страницы с названием «{q}» нет.",
     "zh": "没有名为“{q}”的页面。",
     "pt": "Nenhuma página se chama “{q}”."
+  },
+  "Privacy": {
+    "ja": "プライバシー",
+    "tr": "Gizlilik",
+    "ru": "Конфиденциальность",
+    "zh": "隐私",
+    "pt": "Privacidade"
   }
 }

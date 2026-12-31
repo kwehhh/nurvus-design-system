@@ -46,6 +46,7 @@ const Changelog = React.lazy(() => import('./pages/Changelog'));
 import RespawnComponent from './pages/RespawnComponent';
 import { getLang, scrollAtChange, t } from './i18n';
 import Compatibility from './pages/Compatibility';
+import Privacy from './pages/Privacy';
 import AiAgents from './pages/AiAgents';
 import ComponentsIndex from './pages/ComponentsIndex';
 import ComponentPage, { IsolatedExample } from './pages/ComponentPage';
@@ -101,6 +102,8 @@ function resolve(route) {
   if (section === 'Guides' && (name === 'Bundle size' || name === 'Only what you import') && !kind) return { page: <BundleSize />, title: 'Bundle Size', current: href('Guides', 'Bundle size') };
   if (section === 'Guides' && (name === 'Compatibility' || name === 'Supported libraries') && !kind) return { page: <Compatibility />, title: 'Compatibility', current: href('Guides', 'Compatibility') };
   if (section === 'Guides' && name === 'AI agents' && !kind) return { page: <AiAgents />, title: 'AI Agents (MCP)', current: href('Guides', name) };
+  // What the site counts about a visit: linked from the footer, not in the sidebar.
+  if (section === 'Privacy' && !name) return { page: <Privacy />, title: 'Privacy', current: href('Privacy') };
   if (section === 'Changelog' && !name) return { page: <React.Suspense fallback={ null }><Changelog /></React.Suspense>, title: 'Changelog', current: href('Changelog') };
   // Respawn: the guide, then one page per component. #/Guides/Respawn was its first address.
   if ((section === 'Respawn' && !name) || (section === 'Guides' && name === 'Respawn' && !kind)) return { page: <RespawnGuide />, title: 'Respawn', current: href('Respawn') };
