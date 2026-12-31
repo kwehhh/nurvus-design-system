@@ -1,0 +1,339 @@
+{
+  "4": {
+    "ja": "4",
+    "tr": "4",
+    "ru": "4",
+    "zh": "4",
+    "pt": "4"
+  },
+  "12": {
+    "ja": "12",
+    "tr": "12",
+    "ru": "12",
+    "zh": "12",
+    "pt": "12"
+  },
+  "@page": "Patterns/Picking several from a list",
+  "Search to rows": {
+    "ja": "検索から行まで",
+    "tr": "Aramadan satırlara",
+    "ru": "От поиска до строк",
+    "zh": "搜索到行",
+    "pt": "Da busca às linhas"
+  },
+  "Things that work together (Spacing): the search acts on the rows, and is not one of them.": {
+    "ja": "一緒に働くものです（スペーシング）：検索は行に作用しますが、行のひとつではありません。",
+    "tr": "Birlikte çalışan şeyler (Boşluklar): arama satırlar üzerinde işler, onlardan biri değildir.",
+    "ru": "То, что работает вместе (Отступы): поиск действует на строки, но сам к ним не относится.",
+    "zh": "协同工作之物（间距）：搜索作用于各行，但它不是其中一行。",
+    "pt": "Coisas que trabalham juntas (Espaçamento): a busca age sobre as linhas e não é uma delas."
+  },
+  "Row to row": {
+    "ja": "行から行まで",
+    "tr": "Satırdan satıra",
+    "ru": "От строки до строки",
+    "zh": "行到行",
+    "pt": "De linha a linha"
+  },
+  "One group. A row with a second line is already two lines of words; 4 keeps the rows apart without a rule between them.": {
+    "ja": "1 つのグループです。2 行目のある行は、それだけで 2 行分の言葉です。4 あれば、間に罫線がなくても行どうしが離れます。",
+    "tr": "Tek bir grup. İkinci satırı olan bir satır zaten iki satır sözdür; 4, aralarında çizgi olmadan satırları ayrı tutar.",
+    "ru": "Одна группа. Строка со второй строчкой уже содержит две строчки слов; 4 разделяет строки без линии между ними.",
+    "zh": "一组。带第二行文字的行本身已是两行字；4 的间距不用分隔线就能把各行分开。",
+    "pt": "Um grupo. Uma linha com segunda linha já são duas linhas de palavras; 4 mantém as linhas separadas sem um traço entre elas."
+  },
+  "Box to words": {
+    "ja": "ボックスから言葉まで",
+    "tr": "Kutudan sözlere",
+    "ru": "От флажка до слов",
+    "zh": "方框到文字",
+    "pt": "Da caixa às palavras"
+  },
+  "Checkbox’s own gap.": {
+    "ja": "Checkbox 自身の間隔です。",
+    "tr": "Checkbox'ın kendi boşluğu.",
+    "ru": "Собственный отступ Checkbox.",
+    "zh": "Checkbox 自身的间距。",
+    "pt": "O espaço do próprio Checkbox."
+  },
+  "Label to its Tag": {
+    "ja": "ラベルからその Tag まで",
+    "tr": "Etiketten Tag'ine",
+    "ru": "От подписи до её Tag",
+    "zh": "标签到它的 Tag",
+    "pt": "Do rótulo à sua Tag"
+  },
+  "Checkbox’s trailing: the Tag is about the row, so it sits with its name.": {
+    "ja": "Checkbox の trailing です。Tag はその行についてのものなので、名前のそばに置きます。",
+    "tr": "Checkbox'ın trailing'i: Tag satırla ilgilidir, bu yüzden adının yanında durur.",
+    "ru": "trailing у Checkbox: Tag относится к строке, поэтому стоит рядом с её названием.",
+    "zh": "Checkbox 的 trailing：Tag 说的是这一行，所以它挨着名称。",
+    "pt": "O trailing do Checkbox: a Tag é sobre a linha, então fica junto do nome dela."
+  },
+  "A row, with a mouse": {
+    "ja": "行、マウスの場合",
+    "tr": "Bir satır, fareyle",
+    "ru": "Строка, с мышью",
+    "zh": "一行，使用鼠标时",
+    "pt": "Uma linha, com mouse"
+  },
+  "20, or 40 with a second line": {
+    "ja": "20、2 行目があれば 40",
+    "tr": "20, ikinci satır varsa 40",
+    "ru": "20 или 40 со второй строчкой",
+    "zh": "20，有第二行时为 40",
+    "pt": "20, ou 40 com segunda linha"
+  },
+  "The label’s 20 line; the second line is 16, 4 under it. Nothing is added: the whole row is the checkbox’s label, so a press anywhere on it ticks.": {
+    "ja": "ラベルの 20 の行です。2 行目は 16 で、その 4 下にあります。何も足しません。行全体がチェックボックスのラベルなので、どこを押してもチェックが入ります。",
+    "tr": "Etiketin 20'lik satırı; ikinci satır 16'dır, 4 altında. Hiçbir şey eklenmez: satırın tamamı onay kutusunun etiketidir, bu yüzden neresine basılsa işaretler.",
+    "ru": "Строчка подписи высотой 20; вторая строчка 16, на 4 ниже. Ничего не добавлено: вся строка служит подписью флажка, так что нажатие в любом её месте ставит отметку.",
+    "zh": "标签的行高 20；第二行为 16，在它下方 4 处。没有额外添加：整行都是复选框的标签，所以按在哪里都会勾选。",
+    "pt": "A linha de 20 do rótulo; a segunda linha tem 16, 4 abaixo dela. Nada é acrescentado: a linha inteira é o rótulo da caixa de seleção, então um toque em qualquer ponto dela marca."
+  },
+  "A row, on a touch screen": {
+    "ja": "行、タッチスクリーンの場合",
+    "tr": "Bir satır, dokunmatik ekranda",
+    "ru": "Строка, на сенсорном экране",
+    "zh": "一行，在触摸屏上",
+    "pt": "Uma linha, em tela de toque"
+  },
+  "44, or 64 with a second line": {
+    "ja": "44、2 行目があれば 64",
+    "tr": "44, ikinci satır varsa 64",
+    "ru": "44 или 64 со второй строчкой",
+    "zh": "44，有第二行时为 64",
+    "pt": "44, ou 64 com segunda linha"
+  },
+  "Checkbox adds 12 above and below, so each row is a finger’s 44 and the rows stay 4 apart.": {
+    "ja": "Checkbox が上下に 12 ずつ足すので、各行は指の 44 になり、行の間隔は 4 のままです。",
+    "tr": "Checkbox üste ve alta 12 ekler; böylece her satır parmağın 44'ü olur ve satırlar 4 aralıklı kalır.",
+    "ru": "Checkbox добавляет по 12 сверху и снизу, так что каждая строка получает 44 для пальца, а между строками остаётся 4.",
+    "zh": "Checkbox 在上下各加 12，所以每行都达到手指所需的 44，行间距仍为 4。",
+    "pt": "O Checkbox acrescenta 12 acima e abaixo, então cada linha tem o 44 de um dedo e as linhas continuam a 4 de distância."
+  },
+  "Rows drawn": {
+    "ja": "描画される行",
+    "tr": "Çizilen satırlar",
+    "ru": "Отрисованные строки",
+    "zh": "绘制的行数",
+    "pt": "Linhas desenhadas"
+  },
+  "50 at most": {
+    "ja": "最大 50",
+    "tr": "En çok 50",
+    "ru": "Не больше 50",
+    "zh": "最多 50",
+    "pt": "50 no máximo"
+  },
+  "Then one line says how many there are and to search. A person with two thousand notes types a word; nobody scrolls two thousand rows.": {
+    "ja": "その先は、全部でいくつあるかと、検索するよう伝える 1 行になります。ノートが 2000 件ある人は単語を入力します。2000 行をスクロールする人はいません。",
+    "tr": "Sonra tek bir satır kaç tane olduğunu ve arama yapılmasını söyler. İki bin notu olan biri bir sözcük yazar; kimse iki bin satırı kaydırmaz.",
+    "ru": "Дальше одна строчка говорит, сколько их всего, и предлагает искать. Человек с двумя тысячами заметок вводит слово; никто не прокручивает две тысячи строк.",
+    "zh": "之后用一行字说明总共有多少，并提示去搜索。有两千条笔记的人会输入一个词；没有人会滚动两千行。",
+    "pt": "Depois, uma linha diz quantas existem e pede para buscar. Quem tem duas mil notas digita uma palavra; ninguém rola duas mil linhas."
+  },
+  "Rows to buttons": {
+    "ja": "行からボタンまで",
+    "tr": "Satırlardan düğmelere",
+    "ru": "От строк до кнопок",
+    "zh": "行到按钮",
+    "pt": "Das linhas aos botões"
+  },
+  "The window’s own": {
+    "ja": "ウィンドウ自身のもの",
+    "tr": "Pencerenin kendi boşluğu",
+    "ru": "Собственный отступ окна",
+    "zh": "窗口自身的间距",
+    "pt": "O da própria janela"
+  },
+  "In a Modal or a Sheet the buttons are its footer, which stays in view while the rows scroll.": {
+    "ja": "Modal や Sheet では、ボタンはそのフッターになり、行がスクロールしても見えたままです。",
+    "tr": "Bir Modal ya da Sheet içinde düğmeler onun alt bölümüdür; satırlar kayarken o görünür kalır.",
+    "ru": "В Modal или Sheet кнопки находятся в его футере, который остаётся на виду, пока строки прокручиваются.",
+    "zh": "在 Modal 或 Sheet 中，按钮就是它的页脚，行滚动时页脚始终可见。",
+    "pt": "Em um Modal ou um Sheet os botões são o rodapé dele, que fica à vista enquanto as linhas rolam."
+  },
+  "A search, then a row with a tick box for each thing, then one action that says what it will do and to how many. For choosing several of a person's own things at once: the notes a note links to, the people who watch a run, the photos that go to a customer. From WordMe.sh's Linked Notes.": {
+    "ja": "検索、次にひとつひとつにチェックボックスの付いた行、そして何をいくつに対して行うかを伝える 1 つのアクションです。自分のものをまとめて複数選ぶときに使います。ノートがリンクするノート、ランを見守る人、顧客に送る写真などです。WordMe.sh の Linked Notes から生まれました。",
+    "tr": "Bir arama, sonra her şey için onay kutulu bir satır, sonra ne yapacağını ve kaç tanesine yapacağını söyleyen tek bir eylem. Kişinin kendi şeylerinden birkaçını birden seçmesi içindir: bir notun bağlandığı notlar, bir run'ı izleyen kişiler, bir müşteriye giden fotoğraflar. WordMe.sh'nin Linked Notes penceresinden gelir.",
+    "ru": "Поиск, затем строка с флажком для каждого объекта, затем одно действие, которое говорит, что оно сделает и со сколькими. Для выбора сразу нескольких собственных объектов человека: заметки, с которыми связана заметка, люди, которые следят за выездом, фото, которые уходят клиенту. Взято из Linked Notes в WordMe.sh.",
+    "zh": "先是搜索，然后每样东西一行、各带一个复选框，最后是一个操作，说明它要做什么、对多少项做。用于一次选择多样属于自己的东西：一条笔记链接到的笔记、关注某个任务的人、发给客户的照片。来自 WordMe.sh 的 Linked Notes。",
+    "pt": "Uma busca, depois uma linha com uma caixa de seleção para cada coisa, depois uma única ação que diz o que vai fazer e com quantas. Para escolher de uma vez várias coisas da própria pessoa: as notas a que uma nota se vincula, as pessoas que acompanham um run, as fotos que vão para um cliente. Vem do Linked Notes do WordMe.sh."
+  },
+  "Two of these notes are linked already and one of those is in Trash. Tick a note to link it; untick a linked one to take its link away. Try 126 notes to see where the list stops, and No Notes for what it says when there is nothing to pick.": {
+    "ja": "このノートのうち 2 件はすでにリンクされていて、そのうち 1 件はゴミ箱にあります。ノートにチェックを入れるとリンクされ、リンク済みのノートのチェックを外すとリンクが外れます。126 notes を試すとリストがどこで止まるかが、No Notes を試すと選ぶものがないときに何と伝えるかがわかります。",
+    "tr": "Bu notlardan ikisi zaten bağlı, bunlardan biri de Çöp Kutusu'nda. Bir notu bağlamak için işaretleyin; bağlı olanın bağlantısını kaldırmak için işaretini kaldırın. Listenin nerede durduğunu görmek için 126 notes seçeneğini, seçilecek bir şey olmadığında ne dediğini görmek için No Notes seçeneğini deneyin.",
+    "ru": "Две из этих заметок уже связаны, и одна из них в корзине. Отметьте заметку, чтобы связать её; снимите отметку со связанной, чтобы убрать связь. Попробуйте 126 notes, чтобы увидеть, где список останавливается, и No Notes, чтобы увидеть, что он говорит, когда выбирать нечего.",
+    "zh": "这些笔记中有两条已经链接，其中一条在废纸篓里。勾选一条笔记即可链接它；取消勾选已链接的笔记即可去掉它的链接。试试 126 notes，看看列表在哪里停下；试试 No Notes，看看没有可选内容时它怎么说。",
+    "pt": "Duas destas notas já estão vinculadas e uma delas está na Lixeira. Marque uma nota para vinculá-la; desmarque uma vinculada para tirar o vínculo. Experimente 126 notes para ver onde a lista para, e No Notes para ver o que ela diz quando não há nada para escolher."
+  },
+  "Tick and untick: the button says what it will do, and turns red once it removes. Down and Up go from row to row; Enter applies": {
+    "ja": "チェックを入れたり外したりしてみてください。ボタンは何をするかを伝え、取り除くものがあると赤になります。Down と Up で行から行へ移動し、Enter で適用します",
+    "tr": "İşaretleyin ve işareti kaldırın: düğme ne yapacağını söyler ve bir şey kaldırdığı anda kırmızıya döner. Down ve Up satırdan satıra geçer; Enter uygular",
+    "ru": "Ставьте и снимайте отметки: кнопка говорит, что она сделает, и становится красной, как только что-то убирает. Down и Up переходят от строки к строке; Enter применяет",
+    "zh": "勾选再取消勾选：按钮会说明它要做什么，一旦要移除就变成红色。Down 和 Up 在行与行之间移动；Enter 应用",
+    "pt": "Marque e desmarque: o botão diz o que vai fazer e fica vermelho assim que remove. Down e Up vão de linha em linha; Enter aplica"
+  },
+  "What It Is Made Of": {
+    "ja": "構成要素",
+    "tr": "Nelerden Oluşur",
+    "ru": "Из чего он состоит",
+    "zh": "它由什么组成",
+    "pt": "Do Que É Feito"
+  },
+  "<1>A search above the rows</1>, with the keyboard in it when the list opens: a <2>TextField</2> with the search icon and its label hidden. It filters as it is typed in. Leave it out when there is nothing to search.": {
+    "ja": "<1>行の上に検索</1>があり、リストが開いたときにキーボードはそこにあります。検索アイコンが付き、ラベルを隠した <2>TextField</2> です。入力するそばから絞り込みます。検索するものがないときは省きます。",
+    "tr": "<1>Satırların üstünde bir arama</1>; liste açıldığında klavye onun içindedir: arama simgeli, etiketi gizli bir <2>TextField</2>. Yazıldıkça süzer. Aranacak bir şey yoksa çıkarın.",
+    "ru": "<1>Поиск над строками</1>, и клавиатура уже в нём, когда список открывается: <2>TextField</2> со значком поиска и скрытой подписью. Он фильтрует по мере ввода. Уберите его, когда искать нечего.",
+    "zh": "<1>各行上方是搜索</1>，列表打开时键盘焦点就在其中：一个带搜索图标、隐藏了标签的 <2>TextField</2>。边输入边筛选。没有可搜索的内容时就不要它。",
+    "pt": "<1>Uma busca acima das linhas</1>, com o teclado nela quando a lista abre: um <2>TextField</2> com o ícone de busca e o rótulo oculto. Ela filtra conforme se digita. Deixe-a de fora quando não há nada para buscar."
+  },
+  "<1>A row for each thing: a <2>Checkbox</2>.</1> Its <3>label</3> is the thing's name, its <4>hint</4> a second line that helps tell two alike apart, and <5>trailing</5> a small <6>Tag</6> for something about the row (Linked, In Trash). The whole row ticks. No rule between rows, and no row of buttons: a row does one thing.": {
+    "ja": "<1>ひとつひとつに 1 行：<2>Checkbox</2> です。</1><3>label</3> はそのものの名前、<4>hint</4> は似た 2 つを見分ける助けになる 2 行目、<5>trailing</5> はその行について何かを伝える小さな <6>Tag</6>（Linked、In Trash）です。行全体でチェックが入ります。行の間に罫線はなく、ボタンの並びもありません。1 行がするのは 1 つのことです。",
+    "tr": "<1>Her şey için bir satır: bir <2>Checkbox</2>.</1> <3>label</3> o şeyin adıdır, <4>hint</4> birbirine benzeyen ikisini ayırt etmeye yarayan ikinci satırdır, <5>trailing</5> ise satırla ilgili bir şey söyleyen küçük bir <6>Tag</6>'dir (Linked, In Trash). Satırın tamamı işaretler. Satırlar arasında çizgi yoktur, düğme sırası da yoktur: bir satır tek bir iş yapar.",
+    "ru": "<1>Строка для каждого объекта: <2>Checkbox</2>.</1> Его <3>label</3> содержит название объекта, <4>hint</4> служит второй строчкой, которая помогает различить два похожих, а <5>trailing</5> держит маленький <6>Tag</6> с чем-то о строке (Linked, In Trash). Отметку ставит вся строка. Между строками нет линий, и нет ряда кнопок: строка делает одно дело.",
+    "zh": "<1>每样东西一行：一个 <2>Checkbox</2>。</1>它的 <3>label</3> 是这样东西的名称，<4>hint</4> 是帮助区分两个相似项的第二行，<5>trailing</5> 是一个小 <6>Tag</6>，说明这一行的某种情况（Linked、In Trash）。按整行任何位置都会勾选。行与行之间没有分隔线，行里也没有一排按钮：一行只做一件事。",
+    "pt": "<1>Uma linha para cada coisa: um <2>Checkbox</2>.</1> O <3>label</3> dele é o nome da coisa, o <4>hint</4> é uma segunda linha que ajuda a distinguir duas parecidas, e o <5>trailing</5> é uma <6>Tag</6> pequena para algo sobre a linha (Linked, In Trash). A linha inteira marca. Nenhum traço entre as linhas, e nenhuma fileira de botões: uma linha faz uma coisa só."
+  },
+  "<1>What is ticked already comes first</1>, then the rest in the order the person knows them from elsewhere. The order is made once, when the list opens: a row never moves as it is ticked, or the next press lands on another row.": {
+    "ja": "<1>すでにチェックが入っているものが先</1>で、残りはその人がほかの場所で見慣れた順に続きます。順序はリストが開いたときに一度だけ決まります。チェックを入れても行は動きません。動くと、次に押したときに別の行に当たってしまいます。",
+    "tr": "<1>Zaten işaretli olanlar önce gelir</1>, sonra geri kalanlar kişinin başka yerden bildiği sırayla. Sıra bir kez, liste açıldığında kurulur: bir satır işaretlenince asla yer değiştirmez, yoksa bir sonraki basış başka bir satıra denk gelir.",
+    "ru": "<1>Сначала идёт то, что уже отмечено</1>, затем остальное в том порядке, в каком человек знает его по другим местам. Порядок задаётся один раз, когда список открывается: строка никогда не сдвигается, когда её отмечают, иначе следующее нажатие попадёт в другую строку.",
+    "zh": "<1>已勾选的排在最前</1>，其余的按用户在别处熟悉的顺序排列。顺序只在列表打开时排一次：勾选时行绝不移动，否则下一次按下就会落在另一行上。",
+    "pt": "<1>O que já está marcado vem primeiro</1>, depois o resto na ordem que a pessoa conhece de outros lugares. A ordem é feita uma vez, quando a lista abre: uma linha nunca se move ao ser marcada, senão o próximo toque cai em outra linha."
+  },
+  "<1>A ticked row that is unticked keeps its Tag.</1> Linked still says what the row is now; the button says what will happen to it.": {
+    "ja": "<1>チェックを外した行も Tag はそのままです。</1>Linked はその行がいまどういう状態かを伝え続け、ボタンはそれがどうなるかを伝えます。",
+    "tr": "<1>İşareti kaldırılan işaretli bir satır Tag'ini korur.</1> Linked, satırın şu an ne olduğunu söylemeye devam eder; düğme ise ona ne olacağını söyler.",
+    "ru": "<1>Отмеченная строка, с которой сняли отметку, сохраняет свой Tag.</1> Linked по-прежнему говорит, что это за строка сейчас; кнопка говорит, что с ней произойдёт.",
+    "zh": "<1>已勾选的行被取消勾选后，Tag 保持不变。</1>Linked 仍然说明这一行现在是什么；按钮说明它将会怎样。",
+    "pt": "<1>Uma linha marcada que é desmarcada mantém a Tag.</1> Linked continua dizendo o que a linha é agora; o botão diz o que vai acontecer com ela."
+  },
+  "<1>One action, with the count</1>, and Cancel before it (<2>Actions</2>, rule 1). It says what the press will do: Link 2 Notes, Remove 1 Link, or Link 2, Remove 1. It is <3>primary</3> while it only adds and <4>danger</4> as soon as it removes (Actions, rule 3). With nothing changed it is disabled and says what the list is for: Link a Note.": {
+    "ja": "<1>件数を添えた 1 つのアクション</1>があり、その前に Cancel を置きます（<2>アクション</2>、ルール 1）。押すと何が起きるかを伝えます。Link 2 Notes、Remove 1 Link、または Link 2, Remove 1 です。追加するだけの間は <3>primary</3>、取り除くものが出たとたんに <4>danger</4> になります（アクション、ルール 3）。何も変わっていないときは無効になり、リストが何のためのものかを伝えます。Link a Note です。",
+    "tr": "<1>Sayısıyla birlikte tek bir eylem</1>, önünde de Cancel (<2>Eylemler</2>, kural 1). Basışın ne yapacağını söyler: Link 2 Notes, Remove 1 Link ya da Link 2, Remove 1. Yalnızca eklerken <3>primary</3>, bir şey kaldırdığı anda <4>danger</4> olur (Eylemler, kural 3). Hiçbir şey değişmemişken devre dışıdır ve listenin ne için olduğunu söyler: Link a Note.",
+    "ru": "<1>Одно действие, с количеством</1>, и Cancel перед ним (<2>Действия</2>, правило 1). Оно говорит, что сделает нажатие: Link 2 Notes, Remove 1 Link или Link 2, Remove 1. Пока оно только добавляет, это <3>primary</3>, а как только убирает, это <4>danger</4> (Действия, правило 3). Когда ничего не изменено, оно отключено и говорит, для чего этот список: Link a Note.",
+    "zh": "<1>一个操作，带上数量</1>，它前面是 Cancel（<2>操作</2>，规则 1）。它说明按下后会做什么：Link 2 Notes、Remove 1 Link，或 Link 2, Remove 1。只添加时它是 <3>primary</3>，一旦有移除就是 <4>danger</4>（操作，规则 3）。没有任何改动时它被禁用，并说明这个列表是做什么用的：Link a Note。",
+    "pt": "<1>Uma ação, com a contagem</1>, e Cancel antes dela (<2>Ações</2>, regra 1). Ela diz o que o toque vai fazer: Link 2 Notes, Remove 1 Link ou Link 2, Remove 1. É <3>primary</3> enquanto só adiciona e <4>danger</4> assim que remove (Ações, regra 3). Sem nada alterado, fica desativada e diz para que serve a lista: Link a Note."
+  },
+  "<1>At most 50 rows</1>, then one line: Showing 50 of 126. Search to find the rest. A long list is searched, not scrolled.": {
+    "ja": "<1>最大 50 行</1>で、その先は 1 行になります。Showing 50 of 126. Search to find the rest. 長いリストはスクロールするのではなく、検索するものです。",
+    "tr": "<1>En çok 50 satır</1>, sonra tek bir satır: Showing 50 of 126. Search to find the rest. Uzun bir liste kaydırılmaz, aranır.",
+    "ru": "<1>Не больше 50 строк</1>, затем одна строчка: Showing 50 of 126. Search to find the rest. В длинном списке ищут, а не прокручивают его.",
+    "zh": "<1>最多 50 行</1>，之后是一行字：Showing 50 of 126. Search to find the rest. 长列表靠搜索，不靠滚动。",
+    "pt": "<1>No máximo 50 linhas</1>, depois uma linha: Showing 50 of 126. Search to find the rest. Uma lista longa se busca, não se rola."
+  },
+  "<1>Two empty states</1> (<2>EmptyState</2>): nothing to pick at all says so and what to do first, with no search over it; a search with no match says No notes match, and the search stays.": {
+    "ja": "<1>空の状態は 2 つあります</1>（<2>EmptyState</2>）。選ぶものがまったくないときは、そのことと最初に何をすればよいかを伝え、上に検索は置きません。検索に一致するものがないときは No notes match と伝え、検索は残ります。",
+    "tr": "<1>İki boş durum</1> (<2>EmptyState</2>): seçilecek hiçbir şey yoksa bunu ve önce ne yapılacağını söyler, üstünde arama olmaz; eşleşmesi olmayan bir arama No notes match der ve arama yerinde kalır.",
+    "ru": "<1>Два пустых состояния</1> (<2>EmptyState</2>): когда выбирать совсем нечего, оно так и говорит и подсказывает, что сделать сначала, без поиска над ним; поиск без совпадений говорит No notes match, и поиск остаётся.",
+    "zh": "<1>两种空状态</1>（<2>EmptyState</2>）：完全没有可选内容时，就这样说明并告诉用户先做什么，上方不放搜索；搜索没有匹配时显示 No notes match，搜索保留。",
+    "pt": "<1>Dois estados vazios</1> (<2>EmptyState</2>): quando não há nada para escolher, ele diz isso e o que fazer primeiro, sem busca acima; uma busca sem resultado diz No notes match, e a busca fica."
+  },
+  "<1>A limit is said before it is hit.</1> When only some more can be ticked, a line above the rows says how many; past it the action is disabled and the line says why.": {
+    "ja": "<1>上限は、達する前に伝えます。</1>あといくつかしかチェックを入れられないときは、行の上の 1 行があといくつかを伝えます。それを超えるとアクションは無効になり、その行が理由を伝えます。",
+    "tr": "<1>Bir sınır, ona varılmadan önce söylenir.</1> Yalnızca birkaç tane daha işaretlenebiliyorsa satırların üstündeki bir satır kaç tane olduğunu söyler; sınır aşılınca eylem devre dışı kalır ve o satır nedenini söyler.",
+    "ru": "<1>О пределе сказано до того, как он достигнут.</1> Когда отметить можно только ещё несколько, строчка над строками говорит сколько; за пределом действие отключено, а строчка говорит почему.",
+    "zh": "<1>上限在碰到之前就说明。</1>只能再勾选几项时，各行上方的一行字说明还能选多少；超过之后操作被禁用，这行字说明原因。",
+    "pt": "<1>Um limite é dito antes de ser atingido.</1> Quando só dá para marcar mais algumas, uma linha acima das linhas diz quantas; passando disso, a ação fica desativada e a linha diz por quê."
+  },
+  "Where It Goes": {
+    "ja": "置く場所",
+    "tr": "Nereye Konur",
+    "ru": "Где он размещается",
+    "zh": "放在哪里",
+    "pt": "Onde Fica"
+  },
+  "Over the thing it changes: a <1>Modal</1> on a desk and a <2>Sheet</2> on a phone, titled with what the list holds (Linked Notes). The rows scroll inside it and the two buttons are its footer, so the action and its count are always in view.": {
+    "ja": "変更する対象の上に置きます。デスクトップでは <1>Modal</1>、スマートフォンでは <2>Sheet</2> で、タイトルはリストの中身（Linked Notes）にします。行はその中でスクロールし、2 つのボタンはフッターになるので、アクションとその件数はいつも見えています。",
+    "tr": "Değiştirdiği şeyin üzerinde: masaüstünde bir <1>Modal</1>, telefonda bir <2>Sheet</2>; başlığı listenin içindekidir (Linked Notes). Satırlar onun içinde kayar, iki düğme de alt bölümüdür; böylece eylem ve sayısı hep görünür.",
+    "ru": "Поверх того, что он меняет: <1>Modal</1> на компьютере и <2>Sheet</2> на телефоне, с заголовком о том, что в списке (Linked Notes). Строки прокручиваются внутри него, а две кнопки находятся в его футере, так что действие и его количество всегда на виду.",
+    "zh": "放在它要改动的东西之上：在桌面上是 <1>Modal</1>，在手机上是 <2>Sheet</2>，标题写列表里装的是什么（Linked Notes）。行在其中滚动，两个按钮是它的页脚，所以操作和数量始终可见。",
+    "pt": "Sobre a coisa que ela altera: um <1>Modal</1> em um computador e um <2>Sheet</2> em um celular, com o título dizendo o que a lista contém (Linked Notes). As linhas rolam dentro dele e os dois botões são o rodapé, então a ação e a contagem estão sempre à vista."
+  },
+  "<1>One of several:</1> radio buttons, an <2>OptionCard</2> or a <3>Select</3>.": {
+    "ja": "<1>複数から 1 つ：</1>ラジオボタン、<2>OptionCard</2>、または <3>Select</3>。",
+    "tr": "<1>Birkaç şeyden biri:</1> radyo düğmeleri, bir <2>OptionCard</2> ya da bir <3>Select</3>.",
+    "ru": "<1>Одно из нескольких:</1> переключатели, <2>OptionCard</2> или <3>Select</3>.",
+    "zh": "<1>多选一：</1>单选按钮、<2>OptionCard</2> 或 <3>Select</3>。",
+    "pt": "<1>Uma entre várias:</1> botões de opção, um <2>OptionCard</2> ou um <3>Select</3>."
+  },
+  "<1>A setting that takes effect at once</1> (notify me by email): a <2>Switch</2> or a lone Checkbox, with no action to press.": {
+    "ja": "<1>すぐに反映される設定</1>（メールで通知する）：<2>Switch</2> か単独の Checkbox で、押すアクションはありません。",
+    "tr": "<1>Hemen geçerli olan bir ayar</1> (bana e-postayla bildir): bir <2>Switch</2> ya da tek başına bir Checkbox; basılacak bir eylem yoktur.",
+    "ru": "<1>Настройка, которая действует сразу</1> (уведомлять меня по почте): <2>Switch</2> или одиночный Checkbox, без действия, которое нужно нажимать.",
+    "zh": "<1>立即生效的设置</1>（通过邮件通知我）：用 <2>Switch</2> 或单独一个 Checkbox，没有要按的操作。",
+    "pt": "<1>Uma configuração que vale na hora</1> (me avise por e-mail): um <2>Switch</2> ou um Checkbox sozinho, sem ação para pressionar."
+  },
+  "<1>Acting on rows of a table that is already on the page:</1> tick boxes in the table, and the actions over it.": {
+    "ja": "<1>すでにページにある表の行に対して操作する：</1>表の中にチェックボックス、その上にアクション。",
+    "tr": "<1>Sayfada zaten bulunan bir tablonun satırları üzerinde işlem yapmak:</1> tablonun içinde onay kutuları, üstünde de eylemler.",
+    "ru": "<1>Действие над строками таблицы, которая уже есть на странице:</1> флажки в таблице и действия над ней.",
+    "zh": "<1>对页面上已有表格的行进行操作：</1>复选框放在表格里，操作放在表格上方。",
+    "pt": "<1>Agir sobre linhas de uma tabela que já está na página:</1> caixas de seleção na tabela, e as ações acima dela."
+  },
+  "<1>Fewer than about five things, all known:</1> checkboxes in the form itself, no search, no window.": {
+    "ja": "<1>5 つほどに満たない、すべてわかっているもの：</1>フォームの中にそのままチェックボックス。検索もウィンドウもなし。",
+    "tr": "<1>Hepsi bilinen, beşten az şey:</1> formun içinde onay kutuları; arama yok, pencere yok.",
+    "ru": "<1>Меньше примерно пяти объектов, и все известны:</1> флажки прямо в форме, без поиска, без окна.",
+    "zh": "<1>不到五样左右、全都已知的东西：</1>复选框直接放在表单里，不要搜索，不要窗口。",
+    "pt": "<1>Menos de umas cinco coisas, todas conhecidas:</1> caixas de seleção no próprio formulário, sem busca, sem janela."
+  },
+  "The numbers are in code as <1>PICK_LIST</1> (<2>rowGap</2>, <3>searchGap</3>, <4>most</4>), from Checkbox's <5>metrics.json</5>, in <6>@nurvus/ui</6> and <7>@nurvus/native</7>.": {
+    "ja": "数値はコードでは <1>PICK_LIST</1>（<2>rowGap</2>、<3>searchGap</3>、<4>most</4>）です。Checkbox の <5>metrics.json</5> から来ていて、<6>@nurvus/ui</6> と <7>@nurvus/native</7> にあります。",
+    "tr": "Sayılar kodda <1>PICK_LIST</1> (<2>rowGap</2>, <3>searchGap</3>, <4>most</4>) olarak bulunur; Checkbox'ın <5>metrics.json</5> dosyasından gelir, <6>@nurvus/ui</6> ve <7>@nurvus/native</7> içindedir.",
+    "ru": "В коде эти числа записаны как <1>PICK_LIST</1> (<2>rowGap</2>, <3>searchGap</3>, <4>most</4>), из <5>metrics.json</5> у Checkbox, в <6>@nurvus/ui</6> и <7>@nurvus/native</7>.",
+    "zh": "这些数值在代码中是 <1>PICK_LIST</1>（<2>rowGap</2>、<3>searchGap</3>、<4>most</4>），来自 Checkbox 的 <5>metrics.json</5>，位于 <6>@nurvus/ui</6> 和 <7>@nurvus/native</7>。",
+    "pt": "Os números estão no código como <1>PICK_LIST</1> (<2>rowGap</2>, <3>searchGap</3>, <4>most</4>), vindos do <5>metrics.json</5> do Checkbox, em <6>@nurvus/ui</6> e <7>@nurvus/native</7>."
+  },
+  "<1>The search has the keyboard first.</1> Typing filters at once; nothing has to be pressed to start.": {
+    "ja": "<1>キーボードは最初に検索にあります。</1>入力するとすぐに絞り込みます。始めるために何かを押す必要はありません。",
+    "tr": "<1>Klavye önce aramadadır.</1> Yazmak hemen süzer; başlamak için hiçbir şeye basmak gerekmez.",
+    "ru": "<1>Клавиатура сначала в поиске.</1> Ввод сразу фильтрует; чтобы начать, ничего нажимать не нужно.",
+    "zh": "<1>键盘焦点先在搜索上。</1>输入即筛选；不必先按任何东西。",
+    "pt": "<1>A busca fica com o teclado primeiro.</1> Digitar filtra na hora; não é preciso pressionar nada para começar."
+  },
+  "<1>Down and Up go from row to row.</1> Down from the search is the first row; Up from the first row is the search again. Tab works too, and after the last row reaches the buttons.": {
+    "ja": "<1>Down と Up で行から行へ移動します。</1>検索から Down で最初の行へ、最初の行から Up でまた検索へ戻ります。Tab も使え、最後の行の次はボタンに届きます。",
+    "tr": "<1>Down ve Up satırdan satıra geçer.</1> Aramadan Down ilk satıra gider; ilk satırdan Up yine aramaya döner. Tab da çalışır ve son satırdan sonra düğmelere ulaşır.",
+    "ru": "<1>Down и Up переходят от строки к строке.</1> Down из поиска ведёт на первую строку; Up с первой строки возвращает в поиск. Tab тоже работает и после последней строки доходит до кнопок.",
+    "zh": "<1>Down 和 Up 在行与行之间移动。</1>在搜索里按 Down 到第一行；在第一行按 Up 回到搜索。Tab 也可以用，过了最后一行就到按钮。",
+    "pt": "<1>Down e Up vão de linha em linha.</1> Down a partir da busca leva à primeira linha; Up a partir da primeira linha volta à busca. O Tab também funciona, e depois da última linha chega aos botões."
+  },
+  "<1>Space ticks</1>, as on any checkbox. <2>Enter applies</2>, from the search or a row, when there is something to apply. <3>Esc closes</3> and changes nothing.": {
+    "ja": "<1>Space でチェックが入ります</1>。どのチェックボックスでも同じです。<2>Enter で適用します</2>。適用するものがあれば、検索からでも行からでもかまいません。<3>Esc で閉じ</3>、何も変わりません。",
+    "tr": "<1>Space işaretler</1>, her onay kutusunda olduğu gibi. <2>Enter uygular</2>, aramadan ya da bir satırdan, uygulanacak bir şey varsa. <3>Esc kapatır</3> ve hiçbir şeyi değiştirmez.",
+    "ru": "<1>Space ставит отметку</1>, как у любого флажка. <2>Enter применяет</2>, из поиска или со строки, когда есть что применять. <3>Esc закрывает</3> и ничего не меняет.",
+    "zh": "<1>Space 勾选</1>，与任何复选框一样。<2>Enter 应用</2>，在搜索里或某一行上都可以，只要有内容可应用。<3>Esc 关闭</3>，什么都不改。",
+    "pt": "<1>Space marca</1>, como em qualquer caixa de seleção. <2>Enter aplica</2>, a partir da busca ou de uma linha, quando há algo a aplicar. <3>Esc fecha</3> e não altera nada."
+  },
+  "<1>The rows are a group with a name</1> (<2>role=\"group\"</2>, <3>aria-label</3>), each a real checkbox: its name is the label, then its Tag and its second line as the description.": {
+    "ja": "<1>行は名前の付いたグループです</1>（<2>role=\"group\"</2>、<3>aria-label</3>）。それぞれが本物のチェックボックスで、名前はラベル、説明は Tag と 2 行目です。",
+    "tr": "<1>Satırlar adı olan bir gruptur</1> (<2>role=\"group\"</2>, <3>aria-label</3>); her biri gerçek bir onay kutusudur: adı etikettir, ardından Tag'i ve ikinci satırı açıklamasıdır.",
+    "ru": "<1>Строки составляют группу с именем</1> (<2>role=\"group\"</2>, <3>aria-label</3>), каждая из них настоящий флажок: его имя берётся из подписи, а Tag и вторая строчка идут как описание.",
+    "zh": "<1>各行是一个有名称的组</1>（<2>role=\"group\"</2>、<3>aria-label</3>），每行都是真正的复选框：它的名称是标签，随后的 Tag 和第二行作为描述。",
+    "pt": "<1>As linhas são um grupo com nome</1> (<2>role=\"group\"</2>, <3>aria-label</3>), cada uma uma caixa de seleção de verdade: o nome dela é o rótulo, depois a Tag e a segunda linha como descrição."
+  },
+  "<1>What will happen is said as ticks change</1>, in a status line that screen readers hear (2 to link, 1 to remove), since the button's words change out of their sight.": {
+    "ja": "<1>チェックが変わるたびに、何が起きるかを伝えます</1>。スクリーンリーダーが読み上げるステータス行（2 to link, 1 to remove）で伝えます。ボタンの言葉は、スクリーンリーダーの利用者には見えないところで変わるからです。",
+    "tr": "<1>İşaretler değiştikçe ne olacağı söylenir</1>; ekran okuyucuların okuduğu bir durum satırında (2 to link, 1 to remove), çünkü düğmenin sözleri onların göremediği yerde değişir.",
+    "ru": "<1>О том, что произойдёт, сказано по мере изменения отметок</1>, в строке состояния, которую озвучивают программы чтения с экрана (2 to link, 1 to remove), ведь слова на кнопке меняются вне их поля зрения.",
+    "zh": "<1>勾选变化时，会说出将要发生什么</1>，说在一条屏幕阅读器会读出的状态行里（2 to link, 1 to remove），因为按钮上的文字是在它们看不到的地方变化的。",
+    "pt": "<1>O que vai acontecer é dito conforme as marcações mudam</1>, em uma linha de status que os leitores de tela leem (2 to link, 1 to remove), já que as palavras do botão mudam fora da vista deles."
+  },
+  "<1>A phone has no arrow keys:</1> each row is 44 tall under a finger, and the buttons stay in view.": {
+    "ja": "<1>スマートフォンには矢印キーがありません：</1>各行は指の下で高さ 44 あり、ボタンは見えたままです。",
+    "tr": "<1>Telefonda ok tuşları yoktur:</1> her satır parmağın altında 44 yüksekliğindedir ve düğmeler görünür kalır.",
+    "ru": "<1>На телефоне нет клавиш со стрелками:</1> каждая строка под пальцем высотой 44, а кнопки остаются на виду.",
+    "zh": "<1>手机没有方向键：</1>每行在手指下高 44，按钮始终可见。",
+    "pt": "<1>Um celular não tem teclas de seta:</1> cada linha tem 44 de altura sob o dedo, e os botões ficam à vista."
+  },
+  "There is no list component: it is a TextField, Checkboxes in a column and two Buttons, with three small helpers for what the list adds. <1>pickListOrder</1> puts the ticked rows first; <2>pickListShown</2> keeps it to 50 and says how many more match; <3>pickListKey</3>, on the list's <4>keydown</4>, moves between rows with Down and Up and applies with Enter. The code, in React and Respawn, is on the <5>Checkbox</5> page: A List to Pick Several From.": {
+    "ja": "リストのコンポーネントはありません。TextField、縦に並べた Checkbox、2 つの Button でできていて、リストが加えるもののために小さなヘルパーが 3 つあります。<1>pickListOrder</1> はチェックの入った行を先頭に置きます。<2>pickListShown</2> は 50 までに抑え、あといくつ一致するかを伝えます。<3>pickListKey</3> はリストの <4>keydown</4> で、Down と Up で行の間を移動し、Enter で適用します。React と Respawn のコードは <5>Checkbox</5> のページにあります：A List to Pick Several From。",
+    "tr": "Bir liste bileşeni yoktur: bir TextField, bir sütun halinde Checkbox'lar ve iki Button'dır; listenin eklediği şeyler için de üç küçük yardımcı vardır. <1>pickListOrder</1> işaretli satırları başa koyar; <2>pickListShown</2> listeyi 50'de tutar ve kaç tane daha eşleştiğini söyler; <3>pickListKey</3>, listenin <4>keydown</4> olayında, Down ve Up ile satırlar arasında gezer ve Enter ile uygular. React ve Respawn kodu <5>Checkbox</5> sayfasındadır: A List to Pick Several From.",
+    "ru": "Компонента списка нет: это TextField, несколько Checkbox в столбец и две Button, с тремя небольшими помощниками для того, что добавляет список. <1>pickListOrder</1> ставит отмеченные строки первыми; <2>pickListShown</2> ограничивает список 50 строками и говорит, сколько ещё совпадает; <3>pickListKey</3>, на <4>keydown</4> списка, переходит между строками по Down и Up и применяет по Enter. Код для React и Respawn находится на странице <5>Checkbox</5>: A List to Pick Several From.",
+    "zh": "没有列表组件：它就是一个 TextField、排成一列的 Checkbox 和两个 Button，另有三个小辅助函数处理列表额外需要的东西。<1>pickListOrder</1> 把已勾选的行排在最前；<2>pickListShown</2> 把行数控制在 50，并说明还有多少条匹配；<3>pickListKey</3> 用在列表的 <4>keydown</4> 上，按 Down 和 Up 在行间移动，按 Enter 应用。React 和 Respawn 的代码在 <5>Checkbox</5> 页面：A List to Pick Several From。",
+    "pt": "Não existe um componente de lista: é um TextField, Checkboxes em coluna e dois Buttons, com três pequenos auxiliares para o que a lista acrescenta. <1>pickListOrder</1> põe as linhas marcadas primeiro; <2>pickListShown</2> limita a 50 e diz quantas mais correspondem; <3>pickListKey</3>, no <4>keydown</4> da lista, move entre as linhas com Down e Up e aplica com Enter. O código, em React e Respawn, está na página do <5>Checkbox</5>: A List to Pick Several From."
+  }
+}

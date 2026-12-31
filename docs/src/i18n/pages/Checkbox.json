@@ -91,6 +91,52 @@
         "title": "Tamanhos",
         "text": "A caixa tem 16, a menos que se peça outra coisa. Ao lado de palavras de 14, uma caixa de 16 tem mais ou menos a altura de uma letra maiúscula e da folga da sua linha, então a caixa é lida como parte da linha; uma caixa de 20 tem a altura da linha inteira e fala mais alto do que as palavras a que pertence, o que aparece mais em uma lista de muitas linhas. `size=\"large\"` é a caixa de 20, para uma caixa de seleção que fica sozinha (uma linha de consentimento sobre um botão) ou que precisa ser mais fácil de ver e de acertar. Só o desenho muda: as palavras continuam em 14 em linha de 20, a 8 da caixa, e a linha é o alvo na mesma altura, 44 em uma tela sensível ao toque, nos dois."
       }
+    },
+    "A Tag After the Label": {
+      "en": "`trailing` puts a small [Tag](#/Components/Tag) after the label, on its line and 8 from the words: something about the row that is not its name, such as that it is linked already, or in Trash. When the label wraps, the Tag keeps its place at the top line and the words take the room that is left. Screen readers hear it after the name, before the hint (\"By the lake, checkbox, checked, Linked, Swim before breakfast.\"). A press on it ticks the box as the rest of the row does, so put nothing to press in it.\n",
+      "ja": {
+        "title": "ラベルの後ろの Tag",
+        "text": "`trailing` は、ラベルの後ろ、同じ行に、言葉から 8 離して小さな [Tag](#/Components/Tag) を置きます。行の名前ではない、その行についての情報です。たとえば、すでにリンクされている、Trash にある、などです。ラベルが折り返すときも、Tag は 1 行目の位置にとどまり、言葉は残りの幅を使います。スクリーンリーダーには、名前の後、ヒントの前に聞こえます（「By the lake, checkbox, checked, Linked, Swim before breakfast.」）。Tag を押しても、行のほかの部分と同じくボックスにチェックが入るので、押せるものを中に入れないでください。"
+      },
+      "tr": {
+        "title": "Etiketten Sonra Bir Tag",
+        "text": "`trailing`, etiketten sonra, onun satırına ve sözcüklerden 8 uzağa küçük bir [Tag](#/Components/Tag) koyar: satırla ilgili olan ama onun adı olmayan bir şey; örneğin zaten bağlı olduğu ya da Trash içinde olduğu. Etiket alt satıra geçtiğinde Tag ilk satırdaki yerini korur, sözcükler de kalan yeri alır. Ekran okuyucular onu addan sonra, ipucundan önce duyar (\"By the lake, checkbox, checked, Linked, Swim before breakfast.\"). Üzerine basmak, satırın geri kalanı gibi kutuyu işaretler; bu yüzden içine basılacak bir şey koymayın."
+      },
+      "ru": {
+        "title": "Tag после подписи",
+        "text": "`trailing` ставит маленький [Tag](#/Components/Tag) после подписи, на её строке и в 8 от слов: что-то о строке, что не является её названием, например что она уже связана или лежит в Trash. Когда подпись переносится, Tag сохраняет место на верхней строке, а слова занимают оставшееся место. Программы чтения с экрана слышат его после названия, перед подсказкой («By the lake, checkbox, checked, Linked, Swim before breakfast.»). Нажатие на него ставит флажок, как и на остальную часть строки, поэтому не помещайте в него ничего, что можно нажать."
+      },
+      "zh": {
+        "title": "标签后的 Tag",
+        "text": "`trailing` 在标签之后放一个小的 [Tag](#/Components/Tag)，与标签同一行，距文字 8：它说明这一行的某件事，但不是这一行的名称，例如它已经关联，或在 Trash 中。标签换行时，Tag 留在第一行的位置，文字占用剩下的空间。屏幕阅读器在名称之后、提示之前读出它（“By the lake, checkbox, checked, Linked, Swim before breakfast.”）。按它与按这一行的其余部分一样会勾选方框，所以不要在里面放任何可按的东西。"
+      },
+      "pt": {
+        "title": "Um Tag Depois do Rótulo",
+        "text": "`trailing` coloca um pequeno [Tag](#/Components/Tag) depois do rótulo, na linha dele e a 8 das palavras: algo sobre a linha que não é o nome dela, como o fato de já estar vinculada, ou em Trash. Quando o rótulo quebra, o Tag mantém o lugar na primeira linha e as palavras ocupam o espaço que sobra. Os leitores de tela o ouvem depois do nome, antes da dica (\"By the lake, checkbox, checked, Linked, Swim before breakfast.\"). Um toque nele marca a caixa como o resto da linha, então não coloque nele nada que se possa pressionar."
+      }
+    },
+    "A List to Pick Several From": {
+      "en": "Rows of checkboxes under a search, and one action that says what it will do: the rules are [Picking Several from a List](#/Patterns/Picking%20several%20from%20a%20list). The rows are 4 apart and the search 12 above them (`PICK_LIST`); `pickListOrder` puts what is ticked already first, once, when the list opens; `pickListShown` keeps it to 50 rows; `pickListKey` on the list's `keydown` makes Down and Up go from row to row and Enter apply. Space ticks, as on any checkbox.\n",
+      "ja": {
+        "title": "複数を選ぶためのリスト",
+        "text": "検索の下にチェックボックスの行が並び、何をするかを示すアクションが 1 つあります。ルールは [リストから複数を選ぶ](#/Patterns/Picking%20several%20from%20a%20list) にあります。行の間隔は 4、検索はその 12 上です（`PICK_LIST`）。`pickListOrder` は、リストが開くときに 1 度だけ、すでにチェックが入っているものを先頭に並べます。`pickListShown` は表示を 50 行までに抑えます。リストの `keydown` に `pickListKey` を付けると、Down と Up で行から行へ移り、Enter で適用します。Space は、どのチェックボックスでもそうであるように、チェックを入れます。"
+      },
+      "tr": {
+        "title": "Birkaçını Seçmek için Bir Liste",
+        "text": "Bir aramanın altında onay kutusu satırları ve ne yapacağını söyleyen tek bir eylem: kurallar [Listeden Birkaçını Seçme](#/Patterns/Picking%20several%20from%20a%20list) sayfasındadır. Satırlar 4 aralıklıdır, arama da onların 12 üstündedir (`PICK_LIST`); `pickListOrder`, liste açıldığında bir kez, zaten işaretli olanları başa koyar; `pickListShown` listeyi 50 satırla sınırlar; listenin `keydown` olayındaki `pickListKey`, Down ve Up ile satırdan satıra geçilmesini, Enter ile uygulanmasını sağlar. Space, her onay kutusunda olduğu gibi işaretler."
+      },
+      "ru": {
+        "title": "Список для выбора нескольких",
+        "text": "Строки флажков под поиском и одно действие, которое говорит, что оно сделает: правила описаны в [Выбор нескольких из списка](#/Patterns/Picking%20several%20from%20a%20list). Между строками 4, а поиск стоит в 12 над ними (`PICK_LIST`); `pickListOrder` ставит уже отмеченное первым, один раз, когда список открывается; `pickListShown` ограничивает его 50 строками; `pickListKey` на `keydown` списка заставляет Down и Up переходить от строки к строке, а Enter применять. Space ставит флажок, как на любом флажке."
+      },
+      "zh": {
+        "title": "用于多选的列表",
+        "text": "搜索框下方是一行行复选框，再加一个说明自己会做什么的操作：规则见 [从列表中多选](#/Patterns/Picking%20several%20from%20a%20list)。各行相距 4，搜索框在它们上方 12 处（`PICK_LIST`）；`pickListOrder` 在列表打开时把已勾选的项排到最前，只排一次；`pickListShown` 把列表限制在 50 行；把 `pickListKey` 用在列表的 `keydown` 上，Down 和 Up 就会逐行移动，Enter 则应用。Space 用于勾选，与任何复选框一样。"
+      },
+      "pt": {
+        "title": "Uma Lista para Escolher Vários",
+        "text": "Linhas de caixas de seleção sob uma busca, e uma ação que diz o que vai fazer: as regras estão em [Escolher Vários de uma Lista](#/Patterns/Picking%20several%20from%20a%20list). As linhas ficam a 4 uma da outra e a busca 12 acima delas (`PICK_LIST`); `pickListOrder` coloca primeiro o que já está marcado, uma vez, quando a lista abre; `pickListShown` a mantém em 50 linhas; `pickListKey` no `keydown` da lista faz Down e Up irem de linha em linha e Enter aplicar. Space marca, como em qualquer caixa de seleção."
+      }
     }
   }
 }

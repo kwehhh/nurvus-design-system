@@ -1329,5 +1329,89 @@
     "ru": "Устройство просит уменьшить движение, поэтому ничего не воспроизводится.",
     "zh": "此设备要求减少动态效果，因此不会播放。",
     "pt": "Este dispositivo pede menos movimento, então nada é reproduzido."
+  },
+  "The section's height runs from its content's own to nothing and back, in the time its chevron takes to turn. Nothing fades.": {
+    "ja": "セクションの高さは、中身そのものの高さからゼロまで、またその逆へ、シェブロンが回るのと同じ時間で変わります。フェードするものはありません。",
+    "tr": "Bölümün yüksekliği, içeriğinin kendi yüksekliğinden sıfıra ve geri, ok işaretinin dönmesi kadar sürede değişir. Hiçbir şey solmaz.",
+    "ru": "Высота раздела меняется от высоты его содержимого до нуля и обратно за то время, за которое поворачивается его шеврон. Ничто не растворяется.",
+    "zh": "分区的高度从其内容自身的高度变到零，再变回来，用时与箭头转动的时间相同。没有任何东西淡化。",
+    "pt": "A altura da seção vai da altura do próprio conteúdo até nada e de volta, no tempo que a seta leva para girar. Nada esmaece."
+  },
+  "It opens and shuts at once.": {
+    "ja": "一瞬で開き、一瞬で閉じます。",
+    "tr": "Bir anda açılır ve kapanır.",
+    "ru": "Открывается и закрывается сразу.",
+    "zh": "立即打开，立即合上。",
+    "pt": "Abre e fecha de uma vez."
+  },
+  "Window swap": {
+    "ja": "ウィンドウの入れ替え",
+    "tr": "Pencere değişimi",
+    "ru": "Смена окна",
+    "zh": "窗口切换",
+    "pt": "Troca de janela"
+  },
+  "What the window held slides out one way as it fades; what comes slides in from the other, each 40% of its own width; the box goes from the old size to the new. The dimmed page stays exactly as it is.": {
+    "ja": "ウィンドウの中にあったものは、フェードしながら一方へスライドして出ていき、次のものは反対側からスライドして入ります。それぞれ自身の幅の 40% です。ボックスは前のサイズから新しいサイズへ変わります。暗くなったページはそのまま変わりません。",
+    "tr": "Pencerenin içindeki şey solarken bir yana kayarak çıkar; gelen şey öbür yandan kayarak girer, her biri kendi genişliğinin %40 kadarı; kutu eski boyuttan yenisine geçer. Karartılmış sayfa tam olduğu gibi kalır.",
+    "ru": "То, что было в окне, выезжает в одну сторону и растворяется; то, что приходит, въезжает с другой, каждое на 40% своей ширины; рамка переходит от старого размера к новому. Затемнённая страница остаётся ровно такой, как была.",
+    "zh": "窗口里原有的内容一边淡出一边向一侧滑出；新来的内容从另一侧滑入，各自移动自身宽度的 40%；方框从旧尺寸变到新尺寸。变暗的页面保持原样不动。",
+    "pt": "O que a janela continha desliza para um lado enquanto some; o que chega desliza a partir do outro, cada um 40% da própria largura; a caixa vai do tamanho antigo ao novo. A página escurecida fica exatamente como está."
+  },
+  "The new content is there at once.": {
+    "ja": "新しい中身が一瞬で現れます。",
+    "tr": "Yeni içerik bir anda oradadır.",
+    "ru": "Новое содержимое сразу на месте.",
+    "zh": "新内容立即出现。",
+    "pt": "O novo conteúdo aparece de uma vez."
+  },
+  "From see-through, 40% of its width to the side": {
+    "ja": "透明、自身の幅の 40% 横 から",
+    "tr": "Başlangıç: saydam, genişliğinin %40 kadarı yanda",
+    "ru": "Начало: прозрачный, на 40% своей ширины в стороне",
+    "zh": "起点：透明，向一侧偏移自身宽度的 40%",
+    "pt": "De: transparente, 40% da sua largura para o lado"
+  },
+  "Window swap, slide": {
+    "ja": "ウィンドウの入れ替え、スライド",
+    "tr": "Pencere değişimi, kayma",
+    "ru": "Смена окна, сдвиг",
+    "zh": "窗口切换，滑动",
+    "pt": "Troca de janela, deslize"
+  },
+  "Fold, section": {
+    "ja": "折りたたみ、セクション",
+    "tr": "Katlanma, bölüm",
+    "ru": "Складывание, раздел",
+    "zh": "折叠，分区",
+    "pt": "Dobra, seção"
+  },
+  "How parts move when they come and go. Motion says where a thing came from and that it has gone, so it is short and it never moves the page under it. Every time and curve is kept in one file, which the web's styles, the components and React Native all read, and which this page is drawn from: 21 parts, 34 moves.": {
+    "ja": "部品が現れたり消えたりするときの動き方です。モーションは、あるものがどこから来たか、そして去ったことを伝えます。だから短く、その下のページを動かすことはありません。すべての時間とカーブは 1 つのファイルにまとめられ、ウェブのスタイル、コンポーネント、React Native のすべてがそれを読みます。このページもそのファイルから描かれています：21 の部品、34 の動き。",
+    "tr": "Parçaların gelirken ve giderken nasıl hareket ettiği. Hareket, bir şeyin nereden geldiğini ve gittiğini söyler; bu yüzden kısadır ve altındaki sayfayı asla oynatmaz. Her süre ve eğri tek bir dosyada tutulur; web'in stilleri, bileşenler ve React Native hepsi onu okur, bu sayfa da ondan çizilir: 21 parça, 34 hareket.",
+    "ru": "Как элементы движутся, когда появляются и уходят. Движение говорит, откуда пришёл объект и что он ушёл, поэтому оно короткое и никогда не сдвигает страницу под ним. Все времена и кривые хранятся в одном файле, который читают стили для веба, компоненты и React Native и по которому построена эта страница: 21 элемент, 34 движения.",
+    "zh": "部件出现和离开时如何移动。动效说明一样东西从哪里来、并且已经离开，所以它很短，也从不移动它下面的页面。每个时间和曲线都保存在一个文件中，网页的样式、组件和 React Native 都读取它，本页也由它绘制：21 个部件，34 个动作。",
+    "pt": "Como as peças se movem quando chegam e quando saem. O movimento diz de onde uma coisa veio e que ela se foi, por isso é curto e nunca move a página que está embaixo. Todo tempo e toda curva ficam em um único arquivo, que os estilos da web, os componentes e o React Native leem, e a partir do qual esta página é desenhada: 21 peças, 34 movimentos."
+  },
+  "<1>One window, a new thing in it.</1> Moving between things of one kind inside a window (from a note to a note it links to, to the next photo's details) swaps what the window holds: the old slides out one way, the new slides in from the other, the box goes from the old size to the new, and the dimmed page behind stays exactly as it is. Never close a window to open another like it: the page behind flashes between them. Going back runs the other way. A different kind of thing (a confirm over a form) is a window of its own. A <2>Modal</2> and a <3>Sheet</3> do it with <4>contentKey</4>; the numbers are under Window swap, below.": {
+    "ja": "<1>1 つのウィンドウに、新しいもの。</1>ウィンドウの中で同じ種類のものの間を移動するとき（ノートからそのリンク先のノートへ、次の写真の詳細へ）は、ウィンドウの中身を入れ替えます。前のものは一方へスライドして出ていき、新しいものは反対側からスライドして入り、ボックスは前のサイズから新しいサイズへ変わり、後ろの暗くなったページはそのまま変わりません。似たウィンドウを開くためにウィンドウを閉じてはいけません。その間に後ろのページがちらつきます。戻るときは逆向きに動きます。種類の違うもの（フォームの上の確認）は、それ自身のウィンドウにします。<2>Modal</2> と <3>Sheet</3> は <4>contentKey</4> でこれを行います。数値は下の「ウィンドウの入れ替え」にあります。",
+    "tr": "<1>Tek pencere, içinde yeni bir şey.</1> Bir pencerenin içinde aynı türden şeyler arasında geçmek (bir nottan bağlandığı bir nota, sıradaki fotoğrafın ayrıntılarına) pencerenin içindekini değiştirir: eski bir yana kayarak çıkar, yeni öbür yandan kayarak girer, kutu eski boyuttan yenisine geçer ve arkadaki karartılmış sayfa tam olduğu gibi kalır. Benzer bir pencereyi açmak için asla bir pencereyi kapatmayın: arkadaki sayfa ikisinin arasında bir an görünüp kaybolur. Geri gitmek ters yönde işler. Farklı türden bir şey (bir formun üzerindeki onay) kendi başına bir penceredir. Bir <2>Modal</2> ve bir <3>Sheet</3> bunu <4>contentKey</4> ile yapar; sayılar aşağıda, Pencere değişimi altındadır.",
+    "ru": "<1>Одно окно, в нём новое.</1> Переход между объектами одного вида внутри окна (от заметки к заметке, с которой она связана, к сведениям о следующем фото) меняет то, что в окне: старое выезжает в одну сторону, новое въезжает с другой, рамка переходит от старого размера к новому, а затемнённая страница позади остаётся ровно такой, как была. Никогда не закрывайте окно, чтобы открыть другое такое же: страница позади мелькнёт между ними. Переход назад идёт в обратную сторону. Объект другого вида (подтверждение поверх формы) получает собственное окно. <2>Modal</2> и <3>Sheet</3> делают это с помощью <4>contentKey</4>; числа ниже, в разделе «Смена окна».",
+    "zh": "<1>一个窗口，里面换一样新东西。</1>在窗口内的同类东西之间移动（从一条笔记到它链接的笔记、到下一张照片的详情），换的是窗口里装的内容：旧的向一侧滑出，新的从另一侧滑入，方框从旧尺寸变到新尺寸，后面变暗的页面保持原样不动。切勿为了打开另一个同样的窗口而先关掉窗口：后面的页面会在两者之间闪一下。返回时方向相反。不同类的东西（表单之上的确认）则是它自己的窗口。<2>Modal</2> 和 <3>Sheet</3> 用 <4>contentKey</4> 做到这一点；数值在下方的“窗口切换”里。",
+    "pt": "<1>Uma janela, uma coisa nova nela.</1> Passar entre coisas do mesmo tipo dentro de uma janela (de uma nota para uma nota a que ela se vincula, para os detalhes da próxima foto) troca o que a janela contém: o antigo desliza para um lado, o novo desliza a partir do outro, a caixa vai do tamanho antigo ao novo, e a página escurecida atrás fica exatamente como está. Nunca feche uma janela para abrir outra igual: a página de trás pisca entre as duas. Voltar corre no sentido contrário. Uma coisa de outro tipo (uma confirmação sobre um formulário) é uma janela à parte. Um <2>Modal</2> e um <3>Sheet</3> fazem isso com <4>contentKey</4>; os números estão em Troca de janela, abaixo."
+  },
+  "Replay Fold, section": {
+    "ja": "折りたたみ、セクション をもう一度再生",
+    "tr": "Katlanma, bölüm: yeniden oynat",
+    "ru": "Повторить: Складывание, раздел",
+    "zh": "重播：折叠，分区",
+    "pt": "Repetir: Dobra, seção"
+  },
+  "Replay Window swap, slide": {
+    "ja": "ウィンドウの入れ替え、スライド をもう一度再生",
+    "tr": "Pencere değişimi, kayma: yeniden oynat",
+    "ru": "Повторить: Смена окна, сдвиг",
+    "zh": "重播：窗口切换，滑动",
+    "pt": "Repetir: Troca de janela, deslize"
   }
 }

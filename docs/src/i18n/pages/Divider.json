@@ -1,25 +1,25 @@
 {
   "description": {
-    "en": "A rule between two things that are not the same kind of thing: sections whose only other separator is space, where space has not been enough. Not between the rows of a list: a rule under every row turns a list into a table. A real <hr>, so screen readers say \"separator\"; with a label, a separator named by it (an <hr> can hold no words).",
+    "en": "A rule between two things that are not the same kind of thing: sections\nwhose only other separator is space, where space has not been enough. Not\nbetween the rows of a list: a rule under every row turns a list into a\ntable. A real <hr>, so screen readers say \"separator\"; with a label, a\nseparator named by it (an <hr> can hold no words). With collapsible, the\nlabel is a button that folds the section under the line.",
     "ja": {
       "lede": "種類の異なる 2 つのものの間に引く罫線です。ほかの区切りが余白しかなく、その余白だけでは足りなかったセクションの間に使います。",
-      "rest": "リストの行の間には使いません。すべての行の下に罫線を引くと、リストが表になってしまいます。本物の <hr> なので、スクリーンリーダーは「separator」と読み上げます。ラベルを付けると、そのラベルで名前が付いた区切りになります（<hr> は言葉を含められません）。"
+      "rest": "リストの行の間には使いません。すべての行の下に罫線を引くと、リストが表になってしまいます。本物の <hr> なので、スクリーンリーダーは「separator」と読み上げます。ラベルを付けると、そのラベルで名前が付いた区切りになります（<hr> は言葉を含められません）。collapsible を付けると、ラベルは罫線の下のセクションを折りたたむボタンになります。"
     },
     "tr": {
       "lede": "Aynı türden olmayan iki şeyin arasındaki bir çizgi: başka tek ayırıcısı boşluk olan ve boşluğun yetmediği bölümler arasında.",
-      "rest": "Bir listenin satırları arasında değil: her satırın altındaki bir çizgi listeyi tabloya çevirir. Gerçek bir <hr> olduğu için ekran okuyucular \"separator\" der; etiketi varsa, onunla adlandırılmış bir ayırıcı olur (bir <hr> sözcük içeremez)."
+      "rest": "Bir listenin satırları arasında değil: her satırın altındaki bir çizgi listeyi tabloya çevirir. Gerçek bir <hr> olduğu için ekran okuyucular \"separator\" der; etiketi varsa, onunla adlandırılmış bir ayırıcı olur (bir <hr> sözcük içeremez). collapsible ile etiket, çizginin altındaki bölümü katlayan bir düğme olur."
     },
     "ru": {
       "lede": "Линия между двумя вещами разного рода: между разделами, у которых нет другого разделителя, кроме отступа, и где отступа оказалось мало.",
-      "rest": "Не между строками списка: линия под каждой строкой превращает список в таблицу. Это настоящий <hr>, поэтому программы чтения с экрана произносят «separator»; с подписью это разделитель, названный ею (в <hr> не может быть слов)."
+      "rest": "Не между строками списка: линия под каждой строкой превращает список в таблицу. Это настоящий <hr>, поэтому программы чтения с экрана произносят «separator»; с подписью это разделитель, названный ею (в <hr> не может быть слов). С collapsible подпись становится кнопкой, которая сворачивает раздел под линией."
     },
     "zh": {
       "lede": "两个不同类事物之间的一条分隔线：用在除了留白之外没有其他分隔、而留白又不够的区块之间。",
-      "rest": "不要用在列表的行与行之间：每一行下面都画线，列表就变成了表格。它是真正的 <hr>，所以屏幕阅读器会读出“separator”；带标签时，它是以该标签命名的分隔符（<hr> 里不能放文字）。"
+      "rest": "不要用在列表的行与行之间：每一行下面都画线，列表就变成了表格。它是真正的 <hr>，所以屏幕阅读器会读出“separator”；带标签时，它是以该标签命名的分隔符（<hr> 里不能放文字）。使用 collapsible 时，标签是一个按钮，可折叠线下方的区块。"
     },
     "pt": {
       "lede": "Uma linha entre duas coisas que não são do mesmo tipo: seções cujo único outro separador é o espaço, onde o espaço não foi suficiente.",
-      "rest": "Não entre as linhas de uma lista: uma linha sob cada item transforma a lista em tabela. É um <hr> de verdade, então os leitores de tela dizem \"separator\"; com um rótulo, é um separador nomeado por ele (um <hr> não pode conter palavras)."
+      "rest": "Não entre as linhas de uma lista: uma linha sob cada item transforma a lista em tabela. É um <hr> de verdade, então os leitores de tela dizem \"separator\"; com um rótulo, é um separador nomeado por ele (um <hr> não pode conter palavras). Com collapsible, o rótulo é um botão que recolhe a seção sob a linha."
     }
   },
   "sections": {
@@ -136,6 +136,121 @@
       "pt": {
         "title": "Em um Cartão",
         "text": "Dentro de um cartão, entre dois grupos que não são do mesmo tipo: 16, o espaço para grupos dentro de uma seção."
+      }
+    },
+    "Dashed": {
+      "en": "`variant=\"dashed\"` is a lighter break: for a part that belongs to the thing above it and is not a section of its own, such as what a note links to, under the note. The dashes are 4 long and 4 apart, the same in every browser and on a phone. Use the solid rule between sections; two kinds of rule on one screen should mean two kinds of break.\n",
+      "ja": {
+        "title": "破線",
+        "text": "`variant=\"dashed\"` は、より軽い区切りです。上にあるものに属していて、それ自体はセクションではない部分に使います。たとえば、メモの下に置く、そのメモのリンク先です。破線は長さ 4、間隔 4 で、どのブラウザーでもスマートフォンでも同じです。セクションの間には実線の罫線を使ってください。1 つの画面に 2 種類の罫線があるなら、それは 2 種類の区切りを意味するべきです。"
+      },
+      "tr": {
+        "title": "Kesikli",
+        "text": "`variant=\"dashed\"` daha hafif bir aradır: üstündeki şeye ait olan ve kendi başına bir bölüm olmayan bir kısım içindir; örneğin bir notun altında, o notun bağlandığı şeyler. Çizgi parçaları 4 uzunluğunda ve 4 aralıklıdır; her tarayıcıda ve telefonda aynıdır. Bölümler arasında düz çizgiyi kullanın; bir ekrandaki iki tür çizgi, iki tür ara anlamına gelmelidir."
+      },
+      "ru": {
+        "title": "Пунктирная",
+        "text": "`variant=\"dashed\"` задаёт более лёгкий разрыв: для части, которая относится к тому, что над ней, и не является отдельным разделом, например для того, на что ссылается заметка, под самой заметкой. Штрихи длиной 4 с промежутком 4, одинаковые в любом браузере и на телефоне. Между разделами используйте сплошную линию; два вида линий на одном экране должны означать два вида разрыва."
+      },
+      "zh": {
+        "title": "虚线",
+        "text": "`variant=\"dashed\"` 是较轻的分隔：用于属于上方内容、本身不成一个区块的部分，例如笔记下方该笔记所关联的内容。每段虚线长 4、间隔 4，在所有浏览器和手机上都一样。区块之间请用实线；同一屏上的两种线应当表示两种分隔。"
+      },
+      "pt": {
+        "title": "Tracejada",
+        "text": "`variant=\"dashed\"` é uma quebra mais leve: para uma parte que pertence à coisa acima dela e não é uma seção própria, como aquilo a que uma nota se vincula, embaixo da nota. Os traços têm 4 de comprimento e 4 de distância, iguais em todos os navegadores e em um celular. Use a linha sólida entre seções; dois tipos de linha em uma tela devem significar dois tipos de quebra."
+      }
+    },
+    "With an Icon": {
+      "en": "`icon` puts a small picture before the words, 16 tall and 8 from them: an icon's name, or your own element, such as an app's mark for the part of the screen that is that feature's. Screen readers skip it; the words are the name.\n",
+      "ja": {
+        "title": "アイコン付き",
+        "text": "`icon` は、言葉の前に小さな絵を置きます。高さは 16 で、言葉から 8 離れます。アイコンの名前か、独自の要素を渡せます。たとえば、画面のうちある機能のものである部分に付ける、アプリのマークです。スクリーンリーダーはこれを読み飛ばします。名前になるのは言葉です。"
+      },
+      "tr": {
+        "title": "Simgeli",
+        "text": "`icon`, sözcüklerin önüne küçük bir resim koyar; 16 yüksekliğinde ve sözcüklerden 8 uzakta: bir simgenin adı ya da kendi öğeniz, örneğin ekranın bir özelliğe ait kısmı için bir uygulamanın işareti. Ekran okuyucular onu atlar; ad, sözcüklerdir."
+      },
+      "ru": {
+        "title": "Со значком",
+        "text": "`icon` ставит перед словами маленькую картинку высотой 16, в 8 от них: имя значка или ваш собственный элемент, например знак приложения для той части экрана, которая относится к этой функции. Программы чтения с экрана его пропускают; именем служат слова."
+      },
+      "zh": {
+        "title": "带图标",
+        "text": "`icon` 在文字前放一个小图，高 16，距文字 8：可以是图标的名称，也可以是你自己的元素，例如在屏幕上属于某项功能的部分放该应用的标志。屏幕阅读器会跳过它；名称就是那些文字。"
+      },
+      "pt": {
+        "title": "Com um Ícone",
+        "text": "`icon` coloca uma pequena imagem antes das palavras, com 16 de altura e a 8 delas: o nome de um ícone, ou um elemento seu, como a marca de um app para a parte da tela que é daquele recurso. Os leitores de tela a ignoram; as palavras são o nome."
+      }
+    },
+    "Set into the Line": {
+      "en": "`labelAlign=\"inset\"` sets the words into the line: a short piece of rule, 24, then the words, then the rest. It reads as a heading cut into a border, for a part of a card or a window, where words standing at the very edge would read as the next line of text.\n",
+      "ja": {
+        "title": "罫線にはめ込む",
+        "text": "`labelAlign=\"inset\"` は、言葉を罫線の中にはめ込みます。24 の短い罫線、次に言葉、そして残りの罫線です。枠線に切り込んだ見出しのように読め、カードやウィンドウの一部に使います。そこでは、端ぎりぎりに置いた言葉が次の行のテキストに見えてしまうからです。"
+      },
+      "tr": {
+        "title": "Çizginin İçine Yerleştirilmiş",
+        "text": "`labelAlign=\"inset\"` sözcükleri çizginin içine yerleştirir: 24'lük kısa bir çizgi parçası, sonra sözcükler, sonra geri kalanı. Bir kenarlığın içine oyulmuş bir başlık gibi okunur; bir kartın ya da pencerenin bir kısmı içindir, çünkü orada en kenarda duran sözcükler metnin bir sonraki satırı gibi okunurdu."
+      },
+      "ru": {
+        "title": "Встроена в линию",
+        "text": "`labelAlign=\"inset\"` встраивает слова в линию: короткий отрезок линии, 24, затем слова, затем остальное. Это читается как заголовок, врезанный в рамку, и подходит для части карточки или окна, где слова у самого края читались бы как следующая строка текста."
+      },
+      "zh": {
+        "title": "嵌入线中",
+        "text": "`labelAlign=\"inset\"` 把文字嵌入线中：先是一小段线，长 24，然后是文字，然后是其余的线。它读起来像嵌在边框里的标题，用于卡片或窗口中的一部分，因为在那里紧贴边缘的文字会被读成下一行正文。"
+      },
+      "pt": {
+        "title": "Embutido na Linha",
+        "text": "`labelAlign=\"inset\"` embute as palavras na linha: um trecho curto de linha, 24, depois as palavras, depois o restante. É lido como um título recortado em uma borda, para uma parte de um cartão ou de uma janela, onde palavras bem na borda seriam lidas como a próxima linha de texto."
+      }
+    },
+    "A Section That Folds": {
+      "en": "`collapsible` makes the label a button with a chevron, and what you put inside the Divider is the section under the line: a press folds it away and opens it again, in 0.3s, the chevron turning with it ([Motion](#/Foundations/Motion)). For a part of the screen a person may not want every time, that they can get back with one press. Screen readers hear a button named by the label, expanded or collapsed; folded, what it held is out of sight and out of the keyboard's reach. With less motion asked for, it opens and shuts at once. It starts open; `defaultOpen={ false }` starts it folded. Don't fold what a person must see to finish the task (an error, a required field), and don't put the only way to do something in a folded section.\n",
+      "ja": {
+        "title": "折りたためるセクション",
+        "text": "`collapsible` は、ラベルをシェブロン付きのボタンにし、Divider の中に入れたものが罫線の下のセクションになります。押すと折りたたまれ、もう一度押すと開きます。0.3s かかり、シェブロンも一緒に回ります（[モーション](#/Foundations/Motion)）。毎回は見なくてもよく、1 回押せば戻せる画面の部分に使います。スクリーンリーダーには、ラベルで名前が付いた、展開または折りたたみ状態のボタンとして聞こえます。折りたたまれている間、中身は見えず、キーボードも届きません。動きを減らすよう求められているときは、瞬時に開閉します。最初は開いています。`defaultOpen={ false }` にすると、折りたたまれた状態で始まります。タスクを終えるために見る必要があるもの（エラー、必須フィールド）は折りたたまないでください。また、何かを行う唯一の方法を、折りたたまれたセクションに置かないでください。"
+      },
+      "tr": {
+        "title": "Katlanan Bir Bölüm",
+        "text": "`collapsible`, etiketi oklu bir düğmeye çevirir; Divider'ın içine koyduğunuz şey de çizginin altındaki bölüm olur: bir basış onu katlar ve yeniden açar, 0,3s içinde, ok da onunla birlikte döner ([Hareket](#/Foundations/Motion)). Ekranın, kişinin her seferinde görmek istemeyebileceği ve tek basışla geri getirebileceği bir kısmı içindir. Ekran okuyucular, etiketle adlandırılmış, genişletilmiş ya da daraltılmış bir düğme duyar; katlıyken içindekiler gözden ve klavyenin erişiminden uzaktadır. Daha az hareket istendiğinde hemen açılır ve kapanır. Açık başlar; `defaultOpen={ false }` onu katlı başlatır. Kişinin işi bitirmek için görmesi gereken şeyi (bir hata, zorunlu bir alan) katlamayın ve bir şeyi yapmanın tek yolunu katlı bir bölüme koymayın."
+      },
+      "ru": {
+        "title": "Раздел, который сворачивается",
+        "text": "`collapsible` делает подпись кнопкой с шевроном, а то, что вы помещаете внутрь Divider, становится разделом под линией: нажатие сворачивает его и открывает снова, за 0,3s, и шеврон поворачивается вместе с ним ([Анимация](#/Foundations/Motion)). Для части экрана, которая нужна человеку не каждый раз и которую можно вернуть одним нажатием. Программы чтения с экрана слышат кнопку, названную подписью, развёрнутую или свёрнутую; в свёрнутом виде её содержимое скрыто из виду и недоступно с клавиатуры. Когда запрошено меньше движения, раздел открывается и закрывается сразу. Вначале он открыт; с `defaultOpen={ false }` он вначале свёрнут. Не сворачивайте то, что человек должен видеть, чтобы завершить задачу (ошибку, обязательное поле), и не помещайте единственный способ что-то сделать в свёрнутый раздел."
+      },
+      "zh": {
+        "title": "可折叠的区块",
+        "text": "`collapsible` 让标签成为带 V 形箭头的按钮，而放进 Divider 里的内容就是线下方的区块：按一下把它折起，再按一下重新打开，用时 0.3s，V 形箭头随之转动（[动效](#/Foundations/Motion)）。用于屏幕上用户不一定每次都想看、且按一下就能找回的部分。屏幕阅读器听到的是以标签命名的按钮，状态为展开或折叠；折叠时，其中的内容看不到，键盘也到不了。在要求减少动效时，它立即打开和合上。它一开始是打开的；`defaultOpen={ false }` 让它一开始就折叠。不要折叠用户完成任务所必须看到的内容（错误、必填字段），也不要把做某件事的唯一办法放在折叠的区块里。"
+      },
+      "pt": {
+        "title": "Uma Seção que se Recolhe",
+        "text": "`collapsible` transforma o rótulo em um botão com um chevron, e o que você coloca dentro do Divider é a seção sob a linha: um toque a recolhe e a abre de novo, em 0,3s, com o chevron girando junto ([Movimento](#/Foundations/Motion)). Para uma parte da tela que a pessoa pode não querer ver toda vez e que ela recupera com um toque. Os leitores de tela ouvem um botão nomeado pelo rótulo, expandido ou recolhido; recolhida, o que ela continha fica fora de vista e fora do alcance do teclado. Quando se pede menos movimento, ela abre e fecha na hora. Ela começa aberta; `defaultOpen={ false }` a faz começar recolhida. Não recolha o que a pessoa precisa ver para concluir a tarefa (um erro, um campo obrigatório) e não coloque a única forma de fazer algo em uma seção recolhida."
+      }
+    },
+    "Holding It Open Yourself": {
+      "en": "`open` with `onToggle` when the app keeps the state, to remember it between visits or to fold several from one place. `onToggle` is called with the new state.\n",
+      "ja": {
+        "title": "開閉を自分で管理する",
+        "text": "アプリが状態を持つ場合は、`open` と `onToggle` を使います。次に訪れたときのために覚えておいたり、1 か所から複数をまとめて折りたたんだりするためです。`onToggle` は新しい状態を引数にして呼ばれます。"
+      },
+      "tr": {
+        "title": "Açık Tutmayı Kendiniz Yönetmek",
+        "text": "Durumu uygulama tutuyorsa, ziyaretler arasında hatırlamak ya da birkaçını tek yerden katlamak için `open` ile `onToggle` kullanın. `onToggle` yeni durumla çağrılır."
+      },
+      "ru": {
+        "title": "Управление состоянием самостоятельно",
+        "text": "`open` вместе с `onToggle` нужны, когда состояние хранит приложение, чтобы помнить его между посещениями или сворачивать несколько разделов из одного места. `onToggle` вызывается с новым состоянием."
+      },
+      "zh": {
+        "title": "自行控制展开状态",
+        "text": "当状态由应用保存时，使用 `open` 和 `onToggle`，以便在多次访问之间记住它，或从一处折叠多个区块。`onToggle` 被调用时会带上新的状态。"
+      },
+      "pt": {
+        "title": "Controlando a Abertura Você Mesmo",
+        "text": "`open` com `onToggle` quando o app guarda o estado, para lembrá-lo entre visitas ou para recolher várias de um só lugar. `onToggle` é chamado com o novo estado."
       }
     }
   }
