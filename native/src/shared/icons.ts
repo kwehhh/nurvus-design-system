@@ -124,6 +124,8 @@ const DEFS = {
   star: [path('M12 3.3L14.47 9.4L21.04 9.86L15.99 14.1L17.58 20.49L12 17L6.42 20.49L8.01 14.1L2.96 9.86L9.53 9.4z')],
   heart: [path('M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 8 2.4C20 15.4 12 20 12 20z')],
   grid: [rect(4, 4, 6, 6, 1), rect(14, 4, 6, 6, 1), rect(4, 14, 6, 6, 1), rect(14, 14, 6, 6, 1)],
+  // A ruler: a bar with its ticks (ImageViewer's rulers and guides).
+  ruler: [rect(3, 8, 18, 8, 1.5), path('M7 8v3M11 8v4M15 8v3M19 8v0')],
   list: [path('M9 6h11M9 12h11M9 18h11'), dot(4.5, 6), dot(4.5, 12), dot(4.5, 18)],
   'align-left': [path('M4 6h16M4 12h10M4 18h13')],
   camera: [path('M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'), circle(12, 13, 3.5)],
