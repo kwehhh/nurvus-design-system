@@ -41,6 +41,9 @@ export function rulerSteps(scale: number): { major: number; minor: number } {
 }
 
 /** A guide's place kept on the photo: a whole pixel from 0 to its size. */
+/** Whether a ruler's number, from `at` and `width` wide, lies under any of the spans [from, to] the guides' numbers take. */
+export const rulerNumberCovered = (at: number, width: number, taken: number[][]): boolean => taken.some(([from, to]) => at < to && at + width > from);
+
 export const guideAt = (value: number, size: number): number => Math.min(Math.max(0, Math.round(size)), Math.max(0, Math.round(value)));
 
 /** Guides in order, each once, each on the photo. */
@@ -143,6 +146,10 @@ export function viewerRulers(stage: HTMLElement, options: RulerOptions): ViewerR
     return ink;
   };
 
+  // The guides whose numbers sit in the rulers now (one being dragged too): a ruler leaves out its own number where a
+  // guide's covers it, so the two are never read on top of each other.
+  let chips: Record<Axis, number[]> = { x: [], y: [] };
+
   const paint = (r: ReturnType<typeof ruler>) => {
     const b = box();
     const long = Math.max(0, (r.measures === 'x' ? b.width : b.height) - RULER_SIZE);
@@ -163,13 +170,16 @@ export function viewerRulers(stage: HTMLElement, options: RulerOptions): ViewerR
     const first = Math.max(0, Math.floor((-start / view.scale) / minor) * minor);
     const last = Math.min(size(r.measures), Math.ceil(((long - start) / view.scale) / minor) * minor);
     g.strokeStyle = tick; g.fillStyle = text; g.font = font; g.lineWidth = 1; g.textBaseline = 'top';
+    // A guide's number: from 2 after its line, as wide as its digits and its padding (4 each side).
+    const scale = view.scale;
+    const taken = chips[r.measures].map((value) => { const from = start + value * scale + 2; return [from - 2, from + g.measureText(String(value)).width + 8 + 2]; });
     g.beginPath();
     for (let v = first; v <= last; v += minor) {
       const at = Math.round(start + v * view.scale) + 0.5;
       const big = v % major === 0;
       const len = big ? RULER_SIZE : v % (major / 2) === 0 ? 10 : 6;
       if (r.measures === 'x') { g.moveTo(at, RULER_SIZE); g.lineTo(at, RULER_SIZE - len); } else { g.moveTo(RULER_SIZE, at); g.lineTo(RULER_SIZE - len, at); }
-      if (big) {
+      if (big && !rulerNumberCovered(at + 3, g.measureText(String(v)).width, taken)) {
         if (r.measures === 'x') g.fillText(String(v), at + 3, 2);
         else { g.save(); g.translate(2, at + 3); g.rotate(Math.PI / 2); g.fillText(String(v), 0, -9); g.restore(); }
       }
@@ -187,6 +197,8 @@ export function viewerRulers(stage: HTMLElement, options: RulerOptions): ViewerR
     const key = JSON.stringify([shown, guides]);
     if (key !== drawn) {
       drawn = key;
+      chips = { x: shown.filter((each) => each.axis === 'x').map((each) => each.value), y: shown.filter((each) => each.axis === 'y').map((each) => each.value) };
+      if (view) { paint(top); paint(left); }
       const focused = doc.activeElement && lines.contains(doc.activeElement) ? { axis: (doc.activeElement as HTMLElement).dataset.axis, value: (doc.activeElement as HTMLElement).dataset.value } : null;
       lines.textContent = '';
       shown.forEach((each) => {
