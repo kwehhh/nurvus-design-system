@@ -48,6 +48,8 @@
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
   --nv-shade: #F0F2F5;
+  --nv-fade-top: #FFFFFF;
+  --nv-fade-foot: #F0F2F5;
   --nv-danger-wash: #FEECEB;
   --nv-success-wash: #DEF9E3;
   --nv-success-edge: #218A45;
@@ -105,6 +107,8 @@
   --nv-danger-press: #000000;
   --nv-raised: #FFFCF7;
   --nv-shade: #FFEFE4;
+  --nv-fade-top: #FFFCF7;
+  --nv-fade-foot: #FFEFE4;
   --nv-danger-wash: #FEECEB;
   --nv-success-wash: #DEF9E3;
   --nv-success-edge: #218A45;
@@ -162,6 +166,8 @@
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
   --nv-shade: #F7F4EF;
+  --nv-fade-top: #FFFFFF;
+  --nv-fade-foot: #F7F4EF;
   --nv-danger-wash: #FEECE9;
   --nv-success-wash: #DEF9E3;
   --nv-success-edge: #218A45;
@@ -219,6 +225,8 @@
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
   --nv-shade: #F3F2EE;
+  --nv-fade-top: #FFFFFF;
+  --nv-fade-foot: #F3F2EE;
   --nv-danger-wash: #FEE8E5;
   --nv-success-wash: #DCF6E0;
   --nv-success-edge: #218A45;
@@ -276,6 +284,8 @@
   --nv-danger-press: #000000;
   --nv-raised: #FFFFFF;
   --nv-shade: #C0C0C0;
+  --nv-fade-top: #FFFFFF;
+  --nv-fade-foot: #C0C0C0;
   --nv-danger-wash: #FEECE9;
   --nv-success-wash: #E2F8DF;
   --nv-success-edge: #005A00;
@@ -352,6 +362,8 @@
   --nv-danger-press: #000000;
   --nv-raised: #191B2E;
   --nv-shade: #141625;
+  --nv-fade-top: #202234;
+  --nv-fade-foot: #181A2D;
   --nv-danger-wash: #2C1D2F;
   --nv-success-wash: #172A2A;
   --nv-success-edge: #36DA57;
@@ -409,6 +421,8 @@
   --nv-danger-press: #000000;
   --nv-raised: #17181F;
   --nv-shade: #0B0C10;
+  --nv-fade-top: #1E1F26;
+  --nv-fade-foot: #16171E;
   --nv-danger-wash: #231619;
   --nv-success-wash: #13201C;
   --nv-success-edge: #5FD08A;
@@ -466,6 +480,8 @@
   --nv-danger-press: #000000;
   --nv-raised: #17181F;
   --nv-shade: #0B0C10;
+  --nv-fade-top: #1E1F26;
+  --nv-fade-foot: #16171E;
   --nv-danger-wash: #231619;
   --nv-success-wash: #13201C;
   --nv-success-edge: #5FD08A;
@@ -523,6 +539,8 @@
   --nv-danger-press: #000000;
   --nv-raised: #24172A;
   --nv-shade: #1A1020;
+  --nv-fade-top: #2B1E30;
+  --nv-fade-foot: #231629;
   --nv-danger-wash: #311728;
   --nv-success-wash: #272527;
   --nv-success-edge: #9BE564;
@@ -580,6 +598,8 @@
   --nv-danger-press: #000000;
   --nv-raised: #1C1230;
   --nv-shade: #120B1F;
+  --nv-fade-top: #231936;
+  --nv-fade-foot: #1B112F;
   --nv-danger-wash: #2A122A;
   --nv-success-wash: #1D2130;
   --nv-success-edge: #7EE8C6;

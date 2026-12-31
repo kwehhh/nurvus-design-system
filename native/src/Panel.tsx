@@ -94,12 +94,12 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, titleS
     <View style={ [barRow, { marginBottom: margin }] }><TitleBarFill bar={ bar } />{ titleText(0) }</View>
   ) : titleText(margin);
   const radius = corner(12, look);
-  // variant="gradient" (Panel.scss): from raised at the top to shade at the foot, drawn by a layer under the content; the
-  // card itself takes shade, what the layer ends on. An app's fill and a bevelled theme's window face come first.
+  // variant="gradient" (Panel.scss): from fade-top to fade-foot (contrast.mjs, fadeOf), drawn by a layer under the content; the
+  // card itself takes fade-foot, what the layer ends on. An app's fill and a bevelled theme's window face come first.
   const fades = variant === 'gradient' && !fill && !look.bevel;
-  const fade = fades ? `linear-gradient(180deg, ${colors.raised}, ${colors.shade})` : undefined;
+  const fade = fades ? `linear-gradient(180deg, ${colors['fade-top']}, ${colors['fade-foot']})` : undefined;
   const fadeLayer = fade ? <View pointerEvents="none" style={ { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundImage: fade, experimental_backgroundImage: fade } as ViewStyle } /> : null;
-  const card: ViewStyle = { alignSelf: 'stretch', overflow: 'hidden', backgroundColor: fill ?? (fades ? colors.shade : variant === 'outline' && !look.bevel ? colors.raised : colors.surface), borderWidth: 1, borderColor: look.bevel ? 'transparent' : colors.border, borderRadius: radius, ...(bevelShadows ? { boxShadow: bevelShadows.raised } : null) };
+  const card: ViewStyle = { alignSelf: 'stretch', overflow: 'hidden', backgroundColor: fill ?? (fades ? colors['fade-foot'] : variant === 'outline' && !look.bevel ? colors.raised : colors.surface), borderWidth: 1, borderColor: look.bevel ? 'transparent' : colors.border, borderRadius: radius, ...(bevelShadows ? { boxShadow: bevelShadows.raised } : null) };
   const inside = (
     <>
       { title || subtitle || actions || children ? (

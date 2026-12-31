@@ -27,7 +27,7 @@ export interface StatTileProps extends React.HTMLAttributes<HTMLDivElement> {
   upIs?: StatTileUpIs;
   /** The one number the page leads with: drawn large. One per page at the most. */
   hero?: boolean;
-  /** Fill: default (the theme's surface) or gradient (fades from top to foot, from `--nv-raised` to `--nv-shade`, as a Panel's `variant="gradient"`: for a page whose panels fade too). */
+  /** Fill: default (the theme's surface) or gradient (fades from top to foot, from `--nv-fade-top` to `--nv-fade-foot`, as a Panel's `variant="gradient"`: for a page whose panels fade too). */
   variant?: StatTileVariant;
   /** The language of the numbers. The browser's if you leave it out. */
   locale?: string;

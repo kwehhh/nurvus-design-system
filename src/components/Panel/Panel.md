@@ -80,7 +80,7 @@ import { Button, Panel, Text } from '@nurvus/ui';
 ```
 
 ### Gradient
-`variant="gradient"` fades the card from its top to its foot: from `--nv-raised` to `--nv-shade`, the lighter and the darker of the page and the card. So white down to the grey card in a light theme, and the card down to the page in a dark one. Use it for a page of figures and charts (a stats page), where a row of flat cards reads as one grey band. The words read at every point: text is checked on both ends. Keep one fill on a screen: every panel gradient, or none. A `fill` wins over it, and a bevelled theme keeps its window face.
+`variant="gradient"` fades the card from its top to its foot: from `--nv-fade-top` to `--nv-fade-foot`, two colours every theme gets. In a light theme that is white down to the grey card. In a dark theme it is the raised card a little whiter, down to the same card a little darker: the whole card stays lifted, so its foot does not sink into the page. Use it for a page of figures and charts (a stats page), where a row of flat cards reads as one grey band. The words read at every point: text is checked on both ends. Keep one fill on a screen: every panel gradient, or none. A `fill` wins over it, and a bevelled theme keeps its window face.
 ```jsx
 import { ColumnChart, Panel, StatTile } from '@nurvus/ui';
 

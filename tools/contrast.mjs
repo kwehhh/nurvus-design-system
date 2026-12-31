@@ -100,6 +100,20 @@ export function shadeOf(colors) {
   return luminance(surface) > luminance(bg) ? bg : surface;
 }
 
+/**
+ * The two ends of a card that fades (Panel and StatTile, variant="gradient"): [top, foot], as --nv-fade-top and
+ * --nv-fade-foot. A light theme: raised down to shade (white to the grey card). A dark theme: the raised card FADE_STEP
+ * whiter at the top, down to the raised card FADE_STEP blacker: the whole card stays a lifted card. Ending on the page
+ * (shade) made the foot heavy: the card sank into the page it sits on.
+ */
+export const FADE_STEP = 0.03;
+export function fadeOf(colors) {
+  const raised = raisedOf(colors); const shade = shadeOf(colors);
+  const dark = isHex(colors.text) && isHex(colors.bg) && luminance(colors.bg) < luminance(colors.text);
+  if (!dark || !isHex(raised)) return [raised, shade];
+  return [mixHex('#FFFFFF', raised, FADE_STEP), mixHex('#000000', raised, FADE_STEP)];
+}
+
 /** A #RRGGBB color as [hue 0 to 360, saturation 0 to 1, lightness 0 to 1]. */
 export function hslOf(hex) {
   const n = parseInt(hex.slice(1), 16);
@@ -223,7 +237,7 @@ export function calloutBox(colors, tone) {
  */
 export function derivedTokens(colors) {
   const out = pressTokens(colors);
-  if (isHex(colors.bg) && isHex(colors.surface)) { out.raised = raisedOf(colors); out.shade = shadeOf(colors); }
+  if (isHex(colors.bg) && isHex(colors.surface)) { out.raised = raisedOf(colors); out.shade = shadeOf(colors); const fade = fadeOf(colors); out['fade-top'] = fade[0]; out['fade-foot'] = fade[1]; }
   ['danger', 'success', 'info'].forEach((tone) => {
     const box = calloutBox(colors, tone);
     if (!box) return;
@@ -357,6 +371,13 @@ export function checkPress(theme) {
   const both = isHex(theme.colors.bg) && isHex(theme.colors.surface);
   const shade = both ? shadeOf(theme.colors) : null;
   const lifted = both ? raisedOf(theme.colors) : null;
+  // A card that fades (fadeOf): the words and the muted words on its top and on its foot, 4.5:1.
+  if (both && isHex(text)) {
+    fadeOf(theme.colors).forEach((ground, k) => {
+      if (!isHex(ground)) return;
+      ['text', 'text-muted'].forEach((role) => { const c = theme.colors[role]; if (!isHex(c)) return; const ratio = contrast(c, ground); rows.push({ token: role, against: k ? 'fading card foot' : 'fading card top', ratio, min: 4.5, pass: ratio >= 4.5 }); });
+    });
+  }
   if (isHex(shade) && isHex(lifted) && isHex(text)) {
     const muted = theme.colors['text-muted'];
     const ring = theme.colors['border-strong'];

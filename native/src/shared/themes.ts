@@ -55,6 +55,8 @@ export type ThemeDerived =
   | 'danger-press'
   | 'raised'
   | 'shade'
+  | 'fade-top'
+  | 'fade-foot'
   | 'danger-wash'
   | 'success-wash'
   | 'success-edge'
@@ -138,6 +140,8 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#FFFFFF',
       'shade': '#F0F2F5',
+      'fade-top': '#FFFFFF',
+      'fade-foot': '#F0F2F5',
       'danger-wash': '#FEECEB',
       'success-wash': '#DEF9E3',
       'success-edge': '#218A45',
@@ -197,6 +201,8 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#FFFCF7',
       'shade': '#FFEFE4',
+      'fade-top': '#FFFCF7',
+      'fade-foot': '#FFEFE4',
       'danger-wash': '#FEECEB',
       'success-wash': '#DEF9E3',
       'success-edge': '#218A45',
@@ -256,6 +262,8 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#FFFFFF',
       'shade': '#F7F4EF',
+      'fade-top': '#FFFFFF',
+      'fade-foot': '#F7F4EF',
       'danger-wash': '#FEECE9',
       'success-wash': '#DEF9E3',
       'success-edge': '#218A45',
@@ -315,6 +323,8 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#FFFFFF',
       'shade': '#F3F2EE',
+      'fade-top': '#FFFFFF',
+      'fade-foot': '#F3F2EE',
       'danger-wash': '#FEE8E5',
       'success-wash': '#DCF6E0',
       'success-edge': '#218A45',
@@ -374,6 +384,8 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#FFFFFF',
       'shade': '#C0C0C0',
+      'fade-top': '#FFFFFF',
+      'fade-foot': '#C0C0C0',
       'danger-wash': '#FEECE9',
       'success-wash': '#E2F8DF',
       'success-edge': '#005A00',
@@ -434,6 +446,8 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#191B2E',
       'shade': '#141625',
+      'fade-top': '#202234',
+      'fade-foot': '#181A2D',
       'danger-wash': '#2C1D2F',
       'success-wash': '#172A2A',
       'success-edge': '#36DA57',
@@ -493,6 +507,8 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#17181F',
       'shade': '#0B0C10',
+      'fade-top': '#1E1F26',
+      'fade-foot': '#16171E',
       'danger-wash': '#231619',
       'success-wash': '#13201C',
       'success-edge': '#5FD08A',
@@ -552,6 +568,8 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#17181F',
       'shade': '#0B0C10',
+      'fade-top': '#1E1F26',
+      'fade-foot': '#16171E',
       'danger-wash': '#231619',
       'success-wash': '#13201C',
       'success-edge': '#5FD08A',
@@ -611,6 +629,8 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#24172A',
       'shade': '#1A1020',
+      'fade-top': '#2B1E30',
+      'fade-foot': '#231629',
       'danger-wash': '#311728',
       'success-wash': '#272527',
       'success-edge': '#9BE564',
@@ -670,6 +690,8 @@ export const THEMES = {
       'danger-press': '#000000',
       'raised': '#1C1230',
       'shade': '#120B1F',
+      'fade-top': '#231936',
+      'fade-foot': '#1B112F',
       'danger-wash': '#2A122A',
       'success-wash': '#1D2130',
       'success-edge': '#7EE8C6',
