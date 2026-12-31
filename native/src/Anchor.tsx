@@ -35,6 +35,9 @@ export interface AnchorProps extends Omit<ViewProps, 'children' | 'style'> {
 
 /** The bar's slide along the rail (Anchor.scss: 0.35s cubic-bezier(0.4, 0, 0.2, 1)). */
 const SLIDE = { duration: 350, easing: Easing.bezier(0.4, 0, 0.2, 1) };
+// The dot's glow when it comes to rest on a new row (Anchor.scss, nurvus-anchor-glow): in and out in half a second, a ring
+// that swells from the dot (8 across) to 22, at most 35% of the accent, most of it by 40% of the way.
+const GLOW = { ms: 500, from: ANCHOR_DOT, peak: 18, to: 22, opacity: 0.35, peakAt: 0.4 };
 /** The rows' words: 13 on a 20 line (Anchor.scss). */
 const WORDS = { fontSize: 13, lineHeight: 20 } as const;
 
@@ -86,6 +89,13 @@ export default function Anchor({ items, title = 'On this page', showTitle = fals
     const id = offset.addListener(({ value }) => setSlid(value));
     return () => offset.removeListener(id);
   }, [offset]);
+  // The glow, 0 to 1 through its half second (0: not drawn), followed into state as the slide is.
+  const glow = React.useRef(new Animated.Value(0)).current;
+  const [lit, setLit] = React.useState(0);
+  React.useEffect(() => {
+    const id = glow.addListener(({ value }) => setLit(value));
+    return () => glow.removeListener(id);
+  }, [glow]);
   const [still, setStill] = React.useState(false);
   const first = React.useRef(true);
   React.useEffect(() => {
@@ -96,9 +106,15 @@ export default function Anchor({ items, title = 'On this page', showTitle = fals
   React.useEffect(() => {
     if (first.current || still) { first.current = false; offset.setValue(dash.dashoffset); return undefined; }
     const run = Animated.timing(offset, { toValue: dash.dashoffset, ...SLIDE, useNativeDriver: false });
-    run.start();
-    return () => run.stop();
-  }, [dash.dashoffset, still, offset]);
+    let shine: Animated.CompositeAnimation | null = null;
+    run.start(({ finished }) => {
+      if (!finished || !dot) return;
+      glow.setValue(0);
+      shine = Animated.timing(glow, { toValue: 1, duration: GLOW.ms, easing: Easing.out(Easing.quad), useNativeDriver: false });
+      shine.start(() => glow.setValue(0));
+    });
+    return () => { run.stop(); shine?.stop(); };
+  }, [dash.dashoffset, still, offset]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const reach = finger ? (metrics.fingerTarget - ANCHOR_ROW) / 2 : 0;
   return (
@@ -116,6 +132,7 @@ export default function Anchor({ items, title = 'On this page', showTitle = fals
               <Path d={ rail.d } fill="none" stroke={ colors['border-strong'] } strokeWidth={ 1 } strokeLinecap="round" />
               { /* Anchor.scss .anchor-fill: from the rail's start to the marker's middle, 2 wide at 55%. */ }
               { progress ? <Path testID="nurvus-anchor-fill" d={ rail.d } fill="none" stroke={ colors.accent } strokeOpacity={ 0.55 } strokeWidth={ 2 } strokeLinecap="round" strokeDasharray={ [Math.max(0, -slid + (dot ? 0 : ANCHOR_BAR / 2)), rail.length + 1] } /> : null }
+              { dot && lit > 0 ? <Path testID="nurvus-anchor-glow" d={ rail.d } fill="none" stroke={ colors.accent } strokeOpacity={ lit < GLOW.peakAt ? GLOW.opacity * (lit / GLOW.peakAt) : GLOW.opacity * (1 - (lit - GLOW.peakAt) / (1 - GLOW.peakAt)) } strokeWidth={ lit < GLOW.peakAt ? GLOW.from + (GLOW.peak - GLOW.from) * (lit / GLOW.peakAt) : GLOW.peak + (GLOW.to - GLOW.peak) * ((lit - GLOW.peakAt) / (1 - GLOW.peakAt)) } strokeLinecap="round" strokeDasharray={ [0, rail.length + 1] } strokeDashoffset={ slid } /> : null }
               <Path d={ rail.d } fill="none" stroke={ colors.accent } strokeWidth={ dot ? ANCHOR_DOT : 3 } strokeLinecap="round" strokeDasharray={ [dot ? 0 : ANCHOR_BAR, rail.length + 1] } strokeDashoffset={ slid } />
               <Circle cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } fill={ colors['border-strong'] } />
               <Circle cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } fill={ colors['border-strong'] } />

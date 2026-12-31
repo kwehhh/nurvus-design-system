@@ -203,3 +203,27 @@ export function anchorSettle(target: HTMLElement, still: boolean): void {
   PERSON.forEach((e) => window.addEventListener(e, stop, { capture: true, passive: true }));
   quiet = window.setTimeout(check, 150);
 }
+
+/**
+ * The dot's glow (marker="dot"): when the dot comes to rest somewhere new, it glows once, in and out in ANCHOR_GLOW_MS,
+ * so the eye is told where the reading landed after a scroll or a picked row. `at(along, ready)` is called with
+ * every position; `glow` runs once the position has held still for ANCHOR_REST_MS and is not where it last rested.
+ * Where it first comes to rest is where it starts: no glow on arrival. Not ready (the rail not yet measured, or no
+ * dot): nothing.
+ */
+export const ANCHOR_REST_MS = 150;
+export const ANCHOR_GLOW_MS = 500;
+export interface AnchorRest { at: (along: number, ready: boolean) => void; stop: () => void }
+export function anchorRest(glow: () => void): AnchorRest {
+  let last: number | null = null; let wait = 0;
+  return {
+    at(along: number, ready: boolean) {
+      clearTimeout(wait);
+      if (!ready) return;
+      // Where it first comes to rest is where it starts (the rail is measured and the page placed in a few steps).
+      if (last === null) { wait = window.setTimeout(() => { last = along; }, ANCHOR_REST_MS); return; }
+      wait = window.setTimeout(() => { if (Math.abs(along - (last as number)) > 0.5) { last = along; glow(); } }, ANCHOR_REST_MS);
+    },
+    stop() { clearTimeout(wait); },
+  };
+}

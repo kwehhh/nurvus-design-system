@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { AnchorItem, AnchorPin, AnchorRail, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorAtEnd, anchorFill, anchorDot, anchorCounts, anchorActive, anchorWhere, anchorEnds, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../anchor';
+import { AnchorItem, AnchorPin, AnchorRail, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorAtEnd, anchorFill, anchorDot, anchorCounts, anchorActive, anchorWhere, anchorEnds, anchorRest, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../anchor';
 import Icon from './Icon';
 import { spawn, ElementProps } from './spawn';
 import { updatable, NurvusElement } from './update';
@@ -75,6 +75,15 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
     const fill = progress ? spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-fill', d: rail.d, style: fillOf(at) }) : null;
     const thumb = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-thumb', d: rail.d, style: dashOf(at) });
     const track = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-track', d: rail.d });
+    // The dot's glow when it comes to rest somewhere new (anchorRest): put under the dot, where it is, and played once.
+    let svgEl: any = null;
+    let glowing: any = null;
+    const resting = marker === 'dot' && typeof window !== 'undefined' ? anchorRest(() => {
+      if (!svgEl || !svgEl.isConnected) return;
+      if (glowing) glowing.remove();
+      glowing = spawn<any>({ tag: 'path', namespace: SVG, className: 'anchor-glow', d: rail.d, style: dashOf(at) });
+      svgEl.insertBefore(glowing, thumb);
+    }) : null;
     const caps = items.length ? [0, 1].map((k) => spawn<any>({ tag: 'circle', namespace: SVG, className: 'anchor-cap', cx: rail.caps[k][0], cy: rail.caps[k][1], r: String(ANCHOR_CAP) })) : [];
     // The rail's first dot in the line's colour, under what has been read (as the track is under the fill): the read dot
     // over it is then the fill's exact colour, and solid.
@@ -84,6 +93,8 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
       const d = dashOf(i);
       thumb.style.setProperty('stroke-dasharray', d['stroke-dasharray']);
       thumb.style.setProperty('stroke-dashoffset', d['stroke-dashoffset']);
+      if (resting) resting.at(alongOf(i), rows !== null);
+      if (glowing) { glowing.style.setProperty('stroke-dasharray', d['stroke-dasharray']); glowing.style.setProperty('stroke-dashoffset', d['stroke-dashoffset']); }
       if (fill) { const f = fillOf(i); fill.style.setProperty('stroke-dasharray', f['stroke-dasharray']); fill.style.setProperty('stroke-dashoffset', f['stroke-dashoffset']); }
       // The rail's last dot is lit once the reading is on it (the very end of the scrolling).
       if (caps[1]) { if (follows && anchorAtEnd(rail, alongOf(i))) caps[1].setAttribute('data-end', 'true'); else caps[1].removeAttribute('data-end'); }
@@ -105,6 +116,7 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
       // covers a dot it is on.
       children: [track, fill ? capUnder : null, fill ? spawn<any>({ tag: 'g', namespace: SVG, className: 'anchor-read', children: [fill, caps[0]] }) : null, ...(fill ? caps.slice(1) : caps), thumb],
     });
+    svgEl = svg;
     const list = spawn<HTMLElement>({
       tag: 'ul',
       className: 'anchor-list',
@@ -160,6 +172,7 @@ export default function Anchor(props: AnchorProps): NurvusElement<HTMLElement, A
         rail = anchorRail(levels, rows);
         track.setAttribute('d', rail.d);
         thumb.setAttribute('d', rail.d);
+        if (glowing) glowing.setAttribute('d', rail.d);
         if (fill) fill.setAttribute('d', rail.d);
         svg.setAttribute('viewBox', `0 0 ${rail.width} ${rail.height}`);
         svg.style.width = `${rail.width / 16}rem`;

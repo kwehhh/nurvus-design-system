@@ -2,7 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
 import Icon from '../Icon/Icon';
-import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorAtEnd, anchorFill, anchorDot, anchorCounts, anchorActive, anchorWhere, anchorEnds, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../../anchor';
+import { AnchorItem, AnchorPin, ANCHOR_CAP, anchorRail, anchorDash, anchorAlong, anchorAtEnd, anchorFill, anchorDot, anchorCounts, anchorActive, anchorWhere, anchorEnds, anchorRest, AnchorRest, anchorPin, anchorGo, anchorMeasure, anchorRowsDiffer } from '../../anchor';
 import './Anchor.scss';
 
 export type { AnchorItem };
@@ -95,6 +95,16 @@ export default function Anchor({
   const fill = anchorFill(rail, along);
   const under = counts ? anchorCounts(items.map((item) => item.level || 1)) : null;
   const pin = React.useRef<AnchorPin | null>(null);
+  // The dot glows once when it comes to rest somewhere new (anchorRest): a count, so each glow is a new element and plays.
+  const [glows, setGlows] = React.useState(0);
+  const rest = React.useRef<AnchorRest | null>(null);
+  React.useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    if (!rest.current) rest.current = anchorRest(() => setGlows((n) => n + 1));
+    rest.current.at(along, marker === 'dot' && rows !== null);
+    return undefined;
+  }, [along, marker, rows]);
+  React.useEffect(() => () => rest.current?.stop(), []);
 
   const list = React.useRef(items);
   list.current = items;
@@ -157,6 +167,7 @@ export default function Anchor({
           { items.length > 0 && !progress && <circle className="anchor-cap" cx={ rail.caps[0][0] } cy={ rail.caps[0][1] } r={ ANCHOR_CAP } /> }
           { items.length > 0 && <circle className="anchor-cap" data-end={ follows && anchorAtEnd(rail, along) ? 'true' : undefined } cx={ rail.caps[1][0] } cy={ rail.caps[1][1] } r={ ANCHOR_CAP } /> }
           { /* The marker last, so it covers a dot it is on (the rail's first at the very start, its last at the very end). */ }
+          { marker === 'dot' && glows > 0 ? <path key={ glows } className="anchor-glow" d={ rail.d } style={ { strokeDasharray: dash.dasharray, strokeDashoffset: dash.dashoffset } } /> : null }
           <path className="anchor-thumb" d={ rail.d } style={ { strokeDasharray: dash.dasharray, strokeDashoffset: dash.dashoffset } } />
         </svg>
         <ul className="anchor-list" ref={ listRef }>

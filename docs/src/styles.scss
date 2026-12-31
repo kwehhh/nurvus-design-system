@@ -258,9 +258,13 @@ html[data-mode="light"] .dx-brand .nv-wordmark-fill { background: #0b1326; anima
   .dx-page-anchor {
     display: block;
     position: sticky;
-    top: calc(var(--dx-header-h) + 28px);
-    max-height: calc(100vh - var(--dx-header-h) - 48px);
+    top: calc(var(--dx-header-h) + 28px - 8px); // less its padding (below)
+    max-height: calc(100vh - var(--dx-header-h) - 48px + 16px);
     overflow: auto;
+    // A box that scrolls cuts what passes its edge, and the Anchor's dot glows 7 past the rail (Anchor.scss,
+    // .anchor-glow). 8 of padding on every side holds the glow; the same 8 taken back as margin keeps the list where it was.
+    margin: -8px;
+    padding: 8px;
   }
 }
 

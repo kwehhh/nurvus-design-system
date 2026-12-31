@@ -75,6 +75,16 @@
     transition: stroke-dashoffset 0.12s linear;
   }
 
+  // The dot glows once when it comes to rest somewhere new (anchor.ts, anchorRest): a ring of the accent that swells
+  // from the dot and fades, in and out in half a second, under the dot. It says where the reading landed after a
+  // scroll or a picked row. With reduced motion it is not drawn.
+  .anchor-glow {
+    stroke: var(--nv-accent);
+    stroke-width: 8;
+    opacity: 0;
+    animation: nurvus-anchor-glow 0.5s ease-out;
+  }
+
   // counts: how many rows a row has under it, a small quiet chip after its words (8 from them). Drawn from the
   // row's data-count, so the row's own text stays the section's name (for a screen reader, and for a search).
   .anchor-label[data-count]::after {
@@ -164,7 +174,14 @@
   }
 }
 
+@keyframes nurvus-anchor-glow {
+  0% { opacity: 0; stroke-width: 8; }
+  40% { opacity: 0.35; stroke-width: 18; }
+  100% { opacity: 0; stroke-width: 22; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.anchor .anchor-glow { animation: none; }
   .#{$cls-prefix}.anchor .anchor-thumb,
   .#{$cls-prefix}.anchor[data-progress] .anchor-thumb,
   .#{$cls-prefix}.anchor[data-marker] .anchor-thumb,
