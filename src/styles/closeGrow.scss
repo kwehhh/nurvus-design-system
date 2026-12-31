@@ -25,3 +25,25 @@
     &:not(:disabled):not([aria-disabled="true"]):focus-visible > .icon[data-icon="close"] { transform: none; }
   }
 }
+
+// An icon-alone ghost Button's icon grows a little under the pointer and with the keyboard on it (motion.json,
+// iconButton.grow: 1.15 in 0.2s), so every tool in a row answers alike; a close X keeps its own step above. Only the
+// icon moves: the square, its reach, its wash and its ring stay. Disabled or busy, it stays still; with less motion
+// asked for, nothing moves. Include it on the button, whose child is the icon.
+@mixin icon-grow {
+  > .icon:not([data-icon="close"]) { transition: transform $motion-icon-button-grow-duration $motion-icon-button-grow-easing; }
+
+  // Under a pointer only: a touch screen keeps :hover after a tap, and the icon would stay big.
+  @media (hover: hover) {
+    &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover > .icon:not([data-icon="close"]) { transform: scale($motion-icon-button-grow-scale); }
+  }
+
+  &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):focus-visible > .icon:not([data-icon="close"]) { transform: scale($motion-icon-button-grow-scale); }
+
+  @media (prefers-reduced-motion: reduce) {
+    > .icon:not([data-icon="close"]) { transition: none; }
+
+    &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover > .icon:not([data-icon="close"]),
+    &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):focus-visible > .icon:not([data-icon="close"]) { transform: none; }
+  }
+}

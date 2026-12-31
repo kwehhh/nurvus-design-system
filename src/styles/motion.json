@@ -175,6 +175,27 @@
       "reduced": "Nothing moves."
     }
   },
+  "iconButton": {
+    "about": "A ghost Button that is an icon alone (a tool in a row: Color, Labels, Archive) has no box at rest, so its icon is the whole button: under the pointer and with the keyboard on it the icon grows to 1.15 of its size in 0.2s, quick to start and slow to settle, and goes back the same way, so every tool in the row answers alike. Only the icon moves: the button's square, its reach, its wash and its focus ring keep their size and place, and nothing beside it shifts. A close button's X keeps its own larger step (close). A disabled or busy button does not grow. When the device asks for less motion, nothing moves. A touch screen has no pointer: there the icon grows while the button is pressed. iconGrow={false} leaves a button still; iconGrow on another type's icon-alone button gives it the same step.",
+    "grow": {
+      "ms": 200,
+      "easing": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "scale": 1.15
+    },
+    "docs": {
+      "name": "Icon button",
+      "used": [
+        "Button"
+      ],
+      "moves": "The icon of a ghost button that is an icon alone grows to 1.15 of its size under the pointer or the keyboard, and goes back the same way. Only the icon moves: the button keeps its box.",
+      "reduced": "Nothing moves."
+    }
+  },
   "themeToggle": {
     "about": "A ThemeToggle's sun and moon swap by turning: the one that leaves turns a quarter circle on, shrinks to half its size and fades out; the one that arrives turns in from a quarter circle back, growing from half its size, and fades in. The turn and the size take 0.5s, fast out with a gentle settle (Sheet's curve); the fade 0.3s, so the two are never both solid. The sun leaves clockwise and the moon arrives the same way, and back, as a day goes round. The button itself does not move: its box, its reach and its wash stay. When the device asks for less motion, they swap at once.",
     "turn": {

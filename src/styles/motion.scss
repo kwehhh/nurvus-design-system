@@ -45,6 +45,10 @@ $motion-sheet-drag-resist-px: 8;
 $motion-close-grow-duration: 0.24s;
 $motion-close-grow-easing: cubic-bezier(0.2, 0, 0, 1);
 $motion-close-grow-scale: 1.25;
+// iconButton
+$motion-icon-button-grow-duration: 0.2s;
+$motion-icon-button-grow-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+$motion-icon-button-grow-scale: 1.15;
 // themeToggle
 $motion-theme-toggle-turn-duration: 0.5s;
 $motion-theme-toggle-turn-easing: cubic-bezier(0.2, 0.8, 0.2, 1);

@@ -51,6 +51,13 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
    */
   flush?: boolean | 'start' | 'end';
   /**
+   * An icon alone: whether its icon grows a little (1.15, in 0.2s) under the pointer and with the keyboard on it, and
+   * while pressed on a touch screen. Only the icon moves; the button's square stays. On by default for a ghost (a tool
+   * in a row), off for the other types, whose fill answers already; a close X has its own step. Nothing moves when the
+   * device asks for less motion.
+   */
+  iconGrow?: boolean;
+  /**
    * An icon alone drawn at another size than its own 20 (16 on mini), in px: for an icon that is the control's whole
    * meaning in a bar. It keeps the set's own line and its square stays its size's, so the row and the finger keep
    * their measure. Ignored with a label: words set the icon's size.
@@ -133,6 +140,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   iconSize,
   flush = false,
   wings,
+  iconGrow,
   onHold,
   holdTime,
   ...restProps
@@ -158,6 +166,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     ...(shape !== 'default' ? { 'data-shape': shape } : null),
     // The wings alone make a square, as an icon alone does.
     ...((icon || wings !== undefined) && iconAlone(children) && !(icon && wings !== undefined) ? { 'data-icon-only': '' } : null),
+    // iconGrow: a ghost's icon alone grows unless told not to; another type's only when asked (see `iconGrow`).
+    ...(iconGrow !== undefined && icon && iconAlone(children) && iconGrow !== (type === 'ghost') ? { 'data-icon-grow': iconGrow ? '' : 'false' } : null),
     // Flush is a ghost's (see `flush`): both sides (''), or the one named. An icon alone says how far, in rem.
     ...(flush && type === 'ghost' ? { 'data-flush': flush === true ? '' : flush } : null),
   };

@@ -37,6 +37,8 @@ export interface ButtonProps extends ElementProps {
   iconSize?: number;
   /** With ghost and words: its words line up with the text around it; the padding hangs outside the line. As the React Button. */
   flush?: boolean | 'start' | 'end';
+  /** An icon alone: whether its icon grows a little (1.15, in 0.2s) under the pointer and with the keyboard on it. On by default for a ghost, off for the other types. As the React Button. */
+  iconGrow?: boolean;
   /** Working: the button keeps its size, its words fade and a ring turns in their place; clicks are ignored; aria-busy. Not for a link. As the React Button. */
   loading?: boolean;
   /** A second action, when the button is held `holdTime` (1 s): a ring fills round it from 0.3 s, and letting go does not also click. A shortcut, never the only way. Not with href or loading. As the React Button. */
@@ -56,7 +58,7 @@ const flushStyle = (px: number, style: ElementProps['style']): ElementProps['sty
 
 /** A `<button>`, or an `<a>` with href. Any other prop (onClick, disabled, aria-*) goes on it. Same markup as the React Button. */
 export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButtonElement, ButtonProps> {
-  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', iconSize, flush = false, wings, onHold, holdTime, ...rest }: ButtonProps) => {
+  return updatable(({ className, children, size = 'medium', type = 'primary', icon, htmlType, href, loading = false, tone = 'default', shape = 'default', iconSize, flush = false, wings, iconGrow, onHold, holdTime, ...rest }: ButtonProps) => {
     const link = href !== undefined;
     if (link) delete (rest as { disabled?: unknown }).disabled;
     // A link does not wait; a busy button stays focusable but a click does nothing.
@@ -71,6 +73,7 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
       ...(tone !== 'default' ? { 'data-tone': tone } : null),
       ...(shape !== 'default' ? { 'data-shape': shape } : null),
       ...((icon || wings !== undefined) && iconAlone(children) && !(icon && wings !== undefined) ? { 'data-icon-only': '' } : null),
+      ...(iconGrow !== undefined && icon && iconAlone(children) && iconGrow !== (type === 'ghost') ? { 'data-icon-grow': iconGrow ? '' : 'false' } : null),
       ...(flush && type === 'ghost' ? { 'data-flush': flush === true ? '' : flush } : null),
       ...(link ? { href } : { type: htmlType }),
       ...rest,

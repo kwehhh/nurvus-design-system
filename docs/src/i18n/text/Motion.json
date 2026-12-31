@@ -1413,5 +1413,47 @@
     "ru": "Повторить: Смена окна, сдвиг",
     "zh": "重播：窗口切换，滑动",
     "pt": "Repetir: Troca de janela, deslize"
+  },
+  "Icon button": {
+    "ja": "アイコンボタン",
+    "tr": "Simge düğmesi",
+    "ru": "Кнопка со значком",
+    "zh": "图标按钮",
+    "pt": "Botão de ícone"
+  },
+  "The icon of a ghost button that is an icon alone grows to 1.15 of its size under the pointer or the keyboard, and goes back the same way. Only the icon moves: the button keeps its box.": {
+    "ja": "アイコンだけのゴーストボタンのアイコンは、ポインターまたはキーボードのフォーカスが乗るとサイズの 1.15 倍に大きくなり、同じ動きで戻ります。動くのはアイコンだけで、ボタンのボックスは変わりません。",
+    "tr": "Yalnızca simgeden oluşan bir ghost düğmesinin simgesi, işaretçi ya da klavye üzerindeyken boyutunun 1,15 katına büyür ve aynı biçimde geri döner. Yalnızca simge hareket eder: düğme kutusunu korur.",
+    "ru": "Значок кнопки ghost, состоящей из одного значка, увеличивается до 1,15 своего размера под указателем или при фокусе с клавиатуры и так же возвращается. Движется только значок: рамка кнопки остаётся прежней.",
+    "zh": "只有图标的 ghost 按钮，其图标在指针悬停或键盘聚焦时放大到 1.15 倍，并以同样的方式恢复。只有图标在动：按钮的方框保持不变。",
+    "pt": "O ícone de um botão ghost que é só um ícone cresce até 1,15 do seu tamanho sob o ponteiro ou com o teclado, e volta do mesmo modo. Só o ícone se move: o botão mantém a sua caixa."
+  },
+  "Icon button, grow": {
+    "ja": "アイコンボタン、拡大",
+    "tr": "Simge düğmesi, büyüme",
+    "ru": "Кнопка со значком, увеличение",
+    "zh": "图标按钮，放大",
+    "pt": "Botão de ícone, crescimento"
+  },
+  "Replay Icon button, grow": {
+    "ja": "アイコンボタン、拡大 をもう一度再生",
+    "tr": "Simge düğmesi, büyüme: yeniden oynat",
+    "ru": "Повторить: Кнопка со значком, увеличение",
+    "zh": "重播：图标按钮，放大",
+    "pt": "Repetir: Botão de ícone, crescimento"
+  },
+  "How parts move when they come and go. Motion says where a thing came from and that it has gone, so it is short and it never moves the page under it. Every time and curve is kept in one file, which the web's styles, the components and React Native all read, and which this page is drawn from: 22 parts, 35 moves.": {
+    "ja": "部品が現れたり消えたりするときの動き方です。モーションは、あるものがどこから来たか、そして去ったことを伝えます。だから短く、その下のページを動かすことはありません。すべての時間とカーブは 1 つのファイルにまとめられ、ウェブのスタイル、コンポーネント、React Native のすべてがそれを読みます。このページもそのファイルから描かれています：22 の部品、35 の動き。",
+    "tr": "Parçaların gelirken ve giderken nasıl hareket ettiği. Hareket, bir şeyin nereden geldiğini ve gittiğini söyler; bu yüzden kısadır ve altındaki sayfayı asla oynatmaz. Her süre ve eğri tek bir dosyada tutulur; web'in stilleri, bileşenler ve React Native hepsi onu okur, bu sayfa da ondan çizilir: 22 parça, 35 hareket.",
+    "ru": "Как элементы движутся, когда появляются и уходят. Движение говорит, откуда пришёл объект и что он ушёл, поэтому оно короткое и никогда не сдвигает страницу под ним. Все времена и кривые хранятся в одном файле, который читают стили для веба, компоненты и React Native и по которому построена эта страница: 22 элемент, 35 движения.",
+    "zh": "部件出现和离开时如何移动。动效说明一样东西从哪里来、并且已经离开，所以它很短，也从不移动它下面的页面。每个时间和曲线都保存在一个文件中，网页的样式、组件和 React Native 都读取它，本页也由它绘制：22 个部件，35 个动作。",
+    "pt": "Como as peças se movem quando chegam e quando saem. O movimento diz de onde uma coisa veio e que ela se foi, por isso é curto e nunca move a página que está embaixo. Todo tempo e toda curva ficam em um único arquivo, que os estilos da web, os componentes e o React Native leem, e a partir do qual esta página é desenhada: 22 peças, 35 movimentos."
+  },
+  "Grows to 115% of its size": {
+    "ja": "サイズの 115% まで拡大",
+    "tr": "Boyutunun %115 kadarına büyür",
+    "ru": "Увеличивается до 115% своего размера",
+    "zh": "放大到自身大小的 115%",
+    "pt": "Cresce até 115% do seu tamanho"
   }
 }

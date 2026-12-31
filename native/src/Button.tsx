@@ -40,6 +40,8 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   flush?: boolean | 'start' | 'end';
   /** An icon alone drawn at another size than its own 20 (16 on mini), in px. It keeps the set's own line and its square stays its size's. Ignored with a label. */
   iconSize?: number;
+  /** An icon alone: whether its icon grows a little (1.15, in 0.2s) while it is pressed (and under a pointer or the keyboard on the web). On by default for a ghost, off for the other types. As @nurvus/ui's Button. */
+  iconGrow?: boolean;
   /**
    * The button opens and shuts something under it: the wings (the chevron of everything that opens) after its words,
    * as a Dropdown's button on the web: ⌄ while `false` and ⌃ while `true`, turning between them. With no words and no
@@ -179,6 +181,8 @@ function Hairline({ color, radius, corners, open }: { color: string; radius: num
 }
 
 const GROW = motion.close.grow;
+// An icon alone on a ghost (a tool in a row): its icon's smaller step (motion.json, iconButton).
+const ICON_GROW = motion.iconButton.grow;
 
 /**
  * A close button's X (an icon alone, the close icon) grows to 1.25 of its size under the pointer, with the keyboard on
@@ -186,7 +190,7 @@ const GROW = motion.close.grow;
  * web's closeGrow.scss. Only the icon moves, so the button's box and its reach keep their size. Nothing moves when the
  * phone asks for less motion.
  */
-function CloseGrow({ on, children }: { on: boolean; children: React.ReactNode }) {
+function CloseGrow({ on, children, grow = GROW }: { on: boolean; children: React.ReactNode; grow?: { ms: number; easing: number[]; scale: number } }) {
   const grown = React.useRef(new Animated.Value(0)).current;
   const [still, setStill] = React.useState(false);
   React.useEffect(() => {
@@ -195,13 +199,13 @@ function CloseGrow({ on, children }: { on: boolean; children: React.ReactNode })
     return () => { live = false; };
   }, []);
   React.useEffect(() => {
-    const [x1, y1, x2, y2] = GROW.easing;
-    const run = Animated.timing(grown, { toValue: on && !still ? 1 : 0, duration: GROW.ms, easing: Easing.bezier(x1, y1, x2, y2), useNativeDriver: Platform.OS !== 'web' });
+    const [x1, y1, x2, y2] = grow.easing;
+    const run = Animated.timing(grown, { toValue: on && !still ? 1 : 0, duration: grow.ms, easing: Easing.bezier(x1, y1, x2, y2), useNativeDriver: Platform.OS !== 'web' });
     run.start();
     return () => run.stop();
-  }, [on, still, grown]);
+  }, [on, still, grown, grow]);
   return (
-    <Animated.View testID="button-close-grow" style={ { transform: [{ scale: grown.interpolate({ inputRange: [0, 1], outputRange: [1, GROW.scale] }) }] } }>
+    <Animated.View testID="button-close-grow" style={ { transform: [{ scale: grown.interpolate({ inputRange: [0, 1], outputRange: [1, grow.scale] }) }] } }>
       { children }
     </Animated.View>
   );
@@ -221,6 +225,7 @@ export default function Button({
   tone = 'default',
   shape = 'default',
   iconSize,
+  iconGrow,
   flush = false,
   wings,
   onHold,
@@ -343,8 +348,9 @@ export default function Button({
           <InheritContext.Provider value={ { color: words, text: label, badge: type === 'primary' ? (tone === 'ink' ? 'on-ink' : 'on-primary') : undefined } }>
             { type === 'outline' && !bevel ? <Hairline color={ colors['border-strong'] } radius={ radius } corners={ joined } open={ !!join?.afterOutline } /> : null }
             { icon && leading ? (() => {
-              const drawn = icon === 'close' && iconOnly ? (
-                <CloseGrow on={ !disabled && !loading && (pressed || !!hovered || !!focused) }>
+              // A close X grows by its own step; another icon alone by the icon button's, on a ghost unless told not to (iconGrow).
+              const drawn = iconOnly && (icon === 'close' || (iconGrow ?? type === 'ghost')) ? (
+                <CloseGrow grow={ icon === 'close' ? GROW : ICON_GROW } on={ !disabled && !loading && (pressed || !!hovered || !!focused) }>
                   <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } />
                 </CloseGrow>
               ) : <Icon name={ icon } size={ leading.size } strokeWidth={ leading.strokeWidth } color={ words } />;

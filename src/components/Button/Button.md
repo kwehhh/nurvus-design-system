@@ -410,6 +410,21 @@ import { Button } from '@nurvus/ui';
 </div>
 ```
 
+### A Row of Icon Tools
+A ghost button that is an icon alone has no box at rest, so its icon is the whole button. Under the pointer and with the keyboard on it the icon grows to 1.15 of its size in 0.2s and goes back when you leave, so every tool in a row answers the same way; on a touch screen it grows while pressed. Only the icon moves: the square, its reach and its focus ring stay, and nothing beside it shifts. It is on for every icon-alone ghost: `iconGrow={false}` leaves one still, and `iconGrow` gives another type's icon-alone button the same step. A close X keeps its own larger step (1.25). A disabled button does not grow, and nothing moves when the device asks for less motion. Give each one an `aria-label`: an icon has no words.
+```jsx
+import { Button, Layout } from '@nurvus/ui';
+
+<Layout display="flex" itemSpacing={ 4 }>
+  <Button type="ghost" tone="muted" size="small" icon="palette" aria-label="Color" />
+  <Button type="ghost" tone="muted" size="small" icon="tag" aria-label="Labels" />
+  <Button type="ghost" tone="muted" size="small" icon="alarm" aria-label="Reminder" />
+  <Button type="ghost" tone="muted" size="small" icon="image" aria-label="Add images" />
+  <Button type="ghost" tone="muted" size="small" icon="archive" aria-label="Archive" />
+  <Button type="ghost" tone="muted" size="small" icon="delete" aria-label="Trash" disabled />
+</Layout>
+```
+
 ### One That Opens Something
 A button that opens and shuts something under it (a panel of filters, a card's details) says so with `wings`: the chevron of everything that opens, after its words, ⌄ while shut and ⌃ while open. It is the one a Menu's sections, a Select and a Dropdown draw, so everything that opens looks and moves alike; with reduced motion it jumps. Give it the state (`wings={ open }`) and say it too (`aria-expanded`): the chevron is a drawing, not read. With no words and no icon it is a square button, named by its aria-label. For a list of actions under a button, use a [Dropdown](#/Components/Dropdown), which draws this button itself. A chevron that only points where something leads (a row's ›) is not this one.
 

@@ -506,6 +506,29 @@
         "title": "Em um Formulário",
         "text": "`type` é o visual, então o type do HTML é `htmlType`. Um `<button>` em um formulário o envia quando pressionado; dê a todos os outros botões do formulário `htmlType=\"button\"` (Cancel, Show password) e, ao que o envia, `htmlType=\"submit\"`."
       }
+    },
+    "A Row of Icon Tools": {
+      "en": "A ghost button that is an icon alone has no box at rest, so its icon is the whole button. Under the pointer and with the keyboard on it the icon grows to 1.15 of its size in 0.2s and goes back when you leave, so every tool in a row answers the same way; on a touch screen it grows while pressed. Only the icon moves: the square, its reach and its focus ring stay, and nothing beside it shifts. It is on for every icon-alone ghost: `iconGrow={false}` leaves one still, and `iconGrow` gives another type's icon-alone button the same step. A close X keeps its own larger step (1.25). A disabled button does not grow, and nothing moves when the device asks for less motion. Give each one an `aria-label`: an icon has no words.",
+      "ja": {
+        "title": "アイコンツールの列",
+        "text": "アイコンだけのゴーストボタンは、何もしていないときはボックスがないので、アイコンがボタンのすべてです。ポインターが乗ったとき、またはキーボードのフォーカスがあるとき、アイコンは 0.2 秒でサイズの 1.15 倍に大きくなり、離れると戻ります。列のどのツールも同じように応えます。タッチ画面では押している間だけ大きくなります。動くのはアイコンだけです。四角形、押せる範囲、フォーカスリングはそのままで、隣のものは動きません。アイコンだけのゴーストボタンすべてで有効です。`iconGrow={false}` でそのボタンは動かなくなり、`iconGrow` を付けるとほかのタイプのアイコンだけのボタンにも同じ動きが付きます。閉じる X は、より大きい独自の動き (1.25) のままです。無効なボタンは大きくならず、デバイスが動きを減らすよう求めているときは何も動きません。アイコンには言葉がないので、それぞれに `aria-label` を付けてください。"
+      },
+      "tr": {
+        "title": "Bir Sıra Simge Aracı",
+        "text": "Yalnızca simgeden oluşan bir ghost düğmesinin dururken kutusu yoktur, yani simgesi düğmenin tamamıdır. İşaretçi üzerindeyken ve klavye odağı ondayken simge 0,2 saniyede boyutunun 1,15 katına büyür, ayrıldığınızda geri döner; böylece sıradaki her araç aynı biçimde yanıt verir. Dokunmatik ekranda basılıyken büyür. Yalnızca simge hareket eder: kare, erişim alanı ve odak halkası yerinde kalır, yanındaki hiçbir şey kaymaz. Yalnızca simgeden oluşan her ghost düğmesinde açıktır: `iconGrow={false}` birini hareketsiz bırakır, `iconGrow` ise başka bir türün yalnızca simgeli düğmesine aynı adımı verir. Kapatma X'i kendi daha büyük adımını (1,25) korur. Devre dışı bir düğme büyümez ve cihaz daha az hareket istediğinde hiçbir şey hareket etmez. Her birine bir `aria-label` verin: simgenin sözcüğü yoktur."
+      },
+      "ru": {
+        "title": "Ряд инструментов со значками",
+        "text": "У кнопки ghost, состоящей из одного значка, в покое нет рамки, поэтому значок и есть вся кнопка. Под указателем и при фокусе с клавиатуры значок увеличивается до 1,15 своего размера за 0,2 с и возвращается, когда вы уходите, так что каждый инструмент в ряду отвечает одинаково; на сенсорном экране он увеличивается, пока кнопка нажата. Движется только значок: квадрат, область нажатия и кольцо фокуса остаются на месте, и ничто рядом не сдвигается. Это включено для каждой кнопки ghost с одним значком: `iconGrow={false}` оставляет кнопку неподвижной, а `iconGrow` даёт тот же шаг кнопке другого типа с одним значком. Крестик закрытия сохраняет свой, больший шаг (1,25). Отключённая кнопка не увеличивается, и ничто не движется, когда устройство просит уменьшить движение. Дайте каждой `aria-label`: у значка нет слов."
+      },
+      "zh": {
+        "title": "一排图标工具",
+        "text": "只有图标的 ghost 按钮在静止时没有方框，所以图标就是整个按钮。指针悬停或键盘聚焦时，图标在 0.2 秒内放大到 1.15 倍，离开时恢复，这样一排中的每个工具都以同样的方式回应；在触摸屏上，按住时放大。只有图标在动：方形、可点按范围和焦点环都保持不变，旁边的东西不会移动。所有只有图标的 ghost 按钮默认开启：`iconGrow={false}` 让某个按钮保持不动，`iconGrow` 则让其他类型的只有图标的按钮获得同样的效果。关闭的 X 保留它自己更大的幅度 (1.25)。禁用的按钮不会放大；设备要求减少动态效果时，没有任何东西移动。请给每个按钮加上 `aria-label`：图标没有文字。"
+      },
+      "pt": {
+        "title": "Uma Fila de Ferramentas de Ícone",
+        "text": "Um botão ghost que é só um ícone não tem caixa em repouso, por isso o ícone é o botão inteiro. Sob o ponteiro e com o teclado nele, o ícone cresce até 1,15 do seu tamanho em 0,2 s e volta quando você sai, para que cada ferramenta da fila responda do mesmo modo; numa tela de toque, cresce enquanto está pressionado. Só o ícone se move: o quadrado, o seu alcance e o anel de foco ficam, e nada ao lado se desloca. Está ligado em todo botão ghost só de ícone: `iconGrow={false}` deixa um parado, e `iconGrow` dá o mesmo passo ao botão só de ícone de outro tipo. O X de fechar mantém o seu passo maior (1,25). Um botão desativado não cresce, e nada se move quando o dispositivo pede menos movimento. Dê a cada um um `aria-label`: um ícone não tem palavras."
+      }
     }
   }
 }

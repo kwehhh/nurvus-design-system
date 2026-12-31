@@ -42,6 +42,11 @@
   // button keeps its size (closeGrow.scss; motion.json, close).
   &[data-icon-only] { @include close-grow; }
 
+  // An icon alone on a ghost (a tool in a row): its icon grows a little under the pointer and with the keyboard on it
+  // (closeGrow.scss; motion.json, iconButton). iconGrow={false} leaves it still; iconGrow gives another type the same.
+  &[data-icon-only][data-type="ghost"]:not([data-icon-grow="false"]),
+  &[data-icon-only][data-icon-grow=""] { @include icon-grow; }
+
   // wings (a button that opens something under it): the one chevron (wings.scss), as a Dropdown's button draws it:
   // 6 × 6, 2 more than the row's 8 after the words; alone, in the square's middle.
   .button-wings {
