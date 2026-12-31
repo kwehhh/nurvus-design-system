@@ -1,6 +1,6 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { sectionId, groupId, isGroup, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind, MenuSize } from '../menu';
+import { sectionId, groupId, isGroup, menuOpenState, ownPageCounts, menuKeydown, menuFocus, menuKind, MenuKind, MenuSize } from '../menu';
 import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
 import Icon from './Icon';
 import type { IconName } from '../icons';
@@ -62,6 +62,14 @@ interface MenuBaseProps extends ElementProps {
   current?: string;
   /** Which sections and nested groups start open: true (all), false (none) or a map of id -> open. Defaults to all. */
   defaultOpen?: boolean | Record<string, boolean>;
+  /**
+   * Navigation: whether a section's (or nested group's) own page, the one its title links to, opens it. True (the
+   * default): it does, as a page inside it does. False, or a map of id → false for the ones it is for: only a page
+   * inside it opens it, so on its own page it stays as `defaultOpen` says; for a title whose page is not about its
+   * items, such as a site's front page under the first section's name. Its title is still marked as the current
+   * page, and a press on it there still folds and unfolds it.
+   */
+  ownPageOpens?: boolean | Record<string, boolean>;
   /** Called when a section opens or closes (e.g. to remember it). */
   onToggle?: (id: string, open: boolean) => void;
   /** Called when any link is clicked, with its href (e.g. to close a drawer). */
@@ -124,15 +132,15 @@ export type { MenuTreeItem };
 export default function Menu(props: MenuProps = { sections: [] }): NurvusElement<HTMLElement, MenuProps> {
   const kind = menuKind(props || {});
   if (kind === 'tree') {
-    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, currentStyle: _cs, size: _sz, ...tree } = props;
+    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, ownPageOpens: _o, onToggle: _t, onNavigate: _n, chevron: _ch, currentStyle: _cs, size: _sz, ...tree } = props;
     return MenuTree(tree as MenuTreeBaseProps) as any;
   }
   if (kind === 'actions') return MenuActions(props as MenuListProps) as any;
   return updatable<HTMLElement, MenuListProps>(({
-    kind: _kind, sections = [], current, defaultOpen = true, onToggle, onNavigate, chevron = 'start', currentStyle = 'bar', size = 'small', showMeta = 'always', label = 'Pages', id = 'menu', className, ...rest
+    kind: _kind, sections = [], current, defaultOpen = true, ownPageOpens = true, onToggle, onNavigate, chevron = 'start', currentStyle = 'bar', size = 'small', showMeta = 'always', label = 'Pages', id = 'menu', className, ...rest
   }: MenuListProps, keep) => {
-    // As in React: defaultOpen, and the current page's section and group always open.
-    const open: Record<string, boolean> = menuOpenState(sections, current, defaultOpen);
+    // As in React: defaultOpen, and the current page's section and group always open (its own page too, unless ownPageOpens says false for it).
+    const open: Record<string, boolean> = menuOpenState(sections, current, defaultOpen, ownPageOpens);
 
     const navigate = (href: string) => ({ click: (event: MouseEvent) => { if (onNavigate) onNavigate(href, event); } });
 
@@ -156,7 +164,8 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
         const go = navigate(href as string).click;
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) { go(event); return; }
         if (current === href) { event.preventDefault(); toggle(); return; }
-        if (!open[sid]) toggle();
+        // Where ownPageOpens says false its own page does not open it, so going there leaves it as it is.
+        if (ownPageCounts(ownPageOpens, sid) && !open[sid]) toggle();
         go(event);
       };
       const toggleProps = (extra: Record<string, unknown>) => ({
@@ -277,7 +286,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
 /** A menu of actions (role="menu"): one Tab stop that follows the focus, arrow keys, type to find. */
 function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListProps> {
   return updatable(({
-    kind: _kind, sections = [], label = 'Actions', id = 'menu', className, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, size = 'small', showMeta = 'always', ...rest
+    kind: _kind, sections = [], label = 'Actions', id = 'menu', className, current: _c, defaultOpen: _d, ownPageOpens: _o, onToggle: _t, onNavigate: _n, chevron: _ch, size = 'small', showMeta = 'always', ...rest
   }: MenuListProps) => {
     let first = true;
     const { events, ...others } = rest;

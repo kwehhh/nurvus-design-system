@@ -139,26 +139,26 @@
       }
     },
     "Some Sections Closed": {
-      "en": "Start with some sections closed: `defaultOpen` takes a map of section ids (the title as a slug, or the section's own `id`).",
+      "en": "Start with some sections closed: `defaultOpen` takes a map of section ids (the title as a slug, or the section's own `id`). The current page's section opens whatever `defaultOpen` says, and a section's own page, the one its title links to, counts as being in it. `ownPageOpens={ false }` leaves that page out, for every section, and a map of ids (`{ 'get-started': false }`) for the ones named: only a page inside such a section opens it, so on its own page it stays as `defaultOpen` says. It is for a title whose page is not about its items, such as a site's front page under the first section's name: this site's menu sets it for Get Started, so the front page shows every section folded, while Components, whose own page lists its parts, still opens there. The title is still marked as the current page, and a press on it there still folds and unfolds the section; a press on it from another page goes to its page and leaves the section as it is.",
       "ja": {
         "title": "一部のセクションを閉じておく",
-        "text": "一部のセクションを閉じた状態で始めるには、`defaultOpen` にセクション id のマップを渡します（id はタイトルをスラッグにしたもの、またはセクション自身の `id` です）。"
+        "text": "一部のセクションを閉じた状態で始めるには、`defaultOpen` にセクション id のマップを渡します（id はタイトルをスラッグにしたもの、またはセクション自身の `id` です）。\n\n現在のページがあるセクションは、`defaultOpen` の値にかかわらず開きます。セクション自身のページ（タイトルのリンク先）も、そのセクションの中にあるものとして数えます。`ownPageOpens={ false }` はすべてのセクションについてそのページを除き、id のマップ（`{ 'get-started': false }`）は名前を挙げたセクションだけについて除きます。そうしたセクションを開くのは中のページだけになり、自身のページではセクションは `defaultOpen` のとおりのままです。タイトルのページがその項目についてのものではない場合のためのものです。たとえば、最初のセクションの名前がサイトのトップページにリンクしている場合です。このサイトのメニューは Get Started にこれを設定しているので、トップページではすべてのセクションが閉じています。一方、自身のページが部品の一覧である Components は、そのページでこれまでどおり開きます。タイトルには現在のページの印が付いたままで、そのページで押せばこれまでどおりセクションを開閉します。ほかのページから押すと、そのページへ移動し、セクションはそのままです。"
       },
       "tr": {
         "title": "Bazı Bölümler Kapalı",
-        "text": "Bazı bölümler kapalı olarak başlayın: `defaultOpen` bölüm id'lerinden oluşan bir eşleme alır (slug olarak başlık ya da bölümün kendi `id` değeri)."
+        "text": "Bazı bölümler kapalı olarak başlayın: `defaultOpen` bölüm id'lerinden oluşan bir eşleme alır (slug olarak başlık ya da bölümün kendi `id` değeri).\n\nGeçerli sayfanın bölümü, `defaultOpen` ne derse desin açılır ve bir bölümün kendi sayfası, yani başlığının bağlandığı sayfa da o bölümün içinde sayılır. `ownPageOpens={ false }` o sayfayı her bölüm için dışarıda bırakır, bir id eşlemesi (`{ 'get-started': false }`) ise yalnızca adı geçenler için: böyle bir bölümü yalnızca içindeki bir sayfa açar, kendi sayfasında ise bölüm `defaultOpen` ne diyorsa öyle kalır. Sayfası kendi öğeleriyle ilgili olmayan bir başlık içindir; örneğin ilk bölümün adının altındaki bir sitenin ana sayfası: bu sitenin menüsü bunu Get Started için ayarlar, bu yüzden ana sayfada her bölüm kapalıdır; kendi sayfası parçalarını listeleyen Components ise orada yine açılır. Başlık yine geçerli sayfa olarak işaretlenir ve o sayfadayken ona basmak bölümü yine kapatıp açar; başka bir sayfadan basmak ise kendi sayfasına gider ve bölümü olduğu gibi bırakır."
       },
       "ru": {
         "title": "Часть разделов закрыта",
-        "text": "Начните с того, что часть разделов закрыта: `defaultOpen` принимает карту идентификаторов разделов (заголовок в виде слага или собственный `id` раздела)."
+        "text": "Начните с того, что часть разделов закрыта: `defaultOpen` принимает карту идентификаторов разделов (заголовок в виде слага или собственный `id` раздела).\n\nРаздел текущей страницы открывается, что бы ни говорил `defaultOpen`, и собственная страница раздела, та, на которую ведёт его заголовок, считается находящейся в нём. `ownPageOpens={ false }` исключает эту страницу для каждого раздела, а карта идентификаторов (`{ 'get-started': false }`) только для названных: такой раздел открывает только страница внутри него, а на собственной странице он остаётся таким, как говорит `defaultOpen`. Это для заголовка, страница которого не о его пунктах, например главная страница сайта под названием первого раздела: меню этого сайта задаёт это для Get Started, поэтому на главной странице все разделы свёрнуты, а Components, чья собственная страница перечисляет его части, там по-прежнему открывается. Заголовок по-прежнему отмечен как текущая страница, и нажатие на него на этой странице по-прежнему сворачивает и разворачивает раздел; нажатие с другой страницы открывает его страницу и оставляет раздел как есть."
       },
       "zh": {
         "title": "部分分区收起",
-        "text": "一开始就让部分分区收起：`defaultOpen` 接受一个以分区 id 为键的映射（id 是标题的 slug 形式，或分区自己的 `id`）。"
+        "text": "一开始就让部分分区收起：`defaultOpen` 接受一个以分区 id 为键的映射（id 是标题的 slug 形式，或分区自己的 `id`）。\n\n无论 `defaultOpen` 怎么设置，当前页面所在的分区都会展开；分区自己的页面（它的标题所链接的页面）也算在这个分区里。`ownPageOpens={ false }` 对每个分区都把这个页面排除在外，而一个 id 映射（`{ 'get-started': false }`）只对列出的分区这样做：只有这样的分区里面的页面才会展开它，在它自己的页面上，分区保持 `defaultOpen` 所设的状态。它适用于标题的页面与其条目无关的情况，例如第一个分区的名称链接到网站的首页：本站的菜单为 Get Started 设置了它，所以首页上每个分区都是收起的；而 Components 自己的页面列出了它的组件，在那里它仍然展开。标题仍然标记为当前页面，在这个页面上按它仍然可以收起和展开分区；从别的页面按它，则前往它的页面，分区保持原样。"
       },
       "pt": {
         "title": "Algumas Seções Fechadas",
-        "text": "Comece com algumas seções fechadas: `defaultOpen` recebe um mapa de ids de seção (o título como slug, ou o `id` da própria seção)."
+        "text": "Comece com algumas seções fechadas: `defaultOpen` recebe um mapa de ids de seção (o título como slug, ou o `id` da própria seção).\n\nA seção da página atual abre seja o que for que `defaultOpen` diga, e a página da própria seção, aquela para a qual o título dela aponta, conta como estando dentro dela. `ownPageOpens={ false }` deixa essa página de fora para todas as seções, e um mapa de ids (`{ 'get-started': false }`) só para as indicadas: só uma página dentro de uma seção assim a abre, e na página dela mesma a seção fica como `defaultOpen` diz. É para um título cuja página não trata dos itens dele, como a página inicial de um site sob o nome da primeira seção: o menu deste site define isso para Get Started, então a página inicial mostra todas as seções fechadas, enquanto Components, cuja própria página lista as partes dele, continua abrindo ali. O título continua marcado como a página atual, e pressioná-lo ali continua fechando e abrindo a seção; pressioná-lo de outra página vai para a página dele e deixa a seção como está."
       }
     },
     "Actions": {

@@ -1,7 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
-import { sectionId, groupId, isGroup, menuGroups, menuOpenState, menuKeydown, menuFocus, menuKind, MenuKind, MenuSize } from '../../menu';
+import { sectionId, groupId, isGroup, menuGroups, menuOpenState, ownPageCounts, menuKeydown, menuFocus, menuKind, MenuKind, MenuSize } from '../../menu';
 import MenuTree, { MenuTreeBaseProps, MenuTreeItem } from './MenuTree';
 import Icon from '../Icon/Icon';
 import type { IconName } from '../../icons';
@@ -76,6 +76,14 @@ export interface MenuProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onTo
   current?: string;
   /** Navigation: which sections and nested groups start open: true (all), false (none) or a map of id → open. Defaults to all. */
   defaultOpen?: boolean | Record<string, boolean>;
+  /**
+   * Navigation: whether a section's (or nested group's) own page, the one its title links to, opens it. True (the
+   * default): it does, as a page inside it does. False, or a map of id → false for the ones it is for: only a page
+   * inside it opens it, so on its own page it stays as `defaultOpen` says; for a title whose page is not about its
+   * items, such as a site's front page under the first section's name. Its title is still marked as the current
+   * page, and a press on it there still folds and unfolds it.
+   */
+  ownPageOpens?: boolean | Record<string, boolean>;
   /** Navigation: called when a section or nested group opens or closes (e.g. to remember it). */
   onToggle?: (id: string, open: boolean) => void;
   /** Navigation: called when any link is clicked, with its href (e.g. to close a drawer). */
@@ -141,7 +149,7 @@ export type { MenuTreeItem };
 export default function Menu(props: MenuProps) {
   const kind = menuKind(props);
   if (kind === 'tree') {
-    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, onToggle: _t, onNavigate: _n, chevron: _ch, size: _sz, showMeta: _sm, ...tree } = props;
+    const { kind: _kind, sections: _s, current: _c, defaultOpen: _d, ownPageOpens: _o, onToggle: _t, onNavigate: _n, chevron: _ch, size: _sz, showMeta: _sm, ...tree } = props;
     return <MenuTree { ...(tree as MenuTreeBaseProps) } />;
   }
   const { label = kind === 'actions' ? 'Actions' : 'Pages', items: _i, activePath: _a, onClick: _o, itemRenderer: _r, maxIndentDepth: _m, ...rest } = props;
@@ -153,6 +161,7 @@ function MenuNav({
   sections = [],
   current,
   defaultOpen = true,
+  ownPageOpens = true,
   onToggle,
   onNavigate,
   chevron = 'start',
@@ -165,12 +174,12 @@ function MenuNav({
   onKeyDown,
   ...restProps
 }: MenuListProps) {
-  // The current page's section (and group) starts open, whatever defaultOpen says.
-  const [open, setOpen] = React.useState<Record<string, boolean>>(() => menuOpenState(sections, current, defaultOpen));
+  // The current page's section (and group) starts open, whatever defaultOpen says (its own page too, unless ownPageOpens says false for it).
+  const [open, setOpen] = React.useState<Record<string, boolean>>(() => menuOpenState(sections, current, defaultOpen, ownPageOpens));
 
   // Navigating into a closed section or group opens it, so the current page is always visible.
   React.useEffect(() => {
-    const closed = menuGroups(sections, current).filter(([gid, home]) => home && open[gid] === false);
+    const closed = menuGroups(sections, current, ownPageOpens).filter(([gid, home]) => home && open[gid] === false);
     if (closed.length) setOpen((was) => ({ ...was, ...Object.fromEntries(closed.map(([gid]) => [gid, true])) }));
   }, [current]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -186,7 +195,8 @@ function MenuNav({
   const titlePress = (gid: string, href: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) { navigate(href)(event); return; }
     if (current === href) { event.preventDefault(); toggle(gid); return; }
-    if (open[gid] === false) toggle(gid);
+    // Where ownPageOpens says false its own page does not open it, so going there leaves it as it is.
+    if (ownPageCounts(ownPageOpens, gid) && open[gid] === false) toggle(gid);
     navigate(href)(event);
   };
 
@@ -314,6 +324,7 @@ function MenuActions({
   onFocus,
   current: _current,
   defaultOpen: _defaultOpen,
+  ownPageOpens: _ownPageOpens,
   onToggle: _onToggle,
   onNavigate: _onNavigate,
   chevron: _chevron,

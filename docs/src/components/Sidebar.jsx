@@ -39,7 +39,9 @@ const menuSections = (framework) => navSections(framework).map((s) => ({
 }));
 
 /**
- * Every section and page, drawn by @nurvus/ui's own Menu (sections start folded but the current page's, open and
+ * Every section and page, drawn by @nurvus/ui's own Menu (sections start folded but the one the current page is inside:
+ * on the front page, which is Get Started's own page and not one of its pages, every section is folded; Components,
+ * Themes and Visualizations are open on their own pages, which list what is in them; open and
  * close, stay as the reader left them until a reload (nothing is saved
  * between visits, see index.html), and the arrow keys move through
  * them), in @nurvus/ui's own Sidebar: on a desktop it slides shut whole (the
@@ -121,6 +123,12 @@ export default function Sidebar({ current, framework, open, animate, query = '',
             // Every section starts folded but the one the page is in: the menu is seven names to choose from, not
             // a hundred rows to scroll, and the page's own place is open and in sight (useCurrentInSight).
             defaultOpen={ false }
+            // The front page is Get Started's own page (its title links to it) and is not about its seven guides, so
+            // it does not open the section: on the front page every section is folded, on a phone's drawer and a
+            // desk's sidebar alike. A guide inside it (React, Changelog) opens it as any page opens its section.
+            // Only Get Started: Components, Themes and Visualizations have own pages that list their items, and
+            // those pages open their sections as before.
+            ownPageOpens={ { 'get-started': false } }
             sections={ sections }
             current={ current }
             onNavigate={ () => { if (onNavigate) onNavigate(); } }

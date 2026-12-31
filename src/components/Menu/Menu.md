@@ -174,6 +174,8 @@ import { Layout, Menu } from '@nurvus/ui';
 
 ### Some Sections Closed
 Start with some sections closed: `defaultOpen` takes a map of section ids (the title as a slug, or the section's own `id`).
+
+The current page's section opens whatever `defaultOpen` says, and a section's own page, the one its title links to, counts as being in it. `ownPageOpens={ false }` leaves that page out, for every section, and a map of ids (`{ 'get-started': false }`) for the ones named: only a page inside such a section opens it, so on its own page it stays as `defaultOpen` says. It is for a title whose page is not about its items, such as a site's front page under the first section's name: this site's menu sets it for Get Started, so the front page shows every section folded, while Components, whose own page lists its parts, still opens there. The title is still marked as the current page, and a press on it there still folds and unfolds the section; a press on it from another page goes to its page and leaves the section as it is.
 ```jsx
 import { Layout, Menu } from '@nurvus/ui';
 

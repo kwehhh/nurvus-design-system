@@ -5,7 +5,7 @@
 // The rules that are data alone (the kind, the ids, which sections start open) are in menuState.ts, which @nurvus/native
 // copies; the keys, below, need the DOM.
 
-export { menuKind, sectionId, isGroup, groupId, holdsCurrent, menuGroups, menuOpenState, startsOpen } from './menuState';
+export { menuKind, sectionId, isGroup, groupId, holdsCurrent, menuGroups, menuOpenState, startsOpen, ownPageCounts } from './menuState';
 export type { MenuKind, MenuSize } from './menuState';
 
 /** An item of an actions menu: a command, or a choice (`checked`: a radio item). */

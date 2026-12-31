@@ -4,7 +4,7 @@ import { Pressable } from './Reach';
 import Icon, { type IconName } from './Icon';
 import { seeThrough } from './color';
 import metrics from './shared/menuMetrics.json';
-import { groupId, isGroup, menuGroups, menuKind, menuOpenState, sectionId, type MenuSize } from './shared/menuState';
+import { groupId, isGroup, menuGroups, menuKind, menuOpenState, ownPageCounts, sectionId, type MenuSize } from './shared/menuState';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme, type NurvusFonts, type NurvusTheme } from './theme';
 import { touch } from './touch';
 import { WingsBars as Wings, WINGS_MS } from './Wings';
@@ -75,6 +75,14 @@ export interface MenuProps extends Omit<ViewProps, 'children' | 'style' | 'id'> 
   current?: string;
   /** Navigation: which sections and nested groups start open: true (all), false (none) or a map of id → open. Defaults to all. */
   defaultOpen?: boolean | Record<string, boolean>;
+  /**
+   * Navigation: whether a section's (or nested group's) own page, the one its title links to, opens it. True (the
+   * default): it does, as a page inside it does. False, or a map of id → false for the ones it is for: only a page
+   * inside it opens it, so on its own page it stays as `defaultOpen` says; for a title whose page is not about its
+   * items, such as an app's first screen under the first section's name. Its title is still marked as the current
+   * page, and a press on it there still folds and unfolds it.
+   */
+  ownPageOpens?: boolean | Record<string, boolean>;
   /** Navigation: called when a section or nested group opens or closes (e.g. to remember it). */
   onToggle?: (id: string, open: boolean) => void;
   /**
@@ -199,6 +207,7 @@ interface NavContext {
   toggle: (gid: string) => void;
   current?: string;
   onNavigate?: (href: string, event: GestureResponderEvent) => void;
+  ownPageOpens: boolean | Record<string, boolean>;
   start: boolean;
   outline: boolean;
   rows: Rows;
@@ -215,6 +224,7 @@ function MenuNav({
   sections = [],
   current,
   defaultOpen = true,
+  ownPageOpens = true,
   onToggle,
   onNavigate,
   chevron = 'start',
@@ -230,11 +240,11 @@ function MenuNav({
   const fonts = useNurvusFonts();
   const still = useStill();
   // The current page's section (and group) starts open, whatever defaultOpen says.
-  const [open, setOpen] = useState<Record<string, boolean>>(() => menuOpenState(sections, current, defaultOpen));
+  const [open, setOpen] = useState<Record<string, boolean>>(() => menuOpenState(sections, current, defaultOpen, ownPageOpens));
 
   // Navigating into a closed section or group opens it, so the current page is always in sight.
   useEffect(() => {
-    const closed = menuGroups(sections, current).filter(([gid, home]) => home && open[gid] === false);
+    const closed = menuGroups(sections, current, ownPageOpens).filter(([gid, home]) => home && open[gid] === false);
     if (closed.length) setOpen((was) => ({ ...was, ...Object.fromEntries(closed.map(([gid]) => [gid, true])) }));
   }, [current]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -243,7 +253,7 @@ function MenuNav({
     setOpen((was) => ({ ...was, [gid]: next }));
     if (onToggle) onToggle(gid, next);
   };
-  const ctx: NavContext = { open, toggle, current, onNavigate, start: chevron !== 'end', outline: currentStyle === 'outline', rows: rowsOf(size), colors, fonts, still, id, metaOnHover: showMeta === 'hover' && !touch() };
+  const ctx: NavContext = { open, toggle, current, onNavigate, ownPageOpens, start: chevron !== 'end', outline: currentStyle === 'outline', rows: rowsOf(size), colors, fonts, still, id, metaOnHover: showMeta === 'hover' && !touch() };
 
   return (
     <View role="navigation" aria-label={ label } style={ [{ alignSelf: 'stretch' }, style] } { ...restProps }>
@@ -340,7 +350,7 @@ function NavGroup({ ctx, gid, title, href, items, nested }: { ctx: NavContext; g
         { href ? (
           <>
             { start ? toggleButton : null }
-            <Title ctx={ ctx } href={ href } active={ current === href } nested={ nested } expanded={ shown } onToggle={ () => toggle(gid) } padLeft={ start ? 2 : TITLE_IN }>{ title }</Title>
+            <Title ctx={ ctx } href={ href } active={ current === href } nested={ nested } expanded={ shown } ownPage={ ownPageCounts(ctx.ownPageOpens, gid) } onToggle={ () => toggle(gid) } padLeft={ start ? 2 : TITLE_IN }>{ title }</Title>
             { start ? null : toggleButton }
           </>
         ) : (
@@ -400,8 +410,8 @@ function NavLi({ ctx, item, gid, last, plain }: { ctx: NavContext; item: MenuIte
 }
 
 /** A section's or a group's title: a link (href), the toggle itself (onToggle, with the wings), or a link beside the toggle. */
-function Title({ ctx, children, href, active = false, nested, expanded, onToggle, padLeft, padRight, wings }: {
-  ctx: NavContext; children: React.ReactNode; href?: string; active?: boolean; nested: boolean; expanded?: boolean; onToggle?: () => void; padLeft: number; padRight?: number; wings?: Animated.Value;
+function Title({ ctx, children, href, active = false, nested, expanded, ownPage = true, onToggle, padLeft, padRight, wings }: {
+  ctx: NavContext; children: React.ReactNode; href?: string; active?: boolean; nested: boolean; expanded?: boolean; ownPage?: boolean; onToggle?: () => void; padLeft: number; padRight?: number; wings?: Animated.Value;
 }) {
   const { look: themeLook } = useNurvusTheme();
   const { colors, fonts, rows, onNavigate, start } = ctx;
@@ -412,7 +422,8 @@ function Title({ ctx, children, href, active = false, nested, expanded, onToggle
       onPress={ (e) => {
         // A name that is a link opens its page and its section; pressed again on that page, it folds the section.
         if (href && active && onToggle) onToggle();
-        else if (href) { if (expanded === false) onToggle?.(); onNavigate?.(href, e); }
+        // Where ownPageOpens says false its own page does not open it, so going there leaves it as it is.
+        else if (href) { if (ownPage && expanded === false) onToggle?.(); onNavigate?.(href, e); }
         else onToggle?.();
       } }
       style={ (state) => {
