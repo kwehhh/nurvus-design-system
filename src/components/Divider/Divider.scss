@@ -1,5 +1,56 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/wings.scss";
+// Sizes: from metrics.json (the one copy), through tools/build-tokens.js; the fold's time and curve from motion.json.
+@import "../../styles/metrics.scss";
+
+// A piece of rule: a hairline, or dashes 4 long and 4 apart drawn the same in every browser (a browser's own dashed
+// border is as long as it likes).
+@mixin divider-rule {
+  border-top: 1px solid var(--nv-border);
+
+  [data-variant="dashed"] > &,
+  [data-variant="dashed"]#{&},
+  &[data-variant="dashed"] { @include divider-dashes; }
+}
+@mixin divider-dashes {
+  height: 1px;
+  border-top: 0;
+  background: repeating-linear-gradient(to right, var(--nv-border) 0, var(--nv-border) #{$divider-dash}, transparent #{$divider-dash}, transparent #{$divider-dash + $divider-dash-gap});
+}
+
+// The words in a caption, medium, muted, and the rule running on after them, 12 between: a labelled Divider's own
+// row, and the line of one that folds.
+@mixin divider-labelled {
+  display: flex;
+  align-items: center;
+  gap: $divider-label-gap;
+  color: var(--nv-text-muted);
+  font-size: var(--nv-type-caption-size);
+  line-height: var(--nv-type-caption-line);
+  font-weight: 500;
+
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--nv-border);
+  }
+
+  // labelAlign="center": the rule on both sides, for a choice between two ways ("or").
+  &[data-label="center"]::before {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--nv-border);
+  }
+
+  // labelAlign="inset": the words set into the line, a short piece of rule before them.
+  &[data-label="inset"]::before {
+    content: "";
+    flex: none;
+    width: $divider-inset;
+    border-top: 1px solid var(--nv-border);
+  }
+}
 
 // A 1px hairline, with its room: a rule pressed against the sections it
 // separates is a line, not a separation.
@@ -11,31 +62,119 @@
 
   &[data-spacing="16"] { margin: $--space--16 0; }
 
-  // label: the words at the start in a caption, medium, muted, and the rule running on after them, 12 between.
+  // variant="dashed": a lighter break.
+  &[data-variant="dashed"]:not([data-label]):not([data-collapsible]) { @include divider-dashes; }
+
+  // label: the words at the start and the rule running on after them.
   &[data-label] {
-    display: flex;
-    align-items: center;
-    gap: $--space--12;
     height: auto;
     border-top: 0;
-    color: var(--nv-text-muted);
-    font-size: var(--nv-type-caption-size);
-    line-height: var(--nv-type-caption-line);
-    font-weight: 500;
+    @include divider-labelled;
+  }
 
-    &::after {
-      content: "";
-      flex: 1;
-      border-top: 1px solid var(--nv-border);
+  &[data-variant="dashed"][data-label]::before,
+  &[data-variant="dashed"][data-label]::after,
+  &[data-variant="dashed"] > .divider-line::before,
+  &[data-variant="dashed"] > .divider-line::after { @include divider-dashes; }
+
+  .divider-label { flex: none; }
+
+  // icon: before the words, 16, 8 from them (the row's 12 less 4).
+  .divider-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    margin-inline-end: calc(#{$divider-icon-gap} - #{$divider-label-gap});
+
+    > .nurvus.icon { width: $divider-icon-size; height: $divider-icon-size; }
+  }
+
+  // collapsible: the line, then the section that folds under it.
+  &[data-collapsible] {
+    height: auto;
+    border-top: 0;
+  }
+
+  .divider-line { @include divider-labelled; }
+
+  // The button: the picture, the words and the chevron, with no box of its own, so the words start on the content's
+  // line. Under the pointer its words take the text colour. On a touch screen it answers a press 44 tall, reaching into
+  // the room above and below the line.
+  .divider-toggle {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: $divider-chevron-gap;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: corner($--radius--4);
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover { color: var(--nv-text); }
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+
+    .divider-icon { margin-inline-end: calc(#{$divider-icon-gap} - #{$divider-chevron-gap}); }
+
+    @media (pointer: coarse) {
+      &::before {
+        content: "";
+        position: absolute;
+        inset: calc((var(--nv-type-caption-line) - #{$divider-finger-target}) / 2) 0;
+      }
     }
   }
 
-  // labelAlign="center": the rule on both sides, for a choice between two ways ("or").
-  &[data-label="center"]::before {
-    content: "";
-    flex: 1;
-    border-top: 1px solid var(--nv-border);
+  // The chevron: the wings (styles/wings.scss), as a Menu's section. ⌃ while the section shows, ⌄ while it is folded.
+  .divider-chevron {
+    position: relative;
+    flex: none;
+    width: $divider-chevron-box;
+    height: $divider-chevron-box;
+    @include wings-bars;
+    @include wings-open;
   }
 
-  .divider-label { flex: none; }
+  &[data-open="false"] .divider-chevron { @include wings-closed; }
+
+  // The fold, as a Menu's section (motion.json, fold.section): the row runs from its content's height to nothing, no
+  // height measured. What folds starts 12 under the line, inside what folds, so that room goes with it.
+  .divider-content {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows $motion-fold-section-duration $motion-fold-section-easing;
+  }
+
+  &[data-open="false"] > .divider-content { grid-template-rows: 0fr; }
+
+  .divider-fold {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  // Open and at rest nothing is cut: a focus ring at its edge, a strip that reaches the window's.
+  &[data-open="true"]:not([data-moving]) .divider-fold { overflow: visible; }
+
+  // Folded: out of sight and out of the tab order once it has shut.
+  &[data-open="false"] .divider-fold {
+    visibility: hidden;
+    transition: visibility 0s $motion-fold-section-duration;
+  }
+
+  .divider-inner { padding-top: $divider-content-above; }
+}
+
+// Less motion: it opens and shuts at once, and the chevron jumps.
+@media (prefers-reduced-motion: reduce) {
+  .#{$cls-prefix}.divider {
+    .divider-content,
+    &[data-open="false"] .divider-fold { transition: none; }
+
+    .divider-chevron { @include wings-still; }
+  }
 }

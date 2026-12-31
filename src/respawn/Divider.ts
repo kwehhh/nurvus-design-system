@@ -1,39 +1,139 @@
 import classNames from 'classnames';
 import CONSTANT from '../constants';
-import { spawn, ElementProps } from './spawn';
+import { spawn, ElementProps, Child } from './spawn';
 import { updatable, NurvusElement } from './update';
+import Icon from './Icon';
+import type { IconName } from '../icons';
+import { fieldId } from '../fieldId';
+import motion from '../styles/motion.json';
 import '../components/Divider/Divider.scss';
 
-export interface DividerProps extends ElementProps {
+export interface DividerProps extends Omit<ElementProps, 'children'> {
   /** Room above and below the rule: 32 between sections, 16 between groups inside one. */
   spacing?: 16 | 32;
   /** Words at the rule's start, the rule running on after them ("Thursday, December 4"); the separator's name. */
   label?: string;
-  /** Where the label sits: at the start, or centred with the rule on both sides ("or"). */
-  labelAlign?: 'start' | 'center';
+  /** Where the label sits: at the start, centred with the rule on both sides ("or"), or inset: a short piece of rule (24) before the words. */
+  labelAlign?: 'start' | 'center' | 'inset';
+  /** The rule: solid, or dashed (dashes 4 long, 4 apart) for a lighter break. */
+  variant?: 'solid' | 'dashed';
+  /** With a label, a small picture before the words: an icon's name, or your own element, 16 tall. */
+  icon?: IconName | Node;
+  /** With a label, the label is a button with a chevron that folds what the Divider holds (children) under the line. */
+  collapsible?: boolean;
+  /** With collapsible, whether the section shows, when you hold it: update({ open }) folds it in place. */
+  open?: boolean;
+  /** With collapsible, whether the section starts open when the Divider holds it itself. */
+  defaultOpen?: boolean;
+  /** With collapsible, called with the new state when the button is pressed. */
+  onToggle?: (open: boolean) => void;
+  /** With collapsible, the section that folds under the line. */
+  children?: Child;
 }
 
-/** A rule between sections, as plain DOM: the same markup as the React Divider (<hr>, or a named separator). */
+const FOLD_MS = motion.fold.section.ms;
+
+/**
+ * A rule between sections, as plain DOM: the same markup as the React Divider (<hr>, a named separator, or a line whose
+ * label is a button that folds the section under it). update({ open }) alone folds the element that is on the page,
+ * so the fold moves; any other change builds it again.
+ */
 export default function Divider(props: DividerProps = {}): NurvusElement<HTMLElement, DividerProps> {
-  return updatable(({ spacing = 32, label, labelAlign = 'start', className, ...rest }: DividerProps) => {
-    const cls = classNames(className, 'divider', CONSTANT.CLASS_PREFIX);
+  // What the Divider holds itself between builds: whether it is open, and the element whose fold can move in place.
+  let own: boolean | undefined;
+  let last: { el: HTMLElement; props: DividerProps; set: (shown: boolean) => void } | null = null;
+  return updatable((all: DividerProps) => {
+    const { spacing = 32, label, labelAlign = 'start', variant = 'solid', icon, collapsible = false, open, defaultOpen = true, onToggle, children, className, id, ...rest } = all;
+    const cls = classNames(className as string | undefined, 'divider', CONSTANT.CLASS_PREFIX);
+    const dashed = variant === 'dashed' ? 'dashed' : undefined;
+    const picture = () => (icon ? { tag: 'span', className: 'divider-icon', 'aria-hidden': 'true', children: typeof icon === 'string' ? Icon({ name: icon }) : icon } : null);
+    const align = labelAlign === 'start' ? '' : labelAlign;
+    if (label && collapsible) {
+      if (own === undefined) own = defaultOpen;
+      const shown = open ?? own;
+      // Only `open` changed: fold the element on the page.
+      if (last && last.el.isConnected) {
+        const keys = new Set([...Object.keys(last.props), ...Object.keys(all)]);
+        keys.delete('open');
+        if ([...keys].every((k) => (last!.props as Record<string, unknown>)[k] === (all as Record<string, unknown>)[k])) {
+          last.props = all;
+          last.set(shown);
+          return last.el;
+        }
+      }
+      const rootId = fieldId(id as string | undefined, 'divider');
+      const toggle = spawn<HTMLButtonElement>({
+        tag: 'button',
+        type: 'button',
+        className: 'divider-toggle',
+        id: `${rootId}-toggle`,
+        'aria-expanded': String(shown),
+        'aria-controls': `${rootId}-content`,
+        children: [picture(), { tag: 'span', className: 'divider-label', children: label }, { tag: 'span', className: 'divider-chevron', 'aria-hidden': 'true' }],
+      });
+      const el = spawn<HTMLElement>({
+        className: cls,
+        id,
+        'data-spacing': spacing,
+        'data-variant': dashed,
+        'data-collapsible': '',
+        'data-open': String(shown),
+        ...rest,
+        tag: 'div',
+        children: [
+          { className: 'divider-line', 'data-label': align, children: toggle },
+          {
+            className: 'divider-content',
+            id: `${rootId}-content`,
+            role: 'group',
+            'aria-labelledby': `${rootId}-toggle`,
+            children: { className: 'divider-fold', children: { className: 'divider-inner', children } },
+          },
+        ],
+      });
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      let now = shown;
+      const set = (next: boolean) => {
+        if (next === now) return;
+        now = next;
+        el.setAttribute('data-open', String(next));
+        toggle.setAttribute('aria-expanded', String(next));
+        // While it moves, what it holds is cut at the section's edge; open and at rest, nothing is.
+        el.setAttribute('data-moving', '');
+        clearTimeout(timer);
+        timer = setTimeout(() => el.removeAttribute('data-moving'), FOLD_MS + 50);
+      };
+      toggle.addEventListener('click', () => {
+        const next = !now;
+        const held = last && last.el === el ? last.props : all;
+        if (held.open === undefined) { own = next; set(next); }
+        held.onToggle?.(next);
+      });
+      last = { el, props: all, set };
+      return el;
+    }
+    last = null;
     if (label) {
       return spawn<HTMLElement>({
         className: cls,
+        id,
         'data-spacing': spacing,
-        'data-label': labelAlign === 'center' ? 'center' : '',
+        'data-variant': dashed,
+        'data-label': align,
         role: 'separator',
         'aria-label': label,
         ...rest,
         tag: 'div',
-        children: { tag: 'span', className: 'divider-label', 'aria-hidden': 'true', children: label },
+        children: [picture(), { tag: 'span', className: 'divider-label', 'aria-hidden': 'true', children: label }],
       });
     }
     return spawn<HTMLElement>({
       ...rest,
       tag: 'hr',
+      id,
       className: cls,
       'data-spacing': spacing,
+      'data-variant': dashed,
     });
   }, props);
 }

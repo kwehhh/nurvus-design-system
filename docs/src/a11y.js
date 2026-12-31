@@ -159,7 +159,12 @@ export const COMPONENT_A11Y = {
   },
   Divider: {
     meets: {
-      '1.3.1': 'A real <hr>: screen readers say "separator" where the sections part. With a label, a separator named by its words ("Thursday, December 4, separator"), the words drawn once and heard once.',
+      '1.3.1': 'A real <hr>: screen readers say "separator" where the sections part. With a label, a separator named by its words ("Thursday, December 4, separator"), the words drawn once and heard once. One that folds is a button and the group it names, not a separator.',
+      '2.1.1': 'One that folds: its label is a real button, one Tab stop; Enter and Space fold and open the section. Folded, nothing in the section takes a Tab.',
+      '2.3.3': 'One that folds opens and shuts at once, and its chevron jumps, when the system asks for less motion.',
+      '2.4.7': 'One that folds: the button shows the accent ring when the keyboard reaches it.',
+      '2.5.8': 'One that folds: on a touch screen the button answers a press 44 tall, though its words are 20.',
+      '4.1.2': 'One that folds: a button named by the label, expanded or collapsed (aria-expanded), that says which section it controls (aria-controls); the icon and the chevron are hidden from screen readers.',
     },
     note: 'Decorative to the eye (the border role has no contrast minimum); the headings either side carry the structure.',
   },

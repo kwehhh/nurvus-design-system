@@ -5,6 +5,8 @@ import { useStill } from './still';
 export interface CollapseProps extends Omit<ViewProps, 'children'> {
   /** Whether what it holds shows. */
   open: boolean;
+  /** The curve it moves on, a cubic-bezier's four numbers, when it is not CSS's `ease`: a Divider that folds passes the web's own (motion.json, fold.section). */
+  easing?: readonly [number, number, number, number];
   /** What opens and shuts. Put the space above it inside (its own padding), not between it and what comes before, or that space jumps in at once. */
   children?: React.ReactNode;
   /** React Native styles for the box that opens and shuts, after NURVUS's. */
@@ -28,7 +30,7 @@ const EASE = Easing.bezier(...COLLAPSE.easing);
  * reader no longer reads it. When the device asks for less motion it opens
  * and shuts at once.
  */
-export default function Collapse({ open, children, style, ...restProps }: CollapseProps) {
+export default function Collapse({ open, easing, children, style, ...restProps }: CollapseProps) {
   const still = useStill();
   // Drawn from the moment it is asked to open (set while rendering, React's way to follow a prop) until the shut has run.
   const [shown, setShown] = useState(open);
@@ -48,7 +50,7 @@ export default function Collapse({ open, children, style, ...restProps }: Collap
       return undefined;
     }
     setMoving(true);
-    const run = Animated.timing(t, { toValue: open ? 1 : 0, duration: COLLAPSE.ms, easing: EASE, useNativeDriver: false });
+    const run = Animated.timing(t, { toValue: open ? 1 : 0, duration: COLLAPSE.ms, easing: easing ? Easing.bezier(...easing) : EASE, useNativeDriver: false });
     run.start(({ finished }) => {
       if (!finished) return;
       setMoving(false);

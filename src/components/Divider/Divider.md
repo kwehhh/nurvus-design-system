@@ -61,3 +61,115 @@ import { Divider, Panel, Text } from '@nurvus/ui';
   <Text variant="body">Notifications on this device</Text>
 </Panel>
 ```
+
+### Dashed
+`variant="dashed"` is a lighter break: for a part that belongs to the thing above it and is not a section of its own, such as what a note links to, under the note. The dashes are 4 long and 4 apart, the same in every browser and on a phone. Use the solid rule between sections; two kinds of rule on one screen should mean two kinds of break.
+```jsx
+import { Divider, Text } from '@nurvus/ui';
+
+<div style={ { maxWidth: 420 } }>
+  <Text>Book the train before the 12th. Window seats.</Text>
+  <Divider spacing={ 16 } variant="dashed" />
+  <Text tone="muted">Linked from 2 notes.</Text>
+  <Divider spacing={ 16 } variant="dashed" label="Linked notes" />
+  <Text tone="muted">By the lake, Packing list.</Text>
+</div>
+```
+
+### With an Icon
+`icon` puts a small picture before the words, 16 tall and 8 from them: an icon's name, or your own element, such as an app's mark for the part of the screen that is that feature's. Screen readers skip it; the words are the name.
+```jsx
+import { Divider, Text } from '@nurvus/ui';
+
+const mark = (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+    <path d="M2 10c2-6 4-6 6 0s4 6 6 0" />
+  </svg>
+);
+
+<div style={ { maxWidth: 420 } }>
+  <Divider spacing={ 16 } label="Files" icon="file" />
+  <Text tone="muted">site-plan.pdf, 2 photos.</Text>
+  <Divider spacing={ 16 } label="Mesh" icon={ mark } />
+  <Text tone="muted">3 notes link here.</Text>
+</div>
+```
+
+### Set into the Line
+`labelAlign="inset"` sets the words into the line: a short piece of rule, 24, then the words, then the rest. It reads as a heading cut into a border, for a part of a card or a window, where words standing at the very edge would read as the next line of text.
+```jsx
+import { Divider, Panel, Text } from '@nurvus/ui';
+
+<Panel style={ { maxWidth: 420 } }>
+  <Text variant="body">Book the train before the 12th. Window seats.</Text>
+  <Divider spacing={ 16 } variant="dashed" label="Mesh" labelAlign="inset" />
+  <Text tone="muted">By the lake, Packing list.</Text>
+</Panel>
+```
+
+### A Section That Folds
+`collapsible` makes the label a button with a chevron, and what you put inside the Divider is the section under the line: a press folds it away and opens it again, in 0.3s, the chevron turning with it ([Motion](#/Foundations/Motion)). For a part of the screen a person may not want every time, that they can get back with one press. Screen readers hear a button named by the label, expanded or collapsed; folded, what it held is out of sight and out of the keyboard's reach. With less motion asked for, it opens and shuts at once. It starts open; `defaultOpen={ false }` starts it folded. Don't fold what a person must see to finish the task (an error, a required field), and don't put the only way to do something in a folded section.
+```jsx
+import { Divider, Layout, Panel, Text } from '@nurvus/ui';
+
+<Panel style={ { maxWidth: 420 } }>
+  <Text variant="body">Book the train before the 12th. Window seats.</Text>
+  <Divider spacing={ 16 } variant="dashed" label="Mesh" labelAlign="inset" icon="link" collapsible>
+    <Layout display="flex" flexDirection="column" itemSpacing={ 4 }>
+      <Text tone="muted">By the lake</Text>
+      <Text tone="muted">Packing list</Text>
+    </Layout>
+  </Divider>
+</Panel>
+```
+
+### Holding It Open Yourself
+`open` with `onToggle` when the app keeps the state, to remember it between visits or to fold several from one place. `onToggle` is called with the new state.
+```jsx
+import React from 'react';
+import { Button, Divider, Layout, Text } from '@nurvus/ui';
+
+function Example() {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div style={ { maxWidth: 420 } }>
+      <Button type="secondary" size="small" onClick={ () => setOpen(!open) }>{ open ? 'Fold Details' : 'Show Details' }</Button>
+      <Divider spacing={ 16 } label="Details" collapsible open={ open } onToggle={ setOpen }>
+        <Layout display="flex" flexDirection="column" itemSpacing={ 8 }>
+          <Text>Created December 4 by Dana Reyes.</Text>
+          <Text tone="muted">Changed 2 hours ago.</Text>
+        </Layout>
+      </Divider>
+    </div>
+  );
+}
+
+<Example />
+```
+```js respawn
+import { Button, Divider, Layout, Text } from '@nurvus/ui/respawn';
+
+let open = false;
+const set = (next) => {
+  open = next;
+  button = button.update({ children: open ? 'Fold Details' : 'Show Details' });
+  divider = divider.update({ open });
+};
+let button = Button({ type: 'secondary', size: 'small', children: 'Show Details', onClick: () => set(!open) });
+let divider = Divider({
+  spacing: 16,
+  label: 'Details',
+  collapsible: true,
+  open,
+  onToggle: set,
+  children: Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 8, children: [
+    Text({ children: 'Created December 4 by Dana Reyes.' }),
+    Text({ tone: 'muted', children: 'Changed 2 hours ago.' }),
+  ] }),
+});
+
+const box = document.createElement('div');
+box.style.maxWidth = '420px';
+box.append(button, divider);
+document.getElementById('app').append(box);
+```

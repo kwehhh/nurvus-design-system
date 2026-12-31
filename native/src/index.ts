@@ -91,7 +91,7 @@ export type { RadarChartDatum, RadarChartHighlight, RadarChartProps } from './Ra
 export { default as LanguageSwitcher } from './LanguageSwitcher';
 export type { LanguageSwitcherLanguage, LanguageSwitcherProps } from './LanguageSwitcher';
 export { default as Divider } from './Divider';
-export type { DividerProps, DividerSpacing } from './Divider';
+export type { DividerProps, DividerSpacing, DividerVariant, DividerLabelAlign } from './Divider';
 export { default as Kbd } from './Kbd';
 export type { KbdProps } from './Kbd';
 export { default as Skeleton } from './Skeleton';

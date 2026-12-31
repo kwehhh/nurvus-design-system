@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divider · collapsible · a section that folds under its heading</title>
+<link rel="stylesheet" href="/dist/nurvus.css">
+</head>
+<body>
+<div id="app" style="max-width: 420px; padding: 16px"></div>
+<script>
+  // ?react: the React Divider (the repo's own React; ?react18 React 18), else the Respawn one. ?held: the page holds
+  // `open` itself (open + onToggle); else the Divider does (defaultOpen). ?folded: it starts folded.
+  // window.toggles: every onToggle's value. window.watch(): the section's height in every frame, until stop().
+  const Q = new URLSearchParams(location.search);
+  const V = Q.has('react18') ? '-18' : '';
+  if (Q.has('react') || Q.has('react18')) document.write('<script src="/vendor/react' + V + '/react.production.min.js"><\/script><script src="/vendor/react-dom' + V + '/react-dom.production.min.js"><\/script><script>window.react = window.React; window["react-dom"] = window.ReactDOM;<\/script><script src="/dist/index.js"><\/script>');
+  else document.write('<script src="/dist/respawn.js"><\/script>');
+</script>
+<script>
+  const START = !Q.has('folded');
+  window.toggles = [];
+  const app = document.getElementById('app');
+  const props = { label: 'Mesh', labelAlign: 'inset', variant: 'dashed', icon: 'link', collapsible: true, spacing: 16 };
+  if (window.React) {
+    const h = React.createElement; const N = window.ui;
+    function Page() {
+      const [open, setOpen] = React.useState(START);
+      window.setOpen = setOpen;
+      const held = Q.has('held') ? { open, onToggle: (v) => { window.toggles.push(v); setOpen(v); } } : { defaultOpen: START, onToggle: (v) => window.toggles.push(v) };
+      return h('div', null,
+        h('button', { id: 'before' }, 'Before'),
+        h(N.Divider, { ...props, ...held }, h('p', { style: { margin: 0 } }, 'By the lake ', h('button', { id: 'inside' }, 'Open')), h('p', { style: { margin: '8px 0 0' } }, 'Packing list')),
+        h('button', { id: 'after' }, 'After'));
+    }
+    if (ReactDOM.createRoot) ReactDOM.createRoot(app).render(h(Page)); else ReactDOM.render(h(Page), app);
+  } else {
+    const r = nurvusRespawn;
+    let open = START;
+    const held = Q.has('held') ? { open, onToggle: (v) => { window.toggles.push(v); window.setOpen(v); } } : { defaultOpen: START, onToggle: (v) => window.toggles.push(v) };
+    let divider = r.Divider({ ...props, ...held, children: [
+      r.spawn({ tag: 'p', style: { margin: '0' }, children: ['By the lake ', r.spawn({ tag: 'button', id: 'inside', children: 'Open' })] }),
+      r.spawn({ tag: 'p', style: { margin: '8px 0 0' }, children: 'Packing list' }),
+    ] });
+    window.setOpen = (v) => { open = v; divider = divider.update({ open }); };
+    app.append(r.spawn({ tag: 'button', id: 'before', children: 'Before' }), divider, r.spawn({ tag: 'button', id: 'after', children: 'After' }));
+  }
+  window.watch = () => {
+    const content = document.querySelector('.divider-content');
+    const frames = []; let on = true; const t0 = performance.now();
+    const read = () => { frames.push({ t: Math.round((performance.now() - t0) * 10) / 10, h: Math.round(content.getBoundingClientRect().height * 10) / 10, after: Math.round(document.getElementById('after').getBoundingClientRect().top * 10) / 10 }); if (on) requestAnimationFrame(read); };
+    read();
+    return () => { on = false; return frames; };
+  };
+</script>
+</body>
+</html>

@@ -74,6 +74,9 @@ $motion-dropdown-hide-to-scale: 0.65;
 // wings
 $motion-wings-fold-duration: 0.3s;
 $motion-wings-fold-easing: cubic-bezier(0.645, 0.045, 0.355, 1);
+// fold
+$motion-fold-section-duration: 0.3s;
+$motion-fold-section-easing: cubic-bezier(0.2, 0, 0, 1);
 // toast
 $motion-toast-rise-duration: 0.25s;
 $motion-toast-rise-easing: cubic-bezier(0.2, 0.8, 0.2, 1);

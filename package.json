@@ -35,6 +35,7 @@
     "./metrics/checkbox.json": "./src/components/Checkbox/metrics.json",
     "./metrics/card-strip.json": "./src/components/CardStrip/metrics.json",
     "./metrics/node-map.json": "./src/components/NodeMap/metrics.json",
+    "./metrics/divider.json": "./src/components/Divider/metrics.json",
     "./motion.json": "./src/styles/motion.json",
     "./themes/*": "./dist/themes/*",
     "./package.json": "./package.json",

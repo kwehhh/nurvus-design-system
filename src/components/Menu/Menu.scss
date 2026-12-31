@@ -30,12 +30,13 @@ $menu-medium: map.get($menu-sizes, "medium");
 // A section folds in 0.3s, the time its chevron (the wings, styles/wings.scss) takes to turn, so the list and the
 // arrow finish together (at 0.2s the list stops while the arrow still turns for another 0.1s). The fold is timed to
 // the wings, not every chevron sped up to 0.2s. With reduced motion both jump (below).
-$menu-speed: 0.3s;
+// The fold's time and curve are src/styles/motion.json's (fold.section), which a Divider that folds reads too.
+$menu-speed: $motion-fold-section-duration;
 // The cascade. A section opening: its list glides open (fast away, a soft landing) while each row fades in and settles
 // $menu-rise down into place, $menu-step after the row above; the 14th row on come in together, so a long list is not
 // kept waiting. Folding, the rows all go at once, quickly: what is being put away is not shown off. The rows only fade
 // and move, so the list still takes the chevron's 0.3s. React Native: native/src/Menu.tsx holds the same numbers.
-$menu-soft: cubic-bezier(0.2, 0, 0, 1);
+$menu-soft: $motion-fold-section-easing;
 $menu-rise: 0.375rem;
 $menu-step: 25ms;
 $menu-cascade: 13; // rows that wait their turn after the first

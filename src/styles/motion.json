@@ -298,6 +298,27 @@
       ]
     }
   },
+  "fold": {
+    "about": "A section that folds under its heading (a Menu's sections, a Divider with collapsible): its height runs from its content's own to nothing and back in 0.3s, the time its chevron (the wings) takes to turn, so the two start and end together; fast away with a soft landing. Nothing fades. Folded, what it held is out of sight and out of the keyboard's and a screen reader's reach. When the device asks for less motion it opens and shuts at once.",
+    "docs": {
+      "name": "Fold",
+      "used": [
+        "Menu",
+        "Divider"
+      ],
+      "moves": "The section's height runs from its content's own to nothing and back, in the time its chevron takes to turn. Nothing fades.",
+      "reduced": "It opens and shuts at once."
+    },
+    "section": {
+      "ms": 300,
+      "easing": [
+        0.2,
+        0,
+        0,
+        1
+      ]
+    }
+  },
   "toast": {
     "about": "A toast rises from below the foot of the screen (its own height and 24px more) and fades in, in 0.25s, fast out with a gentle settle; it leaves the way it came. Placed at the top of the screen (a bar is pinned at the page's foot), it is the same move mirrored: down from above the top. The pile it sits in changes height on the same curve. When the device asks for less motion it fades in place.",
     "docs": {

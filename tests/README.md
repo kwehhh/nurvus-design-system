@@ -36,6 +36,12 @@ The measurements go in the report beside each test (`longest: frame … ms, time
 
 ## What is covered
 
+- `stress/divider-fold.spec.mjs` (page `divider-fold.html`: the Respawn Divider, with `?react` the React one, with
+  `?react18` on React 18): a Divider with `collapsible`. The section's height is read in every frame: it runs to
+  nothing and back in about 0.3 s with more than three heights between and no step over half of it; folded it is
+  hidden and its button is no Tab stop; Enter and Space work; a second press before it has shut turns it round from
+  where it is; the app's own `open` moves it the same way and calls no `onToggle`; the heading's gaps (24, 16, 8, 8,
+  16, 12) and a finger's 44. Its twin: with less motion asked for, no height between the two.
 - `stress/window-swap.spec.mjs` (pages `window-swap.html`, the Respawn Modal and Sheet, and `window-swap-react.html`,
   the React ones on the repo's React and on React 18): a window's content swapped by `contentKey`. Every frame is read:
   one dimmed page at 0.3 in all of them, no frame with no content (the panes' opacities add up to one), the box from the

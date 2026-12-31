@@ -1,11 +1,20 @@
 import React from 'react';
 import classNames from 'classnames';
 import CONSTANT from '../../constants';
+import Icon from '../Icon/Icon';
+import type { IconName } from '../../icons';
+import { useFieldId } from '../../useFieldId';
+import motion from '../../styles/motion.json';
 import './Divider.scss';
 
 export type DividerSpacing = 16 | 32;
+export type DividerVariant = 'solid' | 'dashed';
+export type DividerLabelAlign = 'start' | 'center' | 'inset';
 
-export interface DividerProps extends React.HTMLAttributes<HTMLElement> {
+/** How long a section takes to fold (motion.json, fold.section): then what it held is out of reach. */
+const DIVIDER_FOLD_MS = motion.fold.section.ms;
+
+export interface DividerProps extends Omit<React.HTMLAttributes<HTMLElement>, 'onToggle' | 'children'> {
   /** Room above and below the rule: 32 between sections (Spacing: "sections"), 16 between groups inside one. */
   spacing?: DividerSpacing;
   /**
@@ -13,8 +22,29 @@ export interface DividerProps extends React.HTMLAttributes<HTMLElement> {
    * ("Thursday, December 4"). Screen readers hear them as the separator's name.
    */
   label?: string;
-  /** Where the label sits: at the start (a group's name), or centred with the rule on both sides (a choice: "or"). */
-  labelAlign?: 'start' | 'center';
+  /**
+   * Where the label sits: at the start (a group's name), centred with the rule on both sides (a choice: "or"), or
+   * inset: set into the line, a short piece of rule (24) before the words and the rest after.
+   */
+  labelAlign?: DividerLabelAlign;
+  /** The rule: solid, or dashed (dashes 4 long, 4 apart) for a lighter break, such as an optional part of the thing above. */
+  variant?: DividerVariant;
+  /** With a label, a small picture before the words: an icon's name, or your own element (an app's mark), 16 tall. Hidden from screen readers: the words are the name. */
+  icon?: IconName | React.ReactElement;
+  /**
+   * With a label, the label is a button with a chevron that folds what the Divider holds (its children) under the line,
+   * and opens it again: a section a person can put away. Screen readers hear a button named by the label, expanded or
+   * collapsed; folded, what it held is out of the keyboard's reach.
+   */
+  collapsible?: boolean;
+  /** With collapsible, whether the section shows, when you hold it (pair with onToggle). */
+  open?: boolean;
+  /** With collapsible, whether the section starts open when the Divider holds it itself. */
+  defaultOpen?: boolean;
+  /** With collapsible, called with the new state when the button is pressed. */
+  onToggle?: (open: boolean) => void;
+  /** With collapsible, the section that folds under the line. It starts 12 under it. */
+  children?: React.ReactNode;
   /** Custom class name. */
   className?: string;
 }
@@ -24,16 +54,71 @@ export interface DividerProps extends React.HTMLAttributes<HTMLElement> {
  * whose only other separator is space, where space has not been enough. Not
  * between the rows of a list: a rule under every row turns a list into a
  * table. A real <hr>, so screen readers say "separator"; with a label, a
- * separator named by it (an <hr> can hold no words).
+ * separator named by it (an <hr> can hold no words). With collapsible, the
+ * label is a button that folds the section under the line.
  */
-export default function Divider({ spacing = 32, label, labelAlign = 'start', className, ...restProps }: DividerProps) {
+export default function Divider({
+  spacing = 32,
+  label,
+  labelAlign = 'start',
+  variant = 'solid',
+  icon,
+  collapsible = false,
+  open,
+  defaultOpen = true,
+  onToggle,
+  children,
+  className,
+  id,
+  ...restProps
+}: DividerProps) {
+  const dividerId = useFieldId(id, 'divider');
+  const [own, setOwn] = React.useState(defaultOpen);
+  const shown = open ?? own;
+  // While it folds or opens, what it holds is cut at the section's edge; open and at rest, nothing is (a focus ring, a
+  // strip that reaches the window's edge).
+  const [moving, setMoving] = React.useState(false);
+  const was = React.useRef(shown);
+  if (was.current !== shown) { was.current = shown; if (!moving) setMoving(true); }
+  React.useEffect(() => {
+    if (!moving) return undefined;
+    const timer = setTimeout(() => setMoving(false), DIVIDER_FOLD_MS + 50);
+    return () => clearTimeout(timer);
+  }, [moving, shown]);
+
   const cls = classNames(className, 'divider', CONSTANT.CLASS_PREFIX);
+  const dashed = variant === 'dashed' ? 'dashed' : undefined;
+  const picture = icon ? <span className="divider-icon" aria-hidden="true">{ typeof icon === 'string' ? <Icon name={ icon } /> : icon }</span> : null;
+  if (label && collapsible) {
+    return (
+      <div id={ id } className={ cls } data-spacing={ spacing } data-variant={ dashed } data-collapsible="" data-open={ shown } data-moving={ moving ? '' : undefined } { ...restProps }>
+        <div className="divider-line" data-label={ labelAlign === 'start' ? '' : labelAlign }>
+          <button
+            type="button"
+            className="divider-toggle"
+            id={ `${dividerId}-toggle` }
+            aria-expanded={ shown }
+            aria-controls={ `${dividerId}-content` }
+            onClick={ () => { if (open === undefined) setOwn(!shown); onToggle?.(!shown); } }
+          >
+            { picture }
+            <span className="divider-label">{ label }</span>
+            <span className="divider-chevron" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="divider-content" id={ `${dividerId}-content` } role="group" aria-labelledby={ `${dividerId}-toggle` }>
+          <div className="divider-fold"><div className="divider-inner">{ children }</div></div>
+        </div>
+      </div>
+    );
+  }
   if (label) {
     return (
-      <div className={ cls } data-spacing={ spacing } data-label={ labelAlign === 'center' ? 'center' : '' } role="separator" aria-label={ label } { ...restProps }>
+      <div id={ id } className={ cls } data-spacing={ spacing } data-variant={ dashed } data-label={ labelAlign === 'start' ? '' : labelAlign } role="separator" aria-label={ label } { ...restProps }>
+        { picture }
         <span className="divider-label" aria-hidden="true">{ label }</span>
       </div>
     );
   }
-  return <hr className={ cls } data-spacing={ spacing } { ...restProps } />;
+  return <hr id={ id } className={ cls } data-spacing={ spacing } data-variant={ dashed } { ...restProps } />;
 }
