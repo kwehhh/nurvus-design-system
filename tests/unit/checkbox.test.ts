@@ -1,6 +1,7 @@
 // Checkbox's sizes (src/components/Checkbox/metrics.json): the one copy the stylesheet and React Native both read.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import metrics from '../../src/components/Checkbox/metrics.json';
 
 const STEPS = [4, 8, 12, 16, 24, 32, 48];
@@ -44,4 +45,20 @@ test('Checkbox: on a touch screen a row with a hint is 48, and still a finger ta
   assert.ok(row >= metrics.fingerTarget);
   // Down a list (rowGap 4) the rows' words are 12 apart.
   assert.equal(2 * metrics.touchPadTwoLines + metrics.list.rowGap, 12);
+});
+
+// Round 96: one rule for every row on a touch screen: its words with 4 above and below, at least 44.
+test('Checkbox: on a touch screen a row is max(44, its words + 8), a wrapped label as a hinted row', () => {
+  const row = (words: number) => Math.max(metrics.fingerTarget, words + 2 * metrics.touchPadTwoLines);
+  const hintLine = 16;
+  assert.deepEqual([row(20), row(40), row(60)], [44, 48, 68]);
+  assert.deepEqual([row(20 + 4 + hintLine), row(40 + 4 + hintLine), row(60 + 4 + hintLine)], [48, 68, 88]);
+  const css = fs.readFileSync('src/components/Checkbox/Checkbox.scss', 'utf8');
+  const touch = css.slice(css.indexOf('@media (pointer: coarse)'));
+  assert.ok(touch.includes('min-height: $checkbox-finger-target;'));
+  assert.ok(touch.includes('padding: $checkbox-touch-pad-two-lines 0;'));
+  assert.ok(touch.includes('align-content: center;'));
+  assert.ok(!touch.includes('[data-hint]'));
+  const native = fs.readFileSync('native/src/Checkbox.tsx', 'utf8');
+  assert.ok(native.includes('minHeight: touch() ? checkboxMetrics.fingerTarget : undefined, paddingVertical: touch() ? checkboxMetrics.touchPadTwoLines : 0,'));
 });

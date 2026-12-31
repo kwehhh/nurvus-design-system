@@ -105,12 +105,12 @@
     "zh": "44，有第二行时为 48",
     "pt": "44, ou 48 com segunda linha"
   },
-  "A one-line row takes 12 above and below to be a finger’s 44. A row with a second line is 40 of words already, so it takes 4: the rows’ words are 12 apart, and each row is still more than a finger tall.": {
-    "ja": "1 行だけの行は、指の 44 になるよう上下に 12 ずつ取ります。2 行目のある行は言葉だけですでに 40 あるので、取るのは 4 です。行どうしの言葉は 12 離れ、どの行も指 1 本分より高いままです。",
-    "tr": "Tek satırlık bir satır, parmağın 44'ü olmak için üste ve alta 12 alır. İkinci satırı olan bir satır zaten 40'lık sözdür, bu yüzden 4 alır: satırların sözleri 12 aralıklıdır ve her satır yine bir parmaktan yüksektir.",
-    "ru": "Строка в одну строчку получает по 12 сверху и снизу, чтобы дать 44 для пальца. В строке со второй строчкой слова уже занимают 40, поэтому она получает по 4: слова соседних строк отстоят на 12, и каждая строка всё равно выше пальца.",
-    "zh": "单行文字的行在上下各加 12，达到手指所需的 44。带第二行文字的行，文字本身已有 40，所以只加 4：各行文字相距 12，每行仍然比一根手指高。",
-    "pt": "Uma linha de uma só linha de texto recebe 12 acima e abaixo para ter o 44 de um dedo. Uma linha com segunda linha já tem 40 de palavras, então recebe 4: as palavras das linhas ficam a 12 de distância, e cada linha continua mais alta que um dedo."
+  "Every row is its words with 4 above and below, and at least a finger’s 44: one line is centred in the 44, and two lines (a second line of text, or a name that wraps) make 48. The rows’ words are 12 apart.": {
+    "ja": "どの行も、言葉とその上下の 4 で、指の 44 以上です。1 行は 44 の中央に置かれ、2 行（2 行目のテキスト、または折り返した名前）なら 48 です。行どうしの言葉は 12 離れます。",
+    "tr": "Her satır, sözleri ile üstte ve altta 4'ten oluşur ve en az parmağın 44'ü kadardır: tek satır 44'ün ortasına yerleşir, iki satır (ikinci bir metin satırı ya da alt satıra geçen bir ad) 48 eder. Satırların sözleri 12 aralıklıdır.",
+    "ru": "Каждая строка — это её слова и по 4 сверху и снизу, и не меньше 44 для пальца: одна строчка стоит по центру в 44, а две (вторая строчка текста или имя с переносом) дают 48. Слова соседних строк отстоят на 12.",
+    "zh": "每一行都是它的文字加上上下各 4，且至少达到手指所需的 44：单行文字在 44 中居中，两行（第二行文字，或换行的名称）为 48。各行文字相距 12。",
+    "pt": "Cada linha é suas palavras com 4 acima e abaixo, e tem pelo menos o 44 de um dedo: uma linha de texto fica centralizada nos 44, e duas (uma segunda linha de texto, ou um nome que quebra) somam 48. As palavras das linhas ficam a 12 de distância."
   },
   "Rows drawn": {
     "ja": "描画される行",

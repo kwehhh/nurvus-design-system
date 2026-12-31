@@ -46,6 +46,29 @@
         "text": "Para um sim ou não que passa a valer quando o formulário é enviado (\"I agree\", \"Email me a copy\"). Para algo que passa a valer na hora, um [Switch](#/Components/Switch) é mais claro; para uma escolha entre poucas, um [ButtonGroup](#/Components/ButtonGroup) ou um [Select](#/Components/Select)."
       }
     },
+    "On a Touch Screen": {
+      "en": "On a touch screen the whole row is the target, and it is at least 44 tall. A row is its words with 4 above and below: one line (20) is centred in the 44, two lines are 48 and three are 68, whether the second line is a `hint` or a label that wraps. So a label that wraps is no taller than a row with a hint, and the rows of a list keep their words 12 apart. With a mouse the row is its words alone: 20, 40 or 60.",
+      "ja": {
+        "title": "タッチスクリーンでは",
+        "text": "タッチスクリーンでは行全体がターゲットで、高さは 44 以上です。行は、言葉とその上下の 4 です。1 行（20）は 44 の中央に置かれ、2 行なら 48、3 行なら 68 です。2 行目が `hint` でも、折り返したラベルでも同じです。そのため、折り返したラベルの行が hint のある行より高くなることはなく、リストの行どうしの言葉は 12 離れたままです。マウスでは、行は言葉だけの高さです。20、40、または 60 です。"
+      },
+      "tr": {
+        "title": "Dokunmatik Ekranda",
+        "text": "Dokunmatik ekranda satırın tamamı hedeftir ve en az 44 yüksekliğindedir. Bir satır, sözleri ile üstte ve altta 4'ten oluşur: tek satır (20) 44'ün ortasına yerleşir, iki satır 48, üç satır 68 eder; ikinci satır bir `hint` de olsa, alt satıra geçen bir etiket de olsa. Böylece alt satıra geçen bir etiket, hint'i olan bir satırdan daha yüksek olmaz ve bir listenin satırlarındaki sözler 12 aralıklı kalır. Fareyle satır yalnızca sözleri kadardır: 20, 40 veya 60."
+      },
+      "ru": {
+        "title": "На сенсорном экране",
+        "text": "На сенсорном экране целью служит вся строка, и её высота не меньше 44. Строка — это её слова и по 4 сверху и снизу: одна строчка (20) стоит по центру в 44, две строчки дают 48, три — 68, будь вторая строчка `hint` или перенесённой подписью. Поэтому подпись с переносом не выше строки с hint, а слова соседних строк списка остаются на расстоянии 12. С мышью строка — это только её слова: 20, 40 или 60."
+      },
+      "zh": {
+        "title": "在触摸屏上",
+        "text": "在触摸屏上，整行都是点按目标，高度至少为 44。一行就是它的文字加上上下各 4：单行文字（20）在 44 中居中，两行为 48，三行为 68，无论第二行是 `hint` 还是换行的标签。因此，换行的标签不会比带 hint 的行更高，列表中各行的文字仍相距 12。使用鼠标时，行的高度就是文字本身：20、40 或 60。"
+      },
+      "pt": {
+        "title": "Em uma Tela de Toque",
+        "text": "Em uma tela de toque a linha inteira é o alvo, e ela tem pelo menos 44 de altura. Uma linha é suas palavras com 4 acima e abaixo: uma linha de texto (20) fica centralizada nos 44, duas somam 48 e três, 68, seja a segunda linha um `hint` ou um rótulo que quebra. Assim, um rótulo que quebra não fica mais alto que uma linha com hint, e as linhas de uma lista mantêm suas palavras a 12 de distância. Com o mouse a linha é só suas palavras: 20, 40 ou 60."
+      }
+    },
     "See-Through": {
       "en": "`seeThrough` draws no fill in the box while it is off, so what it sits on shows through: a Panel's grey here (the boxes in the first example hold the page's colour), a coloured note in WordMe.sh. Its edge takes a tenth of the text colour, as the ground meets it directly (border-strong alone is under 3:1 on a Panel in Nether); the tick and the fill once ticked stay as they are. On a ground of your own, check the edge clears 3:1 against it. Left out, the box takes the page's colour, so it reads as a box on any ground.",
       "ja": {

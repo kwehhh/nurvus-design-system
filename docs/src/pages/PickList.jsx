@@ -98,7 +98,7 @@ const MEASURES = [
   ['Box to words', '8', 'Checkbox\u2019s own gap.'],
   ['Label to its Tag', '8', 'Checkbox\u2019s trailing: the Tag is about the row, so it sits with its name.'],
   ['A row, with a mouse', '20, or 40 with a second line', 'The label\u2019s 20 line; the second line is 16, 4 under it. Nothing is added: the whole row is the checkbox\u2019s label, so a press anywhere on it ticks.'],
-  ['A row, on a touch screen', '44, or 48 with a second line', 'A one-line row takes 12 above and below to be a finger\u2019s 44. A row with a second line is 40 of words already, so it takes 4: the rows\u2019 words are 12 apart, and each row is still more than a finger tall.'],
+  ['A row, on a touch screen', '44, or 48 with a second line', 'Every row is its words with 4 above and below, and at least a finger\u2019s 44: one line is centred in the 44, and two lines (a second line of text, or a name that wraps) make 48. The rows\u2019 words are 12 apart.'],
   ['Rows drawn', '50 at most', 'Then one line says how many there are and to search. A person with two thousand notes types a word; nobody scrolls two thousand rows.'],
   ['Rows to buttons', 'The window\u2019s own', 'In a Modal or a Sheet the buttons are its footer, which stays in view while the rows scroll.'],
 ];

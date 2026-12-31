@@ -67,6 +67,18 @@ document.getElementById('app').append(Layout({
 
 The numbers are in Checkbox's `metrics.json`: a 16 box with a 12 tick, 2 down the words' 20 line so it is centred on it; large, a 20 box with a 14 tick. Don't mix the two in one list.
 
+### On a Touch Screen
+On a touch screen the whole row is the target, and it is at least 44 tall. A row is its words with 4 above and below: one line (20) is centred in the 44, two lines are 48 and three are 68, whether the second line is a `hint` or a label that wraps. So a label that wraps is no taller than a row with a hint, and the rows of a list keep their words 12 apart. With a mouse the row is its words alone: 20, 40 or 60.
+```jsx
+import { Checkbox, Layout } from '@nurvus/ui';
+
+<Layout display="flex" flexDirection="column" itemSpacing={ 4 } style={ { maxWidth: 200 } }>
+  <Checkbox label="Rent and bills" />
+  <Checkbox label="Things to ask the landlord before we sign" />
+  <Checkbox label="Rent and bills" hint="Shared with two people" />
+</Layout>
+```
+
 ### See-Through
 `seeThrough` draws no fill in the box while it is off, so what it sits on shows through: a Panel's grey here (the boxes in the first example hold the page's colour), a coloured note in WordMe.sh. Its edge takes a tenth of the text colour, as the ground meets it directly (border-strong alone is under 3:1 on a Panel in Nether); the tick and the fill once ticked stay as they are. On a ground of your own, check the edge clears 3:1 against it. Left out, the box takes the page's colour, so it reads as a box on any ground.
 ```jsx

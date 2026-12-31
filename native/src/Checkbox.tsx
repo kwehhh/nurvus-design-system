@@ -38,7 +38,8 @@ export interface CheckboxProps extends Omit<PressableProps, 'children' | 'style'
 // apart; ticked or neither, the box fills with the accent and shows the check or the dash (12, a 3 line; 14 in a large box) in the words'
 // colour on it. Words 14/20, the hint 12/16 muted, 4 under. Hovered (a mouse): the edge goes muted. On a touch screen
 // the row is 44 tall: 12 above and below the words' line (the web's pointer: coarse; a phone always is one); with a
-// hint the words are 40 already, so it takes 4 above and below: 48 (checkboxMetrics.json, touchPadTwoLines).
+// second line (a hint, or a label that wraps) the words are 40 already: every row is its words with 4 above and below
+// and at least 44, the words and box centred together in it (checkboxMetrics.json, touchPadTwoLines, fingerTarget).
 // Sizes: shared/checkboxMetrics.json (Checkbox's metrics.json, copied).
 // (No DOM types here: on the web, react-native-web's page has matchMedia on globalThis.)
 
@@ -78,13 +79,13 @@ export default function Checkbox({ label, hint, trailing, checked, indeterminate
         if (checked === undefined) setOwn(!on);
         onChange?.(!on, e);
       } }
-      style={ [{ flexDirection: 'row', alignItems: 'flex-start', alignSelf: 'flex-start', gap: checkboxMetrics.gap, paddingVertical: touch() ? (hint ? checkboxMetrics.touchPadTwoLines : (checkboxMetrics.fingerTarget - checkboxMetrics.line) / 2) : 0, opacity: disabled ? 0.5 : 1 }, style] }
+      style={ [{ alignSelf: 'flex-start', justifyContent: 'center', minHeight: touch() ? checkboxMetrics.fingerTarget : undefined, paddingVertical: touch() ? checkboxMetrics.touchPadTwoLines : 0, opacity: disabled ? 0.5 : 1 }, style] }
       { ...restProps }
     >
       { (state) => {
         const { hovered, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
         return (
-          <>
+          <View testID="nurvus-checkbox-row" style={ { flexDirection: 'row', alignItems: 'flex-start', gap: checkboxMetrics.gap } }>
             <View
               style={ [
                 { width: box, height: box, marginTop: (checkboxMetrics.line - box) / 2, borderRadius: corner(4, themeLook), borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
@@ -105,7 +106,7 @@ export default function Checkbox({ label, hint, trailing, checked, indeterminate
               ) : plain ? <RNText style={ [words, { color: colors.text }] }>{ label }</RNText> : label }
               { hint ? <RNText style={ [typeStyle('hint', 0, fonts), { color: colors['text-muted'] }] }>{ hint }</RNText> : null }
             </View>
-          </>
+          </View>
         );
       } }
     </Pressable>
