@@ -26,8 +26,8 @@ export interface MenuItem {
   checked?: boolean;
   /** A short word or number at the row's end, muted: how many there are ("7"), a shortcut. Navigation and actions. */
   meta?: React.ReactNode;
-  /** An icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
-  icon?: IconName;
+  /** An icon at the row's start, 16 and in the muted text colour, 8 from the words: an icon's name, or your own element (an app's mark), set 16 tall with its width its own. Decorative: the words name the row. */
+  icon?: IconName | React.ReactElement;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
   /**
@@ -146,6 +146,15 @@ export type { MenuTreeItem };
  *  - kind="tree": a tree to pick a row from, like layers (the WAI-ARIA tree).
  * Up and Down move between items in all three.
  */
+// A row's icon: a named icon in the 16 square, or the app's own mark in a holder, 16 tall and as wide as its shape
+// (styles/ownMark.scss). Both hidden from screen readers: the words name the row.
+function rowIcon(icon: MenuItem['icon']): React.ReactNode {
+  if (!icon) return null;
+  return typeof icon === 'string'
+    ? <Icon name={ icon } size="1rem" className="menu-item-icon" />
+    : <span className="menu-item-icon" data-own="" aria-hidden="true">{ icon }</span>;
+}
+
 export default function Menu(props: MenuProps) {
   const kind = menuKind(props);
   if (kind === 'tree') {
@@ -284,7 +293,7 @@ function MenuNav({
     const words = item.icon || end
       ? (
         <>
-          { item.icon ? <Icon name={ item.icon } size="1rem" className="menu-item-icon" /> : null }
+          { rowIcon(item.icon) }
           <span className="menu-item-label">{ item.label }</span>
           { end ? <span className="menu-item-meta">{ item.meta }</span> : null }
         </>
@@ -372,7 +381,7 @@ function MenuActions({
                         data-icon={ item.icon ? '' : undefined }
                         onClick={ (event) => { if (!item.disabled && item.onSelect) item.onSelect(event); } }
                       >
-                        { item.icon ? <Icon name={ item.icon } size="1rem" className="menu-item-icon" /> : null }
+                        { rowIcon(item.icon) }
                         { item.checked !== undefined || item.meta !== undefined || item.icon ? <span className="menu-item-label">{ item.label }</span> : item.label }
                         { item.meta !== undefined ? <span className="menu-item-meta">{ item.meta }</span> : null }
                         { item.checked !== undefined ? <span className="menu-item-check" aria-hidden="true">{ item.checked ? <Icon name="check" size="1em" /> : null }</span> : null }

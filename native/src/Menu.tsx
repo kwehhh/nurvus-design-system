@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Platform, Text as RNText, View, type GestureResponderEvent, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import { Pressable } from './Reach';
 import Icon, { type IconName } from './Icon';
+import { ownMark } from './ownMark';
 import { seeThrough } from './color';
 import metrics from './shared/menuMetrics.json';
 import { groupId, isGroup, menuGroups, menuKind, menuOpenState, ownPageCounts, sectionId, type MenuSize } from './shared/menuState';
@@ -32,8 +33,8 @@ export interface MenuItem {
   checked?: boolean;
   /** A short word or number at the row's end, muted: how many there are ("7"), a shortcut. Navigation and actions. */
   meta?: React.ReactNode;
-  /** An icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
-  icon?: IconName;
+  /** An icon at the row's start, 16 and in the muted text colour, 8 from the words: an icon's name, or your own element (an app's mark), set 16 tall with its width its own. Decorative: the words name the row. As @nurvus/ui's: give your mark MENU_ICON_HEIGHT. */
+  icon?: IconName | React.ReactElement;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
   /** Navigation: child items, which make this item a nested group that opens and closes like a section, as deep as you like. With an `href` its label is a link too. */
@@ -458,6 +459,15 @@ function Title({ ctx, children, href, active = false, nested, expanded, ownPage 
   );
 }
 
+// A row's icon: a named icon at 16, or the app's own mark as given (16 tall, its width its own), in the row's icon
+// colour unless it has one, on the first line's middle.
+function rowIcon(icon: MenuItem['icon'], color: string, lineHeight: number): React.ReactNode {
+  if (!icon) return null;
+  return typeof icon === 'string'
+    ? <Icon name={ icon } size={ 16 } color={ color } style={ { flexShrink: 0, marginTop: (lineHeight - 16) / 2 } } />
+    : <View aria-hidden style={ { flexShrink: 0, height: 16, justifyContent: 'center', marginTop: (lineHeight - 16) / 2 } }>{ ownMark(icon, color) }</View>;
+}
+
 /** A row of navigation: a link (href) or a button (onSelect), its icon before the words. */
 function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: boolean }) {
   const { look: themeLook } = useNurvusTheme();
@@ -509,7 +519,7 @@ function NavRow({ ctx, item, plain }: { ctx: NavContext; item: MenuItem; plain: 
                 onGuide ? { top: 2, bottom: 2, left: -9, width: 2, borderRadius: corner(1, themeLook) } : { top: '50%', marginTop: -9, left: -8, width: 4, height: 18, borderRadius: 2 },
               ] } />
             ) : null }
-            { item.icon ? <Icon name={ item.icon } size={ 16 } color={ off ? colors['text-subtle'] : colors['text-muted'] } style={ { flexShrink: 0, marginTop: (rows.lineHeight - 16) / 2 } } /> : null }
+            { rowIcon(item.icon, off ? colors['text-subtle'] : colors['text-muted'], rows.lineHeight) }
             <RNText style={ [{ fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', active ? '500' : '400', fonts), color: ink }, item.icon || end ? { flex: 1, minWidth: 0 } : null] }>{ item.label }</RNText>
             { /* The count at the row's end, as an action's; with showMeta="hover" (and a pointer), only pointed at or focused. */ }
             { end ? <RNText style={ { fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', '400', fonts), color: colors['text-muted'], fontVariant: ['tabular-nums'], opacity: metaOnHover && !hovered && !keyed ? 0 : 1 } }>{ item.meta }</RNText> : null }
@@ -615,7 +625,7 @@ function ActionRow({ item, rows, colors, fonts, metaOnHover }: { item: MenuItem;
         const { hovered, pressed, focused } = state as typeof state & { hovered?: boolean; focused?: boolean };
         return (
           <>
-            { item.icon ? <Icon name={ item.icon } size={ 16 } color={ off ? colors['text-subtle'] : colors['text-muted'] } style={ { flexShrink: 0, marginTop: (rows.lineHeight - 16) / 2 } } /> : null }
+            { rowIcon(item.icon, off ? colors['text-subtle'] : colors['text-muted'], rows.lineHeight) }
             <RNText style={ [words, end || item.icon ? { flex: 1, minWidth: 0 } : null] }>{ item.label }</RNText>
             { item.meta !== undefined ? <RNText style={ { fontSize: rows.fontSize, lineHeight: rows.lineHeight, ...face('sans', '400', fonts), color: colors['text-muted'], fontVariant: ['tabular-nums'], opacity: metaOnHover && !hovered && !pressed && !focused ? 0 : 1 } }>{ item.meta }</RNText> : null }
             { choice ? (

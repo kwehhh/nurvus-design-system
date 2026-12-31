@@ -403,3 +403,61 @@ import { Layout, Menu } from '@nurvus/ui';
   />
 </Layout>
 ```
+
+### Your Own Mark on a Row
+A row's `icon` is an icon's name or your own element: an app's mark on the row that leads to the feature the mark stands for. A named icon is drawn in the 16 square. Your own mark is set 16 tall and keeps its shape, its width following from its `viewBox`, so a mark that is wider than tall stands as tall as the icons above and below it; squeezed into the square it would be drawn smaller than they are. The words still start 8 after it. Give the mark a `viewBox` and no size of its own; drawn with `currentColor` it is muted with the other icons. Screen readers skip it. The same rule holds wherever a part takes your own mark: [Divider](#/Components/Divider), [Tag](#/Components/Tag), [EmptyState](#/Components/EmptyState).
+```jsx
+import { Layout, Menu } from '@nurvus/ui';
+
+const mark = (
+  <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+    <path d="M2 10c2-7 4-7 6 0s4 7 6 0s4-7 6 0s2 4 2 0" />
+  </svg>
+);
+
+<Layout style={ { maxWidth: 260 } }>
+  <Menu
+    size="medium"
+    current="#/notes"
+    onNavigate={ (href, event) => event.preventDefault() }
+    sections={ [
+      { id: 'places', items: [
+        { label: 'Notes', href: '#/notes', icon: 'note' },
+        { label: 'Mesh', href: '#/mesh', icon: mark },
+        { label: 'Archive', href: '#/archive', icon: 'archive' },
+      ] },
+    ] }
+  />
+</Layout>
+```
+```js respawn
+import { Layout, Menu, spawn } from '@nurvus/ui/respawn';
+
+const SVG = 'http://www.w3.org/2000/svg';
+const mark = spawn({
+  tag: 'svg',
+  namespace: SVG,
+  viewBox: '0 0 24 16',
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': '1.5',
+  'stroke-linecap': 'round',
+  children: spawn({ tag: 'path', namespace: SVG, d: 'M2 10c2-7 4-7 6 0s4 7 6 0s4-7 6 0s2 4 2 0' }),
+});
+
+document.getElementById('app').append(Layout({
+  style: { maxWidth: '260px' },
+  children: Menu({
+    size: 'medium',
+    current: '#/notes',
+    onNavigate: (href, event) => event.preventDefault(),
+    sections: [
+      { id: 'places', items: [
+        { label: 'Notes', href: '#/notes', icon: 'note' },
+        { label: 'Mesh', href: '#/mesh', icon: mark },
+        { label: 'Archive', href: '#/archive', icon: 'archive' },
+      ] },
+    ],
+  }),
+}));
+```

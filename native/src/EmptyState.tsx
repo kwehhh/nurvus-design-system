@@ -1,12 +1,13 @@
 import React from 'react';
 import { Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, type ViewStyle } from 'react-native';
 import Icon from './Icon';
+import { ownMark } from './ownMark';
 import type { IconName } from './shared/icons';
 import { InheritContext, face, useNurvusFonts, useNurvusTheme } from './theme';
 
 export interface EmptyStateProps extends Omit<ViewProps, 'children'> {
-  /** An icon above the title, in a soft circle: what would be here (folder, search, chats). */
-  icon?: IconName;
+  /** An icon above the title, in a soft circle: what would be here (folder, search, chats). An icon's name, or your own element (an app's mark), set 24 tall with its width its own. As @nurvus/ui's: give your mark EMPTY_STATE_ICON_HEIGHT. */
+  icon?: IconName | React.ReactElement;
   /** What is (not) here, as a fact: "No runs yet." "No runs match." */
   title: string;
   /** Why, or what to do: one or two sentences. */
@@ -35,8 +36,8 @@ export default function EmptyState({ icon, title, children, action, level = 3, s
   return (
     <View testID="nurvus-empty-state" style={ [{ alignSelf: 'stretch', alignItems: 'center', padding: 32 }, style] } { ...restProps }>
       { icon ? (
-        <View style={ { width: 48, height: 48, marginBottom: 16, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface } }>
-          <Icon name={ icon } size={ 24 } color={ colors['text-muted'] } />
+        <View aria-hidden={ typeof icon === 'string' ? undefined : true } style={ { width: 48, height: 48, marginBottom: 16, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface } }>
+          { typeof icon === 'string' ? <Icon name={ icon } size={ 24 } color={ colors['text-muted'] } /> : ownMark(icon, colors['text-muted']) }
         </View>
       ) : null }
       <RNText accessibilityRole="header" { ...({ 'aria-level': level } as object) } style={ [face('sans', '600', fonts), { fontSize: 18, lineHeight: 24, color: colors.text, textAlign: 'center' }] }>{ title }</RNText>

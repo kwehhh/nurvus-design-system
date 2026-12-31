@@ -69,7 +69,7 @@ import { Layout, Tag, Text } from '@nurvus/ui';
 ```
 
 ### With an Icon
-`icon` puts a small picture before the words, as tall as their capitals and 4 from them: an icon's name, or your own element. Use it where a number needs its kind shown, such as how many notes a note is linked to. Screen readers skip the icon, so when the words alone would not say what the tag means, give the tag a label.
+`icon` puts a small picture before the words, as tall as their capitals and 4 from them: an icon's name, or your own element, which is set as tall as a named icon and keeps its shape (its width follows from its `viewBox`). Use it where a number needs its kind shown, such as how many notes a note is linked to. Screen readers skip the icon, so when the words alone would not say what the tag means, give the tag a label.
 ```jsx
 import { Layout, Tag } from '@nurvus/ui';
 

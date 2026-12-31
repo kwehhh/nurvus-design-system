@@ -34,6 +34,6 @@ export default function Tag(props: TagProps = {}): NurvusElement<HTMLSpanElement
     ...(size !== 'medium' ? { 'data-size': size } : null),
     ...rest,
     tag: 'span',
-    children: icon ? [spawn({ tag: 'span', className: 'tag-icon', 'aria-hidden': 'true', ...(children === undefined || children === null || children === false || children === '' ? { 'data-alone': '' } : null), children: typeof icon === 'string' ? Icon({ name: icon }) : icon }), children] : children,
+    children: icon ? [spawn({ tag: 'span', className: 'tag-icon', 'aria-hidden': 'true', ...(typeof icon === 'string' ? null : { 'data-own': '' }), ...(children === undefined || children === null || children === false || children === '' ? { 'data-alone': '' } : null), children: typeof icon === 'string' ? Icon({ name: icon }) : icon }), children] : children,
   }), props);
 }

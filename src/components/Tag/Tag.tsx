@@ -58,7 +58,7 @@ export default function Tag({
       { ...look }
       { ...restProps }
     >
-      { icon ? <span className="tag-icon" aria-hidden="true" data-alone={ children === undefined || children === null || children === false || children === '' ? '' : undefined }>{ typeof icon === 'string' ? <Icon name={ icon } /> : icon }</span> : null }
+      { icon ? <span className="tag-icon" aria-hidden="true" data-own={ typeof icon === 'string' ? undefined : '' } data-alone={ children === undefined || children === null || children === false || children === '' ? '' : undefined }>{ typeof icon === 'string' ? <Icon name={ icon } /> : icon }</span> : null }
       { children }
     </span>
   );

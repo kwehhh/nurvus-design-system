@@ -3,6 +3,7 @@ import { Text as RNText, View, type StyleProp, type TextStyle, type ViewProps, t
 import { TAG_CODE_TINT, TAG_CODE_TINTS, TAG_SOLID, TAG_SOLID_MIX, mix, seeThrough } from './color';
 import tagMetrics from './shared/tagMetrics.json';
 import { ICON_BESIDE_WORDS } from './shared/iconSize';
+import { ownMark } from './ownMark';
 import Icon from './Icon';
 import type { IconName } from './shared/icons';
 import { corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
@@ -82,7 +83,7 @@ export default function Tag({ tone = 'neutral', variant = 'default', size = 'med
     >
       { icon ? (
         <View aria-hidden style={ children === undefined || children === null ? null : { marginEnd: tagMetrics.iconGap } }>
-          { typeof icon === 'string' ? <Icon name={ icon } size={ m.fontSize * ICON_BESIDE_WORDS.box } color={ ink } /> : icon }
+          { typeof icon === 'string' ? <Icon name={ icon } size={ m.fontSize * ICON_BESIDE_WORDS.box } color={ ink } /> : ownMark(icon, ink) }
         </View>
       ) : null }
       <RNText numberOfLines={ 1 } style={ [label, face(variant === 'code' ? 'mono' : 'sans', String(m.fontWeight) as TextStyle['fontWeight'], fonts), { color: ink }] }>

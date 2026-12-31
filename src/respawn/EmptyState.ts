@@ -7,8 +7,8 @@ import { updatable, NurvusElement } from './update';
 import '../components/EmptyState/EmptyState.scss';
 
 export interface EmptyStateProps extends ElementProps {
-  /** An icon above the title, in a soft circle. */
-  icon?: IconName;
+  /** An icon above the title, in a soft circle: an icon's name, or your own element, set 24 tall with its width its own. */
+  icon?: IconName | Node;
   /** What is (not) here, as a fact. */
   title: string;
   /** Why, or what to do. */
@@ -25,7 +25,7 @@ export default function EmptyState(props: EmptyStateProps): NurvusElement<HTMLDi
     className: classNames(className, 'empty-state', CONSTANT.CLASS_PREFIX),
     ...rest,
     children: [
-      icon ? { tag: 'span', className: 'empty-state-icon', children: Icon({ name: icon, size: '1.5rem' }) } : null,
+      icon ? { tag: 'span', className: 'empty-state-icon', 'data-own': typeof icon === 'string' ? undefined : '', 'aria-hidden': typeof icon === 'string' ? undefined : 'true', children: typeof icon === 'string' ? Icon({ name: icon, size: '1.5rem' }) : icon } : null,
       { tag: `h${level}`, className: 'empty-state-title', children: title },
       children !== undefined && children !== null ? { className: 'empty-state-body', children } : null,
       action ? { className: 'empty-state-action', children: action } : null,

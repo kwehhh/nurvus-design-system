@@ -23,8 +23,8 @@ export interface MenuItem {
   checked?: boolean;
   /** A short word or number at the row's end, muted: how many there are ("7"), a shortcut. Navigation and actions. */
   meta?: Child;
-  /** An icon at the row's start, 16 and in the muted text colour, 8 from the words. Decorative: the words name the row. */
-  icon?: IconName;
+  /** An icon at the row's start, 16 and in the muted text colour, 8 from the words: an icon's name, or your own element (an app's mark), set 16 tall with its width its own. Decorative: the words name the row. */
+  icon?: IconName | Node;
   /** Draws a hairline above this item, to split a section into groups. */
   divider?: boolean;
   /** Navigation: child items, which make this item a nested group that opens and closes like a section, as deep as you like. With an `href` its label is a link too. */
@@ -129,6 +129,14 @@ export type { MenuTreeItem };
  * marks another page), actions make a menu of commands (one Tab stop, the
  * arrow keys move), kind: 'tree' makes a tree to pick a row from (layers).
  */
+// A row's icon, as React's: a named icon, or the app's own mark in a holder (styles/ownMark.scss).
+function rowIcon(icon: MenuItem['icon']): Child {
+  if (!icon) return null;
+  return typeof icon === 'string'
+    ? Icon({ name: icon, size: '1rem', className: 'menu-item-icon' })
+    : spawn({ tag: 'span', className: 'menu-item-icon', 'data-own': '', 'aria-hidden': 'true', children: icon });
+}
+
 export default function Menu(props: MenuProps = { sections: [] }): NurvusElement<HTMLElement, MenuProps> {
   const kind = menuKind(props || {});
   if (kind === 'tree') {
@@ -227,7 +235,7 @@ export default function Menu(props: MenuProps = { sections: [] }): NurvusElement
     // As React's: an icon before the words, a count (meta) after them, at the row's end.
     const words = (item: MenuItem): Child => (item.icon || item.meta !== undefined
       ? [
-        item.icon ? Icon({ name: item.icon, size: '1rem', className: 'menu-item-icon' }) : null,
+        rowIcon(item.icon),
         spawn({ tag: 'span', className: 'menu-item-label', children: item.label }),
         item.meta !== undefined ? spawn({ tag: 'span', className: 'menu-item-meta', children: item.meta }) : null,
       ]
@@ -340,7 +348,7 @@ function MenuActions(props: MenuListProps): NurvusElement<HTMLElement, MenuListP
                       'data-icon': item.icon ? '' : undefined,
                       events: { click: (event: MouseEvent) => { if (!item.disabled && item.onSelect) item.onSelect(event); } },
                       children: [
-                        item.icon ? Icon({ name: item.icon, size: '1rem', className: 'menu-item-icon' }) : null,
+                        rowIcon(item.icon),
                         item.checked !== undefined || item.meta !== undefined || item.icon ? spawn({ tag: 'span', className: 'menu-item-label', children: item.label }) : item.label,
                         item.meta !== undefined ? spawn({ tag: 'span', className: 'menu-item-meta', children: item.meta }) : null,
                         item.checked !== undefined ? spawn({ tag: 'span', className: 'menu-item-check', 'aria-hidden': 'true', children: item.checked ? Icon({ name: 'check', size: '1em' }) : null }) : null,

@@ -1,6 +1,7 @@
 @use "sass:map";
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/ownMark.scss";
 // Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
 @import "../../styles/metrics.scss";
 
@@ -107,5 +108,9 @@ $tag-solid: map.get($tag-medium, "variants", "solid");
     align-items: center;
 
     &:not([data-alone]) { margin-inline-end: $tag-icon-gap; }
+
+    // The app's own mark: as tall as a named icon beside these words (0.873em: src/iconSize.ts, ICON_BESIDE_WORDS.box),
+    // as wide as its shape (styles/ownMark.scss).
+    @include own-mark(0.873em);
   }
 }

@@ -6,8 +6,8 @@ import type { IconName } from '../../icons';
 import './EmptyState.scss';
 
 export interface EmptyStateProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
-  /** An icon above the title, in a soft circle: what would be here (folder, search, chats). */
-  icon?: IconName;
+  /** An icon above the title, in a soft circle: what would be here (folder, search, chats). An icon's name, or your own element (an app's mark), set 24 tall with its width its own. */
+  icon?: IconName | React.ReactElement;
   /** What is (not) here, as a fact: "No runs yet." "No runs match." */
   title: string;
   /** Why, or what to do: one or two sentences. */
@@ -30,7 +30,7 @@ export default function EmptyState({ icon, title, children, action, level = 3, c
   const Heading = `h${level}` as 'h2' | 'h3' | 'h4';
   return (
     <div className={ classNames(className, 'empty-state', CONSTANT.CLASS_PREFIX) } { ...restProps }>
-      { icon ? <span className="empty-state-icon"><Icon name={ icon } size="1.5rem" /></span> : null }
+      { icon ? <span className="empty-state-icon" data-own={ typeof icon === 'string' ? undefined : '' } aria-hidden={ typeof icon === 'string' ? undefined : true }>{ typeof icon === 'string' ? <Icon name={ icon } size="1.5rem" /> : icon }</span> : null }
       <Heading className="empty-state-title">{ title }</Heading>
       { children ? <div className="empty-state-body">{ children }</div> : null }
       { action ? <div className="empty-state-action">{ action }</div> : null }

@@ -1,5 +1,6 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
+@import "../../styles/ownMark.scss";
 
 // Centered, in a 32 frame. Icon → title 16 (same section), title → words 8
 // (same group), words → action 16 (same section): Spacing by relationship.
@@ -21,6 +22,9 @@
     border-radius: $--radius--full;
     background: var(--nv-surface);
     color: var(--nv-text-muted);
+
+    // The app's own mark in place of a named icon: 24 tall, as wide as its shape (styles/ownMark.scss).
+    @include own-mark(1.5rem);
   }
 
   .empty-state-title {

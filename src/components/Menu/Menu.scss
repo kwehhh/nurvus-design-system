@@ -1,6 +1,7 @@
 @use "sass:map";
 @import "../../styles/variables.scss";
 @import "../../styles/wings.scss";
+@import "../../styles/ownMark.scss";
 // Sizes: from metrics.json (the one copy), through tools/build-tokens.js.
 @import "../../styles/metrics.scss";
 
@@ -236,6 +237,9 @@ $menu-away: 0.12s;
   // (line − icon) down; one line, it is the row's middle.
   .menu-item[data-icon] { display: flex; align-items: flex-start; gap: var(--space--8); }
   .menu-item-icon { flex: none; width: 1rem; height: 1rem; margin-top: calc((#{map.get($menu-small, "line-height")} - 1rem) / 2); color: var(--nv-text-muted); }
+  // The app's own mark in place of a named icon: 16 tall, as wide as its shape (styles/ownMark.scss).
+  .menu-item-icon[data-own] { display: inline-flex; align-items: center; width: auto; }
+  .menu-item-icon { @include own-mark(1rem); }
   .menu-item-label { flex: 1 1 auto; min-width: 0; }
   .menu-item[aria-disabled="true"] .menu-item-icon,
   .menu-item:disabled .menu-item-icon { color: inherit; }
