@@ -95,9 +95,17 @@
 
   &[data-disabled] { cursor: not-allowed; opacity: $disabled-opacity; }
 
-  // On a touch screen the row is 44 tall: 12 above and below the words' 20 line, whichever the box's size.
+  // On a touch screen the row is at least 44 tall, and no taller than that takes. One line: 12 above and below the
+  // words' 20 line, whichever the box's size. With a second line (a hint) the words are 40 already, so the row takes 4
+  // above and below (metrics.json, touchPadTwoLines): 48. Padding it 12 too made every such row 64, and a list of
+  // them looked spaced for something else.
   @media (pointer: coarse) {
     padding: $--space--12 0;
     .checkbox-input { top: calc(#{$--space--12} + var(--nurvus-checkbox-drop)); }
+
+    &[data-hint] {
+      padding: $checkbox-touch-pad-two-lines 0;
+      .checkbox-input { top: calc(#{$checkbox-touch-pad-two-lines} + var(--nurvus-checkbox-drop)); }
+    }
   }
 }

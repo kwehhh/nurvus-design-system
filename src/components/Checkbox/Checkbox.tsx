@@ -58,7 +58,7 @@ export default function Checkbox({
   }, [indeterminate]);
 
   return (
-    <label className={ classNames(className, 'checkbox', CONSTANT.CLASS_PREFIX) } data-disabled={ disabled || undefined } data-see-through={ seeThrough || undefined } data-size={ size === 'large' ? 'large' : undefined }>
+    <label className={ classNames(className, 'checkbox', CONSTANT.CLASS_PREFIX) } data-disabled={ disabled || undefined } data-see-through={ seeThrough || undefined } data-size={ size === 'large' ? 'large' : undefined } data-hint={ hint ? '' : undefined }>
       <input
         ref={ input }
         type="checkbox"

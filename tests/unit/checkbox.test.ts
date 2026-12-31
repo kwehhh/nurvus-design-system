@@ -33,3 +33,15 @@ test('Checkbox: the row is the same in every size: 8 to the words, 44 to a finge
   assert.equal(pad, 12);
   assert.ok(STEPS.includes(pad));
 });
+
+// Round 91: a row with a second line is tall enough already, so it takes 4, not the one-line row's 12.
+test('Checkbox: on a touch screen a row with a hint is 48, and still a finger tall', () => {
+  assert.equal(metrics.touchPadTwoLines, 4);
+  assert.ok(STEPS.includes(metrics.touchPadTwoLines));
+  const hintLine = 16;
+  const row = metrics.line + 4 + hintLine + 2 * metrics.touchPadTwoLines;
+  assert.equal(row, 48);
+  assert.ok(row >= metrics.fingerTarget);
+  // Down a list (rowGap 4) the rows' words are 12 apart.
+  assert.equal(2 * metrics.touchPadTwoLines + metrics.list.rowGap, 12);
+});

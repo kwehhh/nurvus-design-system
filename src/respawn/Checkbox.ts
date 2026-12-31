@@ -56,6 +56,7 @@ export default function Checkbox(props: CheckboxProps): NurvusElement<HTMLLabelE
       'data-disabled': disabled || undefined,
       'data-see-through': seeThrough || undefined,
       'data-size': size === 'large' ? 'large' : undefined,
+      'data-hint': hint ? '' : undefined,
       children: [
         input,
         { tag: 'span', className: classNames('checkbox-box', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', children: [Icon({ name: 'check', className: 'checkbox-check', strokeWidth: 3 }), Icon({ name: 'remove', className: 'checkbox-dash', strokeWidth: 3 })] },
