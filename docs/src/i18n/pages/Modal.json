@@ -115,6 +115,29 @@
         "text": "Sem `title` não há cabeçalho (nem título, nem Close): o conteúdo traz o seu, como fazem a imagem, o endereço e o Close do [Painel da Conta](#/Patterns/Account%20panel). Dê um nome a ele com um `label` (ou `aria-labelledby` em palavras dentro dele) e uma saída própria, aqui um Close no rodapé; Esc e um clique na página atrás ainda o fecham."
       }
     },
+    "A Line Above the Buttons": {
+      "en": "`footerNote` is one line above the footer's buttons, under its hairline and 8 from the buttons, small and muted at the end where the action is. Use it when the button's words cannot say all the press will do: a list that both links and removes has a plain Save Changes, and the line says \"2 to link, 1 to remove\" ([Actions](#/Patterns/Actions), rule 3). It stays in view with the buttons while the rows scroll, which a line at the end of the rows does not. Give your words an `id` and the action `aria-describedby` that id, so a screen reader hears the line with the button. Pass a no-break space when there is nothing to say, so the modal keeps its height as the line comes and goes. One line: more than that belongs in what scrolls.",
+      "ja": {
+        "title": "ボタンの上の 1 行",
+        "text": "`footerNote` は、フッターのボタンの上に置く 1 行です。フッターのヘアラインの下、ボタンから 8 のところにあり、小さく控えめな色で、アクションのある終端側に寄ります。ボタンの言葉だけでは押したときに起こることを言い切れないときに使います。リンクも削除もするリストのボタンはふつうの Save Changes で、この 1 行が「2 to link, 1 to remove」と伝えます（[アクション](#/Patterns/Actions)、ルール 3）。行がスクロールしてもボタンと一緒に見えたままです。行の最後に置いた 1 行ではそうはいきません。言葉に `id` を付け、アクションにその id を `aria-describedby` で渡すと、スクリーンリーダーはボタンと一緒にこの 1 行を読み上げます。伝えることがないときはノーブレークスペースを渡してください。この 1 行が出たり消えたりしても、モーダルの高さが変わりません。1 行だけです。それより多いものは、スクロールする部分に入れます。"
+      },
+      "tr": {
+        "title": "Düğmelerin Üstünde Bir Satır",
+        "text": "`footerNote`, alt bölümün düğmelerinin üstündeki tek bir satırdır: alt bölümün ince çizgisinin altında ve düğmelerden 8 uzakta, küçük ve soluk, eylemin bulunduğu uçta. Düğmenin sözcükleri basışın yapacağı her şeyi söyleyemediğinde kullanın: hem bağlayan hem kaldıran bir listenin sade bir Save Changes düğmesi vardır ve satır \"2 to link, 1 to remove\" der ([Eylemler](#/Patterns/Actions), kural 3). Satırlar kayarken düğmelerle birlikte görünür kalır; satırların sonundaki bir satır ise kalmaz. Sözcüklerinize bir `id` verin, eyleme de o id ile `aria-describedby` verin; böylece ekran okuyucu satırı düğmeyle birlikte duyar. Söylenecek bir şey olmadığında bölünemez bir boşluk verin; böylece satır gelip giderken modal yüksekliğini korur. Tek satır: daha fazlası kaydırılan kısma aittir."
+      },
+      "ru": {
+        "title": "Строка над кнопками",
+        "text": "`footerNote` — это одна строка над кнопками футера, под его тонкой линией и в 8 от кнопок, мелкая и приглушённая, у того края, где действие. Используйте её, когда слова кнопки не могут сказать всего, что сделает нажатие: у списка, который и связывает, и убирает, обычная Save Changes, а строка говорит «2 to link, 1 to remove» ([Действия](#/Patterns/Actions), правило 3). Она остаётся на виду вместе с кнопками, пока строки прокручиваются, чего не скажешь о строке в конце списка. Дайте своим словам `id`, а действию — `aria-describedby` с этим id, чтобы программа чтения с экрана произносила строку вместе с кнопкой. Когда сказать нечего, передайте неразрывный пробел, чтобы окно сохраняло высоту, когда строка появляется и исчезает. Одна строка: всё, что больше, должно быть в прокручиваемой части."
+      },
+      "zh": {
+        "title": "按钮上方的一行",
+        "text": "`footerNote` 是页脚按钮上方的一行文字，在页脚的细线之下、距按钮 8，字小而弱化，靠在操作所在的末端。当按钮上的文字说不全这一按会做什么时使用：既关联又移除的列表用的是普通的 Save Changes，而这一行写明“2 to link, 1 to remove”（[操作](#/Patterns/Actions)，规则 3）。各行滚动时，它和按钮一起始终可见，放在各行末尾的一行文字则做不到。请给你的文字一个 `id`，并让操作用 `aria-describedby` 指向这个 id，这样屏幕阅读器会连同按钮一起读出这一行。没有可说的内容时，请传入一个不换行空格，这样这一行出现或消失时，模态框的高度保持不变。只有一行：更多的内容应放在滚动的部分里。"
+      },
+      "pt": {
+        "title": "Uma Linha Acima dos Botões",
+        "text": "`footerNote` é uma linha acima dos botões do rodapé, sob a linha fina dele e a 8 dos botões, pequena e suave, no fim, onde está a ação. Use quando as palavras do botão não conseguem dizer tudo o que o toque vai fazer: uma lista que tanto vincula quanto remove tem um Save Changes simples, e a linha diz \"2 to link, 1 to remove\" ([Ações](#/Patterns/Actions), regra 3). Ela fica à vista com os botões enquanto os itens rolam, o que uma linha no fim dos itens não faz. Dê às suas palavras um `id` e à ação um `aria-describedby` com esse id, para que um leitor de tela ouça a linha junto com o botão. Passe um espaço não separável quando não houver nada a dizer, para que o modal mantenha a altura quando a linha aparece e some. Uma linha só: mais do que isso pertence ao que rola."
+      }
+    },
     "A Long One: Its Buttons Stay": {
       "en": "`size=\"large\"` (640 wide at most), for a form. Taller than the screen, what it holds scrolls between the head and the footer; the title, its Close, Cancel and the action stay where they are.",
       "ja": {
@@ -205,6 +228,29 @@
       "pt": {
         "title": "Uma Janela, uma Coisa Nova Dentro",
         "text": "`contentKey` diz qual coisa o modal está mostrando. Mude-o enquanto o modal está aberto, junto com o novo título, conteúdo e rodapé, e o modal troca uma pela outra: o que ele continha desliza para um lado enquanto desaparece, o novo desliza vindo do outro, e a caixa vai do tamanho antigo ao novo, em 0,25s. A página escurecida atrás não muda, então nada pisca: fechar um modal para abrir outro parecido faria a página aparecer por um instante entre eles. `swapFrom=\"start\"` traz o novo conteúdo pelo outro lado, para voltar. Use-o para passar entre coisas de um mesmo tipo sem sair da janela: uma nota vinculada, os detalhes da próxima foto. Um tipo diferente de coisa (uma confirmação sobre um formulário) é um Modal próprio, e uma mudança dentro da mesma coisa (uma linha adicionada) não precisa de chave. O teclado vai para a janela e um leitor de tela ouve o novo título; Esc e Close funcionam no meio da troca. Quando se pede menos movimento, ou com `swap=\"none\"`, o novo conteúdo aparece na hora. A regra e seus números: [Movimento](#/Foundations/Motion)."
+      }
+    },
+    "No Padding of Its Own": {
+      "en": "`flush` takes the window's own padding away, so what it holds runs to its edges: a drawing board, a picture, a map. The head, what scrolls and the footer lose their sides together. Use it rather than setting the box's padding to 0 in your own CSS: what scrolls is pulled out by the window's padding, so a focus ring at its edge is drawn whole, and with the padding gone from the box alone it would be wider than the box. What you put inside brings its own room where it needs some.",
+      "ja": {
+        "title": "自身のパディングなし",
+        "text": "`flush` はウィンドウ自身のパディングをなくし、中身が端まで届くようにします。描画ボード、画像、地図などです。ヘッダー、スクロールする部分、フッターは、そろって左右の余白を失います。自分の CSS でボックスのパディングを 0 にするのではなく、これを使ってください。スクロールする部分はウィンドウのパディングの分だけ外へ引き出されていて、端にあるフォーカスリングが欠けずに描かれるようになっています。ボックスだけからパディングをなくすと、その部分がボックスより広くなってしまいます。中に入れるものは、必要なところに自分で余白を持たせます。"
+      },
+      "tr": {
+        "title": "Kendi İç Boşluğu Olmadan",
+        "text": "`flush`, pencerenin kendi iç boşluğunu kaldırır; böylece içindekiler kenarlarına kadar uzanır: bir çizim panosu, bir resim, bir harita. Baş kısmı, kaydırılan kısım ve alt bölüm yan boşluklarını birlikte kaybeder. Kutunun iç boşluğunu kendi CSS'inizde 0 yapmak yerine bunu kullanın: kaydırılan kısım pencerenin iç boşluğu kadar dışarı çekilir, böylece kenarındaki bir odak halkası bütün çizilir; iç boşluk yalnızca kutudan kaldırılırsa bu kısım kutudan geniş olurdu. İçine koyduğunuz şey, gereken yerde kendi boşluğunu getirir."
+      },
+      "ru": {
+        "title": "Без собственных отступов",
+        "text": "`flush` убирает собственный внутренний отступ окна, так что его содержимое доходит до краёв: доска для рисования, изображение, карта. Шапка, прокручиваемая часть и футер теряют боковые отступы вместе. Используйте его вместо того, чтобы задавать рамке отступ 0 в собственном CSS: прокручиваемая часть вынесена наружу на отступ окна, чтобы кольцо фокуса у её края рисовалось целиком, и, если убрать отступ только у рамки, эта часть оказалась бы шире рамки. То, что вы помещаете внутрь, само приносит отступы там, где они нужны."
+      },
+      "zh": {
+        "title": "没有自己的内边距",
+        "text": "`flush` 去掉窗口自身的内边距，让其中的内容一直延伸到边缘：画板、图片、地图。头部、滚动的部分和页脚一起失去两侧的边距。请使用它，而不要在你自己的 CSS 里把方框的内边距设为 0：滚动的部分会按窗口的内边距向外拉出，使其边缘处的焦点环能完整绘制；如果只去掉方框的内边距，这一部分就会比方框更宽。放在里面的内容在需要的地方自带留白。"
+      },
+      "pt": {
+        "title": "Sem Padding Próprio",
+        "text": "`flush` tira o padding próprio da janela, de modo que o conteúdo vai até as bordas: uma prancheta de desenho, uma imagem, um mapa. O cabeçalho, o que rola e o rodapé perdem as laterais juntos. Use-o em vez de definir o padding da caixa como 0 no seu próprio CSS: o que rola é puxado para fora pelo padding da janela, para que um anel de foco na borda seja desenhado inteiro, e, com o padding removido só da caixa, essa parte ficaria mais larga que a caixa. O que você coloca dentro traz o próprio espaço onde precisar."
       }
     }
   }

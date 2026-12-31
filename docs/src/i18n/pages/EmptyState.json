@@ -68,6 +68,29 @@
         "title": "Nada Corresponde",
         "text": ""
       }
+    },
+    "Your Own Mark": {
+      "en": "`icon` is an icon's name or your own element: an app's mark where the empty place is that feature's. A named icon is drawn 24 in the circle. Your own mark is set 24 tall and keeps its shape, its width following from its `viewBox`; give it a `viewBox` and no size of its own, and a mark up to one and a half times as wide as it is tall (36 by 24) stays inside the 48 circle. Drawn with `currentColor` it is muted as a named icon is. Screen readers skip it; the title says what is missing.",
+      "ja": {
+        "title": "独自のマーク",
+        "text": "`icon` には、アイコンの名前か独自の要素を渡せます。空の場所がある機能のものであるときに付ける、アプリのマークです。名前で指定したアイコンは、円の中に 24 で描かれます。独自のマークは高さ 24 にそろえられ、形はそのままで、幅は `viewBox` から決まります。`viewBox` を付け、サイズは指定しないでください。幅が高さの 1.5 倍まで（36 × 24）のマークは、48 の円の中に収まります。`currentColor` で描くと、名前で指定したアイコンと同じ控えめな色になります。スクリーンリーダーはこれを読み飛ばします。何がないかはタイトルが伝えます。"
+      },
+      "tr": {
+        "title": "Kendi İşaretiniz",
+        "text": "`icon`, bir simgenin adı ya da kendi öğenizdir: boş yerin bir özelliğe ait olduğu durumda bir uygulamanın işareti. Adıyla verilen bir simge dairenin içine 24 olarak çizilir. Kendi işaretiniz 24 yüksekliğe ayarlanır ve biçimini korur, genişliği `viewBox` değerinden gelir; ona bir `viewBox` verin, kendi boyutunu vermeyin; yüksekliğinin bir buçuk katına kadar geniş olan bir işaret (36'ya 24) 48'lik dairenin içinde kalır. `currentColor` ile çizildiğinde, adıyla verilen bir simge gibi soluktur. Ekran okuyucular onu atlar; neyin eksik olduğunu başlık söyler."
+      },
+      "ru": {
+        "title": "Ваш собственный знак",
+        "text": "`icon` принимает имя значка или ваш собственный элемент: знак приложения там, где пустое место относится к этой функции. Значок, заданный именем, рисуется в круге размером 24. Ваш собственный знак получает высоту 24 и сохраняет форму, его ширина следует из его `viewBox`; дайте ему `viewBox` и не задавайте собственный размер, и знак шириной до полутора своих высот (36 на 24) остаётся внутри круга 48. Нарисованный через `currentColor`, он приглушён, как и значок, заданный именем. Программы чтения с экрана его пропускают; что отсутствует, говорит заголовок."
+      },
+      "zh": {
+        "title": "你自己的标志",
+        "text": "`icon` 可以是图标的名称，也可以是你自己的元素：当这块空白属于某项功能时，放上该应用的标志。按名称给出的图标在圆圈里以 24 绘制。你自己的标志则设为高 24 并保持原有形状，宽度由它的 `viewBox` 决定；请给它一个 `viewBox`，不要给它自己的尺寸，宽度不超过高度一倍半的标志（36 × 24）会留在 48 的圆圈之内。用 `currentColor` 绘制时，它和按名称给出的图标一样是弱化的颜色。屏幕阅读器会跳过它；缺少什么由标题说明。"
+      },
+      "pt": {
+        "title": "A Sua Própria Marca",
+        "text": "`icon` é o nome de um ícone ou um elemento seu: a marca de um app onde o lugar vazio é daquele recurso. Um ícone dado pelo nome é desenhado com 24 no círculo. A sua própria marca fica com 24 de altura e mantém a forma, com a largura vindo do `viewBox` dela; dê a ela um `viewBox` e nenhum tamanho próprio, e uma marca de largura até uma vez e meia a sua altura (36 por 24) fica dentro do círculo de 48. Desenhada com `currentColor`, ela fica suave como um ícone dado pelo nome. Os leitores de tela a ignoram; o título diz o que está faltando."
+      }
     }
   }
 }

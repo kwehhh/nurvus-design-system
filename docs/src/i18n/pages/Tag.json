@@ -139,26 +139,26 @@
       }
     },
     "With an Icon": {
-      "en": "`icon` puts a small picture before the words, as tall as their capitals and 4 from them: an icon's name, or your own element. Use it where a number needs its kind shown, such as how many notes a note is linked to. Screen readers skip the icon, so when the words alone would not say what the tag means, give the tag a label.",
+      "en": "`icon` puts a small picture before the words, as tall as their capitals and 4 from them: an icon's name, or your own element, which is set as tall as a named icon and keeps its shape (its width follows from its `viewBox`). Use it where a number needs its kind shown, such as how many notes a note is linked to. Screen readers skip the icon, so when the words alone would not say what the tag means, give the tag a label.",
       "ja": {
         "title": "アイコン付き",
-        "text": "`icon` は言葉の前に小さな絵を置きます。高さは大文字と同じで、言葉から 4 離れます。アイコンの名前か、自分の要素を渡します。数字が何の数かを示したいとき、たとえばノートがいくつのノートにリンクされているかに使います。スクリーンリーダーはアイコンを読み飛ばすので、言葉だけではタグの意味が伝わらないときは、タグにラベルを付けてください。"
+        "text": "`icon` は言葉の前に小さな絵を置きます。高さは大文字と同じで、言葉から 4 離れます。アイコンの名前か、自分の要素を渡します。自分の要素は、名前で指定したアイコンと同じ高さにそろえられ、形はそのままです（幅は `viewBox` から決まります）。数字が何の数かを示したいとき、たとえばノートがいくつのノートにリンクされているかに使います。スクリーンリーダーはアイコンを読み飛ばすので、言葉だけではタグの意味が伝わらないときは、タグにラベルを付けてください。"
       },
       "tr": {
         "title": "Bir Simgeyle",
-        "text": "`icon`, sözcüklerin önüne küçük bir resim koyar; büyük harfler kadar yüksektir ve sözcüklerden 4 uzaktadır: bir simgenin adı ya da kendi öğeniz. Bir sayının neyi saydığını göstermek gerektiğinde kullanın; örneğin bir notun kaç nota bağlı olduğu. Ekran okuyucular simgeyi atlar, bu yüzden sözcükler tek başına etiketin ne demek olduğunu söylemiyorsa etikete bir ad verin."
+        "text": "`icon`, sözcüklerin önüne küçük bir resim koyar; büyük harfler kadar yüksektir ve sözcüklerden 4 uzaktadır: bir simgenin adı ya da kendi öğeniz; kendi öğeniz adıyla verilen bir simge kadar yüksek ayarlanır ve biçimini korur (genişliği `viewBox` değerinden gelir). Bir sayının neyi saydığını göstermek gerektiğinde kullanın; örneğin bir notun kaç nota bağlı olduğu. Ekran okuyucular simgeyi atlar, bu yüzden sözcükler tek başına etiketin ne demek olduğunu söylemiyorsa etikete bir ad verin."
       },
       "ru": {
         "title": "Со значком",
-        "text": "`icon` ставит перед словами маленькую картинку высотой с заглавные буквы, в 4 от слов: имя значка или ваш собственный элемент. Используйте его там, где числу нужно показать, что оно считает, например со сколькими заметками связана заметка. Программы чтения с экрана пропускают значок, поэтому, если одни слова не говорят, что означает метка, дайте метке подпись."
+        "text": "`icon` ставит перед словами маленькую картинку высотой с заглавные буквы, в 4 от слов: имя значка или ваш собственный элемент, который получает высоту значка, заданного именем, и сохраняет форму (его ширина следует из его `viewBox`). Используйте его там, где числу нужно показать, что оно считает, например со сколькими заметками связана заметка. Программы чтения с экрана пропускают значок, поэтому, если одни слова не говорят, что означает метка, дайте метке подпись."
       },
       "zh": {
         "title": "带图标",
-        "text": "`icon` 在文字前放一个小图形，与大写字母同高，距文字 4：可以是图标的名称，也可以是你自己的元素。当数字需要说明它数的是什么时使用，例如一条笔记链接了多少条笔记。屏幕阅读器会跳过图标，所以当文字本身说明不了标签的含义时，请给标签加上名称。"
+        "text": "`icon` 在文字前放一个小图形，与大写字母同高，距文字 4：可以是图标的名称，也可以是你自己的元素，它会设为与按名称给出的图标同高，并保持原有形状（宽度由它的 `viewBox` 决定）。当数字需要说明它数的是什么时使用，例如一条笔记链接了多少条笔记。屏幕阅读器会跳过图标，所以当文字本身说明不了标签的含义时，请给标签加上名称。"
       },
       "pt": {
         "title": "Com um Ícone",
-        "text": "`icon` põe uma pequena imagem antes das palavras, da altura das maiúsculas e a 4 delas: o nome de um ícone, ou o seu próprio elemento. Use onde um número precisa mostrar o que conta, como a quantas notas uma nota está ligada. Os leitores de tela ignoram o ícone; quando as palavras sozinhas não dizem o que a tag significa, dê um rótulo à tag."
+        "text": "`icon` põe uma pequena imagem antes das palavras, da altura das maiúsculas e a 4 delas: o nome de um ícone, ou o seu próprio elemento, que fica da altura de um ícone dado pelo nome e mantém a forma (a largura vem do `viewBox` dele). Use onde um número precisa mostrar o que conta, como a quantas notas uma nota está ligada. Os leitores de tela ignoram o ícone; quando as palavras sozinhas não dizem o que a tag significa, dê um rótulo à tag."
       }
     }
   }

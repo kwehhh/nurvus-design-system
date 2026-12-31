@@ -252,6 +252,29 @@
         "title": "Uma Contagem em Cada Linha",
         "text": "`meta` coloca uma palavra curta ou um número no fim de uma linha, suave, com algarismos de largura única: quantas notas um rótulo contém. Na navegação ele é desenhado como nas ações (os rótulos do WordMe.sh, cada um com a sua contagem de notas).\n\n`showMeta=\"hover\"` mostra as contagens só na linha sob o ponteiro ou com o foco do teclado, de modo que uma lista longa de rótulos fica discreta. A contagem mantém o lugar enquanto está oculta, então as palavras nunca se movem, e os leitores de tela a ouvem em todas as linhas (\"Groceries 12, link\"). Onde nada pode apontar primeiro, em uma tela sensível ao toque e em todo celular (`@nurvus/native`), as contagens sempre aparecem. `always`, o padrão, as mostra em todas as linhas."
       }
+    },
+    "Your Own Mark on a Row": {
+      "en": "A row's `icon` is an icon's name or your own element: an app's mark on the row that leads to the feature the mark stands for. A named icon is drawn in the 16 square. Your own mark is set 16 tall and keeps its shape, its width following from its `viewBox`, so a mark that is wider than tall stands as tall as the icons above and below it; squeezed into the square it would be drawn smaller than they are. The words still start 8 after it. Give the mark a `viewBox` and no size of its own; drawn with `currentColor` it is muted with the other icons. Screen readers skip it. The same rule holds wherever a part takes your own mark: [Divider](#/Components/Divider), [Tag](#/Components/Tag), [EmptyState](#/Components/EmptyState).",
+      "ja": {
+        "title": "行に独自のマークを",
+        "text": "行の `icon` には、アイコンの名前か独自の要素を渡せます。そのマークが表す機能へ進む行に付ける、アプリのマークです。名前で指定したアイコンは 16 の正方形に描かれます。独自のマークは高さ 16 にそろえられ、形はそのままで、幅は `viewBox` から決まるので、横長のマークも上下のアイコンと同じ高さで立ちます。正方形に押し込むと、アイコンより小さく描かれてしまいます。言葉は変わらずマークの 8 後ろから始まります。マークには `viewBox` を付け、サイズは指定しないでください。`currentColor` で描くと、ほかのアイコンと同じ控えめな色になります。スクリーンリーダーはこれを読み飛ばします。独自のマークを受け取る部品では、どこでも同じルールです。[Divider](#/Components/Divider)、[Tag](#/Components/Tag)、[EmptyState](#/Components/EmptyState)。"
+      },
+      "tr": {
+        "title": "Bir Satırda Kendi İşaretiniz",
+        "text": "Bir satırın `icon` değeri, bir simgenin adı ya da kendi öğenizdir: işaretin temsil ettiği özelliğe götüren satırda bir uygulamanın işareti. Adıyla verilen bir simge 16'lık karenin içine çizilir. Kendi işaretiniz 16 yüksekliğe ayarlanır ve biçimini korur, genişliği `viewBox` değerinden gelir; böylece yüksekliğinden geniş bir işaret üstündeki ve altındaki simgeler kadar yüksek durur; kareye sıkıştırılsaydı onlardan küçük çizilirdi. Sözcükler yine ondan 8 sonra başlar. İşarete bir `viewBox` verin, kendi boyutunu vermeyin; `currentColor` ile çizildiğinde öbür simgelerle birlikte soluktur. Ekran okuyucular onu atlar. Bir parçanın kendi işaretinizi aldığı her yerde aynı kural geçerlidir: [Divider](#/Components/Divider), [Tag](#/Components/Tag), [EmptyState](#/Components/EmptyState)."
+      },
+      "ru": {
+        "title": "Ваш собственный знак в строке",
+        "text": "`icon` строки принимает имя значка или ваш собственный элемент: знак приложения в строке, которая ведёт к функции, обозначенной этим знаком. Значок, заданный именем, рисуется в квадрате 16. Ваш собственный знак получает высоту 16 и сохраняет форму, его ширина следует из его `viewBox`, так что знак, который шире своей высоты, стоит такой же высоты, как значки над ним и под ним; втиснутый в квадрат, он был бы нарисован мельче их. Слова по-прежнему начинаются в 8 после него. Дайте знаку `viewBox` и не задавайте ему собственный размер; нарисованный через `currentColor`, он приглушён вместе с остальными значками. Программы чтения с экрана его пропускают. То же правило действует везде, где часть принимает ваш собственный знак: [Divider](#/Components/Divider), [Tag](#/Components/Tag), [EmptyState](#/Components/EmptyState)."
+      },
+      "zh": {
+        "title": "行上放你自己的标志",
+        "text": "行的 `icon` 可以是图标的名称，也可以是你自己的元素：在通向某项功能的行上，放代表该功能的应用标志。按名称给出的图标画在 16 的方形里。你自己的标志则设为高 16 并保持原有形状，宽度由它的 `viewBox` 决定，所以宽大于高的标志与上下各行的图标一样高；若把它挤进方形，它会画得比那些图标小。文字仍然从它之后 8 处开始。请给标志一个 `viewBox`，不要给它自己的尺寸；用 `currentColor` 绘制时，它和其他图标一样是弱化的颜色。屏幕阅读器会跳过它。凡是接受你自己标志的部件，都遵循同一条规则：[Divider](#/Components/Divider)、[Tag](#/Components/Tag)、[EmptyState](#/Components/EmptyState)。"
+      },
+      "pt": {
+        "title": "A Sua Própria Marca em uma Linha",
+        "text": "O `icon` de uma linha é o nome de um ícone ou um elemento seu: a marca de um app na linha que leva ao recurso que a marca representa. Um ícone dado pelo nome é desenhado no quadrado de 16. A sua própria marca fica com 16 de altura e mantém a forma, com a largura vindo do `viewBox` dela, então uma marca mais larga do que alta fica da altura dos ícones acima e abaixo dela; espremida no quadrado, seria desenhada menor do que eles. As palavras continuam começando 8 depois dela. Dê à marca um `viewBox` e nenhum tamanho próprio; desenhada com `currentColor`, ela fica suave como os outros ícones. Os leitores de tela a ignoram. A mesma regra vale onde quer que uma parte aceite a sua própria marca: [Divider](#/Components/Divider), [Tag](#/Components/Tag), [EmptyState](#/Components/EmptyState)."
+      }
     }
   }
 }

@@ -137,15 +137,6 @@ export type MenuListProps = Omit<MenuProps, 'items' | 'activePath' | 'onClick' |
 export type MenuTreeProps = MenuTreeBaseProps & { kind: 'tree' };
 export type { MenuTreeItem };
 
-/**
- * One component for lists of things to go to, do or pick. The items decide
- * what it is, and screen readers hear it that way:
- *  - links: site navigation (sections that open and close, nested groups as
- *    deep as you like, the current page marked), and Tab goes link by link;
- *  - actions: a menu of commands, one Tab stop, the arrow keys move;
- *  - kind="tree": a tree to pick a row from, like layers (the WAI-ARIA tree).
- * Up and Down move between items in all three.
- */
 // A row's icon: a named icon in the 16 square, or the app's own mark in a holder, 16 tall and as wide as its shape
 // (styles/ownMark.scss). Both hidden from screen readers: the words name the row.
 function rowIcon(icon: MenuItem['icon']): React.ReactNode {
@@ -155,6 +146,15 @@ function rowIcon(icon: MenuItem['icon']): React.ReactNode {
     : <span className="menu-item-icon" data-own="" aria-hidden="true">{ icon }</span>;
 }
 
+/**
+ * One component for lists of things to go to, do or pick. The items decide
+ * what it is, and screen readers hear it that way:
+ *  - links: site navigation (sections that open and close, nested groups as
+ *    deep as you like, the current page marked), and Tab goes link by link;
+ *  - actions: a menu of commands, one Tab stop, the arrow keys move;
+ *  - kind="tree": a tree to pick a row from, like layers (the WAI-ARIA tree).
+ * Up and Down move between items in all three.
+ */
 export default function Menu(props: MenuProps) {
   const kind = menuKind(props);
   if (kind === 'tree') {

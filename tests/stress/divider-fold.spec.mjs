@@ -123,16 +123,21 @@ for (const [name, url] of Object.entries(PAGES)) {
   });
 }
 
-test('the heading: 24 of rule, the icon 16 and 8 from the words, the chevron 8 after them in a 16 box, the rule running on; a finger gets 44', async ({ page }) => {
+test('the heading: 24 of rule, 8, a ghost button 32 tall over the 20 line, the icon 16 and 8 from the words, the chevron 8 after them in a 16 box, the rule running on; a finger gets 44', async ({ page }) => {
   await page.goto('/pages/divider-fold.html?');
   const m = await page.evaluate(() => {
     const box = (sel) => document.querySelector(sel).getBoundingClientRect();
     const line = box('.divider-line'); const btn = box('.divider-toggle'); const icon = box('.divider-icon'); const label = box('.divider-label'); const chev = box('.divider-chevron');
     const reach = getComputedStyle(document.querySelector('.divider-toggle'), '::before');
-    return { inset: btn.left - line.left - 12, icon: icon.width, iconGap: label.left - icon.right, chevronGap: chev.left - label.right, chevron: chev.width, lineHeight: line.height, above: box('.divider-inner').top - line.bottom, innerPad: parseFloat(getComputedStyle(document.querySelector('.divider-inner')).paddingTop), coarse: matchMedia('(pointer: coarse)').matches, reach: reach.content !== 'none' ? parseFloat(reach.height) : 0 };
+    return { inset: btn.left - line.left - 8, button: btn.height, side: icon.left - btn.left, icon: icon.width, iconGap: label.left - icon.right, chevronGap: chev.left - label.right, chevron: chev.width, lineHeight: line.height, above: box('.divider-inner').top - line.bottom, innerPad: parseFloat(getComputedStyle(document.querySelector('.divider-inner')).paddingTop), coarse: matchMedia('(pointer: coarse)').matches, reach: reach.content !== 'none' ? parseFloat(reach.height) : 0 };
   });
   say('heading', m);
+  // Round 91: the button is a small ghost Button's box (32 tall, 12 at its sides) drawn over the line's 20; the rule
+  // stops 8 from the box.
   expect(m.inset).toBeCloseTo(24, 0);
+  expect(m.button).toBeCloseTo(32, 0);
+  expect(m.side).toBeCloseTo(12, 0);
+  expect(m.lineHeight).toBeCloseTo(20, 0);
   expect(m.icon).toBeCloseTo(16, 0);
   expect(m.iconGap).toBeCloseTo(8, 0);
   expect(m.chevronGap).toBeCloseTo(8, 0);

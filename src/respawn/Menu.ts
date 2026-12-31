@@ -122,13 +122,6 @@ export interface MenuListProps extends MenuBaseProps {
 export type MenuTreeProps = MenuTreeBaseProps & { kind: 'tree' };
 export type { MenuTreeItem };
 
-/**
- * One component for lists of things to go to, do or pick, the same markup as
- * the React Menu. The items decide what it is, and screen readers hear it so:
- * links make navigation (sections open and close in place; update({ current })
- * marks another page), actions make a menu of commands (one Tab stop, the
- * arrow keys move), kind: 'tree' makes a tree to pick a row from (layers).
- */
 // A row's icon, as React's: a named icon, or the app's own mark in a holder (styles/ownMark.scss).
 function rowIcon(icon: MenuItem['icon']): Child {
   if (!icon) return null;
@@ -137,6 +130,13 @@ function rowIcon(icon: MenuItem['icon']): Child {
     : spawn({ tag: 'span', className: 'menu-item-icon', 'data-own': '', 'aria-hidden': 'true', children: icon });
 }
 
+/**
+ * One component for lists of things to go to, do or pick, the same markup as
+ * the React Menu. The items decide what it is, and screen readers hear it so:
+ * links make navigation (sections open and close in place; update({ current })
+ * marks another page), actions make a menu of commands (one Tab stop, the
+ * arrow keys move), kind: 'tree' makes a tree to pick a row from (layers).
+ */
 export default function Menu(props: MenuProps = { sections: [] }): NurvusElement<HTMLElement, MenuProps> {
   const kind = menuKind(props || {});
   if (kind === 'tree') {
