@@ -1,5 +1,7 @@
 ### Title and Caption
 Give it a `title`, a `caption` footer, or both.
+
+**Its title is a window's.** Title level 3: 18 on a 24 line, semibold, as a [Modal](#/Components/Modal)'s and a [Sheet](#/Components/Sheet)'s, so a card and the window opened from it name themselves at one size; the title role's 22 is for a page's sections. Under it is 8, then what the card holds: it has no Close beside it, so it keeps a title's 8 where a window's head has 16. In `metrics.json`: `titleSize`, `titleLine`, `titleBelow`.
 ```jsx
 import { Panel, Tag, Text } from '@nurvus/ui';
 
@@ -35,7 +37,7 @@ import { Button, Panel, SegmentedControl, Text } from '@nurvus/ui';
 ```
 
 ### A Smaller Title
-`titleSize="small"` sets the title at 16 on 24, the body's size at the title's weight, where the title role is 22. Use it for a card among many on a dense page (a dashboard's tiles), where a row of 22s shouts over the numbers they name. The subtitle keeps its caption type.
+`titleSize="small"` sets the title at 16 on 24, the body's size at the title's weight, where a Panel's title is 18. Use it for a card among many on a dense page (a dashboard's tiles), where a row of 18s shouts over the numbers they name. The subtitle keeps its caption type.
 ```jsx
 import { Layout, Panel, Text } from '@nurvus/ui';
 

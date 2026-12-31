@@ -354,12 +354,12 @@
     "zh": "标题的那一行，18 字号配 24 行高，semibold（<1>.sheet-head</1>）；旁边的 Close 保持它的 40 方块，方块向行的上方伸出 8、向下方伸出 8。",
     "pt": "A linha do título, 18 em 24, semibold (<1>.sheet-head</1>); o Close ao lado mantém seu quadrado de 40, que avança 8 acima da linha e 8 abaixo dela."
   },
-  "<1>.sheet-head</1>'s margin under it.": {
-    "ja": "<1>.sheet-head</1> の下のマージンです。",
-    "tr": "<1>.sheet-head</1> öğesinin altındaki dış boşluğu.",
-    "ru": "Внешний отступ под <1>.sheet-head</1>.",
-    "zh": "<1>.sheet-head</1> 下方的外边距。",
-    "pt": "A margem abaixo de <1>.sheet-head</1>."
+  "<1>.sheet-head</1>'s margin under it: 16, as under a Modal's head.": {
+    "ja": "<1>.sheet-head</1> の下のマージンです。16 で、Modal のヘッダーの下と同じです。",
+    "tr": "<1>.sheet-head</1> öğesinin altındaki dış boşluğu: 16, bir Modal'ın baş kısmının altındaki gibi.",
+    "ru": "Внешний отступ под <1>.sheet-head</1>: 16, как под шапкой Modal.",
+    "zh": "<1>.sheet-head</1> 下方的外边距：16，与 Modal 头部下方相同。",
+    "pt": "A margem abaixo de <1>.sheet-head</1>: 16, como sob o cabeçalho de um Modal."
   },
   "Text caption (14 on 20) in text-muted; at this width, <1/> lines.": {
     "ja": "Text の caption（20 の行に 14 の文字）で、text-muted です。この幅では <1/> 行になります。",

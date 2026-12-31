@@ -18,7 +18,7 @@ export interface PanelProps extends Omit<React.HTMLAttributes<HTMLElement>, 'tit
   actions?: React.ReactNode;
   /** The title's heading level, so the page's headings go in order (an h2 page section, an h4 inside one): 3 if you leave it out. */
   titleLevel?: PanelTitleLevel;
-  /** The title's size: medium (the title role, 22; the default) or small (16 on 24, the body's size at the title's weight), for a card among many on a dense page, where a row of 22s shouts. */
+  /** The title's size: medium (18 on 24, a window's title; the default) or small (16 on 24, the body's size at the title's weight), for a card among many on a dense page, where a row of 18s shouts. */
   titleSize?: PanelTitleSize;
   /** Footer line under a hairline, in caption type. */
   caption?: React.ReactNode;

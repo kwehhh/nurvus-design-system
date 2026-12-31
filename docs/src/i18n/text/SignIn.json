@@ -245,12 +245,12 @@
     "zh": "<1>卡片：</1>最宽 440；内边距 24，手机上为 8；圆角 12，1px 边线，表面色。圆角和边线与 Panel 相同。WordMe.sh 自己的卡片内边距为 28、圆角为 20；NURVUS 保持自己的 24 和 12，手机上为 8（间距 › 在手机上）。",
     "pt": "<1>O cartão:</1> 440 de largura no máximo; 24 por dentro, 8 no telefone; cantos de 12, borda de 1px, a cor de superfície. Os cantos e a borda de um Panel. O cartão do próprio WordMe.sh tem 28 por dentro e cantos de 20; o NURVUS mantém seus 24 e 12, e os 8 do telefone (Espaçamento › No Telefone)."
   },
-  "<1>The title:</1> The title type role (22 on a 28 line, 600) as the h1; the line under it 16 muted, 4 below. The page’s one heading, the size of a panel’s title. WordMe.sh’s is 28, 800.": {
-    "ja": "<1>タイトル：</1>title のタイプロール（22、行の高さ 28、太さ 600）を h1 として使います。その下の行は 16 の muted で、4 下に置きます。ページでただ 1 つの見出しで、パネルのタイトルと同じサイズです。WordMe.sh では 28、800 です。",
-    "tr": "<1>Başlık:</1> h1 olarak title yazı rolü (28'lik satırda 22, 600); altındaki satır 16, muted, 4 aşağıda. Sayfanın tek başlığı, bir panel başlığının boyutunda. WordMe.sh'inki 28, 800'dür.",
-    "ru": "<1>Заголовок:</1> Типографская роль title (22 при строке 28, 600) в качестве h1; строка под ним — 16, muted, на 4 ниже. Единственный заголовок страницы, размером с заголовок панели. У WordMe.sh он 28, 800.",
-    "zh": "<1>标题：</1>以 title 文字角色（字号 22、行高 28、字重 600）作为 h1；其下的一行为 16、muted，位于下方 4 处。这是页面唯一的标题，大小与面板标题相同。WordMe.sh 的是 28、800。",
-    "pt": "<1>O título:</1> O papel tipográfico title (22 em linha de 28, 600) como o h1; a linha abaixo dele em 16 muted, 4 abaixo. O único título da página, do tamanho do título de um painel. O do WordMe.sh é 28, 800."
+  "<1>The title:</1> The title type role (22 on a 28 line, 600) as the h1; the line under it 16 muted, 4 below. The page’s one heading, a section heading’s size. WordMe.sh’s is 28, 800.": {
+    "ja": "<1>タイトル：</1>title のタイプロール（22、行の高さ 28、太さ 600）を h1 として使います。その下の行は 16 の muted で、4 下に置きます。ページでただ 1 つの見出しで、セクションの見出しと同じサイズです。WordMe.sh では 28、800 です。",
+    "tr": "<1>Başlık:</1> h1 olarak title yazı rolü (28'lik satırda 22, 600); altındaki satır 16, muted, 4 aşağıda. Sayfanın tek başlığı, bir bölüm başlığının boyutunda. WordMe.sh'inki 28, 800'dür.",
+    "ru": "<1>Заголовок:</1> Типографская роль title (22 при строке 28, 600) в качестве h1; строка под ним — 16, muted, на 4 ниже. Единственный заголовок страницы, размером с заголовок раздела. У WordMe.sh он 28, 800.",
+    "zh": "<1>标题：</1>以 title 文字角色（字号 22、行高 28、字重 600）作为 h1；其下的一行为 16、muted，位于下方 4 处。这是页面唯一的标题，大小与章节标题相同。WordMe.sh 的是 28、800。",
+    "pt": "<1>O título:</1> O papel tipográfico title (22 em linha de 28, 600) como o h1; a linha abaixo dele em 16 muted, 4 abaixo. O único título da página, do tamanho de um título de seção. O do WordMe.sh é 28, 800."
   },
   "<1>The alerts:</1> Callouts at their one size, 14 on a 22 line, 8 apart; 24 under the title’s line, 16 above Email (16 and 8 on a phone). One size for all three, so none reads louder by its type.": {
     "ja": "<1>アラート：</1>Callout をその唯一のサイズで使います。14、行の高さ 22、間隔 8。タイトルの下の行から 24 下、Email の 16 上（スマートフォンでは 16 と 8）。3 つとも同じサイズなので、文字の大きさでどれかが目立つことはありません。",
@@ -539,12 +539,12 @@
     "zh": "<1>顶部一行：</1>高 44，分三列（44、其余、44）；Back 是只有图标的 ghost Button（40 见方，chevron-left），向左拉 12，让图标的框从页面边缘开始；标志居中。右侧空出的 44 与 Back 平衡，所以标志保持在中间。",
     "pt": "<1>A linha do topo:</1> 44 de altura, em três colunas (44, o resto, 44); Back é um Button ghost só com ícone (quadrado de 40, chevron-left), puxado 12 para a esquerda para que a caixa do ícone comece na borda da página; o logotipo centralizado. Os 44 vazios à direita equilibram Back, então o logotipo fica no meio."
   },
-  "<1>The title:</1> The title type role (22 on a 28 line, 600), centred; 24 above and below. The page’s one heading, at a panel title’s size, as the card has it.": {
-    "ja": "<1>タイトル：</1>title のタイプロール（22、行の高さ 28、太さ 600）、中央揃え、上下に 24。ページでただ 1 つの見出しで、カードと同じくパネルのタイトルのサイズです。",
-    "tr": "<1>Başlık:</1> title yazı rolü (28'lik satırda 22, 600), ortalı; üstünde ve altında 24. Sayfanın tek başlığı, kartta olduğu gibi bir panel başlığının boyutunda.",
-    "ru": "<1>Заголовок:</1> Типографская роль title (22 при строке 28, 600), по центру; 24 сверху и снизу. Единственный заголовок страницы, размером с заголовок панели, как и в карточке.",
-    "zh": "<1>标题：</1>title 文字角色（字号 22、行高 28、字重 600），居中；上下各 24。这是页面唯一的标题，和卡片里一样采用面板标题的大小。",
-    "pt": "<1>O título:</1> O papel tipográfico title (22 em linha de 28, 600), centralizado; 24 acima e abaixo. O único título da página, do tamanho do título de um painel, como no cartão."
+  "<1>The title:</1> The title type role (22 on a 28 line, 600), centred; 24 above and below. The page’s one heading, at a section heading’s size, as the card has it.": {
+    "ja": "<1>タイトル：</1>title のタイプロール（22、行の高さ 28、太さ 600）、中央揃え、上下に 24。ページでただ 1 つの見出しで、カードと同じくセクションの見出しのサイズです。",
+    "tr": "<1>Başlık:</1> title yazı rolü (28'lik satırda 22, 600), ortalı; üstünde ve altında 24. Sayfanın tek başlığı, kartta olduğu gibi bir bölüm başlığının boyutunda.",
+    "ru": "<1>Заголовок:</1> Типографская роль title (22 при строке 28, 600), по центру; 24 сверху и снизу. Единственный заголовок страницы, размером с заголовок раздела, как и в карточке.",
+    "zh": "<1>标题：</1>title 文字角色（字号 22、行高 28、字重 600），居中；上下各 24。这是页面唯一的标题，和卡片里一样采用章节标题的大小。",
+    "pt": "<1>O título:</1> O papel tipográfico title (22 em linha de 28, 600), centralizado; 24 acima e abaixo. O único título da página, do tamanho de um título de seção, como no cartão."
   },
   "<1>The fields:</1> TextField large (48), 16 apart, 8 on a phone; Did You Mean, the code’s line and the error in the same gap. One rhythm for everything about the address.": {
     "ja": "<1>フィールド：</1>TextField large（48）、間隔 16、スマートフォンでは 8。Did You Mean、コードの案内の行、エラーも同じ間隔です。アドレスに関するものすべてを 1 つのリズムにします。",

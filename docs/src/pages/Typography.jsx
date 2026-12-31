@@ -11,7 +11,7 @@ import TypographyInPractice from './TypographyInPractice';
 const ROLES = ['display', 'title', 'body', 'caption', 'mono'];
 const USE = {
   display: 'The one big headline on a page.',
-  title: 'Section headings and panel titles.',
+  title: 'Section headings.',
   body: 'Running text: paragraphs, descriptions.',
   caption: 'Labels, captions, table cells, notes.',
   mono: 'Values: hex codes, tokens, numbers, code.',
@@ -279,10 +279,11 @@ export default function Typography() {
       <ul className="gd-list">
         <li><T><strong>A card&apos;s title</strong> (a note, a run, a photo&apos;s name on its card): the body role at semibold,
           16px on a 24px line, <code>{ '<Text variant="body" weight="semibold">' }</code>. The title role (22px) is for
-          panels and sections; on a card it shouts over the words under it.</T></li>
-        <li><T><strong>A window&apos;s title</strong> (a Modal&apos;s, a Sheet&apos;s): Title level 3, 18px on a 24px line, semibold. It
+          a page&apos;s sections; on a card it shouts over the words under it.</T></li>
+        <li><T><strong>A window&apos;s title, and a Panel&apos;s</strong> (a Modal&apos;s, a Sheet&apos;s, a Panel&apos;s): Title level 3, 18px on a 24px line, semibold. It
           stands beside the window&apos;s Close, whose × is drawn 10px wide, and the title role&apos;s 22px beside that read as
-          two things. The window&apos;s head is as tall as that line; the Close&apos;s square reaches over and under it.</T></li>
+          two things; a Panel&apos;s title follows, so a card and the window opened from it name themselves at one size. The
+          window&apos;s head is as tall as that line; the Close&apos;s square reaches over and under it.</T></li>
         <li><T><strong>Words people wrote</strong> (a note, a comment): the body role, 16px, never caption, at any size of
           card. They are what the card is for; a label beside them can be caption.</T></li>
         <li><T><strong>A list&apos;s items in a card</strong> (a checklist): <a href={ href('Components', 'Checkbox') }>Checkbox</a>&apos;s

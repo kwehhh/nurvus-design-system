@@ -17,6 +17,7 @@
  *   ../src/components/Switch/metrics.json      ->  src/shared/switchMetrics.json (the web Switch's track, thumb and row)
  *   ../src/components/Checkbox/metrics.json    ->  src/shared/checkboxMetrics.json (Checkbox's box and tick by size, its line, gap and row)
  *   ../src/components/Slider/metrics.json      ->  src/shared/sliderMetrics.json (Slider's row, track, thumb, halo and marks)
+ *   ../src/components/Panel/metrics.json       ->  src/shared/panelMetrics.json (Panel's title and the room under it)
  *   ../src/iconSize.ts                         ->  src/shared/iconSize.ts  (an Icon beside words: as tall as a capital)
  *   ../src/styles/motion.json                  ->  src/shared/motion.json  (how parts move: the Modal's opening and closing)
  *   ../tools/vars.json (its --shadow---*)      ->  src/shared/shadows.json (the shadows, as CSS: React Native's boxShadow)
@@ -180,6 +181,7 @@ const outputs = [
   { file: 'sliderMetrics.json', text: () => read('src/components/Slider/metrics.json') },
   { file: 'switchMetrics.json', text: () => read('src/components/Switch/metrics.json') },
   { file: 'checkboxMetrics.json', text: () => read('src/components/Checkbox/metrics.json') },
+  { file: 'panelMetrics.json', text: () => read('src/components/Panel/metrics.json') },
   { file: 'motion.json', text: () => read('src/styles/motion.json') },
   { file: 'shadows.json', text: shadowsFile },
   { file: 'iconAlone.ts', text: () => header('src/components/Button/iconAlone.ts') + read('src/components/Button/iconAlone.ts') },

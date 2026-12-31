@@ -99,7 +99,7 @@ const ORDER = [
 const MEASURES = [
   ['The bar', 'The card’s width (440 at most), Back 40 tall at its left edge, the logo centred; 8 above the card', 'Back is a flush ghost Button (arrow-left), so its arrow starts where the card does; three columns, the outer two alike, keep the logo centred. 8: the bar belongs to the card, and Back is 40 tall with its word in the middle, so the word itself sits 20 over the card.'],
   ['The card', '440 wide at most; 24 in, 8 on a phone; 12 corners, a 1px edge, the surface colour', 'A Panel’s corners and edge. WordMe.sh’s own card is 28 in with 20 corners; NURVUS keeps its 24 and 12, and a phone’s 8 (Spacing › On a Phone).'],
-  ['The title', 'The title type role (22 on a 28 line, 600) as the h1; the line under it 16 muted, 4 below', 'The page’s one heading, the size of a panel’s title. WordMe.sh’s is 28, 800.'],
+  ['The title', 'The title type role (22 on a 28 line, 600) as the h1; the line under it 16 muted, 4 below', 'The page’s one heading, a section heading’s size. WordMe.sh’s is 28, 800.'],
   ['The alerts', 'Callouts at their one size, 14 on a 22 line, 8 apart; 24 under the title’s line, 16 above Email (16 and 8 on a phone)', 'One size for all three, so none reads louder by its type.'],
   ['The fields', 'TextField large (48), 16 apart; 8 on a phone', 'Big enough for a thumb; the same gap as the form’s other rows. In a card a phone keeps 8 where a desk keeps 16 (Spacing › On a Phone).'],
   ['Forgot your password?', '14 on a 20 line, 600, the accent; 8 under Password, 32 above Sign In (16 on a phone)', 'Close to its field, well apart from the button: twice the form’s gap, 16 on a desk and 8 on a phone.'],
@@ -215,7 +215,7 @@ const LINK_DIFFERS = [
 const LINK_MEASURES = [
   ['The page', '480 wide at most, centred; no edge, no fill but the page’s; on a phone the screen less 16 at each side', 'FieldRun’s public pages’ reading width.'],
   ['The top row', '44 tall, in three columns (44, the rest, 44); Back an icon-only ghost Button (40 square, chevron-left), pulled 12 left so its icon’s box starts at the page’s edge; the logo centred', 'The empty 44 at the right balances Back, so the logo stays in the middle.'],
-  ['The title', 'The title type role (22 on a 28 line, 600), centred; 24 above and below', 'The page’s one heading, at a panel title’s size, as the card has it.'],
+  ['The title', 'The title type role (22 on a 28 line, 600), centred; 24 above and below', 'The page’s one heading, at a section heading’s size, as the card has it.'],
   ['The fields', 'TextField large (48), 16 apart, 8 on a phone; Did You Mean, the code’s line and the error in the same gap', 'One rhythm for everything about the address.'],
   ['Forgot Your Password?', '14 on a 20 line, 600, the accent, on the Password label’s line at its right end', 'The label’s own line and size, so the row reads as one.'],
   ['The buttons', '24 under the last field, 8 apart; the primary large (48), the ghosts medium (40), all the page’s width; the note under the link button 14 muted, centred', 'What the door does, a step apart from what you type.'],

@@ -24,26 +24,26 @@
   },
   "sections": {
     "Title and Caption": {
-      "en": "Give it a `title`, a `caption` footer, or both.",
+      "en": "Give it a `title`, a `caption` footer, or both.\n\n**Its title is a window's.** Title level 3: 18 on a 24 line, semibold, as a [Modal](#/Components/Modal)'s and a [Sheet](#/Components/Sheet)'s, so a card and the window opened from it name themselves at one size; the title role's 22 is for a page's sections. Under it is 8, then what the card holds: it has no Close beside it, so it keeps a title's 8 where a window's head has 16. In `metrics.json`: `titleSize`, `titleLine`, `titleBelow`.\n",
       "ja": {
         "title": "タイトルとキャプション",
-        "text": "`title`、フッターの `caption`、またはその両方を指定します。"
+        "text": "`title`、フッターの `caption`、またはその両方を指定します。\n\n**タイトルはウィンドウと同じです**。Title のレベル 3、24 の行に 18、セミボールドで、[Modal](#/Components/Modal) や [Sheet](#/Components/Sheet) のタイトルと同じです。そのため、カードと、そこから開くウィンドウは、同じサイズで名前を示します。title ロールの 22 はページのセクション用です。タイトルの下は 8 で、その次にカードの中身が続きます。横に Close がないので、ウィンドウのヘッダーの下が 16 であるのに対し、タイトルの 8 を保ちます。値は `metrics.json` の `titleSize`、`titleLine`、`titleBelow` にあります。"
       },
       "tr": {
         "title": "Başlık ve Alt Yazı",
-        "text": "Ona bir `title`, alt bilgi olarak bir `caption` ya da ikisini birden verin."
+        "text": "Ona bir `title`, alt bilgi olarak bir `caption` ya da ikisini birden verin.\n\n**Başlığı bir pencereninkiyle aynıdır.** Title düzey 3: 24'lük satırda 18, yarı kalın; bir [Modal](#/Components/Modal)'ın ve bir [Sheet](#/Components/Sheet)'in başlığı gibi. Böylece bir kart ile ondan açılan pencere adlarını aynı boyutta söyler; title rolünün 22'si bir sayfanın bölümleri içindir. Altında 8, sonra kartın içindekiler gelir: yanında Close olmadığı için, bir pencerenin baş kısmının altında 16 varken o bir başlığın 8'ini korur. `metrics.json` içinde: `titleSize`, `titleLine`, `titleBelow`."
       },
       "ru": {
         "title": "Заголовок и подпись",
-        "text": "Задайте `title`, подпись в подвале `caption` или и то и другое."
+        "text": "Задайте `title`, подпись в подвале `caption` или и то и другое.\n\n**Его заголовок — как у окна.** Title уровня 3: 18 на строке 24, полужирный, как у [Modal](#/Components/Modal) и [Sheet](#/Components/Sheet), так что карточка и окно, открытое из неё, называют себя одним размером; 22 роли title — для разделов страницы. Под ним 8, затем содержимое карточки: рядом с ним нет Close, поэтому он сохраняет 8, положенные заголовку, тогда как под шапкой окна 16. В `metrics.json`: `titleSize`, `titleLine`, `titleBelow`."
       },
       "zh": {
         "title": "标题与说明",
-        "text": "给它一个 `title`、一个 `caption` 页脚，或两者都给。"
+        "text": "给它一个 `title`、一个 `caption` 页脚，或两者都给。\n\n**它的标题与窗口的标题相同**。Title 的第 3 级：18 字号、24 行高，半粗，与 [Modal](#/Components/Modal) 和 [Sheet](#/Components/Sheet) 的标题一样，因此卡片和从它打开的窗口以同一字号显示名称；title 角色的 22 用于页面的章节。标题下方为 8，然后是卡片的内容：它旁边没有 Close，所以保持标题的 8，而窗口的头部下方是 16。数值在 `metrics.json` 中：`titleSize`、`titleLine`、`titleBelow`。"
       },
       "pt": {
         "title": "Título e Legenda",
-        "text": "Dê a ele um `title`, um rodapé `caption` ou ambos."
+        "text": "Dê a ele um `title`, um rodapé `caption` ou ambos.\n\n**O título dele é o de uma janela.** Title nível 3: 18 em linha de 24, seminegrito, como o de um [Modal](#/Components/Modal) e o de um [Sheet](#/Components/Sheet), de modo que um cartão e a janela aberta a partir dele dizem seu nome no mesmo tamanho; os 22 do papel title são para as seções de uma página. Abaixo dele ficam 8 e depois o conteúdo do cartão: ele não tem um Close ao lado, então mantém os 8 de um título onde o cabeçalho de uma janela tem 16. No `metrics.json`: `titleSize`, `titleLine`, `titleBelow`."
       }
     },
     "A Subtitle and Actions": {
@@ -70,26 +70,26 @@
       }
     },
     "A Smaller Title": {
-      "en": "`titleSize=\"small\"` sets the title at 16 on 24, the body's size at the title's weight, where the title role is 22. Use it for a card among many on a dense page (a dashboard's tiles), where a row of 22s shouts over the numbers they name. The subtitle keeps its caption type.",
+      "en": "`titleSize=\"small\"` sets the title at 16 on 24, the body's size at the title's weight, where a Panel's title is 18. Use it for a card among many on a dense page (a dashboard's tiles), where a row of 18s shouts over the numbers they name. The subtitle keeps its caption type.\n",
       "ja": {
         "title": "小さめのタイトル",
-        "text": "`titleSize=\"small\"` は、タイトルを 16（行の高さ 24）にします。本文のサイズに、タイトルの太さです。タイトルの役割は通常 22 です。密なページに並ぶ多くのカード（ダッシュボードのタイル）で使ってください。22 の見出しが並ぶと、それが示す数字より目立ってしまいます。サブタイトルはキャプション書体のままです。"
+        "text": "`titleSize=\"small\"` は、タイトルを 16（行の高さ 24）にします。本文のサイズに、タイトルの太さです。Panel のタイトルは通常 18 です。密なページに並ぶ多くのカード（ダッシュボードのタイル）で使ってください。18 の見出しが並ぶと、それが示す数字より目立ってしまいます。サブタイトルはキャプション書体のままです。"
       },
       "tr": {
         "title": "Daha Küçük Bir Başlık",
-        "text": "`titleSize=\"small\"` başlığı 24 satır yüksekliğinde 16 yapar: gövde metninin boyutu, başlığın kalınlığıyla. Başlık rolü normalde 22’dir. Yoğun bir sayfadaki pek çok karttan biri için kullanın (bir panonun kutucukları); orada yan yana duran 22’lik başlıklar, adlandırdıkları sayıların önüne geçer. Alt başlık, açıklama yazısı biçimini korur."
+        "text": "`titleSize=\"small\"` başlığı 24 satır yüksekliğinde 16 yapar: gövde metninin boyutu, başlığın kalınlığıyla. Bir Panel’in başlığı normalde 18’dir. Yoğun bir sayfadaki pek çok karttan biri için kullanın (bir panonun kutucukları); orada yan yana duran 18’lik başlıklar, adlandırdıkları sayıların önüne geçer. Alt başlık, açıklama yazısı biçimini korur."
       },
       "ru": {
         "title": "Заголовок поменьше",
-        "text": "`titleSize=\"small\"` задаёт заголовок 16 на 24: размер основного текста с насыщенностью заголовка, тогда как роль заголовка — 22. Используйте для карточки среди многих на плотной странице (плитки панели показателей), где ряд заголовков по 22 перекрикивает числа, которые они называют. Подзаголовок остаётся в начертании подписи."
+        "text": "`titleSize=\"small\"` задаёт заголовок 16 на 24: размер основного текста с насыщенностью заголовка, тогда как заголовок Panel обычно 18. Используйте для карточки среди многих на плотной странице (плитки панели показателей), где ряд заголовков по 18 перекрикивает числа, которые они называют. Подзаголовок остаётся в начертании подписи."
       },
       "zh": {
         "title": "较小的标题",
-        "text": "`titleSize=\"small\"` 把标题设为 16（行高 24）：正文的字号，标题的字重，而标题角色本身是 22。用于密集页面上众多卡片中的一张（仪表板的磁贴），在那里一排 22 的标题会盖过它们所标注的数字。副标题保持说明文字的样式。"
+        "text": "`titleSize=\"small\"` 把标题设为 16（行高 24）：正文的字号，标题的字重，而 Panel 的标题本身是 18。用于密集页面上众多卡片中的一张（仪表板的磁贴），在那里一排 18 的标题会盖过它们所标注的数字。副标题保持说明文字的样式。"
       },
       "pt": {
         "title": "Um Título Menor",
-        "text": "`titleSize=\"small\"` define o título em 16 sobre 24, o tamanho do corpo com o peso do título, onde o papel de título é 22. Use em um cartão entre muitos em uma página densa (os blocos de um painel), onde uma fileira de 22 grita mais alto que os números que nomeia. O subtítulo mantém o tipo de legenda."
+        "text": "`titleSize=\"small\"` define o título em 16 sobre 24, o tamanho do corpo com o peso do título, onde o título de um Panel é 18. Use em um cartão entre muitos em uma página densa (os blocos de um painel), onde uma fileira de 18 grita mais alto que os números que nomeia. O subtítulo mantém o tipo de legenda."
       }
     },
     "No Padding": {

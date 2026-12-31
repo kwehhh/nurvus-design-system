@@ -1,0 +1,6 @@
+{
+  "about": "Panel's title, in px: the one copy. tools/build-tokens.js writes the numbers into src/styles/metrics.scss for Panel.scss; @nurvus/native copies the file by machine (native/build.mjs). Its title is a window's: Title level 3 set on a 24 line (titleSize 18, titleLine 24, semibold, the title role's tracking), as a Modal's and a Sheet's, so a card and the window opened from it name themselves at one size (it was the title role's 22 on a 28 line). titleSize=\"small\" (the prop) is not a number here: it is the body role, 16 on 24, at the title's weight. titleBelow: 8 from the title to what the card holds, a title and what it names (it has no Close beside it, so it keeps the 8; a window's head has 16 under it). With a subtitle or actions the title is in a header row, which keeps its own 12 under it. In a theme with title bars the title's words keep the bar's size.",
+  "titleSize": 18,
+  "titleLine": 24,
+  "titleBelow": 8
+}

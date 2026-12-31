@@ -208,9 +208,9 @@ $sheet-ease: $motion-sheet-move-easing;
   // taken back by its margin so nothing moves: a ring is 2 wide, 2 off its control, so without them the first row's and
   // the last row's are cut at rest (as in A List of Actions).
   // And a hairline where it is cut, once it scrolls, with no extra space under it (as in FieldRun's notifications).
-  // The 16 under its head (the title, or the handle)
-  // moves inside it, so its top edge is the head's foot: 15, then the line's 1, so at rest its content starts 16 under
-  // the head as before. The line is its top border, and a border stays put while what is inside scrolls, so it sits
+  // The room under its head (headBelow, 16 as a Modal's)
+  // is inside it, so its top edge is the head's foot: 15, then the line's 1, so at rest its content starts 16 under
+  // the head. The line is its top border, and a border stays put while what is inside scrolls, so it sits
   // right where the rows are cut, no space under it. In from each side as the content is, as a row's own hairline; clear until it has
   // scrolled, so nothing changes at the top (variables.scss, cut-line: the one rule, a Modal's too).
   .sheet-body {
@@ -250,6 +250,14 @@ $sheet-ease: $motion-sheet-move-easing;
 
       > * { flex: none; }
     }
+  }
+
+  // With no head (a sheet from the foot with no title), what it holds starts 16 under the handle (handleBelow), and
+  // the line where it is cut is as far under the handle as the sheet's top is over it (paddingTop, 8): only the rest of
+  // the handle's 16 is inside what scrolls, so rows are never cut right at the handle.
+  .sheet-handle + .sheet-body {
+    margin-top: calc(#{$sheet-padding-top} - var(--nurvus-sheet-handle-below));
+    padding-top: calc(var(--nurvus-sheet-handle-below) - #{$sheet-padding-top} - 1px);
   }
 
   // From the side, as much under its content as at its other edges.

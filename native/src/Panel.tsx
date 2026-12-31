@@ -5,6 +5,7 @@ import { OUTLINE_MIX, seeThrough } from './color';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 import { byKeys } from './byKeys';
 import { phoneSpace } from './shared/phone';
+import M from './shared/panelMetrics.json';
 
 export type PanelPadding = 'none' | 'small' | 'medium';
 export type PanelTitleLevel = 2 | 3 | 4 | 5 | 6;
@@ -20,7 +21,7 @@ export interface PanelProps extends Omit<ViewProps, 'children'> {
   actions?: React.ReactNode;
   /** The title's heading level, so the page's headings go in order (an h2 page section, an h4 inside one): 3 if you leave it out. */
   titleLevel?: PanelTitleLevel;
-  /** The title's size: medium (the title role, 22; the default) or small (16 on 24, the body's size at the title's weight), for a card among many on a dense page, where a row of 22s shouts. */
+  /** The title's size: medium (18 on 24, a window's title; the default) or small (16 on 24, the body's size at the title's weight), for a card among many on a dense page, where a row of 18s shouts. */
   titleSize?: PanelTitleSize;
   /** Footer line under a hairline, in caption type. */
   caption?: React.ReactNode;
@@ -47,7 +48,7 @@ export interface PanelProps extends Omit<ViewProps, 'children'> {
   style?: StyleProp<ViewStyle>;
 }
 
-// Panel.scss: the surface (outline: raised, but a bevelled theme keeps its face), a 1px edge, 12 corners; the body 16 in (12 small, 0 none; on a phone 8 for both, shared/phone.ts); the title in the title role, 8
+// Panel.scss: the surface (outline: raised, but a bevelled theme keeps its face), a 1px edge, 12 corners; the body 16 in (12 small, 0 none; on a phone 8 for both, shared/phone.ts); the title a window's (Title level 3: 18 on a 24 line, semibold, the title role's tracking; shared/panelMetrics.json), 8
 // above what follows; with a subtitle or actions, a header row (title and subtitle at the left, 2 apart; actions at the
 // right, 8 apart, wrapping under it: 8 down, 12 across), 12 above what follows; the caption 12 / 16 in (12 / 8 on a phone), under a hairline,
 // in muted caption type.
@@ -89,7 +90,11 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, titleS
   const barWords = bar ? [small, face('ui', '600', fonts), { color: bar.text }] : null;
   // The level reaches the web (react-native-web passes aria-level on); React Native's own types have no levels.
   const level = { 'aria-level': titleLevel } as object;
-  const titleText = (margin: number) => <RNText accessibilityRole="header" { ...level } style={ [titleSize === 'small' ? [typeStyle('body', width, fonts), face('sans', '600', fonts)] : typeStyle('title', width, fonts), { color: colors.text, marginBottom: margin }, barWords] }>{ title }</RNText>;
+  // The title, as Panel.scss: Title level 3 on a 24 line (titleSize, titleLine) in the title role's weight and tracking,
+  // as a Modal's and a Sheet's; titleSize="small" is the body's size at the title's weight.
+  const role = typeStyle('title', width, fonts);
+  const titleType = { ...role, fontSize: M.titleSize, lineHeight: M.titleLine, letterSpacing: ((role.letterSpacing ?? 0) / (role.fontSize ?? M.titleSize)) * M.titleSize };
+  const titleText = (margin: number) => <RNText accessibilityRole="header" { ...level } style={ [titleSize === 'small' ? [typeStyle('body', width, fonts), face('sans', '600', fonts)] : titleType, { color: colors.text, marginBottom: margin }, barWords] }>{ title }</RNText>;
   const heading = (margin: number) => !title ? null : bar ? (
     <View style={ [barRow, { marginBottom: margin }] }><TitleBarFill bar={ bar } />{ titleText(0) }</View>
   ) : titleText(margin);
@@ -115,7 +120,7 @@ export default function Panel({ title, subtitle, actions, titleLevel = 3, titleS
               ) : null }
               { actions ? <TitleBarInk.Provider value={ bar?.text }><View style={ { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 } }>{ actions }</View></TitleBarInk.Provider> : null }
             </View>
-          ) : heading(8) }
+          ) : heading(M.titleBelow) }
           { children }
         </View>
       ) : null }

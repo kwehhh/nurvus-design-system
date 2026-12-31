@@ -82,7 +82,7 @@ function measureSheet(stage, box) {
     { part: 'The handle', value: `${px(handle.height)} × ${px(handle.width)}`, from: <T>{ code('.sheet-handle') }: in border-strong, fully round. It says &ldquo;a sheet&rdquo;; it is drawn, not dragged.</T> },
     { part: 'Handle to the head', value: d(handle.bottom, title.top), from: <T>{ code('.sheet-handle') }&apos;s margin under it.</T> },
     { part: 'The head', value: px(title.height), from: <T>The title&apos;s line, 18 on 24, semibold ({ code('.sheet-head') }); the Close beside it keeps its 40 square, which reaches 8 over the row and 8 under it.</T> },
-    { part: 'Head to what follows', value: d(title.bottom, words.top), from: <T>{ code('.sheet-head') }&apos;s margin under it.</T> },
+    { part: 'Head to what follows', value: d(title.bottom, words.top), from: <T>{ code('.sheet-head') }&apos;s margin under it: 16, as under a Modal&apos;s head.</T> },
     { part: 'The words', value: tx('{n} ({count} lines)').replace('{n}', px(words.height)).replace('{count}', Math.round(words.height / 20)), from: <T>Text caption (14 on 20) in text-muted; at this width, <N v={ Math.round(words.height / 20) } /> lines.</T> },
     { part: 'Between the parts', value: [d(words.bottom, note.top), d(note.bottom, cancel.top)].join(', '), from: <T>Spacing&apos;s 16, the next tier out: the words, the note and Cancel are parts of one task, not one group (a Layout column, itemSpacing 16).</T> },
     { part: 'The note', value: px(note.height), from: <T>Text caption (14 on 20) in text-subtle, one line.</T> },

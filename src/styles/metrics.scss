@@ -112,7 +112,7 @@ $sheet-handle-height: 0.25rem;
 $sheet-handle-below: 1rem;
 $sheet-handle-below-wide: 1rem;
 $sheet-head-gap: 0.5rem;
-$sheet-head-below: 0.5rem;
+$sheet-head-below: 1rem;
 $sheet-title-size: 1.125rem;
 $sheet-title-line: 1.5rem;
 $sheet-head-height: 1.5rem;
@@ -164,3 +164,8 @@ $card-strip-tag-gap: 0.25rem;
 $card-strip-ring-room: 0.25rem;
 $card-strip-arrow: 2rem;
 $card-strip-arrow-inset: 0.25rem;
+
+// Panel: src/components/Panel/metrics.json
+$panel-title-size: 1.125rem;
+$panel-title-line: 1.5rem;
+$panel-title-below: 0.5rem;

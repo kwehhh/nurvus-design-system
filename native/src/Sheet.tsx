@@ -59,7 +59,7 @@ export interface SheetProps extends Omit<ViewProps, 'children' | 'style'> {
 // the screen up to 640, up to 92% of its height; 8 above the handle, 16 at the sides and 16 under the content, inside what scrolls
 // with it, plus the phone's inset under its home bar (48 outside what scrolls cuts rows off); a 1px edge but at the foot, 12 corners at the top, the
 // page colour, NURVUS's xl shadow; the handle 48 x 4, round, border-strong, 16 above the title; the title (Title level 3: 18 on a 24 line, semibold;
-// the head as tall as that line, the Close's 40 square reaching 8 over and under it), 8 above what it holds, which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
+// the head as tall as that line, the Close's 40 square reaching 8 over and under it), 16 above what it holds (headBelow, as a Modal's), which scrolls when tall. side="right": the screen's whole height, up to 400 wide, 16 in
 // (plus the insets), the edge but at the right, 12 corners at the left, Close beside the title, 16 under. It rises (or
 // slides in) and the dim fades over 0.3s on the web's curve (motion.json, sheet.move); none when the phone asks for less
 // motion. Swiped down (motion.json, sheet.drag; behaviour.ts sheetDrag on the web): from the handle and title, or from what
@@ -213,6 +213,11 @@ export default function Sheet({ visible = false, onClose,
   const over = M.closeOverhang;
   const role = typeStyle('title', width, fonts);
   const titleType = { ...role, fontSize: M.titleSize, lineHeight: M.titleLine, letterSpacing: ((role.letterSpacing ?? 0) / (role.fontSize ?? M.titleSize)) * M.titleSize };
+  // The room over what scrolls, inside it (the line where it is cut sits at its top). Under a head: headBelow (16, as a
+  // Modal's). With no head (a sheet from the foot with no title), as Sheet.scss: what it holds starts 16 under the handle,
+  // and the line is as far under the handle as the sheet's top is over it (paddingTop), so only the rest of that 16 is
+  // inside what scrolls.
+  const cutBelow = title || right ? M.headBelow : M.handleBelow - M.paddingTop;
   const heading = title ? (
     <RNText id={ id ? `${id}-title` : undefined } accessibilityRole="header" { ...({ 'aria-level': 2 } as object) } style={ [titleType, { color: colors.text }, { flex: 1, marginVertical: over }] }>{ title }</RNText>
   ) : null;
@@ -263,10 +268,10 @@ export default function Sheet({ visible = false, onClose,
           { /* A hairline where what scrolls is cut, once it has scrolled (CutLine: the one rule, a Modal's too): it takes the
              room under the head (headBelow), so it sits at the head's foot, in from each side as the content is, right on the cut, no
              space under it; clear at the top. What scrolls starts that room less the line's 1 under it. */ }
-          <CutLine testID="nurvus-sheet-line" shown={ scrolled } style={ { marginTop: -M.headBelow } } />
+          <CutLine testID="nurvus-sheet-line" shown={ scrolled } style={ { marginTop: -cutBelow } } />
           { /* From edge to edge of the sheet, its content 16 in, so a focus ring or a row's fill at the side isn't cut. */ }
           { /* A swipe from here too, once it is scrolled to its top: so scrolling a long list never closes it. */ }
-          <ScrollView keyboardShouldPersistTaps="handled" onLayout={ (e) => { parts.current.body = e.nativeEvent.layout.y; } } onScroll={ (e) => { scrollY.current = e.nativeEvent.contentOffset.y; setScrolled(e.nativeEvent.contentOffset.y > 0); } } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: M.headBelow - 1, paddingBottom: footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + under } }>{ children }</ScrollView>
+          <ScrollView keyboardShouldPersistTaps="handled" onLayout={ (e) => { parts.current.body = e.nativeEvent.layout.y; } } onScroll={ (e) => { scrollY.current = e.nativeEvent.contentOffset.y; setScrolled(e.nativeEvent.contentOffset.y > 0); } } scrollEventThrottle={ 16 } style={ [right ? { flex: 1 } : { flexGrow: 0, flexShrink: 1 }, { marginHorizontal: -M.paddingX, marginBottom: footer ? -4 : 0 }] } contentContainerStyle={ { paddingHorizontal: M.paddingX, paddingTop: cutBelow - 1, paddingBottom: footer ? M.bodyBelowFooter + 4 : (right ? M.sidePadding : M.bodyBelow) + under } }>{ children }</ScrollView>
           { /* The footer: pinned under what scrolls, a hairline across the sheet above it; its buttons share the width, or stack when they don't fit (footer.tsx). */ }
           { footer ? (
             <Footer testID="nurvus-sheet-footer" onLayout={ (e) => { parts.current.foot = e.nativeEvent.layout.y; } } footer={ footer } gap={ M.footerGap } pad={ M.paddingX } style={ { marginHorizontal: -M.paddingX, paddingHorizontal: M.paddingX, paddingTop: M.footerAbove, borderTopWidth: 1, borderColor: colors.border } } />

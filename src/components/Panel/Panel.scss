@@ -1,6 +1,7 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 @import "../../styles/breakpoints.scss";
+@import "../../styles/metrics.scss";
 
 .#{$cls-prefix}.panel {
   overflow: hidden;
@@ -39,9 +40,12 @@
 
   .panel-body { padding: var(--nurvus-panel-pad); }
 
+  // Its title is a window's (metrics.json, the one copy): Title level 3 (18) on a 24 line, in the title role's weight
+  // and tracking, as a Modal's and a Sheet's, so a card and the window opened from it name themselves at one size. 8
+  // under it: a title and what it names.
   .panel-title {
-    margin: 0 0 $--space--8;
-    @include title-bar-words(var(--nv-type-title-size), var(--nv-type-title-line));
+    margin: 0 0 $panel-title-below;
+    @include title-bar-words($panel-title-size, $panel-title-line);
     font-weight: var(--nv-type-title-weight);
     letter-spacing: var(--nv-title-bar-tracking, var(--nv-type-title-tracking));
   }

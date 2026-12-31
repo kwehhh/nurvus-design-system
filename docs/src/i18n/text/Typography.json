@@ -7,12 +7,12 @@
     "zh": "页面上唯一的大标题。",
     "pt": "O único título grande de uma página."
   },
-  "Section headings and panel titles.": {
-    "ja": "セクションの見出しとパネルのタイトル。",
-    "tr": "Bölüm başlıkları ve panel başlıkları.",
-    "ru": "Заголовки разделов и панелей.",
-    "zh": "章节标题和面板标题。",
-    "pt": "Títulos de seções e de painéis."
+  "Section headings.": {
+    "ja": "セクションの見出し。",
+    "tr": "Bölüm başlıkları.",
+    "ru": "Заголовки разделов.",
+    "zh": "章节标题。",
+    "pt": "Títulos de seções."
   },
   "Running text: paragraphs, descriptions.": {
     "ja": "本文：段落や説明文。",
@@ -462,19 +462,19 @@
     "zh": "卡片的标题，以及人们写下的文字",
     "pt": "O Título de um Cartão e as Palavras que as Pessoas Escreveram"
   },
-  "<1>A card's title</1> (a note, a run, a photo's name on its card): the body role at semibold, 16px on a 24px line, <2><Text variant=\"body\" weight=\"semibold\"></2>. The title role (22px) is for panels and sections; on a card it shouts over the words under it.": {
-    "ja": "<1>カードのタイトル</1>（ノート、ラン、カード上の写真の名前）：body ロールのセミボールド、24px の行に 16px、<2><Text variant=\"body\" weight=\"semibold\"></2>。title ロール（22px）はパネルとセクション用で、カードの上ではその下の言葉に対して強すぎます。",
-    "tr": "<1>Bir kartın başlığı</1> (bir not, bir run, kartındaki bir fotoğrafın adı): yarı kalın body rolü, 24px'lik satırda 16px, <2><Text variant=\"body\" weight=\"semibold\"></2>. title rolü (22px) paneller ve bölümler içindir; bir kartta altındaki sözcükleri bastırır.",
-    "ru": "<1>Заголовок карточки</1> (заметка, выезд, название фотографии на её карточке): роль body полужирным, 16px на строке 24px, <2><Text variant=\"body\" weight=\"semibold\"></2>. Роль title (22px) — для панелей и разделов; на карточке она перекрикивает слова под ней.",
-    "zh": "<1>卡片的标题</1>（笔记、任务、卡片上照片的名称）：半粗的 body 角色，16px 字号、24px 行高，<2><Text variant=\"body\" weight=\"semibold\"></2>。title 角色（22px）用于面板和章节；放在卡片上会压过它下面的文字。",
-    "pt": "<1>O título de um cartão</1> (uma nota, um run, o nome de uma foto em seu cartão): o papel body em seminegrito, 16px em linha de 24px, <2><Text variant=\"body\" weight=\"semibold\"></2>. O papel title (22px) é para painéis e seções; em um cartão ele grita por cima das palavras abaixo."
+  "<1>A card's title</1> (a note, a run, a photo's name on its card): the body role at semibold, 16px on a 24px line, <2><Text variant=\"body\" weight=\"semibold\"></2>. The title role (22px) is for a page's sections; on a card it shouts over the words under it.": {
+    "ja": "<1>カードのタイトル</1>（ノート、ラン、カード上の写真の名前）：body ロールのセミボールド、24px の行に 16px、<2><Text variant=\"body\" weight=\"semibold\"></2>。title ロール（22px）はページのセクション用で、カードの上ではその下の言葉に対して強すぎます。",
+    "tr": "<1>Bir kartın başlığı</1> (bir not, bir run, kartındaki bir fotoğrafın adı): yarı kalın body rolü, 24px'lik satırda 16px, <2><Text variant=\"body\" weight=\"semibold\"></2>. title rolü (22px) bir sayfanın bölümleri içindir; bir kartta altındaki sözcükleri bastırır.",
+    "ru": "<1>Заголовок карточки</1> (заметка, выезд, название фотографии на её карточке): роль body полужирным, 16px на строке 24px, <2><Text variant=\"body\" weight=\"semibold\"></2>. Роль title (22px) — для разделов страницы; на карточке она перекрикивает слова под ней.",
+    "zh": "<1>卡片的标题</1>（笔记、任务、卡片上照片的名称）：半粗的 body 角色，16px 字号、24px 行高，<2><Text variant=\"body\" weight=\"semibold\"></2>。title 角色（22px）用于页面的章节；放在卡片上会压过它下面的文字。",
+    "pt": "<1>O título de um cartão</1> (uma nota, um run, o nome de uma foto em seu cartão): o papel body em seminegrito, 16px em linha de 24px, <2><Text variant=\"body\" weight=\"semibold\"></2>. O papel title (22px) é para as seções de uma página; em um cartão ele grita por cima das palavras abaixo."
   },
-  "<1>A window's title</1> (a Modal's, a Sheet's): Title level 3, 18px on a 24px line, semibold. It stands beside the window's Close, whose × is drawn 10px wide, and the title role's 22px beside that read as two things. The window's head is as tall as that line; the Close's square reaches over and under it.": {
-    "ja": "<1>ウィンドウのタイトル</1>（Modal、Sheet）：Title のレベル 3、24px の行に 18px、セミボールド。ウィンドウの Close の横に並び、その × は幅 10px で描かれます。title ロールの 22px をその横に置くと、別々のものに見えました。ウィンドウのヘッダーの高さはその行と同じで、Close の正方形はその上下にはみ出します。",
-    "tr": "<1>Bir pencerenin başlığı</1> (bir Modal'ın, bir Sheet'in): Title düzey 3, 24px'lik satırda 18px, yarı kalın. × işareti 10px genişliğinde çizilen pencerenin Close'unun yanında durur; title rolünün 22px'i onun yanında iki ayrı şey gibi okunuyordu. Pencerenin baş kısmı o satır kadar yüksektir; Close'un karesi onun üstüne ve altına taşar.",
-    "ru": "<1>Заголовок окна</1> (у Modal, у Sheet): Title уровня 3, 18px на строке 24px, полужирный. Он стоит рядом с Close окна, чей × нарисован шириной 10px, и 22px роли title рядом с ним читались как две разные вещи. Шапка окна высотой в эту строку; квадрат Close выступает над ней и под ней.",
-    "zh": "<1>窗口的标题</1>（Modal 的、Sheet 的）：Title 的第 3 级，18px 字号、24px 行高，半粗。它与窗口的 Close 并排，而 Close 的 × 画出来宽 10px，title 角色的 22px 放在旁边读起来像两样东西。窗口的标题栏与这一行一样高；Close 的方块向它的上方和下方伸出。",
-    "pt": "<1>O título de uma janela</1> (de um Modal, de um Sheet): Title nível 3, 18px em linha de 24px, seminegrito. Ele fica ao lado do Close da janela, cujo × é desenhado com 10px de largura, e os 22px do papel title ao lado dele eram lidos como duas coisas. O cabeçalho da janela tem a altura dessa linha; o quadrado do Close avança acima e abaixo dela."
+  "<1>A window's title, and a Panel's</1> (a Modal's, a Sheet's, a Panel's): Title level 3, 18px on a 24px line, semibold. It stands beside the window's Close, whose × is drawn 10px wide, and the title role's 22px beside that read as two things; a Panel's title follows, so a card and the window opened from it name themselves at one size. The window's head is as tall as that line; the Close's square reaches over and under it.": {
+    "ja": "<1>ウィンドウのタイトルと Panel のタイトル</1>（Modal、Sheet、Panel）：Title のレベル 3、24px の行に 18px、セミボールド。ウィンドウの Close の横に並び、その × は幅 10px で描かれます。title ロールの 22px をその横に置くと、別々のものに見えました。Panel のタイトルもこれに従うので、カードと、そこから開くウィンドウは、同じサイズで名前を示します。ウィンドウのヘッダーの高さはその行と同じで、Close の正方形はその上下にはみ出します。",
+    "tr": "<1>Bir pencerenin başlığı ve bir Panel'in başlığı</1> (bir Modal'ın, bir Sheet'in, bir Panel'in): Title düzey 3, 24px'lik satırda 18px, yarı kalın. × işareti 10px genişliğinde çizilen pencerenin Close'unun yanında durur; title rolünün 22px'i onun yanında iki ayrı şey gibi okunuyordu. Bir Panel'in başlığı da onu izler; böylece bir kart ile ondan açılan pencere adlarını aynı boyutta söyler. Pencerenin baş kısmı o satır kadar yüksektir; Close'un karesi onun üstüne ve altına taşar.",
+    "ru": "<1>Заголовок окна и заголовок Panel</1> (у Modal, у Sheet, у Panel): Title уровня 3, 18px на строке 24px, полужирный. Он стоит рядом с Close окна, чей × нарисован шириной 10px, и 22px роли title рядом с ним читались как две разные вещи; заголовок Panel следует за ним, так что карточка и окно, открытое из неё, называют себя одним размером. Шапка окна высотой в эту строку; квадрат Close выступает над ней и под ней.",
+    "zh": "<1>窗口的标题，以及 Panel 的标题</1>（Modal 的、Sheet 的、Panel 的）：Title 的第 3 级，18px 字号、24px 行高，半粗。它与窗口的 Close 并排，而 Close 的 × 画出来宽 10px，title 角色的 22px 放在旁边读起来像两样东西；Panel 的标题也随之相同，因此卡片和从它打开的窗口以同一字号显示名称。窗口的标题栏与这一行一样高；Close 的方块向它的上方和下方伸出。",
+    "pt": "<1>O título de uma janela, e o de um Panel</1> (de um Modal, de um Sheet, de um Panel): Title nível 3, 18px em linha de 24px, seminegrito. Ele fica ao lado do Close da janela, cujo × é desenhado com 10px de largura, e os 22px do papel title ao lado dele eram lidos como duas coisas; o título de um Panel o segue, de modo que um cartão e a janela aberta a partir dele dizem seu nome no mesmo tamanho. O cabeçalho da janela tem a altura dessa linha; o quadrado do Close avança acima e abaixo dela."
   },
   "<1>Words people wrote</1> (a note, a comment): the body role, 16px, never caption, at any size of card. They are what the card is for; a label beside them can be caption.": {
     "ja": "<1>人が書いた言葉</1>（ノート、コメント）：どのサイズのカードでも body ロールの 16px で、caption にはしません。カードはその言葉のためにあります。横のラベルは caption にできます。",
