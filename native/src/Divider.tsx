@@ -4,6 +4,7 @@ import Collapse from './Collapse';
 import Icon from './Icon';
 import type { IconName } from './shared/icons';
 import metrics from './shared/dividerMetrics.json';
+import buttonMetrics from './shared/metrics.json';
 import motion from './shared/motion.json';
 import Wings from './Wings';
 import { byKeys } from './byKeys';
@@ -114,7 +115,8 @@ export default function Divider({
   if (label) {
     const rule = <Rule dashed={ dashed } color={ ruleInk } />;
     const before = labelAlign === 'center' ? rule : labelAlign === 'inset' ? <Rule dashed={ dashed } color={ ruleInk } width={ metrics.inset } /> : null;
-    const ink = collapsible && hovered ? colors.text : colors['text-muted'];
+    // As a muted ghost Button's: the words keep their colour; the box takes the wash.
+    const ink = colors['text-muted'];
     const picture = icon ? (
       <View aria-hidden style={ { flexShrink: 0, alignItems: 'center', justifyContent: 'center' } }>
         { typeof icon === 'string' ? <Icon name={ icon } size={ metrics.iconSize } color={ ink } /> : icon }
@@ -122,11 +124,13 @@ export default function Divider({
     ) : null;
     const words = <RNText aria-hidden={ collapsible ? undefined : true } style={ [typeStyle('caption', 0, fonts), face('sans', '500', fonts), { color: ink, flexShrink: 0 }] }>{ label }</RNText>;
     if (collapsible) {
-      // The button answers a press 44 tall (the line is 20), reaching into the room above and below.
-      const reach = (metrics.fingerTarget - 20) / 2;
+      // The button is a small ghost Button's box (32 tall, 12 at the sides, corners 10), drawn over the line's 20; it
+      // answers a press 44 tall, reaching into the room above and below. The rule stops 8 from the box.
+      const small = buttonMetrics.sizes.small;
+      const reach = (metrics.fingerTarget - small.height) / 2;
       return (
         <View testID="nurvus-divider" style={ [{ alignSelf: 'stretch', marginVertical: room }, style] } { ...restProps }>
-          <View style={ { flexDirection: 'row', alignItems: 'center', gap: metrics.labelGap } }>
+          <View style={ { flexDirection: 'row', alignItems: 'center', gap: metrics.toggleGap } }>
             { before }
             <Pressable
               testID="nurvus-divider-toggle"
@@ -139,8 +143,19 @@ export default function Divider({
               onBlur={ () => setFocused(false) }
               onHoverIn={ () => setHovered(true) }
               onHoverOut={ () => setHovered(false) }
-              style={ [
-                { flexDirection: 'row', alignItems: 'center', gap: metrics.chevronGap, flexShrink: 0, borderRadius: corner(4, look) },
+              style={ ({ pressed }) => [
+                {
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: metrics.chevronGap,
+                  flexShrink: 0,
+                  height: small.height,
+                  marginVertical: (20 - small.height) / 2,
+                  marginStart: labelAlign === 'start' ? -small.paddingX : 0,
+                  paddingHorizontal: small.paddingX,
+                  borderRadius: corner(small.radius, look),
+                  backgroundColor: pressed ? seeThrough(colors.text, 0.14) : hovered ? seeThrough(colors.text, 0.08) : 'transparent',
+                },
                 byKeys(focused) ? { outlineColor: colors.accent, outlineStyle: 'solid', outlineWidth: 2, outlineOffset: 2 } as ViewStyle : null,
               ] }
             >

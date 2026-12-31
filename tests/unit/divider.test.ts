@@ -73,3 +73,22 @@ test('dashed and inset on a Divider that folds: the short piece is dashes, set a
   const dashes = css.indexOf('&[data-variant="dashed"] > .divider-line[data-label]::before');
   assert.ok(line > 0 && dashes > line);
 });
+
+// Round 91: the button that folds is a small ghost Button's box, drawn over the line's 20.
+test('the fold button is a small ghost Button: its height, sides and corners are Button\'s, its wash the ghost\'s', () => {
+  const css = fs.readFileSync('src/components/Divider/Divider.scss', 'utf8');
+  const toggle = css.slice(css.indexOf('  .divider-toggle {'), css.indexOf('  // The chevron: the wings'));
+  assert.match(toggle, /\$small: map-get\(\$button-sizes, "small"\)/);
+  assert.match(toggle, /height: map-get\(\$small, height\)/);
+  assert.match(toggle, /padding: 0 map-get\(\$small, padding-x\)/);
+  assert.match(toggle, /border-radius: corner\(map-get\(\$small, radius\)\)/);
+  assert.match(toggle, /&:hover \{ background-color: color-mix\(in srgb, var\(--nv-text\) 8%, transparent\); \}/);
+  assert.match(toggle, /&:active \{ background-color: color-mix\(in srgb, var\(--nv-text\) 14%, transparent\); \}/);
+  assert.match(toggle, /&:focus-visible \{ outline: 2px solid var\(--nv-accent\); outline-offset: 2px; \}/);
+  assert.equal(metrics.toggleGap, 8);
+  assert.equal(nativeMetrics.toggleGap, 8);
+  const native = fs.readFileSync('native/src/Divider.tsx', 'utf8');
+  assert.match(native, /height: small\.height/);
+  assert.match(native, /seeThrough\(colors\.text, 0\.14\)/);
+  assert.match(native, /seeThrough\(colors\.text, 0\.08\)/);
+});

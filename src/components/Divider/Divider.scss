@@ -103,37 +103,49 @@
   &[data-variant="dashed"] > .divider-line[data-label]::before,
   &[data-variant="dashed"] > .divider-line[data-label]::after { @include divider-dashes; }
 
-  // The button: the picture, the words and the chevron, with no box of its own, so the words start on the content's
-  // line. Under the pointer its words take the text colour. On a touch screen it answers a press 44 tall, reaching into
-  // the room above and below the line.
+  // The button: the picture, the words and the chevron in one control with a small ghost Button's look and feel
+  // (Button's metrics.json, small: 32 tall, 12 at the sides, corners 10; the text's colour at 8% under the pointer
+  // and 14% pressed; the accent's ring, 2 wide and 2 out, with the keyboard on it). Its box is drawn over the line's
+  // 20, 6 into the room above and below, so the line is no taller than its words; the rule stops 8 from the box. At
+  // the start of the line the box hangs out by its padding, so the words start on the content's line, as a flush
+  // ghost's. On a touch screen it answers a press 44 tall.
+  .divider-line { gap: $divider-toggle-gap; }
+
   .divider-toggle {
+    $small: map-get($button-sizes, "small");
     position: relative;
     display: inline-flex;
     flex: none;
     align-items: center;
     gap: $divider-chevron-gap;
-    margin: 0;
-    padding: 0;
+    height: map-get($small, height);
+    margin: calc((var(--nv-type-caption-line) - #{map-get($small, height)}) / 2) 0;
+    padding: 0 map-get($small, padding-x);
     border: 0;
-    border-radius: corner($--radius--4);
-    background: none;
+    border-radius: corner(map-get($small, radius));
+    background-color: transparent;
     color: inherit;
     font: inherit;
     cursor: pointer;
+    transition: background-color 0.3s ease;
 
-    &:hover { color: var(--nv-text); }
+    &:hover { background-color: color-mix(in srgb, var(--nv-text) 8%, transparent); }
+    &:active { background-color: color-mix(in srgb, var(--nv-text) 14%, transparent); }
     &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
 
-    .divider-icon { margin-inline-end: calc(#{$divider-icon-gap} - #{$divider-chevron-gap}); }
+    .divider-icon { margin-inline-end: 0; }
 
     @media (pointer: coarse) {
       &::before {
         content: "";
         position: absolute;
-        inset: calc((var(--nv-type-caption-line) - #{$divider-finger-target}) / 2) 0;
+        inset: calc((#{map-get($small, height)} - #{$divider-finger-target}) / 2) 0;
       }
     }
   }
+
+  // At the line's start the words stay on the content's line: the box hangs out by its padding.
+  .divider-line[data-label=""] > .divider-toggle { margin-inline-start: calc(-1 * #{map-get(map-get($button-sizes, "small"), padding-x)}); }
 
   // The chevron: the wings (styles/wings.scss), as a Menu's section. ⌃ while the section shows, ⌄ while it is folded.
   .divider-chevron {
@@ -175,9 +187,11 @@
   .divider-inner { padding-top: $divider-content-above; }
 }
 
-// Less motion: it opens and shuts at once, and the chevron jumps.
+// Less motion: it opens and shuts at once, the chevron jumps and the wash does not fade.
 @media (prefers-reduced-motion: reduce) {
   .#{$cls-prefix}.divider {
+    .divider-toggle { transition: none; }
+
     .divider-content,
     &[data-open="false"] .divider-fold { transition: none; }
 
