@@ -39,6 +39,12 @@ export interface DividerProps extends Omit<ViewProps, 'children'> {
    */
   trailing?: React.ReactNode;
   /**
+   * With a label, one small control at the row's end, after the rule and 8 from it: an icon-alone ghost Button, a Tag,
+   * a short text Button. Centred on the rule; the row is no taller for it. A control of its own: it names itself and
+   * stays while the section is folded. As @nurvus/ui's.
+   */
+  end?: React.ReactNode;
+  /**
    * With a label, the label is a button with a chevron that folds what the Divider holds (its children) under the line,
    * and opens it again: a section a person can put away. Screen readers hear a button named by the label, expanded or
    * collapsed; folded, what it held is off the screen and out of their path.
@@ -57,6 +63,8 @@ export interface DividerProps extends Omit<ViewProps, 'children'> {
 }
 
 // The fold's curve, the web's own (motion.json, fold.section); its time is Collapse's 0.3s, the same number.
+/** The caption line the words stand on: the row's height. */
+const LINE = 20;
 const FOLD_EASE = motion.fold.section.easing as unknown as readonly [number, number, number, number];
 
 /**
@@ -100,6 +108,7 @@ export default function Divider({
   variant = 'solid',
   icon,
   trailing,
+  end,
   collapsible = false,
   open,
   defaultOpen = true,
@@ -135,6 +144,11 @@ export default function Divider({
         ? <RNText style={ [typeStyle('caption', 0, fonts), face('sans', '400', fonts), { color: ink, flexShrink: 0, fontVariant: ['tabular-nums'] }] }>{ trailing }</RNText>
         : <View style={ { flexShrink: 0 } }>{ trailing }</View>
     );
+    // end: one small control after the rule, 8 from it (dividerMetrics.json, endGap), as tall as the line's 20 and
+    // centring what it holds, so a 32 box hangs 6 over the line and the row is no taller.
+    const last = end === undefined || end === null || end === false || end === '' ? null : (
+      <View testID="nurvus-divider-end" style={ { flexShrink: 0, height: LINE, alignItems: 'center', justifyContent: 'center', overflow: 'visible' } }>{ end }</View>
+    );
     if (collapsible) {
       // The button is a small ghost Button's box (32 tall, 12 at the sides, corners 10), drawn over the line's 20; it
       // answers a press 44 tall, reaching into the room above and below. The rule stops 8 from the box.
@@ -162,7 +176,7 @@ export default function Divider({
                   gap: metrics.chevronGap,
                   flexShrink: 0,
                   height: small.height,
-                  marginVertical: (20 - small.height) / 2,
+                  marginVertical: (LINE - small.height) / 2,
                   marginStart: labelAlign === 'start' ? -small.paddingX : 0,
                   paddingHorizontal: small.paddingX,
                   borderRadius: corner(small.radius, look),
@@ -177,10 +191,27 @@ export default function Divider({
               <Wings open={ shown } color={ ink } style={ { width: metrics.chevronBox, height: metrics.chevronBox } } />
             </Pressable>
             { rule }
+            { last }
           </View>
           <Collapse open={ shown } easing={ FOLD_EASE } nativeID={ contentId } role="group" aria-label={ label }>
             <View style={ { paddingTop: metrics.contentAbove } }>{ children }</View>
           </Collapse>
+        </View>
+      );
+    }
+    // With an end the separator is the row's first part and the control stands beside it: what a separator holds is
+    // not read, so a control cannot be inside one.
+    if (last) {
+      return (
+        <View testID="nurvus-divider" style={ [{ alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', gap: metrics.endGap, marginVertical: room }, style] } { ...restProps }>
+          <View accessible role="separator" aria-label={ label } style={ { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: metrics.labelGap } }>
+            { before }
+            { picture ? <View style={ { marginEnd: metrics.iconGap - metrics.labelGap } }>{ picture }</View> : null }
+            { words }
+            { after ? <View style={ { marginStart: metrics.trailingGap - metrics.labelGap } }>{ after }</View> : null }
+            { rule }
+          </View>
+          { last }
         </View>
       );
     }

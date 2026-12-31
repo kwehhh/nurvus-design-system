@@ -253,6 +253,29 @@
         "text": "`trailing` coloca algo pequeno depois das palavras, a 8 delas: uma contagem, uma [Tag](#/Components/Tag). Em uma seção que se recolhe, fica dentro do botão, antes do chevron, e faz parte do nome do botão (\"Mesh 3\"): uma seção recolhida ainda pode dizer quanto contém, e ninguém precisa abri-la para descobrir. Limite-o a poucos caracteres e nunca coloque um controle ali: está dentro de um botão. Em uma linha simples com rótulo ele é só para os olhos, então coloque no rótulo o que precisa ser ouvido."
       }
     },
+    "A Control at the End": {
+      "en": "`end` puts one small control at the row's end, after the rule and 8 from it: an icon-alone ghost [Button](#/Components/Button), a [Tag](#/Components/Tag), a short text Button. It is for what acts on the section and is not its name: add to it, show all of it. It is centred on the rule and the row is no taller for it: a 32 button hangs over the line as the button that folds does. It is a control of its own, so it names itself (an icon-alone Button needs its `aria-label`), it is not part of the button that folds, Tab reaches it after that button, and it stays while the section is folded. One control only: two there leave the rule too little room, and a row of actions belongs in the section. It needs a `label`.",
+      "ja": {
+        "title": "末尾のコントロール",
+        "text": "`end` は、行の末尾、罫線の後ろに 8 離して小さなコントロールを 1 つ置きます。アイコンだけのゴースト [Button](#/Components/Button)、[Tag](#/Components/Tag)、短い文字の Button などです。セクションの名前ではなく、セクションに対して働くもののためのものです。追加する、すべて表示する、などです。罫線の高さの中央に置かれ、行はそのぶん高くなりません。32 のボタンは、折りたたむボタンと同じように線の上下にはみ出します。これは独立したコントロールなので、自分で名前を持ちます（アイコンだけの Button には `aria-label` が必要です）。折りたたむボタンの一部ではなく、Tab はそのボタンの後にここへ届き、セクションが折りたたまれている間も残ります。コントロールは 1 つだけです。2 つ置くと罫線の場所がほとんど残らず、操作が並ぶならセクションの中に置きます。`label` が必要です。"
+      },
+      "tr": {
+        "title": "Sonda Bir Denetim",
+        "text": "`end`, satırın sonuna, çizgiden sonra ve ondan 8 uzağa küçük bir denetim koyar: yalnızca simgeli bir hayalet [Button](#/Components/Button), bir [Tag](#/Components/Tag), kısa metinli bir Button. Bölümün adı olmayan, bölüm üzerinde iş gören şey içindir: ona ekle, hepsini göster. Çizgiye göre ortalanır ve satır onun yüzünden yükselmez: 32'lik bir düğme, katlayan düğme gibi satırın üstüne ve altına taşar. Kendi başına bir denetimdir, bu yüzden adını kendi söyler (yalnızca simgeli bir Button `aria-label` ister), katlayan düğmenin parçası değildir, Tab ona o düğmeden sonra ulaşır ve bölüm katlıyken de yerinde kalır. Yalnızca bir denetim: iki tanesi çizgiye çok az yer bırakır, bir dizi eylemin yeri ise bölümün içidir. Bir `label` gerektirir."
+      },
+      "ru": {
+        "title": "Элемент управления в конце",
+        "text": "`end` ставит один небольшой элемент управления в конец строки, после линии и в 8 от неё: призрачную [Button](#/Components/Button) с одним значком, [Tag](#/Components/Tag), Button с коротким текстом. Он для того, что действует на раздел и не является его названием: добавить в него, показать всё. Он стоит по центру линии, и строка из-за него не становится выше: кнопка высотой 32 выступает над строкой и под ней, как и кнопка, которая сворачивает раздел. Это самостоятельный элемент управления, поэтому он называет себя сам (Button с одним значком нужен `aria-label`), не входит в кнопку сворачивания, Tab доходит до него после этой кнопки, и он остаётся на месте, пока раздел свёрнут. Только один элемент: два оставляют линии слишком мало места, а ряду действий место внутри раздела. Ему нужен `label`."
+      },
+      "zh": {
+        "title": "末端的控件",
+        "text": "`end` 在行的末端放一个小控件，位于分隔线之后，距离线 8：仅图标的幽灵 [Button](#/Components/Button)、[Tag](#/Components/Tag)，或文字很短的 Button。它用于对这一节起作用、而不是这一节名称的东西：向其中添加、显示全部。它以分隔线为准垂直居中，行不会因此变高：32 的按钮会像折叠按钮一样，向上向下伸出这一行。它是一个独立的控件，所以它自己命名（仅图标的 Button 需要 `aria-label`），它不属于折叠按钮，Tab 在那个按钮之后到达它，并且在这一节折叠时仍然保留。只放一个控件：放两个会让分隔线所剩无几，而一排操作应放在这一节里面。它需要 `label`。"
+      },
+      "pt": {
+        "title": "Um Controle no Fim",
+        "text": "`end` coloca um controle pequeno no fim da linha, depois do traço e a 8 dele: um [Button](#/Components/Button) fantasma só com ícone, uma [Tag](#/Components/Tag), um Button de texto curto. Serve para o que age sobre a seção e não é o nome dela: adicionar a ela, mostrar tudo. Fica centralizado no traço e a linha não fica mais alta por causa dele: um botão de 32 passa da linha acima e abaixo, como o botão que recolhe. É um controle próprio, então ele se nomeia (um Button só com ícone precisa do seu `aria-label`), não faz parte do botão que recolhe, o Tab chega a ele depois desse botão, e ele continua ali enquanto a seção está recolhida. Um controle só: dois deixam pouco espaço para o traço, e uma fileira de ações pertence à seção. Precisa de um `label`."
+      }
+    },
     "Holding It Open Yourself": {
       "en": "`open` with `onToggle` when the app keeps the state, to remember it between visits or to fold several from one place. `onToggle` is called with the new state.\n",
       "ja": {

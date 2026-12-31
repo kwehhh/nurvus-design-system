@@ -67,7 +67,7 @@
   &[data-spacing="16"] { margin: $--space--16 0; }
 
   // variant="dashed": a lighter break.
-  &[data-variant="dashed"]:not([data-label]):not([data-collapsible]) { @include divider-dashes; }
+  &[data-variant="dashed"]:not([data-label]):not([data-collapsible]):not([data-end]) { @include divider-dashes; }
 
   // label: the words at the start and the rule running on after them.
   &[data-label] {
@@ -103,6 +103,29 @@
 
   .divider-toggle > .divider-trailing { margin-inline-start: 0; }
 
+  // end: one small control after the rule, 8 from the rule's end (metrics.json, endGap), at the row's end edge. It is
+  // as tall as the line's 20 and centres what it holds, so a 32 ghost box hangs 6 over the line above and below, as
+  // the fold button does, and the row is no taller. After the rule (which is the line's ::after) by its order.
+  .divider-end {
+    display: inline-flex;
+    flex: none;
+    order: 1;
+    align-items: center;
+    justify-content: center;
+    height: var(--nv-type-caption-line);
+  }
+
+  // A labelled rule with an end and no fold: the separator (the words and the rule) and the control side by side.
+  &[data-end] {
+    display: flex;
+    align-items: center;
+    gap: $divider-end-gap;
+    height: auto;
+    border-top: 0;
+
+    > .divider-line { flex: 1; min-width: 0; }
+  }
+
   // collapsible: the line, then the section that folds under it.
   &[data-collapsible] {
     height: auto;
@@ -125,6 +148,7 @@
   // the start of the line the box hangs out by its padding, so the words start on the content's line, as a flush
   // ghost's. On a touch screen it answers a press 44 tall.
   .divider-line { gap: $divider-toggle-gap; }
+  .divider-line[data-plain] { gap: $divider-label-gap; }
 
   .divider-toggle {
     $small: map-get($button-sizes, "small");

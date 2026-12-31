@@ -165,6 +165,40 @@ import { Divider, Layout, Panel, Text } from '@nurvus/ui';
 </Panel>
 ```
 
+### A Control at the End
+`end` puts one small control at the row's end, after the rule and 8 from it: an icon-alone ghost [Button](#/Components/Button), a [Tag](#/Components/Tag), a short text Button. It is for what acts on the section and is not its name: add to it, show all of it. It is centred on the rule and the row is no taller for it: a 32 button hangs over the line as the button that folds does. It is a control of its own, so it names itself (an icon-alone Button needs its `aria-label`), it is not part of the button that folds, Tab reaches it after that button, and it stays while the section is folded. One control only: two there leave the rule too little room, and a row of actions belongs in the section. It needs a `label`.
+```jsx
+import { Button, Divider, Layout, Panel, Text } from '@nurvus/ui';
+
+<Panel style={ { maxWidth: 420 } }>
+  <Text variant="body">Book the train before the 12th. Window seats.</Text>
+  <Divider spacing={ 16 } variant="dashed" label="Mesh" icon="link" trailing="2" collapsible end={ <Button type="ghost" tone="muted" size="small" icon="add" aria-label="Link a Note" /> }>
+    <Layout display="flex" flexDirection="column" itemSpacing={ 4 }>
+      <Text tone="muted">By the lake</Text>
+      <Text tone="muted">Packing list</Text>
+    </Layout>
+  </Divider>
+  <Divider spacing={ 16 } label="Photos" end={ <Button type="ghost" size="small">Add</Button> } />
+</Panel>
+```
+```js respawn
+import { Button, Divider, Layout, Panel, Text } from '@nurvus/ui/respawn';
+
+const panel = Panel({ style: { maxWidth: '420px' }, children: [
+  Text({ variant: 'body', children: 'Book the train before the 12th. Window seats.' }),
+  Divider({
+    spacing: 16, variant: 'dashed', label: 'Mesh', icon: 'link', trailing: '2', collapsible: true,
+    end: Button({ type: 'ghost', tone: 'muted', size: 'small', icon: 'add', 'aria-label': 'Link a Note' }),
+    children: Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 4, children: [
+      Text({ tone: 'muted', children: 'By the lake' }),
+      Text({ tone: 'muted', children: 'Packing list' }),
+    ] }),
+  }),
+  Divider({ spacing: 16, label: 'Photos', end: Button({ type: 'ghost', size: 'small', children: 'Add' }) }),
+] });
+document.getElementById('app').append(panel);
+```
+
 ### Holding It Open Yourself
 `open` with `onToggle` when the app keeps the state, to remember it between visits or to fold several from one place. `onToggle` is called with the new state.
 ```jsx

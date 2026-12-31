@@ -38,6 +38,13 @@ export interface DividerProps extends Omit<React.HTMLAttributes<HTMLElement>, 'o
    */
   trailing?: React.ReactNode;
   /**
+   * With a label, one small control at the row's end, after the rule and 8 from it: an icon-alone ghost Button, a Tag,
+   * a short text Button. It is centred on the rule and the row is no taller for it. It is a control of its own: it
+   * names itself, is not part of the label or of the button that folds, comes after that button in the tab order,
+   * and stays while the section is folded.
+   */
+  end?: React.ReactNode;
+  /**
    * With a label, the label is a button with a chevron that folds what the Divider holds (its children) under the line,
    * and opens it again: a section a person can put away. Screen readers hear a button named by the label, expanded or
    * collapsed; folded, what it held is out of the keyboard's reach.
@@ -70,6 +77,7 @@ export default function Divider({
   variant = 'solid',
   icon,
   trailing,
+  end,
   collapsible = false,
   open,
   defaultOpen = true,
@@ -97,6 +105,7 @@ export default function Divider({
   const dashed = variant === 'dashed' ? 'dashed' : undefined;
   const picture = icon ? <span className="divider-icon" aria-hidden="true" data-own={ typeof icon === 'string' ? undefined : '' }>{ typeof icon === 'string' ? <Icon name={ icon } /> : icon }</span> : null;
   const after = trailing === undefined || trailing === null || trailing === false || trailing === '' ? null : <span className="divider-trailing">{ trailing }</span>;
+  const last = end === undefined || end === null || end === false || end === '' ? null : <span className="divider-end">{ end }</span>;
   if (label && collapsible) {
     return (
       <div id={ id } className={ cls } data-spacing={ spacing } data-variant={ dashed } data-collapsible="" data-open={ shown } data-moving={ moving ? '' : undefined } { ...restProps }>
@@ -114,10 +123,25 @@ export default function Divider({
             { after }
             <span className="divider-chevron" aria-hidden="true" />
           </button>
+          { last }
         </div>
         <div className="divider-content" id={ `${dividerId}-content` } role="group" aria-labelledby={ `${dividerId}-toggle` }>
           <div className="divider-fold"><div className="divider-inner">{ children }</div></div>
         </div>
+      </div>
+    );
+  }
+  // With an end the separator is the row's first part and the control stands beside it: what a separator holds is not
+  // read, so a control cannot be inside one.
+  if (label && last) {
+    return (
+      <div id={ id } className={ cls } data-spacing={ spacing } data-variant={ dashed } data-end="" { ...restProps }>
+        <div className="divider-line" data-plain="" data-label={ labelAlign === 'start' ? '' : labelAlign } role="separator" aria-label={ label }>
+          { picture }
+          <span className="divider-label" aria-hidden="true">{ label }</span>
+          { after }
+        </div>
+        { last }
       </div>
     );
   }

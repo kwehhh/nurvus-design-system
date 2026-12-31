@@ -411,6 +411,9 @@ const CASES = [
   ['Divider inset, dashed', (L) => <L.Divider label="Mesh" labelAlign="inset" variant="dashed" spacing={ 16 } style={ { width: 320 } } />],
   ['Divider that folds, open', (L) => <L.Divider label="Mesh" labelAlign="inset" icon="link" collapsible spacing={ 16 } style={ { width: 320 } }><L.Layout display="flex"><L.Tag>By the lake</L.Tag></L.Layout></L.Divider>],
   ['Divider that folds, folded', (L) => <L.Divider label="Mesh" icon="link" collapsible defaultOpen={ false } spacing={ 16 } style={ { width: 320 } }><L.Layout display="flex"><L.Tag>By the lake</L.Tag></L.Layout></L.Divider>],
+  // end: one small control after the rule, 8 from it, at the row's end; the row stays 20.
+  ['Divider that folds, with an end', (L) => <L.Divider label="Mesh" labelAlign="inset" variant="dashed" icon="link" trailing="2" collapsible spacing={ 16 } style={ { width: 320 } } end={ <L.Button type="ghost" tone="muted" size="small" icon="add" aria-label="Link a Note" /> }><L.Layout display="flex"><L.Tag>By the lake</L.Tag></L.Layout></L.Divider>],
+  ['Divider with a label and an end', (L) => <L.Divider label="Photos" spacing={ 16 } style={ { width: 320 } } end={ <L.Button type="ghost" size="small">Add</L.Button> } />],
   // Kbd: a shortcut of two caps, one key from children.
   ['Kbd shortcut', (L) => <L.Kbd keys={ ['⌘', 'K'] } />, { deep: true }],
   ['Kbd one key', (L) => <L.Kbd>Esc</L.Kbd>, { deep: true }],

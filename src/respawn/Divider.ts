@@ -21,6 +21,8 @@ export interface DividerProps extends Omit<ElementProps, 'children'> {
   icon?: IconName | Node;
   /** With a label, something small after the words, 8 from them: a count, a Tag. In the button that folds, before the chevron and part of its name. */
   trailing?: Child;
+  /** With a label, one small control at the row's end, after the rule and 8 from it (an icon-alone ghost Button, a Tag, a short text Button): a control of its own, after the fold button in the tab order, shown while folded. */
+  end?: Child;
   /** With a label, the label is a button with a chevron that folds what the Divider holds (children) under the line. */
   collapsible?: boolean;
   /** With collapsible, whether the section shows, when you hold it: update({ open }) folds it in place. */
@@ -45,11 +47,12 @@ export default function Divider(props: DividerProps = {}): NurvusElement<HTMLEle
   let own: boolean | undefined;
   let last: { el: HTMLElement; props: DividerProps; set: (shown: boolean) => void } | null = null;
   return updatable((all: DividerProps) => {
-    const { spacing = 32, label, labelAlign = 'start', variant = 'solid', icon, trailing, collapsible = false, open, defaultOpen = true, onToggle, children, className, id, ...rest } = all;
+    const { spacing = 32, label, labelAlign = 'start', variant = 'solid', icon, trailing, end, collapsible = false, open, defaultOpen = true, onToggle, children, className, id, ...rest } = all;
     const cls = classNames(className as string | undefined, 'divider', CONSTANT.CLASS_PREFIX);
     const dashed = variant === 'dashed' ? 'dashed' : undefined;
     const picture = () => (icon ? { tag: 'span', className: 'divider-icon', 'aria-hidden': 'true', 'data-own': typeof icon === 'string' ? undefined : '', children: typeof icon === 'string' ? Icon({ name: icon }) : icon } : null);
     const after = () => (trailing === undefined || trailing === null || trailing === false || trailing === '' ? null : { tag: 'span', className: 'divider-trailing', children: trailing });
+    const tail = () => (end === undefined || end === null || end === false || end === '' ? null : { tag: 'span', className: 'divider-end', children: end });
     const align = labelAlign === 'start' ? '' : labelAlign;
     if (label && collapsible) {
       if (own === undefined) own = defaultOpen;
@@ -84,7 +87,7 @@ export default function Divider(props: DividerProps = {}): NurvusElement<HTMLEle
         ...rest,
         tag: 'div',
         children: [
-          { className: 'divider-line', 'data-label': align, children: toggle },
+          { className: 'divider-line', 'data-label': align, children: [toggle, tail()] },
           {
             className: 'divider-content',
             id: `${rootId}-content`,
@@ -116,6 +119,22 @@ export default function Divider(props: DividerProps = {}): NurvusElement<HTMLEle
       return el;
     }
     last = null;
+    // With an end the separator is the row's first part and the control stands beside it (a separator's own children are not read).
+    if (label && tail()) {
+      return spawn<HTMLElement>({
+        className: cls,
+        id,
+        'data-spacing': spacing,
+        'data-variant': dashed,
+        'data-end': '',
+        ...rest,
+        tag: 'div',
+        children: [
+          { className: 'divider-line', 'data-plain': '', 'data-label': align, role: 'separator', 'aria-label': label, children: [picture(), { tag: 'span', className: 'divider-label', 'aria-hidden': 'true', children: label }, after()] },
+          tail(),
+        ],
+      });
+    }
     if (label) {
       return spawn<HTMLElement>({
         className: cls,

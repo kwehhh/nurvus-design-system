@@ -109,3 +109,24 @@ test('trailing follows the words 8 away, and an own mark is 16 tall with its wid
   }
   assert.ok(fs.readFileSync('native/src/Divider.tsx', 'utf8').includes('ownMark(icon, ink)'));
 });
+
+// Round 101: end, one small control after the rule.
+test('end is 8 from the rule as the fold button is, as tall as the line, after the rule; on the web, in Respawn and on a phone', () => {
+  assert.equal(metrics.endGap, metrics.toggleGap);
+  assert.ok(STEPS.includes(metrics.endGap));
+  const scss = fs.readFileSync('src/components/Divider/Divider.scss', 'utf8');
+  const end = scss.slice(scss.indexOf('  .divider-end {'), scss.indexOf('}', scss.indexOf('  .divider-end {')));
+  assert.ok(end.includes('order: 1;'));
+  assert.ok(end.includes('height: var(--nv-type-caption-line);'));
+  assert.ok(scss.includes('gap: $divider-end-gap;'));
+  // A dashed row with an end is a row, not a 1px rule.
+  assert.ok(scss.includes('&[data-variant="dashed"]:not([data-label]):not([data-collapsible]):not([data-end])'));
+  for (const file of ['src/components/Divider/Divider.tsx', 'src/respawn/Divider.ts']) {
+    const src = fs.readFileSync(file, 'utf8');
+    assert.ok(src.includes('divider-end'), file);
+    assert.ok(src.includes('data-plain'), file);
+  }
+  const native = fs.readFileSync('native/src/Divider.tsx', 'utf8');
+  assert.ok(native.includes('gap: metrics.endGap'));
+  assert.ok(native.includes('testID="nurvus-divider-end"'));
+});

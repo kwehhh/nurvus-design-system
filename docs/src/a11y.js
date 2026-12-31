@@ -166,7 +166,7 @@ export const COMPONENT_A11Y = {
       '2.5.8': 'One that folds: on a touch screen the button answers a press 44 tall, though its words are 20.',
       '4.1.2': 'One that folds: a button named by the label, expanded or collapsed (aria-expanded), that says which section it controls (aria-controls); the icon and the chevron are hidden from screen readers.',
     },
-    note: 'Decorative to the eye (the border role has no contrast minimum); the headings either side carry the structure.',
+    note: 'Decorative to the eye (the border role has no contrast minimum); the headings either side carry the structure. A control given as end is the app\'s own: it names itself, stands outside the separator and outside the button that folds (it is in neither\'s name), takes the Tab after that button, and stays while the section is folded.',
   },
   Skeleton: {
     meets: {
