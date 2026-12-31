@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import { Pressable } from './Reach';
+import CloseGrow from './IconGrow';
 import Svg, { Rect } from 'react-native-svg';
 import { seeThrough } from './color';
 import motion from './shared/motion.json';
@@ -24,6 +25,8 @@ export interface NavToggleProps extends Omit<PressableProps, 'children' | 'style
   label?: string;
   /** The id of the navigation it controls (aria-controls). */
   controls?: string;
+  /** Whether its picture grows a little (1.15, in 0.2s) while pressed (and under a pointer or the keyboard on the web), as an icon-alone ghost Button's icon. On unless turned off. As @nurvus/ui's. */
+  iconGrow?: boolean;
   /** React Native styles, after NURVUS's. */
   style?: StyleProp<ViewStyle>;
 }
@@ -122,6 +125,7 @@ export default function NavToggle({
   lines = 'even',
   label = 'navigation',
   controls,
+  iconGrow = true,
   style,
   onHoverIn,
   onHoverOut,
@@ -192,8 +196,11 @@ export default function NavToggle({
     >
       { (state) => {
         const ink = hovered || state.pressed ? colors.accent : colors.text;
+        // iconGrow: the picture grows by the icon button's step while pressed, under a pointer or with the keyboard on it.
+        const grown = iconGrow && !restProps.disabled && (hovered || state.pressed || byKeys((state as typeof state & { focused?: boolean }).focused));
         if (sidebar) {
           return (
+            <CloseGrow grow={ motion.iconButton.grow } on={ grown }>
             <View aria-hidden style={ { width: SIZE, height: SIZE } }>
               <Svg width={ SIZE } height={ SIZE } viewBox="0 0 24 24" style={ { position: 'absolute' } }>
                 <Rect x={ 2.5 } y={ 4 } width={ 19 } height={ 16 } rx={ 2.5 } fill="none" stroke={ ink } strokeWidth={ 2 } strokeLinejoin="round" />
@@ -215,11 +222,13 @@ export default function NavToggle({
                 } }
               />
             </View>
+            </CloseGrow>
           );
         }
         const bars = barsOf(morph, p);
         const origin = FROM_LEFT.includes(morph) ? 'left center' : 'center';
         return (
+          <CloseGrow grow={ motion.iconButton.grow } on={ grown }>
           <Animated.View aria-hidden style={ [BOX, morph === 'spin' ? { transform: [{ rotate: spun.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] }) }] } : null] }>
             { bars.map((bar, i) => (
               <Animated.View
@@ -228,6 +237,7 @@ export default function NavToggle({
               />
             )) }
           </Animated.View>
+          </CloseGrow>
         );
       } }
     </Pressable>

@@ -1,5 +1,5 @@
 ### The Sun by Day, the Moon by Night
-The light / dark switch: a ghost icon button showing the sun while the light side is on and the moon while the dark side is. When `dark` changes, the two turn a quarter circle and swap, one shrinking and fading out as the other grows in (0.5 s); with reduced motion they swap at once. The motion is the component's own, so every app that uses it moves the same way. It does not set the theme: your app keeps `dark` and sets its own theme in `onChange`, so it works with any pair of themes. Click it.
+The light / dark switch: a ghost icon button showing the sun while the light side is on and the moon while the dark side is. When `dark` changes, the two turn a quarter circle and swap, one shrinking and fading out as the other grows in (0.5 s); with reduced motion they swap at once. The motion is the component's own, so every app that uses it moves the same way. It does not set the theme: your app keeps `dark` and sets its own theme in `onChange`, so it works with any pair of themes. Under the pointer and with the keyboard on it the sun or moon grows a little, as every icon-alone ghost [Button](#/Components/Button) does (`iconGrow={false}` leaves it still). Click it.
 ```jsx
 import React from 'react';
 import { Text, ThemeToggle } from '@nurvus/ui';

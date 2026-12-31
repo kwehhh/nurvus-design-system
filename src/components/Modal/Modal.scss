@@ -74,6 +74,9 @@
     --nurvus-modal-footer-above: #{$modal-footer-above-wide};
   }
   padding: var(--nurvus-modal-pad);
+  // flush: no padding of its own (a drawing board, a picture). The one number every part of the window reads goes to
+  // 0, so the head, what scrolls and the footer lose their sides together and nothing is pulled past the box.
+  [data-flush="true"] > & { --nurvus-modal-pad: 0px; }
   border: 1px solid edge(var(--nv-border));
   border-radius: corner($modal-radius);
   // --nv-raised: the lighter of the page and the card (white in a light theme, the raised card in a dark one), the

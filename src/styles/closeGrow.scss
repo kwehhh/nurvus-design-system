@@ -30,6 +30,27 @@
 // iconButton.grow: 1.15 in 0.2s), so every tool in a row answers alike; a close X keeps its own step above. Only the
 // icon moves: the square, its reach, its wash and its ring stay. Disabled or busy, it stays still; with less motion
 // asked for, nothing moves. Include it on the button, whose child is the icon.
+// The same step for a picture that is not a named icon: an app's own svg in a Button, ThemeToggle's sun and moon,
+// NavToggle's bars. It uses the `scale` property, not `transform`, so it adds to a transform the picture already has
+// (the sun and moon turn, the bars fold into an X). `$what`: the pictures, from the button. `$keep`: the transitions
+// they already have, kept beside the new one.
+@mixin own-icon-grow($what, $keep: null) {
+  $list: scale $motion-icon-button-grow-duration $motion-icon-button-grow-easing;
+  @if $keep { $list: #{$list}, #{$keep}; }
+  #{$what} { transition: $list; }
+
+  @media (hover: hover) {
+    &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover #{$what} { scale: $motion-icon-button-grow-scale; }
+  }
+
+  &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):focus-visible #{$what} { scale: $motion-icon-button-grow-scale; }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover #{$what},
+    &:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):focus-visible #{$what} { scale: none; }
+  }
+}
+
 @mixin icon-grow {
   > .icon:not([data-icon="close"]) { transition: transform $motion-icon-button-grow-duration $motion-icon-button-grow-easing; }
 

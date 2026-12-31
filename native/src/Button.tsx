@@ -12,6 +12,7 @@ import motion from './shared/motion.json';
 import { FlushMax, TitleBarInk } from './Bevel';
 import { ButtonJoinContext } from './ButtonGroup';
 import Wings from './Wings';
+import CloseGrow from './IconGrow';
 import { InheritContext, corner, face, useNurvusFonts, useNurvusTheme, type NurvusTheme } from './theme';
 import { byKeys } from './byKeys';
 
@@ -40,7 +41,7 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> 
   flush?: boolean | 'start' | 'end';
   /** An icon alone drawn at another size than its own 20 (16 on mini), in px. It keeps the set's own line and its square stays its size's. Ignored with a label. */
   iconSize?: number;
-  /** An icon alone: whether its icon grows a little (1.15, in 0.2s) while it is pressed (and under a pointer or the keyboard on the web). On by default for a ghost, off for the other types. As @nurvus/ui's Button. */
+  /** An icon alone: whether its icon grows a little (1.15, in 0.2s) while it is pressed (and under a pointer or the keyboard on the web). On by default for a ghost, off for the other types. With no `icon`, on a button whose child is its picture (your own element), iconGrow makes that picture grow the same way: off unless asked. As @nurvus/ui's Button. */
   iconGrow?: boolean;
   /**
    * The button opens and shuts something under it: the wings (the chevron of everything that opens) after its words,
@@ -183,33 +184,6 @@ function Hairline({ color, radius, corners, open }: { color: string; radius: num
 const GROW = motion.close.grow;
 // An icon alone on a ghost (a tool in a row): its icon's smaller step (motion.json, iconButton).
 const ICON_GROW = motion.iconButton.grow;
-
-/**
- * A close button's X (an icon alone, the close icon) grows to 1.25 of its size under the pointer, with the keyboard on
- * it, and while it is pressed (a touch screen has no pointer), then goes back the same way: motion.json `close`, the
- * web's closeGrow.scss. Only the icon moves, so the button's box and its reach keep their size. Nothing moves when the
- * phone asks for less motion.
- */
-function CloseGrow({ on, children, grow = GROW }: { on: boolean; children: React.ReactNode; grow?: { ms: number; easing: number[]; scale: number } }) {
-  const grown = React.useRef(new Animated.Value(0)).current;
-  const [still, setStill] = React.useState(false);
-  React.useEffect(() => {
-    let live = true;
-    AccessibilityInfo.isReduceMotionEnabled().then((reduce) => { if (live) setStill(reduce); }).catch(() => {});
-    return () => { live = false; };
-  }, []);
-  React.useEffect(() => {
-    const [x1, y1, x2, y2] = grow.easing;
-    const run = Animated.timing(grown, { toValue: on && !still ? 1 : 0, duration: grow.ms, easing: Easing.bezier(x1, y1, x2, y2), useNativeDriver: Platform.OS !== 'web' });
-    run.start();
-    return () => run.stop();
-  }, [on, still, grown, grow]);
-  return (
-    <Animated.View testID="button-close-grow" style={ { transform: [{ scale: grown.interpolate({ inputRange: [0, 1], outputRange: [1, grow.scale] }) }] } }>
-      { children }
-    </Animated.View>
-  );
-}
 
 /**
  * A button: NURVUS's sizes (metrics.json), looks and tones, drawn with Pressable. Any other prop (onPress, disabled,
@@ -358,7 +332,9 @@ export default function Button({
             })() : null }
             { React.Children.map(children, (child) => {
               if (typeof child === 'number') return <RNText numberOfLines={ metrics.labelLines } style={ [label, { color: words }] }>{ child }</RNText>;
-              if (typeof child !== 'string') return child;
+              // iconGrow with no `icon`: the picture given as a child grows by the icon button's step (an app's own mark,
+              // ThemeToggle's sun and moon).
+              if (typeof child !== 'string') return iconGrow && !icon && React.isValidElement(child) ? <CloseGrow grow={ ICON_GROW } on={ !disabled && !loading && (pressed || !!hovered || !!focused) }>{ child }</CloseGrow> : child;
               // The web's spaces: runs become one, and none at either end ("In progress " before a Badge), as a
               // browser lays out words beside other parts in a row.
               // One line (metrics.json labelLines), as the web's white-space: nowrap: squeezed, React Native ends the words

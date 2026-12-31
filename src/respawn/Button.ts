@@ -74,6 +74,7 @@ export default function Button(props: ButtonProps = {}): NurvusElement<HTMLButto
       ...(shape !== 'default' ? { 'data-shape': shape } : null),
       ...((icon || wings !== undefined) && iconAlone(children) && !(icon && wings !== undefined) ? { 'data-icon-only': '' } : null),
       ...(iconGrow !== undefined && icon && iconAlone(children) && iconGrow !== (type === 'ghost') ? { 'data-icon-grow': iconGrow ? '' : 'false' } : null),
+      ...(iconGrow && !icon && children !== undefined && children !== null ? { 'data-icon-grow': 'own' } : null),
       ...(flush && type === 'ghost' ? { 'data-flush': flush === true ? '' : flush } : null),
       ...(link ? { href } : { type: htmlType }),
       ...rest,

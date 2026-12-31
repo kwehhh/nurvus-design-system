@@ -17,6 +17,8 @@ export interface ThemeToggleProps extends Omit<PressableProps, 'children' | 'sty
   size?: ButtonSize;
   /** The sun and moon drawn at another size than their own 20 (16 on mini), in px, as a Button's `iconSize`. They keep the set's own line and the square stays its size's. */
   iconSize?: number;
+  /** Whether the sun and moon grow a little (1.15, in 0.2s) while pressed (and under a pointer or the keyboard on the web), as an icon-alone ghost Button's icon. On unless turned off. As @nurvus/ui's. */
+  iconGrow?: boolean;
   /** A second action when it is held, as a Button's `onHold`: held `holdTime` (1 s), onHold runs, and a ring fills round it from 0.3 s; letting go after it does not also switch. For an app with more than two themes: the hold opens them all. A shortcut, never the only way. */
   onHold?: () => void;
   /** With onHold: how long to hold, in ms; 1000 unless set. */
@@ -42,6 +44,7 @@ export default function ThemeToggle({
   label = 'Dark mode',
   size = 'small',
   iconSize,
+  iconGrow = true,
   disabled,
   onPress,
   style,
@@ -87,6 +90,7 @@ export default function ThemeToggle({
     <Button
       type="ghost"
       size={ size }
+      iconGrow={ iconGrow }
       disabled={ disabled }
       accessibilityRole="switch"
       accessibilityLabel={ label }

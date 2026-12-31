@@ -2,6 +2,7 @@
 // transition of the same parts, so a change is one smooth motion.
 @import "../../styles/variables.scss";
 @import "../../styles/motion.scss";
+@import "../../styles/closeGrow.scss";
 
 // Fast out, gentle settle (250ms): the Sidebar's, src/styles/motion.json (sidebar.slide).
 $nav-ease: $motion-sidebar-slide-easing;
@@ -27,6 +28,13 @@ $bar-gap: 0.375rem; // 6px at the default text size: the bars sit 0, 6 and 12px 
 
   &:hover { background: color-mix(in srgb, var(--nv-text) 8%, transparent); color: var(--nv-accent); }
   &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: 2px; }
+
+  // iconGrow (on unless turned off): the picture grows as an icon-alone ghost Button's icon does (closeGrow.scss), by
+  // `scale`, which adds to the bars' own turn into an X.
+  &[data-icon-grow] {
+    @include own-icon-grow("> .nav-toggle-panel");
+    @include own-icon-grow("> .nav-toggle-bars", "transform 0.35s #{$nav-ease}");
+  }
 
   // The hamburger: three 2px bars in a 1.125rem x 0.875rem box (an icon's 20px live area).
   .nav-toggle-bars {

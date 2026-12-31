@@ -54,7 +54,8 @@ export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
    * An icon alone: whether its icon grows a little (1.15, in 0.2s) under the pointer and with the keyboard on it, and
    * while pressed on a touch screen. Only the icon moves; the button's square stays. On by default for a ghost (a tool
    * in a row), off for the other types, whose fill answers already; a close X has its own step. Nothing moves when the
-   * device asks for less motion.
+   * device asks for less motion. With no `icon`, on a button whose children are its picture (your own svg or img, with
+   * an `aria-label` for its name), `iconGrow` makes that picture grow the same way: off unless asked.
    */
   iconGrow?: boolean;
   /**
@@ -168,6 +169,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     ...((icon || wings !== undefined) && iconAlone(children) && !(icon && wings !== undefined) ? { 'data-icon-only': '' } : null),
     // iconGrow: a ghost's icon alone grows unless told not to; another type's only when asked (see `iconGrow`).
     ...(iconGrow !== undefined && icon && iconAlone(children) && iconGrow !== (type === 'ghost') ? { 'data-icon-grow': iconGrow ? '' : 'false' } : null),
+    // iconGrow with no `icon`: the pictures given as children grow (an app's own svg, ThemeToggle's sun and moon).
+    ...(iconGrow && !icon && children !== undefined && children !== null ? { 'data-icon-grow': 'own' } : null),
     // Flush is a ghost's (see `flush`): both sides (''), or the one named. An icon alone says how far, in rem.
     ...(flush && type === 'ghost' ? { 'data-flush': flush === true ? '' : flush } : null),
   };

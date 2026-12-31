@@ -17,6 +17,8 @@ export interface ThemeToggleProps extends Omit<React.ButtonHTMLAttributes<HTMLBu
   size?: ButtonSize;
   /** The sun and moon drawn at another size than their own 20 (16 on mini), in px, as a Button's `iconSize`. They keep the set's own line and the square stays its size's. */
   iconSize?: number;
+  /** Whether the sun and moon grow a little (1.15, in 0.2s) under the pointer and with the keyboard on it, as an icon-alone ghost Button's icon does. On unless turned off. */
+  iconGrow?: boolean;
   /**
    * A second action when it is held, as a Button's `onHold`: held `holdTime` (1 s), onHold runs, and a ring fills round
    * it from 0.3 s; letting go after it does not also switch. For a site with more than two themes: the hold opens them
@@ -44,6 +46,7 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(functi
   label = 'Dark mode',
   size = 'small',
   iconSize,
+  iconGrow = true,
   className,
   onClick,
   ...restProps
@@ -56,6 +59,7 @@ const ThemeToggle = React.forwardRef<HTMLButtonElement, ThemeToggleProps>(functi
       size={ size }
       htmlType="button"
       className={ classNames(className, 'theme-toggle') }
+      iconGrow={ iconGrow }
       role="switch"
       aria-checked={ dark }
       aria-label={ label }

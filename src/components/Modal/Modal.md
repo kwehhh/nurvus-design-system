@@ -695,3 +695,38 @@ document.getElementById('app').append(Button({
   onClick: () => { trail = ['trip']; modal.update(content('end')); modal.update({ visible: true }); },
 }));
 ```
+
+### No Padding of Its Own
+`flush` takes the window's own padding away, so what it holds runs to its edges: a drawing board, a picture, a map. The head, what scrolls and the footer lose their sides together. Use it rather than setting the box's padding to 0 in your own CSS: what scrolls is pulled out by the window's padding, so a focus ring at its edge is drawn whole, and with the padding gone from the box alone it would be wider than the box. What you put inside brings its own room where it needs some.
+```jsx
+import React from 'react';
+import { Button, Modal } from '@nurvus/ui';
+
+const Board = () => {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <>
+      <Button type="secondary" onClick={ () => setOpen(true) }>Open the Board</Button>
+      <Modal visible={ open } onClose={ () => setOpen(false) } label="Drawing board" flush>
+        <div style={ { height: 240, display: 'grid', placeItems: 'center', background: 'var(--nv-surface)', color: 'var(--nv-text-muted)' } }>The board runs to the window's edges.</div>
+      </Modal>
+    </>
+  );
+};
+<Board />
+```
+
+```js respawn
+import { Button, Modal, spawn } from '@nurvus/ui/respawn';
+
+const modal = Modal({
+  visible: false,
+  mountEl: document.body,
+  onClose: () => modal.update({ visible: false }),
+  label: 'Drawing board',
+  flush: true,
+  children: spawn({ style: { height: '240px', display: 'grid', placeItems: 'center', background: 'var(--nv-surface)', color: 'var(--nv-text-muted)' }, children: 'The board runs to the window\'s edges.' }),
+});
+
+document.getElementById('app').append(Button({ type: 'secondary', onClick: () => modal.update({ visible: true }), children: 'Open the Board' }));
+```

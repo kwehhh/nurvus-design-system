@@ -48,6 +48,13 @@ export interface ModalProps extends Omit<React.HTMLAttributes<HTMLDivElement>, '
    */
   footerNote?: React.ReactNode;
   /**
+   * No padding of its own: what it holds runs to the window's edges (a drawing board, a picture, a map). The head, what
+   * scrolls and the footer all lose their side padding together, so nothing reaches past the box. Without it, don't
+   * set the box's padding to 0 in CSS: what scrolls is pulled out by the box's padding to keep focus rings whole, and
+   * would be wider than the box. (The padding is `--nurvus-modal-pad`; `flush` sets it to 0.)
+   */
+  flush?: boolean;
+  /**
    * What it grows out of, and shrinks back into: the card or row that was pressed (the element, or a function that
    * finds it). It then opens from that thing's place in 0.28s instead of from below, and the thing is hidden while the
    * modal is open, as if it had become it. Left out, or nothing found, or with less motion asked for: its own motion.
@@ -120,6 +127,7 @@ export default function Modal({
   children,
   footer,
   footerNote,
+  flush = false,
   openFrom,
   openFromAnchors,
   contentKey,
@@ -179,7 +187,7 @@ export default function Modal({
 
   const titleId = `${modalId}-title`;
   const modal = (
-    <div className={ classNames('modal-portal', CONSTANT.CLASS_PREFIX) } data-state={ state } data-size={ size } data-footer={ footer ? 'true' : undefined }>
+    <div className={ classNames('modal-portal', CONSTANT.CLASS_PREFIX) } data-state={ state } data-size={ size } data-footer={ footer ? 'true' : undefined } data-flush={ flush ? 'true' : undefined }>
       <div className={ classNames('modal-scrim', CONSTANT.CLASS_PREFIX) } aria-hidden="true" onClick={ () => onClose?.() } />
       <div
         ref={ ref }

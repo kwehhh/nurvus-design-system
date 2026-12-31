@@ -3,6 +3,7 @@
 @import "../../styles/variables.scss";
 // How the two swap: src/styles/motion.json, themeToggle (the one copy; React Native runs the same numbers).
 @import "../../styles/motion.scss";
+@import "../../styles/closeGrow.scss";
 
 $turn: $motion-theme-toggle-turn-degrees * 1deg;
 
@@ -20,6 +21,12 @@ $turn: $motion-theme-toggle-turn-degrees * 1deg;
     transition:
       transform $motion-theme-toggle-turn-duration $motion-theme-toggle-turn-easing,
       opacity $motion-theme-toggle-fade-duration $motion-theme-toggle-fade-easing;
+  }
+
+  // iconGrow (on unless turned off): the sun and moon grow as an icon-alone ghost's icon does, by `scale`, which adds
+  // to the turn they make when the theme changes. Their own transitions are kept beside it.
+  &[data-icon-grow="own"] {
+    @include own-icon-grow("> .icon", "transform #{$motion-theme-toggle-turn-duration} #{$motion-theme-toggle-turn-easing}, opacity #{$motion-theme-toggle-fade-duration} #{$motion-theme-toggle-fade-easing}");
   }
 
   // Day: the sun; the moon waits a quarter turn back, half its size, see-through.

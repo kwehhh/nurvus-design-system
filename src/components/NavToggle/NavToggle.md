@@ -98,4 +98,4 @@ const note = Text({ variant: 'caption', tone: 'muted', children: said() });
 document.getElementById('app').append(Layout({ display: 'flex', alignItems: 'center', itemSpacing: 24, children: [...toggles, note] }));
 ```
 
-Give it `controls` (the navigation's id) so screen readers can follow it there, and when your app has a shortcut for it, say so with `aria-keyshortcuts` and a [Tooltip](#/Components/Tooltip) with the keys. The docs header does: <kbd>⌘</kbd> <kbd>B</kbd>.
+Give it `controls` (the navigation's id) so screen readers can follow it there, and when your app has a shortcut for it, say so with `aria-keyshortcuts` and a [Tooltip](#/Components/Tooltip) with the keys. The docs header does: <kbd>⌘</kbd> <kbd>B</kbd>. Under the pointer and with the keyboard on it its picture grows a little, as every icon-alone ghost [Button](#/Components/Button) does; `iconGrow={false}` leaves it still.

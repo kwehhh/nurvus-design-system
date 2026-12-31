@@ -36,6 +36,8 @@ export interface ModalProps extends ElementProps {
   footer?: Child;
   /** With a footer, one line above its buttons, under the footer's hairline and 8 from the buttons: what the press will do when the button's words cannot say it all. Give your words an id and the action aria-describedby that id. */
   footerNote?: Child;
+  /** No padding of its own: what it holds runs to the window's edges (a drawing board, a picture). Sets --nurvus-modal-pad to 0. */
+  flush?: boolean;
   /** What it grows out of, and shrinks back into: the card or row that was pressed (the element, or a function that finds it). Hidden while the modal is open. As the React Modal's. */
   openFrom?: ExpandOrigin;
   /** With openFrom, what keeps its place while the rest fades: pairs of CSS selectors, one in the thing pressed and one in the modal. */
@@ -78,7 +80,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
   const scrim = spawn({ className: classNames('modal-scrim', CONSTANT.CLASS_PREFIX), 'aria-hidden': 'true', onClick: () => current.onClose?.() });
 
   const build = () => {
-    const { title, label, children, footer, footerNote, className, visible: _visible, size: _size, onClose: _onClose, onClosed: _onClosed, id: _id, openFrom: _openFrom, openFromAnchors: _anchors, contentKey, swap: _swap, swapFrom: _swapFrom, events, ...rest } = current;
+    const { title, label, children, footer, footerNote, flush: _flush, className, visible: _visible, size: _size, onClose: _onClose, onClosed: _onClosed, id: _id, openFrom: _openFrom, openFromAnchors: _anchors, contentKey, swap: _swap, swapFrom: _swapFrom, events, ...rest } = current;
     const titleId = `${modalId}-title`;
     const content = [
       title
@@ -138,6 +140,7 @@ export default function Modal(props: ModalProps = {}): NurvusElement<HTMLDivElem
     portal.setAttribute('data-state', state);
     portal.setAttribute('data-size', current.size ?? 'medium');
     if (current.footer) portal.setAttribute('data-footer', 'true'); else portal.removeAttribute('data-footer');
+    if (current.flush) portal.setAttribute('data-flush', 'true'); else portal.removeAttribute('data-flush');
   };
   sync();
 

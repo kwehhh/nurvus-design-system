@@ -21,6 +21,8 @@ export interface NavToggleProps extends ElementProps {
   label?: string;
   /** The id of the navigation it controls (aria-controls). */
   controls?: string;
+  /** Whether its picture grows a little under the pointer and with the keyboard on it, as an icon-alone ghost Button's icon. On unless turned off. */
+  iconGrow?: boolean;
 }
 
 /**
@@ -28,7 +30,7 @@ export interface NavToggleProps extends ElementProps {
  * toggle.update({ open }) changes it in place, so the shapes animate.
  */
 export default function NavToggle(props: NavToggleProps): NurvusElement<HTMLButtonElement, NavToggleProps> {
-  const draw = ({ open, variant = 'hamburger', morph = 'slide', lines = 'even', label = 'navigation', controls, className, ...rest }: NavToggleProps) => {
+  const draw = ({ open, variant = 'hamburger', morph = 'slide', lines = 'even', label = 'navigation', controls, iconGrow = true, className, ...rest }: NavToggleProps) => {
     const sidebar = variant === 'sidebar';
     return spawn<HTMLButtonElement>({
       tag: 'button',
@@ -38,6 +40,7 @@ export default function NavToggle(props: NavToggleProps): NurvusElement<HTMLButt
       'data-morph': sidebar ? undefined : morph,
       'data-lines': sidebar ? undefined : lines,
       'data-open': open,
+      'data-icon-grow': iconGrow ? '' : undefined,
       'aria-expanded': open,
       'aria-controls': controls,
       'aria-label': `${open ? 'Hide' : 'Show'} ${label}`,

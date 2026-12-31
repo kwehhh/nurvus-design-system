@@ -18,6 +18,8 @@ export interface ThemeToggleProps extends ElementProps {
   size?: ButtonSize;
   /** The sun and moon drawn at another size than their own 20 (16 on mini), in px. As the React ThemeToggle. */
   iconSize?: number;
+  /** Whether the sun and moon grow a little under the pointer and with the keyboard on it, as an icon-alone ghost Button's icon. On unless turned off. */
+  iconGrow?: boolean;
   /** A second action when it is held (1 s): a ring fills round it from 0.3 s, and letting go does not also switch. A shortcut, never the only way. As the React ThemeToggle. */
   onHold?: () => void;
   /** With onHold: how long to hold, in ms; 1000 unless set. */
@@ -32,12 +34,13 @@ export interface ThemeToggleProps extends ElementProps {
  */
 export default function ThemeToggle(props: ThemeToggleProps): NurvusElement<HTMLButtonElement, ThemeToggleProps> {
   let current = props;
-  const draw = ({ dark, onChange, label = 'Dark mode', size = 'small', iconSize, className, onClick, ...rest }: ThemeToggleProps) => {
+  const draw = ({ dark, onChange, label = 'Dark mode', size = 'small', iconSize, iconGrow = true, className, onClick, ...rest }: ThemeToggleProps) => {
     const look = iconLook(size, true, iconSize);
     return Button({
       type: 'ghost',
       size,
       htmlType: 'button',
+      iconGrow,
       className: classNames(className, 'theme-toggle'),
       role: 'switch',
       'aria-checked': !!dark,

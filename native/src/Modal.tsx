@@ -40,6 +40,8 @@ export interface ModalProps extends Omit<ViewProps, 'children' | 'style'> {
    * action an accessibilityHint with the same words, so a screen reader hears them with the button. As @nurvus/ui's.
    */
   footerNote?: React.ReactNode;
+  /** No padding of its own: what it holds runs to the window's edges (a drawing board, a picture, a map). As @nurvus/ui's. */
+  flush?: boolean;
   /**
    * Says which thing it is showing (a note's id). Change it while the modal is open, with the new title, content and
    * footer, and the modal swaps one for the other: what it held slides out one way as the new slides in from the other,
@@ -82,7 +84,7 @@ const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
  * the phone asks for less motion). On a phone it takes the screen's width, 16 from each edge. Reads the phone's
  * insets from react-native-safe-area-context's SafeAreaProvider (an Expo app has one); without it, none.
  */
-export default function Modal({ visible = false, onClose, onClosed, title, label, size = 'medium', children, footer, footerNote, contentKey, swap = 'slide', swapFrom = 'end', id, style, ...restProps }: ModalProps) {
+export default function Modal({ visible = false, onClose, onClosed, title, label, size = 'medium', children, footer, footerNote, flush = false, contentKey, swap = 'slide', swapFrom = 'end', id, style, ...restProps }: ModalProps) {
   const { colors, look: themeLook, bevelShadows } = useNurvusTheme();
   const fonts = useNurvusFonts();
   const { width, height: screen } = useWindowDimensions();
@@ -126,7 +128,7 @@ export default function Modal({ visible = false, onClose, onClosed, title, label
   // A name alone is a phone's number; from wideFrom up (640, where a phone ends: shared/phone.ts) its Wide twin holds.
   const wide = width >= metrics.wideFrom;
   const edge = wide ? metrics.edgeWide : metrics.edge;
-  const pad = wide ? metrics.paddingWide : metrics.padding;
+  const pad = flush ? 0 : wide ? metrics.paddingWide : metrics.padding;
   const headBelow = wide ? metrics.headBelowWide : metrics.headBelow;
   // The footer is framed as the window is: from its hairline to the buttons is the window's own padding (footerAbove),
   // the same as under them and beside them; what scrolls keeps bodyBelowFooter over the hairline.

@@ -18,6 +18,8 @@ export interface NavToggleProps extends Omit<React.ButtonHTMLAttributes<HTMLButt
   label?: string;
   /** The id of the navigation it controls (aria-controls). */
   controls?: string;
+  /** Whether its picture grows a little (1.15, in 0.2s) under the pointer and with the keyboard on it, as an icon-alone ghost Button's icon does. On unless turned off. */
+  iconGrow?: boolean;
   /** Custom class name. */
   className?: string;
 }
@@ -37,6 +39,7 @@ export default function NavToggle({
   lines = 'even',
   label = 'navigation',
   controls,
+  iconGrow = true,
   className,
   ...restProps
 }: NavToggleProps) {
@@ -49,6 +52,7 @@ export default function NavToggle({
       data-morph={ sidebar ? undefined : morph }
       data-lines={ sidebar ? undefined : lines }
       data-open={ open }
+      data-icon-grow={ iconGrow ? '' : undefined }
       aria-expanded={ open }
       aria-controls={ controls }
       aria-label={ `${open ? 'Hide' : 'Show'} ${label}` }

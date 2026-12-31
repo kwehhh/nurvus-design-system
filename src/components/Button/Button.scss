@@ -47,6 +47,10 @@
   &[data-icon-only][data-type="ghost"]:not([data-icon-grow="false"]),
   &[data-icon-only][data-icon-grow=""] { @include icon-grow; }
 
+  // iconGrow on a button whose picture is the app's own (no `icon`: an svg, an img or Icons given as children): the
+  // same step, on each picture.
+  &[data-icon-grow="own"] { @include own-icon-grow("> :is(svg, img, .icon)"); }
+
   // wings (a button that opens something under it): the one chevron (wings.scss), as a Dropdown's button draws it:
   // 6 × 6, 2 more than the row's 8 after the words; alone, in the square's middle.
   .button-wings {
