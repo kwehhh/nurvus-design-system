@@ -243,6 +243,40 @@ export default function Actions() {
         (a sheet&apos;s Close, a notification&apos;s Dismiss, clearing a search box) removes nothing, so it doesn&apos;t ask.
       </T></p>
       <RemoveDemo />
+      <p className="gd-p"><T>
+        <strong>Taking a link away is a remove too.</strong> A button that ends a link between two things (a note
+        linked to another, a person watching a run, a tag on a photo) deletes neither of them, and it is still
+        <code>danger</code>, and it still asks: to the person pressing it, something they had is gone from where it was,
+        and they can&apos;t tell from the button whether the thing itself went with it. So the question says what stays
+        (&ldquo;The note itself is kept&rdquo;). Because nothing was deleted, it can be put back: when it is done, say so
+        with an Undo (<a href={ href('Components', 'Toast') }>Toast</a>), which a delete can&apos;t offer. The Undo comes
+        after the question, not in place of it: an Undo that has gone by the time the slip is noticed is no help.
+      </T></p>
+      <p className="gd-p"><T>
+        <strong>One button that adds and removes is red as soon as it removes.</strong> In a list where ticking adds and
+        unticking takes away (<a href={ href('Patterns', 'Picking several from a list') }>Picking Several from a List</a>),
+        one button does both. It names what it will do, with the counts, the adding first: Link 2 Notes, Remove 1 Link,
+        or Link 2, Remove 1. While it only adds it is <code>primary</code>; from the first thing unticked it is
+        <code>danger</code>, with both named, because a button&apos;s colour stands for the worst thing its press does,
+        and a blue button that takes something away breaks the one promise red makes. Not Save Changes: that hides what
+        goes. Here the list is the question: the removal was chosen row by row, Cancel beside the button keeps
+        everything, and the button names what goes, so it doesn&apos;t ask a second time. Asking twice teaches people to
+        press through. With nothing changed it is disabled and says what the list is for (Link a Note).
+      </T></p>
+      <div className="pt-demos">
+        <Demo caption="It only adds: primary">
+          <Button type="secondary">Cancel</Button>
+          <Button>Link 2 Notes</Button>
+        </Demo>
+        <Demo caption="It only removes: red, and it names what goes">
+          <Button type="secondary">Cancel</Button>
+          <Button type="danger">Remove 1 Link</Button>
+        </Demo>
+        <Demo caption="It does both: red, both named, the adding first">
+          <Button type="secondary">Cancel</Button>
+          <Button type="danger">Link 2, Remove 1</Button>
+        </Demo>
+      </div>
 
       <h2 className="gd-h2"><span className="gd-n" aria-hidden="true">4</span><T>A Confirm: Keep It, Then the Red Go-Ahead, in One Row</T></h2>
       <p className="gd-p"><T>
