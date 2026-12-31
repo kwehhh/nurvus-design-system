@@ -9,7 +9,7 @@ import Title from '../Title/Title';
 import type { IconName } from '../../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../../dialog';
 import {
-  ClickZoom, DRAG_SLOP, FIT, ImageView, KeptZoom, keptView, LightCopy, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
+  ClickZoom, DRAG_SLOP, FIT, ImageView, KeptZoom, keptView, LightCopy, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, RULERS_KEY, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, MinimapGeometry, parseZoomPercent, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
   transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, ViewerPress,
   Pinch, PictureView, pinchOf, pinchView, pictureViewOf, ZoomBar, zoomBarShown,
@@ -19,6 +19,8 @@ import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../../imageVie
 import { lightSrc, lightsOf, openHuge } from '../../imageViewerLight';
 import { ViewerOpenFrom, originFor, viewerEnter, viewerLeave } from '../../imageViewerOpen';
 import './ImageViewer.scss';
+
+import { NO_GUIDES, ViewerGuides, ViewerRulers, viewerRulers } from '../../imageViewerRulers';
 
 export interface ImageViewerImage {
   /** What to draw. */
@@ -49,6 +51,9 @@ export type ImageViewerPress = ViewerPress;
 export type ImageViewerView = PictureView;
 /** Whether a huge picture gets a lighter copy, drawn while it zooms and wherever it is as sharp: 'auto' or 'off'. */
 export type ImageViewerLightCopy = LightCopy;
+
+/** Guides on the photo, in its own pixels: lines down it (`x`, from its left) and across it (`y`, from its top). */
+export type ImageViewerGuides = ViewerGuides;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"), shown in the Keys panel and as aria-keyshortcuts. */
@@ -172,6 +177,24 @@ export interface ImageViewerProps extends Omit<React.HTMLAttributes<HTMLDivEleme
    * there only Tab and Esc are the viewer's.
    */
   controls?: React.ReactNode;
+  /**
+   * Offer rulers and guides: a Rulers button in the bar (and the R key) shows a ruler along the top and the left of the
+   * photo, numbered in its own pixels. Drag out of a ruler to drop a guide, drag a guide to move it, drag it back into
+   * its ruler to take it away; each guide says where it is, and the ruler says how far apart two neighbours are. For
+   * seeing what lines up: two screenshots, a layout against its drawing.
+   */
+  rulers?: boolean;
+  /** Whether the rulers are showing, when you keep that yourself (with `onRulersShownChange`). Left out, the viewer keeps it: not showing at first. */
+  rulersShown?: boolean;
+  /** Called with whether the rulers should show: the Rulers button or the R key. */
+  onRulersShownChange?: (shown: boolean) => void;
+  /**
+   * The guides, when you keep them yourself (with `onGuidesChange`): `x` are lines down the photo, in px from its left,
+   * `y` lines across it, in px from its top. Left out, the viewer keeps them, the same for every photo in it.
+   */
+  guides?: ImageViewerGuides;
+  /** Called with the guides whenever one is dropped, moved or taken away. */
+  onGuidesChange?: (guides: ImageViewerGuides) => void;
   /** Custom class name. */
   className?: string;
 }
@@ -249,11 +272,23 @@ function ZoomField({ scale, fitScale, held, disabled, onZoom, onDone }: {
  */
 export default function ImageViewer({
   images, index, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'actual', openFrom, minimap = 'auto', minimapPlacement = 'bottom-right', minimapSize = 'small', lightCopy = 'auto',
-  actions = [], keys = [], aside, grid = false, children, press = 'viewer', onViewChange, tools, controls, keepZoom = false, className, ...restProps
+  actions = [], keys = [], aside, grid = false, children, press = 'viewer', onViewChange, tools, controls, keepZoom = false, rulers = false, rulersShown, onRulersShownChange, guides, onGuidesChange, className, ...restProps
 }: ImageViewerProps) {
   const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
   const [view, setView] = useState<ImageView>(FIT);
   const [showKeys, setShowKeys] = useState(false);
+  // Rulers and guides (src/imageViewerRulers.ts): whether they show and the guides, kept here unless the page keeps them.
+  const [rulersOwn, setRulersOwn] = useState(false);
+  const [guidesOwn, setGuidesOwn] = useState<ViewerGuides>(NO_GUIDES);
+  const rulersOn = rulers && (rulersShown === undefined ? rulersOwn : rulersShown);
+  const guidesNow = guides === undefined ? guidesOwn : guides;
+  const toggleRulers = () => { const next = !rulersOn; if (rulersShown === undefined) setRulersOwn(next); onRulersShownChange?.(next); };
+  const rulersRef = useRef<ViewerRulers | null>(null);
+  const rulersWith = useRef<{ fit: ImageView; w: number; h: number } | null>(null);
+  const onGuidesRef = useRef(onGuidesChange);
+  onGuidesRef.current = onGuidesChange;
+  const guidesKept = useRef(guides !== undefined);
+  guidesKept.current = guides !== undefined;
   // All Photos: every photo at once. Closed with the viewer, and by picking one.
   const [all, setAll] = useState(false);
   const allRef = useRef<HTMLDivElement>(null);
@@ -352,6 +387,8 @@ export default function ImageViewer({
         el.style.setProperty('--nurvus-image-viewer-scale', String(pictureScaleOf(to, at.fit)));
       } else el.style.transform = transformOf(to);
     });
+    const rw = rulersWith.current;
+    if (rulersRef.current) rulersRef.current.draw(rw ? pictureViewOf(to, rw.fit, rw.w, rw.h) : null);
     const box = at.map ? minimapViewBox(to, at.map) : null;
     const el = box ? mapRef.current?.querySelector<HTMLElement>('.image-viewer-minimap-view') : null;
     if (el && box) Object.assign(el.style, { transform: `translate(${box.left}px, ${box.top}px)`, width: `${box.width}px`, height: `${box.height}px` });
@@ -368,6 +405,27 @@ export default function ImageViewer({
     }, FIT);
   }
   useEffect(() => () => { motion.current?.destroy(); mirror.current?.destroy(); mirror.current = null; }, []);
+  // Rulers and guides: mounted in the stage while they show (not in All Photos, nor for a photo that can't be loaded),
+  // and drawn as the photo is (draw, above), from where it sits at Fit and its own size.
+  rulersWith.current = knownW > 0 && knownH > 0 && stageSize.w > 0 && stageSize.h > 0 ? { fit: pictureFit, w: knownW, h: knownH } : null;
+  const rulersUp = open && rulersOn && !all && !missing;
+  const guidesRef = useRef(guidesNow);
+  guidesRef.current = guidesNow;
+  const drawRulers = () => { const rw = rulersWith.current; rulersRef.current?.draw(rw ? pictureViewOf(viewRef.current, rw.fit, rw.w, rw.h) : null); };
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!rulersUp || !stage) return undefined;
+    const made = viewerRulers(stage, {
+      guides: guidesRef.current,
+      onChange: (next) => { if (!guidesKept.current) setGuidesOwn(next); onGuidesRef.current?.(next); },
+    });
+    rulersRef.current = made;
+    drawRulers();
+    return () => { made.destroy(); rulersRef.current = null; };
+  }, [rulersUp]);
+  const guidesKey = `${guidesNow.x.join()}|${guidesNow.y.join()}`;
+  useEffect(() => { rulersRef.current?.set(guidesRef.current); }, [guidesKey]);
+  useEffect(() => { drawRulers(); }, [knownW, knownH, stageSize.w, stageSize.h, pictureFit.scale, pictureFit.x, pictureFit.y]);
   // Goes to a view (kept on the stage already): drawn by the motion first, then said by the bar.
   const apply = (next: ImageView, kind: MotionKind) => {
     viewRef.current = next;
@@ -631,6 +689,7 @@ export default function ImageViewer({
     else if (command === 'zoom-out') zoomTo(stepZoom(view.scale, -1, fitScale));
     else if (command === 'fit') toFit();
     else if (command === 'keys') setShowKeys((s) => !s);
+    else if (command === 'rulers' && rulers) toggleRulers();
   };
 
   // Two fingers on a touch screen pinch and move the photo (pinchView), whoever the presses belong to.
@@ -901,6 +960,7 @@ export default function ImageViewer({
             </Button>
           )) }
           { all || tools === undefined || tools === null ? null : <span className="image-viewer-own-tools">{ tools }</span> }
+          { rulers && !all && !missing ? <Button type="ghost" size="small" icon="ruler" aria-pressed={ rulersOn } aria-keyshortcuts="R" onClick={ toggleRulers }>Rulers</Button> : null }
           <Button type="ghost" tone="muted" icon="help" aria-label="Keys" aria-expanded={ showKeys } onClick={ () => setShowKeys((s) => !s) } />
           <Button type="ghost" tone="muted" icon="close" aria-label="Close" onClick={ () => onClose?.() } />
         </div>
@@ -974,7 +1034,7 @@ export default function ImageViewer({
         <div className="image-viewer-keys">
           <Title level={ 3 }>Keys</Title>
           <dl>
-            { [...VIEWER_KEYS, ...actions.map((a) => ({ keys: [a.key.toUpperCase()], does: a.label })), ...keys].map((row) => (
+            { [...VIEWER_KEYS, ...(rulers ? [RULERS_KEY] : []), ...actions.map((a) => ({ keys: [a.key.toUpperCase()], does: a.label })), ...keys].map((row) => (
               <div key={ row.does } className="image-viewer-key">
                 <dt><Kbd keys={ row.keys } /></dt>
                 <dd>{ row.does }</dd>

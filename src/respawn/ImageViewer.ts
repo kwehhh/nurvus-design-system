@@ -3,7 +3,7 @@ import CONSTANT from '../constants';
 import type { IconName } from '../icons';
 import { dialogKeydown, focusDialog, restoreFocus } from '../dialog';
 import {
-  ClickZoom, DRAG_SLOP, FIT, ImageView, KeptZoom, keptView, LightCopy, MinimapGeometry, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, centreOn, clampView, clickZoomTo,
+  ClickZoom, DRAG_SLOP, FIT, ImageView, KeptZoom, keptView, LightCopy, MinimapGeometry, MinimapMode, MinimapPlacement, MinimapSize, ViewerKey, VIEWER_KEYS, RULERS_KEY, centreOn, clampView, clickZoomTo,
   fitPicture, lightShows, minimapBox, minimapRoom, minimapViewBox, parseZoomPercent, percentOf, pictureFits, pictureScaleOf, pictureTransformOf, realScaleOf, stepZoom, keysAreTheirs,
   transformOf, viewerCommand, visiblePart, visibleWords, wheelScale, zoomAt, zoomLimits, zoomOfSlider, zoomReadoutText, ViewerPress, ZoomBar, zoomBarShown,
   Pinch, PictureView, pinchOf, pinchView, pictureViewOf,
@@ -11,6 +11,7 @@ import {
 import { newFieldId } from '../fieldId';
 import { MotionKind, markCopy, mirrorLayers, viewerMotion } from '../imageViewerMotion';
 import { lightSrc, lightsOf, openHuge } from '../imageViewerLight';
+import { NO_GUIDES, ViewerGuides, ViewerRulers, viewerRulers } from '../imageViewerRulers';
 import { sliderAt } from '../slider';
 import Button from './Button';
 import ImageFallback from './ImageFallback';
@@ -49,6 +50,9 @@ export type ImageViewerLightCopy = LightCopy;
 export type ImageViewerPress = ViewerPress;
 /** Where the picture is drawn now: `scale` (screen px for one of its px), its left and top in the stage, its own size, and the `zoom` of Fit. */
 export type ImageViewerView = PictureView;
+
+/** Guides on the photo, in its own pixels: lines down it (`x`, from its left) and across it (`y`, from its top). */
+export type ImageViewerGuides = ViewerGuides;
 
 export interface ImageViewerAction {
   /** The key that does it (one character, e.g. "D"). */
@@ -94,6 +98,23 @@ export interface ImageViewerProps extends ElementProps {
    * else from its middle. Fit stays Fit. Left out, each photo starts at Fit.
    */
   keepZoom?: boolean;
+  /**
+   * Offer rulers and guides: a Rulers button in the bar (and the R key) shows a ruler along the top and the left of the
+   * photo, numbered in its own pixels. Drag out of a ruler to drop a guide, drag a guide to move it, drag it back into
+   * its ruler to take it away; each guide says where it is, and the ruler says how far apart two neighbours are.
+   */
+  rulers?: boolean;
+  /** Whether the rulers are showing: not at first, unless you say so. The viewer keeps what the person chooses, across updates. */
+  rulersShown?: boolean;
+  /** Called with whether the rulers should show: the Rulers button or the R key. */
+  onRulersShownChange?: (shown: boolean) => void;
+  /**
+   * The guides to start from: `x` are lines down the photo, in px from its left, `y` lines across it, in px from its
+   * top. The viewer keeps what the person does to them, across updates, the same for every photo; `onGuidesChange` tells you.
+   */
+  guides?: ImageViewerGuides;
+  /** Called with the guides whenever one is dropped, moved or taken away. */
+  onGuidesChange?: (guides: ImageViewerGuides) => void;
   /**
    * The picture on the page it opens from: the element pressed (an `<img>`, or what holds it), its place on the
    * screen (`{ left, top, width, height }`), or a function of the photo's index returning either. The viewer fades in
@@ -163,10 +184,10 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
   // keepZoom: the zoom of the photo shown, kept across updates, for the next photo to take once its size is known.
   let lastZoom: KeptZoom | null = null;
   let stopEnter: (() => void) | null = null;
-  return updatable((current: ImageViewerProps) => {
+  return updatable((current: ImageViewerProps, keep) => {
     const {
       images = [], index = null, onIndexChange, onClose, label = 'Photo viewer', title, subtitle, clickZoom = 'actual', openFrom, minimap = 'auto', minimapPlacement = 'bottom-right',
-      minimapSize = 'small', lightCopy = 'auto', actions = [], keys = [], aside, grid = false, children, press = 'viewer', onViewChange, tools, controls, keepZoom = false, className, events, ...rest
+      minimapSize = 'small', lightCopy = 'auto', actions = [], keys = [], aside, grid = false, children, press = 'viewer', onViewChange, tools, controls, keepZoom = false, rulers = false, rulersShown, onRulersShownChange, guides, onGuidesChange, className, events, ...rest
     } = current;
     const image = index !== null && index >= 0 && index < images.length ? images[index] : null;
     if (!image || index === null) {
@@ -269,6 +290,29 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     });
     const zoomIn = Button({ type: 'ghost', tone: 'muted', icon: 'zoom-in', 'aria-label': 'Zoom in', disabled: missing, onClick: () => zoomTo(stepZoom(view.scale, 1, fitScale)) });
     const fitButton = Button({ type: 'ghost', size: 'small', disabled: true, onClick: () => toFit(), children: 'Fit' });
+    // Rulers and guides (src/imageViewerRulers.ts): mounted in the stage while they show, drawn as the photo is.
+    // What the person changes is kept in the props without building the viewer again (keep), so it is still so after the
+    // next update(), and told to the page.
+    let rulersNow = !!rulersShown;
+    let guidesNow: ViewerGuides = guides || NO_GUIDES;
+    const rulersOn = () => rulers && rulersNow;
+    let ruling: ViewerRulers | null = null;
+    const drawRulers = (at: ImageView = view) => { if (ruling) ruling.draw(natural && stageSize.w > 0 && stageSize.h > 0 ? pictureViewOf(at, pictureFit, natural.w, natural.h) : null); };
+    const rule = () => {
+      const want = rulersOn() && !all && !missing;
+      if (want && !ruling) ruling = viewerRulers(stage, { guides: guidesNow, onChange: (next) => { guidesNow = next; keep({ guides: next }); onGuidesChange?.(next); } });
+      if (!want && ruling) { ruling.destroy(); ruling = null; }
+      drawRulers();
+    };
+    const toggleRulers = () => {
+      const next = !rulersOn();
+      rulersNow = next;
+      keep({ rulersShown: next });
+      rulersButton?.setAttribute('aria-pressed', String(next));
+      rule();
+      onRulersShownChange?.(next);
+    };
+    const rulersButton = rulers && !missing ? Button({ type: 'ghost', size: 'small', icon: 'ruler', 'aria-pressed': rulersOn(), 'aria-keyshortcuts': 'R', onClick: () => toggleRulers(), children: 'Rulers' }) : null;
     const keysButton = Button({ type: 'ghost', tone: 'muted', icon: 'help', 'aria-label': 'Keys', 'aria-expanded': false, onClick: () => toggleKeys() });
     const allButton = offerAll ? Button({ type: 'ghost', size: 'small', icon: 'grid', onClick: () => toggleAll(), children: 'All Photos' }) : null;
     const actionButtons = actions.map((action) => Button({
@@ -338,6 +382,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
           el.style.setProperty('--nurvus-image-viewer-scale', String(pictureScaleOf(at, fit as ImageView)));
         });
       } else if (!picture && img && copy) [img, copy].forEach((el) => { el.style.transform = transformOf(at); });
+      drawRulers(at);
       if (mapGeometry && map.isConnected) {
         const b = minimapViewBox(at, mapGeometry);
         Object.assign(mapView.style, { transform: `translate(${b.left}px, ${b.top}px)`, width: `${b.width}px`, height: `${b.height}px` });
@@ -389,6 +434,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
       if (keepZoom && !carry && fitScale !== null && natural) lastZoom = { real: view.scale * fitScale, view, w: natural.w, h: natural.h };
       drawMap();
       relight();
+      rule();
       tell();
     };
     /*
@@ -528,7 +574,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
         Title({ level: 3, children: 'Keys' }),
         {
           tag: 'dl',
-          children: [...VIEWER_KEYS, ...actions.map((a) => ({ keys: [a.key.toUpperCase()], does: a.label })), ...keys].map((row) => ({
+          children: [...VIEWER_KEYS, ...(rulers ? [RULERS_KEY] : []), ...actions.map((a) => ({ keys: [a.key.toUpperCase()], does: a.label })), ...keys].map((row) => ({
             className: 'image-viewer-key',
             children: [{ tag: 'dt', children: Kbd({ keys: row.keys }) }, { tag: 'dd', children: row.does }],
           })),
@@ -579,6 +625,8 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     const lose = () => {
       failed.add(image.src);
       missing = true;
+      if (ruling) { ruling.destroy(); ruling = null; }
+      if (rulersButton) rulersButton.hidden = true;
       stage.setAttribute('data-missing', 'true');
       stage.replaceChildren(standIn());
       // The strip's copy of the same picture (no thumb of its own) is gone too.
@@ -597,7 +645,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
     // In All Photos the tiles take the stage's place; the strip, the arrows, the aside and the zoom are put away.
     const toggleAll = () => {
       all = !all;
-      const away = [stage, caption, asideEl, controlsEl, zoomOut, zoomSlider, zoomIn, field, readout, fitButton, ...actionButtons, toolsEl, ...root.querySelectorAll<HTMLElement>('.image-viewer-strip, .image-viewer-previous, .image-viewer-next')];
+      const away = [stage, caption, asideEl, controlsEl, zoomOut, zoomSlider, zoomIn, field, readout, fitButton, ...actionButtons, toolsEl, rulersButton, ...root.querySelectorAll<HTMLElement>('.image-viewer-strip, .image-viewer-previous, .image-viewer-next')];
       away.forEach((el) => { if (el) el.hidden = all; });
       root.classList.toggle('image-viewer-with-aside', withAside && !all);
       count.textContent = all ? `${images.length} photos` : `${index + 1} of ${images.length}`;
@@ -750,6 +798,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
           else if (command === 'zoom-out') zoomTo(stepZoom(view.scale, -1, fitScale));
           else if (command === 'fit') toFit();
           else if (command === 'keys') toggleKeys();
+          else if (command === 'rulers' && rulers) toggleRulers();
         },
       },
       children: [
@@ -771,6 +820,7 @@ export default function ImageViewer(props: ImageViewerProps = {}): NurvusElement
                 zoomOut, zoomSlider, zoomIn, field, readout, fitButton,
                 ...actionButtons,
                 toolsEl,
+                rulersButton,
                 keysButton,
                 Button({ type: 'ghost', tone: 'muted', icon: 'close', 'aria-label': 'Close', onClick: () => onClose?.() }),
               ],

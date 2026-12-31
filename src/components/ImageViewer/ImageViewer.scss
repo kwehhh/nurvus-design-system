@@ -237,6 +237,116 @@ $minimap-dim: $image-viewer-minimap-dim * 100%;
     }
   }
 
+  // Rulers and guides (src/imageViewerRulers.ts; the prop is `rulers`): a ruler along the stage's top and left, in the
+  // photo's own pixels, and guides dragged out of them. Over the photo and under the minimap. Only the rulers and the
+  // guides take a press; the rest of the layer lets it through to the photo. 24 thick: the least a pointer target should be.
+  .image-viewer-rulers {
+    --image-viewer-ruler-tick: var(--nv-border-strong);
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+    color: var(--nv-text-muted);
+    font-family: var(--nv-font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    line-height: 12px;
+
+    &[hidden], [hidden] { display: none; }
+  }
+
+  .image-viewer-ruler {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--nv-surface);
+    color: inherit;
+    font: inherit;
+    pointer-events: auto;
+    touch-action: none;
+
+    &[data-measures="x"] { top: 0; left: 24px; right: 0; height: 24px; box-shadow: inset 0 -1px var(--nv-border); cursor: row-resize; }
+    &[data-measures="y"] { top: 24px; bottom: 0; left: 0; width: 24px; box-shadow: inset -1px 0 var(--nv-border); cursor: col-resize; }
+    // Inside its own edge: the stage cuts what passes it.
+    &:focus-visible { outline: 2px solid var(--nv-accent); outline-offset: -2px; }
+  }
+
+  .image-viewer-ruler-ticks { display: block; }
+
+  .image-viewer-ruler-corner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--nv-surface);
+    box-shadow: inset -1px -1px var(--nv-border);
+  }
+
+  // How far apart two neighbouring guides are, said in the ruler between their two numbers.
+  .image-viewer-ruler-notes { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+
+  .image-viewer-guide-gap {
+    position: absolute;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--nv-surface);
+    color: var(--nv-text);
+    white-space: nowrap;
+
+  }
+  .image-viewer-ruler[data-measures="x"] .image-viewer-guide-gap { top: 6px; left: 0; }
+  .image-viewer-ruler[data-measures="y"] .image-viewer-guide-gap { top: 0; left: 6px; padding: 4px 0; writing-mode: vertical-rl; }
+
+  // A guide: a line 1 wide in the accent, taken by a strip 9 wide around it; its place, in the photo's px, on a chip in
+  // its ruler. It starts where its ruler ends, so a line never crosses the numbers; its chip is drawn over them.
+  .image-viewer-guides { position: absolute; inset: 0; }
+
+  .image-viewer-guide {
+    position: absolute;
+    pointer-events: auto;
+    touch-action: none;
+
+    &::before { content: ""; position: absolute; background: var(--nv-accent); }
+    &[data-axis="x"] { top: 24px; bottom: 0; left: 0; width: 9px; cursor: col-resize; }
+    &[data-axis="x"]::before { top: 0; bottom: 0; left: 4px; width: 1px; }
+    &[data-axis="y"] { left: 24px; right: 0; top: 0; height: 9px; cursor: row-resize; }
+    &[data-axis="y"]::before { left: 0; right: 0; top: 4px; height: 1px; }
+    // Held by keys: the line is 3 wide and its chip is ringed (a ring round a strip as long as the stage would be cut).
+    &:focus-visible { outline: none; }
+    &:focus-visible[data-axis="x"]::before { left: 3px; width: 3px; }
+    &:focus-visible[data-axis="y"]::before { top: 3px; height: 3px; }
+    &:focus-visible > .image-viewer-guide-at { outline: 2px solid var(--nv-text); outline-offset: -2px; }
+    // Dragged back into its ruler: let go and it is gone.
+    &[data-away] { opacity: 0.35; }
+  }
+
+  .image-viewer-guide-at {
+    position: absolute;
+    z-index: 1;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: var(--nv-accent-fill, var(--nv-accent));
+    color: var(--nv-on-accent, #fff);
+    white-space: nowrap;
+
+  }
+  // In its ruler (the guide itself starts under it), beside the line.
+  .image-viewer-guide[data-axis="x"] > .image-viewer-guide-at { top: -18px; left: 6px; }
+  .image-viewer-guide[data-axis="y"] > .image-viewer-guide-at { left: -18px; top: 6px; padding: 4px 0; writing-mode: vertical-rl; }
+
+  .image-viewer-rulers-said {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   // The minimap (for Image Diff's tall pages): the whole photo, small, in a frame over a corner of the stage,
   // 16 in from its edges as the arrows are, with a box round the part in view; outside the box the photo sits under the
   // stage's colour at half. Never narrower or shorter than 24, the least a pointer target should be, the picture in the

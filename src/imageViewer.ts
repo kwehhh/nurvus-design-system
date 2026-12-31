@@ -474,7 +474,7 @@ export function zoomBarShown(view: ImageView, fitScale: number | null | undefine
 }
 
 /** A command a key asks for. */
-export type ViewerCommand = 'previous' | 'next' | 'zoom-at-pointer' | 'zoom-in' | 'zoom-out' | 'fit' | 'close' | 'keys';
+export type ViewerCommand = 'previous' | 'next' | 'zoom-at-pointer' | 'zoom-in' | 'zoom-out' | 'fit' | 'close' | 'keys' | 'rulers';
 
 /** What a key does, or null when it is not one of the viewer's own. Modifier keys are left to the page. */
 export function viewerCommand(event: { key: string; metaKey: boolean; ctrlKey: boolean; altKey: boolean }): ViewerCommand | null {
@@ -488,6 +488,8 @@ export function viewerCommand(event: { key: string; metaKey: boolean; ctrlKey: b
     case '0': return 'fit';
     case 'Escape': return 'close';
     case '?': return 'keys';
+    // Rulers and guides, where the viewer offers them (`rulers`): it does nothing otherwise.
+    case 'r': case 'R': return 'rulers';
     default: return null;
   }
 }
@@ -512,6 +514,9 @@ export function keysAreTheirs(target: unknown): boolean {
 export interface ViewerKey { keys: string[]; does: string }
 
 /** The viewer's own keys, for its "Keys" panel (an action's key is added after them). */
+/** The row the keys list gains where rulers are offered. */
+export const RULERS_KEY: ViewerKey = { keys: ['R'], does: 'Rulers and guides' };
+
 export const VIEWER_KEYS: ViewerKey[] = [
   { keys: ['←', '→'], does: 'Previous / next photo' },
   { keys: ['Z'], does: 'Zoom in where the pointer is' },

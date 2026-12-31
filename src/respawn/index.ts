@@ -63,7 +63,7 @@ export type { DropdownProps } from './Dropdown';
 export { default as Kbd } from './Kbd';
 export type { KbdProps } from './Kbd';
 export { default as ImageViewer } from './ImageViewer';
-export type { ImageViewerProps, ImageViewerImage, ImageViewerAction, ImageViewerKey, ImageViewerClickZoom, ImageViewerPress, ImageViewerView } from './ImageViewer';
+export type { ImageViewerProps, ImageViewerImage, ImageViewerAction, ImageViewerKey, ImageViewerClickZoom, ImageViewerPress, ImageViewerView, ImageViewerGuides } from './ImageViewer';
 export { blankPicture, picturePoint, fitPicture, zoomAt, clampView, stepZoom, zoomLimits, clickZoomTo, wheelScale, pictureScaleOf, zoomPercentText, MIN_ZOOM, MAX_ZOOM, ZOOM_STEPS, pinchOf, pinchView, pictureViewOf, zoomSliderRange, zoomSliderAt, zoomOfSlider, percentOf, parseZoomPercent, zoomReadoutText, realScaleOf } from '../imageViewer';
 export type { ImageView, ZoomLimits, Pinch, PictureView, ZoomSliderRange } from '../imageViewer';
 export type { ViewerOpenFrom as ImageViewerOpenFrom } from '../imageViewerOpen';

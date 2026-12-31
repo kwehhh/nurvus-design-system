@@ -631,6 +631,82 @@ document.getElementById('app').append(
 );
 ```
 
+### Rulers and Guides
+`rulers` offers a Rulers button in the bar (and the R key). Showing, a ruler runs along the top and the left of the photo, numbered in the photo's own pixels at any zoom. Drag down out of the top ruler for a guide across the photo, or right out of the left one for a guide down it. Drag a guide to move it, and back into its ruler to take it away. Each guide says where it is, and between two neighbours the ruler says how far apart they are. Use it to see what lines up: here the third card sits 6 lower than the other two, and a guide at 200 shows it. By keys: Enter on a ruler drops a guide in the middle of what is in view; on a guide the arrows move it by 1 (with Shift, by 10) and Delete takes it away. Keep the guides yourself with `guides` and `onGuidesChange` to save them or to share them between two viewers; `rulersShown` and `onRulersShownChange` do the same for the button.
+```jsx
+import React from 'react';
+import { Button, ImageViewer } from '@nurvus/ui';
+
+// A page drawn here (nothing from the network): three cards that should share a top edge; the third sits 6 lower.
+const page = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000'>`
+  + `<rect width='1600' height='1000' fill='#f3f4f7'/><rect width='1600' height='96' fill='#27314a'/>`
+  + `<rect x='120' y='200' width='400' height='280' rx='16' fill='#fff' stroke='#c9cedb'/>`
+  + `<rect x='600' y='200' width='400' height='280' rx='16' fill='#fff' stroke='#c9cedb'/>`
+  + `<rect x='1080' y='206' width='400' height='280' rx='16' fill='#fff' stroke='#c9cedb'/>`
+  + `<rect x='120' y='560' width='1360' height='320' rx='16' fill='#fff' stroke='#c9cedb'/>`
+  + `</svg>`,
+)}`;
+const PAGES = [{ src: page, alt: 'A page with three cards in a row and one wide card under them', caption: 'Layout' }];
+
+const Measure = () => {
+  const [index, setIndex] = React.useState(null);
+  const [shown, setShown] = React.useState(true);
+  const [guides, setGuides] = React.useState({ x: [120], y: [200] });
+  return (
+    <>
+      <Button type="secondary" icon="image" onClick={ () => setIndex(0) }>Open with Rulers</Button>
+      <ImageViewer
+        rulers
+        rulersShown={ shown }
+        onRulersShownChange={ setShown }
+        guides={ guides }
+        onGuidesChange={ setGuides }
+        images={ PAGES }
+        index={ index }
+        onIndexChange={ setIndex }
+        onClose={ () => setIndex(null) }
+        label="Layout"
+      />
+    </>
+  );
+};
+<Measure />
+```
+
+```js respawn
+import { Button, ImageViewer } from '@nurvus/ui/respawn';
+
+// A page drawn here (nothing from the network): three cards that should share a top edge; the third sits 6 lower.
+const page = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000'>`
+  + `<rect width='1600' height='1000' fill='#f3f4f7'/><rect width='1600' height='96' fill='#27314a'/>`
+  + `<rect x='120' y='200' width='400' height='280' rx='16' fill='#fff' stroke='#c9cedb'/>`
+  + `<rect x='600' y='200' width='400' height='280' rx='16' fill='#fff' stroke='#c9cedb'/>`
+  + `<rect x='1080' y='206' width='400' height='280' rx='16' fill='#fff' stroke='#c9cedb'/>`
+  + `<rect x='120' y='560' width='1360' height='320' rx='16' fill='#fff' stroke='#c9cedb'/>`
+  + `</svg>`,
+)}`;
+const PAGES = [{ src: page, alt: 'A page with three cards in a row and one wide card under them', caption: 'Layout' }];
+
+// The viewer keeps the guides and whether the rulers show from one update() to the next.
+const viewer = ImageViewer({
+  rulers: true,
+  rulersShown: true,
+  guides: { x: [120], y: [200] },
+  images: PAGES,
+  index: null,
+  onIndexChange: (index) => viewer.update({ index }),
+  onClose: () => viewer.update({ index: null }),
+  label: 'Layout',
+});
+
+document.getElementById('app').append(
+  Button({ type: 'secondary', icon: 'image', onClick: () => viewer.update({ index: 0 }), children: 'Open with Rulers' }),
+  viewer,
+);
+```
+
 ### A Surface to Draw On
 The viewer can frame something that is not a photo: a canvas people draw on, with the same bar, zoom, percent and keys. Two things make it one. `blankPicture(width, height)` is a picture with nothing in it, of that many pixels: give it as `src` and the viewer frames a surface of that size, which your layers fill. `press="layers"` hands the presses on the picture to those layers, so a canvas gets its own `pointerdown`, `pointermove` and `pointerup` and the viewer neither zooms nor moves by them; the wheel and a pinch still zoom where the pointer is, and the bar, the keys and the minimap work as ever. A canvas among the layers is as big as the picture, so a press's `offsetX` and `offsetY` are the picture's own pixels at any zoom, and a line 6 wide stays 6 of the drawing's pixels. Zoomed in, a drag has to mean one thing: offer Draw and Move in `controls` and switch `press` between `'layers'` and `'viewer'`. On a touch screen two fingers pinch and move the picture in either mode (one finger is still your layer's): when a second finger lands the viewer takes over and the stage carries `data-pinching`, so end the stroke under way when a `pointerdown` arrives that is not the primary one. `onViewChange` tells a layer that draws itself where the picture is now (how many screen px one of its px is, its left and top in the stage, its size, the zoom of Fit): a canvas can draw again at that scale and stay sharp at any zoom. `tools` puts buttons of your own at the end of the bar, before Keys and Close: a primary Done. With no canvas of your own under the pointer, `picturePoint(view, fit, x, y)` gives the same point from the rules alone: `fitPicture`, `zoomAt`, `pinchView`, the zoom slider's and the percent's rules (`zoomSliderRange`, `zoomSliderAt`, `zoomOfSlider`, `percentOf`, `parseZoomPercent`) and the rest are exported, with no DOM in them, and `@nurvus/native` has the same ones for a phone.
 ```jsx
