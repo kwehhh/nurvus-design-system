@@ -92,3 +92,20 @@ test('the fold button is a small ghost Button: its height, sides and corners are
   assert.match(native, /seeThrough\(colors\.text, 0\.14\)/);
   assert.match(native, /seeThrough\(colors\.text, 0\.08\)/);
 });
+
+// Round 91: something after the words, and an app's own mark that keeps its shape.
+test('trailing follows the words 8 away, and an own mark is 16 tall with its width its own', () => {
+  assert.equal(metrics.trailingGap, 8);
+  assert.equal(nativeMetrics.trailingGap, 8);
+  const css = fs.readFileSync('src/components/Divider/Divider.scss', 'utf8');
+  assert.match(css, /&:not\(\[data-own\]\) > svg \{ width: \$divider-icon-size; height: \$divider-icon-size; \}/);
+  assert.match(css, /@include own-mark\(\$divider-icon-size\);/);
+  const mark = fs.readFileSync('src/styles/ownMark.scss', 'utf8');
+  assert.match(mark, /width: auto;\n\s+height: \$height;/);
+  for (const file of ['src/components/Divider/Divider.tsx', 'src/respawn/Divider.ts']) {
+    const code = fs.readFileSync(file, 'utf8');
+    assert.ok(code.includes('divider-trailing'), file);
+    assert.ok(code.includes("'data-own'") || code.includes('data-own='), file);
+  }
+  assert.ok(fs.readFileSync('native/src/Divider.tsx', 'utf8').includes('ownMark(icon, ink)'));
+});

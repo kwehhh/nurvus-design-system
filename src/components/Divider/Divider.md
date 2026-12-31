@@ -77,13 +77,13 @@ import { Divider, Text } from '@nurvus/ui';
 ```
 
 ### With an Icon
-`icon` puts a small picture before the words, 16 tall and 8 from them: an icon's name, or your own element, such as an app's mark for the part of the screen that is that feature's. Screen readers skip it; the words are the name.
+`icon` puts a small picture before the words, 16 tall and 8 from them: an icon's name, or your own element, such as an app's mark for the part of the screen that is that feature's. A named icon is drawn in the 16 square. Your own mark is set 16 tall and keeps its shape: its width follows from its `viewBox`, so a mark that is wider than tall stands as tall as the icons around it. Squeezed into the square it would be drawn smaller than they are. Give the mark a `viewBox` and no size of its own; where it draws with `currentColor` it takes the words' color. Screen readers skip it; the words are the name.
 ```jsx
 import { Divider, Text } from '@nurvus/ui';
 
 const mark = (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-    <path d="M2 10c2-6 4-6 6 0s4 6 6 0" />
+  <svg viewBox="0 0 24 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+    <path d="M2 10c2-7 4-7 6 0s4 7 6 0s4-7 6 0s2 4 2 0" />
   </svg>
 );
 
@@ -101,14 +101,12 @@ const SVG = 'http://www.w3.org/2000/svg';
 const mark = spawn({
   tag: 'svg',
   namespace: SVG,
-  width: '16',
-  height: '16',
-  viewBox: '0 0 16 16',
+  viewBox: '0 0 24 16',
   fill: 'none',
   stroke: 'currentColor',
   'stroke-width': '1.5',
   'stroke-linecap': 'round',
-  children: spawn({ tag: 'path', namespace: SVG, d: 'M2 10c2-6 4-6 6 0s4 6 6 0' }),
+  children: spawn({ tag: 'path', namespace: SVG, d: 'M2 10c2-7 4-7 6 0s4 7 6 0s4-7 6 0s2 4 2 0' }),
 });
 
 document.getElementById('app').append(spawn({
@@ -145,6 +143,23 @@ import { Divider, Layout, Panel, Text } from '@nurvus/ui';
     <Layout display="flex" flexDirection="column" itemSpacing={ 4 }>
       <Text tone="muted">By the lake</Text>
       <Text tone="muted">Packing list</Text>
+    </Layout>
+  </Divider>
+</Panel>
+```
+
+### Something After the Words
+`trailing` puts something small after the words, 8 from them: a count, a [Tag](#/Components/Tag). On a section that folds it sits in the button, before the chevron, and is part of the button's name ("Mesh 3"): a folded section can still say how much it holds, so nobody opens it to find out. Keep it to a few characters, and never put a control there: it is inside a button. On a plain labelled rule it is for the eye only, so put what must be heard in the label.
+```jsx
+import { Divider, Layout, Panel, Text } from '@nurvus/ui';
+
+<Panel style={ { maxWidth: 420 } }>
+  <Text variant="body">Book the train before the 12th. Window seats.</Text>
+  <Divider spacing={ 16 } variant="dashed" label="Mesh" labelAlign="inset" icon="link" trailing="3" collapsible defaultOpen={ false }>
+    <Layout display="flex" flexDirection="column" itemSpacing={ 4 }>
+      <Text tone="muted">By the lake</Text>
+      <Text tone="muted">Packing list</Text>
+      <Text tone="muted">Tickets</Text>
     </Layout>
   </Divider>
 </Panel>

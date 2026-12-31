@@ -1,6 +1,7 @@
 @import "../../styles/variables.scss";
 @import "../../styles/tokens.scss";
 @import "../../styles/wings.scss";
+@import "../../styles/ownMark.scss";
 // Sizes: from metrics.json (the one copy), through tools/build-tokens.js; the fold's time and curve from motion.json.
 @import "../../styles/metrics.scss";
 
@@ -84,9 +85,23 @@
     align-items: center;
     margin-inline-end: calc(#{$divider-icon-gap} - #{$divider-label-gap});
 
-    // An icon by name, or the app's own mark (an svg): both 16, in the words' colour where they draw with currentColor.
-    > svg { width: $divider-icon-size; height: $divider-icon-size; }
+    // An icon by name is the 16 square. The app's own mark is 16 tall and keeps its shape (styles/ownMark.scss): one
+    // that is wider than tall is not squeezed into the square. Both in the words' colour where they use currentColor.
+    &:not([data-own]) > svg { width: $divider-icon-size; height: $divider-icon-size; }
+    @include own-mark($divider-icon-size);
   }
+
+  // trailing: after the words (a count, a Tag), 8 from them; in the button that folds, before the chevron.
+  .divider-trailing {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    margin-inline-start: calc(#{$divider-trailing-gap} - #{$divider-label-gap});
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .divider-toggle > .divider-trailing { margin-inline-start: 0; }
 
   // collapsible: the line, then the section that folds under it.
   &[data-collapsible] {

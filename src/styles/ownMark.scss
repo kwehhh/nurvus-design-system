@@ -1,0 +1,13 @@
+// An app's own mark where a part takes an icon (Divider, Tag, a Menu's row, EmptyState): a part's `icon` is an
+// icon's name or the app's own element. A named icon is drawn in the part's icon square. The app's own mark is set to
+// that square's height and keeps its own shape: its width follows from its viewBox (or its picture's own sides), so a
+// mark that is wider than tall is as tall as the icons beside it, not squeezed into the square and drawn smaller than
+// them. It draws in the words' colour where it uses currentColor. The holder carries data-own.
+@mixin own-mark($height) {
+  &[data-own] > svg,
+  &[data-own] > img {
+    flex: none;
+    width: auto;
+    height: $height;
+  }
+}

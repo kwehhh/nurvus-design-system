@@ -9,6 +9,7 @@ import motion from './shared/motion.json';
 import Wings from './Wings';
 import { byKeys } from './byKeys';
 import { seeThrough } from './color';
+import { ownMark } from './ownMark';
 import { corner, face, typeStyle, useNurvusFonts, useNurvusTheme } from './theme';
 
 export type DividerSpacing = 16 | 32;
@@ -32,6 +33,11 @@ export interface DividerProps extends Omit<ViewProps, 'children'> {
   variant?: DividerVariant;
   /** With a label, a small picture before the words: an icon's name, or your own element (an app's mark), 16 tall. Hidden from screen readers: the words are the name. */
   icon?: IconName | React.ReactElement;
+  /**
+   * With a label, something small after the words, 8 from them: a count, a Tag. In the button that folds it sits before
+   * the chevron and is part of the button's name, so it is never a control of its own. As @nurvus/ui's.
+   */
+  trailing?: React.ReactNode;
   /**
    * With a label, the label is a button with a chevron that folds what the Divider holds (its children) under the line,
    * and opens it again: a section a person can put away. Screen readers hear a button named by the label, expanded or
@@ -93,6 +99,7 @@ export default function Divider({
   labelAlign = 'start',
   variant = 'solid',
   icon,
+  trailing,
   collapsible = false,
   open,
   defaultOpen = true,
@@ -119,10 +126,15 @@ export default function Divider({
     const ink = colors['text-muted'];
     const picture = icon ? (
       <View aria-hidden style={ { flexShrink: 0, alignItems: 'center', justifyContent: 'center' } }>
-        { typeof icon === 'string' ? <Icon name={ icon } size={ metrics.iconSize } color={ ink } /> : icon }
+        { typeof icon === 'string' ? <Icon name={ icon } size={ metrics.iconSize } color={ ink } /> : ownMark(icon, ink) }
       </View>
     ) : null;
     const words = <RNText aria-hidden={ collapsible ? undefined : true } style={ [typeStyle('caption', 0, fonts), face('sans', '500', fonts), { color: ink, flexShrink: 0 }] }>{ label }</RNText>;
+    const after = trailing === undefined || trailing === null || trailing === false || trailing === '' ? null : (
+      typeof trailing === 'string' || typeof trailing === 'number'
+        ? <RNText style={ [typeStyle('caption', 0, fonts), face('sans', '400', fonts), { color: ink, flexShrink: 0, fontVariant: ['tabular-nums'] }] }>{ trailing }</RNText>
+        : <View style={ { flexShrink: 0 } }>{ trailing }</View>
+    );
     if (collapsible) {
       // The button is a small ghost Button's box (32 tall, 12 at the sides, corners 10), drawn over the line's 20; it
       // answers a press 44 tall, reaching into the room above and below. The rule stops 8 from the box.
@@ -161,6 +173,7 @@ export default function Divider({
             >
               { picture }
               { words }
+              { after }
               <Wings open={ shown } color={ ink } style={ { width: metrics.chevronBox, height: metrics.chevronBox } } />
             </Pressable>
             { rule }
@@ -183,6 +196,7 @@ export default function Divider({
         { before }
         { picture ? <View style={ { marginEnd: metrics.iconGap - metrics.labelGap } }>{ picture }</View> : null }
         { words }
+        { after ? <View style={ { marginStart: metrics.trailingGap - metrics.labelGap } }>{ after }</View> : null }
         { rule }
       </View>
     );

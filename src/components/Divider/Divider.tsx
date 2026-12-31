@@ -32,6 +32,12 @@ export interface DividerProps extends Omit<React.HTMLAttributes<HTMLElement>, 'o
   /** With a label, a small picture before the words: an icon's name, or your own element (an app's mark), 16 tall. Hidden from screen readers: the words are the name. */
   icon?: IconName | React.ReactElement;
   /**
+   * With a label, something small after the words, 8 from them: a count, a Tag. In the button that folds it sits before
+   * the chevron and is part of the button's name ("Mesh 3"), so it is never a control of its own. On a plain labelled
+   * rule it is for the eye only: screen readers hear the label.
+   */
+  trailing?: React.ReactNode;
+  /**
    * With a label, the label is a button with a chevron that folds what the Divider holds (its children) under the line,
    * and opens it again: a section a person can put away. Screen readers hear a button named by the label, expanded or
    * collapsed; folded, what it held is out of the keyboard's reach.
@@ -63,6 +69,7 @@ export default function Divider({
   labelAlign = 'start',
   variant = 'solid',
   icon,
+  trailing,
   collapsible = false,
   open,
   defaultOpen = true,
@@ -88,7 +95,8 @@ export default function Divider({
 
   const cls = classNames(className, 'divider', CONSTANT.CLASS_PREFIX);
   const dashed = variant === 'dashed' ? 'dashed' : undefined;
-  const picture = icon ? <span className="divider-icon" aria-hidden="true">{ typeof icon === 'string' ? <Icon name={ icon } /> : icon }</span> : null;
+  const picture = icon ? <span className="divider-icon" aria-hidden="true" data-own={ typeof icon === 'string' ? undefined : '' }>{ typeof icon === 'string' ? <Icon name={ icon } /> : icon }</span> : null;
+  const after = trailing === undefined || trailing === null || trailing === false || trailing === '' ? null : <span className="divider-trailing">{ trailing }</span>;
   if (label && collapsible) {
     return (
       <div id={ id } className={ cls } data-spacing={ spacing } data-variant={ dashed } data-collapsible="" data-open={ shown } data-moving={ moving ? '' : undefined } { ...restProps }>
@@ -103,6 +111,7 @@ export default function Divider({
           >
             { picture }
             <span className="divider-label">{ label }</span>
+            { after }
             <span className="divider-chevron" aria-hidden="true" />
           </button>
         </div>
@@ -117,6 +126,7 @@ export default function Divider({
       <div id={ id } className={ cls } data-spacing={ spacing } data-variant={ dashed } data-label={ labelAlign === 'start' ? '' : labelAlign } role="separator" aria-label={ label } { ...restProps }>
         { picture }
         <span className="divider-label" aria-hidden="true">{ label }</span>
+        { after }
       </div>
     );
   }
