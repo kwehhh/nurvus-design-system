@@ -5,7 +5,8 @@ import path from 'node:path';
 import {
   NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapLayout, nodeMapSettle, nodeMapDrift, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapPad, nodeMapRoom,
   nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapLimits, nodeMapNearest, nodeMapKey, nodeMapMove, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles,
-  nodeMapDegrees, nodeMapRandom, nodeMapHash,
+  nodeMapDegrees, nodeMapRandom, nodeMapHash, nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell,
+  nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount, nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs,
 } from '../../src/nodeMap';
 
 /** A map like an app's: `n` nodes, most linked to an earlier one (a tree of homes), and one extra link for every three. */
@@ -45,7 +46,10 @@ test('NODE_MAP: the gaps are spacing steps; a dot is a 44 target under a finger;
   assert.equal(NODE_MAP.spacing, 72);
 });
 
-test('NODE_MAP_MOTION: calm, medium and lively, each stronger than the last and none over 1', () => {
+test('NODE_MAP_MOTION: the default moves nothing by itself; ocean adds the swell; still moves nothing; calm, medium and lively as they were', () => {
+  assert.deepEqual(NODE_MAP_MOTION.pointer, { drift: 0, pointer: 0.5 });
+  assert.deepEqual(NODE_MAP_MOTION.ocean, { drift: 0.5, pointer: 0.5 });
+  assert.deepEqual(NODE_MAP_MOTION.still, { drift: 0, pointer: 0 });
   assert.deepEqual(NODE_MAP_MOTION.calm, { drift: 0.25, pointer: 0.25 });
   assert.deepEqual(NODE_MAP_MOTION.medium, { drift: 0.5, pointer: 0.5 });
   assert.deepEqual(NODE_MAP_MOTION.lively, { drift: 1, pointer: 1 });
@@ -207,10 +211,14 @@ test('nodeMapPush: away from the pointer, most half way out, nothing under it an
   assert.ok(Math.hypot(up.x, up.y) <= NODE_MAP.pointerPush + 1e-9);
 });
 
-test('nodeMapFollow: part of the way each frame, there within about half a second, never past', () => {
+test('nodeMapFollow: part of the way each frame, there within about three quarters of a second, never past', () => {
   const frame = nodeMapFollow(0, 10, 1000 / 60);
-  assert.ok(frame > 0.5 && frame < 1.5);
-  assert.ok(Math.abs(nodeMapFollow(0, 10, 600) - 10) < 0.5);
+  assert.ok(frame > 0.4 && frame < 1.5);
+  assert.ok(Math.abs(nodeMapFollow(0, 10, 800) - 10) < 0.5);
+  // The same, however the time is cut into frames: no jitter from a late frame.
+  let at = 0;
+  for (let i = 0; i < 10; i += 1) at = nodeMapFollow(at, 10, 16);
+  assert.ok(Math.abs(at - nodeMapFollow(0, 10, 160)) < 1e-9);
   assert.equal(nodeMapFollow(3, 10, 0), 3);
   assert.ok(nodeMapFollow(0, 10, 100000) <= 10);
 });
@@ -368,4 +376,233 @@ test('nodeMapHash and nodeMapRandom: the same in, the same out; numbers from 0 u
   const a = nodeMapRandom(42);
   const b = nodeMapRandom(42);
   for (let i = 0; i < 50; i += 1) { const v = a(); assert.equal(v, b()); assert.ok(v >= 0 && v < 1); }
+});
+
+test('the new sizes: gaps are spacing steps; a full card is 240 by 320 at the most; the wash is a dot\'s reach across', () => {
+  [NODE_MAP.hintInset, NODE_MAP.hover, NODE_MAP.fullRadius, NODE_MAP.clusterBody, NODE_MAP.dotMax, NODE_MAP.clusterFit, NODE_MAP.clusterCell]
+    .forEach((px) => assert.ok(SPACING.includes(px), `${px} is a spacing step`));
+  assert.equal(NODE_MAP.hover, 2 * NODE_MAP.reach);
+  assert.equal(NODE_MAP.fullWidth, NODE_MAP.panelWidth);
+  assert.equal(NODE_MAP.fullMaxHeight, 320);
+  assert.equal(NODE_MAP.fullMost, 12);
+  assert.ok(NODE_MAP.clusterBodyMax <= 2 * NODE_MAP.reachTouch, 'a body is never bigger than a finger\'s reach');
+});
+
+test('nodeMapSwell: still at 0, never past its reach, slow, and nodes side by side move together', () => {
+  assert.deepEqual(nodeMapSwell(10, 20, 5, 0), { x: 0, y: 0 });
+  let most = 0;
+  let step = 0;
+  let apart = 0;
+  let across = 0;
+  for (let t = 0; t < 240; t += 0.5) {
+    for (let i = 0; i < 12; i += 1) {
+      const x = i * 97 - 500;
+      const y = i * 53 - 300;
+      const a = nodeMapSwell(x, y, t, 1);
+      most = Math.max(most, Math.hypot(a.x, a.y));
+      const later = nodeMapSwell(x, y, t + 1 / 60, 1);
+      step = Math.max(step, Math.hypot(a.x - later.x, a.y - later.y));
+      // A neighbour a link away (72) is close behind on the wave; one across the map is somewhere else on it.
+      const near = nodeMapSwell(x + 72, y, t, 1);
+      apart = Math.max(apart, Math.hypot(a.x - near.x, a.y - near.y));
+      const far = nodeMapSwell(x + 320, y, t, 1);
+      across = Math.max(across, Math.hypot(a.x - far.x, a.y - far.y));
+    }
+  }
+  assert.ok(most <= NODE_MAP.swellReach + 1e-9 && most > NODE_MAP.swellReach * 0.9, `goes ${most.toFixed(1)} at the most`);
+  assert.ok(step < 0.08, `a frame moves a node ${step.toFixed(3)} px at the most`);
+  assert.ok(apart < most * 0.75, `two a link apart differ by ${apart.toFixed(1)} at the most, of ${most.toFixed(1)}`);
+  assert.ok(across > apart * 1.8, 'and two far apart by much more: it is a wave, not one sway');
+  const ocean = nodeMapSwell(0, 0, 3, NODE_MAP_MOTION.ocean.drift);
+  assert.ok(Math.hypot(ocean.x, ocean.y) <= 8 + 1e-9);
+  // The comparison: the wander's nodes go their own ways, so two a link apart can be a whole reach apart.
+  let wander = 0;
+  for (let t = 0; t < 120; t += 0.5) { const a = nodeMapDrift(1, t, 1); const b = nodeMapDrift(2, t, 1); wander = Math.max(wander, Math.hypot(a.x - b.x, a.y - b.y)); }
+  assert.ok(wander > NODE_MAP.driftReach, `the wander: ${wander.toFixed(1)}`);
+});
+
+test('nodeMapDotSize: 8 as it was; by links from 8 to 16 at 8 links, never more', () => {
+  assert.equal(nodeMapDotSize(5), 8);
+  assert.equal(nodeMapDotSize(0, true), 8);
+  assert.equal(nodeMapDotSize(8, true), 16);
+  assert.equal(nodeMapDotSize(40, true), 16);
+  assert.ok(nodeMapDotSize(2, true) > 8 && nodeMapDotSize(2, true) < nodeMapDotSize(4, true));
+});
+
+test('nodeMapLevel: dots under 50%, titles from there, cards from 150%, full cards from 300% only when the app draws them; a level is left 8% late', () => {
+  assert.equal(nodeMapLevel(0.3), 0);
+  assert.equal(nodeMapLevel(0.5), 1);
+  assert.equal(nodeMapLevel(1), 1);
+  assert.equal(nodeMapLevel(1.5), 2);
+  assert.equal(nodeMapLevel(3), 2);
+  assert.equal(nodeMapLevel(3, -1, true), 3);
+  assert.equal(nodeMapLevel(4, 2, true), 3);
+  // Resting just under a line it came down to: it stays, and lets go 8% under.
+  assert.equal(nodeMapLevel(1.45, 2), 2);
+  assert.equal(nodeMapLevel(1.45, 1), 1);
+  assert.equal(nodeMapLevel(1.37, 2), 1);
+  assert.equal(nodeMapLevel(0.47, 1), 1);
+  assert.equal(nodeMapLevel(0.45, 1), 0);
+  assert.equal(nodeMapLevel(2.8, 3, true), 3);
+  assert.equal(nodeMapLevel(2.7, 3, true), 2);
+  // No flicker: a zoom that wobbles 2% round a line changes level once.
+  let level = nodeMapLevel(1.4);
+  let changes = 0;
+  for (let i = 0; i < 40; i += 1) { const next = nodeMapLevel(1.5 * (1 + (i % 2 ? 0.02 : -0.02)), level); if (next !== level) changes += 1; level = next; }
+  assert.equal(changes, 1);
+});
+
+test('nodeMapStepOut: Escape goes from the full cards to the small ones, then to 100%, then to Fit, then it is the page\'s', () => {
+  assert.equal(nodeMapStepOut(4, 0.6), 1.5);
+  assert.equal(nodeMapStepOut(1.5, 0.6), 1);
+  assert.equal(nodeMapStepOut(2.2, 0.6), 1);
+  assert.equal(nodeMapStepOut(1, 0.6), 0.6);
+  assert.equal(nodeMapStepOut(0.6, 0.6), null);
+  assert.equal(nodeMapStepOut(0.3, 0.6), null);
+  // A small map fits at 100%: one step fewer.
+  assert.equal(nodeMapStepOut(3.2, 1), 1.5);
+  assert.equal(nodeMapStepOut(1.5, 1), 1);
+  assert.equal(nodeMapStepOut(1, 1), null);
+});
+
+test('the cluster grid: one step each time the zoom doubles, kept 0.1 of a doubling past the middle, its squares halving', () => {
+  assert.equal(nodeMapClusterStep(1), 0);
+  assert.equal(nodeMapClusterStep(2), 1);
+  assert.equal(nodeMapClusterStep(0.25), -2);
+  assert.equal(nodeMapClusterStep(1.5), 1);
+  assert.equal(nodeMapClusterStep(1.5, 0), 0);
+  assert.equal(nodeMapClusterStep(1.6, 0), 1);
+  assert.equal(nodeMapClusterStep(1.4, 1), 1);
+  assert.equal(nodeMapClusterStep(1.3, 1), 0);
+  assert.equal(nodeMapClusterCell(0), NODE_MAP.clusterCell);
+  assert.equal(nodeMapClusterCell(1), NODE_MAP.clusterCell / 2);
+  assert.equal(nodeMapClusterCell(-2), NODE_MAP.clusterCell * 4);
+  let step = nodeMapClusterStep(1.3);
+  let changes = 0;
+  for (let i = 0; i < 40; i += 1) { const next = nodeMapClusterStep(Math.SQRT2 * (1 + (i % 2 ? 0.03 : -0.03)), step); if (next !== step) changes += 1; step = next; }
+  assert.ok(changes <= 1, 'a zoom wobbling round the middle between two grids does not flicker');
+  // What a square is on the screen at any zoom: 24 at the grid's own zoom, 17 to 34 between grids.
+  for (let scale = 0.1; scale <= 4; scale *= 1.07) {
+    const px = nodeMapClusterCell(nodeMapClusterStep(scale)) * scale;
+    assert.ok(px > 16.9 && px < 34, `${px.toFixed(1)} at ${scale.toFixed(2)}`);
+  }
+});
+
+test('nodeMapClusters: nodes in one square are one body at their middle; every node is in one; no grid, no bodies', () => {
+  const x = [1, 5, 9, 60, 61, 200];
+  const y = [1, 3, 8, 60, 62, -40];
+  const c = nodeMapClusters(x, y, 6, 24);
+  assert.equal(c.count, 3);
+  assert.deepEqual([...c.of], [0, 0, 0, 1, 1, 2]);
+  assert.deepEqual([...c.size], [3, 2, 1]);
+  assert.deepEqual([...c.lead], [0, 3, 5]);
+  assert.equal(c.x[0], 5);
+  assert.equal(c.y[0], 4);
+  assert.equal(c.x[2], 200);
+  // The lead is the first in the order given.
+  assert.deepEqual([...nodeMapClusters(x, y, 6, 24, [2, 1, 0, 4, 3, 5]).lead], [2, 4, 5]);
+  const none = nodeMapClusters(x, y, 6, 0);
+  assert.equal(none.count, 6);
+  assert.ok([...none.size].every((size) => size === 1));
+  assert.equal(nodeMapClusters([], [], 0, 24).count, 0);
+});
+
+test('zooming in only opens bodies and zooming out only joins them: each body of a step lies whole inside one body of the step before', () => {
+  const { nodes, links } = sample(500);
+  const map = nodeMapSettle(nodeMapLayout(nodes, links));
+  let before = nodeMapClusters(map.x, map.y, 500, nodeMapClusterCell(-3));
+  for (let step = -2; step <= 4; step += 1) {
+    const now = nodeMapClusters(map.x, map.y, 500, nodeMapClusterCell(step));
+    assert.ok(now.count >= before.count, `step ${step}: ${now.count} bodies, ${before.count} before`);
+    const parent = new Map<number, number>();
+    for (let i = 0; i < 500; i += 1) {
+      const had = parent.get(now.of[i]);
+      if (had === undefined) parent.set(now.of[i], before.of[i]);
+      else assert.equal(had, before.of[i], 'a body never spans two bodies of the step before');
+    }
+    let total = 0;
+    for (let b = 0; b < now.count; b += 1) total += now.size[b];
+    assert.equal(total, 500);
+    before = now;
+  }
+  // Far out most nodes are in bodies; at 400% a settled map has none left (its nodes stand 12 apart or more).
+  assert.ok(nodeMapClusters(map.x, map.y, 500, nodeMapClusterCell(-2)).count < 250);
+  assert.equal(nodeMapClusters(map.x, map.y, 500, nodeMapClusterCell(nodeMapClusterStep(4))).count, 500);
+});
+
+test('the budget, bodies: 2,000 nodes are gathered in a few ms, so a zoom can do it as it passes a grid', () => {
+  const { nodes, links } = sample(2000);
+  const map = nodeMapSettle(nodeMapLayout(nodes, links));
+  nodeMapClusters(map.x, map.y, 2000, nodeMapClusterCell(-2));
+  const from = performance.now();
+  for (let i = 0; i < 10; i += 1) nodeMapClusters(map.x, map.y, 2000, nodeMapClusterCell(-2 + (i % 4)));
+  const each = (performance.now() - from) / 10;
+  assert.ok(each < 8, `${each.toFixed(2)} ms a time`);
+});
+
+test('a body\'s size and number: 16 across for 2, bigger with more, 28 at the most; 999+ past 999', () => {
+  assert.equal(nodeMapClusterSize(1), NODE_MAP.dot);
+  assert.equal(nodeMapClusterSize(2), 16);
+  assert.ok(nodeMapClusterSize(5) > 16 && nodeMapClusterSize(5) < nodeMapClusterSize(12));
+  assert.equal(nodeMapClusterSize(500), NODE_MAP.clusterBodyMax);
+  assert.equal(nodeMapClusterCount(12), '12');
+  assert.equal(nodeMapClusterCount(2000), '999+');
+});
+
+test('nodeMapOpenCluster: a pressed body is brought to the middle at the first zoom where its nodes come apart', () => {
+  const x = [100, 108, 104, 400];
+  const y = [50, 50, 56, 400];
+  const view = { scale: 0.5, x: 300, y: 200 };
+  const from = nodeMapClusters(x, y, 4, nodeMapClusterCell(nodeMapClusterStep(view.scale)));
+  assert.equal(from.size[from.of[0]], 3);
+  const to = nodeMapOpenCluster(x, y, [0, 1, 2], view, 800, 480);
+  assert.ok(to.scale > view.scale);
+  const after = nodeMapClusters(x, y, 4, nodeMapClusterCell(nodeMapClusterStep(to.scale, nodeMapClusterStep(view.scale))));
+  assert.ok(after.size[after.of[0]] < 3, 'the body has opened');
+  // Its nodes' middle is the stage's middle.
+  assert.ok(Math.abs(104 * to.scale + to.x - 400) < 1e-9 && Math.abs(53 * to.scale + to.y - 240) < 1e-9);
+  // On one spot they can not come apart: the zoom stops at its limit.
+  assert.equal(nodeMapOpenCluster([5, 5], [5, 5], [0, 1], view, 800, 480).scale, NODE_MAP_LIMITS.max);
+  assert.deepEqual(nodeMapOpenCluster(x, y, [], view, 800, 480), view);
+});
+
+test('the ball: every node on a sphere, no two on one spot, turning once in 6 s; 96 across for a few nodes, 160 at the most', () => {
+  const seen = new Set<string>();
+  for (let i = 0; i < 200; i += 1) {
+    const p = nodeMapBall(i, 200, 0);
+    assert.ok(Math.abs(p.x * p.x + p.y * p.y + p.z * p.z - 1) < 1e-9);
+    seen.add(`${p.x.toFixed(3)},${p.y.toFixed(3)},${p.z.toFixed(3)}`);
+  }
+  assert.equal(seen.size, 200);
+  const a = nodeMapBall(3, 20, 0);
+  const b = nodeMapBall(3, 20, NODE_MAP.unravelTurn);
+  assert.ok(Math.abs(a.x - b.x) < 1e-9 && Math.abs(a.z - b.z) < 1e-9 && a.y === b.y);
+  assert.notDeepEqual(a, nodeMapBall(3, 20, 1));
+  assert.equal(nodeMapBallSize(12), 96);
+  assert.equal(nodeMapBallSize(2000), 160);
+  assert.ok(nodeMapBallSize(256) > 96 && nodeMapBallSize(256) < 160);
+});
+
+test('nodeMapUnravel: on the ball through the hold, the first leaves first, each arrives eased, all there in 920 ms', () => {
+  assert.equal(nodeMapUnravelMs(), 920);
+  assert.equal(nodeMapUnravel(0, 50, 0), 0);
+  assert.equal(nodeMapUnravel(0, 50, NODE_MAP.unravelHold), 0);
+  assert.ok(nodeMapUnravel(0, 50, 300) > nodeMapUnravel(49, 50, 300));
+  assert.equal(nodeMapUnravel(49, 50, NODE_MAP.unravelHold + NODE_MAP.unravelStagger), 0);
+  for (let i = 0; i < 50; i += 7) {
+    assert.equal(nodeMapUnravel(i, 50, 920), 1);
+    let was = 0;
+    let fastest = 0;
+    for (let ms = 0; ms <= 920; ms += 4) {
+      const p = nodeMapUnravel(i, 50, ms);
+      assert.ok(p >= was && p <= 1, 'never back, never past');
+      fastest = Math.max(fastest, p - was);
+      was = p;
+    }
+    // Slow at both ends: its first and last steps are a fraction of its fastest.
+    const start = NODE_MAP.unravelHold + (i / 49) * NODE_MAP.unravelStagger;
+    assert.ok(nodeMapUnravel(i, 50, start + 8) < fastest / 4);
+    assert.ok(1 - nodeMapUnravel(i, 50, start + NODE_MAP.unravelTravel - 8) < fastest / 4);
+  }
+  assert.equal(nodeMapUnravel(0, 1, 920), 1);
 });

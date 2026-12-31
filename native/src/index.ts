@@ -124,6 +124,8 @@ export type { ImageView, ZoomLimits, Pinch, PictureView, ZoomSliderRange } from 
 export {
   NODE_MAP, NODE_MAP_MOTION, NODE_MAP_LIMITS, nodeMapLayout, nodeMapSettle, nodeMapDrift, nodeMapPush, nodeMapFollow, nodeMapFit, nodeMapPad, nodeMapRoom,
   nodeMapLimits, nodeMapZoomAt, nodeMapStepZoom, nodeMapPinch, nodeMapNearest, nodeMapTitleCap, nodeMapTitleOrder, nodeMapTitles, nodeMapDegrees,
+  nodeMapSwell, nodeMapDotSize, nodeMapLevel, nodeMapStepOut, nodeMapClusterStep, nodeMapClusterCell, nodeMapClusters, nodeMapClusterSize, nodeMapClusterCount,
+  nodeMapOpenCluster, nodeMapBall, nodeMapBallSize, nodeMapUnravel, nodeMapUnravelMs,
 } from './shared/nodeMap';
-export type { NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapView, NodeMapLayout, NodeMapLayoutOptions, NodeMapMotionName } from './shared/nodeMap';
-export type { NodeMapProps, NodeMapNodeStyle } from './nodeMapProps';
+export type { NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapView, NodeMapLayout, NodeMapLayoutOptions, NodeMapMotionName, NodeMapLevel, NodeMapClusters } from './shared/nodeMap';
+export type { NodeMapProps, NodeMapNodeStyle, NodeMapDriftStyle } from './nodeMapProps';

@@ -164,7 +164,7 @@ export type { ColorSwatchProps, ColorSwatchOption } from './ColorSwatch';
 export { default as CardStrip } from './CardStrip';
 export type { CardStripProps, CardStripItem, CardStripAction } from './CardStrip';
 export { default as NodeMap } from './NodeMap';
-export type { NodeMapProps, NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapNodeStyle, NodeMapMotionName } from './NodeMap';
+export type { NodeMapProps, NodeMapNode, NodeMapLink, NodeMapPlace, NodeMapPlaces, NodeMapNodeStyle, NodeMapDriftStyle, NodeMapMotionName } from './NodeMap';
 export { default as StatTile } from './StatTile';
 export type { StatTileProps, StatTileUpIs, StatTileVariant } from './StatTile';
 export { default as LineChart } from './LineChart';

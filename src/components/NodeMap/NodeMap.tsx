@@ -10,11 +10,11 @@ import { placeFloat, followFloat } from '../../float';
 import { NODE_MAP, NODE_MAP_MOTION } from '../../nodeMap';
 import type { NodeMapLink, NodeMapNode, NodeMapPlaces } from '../../nodeMap';
 import { nodeMapStage } from '../../nodeMapStage';
-import type { NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../../nodeMapStage';
+import type { NodeMapDriftStyle, NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../../nodeMapStage';
 import './NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../../nodeMap';
-export type { NodeMapNodeStyle } from '../../nodeMapStage';
+export type { NodeMapNodeStyle, NodeMapDriftStyle } from '../../nodeMapStage';
 
 export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> {
   /** The things on the map. */
@@ -23,12 +23,24 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   links?: NodeMapLink[];
   /** What the map is, as a sentence a screen reader hears in place of the drawing: "Map of 34 notes and 51 links. The List shows the same notes." */
   label: string;
-  /** How a node is drawn: a dot with its title under it (the default), or its title in a small card. */
+  /** How a node is drawn. "auto" (the default) goes by the zoom: dots far out, dots with their titles from 50%, small cards from 150%, and from 300% your own full cards if you give `renderNode`. "dot" and "card" keep one look at every zoom. */
   nodeStyle?: NodeMapNodeStyle;
-  /** How far the nodes drift, from 0 (still) to 1: 0.25, calm, if you leave it out (`NODE_MAP_MOTION` has calm, medium and lively). */
+  /** How far the nodes move by themselves, from 0 (the default: nothing moves by itself) to 1. `NODE_MAP_MOTION.ocean` is the slow swell, 8 at the most. With a drift the map shows a Pause button. */
   drift?: number;
-  /** How far the nodes near a mouse move away from it, from 0 (not at all) to 1: 0.25, calm, if you leave it out. Under 0 they lean towards it. A finger does not hover, so a phone has none. */
+  /** How a drift moves: "swell" (the default), one slow wave through the whole map so nodes side by side move together, or "wander", each node on its own path. */
+  driftStyle?: NodeMapDriftStyle;
+  /** How far the nodes near a mouse ease away from it, from 0 (not at all) to 1: 0.5 if you leave it out, 12 at the most. Under 0 they lean towards it. A finger does not hover, so a phone has none. */
   pointer?: number;
+  /** Nodes too near each other to tell apart at a zoom are drawn as one body with their count; zooming in, or a press on it, opens it. On if you leave it out. */
+  clusters?: boolean;
+  /** What a screen reader hears for a body of several nodes: `(count) => \`${count} notes\``. "12 items" if you leave it out. */
+  clusterLabel?: (count: number) => string;
+  /** A map that places its own nodes opens from a ball of them, once, in under a second. On if you leave it out; never with saved `places` for every node, and never with less motion asked for. */
+  unravel?: boolean;
+  /** A dot grows with how many links its node has, from 8 to 16 at 8 links or more. */
+  sizeByLinks?: boolean;
+  /** Your own full card for a node, drawn in the page over the map from 300% zoom: real elements, so its buttons and fields work. 240 wide, 320 tall at the most, 12 at once at the most. `active`: it is the one the keys or the pointer are on. */
+  renderNode?: (node: NodeMapNode, state: { active: boolean }) => React.ReactNode;
   /** Places the app saved (from `onPlacesChange`), by node id: those nodes are drawn there at once, and only the others are placed. */
   places?: NodeMapPlaces;
   /** Called with every node's place once new nodes have settled: save it on this device and hand it back as `places`. */
@@ -59,11 +71,14 @@ export interface NodeMapProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   settlingLabel?: string;
   /** What the keys do, read with the map. */
   keysLabel?: string;
+  /** With `wheelNeedsKey`, what the map says the first time a plain wheel is turned over it. "Hold Alt and scroll to zoom" if you leave it out. */
+  wheelHintLabel?: string;
   /** Custom class name. */
   className?: string;
 }
 
-const KEYS = 'Arrow keys move from one to the next, Enter opens, plus and minus zoom, 0 fits.';
+const KEYS = 'Arrow keys move from one to the next, Enter opens, plus and minus zoom, 0 fits, Escape steps back out.';
+const TOGETHER = (count: number) => `${count} items`;
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const PANEL_FLOAT = { gap: NODE_MAP.panelGap, side: 'bottom' as const, align: 'center' as const, cut: false, fixed: true };
 
@@ -82,9 +97,10 @@ function useReducedMotion(): boolean {
 }
 
 /**
- * A map of things joined by lines: each a dot with its title, or a small card, that drifts gently and moves a
- * little from the pointer. Drag moves it, the wheel or two fingers zoom it, Fit shows all of it, and a press on a
- * node opens it or a small Panel the app fills. It is drawn on one canvas and lays itself out, so 2,000 nodes stay
+ * A map of things joined by lines, to zoom in and out of: dots far out, their titles closer, small cards closer
+ * still, and from 300% your own full cards. Nothing moves by itself unless you ask for a drift; the nodes near the
+ * pointer ease away from it. Nodes too near each other to tell apart are one body with their count. Drag moves it,
+ * the wheel or two fingers zoom it, Fit shows all of it, and a press on a node opens it or a small Panel the app fills. It is drawn on one canvas and lays itself out, so 2,000 nodes stay
  * smooth; places can be saved and handed back, so the map is the same on the next visit. To a screen reader it is
  * a picture with your sentence, so pair it with a real list of the same things.
  */
@@ -92,9 +108,15 @@ export default function NodeMap({
   nodes = [],
   links = [],
   label,
-  nodeStyle = 'dot',
-  drift = NODE_MAP_MOTION.calm.drift,
-  pointer = NODE_MAP_MOTION.calm.pointer,
+  nodeStyle = 'auto',
+  drift = NODE_MAP_MOTION.pointer.drift,
+  driftStyle = 'swell',
+  pointer = NODE_MAP_MOTION.pointer.pointer,
+  clusters = true,
+  clusterLabel = TOGETHER,
+  unravel = true,
+  sizeByLinks = false,
+  renderNode,
   places,
   onPlacesChange,
   onOpen,
@@ -110,6 +132,7 @@ export default function NodeMap({
   playLabel = 'Play',
   settlingLabel = 'Arranging',
   keysLabel = KEYS,
+  wheelHintLabel = 'Hold Alt and scroll to zoom',
   className,
   style,
   ...restProps
@@ -118,6 +141,7 @@ export default function NodeMap({
   const canvasEl = React.useRef<HTMLCanvasElement>(null);
   const anchorEl = React.useRef<HTMLSpanElement>(null);
   const panelEl = React.useRef<HTMLDivElement>(null);
+  const cardsEl = React.useRef<HTMLDivElement>(null);
   const stage = React.useRef<NodeMapStage | null>(null);
   const made = React.useRef('');
   if (!made.current) made.current = newFieldId('node-map');
@@ -125,40 +149,52 @@ export default function NodeMap({
   const [settling, setSettling] = React.useState(false);
   const [live, setLive] = React.useState('');
   const [open, setOpen] = React.useState<{ id: string; by: 'pointer' | 'key' } | null>(null);
+  const [cards, setCards] = React.useState<{ ids: string[]; active: string | null }>({ ids: [], active: null });
+  const [hint, setHint] = React.useState(false);
   const reduced = useReducedMotion();
   const openNode = open ? nodes.find((node) => node.id === open.id) : undefined;
   const held = panel && openNode ? openNode.id : null;
   const has = nodes.length > 0;
 
   // The newest props, for the stage's calls: it is made once and told of changes, never made again.
-  const latest = React.useRef({ onOpen, onPlacesChange, panel });
-  latest.current = { onOpen, onPlacesChange, panel };
+  const latest = React.useRef({ onOpen, onPlacesChange, panel, clusterLabel });
+  latest.current = { onOpen, onPlacesChange, panel, clusterLabel };
   const close = React.useCallback((refocus: boolean) => {
     setOpen(null);
     if (refocus) stage.current?.refocus();
   }, []);
 
   const stageProps: NodeMapStageProps = {
-    nodes, links, nodeStyle, drift, pointer, places, seed, wheelNeedsKey, paused, held,
+    nodes, links, nodeStyle, drift, driftStyle, pointer, clusters, unravel, sizeByLinks, full: !!renderNode, places, seed, wheelNeedsKey, paused, held,
     onPress: (id, by) => {
       if (id === null) { setOpen(null); return; }
       if (latest.current.panel) setOpen((was) => (was && was.id === id ? null : { id, by }));
       else latest.current.onOpen?.(id);
     },
-    onFocusNode: (node) => { if (node) setLive(node.label || node.title); },
+    onFocusNode: (node, together) => { if (node) setLive(together > 1 ? latest.current.clusterLabel(together) : node.label || node.title); },
     onSettling: setSettling,
     onPlacesChange: (all) => latest.current.onPlacesChange?.(all),
     onMove: () => setOpen(null),
+    onCards: (ids, active) => setCards({ ids, active }),
+    onHint: () => setHint(true),
   };
 
   // The stage: made when there is a canvas (there are nodes), told of every change after.
   React.useLayoutEffect(() => {
     if (!has || !stageEl.current || !canvasEl.current) return undefined;
-    const made = nodeMapStage(stageEl.current, canvasEl.current, anchorEl.current, stageProps);
+    const made = nodeMapStage(stageEl.current, canvasEl.current, anchorEl.current, stageProps, cardsEl.current);
     stage.current = made;
-    return () => { made.destroy(); stage.current = null; setSettling(false); };
+    return () => { made.destroy(); stage.current = null; setSettling(false); setCards({ ids: [], active: null }); };
   }, [has]);
   React.useLayoutEffect(() => { stage.current?.update(stageProps); });
+  // The full cards React has just made are measured and put on their nodes before they are painted.
+  React.useLayoutEffect(() => { stage.current?.cards(); });
+  // The wheel's hint goes after a moment.
+  React.useEffect(() => {
+    if (!hint) return undefined;
+    const timer = setTimeout(() => setHint(false), NODE_MAP.hintShowMs);
+    return () => clearTimeout(timer);
+  }, [hint]);
 
   // The Panel: beside its node, bound by the window alone, and followed while it is open. Opened with a key, the
   // focus goes into it; Escape closes it and hands the focus back to the map; a press anywhere else closes it.
@@ -192,8 +228,15 @@ export default function NodeMap({
             <canvas ref={ canvasEl } className="node-map-canvas" aria-hidden="true" />
             <span ref={ anchorEl } className="node-map-anchor" hidden />
           </div>
+          <div ref={ cardsEl } className="node-map-cards">
+            { renderNode ? cards.ids.map((id) => {
+              const node = nodes.find((each) => each.id === id);
+              return node ? <div key={ id } className="node-map-card" data-node={ id } role="group" aria-label={ node.label || node.title }>{ renderNode(node, { active: id === cards.active }) }</div> : null;
+            }) : null }
+          </div>
           <p id={ `${made.current}-keys` } className="node-map-keys">{ keysLabel }</p>
           <p className="node-map-live" aria-live="polite">{ live }</p>
+          <p className="node-map-hint" aria-hidden="true" hidden={ !hint }>{ wheelHintLabel }</p>
           <div className="node-map-settling" hidden={ !settling }><Loader size={ 24 } label={ settlingLabel } /></div>
           <div className="node-map-controls">
             <Button htmlType="button" type="outline" size="small" hidden={ !drifts } onClick={ () => setPaused((was) => !was) }>{ paused ? playLabel : pauseLabel }</Button>

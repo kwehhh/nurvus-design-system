@@ -155,9 +155,14 @@ Put the space above the content inside it (its own padding), not between it and 
 
 The web's `NodeMap` (a map of things joined by lines) draws on a 2D canvas. Its rules and numbers are in this package,
 copied by machine as every part's are, and exported: `nodeMapLayout` (seeded start places and the force layout, run a
-slice at a time, so it needs no worker), `nodeMapDrift`, `nodeMapFit`, `nodeMapZoomAt`, `nodeMapPinch`,
-`nodeMapNearest` (which node a press means: 22 round a dot under a finger), `nodeMapTitleCap`, `nodeMapTitles`,
-`NODE_MAP` and `NODE_MAP_MOTION`, and the props the part will take (`NodeMapProps`).
+slice at a time, so it needs no worker), `nodeMapSwell` and `nodeMapDrift` (the two drifts), `nodeMapPush`,
+`nodeMapFit`, `nodeMapZoomAt`, `nodeMapPinch`, `nodeMapNearest` (which node a press means: 22 round a dot under a
+finger), `nodeMapLevel` (what is drawn at a zoom: dots, titles, small cards, full cards) and `nodeMapStepOut`,
+`nodeMapClusters` with `nodeMapClusterStep` and `nodeMapClusterCell` (which nodes are one body with their count),
+`nodeMapOpenCluster`, `nodeMapBall` and `nodeMapUnravel` (the ball a fresh map opens from), `nodeMapDotSize`,
+`nodeMapTitleCap`, `nodeMapTitles`, `NODE_MAP` and `NODE_MAP_MOTION`, and the props the part will take
+(`NodeMapProps`, with `nodeStyle` "auto", `clusters`, `unravel`, `sizeByLinks`, `driftStyle` and `renderNode` as
+on the web).
 
 There is no `NodeMap` component yet, on purpose. Drawing 2,000 dots that move every frame with `react-native-svg`,
 the one drawing library this package asks an app for, is too slow to ship as the same part, and the layer that is
@@ -165,8 +170,10 @@ fast enough (`@shopify/react-native-skia`) is a native module every app would ha
 build, which the package does not ask for today. That is a decision for the package, not for one part. Until it is
 made, a phone app shows the same things as a list, or draws the map itself from the rules above.
 
-What is left for the native part: the drawing (dots or cards, links in one path a look, titles up to the cap), the
-drag and two-finger zoom, the Fit and Pause buttons, the pressed node's Panel, and the screen reader's sentence.
+What is left for the native part: the drawing (dots, titles and small cards by the zoom, bodies with their count,
+links in one path a look, the ball opening), the full cards as real views over it (`renderNode`), the drag, the
+two-finger zoom and the double press, the Fit and Pause buttons, the pressed node's Panel, and the screen reader's
+sentence. A phone has no pointer, so the push is the web's alone; `wheelNeedsKey` and its hint are too.
 
 ## A phone's spacing
 

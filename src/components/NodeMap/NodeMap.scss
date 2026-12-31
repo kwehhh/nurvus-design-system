@@ -62,7 +62,69 @@
     border-left-color: var(--nv-accent);
     outline: 0 none var(--node-map-bg);
     text-decoration-color: var(--nv-border);
+    // The wash under what the pointer is on.
+    caret-color: var(--nv-surface-hover);
     font-family: inherit;
+  }
+
+  // The app's own full cards (renderNode), from 300%: real elements over the canvas, beside the stage and not inside
+  // it, because the stage is a picture to a screen reader and a picture has nothing to press inside it. The layer
+  // lets the pointer through to the map; a card takes it. The stage puts each card on its node and fades the layer in;
+  // every card but the active one is inert, so the Tab key meets one card's buttons and not twelve cards'.
+  .node-map-cards {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .node-map-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    width: $node-map-full-width;
+    // A phone's map is narrower than a card and its room each side.
+    max-width: calc(100% - 2 * #{$--space--16});
+    max-height: $node-map-full-max-height;
+    overflow: hidden;
+    border: $node-map-border-width solid var(--nv-border-strong);
+    border-radius: corner($node-map-full-radius);
+    background: var(--nv-surface);
+    color: var(--nv-text);
+    pointer-events: auto;
+    cursor: default;
+
+    &[inert] { pointer-events: none; }
+    // The active one: an edge in the text colour, as the current node has, and the keyboard's ring when the keys are the map's.
+    // It lies over the cards beside it, so all of it can be read and used.
+    &[data-active="true"] { z-index: 1; border-color: var(--nv-text); box-shadow: 0 0 0 $node-map-border-width var(--nv-text); }
+  }
+  .node-map-stage:focus-visible ~ .node-map-cards .node-map-card[data-active="true"] {
+    outline: $node-map-ring solid var(--nv-accent);
+    outline-offset: $node-map-ring-out;
+  }
+
+  // What to hold, the first time a plain wheel is turned over a map that zooms with a key: 8 from its top, in its middle.
+  .node-map-hint {
+    position: absolute;
+    inset-block-start: $node-map-hint-inset;
+    left: 50%;
+    max-width: calc(100% - 2 * #{$--space--16});
+    margin: 0;
+    padding: $--space--4 $--space--8;
+    transform: translateX(-50%);
+    border-radius: corner(0.375rem);
+    background: var(--nv-text);
+    color: var(--nv-bg);
+    font-size: $node-map-title-size;
+    font-weight: 600;
+    line-height: $node-map-title-line;
+    text-align: center;
+    pointer-events: none;
+
+    &[hidden] { display: none; }
   }
 
   // Kept on the node the keyboard is on, or the one whose Panel is open: the Panel is placed beside it.

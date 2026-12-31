@@ -57,6 +57,14 @@ The measurements go in the report beside each test (`longest: frame … ms, time
   ring whole; Delete hands the focus to the card in its place; an arrow only at an end with more (none under a
   finger); 200 cards walked end to end with the page's own code never held up over 50 ms. Its twin, the list showing
   what passes its edge, makes the page 3,000 px wider than the window.
+- `stress/node-map.spec.mjs`, round two (the same page; it keeps round one's map unless asked, `?defaults=1` is the
+  part as it comes): nothing moves by itself and nothing is drawn at rest; the swell moves a node a px a frame at the
+  most; a fresh map opens from a ball once, in about a second, and saved places and less motion have none; the wheel
+  zooms through sizes in between, and a map that needs a key leaves the page its wheel and says so; two presses on an
+  empty spot zoom in twice; what is drawn follows the zoom up to the app's full cards, of which one is live (Tab goes
+  into it and to no other, Escape hands back, Escape again steps out a level at a time); at 500 nodes the bodies are
+  read "N notes", open on Enter and on a press, and change a few times in a slow zoom, never every frame; and 50, 500
+  and 2,000 nodes settle, open and zoom from Fit to 400% and back with the page's own code never held up over 50 ms.
 - `stress/node-map.spec.mjs` (page `node-map.html`, the Respawn NodeMap): 60 nodes in a window 320, 390 and 1440
   wide leave the page as wide as the window; nothing is drawn while the map is still, and a drift stops under Pause,
   off the screen and with less motion asked for; one Tab stop whose arrows reach a node, read it out and open it; a

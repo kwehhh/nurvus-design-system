@@ -11,11 +11,11 @@ import { placeFloat, followFloat } from '../float';
 import { NODE_MAP, NODE_MAP_MOTION } from '../nodeMap';
 import type { NodeMapLink, NodeMapNode, NodeMapPlaces } from '../nodeMap';
 import { nodeMapStage } from '../nodeMapStage';
-import type { NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../nodeMapStage';
+import type { NodeMapDriftStyle, NodeMapNodeStyle, NodeMapStage, NodeMapStageProps } from '../nodeMapStage';
 import '../components/NodeMap/NodeMap.scss';
 
 export type { NodeMapNode, NodeMapLink, NodeMapPlaces, NodeMapPlace, NodeMapMotionName } from '../nodeMap';
-export type { NodeMapNodeStyle } from '../nodeMapStage';
+export type { NodeMapNodeStyle, NodeMapDriftStyle } from '../nodeMapStage';
 
 export interface NodeMapProps extends ElementProps {
   /** The things on the map. */
@@ -24,12 +24,24 @@ export interface NodeMapProps extends ElementProps {
   links?: NodeMapLink[];
   /** What the map is, as a sentence a screen reader hears in place of the drawing. */
   label?: string;
-  /** How a node is drawn: a dot with its title under it (the default), or its title in a small card. */
+  /** How a node is drawn: by the zoom ("auto", the default: dots, dots with titles, small cards, and your full cards with renderNode), or always "dot" or "card". */
   nodeStyle?: NodeMapNodeStyle;
-  /** How far the nodes drift, from 0 (still) to 1: 0.25, calm, if you leave it out. */
+  /** How far the nodes move by themselves, from 0 (the default: nothing moves by itself) to 1. */
   drift?: number;
-  /** How far the nodes near a mouse move away from it, from 0 to 1: 0.25, calm, if you leave it out. */
+  /** How a drift moves: "swell" (the default), one slow wave through the whole map, or "wander", each node on its own path. */
+  driftStyle?: NodeMapDriftStyle;
+  /** How far the nodes near a mouse ease away from it, from 0 to 1: 0.5 if you leave it out. */
   pointer?: number;
+  /** Nodes too near each other to tell apart are one body with their count. On if you leave it out. */
+  clusters?: boolean;
+  /** What a screen reader hears for a body of several nodes. "12 items" if you leave it out. */
+  clusterLabel?: (count: number) => string;
+  /** A map that places its own nodes opens from a ball of them, once. On if you leave it out. */
+  unravel?: boolean;
+  /** A dot grows with how many links its node has, from 8 to 16. */
+  sizeByLinks?: boolean;
+  /** Your own full card for a node, in the page over the map from 300% zoom. `active`: it is the one the keys or the pointer are on. */
+  renderNode?: (node: NodeMapNode, state: { active: boolean }) => Child;
   /** Places the app saved (from onPlacesChange), by node id: only the other nodes are placed. */
   places?: NodeMapPlaces;
   /** Called with every node's place once new nodes have settled. */
@@ -60,11 +72,14 @@ export interface NodeMapProps extends ElementProps {
   settlingLabel?: string;
   /** What the keys do, read with the map. */
   keysLabel?: string;
+  /** With wheelNeedsKey, what the map says the first time a plain wheel is turned over it. */
+  wheelHintLabel?: string;
 }
 
 type Root = NurvusElement<HTMLDivElement, NodeMapProps>;
 
-const KEYS = 'Arrow keys move from one to the next, Enter opens, plus and minus zoom, 0 fits.';
+const KEYS = 'Arrow keys move from one to the next, Enter opens, plus and minus zoom, 0 fits, Escape steps back out.';
+const TOGETHER = (count: number) => `${count} items`;
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 const PANEL_FLOAT = { gap: NODE_MAP.panelGap, side: 'bottom' as const, align: 'center' as const, cut: false, fixed: true };
 const reducedQuery = () => (typeof window !== 'undefined' && typeof window.matchMedia === 'function' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null);
@@ -91,6 +106,11 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   let live: HTMLParagraphElement;
   let keys: HTMLParagraphElement;
   let settling: HTMLDivElement;
+  let cardsEl: HTMLDivElement;
+  let hintEl: HTMLParagraphElement;
+  let hintTimer = 0;
+  // The full cards in the page, by node id, and which was the active one when each was made.
+  const cardOf = new Map<string, { el: HTMLDivElement; active: boolean }>();
   let pause: ReturnType<typeof Button>;
   let fit: ReturnType<typeof Button>;
   const said = { pause: '', fit: '' };
@@ -133,24 +153,53 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
   }
 
   function stageProps(): NodeMapStageProps {
-    const { nodes = [], links = [], nodeStyle = 'dot', drift = NODE_MAP_MOTION.calm.drift, pointer = NODE_MAP_MOTION.calm.pointer, places, seed, wheelNeedsKey = false } = now;
+    const {
+      nodes = [], links = [], nodeStyle = 'auto', drift = NODE_MAP_MOTION.pointer.drift, driftStyle = 'swell', pointer = NODE_MAP_MOTION.pointer.pointer,
+      clusters = true, unravel = true, sizeByLinks = false, places, seed, wheelNeedsKey = false,
+    } = now;
     return {
-      nodes, links, nodeStyle, drift, pointer, places, seed, wheelNeedsKey, paused,
+      nodes, links, nodeStyle, drift, driftStyle, pointer, clusters, unravel, sizeByLinks, full: !!now.renderNode, places, seed, wheelNeedsKey, paused,
       held: open ? open.id : null,
       onPress: (id, by) => {
         if (id === null) { if (open) setOpen(null); return; }
         if (now.panel) setOpen(open && open.id === id ? null : { id, by });
         else now.onOpen?.(id);
       },
-      onFocusNode: (node) => { if (node && live) live.textContent = node.label || node.title; },
+      onFocusNode: (node, together) => { if (node && live) live.textContent = together > 1 ? (now.clusterLabel || TOGETHER)(together) : node.label || node.title; },
       onSettling: (on) => { if (settling) settling.hidden = !on; },
       onPlacesChange: (all) => now.onPlacesChange?.(all),
       onMove: () => { if (open) setOpen(null); },
+      onCards: showCards,
+      onHint: () => {
+        hintEl.hidden = false;
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(() => { hintEl.hidden = true; }, NODE_MAP.hintShowMs) as unknown as number;
+      },
     };
+  }
+  /** The full cards the stage asks for: made once each and kept while asked for; made again when one becomes the active one or stops being it. */
+  function showCards(ids: string[], active: string | null): void {
+    const render = now.renderNode;
+    const want = new Set(render ? ids : []);
+    cardOf.forEach((had, id) => { if (!want.has(id)) { had.el.remove(); cardOf.delete(id); } });
+    if (render) {
+      ids.forEach((id) => {
+        const node = (now.nodes || []).find((each) => each.id === id);
+        if (!node) return;
+        const had = cardOf.get(id);
+        if (had && had.active === (id === active)) return;
+        const el = spawn<HTMLDivElement>({ className: 'node-map-card', 'data-node': id, role: 'group', 'aria-label': node.label || node.title, children: render(node, { active: id === active }) });
+        if (had) had.el.replaceWith(el); else cardsEl.appendChild(el);
+        cardOf.set(id, { el, active: id === active });
+      });
+      // In the order asked for (the nodes' own), so the page's order does not follow the map as it moves.
+      ids.forEach((id) => { const had = cardOf.get(id); if (had) cardsEl.appendChild(had.el); });
+    }
+    stage?.cards();
   }
   /** The words and what shows of the buttons, in place. */
   function dress(): void {
-    const { label = '', drift = NODE_MAP_MOTION.calm.drift, fitLabel = 'Fit', pauseLabel = 'Pause', playLabel = 'Play', keysLabel = KEYS } = now;
+    const { label = '', drift = NODE_MAP_MOTION.pointer.drift, fitLabel = 'Fit', pauseLabel = 'Pause', playLabel = 'Play', keysLabel = KEYS } = now;
     stageEl.setAttribute('aria-label', label);
     keys.textContent = keysLabel;
     // A Button's words change by update(), which puts a new button in the old one's place.
@@ -165,12 +214,14 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     now = next;
     const {
       nodes = [], links, label = '', nodeStyle, drift, pointer, places, onPlacesChange, onOpen, panel, empty, height, wheelNeedsKey, seed,
+      driftStyle, clusters, clusterLabel, unravel, sizeByLinks, renderNode,
       fitLabel = 'Fit', zoomInLabel = 'Zoom In', zoomOutLabel = 'Zoom Out', pauseLabel = 'Pause', playLabel, settlingLabel = 'Arranging', keysLabel = KEYS,
+      wheelHintLabel = 'Hold Alt and scroll to zoom',
       className, style, ...rest
     } = next;
     const has = nodes.length > 0;
     // What the shell is made from: when none of it has changed, the map is told of the change and stays as it is.
-    const key = JSON.stringify([has, className, style, height, zoomInLabel, zoomOutLabel, settlingLabel, Object.keys(rest).map((name) => [name, typeof rest[name] === 'function' ? 'fn' : rest[name]])]);
+    const key = JSON.stringify([has, className, style, height, zoomInLabel, zoomOutLabel, settlingLabel, wheelHintLabel, Object.keys(rest).map((name) => [name, typeof rest[name] === 'function' ? 'fn' : rest[name]])]);
     if (root && key === shell && has && stage) {
       if (open && !nodes.some((node) => node.id === open!.id)) setOpen(null);
       dress();
@@ -183,6 +234,8 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     open = null;
     stage?.destroy();
     stage = null;
+    cardOf.clear();
+    clearTimeout(hintTimer);
     still?.removeEventListener?.('change', onStill);
     shell = key;
     const tall = height === undefined ? null : typeof height === 'number' ? `${height}px` : height;
@@ -194,6 +247,8 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
     const canvas = spawn<HTMLCanvasElement>({ tag: 'canvas', className: 'node-map-canvas', 'aria-hidden': 'true' });
     anchorEl = spawn<HTMLSpanElement>({ tag: 'span', className: 'node-map-anchor', hidden: true });
     stageEl = spawn<HTMLDivElement>({ className: 'node-map-stage', tabindex: '0', role: 'img', 'aria-label': label, 'aria-describedby': `${made}-keys`, children: [canvas, anchorEl] });
+    cardsEl = spawn<HTMLDivElement>({ className: 'node-map-cards' });
+    hintEl = spawn<HTMLParagraphElement>({ tag: 'p', className: 'node-map-hint', 'aria-hidden': 'true', hidden: true, children: wheelHintLabel });
     keys = spawn<HTMLParagraphElement>({ tag: 'p', id: `${made}-keys`, className: 'node-map-keys', children: keysLabel });
     live = spawn<HTMLParagraphElement>({ tag: 'p', className: 'node-map-live', 'aria-live': 'polite' });
     settling = spawn<HTMLDivElement>({ className: 'node-map-settling', hidden: true, children: Loader({ size: 24, label: settlingLabel }) });
@@ -212,11 +267,11 @@ export default function NodeMap(props: NodeMapProps = {}): Root {
       style: styled,
       ...rest,
       tag: 'div',
-      children: [stageEl, keys, live, settling, { className: 'node-map-controls', children: [pause, zoom(-1, zoomOutLabel), zoom(1, zoomInLabel), fit] }],
+      children: [stageEl, cardsEl, keys, live, hintEl, settling, { className: 'node-map-controls', children: [pause, zoom(-1, zoomOutLabel), zoom(1, zoomInLabel), fit] }],
     });
     dress();
     still?.addEventListener?.('change', onStill);
-    stage = nodeMapStage(stageEl, canvas, anchorEl, { ...stageProps(), places: kept ? { ...kept, ...(places || {}) } : places });
+    stage = nodeMapStage(stageEl, canvas, anchorEl, { ...stageProps(), places: kept ? { ...kept, ...(places || {}) } : places }, cardsEl);
     return root;
   }, props);
 }

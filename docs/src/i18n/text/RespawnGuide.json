@@ -892,12 +892,12 @@
     "zh": "它自己保持 Tab 停靠点：方向键让停靠点沿卡片原地移动，无需重建，两个箭头也在原地显示和隐藏。update() 会在它滑到的位置重建它，Tab 停靠点不变；onRemove 之后，焦点移到顶替被移除卡片位置的那张卡片上。",
     "pt": "Ela mesma mantém a parada de Tab: as teclas de seta a movem pelos cartões no lugar, sem reconstrução, e as duas setas aparecem e somem no lugar. update() a reconstrói onde ela tinha sido deslizada, na mesma parada de Tab; depois de onRemove, o foco vai para o cartão no lugar do removido."
   },
-  "A map of things joined by lines, drawn on one canvas: it lays itself out, drifts gently, and a press on a node opens it.": {
-    "ja": "線で結ばれたものを 1 つのキャンバスに描くマップです。自分でレイアウトし、ゆるやかに漂い、ノードを押すとそれが開きます。",
-    "tr": "Çizgilerle birbirine bağlı şeylerin, tek bir tuvale çizilen haritası: kendi kendini yerleştirir, hafifçe süzülür ve bir düğüme basmak onu açar.",
-    "ru": "Карта вещей, соединённых линиями, нарисованная на одном холсте: она раскладывает себя сама, плавно дрейфует, а нажатие на узел открывает его.",
-    "zh": "一张用线把事物连起来的地图，绘制在一块画布上：它自行布局，缓缓漂移，按下一个节点就会打开它。",
-    "pt": "Um mapa de coisas ligadas por linhas, desenhado em um único canvas: ele se organiza sozinho, flutua de leve, e pressionar um nó o abre."
+  "A map of things joined by lines, drawn on one canvas: it lays itself out, shows more the closer you zoom, and a press on a node opens it.": {
+    "ja": "線で結ばれたものを 1 つのキャンバスに描くマップです。自分でレイアウトし、ズームで近づくほど多くを表示し、ノードを押すとそれが開きます。",
+    "tr": "Çizgilerle birbirine bağlı şeylerin, tek bir tuvale çizilen haritası: kendi kendini yerleştirir, yakınlaştıkça daha fazlasını gösterir ve bir düğüme basmak onu açar.",
+    "ru": "Карта вещей, соединённых линиями, нарисованная на одном холсте: она раскладывает себя сама, показывает тем больше, чем ближе масштаб, а нажатие на узел открывает его.",
+    "zh": "一张用线把事物连起来的地图，绘制在一块画布上：它自行布局，放得越近显示得越多，按下一个节点就会打开它。",
+    "pt": "Um mapa de coisas ligadas por linhas, desenhado em um único canvas: ele se organiza sozinho, mostra mais quanto mais perto o zoom, e pressionar um nó o abre."
   },
   "update() with new nodes, links, places or motion changes the map in place: nothing on it moves, only new nodes are placed, and where it was moved and zoomed to is kept. update() with another className, style or height builds it again, with every node where it was.": {
     "ja": "新しいノード、リンク、位置、動きの設定を渡した update() は、マップをその場で変更します。マップ上のものは何も動かず、配置されるのは新しいノードだけで、移動とズームの状態も保たれます。別の className、style、height を渡した update() は、すべてのノードを元の位置に置いたまま、マップを作り直します。",

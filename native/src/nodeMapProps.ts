@@ -6,8 +6,10 @@ import type { ReactNode } from 'react';
 import type { StyleProp, ViewStyle } from 'react-native';
 import type { NodeMapLink, NodeMapNode, NodeMapPlaces } from './shared/nodeMap';
 
-/** How a node is drawn: a dot with its title under it, or its title in a small card. */
-export type NodeMapNodeStyle = 'dot' | 'card';
+/** How a node is drawn: by the zoom ("auto": dots, dots with titles, small cards, the app's full cards), or always a dot or a small card. */
+export type NodeMapNodeStyle = 'auto' | 'dot' | 'card';
+/** How a drift moves the nodes: one slow wave through the whole map, or each node on its own path. */
+export type NodeMapDriftStyle = 'swell' | 'wander';
 
 export interface NodeMapProps {
   /** The things on the map. */
@@ -16,10 +18,22 @@ export interface NodeMapProps {
   links?: NodeMapLink[];
   /** What the map is, as a sentence a screen reader hears in place of the drawing. */
   label: string;
-  /** How a node is drawn: a dot with its title under it (the default), or its title in a small card. */
+  /** How a node is drawn: by the zoom ("auto", the default), or always "dot" or "card". */
   nodeStyle?: NodeMapNodeStyle;
-  /** How far the nodes drift, from 0 (still) to 1: 0.25, calm, if you leave it out. */
+  /** How far the nodes move by themselves, from 0 (the default: nothing moves by itself) to 1. */
   drift?: number;
+  /** How a drift moves: "swell" (the default) or "wander". */
+  driftStyle?: NodeMapDriftStyle;
+  /** Nodes too near each other to tell apart are one body with their count. On if you leave it out. */
+  clusters?: boolean;
+  /** What a screen reader hears for a body of several nodes. */
+  clusterLabel?: (count: number) => string;
+  /** A map that places its own nodes opens from a ball of them, once. On if you leave it out. */
+  unravel?: boolean;
+  /** A dot grows with how many links its node has, from 8 to 16. */
+  sizeByLinks?: boolean;
+  /** Your own full card for a node, from 300% zoom. `active`: it is the one being used. */
+  renderNode?: (node: NodeMapNode, state: { active: boolean }) => ReactNode;
   /** Places the app saved (from onPlacesChange), by node id: only the other nodes are placed. */
   places?: NodeMapPlaces;
   /** Called with every node's place once new nodes have settled. */

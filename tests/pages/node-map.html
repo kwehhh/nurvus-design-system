@@ -20,6 +20,10 @@
   // ?count= nodes (60), ?style=card, ?drift= and ?pointer= (0.25 each), ?panel=1 (a press opens a Panel),
   // ?places=saved (every node's place is worked out first and handed in), ?height= px (360), ?whole=1 (the old
   // way: the whole layout in one go before the map is made, for the comparison).
+  // Round two: this page keeps the map as round one's tests met it unless asked (a dot, the wander at 0.25, no
+  // bodies, no ball), so each of those tests still checks what it names. ?style=auto, ?clusters=1, ?unravel=1,
+  // ?swell=1 (the drift as one wave), ?full=1 (renderNode: a full card with a button), ?sizes=1 (sizeByLinks),
+  // ?wheelkey=1 (wheelNeedsKey), and ?defaults=1 (none of those props given: the part's own defaults).
   const r = nurvusRespawn;
   const q = new URLSearchParams(location.search);
   const count = Number(q.get('count') || 60);
@@ -41,12 +45,28 @@
     places = r.nodeMapSettle(r.nodeMapLayout(nodes, links)).places();
     window.held = Math.round(performance.now() - from);
   }
+  window.used = [];
+  const asked = q.get('defaults') ? {} : {
+    nodeStyle: ['card', 'auto'].includes(q.get('style')) ? q.get('style') : 'dot',
+    drift: num('drift', 0.25),
+    driftStyle: q.get('swell') ? 'swell' : 'wander',
+    pointer: num('pointer', 0.25),
+    clusters: !!q.get('clusters'),
+    unravel: !!q.get('unravel'),
+    sizeByLinks: !!q.get('sizes'),
+  };
   const map = r.NodeMap({
     label: `Map of ${count} notes and ${links.length} links. The list shows the same notes.`,
     height: num('height', 360),
-    nodeStyle: q.get('style') === 'card' ? 'card' : 'dot',
-    drift: num('drift', 0.25),
-    pointer: num('pointer', 0.25),
+    ...asked,
+    sizeByLinks: !!q.get('sizes'),
+    wheelNeedsKey: !!q.get('wheelkey'),
+    clusterLabel: (together) => `${together} notes`,
+    renderNode: q.get('full') ? (node, state) => r.Layout({ display: 'flex', flexDirection: 'column', itemSpacing: 8, style: 'padding: 12px', children: [
+      r.Text({ variant: 'label', children: node.title }),
+      r.Text({ variant: 'caption', tone: 'muted', children: state.active ? 'Active' : 'A note' }),
+      r.Button({ size: 'small', className: 'use', children: `Use ${node.title}`, onClick: () => { window.used.push(node.id); } }),
+    ] }) : undefined,
     nodes,
     links,
     places,
@@ -84,6 +104,15 @@
       drawn: stage.nodeMapDrawn || 0,
       titles: Number(stage.dataset.titles || 0),
       zoom: Number(stage.dataset.zoom || 0),
+      level: Number(stage.dataset.level || 0),
+      bodies: Number(stage.dataset.bodies || 0),
+      unravel: stage.dataset.unravel === 'true',
+      together: at ? Number(anchor.dataset.together || 1) : 0,
+      over: stage.dataset.over === 'true',
+      hint: getComputedStyle(root.querySelector('.node-map-hint')).display !== 'none' ? root.querySelector('.node-map-hint').textContent : '',
+      cards: [...root.querySelectorAll('.node-map-card')].map((card) => { const c = card.getBoundingClientRect(); return { id: card.dataset.node, active: card.dataset.active === 'true', inert: card.hasAttribute('inert'), box: [Math.round(c.left + c.width / 2 - box.left), Math.round(c.top + c.height / 2 - box.top), Math.round(c.width), Math.round(c.height)] }; }),
+      cardsShown: Number(getComputedStyle(root.querySelector('.node-map-cards')).opacity),
+      used: window.used.slice(),
       node: at ? anchor.dataset.node : null,
       // Where that node is, in the window.
       at: at ? [Math.round(box.left + at[0]), Math.round(box.top + at[1])] : null,

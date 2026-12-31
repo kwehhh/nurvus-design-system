@@ -17,7 +17,7 @@
    ]
   },
   "4": {
-   "uses": 73,
+   "uses": 74,
    "parts": [
     "Anchor",
     "Badge",
@@ -35,6 +35,7 @@
     "LineChart",
     "LinkButton",
     "Menu",
+    "NodeMap",
     "Progress",
     "RadarChart",
     "Select",
@@ -54,7 +55,7 @@
    ]
   },
   "8": {
-   "uses": 122,
+   "uses": 123,
    "parts": [
     "Anchor",
     "Badge",
@@ -126,7 +127,7 @@
    ]
   },
   "16": {
-   "uses": 48,
+   "uses": 50,
    "parts": [
     "BarList",
     "Calendar",
