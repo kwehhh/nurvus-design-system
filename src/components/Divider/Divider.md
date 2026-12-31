@@ -94,6 +94,33 @@ const mark = (
   <Text tone="muted">3 notes link here.</Text>
 </div>
 ```
+```js respawn
+import { Divider, Text, spawn } from '@nurvus/ui/respawn';
+
+const SVG = 'http://www.w3.org/2000/svg';
+const mark = spawn({
+  tag: 'svg',
+  namespace: SVG,
+  width: '16',
+  height: '16',
+  viewBox: '0 0 16 16',
+  fill: 'none',
+  stroke: 'currentColor',
+  'stroke-width': '1.5',
+  'stroke-linecap': 'round',
+  children: spawn({ tag: 'path', namespace: SVG, d: 'M2 10c2-6 4-6 6 0s4 6 6 0' }),
+});
+
+document.getElementById('app').append(spawn({
+  style: { maxWidth: '420px' },
+  children: [
+    Divider({ spacing: 16, label: 'Files', icon: 'file' }),
+    Text({ tone: 'muted', children: 'site-plan.pdf, 2 photos.' }),
+    Divider({ spacing: 16, label: 'Mesh', icon: mark }),
+    Text({ tone: 'muted', children: '3 notes link here.' }),
+  ],
+}));
+```
 
 ### Set into the Line
 `labelAlign="inset"` sets the words into the line: a short piece of rule, 24, then the words, then the rest. It reads as a heading cut into a border, for a part of a card or a window, where words standing at the very edge would read as the next line of text.

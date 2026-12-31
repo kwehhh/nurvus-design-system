@@ -118,6 +118,21 @@ import { Checkbox, Layout, Tag } from '@nurvus/ui';
   <Checkbox label="Things to ask the landlord before we sign anything at all" hint="Is the heating included?" trailing={ <Tag size="small">In Trash</Tag> } />
 </Layout>
 ```
+```js respawn
+import { Checkbox, Layout, Tag } from '@nurvus/ui/respawn';
+
+document.getElementById('app').append(Layout({
+  display: 'flex',
+  flexDirection: 'column',
+  itemSpacing: 4,
+  style: { maxWidth: '360px' },
+  children: [
+    Checkbox({ label: 'By the lake', hint: 'Swim before breakfast. Bring the red canoe.', trailing: Tag({ size: 'small', children: 'Linked' }), checked: true }),
+    Checkbox({ label: 'Packing list', hint: 'Boots. A good umbrella.' }),
+    Checkbox({ label: 'Things to ask the landlord before we sign anything at all', hint: 'Is the heating included?', trailing: Tag({ size: 'small', children: 'In Trash' }) }),
+  ],
+}));
+```
 
 ### A List to Pick Several From
 Rows of checkboxes under a search, and one action that says what it will do: the rules are [Picking Several from a List](#/Patterns/Picking%20several%20from%20a%20list). The rows are 4 apart and the search 12 above them (`PICK_LIST`); `pickListOrder` puts what is ticked already first, once, when the list opens; `pickListShown` keeps it to 50 rows; `pickListKey` on the list's `keydown` makes Down and Up go from row to row and Enter apply. Space ticks, as on any checkbox.
@@ -149,6 +164,7 @@ function Example() {
     <div ref={ list } style={ { maxWidth: 360 } } onKeyDown={ (e) => pickListKey(e, list.current, apply) }>
       <Layout display="flex" flexDirection="column" itemSpacing={ PICK_LIST.searchGap }>
         <TextField label="Search notes" hideLabel icon="search" placeholder="Search notes" value={ query } onChange={ (e) => setQuery(e.target.value) } />
+        <div>
         { shown.rows.length ? (
           <Layout display="flex" flexDirection="column" itemSpacing={ PICK_LIST.rowGap } role="group" aria-label="Notes">
             { shown.rows.map((n) => (
@@ -163,6 +179,7 @@ function Example() {
             )) }
           </Layout>
         ) : <EmptyState icon="search" title="No notes match" /> }
+        </div>
         <Layout display="flex" itemSpacing={ 8 } justifyContent="flex-end">
           <Button type="secondary" onClick={ () => { setTicked(NOTES.filter((n) => n.linked).map((n) => n.id)); setDone(''); } }>Cancel</Button>
           <Button type={ remove ? 'danger' : 'primary' } disabled={ !add && !remove } onClick={ apply }>{ words }</Button>
@@ -176,7 +193,7 @@ function Example() {
 <Example />
 ```
 ```js respawn
-import { Button, Checkbox, EmptyState, Layout, PICK_LIST, Tag, Text, TextField, pickListKey, pickListOrder, pickListShown } from '@nurvus/ui/respawn';
+import { Button, Checkbox, EmptyState, Layout, PICK_LIST, Tag, Text, TextField, pickListKey, pickListOrder, pickListShown, spawn } from '@nurvus/ui/respawn';
 
 const NOTES = [
   { id: 'trip', title: 'Trip in March', text: 'Book the train before the 12th.' },
@@ -223,11 +240,10 @@ const draw = () => {
 };
 draw();
 
-const list = Layout({
+const column = Layout({
   display: 'flex',
   flexDirection: 'column',
   itemSpacing: PICK_LIST.searchGap,
-  style: { maxWidth: '360px' },
   children: [
     TextField({ label: 'Search notes', hideLabel: true, icon: 'search', placeholder: 'Search notes', onInput: (e) => { query = e.target.value; draw(); } }),
     rows,
@@ -238,6 +254,6 @@ const list = Layout({
     done,
   ],
 });
-list.addEventListener('keydown', (e) => pickListKey(e, list, apply));
+const list = spawn({ style: { maxWidth: '360px' }, events: { keydown: (e) => pickListKey(e, list, apply) }, children: column });
 document.getElementById('app').append(list);
 ```

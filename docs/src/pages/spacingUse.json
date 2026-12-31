@@ -94,14 +94,13 @@
    ]
   },
   "12": {
-   "uses": 48,
+   "uses": 47,
    "parts": [
     "BarList",
     "Callout",
     "Checkbox",
     "ColumnChart",
     "DateField",
-    "Divider",
     "FullPageModal",
     "ImageFallback",
     "ImageViewer",

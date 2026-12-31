@@ -155,9 +155,13 @@
     letter-spacing: var(--nv-title-bar-tracking, var(--nv-type-title-tracking));
   }
 
+  // What scrolls runs out to the modal's sides and keeps the modal's padding inside it, as a Sheet's: a box that scrolls
+  // cuts whatever reaches past it, so a button at its edge would lose the side of its focus ring (4 out).
   .modal-body {
     flex: 1 1 auto;
     min-height: 0;
+    margin-inline: calc(-1 * var(--nurvus-modal-pad));
+    padding-inline: var(--nurvus-modal-pad);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -169,7 +173,7 @@
   .modal-head + .modal-body {
     margin-top: calc(-1 * var(--nurvus-modal-head-below));
     padding-top: calc(var(--nurvus-modal-head-below) - 1px);
-    @include cut-line;
+    @include cut-line(var(--nurvus-modal-pad));
   }
 
   // The footer, as a Sheet's: pinned under the scrolling
